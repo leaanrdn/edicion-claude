@@ -1,0 +1,1 @@
+C:/Users/user/AppData/Local/Temp/claude/c--Users-user-Downloads-EdicionClaude/50808362-376c-4009-b35e-23ac750eb235/scratchpad/uno.sh: line 14: -out: command not found

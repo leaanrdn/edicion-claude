@@ -45,8 +45,8 @@ import presets_texto as PT  # noqa: E402
 
 sys.stdout.reconfigure(encoding="utf-8")
 
-SAFE = (230, 1460)              # banda útil vertical (IG)
-SAFE_X = (60, 1020)             # tarjetas: margen lateral
+SAFE = (0, 1920)                # 22-10 noche: zona segura FUERA (T1): bordes del cuadro
+SAFE_X = (0, 1080)              # tarjetas: bordes del cuadro (T1)
 MARGEN = 30                     # aire contra cabeza/cuello y contra los renglones
 PISO_COMPLETO_S = PT.LECT["piso_elemento_s"]   # 0,5 s: el renglón palabra por palabra queda completo al menos esto
 PLACA_LPS = 17                  # letras/s SIN voz que las lea (tope de subtítulos sin audio; la ref medida pasa con ≤29 letras)
@@ -76,7 +76,7 @@ ESTILOS = {
         # contraste resultante lo mide el gate de la capa (verificar_render.py) y avisa si baja de 3:1.
         "halo": {"bord": 0, "blur": 16, "op": 0.3, "shad": 0, "shad_op": 0, "modo": "difusa"},
         "sobre_placa": {"claro": {"color": "#111111", "grande": "#0052FF"}, "azul": {"color": "#FFFFFF", "grande": "#FFFFFF"},
-                        "abajo": 1440},
+                        "abajo": 1920},
         "tema": {"acento": "#0052FF", "tarjeta": "#FFFFFF", "texto": "#111111", "texto2": "#5B6270", "borde": "#E3E8EF",
                  "ok": "#16A34A", "no": "#DC2626", "fondo_full": "claro", "radio": 22, "estilo": "robles",
                  "f": {"semi": "Roboto SemiBold", "bold": "Roboto ExtraBold", "black": "Roboto Black",

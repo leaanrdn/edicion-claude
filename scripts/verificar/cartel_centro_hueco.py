@@ -75,7 +75,7 @@ def medir(con, sin, d0, d1, paso, yunet=None, margen=0.4):
     return {"caja": caja, "pelo": (min(pelos) if pelos else None), "n_caja": len(cajas), "n_cara": len(pelos)}
 
 
-LIMITE_INF = 1460          # 22-10: límite inferior seguro (safe zone IG), el mismo Y1 de espacio_libre.py
+LIMITE_INF = 1920          # 22-10 noche (T1): zona segura FUERA del sistema; el límite inferior es el borde del cuadro (era 1460), = Y1 de espacio_libre.py
 
 
 def menton_tramo(edit, t0, t1, paso=0.25):

@@ -22,6 +22,34 @@ _BANCO = Path(r"C:/Users/user/Downloads/BANCO CLIPS MENTRA LABS")
 _DESC = None                 # basename → descripción (índice Gemini del banco), se carga una vez
 
 
+# Tolerancia de estirado (Leandro 20-10): si NO queda otra (no se puede partir/recortar sin cortar entre palabras de corrido), UN SOLO
+# b-roll por video puede llegar a 2,6 s. Nunca dos, nunca > 2,6 s, nunca cruza un punto (eso lo mide su propio gate), y se anota en el informe.
+# No vale para persona caminando (su tope 2,0 s no se estira). 2,60 s pasa; 2,61 s no (1 cuadro a 30 fps = 0,033 s).
+TOPE_ESTIRADO_S = 2.6
+ESTIRADOS_MAX = 1
+EPS_ESTIRADO_S = 0.005
+
+
+def evaluar_estirado(clips, ya_usados=0):
+    """clips = [(id, dur_s, nombre)] EN ORDEN DE APARICIÓN. Devuelve [(id, estado, aviso)] sólo de los que pasan su tope normal + tolerancia
+    de cuadro (`excede`): estado 'tolerancia' (el 1.º ≤ 2,6 s que no es persona caminando; aviso «tolerancia 1/1») o 'rojo'
+    (ya se usó la tolerancia, > 2,6 s, o camina). `ya_usados` = estirados que otro tramo de la misma pieza ya gastó."""
+    usados, out = ya_usados, []
+    for cid, dur, nombre in clips:
+        if not excede(dur, nombre):
+            continue
+        if es_caminando(nombre):
+            out.append((cid, "rojo", f"{dur:.2f} s > {TOPE_CAMINANDO_S} s (persona caminando: no se estira)"))
+        elif dur > TOPE_ESTIRADO_S + EPS_ESTIRADO_S:
+            out.append((cid, "rojo", f"{dur:.2f} s > {TOPE_ESTIRADO_S} s (máximo de la tolerancia)"))
+        elif usados >= ESTIRADOS_MAX:
+            out.append((cid, "rojo", f"{dur:.2f} s > {TOPE_BROLL_S} s y la tolerancia ya se usó {usados}/{ESTIRADOS_MAX} en este video"))
+        else:
+            usados += 1
+            out.append((cid, "tolerancia", f"tolerancia {usados}/{ESTIRADOS_MAX}: {dur:.2f} s (tope {TOPE_BROLL_S} s, estirado ≤ {TOPE_ESTIRADO_S} s)"))
+    return out
+
+
 def es_endcard(nombre):
     n = str(nombre or "").lower()
     return any(k in n for k in _ENDCARD)

@@ -2,7 +2,7 @@
 """insert_recuadro.py — pega una IMAGEN FIJA o un CLIP DE VIDEO (extraído de una referencia u otra
 fuente) como INSERT FLOTANTE (recuadro, no pantalla completa) sobre un video ya construido, con la
 MISMA regla de posición que el cartel de texto (`texto_pantalla.py`) y la card de comentario:
-arriba de la cabeza, centrado, dentro del safe zone, sin cruzar subtítulos ni cabeza/cuello
+arriba de la cabeza, centrado, sin zona segura (22-10), sin cruzar subtítulos ni cabeza/cuello
 (`reglas/BROLL.md` — insert flotante; regla 27-09: la imagen extraída de una referencia; regla
 27-09 2ª vuelta: si en la referencia el recuadro es VIDEO, va VIDEO, nunca foto congelada).
 
@@ -10,8 +10,8 @@ arriba de la cabeza, centrado, dentro del safe zone, sin cruzar subtítulos ni c
         --out-video <out.mp4> --desde <t0> --hasta <t1> [--ancho-pct 46] [--y Y] [--in 0.0]
 
 Mide la cabeza en el tramo [desde, hasta] con `banda_cabeza()` de `texto_pantalla.py` (mismo
-detector haar) y sienta el recuadro arriba del pelo, dentro del safe zone (230-1460) y sin bajar
-del techo de subtítulos (SUBS_TOP, mv 470 = 1180). Si el hueco es menor a ALTO_MIN, NO inventa:
+detector haar) y sienta el recuadro arriba del pelo (22-10: sin zona segura, el borde es y=0) y sin bajar
+del techo de subtítulos. Si el hueco es menor a ALTO_MIN, NO inventa:
 imprime que no entra y hay que usar `insert_pantalla_completa.py` en su lugar (pantalla completa
 breve, regla de la casa) — no decide solo. `--y` fuerza la posición (salta la medición de cabeza) —
 es lo que hace falta para el caso EXCEPCIONAL de replicar la ubicación ORIGINAL de la referencia
@@ -33,6 +33,7 @@ La imagen/video entra con un marco blanco redondeado fino (mismo lenguaje visual
 la casa), EN SECO (21-10, Leandro: los inserts entran y salen al corte, sin fundido). `--fade 0.15` = el viejo fade in/out.
 """
 import argparse
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -41,7 +42,8 @@ from PIL import Image, ImageDraw, ImageFilter
 
 sys.stdout.reconfigure(encoding="utf-8")
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from texto_pantalla import banda_cabeza, SAFE_Y, SUBS_TOP  # noqa: E402
+from texto_pantalla import banda_cabeza  # noqa: E402
+TECHO = 0            # 22-10 (T1): zona segura FUERA; el borde de arriba es y=0 (antes SAFE_Y[0] = 230)
 
 W = 1080
 ALTO_MIN = 140      # menos que esto no se lee: usar pantalla completa en su lugar
@@ -205,6 +207,11 @@ if __name__ == "__main__":
                      help="VIEJO: la salida puede durar más que la base (overlay en loop). Default 19-10: mismos cuadros que la base")
     ap.add_argument("--fade", type=float, default=0.0,
                     help="fade in/out en s (default 0 = EN SECO, regla Leandro 21-10; 0.15 = lo viejo)")
+    ap.add_argument("--pegado", choices=("abajo", "arriba", "auto"), default=None,
+                    help="(HF 22-10) APILADO pegado a la cabeza: abajo = bajo el cuello (o el sub si está debajo) +35 px · arriba = sobre el pelo "
+                         "(lo de siempre) · auto = el lado con más aire que entre. Mide cabeza+cuello en [desde,hasta] (rembg; cache "
+                         "<edit>/_cabeza_cuello.json). No entra en ninguno → exit 2 (full breve). Con --y manda --y")
+    ap.add_argument("--info-json", default=None, help="escribe acá {y, alto, pegado, ...} de lo que decidió (lo lee el gate insert_cerca)")
     a = ap.parse_args()
     FADE = a.fade
     CON_BORDE = a.con_borde
@@ -224,13 +231,23 @@ if __name__ == "__main__":
           f"{', VIDEO' if video_src else ''})")
 
     y = a.y
+    _info = {"alto": frame_img.size[1], "ancho": frame_img.size[0]}
+    if y is None and a.pegado:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import espacio_insert as EI
+        y, _i = EI.decidir(a.video, a.desde, a.hasta, frame_img.size[1], a.pegado)
+        _info.update({k: v for k, v in _i.items() if k in ("modo", "lado", "pelo", "cuello", "sub", "cartel_fondo", "aire_arriba", "aire_abajo")})
+        if y is None:
+            print(f"⚠ NO ENTRA pegado ({a.pegado}): {json.dumps(_i, ensure_ascii=False, default=str)} — usar insert_pantalla_completa.py (full breve)")
+            sys.exit(2)
+        print(f"   PEGADO {_i.get('lado', a.pegado)}: pelo {_i['pelo']} · cuello {_i['cuello']} · sub {_i['sub']} -> y={y} (alto {frame_img.size[1]})")
     if y is None:
         cab = banda_cabeza(a.video, a.desde, a.hasta)
         if not cab:
             print("~ no encontré cabeza en el tramo: pasá --y a mano y verificá por frame")
             sys.exit(1)
         pelo, menton = cab
-        libre = pelo - MARGEN - SAFE_Y[0]
+        libre = pelo - MARGEN - TECHO
         if libre >= frame_img.size[1]:
             y = pelo - MARGEN - frame_img.size[1]
             print(f"   pelo en y={pelo} -> recuadro arriba de la cabeza, y={y} (hueco {libre}px)")
@@ -246,3 +263,6 @@ if __name__ == "__main__":
                            a.video, a.out_video, a.desde, a.hasta)
     else:
         sobre_video(tmp_png, a.video, a.out_video, y, a.desde, a.hasta)
+    _info["y"] = y
+    if a.info_json:
+        Path(a.info_json).write_text(json.dumps(_info, ensure_ascii=False, indent=1, default=str), encoding="utf8")

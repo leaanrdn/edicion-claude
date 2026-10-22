@@ -22,7 +22,7 @@ Estilos (relleno × letra, del catálogo de la ficha):
 Reglas que este tool hace cumplir solo:
   · SIEMPRE en edición, nunca prompteado (el motor deforma letras) [[texto-en-pantalla-ficha-medida]]
   · estático, y NO TAPA LA CABEZA: la mide y se sienta arriba, achicando la letra si hace falta
-  · dentro del SAFE ZONE de IG (y 230-1460): si no entra arriba de la cabeza, ACHICA la letra
+  · (22-10 T1) SIN zona segura: los bordes son y=0 / y=1920 y x=0 / x=1080
   · Poppins Bold del banco; SF Pro no existe acá (licencia) — su reemplazo es Inter
   · (21-10) POSICIÓN = centro-centro del HUECO (y=0 → pelo medido en el a-roll) y CARTEL EN FASES de ≤ 2 renglones cuando con la letra
     ≥ sub pasa de 2 o no entra (la letra no se achica; si ni así entra: «NO ENTRA»). Ver el bloque «CARTEL EN FASES» y `--help`
@@ -37,10 +37,10 @@ from PIL import Image, ImageDraw, ImageFont
 sys.stdout.reconfigure(encoding="utf-8")
 FONTS = Path(__file__).parent / "fonts"
 W, H = 1080, 1920                      # el lienzo de referencia del estudio
-SAFE_Y = (230, 1460)
+SAFE_Y = (0, H)        # 22-10 (T1): SIN zona segura; los bordes del cuadro son 0 / 1920 (y laterales 0 / 1080)
 MARGEN_CABEZA = 28     # aire entre el borde de abajo del cartel y donde empieza el pelo
-SUBS_TOP = 1180        # donde arranca la banda de subtítulos con el `mv` estándar (470)
-PISO_ARRIBA = 150     # el techo real del cartel cuando el ancho manda (safe zone: 230)
+SUBS_TOP = H           # 22-10 (T1): sin master.ass no se asume banda de subs (antes 1180); con master.ass lo da `subs_reales`
+PISO_ARRIBA = 0       # 22-10 (T1): sin piso; el techo es el borde del cuadro
 ULTIMOS_RENGLONES = None
 ULTIMA_GEOM = None   # 22-10: geometría del último render por palabra (bases, letra base, paso) -> gate de interlineado
 ULTIMAS_LINEAS = None   # 21-10: texto de cada renglón REAL del último render (el sidecar guarda estos, no los del plan)
@@ -49,6 +49,7 @@ FS_MIN   = 44          # más chico que esto no se lee en un vertical a un brazo
 sys.path.insert(0, str(Path(__file__).parent / "scripts" / "comun"))
 from texto_estandar import ANCHO_MAX as ANCHO_STD, INTERLINEA, fs_para  # 07-10: estándar fijo de texto en pantalla
 from texto_estandar import asc_px, fs_para_asc, sub_tinta_px   # 21-10: PISO = SUB (cartel ≥ letra del subtítulo)
+from texto_estandar import info_cartel, ANCHO_PCT_CARTEL, CAP_MAX_CARTEL   # 22-10 (T2): tamaño por el renglón más largo
 
 ESTILOS = {
     #            caja                 borde (color, px)        letra
@@ -488,6 +489,106 @@ def tinta(im, thr=128):
     return (int(f[0]), int(f[-1]) + 1) if len(f) else (0, a.shape[0])
 
 
+def tinta_x(im, thr=128):
+    """(x0, x1_excl) de la tinta (alfa > thr) del PNG."""
+    import numpy as np
+    a = np.array(im.convert("RGBA"))[..., 3]
+    c = np.where((a > thr).sum(0) >= 1)[0]
+    return (int(c[0]), int(c[-1]) + 1) if len(c) else (0, a.shape[1])
+
+
+def cap_px(fs, estilo):
+    """Altura de la mayúscula «H» (px) con la fuente del cartel a tamaño `fs`."""
+    return -_fuente(fs, estilo=estilo).getbbox("H", anchor="ls")[1]
+
+
+def centro_cap(im, fs, estilo, nreng=None):
+    """(22-10 T3) Fila del PNG que se hace coincidir con el centro del espacio elegido: UN renglón = el centro de la ALTURA DE MAYÚSCULA
+    (línea base − cap/2; sin acentos ni colas); DOS renglones = el centro del INTERLINEADO (entre la línea base del 1.º y el tope de la
+    mayúscula del 2.º); TRES = el centro del bloque de mayúsculas. Las líneas base se miden en el PNG (fila donde cae la densidad de
+    tinta de cada renglón: las colas g/p/y y los acentos son pocos píxeles). Si no se puede medir → centro de la tinta."""
+    import numpy as np
+    a = np.array(im.convert("RGBA"))[..., 3]
+    ink = (a > 128)
+    dens = ink.sum(1)
+    filas = np.where(dens >= 12)[0]
+    if not len(filas):
+        return im.size[1] / 2.0
+    grupos = []
+    for f in filas:
+        if grupos and f - grupos[-1][1] <= 2:
+            grupos[-1][1] = int(f)
+        else:
+            grupos.append([int(f), int(f)])
+    n = nreng or ULTIMOS_RENGLONES or len(grupos)
+    f = _fuente(fs, estilo=estilo)
+    cap = -f.getbbox("H", anchor="ls")[1]
+    # con ink de caja (estilos con fondo) la densidad de la caja entera tapa los renglones: se usa el contraste con la caja
+    caja = ESTILOS.get(estilo, (None,))[0]
+    if caja is not None or len(grupos) != n:
+        if caja is not None:
+            rgb = np.array(im.convert("RGBA"))[..., :3].astype(int)
+            dif = np.abs(rgb - np.array(caja[:3])).sum(2) > 60
+            dif[:, :12] = False
+            dif[:, -12:] = False
+            dens = (dif & (a > 250)).sum(1)
+            filas = np.where(dens >= 6)[0]
+            grupos = []
+            for f_ in filas:
+                if grupos and f_ - grupos[-1][1] <= 2:
+                    grupos[-1][1] = int(f_)
+                else:
+                    grupos.append([int(f_), int(f_)])
+    if len(grupos) != n or n > 3:
+        t0, t1 = tinta(im)
+        return (t0 + t1) / 2.0
+    bases = []
+    for g0, g1 in grupos:
+        mx = dens[g0:g1 + 1].max()
+        sel = np.where(dens[g0:g1 + 1] >= 0.35 * mx)[0]
+        bases.append(g0 + int(sel[-1]) + 1)        # borde inferior (exclusivo) de la línea base
+    if n == 1:
+        return bases[0] - cap / 2.0
+    if n == 2:
+        return (bases[0] + (bases[1] - cap)) / 2.0
+    return ((bases[0] - cap) + bases[-1]) / 2.0
+
+
+def _es_rojo(c):
+    """¿El color de un `--palabras-estilo` es ROJO? (nombre «rojo» o #RRGGBB con R alto y G/B bajos)."""
+    if not c:
+        return False
+    c = str(c).strip().lower()
+    if c in ("rojo", "red"):
+        return True
+    if c.startswith("#") and len(c) == 7:
+        try:
+            r, g, b = int(c[1:3], 16), int(c[3:5], 16), int(c[5:7], 16)
+            return r >= 190 and g <= 90 and b <= 90
+        except ValueError:
+            return False
+    return False
+
+
+def _rojas_mayuscula(texto, palabras=None):
+    """(22-10 T2) La palabra en ROJO va SIEMPRE en MAYÚSCULA: las marcadas con *asteriscos* y las de `--palabras-estilo` con color rojo."""
+    import re
+    t = re.sub(r"\*([^*]+)\*", lambda m: "*" + m.group(1).upper() + "*", texto)
+    if palabras:
+        reng = []
+        k = 0
+        for ln in t.split("\n"):
+            ps = ln.split()
+            for j, w in enumerate(ps):
+                e = palabras.get(k)
+                if e and _es_rojo(e.get("color")):
+                    ps[j] = w.upper()
+                k += 1
+            reng.append(" ".join(ps))
+        t = "\n".join(reng)
+    return t
+
+
 AIRE_MIN = 24            # aire mínimo (px) arriba y abajo del cartel dentro del hueco; sin él → «NO ENTRA»
 RENG_FASE = 2            # renglones máximos por fase
 ROJO_FASE = "#FF2D2D"
@@ -620,47 +721,227 @@ def planear_fases(texto, estilo, fs, max_w, max_reng=RENG_FASE):
     return fases[::-1]
 
 
+# ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+# (22-10, T4) ENTRADAS / SALIDAS DEL TEXTO SIN FUNDIDO DE ALFA, NUNCA. La apertura es POR RENGLÓN (desfase STAG_MS entre renglón
+# y renglón): sube / baja / derecha (llega desde la derecha: der→izq) / izquierda (llega desde la izquierda: izq→der).
+#   modo «recorte» (DEFAULT): el renglón se desliza desde DETRÁS de un borde invisible (su propia banda; sólo se ve lo que ya
+#                              salió), opaco al 100 % en todo momento.
+#   modo «solo»:               el renglón se mueve entero, sin recorte (también opaco).
+# `fundido` pedido → se cambia por el default (entrada «sube», salida seca) y se AVISA. Las salidas: movimiento o seco.
+# Los cuadros los arma PIL (alfa del PNG intacto: ningún cuadro con alfa intermedio que no venga del borde antialias de la letra)
+# y ffmpeg los lee con el demuxer concat (`overlay`, sin `fade`).
+# ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+STAG_MS = 120                      # desfase entre renglones
+ANIM_FPS = 30
+DIRS_ANIM = ("sube", "baja", "derecha", "izquierda")
+MODO_ANIM = "recorte"              # `--entrada-modo` (recorte | solo)
+ESTILO_ANIM = None                 # estilo del cartel actual (para separar la caja de la letra)
+RENGLON_CLAVE = None               # `--clave`: ver main (ms de retraso por renglón)
+
+
+def _norm_anim(valor, que):
+    """Entrada/salida pedida → dirección válida o None (= seco). `fundido` (y `pop` fuera del estilo renglon) → default + aviso."""
+    if valor in (None, "corte"):
+        return None
+    if valor == "fundido":
+        d = "sube" if que == "entrada" else None
+        print(f"   ⚠ --{que} fundido ELIMINADO (22-10 T4: nada de fundido de alfa): se usa el default «{d or 'corte (seco)'}»")
+        return d
+    return valor if valor in DIRS_ANIM else None
+
+
+def _preparar_renglones(png, estilo):
+    """(base RGBA np, [(capa de texto RGBA np, y0, y1)] por renglón, w, h). `base` = la caja sola (vacía si el estilo no tiene caja);
+    cada capa = la letra (con su sombra) de ese renglón, para animarla aparte dentro de su banda [y0, y1)."""
+    import numpy as np
+    A = np.asarray(Image.open(png).convert("RGBA")).astype(np.int16)
+    h, w = A.shape[:2]
+    caja = ESTILOS.get(estilo, (None,))[0] if estilo else None
+    borde = ESTILOS.get(estilo, (None, None))[1] if estilo else None
+    if caja is not None:
+        rgb = np.array(caja[:3], np.int16)
+        dif = np.abs(A[..., :3] - rgb).sum(2)
+        txt = (A[..., 3] >= 250) & (dif > 6)
+        ins = (borde[1] + 3 if borde else 0) + 3
+        txt[:ins], txt[-ins:], txt[:, :ins], txt[:, -ins:] = False, False, False, False
+        ink = txt
+    else:
+        txt = A[..., 3] > 0
+        ink = A[..., 3] > 128
+    filas = np.where(ink.sum(1) >= 2)[0]
+    grupos = []
+    for f in filas:
+        if grupos and f - grupos[-1][1] <= 2:
+            grupos[-1][1] = int(f)
+        else:
+            grupos.append([int(f), int(f)])
+    if not grupos:
+        grupos = [[0, h - 1]]
+    lim = [0] + [(grupos[i][1] + grupos[i + 1][0]) // 2 + 1 for i in range(len(grupos) - 1)] + [h]
+    if caja is not None:
+        d = txt.copy()                                   # dilatar 1 px: el antialias de la letra va con la letra
+        for dy_, dx_ in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            d |= np.roll(txt, (dy_, dx_), (0, 1))
+        base = A.copy()
+        base[d] = np.append(rgb, 255)
+        capa_mask = d
+    else:
+        base = np.zeros_like(A)
+        capa_mask = np.ones((h, w), bool)
+    capas = []
+    for i in range(len(lim) - 1):
+        c = np.zeros_like(A)
+        sl = slice(lim[i], lim[i + 1])
+        m = capa_mask[sl]
+        c[sl][m] = A[sl][m]
+        capas.append((c.astype(np.uint8), lim[i], lim[i + 1]))
+    return base.astype(np.uint8), capas, w, h
+
+
+def _frame_anim(base, capas, w, h, tau, dur_in, ent, dur_out, sal, T, modo, padx, pady, stag):
+    """Un cuadro (RGBA PIL) en el instante `tau` (s desde que arranca el cartel). T = duración total de la ventana (None = sin salida)."""
+    import numpy as np
+    eo = lambda p: 1 - (1 - min(max(p, 0.0), 1.0)) ** 3
+    Hh, Ww = h + 2 * pady, w + 2 * padx
+    out = np.zeros((Hh, Ww, 4), np.uint8)
+    out[pady:pady + h, padx:padx + w] = base
+    n = len(capas)
+    for i, (capa, y0, y1) in enumerate(capas):
+        dx = dy = 0
+        if ent:
+            p = eo((tau - i * stag) / dur_in)
+            bh = y1 - y0
+            dy += {"sube": bh * (1 - p), "baja": -bh * (1 - p)}.get(ent, 0)
+            dx += {"derecha": w * (1 - p), "izquierda": -w * (1 - p)}.get(ent, 0)
+        if sal and T is not None:
+            p = min(max((tau - (T - dur_out - (n - 1) * stag + i * stag)) / dur_out, 0.0), 1.0) ** 2     # salida: ease-in
+            bh = y1 - y0
+            dy += {"sube": -bh * p, "baja": bh * p}.get(sal, 0)
+            dx += {"derecha": w * p, "izquierda": -w * p}.get(sal, 0)
+        dy, dx = int(round(dy)), int(round(dx))
+        if dy == 0 and dx == 0:
+            src, oy0, ox0 = capa[y0:y1], y0, 0
+        else:
+            src = np.zeros((y1 - y0, w, 4), np.uint8)
+            if modo == "recorte":               # sólo se ve lo que cae dentro de la banda del renglón
+                ys0, ys1 = max(0, -dy), min(y1 - y0, y1 - y0 - dy)
+                xs0, xs1 = max(0, -dx), min(w, w - dx)
+                if ys1 > ys0 and xs1 > xs0:
+                    src[ys0 + dy:ys1 + dy, xs0 + dx:xs1 + dx] = capa[y0 + ys0:y0 + ys1, xs0:xs1]
+                oy0, ox0 = y0, 0
+            else:                               # «solo»: la letra entera, sin recorte (lienzo con margen)
+                src = capa[y0:y1]
+                oy0, ox0 = y0 + dy, dx
+        ys, xs = pady + oy0, padx + ox0
+        a0, a1 = max(0, ys), min(Hh, ys + src.shape[0])
+        b0, b1 = max(0, xs), min(Ww, xs + src.shape[1])
+        if a1 > a0 and b1 > b0:
+            s = src[a0 - ys:a1 - ys, b0 - xs:b1 - xs].astype(np.float32)
+            d = out[a0:a1, b0:b1].astype(np.float32)
+            sa = s[..., 3:4] / 255.0
+            da = d[..., 3:4] / 255.0
+            oa = sa + da * (1 - sa)
+            oc = np.where(oa > 0, (s[..., :3] * sa + d[..., :3] * da * (1 - sa)) / np.maximum(oa, 1e-6), 0)
+            out[a0:a1, b0:b1] = np.clip(np.dstack([oc, oa * 255]), 0, 255).astype(np.uint8)
+    return Image.fromarray(out)
+
+
+def _anim_secuencia(png, ent, ms_in, sal, ms_out, dur_ventana, modo, estilo, tag, stag_ms=None, retardos=None):
+    """Arma los cuadros PNG y la lista del demuxer concat. -> (lista.txt, padx, pady) o None si no hay animación.
+    `dur_ventana` = segundos que está el cartel (None = hasta el final del video: sin salida)."""
+    stag = (STAG_MS if stag_ms is None else stag_ms) / 1000.0
+    base, capas, w, h = _preparar_renglones(png, estilo)
+    n = len(capas)
+    din = max(0.03, min(1.5, float(ms_in) / 1000.0))
+    dout = max(0.03, min(1.5, float(ms_out) / 1000.0))
+    Te = (din + (n - 1) * stag) if ent else 0.0
+    Tx = (dout + (n - 1) * stag) if (sal and dur_ventana) else 0.0
+    if dur_ventana is not None and Te + Tx > dur_ventana:      # ventana corta: las dos mitades se comprimen
+        k = dur_ventana / (Te + Tx)
+        din, dout, stag = din * k, dout * k, stag * k
+        Te, Tx = Te * k, Tx * k
+    padx = pady = 0
+    if modo == "solo":
+        bmax = max(c[2] - c[1] for c in capas)
+        if ent in ("sube", "baja") or sal in ("sube", "baja"):
+            pady = bmax
+        if ent in ("derecha", "izquierda") or sal in ("derecha", "izquierda"):
+            padx = w
+    d_ = Path(png).parent / "_anim"
+    d_.mkdir(exist_ok=True)
+    pref = d_ / f"{Path(png).stem}_{tag}"
+    fr = 1.0 / ANIM_FPS
+    lineas = []
+
+    def guardar(tau, nombre):
+        _frame_anim(base, capas, w, h, tau, din, ent, dout, sal, dur_ventana, modo, padx, pady, stag).save(nombre)
+        return nombre
+    t = 0.0
+    k = 0
+    while ent and t < Te - 1e-9:
+        f = guardar(t, f"{pref}_e{k:03d}.png")
+        lineas.append((f, fr)); t += fr; k += 1
+    hold = ((dur_ventana - Te - Tx) if dur_ventana is not None else 3600.0)
+    est = guardar(Te + 1.0 if not sal else Te + 1e-6, f"{pref}_est.png") if hold > 1e-6 else None
+    if est:
+        lineas.append((est, max(hold, fr)))
+    if sal and Tx > 0:
+        t0 = dur_ventana - Tx
+        t = t0
+        k = 0
+        while t < dur_ventana - 1e-9:
+            f = guardar(t, f"{pref}_s{k:03d}.png")
+            lineas.append((f, fr)); t += fr; k += 1
+    if not lineas:
+        return None
+    lst = Path(f"{pref}_lista.txt")
+    txt = ""
+    for f, dd in lineas:
+        txt += f"file '{Path(f).as_posix()}'\nduration {dd:.5f}\n"
+    txt += f"file '{Path(lineas[-1][0]).as_posix()}'\n"
+    lst.write_text(txt, encoding="utf-8")
+    return lst, padx, pady
+
+
+def _entrada_overlay(png, desde, hasta, entrada, ms, salida, ms_salida, tag, mg=0):
+    """-> dict(args_ffmpeg, padx, pady, anim) para una capa de cartel. Sin entrada ni salida: el PNG estático de siempre."""
+    ent = _norm_anim(entrada, "entrada")
+    sal = _norm_anim(salida, "salida") if hasta is not None else None
+    if not ent and not sal:
+        return {"args": ["-i", str(png)], "padx": 0, "pady": 0, "anim": False}
+    if mg:
+        print("   ~ --sombra nube: la apertura por renglón no aplica con nube (queda seco)")
+        return {"args": ["-i", str(png)], "padx": 0, "pady": 0, "anim": False}
+    dur = (float(hasta) - float(desde or 0.0)) if hasta is not None else None
+    r = _anim_secuencia(png, ent, ms, sal, ms_salida, dur, MODO_ANIM, ESTILO_ANIM, tag)
+    if not r:
+        return {"args": ["-i", str(png)], "padx": 0, "pady": 0, "anim": False}
+    lst, padx, pady = r
+    print(f"   apertura por renglón (22-10 T4): entrada {ent or 'seca'} · salida {sal or 'seca'} · modo {MODO_ANIM} · desfase {STAG_MS} ms · SIN fundido")
+    return {"args": ["-f", "concat", "-safe", "0", "-i", str(lst)], "padx": padx, "pady": pady, "anim": True}
+
+
 def sobre_video_fases(fases, video, out_video, x_centro=None, entrada=None, ms=250, salida=None, ms_salida=250):
     """Cadena de overlays: cada fase = {png, y, t0, t1, mg} en su ventana [t0, t1); a la MISMA altura (centro), en seco.
-    La 1.ª fase entra con `entrada` y la última sale con `salida` (fundido/sube/baja/lados, igual que `sobre_video`); las del
+    La 1.ª fase entra con `entrada` y la última sale con `salida` (sube/baja/lados, por renglón, SIN fundido: 22-10 T4); las del
     medio entran y salen de golpe (reemplazo seco)."""
     entradas, partes, prev = [], [], "0:v"
     for k, fz in enumerate(fases):
         im = Image.open(fz["png"])
         mg = fz.get("mg", 0)
         ancho = im.size[0] - 2 * mg
+        t0, t1 = fz["t0"], fz["t1"]
+        ov = _entrada_overlay(fz["png"], t0, t1, entrada if k == 0 else None, ms, salida if k == len(fases) - 1 else None,
+                              ms_salida, f"f{k}", mg)
         x = "(W-w)/2"
         if x_centro is not None:
-            x = str(max(0, min(W - ancho, int(x_centro) - ancho // 2)) - mg)
-        t0, t1 = fz["t0"], fz["t1"]
-        py = fz["y"] - mg
+            x = str(max(0, min(W - ancho, int(x_centro) - ancho // 2)) - mg - ov["padx"])
+        py = fz["y"] - mg - ov["pady"]
         en = f":enable='gte(t,{t0:.3f})*lt(t,{t1:.3f})'"
-        ent_ = k == 0 and entrada in ("fundido", "sube", "baja", "derecha", "izquierda")
-        sal_ = k == len(fases) - 1 and salida in ("fundido", "baja", "sube", "derecha", "izquierda")
-        yy, cad = str(py), "format=rgba"
-        if ent_ or sal_:
-            d0 = float(t0); dd = max(0.03, min(1.5, float(ms) / 1000.0))
-            ds = max(0.03, min(1.5, float(ms_salida) / 1000.0)); h0 = float(t1) - ds
-            off = ""
-            if ent_ and entrada == "sube": off += f"+56*pow(1-min(1,max(0,(t-{d0})/{dd})),2)"
-            if ent_ and entrada == "baja": off += f"-56*pow(1-min(1,max(0,(t-{d0})/{dd})),2)"
-            if sal_ and salida == "baja": off += f"+56*pow(min(1,max(0,(t-{h0:.3f})/{ds})),2)"
-            if sal_ and salida == "sube": off += f"-56*pow(min(1,max(0,(t-{h0:.3f})/{ds})),2)"
-            if off: yy = f"'{py}{off}'"
-            offx = ""
-            if ent_ and entrada in ("derecha", "izquierda"):
-                offx += f"{'+' if entrada == 'derecha' else '-'}{LADO_PX}*pow(1-min(1,max(0,(t-{d0})/{dd})),2)"
-            if sal_ and salida in ("derecha", "izquierda"):
-                offx += f"{'+' if salida == 'derecha' else '-'}{LADO_PX}*pow(min(1,max(0,(t-{h0:.3f})/{ds})),2)"
-            if offx: x = f"'{x}{offx}'"
-            entradas += ["-loop", "1", "-framerate", "30", "-i", str(fz["png"])]
-            if ent_: cad += f",fade=t=in:st={d0}:d={dd}:alpha=1"
-            if sal_: cad += f",fade=t=out:st={h0:.3f}:d={ds}:alpha=1"
-        else:
-            entradas += ["-i", str(fz["png"])]
+        entradas += ov["args"]
+        cad = "format=rgba" + (f",setpts=PTS+{float(t0):.3f}/TB" if ov["anim"] else "")
         partes.append(f"[{k + 1}:v]{cad}[c{k}]")
-        # shortest=1 SÓLO con la entrada en loop (infinita); con un PNG de un cuadro cortaría el video en ese cuadro (como sobre_video)
-        partes.append(f"[{prev}][c{k}]overlay={x}:{yy}{en}{':shortest=1' if (ent_ or sal_) else ''}[v{k}]")
+        partes.append(f"[{prev}][c{k}]overlay={x}:{py}{en}[v{k}]")
         prev = f"v{k}"
     r = subprocess.run(["ffmpeg", "-y", "-i", video, *entradas, "-filter_complex", ";".join(partes),
                         "-map", f"[{prev}]", "-map", "0:a?", *venc(18), "-pix_fmt", "yuv420p", "-c:a", "copy", out_video],
@@ -670,7 +951,7 @@ def sobre_video_fases(fases, video, out_video, x_centro=None, entrada=None, ms=2
     print(f"OK -> {out_video} ({len(fases)} fases)")
 
 
-LADO_PX = 160   # (11-10 V11a) recorrido lateral de la entrada/salida «derecha»/«izquierda» del cartel
+LADO_PX = 160   # (legado 11-10) ya no se usa: el recorrido lateral es el ancho del cartel
 
 
 def sobre_video(png, video, out_video, y, desde=None, hasta=None, x_centro=None, entrada=None, ms=250, salida=None, ms_salida=250, margen=0):
@@ -690,54 +971,26 @@ def sobre_video(png, video, out_video, y, desde=None, hasta=None, x_centro=None,
     # sobre el material, no se elige de memoria — es la misma regla que ya valía para la tarjeta
     # de comentario ([[overlay-cara-se-detecta]]) y que este script no tenía.
     if y < SAFE_Y[0] or y + im.size[1] > SAFE_Y[1]:
-        print(f"⚠ el cartel ocupa y {y}-{y + im.size[1]} y el safe zone es {SAFE_Y[0]}-{SAFE_Y[1]} "
-              f"— lo tapa la UI de IG o pisa la zona de subs. Verificar por frame igual.")
-    en = f":enable='between(t,{desde},{hasta})'" if desde is not None else ""
+        print(f"⚠ el cartel ocupa y {y}-{y + im.size[1]} y se sale del cuadro ({SAFE_Y[0]}-{SAFE_Y[1]}; 22-10 T1: sin zona segura).")
+    if desde is None:
+        en = ""
+    elif hasta is None:
+        en = f":enable='gte(t,{desde})'"
+    else:
+        en = f":enable='between(t,{desde},{hasta})'"
     x = f"(W-w)/2"
     if x_centro is not None:      # (11-10 V5) `--x-manual`: el recuadro entero queda adentro del cuadro
         x = str(max(0, min(W - im.size[0], int(x_centro) - im.size[0] // 2)) - margen)
         print(f"   --x-manual: cartel centrado en x={int(x_centro)} (borde izquierdo {x})")
-    entrada_in, fc = [], f"[0:v][1:v]overlay={x}:{png_y}{en}[v]"
-    ent_ = entrada in ("fundido", "sube", "baja", "derecha", "izquierda")      # V21: + «baja» (entra bajando desde arriba)
-    sal_ = salida in ("fundido", "baja", "sube", "derecha", "izquierda") and hasta is not None   # V21: + «sube» (sale hacia arriba)
-    if ent_ or sal_:
-        # (11-10, editor de retoques V9c/V10a) ENTRADA y SALIDA del cartel: la imagen se repite como video (-loop 1) y entra con un
-        # fundido de alfa de `ms` ms desde `desde` (o 0); «sube» además lo trae 56 px desde abajo (ease-out). La SALIDA es el espejo:
-        # fundido de alfa los últimos `ms_salida` ms antes de `hasta`; «baja» además lo lleva 56 px hacia abajo (ease-in).
-        # Sin --entrada ni --salida: el comando de siempre.
-        d0 = float(desde or 0); dd = max(0.03, min(1.5, float(ms) / 1000.0))
-        ds = max(0.03, min(1.5, float(ms_salida) / 1000.0)); h0 = (float(hasta) - ds) if sal_ else 0.0
-        off = ""
-        if entrada == "sube":
-            off += f"+56*pow(1-min(1,max(0,(t-{d0})/{dd})),2)"
-        if entrada == "baja":      # V21: parte 56 px más arriba y baja a su lugar
-            off += f"-56*pow(1-min(1,max(0,(t-{d0})/{dd})),2)"
-        if salida == "baja" and sal_:
-            off += f"+56*pow(min(1,max(0,(t-{h0:.3f})/{ds})),2)"
-        if salida == "sube" and sal_:   # V21: sale 56 px hacia arriba
-            off += f"-56*pow(min(1,max(0,(t-{h0:.3f})/{ds})),2)"
-        yy = f"'{png_y}{off}'" if off else str(png_y)
-        # (11-10 V11a) LADOS: entrada «derecha» = llega desde la derecha, «izquierda» = desde la izquierda (LADO_PX px, ease-out);
-        # salida «derecha» = se va hacia la derecha, «izquierda» = hacia la izquierda (ease-in). Sólo mueve X (con fundido).
-        offx = ""
-        if entrada in ("derecha", "izquierda"):
-            offx += f"{'+' if entrada == 'derecha' else '-'}{LADO_PX}*pow(1-min(1,max(0,(t-{d0})/{dd})),2)"
-        if salida in ("derecha", "izquierda") and sal_:
-            offx += f"{'+' if salida == 'derecha' else '-'}{LADO_PX}*pow(min(1,max(0,(t-{h0:.3f})/{ds})),2)"
-        if offx:
-            x = f"'{x}{offx}'"
-        entrada_in = ["-loop", "1", "-framerate", "30"]
-        cad = "format=rgba"
-        if ent_:
-            cad += f",fade=t=in:st={d0}:d={dd}:alpha=1"
-        if sal_:
-            cad += f",fade=t=out:st={h0:.3f}:d={ds}:alpha=1"
-        fc = (f"[1:v]{cad}[c];"
-              f"[0:v][c]overlay={x}:{yy}{en}:shortest=1[v]")
-        if ent_:
-            print(f"   --entrada {entrada}: {int(dd * 1000)} ms desde t={d0:g}")
-        if sal_:
-            print(f"   --salida {salida}: {int(ds * 1000)} ms hasta t={float(hasta):g}")
+    # (22-10 T4) ENTRADA / SALIDA por renglón, SIN fundido de alfa (ver `_entrada_overlay`). Sin --entrada ni --salida: el PNG estático de siempre.
+    ov = _entrada_overlay(png, desde, hasta, entrada, ms, salida, ms_salida, "u", margen)
+    if ov["padx"] or ov["pady"]:
+        x = f"(W-w)/2" if x_centro is None else str(int(x) - ov["padx"])
+        png_y = png_y - ov["pady"]
+    cad = "format=rgba" + (f",setpts=PTS+{float(desde or 0):.3f}/TB" if ov["anim"] else "")
+    fc = f"[1:v]{cad}[c];[0:v][c]overlay={x}:{png_y}{en}[v]"
+    entrada_in = ov["args"][:-2] if ov["anim"] else []     # antes del -i del cartel (concat: -f concat -safe 0)
+    png = ov["args"][-1] if ov["anim"] else png
     r = subprocess.run(["ffmpeg", "-y", "-i", video, *entrada_in, "-i", str(png),
                         "-filter_complex", fc,
                         "-map", "[v]", "-map", "0:a?", *venc(18),
@@ -913,8 +1166,27 @@ def rg_xf(ly, s, dy, al, c):
 def rg_frames(capa, entrada, n, centro):
     """Capas por cuadro de la ENTRADA (la última = estado quieto, que se repite hasta la salida).
     sube: p = min((k+1)/n, 1), baja `40·(1−eo(p))` px → 0, alfa = p · pop: escala `rg_pop(j, n)` sobre `centro`."""
-    if entrada == "sube":
-        return [rg_xf(capa, 1, 40 * (1 - rg_eo(min((k + 1) / n, 1))), min((k + 1) / n, 1), centro) for k in range(n)]
+    if entrada in ("sube", "baja", "derecha", "izquierda"):
+        # (22-10 T4) SIN fundido: el renglón se desliza OPACO (alfa 1) desde detrás de un borde invisible (modo «recorte», default) o
+        # entero sin recorte (modo «solo»). Recorrido = la altura de su propia tinta (vertical) / el ancho del cuadro (lateral).
+        import numpy as np
+        A = np.asarray(capa.getchannel("A"))
+        filas = np.where((A > 0).any(1))[0]
+        y0, y1 = (int(filas[0]), int(filas[-1]) + 1) if len(filas) else (0, H)
+        rec = (MODO_ANIM == "recorte")
+        out = []
+        for k in range(n):
+            p = rg_eo(min((k + 1) / n, 1))
+            dy = {"sube": (y1 - y0) * (1 - p), "baja": -(y1 - y0) * (1 - p)}.get(entrada, 0)
+            dx = {"derecha": W * (1 - p), "izquierda": -W * (1 - p)}.get(entrada, 0)
+            f = capa.transform((W, H), Image.AFFINE, (1, 0, -dx, 0, 1, -dy))
+            if rec:
+                m = Image.new("L", (W, H), 0)
+                m.paste(255, (0, max(0, y0), W, min(H, y1)))
+                a = Image.composite(f.getchannel("A"), Image.new("L", (W, H), 0), m)
+                f.putalpha(a)
+            out.append(f)
+        return out
     if entrada == "pop":
         return [rg_xf(capa, rg_pop(j, n), 0, 1, centro) for j in range(n)]
     return [rg_xf(capa, 1, 0, 1, centro)]
@@ -928,7 +1200,10 @@ def main_renglon(a):
         sys.exit("estilo renglon: hacen falta --fs (o --fs-px), --base-y, --desde y --hasta")
     fs_ref = float(a.fs_ref or fs)
     n_in, n_out = round(a.desde * RG_FPS), round(a.hasta * RG_FPS)
-    ent = a.entrada if a.entrada in ("pop", "sube") else "corte"
+    ent = a.entrada if a.entrada in ("pop", "sube", "baja", "derecha", "izquierda") else "corte"
+    if a.entrada == "fundido":
+        print("   ⚠ --entrada fundido ELIMINADO (22-10 T4): entra «sube»")
+        ent = "sube"
     n = int(a.entrada_cuadros or (6 if ent == "pop" else 5))
     if n_out <= n_in:
         sys.exit(f"estilo renglon: la salida (cuadro {n_out}) no es posterior a la entrada (cuadro {n_in})")
@@ -1048,7 +1323,25 @@ if __name__ == "__main__":
                     help="(11-10, editor de retoques V10a) cómo SALE el cartel: fundido (alfa) · baja (fundido + 56 px hacia abajo). "
                          "Sin el flag (o `corte`) = de golpe, el comando de siempre")
     ap.add_argument("--salida-ms", type=int, default=250, help="duración de la salida en ms (30-1500; default 250)")
+    # ── 22-10 (T2-T4) ──
+    ap.add_argument("--tamano-por-renglon", action=argparse.BooleanOptionalAction, default=True,
+                    help="(22-10 T2, default PRENDIDO) tamaño de letra por el renglón MÁS LARGO al 75 %% del ancho (CON FONDO: la caja entera al 75 %%), "
+                         "tope 140 px de mayúscula, mínimo por tipografía, ≤3 renglones (MAYÚS ≤15 car. / oración ≤22). Con --fs / --ancho-pct / emoji no actúa. "
+                         "--no-tamano-por-renglon = el estándar 07-10 (ascendente 49 px)")
+    ap.add_argument("--ancho-pct-renglon", type=float, default=float(ANCHO_PCT_CARTEL), help="con --tamano-por-renglon: %% del ancho del renglón más largo (default 75)")
+    ap.add_argument("--cap-max", type=int, default=CAP_MAX_CARTEL, help="con --tamano-por-renglon: tope de altura de mayúscula en px de 1920 (default 140)")
+    ap.add_argument("--entrada-modo", choices=("recorte", "solo"), default="recorte",
+                    help="(22-10 T4) cómo se abre cada renglón: recorte (DEFAULT) = se desliza desde detrás de un borde invisible, opaco · "
+                         "solo = se mueve entero sin recorte. SIEMPRE por renglón con %d ms de desfase; NUNCA fundido de alfa" % STAG_MS)
+    ap.add_argument("--desfase-ms", type=int, default=STAG_MS, help="(22-10 T4) desfase entre renglón y renglón de la apertura (default 120)")
+    ap.add_argument("--split", nargs="?", const=H // 2, type=int, default=None, metavar="Y",
+                    help="(22-10 T3) PANTALLA DIVIDIDA: el cartel va al centro de la INTERSECCIÓN de las dos mitades (x=540, y=Y; default %d, el "
+                         "corte 50-50) y el sidecar lleva `split: true` + desde/hasta (el sub se oculta mientras está el cartel)" % (H // 2))
+    ap.add_argument("--palabra-hook", action="store_true",
+                    help="(22-10 T5) estilo HOOK palabra a palabra: imprime el tamaño (PIL) con que la palabra MÁS LARGA ocupa el 55 %% del ancho "
+                         "(el resto usa ESE mismo tamaño) y lo aplica como --fs")
     a = ap.parse_args()
+    MODO_ANIM, STAG_MS, ESTILO_ANIM = a.entrada_modo, a.desfase_ms, a.estilo
     if a.sombra == "nube" and a.estilo not in SOMBRA:
         sys.exit("--sombra nube sólo vale con --estilo sombra")
     if a.palabras_estilo:
@@ -1084,6 +1377,31 @@ if __name__ == "__main__":
             print(f"   PISO = SUB (21-10): subtítulo {sub_px:.0f} px de tinta → cartel fs {a.fs}->{_fs_sub} "
                   f"({asc_px(_ttf_p, a.fs):.0f}->{asc_px(_ttf_p, _fs_sub):.0f} px)")
             a.fs = _fs_sub
+    # ⛔⛔ 22-10 (T2): TAMAÑO POR EL RENGLÓN MÁS LARGO (portado del PLAYGROUND). El renglón más largo al 75 % del ancho (CON FONDO: la caja
+    # entera), tope 140 px de mayúscula, nunca bajo el mínimo de la tipografía (si no entra: aviso «reescribir más corto»), ≤3 renglones.
+    # Es un cartel ESTÁTICO de un solo encuadre: sin fases automáticas (sólo con --fases si / --fases-texto).
+    a.texto = _rojas_mayuscula(a.texto, PALABRAS)       # T2: la palabra en ROJO siempre va en MAYÚSCULA
+    ancho_renglon_px = None
+    if a.palabra_hook and estandar:
+        from texto_estandar import fs_palabra_hook
+        _pals = [w.strip("*.,;:¿?¡!") for w in a.texto.split()]
+        a.fs = fs_palabra_hook(_pals, _ttf_p, mayusculas=a.estilo in MAYUSCULAS)
+        estandar = False
+        print(f"   HOOK palabra a palabra (T5): fs {a.fs} = la palabra más larga («{max(_pals, key=len)}») al 55 % del ancho; todas con ese tamaño")
+    elif estandar and a.tamano_por_renglon and not any(_es_emoji(c) for c in a.texto) and a.estilo != "renglon":
+        _caja = ESTILOS[a.estilo][0] is not None
+        _inf = info_cartel(a.texto, _ttf_p, mayusculas=a.estilo in MAYUSCULAS, con_fondo=_caja,
+                           ancho_pct=a.ancho_pct_renglon, cap_max=a.cap_max)
+        a.fs = _inf["fs"]       # T2: manda el 75 % (tope 140 px) y el mínimo de la tipografía; el piso = sub de 21-10 ya no fuerza más ancho
+        if "\n" not in a.texto.strip():
+            a.texto = "\n".join(_inf["renglones"])
+        ancho_renglon_px = round(W * a.ancho_pct_renglon / 100)
+        print(f"   TAMAÑO POR RENGLÓN (22-10 T2): {len(_inf['renglones'])} renglón(es) {' / '.join(_inf['renglones'])} · fs {a.fs} · mayúscula {_inf['cap']} px · "
+              f"{'caja' if _caja else 'texto'} {_inf['pct']} % del ancho (mínimo de la tipografía: fs {_inf['minimo_fs']})")
+        if _inf["aviso"]:
+            print(f"⚠ REESCRIBIR MÁS CORTO (T2): el texto no entra en ≤3 renglones (MAYÚS ≤15 / oración ≤22 car.) al 75 % con el mínimo de la tipografía. No se achica.")
+        if a.fases == "auto" and not a.fases_texto:
+            a.fases = "no"
     fs, y = a.fs, a.y
     if a.video:
         _sr = subs_reales(a.video, a.out_video, a.desde, a.hasta)
@@ -1099,6 +1417,8 @@ if __name__ == "__main__":
     # `objetivo` pero el render final (y la guarda de cabeza) envolvía a ANCHO_MAX (80 %): `--ancho-pct 90` no daba
     # 90 % y podía partir en más renglones que los medidos (más alto que `--alto-max`). Con 80 (default) es idéntico.
     max_w_final = round(W * a.ancho_pct / 100) if a.ancho_pct else ANCHO_STD + 2 * round(fs * 0.55)
+    if ancho_renglon_px:       # 22-10 T2: sin fondo el 75 % es de la TINTA (el padding transparente va afuera); CON FONDO la caja entera = 75 %
+        max_w_final = ancho_renglon_px + (0 if ESTILOS[a.estilo][0] is not None else 2 * round(fs * 0.55)) + 6
 
     # el cuerpo se BUSCA para que la caja mida el ancho pedido (no al revés). Se prueba de a 2 px
     # y se toma el mayor que no se pase; el wrap por palabra ya está adentro de `render`.
@@ -1125,7 +1445,7 @@ if __name__ == "__main__":
     # ⛔⛔ 21-10 (Leandro, SIEMPRE): POSICIÓN = CENTRO-CENTRO del HUECO entre y=0 y el PELO de quien habla, medido en el A-ROLL
     # (edit/av_nosubs_prebroll.mp4: sin b-roll ni split, que confunden). Reemplaza la guarda de cabeza de antes; `--sin-hueco` la vuelve.
     hueco = None
-    if a.video and not a.sin_hueco and a.banda != "menton":
+    if a.video and not a.sin_hueco and a.banda != "menton" and a.split is None:
         if a.pelo is not None:
             hueco = {"pelo": int(a.pelo), "fuente": "--pelo", "n": 0}
         else:
@@ -1143,7 +1463,8 @@ if __name__ == "__main__":
             print(f"   HUECO (21-10): pelo del a-roll en y={hueco['pelo']} ({hueco['fuente']}, {hueco['n']} muestras) → cartel centro-centro")
             # ⛔⛔ 22-10 (Leandro, CLAVE): el cartel va del LADO DE LA CABEZA CON MÁS AIRE (arriba: 0 → pelo · abajo: mentón → 1460)
             hueco["z0"], hueco["z1"], hueco["lado"] = 0, hueco["pelo"], "arriba"
-            if a.lado != "arriba" and a.y_manual is None and a.pelo is None:
+            hueco["menton"] = None
+            if a.y_manual is None and a.pelo is None:       # 22-10 T3: el mentón se mide siempre (fallback «otro lado» si el elegido no entra)
                 _m = None
                 try:
                     import cartel_centro_hueco as _CC
@@ -1155,11 +1476,12 @@ if __name__ == "__main__":
                 except Exception as _ex:
                     print(f"   ~ lado: no pude medir el mentón ({type(_ex).__name__}: {_ex}) → arriba como antes")
                 if _m is not None:
-                    _aa, _ab = hueco["pelo"], _CC.LIMITE_INF - _m
-                    print(f"   LADO (22-10): aire ARRIBA {_aa} px (0 → pelo) · ABAJO {_ab} px (mentón {_m} → {_CC.LIMITE_INF})")
+                    hueco["menton"] = int(_m)
+                    _aa, _ab = hueco["pelo"], H - _m          # 22-10 T1: el borde de abajo es 1920 (no 1460)
+                    print(f"   LADO (22-10): aire ARRIBA {_aa} px (0 → pelo) · ABAJO {_ab} px (mentón {_m} → {H})")
                     if a.lado == "abajo" or (a.lado == "auto" and _ab >= 1.3 * max(_aa, 1) and _ab - _aa >= 80):   # mismo umbral que el gate cartel_lado_aire: diferencia chica = como siempre (arriba)
-                        hueco["z0"], hueco["z1"], hueco["lado"] = int(_m), int(_CC.LIMITE_INF), "abajo"
-                        print(f"   → cartel ABAJO de la cabeza (el lado con más aire), centrado en y {_m}-{_CC.LIMITE_INF}")
+                        hueco["z0"], hueco["z1"], hueco["lado"] = int(_m), H, "abajo"
+                        print(f"   → cartel ABAJO de la cabeza (el lado con más aire), centrado en y {_m}-{H}")
         else:
             print("   ~ hueco: sin pelo medible en el a-roll → ubicación de antes (--y / guarda de cabeza)")
     cab = None
@@ -1208,7 +1530,7 @@ if __name__ == "__main__":
                                   f"de cada lado)")
                         else:
                             print(f"⚠ el pelo arranca en y={pelo}, por ENCIMA del borde del "
-                                  f"safe zone ({SAFE_Y[0]}): entre el borde y la cabeza no entra "
+                                  f"cuadro ({SAFE_Y[0]}): entre el borde y la cabeza no entra "
                                   f"un cartel de ningún cuerpo. Va a la banda mentón↔subs, en "
                                   f"y={y} con fs {fs}.")
                         break
@@ -1277,6 +1599,7 @@ if __name__ == "__main__":
                 texto_f = "\n".join(fz)
                 nw = len(texto_f.split())
                 PALABRAS = {i - off: v for i, v in rojas_aplicadas.items() if off <= i < off + nw} or None
+                texto_f = _rojas_mayuscula(texto_f, PALABRAS)     # T2: la roja va en MAYÚSCULA
                 png = a.out if idx == 0 else f"{stem}_f{idx}.png"
                 imf, _ = render(texto_f, a.estilo, fs, None, max_w=max_w_final, out=png)
                 real = list(ULTIMAS_LINEAS or fz)
@@ -1353,14 +1676,32 @@ if __name__ == "__main__":
     im, _ = render(a.texto, a.estilo, fs, a.bajada, max_w=max_w_final, out=a.out)   # caja SIN nube: todas las cuentas
     mg = 0
     no_entra1 = False
-    if hueco and a.y_manual is None:      # 21-10: centro-centro del hueco (un solo cartel); NO ENTRA = arriba con el aire mínimo
-        _tt, _tb = tinta(im)                  # 22-10: centra la TINTA real, no la caja nominal
-        _z0, _zh = hueco["z0"], hueco["z1"] - hueco["z0"]
-        if _tb - _tt + 2 * AIRE_MIN <= _zh:
-            y = int(round((2 * _z0 + _zh - _tt - _tb) / 2))
+    if a.split is not None and a.y_manual is None:     # 22-10 T3: PANTALLA DIVIDIDA = centro de la intersección de las dos mitades
+        _cc = centro_cap(im, fs, a.estilo)
+        y = int(round(a.split - _cc))
+        print(f"   SPLIT (22-10 T3): cartel centrado en la intersección de las mitades (x=540, y={a.split}); sin sub mientras está el cartel")
+    elif hueco and a.y_manual is None:      # 21-10: centro-centro del hueco (un solo cartel); 22-10 T3: centro sobre la mayúscula / el interlineado
+        _tt, _tb = tinta(im)
+        _cc = centro_cap(im, fs, a.estilo)
+        # lado elegido primero; si no entra, el OTRO lado; si tampoco, ARRIBA pisando el pelo (nunca frente a la cara)
+        _zonas = [(hueco["lado"], hueco["z0"], hueco["z1"])]
+        _otra = ("abajo", hueco.get("menton"), H) if hueco["lado"] == "arriba" else ("arriba", 0, hueco["pelo"])
+        if _otra[1] is not None:
+            _zonas.append(_otra)
+        for _lado, _z0, _z1 in _zonas:
+            if _tb - _tt + 2 * AIRE_MIN <= _z1 - _z0:
+                y = int(round((_z0 + _z1) / 2.0 - _cc))
+                if _lado != hueco["lado"]:
+                    print(f"   ~ no entra {hueco['lado']}: el cartel va al OTRO lado ({_lado}, {_z0}-{_z1})")
+                hueco["lado"], hueco["z0"], hueco["z1"] = _lado, int(_z0), int(_z1)
+                break
         else:
+            _zh = hueco["z1"] - hueco["z0"]
+            _z0 = 0
             y, no_entra1 = _z0 + AIRE_MIN - _tt, True
-            print(f"⚠ NO ENTRA: el cartel ({im.size[1]} px, {ULTIMOS_RENGLONES} renglones) no cabe en el espacio {hueco['lado']} ({_zh} px). No se achica la letra: con aire {AIRE_MIN} px")
+            hueco["lado"], hueco["z0"], hueco["z1"] = "arriba", 0, hueco["pelo"]
+            print(f"⚠ NO ENTRA ni arriba ni abajo: el cartel ({im.size[1]} px, {ULTIMOS_RENGLONES} renglones) va ARRIBA pisando el pelo (nunca frente a la cara). "
+                  f"No se achica la letra: REESCRIBIR MÁS CORTO")
     if a.sombra == "nube" and a.estilo == "sombra":
         NUBE = True
         render(a.texto, a.estilo, fs, a.bajada, max_w=max_w_final, out=a.out)        # PNG final con nube (lienzo +2·mg)
@@ -1368,7 +1709,7 @@ if __name__ == "__main__":
         mg = NUBE_MARGEN
     # ⛔ 07-10: el cartel NUNCA pisa el subtítulo, también con --tapar-cabeza (esa bandera saltea sólo la cabeza).
     # Si la caja [y, y+alto] cruza la banda del subtítulo se SUBE hasta quedar 20 px arriba; si no entra (< 0) se avisa.
-    if a.video and not (hueco and hueco.get("lado") == "abajo") and y < SUBS_BOT and y + im.size[1] > SUBS_TOP - 20 and SUBS_TOP < H:
+    if a.video and a.split is None and not (hueco and hueco.get("lado") == "abajo") and y < SUBS_BOT and y + im.size[1] > SUBS_TOP - 20 and SUBS_TOP < H:
         ny = SUBS_TOP - 20 - im.size[1]
         if ny >= 0:
             print(f"   ⚠ el cartel (y {y}-{y + im.size[1]}) pisaba el subtítulo (y {SUBS_TOP}-{SUBS_BOT}): sube a y={ny}")
@@ -1385,7 +1726,10 @@ if __name__ == "__main__":
              "hueco": ({"pelo": hueco["pelo"], "fuente": hueco["fuente"], "muestras": hueco["n"],
                         "lado": hueco["lado"], "z0": hueco["z0"], "z1": hueco["z1"],
                         "aire_arriba": y + tinta(im)[0] - hueco["z0"], "aire_abajo": hueco["z1"] - y - tinta(im)[1]} if hueco else None),
-             "no_entra": no_entra1}, ensure_ascii=False), encoding="utf-8")
+             "no_entra": no_entra1,
+             "split": a.split is not None, "split_y": a.split, "desde": a.desde, "hasta": a.hasta,     # T3: el sub se oculta mientras está el cartel
+             "ancho_pct": round(100 * (im.size[0] if ESTILOS[a.estilo][0] is not None else (tinta_x(im)[1] - tinta_x(im)[0])) / W, 1),
+             "cap_px": round(cap_px(fs, a.estilo), 1)}, ensure_ascii=False), encoding="utf-8")
     except Exception as _ex:
         print(f"   ~ sidecar del cartel no escrito: {_ex}")
     if a.video and not a.solo_plan:

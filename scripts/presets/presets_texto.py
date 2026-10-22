@@ -575,7 +575,7 @@ def _coro_acumulado(pal, textos, spec, cfg, t_fin, meta):
         fs = fs_ajustado(r.upper(), cfg["fuente_grande"], sl["cap"], cfg["ancho_max"])
         izq = sl["lado"] == "izq"
         # 29-09: la columna derecha termina en 972 (safe zone IG x ≤ 980 − halo 8); con 1045 el coro quedaba fuera
-        x = max(C["margen_x_px1080"] + 8, sl["x"] * K) if izq else min(980 - 8, sl["x"] * K)
+        x = max(C["margen_x_px1080"] + 8, sl["x"] * K) if izq else min(1080 - 8, sl["x"] * K)
         t0 = max(tprev, pal[j]["s"] + cfg["offset_s"]); tprev = t0
         out += elemento(r.upper(), cfg["fuente_grande"], fs, x, (sl["base"] + dy) * K, 1 if izq else 3, t0, t_fin,
                         col, cfg["anim"], LAYER0 + k, meta=meta, ancla=pal[j]["s"], rol="grupo")

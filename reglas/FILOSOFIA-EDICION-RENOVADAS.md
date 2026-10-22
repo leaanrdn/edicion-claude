@@ -7,12 +7,12 @@
 
 ## 0. Antes de tocar una renovada: decir con QUÉ SISTEMA (22-10)
 - ⛔⛔ Antes de empezar a editar o hacer cualquier acción sobre una renovada, se le avisa a Leandro en el primer renglón:
-  **«Sistema: VIGENTE»** o **«Sistema: PLAYGROUND»**. Sin ese renglón no se lanza nada.
-- Tanda REAL = VIGENTE. PLAYGROUND = pruebas y mejoras (y lo que Leandro pida probar ahí). → SISTEMA-Y-PROTOCOLO § Sistema con que se trabaja.
+  **«Sistema: VIGENTE»** o **«Sistema: PLAYGROUND»**. Sin ese renglón no se lanza nada. (22-10) no hay más PLAYGROUND: lo acordado va directo al vigente; cada cambio en una rama de git + respaldo en GitHub
+- Tanda REAL = VIGENTE. PLAYGROUND = pruebas y mejoras (y lo que Leandro pida probar ahí). → SISTEMA-Y-PROTOCOLO § Sistema con que se trabaja. (22-10) no hay más PLAYGROUND: lo acordado va directo al vigente; cada cambio en una rama de git + respaldo en GitHub
 
 ## 1. Calidad primero
 - Los videos de la tanda salen BIEN desde el primero, con el VIGENTE; las pruebas (ONE-SHOT, sombras, mediciones) recién
-  DESPUÉS de entregarla. El PLAYGROUND no le quita la GPU a una tanda real. (20-10 «quiero que se garantice calidad desde el primer momento»)
+  DESPUÉS de entregarla. El PLAYGROUND no le quita la GPU a una tanda real. (20-10 «quiero que se garantice calidad desde el primer momento») (22-10) no hay más PLAYGROUND: lo acordado va directo al vigente; cada cambio en una rama de git + respaldo en GitHub
 
 ## 2. Cada video es DISTINTO: la RECETA del primer fragmento
 - **PRIMER FRAGMENTO** = todo lo que va ANTES del cuerpo (el hook entero; no las primeras oraciones ni los 3 s).

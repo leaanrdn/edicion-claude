@@ -160,7 +160,12 @@ def solo_duracion(args, js=False):
             continue
         n_tot += len(bs)
         # tramo de `_broll_extra` con N clips: se mide el largo medio por clip (los cortes internos no están anotados)
-        viol = [b for b in bs if TB.excede((b["t1"] - b["t0"]) / b.get("n", 1), b["clip"])]
+        # 20-10 (Leandro): UN b-roll por video puede estirarse hasta 2,6 s si no hay otra (tope_broll.evaluar_estirado); el resto sigue en 2,2 s
+        ev = {i: (e, av) for i, e, av in TB.evaluar_estirado([(i, (b["t1"] - b["t0"]) / b.get("n", 1), b["clip"]) for i, b in enumerate(bs)])}
+        viol = [b for i, b in enumerate(bs) if i in ev and ev[i][0] == "rojo"]
+        for i, (e, av) in ev.items():
+            if e == "tolerancia":
+                print(f"  ~ {p} {bs[i]['t0']:.2f}-{bs[i]['t1']:.2f} {av} (anotar en el informe)")
         malos += len(viol)
         salida[p] = viol
         for b in viol:

@@ -6,7 +6,7 @@ Recreado el 2026-09-25: el generador original vivía en el scratchpad de la sesi
 `FOUNDER/ALEJO-EDIT/_HISTORIAL.md` 2026-09-25 "cards lejo1": card blanca redondeada, avatar
 circular con inicial sobre color (nunca una foto — evita fabricar la cara de alguien que no
 existe), mensaje bold negro + nombre chico gris debajo, sin timestamp ni contador de likes. Caja
-1000x254 en (40,260) — 92,6% de ancho, top debajo del safe zone de IG (y>=230), bottom por encima
+1000x254 en (40,260) — 92,6% de ancho, top en y=260 (22-10, T1: ya NO hay safe zone de IG; el borde es y=0), bottom por encima
 del nacimiento del pelo (~y=690-780 medido) y muy por debajo del piso del subtítulo (y=1400 desde
 la auditoría 2026-09-25, ver `aplicar_zonas_pip.py`).
 
