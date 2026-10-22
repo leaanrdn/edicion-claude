@@ -297,7 +297,18 @@ def fs_sub(tamano, fuente):
     if str(fuente) == str(mont) or not mont.exists():
         return base
     cap_obj = base / k_ass(str(mont)) * cap_ratio(mont)
-    return round(cap_obj / cap_ratio(fuente) * k_ass(str(fuente)))
+    fs = round(cap_obj / cap_ratio(fuente) * k_ass(str(fuente)))
+    if str(tamano).lower() == "chico":
+        # (22-10 noche, aviso 6ee36c88) el CHICO (63 px de «l») no baja del MÍNIMO COMPENSADO estándar de la tipografía:
+        # Anton 63,3 → 64. Se compara la «l» contra la de Montserrat chico, escalada por mínimo/63.
+        try:
+            import minimo_tipografia as _MT
+            l_obj = asc_px(mont, base / k_ass(str(mont)), "l") * max(1.0, _MT.minimo_px(fuente, "estandar") / 63.0)
+            while asc_px(fuente, fs / k_ass(str(fuente)), "l") < l_obj:
+                fs += 1
+        except Exception:
+            pass
+    return fs
 
 
 FUENTES_TABLA = {"Montserrat ExtraBold": "Montserrat/static/Montserrat-ExtraBold.ttf",
