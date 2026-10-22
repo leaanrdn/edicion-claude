@@ -166,6 +166,8 @@ def armar_items(tdir, pieza):
                           "t0": f.get("t0"), "t1": f.get("t1")})
         if not fases:
             ren = d.get("renglones") if d and isinstance(d.get("renglones"), list) else None
+            if ren is None and d and isinstance(d.get("renglones_texto"), list):    # 22-10 noche: cartel único (texto_pantalla)
+                ren = d["renglones_texto"]
             fases = [{"texto": texto, "renglones": ren, "t0": _num(opts, "--desde"), "t1": _num(opts, "--hasta")}]
         items.append({"nombre": nom, "texto": texto, "estilo": estilo, "opts": opts, "fases": fases,
                       "fs": (d or {}).get("fs"), "video": video, "previo": base,

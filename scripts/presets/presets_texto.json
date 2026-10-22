@@ -40,7 +40,8 @@
                "_fuerza": "29-09 (4ª vuelta) Leandro: «el contraste/sombreado negro un poco más … recuerda que es en relación al umbral contraste texto-fondo» → el halo se ESCALA con `silueta_fuerza` del job (la misma clave de la escalera de qa_contraste_render): bord = round(6·f), blur = round(6·f), opacidad = f. qa_contraste_render elige por pieza el primer peldaño (0,25 · 0,40 · 0,60 · 0,80 · 1,00) que pasa el umbral + UNO más (regla de la casa). Sin medir: 0,80 (bord 5 · 80 %). Lo leen igual presets_texto y subs.py (shadow_style \"preset\")",
                "_origen":"29-09 (3ª vuelta) Leandro: «el contraste/sombreado negro un poco más» → bord 4 → 5, 75 % → 85 % (blur igual). ", "_origen_antes":"«sombra oscura» en la hoja de P1; NO medida en px. 29-09 Leandro (1): «aumentar un poco el contraste… demasiado claro/blanco» → se probó bord 5 · blur 7 · 90 % + sombra corrida 4 px al 55 %; (2) «es demasiado el contraste negro/sombreado negro. ten de referencia lo mismo de los presets, pero subele un poco» → el halo ORIGINAL (bord 3 · blur 6 · 55 %) subido un poco: bord 4 · blur 6 · 75 %, sin sombra corrida. El subtítulo (estilo `presets` de subs.py, shadow_style \"preset\") lleva EXACTAMENTE este mismo halo"},
     "fin": {"cola_s": 0.35, "hueco_max_s": 1.0, "_origen": "Ningún texto tiene animación de salida (todo sale con el corte). Acá sale cuando arranca la palabra siguiente al tramo (si está a <1 s) o 0,35 s después de la última"},
-    "margen_x_px1080": 35,
+    "margen_x_px1080": 0,
+    "_margen_x": "22-10 noche (T1, zona segura FUERA del sistema): era 35 = el margen lateral de la zona segura de IG. Ahora 0 = el borde del cuadro; el código suma el halo (8 px), igual que la derecha (1080 − 8). La lista apilada sin `x_izq` cae al margen del estándar de texto (148, texto_estandar.MARGEN_LATERAL), no al borde",
     "estandar": {
       "chico_cap": 40, "grande_cap": 96,
       "_fecha": "2026-09-28",

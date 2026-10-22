@@ -63,6 +63,9 @@ def evaluar(edit, d0, d1, caja, ratio=RATIO, min_px=MIN_PX, mc=None):
         m = max(m, mc)
     arr_, aba_ = max(0, pelo), max(0, CC.LIMITE_INF - m)
     cy = (caja[1] + caja[3]) / 2
+    s = CC.centro_sidecar(edit, d0, d1)       # 22-10 noche: centro de MAYÚSCULA si el sidecar coincide con lo quemado
+    if s and abs(s["tt"] - caja[1]) <= CC.TOL_SIDECAR and abs(s["tb"] - caja[3]) <= CC.TOL_SIDECAR:
+        cy = s["c"]
     lado = "abajo" if cy > (pelo + m) / 2 else "arriba"
     chico, grande = (arr_, aba_) if lado == "arriba" else (aba_, arr_)
     rojo = grande >= ratio * max(chico, 1) and grande - chico >= min_px

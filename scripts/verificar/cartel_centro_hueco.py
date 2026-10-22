@@ -15,7 +15,10 @@ MIDE (sobre edit/final_txt.mp4 − edit/final.mp4; tramos = carteles de `_edicio
   · CARTEL EN FASES: si un sidecar `edit/final_txt*.json` trae `fases` (texto_pantalla 21-10), se evalúa CADA fase en su ventana
     (aire arriba ≈ abajo, centro X); las fases comparten centro, no alto.
   · aire_arriba = caja.y0 − 0 · aire_abajo = pelo − caja.y1 · hueco = pelo.
-ROJO si |aire_arriba − aire_abajo| > tol (12 px) o el cartel pisa el pelo (aire_abajo < 0). Centro X: se informa (Δ vs 540).
+  · 22-10 noche: el CENTRADO se mide sobre la MAYÚSCULA (1 renglón: línea base − cap/2; 2 renglones: centro del interlineado), no
+    sobre la tinta (acentos, colas g/p/y y sombra la corrían): `centro_cap` del sidecar de texto_pantalla, si su tinta coincide
+    (≤ 24 px) con la caja quemada; Δ = 2·|centro − centro del espacio|. Sidecar viejo/distinto → aires de tinta, como antes.
+ROJO si Δ > tol (12 px) o el cartel pisa el pelo (aire_abajo < 0, por tinta). Centro X: se informa (Δ vs 540).
 Sin cartel / sin cara medible = no aplica (OK con la línea). Estilo `renglon` (titular apilado) no aplica.
 CPU sólo (YuNet + ffmpeg), nada de GPU. Aviso: es una estimación del pelo; un rojo dudoso se confirma con leer_frames.
 """
@@ -134,6 +137,37 @@ def caja_sidecar(edit, f0, f1):
     return (min(tops), max(bots)) if tops else None
 
 
+TOL_SIDECAR = 24     # px: el sidecar vale si su tinta (y + tinta_top/bot) cae a ≤ 24 px de la caja medida en el quemado
+
+
+def centro_sidecar(edit, f0, f1):
+    """22-10 noche: {c: centro de MAYÚSCULA absoluto (y + centro_cap; 2 renglones = el del interlineado), tt, tb: tinta absoluta}
+    del cartel (fase o cartel único) que cubre [f0, f1] según los sidecars final_txt*.json de texto_pantalla; None si es viejo."""
+    for js in sorted(Path(edit).glob("final_txt*.json")):
+        try:
+            sc = json.loads(js.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        fs_ = sc.get("fases") or []
+        cands = fs_ if fs_ else [{**sc, "t0": sc.get("desde") or 0.0, "t1": sc.get("hasta") if sc.get("hasta") is not None else 1e9}]
+        for f_ in cands:
+            if None in (f_.get("y"), f_.get("centro_cap"), f_.get("tinta_top"), f_.get("tinta_bot")):
+                continue
+            if float(f_.get("t0") or 0) < f1 and float(f_.get("t1") if f_.get("t1") is not None else 1e9) > f0:
+                return {"c": f_["y"] + float(f_["centro_cap"]), "tt": f_["y"] + f_["tinta_top"], "tb": f_["y"] + f_["tinta_bot"]}
+    return None
+
+
+def delta_centro(edit, f0, f1, z_top, z_bot, caja_y0, caja_y1, arriba, abajo):
+    """-> (Δ comparable con --tol, cómo se midió). Con sidecar que coincide con lo quemado: Δ = 2·|centro de mayúscula − centro del
+    espacio| (= diferencia de aires medida sobre la mayúscula, sin acentos, colas ni sombra). Si no: |aire arriba − aire abajo| de TINTA."""
+    s = centro_sidecar(edit, f0, f1)
+    if s and abs(s["tt"] - caja_y0) <= TOL_SIDECAR and abs(s["tb"] - caja_y1) <= TOL_SIDECAR:
+        mid = (z_top + z_bot) / 2.0
+        return 2 * abs(s["c"] - mid), f"centro de MAYÚSCULA {s['c']:.0f} vs centro del espacio {mid:.0f}"
+    return abs(arriba - abajo), "centro de la TINTA" + (" (sidecar distinto de lo quemado)" if s else " (sidecar sin centro_cap)")
+
+
 def cv2_bgr(rgb):
     import cv2
     return cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR)
@@ -227,14 +261,15 @@ def main():
                 if _mc is not None:
                     mento = max(mento, _mc)
                 arriba, abajo = cs_[0] - mento, LIMITE_INF - cs_[1]
+                dl, como = delta_centro(edit, f0, f1, mento, LIMITE_INF, cs_[0], cs_[1], arriba, abajo)
                 print(f"   {etq} {f0:g}-{f1:g} s: CARTEL ABAJO · espacio inferior {mento}-{LIMITE_INF} ({LIMITE_INF - mento} px) · "
-                      f"aire arriba {arriba} · abajo {abajo} · Δ{abs(arriba - abajo)} · alto {cs_[1] - cs_[0]}")
+                      f"aire de tinta arriba {arriba} · abajo {abajo} · Δ{dl:.0f} ({como}) · alto {cs_[1] - cs_[0]}")
                 if abajo < 0:
                     rojos.append(f"{f0:g}-{f1:g} s: {etq} (abajo) pasa el límite inferior {LIMITE_INF} ({-abajo} px)")
                 elif arriba < 0:
                     rojos.append(f"{f0:g}-{f1:g} s: {etq} (abajo) pisa el mentón ({-arriba} px)")
-                elif abs(arriba - abajo) > a.tol:
-                    rojos.append(f"{f0:g}-{f1:g} s: {etq} (abajo) no está centrado en el espacio inferior (arriba {arriba} · abajo {abajo} · Δ{abs(arriba - abajo)} > {a.tol})")
+                elif dl > a.tol:
+                    rojos.append(f"{f0:g}-{f1:g} s: {etq} (abajo) no está centrado en el espacio inferior (Δ{dl:.0f} > {a.tol}, {como})")
                 continue
             # 22-10: cartel ÚNICO (sin fases en el sidecar) puesto ABAJO de la cabeza (texto_pantalla --lado auto): se mide contra
             # el espacio mentón↔LIMITE_INF, no contra el hueco del pelo (medir() sólo ve el 60 % de arriba: se mide el cuadro entero).
@@ -249,14 +284,15 @@ def main():
             if _caj and _mn is not None and _caj[1] > _mn:
                 hubo = True
                 arriba, abajo = _caj[1] - _mn, LIMITE_INF - _caj[3]
+                dl, como = delta_centro(edit, f0, f1, _mn, LIMITE_INF, _caj[1], _caj[3], arriba, abajo)
                 print(f"   {etq} {f0:g}-{f1:g} s: CARTEL ABAJO · espacio inferior {_mn}-{LIMITE_INF} ({LIMITE_INF - _mn} px) · "
-                      f"aire arriba {arriba} · abajo {abajo} · Δ{abs(arriba - abajo)} · alto {_caj[3] - _caj[1]}")
+                      f"aire de tinta arriba {arriba} · abajo {abajo} · Δ{dl:.0f} ({como}) · alto {_caj[3] - _caj[1]}")
                 if abajo < 0:
                     rojos.append(f"{f0:g}-{f1:g} s: {etq} (abajo) pasa el límite inferior {LIMITE_INF} ({-abajo} px)")
                 elif arriba < 0:
                     rojos.append(f"{f0:g}-{f1:g} s: {etq} (abajo) pisa el mentón ({-arriba} px)")
-                elif abs(arriba - abajo) > a.tol:
-                    rojos.append(f"{f0:g}-{f1:g} s: {etq} (abajo) no está centrado en el espacio inferior (arriba {arriba} · abajo {abajo} · Δ{abs(arriba - abajo)} > {a.tol})")
+                elif dl > a.tol:
+                    rojos.append(f"{f0:g}-{f1:g} s: {etq} (abajo) no está centrado en el espacio inferior (Δ{dl:.0f} > {a.tol}, {como})")
                 continue
             m = medir(con, sin, f0, f1, min(a.paso, max(0.1, (f1 - f0) / 4)), None, mg)
             if not m:
@@ -267,12 +303,13 @@ def main():
             hubo = True
             arriba, abajo = y0, pelo - y1
             cx = (x0 + x1) / 2
-            print(f"   {etq} {f0:g}-{f1:g} s: hueco {pelo:.0f} px · aire arriba {arriba} · abajo {abajo:.0f} · "
-                  f"Δ{abs(arriba - abajo):.0f} · alto {y1 - y0} · centro X {cx:.0f} (Δ{abs(cx - 540):.0f})")
+            dl, como = delta_centro(edit, f0, f1, 0, pelo, y0, y1, arriba, abajo)
+            print(f"   {etq} {f0:g}-{f1:g} s: hueco {pelo:.0f} px · aire de tinta arriba {arriba} · abajo {abajo:.0f} · "
+                  f"Δ{dl:.0f} ({como}) · alto {y1 - y0} · centro X {cx:.0f} (Δ{abs(cx - 540):.0f})")
             if abajo < 0:
                 rojos.append(f"{f0:g}-{f1:g} s: {etq} PISA el pelo ({-abajo:.0f} px; hueco {pelo:.0f} < alto {y1 - y0}) = NO ENTRA, pregunta 33")
-            elif abs(arriba - abajo) > a.tol:
-                rojos.append(f"{f0:g}-{f1:g} s: {etq} no está centrado en el hueco (arriba {arriba} · abajo {abajo:.0f} · Δ{abs(arriba - abajo):.0f} > {a.tol})")
+            elif dl > a.tol:
+                rojos.append(f"{f0:g}-{f1:g} s: {etq} no está centrado en el hueco (Δ{dl:.0f} > {a.tol}, {como})")
     if rojos:
         for r in rojos:
             print("  ROJO: " + r)

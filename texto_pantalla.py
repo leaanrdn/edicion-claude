@@ -1675,7 +1675,9 @@ if __name__ == "__main__":
                                    "n_renglones": ULTIMOS_RENGLONES,
                                    "rojas": [palabras_f[i - off].strip(".,;:¿?¡!\"«»()…") for i in sorted(rojas_aplicadas) if off <= i < off + nw],
                                    "png": png, "alto": imf.size[1], "ancho": imf.size[0],
-                                   "tinta_top": tinta(imf)[0], "tinta_bot": tinta(imf)[1], "lectura_min_s": round(_lectura_fase(texto_f), 2)})
+                                   "tinta_top": tinta(imf)[0], "tinta_bot": tinta(imf)[1], "lectura_min_s": round(_lectura_fase(texto_f), 2),
+                                   # 22-10 noche: fila del PNG = centro de MAYÚSCULA / del interlineado (lo que miden cartel_centro_hueco y lado_aire)
+                                   "centro_cap": round(centro_cap(imf, fs, a.estilo, ULTIMOS_RENGLONES), 1)})
                 off += nw
             PALABRAS, SIN_ACENTO_AUTO = _PAL0, False
             # posición: MISMO CENTRO para todas las fases (centro-centro del hueco); NO ENTRA = arriba con el aire mínimo
@@ -1686,7 +1688,8 @@ if __name__ == "__main__":
                 print(f"   --y-manual: fases con el tope en y={int(a.y_manual)}")
             elif pelo_h is not None:
                 if alto_max + 2 * AIRE_MIN <= pelo_h:
-                    for f_ in fases_info: f_["y"] = int(round((2 * z0_h + pelo_h - f_["tinta_top"] - f_["tinta_bot"]) / 2))   # centro de la TINTA = centro del espacio
+                    # 22-10 noche: centro de MAYÚSCULA (2 renglones: del interlineado) = centro del espacio (antes: centro de la TINTA)
+                    for f_ in fases_info: f_["y"] = int(round(z0_h + pelo_h / 2.0 - f_["centro_cap"]))
                 else:
                     no_entra = True
                     for f_ in fases_info: f_["y"] = z0_h + AIRE_MIN - f_["tinta_top"]
@@ -1787,6 +1790,8 @@ if __name__ == "__main__":
         Path(a.out).with_suffix(".json").write_text(_j.dumps(
             {"fs": fs, "asc_px": round(asc_px(_ttf_p, fs), 1), "sub_px": round(sub_px, 1) if sub_px else None,
              "estilo": a.estilo, "texto": a.texto, "renglones": ULTIMOS_RENGLONES,
+             # 22-10 noche: los renglones RENDERIZADOS (cartel_caracteres los cuenta; sin esto los deducía del video y fallaba)
+             "renglones_texto": list(ULTIMAS_LINEAS) if ULTIMAS_LINEAS else None,
              "y": y, "alto": im.size[1], "tinta_top": tinta(im)[0], "tinta_bot": tinta(im)[1],
              "hueco": ({"pelo": hueco["pelo"], "fuente": hueco["fuente"], "muestras": hueco["n"],
                         "lado": hueco["lado"], "z0": hueco["z0"], "z1": hueco["z1"],
@@ -1794,7 +1799,9 @@ if __name__ == "__main__":
              "no_entra": no_entra1,
              "split": a.split is not None, "split_y": a.split, "desde": a.desde, "hasta": a.hasta,     # T3: el sub se oculta mientras está el cartel
              "ancho_pct": round(100 * (im.size[0] if ESTILOS[a.estilo][0] is not None else (tinta_x(im)[1] - tinta_x(im)[0])) / W, 1),
-             "cap_px": round(cap_px(fs, a.estilo), 1)}, ensure_ascii=False), encoding="utf-8")
+             "cap_px": round(cap_px(fs, a.estilo), 1),
+             # 22-10 noche: fila del PNG = centro de MAYÚSCULA / del interlineado (lo que miden cartel_centro_hueco y lado_aire)
+             "centro_cap": round(centro_cap(im, fs, a.estilo), 1)}, ensure_ascii=False), encoding="utf-8")
     except Exception as _ex:
         print(f"   ~ sidecar del cartel no escrito: {_ex}")
     if a.video and not a.solo_plan:
