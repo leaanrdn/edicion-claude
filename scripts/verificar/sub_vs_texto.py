@@ -76,10 +76,20 @@ def ventanas_texto(tanda, ad, edit, ev):
         d, h = re.search(r"--desde\s+([\d.]+)", o), re.search(r"--hasta\s+([\d.]+)", o)
         es = re.search(r"--estilo\s+(\S+)", o)
         estilo = c.get("estilo") or (es.group(1) if es else "blanca")
-        if d and h and estilo in CON_FONDO:
+        # 22-10 noche (T3): cartel en PANTALLA DIVIDIDA (`--split`) = SIN sub mientras está, con o sin fondo (no hay exención)
+        split = bool(re.search(r"--split\b", o)) or bool(c.get("split"))
+        if d and h and estilo in CON_FONDO and not split:
             EXENTOS.append(f"cartel {estilo} «{c.get('texto')}» {float(d.group(1)):.2f}-{float(h.group(1)):.2f} s")
         elif d and h:
-            v.append((round(float(d.group(1)) * FPS), round(float(h.group(1)) * FPS), f"cartel «{c.get('texto')}»"))
+            v.append((round(float(d.group(1)) * FPS), round(float(h.group(1)) * FPS),
+                      f"cartel{' en SPLIT' if split else ''} «{c.get('texto')}»"))
+    for js in sorted(Path(edit).glob("final_txt*.json")):     # 22-10 noche: sidecar de texto_pantalla con `split: true`
+        try:
+            sc = json.loads(js.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            continue
+        if sc.get("split") and sc.get("desde") is not None and sc.get("hasta") is not None:
+            v.append((round(float(sc["desde"]) * FPS), round(float(sc["hasta"]) * FPS), f"cartel en SPLIT «{sc.get('texto')}» ({js.name})"))
     for r in pieza.get("rotulos") or []:
         if "desde" in r and "hasta" in r:
             v.append((round(float(r["desde"]) * FPS), round(float(r["hasta"]) * FPS), f"rótulo «{r.get('texto')}»"))

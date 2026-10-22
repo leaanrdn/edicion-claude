@@ -186,6 +186,7 @@
 `scripts/verificar/cartel_caracteres.py` · [ruta]
 - uso: cartel_caracteres.py — GATE (PLAYGROUND, 22-10 noche): TODO texto que NO es subtítulo (cartel / texto en pantalla) cumple el estándar de caracteres, …
 - flags: tanda · pieza · --json · --sin-video · --cuadros V
+- ⚠ (22-10 noche, COORDINADOR) `cartel_caracteres` ROJO «25 car. en 1 renglón» con un cartel ÚNICO de 3 renglones («calce 0,0 %», mayúscula 46 …
 
 ### cartel_centro_hueco.py
 `scripts/verificar/cartel_centro_hueco.py` · **.venv-voz** · [ruta]

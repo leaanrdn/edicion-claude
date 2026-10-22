@@ -1,0 +1,11 @@
+{
+ "fecha": "22-10",
+ "quien": "Leandro",
+ "cita": "10- el cartel negro de ese tamaño en antes SI me gusta, el negro también (puedes tener en cuenta los espacios). Dejalos como variantes, es decir no hay fijos, entre esos dos nomás. ME GUSTA TU RECOMENDACION",
+ "reglas_archivo": "reglas/SUBS-CARTELES-OVERLAYS.md",
+ "reglas_seccion": "## ⛔⛔ CARTEL: tamaño por CARACTERES DEL RENGLÓN MÁS LARGO (22-10)",
+ "reglas_texto": "⛔⛔ (22-10 noche, Leandro, punto 10 de DECISIONES-H59-H60) CARTEL CON FONDO (NEGRA y similares) = DOS VARIANTES de tamaño, ninguna fija; se elige por video según el ESPACIO: (A) la CAJA entera al 75 % del ancho; (B) COMPACTA = la de H59 ad5 «Tapa el zumbido, pero NO lo BAJA»: letra del renglón más largo ≈56 % del ancho (±3), mayúscula ≈50-58 px, caja ≈64 %. Las dos con: palabra de acento en ROJO siempre en MAYÚSCULA, un solo color de acento por video (cartel incluido), centro del hueco techo↔pelo (o barbilla↔piso), puede pisar el pelo, nunca la frente. Generar B: `texto_pantalla.py --ancho-pct-renglon 56`. Control: `cartel_caracteres.py` acepta las dos (B sale «variante COMPACTA»).",
+ "skills": ["renovacion", "composicion"],
+ "skill_texto": "(22-10 noche) Cartel con fondo: 2 variantes sin fija, según el espacio — caja al 75 % o COMPACTA (letra ≈56 %, como H59 ad5; `--ancho-pct-renglon 56`). Roja siempre en MAYÚSCULA, nunca la frente.",
+ "recordatorio": "Cartel con fondo: caja al 75 % o COMPACTA (letra ≈56 %, H59 ad5), se varía según el espacio; roja en MAYÚSCULA (Leandro 22-10 noche)."
+}

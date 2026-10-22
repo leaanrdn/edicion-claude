@@ -58,7 +58,9 @@ Es el reemplazo declarativo del `edit_rNN.sh` escrito a mano: lo que antes viví
 script de una tanda, acá es data que el orquestador lee.
 
     {
-      "_default": { "estilo": "montserrat2", "mv": 470, "fx": "--every 0 --solo-apertura" },   (20-10: NUNCA luz; ver fx_default.py)
+      "_default": { "estilo": "montserrat2", "fx": "--every 0 --solo-apertura" },   (20-10: NUNCA luz; ver fx_default.py)
+      (22-10 noche: sin `"mv": 470` por defecto — la altura del sub sale de la cara MEDIDA (`mv_zonas`); `mv` va
+       sólo si se declara a mano; sin ninguna de las dos, subs.py da ROJO)
       "ad3": { "guion": "guiones/R61-LUNES/mentra-r61-lunes-10.md", "n": 3,
                "karaoke": true, "cartel": "EL PITIDO NO SE TAPA",
                "cartel_opts": "--banda arriba --desde 0 --hasta 3.0" }
@@ -623,7 +625,9 @@ def cmds_pieza(paso, tanda, folder, cfg, o, rehacer_job, dry=False):
                 "_comentario": f"{tanda.name}-{folder} — VO sobre b-roll. Este job SÓLO alimenta subs.py; av_nosubs.mp4 "
                                "+ timeline.json los escribe build_av.py con el storyboard.json de la pieza. `music` "
                                "va sólo para cortes_al_compas (subs.py no la usa; la mezcla es de build_av).",
-                "estilo": str(cfg.get(folder, "estilo", "montserrat2")), "mv": cfg.get(folder, "mv", 470),
+                "estilo": str(cfg.get(folder, "estilo", "montserrat2")),
+                # 22-10 noche: `mv` sólo si _edicion.json lo declara (sin altura medida/declarada = ROJO en subs.py)
+                **({"mv": cfg.get(folder, "mv")} if cfg.get(folder, "mv") is not None else {}),
                 "proper": ["mentra"], "concepts": ["tinnitus"], "shadow_style": "silueta",
                 # `"silueta_fuerza"` en _edicion.json: lo que pide `qa_contraste_render` en rojo (escala 0-1)
                 **({"silueta_fuerza": _sf} if _sf else {}),
@@ -822,6 +826,7 @@ def cmds_pieza(paso, tanda, folder, cfg, o, rehacer_job, dry=False):
             # se perdían las zonas puestas a mano. Las FIJAS van en `_edicion.json` de la pieza: `"mv_zonas":
             # [[t0, t1, mv], …]` y se copian acá; donde se superponen con las del job, mandan ellas.
             reaplicar_mv_zonas(job, cfg, folder)
+            ocultar_sub_carteles(job, cfg, folder)     # 22-10 noche: cartel sin fondo / en split = sin sub mientras está
         cs = [py(SKILL / "subs.py", str(job)) + o.get("subs", [])]
         if cfg.get(folder, "estilo") == UGC_DINAMICO:
             # ⛔ UGC-DINÁMICO (Leandro 28-09): toda la pieza con presets. Antes de quemar, el gate: el job
@@ -1000,7 +1005,7 @@ def init_cfg(tanda, cfg, piezas, dry):
         print(f"!! {dst} ya existe — no se pisa. Editalo a mano.")
         return 1
     d = {"_default": {"guion": "guiones/R<NN>-<DIA>/mentra-r<nn>-<dia>-10.md",
-                      "estilo": "montserrat2", "mv": 470,
+                      "estilo": "montserrat2",      # 22-10 noche: sin `mv` (la altura sale de la cara medida)
                       "fx": _fxd.FX_NUEVO}}     # 20-10: sin luces (reglas/TRANSICIONES-RITMO-SONIDO.md § Luz: dónde va)
     for p in piezas:
         e = {"n": num_de(p)}
@@ -1119,6 +1124,38 @@ def reaplicar_mv_zonas(job, cfg, folder):
         return False
     print(f"   mv_zonas: {len(fijas)} fija(s) de _edicion.json copiadas al job (mandan sobre las de split_aroll)")
     jj["mv_zonas"] = nuevo
+    Path(job).write_text(json.dumps(jj, ensure_ascii=False, indent=1), encoding="utf-8")
+    return True
+
+
+CARTEL_CON_FONDO = {"blanca", "invertida", "tintada", "amarillo", "roja", "verde", "negra", "amarilla"}   # = sub_vs_texto.CON_FONDO
+
+
+def ocultar_sub_carteles(job, cfg, folder):
+    """22-10 noche: antes de subs, cada cartel de `_edicion.json` que NO va con subtítulo (sin fondo, o en PANTALLA DIVIDIDA `--split`
+    con o sin fondo) suma su ventana [--desde, --hasta] a `job.ocultar_sub` (antes se escribía a mano y `sub_vs_texto` daba ROJO).
+    Los carteles CON fondo fuera de split siguen yendo con el sub (18-10). No quita ventanas que el job ya trae."""
+    cv = cfg.get(folder, "cartel")
+    lista = cv if isinstance(cv, list) else ([{"texto": cv, "opts": cfg.get(folder, "cartel_opts") or ""}] if cv else [])
+    vent = []
+    for c in lista:
+        o = str((c or {}).get("opts", "")) if isinstance(c, dict) else ""
+        d, h = re.search(r"--desde\s+([\d.]+)", o), re.search(r"--hasta\s+([\d.]+)", o)
+        es = re.search(r"--estilo\s+(\S+)", o)
+        estilo = c.get("estilo") or (es.group(1) if es else "blanca")
+        split = bool(re.search(r"--split\b", o)) or bool(c.get("split"))
+        if d and h and (split or estilo not in CARTEL_CON_FONDO) and estilo != "renglon":
+            vent.append([round(float(d.group(1)), 3), round(float(h.group(1)), 3)])
+    if not vent or not Path(job).exists():
+        return False
+    jj = json.loads(Path(job).read_text(encoding="utf-8"))
+    ya = [[float(a_), float(b_)] for a_, b_ in (jj.get("ocultar_sub") or [])]
+    faltan = [v for v in vent if not any(a_ <= v[0] + 0.01 and b_ >= v[1] - 0.01 for a_, b_ in ya)]
+    if not faltan:
+        return False
+    jj["ocultar_sub"] = sorted(ya + faltan)
+    print(f"   ocultar_sub: {len(faltan)} cartel(es) sin fondo / en split sin subtítulo mientras están: "
+          + ", ".join(f"{a_:g}-{b_:g} s" for a_, b_ in faltan))
     Path(job).write_text(json.dumps(jj, ensure_ascii=False, indent=1), encoding="utf-8")
     return True
 

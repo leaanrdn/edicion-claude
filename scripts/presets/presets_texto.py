@@ -880,8 +880,9 @@ def _lista_apilada(pal, textos, spec, cfg, t_fin, meta):
     """P35: lista a la IZQUIERDA, arriba, un renglón por ítem 0,22 s antes de su palabra; se acumulan."""
     if not textos: textos = [_txt(pal, sg, True, sin_funcional_inicial=True) for sg in segmentos(pal)]
     ren = anclar([r.upper() for r in textos], pal); col = color(spec, cfg); out = []; tprev = -1
-    # 28-09: + el halo (bord 3 + blur 6 ≈ 8 px) → lo que se PINTA arranca en x 35 (safe zone), no en 27
-    x = spec.get("x_izq") or (C["margen_x_px1080"] + 8)   # 07-10: x_izq = margen del estándar de texto (148 px)
+    # 22-10 noche (zona segura fuera): sin `x_izq` = el margen del estándar de texto (148 px, texto_estandar.MARGEN_LATERAL),
+    # nunca menos que el borde + halo (margen_x_px1080 + 8); antes caía en 35 + 8 = la zona segura de IG
+    x = spec.get("x_izq") or max(148, C["margen_x_px1080"] + 8)   # 07-10: x_izq = margen del estándar de texto (148 px)
     f = cfg["fuente_grande"]; ult = None; capa = LAYER0
     for k, (r, j) in enumerate(ren):
         cap = cfg["caps"][min(k, len(cfg["caps"]) - 1)]

@@ -83,7 +83,13 @@ def main(raiz, aplicar):
         pre = d / "edit" / "av_nosubs.mp4"
         if not pre.exists():
             print(f"{d.name:<10}  (sin av_nosubs.mp4 — construí el prebase primero)"); continue
-        m = medir(pre, job.get("mv", 470))
+        # 22-10 noche: sin 470 inventado — `mv` del job o la 1.ª zona medida (`mv_zonas`)
+        mv = job.get("mv")
+        if mv is None:
+            mv = next((z[2] for z in (job.get("mv_zonas") or []) if len(z) > 2 and z[2] is not None), None)
+        if mv is None:
+            print(f"{d.name:<10}  (job sin `mv` ni `mv_zonas`: altura del sub sin medir)"); continue
+        m = medir(pre, mv)
         if not m:
             print(f"{d.name:<10}  (no pude leer frames)"); continue
         luma, desv, sat = m
