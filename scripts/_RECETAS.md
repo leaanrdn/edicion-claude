@@ -2,7 +2,7 @@
 
 > `python scripts/sistema/recetas.py --escribir` lo regenera. Antes de leer el CÓDIGO de un script para saber sus flags, buscar acá (`grep -A6 '### nombre.py' scripts/_RECETAS.md`). Ruta `SK/` = `~/.claude/skills/`. Intérprete: `"/c/Program Files/Python312/python.exe"` salvo **.venv-voz** (`.venv-voz/Scripts/python.exe`); siempre con `PYTHONUTF8=1`. [ruta] = lo corre `editar.py` o `cierre_pieza.py` (no hace falta llamarlo a mano). «⚠» = fila de IMPREVISTOS.md que lo nombra (síntoma → acción). En flags, `V` = un valor, `V…` = varios; `(…)` = comienzo de su `--help`. Config/timeline/texto de una pieza: `scripts/estado/pieza_info.py <T> <p>`.
 
-**Índice (165):** actividad_proyecto · aire_bloques · aislar_voz · alfa_parpadeo · alinear_modos_a_subs · analizar_musica · anclar_bloques · aplicar_cards_reales · aplicar_zonas_pip · armar_job · auditoria_broll · autocorregir · bajar_aroll_titular · boca_cuadros · bordes_broll · broll_map · broll_reuso_founder · broll_vs_reglas · build · build_av · cadencia_clip · caja_sobre_aroll · caja_sub_y · capa_vs_persona · card_comentario · cards_detras · cards_escalonadas · cards_presentes · cartel_auto · cartel_chat · cartel_hook_una_altura · cierre_pieza · coherencia · cola_actualizar · comparar_rvm_matanyone · congelar_hook · contraste_capa · cortes_al_compas · costo_edicion_tanda · costura_degrade · cuadro_intruso · delta_split · diagnostico_rojo · dif_tramo · dudosos_a_cuadros · edicion_vs_referencia · editar · elegir_musica · energia_ventana · entregar · espacio_libre · estado_reno · estado_tanda · estilo_texto_referencia · estructura_referencia · etapa_pieza · eval_elegir_broll · extender_caja_cabeza · fin_de_toma · final_sinmusica · flecha_circulo · frase_por_plano · fuentes_estilo · fx_default · fx_pass · hoja_broll · hook_mas_cuerpo · hook_pip_founder · huecos_broll · iconos_tachados · identificar_musica · inicio_de_toma · insert_oido · insert_pantalla_completa · insert_recuadro · intentos_repetidos · leer_entregable · leer_frames · limpiar_comentarios · linea_de_tiempo · lista_carteles · mapear_pieza · marco_pip · matte_matanyone · matte_pip · matte_remap · medir_altura_letra · medir_piso · medir_zoom · micro_plano · musica_cambiar · musica_referencias · musica_sin_aroll_ref · ocultar_sub_huerfano · orientacion_toma · pagina_auditoria_broll · parchar_job · parche_fv4_ventana · parche_integridad · parche_ventana · parche_vs_completo · pausa_sfx · pausas_audio · pegar_comentario · pegar_hook_solovoz · pieza_info · ping_gemini · placas_color · planos_a_cuadros · prefijo_sufijo · preset_abajo_mayus · qa_caption_face · qa_clips_generados · qa_contraste_render · qa_cortes · qa_final_video · qa_orden_bloques · qa_subs_guion · quitar_tramo · rearmar_hook_founder · recomponer_verdes · recortar_cabeza · recortar_tramos_vo · remap_compose · remap_cuadros · remap_tiempos · render_ugc · renombrar_comentarios · renombrar_tanda · rotulo_dia · ruido_ventana · sfx_retoques · slideshow_sin_voz · snap_broll_cortes · sonido_broll · split_aroll · split_founder · sub_un_renglon · sub_vs_cabeza_pip · sub_vs_texto · subs · subs_vs_guion · subs_zona · suggest_broll · tamano_texto · test_cortes · texto_pantalla · texto_vs_cara_final · tiempos_founder · tipografia_referencia · tomas_founder · tono_planos · tono_seco · tramos_minipausa · transcribir · transcribir_vo · ugc_dinamico · ver_freeze · verdes_tras_build · verificar_render · vistos_pendientes · voz_escondida · voz_fv4_en_base · voz_recortada · zoom_tramos
+**Índice (175):** actividad_proyecto · aire_bloques · aislar_voz · alfa_parpadeo · alinear_modos_a_subs · analizar_musica · anclar_bloques · aplicar_cards_reales · aplicar_zonas_pip · armar_job · aroll_escala · auditoria_broll · autocorregir · bajar_aroll_titular · boca_cuadros · bordes_broll · broll_map · broll_reuso_founder · broll_vs_reglas · build · build_av · cadencia_clip · caja_sobre_aroll · caja_sub_y · capa_vs_persona · card_comentario · cards_detras · cards_escalonadas · cards_presentes · cartel_auto · cartel_caracteres · cartel_centro_hueco · cartel_chat · cartel_hook_una_altura · cartel_lado_aire · cierre_pieza · coherencia · cola_actualizar · comparar_rvm_matanyone · congelar_hook · contraste_capa · cortes_al_compas · costo_edicion_tanda · costura_degrade · cuadro_intruso · delta_split · diagnostico_rojo · dif_tramo · dudosos_a_cuadros · edicion_vs_referencia · editar · elegir_musica · energia_ventana · entregar · espacio_libre · estado_reno · estado_tanda · estilo_texto_referencia · estructura_referencia · etapa_pieza · eval_elegir_broll · extender_caja_cabeza · fin_de_toma · final_sinmusica · flecha_circulo · frase_por_plano · fuentes_estilo · fx_default · fx_pass · hoja_broll · hook_mas_cuerpo · hook_pip_founder · huecos_broll · iconos_tachados · identificar_musica · inicio_de_toma · insert_cerca · insert_oido · insert_pantalla_completa · insert_recuadro · intentos_repetidos · interlineado_cartel · karaoke_vs_kbold · leer_entregable · leer_frames · limpiar_comentarios · linea_de_tiempo · lista_carteles · mapear_pieza · marco_pip · matte_matanyone · matte_pip · matte_remap · medir_altura_letra · medir_piso · medir_zoom · micro_plano · musica_cambiar · musica_referencias · musica_sin_aroll_ref · ocultar_sub_huerfano · orientacion_toma · pagina_auditoria_broll · parchar_job · parche_fv4_ventana · parche_integridad · parche_ventana · parche_vs_completo · pausa_sfx · pausas_audio · pegar_comentario · pegar_hook_solovoz · pelo_aroll · pieza_info · ping_gemini · placas_color · planos_a_cuadros · prefijo_sufijo · preset_abajo_mayus · qa_caption_face · qa_clips_generados · qa_contraste_render · qa_cortes · qa_final_video · qa_orden_bloques · qa_subs_guion · quitar_tramo · rearmar_hook_founder · recomponer_verdes · recortar_cabeza · recortar_tramos_vo · remap_compose · remap_cuadros · remap_tiempos · render_ugc · renombrar_comentarios · renombrar_tanda · rotulo_dia · ruido_ventana · sfx_retoques · slideshow_sin_voz · snap_broll_cortes · sonido_broll · split_aroll · split_founder · sub_un_renglon · sub_vs_cabeza_pip · sub_vs_texto · subs · subs_vs_guion · subs_zona · suggest_broll · tamano_texto · test_cortes · texto_min_vs_sub · texto_pantalla · texto_vs_cara_final · tiempos_founder · tinnitus_en_clip · tipografia_referencia · tomas_founder · tono_planos · tono_seco · tramos_minipausa · transcribir · transcribir_vo · ugc_dinamico · ver_freeze · verdes_tras_build · verificar_render · vistos_pendientes · voz_escondida · voz_fv4_en_base · voz_recortada · zoom_tramos
 
 ### actividad_proyecto.py
 `scripts/estado/actividad_proyecto.py` · [ruta]
@@ -61,8 +61,14 @@
 ### armar_job.py
 `armar_job.py` · [ruta]
 - uso: Arma el `edit/job.json` de un a-roll desde cero, mapeando los clips POR DIÁLOGO. python armar_job.py <carpeta del CREATIVO: …/VIE7/ad3> <guion.md> <N…
-- flags: --estilo --karaoke --music --mv --sin-transiciones
+- flags: --estilo --karaoke --music --mv --sin-transiciones --sub-tamano
 - ⚠ Los takes salen sin `fin_por_guion` ni `tail` → `scripts/verificar/parchar_job.py <tanda> <piezas…> --cortes`. ⛔ No re-correr `armar_job`: …
+
+### aroll_escala.py
+`scripts/verificar/aroll_escala.py` · [ruta]
+- uso: aroll_escala.py — GATE del cierre NO DECLARABLE (21-10, Leandro, H36 ad1: «ERROR DE ENCUADRE, NO DEBE IR JAMAS»). python scripts/verificar/aroll_esca…
+- flags: tanda · pieza · --split V
+- ⚠ (21-10, COORDINADOR+HERRAMIENTA) Founder ACHICADO (0,88) con borde blureado/espejado alrededor: H36 ad1, ad7, H45 ad8 (`split.json` `"titul…
 
 ### auditoria_broll.py
 `scripts/verificar/auditoria_broll.py`
@@ -103,7 +109,7 @@
 `scripts/banco/broll_reuso_founder.py` · [ruta]
 - uso: Gate: ningun b-roll ya usado en OTRO proyecto FOUNDER (ni en otra pieza de la misma renovada). NO declarable (11-10). Uso: python scripts/banco/broll…
 - flags: --help --libres --n
-- ⚠ (16-10, HERRAMIENTA) Tras renombrar la carpeta de una tanda con el TIPO (`H29` → `H29-REF`, `FOUNDER-H39` → `FOUNDER-H39-FIN-DE-ANIO`) `est…
+- ⚠ (21-10, EDITOR) H36 ad10 rojo `broll_reuso_founder` por un pitido (3D_ear_with_blood_flow) ya usado en otro FOUNDER; k-bold+karaoke heredad…
 
 ### broll_vs_reglas.py
 `scripts/verificar/broll_vs_reglas.py` · [ruta]
@@ -176,6 +182,17 @@
 - flags: tanda · pieza · --aplicar · --ref V · --texto V · --base V · --paso V · --margen V · --ref-hasta V · --fps V · --tolerancia V
 - ⚠ (16-10) Cartel del hook partido en 2 alturas (R75-H19 ad5) y `cartel_auto` «chocaba consigo mismo» (ad6) → gate `cartel_hook_una_altura` (N…
 
+### cartel_caracteres.py
+`scripts/verificar/cartel_caracteres.py` · [ruta]
+- uso: cartel_caracteres.py — GATE (PLAYGROUND, 22-10 noche): TODO texto que NO es subtítulo (cartel / texto en pantalla) cumple el estándar de caracteres, …
+- flags: tanda · pieza · --json · --sin-video · --cuadros V
+
+### cartel_centro_hueco.py
+`scripts/verificar/cartel_centro_hueco.py` · **.venv-voz** · [ruta]
+- uso: cartel_centro_hueco.py — GATE del cierre NO DECLARABLE (21-10, Leandro: «POSICIÓN DEL CARTEL = CENTRO-CENTRO del HUECO»). .venv-voz/Scripts/python.ex…
+- flags: tanda · pieza · --tol V · --paso V · --verbose
+- ⚠ (22-10) Leandro (22-10 noche): «la zona segura la tenés que remover de todo el sistema»; muestras y gates seguían usando 230-1460. → Invent…
+
 ### cartel_chat.py
 `scripts/componer/cartel_chat.py`
 - uso: cartel_chat.py — carteles TIPO CHAT de una réplica (R69-c2, 04-10): caja blanca redondead…
@@ -185,13 +202,18 @@
 `scripts/verificar/cartel_hook_una_altura.py` · [ruta]
 - uso: cartel_hook_una_altura.py — GATE del cierre (16-10, R75-H19 ad5/ad6): el cartel del HOOK queda en UNA sola altura. python scripts/verificar/cartel_ho…
 - flags: tanda · pieza · --sin-video · --cfg-json V · --tol-y V · --tol-x V
-- (22-10) Con ≥2 `final_txt*.json` SIN fondo (estilo sombra/contorno) NO compara los `--y-manual` declarados: compara el CENTRO y medido del sidecar (`y + (tinta_top+tinta_bot)/2`) con `--tol-y`. Sin flags nuevos.
 - ⚠ (16-10) Cartel del hook partido en 2 alturas (R75-H19 ad5) y `cartel_auto` «chocaba consigo mismo» (ad6) → gate `cartel_hook_una_altura` (N…
+
+### cartel_lado_aire.py
+`scripts/verificar/cartel_lado_aire.py` · **.venv-voz** · [ruta]
+- uso: cartel_lado_aire.py — GATE del cierre NO DECLARABLE (22-10, Leandro «ESTA ES CLAVE»): el CARTEL / texto en pantalla va del LADO DE LA CABEZA CON MÁS …
+- flags: tanda · pieza · --ratio V · --min-px V · --paso V · --json
+- ⚠ (22-10) Leandro (22-10 noche): «la zona segura la tenés que remover de todo el sistema»; muestras y gates seguían usando 230-1460. → Invent…
 
 ### cierre_pieza.py
 `scripts/verificar/cierre_pieza.py` · [ruta] · ⚠ --help salió 2
 - uso: cierre_pieza.py — UN comando, TODOS los controles de cierre de una pieza ya editada. python scripts/verificar/cierre_pieza.py <TANDA> <pieza> python …
-- flags: --ass --base --cambio --cuts --desde --edit --en --etapa --every --hasta --ignorar --luz --min-sep --musica-offset --nuevo --pisa-pelo --salvo --sin-caja --sin-estandar --solo-apertura --solo-duracion --ventana --video --viejo --vo
+- flags: --ass --base --cambio --cuts --desde --edit --en --etapa --every --hasta --ignorar --legacy --luz --max --min-sep --musica-offset --nuevo --pisa-pelo --salvo --sin-caja --sin-estandar --solo-apertura --solo-duracion --ventana --video --viejo --vo
 - ⚠ (08-10) Frase dicha 3 veces entregada con los 3 intentos y todo en verde (R4-MADRE ad2 03: «y a los 3 meses te preguntan…») → transcribir p…
 
 ### coherencia.py
@@ -279,7 +301,7 @@
 `editar.py` · [ruta]
 - uso: editar.py — ORQUESTADOR de la ruta de edición a-roll. Corre la secuencia de `RUNBOOK-EDITAR-ADN.md` sobre una pieza o una tanda entera, resolviendo s…
 - flags: --ambiente-db --aplicar --cerro --cuts-from-timeline --desde --directo --dry --estado --estilo --forzar-candado --fs --guardar-mv --guion --hasta --help --init --job --karaoke --music --mv --opts --out --out-video --paso --pieza --plan --rehacer-job --robles --saltear --saltos-luz --seguir --sin-ambiente --sin-autocorregir --sin-etapas --sin-test-cortes --sin-tinnitus --solo --tinnitus-db --ventana --verbose --verificar --video --vo --vueltas --y
-- ⚠ (20-10) No hay tiempos por paso de una tanda (`_tiempos.jsonl` vacío, logs de `_logs/` pisados y sin hora) → registro automático (`registro…
+- ⚠ (21-10, EDITOR) H36 ad10 rojo `broll_reuso_founder` por un pitido (3D_ear_with_blood_flow) ya usado en otro FOUNDER; k-bold+karaoke heredad…
 
 ### elegir_musica.py
 `scripts/musica/elegir_musica.py`
@@ -303,15 +325,7 @@
 `scripts/verificar/espacio_libre.py` · **.venv-voz**
 - uso: espacio_libre.py — ¿DÓNDE entra un cartel en un tramo? Bandas verticales libres de cabeza+cuello (de TODAS las personas en cuadro) y de las capas ya …
 - flags: video · --sin-capas V · --desde V · --hasta V · --paso V · --x V · --margen V · --min-area V · --sin-caja V
-- ⚠ (04-10 R68-ad1) `capa_vs_persona` ROJO −166 px con el cartel sobre el PECHO de la persona de arriba de un SPLIT («cabeza+cuello y 362-950»)…
-
-### reporte_estado.py
-`scripts/estado/reporte_estado.py [H36 H45 …] [--sin-preview]`
-- uso: ESTADO en markdown (21-10): una tabla por renovada (hooks adN + cuerpos del registro) pieza · estado · video (último -vK de FINAL CLAUDE, link `_PREVIEW` con sonido) · qué falta; debajo, docs PDF/.md de `PRODUCCIÓN/H<NN>*`. Sin args = «Para editar» de `RENOVADAS-REGISTRO.md`. 0 tokens. ⚠ nombres sin -vK pueden ser espejos viejos (se prefiere siempre -vK); «espera clips de Flow» sale de los `## ` del `*BROLL*.md`.
-
-### estado_pdf.py
-`python scripts/estado/estado_pdf.py H36 H45 H46 H49 --notas ../ESTADO-FOUNDER-NOTAS.md --out ../ESTADO-FOUNDER [--titulo "…"]`
-- uso: (21-10, Leandro: «un pdf del estado, y lo vas actualizando… con los links») el ESTADO como PDF FIJO en `Downloads/` + `.md` gemelo. Base = `reporte_estado.py`; las NOTAS (las escribe el coordinador): lo de antes de la 1.ª fila de tabla va ARRIBA (en curso, preguntas a Leandro); cada fila `| H36 ad1 | estado | video | qué falta |` PISA esa pieza (celda vacía = queda la del reporte). Links del PDF = `file:///` absolutos (se abren desde el visor). ⛔ ACTUALIZARLO cada vez que una pieza cambia de estado (entrega, frena, Leandro responde) y en cada «estado?»: editar las notas → re-correr → en el chat, el link `[ESTADO-FOUNDER.pdf](../ESTADO-FOUNDER.pdf)`. Edge headless, sin librerías.
+- ⚠ (22-10) insert flotante al fondo del cuadro, lejos de la cabeza (H46 ad9: ~400 px de hueco) → y por espacio_libre.py (cuello+sub+35); autom…
 
 ### estado_reno.py
 `scripts/estado/estado_reno.py`
@@ -362,7 +376,7 @@
 `scripts/componer/final_sinmusica.py` · [ruta]
 - uso: final_sinmusica.py — genera `<pieza>/edit/final_sinmusica.mp4` (entregable con la VOZ FV4 sola, sin música). python scripts/componer/final_sinmusica.…
 - flags: tanda · pieza · --out V · --seco · --forzar
-- ⚠ (18-10, COORDINADOR) H39 ad3: `final_sinmusica.mp4` 4,17 s y el hook entregado 5,0 s (el docx pide 1 s de silencio tras la frase, cuadros e…
+- ⚠ (22-10, editor) Medir gráficos/cards de H59/H60 entregados: `FINAL CLAUDE/FOUNDER-H59-RENOVADA-3-adN.mp4` no existe (la carpeta `FOUNDER-H5…
 
 ### flecha_circulo.py
 `scripts/componer/flecha_circulo.py`
@@ -411,14 +425,10 @@
 - ⚠ `hook_pip_founder` da 2 CUADRO INTRUSO a mitad de un fondo (no en un t1) que NO se van cambiando de clip/`in`; el `av_nosubs` original da 0…
 
 ### huecos_broll.py
-`scripts/verificar/huecos_broll.py`
-- uso: huecos_broll.py — ¿dónde corre el talking-head SOLO más de N s? (Leandro 29-09, FOUNDER G…
-- flags: edit [pieza] · --max V (default 3.0 desde 21-10) · --video V (ignorado) · --legacy (modelo viejo, TH solo, usar --max 5)
-- ⭐ 21-10 «cada 3 s de a-roll FULL pasa algo» (FOUNDER; gate NO declarable `huecos_broll` en cierre + etapa av, sólo bajo Downloads/FOUNDER/): `python scripts/verificar/huecos_broll.py <tanda abs|corta> <pieza>` o `<…/edit>`. Eventos: zooms.json · presets_meta.json · cartel/rotulos de _edicion.json · inserts (compose.json, `_insert_oido.json`, cards/cards.json; el insert chico del CTA con cta/producto/endcard/frasco NO cuenta). Split/pip/fondo/croma y b-roll full NO son a-roll full: cortan la cuenta. Imprime además «insert ANIMADO» (fade/golpe) informativo. `cobertura()` NO cambió (la usa zoom_tramos). Copia previa `_backup-motor/2026-10-21-cada-3s/`. Nombre relativo tipo `FOUNDER-CUERPO-FAMILIA` no lo resuelve tanda_nombre: pasar la ruta `…/edit`.
+`scripts/verificar/huecos_broll.py` · [ruta]
+- uso: huecos_broll.py — ¿dónde corre el talking-head SOLO más de N s? (Leandro 29-09, FOUNDER GON: «no pasar más de 5 segundos sin b-roll… cuando deja de s…
+- flags: edit · pieza · --max V · --video V · --legacy
 - ⚠ (07-10 R4-SUSC ad5, atajo) Pieza de 16 s con verde + 2 cutaways + zoom + card sin `marco_pip`/`split_aroll` → Matte sólo de la ventana (97 …
-
-### interlineado_cartel.py
-`scripts/verificar/interlineado_cartel.py` · `<T> <adN>` o `--png <final_txt.png>` · rojo = renglones separados (hueco > 1,1 × letra base). Corregir: `--palabras-estilo` con `escala` ya NO abre el interlineado (22-10); un PNG viejo se rehace con `editar.py --desde cartel --hasta fx` (después re-pegar insert del oído/íconos).
 
 ### iconos_tachados.py
 `scripts/componer/iconos_tachados.py`
@@ -438,11 +448,17 @@
 - flags: --sin-whisper --todo
 - ⚠ (16-10, agente corrección LOTAPA) FOUNDER: una toma ARRANCA tarde («…s, afloja el zumbido», LOTAPA ad1 03; H40 ad3 «Con el zumbido» sin «Co…
 
+### insert_cerca.py
+`scripts/verificar/insert_cerca.py` · [ruta]
+- uso: insert_cerca.py — AVISO del cierre (HF, piloto 22-10, Leandro): el insert flotante va APILADO pegado a lo que se lee/mira. python scripts/verificar/i…
+- flags: proyecto · pieza · --aviso-px V · --base V
+- ⚠ (22-10) insert flotante al fondo del cuadro, lejos de la cabeza (H46 ad9: ~400 px de hueco) → y por espacio_libre.py (cuello+sub+35); autom…
+
 ### insert_oido.py
 `scripts/componer/insert_oido.py`
 - uso: insert_oido.py — pega el INSERT DEL OÍDO (imagen con zoom lento, recuadro SIN borde) sobr…
-- flags: proyecto · pieza · --video V · --out V · --json V · --seco · --fade S (21-10: default 0 = EN SECO, se pasa explícito a insert_recuadro; `--fade 0.15` / "fade" en el json = fade viejo, sólo con orden de Leandro)
-- ⚠ ✅ INCORPORADO 19-10: `insert_oido.py` + `hook_mas_cuerpo` re-pega solo el insert (`--sin-insert` lo apaga) · prueba ad1 = v5 (PSNR 50 dB, 1…
+- flags: proyecto · pieza · --video V · --out V · --json V · --seco · --fade V
+- ⚠ (22-10) insert flotante al fondo del cuadro, lejos de la cabeza (H46 ad9: ~400 px de hueco) → y por espacio_libre.py (cuello+sub+35); autom…
 
 ### insert_pantalla_completa.py
 `scripts/componer/insert_pantalla_completa.py`
@@ -453,7 +469,7 @@
 ### insert_recuadro.py
 `scripts/componer/insert_recuadro.py`
 - uso: insert_recuadro.py — pega una IMAGEN FIJA o un CLIP DE VIDEO (extraído de una referencia …
-- flags: imagen · --video V · --out-video V · --desde V · --hasta V · --ancho-pct V · --y V · --in IN_ · --out-png V · --con-borde · --alargar · --fade S (default 0 = EN SECO desde 21-10; 0.15 = fade viejo). Insert del oído (insert_oido.py) hereda el seco. `cards_detras` card `"golpe": true` = entrada animada (opt-in; NO usar: inserts siempre en seco)
+- flags: imagen · --video V · --out-video V · --desde V · --hasta V · --ancho-pct V · --y V · --in IN_ · --out-png V · --con-borde · --alargar · --fade V · --pegado {abajo,arriba,auto} · --info-json V
 - ⚠ Un `insert_recuadro.py` con un VIDEO (no imagen) deja el stream de VIDEO estirado hasta `desde+hasta+0,5 s` (en un caso: 116 s en vez de 62…
 
 ### intentos_repetidos.py
@@ -461,6 +477,18 @@
 - uso: Frase REPETIDA dentro de una toma (grabación real) → qué intento queda y qué `removed` lo deja. python scripts/verificar/intentos_repetidos.py <PROYE…
 - flags: --sin-whisper
 - ⚠ (08-10) Frase dicha 3 veces entregada con los 3 intentos y todo en verde (R4-MADRE ad2 03: «y a los 3 meses te preguntan…») → transcribir p…
+
+### interlineado_cartel.py
+`scripts/verificar/interlineado_cartel.py` · [ruta]
+- uso: interlineado_cartel.py (22-10, Leandro: «los renglones siempre deben estar juntos») — gate del cartel RENDERIZADO. Mide en el PNG del cartel (`edit/f…
+- flags: --png
+- ⚠ (22-10, EDITOR H46 ad9 v4) Cartel con «3» a escala 2,5 (`--palabras-estilo`): renglones SEPARADOS (hueco de tinta 106 px vs 38 normal; Lean…
+
+### karaoke_vs_kbold.py
+`scripts/verificar/karaoke_vs_kbold.py` · [ruta]
+- uso: Gate NO declarable (21-10): karaoke y k-bold JAMAS juntos; en FOUNDER H36/H45/H46/H49 ninguno de los dos. Uso: python scripts/verificar/karaoke_vs_kb…
+- flags: (sin flags detectables)
+- ⚠ (21-10, EDITOR) H36 ad10 rojo `broll_reuso_founder` por un pitido (3D_ear_with_blood_flow) ya usado en otro FOUNDER; k-bold+karaoke heredad…
 
 ### leer_entregable.py
 `scripts/verificar/leer_entregable.py`
@@ -535,39 +563,6 @@
 `scripts/verificar/medir_zoom.py`
 - uso: medir_zoom.py — mide SIN mirar frames la escala por cuadro de un zoom progresivo (zoom_tr…
 - flags: argv[1..4] posicionales · --ancla --cy
-
-### aroll_escala.py
-`scripts/verificar/aroll_escala.py` · gate NO declarable (21-10; cierre y etapa `av`)
-- uso: aroll_escala.py <proy> <adN> [--split X.json] — rojo si `edit/split.json` tiene `titular_bajo`, clip `*titular_bajo*` o escala/zoom_aroll < 1,0 (a-roll achicado con borde blureado: JAMÁS).
-- ⚠ `bajar_aroll_titular.py` está BLOQUEADO (sólo `--quitar`, para deshacer). Titular que no entra → acortarlo o mover el cartel, nunca achicar el founder.
-
-### cartel_centro_hueco.py
-`scripts/verificar/cartel_centro_hueco.py` · gate NO declarable (21-10; sólo cierre completo, no etapa) · corre con `.venv-voz` (cv2), CPU
-- uso: `.venv-voz/Scripts/python.exe scripts/verificar/cartel_centro_hueco.py <proy> <adN> [--tol 12] [--paso 0.5]` — caja del cartel (final_txt − final, mitad de arriba) vs tope del pelo (21-10: medido en el A-ROLL con `pelo_aroll.py`, no en final.mp4; pelo ≈ cara.y − 0,10·alto, el más alto del tramo). Con cartel EN FASES (sidecar `fases`) evalúa CADA fase en su ventana. Imprime hueco, aire arriba/abajo, alto del cartel, centro X. ROJO si |arriba − abajo| > 12 px o pisa el pelo. Si el hueco no alcanza = pregunta 33 (fases).
-
-- (22-10) CARTEL ABAJO: si la tinta del sidecar (`y+tinta_top/bot`) queda DEBAJO del mentón (YuNet sobre el a-roll, el más bajo del tramo), mide el centrado contra el espacio inferior mentón ↔ 1460 (`LIMITE_INF`, igual que `espacio_libre.py`) con la misma `--tol` (12); arriba del pelo, igual que antes. Sin flags nuevos.
-- (21-10, 2.ª versión) `cartel_centro_hueco` mide TODOS los carteles y fases (no sólo el que arranca ≤0,6 s; antes un cartel a los 2,0 s daba «OK - sin cartel»). `renglon` = «no aplica» (línea impresa); sin cara medible / caja no medible = «NO APLICA - <motivo>» (split/pip/insert) y la línea final lo cuenta («OK · NO APLICA en N: …»). ROJO también si una fase tiene plan ≠ render (ver abajo). Copia previa: `_backup-motor/2026-10-21-gates-cartel-fases/`.
-- (21-10) `texto_pantalla.py` guarda en el sidecar de cada fase lo RENDERIZADO: `renglones` = renglones reales (global `ULTIMAS_LINEAS`), `renglones_plan`, `desfasaje` (true si el wrap del render ≠ plan). Imprime «⚠ ROJO fase N …». `alto`, `y`, `aire_arriba/abajo` ya salían de la imagen real. `cartel_max_renglones` y `cartel_centro_hueco` dan ROJO con `desfasaje` (en sidecars viejos: `len(renglones)` ≠ `n_renglones`). Arreglo: reescribir la fase (`--fases-texto`) con los renglones que ENTRAN a ancho 784 px (p. ej. «PARA NO / ESCUCHAR»); `--fases-texto` nunca mide el ancho, `planear_fases` sí.
-
-- (21-10) `--fases-texto` ya NO confía en el autor: `partir_al_ancho()` parte cada renglón explícito con la misma medida que `planear_fases` (la más estricta de las dos del render) e imprime «⚠ fase N explícita «…» NO entra en 1 renglón … partida como el render en A / B». Plan = render. (22-10 CARTEL DEL LADO CON MÁS AIRE) `texto_pantalla.py --lado {auto,arriba,abajo}` (default auto): mide aire ARRIBA (0→pelo) y ABAJO (mentón→1460, mentón común si ≥2 tandas) y va ABAJO sólo si abajo ≥1,3× y ≥80 px más (el umbral del gate; diferencia chica = arriba como siempre); centra la tinta en ese espacio, en cartel único y en fases; `--y-manual`/`--pelo`/`--sin-hueco`/sin cara mandan como antes; el sidecar guarda `hueco.lado/z0/z1`. Gate NUEVO NO declarable `scripts/verificar/cartel_lado_aire.py <proy> <adN> [--ratio 1.3] [--min-px 80] [--json]` (.venv-voz, CPU; cierre completo): rojo si el cartel (con o sin fondo) quedó en el lado con menos aire. `cartel_centro_hueco` ahora también mide un cartel ÚNICO abajo (antes sólo con fases). Re-planear sin renderizar: `texto_pantalla.py <texto> --video edit/final.mp4 --out <carpeta aparte>/final_txt.png --solo-plan <opts>` y comparar md5 de los PNG con los de `edit/`. ⚠ `editar.py --solo cierre` termina corriendo `final_sinmusica.py --out FINAL CLAUDE/<canónico>.mp4` = PISA el canónico: respaldarlo antes y restaurarlo después.
-
-### pelo_aroll.py
-`scripts/verificar/pelo_aroll.py` (21-10) · `.venv-voz/Scripts/python.exe scripts/verificar/pelo_aroll.py <proy> <adN> --desde 0 --hasta 2.1 [--paso 0.25]` — tope del PELO de quien habla medido sobre el A-ROLL (`edit/av_nosubs_prebroll.mp4`, sin b-roll/split/subs; si no, video_concat.mp4), YuNet CPU, el más alto del tramo. Imprime `{"pelo":Y,"fuente":…,"n":…,"mediana":…}`. Lo usan `texto_pantalla.py` (hueco del cartel) y `cartel_centro_hueco.py`. Medido H36 ad1 0-2,1 s: 429 (el gate viejo sobre el final daba 256 por el split).
-
-### cartel_max_renglones.py
-`scripts/verificar/cartel_max_renglones.py` · gate NO declarable (21-10; cierre y etapa `texto`)
-- uso: cartel_max_renglones.py <proy> <adN> — rojo si algún cartel quemado (sidecar `edit/final_txt*.json`) tiene ≥ 4 renglones DESPUÉS del wrap. Usa `renglones` del sidecar (texto_pantalla desde 21-10) o recalcula con el mismo wrap (ancho estándar; con `--ancho-pct` viejo es estimación). Estilo `renglon` no aplica. Salida: acortar texto / ensanchar; si no entra sin tapar cara = pregunta 33.
-
-### texto_min_vs_sub.py
-- ⭐ (21-10 noche, Leandro) El CARTEL (`final_txt*.json` de texto_pantalla) queda FUERA del mínimo «letra ≥ sub»; el piso sigue SÓLO para ASS/eventuales/presets. Copia previa: `_backup-motor/2026-10-21-texto-min-cartel/`. Probado: H36 ad4 verde; H32 ad1/ad7 (presets chicos) siguen en ROJO. Para un cartel a tamaño default: `texto_pantalla.py … --fs-min-sub 0`.
-`scripts/verificar/texto_min_vs_sub.py` · gate NO declarable (21-10; cierre y etapa `texto`)
-- uso: texto_min_vs_sub.py <proy> <adN> — PISO = SUB: rojo si algún texto (estilo/`\fs` del master.ass, sidecar `edit/final_txt*.json` del cartel, `_remotion/presets_meta.json`) tiene letra menor que el sub (tinta del ascendente «lhk» a 1080; presets: `cap_px` vs «H»). Cards no cuentan. Sin master.ass = verde.
-- Salida del rojo de CARTEL: `python editar.py <T> <adN> --desde cartel --hasta cartel` (texto_pantalla ya sube solo a la letra del sub). Cartel anterior al 21-10 no tiene sidecar → el gate no lo ve (re-correr el paso lo crea).
-
-### palabras_rojas.py
-`scripts/guion/palabras_rojas.py "<texto del cartel>" [--fs N] [--color #FF2D2D] [--max 3]`
-- Criterio de palabras en rojo (SUBS-CARTELES-OVERLAYS § CRITERIO). Imprime en stdout el JSON listo, SIN espacios: `[{"i":5,"color":"#FF2D2D"},…]`; stderr = qué eligió. `--fs` = el fs PIL que imprime texto_pantalla (parte renglones y aplica «≤1 por renglón»; sin él sólo la no-adyacencia y los «\n»).
-- Se pega en `_edicion.json[adN].cartel_opts` tras `--palabras-estilo` (editar.py hace `.split()`: por eso sin espacios). `i` = n.º de palabra (0-based, por espacios).
 
 ### micro_plano.py
 `scripts/verificar/micro_plano.py` · [ruta]
@@ -662,6 +657,12 @@
 - uso: FOUNDER R2-LEJO: pega hook + cuerpo con el audio del hook SOLO VOZ (arregla «Música DUPLI…
 - flags: proyecto · pieza · --pad V · --cuts V · --musica V · --cuerpo V · --antes V · --spine V
 - ⚠ (09-10, COORDINADOR) `voz_escondida` de una pieza PEGADA (R2-LEJO ad1-8: hook + `ALEJO-EDIT/CUERPO-CTA-ALEJO-split.mp4`) avisa «el guión no…
+
+### pelo_aroll.py
+`scripts/verificar/pelo_aroll.py` · **.venv-voz**
+- uso: pelo_aroll.py — TOPE DEL PELO de quien habla, medido sobre el A-ROLL (sin b-roll, split n…
+- flags: tanda · pieza · --desde V · --hasta V · --paso V
+- ⚠ (21-10, HERRAMIENTA cartel en fases) `cartel_centro_hueco` daba «hueco 256 px» en H36 ad1 (real 429) y 545 en ad3 (real 363) → ✅
 
 ### pieza_info.py
 `scripts/estado/pieza_info.py`
@@ -785,6 +786,7 @@
 `scripts/componer/remap_tiempos.py`
 - uso: remap_tiempos.py — lleva los tiempos de TODAS las capas de una pieza FOUNDER al timeline …
 - flags: argv[1..2] posicionales · --aplicar
+- ⚠ (22-10, EDITOR CUERPO-FAMILIA ad1 B-v7, recorte de pausa + splits alternados) 1) `split_aroll` con `orden:clip_arriba` revienta `ValueError…
 
 ### render_ugc.py
 `scripts/remotion/render_ugc.py` · [ruta]
@@ -805,8 +807,8 @@
 ### rotulo_dia.py
 `scripts/componer/rotulo_dia.py` · [ruta]
 - uso: rotulo_dia.py — el RÓTULO GRANDE BLANCO «DÍA N», sin caja (R66-c2, 2026-09-27). `texto_pantalla.py` es el cartel de la casa pero SIEMPRE dibuja una c…
-- flags: texto · --fs V · --stroke V · --out V · --video V · --out-video V · --y V · --desde V · --hasta V · --entrada {corte,sube} · --entrada-ms V · --fuente V
-- ⚠ VO sobre b-roll: orden de pasos con rótulos DÍA N + sub arriba en el endcard (R68-ad2) → `editar.py --desde subs --hasta qa_subs` → `subs_z…
+- flags: texto · --fs V · --stroke V · --out V · --video V · --out-video V · --y V · --desde V · --hasta V · --entrada {corte,sube} · --entrada-ms V · --fuente V · --color V
+- ⚠ (22-10) Los renglones del cartel quedan separados cuando un número o palabra va agrandado → interlineado del texto base; lo agrandado sobre…
 
 ### ruido_ventana.py
 `scripts/audio/ruido_ventana.py`
@@ -902,15 +904,16 @@
 - flags: --reales --solo-vo --verbose --vo
 - ⚠ `editar.py <T> <pieza> --desde build` corre `test_cortes.py` (la batería compartida, dispara sola si `build.py`/`qa_cortes.py` cambiaron) y…
 
+### texto_min_vs_sub.py
+`scripts/verificar/texto_min_vs_sub.py` · [ruta]
+- uso: texto_min_vs_sub.py — GATE del cierre NO DECLARABLE (21-10, Leandro: «jamás deben haber textos de lo que sea, menores al tamaño del subtítulo»). PISO…
+- flags: tanda · pieza
+- ⚠ (21-10, HERRAMIENTA) Cartel con letra MENOR que el subtítulo (H46: sub 84 px de tinta, cartel fs 70 ≈ 52 px); ningún gate lo medía y el car…
+
 ### texto_pantalla.py
-- (22-10) `cartel_hook_una_altura.py` compara el CENTRO x (cx) de la caja, no el borde izquierdo, y el centro y cuando hay varios sidecars `final_txt*.json` (TANDAS sin fondo, una entrada de `cartel` por tanda con su `--entrada`): antes Δx de borde 104 > 60 por anchos distintos con texto centrado. Con varios sidecars (tandas) además: umbral de diff 30 (las rojas en gris quedaban fuera de la caja) y se saltean los 0,4 s de entrada de cada tanda. Copia previa `_backup-motor/2026-10-22-una-altura-cx/`. Sin `hueco` en una tanda sobre b-roll full (a-roll sólo en el pip) → `--pelo N` (el medido en la otra tanda) o la y cae a 300. Aperturas distintas por tanda = una entrada de `cartel` por tanda (`--desde/--hasta` de la tanda, `--fases-texto A/B`), porque `--entrada` sólo anima la 1.ª fase.
-- (22-10) La y del cartel (fases y único) se calcula con la TINTA real (`tinta()`: alpha>128), no la caja nominal: centro de tinta = pelo/2, mismo centro en todas las fases; sidecar con `tinta_top/tinta_bot` y `aire_arriba/abajo` de tinta. Un cartel con acentos en el 2.º renglón ya no da Δ>12. `--y-manual` = y del PNG (tope de tinta = y + tinta_top). Re-planear sin renderizar: `--solo-plan --out <carpeta aparte>/final_txt.png`.
 `texto_pantalla.py` · [ruta]
 - uso: TEXTO EN PANTALLA — el cartel de la casa, como herramienta (2026-08-14). Renderiza el cartel de headline según la ficha de `TEXTO-EN-PANTALLA.md`: ca…
-- flags: texto · --estilo {blanca,invertida,tintada,amarillo,roja,verde,negra,amarilla,contorno,mayuscula,sombra,renglon} · --fs V · --bajada V · --out V · --video V · --out-video V · --y V · --y-manual V · --x-manual V · --desde V · --hasta V · --banda {auto,arriba,menton} · --tapar-cabeza · --ancho-pct V · --alto-max V · --fuente V · --palabras-estilo V · --fs-px V · --fs-ref V · --sombra {normal,fuerte,nube} · --base-y V · --entrada-cuadros V · --entrada {corte,fundido,sube,baja,derecha,izquierda,pop} · --entrada-ms V · --salida {corte,fundido,baja,sube,derecha,izquierda} · --salida-ms V
-- ⭐ (21-10, Leandro) CARTEL EN FASES + CENTRO-CENTRO DEL HUECO, todo AUTOMÁTICO (editar.py no cambia): flags nuevos `--fases {auto,si,no}` (auto: parte en fases cuando con la letra ≥ sub pasa de `--reng-fase` renglones o no entra en el hueco; `si` fuerza; `no` = un solo cartel) · `--reng-fase N` (default 2; 1 = fases de un renglón) · `--rojas {auto,no}` (con fases y estilo negra/blanca reparte las rojas con `palabras_rojas` sobre el texto ENTERO: ≤1 por renglón, ≤3 en total, nunca seguidas; `--palabras-estilo` explícito manda) · `--sin-hueco` (vuelve a la ubicación de antes) · `--pelo Y` (pelo a mano) · `--extender` (amplía `--hasta` hasta la lectura mínima de todas las fases) · `--solo-plan` (DRY-RUN: mide, planea y escribe PNG+sidecar en `--out`, no renderiza). Qué hace: (1) mide el pelo en el A-ROLL (`pelo_aroll.py` sobre `edit/av_nosubs_prebroll.mp4`, o video_concat; el más alto del tramo) y centra el cartel entre y=0 y el pelo (aire arriba = abajo); `--y-manual` pisa todo. (2) Fases de ≤2 renglones: corte en frase/coma/salto del autor, o donde la siguiente abre cláusula («porque…») o artículo; nunca un renglón que termine en «EN EL»/«DE LA»; la letra NO se achica; mismo centro para todas; cada una dura su lectura mínima (max(0,8 s, letras/20)) y lo que sobra de la ventana se reparte por letras; 1.ª entra con `--entrada`, última sale con `--salida`, las del medio en seco. (3) Si una fase no entra en el hueco → «NO ENTRA»: cartel arriba con 24 px de aire, sidecar `no_entra:true` y aviso (decisión de Leandro, pregunta 33). (4) Ventana corta → «⚠ LECTURA CORTA … ampliar --hasta a X» (sidecar `lectura_ok`, `hasta_necesario`). Sidecar `final_txt.json`: `fases[{texto,renglones[],n_renglones,rojas[],alto,y,t0,t1,aire_arriba,aire_abajo,lectura_min_s}]`, `renglones` = el máximo por fase, `hueco{pelo,fuente}`, `no_entra`, `rojas_sugeridas`. PNG de las fases: `<out>.png` (fase 1) y `<out>_f1.png`…. Gates por fase: `cartel_max_renglones`, `cartel_centro_hueco`, `cartel_hook_una_altura` (centros).
-- ⛔ (21-10) PISO = SUB: con `--video` (o `--fs-min-sub PX`) la letra del cartel = MAYOR entre la estándar/`--fs` y la que iguala la tinta del sub (lee `edit/master.ass` junto al video; imprime «PISO = SUB … fs a->b»). No entra → más renglones, NUNCA `--ancho-pct` ni `--fs` menor (`--fs-min-sub 0` apaga: sólo con orden de Leandro). Escribe sidecar `<out>.json` (fs, asc_px) que lee el gate `texto_min_vs_sub`. `editar.py` no cambia: el paso cartel ya pasa `--video edit/final.mp4`. Corregir un cartel: `python editar.py <T> <adN> --desde cartel --hasta cartel`; rojas: `python scripts/guion/palabras_rojas.py "<texto>" --fs <fs impreso>` → pegar el JSON en `cartel_opts` tras `--palabras-estilo`.
-- ⭐ (21-10) `--fases-texto "a|b/c|d"`: FASES EXPLÍCITAS del autor (`|` separa fases, `/` salto de renglón dentro de la fase, `_` = espacio para poder ponerlo en `cartel_opts` de `_edicion.json`, que se parte por espacios). Manda sobre el plan automático (`--fases auto` puede partir una frase entre fases: preferir el corte en conectores). Ej. H36 ad1: `--fases-texto Asentís_en_la_mesa|porque_el_zumbido/en_el_oído|no_te_deja/escuchar. --rojas auto --extender`. Mayúsculas según el estilo. Copia previa: `_backup-motor/2026-10-21-fases-texto/`.
+- flags: texto · --estilo {blanca,invertida,tintada,amarillo,roja,verde,negra,amarilla,contorno,mayuscula,sombra,renglon} · --fs V · --bajada V · --out V · --video V · --out-video V · --y V · --y-manual V · --x-manual V · --desde V · --hasta V · --banda {auto,arriba,menton} · --tapar-cabeza · --ancho-pct V · --alto-max V · --fuente V · --palabras-estilo V · --fs-min-sub V · --fases {auto,si,no} · --reng-fase V · --rojas {auto,no} · --sin-hueco · --lado {auto,arriba,abajo} · --pelo V · --fases-texto V · --extender · --solo-plan · --fs-px V · --fs-ref V · --sombra {normal,fuerte,nube} · --base-y V · --entrada-cuadros V · --entrada {corte,fundido,sube,baja,derecha,izquierda,pop} · --entrada-ms V · --sa…
 - ⚠ (17-10) H30 rehook: tapar el cartel QUEMADO de un winner (rehook_broll.py no lo hace); cajas del brief por OCR no coinciden con el píxel (h…
 
 ### texto_vs_cara_final.py
@@ -924,6 +927,11 @@
 - uso: tiempos_founder.py — cuánto TARDÓ cada paso de un proyecto FOUNDER (0 tokens). Leandro 06…
 - flags: argv[1..1] posicionales · --fin --hora --marca --nota --sin-escribir
 - ⚠ (20-10) No hay tiempos por paso de una tanda (`_tiempos.jsonl` vacío, logs de `_logs/` pisados y sin hora) → registro automático (`registro…
+
+### tinnitus_en_clip.py
+`scripts/componer/tinnitus_en_clip.py`
+- uso: tinnitus_en_clip.py — pone el TONO de tinnitus (SONIDOS/tinnitus-4000hz.mp3) sobre UN b-r…
+- flags: pieza · entregable · t0 · t1 · --db V · --dry
 
 ### tipografia_referencia.py
 `scripts/verificar/tipografia_referencia.py` · **.venv-voz**
@@ -1150,7 +1158,6 @@ Cuándo: la corrección NO cambia lo que se DICE (cambiar un b-roll de un tramo 
 - **B-roll que empieza/termina en un corte del a-roll (07-10):** `python scripts/componer/snap_broll_cortes.py FOUNDER/FOUNDER-R4-MADRE adN` (sólo tabla; exit 1 si hay bordes fuera de regla) → `--aplicar` (backup `.bak`) → re-componer: split.json con `split_aroll.py … --job` o `editar.py <T> adN --desde build`; pantallas verdes de `compose.json` con `marco_pip` (un `--desde build` las pierde) → `editar.py … --desde qa_build` → `python scripts/verificar/bordes_broll.py <proy> adN` (0 «CORTE DESFASADO») + `costura_degrade.py`.
 
 ## RE-ANOTAR VISTOS tras un re-render (07-10; `texto_vs_cara_final --visto` + `vistos_pendientes.py`)
-⚠ (21-10) DOS puntos de medida, DOS vistos: la forma `<T> adN --visto` firma el ENTREGABLE de `FINAL CLAUDE/` (lo que mide el CIERRE); la ETAPA texto mide `edit/final_txt.mp4` (sin fx/música ni cuadros de fx). Un visto de la etapa se firma con `texto_vs_cara_final.py <abs edit/final_txt.mp4> --edit <abs edit> --visto T0-T1 "motivo"` (ruta explícita, NO `<T> adN`); el del cierre, después del fx, con `<T> adN --visto …`. `--tipo` sólo «TEXTO SOBRE CARA» | «TEXTO SOBRE TEXTO». Firma = md5 de 3 cuadros de VIDEO (54×96 gris), no audio. Re-renderizar vence el visto: firmar al final.
 Un re-render (crf, cartel, subs) cambia la firma de cuadros y el VISTO vuelve a rojo. Sólo el coordinador, de a UNA pieza:
 1. `.venv-voz/Scripts/python.exe scripts/verificar/vistos_pendientes.py <PROY> [adN]` → lista los que YA NO valen, crea `_auditoria/vistos_<proy>-<adN>.png` e imprime un `--visto` por ventana.
 2. MIRAR el png (un cuadro por ventana, motivo viejo rotulado). Sigue siendo falso → copiar el comando impreso (`texto_vs_cara_final.py <PROY> adN --visto T0-T1 "motivo" --tipo "…"`); si es real, se corrige la pieza.
@@ -1242,7 +1249,6 @@ Tramos de sentido solos: `python scripts/comun/tramos_sentido.py <T> adN` (| sil
 V5 (11-10): página en UNA pantalla (divisor arrastrable) + edición directa en el monitor. `cambios`: `subs_pos[].escala` (bloque) · preset `dx`/`dy`/`escala` (`presets_texto` spec `escala` 0,5-2) · cartel `x`/`y`/`fs` (`texto_pantalla.py --x-manual/--y-manual/--fs`) · insert `caja` (split.json; split e inserts horneados NO se mueven). Probar la página: servidor con Range (`scratchpad/v5/server.mjs`) + Chrome headless por CDP (`drive.mjs`, `?debug` expone `window.__ret`). Copia previa: `_backup-motor/2026-10-11-editor-retoques-v5/`.
 V7 ENCUADRE (11-10): `cambios.encuadres:[{t0,t1,escala,x,y}]` (escala 0,5-2; x,y = centro del video en px 1080×1920, default 540/960; <1 = borde negro) → `edit/encuadres.json` (tiempos de video = página − offset) → `zoom_tramos.py <edit> <zooms.json> --aplicar` lo aplica ANTES del zoom, sólo sobre a-roll (resta split/PIP/b-roll/cutaway) y deja `av_nosubs_prebroll_enc.mp4` (base de `bordes_broll`/`texto_vs_cara_final`) → `editar.py --desde subs`. Un `zooms.json` vacío `[]` basta. Zoom + encuadre = el zoom se multiplica sobre el encuadre (`aplicar_editor` avisa). Copia previa `_backup-motor/2026-10-11-editor-encuadre/`. Probar: copia `R74P` (job.root → R74P; `editar.py … --desde subs --sin-etapas --seguir` por el `micro_plano` heredado) y BORRARLA con `FINAL CLAUDE/R74P-ad2.mp4`.
 V8b APERTURA (11-10): `cambios.apertura={tipo:agresiva|estandar, zoom 1,05-1,5, frames 2-12, leak_speed 1-5, sfx (Fast Whoosh 10|Whoosh Large|Ding .WAV), sfx_vol 0,2-1}` → flags de fx_pass dentro de `_edicion.json[<p>].fx` (`--apertura --zoom --zoom-frames --leak-speed --apertura-sfx --sfx-vol`; sólo los que difieren del default) → `editar.py --desde fx`. `scripts/artifact/apertura_editor.py` lee/escribe el `fx`. Página: chip «✦ apertura» en pistas ZOOM/VIDEO o clic en el bloque whoosh de SONIDOS. ⛔ Sin «sin apertura» ni vol 0 (el sonido de apertura jamás se quita). Agresiva ignora zoom/frames; luz sólo se nota con luces entre cortes. ✅ Estándar + NVENC ANDA desde 11-10 (`fx_pass` cierra la cadena con `setsar=1`; si el encode igual cae, reintenta solo con libx264 y, si tampoco sale, rc≠0 sin dejar mp4 roto): ya no hace falta `EDICION_NO_NVENC=1` (el aplicador no lo pone). Copia previa `_backup-motor/2026-10-11-nvenc-apertura/`. `--apertura-sfx` va SIN espacios (`SONIDOS/apertura/`). Copia previa `_backup-motor/2026-10-11-editor-apertura/`.
-REVELA SECO (21-10): job `"revela_seco": true` (no hace falta `revela`; `revela_ms` se ignora) → `subs.py` hace la misma mecánica que REVELA pero con `\t(t,t+1)` de 1 ms: la palabra pasa de invisible a visible en su instante. `revela_ms: 0` NO sirve (daría `\t(a,a)`, ambiguo en libass). Sin la clave, master.ass md5 idéntico. Copia previa `_backup-motor/2026-10-21-revela-seco/`.
 V9a OCULTA EL SUBTÍTULO (11-10): por texto en pantalla `oculta_sub` (bool) en `cambios.presets[]`. PRESET: default `true` (reemplaza al sub, como siempre) → `false` escribe `job.presets[].oculta_sub:false` y `subs.py` saca esas palabras de `_PID` (el sub se dibuja debajo; deja de exigirse que el texto diga todas las palabras). CARTEL: default `false` → `true` escribe `job.ocultar_sub:[[t0,t1],…]` y `subs.py` recorta/parte los Dialogue de los chunks del sub en ese rango (título y presets no se tocan). Ruta `editar.py --desde subs`. Exportador: `presets[].oculta_sub` y `carteles[].oculta_sub` (cartel = intervalo ±0,06 s en `job.ocultar_sub`). Página: inspector del texto «Subtítulo mientras está el texto» (Sí/No, `filaOcultaSub`), la vista previa oculta el sub igual que el motor; cambiar el estilo preset↔cartel vuelve al default del tipo nuevo. Sin las claves master.ass md5 idéntico (437b42d2… R74-ad2). Copia previa `_backup-motor/2026-10-11-editor-oculta-sub/`. Límite: un evento recortado por el principio con tags `\t` relativos (REVELA) corre su animación.
 V9c APERTURAS (11-10): entrada por elemento en `cambios` — sub (`sub_estilo.entrada` pieza / `sub_entradas[{t0,t1,entrada}]` frase): corte|fundido|sube|pop · preset: + «como el estilo» y revela · cartel: corte|fundido|sube · b-roll `entrada`: corte|luz (|asienta en insert); `{tipo,ms}`. Lo hace `scripts/artifact/entradas_editor.py` (usado por `aplicar_editor`/`exportar_editor`). Las LUCES se congelan como `--cuts` en el `fx` de `_edicion.json` (`cierre_pieza` los suma al `--luz` de cuadro_intruso). WHIP NO se ofrece en b-roll (bordes_broll rojo, no declarable). Un `--desde build` ajeno borra un whip viejo y el exportador lo ve como corte. Luz a < 2 s de otra = seca (aviso en la página). Pieza que gana un preset → `silueta_fuerza` 0.4.
 V9d INSPECTOR (11-10): reorganizado SOLO en presentación (`R74/_editor/index.html`; copia previa `_backup-motor/2026-10-11-editor-inspector-ux/`; `cambios` idéntico). ⛔ REGLA DE LA PÁGINA «menos texto»: etiqueta de 1-3 palabras, cero párrafos permanentes, la explicación a un ⓘ de UNA línea (`campo(G, etiqueta, ctl, {info:[id,línea], motivo})`), avisos ≤ ~8 palabras + qué hacer, sin nombres de scripts/gates. Estructura: `cabecera` · `grid` (2 col con `@container`) · `plegable` (lo «de toda la pieza», cerrado) · `pie` sticky (↺ Restablecer · ⚠ N · 🗑 Quitar). Etiqueta y control son hermanos (`label` + control): los tests encuentran el control por la etiqueta. Prueba: driver `scratchpad/v9d/` (`drive.mjs medir` con `OUT`/`W`/`H`/`ACC=1`; compara alto, caracteres y el JSON de `S`). Detalle: `analisis/EDITOR-RETOQUES-PROGRESO.md` § V9d.
@@ -1277,18 +1283,5 @@ V19d (11-10): DURACIÓN POR LUZ — `fx_pass.py --luz-ms T=MS …` (150-900 ms; 
 - Gate `ocultar_sub_huerfano.py <T> <adN>` (cierre, etapa texto): cada intervalo de `job.ocultar_sub` necesita cartel/rótulo/preset/card/insert; salida: quitarlo del job o `_edicion.json[adN].ocultar_sub_ok = [[t0,t1]]`.
 - `coherencia.py`: reintenta si no hay RAM para Whisper; equivalencias de lo que Whisper oye mal (zumbido→video, tenés→tienes…) en `scripts/verificar/coherencia_equivalencias.json` (se edita a mano).
 - `texto_vs_cara_final.py --visto` reemplaza un visto VENCIDO solapado; `cierre_pieza` corta un control colgado a los 1500 s (`CIERRE_TIMEOUT_S`) → ROJO «COLGADO»; `cola_actualizar.py H40|FOUNDER-…` ya encuentra la cola en `Downloads/FOUNDER/`; `micro_plano.py` sin pieza imprime el uso.
-- Estilo `palabra` (subs.py, 21-10): cada palabra ≥ 0,15 s (`palabra_min_s` en el job lo cambia), repartido por corrida de carteles pegados, nunca borra palabras. El estilo va en `_edicion.json` (`"estilo":"palabra"`), no sólo en el job. Con Anton: `silueta_fuerza` 0,6.
 - Verificar que un insert está pegado: diferencia MEDIA de píxeles por cuadro en la zona del recuadro (no `dif_tramo`, que mide la zona de bordes_broll).
 - Tras `editar.py --desde build/fx` el espejo suelto `FINAL CLAUDE/<T>-adN.mp4` (sin música ni insert) se repinta: respaldarlo antes; el tono se rehace con `sonido_broll.py <pieza> "<espejo>.mp4" --tinnitus-db 12 --sin-ambiente`; el insert con `insert_oido.py`.
-
-## presets_texto: APERTURA POR RENGLÓN + FASES (21-10, `_backup-motor/2026-10-21-aperturas-renglon/`)
-Regla (Leandro): texto eventual de > 2 renglones = FASES de 2 renglones que se REEMPLAZAN; cada renglón entra con una apertura direccional distinta; siempre MAYÚSCULAS. Sólo `presets_texto.py` (+ una línea en `huecos_broll.py`); `subs.py` NO se tocó (`resolver` expande las fases).
-- `renglones` (en el preset o en cada fase): `[{"entrada": "izq_der"|"der_izq"|"abajo_arriba"|"arriba_abajo" (o {"tipo":…,"ms":N}), "ms": 220, "desfase": 0, "texto"?}]` — ítem i = renglón i de `textos` (o por `texto`). `ms` default 220; `desfase` = ms que se atrasa ESE renglón. También acepta las entradas de siempre (`pop`, `sube`, `revela`…) por renglón. Un renglón que el preset parte por ancho (p. ej. «A DEVOLVER» en dos líneas) conserva el ítem de su texto: se evita con menos `escala`.
-- Barrido = `\clip` rectangular de la caja del renglón (+14 px de halo) que avanza con ease-out, en tramos `\t` de ~30 ms (el mismo mecanismo del `revela`; probado en libass con ffmpeg: el borde avanza en el sentido pedido, el 1.er cuadro ya muestra ≥1 px).
-- `fases`: `[{"desde","hasta","textos":[…],"renglones":[…],"dy"?…}]` — cada fase hereda el resto del spec y es un tramo propio; la siguiente entra donde termina la anterior (el tramo corta en la palabra siguiente). Sin `desde`/`hasta` arriba. `textos` y `texto` de la fase se pasan a mayúsculas.
-- ⚠ `renglones` YA existía (V21, editor): ítems `{"lado","texto","n"}` = renglón EXTRA. Se distinguen: el ítem de apertura lleva `entrada` y NO `lado`; los dos coexisten.
-- Ejemplo listo (FAMILIA ad1, el último preset del job; sin `escala` para que «A DEVOLVER» entre en un renglón):
-`{"preset":"todos_repiten","al_cuadro":true,"ancho_max":0.795,"lectura":true,"dy":110,"fases":[{"desde":"te vamos a devolver","hasta":"te vamos a devolver","textos":["te vamos","a devolver"],"renglones":[{"entrada":"izq_der"},{"entrada":"der_izq","desfase":120}]},{"desde":"todo el dinero","hasta":"todo el dinero","textos":["todo el","dinero"],"renglones":[{"entrada":"izq_der"},{"entrada":"abajo_arriba","desfase":120}]}]}`
-- Sin `renglones`/`fases` el ASS es byte a byte el de antes (cmp en 3 jobs reales + job sintético de los 12 presets con entrada/salida/renglón extra, 440 líneas). Medir sin renderizar la pieza: generar sólo las líneas con `presets_texto.resolver/eventos` sobre `edit/timeline.json` (palabras) y pintarlas sobre negro con `ffmpeg … subtitles=` (cabecera `Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Text`, SIN Effect: así escribe el motor).
-- (21-10) **`broll_reuso_founder.py <proy> [adN]`**: los clips de `pitido/` (y `first pitido/`) NO cuentan como reuso entre proyectos/piezas (sí rojo si el mismo pitido aparece 2+ veces en un mismo compose/split/job); stock se compara por ID (`pexels_<id>`/`mixkit_<id>`, clave `stock:…`); `usados_por_otros`/`--libres` también dejan libres los pitidos.
-- (21-10) **`scripts/verificar/karaoke_vs_kbold.py <T> <pieza>|<job.json>`** (gate NO declarable en cierre y etapa texto): rojo si el job tiene k-bold (estilo 4/5/«bold»/`karaoke_caja`) y karaoke a la vez, o cualquiera de los dos en FOUNDER-H36/H45/H46/H49. `editar.py … --desde subs` ya descarta `karaoke`/`karaoke_color` heredados del job si `_edicion.json` no pide karaoke o el estilo es k-bold.
