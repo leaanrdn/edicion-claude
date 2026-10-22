@@ -5,7 +5,7 @@
 
 **Molde fijo** (Leandro, 2026-08-03 · revisado el 2026-08-13): el comentario entra en el **primer
 frame y EN SECO** (sin fundido, ni de entrada ni de salida) y **se queda hasta la primera pausa
-de la RESPUESTA**, nunca menos de **3 s en pantalla**. Antes se iba con el final de la pregunta
+de la RESPUESTA**, nunca menos de su **lectura exacta (22-10: max(0,8 s, letras/17), sin el piso de 3 s)**. Antes se iba con el final de la pregunta
 y quedaba demasiado corto para leerlo. Va **centrado**, en la banda libre que deje la cara.
 
 `--lateral` es el **recurso para cuando no entra centrado**: lo achica, lo manda a un costado y lo
@@ -28,6 +28,7 @@ src, card, dst = Path(args[0]), Path(args[1]), Path(args[2])
 job = Path(args[3]) if len(args) > 3 else src.parent / "job.json"
 # 20-10 (Leandro): la card de Downloads/comments/ se pega SIEMPRE desde su versión sin fondo (sin damero ni contorno)
 sys.path.insert(0, str(Path(__file__).parent / "scripts" / "componer"))
+card_orig = card   # (22-10, T8) el nombre del archivo de Downloads/comments/ ES el texto del comentario: de ahí salen las letras
 try:
     from limpiar_comentarios import ruta_limpia
     card = ruta_limpia(card)
@@ -35,7 +36,7 @@ except Exception as _e:
     print(f"⚠ sin versión limpia de la card ({_e})")
 
 H = 1920
-SAFE_TOP = 230
+SAFE_TOP = 0          # 22-10 (T1): zona segura FUERA; el borde de arriba es y=0 (antes 230)
 MARGEN = 34           # aire entre la tarjeta y la cara / los subs
 LATERAL = 48          # margen contra el borde: el comentario va al costado, no centrado
 # ⛔ LA CARD DE COMENTARIO MIDE 50–55 % DEL ANCHO (Leandro, 2026-09-22): ni más chica (ilegible)
@@ -60,8 +61,29 @@ def ffprobe(p, campo):
 # animación ([[overlays-sin-animacion-sin-tapar-caras]])—, que el fundido venía incumpliendo.
 FADE_IN = 0.0
 FADE_OUT = 0.0
-MIN_LIMPIO = 3.0      # segundos ENTERA en pantalla, contados desde que terminó de entrar
-PAUSA = 0.15          # hueco entre palabras que cuenta como pausa respirable
+MIN_LIMPIO = 3.0      # (VIEJO, sólo FALLBACK si no se sabe el texto de la card) segundos ENTERA en pantalla
+# (22-10, T8) La card dura su LECTURA EXACTA: >= max(0,8 s, letras/17), SIN tope ni piso de 3 s. Las letras salen de `--letras=N`, o del
+# nombre del archivo de la card (Downloads/comments/<texto del comentario>.png). Sin ninguno de los dos (nombre sin espacios) → se avisa y
+# se usa el piso viejo de MIN_LIMPIO.
+LECTURA_MIN_S, LECTURA_LETRAS_S = 0.8, 17.0
+
+
+def segundos_lectura(letras):
+    return max(LECTURA_MIN_S, letras / LECTURA_LETRAS_S)
+
+
+def letras_de_la_card(path_orig):
+    """Letras (sin espacios ni signos) del comentario, o None si el nombre del archivo no es un texto legible."""
+    for a in sys.argv[1:]:
+        if a.startswith("--letras="):
+            return int(float(a.split("=", 1)[1]))
+    st = Path(path_orig).stem
+    if " " not in st.strip():
+        return None
+    return sum(1 for ch in st if ch.isalnum())
+
+
+PAUSA = 0.15         # hueco entre palabras que cuenta como pausa respirable
 
 
 def fin_de_la_pregunta(job_path, desde=0.0):
@@ -76,7 +98,14 @@ def fin_de_la_pregunta(job_path, desde=0.0):
     """
     # ⚠ el piso incluye las DOS transiciones: "3 s limpio" son 3 s a opacidad plena, y la salida
     # arranca FADE_OUT antes de `hasta`. Sin sumarlo, en el c1 quedaban 2,85 s enteros.
-    piso = desde + FADE_IN + MIN_LIMPIO + FADE_OUT
+    _let = letras_de_la_card(card_orig)
+    if _let is None:
+        print(f"⚠ no sé las letras de la card: piso viejo de {MIN_LIMPIO} s (pasá --letras=N para la lectura exacta)")
+        _dur = MIN_LIMPIO
+    else:
+        _dur = segundos_lectura(_let)
+        print(f"   card: {_let} letras → lectura {_dur:.2f} s (max(0,8 s, letras/17), sin tope de 3 s)")
+    piso = desde + FADE_IN + _dur + FADE_OUT
     tl = job_path.parent / "timeline.json"
     if not tl.exists():
         return round(piso, 2)

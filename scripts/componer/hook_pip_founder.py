@@ -135,16 +135,16 @@ json.dump(job, open(OUT / "job.json", "w", encoding="utf-8"), ensure_ascii=False
 # "full"/"orig" (persona a su tamaño, sin achicar) -> ABAJO, debajo del cuello.
 # Medido sobre los 7 hooks FOUNDER ALEJO (haar + grilla manual, 2026-09-25): en full/orig el
 # mentón cae en y~1180-1230 y el cuello/collar en ~1260-1360 -> mv=890 (y=1030, el default del
-# cuerpo/split) caía ENCIMA de la cara. y=1400 deja ~140-220 px de margen bajo el collar y sigue
-# dentro del piso del safe zone (y<=1460). En pip la persona ocupa sólo la esquina abajo-izq
+# cuerpo/split) caía ENCIMA de la cara. y=1400 deja ~140-220 px de margen bajo el collar
+# (22-10, T1: ya NO hay piso de safe zone y<=1460; el borde es y=1920). En pip la persona ocupa sólo la esquina abajo-izq
 # (py=1062 con pip 55%): "centrado" es el centro de PANTALLA (960), muy por encima del techo del
 # PIP (no cruza el PIP con ningún alto de caja razonable, el ancla \an2 sólo crece hacia arriba).
 Y_POR_MODO = {"pip": 960, "full": 1400, "orig": 1400}
 zonas, t0z = [], 0.0
 # ⛔ override POR TRAMO (27-09, lejo6): el karaoke `kbold` es ~226 px de alto y, en un `full` con la
 # persona baja, a y=1400 su borde de arriba entra al cuello (medido −45 px con sub_vs_cabeza_pip). La
-# regla ya decide: persona a su tamaño → sub ABAJO, piso y≈1460; si igual no entra, se ACHICA el sub.
-# En `compose.json`, por fondo: "sub_y": 1460 y/o "sub_escala": 90 (% de \fscx/\fscy). Se mide
+# regla ya decide: persona a su tamaño → sub ABAJO (sin piso de zona segura, 22-10); si igual no entra, se ACHICA el sub.
+# En `compose.json`, por fondo: "sub_y": <y medido bajo el cuello> y/o "sub_escala": 90 (% de \fscx/\fscy). Se mide
 # después con `scripts/verificar/sub_vs_cabeza_pip.py`; nunca se sube el sub sobre la persona.
 for f in (fondos or []):
     z = [t0z, f["t1"], f.get("sub_y", Y_POR_MODO.get(f.get("modo", "pip"), 960))]

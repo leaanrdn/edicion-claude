@@ -9,7 +9,7 @@ las personas en cuadro) y de las capas ya quemadas (subtítulo, insert), medidas
   (del tope del alfa a la fila de los hombros). Cuenta si su caja x solapa con la franja `--x` (± margen).
 - Capas: con `--sin-capas`, la diferencia de píxeles entre los dos videos (p. ej. `final.mp4` vs `av_nosubs.mp4`
   = el subtítulo) se reserva entera.
-- Zona de lectura: y 230-1460 (safe zone IG). Devuelve, por cuadro y para TODO el tramo (intersección), las bandas
+- Zona de lectura: y 0-1920 (cuadro entero; zona segura FUERA, T1 22-10). Devuelve, por cuadro y para TODO el tramo (intersección), las bandas
   libres con su alto: el cartel tiene que entrar en UNA de las del tramo (o partirse en tramos más cortos).
 
 Nació el 04-10 (R68 ad1/ad3/ad5, carteles del hook agrandados al tamaño de su referencia): el espacio se medía a
@@ -27,7 +27,7 @@ from sub_vs_cabeza_pip import cabeza_cuello, leer_video  # noqa: E402
 
 sys.stdout.reconfigure(encoding="utf-8")
 W, H = 1080, 1920
-Y0, Y1 = 230, 1460
+Y0, Y1 = 0, 1920            # 22-10 noche (T1): zona segura FUERA; era 230-1460
 
 
 def libres(ocup, y0=Y0, y1=Y1):

@@ -18,7 +18,7 @@ Hace el loop que en R68 (04-10) los agentes hacían a mano con `texto_pantalla.p
   4. CUERPO: calibra fs → alto OCR con el propio cartel (`.venv-voz`, RapidOCR) y elige el MENOR fs ≥ objetivo.
      Nunca achica la letra: si no entra prueba MÁS RENGLONES (más angosto) y otra banda; si nada entra, sale 2.
   5. POSICIÓN: UNA sola para toda la ventana, centrada en X; preferencia ARRIBA de la cabeza (pegado a ella con el
-     margen), si no la banda libre más grande (centrado en ella). Safe zone 230-1460 (hasta 150 arriba si hace falta).
+     margen), si no la banda libre más grande (centrado en ella). Sin zona segura (22-10 T1): bordes 0-1920.
   6. VERIFICA: renderiza con `texto_pantalla.py --out <tmp>` (sin `--video`) y mide el PNG por OCR; la caja contra
      cabeza/cuello/subs/inserts, en números.
 Imprime ≤ 8 líneas. `--aplicar` escribe `cartel_opts` (o el `opts` de cada cartel de la lista) en `_edicion.json`,
@@ -49,8 +49,8 @@ DL = Path.home() / "Downloads"
 PY312 = Path(r"C:\Program Files\Python312\python.exe")
 VENV = EDIC / ".venv-voz" / "Scripts" / "python.exe"
 W, H = 1080, 1920
-SAFE = (230, 1460)
-PISO_ARRIBA = 150          # texto_pantalla.PISO_ARRIBA: el ancho manda sobre el safe zone superior
+SAFE = (0, H)              # 22-10 (T1): SIN zona segura; los bordes son 0 / 1920
+PISO_ARRIBA = 0            # 22-10 (T1): sin piso; el techo es el borde del cuadro
 ANCHO_MAX = 864            # 80 % — el render final de texto_pantalla envuelve SIEMPRE a esto (IMPREVISTOS 04-10)
 PISO_LECTURA = 0.024       # tamano_texto.py --piso
 M_CAPA = 20                # aire contra subtítulo / insert

@@ -51,7 +51,7 @@ sys.path.insert(0, str(AQUI))
 import presets_texto as PT  # noqa: E402
 
 ANCHO = 0.795                         # centrado: 540 + 0,795·540 = 969 (+8 de halo ≤ 980)
-SAFE = (35, 230, 980, 1460)           # x0 ≥, y0 ≥, x1 ≤, y1 ≤ (px 1080×1920)
+SAFE = (0, 0, 1080, 1920)             # 22-10 noche: zona segura FUERA (T1) = bordes del cuadro; x0 ≥, y0 ≥, x1 ≤, y1 ≤ (px 1080×1920)
 MARGEN_CAB = 30
 PASO_CAB = 0.5
 MAXW = 8                              # palabras por frase (el hook, hasta 14 en 3 renglones)
@@ -1796,7 +1796,7 @@ def fps_de(E):
 # después «MELISA · VITAMINA B6»; «AYUDAN» afuera por el silencio); los textos resumen SIN cambiar ni agregar palabras.
 SUB_ALTO, SUB_CAP = 95, 62   # px 1080×1920 del renglón del subtítulo (mayúscula+descendente+halo) y altura de mayúscula
 SUB_BASE_MIN = None          # opcional, lo fija curado() desde "sub_base_min" del json curado
-SUB_PISO = 1485             # el borde de abajo del subtítulo (ver base_de en mv_zonas)
+SUB_PISO = 1920            # el borde de abajo del subtítulo (ver base_de en mv_zonas)
 
 
 def _segmentos(cab, out_end):
@@ -1854,7 +1854,7 @@ def mv_zonas(cab, out_end):
     kfull = [k for k in range(len(cab["cajas"]))] if cab else []
     if gr: kfull = [k for k in kfull if gr[k] == "libre"]   # sólo a-roll full (el split sube la cara: no vota)
     base_full = base_de(kfull) if cab else None
-    base_full = base_full or (1920 - 470)
+    base_full = base_full or 1920   # 22-10: sin cara medida no hay y≈1450 por defecto (T6); el borde es el del cuadro
     # 29-09 (R2-LEJO ad2): `_PRESETS-CURADOS.json` puede traer "sub_base_min" (y del renglón, 1080x1920): el voto de
     # base_de EXCLUYE los cuadros de gesto (inclinado al arrancar, cuello 1236-1258) pero el gate los mide → rojo 30 px
     if SUB_BASE_MIN: base_full = max(base_full, SUB_BASE_MIN)

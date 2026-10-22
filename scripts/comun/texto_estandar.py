@@ -129,8 +129,208 @@ def sub_tinta_px(ass, glifos="lhk"):
     return None if st is None else tinta_ass(st[0], st[1], st[2], ass.parent, glifos)
 
 
+# ─────────────────────────────────────────────────────────────────────────────────────────────
+# (22-10, T2/T5) TAMAÑO POR EL RENGLÓN MÁS LARGO. Portado a mano del PLAYGROUND y ajustado a las reglas T2 aprobadas:
+#   · renglón todo en MAYÚSCULAS ≤ 15 car.; renglón en oración (aunque tenga palabras en mayúscula) ≤ 22 car.; ≤ 3 renglones
+#   · el renglón más largo (tinta) al 75 % del ancho; CON FONDO la CAJA entera (tinta + 2·padding) al 75 %
+#   · tope 140 px de alto de mayúscula (a 1920) · piso = mínimo por tipografía (`minimo_tipografia.fs_minimo`, nivel «piso»)
+#   · no entra o queda bajo el mínimo → aviso «reescribir más corto» (NUNCA se achica bajo el mínimo)
+#   · SUB: 2 tamaños (GRANDE 85 px de «l» / CHICO 63 px) por altura de letra
+# ─────────────────────────────────────────────────────────────────────────────────────────────
+ANCHO_PCT_CARTEL = 75
+CAP_MAX_CARTEL = 140            # px de mayúscula, lienzo de 1920 de alto (T2)
+MAX_CHARS_MAYUS = 15
+MAX_CHARS_ORACION = 22
+MAX_CHARS_RENGLON = MAX_CHARS_MAYUS      # compat con el PG
+MAX_RENGLONES = 3
+PAD_X_FS = 0.55                 # padding lateral de la caja de texto_pantalla.render (fracción de fs)
+_MONT = "Montserrat/static/Montserrat-ExtraBold.ttf"
+SUB_ASS_GRANDE, SUB_ASS_CHICO = 134, 100
+_PALABRAS_VACIAS = {"EN", "EL", "LA", "LOS", "LAS", "DE", "DEL", "A", "AL", "Y", "O", "QUE", "UN", "UNA", "CON", "POR",
+                    "PARA", "SIN", "TU", "SU", "MI", "SE", "LO", "NO", "ES", "E", "U"}
+
+
+def _sin_marcas(t):
+    return t.replace("*", "")
+
+
+def es_mayus(renglon):
+    """True si el renglón está todo en MAYÚSCULAS (tiene letras y ninguna minúscula)."""
+    t = _sin_marcas(renglon)
+    return any(c.isalpha() for c in t) and t == t.upper()
+
+
+def max_chars(renglon, mayusculas=False):
+    """Tope de caracteres del renglón: MAYÚSCULAS 15 · oración 22 (T2)."""
+    return MAX_CHARS_MAYUS if (mayusculas or es_mayus(renglon)) else MAX_CHARS_ORACION
+
+
+def _tinta_w(f, txt):
+    b = f.getbbox(txt)
+    return b[2] - b[0]
+
+
+def cap_ratio(fuente):
+    """Altura de mayúscula / tamaño PIL (tinta, 'H')."""
+    from PIL import ImageFont
+    f = ImageFont.truetype(str(fuente), 1000)
+    b = f.getbbox("H")
+    return (b[3] - b[1]) / 1000.0
+
+
+def _pen_renglones(lns):
+    L = [len(_sin_marcas(l)) for l in lns]
+    pen = (max(L) - min(L)) * 1.0
+    for i, l in enumerate(lns):
+        ps = [_sin_marcas(w).upper().strip(".,;:!?¿¡") for w in l.split()]
+        if all(p in _PALABRAS_VACIAS for p in ps):
+            pen += 100
+        elif ps[-1] in _PALABRAS_VACIAS and i < len(lns) - 1:
+            pen += 40       # nunca «EN EL» suelto al final de un renglón
+    if len(lns) == 3:
+        pen += 4
+    return pen
+
+
+def partir_renglones(texto, mayusculas=False, max_renglones=MAX_RENGLONES):
+    """Texto → (renglones, aviso|None). Cada renglón ≤ 15 (todo MAYÚS) / ≤ 22 (oración) car.; ≤ max_renglones; parejos; ninguno de
+    sólo palabras vacías y, si se puede, ninguno termina en «EN», «DE», «EL»… Respeta los «\n» que traiga.
+    aviso = «reescribir más corto»."""
+    import itertools
+    pre = [p.strip() for p in texto.split("\n") if p.strip()]
+    if len(pre) > 1:
+        res = [" ".join(p.split()) for p in pre]
+        av = None
+        if len(res) > max_renglones or any(len(_sin_marcas(r)) > max_chars(r, mayusculas) for r in res):
+            av = "reescribir más corto"
+        return res, av
+    pal = texto.split()
+    una = " ".join(pal)
+    if len(_sin_marcas(una)) <= max_chars(una, mayusculas):
+        return [una], None
+    mejor = None
+    for n in range(2, max_renglones + 1):
+        for cortes in itertools.combinations(range(1, len(pal)), n - 1):
+            lim = (0,) + cortes + (len(pal),)
+            lns = [" ".join(pal[lim[i]:lim[i + 1]]) for i in range(n)]
+            if any(len(_sin_marcas(l)) > max_chars(l, mayusculas) for l in lns):
+                continue
+            pen = _pen_renglones(lns)
+            if mejor is None or pen < mejor[0]:
+                mejor = (pen, lns)
+        if mejor and mejor[0] < 40:
+            break
+    if mejor is None:
+        return [una], "reescribir más corto"
+    return mejor[1], None
+
+
+def fs_cartel(texto_renglones, fuente, ancho_pct=ANCHO_PCT_CARTEL, cap_max=CAP_MAX_CARTEL, ancho_video=ANCHO,
+              mayusculas=False, con_fondo=False, pad_fs=PAD_X_FS):
+    """Tamaño PIL EXACTO para que el renglón MÁS LARGO (tinta, PIL) ocupe `ancho_pct` % del ancho (CON FONDO: la caja entera =
+    tinta + 2·pad·fs), con tope de mayúscula `cap_max` px (a 1920). Bisección sobre la medida real."""
+    from PIL import ImageFont
+    lns = texto_renglones.split("\n") if isinstance(texto_renglones, str) else list(texto_renglones)
+    lns = [_sin_marcas(l.upper() if mayusculas else l) for l in lns if l.strip()]
+    obj = ancho_video * ancho_pct / 100.0
+    fuente = str(fuente)
+
+    def ancho(fs):
+        f = ImageFont.truetype(fuente, fs)
+        w = max(_tinta_w(f, l) for l in lns)
+        return w + (2 * round(fs * pad_fs) if con_fondo else 0)
+    lo, hi = 8, 600
+    while lo < hi:
+        mid = (lo + hi + 1) // 2
+        if ancho(mid) <= obj:
+            lo = mid
+        else:
+            hi = mid - 1
+    fs_cap = int(cap_max * escala(ancho_video) / cap_ratio(fuente))
+    return min(lo, fs_cap)
+
+
+def fs_minimo_tipografia(fuente, ancho_video=ANCHO):
+    """Tamaño PIL mínimo de esa tipografía (scripts/comun/minimo_tipografia.py, nivel «piso»); None si el módulo no está."""
+    try:
+        import sys as _s
+        _d = str(_Path(__file__).resolve().parent)
+        if _d not in _s.path:
+            _s.path.insert(0, _d)
+        import minimo_tipografia as _MT
+        return int(_MT.fs_minimo(fuente, "piso", ancho_video))
+    except Exception:
+        return None
+
+
+def info_cartel(texto, fuente, mayusculas=False, con_fondo=False, **kw):
+    """Todo junto: renglones, fs, cap, ancho, mínimo de la tipografía y aviso (None | «reescribir más corto»).
+    El fs NUNCA baja del mínimo de la tipografía: si el 75 % da menos → aviso (y se usa el mínimo)."""
+    from PIL import ImageFont
+    lns, av = partir_renglones(texto, mayusculas)
+    fs = fs_cartel(lns, fuente, mayusculas=mayusculas, con_fondo=con_fondo, **kw)
+    mn = fs_minimo_tipografia(fuente)
+    if mn and fs < mn:
+        av = av or "reescribir más corto"
+        fs = mn
+    f = ImageFont.truetype(str(fuente), fs)
+    w = max(_tinta_w(f, _sin_marcas(l.upper() if mayusculas else l)) for l in lns)
+    if con_fondo:
+        w += 2 * round(fs * PAD_X_FS)
+    if w > ANCHO * kw.get("ancho_pct", ANCHO_PCT_CARTEL) / 100.0 + 2:
+        av = av or "reescribir más corto"
+    return {"renglones": lns, "fs": fs, "cap": round(fs * cap_ratio(fuente), 1), "ancho": w, "pct": round(100 * w / ANCHO, 1),
+            "minimo_fs": mn, "aviso": av}
+
+
+def fs_palabra_hook(palabras, fuente, ancho_pct=55.0, cap_max=CAP_MAX_CARTEL * 2, ancho_video=ANCHO, mayusculas=True):
+    """(T5) Estilo HOOK palabra a palabra: tamaño PIL con que la palabra MÁS LARGA ocupa `ancho_pct` % (50-60) del ancho; las demás
+    palabras usan ESE mismo tamaño. `cap_max` laxo (el hook puede ser grande)."""
+    return fs_cartel([max(palabras, key=len)], fuente, ancho_pct=ancho_pct, cap_max=cap_max, ancho_video=ancho_video,
+                     mayusculas=mayusculas)
+
+
+def fs_sub(tamano, fuente):
+    """`Fontsize` ASS del subtítulo 'grande' | 'chico' con ESA tipografía (misma mayúscula que Montserrat ExtraBold 134/100)."""
+    mont = _EDIC / "fonts" / _MONT
+    base = SUB_ASS_GRANDE if str(tamano).lower() != "chico" else SUB_ASS_CHICO
+    if str(fuente) == str(mont) or not mont.exists():
+        return base
+    cap_obj = base / k_ass(str(mont)) * cap_ratio(mont)
+    return round(cap_obj / cap_ratio(fuente) * k_ass(str(fuente)))
+
+
+FUENTES_TABLA = {"Montserrat ExtraBold": "Montserrat/static/Montserrat-ExtraBold.ttf",
+                 "Poppins Bold": "Poppins/Poppins-Bold.ttf",
+                 "Anton": "Anton/Anton-Regular.ttf",
+                 "Bebas": "BebasNeue/BebasNeue-Regular.ttf",
+                 "Roboto ExtraBold": "Roboto/static/Roboto-ExtraBold.ttf"}
+
+
+def tabla():
+    """Tabla car.(1-15) → (cap px / fs PIL) por fuente, MAYÚSCULAS de ancho medio, SIN fondo, al 75 % y tope 140."""
+    base = _EDIC / "fonts"
+    prueba = "OAENRSTLDIMUCPB"
+    print(f"Tabla fs_cartel: renglón de N car. → 75 % de {ANCHO} px = {ANCHO * ANCHO_PCT_CARTEL // 100} px · tope cap {CAP_MAX_CARTEL} px (1920)")
+    print("car | " + " | ".join(FUENTES_TABLA))
+    for n in range(1, 16):
+        fil = []
+        for nombre, rel in FUENTES_TABLA.items():
+            p = base / rel
+            if not p.exists():
+                fil.append("   n/d   ")
+                continue
+            fs = fs_cartel([prueba[:n]], p)
+            fil.append(f"{fs * cap_ratio(p):5.0f} / {fs:3d}")
+        print(f"{n:3d} | " + " | ".join(fil))
+
+
 if __name__ == "__main__":
     import sys
+    sys.stdout.reconfigure(encoding="utf-8")
+    if "--tabla" in sys.argv:
+        tabla()
+        sys.exit(0)
     print(f"margen lateral {MARGEN_LATERAL} px · ancho máx {ANCHO_MAX} px · ascendente {ALTO_ASCENDENTE} px · "
           f"x {ALTO_X} px · interlínea {INTERLINEA} px (a 1080)")
     for p in sys.argv[1:]:

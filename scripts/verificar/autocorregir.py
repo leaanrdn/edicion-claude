@@ -626,7 +626,7 @@ def h_texto_vs_cara(ctx, rojo_txt):
         if mv_ab < mv_cur:
             opciones.append(("abajo", mv_cur - mv_ab, mv_ab))
         mv_ar = int(max(cotas_arriba)) + 1
-        if mv_ar > mv_cur and (1920 - mv_ar - H) >= 230:                  # el tope del sub sigue en la zona segura
+        if mv_ar > mv_cur and (1920 - mv_ar - H) >= 0:                    # el tope del sub sigue dentro del cuadro (T1 22-10: zona segura FUERA; era >= 230)
             opciones.append(("arriba", mv_ar - mv_cur, mv_ar))
         opciones.sort(key=lambda o: o[1])
         vecinos = [mv_en(fijas, base, a - 0.5), mv_en(fijas, base, b + 0.5)]

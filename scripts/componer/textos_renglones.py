@@ -46,7 +46,7 @@ PISO_LECTURA_S = 0.5
 AJUSTE_MAX = 12          # cuadros que r1 puede correrse hacia adelante para no cruzar el inicio de su tramo (más = ROJO)
 MARGEN_CARA = 8          # px alrededor de ojos/boca
 HOLGURA_CUELLO = 34      # px mínimos entre el bloque y cabeza+cuello (el gate capa_vs_persona pide ≥30 sobre la capa con su sombra)
-MAX_BOT = 1500           # el bloque no baja de acá (UI de IG)
+MAX_BOT = 1920           # 22-10 noche: zona segura fuera (T1); antes 1500 (UI de IG)
 FRASE_PISO = 2           # modo FRASE: duración mínima en cuadros. 15-10 Leandro: UNA palabra a la vez (no bloques de 1-3 como
                          # URGENTE 6), así que hay palabras de 2-5 cuadros: entran con corte seco (ver ent2)
 

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """bajar_aroll_titular.py — «BAJAR A GONZA» para que el TITULAR entre ARRIBA sin tocar la cabeza (Leandro 10-10, H21 ad2).
 
-Cuando la cabeza arranca arriba (pelo y≈340-470) entre el borde del safe zone (y 235) y el pelo no cabe un titular
+Cuando la cabeza arranca arriba (pelo y≈340-470) entre el borde de arriba (y 0; 22-10 sin zona segura) y el pelo no cabe un titular
 (el titular NO baja al cuello ni tapa el pelo). Mientras dura el titular se BAJA/ACHICA el a-roll de la persona:
 el cuadro entero se escala `s` (<1), queda pegado ABAJO y centrado; el hueco de arriba y los costados se rellenan con
 el MISMO cuadro desenfocado (blur fuerte, cover). Entrada/salida SECA (sin animación), en minipausa/corte.
@@ -12,7 +12,7 @@ el MISMO cuadro desenfocado (blur fuerte, cover). Entrada/salida SECA (sin anima
 
 Qué hace (no es un runner propio: deja un plano en `edit/split.json` y la ruta oficial lo compone):
   1. Mide el pelo (tope de cabeza+cuello, mínimo del tramo) con `espacio_libre.py` sobre `av_nosubs_prebroll.mp4`
-     (o lo toma de `--pelo`). Escala auto: s = (1920 - (235 + alto_titular + 30)) / (1920 - pelo - 10), tope 0,97.
+     (o lo toma de `--pelo`). Escala auto: s = (1920 - (0 + alto_titular + 30)) / (1920 - pelo - 10), tope 0,97.
   2. Renderiza `edit/_titular_bajo.mp4` (1080×1920, cuadros [t0,t1) de la base + 6 de sobra) y agrega a `split.json` un
      plano {"modo":"full","fijo":true,"titular_bajo":true,"clip":<ese mp4>}. `--quitar` lo borra.
   3. Imprime el `--y` del cartel para `cartel_opts` (`--banda arriba --y <y> --tapar-cabeza --hasta <t1>`) y el comando
@@ -32,7 +32,7 @@ EDIC = Path(__file__).resolve().parents[2]
 DL = Path.home() / "Downloads"
 PY312 = r"C:\Program Files\Python312\python.exe"
 W, H, FPS = 1080, 1920, 30
-SAFE_TOP, MARGEN = 235, 30
+SAFE_TOP, MARGEN = 0, 30   # 22-10 (T1): zona segura FUERA; el borde de arriba es y=0 (antes 235). Script BLOQUEADO (aroll_escala): sólo `--quitar`
 
 
 def medir_pelo(base, t0, t1):

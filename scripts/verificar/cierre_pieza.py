@@ -109,8 +109,8 @@ NO_DECLARABLES = {"costura_degrade", "texto_vs_cara_final", "bordes_broll", "par
                   "aroll_escala",                # 21-10 (Leandro, H36 ad1): a-roll JAMAS achicado / borde blureado
                   "texto_min_vs_sub",            # 21-10 (Leandro): ningún texto (ASS/cartel/preset) con letra menor que el subtítulo
                   "cartel_centro_hueco",         # 21-10 (Leandro): cartel centro-centro del hueco entre y=0 y el pelo (±12 px)
-                  "cartel_lado_aire",            # 22-10 (Leandro, CLAVE): el cartel del lado de la cabeza con MÁS aire (arriba 0→pelo vs abajo mentón→1460)
-                  "cartel_max_renglones",       # 21-10 (Leandro): ningún cartel de 4+ renglones (máx. 3, contados tras el wrap)
+                  "cartel_lado_aire",            # 22-10 (Leandro, CLAVE): el cartel del lado de la cabeza con MÁS aire (arriba 0→pelo vs abajo mentón→1920; zona segura FUERA, T1)
+                  "cartel_caracteres",          # 22-10 noche (T2): REEMPLAZA a cartel_max_renglones — MAYÚS ≤15 / oración ≤22 car., ≤3 renglones, 75 % (caja si hay fondo), tope 140 px, mínimo por tipografía. Sólo piezas NUEVAS
                   "interlineado_cartel",        # 22-10 (Leandro, H46 ad9-v3): renglones del cartel JUNTOS (hueco <= 1,1 x letra base)
                   "cartel_hook_una_altura"}    # 16-10 (Leandro, R75-H19 ad5): el cartel del hook en UNA sola altura      # 15-10 (Leandro, H35, 2.ª vez): CERO cuadros con subtítulo mientras hay texto/preset
 VENV_VOZ = EDIC / ".venv-voz" / "Scripts" / "python.exe"
@@ -127,11 +127,31 @@ ETAPAS = {
            "broll_3s", "tramos_minipausa", "aroll_escala", "huecos_broll", "huecos_broll_4s"},
     "texto": {"karaoke_vs_kbold", "capa_vs_persona(cartel)", "sub_vs_cabeza_pip", "qa_caption_face", "tamano_texto",
               "texto_vs_cara_final", "preset_abajo_mayus", "sub_un_renglon", "sub_vs_texto",
-              "cartel_hook_una_altura", "ocultar_sub_huerfano", "texto_min_vs_sub", "cartel_max_renglones",
+              "cartel_hook_una_altura", "ocultar_sub_huerfano", "texto_min_vs_sub", "cartel_caracteres",
               "interlineado_cartel"},
 }
 # controles que aceptan `--video <mp4>` (con `<T> <pieza>`) para medir el intermedio en vez del entregable
 CON_VIDEO = {"costura_degrade", "bordes_broll", "micro_plano", "voz_escondida"}
+
+
+def _cartel_caracteres_activo(tanda, folder, edir):
+    """`cartel_caracteres` (T2 22-10) corre SÓLO en piezas NUEVAS: las ya entregadas no se juzgan con la regla nueva.
+    `_edicion.json[<pieza>]["gate_cartel_caracteres"]` (true/false) manda; sin marca vale la fecha del render
+    (final_txt.mp4 o, si no, final.mp4, con mtime >= 2026-10-23 00:00 local)."""
+    try:
+        ed = json.loads((Path(tanda) / "_edicion.json").read_text(encoding="utf-8"))
+        m = (ed.get(folder) or {}).get("gate_cartel_caracteres")
+        if m is not None:
+            return bool(m)
+    except Exception:  # noqa: BLE001
+        pass
+    import time as _t
+    corte = _t.mktime((2026, 10, 23, 0, 0, 0, 0, 0, -1))
+    for n in ("final_txt.mp4", "final.mp4"):
+        f = Path(edir) / n
+        if f.exists():
+            return f.stat().st_mtime >= corte
+    return False
 
 
 def video_de_etapa(edit, etapa):
@@ -929,10 +949,11 @@ def _main(argv):
     tms_ = EDIC / "scripts" / "verificar" / "texto_min_vs_sub.py"
     if tms_.exists() and (edir / "master.ass").exists():
         nuevos.append(("texto_min_vs_sub", tms_))
-    # 21-10 (Leandro: «ningún cartel de 4 renglones»): renglones REALES tras el wrap, sidecar de texto_pantalla. NO declarable.
-    cmr_ = EDIC / "scripts" / "verificar" / "cartel_max_renglones.py"
-    if cmr_.exists() and list(edir.glob("final_txt*.json")):
-        nuevos.append(("cartel_max_renglones", cmr_))
+    # 22-10 noche (Leandro, T2): REEMPLAZA a `cartel_max_renglones` (el archivo queda). Car./renglón, ≤3 renglones, 75 % del ancho
+    # (con fondo = la CAJA), tope 140 px, mínimo por tipografía. NO declarable. SÓLO piezas NUEVAS (ver `_cartel_caracteres_activo`).
+    ccr_ = EDIC / "scripts" / "verificar" / "cartel_caracteres.py"
+    if ccr_.exists() and (list(edir.glob("final_txt*.json")) or cfg.get(folder, "cartel")) and _cartel_caracteres_activo(tanda, folder, edir):
+        nuevos.append(("cartel_caracteres", ccr_))
     mp_ = EDIC / "scripts" / "verificar" / "micro_plano.py"
     if mp_.exists() and (edir / "timeline.json").exists():
         nuevos.append(("micro_plano", mp_))
@@ -962,7 +983,7 @@ def _main(argv):
     cch_ = EDIC / "scripts" / "verificar" / "cartel_centro_hueco.py"
     if cch_.exists() and etapa is None and cfg.get(folder, "cartel") and (edir / "final_txt.mp4").exists():
         nuevos.append(("cartel_centro_hueco", cch_))
-    # 22-10 (Leandro, CLAVE): el cartel va del LADO DE LA CABEZA CON MÁS AIRE (arriba 0→pelo vs abajo mentón→1460). NO declarable.
+    # 22-10 (Leandro, CLAVE): el cartel va del LADO DE LA CABEZA CON MÁS AIRE (arriba 0→pelo vs abajo mentón→1920; zona segura fuera). NO declarable.
     cla_ = EDIC / "scripts" / "verificar" / "cartel_lado_aire.py"
     if cla_.exists() and etapa is None and cfg.get(folder, "cartel") and (edir / "final_txt.mp4").exists():
         nuevos.append(("cartel_lado_aire", cla_))
@@ -1076,6 +1097,15 @@ def _main(argv):
             resultados.append(R("tramos_minipausa", "OK", resumen_de(texto, rc)))
         elif rc == 1:
             resultados.append(R("tramos_minipausa", "ACEPTADO", "AVISO (hasta probarlo, 07-10): " + resumen_de(texto, rc)))
+
+    # (HF 22-10, Leandro) insert flotante APILADO pegado a cabeza/sub/cartel: AVISO (> 80 px de hueco muerto). Gate nuevo, no frena.
+    ic_ = EDIC / "scripts" / "verificar" / "insert_cerca.py"
+    if ic_.exists() and (edir / "_insert_oido.json").exists() and etapa is None and quiere("insert_cerca"):
+        rc, texto = correr([str(VENV_VOZ) if VENV_VOZ.exists() else sys.executable, str(ic_), str(tanda), folder], "insert_cerca", logdir=logdir)   # cv2 (YuNet/rembg) sólo en .venv-voz
+        if rc == 0:
+            resultados.append(R("insert_cerca", "OK", resumen_de(texto, rc)))
+        elif rc == 1:
+            resultados.append(R("insert_cerca", "ACEPTADO", "AVISO (nuevo 22-10): " + resumen_de(texto, rc)))
 
     # ── la tabla ──────────────────────────────────────────────────────────────────────────────
     # ── 16 (07-10): pieza CORREGIDA POR VENTANA (`edit/_parche.json` lo deja `parche_ventana.py --aplicar`): los gates del

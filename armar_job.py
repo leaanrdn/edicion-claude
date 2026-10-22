@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Arma el `edit/job.json` de un a-roll desde cero, mapeando los clips POR DIÁLOGO.
 
-    python armar_job.py <carpeta del CREATIVO: …/VIE7/ad3> <guion.md> <N> \n           [--estilo montserrat2|poppins|montserrat|inter] [--karaoke] [--mv 470] [--music X.WAV]
+    python armar_job.py <carpeta del CREATIVO: …/VIE7/ad3> <guion.md> <N> \n           [--estilo montserrat2|poppins|montserrat|inter] [--karaoke] [--mv N (sin él: job SIN mv; 22-10 T6)] [--sub-tamano grande|chico] [--music X.WAV]
 
 `montserrat2` (28-08) es Montserrat Bold en minúscula, sin contorno ni sombra, con el tracking
 apretado a **−12 %** del cuerpo. Si Leandro pide «un poco más separado», va **−8 %**: se agrega
@@ -260,7 +260,10 @@ def main(proj, guion, n, karaoke, mv, music, sin_trans=False, estilo="montserrat
            # `--sin-transiciones` quedó sin efecto: ya es el único comportamiento.
            "transitions": False,
            "trans_dur": 0.15,
-           "sub": 134, "subw": 1400, "maxw": 3, "subcap": 13, "mv": mv,
+           # 22-10 (T6): SIN `--mv` el job NO lleva `mv` (subs.py da ROJO si ningún mv_zonas/mv_hook cubre el tramo: ya no hay y≈1450 inventada).
+           # `--sub-tamano grande|chico` (85/63 px de «l») va en lugar de `sub` 134 (con `sub` explícito subs.py ignora `sub_tamano`).
+           **({"sub": 134} if "--sub-tamano" not in sys.argv else {"sub_tamano": sys.argv[sys.argv.index("--sub-tamano") + 1]}),
+           "subw": 1400, "maxw": 3, "subcap": 13, **({"mv": mv} if mv is not None else {}),
            # ⛔ EL ESTILO DE SUBTÍTULO SE PIDE POR NOMBRE (2026-08-23): "u7" (el actual: Poppins +
            # silueta) · "montserrat" (borde fino, sin sombra, karaoke amarillo) · "inter" (blanco
            # pelado). El preset fija fuente, contorno, sombra y karaoke de una — antes eran cinco
@@ -307,5 +310,5 @@ if __name__ == "__main__":
         print(__doc__); sys.exit(2)
     g = lambda f, d: (sys.argv[sys.argv.index(f) + 1] if f in sys.argv else d)
     sys.exit(main(a[0], a[1], int(a[2]), "--karaoke" in sys.argv,
-                  int(g("--mv", 470)), g("--music", "monton/Corporate Inspirational.WAV"),
+                  (int(g("--mv", 0)) or None), g("--music", "monton/Corporate Inspirational.WAV"),
                   "--sin-transiciones" in sys.argv, g("--estilo", "montserrat2")))

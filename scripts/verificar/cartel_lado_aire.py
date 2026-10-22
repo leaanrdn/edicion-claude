@@ -7,7 +7,7 @@ LADO DE LA CABEZA CON MÁS AIRE.
 
 MIDE, por cada cartel de `_edicion.json`/compose.json (con o sin fondo; `renglon` = titular apilado no aplica):
   · AIRE ARRIBA = borde de arriba del encuadre (y=0) → pelo del a-roll (`pelo_aroll`, YuNet; el más alto del tramo).
-  · AIRE ABAJO  = mentón (`cartel_centro_hueco.menton_tramo`, el más bajo del tramo; MENTÓN COMÚN si hay ≥2 tandas) → 1460.
+  · AIRE ABAJO  = mentón (`cartel_centro_hueco.menton_tramo`, el más bajo del tramo; MENTÓN COMÚN si hay ≥2 tandas) → 1920 (borde del cuadro; T1 22-10).
   · LADO DEL CARTEL = la caja de la diferencia final_txt − final (cuadro entero): su centro por debajo del medio de la cabeza = abajo.
 ROJO si el cartel quedó en el lado con MENOS aire y el otro lado tiene ≥ RATIO (1,3×) Y ≥ MIN_PX (80 px) más.
 Sin cartel / sin cara medible en el a-roll (b-roll a pantalla completa, split) = NO APLICA (OK con la línea). CPU sólo.

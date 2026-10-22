@@ -9,10 +9,10 @@ viejo, SÓLO con orden de Leandro. Se pasa explícito a insert_recuadro (no depe
 Hace en UN comando los 3 pasos que se hacían a mano (19-10, H39/H40; IMPREVISTOS «el insert del oído»):
   1) imagen -> recorte CUADRADO centrado -> escala 1640 -> `zoompan` 1,00 -> 1,08 (N = round((hasta-desde+0,1)*30) cuadros, 30 fps)
      a un mp4 cuadrado de 820 px  (se GUARDA en `adN/edit/_insert_oido.mp4`: ya no hay que reconstruirlo);
-  2) `insert_recuadro.py <mp4> --video <base> --out-video <out> --desde --hasta --ancho-pct 38 --y 1480` (SIN borde);
+  2) `insert_recuadro.py <mp4> --video <base> --out-video <out> --desde --hasta --ancho-pct 38 --pegado auto` (SIN borde; 22-10: pegado a la cabeza, ya no y=1480);
   3) la salida queda con los MISMOS cuadros que la base (insert_recuadro ya no alarga: 19-10).
 JSON (`<proyecto>/adN/edit/_insert_oido.json`): imagen (ruta absoluta, relativa a Downloads/ o a EdicionClaude/), desde, hasta,
-ancho_pct (38), y (1480), borde (false). Las claves extra (zoom, version, fecha, mp4) se ignoran/actualizan.
+ancho_pct (38), y ("auto" = pegado; o un N fijo), borde (false). Las claves extra (zoom, version, fecha, mp4) se ignoran/actualizan.
 Nunca escribe sobre `--video`; `--out` debe ser otro archivo. El `hook_mas_cuerpo.py` lo llama solo sobre el completo.
 Exit: 0 ok · 2 falta json/imagen/base · 1 ffmpeg falló.
 """
@@ -89,15 +89,23 @@ def pegar(proy, ad, base, out, json_path=None, seco=False, fade=None):
         print("!! --out no puede ser el mismo archivo que --video (lo entregado no se pisa)")
         return 2
     desde, hasta = float(cfg["desde"]), float(cfg["hasta"])
-    ancho, y = cfg.get("ancho_pct", 38), int(cfg.get("y", 1480))
+    ancho = cfg.get("ancho_pct", 38)
+    # (HF 22-10) default nuevo: "auto" = pegado a la cabeza (abajo del cuello/sub o arriba del pelo, el lado con más aire). "y": N = fijo (viejo).
+    y = cfg.get("y", "auto")
+    pegado = cfg.get("pegado") or (y if isinstance(y, str) else None)
+    if pegado is not None and pegado not in ("auto", "abajo", "arriba"):
+        pegado = "auto"
+    y = None if pegado else int(y)
     mp4 = jp.with_suffix(".mp4")
-    print(f"{ad}: insert {img.name} {desde:.2f}-{hasta:.2f} s · ancho {ancho} % · y {y} · {'CON' if cfg.get('borde') else 'sin'} borde")
+    print(f"{ad}: insert {img.name} {desde:.2f}-{hasta:.2f} s · ancho {ancho} % · {'pegado ' + pegado if pegado else 'y ' + str(y)} · {'CON' if cfg.get('borde') else 'sin'} borde")
     if seco:
         return 0
     n = hacer_mp4(img, desde, hasta, mp4)
     cmd = [PY if Path(PY).exists() else sys.executable, str(EDIC / "scripts" / "componer" / "insert_recuadro.py"), str(mp4),
            "--video", str(base), "--out-video", str(out), "--desde", f"{desde}", "--hasta", f"{hasta}",
-           "--ancho-pct", f"{ancho}", "--y", str(y), "--out-png", str(jp.with_name("_insert_oido_placa.png"))]
+           "--ancho-pct", f"{ancho}", "--out-png", str(jp.with_name("_insert_oido_placa.png")),
+           "--info-json", str(jp.with_name("_insert_oido_pos.json"))]
+    cmd += ["--pegado", pegado] if pegado else ["--y", str(y)]
     if cfg.get("borde"):
         cmd.append("--con-borde")
     # 21-10 (Leandro: «inserts SIEMPRE en seco»): fade 0 por default, pasado EXPLÍCITO a insert_recuadro (no depende de su default).
@@ -106,9 +114,11 @@ def pegar(proy, ad, base, out, json_path=None, seco=False, fade=None):
     cmd += ["--fade", f"{float(fd)}"]
     print(f"   insert {'EN SECO (fade 0)' if not float(fd) else 'con fade ' + str(fd) + ' s'}")
     r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", **kwargs_sin_ventana())
+    if r.stdout.strip():
+        print("   " + "\n   ".join(l for l in r.stdout.strip().splitlines() if "PEGADO" in l or "NO ENTRA" in l))
     if r.returncode:
         print((r.stdout + r.stderr)[-1500:])
-        return 1
+        return 2 if r.returncode == 2 else 1       # 2 = no entra pegado: full breve (reglas/BROLL.md)
     print(f"   zoom mp4 {n} cuadros -> {mp4.name} · salida {out}")
     return 0
 
