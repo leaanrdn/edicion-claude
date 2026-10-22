@@ -736,7 +736,8 @@ ANIM_FPS = 30
 DIRS_ANIM = ("sube", "baja", "derecha", "izquierda")
 MODO_ANIM = "recorte"              # `--entrada-modo` (recorte | solo)
 ESTILO_ANIM = None                 # estilo del cartel actual (para separar la caja de la letra)
-RENGLON_CLAVE = None               # `--clave`: ver main (ms de retraso por renglón)
+RENGLON_CLAVE = None               # `--clave` (22-10 noche, regla (6)): {índice de renglón 0-based: (segundos desde `desde`, dirección)}
+                                   # — ese renglón queda INVISIBLE hasta que se dice su palabra clave y entra con SU apertura
 
 
 def _norm_anim(valor, que):
@@ -798,21 +799,26 @@ def _preparar_renglones(png, estilo):
     return base.astype(np.uint8), capas, w, h
 
 
-def _frame_anim(base, capas, w, h, tau, dur_in, ent, dur_out, sal, T, modo, padx, pady, stag):
-    """Un cuadro (RGBA PIL) en el instante `tau` (s desde que arranca el cartel). T = duración total de la ventana (None = sin salida)."""
+def _frame_anim(base, capas, w, h, tau, dur_in, ent, dur_out, sal, T, modo, padx, pady, stag, claves=None):
+    """Un cuadro (RGBA PIL) en el instante `tau` (s desde que arranca el cartel). T = duración total de la ventana (None = sin salida).
+    `claves` = {renglón: (retardo s, dirección)}: ese renglón no se dibuja antes de su retardo y entra con su dirección."""
     import numpy as np
     eo = lambda p: 1 - (1 - min(max(p, 0.0), 1.0)) ** 3
     Hh, Ww = h + 2 * pady, w + 2 * padx
     out = np.zeros((Hh, Ww, 4), np.uint8)
     out[pady:pady + h, padx:padx + w] = base
     n = len(capas)
+    claves = claves or {}
     for i, (capa, y0, y1) in enumerate(capas):
         dx = dy = 0
-        if ent:
-            p = eo((tau - i * stag) / dur_in)
+        ent_i, ret_i = (claves[i][1], claves[i][0]) if i in claves else (ent, i * stag)
+        if i in claves and tau < ret_i:
+            continue                            # renglón clave: todavía no se dijo su palabra
+        if ent_i:
+            p = eo((tau - ret_i) / dur_in)
             bh = y1 - y0
-            dy += {"sube": bh * (1 - p), "baja": -bh * (1 - p)}.get(ent, 0)
-            dx += {"derecha": w * (1 - p), "izquierda": -w * (1 - p)}.get(ent, 0)
+            dy += {"sube": bh * (1 - p), "baja": -bh * (1 - p)}.get(ent_i, 0)
+            dx += {"derecha": w * (1 - p), "izquierda": -w * (1 - p)}.get(ent_i, 0)
         if sal and T is not None:
             p = min(max((tau - (T - dur_out - (n - 1) * stag + i * stag)) / dur_out, 0.0), 1.0) ** 2     # salida: ease-in
             bh = y1 - y0
@@ -852,20 +858,30 @@ def _anim_secuencia(png, ent, ms_in, sal, ms_out, dur_ventana, modo, estilo, tag
     stag = (STAG_MS if stag_ms is None else stag_ms) / 1000.0
     base, capas, w, h = _preparar_renglones(png, estilo)
     n = len(capas)
+    claves = dict(retardos or {})
+    malos = [i for i in claves if not 0 <= i < n]
+    if malos:
+        sys.exit(f"!! ROJO --clave: el cartel tiene {n} renglón(es) y se pidió el renglón {', '.join(str(i + 1) for i in malos)}")
     din = max(0.03, min(1.5, float(ms_in) / 1000.0))
     dout = max(0.03, min(1.5, float(ms_out) / 1000.0))
     Te = (din + (n - 1) * stag) if ent else 0.0
     Tx = (dout + (n - 1) * stag) if (sal and dur_ventana) else 0.0
-    if dur_ventana is not None and Te + Tx > dur_ventana:      # ventana corta: las dos mitades se comprimen
+    if claves:      # el renglón clave entra a SU tiempo (el de la palabra): no se comprime
+        Te = max(Te, max(r + din for r, _ in claves.values()))
+        if dur_ventana is not None and Te + Tx > dur_ventana:
+            sys.exit(f"!! ROJO --clave: el renglón clave termina de entrar a {Te:.2f}s del cartel y la ventana dura {dur_ventana:.2f}s "
+                     f"(con salida {Tx:.2f}s) — la palabra clave se dice demasiado tarde para este cartel")
+    elif dur_ventana is not None and Te + Tx > dur_ventana:      # ventana corta: las dos mitades se comprimen
         k = dur_ventana / (Te + Tx)
         din, dout, stag = din * k, dout * k, stag * k
         Te, Tx = Te * k, Tx * k
     padx = pady = 0
     if modo == "solo":
         bmax = max(c[2] - c[1] for c in capas)
-        if ent in ("sube", "baja") or sal in ("sube", "baja"):
+        dirs = {ent, sal} | {d for _, d in claves.values()}
+        if dirs & {"sube", "baja"}:
             pady = bmax
-        if ent in ("derecha", "izquierda") or sal in ("derecha", "izquierda"):
+        if dirs & {"derecha", "izquierda"}:
             padx = w
     d_ = Path(png).parent / "_anim"
     d_.mkdir(exist_ok=True)
@@ -874,11 +890,11 @@ def _anim_secuencia(png, ent, ms_in, sal, ms_out, dur_ventana, modo, estilo, tag
     lineas = []
 
     def guardar(tau, nombre):
-        _frame_anim(base, capas, w, h, tau, din, ent, dout, sal, dur_ventana, modo, padx, pady, stag).save(nombre)
+        _frame_anim(base, capas, w, h, tau, din, ent, dout, sal, dur_ventana, modo, padx, pady, stag, claves).save(nombre)
         return nombre
     t = 0.0
     k = 0
-    while ent and t < Te - 1e-9:
+    while (ent or claves) and t < Te - 1e-9:
         f = guardar(t, f"{pref}_e{k:03d}.png")
         lineas.append((f, fr)); t += fr; k += 1
     hold = ((dur_ventana - Te - Tx) if dur_ventana is not None else 3600.0)
@@ -903,21 +919,26 @@ def _anim_secuencia(png, ent, ms_in, sal, ms_out, dur_ventana, modo, estilo, tag
     return lst, padx, pady
 
 
-def _entrada_overlay(png, desde, hasta, entrada, ms, salida, ms_salida, tag, mg=0):
-    """-> dict(args_ffmpeg, padx, pady, anim) para una capa de cartel. Sin entrada ni salida: el PNG estático de siempre."""
+def _entrada_overlay(png, desde, hasta, entrada, ms, salida, ms_salida, tag, mg=0, claves=None):
+    """-> dict(args_ffmpeg, padx, pady, anim) para una capa de cartel. Sin entrada ni salida: el PNG estático de siempre.
+    `claves` = RENGLON_CLAVE (sólo el cartel de una fase: `sobre_video`)."""
     ent = _norm_anim(entrada, "entrada")
     sal = _norm_anim(salida, "salida") if hasta is not None else None
-    if not ent and not sal:
+    if not ent and not sal and not claves:
         return {"args": ["-i", str(png)], "padx": 0, "pady": 0, "anim": False}
     if mg:
+        if claves:
+            sys.exit("!! ROJO --clave: con --sombra nube no hay apertura por renglón (el renglón clave no podría entrar a su tiempo)")
         print("   ~ --sombra nube: la apertura por renglón no aplica con nube (queda seco)")
         return {"args": ["-i", str(png)], "padx": 0, "pady": 0, "anim": False}
     dur = (float(hasta) - float(desde or 0.0)) if hasta is not None else None
-    r = _anim_secuencia(png, ent, ms, sal, ms_salida, dur, MODO_ANIM, ESTILO_ANIM, tag)
+    r = _anim_secuencia(png, ent, ms, sal, ms_salida, dur, MODO_ANIM, ESTILO_ANIM, tag, retardos=claves)
     if not r:
         return {"args": ["-i", str(png)], "padx": 0, "pady": 0, "anim": False}
     lst, padx, pady = r
     print(f"   apertura por renglón (22-10 T4): entrada {ent or 'seca'} · salida {sal or 'seca'} · modo {MODO_ANIM} · desfase {STAG_MS} ms · SIN fundido")
+    for i, (rt, d) in sorted((claves or {}).items()):
+        print(f"   renglón clave {i + 1}: entra «{d}» a {rt:.2f}s del cartel ({float(desde or 0) + rt:.2f}s del video)")
     return {"args": ["-f", "concat", "-safe", "0", "-i", str(lst)], "padx": padx, "pady": pady, "anim": True}
 
 
@@ -983,7 +1004,7 @@ def sobre_video(png, video, out_video, y, desde=None, hasta=None, x_centro=None,
         x = str(max(0, min(W - im.size[0], int(x_centro) - im.size[0] // 2)) - margen)
         print(f"   --x-manual: cartel centrado en x={int(x_centro)} (borde izquierdo {x})")
     # (22-10 T4) ENTRADA / SALIDA por renglón, SIN fundido de alfa (ver `_entrada_overlay`). Sin --entrada ni --salida: el PNG estático de siempre.
-    ov = _entrada_overlay(png, desde, hasta, entrada, ms, salida, ms_salida, "u", margen)
+    ov = _entrada_overlay(png, desde, hasta, entrada, ms, salida, ms_salida, "u", margen, RENGLON_CLAVE)
     if ov["padx"] or ov["pady"]:
         x = f"(W-w)/2" if x_centro is None else str(int(x) - ov["padx"])
         png_y = png_y - ov["pady"]
@@ -1340,8 +1361,47 @@ if __name__ == "__main__":
     ap.add_argument("--palabra-hook", action="store_true",
                     help="(22-10 T5) estilo HOOK palabra a palabra: imprime el tamaño (PIL) con que la palabra MÁS LARGA ocupa el 55 %% del ancho "
                          "(el resto usa ESE mismo tamaño) y lo aplica como --fs")
+    ap.add_argument("--clave", action="append", default=[], metavar="RENGLON:CUANDO[:DIRECCION]",
+                    help="(22-10 noche, regla (6) de la apertura por renglón) el renglón RENGLON (1 = el de arriba) lleva la PALABRA CLAVE: "
+                         "queda invisible hasta CUANDO y entra con OTRA apertura. CUANDO = segundo del VIDEO (p. ej. 2.35) o la PALABRA "
+                         "(se busca en edit/timeline.json, la 1.ª dentro de [--desde, --hasta]). DIRECCION = sube|baja|derecha|izquierda "
+                         "(default: una distinta de --entrada). Repetible. Sólo cartel de una fase (texto inicial sin fases)")
     a = ap.parse_args()
     MODO_ANIM, STAG_MS, ESTILO_ANIM = a.entrada_modo, a.desfase_ms, a.estilo
+    if a.clave:
+        _ent0 = _norm_anim(a.entrada, "entrada")
+        _d0 = float(a.desde or 0.0)
+        _tl_words = None
+        RENGLON_CLAVE = {}
+        for _c in a.clave:
+            _p = _c.split(":")
+            if len(_p) < 2 or not _p[0].strip().isdigit():
+                sys.exit(f"!! --clave «{_c}»: el formato es RENGLON:CUANDO[:DIRECCION] (p. ej. 2:2.35 o 2:pitido:izquierda)")
+            _r, _cu = int(_p[0]) - 1, _p[1].strip()
+            _dir = _p[2].strip() if len(_p) > 2 and _p[2].strip() else ("izquierda" if _ent0 in ("sube", "baja") else "sube")
+            if _dir not in DIRS_ANIM:
+                sys.exit(f"!! --clave «{_c}»: dirección «{_dir}» no vale ({' | '.join(DIRS_ANIM)}; nunca fundido)")
+            try:
+                _t = float(_cu.replace(",", "."))
+            except ValueError:
+                if _tl_words is None:
+                    import json as _jc, unicodedata as _ud
+                    _tlp = next((Path(v).parent / "timeline.json" for v in (a.video, a.out_video) if v
+                                 and (Path(v).parent / "timeline.json").exists()), None)
+                    if not _tlp:
+                        sys.exit(f"!! --clave «{_c}»: CUANDO es una palabra y no hay timeline.json junto a --video — pasá el segundo")
+                    _tl_words = _jc.loads(_tlp.read_text(encoding="utf-8")).get("words") or []
+                    _nrm = lambda s: "".join(ch for ch in _ud.normalize("NFD", s.lower()) if ch.isalnum() and not _ud.combining(ch))
+                _hit = next((w for w in _tl_words if _nrm(w.get("text", "")).startswith(_nrm(_cu)) and _nrm(_cu)
+                             and w["s"] >= _d0 - 0.05 and (a.hasta is None or w["s"] < a.hasta)), None)
+                if not _hit:
+                    sys.exit(f"!! ROJO --clave «{_c}»: «{_cu}» no se dice entre {_d0:.2f}s y "
+                             f"{'el final' if a.hasta is None else f'{a.hasta:.2f}s'} (timeline.json) — pasá el segundo a mano")
+                _t = float(_hit["s"])
+                print(f"   --clave: «{_cu}» se dice a {_t:.2f}s (timeline.json)")
+            if _t < _d0:
+                sys.exit(f"!! ROJO --clave «{_c}»: {_t:.2f}s es antes de que aparezca el cartel (--desde {_d0:.2f})")
+            RENGLON_CLAVE[_r] = (_t - _d0, _dir)
     if a.sombra == "nube" and a.estilo not in SOMBRA:
         sys.exit("--sombra nube sólo vale con --estilo sombra")
     if a.palabras_estilo:
@@ -1350,6 +1410,8 @@ if __name__ == "__main__":
     if a.fuente:
         FUENTE_TTF = a.fuente
     if a.estilo == "renglon":
+        if RENGLON_CLAVE:
+            sys.exit("!! --clave no aplica a --estilo renglon (cuadro-exacto, un solo renglón por capa)")
         sys.exit(main_renglon(a))
     if a.entrada == "pop":
         sys.exit("--entrada pop sólo vale con --estilo renglon (cuadro-exacto)")
@@ -1670,6 +1732,9 @@ if __name__ == "__main__":
             except Exception as _ex:
                 print(f"   ~ sidecar del cartel no escrito: {_ex}")
             if a.video and not a.solo_plan:
+                if RENGLON_CLAVE:
+                    sys.exit("!! ROJO --clave: el cartel salió en FASES y el renglón clave sólo vale en un cartel de una fase "
+                             "(texto inicial sin fases: --fases no o reescribir más corto)")
                 sobre_video_fases(fases_info, a.video, a.out_video or "con_cartel.mp4", a.x_manual, a.entrada, a.entrada_ms, a.salida, a.salida_ms)
             sys.exit(0)
 

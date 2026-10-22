@@ -75,7 +75,12 @@ def main(proj, seg, desde, out, negro=False, estilos=None):
     #    Montserrat e Inter resignan sombra, así que un fondo claro es donde se pierden. Buscar el
     #    frame lindo esconde exactamente el defecto que la muestra tiene que mostrar.
     #  · «lleno» = el instante con más palabras en pantalla (el cartel más ancho).
-    MV_ = int(base.get("mv", 470))
+    # 22-10 noche: sin 470 inventado — `mv` del job o, si no, la 1.ª zona medida (`mv_zonas`); sin ninguna = ROJO
+    _mvz = [z[2] for z in (base.get("mv_zonas") or []) if len(z) > 2 and z[2] is not None]
+    if base.get("mv") is None and not _mvz:
+        sys.exit("!! ROJO muestra_subs: el job no trae `mv` ni `mv_zonas` (altura del sub sin medir) — "
+                 "medir la cara (split_aroll --job / mv_zonas en _edicion.json) antes de la muestra")
+    MV_ = int(base["mv"] if base.get("mv") is not None else _mvz[0])
     cand = [round(x, 2) for x in
             [(w["s"] + w["e"]) / 2 for w in ws] if 0.1 < x < d - 0.1]
     crop = f"crop=1080:300:0:{max(0, 1920 - MV_ - 200)}"

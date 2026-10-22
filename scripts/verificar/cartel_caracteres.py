@@ -55,6 +55,7 @@ DL = Path.home() / "Downloads"
 W, H = 1080, 1920
 MAX_CAR, MAX_ORA, MAX_REN = 15, 22, 3     # T2 22-10 noche: renglón todo MAYÚSCULA <= 15 · renglón en oración <= 22 · <= 3 renglones
 PCT, TOL_PCT = 75.0, 2.0
+PCT_COMPACTA, TOL_COMPACTA = 56.0, 3.0      # CON FONDO, variante «compacta» (H59 ad5): % de la LETRA, no de la caja
 CAP_TOPE = 140                             # T2: tope de alto de mayúscula (era 200); más angosto que 75 % POR el tope = OK
 LETRA_CARD_MIN = 45                        # T8: letra de una card >= 45 px (sólo si cards.json la trae)
 
@@ -463,7 +464,15 @@ def medir_pieza(tdir, pieza, video=True, cuadros=4):
                 r["ancho_px"], r["ancho_pct"] = w, round(100.0 * w / W, 1)
                 tope = bool(r["cap_px"] and r["cap_px"] >= CAP_TOPE * 0.97)
                 lo, hi = PCT - TOL_PCT, PCT + TOL_PCT
-                if r["ancho_pct"] > hi:
+                # (22-10 noche, Leandro, punto 10) CON FONDO hay 2 variantes, sin fija: la CAJA al 75 % o la «COMPACTA» de
+                # H59 ad5 (letra del renglón más largo ≈56 % del ancho, mayúscula ≈58 px); se elige por el espacio.
+                letra_pct = None
+                if quien == "la CAJA" and r["fs"] and TE:
+                    letra_pct = round(100.0 * (w - 2 * TE.PAD_X_FS * float(fs)) / W, 1)
+                if letra_pct is not None and PCT_COMPACTA - TOL_COMPACTA <= letra_pct <= PCT_COMPACTA + TOL_COMPACTA:
+                    r["info"].append(f"variante COMPACTA (letra {letra_pct} % del ancho, caja {r['ancho_pct']} %)")
+                    r["compacta"] = True
+                elif r["ancho_pct"] > hi:
                     r["rojos"].append(f"{quien} mide {r['ancho_pct']} % del ancho: la regla es {PCT:g} % (±{TOL_PCT:g})")
                 elif r["ancho_pct"] < lo:
                     if tope:

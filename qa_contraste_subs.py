@@ -107,7 +107,13 @@ def analizar(ad, forzar=None):
     umbral = DEFENSA[defensa]
 
     fs = job.get("sub", 134)
-    mv = job.get("mv", 470)
+    # 22-10 noche: sin 470 inventado — `mv` del job o la 1.ª zona medida (`mv_zonas`)
+    mv = job.get("mv")
+    if mv is None:
+        mv = next((z[2] for z in (job.get("mv_zonas") or []) if len(z) > 2 and z[2] is not None), None)
+    if mv is None:
+        print(f"  {ad.name:<6} sin `mv` ni `mv_zonas` en el job: no hay altura del sub que medir (subs.py da ROJO)")
+        return None
     f = fuente(job.get("font", "Poppins"), fs)
     alto = int(fs * PIL_A_PANTALLA * 1.15)          # alto de la línea, en px de pantalla
     y1 = 1920 - mv

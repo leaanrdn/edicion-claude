@@ -58,7 +58,9 @@ Es el reemplazo declarativo del `edit_rNN.sh` escrito a mano: lo que antes viví
 script de una tanda, acá es data que el orquestador lee.
 
     {
-      "_default": { "estilo": "montserrat2", "mv": 470, "fx": "--every 0 --solo-apertura" },   (20-10: NUNCA luz; ver fx_default.py)
+      "_default": { "estilo": "montserrat2", "fx": "--every 0 --solo-apertura" },   (20-10: NUNCA luz; ver fx_default.py)
+      (22-10 noche: sin `"mv": 470` por defecto — la altura del sub sale de la cara MEDIDA (`mv_zonas`); `mv` va
+       sólo si se declara a mano; sin ninguna de las dos, subs.py da ROJO)
       "ad3": { "guion": "guiones/R61-LUNES/mentra-r61-lunes-10.md", "n": 3,
                "karaoke": true, "cartel": "EL PITIDO NO SE TAPA",
                "cartel_opts": "--banda arriba --desde 0 --hasta 3.0" }
@@ -623,7 +625,9 @@ def cmds_pieza(paso, tanda, folder, cfg, o, rehacer_job, dry=False):
                 "_comentario": f"{tanda.name}-{folder} — VO sobre b-roll. Este job SÓLO alimenta subs.py; av_nosubs.mp4 "
                                "+ timeline.json los escribe build_av.py con el storyboard.json de la pieza. `music` "
                                "va sólo para cortes_al_compas (subs.py no la usa; la mezcla es de build_av).",
-                "estilo": str(cfg.get(folder, "estilo", "montserrat2")), "mv": cfg.get(folder, "mv", 470),
+                "estilo": str(cfg.get(folder, "estilo", "montserrat2")),
+                # 22-10 noche: `mv` sólo si _edicion.json lo declara (sin altura medida/declarada = ROJO en subs.py)
+                **({"mv": cfg.get(folder, "mv")} if cfg.get(folder, "mv") is not None else {}),
                 "proper": ["mentra"], "concepts": ["tinnitus"], "shadow_style": "silueta",
                 # `"silueta_fuerza"` en _edicion.json: lo que pide `qa_contraste_render` en rojo (escala 0-1)
                 **({"silueta_fuerza": _sf} if _sf else {}),
@@ -1000,7 +1004,7 @@ def init_cfg(tanda, cfg, piezas, dry):
         print(f"!! {dst} ya existe — no se pisa. Editalo a mano.")
         return 1
     d = {"_default": {"guion": "guiones/R<NN>-<DIA>/mentra-r<nn>-<dia>-10.md",
-                      "estilo": "montserrat2", "mv": 470,
+                      "estilo": "montserrat2",      # 22-10 noche: sin `mv` (la altura sale de la cara medida)
                       "fx": _fxd.FX_NUEVO}}     # 20-10: sin luces (reglas/TRANSICIONES-RITMO-SONIDO.md § Luz: dónde va)
     for p in piezas:
         e = {"n": num_de(p)}
