@@ -1,0 +1,187 @@
+{
+ "notas": [
+  "## Lo que cambia respecto de R35\n\n**Cada talking-head lleva UNA sola imagen** y sus siete takes salen de ahí: la pieza es una toma\ncontinua con jump-cuts internos. Son **13 imágenes contra las 27 de R35** y **4 clips de b-roll\ncontra 20**. No es un ahorro accidental: es la consecuencia de que **el prop viva dentro del\ncuadro** en vez de en un inserto.\n\n**Tres reglas que rigen todo este doc:**\n\n1. **El encuadre NO puede ser cercano.** R33 midió que la competencia filma en primer plano extremo\n   y R35 lo aplicó. Acá no se puede: si la cara llena el cuadro **desaparecen los tres frascos, el\n   ventilador y la notebook**, que son el dispositivo del día. Van en **medium close-up / medium\n   shot**, con el prop visible en el tercio inferior. Es una concesión consciente y queda anotada:\n   si la tanda retiene peor, el encuadre es el primer sospechoso.\n2. **El gesto lo hace Veo, no la imagen.** La imagen es el **estado inicial** —los frascos parados,\n   las aspas girando, la tapa abierta—. Lo que pasa **durante** va en la línea `Acción:`.\n3. **`Expresiones: tono tranquilo.` en todos los bloques**, sin excepción.\n\n⚠ **Ningún prompt de avatar lleva el gotero Mentra en la mano** — lo agrega Leandro. Los frascos\ngenéricos sí van en la imagen: no son el producto."
+ ],
+ "broll": [
+  {
+   "id": "FRA1",
+   "titulo": "los dos frascos que se juntan",
+   "para": "c3",
+   "nanobanana": "ugc, iphone shot. Plano cenital de una mesa de comedor de madera clara con dos frascos de suplemento bien distintos: uno blanco con etiqueta verde y uno ámbar con etiqueta amarilla, con el texto demasiado chico para leerse, PARADOS separados uno del otro. El blanco está destapado, con la tapa dada vuelta al costado y cinco o seis pastillas sueltas desparramadas entre los dos. Una mano de mujer de unos 45 años apoyada al costado, relajada, sin agarrar nada. NADIE EN CUADRO salvo la mano. close-up cenital sobre la mesa, camera overhead, luz de tarde entrando de costado. no text. no ui. no blur.",
+   "veo": "La mano entra en cuadro, junta los dos frascos de un solo movimiento y los deja pegados en el centro; chocan y quedan quietos, con las pastillas sueltas desparramadas alrededor. Cámara fija apoyada, con una deriva mínima de mano. Sonido del vidrio contra la madera. Sin voz."
+  },
+  {
+   "id": "CIR1",
+   "titulo": "el círculo de los cuatro escalones",
+   "para": "c4",
+   "nanobanana": "Ilustración 3D limpia sobre fondo oscuro azulado: cuatro bloques redondeados dispuestos en círculo, unidos por flechas gruesas que van de uno al siguiente y vuelven al primero. Cada bloque tiene adentro un ícono simple y grande: un oído, una cama, una cabeza, y un oído otra vez más marcado. NADIE EN CUADRO. plano general del gráfico, composición centrada, camera at eye level, cámara al frente, sin manos. no text. no ui. no blur.",
+   "veo": "Las flechas se encienden de a una siguiendo el círculo, y al llegar a la última el primer bloque vuelve a encenderse más fuerte que antes. Push-in muy lento hacia el centro. Sin voz.",
+   "nota": "**Va SIN texto.** Los cuatro escalones los nombra ella en el audio; si el motor escribe rótulos, los inventa."
+  },
+  {
+   "id": "MOS1",
+   "titulo": "la caja que se gira en el mostrador",
+   "para": "c5",
+   "nanobanana": "ugc, iphone shot. Plano cenital cerrado de un mostrador de farmacia de melamina clara con una caja de suplemento blanca con una franja verde y texto demasiado chico para leerse, APOYADA de frente. Las manos de una mujer de unos 42 años a los costados de la caja, quietas, sin agarrarla todavía. NADIE EN CUADRO salvo las manos. close-up cenital, camera overhead, luz de tubo fría y pareja. no text. no ui. no blur.",
+   "veo": "Las manos toman la caja, la giran 180 grados para dejar la parte de atrás mirando a cámara y la apoyan de nuevo. Cámara fija arriba, apoyada. Sonido del cartón contra la melamina. Sin voz."
+  },
+  {
+   "id": "MOS2",
+   "titulo": "el frasco que se suelta en el mostrador",
+   "para": "c5",
+   "nanobanana": "ugc, iphone shot. CLOSE-UP lateral de un mostrador de farmacia con un frasco de gotero Mentra PARADO sobre la melamina, y la mano de una mujer de unos 42 años todavía sosteniéndolo por el cuello. NADIE EN CUADRO salvo la mano. medium close-up lateral, camera at eye level, luz de tubo con estantes desenfocados al fondo. no text. no ui. no blur.",
+   "veo": "La mano suelta el frasco y se retira del cuadro; el frasco queda parado y solo en el mostrador. Cámara fija apoyada. Sonido seco del vidrio al apoyarse. Sin voz.",
+   "nota": "**CLOSE-UP, siempre.** Un b-roll de producto va con el frasco llenando el cuadro: en plano medio el producto queda chico y el inserto no muestra nada. "
+  }
+ ],
+ "creativos": {
+  "1": {
+   "titulo": "1 · Mujer 42 — el swap",
+   "genero": "FEMALE",
+   "edad": 42,
+   "imagen": "Mujer del dormitorio",
+   "prompt": "ugc, iphone shot. Mujer argentina de 42 años, pelo castaño atado flojo y cara sin maquillaje, buzo gris liso, SENTADA en el borde de su cama en un dormitorio de casa de noche, MIRANDO A CÁMARA. En primer plano sobre la mesa de luz hay tres frascos de suplemento de distinta altura y color —uno blanco, uno ámbar y uno verde oscuro—, cada uno con etiqueta de un color distinto y texto ilegible, uno de ellos destapado con la tapa al lado, y un velador encendido detrás. Tiene las dos manos apoyadas sobre las rodillas. medium close-up, de la cintura para arriba, con los tres frascos visibles en el tercio inferior del cuadro, camera at eye level, subject centred, luz cálida de velador que le ilumina bien la cara, con el resto del cuarto en penumbra detrás. no text. no ui. no blur.",
+   "gestos": {
+    "LO ÚNICO QUE HICE": "mientras habla, corre los tres frasquitos hacia un costado de la mesa de luz con el dorso de la mano, sin mirarlos, y deja el frente vacío. Se escucha el vidrio arrastrándose sobre la madera."
+   },
+   "vo": null
+  },
+  "2": {
+   "titulo": "2 · Doctora clínica 40 — la pregunta que nadie hizo",
+   "genero": "FEMALE",
+   "edad": 40,
+   "imagen": "Doctora del consultorio",
+   "prompt": "Mujer argentina de 40 años, pelo oscuro recogido, ambo celeste liso, SENTADA detrás del escritorio de su consultorio, MIRANDO A CÁMARA. Tiene anteojos de marco fino puestos y una lapicera en la mano derecha apoyada sobre una carpeta abierta. Sobre el escritorio, adelante, un pastillero semanal de tapitas de colores, cargado de pastillas y abierto en dos de sus días. Detrás, colgada en la pared, una lámina anatómica grande y a color del oído, con el corte del oído interno bien marcado y rótulos demasiado chicos para leerse. medium shot, de la cintura para arriba, camera at eye level, subject centred, luz de consultorio pareja y clara. no text. no ui. no blur.",
+   "gestos": {
+    "HOOK": "mientras escucha la pregunta, deja la lapicera sobre la carpeta y se saca los anteojos con una mano; recién con los anteojos en la mano contesta."
+   },
+   "vo": {
+    "genero": "hombre",
+    "edad": 45
+   }
+  },
+  "3": {
+   "titulo": "3 · Mujer 45 — no era el activo",
+   "genero": "FEMALE",
+   "edad": 45,
+   "imagen": "Mujer del comedor",
+   "prompt": "ugc, iphone shot. Mujer argentina de 45 años, pelo castaño suelto a los hombros, remera lisa color arena, SENTADA a la mesa del comedor, MIRANDO A CÁMARA. Sobre la mesa, adelante, dos frascos de suplemento bien distintos entre sí: uno blanco con etiqueta verde y uno ámbar con etiqueta amarilla, los dos con el texto demasiado chico para leerse. El blanco está destapado, con la tapa dada vuelta al costado y cinco o seis pastillas sueltas sobre la madera. Tiene las dos manos apoyadas sobre la mesa, quietas. medium close-up, de la cintura para arriba, con los dos frascos visibles en el borde inferior del cuadro, camera at eye level, subject centred, luz de tarde entrando por una ventana lateral. no text. no ui. no blur.",
+   "gestos": {
+    "NO ERA EL ACTIVO": "junta los dos frascos de la mesa en una sola mano y los deja pegados en el centro. Se escucha el vidrio contra el vidrio."
+   },
+   "vo": null
+  },
+  "4": {
+   "titulo": "4 · Mujer 38 — el círculo",
+   "genero": "FEMALE",
+   "edad": 38,
+   "imagen": "Mujer del living",
+   "prompt": "ugc, iphone shot. Mujer argentina de 38 años, pelo oscuro recogido en un rodete flojo, buzo azul liso, SENTADA en el sillón del living de noche, MIRANDO A CÁMARA. A su lado, sobre una mesita baja, un velador encendido con luz cálida, un blíster de pastillas empezado y un vaso de agua por la mitad. Tiene las manos entrelazadas sobre las piernas. medium close-up, de la cintura para arriba, con el velador entrando en el borde del cuadro, camera at eye level, subject centred, la luz cálida del velador iluminándole bien la cara, con el resto del living en penumbra detrás. no text. no ui. no blur.",
+   "gestos": {
+    "Y VUELVE A EMPEZAR": "al decir «y volvés al principio», estira el brazo y apaga el velador; el cuadro queda con la luz de la ventana nomás. Se escucha el clic de la perilla."
+   },
+   "vo": null
+  },
+  "5": {
+   "titulo": "5 · Farmacéutica 42 — del otro lado del mostrador",
+   "genero": "FEMALE",
+   "edad": 42,
+   "imagen": "Farmacéutica del mostrador",
+   "prompt": "Mujer argentina de 42 años, pelo castaño atado, chaqueta blanca de farmacia sobre remera lisa, PARADA detrás del mostrador, MIRANDO A CÁMARA. Sobre el mostrador, adelante, una caja de suplemento blanca con una franja verde y texto demasiado chico para leerse, apoyada de frente. Detrás, estantes llenos de cajas y frascos de colores variados, desenfocados. Tiene las dos manos apoyadas sobre el mostrador. medium shot, de la cintura para arriba, con la caja visible en el borde inferior, camera at eye level, subject centred, luz de tubo fría y pareja. no text. no ui. no blur.",
+   "gestos": {
+    "LO QUE MIRO YO": "agarra la caja del mostrador, la gira para ver la parte de atrás y la vuelve a apoyar. Se escucha el cartón contra la melamina."
+   },
+   "vo": {
+    "genero": "hombre",
+    "edad": 50
+   }
+  },
+  "6": {
+   "titulo": "6 · Mujer 44 — cuatro cosas que no te van a gustar",
+   "genero": "FEMALE",
+   "edad": 44,
+   "imagen": "Mujer de la cocina",
+   "prompt": "ugc, iphone shot. Mujer argentina de 44 años, pelo castaño claro suelto, camisa de jean sobre remera blanca, PARADA en la cocina de su casa apoyada en la mesada, MIRANDO A CÁMARA. A la altura de su cadera, un cajón de la alacena abierto y lleno hasta el borde de frascos y cajas de remedios de colores y tamaños variados, apretados entre sí, todos con etiquetas ilegibles. Tiene una mano apoyada en el borde del cajón y en la otra, levantado a la altura del pecho, un frasco de gotero Mentra. medium shot, de la cintura para arriba, con el cajón entrando en el borde inferior del cuadro, camera at eye level, subject centred, luz de mañana en una cocina clara. no text. no ui. no blur.",
+   "gestos": {
+    "Y LA CUARTA": "al decir «y los pagaste todos vos», empuja el cajón con la cadera y lo cierra. Se escucha el golpe seco del cajón."
+   },
+   "vo": null
+  },
+  "7": {
+   "titulo": "7 · Empresaria 45 — recién cuando frenás",
+   "genero": "FEMALE",
+   "edad": 45,
+   "imagen": "Empresaria del escritorio",
+   "prompt": "ugc, iphone shot. Mujer argentina de 45 años, pelo oscuro suelto, camisa lisa oscura, SENTADA al escritorio de su casa de noche, MIRANDO A CÁMARA. Adelante, sobre el escritorio, una notebook plateada abierta y encendida que le ilumina la cara desde abajo, con papeles de trabajo apilados a un costado y una taza de café vacía al otro. Tiene una mano apoyada al costado del teclado. medium close-up, de la cintura para arriba, con la notebook en el borde inferior del cuadro, camera at eye level, subject centred, habitación a oscuras salvo la pantalla. no text. no ui. no blur.",
+   "gestos": {
+    "CUANDO FRENÁS": "al empezar la frase baja la tapa de la notebook y la habitación queda casi a oscuras; sigue hablando en esa penumbra. El golpe de la tapa es lo más fuerte del clip."
+   },
+   "vo": null
+  },
+  "8": {
+   "titulo": "8 · Mujer 40 — la noche del corte de luz",
+   "genero": "FEMALE",
+   "edad": 40,
+   "imagen": "Mujer del ventilador",
+   "prompt": "ugc, iphone shot. Mujer argentina de 40 años, pelo castaño atado, remera lisa gris, SENTADA en el borde de su cama de noche, sobre un acolchado grueso de invierno, MIRANDO A CÁMARA. Al lado de la cama, parado en el piso, un ventilador de pie prendido con las aspas girando, con el cabezal entrando en el cuadro a la altura de su hombro. Tiene las dos manos apoyadas sobre el acolchado. medium close-up, de la cintura para arriba, con el cabezal del ventilador visible al costado del cuadro, camera at eye level, subject centred, luz cálida de velador que le ilumina bien la cara, con el resto del dormitorio en penumbra detrás. no text. no ui. no blur.",
+   "gestos": {
+    "LO QUE CAMBIÓ": "al decir «lo apago yo», estira el brazo y apaga el ventilador; las aspas siguen girando y frenando solas mientras ella termina la frase en ese silencio. El motor bajando de vueltas es el pico del clip."
+   },
+   "vo": null
+  },
+  "9": {
+   "titulo": "9 · Mujer 43 — lo confundí con estrés",
+   "genero": "FEMALE",
+   "edad": 43,
+   "imagen": "Mujer del patio",
+   "prompt": "ugc, iphone shot. Mujer argentina de 43 años, pelo castaño recogido, remera de manga larga lisa color óxido, SENTADA a una mesa de patio, MIRANDO A CÁMARA. Sobre la mesa, adelante, un frasco de gotero Mentra, parado y cerrado. Tiene las dos manos apoyadas sobre la mesa. medium close-up, de la cintura para arriba, con el frasco visible en el borde inferior, camera at eye level, subject centred, fondo de patio con plantas y luz de media tarde. no text. no ui. no blur.",
+   "gestos": {
+    "LO QUE SÍ PROBÉ": "agarra el frasco de la mesa y le saca la tapa con gotero, sin llevárselo a la boca; lo deja destapado en la mano mientras sigue hablando. El clic de la tapa cae justo en «Ginkgo»."
+   },
+   "vo": null
+  },
+  "10": {
+   "titulo": "10 · Mujer 41 — el mapa de las flechas · PIZARRA",
+   "genero": "FEMALE",
+   "edad": 41,
+   "nota": "**7 clips:** 4 pizarras + la 1ª repetida + 2 de producto. Cámara **estática**, **sin b-roll**,\nsubs a **mv 470**, un pico cada 5 s. **Dibujo nuevo** — no se toca el árbol de vasos de R29-c5,\nni el río de R32-c8, ni los tres tachados de R35-c4.",
+   "imagenes": [
+    [
+     "Pizarra 1 · la cabeza y el oído",
+     "madre",
+     "Mujer argentina de 41 años, pelo castaño atado, camisa lisa clara, PARADA de perfil junto a un pizarrón verde con una fibra en la mano, MIRANDO A CÁMARA por encima del hombro. En el pizarrón, dibujados a mano con tiza blanca: arriba una cabeza de perfil grande y simple, abajo un oído grande y simple, y nada entre los dos. Arriba de todo, escrito a mano en español: «ADÓNDE VA CADA COSA». Tiene la mano libre al costado del cuerpo. medium shot, de la cintura para arriba, con la pizarra ocupando dos tercios del cuadro, camera at eye level, cámara fija, luz pareja de aula. no ui. no blur."
+    ],
+    [
+     "Pizarra 2 · las tres flechas a la cabeza",
+     "derivada ← Pizarra 1",
+     "Sobre «Pizarra 1 · la cabeza y el oído»: mismo encuadre, misma pizarra, misma mujer, misma luz. Ahora el dibujo tiene tres flechas gruesas que suben desde abajo hasta la cabeza, cada una con un rótulo a mano en español al costado: «SUEÑO», «NERVIOS», «MÚSCULO». El oído de abajo sigue sin ninguna flecha. no ui. no blur."
+    ],
+    [
+     "Pizarra 3 · el oído señalado y vacío",
+     "derivada ← Pizarra 2",
+     "Sobre «Pizarra 2 · las tres flechas a la cabeza»: mismo encuadre, misma pizarra, misma luz. La mujer tiene la punta de la fibra apoyada sobre el oído dibujado, señalándolo, y el oído tiene ahora un círculo hecho a mano alrededor. Las tres flechas a la cabeza siguen igual. no ui. no blur."
+    ],
+    [
+     "Pizarra 4 · la cuarta flecha",
+     "derivada ← Pizarra 3",
+     "Sobre «Pizarra 3 · el oído señalado y vacío»: mismo encuadre, misma pizarra, misma luz. Ahora hay una cuarta flecha, dibujada más gruesa y en otro color de tiza, que baja directo hasta el oído, con el rótulo a mano en español «GINKGO» al costado. Las tres flechas de la cabeza siguen intactas. no ui. no blur."
+    ]
+   ],
+   "mapa": {
+    "HOOK": 0,
+    "LAS TRES FLECHAS": 1,
+    "EL OÍDO VACÍO": 2,
+    "POR QUÉ IMPORTA": 2,
+    "LA CUARTA FLECHA": 3,
+    "NO SE BORRA NADA": 3,
+    "OFERTA": 3
+   },
+   "gestos": {
+    "LA CUARTA FLECHA": "traza la cuarta flecha de un solo movimiento desde arriba hasta el oído; el chirrido de la tiza es el pico del clip."
+   }
+  }
+ },
+ "notas_final": [
+  "---\n\n# Resumen de generación\n\n| | R35 martes | **R36 miércoles** |\n|---|---|---|\n| imágenes de avatar | 27 | **13** |\n| clips de b-roll a generar | 20 | **4** |\n| bloques de video | 69 | **69** |\n\n**La mitad de las imágenes y la quinta parte del b-roll**, con los mismos bloques. Es lo que compra\ntener el prop en el cuadro: no hay que fabricarlo aparte."
+ ]
+}

@@ -1,0 +1,173 @@
+{
+ "fecha": "2026-10-02 13:18",
+ "rehacer": false,
+ "reloj_total_s": 0.2,
+ "reloj_pool_s": 0.0,
+ "reloj_musica_s": 0.0,
+ "llamadas_gemini_video": 0,
+ "llamadas_gemini_imagenes": 0,
+ "gemini_rechazos": 0,
+ "gemini_espera_cuota_s": 0.0,
+ "gemini_espera_sobrecarga_s": 0.0,
+ "ocr_fps": 2.0,
+ "hilos": 0,
+ "ocr_hilos": 2,
+ "refs": {
+  "jj1": {
+   "dur_s": 333.4,
+   "etapas_s": {
+    "T": 0.0,
+    "G": 0.0,
+    "A": 0.0,
+    "B": 0.0,
+    "C": 0.0,
+    "F": 0.0,
+    "S": 0.0
+   },
+   "estado": {
+    "T": "caché",
+    "G": "caché",
+    "A": "caché",
+    "B": "caché",
+    "C": "caché",
+    "F": "caché",
+    "S": "caché"
+   },
+   "error": null,
+   "gemini_porque": {
+    "G": null,
+    "S": null
+   }
+  },
+  "jj6": {
+   "dur_s": 301.4,
+   "etapas_s": {
+    "T": 0.0,
+    "G": 0.0,
+    "A": 0.0,
+    "B": 0.0,
+    "C": 0.0,
+    "F": 0.0,
+    "S": 0.0
+   },
+   "estado": {
+    "T": "caché",
+    "G": "caché",
+    "A": "caché",
+    "B": "caché",
+    "C": "caché",
+    "F": "caché",
+    "S": "caché"
+   },
+   "error": null,
+   "gemini_porque": {
+    "G": null,
+    "S": null
+   }
+  },
+  "jj3": {
+   "dur_s": 144.6,
+   "etapas_s": {
+    "T": 0.0,
+    "G": 0.0,
+    "A": 0.0,
+    "B": 0.0,
+    "C": 0.0,
+    "F": 0.0,
+    "S": 0.0
+   },
+   "estado": {
+    "T": "caché",
+    "G": "caché",
+    "A": "caché",
+    "B": "caché",
+    "C": "caché",
+    "F": "caché",
+    "S": "caché"
+   },
+   "error": null,
+   "gemini_porque": {
+    "G": null,
+    "S": null
+   }
+  },
+  "jj5": {
+   "dur_s": 87.7,
+   "etapas_s": {
+    "T": 0.0,
+    "G": 0.0,
+    "A": 0.0,
+    "B": 0.0,
+    "C": 0.0,
+    "F": 0.0,
+    "S": 0.0
+   },
+   "estado": {
+    "T": "caché",
+    "G": "caché",
+    "A": "caché",
+    "B": "caché",
+    "C": "caché",
+    "F": "caché",
+    "S": "caché"
+   },
+   "error": null,
+   "gemini_porque": {
+    "G": null,
+    "S": null
+   }
+  },
+  "jj4": {
+   "dur_s": 37.7,
+   "etapas_s": {
+    "T": 0.0,
+    "G": 0.0,
+    "A": 0.0,
+    "B": 0.0,
+    "C": 0.0,
+    "F": 0.0,
+    "S": 0.0
+   },
+   "estado": {
+    "T": "caché",
+    "G": "caché",
+    "A": "caché",
+    "B": "caché",
+    "C": "caché",
+    "F": "caché",
+    "S": "caché"
+   },
+   "error": null,
+   "gemini_porque": {
+    "G": null,
+    "S": null
+   }
+  },
+  "jj7": {
+   "dur_s": 30.1,
+   "etapas_s": {
+    "T": 0.0,
+    "G": 0.0,
+    "A": 0.0,
+    "B": 0.0,
+    "C": 0.0,
+    "F": 0.0,
+    "S": 0.0
+   },
+   "estado": {
+    "T": "caché",
+    "G": "caché",
+    "A": "caché",
+    "B": "caché",
+    "C": "caché",
+    "F": "caché",
+    "S": "caché"
+   },
+   "error": null,
+   "gemini_porque": {
+    "G": null,
+    "S": null
+   }
+  }
+ }
+}

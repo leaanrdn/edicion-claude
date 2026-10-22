@@ -1,0 +1,344 @@
+{
+ "ref": "R70-G6",
+ "eventos": [
+  {
+   "t": 0.0,
+   "tipo": "apertura",
+   "que": "apertura None",
+   "donde": null,
+   "orden": 1,
+   "guion": {
+    "palabra": "no",
+    "dt": -6.64,
+    "idx_palabra": 0,
+    "frase": "no desperate",
+    "parte": "hook",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 0.0,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — persona_muda full · sentado · perfil · no mira a cámara · hombre",
+   "donde": null,
+   "t_fin": 2.57,
+   "orden": 2,
+   "guion": {
+    "palabra": "no",
+    "dt": -6.64,
+    "idx_palabra": 0,
+    "frase": "no desperate",
+    "parte": "hook",
+    "en_silencio": true
+   },
+   "guion_fin": {
+    "palabra": "no",
+    "dt": -4.07,
+    "idx_palabra": 0,
+    "frase": "no desperate",
+    "parte": "hook",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 0.0,
+   "tipo": "musica_entra",
+   "que": "musica (entrada no medida: se asume desde el inicio)",
+   "donde": null,
+   "orden": 3,
+   "guion": {
+    "palabra": "no",
+    "dt": -6.64,
+    "idx_palabra": 0,
+    "frase": "no desperate",
+    "parte": "hook",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 2.57,
+   "tipo": "salida",
+   "que": "salida seco",
+   "donde": null,
+   "orden": 4,
+   "guion": {
+    "palabra": "no",
+    "dt": -4.07,
+    "idx_palabra": 0,
+    "frase": "no desperate",
+    "parte": "hook",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 2.57,
+   "tipo": "apertura",
+   "que": "apertura seco",
+   "donde": null,
+   "orden": 5,
+   "guion": {
+    "palabra": "no",
+    "dt": -4.07,
+    "idx_palabra": 0,
+    "frase": "no desperate",
+    "parte": "hook",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 2.57,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — persona_muda full · sentado · perfil · no mira a cámara · hombre",
+   "donde": null,
+   "t_fin": 5.73,
+   "orden": 6,
+   "guion": {
+    "palabra": "no",
+    "dt": -4.07,
+    "idx_palabra": 0,
+    "frase": "no desperate",
+    "parte": "hook",
+    "en_silencio": true
+   },
+   "guion_fin": {
+    "palabra": "no",
+    "dt": -0.91,
+    "idx_palabra": 0,
+    "frase": "no desperate",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 5.73,
+   "tipo": "salida",
+   "que": "salida seco",
+   "donde": null,
+   "orden": 7,
+   "guion": {
+    "palabra": "no",
+    "dt": -0.91,
+    "idx_palabra": 0,
+    "frase": "no desperate",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 5.73,
+   "tipo": "apertura",
+   "que": "apertura seco",
+   "donde": null,
+   "orden": 8,
+   "guion": {
+    "palabra": "no",
+    "dt": -0.91,
+    "idx_palabra": 0,
+    "frase": "no desperate",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 5.73,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — persona_muda full · acostado · perfil · no mira a cámara · hombre",
+   "donde": null,
+   "t_fin": 9.17,
+   "orden": 9,
+   "guion": {
+    "palabra": "no",
+    "dt": -0.91,
+    "idx_palabra": 0,
+    "frase": "no desperate",
+    "parte": "cuerpo",
+    "en_silencio": true
+   },
+   "guion_fin": {
+    "palabra": "no",
+    "dt": 1.13,
+    "idx_palabra": 0,
+    "frase": "no desperate",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 9.17,
+   "tipo": "salida",
+   "que": "salida seco",
+   "donde": null,
+   "orden": 10,
+   "guion": {
+    "palabra": "no",
+    "dt": 1.13,
+    "idx_palabra": 0,
+    "frase": "no desperate",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 9.17,
+   "tipo": "apertura",
+   "que": "apertura seco",
+   "donde": null,
+   "orden": 11,
+   "guion": {
+    "palabra": "no",
+    "dt": 1.13,
+    "idx_palabra": 0,
+    "frase": "no desperate",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 9.17,
+   "tipo": "endcard_entra",
+   "que": "placa/endcard — placa gráfica",
+   "donde": null,
+   "t_fin": 13.1,
+   "orden": 12,
+   "guion": {
+    "palabra": "no",
+    "dt": 1.13,
+    "idx_palabra": 0,
+    "frase": "no desperate",
+    "parte": "cuerpo",
+    "en_silencio": true
+   },
+   "guion_fin": {
+    "palabra": "desperate",
+    "dt": -2.26,
+    "idx_palabra": 1,
+    "frase": "no desperate",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 13.1,
+   "tipo": "salida",
+   "que": "salida fundido",
+   "donde": null,
+   "orden": 13,
+   "guion": {
+    "palabra": "desperate",
+    "dt": -2.26,
+    "idx_palabra": 1,
+    "frase": "no desperate",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 13.1,
+   "tipo": "apertura",
+   "que": "apertura fundido",
+   "donde": null,
+   "orden": 14,
+   "guion": {
+    "palabra": "desperate",
+    "dt": -2.26,
+    "idx_palabra": 1,
+    "frase": "no desperate",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 13.1,
+   "tipo": "endcard_entra",
+   "que": "placa/endcard — placa gráfica",
+   "donde": null,
+   "t_fin": 16.88,
+   "orden": 15,
+   "guion": {
+    "palabra": "desperate",
+    "dt": -2.26,
+    "idx_palabra": 1,
+    "frase": "no desperate",
+    "parte": "cuerpo",
+    "en_silencio": true
+   },
+   "guion_fin": {
+    "palabra": "desperate",
+    "dt": 0.12,
+    "idx_palabra": 1,
+    "frase": "no desperate",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 15,
+   "tipo": "forma_entra",
+   "que": "flecha",
+   "donde": null,
+   "t_fin": 17.0,
+   "orden": 16,
+   "guion": {
+    "palabra": "desperate",
+    "dt": -0.36,
+    "idx_palabra": 1,
+    "frase": "no desperate",
+    "parte": "cuerpo",
+    "en_silencio": true
+   },
+   "guion_fin": {
+    "palabra": "desperate",
+    "dt": 0.24,
+    "idx_palabra": 1,
+    "frase": "no desperate",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 16.88,
+   "tipo": "salida",
+   "que": "salida None",
+   "donde": null,
+   "orden": 17,
+   "guion": {
+    "palabra": "desperate",
+    "dt": 0.12,
+    "idx_palabra": 1,
+    "frase": "no desperate",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 16.88,
+   "tipo": "musica_sale",
+   "que": "musica",
+   "donde": null,
+   "orden": 18,
+   "guion": {
+    "palabra": "desperate",
+    "dt": 0.12,
+    "idx_palabra": 1,
+    "frase": "no desperate",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 17.0,
+   "tipo": "forma_sale",
+   "que": "flecha",
+   "donde": null,
+   "orden": 19,
+   "guion": {
+    "palabra": "desperate",
+    "dt": 0.24,
+    "idx_palabra": 1,
+    "frase": "no desperate",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  }
+ ]
+}

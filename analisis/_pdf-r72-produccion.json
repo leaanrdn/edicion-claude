@@ -1,0 +1,959 @@
+{
+ "out": "C:/Users/user/Downloads/MENTRA-R72-R73-PRODUCCION.pdf",
+ "pie": "EdicionClaude · Mentra Labs · R72 / R73 · doc de producción (réplicas «rehook 1-5»)",
+ "titulo": "MENTRA — R72 / R73 · doc de producción",
+ "subtitulo": "Las <b>5 piezas</b> que replican los videos de referencia <b>«rehook 1-5»</b> de los zips de REHOOKS (anuncios de otra marca: parche de hierbas detrás de la oreja). R72 y R73 traen los <b>mismos 5 archivos</b> → 5 piezas en total. Los <b>hN</b> (winners ya rehookeados) no entran. Guión nuestro: calco de cada referencia cambiando sólo lo de Mentra.",
+ "resumen": [
+  [
+   "Qué se replica",
+   "Cada plano de la referencia = un clip nuestro, en su orden y con su estilo. El parche pasa a ser el <b>frasco de gotero Mentra</b> y el argumento de la referencia («la cápsula pasa primero por el estómago; detrás de la oreja la piel es finita») pasa a la <b>vía sublingual</b>. La pipeta nunca entra a la boca: gotero afuera junto al mentón o 3D sublingual. Lo nocturno, de día."
+  ],
+  [
+   "c1, c2 y c3 = el mismo anuncio",
+   "rehook 1, 3 y 4 son EL MISMO video con tres hooks. El cuerpo (5 bloques de voz y 13 clips) se genera <b>una sola vez</b> en c1; de c2 y c3 se generan sólo su hook (bloque + clip) y su cierre, con la misma mujer."
+  ],
+  [
+   "Voz",
+   "c1-c3: voz de la mujer 55 (a-roll generado; se la ve sólo 2 veces). c4: dos mujeres que hablan a cámara (la del auto y la señora de 62). c5: la médica que habla recortada abajo a la derecha (fondo verde croma)."
+  ],
+  [
+   "Sin endcard",
+   "Ninguna de las 5 referencias tiene placa final: todas cierran con un plano del producto, y así quedan."
+  ]
+ ],
+ "tablero": {
+  "titulo": "LAS 5 PIEZAS",
+  "cols": [
+   "pieza",
+   "referencia",
+   "formato",
+   "a generar"
+  ],
+  "widths": [
+   55,
+   60,
+   295,
+   60
+  ],
+  "rows": [
+   [
+    "R72 · c1",
+    "rehook 1",
+    "VO de mujer 55 sobre b-roll (acting, producto, 2D, 3D, split) · se la ve 2 veces a cámara",
+    "7 bloques + 13 clips"
+   ],
+   [
+    "R72 · c2",
+    "rehook 3",
+    "el cuerpo de c1 con otro hook: mujer acostada con ondas rojas saliendo del oído",
+    "2 bloques + 1 clip"
+   ],
+   [
+    "R72 · c3",
+    "rehook 4",
+    "el cuerpo de c1 con otro hook: hombre que se pone un tapón en el oído",
+    "2 bloques + 1 clip"
+   ],
+   [
+    "R72 · c4",
+    "rehook 2",
+    "selfie de reacción en el auto + la señora 62 a cámara + 3D + cierre en el auto con el frasco",
+    "9 bloques + 3 clips"
+   ],
+   [
+    "R72 · c5",
+    "rehook 5",
+    "médica en PIP (croma) sobre 19 b-rolls con disolvencias · urgencia de promo",
+    "7 bloques + 17 clips"
+   ]
+  ]
+ },
+ "lectura": [
+  [
+   "Qué es un bloque",
+   "Un bloque = <b>un clip de Veo de 8 s</b> con la voz. El relleno (en rojo) va pegado al final del audioline y se corta en edición."
+  ],
+  [
+   "Qué es un clip",
+   "Un clip = un plano de la referencia: prompt de imagen (Nanobanana) + prompt de Veo, MUDO. «DEL BANCO» no se genera."
+  ],
+  [
+   "Qué sigue",
+   "Generar imágenes y clips de las 5 piezas (c1 primero: su cuerpo lo usan c2 y c3)."
+  ]
+ ],
+ "videos": [
+  {
+   "n": "R72 · c1",
+   "archivo": "1 · de rehook 1 — «Lo que por fin me funcionó» (VO sobre b-roll)",
+   "meta": "Referencia <b>rehook 1</b> · 35 s · VO sobre b-roll.",
+   "veredicto_badge": "7 CLIPS",
+   "secciones": [
+    {
+     "t": "REFERENCIA",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-r72/rehook 1.jpg",
+     "img_w": 44,
+     "img_cap": "rehook 1 @ 30 s · la mujer habla a cámara en la silla de oficina (plano 2, 3,4-3,9 s): es nuestro a-roll (su voz va sobre todo el b-roll)."
+    },
+    {
+     "t": "CLIPS SUPERIMPORTANTES · primeros 7 s, el a-roll todavía NO narra",
+     "texto": "Estos clips abren el video <b>solos</b> (el a-roll recién entra a los 3,4 s): todo el impacto de los primeros 7 s depende de ellos. Frame de la referencia de cada uno.",
+     "imgs": [
+      {
+       "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-r72/rehook 1-P01-OIDO-ROJO.jpg",
+       "cap": "<b>c1-P01-OIDO-ROJO</b> · hook: perfil de mujer con el oído inflamado en rojo · rehook 1 @ 1,7 s (0-3,4 s)"
+      }
+     ]
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — OFICINA",
+     "cita": "ugc, iphone shot. Mujer argentina 55 años, lentes finos negros, remera azul, sentada en silla de oficina negra, pared gris clara; de frente, mira a cámara, tranquila. Luz de día. Plano medio a la altura de los ojos. no text."
+    },
+    {
+     "t": "ÍNDICE DE BLOQUES DE GUIÓN · 7 clips",
+     "tabla": {
+      "cols": [
+       "#",
+       "lo dice",
+       "etiqueta",
+       "duración"
+      ],
+      "widths": [
+       22,
+       100,
+       220,
+       80
+      ],
+      "rows": [
+       [
+        "1",
+        "Oficina",
+        "HOOK",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "2",
+        "Oficina",
+        "DOLOR",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "3",
+        "Oficina",
+        "MECANISMO",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "4",
+        "Oficina",
+        "LA PASTILLA + EL GOTERO",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "5",
+        "Oficina",
+        "ABSORCIÓN",
+        "<b>≈8,6 s</b> habla<br/><font size=6 color='#888888'>114 fonemas</font>"
+       ],
+       [
+        "6",
+        "Oficina",
+        "PRUEBA",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "7",
+        "Oficina",
+        "OFERTA",
+        "<b>≈8,5 s</b> habla<br/><font size=6 color='#888888'>113 fonemas</font>"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "BLOQUES DE PRODUCCIÓN (= bloque Veo 3.1) · listos para copiar",
+     "tabla": {
+      "cols": [
+       "#",
+       "bloque completo"
+      ],
+      "widths": [
+       34,
+       460
+      ],
+      "rows": [
+       [
+        "1<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>HOOK</font>",
+        "[UGC, FEMALE, 55, ARGENTINIAN.]<br/>Audioline: \"Esto es lo que por fin me bajó el tinnitus, después de años. <font color='#D32F2F'><b>Esto lo tendría que saber todo el mundo. Es una de esas cosas que conviene saber. Así es.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "2<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>DOLOR</font>",
+        "[UGC, FEMALE, 55, ARGENTINIAN.]<br/>Audioline: \"Probé el magnesio, el ginkgo en pastilla, media farmacia. Nada le hizo ni cosquillas. <font color='#D32F2F'><b>Y te lo digo con conocimiento de causa. Tenelo muy en cuenta.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "3<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>MECANISMO</font>",
+        "[UGC, FEMALE, 55, ARGENTINIAN.]<br/>Audioline: \"Resulta que el pitido arranca en el oído interno: a los vasitos que rodean al nervio les falta sangre, y el nervio lo convierte en ruido. <font color='#D32F2F'><b>Te juro.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "4<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>LA PASTILLA + EL GOTERO</font>",
+        "[UGC, FEMALE, 55, ARGENTINIAN.]<br/>Audioline: \"Una pastilla pasa primero por el estómago, y casi nada llega hasta ahí. Lo que me funcionó fue un gotero. Abajo de la lengua la piel es finita. <font color='#D32F2F'><b>Es así.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "5<br/><b>≈8,6 s</b><br/><font size=6 color='#888888'>ABSORCIÓN</font>",
+        "[UGC, FEMALE, 55, ARGENTINIAN.]<br/>Audioline: \"El ginkgo biloba, la melisa y otros cinco nutrientes llegan a la sangre por ahí, y el estómago ni se entera. <font color='#D32F2F'><b>Esto lo tendría que saber todo el mundo.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "6<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>PRUEBA</font>",
+        "[UGC, FEMALE, 55, ARGENTINIAN.]<br/>Audioline: \"Al mes y medio, volví a dormirme enseguida. Esa fue la prueba. <font color='#D32F2F'><b>Eso es lo que quiero que entiendas. Y esto le pasa a muchísima gente. Te lo digo en serio.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "7<br/><b>≈8,5 s</b><br/><font size=6 color='#888888'>OFERTA</font>",
+        "[UGC, FEMALE, 55, ARGENTINIAN.]<br/>Audioline: \"Se llama Mentra. Tenés el link abajo, con 60 días de garantía. <font color='#D32F2F'><b>Lo digo con total tranquilidad. Lo repito porque importa mucho. Es así, de verdad.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ]
+      ]
+     }
+    },
+    {
+     "t": "RELLENO",
+     "texto": "Lo que va en <font color='#D32F2F'><b>rojo</b></font> es <b>relleno</b>: el motor lo dice para no estirar la voz y <b>se corta en edición</b>. No es guión: no se sube a subtítulos ni queda en el video."
+    },
+    {
+     "t": "B-ROLL A GENERAR · 14",
+     "tabla": {
+      "cols": [
+       "plano",
+       "prompts"
+      ],
+      "widths": [
+       110,
+       384
+      ],
+      "rows": [
+       [
+        "<b>c1-P01-OIDO-ROJO</b><br/>hook: perfil de mujer con el oído inflamado en rojo<br/><font size=6 color='#888888'>ACTING · entra en [HOOK]</font><br/><font size=6 color='#7B1FA2'><b>= MISMA MUJER DEL A-ROLL («Oficina»)</b></font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Primer plano de perfil: mujer argentina 55 años, lentes, sentada, mano junto a la oreja, molesta, no mira a cámara; detrás de la oreja, un brillo rojo inflamado. Living de día. no text.<br/><b>Veo:</b> Static camera. She presses her fingers near the ear and winces; the red glow behind the ear pulses softly. No dialogue.<br/><i>rehook 1 plano 1: de 0,0 a 3,4 · pantalla completa · VIDEO. En edición: rótulo «LO QUE POR FIN ME FUNCIONÓ PARA EL TINNITUS» arriba-centro (y≈0,16, 0-3,2 s, estilo de la ref) + flecha que señala el oído (centro-izq, 0-3,4 s).</i>"
+       ],
+       [
+        "<b>c1-P03-MAGNESIO</b><br/>frasco de magnesio en la mesada<br/><font size=6 color='#888888'>PRODUCT · entra en [DOLOR]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Pote blanco de cápsulas con etiqueta lisa que dice MAGNESIO, sobre la mesada de una cocina, de frente, llenando medio cuadro. Luz de día, tono neutro. Primer plano a la altura del pote. TEXTO SIEMPRE EN ESPAÑOL.<br/><b>Veo:</b> Static camera, the bottle stays still; light shifts slightly. No dialogue.<br/><i>rehook 1 plano 3: de 3,9 a 4,5 · pantalla completa · VIDEO. Ráfaga de 3 clips rápidos (03-04-05).</i>"
+       ],
+       [
+        "<b>c1-P04-GINKGO-PASTILLA</b><br/>frasco de ginkgo en pastillas en la mesada<br/><font size=6 color='#888888'>PRODUCT · entra en [DOLOR]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Pote ámbar de pastillas con etiqueta lisa que dice GINKGO, sobre la mesada de una cocina, de frente, llenando medio cuadro. Luz de día, tono neutro. Primer plano a la altura del pote. TEXTO SIEMPRE EN ESPAÑOL.<br/><b>Veo:</b> Static camera, the bottle stays still. No dialogue.<br/><i>rehook 1 plano 4: de 4,5 a 5,0 · pantalla completa · VIDEO.</i>"
+       ],
+       [
+        "<b>c1-P05-ALACENA</b><br/>mano que abre la alacena llena de suplementos<br/><font size=6 color='#888888'>ACTING · entra en [DOLOR]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Close-up manos de mujer de pie abriendo una alacena repleta de frascos de suplementos; no mira a cámara, cansada, sólo las manos en cuadro. Luz de día, tono neutro. no text.<br/><b>Veo:</b> Static camera. A hand opens the cabinet door, revealing shelves crowded with supplement bottles. No dialogue.<br/><i>rehook 1 planos 5 y 6: de 5,0 a 6,9 · pantalla completa · VIDEO. En 5,9-6,9 (plano 6 de la ref) el mismo clip pasa a B/N con una CRUZ ROJA grande encima (sello, centro, en edición) sobre «Nada le hizo ni cosquillas».</i>"
+       ],
+       [
+        "<b>c1-P07-2D-OIDO-INTERNO</b><br/>infografía 2D: el pitido arranca en el oído interno<br/><font size=6 color='#888888'>3D DIGITAL · entra en [MECANISMO]</font>",
+        "<b>Nanobanana:</b> Ilustración 2D plana de infografía: cabeza humana de perfil sobre fondo crema, cerebro en gris y el oído resaltado en rojo con ondas que salen; un rótulo con flecha: «OÍDO INTERNO». TEXTO SIEMPRE EN ESPAÑOL: el rótulo dice EXACTAMENTE eso, sin las comillas; nunca escribir riego, tinnitus, curar ni revertir.<br/><b>Veo:</b> Static camera, slight zoom in. Animated infographic: the red ear pulses and small sound waves ripple outward. No dialogue.<br/><i>rehook 1 plano 7: de 6,9 a 9,3 · pantalla completa · VIDEO (2D animado). En la ref la infografía tacha el cerebro; acá el mecanismo se dice por dónde SÍ pasa: se resalta el oído interno.</i>"
+       ],
+       [
+        "<b>c1-P08-CAMA-OREJA-ROJA</b><br/>mujer acostada con la zona detrás de la oreja en rojo<br/><font size=6 color='#888888'>ACTING · entra en [MECANISMO]</font><br/><font size=6 color='#7B1FA2'><b>= MISMA MUJER DEL A-ROLL («Oficina»)</b></font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Mujer argentina 55 años acostada de costado, de perfil, ojos abiertos, cansada, no mira a cámara; la zona del oído iluminada en rojo. Dormitorio de día, tono apagado. Plano medio cenital. no text.<br/><b>Veo:</b> Static camera. She lies still, blinking; the red glow around her ear pulses slowly. No dialogue.<br/><i>rehook 1 plano 8: de 9,3 a 11,3 · pantalla completa · VIDEO. En la ref es de noche → acá de día (la noche se cuenta).</i>"
+       ],
+       [
+        "<b>c1-P09-3D-NERVIO</b><br/>3D: vasitos con poca sangre alrededor del nervio auditivo<br/><font size=6 color='#888888'>3D DIGITAL · entra en [MECANISMO]</font>",
+        "<b>Nanobanana:</b> Render 3d médico: el nervio auditivo dentro del oído interno, rodeado de vasitos finos casi vacíos; el nervio emite chispas rojas. Fondo oscuro azulado, luz cálida. no text.<br/><b>Veo:</b> Slow push-in. Faint blood trickles through the thin vessels; the nerve fires red electrical pulses. No dialogue.<br/><i>rehook 1 plano 9: de 11,3 a 13,1 · pantalla completa · VIDEO. Entra con APERTURA (la única transición de la ref, en 11,3).</i>"
+       ],
+       [
+        "<b>c1-P10-3D-PASTILLA</b><br/>3D: la pastilla baja al estómago y se disuelve<br/><font size=6 color='#888888'>3D DIGITAL · entra en [LA PASTILLA + EL GOTERO]</font>",
+        "<b>Nanobanana:</b> Render 3d médico: una pastilla blanca bajando por el esófago translúcido hacia el estómago lleno de ácido burbujeante. Cuerpo semitransparente, fondo azul oscuro. no text.<br/><b>Veo:</b> Tracking shot down the esophagus: the pill drops into the stomach acid and dissolves into fizzing fragments. No dialogue.<br/><i>rehook 1 plano 10: de 13,1 a 17,2 · pantalla completa · VIDEO · 4,1 s en la ref → tope 4 s de b-roll: si no entra, acelerar hasta 1,07×.</i>"
+       ],
+       [
+        "<b>c1-P12-GOTERO-MENTON</b><br/>hombre con el gotero afuera junto al mentón<br/><font size=6 color='#888888'>ACTING · entra en [LA PASTILLA + EL GOTERO]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Hombre argentino 55 años de pie, de perfil, sostiene la pipeta de un frasco de gotero Mentra con líquido rosa junto al mentón, boca cerrada, cabeza derecha, sereno, no mira a cámara. Baño de día. Primer plano.<br/><b>Veo:</b> Static camera. He holds the pink-filled dropper beside his chin, mouth closed, head straight; no drops fall. No dialogue.<br/><i>rehook 1 plano 12: de 18,5 a 20,6 · pantalla completa · VIDEO · sobre «Abajo de la lengua la piel es finita». En la ref se pega el parche detrás de la oreja con flechas rojas → acá el gotero AFUERA junto al mentón (la pipeta nunca entra a la boca); flechas rojas en edición.</i>"
+       ],
+       [
+        "<b>c1-P13-SPLIT-SUBLINGUAL</b><br/>split: arriba 3D sublingual, abajo la etiqueta del frasco<br/><font size=6 color='#888888'>3D DIGITAL · entra en [ABSORCIÓN]</font>",
+        "<b>Nanobanana:</b> Render 3d médico: gotas rosas debajo de la lengua atraviesan la mucosa finita y entran a los vasos sanguíneos que brillan. Corte lateral de la boca, fondo azul oscuro. no text.<br/><b>Veo:</b> Slow push-in. Pink drops seep through the thin tissue under the tongue into glowing blood vessels. No dialogue.<br/><i>rehook 1 plano 13: de 20,6 a 26,7 · PANTALLA DIVIDIDA horizontal (mitad de arriba este 3D; mitad de abajo c1-P13b, la etiqueta). 6,1 s en la ref → cada mitad ≤4 s de un mismo clip: si no alcanza, la mitad de arriba encadena el 3D sublingual del banco (<code>sublingual/</code>).</i>"
+       ],
+       [
+        "<b>c1-P13b-ETIQUETA</b><br/>split abajo: manos que giran el frasco y muestran la etiqueta<br/><font size=6 color='#888888'>PRODUCT · entra en [ABSORCIÓN]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Close-up manos de persona girando un frasco de gotero Mentra para mostrar la etiqueta con la composición, sobre una mesa de madera clara. Luz de día. Cámara cenital cercana.<br/><b>Veo:</b> Static top-down camera. The hands slowly rotate the Mentra bottle to show the back label. No dialogue.<br/><i>rehook 1 plano 13 (mitad de abajo): de 20,6 a 26,7 · en la ref es el folleto de instrucciones del competidor; acá la etiqueta del frasco.</i>"
+       ],
+       [
+        "<b>c1-P14-FRASCO-SONRIE</b><br/>mujer sonriente con el frasco junto a la cara<br/><font size=6 color='#888888'>ACTING · entra en [PRUEBA]</font><br/><font size=6 color='#7B1FA2'><b>= MISMA MUJER DEL A-ROLL («Oficina»)</b></font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Mujer argentina 55 años, lentes finos, de pie en su living, de tres cuartos, sostiene un frasco de gotero Mentra junto a la cara, sonríe aliviada, no mira a cámara. Luz de día cálida. Plano medio corto.<br/><b>Veo:</b> Static camera. She smiles and gently shows the bottle near her cheek. No dialogue.<br/><i>rehook 1 plano 14: de 26,7 a 27,7 · pantalla completa · VIDEO · sobre «Al mes y medio». Círculo blanco alrededor del frasco en edición (en la ref, alrededor del parche).</i>"
+       ],
+       [
+        "<b>c1-P15-SIESTA</b><br/>mujer que duerme tranquila (siesta de día)<br/><font size=6 color='#888888'>ACTING · entra en [PRUEBA]</font><br/><font size=6 color='#7B1FA2'><b>= MISMA MUJER DEL A-ROLL («Oficina»)</b></font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Mujer argentina 55 años dormida de costado en su cama, serena, ojos cerrados, no mira a cámara. Dormitorio de día con cortinas claras, luz suave, tono cálido. Plano medio desde el costado de la cama. no text.<br/><b>Veo:</b> Static camera. She sleeps peacefully, breathing slowly. No dialogue.<br/><i>rehook 1 plano 15: de 27,7 a 29,4 · pantalla completa · VIDEO · sobre «volví a dormirme enseguida». En la ref de noche → siesta de día.</i>"
+       ],
+       [
+        "<b>c1-P17-POV-CIERRE</b><br/>cierre: POV manos con el frasco sobre la mesada<br/><font size=6 color='#888888'>PRODUCT · entra en [OFERTA]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. POV de mujer de pie ante la mesada de mármol blanco: sostiene el frasco de gotero Mentra junto a su caja; plano abierto; no mira a cámara, contenta. Luz de día.<br/><b>Veo:</b> Handheld POV, slight sway. The hands lift the Mentra bottle next to its box and hold it toward the lens. No dialogue.<br/><i>rehook 1 plano 17: de 30,9 a 35,4 · pantalla completa · VIDEO · sobre el CTA. Cierra la pieza (la ref no tiene endcard). También es el cierre de c2 y c3.</i>"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "B-ROLL DEL BANCO (no se genera) · 1",
+     "tabla": {
+      "cols": [
+       "plano",
+       "clip del banco"
+      ],
+      "widths": [
+       110,
+       384
+      ],
+      "rows": [
+       [
+        "<b>c1-P11-POV-FRASCO</b><br/>POV: manos con el frasco Mentra en la cocina<br/><font size=6 color='#888888'>PRODUCT · entra en [LA PASTILLA + EL GOTERO]</font>",
+        "<b>DEL BANCO (no se genera):</b> <code>frasco/real/r69-ad1_hand-turning-dropper-bottle.mp4</code> (6.0 s) — una mano sostiene un frasco ámbar de suplemento Mentra Labs frente a un fondo de plantas en una cocina<br/><i>rehook 1 plano 11: de 17,2 a 18,5 · pantalla completa · VIDEO · sobre «Lo que me funcionó fue un gotero». Flecha blanca que señala el frasco en edición (centro, como la ref).</i>"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": "R72 · c2",
+   "archivo": "2 · de rehook 3 — «¿Por qué nadie me dijo esto antes?» (VO sobre b-roll, cuerpo de c1)",
+   "meta": "Referencia <b>rehook 3</b> · 34 s · el cuerpo de c1.",
+   "veredicto_badge": "2 CLIPS",
+   "secciones": [
+    {
+     "t": "REFERENCIA",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-r72/rehook 3.jpg",
+     "img_w": 44,
+     "img_cap": "rehook 3 @ 29 s · la misma mujer a cámara (plano 2, 2,1-2,5 s): es el a-roll de c1 (imagen «Oficina»)."
+    },
+    {
+     "t": "CLIPS SUPERIMPORTANTES · primeros 7 s, el a-roll todavía NO narra",
+     "texto": "Estos clips abren el video <b>solos</b> (la pieza no tiene a-roll que hable: el hook lo cargan ellos): todo el impacto de los primeros 7 s depende de ellos. Frame de la referencia de cada uno.",
+     "imgs": [
+      {
+       "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-r72/rehook 3-P01-ONDAS-ROJAS.jpg",
+       "cap": "<b>c2-P01-ONDAS-ROJAS</b> · hook: mujer acostada con ondas rojas que salen del oído · rehook 3 @ 1,05 s (0-2,1 s)"
+      }
+     ]
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — OFICINA",
+     "cita": "ugc, iphone shot. Mujer argentina 55 años, lentes finos negros, remera azul, sentada en silla de oficina negra, pared gris clara; de frente, mira a cámara, tranquila. Luz de día. Plano medio a la altura de los ojos. no text."
+    },
+    {
+     "t": "ÍNDICE DE BLOQUES DE GUIÓN · 2 clips",
+     "tabla": {
+      "cols": [
+       "#",
+       "lo dice",
+       "etiqueta",
+       "duración"
+      ],
+      "widths": [
+       22,
+       100,
+       220,
+       80
+      ],
+      "rows": [
+       [
+        "1",
+        "Oficina",
+        "HOOK",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "2",
+        "Oficina",
+        "OFERTA",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "BLOQUES DE PRODUCCIÓN (= bloque Veo 3.1) · listos para copiar",
+     "tabla": {
+      "cols": [
+       "#",
+       "bloque completo"
+      ],
+      "widths": [
+       34,
+       460
+      ],
+      "rows": [
+       [
+        "1<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>HOOK</font>",
+        "[UGC, FEMALE, 55, ARGENTINIAN.]<br/>Audioline: \"¿Por qué nadie me dijo esto antes? <font color='#D32F2F'><b>Esto lo tendría que saber todo el mundo. Es una de esas cosas que conviene saber. Eso es lo que quiero que entiendas.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "2<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>OFERTA</font>",
+        "[UGC, FEMALE, 55, ARGENTINIAN.]<br/>Audioline: \"Tenés el link abajo. 60 días de garantía. Probá un frasco. <font color='#D32F2F'><b>Y te lo digo con conocimiento de causa. Es algo que casi nadie te explica. Así es.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ]
+      ]
+     }
+    },
+    {
+     "t": "RELLENO",
+     "texto": "Lo que va en <font color='#D32F2F'><b>rojo</b></font> es <b>relleno</b>: el motor lo dice para no estirar la voz y <b>se corta en edición</b>. No es guión: no se sube a subtítulos ni queda en el video."
+    },
+    {
+     "t": "B-ROLL A GENERAR · 1",
+     "tabla": {
+      "cols": [
+       "plano",
+       "prompts"
+      ],
+      "widths": [
+       110,
+       384
+      ],
+      "rows": [
+       [
+        "<b>c2-P01-ONDAS-ROJAS</b><br/>hook: mujer acostada con ondas rojas que salen del oído<br/><font size=6 color='#888888'>ACTING · entra en [HOOK]</font><br/><font size=6 color='#7B1FA2'><b>= MISMA MUJER DEL A-ROLL («Oficina»)</b></font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Mujer argentina 55 años acostada boca arriba, de perfil, ojos abiertos, agobiada, no mira a cámara; ondas sonoras rojas salen de su oído. Dormitorio de día, cortinas cerradas, tono apagado. Plano medio desde arriba. no text.<br/><b>Veo:</b> Static camera. Red sound-wave rings pulse out of her ear while she stares at the ceiling. No dialogue.<br/><i>rehook 3 plano 1: de 0,0 a 2,1 · pantalla completa · VIDEO. En la ref, el hook va como texto arriba (y≈0,12) con el estilo del subtítulo de la ref: «¿POR QUÉ NADIE ME DIJO ESTO ANTES?». Después sigue el cuerpo de c1 (desde el a-roll «Probé»).</i>"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": "R72 · c3",
+   "archivo": "3 · de rehook 4 — «Para los que la pelean» (VO sobre b-roll, cuerpo de c1)",
+   "meta": "Referencia <b>rehook 4</b> · 37 s · el cuerpo de c1.",
+   "veredicto_badge": "2 CLIPS",
+   "secciones": [
+    {
+     "t": "REFERENCIA",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-r72/rehook 4.jpg",
+     "img_w": 44,
+     "img_cap": "rehook 4 @ 30 s · la misma mujer a cámara (plano 2, 3,3-3,7 s): es el a-roll de c1 (imagen «Oficina»)."
+    },
+    {
+     "t": "CLIPS SUPERIMPORTANTES · primeros 7 s, el a-roll todavía NO narra",
+     "texto": "Estos clips abren el video <b>solos</b> (la pieza no tiene a-roll que hable: el hook lo cargan ellos): todo el impacto de los primeros 7 s depende de ellos. Frame de la referencia de cada uno.",
+     "imgs": [
+      {
+       "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-r72/rehook 4-P01-TAPON.jpg",
+       "cap": "<b>c3-P01-TAPON</b> · hook: hombre que se pone un tapón en el oído, molesto · rehook 4 @ 1,65 s (0-3,3 s)"
+      }
+     ]
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — OFICINA",
+     "cita": "ugc, iphone shot. Mujer argentina 55 años, lentes finos negros, remera azul, sentada en silla de oficina negra, pared gris clara; de frente, mira a cámara, tranquila. Luz de día. Plano medio a la altura de los ojos. no text."
+    },
+    {
+     "t": "ÍNDICE DE BLOQUES DE GUIÓN · 2 clips",
+     "tabla": {
+      "cols": [
+       "#",
+       "lo dice",
+       "etiqueta",
+       "duración"
+      ],
+      "widths": [
+       22,
+       100,
+       220,
+       80
+      ],
+      "rows": [
+       [
+        "1",
+        "Oficina",
+        "HOOK",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "2",
+        "Oficina",
+        "OFERTA",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "BLOQUES DE PRODUCCIÓN (= bloque Veo 3.1) · listos para copiar",
+     "tabla": {
+      "cols": [
+       "#",
+       "bloque completo"
+      ],
+      "widths": [
+       34,
+       460
+      ],
+      "rows": [
+       [
+        "1<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>HOOK</font>",
+        "[UGC, FEMALE, 55, ARGENTINIAN.]<br/>Audioline: \"Para los que la pelean con este zumbido en el oído, esto es lo que a mí me ayudó. <font color='#D32F2F'><b>Esto lo tendría que saber todo el mundo. Es más común de lo que parece.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "2<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>OFERTA</font>",
+        "[UGC, FEMALE, 55, ARGENTINIAN.]<br/>Audioline: \"Se llama Mentra. Tiene 60 días de garantía, y por eso me animé a probarlo. El link está abajo. <font color='#D32F2F'><b>Es una de esas cosas que conviene saber. Te juro.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ]
+      ]
+     }
+    },
+    {
+     "t": "RELLENO",
+     "texto": "Lo que va en <font color='#D32F2F'><b>rojo</b></font> es <b>relleno</b>: el motor lo dice para no estirar la voz y <b>se corta en edición</b>. No es guión: no se sube a subtítulos ni queda en el video."
+    },
+    {
+     "t": "B-ROLL A GENERAR · 1",
+     "tabla": {
+      "cols": [
+       "plano",
+       "prompts"
+      ],
+      "widths": [
+       110,
+       384
+      ],
+      "rows": [
+       [
+        "<b>c3-P01-TAPON</b><br/>hook: hombre que se pone un tapón en el oído, molesto<br/><font size=6 color='#888888'>ACTING · entra en [HOOK]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Hombre argentino 55 años sentado en el sillón del living, de perfil, se mete un tapón rojo en el oído, ceño fruncido, molesto, no mira a cámara. Luz de día, tono apagado. Primer plano. no text.<br/><b>Veo:</b> Static camera. He pushes a red earplug into his ear with a pained frown. No dialogue.<br/><i>rehook 4 plano 1: de 0,0 a 3,3 · pantalla completa · VIDEO. Flecha al oído en edición (centro, 0-3,3 s, como la ref); el hook va como texto arriba (y≈0,16): «PARA LOS QUE LA PELEAN CON EL ZUMBIDO EN EL OÍDO». Después sigue el cuerpo de c1.</i>"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": "R72 · c4",
+   "archivo": "4 · de rehook 2 — «Señora, si te encuentro, te doy el abrazo más grande» (talking-head)",
+   "meta": "Referencia <b>rehook 2</b> · 55 s · dos mujeres que hablan.",
+   "veredicto_badge": "9 CLIPS",
+   "secciones": [
+    {
+     "t": "REFERENCIA",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-r72/rehook 2.jpg",
+     "img_w": 44,
+     "img_cap": "rehook 2 @ 3 s · la mujer del auto reacciona y habla, con la señora en el recuadro de abajo (plano 1): es nuestro a-roll «Auto»."
+    },
+    {
+     "t": "REFERENCIA · la señora",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-r72/rehook 2-senora.jpg",
+     "img_w": 44,
+     "img_cap": "rehook 2 @ 10 s · la señora de 62 habla a cámara a la mesa (plano 2, 6,2-15,8 s): es nuestro a-roll «Mesa»."
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — AUTO",
+     "cita": "ugc, iphone selfie shot. Mujer argentina 40 años, buzo blanco con capucha, sentada en el asiento de un auto estacionado, cinturón puesto; de frente, mira a cámara, emocionada y sonriente. Luz de día. Plano cercano, brazo extendido. no text."
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — MESA",
+     "cita": "ugc, iphone shot. Mujer argentina 62 años, lentes finos, pelo corto canoso, suéter beige, sentada a la mesa del comedor; de frente, mira a cámara, serena. Luz de día. Plano medio, lente a la altura de los ojos. no text."
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — MESAFRASCO · derivada",
+     "cita": "Sobre «Mesa»: frasco de gotero Mentra en mano."
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — AUTOFRASCO · derivada",
+     "cita": "Sobre «Auto»: frasco de gotero Mentra en mano."
+    },
+    {
+     "t": "ÍNDICE DE BLOQUES DE GUIÓN · 9 clips",
+     "tabla": {
+      "cols": [
+       "#",
+       "lo dice",
+       "etiqueta",
+       "duración"
+      ],
+      "widths": [
+       22,
+       100,
+       220,
+       80
+      ],
+      "rows": [
+       [
+        "1",
+        "Auto",
+        "HOOK",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "2",
+        "Mesa",
+        "LA EDAD",
+        "<b>≈8,7 s</b> habla<br/><font size=6 color='#888888'>116 fonemas</font>"
+       ],
+       [
+        "3",
+        "Mesa",
+        "DOLOR",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "4",
+        "Mesa",
+        "LA NOCHE + RESIGNACIÓN",
+        "<b>≈8,5 s</b> habla<br/><font size=6 color='#888888'>113 fonemas</font>"
+       ],
+       [
+        "5",
+        "Mesa",
+        "EL GIRO",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "6",
+        "Mesa",
+        "LA VÍA",
+        "<b>≈8,8 s</b> habla<br/><font size=6 color='#888888'>117 fonemas</font>"
+       ],
+       [
+        "7",
+        "Mesa",
+        "PRODUCTO",
+        "<b>≈8,6 s</b> habla<br/><font size=6 color='#888888'>115 fonemas</font>"
+       ],
+       [
+        "8",
+        "Mesa",
+        "REMATE",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "9",
+        "Mesa",
+        "OFERTA",
+        "<b>≈8,7 s</b> habla<br/><font size=6 color='#888888'>116 fonemas</font>"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "BLOQUES DE PRODUCCIÓN (= bloque Veo 3.1) · listos para copiar",
+     "tabla": {
+      "cols": [
+       "#",
+       "bloque completo"
+      ],
+      "widths": [
+       34,
+       460
+      ],
+      "rows": [
+       [
+        "1<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>HOOK</font>",
+        "[UGC SELFIE SHOT, FEMALE, 40, ARGENTINIAN.]<br/>Audioline: \"Escuchá lo que dijo esta señora sobre el tinnitus. Señora, si algún día te encuentro, te doy el abrazo más grande. <font color='#D32F2F'><b>Lo repito porque importa mucho.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. SIEMPRE camara sostenido con mano izquierda. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "2<br/><b>≈8,7 s</b><br/><font size=6 color='#888888'>LA EDAD</font>",
+        "[UGC, FEMALE, 62, ARGENTINIAN.]<br/>Audioline: \"Tengo 62. Hace tres años que me sonaba un pitido en los dos oídos que ningún médico me podía apagar. <font color='#D32F2F'><b>Esto lo tendría que saber todo el mundo.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "3<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>DOLOR</font>",
+        "[UGC, FEMALE, 62, ARGENTINIAN.]<br/>Audioline: \"El otorrino no me pudo ayudar. Probé suplementos, magnesio, ginkgo en pastilla, de todo. <font color='#D32F2F'><b>Es una de esas cosas que conviene saber. Es así, de verdad.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "4<br/><b>≈8,5 s</b><br/><font size=6 color='#888888'>LA NOCHE + RESIGNACIÓN</font>",
+        "[UGC, FEMALE, 62, ARGENTINIAN.]<br/>Audioline: \"Me quedaba despierta a las dos de la mañana, esperando que amaneciera. En algún momento dejás de buscar. Te decís: bueno, ahora es así. <font color='#D32F2F'><b>Ojo con esto.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "5<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>EL GIRO</font>",
+        "[UGC, FEMALE, 62, ARGENTINIAN.]<br/>Audioline: \"Hasta que me enteré de que lo único que nunca había probado no era una pastilla. <font color='#D32F2F'><b>Y te lo digo con conocimiento de causa. Mirá lo que te estoy diciendo.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "6<br/><b>≈8,8 s</b><br/><font size=6 color='#888888'>LA VÍA</font>",
+        "[UGC, FEMALE, 62, ARGENTINIAN.]<br/>Audioline: \"La piel de abajo de la lengua es muy fina. Pasa directo a la sangre, sin digestión de por medio y sin demora. Y trabaja mientras vos seguís con tu vida.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "7<br/><b>≈8,6 s</b><br/><font size=6 color='#888888'>PRODUCTO</font>",
+        "[UGC, FEMALE, 62, ARGENTINIAN.]<br/>Audioline: \"No sabía que eso existía. Es un gotero de nutrientes naturales. Te ponés unas gotitas abajo de la lengua y listo. Ese es el camino. Se llama Mentra.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "8<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>REMATE</font>",
+        "[UGC SELFIE SHOT, FEMALE, 40, ARGENTINIAN.]<br/>Audioline: \"Este es el gotero del que habla ella. Unas gotitas abajo de la lengua, y se absorbe por la sangre sin pasar por el estómago. <font color='#D32F2F'><b>No lo tomes a la ligera.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. SIEMPRE camara sostenido con mano izquierda. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "9<br/><b>≈8,7 s</b><br/><font size=6 color='#888888'>OFERTA</font>",
+        "[UGC SELFIE SHOT, FEMALE, 40, ARGENTINIAN.]<br/>Audioline: \"Si algo de esto te suena, tenés el link abajo. <font color='#D32F2F'><b>Es algo que casi nadie te explica. Eso es lo que quiero que entiendas. Y esto le pasa a muchísima gente. Así es.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. SIEMPRE camara sostenido con mano izquierda. misma imagen exacta. audio sin microfono, voz no aislada."
+       ]
+      ]
+     }
+    },
+    {
+     "t": "RELLENO",
+     "texto": "Lo que va en <font color='#D32F2F'><b>rojo</b></font> es <b>relleno</b>: el motor lo dice para no estirar la voz y <b>se corta en edición</b>. No es guión: no se sube a subtítulos ni queda en el video."
+    },
+    {
+     "t": "B-ROLL A GENERAR · 3",
+     "tabla": {
+      "cols": [
+       "plano",
+       "prompts"
+      ],
+      "widths": [
+       110,
+       384
+      ],
+      "rows": [
+       [
+        "<b>c4-P03-DESPIERTA</b><br/>la señora despierta en la cama, sin poder dormir<br/><font size=6 color='#888888'>ACTING · entra en [LA NOCHE + RESIGNACIÓN]</font><br/><font size=6 color='#7B1FA2'><b>= MISMA MUJER DEL A-ROLL («Mesa»)</b></font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Mujer argentina 62 años, pelo corto canoso, acostada boca arriba con los ojos abiertos, cansada, mira al techo, no mira a cámara. Dormitorio de día con cortinas cerradas, penumbra cálida. Plano medio desde arriba. no text.<br/><b>Veo:</b> Static camera. She lies awake, sighs and turns her head toward the window. No dialogue.<br/><i>rehook 2 plano 3: de 15,8 a 19,2 · pantalla completa · VIDEO · entra y sale con DISOLVENCIA (15,5 y 19,0, como la ref). En la ref de noche → cortinas cerradas de día (la noche se cuenta).</i>"
+       ],
+       [
+        "<b>c4-P05-3D-SUBLINGUAL</b><br/>3D: gotas abajo de la lengua que pasan a la sangre<br/><font size=6 color='#888888'>3D DIGITAL · entra en [LA VÍA]</font>",
+        "<b>Nanobanana:</b> Render 3d médico: corte lateral de la boca, gotas rosas debajo de la lengua atraviesan la mucosa finita y entran a los vasos sanguíneos. Fondo azul oscuro, luz cálida. no text.<br/><b>Veo:</b> Slow push-in. Pink drops seep through the thin tissue under the tongue into the bloodstream. No dialogue.<br/><i>rehook 2 plano 5 (1.ª mitad): de 27,4 a 31,5 · pantalla completa · VIDEO. La ref sostiene el 3D 8,3 s → dos clips de ≤4 s (P05 + P05b).</i>"
+       ],
+       [
+        "<b>c4-P05b-3D-SANGRE</b><br/>3D: los nutrientes viajan por la sangre hasta el oído<br/><font size=6 color='#888888'>3D DIGITAL · entra en [LA VÍA]</font>",
+        "<b>Nanobanana:</b> Render 3d médico: partículas rosas viajan por un vaso sanguíneo luminoso hasta el oído interno, que se ilumina suave. Cuerpo semitransparente, fondo azul oscuro. no text.<br/><b>Veo:</b> Tracking shot along the glowing vessel, following pink particles up to the inner ear. No dialogue.<br/><i>rehook 2 plano 5 (2.ª mitad): de 31,5 a 35,7 · pantalla completa · VIDEO.</i>"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": "R72 · c5",
+   "archivo": "5 · de rehook 5 — «Más de 50 y no para: última oportunidad» (médica en PIP sobre b-roll)",
+   "meta": "Referencia <b>rehook 5</b> · 44 s · médica en PIP sobre b-roll.",
+   "veredicto_badge": "7 CLIPS",
+   "secciones": [
+    {
+     "t": "REFERENCIA",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-r72/rehook 5.jpg",
+     "img_w": 44,
+     "img_cap": "rehook 5 @ 1,5 s · la médica recortada abajo a la derecha sobre el b-roll (plano 1): es nuestro a-roll «MedicaCroma» (fondo verde para recortarla)."
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — MEDICACROMA",
+     "cita": "ugc, iphone shot. Médica argentina 45 años, lentes finos, guardapolvo blanco, de pie ante pared lisa verde croma; de frente, mira a cámara, sonriente. Luz pareja. Plano medio de la cintura para arriba. no text."
+    },
+    {
+     "t": "ÍNDICE DE BLOQUES DE GUIÓN · 7 clips",
+     "tabla": {
+      "cols": [
+       "#",
+       "lo dice",
+       "etiqueta",
+       "duración"
+      ],
+      "widths": [
+       22,
+       100,
+       220,
+       80
+      ],
+      "rows": [
+       [
+        "1",
+        "MedicaCroma",
+        "HOOK",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "2",
+        "MedicaCroma",
+        "LA PROMO",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "3",
+        "MedicaCroma",
+        "ÚLTIMA OPORTUNIDAD",
+        "<b>≈8,5 s</b> habla<br/><font size=6 color='#888888'>113 fonemas</font>"
+       ],
+       [
+        "4",
+        "MedicaCroma",
+        "DOLOR",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "5",
+        "MedicaCroma",
+        "LA VÍA",
+        "<b>≈8,5 s</b> habla<br/><font size=6 color='#888888'>113 fonemas</font>"
+       ],
+       [
+        "6",
+        "MedicaCroma",
+        "URGENCIA",
+        "<b>≈8,5 s</b> habla<br/><font size=6 color='#888888'>113 fonemas</font>"
+       ],
+       [
+        "7",
+        "MedicaCroma",
+        "OFERTA",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "BLOQUES DE PRODUCCIÓN (= bloque Veo 3.1) · listos para copiar",
+     "tabla": {
+      "cols": [
+       "#",
+       "bloque completo"
+      ],
+      "widths": [
+       34,
+       460
+      ],
+      "rows": [
+       [
+        "1<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>HOOK</font>",
+        "[UGC, FEMALE, 45, ARGENTINIAN.]<br/>Audioline: \"Si tenés más de 50 y ese zumbido en el oído no para, no sigas de largo. Esto vale la pena. <font color='#D32F2F'><b>Esto lo tendría que saber todo el mundo. Tal cual.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "2<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>LA PROMO</font>",
+        "[UGC, FEMALE, 45, ARGENTINIAN.]<br/>Audioline: \"La promo de Mentra termina en unos minutos, y todavía estás a tiempo de aprovecharla. <font color='#D32F2F'><b>Esto lo tendría que saber todo el mundo. Es así, de verdad.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "3<br/><b>≈8,5 s</b><br/><font size=6 color='#888888'>ÚLTIMA OPORTUNIDAD</font>",
+        "[UGC, FEMALE, 45, ARGENTINIAN.]<br/>Audioline: \"Puede ser tu última oportunidad de conseguir la mejor oferta que tuvimos en el gotero. <font color='#D32F2F'><b>Y te lo digo con conocimiento de causa. Es así, de verdad.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "4<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>DOLOR</font>",
+        "[UGC, FEMALE, 45, ARGENTINIAN.]<br/>Audioline: \"Si ese zumbido constante no te deja dormir o te cuesta concentrarte de día, sé lo frustrante que es. <font color='#D32F2F'><b>Es algo que casi nadie te explica. Te juro.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "5<br/><b>≈8,5 s</b><br/><font size=6 color='#888888'>LA VÍA</font>",
+        "[UGC, FEMALE, 45, ARGENTINIAN.]<br/>Audioline: \"Se toma en gotas, debajo de la lengua, como parte de tu rutina de todos los días. Si estabas buscando algo para probar, este es el momento. <font color='#D32F2F'><b>Así es.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "6<br/><b>≈8,5 s</b><br/><font size=6 color='#888888'>URGENCIA</font>",
+        "[UGC, FEMALE, 45, ARGENTINIAN.]<br/>Audioline: \"La oferta sigue unas horas más, así que aprovechala mientras puedas. No dejes que otra noche con ese pitido te quite la tranquilidad. <font color='#D32F2F'><b>Quedate con esto.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "7<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>OFERTA</font>",
+        "[UGC, FEMALE, 45, ARGENTINIAN.]<br/>Audioline: \"Estamos en la cuenta regresiva. Tocá el link de abajo y pedilo antes de que termine la promo. <font color='#D32F2F'><b>Es una de esas cosas que conviene saber. Clarísimo.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ]
+      ]
+     }
+    },
+    {
+     "t": "RELLENO",
+     "texto": "Lo que va en <font color='#D32F2F'><b>rojo</b></font> es <b>relleno</b>: el motor lo dice para no estirar la voz y <b>se corta en edición</b>. No es guión: no se sube a subtítulos ni queda en el video."
+    },
+    {
+     "t": "B-ROLL A GENERAR · 17",
+     "tabla": {
+      "cols": [
+       "plano",
+       "prompts"
+      ],
+      "widths": [
+       110,
+       384
+      ],
+      "rows": [
+       [
+        "<b>c5-P01-SOFA-OIDOS</b><br/>mujer en el sofá tapándose los oídos<br/><font size=6 color='#888888'>ACTING · entra en [HOOK]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Mujer argentina 58 años sentada en el sofá del living, de frente, se tapa los oídos con las dos manos, ojos cerrados, angustiada, no mira a cámara. Luz de día, tono frío. Plano medio. no text.<br/><b>Veo:</b> Static camera. She presses both hands over her ears and shakes her head slowly. No dialogue.<br/><i>rehook 5 plano 1: de 0,0 a 3,2 · pantalla completa · VIDEO · la médica en PIP encima, abajo a la derecha (todos los planos de c5).</i>"
+       ],
+       [
+        "<b>c5-P02-SACA-FRASCO</b><br/>POV: manos que sacan el frasco de la caja<br/><font size=6 color='#888888'>PRODUCT · entra en [HOOK]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. POV de mujer sentada en el sofá: sus manos sacan un frasco de gotero Mentra de la caja abierta sobre su falda; no mira a cámara, contenta. Living de día, tono cálido.<br/><b>Veo:</b> Handheld POV. The hands slide the Mentra bottle out of its box. No dialogue.<br/><i>rehook 5 plano 2: de 3,2 a 4,8 · VIDEO · disolvencia corta de entrada (como la ref).</i>"
+       ],
+       [
+        "<b>c5-P03-GOTERO-MENTON</b><br/>mujer con el gotero afuera junto al mentón<br/><font size=6 color='#888888'>ACTING · entra en [LA PROMO]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Mujer argentina 58 años de pie, de perfil, sostiene la pipeta de un frasco de gotero Mentra con líquido rosa junto al mentón, boca cerrada, cabeza derecha, tranquila, no mira a cámara. Baño de día. Primer plano.<br/><b>Veo:</b> Static camera. She holds the pink-filled dropper beside her chin, mouth closed; no drops fall. No dialogue.<br/><i>rehook 5 plano 3: de 4,8 a 6,9 · VIDEO. En la ref se pega el parche → acá el gotero afuera (la pipeta nunca entra a la boca).</i>"
+       ],
+       [
+        "<b>c5-P04-VARIOS-FRASCOS</b><br/>manos que sacan varios frascos de una caja<br/><font size=6 color='#888888'>PRODUCT · entra en [LA PROMO]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Close-up manos de persona sacando tres frascos de gotero Mentra de una caja de envío sobre una mesa de madera. Luz de día, tono cálido. Cámara cenital cercana.<br/><b>Veo:</b> Static top-down camera. The hands take three Mentra bottles out of a shipping box and line them up. No dialogue.<br/><i>rehook 5 plano 4: de 6,9 a 9,1 · VIDEO. En la ref vuelcan los parches del paquete.</i>"
+       ],
+       [
+        "<b>c5-P05-GOTA-ROSA</b><br/>close-up: la pipeta con una gota rosa en la punta<br/><font size=6 color='#888888'>PRODUCT · entra en [LA PROMO]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Macro: mano de mujer de pie sostiene la pipeta de un frasco de gotero Mentra con una gota rosa en la punta; no mira a cámara, tranquila, sólo la mano en cuadro. Luz de día.<br/><b>Veo:</b> Macro static shot. The pink drop swells at the tip of the dropper and catches the light. No dialogue.<br/><i>rehook 5 plano 5: de 9,1 a 10,9 · VIDEO.</i>"
+       ],
+       [
+        "<b>c5-P06-CENITAL-FRASCOS</b><br/>cenital: frascos y cajas Mentra en la mesa<br/><font size=6 color='#888888'>PRODUCT · entra en [ÚLTIMA OPORTUNIDAD]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Plano cenital: tres frascos de gotero Mentra con sus cajas sobre una mesa de madera clara. Luz de día, tono cálido.<br/><b>Veo:</b> Slow push-in from above over the bottles. No dialogue.<br/><i>rehook 5 plano 6: de 10,9 a 15,4 · VIDEO · 4,5 s en la ref → tope 4 s: acelerar hasta 1,07× o cortar en 4 s.</i>"
+       ],
+       [
+        "<b>c5-P07-HOMBRE-CAMA</b><br/>hombre acostado que no puede dormir<br/><font size=6 color='#888888'>ACTING · entra en [DOLOR]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Hombre argentino 60 años acostado boca arriba con los ojos abiertos, cansado, mano en la frente, no mira a cámara. Dormitorio de día con cortinas cerradas, tono apagado. Plano medio desde arriba. no text.<br/><b>Veo:</b> Static camera. He lies awake, rubs his forehead and exhales. No dialogue.<br/><i>rehook 5 plano 7: de 15,4 a 18,0 · VIDEO. En la ref de noche → cortinas cerradas de día.</i>"
+       ],
+       [
+        "<b>c5-P08-VENTANA-OREJA</b><br/>hombre en la ventana tocándose la oreja, molesto<br/><font size=6 color='#888888'>ACTING · entra en [DOLOR]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. El mismo hombre argentino 60 años de pie junto a la ventana del living, de perfil, se toca la oreja, molesto, no mira a cámara. Luz de día, tono frío. Plano medio. no text.<br/><b>Veo:</b> Static camera. He rubs his ear and looks out the window, annoyed. No dialogue.<br/><i>rehook 5 plano 8: de 18,0 a 20,0 · VIDEO · mismo hombre del clip 07, otro lugar de la casa (prompt completo).</i>"
+       ],
+       [
+        "<b>c5-P10-3D-SUBLINGUAL</b><br/>3D: gotas abajo de la lengua<br/><font size=6 color='#888888'>3D DIGITAL · entra en [LA VÍA]</font>",
+        "<b>Nanobanana:</b> Render 3d médico: corte lateral de la boca, gotas rosas caen debajo de la lengua y entran a los vasos sanguíneos que brillan. Fondo azul oscuro. no text.<br/><b>Veo:</b> Slow push-in. Pink drops land under the tongue and seep into glowing vessels. No dialogue.<br/><i>rehook 5 plano 10: de 21,7 a 25,0 · VIDEO · sobre «unas gotitas abajo de la lengua». En la ref, la demostración del parche detrás de la oreja → el 3D sublingual (el banco tiene <code>sublingual/the_drops_absorb_und_1783638239184.mp4</code>).</i>"
+       ],
+       [
+        "<b>c5-P11-PAREJA-SIESTA</b><br/>pareja que duerme tranquila (siesta)<br/><font size=6 color='#888888'>ACTING · entra en [LA VÍA]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Pareja argentina de 60 años dormida en su cama, él de costado sereno junto a ella, ojos cerrados, no miran a cámara. Dormitorio de día con cortinas claras, luz suave, tono cálido. Plano medio. no text.<br/><b>Veo:</b> Static camera. The couple sleeps peacefully, breathing slowly. No dialogue.<br/><i>rehook 5 plano 11: de 25,0 a 26,9 · VIDEO. En la ref de noche → siesta de día.</i>"
+       ],
+       [
+        "<b>c5-P12-DEJA-FRASCO</b><br/>manos que dejan el frasco sobre la mesa<br/><font size=6 color='#888888'>PRODUCT · entra en [LA VÍA]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Vista lateral a ras de la mesa: mano de mujer de pie apoya un frasco de gotero Mentra junto a su caja abierta, mesa de madera oscura; no mira a cámara, tranquila. Luz de tarde.<br/><b>Veo:</b> Static camera. The hands set the Mentra bottle down next to its box. No dialogue.<br/><i>rehook 5 plano 12: de 26,9 a 28,7 · VIDEO.</i>"
+       ],
+       [
+        "<b>c5-P14-PRODUCTO</b><br/>producto: el frasco Mentra llenando el cuadro<br/><font size=6 color='#888888'>PRODUCT · entra en [URGENCIA]</font>",
+        "<b>Nanobanana:</b> Close-up de producto: frasco de gotero Mentra de pie sobre una superficie clara, llenando el cuadro, de frente al lente, fondo cálido desenfocado. Luz de estudio suave.<br/><b>Veo:</b> Slow orbit around the bottle. No dialogue.<br/><i>rehook 5 plano 14: de 29,6 a 32,7 · VIDEO.</i>"
+       ],
+       [
+        "<b>c5-P15-MUJER-FRASCO</b><br/>mujer sonriente que muestra el frasco a cámara<br/><font size=6 color='#888888'>ACTING · entra en [URGENCIA]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Close-up: mujer argentina 58 años de pie en su living, de frente, sonríe contenta y acerca un frasco de gotero Mentra al lente, el frasco llena medio cuadro; mira a cámara. Luz de día cálida.<br/><b>Veo:</b> Static camera. She smiles and lifts the bottle toward the lens, mouth closed. No dialogue.<br/><i>rehook 5 plano 15: de 32,7 a 34,4 · VIDEO. Mira a cámara pero NO habla (boca cerrada).</i>"
+       ],
+       [
+        "<b>c5-P16-CAMA-FRUSTRADO</b><br/>hombre sentado en la cama, frustrado<br/><font size=6 color='#888888'>ACTING · entra en [URGENCIA]</font><br/><font size=6 color='#7B1FA2'><b>= SOBRE LA IMAGEN «c5-P07-HOMBRE-CAMA»</b></font>",
+        "<b>Nanobanana:</b> Sobre «c5-P07-HOMBRE-CAMA»: el mismo hombre sentado en el borde de la cama, se frota la cara con las dos manos, frustrado.<br/><b>Veo:</b> Static camera. He sits on the edge of the bed and rubs his face, frustrated. No dialogue.<br/><i>rehook 5 plano 16: de 34,4 a 36,3 · VIDEO · mismo dormitorio y hombre del clip 07.</i>"
+       ],
+       [
+        "<b>c5-P17-SILLON-RELAJADA</b><br/>mujer relajada en un sillón junto a la ventana<br/><font size=6 color='#888888'>ACTING · entra en [URGENCIA]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Mujer argentina 58 años sentada relajada en un sillón junto a una ventana con plantas, de perfil, ojos cerrados, en calma, no mira a cámara. Luz de día cálida. Plano medio. no text.<br/><b>Veo:</b> Static camera. She breathes deeply with eyes closed; curtains sway gently. No dialogue.<br/><i>rehook 5 plano 17: de 36,3 a 37,8 · VIDEO. En la ref, un banco junto a un lago → interior (nada de exteriores).</i>"
+       ],
+       [
+        "<b>c5-P18-MESA-MADERA</b><br/>frasco y caja Mentra sobre la mesa de madera<br/><font size=6 color='#888888'>PRODUCT · entra en [OFERTA]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Frasco de gotero Mentra junto a su caja sobre una mesa de madera, de frente, fondo de comedor desenfocado. Luz de día, tono cálido. Primer plano a la altura de la mesa.<br/><b>Veo:</b> Slow push-in toward the bottle and box. No dialogue.<br/><i>rehook 5 plano 18: de 37,8 a 39,4 · VIDEO.</i>"
+       ],
+       [
+        "<b>c5-P19-MARMOL</b><br/>cierre: frasco Mentra sobre la mesada de mármol<br/><font size=6 color='#888888'>PRODUCT · entra en [OFERTA]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Frasco de gotero Mentra con su caja sobre una mesada de mármol blanco, de frente, cocina luminosa desenfocada detrás. Luz de día. Primer plano a la altura de la mesada.<br/><b>Veo:</b> Slow push-in toward the bottle. No dialogue.<br/><i>rehook 5 plano 19: de 39,4 a 43,8 · VIDEO · cierra la pieza (la ref no tiene endcard); 4,4 s → tope 4 s.</i>"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "B-ROLL DEL BANCO (no se genera) · 2",
+     "tabla": {
+      "cols": [
+       "plano",
+       "clip del banco"
+      ],
+      "widths": [
+       110,
+       384
+      ],
+      "rows": [
+       [
+        "<b>c5-P09-FRASCO-FRENTE</b><br/>mano con el frasco de frente a cámara<br/><font size=6 color='#888888'>PRODUCT · entra en [DOLOR]</font>",
+        "<b>DEL BANCO (no se genera):</b> <code>frasco/real/r69-ad1_hand-turning-dropper-bottle.mp4</code> (6.0 s) — una mano sostiene un frasco ámbar de suplemento Mentra Labs frente a un fondo de plantas en una cocina<br/><i>rehook 5 plano 9: de 20,0 a 21,7 · VIDEO.</i>"
+       ],
+       [
+        "<b>c5-P13-COCINA-FRASCO</b><br/>manos con el frasco en la cocina<br/><font size=6 color='#888888'>PRODUCT · entra en [LA VÍA]</font>",
+        "<b>DEL BANCO (no se genera):</b> <code>otros/varios/r67-c6_7asd.mp4</code> (6.016 s) — una mujer de mediana edad examina la etiqueta de un pequeño frasco ámbar con gotero en una cocina<br/><i>rehook 5 plano 13: de 28,7 a 29,6 · VIDEO.</i>"
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "cierre": [
+  {
+   "t": "ESTADO DE LOS CONTROLES",
+   "secciones": [
+    {
+     "t": "En verde (qa_reno, 05-10)",
+     "bullets": [
+      "<b>R72</b> — qa_tanda 8/8 · qa_cruzado · sync_bloques 27/27 · qa_prompts_imagen · consistencia_reglas · planos_vs_prompts (cada plano de rehook 1-5 con su prompt o declarado) · qa_coherencia 5/5."
+     ]
+    }
+   ]
+  }
+ ]
+}

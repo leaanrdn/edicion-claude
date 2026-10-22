@@ -1,0 +1,37 @@
+{
+ "etapa": "A",
+ "candidato": "molmo2_4b",
+ "fecha": "2026-10-14",
+ "puntaje": 0.0,
+ "metrica": "tipo de plano (clase visual) aciertos/2 · banco C3 sobre R68",
+ "sentido": "mayor",
+ "n": 4,
+ "detalle": {
+  "modelo": "molmo2_4b",
+  "tipo": "0/2 (muestra n=2)",
+  "tipo_s_fila": 2.85,
+  "actividad": ">=1 clave 2/2 (muestra n=2)",
+  "actividad_s_fila": 3.75,
+  "s_por_fila_global": 3.3,
+  "vram_servidor_pico_gb": 0.0,
+  "tamano_disco_gb": 0.0
+ },
+ "info": {
+  "tamano_disco_gb": 0.0,
+  "vram_servidor_pico_gb": 0.0
+ },
+ "s_por_fila": 3.326,
+ "segundos_total": 13.3,
+ "segundos_carga": 45.6,
+ "version": {
+  "python": "3.12.8",
+  "torch": "2.6.0+cu124",
+  "transformers": "4.57.1",
+  "bitsandbytes": "0.50.2"
+ },
+ "estado": "ok",
+ "comando": "python.exe scripts/analisis/bench_adaptadores.py molmo2_4b A --n 2",
+ "vram_pico_gb": 5.84,
+ "rss_proceso_pico_gb": 5.3,
+ "gb_disco": 18.09
+}

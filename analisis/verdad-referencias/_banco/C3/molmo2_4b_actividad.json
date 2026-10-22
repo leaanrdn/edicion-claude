@@ -1,0 +1,30 @@
+{
+ "filas": [
+  {
+   "ref": "R68-jj2",
+   "k": 0,
+   "t0": 0.0,
+   "t1": 0.8,
+   "texto": "Persona con tinnitus muestra cambios en cerebro en tres etapas.",
+   "s": 3.67
+  },
+  {
+   "ref": "R68-jj2",
+   "k": 1,
+   "t0": 0.8,
+   "t1": 5.1,
+   "texto": "Hombre toma fotos en gimnasio con tinta en ojos.",
+   "s": 3.85
+  }
+ ],
+ "segundos_total": 7.5,
+ "s_por_fila": 3.75,
+ "info_carga": {
+  "modelo": "molmo2_4b",
+  "motor": "transformers 4-bit nf4",
+  "comando": "bench_adaptadores.py molmo2_4b A",
+  "transformers": "4.57.1",
+  "repo": "allenai/Molmo2-4B",
+  "vram_pico_gb_torch": 5.49
+ }
+}

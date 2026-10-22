@@ -1,0 +1,11 @@
+{
+ "fecha": "19-10",
+ "quien": "Leandro",
+ "cita": "mi problema con estos es que son todos imagen de persona. nunca una imagen de oido de maqueta, o poster con ondas rojas, o algo 3d render, etc",
+ "reglas_archivo": "reglas/FOUNDER-GRABACION-REAL.md",
+ "reglas_seccion": "## Hooks FOUNDER: el PITIDO EN EL OÍDO se tiene que entender (18-10)",
+ "reglas_texto": "⛔⛔ (19-10, Leandro, H39 chat 11) Las imágenes del INSERT del oído se VARÍAN de TIPO, no son todas fotos de personas: maqueta anatómica de oído · póster/lámina con ondas rojas saliendo del oído (la onda roja es excepción a «sin metáforas») · render 3D de un oído (la oreja tiene que verse entera: en H39 fallaron el de resplandor, el de la cóclea sola y el de oreja+ojo) · dibujo/ilustración de una oreja · y también personas. Al armar los prompts de una tanda: repartir los tipos, nunca más de la mitad del mismo tipo. Prompts con sólo lo que se ve (`reglas/PROMPTS-E-IMAGENES.md` 19-10). (Leandro 19-10: «son todos imagen de persona. nunca una imagen de oido de maqueta, o poster con ondas rojas, o algo 3d render, etc»)",
+ "skills": ["edicion-aroll", "prompteo"],
+ "skill_texto": "(19-10, Leandro) Insert del oído: variar el TIPO de imagen (maqueta anatómica, póster con ondas rojas, render 3D con la oreja entera, dibujo, persona) — nunca todas personas ni más de la mitad del mismo tipo.",
+ "recordatorio": "Insert del oído: variar el TIPO (maqueta, póster ondas rojas, render 3D, dibujo, persona), no todas personas (Leandro 19-10)."
+}

@@ -1,0 +1,11 @@
+{
+ "fecha": "22-10",
+ "quien": "Leandro",
+ "cita": "corrige el encuadre del a-roll EN PANTALLA DIVIDIDA, parece que se ahoga; SIEMPRE INTENTA QUE LA CABEZA QUEDE CENTRADA EN SU MITAD.",
+ "reglas_archivo": "reglas/FOUNDER-GRABACION-REAL.md",
+ "reglas_seccion": "## Arranque de cada hook (21-10 noche)",
+ "reglas_texto": "⛔⛔ (22-10, Leandro, cuerpo H36 B-v6: en el split la cabeza quedaba pegada a la costura, «parece que se ahoga») PANTALLA DIVIDIDA: SIEMPRE el encuadre del a-roll en su mitad se ajusta para que la CABEZA quede CENTRADA en esa mitad (centro vertical de la cabeza ≈ centro vertical de su panel; en X centrada), con aire arriba y el mentón lejos de la costura. Se logra DESPLAZANDO el a-roll dentro de su panel (subirlo si la cabeza cae baja), nunca achicándolo (sigue `aroll_escala`: jamás achicar ni bajar el a-roll por debajo de su escala). Se mide en el material (cara/pelo), no a ojo. (Leandro 22-10: «SIEMPRE INTENTA QUE LA CABEZA QUEDE CENTRADA EN SU MITAD»)",
+ "skills": ["renovacion"],
+ "skill_texto": "(22-10) Split: la cabeza del a-roll CENTRADA en su mitad (desplazar, nunca achicar).",
+ "recordatorio": "SPLIT: cabeza del a-roll CENTRADA en su mitad, mentón lejos de la costura (desplazar el a-roll, nunca achicar) (Leandro 22-10)."
+}

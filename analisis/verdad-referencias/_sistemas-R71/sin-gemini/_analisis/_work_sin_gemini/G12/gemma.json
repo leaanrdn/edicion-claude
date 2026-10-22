@@ -1,0 +1,212 @@
+{
+ "ref": "G12",
+ "planos": [
+  {
+   "t0": 0.0,
+   "t1": 3.1,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "persona_muda",
+   "_pr_tipo": 0.9999,
+   "persona": {
+    "mirada": true,
+    "postura": "de_pie",
+    "orient": "frente",
+    "animo": "preocupado",
+    "sexo": "hombre"
+   }
+  },
+  {
+   "t0": 3.1,
+   "t1": 8.17,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "persona_muda",
+   "_pr_tipo": 0.9999,
+   "persona": {
+    "mirada": true,
+    "postura": "de_pie",
+    "orient": "frente",
+    "animo": "serio",
+    "sexo": "hombre"
+   }
+  },
+  {
+   "t0": 8.17,
+   "t1": 11.33,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "persona_muda",
+   "_pr_tipo": 0.9999,
+   "persona": {
+    "mirada": false,
+    "postura": "sentado",
+    "orient": "perfil",
+    "animo": "preocupado",
+    "sexo": "hombre"
+   }
+  },
+  {
+   "t0": 11.33,
+   "t1": 14.5,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "3d",
+   "_pr_tipo": 0.9997,
+   "persona": {
+    "mirada": false,
+    "postura": null,
+    "orient": "perfil",
+    "animo": null,
+    "sexo": "mujer"
+   }
+  },
+  {
+   "t0": 14.5,
+   "t1": 17.93,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "persona_muda",
+   "_pr_tipo": 0.9999,
+   "persona": {
+    "mirada": false,
+    "postura": "acostado",
+    "orient": "perfil",
+    "animo": "preocupado",
+    "sexo": "hombre"
+   }
+  },
+  {
+   "t0": 17.93,
+   "t1": 21.87,
+   "quien": "placa",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "otro",
+   "_pr_tipo": 0.9115,
+   "persona": {
+    "mirada": null,
+    "postura": null,
+    "orient": null,
+    "animo": null,
+    "sexo": null
+   }
+  },
+  {
+   "t0": 21.87,
+   "t1": 25.655193,
+   "quien": "placa",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "endcard",
+   "_pr_tipo": 0.8837,
+   "persona": {
+    "mirada": null,
+    "postura": null,
+    "orient": null,
+    "animo": null,
+    "sexo": null
+   }
+  }
+ ],
+ "transiciones": [],
+ "cortes_falsos_scene": [],
+ "overlays": [],
+ "_meta_banco_c": {
+  "pasos": [
+   "overlays",
+   "persona",
+   "tipo",
+   "trans"
+  ],
+  "trans_detalle": [
+   {
+    "t": 17.97,
+    "origen": "umbral_bajo",
+    "p_mezcla": [
+     0.003,
+     0.003,
+     0.003,
+     0.004,
+     0.007,
+     0.007
+    ]
+   },
+   {
+    "t": 18.97,
+    "origen": "umbral_bajo",
+    "p_mezcla": [
+     0.053,
+     0.042,
+     0.037,
+     0.029,
+     0.042,
+     0.047
+    ]
+   },
+   {
+    "t": 20.0,
+    "origen": "umbral_bajo",
+    "p_mezcla": [
+     0.014,
+     0.016,
+     0.037,
+     0.033,
+     0.037,
+     0.047
+    ]
+   },
+   {
+    "t": 22.03,
+    "origen": "umbral_bajo",
+    "p_mezcla": [
+     0.029,
+     0.026,
+     0.026,
+     0.02,
+     0.02,
+     0.02
+    ]
+   }
+  ],
+  "overlays_detalle": [
+   {
+    "t0": 20.73,
+    "t1": 21.83,
+    "texto": "Garantia de 30 dias Compra 2unidadesy llevate la tercera gratis",
+    "op": "B",
+    "pr": {
+     "A": 0.1192,
+     "B": 0.8808,
+     "C": 0.0
+    }
+   }
+  ],
+  "segundos": {
+   "region": 0.2,
+   "frames_tipo": 0.8,
+   "gemma_tipo": 89.1,
+   "frames_persona": 0.0,
+   "gemma_persona": 125.5,
+   "candidatos_transicion": 0.7,
+   "frames_trans": 1.5,
+   "gemma_trans": 482.5,
+   "frames_overlays": 0.1,
+   "gemma_overlays": 12.7
+  },
+  "segundos_gemma_y_frames": 713.1,
+  "segundos_total_ref": 713.2
+ }
+}

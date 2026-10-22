@@ -1,0 +1,16 @@
+[
+ {
+  "id": "B4-texto-00",
+  "tipo": "texto",
+  "verdad": "Dormí mejor desde la primera semana",
+  "pred": "Dormí mejor desde la primera semana",
+  "s": 0.92
+ },
+ {
+  "id": "B4-texto-01",
+  "tipo": "texto",
+  "verdad": "3 CAUSAS DEL ZUMBIDO",
+  "pred": "3 CAUSAS DEL ZUMBIDO",
+  "s": 0.88
+ }
+]

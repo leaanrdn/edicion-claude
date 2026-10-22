@@ -1,0 +1,132 @@
+[
+ {
+  "id": "c5-P01-PERFIL-VENTANA",
+  "titulo": "mujer rubia de perfil con la mano en el oído",
+  "para": "c5 [HOOK]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 45 años, rubia lisa con corte bob, top deportivo negro, de pie y de perfil junto a la ventana del dormitorio, mano en el oído, no mira a cámara, cansada. no text.",
+  "veo": "Static camera. She stands in profile and presses her fingers against her ear, tired. No dialogue.",
+  "nota": "b41 plano 1 · 0,0-2,8 s · pantalla completa · VIDEO. = MISMA MUJER DEL A-ROLL. En la ref muestra la panza de perfil; acá = el «antes» (pitido)."
+ },
+ {
+  "id": "c5-P02-BORDE-CAMA-SONRIENTE",
+  "titulo": "mujer rubia sentada en la cama, descansada",
+  "para": "c5 [HOOK]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 45 años, rubia lisa con corte bob, top deportivo negro, sentada en el borde de la cama, estira los brazos, sonriente, no mira a cámara, tranquila. Dormitorio, luz de mañana. no text.",
+  "veo": "Static camera. She stretches her arms, smiles and exhales, rested. No dialogue.",
+  "nota": "b41 plano 2 · 2,8-5,0 s · pantalla completa · VIDEO. = MISMA MUJER DEL A-ROLL. En la ref se pone un sweater; acá = «por fin vuelvo a dormir de corrido». Zoom (transición) en 2,8 y 4,9."
+ },
+ {
+  "id": "c5-P03-FRENTE-OIDOS-TAPADOS",
+  "titulo": "mujer rubia de frente tapándose los oídos",
+  "para": "c5 [DOLOR 1/3]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 45 años, rubia lisa con corte bob, top deportivo negro, de pie y de frente en el dormitorio, se tapa ambos oídos con las manos, no mira a cámara, agobiada. no text.",
+  "veo": "Static camera. She presses both hands over her ears and squeezes her eyes shut. No dialogue.",
+  "nota": "b41 plano 3 · 5,0-8,6 s · pantalla completa · VIDEO. = MISMA MUJER DEL A-ROLL. En la ref intenta cerrar el jean; acá = «el zumbido más fuerte, sobre todo de noche». Corte a nuestro a-roll en 8,6."
+ },
+ {
+  "id": "c5-P05-RUIDO-BLANCO-POTE",
+  "titulo": "POV mesita de luz con ruido blanco y un pote",
+  "para": "c5 [DOLOR 2/3]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Close-up POV: parlante redondo de ruido blanco apoyado sobre una mesita de luz, una mano lo enciende, junto a un pote de cápsulas sin marca y una lámpara de mimbre. Luz tenue. no text.",
+  "veo": "Handheld POV. The hand sets the speaker down beside the tub of capsules. No dialogue.",
+  "nota": "b41 plano 5 · 9,7-11,7 s · pantalla completa · VIDEO. En la ref POV preparando tostadas; acá = «dormía con ruido blanco y hasta tomaba ginkgo de farmacia» (pote = competencia, sin marca). Zoom en 9,7."
+ },
+ {
+  "id": "c5-P06-ESPEJO-SELFIE",
+  "titulo": "selfie en espejo de cuerpo entero, mano en el oído",
+  "para": "c5 [DOLOR 2/3]",
+  "org": "madre",
+  "estilo": "SELFIE",
+  "nanobanana": "ugc, iphone shot, selfie mirror shot. Mujer argentina 45 años, rubia lisa con corte bob, top deportivo negro, de pie frente a un espejo de cuerpo entero, mano en el oído, no mira a cámara, cansada. no text.",
+  "veo": "Static camera. She studies her reflection and touches her ear, defeated. No dialogue.",
+  "nota": "b41 plano 6 · 11,7-14,1 s · pantalla completa · VIDEO. = MISMA MUJER DEL A-ROLL. En la ref muestra el abdomen con top celeste; acá = «este pitido no se me iba con nada». Zoom en 11,7."
+ },
+ {
+  "id": "c5-P07-PERFIL-ROPERO",
+  "titulo": "mujer rubia de perfil frotándose las sienes",
+  "para": "c5 [DOLOR 3/3]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 45 años, rubia lisa con corte bob, top deportivo negro, de pie y de perfil frente al ropero, se frota las sienes, no mira a cámara, molesta. Dormitorio de día. no text.",
+  "veo": "Static camera. She rubs her temples and shakes her head, irritated. No dialogue.",
+  "nota": "b41 plano 7 · 14,1-16,7 s · pantalla completa · VIDEO. = MISMA MUJER DEL A-ROLL. En la ref panza de perfil; acá = «ya no seguía las charlas y estaba de mal humor». Corte a nuestro a-roll en 16,7."
+ },
+ {
+  "id": "c5-P09-ALIVIADA-PECHO",
+  "titulo": "mujer rubia con la mano en el pecho, aliviada",
+  "para": "c5 [PRODUCTO 1/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Plano medio: mujer argentina 45 años, rubia lisa con corte bob, top deportivo negro, de pie en el dormitorio, mano en el pecho, no mira a cámara, aliviada. Luz de día. no text.",
+  "veo": "Static camera. She lets out a long breath, hand on her chest, relieved. No dialogue.",
+  "nota": "b41 plano 9 · 19,8-21,8 s · pantalla completa · VIDEO. = MISMA MUJER DEL A-ROLL. En la ref se abrocha un pantalón; acá = «no era culpa mía». Apertura en 19,8 (zoom)."
+ },
+ {
+  "id": "c5-P11-DURMIENDO-SERENA",
+  "titulo": "mujer rubia durmiendo serena de costado",
+  "para": "c5 [PRUEBA SOCIAL 1/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 45 años, rubia lisa con corte bob, acostada de costado en la cama durmiendo, ojos cerrados, no mira a cámara, serena. Dormitorio con lámpara de mimbre apagada. no text.",
+  "veo": "Static camera, subtle motion. Her breathing is slow and steady as the morning light grows. No dialogue.",
+  "nota": "b41 plano 11 · 25,0-27,4 s · pantalla completa · VIDEO. = MISMA MUJER DEL A-ROLL. En la ref se pone zapatillas; acá = «dormía muchísimo mejor». Corte a nuestro a-roll en 27,4."
+ },
+ {
+  "id": "c5-P13-PERFIL-SILENCIO",
+  "titulo": "mujer rubia de perfil escuchando el silencio",
+  "para": "c5 [PRUEBA SOCIAL 2/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 45 años, rubia lisa con corte bob, remera deportiva azul, de pie y de perfil en el living, ojos cerrados, no mira a cámara, serena. Luz de día. no text.",
+  "veo": "Static camera. She closes her eyes and breathes in, a calm smile forming. No dialogue.",
+  "nota": "b41 plano 13 · 28,8-29,8 s · pantalla completa · VIDEO. = MISMA MUJER DEL A-ROLL, ropa azul como la ref. En la ref muestra el vientre plano; acá = «lo empecé a notar en el silencio». Apertura en 28,8."
+ },
+ {
+  "id": "c5-P14-SONRIE-A-CAMARA",
+  "titulo": "mujer rubia sonriendo a cámara en el living",
+  "para": "c5 [PRUEBA SOCIAL 2/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 45 años, rubia lisa con corte bob, remera deportiva azul, de pie junto a la ventana del living, sonriente, mira a cámara, tranquila. Luz de día. no text.",
+  "veo": "Static camera, subtle motion. She smiles softly to the camera and nods slightly. No dialogue.",
+  "nota": "b41 plano 14 · 29,8-31,0 s · pantalla completa · en la ref es FOTO (medición): igual VIDEO, zoom en edición. = MISMA MUJER DEL A-ROLL. «El pitido estaba más bajo»."
+ },
+ {
+  "id": "c5-P15-LEYENDO-SILLON",
+  "titulo": "mujer rubia leyendo en el sillón, living silencioso",
+  "para": "c5 [PRUEBA SOCIAL 2/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 45 años, rubia lisa con corte bob, remera deportiva azul, sentada en el sillón de un living leyendo un libro, no mira a cámara, relajada. Luz suave de tarde. no text.",
+  "veo": "Static camera. She turns a page and looks up with a calm smile. No dialogue.",
+  "nota": "b41 plano 15 · 31,0-34,0 s · pantalla completa · VIDEO. = MISMA MUJER DEL A-ROLL. En la ref se pone un sweater; acá = el «después»: «la molestia por fin empezaba a aflojar». Zoom en 31,0."
+ },
+ {
+  "id": "c5-P16-TAZA-VENTANA",
+  "titulo": "mujer rubia con una taza mirando por la ventana",
+  "para": "c5 [PRUEBA SOCIAL + OFERTA]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 45 años, rubia lisa con corte bob, remera deportiva azul, de pie en la cocina con una taza de té, mirando por la ventana, no mira a cámara, tranquila. Luz de día. no text.",
+  "veo": "Static camera. She sips from the cup and gazes out the window, at ease. No dialogue.",
+  "nota": "b41 plano 16 · 34,0-35,4 s · pantalla completa · VIDEO. = MISMA MUJER DEL A-ROLL. En la ref se ajusta el jean; acá = «hoy, a los 2 meses, pesa cada vez menos»."
+ },
+ {
+  "id": "c5-P17-CORTINAS-MANANA",
+  "titulo": "manos abriendo las cortinas del dormitorio",
+  "para": "c5 [PRUEBA SOCIAL + OFERTA]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Close-up manos de mujer de pie abriendo las cortinas de un dormitorio por la mañana, luz entrando; no mira a cámara, sólo las manos en cuadro. no text.",
+  "veo": "Static camera. The hands draw the curtains open and sunlight floods in. No dialogue.",
+  "nota": "b41 plano 17 · 35,4-36,7 s · pantalla completa · VIDEO. En la ref muestra la cintura suelta; acá = «todo esto sin cambiar nada más». Corte a nuestro a-roll (oferta) en 36,7."
+ }
+]

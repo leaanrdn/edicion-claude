@@ -1,0 +1,344 @@
+{
+ "subtitulo": {
+  "hay": true,
+  "y_centro": 0.702,
+  "altura_fija": true,
+  "frac_en_sitio": 1.0,
+  "tramos": [
+   {
+    "t0": 0.0,
+    "t1": 55.75,
+    "y": 0.702
+   },
+   {
+    "t0": 60.75,
+    "t1": 144.25,
+    "y": 0.702
+   }
+  ],
+  "mayusculas": true,
+  "prop_mayusculas": 0.989,
+  "n_carteles": 122,
+  "h_letra": 0.0375
+ },
+ "overlays": [
+  {
+   "t0": 4.75,
+   "t1": 5.75,
+   "texto": "iELTINNITUSNO TIENECURA!",
+   "caja": [
+    0.283,
+    0.158,
+    0.972,
+    0.281
+   ],
+   "tipo": "globo",
+   "contraste": 255.0
+  },
+  {
+   "t0": 29.25,
+   "t1": 33.75,
+   "texto": "Vitamins",
+   "caja": [
+    0.219,
+    0.867,
+    0.347,
+    0.891
+   ],
+   "tipo": "rotulo",
+   "contraste": 81.3
+  },
+  {
+   "t0": 45.25,
+   "t1": 48.25,
+   "texto": "Pharmaton",
+   "caja": [
+    0.067,
+    0.588,
+    0.217,
+    0.614
+   ],
+   "tipo": "rotulo",
+   "contraste": 86.0
+  },
+  {
+   "t0": 58.75,
+   "t1": 60.75,
+   "texto": "Tintles Sound Therapy App",
+   "caja": [
+    0.314,
+    0.323,
+    0.593,
+    0.38
+   ],
+   "tipo": "rotulo",
+   "contraste": 153.5
+  },
+  {
+   "t0": 58.75,
+   "t1": 60.75,
+   "texto": "White",
+   "caja": [
+    0.369,
+    0.577,
+    0.451,
+    0.598
+   ],
+   "tipo": "rotulo",
+   "contraste": 80.7
+  },
+  {
+   "t0": 58.75,
+   "t1": 60.75,
+   "texto": "Noise",
+   "caja": [
+    0.458,
+    0.608,
+    0.531,
+    0.624
+   ],
+   "tipo": "rotulo",
+   "contraste": 77.0
+  },
+  {
+   "t0": 59.75,
+   "t1": 60.75,
+   "texto": "SOLO TAPAN EL RUIDO",
+   "caja": [
+    0.225,
+    0.665,
+    0.776,
+    0.741
+   ],
+   "tipo": "rotulo",
+   "contraste": 254.5
+  },
+  {
+   "t0": 87.25,
+   "t1": 88.75,
+   "texto": "AQUr ES DONDE ENTRA",
+   "caja": [
+    0.092,
+    0.636,
+    0.892,
+    0.716
+   ],
+   "tipo": "rotulo",
+   "contraste": 222.0
+  },
+  {
+   "t0": 122.75,
+   "t1": 124.75,
+   "texto": "Dolordr",
+   "caja": [
+    0.647,
+    0.633,
+    0.756,
+    0.65
+   ],
+   "tipo": "sello",
+   "contraste": 45.3
+  },
+  {
+   "t0": 135.25,
+   "t1": 136.75,
+   "texto": "bylFlonivooso",
+   "caja": [
+    0.408,
+    0.509,
+    0.614,
+    0.534
+   ],
+   "tipo": "sello",
+   "contraste": 41.0
+  },
+  {
+   "t0": 142.75,
+   "t1": 143.75,
+   "texto": "Efeeti ySeguto",
+   "caja": [
+    0.236,
+    0.723,
+    0.375,
+    0.765
+   ],
+   "tipo": "sello",
+   "contraste": 55.6
+  }
+ ],
+ "texto_de_imagen": [
+  {
+   "t0": 55.75,
+   "t1": 58.25,
+   "texto": "NATURE'S BOUNT Ginkgo Biloba",
+   "caja": [
+    0.389,
+    0.131,
+    0.614,
+    0.228
+   ],
+   "motivo": "el subtitulo no cambia mientras persiste"
+  },
+  {
+   "t0": 56.25,
+   "t1": 57.25,
+   "texto": "PASTILLAS DE GINCO QUE",
+   "caja": [
+    0.133,
+    0.665,
+    0.843,
+    0.741
+   ],
+   "motivo": "el subtitulo no cambia mientras persiste"
+  },
+  {
+   "t0": 57.25,
+   "t1": 58.25,
+   "texto": "SE DESTRUYEN EN EL EST6MAGO",
+   "caja": [
+    0.15,
+    0.662,
+    0.849,
+    0.738
+   ],
+   "motivo": "el subtitulo no cambia mientras persiste"
+  },
+  {
+   "t0": 58.75,
+   "t1": 59.75,
+   "texto": "TERAPIAS DE SONIDO QUE",
+   "caja": [
+    0.132,
+    0.664,
+    0.844,
+    0.741
+   ],
+   "motivo": "el subtitulo no cambia mientras persiste"
+  },
+  {
+   "t0": 87.25,
+   "t1": 88.25,
+   "texto": "INIL",
+   "caja": [
+    0.432,
+    0.702,
+    0.569,
+    0.743
+   ],
+   "motivo": "el subtitulo no cambia mientras persiste"
+  },
+  {
+   "t0": 122.25,
+   "t1": 124.75,
+   "texto": "Tinicalm",
+   "caja": [
+    0.286,
+    0.306,
+    0.719,
+    0.369
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 122.25,
+   "t1": 124.75,
+   "texto": "byFloravance",
+   "caja": [
+    0.508,
+    0.362,
+    0.719,
+    0.391
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 122.25,
+   "t1": 124.75,
+   "texto": "12Piezas",
+   "caja": [
+    0.608,
+    0.584,
+    0.725,
+    0.605
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 135.25,
+   "t1": 136.75,
+   "texto": "Tinicalm",
+   "caja": [
+    0.208,
+    0.452,
+    0.622,
+    0.517
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 139.75,
+   "t1": 143.75,
+   "texto": "Tinicalm",
+   "caja": [
+    0.233,
+    0.273,
+    0.779,
+    0.366
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 139.75,
+   "t1": 140.75,
+   "texto": "byFloravance",
+   "caja": [
+    0.504,
+    0.363,
+    0.771,
+    0.391
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 139.75,
+   "t1": 141.25,
+   "texto": "12Piezas",
+   "caja": [
+    0.622,
+    0.631,
+    0.772,
+    0.658
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 142.25,
+   "t1": 143.75,
+   "texto": "by Floravance",
+   "caja": [
+    0.528,
+    0.353,
+    0.797,
+    0.383
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 142.75,
+   "t1": 143.75,
+   "texto": "12Piezas",
+   "caja": [
+    0.654,
+    0.641,
+    0.799,
+    0.664
+   ],
+   "motivo": "reaparece en otro tramo"
+  }
+ ],
+ "_meta": {
+  "dur_s": 144.6,
+  "seg_ocr": 74.9,
+  "fps": 2.0
+ }
+}

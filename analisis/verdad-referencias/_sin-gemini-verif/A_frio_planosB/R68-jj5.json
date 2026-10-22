@@ -1,0 +1,26 @@
+{
+ "ref": "R68-jj5",
+ "dur_s": 87.72,
+ "planos": [],
+ "subtitulo": {
+  "hay": true,
+  "y_centro": 0.679,
+  "altura_fija": true,
+  "frac_en_sitio": 1.0,
+  "tramos": [
+   {
+    "t0": 0.0,
+    "t1": 87.25,
+    "y": 0.679
+   }
+  ],
+  "mayusculas": false,
+  "prop_mayusculas": 0.006,
+  "n_carteles": 72,
+  "h_letra": 0.0448,
+  "estilo": "blanco_sin_caja",
+  "color_caja": null,
+  "karaoke": false
+ },
+ "overlays": []
+}

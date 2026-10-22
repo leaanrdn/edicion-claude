@@ -1,0 +1,172 @@
+{
+ "clasif": [
+  {
+   "t0": 0.0,
+   "t1": 1.9,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "",
+   "_hablando": false,
+   "_combo": 0.4324373994022608
+  },
+  {
+   "t0": 1.9,
+   "t1": 3.93,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "",
+   "_hablando": false,
+   "_combo": 0.44713567080907524
+  },
+  {
+   "t0": 3.93,
+   "t1": 5.57,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "",
+   "_hablando": false,
+   "_combo": null
+  },
+  {
+   "t0": 5.57,
+   "t1": 8.13,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "",
+   "_hablando": false,
+   "_combo": null
+  },
+  {
+   "t0": 8.13,
+   "t1": 12.2,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "",
+   "_hablando": false,
+   "_combo": null
+  },
+  {
+   "t0": 12.2,
+   "t1": 14.6,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "",
+   "_hablando": false,
+   "_combo": null
+  },
+  {
+   "t0": 14.6,
+   "t1": 17.77,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "",
+   "_hablando": false,
+   "_combo": null
+  },
+  {
+   "t0": 17.77,
+   "t1": 21.7,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "",
+   "_hablando": false,
+   "_combo": null
+  },
+  {
+   "t0": 21.7,
+   "t1": 23.77,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "",
+   "_hablando": false,
+   "_combo": null
+  },
+  {
+   "t0": 23.77,
+   "t1": 26.17,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "",
+   "_hablando": false,
+   "_combo": 0.5356946066021919
+  },
+  {
+   "t0": 26.17,
+   "t1": 28.8,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "",
+   "_hablando": false,
+   "_combo": 0.7491099536418915
+  },
+  {
+   "t0": 28.8,
+   "t1": 31.4,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "",
+   "_hablando": false,
+   "_combo": null
+  },
+  {
+   "t0": 31.4,
+   "t1": 33.0,
+   "quien": "placa",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "sin persona + 5 lineas de texto fijas en 4 bandas",
+   "_hablando": false,
+   "_combo": null
+  },
+  {
+   "t0": 33.0,
+   "t1": 34.93,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "",
+   "_hablando": false,
+   "_combo": null
+  },
+  {
+   "t0": 34.93,
+   "t1": 37.68458,
+   "quien": "placa",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "sin persona + 12 lineas de texto fijas en 8 bandas",
+   "_hablando": false,
+   "_combo": null
+  }
+ ],
+ "n_planos": 15,
+ "boca_contra": "voz_aislada",
+ "placas_unidas": []
+}

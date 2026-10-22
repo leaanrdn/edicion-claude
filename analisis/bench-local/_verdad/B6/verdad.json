@@ -1,0 +1,150 @@
+{
+ "filas": [
+  {
+   "id": "B6-00",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B6\\comp_00.jpg",
+   "mascara": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B6\\mask_00.png",
+   "caja": [
+    0.587037037037037,
+    0.5916666666666667,
+    0.85,
+    0.9958333333333333
+   ],
+   "area_px": 33714
+  },
+  {
+   "id": "B6-01",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B6\\comp_01.jpg",
+   "mascara": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B6\\mask_01.png",
+   "caja": [
+    0.7074074074074074,
+    0.64375,
+    0.9055555555555556,
+    0.9583333333333334
+   ],
+   "area_px": 20461
+  },
+  {
+   "id": "B6-02",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B6\\comp_02.jpg",
+   "mascara": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B6\\mask_02.png",
+   "caja": [
+    0.32037037037037036,
+    0.6375,
+    0.5907407407407408,
+    0.9989583333333333
+   ],
+   "area_px": 26446
+  },
+  {
+   "id": "B6-03",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B6\\comp_03.jpg",
+   "mascara": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B6\\mask_03.png",
+   "caja": [
+    0.7296296296296296,
+    0.48541666666666666,
+    0.9296296296296296,
+    0.7802083333333333
+   ],
+   "area_px": 17729
+  },
+  {
+   "id": "B6-04",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B6\\comp_04.jpg",
+   "mascara": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B6\\mask_04.png",
+   "caja": [
+    0.6962962962962963,
+    0.4322916666666667,
+    0.9055555555555556,
+    0.7416666666666667
+   ],
+   "area_px": 19458
+  },
+  {
+   "id": "B6-05",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B6\\comp_05.jpg",
+   "mascara": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B6\\mask_05.png",
+   "caja": [
+    0.6314814814814815,
+    0.48020833333333335,
+    0.8425925925925926,
+    0.8177083333333334
+   ],
+   "area_px": 23410
+  },
+  {
+   "id": "B6-06",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B6\\comp_06.jpg",
+   "mascara": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B6\\mask_06.png",
+   "caja": [
+    0.10555555555555556,
+    0.34479166666666666,
+    0.2814814814814815,
+    0.6333333333333333
+   ],
+   "area_px": 17219
+  },
+  {
+   "id": "B6-07",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B6\\comp_07.jpg",
+   "mascara": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B6\\mask_07.png",
+   "caja": [
+    0.2740740740740741,
+    0.5760416666666667,
+    0.4722222222222222,
+    0.8802083333333334
+   ],
+   "area_px": 19092
+  },
+  {
+   "id": "B6-08",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B6\\comp_08.jpg",
+   "mascara": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B6\\mask_08.png",
+   "caja": [
+    0.06296296296296296,
+    0.5864583333333333,
+    0.29814814814814816,
+    0.890625
+   ],
+   "area_px": 18743
+  },
+  {
+   "id": "B6-09",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B6\\comp_09.jpg",
+   "mascara": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B6\\mask_09.png",
+   "caja": [
+    0.19074074074074074,
+    0.2604166666666667,
+    0.47962962962962963,
+    0.6614583333333334
+   ],
+   "area_px": 32446
+  },
+  {
+   "id": "B6-10",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B6\\comp_10.jpg",
+   "mascara": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B6\\mask_10.png",
+   "caja": [
+    0.1388888888888889,
+    0.528125,
+    0.3907407407407407,
+    0.8979166666666667
+   ],
+   "area_px": 27756
+  },
+  {
+   "id": "B6-11",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B6\\comp_11.jpg",
+   "mascara": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B6\\mask_11.png",
+   "caja": [
+    0.1648148148148148,
+    0.5270833333333333,
+    0.387037037037037,
+    0.8885416666666667
+   ],
+   "area_px": 26906
+  }
+ ],
+ "nota": "máscara exacta = alfa >= 128 del PNG pegado; caja = bbox de la máscara (fracciones)",
+ "fraccion_alfa_png": 0.5750751879699249
+}

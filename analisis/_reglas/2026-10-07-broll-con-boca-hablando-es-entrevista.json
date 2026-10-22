@@ -1,0 +1,9 @@
+{
+  "fecha": "07-10",
+  "quien": "COORDINADOR",
+  "imprevisto": {
+    "sintoma": "(07-10, COORDINADOR) _analisis/t1.md (R74) «VO sobre b-roll · persona sola 0%» pero es un médico entrevistado que habla de perfil (`_hablando: true` en 11 de 16 planos); igual R74-t3 y R75-t8",
+    "causa": "banco_b_quien_comp: a-roll exige persona ≥20 % del cuadro y hasta el borde de abajo; sentado de perfil no pasa y sin otro a-roll con qué comparar todo queda broll",
+    "accion": "sin_gemini.dudosos lista «b-roll con la BOCA hablando» (desde 07-10); antes del guión mirar `_hablando` en _work_sin_gemini/<ref>/b_clasif.json y tratarlo como a-roll"
+  }
+}

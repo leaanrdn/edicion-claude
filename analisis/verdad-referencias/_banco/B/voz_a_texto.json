@@ -1,0 +1,55 @@
+{
+ "refs": {
+  "R68-jj2": {
+   "medium_s": 5.4,
+   "turbo_s": 1.9,
+   "palabras": {
+    "medium": 90,
+    "turbo": 90,
+    "existente": 90
+   },
+   "dif_medium_turbo": 2,
+   "dif_medium_existente": 2,
+   "dif_turbo_existente": 1
+  },
+  "R68-jj4": {
+   "medium_s": 4.5,
+   "turbo_s": 2.1,
+   "palabras": {
+    "medium": 123,
+    "turbo": 123,
+    "existente": 123
+   },
+   "dif_medium_turbo": 4,
+   "dif_medium_existente": 0,
+   "dif_turbo_existente": 4
+  },
+  "R68-jj7": {
+   "medium_s": 0.7,
+   "turbo_s": 0.4,
+   "palabras": {
+    "medium": 0,
+    "turbo": 3,
+    "existente": 0
+   },
+   "dif_medium_turbo": 3,
+   "dif_medium_existente": 0,
+   "dif_turbo_existente": 3
+  },
+  "R68-jj5": {
+   "medium_s": 7.6,
+   "turbo_s": 4.3,
+   "palabras": {
+    "medium": 244,
+    "turbo": 245,
+    "existente": 244
+   },
+   "dif_medium_turbo": 1,
+   "dif_medium_existente": 0,
+   "dif_turbo_existente": 1
+  }
+ },
+ "carga_medium_s": 6.5,
+ "carga_turbo_s": 16.1,
+ "turbo_motor": "transformers pipeline fp16 (chunk 30 s)"
+}

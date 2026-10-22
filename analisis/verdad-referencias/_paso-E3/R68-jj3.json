@@ -1,0 +1,7544 @@
+{
+ "planos": [
+  {
+   "t0": 0.0,
+   "t1": 1.63,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Animación 3D de oreja goteando sustancia con ratones en bata de laboratorio",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 11.93,
+    "dif_principio_fin": 31.07,
+    "n_cuadros": 36,
+    "n_pares": 12,
+    "margen_cuadros": [
+     6,
+     6
+    ],
+    "residuo": 6.51,
+    "rho1": 0.209,
+    "rho2": 0.335,
+    "transformacion": {
+     "escala": 1.016,
+     "tx": -0.035,
+     "ty": -0.018
+    },
+    "cola": 0.048,
+    "cola2": 0.044
+   },
+   "actividad_tramos": [
+    {
+     "t0": 0.2,
+     "t1": 1.3,
+     "zona": "centro-der",
+     "energia": 11.05,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": null,
+    "motivo": "inicio del video"
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.0,
+     "brillo0": 0.1,
+     "contraste0": 1.01,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "t0": 1.63,
+   "t1": 3.4,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Perfil 3D de cabeza con ondas concéntricas rojas saliendo del oído",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 2.8,
+    "dif_principio_fin": 9.23,
+    "n_cuadros": 41,
+    "n_pares": 14,
+    "margen_cuadros": [
+     6,
+     6
+    ],
+    "residuo": 6.46,
+    "rho1": 0.699,
+    "rho2": 0.869,
+    "transformacion": {
+     "escala": 0.974,
+     "tx": 0.006,
+     "ty": 0.013
+    },
+    "cola": 0.172,
+    "cola2": 0.22
+   },
+   "actividad_tramos": [
+    {
+     "t0": 1.83,
+     "t1": 3.13,
+     "zona": "centro-der",
+     "energia": 3.0,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.11,
+     "brillo0": 1.2,
+     "contraste0": 1.04,
+     "mov_ke": 8
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.98,
+     "brillo0": 3.8,
+     "contraste0": 0.97,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "t0": 3.4,
+   "t1": 5.6,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Hombre frustrado tecleando frente al ordenador en habitación oscura con notas",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 3.47,
+    "dif_principio_fin": 34.8,
+    "n_cuadros": 50,
+    "n_pares": 17,
+    "margen_cuadros": [
+     8,
+     8
+    ],
+    "residuo": 103.17
+   },
+   "actividad_tramos": [
+    {
+     "t0": 3.67,
+     "t1": 5.27,
+     "zona": "arriba-der",
+     "energia": 4.18,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.15,
+     "brillo0": 23.3,
+     "contraste0": 0.61,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.91,
+     "brillo0": 23.7,
+     "contraste0": 1.67,
+     "mov_ke": 6
+    }
+   }
+  },
+  {
+   "t0": 5.6,
+   "t1": 6.6,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Hombre colocándose un parche detrás de la oreja y sonriendo",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 4.47,
+    "dif_principio_fin": 11.3,
+    "n_cuadros": 22,
+    "n_pares": 8,
+    "margen_cuadros": [
+     4,
+     4
+    ],
+    "residuo": 12.64,
+    "rho1": 1.119,
+    "rho2": 0.653,
+    "transformacion": {
+     "escala": 1.03,
+     "tx": -0.082,
+     "ty": 0.004
+    },
+    "cola": 0.462,
+    "cola2": 0.139
+   },
+   "actividad_tramos": [
+    {
+     "t0": 5.73,
+     "t1": 6.43,
+     "zona": "centro-der",
+     "energia": 5.32,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.16,
+     "brillo0": 16.0,
+     "contraste0": 0.97,
+     "mov_ke": null
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.82,
+     "brillo0": 15.4,
+     "contraste0": 1.04,
+     "mov_ke": 20
+    }
+   }
+  },
+  {
+   "t0": 6.6,
+   "t1": 8.9,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "2d",
+   "desc": "Ilustración animada de cigarras gritando dentro de un conducto auditivo",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 11.17,
+    "dif_principio_fin": 52.28,
+    "n_cuadros": 49,
+    "n_pares": 17,
+    "margen_cuadros": [
+     8,
+     12
+    ]
+   },
+   "actividad_tramos": [
+    {
+     "t0": 6.87,
+     "t1": 8.47,
+     "zona": "arriba-der",
+     "energia": 16.66,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.51,
+     "sigma0": 0.9,
+     "nit_gruesa0": 0.58,
+     "nit_ke": 30,
+     "brillo0": 55.2,
+     "contraste0": 0.57,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "duracion_s": 0.5,
+    "antes_s": 0.27,
+    "despues_s": 0.23,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   }
+  },
+  {
+   "t0": 8.9,
+   "t1": 10.2,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Hombre en escritorio con dolor de cabeza y gráfico cerebral con destellos",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 1.29,
+    "dif_principio_fin": 4.02,
+    "n_cuadros": 23,
+    "n_pares": 8,
+    "margen_cuadros": [
+     11,
+     5
+    ],
+    "residuo": 2.84,
+    "rho1": 0.706,
+    "rho2": 0.808,
+    "transformacion": {
+     "escala": 0.991,
+     "tx": 0.005,
+     "ty": 0.002
+    },
+    "cola": 0.004,
+    "cola2": 0.005
+   },
+   "actividad_tramos": [
+    {
+     "t0": 9.27,
+     "t1": 9.97,
+     "zona": "arriba-der",
+     "energia": 1.23,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "duracion_s": 0.5,
+    "antes_s": 0.27,
+    "despues_s": 0.23,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.41,
+     "sigma0": 0.9,
+     "nit_gruesa0": 0.48,
+     "nit_ke": null,
+     "brillo0": 38.3,
+     "contraste0": 1.61,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "t0": 10.2,
+   "t1": 12.07,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Modelo anatómico 3D de hombre con cerebro y oído iluminados con dolor",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 2.68,
+    "dif_principio_fin": 12.74,
+    "n_cuadros": 42,
+    "n_pares": 14,
+    "margen_cuadros": [
+     7,
+     7
+    ],
+    "residuo": 11.18,
+    "rho1": 0.878,
+    "rho2": 0.821,
+    "transformacion": {
+     "escala": 1.004,
+     "tx": 0.045,
+     "ty": -0.009
+    },
+    "cola": 0.234,
+    "cola2": 0.236
+   },
+   "actividad_tramos": [
+    {
+     "t0": 10.43,
+     "t1": 10.83,
+     "zona": "abajo-izq",
+     "energia": 3.91,
+     "activo": true
+    },
+    {
+     "t0": 10.83,
+     "t1": 11.73,
+     "zona": "centro-der",
+     "energia": 2.44,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.82,
+     "brillo0": 4.3,
+     "contraste0": 1.0,
+     "mov_ke": 8
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.19,
+     "brillo0": 2.3,
+     "contraste0": 1.01,
+     "mov_ke": 6
+    }
+   }
+  },
+  {
+   "t0": 12.07,
+   "t1": 13.9,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": true,
+   "tipo_imagen": "persona_muda",
+   "desc": "Hombre en la cama mirando el móvil de noche",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 0.85,
+    "dif_principio_fin": 1.66,
+    "n_cuadros": 42,
+    "n_pares": 14,
+    "margen_cuadros": [
+     6,
+     6
+    ],
+    "residuo": 1.92,
+    "rho1": 1.153,
+    "rho2": 1.04,
+    "transformacion": {
+     "escala": 0.999,
+     "tx": -0.0,
+     "ty": 0.002
+    },
+    "cola": 0.015,
+    "cola2": 0.056
+   },
+   "actividad_tramos": [
+    {
+     "t0": 12.3,
+     "t1": 13.6,
+     "zona": "centro-der",
+     "energia": 0.94,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.0,
+     "brillo0": 0.1,
+     "contraste0": 1.0,
+     "mov_ke": 1
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.92,
+     "brillo0": 1.1,
+     "contraste0": 0.94,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "t0": 13.9,
+   "t1": 15.8,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": true,
+   "tipo_imagen": "persona_muda",
+   "desc": "Mujer en el sofá con dolor de cabeza frente al portátil",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 0.73,
+    "dif_principio_fin": 1.57,
+    "n_cuadros": 43,
+    "n_pares": 15,
+    "margen_cuadros": [
+     7,
+     7
+    ],
+    "residuo": 1.76,
+    "rho1": 1.126,
+    "rho2": 0.978,
+    "transformacion": {
+     "escala": 1.001,
+     "tx": 0.006,
+     "ty": -0.002
+    },
+    "cola": 0.016,
+    "cola2": 0.076
+   },
+   "actividad_tramos": [
+    {
+     "t0": 14.13,
+     "t1": 15.53,
+     "zona": "abajo-der",
+     "energia": 0.81,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.92,
+     "brillo0": 1.3,
+     "contraste0": 0.96,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.48,
+     "brillo0": 2.1,
+     "contraste0": 1.23,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "t0": 15.8,
+   "t1": 18.1,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Hombre sentado al borde de la cama tapándose los oídos con gráfico cerebral",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 1.18,
+    "dif_principio_fin": 7.99,
+    "n_cuadros": 53,
+    "n_pares": 18,
+    "margen_cuadros": [
+     8,
+     8
+    ],
+    "residuo": 2.64,
+    "rho1": 0.331,
+    "rho2": 0.438,
+    "transformacion": {
+     "escala": 0.949,
+     "tx": 0.03,
+     "ty": 0.024
+    },
+    "cola": 0.037,
+    "cola2": 0.021
+   },
+   "actividad_tramos": [
+    {
+     "t0": 16.07,
+     "t1": 17.77,
+     "zona": "centro-der",
+     "energia": 1.22,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.27,
+     "brillo0": 1.3,
+     "contraste0": 1.03,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.15,
+     "brillo0": 1.2,
+     "contraste0": 1.01,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "t0": 18.1,
+   "t1": 22.0,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Cabeza 3D rodeada de burbujas de diálogo flotantes y luces rojas en oídos",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 2.26,
+    "dif_principio_fin": 14.71,
+    "n_cuadros": 82,
+    "n_pares": 28,
+    "margen_cuadros": [
+     14,
+     21
+    ],
+    "residuo": 14.78,
+    "rho1": 1.005,
+    "rho2": 0.849,
+    "transformacion": {
+     "escala": 0.953,
+     "tx": -0.179,
+     "ty": 0.055
+    },
+    "cola": 0.502,
+    "cola2": 0.241
+   },
+   "actividad_tramos": [
+    {
+     "t0": 18.57,
+     "t1": 20.47,
+     "zona": "centro-der",
+     "energia": 1.86,
+     "activo": true
+    },
+    {
+     "t0": 20.47,
+     "t1": 21.27,
+     "zona": "abajo-izq",
+     "energia": 9.33,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.4,
+     "brillo0": 4.0,
+     "contraste0": 1.29,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "duracion_s": 0.4,
+    "antes_s": 0.5,
+    "despues_s": 0.0,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   }
+  },
+  {
+   "t0": 22.0,
+   "t1": 25.17,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "pov",
+   "desc": "Mano en la cama sujetando móvil leyendo comentarios negativos de un foro",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 1.07,
+    "dif_principio_fin": 5.07,
+    "n_cuadros": 73,
+    "n_pares": 25,
+    "margen_cuadros": [
+     11,
+     11
+    ],
+    "residuo": 5.28,
+    "rho1": 1.04,
+    "rho2": 1.005,
+    "transformacion": {
+     "escala": 1.006,
+     "tx": -0.004,
+     "ty": 0.004
+    },
+    "cola": 0.19,
+    "cola2": 0.22
+   },
+   "actividad_tramos": [
+    {
+     "t0": 22.37,
+     "t1": 24.77,
+     "zona": "centro-der",
+     "energia": 1.26,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "duracion_s": 0.4,
+    "antes_s": 0.5,
+    "despues_s": 0.0,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.97,
+     "brillo0": 0.8,
+     "contraste0": 0.94,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "t0": 25.17,
+   "t1": 29.23,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Hombre atrapado bajo una montaña de bocadillos de chat flotantes",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 2.45,
+    "dif_principio_fin": 9.17,
+    "n_cuadros": 92,
+    "n_pares": 31,
+    "margen_cuadros": [
+     14,
+     14
+    ],
+    "residuo": 13.31,
+    "rho1": 1.45,
+    "rho2": 1.066,
+    "transformacion": {
+     "escala": 1.071,
+     "tx": -0.01,
+     "ty": -0.038
+    },
+    "cola": 0.416,
+    "cola2": 0.159
+   },
+   "actividad_tramos": [
+    {
+     "t0": 25.67,
+     "t1": 28.37,
+     "zona": "arriba-der",
+     "energia": 2.3,
+     "activo": true
+    },
+    {
+     "t0": 28.37,
+     "t1": 28.67,
+     "zona": "arriba-der",
+     "energia": 6.21,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.05,
+     "brillo0": 1.1,
+     "contraste0": 1.0,
+     "mov_ke": 10
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.22,
+     "brillo0": 3.4,
+     "contraste0": 1.15,
+     "mov_ke": 34
+    }
+   }
+  },
+  {
+   "t0": 29.23,
+   "t1": 33.6,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Hombre mirando pastillas en su mano en la cocina con frascos de medicina",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 3.21,
+    "dif_principio_fin": 25.36,
+    "n_cuadros": 99,
+    "n_pares": 33,
+    "margen_cuadros": [
+     16,
+     16
+    ],
+    "residuo": 15.92,
+    "rho1": 0.628,
+    "rho2": 0.7,
+    "transformacion": {
+     "escala": 0.953,
+     "tx": 0.051,
+     "ty": 0.007
+    },
+    "cola": 0.218,
+    "cola2": 0.203
+   },
+   "actividad_tramos": [
+    {
+     "t0": 29.77,
+     "t1": 32.97,
+     "zona": "centro-izq",
+     "energia": 3.28,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.0,
+     "brillo0": 1.9,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.19,
+     "brillo0": 0.9,
+     "contraste0": 1.02,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "t0": 33.6,
+   "t1": 34.97,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Primer plano de hombre poniéndose un audífono en el baño",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 3.12,
+    "dif_principio_fin": 11.01,
+    "n_cuadros": 31,
+    "n_pares": 11,
+    "margen_cuadros": [
+     5,
+     5
+    ],
+    "residuo": 6.15,
+    "rho1": 0.559,
+    "rho2": 0.603,
+    "transformacion": {
+     "escala": 0.994,
+     "tx": 0.03,
+     "ty": -0.031
+    },
+    "cola": 0.106,
+    "cola2": 0.116
+   },
+   "actividad_tramos": [
+    {
+     "t0": 33.77,
+     "t1": 34.77,
+     "zona": "centro-izq",
+     "energia": 3.38,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 2.9,
+     "brillo0": 1.1,
+     "contraste0": 1.13,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.96,
+     "brillo0": 0.7,
+     "contraste0": 0.96,
+     "mov_ke": 22
+    }
+   }
+  },
+  {
+   "t0": 34.97,
+   "t1": 36.33,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Hombre aplicándose gotas en el oído frente al espejo",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 1.22,
+    "dif_principio_fin": 5.13,
+    "n_cuadros": 29,
+    "n_pares": 10,
+    "margen_cuadros": [
+     5,
+     5
+    ],
+    "residuo": 3.75,
+    "rho1": 0.732,
+    "rho2": 0.723,
+    "transformacion": {
+     "escala": 1.007,
+     "tx": 0.007,
+     "ty": 0.004
+    },
+    "cola": 0.017,
+    "cola2": 0.014
+   },
+   "actividad_tramos": [
+    {
+     "t0": 35.17,
+     "t1": 36.07,
+     "zona": "centro-der",
+     "energia": 1.32,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.89,
+     "brillo0": 0.9,
+     "contraste0": 0.99,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.97,
+     "brillo0": 1.5,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "t0": 36.33,
+   "t1": 37.7,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "pov",
+   "desc": "Manos sosteniendo dispositivo de terapia de luz y sonido",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 3.55,
+    "dif_principio_fin": 12.76,
+    "n_cuadros": 31,
+    "n_pares": 11,
+    "margen_cuadros": [
+     5,
+     5
+    ],
+    "residuo": 14.15,
+    "rho1": 1.109,
+    "rho2": 1.199,
+    "transformacion": {
+     "escala": 1.014,
+     "tx": 0.001,
+     "ty": -0.015
+    },
+    "cola": 0.237,
+    "cola2": 0.235
+   },
+   "actividad_tramos": [
+    {
+     "t0": 36.5,
+     "t1": 37.1,
+     "zona": "centro-izq",
+     "energia": 4.65,
+     "activo": true
+    },
+    {
+     "t0": 37.1,
+     "t1": 37.5,
+     "zona": "centro-izq",
+     "energia": 1.2,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.24,
+     "brillo0": 1.5,
+     "contraste0": 1.01,
+     "mov_ke": 22,
+     "geo": {
+      "escala": 0.921,
+      "tx": 0.079,
+      "ty": -0.025,
+      "encadenado": true,
+      "rho": 1.21,
+      "mov_rel": 6.9
+     }
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.43,
+     "sigma0": 1.2,
+     "nit_gruesa0": 0.61,
+     "nit_ke": null,
+     "brillo0": 4.1,
+     "contraste0": 0.97,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "t0": 37.7,
+   "t1": 41.77,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Interior 3D de la cóclea con células ciliadas inflamadas y relámpago",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 3.05,
+    "dif_principio_fin": 21.92,
+    "n_cuadros": 92,
+    "n_pares": 31,
+    "margen_cuadros": [
+     15,
+     15
+    ],
+    "residuo": 17.36,
+    "rho1": 0.792,
+    "rho2": 0.731,
+    "transformacion": {
+     "escala": 0.973,
+     "tx": -0.03,
+     "ty": -0.007
+    },
+    "cola": 0.53,
+    "cola2": 0.379
+   },
+   "actividad_tramos": [
+    {
+     "t0": 38.2,
+     "t1": 41.2,
+     "zona": "abajo-der",
+     "energia": 4.41,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.14,
+     "brillo0": 8.3,
+     "contraste0": 0.98,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.14,
+     "brillo0": 7.8,
+     "contraste0": 0.94,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "t0": 41.77,
+   "t1": 45.43,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Médico gesticulando en consulta hablando con un paciente preocupado",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 1.67,
+    "dif_principio_fin": 15.68,
+    "n_cuadros": 82,
+    "n_pares": 28,
+    "margen_cuadros": [
+     13,
+     13
+    ],
+    "residuo": 7.35,
+    "rho1": 0.469,
+    "rho2": 0.462,
+    "transformacion": {
+     "escala": 0.946,
+     "tx": 0.075,
+     "ty": 0.029
+    },
+    "cola": 0.148,
+    "cola2": 0.019
+   },
+   "actividad_tramos": [
+    {
+     "t0": 42.23,
+     "t1": 44.93,
+     "zona": "centro-izq",
+     "energia": 1.84,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.01,
+     "brillo0": 0.7,
+     "contraste0": 1.01,
+     "mov_ke": 18
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.22,
+     "brillo0": 2.7,
+     "contraste0": 1.02,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "t0": 45.43,
+   "t1": 48.5,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Manos reuniendo múltiples frascos y cajas de medicamentos en la encimera",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 2.79,
+    "dif_principio_fin": 19.54,
+    "n_cuadros": 70,
+    "n_pares": 24,
+    "margen_cuadros": [
+     11,
+     11
+    ],
+    "residuo": 13.68,
+    "rho1": 0.7,
+    "rho2": 0.863,
+    "transformacion": {
+     "escala": 0.959,
+     "tx": 0.025,
+     "ty": 0.015
+    },
+    "cola": 0.215,
+    "cola2": 0.2
+   },
+   "actividad_tramos": [
+    {
+     "t0": 45.8,
+     "t1": 48.1,
+     "zona": "arriba-der",
+     "energia": 2.79,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.05,
+     "brillo0": 3.2,
+     "contraste0": 1.06,
+     "mov_ke": 29
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.71,
+     "brillo0": 3.3,
+     "contraste0": 0.98,
+     "mov_ke": 2
+    }
+   }
+  },
+  {
+   "t0": 48.5,
+   "t1": 51.7,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "pov",
+   "desc": "Manos tecleando en teclado de portátil a oscuras",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 2.31,
+    "dif_principio_fin": 7.05,
+    "n_cuadros": 72,
+    "n_pares": 24,
+    "margen_cuadros": [
+     12,
+     12
+    ],
+    "residuo": 4.28,
+    "rho1": 0.607,
+    "rho2": 0.854,
+    "transformacion": {
+     "escala": 1.057,
+     "tx": -0.093,
+     "ty": -0.025
+    },
+    "cola": 0.178,
+    "cola2": 0.2
+   },
+   "actividad_tramos": [
+    {
+     "t0": 48.9,
+     "t1": 51.2,
+     "zona": "centro-der",
+     "energia": 2.31,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.62,
+     "sigma0": 0.9,
+     "nit_gruesa0": 0.72,
+     "nit_ke": 1,
+     "brillo0": 6.7,
+     "contraste0": 0.64,
+     "mov_ke": 5
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.97,
+     "brillo0": 3.5,
+     "contraste0": 1.04,
+     "mov_ke": null
+    }
+   }
+  },
+  {
+   "t0": 51.7,
+   "t1": 55.53,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Hombre mayor frente a la pantalla de portátil preocupado y pensativo",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 0.76,
+    "dif_principio_fin": 5.06,
+    "n_cuadros": 86,
+    "n_pares": 29,
+    "margen_cuadros": [
+     14,
+     14
+    ],
+    "residuo": 5.94,
+    "rho1": 1.176,
+    "rho2": 1.181,
+    "transformacion": {
+     "escala": 1.0,
+     "tx": 0.0,
+     "ty": 0.001
+    },
+    "cola": 0.075,
+    "cola2": 0.106
+   },
+   "actividad_tramos": [
+    {
+     "t0": 52.17,
+     "t1": 54.97,
+     "zona": "centro-der",
+     "energia": 0.89,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.98,
+     "brillo0": 0.3,
+     "contraste0": 1.02,
+     "mov_ke": 15
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.06,
+     "brillo0": 1.0,
+     "contraste0": 1.01,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "t0": 55.53,
+   "t1": 58.87,
+   "quien": "broll",
+   "composicion": "split_h",
+   "costura": 0.45,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Frasco de Ginkgo Biloba arriba y animación 3D de pastilla disolviéndose en el estómago abajo",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "motivo": "split sin mitad de a-roll identificable: una mitad es video"
+   },
+   "actividad_tramos": [],
+   "movimiento_mitades": {
+    "mitad_a": {
+     "act_10fps": 0.74,
+     "dif_principio_fin": 5.38,
+     "n_cuadros": 76,
+     "n_pares": 26,
+     "margen_cuadros": [
+      12,
+      12
+     ],
+     "movimiento": "video"
+    },
+    "mitad_b": {
+     "act_10fps": 1.82,
+     "dif_principio_fin": 27.64,
+     "n_cuadros": 76,
+     "n_pares": 26,
+     "margen_cuadros": [
+      12,
+      12
+     ],
+     "movimiento": "video"
+    },
+    "persiste": [
+     false,
+     false
+    ]
+   },
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.07,
+     "brillo0": 2.7,
+     "contraste0": 0.99,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.0,
+     "brillo0": 9.9,
+     "contraste0": 1.03,
+     "mov_ke": 13
+    }
+   }
+  },
+  {
+   "t0": 58.87,
+   "t1": 60.97,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "pov",
+   "desc": "Mano manipulando aplicación de sonidos de terapia de tinnitus en móvil",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 0.54,
+    "dif_principio_fin": 4.39,
+    "n_cuadros": 48,
+    "n_pares": 16,
+    "margen_cuadros": [
+     7,
+     7
+    ],
+    "residuo": 4.28,
+    "rho1": 0.974,
+    "rho2": 1.051,
+    "transformacion": {
+     "escala": 1.012,
+     "tx": -0.001,
+     "ty": -0.006
+    },
+    "cola": 0.046,
+    "cola2": 0.072
+   },
+   "actividad_tramos": [
+    {
+     "t0": 59.13,
+     "t1": 60.63,
+     "zona": "abajo-der",
+     "energia": 0.49,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.07,
+     "brillo0": 2.4,
+     "contraste0": 1.08,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.07,
+     "brillo0": 1.7,
+     "contraste0": 0.93,
+     "mov_ke": 9
+    }
+   }
+  },
+  {
+   "t0": 60.97,
+   "t1": 63.83,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "pov",
+   "desc": "Mano sosteniendo audífono pequeño beige",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 0.96,
+    "dif_principio_fin": 4.98,
+    "n_cuadros": 64,
+    "n_pares": 22,
+    "margen_cuadros": [
+     10,
+     10
+    ],
+    "residuo": 5.22,
+    "rho1": 1.049,
+    "rho2": 1.14,
+    "transformacion": {
+     "escala": 1.005,
+     "tx": 0.002,
+     "ty": 0.002
+    },
+    "cola": 0.088,
+    "cola2": 0.115
+   },
+   "actividad_tramos": [
+    {
+     "t0": 61.33,
+     "t1": 63.43,
+     "zona": "centro-izq",
+     "energia": 1.02,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.98,
+     "brillo0": 4.2,
+     "contraste0": 0.97,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.97,
+     "brillo0": 2.6,
+     "contraste0": 1.03,
+     "mov_ke": 11
+    }
+   }
+  },
+  {
+   "t0": 63.83,
+   "t1": 65.63,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Flujo de glóbulos rojos por vaso sanguíneo estrecho",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 6.18,
+    "dif_principio_fin": 25.19,
+    "n_cuadros": 41,
+    "n_pares": 14,
+    "margen_cuadros": [
+     6,
+     6
+    ],
+    "residuo": 20.25,
+    "rho1": 0.804,
+    "rho2": 0.899,
+    "transformacion": {
+     "escala": 0.875,
+     "tx": 0.112,
+     "ty": 0.018
+    },
+    "cola": 0.406,
+    "cola2": 0.359
+   },
+   "actividad_tramos": [
+    {
+     "t0": 64.03,
+     "t1": 65.33,
+     "zona": "abajo-izq",
+     "energia": 6.76,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.01,
+     "brillo0": 11.8,
+     "contraste0": 0.95,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.0,
+     "brillo0": 6.8,
+     "contraste0": 1.01,
+     "mov_ke": 2
+    }
+   }
+  },
+  {
+   "t0": 65.63,
+   "t1": 67.27,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Hombre de oficina frotándose los ojos con gráfico de cerebro estresado",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 2.4,
+    "dif_principio_fin": 14.98,
+    "n_cuadros": 37,
+    "n_pares": 13,
+    "margen_cuadros": [
+     6,
+     6
+    ],
+    "residuo": 8.23,
+    "rho1": 0.55,
+    "rho2": 0.554,
+    "transformacion": {
+     "escala": 0.961,
+     "tx": 0.022,
+     "ty": 0.019
+    },
+    "cola": 0.105,
+    "cola2": 0.031
+   },
+   "actividad_tramos": [
+    {
+     "t0": 65.83,
+     "t1": 67.03,
+     "zona": "abajo-izq",
+     "energia": 2.74,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.1,
+     "brillo0": 1.7,
+     "contraste0": 1.02,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.96,
+     "brillo0": 1.8,
+     "contraste0": 0.99,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "t0": 67.27,
+   "t1": 70.63,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Render anatómico de cabeza con inflamación ardiente extendiéndose desde la oreja",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 4.01,
+    "dif_principio_fin": 33.6,
+    "n_cuadros": 75,
+    "n_pares": 25,
+    "margen_cuadros": [
+     12,
+     12
+    ],
+    "residuo": 33.7,
+    "rho1": 1.003,
+    "rho2": 1.09,
+    "transformacion": {
+     "escala": 0.992,
+     "tx": -0.011,
+     "ty": 0.003
+    },
+    "cola": 0.811,
+    "cola2": 0.678
+   },
+   "actividad_tramos": [
+    {
+     "t0": 67.7,
+     "t1": 68.9,
+     "zona": "centro-izq",
+     "energia": 2.57,
+     "activo": true
+    },
+    {
+     "t0": 68.9,
+     "t1": 70.1,
+     "zona": "centro-der",
+     "energia": 6.59,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.14,
+     "brillo0": 23.7,
+     "contraste0": 0.98,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.2,
+     "brillo0": 10.1,
+     "contraste0": 1.03,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "t0": 70.63,
+   "t1": 73.57,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Canal espinal 3D con impulsos eléctricos hacia el cerebro en alerta",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 6.02,
+    "dif_principio_fin": 16.23,
+    "n_cuadros": 66,
+    "n_pares": 22,
+    "margen_cuadros": [
+     11,
+     11
+    ],
+    "residuo": 16.78,
+    "rho1": 1.033,
+    "rho2": 1.09,
+    "transformacion": {
+     "escala": 0.97,
+     "tx": 0.048,
+     "ty": -0.018
+    },
+    "cola": 0.449,
+    "cola2": 0.393
+   },
+   "actividad_tramos": [
+    {
+     "t0": 71.0,
+     "t1": 71.7,
+     "zona": "centro-izq",
+     "energia": 4.25,
+     "activo": true
+    },
+    {
+     "t0": 71.7,
+     "t1": 73.1,
+     "zona": "centro-der",
+     "energia": 6.83,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.09,
+     "brillo0": 20.0,
+     "contraste0": 0.88,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.98,
+     "brillo0": 3.0,
+     "contraste0": 0.98,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "t0": 73.57,
+   "t1": 76.3,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Interior de vaso sanguíneo con partículas de energía y flujo sanguíneo lento",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 4.64,
+    "dif_principio_fin": 30.11,
+    "n_cuadros": 61,
+    "n_pares": 21,
+    "margen_cuadros": [
+     10,
+     10
+    ],
+    "residuo": 18.68,
+    "rho1": 0.62,
+    "rho2": 0.68,
+    "transformacion": {
+     "escala": 0.844,
+     "tx": 0.031,
+     "ty": 0.045
+    },
+    "cola": 0.523,
+    "cola2": 0.383
+   },
+   "actividad_tramos": [
+    {
+     "t0": 73.93,
+     "t1": 75.93,
+     "zona": "abajo-der",
+     "energia": 5.13,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.06,
+     "brillo0": 7.1,
+     "contraste0": 1.11,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.91,
+     "brillo0": 0.7,
+     "contraste0": 0.92,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "t0": 76.3,
+   "t1": 79.2,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Estructura del oído interno con nervio auditivo inflamado y brillante",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 1.25,
+    "dif_principio_fin": 12.46,
+    "n_cuadros": 67,
+    "n_pares": 23,
+    "margen_cuadros": [
+     10,
+     10
+    ],
+    "residuo": 13.65,
+    "rho1": 1.095,
+    "rho2": 0.981,
+    "transformacion": {
+     "escala": 0.992,
+     "tx": -0.006,
+     "ty": 0.001
+    },
+    "cola": 0.235,
+    "cola2": 0.108
+   },
+   "actividad_tramos": [
+    {
+     "t0": 76.63,
+     "t1": 77.13,
+     "zona": "centro-der",
+     "energia": 0.7,
+     "activo": true
+    },
+    {
+     "t0": 77.13,
+     "t1": 78.83,
+     "zona": "centro-izq",
+     "energia": 1.33,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.15,
+     "brillo0": 6.5,
+     "contraste0": 0.9,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.92,
+     "brillo0": 10.9,
+     "contraste0": 1.1,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "t0": 79.2,
+   "t1": 83.27,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Silueta humana transparente con nervios iluminados en el cuello y oído",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 5.87,
+    "dif_principio_fin": 45.94,
+    "n_cuadros": 92,
+    "n_pares": 31,
+    "margen_cuadros": [
+     15,
+     15
+    ],
+    "residuo": 23.66
+   },
+   "actividad_tramos": [
+    {
+     "t0": 79.7,
+     "t1": 81.4,
+     "zona": "abajo-der",
+     "energia": 4.33,
+     "activo": true
+    },
+    {
+     "t0": 81.4,
+     "t1": 82.7,
+     "zona": "abajo-der",
+     "energia": 8.12,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.89,
+     "brillo0": 7.5,
+     "contraste0": 0.79,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.7,
+     "brillo0": 6.3,
+     "contraste0": 1.08,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "t0": 83.27,
+   "t1": 87.33,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Primer plano de ojos de hombre iluminados por pantalla de móvil de noche",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 1.79,
+    "dif_principio_fin": 7.51,
+    "n_cuadros": 92,
+    "n_pares": 31,
+    "margen_cuadros": [
+     14,
+     14
+    ],
+    "residuo": 7.24,
+    "rho1": 0.963,
+    "rho2": 0.9,
+    "transformacion": {
+     "escala": 1.035,
+     "tx": -0.053,
+     "ty": -0.021
+    },
+    "cola": 0.134,
+    "cola2": 0.31
+   },
+   "actividad_tramos": [
+    {
+     "t0": 83.77,
+     "t1": 86.77,
+     "zona": "centro-izq",
+     "energia": 1.87,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.72,
+     "brillo0": 2.9,
+     "contraste0": 0.89,
+     "mov_ke": 2
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.7,
+     "brillo0": 4.6,
+     "contraste0": 0.88,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "t0": 87.33,
+   "t1": 89.33,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Mujer sonriendo sosteniendo empaque de TinCalm y un parche",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 1.66,
+    "dif_principio_fin": 10.57,
+    "n_cuadros": 45,
+    "n_pares": 15,
+    "margen_cuadros": [
+     7,
+     7
+    ],
+    "residuo": 8.87,
+    "rho1": 0.839,
+    "rho2": 0.956,
+    "transformacion": {
+     "escala": 1.014,
+     "tx": -0.006,
+     "ty": -0.005
+    },
+    "cola": 0.095,
+    "cola2": 0.105
+   },
+   "actividad_tramos": [
+    {
+     "t0": 87.57,
+     "t1": 88.97,
+     "zona": "centro-der",
+     "energia": 2.21,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.71,
+     "brillo0": 0.1,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.04,
+     "brillo0": 0.7,
+     "contraste0": 1.01,
+     "mov_ke": 22
+    }
+   }
+  },
+  {
+   "t0": 89.33,
+   "t1": 91.43,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Hombre colocándose el parche detrás de la oreja",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 2.42,
+    "dif_principio_fin": 14.06,
+    "n_cuadros": 48,
+    "n_pares": 16,
+    "margen_cuadros": [
+     7,
+     7
+    ],
+    "residuo": 12.38,
+    "rho1": 0.881,
+    "rho2": 0.835,
+    "transformacion": {
+     "escala": 1.009,
+     "tx": -0.014,
+     "ty": -0.029
+    },
+    "cola": 0.262,
+    "cola2": 0.114
+   },
+   "actividad_tramos": [
+    {
+     "t0": 89.57,
+     "t1": 90.57,
+     "zona": "centro-izq",
+     "energia": 2.55,
+     "activo": true
+    },
+    {
+     "t0": 90.57,
+     "t1": 91.07,
+     "zona": "abajo-izq",
+     "energia": 8.01,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.82,
+     "brillo0": 4.4,
+     "contraste0": 1.03,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.16,
+     "brillo0": 6.8,
+     "contraste0": 0.89,
+     "mov_ke": 30
+    }
+   }
+  },
+  {
+   "t0": 91.43,
+   "t1": 95.03,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Render de parche liberando sustancias activas hacia los nervios del oído",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 2.6,
+    "dif_principio_fin": 38.42,
+    "n_cuadros": 81,
+    "n_pares": 27,
+    "margen_cuadros": [
+     13,
+     13
+    ],
+    "residuo": 7.45,
+    "rho1": 0.194,
+    "rho2": 0.143,
+    "transformacion": {
+     "escala": 0.817,
+     "tx": 0.089,
+     "ty": 0.089
+    },
+    "cola": 0.134,
+    "cola2": 0.091
+   },
+   "actividad_tramos": [
+    {
+     "t0": 91.87,
+     "t1": 94.47,
+     "zona": "arriba-izq",
+     "energia": 2.53,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.88,
+     "brillo0": 3.9,
+     "contraste0": 0.96,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.07,
+     "brillo0": 9.5,
+     "contraste0": 0.94,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "t0": 95.03,
+   "t1": 97.53,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "otro",
+   "desc": "Manos sosteniendo hojas de Ginkgo, vinca y espinaca fresca",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 2.09,
+    "dif_principio_fin": 5.24,
+    "n_cuadros": 56,
+    "n_pares": 19,
+    "margen_cuadros": [
+     9,
+     9
+    ],
+    "residuo": 5.53,
+    "rho1": 1.055,
+    "rho2": 1.115,
+    "transformacion": {
+     "escala": 0.997,
+     "tx": 0.002,
+     "ty": -0.004
+    },
+    "cola": 0.052,
+    "cola2": 0.018
+   },
+   "actividad_tramos": [
+    {
+     "t0": 95.33,
+     "t1": 97.13,
+     "zona": "centro-izq",
+     "energia": 2.07,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.9,
+     "brillo0": 0.2,
+     "contraste0": 0.99,
+     "mov_ke": 1
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.02,
+     "brillo0": 0.5,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "t0": 97.53,
+   "t1": 103.57,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Partículas de nutrientes atravesando capas de piel y entrando al vaso sanguíneo",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 14.17,
+    "dif_principio_fin": 63.22,
+    "n_cuadros": 137,
+    "n_pares": 46,
+    "margen_cuadros": [
+     22,
+     22
+    ],
+    "residuo": 42.95
+   },
+   "actividad_tramos": [
+    {
+     "t0": 98.27,
+     "t1": 102.77,
+     "zona": "abajo-izq",
+     "energia": 15.32,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.12,
+     "brillo0": 0.5,
+     "contraste0": 1.05,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.83,
+     "brillo0": 34.1,
+     "contraste0": 0.88,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "t0": 103.57,
+   "t1": 105.63,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Nutrientes llegando al caracol auditivo estimulando relajación",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 1.54,
+    "dif_principio_fin": 11.38,
+    "n_cuadros": 46,
+    "n_pares": 16,
+    "margen_cuadros": [
+     7,
+     7
+    ],
+    "residuo": 7.55,
+    "rho1": 0.663,
+    "rho2": 0.761,
+    "transformacion": {
+     "escala": 0.949,
+     "tx": 0.031,
+     "ty": 0.026
+    },
+    "cola": 0.139,
+    "cola2": 0.107
+   },
+   "actividad_tramos": [
+    {
+     "t0": 103.83,
+     "t1": 105.33,
+     "zona": "abajo-izq",
+     "energia": 1.84,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.07,
+     "brillo0": 9.0,
+     "contraste0": 0.91,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.99,
+     "brillo0": 3.8,
+     "contraste0": 1.02,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "t0": 105.63,
+   "t1": 110.07,
+   "quien": "broll",
+   "composicion": "split_v",
+   "costura": 0.5,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Comparación: pastilla en estómago a la izquierda vs parche activo en oreja a la derecha",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "motivo": "split sin mitad de a-roll identificable: una mitad es video"
+   },
+   "actividad_tramos": [],
+   "movimiento_mitades": {
+    "mitad_a": {
+     "act_10fps": 0.55,
+     "dif_principio_fin": 4.92,
+     "n_cuadros": 101,
+     "n_pares": 34,
+     "margen_cuadros": [
+      16,
+      16
+     ],
+     "movimiento": "video"
+    },
+    "mitad_b": {
+     "act_10fps": 0.79,
+     "dif_principio_fin": 9.73,
+     "n_cuadros": 101,
+     "n_pares": 34,
+     "margen_cuadros": [
+      16,
+      16
+     ],
+     "residuo": 8.53,
+     "rho1": 0.877,
+     "rho2": 0.956,
+     "transformacion": {
+      "escala": 0.994,
+      "tx": -0.019,
+      "ty": 0.018
+     },
+     "cola": 0.167,
+     "cola2": 0.115,
+     "movimiento": "video"
+    },
+    "persiste": [
+     false,
+     false
+    ]
+   },
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.02,
+     "brillo0": 2.9,
+     "contraste0": 0.96,
+     "mov_ke": 7
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.04,
+     "brillo0": 2.6,
+     "contraste0": 1.02,
+     "mov_ke": 4
+    }
+   }
+  },
+  {
+   "t0": 110.07,
+   "t1": 112.07,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Mujer trabajando en portátil con holograma cerebral sereno",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 1.9,
+    "dif_principio_fin": 13.12,
+    "n_cuadros": 45,
+    "n_pares": 15,
+    "margen_cuadros": [
+     7,
+     7
+    ],
+    "residuo": 8.05,
+    "rho1": 0.613,
+    "rho2": 0.758,
+    "transformacion": {
+     "escala": 0.965,
+     "tx": 0.0,
+     "ty": 0.007
+    },
+    "cola": 0.116,
+    "cola2": 0.09
+   },
+   "actividad_tramos": [
+    {
+     "t0": 110.33,
+     "t1": 110.63,
+     "zona": "abajo-der",
+     "energia": 5.27,
+     "activo": true
+    },
+    {
+     "t0": 110.63,
+     "t1": 111.73,
+     "zona": "abajo-der",
+     "energia": 2.12,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.09,
+     "brillo0": 1.2,
+     "contraste0": 1.0,
+     "mov_ke": 31
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.96,
+     "brillo0": 2.2,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "t0": 112.07,
+   "t1": 115.97,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Hombre con dolor que luego siente alivio con energía verde calmante en cabeza",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 4.35,
+    "dif_principio_fin": 21.82,
+    "n_cuadros": 88,
+    "n_pares": 30,
+    "margen_cuadros": [
+     14,
+     14
+    ],
+    "residuo": 21.58,
+    "rho1": 0.989,
+    "rho2": 0.85,
+    "transformacion": {
+     "escala": 0.926,
+     "tx": -0.083,
+     "ty": -0.001
+    },
+    "cola": 0.646,
+    "cola2": 0.571
+   },
+   "actividad_tramos": [
+    {
+     "t0": 112.57,
+     "t1": 115.47,
+     "zona": "centro-der",
+     "energia": 4.89,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.08,
+     "brillo0": 3.9,
+     "contraste0": 0.94,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.79,
+     "brillo0": 0.7,
+     "contraste0": 0.84,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "t0": 115.97,
+   "t1": 118.7,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Desobstrucción de arteria eliminando coágulos y mejorando flujo sanguíneo",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 16.45,
+    "dif_principio_fin": 19.55,
+    "n_cuadros": 50,
+    "n_pares": 17,
+    "margen_cuadros": [
+     10,
+     21
+    ],
+    "residuo": 29.69
+   },
+   "actividad_tramos": [
+    {
+     "t0": 116.33,
+     "t1": 116.63,
+     "zona": "centro-izq",
+     "energia": 1.05,
+     "activo": true
+    },
+    {
+     "t0": 116.63,
+     "t1": 117.93,
+     "zona": "centro-der",
+     "energia": 15.83,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.84,
+     "brillo0": 15.8,
+     "contraste0": 0.98,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "duracion_s": 0.97,
+    "antes_s": 0.5,
+    "despues_s": 0.47,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   }
+  },
+  {
+   "t0": 118.7,
+   "t1": 122.27,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Cerebro 3D apaciguando hiperactividad neuronal con ondas suaves",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 4.97,
+    "dif_principio_fin": 39.78,
+    "n_cuadros": 74,
+    "n_pares": 25,
+    "margen_cuadros": [
+     20,
+     13
+    ],
+    "residuo": 25.32
+   },
+   "actividad_tramos": [
+    {
+     "t0": 119.37,
+     "t1": 120.47,
+     "zona": "centro-izq",
+     "energia": 3.13,
+     "activo": true
+    },
+    {
+     "t0": 120.47,
+     "t1": 121.77,
+     "zona": "centro-izq",
+     "energia": 6.03,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "duracion_s": 0.97,
+    "antes_s": 0.5,
+    "despues_s": 0.47,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.32,
+     "brillo0": 3.6,
+     "contraste0": 0.88,
+     "mov_ke": 1
+    }
+   }
+  },
+  {
+   "t0": 122.27,
+   "t1": 124.73,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "producto",
+   "desc": "Mano sosteniendo sobre de TinCalm en un parque verde",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 3.45,
+    "dif_principio_fin": 14.34,
+    "n_cuadros": 54,
+    "n_pares": 18,
+    "margen_cuadros": [
+     9,
+     9
+    ],
+    "residuo": 10.1,
+    "rho1": 0.704,
+    "rho2": 0.846,
+    "transformacion": {
+     "escala": 1.0,
+     "tx": 0.001,
+     "ty": -0.006
+    },
+    "cola": 0.198,
+    "cola2": 0.219
+   },
+   "actividad_tramos": [
+    {
+     "t0": 122.6,
+     "t1": 124.3,
+     "zona": "centro-izq",
+     "energia": 3.35,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.12,
+     "brillo0": 4.0,
+     "contraste0": 1.02,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.03,
+     "brillo0": 2.5,
+     "contraste0": 0.99,
+     "mov_ke": 6
+    }
+   }
+  },
+  {
+   "t0": 124.73,
+   "t1": 127.1,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Mujer caminando en la playa con contorno cerebral iluminado",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 10.65,
+    "dif_principio_fin": 22.2,
+    "n_cuadros": 53,
+    "n_pares": 18,
+    "margen_cuadros": [
+     9,
+     9
+    ],
+    "residuo": 17.22,
+    "rho1": 0.775,
+    "rho2": 0.581,
+    "transformacion": {
+     "escala": 1.019,
+     "tx": 0.13,
+     "ty": -0.057
+    },
+    "cola": 0.372,
+    "cola2": 0.253
+   },
+   "actividad_tramos": [
+    {
+     "t0": 125.03,
+     "t1": 126.73,
+     "zona": "abajo-izq",
+     "energia": 12.08,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.06,
+     "brillo0": 2.4,
+     "contraste0": 0.99,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.03,
+     "brillo0": 2.1,
+     "contraste0": 1.0,
+     "mov_ke": 8
+    }
+   }
+  },
+  {
+   "t0": 127.1,
+   "t1": 129.77,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Hombre mayor tocando la guitarra relajado en casa con holograma cerebral",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 4.54,
+    "dif_principio_fin": 19.45,
+    "n_cuadros": 60,
+    "n_pares": 20,
+    "margen_cuadros": [
+     10,
+     10
+    ],
+    "residuo": 12.43,
+    "rho1": 0.639,
+    "rho2": 0.603,
+    "transformacion": {
+     "escala": 0.954,
+     "tx": 0.036,
+     "ty": 0.015
+    },
+    "cola": 0.21,
+    "cola2": 0.046
+   },
+   "actividad_tramos": [
+    {
+     "t0": 127.43,
+     "t1": 129.33,
+     "zona": "abajo-izq",
+     "energia": 4.7,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.12,
+     "brillo0": 1.8,
+     "contraste0": 1.04,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.02,
+     "brillo0": 2.1,
+     "contraste0": 0.98,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "t0": 129.77,
+   "t1": 131.63,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Abuela conversando alegremente en el sofá con sus dos nietos",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 4.37,
+    "dif_principio_fin": 12.32,
+    "n_cuadros": 42,
+    "n_pares": 14,
+    "margen_cuadros": [
+     6,
+     6
+    ],
+    "residuo": 5.29,
+    "rho1": 0.429,
+    "rho2": 0.716,
+    "transformacion": {
+     "escala": 0.965,
+     "tx": 0.023,
+     "ty": 0.017
+    },
+    "cola": 0.075,
+    "cola2": 0.088
+   },
+   "actividad_tramos": [
+    {
+     "t0": 130.0,
+     "t1": 131.3,
+     "zona": "centro-der",
+     "energia": 4.24,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.01,
+     "brillo0": 0.8,
+     "contraste0": 1.05,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.89,
+     "brillo0": 1.1,
+     "contraste0": 0.97,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "t0": 131.63,
+   "t1": 133.77,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Hombre conduciendo con parche en la oreja relajado al atardecer",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 1.56,
+    "dif_principio_fin": 15.59,
+    "n_cuadros": 48,
+    "n_pares": 16,
+    "margen_cuadros": [
+     8,
+     8
+    ],
+    "residuo": 7.42,
+    "rho1": 0.476,
+    "rho2": 0.522,
+    "transformacion": {
+     "escala": 0.94,
+     "tx": 0.058,
+     "ty": 0.025
+    },
+    "cola": 0.154,
+    "cola2": 0.095
+   },
+   "actividad_tramos": [
+    {
+     "t0": 131.9,
+     "t1": 133.4,
+     "zona": "centro-izq",
+     "energia": 1.61,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.98,
+     "brillo0": 1.5,
+     "contraste0": 0.98,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.93,
+     "brillo0": 1.3,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "t0": 133.77,
+   "t1": 136.83,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Hombre en oficina enseñando sobre y parche de TinCalm",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 2.72,
+    "dif_principio_fin": 15.39,
+    "n_cuadros": 68,
+    "n_pares": 23,
+    "margen_cuadros": [
+     11,
+     11
+    ],
+    "residuo": 15.01,
+    "rho1": 0.976,
+    "rho2": 0.988,
+    "transformacion": {
+     "escala": 0.989,
+     "tx": -0.008,
+     "ty": 0.008
+    },
+    "cola": 0.251,
+    "cola2": 0.24
+   },
+   "actividad_tramos": [
+    {
+     "t0": 134.17,
+     "t1": 135.47,
+     "zona": "centro-izq",
+     "energia": 4.58,
+     "activo": true
+    },
+    {
+     "t0": 135.47,
+     "t1": 136.37,
+     "zona": "centro-izq",
+     "energia": 1.74,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.05,
+     "brillo0": 4.8,
+     "contraste0": 1.09,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.04,
+     "brillo0": 0.0,
+     "contraste0": 0.98,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "t0": 136.83,
+   "t1": 138.63,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Hombre en reunión de trabajo con parche en la oreja sonriendo",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 1.49,
+    "dif_principio_fin": 12.75,
+    "n_cuadros": 41,
+    "n_pares": 14,
+    "margen_cuadros": [
+     6,
+     6
+    ],
+    "residuo": 13.82,
+    "rho1": 1.084,
+    "rho2": 1.101,
+    "transformacion": {
+     "escala": 1.003,
+     "tx": -0.064,
+     "ty": 0.005
+    },
+    "cola": 0.215,
+    "cola2": 0.171
+   },
+   "actividad_tramos": [
+    {
+     "t0": 137.03,
+     "t1": 138.33,
+     "zona": "arriba-der",
+     "energia": 1.69,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.99,
+     "brillo0": 0.8,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.85,
+     "brillo0": 1.7,
+     "contraste0": 1.01,
+     "mov_ke": 6
+    }
+   }
+  },
+  {
+   "t0": 138.63,
+   "t1": 139.8,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Mujer meditando en clase de yoga con parche",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 1.65,
+    "dif_principio_fin": 7.39,
+    "n_cuadros": 27,
+    "n_pares": 9,
+    "margen_cuadros": [
+     4,
+     4
+    ],
+    "residuo": 4.17,
+    "rho1": 0.565,
+    "rho2": 0.564,
+    "transformacion": {
+     "escala": 0.981,
+     "tx": 0.02,
+     "ty": 0.007
+    },
+    "cola": 0.012,
+    "cola2": 0.002
+   },
+   "actividad_tramos": [
+    {
+     "t0": 138.77,
+     "t1": 139.57,
+     "zona": "arriba-izq",
+     "energia": 1.49,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.85,
+     "brillo0": 1.8,
+     "contraste0": 1.01,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.25,
+     "brillo0": 2.0,
+     "contraste0": 0.99,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "t0": 139.8,
+   "t1": 143.87,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "producto",
+   "desc": "Paquete de TinCalm girando en 3D con sello de garantía de 30 días",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 2.48,
+    "dif_principio_fin": 9.48,
+    "n_cuadros": 92,
+    "n_pares": 31,
+    "margen_cuadros": [
+     15,
+     15
+    ]
+   },
+   "actividad_tramos": [
+    {
+     "t0": 140.3,
+     "t1": 143.3,
+     "zona": "arriba-izq",
+     "energia": 1.48,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.9,
+     "brillo0": 13.2,
+     "contraste0": 1.24,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.17,
+     "brillo0": 6.1,
+     "contraste0": 0.97,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "t0": 143.87,
+   "t1": 144.59,
+   "quien": "placa",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "endcard",
+   "desc": "Placa final con producto en bosque, beneficios y botón de llamada a la acción",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 8.27,
+    "dif_principio_fin": 12.25,
+    "n_cuadros": 16,
+    "n_pares": 6,
+    "margen_cuadros": [
+     2,
+     2
+    ],
+    "residuo": 12.83,
+    "rho1": 1.047,
+    "rho2": 1.026,
+    "transformacion": {
+     "escala": 0.994,
+     "tx": -0.004,
+     "ty": 0.019
+    },
+    "cola": 0.235,
+    "cola2": 0.148
+   },
+   "actividad_tramos": [
+    {
+     "t0": 143.97,
+     "t1": 144.47,
+     "zona": "abajo-izq",
+     "energia": 5.15,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.14,
+     "brillo0": 7.3,
+     "contraste0": 1.04,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": null,
+    "motivo": "fin del video"
+   }
+  }
+ ],
+ "transiciones": [
+  {
+   "t": 7.2,
+   "tipo": "barra_luz",
+   "dur": 0.1
+  },
+  {
+   "t": 22.1,
+   "tipo": "disolvencia",
+   "dur": 0.6,
+   "fuente": "segunda_lectura"
+  },
+  {
+   "t": 118.7,
+   "tipo": "disolvencia",
+   "dur": 0.4,
+   "fuente": "segunda_lectura"
+  }
+ ],
+ "overlays": [
+  {
+   "t0": 4.6,
+   "t1": 5.62,
+   "texto": "IELTINNITUSNO TIENECURA!",
+   "caja": [
+    0.283,
+    0.158,
+    0.972,
+    0.281
+   ],
+   "tipo": "globo",
+   "contraste": 255.0,
+   "fuente": "segunda_lectura",
+   "_t_base": [
+    4.75,
+    5.75
+   ],
+   "_t_fuente": "eventos_video"
+  }
+ ],
+ "subtitulo": {
+  "hay": true,
+  "estilo": "mayus_caja_color_por_palabra",
+  "color_caja": "naranja",
+  "mayusculas": true,
+  "karaoke": true,
+  "y_centro": 0.702,
+  "altura_fija": true,
+  "tramos": [
+   {
+    "t0": 0.0,
+    "t1": 55.75,
+    "y": 0.702
+   },
+   {
+    "t0": 60.75,
+    "t1": 142.75,
+    "y": 0.702
+   }
+  ],
+  "fuente_pos": "ocr",
+  "_pos_fuente": "eventos_video (OCR de 63 cuadros)"
+ },
+ "estructura": {
+  "broll_hasta_s": 144.59,
+  "pct_persona_sola": 0.0,
+  "gemini": {
+   "broll_hasta_s": 144.59,
+   "pct_persona_sola": 0.0
+  }
+ },
+ "musica": true,
+ "cortes_falsos_scene": [
+  [
+   7.27,
+   7.27
+  ]
+ ],
+ "ref": "R68-jj3",
+ "dur_s": 144.59,
+ "auditado_hasta_s": null,
+ "no_determinado": [],
+ "_meta": {
+  "modelo": "gemini-3.8-flash",
+  "clave": 1,
+  "seg_llamada": 42.3,
+  "llamadas": 1,
+  "cache": false,
+  "errores_validacion": [],
+  "marcas_scene": 74,
+  "racimos": [
+   [
+    7.97,
+    9.1,
+    6
+   ],
+   [
+    99.27,
+    101.93,
+    17
+   ]
+  ],
+  "prompt_hash": "cf003cca3f"
+ },
+ "_meta_trans": "transiciones_video.py (determinista, sin modelo)",
+ "_meta_fusion": {
+  "pasos": [
+   "_paso-A",
+   "_paso-B",
+   "_paso-C"
+  ],
+  "por": "fusionar_pasos.py"
+ },
+ "_meta_segunda_lectura": {
+  "modelo": "gemini-3.8-flash",
+  "llamadas_con_imagenes": 1,
+  "intentos_api": 1,
+  "cache": true,
+  "seg_llamada": 21.4,
+  "seg_total_sin_cache": 25.8,
+  "seg_preparar": 4.4,
+  "candidatos_transicion": 9,
+  "transiciones_nuevas": 2,
+  "grupos_overlay": 8,
+  "overlays_descartados": 7,
+  "respuesta": {
+   "transiciones": [
+    {
+     "id": 0,
+     "tipo": "corte_seco"
+    },
+    {
+     "id": 1,
+     "tipo": "corte_seco"
+    },
+    {
+     "id": 2,
+     "tipo": "ninguna"
+    },
+    {
+     "id": 3,
+     "tipo": "disolvencia"
+    },
+    {
+     "id": 4,
+     "tipo": "corte_seco"
+    },
+    {
+     "id": 5,
+     "tipo": "ninguna"
+    },
+    {
+     "id": 6,
+     "tipo": "ninguna"
+    },
+    {
+     "id": 7,
+     "tipo": "disolvencia"
+    },
+    {
+     "id": 8,
+     "tipo": "ninguna"
+    }
+   ],
+   "overlays": [
+    {
+     "id": 0,
+     "clase": "edicion"
+    },
+    {
+     "id": 1,
+     "clase": "imagen"
+    },
+    {
+     "id": 2,
+     "clase": "imagen"
+    },
+    {
+     "id": 3,
+     "clase": "imagen"
+    },
+    {
+     "id": 4,
+     "clase": "subtitulo"
+    },
+    {
+     "id": 5,
+     "clase": "subtitulo"
+    },
+    {
+     "id": 6,
+     "clase": "imagen"
+    },
+    {
+     "id": 7,
+     "clase": "imagen"
+    }
+   ]
+  }
+ },
+ "overlays_eventos": [],
+ "eventos": {
+  "fps": 30.0,
+  "dur_s": 144.57,
+  "cortes": [
+   0.28,
+   1.65,
+   3.4,
+   4.6,
+   5.62,
+   7.27,
+   9.12,
+   10.2,
+   12.08,
+   13.9,
+   15.8,
+   18.12,
+   25.17,
+   29.23,
+   33.6,
+   34.97,
+   36.53,
+   37.7,
+   41.77,
+   45.43,
+   48.52,
+   51.7,
+   55.53,
+   58.88,
+   60.97,
+   63.85,
+   65.63,
+   67.27,
+   70.63,
+   73.57,
+   76.32,
+   79.2,
+   83.28,
+   87.33,
+   89.33,
+   90.95,
+   91.43,
+   95.03,
+   97.53,
+   103.57,
+   105.63,
+   110.07,
+   112.08,
+   114.57,
+   115.98,
+   122.27,
+   124.73,
+   127.1,
+   129.78,
+   131.65,
+   133.77,
+   136.83,
+   138.63,
+   139.8,
+   144.0
+  ],
+  "transiciones": [
+   {
+    "t": 7.2,
+    "tipo": "barra_luz",
+    "dur": 0.1
+   }
+  ],
+  "_n_cuadros": 4337,
+  "_ocr_de_cache": true,
+  "_ocr_cuadros": 70,
+  "subtitulo": {
+   "hay": true,
+   "y_centro": 0.702,
+   "altura_fija": true,
+   "frac_en_sitio": 1.0,
+   "n_obs": 63,
+   "fuera_de_banda": [],
+   "h_letra": 0.0368,
+   "mayusculas": true,
+   "y0": 0.657,
+   "y1": 0.742
+  },
+  "bandas_subtitulo": [
+   {
+    "t0": 0.0,
+    "t1": 144.0,
+    "filas": [
+     20,
+     25
+    ],
+    "y0": 0.657,
+    "y1": 0.742,
+    "n_obs": 59,
+    "textos_distintos": 51
+   },
+   {
+    "t0": 3.4,
+    "t1": 4.6,
+    "filas": [
+     8,
+     12
+    ],
+    "y0": 0.292,
+    "y1": 0.323,
+    "n_obs": 1,
+    "textos_distintos": 1
+   },
+   {
+    "t0": 55.53,
+    "t1": 58.88,
+    "filas": [
+     3,
+     9
+    ],
+    "y0": 0.131,
+    "y1": 0.23,
+    "n_obs": 1,
+    "textos_distintos": 1
+   },
+   {
+    "t0": 58.88,
+    "t1": 60.97,
+    "filas": [
+     9,
+     13
+    ],
+    "y0": 0.316,
+    "y1": 0.37,
+    "n_obs": 1,
+    "textos_distintos": 1
+   },
+   {
+    "t0": 139.8,
+    "t1": 144.0,
+    "filas": [
+     10,
+     14
+    ],
+    "y0": 0.364,
+    "y1": 0.392,
+    "n_obs": 1,
+    "textos_distintos": 1
+   }
+  ],
+  "banda_subtitulo_filas": [
+   20,
+   25
+  ],
+  "elementos": [
+   {
+    "tipo": "insert",
+    "t0": 4.6,
+    "t1": 5.62,
+    "caja": [
+     0.167,
+     0.0,
+     1.0,
+     0.875
+    ],
+    "fuente": "corte_parcial",
+    "dist_base": 102.5,
+    "encadenado": false,
+    "_ts": [
+     4.96,
+     5.37
+    ],
+    "textos": [
+     {
+      "t": 4.96,
+      "texto": "iEL TINNITUS NO TIENECURA!",
+      "caja": [
+       0.283,
+       0.158,
+       0.969,
+       0.281
+      ],
+      "contraste": 255.0,
+      "h": 0.0531
+     }
+    ],
+    "apertura": {
+     "tipo": "seco",
+     "duracion_s": 0.03,
+     "antes_s": 0.0,
+     "despues_s": 0.0,
+     "diag": {
+      "huella0": 0.71,
+      "huella": {
+       "fill0": 0.44,
+       "area0": 0.94,
+       "ke": 9
+      },
+      "nit0": 0.84,
+      "brillo0": 2.7,
+      "contraste0": 1.01,
+      "mov_ke": 6
+     }
+    },
+    "salida": {
+     "tipo": "seco",
+     "duracion_s": 0.03,
+     "antes_s": 0.0,
+     "despues_s": 0.0,
+     "diag": {
+      "huella0": 0.99,
+      "nit0": 1.03,
+      "brillo0": 2.6,
+      "contraste0": 1.0,
+      "mov_ke": 0
+     }
+    },
+    "interior": "video",
+    "medio": "video"
+   }
+  ],
+  "composiciones_parciales": [
+   {
+    "t0": 4.6,
+    "t1": 7.27,
+    "orientacion": "h",
+    "costura": 0.688,
+    "caja_cambia": [
+     0.0,
+     0.688,
+     1.0,
+     1.0
+    ],
+    "cortes": [
+     5.62
+    ],
+    "fuente": "costura_persistente",
+    "sin_aroll": true
+   },
+   {
+    "t0": 55.53,
+    "t1": 60.97,
+    "orientacion": "h",
+    "costura": 0.669,
+    "caja_cambia": [
+     0.0,
+     0.669,
+     1.0,
+     1.0
+    ],
+    "cortes": [
+     58.88
+    ],
+    "fuente": "costura_persistente",
+    "sin_aroll": true
+   },
+   {
+    "t0": 60.97,
+    "t1": 70.63,
+    "orientacion": "h",
+    "costura": 0.711,
+    "caja_cambia": [
+     0.0,
+     0.711,
+     1.0,
+     1.0
+    ],
+    "cortes": [
+     63.85,
+     65.63,
+     67.27
+    ],
+    "fuente": "costura_persistente",
+    "sin_aroll": true
+   },
+   {
+    "t0": 76.32,
+    "t1": 83.28,
+    "orientacion": "h",
+    "costura": 0.669,
+    "caja_cambia": [
+     0.0,
+     0.669,
+     1.0,
+     1.0
+    ],
+    "cortes": [
+     79.2
+    ],
+    "fuente": "costura_persistente",
+    "sin_aroll": true
+   },
+   {
+    "t0": 105.63,
+    "t1": 112.08,
+    "orientacion": "h",
+    "costura": 0.669,
+    "caja_cambia": [
+     0.0,
+     0.669,
+     1.0,
+     1.0
+    ],
+    "cortes": [
+     110.07
+    ],
+    "fuente": "costura_persistente",
+    "sin_aroll": true
+   },
+   {
+    "t0": 124.73,
+    "t1": 131.65,
+    "orientacion": "h",
+    "costura": 0.669,
+    "caja_cambia": [
+     0.0,
+     0.669,
+     1.0,
+     1.0
+    ],
+    "cortes": [
+     127.1,
+     129.78
+    ],
+    "fuente": "costura_persistente",
+    "sin_aroll": true
+   }
+  ],
+  "textos": [
+   {
+    "texto": "iELTINNITUSNO TIENECURA!",
+    "t": 4.95,
+    "caja": [
+     0.289,
+     0.159,
+     0.964,
+     0.281
+    ],
+    "h": 0.0531,
+    "contraste": 255.0
+   },
+   {
+    "texto": "iEL TINNITUS NO TIENECURA!",
+    "t": 4.96,
+    "caja": [
+     0.283,
+     0.158,
+     0.969,
+     0.281
+    ],
+    "h": 0.0531,
+    "contraste": 255.0
+   },
+   {
+    "texto": "IELTINNITUSNO TIENECURA!",
+    "t": 5.16,
+    "caja": [
+     0.292,
+     0.161,
+     0.964,
+     0.281
+    ],
+    "h": 0.0524,
+    "contraste": 255.0
+   },
+   {
+    "texto": "iELTINNITUSNO TIENECURA!",
+    "t": 5.37,
+    "caja": [
+     0.278,
+     0.158,
+     0.981,
+     0.281
+    ],
+    "h": 0.0531,
+    "contraste": 255.0
+   },
+   {
+    "texto": "CURA",
+    "t": 18.47,
+    "caja": [
+     0.667,
+     0.681,
+     0.872,
+     0.723
+    ],
+    "h": 0.0421,
+    "contraste": 248.0
+   },
+   {
+    "texto": "8co1ele",
+    "t": 23.5,
+    "caja": [
+     0.381,
+     0.57,
+     0.489,
+     0.584
+    ],
+    "h": 0.0141,
+    "contraste": 82.0
+   },
+   {
+    "texto": "Vitaun",
+    "t": 29.58,
+    "caja": [
+     0.125,
+     0.845,
+     0.194,
+     0.864
+    ],
+    "h": 0.0188,
+    "contraste": 81.0
+   },
+   {
+    "texto": "Vitamin",
+    "t": 29.58,
+    "caja": [
+     0.242,
+     0.856,
+     0.356,
+     0.88
+    ],
+    "h": 0.0235,
+    "contraste": 85.6
+   },
+   {
+    "texto": "Vitamins",
+    "t": 31.43,
+    "caja": [
+     0.239,
+     0.872,
+     0.361,
+     0.9
+    ],
+    "h": 0.0281,
+    "contraste": 83.0
+   },
+   {
+    "texto": "Vitat",
+    "t": 32.57,
+    "caja": [
+     0.097,
+     0.87,
+     0.158,
+     0.886
+    ],
+    "h": 0.0156,
+    "contraste": 83.2
+   },
+   {
+    "texto": "Vitamins",
+    "t": 32.57,
+    "caja": [
+     0.211,
+     0.875,
+     0.342,
+     0.905
+    ],
+    "h": 0.0297,
+    "contraste": 79.0
+   },
+   {
+    "texto": "Pharmaton",
+    "t": 45.78,
+    "caja": [
+     0.086,
+     0.588,
+     0.228,
+     0.614
+    ],
+    "h": 0.0266,
+    "contraste": 84.0
+   },
+   {
+    "texto": "Pharmaton",
+    "t": 46.47,
+    "caja": [
+     0.075,
+     0.588,
+     0.219,
+     0.614
+    ],
+    "h": 0.0266,
+    "contraste": 87.0
+   },
+   {
+    "texto": "Pharmaton",
+    "t": 47.77,
+    "caja": [
+     0.056,
+     0.591,
+     0.2,
+     0.617
+    ],
+    "h": 0.0266,
+    "contraste": 85.0
+   },
+   {
+    "texto": "NATURESBON Ginkg Bilobo",
+    "t": 56.79,
+    "caja": [
+     0.389,
+     0.13,
+     0.636,
+     0.236
+    ],
+    "h": 0.0547,
+    "contraste": 194.0
+   },
+   {
+    "texto": "Noise",
+    "t": 59.23,
+    "caja": [
+     0.55,
+     0.573,
+     0.622,
+     0.591
+    ],
+    "h": 0.0172,
+    "contraste": 80.0
+   },
+   {
+    "texto": "White",
+    "t": 59.23,
+    "caja": [
+     0.381,
+     0.573,
+     0.458,
+     0.592
+    ],
+    "h": 0.0188,
+    "contraste": 86.5
+   },
+   {
+    "texto": "::Noise",
+    "t": 59.23,
+    "caja": [
+     0.344,
+     0.627,
+     0.458,
+     0.647
+    ],
+    "h": 0.0203,
+    "contraste": 69.6
+   },
+   {
+    "texto": "AQUI ES DONDE ENTRA",
+    "t": 87.68,
+    "caja": [
+     0.086,
+     0.63,
+     0.894,
+     0.717
+    ],
+    "h": 0.0875,
+    "contraste": 214.0
+   },
+   {
+    "texto": "Dodorde",
+    "t": 87.68,
+    "caja": [
+     0.506,
+     0.902,
+     0.592,
+     0.916
+    ],
+    "h": 0.014,
+    "contraste": 54.2
+   },
+   {
+    "texto": "Penlatk",
+    "t": 87.68,
+    "caja": [
+     0.372,
+     0.903,
+     0.444,
+     0.916
+    ],
+    "h": 0.0125,
+    "contraste": 41.0
+   },
+   {
+    "texto": "AQUI ES DONDE ENTRA",
+    "t": 87.77,
+    "caja": [
+     0.083,
+     0.627,
+     0.897,
+     0.719
+    ],
+    "h": 0.0922,
+    "contraste": 209.0
+   },
+   {
+    "texto": "Dkdordr",
+    "t": 87.77,
+    "caja": [
+     0.506,
+     0.898,
+     0.589,
+     0.916
+    ],
+    "h": 0.0172,
+    "contraste": 47.0
+   },
+   {
+    "texto": "Tinicalm",
+    "t": 122.62,
+    "caja": [
+     0.275,
+     0.302,
+     0.717,
+     0.369
+    ],
+    "h": 0.0672,
+    "contraste": 128.0
+   },
+   {
+    "texto": "byFloravance",
+    "t": 122.62,
+    "caja": [
+     0.497,
+     0.364,
+     0.714,
+     0.389
+    ],
+    "h": 0.025,
+    "contraste": 85.0
+   },
+   {
+    "texto": "12Piezas",
+    "t": 122.62,
+    "caja": [
+     0.606,
+     0.583,
+     0.719,
+     0.603
+    ],
+    "h": 0.0203,
+    "contraste": 99.5
+   },
+   {
+    "texto": "Tinicalm",
+    "t": 123.97,
+    "caja": [
+     0.25,
+     0.294,
+     0.719,
+     0.378
+    ],
+    "h": 0.0843,
+    "contraste": 134.0
+   },
+   {
+    "texto": "byFloravance",
+    "t": 123.97,
+    "caja": [
+     0.5,
+     0.366,
+     0.711,
+     0.394
+    ],
+    "h": 0.0281,
+    "contraste": 85.0
+   },
+   {
+    "texto": "Dotee",
+    "t": 123.97,
+    "caja": [
+     0.656,
+     0.65,
+     0.717,
+     0.666
+    ],
+    "h": 0.0156,
+    "contraste": 45.0
+   },
+   {
+    "texto": "Pietids",
+    "t": 123.97,
+    "caja": [
+     0.489,
+     0.655,
+     0.583,
+     0.675
+    ],
+    "h": 0.0203,
+    "contraste": 47.9
+   },
+   {
+    "texto": "Tinicalm",
+    "t": 135.7,
+    "caja": [
+     0.203,
+     0.452,
+     0.619,
+     0.52
+    ],
+    "h": 0.0687,
+    "contraste": 97.0
+   },
+   {
+    "texto": "EyFloravobco",
+    "t": 135.7,
+    "caja": [
+     0.408,
+     0.511,
+     0.614,
+     0.537
+    ],
+    "h": 0.0266,
+    "contraste": 42.0
+   },
+   {
+    "texto": "Tinicalm",
+    "t": 140.15,
+    "caja": [
+     0.231,
+     0.28,
+     0.781,
+     0.375
+    ],
+    "h": 0.0953,
+    "contraste": 149.0
+   },
+   {
+    "texto": "12Piezas",
+    "t": 140.15,
+    "caja": [
+     0.631,
+     0.63,
+     0.775,
+     0.655
+    ],
+    "h": 0.025,
+    "contraste": 110.0
+   },
+   {
+    "texto": "Efectivo y Segura",
+    "t": 140.15,
+    "caja": [
+     0.244,
+     0.705,
+     0.369,
+     0.744
+    ],
+    "h": 0.0204,
+    "contraste": 59.1
+   },
+   {
+    "texto": "Tinicalm",
+    "t": 143.13,
+    "caja": [
+     0.222,
+     0.263,
+     0.808,
+     0.367
+    ],
+    "h": 0.1047,
+    "contraste": 130.0
+   },
+   {
+    "texto": "byFloravance",
+    "t": 143.13,
+    "caja": [
+     0.522,
+     0.353,
+     0.797,
+     0.384
+    ],
+    "h": 0.0313,
+    "contraste": 86.0
+   },
+   {
+    "texto": "12Piezas",
+    "t": 143.13,
+    "caja": [
+     0.658,
+     0.641,
+     0.8,
+     0.664
+    ],
+    "h": 0.0235,
+    "contraste": 91.6
+   },
+   {
+    "texto": "Efec ySegure",
+    "t": 143.13,
+    "caja": [
+     0.239,
+     0.723,
+     0.364,
+     0.764
+    ],
+    "h": 0.0196,
+    "contraste": 56.0
+   },
+   {
+    "texto": "Recupera sil",
+    "t": 144.28,
+    "caja": [
+     0.111,
+     0.178,
+     0.922,
+     0.47
+    ],
+    "h": 0.1726,
+    "contraste": 178.0
+   },
+   {
+    "texto": "lencio",
+    "t": 144.28,
+    "caja": [
+     0.333,
+     0.341,
+     0.906,
+     0.466
+    ],
+    "h": 0.125,
+    "contraste": 169.0
+   },
+   {
+    "texto": "Tinicalm",
+    "t": 144.28,
+    "caja": [
+     0.361,
+     0.463,
+     0.639,
+     0.514
+    ],
+    "h": 0.0516,
+    "contraste": 172.0
+   },
+   {
+    "texto": "Garantiade30 dias Compra2unidadesy llevatela tercera gratis Envio gratis",
+    "t": 144.28,
+    "caja": [
+     0.353,
+     0.756,
+     0.775,
+     0.895
+    ],
+    "h": 0.0296,
+    "contraste": 196.0
+   }
+  ],
+  "_descartados": [
+   {
+    "t0": 7.43,
+    "t1": 8.97,
+    "motivo": "overlay que pide texto y no lee ninguno en su caja",
+    "fuente": "par_movil"
+   },
+   {
+    "t0": 7.47,
+    "t1": 9.03,
+    "motivo": "overlay que pide texto y no lee ninguno en su caja",
+    "fuente": "solo_entrada_movil"
+   },
+   {
+    "t0": 25.23,
+    "t1": 27.17,
+    "motivo": "overlay que pide texto y no lee ninguno en su caja",
+    "fuente": "solo_salida_movil"
+   },
+   {
+    "t0": 25.77,
+    "t1": 27.07,
+    "motivo": "overlay que pide texto y no lee ninguno en su caja",
+    "fuente": "par_movil"
+   },
+   {
+    "t0": 55.9,
+    "t1": 58.13,
+    "motivo": "overlay que pide texto y no lee ninguno en su caja",
+    "fuente": "solo_salida"
+   },
+   {
+    "t0": 69.27,
+    "t1": 70.53,
+    "motivo": "overlay que pide texto y no lee ninguno en su caja",
+    "fuente": "solo_entrada_movil"
+   },
+   {
+    "t0": 81.3,
+    "t1": 82.73,
+    "motivo": "overlay que pide texto y no lee ninguno en su caja",
+    "fuente": "par_movil"
+   },
+   {
+    "t0": 81.4,
+    "t1": 83.2,
+    "motivo": "overlay que pide texto y no lee ninguno en su caja",
+    "fuente": "solo_entrada_movil"
+   },
+   {
+    "t0": 91.47,
+    "t1": 93.5,
+    "motivo": "overlay que pide texto y no lee ninguno en su caja",
+    "fuente": "solo_salida_movil"
+   },
+   {
+    "t0": 107.77,
+    "t1": 109.87,
+    "motivo": "overlay que pide texto y no lee ninguno en su caja",
+    "fuente": "solo_entrada"
+   },
+   {
+    "t0": 108.7,
+    "t1": 110.0,
+    "motivo": "overlay que pide texto y no lee ninguno en su caja",
+    "fuente": "solo_entrada"
+   },
+   {
+    "t0": 113.3,
+    "t1": 114.23,
+    "motivo": "overlay que pide texto y no lee ninguno en su caja",
+    "fuente": "solo_entrada_movil"
+   },
+   {
+    "t0": 117.6,
+    "t1": 120.93,
+    "motivo": "overlay que pide texto y no lee ninguno en su caja",
+    "fuente": "par_movil"
+   },
+   {
+    "t0": 117.97,
+    "t1": 122.2,
+    "motivo": "overlay que pide texto y no lee ninguno en su caja",
+    "fuente": "solo_entrada_movil"
+   }
+  ],
+  "_lineas_ocr_dirigido": [
+   {
+    "t": 4.96,
+    "txt": "iEL TINNITUS NO",
+    "sc": 0.919,
+    "x0": 0.2833,
+    "y0": 0.1578,
+    "x1": 0.9694,
+    "y1": 0.2141,
+    "con": 255.0
+   },
+   {
+    "t": 4.96,
+    "txt": "TIENECURA!",
+    "sc": 0.985,
+    "x0": 0.3722,
+    "y0": 0.2313,
+    "x1": 0.8833,
+    "y1": 0.2812,
+    "con": 255.0
+   },
+   {
+    "t": 4.96,
+    "txt": "TINNITUSYEMPIEZASA",
+    "sc": 0.987,
+    "x0": 0.1083,
+    "y0": 0.6859,
+    "x1": 0.8917,
+    "y1": 0.7203,
+    "con": 255.0
+   },
+   {
+    "t": 5.37,
+    "txt": "iELTINNITUSNO",
+    "sc": 0.939,
+    "x0": 0.2778,
+    "y0": 0.1578,
+    "x1": 0.9806,
+    "y1": 0.2141,
+    "con": 255.0
+   },
+   {
+    "t": 5.37,
+    "txt": "TIENECURA!",
+    "sc": 0.987,
+    "x0": 0.3694,
+    "y0": 0.2313,
+    "x1": 0.8861,
+    "y1": 0.2812,
+    "con": 255.0
+   },
+   {
+    "t": 5.37,
+    "txt": "TINNITUSYEMPIEZASA",
+    "sc": 0.993,
+    "x0": 0.1083,
+    "y0": 0.6859,
+    "x1": 0.8917,
+    "y1": 0.7203,
+    "con": 255.0
+   },
+   {
+    "t": 8.35,
+    "txt": "SIESCUCHAS",
+    "sc": 0.989,
+    "x0": 0.2667,
+    "y0": 0.6656,
+    "x1": 0.7083,
+    "y1": 0.7016,
+    "con": 254.0
+   },
+   {
+    "t": 8.35,
+    "txt": "ZUMBIDOS O",
+    "sc": 0.952,
+    "x0": 0.2861,
+    "y0": 0.7047,
+    "x1": 0.7111,
+    "y1": 0.7375,
+    "con": 252.0
+   },
+   {
+    "t": 8.43,
+    "txt": "SI ESCUCHAS",
+    "sc": 0.948,
+    "x0": 0.2667,
+    "y0": 0.6641,
+    "x1": 0.7083,
+    "y1": 0.7016,
+    "con": 254.0
+   },
+   {
+    "t": 8.43,
+    "txt": "ZUMBIDOSO",
+    "sc": 0.99,
+    "x0": 0.2833,
+    "y0": 0.7047,
+    "x1": 0.7167,
+    "y1": 0.7391,
+    "con": 251.0
+   },
+   {
+    "t": 8.55,
+    "txt": "SILBIDOSO",
+    "sc": 0.996,
+    "x0": 0.3111,
+    "y0": 0.6484,
+    "x1": 0.6861,
+    "y1": 0.6828,
+    "con": 250.0
+   },
+   {
+    "t": 8.55,
+    "txt": "MURMULLOS",
+    "sc": 0.989,
+    "x0": 0.2361,
+    "y0": 0.6859,
+    "x1": 0.6667,
+    "y1": 0.7203,
+    "con": 251.0
+   },
+   {
+    "t": 8.55,
+    "txt": "INCLUSO",
+    "sc": 0.996,
+    "x0": 0.3528,
+    "y0": 0.7219,
+    "x1": 0.65,
+    "y1": 0.7578,
+    "con": 254.0
+   },
+   {
+    "t": 21.43,
+    "txt": "QUE\"SOLOQUEDA",
+    "sc": 0.97,
+    "x0": 0.1611,
+    "y0": 0.6656,
+    "x1": 0.8139,
+    "y1": 0.7016,
+    "con": 255.0
+   },
+   {
+    "t": 21.43,
+    "txt": "ACOSTUMBRARSE",
+    "sc": 0.993,
+    "x0": 0.1806,
+    "y0": 0.7047,
+    "x1": 0.7806,
+    "y1": 0.7391,
+    "con": 252.0
+   },
+   {
+    "t": 22.3,
+    "txt": "CIENTOS DE",
+    "sc": 0.949,
+    "x0": 0.2917,
+    "y0": 0.6641,
+    "x1": 0.6917,
+    "y1": 0.7031,
+    "con": 251.0
+   },
+   {
+    "t": 22.3,
+    "txt": "COMENTARIOS",
+    "sc": 0.993,
+    "x0": 0.2556,
+    "y0": 0.7047,
+    "x1": 0.7472,
+    "y1": 0.7375,
+    "con": 255.0
+   },
+   {
+    "t": 23.5,
+    "txt": "8co1ele",
+    "sc": 0.59,
+    "x0": 0.3806,
+    "y0": 0.5703,
+    "x1": 0.4889,
+    "y1": 0.5844,
+    "con": 82.0
+   },
+   {
+    "t": 23.5,
+    "txt": "DE GENTE RESIGNADA",
+    "sc": 0.991,
+    "x0": 0.125,
+    "y0": 0.6641,
+    "x1": 0.8528,
+    "y1": 0.7016,
+    "con": 255.0
+   },
+   {
+    "t": 23.5,
+    "txt": "DICIENDOTE",
+    "sc": 0.952,
+    "x0": 0.3083,
+    "y0": 0.7031,
+    "x1": 0.6972,
+    "y1": 0.7359,
+    "con": 255.0
+   },
+   {
+    "t": 25.56,
+    "txt": "QUE NADA FUNCIONA",
+    "sc": 0.982,
+    "x0": 0.1389,
+    "y0": 0.6828,
+    "x1": 0.8639,
+    "y1": 0.7203,
+    "con": 254.0
+   },
+   {
+    "t": 26.52,
+    "txt": "QUE",
+    "sc": 0.996,
+    "x0": 0.1083,
+    "y0": 0.6828,
+    "x1": 0.2611,
+    "y1": 0.7203,
+    "con": 253.0
+   },
+   {
+    "t": 26.52,
+    "txt": "APRENDASAVIVIR",
+    "sc": 0.986,
+    "x0": 0.2444,
+    "y0": 0.6859,
+    "x1": 0.8944,
+    "y1": 0.7188,
+    "con": 255.0
+   },
+   {
+    "t": 28.63,
+    "txt": "AUNQUE NO LO CREAS",
+    "sc": 0.934,
+    "x0": 0.1167,
+    "y0": 0.6828,
+    "x1": 0.8917,
+    "y1": 0.7219,
+    "con": 254.0
+   },
+   {
+    "t": 31.43,
+    "txt": "nn",
+    "sc": 0.724,
+    "x0": 0.0917,
+    "y0": 0.2766,
+    "x1": 0.2694,
+    "y1": 0.3266,
+    "con": 118.0
+   },
+   {
+    "t": 31.43,
+    "txt": "ES QUE ESTaN LLENOS",
+    "sc": 0.944,
+    "x0": 0.1222,
+    "y0": 0.6797,
+    "x1": 0.8778,
+    "y1": 0.7203,
+    "con": 254.0
+   },
+   {
+    "t": 31.43,
+    "txt": "Vitamins",
+    "sc": 0.972,
+    "x0": 0.2389,
+    "y0": 0.8719,
+    "x1": 0.3611,
+    "y1": 0.9,
+    "con": 83.0
+   },
+   {
+    "t": 32.57,
+    "txt": "DE PERSONAS",
+    "sc": 0.958,
+    "x0": 0.2806,
+    "y0": 0.6828,
+    "x1": 0.7472,
+    "y1": 0.7234,
+    "con": 251.0
+   },
+   {
+    "t": 32.57,
+    "txt": "Vitat",
+    "sc": 0.841,
+    "x0": 0.0972,
+    "y0": 0.8703,
+    "x1": 0.1583,
+    "y1": 0.8859,
+    "con": 83.2
+   },
+   {
+    "t": 32.57,
+    "txt": "Vitamins",
+    "sc": 0.984,
+    "x0": 0.2111,
+    "y0": 0.875,
+    "x1": 0.3417,
+    "y1": 0.9047,
+    "con": 79.0
+   },
+   {
+    "t": 39.43,
+    "txt": "DE SU TINNITUS",
+    "sc": 0.963,
+    "x0": 0.2556,
+    "y0": 0.6828,
+    "x1": 0.7694,
+    "y1": 0.7219,
+    "con": 250.0
+   },
+   {
+    "t": 40.5,
+    "txt": "NO PORQUE NO",
+    "sc": 0.944,
+    "x0": 0.2167,
+    "y0": 0.6641,
+    "x1": 0.7583,
+    "y1": 0.7016,
+    "con": 249.0
+   },
+   {
+    "t": 40.5,
+    "txt": "QUIERAN SABERLO",
+    "sc": 0.967,
+    "x0": 0.1917,
+    "y0": 0.7047,
+    "x1": 0.8139,
+    "y1": 0.7375,
+    "con": 253.0
+   },
+   {
+    "t": 44.13,
+    "txt": "LA EVOLUCIN DE ESTA",
+    "sc": 0.943,
+    "x0": 0.1,
+    "y0": 0.6813,
+    "x1": 0.8944,
+    "y1": 0.7188,
+    "con": 255.0
+   },
+   {
+    "t": 47.77,
+    "txt": "Pharmaton",
+    "sc": 0.987,
+    "x0": 0.0556,
+    "y0": 0.5906,
+    "x1": 0.2,
+    "y1": 0.6172,
+    "con": 85.0
+   },
+   {
+    "t": 47.77,
+    "txt": "CUANDO ESAS",
+    "sc": 0.951,
+    "x0": 0.2694,
+    "y0": 0.6641,
+    "x1": 0.7722,
+    "y1": 0.7031,
+    "con": 251.0
+   },
+   {
+    "t": 47.77,
+    "txt": "SOLUCIONES",
+    "sc": 0.995,
+    "x0": 0.2833,
+    "y0": 0.7031,
+    "x1": 0.7167,
+    "y1": 0.7391,
+    "con": 253.0
+   },
+   {
+    "t": 53.57,
+    "txt": "ESPERANZA PERO Fi",
+    "sc": 0.921,
+    "x0": 0.1778,
+    "y0": 0.6609,
+    "x1": 0.8556,
+    "y1": 0.7047,
+    "con": 252.0
+   },
+   {
+    "t": 53.57,
+    "txt": "JATE EN",
+    "sc": 0.961,
+    "x0": 0.3611,
+    "y0": 0.7031,
+    "x1": 0.6389,
+    "y1": 0.7391,
+    "con": 255.0
+   },
+   {
+    "t": 56.55,
+    "txt": "NATURE'SBO",
+    "sc": 0.907,
+    "x0": 0.4083,
+    "y0": 0.1422,
+    "x1": 0.5861,
+    "y1": 0.1812,
+    "con": 130.1
+   },
+   {
+    "t": 56.55,
+    "txt": "Ginkge",
+    "sc": 0.912,
+    "x0": 0.4583,
+    "y0": 0.1688,
+    "x1": 0.6333,
+    "y1": 0.2141,
+    "con": 184.4
+   },
+   {
+    "t": 56.55,
+    "txt": "Biloba",
+    "sc": 0.948,
+    "x0": 0.4778,
+    "y0": 0.1953,
+    "x1": 0.6417,
+    "y1": 0.2406,
+    "con": 192.0
+   },
+   {
+    "t": 56.55,
+    "txt": "120mg",
+    "sc": 0.857,
+    "x0": 0.525,
+    "y0": 0.2234,
+    "x1": 0.6306,
+    "y1": 0.2547,
+    "con": 151.1
+   },
+   {
+    "t": 56.55,
+    "txt": "PASTILLAS DE GINCO",
+    "sc": 0.991,
+    "x0": 0.1361,
+    "y0": 0.6656,
+    "x1": 0.8417,
+    "y1": 0.7031,
+    "con": 251.0
+   },
+   {
+    "t": 56.55,
+    "txt": "QUE",
+    "sc": 0.995,
+    "x0": 0.425,
+    "y0": 0.7016,
+    "x1": 0.5778,
+    "y1": 0.7406,
+    "con": 252.0
+   },
+   {
+    "t": 58.27,
+    "txt": "Ginkgo",
+    "sc": 0.994,
+    "x0": 0.425,
+    "y0": 0.1516,
+    "x1": 0.6139,
+    "y1": 0.2,
+    "con": 154.3
+   },
+   {
+    "t": 58.27,
+    "txt": "Biloba",
+    "sc": 0.991,
+    "x0": 0.4306,
+    "y0": 0.1797,
+    "x1": 0.5972,
+    "y1": 0.2203,
+    "con": 153.0
+   },
+   {
+    "t": 58.27,
+    "txt": "120mg",
+    "sc": 0.983,
+    "x0": 0.4556,
+    "y0": 0.2062,
+    "x1": 0.5639,
+    "y1": 0.2375,
+    "con": 112.1
+   },
+   {
+    "t": 58.27,
+    "txt": "SE DESTRUYEN EN EL",
+    "sc": 0.944,
+    "x0": 0.15,
+    "y0": 0.6641,
+    "x1": 0.85,
+    "y1": 0.7016,
+    "con": 254.0
+   },
+   {
+    "t": 58.27,
+    "txt": "EST6MAGO",
+    "sc": 0.953,
+    "x0": 0.3139,
+    "y0": 0.7016,
+    "x1": 0.6889,
+    "y1": 0.7375,
+    "con": 253.0
+   },
+   {
+    "t": 62.8,
+    "txt": "NADIE ESTABA",
+    "sc": 0.958,
+    "x0": 0.25,
+    "y0": 0.6656,
+    "x1": 0.7278,
+    "y1": 0.7016,
+    "con": 252.0
+   },
+   {
+    "t": 62.8,
+    "txt": "TRATANDO EL",
+    "sc": 0.977,
+    "x0": 0.2639,
+    "y0": 0.7016,
+    "x1": 0.7361,
+    "y1": 0.7422,
+    "con": 251.0
+   },
+   {
+    "t": 69.77,
+    "txt": "DE TINNITUS",
+    "sc": 0.966,
+    "x0": 0.3111,
+    "y0": 0.6828,
+    "x1": 0.7167,
+    "y1": 0.7219,
+    "con": 253.1
+   },
+   {
+    "t": 70.23,
+    "txt": "DE TINNITUS",
+    "sc": 0.963,
+    "x0": 0.3083,
+    "y0": 0.6813,
+    "x1": 0.7167,
+    "y1": 0.7234,
+    "con": 252.0
+   },
+   {
+    "t": 71.83,
+    "txt": "EST EN ALERTA",
+    "sc": 0.926,
+    "x0": 0.2278,
+    "y0": 0.6656,
+    "x1": 0.7722,
+    "y1": 0.7016,
+    "con": 250.0
+   },
+   {
+    "t": 71.83,
+    "txt": "PERMANENTE",
+    "sc": 0.995,
+    "x0": 0.2833,
+    "y0": 0.7063,
+    "x1": 0.7222,
+    "y1": 0.7391,
+    "con": 253.0
+   },
+   {
+    "t": 82.17,
+    "txt": "ESEESELPROBLEMA",
+    "sc": 0.992,
+    "x0": 0.1333,
+    "y0": 0.6641,
+    "x1": 0.8417,
+    "y1": 0.7031,
+    "con": 252.0
+   },
+   {
+    "t": 82.17,
+    "txt": "REAL",
+    "sc": 0.995,
+    "x0": 0.4056,
+    "y0": 0.6984,
+    "x1": 0.5944,
+    "y1": 0.7422,
+    "con": 252.0
+   },
+   {
+    "t": 82.53,
+    "txt": "ESE ES ELPROBLEMA",
+    "sc": 0.963,
+    "x0": 0.1333,
+    "y0": 0.6656,
+    "x1": 0.8444,
+    "y1": 0.7031,
+    "con": 250.0
+   },
+   {
+    "t": 82.53,
+    "txt": "REAL",
+    "sc": 0.995,
+    "x0": 0.4083,
+    "y0": 0.6984,
+    "x1": 0.5917,
+    "y1": 0.7422,
+    "con": 251.0
+   },
+   {
+    "t": 86.2,
+    "txt": "DE LA MADRUGADA",
+    "sc": 0.951,
+    "x0": 0.1278,
+    "y0": 0.6844,
+    "x1": 0.7806,
+    "y1": 0.7188,
+    "con": 255.0
+   },
+   {
+    "t": 86.2,
+    "txt": "LO",
+    "sc": 0.996,
+    "x0": 0.7889,
+    "y0": 0.6844,
+    "x1": 0.8944,
+    "y1": 0.7219,
+    "con": 249.0
+   },
+   {
+    "t": 93.97,
+    "txt": "PRECISA DE",
+    "sc": 0.989,
+    "x0": 0.2972,
+    "y0": 0.6484,
+    "x1": 0.6833,
+    "y1": 0.6828,
+    "con": 250.0
+   },
+   {
+    "t": 93.97,
+    "txt": "EXTRACTOS",
+    "sc": 0.996,
+    "x0": 0.2889,
+    "y0": 0.6844,
+    "x1": 0.6944,
+    "y1": 0.7203,
+    "con": 253.0
+   },
+   {
+    "t": 93.97,
+    "txt": "NATURALES",
+    "sc": 0.99,
+    "x0": 0.3056,
+    "y0": 0.7219,
+    "x1": 0.6944,
+    "y1": 0.7562,
+    "con": 254.0
+   },
+   {
+    "t": 100.33,
+    "txt": "SORPRENDENTEMENTE",
+    "sc": 0.995,
+    "x0": 0.1222,
+    "y0": 0.6656,
+    "x1": 0.8556,
+    "y1": 0.7016,
+    "con": 254.0
+   },
+   {
+    "t": 100.33,
+    "txt": "POSITIVOS",
+    "sc": 0.981,
+    "x0": 0.3139,
+    "y0": 0.7031,
+    "x1": 0.6861,
+    "y1": 0.7391,
+    "con": 251.0
+   },
+   {
+    "t": 101.47,
+    "txt": "SOBRE LA",
+    "sc": 0.945,
+    "x0": 0.3167,
+    "y0": 0.6625,
+    "x1": 0.6583,
+    "y1": 0.7,
+    "con": 251.0
+   },
+   {
+    "t": 101.47,
+    "txt": "MICROCIRCULACI6N",
+    "sc": 0.954,
+    "x0": 0.1667,
+    "y0": 0.7,
+    "x1": 0.8361,
+    "y1": 0.7375,
+    "con": 252.0
+   },
+   {
+    "t": 102.6,
+    "txt": "EL SISTEMA NERVIOSO",
+    "sc": 0.963,
+    "x0": 0.1056,
+    "y0": 0.6641,
+    "x1": 0.8722,
+    "y1": 0.7047,
+    "con": 250.0
+   },
+   {
+    "t": 109.59,
+    "txt": "TINCALM",
+    "sc": 0.986,
+    "x0": 0.3444,
+    "y0": 0.6813,
+    "x1": 0.6583,
+    "y1": 0.7234,
+    "con": 250.0
+   },
+   {
+    "t": 109.84,
+    "txt": "TINCALM",
+    "sc": 0.989,
+    "x0": 0.3444,
+    "y0": 0.6813,
+    "x1": 0.6556,
+    "y1": 0.7219,
+    "con": 251.0
+   },
+   {
+    "t": 113.57,
+    "txt": "LA INFLAMACI6N",
+    "sc": 0.981,
+    "x0": 0.2,
+    "y0": 0.6656,
+    "x1": 0.775,
+    "y1": 0.7031,
+    "con": 250.0
+   },
+   {
+    "t": 113.57,
+    "txt": "NERVIOSA Y",
+    "sc": 0.955,
+    "x0": 0.2861,
+    "y0": 0.7031,
+    "x1": 0.7111,
+    "y1": 0.7406,
+    "con": 252.0
+   },
+   {
+    "t": 113.88,
+    "txt": "LA INFLAMACI6N",
+    "sc": 0.973,
+    "x0": 0.2,
+    "y0": 0.6656,
+    "x1": 0.7778,
+    "y1": 0.7031,
+    "con": 249.0
+   },
+   {
+    "t": 113.88,
+    "txt": "NERVIOSA Y",
+    "sc": 0.962,
+    "x0": 0.2861,
+    "y0": 0.7016,
+    "x1": 0.7111,
+    "y1": 0.7406,
+    "con": 252.0
+   },
+   {
+    "t": 117.37,
+    "txt": "DE SANGRE EN LA",
+    "sc": 0.973,
+    "x0": 0.2139,
+    "y0": 0.6844,
+    "x1": 0.8139,
+    "y1": 0.7219,
+    "con": 251.0
+   },
+   {
+    "t": 119.47,
+    "txt": "LA HIPERACTIVIDAD",
+    "sc": 0.981,
+    "x0": 0.1611,
+    "y0": 0.6672,
+    "x1": 0.8194,
+    "y1": 0.7016,
+    "con": 251.0
+   },
+   {
+    "t": 119.47,
+    "txt": "NEURONAL QUE",
+    "sc": 0.974,
+    "x0": 0.2333,
+    "y0": 0.7047,
+    "x1": 0.7639,
+    "y1": 0.7375,
+    "con": 254.0
+   },
+   {
+    "t": 119.63,
+    "txt": "LA HIPERACTIVIDAD",
+    "sc": 0.986,
+    "x0": 0.1583,
+    "y0": 0.6672,
+    "x1": 0.8194,
+    "y1": 0.7016,
+    "con": 251.0
+   },
+   {
+    "t": 119.63,
+    "txt": "NEURONAL QUE",
+    "sc": 0.965,
+    "x0": 0.2333,
+    "y0": 0.7047,
+    "x1": 0.7639,
+    "y1": 0.7375,
+    "con": 255.0
+   },
+   {
+    "t": 120.87,
+    "txt": "GENERA LOS RUIDOS",
+    "sc": 0.961,
+    "x0": 0.1639,
+    "y0": 0.6828,
+    "x1": 0.8667,
+    "y1": 0.7219,
+    "con": 254.0
+   },
+   {
+    "t": 121.8,
+    "txt": "FANTASMA TINI CALM",
+    "sc": 0.977,
+    "x0": 0.1194,
+    "y0": 0.6656,
+    "x1": 0.8611,
+    "y1": 0.7031,
+    "con": 253.0
+   },
+   {
+    "t": 121.8,
+    "txt": "ES SIMPLE",
+    "sc": 0.952,
+    "x0": 0.3306,
+    "y0": 0.7016,
+    "x1": 0.675,
+    "y1": 0.7391,
+    "con": 252.0
+   },
+   {
+    "t": 123.97,
+    "txt": "Tinicalm",
+    "sc": 0.982,
+    "x0": 0.25,
+    "y0": 0.2938,
+    "x1": 0.7194,
+    "y1": 0.3781,
+    "con": 134.0
+   },
+   {
+    "t": 123.97,
+    "txt": "byFloravance",
+    "sc": 0.993,
+    "x0": 0.5,
+    "y0": 0.3656,
+    "x1": 0.7111,
+    "y1": 0.3937,
+    "con": 85.0
+   },
+   {
+    "t": 123.97,
+    "txt": "12P16235",
+    "sc": 0.755,
+    "x0": 0.6139,
+    "y0": 0.5906,
+    "x1": 0.7194,
+    "y1": 0.6156,
+    "con": 104.0
+   },
+   {
+    "t": 123.97,
+    "txt": "Pietids",
+    "sc": 0.776,
+    "x0": 0.4889,
+    "y0": 0.6547,
+    "x1": 0.5833,
+    "y1": 0.675,
+    "con": 47.9
+   },
+   {
+    "t": 123.97,
+    "txt": "Dotee",
+    "sc": 0.634,
+    "x0": 0.6556,
+    "y0": 0.65,
+    "x1": 0.7167,
+    "y1": 0.6656,
+    "con": 45.0
+   },
+   {
+    "t": 123.97,
+    "txt": "NO INVASIVO Y NO",
+    "sc": 0.951,
+    "x0": 0.1667,
+    "y0": 0.6828,
+    "x1": 0.8333,
+    "y1": 0.7234,
+    "con": 249.0
+   },
+   {
+    "t": 126.57,
+    "txt": "PUEDESUSARLO",
+    "sc": 0.99,
+    "x0": 0.2167,
+    "y0": 0.6656,
+    "x1": 0.7611,
+    "y1": 0.7016,
+    "con": 254.0
+   },
+   {
+    "t": 126.57,
+    "txt": "MIENTRAS TRABAJAS",
+    "sc": 0.964,
+    "x0": 0.1472,
+    "y0": 0.7031,
+    "x1": 0.8556,
+    "y1": 0.7391,
+    "con": 255.0
+   },
+   {
+    "t": 135.7,
+    "txt": "Tinicalm",
+    "sc": 0.985,
+    "x0": 0.2028,
+    "y0": 0.4516,
+    "x1": 0.6194,
+    "y1": 0.5203,
+    "con": 97.0
+   },
+   {
+    "t": 135.7,
+    "txt": "EyFloravobco",
+    "sc": 0.817,
+    "x0": 0.4083,
+    "y0": 0.5109,
+    "x1": 0.6139,
+    "y1": 0.5375,
+    "con": 42.0
+   },
+   {
+    "t": 135.7,
+    "txt": "HISTORIA PRUEBA",
+    "sc": 0.958,
+    "x0": 0.2167,
+    "y0": 0.6844,
+    "x1": 0.8111,
+    "y1": 0.7203,
+    "con": 254.0
+   },
+   {
+    "t": 141.7,
+    "txt": "ES MOMENTO DE",
+    "sc": 0.937,
+    "x0": 0.2028,
+    "y0": 0.6641,
+    "x1": 0.7778,
+    "y1": 0.7016,
+    "con": 251.0
+   },
+   {
+    "t": 141.7,
+    "txt": "HACERLO INTELIGENTE",
+    "sc": 0.969,
+    "x0": 0.1194,
+    "y0": 0.7031,
+    "x1": 0.8833,
+    "y1": 0.7406,
+    "con": 255.0
+   },
+   {
+    "t": 143.13,
+    "txt": "Tinicalm",
+    "sc": 0.968,
+    "x0": 0.2222,
+    "y0": 0.2625,
+    "x1": 0.8083,
+    "y1": 0.3672,
+    "con": 130.0
+   },
+   {
+    "t": 143.13,
+    "txt": "byFloravance",
+    "sc": 0.993,
+    "x0": 0.5222,
+    "y0": 0.3531,
+    "x1": 0.7972,
+    "y1": 0.3844,
+    "con": 86.0
+   },
+   {
+    "t": 143.13,
+    "txt": "12Piezas",
+    "sc": 0.975,
+    "x0": 0.6583,
+    "y0": 0.6406,
+    "x1": 0.8,
+    "y1": 0.6641,
+    "con": 91.6
+   },
+   {
+    "t": 143.13,
+    "txt": "TOMAR LA DECISI6N",
+    "sc": 0.916,
+    "x0": 0.1806,
+    "y0": 0.6656,
+    "x1": 0.8694,
+    "y1": 0.7031,
+    "con": 252.9
+   },
+   {
+    "t": 143.13,
+    "txt": "CORRECTA",
+    "sc": 0.992,
+    "x0": 0.3167,
+    "y0": 0.7047,
+    "x1": 0.6833,
+    "y1": 0.7391,
+    "con": 254.0
+   },
+   {
+    "t": 143.13,
+    "txt": "Efec",
+    "sc": 0.875,
+    "x0": 0.2417,
+    "y0": 0.7234,
+    "x1": 0.3139,
+    "y1": 0.7438,
+    "con": 52.0
+   },
+   {
+    "t": 143.13,
+    "txt": "30",
+    "sc": 0.992,
+    "x0": 0.8028,
+    "y0": 0.7297,
+    "x1": 0.8778,
+    "y1": 0.7547,
+    "con": 25.9
+   },
+   {
+    "t": 143.13,
+    "txt": "ySegure",
+    "sc": 0.958,
+    "x0": 0.2389,
+    "y0": 0.7453,
+    "x1": 0.3639,
+    "y1": 0.7641,
+    "con": 56.0
+   }
+  ],
+  "textos_dirigidos": [
+   {
+    "texto": "iEL TINNITUS NO TIENECURA!",
+    "t": 4.96,
+    "caja": [
+     0.283,
+     0.158,
+     0.969,
+     0.281
+    ],
+    "h": 0.0531,
+    "contraste": 255.0
+   },
+   {
+    "texto": "iELTINNITUSNO TIENECURA!",
+    "t": 5.37,
+    "caja": [
+     0.278,
+     0.158,
+     0.981,
+     0.281
+    ],
+    "h": 0.0531,
+    "contraste": 255.0
+   },
+   {
+    "texto": "8co1ele",
+    "t": 23.5,
+    "caja": [
+     0.381,
+     0.57,
+     0.489,
+     0.584
+    ],
+    "h": 0.0141,
+    "contraste": 82.0
+   },
+   {
+    "texto": "Vitamins",
+    "t": 31.43,
+    "caja": [
+     0.239,
+     0.872,
+     0.361,
+     0.9
+    ],
+    "h": 0.0281,
+    "contraste": 83.0
+   },
+   {
+    "texto": "Vitat",
+    "t": 32.57,
+    "caja": [
+     0.097,
+     0.87,
+     0.158,
+     0.886
+    ],
+    "h": 0.0156,
+    "contraste": 83.2
+   },
+   {
+    "texto": "Vitamins",
+    "t": 32.57,
+    "caja": [
+     0.211,
+     0.875,
+     0.342,
+     0.905
+    ],
+    "h": 0.0297,
+    "contraste": 79.0
+   },
+   {
+    "texto": "Pharmaton",
+    "t": 47.77,
+    "caja": [
+     0.056,
+     0.591,
+     0.2,
+     0.617
+    ],
+    "h": 0.0266,
+    "contraste": 85.0
+   },
+   {
+    "texto": "Tinicalm",
+    "t": 123.97,
+    "caja": [
+     0.25,
+     0.294,
+     0.719,
+     0.378
+    ],
+    "h": 0.0843,
+    "contraste": 134.0
+   },
+   {
+    "texto": "byFloravance",
+    "t": 123.97,
+    "caja": [
+     0.5,
+     0.366,
+     0.711,
+     0.394
+    ],
+    "h": 0.0281,
+    "contraste": 85.0
+   },
+   {
+    "texto": "Dotee",
+    "t": 123.97,
+    "caja": [
+     0.656,
+     0.65,
+     0.717,
+     0.666
+    ],
+    "h": 0.0156,
+    "contraste": 45.0
+   },
+   {
+    "texto": "Pietids",
+    "t": 123.97,
+    "caja": [
+     0.489,
+     0.655,
+     0.583,
+     0.675
+    ],
+    "h": 0.0203,
+    "contraste": 47.9
+   },
+   {
+    "texto": "Tinicalm",
+    "t": 135.7,
+    "caja": [
+     0.203,
+     0.452,
+     0.619,
+     0.52
+    ],
+    "h": 0.0687,
+    "contraste": 97.0
+   },
+   {
+    "texto": "EyFloravobco",
+    "t": 135.7,
+    "caja": [
+     0.408,
+     0.511,
+     0.614,
+     0.537
+    ],
+    "h": 0.0266,
+    "contraste": 42.0
+   },
+   {
+    "texto": "Tinicalm",
+    "t": 143.13,
+    "caja": [
+     0.222,
+     0.263,
+     0.808,
+     0.367
+    ],
+    "h": 0.1047,
+    "contraste": 130.0
+   },
+   {
+    "texto": "byFloravance",
+    "t": 143.13,
+    "caja": [
+     0.522,
+     0.353,
+     0.797,
+     0.384
+    ],
+    "h": 0.0313,
+    "contraste": 86.0
+   },
+   {
+    "texto": "12Piezas",
+    "t": 143.13,
+    "caja": [
+     0.658,
+     0.641,
+     0.8,
+     0.664
+    ],
+    "h": 0.0235,
+    "contraste": 91.6
+   },
+   {
+    "texto": "Efec ySegure",
+    "t": 143.13,
+    "caja": [
+     0.239,
+     0.723,
+     0.364,
+     0.764
+    ],
+    "h": 0.0196,
+    "contraste": 56.0
+   }
+  ],
+  "_ocr_cuadros_elementos": 50,
+  "_ocr_cuadros_dirigidos": 33,
+  "_ocr_errores": [],
+  "_candidatos_escalon": 19,
+  "_tiempos": {
+   "decodificar_s": 0.53,
+   "pasada1_s": 4.9,
+   "ocr_subtitulo_s": 18.67,
+   "leer_cuadros_s": 0.28,
+   "elementos_s": 1.07,
+   "ocr_elementos_s": 11.13,
+   "pasada2_s": 4.57
+  },
+  "overlays": [],
+  "_tiempo_total_s": 11.13,
+  "_lineas_ocr": [
+   {
+    "t": 0.14,
+    "txt": "MIRA ATENTAMENTE LO",
+    "sc": 0.961,
+    "x0": 0.1,
+    "y0": 0.6641,
+    "x1": 0.9028,
+    "y1": 0.7047,
+    "con": 254.0
+   },
+   {
+    "t": 0.14,
+    "txt": "QUE",
+    "sc": 0.995,
+    "x0": 0.4306,
+    "y0": 0.7016,
+    "x1": 0.5917,
+    "y1": 0.7406,
+    "con": 253.1
+   },
+   {
+    "t": 0.63,
+    "txt": "MIRA ATENTAMENTE LO",
+    "sc": 0.964,
+    "x0": 0.1028,
+    "y0": 0.6672,
+    "x1": 0.8972,
+    "y1": 0.7031,
+    "con": 253.0
+   },
+   {
+    "t": 0.63,
+    "txt": "QUE",
+    "sc": 0.995,
+    "x0": 0.4361,
+    "y0": 0.7031,
+    "x1": 0.5917,
+    "y1": 0.7406,
+    "con": 253.0
+   },
+   {
+    "t": 2.0,
+    "txt": "PITIDOS EN ELOIDO",
+    "sc": 0.945,
+    "x0": 0.1667,
+    "y0": 0.6797,
+    "x1": 0.8333,
+    "y1": 0.7203,
+    "con": 251.0
+   },
+   {
+    "t": 3.75,
+    "txt": "16151",
+    "sc": 0.658,
+    "x0": 0.6694,
+    "y0": 0.1281,
+    "x1": 0.8889,
+    "y1": 0.1672,
+    "con": 84.0
+   },
+   {
+    "t": 3.75,
+    "txt": "pfsnis",
+    "sc": 0.586,
+    "x0": 0.2806,
+    "y0": 0.2922,
+    "x1": 0.4639,
+    "y1": 0.3234,
+    "con": 89.1
+   },
+   {
+    "t": 3.75,
+    "txt": "GENTE FRUSTRADA",
+    "sc": 0.977,
+    "x0": 0.2194,
+    "y0": 0.6656,
+    "x1": 0.85,
+    "y1": 0.7031,
+    "con": 253.0
+   },
+   {
+    "t": 3.75,
+    "txt": "EN",
+    "sc": 0.997,
+    "x0": 0.4583,
+    "y0": 0.7031,
+    "x1": 0.5528,
+    "y1": 0.7391,
+    "con": 255.0
+   },
+   {
+    "t": 4.95,
+    "txt": "iELTINNITUSNO",
+    "sc": 0.94,
+    "x0": 0.2889,
+    "y0": 0.1594,
+    "x1": 0.9639,
+    "y1": 0.2141,
+    "con": 255.0
+   },
+   {
+    "t": 4.95,
+    "txt": "TIENECURA!",
+    "sc": 0.988,
+    "x0": 0.3722,
+    "y0": 0.2297,
+    "x1": 0.8778,
+    "y1": 0.2812,
+    "con": 255.0
+   },
+   {
+    "t": 4.95,
+    "txt": "TINNITUSY EMPIEZASA",
+    "sc": 0.955,
+    "x0": 0.1083,
+    "y0": 0.6859,
+    "x1": 0.8917,
+    "y1": 0.7203,
+    "con": 255.0
+   },
+   {
+    "t": 5.16,
+    "txt": "IELTINNITUSNO",
+    "sc": 0.933,
+    "x0": 0.2917,
+    "y0": 0.1609,
+    "x1": 0.9639,
+    "y1": 0.2141,
+    "con": 255.0
+   },
+   {
+    "t": 5.16,
+    "txt": "TIENECURA!",
+    "sc": 0.983,
+    "x0": 0.375,
+    "y0": 0.2297,
+    "x1": 0.8778,
+    "y1": 0.2812,
+    "con": 255.0
+   },
+   {
+    "t": 5.16,
+    "txt": "TINNITUSYEMPIEZASA",
+    "sc": 0.993,
+    "x0": 0.1056,
+    "y0": 0.6859,
+    "x1": 0.8917,
+    "y1": 0.7203,
+    "con": 255.0
+   },
+   {
+    "t": 5.97,
+    "txt": "TINNITUSYEMPIEZAS",
+    "sc": 0.992,
+    "x0": 0.1056,
+    "y0": 0.6844,
+    "x1": 0.8361,
+    "y1": 0.7203,
+    "con": 255.0
+   },
+   {
+    "t": 5.97,
+    "txt": "SA",
+    "sc": 0.883,
+    "x0": 0.8056,
+    "y0": 0.6859,
+    "x1": 0.8972,
+    "y1": 0.7203,
+    "con": 248.0
+   },
+   {
+    "t": 7.62,
+    "txt": "SI ESCUCHAS",
+    "sc": 0.938,
+    "x0": 0.2639,
+    "y0": 0.6641,
+    "x1": 0.7111,
+    "y1": 0.7031,
+    "con": 251.0
+   },
+   {
+    "t": 7.62,
+    "txt": "ZUMBIDOS O",
+    "sc": 0.963,
+    "x0": 0.2833,
+    "y0": 0.7031,
+    "x1": 0.7111,
+    "y1": 0.7406,
+    "con": 252.0
+   },
+   {
+    "t": 9.47,
+    "txt": "SILBIDOS O",
+    "sc": 0.964,
+    "x0": 0.3056,
+    "y0": 0.6438,
+    "x1": 0.6861,
+    "y1": 0.6828,
+    "con": 253.0
+   },
+   {
+    "t": 9.47,
+    "txt": "MURMULLOS",
+    "sc": 0.984,
+    "x0": 0.2333,
+    "y0": 0.6844,
+    "x1": 0.6722,
+    "y1": 0.7203,
+    "con": 251.0
+   },
+   {
+    "t": 9.47,
+    "txt": "INCLUSO",
+    "sc": 0.991,
+    "x0": 0.3444,
+    "y0": 0.7188,
+    "x1": 0.65,
+    "y1": 0.7578,
+    "con": 255.0
+   },
+   {
+    "t": 10.55,
+    "txt": "LATIDOS EN TU ODO",
+    "sc": 0.957,
+    "x0": 0.1528,
+    "y0": 0.6813,
+    "x1": 0.85,
+    "y1": 0.7188,
+    "con": 253.0
+   },
+   {
+    "t": 12.43,
+    "txt": "300.",
+    "sc": 0.881,
+    "x0": 0.1417,
+    "y0": 0.3016,
+    "x1": 0.2583,
+    "y1": 0.3375,
+    "con": 50.0
+   },
+   {
+    "t": 12.43,
+    "txt": "ENTERAS LEYENDO EN",
+    "sc": 0.989,
+    "x0": 0.1278,
+    "y0": 0.6656,
+    "x1": 0.875,
+    "y1": 0.7031,
+    "con": 255.0
+   },
+   {
+    "t": 12.43,
+    "txt": "INTERNET",
+    "sc": 0.993,
+    "x0": 0.3472,
+    "y0": 0.7047,
+    "x1": 0.6556,
+    "y1": 0.7391,
+    "con": 255.0
+   },
+   {
+    "t": 15.49,
+    "txt": "ESTO TE INTERESA",
+    "sc": 0.972,
+    "x0": 0.175,
+    "y0": 0.6656,
+    "x1": 0.8,
+    "y1": 0.7031,
+    "con": 254.7
+   },
+   {
+    "t": 15.49,
+    "txt": "PORQUE",
+    "sc": 0.994,
+    "x0": 0.3556,
+    "y0": 0.7031,
+    "x1": 0.6444,
+    "y1": 0.7391,
+    "con": 255.0
+   },
+   {
+    "t": 16.15,
+    "txt": "ESTO TE INTERESA",
+    "sc": 0.946,
+    "x0": 0.1833,
+    "y0": 0.6672,
+    "x1": 0.7944,
+    "y1": 0.7016,
+    "con": 255.0
+   },
+   {
+    "t": 16.15,
+    "txt": "PORQUE",
+    "sc": 0.994,
+    "x0": 0.3556,
+    "y0": 0.7031,
+    "x1": 0.6444,
+    "y1": 0.7406,
+    "con": 253.0
+   },
+   {
+    "t": 18.47,
+    "txt": "QUE \"NO TIENE",
+    "sc": 0.978,
+    "x0": 0.1361,
+    "y0": 0.6844,
+    "x1": 0.6583,
+    "y1": 0.7203,
+    "con": 254.0
+   },
+   {
+    "t": 18.47,
+    "txt": "CURA",
+    "sc": 0.99,
+    "x0": 0.6667,
+    "y0": 0.6813,
+    "x1": 0.8722,
+    "y1": 0.7234,
+    "con": 248.0
+   },
+   {
+    "t": 25.52,
+    "txt": "QUE NADA FUNCIONA",
+    "sc": 0.982,
+    "x0": 0.1389,
+    "y0": 0.6828,
+    "x1": 0.8639,
+    "y1": 0.7203,
+    "con": 254.0
+   },
+   {
+    "t": 25.82,
+    "txt": "QUE NADA FUNCIONA",
+    "sc": 0.95,
+    "x0": 0.1306,
+    "y0": 0.6813,
+    "x1": 0.8639,
+    "y1": 0.7234,
+    "con": 253.0
+   },
+   {
+    "t": 29.58,
+    "txt": "nnd",
+    "sc": 0.639,
+    "x0": 0.1,
+    "y0": 0.2703,
+    "x1": 0.2722,
+    "y1": 0.3266,
+    "con": 122.0
+   },
+   {
+    "t": 29.58,
+    "txt": "ELPROBLEMA DE ESOS",
+    "sc": 0.942,
+    "x0": 0.1139,
+    "y0": 0.6844,
+    "x1": 0.8889,
+    "y1": 0.7203,
+    "con": 253.0
+   },
+   {
+    "t": 29.58,
+    "txt": "Vitaun",
+    "sc": 0.696,
+    "x0": 0.125,
+    "y0": 0.8453,
+    "x1": 0.1944,
+    "y1": 0.8641,
+    "con": 81.0
+   },
+   {
+    "t": 29.58,
+    "txt": "Vitamin",
+    "sc": 0.947,
+    "x0": 0.2417,
+    "y0": 0.8562,
+    "x1": 0.3556,
+    "y1": 0.8797,
+    "con": 85.6
+   },
+   {
+    "t": 33.95,
+    "txt": "QUE PROBARON",
+    "sc": 0.984,
+    "x0": 0.2194,
+    "y0": 0.6484,
+    "x1": 0.7611,
+    "y1": 0.6828,
+    "con": 252.0
+   },
+   {
+    "t": 33.95,
+    "txt": "SOLUCIONES",
+    "sc": 0.993,
+    "x0": 0.2667,
+    "y0": 0.6844,
+    "x1": 0.7056,
+    "y1": 0.7203,
+    "con": 252.0
+   },
+   {
+    "t": 33.95,
+    "txt": "EQUIVOCADAS",
+    "sc": 0.996,
+    "x0": 0.25,
+    "y0": 0.7219,
+    "x1": 0.75,
+    "y1": 0.7562,
+    "con": 254.0
+   },
+   {
+    "t": 35.32,
+    "txt": "SACARONLA",
+    "sc": 0.986,
+    "x0": 0.3,
+    "y0": 0.6484,
+    "x1": 0.75,
+    "y1": 0.6844,
+    "con": 252.0
+   },
+   {
+    "t": 35.32,
+    "txt": "CONCLUSION",
+    "sc": 0.946,
+    "x0": 0.2722,
+    "y0": 0.6844,
+    "x1": 0.7083,
+    "y1": 0.7203,
+    "con": 255.0
+   },
+   {
+    "t": 35.32,
+    "txt": "EQUIVOCADA",
+    "sc": 0.996,
+    "x0": 0.275,
+    "y0": 0.7219,
+    "x1": 0.7278,
+    "y1": 0.7562,
+    "con": 255.0
+   },
+   {
+    "t": 36.14,
+    "txt": "SACARON LA",
+    "sc": 0.961,
+    "x0": 0.3,
+    "y0": 0.6484,
+    "x1": 0.75,
+    "y1": 0.6828,
+    "con": 254.0
+   },
+   {
+    "t": 36.14,
+    "txt": "CONCLUSION",
+    "sc": 0.941,
+    "x0": 0.275,
+    "y0": 0.6844,
+    "x1": 0.7056,
+    "y1": 0.7203,
+    "con": 254.0
+   },
+   {
+    "t": 36.14,
+    "txt": "EQUIVOCADA",
+    "sc": 0.996,
+    "x0": 0.2722,
+    "y0": 0.7219,
+    "x1": 0.7306,
+    "y1": 0.7578,
+    "con": 255.0
+   },
+   {
+    "t": 36.88,
+    "txt": "LA MAYORIA DE LA",
+    "sc": 0.908,
+    "x0": 0.1528,
+    "y0": 0.6625,
+    "x1": 0.8194,
+    "y1": 0.7078,
+    "con": 248.0
+   },
+   {
+    "t": 36.88,
+    "txt": "GENTE",
+    "sc": 0.989,
+    "x0": 0.3917,
+    "y0": 0.7031,
+    "x1": 0.6139,
+    "y1": 0.7406,
+    "con": 254.0
+   },
+   {
+    "t": 38.05,
+    "txt": "DESCONOCEEL",
+    "sc": 0.997,
+    "x0": 0.225,
+    "y0": 0.6656,
+    "x1": 0.7472,
+    "y1": 0.7031,
+    "con": 249.0
+   },
+   {
+    "t": 38.05,
+    "txt": "VERDADERO MOTIVO",
+    "sc": 0.976,
+    "x0": 0.15,
+    "y0": 0.7031,
+    "x1": 0.8528,
+    "y1": 0.7406,
+    "con": 252.0
+   },
+   {
+    "t": 42.12,
+    "txt": "SINO PORQUE LOS",
+    "sc": 0.908,
+    "x0": 0.1722,
+    "y0": 0.6656,
+    "x1": 0.8028,
+    "y1": 0.7031,
+    "con": 253.0
+   },
+   {
+    "t": 42.12,
+    "txt": "DOCTORES",
+    "sc": 0.995,
+    "x0": 0.3111,
+    "y0": 0.7047,
+    "x1": 0.6861,
+    "y1": 0.7406,
+    "con": 251.0
+   },
+   {
+    "t": 45.78,
+    "txt": "Pharmaton",
+    "sc": 0.989,
+    "x0": 0.0861,
+    "y0": 0.5875,
+    "x1": 0.2278,
+    "y1": 0.6141,
+    "con": 84.0
+   },
+   {
+    "t": 45.78,
+    "txt": "PATOLOGIA Y SIGUEN",
+    "sc": 0.929,
+    "x0": 0.1361,
+    "y0": 0.6672,
+    "x1": 0.8694,
+    "y1": 0.7016,
+    "con": 254.0
+   },
+   {
+    "t": 45.78,
+    "txt": "RECOMENDANDO",
+    "sc": 0.995,
+    "x0": 0.2194,
+    "y0": 0.7047,
+    "x1": 0.7861,
+    "y1": 0.7375,
+    "con": 254.0
+   },
+   {
+    "t": 46.47,
+    "txt": "Pharmaton",
+    "sc": 0.986,
+    "x0": 0.075,
+    "y0": 0.5875,
+    "x1": 0.2194,
+    "y1": 0.6141,
+    "con": 87.0
+   },
+   {
+    "t": 46.47,
+    "txt": "SOLUCIONES QUE NO",
+    "sc": 0.984,
+    "x0": 0.125,
+    "y0": 0.6656,
+    "x1": 0.85,
+    "y1": 0.7031,
+    "con": 252.0
+   },
+   {
+    "t": 46.47,
+    "txt": "FUNCIONAN",
+    "sc": 0.994,
+    "x0": 0.3,
+    "y0": 0.7047,
+    "x1": 0.7028,
+    "y1": 0.7391,
+    "con": 254.0
+   },
+   {
+    "t": 48.87,
+    "txt": "FALLAN LA GENTE LO",
+    "sc": 0.937,
+    "x0": 0.1306,
+    "y0": 0.6844,
+    "x1": 0.8694,
+    "y1": 0.7219,
+    "con": 254.0
+   },
+   {
+    "t": 55.88,
+    "txt": "NATURE'SBOUNT",
+    "sc": 0.941,
+    "x0": 0.35,
+    "y0": 0.1313,
+    "x1": 0.5583,
+    "y1": 0.1781,
+    "con": 164.0
+   },
+   {
+    "t": 55.88,
+    "txt": "Ginkgo",
+    "sc": 0.99,
+    "x0": 0.3861,
+    "y0": 0.1641,
+    "x1": 0.5667,
+    "y1": 0.2062,
+    "con": 180.0
+   },
+   {
+    "t": 55.88,
+    "txt": "Biloba",
+    "sc": 0.992,
+    "x0": 0.4028,
+    "y0": 0.1891,
+    "x1": 0.5722,
+    "y1": 0.2297,
+    "con": 186.0
+   },
+   {
+    "t": 55.88,
+    "txt": "120mg",
+    "sc": 0.995,
+    "x0": 0.4444,
+    "y0": 0.2203,
+    "x1": 0.55,
+    "y1": 0.2437,
+    "con": 135.2
+   },
+   {
+    "t": 55.88,
+    "txt": "TODOSPROBARON LO",
+    "sc": 0.965,
+    "x0": 0.1139,
+    "y0": 0.6672,
+    "x1": 0.8667,
+    "y1": 0.7016,
+    "con": 253.0
+   },
+   {
+    "t": 55.88,
+    "txt": "MISMO",
+    "sc": 0.919,
+    "x0": 0.3778,
+    "y0": 0.7031,
+    "x1": 0.625,
+    "y1": 0.7406,
+    "con": 254.0
+   },
+   {
+    "t": 56.79,
+    "txt": "NATURESBON",
+    "sc": 0.834,
+    "x0": 0.3889,
+    "y0": 0.1297,
+    "x1": 0.5722,
+    "y1": 0.1875,
+    "con": 148.9
+   },
+   {
+    "t": 56.79,
+    "txt": "Ginkg",
+    "sc": 0.993,
+    "x0": 0.4472,
+    "y0": 0.1578,
+    "x1": 0.6083,
+    "y1": 0.2109,
+    "con": 185.0
+   },
+   {
+    "t": 56.79,
+    "txt": "Bilobo",
+    "sc": 0.977,
+    "x0": 0.4722,
+    "y0": 0.1812,
+    "x1": 0.6361,
+    "y1": 0.2359,
+    "con": 194.0
+   },
+   {
+    "t": 56.79,
+    "txt": "120mg",
+    "sc": 0.919,
+    "x0": 0.525,
+    "y0": 0.2109,
+    "x1": 0.6306,
+    "y1": 0.2469,
+    "con": 160.1
+   },
+   {
+    "t": 56.79,
+    "txt": "PASTILLAS DE GINCO",
+    "sc": 0.975,
+    "x0": 0.1361,
+    "y0": 0.6656,
+    "x1": 0.8417,
+    "y1": 0.7031,
+    "con": 252.0
+   },
+   {
+    "t": 56.79,
+    "txt": "QUE",
+    "sc": 0.996,
+    "x0": 0.4278,
+    "y0": 0.7016,
+    "x1": 0.5778,
+    "y1": 0.7406,
+    "con": 253.0
+   },
+   {
+    "t": 59.23,
+    "txt": "9:16",
+    "sc": 0.962,
+    "x0": 0.3333,
+    "y0": 0.2469,
+    "x1": 0.3972,
+    "y1": 0.2672,
+    "con": 119.2
+   },
+   {
+    "t": 59.23,
+    "txt": "TintlesSound",
+    "sc": 0.991,
+    "x0": 0.3194,
+    "y0": 0.3156,
+    "x1": 0.5944,
+    "y1": 0.3422,
+    "con": 175.1
+   },
+   {
+    "t": 59.23,
+    "txt": "Therapy App",
+    "sc": 0.967,
+    "x0": 0.3167,
+    "y0": 0.3422,
+    "x1": 0.4889,
+    "y1": 0.3703,
+    "con": 96.5
+   },
+   {
+    "t": 59.23,
+    "txt": "White",
+    "sc": 0.932,
+    "x0": 0.3806,
+    "y0": 0.5734,
+    "x1": 0.4583,
+    "y1": 0.5922,
+    "con": 86.5
+   },
+   {
+    "t": 59.23,
+    "txt": "Noise",
+    "sc": 0.98,
+    "x0": 0.55,
+    "y0": 0.5734,
+    "x1": 0.6222,
+    "y1": 0.5906,
+    "con": 80.0
+   },
+   {
+    "t": 59.23,
+    "txt": "::Noise",
+    "sc": 0.815,
+    "x0": 0.3444,
+    "y0": 0.6266,
+    "x1": 0.4583,
+    "y1": 0.6469,
+    "con": 69.6
+   },
+   {
+    "t": 59.23,
+    "txt": "TERAPIAS DE SONIDO",
+    "sc": 0.985,
+    "x0": 0.1333,
+    "y0": 0.6656,
+    "x1": 0.8417,
+    "y1": 0.7031,
+    "con": 253.0
+   },
+   {
+    "t": 59.23,
+    "txt": "QUE",
+    "sc": 0.995,
+    "x0": 0.4278,
+    "y0": 0.7016,
+    "x1": 0.5778,
+    "y1": 0.7406,
+    "con": 255.0
+   },
+   {
+    "t": 61.32,
+    "txt": "AUDIFONOS CARiSIMOS",
+    "sc": 0.931,
+    "x0": 0.1083,
+    "y0": 0.6813,
+    "x1": 0.8944,
+    "y1": 0.7188,
+    "con": 251.0
+   },
+   {
+    "t": 64.2,
+    "txt": "ORIGEN LA ESCASA",
+    "sc": 0.946,
+    "x0": 0.175,
+    "y0": 0.6625,
+    "x1": 0.8333,
+    "y1": 0.7016,
+    "con": 252.0
+   },
+   {
+    "t": 64.2,
+    "txt": "CIRCULACI6N",
+    "sc": 0.986,
+    "x0": 0.2806,
+    "y0": 0.7031,
+    "x1": 0.725,
+    "y1": 0.7359,
+    "con": 253.0
+   },
+   {
+    "t": 65.98,
+    "txt": "SANGUINEA EN EL ODO",
+    "sc": 0.947,
+    "x0": 0.1028,
+    "y0": 0.6797,
+    "x1": 0.9,
+    "y1": 0.7203,
+    "con": 253.0
+   },
+   {
+    "t": 67.12,
+    "txt": "SON EL CAUSANTE DEL",
+    "sc": 0.957,
+    "x0": 0.1083,
+    "y0": 0.6813,
+    "x1": 0.8833,
+    "y1": 0.7234,
+    "con": 253.0
+   },
+   {
+    "t": 67.62,
+    "txt": "SON EL CAUSANTE DEL",
+    "sc": 0.975,
+    "x0": 0.1139,
+    "y0": 0.6844,
+    "x1": 0.8806,
+    "y1": 0.7219,
+    "con": 253.0
+   },
+   {
+    "t": 70.98,
+    "txt": "CUANDO TU SISTEMA",
+    "sc": 0.97,
+    "x0": 0.1389,
+    "y0": 0.6656,
+    "x1": 0.8389,
+    "y1": 0.7031,
+    "con": 252.0
+   },
+   {
+    "t": 70.98,
+    "txt": "NERVIOSO",
+    "sc": 0.992,
+    "x0": 0.3278,
+    "y0": 0.7047,
+    "x1": 0.6778,
+    "y1": 0.7391,
+    "con": 254.0
+   },
+   {
+    "t": 73.92,
+    "txt": "LA MICROCIRCULACI6N",
+    "sc": 0.929,
+    "x0": 0.1,
+    "y0": 0.6594,
+    "x1": 0.9,
+    "y1": 0.7047,
+    "con": 248.0
+   },
+   {
+    "t": 73.92,
+    "txt": "DELODO",
+    "sc": 0.992,
+    "x0": 0.3472,
+    "y0": 0.7,
+    "x1": 0.6778,
+    "y1": 0.7391,
+    "con": 251.0
+   },
+   {
+    "t": 76.67,
+    "txt": "EL NERVIO SE INFLAMA",
+    "sc": 0.94,
+    "x0": 0.1083,
+    "y0": 0.6859,
+    "x1": 0.8889,
+    "y1": 0.7203,
+    "con": 254.0
+   },
+   {
+    "t": 77.45,
+    "txt": "EL SILENCIO SE",
+    "sc": 0.95,
+    "x0": 0.2806,
+    "y0": 0.6641,
+    "x1": 0.8,
+    "y1": 0.7031,
+    "con": 251.0
+   },
+   {
+    "t": 77.45,
+    "txt": "ROMPE",
+    "sc": 0.995,
+    "x0": 0.3778,
+    "y0": 0.7047,
+    "x1": 0.625,
+    "y1": 0.7406,
+    "con": 253.4
+   },
+   {
+    "t": 79.55,
+    "txt": "CON PITIDOS SILBIDOS",
+    "sc": 0.973,
+    "x0": 0.1111,
+    "y0": 0.6641,
+    "x1": 0.8722,
+    "y1": 0.7047,
+    "con": 252.0
+   },
+   {
+    "t": 83.63,
+    "txt": "NINGUNO DE ESOS",
+    "sc": 0.951,
+    "x0": 0.2222,
+    "y0": 0.6813,
+    "x1": 0.85,
+    "y1": 0.7219,
+    "con": 255.0
+   },
+   {
+    "t": 87.68,
+    "txt": "AQUI ES DONDE ENTRA",
+    "sc": 0.915,
+    "x0": 0.0861,
+    "y0": 0.6297,
+    "x1": 0.8944,
+    "y1": 0.7172,
+    "con": 214.0
+   },
+   {
+    "t": 87.68,
+    "txt": "INIL",
+    "sc": 0.876,
+    "x0": 0.4333,
+    "y0": 0.7031,
+    "x1": 0.5694,
+    "y1": 0.7422,
+    "con": 254.0
+   },
+   {
+    "t": 87.68,
+    "txt": "Penlatk",
+    "sc": 0.624,
+    "x0": 0.3722,
+    "y0": 0.9031,
+    "x1": 0.4444,
+    "y1": 0.9156,
+    "con": 41.0
+   },
+   {
+    "t": 87.68,
+    "txt": "Dodorde",
+    "sc": 0.867,
+    "x0": 0.5056,
+    "y0": 0.9016,
+    "x1": 0.5917,
+    "y1": 0.9156,
+    "con": 54.2
+   },
+   {
+    "t": 87.77,
+    "txt": "AQUI ES DONDE ENTRA",
+    "sc": 0.858,
+    "x0": 0.0833,
+    "y0": 0.6266,
+    "x1": 0.8972,
+    "y1": 0.7188,
+    "con": 209.0
+   },
+   {
+    "t": 87.77,
+    "txt": "INIL",
+    "sc": 0.937,
+    "x0": 0.4306,
+    "y0": 0.7016,
+    "x1": 0.5694,
+    "y1": 0.7438,
+    "con": 254.0
+   },
+   {
+    "t": 87.77,
+    "txt": "Dkdordr",
+    "sc": 0.664,
+    "x0": 0.5056,
+    "y0": 0.8984,
+    "x1": 0.5889,
+    "y1": 0.9156,
+    "con": 47.0
+   },
+   {
+    "t": 89.68,
+    "txt": "CALM UN PARCHE",
+    "sc": 0.973,
+    "x0": 0.1889,
+    "y0": 0.6672,
+    "x1": 0.7889,
+    "y1": 0.7016,
+    "con": 253.0
+   },
+   {
+    "t": 89.68,
+    "txt": "DISCRETO",
+    "sc": 0.993,
+    "x0": 0.3306,
+    "y0": 0.7016,
+    "x1": 0.6694,
+    "y1": 0.7406,
+    "con": 253.0
+   },
+   {
+    "t": 91.19,
+    "txt": "DETR&S DE LA OREJA",
+    "sc": 0.929,
+    "x0": 0.1444,
+    "y0": 0.6656,
+    "x1": 0.8556,
+    "y1": 0.7031,
+    "con": 252.0
+   },
+   {
+    "t": 91.19,
+    "txt": "QUE",
+    "sc": 0.996,
+    "x0": 0.425,
+    "y0": 0.7,
+    "x1": 0.5806,
+    "y1": 0.7422,
+    "con": 253.0
+   },
+   {
+    "t": 91.78,
+    "txt": "DETR&S DE LA OREJA",
+    "sc": 0.902,
+    "x0": 0.1444,
+    "y0": 0.6641,
+    "x1": 0.8583,
+    "y1": 0.7047,
+    "con": 252.0
+   },
+   {
+    "t": 91.78,
+    "txt": "QUE",
+    "sc": 0.996,
+    "x0": 0.4278,
+    "y0": 0.7016,
+    "x1": 0.5778,
+    "y1": 0.7406,
+    "con": 254.6
+   },
+   {
+    "t": 97.88,
+    "txt": "XINGOBILOBA",
+    "sc": 0.995,
+    "x0": 0.2528,
+    "y0": 0.6484,
+    "x1": 0.7222,
+    "y1": 0.6844,
+    "con": 252.0
+   },
+   {
+    "t": 97.88,
+    "txt": "BIMPOSETINO",
+    "sc": 0.996,
+    "x0": 0.2611,
+    "y0": 0.6875,
+    "x1": 0.7167,
+    "y1": 0.7188,
+    "con": 252.1
+   },
+   {
+    "t": 97.88,
+    "txt": "MAGNESIO Y ZINC",
+    "sc": 0.963,
+    "x0": 0.1917,
+    "y0": 0.7203,
+    "x1": 0.8111,
+    "y1": 0.7578,
+    "con": 252.0
+   },
+   {
+    "t": 103.92,
+    "txt": "LA RELAJACI6N",
+    "sc": 0.946,
+    "x0": 0.2389,
+    "y0": 0.6656,
+    "x1": 0.7667,
+    "y1": 0.7031,
+    "con": 252.0
+   },
+   {
+    "t": 103.92,
+    "txt": "AUDITIVA",
+    "sc": 0.993,
+    "x0": 0.3417,
+    "y0": 0.7016,
+    "x1": 0.6583,
+    "y1": 0.7406,
+    "con": 252.0
+   },
+   {
+    "t": 105.98,
+    "txt": "SUPLEMENTOS QUE",
+    "sc": 0.967,
+    "x0": 0.1639,
+    "y0": 0.6641,
+    "x1": 0.8167,
+    "y1": 0.7047,
+    "con": 250.0
+   },
+   {
+    "t": 105.98,
+    "txt": "SOLO",
+    "sc": 0.995,
+    "x0": 0.3972,
+    "y0": 0.7031,
+    "x1": 0.6028,
+    "y1": 0.7406,
+    "con": 250.0
+   },
+   {
+    "t": 108.42,
+    "txt": "DEBEN USARSE PARA",
+    "sc": 0.961,
+    "x0": 0.15,
+    "y0": 0.6625,
+    "x1": 0.8528,
+    "y1": 0.7047,
+    "con": 251.0
+   },
+   {
+    "t": 108.42,
+    "txt": "TODA",
+    "sc": 0.993,
+    "x0": 0.4,
+    "y0": 0.7016,
+    "x1": 0.6,
+    "y1": 0.7422,
+    "con": 252.0
+   },
+   {
+    "t": 110.42,
+    "txt": "ACTA DIRECTAMENTE",
+    "sc": 0.976,
+    "x0": 0.1167,
+    "y0": 0.6672,
+    "x1": 0.8639,
+    "y1": 0.7031,
+    "con": 252.0
+   },
+   {
+    "t": 110.42,
+    "txt": "SOBRELOS",
+    "sc": 0.994,
+    "x0": 0.3083,
+    "y0": 0.7047,
+    "x1": 0.6917,
+    "y1": 0.7391,
+    "con": 255.0
+   },
+   {
+    "t": 114.92,
+    "txt": "LA IRRITACI6N DELOi",
+    "sc": 0.896,
+    "x0": 0.15,
+    "y0": 0.6625,
+    "x1": 0.8778,
+    "y1": 0.7063,
+    "con": 248.0
+   },
+   {
+    "t": 114.92,
+    "txt": "DO",
+    "sc": 0.985,
+    "x0": 0.4444,
+    "y0": 0.7047,
+    "x1": 0.5556,
+    "y1": 0.7422,
+    "con": 251.0
+   },
+   {
+    "t": 116.33,
+    "txt": "A MEJORAR ELFLUJO",
+    "sc": 0.945,
+    "x0": 0.1306,
+    "y0": 0.6844,
+    "x1": 0.8694,
+    "y1": 0.7203,
+    "con": 251.0
+   },
+   {
+    "t": 118.75,
+    "txt": "YA CALMAR",
+    "sc": 0.96,
+    "x0": 0.2806,
+    "y0": 0.6813,
+    "x1": 0.725,
+    "y1": 0.7234,
+    "con": 245.0
+   },
+   {
+    "t": 122.62,
+    "txt": "Tinicalm",
+    "sc": 0.987,
+    "x0": 0.275,
+    "y0": 0.3016,
+    "x1": 0.7167,
+    "y1": 0.3688,
+    "con": 128.0
+   },
+   {
+    "t": 122.62,
+    "txt": "byFloravance",
+    "sc": 0.984,
+    "x0": 0.4972,
+    "y0": 0.3641,
+    "x1": 0.7139,
+    "y1": 0.3891,
+    "con": 85.0
+   },
+   {
+    "t": 122.62,
+    "txt": "12Piezas",
+    "sc": 0.938,
+    "x0": 0.6056,
+    "y0": 0.5828,
+    "x1": 0.7194,
+    "y1": 0.6031,
+    "con": 99.5
+   },
+   {
+    "t": 122.62,
+    "txt": "FANTASMA TINI CALM",
+    "sc": 0.973,
+    "x0": 0.1167,
+    "y0": 0.6656,
+    "x1": 0.8611,
+    "y1": 0.7031,
+    "con": 252.0
+   },
+   {
+    "t": 122.62,
+    "txt": "ES SIMPLE",
+    "sc": 0.953,
+    "x0": 0.3278,
+    "y0": 0.7031,
+    "x1": 0.675,
+    "y1": 0.7391,
+    "con": 253.0
+   },
+   {
+    "t": 125.08,
+    "txt": "GENERA DEPENDENCIA",
+    "sc": 0.981,
+    "x0": 0.1306,
+    "y0": 0.6656,
+    "x1": 0.875,
+    "y1": 0.7031,
+    "con": 254.0
+   },
+   {
+    "t": 125.08,
+    "txt": "YLO MEJOR",
+    "sc": 0.942,
+    "x0": 0.2833,
+    "y0": 0.7031,
+    "x1": 0.7167,
+    "y1": 0.7391,
+    "con": 255.0
+   },
+   {
+    "t": 127.45,
+    "txt": "PUEDES USARLO",
+    "sc": 0.968,
+    "x0": 0.2167,
+    "y0": 0.6656,
+    "x1": 0.7611,
+    "y1": 0.7016,
+    "con": 254.0
+   },
+   {
+    "t": 127.45,
+    "txt": "MIENTRAS TRABAJAS",
+    "sc": 0.964,
+    "x0": 0.1472,
+    "y0": 0.7,
+    "x1": 0.8556,
+    "y1": 0.7406,
+    "con": 253.0
+   },
+   {
+    "t": 132.0,
+    "txt": "QUELOAPLICAS",
+    "sc": 0.99,
+    "x0": 0.2333,
+    "y0": 0.6844,
+    "x1": 0.8,
+    "y1": 0.7203,
+    "con": 252.0
+   },
+   {
+    "t": 134.12,
+    "txt": "Tinicalm",
+    "sc": 0.975,
+    "x0": 0.3111,
+    "y0": 0.6125,
+    "x1": 0.5444,
+    "y1": 0.6547,
+    "con": 96.0
+   },
+   {
+    "t": 134.12,
+    "txt": "ESE FORO QUE SEA",
+    "sc": 0.948,
+    "x0": 0.175,
+    "y0": 0.6844,
+    "x1": 0.8278,
+    "y1": 0.7219,
+    "con": 253.0
+   },
+   {
+    "t": 137.18,
+    "txt": "TINI CALM HOY MISMO",
+    "sc": 0.897,
+    "x0": 0.1111,
+    "y0": 0.6844,
+    "x1": 0.8917,
+    "y1": 0.7219,
+    "con": 254.0
+   },
+   {
+    "t": 139.4,
+    "txt": "SI NO TE CONVENCE",
+    "sc": 0.955,
+    "x0": 0.1556,
+    "y0": 0.6844,
+    "x1": 0.8472,
+    "y1": 0.7203,
+    "con": 252.0
+   },
+   {
+    "t": 140.15,
+    "txt": "Tinicalm",
+    "sc": 0.986,
+    "x0": 0.2306,
+    "y0": 0.2797,
+    "x1": 0.7806,
+    "y1": 0.375,
+    "con": 149.0
+   },
+   {
+    "t": 140.15,
+    "txt": "by Floravance",
+    "sc": 0.967,
+    "x0": 0.5083,
+    "y0": 0.3641,
+    "x1": 0.7722,
+    "y1": 0.3922,
+    "con": 114.0
+   },
+   {
+    "t": 140.15,
+    "txt": "12Piezas",
+    "sc": 0.977,
+    "x0": 0.6306,
+    "y0": 0.6297,
+    "x1": 0.775,
+    "y1": 0.6547,
+    "con": 110.0
+   },
+   {
+    "t": 140.15,
+    "txt": "TE",
+    "sc": 0.997,
+    "x0": 0.1639,
+    "y0": 0.6672,
+    "x1": 0.2472,
+    "y1": 0.7016,
+    "con": 250.0
+   },
+   {
+    "t": 140.15,
+    "txt": "DEVOLVEMOS TU",
+    "sc": 0.956,
+    "x0": 0.2556,
+    "y0": 0.6656,
+    "x1": 0.8444,
+    "y1": 0.7031,
+    "con": 254.0
+   },
+   {
+    "t": 140.15,
+    "txt": "Efectivo",
+    "sc": 0.75,
+    "x0": 0.2472,
+    "y0": 0.7047,
+    "x1": 0.3694,
+    "y1": 0.7266,
+    "con": 49.0
+   },
+   {
+    "t": 140.15,
+    "txt": "DINERO",
+    "sc": 0.995,
+    "x0": 0.3722,
+    "y0": 0.7047,
+    "x1": 0.625,
+    "y1": 0.7406,
+    "con": 253.0
+   },
+   {
+    "t": 140.15,
+    "txt": "Dr",
+    "sc": 0.665,
+    "x0": 0.6861,
+    "y0": 0.7047,
+    "x1": 0.7278,
+    "y1": 0.725,
+    "con": 48.6
+   },
+   {
+    "t": 140.15,
+    "txt": "y Segura",
+    "sc": 0.858,
+    "x0": 0.2444,
+    "y0": 0.725,
+    "x1": 0.3694,
+    "y1": 0.7438,
+    "con": 59.1
+   },
+   {
+    "t": 144.28,
+    "txt": "Recupera",
+    "sc": 0.992,
+    "x0": 0.1111,
+    "y0": 0.1781,
+    "x1": 0.9222,
+    "y1": 0.3594,
+    "con": 178.0
+   },
+   {
+    "t": 144.28,
+    "txt": "sil",
+    "sc": 0.936,
+    "x0": 0.1139,
+    "y0": 0.3063,
+    "x1": 0.4472,
+    "y1": 0.4703,
+    "con": 177.0
+   },
+   {
+    "t": 144.28,
+    "txt": "tu",
+    "sc": 0.967,
+    "x0": 0.425,
+    "y0": 0.3156,
+    "x1": 0.5139,
+    "y1": 0.3516,
+    "con": 133.8
+   },
+   {
+    "t": 144.28,
+    "txt": "lencio",
+    "sc": 0.885,
+    "x0": 0.3333,
+    "y0": 0.3406,
+    "x1": 0.9056,
+    "y1": 0.4656,
+    "con": 169.0
+   },
+   {
+    "t": 144.28,
+    "txt": "Tinicalm",
+    "sc": 0.987,
+    "x0": 0.3611,
+    "y0": 0.4625,
+    "x1": 0.6389,
+    "y1": 0.5141,
+    "con": 172.0
+   },
+   {
+    "t": 144.28,
+    "txt": "Garantiade30 dias",
+    "sc": 0.973,
+    "x0": 0.3556,
+    "y0": 0.7562,
+    "x1": 0.725,
+    "y1": 0.7812,
+    "con": 196.0
+   },
+   {
+    "t": 144.28,
+    "txt": "Compra2unidadesy",
+    "sc": 0.995,
+    "x0": 0.3556,
+    "y0": 0.7984,
+    "x1": 0.7444,
+    "y1": 0.8281,
+    "con": 181.0
+   },
+   {
+    "t": 144.28,
+    "txt": "llevatela tercera gratis",
+    "sc": 0.956,
+    "x0": 0.3528,
+    "y0": 0.8266,
+    "x1": 0.775,
+    "y1": 0.8562,
+    "con": 187.0
+   },
+   {
+    "t": 144.28,
+    "txt": "Envio gratis",
+    "sc": 0.972,
+    "x0": 0.3528,
+    "y0": 0.8625,
+    "x1": 0.5861,
+    "y1": 0.8953,
+    "con": 174.0
+   }
+  ]
+ },
+ "_meta_eventos": "eventos_video.py + fusionar_eventos.py (determinista; OCR de pocos cuadros)"
+}

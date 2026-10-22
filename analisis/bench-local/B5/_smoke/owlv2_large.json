@@ -1,0 +1,34 @@
+{
+ "etapa": "B5",
+ "candidato": "owlv2_large",
+ "fecha": "2026-10-14",
+ "puntaje": 0.5,
+ "metrica": "recall con IoU>=0,5 (cuadros con forma dibujada)",
+ "sentido": "mayor",
+ "n": 2,
+ "detalle": {
+  "recall_iou50": 0.5,
+  "iou_medio": 0.487,
+  "falsos_positivos_en_sin_forma": null,
+  "por_forma": {
+   "flecha": 0.0,
+   "circulo": 1.0
+  },
+  "umbral": 0.15
+ },
+ "info": {},
+ "s_por_fila": 0.9,
+ "segundos_total": 1.8,
+ "segundos_carga": 8.8,
+ "version": {
+  "python": "3.12.8",
+  "torch": "2.6.0+cu124",
+  "transformers": "5.19.0"
+ },
+ "estado": "ok",
+ "comando": "python.exe scripts/analisis/bench_adaptadores.py owlv2_large B5 --n 2",
+ "vram_pico_gb": 2.32,
+ "rss_proceso_pico_gb": 2.25,
+ "filas": "owlv2_large_filas.json",
+ "gb_disco": 1.63
+}

@@ -1,0 +1,17 @@
+# pip freeze de .venv-matanyone ANTES de MobileSAM (09-10). Una regla de la casa impide volcar el freeze completo desde el shell;
+# acá van los pines que importan. Lista completa (310 paquetes) = `.venv-matanyone/env/Scripts/python -m pip freeze`.
+torch==2.6.0+cu124
+torchvision==0.21.0+cu124
+timm==1.0.26
+ultralytics==8.3.70
+sam2==1.1.0
+numpy==2.4.6
+scipy==1.18.1
+opencv-python==4.11.0.86
+opencv-contrib-python==5.0.0.93
+opencv-python-headless==5.0.0.93
+mediapipe==1.0.1
+rembg==2.0.76
+-e matanyone2 @ 0079197
+# DECISION: NO se instala nada por pip. ultralytics 8.3.70 ya trae `ultralytics.models.sam.build.build_mobile_sam`
+# (clase SAM("mobile_sam.pt"), usa timm 1.0.26 ya instalado). Sólo hay que bajar los PESOS mobile_sam.pt (Apache-2.0, ~40 MB).

@@ -1,0 +1,315 @@
+{
+ "clasif": [
+  {
+   "t0": 0.0,
+   "t1": 2.133,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "habla y no cambia contra el a-roll (cov 0.07)",
+   "_hablando": true,
+   "_combo": 1.3735695779323578
+  },
+  {
+   "t0": 2.133,
+   "t1": 6.1,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "cambia 0.13: otro plano entero",
+   "_hablando": true,
+   "_combo": 1.4284530356526375
+  },
+  {
+   "t0": 6.1,
+   "t1": 9.43,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "cambia 0.18: otro plano entero",
+   "_hablando": true,
+   "_combo": 1.3981274664402008
+  },
+  {
+   "t0": 9.43,
+   "t1": 13.93,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.508,
+    0.563,
+    1.0,
+    1.0
+   ],
+   "_razon": "persona chica pegada abajo-costado con otra figura mayor y el a-roll del video",
+   "_hablando": false,
+   "_combo": 0.3272596802562475
+  },
+  {
+   "t0": 13.93,
+   "t1": 17.17,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "cambia 0.16: otro plano entero",
+   "_hablando": true,
+   "_combo": 1.621835470199585
+  },
+  {
+   "t0": 17.17,
+   "t1": 21.3,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "cambia 0.11: otro plano entero",
+   "_hablando": true,
+   "_combo": 1.4682031124830246
+  },
+  {
+   "t0": 21.3,
+   "t1": 23.5,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.458,
+    0.562,
+    1.0,
+    1.0
+   ],
+   "_razon": "persona chica pegada abajo-costado con otra figura mayor y el a-roll del video",
+   "_hablando": true,
+   "_combo": 1.0520249009132385
+  },
+  {
+   "t0": 23.5,
+   "t1": 25.0,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "cambia 0.11: otro plano entero",
+   "_hablando": true,
+   "_combo": 0.9902266710996628
+  },
+  {
+   "t0": 25.0,
+   "t1": 29.27,
+   "quien": "broll",
+   "composicion": "insert",
+   "costura": null,
+   "caja": [
+    0.281,
+    0.0,
+    0.941,
+    0.988
+   ],
+   "_razon": "recuadro con margenes x 0.28-0.94 y 0.00-0.99",
+   "_hablando": true,
+   "_combo": 1.4556516408920288
+  },
+  {
+   "t0": 29.27,
+   "t1": 34.33,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "habla y no cambia contra el a-roll (cov 0.04)",
+   "_hablando": true,
+   "_combo": 1.647152841091156
+  },
+  {
+   "t0": 34.33,
+   "t1": 37.8,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.405,
+    0.563,
+    1.0,
+    1.0
+   ],
+   "_razon": "persona chica pegada abajo-costado con otra figura mayor y el a-roll del video",
+   "_hablando": true,
+   "_combo": 1.592262327671051
+  },
+  {
+   "t0": 37.8,
+   "t1": 40.3,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.513,
+    0.562,
+    1.0,
+    1.0
+   ],
+   "_razon": "persona chica pegada abajo-costado con otra figura mayor y el a-roll del video",
+   "_hablando": true,
+   "_combo": 1.4892016649246216
+  },
+  {
+   "t0": 40.3,
+   "t1": 43.07,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.521,
+    0.563,
+    1.0,
+    1.0
+   ],
+   "_razon": "persona chica pegada abajo-costado con otra figura mayor y el a-roll del video",
+   "_hablando": true,
+   "_combo": 1.5595956295728683
+  },
+  {
+   "t0": 43.07,
+   "t1": 46.0,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "cambia 0.09: otro plano entero",
+   "_hablando": true,
+   "_combo": 1.224330298602581
+  },
+  {
+   "t0": 46.0,
+   "t1": 51.07,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "habla y no cambia contra el a-roll (cov 0.06)",
+   "_hablando": true,
+   "_combo": 1.5052942335605621
+  },
+  {
+   "t0": 51.07,
+   "t1": 54.27,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "cambia 0.14: otro plano entero",
+   "_hablando": true,
+   "_combo": 1.392350122332573
+  },
+  {
+   "t0": 54.27,
+   "t1": 57.7,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.509,
+    0.562,
+    1.0,
+    1.0
+   ],
+   "_razon": "persona chica pegada abajo-costado con otra figura mayor y el a-roll del video",
+   "_hablando": true,
+   "_combo": 0.8908815979957581
+  },
+  {
+   "t0": 57.7,
+   "t1": 61.9,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "habla y no cambia contra el a-roll (cov 0.07)",
+   "_hablando": true,
+   "_combo": 1.5270778685808182
+  },
+  {
+   "t0": 61.9,
+   "t1": 64.4,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.507,
+    0.56,
+    1.0,
+    1.0
+   ],
+   "_razon": "persona chica pegada abajo-costado con otra figura mayor y el a-roll del video",
+   "_hablando": true,
+   "_combo": 1.121249407529831
+  },
+  {
+   "t0": 64.4,
+   "t1": 67.63,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.509,
+    0.567,
+    1.0,
+    1.0
+   ],
+   "_razon": "persona chica pegada abajo-costado con otra figura mayor y el a-roll del video",
+   "_hablando": true,
+   "_combo": 1.2775042802095413
+  },
+  {
+   "t0": 67.63,
+   "t1": 73.7,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.508,
+    0.561,
+    1.0,
+    1.0
+   ],
+   "_razon": "persona chica pegada abajo-costado con otra figura mayor y el a-roll del video",
+   "_hablando": false,
+   "_combo": 0.41332923900336027
+  },
+  {
+   "t0": 73.7,
+   "t1": 76.83,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.51,
+    0.564,
+    1.0,
+    1.0
+   ],
+   "_razon": "persona chica pegada abajo-costado con otra figura mayor y el a-roll del video",
+   "_hablando": true,
+   "_combo": 1.35450080037117
+  },
+  {
+   "t0": 76.83,
+   "t1": 79.804104,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "cambia 0.14: otro plano entero",
+   "_hablando": true,
+   "_combo": 1.23947411775589
+  }
+ ],
+ "n_planos": 23,
+ "boca_contra": "voz_aislada",
+ "placas_unidas": []
+}

@@ -1,0 +1,16 @@
+{
+  "fecha": "20-10",
+  "quien": "Leandro",
+  "cita": "necesito SI O SI, se registren los tiempos de CADA PROCESO en la proxima renovada",
+  "reglas_archivo": "reglas/SISTEMA-Y-PROTOCOLO.md",
+  "reglas_seccion": "## Tiempos de cada proceso (registro automático)",
+  "reglas_texto": "20-10 Leandro: los tiempos de CADA PROCESO se registran SÍ O SÍ, sin depender de nadie. (1) Recordatorio automático `.claude/hooks/registro_tiempos.py` (PreToolUse/PostToolUse Bash|PowerShell + SubagentStop) → `analisis/_tiempos/procesos.jsonl`: cada comando del coordinador y de los agentes (tanda, pieza, proceso, seg) y cada agente entero con su [TAREA]. (2) `editar.py` → `<tanda>/_logs/_tiempos_pasos.jsonl`: cada paso interno (build, subs, cartel, fx, cierre…). Informe: `python scripts/estado/tiempos_procesos.py <T> --md` (→ `<tanda>/_TIEMPOS-PROCESOS.md`); se corre al entregar la ÚLTIMA pieza junto a `costo_edicion_tanda.py --cerrar` y se le pasa a Leandro. Para que la pieza se atribuya bien, el comando o el [TAREA: …] del agente nombra la tanda y la pieza (ya es protocolo). Tandas anteriores (H59/H60): `--transcripts <AAAA-MM-DD>`. `tiempos_founder.py --marca` queda sólo para pasos MANUALES (esperas de Leandro).",
+  "skills": ["renovacion"],
+  "skill_texto": "20-10 Leandro: los tiempos de CADA PROCESO se registran solos (recordatorio automático `registro_tiempos.py` + `editar.py` → `_tiempos_pasos.jsonl`). Al entregar la ÚLTIMA pieza: `python scripts/estado/tiempos_procesos.py <T> --md` y pasárselo a Leandro junto al costo. Detalle: reglas/SISTEMA-Y-PROTOCOLO.md § Tiempos de cada proceso.",
+  "recordatorio": "Tiempos de CADA PROCESO se registran solos (20-10); al entregar la última pieza: `tiempos_procesos.py <T> --md` → a Leandro con el costo.",
+  "imprevisto": {
+    "sintoma": "No hay tiempos por paso de una tanda (`_tiempos.jsonl` vacío, logs de `_logs/` pisados y sin hora)",
+    "causa": "H59/H60: el registro dependía de `tiempos_founder.py --marca` a mano",
+    "accion": "registro automático (`registro_tiempos.py` + editar.py `_tiempos_pasos.jsonl`); informe `tiempos_procesos.py <T> --md`; tandas viejas `--transcripts <día>`"
+  }
+}

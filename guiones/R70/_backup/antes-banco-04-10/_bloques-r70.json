@@ -1,0 +1,121 @@
+{
+  "notas": [
+    "Doc de bloques de **R70** (RENOVADA 5 · G1-G6 · UGC con IA · videos visuales). Texto **verbatim** del `.docx` del cliente: **G1, G3 y G6 SIN voz** (textos en pantalla + música de su referencia); **G2, G4 y G5 CON voz**, cortada en bloques de **8 s** (formato silencio).",
+    "⚠ **Las 6 referencias son de la competencia (parche Tinicalm by Floravance):** en ningún prompt va el parche, el sobre ni el gesto de pegarlo detrás de la oreja — el producto es siempre el **frasco de gotero Mentra**. Fuera también el botón «Pídelo en Floravance.com» y «solo disponible en FLORAVANCE.COM».",
+    "Planos, tiempos y estilo de cada referencia: la AUDITORÍA 02-10 (`Downloads/R70/_referencias/_auditoria/Gn.md`), que manda sobre el análisis del sistema (`_analisis/Gn.md`). Todos los cortes de las 6 son SECOS; ninguna lleva transiciones.",
+    "Fuera de la referencia: toda escena de NOCHE (la cama pasa a siesta de día; la cámara de seguridad B/N, a cortinas cerradas de día) y el sendero exterior de G1 (pasa a un pasillo de la casa con plantas)."
+  ],
+  "broll_files": [
+    "_raw/broll-planos.json"
+  ],
+  "broll": [],
+  "creativos": {
+    "1": {
+      "titulo": "1 · de G1 — \"Tiré a la basura todo lo que usaba\" (sin voz, textos en pantalla)",
+      "genero": "MALE",
+      "edad": 60,
+      "winner": "G1",
+      "nota": "Referencia `G1`: **SIN voz** (el cliente: «solo texto en pantalla»). 7 planos a pantalla completa, cortes SECOS: médico con la banda de luz roja y el frasco · imagen fundida gotero + oído en 3D · cabeza translúcida en 3D · siesta · camina feliz · el frasco en el living · endcard animada. Un texto del cliente por plano, con el estilo de G1 (Poppins negrita blanca, contorno negro, sin caja, altura que cambia por plano).",
+      "raw_file": "_raw/c1-planos.md",
+      "raw": ""
+    },
+    "2": {
+      "titulo": "2 · de G2 — Testimonio + Día 30 (cámara de seguridad → selfie en la cocina)",
+      "generacion": "silencio",
+      "clip_s": 8,
+      "genero": "MALE",
+      "edad": 45,
+      "imagenes": [
+        [
+          "Cocina",
+          "madre",
+          "ugc, iphone selfie shot. Hombre argentino 45 años, camiseta gris, de pie en su cocina, mira a cámara, aliviado y contento, taza de café en la mano. Luz de día. Plano medio corto. no text."
+        ]
+      ],
+      "mapa": {
+        "DOLOR + PRUEBA": 0,
+        "PRODUCTO + OFERTA": 0
+      },
+      "selfie": ["Cocina"],
+      "objeto_en_mano": true,
+      "_objeto_en_mano": "G2 (auditoría 02-10): en el a-roll de la cocina sostiene una TAZA DE CAFÉ toda la toma (el subtítulo va sobre la mano y la taza) → va en la imagen. El frasco aparece en las selfies mudas (c2-P07/P08), que es donde la ref muestra el producto.",
+      "winner": "G2",
+      "nota": "Referencia `G2` (auditoría 02-10, manda sobre el análisis que la dio toda VO): 0-23,3 s b-roll MUDO con carteles (6 planos de cámara de seguridad B/N, de NOCHE en la ref → cortinas cerradas de día; selfies con el producto); **23,3-33,4 s el mismo hombre HABLA en selfie, de pie en la cocina con una taza de café** (es la VOZ del cliente: los dos bloques); endcard 33,4-42,1 s. **Subtítulo** sólo sobre el a-roll: CAJA BLANCA redondeada con texto NEGRO en minúscula, 1-2 líneas, por frase (sin karaoke), altura FIJA y≈0,77 (sobre la mano y la taza, nunca sobre la cara). **Carteles** (texto del cliente): blancos, fuente tipo TikTok sin negrita, sombra suave, sin caja, 2-3 líneas centradas, y 0,21-0,35, uno por plano y entran con el corte. Cortes SECOS. Música de G2 (tensa → cálida).",
+      "relleno": {
+        "DOLOR + PRUEBA": "Así es.",
+        "PRODUCTO + OFERTA": "Esto lo tendría que saber todo el mundo. Es una de esas cosas que conviene saber. Es un punto clave."
+      }
+    },
+    "3": {
+      "titulo": "3 · de G3 — POV en el avión (sin voz, textos en pantalla)",
+      "genero": "FEMALE",
+      "edad": 50,
+      "winner": "G3",
+      "nota": "Referencia `G3`: **SIN voz**. 5 planos de VIDEO dentro de un avión (de día), cortes SECOS, ritmo ágil (~2 s por plano), sin endcard: el CTA va en el texto del último plano. Textos del cliente blancos finos con sombra, sin caja.",
+      "raw_file": "_raw/c3-planos.md",
+      "raw": ""
+    },
+    "4": {
+      "titulo": "4 · de G4 — «Si tenés un zumbido en el oído, mirá esto» (médico + noches tranquilas)",
+      "generacion": "silencio",
+      "clip_s": 8,
+      "genero": "MALE",
+      "edad": 58,
+      "imagen": "Consulta",
+      "prompt": "ugc, iphone shot. Médico argentino 58 años, canoso, bata blanca, sentado frente a un paciente de camisa amarilla de espaldas, le muestra un frasco de gotero Mentra; mira al paciente, no mira a cámara, tranquilo. Láminas del oído. Plano medio.",
+      "objeto_en_mano": true,
+      "_objeto_en_mano": "G4 (auditoría 02-10): el doctor le muestra el producto al paciente desde el arranque (en la ref el sobre y el parche) → el frasco Mentra en la mano desde la imagen (en réplica el frasco aparece cuando la ref lo muestra, Leandro 02-10). Sin «no text» (le borra la etiqueta).",
+      "winner": "G4",
+      "nota": "Referencia `G4` (auditoría 02-10): **el médico le HABLA al paciente, no a cámara** (en la ref, el único subtítulo es lo que él dice en ese plano) → la VOZ del cliente es SU bloque, 0-4,05 s. Después, mudos: el hombre en el sillón (4,05-7,43) · la pareja que duerme, FOTO casi quieta (7,43-10,85) · endcard 10,85-18,6. **Cartel del hook** (texto del cliente, estilo de G4): «SI TENÉS UN ZUMBIDO EN EL OÍDO, MIRÁ ESTO…» blanco negrita con contorno negro, sin caja, 2 líneas, arriba (y≈0,22, x 10-90 %), 0-4,05 s. **Subtítulo** de la voz: CAJA BLANCA redondeada, texto NEGRO en minúscula, por frase, abajo y≈0,78, sólo en el plano 1 (sin tapar la cara del médico). Cartel en lista sobre la pareja. Cortes SECOS. Música de G4 (calma).",
+      "senalar": {},
+      "relleno": {
+        "PRODUCTO": "Esto lo tendría que saber todo el mundo. Mirá lo que te estoy diciendo."
+      }
+    },
+    "5": {
+      "titulo": "5 · de G5 — Testimonio «si escuchás pitidos, necesitás esto» (selfie)",
+      "generacion": "silencio",
+      "clip_s": 8,
+      "genero": "MALE",
+      "edad": 58,
+      "imagenes": [
+        [
+          "Selfie",
+          "madre",
+          "ugc, iphone selfie shot. Hombre argentino 58 años, remera amarilla, sentado en su living, pared turquesa con un cuadro; mira a cámara, ojos entrecerrados de molestia, otro celular junto a la oreja. Luz cálida. Plano cercano. no text."
+        ],
+        [
+          "SelfieFrasco",
+          "derivada",
+          "Sobre «Selfie»: mismo hombre, mismo encuadre y misma luz; ya sin el celular, sostiene un frasco de gotero Mentra cerrado a la altura del pecho, mira a cámara, sereno."
+        ]
+      ],
+      "mapa": {
+        "HOOK": 0,
+        "PRODUCTO": 1
+      },
+      "selfie": ["Selfie", "SelfieFrasco"],
+      "objeto_en_mano": true,
+      "_objeto_en_mano": "G5 (auditoría 02-10): plano 1 con un CELULAR junto a la oreja (la demo del pitido) → en la madre; plano 2 (4,07 s) muestra el producto → el frasco Mentra desde el bloque 2, en la derivada (sin «no text»).",
+      "winner": "G5",
+      "nota": "Referencia `G5` (auditoría 02-10): **selfie, HABLA a cámara** en 0-6,0 y 8,97-11,1 s; b-roll en 6,0-8,97 (el macro del parche → 3D sublingual del banco) y 11,1-15,18 (relajado en el sillón). Sin endcard: el CTA va en cartel. **En «¿Escuchás esto?» suena el pitido desde el celular** (SFX sutil de pitido agudo, ~1,5 s, bajo la voz). **Cartel del hook** (cliente): «Si escuchás pitidos y zumbidos en el oído, necesitás esto…» + dos emojis (👂 y 💧, en la ref oreja y parche), blanco con contorno negro, sin caja, 2 líneas, arriba (y 22-32 %), FIJO de 0 a 11,1 s. **Subtítulo** de la voz: CAJA BLANCA redondeada con texto NEGRO, 1-2 líneas, por frase, y≈0,77 fija, 0-11,1 s. Desde 11,1: «Tocá el botón de MÁS INFORMACIÓN y conseguí los tuyos.» (blanco contorno negro, 3 líneas, y 22-35 %) y ya sin subtítulo. Cortes SECOS (el de 4,07 es el salto a la derivada con el frasco). Música de G5.",
+      "relleno": {
+        "HOOK": "Esto lo tendría que saber todo el mundo. Es una de esas cosas que conviene saber. Tal cual.",
+        "PRODUCTO": "Y te lo digo con conocimiento de causa. Así de simple."
+      }
+    },
+    "6": {
+      "titulo": "6 · de G6 — \"Lo que me ayudó después de años\" + Día 30 (sin voz, textos en pantalla)",
+      "genero": "MALE",
+      "edad": 65,
+      "winner": "G6",
+      "nota": "Referencia `G6`: **SIN voz**. 3 planos de VIDEO + endcard animada, cortes SECOS. Casi el mismo video que G4 (c4): otro médico, otro sillón, otra pareja.",
+      "raw_file": "_raw/c6-planos.md",
+      "raw": ""
+    }
+  },
+  "notas_final": [
+    "**Qué se genera:** c1 6 VIDEO + 1 IMAGEN · c2 2 bloques a-roll + 7 VIDEO (3 de ellos derivadas de la cámara de seguridad) + 1 IMAGEN · c3 5 VIDEO · c4 1 bloque a-roll + 1 VIDEO + 2 IMAGEN · c5 2 bloques a-roll + 1 VIDEO (+1 del banco) · c6 3 VIDEO + 1 IMAGEN.",
+    "**Edición:** cortes SECOS en las 6 (`fx --every 0 --solo-apertura`), música de SU referencia (`Downloads/R70/_referencias/_musica.json`), carteles y subtítulo con el estilo de su referencia; las endcards se animan en edición."
+  ]
+}

@@ -1,0 +1,301 @@
+{
+ "ref": "R68-jj1",
+ "dur_s": 333.39,
+ "auditado_hasta_s": 68.0,
+ "planos": [
+  {
+   "t0": 0.0,
+   "t1": 1.63,
+   "quien": "broll",
+   "composicion": "split_h",
+   "costura": 0.58,
+   "caja": null,
+   "medio": null,
+   "bn": false,
+   "tipo_imagen": "manos",
+   "desc": "close-up manos de persona con frasco de ginkgo frente a una taza"
+  },
+  {
+   "t0": 1.63,
+   "t1": 2.87,
+   "quien": "broll",
+   "composicion": "split_h",
+   "costura": 0.58,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona",
+   "desc": "hombre con auriculares frente a laptop con ondas, penumbra"
+  },
+  {
+   "t0": 2.87,
+   "t1": 3.87,
+   "quien": "broll",
+   "composicion": "split_h",
+   "costura": 0.58,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona",
+   "desc": "primer plano de hombre calvo colocandose un audifono"
+  },
+  {
+   "t0": 3.87,
+   "t1": 5.4,
+   "quien": "broll",
+   "composicion": "insert",
+   "costura": null,
+   "caja": [
+    0.16,
+    0.51,
+    0.84,
+    0.82
+   ],
+   "medio": null,
+   "bn": false,
+   "tipo_imagen": "producto",
+   "desc": "blister y caja de betahistina en manos; medica detras ampliada ~1,35x",
+   "apertura": {
+    "tipo": "desenfoque",
+    "t": 3.87
+   }
+  },
+  {
+   "t0": 5.4,
+   "t1": 10.47,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "medica sola, lapicera en mano"
+  },
+  {
+   "t0": 10.47,
+   "t1": 14.7,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona",
+   "desc": "medica al microscopio, de perfil, anota"
+  },
+  {
+   "t0": 14.7,
+   "t1": 19.07,
+   "quien": "broll",
+   "composicion": "split_h",
+   "costura": 0.58,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona",
+   "desc": "hombre con vaso y pastillas, cocina rustica sepia"
+  },
+  {
+   "t0": 19.07,
+   "t1": 24.1,
+   "quien": "broll",
+   "composicion": "split_h",
+   "costura": 0.58,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona",
+   "desc": "la medica atendiendo a un paciente de espaldas"
+  },
+  {
+   "t0": 24.1,
+   "t1": 26.9,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "medica sola"
+  },
+  {
+   "t0": 26.9,
+   "t1": 29.4,
+   "quien": "broll",
+   "composicion": "split_h",
+   "costura": 0.58,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "manos",
+   "desc": "close-up manos de persona volcando pastillas de ginkgo"
+  },
+  {
+   "t0": 29.4,
+   "t1": 31.33,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": true,
+   "tipo_imagen": "persona",
+   "desc": "medico mayor con estetoscopio, manos entrelazadas"
+  },
+  {
+   "t0": 31.33,
+   "t1": 33.43,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": true,
+   "tipo_imagen": "manos",
+   "desc": "close-up manos de persona tecleando, cenital"
+  },
+  {
+   "t0": 33.43,
+   "t1": 37.7,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "medica sola"
+  },
+  {
+   "t0": 37.7,
+   "t1": 40.93,
+   "quien": "broll",
+   "composicion": "split_h",
+   "costura": 0.58,
+   "caja": null,
+   "medio": "video",
+   "bn": null,
+   "tipo_imagen": "persona",
+   "desc": "hombre de saco oscuro toma una pastilla; casi B/N; linea negra fina en la costura"
+  },
+  {
+   "t0": 40.93,
+   "t1": 44.8,
+   "quien": "broll",
+   "composicion": "split_h",
+   "costura": 0.58,
+   "caja": null,
+   "medio": null,
+   "bn": false,
+   "tipo_imagen": "render_3d",
+   "desc": "3D hombre con mano en la oreja, oido iluminado, fondo celeste"
+  },
+  {
+   "t0": 44.8,
+   "t1": 49.2,
+   "quien": "broll",
+   "composicion": "split_h",
+   "costura": 0.58,
+   "caja": null,
+   "medio": null,
+   "bn": false,
+   "tipo_imagen": "render_3d",
+   "desc": "3D globulos rojos con particulas doradas"
+  },
+  {
+   "t0": 49.2,
+   "t1": 53.13,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": null,
+   "bn": false,
+   "tipo_imagen": "render_3d",
+   "desc": "3D celula ciliada con descargas electricas"
+  },
+  {
+   "t0": 53.13,
+   "t1": 56.07,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "medica sola"
+  },
+  {
+   "t0": 56.07,
+   "t1": 61.13,
+   "quien": "broll",
+   "composicion": "split_h",
+   "costura": 0.58,
+   "caja": null,
+   "medio": null,
+   "bn": false,
+   "tipo_imagen": "render_3d",
+   "desc": "3D estomago e higado, particula luminosa que viaja"
+  },
+  {
+   "t0": 61.13,
+   "t1": 66.2,
+   "quien": "broll",
+   "composicion": "apilado",
+   "costura": null,
+   "caja": null,
+   "medio": null,
+   "bn": false,
+   "tipo_imagen": "render_3d",
+   "desc": "dos b-rolls apilados: pastilla en jugo gastrico / fibras nerviosas rojas; la medica no se ve",
+   "estilo": "medico"
+  },
+  {
+   "t0": 66.2,
+   "t1": 333.39,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "medica sola hasta el final (una toma, sin cortes)"
+  }
+ ],
+ "transiciones": [],
+ "cortes_falsos_scene": [
+  [
+   3.88,
+   3.95
+  ]
+ ],
+ "overlays": [],
+ "subtitulo": {
+  "hay": true,
+  "estilo": "caja_blanca_texto_negro",
+  "color_caja": "blanco",
+  "mayusculas": false,
+  "karaoke": false,
+  "y_centro": 0.59,
+  "altura_fija": true,
+  "nota": "caja blanca esquinas redondeadas, texto negro minuscula, 1-2 lineas, ancho <=85 %, y 58-60 % siempre igual (cae sobre la costura en los split)"
+ },
+ "musica": false,
+ "estructura": {
+  "broll_hasta_s": 66.2,
+  "pct_persona_sola": 0.85
+ },
+ "no_determinado": [
+  "plano 1 (frasco/taza) y blister del plano 4: foto o video de movimiento minimo",
+  "reinicio o corte del clip de arriba a ~62,6 s",
+  "costura exacta del plano 20 (dos b-rolls apilados, se dijo 50/50)",
+  "medio (foto/video) de los 3D de los planos 15,16,17,19,20: la auditoria no lo dice",
+  "plano 14: 'casi B/N' -> bn null",
+  "t0 del insert (plano 4): la auditoria dice ~4,0 (apertura 3,87-4,0); aqui 3,87 y la apertura va en transiciones",
+  "solo auditado 0-68 s; despues medica sola en una toma"
+ ]
+}

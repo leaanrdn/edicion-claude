@@ -1,0 +1,11 @@
+{
+ "fecha": "19-10",
+ "quien": "Leandro",
+ "cita": "busca clips de acuerdo a la estructura.",
+ "reglas_archivo": "reglas/PROMPTS-E-IMAGENES.md",
+ "reglas_seccion": "## ⛔⛔⛔ CLIPS METÁFORA: PROHIBIDOS (18-10)",
+ "reglas_texto": "⛔⛔ (19-10, Leandro, H39 chat 10) Cuando el banco NO tiene un clip literal libre para la frase exacta (medido en FINDEANO: fin de año, fiestas, «5.000 personas», 3x2/envío, garantía, devolver el dinero — 0 libres), el reemplazo de la metáfora se busca POR EL BLOQUE DE LA ESTRUCTURA del guión: dolor/consecuencia → persona viviendo el pitido/cansancio/insomnio · prueba social → personas bien/aliviadas · producto → frasco/gotero/oído 3D anatómico · oferta/CTA → producto o celular. En el cuerpo FOUNDER valen PERSONAS (pisa el «sin personas» del cuerpo FINDEANO 17-10). Sigue: nada de clips con hologramas/cerebros/ondas superpuestos, `broll_reuso_founder`, ninguno repetido; si ni el bloque tiene clip → Gonza (≤5 s solo). (Leandro 19-10: «busca clips de acuerdo a la estructura.»)",
+ "skills": ["edicion-aroll"],
+ "skill_texto": "(19-10, Leandro) Sin clip literal libre para la frase → clip del BANCO según el BLOQUE de la estructura (dolor → persona sufriendo · prueba social → personas bien · producto → frasco/oído 3D · oferta → producto); en el cuerpo FOUNDER valen personas.",
+ "recordatorio": "Metáfora sin literal en el banco → clip según el BLOQUE de la estructura (dolor/prueba social/producto/oferta); personas valen en el cuerpo FOUNDER (Leandro 19-10)."
+}

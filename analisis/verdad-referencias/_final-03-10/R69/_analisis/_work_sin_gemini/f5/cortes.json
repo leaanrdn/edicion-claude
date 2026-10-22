@@ -1,0 +1,471 @@
+{
+ "fps": 30.0,
+ "detector": "limites_plano",
+ "cortes": [
+  1.53,
+  3.0,
+  5.2,
+  7.4,
+  9.77,
+  13.0,
+  17.43,
+  19.13,
+  22.43,
+  24.8,
+  26.23,
+  29.17,
+  31.8,
+  36.23,
+  40.4,
+  43.03,
+  47.33,
+  49.87,
+  52.6,
+  54.8,
+  56.83
+ ],
+ "limites": [
+  {
+   "t": 1.53,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 5.5,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ]
+  },
+  {
+   "t": 3.0,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 5.5,
+   "fuentes": [
+    "ecr6",
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ]
+  },
+  {
+   "t": 5.2,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 5.5,
+   "fuentes": [
+    "ecr6",
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ]
+  },
+  {
+   "t": 7.4,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 5.5,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ]
+  },
+  {
+   "t": 9.77,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 5.5,
+   "fuentes": [
+    "ecr6",
+    "gem16",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ]
+  },
+  {
+   "t": 13.0,
+   "tipo": "parcial",
+   "confianza": 1.0,
+   "puntos": 5.5,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ]
+  },
+  {
+   "t": 17.43,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 5.5,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ]
+  },
+  {
+   "t": 19.13,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 4.0,
+   "fuentes": [
+    "ecr6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ]
+  },
+  {
+   "t": 22.43,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 5.5,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ]
+  },
+  {
+   "t": 24.8,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 5.5,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ]
+  },
+  {
+   "t": 26.23,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 4.5,
+   "fuentes": [
+    "ecr6",
+    "imp",
+    "par",
+    "tn_s",
+    "trans",
+    "tv"
+   ]
+  },
+  {
+   "t": 29.17,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 5.5,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ]
+  },
+  {
+   "t": 31.8,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 5.5,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ]
+  },
+  {
+   "t": 36.23,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 5.5,
+   "fuentes": [
+    "ecr6",
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ]
+  },
+  {
+   "t": 40.4,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 4.5,
+   "fuentes": [
+    "ecr6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ]
+  },
+  {
+   "t": 43.03,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 5.5,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ]
+  },
+  {
+   "t": 47.33,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 5.5,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ]
+  },
+  {
+   "t": 49.87,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 5.0,
+   "fuentes": [
+    "ecr6",
+    "gem16",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ]
+  },
+  {
+   "t": 52.6,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 5.5,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ]
+  },
+  {
+   "t": 54.8,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 5.5,
+   "fuentes": [
+    "ecr6",
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ]
+  },
+  {
+   "t": 56.83,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 5.5,
+   "fuentes": [
+    "ecr6",
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ]
+  }
+ ],
+ "parcial_parte": true,
+ "transiciones": [
+  {
+   "t": 26.23,
+   "tipo": "luz",
+   "dur": 0.1
+  }
+ ],
+ "cortes_falsos_scene": [
+  [
+   26.27,
+   26.43
+  ]
+ ],
+ "planos": [
+  {
+   "t0": 0.0,
+   "t1": 1.53
+  },
+  {
+   "t0": 1.53,
+   "t1": 3.0
+  },
+  {
+   "t0": 3.0,
+   "t1": 5.2
+  },
+  {
+   "t0": 5.2,
+   "t1": 7.4
+  },
+  {
+   "t0": 7.4,
+   "t1": 9.77
+  },
+  {
+   "t0": 9.77,
+   "t1": 13.0
+  },
+  {
+   "t0": 13.0,
+   "t1": 17.43
+  },
+  {
+   "t0": 17.43,
+   "t1": 19.13
+  },
+  {
+   "t0": 19.13,
+   "t1": 22.43
+  },
+  {
+   "t0": 22.43,
+   "t1": 24.8
+  },
+  {
+   "t0": 24.8,
+   "t1": 26.23
+  },
+  {
+   "t0": 26.23,
+   "t1": 29.17
+  },
+  {
+   "t0": 29.17,
+   "t1": 31.8
+  },
+  {
+   "t0": 31.8,
+   "t1": 36.23
+  },
+  {
+   "t0": 36.23,
+   "t1": 40.4
+  },
+  {
+   "t0": 40.4,
+   "t1": 43.03
+  },
+  {
+   "t0": 43.03,
+   "t1": 47.33
+  },
+  {
+   "t0": 47.33,
+   "t1": 49.87
+  },
+  {
+   "t0": 49.87,
+   "t1": 52.6
+  },
+  {
+   "t0": 52.6,
+   "t1": 54.8
+  },
+  {
+   "t0": 54.8,
+   "t1": 56.83
+  },
+  {
+   "t0": 56.83,
+   "t1": 59.768005
+  }
+ ],
+ "_seg": {
+  "t_dec": 1.6,
+  "t_tv": 0.7,
+  "t_gem": 0.7,
+  "t_ecr": 0.5,
+  "t_par": 0.1,
+  "t_tn": 9.0,
+  "total": 12.8
+ }
+}

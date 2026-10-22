@@ -1,0 +1,11 @@
+{
+ "fecha": "21-10",
+ "quien": "Leandro",
+ "cita": "siempre que pongas el cartel, vas a tener en cuenta la distancia entre limite del pelo y limite de altura de encuadre; el cartel va en el centro centro.",
+ "reglas_archivo": "reglas/SUBS-CARTELES-OVERLAYS.md",
+ "reglas_seccion": "## Cartel del hook: fs 70 fijo (20-10)",
+ "reglas_texto": "⛔⛔ (21-10, Leandro, SIEMPRE) POSICIÓN DEL CARTEL = CENTRO-CENTRO del HUECO entre el BORDE DE ARRIBA DEL ENCUADRE (y=0) y el LÍMITE DE ARRIBA DEL PELO de quien habla (medido en el material, no estimado): centrado en X y con el mismo aire arriba (hasta el borde) que abajo (hasta el pelo). PISA la «posición fija» del cartel del hook (10-10) y el «puede pisar el pelo» (21-10) cuando el cartel entra en el hueco. Si con letra ≥ sub y ≤ 3 renglones NO entra en el hueco: fases de ≤ 2-3 renglones en ese mismo centro; si ni así entra → pregunta 33 (no se achica la letra ni el a-roll). Si la cabeza se mueve, el hueco se mide en el tramo del cartel (el pelo más alto) y el cartel queda en UNA altura. Gate: `cartel_centro_hueco` (holgura arriba ≈ holgura abajo, tolerancia ±12 px). (Leandro 21-10: «siempre que pongas el cartel, vas a tener en cuenta la distancia entre limite del pelo y limite de altura de encuadre; el cartel va en el centro centro.»)",
+ "skills": ["renovacion"],
+ "skill_texto": "(21-10, Leandro) Cartel = centro-centro del hueco entre el borde de arriba del encuadre y el límite del pelo; no entra → fases; ni así → pregunta 33.",
+ "recordatorio": "Cartel = CENTRO-CENTRO del hueco borde de arriba ↔ límite del pelo (aire igual arriba y abajo); no entra → fases ≤3 renglones (Leandro 21-10)."
+}

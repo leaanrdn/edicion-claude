@@ -1,0 +1,148 @@
+{
+ "notas": [
+  "## El molde de generación de R37\n\n**Cada talking-head lleva UNA sola imagen** y sus siete takes salen de ahí, con jump-cuts internos. **El prop del argumento vive en el cuadro**\ndesde el primer frame: el auricular, las orejeras, el celular, los auriculares grandes, la radio,\nel volante. No se fabrica en b-roll lo que puede estar en el plano.\n\n**Las reglas que rigen este doc:**\n\n1. **Encuadre medio (de la cintura para arriba), no cercano** — con la cara llenando el cuadro\n   desaparece el prop, y el prop es el dispositivo del día (el sonido que para sale de él).\n2. **El gesto lo hace Veo, no la imagen.** La imagen es el estado inicial; lo que pasa durante va\n   en la línea `Acción:` del bloque.\n3. **`Expresiones: tono tranquilo.` en todos los bloques**, sin excepción.\n4. **El corte de sonido es el pico**: en el bloque del gesto, el sonido del prop (auricular que se\n   apoya, máquina que se apaga, radio que muere, motor que se corta) queda SOLO, sin música que lo\n   tape — se anota en la edición, pero el clip ya tiene que traerlo limpio.\n\n⚠ **Ningún prompt de avatar lleva el gotero Mentra en la mano** — lo agrega Leandro. ⚠ **La lámina\ndel c3 y las pizarras del c7 llevan QA de texto ANTES de generar clips**: todo texto legible va en\nespañol y corto; lo que no debe leerse va declarado «demasiado chico para leerse» (el bug\n«INTERNAL HATRED» / «THE INNER'L EAR»)."
+ ],
+ "broll": [
+  {
+   "id": "NER1",
+   "titulo": "el nervio del oído que se enciende",
+   "para": "c9",
+   "nanobanana": "Ilustración 3D médica limpia en formato VERTICAL 9:16, la composición llena todo el alto del cuadro, sobre fondo oscuro azulado con partículas tenues fuera de foco que dan profundidad. Abajo, ocupando el tercio inferior, un oído interno grande y detallado con la cóclea ENCENDIDA en dorado cálido — es el punto más brillante y detallado del cuadro, el foco de entrada. Desde el oído sube un único nervio grueso, con textura de fibra trenzada, serpenteando hacia arriba por el centro del cuadro, apenas iluminado todavía, hasta un cerebro simple en penumbra que asoma en el borde superior. NADIE EN CUADRO. plano cerrado del gráfico, composición vertical centrada que llena el cuadro, camera at eye level, cámara al frente. no text. no ui. no blur.",
+   "veo": "Un pulso de luz dorada nace en la cóclea encendida de abajo y sube por el nervio hasta el cerebro; a su paso el cable queda encendido, más grueso y firme, y el cerebro se ilumina al llegar. La cámara acompaña el pulso con un tilt-up lento. Sin voz.",
+   "nota": "**Va SIN texto** — la B12 la nombra él en el audio. Si el motor rotula, inventa."
+  },
+  {
+   "id": "PRO1",
+   "titulo": "el gotero que vuelve al frasco",
+   "para": "cierres de producto (una pieza)",
+   "nanobanana": "ugc, iphone shot. CLOSE-UP de una mesa de madera clara con un frasco de gotero Mentra, PARADO y destapado, y la mano de un hombre de unos 45 años sosteniendo el gotero lleno a un costado del frasco, sin apretarlo. NADIE EN CUADRO salvo la mano y el antebrazo. close-up, camera at eye level, luz cálida de interior de casa, fondo desenfocado. no text. no ui. no blur.",
+   "veo": "La mano enrosca el gotero en el frasco con dos vueltas cortas y lo suelta; el frasco queda parado, cerrado y solo en el centro. Cámara fija apoyada. Sonido de la rosca y del vidrio. Sin voz.",
+   "nota": "**CLOSE-UP, siempre.** Un b-roll de producto va con el frasco llenando el cuadro: en plano medio el producto queda chico y el inserto no muestra nada. "
+  },
+  {
+   "id": "PRO2",
+   "titulo": "el frasco y la caja, cenital de cierre",
+   "para": "cierres de producto (una pieza)",
+   "nanobanana": "ugc, iphone shot. Plano cenital de una mesa de madera oscura con un frasco de gotero Mentra PARADO junto a su caja blanca de franja verde apoyada acostada, los dos con texto demasiado chico para leerse, ordenados en el centro del cuadro. NADIE EN CUADRO. close-up cenital, camera overhead, luz de día pareja entrando de costado. no text. no ui. no blur.",
+   "veo": "Una mano de hombre entra desde abajo, endereza apenas la caja para alinearla con el frasco y sale del cuadro; todo queda quieto y ordenado. Cámara fija arriba. Sonido suave del cartón. Sin voz."
+  }
+ ],
+ "creativos": {
+  "1": {
+   "titulo": "1 · Hombre 45 — el repetime",
+   "genero": "MALE",
+   "edad": 45,
+   "imagen": "Hombre del auricular",
+   "prompt": "ugc, iphone shot. Hombre argentino de 45 años, pelo castaño corto con canas incipientes, barba de tres días, camisa lisa arremangada, SENTADO al escritorio de una oficina en casa, MIRANDO A CÁMARA, con un HEADSET DE OFICINA para llamadas PUESTO en la cabeza — vincha sobre el pelo, una almohadilla acolchada en cada oreja y un brazo de micrófono fino que baja hacia la boca, levantado lejos de ella — el típico auricular de call center con cable hacia el escritorio. Sobre el escritorio un monitor apagado a un costado y un cuaderno abierto con una lapicera encima. Tiene las dos manos apoyadas sobre el escritorio. medium close-up, de la cintura para arriba, con el borde del escritorio en el tercio inferior del cuadro, camera at eye level, subject centred, luz de día lateral de ventana. no text. no ui. no blur.",
+   "gestos": {
+    "NO ERA LA CONEXIÓN": "al decir «me saqué el auricular», se saca la vincha con una mano y la apoya sobre el escritorio; el golpe del auricular contra la madera queda solo, sin música, y recién después retoma. Ese silencio es el pico."
+   },
+   "vo": null
+  },
+  "2": {
+   "titulo": "2 · Hombre 42 — la pausa",
+   "genero": "MALE",
+   "edad": 42,
+   "imagen": "Hombre del taller",
+   "prompt": "ugc, iphone shot. Hombre argentino de 42 años, pelo oscuro corto, remera de trabajo gris con alguna mancha tenue de grasa, PARADO en un taller mecánico apoyado contra el banco de trabajo, MIRANDO A CÁMARA. Detrás, herramientas colgadas en un tablero y unas orejeras de protección amarillas colgadas de un gancho, bien visibles. Sobre el banco, a un costado, un mate y un termo. Tiene una mano apoyada en el banco y la otra relajada al costado. medium shot, de la cintura para arriba, con el banco entrando en el borde inferior del cuadro, camera at eye level, subject centred, luz natural de portón de galpón entrando de costado. no text. no ui. no blur.",
+   "gestos": {
+    "LA PAUSA DE AHORA · OFERTA": "al decir «hoy apago la máquina», estira el brazo fuera de cuadro y el zumbido de máquina que venía de fondo SE CORTA; se queda un segundo en ese silencio antes de seguir. El corte del motor es el pico."
+   },
+   "vo": null
+  },
+  "3": {
+   "titulo": "3 · Otorrino 40 — el consultorio joven",
+   "genero": "MALE",
+   "edad": 40,
+   "imagen": "Otorrino del consultorio",
+   "prompt": "Hombre argentino de 40 años, pelo oscuro prolijo, afeitado, guardapolvo blanco sobre camisa celeste, SENTADO detrás del escritorio de su consultorio, MIRANDO A CÁMARA. Sobre el escritorio, una carpeta de historia clínica abierta con hojas adentro y una lapicera encima. Detrás, colgada en la pared, una lámina anatómica grande y a color del oído con el corte del oído interno bien marcado y rótulos demasiado chicos para leerse, y a un costado un otoscopio en su soporte. Tiene las dos manos apoyadas sobre la carpeta. medium shot, de la cintura para arriba, camera at eye level, subject centred, luz de consultorio pareja y clara. no text. no ui. no blur.",
+   "gestos": {
+    "LA CAUSA": "al terminar la respuesta cierra la carpeta de historia clínica con una mano; el golpe seco del papel queda solo un instante. Ese corte es el pico."
+   },
+   "vo": {
+    "genero": "mujer",
+    "edad": 45
+   }
+  },
+  "4": {
+   "titulo": "4 · Hombre 48 — el volumen máximo",
+   "genero": "MALE",
+   "edad": 48,
+   "imagen": "Hombre del celular",
+   "prompt": "ugc, iphone shot. Hombre argentino de 48 años, pelo castaño con entradas, camisa clara sin corbata, SENTADO en un escritorio de oficina con paneles bajos detrás, MIRANDO A CÁMARA, con un celular en la mano derecha levantado a la altura del pecho, con la pantalla apagada hacia él. La otra mano apoyada sobre el escritorio, donde hay una taza y un anotador. medium close-up, de la cintura para arriba, con el celular bien visible en el cuadro, camera at eye level, subject centred, luz fría pareja de oficina. no text. no ui. no blur.",
+   "gestos": {
+    "SUBIR NO SIRVE": "al decir «no está en el teléfono», da vuelta el celular y lo deja boca abajo sobre el escritorio; el golpe seco contra la mesa queda solo. Ese es el pico."
+   },
+   "vo": null
+  },
+  "5": {
+   "titulo": "5 · Programador 40 — la objeción",
+   "genero": "MALE",
+   "edad": 40,
+   "imagen": "Programador del escritorio",
+   "prompt": "ugc, iphone shot. Hombre argentino de 40 años, pelo oscuro algo despeinado, barba corta, buzo liso oscuro, SENTADO en un escritorio con dos monitores encendidos detrás suyo con ventanas desenfocadas y texto demasiado chico para leerse, MIRANDO A CÁMARA, con unos AURICULARES DE ESTUDIO grandes PUESTOS — cascos negros over-ear con almohadillas acolchadas que cubren toda la oreja, vincha ancha y cable en espiral que baja hacia el escritorio. Una tira de luz led tenue detrás de los monitores. Tiene una mano apoyada en el apoyabrazos y la otra sobre el escritorio. medium close-up, de la cintura para arriba, camera at eye level, subject centred, luz mixta de pantalla y lámpara cálida. no text. no ui. no blur.",
+   "gestos": {
+    "EL EXPERIMENTO": "al decir «les hice caso», se saca los auriculares grandes y los deja colgados del cuello; el rumor de fondo se corta y habla un tramo en ese silencio. Ese es el pico."
+   },
+   "vo": null
+  },
+  "6": {
+   "titulo": "6 · Hombre 44 — el jefe lo notó (elipsis: día / noche)",
+   "genero": "MALE",
+   "edad": 44,
+   "gestos": {
+    "TRES MESES DESPUÉS": "abre el bloque apagando la tele con el control — el click y el murmullo que muere quedan solos un instante — y recién ahí dice «pasaron tres meses». Ese silencio es el pico."
+   },
+   "vo": null,
+   "nota": "**Una sola imagen: la pieza pasa en UN momento** —él mismo lo dice, «hoy es jueves, son las once de la noche»—. Lo de la oficina lo CUENTA, no se filma: un talking-head narra, no recrea. Y como narra desde después, la cara va descansada.",
+   "imagen": "Hombre del living",
+   "prompt": "ugc, iphone shot. Hombre argentino de 44 años, pelo castaño corto, cara descansada y sin ojeras —cuenta todo desde después, ya duerme bien—, remera lisa gris, SENTADO en el sillón del living de su casa DE NOCHE, MIRANDO A CÁMARA, con el control remoto en una mano apoyada sobre la pierna. Al costado, el borde de un televisor encendido entrando apenas en el cuadro y un velador prendido. medium close-up, de la cintura para arriba, camera at eye level, subject centred, luz cálida de velador que le ilumina bien la cara, con el resto del living en penumbra detrás. no text. no ui. no blur."
+  },
+  "7": {
+   "titulo": "7 · La pizarra del doctor clínico — la jornada y el oído · PIZARRA",
+   "genero": "MALE",
+   "edad": 42,
+   "raw": "> **7 clips: 4 pizarras + la 1ª repetida + 2 de producto.** Cámara **estática**, **sin b-roll**, subs a **mv 470**. **VO masculina nativa de Veo** (doctor clínico 42, sereno). Dibujo nuevo — no se tocan el árbol de vasos de R29-c5, el río de R32-c8, el mapa de flechas de R36-c10.\n> **QA de texto en las 4 pizarras antes de generar clips: todo rótulo en español, 1-3 palabras, máximo 5 por pizarra.**\n\n### Pizarra 1 · la franja del día — madre\n`Fotografía frontal de un pizarrón verde escolar con marco de madera, ocupando todo el cuadro. Dibujado a mano con tiza blanca: arriba, una franja horizontal larga dividida en tres tramos iguales, rotulados a mano en español «REUNIÓN», «LLAMADAS», «PANTALLA»; abajo, un oído grande y simple de perfil, con una flecha muy finita que entra desde el borde izquierdo hasta el oído. Arriba de todo, escrito a mano en español: «TU DÍA». Una mano de hombre con una tiza blanca apoyada en el borde inferior derecho del pizarrón, quieta. NADIE EN CUADRO salvo la mano y el antebrazo con manga de guardapolvo blanco. plano general frontal del pizarrón, camera at eye level, cámara fija, luz pareja de aula. no ui. no blur.`\n\n**[PIZARRA 1 · HOOK]** `Voz en off de hombre argentino de 42 años, tono de médico clínico sereno (no-lipsync). Audioline: \"Por qué te molesta más en el trabajo. Si el zumbido aparece en plena reunión y de noche casi ni está, esto es para vos: te lo explica un clínico. Corte.\" Acción: la mano recorre con la tiza, sin escribir, la franja del día de izquierda a derecha. Cámara fija. ACCENT: Rioplatense Argentino, voseo natural.`\n\n### Pizarra 2 · los momentos tachados — derivada ← Pizarra 1\n`Sobre «Pizarra 1 · la franja del día»: mismo pizarrón, mismo encuadre, misma luz, mismo dibujo. Ahora los tramos «REUNIÓN» y «LLAMADAS» tienen cada uno una cruz de tiza encima, hecha a mano con dos trazos, y el oído de abajo tiene un círculo de tiza alrededor. La flecha sigue igual de finita. no ui. no blur.`\n\n**[PIZARRA 2 · LA CONDICIÓN]** `Voz en off de hombre argentino de 42 años, tono de médico clínico sereno (no-lipsync). Audioline: \"Fijate cuándo lo escuchás: concentrado. La atención al máximo trae el pitido al frente, y por eso pega donde te ganás la plata. Corte.\" Acción: la mano tacha con la tiza el tramo «PANTALLA» con dos golpes secos — toc, toc — y se queda quieta. El toc-toc de la tiza queda solo: es el pico. Cámara fija. ACCENT: Rioplatense Argentino, voseo natural.`\n\n### Pizarra 3 · la flecha finita — derivada ← Pizarra 2\n`Sobre «Pizarra 2 · los momentos tachados»: mismo pizarrón, mismo encuadre, misma luz. Ahora la punta de la tiza está apoyada sobre la flecha finita que entra al oído, señalándola, y al lado de la flecha está escrito a mano en español el rótulo «SANGRE». Todo lo demás sigue igual. no ui. no blur.`\n\n**[PIZARRA 3 · LA CAUSA]** `Voz en off de hombre argentino de 42 años, tono de médico clínico sereno (no-lipsync). Audioline: \"Soy clínico y lo veo cada semana: el oído es tejido que trabaja, y en el tinnitus esta flecha casi siempre está finita — entra poca sangre. Corte.\" Acción: la mano subraya dos veces la flecha finita con la tiza, despacio. Cámara fija. ACCENT: Rioplatense Argentino, voseo natural.`\n\n### Pizarra 4 · la flecha gruesa — derivada ← Pizarra 3\n`Sobre «Pizarra 3 · la flecha finita»: mismo pizarrón, mismo encuadre, misma luz. Ahora la flecha que entra al oído está redibujada mucho más gruesa y firme, repasada con tiza, y las cruces de los tramos de arriba quedaron borrosas, medio borradas con el canto de la mano. El rótulo «SANGRE» sigue al lado de la flecha. no ui. no blur.`\n\n**[PIZARRA 4 · LA SOLUCIÓN]** `Voz en off de hombre argentino de 42 años, tono de médico clínico sereno (no-lipsync). Audioline: \"Si la flecha se agranda, el tejido come, y el ruido va aflojando. Eso se trabaja desde la sangre, no desde el parlante ni el volumen. Corte.\" Acción: la mano engrosa la flecha con tres trazos largos de tiza, del borde al oído. Cámara fija. ACCENT: Rioplatense Argentino, voseo natural.`\n\n> *(el clip reusa la imagen de la Pizarra 4: plano entero, sin acción nueva)*\n\n**[PIZARRA 1 DE NUEVO · EL DIBUJO ENTERO]** `Voz en off de hombre argentino de 42 años, tono de médico clínico sereno (no-lipsync). Audioline: \"Miralo completo otra vez: el problema nunca estuvo en tu agenda, ni en tus reuniones, ni en tu teléfono. Estuvo siempre en la flecha de abajo. Corte.\" Acción: la mano deja la tiza en la bandeja del pizarrón y sale del cuadro. Cámara fija. ACCENT: Rioplatense Argentino, voseo natural.`\n\n### Producto sobre el pizarrón — madre\n`Fotografía frontal del mismo pizarrón verde: en la bandeja de madera de abajo, un frasco ámbar de suplemento con gotero, PARADO, con etiqueta clara y texto demasiado chico para leerse, apoyado contra el pizarrón. En el pizarrón, detrás del frasco, el dibujo del oído con la flecha gruesa de tiza apuntando hacia abajo, hacia el frasco. NADIE EN CUADRO. plano medio del pizarrón con el frasco centrado, camera at eye level, cámara fija, luz pareja de aula. no text. no ui. no blur.`\n\n**[PRODUCTO 1]** `Voz en off de hombre argentino de 42 años, tono de médico clínico sereno (no-lipsync). Audioline: \"Mentra Labs es un gotero sublingual pensado justo para esa flecha de abajo: treinta gotas por día — quince a la mañana y quince a la noche. Corte.\" Acción: la cámara hace un push-in muy lento hacia el frasco. ACCENT: Rioplatense Argentino, voseo natural.`\n\n> *(mismo cuadro del producto, segunda toma)*\n\n**[PRODUCTO 2 · OFERTA]** `Voz en off de hombre argentino de 42 años, tono de médico clínico sereno (no-lipsync). Audioline: \"Lo toman miles de argentinos que trabajan todos los días con el pitido puesto. Guardate el link de abajo para el corte del mediodía. Corte.\" Acción: una mano entra, gira el frasco media vuelta para dejar la etiqueta de frente y sale del cuadro. Cámara fija. ACCENT: Rioplatense Argentino, voseo natural.`"
+  },
+  "8": {
+   "titulo": "8 · Hombre 43 — dos años del covid",
+   "genero": "MALE",
+   "edad": 43,
+   "imagen": "Hombre de la cocina",
+   "prompt": "ugc, iphone shot. Hombre argentino de 43 años, pelo oscuro corto peinado, campera liviana de salir puesta sobre remera, PARADO en la cocina de su casa apoyado en la mesada, MIRANDO A CÁMARA, de mañana. Sobre la mesada, una radio chica y vieja con antena, encendida, un mate y unas llaves de auto. Tiene una mano apoyada en la mesada y la otra sosteniendo el mate. medium shot, de la cintura para arriba, con la radio bien visible a un costado del cuadro, camera at eye level, subject centred, luz de mañana entrando por la ventana de la cocina. no text. no ui. no blur.",
+   "gestos": {
+    "NO ESPERES OTRO · OFERTA": "al decir «hoy apago la radio», estira la mano y apaga la radio de un toque; el murmullo de fondo muere y termina la frase en ese silencio. Ese corte es el pico."
+   },
+   "vo": null
+  },
+  "9": {
+   "titulo": "9 · Hombre 46 — la ruta y el nervio",
+   "genero": "MALE",
+   "edad": 46,
+   "imagen": "Hombre del auto",
+   "prompt": "ugc, iphone shot, cámara apoyada en el tablero. Hombre argentino de 46 años, pelo canoso corto, campera de abrigo fina, SENTADO al volante de un auto DETENIDO en un playón de estación de servicio de día, MIRANDO A CÁMARA. El cinturón ya desabrochado, una mano apoyada arriba del volante y la otra mano sobre la palanca de cambios. Por el parabrisas de atrás se ve el playón desenfocado con luz de media tarde. medium close-up desde el tablero, de la cintura para arriba, camera at eye level, subject centred, luz natural de día dentro de la cabina. no text. no ui. no blur.",
+   "gestos": {
+    "HOOK": "el clip abre con la mano girando la llave: el motor SE APAGA y la cabina queda en silencio un segundo entero; recién ahí mira a cámara y habla. Ese arranque en silencio es el pico."
+   },
+   "vo": null
+  },
+  "10": {
+   "titulo": "10 · Hombre 47 — la segunda opinión",
+   "genero": "MALE",
+   "edad": 47,
+   "imagen": "Hombre del comedor",
+   "prompt": "ugc, iphone shot. Hombre argentino de 47 años, pelo castaño corto con canas, cara curtida de trabajo pero descansada, chaleco reflectante naranja de obra sobre remera gris, SENTADO a una mesa larga de comedor de fábrica en la pausa del almuerzo, MIRANDO A CÁMARA. Sobre la mesa, adelante, un vaso térmico metálico y una vianda cerrada. Detrás, otras mesas largas vacías y una máquina expendedora desenfocada. Tiene las dos manos alrededor del vaso metálico. medium close-up, de la cintura para arriba, con el vaso visible en el borde inferior del cuadro, camera at eye level, subject centred, luz de tubo pareja de comedor industrial. no text. no ui. no blur.",
+   "gestos": {
+    "LA SEGUNDA OPINIÓN": "al empezar el bloque apoya el vaso metálico en la mesa —toc— y el murmullo del comedor SE CORTA detrás; dice la línea del giro en ese silencio. Ese corte es el pico."
+   },
+   "vo": {
+    "genero": "mujer",
+    "edad": 42
+   },
+   "nota": "**Una sola imagen y dualcast mixto.** La pieza pasa en la pausa del almuerzo, un solo momento: lo del consultorio lo CUENTA. La VO es femenina —el dualcast es únicamente mixto— y no lleva imagen. Y la cara va **descansada**: narra desde después."
+  }
+ },
+ "notas_final": [
+  "---\n\n# Resumen de generación\n\n| | R36 miércoles | **R37 jueves** |\n|---|---|---|\n| imágenes de avatar | 13 | **14** (7 talking-head + 2 dualcast + 4 pizarras + 1 producto pizarrón) |\n| clips de b-roll a generar | 4 | **3** (NER1 · PRO1 · PRO2) — el mecanismo sale del banco, solo «[sin usar]» |\n| bloques de video | 69 | **70** |\n\n**El prop sigue viviendo en el cuadro** (auricular, orejeras, celular, auriculares, radio, volante,\nvaso): lo único que se fabrica aparte es el nervio de c9 y dos cierres de producto que el banco\nviene debiendo desde R31."
+ ]
+}

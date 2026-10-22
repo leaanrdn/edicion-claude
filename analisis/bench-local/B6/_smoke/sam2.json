@@ -1,0 +1,30 @@
+{
+ "etapa": "B6",
+ "candidato": "sam2",
+ "fecha": "2026-10-14",
+ "puntaje": 0.831,
+ "metrica": "IoU medio de la máscara",
+ "sentido": "mayor",
+ "n": 2,
+ "detalle": {
+  "iou_min": 0.821,
+  "iou_ge_080": 1.0,
+  "iou_ge_090": 0.0,
+  "prompt": "caja (verdad ±4 %)",
+  "pesos": "sam2.1_hiera_tiny"
+ },
+ "info": {},
+ "s_por_fila": 0.556,
+ "segundos_total": 1.1,
+ "segundos_carga": 6.4,
+ "version": {
+  "python": "3.12.8",
+  "torch": "2.6.0+cu124"
+ },
+ "estado": "ok",
+ "comando": "python.exe scripts/analisis/bench_adaptadores.py sam2 B6 --n 2",
+ "vram_pico_gb": 0.76,
+ "rss_proceso_pico_gb": 1.38,
+ "filas": "sam2_filas.json",
+ "gb_disco": 0.0
+}

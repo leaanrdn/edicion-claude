@@ -1,0 +1,3468 @@
+{
+ "subtitulo": {
+  "hay": true,
+  "estilo": "blanco_contorno_sin_caja",
+  "color_caja": null,
+  "mayusculas": false,
+  "karaoke": false,
+  "y_centro": 0.543,
+  "altura_fija": true,
+  "h_letra": 0.0536,
+  "n_obs": 132,
+  "tramos": [
+   {
+    "t0": 0.0,
+    "t1": 1.25,
+    "y": 0.541
+   },
+   {
+    "t0": 0.0,
+    "t1": 4.75,
+    "y": 0.184
+   },
+   {
+    "t0": 1.25,
+    "t1": 14.25,
+    "y": 0.545
+   },
+   {
+    "t0": 13.25,
+    "t1": 13.75,
+    "y": 0.595
+   },
+   {
+    "t0": 14.75,
+    "t1": 56.25,
+    "y": 0.544
+   },
+   {
+    "t0": 57.75,
+    "t1": 63.75,
+    "y": 0.579
+   }
+  ],
+  "fuente_pos": "eventos_video",
+  "_y_voz": 0.543,
+  "_fija_voz": true,
+  "_n_textos": 70,
+  "_estilo_medidas": {
+   "origen": "subtitulo_voz",
+   "n_muestras": 70,
+   "medidas": {
+    "caja_frac": 0.0,
+    "sat_frac": 0.148,
+    "sat_presente": 0.93,
+    "mov_x_sat": 0.116,
+    "color_consistente": true,
+    "hue_med": 59.2,
+    "hue_sd": 5.8,
+    "contorno_cerca_oscuro": 0.95,
+    "n_contorno": 30,
+    "prop_mayus": 0.025,
+    "color_sat": "amarillo",
+    "color_anillo": "naranja"
+   }
+  }
+ },
+ "overlays": [
+  {
+   "t0": 57.06,
+   "t1": 57.94,
+   "texto": "compra dos y Tinicalm",
+   "caja": [
+    0.189,
+    0.509,
+    0.817,
+    0.676
+   ],
+   "clase": "cartel",
+   "h_letra": 0.0635,
+   "contraste": 223.0,
+   "_voz": 0.56,
+   "_n_obs": 1,
+   "fuente": "clasificar_texto",
+   "tipo": "cartel",
+   "dudoso": true,
+   "_dudas": [
+    "letra del subtítulo y la voz dice 56% (¿OCR malo?)"
+   ],
+   "estilo": {
+    "estilo": "blanco_sin_caja",
+    "color_caja": null,
+    "mayusculas": false,
+    "karaoke": false,
+    "contorno": null,
+    "color_anillo": "verde",
+    "posicion": {
+     "x_centro": 0.503,
+     "y_centro": 0.593
+    }
+   }
+  }
+ ],
+ "texto_insert": [],
+ "texto_placa": [
+  {
+   "t0": 63.25,
+   "t1": 63.75,
+   "texto": "Pondn",
+   "caja": [
+    0.485,
+    0.667,
+    0.539,
+    0.675
+   ],
+   "clase": "placa",
+   "h_letra": 0.0083,
+   "contraste": 36.0,
+   "_voz": 0.4,
+   "_n_obs": 1,
+   "fuente": "clasificar_texto",
+   "_plano": [
+    60.17,
+    65.92
+   ]
+  },
+  {
+   "t0": 60.25,
+   "t1": 65.25,
+   "texto": "Efectivo",
+   "caja": [
+    0.372,
+    0.629,
+    0.436,
+    0.641
+   ],
+   "clase": "placa",
+   "h_letra": 0.0114,
+   "contraste": 35.6,
+   "_voz": 0.38,
+   "_n_obs": 9,
+   "fuente": "clasificar_texto",
+   "_plano": [
+    60.17,
+    65.92
+   ]
+  },
+  {
+   "t0": 60.25,
+   "t1": 65.25,
+   "texto": "byFloravance",
+   "caja": [
+    0.496,
+    0.447,
+    0.631,
+    0.466
+   ],
+   "clase": "placa",
+   "h_letra": 0.0182,
+   "contraste": 86.0,
+   "_voz": 0.25,
+   "_n_obs": 10,
+   "fuente": "clasificar_texto",
+   "_plano": [
+    60.17,
+    65.92
+   ]
+  },
+  {
+   "t0": 60.25,
+   "t1": 65.25,
+   "texto": "Recupera silencio",
+   "caja": [
+    0.128,
+    0.104,
+    0.913,
+    0.395
+   ],
+   "clase": "placa",
+   "h_letra": 0.1601,
+   "contraste": 185.0,
+   "_voz": 0.19,
+   "_n_obs": 10,
+   "fuente": "clasificar_texto",
+   "_plano": [
+    60.17,
+    65.92
+   ]
+  },
+  {
+   "t0": 63.75,
+   "t1": 65.25,
+   "texto": "Garantiade30dias",
+   "caja": [
+    0.356,
+    0.734,
+    0.717,
+    0.757
+   ],
+   "clase": "placa",
+   "h_letra": 0.0229,
+   "contraste": 196.0,
+   "_voz": 0.14,
+   "_n_obs": 3,
+   "fuente": "clasificar_texto",
+   "_plano": [
+    60.17,
+    65.92
+   ]
+  },
+  {
+   "t0": 60.25,
+   "t1": 65.25,
+   "texto": "Garantia de30 dias Compra 2unidadesy llevate la tercera gratis Envio gratis Pidelo en Floravance.com",
+   "caja": [
+    0.259,
+    0.724,
+    0.774,
+    0.911
+   ],
+   "clase": "placa",
+   "h_letra": 0.0302,
+   "contraste": 193.0,
+   "_voz": 0.1,
+   "_n_obs": 10,
+   "fuente": "clasificar_texto",
+   "_plano": [
+    60.17,
+    65.92
+   ]
+  },
+  {
+   "t0": 61.75,
+   "t1": 65.25,
+   "texto": "Haz clic en el boton de MAS INFORMACION",
+   "caja": [
+    0.294,
+    0.564,
+    0.713,
+    0.616
+   ],
+   "clase": "placa",
+   "h_letra": 0.0261,
+   "contraste": 158.0,
+   "_voz": 0.1,
+   "_n_obs": 7,
+   "fuente": "clasificar_texto",
+   "_plano": [
+    60.17,
+    65.92
+   ]
+  },
+  {
+   "t0": 60.25,
+   "t1": 65.25,
+   "texto": "Tinicalm",
+   "caja": [
+    0.363,
+    0.402,
+    0.637,
+    0.457
+   ],
+   "clase": "placa",
+   "h_letra": 0.0552,
+   "contraste": 172.0,
+   "_voz": 0.0,
+   "_n_obs": 10,
+   "fuente": "clasificar_texto",
+   "_plano": [
+    60.17,
+    65.92
+   ]
+  },
+  {
+   "t0": 60.25,
+   "t1": 61.25,
+   "texto": "Perdida Auditva",
+   "caja": [
+    0.486,
+    0.626,
+    0.545,
+    0.649
+   ],
+   "clase": "placa",
+   "h_letra": 0.0126,
+   "contraste": 49.45,
+   "_voz": 0.0,
+   "_n_obs": 2,
+   "fuente": "clasificar_texto",
+   "_plano": [
+    60.17,
+    65.92
+   ]
+  },
+  {
+   "t0": 60.25,
+   "t1": 61.75,
+   "texto": "Pidelo en Floravance.com",
+   "caja": [
+    0.259,
+    0.868,
+    0.774,
+    0.899
+   ],
+   "clase": "placa",
+   "h_letra": 0.0313,
+   "contraste": 152.0,
+   "_voz": 0.0,
+   "_n_obs": 3,
+   "fuente": "clasificar_texto",
+   "_plano": [
+    60.17,
+    65.92
+   ]
+  },
+  {
+   "t0": 60.75,
+   "t1": 63.25,
+   "texto": "Segurn",
+   "caja": [
+    0.385,
+    0.653,
+    0.431,
+    0.66
+   ],
+   "clase": "placa",
+   "h_letra": 0.0079,
+   "contraste": 48.45,
+   "_voz": 0.0,
+   "_n_obs": 4,
+   "fuente": "clasificar_texto",
+   "_plano": [
+    60.17,
+    65.92
+   ]
+  },
+  {
+   "t0": 61.25,
+   "t1": 65.25,
+   "texto": "Perdida",
+   "caja": [
+    0.481,
+    0.649,
+    0.543,
+    0.662
+   ],
+   "clase": "placa",
+   "h_letra": 0.0135,
+   "contraste": 39.0,
+   "_voz": 0.0,
+   "_n_obs": 7,
+   "fuente": "clasificar_texto",
+   "_plano": [
+    60.17,
+    65.92
+   ]
+  },
+  {
+   "t0": 61.25,
+   "t1": 62.75,
+   "texto": "Auditiva",
+   "caja": [
+    0.485,
+    0.66,
+    0.541,
+    0.67
+   ],
+   "clase": "placa",
+   "h_letra": 0.0094,
+   "contraste": 45.2,
+   "_voz": 0.0,
+   "_n_obs": 3,
+   "fuente": "clasificar_texto",
+   "_plano": [
+    60.17,
+    65.92
+   ]
+  },
+  {
+   "t0": 63.25,
+   "t1": 63.75,
+   "texto": "Eectno",
+   "caja": [
+    0.37,
+    0.668,
+    0.431,
+    0.677
+   ],
+   "clase": "placa",
+   "h_letra": 0.0094,
+   "contraste": 30.8,
+   "_voz": 0.0,
+   "_n_obs": 1,
+   "fuente": "clasificar_texto",
+   "_plano": [
+    60.17,
+    65.92
+   ]
+  }
+ ],
+ "texto_imagen": [
+  {
+   "t0": 42.75,
+   "t1": 44.25,
+   "texto": "Tinicalm",
+   "caja": [
+    0.269,
+    0.295,
+    0.724,
+    0.359
+   ],
+   "clase": "imagen",
+   "h_letra": 0.0698,
+   "contraste": 117.0,
+   "_voz": 1.0,
+   "_n_obs": 3,
+   "fuente": "clasificar_texto",
+   "_motivo": "objeto filmado: el mismo texto reaparece en otro lugar/tamaño (37.75 s)"
+  },
+  {
+   "t0": 44.25,
+   "t1": 45.75,
+   "texto": "Tinicalm",
+   "caja": [
+    0.596,
+    0.588,
+    0.744,
+    0.617
+   ],
+   "clase": "imagen",
+   "h_letra": 0.0292,
+   "contraste": 73.0,
+   "_voz": 1.0,
+   "_n_obs": 3,
+   "fuente": "clasificar_texto",
+   "_motivo": "objeto filmado: el mismo texto reaparece en otro lugar/tamaño (37.75 s)"
+  },
+  {
+   "t0": 59.25,
+   "t1": 59.75,
+   "texto": "aves",
+   "caja": [
+    0.604,
+    0.523,
+    0.802,
+    0.564
+   ],
+   "clase": "imagen",
+   "h_letra": 0.0406,
+   "contraste": 251.0,
+   "_voz": 1.0,
+   "_n_obs": 1,
+   "fuente": "clasificar_texto",
+   "_motivo": "destello: visto 0.38 s (< 0.8 s, sondeo a 8 fps)"
+  },
+  {
+   "t0": 42.75,
+   "t1": 44.25,
+   "texto": "by Floravance",
+   "caja": [
+    0.502,
+    0.354,
+    0.724,
+    0.385
+   ],
+   "clase": "imagen",
+   "h_letra": 0.0271,
+   "contraste": 75.0,
+   "_voz": 0.67,
+   "_n_obs": 3,
+   "fuente": "clasificar_texto",
+   "_motivo": "objeto filmado: el mismo texto reaparece en otro lugar/tamaño (57.25 s)"
+  },
+  {
+   "t0": 58.75,
+   "t1": 59.75,
+   "texto": "si todavia Tinicalm",
+   "caja": [
+    0.306,
+    0.547,
+    0.756,
+    0.641
+   ],
+   "clase": "imagen",
+   "h_letra": 0.0539,
+   "contraste": 171.0,
+   "_voz": 0.53,
+   "_n_obs": 2,
+   "fuente": "clasificar_texto",
+   "_motivo": "parte del mismo objeto que «byFloravance» (sin contraste de edición)"
+  },
+  {
+   "t0": 37.75,
+   "t1": 39.75,
+   "texto": "Tinicaln",
+   "caja": [
+    0.819,
+    0.833,
+    0.951,
+    0.872
+   ],
+   "clase": "imagen",
+   "h_letra": 0.0401,
+   "contraste": 60.0,
+   "_voz": 0.5,
+   "_n_obs": 4,
+   "fuente": "clasificar_texto",
+   "_motivo": "objeto filmado: el mismo texto reaparece en otro lugar/tamaño (42.75 s)"
+  },
+  {
+   "t0": 44.75,
+   "t1": 45.25,
+   "texto": "SYSTERS OF-AU",
+   "caja": [
+    0.013,
+    0.223,
+    0.122,
+    0.245
+   ],
+   "clase": "imagen",
+   "h_letra": 0.0219,
+   "contraste": 67.0,
+   "_voz": 0.36,
+   "_n_obs": 1,
+   "fuente": "clasificar_texto",
+   "_motivo": "vive dentro de un plano (44.3-45.6) sin contraste de edición (con 67) y chico"
+  },
+  {
+   "t0": 42.75,
+   "t1": 44.25,
+   "texto": "Dolarde Ofdo",
+   "caja": [
+    0.667,
+    0.633,
+    0.778,
+    0.668
+   ],
+   "clase": "imagen",
+   "h_letra": 0.0193,
+   "contraste": 59.0,
+   "_voz": 0.27,
+   "_n_obs": 3,
+   "fuente": "clasificar_texto",
+   "_motivo": "página/lámina (7 textos a la vez)"
+  },
+  {
+   "t0": 42.75,
+   "t1": 44.25,
+   "texto": "12Piezas",
+   "caja": [
+    0.62,
+    0.575,
+    0.743,
+    0.593
+   ],
+   "clase": "imagen",
+   "h_letra": 0.0209,
+   "contraste": 102.0,
+   "_voz": 0.0,
+   "_n_obs": 3,
+   "fuente": "clasificar_texto",
+   "_motivo": "página/lámina (7 textos a la vez)"
+  },
+  {
+   "t0": 42.75,
+   "t1": 44.25,
+   "texto": "Perdida Aucitiva",
+   "caja": [
+    0.494,
+    0.636,
+    0.598,
+    0.676
+   ],
+   "clase": "imagen",
+   "h_letra": 0.0197,
+   "contraste": 58.0,
+   "_voz": 0.0,
+   "_n_obs": 3,
+   "fuente": "clasificar_texto",
+   "_motivo": "objeto filmado: el mismo texto reaparece en otro lugar/tamaño (60.25 s)"
+  },
+  {
+   "t0": 42.75,
+   "t1": 44.25,
+   "texto": "Efectivo ySeguro",
+   "caja": [
+    0.311,
+    0.647,
+    0.417,
+    0.68
+   ],
+   "clase": "imagen",
+   "h_letra": 0.0198,
+   "contraste": 59.1,
+   "_voz": 0.0,
+   "_n_obs": 3,
+   "fuente": "clasificar_texto",
+   "_motivo": "página/lámina (7 textos a la vez)"
+  },
+  {
+   "t0": 57.25,
+   "t1": 60.25,
+   "texto": "byFloravance",
+   "caja": [
+    0.609,
+    0.672,
+    0.793,
+    0.693
+   ],
+   "clase": "imagen",
+   "h_letra": 0.0208,
+   "contraste": 61.0,
+   "_voz": 0.0,
+   "_n_obs": 6,
+   "fuente": "clasificar_texto",
+   "_motivo": "objeto filmado: el mismo texto reaparece en otro lugar/tamaño (42.75 s)"
+  }
+ ],
+ "_voz": {
+  "hay": true,
+  "palabras_distintas": 127,
+  "min": 8
+ },
+ "_paso_ocr": 0.5,
+ "_tracks": [
+  {
+   "t0": 0.0,
+   "t1": 1.25,
+   "texto": "usted tiene los",
+   "caja": [
+    0.17,
+    0.516,
+    0.83,
+    0.567
+   ],
+   "h": 0.051100000000000034,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 2,
+   "n": 3
+  },
+  {
+   "t0": 1.25,
+   "t1": 2.75,
+   "texto": "zumbidos mas potentes",
+   "caja": [
+    0.165,
+    0.49,
+    0.819,
+    0.599
+   ],
+   "h": 0.05155000000000001,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 2,
+   "n": 3
+  },
+  {
+   "t0": 2.75,
+   "t1": 3.25,
+   "texto": "de la naturaleza",
+   "caja": [
+    0.141,
+    0.516,
+    0.856,
+    0.566
+   ],
+   "h": 0.050000000000000044,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 2,
+   "n": 1
+  },
+  {
+   "t0": 3.25,
+   "t1": 3.75,
+   "texto": "en estas 4",
+   "caja": [
+    0.272,
+    0.518,
+    0.733,
+    0.566
+   ],
+   "h": 0.04789999999999994,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 2,
+   "n": 1
+  },
+  {
+   "t0": 3.75,
+   "t1": 4.25,
+   "texto": "plantas",
+   "caja": [
+    0.339,
+    0.516,
+    0.676,
+    0.573
+   ],
+   "h": 0.05730000000000002,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 2,
+   "n": 1
+  },
+  {
+   "t0": 4.75,
+   "t1": 6.25,
+   "texto": "se llaman ginkgo",
+   "caja": [
+    0.109,
+    0.511,
+    0.881,
+    0.577
+   ],
+   "h": 0.06559999999999999,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 1,
+   "n": 3
+  },
+  {
+   "t0": 6.25,
+   "t1": 8.25,
+   "texto": "biloba bimocetino magnesio",
+   "caja": [
+    0.243,
+    0.46,
+    0.743,
+    0.629
+   ],
+   "h": 0.053649999999999975,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 1,
+   "n": 4
+  },
+  {
+   "t0": 8.25,
+   "t1": 8.75,
+   "texto": "yzinc",
+   "caja": [
+    0.361,
+    0.516,
+    0.639,
+    0.576
+   ],
+   "h": 0.06040000000000001,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 1,
+   "n": 1
+  },
+  {
+   "t0": 8.75,
+   "t1": 9.25,
+   "texto": "yesta dejando",
+   "caja": [
+    0.165,
+    0.511,
+    0.828,
+    0.576
+   ],
+   "h": 0.0645,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 1,
+   "n": 1
+  },
+  {
+   "t0": 9.25,
+   "t1": 9.75,
+   "texto": "que se las",
+   "caja": [
+    0.281,
+    0.515,
+    0.728,
+    0.576
+   ],
+   "h": 0.06140000000000001,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 1,
+   "n": 1
+  },
+  {
+   "t0": 9.75,
+   "t1": 10.75,
+   "texto": "coman los bichos",
+   "caja": [
+    0.111,
+    0.516,
+    0.885,
+    0.567
+   ],
+   "h": 0.051100000000000034,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 1,
+   "n": 2
+  },
+  {
+   "t0": 10.75,
+   "t1": 12.25,
+   "texto": "esa television encendida",
+   "caja": [
+    0.185,
+    0.487,
+    0.794,
+    0.593
+   ],
+   "h": 0.05160000000000001,
+   "voz": 1.0,
+   "mov": 0.001,
+   "presencia": 1.0,
+   "n_cuadro": 1,
+   "n": 3
+  },
+  {
+   "t0": 12.25,
+   "t1": 13.25,
+   "texto": "para poder dormirte",
+   "caja": [
+    0.246,
+    0.488,
+    0.745,
+    0.593
+   ],
+   "h": 0.054200000000000054,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 1,
+   "n": 2
+  },
+  {
+   "t0": 13.25,
+   "t1": 14.25,
+   "texto": "esas conversaciones donde",
+   "caja": [
+    0.15,
+    0.473,
+    0.835,
+    0.591
+   ],
+   "h": 0.04142499999999996,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 1,
+   "n": 2
+  },
+  {
+   "t0": 13.25,
+   "t1": 13.75,
+   "texto": "donde",
+   "caja": [
+    0.354,
+    0.57,
+    0.646,
+    0.62
+   ],
+   "h": 0.050000000000000044,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 2,
+   "n": 1
+  },
+  {
+   "t0": 14.75,
+   "t1": 15.75,
+   "texto": "asientes sin haber",
+   "caja": [
+    0.232,
+    0.493,
+    0.753,
+    0.595
+   ],
+   "h": 0.04895000000000001,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 1,
+   "n": 2
+  },
+  {
+   "t0": 15.75,
+   "t1": 16.25,
+   "texto": "entendido nada",
+   "caja": [
+    0.15,
+    0.518,
+    0.85,
+    0.566
+   ],
+   "h": 0.04789999999999994,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 1,
+   "n": 1
+  },
+  {
+   "t0": 17.25,
+   "t1": 17.75,
+   "texto": "que aparece",
+   "caja": [
+    0.226,
+    0.522,
+    0.781,
+    0.575
+   ],
+   "h": 0.053099999999999925,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 1,
+   "n": 1
+  },
+  {
+   "t0": 17.75,
+   "t1": 18.75,
+   "texto": "justo cuando todo",
+   "caja": [
+    0.187,
+    0.487,
+    0.789,
+    0.593
+   ],
+   "h": 0.05625000000000005,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 1,
+   "n": 2
+  },
+  {
+   "t0": 18.75,
+   "t1": 19.25,
+   "texto": "se queda en",
+   "caja": [
+    0.215,
+    0.513,
+    0.78,
+    0.576
+   ],
+   "h": 0.0625,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 1,
+   "n": 1
+  },
+  {
+   "t0": 19.25,
+   "t1": 19.75,
+   "texto": "silencio",
+   "caja": [
+    0.326,
+    0.515,
+    0.67,
+    0.566
+   ],
+   "h": 0.051000000000000045,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 1,
+   "n": 1
+  },
+  {
+   "t0": 19.75,
+   "t1": 20.25,
+   "texto": "no esla",
+   "caja": [
+    0.317,
+    0.51,
+    0.678,
+    0.571
+   ],
+   "h": 0.06040000000000001,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 1,
+   "n": 1
+  },
+  {
+   "t0": 20.25,
+   "t1": 20.75,
+   "texto": "edad",
+   "caja": [
+    0.38,
+    0.51,
+    0.626,
+    0.57
+   ],
+   "h": 0.05940000000000001,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 1,
+   "n": 1
+  },
+  {
+   "t0": 20.75,
+   "t1": 21.25,
+   "texto": "son los primeros",
+   "caja": [
+    0.118,
+    0.515,
+    0.881,
+    0.573
+   ],
+   "h": 0.05830000000000002,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 1,
+   "n": 1
+  },
+  {
+   "t0": 21.25,
+   "t1": 22.25,
+   "texto": "sintomas de tu",
+   "caja": [
+    0.163,
+    0.515,
+    0.839,
+    0.568
+   ],
+   "h": 0.053100000000000036,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 1,
+   "n": 2
+  },
+  {
+   "t0": 22.25,
+   "t1": 22.75,
+   "texto": "nervio auditivo",
+   "caja": [
+    0.161,
+    0.515,
+    0.837,
+    0.567
+   ],
+   "h": 0.052100000000000035,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 1,
+   "n": 1
+  },
+  {
+   "t0": 22.75,
+   "t1": 24.25,
+   "texto": "inflamandose por dentro",
+   "caja": [
+    0.191,
+    0.49,
+    0.794,
+    0.601
+   ],
+   "h": 0.05410000000000001,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 1,
+   "n": 3
+  },
+  {
+   "t0": 24.25,
+   "t1": 25.25,
+   "texto": "estas 4 plantas",
+   "caja": [
+    0.167,
+    0.519,
+    0.838,
+    0.569
+   ],
+   "h": 0.05044999999999994,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 1,
+   "n": 2
+  },
+  {
+   "t0": 25.75,
+   "t1": 26.25,
+   "texto": "actuan sobre el",
+   "caja": [
+    0.156,
+    0.513,
+    0.844,
+    0.567
+   ],
+   "h": 0.053200000000000025,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 1,
+   "n": 1
+  },
+  {
+   "t0": 26.25,
+   "t1": 27.25,
+   "texto": "nervio auditivo",
+   "caja": [
+    0.165,
+    0.516,
+    0.835,
+    0.566
+   ],
+   "h": 0.050000000000000044,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 1,
+   "n": 2
+  },
+  {
+   "t0": 27.25,
+   "t1": 28.75,
+   "texto": "devolviendole el riego",
+   "caja": [
+    0.133,
+    0.49,
+    0.859,
+    0.605
+   ],
+   "h": 0.056749999999999995,
+   "voz": 1.0,
+   "mov": 0.001,
+   "presencia": 1.0,
+   "n_cuadro": 1,
+   "n": 3
+  },
+  {
+   "t0": 28.25,
+   "t1": 28.75,
+   "texto": "riego",
+   "caja": [
+    0.374,
+    0.541,
+    0.633,
+    0.606
+   ],
+   "h": 0.06559999999999999,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 2,
+   "n": 1
+  },
+  {
+   "t0": 28.75,
+   "t1": 29.25,
+   "texto": "que le falta",
+   "caja": [
+    0.252,
+    0.51,
+    0.752,
+    0.577
+   ],
+   "h": 0.06669999999999998,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 1,
+   "n": 1
+  },
+  {
+   "t0": 30.75,
+   "t1": 32.25,
+   "texto": "zumbido se calma",
+   "caja": [
+    0.237,
+    0.491,
+    0.752,
+    0.593
+   ],
+   "h": 0.049000000000000016,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 1,
+   "n": 3
+  },
+  {
+   "t0": 32.25,
+   "t1": 32.75,
+   "texto": "y evita que",
+   "caja": [
+    0.246,
+    0.516,
+    0.754,
+    0.576
+   ],
+   "h": 0.06040000000000001,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 1,
+   "n": 1
+  },
+  {
+   "t0": 32.75,
+   "t1": 33.75,
+   "texto": "ese pitido siga",
+   "caja": [
+    0.256,
+    0.512,
+    0.819,
+    0.576
+   ],
+   "h": 0.064,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 1,
+   "n": 2
+  },
+  {
+   "t0": 33.75,
+   "t1": 34.75,
+   "texto": "robandote el sue no",
+   "caja": [
+    0.128,
+    0.491,
+    0.878,
+    0.595
+   ],
+   "h": 0.0505,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 1,
+   "n": 2
+  },
+  {
+   "t0": 36.25,
+   "t1": 37.75,
+   "texto": "conversaciones",
+   "caja": [
+    0.159,
+    0.55,
+    0.841,
+    0.591
+   ],
+   "h": 0.04059999999999997,
+   "voz": 1.0,
+   "mov": 0.001,
+   "presencia": 1.0,
+   "n_cuadro": 2,
+   "n": 3
+  },
+  {
+   "t0": 36.75,
+   "t1": 37.75,
+   "texto": "ytus",
+   "caja": [
+    0.373,
+    0.488,
+    0.614,
+    0.547
+   ],
+   "h": 0.059400000000000064,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 2,
+   "n": 2
+  },
+  {
+   "t0": 37.75,
+   "t1": 38.25,
+   "texto": "son medicina",
+   "caja": [
+    0.194,
+    0.517,
+    0.794,
+    0.567
+   ],
+   "h": 0.04999999999999993,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 2,
+   "n": 1
+  },
+  {
+   "t0": 38.25,
+   "t1": 39.25,
+   "texto": "bendita para",
+   "caja": [
+    0.204,
+    0.484,
+    0.787,
+    0.55
+   ],
+   "h": 0.06565000000000004,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 3,
+   "n": 2
+  },
+  {
+   "t0": 38.25,
+   "t1": 39.25,
+   "texto": "calmar",
+   "caja": [
+    0.341,
+    0.545,
+    0.66,
+    0.594
+   ],
+   "h": 0.04850000000000004,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 3,
+   "n": 2
+  },
+  {
+   "t0": 39.25,
+   "t1": 40.25,
+   "texto": "el zumbido y",
+   "caja": [
+    0.252,
+    0.507,
+    0.795,
+    0.579
+   ],
+   "h": 0.07135000000000002,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 1,
+   "n": 2
+  },
+  {
+   "t0": 40.25,
+   "t1": 40.75,
+   "texto": "llevar un",
+   "caja": [
+    0.302,
+    0.513,
+    0.702,
+    0.574
+   ],
+   "h": 0.0605,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 1,
+   "n": 1
+  },
+  {
+   "t0": 40.75,
+   "t1": 42.25,
+   "texto": "control",
+   "caja": [
+    0.337,
+    0.547,
+    0.667,
+    0.593
+   ],
+   "h": 0.04579999999999995,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 2,
+   "n": 3
+  },
+  {
+   "t0": 42.75,
+   "t1": 44.25,
+   "texto": "Tinicalm",
+   "caja": [
+    0.269,
+    0.295,
+    0.724,
+    0.359
+   ],
+   "h": 0.06979999999999997,
+   "voz": 1.0,
+   "mov": 0.008,
+   "presencia": 1.0,
+   "n_cuadro": 7,
+   "n": 3
+  },
+  {
+   "t0": 44.25,
+   "t1": 44.75,
+   "texto": "son las4",
+   "caja": [
+    0.293,
+    0.515,
+    0.704,
+    0.57
+   ],
+   "h": 0.05520000000000003,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 2,
+   "n": 1
+  },
+  {
+   "t0": 44.25,
+   "t1": 45.75,
+   "texto": "Tinicalm",
+   "caja": [
+    0.596,
+    0.588,
+    0.744,
+    0.617
+   ],
+   "h": 0.029200000000000004,
+   "voz": 1.0,
+   "mov": 0.01,
+   "presencia": 1.0,
+   "n_cuadro": 2,
+   "n": 3
+  },
+  {
+   "t0": 44.75,
+   "t1": 45.75,
+   "texto": "plantas que miles",
+   "caja": [
+    0.231,
+    0.488,
+    0.768,
+    0.594
+   ],
+   "h": 0.056800000000000045,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 2,
+   "n": 2
+  },
+  {
+   "t0": 45.75,
+   "t1": 46.75,
+   "texto": "ya usan para",
+   "caja": [
+    0.202,
+    0.52,
+    0.792,
+    0.577
+   ],
+   "h": 0.05624999999999991,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 1,
+   "n": 2
+  },
+  {
+   "t0": 46.75,
+   "t1": 47.75,
+   "texto": "calmar su zumbido",
+   "caja": [
+    0.275,
+    0.49,
+    0.715,
+    0.594
+   ],
+   "h": 0.05105,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 1,
+   "n": 2
+  },
+  {
+   "t0": 48.25,
+   "t1": 48.75,
+   "texto": "gracias a su",
+   "caja": [
+    0.228,
+    0.51,
+    0.776,
+    0.578
+   ],
+   "h": 0.06769999999999998,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 1,
+   "n": 1
+  },
+  {
+   "t0": 48.75,
+   "t1": 50.25,
+   "texto": "formato transde rmico",
+   "caja": [
+    0.128,
+    0.485,
+    0.872,
+    0.594
+   ],
+   "h": 0.05160000000000001,
+   "voz": 1.0,
+   "mov": 0.001,
+   "presencia": 1.0,
+   "n_cuadro": 1,
+   "n": 3
+  },
+  {
+   "t0": 50.25,
+   "t1": 51.25,
+   "texto": "tu cuerpo las",
+   "caja": [
+    0.202,
+    0.515,
+    0.8,
+    0.574
+   ],
+   "h": 0.059850000000000014,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 1,
+   "n": 2
+  },
+  {
+   "t0": 51.75,
+   "t1": 52.25,
+   "texto": "hasta 9 veces",
+   "caja": [
+    0.202,
+    0.515,
+    0.806,
+    0.572
+   ],
+   "h": 0.05730000000000002,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 1,
+   "n": 1
+  },
+  {
+   "t0": 52.25,
+   "t1": 53.25,
+   "texto": "mas que las",
+   "caja": [
+    0.265,
+    0.511,
+    0.738,
+    0.575
+   ],
+   "h": 0.064,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 1,
+   "n": 2
+  },
+  {
+   "t0": 53.75,
+   "t1": 54.25,
+   "texto": "hoy es tu",
+   "caja": [
+    0.285,
+    0.508,
+    0.715,
+    0.582
+   ],
+   "h": 0.07400000000000007,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 1,
+   "n": 1
+  },
+  {
+   "t0": 54.25,
+   "t1": 55.25,
+   "texto": "turno ahora mismo",
+   "caja": [
+    0.219,
+    0.487,
+    0.762,
+    0.593
+   ],
+   "h": 0.05000000000000002,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 1,
+   "n": 2
+  },
+  {
+   "t0": 55.25,
+   "t1": 56.25,
+   "texto": "hay una promoci on",
+   "caja": [
+    0.114,
+    0.484,
+    0.888,
+    0.576
+   ],
+   "h": 0.06562500000000003,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 1,
+   "n": 2
+  },
+  {
+   "t0": 59.25,
+   "t1": 59.75,
+   "texto": "aves",
+   "caja": [
+    0.604,
+    0.523,
+    0.802,
+    0.564
+   ],
+   "h": 0.04059999999999997,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 3,
+   "n": 1
+  },
+  {
+   "t0": 59.75,
+   "t1": 60.75,
+   "texto": "el enlace hacia Tinicalm",
+   "caja": [
+    0.173,
+    0.517,
+    0.828,
+    0.61
+   ],
+   "h": 0.052125000000000005,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 5,
+   "n": 2
+  },
+  {
+   "t0": 60.75,
+   "t1": 61.25,
+   "texto": "abajo",
+   "caja": [
+    0.368,
+    0.517,
+    0.628,
+    0.574
+   ],
+   "h": 0.05729999999999991,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 9,
+   "n": 1
+  },
+  {
+   "t0": 61.25,
+   "t1": 62.25,
+   "texto": "consigue el tuyo",
+   "caja": [
+    0.133,
+    0.515,
+    0.866,
+    0.574
+   ],
+   "h": 0.059350000000000014,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 9,
+   "n": 2
+  },
+  {
+   "t0": 62.25,
+   "t1": 62.75,
+   "texto": "antes de que",
+   "caja": [
+    0.209,
+    0.517,
+    0.789,
+    0.572
+   ],
+   "h": 0.055199999999999916,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 10,
+   "n": 1
+  },
+  {
+   "t0": 62.75,
+   "t1": 63.75,
+   "texto": "agoten otra",
+   "caja": [
+    0.284,
+    0.519,
+    0.821,
+    0.573
+   ],
+   "h": 0.054099999999999926,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 8,
+   "n": 2
+  },
+  {
+   "t0": 16.75,
+   "t1": 17.25,
+   "texto": "es ese pitido",
+   "caja": [
+    0.209,
+    0.512,
+    0.785,
+    0.576
+   ],
+   "h": 0.0635,
+   "voz": 0.82,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 1,
+   "n": 1
+  },
+  {
+   "t0": 29.25,
+   "t1": 30.75,
+   "texto": "tu inflamaci6n baja",
+   "caja": [
+    0.167,
+    0.49,
+    0.815,
+    0.602
+   ],
+   "h": 0.056249999999999994,
+   "voz": 0.8,
+   "mov": 0.001,
+   "presencia": 1.0,
+   "n_cuadro": 1,
+   "n": 3
+  },
+  {
+   "t0": 43.25,
+   "t1": 43.75,
+   "texto": "floravance",
+   "caja": [
+    0.265,
+    0.517,
+    0.741,
+    0.572
+   ],
+   "h": 0.055199999999999916,
+   "voz": 0.8,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 7,
+   "n": 1
+  },
+  {
+   "t0": 40.75,
+   "t1": 42.25,
+   "texto": "tinnitus bajo",
+   "caja": [
+    0.206,
+    0.481,
+    0.781,
+    0.552
+   ],
+   "h": 0.07080000000000003,
+   "voz": 0.75,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 2,
+   "n": 3
+  },
+  {
+   "t0": 0.0,
+   "t1": 4.75,
+   "texto": "BAJALOS ZUMBIDOS",
+   "caja": [
+    0.283,
+    0.137,
+    0.717,
+    0.232
+   ],
+   "h": 0.0432,
+   "voz": 0.73,
+   "mov": 0.001,
+   "presencia": 1.0,
+   "n_cuadro": 2,
+   "n": 10
+  },
+  {
+   "t0": 35.25,
+   "t1": 35.75,
+   "texto": "la concentraci6n",
+   "caja": [
+    0.126,
+    0.513,
+    0.87,
+    0.567
+   ],
+   "h": 0.053200000000000025,
+   "voz": 0.72,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 1,
+   "n": 1
+  },
+  {
+   "t0": 42.25,
+   "t1": 43.25,
+   "texto": "este tinicalm de",
+   "caja": [
+    0.144,
+    0.516,
+    0.854,
+    0.567
+   ],
+   "h": 0.051100000000000034,
+   "voz": 0.71,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 4,
+   "n": 2
+  },
+  {
+   "t0": 42.75,
+   "t1": 44.25,
+   "texto": "by Floravance",
+   "caja": [
+    0.502,
+    0.354,
+    0.724,
+    0.385
+   ],
+   "h": 0.027100000000000013,
+   "voz": 0.67,
+   "mov": 0.004,
+   "presencia": 1.0,
+   "n_cuadro": 7,
+   "n": 3
+  },
+  {
+   "t0": 57.75,
+   "t1": 58.75,
+   "texto": "Illévate dos gratis Tinicalm",
+   "caja": [
+    0.118,
+    0.512,
+    0.885,
+    0.647
+   ],
+   "h": 0.062,
+   "voz": 0.64,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 2,
+   "n": 2
+  },
+  {
+   "t0": 57.06,
+   "t1": 57.94,
+   "texto": "compra dos y Tinicalm",
+   "caja": [
+    0.189,
+    0.509,
+    0.817,
+    0.676
+   ],
+   "h": 0.06350000000000006,
+   "voz": 0.56,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 2,
+   "n": 1
+  },
+  {
+   "t0": 58.75,
+   "t1": 59.75,
+   "texto": "si todavia Tinicalm",
+   "caja": [
+    0.306,
+    0.547,
+    0.756,
+    0.641
+   ],
+   "h": 0.05392500000000003,
+   "voz": 0.53,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 2,
+   "n": 2
+  },
+  {
+   "t0": 37.75,
+   "t1": 39.75,
+   "texto": "Tinicaln",
+   "caja": [
+    0.819,
+    0.833,
+    0.951,
+    0.872
+   ],
+   "h": 0.040149999999999963,
+   "voz": 0.5,
+   "mov": 0.002,
+   "presencia": 1.0,
+   "n_cuadro": 2,
+   "n": 4
+  },
+  {
+   "t0": 63.25,
+   "t1": 63.75,
+   "texto": "Pondn",
+   "caja": [
+    0.485,
+    0.667,
+    0.539,
+    0.675
+   ],
+   "h": 0.008300000000000085,
+   "voz": 0.4,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 8,
+   "n": 1
+  },
+  {
+   "t0": 60.25,
+   "t1": 65.25,
+   "texto": "Efectivo",
+   "caja": [
+    0.372,
+    0.629,
+    0.436,
+    0.641
+   ],
+   "h": 0.011399999999999966,
+   "voz": 0.38,
+   "mov": 0.023,
+   "presencia": 0.9,
+   "n_cuadro": 9,
+   "n": 9
+  },
+  {
+   "t0": 44.75,
+   "t1": 45.25,
+   "texto": "SYSTERS OF-AU",
+   "caja": [
+    0.013,
+    0.223,
+    0.122,
+    0.245
+   ],
+   "h": 0.021900000000000003,
+   "voz": 0.36,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 3,
+   "n": 1
+  },
+  {
+   "t0": 42.75,
+   "t1": 44.25,
+   "texto": "Dolarde Ofdo",
+   "caja": [
+    0.667,
+    0.633,
+    0.778,
+    0.668
+   ],
+   "h": 0.019299999999999984,
+   "voz": 0.27,
+   "mov": 0.015,
+   "presencia": 1.0,
+   "n_cuadro": 7,
+   "n": 3
+  },
+  {
+   "t0": 60.25,
+   "t1": 65.25,
+   "texto": "byFloravance",
+   "caja": [
+    0.496,
+    0.447,
+    0.631,
+    0.466
+   ],
+   "h": 0.018199999999999994,
+   "voz": 0.25,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 8,
+   "n": 10
+  },
+  {
+   "t0": 60.25,
+   "t1": 65.25,
+   "texto": "Recupera silencio",
+   "caja": [
+    0.128,
+    0.104,
+    0.913,
+    0.395
+   ],
+   "h": 0.16012500000000002,
+   "voz": 0.19,
+   "mov": 0.001,
+   "presencia": 1.0,
+   "n_cuadro": 8,
+   "n": 10
+  },
+  {
+   "t0": 63.75,
+   "t1": 65.25,
+   "texto": "Garantiade30dias",
+   "caja": [
+    0.356,
+    0.734,
+    0.717,
+    0.757
+   ],
+   "h": 0.02289999999999992,
+   "voz": 0.14,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 8,
+   "n": 3
+  },
+  {
+   "t0": 60.25,
+   "t1": 65.25,
+   "texto": "Garantia de30 dias Compra 2unidadesy llevate la tercera gratis Envio gratis Pidelo en Floravance.com",
+   "caja": [
+    0.259,
+    0.724,
+    0.774,
+    0.911
+   ],
+   "h": 0.030200000000000005,
+   "voz": 0.1,
+   "mov": 0.018,
+   "presencia": 1.0,
+   "n_cuadro": 8,
+   "n": 10
+  },
+  {
+   "t0": 61.75,
+   "t1": 65.25,
+   "texto": "Haz clic en el boton de MAS INFORMACION",
+   "caja": [
+    0.294,
+    0.564,
+    0.713,
+    0.616
+   ],
+   "h": 0.026050000000000018,
+   "voz": 0.1,
+   "mov": 0.003,
+   "presencia": 1.0,
+   "n_cuadro": 8,
+   "n": 7
+  },
+  {
+   "t0": 42.75,
+   "t1": 44.25,
+   "texto": "12Piezas",
+   "caja": [
+    0.62,
+    0.575,
+    0.743,
+    0.593
+   ],
+   "h": 0.02090000000000003,
+   "voz": 0.0,
+   "mov": 0.011,
+   "presencia": 1.0,
+   "n_cuadro": 7,
+   "n": 3
+  },
+  {
+   "t0": 42.75,
+   "t1": 44.25,
+   "texto": "Perdida Aucitiva",
+   "caja": [
+    0.494,
+    0.636,
+    0.598,
+    0.676
+   ],
+   "h": 0.01974999999999999,
+   "voz": 0.0,
+   "mov": 0.014,
+   "presencia": 1.0,
+   "n_cuadro": 7,
+   "n": 3
+  },
+  {
+   "t0": 42.75,
+   "t1": 44.25,
+   "texto": "Efectivo ySeguro",
+   "caja": [
+    0.311,
+    0.647,
+    0.417,
+    0.68
+   ],
+   "h": 0.01980000000000004,
+   "voz": 0.0,
+   "mov": 0.006,
+   "presencia": 1.0,
+   "n_cuadro": 7,
+   "n": 3
+  },
+  {
+   "t0": 57.25,
+   "t1": 60.25,
+   "texto": "byFloravance",
+   "caja": [
+    0.609,
+    0.672,
+    0.793,
+    0.693
+   ],
+   "h": 0.02079999999999993,
+   "voz": 0.0,
+   "mov": 0.007,
+   "presencia": 1.0,
+   "n_cuadro": 2,
+   "n": 6
+  },
+  {
+   "t0": 60.25,
+   "t1": 65.25,
+   "texto": "Tinicalm",
+   "caja": [
+    0.363,
+    0.402,
+    0.637,
+    0.457
+   ],
+   "h": 0.05519999999999997,
+   "voz": 0.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 8,
+   "n": 10
+  },
+  {
+   "t0": 60.25,
+   "t1": 61.25,
+   "texto": "Perdida Auditva",
+   "caja": [
+    0.486,
+    0.626,
+    0.545,
+    0.649
+   ],
+   "h": 0.012550000000000006,
+   "voz": 0.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 8,
+   "n": 2
+  },
+  {
+   "t0": 60.25,
+   "t1": 61.75,
+   "texto": "Pidelo en Floravance.com",
+   "caja": [
+    0.259,
+    0.868,
+    0.774,
+    0.899
+   ],
+   "h": 0.031299999999999994,
+   "voz": 0.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 9,
+   "n": 3
+  },
+  {
+   "t0": 60.75,
+   "t1": 63.25,
+   "texto": "Segurn",
+   "caja": [
+    0.385,
+    0.653,
+    0.431,
+    0.66
+   ],
+   "h": 0.00785000000000008,
+   "voz": 0.0,
+   "mov": 0.012,
+   "presencia": 0.8,
+   "n_cuadro": 9,
+   "n": 4
+  },
+  {
+   "t0": 61.25,
+   "t1": 65.25,
+   "texto": "Perdida",
+   "caja": [
+    0.481,
+    0.649,
+    0.543,
+    0.662
+   ],
+   "h": 0.013499999999999956,
+   "voz": 0.0,
+   "mov": 0.023,
+   "presencia": 0.88,
+   "n_cuadro": 9,
+   "n": 7
+  },
+  {
+   "t0": 61.25,
+   "t1": 62.75,
+   "texto": "Auditiva",
+   "caja": [
+    0.485,
+    0.66,
+    0.541,
+    0.67
+   ],
+   "h": 0.009399999999999964,
+   "voz": 0.0,
+   "mov": 0.001,
+   "presencia": 1.0,
+   "n_cuadro": 10,
+   "n": 3
+  },
+  {
+   "t0": 63.25,
+   "t1": 63.75,
+   "texto": "Eectno",
+   "caja": [
+    0.37,
+    0.668,
+    0.431,
+    0.677
+   ],
+   "h": 0.009400000000000075,
+   "voz": 0.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 8,
+   "n": 1
+  }
+ ],
+ "_sub_tracks": [
+  {
+   "t0": 0.0,
+   "t1": 1.25,
+   "texto": "usted tiene los",
+   "caja": [
+    0.17,
+    0.516,
+    0.83,
+    0.567
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0511,
+   "contraste": 240.0,
+   "_voz": 1.0,
+   "_n_obs": 3,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 1.25,
+   "t1": 2.75,
+   "texto": "zumbidos mas potentes",
+   "caja": [
+    0.165,
+    0.49,
+    0.819,
+    0.599
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0516,
+   "contraste": 251.0,
+   "_voz": 1.0,
+   "_n_obs": 3,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 2.75,
+   "t1": 3.25,
+   "texto": "de la naturaleza",
+   "caja": [
+    0.141,
+    0.516,
+    0.856,
+    0.566
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.05,
+   "contraste": 227.0,
+   "_voz": 1.0,
+   "_n_obs": 1,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 3.25,
+   "t1": 3.75,
+   "texto": "en estas 4",
+   "caja": [
+    0.272,
+    0.518,
+    0.733,
+    0.566
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0479,
+   "contraste": 246.0,
+   "_voz": 1.0,
+   "_n_obs": 1,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 3.75,
+   "t1": 4.25,
+   "texto": "plantas",
+   "caja": [
+    0.339,
+    0.516,
+    0.676,
+    0.573
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0573,
+   "contraste": 224.0,
+   "_voz": 1.0,
+   "_n_obs": 1,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 4.75,
+   "t1": 6.25,
+   "texto": "se llaman ginkgo",
+   "caja": [
+    0.109,
+    0.511,
+    0.881,
+    0.577
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0656,
+   "contraste": 226.0,
+   "_voz": 1.0,
+   "_n_obs": 3,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 6.25,
+   "t1": 8.25,
+   "texto": "biloba bimocetino magnesio",
+   "caja": [
+    0.243,
+    0.46,
+    0.743,
+    0.629
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0536,
+   "contraste": 252.0,
+   "_voz": 1.0,
+   "_n_obs": 4,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 8.25,
+   "t1": 8.75,
+   "texto": "yzinc",
+   "caja": [
+    0.361,
+    0.516,
+    0.639,
+    0.576
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0604,
+   "contraste": 224.0,
+   "_voz": 1.0,
+   "_n_obs": 1,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 8.75,
+   "t1": 9.25,
+   "texto": "yesta dejando",
+   "caja": [
+    0.165,
+    0.511,
+    0.828,
+    0.576
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0645,
+   "contraste": 238.7,
+   "_voz": 1.0,
+   "_n_obs": 1,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 9.25,
+   "t1": 9.75,
+   "texto": "que se las",
+   "caja": [
+    0.281,
+    0.515,
+    0.728,
+    0.576
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0614,
+   "contraste": 225.0,
+   "_voz": 1.0,
+   "_n_obs": 1,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 9.75,
+   "t1": 10.75,
+   "texto": "coman los bichos",
+   "caja": [
+    0.111,
+    0.516,
+    0.885,
+    0.567
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0511,
+   "contraste": 240.0,
+   "_voz": 1.0,
+   "_n_obs": 2,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 10.75,
+   "t1": 12.25,
+   "texto": "esa television encendida",
+   "caja": [
+    0.185,
+    0.487,
+    0.794,
+    0.593
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0516,
+   "contraste": 250.0,
+   "_voz": 1.0,
+   "_n_obs": 3,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 12.25,
+   "t1": 13.25,
+   "texto": "para poder dormirte",
+   "caja": [
+    0.246,
+    0.488,
+    0.745,
+    0.593
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0542,
+   "contraste": 249.0,
+   "_voz": 1.0,
+   "_n_obs": 2,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 13.25,
+   "t1": 14.25,
+   "texto": "esas conversaciones donde",
+   "caja": [
+    0.15,
+    0.473,
+    0.835,
+    0.591
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0414,
+   "contraste": 254.0,
+   "_voz": 1.0,
+   "_n_obs": 2,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 13.25,
+   "t1": 13.75,
+   "texto": "donde",
+   "caja": [
+    0.354,
+    0.57,
+    0.646,
+    0.62
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.05,
+   "contraste": 254.0,
+   "_voz": 1.0,
+   "_n_obs": 1,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 14.75,
+   "t1": 15.75,
+   "texto": "asientes sin haber",
+   "caja": [
+    0.232,
+    0.493,
+    0.753,
+    0.595
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.049,
+   "contraste": 251.0,
+   "_voz": 1.0,
+   "_n_obs": 2,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 15.75,
+   "t1": 16.25,
+   "texto": "entendido nada",
+   "caja": [
+    0.15,
+    0.518,
+    0.85,
+    0.566
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0479,
+   "contraste": 228.0,
+   "_voz": 1.0,
+   "_n_obs": 1,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 17.25,
+   "t1": 17.75,
+   "texto": "que aparece",
+   "caja": [
+    0.226,
+    0.522,
+    0.781,
+    0.575
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0531,
+   "contraste": 243.0,
+   "_voz": 1.0,
+   "_n_obs": 1,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 17.75,
+   "t1": 18.75,
+   "texto": "justo cuando todo",
+   "caja": [
+    0.187,
+    0.487,
+    0.789,
+    0.593
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0563,
+   "contraste": 250.0,
+   "_voz": 1.0,
+   "_n_obs": 2,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 18.75,
+   "t1": 19.25,
+   "texto": "se queda en",
+   "caja": [
+    0.215,
+    0.513,
+    0.78,
+    0.576
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0625,
+   "contraste": 224.0,
+   "_voz": 1.0,
+   "_n_obs": 1,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 19.25,
+   "t1": 19.75,
+   "texto": "silencio",
+   "caja": [
+    0.326,
+    0.515,
+    0.67,
+    0.566
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.051,
+   "contraste": 225.0,
+   "_voz": 1.0,
+   "_n_obs": 1,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 19.75,
+   "t1": 20.25,
+   "texto": "no esla",
+   "caja": [
+    0.317,
+    0.51,
+    0.678,
+    0.571
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0604,
+   "contraste": 226.0,
+   "_voz": 1.0,
+   "_n_obs": 1,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 20.25,
+   "t1": 20.75,
+   "texto": "edad",
+   "caja": [
+    0.38,
+    0.51,
+    0.626,
+    0.57
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0594,
+   "contraste": 223.0,
+   "_voz": 1.0,
+   "_n_obs": 1,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 20.75,
+   "t1": 21.25,
+   "texto": "son los primeros",
+   "caja": [
+    0.118,
+    0.515,
+    0.881,
+    0.573
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0583,
+   "contraste": 244.0,
+   "_voz": 1.0,
+   "_n_obs": 1,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 21.25,
+   "t1": 22.25,
+   "texto": "sintomas de tu",
+   "caja": [
+    0.163,
+    0.515,
+    0.839,
+    0.568
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0531,
+   "contraste": 235.0,
+   "_voz": 1.0,
+   "_n_obs": 2,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 22.25,
+   "t1": 22.75,
+   "texto": "nervio auditivo",
+   "caja": [
+    0.161,
+    0.515,
+    0.837,
+    0.567
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0521,
+   "contraste": 227.0,
+   "_voz": 1.0,
+   "_n_obs": 1,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 22.75,
+   "t1": 24.25,
+   "texto": "inflamandose por dentro",
+   "caja": [
+    0.191,
+    0.49,
+    0.794,
+    0.601
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0541,
+   "contraste": 251.0,
+   "_voz": 1.0,
+   "_n_obs": 3,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 24.25,
+   "t1": 25.25,
+   "texto": "estas 4 plantas",
+   "caja": [
+    0.167,
+    0.519,
+    0.838,
+    0.569
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0504,
+   "contraste": 237.0,
+   "_voz": 1.0,
+   "_n_obs": 2,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 25.75,
+   "t1": 26.25,
+   "texto": "actuan sobre el",
+   "caja": [
+    0.156,
+    0.513,
+    0.844,
+    0.567
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0532,
+   "contraste": 229.0,
+   "_voz": 1.0,
+   "_n_obs": 1,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 26.25,
+   "t1": 27.25,
+   "texto": "nervio auditivo",
+   "caja": [
+    0.165,
+    0.516,
+    0.835,
+    0.566
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.05,
+   "contraste": 231.5,
+   "_voz": 1.0,
+   "_n_obs": 2,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 27.25,
+   "t1": 28.75,
+   "texto": "devolviendole el riego",
+   "caja": [
+    0.133,
+    0.49,
+    0.859,
+    0.605
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0567,
+   "contraste": 250.0,
+   "_voz": 1.0,
+   "_n_obs": 3,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 28.25,
+   "t1": 28.75,
+   "texto": "riego",
+   "caja": [
+    0.374,
+    0.541,
+    0.633,
+    0.606
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0656,
+   "contraste": 223.0,
+   "_voz": 1.0,
+   "_n_obs": 1,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 28.75,
+   "t1": 29.25,
+   "texto": "que le falta",
+   "caja": [
+    0.252,
+    0.51,
+    0.752,
+    0.577
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0667,
+   "contraste": 230.0,
+   "_voz": 1.0,
+   "_n_obs": 1,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 30.75,
+   "t1": 32.25,
+   "texto": "zumbido se calma",
+   "caja": [
+    0.237,
+    0.491,
+    0.752,
+    0.593
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.049,
+   "contraste": 252.0,
+   "_voz": 1.0,
+   "_n_obs": 3,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 32.25,
+   "t1": 32.75,
+   "texto": "y evita que",
+   "caja": [
+    0.246,
+    0.516,
+    0.754,
+    0.576
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0604,
+   "contraste": 226.0,
+   "_voz": 1.0,
+   "_n_obs": 1,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 32.75,
+   "t1": 33.75,
+   "texto": "ese pitido siga",
+   "caja": [
+    0.256,
+    0.512,
+    0.819,
+    0.576
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.064,
+   "contraste": 238.0,
+   "_voz": 1.0,
+   "_n_obs": 2,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 33.75,
+   "t1": 34.75,
+   "texto": "robandote el sue no",
+   "caja": [
+    0.128,
+    0.491,
+    0.878,
+    0.595
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0505,
+   "contraste": 247.9,
+   "_voz": 1.0,
+   "_n_obs": 2,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 36.25,
+   "t1": 37.75,
+   "texto": "conversaciones",
+   "caja": [
+    0.159,
+    0.55,
+    0.841,
+    0.591
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0406,
+   "contraste": 225.0,
+   "_voz": 1.0,
+   "_n_obs": 3,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 36.75,
+   "t1": 37.75,
+   "texto": "ytus",
+   "caja": [
+    0.373,
+    0.488,
+    0.614,
+    0.547
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0594,
+   "contraste": 245.5,
+   "_voz": 1.0,
+   "_n_obs": 2,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 37.75,
+   "t1": 38.25,
+   "texto": "son medicina",
+   "caja": [
+    0.194,
+    0.517,
+    0.794,
+    0.567
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.05,
+   "contraste": 226.0,
+   "_voz": 1.0,
+   "_n_obs": 1,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 38.25,
+   "t1": 39.25,
+   "texto": "bendita para",
+   "caja": [
+    0.204,
+    0.484,
+    0.787,
+    0.55
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0657,
+   "contraste": 226.5,
+   "_voz": 1.0,
+   "_n_obs": 2,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 38.25,
+   "t1": 39.25,
+   "texto": "calmar",
+   "caja": [
+    0.341,
+    0.545,
+    0.66,
+    0.594
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0485,
+   "contraste": 252.0,
+   "_voz": 1.0,
+   "_n_obs": 2,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 39.25,
+   "t1": 40.25,
+   "texto": "el zumbido y",
+   "caja": [
+    0.252,
+    0.507,
+    0.795,
+    0.579
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0714,
+   "contraste": 230.5,
+   "_voz": 1.0,
+   "_n_obs": 2,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 40.25,
+   "t1": 40.75,
+   "texto": "llevar un",
+   "caja": [
+    0.302,
+    0.513,
+    0.702,
+    0.574
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0605,
+   "contraste": 224.0,
+   "_voz": 1.0,
+   "_n_obs": 1,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 40.75,
+   "t1": 42.25,
+   "texto": "control",
+   "caja": [
+    0.337,
+    0.547,
+    0.667,
+    0.593
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0458,
+   "contraste": 253.0,
+   "_voz": 1.0,
+   "_n_obs": 3,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 44.25,
+   "t1": 44.75,
+   "texto": "son las4",
+   "caja": [
+    0.293,
+    0.515,
+    0.704,
+    0.57
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0552,
+   "contraste": 236.0,
+   "_voz": 1.0,
+   "_n_obs": 1,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 44.75,
+   "t1": 45.75,
+   "texto": "plantas que miles",
+   "caja": [
+    0.231,
+    0.488,
+    0.768,
+    0.594
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0568,
+   "contraste": 251.0,
+   "_voz": 1.0,
+   "_n_obs": 2,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 45.75,
+   "t1": 46.75,
+   "texto": "ya usan para",
+   "caja": [
+    0.202,
+    0.52,
+    0.792,
+    0.577
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0562,
+   "contraste": 240.0,
+   "_voz": 1.0,
+   "_n_obs": 2,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 46.75,
+   "t1": 47.75,
+   "texto": "calmar su zumbido",
+   "caja": [
+    0.275,
+    0.49,
+    0.715,
+    0.594
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.051,
+   "contraste": 249.5,
+   "_voz": 1.0,
+   "_n_obs": 2,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 48.25,
+   "t1": 48.75,
+   "texto": "gracias a su",
+   "caja": [
+    0.228,
+    0.51,
+    0.776,
+    0.578
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0677,
+   "contraste": 240.0,
+   "_voz": 1.0,
+   "_n_obs": 1,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 48.75,
+   "t1": 50.25,
+   "texto": "formato transde rmico",
+   "caja": [
+    0.128,
+    0.485,
+    0.872,
+    0.594
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0516,
+   "contraste": 228.0,
+   "_voz": 1.0,
+   "_n_obs": 3,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 50.25,
+   "t1": 51.25,
+   "texto": "tu cuerpo las",
+   "caja": [
+    0.202,
+    0.515,
+    0.8,
+    0.574
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0599,
+   "contraste": 243.0,
+   "_voz": 1.0,
+   "_n_obs": 2,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 51.75,
+   "t1": 52.25,
+   "texto": "hasta 9 veces",
+   "caja": [
+    0.202,
+    0.515,
+    0.806,
+    0.572
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0573,
+   "contraste": 248.0,
+   "_voz": 1.0,
+   "_n_obs": 1,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 52.25,
+   "t1": 53.25,
+   "texto": "mas que las",
+   "caja": [
+    0.265,
+    0.511,
+    0.738,
+    0.575
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.064,
+   "contraste": 225.0,
+   "_voz": 1.0,
+   "_n_obs": 2,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 53.75,
+   "t1": 54.25,
+   "texto": "hoy es tu",
+   "caja": [
+    0.285,
+    0.508,
+    0.715,
+    0.582
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.074,
+   "contraste": 225.0,
+   "_voz": 1.0,
+   "_n_obs": 1,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 54.25,
+   "t1": 55.25,
+   "texto": "turno ahora mismo",
+   "caja": [
+    0.219,
+    0.487,
+    0.762,
+    0.593
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.05,
+   "contraste": 252.5,
+   "_voz": 1.0,
+   "_n_obs": 2,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 55.25,
+   "t1": 56.25,
+   "texto": "hay una promoci on",
+   "caja": [
+    0.114,
+    0.484,
+    0.888,
+    0.576
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0656,
+   "contraste": 226.0,
+   "_voz": 1.0,
+   "_n_obs": 2,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 59.75,
+   "t1": 60.75,
+   "texto": "el enlace hacia Tinicalm",
+   "caja": [
+    0.173,
+    0.517,
+    0.828,
+    0.61
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0521,
+   "contraste": 241.5,
+   "_voz": 1.0,
+   "_n_obs": 2,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 60.75,
+   "t1": 61.25,
+   "texto": "abajo",
+   "caja": [
+    0.368,
+    0.517,
+    0.628,
+    0.574
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0573,
+   "contraste": 224.0,
+   "_voz": 1.0,
+   "_n_obs": 1,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 61.25,
+   "t1": 62.25,
+   "texto": "consigue el tuyo",
+   "caja": [
+    0.133,
+    0.515,
+    0.866,
+    0.574
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0594,
+   "contraste": 234.5,
+   "_voz": 1.0,
+   "_n_obs": 2,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 62.25,
+   "t1": 62.75,
+   "texto": "antes de que",
+   "caja": [
+    0.209,
+    0.517,
+    0.789,
+    0.572
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0552,
+   "contraste": 230.0,
+   "_voz": 1.0,
+   "_n_obs": 1,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 62.75,
+   "t1": 63.75,
+   "texto": "agoten otra",
+   "caja": [
+    0.284,
+    0.519,
+    0.821,
+    0.573
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0541,
+   "contraste": 226.5,
+   "_voz": 1.0,
+   "_n_obs": 2,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 16.75,
+   "t1": 17.25,
+   "texto": "es ese pitido",
+   "caja": [
+    0.209,
+    0.512,
+    0.785,
+    0.576
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0635,
+   "contraste": 236.0,
+   "_voz": 0.82,
+   "_n_obs": 1,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 29.25,
+   "t1": 30.75,
+   "texto": "tu inflamaci6n baja",
+   "caja": [
+    0.167,
+    0.49,
+    0.815,
+    0.602
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0562,
+   "contraste": 251.0,
+   "_voz": 0.8,
+   "_n_obs": 3,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 43.25,
+   "t1": 43.75,
+   "texto": "floravance",
+   "caja": [
+    0.265,
+    0.517,
+    0.741,
+    0.572
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0552,
+   "contraste": 225.0,
+   "_voz": 0.8,
+   "_n_obs": 1,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 40.75,
+   "t1": 42.25,
+   "texto": "tinnitus bajo",
+   "caja": [
+    0.206,
+    0.481,
+    0.781,
+    0.552
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0708,
+   "contraste": 224.0,
+   "_voz": 0.75,
+   "_n_obs": 3,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 0.0,
+   "t1": 4.75,
+   "texto": "BAJALOS ZUMBIDOS",
+   "caja": [
+    0.283,
+    0.137,
+    0.717,
+    0.232
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0432,
+   "contraste": 253.0,
+   "_voz": 0.73,
+   "_n_obs": 10,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 35.25,
+   "t1": 35.75,
+   "texto": "la concentraci6n",
+   "caja": [
+    0.126,
+    0.513,
+    0.87,
+    0.567
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0532,
+   "contraste": 227.0,
+   "_voz": 0.72,
+   "_n_obs": 1,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 42.25,
+   "t1": 43.25,
+   "texto": "este tinicalm de",
+   "caja": [
+    0.144,
+    0.516,
+    0.854,
+    0.567
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0511,
+   "contraste": 227.0,
+   "_voz": 0.71,
+   "_n_obs": 2,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 57.75,
+   "t1": 58.75,
+   "texto": "Illévate dos gratis Tinicalm",
+   "caja": [
+    0.118,
+    0.512,
+    0.885,
+    0.647
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.062,
+   "contraste": 236.0,
+   "_voz": 0.64,
+   "_n_obs": 2,
+   "fuente": "clasificar_texto"
+  }
+ ],
+ "_ocr_fuente": "ocr_denso nuevo"
+}

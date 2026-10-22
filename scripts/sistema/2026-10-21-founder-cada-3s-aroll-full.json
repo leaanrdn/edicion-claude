@@ -1,0 +1,9 @@
+{
+ "fecha": "21-10",
+ "quien": "Leandro",
+ "cita": "obligatorio que cada 3 segundos en el a-roll full-screen(no pantalla dividida, no pip, no croma, etc) debe pasar algo distinto como te nombraba antes, reemplazar limite de 5",
+ "reglas_archivo": "",
+ "skills": ["renovacion"],
+ "skill_texto": "(21-10, Leandro) FOUNDER: CADA 3 s de a-roll FULL-SCREEN (no split/pip/croma) pasa algo distinto (insert, zoom seco/progresivo, texto eventual, b-roll full, cambio de formato); REEMPLAZA el «nunca >5 s de talking-head solo». Gate `huecos_broll.py --max 3.0`.",
+ "recordatorio": "FOUNDER: cada 3 s de a-roll FULL-SCREEN pasa algo distinto (reemplaza el límite de 5 s) (Leandro 21-10)."
+}

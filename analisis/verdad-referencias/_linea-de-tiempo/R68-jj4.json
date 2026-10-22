@@ -1,0 +1,341 @@
+{
+ "ref": "R68-jj4",
+ "eventos": [
+  {
+   "t": 0.0,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — render fantasia: anciano con capucha burdeos vierte liquido dorado en el oido de un joven",
+   "donde": null,
+   "t_fin": 1.9,
+   "orden": 1,
+   "guion": {
+    "palabra": "Mira",
+    "dt": 0.0,
+    "idx_palabra": 0,
+    "frase": "Mira lo que le ocurre a tu oído cuando comienzas a usar los parches transdérmicos Tinnical de Floravance.",
+    "parte": "hook",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "comienzas",
+    "dt": 0.04,
+    "idx_palabra": 9,
+    "frase": "Mira lo que le ocurre a tu oído cuando comienzas a usar los parches transdérmicos Tinnical de Floravance.",
+    "parte": "hook",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 1.9,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — medico ~50 con parche junto a la cara y caja Tinicalm en la otra mano, sonrie a camara",
+   "donde": null,
+   "t_fin": 3.9,
+   "orden": 2,
+   "guion": {
+    "palabra": "comienzas",
+    "dt": 0.04,
+    "idx_palabra": 9,
+    "frase": "Mira lo que le ocurre a tu oído cuando comienzas a usar los parches transdérmicos Tinnical de Floravance.",
+    "parte": "hook",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "transdérmicos",
+    "dt": 0.56,
+    "idx_palabra": 14,
+    "frase": "Mira lo que le ocurre a tu oído cuando comienzas a usar los parches transdérmicos Tinnical de Floravance.",
+    "parte": "hook",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 3.9,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — primer plano de paciente acostado de perfil; medico con guantes azules, parche pegado bajo la oreja",
+   "donde": null,
+   "t_fin": 5.6,
+   "orden": 3,
+   "guion": {
+    "palabra": "transdérmicos",
+    "dt": 0.56,
+    "idx_palabra": 14,
+    "frase": "Mira lo que le ocurre a tu oído cuando comienzas a usar los parches transdérmicos Tinnical de Floravance.",
+    "parte": "hook",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "Al",
+    "dt": -0.04,
+    "idx_palabra": 18,
+    "frase": "Al colocar este pequeño y discreto parche en la piel, justo detrás de la oreja se activa un sistema de liberación avanzada.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 5.6,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — mujer ~42 coleta, remera roja, cocina, de perfil, se toca detras de la oreja",
+   "donde": null,
+   "t_fin": 8.1,
+   "orden": 4,
+   "guion": {
+    "palabra": "Al",
+    "dt": -0.04,
+    "idx_palabra": 18,
+    "frase": "Al colocar este pequeño y discreto parche en la piel, justo detrás de la oreja se activa un sistema de liberación avanzada.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "piel",
+    "dt": 0.24,
+    "idx_palabra": 27,
+    "frase": "Al colocar este pequeño y discreto parche en la piel, justo detrás de la oreja se activa un sistema de liberación avanzada.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 8.1,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — 3D cabeza translucida de perfil, parche en el cuello, chorro arcoiris al oido",
+   "donde": null,
+   "t_fin": 12.2,
+   "orden": 5,
+   "guion": {
+    "palabra": "piel",
+    "dt": 0.24,
+    "idx_palabra": 27,
+    "frase": "Al colocar este pequeño y discreto parche en la piel, justo detrás de la oreja se activa un sistema de liberación avanzada.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "avanzada",
+    "dt": 0.68,
+    "idx_palabra": 39,
+    "frase": "Al colocar este pequeño y discreto parche en la piel, justo detrás de la oreja se activa un sistema de liberación avanzada.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 12.2,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — 3D macro de capas de piel con el disco, lucecitas hacia capilares",
+   "donde": null,
+   "t_fin": 14.6,
+   "orden": 6,
+   "guion": {
+    "palabra": "avanzada",
+    "dt": 0.68,
+    "idx_palabra": 39,
+    "frase": "Al colocar este pequeño y discreto parche en la piel, justo detrás de la oreja se activa un sistema de liberación avanzada.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "piel",
+    "dt": 0.06,
+    "idx_palabra": 49,
+    "frase": "Se absorbe de forma directa a través de la piel.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 14.6,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — 3D corte del oido externo/medio/interno, coclea, particulas",
+   "donde": null,
+   "t_fin": 17.8,
+   "orden": 7,
+   "guion": {
+    "palabra": "piel",
+    "dt": 0.06,
+    "idx_palabra": 49,
+    "frase": "Se absorbe de forma directa a través de la piel.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "afectada",
+    "dt": 0.66,
+    "idx_palabra": 59,
+    "frase": "Los componentes activos viajan de inmediato hacia la zona afectada, forzando la apertura de los microvasos sanguíneos que alimentan el oído interno.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 17.8,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — 3D microvasos rosa-rojos sobre bruma dorada",
+   "donde": null,
+   "t_fin": 21.7,
+   "orden": 8,
+   "guion": {
+    "palabra": "afectada",
+    "dt": 0.66,
+    "idx_palabra": 59,
+    "frase": "Los componentes activos viajan de inmediato hacia la zona afectada, forzando la apertura de los microvasos sanguíneos que alimentan el oído interno.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "interno",
+    "dt": 0.62,
+    "idx_palabra": 71,
+    "frase": "Los componentes activos viajan de inmediato hacia la zona afectada, forzando la apertura de los microvasos sanguíneos que alimentan el oído interno.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 21.7,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — close-up manos de persona POV de pasajero: bandeja de avion con sobre Tinicalm acostado, rodillas con jean",
+   "donde": null,
+   "t_fin": 23.8,
+   "orden": 9,
+   "guion": {
+    "palabra": "interno",
+    "dt": 0.62,
+    "idx_palabra": 71,
+    "frase": "Los componentes activos viajan de inmediato hacia la zona afectada, forzando la apertura de los microvasos sanguíneos que alimentan el oído interno.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "te",
+    "dt": -0.04,
+    "idx_palabra": 79,
+    "frase": "Al ordenar dos cajas de parches Tinnical, te enviamos otras dos completamente gratis.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 23.8,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — mujer ~58 blusa floreada en parque, sube la caja hasta el menton",
+   "donde": null,
+   "t_fin": 26.2,
+   "orden": 10,
+   "guion": {
+    "palabra": "te",
+    "dt": -0.04,
+    "idx_palabra": 79,
+    "frase": "Al ordenar dos cajas de parches Tinnical, te enviamos otras dos completamente gratis.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "gratis",
+    "dt": 0.66,
+    "idx_palabra": 84,
+    "frase": "Al ordenar dos cajas de parches Tinnical, te enviamos otras dos completamente gratis.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 26.2,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — mujer ~38 musculosa verde oliva en jardin, caja grande a la izquierda, mira a camara",
+   "donde": null,
+   "t_fin": 28.8,
+   "orden": 11,
+   "guion": {
+    "palabra": "gratis",
+    "dt": 0.66,
+    "idx_palabra": 84,
+    "frase": "Al ordenar dos cajas de parches Tinnical, te enviamos otras dos completamente gratis.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "gratis",
+    "dt": 0.66,
+    "idx_palabra": 92,
+    "frase": "Es una promoción de dos más dos gratis, con envío totalmente gratuito hasta la puerta de tu casa.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 28.8,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — silueta translucida de cabeza/cuello con orbe en el oido; caja y disco se acercan",
+   "donde": null,
+   "t_fin": 31.4,
+   "orden": 12,
+   "guion": {
+    "palabra": "gratis",
+    "dt": 0.66,
+    "idx_palabra": 92,
+    "frase": "Es una promoción de dos más dos gratis, con envío totalmente gratuito hasta la puerta de tu casa.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "Tu",
+    "dt": -0.08,
+    "idx_palabra": 103,
+    "frase": "Tu pedido está protegido por una garantía de satisfacción de 30 días.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 31.4,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — 3D caja que gira sobre su eje sobre durazno; sello '30' tenue",
+   "donde": null,
+   "t_fin": 34.9,
+   "orden": 13,
+   "guion": {
+    "palabra": "Tu",
+    "dt": -0.08,
+    "idx_palabra": 103,
+    "frase": "Tu pedido está protegido por una garantía de satisfacción de 30 días.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "días",
+    "dt": 0.1,
+    "idx_palabra": 114,
+    "frase": "Tu pedido está protegido por una garantía de satisfacción de 30 días.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 34.9,
+   "tipo": "endcard_entra",
+   "que": "placa/endcard — placa de diseno: titular, producto, boton MAS INFORMACION con mano que hace clic, lista, pildora al pie",
+   "donde": null,
+   "t_fin": 37.68,
+   "orden": 14,
+   "guion": {
+    "palabra": "días",
+    "dt": 0.1,
+    "idx_palabra": 114,
+    "frase": "Tu pedido está protegido por una garantía de satisfacción de 30 días.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "información",
+    "dt": 0.42,
+    "idx_palabra": 122,
+    "frase": "Toca el botón de abajo para más información.",
+    "parte": "cta",
+    "en_silencio": true
+   }
+  }
+ ]
+}

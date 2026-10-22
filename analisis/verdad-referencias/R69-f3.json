@@ -1,0 +1,477 @@
+{
+ "ref": "R69-f3",
+ "dur_s": 79.8,
+ "auditado_hasta_s": 79.8,
+ "planos": [
+  {
+   "t0": 0.0,
+   "t1": 2.3,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.5,
+    0.55,
+    1.0,
+    1.0
+   ],
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "render_3d",
+   "desc": "3D anatomico de oido con cadena de huesecillos, ondas rojas concentricas y fibras naranjas hacia el nervio; fondo azul oscuro",
+   "estilo": "medico"
+  },
+  {
+   "t0": 2.3,
+   "t1": 6.1,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.5,
+    0.55,
+    1.0,
+    1.0
+   ],
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "render_3d",
+   "desc": "3D celulas ciliadas grises (danadas) junto a vaso sanguineo con grasa amarilla y globulos rojos; las celulas pasan a naranja (sanas) dentro del mismo clip"
+  },
+  {
+   "t0": 6.1,
+   "t1": 9.43,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.5,
+    0.55,
+    1.0,
+    1.0
+   ],
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "render_3d",
+   "desc": "3D cabeza humana de perfil transparente, oido con ondas naranjas, fondo amarillo; rotulo SEMANA 1"
+  },
+  {
+   "t0": 9.43,
+   "t1": 13.93,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.5,
+    0.55,
+    1.0,
+    1.0
+   ],
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "render_3d",
+   "desc": "3D hombre ~50 acostado de noche en la cama, cabeza transparente con ondas rojas en el oido, mesa de luz con lampara"
+  },
+  {
+   "t0": 13.93,
+   "t1": 17.17,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.5,
+    0.55,
+    1.0,
+    1.0
+   ],
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "manos",
+   "desc": "close-up manos de persona sosteniendo hoja de ginkgo sobre pasto desenfocado, fotorrealista, luz de dia"
+  },
+  {
+   "t0": 17.17,
+   "t1": 21.2,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.5,
+    0.55,
+    1.0,
+    1.0
+   ],
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "render_3d",
+   "desc": "3D arteria desde adentro con placas de grasa amarilla que se desprenden y quedan sangre limpia"
+  },
+  {
+   "t0": 21.2,
+   "t1": 23.5,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.5,
+    0.55,
+    1.0,
+    1.0
+   ],
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "render_3d",
+   "desc": "3D vaso sanguineo con globulos rojos y gotitas doradas, fondo rojo"
+  },
+  {
+   "t0": 23.5,
+   "t1": 25.0,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.5,
+    0.55,
+    1.0,
+    1.0
+   ],
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "manos",
+   "desc": "close-up manos de persona sosteniendo ramita de vinca con flor violeta sobre pasto, fotorrealista"
+  },
+  {
+   "t0": 25.0,
+   "t1": 29.27,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.5,
+    0.55,
+    1.0,
+    1.0
+   ],
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "render_3d",
+   "desc": "3D vaso en Y estrecho: sangre oscura, se tapa de amarillo y luego se abre con sangre roja y particulas verdes"
+  },
+  {
+   "t0": 29.27,
+   "t1": 34.33,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.5,
+    0.55,
+    1.0,
+    1.0
+   ],
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "render_3d",
+   "desc": "3D celulas ciliadas grises secas con vaso sanguineo arriba; la sangre llega y las celulas se vuelven rojas con pelitos"
+  },
+  {
+   "t0": 34.33,
+   "t1": 37.8,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.5,
+    0.55,
+    1.0,
+    1.0
+   ],
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "render_3d",
+   "desc": "3D hombre ~35 de perfil, cabeza transparente con cerebro naranja que pasa a verde, fondo turquesa; rotulo SEMANA 4"
+  },
+  {
+   "t0": 37.8,
+   "t1": 40.3,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.5,
+    0.55,
+    1.0,
+    1.0
+   ],
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "render_3d",
+   "desc": "3D hombre ~60 con anteojos y barba canosa sentado en living con biblioteca, cerebro naranja y nervio verde"
+  },
+  {
+   "t0": 40.3,
+   "t1": 43.07,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.5,
+    0.55,
+    1.0,
+    1.0
+   ],
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "render_3d",
+   "desc": "3D hombre ~40 con barba dentro de una camioneta (deposito de fondo), cerebro verde/naranja"
+  },
+  {
+   "t0": 43.07,
+   "t1": 46.0,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.5,
+    0.55,
+    1.0,
+    1.0
+   ],
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "render_3d",
+   "desc": "3D cerebro en primer plano con columna luminosa celeste y anillos que se expanden; neurona abajo"
+  },
+  {
+   "t0": 46.0,
+   "t1": 51.07,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.5,
+    0.55,
+    1.0,
+    1.0
+   ],
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "render_3d",
+   "desc": "3D hombre ~55 durmiendo de lado con cabeza transparente grande arriba, cerebro celeste y hilos dorados, noche"
+  },
+  {
+   "t0": 51.07,
+   "t1": 54.27,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.5,
+    0.55,
+    1.0,
+    1.0
+   ],
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "render_3d",
+   "desc": "3D oreja grande en primer plano con timpano verde y ondas verdes, fondo verde oscuro; rotulo SEMANA 8"
+  },
+  {
+   "t0": 54.27,
+   "t1": 57.7,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.5,
+    0.55,
+    1.0,
+    1.0
+   ],
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "render_3d",
+   "desc": "3D mujer ~60 de pelo canoso de perfil en jardin/banco al sol, ojos cerrados, nervio verde y parche en el cuello"
+  },
+  {
+   "t0": 57.7,
+   "t1": 61.9,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.5,
+    0.55,
+    1.0,
+    1.0
+   ],
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "render_3d",
+   "desc": "3D cerebro visto desde arriba: mitad izquierda gris con inflamacion roja y rayos, mitad derecha verde sana; linea oscura vertical al 50 % (parte de la imagen)"
+  },
+  {
+   "t0": 61.9,
+   "t1": 64.4,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.5,
+    0.55,
+    1.0,
+    1.0
+   ],
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "render_3d",
+   "desc": "3D mujer ~50 con rodete de perfil en cocina luminosa, cerebro naranja y nervio verde, parche en el cuello"
+  },
+  {
+   "t0": 64.4,
+   "t1": 67.63,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.5,
+    0.55,
+    1.0,
+    1.0
+   ],
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "manos",
+   "desc": "close-up manos de persona sosteniendo el sobre Tinicalm frente a un parque soleado"
+  },
+  {
+   "t0": 67.63,
+   "t1": 73.7,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.5,
+    0.55,
+    1.0,
+    1.0
+   ],
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "render_3d",
+   "desc": "3D pixar hombre ~45 sin remera, fondo azul; se toca el cuello con el parche, brilla el nervio y se ve el cerebro por transparencia (camara se acerca dentro del mismo clip)",
+   "estilo": "pixar"
+  },
+  {
+   "t0": 73.7,
+   "t1": 76.83,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.5,
+    0.55,
+    1.0,
+    1.0
+   ],
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "manos",
+   "desc": "close-up manos de persona sosteniendo el sobre Tinicalm sobre mesa de madera, lo gira"
+  },
+  {
+   "t0": 76.83,
+   "t1": 79.8,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.5,
+    0.55,
+    1.0,
+    1.0
+   ],
+   "medio": null,
+   "bn": false,
+   "tipo_imagen": "producto",
+   "desc": "tres sobres Tinicalm apoyados en una roca con helechos en bosque soleado; zoom lento hacia adelante (pantalla final de oferta, SIN placa de diseno)"
+  }
+ ],
+ "transiciones": [
+  {
+   "t": 2.3,
+   "tipo": "disolvencia",
+   "nota": "de ~1.9 a ~2.7 s; el scene score no la marco"
+  },
+  {
+   "t": 21.2,
+   "tipo": "disolvencia",
+   "nota": "de ~20.9 a ~21.5 s; el scene score no la marco"
+  }
+ ],
+ "cortes_falsos_scene": [],
+ "overlays": [
+  {
+   "t0": 6.1,
+   "t1": 9.0,
+   "tipo": "rotulo",
+   "texto": "SEMANA 1",
+   "caja": [
+    0.09,
+    0.3,
+    0.6,
+    0.39
+   ],
+   "nota": "caja naranja redondeada, texto blanco; sobre la imagen 3D (podria venir dentro de la imagen)"
+  },
+  {
+   "t0": 34.5,
+   "t1": 37.5,
+   "tipo": "rotulo",
+   "texto": "SEMANA 4",
+   "caja": [
+    0.09,
+    0.3,
+    0.63,
+    0.39
+   ],
+   "nota": "caja amarilla redondeada, texto negro"
+  },
+  {
+   "t0": 51.1,
+   "t1": 54.0,
+   "tipo": "rotulo",
+   "texto": "SEMANA 8",
+   "caja": [
+    0.09,
+    0.3,
+    0.6,
+    0.39
+   ],
+   "nota": "caja verde redondeada, texto blanco"
+  }
+ ],
+ "subtitulo": {
+  "hay": true,
+  "estilo": "mayus_caja_color_por_palabra",
+  "color_caja": "naranja",
+  "mayusculas": true,
+  "karaoke": true,
+  "y_centro": 0.78,
+  "altura_fija": true,
+  "nota": "texto blanco con contorno negro, MAYUSCULAS (acentos en minuscula), 1-2 lineas, la palabra activa lleva caja naranja redondeada; centrado horizontal; altura ~0.78 en toda la pieza (cae sobre el sobre que sostiene la doctora)"
+ },
+ "musica": null,
+ "estructura": {
+  "broll_hasta_s": 79.8,
+  "pct_persona_sola": 0.0
+ },
+ "no_determinado": [
+  "si los SEMANA 1/4/8 son rotulos de edicion o vienen dentro de la imagen generada (se modelaron como overlays)",
+  "medio (foto/video) del plano 23 (tres sobres en bosque): zoom lento, no se sabe si es foto con zoom de edicion o video",
+  "si la doctora esta recortada con matte sobre cada fondo (parece recorte; no se mide el borde) y si su caja cambia por plano (varia con los gestos)",
+  "zooms leves de edicion sobre los clips b-roll",
+  "musica (no se escucha el audio en cuadros)",
+  "plano 18: la linea vertical oscura al 50 % parece parte de la imagen (comparacion izquierda/derecha), no un split de edicion"
+ ]
+}

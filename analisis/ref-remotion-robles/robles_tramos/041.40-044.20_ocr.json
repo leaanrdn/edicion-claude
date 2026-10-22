@@ -1,0 +1,40 @@
+{
+ "subtitulo": {
+  "hay": true,
+  "y_centro": 0.356,
+  "altura_fija": true,
+  "frac_en_sitio": 1.0,
+  "tramos": [
+   {
+    "t0": 0.35,
+    "t1": 2.72,
+    "y": 0.356
+   }
+  ],
+  "mayusculas": true,
+  "prop_mayusculas": 1.0,
+  "n_carteles": 2,
+  "h_letra": 0.0427
+ },
+ "overlays": [
+  {
+   "t0": 0.05,
+   "t1": 2.72,
+   "texto": "DE ABOGADOS, FINANZAS ETC JUECES,",
+   "caja": [
+    0.115,
+    0.397,
+    0.863,
+    0.589
+   ],
+   "tipo": "rotulo",
+   "contraste": 179.0
+  }
+ ],
+ "texto_de_imagen": [],
+ "_meta": {
+  "dur_s": 2.8,
+  "seg_ocr": 3.3,
+  "fps": 30.0
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "clasif": [
+  {
+   "t0": 0.0,
+   "t1": 2.57,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "",
+   "_hablando": true,
+   "_combo": 1.5886168517172337
+  },
+  {
+   "t0": 2.57,
+   "t1": 5.73,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "",
+   "_hablando": false,
+   "_combo": null
+  },
+  {
+   "t0": 5.73,
+   "t1": 9.17,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "",
+   "_hablando": false,
+   "_combo": 0.5774742333451286
+  },
+  {
+   "t0": 9.17,
+   "t1": 16.878027,
+   "quien": "placa",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "sin persona + 6 lineas de texto fijas en 4 bandas",
+   "_hablando": false,
+   "_combo": null
+  }
+ ],
+ "n_planos": 4,
+ "boca_contra": "voz_aislada",
+ "placas_unidas": []
+}

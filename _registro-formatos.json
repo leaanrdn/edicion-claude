@@ -1,0 +1,611 @@
+{
+  "_desc": "Tripletas BASE×DINÁMICA×ÁNGULO ya usadas, por tanda. Lo escribe variedad.py --registro. Regla madre: ninguna renovación repite el formato de la anterior (TAXONOMIA-creativos.md §7).",
+  "tandas": {
+    "mentra-r27-miercoles-12": {
+      "piezas": 12,
+      "bases": [
+        "DUALCAST",
+        "FACELESS",
+        "TALKING-HEAD"
+      ],
+      "dinamicas": [
+        "CONFESIONAL",
+        "DEMOSTRATIVA",
+        "QA"
+      ],
+      "tripletas": [
+        "DUALCAST×QA×—",
+        "FACELESS×DEMOSTRATIVA×—",
+        "TALKING-HEAD×CONFESIONAL×autoridad",
+        "TALKING-HEAD×CONFESIONAL×escasez",
+        "TALKING-HEAD×CONFESIONAL×testimonial",
+        "TALKING-HEAD×CONFESIONAL×unboxing",
+        "TALKING-HEAD×CONFESIONAL×—"
+      ]
+    },
+    "mentra-r28-jueves-12": {
+      "piezas": 12,
+      "bases": [
+        "DUALCAST",
+        "FACELESS",
+        "TALKING-HEAD"
+      ],
+      "dinamicas": [
+        "CONFESIONAL",
+        "DEMOSTRATIVA",
+        "QA"
+      ],
+      "tripletas": [
+        "DUALCAST×QA×—",
+        "FACELESS×DEMOSTRATIVA×—",
+        "TALKING-HEAD×CONFESIONAL×autoridad",
+        "TALKING-HEAD×CONFESIONAL×unboxing",
+        "TALKING-HEAD×CONFESIONAL×—",
+        "TALKING-HEAD×DEMOSTRATIVA×autoridad"
+      ]
+    },
+    "mentra-r29-viernes-12": {
+      "piezas": 12,
+      "bases": [
+        "DUALCAST",
+        "FACELESS",
+        "TALKING-HEAD"
+      ],
+      "dinamicas": [
+        "CONFESIONAL",
+        "DEMOSTRATIVA",
+        "QA"
+      ],
+      "tripletas": [
+        "DUALCAST×QA×—",
+        "FACELESS×DEMOSTRATIVA×—",
+        "TALKING-HEAD×CONFESIONAL×mito",
+        "TALKING-HEAD×CONFESIONAL×unboxing",
+        "TALKING-HEAD×CONFESIONAL×—"
+      ]
+    },
+    "mentra-r30-sabado-10": {
+      "piezas": 10,
+      "bases": [
+        "DUALCAST",
+        "TALKING-HEAD"
+      ],
+      "dinamicas": [
+        "CONFESIONAL",
+        "QA"
+      ],
+      "tripletas": [
+        "DUALCAST×QA×autoridad",
+        "DUALCAST×QA×mito",
+        "TALKING-HEAD×CONFESIONAL×mito",
+        "TALKING-HEAD×CONFESIONAL×unboxing",
+        "TALKING-HEAD×CONFESIONAL×—"
+      ]
+    },
+    "mentra-r31-domingo-11": {
+      "piezas": 11,
+      "bases": [
+        "DUALCAST",
+        "FACELESS",
+        "TALKING-HEAD"
+      ],
+      "dinamicas": [
+        "CONFESIONAL",
+        "DEMOSTRATIVA",
+        "QA"
+      ],
+      "tripletas": [
+        "DUALCAST×QA×—",
+        "FACELESS×CONFESIONAL×—",
+        "TALKING-HEAD×CONFESIONAL×testimonial",
+        "TALKING-HEAD×CONFESIONAL×unboxing",
+        "TALKING-HEAD×CONFESIONAL×—",
+        "TALKING-HEAD×DEMOSTRATIVA×autoridad"
+      ]
+    },
+    "mentra-r32-sabado-10": {
+      "piezas": 10,
+      "bases": [
+        "DUALCAST",
+        "FACELESS",
+        "TALKING-HEAD",
+        "VOX-POP"
+      ],
+      "dinamicas": [
+        "COMPARATIVA",
+        "CONVERGENCIA",
+        "CRONOLOGICA",
+        "DEMOSTRATIVA",
+        "DESPIECE",
+        "ENUMERATIVA",
+        "MONO-TEMA",
+        "QA"
+      ],
+      "tripletas": [
+        "DUALCAST×COMPARATIVA×—",
+        "DUALCAST×DEMOSTRATIVA×—",
+        "DUALCAST×QA×—",
+        "FACELESS×COMPARATIVA×—",
+        "FACELESS×MONO-TEMA×—",
+        "TALKING-HEAD×COMPARATIVA×—",
+        "TALKING-HEAD×CRONOLOGICA×—",
+        "TALKING-HEAD×DESPIECE×mito",
+        "TALKING-HEAD×ENUMERATIVA×—",
+        "VOX-POP×CONVERGENCIA×—"
+      ]
+    },
+    "mentra-r33-domingo-10": {
+      "piezas": 10,
+      "bases": [
+        "ANIMADO",
+        "DUALCAST",
+        "FACELESS",
+        "TALKING-HEAD"
+      ],
+      "dinamicas": [
+        "COMPARATIVA",
+        "CONFESIONAL",
+        "CRONOLOGICA",
+        "CUESTIONARIO",
+        "ENUMERATIVA",
+        "PERSONIFICACION",
+        "PROHIBICION",
+        "QA",
+        "SIMULACION",
+        "URGENCIA"
+      ],
+      "tripletas": [
+        "ANIMADO×PERSONIFICACION×—",
+        "ANIMADO×QA×—",
+        "DUALCAST×ENUMERATIVA×—",
+        "FACELESS×CRONOLOGICA×mito",
+        "FACELESS×PROHIBICION×negativo",
+        "FACELESS×SIMULACION×—",
+        "TALKING-HEAD×COMPARATIVA×—",
+        "TALKING-HEAD×CONFESIONAL×unboxing",
+        "TALKING-HEAD×CUESTIONARIO×—",
+        "TALKING-HEAD×URGENCIA×—"
+      ]
+    },
+    "mentra-r34-lunes-10": {
+      "piezas": 10,
+      "bases": [
+        "DUALCAST",
+        "FACELESS",
+        "TALKING-HEAD",
+        "VOX-POP"
+      ],
+      "dinamicas": [
+        "CONDICIONAL",
+        "CONFESIONAL",
+        "CRONOLOGICA",
+        "DEMOSTRATIVA",
+        "DESPIECE",
+        "ENUMERATIVA",
+        "NARRATIVA-ELIPSIS",
+        "OBJECION",
+        "QA",
+        "URGENCIA"
+      ],
+      "tripletas": [
+        "DUALCAST×NARRATIVA-ELIPSIS×—",
+        "DUALCAST×OBJECION×mito",
+        "DUALCAST×QA×autoridad",
+        "FACELESS×CONDICIONAL×—",
+        "TALKING-HEAD×CONFESIONAL×—",
+        "TALKING-HEAD×CRONOLOGICA×testimonial",
+        "TALKING-HEAD×DEMOSTRATIVA×unboxing",
+        "TALKING-HEAD×DESPIECE×—",
+        "TALKING-HEAD×ENUMERATIVA×—",
+        "VOX-POP×URGENCIA×—"
+      ]
+    },
+    "mentra-r35-martes-10": {
+      "piezas": 10,
+      "bases": [
+        "ANIMADO",
+        "DUALCAST",
+        "FACELESS",
+        "TALKING-HEAD"
+      ],
+      "dinamicas": [
+        "CUESTIONARIO",
+        "DESCARTE",
+        "LA CUENTA",
+        "LA ETIQUETA",
+        "MONO-TEMA",
+        "OBJECION",
+        "PRUEBA-EN-CASA",
+        "SEGUNDA-OPINION",
+        "SIMULACION",
+        "TRAICION-AL-GREMIO"
+      ],
+      "tripletas": [
+        "ANIMADO×SIMULACION×—",
+        "DUALCAST×CUESTIONARIO×—",
+        "DUALCAST×TRAICION-AL-GREMIO×autoridad",
+        "FACELESS×DESCARTE×—",
+        "TALKING-HEAD×LA CUENTA×—",
+        "TALKING-HEAD×LA ETIQUETA×—",
+        "TALKING-HEAD×MONO-TEMA×—",
+        "TALKING-HEAD×OBJECION×testimonial",
+        "TALKING-HEAD×PRUEBA-EN-CASA×mito",
+        "TALKING-HEAD×SEGUNDA-OPINION×—"
+      ]
+    },
+    "mentra-r36-miercoles-10": {
+      "piezas": 10,
+      "bases": [
+        "DUALCAST",
+        "FACELESS",
+        "TALKING-HEAD"
+      ],
+      "dinamicas": [
+        "COMPARATIVA",
+        "CONFESIONAL",
+        "CRONOLOGICA",
+        "DEMOSTRATIVA",
+        "EL CICLO",
+        "EL SWAP",
+        "EL TERCERO QUE NO VENDE",
+        "LA MULETA",
+        "LISTICLE-INVERTIDO",
+        "RECONOCIMIENTO"
+      ],
+      "tripletas": [
+        "DUALCAST×EL TERCERO QUE NO VENDE×autoridad",
+        "DUALCAST×RECONOCIMIENTO×autoridad",
+        "FACELESS×DEMOSTRATIVA×—",
+        "TALKING-HEAD×COMPARATIVA×—",
+        "TALKING-HEAD×CONFESIONAL×—",
+        "TALKING-HEAD×CRONOLOGICA×—",
+        "TALKING-HEAD×EL CICLO×—",
+        "TALKING-HEAD×EL SWAP×mito",
+        "TALKING-HEAD×LA MULETA×mito",
+        "TALKING-HEAD×LISTICLE-INVERTIDO×—"
+      ]
+    },
+    "mentra-r37-jueves-10": {
+      "piezas": 10,
+      "bases": [
+        "DUALCAST",
+        "FACELESS",
+        "TALKING-HEAD"
+      ],
+      "dinamicas": [
+        "CONDICIONAL",
+        "DESPIECE",
+        "EL REPETIME",
+        "LA PAUSA",
+        "MONO-TEMA",
+        "NARRATIVA-ELIPSIS",
+        "OBJECION",
+        "QA",
+        "SEGUNDA-OPINION",
+        "URGENCIA"
+      ],
+      "tripletas": [
+        "DUALCAST×QA×autoridad",
+        "DUALCAST×SEGUNDA-OPINION×—",
+        "FACELESS×CONDICIONAL×—",
+        "TALKING-HEAD×DESPIECE×—",
+        "TALKING-HEAD×EL REPETIME×—",
+        "TALKING-HEAD×LA PAUSA×—",
+        "TALKING-HEAD×MONO-TEMA×—",
+        "TALKING-HEAD×NARRATIVA-ELIPSIS×—",
+        "TALKING-HEAD×OBJECION×—",
+        "TALKING-HEAD×URGENCIA×—"
+      ]
+    },
+    "mentra-r38-viernes-10": {
+      "piezas": 10,
+      "bases": [
+        "DUALCAST",
+        "FACELESS",
+        "TALKING-HEAD"
+      ],
+      "dinamicas": [
+        "CRONOLOGICA",
+        "CUESTIONARIO",
+        "DESCARTE",
+        "ENUMERATIVA",
+        "LA CUENTA",
+        "LA ETIQUETA",
+        "PROHIBICION",
+        "PRUEBA-EN-CASA",
+        "SIMULACION",
+        "TRAICION-AL-GREMIO"
+      ],
+      "tripletas": [
+        "DUALCAST×CUESTIONARIO×autoridad",
+        "DUALCAST×TRAICION-AL-GREMIO×autoridad",
+        "FACELESS×ENUMERATIVA×—",
+        "TALKING-HEAD×CRONOLOGICA×testimonial",
+        "TALKING-HEAD×DESCARTE×unboxing",
+        "TALKING-HEAD×LA CUENTA×mito",
+        "TALKING-HEAD×LA ETIQUETA×unboxing",
+        "TALKING-HEAD×PROHIBICION×testimonial",
+        "TALKING-HEAD×PRUEBA-EN-CASA×—",
+        "TALKING-HEAD×SIMULACION×mito"
+      ]
+    },
+    "mentra-r39-sabado-10": {
+      "piezas": 10,
+      "bases": [
+        "DUALCAST",
+        "TALKING-HEAD"
+      ],
+      "dinamicas": [
+        "COMPARATIVA",
+        "CONFESIONAL",
+        "DEMOSTRATIVA",
+        "EL EXPERIMENTO",
+        "EL TERCERO QUE NO VENDE",
+        "LA ADVERTENCIA PREVIA",
+        "MONO-TEMA",
+        "NUNCA HAGAS",
+        "OBJECION",
+        "RECONOCIMIENTO"
+      ],
+      "tripletas": [
+        "DUALCAST×DEMOSTRATIVA×autoridad",
+        "DUALCAST×MONO-TEMA×autoridad",
+        "DUALCAST×OBJECION×autoridad",
+        "DUALCAST×RECONOCIMIENTO×testimonial",
+        "TALKING-HEAD×COMPARATIVA×—",
+        "TALKING-HEAD×CONFESIONAL×—",
+        "TALKING-HEAD×EL EXPERIMENTO×testimonial",
+        "TALKING-HEAD×EL TERCERO QUE NO VENDE×testimonial",
+        "TALKING-HEAD×LA ADVERTENCIA PREVIA×—",
+        "TALKING-HEAD×NUNCA HAGAS×—"
+      ]
+    },
+    "mentra-r41-lunes-10": {
+      "piezas": 10,
+      "bases": [
+        "DUALCAST",
+        "FACELESS",
+        "TALKING-HEAD"
+      ],
+      "dinamicas": [
+        "CONFESIONAL",
+        "DEMOSTRATIVA",
+        "ENUMERATIVA",
+        "MONO-TEMA",
+        "QA"
+      ],
+      "tripletas": [
+        "DUALCAST×QA×—",
+        "FACELESS×MONO-TEMA×—",
+        "TALKING-HEAD×CONFESIONAL×unboxing",
+        "TALKING-HEAD×DEMOSTRATIVA×—",
+        "TALKING-HEAD×ENUMERATIVA×—"
+      ],
+      "formato_publico": [
+        "DUALCAST×QA×—@H55-64",
+        "DUALCAST×QA×—@H65+",
+        "DUALCAST×QA×—@M45-54",
+        "DUALCAST×QA×—@M55-64",
+        "DUALCAST×QA×—@M65+",
+        "FACELESS×MONO-TEMA×—@M45-54",
+        "TALKING-HEAD×CONFESIONAL×unboxing@M45-54",
+        "TALKING-HEAD×DEMOSTRATIVA×—@H65+",
+        "TALKING-HEAD×ENUMERATIVA×—@H55-64",
+        "TALKING-HEAD×ENUMERATIVA×—@M55-64"
+      ]
+    },
+    "mentra-r42-martes-10": {
+      "piezas": 10,
+      "bases": [
+        "DUALCAST",
+        "FACELESS",
+        "TALKING-HEAD"
+      ],
+      "dinamicas": [
+        "CHECKLIST",
+        "CONFESIONAL",
+        "DEMOSTRATIVA",
+        "EDUCACIONAL",
+        "ENUMERATIVA",
+        "MONO-TEMA",
+        "QA",
+        "TIER LIST"
+      ],
+      "tripletas": [
+        "DUALCAST×QA×—",
+        "DUALCAST×TIER LIST×—",
+        "FACELESS×MONO-TEMA×—",
+        "TALKING-HEAD×CHECKLIST×—",
+        "TALKING-HEAD×CONFESIONAL×unboxing",
+        "TALKING-HEAD×DEMOSTRATIVA×unboxing",
+        "TALKING-HEAD×EDUCACIONAL×—",
+        "TALKING-HEAD×ENUMERATIVA×—",
+        "TALKING-HEAD×MONO-TEMA×unboxing"
+      ],
+      "formato_publico": [
+        "DUALCAST×QA×—@H55-64",
+        "DUALCAST×QA×—@M45-54",
+        "DUALCAST×TIER LIST×—@M55-64",
+        "FACELESS×MONO-TEMA×—@H65+",
+        "TALKING-HEAD×CHECKLIST×—@H55-64",
+        "TALKING-HEAD×CONFESIONAL×unboxing@H65+",
+        "TALKING-HEAD×DEMOSTRATIVA×unboxing@M65+",
+        "TALKING-HEAD×EDUCACIONAL×—@H45-54",
+        "TALKING-HEAD×ENUMERATIVA×—@M65+",
+        "TALKING-HEAD×MONO-TEMA×unboxing@M55-64"
+      ]
+    },
+    "mentra-r43-miercoles-10": {
+      "piezas": 10,
+      "bases": [
+        "DUALCAST",
+        "FACELESS",
+        "TALKING-HEAD"
+      ],
+      "dinamicas": [
+        "CHECKLIST",
+        "COMPARATIVA",
+        "CONVERGENCIA",
+        "DEMOSTRATIVA",
+        "EDUCACIONAL",
+        "ENUMERATIVA",
+        "MONO-TEMA",
+        "QA"
+      ],
+      "tripletas": [
+        "DUALCAST×QA×—",
+        "FACELESS×ENUMERATIVA×—",
+        "TALKING-HEAD×CHECKLIST×—",
+        "TALKING-HEAD×COMPARATIVA×—",
+        "TALKING-HEAD×CONVERGENCIA×—",
+        "TALKING-HEAD×DEMOSTRATIVA×unboxing",
+        "TALKING-HEAD×DEMOSTRATIVA×—",
+        "TALKING-HEAD×EDUCACIONAL×—",
+        "TALKING-HEAD×MONO-TEMA×unboxing"
+      ],
+      "formato_publico": [
+        "DUALCAST×QA×—@M55-64",
+        "DUALCAST×QA×—@M65+",
+        "FACELESS×ENUMERATIVA×—@H45-54",
+        "TALKING-HEAD×CHECKLIST×—@M55-64",
+        "TALKING-HEAD×COMPARATIVA×—@H55-64",
+        "TALKING-HEAD×CONVERGENCIA×—@M45-54",
+        "TALKING-HEAD×DEMOSTRATIVA×unboxing@M45-54",
+        "TALKING-HEAD×DEMOSTRATIVA×—@H55-64",
+        "TALKING-HEAD×EDUCACIONAL×—@H65+",
+        "TALKING-HEAD×MONO-TEMA×unboxing@M45-54"
+      ]
+    },
+    "mentra-r44-jueves-10": {
+      "piezas": 10,
+      "bases": [
+        "ANIMADO",
+        "FACELESS",
+        "TALKING-HEAD"
+      ],
+      "dinamicas": [
+        "CONVERGENCIA",
+        "CRONOLOGICA",
+        "DEMOSTRATIVA",
+        "EDUCACIONAL",
+        "ENUMERATIVA",
+        "MONO-TEMA",
+        "PERSONIFICACIÓN",
+        "RETÓRICA"
+      ],
+      "tripletas": [
+        "ANIMADO×PERSONIFICACIÓN×—",
+        "FACELESS×CONVERGENCIA×—",
+        "TALKING-HEAD×CRONOLOGICA×—",
+        "TALKING-HEAD×DEMOSTRATIVA×—",
+        "TALKING-HEAD×EDUCACIONAL×—",
+        "TALKING-HEAD×ENUMERATIVA×—",
+        "TALKING-HEAD×MONO-TEMA×unboxing",
+        "TALKING-HEAD×MONO-TEMA×—",
+        "TALKING-HEAD×RETÓRICA×unboxing"
+      ],
+      "formato_publico": [
+        "ANIMADO×PERSONIFICACIÓN×—@M55-64",
+        "FACELESS×CONVERGENCIA×—@H55-64",
+        "TALKING-HEAD×CRONOLOGICA×—@H55-64",
+        "TALKING-HEAD×CRONOLOGICA×—@M55-64",
+        "TALKING-HEAD×DEMOSTRATIVA×—@M45-54",
+        "TALKING-HEAD×EDUCACIONAL×—@M65+",
+        "TALKING-HEAD×ENUMERATIVA×—@H65+",
+        "TALKING-HEAD×MONO-TEMA×unboxing@H65+",
+        "TALKING-HEAD×MONO-TEMA×—@H55-64",
+        "TALKING-HEAD×RETÓRICA×unboxing@M45-54"
+      ]
+    },
+    "mentra-r45-angulos-frio-10": {
+      "piezas": 10,
+      "bases": [
+        "DUALCAST",
+        "FACELESS",
+        "TALKING-HEAD"
+      ],
+      "dinamicas": [
+        "COMPARATIVA",
+        "CONFESIONAL",
+        "CONVERGENCIA",
+        "CRONOLOGICA",
+        "DEMOSTRATIVA",
+        "DESPIECE",
+        "ENUMERATIVA",
+        "MONO-TEMA",
+        "QA",
+        "RETÓRICA"
+      ],
+      "tripletas": [
+        "DUALCAST×RETÓRICA×—",
+        "FACELESS×DEMOSTRATIVA×—",
+        "TALKING-HEAD×COMPARATIVA×autoridad",
+        "TALKING-HEAD×CONFESIONAL×—",
+        "TALKING-HEAD×CONVERGENCIA×autoridad",
+        "TALKING-HEAD×CRONOLOGICA×—",
+        "TALKING-HEAD×DESPIECE×autoridad",
+        "TALKING-HEAD×ENUMERATIVA×—",
+        "TALKING-HEAD×MONO-TEMA×autoridad",
+        "TALKING-HEAD×QA×—"
+      ],
+      "formato_publico": []
+    },
+    "mentra-r46-frio-10": {
+      "piezas": 10,
+      "bases": [
+        "ANIMADO",
+        "DUALCAST",
+        "FACELESS",
+        "TALKING-HEAD"
+      ],
+      "dinamicas": [
+        "COMPARATIVA",
+        "CONFESIONAL",
+        "CONVERGENCIA",
+        "CRONOLOGICA",
+        "DEMOSTRATIVA",
+        "DESPIECE",
+        "ENUMERATIVA",
+        "MONO-TEMA",
+        "PERSONIFICACIÓN",
+        "QA"
+      ],
+      "tripletas": [
+        "ANIMADO×ENUMERATIVA×—",
+        "ANIMADO×MONO-TEMA×—",
+        "ANIMADO×PERSONIFICACIÓN×—",
+        "DUALCAST×QA×autoridad",
+        "FACELESS×DESPIECE×—",
+        "TALKING-HEAD×COMPARATIVA×autoridad",
+        "TALKING-HEAD×CONFESIONAL×—",
+        "TALKING-HEAD×CONVERGENCIA×autoridad",
+        "TALKING-HEAD×CRONOLOGICA×—",
+        "TALKING-HEAD×DEMOSTRATIVA×unboxing"
+      ],
+      "formato_publico": []
+    },
+    "mentra-r65-martes-7": {
+      "piezas": 7,
+      "bases": [
+        "TALKING-HEAD"
+      ],
+      "dinamicas": [
+        "CONFESIONAL",
+        "CRONOLOGICA",
+        "ENUMERATIVA"
+      ],
+      "tripletas": [
+        "TALKING-HEAD×CONFESIONAL×autoridad",
+        "TALKING-HEAD×CONFESIONAL×—",
+        "TALKING-HEAD×CRONOLOGICA×autoridad",
+        "TALKING-HEAD×ENUMERATIVA×autoridad"
+      ],
+      "formato_publico": [
+        "TALKING-HEAD×CONFESIONAL×autoridad@M/H 50-70",
+        "TALKING-HEAD×CONFESIONAL×—@M 45-60",
+        "TALKING-HEAD×CRONOLOGICA×autoridad@M/H 50-70",
+        "TALKING-HEAD×ENUMERATIVA×autoridad@M/H 45-64"
+      ]
+    }
+  }
+}

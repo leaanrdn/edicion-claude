@@ -1,0 +1,17 @@
+[
+ {"id": "c2-P01-SELFIE-CAMA", "titulo": "selfie en la cama acercando el frasco", "para": "c2 [DOLOR + PRUEBA]", "org": "madre", "estilo": "SELFIE",
+  "nanobanana": "ugc, iphone selfie shot. Hombre argentino 48 años, remera blanca, sentado en la cama, mira a cámara, serio, boca cerrada; acerca un frasco de gotero Mentra cerrado al lente. Dormitorio de día con televisor. Plano cercano.",
+  "veo": "Static camera. He brings the Mentra bottle close to the lens, then pulls it back, serious. Mouth closed. No dialogue.",
+  "nota": "G8 plano 1 (auditoría 02-10): en la ref va en 0,00-2,40 s · pantalla completa · VIDEO selfie (en la ref muestra el sobre con el parche: acá el frasco). Cartel «Lo que me ayudó a bajar el zumbido en el oído después de años.» de 0 a 7,1 s (cruza los 3 primeros planos)."},
+ {"id": "c2-P02-SELFIE-GOTERO", "titulo": "selfie: el gotero afuera con el líquido rosa", "para": "c2 [DOLOR + PRUEBA]", "org": "derivada de c2-P01-SELFIE-CAMA", "estilo": "SELFIE",
+  "nanobanana": "Sobre «c2-P01-SELFIE-CAMA»: gotero de Mentra con líquido rosa en la mano, junto al mentón.",
+  "veo": "Static camera. He holds the dropper still near his chin, mouth closed, no drops falling. No dialogue.",
+  "nota": "G8 plano 2 (auditoría 02-10): en la ref va en 2,40-4,07 s · VIDEO selfie (en la ref se lleva el parche detrás de la oreja: acá el gotero afuera, nada se aplica; la pipeta nunca a la boca). El cartel del hook sigue encima."},
+ {"id": "c2-P03-CANSADO", "titulo": "acostado, se frota la cara y los ojos", "para": "c2 [DOLOR + PRUEBA]", "org": "madre", "estilo": "SELFIE",
+  "nanobanana": "ugc, iphone shot. El mismo hombre argentino 48 años, remera blanca, acostado boca arriba, cansado y molesto, se frota la cara y los ojos, no mira a cámara. Dormitorio de día, cortinas cerradas, luz tenue. Plano cercano cenital. no text.",
+  "veo": "Static camera. He rubs his face and eyes, tired and annoyed. No dialogue.",
+  "nota": "G8 plano 3 (auditoría 02-10): en la ref va en 4,07-7,23 s · VIDEO (en la ref de NOCHE y con el parche detrás de la oreja: acá de día con las cortinas cerradas, sin parche). El cartel del hook sigue encima hasta 7,1 s."},
+ {"id": "c2-P05-ENDCARD", "titulo": "placa final con el producto (endcard)", "para": "c2 [PRODUCTO + OFERTA]", "org": "madre", "estilo": "PRODUCT",
+  "nanobanana": "Placa de diseño gráfico 9:16: bosque verde con sol entre las hojas; abajo, dos frascos de gotero Mentra cerrados sobre musgo. Arriba título dorado «Recuperá tu silencio»; lista con checks «60 días», «2x1», «Envío gratis»; al pie píldora blanca con una mano «Tocá el botón de MÁS INFORMACIÓN», sin las comillas. TEXTO SIEMPRE EN ESPAÑOL, exactamente esos textos, sin reemplazar ninguna palabra.",
+  "nota": "G8 plano 5 (auditoría 02-10): en la ref va en 17,30-24,87 s · IMAGEN fija: endcard ANIMADA en edición (la misma que G7: título ~0,4 s, lista ~2,4-3,9 s, botón ~4,4 s, píldora con la mano ~5,4 s). Textos del cliente ADENTRO; el botón «Pídelo en Floravance.com» NO va."}
+]

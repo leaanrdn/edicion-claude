@@ -1,0 +1,28 @@
+{
+ "etapa": "B7",
+ "candidato": "whisper_large_v3_turbo",
+ "fecha": "2026-10-14",
+ "puntaje": 0.3256,
+ "metrica": "WER (palabras, normalizado)",
+ "sentido": "menor",
+ "n": 2,
+ "detalle": {
+  "wer": 0.3256,
+  "filas_sin_error": 0
+ },
+ "info": {},
+ "s_por_fila": 0.742,
+ "segundos_total": 1.5,
+ "segundos_carga": 32.3,
+ "version": {
+  "python": "3.12.8",
+  "torch": "2.6.0+cu124",
+  "transformers": "5.5.3"
+ },
+ "estado": "ok",
+ "comando": "python.exe scripts/analisis/bench_adaptadores.py whisper_large_v3_turbo B7 --n 2",
+ "vram_pico_gb": 2.05,
+ "rss_proceso_pico_gb": 2.26,
+ "filas": "whisper_large_v3_turbo_filas.json",
+ "gb_disco": 1.51
+}

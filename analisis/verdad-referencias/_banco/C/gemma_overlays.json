@@ -1,0 +1,349 @@
+{
+ "filas": [
+  {
+   "ref": "R68-jj1",
+   "i": 0,
+   "t0": 0.0,
+   "t1": 1.75,
+   "texto": "NATURE'S BOUNT Ginkgo Biloba",
+   "verdad": "no_edicion",
+   "crudo": "{\"clase\": \"imagen\"}",
+   "json": {
+    "clase": "imagen"
+   },
+   "s": 2.28
+  },
+  {
+   "ref": "R68-jj1",
+   "i": 1,
+   "t0": 26.75,
+   "t1": 28.38,
+   "texto": "PHARMATON",
+   "verdad": "no_edicion",
+   "crudo": "{\"clase\": \"imagen\"}",
+   "json": {
+    "clase": "imagen"
+   },
+   "s": 0.96
+  },
+  {
+   "ref": "R68-jj2",
+   "i": 0,
+   "t0": 5.25,
+   "t1": 6.25,
+   "texto": "12Piezas",
+   "verdad": "no_edicion",
+   "crudo": "{\"clase\": \"imagen\"}",
+   "json": {
+    "clase": "imagen"
+   },
+   "s": 0.96
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 0,
+   "t0": 4.75,
+   "t1": 5.75,
+   "texto": "IELTINNITUSNO TIENECURA!",
+   "verdad": "edicion",
+   "crudo": "{\"clase\": \"edicion\"}",
+   "json": {
+    "clase": "edicion"
+   },
+   "s": 1.06
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 1,
+   "t0": 29.25,
+   "t1": 33.75,
+   "texto": "Vitamins",
+   "verdad": "no_edicion",
+   "crudo": "{\"clase\": \"imagen\"}",
+   "json": {
+    "clase": "imagen"
+   },
+   "s": 0.96
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 2,
+   "t0": 45.25,
+   "t1": 48.25,
+   "texto": "Pharmaton",
+   "verdad": "no_edicion",
+   "crudo": "{\"clase\": \"imagen\"}",
+   "json": {
+    "clase": "imagen"
+   },
+   "s": 1.0
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 3,
+   "t0": 58.75,
+   "t1": 60.75,
+   "texto": "TintlesSound Therapy App",
+   "verdad": "no_edicion",
+   "crudo": "{\"clase\": \"imagen\"}",
+   "json": {
+    "clase": "imagen"
+   },
+   "s": 0.96
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 4,
+   "t0": 58.75,
+   "t1": 60.75,
+   "texto": "White / Noise / SOLO TAPAN EL RUIDO",
+   "verdad": "no_edicion",
+   "crudo": "{\"clase\": \"edicion\"}",
+   "json": {
+    "clase": "edicion"
+   },
+   "s": 1.04
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 5,
+   "t0": 87.25,
+   "t1": 88.75,
+   "texto": "AQUIES DONDE ENTRA / INIL",
+   "verdad": "no_edicion",
+   "crudo": "{\"clase\": \"edicion\"}",
+   "json": {
+    "clase": "edicion"
+   },
+   "s": 1.04
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 6,
+   "t0": 122.75,
+   "t1": 124.75,
+   "texto": "Dolordr",
+   "verdad": "no_edicion",
+   "crudo": "{\"clase\": \"edicion\"}",
+   "json": {
+    "clase": "edicion"
+   },
+   "s": 1.05
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 7,
+   "t0": 135.25,
+   "t1": 136.75,
+   "texto": "bylFlonivooso",
+   "verdad": "no_edicion",
+   "crudo": "{\"clase\": \"imagen\"}",
+   "json": {
+    "clase": "imagen"
+   },
+   "s": 0.95
+  },
+  {
+   "ref": "R68-jj4",
+   "i": 0,
+   "t0": 1.75,
+   "t1": 3.75,
+   "texto": "ANATOMYIN.POSTER",
+   "verdad": "no_edicion",
+   "crudo": "{\"clase\": \"edicion\"}",
+   "json": {
+    "clase": "edicion"
+   },
+   "s": 1.05
+  },
+  {
+   "ref": "R68-jj4",
+   "i": 1,
+   "t0": 1.75,
+   "t1": 3.75,
+   "texto": "CUANDO COMIENZAS A USAR LOSPARCHES TRANSDERMICOS Tinicalm",
+   "verdad": "no_edicion",
+   "crudo": "{\"clase\": \"edicion\"}",
+   "json": {
+    "clase": "edicion"
+   },
+   "s": 1.05
+  },
+  {
+   "ref": "R68-jj4",
+   "i": 2,
+   "t0": 23.75,
+   "t1": 26.25,
+   "texto": "TEENVIAMOSOTRASDOS COMPLETAMENTE GRATIS",
+   "verdad": "no_edicion",
+   "crudo": "{\"clase\": \"edicion\"}",
+   "json": {
+    "clase": "edicion"
+   },
+   "s": 1.05
+  },
+  {
+   "ref": "R68-jj6",
+   "i": 0,
+   "t0": 0.0,
+   "t1": 1.25,
+   "texto": "SENALES / ILTERADAS",
+   "verdad": "no_edicion",
+   "crudo": "{\"clase\": \"imagen\"}",
+   "json": {
+    "clase": "imagen"
+   },
+   "s": 0.96
+  },
+  {
+   "ref": "R68-jj6",
+   "i": 1,
+   "t0": 23.75,
+   "t1": 25.75,
+   "texto": "UNES / idos / temica",
+   "verdad": "no_edicion",
+   "crudo": "{\"clase\": \"edicion\"}",
+   "json": {
+    "clase": "edicion"
+   },
+   "s": 1.07
+  },
+  {
+   "ref": "R68-jj6",
+   "i": 2,
+   "t0": 23.75,
+   "t1": 25.75,
+   "texto": "CelulasDanadas",
+   "verdad": "edicion",
+   "crudo": "{\"clase\": \"imagen\"}",
+   "json": {
+    "clase": "imagen"
+   },
+   "s": 0.95
+  },
+  {
+   "ref": "R68-jj6",
+   "i": 3,
+   "t0": 23.75,
+   "t1": 25.75,
+   "texto": "CelulasReparadas",
+   "verdad": "edicion",
+   "crudo": "{\"clase\": \"edicion\"}",
+   "json": {
+    "clase": "edicion"
+   },
+   "s": 1.05
+  },
+  {
+   "ref": "R68-jj6",
+   "i": 4,
+   "t0": 40.25,
+   "t1": 42.25,
+   "texto": "veces",
+   "verdad": "no_edicion",
+   "crudo": "{\"clase\": \"edicion\"}",
+   "json": {
+    "clase": "edicion"
+   },
+   "s": 1.05
+  },
+  {
+   "ref": "R68-jj6",
+   "i": 5,
+   "t0": 55.75,
+   "t1": 57.75,
+   "texto": "CAUSAS-MECA",
+   "verdad": "no_edicion",
+   "crudo": "{\"clase\": \"edicion\"}",
+   "json": {
+    "clase": "edicion"
+   },
+   "s": 1.05
+  },
+  {
+   "ref": "R68-jj6",
+   "i": 6,
+   "t0": 55.75,
+   "t1": 57.75,
+   "texto": "CAUSAS COMUNES .Infeccienes / rdativo / Inflamacin sistemica",
+   "verdad": "no_edicion",
+   "crudo": "{\"clase\": \"edicion\"}",
+   "json": {
+    "clase": "edicion"
+   },
+   "s": 1.07
+  },
+  {
+   "ref": "R68-jj6",
+   "i": 7,
+   "t0": 190.75,
+   "t1": 192.75,
+   "texto": "PEROIDA IDITIVA zincantioxidanteclinico",
+   "verdad": "no_edicion",
+   "crudo": "{\"clase\": \"edicion\"}",
+   "json": {
+    "clase": "edicion"
+   },
+   "s": 1.05
+  },
+  {
+   "ref": "R68-jj6",
+   "i": 8,
+   "t0": 215.25,
+   "t1": 217.25,
+   "texto": "fRDIDA",
+   "verdad": "no_edicion",
+   "crudo": "{\"clase\": \"imagen\"}",
+   "json": {
+    "clase": "imagen"
+   },
+   "s": 0.95
+  },
+  {
+   "ref": "R68-jj7",
+   "i": 0,
+   "t0": 0.0,
+   "t1": 3.75,
+   "texto": "EarAnaton",
+   "verdad": "no_edicion",
+   "crudo": "{\"clase\": \"edicion\"}",
+   "json": {
+    "clase": "edicion"
+   },
+   "s": 1.05
+  },
+  {
+   "ref": "R68-jj7",
+   "i": 1,
+   "t0": 2.15,
+   "t1": 3.25,
+   "texto": "Tinicmi tinnitus",
+   "verdad": "no_edicion",
+   "crudo": "{\"clase\": \"edicion\"}",
+   "json": {
+    "clase": "edicion"
+   },
+   "s": 1.05
+  },
+  {
+   "ref": "R68-jj7",
+   "i": 2,
+   "t0": 3.75,
+   "t1": 4.75,
+   "texto": "byFloravance",
+   "verdad": "no_edicion",
+   "crudo": "{\"clase\": \"imagen\"}",
+   "json": {
+    "clase": "imagen"
+   },
+   "s": 0.95
+  }
+ ],
+ "segundos_total": 27.8,
+ "info_carga": {
+  "segundos_carga": 10.7,
+  "int8_lineales": 342,
+  "vram_gb": 5.69
+ },
+ "vram_pico_gb": 6.26
+}

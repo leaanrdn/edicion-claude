@@ -1,0 +1,16 @@
+{
+  "fecha": "15-10",
+  "quien": "Leandro",
+  "cita": "«debes hacer uso de relleno en los audiolines. no podes cortar guiones a mitad de oración» (R75 c4, bloques 6-7 cortados en «…B12, | C y el selenio…»)",
+  "reglas_archivo": "reglas/BLOQUES-Y-GENERACION.md",
+  "reglas_seccion": "## Un bloque NUNCA corta una oración: oraciones enteras + relleno (15-10, R75 c4)",
+  "reglas_texto": "⛔ Cada bloque de 8 s (avatar, POV con voz de Veo, dualcast) lleva oraciones ENTERAS del guión: empieza donde empieza una oración y termina en su punto (o ? !). Lo que falta para llegar al piso (112) se completa con RELLENO al final (`rellenos.py`). NUNCA se parte una oración para emparejar los bloques, ni en una coma ni dentro de una enumeración. R75 c4 (12-10): el doc partió «…y las vitaminas B6, B9, B12, | C y el selenio completan la fórmula.» entre los BLOQUES 6 y 7; corregido 15-10: el BLOQUE 6 lleva la oración entera y el BLOQUE 7 arranca en «Quince gotas…» con relleno. Una oración que sola pasa el tope del bloque (R75 c4: 128 fonemas > 119) se le consulta a Leandro (entera, con riesgo de que Veo corte el final como en R66/R69-ad4; o partida en su pausa natural) — esto reemplaza el automático «lo que pasa 125 se parte en su pausa natural». Control: todo renglón `[TRAMO]` del guión de un bloque termina en . ? ! y no empieza en minúscula ni en «C y…».",
+  "skills": ["prompteo", "renovacion"],
+  "skill_texto": "(15-10, Leandro, R75 c4) Un bloque NUNCA corta una oración: oraciones enteras + RELLENO al final hasta el piso (112). Ni en coma ni dentro de una lista («B12, | C y el selenio» fue el error). Oración que sola pasa el tope (>119) → consultar a Leandro. Detalle `reglas/BLOQUES-Y-GENERACION.md`.",
+  "recordatorio": "Bloque = oraciones ENTERAS + relleno al final; nunca cortar a mitad de oración (ni en coma ni en una lista). Oración sola > tope → preguntar (Leandro 15-10, R75 c4).",
+  "imprevisto": {
+    "sintoma": "(15-10, COORDINADOR) R75 c4: BLOQUE 6 terminaba en «…B12,» y el 7 arrancaba «C y el selenio…»; qa_reno verde",
+    "causa": "la oración del cliente mide 128 fonemas (>125) y se partió para emparejar 8 s, en una coma dentro de la lista; ningún gate mira que el tramo termine en . ? !",
+    "accion": "tramo = oraciones enteras + relleno; oración sola > tope → Leandro decide; gate «tramo sin punto final» pendiente (PLAYGROUND)"
+  }
+}

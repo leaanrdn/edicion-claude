@@ -1,0 +1,255 @@
+{
+ "ref": "R71-G9",
+ "eventos": [
+  {
+   "t": 0.0,
+   "tipo": "apertura",
+   "que": "apertura None",
+   "donde": null,
+   "orden": 1,
+   "guion": null
+  },
+  {
+   "t": 0.0,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — persona_muda full · de pie · frente · mira a cámara · hombre",
+   "donde": null,
+   "t_fin": 3.1,
+   "orden": 2,
+   "guion": null,
+   "guion_fin": null
+  },
+  {
+   "t": 0.0,
+   "tipo": "musica_entra",
+   "que": "musica (entrada no medida: se asume desde el inicio)",
+   "donde": null,
+   "orden": 3,
+   "guion": null
+  },
+  {
+   "t": 3.1,
+   "tipo": "salida",
+   "que": "salida seco",
+   "donde": null,
+   "orden": 4,
+   "guion": null
+  },
+  {
+   "t": 3.1,
+   "tipo": "apertura",
+   "que": "apertura seco",
+   "donde": null,
+   "orden": 5,
+   "guion": null
+  },
+  {
+   "t": 3.1,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — persona_muda full · de pie · frente · mira a cámara · hombre",
+   "donde": null,
+   "t_fin": 5.53,
+   "orden": 6,
+   "guion": null,
+   "guion_fin": null
+  },
+  {
+   "t": 5.53,
+   "tipo": "salida",
+   "que": "salida seco",
+   "donde": null,
+   "orden": 7,
+   "guion": null
+  },
+  {
+   "t": 5.53,
+   "tipo": "apertura",
+   "que": "apertura seco",
+   "donde": null,
+   "orden": 8,
+   "guion": null
+  },
+  {
+   "t": 5.53,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — persona_muda full · perfil · no mira a cámara · hombre",
+   "donde": null,
+   "t_fin": 8.7,
+   "orden": 9,
+   "guion": null,
+   "guion_fin": null
+  },
+  {
+   "t": 8.7,
+   "tipo": "salida",
+   "que": "salida seco",
+   "donde": null,
+   "orden": 10,
+   "guion": null
+  },
+  {
+   "t": 8.7,
+   "tipo": "apertura",
+   "que": "apertura seco",
+   "donde": null,
+   "orden": 11,
+   "guion": null
+  },
+  {
+   "t": 8.7,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — 3d full · perfil · no mira a cámara · mujer",
+   "donde": null,
+   "t_fin": 11.87,
+   "orden": 12,
+   "guion": null,
+   "guion_fin": null
+  },
+  {
+   "t": 11.87,
+   "tipo": "salida",
+   "que": "salida seco",
+   "donde": null,
+   "orden": 13,
+   "guion": null
+  },
+  {
+   "t": 11.87,
+   "tipo": "apertura",
+   "que": "apertura seco",
+   "donde": null,
+   "orden": 14,
+   "guion": null
+  },
+  {
+   "t": 11.87,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — persona_muda full · acostado · perfil · no mira a cámara · hombre",
+   "donde": null,
+   "t_fin": 15.03,
+   "orden": 15,
+   "guion": null,
+   "guion_fin": null
+  },
+  {
+   "t": 15.03,
+   "tipo": "salida",
+   "que": "salida seco",
+   "donde": null,
+   "orden": 16,
+   "guion": null
+  },
+  {
+   "t": 15.03,
+   "tipo": "apertura",
+   "que": "apertura seco",
+   "donde": null,
+   "orden": 17,
+   "guion": null
+  },
+  {
+   "t": 15.03,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — persona_muda full · de pie · frente · mira a cámara · hombre",
+   "donde": null,
+   "t_fin": 19.1,
+   "orden": 18,
+   "guion": null,
+   "guion_fin": null
+  },
+  {
+   "t": 19.1,
+   "tipo": "salida",
+   "que": "salida seco",
+   "donde": null,
+   "orden": 19,
+   "guion": null
+  },
+  {
+   "t": 19.1,
+   "tipo": "apertura",
+   "que": "apertura seco",
+   "donde": null,
+   "orden": 20,
+   "guion": null
+  },
+  {
+   "t": 19.1,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — persona_muda full · de pie · frente · mira a cámara · hombre",
+   "donde": null,
+   "t_fin": 23.17,
+   "orden": 21,
+   "guion": null,
+   "guion_fin": null
+  },
+  {
+   "t": 23.17,
+   "tipo": "salida",
+   "que": "salida seco",
+   "donde": null,
+   "orden": 22,
+   "guion": null
+  },
+  {
+   "t": 23.17,
+   "tipo": "apertura",
+   "que": "apertura seco",
+   "donde": null,
+   "orden": 23,
+   "guion": null
+  },
+  {
+   "t": 23.17,
+   "tipo": "endcard_entra",
+   "que": "placa/endcard — placa gráfica",
+   "donde": null,
+   "t_fin": 27.1,
+   "orden": 24,
+   "guion": null,
+   "guion_fin": null
+  },
+  {
+   "t": 27.1,
+   "tipo": "salida",
+   "que": "salida fundido",
+   "donde": null,
+   "orden": 25,
+   "guion": null
+  },
+  {
+   "t": 27.1,
+   "tipo": "apertura",
+   "que": "apertura fundido",
+   "donde": null,
+   "orden": 26,
+   "guion": null
+  },
+  {
+   "t": 27.1,
+   "tipo": "endcard_entra",
+   "que": "placa/endcard — placa gráfica",
+   "donde": null,
+   "t_fin": 30.88,
+   "orden": 27,
+   "guion": null,
+   "guion_fin": null
+  },
+  {
+   "t": 30.88,
+   "tipo": "salida",
+   "que": "salida None",
+   "donde": null,
+   "orden": 28,
+   "guion": null
+  },
+  {
+   "t": 30.88,
+   "tipo": "musica_sale",
+   "que": "musica",
+   "donde": null,
+   "orden": 29,
+   "guion": null
+  }
+ ]
+}

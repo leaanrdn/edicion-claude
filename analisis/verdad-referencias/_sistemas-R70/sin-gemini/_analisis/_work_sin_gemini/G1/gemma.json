@@ -1,0 +1,322 @@
+{
+ "ref": "G1",
+ "planos": [
+  {
+   "t0": 0.0,
+   "t1": 2.0,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "persona_muda",
+   "_pr_tipo": 0.9999,
+   "persona": {
+    "mirada": false,
+    "postura": "de_pie",
+    "orient": "frente",
+    "animo": "preocupado",
+    "sexo": "hombre"
+   }
+  },
+  {
+   "t0": 2.0,
+   "t1": 4.8,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "persona_muda",
+   "_pr_tipo": 0.999,
+   "persona": {
+    "mirada": true,
+    "postura": "de_pie",
+    "orient": "frente",
+    "animo": "preocupado",
+    "sexo": "hombre"
+   }
+  },
+  {
+   "t0": 4.8,
+   "t1": 7.97,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "3d",
+   "_pr_tipo": 0.6649,
+   "persona": {
+    "mirada": false,
+    "postura": null,
+    "orient": "perfil",
+    "animo": "preocupado",
+    "sexo": "hombre"
+   }
+  },
+  {
+   "t0": 7.97,
+   "t1": 11.13,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "3d",
+   "_pr_tipo": 0.9998,
+   "persona": {
+    "mirada": false,
+    "postura": null,
+    "orient": "perfil",
+    "animo": null,
+    "sexo": "mujer"
+   }
+  },
+  {
+   "t0": 11.13,
+   "t1": 14.3,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "persona_muda",
+   "_pr_tipo": 0.9999,
+   "persona": {
+    "mirada": false,
+    "postura": "acostado",
+    "orient": "perfil",
+    "animo": "preocupado",
+    "sexo": "hombre"
+   }
+  },
+  {
+   "t0": 14.3,
+   "t1": 18.37,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "persona_muda",
+   "_pr_tipo": 0.9995,
+   "persona": {
+    "mirada": true,
+    "postura": "de_pie",
+    "orient": "frente",
+    "animo": "sonriente",
+    "sexo": "hombre"
+   }
+  },
+  {
+   "t0": 18.37,
+   "t1": 22.43,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "persona_muda",
+   "_pr_tipo": 0.9995,
+   "persona": {
+    "mirada": true,
+    "postura": "de_pie",
+    "orient": "frente",
+    "animo": "sonriente",
+    "sexo": "hombre"
+   }
+  },
+  {
+   "t0": 22.43,
+   "t1": 26.37,
+   "quien": "placa",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "otro",
+   "_pr_tipo": 0.9283,
+   "persona": {
+    "mirada": null,
+    "postura": null,
+    "orient": null,
+    "animo": null,
+    "sexo": null
+   }
+  },
+  {
+   "t0": 26.37,
+   "t1": 30.136621,
+   "quien": "placa",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "endcard",
+   "_pr_tipo": 0.9042,
+   "persona": {
+    "mirada": null,
+    "postura": null,
+    "orient": null,
+    "animo": null,
+    "sexo": null
+   }
+  }
+ ],
+ "transiciones": [],
+ "cortes_falsos_scene": [],
+ "overlays": [
+  {
+   "t0": 0,
+   "t1": 2.0,
+   "tipo": "circulo",
+   "texto": null,
+   "caja": null,
+   "fuente": "banco_c_gemma"
+  },
+  {
+   "t0": 28,
+   "t1": 30.0,
+   "tipo": "circulo",
+   "texto": null,
+   "caja": null,
+   "fuente": "banco_c_gemma"
+  }
+ ],
+ "_meta_banco_c": {
+  "pasos": [
+   "formas",
+   "overlays",
+   "persona",
+   "tipo",
+   "trans"
+  ],
+  "trans_detalle": [
+   {
+    "t": 2.0,
+    "origen": "sin_impulso",
+    "p_mezcla": [
+     0.107,
+     0.047,
+     0.107,
+     0.119,
+     0.012,
+     0.01
+    ]
+   },
+   {
+    "t": 22.47,
+    "origen": "umbral_bajo",
+    "p_mezcla": [
+     0.005,
+     0.007,
+     0.005,
+     0.012,
+     0.009,
+     0.011
+    ]
+   },
+   {
+    "t": 23.47,
+    "origen": "umbral_bajo",
+    "p_mezcla": [
+     0.037,
+     0.029,
+     0.033,
+     0.037,
+     0.047,
+     0.047
+    ]
+   },
+   {
+    "t": 24.5,
+    "origen": "umbral_bajo",
+    "p_mezcla": [
+     0.014,
+     0.011,
+     0.026,
+     0.047,
+     0.06,
+     0.053
+    ]
+   },
+   {
+    "t": 26.53,
+    "origen": "umbral_bajo",
+    "p_mezcla": [
+     0.042,
+     0.026,
+     0.023,
+     0.026,
+     0.029,
+     0.026
+    ]
+   }
+  ],
+  "overlays_detalle": [
+   {
+    "t0": 22.43,
+    "t1": 30.0,
+    "texto": "tu silencio / Tinicalm / Hazclicen el boton deMASINFORMACION / by Floravance / Recupera / tu silencio",
+    "op": "B",
+    "pr": {
+     "A": 0.133,
+     "B": 0.867,
+     "C": 0.0
+    }
+   },
+   {
+    "t0": 22.43,
+    "t1": 30.0,
+    "texto": "Electivo",
+    "op": "B",
+    "pr": {
+     "A": 0.0013,
+     "B": 0.9987,
+     "C": 0.0
+    }
+   },
+   {
+    "t0": 22.43,
+    "t1": 30.0,
+    "texto": "Perdida",
+    "op": "B",
+    "pr": {
+     "A": 0.001,
+     "B": 0.9989,
+     "C": 0.0
+    }
+   },
+   {
+    "t0": 22.43,
+    "t1": 30.0,
+    "texto": "Perdida Auditiva / Garantia de30 dias",
+    "op": "B",
+    "pr": {
+     "A": 0.0025,
+     "B": 0.9975,
+     "C": 0.0
+    }
+   },
+   {
+    "t0": 22.43,
+    "t1": 30.0,
+    "texto": "Efectivo y Seguro",
+    "op": "B",
+    "pr": {
+     "A": 0.0006,
+     "B": 0.9994,
+     "C": 0.0
+    }
+   }
+  ],
+  "segundos": {
+   "region": 0.2,
+   "frames_tipo": 1.0,
+   "gemma_tipo": 77.7,
+   "frames_persona": 0.0,
+   "gemma_persona": 120.3,
+   "candidatos_transicion": 0.7,
+   "frames_trans": 1.5,
+   "gemma_trans": 479.6,
+   "frames_overlays": 0.1,
+   "gemma_overlays": 73.2,
+   "frames_formas": 0.3,
+   "gemma_formas": 255.2
+  },
+  "segundos_gemma_y_frames": 1009.8,
+  "segundos_total_ref": 1009.9
+ }
+}

@@ -1,0 +1,305 @@
+{
+ "ref": "R70-G4",
+ "eventos": [
+  {
+   "t": 0.0,
+   "tipo": "apertura",
+   "que": "apertura None",
+   "donde": null,
+   "orden": 1,
+   "guion": {
+    "palabra": "Usa",
+    "dt": 0.0,
+    "idx_palabra": 0,
+    "frase": "Usa estos parches durante tres semanas, uno al día detrás de la oreja.",
+    "parte": "hook",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 0.0,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — persona_muda full · sentado · perfil · no mira a cámara · hombre",
+   "donde": null,
+   "t_fin": 4.07,
+   "orden": 2,
+   "guion": {
+    "palabra": "Usa",
+    "dt": 0.0,
+    "idx_palabra": 0,
+    "frase": "Usa estos parches durante tres semanas, uno al día detrás de la oreja.",
+    "parte": "hook",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "oreja",
+    "dt": 0.29,
+    "idx_palabra": 12,
+    "frase": "Usa estos parches durante tres semanas, uno al día detrás de la oreja.",
+    "parte": "hook",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 0.0,
+   "tipo": "musica_entra",
+   "que": "musica (entrada no medida: se asume desde el inicio)",
+   "donde": null,
+   "orden": 3,
+   "guion": {
+    "palabra": "Usa",
+    "dt": 0.0,
+    "idx_palabra": 0,
+    "frase": "Usa estos parches durante tres semanas, uno al día detrás de la oreja.",
+    "parte": "hook",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 4.07,
+   "tipo": "salida",
+   "que": "salida seco",
+   "donde": null,
+   "orden": 4,
+   "guion": {
+    "palabra": "oreja",
+    "dt": 0.29,
+    "idx_palabra": 12,
+    "frase": "Usa estos parches durante tres semanas, uno al día detrás de la oreja.",
+    "parte": "hook",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 4.07,
+   "tipo": "apertura",
+   "que": "apertura seco",
+   "donde": null,
+   "orden": 5,
+   "guion": {
+    "palabra": "oreja",
+    "dt": 0.29,
+    "idx_palabra": 12,
+    "frase": "Usa estos parches durante tres semanas, uno al día detrás de la oreja.",
+    "parte": "hook",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 4.07,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — persona_muda full · sentado · perfil · no mira a cámara · hombre",
+   "donde": null,
+   "t_fin": 7.43,
+   "orden": 6,
+   "guion": {
+    "palabra": "oreja",
+    "dt": 0.29,
+    "idx_palabra": 12,
+    "frase": "Usa estos parches durante tres semanas, uno al día detrás de la oreja.",
+    "parte": "hook",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "oreja",
+    "dt": 3.11,
+    "idx_palabra": 12,
+    "frase": "Usa estos parches durante tres semanas, uno al día detrás de la oreja.",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 7.43,
+   "tipo": "salida",
+   "que": "salida seco",
+   "donde": null,
+   "orden": 7,
+   "guion": {
+    "palabra": "oreja",
+    "dt": 3.11,
+    "idx_palabra": 12,
+    "frase": "Usa estos parches durante tres semanas, uno al día detrás de la oreja.",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 7.43,
+   "tipo": "apertura",
+   "que": "apertura seco",
+   "donde": null,
+   "orden": 8,
+   "guion": {
+    "palabra": "oreja",
+    "dt": 3.11,
+    "idx_palabra": 12,
+    "frase": "Usa estos parches durante tres semanas, uno al día detrás de la oreja.",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 7.43,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — persona_muda full · acostado · perfil · no mira a cámara · hombre",
+   "donde": null,
+   "t_fin": 10.87,
+   "orden": 9,
+   "guion": {
+    "palabra": "oreja",
+    "dt": 3.11,
+    "idx_palabra": 12,
+    "frase": "Usa estos parches durante tres semanas, uno al día detrás de la oreja.",
+    "parte": "cuerpo",
+    "en_silencio": true
+   },
+   "guion_fin": {
+    "palabra": "Suscríbete",
+    "dt": -6.17,
+    "idx_palabra": 13,
+    "frase": "¡Suscríbete al canal!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 10.87,
+   "tipo": "salida",
+   "que": "salida seco",
+   "donde": null,
+   "orden": 10,
+   "guion": {
+    "palabra": "Suscríbete",
+    "dt": -6.17,
+    "idx_palabra": 13,
+    "frase": "¡Suscríbete al canal!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 10.87,
+   "tipo": "apertura",
+   "que": "apertura seco",
+   "donde": null,
+   "orden": 11,
+   "guion": {
+    "palabra": "Suscríbete",
+    "dt": -6.17,
+    "idx_palabra": 13,
+    "frase": "¡Suscríbete al canal!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 10.87,
+   "tipo": "endcard_entra",
+   "que": "placa/endcard — placa gráfica",
+   "donde": null,
+   "t_fin": 14.8,
+   "orden": 12,
+   "guion": {
+    "palabra": "Suscríbete",
+    "dt": -6.17,
+    "idx_palabra": 13,
+    "frase": "¡Suscríbete al canal!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   },
+   "guion_fin": {
+    "palabra": "Suscríbete",
+    "dt": -2.24,
+    "idx_palabra": 13,
+    "frase": "¡Suscríbete al canal!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 14.8,
+   "tipo": "salida",
+   "que": "salida fundido",
+   "donde": null,
+   "orden": 13,
+   "guion": {
+    "palabra": "Suscríbete",
+    "dt": -2.24,
+    "idx_palabra": 13,
+    "frase": "¡Suscríbete al canal!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 14.8,
+   "tipo": "apertura",
+   "que": "apertura fundido",
+   "donde": null,
+   "orden": 14,
+   "guion": {
+    "palabra": "Suscríbete",
+    "dt": -2.24,
+    "idx_palabra": 13,
+    "frase": "¡Suscríbete al canal!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 14.8,
+   "tipo": "endcard_entra",
+   "que": "placa/endcard — placa gráfica",
+   "donde": null,
+   "t_fin": 18.57,
+   "orden": 15,
+   "guion": {
+    "palabra": "Suscríbete",
+    "dt": -2.24,
+    "idx_palabra": 13,
+    "frase": "¡Suscríbete al canal!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   },
+   "guion_fin": {
+    "palabra": "Suscríbete",
+    "dt": 0.13,
+    "idx_palabra": 13,
+    "frase": "¡Suscríbete al canal!",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 18.57,
+   "tipo": "musica_sale",
+   "que": "musica",
+   "donde": null,
+   "orden": 16,
+   "guion": {
+    "palabra": "Suscríbete",
+    "dt": 0.13,
+    "idx_palabra": 13,
+    "frase": "¡Suscríbete al canal!",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 18.57,
+   "tipo": "salida",
+   "que": "salida None",
+   "donde": null,
+   "orden": 17,
+   "guion": {
+    "palabra": "Suscríbete",
+    "dt": 0.13,
+    "idx_palabra": 13,
+    "frase": "¡Suscríbete al canal!",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  }
+ ]
+}

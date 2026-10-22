@@ -1,0 +1,96 @@
+[
+ {
+  "fecha": "2026-10-09",
+  "rango": "2026-10-02..2026-10-09",
+  "total": 3590,
+  "coordinador": 601,
+  "contexto_M": 756.6,
+  "patrones": 1889,
+  "top": [
+   {
+    "patron": "cat <ruta.json>",
+    "veces": 130,
+    "sesiones": 13,
+    "ctx_M": 21.44,
+    "estrella": false
+   },
+   {
+    "patron": "tail -<n> <ruta.log>",
+    "veces": 124,
+    "sesiones": 14,
+    "ctx_M": 29.36,
+    "estrella": false
+   },
+   {
+    "patron": "ffprobe -v error -show_entries format=duration -of csv=p=<n> \"/<ruta> <ruta.mp4>\"",
+    "veces": 84,
+    "sesiones": 8,
+    "ctx_M": 19.62,
+    "estrella": false
+   },
+   {
+    "patron": "tail -<n> /<ruta.log>",
+    "veces": 72,
+    "sesiones": 8,
+    "ctx_M": 20.9,
+    "estrella": false
+   },
+   {
+    "patron": "head -c <n> <ruta.json>",
+    "veces": 66,
+    "sesiones": 15,
+    "ctx_M": 12.41,
+    "estrella": false
+   },
+   {
+    "patron": "ffprobe -v error -show_entries format=duration -of csv=p=<n> <ruta.mp4>",
+    "veces": 57,
+    "sesiones": 9,
+    "ctx_M": 11.39,
+    "estrella": false
+   },
+   {
+    "patron": "ffprobe -v error -show_entries format=duration -of csv=p=<n> \"<ruta> <ruta.mp4>\"",
+    "veces": 45,
+    "sesiones": 11,
+    "ctx_M": 9.06,
+    "estrella": false
+   },
+   {
+    "patron": "cat <ruta.log>",
+    "veces": 39,
+    "sesiones": 9,
+    "ctx_M": 13.32,
+    "estrella": false
+   },
+   {
+    "patron": "cat <ruta:split.json>",
+    "veces": 38,
+    "sesiones": 6,
+    "ctx_M": 4.52,
+    "estrella": false
+   },
+   {
+    "patron": "cat /<ruta.json>",
+    "veces": 33,
+    "sesiones": 7,
+    "ctx_M": 6.33,
+    "estrella": false
+   },
+   {
+    "patron": "cat <ruta:_INFORME.json>",
+    "veces": 32,
+    "sesiones": 6,
+    "ctx_M": 4.15,
+    "estrella": false
+   },
+   {
+    "patron": "python.exe -c \" import sys; sys.path.insert(<n>,'<ruta>') import eventos_video as ev, nump",
+    "veces": 28,
+    "sesiones": 1,
+    "ctx_M": 15.22,
+    "estrella": true
+   }
+  ]
+ }
+]

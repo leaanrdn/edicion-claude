@@ -1,0 +1,11 @@
+{
+ "fecha": "22-10",
+ "quien": "Leandro",
+ "cita": "el piso que quiero es como Inter Bold 40px, estandar 45px. necesito que tengas de referencia el angosto de esa tipografía y aplicarlo para las otras tipografías más angostas … perfecto, marca las compensadas como mínimo al editar. y también que aplique para las proximas tipografías que ingresen",
+ "reglas_archivo": "reglas/SUBS-CARTELES-OVERLAYS.md",
+ "reglas_seccion": "## ⛔⛔ MÍNIMO de tamaño por TIPOGRAFÍA, compensado por ANCHO (22-10)",
+ "reglas_texto": "⛔⛔ (22-10, Leandro) Al EDITAR (subtítulo, cartel, texto eventual, preset, rótulo, placa: TODO texto que aplicamos; NO la lectura de referencias) ningún texto baja de su MÍNIMO COMPENSADO. Referencia = Inter Bold: piso 40 px · estándar 45 px de alto de «l» (a 1080). Tipografía MÁS ANGOSTA que Inter → su mínimo sube hasta que el mismo texto ocupe el mismo ANCHO que en Inter Bold; igual o más ancha → queda en 40/45 (nunca se achica). El ancho se mide UNA vez por tipografía sobre el texto fijo «El zumbido no me dejaba dormir. Probé de todo y nada funcionaba hasta que encontré esto». Medido 22-10 (piso/estándar): Inter, Poppins (106 %), Montserrat (109 %) 40/45 · Red Hat Display Bold (98 %) 41/46 · Anton (71 %) 56/63 · Bebas Neue (72 %) 56/62 · Instrument Serif (70 %) 57/64. ⛔ TODA tipografía nueva que entre a `fonts/` se mide igual, sin tabla a mano. Son MÍNIMOS: el sub (63/85 px) y el cartel (75 % del ancho) siguen con sus reglas y hoy quedan por encima (Instrument Serif en SUB CHICO: 63 < 64 → sube a 64). Muestras: `Downloads/MUESTRA-COMPENSACION-ANCHO.pdf`. Plan y prueba: `PLAYGROUND/_pg/pruebas/k_ocr/PLAN-TAMANO-TEXTO.md` (el cálculo automático va por PLAYGROUND hasta «pasalo»).",
+ "skills": ["renovacion", "composicion"],
+ "skill_texto": "(22-10) MÍNIMO de tamaño por tipografía = Inter Bold 40 (piso) / 45 (estándar) px de «l»; las más angostas se agrandan hasta el ancho de Inter (Anton 56/63, Bebas 56/62, Instrument Serif 57/64); vale para toda tipografía nueva. Sólo al editar, no al leer referencias.",
+ "recordatorio": "MÍNIMO por tipografía al editar = Inter Bold 40/45 px de «l», compensado por ANCHO para las angostas (Anton 56/63 · Bebas 56/62 · Instrument Serif 57/64); toda tipografía nueva se mide igual (Leandro 22-10)."
+}

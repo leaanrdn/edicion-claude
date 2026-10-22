@@ -1,0 +1,11 @@
+{
+ "fecha": "21-10",
+ "quien": "Leandro",
+ "cita": "no me gusta que pasen más de 4 segundos aprox en el a-roll durante el cuerpo. marca regla",
+ "reglas_archivo": "reglas/FOUNDER-GRABACION-REAL.md",
+ "reglas_seccion": "## 5 · Composición (split / PIP), SIN texto",
+ "reglas_texto": "⛔⛔ (21-10, Leandro, CUERPO de los FOUNDER) En el CUERPO, Gonza en a-roll a PANTALLA COMPLETA nunca más de ~4 s seguidos: antes de los ~4 s el plano CAMBIA de formato (b-roll full / cutaway, pip, croma sobre b-roll, split). Zoom y texto eventual NO cortan la cuenta (siguen siendo a-roll full); sí la cortan los cambios de formato. Convive con «cada 3 s pasa algo» (que sí cuenta zoom y texto). Gate: `huecos_broll.py --legacy --max 4.0` en los proyectos `FOUNDER-CUERPO-*`. (Leandro 21-10: «no me gusta que pasen más de 4 segundos aprox en el a-roll durante el cuerpo»)",
+ "skills": ["renovacion"],
+ "skill_texto": "(21-10, Leandro) CUERPO FOUNDER: a-roll full ≤ ~4 s seguidos; antes, cambio de formato (b-roll, pip, croma, split); zoom/texto no cortan la cuenta.",
+ "recordatorio": "CUERPO FOUNDER: a-roll full ≤ ~4 s seguidos → cambio de formato (b-roll/pip/croma/split); zoom y texto no cuentan (Leandro 21-10)."
+}

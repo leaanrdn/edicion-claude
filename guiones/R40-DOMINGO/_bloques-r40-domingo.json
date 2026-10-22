@@ -1,0 +1,213 @@
+{
+ "notas": [
+  "## R40 DOMINGO — el doc de bloques del CALCO\n\n**Cada creativo es el calco de un winner del Drive.** El guión ya está congelado: acá van los\nprompts listos para pegar, uno por bloque, **en el mismo orden y con la misma cantidad de bloques\nque el guión** — ninguno se agrupa ni se saltea.\n\n**Todas las avatares son MUJERES de 45 a 52** (el público del domingo son mujeres de 55 a 64: la\nque compra es mayor que la que aparece). En los tres dualcast la **voz en off es masculina** — el\ncruce de género es obligatorio, si no las dos voces se leen como una sola persona.\n\n⚠ **Las láminas y pósters van SIN NINGÚN TEXTO NI RÓTULO.** El winner l1 tiene una lámina que dice\n«INTERNAL HATRED» y nuestra R36-c2 una que dice «THE INNER'L EAR»: es el mismo bug. Dibujo\nanatómico sí, letras no.\n\n⚠ **Ninguna avatar lleva el gotero en la mano** en la imagen madre, ni siquiera en las piezas cuyo\nwinner lo tenía (R3-C1 lo tiene en todos los planos): el motor lo deforma. El frasco entra por\nb-roll, y ahí sí en close-up."
+ ],
+ "broll": [
+  {
+   "id": "CAP1",
+   "titulo": "el capilar del oído que se abre",
+   "para": "c1",
+   "nanobanana": "Ilustración 3D médica limpia sobre fondo azul muy oscuro, close-up: un capilar fino y translúcido centrado en el cuadro, con glóbulos rojos adentro, que recorre el cuadro en diagonal y termina cerca de una cóclea apenas insinuada al costado. Luz dorada suave. SIN NINGÚN TEXTO NI RÓTULO. no ui.",
+   "veo": "Push-in muy lento sobre el capilar mientras los glóbulos empiezan a circular más rápido y el conducto se ensancha apenas. Silent b-roll, no dialogue."
+  },
+  {
+   "id": "NOC1",
+   "titulo": "la noche sin dormir",
+   "para": "c1",
+   "nanobanana": "ugc, iphone selfie shot. Mujer argentina de unos 55 años SENTADA en el borde de la cama en un dormitorio a oscuras, de perfil, MIRANDO al piso, una mano apoyada en la sien. Solo la luz de la calle entra por la persiana. Plano medio. no text. no ui.",
+   "veo": "Paneo lentísimo de izquierda a derecha mientras ella baja la mano y se queda quieta mirando el piso. Silent b-roll, no dialogue."
+  },
+  {
+   "id": "CAP2",
+   "titulo": "la cápsula que se deshace en el estómago",
+   "para": "c1",
+   "nanobanana": "Ilustración 3D limpia sobre fondo oscuro, close-up: una cápsula blanca hundida en un líquido verdoso translúcido, con la cubierta ya medio deshecha y el polvo saliendo en nube. SIN NINGÚN TEXTO NI RÓTULO. no ui.",
+   "veo": "Push-in lento mientras la cápsula se deshace del todo y el polvo se dispersa hacia abajo. Silent b-roll, no dialogue."
+  },
+  {
+   "id": "SUB1",
+   "titulo": "el macro sublingual",
+   "para": "c1",
+   "nanobanana": "Ilustración 3D en macro sobre fondo oscuro, centrada en el cuadro: la cara inferior de una lengua y, debajo, una red de vasos finos encendiéndose de a poco en dorado. SIN NINGÚN TEXTO NI RÓTULO. no ui.",
+   "veo": "Push-in muy lento mientras la red de vasos se enciende de abajo hacia arriba. Silent b-roll, no dialogue."
+  },
+  {
+   "id": "CIL1",
+   "titulo": "las células ciliadas dañadas",
+   "para": "c2",
+   "nanobanana": "Ilustración 3D médica sobre fondo azul oscuro, close-up: un campo de células ciliadas centrado en el cuadro, la mayoría erguidas y algunas caídas y opacas. Luz fría con acento dorado. SIN NINGÚN TEXTO NI RÓTULO. no ui.",
+   "veo": "Push-in lentísimo mientras las células caídas quedan en el centro del cuadro. Silent b-roll, no dialogue."
+  },
+  {
+   "id": "AUD1",
+   "titulo": "el audífono sobre la mesa de luz",
+   "para": "c2",
+   "nanobanana": "ugc, iphone shot. Close-up de un audífono retroauricular beige apoyado en una mesa de luz de madera, junto a un vaso de agua. Luz de velador, cálida. Nadie en cuadro. no text. no ui.",
+   "veo": "Pull-back muy lento desde el audífono hasta que entra el vaso en el cuadro. Silent b-roll, no dialogue."
+  },
+  {
+   "id": "COC1",
+   "titulo": "la cóclea y los capilares que se cierran",
+   "para": "c3",
+   "nanobanana": "Ilustración 3D médica sobre fondo azul muy oscuro, close-up: una cóclea en espiral translúcida centrada en el cuadro con una red de capilares finísimos alrededor, algunos ya angostados. Luz dorada de acento. SIN NINGÚN TEXTO NI RÓTULO. no ui.",
+   "veo": "Órbita lentísima alrededor de la cóclea mientras los capilares más finos se van apagando. Silent b-roll, no dialogue."
+  },
+  {
+   "id": "SEN1",
+   "titulo": "la señal fantasma",
+   "para": "c3",
+   "nanobanana": "Ilustración 3D sobre fondo oscuro, plano cerrado: un haz de fibras nerviosas saliendo de la base de la cóclea hacia arriba, con un pulso de luz recorriéndolas. SIN NINGÚN TEXTO NI RÓTULO. no ui.",
+   "veo": "Push-in lento siguiendo el pulso de luz que sube por las fibras. Silent b-roll, no dialogue."
+  },
+  {
+   "id": "CAL1",
+   "titulo": "el calendario de las semanas",
+   "para": "c4",
+   "nanobanana": "ugc, iphone shot. Close-up de un calendario de papel colgado en la pared, mes en blanco y negro, con algunos días marcados a lapicera azul. Cocina desenfocada atrás. Nadie en cuadro. Sin ningún texto legible. no ui.",
+   "veo": "Paneo lentísimo hacia la derecha sobre los días marcados. Silent b-roll, no dialogue."
+  },
+  {
+   "id": "GOT1",
+   "titulo": "el frasco de gotero Mentra en close-up",
+   "para": "c4 c5 c8",
+   "nanobanana": "ugc, iphone shot. Close-up cerrado de un frasco de gotero Mentra apoyado en una mesa de madera clara; el frasco llena el cuadro y es lo único en foco. Está empezado. Nadie en cuadro. no text. no ui.",
+   "veo": "Push-in muy lento sobre el frasco. Silent b-roll, no dialogue."
+  },
+  {
+   "id": "AUD2",
+   "titulo": "el audífono que se desarma",
+   "para": "c5",
+   "nanobanana": "Ilustración 3D sobre fondo oscuro, plano cerrado: un audífono retroauricular flotando en el centro del cuadro, con las piezas apenas separadas entre sí, como despiezado. Luz fría. SIN NINGÚN TEXTO NI RÓTULO. no ui.",
+   "veo": "Órbita lenta mientras las piezas se separan un poco más y quedan suspendidas. Silent b-roll, no dialogue."
+  },
+  {
+   "id": "DES1",
+   "titulo": "los tres descartes",
+   "para": "c7",
+   "nanobanana": "Ilustración 3D limpia sobre fondo oscuro, plano general: tres objetos apoyados en fila sobre una mesa neutra — un audífono, un parlante chico y un blíster de pastillas. Luz fría pareja. SIN NINGÚN TEXTO NI RÓTULO. no ui.",
+   "veo": "Travelling lateral lentísimo pasando por los tres objetos, uno detrás del otro. Silent b-roll, no dialogue.",
+   "nota": "**Los tres descartes son EL dispositivo del winner** y no están en el banco: hay que generarlos. El original les pone cartel; acá el cartel va en la EDICIÓN, con ficha medida, no en el prompt."
+  },
+  {
+   "id": "CAJ1",
+   "titulo": "la caja cerrada sobre la mesa",
+   "para": "c8",
+   "nanobanana": "ugc, iphone shot. Close-up cenital de una caja de cartón chica cerrada, sin abrir, apoyada en una mesa de madera clara. Nadie en cuadro. Sin ningún texto legible en la caja. no ui.",
+   "veo": "Push-in lento sobre la caja cerrada. Silent b-roll, no dialogue."
+  },
+  {
+   "id": "TOM1",
+   "titulo": "la toma correcta del gotero",
+   "para": "c8",
+   "nanobanana": "ugc, iphone shot. Plano cercano de una mujer argentina de unos 50 años MIRANDO hacia abajo, con la CABEZA DERECHA y la boca apenas abierta, sosteniendo el gotero de un frasco de gotero Mentra con la mano derecha, la pipeta entrando bajo la lengua. El líquido que se ve adentro de la pipeta es de COLOR ROSA. Cocina desenfocada atrás. no text. no ui.",
+   "veo": "Plano fijo: la pipeta, con el líquido ROSA a la vista adentro, entra bajo la lengua y descarga; ni una gota cae. Gesto rápido, la cabeza nunca se va para atrás. Silent b-roll, no dialogue.",
+   "nota": "⚠ El winner P8 trae **la toma prohibida** (lengua afuera, seg. 37,4). Ya existe la correcta en el banco: `4_PRODUCTO/PRODUCTO_FRASCO/Gotero_bajo_la_lengua_toma_correcta_r33.mp4` — usar esa antes que generar."
+  }
+ ],
+ "creativos": {
+  "1": {
+   "titulo": "1 · calco de 18/7 nuevop — la otorrina (el winner más vendedor)",
+   "genero": "FEMALE",
+   "edad": 48,
+   "vo": {
+    "genero": "hombre",
+    "edad": 45
+   },
+   "nota": "Es el calco de **l1**, el winner con mejor retención de la cuenta (20,95 %). Seis preguntas del VO como esqueleto, igual que el original. **B-roll:** CAP1 en `[POR QUÉ]` · NOC1 en `[LA NOCHE]` · CAP2 en `[LA PASTILLA]` · SUB1 en `[QUÉ LLEVA]`.",
+   "imagen": "Otorrina del consultorio",
+   "senalar": {
+    "QUÉ LLEVA": "Ginkgo"
+   },
+   "prompt": "ugc, iphone shot. Mujer argentina de 48 años, pelo oscuro recogido, bata blanca sobre ambo celeste, SENTADA detrás del escritorio de su consultorio y MIRANDO A CÁMARA. Las manos apoyadas sobre el escritorio, entrelazadas, sin sostener nada. Detrás, colgadas en la pared, una lámina con el dibujo de una hoja de ginkgo y otra con un corte anatómico del oído interno, las dos SIN NINGÚN TEXTO NI RÓTULO, y una lámpara de examen apagada. Plano cerrado, de la cintura para arriba. Luz de consultorio, pareja. no text. no ui."
+  },
+  "2": {
+   "titulo": "2 · calco de 18/7 nuevoss — la fonoaudióloga",
+   "genero": "FEMALE",
+   "edad": 47,
+   "vo": {
+    "genero": "hombre",
+    "edad": 50
+   },
+   "nota": "Calco de una pieza **NUESTRA** que el cliente promovió a winner (sale de la réplica R4-C3). Se corrige al pasar: «revertir»→«aflojar» y la dosis vieja. **B-roll:** CIL1 en `[LOS 50]` · AUD1 en `[EL AUDÍFONO]` · GOT1 en `[LA TOMA]`.",
+   "imagen": "Fonoaudióloga del box",
+   "senalar": {
+    "EL ACTIVO": "oído"
+   },
+   "prompt": "ugc, iphone shot. Mujer argentina de 47 años, pelo castaño suelto a los hombros, ambo azul liso, SENTADA en el box de audiometría y MIRANDO A CÁMARA. Una mano apoyada sobre la mesa del equipo, la otra en la falda, sin sostener nada. Detrás se ve el vidrio de la cabina y una lámina con un corte del oído, SIN NINGÚN TEXTO NI RÓTULO. Plano cerrado, de la cintura para arriba. Luz fría de consultorio. no text. no ui."
+  },
+  "3": {
+   "titulo": "3 · calco de 22/7 nuevooo — el comentario respondido",
+   "genero": "FEMALE",
+   "edad": 50,
+   "vo": {
+    "genero": "hombre",
+    "edad": 55
+   },
+   "nota": "Calco de una pieza **NUESTRA**. El hook visual es **la captura del comentario de IG**, que se pega en la EDICIÓN con `pegar_comentario.py` — no lo dice nadie ni va en el prompt.\n**El comentario de IG se REUSA del winner**, no se inventa (Leandro, 2026-08-11): es el mismo *«¿Doc, por qué gasté dinero en audífonos si el pitido sigue igual?» / «Respondiendo a @Dr.SaludOnline»* de `22-7 nuevooo`. Se genera como tarjeta y se pega con `pegar_comentario.py` sobre el hook (0 → fin de la pregunta), centrada y sin tapar la cara.\n**B-roll:** COC1 en `[DE DÓNDE]` · SEN1 en `[EL RUIDO]` · GOT1 en `[LA TOMA]`.",
+   "imagen": "Otorrina del consultorio con biblioteca",
+   "senalar": {
+    "DE DÓNDE": "cóclea"
+   },
+   "prompt": "ugc, iphone shot. Mujer argentina de 50 años, pelo oscuro con canas a la vista recogido en cola, ambo verde claro, SENTADA en su consultorio y MIRANDO A CÁMARA. Las manos apoyadas sobre el escritorio, una sobre la otra, sin sostener nada. Detrás, una biblioteca baja con carpetas y un póster con un corte anatómico del oído, SIN NINGÚN TEXTO NI RÓTULO. Plano cerrado, de la cintura para arriba. no text. no ui."
+  },
+  "4": {
+   "titulo": "4 · calco de 1/8 newss — la enfermera del COVID",
+   "genero": "FEMALE",
+   "edad": 47,
+   "nota": "Calco de `r19d8`, **nuestra**, hoy winner (captura 46 %). El ángulo COVID→pitido está validado. Se corrige al pasar: el hook lleva el síntoma llano, y el «no es magia» del original sale. **B-roll:** CAL1 en `[SEMANAS DOS Y TRES]` · GOT1 en `[AL MES]`.",
+   "imagen": "Enfermera de la cocina",
+   "prompt": "ugc, iphone shot. Mujer argentina de 47 años, pelo atado, ambo bordó, SENTADA a la mesa de la cocina de su casa y MIRANDO A CÁMARA. Las manos apoyadas sobre la mesa, con una taza al lado, sin sostener nada. Detrás, la alacena y una ventana con luz de mañana. Plano cerrado, de la cintura para arriba. no text. no ui."
+  },
+  "5": {
+   "titulo": "5 · calco de AQOB — el amigo cardiólogo",
+   "genero": "FEMALE",
+   "edad": 52,
+   "nota": "El dispositivo es **el tercero que no vende**: la revelación llega de un amigo cardiólogo, no de un aviso. Es la pieza más larga de la tanda (12 bloques) y la que más b-roll pide. **B-roll:** AUD2 en `[EL AUDÍFONO]` · CIL1 en `[LA CAUSA]` · GOT1 en `[LA TOMA]`.",
+   "imagen": "Mujer del living",
+   "prompt": "ugc, iphone shot. Mujer argentina de 52 años, pelo castaño con canas suelto, blusa liviana color crema, SENTADA en un sillón de living cálido y MIRANDO A CÁMARA. Tiene un libro cerrado en la falda y las dos manos apoyadas encima, sin sostener nada más. Detrás, una biblioteca y una lámpara de pie encendida. Plano cerrado, de la cintura para arriba. Luz cálida de tarde. no text. no ui."
+  },
+  "6": {
+   "titulo": "6 · calco de AQM8 — la advertencia paradojal",
+   "genero": "FEMALE",
+   "edad": 50,
+   "nota": "⚠ **Exige un pico por ítem.** La réplica r26-c6 retuvo bien pero dio ROAS 1,4 por filmarla de corrido: **cinco inserts, uno por efecto**, no se negocia. Los cinco b-roll son de la vida cotidiana (dormir, cena familiar, charla, energía, recomendar) y **no están en el banco**.",
+   "imagen": "Mujer de la cocina cómplice",
+   "prompt": "ugc, iphone shot. Mujer argentina de 50 años, pelo suelto ondulado, remera lisa color óxido, PARADA apoyada contra la mesada de su cocina y MIRANDO A CÁMARA. Las manos cruzadas sueltas a la altura de la cintura, sin sostener nada. Detrás, la cocina en penumbra suave y una ventana. Plano cerrado, de la cintura para arriba. no text. no ui."
+  },
+  "7": {
+   "titulo": "7 · calco de NUEVO — el número seco (ANIMADO 3D GOLDEN)",
+   "raw": "**LOS 20 CLIPS** — dos por bloque de voz (plano A + plano B del mismo momento), **3-4 s cada uno y todos mudos**. La voz va aparte, en una sola lectura (al final).\n\n> **Los carteles `DÍA X` NO van en la imagen: se queman en la EDICIÓN** (ASS dorado `&H004BB8E8`, Poppins 150, `an8 MarginV 240`) — por eso cada prompt cierra en `Sin texto.` y ninguna imagen tiene que escribir nada.\n\n### ▸ Clip **01 · el oído que late en el sillón** — `[HOOK]` plano A\n\n`Nanobanana Pro:` `Un hombre-radiografía sentado en un sillón, torso anatómico translúcido, plano medio, quieto y de perfil; el oído interno late con una onda dorada. Nadie más en cuadro. Render 3D cinematográfico vertical 9:16, fondo en penumbra, dorado incandescente que resalta el elemento clave, profundidad de campo, atmósfera médica premium. Sin texto.`\n\n`Veo 3.1:` `Slow push-in toward the ear while the golden wave pulses once. No text, no dialogue.`\n\n### ▸ Clip **02 · el calendario que frena en el veintiuno** — `[HOOK]` plano B\n\n`Nanobanana Pro:` `Un calendario de pared en penumbra, close-up, con las hojas girando; la última queda marcada por un halo dorado. Nadie en cuadro. Render 3D cinematográfico vertical 9:16, fondo en penumbra, dorado incandescente que resalta el elemento clave, profundidad de campo, atmósfera médica premium. Sin texto.`\n\n`Veo 3.1:` `Pages spin fast and stop dead on the marked day, golden halo settling. No text, no dialogue.`\n\n### ▸ Clip **03 · los tres sobre la superficie negra** — `[LOS DESCARTES]` plano A\n\n`Nanobanana Pro:` `Un audífono, un parlante chico y un blíster de pastillas alineados sobre una superficie negra reflectante, plano general corto, con un dorado tenue que apenas los roza. Nadie en cuadro. Render 3D cinematográfico vertical 9:16, fondo en penumbra, dorado incandescente que resalta el elemento clave, profundidad de campo, atmósfera médica premium. Sin texto.`\n\n`Veo 3.1:` `Slow lateral dolly across the three objects, their reflections sliding underneath. No text, no dialogue.`\n\n### ▸ Clip **04 · la puerta que sigue cerrada** — `[LOS DESCARTES]` plano B\n\n`Nanobanana Pro:` `Una puerta cerrada al fondo de un pasillo en penumbra, plano general, con el marco encendido en dorado; los tres objetos quedan adelante, apagados y fuera de foco. Nadie en cuadro. Render 3D cinematográfico vertical 9:16, fondo en penumbra, dorado incandescente que resalta el elemento clave, profundidad de campo, atmósfera médica premium. Sin texto.`\n\n`Veo 3.1:` `Rack focus from the dim objects to the glowing door frame. No text, no dialogue.`\n\n### ▸ Clip **05 · la hoja de ginkgo** — `[DÍAS 1 A 3]` plano A\n\n`Nanobanana Pro:` `Una hoja de Ginkgo dorada suspendida sobre fondo negro, close-up, con las nervaduras encendidas. Nadie en cuadro. Render 3D cinematográfico vertical 9:16, fondo en penumbra, dorado incandescente que resalta el elemento clave, profundidad de campo, atmósfera médica premium. Sin texto.`\n\n`Veo 3.1:` `Slow orbit around the leaf as the veins light up one by one. No text, no dialogue.`\n\n### ▸ Clip **06 · el vaso que se abre** — `[DÍAS 1 A 3]` plano B\n\n`Nanobanana Pro:` `Un corte de vaso sanguíneo azulado abriéndose, macro, con el flujo dorado avanzando hacia una cóclea al fondo. Nadie en cuadro. Render 3D cinematográfico vertical 9:16, fondo en penumbra, dorado incandescente que resalta el elemento clave, profundidad de campo, atmósfera médica premium. Sin texto.`\n\n`Veo 3.1:` `Camera travels inside the vessel following the golden flow toward the cochlea. No text, no dialogue.`\n\n### ▸ Clip **07 · el nervio que se apaga** — `[DÍAS 4 A 7]` plano A\n\n`Nanobanana Pro:` `Una cabeza de perfil en penumbra con el nervio auditivo trazado en rojo intenso, plano cercano, que va bajando a un dorado tibio. Nadie más en cuadro. Render 3D cinematográfico vertical 9:16, fondo en penumbra, dorado incandescente que resalta el elemento clave, profundidad de campo, atmósfera médica premium. Sin texto.`\n\n`Veo 3.1:` `Slow push-in on the nerve as the red cools into warm gold. No text, no dialogue.`\n\n### ▸ Clip **08 · el sueño profundo** — `[DÍAS 4 A 7]` plano B\n\n`Nanobanana Pro:` `Un hombre-radiografía acostado de costado durmiendo, torso anatómico translúcido, plano medio, con ondas lentas y doradas alrededor de la cabeza. Render 3D cinematográfico vertical 9:16, fondo en penumbra, dorado incandescente que resalta el elemento clave, profundidad de campo, atmósfera médica premium. Sin texto.`\n\n`Veo 3.1:` `Gentle overhead drift while the waves stretch and slow down. No text, no dialogue.`\n\n### ▸ Clip **09 · la cóclea que se aquieta** — `[DÍAS 8 A 12]` plano A\n\n`Nanobanana Pro:` `Una cóclea dorada en espiral, macro, con las ondas de su interior perdiendo amplitud. Nadie en cuadro. Render 3D cinematográfico vertical 9:16, fondo en penumbra, dorado incandescente que resalta el elemento clave, profundidad de campo, atmósfera médica premium. Sin texto.`\n\n`Veo 3.1:` `Slow spiral orbit as the inner waves flatten out. No text, no dialogue.`\n\n### ▸ Clip **10 · el living sin ruido** — `[DÍAS 8 A 12]` plano B\n\n`Nanobanana Pro:` `Un living en penumbra con un hombre-radiografía sentado y quieto, plano general, y el aire alrededor completamente liso, sin una sola onda. Render 3D cinematográfico vertical 9:16, fondo en penumbra, dorado incandescente que resalta el elemento clave, profundidad de campo, atmósfera médica premium. Sin texto.`\n\n`Veo 3.1:` `Very slow pull-back opening from the figure to the still room. No text, no dialogue.`\n\n### ▸ Clip **11 · la onda que baja de nivel** — `[DÍAS 13 A 21]` plano A\n\n`Nanobanana Pro:` `Una onda sonora dorada suspendida sobre negro, close-up, bajando escalón por escalón de amplitud. Nadie en cuadro. Render 3D cinematográfico vertical 9:16, fondo en penumbra, dorado incandescente que resalta el elemento clave, profundidad de campo, atmósfera médica premium. Sin texto.`\n\n`Veo 3.1:` `Lateral tracking shot as the wave steps down level by level. No text, no dialogue.`\n\n### ▸ Clip **12 · la charla en la cocina** — `[DÍAS 13 A 21]` plano B\n\n`Nanobanana Pro:` `Dos personas conversando en una cocina en penumbra, plano medio, con las ondas de voz nítidas y doradas entre las dos. Render 3D cinematográfico vertical 9:16, fondo en penumbra, dorado incandescente que resalta el elemento clave, profundidad de campo, atmósfera médica premium. Sin texto.`\n\n`Veo 3.1:` `Slow dolly-in between the two as the voice waves sharpen. No text, no dialogue.`\n\n### ▸ Clip **13 · el frasco sobre el negro** — `[EL PRODUCTO]` plano A\n\n`Nanobanana Pro:` `Close-up del frasco de gotero Mentra, cerrado, junto a su caja sobre una superficie negra reflectante; el frasco llena el cuadro y es lo único en foco, con un filo de luz dorada. Nadie en cuadro. Render 3D cinematográfico vertical 9:16, fondo en penumbra, dorado incandescente que resalta el elemento clave, profundidad de campo, atmósfera médica premium. Sin texto.`\n\n`Veo 3.1:` `Slow orbit around the bottle, the golden rim light sweeping across it. No text, no dialogue.`\n\n### ▸ Clip **14 · la pipeta bajo la lengua** — `[EL PRODUCTO]` plano B\n\n`Nanobanana Pro:` `Macro de la cara inferior de una lengua y una pipeta que entra y descarga debajo; el líquido que se ve adentro de la pipeta es de COLOR ROSA. Ni una gota cae. Estela dorada que se aleja hacia el torrente. Render 3D cinematográfico vertical 9:16, fondo en penumbra, dorado incandescente que resalta el elemento clave, profundidad de campo, atmósfera médica premium. Sin texto.`\n\n`Veo 3.1:` `Macro push-in following the golden trail away from the tongue. No text, no dialogue.`\n\n### ▸ Clip **15 · las células ciliadas** — `[EL MECANISMO]` plano A\n\n`Nanobanana Pro:` `Macro de un campo de células ciliadas doradas meciéndose en penumbra. Nadie en cuadro. Render 3D cinematográfico vertical 9:16, fondo en penumbra, dorado incandescente que resalta el elemento clave, profundidad de campo, atmósfera médica premium. Sin texto.`\n\n`Veo 3.1:` `Slow drift over the field as the cilia sway in sequence. No text, no dialogue.`\n\n### ▸ Clip **16 · el nervio que se enciende** — `[EL MECANISMO]` plano B\n\n`Nanobanana Pro:` `Un haz de fibras del nervio auditivo saliendo de la base de la cóclea, plano cerrado, encendiéndose de punta a punta en dorado. Nadie en cuadro. Render 3D cinematográfico vertical 9:16, fondo en penumbra, dorado incandescente que resalta el elemento clave, profundidad de campo, atmósfera médica premium. Sin texto.`\n\n`Veo 3.1:` `Camera follows the light travelling along the fibres end to end. No text, no dialogue.`\n\n### ▸ Clip **17 · la ventana al atardecer** — `[DÍA 30]` plano A\n\n`Nanobanana Pro:` `Una silla vacía junto a una ventana, plano general, con la luz dorada del atardecer entrando y el cuarto en penumbra. Nadie en cuadro. Render 3D cinematográfico vertical 9:16, fondo en penumbra, dorado incandescente que resalta el elemento clave, profundidad de campo, atmósfera médica premium. Sin texto.`\n\n`Veo 3.1:` `Very slow push-in toward the window as the light warms. No text, no dialogue.`\n\n### ▸ Clip **18 · el oído en calma** — `[DÍA 30]` plano B\n\n`Nanobanana Pro:` `Un corte del oído interno, macro, con una única onda dorada quieta y estable. Nadie en cuadro. Render 3D cinematográfico vertical 9:16, fondo en penumbra, dorado incandescente que resalta el elemento clave, profundidad de campo, atmósfera médica premium. Sin texto.`\n\n`Veo 3.1:` `Almost imperceptible drift; the wave holds perfectly still. No text, no dialogue.`\n\n### ▸ Clip **19 · el frasco y el sello** — `[OFERTA]` plano A\n\n`Nanobanana Pro:` `Close-up del frasco de gotero Mentra junto a su caja sobre superficie negra reflectante, con un sello circular dorado apoyado al lado; el frasco llena el cuadro. Nadie en cuadro. Render 3D cinematográfico vertical 9:16, fondo en penumbra, dorado incandescente que resalta el elemento clave, profundidad de campo, atmósfera médica premium. Sin texto.`\n\n`Veo 3.1:` `Slow push-in until the bottle and the seal fill the frame. No text, no dialogue.`\n\n### ▸ Clip **20 · la caja que gira** — `[OFERTA]` plano B\n\n`Nanobanana Pro:` `Close-up de la caja de Mentra girando lento sobre una superficie negra reflectante, con el filo dorado recorriendo los cantos. Nadie en cuadro. Render 3D cinematográfico vertical 9:16, fondo en penumbra, dorado incandescente que resalta el elemento clave, profundidad de campo, atmósfera médica premium. Sin texto.`\n\n`Veo 3.1:` `Continuous slow rotation, golden edge sweeping the corners. No text, no dialogue.`\n\n---\n\n### ▸ **EL VO — una sola lectura, corrida**\n\n> Se genera **entero de una vez** (voz masculina serena) y los 20 clips se cortan encima con `/ugc-broll-ad`. **Sin `Corte.`**: ese ancla existe para recortarle la cola a un clip de Veo; en una lectura se diría en voz alta.\n\n```\nVeintiún días. Eso es lo que tarda tu pitido en empezar a bajar de volumen con la fórmula correcta. Te lo muestro paso a paso.\n\nLa mayoría ya probó todo: audífonos, terapia de sonido, ansiolíticos. Ninguno de los tres toca la causa real del ruido.\n\nDías uno a tres: el Ginkgo Biloba sublingual empieza a abrir el riego del oído interno y las células vuelven a recibir sangre.\n\nDías cuatro a siete: el cortisol baja con la L-Teanina, el sistema nervioso se calma y de a poco empezás a dormir más profundo.\n\nDías ocho a doce: aparecen los primeros silencios largos. Esos silencios que hacía años no escuchabas y ya habías dado por perdidos.\n\nDías trece a veintiuno: el pitido baja de volumen de forma sostenida. Volvés a dormir sin ruido blanco y las charlas se entienden limpias.\n\nEsto es Mentra Labs: gotero sublingual con Ginkgo Biloba y seis activos más. Llega a la sangre en quince minutos, sin pasar por el estómago.\n\nEl Ginkgo abre la microcirculación, la B12 protege el nervio auditivo y la Fosfatidilserina sostiene las neuronas que traducen el sonido.\n\nDía treinta: para muchas, el pitido ya quedó en el fondo de la escena. Silencio real después de años de zumbido constante.\n\nTocá el link acá abajo, con sesenta días de garantía y la devolución de cada peso que pusiste.\n```\n",
+   "nota": "**3D GOLDEN · 20 clips mudos + un VO corrido · 100 % generable, sin cara.** Es el formato `/croma-pip` §2 —fondos cinematográficos en penumbra con dorado incandescente y carteles `DÍA X`— **sin el doctor en PIP**: el hook de número seco funciona porque no hay cara, y una cara desde el bloque uno lo desarma. Se edita con `/ugc-broll-ad`.\n**De dónde salen los 20:** la regla del formato es **una escena por bloque de voz, en dos clips de 3-4 s** (plano A + plano B del mismo momento). Diez bloques → 20 clips → **≈3,9 s por visual** sobre los ~78 s del VO, justo en la banda de la casa para full-b-roll (2,7-3,6 s).\n⚠ **Voz MASCULINA serena** (el guión estaba escrito con VO femenina) y **los clips van sin diálogo**: la voz es una sola lectura, no una por clip.\n⚠ **Ninguna imagen escribe nada.** Los `DÍA X` se queman en la edición, así que este formato no tiene la exposición al texto inventado que sí tiene el 2D crema."
+  },
+  "8": {
+   "titulo": "8 · calco de P8 — el unboxing con logística",
+   "genero": "FEMALE",
+   "edad": 50,
+   "nota": "**El bloque de logística es lo único del corpus que nadie robó todavía** y ataca la objeción más grande del 50+: la desconfianza del canal. ⚠ El original trae **la toma prohibida del gotero**; acá va TOM1 (cabeza derecha, cero gotas cayendo). **B-roll:** CAJ1 en `[EL PAQUETE]` · GOT1 en `[EL FRASCO]` · TOM1 en `[LA TOMA]`.",
+   "imagen": "Clienta de la mesa con la caja",
+   "prompt": "ugc, iphone shot. Mujer argentina de 50 años, pelo castaño atado, remera celeste lisa, SENTADA a la mesa del comedor de su casa y MIRANDO A CÁMARA. Sobre la mesa, delante de ella, una caja de cartón chica ya abierta; las manos apoyadas a los costados de la caja, sin sostener nada. Detrás, el comedor con una ventana. Plano cerrado, de la cintura para arriba. no text. no ui."
+  },
+  "9": {
+   "titulo": "9 · calco de R3-C1 — la otorrina contrarian",
+   "genero": "FEMALE",
+   "edad": 52,
+   "nota": "La palanca del original es **música rápida (144 BPM) sobre montaje lento** (planos de 5,6 s): va sin cutaways, la cara aguanta. ⚠ El winner tiene el **gotero en mano en todos los planos**; acá NO va en la imagen madre (el motor lo deforma) — entra por b-roll.",
+   "imagen": "Otorrina del consultorio completo",
+   "senalar": {
+    "EL MECANISMO": "ciliadas"
+   },
+   "prompt": "ugc, iphone shot. Mujer argentina de 52 años, pelo gris corto, ambo blanco con estetoscopio al cuello, SENTADA detrás del escritorio de su consultorio y MIRANDO A CÁMARA. Las manos apoyadas sobre el escritorio, sin sostener nada. Detrás, una biblioteca con libros médicos y un póster con un corte anatómico del oído interno, SIN NINGÚN TEXTO NI RÓTULO. Plano cerrado, de la cintura para arriba. no text. no ui."
+  },
+  "10": {
+   "titulo": "10 · calco de AQP5 — la etiqueta como documento",
+   "genero": "FEMALE",
+   "edad": 47,
+   "nota": "**Un solo encuadre, jump-cuts, 0 % b-roll**: el objeto sostiene el cuadro. Retiene poco POR DISEÑO, es pieza de conversión. El dispositivo es **leer la etiqueta a cámara**, así que el frasco está en la mano desde el primer bloque — es la única pieza de la tanda donde va en la imagen madre, porque sin él no hay escena.",
+   "imagen": "Clienta del living con el frasco",
+   "prompt": "ugc, iphone shot. Mujer argentina de 47 años, pelo castaño suelto, buzo liso gris claro, SENTADA en el sillón de su living y MIRANDO A CÁMARA. Sostiene con las dos manos, a la altura del pecho, un frasco de gotero Mentra cerrado, girado de modo que se vea la parte de atrás. Detrás, el living con una planta y luz de ventana. Plano cerrado, de la cintura para arriba. no text. no ui."
+  }
+ },
+ "notas_final": [
+  "## Lo que falta generar\n\n**B-roll que NO está en el banco:** los **tres descartes con cartel** (DES1, el dispositivo del c7),\nel **audífono que se desarma** (AUD2, c5), las **cards de días** del c7 y los **cinco inserts de\nvida cotidiana** del c6 (uno por efecto). El resto sale del banco — `banco.py buscar <tema>` y\ntomar SOLO los `[sin usar]`.\n\n**Ya está en el banco y sin estrenar:** la toma correcta del gotero\n(`4_PRODUCTO/PRODUCTO_FRASCO/Gotero_bajo_la_lengua_toma_correcta_r33.mp4`).\n\n## Al editar\n\nEstilo **ENCUADRE-ACTIVO** (`SISTEMA.md` §12.bis): `build → escala_pass → subs → fx_pass --zoom 1.0`.\nEl `--base` se elige por pieza mirando el prop más bajo que tiene que quedar en cuadro — en el c8 y\nel c10 manda el frasco, en el c5 el libro de la falda."
+ ]
+}

@@ -1,0 +1,118 @@
+{
+ "video": "C:/Users/user/Downloads/R70/_referencias/G3.mp4",
+ "segundos": 3.2,
+ "limites": [
+  {
+   "t": 2.07,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 4.5,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ],
+   "senales": {
+    "imp": 41.7,
+    "gem3": 23.34,
+    "gem6": 17.3,
+    "gem10": 13.84,
+    "gem16": 12.32,
+    "ecr6": 0.39,
+    "par": 0.76,
+    "parfrac": 0.76,
+    "tn_s": 0.97,
+    "tn_a": 0.89
+   }
+  },
+  {
+   "t": 4.0,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 4.5,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ],
+   "senales": {
+    "imp": 89.27,
+    "gem3": 24.95,
+    "gem6": 20.51,
+    "gem10": 15.95,
+    "gem16": 13.68,
+    "ecr6": 0.29,
+    "par": 0.89,
+    "parfrac": 0.89,
+    "tn_s": 0.99,
+    "tn_a": 0.95
+   }
+  },
+  {
+   "t": 6.63,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 4.5,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ],
+   "senales": {
+    "imp": 126.07,
+    "gem3": 32.02,
+    "gem6": 31.06,
+    "gem10": 28.86,
+    "gem16": 26.23,
+    "ecr6": 0.26,
+    "par": 0.85,
+    "parfrac": 0.85,
+    "tn_s": 0.98,
+    "tn_a": 0.91
+   }
+  },
+  {
+   "t": 8.0,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 4.5,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ],
+   "senales": {
+    "imp": 111.8,
+    "gem3": 23.51,
+    "gem6": 22.65,
+    "gem10": 20.24,
+    "gem16": 16.07,
+    "ecr6": 0.37,
+    "par": 0.79,
+    "parfrac": 0.79,
+    "tn_s": 0.96,
+    "tn_a": 0.89
+   }
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "fecha": "19-10",
+ "quien": "Leandro",
+ "cita": "las preview que me das de los .mp4 no tienen sonido, soluciona para ahora y futuro",
+ "reglas_archivo": "reglas/SISTEMA-Y-PROTOCOLO.md",
+ "reglas_seccion": "## Entregas: lo entregado NO se pisa",
+ "reglas_texto": "⛔⛔ (19-10, Leandro, H39 chat 12) LINK DE UN .mp4 EN EL CHAT = la COPIA DE VISTA PREVIA, nunca el entregable: la vista previa de VS Code no decodifica AAC (el audio de los entregables) → el video se ve MUDO. Antes de pasar links: `python scripts/comun/preview_con_sonido.py <mp4|carpeta> ...` → `Downloads/_PREVIEW/<mismo nombre>.mp4` (video copiado, audio MP3 192k, ~0,25 s por archivo, no rehace si está al día) e imprime el link listo `[x.mp4](../_PREVIEW/x.mp4)`. El entregable (AAC, para Meta/Drive) NO se toca; al lado del link de preview puede ir la ruta del final. (Leandro 19-10: «las preview que me das de los .mp4 no tienen sonido, soluciona para ahora y futuro».)",
+ "skills": ["edicion-aroll"],
+ "skill_texto": "(19-10, Leandro) Link de un .mp4 en el chat → primero `scripts/comun/preview_con_sonido.py` y se pasa la copia de `Downloads/_PREVIEW/` (VS Code no reproduce AAC: el entregable se ve mudo).",
+ "imprevisto": {
+  "sintoma": "Leandro abre el link .mp4 del chat (vista previa de VS Code) y el video se ve MUDO, aunque el archivo tiene audio",
+  "causa": "los entregables llevan audio AAC y el ffmpeg de VS Code (Electron) no decodifica AAC; sí MP3",
+  "accion": "`scripts/comun/preview_con_sonido.py <mp4|carpeta>` → `Downloads/_PREVIEW/` (video copiado + MP3) y pasar ESE link; el entregable no se toca"
+ },
+ "recordatorio": "Link .mp4 en el chat → `preview_con_sonido.py` y pasar `Downloads/_PREVIEW/…` (VS Code no suena con AAC) (Leandro 19-10)."
+}

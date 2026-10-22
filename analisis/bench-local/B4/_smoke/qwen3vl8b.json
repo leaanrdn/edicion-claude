@@ -1,0 +1,37 @@
+{
+ "etapa": "B4",
+ "candidato": "qwen3vl8b",
+ "fecha": "2026-10-14",
+ "puntaje": 1.0,
+ "metrica": "1-CER del texto del cartel (emoji aparte)",
+ "sentido": "mayor",
+ "n": 2,
+ "detalle": {
+  "texto_sim_media": 1.0,
+  "texto_exacto": 1.0,
+  "n_texto": 2
+ },
+ "info": {
+  "motor": "llama.cpp cuda",
+  "comando": "C:\\Users\\user\\Downloads\\EdicionClaude\\tools\\llama-cuda\\llama-server.exe -m C:\\Users\\user\\.cache\\huggingface\\hub\\models--Qwen--Qwen3-VL-8B-Instruct-GGUF\\snapshots\\f982a07559d4a2f6c8744d840bf6fccab30eea96\\Qwen3VL-8B-Instruct-Q4_K_M.gguf --mmproj C:\\Users\\user\\.cache\\huggingface\\hub\\models--Qwen--Qwen3-VL-8B-Instruct-GGUF\\snapshots\\f982a07559d4a2f6c8744d840bf6fccab30eea96\\mmproj-Qwen3VL-8B-Instruct-F16.gguf -ngl 99 -c 8192 -np 1 -fa on --port 8103 --host 127.0.0.1 --no-warmup --image-min-tokens 280 --image-max-tokens 280",
+  "tamano_disco_gb": 5.76,
+  "segundos_carga": 9.7,
+  "vram_base_mib": 1370.0,
+  "vram_pico_mib": 7563.0,
+  "vram_servidor_pico_gb": 6.05,
+  "rss_servidor_pico_gb": 5.28,
+  "ram_libre_min_gb": 0.56
+ },
+ "s_por_fila": 2.181,
+ "segundos_total": 4.4,
+ "segundos_carga": 319.6,
+ "version": {
+  "python": "3.12.8"
+ },
+ "estado": "ok",
+ "comando": "python.exe scripts/analisis/bench_adaptadores.py qwen3vl8b B4 --n 2",
+ "vram_pico_gb": 6.05,
+ "rss_proceso_pico_gb": 0.05,
+ "filas": "qwen3vl8b_filas.json",
+ "gb_disco": 5.76
+}

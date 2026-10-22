@@ -1,0 +1,58 @@
+{
+ "subtitulo": {
+  "hay": true,
+  "y_centro": 0.775,
+  "altura_fija": false,
+  "frac_en_sitio": 0.627,
+  "tramos": [
+   {
+    "t0": 0.25,
+    "t1": 1.48,
+    "y": 0.775
+   },
+   {
+    "t0": 0.75,
+    "t1": 1.48,
+    "y": 0.696
+   }
+  ],
+  "mayusculas": false,
+  "prop_mayusculas": 0.094,
+  "n_carteles": 2,
+  "h_letra": 0.0302
+ },
+ "overlays": [
+  {
+   "t0": 0.25,
+   "t1": 1.48,
+   "texto": "Gemini4",
+   "caja": [
+    0.211,
+    0.391,
+    0.811,
+    0.474
+   ],
+   "tipo": "rotulo",
+   "contraste": 233.0
+  },
+  {
+   "t0": 0.58,
+   "t1": 1.38,
+   "texto": "Argon",
+   "caja": [
+    0.089,
+    0.487,
+    0.933,
+    0.675
+   ],
+   "tipo": "rotulo",
+   "contraste": 199.0
+  }
+ ],
+ "texto_de_imagen": [],
+ "_meta": {
+  "dur_s": 1.6,
+  "seg_ocr": 2.4,
+  "fps": 30.0
+ }
+}

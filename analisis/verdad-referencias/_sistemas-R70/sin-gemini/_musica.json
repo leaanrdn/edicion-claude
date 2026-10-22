@@ -1,0 +1,131 @@
+{
+  "_comentario": "musica_referencias.py — pieza → música de SU referencia sin voz (Leandro 30-09). Lo lee editar.py. Piezas sin música: monton/ por tono.",
+  "tanda": "R70",
+  "referencias": {
+    "G1": {
+      "musica": true,
+      "fraccion_con_musica": 0.67,
+      "tramos_music": [
+        [
+          10.0,
+          20.0
+        ],
+        [
+          20.0,
+          30.0
+        ]
+      ],
+      "lufs_sin_voz": -15.4,
+      "duracion_s": 30.0,
+      "parcial": false,
+      "archivo": "referencias/R70-G1.wav"
+    },
+    "G2": {
+      "musica": true,
+      "fraccion_con_musica": 0.6,
+      "tramos_music": [
+        [
+          10.0,
+          20.0
+        ],
+        [
+          20.0,
+          30.0
+        ],
+        [
+          40.0,
+          42.1
+        ]
+      ],
+      "lufs_sin_voz": -21.2,
+      "duracion_s": 42.1,
+      "parcial": false,
+      "archivo": "referencias/R70-G2.wav"
+    },
+    "G3": {
+      "musica": true,
+      "fraccion_con_musica": 1.0,
+      "tramos_music": [
+        [
+          0.0,
+          10.0
+        ]
+      ],
+      "lufs_sin_voz": -14.1,
+      "duracion_s": 10.2,
+      "parcial": false,
+      "archivo": "referencias/R70-G3.wav"
+    },
+    "G4": {
+      "musica": true,
+      "fraccion_con_musica": 1.0,
+      "tramos_music": [
+        [
+          0.0,
+          10.0
+        ],
+        [
+          10.0,
+          18.5
+        ]
+      ],
+      "lufs_sin_voz": -16.9,
+      "duracion_s": 18.5,
+      "parcial": false,
+      "archivo": "referencias/R70-G4.wav"
+    },
+    "G5": {
+      "musica": true,
+      "fraccion_con_musica": 1.0,
+      "tramos_music": [
+        [
+          0.0,
+          10.0
+        ],
+        [
+          10.0,
+          15.1
+        ]
+      ],
+      "lufs_sin_voz": -16.4,
+      "duracion_s": 15.1,
+      "parcial": false,
+      "archivo": "referencias/R70-G5.wav"
+    },
+    "G6": {
+      "musica": true,
+      "fraccion_con_musica": 1.0,
+      "tramos_music": [
+        [
+          0.0,
+          10.0
+        ],
+        [
+          10.0,
+          16.8
+        ]
+      ],
+      "lufs_sin_voz": -12.7,
+      "duracion_s": 16.8,
+      "parcial": false,
+      "archivo": "referencias/R70-G6.wav"
+    }
+  },
+  "mapa": {
+    "ad1": "G1",
+    "ad2": "G2",
+    "ad3": "G3",
+    "ad4": "G4",
+    "ad5": "G5",
+    "ad6": "G6"
+  },
+  "piezas": {
+    "ad1": "referencias/R70-G1.wav",
+    "ad2": "referencias/R70-G2.wav",
+    "ad3": "referencias/R70-G3.wav",
+    "ad4": "referencias/R70-G4.wav",
+    "ad5": "referencias/R70-G5.wav",
+    "ad6": "referencias/R70-G6.wav"
+  },
+  "sin_musica": []
+}

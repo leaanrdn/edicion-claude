@@ -1,0 +1,12 @@
+{
+ "imagenes_en": {
+  "Entrevista": "Medium shot in a doctor's office: an Argentinian doctor, 58, bald, wearing a white lab coat, sits on the left; to his right an Argentinian woman, 28, in a black blazer, sits holding a microphone. Each looks at the camera, calm and relaxed. Natural office light.",
+  "EntrevistaFrasco": "Medium shot in a doctor's office: an Argentinian doctor, 58, bald, wearing a white lab coat, sits on the left, now holding the Mentra dropper bottle from the reference image in his right hand at chest height; to his right an Argentinian woman, 28, in a black blazer, sits holding a microphone. Each looks at the camera, calm and relaxed. Natural office light."
+ },
+ "broll": {
+  "c1-P06-VASO-3D": "3d digital representation, vertical 9:16. Ultra-realistic interior of a narrow blood vessel in the ear, pink walls, dim light. Slow push-in as a few red blood cells drift slowly through the vessel. Silent b-roll, no dialogue, no text, no ui.",
+  "c1-P08-ESFERAS-3D": "3d digital representation, vertical 9:16. Four glowing spheres in blue, violet, gold and light blue float against a dark background, leaving curved light trails. Slow push-in as the spheres drift and the trails curve around them. Silent b-roll, no dialogue, no text, no ui.",
+  "c1-P09-NUCLEO-DORADO-3D": "3d golden render, vertical 9:16. Seven spheres of light on a dark background, with blue and violet particles. Slow push-in as the seven spheres converge into a golden crystalline core with concentric glowing rings that pulse outward. Silent b-roll, no dialogue, no text, no ui.",
+  "c1-P13-HOMBRE-FRASCO-COCINA": "ugc, iphone shot, vertical 9:16. Selfie of an Argentinian man, 50, messy hair, short beard, sitting in a kitchen with a fridge behind him, holding the Mentra dropper bottle from the reference image at chest height. His eyes are closed, he does not look at the camera, serene, mouth closed. He lifts the bottle slightly. Silent b-roll, no dialogue, no ui."
+ }
+}

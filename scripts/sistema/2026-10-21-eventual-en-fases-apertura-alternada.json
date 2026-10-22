@@ -1,0 +1,11 @@
+{
+ "fecha": "21-10",
+ "quien": "Leandro",
+ "cita": "no se ve muy atractivo. que sea primero 'te vamos'(apertura izquierda a derecha) 'a devolver'(apertura derecha a izquierda), estos se van y aparece 'TODO EL' 'DINERO' mismas aperturas.",
+ "reglas_archivo": "reglas/SUBS-CARTELES-OVERLAYS.md",
+ "reglas_seccion": "## Subtítulo SIN estándar: se varía por video (20-10)",
+ "reglas_texto": "⛔ (21-10, Leandro, cuerpo H36 «te vamos a devolver / TODO EL DINERO») Un TEXTO EVENTUAL de más de 2 renglones NO va todo junto: se parte en FASES de 2 renglones que se REEMPLAZAN (sale una, entra la otra), cada una ligada a cuando se dice y con su lectura mínima. Apertura ALTERNADA por renglón: el 1.º de IZQUIERDA a DERECHA, el 2.º de DERECHA a IZQUIERDA (igual en cada fase). Ej.: «TE VAMOS» (izq→der) / «A DEVOLVER» (der→izq) → salen → «TODO EL» (izq→der) / «DINERO» (der→izq). (Leandro 21-10: «no se ve muy atractivo… estos se van y aparece 'TODO EL' 'DINERO' mismas aperturas»)",
+ "skills": ["renovacion"],
+ "skill_texto": "(21-10, Leandro) Texto eventual de >2 renglones → FASES de 2 renglones que se reemplazan; apertura 1.º izq→der, 2.º der→izq.",
+ "recordatorio": "Texto eventual >2 renglones → FASES de 2 que se reemplazan; apertura 1.º izq→der, 2.º der→izq (Leandro 21-10)."
+}

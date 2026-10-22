@@ -1,0 +1,88 @@
+{
+ "f012.jpg": {
+  "visible": false,
+  "box_2d": null,
+  "nota": "El frasco no está visible en la imagen.",
+  "_seg": 31.9,
+  "_modelo": "gemini-flash-latest"
+ },
+ "f024.jpg": {
+  "visible": true,
+  "box_2d": [
+   513,
+   712,
+   687,
+   928
+  ],
+  "nota": "Frasco con gotero visible, parcialmente cubierto por los dedos de la mano.",
+  "_seg": 12.8,
+  "_modelo": "gemini-flash-latest"
+ },
+ "f036.jpg": {
+  "visible": true,
+  "box_2d": [
+   470,
+   570,
+   690,
+   822
+  ],
+  "nota": "Frasco con gotero sostenido en la mano.",
+  "_seg": 36.4,
+  "_modelo": "gemini-flash-latest"
+ },
+ "f050.jpg": {
+  "visible": true,
+  "box_2d": [
+   465,
+   574,
+   663,
+   773
+  ],
+  "nota": "Frasco gotero sostenido con la mano, completamente visible.",
+  "_seg": 28.1,
+  "_modelo": "gemini-flash-latest"
+ },
+ "f066.jpg": {
+  "visible": true,
+  "box_2d": [
+   482,
+   570,
+   703,
+   786
+  ],
+  "nota": "Frasco con gotero sostenido con la mano",
+  "_seg": 8.1,
+  "_modelo": "gemini-flash-latest"
+ },
+ "f090.jpg": {
+  "visible": true,
+  "box_2d": [
+   463,
+   579,
+   629,
+   749
+  ],
+  "nota": "Frasco gotero sostenido con la mano",
+  "_seg": 43.2,
+  "_modelo": "gemini-flash-latest"
+ },
+ "f105.jpg": {
+  "visible": true,
+  "box_2d": [
+   485,
+   546,
+   737,
+   813
+  ],
+  "nota": "Frasco con gotero sostenido en la mano",
+  "_seg": 8.4,
+  "_modelo": "gemini-flash-latest"
+ },
+ "f120.jpg": {
+  "visible": false,
+  "box_2d": null,
+  "nota": "No se observa ningún frasco ni gotero en la imagen; las manos de la persona están fuera del encuadre.",
+  "_seg": 7.6,
+  "_modelo": "gemini-flash-latest"
+ }
+}

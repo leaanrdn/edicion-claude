@@ -1,0 +1,283 @@
+{
+  "notas": [
+    "Doc de bloques de **H29** (Drive H29, «RENOVADA 8»): RÉPLICA FIEL de 7 winners de Meno (`b23 b37 b24 b29 b41 b36 b40`) pasados a Mentra, con el TEXTO DEL CLIENTE verbatim (`MENTRA – RENOVADA 8 · winners de Meno pasados a Mentra (réplica fiel).docx`).",
+    "De la referencia se copia la FORMA (orden de planos, estilo, encuadre, toma, ritmo, cortes, carteles, música); el contenido de cada plano es lo que dice NUESTRO guión. El producto de la ref (Meno, cápsulas) pasa a **frasco de gotero Mentra**; panza / hinchazón / jeans / sofocos pasan a la escena equivalente del pitido en el oído. La pipeta nunca entra a la boca (3D sublingual).",
+    "**Las 7 piezas son TESTIMONIO de una mujer que HABLA a cámara** (b23, b29, b36 a-roll 57-65 %; b37, b40, b24, b41 con su voz sobre b-roll, ella en cuadro 22-45 %): se genera TODO el cuerpo en bloques de 8 s con su avatar y en edición la voz cubre el b-roll. c2 (b37) y c7 (b40) tienen el mismo cuerpo de texto en el original pero son DOS filmaciones distintas: cada una lleva el suyo.",
+    "El docx dice «Sin B-roll IA / B-roll real»: Leandro (10-10) «eso no le des bola» → todo plano lleva su prompt; los casi idénticos van del banco. Endcard: sólo c1 (b23 plano 25) y siempre RECICLADA."
+  ],
+  "broll_files": [
+    "_raw/broll-c1.json",
+    "_raw/broll-c2.json",
+    "_raw/broll-c3.json",
+    "_raw/broll-c4.json",
+    "_raw/broll-c5.json",
+    "_raw/broll-c6.json",
+    "_raw/broll-c7.json"
+  ],
+  "broll": [],
+  "creativos": {
+    "1": {
+      "titulo": "1 · de b23 — «Me llegó Mentra y lo quiero comparar con lo que tenía en casa» (testimonio, comparación de dos envases)",
+      "generacion": "silencio",
+      "clip_s": 8,
+      "genero": "FEMALE",
+      "edad": 48,
+      "imagen": "ComedorDosEnvases",
+      "prompt": "ugc, iphone shot. Mujer argentina 48 años, pelo castaño con canas, suéter beige, sentada a una mesa; frasco de gotero Mentra y pote blanco de farmacia en las manos; mira a cámara, sonriente. Luz de día. Plano medio.",
+      "objeto_en_mano": true,
+      "_objeto_en_mano": "b23: la mujer sostiene los dos envases (el genérico y el producto) desde el plano 1 y en todo el a-roll → frasco de gotero Mentra en una mano y pote blanco de farmacia en la otra, en la madre (sin «no text»).",
+      "winner": "b23",
+      "nota": "Referencia `b23` (83 s): **la mujer HABLA a cámara sentada a la mesa del comedor, con los dos envases en las manos**; 65 % del video en cuadro. B-rolls de producto, 3D y personas entre medio. Cortes SECOS. Subtítulo = el ESTÁNDAR de la casa. Música de su referencia. Endcard (plano 25, 82,1-82,7 s) = RECICLADA.",
+      "relleno": {
+        "HOOK + DOLOR": "Esto lo tendría que saber todo el mundo.",
+        "DOLOR": "Es algo que casi nadie te explica.",
+        "PRODUCTO 1/5": "Es una de esas cosas que conviene saber.",
+        "PRODUCTO 3/5": "Es un punto clave.",
+        "PRODUCTO 4/5": "Así es.",
+        "PRODUCTO + PRUEBA SOCIAL": "Escuchá bien lo que te digo.",
+        "PRUEBA SOCIAL + OFERTA": "Posta.",
+        "OFERTA 1/3": "Y te lo digo con conocimiento de causa. Es así.",
+        "OFERTA 2/3": "No lo tomes a la ligera.",
+        "OFERTA 3/3": "Eso es lo que quiero que entiendas. Te juro."
+      }
+    },
+    "2": {
+      "titulo": "2 · de b37 — «Ustedes me preguntaron mil veces qué estoy tomando para el pitido en el oído» (vlog selfie, abre el paquete)",
+      "generacion": "silencio",
+      "clip_s": 8,
+      "genero": "FEMALE",
+      "edad": 45,
+      "imagenes": [
+        [
+          "ComedorCaja",
+          "madre",
+          "ugc, iphone selfie shot. Mujer argentina 45 años, pelo castaño claro, suéter gris, sentada a la mesa de un comedor, mano apoyada sobre una caja de cartón de Mentra; mira a cámara, sonriente. Luz de día. Plano medio corto."
+        ],
+        [
+          "ComedorFrasco",
+          "derivada",
+          "Sobre «ComedorCaja»: frasco de gotero Mentra en la mano derecha, a la altura del pecho; la caja queda sobre la mesa."
+        ]
+      ],
+      "mapa": {
+        "HOOK + DOLOR": 0,
+        "SEMILLA DE CONSECUENCIA + PRODUCTO": 0,
+        "PRODUCTO 1/4": 1,
+        "PRODUCTO 2/4": 1,
+        "PRODUCTO 3/4": 1,
+        "PRODUCTO 4/4": 1,
+        "PRUEBA SOCIAL": 1,
+        "OFERTA 1/4": 1,
+        "OFERTA 2/4": 1,
+        "OFERTA 3/4": 1,
+        "OFERTA 4/4": 1
+      },
+      "selfie": [
+        "ComedorCaja",
+        "ComedorFrasco"
+      ],
+      "objeto_en_mano": true,
+      "_objeto_en_mano": "b37: la caja de Mentra sobre la mesa (plano 1) y el frasco en la mano desde el plano 3 (7,2 s, «Llegó bien, sin golpes y sellado») → derivada con el frasco desde PRODUCTO 1/4 (sin «no text»).",
+      "winner": "b37",
+      "nota": "Referencia `b37` (58 s): **vlog en selfie: la mujer HABLA a cámara en el comedor, primero con la caja y desde el plano 3 con el frasco**; 45 % en cuadro, el resto su voz sobre b-rolls (producto, POV de manos abriendo la caja, ráfaga de activos, persona que toma). Transiciones: 3 disolvencias y 1 zoom (7,2 · 8,5 · 39,0 · 45,5 s). Subtítulo = el ESTÁNDAR de la casa. Música de su referencia. Sin endcard (la ref cierra con el a-roll).",
+      "relleno": {
+        "HOOK + DOLOR": "Es algo que casi nadie te explica.",
+        "SEMILLA DE CONSECUENCIA + PRODUCTO": "Así es.",
+        "PRODUCTO 1/4": "No lo tomes a la ligera.",
+        "PRODUCTO 2/4": "Esto lo tendría que saber todo el mundo.",
+        "PRODUCTO 3/4": "Es una de esas cosas que conviene saber.",
+        "PRODUCTO 4/4": "Escuchá bien lo que te digo.",
+        "PRUEBA SOCIAL": "Y te lo digo con conocimiento de causa. Ojo con esto.",
+        "OFERTA 1/4": "Eso es lo que quiero que entiendas. Te lo digo en serio.",
+        "OFERTA 2/4": "Y esto le pasa a muchísima gente. De verdad.",
+        "OFERTA 3/4": "Lo digo con total tranquilidad. Sin vueltas.",
+        "OFERTA 4/4": "Lo repito porque importa mucho. Y nadie te lo dice así de claro. Así de simple."
+      }
+    },
+    "3": {
+      "titulo": "3 · de b24 — «Durante años me levanté con el pitido en el oído y me dije lo mismo» (testimonio ANTES vs AHORA)",
+      "generacion": "silencio",
+      "clip_s": 8,
+      "genero": "FEMALE",
+      "edad": 47,
+      "imagenes": [
+        [
+          "ParedLisa",
+          "madre",
+          "ugc, iphone shot. Mujer argentina 47 años, pelo castaño oscuro con canas, remera verde oscura, de pie frente a una pared lisa gris beige; manos vacías; mira a cámara, expresiva. Luz de día. Plano medio corto."
+        ],
+        [
+          "ParedFrasco",
+          "derivada",
+          "Sobre «ParedLisa»: frasco de gotero Mentra en la mano izquierda, a la altura del pecho, sonriente."
+        ]
+      ],
+      "mapa": {
+        "HOOK + DOLOR": 0,
+        "DOLOR 1/4": 0,
+        "DOLOR 2/4": 0,
+        "DOLOR 3/4": 0,
+        "DOLOR 4/4": 0,
+        "DOLOR + SEMILLA DE CONSECUENCIA": 0,
+        "PRODUCTO": 1,
+        "PRUEBA SOCIAL + OFERTA": 1
+      },
+      "objeto_en_mano": true,
+      "_objeto_en_mano": "b24: la mujer sostiene el frasco recién en el plano 24 (42,4 s, «Me levanto diferente…») y en el 27 → derivada con el frasco desde PRODUCTO (sin «no text»).",
+      "winner": "b24",
+      "nota": "Referencia `b24` (51 s): **testimonio ANTES (lo que pensaba) vs AHORA (lo que sé), casi todo VO sobre b-roll**; ella HABLA a cámara de pie ante una pared lisa sólo en 7 planos (22 %). Rótulo «LO QUE PENSABA / LO QUE SÉ» en 1,1-2,8 s. Cortes secos (1 apertura en 8,7 s). Subtítulo = el ESTÁNDAR de la casa. Música de su referencia. Sin endcard (cierra con el a-roll).",
+      "relleno": {
+        "HOOK + DOLOR": "Te lo cuento tal cual es.",
+        "DOLOR 1/4": "Esto lo tendría que saber todo el mundo. Es así, de verdad.",
+        "DOLOR 2/4": "Es una de esas cosas que conviene saber.",
+        "DOLOR 3/4": "Es un punto clave.",
+        "PRODUCTO": "Así es.",
+        "PRUEBA SOCIAL + OFERTA": "Escuchá bien lo que te digo."
+      }
+    },
+    "4": {
+      "titulo": "4 · de b29 — «Hoy vamos a hablar de lo que nadie te dice, lo que todos te ocultan» (testimonio en el patio)",
+      "generacion": "silencio",
+      "clip_s": 8,
+      "genero": "FEMALE",
+      "edad": 45,
+      "imagen": "PatioFrasco",
+      "prompt": "ugc, iphone shot. Mujer argentina 45 años, pelo castaño, camisa celeste, de pie en un patio con pared de ladrillo blanca y macetas; frasco de gotero Mentra en la mano izquierda; mira a cámara. Luz de día. Plano medio.",
+      "objeto_en_mano": true,
+      "_objeto_en_mano": "b29: la mujer sostiene el frasco desde el plano 1 y en todo el a-roll → frasco de gotero Mentra en la mano izquierda en la madre (sin «no text»).",
+      "winner": "b29",
+      "nota": "Referencia `b29` (37 s): **la mujer HABLA a cámara de pie en el patio, con el frasco en la mano** (57 % en cuadro); b-rolls: selfie en espejo, persona muda, producto. Transiciones: aperturas, zooms y 3 luces (20,3 · 24,6 · 28,8 s). Subtítulo = el ESTÁNDAR de la casa. Música de su referencia. Sin endcard (cierra con el a-roll).",
+      "relleno": {
+        "HOOK": "Esto lo tendría que saber todo el mundo. Es una de esas cosas que conviene saber. Así es.",
+        "DOLOR 2/2": "Y te lo digo con conocimiento de causa. Es algo que casi nadie te explica. Escuchá bien lo que te digo.",
+        "SEMILLA DE CONSECUENCIA": "Te lo digo en serio.",
+        "SEMILLA DE CONSECUENCIA + PRODUCTO": "Pensalo un segundo.",
+        "PRODUCTO": "Mirá lo que te estoy diciendo.",
+        "PRODUCTO + PRUEBA SOCIAL": "Te lo cuento tal cual es.",
+        "OFERTA": "Eso es lo que quiero que entiendas. Fijate bien en esto."
+      }
+    },
+    "5": {
+      "titulo": "5 · de b41 — «Logré bajar el pitido en el oído en solo dos meses» (testimonio con antes y después)",
+      "generacion": "silencio",
+      "clip_s": 8,
+      "genero": "FEMALE",
+      "edad": 45,
+      "imagenes": [
+        [
+          "DormitorioRubia",
+          "madre",
+          "ugc, iphone shot. Mujer argentina 45 años, rubia de pelo corto tipo bob, top deportivo negro, de pie en un dormitorio con cama y lámpara de mimbre; manos vacías; mira a cámara. Luz de día. Plano medio."
+        ],
+        [
+          "DormitorioFrasco",
+          "derivada",
+          "Sobre «DormitorioRubia»: frasco de gotero Mentra en la mano derecha, a la altura del pecho, sonriente."
+        ]
+      ],
+      "mapa": {
+        "HOOK": 0,
+        "DOLOR 1/3": 0,
+        "DOLOR 2/3": 0,
+        "DOLOR 3/3": 0,
+        "SEMILLA DE CONSECUENCIA": 0,
+        "PRODUCTO 1/2": 0,
+        "PRODUCTO 2/2": 1,
+        "PRUEBA SOCIAL 1/2": 1,
+        "PRUEBA SOCIAL 2/2": 1,
+        "PRUEBA SOCIAL + OFERTA": 1,
+        "OFERTA": 1
+      },
+      "objeto_en_mano": true,
+      "_objeto_en_mano": "b41: sostiene el frasco desde el plano 10 (21,8 s, «me recomendó estas cápsulas») y en los planos 12 y 18 → derivada con el frasco desde PRODUCTO 2/2 (sin «no text»).",
+      "winner": "b41",
+      "nota": "Referencia `b41` (42 s): **testimonio con antes y después en escenas cotidianas, casi todo VO sobre b-roll** (el «antes»: ruido blanco, charla perdida, mal humor; el «después»: calma, silencio, duerme); ella HABLA a cámara de pie en el dormitorio 33 %. Muchos zooms secos entre planos. Subtítulo = el ESTÁNDAR de la casa. Música de su referencia. Sin endcard (cierra con el a-roll).",
+      "relleno": {
+        "HOOK": "Esto lo tendría que saber todo el mundo. Es así, de verdad.",
+        "DOLOR 1/3": "Es una de esas cosas que conviene saber. Te juro.",
+        "DOLOR 2/3": "Es algo que casi nadie te explica.",
+        "DOLOR 3/3": "Y te lo digo con conocimiento de causa.",
+        "SEMILLA DE CONSECUENCIA": "Eso es lo que quiero que entiendas. Y esto le pasa a muchísima gente. Tal cual.",
+        "PRODUCTO 1/2": "Lo digo con total tranquilidad. Escuchá bien lo que te digo.",
+        "PRODUCTO 2/2": "Lo repito porque importa mucho. Y nadie te lo dice así de claro. Así es.",
+        "PRUEBA SOCIAL 1/2": "Esto conviene tenerlo claro. Es algo que se repite muchísimo. Posta.",
+        "PRUEBA SOCIAL 2/2": "Es un punto clave.",
+        "OFERTA": "Mirá lo que te estoy diciendo. No lo tomes a la ligera."
+      }
+    },
+    "6": {
+      "titulo": "6 · de b36 — «Hace unos meses me hacía la misma pregunta todos los días» (testimonio en la cocina)",
+      "generacion": "silencio",
+      "clip_s": 8,
+      "genero": "FEMALE",
+      "edad": 45,
+      "imagen": "CocinaFrasco",
+      "prompt": "ugc, iphone shot. Mujer argentina 45 años, pelo castaño oscuro, sweater beige y jeans, de pie en una cocina con mate sobre la mesada; frasco de gotero Mentra en la mano izquierda; mira a cámara. Luz de día. Plano medio.",
+      "objeto_en_mano": true,
+      "_objeto_en_mano": "b36: sostiene el frasco desde el plano 1 y en el a-roll → frasco de gotero Mentra en la mano izquierda en la madre (sin «no text»).",
+      "winner": "b36",
+      "nota": "Referencia `b36` (35 s): **la mujer HABLA a cámara de pie en su cocina, con el mate a la vista y el frasco en la mano** (60 % en cuadro); b-rolls de persona muda y un 3D del interior del cuerpo. Una apertura en 19,7 s. Edición rítmica. Subtítulo = el ESTÁNDAR de la casa. Música de su referencia. Sin endcard (cierra con el a-roll).",
+      "relleno": {
+        "HOOK": "Tenelo muy en cuenta.",
+        "HOOK + DOLOR": "Esto lo tendría que saber todo el mundo. Así es.",
+        "PRODUCTO 1/2": "Te juro.",
+        "PRODUCTO 2/2": "Es una de esas cosas que conviene saber. Y te lo digo con conocimiento de causa. Posta.",
+        "PRUEBA SOCIAL 1/2": "Te lo digo en serio.",
+        "PRUEBA SOCIAL 2/2": "Mirá lo que te estoy diciendo.",
+        "BAJADA + OFERTA": "Lo repito porque importa mucho."
+      }
+    },
+    "7": {
+      "titulo": "7 · de b40 — «Me lo recomendó mi amiga, mi cuñada, hasta una desconocida en Facebook» (unboxing selfie)",
+      "generacion": "silencio",
+      "clip_s": 8,
+      "genero": "FEMALE",
+      "edad": 46,
+      "imagenes": [
+        [
+          "CocinaCaja",
+          "madre",
+          "ugc, iphone selfie shot. Mujer argentina 46 años, pelo castaño con mechas, suéter beige, sentada a una mesa en una cocina; caja de cartón de Mentra cerrada sobre la mesa; mira a cámara, sonriente. Luz de día. Plano medio corto."
+        ],
+        [
+          "MesaFrasco",
+          "derivada",
+          "Sobre «CocinaCaja»: frasco de gotero Mentra en la mano derecha, a la altura del pecho; la caja queda abierta sobre la mesa."
+        ]
+      ],
+      "mapa": {
+        "HOOK + DOLOR": 0,
+        "DOLOR + SEMILLA DE CONSECUENCIA + PRODUCTO": 0,
+        "PRODUCTO 1/3": 1,
+        "PRODUCTO 2/3": 1,
+        "PRODUCTO 3/3": 1,
+        "PRODUCTO + PRUEBA SOCIAL": 1,
+        "PRUEBA SOCIAL + OFERTA": 1,
+        "OFERTA 1/2": 1,
+        "OFERTA 2/2": 1
+      },
+      "selfie": [
+        "CocinaCaja",
+        "MesaFrasco"
+      ],
+      "objeto_en_mano": true,
+      "_objeto_en_mano": "b40: la caja sobre la mesa (planos 1-4) y el frasco en la mano desde el plano 6 (12,6 s, tras abrir la caja) → derivada con el frasco desde PRODUCTO 1/3 (sin «no text»).",
+      "winner": "b40",
+      "nota": "Referencia `b40` (58 s): **unboxing en selfie: la mujer HABLA a cámara sentada a la mesa de la cocina, con la caja y luego el frasco**; 42 % en cuadro, el resto su voz sobre b-rolls (Facebook, manos abriendo la caja, 3D, ráfaga de activos, producto, persona que toma). Disolvencias en 12,6 · 41,3 · 43,4 · 48,6 s. Subtítulo = el ESTÁNDAR de la casa. Música de su referencia. Sin endcard (cierra con el a-roll).",
+      "relleno": {
+        "HOOK + DOLOR": "Ojo con esto.",
+        "DOLOR + SEMILLA DE CONSECUENCIA + PRODUCTO": "Pensalo un segundo.",
+        "PRODUCTO 1/3": "Te juro.",
+        "PRODUCTO 2/3": "Es un punto clave.",
+        "PRODUCTO 3/3": "Así es.",
+        "PRODUCTO + PRUEBA SOCIAL": "Es importante que lo sepas.",
+        "PRUEBA SOCIAL + OFERTA": "Posta.",
+        "OFERTA 2/2": "Te lo digo en serio."
+      }
+    }
+  },
+  "notas_final": [
+    "**Qué se genera:** c1 12 bloques (b23) · c2 11 (b37) · c3 8 (b24) · c4 8 (b29) · c5 11 (b41) · c6 7 (b36) · c7 9 (b40): TODOS a-roll con su avatar (la voz es suya) + el b-roll de cada pieza (VIDEO). Endcard: sólo c1, RECICLADA (no se genera).",
+    "**Edición:** música de su referencia. Subtítulo = el ESTÁNDAR de la casa en todas. Leyenda al pie del docx («Suplementa dietas insuficientes…») = texto de edición, no audioline."
+  ]
+}

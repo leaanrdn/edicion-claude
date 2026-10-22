@@ -1,0 +1,186 @@
+{
+ "ABC2": {
+  "cortes_P": {
+   "num": 118,
+   "den": 120,
+   "nm": 0
+  },
+  "cortes_R": {
+   "num": 118,
+   "den": 121,
+   "nm": 0
+  },
+  "composicion": {
+   "num": 127,
+   "den": 128,
+   "nm": 0
+  },
+  "quien": {
+   "num": 128,
+   "den": 128,
+   "nm": 0
+  },
+  "costura": {
+   "num": 12,
+   "den": 12,
+   "nm": 0
+  },
+  "caja": {
+   "num": 10,
+   "den": 10,
+   "nm": 0
+  },
+  "medio": {
+   "num": 110,
+   "den": 112,
+   "nm": 0
+  },
+  "bn": {
+   "num": 127,
+   "den": 127,
+   "nm": 0
+  },
+  "trans_P": {
+   "num": 7,
+   "den": 8,
+   "nm": 0
+  },
+  "trans_R": {
+   "num": 7,
+   "den": 7,
+   "nm": 0
+  },
+  "trans_tipo": {
+   "num": 7,
+   "den": 7,
+   "nm": 0
+  },
+  "overlays": {
+   "num": 5,
+   "den": 6,
+   "nm": 0
+  },
+  "overlays_P": {
+   "num": 5,
+   "den": 5,
+   "nm": 0
+  },
+  "sub_estilo": {
+   "num": 7,
+   "den": 7,
+   "nm": 0
+  },
+  "sub_y": {
+   "num": 6,
+   "den": 6,
+   "nm": 0
+  },
+  "sub_fija": {
+   "num": 7,
+   "den": 7,
+   "nm": 0
+  },
+  "musica": {
+   "num": 7,
+   "den": 7,
+   "nm": 0
+  },
+  "estructura": {
+   "num": 7,
+   "den": 7,
+   "nm": 0
+  }
+ },
+ "E": {
+  "cortes_P": {
+   "num": 118,
+   "den": 120,
+   "nm": 0
+  },
+  "cortes_R": {
+   "num": 118,
+   "den": 121,
+   "nm": 0
+  },
+  "composicion": {
+   "num": 127,
+   "den": 128,
+   "nm": 0
+  },
+  "quien": {
+   "num": 128,
+   "den": 128,
+   "nm": 0
+  },
+  "costura": {
+   "num": 12,
+   "den": 12,
+   "nm": 0
+  },
+  "caja": {
+   "num": 10,
+   "den": 10,
+   "nm": 0
+  },
+  "medio": {
+   "num": 110,
+   "den": 112,
+   "nm": 0
+  },
+  "bn": {
+   "num": 127,
+   "den": 127,
+   "nm": 0
+  },
+  "trans_P": {
+   "num": 7,
+   "den": 8,
+   "nm": 0
+  },
+  "trans_R": {
+   "num": 7,
+   "den": 7,
+   "nm": 0
+  },
+  "trans_tipo": {
+   "num": 7,
+   "den": 7,
+   "nm": 0
+  },
+  "overlays": {
+   "num": 5,
+   "den": 6,
+   "nm": 0
+  },
+  "overlays_P": {
+   "num": 5,
+   "den": 5,
+   "nm": 0
+  },
+  "sub_estilo": {
+   "num": 7,
+   "den": 7,
+   "nm": 0
+  },
+  "sub_y": {
+   "num": 6,
+   "den": 6,
+   "nm": 0
+  },
+  "sub_fija": {
+   "num": 7,
+   "den": 7,
+   "nm": 0
+  },
+  "musica": {
+   "num": 7,
+   "den": 7,
+   "nm": 0
+  },
+  "estructura": {
+   "num": 7,
+   "den": 7,
+   "nm": 0
+  }
+ }
+}

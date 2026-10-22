@@ -1,0 +1,6 @@
+{
+ "_que_es": "Criterio de banco_para_doc.py (04-10). R70: ningún clip LIBRE del banco cubre un plano en contenido y estilo. El único «BANCO» genérico (c5-P03, 3D sublingual) arranca a 6,0 s (< 7 s) y los 3D sublinguales del banco ya están usados → se genera.",
+ "c5-P03-SUBLINGUAL": {"motivo": "arranca a 6,0 s (< 7 s) y los 3D sublinguales del banco ya están usados", "generar": {
+  "nanobanana": "Render 3D médico realista vertical 9:16, corte de perfil de una boca: gotas de líquido rosa debajo de la lengua que atraviesan la mucosa hacia los vasos sanguíneos, fondo azul oscuro. Nadie más en cuadro. Sin texto.",
+  "veo": "Slow push-in as the pink drops soak in under the tongue and glowing particles travel into the blood vessels. No text, no dialogue."}}
+}

@@ -1,0 +1,3213 @@
+{
+ "1": {
+  "planos": [
+   {
+    "id": "c1-clip01",
+    "pieza": 1,
+    "fuente": "vo",
+    "titulo": "01 · el médico de quirófano se señala la oreja",
+    "etq": "TEXTO 1",
+    "head": "— **VIDEO** · ref 0,00-3,10 s · estilo ref: filmado por otro, médico con gorro y ropa quirúrgica, de pie, de frente, mira a cámara, serio, se señala la oreja con el índice, quirófano al fondo · TEXTO EN PANTALLA: «Si tenés un zumbido en el oído, prestá atención.» (y≈0,24)",
+    "tramo": [
+     0.0,
+     3.1
+    ],
+    "tipo": "VID",
+    "texto": "01 · el médico de quirófano se señala la oreja filmado por otro, médico con gorro y ropa quirúrgica, de pie, de frente, mira a cámara, serio, se señala la oreja con el índice, quirófano al fondo  ugc, iphone shot. Médico argentino 40 años, gorro y ambo quirúrgico celeste, de pie en un quirófano, mira a cámara, serio, se señala la oreja con el índice. Luz fría de día. Plano medio. no text.",
+    "veo": "Static camera. He points to his ear with his index finger, looking at the camera, serious. Mouth closed. No dialogue.",
+    "estilo": "",
+    "ya_banco": false,
+    "generico": false,
+    "ruta_banco": null,
+    "t0": 0.0,
+    "dur": 3.1
+   },
+   {
+    "id": "c1-clip02",
+    "pieza": 1,
+    "fuente": "vo",
+    "titulo": "02 · el mismo médico, en el consultorio, con el frasco",
+    "etq": "SIN TEXTO",
+    "head": "— **VIDEO** · ref 3,10-5,53 s · estilo ref: filmado por otro, el mismo médico en un consultorio de otorrino, de frente, mira a cámara, serio → sonrisa leve, con el parche y el sobre (acá el frasco; en la ref se lleva el parche detrás de la oreja: acá NO). Sin texto: el «Un parche que se coloca detrás de la oreja» de la ref no pasa.",
+    "tramo": [
+     3.1,
+     5.53
+    ],
+    "tipo": "VID",
+    "texto": "02 · el mismo médico, en el consultorio, con el frasco filmado por otro, el mismo médico en un consultorio de otorrino, de frente, mira a cámara, serio → sonrisa leve, con el parche y el sobre (acá el frasco; en la ref se lleva el parche detrás de la oreja: acá NO). Sin texto: el «Un parche que se coloca detrás de la oreja» de la ref no pasa. ugc, iphone shot. El mismo médico argentino 40 años, ahora con bata blanca, de pie en su consultorio de otorrino, mira a cámara, sonrisa leve; sostiene un frasco de gotero Mentra cerrado a la altura del pecho. Plano medio.",
+    "veo": "Static camera. He raises the Mentra bottle toward the camera with a slight smile. Mouth closed. No dialogue.",
+    "estilo": "",
+    "ya_banco": false,
+    "generico": false,
+    "ruta_banco": null,
+    "t0": 3.1,
+    "dur": 2.43
+   },
+   {
+    "id": "c1-clip03",
+    "pieza": 1,
+    "fuente": "vo",
+    "titulo": "03 · el gotero y el oído que se calma (imagen fundida)",
+    "etq": "TEXTO 2",
+    "head": "— **VIDEO** · ref 5,53-8,70 s · estilo ref: render 3d médico, UNA imagen fundida (foto arriba, anatomía abajo, sin costura): en la ref una mano presiona el parche detrás de la oreja (acá el gotero afuera junto al mentón); el nervio pasa de naranja inflamado a VERDE sano hacia 8,2 s · TEXTO EN PANTALLA: «Trabaja el riego del oído, de donde nace el zumbido.» (y≈0,40)",
+    "tramo": [
+     5.53,
+     8.7
+    ],
+    "tipo": "VID",
+    "texto": "03 · el gotero y el oído que se calma (imagen fundida) render 3d médico, UNA imagen fundida (foto arriba, anatomía abajo, sin costura): en la ref una mano presiona el parche detrás de la oreja (acá el gotero afuera junto al mentón); el nervio pasa de naranja inflamado a VERDE sano hacia 8,2 s  Imagen fundida: arriba, hombre argentino 45 años sentado de perfil, tranquilo, no mira a cámara, sostiene el gotero de un frasco de gotero Mentra con líquido rosa junto al mentón, boca cerrada; abajo, render 3D del oído, nervio naranja inflamado.",
+    "veo": "Static camera. The orange inflamed nerve slowly turns healthy green while he holds the dropper still, mouth closed, no drops falling. No dialogue.",
+    "estilo": "",
+    "ya_banco": false,
+    "generico": false,
+    "ruta_banco": null,
+    "t0": 5.53,
+    "dur": 3.17
+   },
+   {
+    "id": "c1-clip04",
+    "pieza": 1,
+    "fuente": "vo",
+    "titulo": "04 · la cabeza translúcida: la sangre sube al oído (3D)",
+    "etq": "TEXTO 3",
+    "head": "— **VIDEO** · ref 8,70-11,87 s · estilo ref: render 3d médico, cabeza translúcida de perfil con el cerebro y el nervio en rojo, partículas de colores hacia el oído (en la ref nacen en un parche en el cuello: acá suben por los vasos) · TEXTO EN PANTALLA: «No lo elimina. Sí lo reduce.» (y≈0,24)",
+    "tramo": [
+     8.7,
+     11.87
+    ],
+    "tipo": "VID",
+    "texto": "04 · la cabeza translúcida: la sangre sube al oído (3D) render 3d médico, cabeza translúcida de perfil con el cerebro y el nervio en rojo, partículas de colores hacia el oído (en la ref nacen en un parche en el cuello: acá suben por los vasos)  Render 3D médico realista vertical: cabeza humana translúcida de perfil, cerebro y nervio auditivo en rojo, partículas de colores que suben por los vasos del cuello hacia el oído, fondo violeta oscuro. Sin texto.",
+    "veo": "Slow push-in as the colored particles flow up the neck vessels into the ear and the red nerve softens to a calm glow. No text, no dialogue.",
+    "estilo": "",
+    "ya_banco": false,
+    "generico": false,
+    "ruta_banco": null,
+    "t0": 8.7,
+    "dur": 3.17
+   },
+   {
+    "id": "c1-clip05",
+    "pieza": 1,
+    "fuente": "vo",
+    "titulo": "05 · la siesta plácida",
+    "etq": "TEXTO 4",
+    "head": "— **VIDEO** · ref 11,87-15,03 s · estilo ref: filmado por otro, close-up de un hombre durmiendo de costado, sereno, luz cálida tenue (en la ref de noche: acá siesta de día) · TEXTO EN PANTALLA: «¿Te imaginás todas tus noches en silencio?» (y≈0,24)",
+    "tramo": [
+     11.87,
+     15.03
+    ],
+    "tipo": "VID",
+    "texto": "05 · la siesta plácida filmado por otro, close-up de un hombre durmiendo de costado, sereno, luz cálida tenue (en la ref de noche: acá siesta de día)  ugc, iphone shot. Hombre argentino 55 años, barba gris, acostado de costado, dormido, plácido, no mira a cámara; siesta de día, persiana a medio bajar, luz cálida. Close-up a la altura de la almohada. no text.",
+    "veo": "Static camera. He sleeps peacefully, breathing slowly. No dialogue.",
+    "estilo": "",
+    "ya_banco": false,
+    "generico": false,
+    "ruta_banco": null,
+    "t0": 11.87,
+    "dur": 3.16,
+    "cands": [
+     {
+      "ruta": "pastillas/genericas/r68-ad1_man-swallowing-pill.mp4",
+      "score": 0.299,
+      "sig": 0.036,
+      "lex": 0.035,
+      "dur": 4.0,
+      "estilo": "acting",
+      "desc": "un hombre con cabello canoso bebe agua de un vaso mientras se toca la sien con dolor en una sala de estar",
+      "origen": [
+       "r68-ad1"
+      ],
+      "t_origen": 23.1,
+      "t_origen_de": "R68/ad1",
+      "lexp": 0.245,
+      "prompt_original": {
+       "fuente": "ad1/b-roll/Man_swallowing_pill_20261001195715.mp4",
+       "nanobanana": "ugc, iphone shot. Hombre argentino 50 años, chomba gris, sentado frente a la mesa de la cocina, resignado y cansado, toma pastillas con un vaso de agua, luz cálida tenue de día. Plano medio. No mira a cámara. no text.",
+       "veo": "Static camera. He swallows the pills and puts the glass down, tired. No dialogue.",
+       "coinciden": 99,
+       "ref_t0": null,
+       "confianza": "media",
+       "plano": "c1-PASTILLAS-COCINA",
+       "ref_tramo": [
+        14.7,
+        19.1
+       ],
+       "tanda": "R68",
+       "pieza": "ad1"
+      }
+     },
+     {
+      "ruta": "alivio/ugc/r69-c2_man-strumming-guitar-calmly.mp4",
+      "score": 0.252,
+      "sig": 0.004,
+      "lex": 0.033,
+      "dur": 6.0,
+      "estilo": "acting",
+      "desc": "un hombre mayor toca la guitarra acústica y sonríe en una sala de estar con un gráfico de un cerebro verde brillante sobre su cabeza",
+      "origen": [
+       "r69-c2"
+      ],
+      "t_origen": 27.4,
+      "t_origen_de": "R69-c2 (plano, sin editar)",
+      "lexp": 0.231,
+      "prompt_original": {
+       "fuente": "c2/Man_strumming_guitar_calmly_20261004174150.mp4",
+       "nanobanana": "ugc, iphone shot. El mismo hombre argentino 70 años, camisa de jean, toca una guitarra sentado en el sofá del living de día con luz cálida, sereno; cerebro verde con su nervio. Plano medio. No mira a cámara. no text.",
+       "veo": "Static camera. He strums the guitar calmly, smiling. No dialogue.",
+       "coinciden": 99,
+       "ref_t0": 27.4,
+       "confianza": "media",
+       "plano": "c2-12",
+       "ref_tramo": [
+        27.4,
+        29.6
+       ],
+       "tanda": "R69",
+       "pieza": "c2"
+      }
+     },
+     {
+      "ruta": "otros/varios/r69-c2_man-throwing-ball-for-dog.mp4",
+      "score": 0.246,
+      "sig": -0.003,
+      "lex": 0.035,
+      "dur": 6.0,
+      "estilo": "acting",
+      "desc": "Un hombre juega con un perro labrador amarillo en una sala de estar acogedora.",
+      "origen": [
+       "r69-c2"
+      ],
+      "t_origen": 86.4,
+      "t_origen_de": "R69-c2 (plano, sin editar)",
+      "lexp": 0.231,
+      "prompt_original": {
+       "fuente": "c2/Man_throwing_ball_for_dog_20261004181023.mp4",
+       "nanobanana": "ugc, iphone shot. Hombre argentino 45 años, remera gris, de pie en el living de día con luz cálida, alegre, se ríe y lanza una pelota de tenis a su perro labrador. Plano medio. No mira a cámara. no text.",
+       "veo": "Static camera. He throws the ball and the dog runs after it, happy. No dialogue.",
+       "coinciden": 99,
+       "ref_t0": 86.4,
+       "confianza": "media",
+       "plano": "c2-38",
+       "ref_tramo": [
+        86.4,
+        89.5
+       ],
+       "tanda": "R69",
+       "pieza": "c2"
+      }
+     },
+     {
+      "ruta": "niebla-fatiga/ugc/r69-ad1_man-pinching-nose-and-sighing.mp4",
+      "score": 0.224,
+      "sig": 0.029,
+      "lex": 0.03,
+      "dur": 6.0,
+      "estilo": "acting",
+      "desc": "Un hombre de mediana edad en una oficina muestra signos de dolor de cabeza intenso con gráficos rojos superpuestos de un cerebro y un pulso.",
+      "origen": [
+       "r69-ad1"
+      ],
+      "t_origen": 37.9,
+      "t_origen_de": "R69-ad1 (plano, sin editar)",
+      "lexp": 0.18,
+      "prompt_original": {
+       "fuente": "ad1/Man_pinching_nose_and_sighing_20261004134442.mp4",
+       "nanobanana": "ugc, iphone shot. Hombre argentino 55 años, pelo castaño, remera beige, sentado en el sillón del living de día con luz cálida, se toca detrás de la oreja con gesto de cansancio. Plano medio. No mira a cámara. no text.",
+       "veo": "Static camera. He touches behind his ear and sighs. No dialogue.",
+       "coinciden": 99,
+       "ref_t0": 37.9,
+       "confianza": "media",
+       "plano": "c1-16",
+       "ref_tramo": [
+        37.9,
+        40.4
+       ],
+       "tanda": "R69",
+       "pieza": "ad1"
+      }
+     },
+     {
+      "ruta": "pitido/ugc/r68-ad3_man-inserting-hearing-aid.mp4",
+      "score": 0.197,
+      "sig": -0.037,
+      "lex": 0.107,
+      "dur": 6.0,
+      "estilo": "acting",
+      "desc": "Un hombre mayor con cabello y barba gris se ajusta un audífono frente al espejo de un baño.",
+      "origen": [
+       "r68-ad3"
+      ],
+      "t_origen": 13.733,
+      "t_origen_de": "R68/ad3",
+      "lexp": 0.18,
+      "prompt_original": {
+       "fuente": "ad3/Man_inserting_hearing_aid_20261003224932.mp4",
+       "nanobanana": "ugc, iphone shot. Hombre argentino 60 años, pelo gris, camisa clara, de pie en su baño de día con luz clara, serio, se coloca un audífono en el oído frente al espejo. Plano medio. No mira a cámara. no text.",
+       "veo": "Static camera. He fits the hearing aid into his ear and checks it in the mirror. No dialogue.",
+       "coinciden": 99,
+       "ref_t0": null,
+       "confianza": "media",
+       "plano": "c3-14",
+       "ref_tramo": [
+        33.6,
+        34.97
+       ],
+       "tanda": "R68",
+       "pieza": "ad3"
+      }
+     },
+     {
+      "ruta": "niebla-fatiga/ugc/r68-ad3_man-pinching-bridge-of-nose.mp4",
+      "score": 0.175,
+      "sig": 0.035,
+      "lex": 0.033,
+      "dur": 6.0,
+      "estilo": "acting",
+      "desc": "Un hombre sentado en un escritorio de oficina se masajea el puente de la nariz con gesto de dolor mientras un gráfico de un cerebro rojo brilla sobre su cabeza.",
+      "origen": [
+       "r68-ad3"
+      ],
+      "t_origen": 25.033,
+      "t_origen_de": "R68/ad3",
+      "lexp": 0.123,
+      "prompt_original": {
+       "fuente": "ad3/Man_pinching_bridge_of_nose_20261003224450.mp4",
+       "nanobanana": "ugc, iphone shot. Hombre argentino 40 años, camisa azul, sentado en una oficina de día, estresado, se pellizca la nariz con los ojos cerrados; cerebro rojo con ondas sobre su cabeza. Plano medio. No mira a cámara. no text.",
+       "veo": "Static camera. He pinches the bridge of his nose and exhales, the red brain glow pulses. No dialogue.",
+       "coinciden": 99,
+       "ref_t0": null,
+       "confianza": "media",
+       "plano": "c3-25",
+       "ref_tramo": [
+        65.63,
+        67.27
+       ],
+       "tanda": "R68",
+       "pieza": "ad3"
+      }
+     },
+     {
+      "ruta": "pastillas/genericas/r68-ad3_man-swallowing-pill-with-water.mp4",
+      "score": 0.17,
+      "sig": -0.014,
+      "lex": 0.035,
+      "dur": 6.0,
+      "estilo": "acting",
+      "desc": "Un hombre mayor toma agua y pastillas sentado a una mesa de madera en una cocina.",
+      "origen": [
+       "r68-ad3"
+      ],
+      "t_origen": 11.067,
+      "t_origen_de": "R68/ad3",
+      "lexp": 0.167,
+      "prompt_original": {
+       "fuente": "ad3/Man_swallowing_pill_with_water_20261003224925.mp4",
+       "nanobanana": "ugc, iphone shot. Hombre argentino 55 años, canoso, camisa azul, sentado a la mesa de la cocina, resignado, toma una pastilla con agua, varios frascos sin marca delante, luz cálida de día. Plano medio. No mira a cámara. no text.",
+       "veo": "Static camera. He swallows a pill with a sip of water. No dialogue.",
+       "coinciden": 99,
+       "ref_t0": null,
+       "confianza": "media",
+       "plano": "c3-13",
+       "ref_tramo": [
+        29.23,
+        33.6
+       ],
+       "tanda": "R68",
+       "pieza": "ad3"
+      }
+     },
+     {
+      "ruta": "niebla-fatiga/ugc/r69-c2_man-presses-temple-grimacing.mp4",
+      "score": 0.141,
+      "sig": -0.006,
+      "lex": 0.03,
+      "dur": 6.0,
+      "estilo": "acting",
+      "desc": "Un hombre sentado en un escritorio de oficina muestra una expresión de intenso dolor mientras se presiona el oído, el cual está resaltado con un efecto gráfico de brillo ",
+      "origen": [
+       "r69-c2"
+      ],
+      "t_origen": 19.5,
+      "t_origen_de": "R69-c2 (plano, sin editar)",
+      "lexp": 0.132,
+      "prompt_original": {
+       "fuente": "c2/Man_presses_temple_grimacing_20261004173106.mp4",
+       "nanobanana": "ugc, iphone shot. Hombre argentino 40 años, camisa azul marino, sentado en su oficina de día, luz fría turquesa, la mano en la sien, dolorido; el oído brilla en naranja y rojo. Plano medio. No mira a cámara. no text.",
+       "veo": "Static camera. He presses his temple and grimaces. No dialogue.",
+       "coinciden": 99,
+       "ref_t0": 19.5,
+       "confianza": "media",
+       "plano": "c2-08",
+       "ref_tramo": [
+        19.5,
+        21.9
+       ],
+       "tanda": "R69",
+       "pieza": "c2"
+      }
+     },
+     {
+      "ruta": "alivio/ugc/adulto__Man_enjoying_quiet_room_202607142010.mp4",
+      "score": 0.124,
+      "sig": 0.091,
+      "lex": 0.065,
+      "dur": 4.0,
+      "estilo": "acting",
+      "desc": "Un hombre de unos 45 años sonríe levemente con los ojos cerrados, relajándose en un sillón orejero junto a una ventana.",
+      "origen": [
+       "r14-c5",
+       "r64-c3",
+       "r68-ad2"
+      ],
+      "t_origen": 24.067,
+      "t_origen_de": "R68/ad2",
+      "prompt_original": null
+     },
+     {
+      "ruta": "otros/varios/r69-ad1_woman-laughs-and-man-nods.mp4",
+      "score": 0.112,
+      "sig": -0.029,
+      "lex": 0.032,
+      "dur": 6.0,
+      "estilo": "acting",
+      "desc": "Un hombre y una mujer interactúan sentados a una mesa de madera en una cocina mientras comen.",
+      "origen": [
+       "r69-ad1"
+      ],
+      "t_origen": 13.4,
+      "t_origen_de": "R69-ad1 (plano, sin editar)",
+      "lexp": 0.125,
+      "prompt_original": {
+       "fuente": "ad1/Woman_laughs_and_man_nods_20261004133618.mp4",
+       "nanobanana": "ugc, iphone shot. Hombre argentino 50 años, camisa a cuadros, sentado a la mesa de la cocina con sopa, luz de día apagada, mientras una joven ríe; asiente serio, perdido. Plano medio. No mira a cámara. no text.",
+       "veo": "Static camera. The woman laughs; he nods with a serious, lost look. No dialogue.",
+       "coinciden": 99,
+       "ref_t0": 13.4,
+       "confianza": "media",
+       "plano": "c1-08",
+       "ref_tramo": [
+        13.4,
+        16.6
+       ],
+       "tanda": "R69",
+       "pieza": "ad1"
+      }
+     },
+     {
+      "ruta": "alivio/ugc/adulto-mayor__he_sighs_and_lowers__1783638749008.mp4",
+      "score": 0.093,
+      "sig": 0.079,
+      "lex": 0.027,
+      "dur": 6.0,
+      "estilo": "acting",
+      "desc": "Un hombre de mediana edad está sentado en un sillón orejero en su sala de estar, tocándose la sien con expresión de dolor o frustración.",
+      "origen": [
+       "r31-c1",
+       "r64-c1"
+      ],
+      "t_origen": null,
+      "t_origen_de": "sin tiempo",
+      "prompt_original": null
+     },
+     {
+      "ruta": "alivio/ugc/adulto-mayor__he_sighs_and_lowers__1783638692545.mp4",
+      "score": 0.069,
+      "sig": 0.037,
+      "lex": 0.064,
+      "dur": 6.0,
+      "estilo": "acting",
+      "desc": "Un hombre mayor con camisa a cuadros descansa apoyando su cabeza sobre una mano en un sillón, mostrando signos de cansancio o frustración.",
+      "origen": [
+       "r54b-ad14",
+       "r54b-c14",
+       "r64-c1"
+      ],
+      "t_origen": null,
+      "t_origen_de": "sin tiempo",
+      "prompt_original": null
+     }
+    ],
+    "ya_usados": [],
+    "sin_desc": 377,
+    "rechazos": {
+     "cuarentena: quieto": 68,
+     "estilo producto ≠ acting": 53,
+     "cuarentena: noche": 48,
+     "estilo": 35,
+     "texto visible": 32
+    }
+   },
+   {
+    "id": "c1-clip06",
+    "pieza": 1,
+    "fuente": "vo",
+    "titulo": "06 · camina feliz hacia cámara",
+    "etq": "SIN TEXTO",
+    "head": "— **VIDEO** · ref 15,03-19,10 s · estilo ref: filmado por otro, hombre con polo azul oscuro en un sendero florido, de frente, mira a cámara, feliz; baja la vista ~16 s y mira arriba ~18 s (el sendero pasa a una galería vidriada con plantas, puertas adentro). Sin texto: el «VOLVER A ESCUCHAR EL SILENCIO» de la ref no está en el texto del cliente de G7.",
+    "tramo": [
+     15.03,
+     19.1
+    ],
+    "tipo": "VID",
+    "texto": "06 · camina feliz hacia cámara filmado por otro, hombre con polo azul oscuro en un sendero florido, de frente, mira a cámara, feliz; baja la vista ~16 s y mira arriba ~18 s (el sendero pasa a una galería vidriada con plantas, puertas adentro). Sin texto: el «VOLVER A ESCUCHAR EL SILENCIO» de la ref no está en el texto del cliente de G7. ugc, iphone shot. El mismo hombre argentino 55 años, barba gris, polo azul oscuro, de pie, camina hacia cámara por una galería vidriada con plantas; mira a cámara, feliz. Luz de día. Plano americano. no text.",
+    "veo": "Static camera. He walks toward the camera, glances down, then looks up smiling. Mouth closed. No dialogue.",
+    "estilo": "",
+    "ya_banco": false,
+    "generico": false,
+    "ruta_banco": null,
+    "t0": 15.03,
+    "dur": 4.07,
+    "cands": [
+     {
+      "ruta": "otros/varios/r69-c2_man-throwing-ball-for-dog.mp4",
+      "score": 0.173,
+      "sig": -0.006,
+      "lex": 0.131,
+      "dur": 6.0,
+      "estilo": "acting",
+      "desc": "Un hombre juega con un perro labrador amarillo en una sala de estar acogedora.",
+      "origen": [
+       "r69-c2"
+      ],
+      "t_origen": 86.4,
+      "t_origen_de": "R69-c2 (plano, sin editar)",
+      "lexp": 0.113,
+      "prompt_original": {
+       "fuente": "c2/Man_throwing_ball_for_dog_20261004181023.mp4",
+       "nanobanana": "ugc, iphone shot. Hombre argentino 45 años, remera gris, de pie en el living de día con luz cálida, alegre, se ríe y lanza una pelota de tenis a su perro labrador. Plano medio. No mira a cámara. no text.",
+       "veo": "Static camera. He throws the ball and the dog runs after it, happy. No dialogue.",
+       "coinciden": 99,
+       "ref_t0": 86.4,
+       "confianza": "media",
+       "plano": "c2-38",
+       "ref_tramo": [
+        86.4,
+        89.5
+       ],
+       "tanda": "R69",
+       "pieza": "c2"
+      }
+     },
+     {
+      "ruta": "pastillas/genericas/r68-ad1_man-swallowing-pill.mp4",
+      "score": 0.167,
+      "sig": -0.017,
+      "lex": 0.033,
+      "dur": 4.0,
+      "estilo": "acting",
+      "desc": "un hombre con cabello canoso bebe agua de un vaso mientras se toca la sien con dolor en una sala de estar",
+      "origen": [
+       "r68-ad1"
+      ],
+      "t_origen": 23.1,
+      "t_origen_de": "R68/ad1",
+      "lexp": 0.167,
+      "prompt_original": {
+       "fuente": "ad1/b-roll/Man_swallowing_pill_20261001195715.mp4",
+       "nanobanana": "ugc, iphone shot. Hombre argentino 50 años, chomba gris, sentado frente a la mesa de la cocina, resignado y cansado, toma pastillas con un vaso de agua, luz cálida tenue de día. Plano medio. No mira a cámara. no text.",
+       "veo": "Static camera. He swallows the pills and puts the glass down, tired. No dialogue.",
+       "coinciden": 99,
+       "ref_t0": null,
+       "confianza": "media",
+       "plano": "c1-PASTILLAS-COCINA",
+       "ref_tramo": [
+        14.7,
+        19.1
+       ],
+       "tanda": "R68",
+       "pieza": "ad1"
+      }
+     },
+     {
+      "ruta": "pitido/ugc/r68-ad3_man-inserting-hearing-aid.mp4",
+      "score": 0.163,
+      "sig": -0.052,
+      "lex": 0.136,
+      "dur": 6.0,
+      "estilo": "acting",
+      "desc": "Un hombre mayor con cabello y barba gris se ajusta un audífono frente al espejo de un baño.",
+      "origen": [
+       "r68-ad3"
+      ],
+      "t_origen": 13.733,
+      "t_origen_de": "R68/ad3",
+      "lexp": 0.147,
+      "prompt_original": {
+       "fuente": "ad3/Man_inserting_hearing_aid_20261003224932.mp4",
+       "nanobanana": "ugc, iphone shot. Hombre argentino 60 años, pelo gris, camisa clara, de pie en su baño de día con luz clara, serio, se coloca un audífono en el oído frente al espejo. Plano medio. No mira a cámara. no text.",
+       "veo": "Static camera. He fits the hearing aid into his ear and checks it in the mirror. No dialogue.",
+       "coinciden": 99,
+       "ref_t0": null,
+       "confianza": "media",
+       "plano": "c3-14",
+       "ref_tramo": [
+        33.6,
+        34.97
+       ],
+       "tanda": "R68",
+       "pieza": "ad3"
+      }
+     },
+     {
+      "ruta": "alivio/ugc/r69-c2_man-strumming-guitar-calmly.mp4",
+      "score": 0.103,
+      "sig": -0.042,
+      "lex": 0.064,
+      "dur": 6.0,
+      "estilo": "acting",
+      "desc": "un hombre mayor toca la guitarra acústica y sonríe en una sala de estar con un gráfico de un cerebro verde brillante sobre su cabeza",
+      "origen": [
+       "r69-c2"
+      ],
+      "t_origen": 27.4,
+      "t_origen_de": "R69-c2 (plano, sin editar)",
+      "lexp": 0.113,
+      "prompt_original": {
+       "fuente": "c2/Man_strumming_guitar_calmly_20261004174150.mp4",
+       "nanobanana": "ugc, iphone shot. El mismo hombre argentino 70 años, camisa de jean, toca una guitarra sentado en el sofá del living de día con luz cálida, sereno; cerebro verde con su nervio. Plano medio. No mira a cámara. no text.",
+       "veo": "Static camera. He strums the guitar calmly, smiling. No dialogue.",
+       "coinciden": 99,
+       "ref_t0": 27.4,
+       "confianza": "media",
+       "plano": "c2-12",
+       "ref_tramo": [
+        27.4,
+        29.6
+       ],
+       "tanda": "R69",
+       "pieza": "c2"
+      }
+     },
+     {
+      "ruta": "niebla-fatiga/ugc/r69-ad1_man-pinching-nose-and-sighing.mp4",
+      "score": 0.096,
+      "sig": -0.02,
+      "lex": 0.086,
+      "dur": 6.0,
+      "estilo": "acting",
+      "desc": "Un hombre de mediana edad en una oficina muestra signos de dolor de cabeza intenso con gráficos rojos superpuestos de un cerebro y un pulso.",
+      "origen": [
+       "r69-ad1"
+      ],
+      "t_origen": 37.9,
+      "t_origen_de": "R69-ad1 (plano, sin editar)",
+      "lexp": 0.073,
+      "prompt_original": {
+       "fuente": "ad1/Man_pinching_nose_and_sighing_20261004134442.mp4",
+       "nanobanana": "ugc, iphone shot. Hombre argentino 55 años, pelo castaño, remera beige, sentado en el sillón del living de día con luz cálida, se toca detrás de la oreja con gesto de cansancio. Plano medio. No mira a cámara. no text.",
+       "veo": "Static camera. He touches behind his ear and sighs. No dialogue.",
+       "coinciden": 99,
+       "ref_t0": 37.9,
+       "confianza": "media",
+       "plano": "c1-16",
+       "ref_tramo": [
+        37.9,
+        40.4
+       ],
+       "tanda": "R69",
+       "pieza": "ad1"
+      }
+     },
+     {
+      "ruta": "niebla-fatiga/ugc/r69-c2_man-presses-temple-grimacing.mp4",
+      "score": 0.096,
+      "sig": -0.054,
+      "lex": 0.086,
+      "dur": 6.0,
+      "estilo": "acting",
+      "desc": "Un hombre sentado en un escritorio de oficina muestra una expresión de intenso dolor mientras se presiona el oído, el cual está resaltado con un efecto gráfico de brillo ",
+      "origen": [
+       "r69-c2"
+      ],
+      "t_origen": 19.5,
+      "t_origen_de": "R69-c2 (plano, sin editar)",
+      "lexp": 0.107,
+      "prompt_original": {
+       "fuente": "c2/Man_presses_temple_grimacing_20261004173106.mp4",
+       "nanobanana": "ugc, iphone shot. Hombre argentino 40 años, camisa azul marino, sentado en su oficina de día, luz fría turquesa, la mano en la sien, dolorido; el oído brilla en naranja y rojo. Plano medio. No mira a cámara. no text.",
+       "veo": "Static camera. He presses his temple and grimaces. No dialogue.",
+       "coinciden": 99,
+       "ref_t0": 19.5,
+       "confianza": "media",
+       "plano": "c2-08",
+       "ref_tramo": [
+        19.5,
+        21.9
+       ],
+       "tanda": "R69",
+       "pieza": "c2"
+      }
+     },
+     {
+      "ruta": "pastillas/genericas/r68-ad3_man-swallowing-pill-with-water.mp4",
+      "score": 0.075,
+      "sig": -0.077,
+      "lex": 0.098,
+      "dur": 6.0,
+      "estilo": "acting",
+      "desc": "Un hombre mayor toma agua y pastillas sentado a una mesa de madera en una cocina.",
+      "origen": [
+       "r68-ad3"
+      ],
+      "t_origen": 11.067,
+      "t_origen_de": "R68/ad3",
+      "lexp": 0.102,
+      "prompt_original": {
+       "fuente": "ad3/Man_swallowing_pill_with_water_20261003224925.mp4",
+       "nanobanana": "ugc, iphone shot. Hombre argentino 55 años, canoso, camisa azul, sentado a la mesa de la cocina, resignado, toma una pastilla con agua, varios frascos sin marca delante, luz cálida de día. Plano medio. No mira a cámara. no text.",
+       "veo": "Static camera. He swallows a pill with a sip of water. No dialogue.",
+       "coinciden": 99,
+       "ref_t0": null,
+       "confianza": "media",
+       "plano": "c3-13",
+       "ref_tramo": [
+        29.23,
+        33.6
+       ],
+       "tanda": "R68",
+       "pieza": "ad3"
+      }
+     },
+     {
+      "ruta": "niebla-fatiga/ugc/r68-ad3_man-pinching-bridge-of-nose.mp4",
+      "score": 0.064,
+      "sig": -0.052,
+      "lex": 0.031,
+      "dur": 6.0,
+      "estilo": "acting",
+      "desc": "Un hombre sentado en un escritorio de oficina se masajea el puente de la nariz con gesto de dolor mientras un gráfico de un cerebro rojo brilla sobre su cabeza.",
+      "origen": [
+       "r68-ad3"
+      ],
+      "t_origen": 25.033,
+      "t_origen_de": "R68/ad3",
+      "lexp": 0.1,
+      "prompt_original": {
+       "fuente": "ad3/Man_pinching_bridge_of_nose_20261003224450.mp4",
+       "nanobanana": "ugc, iphone shot. Hombre argentino 40 años, camisa azul, sentado en una oficina de día, estresado, se pellizca la nariz con los ojos cerrados; cerebro rojo con ondas sobre su cabeza. Plano medio. No mira a cámara. no text.",
+       "veo": "Static camera. He pinches the bridge of his nose and exhales, the red brain glow pulses. No dialogue.",
+       "coinciden": 99,
+       "ref_t0": null,
+       "confianza": "media",
+       "plano": "c3-25",
+       "ref_tramo": [
+        65.63,
+        67.27
+       ],
+       "tanda": "R68",
+       "pieza": "ad3"
+      }
+     },
+     {
+      "ruta": "alivio/ugc/adulto__Man_enjoying_quiet_room_202607142010.mp4",
+      "score": 0.057,
+      "sig": 0.011,
+      "lex": 0.092,
+      "dur": 4.0,
+      "estilo": "acting",
+      "desc": "Un hombre de unos 45 años sonríe levemente con los ojos cerrados, relajándose en un sillón orejero junto a una ventana.",
+      "origen": [
+       "r14-c5",
+       "r64-c3",
+       "r68-ad2"
+      ],
+      "t_origen": 24.067,
+      "t_origen_de": "R68/ad2",
+      "prompt_original": null
+     },
+     {
+      "ruta": "aislamiento/ugc/adulto__Man_stopping_in_doorway_202608281945.mp4",
+      "score": 0.057,
+      "sig": -0.002,
+      "lex": 0.118,
+      "dur": 4.0,
+      "estilo": "acting",
+      "desc": "Un hombre mayor con gafas y camiseta azul mira de perfil con expresión seria y pensativa desde el umbral de una puerta de madera.",
+      "origen": [
+       "founder-alejo-lejo5",
+       "r51-ad1",
+       "r51-c1"
+      ],
+      "t_origen": null,
+      "t_origen_de": "sin tiempo",
+      "prompt_original": null
+     },
+     {
+      "ruta": "aislamiento/ugc/Man_searching_drawers_202606031853 (1).mp4",
+      "score": 0.046,
+      "sig": 0.007,
+      "lex": 0.077,
+      "dur": 6.0,
+      "estilo": "acting",
+      "desc": "Un hombre de mediana edad con aspecto desaliñado busca desesperadamente algo dentro del cajón de una cómoda de madera en su dormitorio.",
+      "origen": [
+       "r28-c11"
+      ],
+      "t_origen": null,
+      "t_origen_de": "sin tiempo",
+      "prompt_original": null
+     },
+     {
+      "ruta": "otros/varios/r69-ad1_woman-laughs-and-man-nods.mp4",
+      "score": 0.04,
+      "sig": -0.059,
+      "lex": 0.062,
+      "dur": 6.0,
+      "estilo": "acting",
+      "desc": "Un hombre y una mujer interactúan sentados a una mesa de madera en una cocina mientras comen.",
+      "origen": [
+       "r69-ad1"
+      ],
+      "t_origen": 13.4,
+      "t_origen_de": "R69-ad1 (plano, sin editar)",
+      "lexp": 0.068,
+      "prompt_original": {
+       "fuente": "ad1/Woman_laughs_and_man_nods_20261004133618.mp4",
+       "nanobanana": "ugc, iphone shot. Hombre argentino 50 años, camisa a cuadros, sentado a la mesa de la cocina con sopa, luz de día apagada, mientras una joven ríe; asiente serio, perdido. Plano medio. No mira a cámara. no text.",
+       "veo": "Static camera. The woman laughs; he nods with a serious, lost look. No dialogue.",
+       "coinciden": 99,
+       "ref_t0": 13.4,
+       "confianza": "media",
+       "plano": "c1-08",
+       "ref_tramo": [
+        13.4,
+        16.6
+       ],
+       "tanda": "R69",
+       "pieza": "ad1"
+      }
+     }
+    ],
+    "ya_usados": [],
+    "sin_desc": 377,
+    "rechazos": {
+     "cuarentena: quieto": 68,
+     "estilo producto ≠ acting": 53,
+     "cuarentena: noche": 48,
+     "estilo": 35,
+     "texto visible": 32
+    }
+   },
+   {
+    "id": "c1-clip07",
+    "pieza": 1,
+    "fuente": "vo",
+    "titulo": "07 · el frasco en la mano, en el living",
+    "etq": "TEXTO 5",
+    "head": "— **VIDEO** · ref 19,10-23,17 s · estilo ref: filmado por otro, hombre con polo negro de pie en el living, de frente, mira a cámara, muy feliz, con el parche en una mano y el sobre en la otra (acá el frasco) · TEXTO EN PANTALLA: «Tocá el botón de MÁS INFORMACIÓN y conseguí el tuyo.» (y≈0,68, bajo la cara)",
+    "tramo": [
+     19.1,
+     23.17
+    ],
+    "tipo": "VID",
+    "texto": "07 · el frasco en la mano, en el living filmado por otro, hombre con polo negro de pie en el living, de frente, mira a cámara, muy feliz, con el parche en una mano y el sobre en la otra (acá el frasco)  ugc, iphone shot. El mismo hombre argentino 55 años, barba gris, polo negro, de pie en el living, mira a cámara, muy feliz; sostiene un frasco de gotero Mentra cerrado a la altura del pecho. Plano medio.",
+    "veo": "Static camera. He raises the Mentra bottle slightly and smiles at the camera. Mouth closed. No dialogue.",
+    "estilo": "",
+    "ya_banco": false,
+    "generico": false,
+    "ruta_banco": null,
+    "t0": 19.1,
+    "dur": 4.07,
+    "cands": [
+     {
+      "ruta": "pastillas/genericas/r68-ad1_man-swallowing-pill.mp4",
+      "score": 0.308,
+      "sig": 0.096,
+      "lex": 0.102,
+      "dur": 4.0,
+      "estilo": "acting",
+      "desc": "un hombre con cabello canoso bebe agua de un vaso mientras se toca la sien con dolor en una sala de estar",
+      "origen": [
+       "r68-ad1"
+      ],
+      "t_origen": 23.1,
+      "t_origen_de": "R68/ad1",
+      "lexp": 0.161,
+      "prompt_original": {
+       "fuente": "ad1/b-roll/Man_swallowing_pill_20261001195715.mp4",
+       "nanobanana": "ugc, iphone shot. Hombre argentino 50 años, chomba gris, sentado frente a la mesa de la cocina, resignado y cansado, toma pastillas con un vaso de agua, luz cálida tenue de día. Plano medio. No mira a cámara. no text.",
+       "veo": "Static camera. He swallows the pills and puts the glass down, tired. No dialogue.",
+       "coinciden": 99,
+       "ref_t0": null,
+       "confianza": "media",
+       "plano": "c1-PASTILLAS-COCINA",
+       "ref_tramo": [
+        14.7,
+        19.1
+       ],
+       "tanda": "R68",
+       "pieza": "ad1"
+      }
+     }
+    ],
+    "ya_usados": [],
+    "sin_desc": 377,
+    "rechazos": {
+     "cuarentena: quieto": 68,
+     "estilo producto ≠ acting": 53,
+     "cuarentena: noche": 48,
+     "estilo": 35,
+     "texto visible": 32
+    },
+    "auto": "pastillas/genericas/r68-ad1_man-swallowing-pill.mp4"
+   },
+   {
+    "id": "c1-clip08",
+    "pieza": 1,
+    "fuente": "vo",
+    "titulo": "08 · placa final con el producto (endcard)",
+    "etq": "TEXTO 6",
+    "head": "— **IMAGEN fija** · ref 23,17-30,73 s (7,6 s) · estilo ref: endcard ANIMADA — placa de diseño gráfico sobre bosque (fondo quieto; se mueven los textos y el producto): título dorado, lista con checks, botón y píldora con una mano que toca · TEXTOS ADENTRO DE LA PLACA (cliente): «Recuperá tu silencio · 60 días · 2x1 · Envío gratis» + el CTA «Tocá el botón de MÁS INFORMACIÓN». El botón «Pídelo en Floravance.com» de la ref NO va.",
+    "tramo": [
+     23.17,
+     30.73
+    ],
+    "tipo": "IMG",
+    "texto": "08 · placa final con el producto (endcard) endcard ANIMADA — placa de diseño gráfico sobre bosque (fondo quieto; se mueven los textos y el producto): título dorado, lista con checks, botón y píldora con una mano que toca  Placa de diseño gráfico 9:16: bosque verde con musgo y sol entre los troncos; abajo, dos frascos de gotero Mentra cerrados sobre musgo. Arriba título dorado «Recuperá tu silencio»; lista con checks «60 días», «2x1», «Envío gratis»; al pie píldora blanca con una mano «Tocá el botón de MÁS INFORMACIÓN», sin las comillas. TEXTO SIEMPRE EN ESPAÑOL, exactamente esos textos, sin reemplazar ninguna palabra.",
+    "veo": "",
+    "estilo": "",
+    "ya_banco": false,
+    "generico": false,
+    "ruta_banco": null,
+    "t0": 23.17,
+    "dur": 7.56
+   }
+  ],
+  "video": 30.7,
+  "dur_voz": 0.0,
+  "ref": 30.73,
+  "modo": "línea de tiempo de la ref",
+  "escala": 1.0,
+  "auto_pct": 13.3
+ },
+ "2": {
+  "planos": [
+   {
+    "id": "c2-P01-SELFIE-CAMA",
+    "pieza": 2,
+    "fuente": "aroll",
+    "titulo": "selfie en la cama acercando el frasco",
+    "etq": "DOLOR + PRUEBA",
+    "tramo": [
+     0.0,
+     2.4
+    ],
+    "tipo": "VID",
+    "head": "G8 plano 1 (auditoría 02-10): en la ref va en 0,00-2,40 s · pantalla completa · VIDEO selfie (en la ref muestra el sobre con el parche: acá el frasco). Cartel «Lo que me ayudó a bajar el zumbido en el oído después de años.» de 0 a 7,1 s (cruza los 3 primeros planos).",
+    "texto": "selfie en la cama acercando el frasco ugc, iphone selfie shot. Hombre argentino 48 años, remera blanca, sentado en la cama, mira a cámara, serio, boca cerrada; acerca un frasco de gotero Mentra cerrado al lente. Dormitorio de día con televisor. Plano cercano.",
+    "veo": "Static camera. He brings the Mentra bottle close to the lens, then pulls it back, serious. Mouth closed. No dialogue.",
+    "estilo": "SELFIE",
+    "ya_banco": false,
+    "ruta_banco": null,
+    "generico": false,
+    "t0": 0.0,
+    "dur": 2.4
+   },
+   {
+    "id": "c2-P02-SELFIE-GOTERO",
+    "pieza": 2,
+    "fuente": "aroll",
+    "titulo": "selfie: el gotero afuera con el líquido rosa",
+    "etq": "DOLOR + PRUEBA",
+    "tramo": [
+     2.4,
+     4.07
+    ],
+    "tipo": "VID",
+    "head": "G8 plano 2 (auditoría 02-10): en la ref va en 2,40-4,07 s · VIDEO selfie (en la ref se lleva el parche detrás de la oreja: acá el gotero afuera, nada se aplica; la pipeta nunca a la boca). El cartel del hook sigue encima.",
+    "texto": "selfie: el gotero afuera con el líquido rosa Sobre «c2-P01-SELFIE-CAMA»: mismo hombre, mismo encuadre y misma luz; ahora sostiene el gotero afuera del frasco de gotero Mentra con líquido rosa junto al mentón, boca cerrada, mira a cámara.",
+    "veo": "Static camera. He holds the dropper still near his chin, mouth closed, no drops falling. No dialogue.",
+    "estilo": "SELFIE",
+    "ya_banco": false,
+    "ruta_banco": null,
+    "generico": false,
+    "t0": 2.4,
+    "dur": 1.67
+   },
+   {
+    "id": "c2-P03-CANSADO",
+    "pieza": 2,
+    "fuente": "aroll",
+    "titulo": "acostado, se frota la cara y los ojos",
+    "etq": "DOLOR + PRUEBA",
+    "tramo": [
+     4.07,
+     7.23
+    ],
+    "tipo": "VID",
+    "head": "G8 plano 3 (auditoría 02-10): en la ref va en 4,07-7,23 s · VIDEO (en la ref de NOCHE y con el parche detrás de la oreja: acá de día con las cortinas cerradas, sin parche). El cartel del hook sigue encima hasta 7,1 s.",
+    "texto": "acostado, se frota la cara y los ojos ugc, iphone shot. El mismo hombre argentino 48 años, remera blanca, acostado boca arriba, cansado y molesto, se frota la cara y los ojos, no mira a cámara. Dormitorio de día, cortinas cerradas, luz tenue. Plano cercano cenital. no text.",
+    "veo": "Static camera. He rubs his face and eyes, tired and annoyed. No dialogue.",
+    "estilo": "SELFIE",
+    "ya_banco": false,
+    "ruta_banco": null,
+    "generico": false,
+    "t0": 4.07,
+    "dur": 3.16
+   },
+   {
+    "id": "c2-P05-ENDCARD",
+    "pieza": 2,
+    "fuente": "aroll",
+    "titulo": "placa final con el producto (endcard)",
+    "etq": "PRODUCTO + OFERTA",
+    "tramo": [
+     17.3,
+     24.87
+    ],
+    "tipo": "IMG",
+    "head": "G8 plano 5 (auditoría 02-10): en la ref va en 17,30-24,87 s · IMAGEN fija: endcard ANIMADA en edición (la misma que G7: título ~0,4 s, lista ~2,4-3,9 s, botón ~4,4 s, píldora con la mano ~5,4 s). Textos del cliente ADENTRO; el botón «Pídelo en Floravance.com» NO va.",
+    "texto": "placa final con el producto (endcard) Placa de diseño gráfico 9:16: bosque verde con sol entre las hojas; abajo, dos frascos de gotero Mentra cerrados sobre musgo. Arriba título dorado «Recuperá tu silencio»; lista con checks «60 días», «2x1», «Envío gratis»; al pie píldora blanca con una mano «Tocá el botón de MÁS INFORMACIÓN», sin las comillas. TEXTO SIEMPRE EN ESPAÑOL, exactamente esos textos, sin reemplazar ninguna palabra.",
+    "veo": "",
+    "estilo": "PRODUCT",
+    "ya_banco": false,
+    "ruta_banco": null,
+    "generico": false,
+    "t0": 17.3,
+    "dur": 7.57
+   }
+  ],
+  "video": 24.9,
+  "dur_voz": 9.5,
+  "ref": 24.87,
+  "modo": "línea de tiempo de la ref",
+  "escala": 1.0,
+  "auto_pct": 0.0
+ },
+ "3": {
+  "planos": [
+   {
+    "id": "c3-clip01",
+    "pieza": 3,
+    "fuente": "vo",
+    "titulo": "01 · el médico de bata con el frasco en alto",
+    "etq": "TEXTO 1",
+    "head": "— **VIDEO** · ref 0,00-3,10 s · estilo ref: filmado por otro, médico con bata blanca en el consultorio, de frente, mira a cámara, serio → sonrisa leve; sube el parche con una mano y tiene el sobre en la otra (acá: sube el frasco) · TEXTO EN PANTALLA: «Si tenés un pitido en el oído, prestá atención.» (y≈0,24)",
+    "tramo": [
+     0.0,
+     3.1
+    ],
+    "tipo": "VID",
+    "texto": "01 · el médico de bata con el frasco en alto filmado por otro, médico con bata blanca en el consultorio, de frente, mira a cámara, serio → sonrisa leve; sube el parche con una mano y tiene el sobre en la otra (acá: sube el frasco)  ugc, iphone shot. Médico argentino 55 años, pelo canoso corto, bata blanca, de pie en su consultorio, mira a cámara, serio; sostiene en alto un frasco de gotero Mentra cerrado. Luz fría de día. Plano medio.",
+    "veo": "Static camera. He lifts the Mentra bottle a little higher and his serious face turns into a slight smile. Mouth closed. No dialogue.",
+    "estilo": "",
+    "ya_banco": false,
+    "generico": false,
+    "ruta_banco": null,
+    "t0": 0.0,
+    "dur": 3.1
+   },
+   {
+    "id": "c3-clip02",
+    "pieza": 3,
+    "fuente": "vo",
+    "titulo": "02 · el mismo médico, en el quirófano, con el frasco",
+    "etq": "SIN TEXTO",
+    "head": "— **VIDEO** · ref 3,10-5,53 s · estilo ref: filmado por otro, el mismo médico con ropa quirúrgica VERDE en un quirófano, de frente, mira a cámara, serio → sonrisa; se pone el parche detrás de la oreja (acá NO: muestra el frasco). Sin texto: el «Un parche que se coloca detrás de la oreja» de la ref no pasa.",
+    "tramo": [
+     3.1,
+     5.53
+    ],
+    "tipo": "VID",
+    "texto": "02 · el mismo médico, en el quirófano, con el frasco filmado por otro, el mismo médico con ropa quirúrgica VERDE en un quirófano, de frente, mira a cámara, serio → sonrisa; se pone el parche detrás de la oreja (acá NO: muestra el frasco). Sin texto: el «Un parche que se coloca detrás de la oreja» de la ref no pasa. ugc, iphone shot. El mismo médico argentino 55 años, ahora con ambo quirúrgico verde, de pie en un quirófano, mira a cámara, sonríe; muestra un frasco de gotero Mentra cerrado en la mano. Plano medio.",
+    "veo": "Static camera. He shows the Mentra bottle to the camera and smiles. Mouth closed. No dialogue.",
+    "estilo": "",
+    "ya_banco": false,
+    "generico": false,
+    "ruta_banco": null,
+    "t0": 3.1,
+    "dur": 2.43
+   },
+   {
+    "id": "c3-clip03a",
+    "pieza": 3,
+    "fuente": "vo",
+    "titulo": "03a · el gotero junto al mentón (arriba del split)",
+    "etq": "TEXTO 2",
+    "head": "— **VIDEO** · ref 5,53-8,70 s · estilo ref: mitad de ARRIBA, una mano pega el parche detrás de la oreja (acá: hombre de perfil con el gotero afuera junto al mentón, boca cerrada, nada se aplica) · TEXTO EN PANTALLA: «Trabaja el riego del oído, de donde nace el zumbido.» (y≈0,40, arriba de la costura)",
+    "tramo": [
+     5.53,
+     8.7
+    ],
+    "tipo": "VID",
+    "texto": "03a · el gotero junto al mentón (arriba del split) mitad de ARRIBA, una mano pega el parche detrás de la oreja (acá: hombre de perfil con el gotero afuera junto al mentón, boca cerrada, nada se aplica)  ugc, iphone shot. Close-up de perfil de un hombre argentino 50 años, sentado, sereno, no mira a cámara; sostiene el gotero de un frasco de gotero Mentra con líquido rosa junto al mentón, boca cerrada. Fondo beige de día.",
+    "veo": "Static camera. He holds the dropper still near his chin, mouth closed, no drops falling. No dialogue.",
+    "estilo": "",
+    "ya_banco": false,
+    "generico": false,
+    "ruta_banco": null,
+    "t0": 5.53,
+    "dur": 3.17
+   },
+   {
+    "id": "c3-clip03b",
+    "pieza": 3,
+    "fuente": "vo",
+    "titulo": "03b · el oído de naranja a verde (abajo del split)",
+    "etq": "TEXTO 2",
+    "head": "— **VIDEO** · ref 5,53-8,70 s · estilo ref: render 3d médico, mitad de ABAJO: corte anatómico del oído, el nervio pasa de naranja inflamado a VERDE sano hacia 7,9 s",
+    "tramo": [
+     5.53,
+     8.7
+    ],
+    "tipo": "VID",
+    "texto": "03b · el oído de naranja a verde (abajo del split) render 3d médico, mitad de ABAJO: corte anatómico del oído, el nervio pasa de naranja inflamado a VERDE sano hacia 7,9 s Render 3D médico realista del oído en corte, con el tímpano, los huesecillos y el nervio auditivo inflamados en naranja, fondo beige claro. Sin texto.",
+    "veo": "Static camera. The orange inflamed tissue slowly turns healthy green. No text, no dialogue.",
+    "estilo": "",
+    "ya_banco": false,
+    "generico": false,
+    "ruta_banco": null,
+    "t0": 5.53,
+    "dur": 3.17
+   },
+   {
+    "id": "c3-clip04",
+    "pieza": 3,
+    "fuente": "vo",
+    "titulo": "04 · la cabeza translúcida: la sangre sube al oído (3D)",
+    "etq": "TEXTO 3",
+    "head": "— **VIDEO** · ref 8,70-11,87 s · estilo ref: render 3d médico, cabeza translúcida de perfil con cerebro y nervio en rojo, partículas de colores (en la ref desde un parche en el cuello: acá suben por la sangre) · TEXTO EN PANTALLA: «No lo elimina. Sí lo reduce.» (y≈0,24)",
+    "tramo": [
+     8.7,
+     11.87
+    ],
+    "tipo": "VID",
+    "texto": "04 · la cabeza translúcida: la sangre sube al oído (3D) render 3d médico, cabeza translúcida de perfil con cerebro y nervio en rojo, partículas de colores (en la ref desde un parche en el cuello: acá suben por la sangre)  Render 3D médico realista: cabeza humana translúcida de perfil, cerebro y nervio auditivo en rojo, partículas doradas que suben por la sangre del cuello hacia el oído, fondo azul petróleo. Sin texto.",
+    "veo": "Slow push-in as golden particles rise through the neck into the ear and the red nerve calms to a soft glow. No text, no dialogue.",
+    "estilo": "",
+    "ya_banco": false,
+    "generico": false,
+    "ruta_banco": null,
+    "t0": 8.7,
+    "dur": 3.17
+   },
+   {
+    "id": "c3-clip05",
+    "pieza": 3,
+    "fuente": "vo",
+    "titulo": "05 · la siesta",
+    "etq": "TEXTO 4",
+    "head": "— **VIDEO** · ref 11,87-15,03 s · estilo ref: filmado por otro, close-up de un hombre mayor durmiendo, sereno, luz cálida (en la ref de noche: acá siesta de día) · TEXTO EN PANTALLA: «¿Te imaginás todas tus noches en silencio?» (y≈0,24)",
+    "tramo": [
+     11.87,
+     15.03
+    ],
+    "tipo": "VID",
+    "texto": "05 · la siesta filmado por otro, close-up de un hombre mayor durmiendo, sereno, luz cálida (en la ref de noche: acá siesta de día)  ugc, iphone shot. Hombre argentino 65 años, calvo, acostado boca arriba, dormido, plácido, no mira a cámara; siesta de día, luz cálida entre las cortinas. Close-up desde el costado de la cama. no text.",
+    "veo": "Static camera. He sleeps deeply, breathing slowly. No dialogue.",
+    "estilo": "",
+    "ya_banco": false,
+    "generico": false,
+    "ruta_banco": null,
+    "t0": 11.87,
+    "dur": 3.16,
+    "cands": [
+     {
+      "ruta": "alivio/ugc/r69-c2_man-strumming-guitar-calmly.mp4",
+      "score": 0.209,
+      "sig": -0.014,
+      "lex": 0.068,
+      "dur": 6.0,
+      "estilo": "acting",
+      "desc": "un hombre mayor toca la guitarra acústica y sonríe en una sala de estar con un gráfico de un cerebro verde brillante sobre su cabeza",
+      "origen": [
+       "r69-c2"
+      ],
+      "t_origen": 27.4,
+      "t_origen_de": "R69-c2 (plano, sin editar)",
+      "lexp": 0.189,
+      "prompt_original": {
+       "fuente": "c2/Man_strumming_guitar_calmly_20261004174150.mp4",
+       "nanobanana": "ugc, iphone shot. El mismo hombre argentino 70 años, camisa de jean, toca una guitarra sentado en el sofá del living de día con luz cálida, sereno; cerebro verde con su nervio. Plano medio. No mira a cámara. no text.",
+       "veo": "Static camera. He strums the guitar calmly, smiling. No dialogue.",
+       "coinciden": 99,
+       "ref_t0": 27.4,
+       "confianza": "media",
+       "plano": "c2-12",
+       "ref_tramo": [
+        27.4,
+        29.6
+       ],
+       "tanda": "R69",
+       "pieza": "c2"
+      }
+     },
+     {
+      "ruta": "pastillas/genericas/r68-ad1_man-swallowing-pill.mp4",
+      "score": 0.173,
+      "sig": 0.03,
+      "lex": 0.036,
+      "dur": 4.0,
+      "estilo": "acting",
+      "desc": "un hombre con cabello canoso bebe agua de un vaso mientras se toca la sien con dolor en una sala de estar",
+      "origen": [
+       "r68-ad1"
+      ],
+      "t_origen": 23.1,
+      "t_origen_de": "R68/ad1",
+      "lexp": 0.125,
+      "prompt_original": {
+       "fuente": "ad1/b-roll/Man_swallowing_pill_20261001195715.mp4",
+       "nanobanana": "ugc, iphone shot. Hombre argentino 50 años, chomba gris, sentado frente a la mesa de la cocina, resignado y cansado, toma pastillas con un vaso de agua, luz cálida tenue de día. Plano medio. No mira a cámara. no text.",
+       "veo": "Static camera. He swallows the pills and puts the glass down, tired. No dialogue.",
+       "coinciden": 99,
+       "ref_t0": null,
+       "confianza": "media",
+       "plano": "c1-PASTILLAS-COCINA",
+       "ref_tramo": [
+        14.7,
+        19.1
+       ],
+       "tanda": "R68",
+       "pieza": "ad1"
+      }
+     },
+     {
+      "ruta": "pastillas/genericas/r68-ad3_man-swallowing-pill-with-water.mp4",
+      "score": 0.157,
+      "sig": -0.023,
+      "lex": 0.105,
+      "dur": 6.0,
+      "estilo": "acting",
+      "desc": "Un hombre mayor toma agua y pastillas sentado a una mesa de madera en una cocina.",
+      "origen": [
+       "r68-ad3"
+      ],
+      "t_origen": 11.067,
+      "t_origen_de": "R68/ad3",
+      "lexp": 0.128,
+      "prompt_original": {
+       "fuente": "ad3/Man_swallowing_pill_with_water_20261003224925.mp4",
+       "nanobanana": "ugc, iphone shot. Hombre argentino 55 años, canoso, camisa azul, sentado a la mesa de la cocina, resignado, toma una pastilla con agua, varios frascos sin marca delante, luz cálida de día. Plano medio. No mira a cámara. no text.",
+       "veo": "Static camera. He swallows a pill with a sip of water. No dialogue.",
+       "coinciden": 99,
+       "ref_t0": null,
+       "confianza": "media",
+       "plano": "c3-13",
+       "ref_tramo": [
+        29.23,
+        33.6
+       ],
+       "tanda": "R68",
+       "pieza": "ad3"
+      }
+     },
+     {
+      "ruta": "pitido/ugc/r69-c2_man-touches-ear-thoughtfully.mp4",
+      "score": 0.148,
+      "sig": 0.024,
+      "lex": 0.068,
+      "dur": 6.0,
+      "estilo": "acting",
+      "desc": "Un hombre mayor con camisa de mezclilla se lleva la mano al oído en un sillón desgastado, pasando de la confusión a la tristeza.",
+      "origen": [
+       "r69-c2"
+      ],
+      "t_origen": 23.7,
+      "t_origen_de": "R69-c2 (plano, sin editar)",
+      "lexp": 0.089,
+      "prompt_original": {
+       "fuente": "c2/Man_touches_ear_thoughtfully_20261004174139.mp4",
+       "nanobanana": "ugc, iphone shot. Hombre argentino 70 años, canoso, camisa de jean, sentado en el sillón del living de día, mira la tele con la mano junto a la oreja, resignado. Plano medio de perfil. No mira a cámara. no text.",
+       "veo": "Static camera. He touches his ear and gazes thoughtfully. Mouth closed. No dialogue.",
+       "coinciden": 99,
+       "ref_t0": 23.7,
+       "confianza": "media",
+       "plano": "c2-10",
+       "ref_tramo": [
+        23.7,
+        25.7
+       ],
+       "tanda": "R69",
+       "pieza": "c2"
+      }
+     },
+     {
+      "ruta": "alivio/ugc/adulto-mayor__he_sighs_and_lowers__1783638749008.mp4",
+      "score": 0.116,
+      "sig": 0.075,
+      "lex": 0.082,
+      "dur": 6.0,
+      "estilo": "acting",
+      "desc": "Un hombre de mediana edad está sentado en un sillón orejero en su sala de estar, tocándose la sien con expresión de dolor o frustración.",
+      "origen": [
+       "r31-c1",
+       "r64-c1"
+      ],
+      "t_origen": null,
+      "t_origen_de": "sin tiempo",
+      "prompt_original": null
+     },
+     {
+      "ruta": "alivio/ugc/adulto-mayor__he_sighs_and_lowers__1783638692545.mp4",
+      "score": 0.08,
+      "sig": 0.031,
+      "lex": 0.098,
+      "dur": 6.0,
+      "estilo": "acting",
+      "desc": "Un hombre mayor con camisa a cuadros descansa apoyando su cabeza sobre una mano en un sillón, mostrando signos de cansancio o frustración.",
+      "origen": [
+       "r54b-ad14",
+       "r54b-c14",
+       "r64-c1"
+      ],
+      "t_origen": null,
+      "t_origen_de": "sin tiempo",
+      "prompt_original": null
+     },
+     {
+      "ruta": "pitido/ugc/r68-ad3_man-inserting-hearing-aid.mp4",
+      "score": 0.078,
+      "sig": -0.051,
+      "lex": 0.073,
+      "dur": 6.0,
+      "estilo": "acting",
+      "desc": "Un hombre mayor con cabello y barba gris se ajusta un audífono frente al espejo de un baño.",
+      "origen": [
+       "r68-ad3"
+      ],
+      "t_origen": 13.733,
+      "t_origen_de": "R68/ad3",
+      "lexp": 0.092,
+      "prompt_original": {
+       "fuente": "ad3/Man_inserting_hearing_aid_20261003224932.mp4",
+       "nanobanana": "ugc, iphone shot. Hombre argentino 60 años, pelo gris, camisa clara, de pie en su baño de día con luz clara, serio, se coloca un audífono en el oído frente al espejo. Plano medio. No mira a cámara. no text.",
+       "veo": "Static camera. He fits the hearing aid into his ear and checks it in the mirror. No dialogue.",
+       "coinciden": 99,
+       "ref_t0": null,
+       "confianza": "media",
+       "plano": "c3-14",
+       "ref_tramo": [
+        33.6,
+        34.97
+       ],
+       "tanda": "R68",
+       "pieza": "ad3"
+      }
+     },
+     {
+      "ruta": "aislamiento/ugc/adulto__Man_stopping_in_doorway_202608281945.mp4",
+      "score": 0.029,
+      "sig": -0.003,
+      "lex": 0.063,
+      "dur": 4.0,
+      "estilo": "acting",
+      "desc": "Un hombre mayor con gafas y camiseta azul mira de perfil con expresión seria y pensativa desde el umbral de una puerta de madera.",
+      "origen": [
+       "founder-alejo-lejo5",
+       "r51-ad1",
+       "r51-c1"
+      ],
+      "t_origen": null,
+      "t_origen_de": "sin tiempo",
+      "prompt_original": null
+     },
+     {
+      "ruta": "aislamiento/ugc/adulto-mayor__Plano_detalle_de_dos_1783416385743.mp4",
+      "score": 0.005,
+      "sig": -0.026,
+      "lex": 0.062,
+      "dur": 6.0,
+      "estilo": "acting",
+      "desc": "Las manos de una pareja de adultos mayores gesticulan y señalan una taza de café sobre una mesa de madera.",
+      "origen": [
+       "r29-c6",
+       "r32-ad6",
+       "r32-c6"
+      ],
+      "t_origen": null,
+      "t_origen_de": "sin tiempo",
+      "prompt_original": null
+     },
+     {
+      "ruta": "alivio/ugc/adulto-mayor__Persona_mayor_agilidad_mental_202606031848 (1).mp4",
+      "score": 0.0,
+      "sig": -0.031,
+      "lex": 0.062,
+      "dur": 6.0,
+      "estilo": "acting",
+      "desc": "Un hombre anciano con anteojos utiliza concentrado una computadora portátil en el escritorio de su casa.",
+      "origen": [
+       "r31-c11"
+      ],
+      "t_origen": null,
+      "t_origen_de": "sin tiempo",
+      "prompt_original": null
+     },
+     {
+      "ruta": "aislamiento/ugc/Plano_detalle_de_dos_1783417430237.mp4",
+      "score": -0.074,
+      "sig": -0.074,
+      "lex": 0.0,
+      "dur": 6.0,
+      "estilo": "acting",
+      "desc": "Una familia comparte una cena en una mesa rústica, con el primer plano enfocado en una mano con uñas azules usando un tenedor para comer pollo de su plato.",
+      "origen": [
+       "r27-c11"
+      ],
+      "t_origen": null,
+      "t_origen_de": "sin tiempo",
+      "prompt_original": null
+     }
+    ],
+    "ya_usados": [],
+    "sin_desc": 377,
+    "rechazos": {
+     "cuarentena: quieto": 68,
+     "estilo producto ≠ acting": 53,
+     "cuarentena: noche": 48,
+     "estilo": 35,
+     "texto visible": 32
+    }
+   },
+   {
+    "id": "c3-clip06",
+    "pieza": 3,
+    "fuente": "vo",
+    "titulo": "06 · camina feliz hacia cámara",
+    "etq": "SIN TEXTO",
+    "head": "— **VIDEO** · ref 15,03-19,10 s · estilo ref: filmado por otro, hombre con polo azul oscuro camina hacia cámara en un jardín florido, de frente, mira a cámara, feliz (el jardín pasa a un pasillo con macetas, puertas adentro). Sin texto: el «VOLVER A ESCUCHAR EL SILENCIO» de la ref no está en el texto del cliente de G9.",
+    "tramo": [
+     15.03,
+     19.1
+    ],
+    "tipo": "VID",
+    "texto": "06 · camina feliz hacia cámara filmado por otro, hombre con polo azul oscuro camina hacia cámara en un jardín florido, de frente, mira a cámara, feliz (el jardín pasa a un pasillo con macetas, puertas adentro). Sin texto: el «VOLVER A ESCUCHAR EL SILENCIO» de la ref no está en el texto del cliente de G9. ugc, iphone shot. El mismo hombre argentino 65 años, calvo, polo azul oscuro, de pie, camina hacia cámara por el pasillo de su casa con macetas florecidas; mira a cámara, feliz. Luz de día. Plano americano. no text.",
+    "veo": "Static camera. He walks toward the camera smiling. Mouth closed. No dialogue.",
+    "estilo": "",
+    "ya_banco": false,
+    "generico": false,
+    "ruta_banco": null,
+    "t0": 15.03,
+    "dur": 4.07,
+    "cands": [
+     {
+      "ruta": "pitido/ugc/r69-c2_man-touches-ear-thoughtfully.mp4",
+      "score": 0.18,
+      "sig": -0.012,
+      "lex": 0.067,
+      "dur": 6.0,
+      "estilo": "acting",
+      "desc": "Un hombre mayor con camisa de mezclilla se lleva la mano al oído en un sillón desgastado, pasando de la confusión a la tristeza.",
+      "origen": [
+       "r69-c2"
+      ],
+      "t_origen": 23.7,
+      "t_origen_de": "R69-c2 (plano, sin editar)",
+      "lexp": 0.158,
+      "prompt_original": {
+       "fuente": "c2/Man_touches_ear_thoughtfully_20261004174139.mp4",
+       "nanobanana": "ugc, iphone shot. Hombre argentino 70 años, canoso, camisa de jean, sentado en el sillón del living de día, mira la tele con la mano junto a la oreja, resignado. Plano medio de perfil. No mira a cámara. no text.",
+       "veo": "Static camera. He touches his ear and gazes thoughtfully. Mouth closed. No dialogue.",
+       "coinciden": 99,
+       "ref_t0": 23.7,
+       "confianza": "media",
+       "plano": "c2-10",
+       "ref_tramo": [
+        23.7,
+        25.7
+       ],
+       "tanda": "R69",
+       "pieza": "c2"
+      }
+     },
+     {
+      "ruta": "pastillas/genericas/r68-ad1_man-swallowing-pill.mp4",
+      "score": 0.136,
+      "sig": 0.007,
+      "lex": 0.035,
+      "dur": 4.0,
+      "estilo": "acting",
+      "desc": "un hombre con cabello canoso bebe agua de un vaso mientras se toca la sien con dolor en una sala de estar",
+      "origen": [
+       "r68-ad1"
+      ],
+      "t_origen": 23.1,
+      "t_origen_de": "R68/ad1",
+      "lexp": 0.111,
+      "prompt_original": {
+       "fuente": "ad1/b-roll/Man_swallowing_pill_20261001195715.mp4",
+       "nanobanana": "ugc, iphone shot. Hombre argentino 50 años, chomba gris, sentado frente a la mesa de la cocina, resignado y cansado, toma pastillas con un vaso de agua, luz cálida tenue de día. Plano medio. No mira a cámara. no text.",
+       "veo": "Static camera. He swallows the pills and puts the glass down, tired. No dialogue.",
+       "coinciden": 99,
+       "ref_t0": null,
+       "confianza": "media",
+       "plano": "c1-PASTILLAS-COCINA",
+       "ref_tramo": [
+        14.7,
+        19.1
+       ],
+       "tanda": "R68",
+       "pieza": "ad1"
+      }
+     },
+     {
+      "ruta": "pitido/ugc/r68-ad3_man-inserting-hearing-aid.mp4",
+      "score": 0.132,
+      "sig": -0.026,
+      "lex": 0.071,
+      "dur": 6.0,
+      "estilo": "acting",
+      "desc": "Un hombre mayor con cabello y barba gris se ajusta un audífono frente al espejo de un baño.",
+      "origen": [
+       "r68-ad3"
+      ],
+      "t_origen": 13.733,
+      "t_origen_de": "R68/ad3",
+      "lexp": 0.122,
+      "prompt_original": {
+       "fuente": "ad3/Man_inserting_hearing_aid_20261003224932.mp4",
+       "nanobanana": "ugc, iphone shot. Hombre argentino 60 años, pelo gris, camisa clara, de pie en su baño de día con luz clara, serio, se coloca un audífono en el oído frente al espejo. Plano medio. No mira a cámara. no text.",
+       "veo": "Static camera. He fits the hearing aid into his ear and checks it in the mirror. No dialogue.",
+       "coinciden": 99,
+       "ref_t0": null,
+       "confianza": "media",
+       "plano": "c3-14",
+       "ref_tramo": [
+        33.6,
+        34.97
+       ],
+       "tanda": "R68",
+       "pieza": "ad3"
+      }
+     },
+     {
+      "ruta": "alivio/ugc/r69-c2_man-strumming-guitar-calmly.mp4",
+      "score": 0.132,
+      "sig": -0.026,
+      "lex": 0.067,
+      "dur": 6.0,
+      "estilo": "acting",
+      "desc": "un hombre mayor toca la guitarra acústica y sonríe en una sala de estar con un gráfico de un cerebro verde brillante sobre su cabeza",
+      "origen": [
+       "r69-c2"
+      ],
+      "t_origen": 27.4,
+      "t_origen_de": "R69-c2 (plano, sin editar)",
+      "lexp": 0.125,
+      "prompt_original": {
+       "fuente": "c2/Man_strumming_guitar_calmly_20261004174150.mp4",
+       "nanobanana": "ugc, iphone shot. El mismo hombre argentino 70 años, camisa de jean, toca una guitarra sentado en el sofá del living de día con luz cálida, sereno; cerebro verde con su nervio. Plano medio. No mira a cámara. no text.",
+       "veo": "Static camera. He strums the guitar calmly, smiling. No dialogue.",
+       "coinciden": 99,
+       "ref_t0": 27.4,
+       "confianza": "media",
+       "plano": "c2-12",
+       "ref_tramo": [
+        27.4,
+        29.6
+       ],
+       "tanda": "R69",
+       "pieza": "c2"
+      }
+     },
+     {
+      "ruta": "pastillas/genericas/r68-ad3_man-swallowing-pill-with-water.mp4",
+      "score": 0.103,
+      "sig": -0.045,
+      "lex": 0.069,
+      "dur": 6.0,
+      "estilo": "acting",
+      "desc": "Un hombre mayor toma agua y pastillas sentado a una mesa de madera en una cocina.",
+      "origen": [
+       "r68-ad3"
+      ],
+      "t_origen": 11.067,
+      "t_origen_de": "R68/ad3",
+      "lexp": 0.113,
+      "prompt_original": {
+       "fuente": "ad3/Man_swallowing_pill_with_water_20261003224925.mp4",
+       "nanobanana": "ugc, iphone shot. Hombre argentino 55 años, canoso, camisa azul, sentado a la mesa de la cocina, resignado, toma una pastilla con agua, varios frascos sin marca delante, luz cálida de día. Plano medio. No mira a cámara. no text.",
+       "veo": "Static camera. He swallows a pill with a sip of water. No dialogue.",
+       "coinciden": 99,
+       "ref_t0": null,
+       "confianza": "media",
+       "plano": "c3-13",
+       "ref_tramo": [
+        29.23,
+        33.6
+       ],
+       "tanda": "R68",
+       "pieza": "ad3"
+      }
+     },
+     {
+      "ruta": "aislamiento/ugc/adulto__Man_stopping_in_doorway_202608281945.mp4",
+      "score": 0.087,
+      "sig": 0.025,
+      "lex": 0.124,
+      "dur": 4.0,
+      "estilo": "acting",
+      "desc": "Un hombre mayor con gafas y camiseta azul mira de perfil con expresión seria y pensativa desde el umbral de una puerta de madera.",
+      "origen": [
+       "founder-alejo-lejo5",
+       "r51-ad1",
+       "r51-c1"
+      ],
+      "t_origen": null,
+      "t_origen_de": "sin tiempo",
+      "prompt_original": null
+     },
+     {
+      "ruta": "alivio/ugc/adulto-mayor__he_sighs_and_lowers__1783638749008.mp4",
+      "score": 0.021,
+      "sig": -0.019,
+      "lex": 0.081,
+      "dur": 6.0,
+      "estilo": "acting",
+      "desc": "Un hombre de mediana edad está sentado en un sillón orejero en su sala de estar, tocándose la sien con expresión de dolor o frustración.",
+      "origen": [
+       "r31-c1",
+       "r64-c1"
+      ],
+      "t_origen": null,
+      "t_origen_de": "sin tiempo",
+      "prompt_original": null
+     },
+     {
+      "ruta": "alivio/ugc/adulto-mayor__he_sighs_and_lowers__1783638692545.mp4",
+      "score": -0.01,
+      "sig": -0.041,
+      "lex": 0.064,
+      "dur": 6.0,
+      "estilo": "acting",
+      "desc": "Un hombre mayor con camisa a cuadros descansa apoyando su cabeza sobre una mano en un sillón, mostrando signos de cansancio o frustración.",
+      "origen": [
+       "r54b-ad14",
+       "r54b-c14",
+       "r64-c1"
+      ],
+      "t_origen": null,
+      "t_origen_de": "sin tiempo",
+      "prompt_original": null
+     },
+     {
+      "ruta": "alivio/ugc/adulto-mayor__Persona_mayor_agilidad_mental_202606031848 (1).mp4",
+      "score": -0.024,
+      "sig": -0.054,
+      "lex": 0.061,
+      "dur": 6.0,
+      "estilo": "acting",
+      "desc": "Un hombre anciano con anteojos utiliza concentrado una computadora portátil en el escritorio de su casa.",
+      "origen": [
+       "r31-c11"
+      ],
+      "t_origen": null,
+      "t_origen_de": "sin tiempo",
+      "prompt_original": null
+     },
+     {
+      "ruta": "aislamiento/ugc/adulto-mayor__Plano_detalle_de_dos_1783416385743.mp4",
+      "score": -0.028,
+      "sig": -0.073,
+      "lex": 0.091,
+      "dur": 6.0,
+      "estilo": "acting",
+      "desc": "Las manos de una pareja de adultos mayores gesticulan y señalan una taza de café sobre una mesa de madera.",
+      "origen": [
+       "r29-c6",
+       "r32-ad6",
+       "r32-c6"
+      ],
+      "t_origen": null,
+      "t_origen_de": "sin tiempo",
+      "prompt_original": null
+     },
+     {
+      "ruta": "aislamiento/ugc/Plano_detalle_de_dos_1783417430237.mp4",
+      "score": -0.061,
+      "sig": -0.076,
+      "lex": 0.03,
+      "dur": 6.0,
+      "estilo": "acting",
+      "desc": "Una familia comparte una cena en una mesa rústica, con el primer plano enfocado en una mano con uñas azules usando un tenedor para comer pollo de su plato.",
+      "origen": [
+       "r27-c11"
+      ],
+      "t_origen": null,
+      "t_origen_de": "sin tiempo",
+      "prompt_original": null
+     }
+    ],
+    "ya_usados": [],
+    "sin_desc": 377,
+    "rechazos": {
+     "cuarentena: quieto": 68,
+     "estilo producto ≠ acting": 53,
+     "cuarentena: noche": 48,
+     "estilo": 35,
+     "texto visible": 32
+    }
+   },
+   {
+    "id": "c3-clip07",
+    "pieza": 3,
+    "fuente": "vo",
+    "titulo": "07 · el frasco en la mano, en el living",
+    "etq": "TEXTO 5",
+    "head": "— **VIDEO** · ref 19,10-23,17 s · estilo ref: filmado por otro, el mismo hombre en el living, de frente, mira a cámara, muy feliz, con el parche y el sobre (acá el frasco) · TEXTO EN PANTALLA: «Tocá el botón de MÁS INFORMACIÓN y conseguí el tuyo.» (y≈0,69)",
+    "tramo": [
+     19.1,
+     23.17
+    ],
+    "tipo": "VID",
+    "texto": "07 · el frasco en la mano, en el living filmado por otro, el mismo hombre en el living, de frente, mira a cámara, muy feliz, con el parche y el sobre (acá el frasco)  ugc, iphone shot. El mismo hombre argentino 65 años, calvo, polo azul oscuro, de pie en el living, mira a cámara, muy feliz; sostiene un frasco de gotero Mentra cerrado junto al pecho. Luz de día. Plano medio.",
+    "veo": "Static camera. He holds up the Mentra bottle and laughs softly at the camera. Mouth closed. No dialogue.",
+    "estilo": "",
+    "ya_banco": false,
+    "generico": false,
+    "ruta_banco": null,
+    "t0": 19.1,
+    "dur": 4.07,
+    "cands": [
+     {
+      "ruta": "pastillas/genericas/r68-ad1_man-swallowing-pill.mp4",
+      "score": 0.272,
+      "sig": 0.096,
+      "lex": 0.107,
+      "dur": 4.0,
+      "estilo": "acting",
+      "desc": "un hombre con cabello canoso bebe agua de un vaso mientras se toca la sien con dolor en una sala de estar",
+      "origen": [
+       "r68-ad1"
+      ],
+      "t_origen": 23.1,
+      "t_origen_de": "R68/ad1",
+      "lexp": 0.123,
+      "prompt_original": {
+       "fuente": "ad1/b-roll/Man_swallowing_pill_20261001195715.mp4",
+       "nanobanana": "ugc, iphone shot. Hombre argentino 50 años, chomba gris, sentado frente a la mesa de la cocina, resignado y cansado, toma pastillas con un vaso de agua, luz cálida tenue de día. Plano medio. No mira a cámara. no text.",
+       "veo": "Static camera. He swallows the pills and puts the glass down, tired. No dialogue.",
+       "coinciden": 99,
+       "ref_t0": null,
+       "confianza": "media",
+       "plano": "c1-PASTILLAS-COCINA",
+       "ref_tramo": [
+        14.7,
+        19.1
+       ],
+       "tanda": "R68",
+       "pieza": "ad1"
+      }
+     }
+    ],
+    "ya_usados": [],
+    "sin_desc": 377,
+    "rechazos": {
+     "cuarentena: quieto": 68,
+     "estilo producto ≠ acting": 53,
+     "cuarentena: noche": 48,
+     "estilo": 35,
+     "texto visible": 32
+    },
+    "auto": "pastillas/genericas/r68-ad1_man-swallowing-pill.mp4"
+   },
+   {
+    "id": "c3-clip08",
+    "pieza": 3,
+    "fuente": "vo",
+    "titulo": "08 · placa final con el producto (endcard)",
+    "etq": "TEXTO 6",
+    "head": "— **IMAGEN fija** · ref 23,17-30,90 s (7,7 s) · estilo ref: endcard ANIMADA — placa de diseño gráfico sobre bosque (fondo quieto; se mueven los textos y el producto) · TEXTOS ADENTRO DE LA PLACA (cliente): «Recuperá tu silencio · 60 días · 2x1 · Envío gratis» + el CTA «Tocá el botón de MÁS INFORMACIÓN». El botón «Pídelo en Floravance.com» de la ref NO va.",
+    "tramo": [
+     23.17,
+     30.9
+    ],
+    "tipo": "IMG",
+    "texto": "08 · placa final con el producto (endcard) endcard ANIMADA — placa de diseño gráfico sobre bosque (fondo quieto; se mueven los textos y el producto)  Placa de diseño gráfico 9:16: claro de bosque con helechos y luz de mañana; abajo, dos frascos de gotero Mentra cerrados sobre musgo. Arriba título dorado «Recuperá tu silencio»; lista con checks «60 días», «2x1», «Envío gratis»; al pie píldora blanca con una mano «Tocá el botón de MÁS INFORMACIÓN», sin las comillas. TEXTO SIEMPRE EN ESPAÑOL, exactamente esos textos, sin reemplazar ninguna palabra.",
+    "veo": "",
+    "estilo": "",
+    "ya_banco": false,
+    "generico": false,
+    "ruta_banco": null,
+    "t0": 23.17,
+    "dur": 7.73
+   }
+  ],
+  "video": 30.9,
+  "dur_voz": 0.0,
+  "ref": 30.9,
+  "modo": "línea de tiempo de la ref",
+  "escala": 1.0,
+  "auto_pct": 13.2
+ },
+ "4": {
+  "planos": [
+   {
+    "id": "c4-clip01",
+    "pieza": 4,
+    "fuente": "vo",
+    "titulo": "01 · el médico con la banda de luz roja y el frasco",
+    "etq": "TEXTO 1",
+    "head": "— **VIDEO** · ref 0,00-5,07 s · estilo ref: filmado por otro, médico con anteojos, bata y estetoscopio, de frente, mira a cámara, serio → sonrisa leve; sostiene una banda LED roja frente a cámara (la aparta ~2,7 s) y acerca el producto (acá el frasco), toma continua · TEXTO EN PANTALLA: «“Me dijeron que tenía que aprender a vivir con mi zumbido en el oído.”» (AMARILLO, abajo)",
+    "tramo": [
+     0.0,
+     5.07
+    ],
+    "tipo": "VID",
+    "texto": "01 · el médico con la banda de luz roja y el frasco filmado por otro, médico con anteojos, bata y estetoscopio, de frente, mira a cámara, serio → sonrisa leve; sostiene una banda LED roja frente a cámara (la aparta ~2,7 s) y acerca el producto (acá el frasco), toma continua  ugc, iphone shot. Médico argentino 60 años, anteojos, bata blanca y estetoscopio, de pie en su consultorio, mira a cámara, serio; sostiene una banda de luz roja frente al lente y un frasco de gotero Mentra cerrado. Plano medio.",
+    "veo": "Static camera. He moves the red light band aside and brings the Mentra bottle close to the lens, with a slight smile. Mouth closed. No dialogue.",
+    "estilo": "",
+    "ya_banco": false,
+    "generico": false,
+    "ruta_banco": null,
+    "t0": 0.0,
+    "dur": 5.07
+   },
+   {
+    "id": "c4-clip02a",
+    "pieza": 4,
+    "fuente": "vo",
+    "titulo": "02a · el gotero junto al mentón (arriba del split)",
+    "etq": "SIN TEXTO",
+    "head": "— **VIDEO** · ref 5,07-9,10 s · estilo ref: mitad de ARRIBA, una mano pega el parche detrás de la oreja (acá: hombre de perfil con el gotero afuera junto al mentón, boca cerrada, nada se aplica)",
+    "tramo": [
+     5.07,
+     9.1
+    ],
+    "tipo": "VID",
+    "texto": "02a · el gotero junto al mentón (arriba del split) mitad de ARRIBA, una mano pega el parche detrás de la oreja (acá: hombre de perfil con el gotero afuera junto al mentón, boca cerrada, nada se aplica) ugc, iphone shot. Close-up de perfil de un hombre argentino 58 años, barba canosa, sentado, sereno, no mira a cámara; sostiene el gotero de un frasco de gotero Mentra con líquido rosa junto al mentón, boca cerrada. Fondo crema.",
+    "veo": "Static camera. He holds the dropper still near his chin, mouth closed, no drops falling. No dialogue.",
+    "estilo": "",
+    "ya_banco": false,
+    "generico": false,
+    "ruta_banco": null,
+    "t0": 5.07,
+    "dur": 4.03
+   },
+   {
+    "id": "c4-clip02b",
+    "pieza": 4,
+    "fuente": "vo",
+    "titulo": "02b · el oído de naranja a verde (abajo del split)",
+    "etq": "SIN TEXTO",
+    "head": "— **VIDEO** · ref 5,07-9,10 s · estilo ref: render 3d médico, mitad de ABAJO: corte anatómico, el nervio pasa de naranja a VERDE hacia 7,9 s",
+    "tramo": [
+     5.07,
+     9.1
+    ],
+    "tipo": "VID",
+    "texto": "02b · el oído de naranja a verde (abajo del split) render 3d médico, mitad de ABAJO: corte anatómico, el nervio pasa de naranja a VERDE hacia 7,9 s Render 3D médico realista del oído en corte, la cóclea y el nervio auditivo inflamados en naranja, fondo gris azulado. Sin texto.",
+    "veo": "Static camera. The orange inflamed cochlea and nerve slowly turn healthy green. No text, no dialogue.",
+    "estilo": "",
+    "ya_banco": false,
+    "generico": false,
+    "ruta_banco": null,
+    "t0": 5.07,
+    "dur": 4.03
+   },
+   {
+    "id": "c4-clip03",
+    "pieza": 4,
+    "fuente": "vo",
+    "titulo": "03 · la sangre llega a la cóclea (3D)",
+    "etq": "TEXTO 2",
+    "head": "— **VIDEO** · ref 9,10-12,37 s · estilo ref: render 3d médico, oreja y cuello en anatomía azul, partículas doradas hacia la cóclea en espiral (en la ref desde un parche celeste: acá por los vasos) · TEXTO EN PANTALLA: «Trabaja el riego del oído, de donde nace el zumbido.» (en la ref este plano no lleva texto)",
+    "tramo": [
+     9.1,
+     12.37
+    ],
+    "tipo": "VID",
+    "texto": "03 · la sangre llega a la cóclea (3D) render 3d médico, oreja y cuello en anatomía azul, partículas doradas hacia la cóclea en espiral (en la ref desde un parche celeste: acá por los vasos)  Render 3D médico realista: oreja y cuello en anatomía azul translúcida, partículas doradas que viajan por los vasos hacia la cóclea en espiral, fondo azul oscuro. Sin texto.",
+    "veo": "Slow push-in as golden particles travel through the vessels and swirl into the cochlea. No text, no dialogue.",
+    "estilo": "",
+    "ya_banco": false,
+    "generico": false,
+    "ruta_banco": null,
+    "t0": 9.1,
+    "dur": 3.27
+   },
+   {
+    "id": "c4-clip04",
+    "pieza": 4,
+    "fuente": "vo",
+    "titulo": "04 · la pareja duerme abrazada, vista desde arriba (siesta)",
+    "etq": "TEXTO 3",
+    "head": "— **VIDEO** · ref 12,37-17,43 s · estilo ref: filmado por otro, pareja mayor durmiendo abrazada, plano desde arriba, serenos (en la ref de noche: acá siesta de día) · TEXTO EN PANTALLA: «¿Te imaginás noches más tranquilas? · Con el pitido más bajo · Simplemente CALMA.» (arriba, y≈0,26)",
+    "tramo": [
+     12.37,
+     17.43
+    ],
+    "tipo": "VID",
+    "texto": "04 · la pareja duerme abrazada, vista desde arriba (siesta) filmado por otro, pareja mayor durmiendo abrazada, plano desde arriba, serenos (en la ref de noche: acá siesta de día)  ugc, iphone shot. Pareja argentina de 70 años acostada, dormida abrazada, plácidos, ojos cerrados, no miran a cámara; siesta de día, sábanas blancas, luz suave. Plano cenital desde arriba de la cama. no text.",
+    "veo": "Static overhead camera. The couple sleeps peacefully, breathing slowly. No dialogue.",
+    "estilo": "",
+    "ya_banco": false,
+    "generico": false,
+    "ruta_banco": null,
+    "t0": 12.37,
+    "dur": 5.06
+   },
+   {
+    "id": "c4-clip05",
+    "pieza": 4,
+    "fuente": "vo",
+    "titulo": "05 · placa final con el producto (endcard)",
+    "etq": "TEXTO 4",
+    "head": "— **IMAGEN fija** · ref 17,43-25,10 s (7,7 s) · estilo ref: endcard ANIMADA (igual que G9) — placa de diseño gráfico sobre bosque · TEXTOS ADENTRO DE LA PLACA (cliente): «Recuperá tu silencio · 60 días · 2x1 · Envío gratis» + el CTA «Tocá el botón de MÁS INFORMACIÓN». El botón «Pídelo en Floravance.com» de la ref NO va.",
+    "tramo": [
+     17.43,
+     25.1
+    ],
+    "tipo": "IMG",
+    "texto": "05 · placa final con el producto (endcard) endcard ANIMADA (igual que G9) — placa de diseño gráfico sobre bosque  Placa de diseño gráfico 9:16: bosque de pinos con luz dorada de tarde; abajo, un frasco de gotero Mentra cerrado sobre musgo. Arriba título dorado «Recuperá tu silencio»; lista con checks «60 días», «2x1», «Envío gratis»; al pie píldora blanca con una mano «Tocá el botón de MÁS INFORMACIÓN», sin las comillas. TEXTO SIEMPRE EN ESPAÑOL, exactamente esos textos, sin reemplazar ninguna palabra.",
+    "veo": "",
+    "estilo": "",
+    "ya_banco": false,
+    "generico": false,
+    "ruta_banco": null,
+    "t0": 17.43,
+    "dur": 7.67
+   }
+  ],
+  "video": 25.1,
+  "dur_voz": 0.0,
+  "ref": 25.1,
+  "modo": "línea de tiempo de la ref",
+  "escala": 1.0,
+  "auto_pct": 0.0
+ },
+ "5": {
+  "planos": [
+   {
+    "id": "c5-clip01",
+    "pieza": 5,
+    "fuente": "vo",
+    "titulo": "01 · el médico examina el frasco",
+    "etq": "TEXTO 1",
+    "head": "— **VIDEO** · ref 0,00-4,53 s · estilo ref: filmado por otro, médico con bata y estetoscopio, de pie, mira hacia abajo lo que tiene en las manos, póster de anatomía del oído detrás, luz fría de consultorio · TEXTO EN PANTALLA: «Pensé que mi zumbido en el oído sería para siempre…» (y≈0,64)",
+    "tramo": [
+     0.0,
+     4.53
+    ],
+    "tipo": "VID",
+    "texto": "01 · el médico examina el frasco filmado por otro, médico con bata y estetoscopio, de pie, mira hacia abajo lo que tiene en las manos, póster de anatomía del oído detrás, luz fría de consultorio  ugc, iphone shot. Médico argentino 50 años, barba prolija, bata blanca y estetoscopio, de pie ante un póster del oído, mira hacia abajo, concentrado, no mira a cámara; examina un frasco de gotero Mentra en sus manos. Plano medio.",
+    "veo": "Static camera. He turns the Mentra bottle in his hands, reading the label, focused. Mouth closed. No dialogue.",
+    "estilo": "",
+    "ya_banco": false,
+    "generico": false,
+    "ruta_banco": null,
+    "t0": 0.0,
+    "dur": 4.53
+   },
+   {
+    "id": "c5-clip02",
+    "pieza": 5,
+    "fuente": "vo",
+    "titulo": "02 · el médico le muestra el frasco al paciente en la camilla",
+    "etq": "SIN TEXTO",
+    "head": "— **VIDEO** · ref 4,53-8,37 s · estilo ref: filmado por otro, el médico con guantes azules coloca un parche detrás de la oreja de un paciente ~42 recostado de perfil en el consultorio (acá NO se coloca nada: le muestra el frasco). Sin texto: el «Un parche al día detrás de la oreja» de la ref no pasa.",
+    "tramo": [
+     4.53,
+     8.37
+    ],
+    "tipo": "VID",
+    "texto": "02 · el médico le muestra el frasco al paciente en la camilla filmado por otro, el médico con guantes azules coloca un parche detrás de la oreja de un paciente ~42 recostado de perfil en el consultorio (acá NO se coloca nada: le muestra el frasco). Sin texto: el «Un parche al día detrás de la oreja» de la ref no pasa. ugc, iphone shot. El mismo médico argentino 50 años, guantes azules, de pie junto a un paciente acostado de perfil en la camilla; le muestra un frasco de gotero Mentra, atento; el paciente, tranquilo, no mira a cámara. Plano medio.",
+    "veo": "Static camera. The doctor shows the Mentra bottle to the patient, who nods calmly. No dialogue.",
+    "estilo": "",
+    "ya_banco": false,
+    "generico": false,
+    "ruta_banco": null,
+    "t0": 4.53,
+    "dur": 3.84
+   },
+   {
+    "id": "c5-clip03",
+    "pieza": 5,
+    "fuente": "vo",
+    "titulo": "03 · las gotas debajo de la lengua pasan a la sangre (3D)",
+    "etq": "TEXTO 2",
+    "head": "— **VIDEO** · ref 8,37-11,10 s · estilo ref: render 3d médico, un parche emite partículas brillantes que atraviesan las capas de la piel (acá: las gotas debajo de la lengua atraviesan la mucosa hacia la sangre) · TEXTO EN PANTALLA: «Absorción sublingual: entra directo a la sangre.» (cajas naranjas por palabra)",
+    "tramo": [
+     8.37,
+     11.1
+    ],
+    "tipo": "VID",
+    "texto": "03 · las gotas debajo de la lengua pasan a la sangre (3D) render 3d médico, un parche emite partículas brillantes que atraviesan las capas de la piel (acá: las gotas debajo de la lengua atraviesan la mucosa hacia la sangre)  Render 3D médico realista en corte: gotas rosadas debajo de la lengua que atraviesan la mucosa y entran a los vasos sanguíneos como partículas brillantes, fondo azul oscuro. Sin texto.",
+    "veo": "Slow push-in as the pink drops seep through the tissue under the tongue and glowing particles enter the blood vessels. No text, no dialogue.",
+    "estilo": "",
+    "ya_banco": false,
+    "generico": false,
+    "ruta_banco": null,
+    "t0": 8.37,
+    "dur": 2.73
+   },
+   {
+    "id": "c5-clip04",
+    "pieza": 5,
+    "fuente": "vo",
+    "titulo": "04 · la sangre lleva los activos (3D)",
+    "etq": "TEXTO 2",
+    "head": "— **BANCO** · ref 11,10-13,40 s · estilo ref: render 3d médico, glóbulos rojos y partículas luminosas circulando dentro de un vaso sanguíneo (el texto 2 sigue encima)",
+    "tramo": [
+     11.1,
+     13.4
+    ],
+    "tipo": "BANCO",
+    "texto": "04 · la sangre lleva los activos (3D) render 3d médico, glóbulos rojos y partículas luminosas circulando dentro de un vaso sanguíneo (el texto 2 sigue encima)",
+    "veo": "",
+    "estilo": "",
+    "ya_banco": true,
+    "generico": false,
+    "ruta_banco": "oido/circulacion/r64-c7_particulas-a-la-coclea.mp4",
+    "t0": 11.1,
+    "dur": 2.3
+   },
+   {
+    "id": "c5-clip05",
+    "pieza": 5,
+    "fuente": "vo",
+    "titulo": "05 · la sangre llega al oído (3D)",
+    "etq": "TEXTO 3",
+    "head": "— **VIDEO** · ref 13,40-17,47 s · estilo ref: render 3d médico, cabeza transparente de perfil con el oído interno y los nervios, un flujo luminoso que nace en un parche detrás de la oreja (acá sube por los vasos del cuello) · TEXTO EN PANTALLA: «Trabaja el riego del oído, de donde nace el zumbido.» (en la ref este tramo no tiene cartel)",
+    "tramo": [
+     13.4,
+     17.47
+    ],
+    "tipo": "VID",
+    "texto": "05 · la sangre llega al oído (3D) render 3d médico, cabeza transparente de perfil con el oído interno y los nervios, un flujo luminoso que nace en un parche detrás de la oreja (acá sube por los vasos del cuello)  Render 3D médico realista: cabeza transparente de perfil con el oído interno y el nervio auditivo, un flujo de luz dorada que sube por los vasos del cuello hasta el oído, fondo azul. Sin texto.",
+    "veo": "Slow push-in as the golden light flows up the neck vessels and fills the inner ear. No text, no dialogue.",
+    "estilo": "",
+    "ya_banco": false,
+    "generico": false,
+    "ruta_banco": null,
+    "t0": 13.4,
+    "dur": 4.07,
+    "cands": [
+     {
+      "ruta": "oido/circulacion/r66-c3_blood-vessels-lighting-up.mp4",
+      "score": 0.535,
+      "sig": 0.087,
+      "lex": 0.161,
+      "dur": 6.0,
+      "estilo": "3d-limpio-esquema",
+      "desc": "Una animación 3D del oído interno con una hoja de ginkgo que flota y sale del encuadre hacia la derecha.",
+      "origen": [
+       "r66-c3"
+      ],
+      "t_origen": 17.433,
+      "t_origen_de": "R66/c3",
+      "lexp": 0.367,
+      "prompt_original": {
+       "fuente": "c3/Blood_vessels_lighting_up_20260927004222.mp4",
+       "nanobanana": "Close-up del oído interno translúcido con sus vasos finos iluminándose en rojo a medida que entra la sangre; una hoja de ginkgo dorada flota al costado. Nadie en cuadro. Render 3D médico vertical 9:16, fondo azul liso. Sin texto.",
+       "veo": "Slow push-in while blood flow lights up the thin vessels one by one. No text, no dialogue.",
+       "coinciden": 99,
+       "ref_t0": null,
+       "confianza": "media",
+       "plano": "c3-07",
+       "ref_tramo": null,
+       "tanda": "R66",
+       "pieza": "c3"
+      }
+     },
+     {
+      "ruta": "oido/cerebro-nervio/r68-ad7_rainbow-trail-rises-to-brain.mp4",
+      "score": 0.516,
+      "sig": 0.098,
+      "lex": 0.158,
+      "dur": 6.0,
+      "estilo": "3d-limpio-esquema",
+      "desc": "Una animación 3D de un perfil humano transparente donde una energía brillante recorre el cerebro y la médula espinal, culminando en una explosión de partículas luminosas ",
+      "origen": [
+       "r68-ad7"
+      ],
+      "t_origen": null,
+      "t_origen_de": "sin tiempo",
+      "lexp": 0.339,
+      "prompt_original": {
+       "fuente": "ad7/Rainbow_trail_rises_to_brain_20261004004745.mp4",
+       "nanobanana": "Render 3D médico realista de una cabeza transparente de perfil con el cerebro iluminado y una estela de luz de colores que sube por el cuello hasta el oído, fondo violeta degradado oscuro. Sin texto.",
+       "veo": "Static camera. The rainbow trail rises along the neck to the ear and the brain sparkles. No dialogue.",
+       "coinciden": 99,
+       "ref_t0": null,
+       "confianza": "media",
+       "plano": "c7-P04-3D-NERVIO",
+       "ref_tramo": [
+        7.97,
+        11.13
+       ],
+       "tanda": "R68",
+       "pieza": "ad7"
+      }
+     },
+     {
+      "ruta": "otros/varios/r67-c6_8asd.mp4",
+      "score": 0.458,
+      "sig": 0.066,
+      "lex": 0.215,
+      "dur": 6.016,
+      "estilo": "3d-limpio-esquema",
+      "desc": "Una animación 3D macro de un oído humano donde una forma de 'C' verde brillante emite una red de ramificaciones luminosas que se extienden por el tejido interno.",
+      "origen": [
+       "r67-c6"
+      ],
+      "t_origen": 26.1,
+      "t_origen_de": "R67/c6",
+      "lexp": 0.284,
+      "prompt_original": {
+       "fuente": "c6/8asd.mp4",
+       "nanobanana": "Close-up 3D anatómico del oído con un anillo verde brillante en los vasos que se abren. Render 3D médico vertical 9:16, fondo oscuro liso. Nadie en cuadro. Sin texto.",
+       "veo": "Slow push-in as the green ring brightens and the vessels open. No text, no dialogue.",
+       "coinciden": 99,
+       "ref_t0": null,
+       "confianza": "alta",
+       "plano": "c6-08",
+       "ref_tramo": null,
+       "tanda": "R67",
+       "pieza": "c6"
+      }
+     },
+     {
+      "ruta": "oido/cerebro-nervio/r66-c3_blue-glow-travels-along-nerve.mp4",
+      "score": 0.423,
+      "sig": 0.106,
+      "lex": 0.12,
+      "dur": 6.0,
+      "estilo": "3d-limpio-esquema",
+      "desc": "Una animación médica en 3D muestra impulsos eléctricos azules viajando a través del nervio auditivo desde la cóclea hacia el tronco encefálico.",
+      "origen": [
+       "r66-c3"
+      ],
+      "t_origen": 27.2,
+      "t_origen_de": "R66/c3",
+      "lexp": 0.258,
+      "prompt_original": {
+       "fuente": "c3/Blue_glow_travels_along_nerve_20260927004324.mp4",
+       "nanobanana": "Close-up del nervio auditivo translúcido que va del oído al cerebro, recubierto por un brillo azul que lo protege. Nadie en cuadro. Render 3D médico vertical 9:16, fondo azul liso. Sin texto.",
+       "veo": "Slow tracking along the nerve as a calm blue glow travels toward the brain. No text, no dialogue.",
+       "coinciden": 99,
+       "ref_t0": null,
+       "confianza": "media",
+       "plano": "c3-09",
+       "ref_tramo": null,
+       "tanda": "R66",
+       "pieza": "c3"
+      }
+     },
+     {
+      "ruta": "otros/varios/r66-c3_red-wave-thickens-slowly.mp4",
+      "score": 0.412,
+      "sig": 0.079,
+      "lex": 0.116,
+      "dur": 6.0,
+      "estilo": "3d-limpio-esquema",
+      "desc": "Una animación médica en 3D de la cóclea y los canales semicirculares donde una onda de energía roja recorre la espiral interna.",
+      "origen": [
+       "r66-c3"
+      ],
+      "t_origen": 14.6,
+      "t_origen_de": "R66/c3",
+      "lexp": 0.274,
+      "prompt_original": {
+       "fuente": "c3/Red_wave_thickens_slowly_20260927004100.mp4",
+       "nanobanana": "Primer plano del oído interno translúcido con una onda roja fija que se vuelve más gruesa. Nadie en cuadro. Render 3D médico vertical 9:16. Sin texto.",
+       "veo": "Slow push-in as the red wave thickens. No text, no dialogue.",
+       "coinciden": 99,
+       "ref_t0": null,
+       "confianza": "media",
+       "plano": "c3-06",
+       "ref_tramo": null,
+       "tanda": "R66",
+       "pieza": "c3"
+      }
+     },
+     {
+      "ruta": "alivio/3d/r64-c4_cabeza-nervio-cian-calmo.mp4",
+      "score": 0.39,
+      "sig": 0.103,
+      "lex": 0.206,
+      "dur": 5.0,
+      "estilo": "3d-limpio-esquema",
+      "desc": "Animación 3D de un modelo anatómico de cabeza humana de perfil, donde se iluminan de forma pulsante los nervios faciales y auditivos en color azul brillante.",
+      "origen": [
+       "r64-c4"
+      ],
+      "t_origen": 40.667,
+      "t_origen_de": "R64/c4",
+      "lexp": 0.184,
+      "prompt_original": {
+       "fuente": "c4/src/p15_cabeza_nervio_cian.mp4",
+       "nanobanana": "Sobre «CABEZA-3D»: el nervio del oído al cerebro ahora brilla cian, calmo, sin chispas. Mismo encuadre, mismo fondo, misma luz.",
+       "veo": "Slow push-in toward the ear. Soft cyan pulses travel calmly from the ear up into the brain. Silent b-roll, no dialogue.",
+       "coinciden": 99,
+       "ref_t0": null,
+       "confianza": "alta",
+       "plano": "c4-p15",
+       "ref_tramo": [
+        46.0,
+        51.0
+       ],
+       "tanda": "R64",
+       "pieza": "c4"
+      }
+     },
+     {
+      "ruta": "otros/varios/r67-c6_6asd.mp4",
+      "score": 0.344,
+      "sig": 0.077,
+      "lex": 0.091,
+      "dur": 6.016,
+      "estilo": "3d-limpio-esquema",
+      "desc": "Un modelo anatómico 3D de la cabeza humana realiza un acercamiento progresivo hacia la articulación temporomandibular y los músculos de la mandíbula resaltados en rojo pa",
+      "origen": [
+       "r67-c6"
+      ],
+      "t_origen": 18.567,
+      "t_origen_de": "R67/c6",
+      "lexp": 0.221,
+      "prompt_original": {
+       "fuente": "c6/6asd.mp4",
+       "nanobanana": "Close-up 3D anatómico del oído y la mandíbula, la zona tensa en rojo. Render 3D médico vertical 9:16, fondo oscuro liso. Nadie en cuadro. Sin texto.",
+       "veo": "Slow push-in toward the tense red area. No text, no dialogue.",
+       "coinciden": 99,
+       "ref_t0": null,
+       "confianza": "alta",
+       "plano": "c6-06",
+       "ref_tramo": null,
+       "tanda": "R67",
+       "pieza": "c6"
+      }
+     },
+     {
+      "ruta": "oido/cerebro-nervio/r68-ad3_woman-types-with-holographic-brain.mp4",
+      "score": 0.338,
+      "sig": 0.041,
+      "lex": 0.17,
+      "dur": 6.0,
+      "estilo": "3d-limpio-esquema",
+      "desc": "una mujer con camisa azul escribe en una laptop en una oficina con un gráfico 3D de un cerebro verde superpuesto en su cabeza",
+      "origen": [
+       "r68-ad3"
+      ],
+      "t_origen": 50.867,
+      "t_origen_de": "R68/ad3",
+      "lexp": 0.212,
+      "prompt_original": {
+       "fuente": "ad3/Woman_types_with_holographic_brain_20261003225455.mp4",
+       "nanobanana": "ugc, iphone shot. Mujer argentina 35 años, coleta, blusa celeste, sentada de perfil tipeando en una laptop, oficina luminosa de día, relajada; cerebro y nervio verdes holográficos sobre cabeza y cuello. Plano medio. No mira a cámara. no text.",
+       "veo": "Static camera. She types calmly, the green holographic brain glows softly. No dialogue.",
+       "coinciden": 99,
+       "ref_t0": null,
+       "confianza": "media",
+       "plano": "c3-37",
+       "ref_tramo": [
+        110.07,
+        112.07
+       ],
+       "tanda": "R68",
+       "pieza": "ad3"
+      }
+     },
+     {
+      "ruta": "otros/varios/r66-c3_particles-dissolve-and-fade.mp4",
+      "score": 0.327,
+      "sig": 0.079,
+      "lex": 0.034,
+      "dur": 6.0,
+      "estilo": "3d-limpio-esquema",
+      "desc": "una sección transversal anatómica en 3D muestra partículas blancas descendiendo por el esófago hacia el estómago donde hay cápsulas.",
+      "origen": [
+       "r66-c3"
+      ],
+      "t_origen": 12.0,
+      "t_origen_de": "R66/c3",
+      "lexp": 0.231,
+      "prompt_original": {
+       "fuente": "c3/Particles_dissolve_and_fade_20260927004056.mp4",
+       "nanobanana": "Corte 3D anatómico en plano medio: cápsulas que se deshacen en el estómago y apenas un hilo de partículas sube hasta el oído. Nadie en cuadro. Render 3D médico vertical 9:16, fondo azul liso. Sin texto.",
+       "veo": "Static camera. Particles dissolve and fade before reaching the ear. No text, no dialogue.",
+       "coinciden": 99,
+       "ref_t0": null,
+       "confianza": "media",
+       "plano": "c3-05",
+       "ref_tramo": null,
+       "tanda": "R66",
+       "pieza": "c3"
+      }
+     },
+     {
+      "ruta": "pitido/3d/r68-ad1_man-touches-glowing-ear.mp4",
+      "score": 0.325,
+      "sig": 0.091,
+      "lex": 0.127,
+      "dur": 4.0,
+      "estilo": "3d-limpio-esquema",
+      "desc": "Un hombre de perfil muestra un dolor intenso en el oído, indicado por un resplandor rojo y una expresión de dolor facial, en una animación médica 3D.",
+      "origen": [
+       "r68-ad1"
+      ],
+      "t_origen": 30.166666666666668,
+      "t_origen_de": "R68/ad1",
+      "lexp": 0.171,
+      "prompt_original": {
+       "fuente": "ad1/b-roll/Man_touches_glowing_ear_20261001195727.mp4",
+       "nanobanana": "3D render médico realista de un hombre de 50 años de pie y de perfil, sostiene la mano contra la oreja, el oído iluminado en rojo, fondo celeste liso. Plano medio. No mira a cámara. Sin texto.",
+       "veo": "Static camera. He winces and touches his ear, the red glow pulses. No dialogue.",
+       "coinciden": 99,
+       "ref_t0": null,
+       "confianza": "media",
+       "plano": "c1-3D-DOLOR-OIDO",
+       "ref_tramo": [
+        40.9,
+        44.8
+       ],
+       "tanda": "R68",
+       "pieza": "ad1"
+      }
+     },
+     {
+      "ruta": "pitido/ugc/r68-ad2_man-with-ear-pathway-highlighted.mp4",
+      "score": 0.286,
+      "sig": 0.099,
+      "lex": 0.152,
+      "dur": 4.0,
+      "estilo": "3d-limpio-esquema",
+      "desc": "Un hombre de perfil con una animación 3D de vías neuronales y actividad cerebral brillante en color naranja sobre un fondo azul.",
+      "origen": [
+       "r68-ad2"
+      ],
+      "t_origen": 20.4,
+      "t_origen_de": "R68/ad2",
+      "lexp": 0.111,
+      "prompt_original": {
+       "fuente": "ad2/Man_with_ear_pathway_highlighted_20261001204840.mp4",
+       "nanobanana": "3D render médico realista de un hombre argentino de pie y de perfil, torso desnudo, fondo turquesa liso; recorrido del oído al cerebro resaltado en naranja brillante. Plano medio. Mira hacia adelante. Sin texto.",
+       "veo": "Static camera. The orange glow travels slowly from the ear up to the brain and softens. No dialogue.",
+       "coinciden": 99,
+       "ref_t0": null,
+       "confianza": "media",
+       "plano": "c2-06",
+       "ref_tramo": [
+        15.7,
+        18.3
+       ],
+       "tanda": "R68",
+       "pieza": "ad2"
+      }
+     },
+     {
+      "ruta": "otros/varios/r66-c3_leaves-circle-red-waves.mp4",
+      "score": 0.28,
+      "sig": 0.088,
+      "lex": 0.081,
+      "dur": 6.0,
+      "estilo": "3d-limpio-esquema",
+      "desc": "una representación 3D de un cuerpo humano transparente donde una onda de energía roja en la cabeza se transforma en destellos blancos rodeados de un halo de hojas y flore",
+      "origen": [
+       "r66-c3"
+      ],
+      "t_origen": 21.567,
+      "t_origen_de": "R66/c3",
+      "lexp": 0.151,
+      "prompt_original": {
+       "fuente": "c3/Leaves_circle_red_waves_20260927004309.mp4",
+       "nanobanana": "La misma figura translúcida de pie en plano medio, con los hombros relajados; hojas de melisa verdes giran alrededor de la cabeza y las ondas rojas del oído se achican. Render 3D médico vertical 9:16. Sin texto.",
+       "veo": "Static camera. The red waves shrink as the leaves circle slowly. No text, no dialogue.",
+       "coinciden": 99,
+       "ref_t0": null,
+       "confianza": "media",
+       "plano": "c3-08",
+       "ref_tramo": null,
+       "tanda": "R66",
+       "pieza": "c3"
+      }
+     }
+    ],
+    "ya_usados": [],
+    "sin_desc": 377,
+    "rechazos": {
+     "cuarentena: quieto": 68,
+     "estilo acting ≠": 65,
+     "estilo producto ≠": 53,
+     "cuarentena: noche": 48,
+     "texto visible": 32
+    },
+    "auto": "oido/circulacion/r66-c3_blood-vessels-lighting-up.mp4"
+   },
+   {
+    "id": "c5-clip06",
+    "pieza": 5,
+    "fuente": "vo",
+    "titulo": "06 · el paciente en calma",
+    "etq": "TEXTO 4",
+    "head": "— **VIDEO** · ref 17,47-22,53 s · estilo ref: filmado por otro, hombre ~42 sentado y recostado en un sillón blanco de consultorio, cabeza hacia atrás, ojos cerrados, de perfil, tranquilo, «disfrutando del silencio» · TEXTO EN PANTALLA: «VOLVER A ESCUCHAR EL SILENCIO DE NUEVO.» (MAYÚSCULA, y≈0,64)",
+    "tramo": [
+     17.47,
+     22.53
+    ],
+    "tipo": "VID",
+    "texto": "06 · el paciente en calma filmado por otro, hombre ~42 sentado y recostado en un sillón blanco de consultorio, cabeza hacia atrás, ojos cerrados, de perfil, tranquilo, «disfrutando del silencio»  ugc, iphone shot. Hombre argentino 42 años, sentado y recostado en un sillón blanco de consultorio, cabeza hacia atrás, ojos cerrados, aliviado, de perfil, no mira a cámara. Luz de día. Plano medio. no text.",
+    "veo": "Static camera. He breathes out slowly with his eyes closed, relaxed. No dialogue.",
+    "estilo": "",
+    "ya_banco": false,
+    "generico": false,
+    "ruta_banco": null,
+    "t0": 17.47,
+    "dur": 5.06
+   },
+   {
+    "id": "c5-clip07",
+    "pieza": 5,
+    "fuente": "vo",
+    "titulo": "07 · placa final con el producto (endcard)",
+    "etq": "TEXTO 5",
+    "head": "— **IMAGEN fija** · ref 22,53-30,25 s (7,7 s) · estilo ref: endcard ANIMADA — el producto centrado sobre un bosque verde soleado con los textos publicitarios · TEXTOS ADENTRO DE LA PLACA (cliente): «Recuperá tu silencio · 60 días · 2x1 · Envío gratis» + el CTA «Tocá el botón de MÁS INFORMACIÓN». Fuera «Tinicalm by Floravance», «Pérdida auditiva», «Efectivo y seguro».",
+    "tramo": [
+     22.53,
+     30.25
+    ],
+    "tipo": "IMG",
+    "texto": "07 · placa final con el producto (endcard) endcard ANIMADA — el producto centrado sobre un bosque verde soleado con los textos publicitarios  Placa de diseño gráfico 9:16: bosque verde soleado con un arroyo; al centro, un frasco de gotero Mentra cerrado sobre una piedra con musgo. Arriba título dorado «Recuperá tu silencio»; lista con checks «60 días», «2x1», «Envío gratis»; al pie píldora blanca con una mano «Tocá el botón de MÁS INFORMACIÓN», sin las comillas. TEXTO SIEMPRE EN ESPAÑOL, exactamente esos textos, sin reemplazar ninguna palabra.",
+    "veo": "",
+    "estilo": "",
+    "ya_banco": false,
+    "generico": false,
+    "ruta_banco": null,
+    "t0": 22.53,
+    "dur": 7.72
+   }
+  ],
+  "video": 30.2,
+  "dur_voz": 0.0,
+  "ref": 30.25,
+  "modo": "línea de tiempo de la ref",
+  "escala": 1.0,
+  "auto_pct": 13.5
+ },
+ "6": {
+  "planos": [
+   {
+    "id": "c6-clip01",
+    "pieza": 6,
+    "fuente": "vo",
+    "titulo": "01 · el médico se señala la oreja en la sala de espera",
+    "etq": "TEXTO 1",
+    "head": "— **VIDEO** · ref 0,00-3,10 s · estilo ref: filmado por otro, hombre ~50 con bata blanca señala su oreja con el índice, mira a cámara, en la sala de espera de una clínica con pacientes sentados detrás · TEXTO EN PANTALLA: «Si tenés un zumbido en el oído, prestá atención.» (y≈0,24)",
+    "tramo": [
+     0.0,
+     3.1
+    ],
+    "tipo": "VID",
+    "texto": "01 · el médico se señala la oreja en la sala de espera filmado por otro, hombre ~50 con bata blanca señala su oreja con el índice, mira a cámara, en la sala de espera de una clínica con pacientes sentados detrás  ugc, iphone shot. Médico argentino 50 años, bata blanca, de pie en la sala de espera de una clínica con pacientes sentados detrás, mira a cámara, serio, se señala la oreja con el índice. Plano medio. no text.",
+    "veo": "Static camera. He points to his ear with his index finger, looking at the camera. Mouth closed. No dialogue.",
+    "estilo": "",
+    "ya_banco": false,
+    "generico": false,
+    "ruta_banco": null,
+    "t0": 0.0,
+    "dur": 3.1
+   },
+   {
+    "id": "c6-clip02",
+    "pieza": 6,
+    "fuente": "vo",
+    "titulo": "02 · el mismo médico con el frasco",
+    "etq": "TEXTO 2",
+    "head": "— **VIDEO** · ref 3,10-8,20 s · estilo ref: filmado por otro, el mismo médico en el consultorio, mira a cámara, sostiene un disco (el parche) cerca de la oreja y el sobre (acá: el frasco a la altura del hombro) · TEXTO EN PANTALLA: «Miles de personas ya están hablando de esto.» (y≈0,24)",
+    "tramo": [
+     3.1,
+     8.2
+    ],
+    "tipo": "VID",
+    "texto": "02 · el mismo médico con el frasco filmado por otro, el mismo médico en el consultorio, mira a cámara, sostiene un disco (el parche) cerca de la oreja y el sobre (acá: el frasco a la altura del hombro)  ugc, iphone shot. El mismo médico argentino 50 años, bata blanca, de pie en su consultorio, mira a cámara, seguro; muestra un frasco de gotero Mentra cerrado a la altura del hombro. Luz de día. Plano medio.",
+    "veo": "Static camera. He holds the Mentra bottle up near his shoulder and nods at the camera. Mouth closed. No dialogue.",
+    "estilo": "",
+    "ya_banco": false,
+    "generico": false,
+    "ruta_banco": null,
+    "t0": 3.1,
+    "dur": 5.1
+   },
+   {
+    "id": "c6-clip03",
+    "pieza": 6,
+    "fuente": "vo",
+    "titulo": "03 · el hombre con el gotero junto al mentón",
+    "etq": "SIN TEXTO",
+    "head": "— **VIDEO** · ref 8,20-11,30 s · estilo ref: filmado por otro, hombre ~55 que se aplica un parche detrás de la oreja, no mira a cámara (acá: el gotero afuera junto al mentón, boca cerrada, nada se aplica). Sin texto: el «Aplicación transdérmica» de la ref no pasa.",
+    "tramo": [
+     8.2,
+     11.3
+    ],
+    "tipo": "VID",
+    "texto": "03 · el hombre con el gotero junto al mentón filmado por otro, hombre ~55 que se aplica un parche detrás de la oreja, no mira a cámara (acá: el gotero afuera junto al mentón, boca cerrada, nada se aplica). Sin texto: el «Aplicación transdérmica» de la ref no pasa. ugc, iphone shot. Hombre argentino 55 años, canoso, sentado en su living, de perfil, tranquilo, no mira a cámara; sostiene el gotero de un frasco de gotero Mentra con líquido rosa junto al mentón, boca cerrada. Plano medio corto.",
+    "veo": "Static camera. He holds the dropper still near his chin, mouth closed, no drops falling. No dialogue.",
+    "estilo": "",
+    "ya_banco": false,
+    "generico": false,
+    "ruta_banco": null,
+    "t0": 8.2,
+    "dur": 3.1
+   },
+   {
+    "id": "c6-clip04",
+    "pieza": 6,
+    "fuente": "vo",
+    "titulo": "04 · la cabeza translúcida vista desde atrás (3D)",
+    "etq": "TEXTO 3",
+    "head": "— **VIDEO** · ref 11,30-14,50 s · estilo ref: render 3d médico, cabeza y cuello translúcidos de espaldas/perfil, el cerebro, un parche circular detrás de la oreja y estelas de luz multicolor por el cuello (acá sin parche: las estelas suben por los vasos) · TEXTO EN PANTALLA: «Trabaja el riego del oído, de donde nace el zumbido.» (y≈0,24)",
+    "tramo": [
+     11.3,
+     14.5
+    ],
+    "tipo": "VID",
+    "texto": "04 · la cabeza translúcida vista desde atrás (3D) render 3d médico, cabeza y cuello translúcidos de espaldas/perfil, el cerebro, un parche circular detrás de la oreja y estelas de luz multicolor por el cuello (acá sin parche: las estelas suben por los vasos)  Render 3D médico realista: cabeza y cuello translúcidos vistos desde atrás, el cerebro visible y estelas de luz multicolor que suben por los vasos del cuello hacia el oído, fondo oscuro. Sin texto.",
+    "veo": "Slow orbit as multicolored light trails rise through the neck vessels toward the ear. No text, no dialogue.",
+    "estilo": "",
+    "ya_banco": false,
+    "generico": false,
+    "ruta_banco": null,
+    "t0": 11.3,
+    "dur": 3.2,
+    "cands": [
+     {
+      "ruta": "oido/cerebro-nervio/r68-ad7_rainbow-trail-rises-to-brain.mp4",
+      "score": 0.481,
+      "sig": 0.087,
+      "lex": 0.111,
+      "dur": 6.0,
+      "estilo": "3d-limpio-esquema",
+      "desc": "Una animación 3D de un perfil humano transparente donde una energía brillante recorre el cerebro y la médula espinal, culminando en una explosión de partículas luminosas ",
+      "origen": [
+       "r68-ad7"
+      ],
+      "t_origen": null,
+      "t_origen_de": "sin tiempo",
+      "lexp": 0.339,
+      "prompt_original": {
+       "fuente": "ad7/Rainbow_trail_rises_to_brain_20261004004745.mp4",
+       "nanobanana": "Render 3D médico realista de una cabeza transparente de perfil con el cerebro iluminado y una estela de luz de colores que sube por el cuello hasta el oído, fondo violeta degradado oscuro. Sin texto.",
+       "veo": "Static camera. The rainbow trail rises along the neck to the ear and the brain sparkles. No dialogue.",
+       "coinciden": 99,
+       "ref_t0": null,
+       "confianza": "media",
+       "plano": "c7-P04-3D-NERVIO",
+       "ref_tramo": [
+        7.97,
+        11.13
+       ],
+       "tanda": "R68",
+       "pieza": "ad7"
+      }
+     },
+     {
+      "ruta": "oido/circulacion/r66-c3_blood-vessels-lighting-up.mp4",
+      "score": 0.404,
+      "sig": 0.085,
+      "lex": 0.17,
+      "dur": 6.0,
+      "estilo": "3d-limpio-esquema",
+      "desc": "Una animación 3D del oído interno con una hoja de ginkgo que flota y sale del encuadre hacia la derecha.",
+      "origen": [
+       "r66-c3"
+      ],
+      "t_origen": 17.433,
+      "t_origen_de": "R66/c3",
+      "lexp": 0.234,
+      "prompt_original": {
+       "fuente": "c3/Blood_vessels_lighting_up_20260927004222.mp4",
+       "nanobanana": "Close-up del oído interno translúcido con sus vasos finos iluminándose en rojo a medida que entra la sangre; una hoja de ginkgo dorada flota al costado. Nadie en cuadro. Render 3D médico vertical 9:16, fondo azul liso. Sin texto.",
+       "veo": "Slow push-in while blood flow lights up the thin vessels one by one. No text, no dialogue.",
+       "coinciden": 99,
+       "ref_t0": null,
+       "confianza": "media",
+       "plano": "c3-07",
+       "ref_tramo": null,
+       "tanda": "R66",
+       "pieza": "c3"
+      }
+     },
+     {
+      "ruta": "oido/cerebro-nervio/r66-c3_blue-glow-travels-along-nerve.mp4",
+      "score": 0.395,
+      "sig": 0.09,
+      "lex": 0.094,
+      "dur": 6.0,
+      "estilo": "3d-limpio-esquema",
+      "desc": "Una animación médica en 3D muestra impulsos eléctricos azules viajando a través del nervio auditivo desde la cóclea hacia el tronco encefálico.",
+      "origen": [
+       "r66-c3"
+      ],
+      "t_origen": 27.2,
+      "t_origen_de": "R66/c3",
+      "lexp": 0.258,
+      "prompt_original": {
+       "fuente": "c3/Blue_glow_travels_along_nerve_20260927004324.mp4",
+       "nanobanana": "Close-up del nervio auditivo translúcido que va del oído al cerebro, recubierto por un brillo azul que lo protege. Nadie en cuadro. Render 3D médico vertical 9:16, fondo azul liso. Sin texto.",
+       "veo": "Slow tracking along the nerve as a calm blue glow travels toward the brain. No text, no dialogue.",
+       "coinciden": 99,
+       "ref_t0": null,
+       "confianza": "media",
+       "plano": "c3-09",
+       "ref_tramo": null,
+       "tanda": "R66",
+       "pieza": "c3"
+      }
+     },
+     {
+      "ruta": "otros/varios/r67-c6_8asd.mp4",
+      "score": 0.39,
+      "sig": 0.058,
+      "lex": 0.097,
+      "dur": 6.016,
+      "estilo": "3d-limpio-esquema",
+      "desc": "Una animación 3D macro de un oído humano donde una forma de 'C' verde brillante emite una red de ramificaciones luminosas que se extienden por el tejido interno.",
+      "origen": [
+       "r67-c6"
+      ],
+      "t_origen": 26.1,
+      "t_origen_de": "R67/c6",
+      "lexp": 0.284,
+      "prompt_original": {
+       "fuente": "c6/8asd.mp4",
+       "nanobanana": "Close-up 3D anatómico del oído con un anillo verde brillante en los vasos que se abren. Render 3D médico vertical 9:16, fondo oscuro liso. Nadie en cuadro. Sin texto.",
+       "veo": "Slow push-in as the green ring brightens and the vessels open. No text, no dialogue.",
+       "coinciden": 99,
+       "ref_t0": null,
+       "confianza": "alta",
+       "plano": "c6-08",
+       "ref_tramo": null,
+       "tanda": "R67",
+       "pieza": "c6"
+      }
+     },
+     {
+      "ruta": "otros/varios/r67-c6_6asd.mp4",
+      "score": 0.388,
+      "sig": 0.043,
+      "lex": 0.159,
+      "dur": 6.016,
+      "estilo": "3d-limpio-esquema",
+      "desc": "Un modelo anatómico 3D de la cabeza humana realiza un acercamiento progresivo hacia la articulación temporomandibular y los músculos de la mandíbula resaltados en rojo pa",
+      "origen": [
+       "r67-c6"
+      ],
+      "t_origen": 18.567,
+      "t_origen_de": "R67/c6",
+      "lexp": 0.265,
+      "prompt_original": {
+       "fuente": "c6/6asd.mp4",
+       "nanobanana": "Close-up 3D anatómico del oído y la mandíbula, la zona tensa en rojo. Render 3D médico vertical 9:16, fondo oscuro liso. Nadie en cuadro. Sin texto.",
+       "veo": "Slow push-in toward the tense red area. No text, no dialogue.",
+       "coinciden": 99,
+       "ref_t0": null,
+       "confianza": "alta",
+       "plano": "c6-06",
+       "ref_tramo": null,
+       "tanda": "R67",
+       "pieza": "c6"
+      }
+     },
+     {
+      "ruta": "alivio/3d/r64-c4_cabeza-nervio-cian-calmo.mp4",
+      "score": 0.383,
+      "sig": 0.105,
+      "lex": 0.19,
+      "dur": 5.0,
+      "estilo": "3d-limpio-esquema",
+      "desc": "Animación 3D de un modelo anatómico de cabeza humana de perfil, donde se iluminan de forma pulsante los nervios faciales y auditivos en color azul brillante.",
+      "origen": [
+       "r64-c4"
+      ],
+      "t_origen": 40.667,
+      "t_origen_de": "R64/c4",
+      "lexp": 0.184,
+      "prompt_original": {
+       "fuente": "c4/src/p15_cabeza_nervio_cian.mp4",
+       "nanobanana": "Sobre «CABEZA-3D»: el nervio del oído al cerebro ahora brilla cian, calmo, sin chispas. Mismo encuadre, mismo fondo, misma luz.",
+       "veo": "Slow push-in toward the ear. Soft cyan pulses travel calmly from the ear up into the brain. Silent b-roll, no dialogue.",
+       "coinciden": 99,
+       "ref_t0": null,
+       "confianza": "alta",
+       "plano": "c4-p15",
+       "ref_tramo": [
+        46.0,
+        51.0
+       ],
+       "tanda": "R64",
+       "pieza": "c4"
+      }
+     },
+     {
+      "ruta": "otros/varios/r66-c3_red-wave-thickens-slowly.mp4",
+      "score": 0.382,
+      "sig": 0.093,
+      "lex": 0.122,
+      "dur": 6.0,
+      "estilo": "3d-limpio-esquema",
+      "desc": "Una animación médica en 3D de la cóclea y los canales semicirculares donde una onda de energía roja recorre la espiral interna.",
+      "origen": [
+       "r66-c3"
+      ],
+      "t_origen": 14.6,
+      "t_origen_de": "R66/c3",
+      "lexp": 0.228,
+      "prompt_original": {
+       "fuente": "c3/Red_wave_thickens_slowly_20260927004100.mp4",
+       "nanobanana": "Primer plano del oído interno translúcido con una onda roja fija que se vuelve más gruesa. Nadie en cuadro. Render 3D médico vertical 9:16. Sin texto.",
+       "veo": "Slow push-in as the red wave thickens. No text, no dialogue.",
+       "coinciden": 99,
+       "ref_t0": null,
+       "confianza": "media",
+       "plano": "c3-06",
+       "ref_tramo": null,
+       "tanda": "R66",
+       "pieza": "c3"
+      }
+     },
+     {
+      "ruta": "sublingual/3d/r64-c4_gota-bajo-la-lengua-sube-al-oido.mp4",
+      "score": 0.365,
+      "sig": 0.082,
+      "lex": 0.039,
+      "dur": 5.0,
+      "estilo": "3d-limpio-esquema",
+      "desc": "(sin descripción en el índice) prompt original: 3d digital representation. side profile of a translucent human head, a pink drop under the tongue passing into glowing blo",
+      "origen": [
+       "r64-c4",
+       "r68-ad4"
+      ],
+      "t_origen": 15.533,
+      "t_origen_de": "R68/ad4",
+      "lexp": 0.263,
+      "prompt_original": {
+       "fuente": "c4/src/p10_gota_sublingual.mp4",
+       "nanobanana": "3d digital representation. side profile of a translucent human head, a pink drop under the tongue passing into glowing blood vessels that rise toward the ear. no ui. no text",
+       "veo": "Slow orbit around the head. The pink drop dissolves under the tongue and glowing particles flow up through the vessels toward the ear. Silent b-roll, no dialogue.",
+       "coinciden": 99,
+       "ref_t0": null,
+       "confianza": "alta",
+       "plano": "c4-p10",
+       "ref_tramo": [
+        26.9,
+        30.2
+       ],
+       "tanda": "R64",
+       "pieza": "c4"
+      }
+     },
+     {
+      "ruta": "pitido/ugc/r68-ad2_man-with-ear-pathway-highlighted.mp4",
+      "score": 0.318,
+      "sig": 0.07,
+      "lex": 0.127,
+      "dur": 4.0,
+      "estilo": "3d-limpio-esquema",
+      "desc": "Un hombre de perfil con una animación 3D de vías neuronales y actividad cerebral brillante en color naranja sobre un fondo azul.",
+      "origen": [
+       "r68-ad2"
+      ],
+      "t_origen": 20.4,
+      "t_origen_de": "R68/ad2",
+      "lexp": 0.184,
+      "prompt_original": {
+       "fuente": "ad2/Man_with_ear_pathway_highlighted_20261001204840.mp4",
+       "nanobanana": "3D render médico realista de un hombre argentino de pie y de perfil, torso desnudo, fondo turquesa liso; recorrido del oído al cerebro resaltado en naranja brillante. Plano medio. Mira hacia adelante. Sin texto.",
+       "veo": "Static camera. The orange glow travels slowly from the ear up to the brain and softens. No dialogue.",
+       "coinciden": 99,
+       "ref_t0": null,
+       "confianza": "media",
+       "plano": "c2-06",
+       "ref_tramo": [
+        15.7,
+        18.3
+       ],
+       "tanda": "R68",
+       "pieza": "ad2"
+      }
+     },
+     {
+      "ruta": "oido/circulacion/r64-c7_particulas-a-la-coclea.mp4",
+      "score": 0.275,
+      "sig": 0.086,
+      "lex": 0.044,
+      "dur": 5.0,
+      "estilo": "3d-limpio-esquema",
+      "desc": "(sin descripción en el índice) prompt original: 3d digital representation. cross-section of the ear, a blood vessel carrying multicolored glowing particles toward the coc",
+      "origen": [
+       "r64-c7",
+       "r71-c5"
+      ],
+      "t_origen": 35.233,
+      "t_origen_de": "R64/c7",
+      "lexp": 0.167,
+      "prompt_original": {
+       "fuente": "c7/src/p14_particulas_coclea.mp4",
+       "nanobanana": "3d digital representation. cross-section of the ear, a blood vessel carrying multicolored glowing particles toward the cochlea and the auditory nerve. warm red tones. no ui. no text",
+       "veo": "Slow tilt up following the vessel. The multicolored particles stream upward and reach the cochlea, which glows softly. Silent b-roll, no dialogue.",
+       "coinciden": 99,
+       "ref_t0": null,
+       "confianza": "alta",
+       "plano": "c7-p14",
+       "ref_tramo": [
+        29.3,
+        33.3
+       ],
+       "tanda": "R64",
+       "pieza": "c7"
+      }
+     },
+     {
+      "ruta": "otros/varios/r66-c3_leaves-circle-red-waves.mp4",
+      "score": 0.271,
+      "sig": 0.041,
+      "lex": 0.085,
+      "dur": 6.0,
+      "estilo": "3d-limpio-esquema",
+      "desc": "una representación 3D de un cuerpo humano transparente donde una onda de energía roja en la cabeza se transforma en destellos blancos rodeados de un halo de hojas y flore",
+      "origen": [
+       "r66-c3"
+      ],
+      "t_origen": 21.567,
+      "t_origen_de": "R66/c3",
+      "lexp": 0.188,
+      "prompt_original": {
+       "fuente": "c3/Leaves_circle_red_waves_20260927004309.mp4",
+       "nanobanana": "La misma figura translúcida de pie en plano medio, con los hombros relajados; hojas de melisa verdes giran alrededor de la cabeza y las ondas rojas del oído se achican. Render 3D médico vertical 9:16. Sin texto.",
+       "veo": "Static camera. The red waves shrink as the leaves circle slowly. No text, no dialogue.",
+       "coinciden": 99,
+       "ref_t0": null,
+       "confianza": "media",
+       "plano": "c3-08",
+       "ref_tramo": null,
+       "tanda": "R66",
+       "pieza": "c3"
+      }
+     },
+     {
+      "ruta": "pitido/3d/r68-ad1_man-touches-glowing-ear.mp4",
+      "score": 0.269,
+      "sig": 0.064,
+      "lex": 0.067,
+      "dur": 4.0,
+      "estilo": "3d-limpio-esquema",
+      "desc": "Un hombre de perfil muestra un dolor intenso en el oído, indicado por un resplandor rojo y una expresión de dolor facial, en una animación médica 3D.",
+      "origen": [
+       "r68-ad1"
+      ],
+      "t_origen": 30.166666666666668,
+      "t_origen_de": "R68/ad1",
+      "lexp": 0.171,
+      "prompt_original": {
+       "fuente": "ad1/b-roll/Man_touches_glowing_ear_20261001195727.mp4",
+       "nanobanana": "3D render médico realista de un hombre de 50 años de pie y de perfil, sostiene la mano contra la oreja, el oído iluminado en rojo, fondo celeste liso. Plano medio. No mira a cámara. Sin texto.",
+       "veo": "Static camera. He winces and touches his ear, the red glow pulses. No dialogue.",
+       "coinciden": 99,
+       "ref_t0": null,
+       "confianza": "media",
+       "plano": "c1-3D-DOLOR-OIDO",
+       "ref_tramo": [
+        40.9,
+        44.8
+       ],
+       "tanda": "R68",
+       "pieza": "ad1"
+      }
+     }
+    ],
+    "ya_usados": [],
+    "sin_desc": 377,
+    "rechazos": {
+     "cuarentena: quieto": 68,
+     "estilo acting ≠": 65,
+     "estilo producto ≠": 53,
+     "cuarentena: noche": 48,
+     "texto visible": 32
+    },
+    "auto": "oido/circulacion/r66-c3_blood-vessels-lighting-up.mp4"
+   },
+   {
+    "id": "c6-clip05",
+    "pieza": 6,
+    "fuente": "vo",
+    "titulo": "05 · la pareja duerme abrazada (siesta)",
+    "etq": "TEXTO 4",
+    "head": "— **VIDEO** · ref 14,50-17,90 s · estilo ref: filmado por otro, pareja ~55 duerme abrazada en la cama, luz tenue de cabecera (en la ref de noche: acá siesta de día) · TEXTO EN PANTALLA: «¿Te imaginás todas tus noches en silencio?» (y≈0,24)",
+    "tramo": [
+     14.5,
+     17.9
+    ],
+    "tipo": "VID",
+    "texto": "05 · la pareja duerme abrazada (siesta) filmado por otro, pareja ~55 duerme abrazada en la cama, luz tenue de cabecera (en la ref de noche: acá siesta de día)  ugc, iphone shot. Pareja argentina de 55 años acostada de costado, dormida, ella lo abraza; serenos, ojos cerrados, no miran a cámara; siesta de día, luz cálida de ventana. Plano medio a la altura de la cama. no text.",
+    "veo": "Static camera. The couple sleeps peacefully, breathing slowly. No dialogue.",
+    "estilo": "",
+    "ya_banco": false,
+    "generico": false,
+    "ruta_banco": null,
+    "t0": 14.5,
+    "dur": 3.4,
+    "cands": [
+     {
+      "ruta": "oido/cerebro-nervio/r69-ad1_woman-breathes-with-glowing-brain.mp4",
+      "score": 0.249,
+      "sig": -0.01,
+      "lex": 0.083,
+      "dur": 6.0,
+      "estilo": "acting",
+      "desc": "Una mujer de mediana edad permanece frente a una ventana mientras un gráfico holográfico de un cerebro verde brilla y pulsa sobre su cabeza.",
+      "origen": [
+       "r69-ad1"
+      ],
+      "t_origen": 47.1,
+      "t_origen_de": "R69-ad1 (plano, sin editar)",
+      "lexp": 0.217,
+      "prompt_original": {
+       "fuente": "ad1/Woman_breathes_with_glowing_brain_20261004140812.mp4",
+       "nanobanana": "ugc, iphone shot. Mujer argentina 50 años, de pie junto a la ventana del living de día con luz cálida de tarde, de perfil, serena; cerebro verde luminoso. Plano medio. No mira a cámara. no text.",
+       "veo": "Static camera. She breathes in calmly while the green brain glows. No dialogue.",
+       "coinciden": 99,
+       "ref_t0": 47.1,
+       "confianza": "media",
+       "plano": "c1-20b",
+       "ref_tramo": [
+        47.1,
+        48.2
+       ],
+       "tanda": "R69",
+       "pieza": "ad1"
+      }
+     },
+     {
+      "ruta": "oido/cerebro-nervio/r69-ad1_woman-shifts-restlessly-with-brain.mp4",
+      "score": 0.235,
+      "sig": -0.013,
+      "lex": 0.06,
+      "dur": 6.0,
+      "estilo": "acting",
+      "desc": "una mujer de mediana edad muestra signos de dolor de cabeza intenso mientras descansa en una cama, con una representación gráfica de un cerebro rojo y una onda de sonido ",
+      "origen": [
+       "r69-ad1"
+      ],
+      "t_origen": 32.1,
+      "t_origen_de": "R69-ad1 (plano, sin editar)",
+      "lexp": 0.217,
+      "prompt_original": {
+       "fuente": "ad1/Woman_shifts_restlessly_with_brain_20261004134046.mp4",
+       "nanobanana": "ugc, iphone shot. Mujer argentina 60 años, acostada en la cama de día con luz fría de ventana, la mano en la oreja, desvelada; cerebro 3D rojo con ondas. Plano medio. No mira a cámara. no text.",
+       "veo": "Static camera. She shifts restlessly, hand on her ear, while the red brain pulses. No dialogue.",
+       "coinciden": 99,
+       "ref_t0": 32.1,
+       "confianza": "media",
+       "plano": "c1-14",
+       "ref_tramo": [
+        32.1,
+        34.8
+       ],
+       "tanda": "R69",
+       "pieza": "ad1"
+      }
+     },
+     {
+      "ruta": "alivio/ugc/r69-c2_woman-opens-curtains-smiling.mp4",
+      "score": 0.15,
+      "sig": -0.035,
+      "lex": 0.033,
+      "dur": 6.0,
+      "estilo": "acting",
+      "desc": "una mujer reacciona con sorpresa y alegría al ver un cerebro verde brillante con destellos eléctricos flotando frente a una ventana",
+      "origen": [
+       "r69-c2"
+      ],
+      "t_origen": 71.5,
+      "t_origen_de": "R69-c2 (plano, sin editar)",
+      "lexp": 0.169,
+      "prompt_original": {
+       "fuente": "c2/Woman_opens_curtains_smiling_20261004180733.mp4",
+       "nanobanana": "ugc, iphone shot. Mujer argentina 50 años, camisa beige, de pie en su living luminoso de día con luz cálida, de perfil, abre las cortinas feliz; cerebro verde brillante con su nervio. Plano medio. No mira a cámara. no text.",
+       "veo": "Static camera. She opens the curtains and breathes in, smiling. No dialogue.",
+       "coinciden": 99,
+       "ref_t0": 71.5,
+       "confianza": "media",
+       "plano": "c2-32",
+       "ref_tramo": [
+        71.5,
+        72.9
+       ],
+       "tanda": "R69",
+       "pieza": "c2"
+      }
+     },
+     {
+      "ruta": "niebla-fatiga/ugc/r68-ad3_man-pinching-bridge-of-nose.mp4",
+      "score": 0.132,
+      "sig": -0.058,
+      "lex": 0.065,
+      "dur": 6.0,
+      "estilo": "acting",
+      "desc": "Un hombre sentado en un escritorio de oficina se masajea el puente de la nariz con gesto de dolor mientras un gráfico de un cerebro rojo brilla sobre su cabeza.",
+      "origen": [
+       "r68-ad3"
+      ],
+      "t_origen": 25.033,
+      "t_origen_de": "R68/ad3",
+      "lexp": 0.158,
+      "prompt_original": {
+       "fuente": "ad3/Man_pinching_bridge_of_nose_20261003224450.mp4",
+       "nanobanana": "ugc, iphone shot. Hombre argentino 40 años, camisa azul, sentado en una oficina de día, estresado, se pellizca la nariz con los ojos cerrados; cerebro rojo con ondas sobre su cabeza. Plano medio. No mira a cámara. no text.",
+       "veo": "Static camera. He pinches the bridge of his nose and exhales, the red brain glow pulses. No dialogue.",
+       "coinciden": 99,
+       "ref_t0": null,
+       "confianza": "media",
+       "plano": "c3-25",
+       "ref_tramo": [
+        65.63,
+        67.27
+       ],
+       "tanda": "R68",
+       "pieza": "ad3"
+      }
+     },
+     {
+      "ruta": "oido/cerebro-nervio/r68-ad3_woman-smiling-with-glowing-brain.mp4",
+      "score": 0.131,
+      "sig": -0.021,
+      "lex": 0.061,
+      "dur": 6.0,
+      "estilo": "acting",
+      "desc": "una mujer de mediana edad con camisa blanca mira por una ventana mientras un gráfico de un cerebro verde brillante flota sobre su cabeza",
+      "origen": [
+       "r68-ad3"
+      ],
+      "t_origen": 60.1,
+      "t_origen_de": "R68/ad3",
+      "lexp": 0.121,
+      "prompt_original": {
+       "fuente": "ad3/Woman_smiling_with_glowing_brain_20261003225809.mp4",
+       "nanobanana": "ugc, iphone shot. Mujer argentina 50 años, camisa blanca, de pie y de perfil junto a la ventana del living luminoso de día, serena, cerebro holográfico verde sobre su cabeza. Plano medio. No mira a cámara. no text.",
+       "veo": "Static camera. She raises a hand to her forehead and smiles, the green brain glows. No dialogue.",
+       "coinciden": 99,
+       "ref_t0": null,
+       "confianza": "media",
+       "plano": "c3-42",
+       "ref_tramo": [
+        124.73,
+        127.1
+       ],
+       "tanda": "R68",
+       "pieza": "ad3"
+      }
+     },
+     {
+      "ruta": "pastillas/genericas/r68-ad1_man-swallowing-pill.mp4",
+      "score": 0.125,
+      "sig": -0.033,
+      "lex": 0.0,
+      "dur": 4.0,
+      "estilo": "acting",
+      "desc": "un hombre con cabello canoso bebe agua de un vaso mientras se toca la sien con dolor en una sala de estar",
+      "origen": [
+       "r68-ad1"
+      ],
+      "t_origen": 23.1,
+      "t_origen_de": "R68/ad1",
+      "lexp": 0.158,
+      "prompt_original": {
+       "fuente": "ad1/b-roll/Man_swallowing_pill_20261001195715.mp4",
+       "nanobanana": "ugc, iphone shot. Hombre argentino 50 años, chomba gris, sentado frente a la mesa de la cocina, resignado y cansado, toma pastillas con un vaso de agua, luz cálida tenue de día. Plano medio. No mira a cámara. no text.",
+       "veo": "Static camera. He swallows the pills and puts the glass down, tired. No dialogue.",
+       "coinciden": 99,
+       "ref_t0": null,
+       "confianza": "media",
+       "plano": "c1-PASTILLAS-COCINA",
+       "ref_tramo": [
+        14.7,
+        19.1
+       ],
+       "tanda": "R68",
+       "pieza": "ad1"
+      }
+     },
+     {
+      "ruta": "alivio/ugc/r69-c2_man-strumming-guitar-calmly.mp4",
+      "score": 0.104,
+      "sig": -0.074,
+      "lex": 0.0,
+      "dur": 6.0,
+      "estilo": "acting",
+      "desc": "un hombre mayor toca la guitarra acústica y sonríe en una sala de estar con un gráfico de un cerebro verde brillante sobre su cabeza",
+      "origen": [
+       "r69-c2"
+      ],
+      "t_origen": 27.4,
+      "t_origen_de": "R69-c2 (plano, sin editar)",
+      "lexp": 0.178,
+      "prompt_original": {
+       "fuente": "c2/Man_strumming_guitar_calmly_20261004174150.mp4",
+       "nanobanana": "ugc, iphone shot. El mismo hombre argentino 70 años, camisa de jean, toca una guitarra sentado en el sofá del living de día con luz cálida, sereno; cerebro verde con su nervio. Plano medio. No mira a cámara. no text.",
+       "veo": "Static camera. He strums the guitar calmly, smiling. No dialogue.",
+       "coinciden": 99,
+       "ref_t0": 27.4,
+       "confianza": "media",
+       "plano": "c2-12",
+       "ref_tramo": [
+        27.4,
+        29.6
+       ],
+       "tanda": "R69",
+       "pieza": "c2"
+      }
+     },
+     {
+      "ruta": "alivio/3d/slow_steady_push-in__1783887077417.mp4",
+      "score": 0.098,
+      "sig": 0.045,
+      "lex": 0.107,
+      "dur": 8.0,
+      "estilo": "acting",
+      "desc": "Una mujer joven con cabello rizado duerme plácidamente en su cama bajo luz natural suave, mientras la cámara se acerca lentamente.",
+      "origen": [
+       "r29-c8"
+      ],
+      "t_origen": null,
+      "t_origen_de": "sin tiempo",
+      "prompt_original": null
+     },
+     {
+      "ruta": "niebla-fatiga/ugc/r69-ad1_man-pinching-nose-and-sighing.mp4",
+      "score": 0.098,
+      "sig": -0.062,
+      "lex": 0.059,
+      "dur": 6.0,
+      "estilo": "acting",
+      "desc": "Un hombre de mediana edad en una oficina muestra signos de dolor de cabeza intenso con gráficos rojos superpuestos de un cerebro y un pulso.",
+      "origen": [
+       "r69-ad1"
+      ],
+      "t_origen": 37.9,
+      "t_origen_de": "R69-ad1 (plano, sin editar)",
+      "lexp": 0.13,
+      "prompt_original": {
+       "fuente": "ad1/Man_pinching_nose_and_sighing_20261004134442.mp4",
+       "nanobanana": "ugc, iphone shot. Hombre argentino 55 años, pelo castaño, remera beige, sentado en el sillón del living de día con luz cálida, se toca detrás de la oreja con gesto de cansancio. Plano medio. No mira a cámara. no text.",
+       "veo": "Static camera. He touches behind his ear and sighs. No dialogue.",
+       "coinciden": 99,
+       "ref_t0": 37.9,
+       "confianza": "media",
+       "plano": "c1-16",
+       "ref_tramo": [
+        37.9,
+        40.4
+       ],
+       "tanda": "R69",
+       "pieza": "ad1"
+      }
+     },
+     {
+      "ruta": "otros/varios/r69-ad1_woman-laughs-and-man-nods.mp4",
+      "score": 0.086,
+      "sig": -0.027,
+      "lex": 0.064,
+      "dur": 6.0,
+      "estilo": "acting",
+      "desc": "Un hombre y una mujer interactúan sentados a una mesa de madera en una cocina mientras comen.",
+      "origen": [
+       "r69-ad1"
+      ],
+      "t_origen": 13.4,
+      "t_origen_de": "R69-ad1 (plano, sin editar)",
+      "lexp": 0.081,
+      "prompt_original": {
+       "fuente": "ad1/Woman_laughs_and_man_nods_20261004133618.mp4",
+       "nanobanana": "ugc, iphone shot. Hombre argentino 50 años, camisa a cuadros, sentado a la mesa de la cocina con sopa, luz de día apagada, mientras una joven ríe; asiente serio, perdido. Plano medio. No mira a cámara. no text.",
+       "veo": "Static camera. The woman laughs; he nods with a serious, lost look. No dialogue.",
+       "coinciden": 99,
+       "ref_t0": 13.4,
+       "confianza": "media",
+       "plano": "c1-08",
+       "ref_tramo": [
+        13.4,
+        16.6
+       ],
+       "tanda": "R69",
+       "pieza": "ad1"
+      }
+     },
+     {
+      "ruta": "otros/varios/r69-c2_man-throwing-ball-for-dog.mp4",
+      "score": 0.082,
+      "sig": -0.052,
+      "lex": 0.0,
+      "dur": 6.0,
+      "estilo": "acting",
+      "desc": "Un hombre juega con un perro labrador amarillo en una sala de estar acogedora.",
+      "origen": [
+       "r69-c2"
+      ],
+      "t_origen": 86.4,
+      "t_origen_de": "R69-c2 (plano, sin editar)",
+      "lexp": 0.134,
+      "prompt_original": {
+       "fuente": "c2/Man_throwing_ball_for_dog_20261004181023.mp4",
+       "nanobanana": "ugc, iphone shot. Hombre argentino 45 años, remera gris, de pie en el living de día con luz cálida, alegre, se ríe y lanza una pelota de tenis a su perro labrador. Plano medio. No mira a cámara. no text.",
+       "veo": "Static camera. He throws the ball and the dog runs after it, happy. No dialogue.",
+       "coinciden": 99,
+       "ref_t0": 86.4,
+       "confianza": "media",
+       "plano": "c2-38",
+       "ref_tramo": [
+        86.4,
+        89.5
+       ],
+       "tanda": "R69",
+       "pieza": "c2"
+      }
+     },
+     {
+      "ruta": "alivio/ugc/adulto__Man_enjoying_quiet_room_202607142010.mp4",
+      "score": 0.071,
+      "sig": 0.007,
+      "lex": 0.127,
+      "dur": 4.0,
+      "estilo": "acting",
+      "desc": "Un hombre de unos 45 años sonríe levemente con los ojos cerrados, relajándose en un sillón orejero junto a una ventana.",
+      "origen": [
+       "r14-c5",
+       "r64-c3",
+       "r68-ad2"
+      ],
+      "t_origen": 24.067,
+      "t_origen_de": "R68/ad2",
+      "prompt_original": null
+     }
+    ],
+    "ya_usados": [],
+    "sin_desc": 377,
+    "rechazos": {
+     "cuarentena: quieto": 68,
+     "estilo producto ≠ acting": 53,
+     "cuarentena: noche": 48,
+     "estilo": 35,
+     "texto visible": 32
+    }
+   },
+   {
+    "id": "c6-clip06",
+    "pieza": 6,
+    "fuente": "vo",
+    "titulo": "06 · placa final con el producto (endcard)",
+    "etq": "TEXTO 5",
+    "head": "— **IMAGEN fija** · ref 17,90-25,70 s (7,8 s) · estilo ref: endcard ANIMADA — el producto sobre un bosque frondoso con los textos publicitarios · TEXTOS ADENTRO DE LA PLACA (cliente): «Recuperá tu silencio · 60 días · 2x1 · Envío gratis» + el CTA «Tocá el botón de MÁS INFORMACIÓN». Fuera «Tinicalm by Floravance», «Pérdida auditiva», «Efectivo y seguro».",
+    "tramo": [
+     17.9,
+     25.7
+    ],
+    "tipo": "IMG",
+    "texto": "06 · placa final con el producto (endcard) endcard ANIMADA — el producto sobre un bosque frondoso con los textos publicitarios  Placa de diseño gráfico 9:16: bosque frondoso con troncos altos y luz verde; abajo, dos frascos de gotero Mentra cerrados sobre musgo. Arriba título dorado «Recuperá tu silencio»; lista con checks «60 días», «2x1», «Envío gratis»; al pie píldora blanca con una mano «Tocá el botón de MÁS INFORMACIÓN», sin las comillas. TEXTO SIEMPRE EN ESPAÑOL, exactamente esos textos, sin reemplazar ninguna palabra.",
+    "veo": "",
+    "estilo": "",
+    "ya_banco": false,
+    "generico": false,
+    "ruta_banco": null,
+    "t0": 17.9,
+    "dur": 7.8
+   }
+  ],
+  "video": 25.7,
+  "dur_voz": 0.0,
+  "ref": 25.7,
+  "modo": "línea de tiempo de la ref",
+  "escala": 1.0,
+  "auto_pct": 12.5
+ }
+}

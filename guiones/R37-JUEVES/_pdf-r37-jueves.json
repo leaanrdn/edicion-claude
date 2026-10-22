@@ -1,0 +1,124 @@
+{
+  "md": "guiones/R37-JUEVES/mentra-r37-jueves-10.md",
+  "out": "C:/Users/user/Downloads/R37-JUEVES-guiones.pdf",
+  "titulo": "MENTRA LABS — R37 · JUEVES",
+  "subtitulo": "Público del día: <b>hombres de 45 a 54 años</b> — 7,3 % de las ventas, <i>«el público masculino más joven con volumen real»</i>: todavía trabaja, y el zumbido le interfiere en reuniones, llamadas y concentración. Avatares en pantalla de 38 a 45.<br/>Brief: <b>MENTRA_INFO_EDITOR_R31_v2.md · JUEVES 6</b>.<br/><b>Los 10 editados y entregados</b> — duraciones reales, en <b>FINAL CLAUDE</b>.",
+  "intro_titulo": "El molde del día: los winners talking-head, por la puerta laboral",
+  "intro": "<b>El costado LABORAL nunca se usó como puerta.</b> Ninguna tanda entró por ahí, y es exactamente el ángulo del brief: no te habla el jubilado que no duerme — te habla el que mañana tiene reunión. El costo del pitido acá es concreto y de plata: perder el hilo, pedir altavoz, rendir la mitad, manejar seiscientos kilómetros con el ruido de copiloto.<br/><br/><b>Las diez van al molde de los winners:</b> 38 a 48 segundos, siete bloques, arco completo, y <b>el prop del argumento vive en el cuadro</b> desde el primer frame — el auricular, las orejeras, el celular, los auriculares grandes, la radio, el volante. Cero fábrica de b-roll para lo que puede estar en el plano.<br/><br/><b>Dispositivo del día — EL SONIDO DEL TRABAJO QUE PARA.</b> Cada pieza tiene un sonido laboral presente que en un momento SE CORTA, y ese silencio donde el pitido queda solo es el pico, justo donde el guión gira: el auricular que se apoya (1) · la máquina del taller que se apaga (2) · la historia clínica que se cierra (3) · la llamada que se corta (4) · los auriculares que se sacan (5) · la tele que se apaga (6) · la tiza que tacha (7) · la radio que muere (8) · el motor que se apaga y abre la pieza (9) · el murmullo del comedor que se corta (10). <b>Los diez cortes son distintos, y al editar ese silencio queda LIMPIO: la música no lo tapa.</b><br/><br/><b>La fórmula validada por la carpeta de winners aparece una vez:</b> el c3 es el molde de l1 —el winner más vendedor de la cuenta, 20,95 % de retención— dualcast QA con autoridad y lámina detrás, con el otorrino de 40 que pide el brief. Y la columna del día es nueva: <b>el pitido se nota más donde más te concentrás</b> — subir el volumen no lo arregla porque no está afuera: la parte del oído que trabaja quedó mal alimentada y avisa. Las construcciones gastadas («el riego», «se quedó corta de sangre», «ahí llega poca sangre») no se usan: cada pieza formula la causa con su propia imagen, testeada línea por línea contra las diez tandas anteriores.",
+  "creativos": [
+    {
+      "n": 1,
+      "publico": "Hombre 45 · pierde el hilo en las reuniones",
+      "formato": "TALKING-HEAD · oficina en casa, el auricular · EL REPETIME · NUEVA",
+      "dur": "43,1 s",
+      "subs": "karaoke amarillo",
+      "hook": "La palabra que más digo es repetime."
+    },
+    {
+      "n": 2,
+      "publico": "Hombre 42 · veinte años de maquinaria, recién ahora lo nota",
+      "formato": "TALKING-HEAD · el taller, las orejeras · LA PAUSA · NUEVA",
+      "dur": "45,6 s",
+      "subs": "estáticos",
+      "hook": "La máquina para y el ruido sigue."
+    },
+    {
+      "n": 3,
+      "publico": "Otorrino 40 · «no es solo de gente mayor»",
+      "formato": "DUALCAST autoridad · consultorio con lámina · QA — el molde de l1",
+      "dur": "48,7 s",
+      "subs": "estáticos",
+      "hook": "¿El zumbido en los oídos no era de gente grande?"
+    },
+    {
+      "n": 4,
+      "publico": "Hombre 48 · necesita concentrarse y el ruido no lo deja",
+      "formato": "TALKING-HEAD · oficina, el celular · DESPIECE (la señal del volumen)",
+      "dur": "44,9 s",
+      "subs": "estáticos",
+      "hook": "Tengo todas las llamadas al volumen máximo."
+    },
+    {
+      "n": 5,
+      "publico": "Programador 40 · auriculares ocho horas por día",
+      "formato": "TALKING-HEAD · escritorio dev · OBJECION",
+      "dur": "44,1 s",
+      "subs": "estáticos",
+      "hook": "Los auriculares no son el problema."
+    },
+    {
+      "n": 6,
+      "publico": "Hombre 44 · duerme mal y rinde peor",
+      "formato": "TALKING-HEAD · living de noche, el control remoto · NARRATIVA-ELIPSIS",
+      "dur": "44,1 s",
+      "subs": "karaoke amarillo",
+      "hook": "Mi jefe lo notó antes que yo."
+    },
+    {
+      "n": 7,
+      "publico": "Doctor clínico 42 (la voz) · la causa circulatoria",
+      "formato": "PIZARRA · la jornada y el oído · CONDICIONAL",
+      "dur": "46,6 s",
+      "subs": "estáticos · mv 470",
+      "hook": "Por qué te molesta más en el trabajo."
+    },
+    {
+      "n": 8,
+      "publico": "Hombre 43 · el pitido quedó del covid",
+      "formato": "TALKING-HEAD · cocina de mañana, la radio · URGENCIA",
+      "dur": "46,9 s",
+      "subs": "estáticos",
+      "hook": "Del covid ya pasaron dos años. El pitido no."
+    },
+    {
+      "n": 9,
+      "publico": "Hombre 46 · maneja largas distancias por trabajo",
+      "formato": "TALKING-HEAD · adentro del auto detenido · MONO-TEMA (B12, el nervio) · hook RESULTADO",
+      "dur": "45,1 s",
+      "subs": "karaoke amarillo",
+      "hook": "Toda la ruta sin acordarme del pitido."
+    },
+    {
+      "n": 10,
+      "publico": "Hombre 47 · le dijeron que aprendiera a convivir",
+      "formato": "DUALCAST · el comedor del trabajo, el vaso metálico · SEGUNDA-OPINION",
+      "dur": "47,0 s",
+      "subs": "estáticos",
+      "hook": "Que me acostumbre. Eso me dijeron."
+    }
+  ],
+  "notas": [
+    [
+      "Dos dinámicas nuevas, y las dos nombran el dispositivo",
+      "<b>EL REPETIME</b> — la pieza entera orbita una sola palabra de oficina: la que él más dice. El giro es descubrir que la culpa no era de la conexión — corta la llamada, se saca el auricular, y el pitido sigue ahí, solo. <b>La palabra del hook es también el CTA</b> (<i>«por si tu palabra también es repetime»</i>).<br/><b>LA PAUSA</b> — la máquina para todos los mediodías y el ruido sigue: el hook ES el dispositivo del día dicho con todas las letras. El cierre repite el hook con el final cambiado: hoy la máquina para, y lo que llega es la charla de los muchachos.<br/><br/>El <b>c10</b> toma la frase que más se repite en este público —<i>«que me acostumbre»</i>— y la desarma con una <b>segunda opinión</b>: el primero la despachó en una frase, el segundo le explicó la causa en dos minutos. Va en dualcast, con una entrevistadora que pregunta desde fuera de cuadro. Y la <b>pizarra CONDICIONAL</b> estrena dibujo: la franja del día arriba (REUNIÓN · LLAMADAS · PANTALLA), el oído abajo con una flecha finita, y la tiza que tacha los momentos donde pega."
+    ],
+    [
+      "La fórmula de l1 aparece una vez, con QA de texto en la lámina",
+      "El análisis de la carpeta de winners (2026-08-07) confirmó que <b>el molde más vendedor de la cuenta es el dualcast QA con autoridad y lámina detrás</b> — l1 retiene 20,95 %, el único arriba del benchmark. El c3 lo usa con el otorrino de 40 del brief: seis preguntas de un VO como esqueleto, mecanismo agrupado por causa, y el CTA como objeción respondida.<br/><br/>⚠ <b>La lámina del consultorio se genera con QA de texto</b>: el mismo análisis encontró que la lámina de l1 dice «INTERNAL HATRED» (inglés inventado por el motor) — el mismo bug de nuestra lámina de R36-c2. Todo texto legible va en español y corto; lo que no debe leerse va declarado «demasiado chico para leerse». Vale también para las cuatro pizarras del c7."
+    ],
+    [
+      "B-roll mínimo: el prop está en el plano y el banco pone el resto",
+      "Solo hay que generar <b>tres clips</b>: el nervio del oído que se enciende (para el mono-B12 del 9 — no hay stock de nervio en el banco), y dos cierres de producto (el gotero que vuelve al frasco y el cenital de frasco y caja) que el banco viene debiendo desde R31.<br/><br/>El mecanismo de las otras piezas sale del banco con <code>banco.py buscar</code>, tomando SOLO los clips <b>[sin usar]</b> y verificando por frame. La <b>toma correcta del gotero</b> (la verificada del banco) se reserva para UNA sola pieza — un clip entra una vez por renovación. Total: <b>15 inserts en diez piezas</b>, con transición rápida en cada corte para las de 0-2 inserts, y el silencio del pico siempre limpio de música."
+    ],
+    [
+      "QA — los cuatro controles en verde, y las líneas riesgosas testeadas al escribir",
+      "<b>qa_tanda 5/5</b> sobre 70 bloques: dosis textual en las diez, síntoma llano en hook y dolor, cero dispersión de ritmo por encima del 20 %, variedad interna completa (4 bases, 10 dinámicas distintas, ninguna de R36). <b>qa_cruzado: cero frases repetidas contra las diez tandas entregadas</b> — las construcciones del mecanismo, las colas de la dosis y los CTA se testearon una por una MIENTRAS se escribían (30 tests con <code>--frase</code>), y los choques que igual aparecieron (la cola «…y quince a la noche, debajo de la lengua», el «sin perderse en el estómago») se reescribieron con junturas únicas por pieza.<br/><br/><b>sync_bloques 70/70</b>: el doc de prompts se generó con <code>armar_bloques.py</code> desde el guión más el spec — coincide por construcción. <b>qa_prompts_imagen 12/12</b>: pose, mirada, encuadre y manos declarados en todos los avatares."
+    ],
+    [
+      "Una pieza, un momento, un prompt-avatar",
+      "El c6 nació escrito como dos escenas (la oficina de día y el living de noche) y quedó en <b>una sola imagen</b>. La razón: un talking-head <b>narra, no recrea</b> — el propio guión dice «hoy es jueves, son las once de la noche», así que la pieza entera pasa ahí y lo de la oficina es algo que él cuenta. La elipsis vive en el relato, no en un cambio de locación.<br/><br/>Y de paso se corrigió una incoherencia que venía escondida: la imagen de la noche heredaba las ojeras de la escena mala mientras él contaba que hacía tres meses que dormía bien. <b>El estado físico del avatar sigue el momento del arco</b>: si la pieza testimonia un cambio, la cara tiene que confirmarlo. Ahora va descansado, y el control de prompts avisa si una imagen derivada arrastra el cansancio de su madre sin levantarlo."
+    ],
+    [
+      "Cómo quedaron editadas — a-roll puro y transición en cada corte",
+      "<b>Las diez van sin b-roll</b>, y es una decisión, no un recorte: al momento de editar el banco no tenía material de oído/sangre ni cierres de producto <b>sin estrenar</b> —solo quedaban clips de cerebro y de pastillas genéricas, que no sirven al argumento—, y reusar uno ya asentado en otra renovación lo bloquea la guarda del build. Meter un inserto que no ilustra lo que se dice resta más de lo que suma.<br/><br/>Lo que sostiene el ritmo es <b>una transición rápida en CADA corte</b>: slideleft y slideright alternados, 0,15 s, seis de seis uniones en las diez piezas. Es desplazamiento y no fusión a propósito — entre dos tomas que salen de la misma imagen un fundido no se ve, y el desplazamiento sí. Karaoke amarillo en tres piezas (1, 6 y 9), estáticos en el resto, y música distinta en cada una.<br/><br/>Cuando lleguen los tres b-roll pendientes (el nervio y los dos cierres de producto), se re-renderiza desde el prebase <b>sin rehacer los spines</b>."
+    ],
+    [
+      "Lo que pasó al recibir los clips",
+      "<b>Los nombres de carpeta llegaron irregulares:</b> el creativo 6 vino en <b>«d6»</b> (sin la «a») y el 7 en <b>«AD7»</b> (mayúsculas). Las herramientas de QA barren el patrón <i>adN</i>, así que esas dos carpetas quedaron <b>invisibles</b>: ni se transcribieron ni salieron en el reporte — y ese silencio se lee igual que «todavía no llegó». Se detectaron contando las carpetas del disco contra lo que reportó el QA.<br/><br/><b>Tres piezas trajeron takes duplicados</b> (4, 9 y 10) y el mapeo por diálogo los descartó solo. El único que hubo que mirar a mano fue el del 4: de los dos takes de «la causa», uno decía <i>«célula <b>mala</b> alimentada»</i> — error del motor — y quedó afuera.<br/><br/><b>Seis líneas llegaron cambiadas respecto del guión</b> (piezas 1, 2, 5 y 8), todas coherentes y más cortas: son cambios hechos al generar, no fallas, y se editaron tal como vinieron."
+    ],
+    [
+      "Lo verificado por frame antes de entregar",
+      "<b>Las cuatro pizarras del 7 y la lámina del 3 salieron con el texto correcto en español</b> — «TU DÍA», REUNIÓN · LLAMADAS · PANTALLA tachadas, el oído con la flecha y el rótulo SANGRE. Era el riesgo grande de la tanda: el mismo motor había escrito «INTERNAL HATRED» en la lámina del winner más vendedor de la cuenta y «THE INNER'L EAR» en la nuestra de R36.<br/><br/><b>Los aparatos de oreja salieron inconfundibles:</b> el de la pieza 1 es un headset de oficina con brazo de micrófono y el de la 5 son cascos over-ear con cable — descritos por sus atributos físicos justamente para que el motor no los confunda con un audífono de sordera, que en esta cuenta es el competidor.<br/><br/><b>Las piezas 6 y 10 tienen una sola imagen cada una y cara descansada:</b> el que narra lo hace desde después, así que la cara tiene que confirmar el testimonio en vez de desmentirlo."
+    ]
+  ]
+}

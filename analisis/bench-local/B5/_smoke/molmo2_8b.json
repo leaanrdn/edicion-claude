@@ -1,0 +1,36 @@
+{
+ "etapa": "B5",
+ "candidato": "molmo2_8b",
+ "fecha": "2026-10-14",
+ "puntaje": 1.0,
+ "metrica": "acc forma (flecha/círculo/ninguna)",
+ "sentido": "mayor",
+ "n": 2,
+ "detalle": {
+  "acc_por_forma": {
+   "flecha": 1.0,
+   "circulo": 1.0
+  },
+  "azar": 0.33,
+  "pointing": {
+   "punto_dentro_caja": 1.0,
+   "n": 2
+  }
+ },
+ "info": {},
+ "s_por_fila": 72.501,
+ "segundos_total": 145.0,
+ "segundos_carga": 45.3,
+ "version": {
+  "python": "3.12.8",
+  "torch": "2.6.0+cu124",
+  "transformers": "4.57.1",
+  "bitsandbytes": "0.50.2"
+ },
+ "estado": "ok",
+ "comando": "python.exe scripts/analisis/bench_adaptadores.py molmo2_8b B5 --n 2",
+ "vram_pico_gb": 7.05,
+ "rss_proceso_pico_gb": 6.12,
+ "filas": "molmo2_8b_filas.json",
+ "gb_disco": 32.28
+}

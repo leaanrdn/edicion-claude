@@ -1,0 +1,405 @@
+{
+ "ref": "R69-f5",
+ "dur_s": 59.77,
+ "auditado_hasta_s": 59.77,
+ "planos": [
+  {
+   "t0": 0.0,
+   "t1": 1.53,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "render_3d",
+   "desc": "3D cabeza humana de perfil transparente, ondas concentricas naranjas en el oido, fondo rojo"
+  },
+  {
+   "t0": 1.53,
+   "t1": 3.0,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "render_3d",
+   "desc": "3D pixar hombre ~45 sin remera, fondo azul liso, se toca el parche del cuello y sostiene la caja Tinicalm",
+   "estilo": "pixar"
+  },
+  {
+   "t0": 3.0,
+   "t1": 5.2,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.0,
+    0.55,
+    0.42,
+    1.0
+   ],
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "render_3d",
+   "desc": "3D oido en corte con ondas sonoras rojas entrando, fondo azul marino"
+  },
+  {
+   "t0": 5.2,
+   "t1": 7.4,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.0,
+    0.55,
+    0.42,
+    1.0
+   ],
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "manos",
+   "desc": "close-up manos de persona arrojando frascos de pastillas naranjas a un tacho blanco, vista cenital, cocina"
+  },
+  {
+   "t0": 7.4,
+   "t1": 9.83,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.0,
+    0.55,
+    0.42,
+    1.0
+   ],
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona",
+   "desc": "mujer ~55 de pelo canoso con gesto de dolor, mano en la mandibula, bostezando, living con biblioteca (fotorrealista)"
+  },
+  {
+   "t0": 9.83,
+   "t1": 13.0,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.0,
+    0.55,
+    0.42,
+    1.0
+   ],
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "render_3d",
+   "desc": "3D craneo en rayos X celeste con la mandibula y oido brillando rojo, ondas concentricas",
+   "apertura": {
+    "tipo": "zoom",
+    "t": 9.8
+   }
+  },
+  {
+   "t0": 13.0,
+   "t1": 17.43,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.0,
+    0.55,
+    0.42,
+    1.0
+   ],
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "render_3d",
+   "desc": "3D oido interno (canales y caracol) con rayo luminoso naranja desde la mandibula hasta el nervio"
+  },
+  {
+   "t0": 17.43,
+   "t1": 19.07,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.0,
+    0.55,
+    0.42,
+    1.0
+   ],
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "render_3d",
+   "desc": "3D craneo en rayos X de perfil, mandibula con brillo anaranjado, columna"
+  },
+  {
+   "t0": 19.07,
+   "t1": 22.43,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.0,
+    0.55,
+    0.42,
+    1.0
+   ],
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "render_3d",
+   "desc": "3D nervio auditivo inflamado (rojo) junto a caracol azul, fondo azul oscuro"
+  },
+  {
+   "t0": 22.43,
+   "t1": 24.8,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.0,
+    0.55,
+    0.42,
+    1.0
+   ],
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona",
+   "desc": "hombre ~55 acostado de noche en la cama mirando el celular, despertador 3:00 (fotorrealista)"
+  },
+  {
+   "t0": 24.8,
+   "t1": 26.3,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona",
+   "desc": "mujer ~45 a cuadro, selfie en living, sostiene sobre Tinicalm abajo y un parche en la mano; sonrie a camara",
+   "toma": "selfie"
+  },
+  {
+   "t0": 26.3,
+   "t1": 29.17,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona",
+   "desc": "mujer ~40 en jardin con hortensias, selfie, sostiene sobre Tinicalm junto a la cara; remera musculosa verde",
+   "toma": "selfie"
+  },
+  {
+   "t0": 29.17,
+   "t1": 31.8,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.0,
+    0.55,
+    0.42,
+    1.0
+   ],
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "render_3d",
+   "desc": "3D aparato digestivo: estomago con liquido amarillo, capsulas que se disuelven, fondo naranja"
+  },
+  {
+   "t0": 31.8,
+   "t1": 36.23,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona",
+   "desc": "mujer ~35 de cola alta y remera roja, de perfil en cocina blanca, se toca detras de la oreja (fotorrealista)"
+  },
+  {
+   "t0": 36.23,
+   "t1": 40.3,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.0,
+    0.55,
+    0.42,
+    1.0
+   ],
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "render_3d",
+   "desc": "3D cabeza de perfil desde atras (nuca) con capsulas de colores flotando y un parche circular en el cuello; fondo marron"
+  },
+  {
+   "t0": 40.3,
+   "t1": 43.03,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.0,
+    0.55,
+    0.42,
+    1.0
+   ],
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "render_3d",
+   "desc": "3D cabeza transparente con cerebro y nervio rojo, parche sobre el cuello y hebras de colores entrando; fondo violeta",
+   "apertura": {
+    "tipo": "zoom",
+    "t": 40.3
+   }
+  },
+  {
+   "t0": 43.03,
+   "t1": 47.33,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.0,
+    0.55,
+    0.42,
+    1.0
+   ],
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "render_3d",
+   "desc": "3D cabeza de perfil con cerebro rosado, linea verde en el cerebro y nervio celeste que se ilumina; fondo claro"
+  },
+  {
+   "t0": 47.33,
+   "t1": 49.9,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.0,
+    0.55,
+    0.42,
+    1.0
+   ],
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona",
+   "desc": "hombre ~45 acostado en cama estirando los brazos al despertar, ventana luminosa (fotorrealista)"
+  },
+  {
+   "t0": 49.9,
+   "t1": 52.6,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.0,
+    0.55,
+    0.42,
+    1.0
+   ],
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona",
+   "desc": "hombre ~60 canoso sonriendo a camara (selfie en living), sostiene el sobre Tinicalm",
+   "toma": "selfie",
+   "apertura": {
+    "tipo": "zoom",
+    "t": 49.9
+   }
+  },
+  {
+   "t0": 52.6,
+   "t1": 54.8,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.0,
+    0.55,
+    0.42,
+    1.0
+   ],
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona",
+   "desc": "mujer ~50 de pelo ondulado en jardin con flores, toma cafe de una taza, sentada en mesa de madera (fotorrealista)"
+  },
+  {
+   "t0": 54.8,
+   "t1": 56.83,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.0,
+    0.55,
+    0.42,
+    1.0
+   ],
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "producto",
+   "desc": "sobre Tinicalm 3D flotando sobre fondo durazno con sello 30 dias; gira de frente a canto hasta desaparecer"
+  },
+  {
+   "t0": 56.83,
+   "t1": 59.77,
+   "quien": "placa",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": null,
+   "bn": false,
+   "tipo_imagen": "placa",
+   "desc": "placa de diseno grafico: bosque oscuro de fondo, titulo 'Recupera tu silencio' arriba, sobre Tinicalm al centro, boton con cursor de mano, lista de 3 items con tildes y boton-pildora 'Pidelo en Floravance.com'"
+  }
+ ],
+ "transiciones": [
+  {
+   "t": 26.3,
+   "tipo": "luz",
+   "nota": "destello calido amarillo-naranja, de ~26.0 a ~26.5; sustituye el corte entre selfie living y selfie jardin"
+  }
+ ],
+ "cortes_falsos_scene": [
+  {
+   "t0": 26.23,
+   "t1": 26.43,
+   "nota": "4 marcas seguidas dentro del destello de luz; es una transicion, no 4 cortes"
+  }
+ ],
+ "overlays": [],
+ "subtitulo": {
+  "hay": true,
+  "estilo": "blanco_contorno_sin_caja",
+  "color_caja": null,
+  "mayusculas": false,
+  "karaoke": true,
+  "y_centro": 0.57,
+  "altura_fija": true,
+  "nota": "texto blanco con contorno negro, minuscula, sin caja, 1-2 lineas centradas; la palabra activa cambia a amarillo (karaoke); cifras mas chicas ('30', '12', '2+2'); altura ~0.57 fija, cruza a la doctora PIP; desaparece en el endcard (~56.8)"
+ },
+ "musica": null,
+ "estructura": {
+  "broll_hasta_s": 59.77,
+  "pct_persona_sola": 0.0
+ },
+ "no_determinado": [
+  "si las selfies (mujer con sobre, hombre con sobre) hablan o son VO (todo apunta a VO del doctor 3D)",
+  "medio (foto/video) del endcard: casi fijo, anima boton/cursor",
+  "si el doctor 3D es un clip propio recortado o un render con alfa; su caja es aproximada y varia con los gestos",
+  "zooms leves de edicion sobre los clips",
+  "musica (no se escucha el audio en cuadros)",
+  "plano 21: el giro del sobre hasta quedar de canto parece animacion del clip, no transicion de edicion"
+ ]
+}

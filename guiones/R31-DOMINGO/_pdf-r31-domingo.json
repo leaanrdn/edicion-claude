@@ -1,0 +1,124 @@
+{
+  "md": "guiones/R31-DOMINGO/mentra-r31-domingo-11.md",
+  "out": "C:/Users/user/Downloads/R31-DOMINGO-guiones.pdf",
+  "titulo": "MENTRA LABS — R31 · DOMINGO",
+  "subtitulo": "Público del día: <b>personas de 50 a 70 que dejaron de participar en reuniones por no escuchar bien</b>.<br/>11 creativos = <b>10 con público</b> (los 10 avatares del brief) + <b>1 faceless de Ginkgo</b>. <b>Sin pizarrón.</b><br/><b>10 editados y entregados</b> (36-40 s cada uno); falta el faceless, que todavía no tiene material.",
+  "intro_titulo": "El ángulo que unifica la tanda",
+  "intro": "<b>Recuperar la vida social</b> — no el miedo, no evitar que empeore. Es un ángulo nuevo en toda la cuenta: hasta acá el villano era el pitido y lo que podía pasar; en esta tanda el villano es <b>la silla vacía</b>, lo que ya se está perdiendo.<br/><br/>Cada pieza pasa por <b>una reunión concreta y distinta</b>: la mesa larga, el cumpleaños, el coro de la parroquia, la cena del domingo, la reunión de trabajo, la juntada del sábado, el asado familiar. Nadie habla del tinnitus en abstracto: hablan de la vez que se fueron antes del postre.<br/><br/>El dolor se cuenta <b>por imposibilidades</b>, nunca por vergüenza: dejó de ir, inventó una excusa, se sentó en la punta, se fue temprano. Y el CTA no vende: cada pieza cierra con una frase propia y dónde está el link.",
+  "creativos": [
+    {
+      "n": 1,
+      "publico": "Hombre 65 · rechazó cuatro invitaciones con excusas",
+      "formato": "UGC talking-head · living, tarde",
+      "dur": "39 s",
+      "subs": "estáticos",
+      "hook": "Rechacé cuatro invitaciones con excusas."
+    },
+    {
+      "n": 2,
+      "publico": "Madre 65 · su hija le pregunta por qué ya no la visita",
+      "formato": "UGC testimonial · living",
+      "dur": "40 s",
+      "subs": "karaoke",
+      "hook": "Mi hija piensa que no quiero verla."
+    },
+    {
+      "n": 3,
+      "publico": "Hombre 58 · llega a una reunión y se queda afuera",
+      "formato": "UGC unboxing · caja de cartón",
+      "dur": "39 s",
+      "subs": "estáticos",
+      "hook": "Me llegó esto antes del cumpleaños."
+    },
+    {
+      "n": 4,
+      "publico": "(sin público — entra por el ingrediente)",
+      "formato": "FACELESS Ginkgo · 3 escenas, sin voz",
+      "dur": "—",
+      "subs": "overlays",
+      "hook": "(sin voz — el mensaje va en overlay)"
+    },
+    {
+      "n": 5,
+      "publico": "Mujer 60 · cansada de pedir que le repitan",
+      "formato": "UGC talking-head · cocina",
+      "dur": "37 s",
+      "subs": "estáticos",
+      "hook": "Estoy cansada de pedir que me repitan."
+    },
+    {
+      "n": 6,
+      "publico": "Fonoaudióloga 45 · sus pacientes pierden primero la vida social",
+      "formato": "AUTORIDAD · consultorio, póster anatómico",
+      "dur": "37 s",
+      "subs": "estáticos",
+      "hook": "Mis pacientes pierden primero la vida social."
+    },
+    {
+      "n": 7,
+      "publico": "Hombre 62 · quiere volver a las cenas de los domingos",
+      "formato": "DUALCAST · comedor (VO mujer pregunta)",
+      "dur": "39 s",
+      "subs": "karaoke",
+      "hook": "¿Por qué dejaste de venir los domingos?"
+    },
+    {
+      "n": 8,
+      "publico": "Mujer 68 · abandonó el coro de la parroquia",
+      "formato": "UGC unboxing · sobre acolchado",
+      "dur": "40 s",
+      "subs": "estáticos",
+      "hook": "Me llegó esto y dejé el coro."
+    },
+    {
+      "n": 9,
+      "publico": "Hombre 55 · en las reuniones elige el lugar más silencioso",
+      "formato": "UGC talking-head · escritorio en casa",
+      "dur": "36 s",
+      "subs": "estáticos",
+      "hook": "En cada reunión busco el rincón silencioso."
+    },
+    {
+      "n": 10,
+      "publico": "Mujer 58 · vuelve a las juntadas y se queda hasta el final",
+      "formato": "UGC testimonial · living, de noche",
+      "dur": "37 s",
+      "subs": "karaoke",
+      "hook": "Volví a las juntadas de los sábados."
+    },
+    {
+      "n": 11,
+      "publico": "Mujer 62 · dejó de asistir a las reuniones familiares",
+      "formato": "DUALCAST · living (VO hombre —el hijo—)",
+      "dur": "39 s",
+      "subs": "karaoke",
+      "hook": "¿Te ofendiste por algo, mamá?"
+    }
+  ],
+  "notas": [
+    [
+      "Sin pizarrón, y el faceless es de Ginkgo",
+      "Los dos pedidos del día se cumplen: <b>ninguna pieza usa pizarrón</b> —el formato venía de tres tandas seguidas— y el único faceless entra <b>por el ingrediente</b>, no por el problema: tres escenas sin voz (BEFORE en blanco y negro · AFTER en color · PRODUCTO) donde el mensaje lo llevan el texto en overlay y el giro musical."
+    ],
+    [
+      "El villano es la silla vacía",
+      "Ninguna pieza abre por el pitido: abren por <b>la reunión a la que no fue</b>. El pitido aparece recién en el mecanismo, cuando ya se entendió qué se está perdiendo. Es lo que separa esta tanda de todas las anteriores, donde el problema se nombraba en el primer segundo."
+    ],
+    [
+      "Dos dualcast que no reparten igual",
+      "El <b>7</b> va con voz en off <b>mujer</b> contra avatar hombre y 4 preguntas; el <b>11</b> con voz en off <b>hombre</b> —el hijo— contra avatar mujer y solo 3, dejando tres bloques de ella sola. Emparejamiento invertido y cadencia distinta, mixto de género en los dos. El 11 arranca con una suposición que ella corrige: <i>«¿te ofendiste por algo, mamá?»</i>."
+    ],
+    [
+      "Fonemas y repetición",
+      "Los <b>60 bloques verificados con el contador rioplatense</b>: 50 de cuerpo en 105-112 y 10 de OFERTA en 44-70 (en dualcast suman las dos voces). <b>Cero oraciones-fórmula repetidas</b> medido por n-gramas de 6 palabras entre los 60; lo único compartido es cómo se toma el producto, entre los dos unboxings."
+    ],
+    [
+      "B-roll: el banco se quedó sin producto",
+      "<b>50 clips, ninguno repetido entre creativos.</b> Pero después de cinco días de renovaciones el banco quedó <b>sin cierres de producto libres</b>: quedaban 4 con el frasco a la vista para 10 piezas. Se hicieron dos cosas: el bloque de PRODUCTO pasó a apoyarse en el mecanismo (la regla es <i>último b-roll = producto</i>, no producto en dos bloques), y <b>siete piezas cierran con un clip de producto de R26</b>, el lunes, el día más lejano. Los creativos 1, 2 y 3 sí cierran con clips vírgenes. <b>Conviene generar tanda de producto nueva antes de la próxima renovación.</b>"
+    ],
+    [
+      "Falta generar",
+      "El <b>faceless de Ginkgo (4)</b>, que no tiene material. Y el b-roll propio de este público, que el banco no tiene: <b>la mesa larga, el coro, la sala de reunión, la juntada de sábado y el asado familiar</b>. Los cinco se resolvieron con lo que había —una sobremesa, una reunión de trabajo, chicos jugando— pero ninguna es la escena que el guión nombra."
+    ]
+  ]
+}

@@ -1,0 +1,47 @@
+{
+ "etapa": "B3",
+ "candidato": "transnetv2",
+ "fecha": "2026-10-14",
+ "puntaje": 0.974,
+ "metrica": "F1 de cortes (±0,25 s) sobre R68 jj1-7",
+ "sentido": "mayor",
+ "n": 19,
+ "detalle": {
+  "cortes_R": "19/20",
+  "cortes_P": "19/19",
+  "recall": 0.95,
+  "precision": 1.0,
+  "transiciones_R": "0/0",
+  "transiciones_P": "0/0",
+  "transiciones_con_corte_cerca": "0/0",
+  "por_ref": {
+   "R68-jj1": {
+    "cortes_R": "19/20",
+    "cortes_P": "19/19",
+    "trans_R": "0/0",
+    "trans_P": "0/0"
+   }
+  },
+  "umbral": 0.3,
+  "variantes": {
+   "umbral_0.5": {
+    "cortes_R": "13/20",
+    "cortes_P": "13/13",
+    "recall": 0.65,
+    "precision": 1.0
+   }
+  }
+ },
+ "s_por_fila": 12.518,
+ "segundos_total": 12.5,
+ "segundos_carga": 6.3,
+ "version": {
+  "python": "3.12.8",
+  "torch": "2.6.0+cu124"
+ },
+ "estado": "ok",
+ "comando": "python.exe scripts/analisis/bench_adaptadores.py transnetv2 B3 --n 2",
+ "vram_pico_gb": 0.06,
+ "rss_proceso_pico_gb": 0.67,
+ "gb_disco": 0.0
+}

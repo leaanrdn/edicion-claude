@@ -1,0 +1,192 @@
+[
+ {
+  "id": "c2-P02-CAJA-ABRIR",
+  "titulo": "POV manos abren la caja del frasco",
+  "para": "c2 [SEMILLA DE CONSECUENCIA + PRODUCTO]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, POV: close-up manos de mujer argentina 45 años sentada abriendo la caja de cartón del frasco de gotero Mentra sobre la mesa; no mira a cámara, sólo las manos. Comedor, luz de día.",
+  "veo": "Handheld POV. Her hands lift the flaps of the cardboard box and open it slowly. No dialogue.",
+  "nota": "b37 plano 2 · 4,1-7,2 s · pantalla completa · VIDEO. Manos abriendo la caja (en la ref, caja morada). Termina en disolvencia a 7,2 s."
+ },
+ {
+  "id": "c2-P04-FRASCO-MESA",
+  "titulo": "el frasco sobre la mesa del comedor",
+  "para": "c2 [PRODUCTO 1/4]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "Close-up del frasco de gotero Mentra de pie sobre la mesa de un comedor, luz de día, fondo desenfocado con heladera plateada; el frasco llena medio cuadro.",
+  "veo": "Static camera. Soft daylight shifts slowly across the glass of the bottle. No dialogue.",
+  "nota": "b37 plano 4 · 10,3-12,1 s · pantalla completa · VIDEO. Toma de producto (en la ref, frasco violeta)."
+ },
+ {
+  "id": "c2-P06-FRASCO-RECOSTADO",
+  "titulo": "frasco recostado con el gotero afuera",
+  "para": "c2 [PRODUCTO 1/4]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "Close-up del frasco de gotero Mentra recostado sobre una mesa de madera clara, el gotero afuera con líquido rosa en la punta; el frasco llena medio cuadro, luz de día.",
+  "veo": "Static camera. The pink liquid glistens at the dropper tip while the bottle stays still. No dialogue.",
+  "nota": "b37 plano 6 · 14,0-16,1 s · pantalla completa · VIDEO. En la ref el frasco recostado deja caer cápsulas; acá sin cápsulas ni gotas cayendo."
+ },
+ {
+  "id": "c2-P08-ESTANTE-CAJAS",
+  "titulo": "fila de cajas del frasco en una estantería",
+  "para": "c2 [PRODUCTO 2/4]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "Primer plano frontal de una estantería iluminada de una tienda con una fila de cajas de cartón del frasco de gotero Mentra apiladas, fondo desenfocado; las cajas llenan el cuadro.",
+  "veo": "Static camera. Soft shop light flickers slightly along the row of boxes. No dialogue.",
+  "nota": "b37 plano 8 · 18,7-21,6 s · pantalla completa · VIDEO. En la ref, fila de cajas moradas en estantería de tienda."
+ },
+ {
+  "id": "c2-P09-OIDO-CIRCULACION",
+  "titulo": "render 3d del oído con la circulación",
+  "para": "c2 [PRODUCTO 2/4]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d ultrarrealista del oído interno en corte: sangre con glóbulos rojos fluyendo por los capilares hacia la cóclea, luz cálida, fondo oscuro. no text.",
+  "veo": "Slow push-in. Red blood cells flow steadily through the capillaries toward the cochlea. No dialogue.",
+  "nota": "b37 plano 9 · 21,6-23,1 s · pantalla completa · VIDEO. En la ref, torrente sanguíneo 3D; acá la circulación que llega al oído. O DEL BANCO."
+ },
+ {
+  "id": "c2-P10-OIDO-CALMA",
+  "titulo": "render 3d del oído: las ondas rojas se apagan",
+  "para": "c2 [PRODUCTO 2/4]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d ultrarrealista del oído con ondas rojas del zumbido que se apagan y la cóclea pasando a un tono azul calmo, fondo oscuro. no text.",
+  "veo": "Slow push-in. The red waves around the ear fade away and the cochlea glows a calm blue. No dialogue.",
+  "nota": "b37 plano 10 · 23,1-25,8 s · pantalla completa · VIDEO. En la ref, anatomía 3D con grasa disolviéndose; acá el zumbido que baja (descansar)."
+ },
+ {
+  "id": "c2-P12-MELISA",
+  "titulo": "ráfaga: hojas de melisa",
+  "para": "c2 [PRODUCTO 3/4]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "Close-up de hojas reales de melisa verdes sobre una mesa de madera clara, luz natural de día. no text.",
+  "veo": "Static camera. A few fresh lemon balm leaves fall onto the wooden table. No dialogue.",
+  "nota": "b37 plano 12 · 27,1-27,9 s · pantalla completa · VIDEO. Ráfaga de ingredientes (<1 s); en la ref, leche vertiéndose. 1.º del texto: melisa."
+ },
+ {
+  "id": "c2-P13-GINKGO",
+  "titulo": "ráfaga: hojas de ginkgo en un cuenco",
+  "para": "c2 [PRODUCTO 3/4]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "Hojas reales de ginkgo amarillo-verdosas cayendo dentro de un cuenco de cerámica blanca sobre una mesa, plano cenital, luz natural. no text.",
+  "veo": "Static camera. Ginkgo leaves fall into the ceramic bowl one by one. No dialogue.",
+  "nota": "b37 plano 13 · 27,9-28,9 s · pantalla completa · VIDEO. Ráfaga (<1 s); en la ref, maníes cayendo en un tazón. 2.º del texto: ginkgo."
+ },
+ {
+  "id": "c2-P14-BANANA-B6",
+  "titulo": "ráfaga: manos pelan una banana (B6)",
+  "para": "c2 [PRODUCTO 3/4]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, POV: close-up manos de mujer argentina 45 años de pie pelando una banana madura; no mira a cámara, sólo las manos. Cocina, luz de día. no text.",
+  "veo": "Handheld POV. Her hands peel back the banana skin slowly. No dialogue.",
+  "nota": "b37 plano 14 · 28,9-29,7 s · pantalla completa · VIDEO. Ráfaga (<1 s); igual que la ref (POV mano pelando banana). 3.º del texto: vitamina B6."
+ },
+ {
+  "id": "c2-P15-LEGUMBRES-B9",
+  "titulo": "ráfaga: legumbres (B9)",
+  "para": "c2 [PRODUCTO 3/4]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "Lentejas y garbanzos crudos en montoncitos sobre una mesa de madera rústica, luz natural, plano cenital. no text.",
+  "veo": "Static camera. A few lentils roll gently across the rustic wooden table. No dialogue.",
+  "nota": "b37 plano 15 · 29,7-30,5 s · pantalla completa · VIDEO. Ráfaga (<1 s); en la ref, almendras y semillas sobre madera. 4.º del texto: B9."
+ },
+ {
+  "id": "c2-P16-HUEVO-B12",
+  "titulo": "ráfaga: huevos (B12)",
+  "para": "c2 [PRODUCTO 3/4]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "Primer plano de dos huevos marrones enteros sobre una tabla de madera rústica, luz natural lateral, fondo de cocina desenfocado. no text.",
+  "veo": "Static camera. One egg rolls slightly and settles against the other. No dialogue.",
+  "nota": "b37 plano 16 · 30,5-31,0 s · pantalla completa · VIDEO. Ráfaga (<1 s); en la ref, raíces de maca sobre superficie rústica. 5.º del texto: B12."
+ },
+ {
+  "id": "c2-P17-NARANJA-NUECES",
+  "titulo": "ráfaga: naranja y nueces de Brasil (C y selenio)",
+  "para": "c2 [PRODUCTO 3/4]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "Una naranja cortada por la mitad y nueces de Brasil sobre una tabla de madera, luz natural, plano cenital. no text.",
+  "veo": "Static camera, subtle motion. A drop of juice slides down the orange half. No dialogue.",
+  "nota": "b37 plano 17 · 31,0-31,6 s · pantalla completa · VIDEO. Ráfaga (<1 s); en la ref es foto (hongo reishi) con zoom: zoom en edición. 6.º y 7.º del texto: vitamina C y selenio."
+ },
+ {
+  "id": "c2-P19-FRASCO-DESENROSCAR",
+  "titulo": "manos desenroscan el frasco",
+  "para": "c2 [PRODUCTO 4/4]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Close-up manos de mujer de pie desenroscando la tapa del frasco de gotero Mentra en una cocina; no mira a cámara, sólo las manos en cuadro; el frasco llena medio cuadro.",
+  "veo": "Static camera. Her hands twist off the cap of the bottle and lift the dropper slightly. No dialogue.",
+  "nota": "b37 plano 19 · 33,2-34,1 s · pantalla completa · VIDEO. En la ref, persona sacando una cápsula del frasco. Boca fuera de cuadro, gotero sin ir a la boca."
+ },
+ {
+  "id": "c2-P20-SUBLINGUAL",
+  "titulo": "3D: gotas rosas bajo la lengua",
+  "para": "c2 [PRODUCTO 4/4]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d ultrarrealista de una boca en corte, gotas de líquido rosa cayendo bajo la lengua y absorbiéndose en el tejido, fondo oscuro. no text.",
+  "veo": "Slow push-in. Pink drops fall under the tongue and are absorbed into the tissue. No dialogue.",
+  "nota": "b37 plano 20 · 34,1-34,9 s · pantalla completa · VIDEO. En la ref, persona tomando la cápsula con agua; la pipeta nunca entra a la boca: O DEL BANCO sublingual/."
+ },
+ {
+  "id": "c2-P21-DESAYUNO-FRASCO",
+  "titulo": "POV manos con el frasco en el desayuno",
+  "para": "c2 [PRODUCTO 4/4]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, POV: close-up manos de mujer argentina 45 años sentada sosteniendo el frasco de gotero Mentra junto a una taza de té y una tostada; no mira a cámara, sólo las manos. Mesa del desayuno, luz de mañana.",
+  "veo": "Handheld POV. Her hands set the bottle down beside the cup and tostada. No dialogue.",
+  "nota": "b37 plano 21 · 34,9-35,9 s · pantalla completa · VIDEO. POV manos como la ref (manos con una palta cortada, 'desayuno y listo'); la palta se omite: queda en la ráfaga de ingredientes sólo lo del texto."
+ },
+ {
+  "id": "c2-P24-LAVANDA",
+  "titulo": "caja y frasco junto a lavanda con destellos",
+  "para": "c2 [PRUEBA SOCIAL]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "Primer plano de la caja de cartón y el frasco de gotero Mentra sobre una mesa blanca junto a ramitas de lavanda, destellos de luz suaves, fondo claro desenfocado.",
+  "veo": "Static camera. Soft sparkles of light drift over the box, the bottle and the lavender. No dialogue.",
+  "nota": "b37 plano 24 · 39,0-43,5 s · pantalla completa · VIDEO. Entra con disolvencia en 39,0. Clip de 4,5 s: se corta en edición."
+ },
+ {
+  "id": "c2-P25-FRASCO-ENVIO",
+  "titulo": "frasco recostado sobre el paquete de envío",
+  "para": "c2 [PRUEBA SOCIAL]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "Close-up del frasco de gotero Mentra recostado sobre un paquete de envío de cartón, el gotero al lado con líquido rosa; el frasco llena medio cuadro, luz de día.",
+  "veo": "Static camera. The bottle stays still while the pink liquid glistens at the dropper tip. No dialogue.",
+  "nota": "b37 plano 25 · 43,5-45,2 s · pantalla completa · VIDEO. En la ref, frasco recostado derramando cápsulas; acá sin cápsulas ni gotas cayendo. Disolvencia en 45,5 al a-roll."
+ },
+ {
+  "id": "c2-P27-DOS-FRASCOS",
+  "titulo": "detalle de dos frascos en un estante",
+  "para": "c2 [OFERTA 3/4]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "Plano detalle de dos frascos de gotero Mentra apoyados lado a lado en un estante de madera de farmacia, fondo desenfocado; los frascos llenan medio cuadro.",
+  "veo": "Static camera. Soft light slides slowly across the two bottles on the shelf. No dialogue.",
+  "nota": "b37 plano 27 · 49,8-51,8 s · pantalla completa · VIDEO. En la ref, detalle de cajas en estante de farmacia; acá los dos frascos (2x1)."
+ },
+ {
+  "id": "c2-P29-FRASCO-VENTANA",
+  "titulo": "primer plano del frasco sobre la mesa",
+  "para": "c2 [OFERTA 4/4]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "Primer plano del frasco de gotero Mentra sobre una mesa de madera junto a una ventana, luz natural suave de día; el frasco llena medio cuadro.",
+  "veo": "Static camera. Daylight shifts softly on the bottle while a plant leaf sways in the background. No dialogue.",
+  "nota": "b37 plano 29 · 53,8-56,3 s · pantalla completa · VIDEO. Último b-roll antes del plano final del a-roll (56,3-58,1)."
+ }
+]

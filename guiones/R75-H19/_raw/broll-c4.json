@@ -1,0 +1,377 @@
+[
+ {
+  "id": "c4-P01-MESA-IZQ",
+  "titulo": "POV manos abiertas señalando una bandeja de frascos sobre la mesa de acero",
+  "para": "c4 [HOOK + DOLOR]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, POV: close-up manos de hombre argentino 45 años de pie, palmas arriba, señalando una bandeja de frascos de gotero Mentra sobre una mesa de acero; no mira a cámara, sólo las manos. Taller, luz de día.",
+  "veo": "Static camera. The open hands sway slightly toward the tray of bottles. No dialogue.",
+  "nota": "t11 plano 1 · 0,0-1,5 s · pantalla completa · VIDEO. POV filmado por el dueño, sector PRODUCCIÓN/ENVASADO (c3 es la pila de envíos). Sin «no text.» por el producto en cuadro. En edición: cartel «POV: …» redondeado blanco arriba, estilo de la ref."
+ },
+ {
+  "id": "c4-P02-MESA-DER",
+  "titulo": "POV manos hacia la mesa con los frascos terminados",
+  "para": "c4 [HOOK + DOLOR]",
+  "org": "derivada de c4-P01-MESA-IZQ",
+  "estilo": "ACTING",
+  "nanobanana": "Sobre «c4-P01-MESA-IZQ»: las manos se abren ahora hacia una mesa de acero con cinco frascos de gotero Mentra apilados y cajas de cartón debajo. Mismo taller, misma luz.",
+  "veo": "Static camera. The hands gesture slowly toward the bottles on the steel table. No dialogue.",
+  "nota": "t11 plano 2 · 1,5-3,57 s · pantalla completa · VIDEO. Mismo POV que P01 pero cámara girada a la mesa de frascos (diferenciar encuadre y acción)."
+ },
+ {
+  "id": "c4-P03-PROBLEMA",
+  "titulo": "POV manos abiertas ante la línea de envasado",
+  "para": "c4 [HOOK + DOLOR]",
+  "org": "derivada de c4-P01-MESA-IZQ",
+  "estilo": "ACTING",
+  "nanobanana": "Sobre «c4-P01-MESA-IZQ»: manos abiertas, palmas arriba, frente a una línea de envasado con frascos de gotero Mentra alineados en una cinta. Mismo taller.",
+  "veo": "Static camera. Both open hands lift slightly as if asking. No dialogue.",
+  "nota": "t11 plano 3 · 3,57-4,33 s · pantalla completa · VIDEO. Plano corto (0,8 s): manos abiertas, cámara a la altura del pecho."
+ },
+ {
+  "id": "c4-P04-DESPACHAMOS",
+  "titulo": "POV manos señalan la mesa de frascos y el fondo del taller",
+  "para": "c4 [HOOK + DOLOR]",
+  "org": "derivada de c4-P01-MESA-IZQ",
+  "estilo": "ACTING",
+  "nanobanana": "Sobre «c4-P01-MESA-IZQ»: manos abiertas hacia una mesa de acero con cuatro frascos de gotero Mentra; al fondo, tanques y dos operarios envasando. Mismo taller, misma luz.",
+  "veo": "Static camera. The hands open wider toward the workshop. No dialogue.",
+  "nota": "t11 plano 4 · 4,33-6,93 s · pantalla completa · VIDEO. Plano más abierto: se ve el taller entero."
+ },
+ {
+  "id": "c4-P05-NO-VENDER",
+  "titulo": "POV una mano señala los frascos en la mesa",
+  "para": "c4 [HOOK + DOLOR]",
+  "org": "derivada de c4-P01-MESA-IZQ",
+  "estilo": "ACTING",
+  "nanobanana": "Sobre «c4-P01-MESA-IZQ»: caminando, la mano derecha señala frascos de gotero Mentra apilados sobre la mesa; un rollo de cinta al lado. Mismo taller.",
+  "veo": "Static camera. The right hand points toward the stacked bottles. No dialogue.",
+  "nota": "t11 plano 5 · 6,93-8,03 s · pantalla completa · VIDEO. Se camina hacia la mesa; una sola mano señala."
+ },
+ {
+  "id": "c4-P06-LLEVA-TIEMPO",
+  "titulo": "POV la mano señala de cerca los frascos de la mesa",
+  "para": "c4 [HOOK + DOLOR]",
+  "org": "derivada de c4-P01-MESA-IZQ",
+  "estilo": "ACTING",
+  "nanobanana": "Sobre «c4-P01-MESA-IZQ»: la mano señala de cerca dos frascos de gotero Mentra en primer plano; taller de envasado desenfocado al fondo. Misma luz.",
+  "veo": "Static camera. The pointing hand taps the air toward the bottles. No dialogue.",
+  "nota": "t11 plano 6 · 8,03-9,77 s · pantalla completa · VIDEO. Más cerca de la mesa que P05: los frascos ocupan el borde derecho del cuadro."
+ },
+ {
+  "id": "c4-P07-FRASCO-MANO",
+  "titulo": "POV manos sosteniendo un frasco de gotero Mentra al pecho",
+  "para": "c4 [DOLOR 1/3]",
+  "org": "derivada de c4-P01-MESA-IZQ",
+  "estilo": "ACTING",
+  "nanobanana": "Sobre «c4-P01-MESA-IZQ»: las manos sostienen un frasco de gotero Mentra al pecho; cajas de cartón detrás. Mismo taller, misma luz.",
+  "veo": "Static camera. The hands turn the bottle slightly in the light. No dialogue.",
+  "nota": "t11 plano 7 · 9,8-16,5 s · VIDEO. A-ROLL del tramo [DOLOR 1/3] = mitad de ARRIBA del split de la ref (arriba el POV, abajo un render 3d). El cartel de palabras clave de la ref va como subtítulo estándar.",
+  "split": "SPLIT arriba-abajo 9,8-13,1 s de la ref: ARRIBA = este a-roll (el que habla) · ABAJO = c4-P07b-ACTIVOS-3D (mudo), costura en degradé"
+ },
+ {
+  "id": "c4-P07b-ACTIVOS-3D",
+  "titulo": "abajo: render 3d de hojas de ginkgo y melisa flotando",
+  "para": "c4 [DOLOR 1/3]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d de hojas de ginkgo y melisa flotando sobre fondo oscuro liso, con partículas verdes luminosas alrededor, vista cercana. Ultrarrealista, sin personas. no text.",
+  "veo": "Slow push-in. The leaves rotate gently and the green particles drift upward. No dialogue.",
+  "nota": "t11 plano 7 · 9,8-13,1 s · MITAD DE ABAJO de la pantalla dividida (en la ref: bacterias/esferas en render 3d). VIDEO. Copia el estilo de la ref (render 3d); acá son los activos.",
+  "split": "SPLIT: MITAD DE ABAJO bajo el a-roll c4-P07-FRASCO-MANO (que habla), costura en degradé"
+ },
+ {
+  "id": "c4-P07c-FRASCO-MANO-2",
+  "titulo": "arriba: mano gira el frasco de gotero Mentra",
+  "para": "c4 [DOLOR 1/3]",
+  "org": "derivada de c4-P01-MESA-IZQ",
+  "estilo": "ACTING",
+  "nanobanana": "Sobre «c4-P01-MESA-IZQ»: una mano gira un frasco de gotero Mentra cerca de la cámara; mesa de envasado y tanques desenfocados. Mismo taller.",
+  "veo": "Static camera. The hand lifts the bottle a little toward the lens. No dialogue.",
+  "nota": "t11 plano 7 · 13,1-16,5 s · pantalla dividida arriba-abajo: MITAD DE ARRIBA, segundo clip del plano 7 (≤4 s por clip). VIDEO. Abajo va P07d.",
+  "split": "SPLIT: MITAD DE ARRIBA (mudo, 2.º clip del plano 7 de la ref) · ABAJO = c4-P07d-ACTIVOS-3D-2"
+ },
+ {
+  "id": "c4-P07d-ACTIVOS-3D-2",
+  "titulo": "abajo: render 3d de siete esferas luminosas (los activos)",
+  "para": "c4 [DOLOR 1/3]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d de siete esferas luminosas de colores cálidos flotando juntas sobre fondo oscuro liso, brillo suave, vista cercana. Ultrarrealista, sin personas. no text.",
+  "veo": "Slow push-in. The seven spheres orbit slowly around each other. No dialogue.",
+  "nota": "t11 plano 7 · 13,1-16,5 s · MITAD DE ABAJO de la pantalla dividida, segundo clip. VIDEO.",
+  "split": "SPLIT: MITAD DE ABAJO del 2.º clip del plano 7 · ARRIBA = c4-P07c-FRASCO-MANO-2, costura en degradé"
+ },
+ {
+  "id": "c4-P08-ESO-NO-SE-ACELERA",
+  "titulo": "arriba: mano muestra el frasco de gotero Mentra a cámara",
+  "para": "c4 [DOLOR 1/3]",
+  "org": "derivada de c4-P01-MESA-IZQ",
+  "estilo": "ACTING",
+  "nanobanana": "Sobre «c4-P01-MESA-IZQ»: una mano muestra un frasco de gotero Mentra de frente a cámara; mesa de envasado desenfocada. Mismo taller.",
+  "veo": "Static camera. The hand holds the bottle steady in front of the lens. No dialogue.",
+  "nota": "t11 plano 8 · 16,53-17,53 s · pantalla dividida arriba-abajo: MITAD DE ARRIBA. VIDEO. Abajo repite el render 3d de P07d.",
+  "split": "SPLIT: MITAD DE ARRIBA (mudo) · ABAJO repite c4-P07d-ACTIVOS-3D-2, costura en degradé"
+ },
+ {
+  "id": "c4-P09-SELLAR-FRASCO",
+  "titulo": "arriba: el dueño de perfil sella un frasco",
+  "para": "c4 [DOLOR 2/3]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 45 años, barba corta, buzo azul, de pie, de perfil, no mira a cámara, serio, cierra con las manos la tapa de un frasco de gotero Mentra sobre una mesa de acero. Taller de día.",
+  "veo": "Static camera. He presses the cap of the bottle down firmly with both hands. No dialogue.",
+  "nota": "t11 plano 9 · 17,53-18,33 s · pantalla dividida arriba-abajo: MITAD DE ARRIBA. VIDEO. = MISMO HOMBRE DEL A-ROLL (misma ropa: buzo oscuro). Abajo va P09b.",
+  "split": "SPLIT: MITAD DE ARRIBA (mudo) · ABAJO = c4-P09b-GOTERO-APAGADO-3D, costura en degradé"
+ },
+ {
+  "id": "c4-P09b-GOTERO-APAGADO-3D",
+  "titulo": "abajo: render 3d de gotas apagadas, sin brillo",
+  "para": "c4 [DOLOR 2/3]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d de una gota de líquido opaco y grisáceo cayendo de un gotero a un fondo oscuro liso, sin brillo, vista cercana. Ultrarrealista, sin personas. no text.",
+  "veo": "Slow push-in. The dull grey drop swells and falls without any glow. No dialogue.",
+  "nota": "t11 planos 9 y 10 (de 17,53 a 19,0) · MITAD DE ABAJO de la pantalla dividida (en la ref: render 3d de un cúmulo de bacterias). VIDEO. Cubre «si lo apurás… te queda un frasco que no sirve».",
+  "split": "SPLIT: MITAD DE ABAJO bajo c4-P09 y c4-P10 (planos 9-10 de la ref), costura en degradé"
+ },
+ {
+  "id": "c4-P10-TE-QUEDA",
+  "titulo": "arriba: el dueño sella el frasco, plano más cercano",
+  "para": "c4 [DOLOR 2/3]",
+  "org": "derivada de c4-P09-SELLAR-FRASCO",
+  "estilo": "ACTING",
+  "nanobanana": "Sobre «c4-P09-SELLAR-FRASCO»: sostiene un frasco de gotero Mentra y lo aprieta con la otra mano, plano más cercano. Mismo hombre, mismo taller.",
+  "veo": "Static camera. He tightens the cap and lets go of the bottle. No dialogue.",
+  "nota": "t11 plano 10 · 18,33-19,0 s · pantalla dividida arriba-abajo: MITAD DE ARRIBA. VIDEO. = MISMO HOMBRE DEL A-ROLL; encuadre más cercano que P09.",
+  "split": "SPLIT: MITAD DE ARRIBA (mudo) · ABAJO sigue c4-P09b-GOTERO-APAGADO-3D, costura en degradé"
+ },
+ {
+  "id": "c4-P10b-MANOS-TAPA",
+  "titulo": "POV manos cerrando la tapa de un frasco de gotero Mentra",
+  "para": "c4 [DOLOR 2/3]",
+  "org": "derivada de c4-P01-MESA-IZQ",
+  "estilo": "ACTING",
+  "nanobanana": "Sobre «c4-P01-MESA-IZQ»: las manos cierran con fuerza la tapa de un frasco de gotero Mentra sobre la mesa de acero; plano a la altura del pecho. Mismo taller.",
+  "veo": "Static camera. The hands press the cap of the bottle down firmly and let it rest on the steel table. No dialogue.",
+  "nota": "POV GEMELO (a-roll) para llevar la voz del tramo [DOLOR 2/3]: en la ref los planos 9-10 (17,53-19,0 s) son un split con el dueño sellando el frasco de perfil (c4-P09, c4-P10, mudos) y abajo c4-P09b (3D) · VIDEO."
+ },
+ {
+  "id": "c4-P11-FRASCO-VENTANA",
+  "titulo": "frasco de gotero Mentra sobre madera junto a la ventana",
+  "para": "c4 [DOLOR 2/3]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Frasco de gotero Mentra de frente, apoyado, llenando medio cuadro, sobre un estante de madera junto a una ventana con luz de día; otro frasco desenfocado detrás. Primer plano a la altura del frasco.",
+  "veo": "Static camera. The bottle stays still while soft daylight shifts across the label. No dialogue.",
+  "nota": "t11 plano 11 · 19,0-22,5 s · pantalla completa · VIDEO. En la ref es una foto de producto de IA con partículas en el aire. En edición: cartel «QUE NO FUNCIONE» tipo placa blanca sin caja (ref 24,25-25,75 s)."
+ },
+ {
+  "id": "c4-P11b-FRASCO-VENTANA-2",
+  "titulo": "dos frascos de gotero Mentra en el estante, ángulo lateral",
+  "para": "c4 [DOLOR 2/3]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Dos frascos de gotero Mentra apoyados sobre un estante de madera, vistos de tres cuartos desde la derecha, luz de día cálida de ventana. Primer plano bajo, el frasco de adelante llena medio cuadro.",
+  "veo": "Static camera. Dust motes float slowly in the window light. No dialogue.",
+  "nota": "t11 plano 11 · 22,5-26,0 s · pantalla completa · VIDEO. Segundo clip del plano 11 (≤4 s por clip), ángulo distinto al P11."
+ },
+ {
+  "id": "c4-P12-HOJAS-SECAS",
+  "titulo": "POV mano desmenuzando hojas de ginkgo secas",
+  "para": "c4 [DOLOR 3/3]",
+  "org": "derivada de c4-P01-MESA-IZQ",
+  "estilo": "ACTING",
+  "nanobanana": "Sobre «c4-P01-MESA-IZQ»: una mano sostiene hojas de ginkgo secas y quebradizas sobre la mesa de acero; la otra apoyada al borde. Mismo taller.",
+  "veo": "Static camera. The fingers crumble the dry leaves slowly. No dialogue.",
+  "nota": "t11 plano 12 · 26,0-33,9 s · VIDEO. A-ROLL del tramo [DOLOR 3/3] = mitad de ARRIBA del split de la ref (arriba la mano con tierra seca, abajo un macro).",
+  "split": "SPLIT arriba-abajo 26,0-29,9 s de la ref: ARRIBA = este a-roll (el que habla) · ABAJO = c4-P12b-OIDO-POCA-SANGRE-3D (mudo), costura en degradé"
+ },
+ {
+  "id": "c4-P12b-OIDO-POCA-SANGRE-3D",
+  "titulo": "abajo: render 3d del oído con pocos capilares finos",
+  "para": "c4 [DOLOR 3/3]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d en corte del oído interno con capilares finos y pálidos, casi sin sangre fluyendo, tonos fríos azulados, vista cercana. Ultrarrealista, sin personas. no text.",
+  "veo": "Slow push-in. The thin capillaries barely pulse with a weak trickle of blood. No dialogue.",
+  "nota": "t11 plano 12 · 26,0-29,9 s · MITAD DE ABAJO de la pantalla dividida (en la ref: tierra seca agrietada en una maceta). VIDEO. Cubre «nace en la poca sangre que le llega al oído».",
+  "split": "SPLIT: MITAD DE ABAJO bajo el a-roll c4-P12-HOJAS-SECAS (que habla), costura en degradé"
+ },
+ {
+  "id": "c4-P12c-HOJAS-SECAS-2",
+  "titulo": "arriba: la mano deja caer el polvo de hojas secas",
+  "para": "c4 [DOLOR + SEMILLA DE CONSECUENCIA + PRODUCTO]",
+  "org": "derivada de c4-P01-MESA-IZQ",
+  "estilo": "ACTING",
+  "nanobanana": "Sobre «c4-P01-MESA-IZQ»: una mano deja caer polvo de hojas secas sobre la mesa de acero; cajas de cartón a un lado. Mismo taller.",
+  "veo": "Static camera. The dust falls from the open hand onto the table. No dialogue.",
+  "nota": "t11 plano 12 · 29,9-33,87 s · pantalla dividida arriba-abajo: MITAD DE ARRIBA, segundo clip. VIDEO. Abajo va P12d.",
+  "split": "SPLIT: MITAD DE ARRIBA (mudo, 2.º clip del plano 12 de la ref) · ABAJO = c4-P12d-ZUMBIDO-3D"
+ },
+ {
+  "id": "c4-P12d-ZUMBIDO-3D",
+  "titulo": "abajo: render 3d del oído con un halo naranja que se instala",
+  "para": "c4 [DOLOR + SEMILLA DE CONSECUENCIA + PRODUCTO]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d de una cabeza humana de perfil, oído con un halo naranja pulsante y ondas finas alrededor, fondo oscuro liso, vista cercana. Ultrarrealista. no text.",
+  "veo": "Slow push-in. The orange halo pulses and the waves spread wider. No dialogue.",
+  "nota": "t11 plano 12 · 29,9-33,87 s · MITAD DE ABAJO de la pantalla dividida, segundo clip. VIDEO. Cubre «el zumbido no baja… más se instala».",
+  "split": "SPLIT: MITAD DE ABAJO del 2.º clip del plano 12 · ARRIBA = c4-P12c-HOJAS-SECAS-2, costura en degradé"
+ },
+ {
+  "id": "c4-P13-ESTO-VA-AHI",
+  "titulo": "POV manos abiertas hacia la mesa con frascos apilados",
+  "para": "c4 [DOLOR + SEMILLA DE CONSECUENCIA + PRODUCTO]",
+  "org": "derivada de c4-P01-MESA-IZQ",
+  "estilo": "ACTING",
+  "nanobanana": "Sobre «c4-P01-MESA-IZQ»: manos abiertas, palmas arriba, hacia la mesa con frascos de gotero Mentra apilados y una caja de cartón debajo. Mismo taller.",
+  "veo": "Static camera. The open hands present the table of bottles. No dialogue.",
+  "nota": "t11 plano 13 · 33,87-35,8 s · pantalla completa · VIDEO. Plano del bloque; cubre «Esto va justo ahí»."
+ },
+ {
+  "id": "c4-P14-OIDO-FLUJO-3D",
+  "titulo": "render 3d del oído interno con la sangre volviendo a fluir",
+  "para": "c4 [PRODUCTO]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d en corte del oído interno: capilares rojos que se llenan de sangre y se iluminan, tejido sano alrededor, tonos cálidos, vista cercana. Ultrarrealista, sin personas. no text.",
+  "veo": "Slow push-in. Blood flows steadily through the capillaries and they glow brighter. No dialogue.",
+  "nota": "t11 plano 14 · 35,8-39,0 s · pantalla completa · VIDEO. En la ref: corte de suelo con raíces (render 3d). Cubre «El ginkgo mejora el riego del oído».",
+  "banco": "oido/circulacion/r66-c3_blood-vessels-lighting-up.mp4",
+  "banco_desc": "Una animación 3D del oído interno con una hoja de ginkgo que flota y sale del encuadre hacia la derecha.",
+  "banco_dur": 6.0
+ },
+ {
+  "id": "c4-P14b-GINKGO-MELISA-REAL",
+  "titulo": "hojas reales de ginkgo y ramita de melisa sobre madera",
+  "para": "c4 [PRODUCTO]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Hojas verdes reales de ginkgo y una ramita de melisa sobre una mesa de madera, junto a un frasco de gotero Mentra, luz de ventana de día. Primer plano cenital.",
+  "veo": "Static camera. Soft daylight moves slowly across the leaves. No dialogue.",
+  "nota": "t11 plano 14 · 39,0-41,6 s · pantalla completa · VIDEO. Ginkgo real (hojas), nunca 3D dorado. Cubre «el ginkgo… la melisa te baja la ansiedad»."
+ },
+ {
+  "id": "c4-P14g-MANOS-HOJAS-FRASCO",
+  "titulo": "POV manos con un frasco de gotero Mentra junto a hojas de ginkgo y melisa",
+  "para": "c4 [PRODUCTO]",
+  "org": "derivada de c4-P01-MESA-IZQ",
+  "estilo": "PRODUCT",
+  "nanobanana": "Sobre «c4-P01-MESA-IZQ»: las manos sostienen un frasco de gotero Mentra junto a hojas verdes de ginkgo y una ramita de melisa sobre la mesa de acero. Mismo taller.",
+  "veo": "Static camera. The hands set the bottle down beside the green leaves and open one palm toward them. No dialogue.",
+  "nota": "t11 plano 14 · 39,0-41,6 s · pantalla completa · [PRODUCTO] (ginkgo, melisa, vitaminas) · VIDEO."
+ },
+ {
+  "id": "c4-P14c-MELISA-DORMIR",
+  "titulo": "mujer durmiendo tranquila en la cama de noche",
+  "para": "c4 [PRODUCTO]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 50 años, acostada de lado en una cama con sábanas claras, ojos cerrados, tranquila y relajada, no mira a cámara. Dormitorio de noche, velador cálido tenue que le ilumina la cara.",
+  "veo": "Static camera. She breathes slowly and settles deeper into the pillow. No dialogue.",
+  "nota": "EXTRA para cubrir el guión («la melisa… te ayuda a dormir»). Estilo del plano 14, ref 35,8-41,6 s · pantalla completa · VIDEO. Persona de otra edad que el a-roll."
+ },
+ {
+  "id": "c4-P14d-VITAMINAS-3D",
+  "titulo": "render 3d de esferas luminosas de vitaminas y selenio",
+  "para": "c4 [PRODUCTO]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d de cinco esferas luminosas de distintos colores cálidos que se unen en una sola, fondo oscuro liso, brillo suave, vista cercana. Ultrarrealista, sin personas. no text.",
+  "veo": "Slow push-in. The spheres drift together and merge into a single glowing sphere. No dialogue.",
+  "nota": "EXTRA para cubrir el guión («las vitaminas B6, B9, B12, C y el selenio completan la fórmula»). Estilo del plano 14, ref 35,8-41,6 s · pantalla completa · VIDEO."
+ },
+ {
+  "id": "c4-P14e-SUBLINGUAL-3D",
+  "titulo": "render 3d de gotas absorbiéndose debajo de la lengua",
+  "para": "c4 [PRODUCTO + PRUEBA SOCIAL]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d en corte de la zona debajo de la lengua: gotas rosas que se absorben en el tejido y los vasos finos se iluminan, vista cercana. Ultrarrealista, sin personas. no text.",
+  "veo": "Slow push-in. The pink drops sink into the tissue and the thin vessels glow. No dialogue.",
+  "nota": "EXTRA para cubrir «quince gotas debajo de la lengua» (la pipeta nunca va a la boca). Estilo del plano 14, ref 35,8-41,6 s · pantalla completa · VIDEO. O DEL BANCO sublingual/."
+ },
+ {
+  "id": "c4-P14f-FRASCOS-5000",
+  "titulo": "filas de frascos de gotero Mentra alineados en la mesa, vista alta",
+  "para": "c4 [PRODUCTO + PRUEBA SOCIAL]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Vista alta de muchas filas de frascos de gotero Mentra alineados sobre una mesa de acero de envasado, luz de techo de taller de día. Plano abierto, frascos en cuadro hasta los bordes.",
+  "veo": "Static camera. The rows of bottles stay still while the light flickers slightly. No dialogue.",
+  "nota": "EXTRA para cubrir «ya lo usan más de 5.000 personas en Argentina». Estilo del plano 15, ref 41,6-45,1 s · pantalla completa · VIDEO."
+ },
+ {
+  "id": "c4-P14h-MANOS-FRASCO-FILAS",
+  "titulo": "POV manos con un frasco de gotero Mentra frente a filas de frascos",
+  "para": "c4 [PRODUCTO + PRUEBA SOCIAL]",
+  "org": "derivada de c4-P01-MESA-IZQ",
+  "estilo": "PRODUCT",
+  "nanobanana": "Sobre «c4-P01-MESA-IZQ»: las manos sostienen un frasco de gotero Mentra al pecho frente a varias filas de frascos alineados sobre la mesa de acero. Mismo taller.",
+  "veo": "Static camera. The hands hold the bottle steady while the rows of bottles stay behind it. No dialogue.",
+  "nota": "t11 plano 14 · 35,8-39,0 s · pantalla completa · [PRODUCTO + PRUEBA SOCIAL] (quince gotas y más de 5.000 personas) · VIDEO."
+ },
+ {
+  "id": "c4-P15-FABRICADO-SALE",
+  "titulo": "POV manos abiertas hacia los frascos terminados",
+  "para": "c4 [OFERTA 1/2]",
+  "org": "derivada de c4-P01-MESA-IZQ",
+  "estilo": "ACTING",
+  "nanobanana": "Sobre «c4-P01-MESA-IZQ»: manos abiertas hacia la mesa con frascos de gotero Mentra apilados en tres filas; al fondo, tanques de acero. Mismo taller.",
+  "veo": "Static camera. The open hands gesture toward the finished bottles. No dialogue.",
+  "nota": "t11 plano 15 · 41,6-45,1 s · pantalla completa · VIDEO. Cubre «lo que está hecho sale; lo demás tiene que esperar a la próxima tanda»."
+ },
+ {
+  "id": "c4-P15b-MISMO-PITIDO",
+  "titulo": "hombre sentado en el borde de la cama, se toca el oído",
+  "para": "c4 [OFERTA 1/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 55 años, sentado en el borde de la cama, se toca la oreja con dos dedos, resignado, no mira a cámara. Dormitorio de día con luz de ventana.",
+  "veo": "Static camera. He presses his ear with two fingers and sighs. No dialogue.",
+  "nota": "EXTRA para cubrir «si seguís esperando… mañana te levantás con el mismo pitido». Estilo del plano 15, ref 41,6-45,1 s · pantalla completa · VIDEO. Otro hombre que el a-roll."
+ },
+ {
+  "id": "c4-P15c-LINK-ABAJO",
+  "titulo": "POV mano que señala el piso y mesa con frascos a la derecha",
+  "para": "c4 [OFERTA 2/2]",
+  "org": "derivada de c4-P01-MESA-IZQ",
+  "estilo": "ACTING",
+  "nanobanana": "Sobre «c4-P01-MESA-IZQ»: una mano señala el piso de cemento y la otra se abre; a la derecha, la mesa con frascos de gotero Mentra. Mismo taller.",
+  "veo": "Static camera. The hand points downward twice. No dialogue.",
+  "nota": "t11 plano 15 · 45,1-48,97 s · pantalla completa · VIDEO. Plano del bloque [OFERTA 2/2]; cubre «el link está acá abajo»."
+ },
+ {
+  "id": "c4-P15d-DOS-POR-UNO",
+  "titulo": "dos frascos de gotero Mentra junto a una caja de envío",
+  "para": "c4 [OFERTA 2/2]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Dos frascos de gotero Mentra juntos sobre una mesa de acero, junto a una caja de cartón cerrada con cinta, primer plano. Taller de día, luz de techo.",
+  "veo": "Static camera. A hand sets the closed shipping box next to the bottles. No dialogue.",
+  "nota": "EXTRA para cubrir «dos por uno con envío gratis». Estilo del plano 15, ref 45,1-48,97 s · pantalla completa · VIDEO."
+ },
+ {
+  "id": "c4-P16-SI-NO-FUNCIONA",
+  "titulo": "POV manos abiertas, gesto de «si no funciona»",
+  "para": "c4 [OFERTA 2/2]",
+  "org": "derivada de c4-P01-MESA-IZQ",
+  "estilo": "ACTING",
+  "nanobanana": "Sobre «c4-P01-MESA-IZQ»: ambas manos abiertas, palmas arriba, ante la mesa con frascos de gotero Mentra; al fondo, un operario envasando. Mismo taller.",
+  "veo": "Static camera. Both open hands lift slightly, as if shrugging. No dialogue.",
+  "nota": "t11 plano 16 · 48,97-50,5 s · pantalla completa · VIDEO. Cubre «si vos no notás que baja, te vamos a devolver todo el dinero»."
+ },
+ {
+  "id": "c4-P17-LA-PLATA",
+  "titulo": "POV la mano se retira, quedan los frascos en la mesa",
+  "para": "c4 [OFERTA 2/2]",
+  "org": "derivada de c4-P01-MESA-IZQ",
+  "estilo": "ACTING",
+  "nanobanana": "Sobre «c4-P01-MESA-IZQ»: una mano sale del cuadro por la derecha; queda la mesa con frascos de gotero Mentra apilados y cajas debajo. Mismo taller.",
+  "veo": "Static camera. The hand withdraws from the frame, leaving the bottles still. No dialogue.",
+  "nota": "t11 plano 17 · 50,5-50,92 s · pantalla completa · VIDEO. Plano final de 0,4 s, sin endcard en la ref (se recicla una placa Mentra si el cierre lo pide)."
+ }
+]

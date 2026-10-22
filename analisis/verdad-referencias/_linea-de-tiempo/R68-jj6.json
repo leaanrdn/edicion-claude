@@ -1,0 +1,635 @@
+{
+ "ref": "R68-jj6",
+ "eventos": [
+  {
+   "t": 0.0,
+   "tipo": "plano_entra",
+   "que": "A-ROLL full — doctor sentado, manos en rodillas, habla",
+   "donde": null,
+   "t_fin": 0.47,
+   "orden": 1,
+   "guion": {
+    "palabra": "Mira",
+    "dt": 0.0,
+    "idx_palabra": 0,
+    "frase": "Mira atentamente lo que le ocurre a tus oídos cuando aplicas un parche contra el tigmitus.",
+    "parte": "hook",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "atentamente",
+    "dt": 0.17,
+    "idx_palabra": 1,
+    "frase": "Mira atentamente lo que le ocurre a tus oídos cuando aplicas un parche contra el tigmitus.",
+    "parte": "hook",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 0.0,
+   "tipo": "musica_entra",
+   "que": "musica (entrada no medida: se asume desde el inicio)",
+   "donde": null,
+   "orden": 2,
+   "guion": {
+    "palabra": "Mira",
+    "dt": 0.0,
+    "idx_palabra": 0,
+    "frase": "Mira atentamente lo que le ocurre a tus oídos cuando aplicas un parche contra el tigmitus.",
+    "parte": "hook",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 0.47,
+   "tipo": "insert_entra",
+   "que": "imagen IA: oreja gigante derretida goteando miel sobre queso, ratoncitos cientificos",
+   "donde": "x18-82 % y53-98 %",
+   "t_fin": 2.43,
+   "orden": 3,
+   "guion": {
+    "palabra": "atentamente",
+    "dt": 0.17,
+    "idx_palabra": 1,
+    "frase": "Mira atentamente lo que le ocurre a tus oídos cuando aplicas un parche contra el tigmitus.",
+    "parte": "hook",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "cuando",
+    "dt": 0.19,
+    "idx_palabra": 9,
+    "frase": "Mira atentamente lo que le ocurre a tus oídos cuando aplicas un parche contra el tigmitus.",
+    "parte": "hook",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 2.43,
+   "tipo": "insert_sale",
+   "que": "imagen IA: oreja gigante derretida goteando miel sobre queso, ratoncitos cientificos [salida seco]",
+   "donde": "x18-82 % y53-98 %",
+   "orden": 4,
+   "guion": {
+    "palabra": "cuando",
+    "dt": 0.19,
+    "idx_palabra": 9,
+    "frase": "Mira atentamente lo que le ocurre a tus oídos cuando aplicas un parche contra el tigmitus.",
+    "parte": "hook",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 2.43,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — 3D cabeza translucida de 3/4 por atras, haz de nervio, disco beige, estela arcoiris",
+   "donde": null,
+   "t_fin": 4.57,
+   "orden": 5,
+   "guion": {
+    "palabra": "cuando",
+    "dt": 0.19,
+    "idx_palabra": 9,
+    "frase": "Mira atentamente lo que le ocurre a tus oídos cuando aplicas un parche contra el tigmitus.",
+    "parte": "hook",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "Si",
+    "dt": 0.09,
+    "idx_palabra": 16,
+    "frase": "Si escuchas zumbidos o zumbidos, si escuchas murmullos o incluso si sientes latidos en tu oído.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 4.57,
+   "tipo": "plano_entra",
+   "que": "A-ROLL full — doctor habla, plano algo mas abierto",
+   "donde": null,
+   "t_fin": 5.13,
+   "orden": 6,
+   "guion": {
+    "palabra": "Si",
+    "dt": 0.09,
+    "idx_palabra": 16,
+    "frase": "Si escuchas zumbidos o zumbidos, si escuchas murmullos o incluso si sientes latidos en tu oído.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "zumbidos",
+    "dt": 0.09,
+    "idx_palabra": 18,
+    "frase": "Si escuchas zumbidos o zumbidos, si escuchas murmullos o incluso si sientes latidos en tu oído.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 5.13,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — 3D cabeza translucida de perfil con anillos rojo-naranja saliendo del oido",
+   "donde": null,
+   "t_fin": 6.47,
+   "orden": 7,
+   "guion": {
+    "palabra": "zumbidos",
+    "dt": 0.09,
+    "idx_palabra": 18,
+    "frase": "Si escuchas zumbidos o zumbidos, si escuchas murmullos o incluso si sientes latidos en tu oído.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "zumbidos",
+    "dt": 0.09,
+    "idx_palabra": 20,
+    "frase": "Si escuchas zumbidos o zumbidos, si escuchas murmullos o incluso si sientes latidos en tu oído.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 6.47,
+   "tipo": "plano_entra",
+   "que": "A-ROLL full — doctor gesticula",
+   "donde": null,
+   "t_fin": 7.13,
+   "orden": 8,
+   "guion": {
+    "palabra": "zumbidos",
+    "dt": 0.09,
+    "idx_palabra": 20,
+    "frase": "Si escuchas zumbidos o zumbidos, si escuchas murmullos o incluso si sientes latidos en tu oído.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "escuchas",
+    "dt": 0.39,
+    "idx_palabra": 22,
+    "frase": "Si escuchas zumbidos o zumbidos, si escuchas murmullos o incluso si sientes latidos en tu oído.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 7.13,
+   "tipo": "insert_entra",
+   "que": "foto: hombre ~55-60 en dormitorio, manos en la cabeza, grafico de cerebro rojo sobre la cabeza",
+   "donde": "x14-85 % y57-90 %",
+   "t_fin": 9.03,
+   "orden": 9,
+   "guion": {
+    "palabra": "escuchas",
+    "dt": 0.39,
+    "idx_palabra": 22,
+    "frase": "Si escuchas zumbidos o zumbidos, si escuchas murmullos o incluso si sientes latidos en tu oído.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "sientes",
+    "dt": 0.11,
+    "idx_palabra": 27,
+    "frase": "Si escuchas zumbidos o zumbidos, si escuchas murmullos o incluso si sientes latidos en tu oído.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 9.03,
+   "tipo": "insert_entra",
+   "que": "3D viaje al interior: oreja externa, conducto rojo, coclea",
+   "donde": "x15-85 % y55-92 %",
+   "t_fin": 11.57,
+   "orden": 10,
+   "guion": {
+    "palabra": "sientes",
+    "dt": 0.11,
+    "idx_palabra": 27,
+    "frase": "Si escuchas zumbidos o zumbidos, si escuchas murmullos o incluso si sientes latidos en tu oído.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "Esto",
+    "dt": 0.01,
+    "idx_palabra": 32,
+    "frase": "Esto te interesa.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 11.57,
+   "tipo": "insert_sale",
+   "que": "3D viaje al interior: oreja externa, conducto rojo, coclea [salida seco]",
+   "donde": "x15-85 % y55-92 %",
+   "orden": 11,
+   "guion": {
+    "palabra": "Esto",
+    "dt": 0.01,
+    "idx_palabra": 32,
+    "frase": "Esto te interesa.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 11.57,
+   "tipo": "plano_entra",
+   "que": "A-ROLL full — doctor, encuadre mas abierto",
+   "donde": null,
+   "t_fin": 14.1,
+   "orden": 12,
+   "guion": {
+    "palabra": "Esto",
+    "dt": 0.01,
+    "idx_palabra": 32,
+    "frase": "Esto te interesa.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "otorrinolaringólogo",
+    "dt": 1.08,
+    "idx_palabra": 36,
+    "frase": "Soy otorrinolaringólogo, 40 años tratando el tigmitus.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 14.1,
+   "tipo": "transicion",
+   "que": "luz",
+   "donde": null,
+   "orden": 13,
+   "guion": {
+    "palabra": "otorrinolaringólogo",
+    "dt": 1.08,
+    "idx_palabra": 36,
+    "frase": "Soy otorrinolaringólogo, 40 años tratando el tigmitus.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 14.1,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — retro color calido sepia: doctor joven con otoscopio revisando el oido de un paciente",
+   "donde": null,
+   "t_fin": 15.53,
+   "orden": 14,
+   "guion": {
+    "palabra": "otorrinolaringólogo",
+    "dt": 1.08,
+    "idx_palabra": 36,
+    "frase": "Soy otorrinolaringólogo, 40 años tratando el tigmitus.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "años",
+    "dt": 0.31,
+    "idx_palabra": 38,
+    "frase": "Soy otorrinolaringólogo, 40 años tratando el tigmitus.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 15.53,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — retro color calido: doctor joven en atril con microfono, pantalla, cortinas",
+   "donde": null,
+   "t_fin": 16.97,
+   "orden": 15,
+   "guion": {
+    "palabra": "años",
+    "dt": 0.31,
+    "idx_palabra": 38,
+    "frase": "Soy otorrinolaringólogo, 40 años tratando el tigmitus.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "Y",
+    "dt": -0.19,
+    "idx_palabra": 42,
+    "frase": "Y aunque no lo creas, el problema no es la edad ni que tus oídos estén sucios.",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 16.97,
+   "tipo": "plano_entra",
+   "que": "A-ROLL full — doctor habla",
+   "donde": null,
+   "t_fin": 23.4,
+   "orden": 16,
+   "guion": {
+    "palabra": "Y",
+    "dt": -0.19,
+    "idx_palabra": 42,
+    "frase": "Y aunque no lo creas, el problema no es la edad ni que tus oídos estén sucios.",
+    "parte": "cuerpo",
+    "en_silencio": true
+   },
+   "guion_fin": {
+    "palabra": "verdadero",
+    "dt": 0.12,
+    "idx_palabra": 66,
+    "frase": "La mayoría de la gente desconoce el verdadero motivo.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 23.4,
+   "tipo": "insert_entra",
+   "que": "3D estereocilios en dos mitades 50/50 (danadas / reparadas), entrada con zoom [apertura zoom]",
+   "donde": "x9-91 % y18-52 %",
+   "t_fin": 25.67,
+   "orden": 17,
+   "guion": {
+    "palabra": "verdadero",
+    "dt": 0.12,
+    "idx_palabra": 66,
+    "frase": "La mayoría de la gente desconoce el verdadero motivo.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "saberlo",
+    "dt": 0.39,
+    "idx_palabra": 72,
+    "frase": "No porque no quieran saberlo, sino porque los médicos no han seguido de cerca esta patología y siguen recomendando soluciones que no atacan la causa.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 23.7,
+   "tipo": "cartel_entra",
+   "que": "«Células Dañadas»",
+   "donde": null,
+   "t_fin": 25.67,
+   "orden": 18,
+   "guion": {
+    "palabra": "motivo",
+    "dt": 0.12,
+    "idx_palabra": 67,
+    "frase": "La mayoría de la gente desconoce el verdadero motivo.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "saberlo",
+    "dt": 0.39,
+    "idx_palabra": 72,
+    "frase": "No porque no quieran saberlo, sino porque los médicos no han seguido de cerca esta patología y siguen recomendando soluciones que no atacan la causa.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 23.7,
+   "tipo": "cartel_entra",
+   "que": "«Células Reparadas»",
+   "donde": null,
+   "t_fin": 25.67,
+   "orden": 19,
+   "guion": {
+    "palabra": "motivo",
+    "dt": 0.12,
+    "idx_palabra": 67,
+    "frase": "La mayoría de la gente desconoce el verdadero motivo.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "saberlo",
+    "dt": 0.39,
+    "idx_palabra": 72,
+    "frase": "No porque no quieran saberlo, sino porque los médicos no han seguido de cerca esta patología y siguen recomendando soluciones que no atacan la causa.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 25.67,
+   "tipo": "insert_sale",
+   "que": "3D estereocilios en dos mitades 50/50 (danadas / reparadas), entrada con zoom [salida seco]",
+   "donde": "x9-91 % y18-52 %",
+   "orden": 20,
+   "guion": {
+    "palabra": "saberlo",
+    "dt": 0.39,
+    "idx_palabra": 72,
+    "frase": "No porque no quieran saberlo, sino porque los médicos no han seguido de cerca esta patología y siguen recomendando soluciones que no atacan la causa.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 25.67,
+   "tipo": "cartel_sale",
+   "que": "«Células Dañadas»",
+   "donde": null,
+   "orden": 21,
+   "guion": {
+    "palabra": "saberlo",
+    "dt": 0.39,
+    "idx_palabra": 72,
+    "frase": "No porque no quieran saberlo, sino porque los médicos no han seguido de cerca esta patología y siguen recomendando soluciones que no atacan la causa.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 25.67,
+   "tipo": "cartel_sale",
+   "que": "«Células Reparadas»",
+   "donde": null,
+   "orden": 22,
+   "guion": {
+    "palabra": "saberlo",
+    "dt": 0.39,
+    "idx_palabra": 72,
+    "frase": "No porque no quieran saberlo, sino porque los médicos no han seguido de cerca esta patología y siguen recomendando soluciones que no atacan la causa.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 25.67,
+   "tipo": "plano_entra",
+   "que": "A-ROLL full — doctor habla",
+   "donde": null,
+   "t_fin": 35.93,
+   "orden": 23,
+   "guion": {
+    "palabra": "saberlo",
+    "dt": 0.39,
+    "idx_palabra": 72,
+    "frase": "No porque no quieran saberlo, sino porque los médicos no han seguido de cerca esta patología y siguen recomendando soluciones que no atacan la causa.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "doctor",
+    "dt": 0.11,
+    "idx_palabra": 101,
+    "frase": "¿Alguna vez escuchaste a alguien decir que su doctor le dijo que aprendiera a vivir con ese zumbido en el oído?",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 35.93,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — consultorio: medico explica con las manos a paciente de brazos cruzados",
+   "donde": null,
+   "t_fin": 38.57,
+   "orden": 24,
+   "guion": {
+    "palabra": "doctor",
+    "dt": 0.11,
+    "idx_palabra": 101,
+    "frase": "¿Alguna vez escuchaste a alguien decir que su doctor le dijo que aprendiera a vivir con ese zumbido en el oído?",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "ese",
+    "dt": 0.65,
+    "idx_palabra": 109,
+    "frase": "¿Alguna vez escuchaste a alguien decir que su doctor le dijo que aprendiera a vivir con ese zumbido en el oído?",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 38.57,
+   "tipo": "plano_entra",
+   "que": "A-ROLL full — doctor solo hasta el final, sin b-roll ni inserts",
+   "donde": null,
+   "t_fin": 301.39,
+   "orden": 25,
+   "guion": {
+    "palabra": "ese",
+    "dt": 0.65,
+    "idx_palabra": 109,
+    "frase": "¿Alguna vez escuchaste a alguien decir que su doctor le dijo que aprendiera a vivir con ese zumbido en el oído?",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "abajo",
+    "dt": 0.37,
+    "idx_palabra": 812,
+    "frase": "Enlace abajo.",
+    "parte": "cta",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 54.9,
+   "tipo": "forma_entra",
+   "que": "flecha",
+   "donde": "x46-64 % y26-40 %",
+   "t_fin": 57.7,
+   "orden": 26,
+   "guion": {
+    "palabra": "detrás",
+    "dt": 0.08,
+    "idx_palabra": 158,
+    "frase": "Porque el problema casi nunca está en el oído, está detrás, en el nervio auditivo.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "Cuando",
+    "dt": 0.44,
+    "idx_palabra": 163,
+    "frase": "Cuando ese nervio lleva años inflamado, empieza a enviar señales alteradas al cerebro.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 54.9,
+   "tipo": "forma_entra",
+   "que": "circulo",
+   "donde": "x53-91 % y4-28 %",
+   "t_fin": 57.7,
+   "orden": 27,
+   "guion": {
+    "palabra": "detrás",
+    "dt": 0.08,
+    "idx_palabra": 158,
+    "frase": "Porque el problema casi nunca está en el oído, está detrás, en el nervio auditivo.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "Cuando",
+    "dt": 0.44,
+    "idx_palabra": 163,
+    "frase": "Cuando ese nervio lleva años inflamado, empieza a enviar señales alteradas al cerebro.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 57.7,
+   "tipo": "forma_sale",
+   "que": "flecha",
+   "donde": "x46-64 % y26-40 %",
+   "orden": 28,
+   "guion": {
+    "palabra": "Cuando",
+    "dt": 0.44,
+    "idx_palabra": 163,
+    "frase": "Cuando ese nervio lleva años inflamado, empieza a enviar señales alteradas al cerebro.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 57.7,
+   "tipo": "forma_sale",
+   "que": "circulo",
+   "donde": "x53-91 % y4-28 %",
+   "orden": 29,
+   "guion": {
+    "palabra": "Cuando",
+    "dt": 0.44,
+    "idx_palabra": 163,
+    "frase": "Cuando ese nervio lleva años inflamado, empieza a enviar señales alteradas al cerebro.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 301.39,
+   "tipo": "musica_sale",
+   "que": "musica",
+   "donde": null,
+   "orden": 30,
+   "guion": {
+    "palabra": "abajo",
+    "dt": 0.37,
+    "idx_palabra": 812,
+    "frase": "Enlace abajo.",
+    "parte": "cta",
+    "en_silencio": true
+   }
+  }
+ ]
+}

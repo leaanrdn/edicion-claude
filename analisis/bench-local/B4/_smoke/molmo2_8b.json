@@ -1,0 +1,30 @@
+{
+ "etapa": "B4",
+ "candidato": "molmo2_8b",
+ "fecha": "2026-10-14",
+ "puntaje": 0.961,
+ "metrica": "1-CER del texto del cartel (emoji aparte)",
+ "sentido": "mayor",
+ "n": 2,
+ "detalle": {
+  "texto_sim_media": 0.961,
+  "texto_exacto": 0.0,
+  "n_texto": 2
+ },
+ "info": {},
+ "s_por_fila": 34.987,
+ "segundos_total": 70.0,
+ "segundos_carga": 45.3,
+ "version": {
+  "python": "3.12.8",
+  "torch": "2.6.0+cu124",
+  "transformers": "4.57.1",
+  "bitsandbytes": "0.50.2"
+ },
+ "estado": "ok",
+ "comando": "python.exe scripts/analisis/bench_adaptadores.py molmo2_8b B4 --n 2",
+ "vram_pico_gb": 7.05,
+ "rss_proceso_pico_gb": 6.12,
+ "filas": "molmo2_8b_filas.json",
+ "gb_disco": 32.28
+}

@@ -1,0 +1,7 @@
+{"fecha":"13-10","quien":"Leandro",
+ "cita":"[titular rojo con el a-roll a escala 1,0: no entra sin pisar el pelo; opciones: sólo sobre el b-roll / puede pisar el pelo / un renglón chico / sin titular] → «Puede pisar el pelo»",
+ "reglas_archivo":"reglas/SUBS-CARTELES-OVERLAYS.md","reglas_seccion":"## Reglas traídas del índice (2026-10-09)",
+ "reglas_texto":"(13-10, Leandro, FOUNDER H31 ad6 / H32 ad7) El TITULAR (cartel arriba, 0-3 s) PUEDE PISAR EL PELO del que habla cuando el a-roll va a escala 1,0 y no hay lugar: nunca ojos, cejas ni boca. Los gates `texto_vs_cara_final` / `capa_vs_persona` cuentan como cara sólo desde la caja de la CARA (cejas para abajo), no el pelo. Nunca se achica el a-roll para hacerle lugar (regla 13-10 «jamás achicar el encuadre original»).",
+ "skills":["edicion-aroll"],
+ "skill_texto":"(13-10) Titular arriba puede pisar el PELO (nunca ojos/cejas/boca) si el a-roll a escala 1,0 no deja lugar.",
+ "recordatorio":"Titular puede pisar el PELO (nunca ojos/cejas/boca) cuando el a-roll a escala 1,0 no deja lugar (13-10)."}

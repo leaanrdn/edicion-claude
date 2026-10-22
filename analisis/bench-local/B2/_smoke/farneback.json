@@ -1,0 +1,31 @@
+{
+ "etapa": "B2",
+ "candidato": "farneback",
+ "fecha": "2026-10-14",
+ "puntaje": 1.0,
+ "metrica": "acc dirección (izq/der/arriba/abajo/quieto)",
+ "sentido": "mayor",
+ "n": 2,
+ "detalle": {
+  "acc_por_direccion": {
+   "izq": 1.0,
+   "der": 1.0
+  },
+  "azar": 0.2
+ },
+ "info": {},
+ "s_por_fila": 0.329,
+ "segundos_total": 0.7,
+ "segundos_carga": 0.0,
+ "version": {
+  "python": "3.12.8",
+  "cv2": "5.0.0",
+  "numpy": "2.4.6"
+ },
+ "estado": "ok",
+ "comando": "python.exe scripts/analisis/bench_adaptadores.py farneback B2 --n 2",
+ "vram_pico_gb": 0.0,
+ "rss_proceso_pico_gb": 0.08,
+ "filas": "farneback_filas.json",
+ "gb_disco": 0.0
+}

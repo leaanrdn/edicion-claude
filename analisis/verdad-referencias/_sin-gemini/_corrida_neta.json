@@ -1,0 +1,31 @@
+{
+ "comando": "PYTHONUTF8=1 HF_HUB_OFFLINE=1 .venv-voz/Scripts/python.exe scripts/verificar/analizar_referencias.py C:/Users/user/Downloads/R68 --sin-gemini --rehacer --sin-musica   (run_in_background, timeout 7200000)",
+ "fecha": "2026-10-02 18:09 -> 20:06",
+ "referencias_completas": ["jj2", "jj3", "jj4", "jj5", "jj6", "jj7"],
+ "referencias_pendientes": {"jj1": "cayó en la etapa A (RapidOCR «bad allocation», RAM libre ~0,3 GB); Q (features+boca, 284 s netos) y cortes quedaron en caché; falta A, C, V. Retomar SIN --rehacer cuando la GPU esté libre."},
+ "musica": "reusada de _musica.json (--sin-musica); transcripción rehecha (T)",
+ "reloj_bruto_s": 7025.5,
+ "esperas_candado_gpu_s": {"nota": "otro agente (banco_c2) ocupaba la GPU; el candado se esperó en paralelo por varios hilos",
+   "T_whisper": 1487, "Q_primera_espera_jj6": 1591, "Q_jj1": 1925, "Q_jj3": 184, "Q_jj5": 1224, "Q_jj4": 1067, "Q_jj7_1": 4, "Q_jj2": 1680, "Q_jj7_2_reintento": 1649, "V_gemma": 0},
+ "reloj_neto_s_por_etapa_completas": {
+   "T_whisper_7_videos": 120,
+   "cortes_y_transiciones": 28,
+   "Q_features_mas_boca_GPU": 346,
+   "A_texto_eventos_OCR": 481,
+   "A_nota": "OCR en CPU porque el candado lo tenía otro proceso + RAM justa: jj6 367 s; con GPU libre ~25 s por referencia",
+   "C_medio_bn": 20,
+   "V_gemma_local_6_refs_con_formas": 1705,
+   "V_por_referencia": {"jj6": 533, "jj3": 586, "jj5": 143, "jj4": 135, "jj7": 158, "jj2": 149},
+   "V_carga_gemma": 9.3,
+   "F_fusion": 0.2},
+ "reloj_neto_total_aprox_s": "T+cortes+Q+V (GPU/serie) ≈ 2200 s (≈37 min) + A y C (CPU, solapan con la GPU) ≈ 500 s; suma sin solape ≈ 2700 s (≈45 min) para 6 referencias (jj1 aparte)",
+ "gemini": {
+   "llamadas_video": 0, "llamadas_imagenes": 0,
+   "log_linea_TOTAL": "grep -c 'Gemini 0 video + 0 imágenes' = 1 (línea 20:06:25 del log)",
+   "log_modulos": "20:06:25 [sin-gemini] módulos de Gemini cargados en este proceso: ninguno",
+   "log_etapas_G_S": "grep -cE '\\[(G|S) jj' sobre la sección de esta corrida = 0",
+   "corrida_json": "modulos_gemini_cargados = [] en _analisis/_corrida.json (copia en _corrida.json)"},
+ "puntaje": "PROVISORIO contra la verdad v1 (la vigente a las 20:07): _puntaje_provisorio_verdad_v1.json. El puntaje final lo hace el agente que migra la verdad, junto con _paso-ABC2. jj1 no está en este puntaje.",
+ "dudosos": "overlays de edición, flechas y círculos (sin ganador local; overlays_P 2/18), medio en zona 0,6-1,5, tipo_imagen < 0,5, split por costura sin a-roll; sub_estilo jj4 falló (0/1) en esta corrida",
+ "fallas": ["jj1 sin completar (memoria en A)", "jj7: reintento por memoria (A) que re-ejecutó cortes+Q con --rehacer (+28 s GPU, +1649 s de espera de candado)", "overlays_P 2/18 y ap_P 1/17 (apertura/salida no seca: ruido conocido de eventos_video)"]
+}

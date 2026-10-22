@@ -1,0 +1,438 @@
+{
+ "R68-jj1": {
+  "fps": 30.0,
+  "ffmpeg_pipe": {
+   "seg": 2.64,
+   "n": 9997
+  },
+  "ffmpeg_pipe_sinfps": {
+   "seg": 2.27,
+   "n": 9997,
+   "dn": 0,
+   "pct_identicos": 100.0,
+   "dif_media": 0.0,
+   "dif_max": 0,
+   "pct_cuadros_dif_media_gt1": 0.0
+  },
+  "ffmpeg_nvdec_escala_cpu": {
+   "seg": 5.44,
+   "n": 9997,
+   "dn": 0,
+   "pct_identicos": 100.0,
+   "dif_media": 0.0,
+   "dif_max": 0,
+   "pct_cuadros_dif_media_gt1": 0.0
+  },
+  "ffmpeg_nvdec_scale_cuda": {
+   "seg": 5.34,
+   "n": 9997,
+   "dn": 0,
+   "pct_identicos": 0.0,
+   "dif_media": 6.666,
+   "dif_max": 194,
+   "pct_cuadros_dif_media_gt1": 100.0
+  },
+  "pyav_area": {
+   "seg": 26.65,
+   "n": 9997,
+   "dn": 0,
+   "pct_identicos": 100.0,
+   "dif_media": 0.0,
+   "dif_max": 0,
+   "pct_cuadros_dif_media_gt1": 0.0
+  },
+  "pyav_plano_Y_cv2": {
+   "seg": 38.17,
+   "n": 9997,
+   "dn": 0,
+   "pct_identicos": 0.0,
+   "dif_media": 0.614,
+   "dif_max": 11,
+   "pct_cuadros_dif_media_gt1": 0.0
+  },
+  "cv2_videocapture": {
+   "seg": 14.91,
+   "n": 9997,
+   "dn": 0,
+   "pct_identicos": 0.0,
+   "dif_media": 1.052,
+   "dif_max": 16,
+   "pct_cuadros_dif_media_gt1": 14.1
+  }
+ },
+ "R68-jj2": {
+  "fps": 30.0,
+  "ffmpeg_pipe": {
+   "seg": 0.25,
+   "n": 764
+  },
+  "ffmpeg_pipe_sinfps": {
+   "seg": 0.25,
+   "n": 764,
+   "dn": 0,
+   "pct_identicos": 100.0,
+   "dif_media": 0.0,
+   "dif_max": 0,
+   "pct_cuadros_dif_media_gt1": 0.0
+  },
+  "ffmpeg_nvdec_escala_cpu": {
+   "seg": 0.55,
+   "n": 764,
+   "dn": 0,
+   "pct_identicos": 100.0,
+   "dif_media": 0.0,
+   "dif_max": 0,
+   "pct_cuadros_dif_media_gt1": 0.0
+  },
+  "ffmpeg_nvdec_scale_cuda": {
+   "seg": 0.55,
+   "n": 764,
+   "dn": 0,
+   "pct_identicos": 0.0,
+   "dif_media": 6.169,
+   "dif_max": 182,
+   "pct_cuadros_dif_media_gt1": 100.0
+  },
+  "pyav_area": {
+   "seg": 2.0,
+   "n": 764,
+   "dn": 0,
+   "pct_identicos": 100.0,
+   "dif_media": 0.0,
+   "dif_max": 0,
+   "pct_cuadros_dif_media_gt1": 0.0
+  },
+  "pyav_plano_Y_cv2": {
+   "seg": 3.06,
+   "n": 764,
+   "dn": 0,
+   "pct_identicos": 0.0,
+   "dif_media": 0.681,
+   "dif_max": 10,
+   "pct_cuadros_dif_media_gt1": 0.0
+  },
+  "cv2_videocapture": {
+   "seg": 1.23,
+   "n": 764,
+   "dn": 0,
+   "pct_identicos": 0.0,
+   "dif_media": 2.494,
+   "dif_max": 16,
+   "pct_cuadros_dif_media_gt1": 100.0
+  }
+ },
+ "R68-jj3": {
+  "fps": 30.0,
+  "ffmpeg_pipe": {
+   "seg": 0.53,
+   "n": 4337
+  },
+  "ffmpeg_pipe_sinfps": {
+   "seg": 0.57,
+   "n": 4337,
+   "dn": 0,
+   "pct_identicos": 100.0,
+   "dif_media": 0.0,
+   "dif_max": 0,
+   "pct_cuadros_dif_media_gt1": 0.0
+  },
+  "ffmpeg_nvdec_escala_cpu": {
+   "seg": 1.11,
+   "n": 4337,
+   "dn": 0,
+   "pct_identicos": 100.0,
+   "dif_media": 0.0,
+   "dif_max": 0,
+   "pct_cuadros_dif_media_gt1": 0.0
+  },
+  "ffmpeg_nvdec_scale_cuda": {
+   "seg": 1.12,
+   "n": 4337,
+   "dn": 0,
+   "pct_identicos": 0.0,
+   "dif_media": 3.145,
+   "dif_max": 136,
+   "pct_cuadros_dif_media_gt1": 100.0
+  },
+  "pyav_area": {
+   "seg": 10.76,
+   "n": 4337,
+   "dn": 0,
+   "pct_identicos": 100.0,
+   "dif_media": 0.0,
+   "dif_max": 0,
+   "pct_cuadros_dif_media_gt1": 0.0
+  },
+  "pyav_plano_Y_cv2": {
+   "seg": 11.75,
+   "n": 4337,
+   "dn": 0,
+   "pct_identicos": 0.0,
+   "dif_media": 0.489,
+   "dif_max": 14,
+   "pct_cuadros_dif_media_gt1": 2.6
+  },
+  "cv2_videocapture": {
+   "seg": 1.61,
+   "n": 4337,
+   "dn": 0,
+   "pct_identicos": 0.0,
+   "dif_media": 2.569,
+   "dif_max": 24,
+   "pct_cuadros_dif_media_gt1": 86.1
+  }
+ },
+ "R68-jj4": {
+  "fps": 30.0,
+  "ffmpeg_pipe": {
+   "seg": 0.37,
+   "n": 1127
+  },
+  "ffmpeg_pipe_sinfps": {
+   "seg": 0.38,
+   "n": 1127,
+   "dn": 0,
+   "pct_identicos": 100.0,
+   "dif_media": 0.0,
+   "dif_max": 0,
+   "pct_cuadros_dif_media_gt1": 0.0
+  },
+  "ffmpeg_nvdec_escala_cpu": {
+   "seg": 0.74,
+   "n": 1127,
+   "dn": 0,
+   "pct_identicos": 100.0,
+   "dif_media": 0.0,
+   "dif_max": 0,
+   "pct_cuadros_dif_media_gt1": 0.0
+  },
+  "ffmpeg_nvdec_scale_cuda": {
+   "seg": 0.75,
+   "n": 1127,
+   "dn": 0,
+   "pct_identicos": 0.0,
+   "dif_media": 5.918,
+   "dif_max": 165,
+   "pct_cuadros_dif_media_gt1": 100.0
+  },
+  "pyav_area": {
+   "seg": 3.47,
+   "n": 1127,
+   "dn": 0,
+   "pct_identicos": 100.0,
+   "dif_media": 0.0,
+   "dif_max": 0,
+   "pct_cuadros_dif_media_gt1": 0.0
+  },
+  "pyav_plano_Y_cv2": {
+   "seg": 5.22,
+   "n": 1127,
+   "dn": 0,
+   "pct_identicos": 0.0,
+   "dif_media": 0.735,
+   "dif_max": 19,
+   "pct_cuadros_dif_media_gt1": 0.0
+  },
+  "cv2_videocapture": {
+   "seg": 2.15,
+   "n": 1127,
+   "dn": 0,
+   "pct_identicos": 0.0,
+   "dif_media": 2.387,
+   "dif_max": 22,
+   "pct_cuadros_dif_media_gt1": 99.6
+  }
+ },
+ "R68-jj5": {
+  "fps": 30.0,
+  "ffmpeg_pipe": {
+   "seg": 0.81,
+   "n": 2628
+  },
+  "ffmpeg_pipe_sinfps": {
+   "seg": 0.75,
+   "n": 2628,
+   "dn": 0,
+   "pct_identicos": 100.0,
+   "dif_media": 0.0,
+   "dif_max": 0,
+   "pct_cuadros_dif_media_gt1": 0.0
+  },
+  "ffmpeg_nvdec_escala_cpu": {
+   "seg": 2.06,
+   "n": 2628,
+   "dn": 0,
+   "pct_identicos": 100.0,
+   "dif_media": 0.0,
+   "dif_max": 0,
+   "pct_cuadros_dif_media_gt1": 0.0
+  },
+  "ffmpeg_nvdec_scale_cuda": {
+   "seg": 1.64,
+   "n": 2628,
+   "dn": 0,
+   "pct_identicos": 0.0,
+   "dif_media": 3.386,
+   "dif_max": 163,
+   "pct_cuadros_dif_media_gt1": 100.0
+  },
+  "pyav_area": {
+   "seg": 7.21,
+   "n": 2628,
+   "dn": 0,
+   "pct_identicos": 100.0,
+   "dif_media": 0.0,
+   "dif_max": 0,
+   "pct_cuadros_dif_media_gt1": 0.0
+  },
+  "pyav_plano_Y_cv2": {
+   "seg": 10.34,
+   "n": 2628,
+   "dn": 0,
+   "pct_identicos": 0.0,
+   "dif_media": 0.636,
+   "dif_max": 6,
+   "pct_cuadros_dif_media_gt1": 0.0
+  },
+  "cv2_videocapture": {
+   "seg": 4.6,
+   "n": 2628,
+   "dn": 0,
+   "pct_identicos": 0.0,
+   "dif_media": 0.798,
+   "dif_max": 16,
+   "pct_cuadros_dif_media_gt1": 2.9
+  }
+ },
+ "R68-jj6": {
+  "fps": 30.0,
+  "ffmpeg_pipe": {
+   "seg": 2.44,
+   "n": 9037
+  },
+  "ffmpeg_pipe_sinfps": {
+   "seg": 2.4,
+   "n": 9037,
+   "dn": 0,
+   "pct_identicos": 100.0,
+   "dif_media": 0.0,
+   "dif_max": 0,
+   "pct_cuadros_dif_media_gt1": 0.0
+  },
+  "ffmpeg_nvdec_escala_cpu": {
+   "seg": 5.07,
+   "n": 9037,
+   "dn": 0,
+   "pct_identicos": 100.0,
+   "dif_media": 0.0,
+   "dif_max": 0,
+   "pct_cuadros_dif_media_gt1": 0.0
+  },
+  "ffmpeg_nvdec_scale_cuda": {
+   "seg": 5.04,
+   "n": 9037,
+   "dn": 0,
+   "pct_identicos": 0.0,
+   "dif_media": 7.744,
+   "dif_max": 180,
+   "pct_cuadros_dif_media_gt1": 100.0
+  },
+  "pyav_area": {
+   "seg": 25.96,
+   "n": 9037,
+   "dn": 0,
+   "pct_identicos": 100.0,
+   "dif_media": 0.0,
+   "dif_max": 0,
+   "pct_cuadros_dif_media_gt1": 0.0
+  },
+  "pyav_plano_Y_cv2": {
+   "seg": 40.85,
+   "n": 9037,
+   "dn": 0,
+   "pct_identicos": 0.0,
+   "dif_media": 0.72,
+   "dif_max": 15,
+   "pct_cuadros_dif_media_gt1": 0.0
+  },
+  "cv2_videocapture": {
+   "seg": 17.37,
+   "n": 9037,
+   "dn": 0,
+   "pct_identicos": 0.0,
+   "dif_media": 1.041,
+   "dif_max": 23,
+   "pct_cuadros_dif_media_gt1": 70.8
+  }
+ },
+ "R68-jj7": {
+  "fps": 30.0,
+  "ffmpeg_pipe": {
+   "seg": 0.35,
+   "n": 900
+  },
+  "ffmpeg_pipe_sinfps": {
+   "seg": 0.33,
+   "n": 900,
+   "dn": 0,
+   "pct_identicos": 100.0,
+   "dif_media": 0.0,
+   "dif_max": 0,
+   "pct_cuadros_dif_media_gt1": 0.0
+  },
+  "ffmpeg_nvdec_escala_cpu": {
+   "seg": 0.63,
+   "n": 900,
+   "dn": 0,
+   "pct_identicos": 100.0,
+   "dif_media": 0.0,
+   "dif_max": 0,
+   "pct_cuadros_dif_media_gt1": 0.0
+  },
+  "ffmpeg_nvdec_scale_cuda": {
+   "seg": 0.85,
+   "n": 900,
+   "dn": 0,
+   "pct_identicos": 0.0,
+   "dif_media": 6.616,
+   "dif_max": 170,
+   "pct_cuadros_dif_media_gt1": 100.0
+  },
+  "pyav_area": {
+   "seg": 2.68,
+   "n": 900,
+   "dn": 0,
+   "pct_identicos": 100.0,
+   "dif_media": 0.0,
+   "dif_max": 0,
+   "pct_cuadros_dif_media_gt1": 0.0
+  },
+  "pyav_plano_Y_cv2": {
+   "seg": 3.79,
+   "n": 900,
+   "dn": 0,
+   "pct_identicos": 0.0,
+   "dif_media": 0.742,
+   "dif_max": 9,
+   "pct_cuadros_dif_media_gt1": 0.0
+  },
+  "cv2_videocapture": {
+   "seg": 1.56,
+   "n": 900,
+   "dn": 0,
+   "pct_identicos": 0.0,
+   "dif_media": 2.031,
+   "dif_max": 22,
+   "pct_cuadros_dif_media_gt1": 100.0
+  }
+ },
+ "_total_seg": {
+  "ffmpeg_pipe": 7.4,
+  "ffmpeg_pipe_sinfps": 6.9,
+  "ffmpeg_nvdec_escala_cpu": 15.6,
+  "ffmpeg_nvdec_scale_cuda": 15.3,
+  "pyav_area": 78.7,
+  "pyav_plano_Y_cv2": 113.2,
+  "cv2_videocapture": 43.4
+ }
+}

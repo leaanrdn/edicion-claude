@@ -1,0 +1,183 @@
+{
+ "estilo": {
+  "estilo": "blanco_contorno_sin_caja",
+  "color_caja": null,
+  "karaoke": false,
+  "mayusculas": false,
+  "origen": "subtitulo",
+  "n_muestras": 45,
+  "medidas": {
+   "caja_frac": 0.0,
+   "sat_frac": 0,
+   "sat_presente": 0.18,
+   "mov_x_sat": 0.242,
+   "color_consistente": true,
+   "hue_med": 75.0,
+   "hue_sd": 0.0,
+   "contorno_cerca_oscuro": 0.95,
+   "n_contorno": 19,
+   "prop_mayus": 0.194,
+   "color_sat": "verde",
+   "color_anillo": "verde"
+  },
+  "seg": 0.6
+ },
+ "cuadros_ocr_estilo": 54,
+ "textos_placas": [
+  {
+   "t0": 23.17,
+   "t1": 27.33,
+   "texto": "Recupera"
+  },
+  {
+   "t0": 23.17,
+   "t1": 27.33,
+   "texto": "tu silencio"
+  },
+  {
+   "t0": 23.17,
+   "t1": 27.33,
+   "texto": "Tinicalm"
+  },
+  {
+   "t0": 23.17,
+   "t1": 27.33,
+   "texto": "byFloravance"
+  },
+  {
+   "t0": 23.17,
+   "t1": 27.33,
+   "texto": "Perdida"
+  },
+  {
+   "t0": 23.17,
+   "t1": 27.33,
+   "texto": "Efectivo"
+  },
+  {
+   "t0": 23.17,
+   "t1": 27.33,
+   "texto": "ySeguro"
+  },
+  {
+   "t0": 23.17,
+   "t1": 27.33,
+   "texto": "Auditiva"
+  },
+  {
+   "t0": 23.17,
+   "t1": 27.33,
+   "texto": "silencio"
+  },
+  {
+   "t0": 23.17,
+   "t1": 27.33,
+   "texto": "Garantia de 30 dias"
+  },
+  {
+   "t0": 23.17,
+   "t1": 27.33,
+   "texto": "Compra2unidadesy"
+  },
+  {
+   "t0": 23.17,
+   "t1": 27.33,
+   "texto": "llevatela tercera gratis"
+  },
+  {
+   "t0": 27.33,
+   "t1": 30.87966,
+   "texto": "Recupera"
+  },
+  {
+   "t0": 27.33,
+   "t1": 30.87966,
+   "texto": "silencio"
+  },
+  {
+   "t0": 27.33,
+   "t1": 30.87966,
+   "texto": "Tinicalm"
+  },
+  {
+   "t0": 27.33,
+   "t1": 30.87966,
+   "texto": "byFloravance"
+  },
+  {
+   "t0": 27.33,
+   "t1": 30.87966,
+   "texto": "Hazclicen elboton"
+  },
+  {
+   "t0": 27.33,
+   "t1": 30.87966,
+   "texto": "deMASINFORMACION"
+  },
+  {
+   "t0": 27.33,
+   "t1": 30.87966,
+   "texto": "Perdida"
+  },
+  {
+   "t0": 27.33,
+   "t1": 30.87966,
+   "texto": "Efectivo"
+  },
+  {
+   "t0": 27.33,
+   "t1": 30.87966,
+   "texto": "Auditis."
+  },
+  {
+   "t0": 27.33,
+   "t1": 30.87966,
+   "texto": "Segurn"
+  },
+  {
+   "t0": 27.33,
+   "t1": 30.87966,
+   "texto": "Garantia de30 dias"
+  },
+  {
+   "t0": 27.33,
+   "t1": 30.87966,
+   "texto": "Compra 2 unidades y"
+  },
+  {
+   "t0": 27.33,
+   "t1": 30.87966,
+   "texto": "llevate la tercera gratis"
+  },
+  {
+   "t0": 27.33,
+   "t1": 30.87966,
+   "texto": "Envio gratis"
+  },
+  {
+   "t0": 27.33,
+   "t1": 30.87966,
+   "texto": "Pidelo en Floravance.com"
+  },
+  {
+   "t0": 27.33,
+   "t1": 30.87966,
+   "texto": "Haz clic en el boton"
+  },
+  {
+   "t0": 27.33,
+   "t1": 30.87966,
+   "texto": "de MAS INFORMACION"
+  },
+  {
+   "t0": 27.33,
+   "t1": 30.87966,
+   "texto": "Garantiade30dias"
+  },
+  {
+   "t0": 27.33,
+   "t1": 30.87966,
+   "texto": "Compra 2unidadesy"
+  }
+ ]
+}

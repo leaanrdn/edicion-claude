@@ -1,0 +1,14 @@
+{
+  "fecha": "11-10",
+  "quien": "Leandro",
+  "cita": "recuerda que los subtitulos no deben tener 2 renglones. en ese caso se organizan uno a la vez.",
+  "reglas_archivo": "reglas/SUBS-CARTELES-OVERLAYS.md",
+  "reglas_seccion": "## Subtítulo de UN SOLO renglón (Leandro 11-10)",
+  "reglas_texto": "⛔⛔ **El subtítulo NUNCA se dibuja en 2 renglones** (Leandro 11-10: «recuerda que los subtitulos no deben tener 2 renglones. en ese caso se organizan uno a la vez»). Si un cartel no entra al ancho útil (`_BUD` = 1400 px PIL × 0,642 = 899 px de 1080: con el cuerpo del editor al 150 %, otra fuente, escala por palabra o tracking), `subs.py` (`_parte_un_renglon`) lo parte en carteles de UN renglón que salen UNO A LA VEZ, cada uno desde el tiempo de SU primera palabra (el anterior termina donde arranca el siguiente). Corte: la menor cantidad de trozos, sin palabra sola si hay otra forma, en la pausa más larga, sin separar «vitamina B12»/«ginkgo biloba»; los carteles que ya entraban NO cambian (master.ass md5 idéntico) y `WrapStyle: 2` sólo se escribe si hubo partición. Gate NO declarable del cierre: `scripts/verificar/sub_un_renglon.py` (libass WrapStyle 0 vs 2 por evento + `\\N` duro; rojo = algún evento en 2 renglones). La vista previa del editor aplica la misma partición (`tokensUnRenglon`, medida con canvas) y `white-space:nowrap`. Nunca se achica la letra para que entre. (Leandro 11-10: «recuerda que los subtitulos no deben tener 2 renglones. en ese caso se organizan uno a la vez»)",
+  "recordatorio": "Subtítulo = UN renglón siempre: lo que no entra se parte en carteles de un renglón que salen uno a la vez (subs.py _parte_un_renglon; gate sub_un_renglon). Nunca achicar la letra.",
+  "imprevisto": {
+    "sintoma": "Sub en 2 renglones en el video con el cuerpo al 150 % (ad2 «cómodo durmiendo»), gates en verde",
+    "causa": "subs.py cortaba por 13 caracteres, no por ancho; libass (WrapStyle 0) envuelve; ningún gate medía renglones",
+    "accion": "`_parte_un_renglon` + gate `sub_un_renglon.py`. Ojo: la vista previa de la página dibuja el sub ~1,56× más grande que el render («No compres» 742 px vs 449 reales de 1080); sin calibrar"
+  }
+}

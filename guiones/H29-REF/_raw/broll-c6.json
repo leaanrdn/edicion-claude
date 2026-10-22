@@ -1,0 +1,42 @@
+[
+ {
+  "id": "c6-P02-MESA-OIDO",
+  "titulo": "mujer a la mesa de la cocina, mano junto al oído",
+  "para": "c6 [HOOK]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 52 años de pelo canoso recogido y blusa beige, sentada a la mesa de madera de una cocina, mano junto al oído; no mira a cámara, resignada. no text.",
+  "veo": "Static camera. She rubs the area near her ear, then lowers her hand with a tired sigh. No dialogue.",
+  "nota": "b36 plano 2 · 4,5-7,3 s · pantalla completa · VIDEO. En la ref se toca el abdomen sentada a la mesa; acá el pitido. OTRA mujer (no la hablante). Corte seco."
+ },
+ {
+  "id": "c6-P04-SILLON-ZUMBIDO",
+  "titulo": "mujer en el sillón se tapa el oído por el zumbido",
+  "para": "c6 [PRODUCTO 1/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 55 años, pelo canoso, blusa blanca, sentada en un sillón, ojos cerrados, se tapa el oído con la mano; no mira a cámara, molesta. no text.",
+  "veo": "Static camera. She covers her ear with her palm and winces, eyes closed. No dialogue.",
+  "nota": "b36 plano 4 · 10,7-13,3 s · pantalla completa · VIDEO. En la ref se abanica con sofocos en el sillón; acá el zumbido. OTRA mujer (no la hablante). Corte seco."
+ },
+ {
+  "id": "c6-P06-RENDER-OIDO-NERVIOS",
+  "titulo": "render 3d del oído con los nervios que se calman",
+  "para": "c6 [PRODUCTO 2/2]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d del oído interno en corte, con los nervios resaltados en celeste suave y ondas rojas del zumbido que se apagan; fondo oscuro liso, vista de frente. no text.",
+  "veo": "Slow push-in. The red sound waves fade as the nerves glow a calm blue. No dialogue.",
+  "nota": "b36 plano 6 · 14,7-19,8 s · pantalla completa · VIDEO. En la ref es render 3d del interior del cuerpo (órganos, cortisol); acá el oído y los nervios («ayuda a bajar la ansiedad y acompaña a los nervios»). Apertura en 19,7 al volver al a-roll."
+ },
+ {
+  "id": "c6-P08-DORMITORIO-ALIVIADA",
+  "titulo": "mujer aliviada se acomoda el pelo tras la oreja",
+  "para": "c6 [PRUEBA SOCIAL 1/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 50 años, pelo castaño con canas, musculosa blanca, de pie en un dormitorio, se acomoda el pelo tras la oreja, sonríe; no mira a cámara, aliviada. no text.",
+  "veo": "Static camera. She tucks her hair behind her ear and exhales with a relieved smile. No dialogue.",
+  "nota": "b36 plano 8 · 24,2-27,5 s · pantalla completa · VIDEO. En la ref se abotona el jean sonriendo aliviada; acá el «después» del zumbido que cede. OTRA mujer (no la hablante). Corte seco."
+ }
+]

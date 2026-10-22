@@ -1,0 +1,26 @@
+[
+ {
+  "id": "B5-flecha-00",
+  "verdad": "flecha",
+  "pred": "flecha",
+  "op": "A",
+  "pr": {
+   "A": 1.0,
+   "B": 0.0,
+   "C": 0.0
+  },
+  "s": 0.22
+ },
+ {
+  "id": "B5-circulo-01",
+  "verdad": "circulo",
+  "pred": "circulo",
+  "op": "B",
+  "pr": {
+   "A": 0.0,
+   "B": 1.0,
+   "C": 0.0
+  },
+  "s": 0.2
+ }
+]

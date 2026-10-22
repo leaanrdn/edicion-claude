@@ -1,0 +1,9 @@
+{
+  "fecha": "15-10",
+  "quien": "COORDINADOR",
+  "imprevisto": {
+    "sintoma": "(15-10, COORDINADOR) R75 c3/c4: el relleno de los bloques POV (pov_voz) salía en negro en el PDF; c1/c2 en rojo. Leandro: «recuerda el relleno en color rojo»",
+    "causa": "_rojo() de pdf_produccion_desde_bloques no pinta las filas POV; además c3/c4 se corrigen A MANO en el config",
+    "accion": "relleno = lo que sigue a la palabra de «hasta '…'» → <font color='#D32F2F'><b>…</b></font> (script del scratchpad 15-10, 16 bloques); al tocar a mano un audioline, pintarlo; arreglo del script pendiente (PLAYGROUND)"
+  }
+}

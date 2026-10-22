@@ -1,0 +1,34 @@
+al analizar uso de subtitulos/texto de un video:
+curvas y tipos de apertura, todo tipo de tempos, uso del espacio, tipografías(análisis minucioso, sacar screenshot cerrado) y muy importante relación con el audio/guión.
+
+quiero un artifact que me informe todo sobre lo que está sucediendo en Claude Code y el dispositivo.
+un dashboard en el que se debe el estado de cada uno de los videos las renovadas y los pasos que van por video, lo que les falta hacer. lo que yo tengo pendiente por GENERAR, lo que tengo pendiente por RESPONDER/ACLARAR/DECIDIR.
+UPGRADES PENDIENTES. FRICCIÓNES EN EL SISTEMA. 
+SECCIÓN SOBRE EL SISTEMA y PLAYGROUND.
+que tenga comunicación directa con los multiples chats.
+necesito visualizar la mayor cantidad de información posible, leer tanta información hace que se escapen muchísimas cosas.
+para saber porque paso va, debes hacer un grafico lateral vertical o linea de tiempo lateral vertical para que sepa porque etapa está y que falta.
+
+no se como ni cuando organizas el espacio de lo que poner en los encuadres (textos, subtitulos inserts), pero el subtitulo debe ser justo abajo o justo arriba de la cabeza(incluyendo cuello) del talking-head, esto es para jugar más adelante con el resto espacio que no se distribuyó. este espacio tiene lugar a presets/textos e inserts.
+
+al final de cada renovada si o si debo responderte que ordenes/cosas/recursos se utilizan permanentemente o eran solo para esa/esas tanda/s
+
+siempre pero siempre que te digo que hagas algo de una manera o cambies esta forma de hacer las cosas, dime directamente con lo que fricciona y me preguntes bien con objetivo de que te responda la fricción a resolver.
+
+los subtitulos nunca permanecen en un cambio de plano(se van con el plano. exacto debe ser o justo antes; nunca se pasa), excepto entre a-roll fullscreen y b-roll full-screen.
+
+en h50 h53 te olvidaste que en PIP, los subtitulos van JUSTO ENCIMA a la altura de la cabeza del a-roll(centrado en X, obvio).
+
+dame el pdf que habias hecho que explicaba el sistema completo. guárdalo en una carpeta de 'Edición Claude' junto con el pdf de hacer ugc ia fácil y el pdf de recursos.
+
+-cuantos controles o protocolos haces al editar por video?
+En término de procesos/pasos, cuales tardan más en un video? dime uno a uno
+
+-dentro de lo que tiene que hacer y/o decidir Claude, que cuestiones influye y que diferencias hay que opere Opus 5.5 High y no Sonnet 5.5 High?
+
+-la idea de cuando hay un llamado de 'estado' influya lo menos posible en lo que se está haciendo/editando, a veces es mejor pushear 6 segundos la maquina entera para que devuelva la respuesta, antes que 
+
+-antes que nada quisiera que este muy arraigado que cada vez que se necesite percepción de tiempo, verifiques el tiempo en relación al fecha, hora, minutos y segundos del dispositivo. también que se tenga percepción cuando un proceso tarda más de lo que debería. no sirve controles constantes porque relentizan todo el resto. estaría bueno, auditar los tiempos de los procesos, siempre teniendo en cuenta que algunas cosas pueden cambiar entonces esos tiempos no tienen que quedar inútiles o equivocados; pero recuerda que a veces esos tiempos están condicionados por otras cosas así que también tenlas en cuenta.
+
+INTERPRETA TODAS LAS NECESIDADES QUE DEBE CUMPLIR EL SISTEMA DE EDICIÓN AL EDITAR UN VIDEO. MIRA LOS CONTROLES, MIRA LAS ANOTACIONES, MIRA LOS ERRORES, MIRA LOS IMPREVISTOS, CONSULTAS QUE TE HE DADO, VIDEOS FINALES; y con todo eso debes MODIFICAR EL SISTEMA PARA QUE SEA ONESHOT(no errores, casi sin protocolos/verificaciones, no fricciones) Y VERSÁTIL SIN ERROR, que mate la mayor cantidad de pájaros de 1 un tiro por script/proceso. un 85% del tiempo que se tarda es por los controles/protocolos(me parece ABSURDO y un sistema descuidado). hazme las preguntas que quieras, la idea es crear este sistema oneshot. "C:\Users\user\Pictures\Screenshots\Captura de pantalla 2026-09-23 043606.png" esto es lo que me imagino que quiero pero probablemente hay tantos controles, imprevistos, etc, que si creo que se pueden hacer procesos más óptimos. todo esto en el PLAYGROUND(copia exacta de sistema actual). también, uno de los puntos de vista que te puede servir es ver desde el scope más broad.  el del resultado esperado, lo que no debe pasar, y optimizar esos sistemas. podemos descargar/instalar herramientas mientras que sean gratuitas sin limite, o sea local.
+Todavía no entiendo porque un clip recortado del a-roll se puede buguear si simplemente debe ser concatenar todos los clips recortados; o el problema es en el recorte.

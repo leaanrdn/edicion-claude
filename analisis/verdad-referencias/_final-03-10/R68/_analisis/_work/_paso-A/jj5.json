@@ -1,0 +1,151 @@
+{
+ "planos": [
+  {
+   "t0": 0.0,
+   "t1": 0.5,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.03,
+    0.57,
+    0.46,
+    1.0
+   ],
+   "medio": "foto",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Mujer en oficina sosteniendo su oído con gráfico luminoso."
+  },
+  {
+   "t0": 0.5,
+   "t1": 1.0,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.03,
+    0.57,
+    0.46,
+    1.0
+   ],
+   "medio": "foto",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Hombre saliendo de auto con dolor de espalda y oído iluminados."
+  },
+  {
+   "t0": 1.0,
+   "t1": 1.5,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.03,
+    0.57,
+    0.46,
+    1.0
+   ],
+   "medio": "foto",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Hombre sentado al borde de la cama con cerebro iluminado."
+  },
+  {
+   "t0": 1.5,
+   "t1": 2.0,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.03,
+    0.57,
+    0.46,
+    1.0
+   ],
+   "medio": "foto",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Pasajero en avión agarrándose la oreja con expresión de dolor."
+  },
+  {
+   "t0": 2.0,
+   "t1": 2.45,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.03,
+    0.57,
+    0.46,
+    1.0
+   ],
+   "medio": "foto",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Ilustración 3D de cóclea del oído interno con inflamación roja."
+  },
+  {
+   "t0": 2.45,
+   "t1": 87.72,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "Médico con ambo azul sentado en consultorio hablando directamente a cámara."
+  }
+ ],
+ "transiciones": [],
+ "overlays": [],
+ "subtitulo": {
+  "hay": true,
+  "estilo": "blanco_sin_caja",
+  "color_caja": null,
+  "mayusculas": false,
+  "karaoke": false,
+  "y_centro": 0.679,
+  "altura_fija": true,
+  "tramos": [
+   {
+    "t0": 0.0,
+    "t1": 87.25,
+    "y": 0.679
+   }
+  ],
+  "fuente_pos": "ocr"
+ },
+ "estructura": {
+  "broll_hasta_s": 2.45,
+  "pct_persona_sola": 0.97,
+  "gemini": {
+   "broll_hasta_s": 2.45,
+   "pct_persona_sola": 0.97
+  }
+ },
+ "musica": null,
+ "cortes_falsos_scene": [],
+ "ref": "jj5",
+ "dur_s": 87.72,
+ "auditado_hasta_s": null,
+ "no_determinado": [],
+ "_meta": {
+  "modelo": "gemini-3.8-flash",
+  "clave": 1,
+  "seg_llamada": 23.8,
+  "llamadas": 1,
+  "cache": false,
+  "errores_validacion": [],
+  "marcas_scene": 5,
+  "racimos": [
+   [
+    0.43,
+    2.5,
+    5
+   ]
+  ],
+  "prompt_hash": "b284cd20f1"
+ }
+}

@@ -1,0 +1,1527 @@
+{
+ "fps": 30.0,
+ "dur_s": 87.6,
+ "cortes": [
+  0.43,
+  0.97,
+  1.43,
+  2.5
+ ],
+ "transiciones": [],
+ "_n_cuadros": 2628,
+ "_ocr_cuadros": 15,
+ "subtitulo": {
+  "hay": true,
+  "y_centro": 0.679,
+  "altura_fija": true,
+  "frac_en_sitio": 1.0,
+  "n_obs": 12,
+  "fuera_de_banda": [],
+  "h_letra": 0.0445,
+  "mayusculas": false,
+  "y0": 0.63,
+  "y1": 0.73
+ },
+ "bandas_subtitulo": [
+  {
+   "t0": 0.97,
+   "t1": 87.6,
+   "filas": [
+    19,
+    25
+   ],
+   "y0": 0.63,
+   "y1": 0.73,
+   "n_obs": 12,
+   "textos_distintos": 12
+  }
+ ],
+ "banda_subtitulo_filas": [
+  19,
+  25
+ ],
+ "elementos": [
+  {
+   "tipo": "pip",
+   "t0": 0.0,
+   "t1": 2.5,
+   "caja": [
+    0.056,
+    0.594,
+    0.5,
+    0.969
+   ],
+   "fuente": "corte_parcial",
+   "cortes": [
+    0.43,
+    0.97,
+    1.43
+   ],
+   "relleno": 0.75,
+   "textura": 19.1,
+   "_ts": [
+    0.88,
+    1.88
+   ],
+   "textos": [],
+   "apertura": {
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.47,
+    "tipo": "seco"
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.14,
+     "brillo0": 63.3,
+     "contraste0": 0.7,
+     "mov_ke": 0
+    }
+   },
+   "interior": "video",
+   "medio": "video"
+  }
+ ],
+ "composiciones_parciales": [],
+ "textos": [
+  {
+   "texto": "nosemueve",
+   "t": 62.57,
+   "caja": [
+    0.248,
+    0.666,
+    0.78,
+    0.696
+   ],
+   "h": 0.0302,
+   "contraste": 200.0
+  }
+ ],
+ "_descartados": [
+  {
+   "t0": 2.57,
+   "t1": 3.67,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "solo_salida"
+  },
+  {
+   "t0": 4.37,
+   "t1": 5.77,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 20.6,
+   "t1": 22.67,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 22.0,
+   "t1": 24.67,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 24.23,
+   "t1": 25.77,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 34.0,
+   "t1": 35.27,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 36.77,
+   "t1": 37.77,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 38.77,
+   "t1": 40.73,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 38.8,
+   "t1": 40.67,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 43.07,
+   "t1": 44.63,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 44.0,
+   "t1": 45.77,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 61.83,
+   "t1": 65.2,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 66.07,
+   "t1": 67.67,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 66.17,
+   "t1": 67.63,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 66.97,
+   "t1": 68.6,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 67.07,
+   "t1": 68.67,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 68.43,
+   "t1": 69.2,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 71.47,
+   "t1": 74.83,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 73.4,
+   "t1": 75.13,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 74.53,
+   "t1": 76.37,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 79.17,
+   "t1": 81.6,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 80.97,
+   "t1": 82.23,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 81.93,
+   "t1": 83.6,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  }
+ ],
+ "_lineas_ocr_dirigido": [
+  {
+   "t": 0.88,
+   "txt": "Dos",
+   "sc": 0.997,
+   "x0": 0.413,
+   "y0": 0.6542,
+   "x1": 0.5907,
+   "y1": 0.701,
+   "con": 218.0
+  },
+  {
+   "t": 1.88,
+   "txt": "Cuatro",
+   "sc": 0.998,
+   "x0": 0.3574,
+   "y0": 0.6573,
+   "x1": 0.6463,
+   "y1": 0.701,
+   "con": 224.0
+  },
+  {
+   "t": 2.72,
+   "txt": "cuantos contaste",
+   "sc": 0.995,
+   "x0": 0.1426,
+   "y0": 0.6583,
+   "x1": 0.8648,
+   "y1": 0.6979,
+   "con": 191.0
+  },
+  {
+   "t": 5.12,
+   "txt": "dos o mas",
+   "sc": 0.964,
+   "x0": 0.2889,
+   "y0": 0.6573,
+   "x1": 0.7167,
+   "y1": 0.6979,
+   "con": 183.0
+  },
+  {
+   "t": 7.1,
+   "txt": "microcirculacion",
+   "sc": 0.998,
+   "x0": 0.15,
+   "y0": 0.6323,
+   "x1": 0.8296,
+   "y1": 0.674,
+   "con": 191.0
+  },
+  {
+   "t": 7.1,
+   "txt": "que",
+   "sc": 0.994,
+   "x0": 0.4185,
+   "y0": 0.6854,
+   "x1": 0.5889,
+   "y1": 0.7312,
+   "con": 177.3
+  },
+  {
+   "t": 8.8,
+   "txt": "los conecta a",
+   "sc": 0.969,
+   "x0": 0.2222,
+   "y0": 0.6323,
+   "x1": 0.7833,
+   "y1": 0.676,
+   "con": 183.0
+  },
+  {
+   "t": 8.8,
+   "txt": "todos",
+   "sc": 0.999,
+   "x0": 0.3741,
+   "y0": 0.6802,
+   "x1": 0.6278,
+   "y1": 0.725,
+   "con": 178.0
+  },
+  {
+   "t": 10.37,
+   "txt": "pero hay una sen",
+   "sc": 0.995,
+   "x0": 0.1389,
+   "y0": 0.6302,
+   "x1": 0.8685,
+   "y1": 0.6813,
+   "con": 172.0
+  },
+  {
+   "t": 10.37,
+   "txt": "al más y",
+   "sc": 0.945,
+   "x0": 0.3093,
+   "y0": 0.6771,
+   "x1": 0.6648,
+   "y1": 0.7323,
+   "con": 153.0
+  },
+  {
+   "t": 14.0,
+   "txt": "no aparece en tu",
+   "sc": 0.945,
+   "x0": 0.1333,
+   "y0": 0.6344,
+   "x1": 0.8444,
+   "y1": 0.6781,
+   "con": 178.0
+  },
+  {
+   "t": 14.0,
+   "txt": "piel",
+   "sc": 0.994,
+   "x0": 0.4185,
+   "y0": 0.6771,
+   "x1": 0.5889,
+   "y1": 0.7323,
+   "con": 168.5
+  },
+  {
+   "t": 15.5,
+   "txt": "no aparece en el",
+   "sc": 0.971,
+   "x0": 0.1389,
+   "y0": 0.6333,
+   "x1": 0.8352,
+   "y1": 0.6792,
+   "con": 177.0
+  },
+  {
+   "t": 15.5,
+   "txt": "espejo",
+   "sc": 0.996,
+   "x0": 0.3574,
+   "y0": 0.6813,
+   "x1": 0.6426,
+   "y1": 0.7312,
+   "con": 178.0
+  },
+  {
+   "t": 18.37,
+   "txt": "en los vasos",
+   "sc": 0.987,
+   "x0": 0.2333,
+   "y0": 0.6333,
+   "x1": 0.7481,
+   "y1": 0.674,
+   "con": 183.0
+  },
+  {
+   "t": 18.37,
+   "txt": "sanguineos",
+   "sc": 0.998,
+   "x0": 0.2463,
+   "y0": 0.6813,
+   "x1": 0.7296,
+   "y1": 0.7292,
+   "con": 195.0
+  },
+  {
+   "t": 19.8,
+   "txt": "tu oido interno",
+   "sc": 0.965,
+   "x0": 0.1907,
+   "y0": 0.6562,
+   "x1": 0.813,
+   "y1": 0.6979,
+   "con": 186.0
+  },
+  {
+   "t": 20.97,
+   "txt": "y la mayoria de",
+   "sc": 0.998,
+   "x0": 0.163,
+   "y0": 0.6281,
+   "x1": 0.8185,
+   "y1": 0.6813,
+   "con": 168.0
+  },
+  {
+   "t": 20.97,
+   "txt": "los",
+   "sc": 0.956,
+   "x0": 0.4222,
+   "y0": 0.6813,
+   "x1": 0.5574,
+   "y1": 0.7271,
+   "con": 169.0
+  },
+  {
+   "t": 21.87,
+   "txt": "medicos la dejan",
+   "sc": 0.967,
+   "x0": 0.1389,
+   "y0": 0.6312,
+   "x1": 0.837,
+   "y1": 0.6771,
+   "con": 184.0
+  },
+  {
+   "t": 21.87,
+   "txt": "pasar por alto",
+   "sc": 0.955,
+   "x0": 0.2074,
+   "y0": 0.6823,
+   "x1": 0.8,
+   "y1": 0.7302,
+   "con": 188.0
+  },
+  {
+   "t": 22.87,
+   "txt": "médicos la dejan",
+   "sc": 0.931,
+   "x0": 0.1389,
+   "y0": 0.6292,
+   "x1": 0.837,
+   "y1": 0.6781,
+   "con": 179.0
+  },
+  {
+   "t": 22.87,
+   "txt": "pasar por alto",
+   "sc": 0.986,
+   "x0": 0.2074,
+   "y0": 0.6813,
+   "x1": 0.8,
+   "y1": 0.7302,
+   "con": 187.0
+  },
+  {
+   "t": 24.5,
+   "txt": "ese bloqueo",
+   "sc": 0.939,
+   "x0": 0.2259,
+   "y0": 0.6302,
+   "x1": 0.7481,
+   "y1": 0.6781,
+   "con": 175.0
+  },
+  {
+   "t": 24.5,
+   "txt": "silencioso",
+   "sc": 0.997,
+   "x0": 0.2944,
+   "y0": 0.6813,
+   "x1": 0.7093,
+   "y1": 0.726,
+   "con": 189.9
+  },
+  {
+   "t": 25.16,
+   "txt": "ese bloqueo",
+   "sc": 0.971,
+   "x0": 0.2259,
+   "y0": 0.6302,
+   "x1": 0.7481,
+   "y1": 0.6781,
+   "con": 179.0
+  },
+  {
+   "t": 25.16,
+   "txt": "silencioso",
+   "sc": 0.998,
+   "x0": 0.2963,
+   "y0": 0.6813,
+   "x1": 0.7074,
+   "y1": 0.725,
+   "con": 193.0
+  },
+  {
+   "t": 27.87,
+   "txt": "tu nervio auditivo",
+   "sc": 0.974,
+   "x0": 0.1315,
+   "y0": 0.6573,
+   "x1": 0.8667,
+   "y1": 0.6979,
+   "con": 189.0
+  },
+  {
+   "t": 32.6,
+   "txt": "cuando el flujo de",
+   "sc": 0.934,
+   "x0": 0.1167,
+   "y0": 0.6562,
+   "x1": 0.8667,
+   "y1": 0.7021,
+   "con": 181.0
+  },
+  {
+   "t": 34.53,
+   "txt": "oxigeno ahi atras",
+   "sc": 0.98,
+   "x0": 0.1315,
+   "y0": 0.6312,
+   "x1": 0.85,
+   "y1": 0.6771,
+   "con": 185.0
+  },
+  {
+   "t": 34.53,
+   "txt": "seestanca",
+   "sc": 0.996,
+   "x0": 0.2759,
+   "y0": 0.6854,
+   "x1": 0.7222,
+   "y1": 0.7229,
+   "con": 197.0
+  },
+  {
+   "t": 37.16,
+   "txt": "acabo demostrar",
+   "sc": 0.986,
+   "x0": 0.1463,
+   "y0": 0.6594,
+   "x1": 0.8889,
+   "y1": 0.6979,
+   "con": 192.0
+  },
+  {
+   "t": 37.63,
+   "txt": "acabo de mostrar",
+   "sc": 0.955,
+   "x0": 0.1463,
+   "y0": 0.6594,
+   "x1": 0.887,
+   "y1": 0.6979,
+   "con": 192.0
+  },
+  {
+   "t": 39.47,
+   "txt": "la mayoria de la",
+   "sc": 0.968,
+   "x0": 0.1556,
+   "y0": 0.6573,
+   "x1": 0.8241,
+   "y1": 0.7021,
+   "con": 183.0
+  },
+  {
+   "t": 42.3,
+   "txt": "su medico puede",
+   "sc": 0.983,
+   "x0": 0.1241,
+   "y0": 0.6312,
+   "x1": 0.85,
+   "y1": 0.6781,
+   "con": 178.0
+  },
+  {
+   "t": 42.3,
+   "txt": "notarlo",
+   "sc": 0.996,
+   "x0": 0.3481,
+   "y0": 0.6802,
+   "x1": 0.6537,
+   "y1": 0.724,
+   "con": 183.0
+  },
+  {
+   "t": 43.84,
+   "txt": "pero nunca se",
+   "sc": 0.968,
+   "x0": 0.1944,
+   "y0": 0.6354,
+   "x1": 0.7889,
+   "y1": 0.6781,
+   "con": 182.0
+  },
+  {
+   "t": 43.84,
+   "txt": "sienta decirles",
+   "sc": 0.972,
+   "x0": 0.2019,
+   "y0": 0.6833,
+   "x1": 0.8,
+   "y1": 0.7219,
+   "con": 202.0
+  },
+  {
+   "t": 44.03,
+   "txt": "pero nunca se",
+   "sc": 0.965,
+   "x0": 0.1944,
+   "y0": 0.6344,
+   "x1": 0.7889,
+   "y1": 0.6781,
+   "con": 180.0
+  },
+  {
+   "t": 44.03,
+   "txt": "sienta decirles",
+   "sc": 0.991,
+   "x0": 0.2,
+   "y0": 0.6823,
+   "x1": 0.8019,
+   "y1": 0.7219,
+   "con": 201.0
+  },
+  {
+   "t": 47.17,
+   "txt": "realmente",
+   "sc": 0.99,
+   "x0": 0.2778,
+   "y0": 0.6344,
+   "x1": 0.7019,
+   "y1": 0.6719,
+   "con": 196.0
+  },
+  {
+   "t": 47.17,
+   "txt": "significa para ti",
+   "sc": 0.978,
+   "x0": 0.1852,
+   "y0": 0.6802,
+   "x1": 0.8278,
+   "y1": 0.7281,
+   "con": 191.0
+  },
+  {
+   "t": 49.03,
+   "txt": "tres de cada 4",
+   "sc": 0.962,
+   "x0": 0.1889,
+   "y0": 0.6323,
+   "x1": 0.7926,
+   "y1": 0.6729,
+   "con": 190.0
+  },
+  {
+   "t": 49.03,
+   "txt": "personas",
+   "sc": 0.997,
+   "x0": 0.3074,
+   "y0": 0.6854,
+   "x1": 0.6981,
+   "y1": 0.7292,
+   "con": 190.0
+  },
+  {
+   "t": 50.87,
+   "txt": "a escuchar ese",
+   "sc": 0.941,
+   "x0": 0.1796,
+   "y0": 0.6615,
+   "x1": 0.8019,
+   "y1": 0.6969,
+   "con": 196.0
+  },
+  {
+   "t": 53.1,
+   "txt": "bajarlo de",
+   "sc": 0.958,
+   "x0": 0.2815,
+   "y0": 0.6312,
+   "x1": 0.7037,
+   "y1": 0.6802,
+   "con": 178.0
+  },
+  {
+   "t": 53.1,
+   "txt": "volumen",
+   "sc": 0.992,
+   "x0": 0.3185,
+   "y0": 0.6833,
+   "x1": 0.687,
+   "y1": 0.724,
+   "con": 187.0
+  },
+  {
+   "t": 54.83,
+   "txt": "usan maquinas de",
+   "sc": 0.977,
+   "x0": 0.1093,
+   "y0": 0.6333,
+   "x1": 0.8704,
+   "y1": 0.676,
+   "con": 187.0
+  },
+  {
+   "t": 54.83,
+   "txt": "ruido blanco",
+   "sc": 0.958,
+   "x0": 0.2407,
+   "y0": 0.6813,
+   "x1": 0.763,
+   "y1": 0.724,
+   "con": 198.0
+  },
+  {
+   "t": 59.2,
+   "txt": "intentantodolo",
+   "sc": 0.993,
+   "x0": 0.1556,
+   "y0": 0.6344,
+   "x1": 0.8185,
+   "y1": 0.6719,
+   "con": 194.0
+  },
+  {
+   "t": 59.2,
+   "txt": "que encuentran",
+   "sc": 0.997,
+   "x0": 0.1704,
+   "y0": 0.6823,
+   "x1": 0.8352,
+   "y1": 0.7292,
+   "con": 190.0
+  },
+  {
+   "t": 60.03,
+   "txt": "intentan todo lo",
+   "sc": 0.956,
+   "x0": 0.1556,
+   "y0": 0.6323,
+   "x1": 0.8204,
+   "y1": 0.675,
+   "con": 188.0
+  },
+  {
+   "t": 60.03,
+   "txt": "que encuentran",
+   "sc": 0.975,
+   "x0": 0.1722,
+   "y0": 0.6823,
+   "x1": 0.8352,
+   "y1": 0.7292,
+   "con": 188.0
+  },
+  {
+   "t": 62.57,
+   "txt": "nosemueve",
+   "sc": 0.996,
+   "x0": 0.2481,
+   "y0": 0.6656,
+   "x1": 0.7796,
+   "y1": 0.6958,
+   "con": 200.0
+  },
+  {
+   "t": 63.8,
+   "txt": "luego la",
+   "sc": 0.984,
+   "x0": 0.3222,
+   "y0": 0.6292,
+   "x1": 0.6574,
+   "y1": 0.6781,
+   "con": 175.0
+  },
+  {
+   "t": 63.8,
+   "txt": "conversacion",
+   "sc": 0.997,
+   "x0": 0.2222,
+   "y0": 0.6823,
+   "x1": 0.7796,
+   "y1": 0.725,
+   "con": 193.0
+  },
+  {
+   "t": 64.83,
+   "txt": "con su médico",
+   "sc": 0.971,
+   "x0": 0.1815,
+   "y0": 0.6562,
+   "x1": 0.7907,
+   "y1": 0.699,
+   "con": 185.0
+  },
+  {
+   "t": 66.82,
+   "txt": "cambia de vamos",
+   "sc": 0.981,
+   "x0": 0.1241,
+   "y0": 0.6323,
+   "x1": 0.863,
+   "y1": 0.675,
+   "con": 184.0
+  },
+  {
+   "t": 66.82,
+   "txt": "a darle tiempo a",
+   "sc": 0.974,
+   "x0": 0.1537,
+   "y0": 0.6813,
+   "x1": 0.8444,
+   "y1": 0.7271,
+   "con": 191.0
+  },
+  {
+   "t": 66.9,
+   "txt": "cambia de vamos",
+   "sc": 0.985,
+   "x0": 0.1241,
+   "y0": 0.6323,
+   "x1": 0.863,
+   "y1": 0.675,
+   "con": 184.0
+  },
+  {
+   "t": 66.9,
+   "txt": "a darle tiempo a",
+   "sc": 0.962,
+   "x0": 0.1537,
+   "y0": 0.6802,
+   "x1": 0.8444,
+   "y1": 0.7281,
+   "con": 189.0
+  },
+  {
+   "t": 67.47,
+   "txt": "cambia de vamos",
+   "sc": 0.974,
+   "x0": 0.1241,
+   "y0": 0.6323,
+   "x1": 0.863,
+   "y1": 0.675,
+   "con": 184.0
+  },
+  {
+   "t": 67.47,
+   "txt": "a darle tiempo a",
+   "sc": 0.988,
+   "x0": 0.1537,
+   "y0": 0.6802,
+   "x1": 0.8407,
+   "y1": 0.7271,
+   "con": 187.0
+  },
+  {
+   "t": 68.85,
+   "txt": "vas a-tener que",
+   "sc": 0.944,
+   "x0": 0.1648,
+   "y0": 0.6604,
+   "x1": 0.8148,
+   "y1": 0.701,
+   "con": 188.0
+  },
+  {
+   "t": 69.57,
+   "txt": "acostumbrarte a",
+   "sc": 0.988,
+   "x0": 0.1463,
+   "y0": 0.6354,
+   "x1": 0.8333,
+   "y1": 0.6729,
+   "con": 194.0
+  },
+  {
+   "t": 69.57,
+   "txt": "vivir con eso",
+   "sc": 0.957,
+   "x0": 0.2352,
+   "y0": 0.6802,
+   "x1": 0.7704,
+   "y1": 0.7281,
+   "con": 189.0
+  },
+  {
+   "t": 71.93,
+   "txt": "hay razones",
+   "sc": 0.994,
+   "x0": 0.2407,
+   "y0": 0.6552,
+   "x1": 0.7648,
+   "y1": 0.7094,
+   "con": 178.0
+  },
+  {
+   "t": 73.2,
+   "txt": "por las que ese",
+   "sc": 0.962,
+   "x0": 0.1685,
+   "y0": 0.6562,
+   "x1": 0.8148,
+   "y1": 0.7052,
+   "con": 172.0
+  },
+  {
+   "t": 73.74,
+   "txt": "ruido se queda",
+   "sc": 0.979,
+   "x0": 0.1722,
+   "y0": 0.6542,
+   "x1": 0.8037,
+   "y1": 0.7052,
+   "con": 176.0
+  },
+  {
+   "t": 74.28,
+   "txt": "ruido se queda",
+   "sc": 0.963,
+   "x0": 0.1759,
+   "y0": 0.6542,
+   "x1": 0.8019,
+   "y1": 0.7031,
+   "con": 181.0
+  },
+  {
+   "t": 75.4,
+   "txt": "atascado en tu",
+   "sc": 0.965,
+   "x0": 0.1815,
+   "y0": 0.6354,
+   "x1": 0.8037,
+   "y1": 0.6719,
+   "con": 193.0
+  },
+  {
+   "t": 75.4,
+   "txt": "cabeza",
+   "sc": 0.996,
+   "x0": 0.35,
+   "y0": 0.6813,
+   "x1": 0.6556,
+   "y1": 0.724,
+   "con": 190.0
+  },
+  {
+   "t": 76.93,
+   "txt": "tienen nada que",
+   "sc": 0.966,
+   "x0": 0.1463,
+   "y0": 0.6302,
+   "x1": 0.8296,
+   "y1": 0.6792,
+   "con": 177.0
+  },
+  {
+   "t": 76.93,
+   "txt": "ver",
+   "sc": 0.987,
+   "x0": 0.4167,
+   "y0": 0.6865,
+   "x1": 0.5685,
+   "y1": 0.725,
+   "con": 173.0
+  },
+  {
+   "t": 78.27,
+   "txt": "con envejecer",
+   "sc": 0.98,
+   "x0": 0.2074,
+   "y0": 0.6604,
+   "x1": 0.7981,
+   "y1": 0.7,
+   "con": 193.0
+  },
+  {
+   "t": 80.2,
+   "txt": "deabsorcionlocal",
+   "sc": 0.997,
+   "x0": 0.1259,
+   "y0": 0.6583,
+   "x1": 0.8796,
+   "y1": 0.6969,
+   "con": 195.0
+  },
+  {
+   "t": 80.8,
+   "txt": "de absorcion local",
+   "sc": 0.989,
+   "x0": 0.1222,
+   "y0": 0.6562,
+   "x1": 0.8815,
+   "y1": 0.6979,
+   "con": 190.0
+  },
+  {
+   "t": 81.77,
+   "txt": "mayoria de los mé",
+   "sc": 0.971,
+   "x0": 0.1167,
+   "y0": 0.6292,
+   "x1": 0.8889,
+   "y1": 0.6781,
+   "con": 172.0
+  },
+  {
+   "t": 81.77,
+   "txt": "dicos",
+   "sc": 0.997,
+   "x0": 0.3722,
+   "y0": 0.6781,
+   "x1": 0.6093,
+   "y1": 0.7271,
+   "con": 172.0
+  },
+  {
+   "t": 82.43,
+   "txt": "mayoria de los mé",
+   "sc": 0.972,
+   "x0": 0.1167,
+   "y0": 0.6292,
+   "x1": 0.8889,
+   "y1": 0.6781,
+   "con": 172.0
+  },
+  {
+   "t": 82.43,
+   "txt": "dicos",
+   "sc": 0.998,
+   "x0": 0.3722,
+   "y0": 0.6781,
+   "x1": 0.6093,
+   "y1": 0.7271,
+   "con": 171.5
+  },
+  {
+   "t": 85.0,
+   "txt": "la solucion",
+   "sc": 0.994,
+   "x0": 0.2685,
+   "y0": 0.6573,
+   "x1": 0.7056,
+   "y1": 0.6979,
+   "con": 189.7
+  },
+  {
+   "t": 87.5,
+   "txt": "con Tinicalm esta",
+   "sc": 0.964,
+   "x0": 0.1222,
+   "y0": 0.6281,
+   "x1": 0.8537,
+   "y1": 0.676,
+   "con": 178.0
+  },
+  {
+   "t": 87.5,
+   "txt": "justo aqui",
+   "sc": 0.98,
+   "x0": 0.2889,
+   "y0": 0.6823,
+   "x1": 0.7111,
+   "y1": 0.7292,
+   "con": 192.0
+  }
+ ],
+ "textos_dirigidos": [
+  {
+   "texto": "nosemueve",
+   "t": 62.57,
+   "caja": [
+    0.248,
+    0.666,
+    0.78,
+    0.696
+   ],
+   "h": 0.0302,
+   "contraste": 200.0
+  }
+ ],
+ "_ocr_cuadros_elementos": 58,
+ "_ocr_cuadros_dirigidos": 32,
+ "_ocr_errores": [],
+ "_candidatos_escalon": 38,
+ "_tiempos": {
+  "decodificar_s": 0.8,
+  "pasada1_s": 2.95,
+  "leer_cuadros_s": 0.53,
+  "ocr_subtitulo_s": 2.78,
+  "elementos_s": 3.48,
+  "ocr_elementos_s": 12.03,
+  "pasada2_s": 0.1
+ },
+ "_lineas_ocr": [
+  {
+   "t": 0.21,
+   "txt": "Uno",
+   "sc": 1.0,
+   "x0": 0.4111,
+   "y0": 0.6531,
+   "x1": 0.5926,
+   "y1": 0.7031,
+   "con": 196.0
+  },
+  {
+   "t": 0.7,
+   "txt": "Dos",
+   "sc": 0.997,
+   "x0": 0.413,
+   "y0": 0.6542,
+   "x1": 0.5907,
+   "y1": 0.701,
+   "con": 218.0
+  },
+  {
+   "t": 1.2,
+   "txt": "3:24",
+   "sc": 0.862,
+   "x0": 0.1204,
+   "y0": 0.5635,
+   "x1": 0.2074,
+   "y1": 0.6031,
+   "con": 74.0
+  },
+  {
+   "t": 1.2,
+   "txt": "Tres",
+   "sc": 0.998,
+   "x0": 0.4056,
+   "y0": 0.6531,
+   "x1": 0.6,
+   "y1": 0.7021,
+   "con": 238.0
+  },
+  {
+   "t": 1.78,
+   "txt": "Cuatro",
+   "sc": 0.998,
+   "x0": 0.3574,
+   "y0": 0.6573,
+   "x1": 0.6463,
+   "y1": 0.701,
+   "con": 224.0
+  },
+  {
+   "t": 2.85,
+   "txt": "cuantos contaste",
+   "sc": 0.992,
+   "x0": 0.1463,
+   "y0": 0.6604,
+   "x1": 0.863,
+   "y1": 0.6979,
+   "con": 194.0
+  },
+  {
+   "t": 4.38,
+   "txt": "si-fueron",
+   "sc": 0.931,
+   "x0": 0.3074,
+   "y0": 0.6542,
+   "x1": 0.6759,
+   "y1": 0.701,
+   "con": 170.0
+  },
+  {
+   "t": 13.14,
+   "txt": "no aparece en tu",
+   "sc": 0.947,
+   "x0": 0.1333,
+   "y0": 0.6344,
+   "x1": 0.8463,
+   "y1": 0.6781,
+   "con": 180.0
+  },
+  {
+   "t": 13.14,
+   "txt": "piel",
+   "sc": 0.995,
+   "x0": 0.4185,
+   "y0": 0.676,
+   "x1": 0.5889,
+   "y1": 0.7323,
+   "con": 168.0
+  },
+  {
+   "t": 21.9,
+   "txt": "médicos la dejan",
+   "sc": 0.945,
+   "x0": 0.1389,
+   "y0": 0.6292,
+   "x1": 0.837,
+   "y1": 0.6781,
+   "con": 179.0
+  },
+  {
+   "t": 21.9,
+   "txt": "pasar por alto",
+   "sc": 0.954,
+   "x0": 0.2074,
+   "y0": 0.6823,
+   "x1": 0.8,
+   "y1": 0.7302,
+   "con": 188.0
+  },
+  {
+   "t": 30.66,
+   "txt": "no solo hoy sino",
+   "sc": 0.982,
+   "x0": 0.1426,
+   "y0": 0.6323,
+   "x1": 0.8333,
+   "y1": 0.6781,
+   "con": 175.0
+  },
+  {
+   "t": 30.66,
+   "txt": "desde hace meses",
+   "sc": 0.96,
+   "x0": 0.1167,
+   "y0": 0.6823,
+   "x1": 0.8926,
+   "y1": 0.7229,
+   "con": 197.0
+  },
+  {
+   "t": 39.42,
+   "txt": "la mayoria de la",
+   "sc": 0.97,
+   "x0": 0.1556,
+   "y0": 0.6573,
+   "x1": 0.8241,
+   "y1": 0.7021,
+   "con": 183.0
+  },
+  {
+   "t": 56.94,
+   "txt": "compran",
+   "sc": 0.994,
+   "x0": 0.3037,
+   "y0": 0.6375,
+   "x1": 0.6759,
+   "y1": 0.6781,
+   "con": 188.0
+  },
+  {
+   "t": 56.94,
+   "txt": "suplementos",
+   "sc": 0.998,
+   "x0": 0.2333,
+   "y0": 0.6844,
+   "x1": 0.7722,
+   "y1": 0.7271,
+   "con": 199.0
+  },
+  {
+   "t": 65.7,
+   "txt": "cambia de vamos",
+   "sc": 0.986,
+   "x0": 0.1241,
+   "y0": 0.6323,
+   "x1": 0.863,
+   "y1": 0.675,
+   "con": 184.0
+  },
+  {
+   "t": 65.7,
+   "txt": "a darle tiempo a",
+   "sc": 0.982,
+   "x0": 0.1537,
+   "y0": 0.6813,
+   "x1": 0.8426,
+   "y1": 0.7271,
+   "con": 187.0
+  },
+  {
+   "t": 74.46,
+   "txt": "atascadoen tu",
+   "sc": 0.962,
+   "x0": 0.1815,
+   "y0": 0.6354,
+   "x1": 0.8,
+   "y1": 0.6719,
+   "con": 193.0
+  },
+  {
+   "t": 74.46,
+   "txt": "cabeza",
+   "sc": 0.994,
+   "x0": 0.35,
+   "y0": 0.6833,
+   "x1": 0.6537,
+   "y1": 0.724,
+   "con": 192.5
+  },
+  {
+   "t": 83.22,
+   "txt": "tiempo de",
+   "sc": 0.991,
+   "x0": 0.2852,
+   "y0": 0.6302,
+   "x1": 0.7185,
+   "y1": 0.6781,
+   "con": 175.0
+  },
+  {
+   "t": 83.22,
+   "txt": "explicarte",
+   "sc": 0.997,
+   "x0": 0.2926,
+   "y0": 0.6823,
+   "x1": 0.7093,
+   "y1": 0.7271,
+   "con": 193.0
+  }
+ ],
+ "overlays": [],
+ "planos_medidos": [
+  {
+   "movimiento": {
+    "act_10fps": 0.05,
+    "dif_principio_fin": 0.1,
+    "n_cuadros": 8,
+    "n_pares": 3,
+    "margen_cuadros": [
+     2,
+     2
+    ],
+    "movimiento": "indeterminado",
+    "motivo": "quieto en 3 muestras: no se certifica"
+   },
+   "apertura": {
+    "tipo": null,
+    "motivo": "inicio del video"
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "motivo": "plano corto: no se confirma"
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 0.02,
+    "dif_principio_fin": 0.03,
+    "n_cuadros": 12,
+    "n_pares": 4,
+    "margen_cuadros": [
+     2,
+     2
+    ],
+    "movimiento": "indeterminado",
+    "motivo": "quieto en 4 muestras: no se certifica"
+   },
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.0,
+     "brillo0": 0.0,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.01,
+     "brillo0": 0.0,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 0.02,
+    "dif_principio_fin": 0.02,
+    "n_cuadros": 8,
+    "n_pares": 3,
+    "margen_cuadros": [
+     2,
+     2
+    ],
+    "movimiento": "indeterminado",
+    "motivo": "quieto en 3 muestras: no se certifica"
+   },
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "motivo": "plano corto: no se confirma"
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "motivo": "plano corto: no se confirma"
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 0.0,
+    "dif_principio_fin": 0.04,
+    "n_cuadros": 12,
+    "n_pares": 4,
+    "margen_cuadros": [
+     2,
+     2
+    ],
+    "movimiento": "indeterminado",
+    "motivo": "quieto en 4 muestras: no se certifica"
+   },
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.0,
+     "brillo0": 0.1,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.0,
+     "brillo0": 0.0,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 0.05,
+    "dif_principio_fin": 0.19,
+    "n_cuadros": 11,
+    "n_pares": 4,
+    "margen_cuadros": [
+     2,
+     2
+    ],
+    "movimiento": "indeterminado",
+    "motivo": "quieto en 4 muestras: no se certifica"
+   },
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.0,
+     "brillo0": 0.1,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.0,
+     "brillo0": 0.0,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "movimiento": "video",
+    "motivo": "a-roll (la persona habla): no se mide"
+   },
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.25,
+     "brillo0": 0.8,
+     "contraste0": 1.03,
+     "mov_ke": 21
+    }
+   },
+   "salida": {
+    "tipo": null,
+    "motivo": "fin del video"
+   }
+  }
+ ]
+}

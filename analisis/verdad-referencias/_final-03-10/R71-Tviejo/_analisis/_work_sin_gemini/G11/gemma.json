@@ -1,0 +1,676 @@
+{
+ "ref": "G11",
+ "planos": [
+  {
+   "t0": 0.0,
+   "t1": 4.53,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "persona",
+   "_pr_tipo": 0.9999,
+   "_letra": "H",
+   "persona": {
+    "mirada": false,
+    "postura": "de_pie",
+    "orient": "perfil",
+    "sexo": "hombre",
+    "edad": "35-50",
+    "animo": "dolorido",
+    "tono": "luz fría de consultorio",
+    "orientacion": "perfil"
+   },
+   "_sondeo": {
+    "mov": 29.53,
+    "mirada": {
+     "A": 0.0,
+     "B": 1.0,
+     "C": 0.0
+    },
+    "postura": {
+     "A": 0.0,
+     "B": 1.0,
+     "C": 0.0,
+     "D": 0.0
+    },
+    "orient": {
+     "A": 0.0529,
+     "B": 0.9369,
+     "C": 0.0092,
+     "D": 0.0011
+    },
+    "sexo": {
+     "A": 1.0,
+     "B": 0.0,
+     "C": 0.0
+    },
+    "edad": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.9046,
+     "D": 0.0953,
+     "E": 0.0,
+     "F": 0.0
+    },
+    "animo": {
+     "A": 0.0,
+     "B": 0.1065,
+     "C": 0.8915,
+     "D": 0.0,
+     "E": 0.0,
+     "F": 0.002,
+     "G": 0.0,
+     "H": 0.0,
+     "I": 0.0,
+     "J": 0.0
+    },
+    "tono": {
+     "A": 0.0008,
+     "B": 0.0004,
+     "C": 0.0001,
+     "D": 0.989,
+     "E": 0.0097,
+     "F": 0.0
+    },
+    "toma": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.0,
+     "D": 1.0,
+     "E": 0.0
+    },
+    "tipo": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.0,
+     "D": 0.0,
+     "E": 0.0,
+     "F": 0.0,
+     "G": 0.0,
+     "H": 0.9999,
+     "I": 0.0001
+    },
+    "mp": {
+     "A": 0.0013,
+     "B": 0.0003,
+     "C": 0.9981,
+     "D": 0.0003
+    }
+   },
+   "orientacion": "perfil"
+  },
+  {
+   "t0": 4.53,
+   "t1": 8.37,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "persona",
+   "_pr_tipo": 0.9999,
+   "_letra": "H",
+   "persona": {
+    "mirada": false,
+    "postura": "acostado",
+    "orient": "perfil",
+    "sexo": "hombre",
+    "edad": "35-50",
+    "animo": "dolorido",
+    "tono": "luz fría de consultorio",
+    "orientacion": "perfil"
+   },
+   "_sondeo": {
+    "mov": 37.98,
+    "mirada": {
+     "A": 0.0032,
+     "B": 0.9968,
+     "C": 0.0
+    },
+    "postura": {
+     "A": 0.3567,
+     "B": 0.0483,
+     "C": 0.4042,
+     "D": 0.1909
+    },
+    "orient": {
+     "A": 0.1112,
+     "B": 0.6401,
+     "C": 0.2078,
+     "D": 0.0409
+    },
+    "sexo": {
+     "A": 1.0,
+     "B": 0.0,
+     "C": 0.0
+    },
+    "edad": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.9526,
+     "D": 0.0474,
+     "E": 0.0,
+     "F": 0.0
+    },
+    "animo": {
+     "A": 0.0001,
+     "B": 0.0015,
+     "C": 0.9984,
+     "D": 0.0,
+     "E": 0.0,
+     "F": 0.0,
+     "G": 0.0,
+     "H": 0.0,
+     "I": 0.0,
+     "J": 0.0
+    },
+    "tono": {
+     "A": 0.0098,
+     "B": 0.0041,
+     "C": 0.0004,
+     "D": 0.8806,
+     "E": 0.1052,
+     "F": 0.0
+    },
+    "toma": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.0,
+     "D": 1.0,
+     "E": 0.0
+    },
+    "tipo": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.0,
+     "D": 0.0,
+     "E": 0.0,
+     "F": 0.0,
+     "G": 0.0,
+     "H": 0.9999,
+     "I": 0.0
+    },
+    "mp": {
+     "A": 0.0002,
+     "B": 0.0002,
+     "C": 0.9994,
+     "D": 0.0002
+    }
+   },
+   "orientacion": "perfil"
+  },
+  {
+   "t0": 8.37,
+   "t1": 11.1,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "render_3d",
+   "_pr_tipo": 0.8517,
+   "_letra": "A",
+   "estilo": "medico",
+   "persona": {
+    "postura": null,
+    "orient": null,
+    "sexo": null,
+    "edad": null,
+    "orientacion": null
+   },
+   "_sondeo": {
+    "mov": 11.23,
+    "estilo": {
+     "A": 0.9998,
+     "B": 0.0002,
+     "C": 0.0,
+     "D": 0.0
+    },
+    "postura": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.0,
+     "D": 1.0
+    },
+    "orient": {
+     "A": 0.0046,
+     "B": 0.0022,
+     "C": 0.0004,
+     "D": 0.9929
+    },
+    "sexo": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 1.0
+    },
+    "edad": {
+     "A": 0.0006,
+     "B": 0.0,
+     "C": 0.0001,
+     "D": 0.0,
+     "E": 0.0,
+     "F": 0.9993
+    },
+    "tipo": {
+     "A": 0.8517,
+     "B": 0.0001,
+     "C": 0.0001,
+     "D": 0.0001,
+     "E": 0.0,
+     "F": 0.0,
+     "G": 0.0,
+     "H": 0.0,
+     "I": 0.148
+    },
+    "mp": {
+     "A": 0.0097,
+     "B": 0.0017,
+     "C": 0.0009,
+     "D": 0.9877
+    }
+   }
+  },
+  {
+   "t0": 11.1,
+   "t1": 13.4,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "render_3d",
+   "_pr_tipo": 0.9985,
+   "_letra": "A",
+   "estilo": "medico",
+   "persona": {
+    "postura": null,
+    "orient": null,
+    "sexo": null,
+    "edad": null,
+    "orientacion": null
+   },
+   "_sondeo": {
+    "mov": 26.67,
+    "estilo": {
+     "A": 0.9998,
+     "B": 0.0001,
+     "C": 0.0,
+     "D": 0.0
+    },
+    "postura": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.0,
+     "D": 1.0
+    },
+    "orient": {
+     "A": 0.0012,
+     "B": 0.0008,
+     "C": 0.0002,
+     "D": 0.9978
+    },
+    "sexo": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 1.0
+    },
+    "edad": {
+     "A": 0.0001,
+     "B": 0.0,
+     "C": 0.0,
+     "D": 0.0,
+     "E": 0.0,
+     "F": 0.9998
+    },
+    "tipo": {
+     "A": 0.9985,
+     "B": 0.0001,
+     "C": 0.0,
+     "D": 0.0,
+     "E": 0.0,
+     "F": 0.0,
+     "G": 0.0,
+     "H": 0.0,
+     "I": 0.0013
+    },
+    "mp": {
+     "A": 0.0067,
+     "B": 0.0019,
+     "C": 0.0009,
+     "D": 0.9905
+    }
+   }
+  },
+  {
+   "t0": 13.4,
+   "t1": 17.47,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "render_3d",
+   "_pr_tipo": 0.9997,
+   "_letra": "A",
+   "estilo": "medico",
+   "persona": {
+    "postura": null,
+    "orient": "perfil",
+    "sexo": null,
+    "edad": null,
+    "orientacion": "perfil"
+   },
+   "_sondeo": {
+    "mov": 40.61,
+    "estilo": {
+     "A": 1.0,
+     "B": 0.0,
+     "C": 0.0,
+     "D": 0.0
+    },
+    "postura": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.0,
+     "D": 0.9999
+    },
+    "orient": {
+     "A": 0.0,
+     "B": 0.9999,
+     "C": 0.0001,
+     "D": 0.0
+    },
+    "sexo": {
+     "A": 0.0031,
+     "B": 0.014,
+     "C": 0.9829
+    },
+    "edad": {
+     "A": 0.0124,
+     "B": 0.0015,
+     "C": 0.0028,
+     "D": 0.0003,
+     "E": 0.0002,
+     "F": 0.983
+    },
+    "tipo": {
+     "A": 0.9997,
+     "B": 0.0001,
+     "C": 0.0001,
+     "D": 0.0,
+     "E": 0.0,
+     "F": 0.0,
+     "G": 0.0,
+     "H": 0.0,
+     "I": 0.0002
+    },
+    "mp": {
+     "A": 0.0025,
+     "B": 0.0015,
+     "C": 0.0022,
+     "D": 0.9939
+    }
+   },
+   "orientacion": "perfil"
+  },
+  {
+   "t0": 17.47,
+   "t1": 22.53,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "persona",
+   "_pr_tipo": 0.9999,
+   "_letra": "H",
+   "persona": {
+    "mirada": false,
+    "postura": "sentado",
+    "orient": "perfil",
+    "sexo": "hombre",
+    "edad": "35-50",
+    "animo": "tranquilo",
+    "tono": "luz cálida tenue",
+    "orientacion": "perfil"
+   },
+   "_sondeo": {
+    "mov": 5.17,
+    "mirada": {
+     "A": 0.0,
+     "B": 1.0,
+     "C": 0.0
+    },
+    "postura": {
+     "A": 0.4147,
+     "B": 0.366,
+     "C": 0.0234,
+     "D": 0.1959
+    },
+    "orient": {
+     "A": 0.0,
+     "B": 0.9996,
+     "C": 0.0003,
+     "D": 0.0001
+    },
+    "sexo": {
+     "A": 1.0,
+     "B": 0.0,
+     "C": 0.0
+    },
+    "edad": {
+     "A": 0.0,
+     "B": 0.0006,
+     "C": 0.9994,
+     "D": 0.0,
+     "E": 0.0,
+     "F": 0.0
+    },
+    "animo": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.0001,
+     "D": 0.0,
+     "E": 0.0,
+     "F": 0.0,
+     "G": 0.9995,
+     "H": 0.0001,
+     "I": 0.0002,
+     "J": 0.0
+    },
+    "tono": {
+     "A": 0.0832,
+     "B": 0.8943,
+     "C": 0.0145,
+     "D": 0.0068,
+     "E": 0.0012,
+     "F": 0.0
+    },
+    "toma": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.0,
+     "D": 1.0,
+     "E": 0.0
+    },
+    "tipo": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.0,
+     "D": 0.0,
+     "E": 0.0,
+     "F": 0.0,
+     "G": 0.0,
+     "H": 0.9999,
+     "I": 0.0001
+    },
+    "mp": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 1.0,
+     "D": 0.0
+    }
+   },
+   "orientacion": "perfil"
+  },
+  {
+   "t0": 22.53,
+   "t1": 26.7,
+   "quien": "placa",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "producto",
+   "_pr_tipo": 0.939,
+   "_letra": "I",
+   "persona": {
+    "sexo": null,
+    "orientacion": null
+   },
+   "desc": "producto: anuncio de Tinicalm sobre musgo verde, con bosque frondoso de fondo",
+   "_sondeo": {
+    "mov": 28.9,
+    "estilo": {
+     "A": 0.0016,
+     "B": 0.033,
+     "C": 0.0002,
+     "D": 0.9652
+    },
+    "postura": {
+     "A": 0.0,
+     "B": 0.0001,
+     "C": 0.0,
+     "D": 0.9999
+    },
+    "orient": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.0,
+     "D": 1.0
+    },
+    "sexo": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 1.0
+    },
+    "edad": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.0,
+     "D": 0.0,
+     "E": 0.0,
+     "F": 1.0
+    },
+    "tipo": {
+     "A": 0.025,
+     "B": 0.0063,
+     "C": 0.0072,
+     "D": 0.0016,
+     "E": 0.0034,
+     "F": 0.0034,
+     "G": 0.0049,
+     "H": 0.0092,
+     "I": 0.939
+    },
+    "mp": {
+     "A": 0.0002,
+     "B": 0.0001,
+     "C": 0.0,
+     "D": 0.9997
+    },
+    "desc_txt": "Anuncio de Tinicalm sobre musgo verde, con bosque frondoso de fondo."
+   }
+  },
+  {
+   "t0": 26.7,
+   "t1": 30.252744,
+   "quien": "placa",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "placa",
+   "_pr_tipo": 0.8297,
+   "_letra": "G",
+   "medio": "animada",
+   "_sondeo": {
+    "mov": 13.8,
+    "tipo": {
+     "A": 0.0991,
+     "B": 0.0056,
+     "C": 0.0072,
+     "D": 0.0056,
+     "E": 0.0021,
+     "F": 0.003,
+     "G": 0.8297,
+     "H": 0.001,
+     "I": 0.0468
+    },
+    "mp": {
+     "A": 0.0468,
+     "B": 0.2099,
+     "C": 0.0105,
+     "D": 0.7328
+    }
+   }
+  }
+ ],
+ "transiciones": [],
+ "cortes_falsos_scene": [],
+ "overlays": [],
+ "_meta_banco_c": {
+  "pasos": [
+   "overlays",
+   "persona",
+   "tipo",
+   "trans"
+  ],
+  "version_tipo_persona": "v2-03-10",
+  "overlays_detalle": [
+   {
+    "t0": 22.57,
+    "t1": 24.1,
+    "texto": "Recupera / tu silencio",
+    "op": "B",
+    "pr": {
+     "A": 0.1645,
+     "B": 0.8355,
+     "C": 0.0
+    }
+   },
+   {
+    "t0": 25.33,
+    "t1": 26.43,
+    "texto": "Garantia de30 dias Compra 2unidadesy llevate la tercera gratis",
+    "op": "B",
+    "pr": {
+     "A": 0.1067,
+     "B": 0.8933,
+     "C": 0.0
+    }
+   }
+  ],
+  "segundos": {
+   "region": 0.2,
+   "frames_tipo": 0.4,
+   "gemma_tipo": 74.2,
+   "gemma_persona": 94.1,
+   "gemma_desc": 43.6,
+   "frames_overlays": 0.0,
+   "gemma_overlays": 29.7,
+   "candidatos_transicion": 0.0,
+   "frames_trans": 0.2,
+   "gemma_trans": 65.7
+  },
+  "segundos_gemma_y_frames": 308.1,
+  "trans_detalle": [
+   {
+    "t": 26.7,
+    "origen": "limite_parcial",
+    "confianza": 0.62,
+    "p_mezcla": [
+     0.033,
+     0.026,
+     0.029
+    ]
+   }
+  ],
+  "trans_candidatos": "limites_plano: 1 de 7 (no secos o confianza < 0.75)",
+  "segundos_total_ref": 308.1
+ }
+}

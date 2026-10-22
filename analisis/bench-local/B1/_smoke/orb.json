@@ -1,0 +1,35 @@
+{
+ "etapa": "B1",
+ "candidato": "orb",
+ "fecha": "2026-10-14",
+ "puntaje": 1.0,
+ "metrica": "acc 4 clases (1,00/1,05/1,10/1,20)",
+ "sentido": "mayor",
+ "n": 2,
+ "detalle": {
+  "acc_4clases": 1.0,
+  "acc_hay_zoom": 1.0,
+  "acc_por_zoom": {
+   "1.0": 1.0,
+   "1.05": 1.0
+  },
+  "azar": 0.25,
+  "error_medio_escala": 0.0002,
+  "sin_estimar": 0
+ },
+ "info": {},
+ "s_por_fila": 0.409,
+ "segundos_total": 0.8,
+ "segundos_carga": 0.0,
+ "version": {
+  "python": "3.12.8",
+  "cv2": "5.0.0",
+  "numpy": "2.4.6"
+ },
+ "estado": "ok",
+ "comando": "python.exe scripts/analisis/bench_adaptadores.py orb B1 --n 2",
+ "vram_pico_gb": 0.01,
+ "rss_proceso_pico_gb": 0.09,
+ "filas": "orb_filas.json",
+ "gb_disco": 0.0
+}

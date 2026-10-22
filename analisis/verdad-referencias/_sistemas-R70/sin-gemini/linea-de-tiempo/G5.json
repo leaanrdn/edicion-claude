@@ -1,0 +1,305 @@
+{
+ "ref": "R70-G5",
+ "eventos": [
+  {
+   "t": 0.0,
+   "tipo": "apertura",
+   "que": "apertura None",
+   "donde": null,
+   "orden": 1,
+   "guion": {
+    "palabra": "Escuchas",
+    "dt": 0.0,
+    "idx_palabra": 0,
+    "frase": "¿Escuchas esto?",
+    "parte": "hook",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 0.0,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — persona_muda full · frente · no mira a cámara · hombre",
+   "donde": null,
+   "t_fin": 4.07,
+   "orden": 2,
+   "guion": {
+    "palabra": "Escuchas",
+    "dt": 0.0,
+    "idx_palabra": 0,
+    "frase": "¿Escuchas esto?",
+    "parte": "hook",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "tinimes",
+    "dt": 0.13,
+    "idx_palabra": 13,
+    "frase": "Esto que hoy yo me oyo todo el día por el tinimes.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 0.0,
+   "tipo": "musica_entra",
+   "que": "musica (entrada no medida: se asume desde el inicio)",
+   "donde": null,
+   "orden": 3,
+   "guion": {
+    "palabra": "Escuchas",
+    "dt": 0.0,
+    "idx_palabra": 0,
+    "frase": "¿Escuchas esto?",
+    "parte": "hook",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 4.07,
+   "tipo": "salida",
+   "que": "salida seco",
+   "donde": null,
+   "orden": 4,
+   "guion": {
+    "palabra": "tinimes",
+    "dt": 0.13,
+    "idx_palabra": 13,
+    "frase": "Esto que hoy yo me oyo todo el día por el tinimes.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 4.07,
+   "tipo": "apertura",
+   "que": "apertura seco",
+   "donde": null,
+   "orden": 5,
+   "guion": {
+    "palabra": "tinimes",
+    "dt": 0.13,
+    "idx_palabra": 13,
+    "frase": "Esto que hoy yo me oyo todo el día por el tinimes.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 4.07,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — selfie full · frente · mira a cámara · hombre",
+   "donde": null,
+   "t_fin": 6.0,
+   "orden": 6,
+   "guion": {
+    "palabra": "tinimes",
+    "dt": 0.13,
+    "idx_palabra": 13,
+    "frase": "Esto que hoy yo me oyo todo el día por el tinimes.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "Son",
+    "dt": 0.04,
+    "idx_palabra": 20,
+    "frase": "Son los parches Tinal de Flora Vance.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 6.0,
+   "tipo": "salida",
+   "que": "salida seco",
+   "donde": null,
+   "orden": 7,
+   "guion": {
+    "palabra": "Son",
+    "dt": 0.04,
+    "idx_palabra": 20,
+    "frase": "Son los parches Tinal de Flora Vance.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 6.0,
+   "tipo": "apertura",
+   "que": "apertura seco",
+   "donde": null,
+   "orden": 8,
+   "guion": {
+    "palabra": "Son",
+    "dt": 0.04,
+    "idx_palabra": 20,
+    "frase": "Son los parches Tinal de Flora Vance.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 6.0,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — persona_muda full · perfil · no mira a cámara · hombre",
+   "donde": null,
+   "t_fin": 8.97,
+   "orden": 9,
+   "guion": {
+    "palabra": "Son",
+    "dt": 0.04,
+    "idx_palabra": 20,
+    "frase": "Son los parches Tinal de Flora Vance.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "de",
+    "dt": 0.11,
+    "idx_palabra": 30,
+    "frase": "Un parche detrás de la oreja y por fin puedo relajarme.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 8.97,
+   "tipo": "salida",
+   "que": "salida seco",
+   "donde": null,
+   "orden": 10,
+   "guion": {
+    "palabra": "de",
+    "dt": 0.11,
+    "idx_palabra": 30,
+    "frase": "Un parche detrás de la oreja y por fin puedo relajarme.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 8.97,
+   "tipo": "apertura",
+   "que": "apertura seco",
+   "donde": null,
+   "orden": 11,
+   "guion": {
+    "palabra": "de",
+    "dt": 0.11,
+    "idx_palabra": 30,
+    "frase": "Un parche detrás de la oreja y por fin puedo relajarme.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 8.97,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — selfie full · frente · mira a cámara · hombre",
+   "donde": null,
+   "t_fin": 11.1,
+   "orden": 12,
+   "guion": {
+    "palabra": "de",
+    "dt": 0.11,
+    "idx_palabra": 30,
+    "frase": "Un parche detrás de la oreja y por fin puedo relajarme.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "relajarme",
+    "dt": 0.74,
+    "idx_palabra": 37,
+    "frase": "Un parche detrás de la oreja y por fin puedo relajarme.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 11.1,
+   "tipo": "salida",
+   "que": "salida seco",
+   "donde": null,
+   "orden": 13,
+   "guion": {
+    "palabra": "relajarme",
+    "dt": 0.74,
+    "idx_palabra": 37,
+    "frase": "Un parche detrás de la oreja y por fin puedo relajarme.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 11.1,
+   "tipo": "apertura",
+   "que": "apertura seco",
+   "donde": null,
+   "orden": 14,
+   "guion": {
+    "palabra": "relajarme",
+    "dt": 0.74,
+    "idx_palabra": 37,
+    "frase": "Un parche detrás de la oreja y por fin puedo relajarme.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 11.1,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — persona_muda full · sentado · frente · no mira a cámara · hombre",
+   "donde": null,
+   "t_fin": 15.18,
+   "orden": 15,
+   "guion": {
+    "palabra": "relajarme",
+    "dt": 0.74,
+    "idx_palabra": 37,
+    "frase": "Un parche detrás de la oreja y por fin puedo relajarme.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "relajarme",
+    "dt": 3.9,
+    "idx_palabra": 37,
+    "frase": "Un parche detrás de la oreja y por fin puedo relajarme.",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 15.18,
+   "tipo": "musica_sale",
+   "que": "musica",
+   "donde": null,
+   "orden": 16,
+   "guion": {
+    "palabra": "relajarme",
+    "dt": 3.9,
+    "idx_palabra": 37,
+    "frase": "Un parche detrás de la oreja y por fin puedo relajarme.",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 15.18,
+   "tipo": "salida",
+   "que": "salida None",
+   "donde": null,
+   "orden": 17,
+   "guion": {
+    "palabra": "relajarme",
+    "dt": 3.9,
+    "idx_palabra": 37,
+    "frase": "Un parche detrás de la oreja y por fin puedo relajarme.",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  }
+ ]
+}

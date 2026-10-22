@@ -1,0 +1,14 @@
+{
+ "fecha": "19-10",
+ "quien": "Leandro",
+ "cita": "unas pares de veces con el mismo problema. haz lo que tengas que hacer para que no vuelvas a confundirte y tenga que estar iterandote siempre.",
+ "reglas_archivo": "reglas/SISTEMA-Y-PROTOCOLO.md",
+ "reglas_seccion": "## Entregas: lo entregado NO se pisa",
+ "reglas_texto": "⛔⛔⛔ (19-10, Leandro, 2.ª/3.ª vez) SUBIR A DRIVE = SIEMPRE con la cuenta `/u/0/` = leannnroldan@gmail.com (tres «n», 15 GB, la de Leandro): URL `https://drive.google.com/drive/u/0/folders/<id>` — en el brief a un agente y en el navegador, NUNCA `drive/folders/<id>` sin `/u/0/` (Chrome abre `/u/1/` = leaaroldan@gmail.com, dos «a», 30/30 GB LLENA, dueña de MENTRALABS). Antes de soltar: leer el email activo (`aria-label` «Cuenta de Google») = leannnroldan. «Tu almacenamiento está lleno» ⇒ CUENTA EQUIVOCADA: cambiar a `/u/0/` y reintentar; JAMÁS pedirle a Leandro que libere espacio sin haber verificado la cuenta (19-10 se le pidió 2 veces y era la cuenta). El conector Google Drive (MCP) entra como leaaroldan: crea carpetas pero NO puede mover/borrar lo subido por leannnroldan; para reemplazar usar el drop con «Reemplazar elementos existentes». Receta: `scripts/_RECETAS.md` § servir_cors. (Leandro 19-10: «unas pares de veces con el mismo problema… para que no vuelvas a confundirte».)",
+ "imprevisto": {
+  "sintoma": "Drive dice «Tu almacenamiento está lleno» al subir completos aunque Leandro tiene GB libres; se le pidió liberar espacio 2 veces",
+  "causa": "la URL sin `/u/0/` abre la cuenta `/u/1/` leaaroldan (30/30 GB); la nota del 17-10 estaba al final de la receta y el brief no la usó",
+  "accion": "URL SIEMPRE `drive.google.com/drive/u/0/folders/<id>` (leannnroldan) + leer el email activo antes del drop; «lleno» = cuenta equivocada, nunca pedir espacio a Leandro"
+ },
+ "recordatorio": "Drive: SIEMPRE `drive.google.com/drive/u/0/folders/<id>` (leannnroldan); «almacenamiento lleno» = cuenta `/u/1/` equivocada → NUNCA pedir espacio a Leandro (19-10)."
+}

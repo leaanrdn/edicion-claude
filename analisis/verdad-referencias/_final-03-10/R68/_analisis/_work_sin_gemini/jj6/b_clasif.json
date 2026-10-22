@@ -1,0 +1,203 @@
+{
+ "clasif": [
+  {
+   "t0": 0.0,
+   "t1": 0.47,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "habla y no cambia contra el a-roll (cov 0.04)",
+   "_hablando": true,
+   "_combo": 2.7181409299373627
+  },
+  {
+   "t0": 0.47,
+   "t1": 2.43,
+   "quien": "broll",
+   "composicion": "insert",
+   "costura": null,
+   "caja": [
+    0.185,
+    0.479,
+    0.815,
+    0.979
+   ],
+   "_razon": "recuadro con margenes x 0.18-0.81 y 0.48-0.98",
+   "_hablando": true,
+   "_combo": 1.1278978139162064
+  },
+  {
+   "t0": 2.43,
+   "t1": 4.57,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "cambia 0.81: otro plano entero",
+   "_hablando": false,
+   "_combo": null
+  },
+  {
+   "t0": 4.57,
+   "t1": 5.13,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "habla y no cambia contra el a-roll (cov 0.02)",
+   "_hablando": true,
+   "_combo": 0.9695484489202499
+  },
+  {
+   "t0": 5.13,
+   "t1": 6.47,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "cambia 0.76: otro plano entero",
+   "_hablando": false,
+   "_combo": null
+  },
+  {
+   "t0": 6.47,
+   "t1": 7.13,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "habla y no cambia contra el a-roll (cov 0.01)",
+   "_hablando": true,
+   "_combo": 0.9183086026459932
+  },
+  {
+   "t0": 7.13,
+   "t1": 9.03,
+   "quien": "broll",
+   "composicion": "insert",
+   "costura": null,
+   "caja": [
+    0.148,
+    0.617,
+    0.859,
+    0.904
+   ],
+   "_razon": "recuadro con margenes x 0.15-0.86 y 0.62-0.90",
+   "_hablando": true,
+   "_combo": 1.9739527106285095
+  },
+  {
+   "t0": 9.03,
+   "t1": 11.57,
+   "quien": "broll",
+   "composicion": "insert",
+   "costura": null,
+   "caja": [
+    0.156,
+    0.567,
+    0.844,
+    0.9
+   ],
+   "_razon": "recuadro con margenes x 0.16-0.84 y 0.57-0.90",
+   "_hablando": true,
+   "_combo": 1.3630802407860756
+  },
+  {
+   "t0": 11.57,
+   "t1": 14.1,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "habla y no cambia contra el a-roll (cov 0.00)",
+   "_hablando": true,
+   "_combo": 1.7647175788879395
+  },
+  {
+   "t0": 14.1,
+   "t1": 15.53,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "cambia 0.69: otro plano entero",
+   "_hablando": false,
+   "_combo": 0.2614713395014405
+  },
+  {
+   "t0": 15.53,
+   "t1": 16.97,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "cambia 0.73: otro plano entero",
+   "_hablando": false,
+   "_combo": 0.24350845627486706
+  },
+  {
+   "t0": 16.97,
+   "t1": 23.4,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "habla y no cambia contra el a-roll (cov 0.01)",
+   "_hablando": true,
+   "_combo": 1.6093210577964783
+  },
+  {
+   "t0": 23.4,
+   "t1": 25.67,
+   "quien": "broll",
+   "composicion": "insert",
+   "costura": null,
+   "caja": [
+    0.089,
+    0.179,
+    0.904,
+    0.525
+   ],
+   "_razon": "recuadro con margenes x 0.09-0.90 y 0.18-0.53",
+   "_hablando": false,
+   "_combo": null
+  },
+  {
+   "t0": 25.67,
+   "t1": 35.93,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "habla y no cambia contra el a-roll (cov 0.00)",
+   "_hablando": true,
+   "_combo": 1.6750685721635818
+  },
+  {
+   "t0": 35.93,
+   "t1": 38.57,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "cambia 0.58: otro plano entero",
+   "_hablando": false,
+   "_combo": null
+  },
+  {
+   "t0": 38.57,
+   "t1": 301.392132,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "habla y no cambia contra el a-roll (cov 0.00)",
+   "_hablando": true,
+   "_combo": 1.7052182704210281
+  }
+ ],
+ "n_planos": 16,
+ "boca_contra": "voz_aislada",
+ "placas_unidas": []
+}

@@ -1,0 +1,1439 @@
+{
+ "ref": "R68-jj3",
+ "eventos": [
+  {
+   "t": 0.0,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — oreja gigante goteando sobre queso, 2 ratones cientificos (pixar)",
+   "donde": null,
+   "t_fin": 1.63,
+   "orden": 1,
+   "guion": {
+    "palabra": "Mira",
+    "dt": 0.0,
+    "idx_palabra": 0,
+    "frase": "Mira atentamente lo que le ocurre a tus molestos pitidos en el oído, cuando dejas de leer a gente frustrada en foros de tignitus, y empiezas a usar un parche.",
+    "parte": "hook",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "molestos",
+    "dt": 0.13,
+    "idx_palabra": 8,
+    "frase": "Mira atentamente lo que le ocurre a tus molestos pitidos en el oído, cuando dejas de leer a gente frustrada en foros de tignitus, y empiezas a usar un parche.",
+    "parte": "hook",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 0.0,
+   "tipo": "musica_entra",
+   "que": "musica (entrada no medida: se asume desde el inicio)",
+   "donde": null,
+   "orden": 2,
+   "guion": {
+    "palabra": "Mira",
+    "dt": 0.0,
+    "idx_palabra": 0,
+    "frase": "Mira atentamente lo que le ocurre a tus molestos pitidos en el oído, cuando dejas de leer a gente frustrada en foros de tignitus, y empiezas a usar un parche.",
+    "parte": "hook",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 1.63,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — 3D medico translucido, cabeza de perfil naranja, anillos del oido",
+   "donde": null,
+   "t_fin": 3.4,
+   "orden": 3,
+   "guion": {
+    "palabra": "molestos",
+    "dt": 0.13,
+    "idx_palabra": 8,
+    "frase": "Mira atentamente lo que le ocurre a tus molestos pitidos en el oído, cuando dejas de leer a gente frustrada en foros de tignitus, y empiezas a usar un parche.",
+    "parte": "hook",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "de",
+    "dt": 0.18,
+    "idx_palabra": 15,
+    "frase": "Mira atentamente lo que le ocurre a tus molestos pitidos en el oído, cuando dejas de leer a gente frustrada en foros de tignitus, y empiezas a usar un parche.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 3.4,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — ilustracion/3D pictorico oscuro, hombre en bata tecleando, post-its; globo de historieta",
+   "donde": null,
+   "t_fin": 5.6,
+   "orden": 4,
+   "guion": {
+    "palabra": "de",
+    "dt": 0.18,
+    "idx_palabra": 15,
+    "frase": "Mira atentamente lo que le ocurre a tus molestos pitidos en el oído, cuando dejas de leer a gente frustrada en foros de tignitus, y empiezas a usar un parche.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "y",
+    "dt": 0.1,
+    "idx_palabra": 24,
+    "frase": "Mira atentamente lo que le ocurre a tus molestos pitidos en el oído, cuando dejas de leer a gente frustrada en foros de tignitus, y empiezas a usar un parche.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 4.23,
+   "tipo": "cartel_entra",
+   "que": "globo «¡EL TINNITUS NO TIENE CURA!»",
+   "donde": "x22-100 % y5-40 %",
+   "t_fin": 5.6,
+   "orden": 5,
+   "guion": {
+    "palabra": "frustrada",
+    "dt": 0.33,
+    "idx_palabra": 19,
+    "frase": "Mira atentamente lo que le ocurre a tus molestos pitidos en el oído, cuando dejas de leer a gente frustrada en foros de tignitus, y empiezas a usar un parche.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "y",
+    "dt": 0.1,
+    "idx_palabra": 24,
+    "frase": "Mira atentamente lo que le ocurre a tus molestos pitidos en el oído, cuando dejas de leer a gente frustrada en foros de tignitus, y empiezas a usar un parche.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 5.6,
+   "tipo": "cartel_sale",
+   "que": "globo «¡EL TINNITUS NO TIENE CURA!»",
+   "donde": "x22-100 % y5-40 %",
+   "orden": 6,
+   "guion": {
+    "palabra": "y",
+    "dt": 0.1,
+    "idx_palabra": 24,
+    "frase": "Mira atentamente lo que le ocurre a tus molestos pitidos en el oído, cuando dejas de leer a gente frustrada en foros de tignitus, y empiezas a usar un parche.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 5.6,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — nuca/oreja con parche verde oliva, mano tocandolo",
+   "donde": null,
+   "t_fin": 6.6,
+   "orden": 7,
+   "guion": {
+    "palabra": "y",
+    "dt": 0.1,
+    "idx_palabra": 24,
+    "frase": "Mira atentamente lo que le ocurre a tus molestos pitidos en el oído, cuando dejas de leer a gente frustrada en foros de tignitus, y empiezas a usar un parche.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "parche",
+    "dt": 0.22,
+    "idx_palabra": 29,
+    "frase": "Mira atentamente lo que le ocurre a tus molestos pitidos en el oído, cuando dejas de leer a gente frustrada en foros de tignitus, y empiezas a usar un parche.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 6.6,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — hombre ~45 barba gris, primerisimo primer plano, sonrie, parche oliva",
+   "donde": null,
+   "t_fin": 7.1,
+   "orden": 8,
+   "guion": {
+    "palabra": "parche",
+    "dt": 0.22,
+    "idx_palabra": 29,
+    "frase": "Mira atentamente lo que le ocurre a tus molestos pitidos en el oído, cuando dejas de leer a gente frustrada en foros de tignitus, y empiezas a usar un parche.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "Si",
+    "dt": -0.02,
+    "idx_palabra": 30,
+    "frase": "Si escuchas zumbidos o silbidos o murmullos, o incluso latidos en tu oído, y has pasado noches enteras leyendo en internet lo que dice la gente, esto te interesa.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 7.1,
+   "tipo": "transicion",
+   "que": "barra",
+   "donde": null,
+   "orden": 9,
+   "guion": {
+    "palabra": "Si",
+    "dt": -0.02,
+    "idx_palabra": 30,
+    "frase": "Si escuchas zumbidos o silbidos o murmullos, o incluso latidos en tu oído, y has pasado noches enteras leyendo en internet lo que dice la gente, esto te interesa.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 7.1,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — cigarras verdes gritando en canal auditivo rosado (animado)",
+   "donde": null,
+   "t_fin": 9.1,
+   "orden": 10,
+   "guion": {
+    "palabra": "Si",
+    "dt": -0.02,
+    "idx_palabra": 30,
+    "frase": "Si escuchas zumbidos o silbidos o murmullos, o incluso latidos en tu oído, y has pasado noches enteras leyendo en internet lo que dice la gente, esto te interesa.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "murmullos",
+    "dt": 0.22,
+    "idx_palabra": 36,
+    "frase": "Si escuchas zumbidos o silbidos o murmullos, o incluso latidos en tu oído, y has pasado noches enteras leyendo en internet lo que dice la gente, esto te interesa.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 9.1,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — hombre ~50 camisa azul, manos en las sienes, cerebro rojo con ondas",
+   "donde": null,
+   "t_fin": 10.2,
+   "orden": 11,
+   "guion": {
+    "palabra": "murmullos",
+    "dt": 0.22,
+    "idx_palabra": 36,
+    "frase": "Si escuchas zumbidos o silbidos o murmullos, o incluso latidos en tu oído, y has pasado noches enteras leyendo en internet lo que dice la gente, esto te interesa.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "latidos",
+    "dt": 0.24,
+    "idx_palabra": 39,
+    "frase": "Si escuchas zumbidos o silbidos o murmullos, o incluso latidos en tu oído, y has pasado noches enteras leyendo en internet lo que dice la gente, esto te interesa.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 10.2,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — 3D medico hombre ~28 sin remera, perfil, mano en la frente, turquesa",
+   "donde": null,
+   "t_fin": 12.07,
+   "orden": 12,
+   "guion": {
+    "palabra": "latidos",
+    "dt": 0.24,
+    "idx_palabra": 39,
+    "frase": "Si escuchas zumbidos o silbidos o murmullos, o incluso latidos en tu oído, y has pasado noches enteras leyendo en internet lo que dice la gente, esto te interesa.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "noches",
+    "dt": 0.33,
+    "idx_palabra": 46,
+    "frase": "Si escuchas zumbidos o silbidos o murmullos, o incluso latidos en tu oído, y has pasado noches enteras leyendo en internet lo que dice la gente, esto te interesa.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 12.07,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — hombre ~55 acostado de noche con celular, reloj 3:00",
+   "donde": null,
+   "t_fin": 13.9,
+   "orden": 13,
+   "guion": {
+    "palabra": "noches",
+    "dt": 0.33,
+    "idx_palabra": 46,
+    "frase": "Si escuchas zumbidos o silbidos o murmullos, o incluso latidos en tu oído, y has pasado noches enteras leyendo en internet lo que dice la gente, esto te interesa.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "la",
+    "dt": 0.1,
+    "idx_palabra": 54,
+    "frase": "Si escuchas zumbidos o silbidos o murmullos, o incluso latidos en tu oído, y has pasado noches enteras leyendo en internet lo que dice la gente, esto te interesa.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 13.9,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — mujer ~55 sweater en sillon, mano en la frente, laptop",
+   "donde": null,
+   "t_fin": 15.8,
+   "orden": 14,
+   "guion": {
+    "palabra": "la",
+    "dt": 0.1,
+    "idx_palabra": 54,
+    "frase": "Si escuchas zumbidos o silbidos o murmullos, o incluso latidos en tu oído, y has pasado noches enteras leyendo en internet lo que dice la gente, esto te interesa.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "interesa",
+    "dt": 0.48,
+    "idx_palabra": 58,
+    "frase": "Si escuchas zumbidos o silbidos o murmullos, o incluso latidos en tu oído, y has pasado noches enteras leyendo en internet lo que dice la gente, esto te interesa.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 15.8,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — hombre ~45 borde de la cama, se tapa los oidos, cerebro rojo + ondas",
+   "donde": null,
+   "t_fin": 18.1,
+   "orden": 15,
+   "guion": {
+    "palabra": "interesa",
+    "dt": 0.48,
+    "idx_palabra": 58,
+    "frase": "Si escuchas zumbidos o silbidos o murmullos, o incluso latidos en tu oído, y has pasado noches enteras leyendo en internet lo que dice la gente, esto te interesa.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "no",
+    "dt": 0.2,
+    "idx_palabra": 67,
+    "frase": "Porque ya sé lo que has leído, que no tiene cura, que es para siempre, que solo queda acostumbrarse.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 18.1,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — 3D realista oscuro: busto calvo en remolino de burbujas de comentario",
+   "donde": null,
+   "t_fin": 22.0,
+   "orden": 16,
+   "guion": {
+    "palabra": "no",
+    "dt": 0.2,
+    "idx_palabra": 67,
+    "frase": "Porque ya sé lo que has leído, que no tiene cura, que es para siempre, que solo queda acostumbrarse.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "acostumbrarse",
+    "dt": 1.14,
+    "idx_palabra": 77,
+    "frase": "Porque ya sé lo que has leído, que no tiene cura, que es para siempre, que solo queda acostumbrarse.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 22.0,
+   "tipo": "transicion",
+   "que": "disolvencia",
+   "donde": null,
+   "orden": 17,
+   "guion": {
+    "palabra": "acostumbrarse",
+    "dt": 1.14,
+    "idx_palabra": 77,
+    "frase": "Porque ya sé lo que has leído, que no tiene cura, que es para siempre, que solo queda acostumbrarse.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 22.0,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — close-up manos de persona celular vertical en la cama con hilo de comentarios de foro",
+   "donde": null,
+   "t_fin": 25.17,
+   "orden": 18,
+   "guion": {
+    "palabra": "acostumbrarse",
+    "dt": 1.14,
+    "idx_palabra": 77,
+    "frase": "Porque ya sé lo que has leído, que no tiene cura, que es para siempre, que solo queda acostumbrarse.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "el",
+    "dt": 0.17,
+    "idx_palabra": 88,
+    "frase": "Cientos de comentarios de gente resignada diciéndote que no pierdas el tiempo, que nada funciona, que aprendas a vivir con ello.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 25.17,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — 3D realista: hombre con campera y gorra enterrado bajo burbujas de comentario, tormenta",
+   "donde": null,
+   "t_fin": 29.23,
+   "orden": 19,
+   "guion": {
+    "palabra": "el",
+    "dt": 0.17,
+    "idx_palabra": 88,
+    "frase": "Cientos de comentarios de gente resignada diciéndote que no pierdas el tiempo, que nada funciona, que aprendas a vivir con ello.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "problema",
+    "dt": 0.15,
+    "idx_palabra": 104,
+    "frase": "Aunque no lo creas, el problema de esos foros no es que mientan, es que están llenos de personas que probaron soluciones equivocadas, y sacaron la conclusión equivocada.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 29.23,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — hombre ~50 en mesa de cocina, pastillas en la palma, vaso, frascos",
+   "donde": null,
+   "t_fin": 33.6,
+   "orden": 20,
+   "guion": {
+    "palabra": "problema",
+    "dt": 0.15,
+    "idx_palabra": 104,
+    "frase": "Aunque no lo creas, el problema de esos foros no es que mientan, es que están llenos de personas que probaron soluciones equivocadas, y sacaron la conclusión equivocada.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "soluciones",
+    "dt": 0.12,
+    "idx_palabra": 120,
+    "frase": "Aunque no lo creas, el problema de esos foros no es que mientan, es que están llenos de personas que probaron soluciones equivocadas, y sacaron la conclusión equivocada.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 33.6,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — hombre ~60 calvo sin remera, dedos en la oreja, espejo de bano",
+   "donde": null,
+   "t_fin": 34.97,
+   "orden": 21,
+   "guion": {
+    "palabra": "soluciones",
+    "dt": 0.12,
+    "idx_palabra": 120,
+    "frase": "Aunque no lo creas, el problema de esos foros no es que mientan, es que están llenos de personas que probaron soluciones equivocadas, y sacaron la conclusión equivocada.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "y",
+    "dt": -0.03,
+    "idx_palabra": 122,
+    "frase": "Aunque no lo creas, el problema de esos foros no es que mientan, es que están llenos de personas que probaron soluciones equivocadas, y sacaron la conclusión equivocada.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 34.97,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — close-up manos de persona con gotero sobre la oreja, espejo de fondo",
+   "donde": null,
+   "t_fin": 36.33,
+   "orden": 22,
+   "guion": {
+    "palabra": "y",
+    "dt": -0.03,
+    "idx_palabra": 122,
+    "frase": "Aunque no lo creas, el problema de esos foros no es que mientan, es que están llenos de personas que probaron soluciones equivocadas, y sacaron la conclusión equivocada.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "equivocada",
+    "dt": 0.19,
+    "idx_palabra": 126,
+    "frase": "Aunque no lo creas, el problema de esos foros no es que mientan, es que están llenos de personas que probaron soluciones equivocadas, y sacaron la conclusión equivocada.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 36.33,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — close-up manos de persona mostrando diadema tipo auricular con LED rojos",
+   "donde": null,
+   "t_fin": 37.7,
+   "orden": 23,
+   "guion": {
+    "palabra": "equivocada",
+    "dt": 0.19,
+    "idx_palabra": 126,
+    "frase": "Aunque no lo creas, el problema de esos foros no es que mientan, es que están llenos de personas que probaron soluciones equivocadas, y sacaron la conclusión equivocada.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "gente",
+    "dt": 0.18,
+    "idx_palabra": 131,
+    "frase": "La mayoría de la gente desconoce el verdadero motivo de su tignitus, no porque no quieran saberlo, sino porque los doctores no han seguido de cerca la evolución de esta patología, y siguen recomendando soluciones que no funcionan.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 37.7,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — 3D medico: canal auditivo con celulas ciliadas y grietas de lava, camara avanza",
+   "donde": null,
+   "t_fin": 41.77,
+   "orden": 24,
+   "guion": {
+    "palabra": "gente",
+    "dt": 0.18,
+    "idx_palabra": 131,
+    "frase": "La mayoría de la gente desconoce el verdadero motivo de su tignitus, no porque no quieran saberlo, sino porque los doctores no han seguido de cerca la evolución de esta patología, y siguen recomendando soluciones que no funcionan.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "porque",
+    "dt": 0.17,
+    "idx_palabra": 145,
+    "frase": "La mayoría de la gente desconoce el verdadero motivo de su tignitus, no porque no quieran saberlo, sino porque los doctores no han seguido de cerca la evolución de esta patología, y siguen recomendando soluciones que no funcionan.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 41.77,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — medico ~50 explicando con las manos a un paciente (de perfil, recortado)",
+   "donde": null,
+   "t_fin": 45.43,
+   "orden": 25,
+   "guion": {
+    "palabra": "porque",
+    "dt": 0.17,
+    "idx_palabra": 145,
+    "frase": "La mayoría de la gente desconoce el verdadero motivo de su tignitus, no porque no quieran saberlo, sino porque los doctores no han seguido de cerca la evolución de esta patología, y siguen recomendando soluciones que no funcionan.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "recomendando",
+    "dt": 0.09,
+    "idx_palabra": 160,
+    "frase": "La mayoría de la gente desconoce el verdadero motivo de su tignitus, no porque no quieran saberlo, sino porque los doctores no han seguido de cerca la evolución de esta patología, y siguen recomendando soluciones que no funcionan.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 45.43,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — close-up manos de persona juntando pila de frascos de remedios en una mesada",
+   "donde": null,
+   "t_fin": 48.5,
+   "orden": 26,
+   "guion": {
+    "palabra": "recomendando",
+    "dt": 0.09,
+    "idx_palabra": 160,
+    "frase": "La mayoría de la gente desconoce el verdadero motivo de su tignitus, no porque no quieran saberlo, sino porque los doctores no han seguido de cerca la evolución de esta patología, y siguen recomendando soluciones que no funcionan.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "soluciones",
+    "dt": 0.52,
+    "idx_palabra": 168,
+    "frase": "Y cuando esas soluciones fallan, la gente lo escribe en internet.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 48.5,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — close-up manos de persona tipeando en laptop",
+   "donde": null,
+   "t_fin": 51.7,
+   "orden": 27,
+   "guion": {
+    "palabra": "soluciones",
+    "dt": 0.52,
+    "idx_palabra": 168,
+    "frase": "Y cuando esas soluciones fallan, la gente lo escribe en internet.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "que",
+    "dt": 0.1,
+    "idx_palabra": 179,
+    "frase": "Y el siguiente que llega, lee que no haya esperanza.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 51.7,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — hombre ~60 anteojos, mano en el menton mirando laptop, ventana",
+   "donde": null,
+   "t_fin": 55.53,
+   "orden": 28,
+   "guion": {
+    "palabra": "que",
+    "dt": 0.1,
+    "idx_palabra": 179,
+    "frase": "Y el siguiente que llega, lee que no haya esperanza.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "probaron",
+    "dt": 0.31,
+    "idx_palabra": 192,
+    "frase": "Pero fíjate en el detalle, todos probaron lo mismo.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 55.53,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — foto real de mano con frasco ginkgo fusionada con estomago 3D por un tubo luminoso, sin costura",
+   "donde": null,
+   "t_fin": 58.87,
+   "orden": 29,
+   "guion": {
+    "palabra": "probaron",
+    "dt": 0.31,
+    "idx_palabra": 192,
+    "frase": "Pero fíjate en el detalle, todos probaron lo mismo.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "terapias",
+    "dt": 0.43,
+    "idx_palabra": 204,
+    "frase": "Pastillas de ginkgo que se destruyen en el estómago, terapias de sonido que solo tapan el ruido, audífonos carísimos, nadie estaba tratando el origen, la escasa circulación sanguínea en el oído y el estrés, son el causante del 85 % de los casos de tignitus.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 58.87,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — close-up manos de persona celular en el aire con app de sonido, dedo toca, living desenfocado",
+   "donde": null,
+   "t_fin": 60.97,
+   "orden": 30,
+   "guion": {
+    "palabra": "terapias",
+    "dt": 0.43,
+    "idx_palabra": 204,
+    "frase": "Pastillas de ginkgo que se destruyen en el estómago, terapias de sonido que solo tapan el ruido, audífonos carísimos, nadie estaba tratando el origen, la escasa circulación sanguínea en el oído y el estrés, son el causante del 85 % de los casos de tignitus.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "audífonos",
+    "dt": -0.07,
+    "idx_palabra": 212,
+    "frase": "Pastillas de ginkgo que se destruyen en el estómago, terapias de sonido que solo tapan el ruido, audífonos carísimos, nadie estaba tratando el origen, la escasa circulación sanguínea en el oído y el estrés, son el causante del 85 % de los casos de tignitus.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 60.97,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — close-up manos de persona dedos sostienen audifono beige retroauricular",
+   "donde": null,
+   "t_fin": 63.83,
+   "orden": 31,
+   "guion": {
+    "palabra": "audífonos",
+    "dt": -0.07,
+    "idx_palabra": 212,
+    "frase": "Pastillas de ginkgo que se destruyen en el estómago, terapias de sonido que solo tapan el ruido, audífonos carísimos, nadie estaba tratando el origen, la escasa circulación sanguínea en el oído y el estrés, son el causante del 85 % de los casos de tignitus.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "origen",
+    "dt": 0.25,
+    "idx_palabra": 218,
+    "frase": "Pastillas de ginkgo que se destruyen en el estómago, terapias de sonido que solo tapan el ruido, audífonos carísimos, nadie estaba tratando el origen, la escasa circulación sanguínea en el oído y el estrés, son el causante del 85 % de los casos de tignitus.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 63.83,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — 3D vaso sanguineo con globulos rojos y particulas doradas",
+   "donde": null,
+   "t_fin": 65.63,
+   "orden": 32,
+   "guion": {
+    "palabra": "origen",
+    "dt": 0.25,
+    "idx_palabra": 218,
+    "frase": "Pastillas de ginkgo que se destruyen en el estómago, terapias de sonido que solo tapan el ruido, audífonos carísimos, nadie estaba tratando el origen, la escasa circulación sanguínea en el oído y el estrés, son el causante del 85 % de los casos de tignitus.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "en",
+    "dt": 0.13,
+    "idx_palabra": 223,
+    "frase": "Pastillas de ginkgo que se destruyen en el estómago, terapias de sonido que solo tapan el ruido, audífonos carísimos, nadie estaba tratando el origen, la escasa circulación sanguínea en el oído y el estrés, son el causante del 85 % de los casos de tignitus.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 65.63,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — hombre ~40 camisa azul en oficina, se pellizca el puente de la nariz, cerebro rojo",
+   "donde": null,
+   "t_fin": 67.27,
+   "orden": 33,
+   "guion": {
+    "palabra": "en",
+    "dt": 0.13,
+    "idx_palabra": 223,
+    "frase": "Pastillas de ginkgo que se destruyen en el estómago, terapias de sonido que solo tapan el ruido, audífonos carísimos, nadie estaba tratando el origen, la escasa circulación sanguínea en el oído y el estrés, son el causante del 85 % de los casos de tignitus.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "causante",
+    "dt": 0.25,
+    "idx_palabra": 231,
+    "frase": "Pastillas de ginkgo que se destruyen en el estómago, terapias de sonido que solo tapan el ruido, audífonos carísimos, nadie estaba tratando el origen, la escasa circulación sanguínea en el oído y el estrés, son el causante del 85 % de los casos de tignitus.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 67.27,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — 3D medico translucido cabeza/cuello de perfil, nervio naranja que estalla",
+   "donde": null,
+   "t_fin": 70.63,
+   "orden": 34,
+   "guion": {
+    "palabra": "causante",
+    "dt": 0.25,
+    "idx_palabra": 231,
+    "frase": "Pastillas de ginkgo que se destruyen en el estómago, terapias de sonido que solo tapan el ruido, audífonos carísimos, nadie estaba tratando el origen, la escasa circulación sanguínea en el oído y el estrés, son el causante del 85 % de los casos de tignitus.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "Cuando",
+    "dt": 0.07,
+    "idx_palabra": 240,
+    "frase": "Cuando tu sistema nervioso está en alerta permanente, la microcirculación del oído interno se reduce, el nervio se inflama, y el silencio se rompe con pitidos, silbidos o zumbidos que nadie más escucha.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 70.63,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — 3D medula/nervio con descargas doradas hacia el cerebro",
+   "donde": null,
+   "t_fin": 73.57,
+   "orden": 35,
+   "guion": {
+    "palabra": "Cuando",
+    "dt": 0.07,
+    "idx_palabra": 240,
+    "frase": "Cuando tu sistema nervioso está en alerta permanente, la microcirculación del oído interno se reduce, el nervio se inflama, y el silencio se rompe con pitidos, silbidos o zumbidos que nadie más escucha.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "la",
+    "dt": 0.09,
+    "idx_palabra": 248,
+    "frase": "Cuando tu sistema nervioso está en alerta permanente, la microcirculación del oído interno se reduce, el nervio se inflama, y el silencio se rompe con pitidos, silbidos o zumbidos que nadie más escucha.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 73.57,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — 3D microcapilar con globulos rojos y particulas de colores",
+   "donde": null,
+   "t_fin": 76.3,
+   "orden": 36,
+   "guion": {
+    "palabra": "la",
+    "dt": 0.09,
+    "idx_palabra": 248,
+    "frase": "Cuando tu sistema nervioso está en alerta permanente, la microcirculación del oído interno se reduce, el nervio se inflama, y el silencio se rompe con pitidos, silbidos o zumbidos que nadie más escucha.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "nervio",
+    "dt": 0.04,
+    "idx_palabra": 256,
+    "frase": "Cuando tu sistema nervioso está en alerta permanente, la microcirculación del oído interno se reduce, el nervio se inflama, y el silencio se rompe con pitidos, silbidos o zumbidos que nadie más escucha.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 76.3,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — 3D oido interno azul con nervio rojo inflamado",
+   "donde": null,
+   "t_fin": 79.2,
+   "orden": 37,
+   "guion": {
+    "palabra": "nervio",
+    "dt": 0.04,
+    "idx_palabra": 256,
+    "frase": "Cuando tu sistema nervioso está en alerta permanente, la microcirculación del oído interno se reduce, el nervio se inflama, y el silencio se rompe con pitidos, silbidos o zumbidos que nadie más escucha.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "pitidos",
+    "dt": 0.34,
+    "idx_palabra": 265,
+    "frase": "Cuando tu sistema nervioso está en alerta permanente, la microcirculación del oído interno se reduce, el nervio se inflama, y el silencio se rompe con pitidos, silbidos o zumbidos que nadie más escucha.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 79.2,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — 3D hombre ~28 de pie de perfil, fondo celeste, acercamiento a la oreja",
+   "donde": null,
+   "t_fin": 83.27,
+   "orden": 38,
+   "guion": {
+    "palabra": "pitidos",
+    "dt": 0.34,
+    "idx_palabra": 265,
+    "frase": "Cuando tu sistema nervioso está en alerta permanente, la microcirculación del oído interno se reduce, el nervio se inflama, y el silencio se rompe con pitidos, silbidos o zumbidos que nadie más escucha.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "y",
+    "dt": -0.11,
+    "idx_palabra": 278,
+    "frase": "Ese es el problema real, y ninguno de esos comentarios que leíste a las 3 de la madrugada lo estaba atacando.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 83.27,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — primer plano muy oscuro de ojos rojos de hombre ~55 iluminado por celular",
+   "donde": null,
+   "t_fin": 87.33,
+   "orden": 39,
+   "guion": {
+    "palabra": "y",
+    "dt": -0.11,
+    "idx_palabra": 278,
+    "frase": "Ese es el problema real, y ninguno de esos comentarios que leíste a las 3 de la madrugada lo estaba atacando.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "Aquí",
+    "dt": 0.07,
+    "idx_palabra": 294,
+    "frase": "Aquí es donde entra Tinny Calm, un parche discreto diseñado para colocarse justo detrás de la oreja, que libera gradualmente una combinación precisa de extractos naturales, xingoviloba, pimpocetino, magnesio y zinc, conocidos por sus efectos sorprendentemente positivos sobre la microcirculación, el sistema nervioso y la relajación auditiva.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 87.33,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — mujer ~45 en living, sobre en la mano, sube un parche a la oreja",
+   "donde": null,
+   "t_fin": 89.33,
+   "orden": 40,
+   "guion": {
+    "palabra": "Aquí",
+    "dt": 0.07,
+    "idx_palabra": 294,
+    "frase": "Aquí es donde entra Tinny Calm, un parche discreto diseñado para colocarse justo detrás de la oreja, que libera gradualmente una combinación precisa de extractos naturales, xingoviloba, pimpocetino, magnesio y zinc, conocidos por sus efectos sorprendentemente positivos sobre la microcirculación, el sistema nervioso y la relajación auditiva.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "parche",
+    "dt": 0.05,
+    "idx_palabra": 301,
+    "frase": "Aquí es donde entra Tinny Calm, un parche discreto diseñado para colocarse justo detrás de la oreja, que libera gradualmente una combinación precisa de extractos naturales, xingoviloba, pimpocetino, magnesio y zinc, conocidos por sus efectos sorprendentemente positivos sobre la microcirculación, el sistema nervioso y la relajación auditiva.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 89.33,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — macro oreja/cuello hombre moreno, mano aprieta parche beige",
+   "donde": null,
+   "t_fin": 91.43,
+   "orden": 41,
+   "guion": {
+    "palabra": "parche",
+    "dt": 0.05,
+    "idx_palabra": 301,
+    "frase": "Aquí es donde entra Tinny Calm, un parche discreto diseñado para colocarse justo detrás de la oreja, que libera gradualmente una combinación precisa de extractos naturales, xingoviloba, pimpocetino, magnesio y zinc, conocidos por sus efectos sorprendentemente positivos sobre la microcirculación, el sistema nervioso y la relajación auditiva.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "detrás",
+    "dt": 0.33,
+    "idx_palabra": 307,
+    "frase": "Aquí es donde entra Tinny Calm, un parche discreto diseñado para colocarse justo detrás de la oreja, que libera gradualmente una combinación precisa de extractos naturales, xingoviloba, pimpocetino, magnesio y zinc, conocidos por sus efectos sorprendentemente positivos sobre la microcirculación, el sistema nervioso y la relajación auditiva.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 91.43,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — 3D cabeza de 3/4 por atras, oido interno brillante y parche beige",
+   "donde": null,
+   "t_fin": 95.03,
+   "orden": 42,
+   "guion": {
+    "palabra": "detrás",
+    "dt": 0.33,
+    "idx_palabra": 307,
+    "frase": "Aquí es donde entra Tinny Calm, un parche discreto diseñado para colocarse justo detrás de la oreja, que libera gradualmente una combinación precisa de extractos naturales, xingoviloba, pimpocetino, magnesio y zinc, conocidos por sus efectos sorprendentemente positivos sobre la microcirculación, el sistema nervioso y la relajación auditiva.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "naturales",
+    "dt": 0.39,
+    "idx_palabra": 319,
+    "frase": "Aquí es donde entra Tinny Calm, un parche discreto diseñado para colocarse justo detrás de la oreja, que libera gradualmente una combinación precisa de extractos naturales, xingoviloba, pimpocetino, magnesio y zinc, conocidos por sus efectos sorprendentemente positivos sobre la microcirculación, el sistema nervioso y la relajación auditiva.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 95.03,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — close-up manos de persona con hojas de ginkgo, espinaca y una flor",
+   "donde": null,
+   "t_fin": 97.53,
+   "orden": 43,
+   "guion": {
+    "palabra": "naturales",
+    "dt": 0.39,
+    "idx_palabra": 319,
+    "frase": "Aquí es donde entra Tinny Calm, un parche discreto diseñado para colocarse justo detrás de la oreja, que libera gradualmente una combinación precisa de extractos naturales, xingoviloba, pimpocetino, magnesio y zinc, conocidos por sus efectos sorprendentemente positivos sobre la microcirculación, el sistema nervioso y la relajación auditiva.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "y",
+    "dt": 0.05,
+    "idx_palabra": 323,
+    "frase": "Aquí es donde entra Tinny Calm, un parche discreto diseñado para colocarse justo detrás de la oreja, que libera gradualmente una combinación precisa de extractos naturales, xingoviloba, pimpocetino, magnesio y zinc, conocidos por sus efectos sorprendentemente positivos sobre la microcirculación, el sistema nervioso y la relajación auditiva.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 97.53,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — 3D corte de piel con parche, esferas bajan por un capilar al oido interno",
+   "donde": null,
+   "t_fin": 103.57,
+   "orden": 44,
+   "guion": {
+    "palabra": "y",
+    "dt": 0.05,
+    "idx_palabra": 323,
+    "frase": "Aquí es donde entra Tinny Calm, un parche discreto diseñado para colocarse justo detrás de la oreja, que libera gradualmente una combinación precisa de extractos naturales, xingoviloba, pimpocetino, magnesio y zinc, conocidos por sus efectos sorprendentemente positivos sobre la microcirculación, el sistema nervioso y la relajación auditiva.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "relajación",
+    "dt": 0.05,
+    "idx_palabra": 339,
+    "frase": "Aquí es donde entra Tinny Calm, un parche discreto diseñado para colocarse justo detrás de la oreja, que libera gradualmente una combinación precisa de extractos naturales, xingoviloba, pimpocetino, magnesio y zinc, conocidos por sus efectos sorprendentemente positivos sobre la microcirculación, el sistema nervioso y la relajación auditiva.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 103.57,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — 3D oido en corte con flujos de particulas y ondas rojas",
+   "donde": null,
+   "t_fin": 105.63,
+   "orden": 45,
+   "guion": {
+    "palabra": "relajación",
+    "dt": 0.05,
+    "idx_palabra": 339,
+    "frase": "Aquí es donde entra Tinny Calm, un parche discreto diseñado para colocarse justo detrás de la oreja, que libera gradualmente una combinación precisa de extractos naturales, xingoviloba, pimpocetino, magnesio y zinc, conocidos por sus efectos sorprendentemente positivos sobre la microcirculación, el sistema nervioso y la relajación auditiva.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "medicamentos",
+    "dt": 0.35,
+    "idx_palabra": 345,
+    "frase": "A diferencia de los medicamentos o suplementos que solo distraen al cerebro y deben usarse para toda la vida, Tin Calm actúa directamente sobre los puntos de tensión auditiva, ayuda a reducir la inflamación nerviosa y la irritación del oído interno, a mejorar el flujo de sangre en la zona auditiva y a calmar la hiperactividad neuronal que genera los ruidos fantasma.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 105.63,
+   "tipo": "plano_entra",
+   "que": "B-ROLL split_v — 3D pantalla dividida vertical: izq. pastilla en liquido gastrico, der. oreja/cuello con aureola dorada",
+   "donde": "costura 50 %",
+   "t_fin": 110.07,
+   "orden": 46,
+   "guion": {
+    "palabra": "medicamentos",
+    "dt": 0.35,
+    "idx_palabra": 345,
+    "frase": "A diferencia de los medicamentos o suplementos que solo distraen al cerebro y deben usarse para toda la vida, Tin Calm actúa directamente sobre los puntos de tensión auditiva, ayuda a reducir la inflamación nerviosa y la irritación del oído interno, a mejorar el flujo de sangre en la zona auditiva y a calmar la hiperactividad neuronal que genera los ruidos fantasma.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "actúa",
+    "dt": 0.43,
+    "idx_palabra": 362,
+    "frase": "A diferencia de los medicamentos o suplementos que solo distraen al cerebro y deben usarse para toda la vida, Tin Calm actúa directamente sobre los puntos de tensión auditiva, ayuda a reducir la inflamación nerviosa y la irritación del oído interno, a mejorar el flujo de sangre en la zona auditiva y a calmar la hiperactividad neuronal que genera los ruidos fantasma.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 110.07,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — mujer ~35 coleta tipea en laptop, cerebro holografico verde + nervio",
+   "donde": null,
+   "t_fin": 112.07,
+   "orden": 47,
+   "guion": {
+    "palabra": "actúa",
+    "dt": 0.43,
+    "idx_palabra": 362,
+    "frase": "A diferencia de los medicamentos o suplementos que solo distraen al cerebro y deben usarse para toda la vida, Tin Calm actúa directamente sobre los puntos de tensión auditiva, ayuda a reducir la inflamación nerviosa y la irritación del oído interno, a mejorar el flujo de sangre en la zona auditiva y a calmar la hiperactividad neuronal que genera los ruidos fantasma.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "auditiva",
+    "dt": 0.07,
+    "idx_palabra": 369,
+    "frase": "A diferencia de los medicamentos o suplementos que solo distraen al cerebro y deben usarse para toda la vida, Tin Calm actúa directamente sobre los puntos de tensión auditiva, ayuda a reducir la inflamación nerviosa y la irritación del oído interno, a mejorar el flujo de sangre en la zona auditiva y a calmar la hiperactividad neuronal que genera los ruidos fantasma.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 112.07,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — 3D hombre ~28 sin remera, mano en la mandibula, mueca a sonrisa, naranja a verde",
+   "donde": null,
+   "t_fin": 115.97,
+   "orden": 48,
+   "guion": {
+    "palabra": "auditiva",
+    "dt": 0.07,
+    "idx_palabra": 369,
+    "frase": "A diferencia de los medicamentos o suplementos que solo distraen al cerebro y deben usarse para toda la vida, Tin Calm actúa directamente sobre los puntos de tensión auditiva, ayuda a reducir la inflamación nerviosa y la irritación del oído interno, a mejorar el flujo de sangre en la zona auditiva y a calmar la hiperactividad neuronal que genera los ruidos fantasma.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "interno",
+    "dt": 0.59,
+    "idx_palabra": 381,
+    "frase": "A diferencia de los medicamentos o suplementos que solo distraen al cerebro y deben usarse para toda la vida, Tin Calm actúa directamente sobre los puntos de tensión auditiva, ayuda a reducir la inflamación nerviosa y la irritación del oído interno, a mejorar el flujo de sangre en la zona auditiva y a calmar la hiperactividad neuronal que genera los ruidos fantasma.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 115.97,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — 3D arteria roja con placa que se abre y deja pasar globulos",
+   "donde": null,
+   "t_fin": 118.7,
+   "orden": 49,
+   "guion": {
+    "palabra": "interno",
+    "dt": 0.59,
+    "idx_palabra": 381,
+    "frase": "A diferencia de los medicamentos o suplementos que solo distraen al cerebro y deben usarse para toda la vida, Tin Calm actúa directamente sobre los puntos de tensión auditiva, ayuda a reducir la inflamación nerviosa y la irritación del oído interno, a mejorar el flujo de sangre en la zona auditiva y a calmar la hiperactividad neuronal que genera los ruidos fantasma.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "calmar",
+    "dt": 0.04,
+    "idx_palabra": 394,
+    "frase": "A diferencia de los medicamentos o suplementos que solo distraen al cerebro y deben usarse para toda la vida, Tin Calm actúa directamente sobre los puntos de tensión auditiva, ayuda a reducir la inflamación nerviosa y la irritación del oído interno, a mejorar el flujo de sangre en la zona auditiva y a calmar la hiperactividad neuronal que genera los ruidos fantasma.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 118.7,
+   "tipo": "transicion",
+   "que": "disolvencia",
+   "donde": null,
+   "orden": 50,
+   "guion": {
+    "palabra": "calmar",
+    "dt": 0.04,
+    "idx_palabra": 394,
+    "frase": "A diferencia de los medicamentos o suplementos que solo distraen al cerebro y deben usarse para toda la vida, Tin Calm actúa directamente sobre los puntos de tensión auditiva, ayuda a reducir la inflamación nerviosa y la irritación del oído interno, a mejorar el flujo de sangre en la zona auditiva y a calmar la hiperactividad neuronal que genera los ruidos fantasma.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 118.7,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — 3D cerebro con columna neuronal, rayo cian a ondas calmas",
+   "donde": null,
+   "t_fin": 122.27,
+   "orden": 51,
+   "guion": {
+    "palabra": "calmar",
+    "dt": 0.04,
+    "idx_palabra": 394,
+    "frase": "A diferencia de los medicamentos o suplementos que solo distraen al cerebro y deben usarse para toda la vida, Tin Calm actúa directamente sobre los puntos de tensión auditiva, ayuda a reducir la inflamación nerviosa y la irritación del oído interno, a mejorar el flujo de sangre en la zona auditiva y a calmar la hiperactividad neuronal que genera los ruidos fantasma.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "fantasma",
+    "dt": 0.15,
+    "idx_palabra": 402,
+    "frase": "A diferencia de los medicamentos o suplementos que solo distraen al cerebro y deben usarse para toda la vida, Tin Calm actúa directamente sobre los puntos de tensión auditiva, ayuda a reducir la inflamación nerviosa y la irritación del oído interno, a mejorar el flujo de sangre en la zona auditiva y a calmar la hiperactividad neuronal que genera los ruidos fantasma.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 122.27,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — close-up manos de persona con sobre Tinicalm en parque soleado",
+   "donde": null,
+   "t_fin": 124.73,
+   "orden": 52,
+   "guion": {
+    "palabra": "fantasma",
+    "dt": 0.15,
+    "idx_palabra": 402,
+    "frase": "A diferencia de los medicamentos o suplementos que solo distraen al cerebro y deben usarse para toda la vida, Tin Calm actúa directamente sobre los puntos de tensión auditiva, ayuda a reducir la inflamación nerviosa y la irritación del oído interno, a mejorar el flujo de sangre en la zona auditiva y a calmar la hiperactividad neuronal que genera los ruidos fantasma.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "genera",
+    "dt": 0.21,
+    "idx_palabra": 411,
+    "frase": "Tinny Calm es simple, no invasivo y no genera dependencia, y lo mejor, puedes usarlo mientras trabajas, duermes o haces tu día sin que nadie lo note.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 124.73,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — mujer ~50 camisa blanca en la playa, cerebro verde holografico, sube la mano a la frente",
+   "donde": null,
+   "t_fin": 127.1,
+   "orden": 53,
+   "guion": {
+    "palabra": "genera",
+    "dt": 0.21,
+    "idx_palabra": 411,
+    "frase": "Tinny Calm es simple, no invasivo y no genera dependencia, y lo mejor, puedes usarlo mientras trabajas, duermes o haces tu día sin que nadie lo note.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "usarlo",
+    "dt": 0.36,
+    "idx_palabra": 417,
+    "frase": "Tinny Calm es simple, no invasivo y no genera dependencia, y lo mejor, puedes usarlo mientras trabajas, duermes o haces tu día sin que nadie lo note.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 127.1,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — hombre ~65 tocando la guitarra, cerebro verde + nervio",
+   "donde": null,
+   "t_fin": 129.77,
+   "orden": 54,
+   "guion": {
+    "palabra": "usarlo",
+    "dt": 0.36,
+    "idx_palabra": 417,
+    "frase": "Tinny Calm es simple, no invasivo y no genera dependencia, y lo mejor, puedes usarlo mientras trabajas, duermes o haces tu día sin que nadie lo note.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "lo",
+    "dt": 0.11,
+    "idx_palabra": 428,
+    "frase": "Tinny Calm es simple, no invasivo y no genera dependencia, y lo mejor, puedes usarlo mientras trabajas, duermes o haces tu día sin que nadie lo note.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 129.77,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — abuela ~65 en sofa habla con gestos a dos chicos",
+   "donde": null,
+   "t_fin": 131.63,
+   "orden": 55,
+   "guion": {
+    "palabra": "lo",
+    "dt": 0.11,
+    "idx_palabra": 428,
+    "frase": "Tinny Calm es simple, no invasivo y no genera dependencia, y lo mejor, puedes usarlo mientras trabajas, duermes o haces tu día sin que nadie lo note.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "lo",
+    "dt": 0.17,
+    "idx_palabra": 435,
+    "frase": "El alivio empieza desde que lo aplicas, la próxima vez que abras ese foro, que sea para contar tu propia historia.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 131.63,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — hombre ~45 manejando de perfil, parche detras de la oreja",
+   "donde": null,
+   "t_fin": 133.77,
+   "orden": 56,
+   "guion": {
+    "palabra": "lo",
+    "dt": 0.17,
+    "idx_palabra": 435,
+    "frase": "El alivio empieza desde que lo aplicas, la próxima vez que abras ese foro, que sea para contar tu propia historia.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "que",
+    "dt": -0.01,
+    "idx_palabra": 444,
+    "frase": "El alivio empieza desde que lo aplicas, la próxima vez que abras ese foro, que sea para contar tu propia historia.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 133.77,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — hombre ~45 camisa azul, oficina, sonrie a camara con el sobre, lo sube hasta tapar media cara",
+   "donde": null,
+   "t_fin": 136.83,
+   "orden": 57,
+   "guion": {
+    "palabra": "que",
+    "dt": -0.01,
+    "idx_palabra": 444,
+    "frase": "El alivio empieza desde que lo aplicas, la próxima vez que abras ese foro, que sea para contar tu propia historia.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "hoy",
+    "dt": 0.19,
+    "idx_palabra": 454,
+    "frase": "Prueba Tinny Calm hoy mismo, y siente la diferencia tú mismo, y si no te convence, te devolvemos tu dinero.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 136.83,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — hombre ~35 en reunion, de perfil, escribe, parche en la oreja",
+   "donde": null,
+   "t_fin": 138.63,
+   "orden": 58,
+   "guion": {
+    "palabra": "hoy",
+    "dt": 0.19,
+    "idx_palabra": 454,
+    "frase": "Prueba Tinny Calm hoy mismo, y siente la diferencia tú mismo, y si no te convence, te devolvemos tu dinero.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "tú",
+    "dt": 0.29,
+    "idx_palabra": 460,
+    "frase": "Prueba Tinny Calm hoy mismo, y siente la diferencia tú mismo, y si no te convence, te devolvemos tu dinero.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 138.63,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — mujer ~40 en clase de yoga, ojos cerrados, parche",
+   "donde": null,
+   "t_fin": 139.8,
+   "orden": 59,
+   "guion": {
+    "palabra": "tú",
+    "dt": 0.29,
+    "idx_palabra": 460,
+    "frase": "Prueba Tinny Calm hoy mismo, y siente la diferencia tú mismo, y si no te convence, te devolvemos tu dinero.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "convence",
+    "dt": 0.12,
+    "idx_palabra": 466,
+    "frase": "Prueba Tinny Calm hoy mismo, y siente la diferencia tú mismo, y si no te convence, te devolvemos tu dinero.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 139.8,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — 3D el sobre gira sobre su eje, degrade durazno-celeste; sello 30 DIAS translucido",
+   "donde": null,
+   "t_fin": 143.87,
+   "orden": 60,
+   "guion": {
+    "palabra": "convence",
+    "dt": 0.12,
+    "idx_palabra": 466,
+    "frase": "Prueba Tinny Calm hoy mismo, y siente la diferencia tú mismo, y si no te convence, te devolvemos tu dinero.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "decisión",
+    "dt": 0.21,
+    "idx_palabra": 479,
+    "frase": "Es momento de hacerlo inteligente y tomar la decisión correcta.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 143.87,
+   "tipo": "endcard_entra",
+   "que": "placa/endcard — placa de diseno grafico sobre bosque, quieta: titulo, sobre, lista, boton",
+   "donde": null,
+   "t_fin": 144.59,
+   "orden": 61,
+   "guion": {
+    "palabra": "decisión",
+    "dt": 0.21,
+    "idx_palabra": 479,
+    "frase": "Es momento de hacerlo inteligente y tomar la decisión correcta.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "correcta",
+    "dt": 0.07,
+    "idx_palabra": 480,
+    "frase": "Es momento de hacerlo inteligente y tomar la decisión correcta.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 144.59,
+   "tipo": "musica_sale",
+   "que": "musica",
+   "donde": null,
+   "orden": 62,
+   "guion": {
+    "palabra": "correcta",
+    "dt": 0.07,
+    "idx_palabra": 480,
+    "frase": "Es momento de hacerlo inteligente y tomar la decisión correcta.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  }
+ ]
+}

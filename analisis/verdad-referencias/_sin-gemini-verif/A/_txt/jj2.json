@@ -1,0 +1,187 @@
+{
+ "subtitulo": {
+  "hay": true,
+  "y_centro": 0.729,
+  "altura_fija": false,
+  "frac_en_sitio": 0.894,
+  "tramos": [
+   {
+    "t0": 0.25,
+    "t1": 22.75,
+    "y": 0.729
+   },
+   {
+    "t0": 22.75,
+    "t1": 24.75,
+    "y": 0.59
+   },
+   {
+    "t0": 22.75,
+    "t1": 23.25,
+    "y": 0.852
+   }
+  ],
+  "mayusculas": false,
+  "prop_mayusculas": 0.048,
+  "n_carteles": 15,
+  "h_letra": 0.032
+ },
+ "overlays": [
+  {
+   "t0": 5.25,
+   "t1": 6.25,
+   "texto": "12Piezas",
+   "caja": [
+    0.641,
+    0.629,
+    0.777,
+    0.654
+   ],
+   "tipo": "rotulo",
+   "contraste": 107.5
+  },
+  {
+   "t0": 22.75,
+   "t1": 24.75,
+   "texto": "Recupera silencio",
+   "caja": [
+    0.153,
+    0.126,
+    0.885,
+    0.398
+   ],
+   "tipo": "rotulo",
+   "contraste": 184.5
+  },
+  {
+   "t0": 22.75,
+   "t1": 24.75,
+   "texto": "Perdida",
+   "caja": [
+    0.48,
+    0.668,
+    0.539,
+    0.679
+   ],
+   "tipo": "sello",
+   "contraste": 39.0
+  },
+  {
+   "t0": 22.75,
+   "t1": 24.75,
+   "texto": "Efectivo",
+   "caja": [
+    0.374,
+    0.669,
+    0.435,
+    0.68
+   ],
+   "tipo": "sello",
+   "contraste": 35.2
+  },
+  {
+   "t0": 22.75,
+   "t1": 24.75,
+   "texto": "Garantia de 30 dias Compra2unidadesy llevate la tercera gratis Envio gratis Pidelo en Floravance.com",
+   "caja": [
+    0.269,
+    0.72,
+    0.761,
+    0.894
+   ],
+   "tipo": "rotulo",
+   "contraste": 195.0
+  }
+ ],
+ "texto_de_imagen": [
+  {
+   "t0": 5.25,
+   "t1": 7.75,
+   "texto": "Tinicalm",
+   "caja": [
+    0.31,
+    0.286,
+    0.764,
+    0.398
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 5.25,
+   "t1": 6.25,
+   "texto": "by Floravance",
+   "caja": [
+    0.53,
+    0.368,
+    0.784,
+    0.406
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 18.25,
+   "t1": 20.25,
+   "texto": "Tinicalm",
+   "caja": [
+    0.672,
+    0.624,
+    0.839,
+    0.657
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 20.75,
+   "t1": 22.75,
+   "texto": "Tinicalm",
+   "caja": [
+    0.152,
+    0.514,
+    0.409,
+    0.562
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 20.75,
+   "t1": 22.75,
+   "texto": "byFloravance",
+   "caja": [
+    0.278,
+    0.555,
+    0.402,
+    0.571
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 22.75,
+   "t1": 24.75,
+   "texto": "Tinicalm",
+   "caja": [
+    0.368,
+    0.406,
+    0.63,
+    0.459
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 22.75,
+   "t1": 24.75,
+   "texto": "byFloravance",
+   "caja": [
+    0.497,
+    0.448,
+    0.625,
+    0.468
+   ],
+   "motivo": "reaparece en otro tramo"
+  }
+ ],
+ "_meta": {
+  "dur_s": 25.5,
+  "seg_ocr": 17.4,
+  "fps": 2.0
+ }
+}

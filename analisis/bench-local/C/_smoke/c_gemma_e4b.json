@@ -1,0 +1,8 @@
+{
+ "etapa": "C",
+ "candidato": "c_gemma_e4b",
+ "fecha": "2026-10-14",
+ "estado": "ok",
+ "motivo": "smoke: una frase con --modelo None",
+ "gb_disco": 0.0
+}

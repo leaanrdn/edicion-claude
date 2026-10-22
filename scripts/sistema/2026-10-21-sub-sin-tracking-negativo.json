@@ -1,0 +1,11 @@
+{
+ "fecha": "21-10",
+ "quien": "Leandro",
+ "cita": "las letras del subtitulo h45 ad1 estan demasiado juntos. saca esa distancia y/o cambia tipografía · (¿saco el espaciado reducido en todos los subs de la tanda y queda como regla para letras angostas?) 4 si",
+ "reglas_archivo": "reglas/SUBS-CARTELES-OVERLAYS.md",
+ "reglas_seccion": "## Subtítulo SIN estándar: se varía por video (20-10)",
+ "reglas_texto": "⛔⛔ (21-10, Leandro) Subtítulo SIN espaciado negativo entre letras: los estilos `palabra`/`montserrat2` traen `tracking_pct` −12 % (→ `\\fsp-10.3` a fs 134) y con letras angostas (Apretada, Anton, Bebas, Red Hat…) quedan «demasiado juntas». Al variar la tipografía, el job lleva `tracking_pct: 0`; verificar en `master.ass` que no haya `\\fsp-`. (Leandro 21-10: «las letras del subtitulo h45 ad1 estan demasiado juntos. saca esa distancia y/o cambia tipografía» · «4 si»)",
+ "skills": ["renovacion"],
+ "skill_texto": "(21-10, Leandro) Sub sin espaciado negativo: job `tracking_pct: 0` al variar tipografía (los estilos palabra/montserrat2 traen −12 %); verificar sin `\\fsp-` en master.ass.",
+ "recordatorio": "Sub: `tracking_pct: 0` (sin \\fsp- en master.ass); el −12 % de palabra/montserrat2 aprieta las letras angostas (Leandro 21-10)."
+}

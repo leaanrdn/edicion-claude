@@ -1,0 +1,987 @@
+{
+ "R68-jj1": [
+  {
+   "t0": 0.0,
+   "t1": 1.63,
+   "modo": "recorte",
+   "caja": [
+    0.0,
+    0.593,
+    1.0,
+    1.0
+   ],
+   "razon": "split_h: cambio 0.01 / 0.51 contra el a-roll limpio"
+  },
+  {
+   "t0": 1.63,
+   "t1": 2.87,
+   "modo": "recorte",
+   "caja": [
+    0.0,
+    0.593,
+    1.0,
+    1.0
+   ],
+   "razon": "split_h: cambio 0.01 / 0.46 contra el a-roll limpio"
+  },
+  {
+   "t0": 2.87,
+   "t1": 3.87,
+   "modo": "full",
+   "caja": null,
+   "razon": "pip"
+  },
+  {
+   "t0": 3.87,
+   "t1": 5.4,
+   "modo": "recorte",
+   "caja": [
+    0.23,
+    0.512,
+    0.844,
+    0.796
+   ],
+   "razon": "insert: caja del recuadro"
+  },
+  {
+   "t0": 5.4,
+   "t1": 10.47,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 10.47,
+   "t1": 14.7,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 14.7,
+   "t1": 19.07,
+   "modo": "recorte",
+   "caja": [
+    0.0,
+    0.608,
+    1.0,
+    1.0
+   ],
+   "razon": "split_h: cambio 0.03 / 0.71 contra el a-roll limpio"
+  },
+  {
+   "t0": 19.07,
+   "t1": 24.1,
+   "modo": "recorte",
+   "caja": [
+    0.0,
+    0.593,
+    1.0,
+    1.0
+   ],
+   "razon": "split_h: cambio 0.01 / 0.52 contra el a-roll limpio"
+  },
+  {
+   "t0": 24.1,
+   "t1": 26.9,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 26.9,
+   "t1": 29.4,
+   "modo": "recorte",
+   "caja": [
+    0.0,
+    0.593,
+    1.0,
+    1.0
+   ],
+   "razon": "split_h: cambio 0.01 / 0.47 contra el a-roll limpio"
+  },
+  {
+   "t0": 29.4,
+   "t1": 31.33,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 31.33,
+   "t1": 33.43,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 33.43,
+   "t1": 37.7,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 37.7,
+   "t1": 40.93,
+   "modo": "recorte",
+   "caja": [
+    0.0,
+    0.593,
+    1.0,
+    1.0
+   ],
+   "razon": "split_h: cambio 0.01 / 0.47 contra el a-roll limpio"
+  },
+  {
+   "t0": 40.93,
+   "t1": 44.8,
+   "modo": "recorte",
+   "caja": [
+    0.0,
+    0.593,
+    1.0,
+    1.0
+   ],
+   "razon": "split_h: cambio 0.01 / 0.35 contra el a-roll limpio"
+  },
+  {
+   "t0": 44.8,
+   "t1": 49.2,
+   "modo": "recorte",
+   "caja": [
+    0.0,
+    0.579,
+    1.0,
+    1.0
+   ],
+   "razon": "split_h: cambio 0.01 / 0.58 contra el a-roll limpio"
+  },
+  {
+   "t0": 49.2,
+   "t1": 53.13,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 53.13,
+   "t1": 56.07,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 56.07,
+   "t1": 61.13,
+   "modo": "recorte",
+   "caja": [
+    0.0,
+    0.593,
+    1.0,
+    1.0
+   ],
+   "razon": "split_h: cambio 0.02 / 0.54 contra el a-roll limpio"
+  },
+  {
+   "t0": 61.13,
+   "t1": 66.2,
+   "modo": "recorte",
+   "caja": [
+    0.0,
+    0.0,
+    1.0,
+    0.504
+   ],
+   "razon": "split_h: cambio 0.71 / 0.50 contra el a-roll limpio"
+  },
+  {
+   "t0": 66.2,
+   "t1": 68.0,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  }
+ ],
+ "R68-jj2": [
+  {
+   "t0": 0.0,
+   "t1": 0.8,
+   "modo": "full",
+   "caja": null,
+   "razon": "split_v: sin a-roll limpio de referencia, cuadro entero"
+  },
+  {
+   "t0": 0.8,
+   "t1": 5.1,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 5.1,
+   "t1": 7.97,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 7.97,
+   "t1": 12.77,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 12.77,
+   "t1": 15.73,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 15.73,
+   "t1": 18.27,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 18.27,
+   "t1": 20.73,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 20.73,
+   "t1": 22.97,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 22.97,
+   "t1": 25.59,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  }
+ ],
+ "R68-jj3": [
+  {
+   "t0": 0.0,
+   "t1": 1.63,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 1.63,
+   "t1": 3.4,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 3.4,
+   "t1": 5.6,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 5.6,
+   "t1": 6.6,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 6.6,
+   "t1": 7.1,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 7.1,
+   "t1": 9.1,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 9.1,
+   "t1": 10.2,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 10.2,
+   "t1": 12.07,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 12.07,
+   "t1": 13.9,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 13.9,
+   "t1": 15.8,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 15.8,
+   "t1": 18.1,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 18.1,
+   "t1": 22.0,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 22.0,
+   "t1": 25.17,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 25.17,
+   "t1": 29.23,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 29.23,
+   "t1": 33.6,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 33.6,
+   "t1": 34.97,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 34.97,
+   "t1": 36.33,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 36.33,
+   "t1": 37.7,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 37.7,
+   "t1": 41.77,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 41.77,
+   "t1": 45.43,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 45.43,
+   "t1": 48.5,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 48.5,
+   "t1": 51.7,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 51.7,
+   "t1": 55.53,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 55.53,
+   "t1": 58.87,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 58.87,
+   "t1": 60.97,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 60.97,
+   "t1": 63.83,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 63.83,
+   "t1": 65.63,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 65.63,
+   "t1": 67.27,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 67.27,
+   "t1": 70.63,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 70.63,
+   "t1": 73.57,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 73.57,
+   "t1": 76.3,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 76.3,
+   "t1": 79.2,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 79.2,
+   "t1": 83.27,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 83.27,
+   "t1": 87.33,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 87.33,
+   "t1": 89.33,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 89.33,
+   "t1": 91.43,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 91.43,
+   "t1": 95.03,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 95.03,
+   "t1": 97.53,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 97.53,
+   "t1": 103.57,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 103.57,
+   "t1": 105.63,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 105.63,
+   "t1": 110.07,
+   "modo": "full",
+   "caja": null,
+   "razon": "split_v: sin a-roll limpio de referencia, cuadro entero"
+  },
+  {
+   "t0": 110.07,
+   "t1": 112.07,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 112.07,
+   "t1": 115.97,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 115.97,
+   "t1": 118.7,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 118.7,
+   "t1": 122.27,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 122.27,
+   "t1": 124.73,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 124.73,
+   "t1": 127.1,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 127.1,
+   "t1": 129.77,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 129.77,
+   "t1": 131.63,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 131.63,
+   "t1": 133.77,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 133.77,
+   "t1": 136.83,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 136.83,
+   "t1": 138.63,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 138.63,
+   "t1": 139.8,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 139.8,
+   "t1": 143.87,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 143.87,
+   "t1": 144.59,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  }
+ ],
+ "R68-jj4": [
+  {
+   "t0": 0.0,
+   "t1": 1.9,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 1.9,
+   "t1": 3.9,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 3.9,
+   "t1": 5.6,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 5.6,
+   "t1": 8.1,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 8.1,
+   "t1": 12.2,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 12.2,
+   "t1": 14.6,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 14.6,
+   "t1": 17.8,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 17.8,
+   "t1": 21.7,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 21.7,
+   "t1": 23.8,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 23.8,
+   "t1": 26.2,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 26.2,
+   "t1": 28.8,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 28.8,
+   "t1": 31.4,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 31.4,
+   "t1": 34.9,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 34.9,
+   "t1": 37.68,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  }
+ ],
+ "R68-jj5": [
+  {
+   "t0": 0.0,
+   "t1": 0.43,
+   "modo": "full",
+   "caja": null,
+   "razon": "pip"
+  },
+  {
+   "t0": 0.43,
+   "t1": 0.97,
+   "modo": "full",
+   "caja": null,
+   "razon": "pip"
+  },
+  {
+   "t0": 0.97,
+   "t1": 1.43,
+   "modo": "full",
+   "caja": null,
+   "razon": "pip"
+  },
+  {
+   "t0": 1.43,
+   "t1": 1.97,
+   "modo": "full",
+   "caja": null,
+   "razon": "pip"
+  },
+  {
+   "t0": 1.97,
+   "t1": 2.5,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 2.5,
+   "t1": 87.72,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  }
+ ],
+ "R68-jj6": [
+  {
+   "t0": 0.0,
+   "t1": 0.47,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 0.47,
+   "t1": 2.43,
+   "modo": "recorte",
+   "caja": [
+    0.185,
+    0.479,
+    0.815,
+    0.979
+   ],
+   "razon": "insert: caja del recuadro"
+  },
+  {
+   "t0": 2.43,
+   "t1": 4.57,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 4.57,
+   "t1": 5.13,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 5.13,
+   "t1": 6.47,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 6.47,
+   "t1": 7.13,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 7.13,
+   "t1": 9.03,
+   "modo": "recorte",
+   "caja": [
+    0.148,
+    0.617,
+    0.859,
+    0.904
+   ],
+   "razon": "insert: caja del recuadro"
+  },
+  {
+   "t0": 9.03,
+   "t1": 11.57,
+   "modo": "recorte",
+   "caja": [
+    0.156,
+    0.567,
+    0.844,
+    0.9
+   ],
+   "razon": "insert: caja del recuadro"
+  },
+  {
+   "t0": 11.57,
+   "t1": 14.1,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 14.1,
+   "t1": 15.53,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 15.53,
+   "t1": 16.97,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 16.97,
+   "t1": 23.4,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 23.4,
+   "t1": 25.67,
+   "modo": "recorte",
+   "caja": [
+    0.089,
+    0.179,
+    0.904,
+    0.525
+   ],
+   "razon": "insert: caja del recuadro"
+  },
+  {
+   "t0": 25.67,
+   "t1": 35.93,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 35.93,
+   "t1": 38.57,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 38.57,
+   "t1": 150.0,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  }
+ ],
+ "R68-jj7": [
+  {
+   "t0": 0.0,
+   "t1": 4.8,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 4.8,
+   "t1": 7.97,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 7.97,
+   "t1": 11.13,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 11.13,
+   "t1": 14.3,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 14.3,
+   "t1": 18.37,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 18.37,
+   "t1": 22.43,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  },
+  {
+   "t0": 22.43,
+   "t1": 30.14,
+   "modo": "full",
+   "caja": null,
+   "razon": "full"
+  }
+ ]
+}

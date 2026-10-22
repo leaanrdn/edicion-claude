@@ -1,0 +1,8 @@
+{
+  "_nota": "19-10: lo que Whisper OYE MAL en la voz de Gonza y no es error de edicion. clave = palabra del GUION (sin tilde, minuscula); valor = lo que Whisper suele escribir. Editar a mano: coherencia.py lo lee en cada corrida.",
+  "zumbido": ["video", "vídeo", "zumbidos"],
+  "tenes": ["tienes"],
+  "podes": ["puedes"],
+  "pitio": ["pitido", "pitidos"],
+  "pitido": ["pitio"]
+}

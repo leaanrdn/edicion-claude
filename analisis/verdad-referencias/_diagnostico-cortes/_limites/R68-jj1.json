@@ -1,0 +1,801 @@
+{
+ "video": "referencias/verdad/R68-jj1.mp4",
+ "segundos": 120.0,
+ "limites": [
+  {
+   "t": 1.63,
+   "tipo": "parcial",
+   "confianza": 1.0,
+   "puntos": 4.0,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "tn_s",
+    "tv"
+   ],
+   "senales": {
+    "imp": 40.69,
+    "gem3": 16.13,
+    "gem6": 15.0,
+    "gem10": 12.92,
+    "gem16": 10.98,
+    "ecr6": 0.1,
+    "par": 0.4,
+    "parfrac": 0.4,
+    "tn_s": 0.34,
+    "tn_a": 0.27
+   }
+  },
+  {
+   "t": 2.533,
+   "tipo": "parcial",
+   "confianza": 0.38,
+   "puntos": 1.5,
+   "fuentes": [
+    "gem3",
+    "gem6",
+    "imp"
+   ],
+   "senales": {
+    "imp": 8.3,
+    "gem3": 4.04,
+    "gem6": 3.91,
+    "gem10": 2.69,
+    "gem16": 0.87,
+    "ecr6": 0.03,
+    "par": 0.11,
+    "parfrac": 0.11,
+    "tn_s": 0.02,
+    "tn_a": 0.01
+   }
+  },
+  {
+   "t": 2.87,
+   "tipo": "parcial",
+   "confianza": 1.0,
+   "puntos": 4.0,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "tn_s",
+    "tv"
+   ],
+   "senales": {
+    "imp": 36.54,
+    "gem3": 11.0,
+    "gem6": 10.16,
+    "gem10": 10.33,
+    "gem16": 5.07,
+    "ecr6": 0.1,
+    "par": 0.45,
+    "parfrac": 0.45,
+    "tn_s": 0.38,
+    "tn_a": 0.29
+   }
+  },
+  {
+   "t": 3.87,
+   "tipo": "parcial",
+   "confianza": 0.75,
+   "puntos": 3.0,
+   "fuentes": [
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ],
+   "senales": {
+    "imp": 32.66,
+    "gem3": 2.64,
+    "gem6": 1.81,
+    "gem10": 2.22,
+    "gem16": 2.74,
+    "ecr6": 0.49,
+    "par": 0.52,
+    "parfrac": 0.52,
+    "tn_s": 0.45,
+    "tn_a": 0.37
+   }
+  },
+  {
+   "t": 5.33,
+   "tipo": "gradual",
+   "confianza": 0.5,
+   "puntos": 2.0,
+   "fuentes": [
+    "gem3",
+    "gem6",
+    "imp",
+    "tv"
+   ],
+   "senales": {
+    "imp": 7.19,
+    "gem3": 4.71,
+    "gem6": 3.87,
+    "gem10": 2.5,
+    "gem16": 2.5,
+    "ecr6": 0.11,
+    "par": 0.34,
+    "parfrac": 0.34,
+    "tn_s": 0.07,
+    "tn_a": 0.08
+   }
+  },
+  {
+   "t": 10.47,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 4.5,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ],
+   "senales": {
+    "imp": 30.93,
+    "gem3": 13.0,
+    "gem6": 10.6,
+    "gem10": 10.22,
+    "gem16": 11.33,
+    "ecr6": 0.23,
+    "par": 0.86,
+    "parfrac": 0.86,
+    "tn_s": 0.96,
+    "tn_a": 0.91
+   }
+  },
+  {
+   "t": 14.7,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 4.5,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ],
+   "senales": {
+    "imp": 70.85,
+    "gem3": 30.4,
+    "gem6": 15.14,
+    "gem10": 14.94,
+    "gem16": 9.38,
+    "ecr6": 0.24,
+    "par": 0.91,
+    "parfrac": 0.91,
+    "tn_s": 0.97,
+    "tn_a": 0.86
+   }
+  },
+  {
+   "t": 17.4,
+   "tipo": "gradual",
+   "confianza": 0.38,
+   "puntos": 1.5,
+   "fuentes": [
+    "gem10",
+    "gem6",
+    "imp"
+   ],
+   "senales": {
+    "imp": 7.61,
+    "gem3": 3.68,
+    "gem6": 3.52,
+    "gem10": 3.28,
+    "gem16": 2.72,
+    "ecr6": 0.03,
+    "par": 0.11,
+    "parfrac": 0.12,
+    "tn_s": 0.03,
+    "tn_a": 0.03
+   }
+  },
+  {
+   "t": 19.07,
+   "tipo": "parcial",
+   "confianza": 1.0,
+   "puntos": 4.0,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "tn_s",
+    "tv"
+   ],
+   "senales": {
+    "imp": 30.44,
+    "gem3": 19.1,
+    "gem6": 16.54,
+    "gem10": 7.98,
+    "gem16": 8.75,
+    "ecr6": 0.14,
+    "par": 0.42,
+    "parfrac": 0.42,
+    "tn_s": 0.45,
+    "tn_a": 0.45
+   }
+  },
+  {
+   "t": 24.1,
+   "tipo": "parcial",
+   "confianza": 1.0,
+   "puntos": 4.0,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ],
+   "senales": {
+    "imp": 16.22,
+    "gem3": 13.55,
+    "gem6": 8.31,
+    "gem10": 6.01,
+    "gem16": 5.19,
+    "ecr6": 0.14,
+    "par": 0.48,
+    "parfrac": 0.48,
+    "tn_s": 0.51,
+    "tn_a": 0.44
+   }
+  },
+  {
+   "t": 26.9,
+   "tipo": "parcial",
+   "confianza": 1.0,
+   "puntos": 4.0,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ],
+   "senales": {
+    "imp": 21.92,
+    "gem3": 10.75,
+    "gem6": 8.42,
+    "gem10": 8.16,
+    "gem16": 7.8,
+    "ecr6": 0.14,
+    "par": 0.49,
+    "parfrac": 0.49,
+    "tn_s": 0.54,
+    "tn_a": 0.36
+   }
+  },
+  {
+   "t": 29.4,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 4.5,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ],
+   "senales": {
+    "imp": 63.96,
+    "gem3": 32.65,
+    "gem6": 17.62,
+    "gem10": 13.97,
+    "gem16": 11.97,
+    "ecr6": 0.29,
+    "par": 0.93,
+    "parfrac": 0.93,
+    "tn_s": 0.99,
+    "tn_a": 0.95
+   }
+  },
+  {
+   "t": 31.33,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 5.5,
+   "fuentes": [
+    "ecr6",
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ],
+   "senales": {
+    "imp": 66.71,
+    "gem3": 31.76,
+    "gem6": 11.1,
+    "gem10": 7.62,
+    "gem16": 6.36,
+    "ecr6": 0.64,
+    "par": 0.95,
+    "parfrac": 0.95,
+    "tn_s": 0.97,
+    "tn_a": 0.94
+   }
+  },
+  {
+   "t": 31.9,
+   "tipo": "gradual",
+   "confianza": 0.25,
+   "puntos": 1.0,
+   "fuentes": [
+    "ecr6"
+   ],
+   "senales": {
+    "imp": 4.3,
+    "gem3": 2.06,
+    "gem6": 2.35,
+    "gem10": 2.58,
+    "gem16": 1.68,
+    "ecr6": 0.56,
+    "par": 0.23,
+    "parfrac": 0.23,
+    "tn_s": 0.0,
+    "tn_a": 0.0
+   }
+  },
+  {
+   "t": 33.43,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 5.5,
+   "fuentes": [
+    "ecr6",
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ],
+   "senales": {
+    "imp": 33.02,
+    "gem3": 16.84,
+    "gem6": 10.08,
+    "gem10": 8.77,
+    "gem16": 9.14,
+    "ecr6": 0.67,
+    "par": 0.91,
+    "parfrac": 0.91,
+    "tn_s": 0.97,
+    "tn_a": 0.88
+   }
+  },
+  {
+   "t": 37.7,
+   "tipo": "parcial",
+   "confianza": 1.0,
+   "puntos": 4.0,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "tn_s",
+    "tv"
+   ],
+   "senales": {
+    "imp": 15.02,
+    "gem3": 10.05,
+    "gem6": 7.46,
+    "gem10": 6.75,
+    "gem16": 6.03,
+    "ecr6": 0.12,
+    "par": 0.35,
+    "parfrac": 0.35,
+    "tn_s": 0.36,
+    "tn_a": 0.25
+   }
+  },
+  {
+   "t": 40.93,
+   "tipo": "parcial",
+   "confianza": 1.0,
+   "puntos": 4.0,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "tn_s",
+    "tv"
+   ],
+   "senales": {
+    "imp": 39.66,
+    "gem3": 10.7,
+    "gem6": 7.86,
+    "gem10": 5.83,
+    "gem16": 4.74,
+    "ecr6": 0.31,
+    "par": 0.41,
+    "parfrac": 0.41,
+    "tn_s": 0.45,
+    "tn_a": 0.43
+   }
+  },
+  {
+   "t": 44.8,
+   "tipo": "parcial",
+   "confianza": 1.0,
+   "puntos": 4.5,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ],
+   "senales": {
+    "imp": 21.28,
+    "gem3": 10.5,
+    "gem6": 5.48,
+    "gem10": 3.75,
+    "gem16": 3.3,
+    "ecr6": 0.25,
+    "par": 0.48,
+    "parfrac": 0.48,
+    "tn_s": 0.64,
+    "tn_a": 0.58
+   }
+  },
+  {
+   "t": 47.333,
+   "tipo": "gradual",
+   "confianza": 0.25,
+   "puntos": 1.0,
+   "fuentes": [
+    "gem10",
+    "gem6"
+   ],
+   "senales": {
+    "imp": 2.84,
+    "gem3": 3.18,
+    "gem6": 3.35,
+    "gem10": 3.28,
+    "gem16": 2.0,
+    "ecr6": 0.04,
+    "par": 0.0,
+    "parfrac": 0.18,
+    "tn_s": 0.03,
+    "tn_a": 0.03
+   }
+  },
+  {
+   "t": 49.2,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 4.5,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ],
+   "senales": {
+    "imp": 82.73,
+    "gem3": 27.38,
+    "gem6": 28.65,
+    "gem10": 18.05,
+    "gem16": 15.26,
+    "ecr6": 0.23,
+    "par": 0.94,
+    "parfrac": 0.94,
+    "tn_s": 0.99,
+    "tn_a": 0.99
+   }
+  },
+  {
+   "t": 50.767,
+   "tipo": "gradual",
+   "confianza": 0.38,
+   "puntos": 1.5,
+   "fuentes": [
+    "gem6",
+    "imp"
+   ],
+   "senales": {
+    "imp": 6.0,
+    "gem3": 2.96,
+    "gem6": 3.08,
+    "gem10": 1.53,
+    "gem16": 1.48,
+    "ecr6": 0.04,
+    "par": 0.1,
+    "parfrac": 0.1,
+    "tn_s": 0.02,
+    "tn_a": 0.03
+   }
+  },
+  {
+   "t": 53.13,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 4.5,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ],
+   "senales": {
+    "imp": 93.13,
+    "gem3": 29.39,
+    "gem6": 21.93,
+    "gem10": 15.74,
+    "gem16": 16.0,
+    "ecr6": 0.3,
+    "par": 0.94,
+    "parfrac": 0.94,
+    "tn_s": 0.99,
+    "tn_a": 0.97
+   }
+  },
+  {
+   "t": 56.07,
+   "tipo": "parcial",
+   "confianza": 1.0,
+   "puntos": 4.5,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "tn_s",
+    "tv"
+   ],
+   "senales": {
+    "imp": 28.52,
+    "gem3": 18.16,
+    "gem6": 10.24,
+    "gem10": 6.73,
+    "gem16": 6.25,
+    "ecr6": 0.11,
+    "par": 0.44,
+    "parfrac": 0.44,
+    "tn_s": 0.64,
+    "tn_a": 0.54
+   }
+  },
+  {
+   "t": 61.13,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 4.5,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ],
+   "senales": {
+    "imp": 115.94,
+    "gem3": 36.41,
+    "gem6": 21.87,
+    "gem10": 15.44,
+    "gem16": 14.5,
+    "ecr6": 0.29,
+    "par": 0.93,
+    "parfrac": 0.93,
+    "tn_s": 0.99,
+    "tn_a": 0.97
+   }
+  },
+  {
+   "t": 62.667,
+   "tipo": "parcial",
+   "confianza": 0.56,
+   "puntos": 2.25,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem6",
+    "imp",
+    "tn_s"
+   ],
+   "senales": {
+    "imp": 11.36,
+    "gem3": 3.79,
+    "gem6": 3.77,
+    "gem10": 3.76,
+    "gem16": 3.73,
+    "ecr6": 0.07,
+    "par": 0.12,
+    "parfrac": 0.12,
+    "tn_s": 0.21,
+    "tn_a": 0.14
+   }
+  },
+  {
+   "t": 65.433,
+   "tipo": "parcial",
+   "confianza": 0.38,
+   "puntos": 1.5,
+   "fuentes": [
+    "gem10",
+    "gem3",
+    "gem6",
+    "imp"
+   ],
+   "senales": {
+    "imp": 10.07,
+    "gem3": 4.21,
+    "gem6": 4.11,
+    "gem10": 3.92,
+    "gem16": 1.59,
+    "ecr6": 0.09,
+    "par": 0.13,
+    "parfrac": 0.13,
+    "tn_s": 0.03,
+    "tn_a": 0.02
+   }
+  },
+  {
+   "t": 65.833,
+   "tipo": "parcial",
+   "confianza": 0.38,
+   "puntos": 1.5,
+   "fuentes": [
+    "gem10",
+    "gem3",
+    "gem6",
+    "imp"
+   ],
+   "senales": {
+    "imp": 9.49,
+    "gem3": 4.02,
+    "gem6": 3.9,
+    "gem10": 3.98,
+    "gem16": 1.13,
+    "ecr6": 0.11,
+    "par": 0.15,
+    "parfrac": 0.15,
+    "tn_s": 0.07,
+    "tn_a": 0.04
+   }
+  },
+  {
+   "t": 66.2,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 4.5,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ],
+   "senales": {
+    "imp": 87.26,
+    "gem3": 33.93,
+    "gem6": 29.96,
+    "gem10": 28.25,
+    "gem16": 12.76,
+    "ecr6": 0.26,
+    "par": 0.89,
+    "parfrac": 0.89,
+    "tn_s": 0.96,
+    "tn_a": 0.9
+   }
+  },
+  {
+   "t": 108.367,
+   "tipo": "parcial",
+   "confianza": 0.38,
+   "puntos": 1.5,
+   "fuentes": [
+    "imp"
+   ],
+   "senales": {
+    "imp": 12.83,
+    "gem3": 2.01,
+    "gem6": 2.18,
+    "gem10": 1.63,
+    "gem16": 1.72,
+    "ecr6": 0.16,
+    "par": 0.3,
+    "parfrac": 0.3,
+    "tn_s": 0.0,
+    "tn_a": 0.01
+   }
+  },
+  {
+   "t": 202.2,
+   "tipo": "parcial",
+   "confianza": 0.25,
+   "puntos": 1.0,
+   "fuentes": [
+    "imp"
+   ],
+   "senales": {
+    "imp": 6.71,
+    "gem3": 1.89,
+    "gem6": 2.15,
+    "gem10": 1.75,
+    "gem16": 1.5,
+    "ecr6": 0.1,
+    "par": 0.31,
+    "parfrac": 0.31,
+    "tn_s": 0.01,
+    "tn_a": 0.01
+   }
+  },
+  {
+   "t": 332.633,
+   "tipo": "parcial",
+   "confianza": 0.25,
+   "puntos": 1.0,
+   "fuentes": [
+    "imp"
+   ],
+   "senales": {
+    "imp": 14.7,
+    "gem3": 2.29,
+    "gem6": 2.32,
+    "gem10": 2.67,
+    "gem16": 1.53,
+    "ecr6": 0.12,
+    "par": 0.21,
+    "parfrac": 0.21,
+    "tn_s": 0.0,
+    "tn_a": 0.0
+   }
+  }
+ ]
+}

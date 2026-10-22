@@ -1,0 +1,541 @@
+{
+ "subtitulo": {
+  "hay": true,
+  "estilo": "caja_blanca_texto_negro",
+  "color_caja": "blanco",
+  "mayusculas": false,
+  "karaoke": false,
+  "y_centro": 0.28,
+  "altura_fija": true,
+  "h_letra": 0.0305,
+  "n_obs": 20,
+  "tramos": [
+   {
+    "t0": 0.0,
+    "t1": 11.25,
+    "y": 0.782
+   }
+  ],
+  "fuente_pos": "eventos_video",
+  "_y_voz": 0.782,
+  "_fija_voz": true,
+  "_n_textos": 6,
+  "_estilo_medidas": {
+   "origen": "subtitulo_voz",
+   "n_muestras": 20,
+   "medidas": {
+    "caja_frac": 1.0,
+    "sat_frac": 0.033,
+    "sat_presente": 0.55,
+    "mov_x_sat": 0.219,
+    "color_consistente": true,
+    "hue_med": 27.8,
+    "hue_sd": 12.8,
+    "contorno_cerca_oscuro": null,
+    "n_contorno": 0,
+    "prop_mayus": 0.013,
+    "color_sat": "naranja",
+    "color_anillo": "blanco"
+   }
+  }
+ },
+ "overlays": [
+  {
+   "t0": 0.0,
+   "t1": 11.25,
+   "texto": "Si escuchas pitidos y zumbidos",
+   "caja": [
+    0.059,
+    0.242,
+    0.939,
+    0.281
+   ],
+   "clase": "cartel",
+   "h_letra": 0.0385,
+   "contraste": 236.0,
+   "_voz": 0.31,
+   "_n_obs": 23,
+   "fuente": "clasificar_texto",
+   "tipo": "cartel",
+   "dudoso": true,
+   "_dudas": [
+    "¿texto de la imagen? marca de agua (chico, en un borde, casi todo el video)"
+   ],
+   "estilo": {
+    "estilo": "blanco_contorno_sin_caja",
+    "color_caja": null,
+    "mayusculas": false,
+    "karaoke": false,
+    "contorno": 0.95,
+    "color_anillo": "naranja",
+    "posicion": {
+     "x_centro": 0.499,
+     "y_centro": 0.262
+    }
+   }
+  },
+  {
+   "t0": 0.0,
+   "t1": 2.25,
+   "texto": "necesitasesto....",
+   "caja": [
+    0.193,
+    0.288,
+    0.661,
+    0.317
+   ],
+   "clase": "cartel",
+   "h_letra": 0.0282,
+   "contraste": 245.0,
+   "_voz": 0.46,
+   "_n_obs": 3,
+   "fuente": "clasificar_texto",
+   "tipo": "cartel",
+   "dudoso": true,
+   "_dudas": [
+    "letra del subtítulo y la voz dice 46% (¿OCR malo?)"
+   ],
+   "estilo": {
+    "estilo": "blanco_contorno_sin_caja",
+    "color_caja": null,
+    "mayusculas": false,
+    "karaoke": false,
+    "contorno": 0.99,
+    "color_anillo": "naranja",
+    "posicion": {
+     "x_centro": 0.427,
+     "y_centro": 0.302
+    }
+   }
+  },
+  {
+   "t0": 5.06,
+   "t1": 5.94,
+   "texto": "necesitasesto...",
+   "caja": [
+    0.193,
+    0.288,
+    0.663,
+    0.317
+   ],
+   "clase": "cartel",
+   "h_letra": 0.0282,
+   "contraste": 245.0,
+   "_voz": 0.31,
+   "_n_obs": 1,
+   "fuente": "clasificar_texto",
+   "tipo": "cartel",
+   "estilo": {
+    "estilo": "blanco_sin_caja",
+    "color_caja": null,
+    "mayusculas": false,
+    "karaoke": false,
+    "contorno": null,
+    "color_anillo": "naranja",
+    "posicion": {
+     "x_centro": 0.428,
+     "y_centro": 0.302
+    }
+   }
+  },
+  {
+   "t0": 11.25,
+   "t1": 14.75,
+   "texto": "Haz click en el boton de MASINFORMACIONy consiguelostuyos",
+   "caja": [
+    0.167,
+    0.227,
+    0.835,
+    0.349
+   ],
+   "clase": "cartel",
+   "h_letra": 0.0375,
+   "contraste": 241.0,
+   "_voz": 0.0,
+   "_n_obs": 7,
+   "fuente": "clasificar_texto",
+   "tipo": "cartel",
+   "estilo": {
+    "estilo": "blanco_contorno_sin_caja",
+    "color_caja": null,
+    "mayusculas": false,
+    "karaoke": false,
+    "contorno": 0.99,
+    "color_anillo": "azul",
+    "posicion": {
+     "x_centro": 0.501,
+     "y_centro": 0.288
+    }
+   }
+  },
+  {
+   "t0": 11.25,
+   "t1": 14.75,
+   "texto": "solo disponible en FLORAVANCE.COM",
+   "caja": [
+    0.218,
+    0.726,
+    0.783,
+    0.802
+   ],
+   "clase": "cartel",
+   "h_letra": 0.0354,
+   "contraste": 246.0,
+   "_voz": 0.0,
+   "_n_obs": 7,
+   "fuente": "clasificar_texto",
+   "tipo": "cartel",
+   "estilo": {
+    "estilo": "caja_naranja_texto_oscuro",
+    "color_caja": "naranja",
+    "mayusculas": false,
+    "karaoke": false,
+    "contorno": null,
+    "color_anillo": "naranja",
+    "posicion": {
+     "x_centro": 0.501,
+     "y_centro": 0.764
+    }
+   }
+  }
+ ],
+ "texto_insert": [],
+ "texto_placa": [],
+ "texto_imagen": [
+  {
+   "t0": 10.75,
+   "t1": 11.25,
+   "texto": "necesitasesto....",
+   "caja": [
+    0.193,
+    0.288,
+    0.657,
+    0.317
+   ],
+   "clase": "imagen",
+   "h_letra": 0.0282,
+   "contraste": 245.0,
+   "_voz": 0.0,
+   "_n_obs": 1,
+   "fuente": "clasificar_texto",
+   "_motivo": "destello: visto 0.50 s (< 0.8 s, sondeo a 8 fps)"
+  }
+ ],
+ "_voz": {
+  "hay": true,
+  "palabras_distintas": 30,
+  "min": 8
+ },
+ "_paso_ocr": 0.5,
+ "_tracks": [
+  {
+   "t0": 0.0,
+   "t1": 0.75,
+   "texto": "Escuchasesto?",
+   "caja": [
+    0.313,
+    0.767,
+    0.691,
+    0.797
+   ],
+   "h": 0.029700000000000004,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 2,
+   "n": 2
+  },
+  {
+   "t0": 4.25,
+   "t1": 5.25,
+   "texto": "peroestomecambiolavida",
+   "caja": [
+    0.183,
+    0.766,
+    0.818,
+    0.797
+   ],
+   "h": 0.031300000000000106,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 2,
+   "n": 2
+  },
+  {
+   "t0": 5.75,
+   "t1": 6.75,
+   "texto": "sonlosparches",
+   "caja": [
+    0.324,
+    0.769,
+    0.68,
+    0.797
+   ],
+   "h": 0.028100000000000014,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 2,
+   "n": 2
+  },
+  {
+   "t0": 9.75,
+   "t1": 11.25,
+   "texto": "y por fin puedo relajarme",
+   "caja": [
+    0.217,
+    0.765,
+    0.781,
+    0.801
+   ],
+   "h": 0.0364000000000001,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 2,
+   "n": 3
+  },
+  {
+   "t0": 6.75,
+   "t1": 9.25,
+   "texto": "Tinicalm de floravance un parche detrasdelaoreja",
+   "caja": [
+    0.122,
+    0.748,
+    0.865,
+    0.815
+   ],
+   "h": 0.032799999999999996,
+   "voz": 0.95,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 2,
+   "n": 5
+  },
+  {
+   "t0": 1.25,
+   "t1": 4.25,
+   "texto": "estoqueocohoyomeoidotodoel diaporeltinnitus",
+   "caja": [
+    0.104,
+    0.751,
+    0.885,
+    0.812
+   ],
+   "h": 0.02815000000000001,
+   "voz": 0.71,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 2,
+   "n": 6
+  },
+  {
+   "t0": 0.0,
+   "t1": 2.25,
+   "texto": "necesitasesto....",
+   "caja": [
+    0.193,
+    0.288,
+    0.661,
+    0.317
+   ],
+   "h": 0.028200000000000003,
+   "voz": 0.46,
+   "mov": 0.0,
+   "presencia": 0.67,
+   "n_cuadro": 3,
+   "n": 3
+  },
+  {
+   "t0": 0.0,
+   "t1": 11.25,
+   "texto": "Si escuchas pitidos y zumbidos",
+   "caja": [
+    0.059,
+    0.242,
+    0.939,
+    0.281
+   ],
+   "h": 0.038500000000000006,
+   "voz": 0.31,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 2,
+   "n": 23
+  },
+  {
+   "t0": 5.06,
+   "t1": 5.94,
+   "texto": "necesitasesto...",
+   "caja": [
+    0.193,
+    0.288,
+    0.663,
+    0.317
+   ],
+   "h": 0.028200000000000003,
+   "voz": 0.31,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 2,
+   "n": 1
+  },
+  {
+   "t0": 10.75,
+   "t1": 11.25,
+   "texto": "necesitasesto....",
+   "caja": [
+    0.193,
+    0.288,
+    0.657,
+    0.317
+   ],
+   "h": 0.028200000000000003,
+   "voz": 0.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 3,
+   "n": 1
+  },
+  {
+   "t0": 11.25,
+   "t1": 14.75,
+   "texto": "Haz click en el boton de MASINFORMACIONy consiguelostuyos",
+   "caja": [
+    0.167,
+    0.227,
+    0.835,
+    0.349
+   ],
+   "h": 0.03749999999999998,
+   "voz": 0.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 2,
+   "n": 7
+  },
+  {
+   "t0": 11.25,
+   "t1": 14.75,
+   "texto": "solo disponible en FLORAVANCE.COM",
+   "caja": [
+    0.218,
+    0.726,
+    0.783,
+    0.802
+   ],
+   "h": 0.03539999999999999,
+   "voz": 0.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 2,
+   "n": 7
+  }
+ ],
+ "_sub_tracks": [
+  {
+   "t0": 0.0,
+   "t1": 0.75,
+   "texto": "Escuchasesto?",
+   "caja": [
+    0.313,
+    0.767,
+    0.691,
+    0.797
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0297,
+   "contraste": 222.0,
+   "_voz": 1.0,
+   "_n_obs": 2,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 4.25,
+   "t1": 5.25,
+   "texto": "peroestomecambiolavida",
+   "caja": [
+    0.183,
+    0.766,
+    0.818,
+    0.797
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0313,
+   "contraste": 217.0,
+   "_voz": 1.0,
+   "_n_obs": 2,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 5.75,
+   "t1": 6.75,
+   "texto": "sonlosparches",
+   "caja": [
+    0.324,
+    0.769,
+    0.68,
+    0.797
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0281,
+   "contraste": 226.0,
+   "_voz": 1.0,
+   "_n_obs": 2,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 9.75,
+   "t1": 11.25,
+   "texto": "y por fin puedo relajarme",
+   "caja": [
+    0.217,
+    0.765,
+    0.781,
+    0.801
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0364,
+   "contraste": 205.0,
+   "_voz": 1.0,
+   "_n_obs": 3,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 6.75,
+   "t1": 9.25,
+   "texto": "Tinicalm de floravance un parche detrasdelaoreja",
+   "caja": [
+    0.122,
+    0.748,
+    0.865,
+    0.815
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0328,
+   "contraste": 217.0,
+   "_voz": 0.95,
+   "_n_obs": 5,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 1.25,
+   "t1": 4.25,
+   "texto": "estoqueocohoyomeoidotodoel diaporeltinnitus",
+   "caja": [
+    0.104,
+    0.751,
+    0.885,
+    0.812
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0282,
+   "contraste": 222.0,
+   "_voz": 0.71,
+   "_n_obs": 6,
+   "fuente": "clasificar_texto"
+  }
+ ],
+ "_ocr_fuente": "ocr_denso nuevo"
+}

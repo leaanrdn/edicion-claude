@@ -1,0 +1,122 @@
+{
+  "md": "guiones/R40-DOMINGO/mentra-r40-domingo-10.md",
+  "out": "C:/Users/user/Downloads/R40-DOMINGO-guiones.pdf",
+  "titulo": "MENTRA LABS — R40 · DOMINGO",
+  "subtitulo": "Público del día: <b>mujeres de 55 a 64</b> — <b>21 % de las ventas</b> y <b>el mejor costo por venta de toda la cuenta</b>. Avatares 45-52.",
+  "intro_titulo": "El molde del día: calcar los diez winners",
+  "intro": "<b>Esta tanda no inventa nada: calca.</b> El pedido fue textual — <i>«quiero que la renovada del domingo sea un calco de cada winner Mentra, cambiá un poco el hook»</i>, y después <i>«calcá hasta donde puedas»</i>. Cada creativo se escribió <b>sobre el transcript real</b> de un winner del Drive, línea por línea.<br/><br/>Lo único que se reescribe es <b>el hook</b> —misma construcción, otras palabras, para que Meta no lo lea como el mismo creativo— y <b>lo que una regla dura del estudio prohíbe</b>. Son siete correcciones, y están en la tabla del guión: la dosis vieja pasa a <b>treinta gotas, quince y quince</b>; «tinnitus» en el hook pasa a <b>«el pitido»</b>; «se puede revertir» pasa a «se puede aflojar»; los activos inventados (alfa GPC, bacopa) salen y entran <b>los siete reales</b>; y el «no es magia» se afirma, porque el disclaimer instala la duda que el copy viene a sacar.<br/><br/><b>Tres gates quedan en rojo a propósito y están declarados en el guión.</b> La variedad de formatos choca con calcar (la tanda hereda los formatos que ganaron), el hook del 7 arranca con un número seco antes de nombrar el síntoma —que es el diseño del winner— y el cruce de n-gramas choca contra nuestras propias tandas, porque <b>tres de los diez winners son nuestros</b>.",
+  "creativos": [
+    {
+      "n": 1,
+      "publico": "otorrina 45-50, consultorio",
+      "formato": "DUALCAST · QA autoridad · consultorio con lámina de ginkgo y lámina anatómica",
+      "dur": "56,7 s",
+      "subs": "estático",
+      "hook": "VO: ¿El pitido del oído se puede bajar desde adentro? / A: Claro que sí, y la clave está justo en entender por qué aparece de entrada.",
+      "archivo": "r40-c1_dualcast_otorrina-desde-adentro_mujeres55-64"
+    },
+    {
+      "n": 2,
+      "publico": "fonoaudióloga 45-50, box",
+      "formato": "DUALCAST · QA autoridad · box de fonoaudiología — <b>ENCUADRE-ACTIVO</b>",
+      "dur": "63,2 s",
+      "subs": "estático",
+      "hook": "VO: ¿El pitido de años se puede aflojar? / A: Con lo que sé hoy, te digo que sí. Adentro del oído hay células microscópicas que procesan el sonido.",
+      "archivo": "r40-c2_dualcast_fonoaudiologa-se-puede-aflojar_mujeres55-64"
+    },
+    {
+      "n": 3,
+      "publico": "otorrina 48-52, consultorio",
+      "formato": "DUALCAST · QA autoridad + <b>captura del comentario de IG</b>",
+      "dur": "69,1 s",
+      "subs": "estático",
+      "hook": "VO: ¿Por qué gasté tanta plata en audífonos si el zumbido sigue igual? / A: Porque te dieron una solución para el problema equivocado.",
+      "archivo": "r40-c3_dualcast_gaste-tanto-en-audifonos_mujeres55-64"
+    },
+    {
+      "n": 4,
+      "publico": "enfermera 45-50, casa",
+      "formato": "TALKING-HEAD · cronológica · el pitido del COVID mes a mes",
+      "dur": "49,0 s",
+      "subs": "estático",
+      "hook": "Salí del COVID con un pitido en el oído que ya lleva tres años conmigo, y como enfermera me preguntan mucho cuánto tarda el gotero.",
+      "archivo": "r40-c4_talkinghead_pitido-del-covid-mes-a-mes_mujeres55-64"
+    },
+    {
+      "n": 5,
+      "publico": "mujer 50-55, living",
+      "formato": "TALKING-HEAD · confesional · el tercero que no vende — <b>ENCUADRE-ACTIVO</b>",
+      "dur": "84,6 s",
+      "subs": "estático",
+      "hook": "Ocho años enteros con un pitido en los oídos que nadie me supo explicar bien, hasta que entendí que estaban mirando el lugar equivocado.",
+      "archivo": "r40-c5_talkinghead_el-amigo-cardiologo_mujeres55-64"
+    },
+    {
+      "n": 6,
+      "publico": "mujer 48-52, casa",
+      "formato": "TALKING-HEAD · enumerativa invertida · la advertencia paradojal",
+      "dur": "67,0 s",
+      "subs": "estático",
+      "hook": "Antes de comprar el gotero para el pitido, hay algo que tenés que saber: tiene efectos secundarios, y son bastante jodidos.",
+      "archivo": "r40-c6_talkinghead_cinco-efectos-secundarios_mujeres55-64"
+    },
+    {
+      "n": 7,
+      "publico": "VO masculina corrida, 20 clips 3D mudos",
+      "formato": "ANIMADO 3D GOLDEN · cronológica · <b>20 clips mudos + un VO corrido</b>, con el frasco en PIP",
+      "dur": "72,1 s",
+      "subs": "karaoke dorado",
+      "hook": "Veintiún días. Eso es lo que tarda tu pitido en empezar a bajar de volumen con la fórmula correcta. Te lo muestro paso a paso.",
+      "archivo": "r40-c7_animado3d_veintiun-dias_mujeres55-64"
+    },
+    {
+      "n": 8,
+      "publico": "clienta 48-52, mesa",
+      "formato": "TALKING-HEAD · unboxing · prueba social + logística",
+      "dur": "60,2 s",
+      "subs": "estático",
+      "hook": "Acabo de recibir el frasco más vendido para el pitido en el oído, y lo abro con ustedes acá mismo, sin editar nada.",
+      "archivo": "r40-c8_talkinghead_unboxing-con-logistica_mujeres55-64"
+    },
+    {
+      "n": 9,
+      "publico": "otorrina 50-55, consultorio",
+      "formato": "TALKING-HEAD · demostrativa autoridad · la traición al gremio — <b>ENCUADRE-ACTIVO</b>",
+      "dur": "70,3 s",
+      "subs": "estático",
+      "hook": "Soy otorrina y voy a decir lo que muchos colegas no dicen: la mayoría de los tratamientos para el pitido de años falla de entrada.",
+      "archivo": "r40-c9_talkinghead_otorrina-contrarian_mujeres55-64"
+    },
+    {
+      "n": 10,
+      "publico": "clienta 45-50, living",
+      "formato": "TALKING-HEAD · unboxing de cámara única · la etiqueta como documento",
+      "dur": "53,8 s",
+      "subs": "estático",
+      "hook": "Me llegó este gotero, lo abrí, y quiero leerte lo que dice la etiqueta de atrás, palabra por palabra, sin saltear nada.",
+      "archivo": "r40-c10_talkinghead_la-etiqueta-como-documento_mujeres55-64"
+    }
+  ],
+  "notas": [
+    [
+      "El 7 se rehizo entero: de faceless a ANIMADO 3D",
+      "Empezó como voz en off sobre b-roll y terminó siendo <b>el formato de <i>croma-pip</i> §2</b> — fondos en penumbra con dorado incandescente y carteles DÍA quemados en la edición.<br/><br/><b>Son 20 clips y el número está medido:</b> la regla del formato es una escena por bloque de voz en dos clips de 3-4 s (plano A + plano B del mismo momento), y diez bloques dan veinte clips, o sea <b>3,9 s por visual</b> sobre los 72 s del VO — justo en la banda de la casa para full-b-roll.<br/><br/><b>Lo que gana de verdad es que ninguna imagen escribe nada.</b> Los carteles DÍA van en la edición, así que los veinte prompts cierran en «Sin texto». Llevábamos tres tandas seguidas con texto inventado en inglés: R38 «Sleep Stage», R36 «THE INNER'L EAR», y el propio winner l1 con «INTERNAL HATRED»."
+    ],
+    [
+      "Los comentarios de Instagram se REUSAN del winner",
+      "El 3 calca la pieza del comentario respondido, y el comentario también se calca: es el mismo <i>«¿Doc, por qué gasté dinero en audífonos si el pitido sigue igual?» / «Respondiendo a @Dr.SaludOnline»</i> del original. La tarjeta se pega en la edición sin tapar la cara, y sale a los 3 s con la pregunta."
+    ],
+    [
+      "El primer b-roll ABRE el video",
+      "En las piezas con b-roll, el primer insert está en el frame 0: la pieza <b>arranca en el b-roll</b> con la voz del hook corriendo por debajo, y la cara entra cuando el insert sale. <b>El 3 es la excepción</b>: su hook es la captura del comentario, y un insert ahí taparía el dispositivo de la pieza."
+    ],
+    [
+      "El encuadre-activo va en TRES piezas, no en las diez",
+      "El estilo existe para cerrar un plano que el motor sacó ancho, así que las tres se eligieron <b>midiendo</b>: van el 2, el 5 y el 9, que son las de cara más chica (15,6 % · 16,6 % · 15,9 % del alto del cuadro, contra la banda de referencia de 20-23 %). Las otras seis venían entre 19,1 % y 24,8 %, ya dentro o pasadas: cerrarlas no sumaba nada.<br/><br/>Dentro del estilo, el estándar es <b>intercalar zoom-out y zoom-in por clip</b> y <b>un</b> golpe de escala sobre la palabra (eran dos hasta esta tanda: el segundo competía con el zoom-out y el clip quedaba con dos acentos y ninguno mandando)."
+    ],
+    [
+      "Lo que falta y lo que hay que mirar",
+      "<b>Al 8 le falta el clip de la toma</b> («treinta gotas por día…»): se entregó con 8 de sus 9 bloques y el arco cierra igual, porque el winner que calca tampoco dice la dosis.<br/><br/><b>Dos clips salieron con acento neutro</b> —uno del 8 y uno del 10, los dos dicen «tienes»—: el subtítulo lo corrige, el audio no. Ésos se regeneran."
+    ]
+  ]
+}

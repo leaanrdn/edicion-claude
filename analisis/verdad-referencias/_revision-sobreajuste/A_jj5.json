@@ -1,0 +1,177 @@
+{
+ "ref": "jj5",
+ "dur_s": 87.6,
+ "n_cortes": 5,
+ "banda": [
+  19,
+  25
+ ],
+ "sub": {
+  "hay": true,
+  "y_centro": 0.679
+ },
+ "n_eventos_escalon_crudos": 443,
+ "n_eventos_corte_crudos": 2,
+ "n_candidatos_overlay": 0,
+ "candidatos": [],
+ "elementos_sin_ocr": [
+  {
+   "tipo": "pip",
+   "t0": 0.0,
+   "t1": 2.5,
+   "caja": [
+    0.028,
+    0.781,
+    0.444,
+    1.0
+   ],
+   "fuente": "corte_parcial",
+   "cortes": [
+    0.43,
+    0.97,
+    1.43,
+    1.97
+   ],
+   "dist_base": null
+  }
+ ],
+ "descartados_por_falta_de_texto": [],
+ "ocr_de_cache": true,
+ "splits": [],
+ "info_cortes_parciales": [
+  {
+   "t": 0.43,
+   "ig_big": 0.068,
+   "ch_big": 0.799,
+   "ig_fill": 0.7,
+   "ch_fill": 0.8,
+   "ig_caja": [
+    0.0,
+    0.781,
+    0.444,
+    1.0
+   ],
+   "ch_caja": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "t": 0.97,
+   "ig_big": 0.083,
+   "ch_big": 0.75,
+   "ig_fill": 0.98,
+   "ch_fill": 0.75,
+   "ig_caja": [
+    0.056,
+    0.781,
+    0.444,
+    1.0
+   ],
+   "ch_caja": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "t": 1.43,
+   "ig_big": 0.085,
+   "ch_big": 0.785,
+   "ig_fill": 1.0,
+   "ch_fill": 0.78,
+   "ig_caja": [
+    0.056,
+    0.781,
+    0.444,
+    1.0
+   ],
+   "ch_caja": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "t": 1.97,
+   "ig_big": 0.116,
+   "ch_big": 0.703,
+   "ig_fill": 0.53,
+   "ch_fill": 0.7,
+   "ig_caja": [
+    0.0,
+    0.562,
+    0.5,
+    1.0
+   ],
+   "ch_caja": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ]
+  }
+ ],
+ "verdad_overlays": [],
+ "verdad_pip_insert": [
+  [
+   0.0,
+   0.43,
+   "pip",
+   [
+    0.03,
+    0.57,
+    0.52,
+    1.0
+   ]
+  ],
+  [
+   0.43,
+   0.97,
+   "pip",
+   [
+    0.03,
+    0.57,
+    0.52,
+    1.0
+   ]
+  ],
+  [
+   0.97,
+   1.43,
+   "pip",
+   [
+    0.03,
+    0.57,
+    0.52,
+    1.0
+   ]
+  ],
+  [
+   1.43,
+   1.97,
+   "pip",
+   [
+    0.03,
+    0.57,
+    0.52,
+    1.0
+   ]
+  ],
+  [
+   1.97,
+   2.5,
+   "pip",
+   [
+    0.03,
+    0.57,
+    0.52,
+    1.0
+   ]
+  ]
+ ]
+}

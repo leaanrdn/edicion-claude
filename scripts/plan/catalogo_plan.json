@@ -1,0 +1,77 @@
+{
+  "_leeme": "CATALOGO del PLAN-EDICION (20-10). Todo son DATOS: agregar una receta/animacion/tipografia = agregar una entrada. Nombres = vocabulario de Downloads/RECURSOS-EDICION.md. 'edicion' = claves de <T>/_edicion.json que el motor ya lee; 'job' = claves de <pieza>/edit/job.json que subs.py/build.py ya leen (se parchean, el motor no las copia de _edicion.json); 'paso' = desde que paso de editar.py hay que re-correr.",
+
+  "recetas": {
+    "A": {"aplica": ["GENERICO"], "requiere": ["broll"], "arranca_en_aroll": true, "hook_grande": true, "texto_eventual": false, "cartel": "nunca", "sub": "apertura",
+          "texto": "a-roll con palabras a la vez (HOOK) -> b-roll con subs -> a-roll con subs. Nunca cartel."},
+    "B": {"aplica": ["GENERICO"], "requiere": ["pip"], "arranca_en_aroll": false, "hook_grande": false, "texto_eventual": false, "cartel": "3s", "sub": "libre",
+          "texto": "solo PIP hasta el cuerpo; cartel los primeros 3 s."},
+    "C": {"aplica": ["GENERICO"], "requiere": ["pip", "croma"], "arranca_en_aroll": false, "hook_grande": false, "texto_eventual": false, "cartel": "nunca", "sub": "libre",
+          "texto": "alterna PIP y CROMA: como maximo 2 cambios en 8 s (si el primer fragmento dura menos, 1); sin cartel."},
+    "D": {"aplica": ["GENERICO"], "requiere": ["split"], "arranca_en_aroll": false, "hook_grande": false, "texto_eventual": false, "cartel": "nunca", "sub": "libre",
+          "texto": "arranca en pantalla dividida y despues a-roll; sin cartel, solo subs."},
+    "E": {"aplica": ["GENERICO", "FOUNDER"], "requiere": ["broll"], "arranca_en_aroll": false, "hook_grande": false, "texto_eventual": true, "cartel": "libre", "sub": "apertura",
+          "texto": "a-roll con PLACAS ANIMADAS (Placas.tsx) + b-roll(s); subs palabra a la vez (no HOOK). FOUNDER: arranca con su b-roll."},
+    "FA": {"aplica": ["FOUNDER"], "requiere": [], "arranca_en_aroll": true, "hook_grande": true, "texto_eventual": false, "cartel": "nunca", "sub": "apertura",
+           "texto": "FOUNDER: a-roll SOLO el primer plano con texto estilo HOOK (palabra a la vez, GRANDE) en Montserrat."},
+    "FB": {"aplica": ["FOUNDER"], "requiere": [], "arranca_en_aroll": true, "hook_grande": false, "texto_eventual": false, "cartel": "mayuscula_sin_sub", "sub": "libre",
+           "texto": "FOUNDER: arranca con CARTEL en MAYUSCULA y SIN subtitulo; cuando el cartel se va entra el subtitulo."},
+    "FC": {"aplica": ["FOUNDER"], "requiere": [], "arranca_en_aroll": true, "hook_grande": false, "texto_eventual": true, "cartel": "libre", "sub": "apertura",
+           "texto": "FOUNDER: subtitulos + DESTACADOS (texto eventual) de vez en cuando, donde lo amerite."},
+    "FD": {"aplica": ["FOUNDER"], "requiere": ["broll"], "arranca_en_aroll": false, "hook_grande": false, "texto_eventual": false, "cartel": "libre", "sub": "libre",
+           "texto": "FOUNDER: arranque con B-ROLL FULLSCREEN (0 s -> 1.a minipausa), despues Gonza."},
+    "FE": {"aplica": ["FOUNDER"], "requiere": ["broll", "split"], "arranca_en_aroll": false, "hook_grande": false, "texto_eventual": false, "cartel": "libre", "sub": "libre",
+           "texto": "FOUNDER: arranque en PANTALLA DIVIDIDA (b-roll arriba, Gonza abajo), despues Gonza full."},
+    "FF": {"aplica": ["FOUNDER"], "requiere": ["broll", "croma"], "arranca_en_aroll": false, "hook_grande": false, "texto_eventual": false, "cartel": "libre", "sub": "libre",
+           "texto": "FOUNDER: arranque con PIP CROMA (centro o esquina 45 %) sobre b-roll, despues Gonza full."}
+  },
+
+  "animaciones": {
+    "APERTURA-SUBE":    {"familia": "apertura", "edicion": {"estilo": "montserrat2", "karaoke": false}, "job": {"karaoke": false, "sub_entrada": {"tipo": "sube", "ms": 120}}, "paso": "subs"},
+    "APERTURA-POP":     {"familia": "apertura", "edicion": {"estilo": "montserrat2", "karaoke": false}, "job": {"karaoke": false, "sub_entrada": {"tipo": "pop", "ms": 120}}, "paso": "subs"},
+    "APERTURA-FUNDIDO": {"familia": "apertura", "edicion": {"estilo": "montserrat2", "karaoke": false}, "job": {"karaoke": false, "sub_entrada": {"tipo": "fundido", "ms": 150}}, "paso": "subs"},
+    "REVELA":           {"familia": "apertura", "edicion": {"estilo": "montserrat2", "karaoke": false}, "job": {"karaoke": false, "revela": true, "revela_ms": 120}, "paso": "subs"},
+    "PALABRA":          {"familia": "apertura", "edicion": {"estilo": "palabra", "karaoke": false}, "job": {"karaoke": false}, "paso": "subs"},
+    "KARAOKE-LIMON":    {"familia": "karaoke", "edicion": {"estilo": "1", "karaoke": true}, "job": {}, "paso": "subs"},
+    "KARAOKE-MANDARINA":{"familia": "karaoke", "edicion": {"estilo": "2", "karaoke": true}, "job": {}, "paso": "subs"},
+    "KARAOKE-GRITO":    {"familia": "karaoke", "edicion": {"estilo": "3", "karaoke": true}, "job": {}, "paso": "subs"},
+    "KBOLD-ROJO":       {"familia": "kbold", "edicion": {"estilo": "4", "karaoke": true}, "job": {}, "paso": "subs"},
+    "KBOLD-NARANJA":    {"familia": "kbold", "edicion": {"estilo": "5", "karaoke": true}, "job": {"karaoke_caja": "naranja"}, "paso": "subs"},
+    "KBOLD-AZUL":       {"familia": "kbold", "edicion": {"estilo": "5", "karaoke": true}, "job": {"karaoke_caja": "azul"}, "paso": "subs"},
+    "KBOLD-AMARILLO":   {"familia": "kbold", "edicion": {"estilo": "5", "karaoke": true}, "job": {"karaoke_caja": "amarillo"}, "paso": "subs"},
+    "KBOLD-ROSA":       {"familia": "kbold", "edicion": {"estilo": "5", "karaoke": true}, "job": {"karaoke_caja": "rosa"}, "paso": "subs"},
+    "KBOLD-VERDE":      {"familia": "kbold", "edicion": {"estilo": "5", "karaoke": true}, "job": {"karaoke_caja": "verde"}, "paso": "subs"}
+  },
+
+  "tipografias": {
+    "MONTSERRAT": {"familia": "Montserrat",    "texto": "fonts/Montserrat/static/Montserrat-ExtraBold.ttf"},
+    "POPPINS":    {"familia": "Poppins",       "texto": "fonts/Poppins/Poppins-ExtraBold.ttf"},
+    "ANTON":      {"familia": "Anton",         "texto": "fonts/Anton/Anton-Regular.ttf"},
+    "BEBAS":      {"familia": "BebasNeue",     "texto": "fonts/BebasNeue/BebasNeue-Regular.ttf"},
+    "INTER":      {"familia": "Inter",         "texto": "fonts/Inter/static/Inter_24pt-ExtraBold.ttf"},
+    "SERIF":      {"familia": "InstrumentSerif", "texto": "fonts/InstrumentSerif/InstrumentSerif-Italic.ttf"},
+    "ROBOTO":     {"familia": "Roboto",        "texto": "fonts/Roboto/static"},
+    "MONO":       {"familia": "RobotoMono",    "texto": "fonts/RobotoMono/static"},
+    "APRETADA":   {"familia": null, "texto": "fonts/Montserrat/MontserratApretada-ExtraBold.ttf"},
+    "REDHAT":     {"familia": "RedHatDisplay", "texto": "fonts/RedHatDisplay/RedHatDisplay-ExtraBold.ttf"},
+    "ESTANDAR":   {"familia": null, "texto": null, "_nota": "ESTANDAR = lo que hoy hace el motor (sub montserrat2; cartel texto_estandar.py sin --fuente)"}
+  },
+
+  "carteles": {
+    "SIN": {"estilo": null},
+    "NEGRA": {"estilo": "negra"}, "AMARILLA": {"estilo": "amarilla"}, "BLANCA": {"estilo": "blanca"}, "ROJA": {"estilo": "roja"},
+    "INVERTIDA": {"estilo": "invertida"}, "LAVANDA": {"estilo": "tintada"}, "ALERTA": {"estilo": "amarillo"}, "VERDE": {"estilo": "verde"},
+    "CONTORNO": {"estilo": "contorno"}, "MAYUSCULA": {"estilo": "mayuscula"}
+  },
+  "rotacion_cartel": ["NEGRA", "AMARILLA", "BLANCA", "ROJA"],
+  "rotacion_animacion_apertura": ["APERTURA-SUBE", "APERTURA-POP", "APERTURA-FUNDIDO", "REVELA", "PALABRA"],
+  "rotacion_animacion_libre": ["KARAOKE-LIMON", "APERTURA-SUBE", "KBOLD-NARANJA", "APERTURA-POP", "KARAOKE-MANDARINA", "KBOLD-AZUL", "APERTURA-FUNDIDO", "KBOLD-ROJO", "KARAOKE-GRITO", "REVELA", "KBOLD-ROSA", "PALABRA"],
+  "rotacion_tipografia_sub": ["MONTSERRAT", "POPPINS", "INTER"],
+  "rotacion_tipografia_texto": ["POPPINS", "MONTSERRAT", "ANTON", "BEBAS"],
+
+  "destacados": {"NINGUNO": {}, "CURADO": {"_nota": "modo ~2 cada 10-12 s"}, "PREGUNTA": {}, "REPITEN": {}, "KEYWORD": {}, "ATRIBUTO": {}, "FANTASMA": {}, "CIFRA": {}, "ESCALONADO": {}, "ITEMS": {}, "ESCALERA": {}, "CORO": {}, "APILADA": {}, "DETRAS": {}},
+
+  "musica": {"SERIA": {"tono": "seria"}, "CALIDA": {"tono": "calida"}, "EMOTIVA": {"tono": "emotiva"}, "ALEGRE": {"tono": "alegre"}, "ENERGICA": {"tono": "energica"}, "HUMOR": {"tono": "humor"}},
+
+  "prompts_broll": {"ACTING": {}, "3D": {}, "PRODUCT": {}, "SELFIE": {}, "GOLDEN": {}, "R74": {"_nota": "formato lista cerrada 25-35 palabras, 1 accion (19-10)"}}
+}

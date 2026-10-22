@@ -1,0 +1,8 @@
+{"fecha":"13-10","quien":"Leandro",
+ "cita":"al ser winner, no importa",
+ "reglas_archivo":"reglas/SISTEMA-Y-PROTOCOLO.md","reglas_seccion":"## Reglas traídas del índice (2026-10-09)",
+ "reglas_texto":"(13-10, R4-MADRE ad7) Corrección de un WINNER ya publicado: los rojos que ya traía el entregable original (p. ej. coherencia por orden de takes, `broll_reuso_founder`, `broll_3s`) NO importan y NO se arreglan (el winner no se cambia). Se corre con `--sin-etapas` y se entrega si el cierre sólo muestra esos rojos con los MISMOS clips/tramos que el viejo; cualquier rojo nuevo (o el mismo con otro clip/tramo) frena. Se corrige sólo lo pedido.",
+ "skills":["edicion-aroll"],
+ "skill_texto":"(13-10) Winner publicado: rojos preexistentes no importan; corregir sólo lo pedido, `--sin-etapas`, frena sólo un rojo NUEVO.",
+ "recordatorio":"Corrección de un WINNER: sus rojos preexistentes no importan (no se arreglan); sólo frena un rojo NUEVO (13-10).",
+ "imprevisto":{"sintoma":"Corrección de un winner ya publicado frena en la etapa av por rojos (coherencia, broll_reuso_founder, broll_3s) que ya traía el original","causa":"el winner es anterior a los gates nuevos; la corrección no los introdujo","accion":"Leandro 13-10: no importan → `--sin-etapas`, entregar si el cierre sólo tiene esos rojos con los mismos clips/tramos; no tocar b-rolls ni takes del winner"}}

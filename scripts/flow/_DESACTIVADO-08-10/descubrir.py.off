@@ -1,0 +1,140 @@
+# -*- coding: utf-8 -*-
+"""Descubrimiento de la UI de Google Flow EN TEXTO (sin capturas): arbol de accesibilidad + inventario DOM.
+
+    python scripts/flow/descubrir.py --pantalla inicio
+    python scripts/flow/descubrir.py --pantalla proyecto --url https://labs.google/fx/tools/flow/project/<id>
+    python scripts/flow/descubrir.py --pantalla modo-video --click "Nuevo proyecto" --click "Frames to Video"
+    python scripts/flow/descubrir.py --pantalla modelos --click "Nuevo proyecto" --click "Modelo"
+    python scripts/flow/descubrir.py --pantalla inicio --camoufox
+
+Con el perfil de login.py abre Flow, navega (--url y/o cada --click por TEXTO visible, en orden, con espera
+tras cada uno) y vuelca a `scripts/flow/_descubrimiento/<fecha>-<pantalla>.txt`:
+  1. aria_snapshot de <body> (YAML de roles/nombres)
+  2. inventario de botones / inputs / textareas / tabs / menuitems / combobox / file-inputs con role, name,
+     aria-label, data-*, id, placeholder, tipo y un selector CSS corto sugerido
+  3. textos visibles de encabezados (h1-h3) y opciones de listbox/menu
+Recorta a <= 300 lineas por pantalla (prioriza lo interactivo). --espera S segundos extra antes de volcar
+(para estados que cargan lento). --pausa-manual: espera Enter para que Leandro/uno abra a mano un menu y
+recien ahi vuelca (util para menus que no se abren por texto). No loguea ni escribe nada en Flow.
+"""
+import argparse
+import datetime
+import json
+import re
+import sys
+import time
+
+sys.path.insert(0, __file__.rsplit("scripts", 1)[0] + "scripts")
+from flow import _comun as C  # noqa: E402
+
+MAX_LINEAS = 300
+OUT = C.AQUI / "_descubrimiento"
+
+JS_INVENTARIO = r"""
+() => {
+  const sel = 'button,[role=button],input,textarea,select,[role=tab],[role=menuitem],[role=option],[role=combobox],[role=switch],[role=checkbox],[role=radio],a[href],[contenteditable=true],[role=slider]';
+  const vis = e => { const r = e.getBoundingClientRect(); const s = getComputedStyle(e);
+    return (r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none') || e.type === 'file'; };
+  const cortoCss = e => {
+    if (e.id) return '#' + CSS.escape(e.id);
+    const da = [...e.attributes].filter(a => /^(data-|aria-label|name|placeholder|type)/.test(a.name) && a.value && a.value.length < 50)
+      .slice(0, 2).map(a => `[${a.name}="${a.value.replace(/"/g, '\\"')}"]`).join('');
+    return e.tagName.toLowerCase() + da;
+  };
+  return [...document.querySelectorAll(sel)].filter(vis).map(e => {
+    const r = e.getBoundingClientRect();
+    const attrs = {};
+    for (const a of e.attributes) if (/^(data-|aria-|id$|name$|placeholder$|type$|accept$|href$|role$)/.test(a.name)) attrs[a.name] = String(a.value).slice(0, 60);
+    return { tag: e.tagName.toLowerCase(), role: e.getAttribute('role') || '',
+      texto: (e.innerText || e.value || '').trim().replace(/\s+/g, ' ').slice(0, 60),
+      attrs, css: cortoCss(e), x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height) };
+  });
+}
+"""
+
+JS_TEXTOS = r"""
+() => [...document.querySelectorAll('h1,h2,h3,[role=heading],[role=option],[role=menuitem],[role=tab]')]
+  .map(e => (e.innerText || '').trim().replace(/\s+/g, ' ').slice(0, 70)).filter(Boolean)
+"""
+
+
+def snapshot_aria(pg):
+    try:
+        return pg.locator("body").aria_snapshot()
+    except Exception as e:  # versiones viejas: probar accessibility
+        try:
+            return json.dumps(pg.accessibility.snapshot(), ensure_ascii=False, indent=1)
+        except Exception:
+            return f"(sin aria_snapshot: {e})"
+
+
+def volcar(pg, pantalla, espera):
+    time.sleep(espera)
+    try:
+        pg.wait_for_load_state("networkidle", timeout=8000)
+    except Exception:
+        pass
+    lineas = [f"# Flow · pantalla «{pantalla}» · {datetime.datetime.now():%Y-%m-%d %H:%M}",
+              f"URL: {pg.url}", f"TITULO: {pg.title()}", ""]
+    inv = []
+    try:
+        inv = pg.evaluate(JS_INVENTARIO)
+    except Exception as e:
+        lineas.append(f"(inventario fallo: {e})")
+    lineas.append(f"## INVENTARIO interactivo ({len(inv)})  — tag | role | texto | attrs | css | x,y,w,h")
+    for e in inv:
+        at = " ".join(f"{k}={v}" for k, v in e["attrs"].items() if k not in ("role",))
+        lineas.append(f"{e['tag']} | {e['role']} | {e['texto']} | {at} | {e['css']} | {e['x']},{e['y']},{e['w']},{e['h']}")
+    try:
+        txt = pg.evaluate(JS_TEXTOS)
+        lineas += ["", "## TEXTOS (encabezados / opciones / tabs)"] + [f"- {t}" for t in dict.fromkeys(txt)]
+    except Exception:
+        pass
+    aria = snapshot_aria(pg)
+    # del arbol de accesibilidad se queda lo que tenga nombre (recorta ruido de contenedores sin nombre)
+    ar = [l for l in aria.splitlines() if re.search(r'"[^"]+"|button|textbox|combobox|tab|menu|option|checkbox|switch|dialog', l)]
+    lineas += ["", f"## ARIA SNAPSHOT (filtrado, {len(ar)} de {len(aria.splitlines())} lineas)"] + ar
+    if len(lineas) > MAX_LINEAS:
+        lineas = lineas[:MAX_LINEAS - 1] + [f"... recortado ({len(lineas)} lineas; subir con otro --pantalla mas especifico)"]
+    return lineas
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--pantalla", required=True, help="nombre del archivo: inicio|proyecto|modo-video|modelos|...")
+    ap.add_argument("--url")
+    ap.add_argument("--click", action="append", default=[], help="texto visible a clickear, en orden (repetible)")
+    ap.add_argument("--espera", type=float, default=2.0)
+    ap.add_argument("--pausa-manual", action="store_true")
+    ap.add_argument("--camoufox", action="store_true")
+    a = ap.parse_args()
+
+    cx = C.abrir(camoufox=a.camoufox)
+    try:
+        if not C.tiene_sesion(cx.ctx):
+            print("Sin sesion de Google en el perfil: correr primero `python scripts/flow/login.py`.")
+            return 1
+        pg = C.pagina(cx.ctx)
+        pg.goto(a.url or C.URL_FLOW, wait_until="domcontentloaded")
+        time.sleep(a.espera)
+        for t in a.click:
+            try:
+                pg.get_by_text(t, exact=False).first.click(timeout=8000)
+                print(f"click «{t}» ok")
+            except Exception as e:
+                print(f"click «{t}» FALLO: {str(e)[:100]}")
+            time.sleep(a.espera)
+        if a.pausa_manual:
+            input("Deja la pantalla/menu como lo queres volcar y apreta Enter... ")
+        lineas = volcar(pg, a.pantalla, a.espera)
+        OUT.mkdir(exist_ok=True)
+        ruta = OUT / f"{datetime.date.today():%Y-%m-%d}-{a.pantalla}.txt"
+        ruta.write_text("\n".join(lineas) + "\n", encoding="utf-8")
+        print(f"{ruta}  ({len(lineas)} lineas)")
+        return 0
+    finally:
+        cx.cerrar()
+
+
+if __name__ == "__main__":
+    sys.exit(main())

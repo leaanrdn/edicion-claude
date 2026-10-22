@@ -1,0 +1,16 @@
+{
+ "fecha": "22-10",
+ "quien": "Leandro",
+ "cita": "los renglones siempre deben estar juntos, porque los separaste?",
+ "reglas_archivo": "reglas/SUBS-CARTELES-OVERLAYS.md",
+ "reglas_seccion": "## Cartel vs texto eventual (21-10 noche)",
+ "reglas_texto": "⛔⛔ (22-10, Leandro) Los RENGLONES de un cartel / texto SIEMPRE JUNTOS: interlineado del texto base, parejo entre todos los renglones. Una palabra o número agrandado (el «3» ×2/×2,5, una palabra destacada) NO separa los renglones: sobresale hacia el costado/arriba o va pegado con `rotulo_dia.py` como en H46 ad7, nunca empuja el renglón siguiente. Caso: H46 ad9-v3, «3» a escala 2,5 dentro del cartel abrió el hueco entre renglones.",
+ "skills": ["renovacion"],
+ "skill_texto": "(22-10) Renglones de un cartel SIEMPRE juntos (interlineado del texto base); un número/palabra agrandada no los separa.",
+ "recordatorio": "Renglones de un cartel SIEMPRE JUNTOS: interlineado del texto base; un «3» o palabra agrandada no empuja el renglón siguiente (Leandro 22-10).",
+ "imprevisto": {
+  "sintoma": "Los renglones del cartel quedan separados cuando un número o palabra va agrandado",
+  "causa": "texto_pantalla calcula la altura del renglón con la letra más grande (el «3» a escala 2,5) y empuja el renglón siguiente",
+  "accion": "interlineado del texto base; lo agrandado sobresale sin empujar o se pega con rotulo_dia.py (Leandro 22-10)"
+ }
+}

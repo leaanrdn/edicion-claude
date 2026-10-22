@@ -1,0 +1,108 @@
+{
+ "estilo": {
+  "estilo": "caja_blanca_texto_negro",
+  "color_caja": "blanco",
+  "karaoke": false,
+  "mayusculas": false,
+  "origen": "subtitulo",
+  "n_muestras": 51,
+  "medidas": {
+   "caja_frac": 0.86,
+   "sat_frac": 0,
+   "sat_presente": 0.14,
+   "mov_x_sat": 0.148,
+   "color_consistente": true,
+   "hue_med": 46.4,
+   "hue_sd": 1.4,
+   "contorno_cerca_oscuro": 0.0,
+   "n_contorno": 6,
+   "prop_mayus": 0.043,
+   "color_sat": "amarillo",
+   "color_anillo": "blanco"
+  },
+  "seg": 0.5
+ },
+ "cuadros_ocr_estilo": 53,
+ "textos_placas": [
+  {
+   "t0": 22.97,
+   "t1": 25.586984,
+   "texto": "Recupera"
+  },
+  {
+   "t0": 22.97,
+   "t1": 25.586984,
+   "texto": "silencio"
+  },
+  {
+   "t0": 22.97,
+   "t1": 25.586984,
+   "texto": "Tinicalm"
+  },
+  {
+   "t0": 22.97,
+   "t1": 25.586984,
+   "texto": "byFloravance"
+  },
+  {
+   "t0": 22.97,
+   "t1": 25.586984,
+   "texto": "Haz clic en el boton"
+  },
+  {
+   "t0": 22.97,
+   "t1": 25.586984,
+   "texto": "de MAS INFORMACION"
+  },
+  {
+   "t0": 22.97,
+   "t1": 25.586984,
+   "texto": "Efectivo"
+  },
+  {
+   "t0": 22.97,
+   "t1": 25.586984,
+   "texto": "Perdia"
+  },
+  {
+   "t0": 22.97,
+   "t1": 25.586984,
+   "texto": "Garantia de30 dias"
+  },
+  {
+   "t0": 22.97,
+   "t1": 25.586984,
+   "texto": "Compra2unidadesy"
+  },
+  {
+   "t0": 22.97,
+   "t1": 25.586984,
+   "texto": "llevatelatercera gratis"
+  },
+  {
+   "t0": 22.97,
+   "t1": 25.586984,
+   "texto": "Envio gratis"
+  },
+  {
+   "t0": 22.97,
+   "t1": 25.586984,
+   "texto": "Pidelo en Floravance.com"
+  },
+  {
+   "t0": 22.97,
+   "t1": 25.586984,
+   "texto": "Perdida"
+  },
+  {
+   "t0": 22.97,
+   "t1": 25.586984,
+   "texto": "llevate la tercera gratis"
+  },
+  {
+   "t0": 22.97,
+   "t1": 25.586984,
+   "texto": "Pidelo enFloravance.com"
+  }
+ ]
+}

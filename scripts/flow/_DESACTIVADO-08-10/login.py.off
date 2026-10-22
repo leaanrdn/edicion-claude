@@ -1,0 +1,68 @@
+# -*- coding: utf-8 -*-
+"""Inicio de sesion UNICO de Leandro en Google Flow (perfil persistente propio).
+
+    python scripts/flow/login.py              # Chrome real (channel=chrome), perfil ~/.flow_perfil
+    python scripts/flow/login.py --camoufox   # si Google dice «este navegador no es seguro»
+    python scripts/flow/login.py --verificar  # abre, mira si ya hay sesion y cierra (sin esperar)
+
+Abre https://labs.google/fx/tools/flow, espera hasta 15 min a que Leandro inicie sesion (sondea cookies de
+Google + que la URL no sea accounts.google.com), da 5 s de margen para que se escriban y cierra guardando
+el perfil. No toca nada de la pagina. Sale 0 con sesion, 1 sin sesion/timeout, 2 si el navegador no abre.
+"""
+import argparse
+import sys
+import time
+
+sys.path.insert(0, __file__.rsplit("scripts", 1)[0] + "scripts")
+from flow import _comun as C  # noqa: E402
+
+TIMEOUT_S = 15 * 60
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--camoufox", action="store_true")
+    ap.add_argument("--verificar", action="store_true")
+    ap.add_argument("--timeout", type=int, default=TIMEOUT_S)
+    a = ap.parse_args()
+
+    if not a.camoufox and not C.chrome_instalado():
+        print("Chrome del sistema no esta instalado: uso el Chromium de playwright "
+              "(si falta: python -m playwright install chromium) o reintenta con --camoufox.")
+    try:
+        cx = C.abrir(camoufox=a.camoufox)
+    except Exception as e:
+        print(f"No pude abrir el navegador: {e}")
+        print("Probar: --camoufox  |  python -m playwright install chromium")
+        return 2
+    try:
+        pg = C.pagina(cx.ctx)
+        pg.goto(C.URL_FLOW, wait_until="domcontentloaded")
+        if a.verificar:
+            time.sleep(4)
+            ok = C.tiene_sesion(cx.ctx)
+            print("SESION: " + ("si" if ok else "NO"))
+            return 0 if ok else 1
+        print("Chrome abierto en Flow. Inicia sesion con tu cuenta de Google (tenes 15 min). "
+              "Cuando entres, esto se cierra solo.")
+        t0 = time.time()
+        while time.time() - t0 < a.timeout:
+            time.sleep(3)
+            try:
+                url = pg.url
+            except Exception:
+                # el usuario cerro la ventana: ver si alcanzo a loguearse
+                break
+            if "accounts.google.com" not in url and C.tiene_sesion(cx.ctx):
+                time.sleep(5)  # margen para que Chrome escriba las cookies al perfil
+                print("Sesion detectada. Perfil guardado en", C.PERFIL_CAMOUFOX if a.camoufox else C.PERFIL_CHROME)
+                return 0
+        ok = C.tiene_sesion(cx.ctx)
+        print("SESION: " + ("si" if ok else "NO (timeout o ventana cerrada)"))
+        return 0 if ok else 1
+    finally:
+        cx.cerrar()
+
+
+if __name__ == "__main__":
+    sys.exit(main())

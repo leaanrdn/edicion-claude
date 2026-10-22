@@ -1,0 +1,8 @@
+{
+ "etapa": "A",
+ "candidato": "minicpmv45",
+ "fecha": "2026-10-14",
+ "estado": "ok",
+ "motivo": "smoke: el servidor cargó el GGUF+mmproj y respondió (--prueba)",
+ "gb_disco": 5.7
+}

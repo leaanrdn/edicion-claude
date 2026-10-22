@@ -1,0 +1,11 @@
+{
+ "fecha": "21-10",
+ "quien": "Leandro",
+ "cita": "quiero que no hagas REVELA. quiero que hagas uno distinto que sea lo mismo que hace REVELA pero no opacidad progresiva, sino dura/seco.",
+ "reglas_archivo": "reglas/SUBS-CARTELES-OVERLAYS.md",
+ "reglas_seccion": "## Subtítulo SIN estándar: se varía por video (20-10)",
+ "reglas_texto": "⛔⛔ (21-10, Leandro) REVELA (cada palabra aparece con opacidad PROGRESIVA) NO se usa más. En su lugar va REVELA SECO: la misma mecánica (las palabras del renglón van apareciendo a medida que se dicen) pero cada palabra entra DURA/SECA, sin fundido de opacidad. Animaciones válidas del sub: APERTURA · PALABRA · REVELA SECO. (Leandro 21-10: «quiero que no hagas REVELA… lo mismo que hace REVELA pero no opacidad progresiva, sino dura/seco»)",
+ "skills": ["renovacion"],
+ "skill_texto": "(21-10, Leandro) REVELA (fundido) NO va más → REVELA SECO (misma mecánica, cada palabra entra dura, sin opacidad progresiva).",
+ "recordatorio": "Sub: REVELA (fundido) NO va más → REVELA SECO, palabras entran duras (Leandro 21-10)."
+}

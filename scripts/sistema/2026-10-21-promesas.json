@@ -1,0 +1,11 @@
+{
+  "fecha": "21-10",
+  "quien": "Leandro",
+  "cita": "a ese tipo de cosas llamalas 'PROMESAS', no es PENDIENTE, es una tarea que se prometió hacerse en tal momento",
+  "reglas_archivo": "reglas/SISTEMA-Y-PROTOCOLO.md",
+  "reglas_seccion": "## Vocabulario de Leandro",
+  "reglas_texto": "(21-10) «PROMESA» = tarea que se prometió hacer en un MOMENTO dado (con gatillo: «después de entregar la tanda», «en la próxima renovada»). NO es «PENDIENTE» (lo que espera sin momento fijo). Viven en `PROMESAS.md` (raíz de EdicionClaude): qué · gatillo · estado. Al abrir sesión y al cerrar una tanda se mira qué gatillos se cumplieron y se avisa/cumple; al decir «después hacemos X» se anota ahí en el momento. (Leandro 21-10: «a ese tipo de cosas llamalas 'PROMESAS', no es PENDIENTE, es una tarea que se prometió hacerse en tal momento»)",
+  "skills": ["renovacion"],
+  "skill_texto": "21-10 Leandro: lo que se prometió hacer en un momento dado («después de entregar», «en la próxima renovada») = PROMESA, no PENDIENTE → `PROMESAS.md` (qué · gatillo · estado). Al cerrar la tanda, mirar qué promesas se gatillaron.",
+  "recordatorio": "«PROMESA» (21-10) = tarea prometida para un momento dado → `PROMESAS.md`; al cerrar una tanda, mirar qué gatillos se cumplieron. No llamarla «pendiente»."
+}

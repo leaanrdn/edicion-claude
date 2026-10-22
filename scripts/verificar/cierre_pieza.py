@@ -1,0 +1,1170 @@
+# -*- coding: utf-8 -*-
+"""cierre_pieza.py — UN comando, TODOS los controles de cierre de una pieza ya editada.
+
+    python scripts/verificar/cierre_pieza.py <TANDA> <pieza>
+    python editar.py <TANDA> <pieza> --solo cierre        (mismo control, desde el orquestador)
+
+⛔ POR QUÉ EXISTE (auditoría 27-09): los agentes venían corriendo los controles de cierre UNO POR
+UNO, a mano, copiando invocaciones de memoria — R67-c4 corrió 29 pasos de control (~10,7 M tokens),
+FOUNDER 38 (~10 M), y en sesiones anteriores se saltaba alguno sin que nadie lo notara (el defecto
+se rompe en silencio: nadie mira frames, así que sólo un gate en texto lo agarra). Un solo comando
+que corre TODO y muestra SÓLO lo rojo (+1 línea de resumen por control) es ~90 % menos pasos y
+saltearse un control deja de ser una opción — no hay «uno por uno» que saltear.
+
+QUÉ CORRE (en este orden; cada uno es la MISMA invocación que usa `editar.py` o el runbook — no se
+reinventa ninguna):
+  1. qa_cortes.py                              (vía cmds_pieza("qa_build",…): 0 muerde / 0 chasquido)
+  2. aire_bloques.py [--vo]                    (la costura; --vo si hay storyboard.json = VO/b-roll)
+  · qa_orden_bloques.py / qa_subs_guion.py     (bonus: los trae la MISMA llamada a qa_build)
+  3. qa_contraste_render.py                    (vía cmds_pieza("qa_subs",…))
+  4. subs_vs_guion.py                          (el .ass QUEMADO contra los bloques)
+  5. freezedetect −60dB/d=1.0 sobre el ENTREGABLE (el umbral que de hecho usan los agentes al cerrar
+     un a-roll — R67 `_HISTORIAL.md`: «freezedetect 0 a −60dB/1s», «a −60dB/d=1.0 (más estándar) →
+     0» — NO el `d=0.1` de `build_av.py`, que es interno de ESE script para cazar el clon de 1-2
+     cuadros de `zoompan` en un packshot fijo: sobre a-roll normal, `d=0.1` marca CADA micro-pausa
+     natural de la fuente Veo como «congelado» — R66-c5, 9 «freezes» de 0,10-0,17 s en el medio de
+     un solo take hablado, ya presentes en `av_nosubs.mp4` (antes de subs/fx): no es un defecto de
+     la edición, es la fuente. Medido: a `d=1.0` las 5 piezas de validación (R67 c2-c4, R65-c5,
+     R66-c5) dan 0; a `d=0.1` sólo c2 da 0 y las otras 4 tiran de 3 a 13 — IMPREVISTOS.md §1) +
+     `ver_freeze.py` si el timeline declara una `pausa` (ésa sí a `d` chico: mide que la pausa
+     DECLARADA dure lo declarado, no barre el resto del video)
+  6. cuadro_intruso.py --luz <cortes del timeline>   (mismos tiempos que usa `fx_pass` para la luz)
+  7. capa_vs_persona.py — CARTEL (final_txt.mp4 vs final.mp4, ventana de `cartel_opts`)
+  8. capa_vs_persona.py — INSERTS (av_nosubs.mp4 vs av_nosubs_preinsert.mp4, si existe)
+  9. sub_vs_cabeza_pip.py                      (si hay `<pieza>/pip/`, formato FOUNDER)
+  9b. pausas_audio.py --en <cambios de modo>   (si `edit/compose.json` trae `fondos[].modo`: el PIP
+      croma sólo puede cambiar de modo en una minipausa/recorte — Leandro 27-09; rojo si algún
+      cambio cae «EN PLENA VOZ»)
+  10. qa_caption_face.py / qa_final_video.py / cortes_al_compas.py  (vía cmds_pieza("qa_final",…);
+      `cortes_al_compas` en rojo se imprime ACEPTADO — decisión de Leandro 27-09, nunca cuenta)
+  11. tamano_texto.py <entregable> <referencia>  (04-10: texto ≥ 85 % del de SU referencia + piso de lectura; OCR
+      local con `.venv-voz`; sólo si la pieza tiene referencia — la resuelve `cartel_auto.referencia`)
+  12. coherencia.py <T> <p>                     (si existe: rc 0 verde · 1 rojo «⚠ …» · 2 no aplica)
+
+⛔ NO mira frames (Leandro 27-09): todo se mide en texto — transcripciones, gates, cajas medidas,
+freezedetect. Un hecho visual sin gate queda fuera de este script (se dice, no se inventa).
+
+DECLARADOS: un control en rojo se busca en `_edicion.json` y `_SIGUIENTE-SESION.md` de la tanda
+(«la cola») por una línea que diga ACEPTAD… y mencione la pieza + una palabra del control (p. ej.
+«costura» para `aire_bloques`). Si aparece, el control pasa a ACEPTADO citando esa línea. Si no
+aparece, se imprime ROJO con la nota «¿declarado en la cola?» — nunca se inventa una aceptación.
+
+Salida: una tabla de 1 línea por control (estado + resumen) y, debajo, sólo las líneas rojas de
+cada control que quedó en rojo de verdad. Sale 1 si algún control real quedó en rojo.
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+EDIC = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(EDIC))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import editar  # noqa: E402  ⛔ se REUSA cmds_pieza/Cfg/rutas: no se reinventa la invocación
+
+sys.stdout.reconfigure(encoding="utf-8")
+ENV = {**os.environ, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"}
+
+# ── líneas que importan cuando un control quedó ROJO (el detalle) y cuando quedó VERDE (el resumen)
+PROBLEMA = re.compile(
+    r"!!|⚠⚠|ROJO\b|MUERDE|CHASQUIDO|CUADRO INTRUSO|CONGELADO|CON DEFECTO|choques?\b|"
+    r"\bPEGADO\b|\bLARGO\b|CAPTION SOBRE|piden más sombra|faltan?\b", re.I)
+CONTEXTO = re.compile(
+    r"cabezas justas|fuera de banda|palabras de guión|en banda \d|intruso\(s\)|"
+    r"congelados medidos|holgura|peor holgura|contraste núcleo|takes ·|instrumento:|"
+    r"pieza\(s\) piden", re.I)
+VERDE = re.compile(
+    r"^\s*(OK\b|verde\s*—|TODO (EN ORDEN|LIMPIO)|.*en verde$|.*el sub dice el guión.*|"
+    r".*ning[uú]n caption.*|.*limpio\b.*|.*ok tal cual.*|.*costuras en verde.*)", re.I)
+
+# palabra(s) que tiene que traer la línea «ACEPTAD…» de la cola para que cuente como ESTE control
+KEYWORDS = {
+    "qa_cortes": ["corte", "muerde", "chasquido"],
+    "aire_bloques": ["costura", "hueco", "cabeza", "aire"],
+    "qa_orden_bloques": ["orden"],
+    "qa_subs_guion": ["subs", "guion", "guión"],
+    "qa_contraste_render": ["contraste", "sombra", "silueta"],
+    "subs_vs_guion": ["sub", "subtítulo", "subtitulo"],
+    "freezedetect": ["freeze", "congelado"],
+    "ver_freeze": ["freeze", "congelado", "pausa"],
+    "cuadro_intruso": ["cuadro", "intruso"],
+    "capa_vs_persona(cartel)": ["cartel"],
+    "capa_vs_persona(inserts)": ["insert"],
+    "sub_vs_cabeza_pip": ["pip", "sub"],
+    "qa_final_video": ["corte", "relleno", "duplicad"],
+    "qa_caption_face": ["caption"],
+    "cortes_al_compas": ["compas", "beat"],
+    "pausas_audio(pip)": ["pausa", "pip", "minipausa"],
+    "tamano_texto": ["tamaño", "tamano", "letra", "legib"],
+    "coherencia": ["coherencia", "lectura"],
+}
+# ⛔⛔ gates NO declarables (CLAUDE.md «Gates NO declarables del cierre»): rojo = no se entrega, ninguna línea «aceptado» vale
+NO_DECLARABLES = {"costura_degrade", "texto_vs_cara_final", "bordes_broll", "parche_integridad", "broll_vs_reglas",
+                  "subs_vs_guion", "cuadro_intruso", "micro_plano", "sub_vs_cabeza_pip", "broll_reuso_founder",
+                  "karaoke_vs_kbold", "sub_vs_texto", "cards_presentes", "ocultar_sub_huerfano",
+                  "huecos_broll",                # 21-10 (Leandro, FOUNDER): cada 3 s de a-roll full pasa algo (huecos_broll.py)
+                  "huecos_broll_4s",             # 21-10 (Leandro, FOUNDER-CUERPO-*): Gonza en a-roll full nunca > ~4 s seguidos (--legacy --max 4.0)
+                  "aroll_escala",                # 21-10 (Leandro, H36 ad1): a-roll JAMAS achicado / borde blureado
+                  "texto_min_vs_sub",            # 21-10 (Leandro): ningún texto (ASS/cartel/preset) con letra menor que el subtítulo
+                  "cartel_centro_hueco",         # 21-10 (Leandro): cartel centro-centro del hueco entre y=0 y el pelo (±12 px)
+                  "cartel_lado_aire",            # 22-10 (Leandro, CLAVE): el cartel del lado de la cabeza con MÁS aire (arriba 0→pelo vs abajo mentón→1460)
+                  "cartel_max_renglones",       # 21-10 (Leandro): ningún cartel de 4+ renglones (máx. 3, contados tras el wrap)
+                  "interlineado_cartel",        # 22-10 (Leandro, H46 ad9-v3): renglones del cartel JUNTOS (hueco <= 1,1 x letra base)
+                  "cartel_hook_una_altura"}    # 16-10 (Leandro, R75-H19 ad5): el cartel del hook en UNA sola altura      # 15-10 (Leandro, H35, 2.ª vez): CERO cuadros con subtítulo mientras hay texto/preset
+VENV_VOZ = EDIC / ".venv-voz" / "Scripts" / "python.exe"
+
+# ⭐ 11-10 (Leandro: «en el mientras haces cada tarea, lo identifiques y lo hagas bien al tiro»; medido: 86/93 piezas
+# con rojo en el 1.er cierre, ~10 cierres por pieza). `--etapa` corre, ANTES del render siguiente, los controles del
+# cierre cuya entrada ya existe, sobre el archivo INTERMEDIO (lo llama `editar.py` vía `etapa_pieza.py`):
+#   av    → antes de `subs`: sobre edit/av_nosubs.mp4 (lo que dice, cortes, b-roll, pip) — ya compuesto (split/verde)
+#   texto → antes de `fx`:   sobre final_txt.mp4 (o final.mp4): subs, cartel, texto sobre caras
+# Los mismos scripts, mismos umbrales, mismos DECLARADOS. El cierre completo (sin `--etapa`) no cambia.
+ETAPAS = {
+    "av": {"freezedetect", "cuadro_intruso", "capa_vs_persona(inserts)", "pausas_audio(pip)", "qa_final_video",
+           "coherencia", "costura_degrade", "bordes_broll", "micro_plano", "voz_escondida", "broll_reuso_founder",
+           "broll_3s", "tramos_minipausa", "aroll_escala", "huecos_broll", "huecos_broll_4s"},
+    "texto": {"karaoke_vs_kbold", "capa_vs_persona(cartel)", "sub_vs_cabeza_pip", "qa_caption_face", "tamano_texto",
+              "texto_vs_cara_final", "preset_abajo_mayus", "sub_un_renglon", "sub_vs_texto",
+              "cartel_hook_una_altura", "ocultar_sub_huerfano", "texto_min_vs_sub", "cartel_max_renglones",
+              "interlineado_cartel"},
+}
+# controles que aceptan `--video <mp4>` (con `<T> <pieza>`) para medir el intermedio en vez del entregable
+CON_VIDEO = {"costura_degrade", "bordes_broll", "micro_plano", "voz_escondida"}
+
+
+def video_de_etapa(edit, etapa):
+    """El archivo que la etapa mide: el MISMO que consume el render siguiente (fx parte de final_txt si existe)."""
+    if etapa == "av":
+        return edit / "av_nosubs.mp4"
+    txt = edit / "final_txt.mp4"
+    return txt if txt.exists() else edit / "final.mp4"
+
+
+def firma_etapa(tanda, folder, etapa, vid):
+    """Huella de TODO lo que una etapa lee: si no cambió desde la última corrida VERDE, no se repite (ahorro en
+    correcciones `--desde subs/fx`). Entradas (tamaño+mtime), la config de la pieza, la cola (declarados) y los
+    scripts de control (un gate nuevo o cambiado invalida la huella)."""
+    import hashlib
+    e = tanda / folder / "edit"
+    fs = [vid, e / "av_nosubs.mp4", e / "final.mp4", e / "final_txt.mp4", e / "timeline.json", e / "split.json",
+          e / "compose.json", e / "job.json", e / "master.ass", e / "_remotion" / "props.json",
+          e / "storyboard.json", tanda / folder / "storyboard.json", tanda / "_SIGUIENTE-SESION.md",
+          e / "_texto_cara_vistos.json", e / "_voz_escondida_vistos.json", e / "rojos_entrega.json"]
+    partes = [etapa]
+    for f in fs:
+        try:
+            st = f.stat()
+            partes.append(f"{f.name}:{st.st_size}:{st.st_mtime_ns}")
+        except OSError:
+            partes.append(f"{f.name}:-")
+    try:
+        ed = json.loads((tanda / "_edicion.json").read_text(encoding="utf-8"))
+        partes.append(json.dumps([ed.get(folder), ed.get("_default")], sort_keys=True, ensure_ascii=False))
+    except Exception:
+        partes.append("ed:-")
+    for d in (EDIC / "scripts" / "verificar", EDIC / "scripts" / "watcher", EDIC / "scripts" / "banco"):
+        partes.append(str(max((p.stat().st_mtime_ns for p in d.glob("*.py")), default=0)))
+    return hashlib.md5("|".join(partes).encode("utf-8")).hexdigest()[:16]
+
+
+def ref_de_pieza(tanda, folder, ref_winner=None):
+    """El video de la REFERENCIA de la pieza, como lo resuelve `cartel_auto.py` (se importa su función:
+    `_referencias/_musica.json` `mapa` → `estructura_referencia.winner_de`). Sin referencia → None."""
+    try:
+        sys.path.insert(0, str(EDIC / "scripts" / "componer"))
+        import cartel_auto  # noqa: E402
+        f = cartel_auto.referencia(tanda, folder, None)
+        if f:
+            return Path(f)
+    except BaseException:  # noqa: BLE001  (cartel_auto puede hacer sys.exit si algo no está)
+        pass
+    if ref_winner:
+        f = tanda / "_referencias" / f"{ref_winner}.mp4"
+        if f.exists():
+            return f
+    return None
+
+
+def control_tamano(tanda, folder, pieza_nombre, ent, logdir, ref_winner=None, ignorar=None, extra=None):
+    """⛔ 04-10 (Leandro: «poco legibles»): el TAMAÑO del texto del entregable ≥ 85 % del de SU referencia y sobre el
+    piso de lectura — `tamano_texto.py` (OCR local con `.venv-voz`, sin Claude ni Gemini). Sólo con referencia.
+    Texto de FONDO que no es de edición (lámina del consultorio de R68-ad5: «INFLAMACIÓN DEL NERVIO AUDITIVO» da
+    rojo por piso de lectura) → `"tamano_ignorar": "inflamacion|vestibular"` en la pieza (`--ignorar`).
+    Declarable: `"_cierre_tamano": "<pieza> tamano_texto aceptado (…)"` en `_edicion.json`."""
+    label = "tamano_texto"
+    ref = ref_de_pieza(tanda, folder, ref_winner)
+    if not ref:
+        return R(label, "SIN DATOS", "la pieza no tiene referencia (`_musica.json` mapa / winner_de)")
+    if not VENV_VOZ.exists():
+        return R(label, "SIN DATOS", f"falta {VENV_VOZ} (OCR RapidOCR)")
+    print(f"\n-- {label}  (contra {ref.name}, OCR local)")
+    c = [VENV_VOZ, EDIC / "scripts" / "verificar" / "tamano_texto.py", ent, ref]
+    if ignorar:
+        c += ["--ignorar", str(ignorar)]
+    c += list(extra or [])
+    rc, texto = correr(c, label, logdir=logdir)
+    return evaluar(tanda, folder, pieza_nombre, label, rc, texto, logdir)
+
+
+def control_coherencia(tanda, folder, pieza_nombre, logdir, video=None):
+    """La LECTURA DE COHERENCIA del entregable (Leandro 30-09) en local: `coherencia.py <T> <p>` — contrato: rc 0
+    verde · rc 1 rojo con líneas «⚠ …» · rc 2 no aplica. Si el script todavía no existe, se saltea con aviso."""
+    label = "coherencia"
+    script = EDIC / "scripts" / "verificar" / "coherencia.py"
+    if not script.exists():
+        print(f"\n-- {label}  ⚠ {script.name} todavía no existe — se saltea")
+        return R(label, "SIN DATOS", "scripts/verificar/coherencia.py todavía no existe")
+    print(f"\n-- {label}")
+    rc, texto = correr([sys.executable, script, str(tanda), folder] + (["--video", str(video)] if video else []),
+                       label, logdir=logdir)
+    if rc == 2:
+        return R(label, "SIN DATOS", resumen_de(texto, 0) or "no aplica")
+    r = evaluar(tanda, folder, pieza_nombre, label, rc, texto, logdir)
+    if r.estado == "ROJO":
+        avisos = [l.strip() for l in texto.splitlines() if l.strip().startswith("⚠")]
+        r.rojas = (avisos[:25] or r.rojas)
+    return r
+
+
+def _nums(l):
+    return [float(x) for x in re.findall(r"\d+(?:\.\d+)?", l)]
+
+
+def _igual_aceptada(linea, acept, tol=0.034):
+    """Misma línea roja que una aceptada: mismo esqueleto de texto y cada número a ±1 cuadro (0,034 s)."""
+    a, b = _nums(linea), _nums(acept)
+    if len(a) != len(b) or re.sub(r"[\d.]+", "#", linea) != re.sub(r"[\d.]+", "#", acept):
+        return False
+    return all(abs(x - y) <= tol for x, y in zip(a, b))
+
+
+def rojo_aceptado_en_entrega(edir, label, texto):
+    """11-10: `edit/rojos_entrega.json` = {gate: {"lineas": ["!! MICRO-PLANO 17.692-17.700 = …", …], "nota": …}} lo que se
+    ACEPTÓ en la entrega de ESTA pieza (Leandro). Sólo lo usan las ETAPAS. Devuelve la cantidad aceptada si TODAS las
+    líneas «!!» actuales del gate están en el registro (±1 cuadro); si hay una nueva/distinta → None (sigue ROJO)."""
+    try:
+        reg = json.loads((edir / "rojos_entrega.json").read_text(encoding="utf-8")).get(label) or {}
+    except Exception:
+        return None
+    acep = [l.strip().lstrip("!").strip() for l in (reg.get("lineas") or [])]
+    act = [l.strip().lstrip("!").strip() for l in texto.splitlines() if l.strip().startswith("!!")]
+    if not act or not acep:
+        return None
+    return len(act) if all(any(_igual_aceptada(l, a) for a in acep) for l in act) else None
+
+
+class R:
+    """Un control ya corrido: label, estado (OK/ROJO/ACEPTADO/SIN DATOS), resumen, líneas rojas."""
+
+    def __init__(self, label, estado, resumen, rojas=None, cmd=None):
+        self.label, self.estado, self.resumen = label, estado, resumen
+        self.rojas = rojas or []
+        self.cmd = cmd
+
+
+def resumen_de(texto, rc):
+    lineas = [l for l in texto.splitlines() if l.strip()]
+    if rc == 0:
+        for l in reversed(lineas):
+            if VERDE.search(l):
+                return l.strip()[:160]
+        return (lineas[-1].strip()[:160] if lineas else "(sin salida)")
+    for l in reversed(lineas):
+        if PROBLEMA.search(l) or CONTEXTO.search(l):
+            return l.strip()[:160]
+    return (lineas[-1].strip()[:160] if lineas else f"(sin salida, rc={rc})")
+
+
+def rojas_de(texto):
+    out, vistas = [], set()
+    for l in texto.splitlines():
+        l = l.strip()
+        if not l or l in vistas:
+            continue
+        if PROBLEMA.search(l) or CONTEXTO.search(l):
+            out.append(l)
+            vistas.add(l)
+    if len(out) > 25:
+        out = out[:25] + [f"… {len(out) - 25} línea(s) roja(s) más — ver el log"]
+    return out
+
+
+# «declarado» = «aceptad…» o «falso positivo» (misma idea: ya se miró y se dejó así) PEGADO al
+# control — la cola de Leandro suele apilar varios gates en la MISMA línea («gates verdes salvo
+# `cortes_al_compas` (aceptado) y `qa_contraste_render` SIN MEDIR … (falso positivo)»): buscar el
+# disparador EN CUALQUIER PARTE de la línea confundía cortes_al_compas con qa_contraste_render
+# (R67-c3, medido en la validación de este script). El control tiene que nombrarse en la ventana
+# INMEDIATA ANTES del disparador — así es como se escribe siempre («‹gate› (aceptado)», «‹gate›
+# … (falso positivo)»), nunca al revés.
+DISPARADOR = re.compile(r"aceptad\w*|falsos?\s+positivos?", re.I)
+VENTANA_DECLARADO = 55
+# ✅ 04-10 (R68-ad2): la ventana de 55 caracteres aceptaba `aire_bloques` por «aire 35/35 · … qa_cortes/orden
+# ACEPTADOS» (otro gate) y `qa_cortes` por «`cortes_al_compas` aceptado» (la palabra «corte» DENTRO del nombre de
+# otro gate). Ahora, leyendo hacia ATRÁS desde el disparador (dentro de los 55 caracteres):
+#   · el NOMBRE de este gate (`qa_contraste_render` SIN MEDIR … (falso positivo)) cuenta a cualquier distancia;
+#   · una palabra clave suelta («costura», «corte») cuenta sólo a ≤ PALABRAS_DECLARADO palabras;
+#   · el nombre de OTRO gate corta la búsqueda, salvo que sea una lista («qa_cortes (corte) y qa_orden_bloques
+#     (orden) ACEPTADO», «`qa_cortes`/`qa_orden_bloques` ACEPTADO», «qa_cortes, qa_orden_bloques aceptados»).
+PALABRAS_DECLARADO = 4
+IDENT_GATE = re.compile(r"[a-z0-9]+(?:_[a-z0-9]+)+")
+COORDINA = {"y", "e", "o", "and"}
+PIEZA_ID = re.compile(r"\b(ad[a-z]*\d+|adh\d+|lejo\d+|c\d+)\b")
+
+
+def _nombra_control(pre, label, kws):
+    """¿El texto inmediatamente antes del disparador nombra ESTE control? (ver arriba)"""
+    items = [(r, r.strip("`«»\"'()[]{}.,;:·—–-…*|")) for r in pre.split()]
+    items = [(r, t) for r, t in items if re.search(r"\w", t)]
+    base = label.split("(")[0].lower()
+    n = len(items)
+    for i in range(n - 1, -1, -1):
+        r, t = items[i]
+        ids = IDENT_GATE.findall(t)
+        if ids:
+            if base in ids:
+                if "(" not in label or any(k.lower() in t for k in kws):
+                    return True                 # «capa_vs_persona(cartel)» exige además el calificador
+                continue
+            prev = items[i - 1] if i > 0 else None
+            if prev and (prev[1] in COORDINA or prev[0].endswith(",") or IDENT_GATE.findall(prev[1])):
+                continue                        # lista de gates: el de más atrás puede ser éste
+            return False                        # nombra OTRO gate: lo de antes no es de éste
+        if n - i <= PALABRAS_DECLARADO and any(k.lower() in t for k in kws):
+            return True
+    return False
+
+
+def buscar_declarado(tanda_dir, folder, pieza_nombre, label):
+    """¿Hay, en `_edicion.json`/`_SIGUIENTE-SESION.md`, un «aceptado»/«falso positivo» con el
+    NOMBRE DE ESTE CONTROL justo antes, en una línea que además mencione esta pieza? Devuelve
+    (archivo, línea) o None. NUNCA inventa: si no aparece pegado al control, no cuenta."""
+    # ⛔ 12-10: los gates NO declarables de CLAUDE.md NUNCA se aceptan por una línea «aceptado»
+    # (texto_vs_cara_final sólo cierra con `--visto` firmado en `_texto_cara_vistos.json`, que lo deja en rc 0).
+    if label.split("(")[0] in NO_DECLARABLES:
+        return None
+    kws = KEYWORDS.get(label, [])
+    objetivos = {folder.lower(), (pieza_nombre or "").lower()}
+    for fn in ("_edicion.json", "_SIGUIENTE-SESION.md"):
+        p = tanda_dir / fn
+        if not p.exists():
+            continue
+        try:
+            texto = p.read_text(encoding="utf-8", errors="replace")
+        except Exception:
+            continue
+        for linea in texto.splitlines():
+            low = linea.lower()
+            if not any(re.search(rf"\b{re.escape(o)}\b", low) for o in objetivos if o):
+                continue
+            for m in DISPARADOR.finditer(low):
+                pre = low[max(0, m.start() - VENTANA_DECLARADO):m.start()]
+                # ⛔ 30-09 (R2-GON ad7): «ad1 cuadro intruso aceptado … ad2-ad7 PENDIENTES» aceptaba ad7 porque la
+                # línea NOMBRA ad7 en otro lado. La pieza nombrada MÁS CERCA antes del «aceptado» tiene que ser ésta.
+                ids = PIEZA_ID.findall(low[:m.start()])
+                if ids and ids[-1] not in objetivos:
+                    continue
+                # ⛔ 12-10: un gate SIN keywords antes quedaba aceptado con cualquier «aceptado» que nombrara la
+                # pieza. Ahora el NOMBRE del control (o su `_cierre_<control>`) tiene que estar pegado al disparador.
+                if _nombra_control(pre, label, kws):
+                    return fn, linea.strip()
+    return None
+
+
+def _ejecutar(argv, label, cwd=None):
+    """Corre UN control (subprocess) y devuelve (rc, texto). Es lo único que se paraleliza."""
+    # 19-10 (H40 ad1: `texto_vs_cara_final` se colgó ~1 h, python hijo de 3,6 GB sin avanzar y el candado impedía re-correr):
+    # tope por control (default 25 min; env CIERRE_TIMEOUT_S). Vencido = el hijo se mata (árbol) y el control queda ROJO «COLGADO».
+    _tope = float(os.environ.get("CIERRE_TIMEOUT_S", "1500"))
+    # (20-10, velocidad) Popen + taskkill /T: `subprocess.run(timeout=)` mata sólo el launcher del venv y deja al python hijo
+    # vivo reteniendo VRAM (exp4). Misma salida (stdout+stderr, rc) que antes.
+    p = subprocess.Popen([str(a) for a in argv], env=ENV, cwd=str(cwd or EDIC), stdout=subprocess.PIPE,
+                         stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace")
+    try:
+        _out, _err = p.communicate(timeout=_tope)
+        return p.returncode, (_out or "") + (_err or "")
+    except subprocess.TimeoutExpired:
+        try:
+            subprocess.run(["taskkill", "/F", "/T", "/PID", str(p.pid)], capture_output=True,
+                           creationflags=0x08000000, timeout=60)
+        except Exception:
+            p.kill()
+        try:
+            _o, _ = p.communicate(timeout=30)
+        except Exception:
+            _o = ""
+        return 124, f"!! COLGADO: {label} superó {_tope:.0f} s y se canceló (rc 124). Re-correr `--solo cierre`; si se repite, medir a mano.\n{_o}"
+
+
+# ⭐ 20-10 (PLAYGROUND velocidad): los controles son independientes → se lanzan EN PARALELO sin tocar la salida.
+# Dos pasadas sobre el MISMO main: (colectar) correr() sólo anota cada subprocess y devuelve un OK falso, sin imprimir;
+# se ejecutan todos en paralelo (los de GPU/Whisper/OCR en UN carril serie, en su orden original); (repetir) el main
+# real vuelve a correr y correr() devuelve el resultado guardado → tabla, logs y orden idénticos. `CIERRE_SERIE=1` = como antes.
+_MODO = "serie"          # serie | colectar | repetir
+_TRABAJOS = {}           # clave -> (argv, label, cwd)   (en orden de aparición)
+_CACHE_RES = {}          # clave -> (rc, texto)
+GPU_SCRIPTS = {"coherencia.py", "qa_final_video.py", "voz_escondida.py", "tamano_texto.py", "texto_vs_cara_final.py"}
+
+
+def _clave(argv, label, cwd):
+    return (label, tuple(str(a) for a in argv), str(cwd or ""))
+
+
+def correr(argv, label, cwd=None, logdir=None):
+    k = _clave(argv, label, cwd)
+    if _MODO == "colectar":
+        _TRABAJOS.setdefault(k, (argv, label, cwd))
+        return 0, ""
+    print(f"   $ {' '.join(str(a) for a in argv)}")
+    rc_, texto = _CACHE_RES.pop(k, None) or _ejecutar(argv, label, cwd)
+    if logdir is not None:
+        try:
+            logdir.mkdir(parents=True, exist_ok=True)
+            (logdir / f"{label}.log").write_text(f"$ {' '.join(str(a) for a in argv)}\n\n{texto}",
+                                                 encoding="utf-8")
+            if _MODO == "repetir":
+                # la pasada «repetir» escribe todos los logs en milisegundos: mtime estrictamente creciente en el orden del
+                # main (el de la serie), para que diagnostico_rojo (ordena por mtime) elija el mismo «primer rojo»
+                import time as _t
+                _m = max(_t.time(), _ULT_LOG[0] + 0.05)
+                _ULT_LOG[0] = _m
+                os.utime(logdir / f"{label}.log", (_m, _m))
+        except Exception:
+            pass
+    return rc_, texto
+
+
+def _commit_pct():
+    try:
+        import ctypes
+
+        class MS(ctypes.Structure):
+            _fields_ = [("l", ctypes.c_ulong), ("m", ctypes.c_ulong)] + [(n, ctypes.c_ulonglong) for n in
+                                                                          ("tf", "af", "tp", "ap", "tv", "av", "ae")]
+        m = MS()
+        m.l = ctypes.sizeof(MS)
+        ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m))
+        return 100.0 * (m.tp - m.ap) / m.tp if m.tp else 0.0
+    except Exception:
+        return 0.0
+
+
+_OOM = []                # claves que murieron por falta de VRAM en el paralelo
+_ULT_LOG = [0.0]         # último mtime fijado a un .log (pasada «repetir»)
+
+
+def _es_oom(texto):
+    t = (texto or "").lower()
+    return "out of memory" in t or "cuda error" in t
+
+
+def _es_vision(argv):
+    return any(Path(str(a)).name in ("tamano_texto.py", "texto_vs_cara_final.py") for a in argv)
+
+
+def _es_gpu(argv):
+    for a in argv:
+        if Path(str(a)).name in GPU_SCRIPTS:
+            return True
+    return False
+
+
+def _ejecutar_paralelo(n):
+    """Ejecuta _TRABAJOS: GPU/Whisper/OCR en 1 carril serie (orden original), el resto en un pool de `n` hilos."""
+    import threading
+    import time
+    from concurrent.futures import ThreadPoolExecutor
+    tope_ram = float(os.environ.get("CIERRE_RAM_MAX", "85"))
+
+    def uno(k):
+        argv, label, cwd = _TRABAJOS[k]
+        t0 = time.time()
+        while _commit_pct() >= tope_ram and time.time() - t0 < 300:    # respeta el tope de RAM (espera ≤5 min)
+            time.sleep(3)
+        _t1 = time.time()
+        _CACHE_RES[k] = _ejecutar(argv, label, cwd)
+        _r = _CACHE_RES[k]
+        if _r[0] != 0 and _es_oom(_r[1]):     # falso rojo por VRAM compartida: se re-corre en serie al final
+            _OOM.append(k)
+        _tf = os.environ.get("CIERRE_TIEMPOS")      # diagnóstico opcional: archivo donde se anota inicio/duración de cada control
+        if _tf:
+            with open(_tf, "a", encoding="utf-8") as _f:
+                _f.write(f"{label}\tinicio+{_t1 - _T0[0]:.1f}\tdur {time.time() - _t1:.1f}\n")
+
+    _T0 = [time.time()]
+    claves = list(_TRABAJOS)
+    gpu = [k for k in claves if _es_gpu(_TRABAJOS[k][0])]
+    resto = [k for k in claves if k not in gpu]
+    # 2 carriles (cada uno SERIE): Whisper (turno `whisper` de gpu_lock) y visión (OCR/YuNet, fuera del candado). Nunca dos
+    # Whisper ni dos de visión a la vez. `CIERRE_UN_CARRIL=1` = todos los de GPU en uno solo.
+    if os.environ.get("CIERRE_UN_CARRIL") == "1":
+        carriles = [gpu]
+    else:
+        carriles = [[k for k in gpu if not _es_vision(_TRABAJOS[k][0])], [k for k in gpu if _es_vision(_TRABAJOS[k][0])]]
+    hilos = [threading.Thread(target=lambda c=c: [uno(k) for k in c], daemon=True) for c in carriles if c]
+    for th in hilos:
+        th.start()
+    with ThreadPoolExecutor(max_workers=max(1, n)) as ex:
+        list(ex.map(uno, resto))
+    for th in hilos:
+        th.join()
+    # OOM de CUDA por competir por la VRAM con el otro carril: ya sin nadie más, UNA repetición en serie (como la base)
+    for k in list(_OOM):
+        argv, label, cwd = _TRABAJOS[k]
+        print(f"   (OOM de VRAM en {label} dentro del paralelo: se re-corre en serie)", file=sys.stderr)
+        _CACHE_RES[k] = _ejecutar(argv, label, cwd)
+    _OOM.clear()
+
+
+def evaluar(tanda_dir, folder, pieza_nombre, label, rc, texto, logdir, fijo_aceptado=None, motivo_fijo=""):
+    """De un (rc, texto) crudo a un `R` ya clasificado ROJO/ACEPTADO/SIN DATOS/OK."""
+    if rc == 0:
+        return R(label, "OK", resumen_de(texto, rc))
+    if fijo_aceptado and fijo_aceptado(texto):
+        return R(label, "ACEPTADO", f"{motivo_fijo} · {resumen_de(texto, rc)}")
+    dec = buscar_declarado(tanda_dir, folder, pieza_nombre, label)
+    rojas = rojas_de(texto)
+    resumen = resumen_de(texto, rc)
+    if dec:
+        fn, linea = dec
+        return R(label, "ACEPTADO", f"declarado en {fn}: «{linea[:140]}» · {resumen}")
+    return R(label, "ROJO", resumen + "  (¿declarado en la cola? no encontrado en "
+             "_edicion.json/_SIGUIENTE-SESION.md)", rojas)
+
+
+def label_de(argv):
+    """El nombre del control = el script que corre (sin extensión)."""
+    return Path(str(argv[1])).stem
+
+
+def ffprobe_dur(v):
+    try:
+        r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                            "-of", "csv=p=0", str(v)], capture_output=True, text=True)
+        return float(r.stdout.strip())
+    except Exception:
+        return None
+
+
+def cuts_de_timeline(tl_path):
+    """Los MISMOS tiempos de corte que usa `fx_pass.py` para la luz — se importa la función,
+    no se reimplementa (una tanda con `salto_plano` movería la luz y este gate mediría otro punto)."""
+    try:
+        sys.path.insert(0, str(editar.SKILL / "scripts"))
+        from fx_pass import cuts_from_timeline  # noqa: E402
+        return cuts_from_timeline(tl_path)
+    except Exception as e:
+        print(f"   ⚠ no pude sacar los cortes del timeline para --luz ({e}) — cuadro_intruso corre sin filtrar luces")
+        return []
+
+
+def luces_reales(cfg, folder, tl_path):
+    """Las luces que `fx_pass` PONE de verdad (para eximir en `cuadro_intruso`), con los mismos argumentos que le pasa
+    `editar.py` (`--cuts-from-timeline` + `fx` de la pieza, default «--every 1 --solo-apertura»).
+    ⛔ 20-10 (Leandro, corte bug R74-H16 ad3 one-shot v2): antes se eximían TODOS los cortes del timeline + `--cuts`, pero
+    con `--solo-apertura` (default Mentra) no hay NINGUNA luz en las costuras y con `--min-sep`/`--salvo` algunas van
+    secas → los intrusos de costura pasaban como «los tapa la luz». Ahora: `--solo-apertura` = ninguna; si no, la
+    función `plan_luces` del propio fx_pass (misma fuente que el render)."""
+    import argparse
+    # 20-10 («nunca luz»): sin `fx` explícito, el MISMO default que editar.py (pieza nueva = --every 0; ya editada = --every 1).
+    # Misma fuente: scripts/comun/fx_default.py.
+    sys.path.insert(0, str(EDIC / "scripts"))
+    from comun import fx_default as _fxd  # noqa: E402
+    _fx = str(cfg.get(folder, "fx", None) or _fxd.fx_por_defecto(Path(tl_path).parent)).split()
+    ap = argparse.ArgumentParser(add_help=False)
+    ap.add_argument("--cuts", nargs="*", type=float, default=None)
+    ap.add_argument("--every", type=int, default=1)
+    ap.add_argument("--salvo", nargs="*", type=float, default=None)
+    ap.add_argument("--min-sep", type=float, default=None)
+    ap.add_argument("--solo-apertura", action="store_true")
+    try:
+        a, _ = ap.parse_known_args(_fx)
+    except SystemExit:
+        print(f"   ⚠ no pude leer el `fx` de la pieza ({' '.join(_fx)}) — cuadro_intruso corre sin eximir luces")
+        return []
+    # 20-10 (corrección): `--solo-apertura` NO quita las luces VISUALES, sólo su sonido (fx_pass: `solo_apertura` solo toca
+    # el audio; `--every 0` es el que pone cero luces). Por eso NO se devuelve [] acá: la luz de un salto de plano dentro de
+    # la voz ya sale por `cuts_from_timeline` (`salto_plano`) + `plan_luces`.
+    # 20-10: con `--every 0` quedan igual las luces de SALTO DE PLANO dentro de la voz (`saltos_from_timeline` + `plan_luces(saltos=)`,
+    # como el fx). Sin cortes ni saltos → [].
+    try:
+        sys.path.insert(0, str(editar.SKILL / "scripts"))
+        from fx_pass import plan_luces, saltos_from_timeline, MIN_SEP  # noqa: E402
+        cuts = a.cuts or (cuts_de_timeline(tl_path) if (a.every != 0 and tl_path.exists()) else [])
+        saltos = saltos_from_timeline(tl_path) if (a.every == 0 and not a.cuts and tl_path.exists()
+                                                    and _fxd.saltos_activos(Path(tl_path).parent)) else None
+        import contextlib, io  # noqa: E401
+        with contextlib.redirect_stdout(io.StringIO()):     # el aviso «van SECOS» ya lo da el fx; acá no ensucia el cierre
+            leaks, _, _ = plan_luces(cuts, a.every, a.salvo, MIN_SEP if a.min_sep is None else a.min_sep, saltos)
+        return list(leaks)
+    except Exception as e:
+        print(f"   ⚠ no pude calcular las luces con plan_luces ({e}) — cuadro_intruso corre sin eximir luces")
+        return []
+
+
+def pip_box_de_compose(compose_path):
+    """La caja del PIP de croma en 1080×1920, con la MISMA fórmula que `sub_vs_cabeza_pip.py::main`.
+    Sólo para excluirla de `capa_vs_persona` cuando la pieza es AUTORIDAD ANIMADA / croma-pip."""
+    try:
+        C = json.loads(Path(compose_path).read_text(encoding="utf-8"))
+        M, P = C["matte"], C.get("pip", {})
+        cx, cy, cw, ch = M["crop"]
+        W, H = 1080, 1920
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "comun"))
+        from pip_estandar import hook_pip_tam
+        pw, ph = hook_pip_tam(P, cw, ch, W, H)
+        px, py = P.get("x", 0), H - ph - P.get("abajo", 0)
+        return f"{px},{py},{px + pw},{py + ph}"
+    except Exception:
+        return None
+
+
+def main(argv):
+    """Cierre con los controles en paralelo (ver `_MODO`). `CIERRE_SERIE=1` = serie como antes; `CIERRE_PAR=N` = hilos
+    del pool (default 6; el carril GPU/Whisper/OCR es aparte y serie)."""
+    global _MODO
+    if os.environ.get("CIERRE_SERIE") == "1":
+        return _main(argv)
+    n = int(os.environ.get("CIERRE_PAR", "6") or 6)
+    import contextlib
+    import io
+    _MODO = "colectar"
+    _TRABAJOS.clear()
+    _CACHE_RES.clear()
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            _main(list(argv))
+        ok = bool(_TRABAJOS)
+    except KeyboardInterrupt:
+        raise
+    except BaseException as ex:      # cualquier falla de la pasada 1 → serie, nada se pierde
+        print(f"   (cierre en paralelo no disponible: {type(ex).__name__}: {ex} — corre en serie)")
+        ok = False
+    _MODO = "serie"
+    if ok:
+        _MODO = "repetir"
+        _ejecutar_paralelo(n)
+    try:
+        return _main(list(argv))
+    finally:
+        _MODO = "serie"
+
+
+def _main(argv):
+    argv = list(argv)
+    etapa = None
+    if "--etapa" in argv:
+        i = argv.index("--etapa")
+        etapa = argv[i + 1] if i + 1 < len(argv) else ""
+        del argv[i:i + 2]
+        if etapa not in ETAPAS:
+            print(f"!! --etapa «{etapa}» desconocida (válidas: {', '.join(ETAPAS)})")
+            return 2
+    if len(argv) < 2:
+        print(__doc__)
+        return 2
+    tanda_arg, folder = argv[0], argv[1]
+    tanda = Path(tanda_arg)
+    if not tanda.is_absolute():
+        for base in (Path.cwd(), EDIC, Path.home() / "Downloads"):
+            if (base / tanda_arg).is_dir():
+                tanda = (base / tanda_arg).resolve()
+                break
+    if not tanda.is_dir():
+        print(f"!! no encuentro la tanda «{tanda_arg}»")
+        return 2
+    d = tanda / folder
+    if not d.is_dir():
+        print(f"!! no encuentro la pieza «{folder}» en {tanda}")
+        return 2
+    edit = d / "edit"
+    # ⛔ las etapas loguean APARTE: `estado_reno` y `diagnostico_rojo` leen `<pieza>_cierre/` como verdad del CIERRE
+    logdir = tanda / "_logs" / (f"{folder}_etapa_{etapa}" if etapa else f"{folder}_cierre")
+
+    cfg = editar.Cfg(tanda)
+    pieza_nombre = cfg.pieza_nombre(folder)
+    ent, _, ref_winner = editar.entregable(tanda, folder, cfg)     # réplica sin todo el material → <T>/<pieza>/<T>-<pieza>-PROVISORIO.mp4
+
+    def quiere(label):
+        return etapa is None or label in ETAPAS[etapa]
+
+    firma = None
+    if etapa:
+        ent = video_de_etapa(edit, etapa)
+        print(f"\n===== {tanda.name}/{folder} (pieza «{pieza_nombre}») · etapa {etapa} (antes de "
+              f"{'subs' if etapa == 'av' else 'fx'})")
+        if not ent.exists():
+            print(f"   – no existe {ent.name} todavía: la etapa {etapa} no aplica (la mide el cierre)")
+            return 0
+        firma = firma_etapa(tanda, folder, etapa, ent)
+        sello = edit / "_etapas.json"
+        try:
+            prev = json.loads(sello.read_text(encoding="utf-8")) if sello.exists() else {}
+        except Exception:
+            prev = {}
+        if prev.get(etapa) == firma:
+            print(f"   ✓ etapa {etapa}: nada cambió desde la última corrida VERDE (huella {firma}) — no se repite")
+            return 0
+        print(f"   mide: {ent}")
+        if logdir.is_dir():          # sólo los logs de ESTA corrida (diagnostico_rojo los lee como verdad de la etapa)
+            for f in logdir.glob("*"):
+                try:
+                    f.unlink()
+                except OSError:
+                    pass
+    else:
+        print(f"\n===== {tanda.name}/{folder} (pieza «{pieza_nombre}») · cierre")
+        if not ent.exists():
+            print(f"!! no existe el entregable {ent} — corré `fx` antes de cerrar")
+            return 2
+        print(f"   entregable: {ent}")
+
+    resultados = []
+
+    # ── 1/2/orden/subs_guion: EXACTAMENTE lo que corre editar.py en el paso `qa_build` ──────────
+    # (en una etapa no: `qa_build`/`qa_subs` ya corrieron como pasos de editar.py)
+    for c in (editar.cmds_pieza("qa_build", tanda, folder, cfg, {}, False) if not etapa else []):
+        label = label_de(c)
+        print(f"\n-- {label}")
+        rc, texto = correr(c, label, logdir=logdir)
+        resultados.append(evaluar(tanda, folder, pieza_nombre, label, rc, texto, logdir))
+
+    # VO sobre b-roll (build_av): cmds_pieza NO conoce este tipo (no pasa por armar_job.py), así
+    # que si hay storyboard.json se corre `aire_bloques --vo` acá — no se duplica: para VO,
+    # `job.json` no trae `"type": "aroll"` y cmds_pieza NO agrega `aire_bloques` por su cuenta.
+    if not etapa and ((edit / "storyboard.json").exists() or (d / "storyboard.json").exists()):
+        label = "aire_bloques"
+        if not any(r.label == label for r in resultados):
+            print(f"\n-- {label} --vo  (VO sobre b-roll: storyboard.json presente)")
+            c = editar.py(EDIC / "scripts" / "verificar" / "aire_bloques.py", str(tanda), folder, "--vo")
+            rc, texto = correr(c, label + "_vo", logdir=logdir)
+            resultados.append(evaluar(tanda, folder, pieza_nombre, label, rc, texto, logdir))
+
+    # ── 3/4: EXACTAMENTE lo que corre editar.py en el paso `qa_subs` ─────────────────────────────
+    for c in (editar.cmds_pieza("qa_subs", tanda, folder, cfg, {}, False) if not etapa else []):
+        label = label_de(c)
+        print(f"\n-- {label}")
+        rc, texto = correr(c, label, logdir=logdir)
+        resultados.append(evaluar(tanda, folder, pieza_nombre, label, rc, texto, logdir))
+
+    # ── 5: freeze — el umbral que USAN los agentes sobre un ENTREGABLE a-roll (−60dB, d=1.0; NO el
+    #      d=0.1 interno de build_av.py, calibrado para su propio zoompan — ver docstring) + Ademas
+    #      `ver_freeze.py` si el timeline declara una pausa (mide que dure lo declarado) ──────────
+    label = "freezedetect"
+    if quiere(label):
+        print(f"\n-- {label}  (−60dB, d=1.0, sobre {'el entregable' if not etapa else ent.name})")
+        argv_fz = ["ffmpeg", "-v", "info", "-i", str(ent), "-vf", "freezedetect=n=-60dB:d=1.0", "-f", "null", "-"]
+        _rc_fz, stderr = correr(argv_fz, "freezedetect")
+        fs = re.findall(r"freeze_start: ([\d.]+)", stderr)
+        fd = re.findall(r"freeze_duration: ([\d.]+)", stderr)
+        if fs:
+            texto = "!! CONGELADO medido: " + ", ".join(f"{float(s):.2f}s ({float(dd):.2f}s)" for s, dd in zip(fs, fd))
+            resultados.append(evaluar(tanda, folder, pieza_nombre, label, 4, texto, logdir))
+        else:
+            resultados.append(R(label, "OK", "congelados (freezedetect −60dB, d=1.0): 0"))
+    tl_path = edit / "timeline.json"
+    tl = None
+    if tl_path.exists():
+        try:
+            tl = json.loads(tl_path.read_text(encoding="utf-8"))
+        except Exception:
+            tl = None
+    if not etapa and tl and tl.get("pausa"):
+        label = "ver_freeze"
+        print(f"\n-- {label}  (el timeline declara una pausa)")
+        c = editar.py(EDIC / "scripts" / "verificar" / "ver_freeze.py", str(tanda), folder)
+        rc, texto = correr(c, label, logdir=logdir)
+        resultados.append(evaluar(tanda, folder, pieza_nombre, label, rc, texto, logdir))
+
+    # ── 6: cuadro_intruso — con --luz en los cortes del timeline (mismos que usa fx_pass) ────────
+    label = "cuadro_intruso"
+    if quiere(label):
+        # (etapa av) mismos cortes con luz excluidos: lo que la luz del fx va a tapar no es rojo tampoco acá
+        luz = luces_reales(cfg, folder, tl_path)
+        print(f"\n-- {label}" + (f"  (--luz en {len(luz)} corte(s) de toma)" if luz else ""))
+        c = [sys.executable, str(EDIC / "scripts" / "verificar" / "cuadro_intruso.py"), str(ent)]
+        if luz:
+            c += ["--luz", ",".join(f"{t:.3f}" for t in luz)]
+        rc, texto = correr(c, label, logdir=logdir)
+        resultados.append(evaluar(tanda, folder, pieza_nombre, label, rc, texto, logdir))
+
+    # ── 7: capa_vs_persona — el CARTEL (final_txt.mp4 vs final.mp4, ventana de `cartel_opts`) ────
+    compose_json = edit / "compose.json"
+    sin_caja = pip_box_de_compose(compose_json) if compose_json.exists() else None
+    if cfg.get(folder, "cartel") and quiere("capa_vs_persona(cartel)"):
+        label = "capa_vs_persona(cartel)"
+        con, sin = edit / "final_txt.mp4", edit / "final.mp4"
+        if con.exists() and sin.exists():
+            opts = str(cfg.get(folder, "cartel_opts", "--banda arriba"))
+            m_d, m_h = re.search(r"--desde\s+([\d.]+)", opts), re.search(r"--hasta\s+([\d.]+)", opts)
+            desde = float(m_d.group(1)) if m_d else 0.0
+            hasta = float(m_h.group(1)) if m_h else 3.0
+            origen = "cartel_opts"
+            # ✅ 04-10 (R68-ad3): con `cartel` en LISTA ({"texto","opts"} encadenados) no hay `cartel_opts` y la
+            # ventana quedaba 0-3 s: medía sólo el hook. Ahora va del primer `--desde` al FIN del último cartel
+            # (sin `--hasta` = hasta el final del video). Un `cartel_opts` con --desde/--hasta explícito sigue mandando.
+            cart = cfg.get(folder, "cartel")
+            if isinstance(cart, list) and not (m_d or m_h):
+                ds, hs = [], []
+                for it in cart:
+                    o_ = str(it.get("opts", "")) if isinstance(it, dict) else ""
+                    a_, b_ = re.search(r"--desde\s+([\d.]+)", o_), re.search(r"--hasta\s+([\d.]+)", o_)
+                    ds.append(float(a_.group(1)) if a_ else 0.0)
+                    hs.append(float(b_.group(1)) if b_ else (ffprobe_dur(con) or 3.0))
+                if ds:
+                    desde, hasta, origen = min(ds), max(hs), f"{len(cart)} carteles en lista"
+            print(f"\n-- {label}  (ventana {desde:.1f}-{hasta:.1f}s de {origen})")
+            c = [sys.executable, str(EDIC / "scripts" / "verificar" / "capa_vs_persona.py"),
+                str(con), str(sin), "--desde", str(desde), "--hasta", str(hasta), "--pisa-pelo"]
+            if sin_caja:
+                c += ["--sin-caja", sin_caja]
+            rc, texto = correr(c, label.replace("(", "_").replace(")", ""), logdir=logdir)
+            resultados.append(evaluar(tanda, folder, pieza_nombre, label, rc, texto, logdir))
+        else:
+            # declarado y no aplicado = defecto, no «no aplica» (R67-c5 27-09)
+            resultados.append(R(label, "ROJO", "declara cartel pero falta final_txt.mp4/final.mp4 — ¿se aplicó?"))
+    # ⛔ 28-09 (Leandro: «esa regla de la casa eliminala. el cartel va solo cuando el documento o yo lo
+    # diga»): ya NO es rojo que una pieza no tenga cartel. Sigue siendo rojo el cartel DECLARADO y no
+    # aplicado (arriba). Antes (R67-c5, 27-09) todo talking-head sin `cartel`/`_cartel`/`sin_cartel` era rojo.
+
+    # ── 8: capa_vs_persona — INSERTS (av_nosubs.mp4 vs av_nosubs_preinsert.mp4, si existe) ───────
+    pre = edit / "av_nosubs_preinsert.mp4"
+    if pre.exists() and quiere("capa_vs_persona(inserts)"):
+        label = "capa_vs_persona(inserts)"
+        con = edit / "av_nosubs.mp4"
+        D = ffprobe_dur(con) or ffprobe_dur(pre) or 3.5
+        print(f"\n-- {label}  (0-{D:.1f}s, toda la pieza)")
+        c = [sys.executable, str(EDIC / "scripts" / "verificar" / "capa_vs_persona.py"),
+            str(con), str(pre), "--desde", "0", "--hasta", f"{D:.2f}"]
+        if sin_caja:
+            c += ["--sin-caja", sin_caja]
+        rc, texto = correr(c, label.replace("(", "_").replace(")", ""), logdir=logdir)
+        resultados.append(evaluar(tanda, folder, pieza_nombre, label, rc, texto, logdir))
+
+    # ── 9b: el PIP croma sólo cambia de MODO en una minipausa o recorte (Leandro 27-09: «el pip
+    #      croma no lo puedes switchear cuando se te plazca, sino en una minipausa o recorte por lo
+    #      menos») — sólo aplica si `edit/compose.json` trae `fondos[].modo` (FOUNDER/croma-pip). El
+    #      instante de cada cambio es el `t1` del fondo ANTERIOR (fin de ese tramo = arranque del
+    #      que sigue), sólo donde el `modo` realmente cambia (dos fondos seguidos con el MISMO modo
+    #      no son un switch).
+    pip_dir = d / "pip"
+    if compose_json.exists() and quiere("pausas_audio(pip)"):
+        try:
+            comp = json.loads(compose_json.read_text(encoding="utf-8"))
+            fondos = comp.get("fondos") or []
+            cambios = [round(float(fondos[i]["t1"]), 3) for i in range(len(fondos) - 1)
+                       if fondos[i].get("modo") != fondos[i + 1].get("modo")]
+        except Exception as e:
+            print(f"   ⚠ no pude leer `fondos` de {compose_json} ({e})")
+            cambios = []
+        if cambios:
+            label = "pausas_audio(pip)"
+            pip_av = pip_dir / "av_nosubs.mp4"
+            if pip_av.exists():
+                print(f"\n-- {label}  ({len(cambios)} cambio(s) de modo → ¿cae en una minipausa?)")
+                c = [sys.executable, str(EDIC / "scripts" / "verificar" / "pausas_audio.py"),
+                    str(pip_av), "--en"] + [str(t) for t in cambios]
+                rc, texto = correr(c, label.replace("(", "_").replace(")", ""), logdir=logdir)
+                resultados.append(evaluar(tanda, folder, pieza_nombre, label, rc, texto, logdir))
+            else:
+                resultados.append(R(label, "SIN DATOS",
+                    f"compose.json declara {len(cambios)} cambio(s) de modo pero falta {pip_av}"))
+
+    # ── 9: sub_vs_cabeza_pip — si la pieza es formato FOUNDER (`<pieza>/pip/`) ───────────────────
+    if pip_dir.is_dir() and quiere("sub_vs_cabeza_pip"):
+        label = "sub_vs_cabeza_pip"
+        print(f"\n-- {label}")
+        c = editar.py(EDIC / "scripts" / "verificar" / "sub_vs_cabeza_pip.py", str(pip_dir))
+        rc, texto = correr(c, label, logdir=logdir)
+        resultados.append(evaluar(tanda, folder, pieza_nombre, label, rc, texto, logdir))
+
+    # ── 10: EXACTAMENTE lo que corre editar.py en el paso `qa_final` ─────────────────────────────
+    if not etapa:
+        cs_final = editar.cmds_pieza("qa_final", tanda, folder, cfg, {}, False) or []
+    elif etapa == "av":      # «Corte» audible / relleno / oración duplicada: se oye igual en av_nosubs
+        cs_final = [editar.py(EDIC / "scripts" / "watcher" / "qa_final_video.py", str(ent))]
+    else:                    # el caption sobre la cara: final.mp4 contra av_nosubs (lo mismo que qa_final)
+        cs_final = ([editar.py(EDIC / "scripts" / "watcher" / "qa_caption_face.py", str(edit / "final.mp4"),
+                               str(edit / "av_nosubs.mp4"))]
+                    if (edit / "final.mp4").exists() and (edit / "av_nosubs.mp4").exists() else [])
+    for c in cs_final:
+        label = label_de(c)
+        print(f"\n-- {label}")
+        rc, texto = correr(c, label, logdir=logdir)
+        if label == "cortes_al_compas":
+            resultados.append(evaluar(
+                tanda, folder, pieza_nombre, label, rc, texto, logdir,
+                fijo_aceptado=lambda t: True,
+                motivo_fijo="ACEPTADO (decisión 27-09: los cortes van sobre el beat, "
+                            "nunca cuenta como falla)"))
+        else:
+            resultados.append(evaluar(tanda, folder, pieza_nombre, label, rc, texto, logdir))
+
+    # ── 11: tamano_texto (vs. SU referencia, OCR local) · 12: coherencia (si ya existe el script) ─────
+    if quiere("tamano_texto"):
+        # (etapa) `--sin-estandar` = lo que el cierre hace DE HECHO: sobre FINAL CLAUDE no hay master.ass al lado y el
+        # chequeo del estándar se omite; con el intermedio en edit/ lo encuentra y `_presets_de` cae (TypeError, 11-10 R74 ad2)
+        resultados.append(control_tamano(tanda, folder, pieza_nombre, ent, logdir, ref_winner,
+                                         cfg.get(folder, "tamano_ignorar"),
+                                         extra=["--sin-estandar"] if etapa else None))
+    if quiere("coherencia"):
+        resultados.append(control_coherencia(tanda, folder, pieza_nombre, logdir, video=ent if etapa else None))
+
+    # ── 13-15 (07-10, Leandro: «VIENES OLVIDANDO MUCHÍSIMO: EL BLUR/DEGRADÉ/MERGE, NO TAPAR CARAS CON TEXTOS EN PANTALLA,
+    #    NO SUPERPONER TEXTO-SUBTÍTULO» + «el b-roll no coincide con el corte»). Sobre el ENTREGABLE. ⛔ NO DECLARABLES:
+    #    rojo = no se entrega (las reglas ya existían; se rompían porque los rojos se «aceptaban»). ─────────────────────
+    edir = tanda / folder / "edit"
+    nuevos = []
+    if (edir / "split.json").exists() or (edir / "compose.json").exists():
+        nuevos.append(("costura_degrade", EDIC / "scripts" / "verificar" / "costura_degrade.py"))
+        nuevos.append(("bordes_broll", EDIC / "scripts" / "verificar" / "bordes_broll.py"))
+    # 10-10 (H22 ad6 «corte bug»): ningún PLANO del entregable < 0,3 s (a-roll o b-roll entre dos cortes, contando inicio y fin).
+    # NO declarable. Timeline real + scene-detect (`micro_plano.py`).
+    # 21-10 (H36 ad1/ad7, H45 ad8: a-roll achicado con borde blureado, ningún gate lo veía): NO declarable. Mide split.json.
+    ae_ = EDIC / "scripts" / "verificar" / "aroll_escala.py"
+    if ae_.exists() and (edir / "split.json").exists():
+        nuevos.append(("aroll_escala", ae_))
+    # 21-10 (Leandro: «jamás textos menores al tamaño del subtítulo»): PISO = SUB para ASS, cartel y presets. NO declarable.
+    tms_ = EDIC / "scripts" / "verificar" / "texto_min_vs_sub.py"
+    if tms_.exists() and (edir / "master.ass").exists():
+        nuevos.append(("texto_min_vs_sub", tms_))
+    # 21-10 (Leandro: «ningún cartel de 4 renglones»): renglones REALES tras el wrap, sidecar de texto_pantalla. NO declarable.
+    cmr_ = EDIC / "scripts" / "verificar" / "cartel_max_renglones.py"
+    if cmr_.exists() and list(edir.glob("final_txt*.json")):
+        nuevos.append(("cartel_max_renglones", cmr_))
+    mp_ = EDIC / "scripts" / "verificar" / "micro_plano.py"
+    if mp_.exists() and (edir / "timeline.json").exists():
+        nuevos.append(("micro_plano", mp_))
+    # 11-10 (V11b, Leandro: «los subtítulos NO deben tener 2 renglones; se organizan UNO A LA VEZ»): ningún evento del
+    # subtítulo quemado se dibuja en 2 renglones (libass WrapStyle 0 vs 2). NO declarable. Sin master.ass = no aplica.
+    sur_ = EDIC / "scripts" / "verificar" / "sub_un_renglon.py"
+    if sur_.exists() and (edir / "master.ass").exists():
+        nuevos.append(("sub_un_renglon", sur_))
+    # 15-10 (Leandro, H35, 2.ª vez): subtítulo y texto/preset NUNCA a la vez — se mide sobre el master.ass quemado. NO declarable.
+    svt_ = EDIC / "scripts" / "verificar" / "sub_vs_texto.py"
+    if svt_.exists() and (edir / "master.ass").exists():
+        nuevos.append(("sub_vs_texto", svt_))
+    # 19-10 (FINDEANO v4: `ocultar_sub` sobrante de una leyenda ya quitada tapó el CTA y ningún gate lo vio): todo intervalo de
+    # `job.ocultar_sub` necesita un cartel/rótulo/preset/card/insert. Salida: quitarlo del job o `_edicion.json[adN].ocultar_sub_ok`.
+    osh_ = EDIC / "scripts" / "verificar" / "ocultar_sub_huerfano.py"
+    if osh_.exists() and (edir / "job.json").exists():
+        nuevos.append(("ocultar_sub_huerfano", osh_))
+    # 16-10 (Leandro, R75-H19 ad5 partido en 2 alturas): el cartel del hook en UNA sola altura (config + caja medida). NO declarable.
+    chu_ = EDIC / "scripts" / "verificar" / "cartel_hook_una_altura.py"
+    if chu_.exists() and cfg.get(folder, "cartel"):
+        nuevos.append(("cartel_hook_una_altura", chu_))
+    # 22-10 (Leandro, H46 ad9-v3: «los renglones siempre deben estar juntos»): hueco de tinta entre renglones del cartel. NO declarable.
+    ilc_ = EDIC / "scripts" / "verificar" / "interlineado_cartel.py"
+    if ilc_.exists() and cfg.get(folder, "cartel") and list((edir).glob("final_txt*.png")):
+        nuevos.append(("interlineado_cartel", ilc_))
+    # 21-10 (Leandro: «POSICIÓN DEL CARTEL = CENTRO-CENTRO del HUECO»): aire arriba = aire abajo (±12 px), sin pisar el pelo. NO declarable.
+    cch_ = EDIC / "scripts" / "verificar" / "cartel_centro_hueco.py"
+    if cch_.exists() and etapa is None and cfg.get(folder, "cartel") and (edir / "final_txt.mp4").exists():
+        nuevos.append(("cartel_centro_hueco", cch_))
+    # 22-10 (Leandro, CLAVE): el cartel va del LADO DE LA CABEZA CON MÁS AIRE (arriba 0→pelo vs abajo mentón→1460). NO declarable.
+    cla_ = EDIC / "scripts" / "verificar" / "cartel_lado_aire.py"
+    if cla_.exists() and etapa is None and cfg.get(folder, "cartel") and (edir / "final_txt.mp4").exists():
+        nuevos.append(("cartel_lado_aire", cla_))
+    tvc = EDIC / "scripts" / "verificar" / "texto_vs_cara_final.py"
+    if tvc.exists():
+        nuevos.append(("texto_vs_cara_final", tvc))
+    # 08-10 (R4-MADRE ad2: 3 intentos repetidos entregados): voz escondida por Whisper. NO declarable. v2 (08-10): corre SIEMPRE
+    # sobre el entregable (con o sin timeline); ya no hay rc 2 «no aplica» mudo: sin voz medible = rc 1 «NO VERIFICADO» (el
+    # coordinador lo marca `--visto todo`) y pieza sin voz = `"sin_voz": true` en _edicion.json (rc 0 con su línea visible).
+    vesc = EDIC / "scripts" / "verificar" / "voz_escondida.py"
+    if vesc.exists():
+        nuevos.append(("voz_escondida", vesc))
+    # 21-10 (H36 ad2: k-bold + karaoke heredado del job viejo): karaoke y k-bold jamás juntos; FOUNDER H36/45/46/49 ninguno. NO declarable.
+    kk_ = EDIC / "scripts" / "verificar" / "karaoke_vs_kbold.py"
+    if kk_.exists():
+        nuevos.append(("karaoke_vs_kbold", kk_))
+    # 11-10 (H21/H22: 18 b-rolls ya usados en otras renovadas FOUNDER, ningun gate lo medía): NO declarable.
+    if "FOUNDER" in Path(str(tanda)).parts:
+        brf = EDIC / "scripts" / "banco" / "broll_reuso_founder.py"
+        if brf.exists():
+            nuevos.append(("broll_reuso_founder", brf))
+        # 21-10 (Leandro, FOUNDER): CADA 3 s de a-roll full pasa algo (zoom · texto · insert · b-roll · formato). NO declarable.
+        hb_ = EDIC / "scripts" / "verificar" / "huecos_broll.py"
+        if hb_.exists() and (edir / "timeline.json").exists():
+            nuevos.append(("huecos_broll", hb_))
+            # 21-10 (Leandro): en el CUERPO FOUNDER, a-roll full (sin b-roll/pip/croma/split) nunca > ~4 s; zoom y texto NO cortan la cuenta
+            if any(str(p).upper().startswith("FOUNDER-CUERPO-") for p in Path(str(tanda)).parts):
+                nuevos.append(("huecos_broll_4s", hb_))
+    # 15-10 (H35 ad2: la card del comentario REAL desapareció en un re-render y ningún gate lo vio): cada card de
+    # `<pieza>/cards/cards.json` debe estar en el entregable, en su caja y ventana. NO declarable. Sólo cierre completo.
+    cpr_ = EDIC / "scripts" / "verificar" / "cards_presentes.py"
+    if cpr_.exists() and (edir.parent / "cards" / "cards.json").exists() and etapa is None:
+        nuevos.append(("cards_presentes", cpr_))
+    for label, script in nuevos:
+        if not quiere(label):
+            continue
+        py = VENV_VOZ if label in ("texto_vs_cara_final", "cartel_centro_hueco", "cartel_lado_aire") else sys.executable
+        args = [str(tanda), folder]
+        if etapa and label in CON_VIDEO:
+            args += ["--video", str(ent)]
+        elif etapa and label == "texto_vs_cara_final":
+            # modo ruta: el intermedio + su base a-roll + el .ass quemado + la carpeta edit (tramos split/verde, vistos)
+            args = [str(ent), "--edit", str(edir)]
+            if (edir / "av_nosubs.mp4").exists():
+                args += ["--base", str(edir / "av_nosubs.mp4")]
+            if (edir / "master.ass").exists():
+                args += ["--ass", str(edir / "master.ass")]
+        if label == "huecos_broll_4s":
+            args += ["--legacy", "--max", "4.0"]
+        rc, texto = correr([py, str(script)] + args, label, logdir=logdir)
+        if rc == 0:
+            resultados.append(R(label, "OK", resumen_de(texto, rc)))
+        else:
+            n_ac = rojo_aceptado_en_entrega(edir, label, texto) if etapa else None
+            if n_ac:
+                print(f"   ~~ rojo aceptado en la entrega (igual): {label} ×{n_ac}")
+                resultados.append(R(label, "ACEPTADO", f"rojo aceptado en la entrega (igual): {label} ×{n_ac}"))
+            else:
+                resultados.append(R(label, "ROJO", resumen_de(texto, rc) + "  (NO declarable: corregir)", rojas_de(texto)))
+
+    # ── 13a (11-10, H22 ad2/ad5 entregados con el cierre limpio): el sub NO tapa cabeza+cuello del PIP. `sub_vs_cabeza_pip`
+    #    sólo corría si existía `<pieza>/pip/` (formato viejo); con `compose.json` de `pips[]`/`pip` (FOUNDER actual) no corría.
+    #    NO declarable: la salida es mover el sub (`mv_zonas`), nunca achicar el pip. ─────────────────────────────────────────
+    try:
+        _cj = json.loads((edir / "compose.json").read_text(encoding="utf-8")) if (edir / "compose.json").exists() else {}
+    except Exception:
+        _cj = {}
+    if (_cj.get("pips") or _cj.get("pip")) and (edir / "final.mp4").exists() and not pip_dir.is_dir() \
+            and quiere("sub_vs_cabeza_pip"):
+        rc, texto = correr([sys.executable, str(EDIC / "scripts" / "verificar" / "sub_vs_cabeza_pip.py"), str(edir)],
+                           "sub_vs_cabeza_pip", logdir=logdir)
+        if rc == 0:
+            resultados.append(R("sub_vs_cabeza_pip", "OK", resumen_de(texto, rc)))
+        else:
+            resultados.append(R("sub_vs_cabeza_pip", "ROJO", resumen_de(texto, rc) + "  (NO declarable: mover el sub con mv_zonas, nunca achicar el pip)",
+                                rojas_de(texto)))
+
+    # ── 13b-d (07-10, Leandro): (1) NINGÚN b-roll > 3,0 s en pantalla (todo clip full/cutaway/split/verde; endcard afuera) y
+    #    (2) renglón de abajo de un preset de dos renglones en MAYÚSCULAS — NO declarables · (3) TRAMOS POR MINIPAUSA: AVISO
+    #    (no corta) hasta probarlo sobre las piezas entregadas ─────────────────────────────────────────────────────────────
+    if (edir / "timeline.json").exists() and quiere("broll_3s"):
+        rc, texto = correr([sys.executable, str(EDIC / "scripts" / "verificar" / "broll_vs_reglas.py"), str(tanda), folder,
+                            "--solo-duracion"], "broll_3s", logdir=logdir)
+        if rc == 0:
+            resultados.append(R("broll_3s", "OK", resumen_de(texto, rc)))
+        else:
+            n_ac = rojo_aceptado_en_entrega(edir, "broll_3s", texto) if etapa else None
+            if n_ac:
+                print(f"   ~~ rojo aceptado en la entrega (igual): broll_3s ×{n_ac}")
+                resultados.append(R("broll_3s", "ACEPTADO", f"rojo aceptado en la entrega (igual): broll_3s ×{n_ac}"))
+            else:
+                resultados.append(R("broll_3s", "ROJO", resumen_de(texto, rc) + "  (NO declarable: ningún b-roll > 3,0 s; agregar un 2.º clip)",
+                                    [l.strip() for l in texto.splitlines() if "!!" in l][:25] or rojas_de(texto)))
+    # props.json = lo QUEMADO (SUSC ad4 07-10 no tenía presets_meta.json y el gate se salteaba)
+    if (edir / "job.json").exists() and ((edir / "_remotion" / "props.json").exists()
+                                         or (edir / "_remotion" / "presets_meta.json").exists()) \
+            and quiere("preset_abajo_mayus"):
+        rc, texto = correr([sys.executable, str(EDIC / "scripts" / "verificar" / "preset_abajo_mayus.py"), str(tanda), folder],
+                           "preset_abajo_mayus", logdir=logdir)
+        if rc == 0:
+            resultados.append(R("preset_abajo_mayus", "OK", resumen_de(texto, rc)))
+        elif rc == 1:
+            resultados.append(R("preset_abajo_mayus", "ROJO", resumen_de(texto, rc) + "  (NO declarable: renglón de abajo en MAYÚSCULAS)",
+                                [l.strip() for l in texto.splitlines() if "!!" in l][:25] or rojas_de(texto)))
+    if (edir / "timeline.json").exists() and ((edir / "split.json").exists() or (edir / "compose.json").exists()
+                                              or (edir / "_remotion" / "presets_meta.json").exists()) \
+            and quiere("tramos_minipausa"):
+        rc, texto = correr([sys.executable, str(EDIC / "scripts" / "verificar" / "tramos_minipausa.py"), str(tanda), folder],
+                           "tramos_minipausa", logdir=logdir)
+        if rc == 0:
+            resultados.append(R("tramos_minipausa", "OK", resumen_de(texto, rc)))
+        elif rc == 1:
+            resultados.append(R("tramos_minipausa", "ACEPTADO", "AVISO (hasta probarlo, 07-10): " + resumen_de(texto, rc)))
+
+    # ── la tabla ──────────────────────────────────────────────────────────────────────────────
+    # ── 16 (07-10): pieza CORREGIDA POR VENTANA (`edit/_parche.json` lo deja `parche_ventana.py --aplicar`): los gates del
+    #    parche (cuadros idénticos fuera de la ventana, empalme, música constante, voz) sobre el entregable, NO declarables ─
+    pj = edir / "_parche.json"
+    if pj.exists() and not etapa:
+        try:
+            d = json.loads(pj.read_text(encoding="utf-8"))
+            prev = Path(d.get("viejo") or "")
+            if prev.exists():
+                cmd = [sys.executable, str(EDIC / "scripts" / "verificar" / "parche_integridad.py"), "--viejo", str(prev),
+                       "--nuevo", str(ent), "--ventana", str(d["ventana"][0]), str(d["ventana"][1]), "--cambio",
+                       str(d["cambio"][0]), str(d["cambio"][1]), "--edit", str(edir), "--musica-offset", "auto"]
+                rc, texto = correr(cmd, "parche_integridad", logdir=logdir)
+                resultados.append(R("parche_integridad", "OK" if rc == 0 else "ROJO", resumen_de(texto, rc) +
+                                    ("" if rc == 0 else "  (NO declarable: el parche por ventana movió algo)"), None if rc == 0 else rojas_de(texto)))
+            else:
+                resultados.append(R("parche_integridad", "SIN DATOS", f"falta el entregable anterior {prev} (_parche.json)"))
+        except Exception as ex:   # noqa: BLE001
+            resultados.append(R("parche_integridad", "ROJO", f"no pude leer edit/_parche.json: {ex}", [str(ex)]))
+
+    # (etapa) un rojo «NO declarable» que la cola/_edicion.json DECLARA (Leandro pidió dejarlo, p. ej. H21 ad5
+    # broll_reuso_founder) no frena el render: `estado_reno` —la verdad que ve el coordinador y `entregar.py`— ya lo
+    # cuenta aceptado con esta MISMA función. El cierre completo no cambia (lo sigue mostrando ROJO).
+    if etapa:
+        for r in resultados:
+            if r.estado == "ROJO":
+                dec = buscar_declarado(tanda, folder, pieza_nombre, r.label)
+                if dec:
+                    r.estado = "ACEPTADO"
+                    r.resumen = f"declarado en {dec[0]}: «{dec[1][:120]}» (en el cierre sigue ROJO) · {r.resumen}"
+
+    if _MODO == "colectar":      # pasada 1: sólo se anotaron los subprocess; nada se imprime ni se escribe
+        return 0
+    print(f"\n{'='*70}\n{tanda.name}/{folder} · {len(resultados)} control(es)\n")
+    marca = {"OK": "✓", "ROJO": "!!", "ACEPTADO": "~~", "SIN DATOS": "··"}
+    ancho = max((len(r.label) for r in resultados), default=10)
+    for r in resultados:
+        print(f"  {marca[r.estado]:3} {r.label:{ancho}}  {r.estado:9}  {r.resumen}")
+    rojos_reales = [r for r in resultados if r.estado == "ROJO"]
+    if rojos_reales:
+        print(f"\n{'-'*70}\nROJO de verdad ({len(rojos_reales)}):")
+        for r in rojos_reales:
+            print(f"\n  ▶ {r.label}")
+            for l in r.rojas:
+                print(f"      {l}")
+    aceptados = [r for r in resultados if r.estado == "ACEPTADO"]
+    if aceptados:
+        print(f"\n{len(aceptados)} control(es) ACEPTADO(S) (no cuentan como falla): "
+              + ", ".join(r.label for r in aceptados))
+    sin_datos = [r for r in resultados if r.estado == "SIN DATOS"]
+    if sin_datos:
+        print(f"{len(sin_datos)} control(es) SIN DATOS (no aplican a esta pieza): "
+              + ", ".join(r.label for r in sin_datos))
+
+    print(f"\nlogs: {logdir}")
+    if etapa:
+        try:
+            logdir.mkdir(parents=True, exist_ok=True)
+            (logdir / "_estado.json").write_text(json.dumps(
+                {r.label.replace("(", "_").replace(")", ""): r.estado for r in resultados}, ensure_ascii=False, indent=1),
+                encoding="utf-8")
+        except OSError:
+            pass
+        if rojos_reales:
+            print(f"\n!! etapa {etapa}: {len(rojos_reales)} control(es) en ROJO — se arregla ACÁ, antes de renderizar "
+                  f"{'subs' if etapa == 'av' else 'fx'} (después el cierre daría el mismo rojo).")
+            return 1
+        sello = edit / "_etapas.json"
+        try:
+            prev = json.loads(sello.read_text(encoding="utf-8")) if sello.exists() else {}
+        except Exception:
+            prev = {}
+        prev[etapa] = firma
+        try:
+            sello.write_text(json.dumps(prev, indent=1), encoding="utf-8")
+        except OSError:
+            pass
+        for r in resultados:
+            if r.estado == "ACEPTADO" and r.resumen.startswith("rojo aceptado en la entrega"):
+                print(f"OK — {r.resumen}")      # `OK —` pasa el filtro de editar.py: se ve en su salida
+        print(f"\nOK — etapa {etapa} limpia ({len(resultados)} control(es) verdes o declarados).")
+        return 0
+    if rojos_reales:
+        print(f"\n!! {len(rojos_reales)} control(es) en ROJO — no se entrega.")
+        return 1
+    print("\nOK — cierre limpio (todo verde o declarado).")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

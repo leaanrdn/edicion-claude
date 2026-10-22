@@ -1,0 +1,209 @@
+{
+  "out": "C:/Users/user/Downloads/MENTRA-R64-R65-PROMPTS-AVATAR.pdf",
+  "pie": "EdicionClaude · Mentra Labs · R64 / R65 · prompts de avatar a-roll",
+  "titulo": "MENTRA — R64 / R65 · prompts de avatar a-roll",
+  "subtitulo": "Doc de producción de los <b>6 avatares que hablan</b>, con el frame de la referencia al lado del prompt. Las referencias son los VSL de <b>parches</b> (Tinicalm / Floravance) del Drive del 22-09; acá van <b>adaptadas a Mentra</b>: donde la referencia muestra un parche redondo, va el <b>frasco de gotero Mentra</b>.",
+
+  "resumen": [
+    ["El alcance lo fija el Drive, no el .md",
+     "Los dos briefs traen 7 guiones cada uno, pero en el Drive hay <b>6 videos de referencia</b> (3 y 3). La tanda son 6 piezas, no 14."],
+    ["6 prompts para 5 videos",
+     "El <b>tinn 2</b> lleva <b>dos avatares</b> (el otorrino del hook y la mujer del testimonio). El <b>tinn 7</b> es montaje de b-roll con voz en off: nadie habla a cámara, así que no lleva prompt de Nanobanana."],
+    ["Lo primero que se calca es el ENCUADRE",
+     "En cada prompt va la <b>posición de cámara</b> de la referencia: distancia, hasta qué parte del cuerpo llega el recorte y altura del lente. Es lo que hace que la pieza se parezca al original; la composición (tercios, bordes) no se declara porque el motor no la obedece."],
+    ["Verificado",
+     "Los 6 pasan <code>qa_prompts_imagen.py</code>: <b>0 de 6 incumplen algo</b> — pose, mirada, encuadre y manos declaradas, ≤40 palabras, sin escenas de noche ni de calle, el frasco nombrado y no descrito."]
+  ],
+
+  "tablero": {
+    "titulo": "LAS 6 REFERENCIAS",
+    "cols": ["tanda", "referencia", "dura", "quién habla", "prompt"],
+    "widths": [52, 82, 46, 210, 100],
+    "rows": [
+      ["R64", "tinn 2", "21,6 s", "<b>dos</b>: otorrino con bandeja tapada (hook) + mujer con el producto", "2"],
+      ["R64", "tinn 5", "95,5 s", "doctora <b>3D pixar</b> en una farmacia; después va en PIP sobre b-roll", "1"],
+      ["R64", "tinn 7", "56,3 s", "<b>nadie</b> — montaje de b-roll con voz en off", "—"],
+      ["R65", "2 vid", "61,6 s", "mujer en un depósito, teléfono y notebook", "1"],
+      ["R65", "6 vid", "220,5 s", "hombre a cámara, selfie de brazo extendido", "1"],
+      ["R65", "vid 7", "233,0 s", "otorrinolaringóloga con micrófono de mano, en un pasillo de clínica", "1"]
+    ],
+    "nota": "Los seis son verticales 720×1280. Duraciones medidas con <code>ffprobe</code> sobre los archivos del Drive."
+  },
+
+  "lectura": [
+    ["Cómo está escrito cada prompt",
+     "Orden fijo, y <b>el orden ES la prioridad</b>: <b>1</b> la persona · <b>2</b> el elemento que la pieza necesita que se vea · <b>3</b> la posición de cámara · <b>4</b> el lugar · <b>5</b> los cierres. Arranca siempre con <code>ugc, iphone shot.</code> (máximo realismo) y termina con <code>no text.</code>"],
+    ["El fondo se nombra sin detallar",
+     "«en consultorio», no «consultorio con lámina del oído y escritorio». Detallar el fondo hace que Nanobanana le dé importancia y le coma el cuadro al prop que sí argumenta. <b>Excepción</b>: cuando el fondo ES el argumento —los estantes de la farmacia en la doctora 3D— ahí sí se describe."],
+    ["Los elementos físicos compiten",
+     "Nombrar un objeto es pedirlo grande. Por eso se fueron la frutera y la planta de la cocina, y el cajón de cinta del depósito: cada uno le sacaba tamaño al gotero."],
+    ["Las láminas van sin texto",
+     "Las tres referencias tienen carteles <b>en inglés</b> («EAR ANATOMY», «Tinnitus: Causes, Symptoms and Management»). La regla de la casa es o el texto entero en español o ninguno, así que va declarado <b>sin texto</b> y el fondo queda nombrado en dos palabras."]
+  ],
+
+  "videos": [
+    {
+      "n": "R64 · tinn 2",
+      "archivo": "el otorrino del hook",
+      "meta": "Avatar 1 de 2 de esta pieza · aparece en los primeros 4 s y destapa la bandeja en cámara.",
+      "veredicto_badge": "A-ROLL · AVATAR",
+      "secciones": [
+        {"t": "REFERENCIA", "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-r64-r65/01-otorrino-bandeja.jpg", "img_w": 46,
+         "img_cap": "tinn 2 @ 1,6 s · plano medio hasta el muslo, cámara a la altura del pecho. La bandeja todavía tapada: el reveal pasa DESPUÉS, en Veo."},
+        {"t": "PROMPT — NANOBANANA PRO",
+         "cita": "ugc, iphone shot. Otorrino latino 58 años, canoso, anteojos, guardapolvo blanco, corbata azul, de pie en consultorio, sostiene bandeja metálica tapada con paño celeste. Plano medio hasta el muslo, cámara a la altura del pecho. Mira a cámara. no text."},
+        {"t": "QUÉ SE ADAPTA",
+         "tabla": {"cols": ["eje", "en la referencia", "lo que va a Mentra"], "widths": [86, 182, 222],
+                   "rows": [
+                     ["cámara", "plano medio hasta el muslo, altura del pecho", "<b>igual</b> — se calca"],
+                     ["persona", "otorrino, guardapolvo, camisa y corbata", "igual"],
+                     ["prop", "bandeja metálica tapada con paño", "igual, <b>paño celeste</b>"],
+                     ["fondo", "lámina «EAR ANATOMY» + escritorio con notebook", "sólo «en consultorio» — el detalle le comía el cuadro a la bandeja"]
+                   ]}},
+        {"t": "OJO AL GENERAR",
+         "texto": "La imagen es el <b>opening frame</b>: la bandeja va <b>tapada</b>. Lo que se destapa lo hace Veo, no Nanobanana."}
+      ]
+    },
+    {
+      "n": "R64 · tinn 2",
+      "archivo": "la mujer del testimonio",
+      "meta": "Avatar 2 de 2 · sostiene el producto junto a la cara durante casi toda la pieza.",
+      "veredicto_badge": "A-ROLL · AVATAR",
+      "secciones": [
+        {"t": "REFERENCIA", "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-r64-r65/02-mujer-cocina.jpg", "img_w": 46,
+         "img_cap": "tinn 2 @ 9,7 s · plano corto, cámara a la altura de los ojos, a distancia de brazo. Sostiene el <b>parche redondo</b> — eso es lo que pasa a ser el gotero."},
+        {"t": "PROMPT — NANOBANANA PRO",
+         "cita": "ugc, iphone shot. Mujer latina 50 años, pelo recogido, remera roja, de pie en una cocina, sostiene junto a su cara un frasco de gotero Mentra. Plano corto, cámara a la altura de los ojos. Mira a cámara. no text."},
+        {"t": "QUÉ SE ADAPTA",
+         "tabla": {"cols": ["eje", "en la referencia", "lo que va a Mentra"], "widths": [86, 182, 222],
+                   "rows": [
+                     ["cámara", "plano corto, altura de los ojos, a un brazo", "<b>igual</b> — se calca"],
+                     ["persona", "latina ~50, pelo recogido, remera roja", "igual"],
+                     ["producto", "parche redondo blanco entre los dedos", "<b>frasco de gotero Mentra</b>, junto a la cara"],
+                     ["fondo", "cocina blanca con frutera, planta y ventana", "sólo «una cocina» — los objetos competían con el frasco"]
+                   ]}},
+        {"t": "OJO AL GENERAR",
+         "texto": "El frasco <b>se nombra, no se describe</b>: «frasco de gotero Mentra», sin ámbar ni etiqueta. Acá no sale la pipeta del frasco, así que <b>no</b> hace falta declarar el líquido rosa."}
+      ]
+    },
+    {
+      "n": "R64 · tinn 5",
+      "archivo": "la doctora 3D",
+      "meta": "Personaje 3D, no avatar filmado. Habla en cámara y después va en PIP sobre b-roll (formato /croma-pip §2).",
+      "veredicto_badge": "A-ROLL · 3D ANIMADO",
+      "secciones": [
+        {"t": "REFERENCIA", "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-r64-r65/03-doctora-3d.jpg", "img_w": 46,
+         "img_cap": "tinn 5 @ 1,5 s · plano medio hasta la cintura, cámara a la altura del pecho. Los estantes de suplementos ocupan todo el fondo."},
+        {"t": "PROMPT — NANOBANANA PRO",
+         "cita": "3d pixar render. Doctora latina joven, pelo oscuro, anteojos, guardapolvo blanco, estetoscopio al cuello, de pie en farmacia con estantes de suplementos sin texto. Plano medio hasta la cintura, cámara a la altura del pecho. Mira a cámara. no text."},
+        {"t": "QUÉ SE ADAPTA",
+         "tabla": {"cols": ["eje", "en la referencia", "lo que va a Mentra"], "widths": [86, 182, 222],
+                   "rows": [
+                     ["estilo", "render 3D estilo pixar, personaje estilizado", "<b>igual</b> — por eso NO arranca con <code>ugc, iphone shot</code>"],
+                     ["cámara", "plano medio hasta la cintura, altura del pecho", "igual"],
+                     ["fondo", "estantes de suplementos con etiquetas", "<b>se conserva</b> (acá el fondo SÍ argumenta) pero <b>sin texto</b>"],
+                     ["voz", "voz de la doctora", "va en <code>perfect lipsync</code> en el prompt de Veo"]
+                   ]}},
+        {"t": "OJO AL GENERAR",
+         "texto": "Es el <b>único</b> formato animado de las dos tandas. Si se cambiara a avatar real, la tanda quedaría con tres personas de guardapolvo y perdería el contraste de formato."}
+      ]
+    },
+    {
+      "n": "R65 · 2 vid",
+      "archivo": "la mujer del depósito",
+      "meta": "Testimonio conversacional: habla por teléfono, no a cámara. El más complejo de encuadrar de los seis.",
+      "veredicto_badge": "A-ROLL · AVATAR",
+      "secciones": [
+        {"t": "REFERENCIA", "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-r64-r65/04-mujer-deposito.jpg", "img_w": 46,
+         "img_cap": "2 vid @ 1,5 s · <b>cámara a la altura de la mesa</b>. Eso es lo que hace que el producto domine el primer plano y ella quede en segundo término."},
+        {"t": "PROMPT — NANOBANANA PRO",
+         "cita": "ugc, iphone shot. Mujer 45 años, camisa beige, sentada, teléfono al oído y una mano en la notebook, sobre mesa blanca. Delante, frascos de gotero Mentra. Cámara a la altura de la mesa. No mira a cámara. Depósito. no text."},
+        {"t": "QUÉ SE ADAPTA",
+         "tabla": {"cols": ["eje", "en la referencia", "lo que va a Mentra"], "widths": [86, 182, 222],
+                   "rows": [
+                     ["cámara", "baja, a la altura de la mesa blanca", "<b>igual</b> — es lo que define la toma"],
+                     ["primer plano", "sobres de parches Tinicalm desparramados", "<b>frascos de gotero Mentra</b>, entre ella y la cámara"],
+                     ["acción", "teléfono al oído + una mano en la notebook", "igual — son las dos manos ocupadas"],
+                     ["mirada", "no mira a cámara (habla por teléfono)", "igual, declarado"],
+                     ["fondo", "racks azules, cajas apiladas, tubo fluorescente", "sólo «Depósito»"]
+                   ]}},
+        {"t": "OJO AL GENERAR",
+         "texto": "El orden del prompt se invierte a propósito: <b>los goteros van antes que el lugar</b>, porque son lo que tiene que dominar el cuadro. La relación con la cámara se dice como contenido («Delante»), no como instrucción de composición."}
+      ]
+    },
+    {
+      "n": "R65 · 6 vid",
+      "archivo": "el otorrinolaringólogo",
+      "meta": "El guión dice «soy otorrinolaringólogo». De la referencia se conserva el ENCUADRE; la persona y el lugar cambian.",
+      "veredicto_badge": "A-ROLL · AVATAR · ADAPTADO",
+      "secciones": [
+        {"t": "REFERENCIA", "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-r64-r65/05-hombre-selfie.jpg", "img_w": 46,
+         "img_cap": "6 vid @ 6 s · primer plano hasta el pecho, cámara a la altura de los ojos, a un brazo. <b>Selfie directo</b> — eso es lo que se calca."},
+        {"t": "PROMPT — NANOBANANA PRO",
+         "cita": "ugc, iphone shot. Otorrinolaringólogo latino 60 años, bigote canoso, guardapolvo blanco, de pie en consultorio. Primer plano hasta el pecho, cámara a la altura de los ojos a un brazo. Mira a cámara, gesto serio. no text."},
+        {"t": "QUÉ SE ADAPTA", "warn": true,
+         "tabla": {"cols": ["eje", "en la referencia", "lo que va a Mentra"], "widths": [86, 182, 222],
+                   "rows": [
+                     ["cámara", "primer plano de selfie, altura de los ojos", "<b>igual</b> — es lo único que se conserva entero"],
+                     ["persona", "hombre sin remera, gorra azul, cadenita", "<b>otorrinolaringólogo con guardapolvo</b> (decisión de Leandro)"],
+                     ["lugar", "<b>al lado de una pileta, exterior</b>", "consultorio — ninguna escena se ambienta afuera"],
+                     ["rasgo que queda", "bigote canoso, ~60 años", "igual"]
+                   ]}},
+        {"t": "POR QUÉ NO CHOCA CON EL vid 7",
+         "texto": "Los dos son otorrinos, pero se leen como piezas distintas: éste es <b>hombre en primer plano de selfie sin prop</b>; el vid 7 es <b>mujer en plano medio con micrófono de mano</b>. Encuadre distinto y género distinto es lo que evita que Meta los meta en el mismo retrieval."}
+      ]
+    },
+    {
+      "n": "R65 · vid 7",
+      "archivo": "la otorrinolaringóloga",
+      "meta": "Autoridad con micrófono de mano en un pasillo de clínica. La maqueta del oído es el prop que argumenta.",
+      "veredicto_badge": "A-ROLL · AVATAR",
+      "secciones": [
+        {"t": "REFERENCIA", "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-r64-r65/06-otorrino-microfono.jpg", "img_w": 46,
+         "img_cap": "vid 7 @ 0,8 s · plano medio hasta el muslo, cámara a la altura del pecho. Micrófono de mano con paravientos peludo y maqueta del oído sobre la mesada."},
+        {"t": "PROMPT — NANOBANANA PRO",
+         "cita": "ugc, iphone shot. Otorrinolaringóloga 50 años, pelo ondulado, guardapolvo blanco, de pie en clínica, sostiene micrófono con paravientos peludo, junto a maqueta del oído. Plano medio hasta el muslo, cámara a la altura del pecho. Mira a cámara. no text."},
+        {"t": "QUÉ SE ADAPTA",
+         "tabla": {"cols": ["eje", "en la referencia", "lo que va a Mentra"], "widths": [86, 182, 222],
+                   "rows": [
+                     ["cámara", "plano medio hasta el muslo, altura del pecho", "<b>igual</b> — se calca"],
+                     ["persona", "otorrinolaringóloga ~50, pelo largo ondulado", "igual"],
+                     ["props", "micrófono de mano + maqueta anatómica del oído", "<b>los dos se conservan</b>: definen el formato y el argumento"],
+                     ["fondo", "pasillo + cartel «Tinnitus: Causes, Symptoms…» en inglés", "sólo «en clínica» — el cartel en inglés no puede ir"]
+                   ]}}
+      ]
+    }
+  ],
+
+  "cierre": [
+    {
+      "t": "LO QUE FALTA ANTES DE GENERAR",
+      "secciones": [
+        {"t": "Los guiones rompen tres reglas de la casa", "warn": true,
+         "texto": "No es de prompts, pero va a poner <code>qa_tanda</code> en rojo cuando escribamos los bloques. Los dos briefs traen:",
+         "bullets": [
+           "<b>La dosis en el guión</b> — «15 gotas a la mañana y 15 a la noche». La posología vive en la etiqueta y en la landing, no en la boca del avatar (regla del 13-08).",
+           "<b>Los 7 activos enumerados uno por uno</b> — «ginkgo, melisa, vitaminas B6, B9 y B12, D3 y selenio». El cuerpo nombra el conjunto («los siete nutrientes») o desarrolla UNO.",
+           "<b>«Más de 5.000 personas»</b> — métrica sin respaldo, en todos los guiones de las dos tandas."
+         ]},
+        {"t": "Lo que todavía no está decidido",
+         "bullets": [
+           "<b>Los días</b> de R64 y R65, para crear <code>guiones/R64-&lt;DIA&gt;/</code> y <code>guiones/R65-&lt;DIA&gt;/</code>.",
+           "<b>Los prompts de Veo</b> (el movimiento de cada clip) y los de <b>b-roll</b>, que son un paso aparte.",
+           "El <b>tinn 7</b> es b-roll puro: hay que mapear sus planos contra el guión 7 de la renovada 1."
+         ]}
+      ]
+    },
+    {
+      "t": "LA REGLA QUE CAMBIÓ ARMANDO ESTO",
+      "secciones": [
+        {"t": "La posición de cámara se declara; la composición no",
+         "texto": "Hasta hoy el prompt de avatar tenía prohibido explicar posiciones, y el control cortaba por «a la altura de los ojos». <b>Leandro lo corrigió el 22-09</b>: hay que replicar la posición de cámara —distancia, hasta qué parte del cuerpo se ve, altura del lente—, porque es lo que hace que una réplica se parezca al original. Lo que sigue prohibido es la <b>composición</b> (tercios, bordes del cuadro, sujeto a la izquierda), que es lo que el motor no obedece.",
+         "bullets": [
+           "<code>qa_prompts_imagen.py</code> ya no corta por altura de cámara ni por recorte corporal; <code>STAGING</code> (composición) sigue cortando.",
+           "Quedó escrito arriba de la regla vieja en <code>CLAUDE.md</code> y el porqué en la memoria <code>posicion-de-camara-se-declara</code>."
+         ]}
+      ]
+    }
+  ]
+}

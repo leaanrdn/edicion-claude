@@ -1,0 +1,198 @@
+{
+  "_que_es": "Parámetros de los presets de texto sacados de Downloads/videomm.mp4 (analisis/REF-videomm-PLANO-A-PLANO.md). Medidas en px sobre 720x1280 (la referencia) — el código las escala x1,5 a 1080x1920. cap = alto de la MAYÚSCULA (o de la ascendente en el chico), base = línea de base (borde inferior de las letras sin descendente). offset_s = cuándo entra respecto del INICIO de su primera palabra (negativo = antes). anim: fade_ms/op0 = opacidad de 1er cuadro y cuánto tarda en llegar a 100 %; sube = px que sube durante mov_ms (ease-out); pop_de = escala inicial. Cada valor lleva de qué plano sale.",
+  "_fecha": "2026-09-28",
+  "catalogo": {
+    "_fecha": "2026-09-29",
+    "_leandro": "Leandro 29-09 sobre el reel _TODOS-los-presets.mp4 (numeración del reel: 1 hook_pregunta_apilada · 2 coro_acumulado · 3 todos_repiten · 4 keyword_dos_niveles · 5 nombre_producto · 6-7 enumeracion_items (+sfx) · 8 dos_carteles_escalonados · 9-10 palabra_fantasma (+opacidades) · 11 atributos · 12 cifra_cruza_cortes · 13 lista_apilada · 14 cta_carteles · 15 cascada · 16 captura · 17 typewriter · 18-19 texto_detras_sujeto). Detalle y criterio: analisis/PRESETS-VIDEOMM.md § CATÁLOGO 29-09.",
+    "_gdr": "GRADO DE REPETICIÓN. 1 = se puede usar muchas veces en poco tiempo, no sorprende: es la BASE del video y va SIEMPRE EN EL MISMO ESPACIO (que la vista no salte a mil lugares). 2 = varía la dinámica para no hacer monótono el video. 3 = corta la monotonía / cambia la dinámica / genera atención o énfasis en su oración o en la que sigue.",
+    "_ubicacion": "espacio = busca EL ESPACIO: arriba de la cabeza o abajo del cuello del avatar, sin tocar cabeza ni cuello (Leandro 29-09: «todos los demás deben buscar EL ESPACIO»). fijo = la posición de la referencia, NUNCA en el espacio (lo rompe). superpuesto = no busca el espacio, puede superponerse. Permisos: detras_cabeza = puede ir a la altura de la cabeza DETRÁS de la persona (se compone con la máscara, scripts/presets/detras_cabeza.py); centro = puede ir en el centro absoluto del cuadro.",
+    "presets": {
+      "hook_pregunta_apilada": {"gdr": 1, "familia": "dos_niveles", "ubicacion": "espacio", "permisos": []},
+      "todos_repiten": {"gdr": 1, "familia": "dos_niveles", "ubicacion": "espacio", "permisos": []},
+      "keyword_dos_niveles": {"gdr": 2, "familia": "dos_niveles", "ubicacion": "espacio", "permisos": [], "_leandro": "«no sé en qué se diferencia de preset3, pero si es por el color únicamente, GDR 2» — difiere en el color (DORADO) y la fuente de la GRANDE (Anton vs Bebas): es todos_repiten con acento"},
+      "atributos": {"gdr": 2, "familia": "dos_niveles", "ubicacion": "espacio", "permisos": ["detras_cabeza"]},
+      "palabra_fantasma": {"gdr": 2, "familia": "dos_niveles", "ubicacion": "espacio", "permisos": ["detras_cabeza"], "_gdr": "GDR 2 inferido y mostrado así en _DECIDIR-29-09.mp4: Leandro corrigió sólo la animación (no objetó el GDR). Sin fantasma desde 29-09: la GRANDE SUBE de abajo hacia arriba con fade de todo el texto a la vez"},
+      "cifra_cruza_cortes": {"gdr": 2, "familia": "grande_y_chico", "ubicacion": "espacio", "permisos": ["detras_cabeza"]},
+      "dos_carteles_escalonados": {"gdr": 2, "familia": "grande_y_chico", "ubicacion": "espacio", "permisos": ["detras_cabeza", "centro"]},
+      "enumeracion_items": {"gdr": 2, "familia": "palabra_sola", "ubicacion": "espacio", "permisos": ["detras_cabeza", "centro"]},
+      "nombre_producto": {"gdr": 2, "familia": "palabra_sola", "ubicacion": "espacio", "permisos": []},
+      "coro_acumulado": {"gdr": 3, "familia": "lateral", "ubicacion": "superpuesto", "permisos": [], "_leandro": "«NO BUSCAR EL ESPACIO, permiso de superposición» · corta monotonía, cambia la dinámica, énfasis en su oración o en la próxima"},
+      "lista_apilada": {"gdr": 2, "familia": "lateral", "ubicacion": "fijo", "permisos": [], "_gdr": "GDR 2 inferido; en _DECIDIR-29-09.mp4 (con la base bajada a 295) Leandro: «lista_apilada, está PERFECTA, muy bien». «así está bien sobrepuesto y en esa posición (nunca en el espacio)»"},
+      "cta_carteles": {"estado": "retirado", "_leandro": "29-09: «eliminar, no tiene nada, son solo subtítulos». El motor lo sigue dibujando en jobs viejos (FOUNDER); ugc_dinamico ya no lo elige"}
+    },
+    "frecuencia": {
+      "ventana_s": 8.0, "presets_distintos_max": 2, "oportunidades_min": 1,
+      "_oportunidades": "Leandro 29-09 (1ª): «GDR 2 y 3 son 'oportunidades' y deben aparecer 1 o 2 veces cada 8 segs»; (2ª): «está bien, pero dejarlo en 2 presets DISTINTOS cada 8 segundos (cada uno puede tener el mismo preset consecutivo o, A-B-A)» → en toda ventana de 8 s: ≤ 2 presets DISTINTOS de OPORTUNIDAD (GDR 2/3; la base no cuenta — contándola, el tipo de oportunidad no podía cambiar nunca) y ≥ 1 oportunidad (el mínimo de la 1ª se conserva). Sin tope de cantidad. (3ª) «las enumeraciones SON OBLIGATORIAS (se cuentan de igual manera en la frecuencia cada 8 segs)»",
+      "forzar_tras_s": 5.5, "_forzar": "si pasaron 5,5 s sin oportunidad, el cartel siguiente busca un GDR 2 (el que ya esté en la ventana, si hay; si no, rotando) para que la ventana de 8 s no quede vacía — derivado",
+      "gdr3_min_s": 15.0, "gdr3_max_pieza": 2, "_gdr3": "el GDR 3 es sorpresa: a lo sumo 2 por pieza y 15 s entre uno y otro — derivado, ajustable",
+      "lectura": {"letras_por_s": 20, "piso_elemento_s": 0.5, "piso_cartel_s": 0.8, "voz_rapida_s": 0.1,
+                  "_voz_rapida": "29-09 Leandro: «si son conjuntos (lo que entra en un mismo encuadre; enumeracion_items no es un único conjunto) consecutivos no atrasar» → el conjunto siguiente NUNCA se atrasa para darle lectura al anterior (la opción extiende_s/retraso_s queda en el motor SIN USO). Lo que falta de lectura cuando la voz va más rápido: ≤ 0,1 s = AVISO; más = ROJO (resumir/partir). 0,1 s derivado",
+                  "_letras_por_s": "29-09: 17/s (tope de subtítulos para leer SIN audio) era más rápido que la voz de R65/ad6 (~18-19 letras/s dichas): ninguna partición llegaba. El texto va sincronizado con la voz (se lee mientras se escucha) → 20/s. Derivado, no medido con Leandro: AJUSTABLE acá",
+                  "_leandro": "29-09: «OTRA COSA MEGA IMPORTANTE: cada elemento debe mantenerse el suficiente tiempo para que el espectador lo pueda leer»",
+                  "_regla": "tiempo de lectura = max(piso, letras / 17) — 17 caracteres por segundo es el tope habitual de subtítulos para adultos (derivado, no medido en Leandro). Elemento = cada renglón (piso 0,5 s); cartel = todo lo que muestra una aplicación (piso 0,8 s). Si un renglón no llega, ENTRA ANTES (hasta el inicio de su cartel) en vez de salir antes; ugc_dinamico junta/parte carteles para que lleguen; el gate marca ROJO lo que igual no llega"},
+      "tapado_max_detras": 0.30, "_tapado": "detrás de la cabeza: la persona tapa ≤ 30 % de la caja del texto (el tope de texto_detras_sujeto; la ref tapa 26 %)"
+    }
+  },
+  "comun": {
+    "escala": 1.5,
+    "colores": {"amarillo": "&H00FFFF&", "dorado": "&H249CE0&", "blanco": "&HFFFFFF&", "_origen": "dorado = RGB 224,156,36 (#E09C24) medido en «UN CURSO DE IA» P9. 29-09 Leandro: «reemplazar color acentuante dorado por amarillo mismo del karaoke en los subs. el dorado dejarlo pero sin uso» → acento = AMARILLO PURO del karaoke (#FFFF00, &H00FFFF en BGR; subs.py estilo 1 y kbold amarillo); el dorado queda definido y SIN USO (sólo con \"acento\": \"dorado\" a mano)"},
+    "sombra": {"bord_max": 6, "blur_max": 6, "fuerza_default": 0.8, "shad": 0, "shad_op": 0,
+               "_fuerza": "29-09 (4ª vuelta) Leandro: «el contraste/sombreado negro un poco más … recuerda que es en relación al umbral contraste texto-fondo» → el halo se ESCALA con `silueta_fuerza` del job (la misma clave de la escalera de qa_contraste_render): bord = round(6·f), blur = round(6·f), opacidad = f. qa_contraste_render elige por pieza el primer peldaño (0,25 · 0,40 · 0,60 · 0,80 · 1,00) que pasa el umbral + UNO más (regla de la casa). Sin medir: 0,80 (bord 5 · 80 %). Lo leen igual presets_texto y subs.py (shadow_style \"preset\")",
+               "_origen":"29-09 (3ª vuelta) Leandro: «el contraste/sombreado negro un poco más» → bord 4 → 5, 75 % → 85 % (blur igual). ", "_origen_antes":"«sombra oscura» en la hoja de P1; NO medida en px. 29-09 Leandro (1): «aumentar un poco el contraste… demasiado claro/blanco» → se probó bord 5 · blur 7 · 90 % + sombra corrida 4 px al 55 %; (2) «es demasiado el contraste negro/sombreado negro. ten de referencia lo mismo de los presets, pero subele un poco» → el halo ORIGINAL (bord 3 · blur 6 · 55 %) subido un poco: bord 4 · blur 6 · 75 %, sin sombra corrida. El subtítulo (estilo `presets` de subs.py, shadow_style \"preset\") lleva EXACTAMENTE este mismo halo"},
+    "fin": {"cola_s": 0.35, "hueco_max_s": 1.0, "_origen": "Ningún texto tiene animación de salida (todo sale con el corte). Acá sale cuando arranca la palabra siguiente al tramo (si está a <1 s) o 0,35 s después de la última"},
+    "margen_x_px1080": 35,
+    "estandar": {
+      "chico_cap": 40, "grande_cap": 96,
+      "_fecha": "2026-09-28",
+      "_leandro": "«máximo 34 letras por preset. tamaño como el de 'Prestarles ATENCIÓN' (0:06)» · «no debes hacer demasiado pequeño las letras»",
+      "_origen": "MEDIDO en MUESTRA PRESETS/ugc-dinamico-R65-ad6.mp4 a 6,00/6,45 s (diferencia contra av_nosubs, máscara blanco/dorado): «Prestarles» (Montserrat) y1063-1126 = 64 px con la ascendente; «ATENCIÓN» (Bebas) y1167-1313 = 147 px de mayúscula (+ tilde 22 px aparte). = cap 60 / 144 px en 1080x1920 = 40 / 96 a 720. PISO de todo renglón: la chica (Montserrat) nunca menos de 40, la GRANDE (Anton/Bebas) nunca menos de 96; si no entra a lo ancho se PARTE en renglones (presets_texto.renglones), no se achica. Sólo una PALABRA sola más ancha que el cuadro se achica (queda marcada `achicado` en el meta)."
+    },
+    "max_letras": 34,
+    "_max_letras": "Leandro 28-09: «algunos presets no tienen criterio de caracteres. máximo 34 letras por preset» — letras+dígitos del texto VISIBLE de UNA aplicación (sin espacios ni signos). presets_texto.eventos la rechaza salvo \"largo_declarado\": true; ugc_dinamico parte la frase antes.",
+    "sfx": {
+      "_fecha": "2026-09-28",
+      "_leandro": "«sí y también no» (sobre el pop en las palabras doradas) → OPCIONAL por aplicación: \"sfx\": true en el preset del job (default false).",
+      "_origen": "ref: picos agudos +25,7/+24,7/+17,1 dB a +0,12 s de cada corte en P16-P19 = con cada palabra dorada (CONFIRMADO, enumeracion_items); +17/+18 dB en P11-P13 (probable, keyword_dos_niveles); +23/+25 dB en P2-P5 (probable, coro_acumulado). Sirve en cualquier preset: suena en los renglones de estos roles (nunca en el chico ni en la fantasma).",
+      "roles": ["item", "grande", "palabra", "grupo", "renglon1", "renglon2", "cifra"],
+      "archivo": null,
+      "_archivo": "SONIDOS/ no tiene un pop (click.WAV es el del b-roll: usarlo acá confundiría las dos señales) → pop SINTETIZADO en sfx_presets.py (seno 1100→380 Hz en 55 ms, ataque 2 ms). Un .WAV de SONIDOS/ acá lo reemplaza (se alinea por su ataque, 50 % del pico).",
+      "db_bajo_voz": 10,
+      "_db_bajo_voz": "casa: acentos SUTILES, la voz manda (memoria acentos-sonido-sutiles). Pico del pop (ventana 15-40 ms) = pico de la voz alrededor (±0,25 s) − 10 dB. Si la suma pasara 0,95 se baja el POP, nunca la voz."
+    },
+    "segmento_ms": 33,
+    "_fuentes": "grande = Anton (mejor ajuste ancho/alto en 9 de 11 grupos medidos); Bebas en todos_repiten (MISMO 6,8 % vs 13,7 %) y nombre_producto (MODO 7,6 % vs 11,3 %); chico = Montserrat SemiBold"
+  },
+  "presets": {
+    "hook_pregunta_apilada": {
+      "origen": "P1 · «¿Por qué tanta gente / está haciendo / ESTE CURSO DE IA?»",
+      "fuente_grande": "anton", "fuente_chico": "montserrat", "acento_default": "blanco",
+      "chico_cap": [40, 40], "_chico_cap": "ref: «¿Por» y666-704 (P cap 38) · «haciendo» asc 41 → cap ~34; 28-09 → 40 (tamaño estándar, comun.estandar)",
+      "grande_cap": 96, "_grande_cap": "ref: «ESTE CURSO DE IA?» y800-875 (75); 28-09 → 96 (estándar). Los renglones se apilan con presets_texto.pila (aire = descendentes + tilde)",
+      "grande_ancho_max": 0.87, "_grande_ancho_max": "x47-670 = 87 % del ancho",
+      "base_grande": 875, "paso_chico": 67, "paso_chico_a_grande": 102,
+      "_bases": "bases medidas 706 / 773 / 875 (P1) → paso chico→chico 67, chico→grande 102; la pila se ancla ABAJO (el grande siempre en 875)",
+      "x": 0.5,
+      "offset_s": 0.23, "_offset_s": "1ª palabra de cada renglón: +0,21 / +0,25 / +0,23",
+      "anim_chico": {"fade_ms": 83, "op0": 0.55, "sube": [13, 8], "mov_ms": 170, "_origen": "renglón 1: ~55 % px, sube 13 px en 5 cuadros; renglón 2: sube 8 px en 4 cuadros"},
+      "anim_grande": {"fade_ms": 42, "op0": 0.05, "sube": 10, "mov_ms": 170, "_origen": "1er cuadro 5 % px, 2º 100 %; sube 10 px en 4 cuadros"}
+    },
+    "coro_acumulado": {
+      "origen": "P2–P5 · «Y YO» «NO SOY» «LA ÚNICA» «QUE LO DICE»",
+      "fuente_grande": "anton", "acento_default": "blanco",
+      "slots": [
+        {"lado": "izq", "x": 70, "base": 285, "cap": 60},
+        {"lado": "der", "x": 668, "base": 355, "cap": 72},
+        {"lado": "izq", "x": 63, "base": 701, "cap": 70},
+        {"lado": "der", "x": 664, "base": 865, "cap": 74}
+      ],
+      "_slots": "zig-zag medido: izq borde x70/x63, der borde x668/x664; bases 285/355/701/865; cap 60-77. Desde el 5º grupo se repite el patrón corrido 90 px abajo",
+      "palabras_por_grupo": 2, "ancho_max": 0.55,
+      "offset_s": 0.0, "_offset_s": "1ª palabra: +0,08 / −0,03 / +0,02 / −0,02 → mediana 0,00",
+      "anim": {"fade_ms": 42, "op0": 0.94, "pop_de": 0.85, "pop_ms": 42, "sube": 0, "mov_ms": 0, "_origen": "pop 2 cuadros: 1º a 85 % del ancho y opacidad 239, sin desplazamiento"}
+    },
+    "todos_repiten": {
+      "origen": "P7 · «Todos repiten / LO MISMO»",
+      "fuente_grande": "bebas", "fuente_chico": "montserrat", "acento_default": "blanco",
+      "chico_cap": 40, "chico_base": 751, "_chico": "«Todos» y711-751",
+      "grande_cap": 96, "grande_base": 875, "grande_ancho_max": 0.80, "_grande": "«LO MISMO» y779-875, x147-568",
+      "x": 0.5, "palabras_grande": 2,
+      "offset_chico_s": 0.12, "offset_grande_s": -0.05, "_offset": "Todos +0,12 · LO −0,05",
+      "anim_chico": {"fade_ms": 100, "op0": 0.35, "sube": 0, "mov_ms": 0, "_origen": "aparece en 2-3 cuadros"},
+      "anim_grande": {"fade_ms": 42, "op0": 0.59, "sube": 8, "mov_ms": 170, "_origen": "1er cuadro 59 % px / 240, 2º pleno; sube 8 px en 4 cuadros"}
+    },
+    "keyword_dos_niveles": {
+      "origen": "P8–P13 · «Por fin / UN CURSO DE IA» · «Que te enseña / COSAS REALES» · «Y FÁCILES»",
+      "fuente_grande": "anton", "fuente_chico": "montserrat", "acento_default": "blanco",
+      "_sin_amarillo": "03-10 Leandro: «no les pongas amarillo. el estándar es sin el amarillo» (antes acento_default amarillo); sólo con \"acento\": \"amarillo\" pedido en el spec",
+      "chico_cap": 40, "chico_base": 246, "_chico": "ref: «Por fin» y209-246 (37); 28-09 → 40 (estándar)",
+      "grande_cap": 96, "grande_base": 372, "grande_ancho_max": 0.80, "_grande": "ref: «UN CURSO DE IA» y268-340 (72, 69 % del ancho); «COSAS REALES» y266-341. 28-09 → 96 (estándar) y la base baja a 372 para no pisar al chico. En ugc-dinámico la altura la decide el encuadre (ugc_dinamico.ubicar), no esta banda de arriba",
+      "x": 0.5, "palabras_grande": 3,
+      "offset_chico_s": 0.16, "offset_grande_s": 0.15, "_offset": "chico: Por +0,16 (Que +0,37) · grande: UN +0,12 / COSAS +0,15 / Y +0,21 → mediana 0,15",
+      "anim_chico": {"fade_ms": 83, "op0": 0.79, "sube": 6, "mov_ms": 125, "_origen": "07-10 tarde Leandro (R4-SUSC ad2): el renglón de ARRIBA entra con la MISMA animación que el de abajo (antes 'sin animación medible': 0 ms, de golpe)"},
+      "anim_grande": {"fade_ms": 83, "op0": 0.79, "sube": 6, "mov_ms": 125, "_origen": "fade 2 cuadros (nivel 144→182 = 79 %→100 %); sube 4 px (P9) / 6 (P13) / 12 (P17) → 6 en 3 cuadros"}
+    },
+    "nombre_producto": {
+      "origen": "P14 · «MODO MÁQUINA» (dorado, en escalera)",
+      "fuente_grande": "bebas", "acento_default": "blanco", "_acento": "29-09 Leandro: «nombre_producto sin color acentuante» → blanco",
+      "cap": 96, "base0": 280, "escalon": 72, "hueco": 20, "ancho_max": 0.89,
+      "_geo": "MODO x66-288 · base 280; MÁQUINA x308-668 · base 352 (72 px más abajo, 20 px de hueco); bloque 89 % del ancho",
+      "offset_s": 0.02, "paso_min_s": 0.167, "adelanto_s": -0.21,
+      "_tiempos": "MODO +0,02 de su palabra; MÁQUINA 4 cuadros (0,167 s) después, −0,21 antes de decirse → palabra k = max(anterior + 0,167, su palabra − 0,21)",
+      "anim": {"fade_ms": 250, "op0": 0.70, "sube": 0, "mov_ms": 0, "_origen": "nivel 128→184 en 6 cuadros (~250 ms)"}
+    },
+    "enumeracion_items": {
+      "origen": "P16–P19 · «contenido con IA» + «PARA TUS REDES» «TUS CLIENTES» «TU MARCA»",
+      "fuente_grande": "anton", "fuente_chico": "montserrat", "acento_default": "blanco",
+      "_sin_amarillo": "03-10 Leandro: «no les pongas amarillo. el estándar es sin el amarillo» (antes acento_default amarillo); sólo con \"acento\": \"amarillo\" pedido en el spec",
+      "item_cap": 110, "item_base": 670, "item_ancho_max": 0.80, "_item": "ref: y610-670 (60), centrado (x156-562). 28-09 → 110: Leandro «al ser cortas palabras y único renglón, puedes ponerlos un poco más grandes y/o más abajo donde el pecho»",
+      "chico_cap": 40, "chico_base": 966, "_chico": "la referencia lo pone en y 78-84 % (no confirmado); acá en la base del subtítulo de la casa (1450 px a 1080) para no salir del safe zone de IG",
+      "x": 0.5,
+      "offset_s": 0.17, "_offset_s": "1ª palabra del ítem: PARA +0,24 · TUS +0,17 · TU −0,08 → mediana +0,17",
+      "anim_item": {"fade_ms": 125, "op0": 0.30, "sube": 12, "mov_ms": 140, "_origen": "opacidad en 3 cuadros; sube 12 px en 3-4 cuadros"},
+      "anim_chico": {"fade_ms": 0, "op0": 1.0, "sube": 0, "mov_ms": 0}
+    },
+    "dos_carteles_escalonados": {
+      "origen": "P20–P21 · «Y lo mejor» «es que» + «CUIDA» / «TU BOLSILLO»",
+      "fuente_grande": "anton", "fuente_chico": "montserrat", "acento_default": "blanco",
+      "_sin_amarillo": "03-10 Leandro: «no les pongas amarillo. el estándar es sin el amarillo» (antes acento_default amarillo); sólo con \"acento\": \"amarillo\" pedido en el spec",
+      "chico_cap": 40, "chico_base": 873, "_chico": "ref: «Y lo mejor» y844-873 (29); 28-09 → 40 (estándar)",
+      "r1_cap": 120, "r1_base": 600, "r2_cap": 120, "r2_base": 744, "ancho_max": 0.85,
+      "_grande": "CUIDA x214-503 · y480-600; TU BOLSILLO x50-663 · y624-744 (85 % del ancho)",
+      "x": 0.5,
+      "offset_chico_s": -0.11, "offset_r1_s": 0.09, "offset_r2_s": 0.10, "r2_min_tras_r1_s": 0.334,
+      "_offset": "chico con el corte: −0,14 / −0,08; CUIDA +0,09; TU +0,10 y 8 cuadros (0,334 s) después de CUIDA",
+      "anim_chico": {"fade_ms": 0, "op0": 1.0, "sube": 0, "mov_ms": 0, "_origen": "de golpe"},
+      "anim_grande": {"fade_ms": 170, "op0": 0.10, "sube": 22, "mov_ms": 250, "_origen": "1er cuadro 10 % px; opacidad 4 cuadros; sube 22 px en 6 cuadros"}
+    },
+    "palabra_fantasma": {
+      "origen": "P26–P27 · «Olvidate de pagar / CRÉDITOS» · «o suscripciones / CARÍSIMAS»",
+      "fuente_grande": "anton", "fuente_chico": "montserrat", "acento_default": "blanco",
+      "chico_cap": 40, "chico_base": 752, "grande_cap": 96, "grande_base": 875, "grande_ancho_max": 0.80,
+      "_geo": "chico y710-752; grande y770-875 (CRÉDITOS x170-546, CARÍSIMAS x145-571)",
+      "x": 0.5,
+      "offset_chico_s": 0.13, "_offset_chico": "Olvidate +0,13 · o +0,27",
+      "fantasma": false, "_fantasma": "29-09 Leandro (reel 9-10): «la palabra de abajo que la apertura sea desde arriba hacia abajo» · «eliminar animación (reemplazar por la animación de un estilo similar de texto)» → SIN palabra fantasma (se descarta la muestra de opacidades 20/35/55): la GRANDE entra con su palabra y se REVELA de arriba hacia abajo (anim_grande.revela_ms). \"fantasma\": true por aplicación vuelve al comportamiento viejo (jobs del 28-09)",
+      "fantasma_op": 0.35, "a_blanco_s": 0.02, "a_blanco_ms": 170, "_fantasma_viejo": "sólo con \"fantasma\": true (28-09): la GRANDE semitransparente antes de decirse y a blanco +0,11 s",
+      "offset_grande_s": 0.0,
+      "anim_chico": {"fade_ms": 83, "op0": 0.5, "sube": 0, "mov_ms": 0},
+      "anim_grande": {"fade_ms": 200, "op0": 0.0, "sube": 20, "mov_ms": 200, "_origen": "29-09 (2ª vuelta), Leandro: «no se revela de arriba hacia abajo, sino que se MUEVE (no opacidad) de abajo hacia arriba, mientras el cambio de opacidad sucede integralmente en el texto (no de arriba hacia abajo, sino a la vez)» → sube 20 px @720 (30 px @1080) + fade 0→100 % de TODO el texto, los dos en 200 ms ease-out. Sin recorte (revela_ms quedó en el motor, sin uso). 20 px / 200 ms: derivado del rango de la familia (sube 6-22 px, 125-290 ms)"}
+    },
+    "atributos": {
+      "origen": "P28–P31 · «El curso es / ONLINE» · «con acceso / PERMANENTE» · «Se actualiza / constantemente / SIN COSTO»",
+      "fuente_grande": "anton", "fuente_chico": "montserrat", "acento_default": "blanco",
+      "chico_cap": 40, "chico_base": 751, "grande_cap": 96, "grande_base": 875, "grande_ancho_max": 0.80,
+      "_geo": "«El curso es» y711-751; ONLINE x218-498 · y779-875; SIN COSTO y779-875",
+      "x": 0.5,
+      "offset_chico_s": 0.09, "offset_grande_s": 0.06, "_offset": "chico: El +0,09 / con +0,11 · grande: ONLINE +0,00 / SIN +0,12 → 0,06",
+      "anim_chico": {"fade_ms": 42, "op0": 0.6, "sube": 0, "mov_ms": 0},
+      "anim_grande": {"fade_ms": 42, "op0": 0.64, "sube": 6, "mov_ms": 290, "_origen": "1er cuadro 64 % px / 246, 2º pleno; sube 6 px en ~7 cuadros"}
+    },
+    "cifra_cruza_cortes": {
+      "origen": "P32–P34 · «+3000» + «alumnos» (cruza el corte 31,865)",
+      "fuente_grande": "anton", "fuente_chico": "montserrat", "acento_default": "blanco",
+      "grande_cap": 96, "grande_base": 787, "_grande": "«+3000» x228-486 · y691-787 (centrado)",
+      "chico_cap": 43, "chico_base": 840, "_chico": "«alumnos» x256-466 · y795-840",
+      "x": 0.5,
+      "offset_grande_s": -0.45, "offset_chico_s": -0.21, "_offset": "+3000 −0,47 (palabra) / −0,43 (ficha); alumnos −0,19 / −0,23",
+      "anim_grande": {"fade_ms": 83, "op0": 0.17, "sube": 9, "mov_ms": 210, "_origen": "1er cuadro 17 % px → 94 % → pleno; sube 9 px en 5 cuadros"},
+      "anim_chico": {"fade_ms": 83, "op0": 0.4, "sube": 7, "mov_ms": 125, "_origen": "sube 7 px en 3 cuadros"}
+    },
+    "lista_apilada": {
+      "origen": "P35 · «ARGENTINA / LATAM / ESPAÑA» (izquierda, arriba)",
+      "fuente_grande": "anton", "acento_default": "blanco",
+      "caps": [110, 96], "_caps": "ARGENTINA y153-263 (110); LATAM y294-378 (84 → 96 desde 28-09, estándar); el 1º más grande, el resto igual",
+      "base0": 295, "paso": 115, "_bases": "263 / 378 / 493 → paso 115. 29-09: base0 263 → 295 (+32) para que ARGENTINA (110 + tilde + halo) arranque en y ≥ 230 (safe zone IG); en la ref arrancaba en 186 y ugc_dinamico la descartaba siempre",
+      "ancho_max": 0.90,
+      "offset_s": -0.22, "_offset_s": "−0,21 / −0,22 / −0,31 → mediana −0,22 (se adelanta)",
+      "anim": {"fade_ms": 0, "op0": 1.0, "sube": 0, "mov_ms": 0, "_origen": "de golpe (1 cuadro, sin desplazamiento)"}
+    },
+    "cta_carteles": {
+      "origen": "P36 · 7 carteles «Si querés» «aprender» «a crear contenido» «con IA» «de verdad» «dejo el link» «acá abajo»",
+      "fuente_chico": "montserrat", "acento_default": "blanco",
+      "cap": 40, "base": 873, "_geo": "ref: ascendente y843-873 (29), centrado en x 50-55 %. 28-09 → 40 (estándar)",
+      "x": 0.5, "max_palabras": 3, "max_letras": 16,
+      "offset_s": -0.11, "_offset_s": "1ª palabra: −0,08 / −0,11 / −0,07 / −0,19 / −0,27 / −0,20 / −0,02 → mediana −0,11",
+      "anim": {"fade_ms": 0, "op0": 1.0, "sube": 0, "mov_ms": 0, "_origen": "de golpe"}
+    }
+  }
+}

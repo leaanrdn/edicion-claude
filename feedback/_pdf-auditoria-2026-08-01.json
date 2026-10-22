@@ -1,0 +1,768 @@
+{
+ "out": "C:/Users/user/Downloads/AUDITORIA-MENTRA-2026-08-01.pdf",
+ "titulo": "MENTRA LABS — Auditoría semanal de creativos",
+ "subtitulo": "Loom de Gonza · 1 de agosto de 2026 · 8 anuncios auditados<br/>Métricas leídas del panel de Meta Ads Manager que se ve en el propio Loom — no estimadas.<br/>Fuente: <b>Loom Message - 1 August 2026.srt</b> + loom.com/share/8d353539ab714cbda57d230e44718f3e",
+ "pie": "EdicionClaude · Auditoría Mentra Labs · 2026-08-01",
+ "resumen": [
+  [
+   "El estado general",
+   "Gonza abre con: <i>“¿Cómo fueron estos ads? La verdad que estuvieron muy bien. Estamos arrancando con la nueva estructura, está todo re estable, estamos ganando buena guita.”</i> La semana cierra en positivo. Los dos mejores anuncios son los <b>dos pizarrones de R27</b>, con ROAS <b>4,01</b> y <b>4,61</b>."
+  ],
+  [
+   "El problema transversal, ahora con número",
+   "<b>La retención.</b> Gonza fija el benchmark por primera vez: <b>“el porcentaje de retención tiene que estar en un 20 % para que sea aceptable”</b>. Ninguna de las 8 piezas llegó — la mejor es 15,33 %. Es el mismo diagnóstico del 22-jul, pero medible."
+  ],
+  [
+   "El hallazgo más caro de la semana",
+   "El anuncio 8 (<b>ginkgo</b>) tiene <b>42 % de captura y 15,33 % de retención</b> — de lo mejor del lote — y <b>perdió plata</b>. Hipótesis de Gonza: <b>“el ad viene muy bien, no tiene picos”</b>. El dinamismo no es una variable de retención: es una variable de <b>conversión</b>."
+  ],
+  [
+   "La corrección que más le importa",
+   "<b>La toma del gotero.</b> La vio en casi todos los videos: cabeza atrás, lengua afuera, gotas cayéndose. <i>“Que no parezca porno, amigo… que ya nunca más.”</i> Verificado en el archivo: el clip es <b>Hands_with_drops_under_tongue_202607280824.mp4</b>, identificado por match de frame. Ya está fuera de circulación."
+  ],
+  [
+   "El cambio de dato",
+   "<b>La dosis pasa a 30 gotas por día: 15 a la mañana y 15 a la noche.</b> Invalida cualquier línea de copy apoyada en “son sólo dos gotas”."
+  ]
+ ],
+ "tablero": {
+  "cols": [
+   "#",
+   "Anuncio",
+   "Dur",
+   "Repros",
+   "T.prom",
+   "Captura",
+   "Retención",
+   "Compras",
+   "CPA",
+   "ROAS",
+   "Veredicto"
+  ],
+  "widths": [
+   10,
+   96,
+   20,
+   30,
+   25,
+   30,
+   36,
+   30,
+   30,
+   26,
+   62
+  ],
+  "rows": [
+   [
+    "1",
+    "timeline_r19d8_enfermera404<br/><font size=6 color='#6b6b6b'>COVID &gt; pitido</font>",
+    "0:53",
+    "45.733",
+    "0:09",
+    "46 %",
+    "10,96 %",
+    "—",
+    "—",
+    "—",
+    "<b>Ángulo COVID VALIDADO</b>"
+   ],
+   [
+    "2",
+    "mentra_pizarron_r27-c5_replica-ref",
+    "~0:52",
+    "12.740",
+    "0:08",
+    "39 %",
+    "11,73 %",
+    "<b>14</b>",
+    "$11,45",
+    "<b>4,01</b>",
+    "<b>De los más GANADORES</b>"
+   ],
+   [
+    "3",
+    "mentra_pizarra_r26-c10_enfermera49",
+    "0:51",
+    "27.233",
+    "0:08",
+    "36 %",
+    "12,14 %",
+    "—",
+    "—",
+    "—",
+    "No ganador, pero <b>rentable</b>"
+   ],
+   [
+    "4",
+    "mentra_pizarron_r27-c4_tinnitus",
+    "0:46",
+    "9.913",
+    "0:08",
+    "39 %",
+    "10,76 %",
+    "<b>9</b>",
+    "$9,77",
+    "<b>4,61</b>",
+    "<b>MUY MUY GANADOR</b>"
+   ],
+   [
+    "5",
+    "mentra_listicle5_r26m-c4_tele50<br/><font size=6 color='#6b6b6b'>5 señales</font>",
+    "1:07",
+    "12.794",
+    "0:11",
+    "42 %",
+    "<b>14,74 %</b>",
+    "—",
+    "—",
+    "—",
+    "<b>GANADOR, rentable</b>"
+   ],
+   [
+    "6",
+    "mentra_5cosas_r26-c6_nutricionista45",
+    "~1:00",
+    "14.287",
+    "<b>0:16</b>",
+    "46 %",
+    "<b>15,32 %</b>",
+    "6",
+    "$29,92",
+    "1,4",
+    "Gastó mucho, <b>bajo el ROAS rentable</b>"
+   ],
+   [
+    "7",
+    "mentra_pizarra_r26m-c9_seguridad52",
+    "0:40",
+    "12.129",
+    "0:09",
+    "<b>66 %</b>",
+    "<b>7,48 %</b>",
+    "—",
+    "—",
+    "—",
+    "No rentable · <b>avatar a explotar</b>"
+   ],
+   [
+    "8",
+    "mentra_pizarron_r29-c5_ginkgo",
+    "0:42",
+    "9.225",
+    "0:08",
+    "42 %",
+    "15,33 %",
+    "—",
+    "—",
+    "—",
+    "<b>Buenas métricas y perdió plata</b>"
+   ]
+  ],
+  "nota": "Campañas: <b>v2 tinnitus COVID 20/7</b> (1) · <b>R27 V2 muchos publicos 27/7</b> (2) · <b>R27 muchos publicos 27/7</b> (4) · <b>24/7 mujeres 45-60 zumbido · sofocos · el insomnio</b> (3 y 6) · <b>26/7 hombres 45-65 años de tinnitus sin tratar</b> (5, campaña desactivada). Rango de datos en Meta: máximo (1 jul 2023 – 1 ago 2026).",
+  "titulo": "TABLERO — los 8 anuncios auditados"
+ },
+ "lectura": [
+  [
+   "Lectura fría del tablero <font size=8 color='#6b6b6b'>(no lo dijo Gonza; sale de cruzar los datos)</font>",
+   "<b>1. Captura y retención no correlacionan.</b> El de 66 % de captura (7) tiene la peor retención (7,48 %) y perdió plata; el de 36 % (3) fue rentable. <b>El hook ya no es el cuello de botella: el cuerpo sí.</b><br/><br/><b>2. Retención tampoco garantiza ROAS.</b> El 6 tiene la 2ª mejor retención y el peor ROAS (1,4). El 4 tiene la peor retención y el mejor ROAS (4,61). La retención no se optimiza sola: se optimiza junto con ángulo y CTA.<br/><br/><b>3. El formato no explica el resultado.</b> Los dos de mejor ROAS son pizarrones… y los dos peores también son pizarra/pizarrón. Lo que separa a unos de otros es el <b>ángulo</b> y el <b>dinamismo</b>.<br/><br/><b>4. Largo no mata retención.</b> Las dos piezas más largas (1:07 y 1:00) son las de mejor retención y mayor tiempo promedio. Lo que mata es la falta de picos, no los segundos."
+  ]
+ ],
+ "videos": [
+  {
+   "n": "VIDEO 1",
+   "archivo": "timeline_r19d8_enfermera404 — COVID &gt; pitido",
+   "meta": "00:00 – 03:47 del Loom · 45.733 repros · 0:09 tiempo promedio · 46 % captura inicial · 10,96 % retención · 0:53 de duración · campaña <b>v2 tinnitus COVID 20/7</b> · estado: aprendizaje limitado",
+   "veredicto_badge": "ÁNGULO COVID VALIDADO",
+   "metricas_img": "C:/Users/user/Downloads/EdicionClaude/feedback/_img-2026-08-01/m1-covid.jpg",
+   "metricas_cap": "Panel de Meta tal como se ve en el Loom. La curva cae a ~30 % en 0:05, ~20 % en 0:10, mesetea en ~15 % y termina en ~7 % a los 0:53.",
+   "secciones": [
+    {
+     "t": "1.1 · El hook funcionó, pero NO SE ENTIENDE",
+     "warn": true,
+     "cita": "Aunque fue muy buen hook, el de ‘me contagié en la primera ola y quedé con tinnitus’, le interesó a la gente… no sabe con qué igual. Acá lo que podés especificar es: me agarró COVID y me quedó el tinnitus.",
+     "texto": "<b>Corrección:</b> el hook causal tiene que nombrar la <b>causa</b> (COVID) y el <b>síntoma</b> (el pitido) con la palabra dicha, no sugerida. Esto endurece la regla de contexto que ya tenía <b>/estructura-guion-lalanne</b>: no alcanza con que se entienda el tema, tiene que estar <i>dicha</i> la palabra."
+    },
+    {
+     "t": "1.2 · FORMATO NUEVO PEDIDO — las fases / semana a semana",
+     "cita": "Acá habla de las fases de cuánto tarda el gotero en hacer efecto. Vos lo que podés hacer es poner: ¿qué va pasando con una persona que tuvo tinnitus porque se contagió de COVID? Pum, pasás las 4 semanas. Cuatro semanas, tres razones, todo eso: al fallo con todo.",
+     "texto": "El video ya tenía una cronología <b>del producto</b>. Gonza pide la cronología <b>del problema</b>: qué le pasa semana a semana al que quedó con pitido después del COVID. Y lo generaliza: <b>los formatos enumerativos y cronológicos son apuesta segura</b>."
+    },
+    {
+     "t": "1.3 · Idioma y acento — aplica a TODA la producción",
+     "warn": true,
+     "cita": "Fíjate que el idioma mío sea tipo Español-Argentina, porque hay algunos que… no respeta el tema lingüístico, no sé cómo decirte: el acento.",
+     "bullets": [
+      "Hay clips que se salen del rioplatense. Es defecto <b>de generación</b>, no de guión: el motor le mete neutro.",
+      "El campo de idioma va <b>Español (Argentina)</b> siempre, y el bloque <b>ACCENT</b> va en TODOS los prompts — incluida la voz en off de dualcast y pizarrón.",
+      "<b>QA nuevo:</b> escuchar cada clip generado y descartar el que salga neutro, <b>antes</b> de editar."
+     ]
+    },
+    {
+     "t": "1.4 · El b-roll del pitido entra pegado",
+     "cita": "Viste ahí que hice el del pito… literalmente tenés que separar un toque, que quede un toquecito de espalda.",
+     "texto": "El insert entra demasiado pegado a la palabra: hay que dejarle <b>aire</b>. <font color='#6b6b6b'>(Nota de honestidad: el SRT viene sucio en 02:57–03:32 — el transcriptor de Loom mezcló audio del video reproducido. La lectura de “separar un toque” es firme; el resto del tramo es ruido.)</font>"
+    }
+   ]
+  },
+  {
+   "n": "VIDEO 2",
+   "archivo": "mentra_pizarron_r27-c5_replica-ref",
+   "meta": "03:48 – 05:55 del Loom · <b>14 compras · CPA $11,45 · ROAS 4,01</b> · 12.740 repros · 0:08 · 39 % captura · 11,73 % retención · campaña <b>R27 V2 muchos publicos 27/7</b>",
+   "veredicto_badge": "DE LOS MÁS GANADORES",
+   "metricas_img": "C:/Users/user/Downloads/EdicionClaude/feedback/_img-2026-08-01/m2-replica.jpg",
+   "metricas_cap": "14 compras, $11,45 por compra, ROAS 4,01. Abajo: 12.740 reproducciones, 39 % de captura inicial, 11,73 % de retención.",
+   "secciones": [
+    {
+     "t": "2.1 · EL ERROR CENTRAL DE LA SEMANA — arrancó con Ginkgo y siguió con todos",
+     "warn": true,
+     "cita": "Acá estás hablando de que el Ginkgo es uno de los componentes más estudiados y más comprados para el tinnitus, pero después arrancás a hablar de otros ingredientes. Acá lo que podías hacer es hablar de cómo el proceso del Ginkgo Biloba va… Podés hacer algo todo full Ginkgo Biloba. Acá lo podés hacer hasta animado.",
+     "bullets": [
+      "El guión (<b>guiones/R27-MIERCOLES/mentra-r27-miercoles-12.md</b>, creativo 5) abre con el superlativo del Ginkgo y después enumera <b>los 7 activos</b> en filas <i>síntoma &gt; activo</i>.",
+      "<b>Leandro lo ratifica como norma:</b> “está bueno que arranques hablando del ginkgo; el problema es que continuaste con el resto de componentes. Si te lo pedí, enfocate en el ginkgo.”",
+      "<b>No se rehace el R27.</b> Aplica desde la próxima renovación."
+     ]
+    },
+    {
+     "t": "2.2 · FORMATO NUEVO — MONO-ACTIVO (una pieza por activo)",
+     "cita": "Como queremos hablar solo de un video de Ginkgo Biloba, podemos hablar de L-Teanina y de Hesperidina y de Zinc y de todo… cada uno cómo ayuda a que se resuelva su tinnitus, y al final ponés: y esto en conjunto con los otros activos ayuda a disminuir el tinnitus.",
+     "texto": "<b>No es “un video con todos”: es una serie, un video por activo.</b> Molde del formato: <b>el activo</b> &gt; <b>qué hace</b>, explicado fácil, durante todo el video &gt; <b>frase de cierre de conjunto</b> (“y esto, junto con los otros activos, ayuda a reducir el pitido”). Da <b>7 piezas potenciales</b>: Ginkgo · L Teanina · Hesperidina · Zinc · B12 · Fosfatidilserina · Ácido Fólico.<br/><br/>Esto <b>compatibiliza</b> con la regla del 22-jul “sin ingredientes en el cuerpo”: la excepción ya estaba escrita (<i>video dedicado a UN solo activo</i>). Ahora es un formato con molde fijo, no una excepción suelta."
+    },
+    {
+     "t": "2.3 · Lo que la gente SÍ compró: el “todo junto”",
+     "cita": "Esto le interesó a la gente: el tema de que está todo junto.",
+     "texto": "El beat de <b>“no hace falta que compres todo eso por separado / está todo en un solo gotero”</b> retiene y convierte. Se conserva como remate <b>incluso en las piezas mono-activo</b>."
+    },
+    {
+     "t": "2.4 · El CTA le encantó — se conserva tal cual",
+     "cita": "El CTA, que es lo del link abajo, me encantó.",
+     "texto": "Confirma la corrección de R27: CTA corto, sutil, apuntando al link, <b>sin enumerar la oferta</b>. El cambio fue el correcto."
+    },
+    {
+     "t": "2.5 · Pero la retención hay que subirla",
+     "cita": "Por más de que no tenga buena retención… porcentaje de retención hay que mejorar esas cosas, pero el CTA es muy bueno y se ve que estuvo convirtiendo bien por esto."
+    }
+   ]
+  },
+  {
+   "n": "VIDEO 3",
+   "archivo": "mentra_pizarra_r26-c10_enfermera49",
+   "meta": "05:59 – 07:40 del Loom · 27.233 repros · 0:08 · 36 % captura · 12,14 % retención · 0:51 · campaña <b>24/7 mujeres 45-60 zumbido · sofocos · el insomnio</b>",
+   "veredicto_badge": "NO GANADOR, PERO RENTABLE",
+   "metricas_img": "C:/Users/user/Downloads/EdicionClaude/feedback/_img-2026-08-01/m3-enfermera49.jpg",
+   "secciones": [
+    {
+     "t": "3.1 · El hook “¿VOS SABÍAS QUE…?” se reutiliza",
+     "cita": "El ‘vos sabías que’ lo podemos reusar de hook para otras cosas.",
+     "texto": "Queda como <b>arquetipo de hook oficial</b> del banco."
+    },
+    {
+     "t": "3.2 · El combo zumbido + sofocos + insomnio funciona",
+     "cita": "Lo del zumbido, sofocos, insomnio estuvo funcionando; se ve que en este video no.",
+     "texto": "El combo de síntomas sigue vivo como segmentación, aunque esta pieza no lo capitalizó."
+    },
+    {
+     "t": "3.3 · ÁNGULO MUERTO — el estrógeno",
+     "warn": true,
+     "cita": "Esto es lo del estrógeno: no le interesó a la gente.",
+     "texto": "<b>Se saca del banco de ángulos.</b> La perimenopausia sigue siendo un <b>público</b> válido; lo que no funciona es <b>explicar por la vía hormonal</b> (el estrógeno como mecanismo)."
+    },
+    {
+     "t": "3.4 · HOOK NUEVO potencialmente ganador",
+     "cita": "Un hook de ‘dormís cortado todas las noches a causa del pitido’ — esto puede ser muy ganador."
+    },
+    {
+     "t": "3.5 · REGLA DURA DE LÉXICO — “el pitido”, no “el tinnitus”",
+     "warn": true,
+     "cita": "Porque para la gente… yo le pregunto a la gente lo del tinnitus y la verdad que no entiende nada. Entonces: el pitido, en los oídos, algo así le podemos decir.",
+     "bullets": [
+      "En el <b>HOOK</b> y en el <b>DOLOR</b> se dice <b>“el pitido”</b> o <b>“el zumbido en el oído”</b>.",
+      "<b>“Tinnitus” recién más adelante</b> (mecanismo, autoridad), cuando el síntoma ya fue nombrado — o si el avatar es profesional.",
+      "Ojo con la regla vieja: sigue prohibido el <b>verbo</b> <i>zumbar / zumban</i>. El <b>sustantivo</b> <i>zumbido</i> está permitido y ahora <b>recomendado</b>. Se aclara para que no se lea como contradicción."
+     ]
+    },
+    {
+     "t": "3.6 · ÁNGULO NUEVO — “lo tapan” vs. “no lo tapamos”",
+     "cita": "Acá habla de que va derecho al problema, mientras que otras soluciones tapan el problema. Nosotros cortamos de raíz y la otra gente tapa el problema nomás. Eso también lo podemos generar como un ángulo nuevo.",
+     "texto": "Villano nuevo y nítido: <b>las soluciones que TAPAN</b> — ruido blanco, ventilador, subir la tele, audífonos, “acostumbrate”. Mentra no tapa.<br/><b>Traducción de copy (regla de marca intacta):</b> se dice <i>“va derecho al lugar” / “no lo tapa”</i>, <b>nunca “corta de raíz”</b>, que suena a promesa de cura."
+    }
+   ]
+  },
+  {
+   "n": "VIDEO 4",
+   "archivo": "mentra_pizarron_r27-c4_tinnitus",
+   "meta": "07:42 – 09:10 del Loom · <b>9 compras · CPA $9,77 · ROAS 4,61 (el mejor de la semana)</b> · 9.913 repros · 0:08 · 39 % captura · 10,76 % retención · 0:46",
+   "veredicto_badge": "MUY MUY GANADOR",
+   "metricas_img": "C:/Users/user/Downloads/EdicionClaude/feedback/_img-2026-08-01/m4-r27c4.jpg",
+   "metricas_cap": "9 compras, $9,77 por compra, ROAS 4,61 — el mejor retorno del lote, con la peor retención del lote.",
+   "secciones": [
+    {
+     "t": "4.1 · CORRECCIÓN DE COPY — “dormir de un tirón” &gt; “dormir enseguida / dormir rápido”",
+     "warn": true,
+     "cita": "Lo de ‘dormir de un tirón’ no; acá poné ‘dormir enseguida’, ‘dormir rápido’. Tirale siempre al prompt de Claude que lo español-argentina a full.",
+     "texto": "<b>No es sólo registro: cambia la promesa.</b> Lo que compra el público es <b>quedarse dormido rápido</b>, no <i>dormir del tirón</i>.",
+     "img": "C:/Users/user/Downloads/EdicionClaude/feedback/_img-2026-08-01/curva-r27c4.jpg",
+     "img_cap": "El pizarrón tal como lo mostró: “1. la mesa larga · 2. dormir de un tirón · 3. las juntadas del domingo”. La fila 2 es la que hay que reescribir."
+    },
+    {
+     "t": "4.2 · Lo que estuvo muy bien",
+     "cita": "Tema de ‘ese pitido tiene una razón concreta’, de noche, en pleno — muy bueno, muy bueno. Buen hook. Habla del Ginkgo, va derecho al oído.",
+     "texto": "<b>“El pitido tiene una razón concreta”</b> queda como línea-ancla del banco de MECANISMO."
+    },
+    {
+     "t": "4.3 · Por qué retiene poco",
+     "warn": true,
+     "cita": "El porcentaje de retención, se ve que en este formato, como es tipo sólo un pizarrón, medio que no hace que la gente se quede.",
+     "texto": "<b>El pizarrón puro (cámara estática, sin b-roll) convierte pero no retiene.</b> Hay que darle picos sin romper el formato."
+    },
+    {
+     "t": "4.4 · Ángulos a disparar desde este ad",
+     "bullets": [
+      "<b>dormir enseguida</b>",
+      "<b>las juntadas del domingo</b>",
+      "<b>“no lo tapamos, lo reducimos”</b>"
+     ]
+    },
+    {
+     "t": "4.5 · INSTRUCCIÓN PERMANENTE — iterar los validados",
+     "cita": "Todos los ads que te voy pasando así, de validados, en la carpeta: andá identificando los guiones, los patrones de por qué carajo son ganadores, y tratá de iterarlos, replicarlos, así cada vez salen más fácil, como agua.",
+     "texto": "<b>Se institucionaliza:</b> cada auditoría deja los ads validados fichados con su patrón, y la renovación siguiente arranca <b>iterando</b> esos patrones, no de cero. Queda como archivo vivo en <b>MENTRA-METRICAS.md</b>."
+    },
+    {
+     "t": "4.6 · REGLA NUEVA DE HOOK (de Tommy) — el hook dice el RESULTADO IDEAL",
+     "cita": "Los hooks que van a funcionar una banda, me lo dice Tommy, es ya decirles lo que sería su resultado ideal. ‘Reduje muchísimo el tinnitus’. ‘Me alegré tanto cuando reduje el pitido’. ‘Mirá cómo con Mentra reduje el zumbido’… que ya el hook tire la situación ideal que el cliente quiere.",
+     "texto": "<b>Nueva familia de hook: HOOK RESULTADO.</b> Convive con HOOK MIEDO, no lo reemplaza. Sigue prohibido prometer cura: se dice <b>reduje / bajó / se me achicó / pasó a segundo plano</b>, nunca <i>se me fue</i> ni <i>me curé</i>."
+    },
+    {
+     "t": "4.7 · Léxico, otra vez",
+     "cita": "El zumbido, decís siempre: el zumbido. El zumbido en el oído."
+    }
+   ]
+  },
+  {
+   "n": "VIDEO 5",
+   "archivo": "mentra_listicle5_r26m-c4_tele50 — “5 señales”",
+   "meta": "10:31 – 11:51 del Loom · 12.794 repros · 0:11 tiempo promedio · 42 % captura · <b>14,74 % retención</b> · 1:07 · campaña <b>26/7 hombres 45-65 años de tinnitus sin tratar</b>",
+   "veredicto_badge": "GANADOR Y RENTABLE",
+   "metricas_img": "C:/Users/user/Downloads/EdicionClaude/feedback/_img-2026-08-01/curva-listicle.jpg",
+   "metricas_cap": "“Mirá cómo retuvo la gente, retuvo una banda.” La curva se sostiene sobre el 20 % hasta pasados los 0:10 y baja suave — la más plana de las ocho.",
+   "secciones": [
+    {
+     "t": "5.1 · EXPLOTAR — cada señal, un creativo",
+     "cita": "Mirá, cinco señales: es terrible cómo sirven las cinco señales. Tuve una banda en las 5 razones, así que te digo que analices bien estas 5 razones y le tires POR SEPARADO a cada una.",
+     "texto": "<b>El listicle no sólo se repite: se DESPIEZA.</b> Cada ítem de un listicle ganador se convierte en <b>un creativo propio</b>, con su hook y su público. Multiplica un winner por cinco sin inventar un ángulo nuevo. <b>Es la fábrica más barata que tenemos y no la estábamos usando.</b>"
+    },
+    {
+     "t": "5.2 · Ángulos confirmados dentro del listicle",
+     "bullets": [
+      "perder el hilo de las conversaciones por el pitido",
+      "el sueño / no poder dormir",
+      "estar con gente",
+      "<b>subir el volumen de la tele porque no aguantás más el pitido</b>"
+     ]
+    },
+    {
+     "t": "5.3 · HOOKS POR EDAD — explícitos",
+     "cita": "En el hook mismo podemos tirar videos: ‘si tenés 30 años’, ‘si tenés 40’, ‘si tenés 50 años’. Acá lo que más está funcionando, fijate: 55 años, 50 años, 60 años, más de 65. Podemos tirar a todos esos, mal.",
+     "texto": "<b>La edad va DICHA en el hook.</b> Escalera que funciona hoy: <b>50 · 55 · 60 · 65+</b>. 30 y 40 se prueban, pero el peso está arriba de 50."
+    }
+   ]
+  },
+  {
+   "n": "VIDEO 6",
+   "archivo": "mentra_5cosas_r26-c6_nutricionista45",
+   "meta": "12:20 – 14:33 del Loom · <b>6 compras · CPA $29,92 · ROAS 1,4</b> · 14.287 repros · <b>0:16 tiempo promedio</b> · 46 % captura · 15,32 % retención",
+   "veredicto_badge": "GASTÓ MUCHO Y QUEDÓ BAJO EL ROAS RENTABLE",
+   "mal": true,
+   "metricas_img": "C:/Users/user/Downloads/EdicionClaude/feedback/_img-2026-08-01/m6-5cosas.jpg",
+   "metricas_cap": "6 compras a $29,92 y ROAS 1,4 — con 46 % de captura y 15,32 % de retención. La pieza retiene y no rinde.",
+   "secciones": [
+    {
+     "t": "6.1 · Acá salió el BENCHMARK",
+     "warn": true,
+     "cita": "El porcentaje de retención tiene que estar en un 20 % para que sea muy bueno, para que sea aceptable."
+    },
+    {
+     "t": "6.2 · FALTA DINAMISMO — “muestra mucho a la chica”",
+     "warn": true,
+     "cita": "Capaz acá lo que podemos hacer es darle más dinamismo al tema del video, porque acá muestra mucho a la chica.",
+     "texto": "<b>Diagnóstico:</b> demasiado a-roll continuo del avatar. Con 0:16 de tiempo promedio no es que se van temprano: es que <b>no hay picos que sostengan</b>.<br/><b>Corrección:</b> en formatos “5 cosas / 5 señales / N razones”, <b>cada ítem lleva su propio corte visual</b> (b-roll o cartel). No se resuelve todo sobre la cara."
+    },
+    {
+     "t": "6.3 · TÍTULO EN PANTALLA — obligatorio en los enumerativos",
+     "cita": "Me gustó mucho el formato de nombrar cinco cosas. Podemos cambiar el contenido pero siguiendo siempre el formato de 5 cosas. Capaz le podés poner algún título: ‘5 cosas que hacen que aumente tu pitido’. Siempre títulos.",
+     "texto": "Todo creativo enumerativo abre con un <b>cartel de título</b> que nombra la promesa completa. Estático, dentro del safe zone de IG, sin tapar caras."
+    },
+    {
+     "t": "6.4 · ÁNGULO NUEVO — taparlo lo alimenta",
+     "cita": "Acá habla de que el ruido del ventilador, el taparlo con cosas, le da todavía alimento a ese zumbido, porque sin esos sonidos no te calmás. Entonces ahí ya hay un nuevo ángulo.",
+     "texto": "Hermano del ángulo 3.6: <b>taparlo con ruido de fondo genera dependencia</b> — sin el ventilador o la tele ya no podés dormir. El villano no es el pitido: es la muleta."
+    },
+    {
+     "t": "6.5 · ÁNGULO NUEVO — la meditación",
+     "cita": "Podés abrir un nuevo ángulo, el tema de la meditación: algo que te va a ayudar en la meditación."
+    },
+    {
+     "t": "6.6 · ÁNGULO NUEVO — el gasto / el ahorro",
+     "cita": "Acá habla de sumar una pastilla para cada síntoma… eso también, el tema del gasto, el ahorro, vende una banda, así que eso también lo podemos probar.",
+     "texto": "Polifarmacia leída <b>por plata</b>, no por eficacia: cuánto se te va por mes en frascos que no apuntan al oído. <b>Sin decir precios de Mentra</b> — la regla de marca queda intacta."
+    }
+   ]
+  },
+  {
+   "n": "VIDEO 7",
+   "archivo": "mentra_pizarra_r26m-c9_seguridad52",
+   "meta": "15:10 – 16:49 del Loom · 12.129 repros · 0:09 · <b>66 % captura inicial (la más alta de las 8)</b> · <b>7,48 % retención (la más baja)</b> · 0:40",
+   "veredicto_badge": "NO RENTABLE · PERO EL AVATAR ES ORO",
+   "mal": true,
+   "metricas_img": "C:/Users/user/Downloads/EdicionClaude/feedback/_img-2026-08-01/m7-seguridad.jpg",
+   "metricas_cap": "66 % de captura inicial con 7,48 % de retención: el hook es excelente y el cuerpo no lo sostiene. Es el caso más nítido de la semana.",
+   "secciones": [
+    {
+     "t": "7.1 · El AVATAR está para explotar (el ángulo no)",
+     "cita": "Este avatar está para re-explotarlo, porque tiene una tasa de captura inicial muy muy buena. Capaz a la gente no le gustó el tema de este ángulo, pero el avatar de seguridad, sí.",
+     "texto": "<b>Separar las dos variables.</b> Avatar bueno + ángulo malo =&gt; se conserva el avatar y se cambia el ángulo; no se tira la pieza entera.",
+     "bullets": [
+      "<b>Familia de avatar a expandir — los que laburan de noche:</b> seguridad / turno noche · patovica · el del estacionamiento 24 h · McDonald’s · cualquier laburo nocturno.",
+      "<b>Pero envejecido:</b> “más que nada para el avatar de más grande: más de 45, más de 30.”"
+     ]
+    },
+    {
+     "t": "7.2 · El hook “vos sabías que” se re-repite",
+     "cita": "Este hook lo podemos re-repetir, amigo, con otros ángulos también. Literal.",
+     "texto": "Ejemplo del propio ad: <i>“¿Vos sabías que los turnos noche podían agrandar el zumbido?”</i>"
+    },
+    {
+     "t": "7.3 · Gonza va a pasar estos videos al sistema",
+     "cita": "Estos videos yo también se los voy a pasar a Claudio, para que cuando te haga los públicos entienda también mis correcciones.",
+     "texto": "<b>Operativo:</b> el feedback entra al sistema, no queda en el Loom. Este documento es exactamente eso."
+    }
+   ]
+  },
+  {
+   "n": "VIDEO 8",
+   "archivo": "mentra_pizarron_r29-c5_ginkgo",
+   "meta": "16:50 – 18:46 del Loom · 9.225 repros · 0:08 · 42 % captura · 15,33 % retención · 0:42",
+   "veredicto_badge": "BUENAS MÉTRICAS Y PERDIÓ PLATA",
+   "mal": true,
+   "metricas_img": "C:/Users/user/Downloads/EdicionClaude/feedback/_img-2026-08-01/m8-ginkgo.jpg",
+   "secciones": [
+    {
+     "t": "8.1 · HIPÓTESIS DE GONZA — el video no tiene picos",
+     "warn": true,
+     "cita": "Llegué a una hipótesis de por qué este video no fue ganador, si tiene más de un 42 % y un 15 % de retención. El video está muy muy bueno… pero como no es tan dinámico, capaz es por eso. El ad viene muy bien, no tiene picos.",
+     "texto": "<b>Métricas buenas + cero picos = no convierte.</b> Es la mejor evidencia de la semana de que el <b>dinamismo es una variable de CONVERSIÓN</b>, no sólo de retención."
+    },
+    {
+     "t": "8.2 · Corte abrupto + salto de voz",
+     "warn": true,
+     "cita": "Este corte re abrupto, que no me gustó para nada… cambió mucho la voz.",
+     "texto": "Entre clips del mismo bloque hay <b>salto de timbre y energía</b>, y el corte entra seco. <b>Corrección:</b> QA de continuidad de voz entre clips consecutivos + transición o aire donde el timbre cambia."
+    },
+    {
+     "t": "8.3 · LA CORRECCIÓN MÁS FUERTE DE LA AUDITORÍA — la toma del gotero",
+     "warn": true,
+     "cita": "No me gusta esto, y lo vi casi en TODOS los videos… lo de la lengua: se le caen las gotas. Que no parezca porno, amigo. Que no esté con la cabeza para atrás, que la tome normal, que no se le caigan las gotas. Que ya nunca más lo hagas de la lengua abierta y que se le caigan todas las gotas. Hacelo normal: tac, una, que entre, chau.",
+     "texto": "<b>Verificado en el archivo.</b> En <b>mentra_pizarron_r29-c5_ginkgo.mp4</b>, segundos <b>34–38</b>: boca abierta, cabeza atrás, lengua afuera, gotas ámbar cayendo y desbordando.<br/><br/><b>Clip identificado por match de frame</b> (no por nombre): <b>Hands_with_drops_under_tongue_202607280824.mp4</b>, que venía de <font face='PopSB'>RENO 27-7 MENTRA/a5/</font>. <b>Eliminado de circulación</b> — movido a <font face='PopSB'>MENTRALABS B-ROLL/_DESCARTADOS/gotero-lengua/</font>.",
+     "img": "C:/Users/user/Downloads/EdicionClaude/feedback/_img-2026-08-01/gotero-mal.jpg",
+     "img_cap": "Los tres frames del defecto, tal como salen del anuncio entregado (34 s, 36 s, 38 s)."
+    },
+    {
+     "t": "8.3 bis · Ojo al elegir — hay más clips con la misma pose",
+     "warn": true,
+     "texto": "Se eliminó <b>solo el clip señalado</b>. Pero el defecto no es exclusivo de esa toma: hay varios clips más, en el banco y en las carpetas de reno, con la misma pose. <b>No están eliminados</b> — se revisan <b>por frame</b> antes de usar, y si no cumplen el molde de abajo, no entran.",
+     "img": "C:/Users/user/Downloads/EdicionClaude/feedback/_img-2026-08-01/gotero-banco-mal.jpg",
+     "img_cap": "Cuatro ejemplos del mismo defecto que siguen en el banco: cabeza echada atrás, lengua afuera, gotas que desbordan. Se descartan al elegir, mirando la hoja de contactos.",
+     "tabla": {
+      "cols": [
+       "Clip a revisar antes de usar",
+       "Dónde está"
+      ],
+      "widths": [
+       290,
+       120
+      ],
+      "rows": [
+       [
+        "Hands_with_drops_under_tongue_202607280821.mp4 · …280810.mp4",
+        "RENO 27-7 MENTRA/a5 · /a4"
+       ],
+       [
+        "Using_sublingual_dropper_in_bath…_202607231353 / …1429.mp4",
+        "4_PRODUCTO/PRODUCTO_FRASCO"
+       ],
+       [
+        "Dropper_drops_falling_under_tongue_202607181129.mp4",
+        "4_PRODUCTO/PRODUCTO_FRASCO"
+       ],
+       [
+        "Close-up_sublingual_product_202606041755 / …052214.mp4",
+        "4_PRODUCTO/PRODUCTO_FRASCO"
+       ],
+       [
+        "r19-gotero_sublingual.mp4 · NEW25 / NEW26_PRODUCTO_sublingua",
+        "4_PRODUCTO/PRODUCTO_FRASCO"
+       ],
+       [
+        "Dropper_falling_drops_under_tongue_202607142006.mp4 (+ copia)",
+        "_EXCLUSIVOS/r14-"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "8.3 ter · EL MOLDE CORRECTO DE LA TOMA (queda escrito en /prompteo y en el banco)",
+     "bullets": [
+      "boca <b>apenas entreabierta</b>",
+      "<b>cabeza derecha</b>, nunca echada para atrás",
+      "la punta del gotero <b>entra</b> a la boca y descarga <b>debajo de la lengua</b>",
+      "<b>cero gotas visibles cayendo o desbordando</b>",
+      "gesto <b>rápido y cotidiano</b>: entra, una, listo",
+      "<b>sin lengua afuera</b>; cierra la boca y sigue con lo suyo"
+     ]
+    },
+    {
+     "t": "8.4 · El CTA falló acá",
+     "cita": "Es como que el CTA medio que peteó.",
+     "texto": "Mismo formato de CTA que el ganador (video 2), pero no cerró. Diagnóstico probable: llegó <b>sin pico previo</b>, así que el link no encontró intención. <b>Se ataca por dinamismo, no por CTA.</b>"
+    }
+   ]
+  }
+ ],
+ "cierre": [
+  {
+   "t": "CIERRE DEL LOOM — cambia la dosis",
+   "secciones": [
+    {
+     "t": "30 gotas por día: 15 a la mañana, 15 a la noche",
+     "warn": true,
+     "cita": "Y después te tengo que pasar esto: que a los guiones, ahora vos digas que son 30 gotas por día — 15 a la mañana y 15 a la noche. Eso es todo.",
+     "bullets": [
+      "<b>Reemplaza</b> el “2 o 3 gotas por día” que tenía la ficha de marca.",
+      "<b>Impacto en copy:</b> cualquier línea apoyada en “son sólo dos gotas” <b>deja de ser verdadera</b>. Estaba en el Banco PRUEBA, dispositivo <i>b6 · El tamaño del gesto</i> — ya corregido.",
+      "<b>Impacto en el argumento:</b> el gesto ya no es “chiquito”. El ángulo pasa a ser <b>la rutina simple de dos veces por día</b> — mañana y noche —, no “casi nada”."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "LA REGLA MADRE — un formato distinto por renovación",
+   "secciones": [
+    {
+     "texto": "<b>Pedido directo de Leandro</b> (no sale del Loom): <i>“Es obligatorio que cada renovación tenga un formato distinto — hook + ángulo. Entiendo que formato también abarca lo visual, pero muchos de los ads son UGC, entonces deben ser distintos en dinámica / ángulo: no es lo mismo un profesional haciendo un ‘5 razones…’ que un profesional haciendo un QA dualcast con póster atrás.”</i>"
+    },
+    {
+     "t": "Traducción operativa",
+     "texto": "Un creativo se identifica por la tripleta <b>BASE × DINÁMICA × ÁNGULO</b>, y esa tripleta <b>no se puede repetir ni dentro de la tanda ni contra las tandas anteriores</b>. Queda escrito en <b>TAXONOMIA-creativos.md §7</b> y lo mide <b>variedad.py</b>, que ahora chequea también contra el registro histórico.<br/><br/><b>La DINÁMICA es el eje que faltaba</b> — cómo avanza el discurso, más allá de quién habla y dónde:"
+    },
+    {
+     "tabla": {
+      "cols": [
+       "Dinámica",
+       "Cómo avanza el discurso",
+       "Ejemplo de la semana"
+      ],
+      "widths": [
+       90,
+       190,
+       130
+      ],
+      "rows": [
+       [
+        "ENUMERATIVA",
+        "lista numerada con título en pantalla",
+        "“5 señales” (video 5)"
+       ],
+       [
+        "CRONOLÓGICA",
+        "línea de tiempo: semana 1, 2, 3, 4",
+        "el pedido nuevo del COVID (video 1)"
+       ],
+       [
+        "Q&A",
+        "voz en off pregunta, avatar responde",
+        "dualcast"
+       ],
+       [
+        "DEMOSTRATIVA",
+        "se dibuja / se muestra mientras se explica",
+        "pizarrón (videos 2, 4, 8)"
+       ],
+       [
+        "MONO-TEMA",
+        "un solo objeto de estudio de punta a punta",
+        "MONO-ACTIVO (formato nuevo)"
+       ],
+       [
+        "COMPARATIVA",
+        "esto vs. aquello",
+        "“lo tapan” vs. “no lo tapamos”"
+       ],
+       [
+        "CONFESIONAL",
+        "primera persona, corrido",
+        "testimonial"
+       ],
+       [
+        "DESPIECE",
+        "un ítem de un listicle ganador, solo",
+        "cada una de las 5 señales"
+       ],
+       [
+        "CONVERGENCIA",
+        "varias personas coinciden sin coordinarse",
+        "vox-pop"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "t": "CHANGELOG — qué se corrigió en el sistema",
+   "secciones": [
+    {
+     "texto": "Todo lo de arriba ya está aplicado. No queda nada pendiente de escribir en las skills."
+    },
+    {
+     "tabla": {
+      "cols": [
+       "#",
+       "Dónde",
+       "Qué cambió"
+      ],
+      "widths": [
+       16,
+       105,
+       289
+      ],
+      "rows": [
+       [
+        "1",
+        "/marcas",
+        "<b>Dosis: 30 gotas/día (15 mañana + 15 noche)</b>, reemplaza “2-3 gotas”"
+       ],
+       [
+        "2",
+        "/marcas",
+        "Léxico: <b>“el pitido / el zumbido en el oído”</b> por defecto; “tinnitus” recién después. Verbo <i>zumbar</i> sigue prohibido"
+       ],
+       [
+        "3",
+        "/marcas",
+        "Ángulo <b>estrógeno = MUERTO</b>. Perimenopausia sigue siendo público"
+       ],
+       [
+        "4",
+        "/marcas",
+        "Ángulos nuevos validados: <i>lo tapan vs. no lo tapamos</i> · <i>taparlo lo alimenta</i> · <i>el gasto / el ahorro</i> · <i>meditación</i> · <i>COVID &gt; pitido</i>"
+       ],
+       [
+        "5",
+        "/marcas",
+        "Familia de avatar <b>turno noche</b> (+45 / +30) marcada como alta captura"
+       ],
+       [
+        "6",
+        "/estructura-guion-lalanne",
+        "<b>HOOK RESULTADO</b> como familia de hook oficial junto a HOOK MIEDO"
+       ],
+       [
+        "7",
+        "/estructura-guion-lalanne",
+        "El hook causal <b>nombra causa + síntoma</b> explícitos"
+       ],
+       [
+        "8",
+        "/estructura-guion-lalanne",
+        "<b>Regla MONO-ACTIVO</b>: si la pieza es de un activo, no se nombra otro"
+       ],
+       [
+        "9",
+        "/estructura-guion-lalanne",
+        "Banco PRUEBA <i>b6</i> reescrito por la dosis nueva; “dormir de un tirón” &gt; “dormir enseguida”"
+       ],
+       [
+        "10",
+        "/estructura-guion-lalanne",
+        "<b>Meta de retención 20 %</b> escrita en el checklist"
+       ],
+       [
+        "11",
+        "/prompteo",
+        "<b>Molde obligatorio de la toma del gotero</b> + prohibición explícita de lengua afuera / gotas cayendo"
+       ],
+       [
+        "12",
+        "/prompteo",
+        "Idioma <b>Español (Argentina)</b> + QA de acento por clip antes de editar"
+       ],
+       [
+        "13",
+        "/edicion-aroll",
+        "<b>Norma de PICOS</b>: cadencia mínima de eventos visuales por formato"
+       ],
+       [
+        "14",
+        "/edicion-aroll",
+        "<b>Cartel de título</b> obligatorio en creativos enumerativos"
+       ],
+       [
+        "15",
+        "/edicion-aroll",
+        "QA de <b>continuidad de voz</b> y de cortes abruptos entre clips"
+       ],
+       [
+        "16",
+        "/edicion-aroll",
+        "El b-roll entra con <b>aire</b>, no pegado a la palabra"
+       ],
+       [
+        "17",
+        "Banco b-roll",
+        "El clip señalado (<i>Hands_with_drops_under_tongue_202607280824</i>) fuera de circulación + nota con el molde correcto y la lista de clips a revisar por frame"
+       ],
+       [
+        "18",
+        "TAXONOMIA-creativos.md",
+        "Eje nuevo <b>DINÁMICA</b> + norma “ninguna renovación repite formato”"
+       ],
+       [
+        "19",
+        "variedad.py",
+        "Mide el eje DINÁMICA y chequea <b>contra las tandas anteriores</b>"
+       ],
+       [
+        "20",
+        "MENTRA-METRICAS.md <i>(nuevo)</i>",
+        "Tablero de benchmarks + ficha de cada ad validado y su patrón"
+       ],
+       [
+        "21",
+        "guiones/banco-angulos.md",
+        "Ángulos vivos / muertos actualizados con esta auditoría"
+       ],
+       [
+        "22",
+        "guiones/banco-hooks-validados.md <i>(nuevo)</i>",
+        "Hooks validados, arquetipos reutilizables y escalera de edad"
+       ],
+       [
+        "23",
+        "CLAUDE.md · SISTEMA.md",
+        "Reglas nuevas incorporadas al mapa maestro"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "Prioridad de trabajo fijada por Leandro",
+     "bullets": [
+      "<b>La estructura Lalanne es el piso, el más básico. No se toca.</b>",
+      "<b>Primero:</b> aplicar todas estas correcciones.",
+      "<b>Después:</b> probar estructuras y guiones nuevos sobre esa base ya corregida."
+     ]
+    }
+   ]
+  }
+ ]
+}

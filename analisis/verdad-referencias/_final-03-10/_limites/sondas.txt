@@ -1,0 +1,80 @@
+### limites
+  limite_movil_movil_seco                        rec=True fp=0 tipo=seco [(3.0, 'seco', 5.0)]
+  limite_movil_movil_fundido20                   rec=True fp=0 tipo=gradual [(3.0, 'gradual', 4.5)]
+  limite_movil_movil_fundido40                   rec=True fp=0 tipo=gradual [(3.0, 'gradual', 3.5)]
+  limite_movil_movil_fundido60                   rec=True fp=0 tipo=gradual [(3.0, 'gradual', 3.5)]
+  limite_movil_movil_slide40                     rec=False fp=0 tipo=None []
+  limite_hablante_movil_seco                     rec=True fp=0 tipo=seco [(3.0, 'seco', 5.5)]
+  limite_hablante_movil_fundido20                rec=True fp=0 tipo=seco [(3.0, 'seco', 5.5)]
+  limite_hablante_movil_fundido40                rec=True fp=0 tipo=gradual [(2.767, 'gradual', 2.5), (3.0, 'gradual', 3.5)]
+  limite_hablante_movil_fundido60                rec=True fp=0 tipo=gradual [(3.0, 'gradual', 3.5)]
+  limite_hablante_movil_slide40                  rec=True fp=0 tipo=seco [(3.2, 'seco', 2.75)]
+  limite_3d_3d_seco                              rec=True fp=0 tipo=gradual [(3.0, 'gradual', 3.25)]
+  limite_3d_3d_fundido20                         rec=False fp=0 tipo=None []
+  limite_3d_3d_fundido40                         rec=False fp=0 tipo=None []
+  limite_3d_3d_fundido60                         rec=False fp=0 tipo=None []
+  limite_3d_3d_slide40                           rec=True fp=0 tipo=parcial [(3.2, 'parcial', 2.0)]
+  limite_3dgemelo_3dgemelo_seco                  rec=True fp=0 tipo=gradual [(3.0, 'gradual', 2.0)]
+  limite_3dgemelo_3dgemelo_fundido20             rec=False fp=0 tipo=None []
+  limite_3dgemelo_3dgemelo_fundido40             rec=False fp=0 tipo=None []
+  limite_3dgemelo_3dgemelo_fundido60             rec=False fp=0 tipo=None []
+  limite_3dgemelo_3dgemelo_slide40               rec=False fp=0 tipo=None []
+  limite_oscura_oscura_seco                      rec=True fp=0 tipo=parcial [(3.0, 'parcial', 5.5)]
+  limite_oscura_oscura_fundido20                 rec=True fp=0 tipo=gradual [(2.77, 'gradual', 5.0)]
+  limite_oscura_oscura_fundido40                 rec=True fp=0 tipo=gradual [(3.0, 'gradual', 4.5)]
+  limite_oscura_oscura_fundido60                 rec=True fp=0 tipo=gradual [(3.033, 'gradual', 4.0)]
+  limite_oscura_oscura_slide40                   rec=True fp=0 tipo=parcial [(3.2, 'parcial', 3.25)]
+  limite_foto_foto_seco                          rec=True fp=0 tipo=parcial [(3.0, 'parcial', 5.0)]
+  limite_foto_foto_fundido20                     rec=True fp=0 tipo=gradual [(3.0, 'gradual', 4.0)]
+  limite_foto_foto_fundido40                     rec=True fp=0 tipo=gradual [(3.0, 'gradual', 4.0)]
+  limite_foto_foto_fundido60                     rec=True fp=0 tipo=gradual [(3.033, 'gradual', 3.0)]
+  limite_foto_foto_slide40                       rec=True fp=0 tipo=parcial [(3.07, 'parcial', 3.5)]
+  control movil      limites falsos=0 []
+  control 3d         limites falsos=0 []
+  control hablante   limites falsos=0 []
+  control oscura     limites falsos=0 []
+   (52 s)
+### cortes
+  corte_movil_movil_seco                   verdad=seco|seco                  salida=seco(0.03) apertura=seco(0.03) mov=video/video OK gruesa=[None, None]
+  corte_movil_movil_fundido30              verdad=transicion|transicion      salida=transicion(0.67) apertura=transicion(0.67) mov=video/video OK gruesa=[None, None]
+  corte_movil_movil_fundido80              verdad=transicion|transicion      salida=transicion(0.73) apertura=transicion(0.73) mov=video/video OK gruesa=[None, None]
+  corte_movil_movil_slide40                verdad=None|deslizamiento         salida=transicion(0.57) apertura=transicion(0.57) mov=video/video MAL gruesa=[None, None]
+  corte_hablante_movil_seco                verdad=seco|seco                  salida=seco(0.03) apertura=seco(0.03) mov=video/video OK gruesa=[None, None]
+  corte_hablante_movil_fundido30           verdad=transicion|transicion      salida=transicion(0.3) apertura=transicion(0.3) mov=video/video OK gruesa=[None, None]
+  corte_hablante_movil_fundido80           verdad=transicion|transicion      salida=transicion(0.67) apertura=transicion(0.67) mov=video/video OK gruesa=[None, None]
+  corte_hablante_movil_slide40             verdad=None|deslizamiento         salida=None(0.37) apertura=deslizamiento(0.37) mov=video/video OK gruesa=[None, None]
+  corte_3d_3d_seco                         verdad=seco|seco                  salida=seco(0.03) apertura=seco(0.03) mov=video/video OK gruesa=[None, None]
+  corte_3d_3d_fundido30                    verdad=transicion|transicion      salida=transicion(0.2) apertura=transicion(0.2) mov=video/video OK gruesa=[None, None]
+  corte_3d_3d_fundido80                    verdad=transicion|transicion      salida=transicion(0.2) apertura=transicion(0.2) mov=video/video OK gruesa=[None, None]
+  corte_3d_3d_slide40                      verdad=None|deslizamiento         salida=transicion(0.2) apertura=transicion(0.2) mov=video/video MAL gruesa=[None, None]
+  corte_foto_foto_seco                     verdad=seco|seco                  salida=seco(0.03) apertura=seco(0.03) mov=fijo/fijo OK gruesa=[None, None]
+  corte_foto_foto_fundido30                verdad=transicion|transicion      salida=transicion(0.27) apertura=transicion(0.27) mov=fijo/fijo OK gruesa=[None, None]
+  corte_foto_foto_fundido80                verdad=transicion|transicion      salida=transicion(0.67) apertura=transicion(0.67) mov=fijo/fijo OK gruesa=[None, None]
+  corte_foto_foto_slide40                  verdad=None|deslizamiento         salida=transicion(0.37) apertura=transicion(0.37) mov=fijo/fijo MAL gruesa=[None, None]
+  corte_movil_foto_seco                    verdad=seco|seco                  salida=seco(0.03) apertura=seco(0.03) mov=video/fijo OK gruesa=[None, None]
+  corte_movil_foto_fundido30               verdad=transicion|transicion      salida=transicion(0.47) apertura=transicion(0.47) mov=video/fijo OK gruesa=[None, None]
+  corte_movil_foto_fundido80               verdad=transicion|transicion      salida=transicion(0.7) apertura=transicion(0.7) mov=video/fijo OK gruesa=[None, None]
+  corte_movil_foto_slide40                 verdad=None|deslizamiento         salida=transicion(0.47) apertura=transicion(0.47) mov=video/fijo MAL gruesa=[None, None]
+  real_corte_R68-jj3_R68-jj2_118.9_8.      verdad=seco|seco                  salida=seco(0.03) apertura=seco(0.03) mov=video/video OK gruesa=[None, None]
+  real_corte_R68-jj3_R68-jj3_18.3_83.      verdad=seco|seco                  salida=seco(0.03) apertura=seco(0.03) mov=video/video OK gruesa=[None, None]
+  real_corte_R68-jj3_R68-jj3_97.8_112      verdad=seco|seco                  salida=seco(0.03) apertura=seco(0.03) mov=video/video OK gruesa=[0.34, None]
+  real_corte_R68-jj4_R68-jj4_14.8_8.3      verdad=seco|seco                  salida=seco(0.03) apertura=seco(0.03) mov=video/video OK gruesa=[0.72, 0.64]
+  real_xf_2                                verdad=transicion|transicion      salida=transicion(0.2) apertura=transicion(0.2) mov=fijo/fijo OK gruesa=[None, None]
+  real_xf_6                                verdad=transicion|transicion      salida=transicion(0.47) apertura=transicion(0.47) mov=fijo/fijo OK gruesa=[None, None]
+  real_xf_10                               verdad=transicion|transicion      salida=transicion(0.77) apertura=transicion(0.77) mov=fijo/fijo OK gruesa=[None, None]
+  real_xf_16                               verdad=transicion|transicion      salida=transicion(0.9) apertura=transicion(0.9) mov=video/fijo OK gruesa=[None, None]
+   (8 s)
+
+########## RESUMEN ##########
+== limites
+   ok: 22/30
+== limites_control
+   ok: 4/4
+== cortes
+   ok: 24/28
+   salida_ok: 24/28
+   apertura_ok: 24/28
+   ok_por_modo: {'fundido100': '1/1', 'fundido160': '1/1', 'fundido20': '1/1', 'fundido30': '5/5', 'fundido60': '1/1', 'fundido80': '5/5', 'seco': '9/9', 'slide40': '1/5'}
+   ok_por_par: {'3d>3d': '3/4', 'foto>foto': '7/8', 'hablante>movil': '4/4', 'movil>foto': '3/4', 'movil>movil': '3/4', 'real>real': '4/4'}
+(60 s en total)
+rc=0

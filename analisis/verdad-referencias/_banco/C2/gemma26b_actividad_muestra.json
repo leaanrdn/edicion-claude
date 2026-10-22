@@ -1,0 +1,97 @@
+{
+ "filas": [
+  {
+   "ref": "R68-jj1",
+   "k": 0,
+   "t0": 0.0,
+   "t1": 1.63,
+   "texto": "Mujer sostiene frasco de Ginkgo Biloba en una oficina.",
+   "s": 35.01
+  },
+  {
+   "ref": "R68-jj1",
+   "k": 13,
+   "t0": 37.7,
+   "t1": 40.93,
+   "texto": "mujer habla frente a un microscopio en un laboratorio",
+   "s": 22.79
+  },
+  {
+   "ref": "R68-jj2",
+   "k": 5,
+   "t0": 15.73,
+   "t1": 18.27,
+   "texto": "Hombre con esquema cerebral se toca la frente.",
+   "s": 27.63
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 9,
+   "t0": 13.9,
+   "t1": 15.8,
+   "texto": "mujer se toca la frente sentada en un sofá",
+   "s": 19.69
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 22,
+   "t0": 51.7,
+   "t1": 55.53,
+   "texto": "hombre mira laptop y se toca la barbilla en oficina",
+   "s": 24.89
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 35,
+   "t0": 89.33,
+   "t1": 91.43,
+   "texto": "Hombre se coloca un parche en la mejilla.",
+   "s": 21.42
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 48,
+   "t0": 129.77,
+   "t1": 131.63,
+   "texto": "Mujer mayor habla con niños en una sala.",
+   "s": 16.93
+  },
+  {
+   "ref": "R68-jj4",
+   "k": 6,
+   "t0": 14.6,
+   "t1": 17.8,
+   "texto": "Diagrama muestra el funcionamiento interno de un oído humano.",
+   "s": 15.52
+  },
+  {
+   "ref": "R68-jj5",
+   "k": 5,
+   "t0": 2.5,
+   "t1": 87.72,
+   "texto": "hombre con uniforme médico habla frente a una pared",
+   "s": 24.54
+  },
+  {
+   "ref": "R68-jj6",
+   "k": 12,
+   "t0": 23.4,
+   "t1": 25.67,
+   "texto": "Hombre con bata blanca frente a un monitor médico.",
+   "s": 14.89
+  }
+ ],
+ "segundos_total": 223.4,
+ "s_por_fila": 22.34,
+ "info_carga": {
+  "modelo": "gemma-4-26B-A4B-it UD-Q4_K_M (llama.cpp Vulkan)",
+  "tokens_por_imagen": 70,
+  "segundos_carga": 21.4,
+  "comando": "C:\\Users\\user\\AppData\\Local\\Microsoft\\WinGet\\Packages\\ggml.llamacpp_Microsoft.Winget.Source_8wekyb3d8bbwe\\llama-server.exe -m C:\\Users\\user\\.cache\\huggingface\\hub\\models--unsloth--gemma-4-26B-A4B-it-GGUF\\snapshots\\b8654b48d979f2853b7a81d6541ca64eea7dc3c5\\gemma-4-26B-A4B-it-UD-Q4_K_M.gguf --mmproj C:\\Users\\user\\.cache\\huggingface\\hub\\models--unsloth--gemma-4-26B-A4B-it-GGUF\\snapshots\\b8654b48d979f2853b7a81d6541ca64eea7dc3c5\\mmproj-BF16.gguf -ngl 99 --n-cpu-moe 24 -c 4096 -np 1 --image-min-tokens 70 --image-max-tokens 70 --reasoning off -fa on --port 8099 --host 127.0.0.1 --no-warmup",
+  "vram_base_mib": 748.0,
+  "vram_pico_mib": 7277.0,
+  "vram_servidor_pico_gb": 6.38,
+  "rss_servidor_pico_gb": 8.34,
+  "ram_libre_min_gb": 0.06
+ }
+}

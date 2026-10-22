@@ -1,0 +1,7 @@
+{"fecha":"12-10","quien":"Leandro",
+ "cita":"r74 esta causandote estragos. si a las 5am se cortó, tardaste 5 horas en editarlo, por lo tanto estas rehaciendo cosas por errores. ponte a pensar que sucede, que debes hacer, para finalizar todo bien.",
+ "reglas_archivo":"reglas/EDICION-CORTES-Y-MOTOR.md","reglas_seccion":"## Reglas traídas del índice (2026-10-09)",
+ "reglas_texto":"(12-10, tras R74 de ~10 h) Un agente `editor` de UNA pieza: (1) PROHIBIDO `editar.py … --seguir` (sigue con las OTRAS piezas de la tanda y pisa al editor de esa pieza: R74 ad1 corrió ad7); (2) `editar.py` se corre en PRIMER PLANO con timeout 600000, nunca se espera con `until`/`sleep`/consultas repetidas (`gpu_lock` espera solo; cada consulta gasta un paso y los editores llegaban al tope de 100 pasos ESPERANDO); (3) el coordinador lanza ≤3 agentes en total si hay Whisper/GPU/recorte, por olas, y no abre otro frente con una tanda sin cerrar; (4) «entregada» = `--solo cierre` VERDE en el informe, no la existencia del mp4 en FINAL CLAUDE.",
+ "skills":["edicion-aroll"],
+ "skill_texto":"(12-10) Editor de una pieza: sin `--seguir`, `editar.py` en primer plano (timeout 600000) sin esperas con sleep/until; ≤3 agentes por olas; «entregada» sólo con cierre VERDE.",
+ "recordatorio":"Editor de pieza: PROHIBIDO `--seguir` · `editar.py` en primer plano, sin esperas sleep/until · ≤3 agentes por olas · entregada = cierre VERDE (12-10)."}

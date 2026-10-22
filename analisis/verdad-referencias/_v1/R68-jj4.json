@@ -1,0 +1,203 @@
+{
+ "ref": "R68-jj4",
+ "dur_s": 37.68,
+ "auditado_hasta_s": null,
+ "planos": [
+  {
+   "t0": 0.0,
+   "t1": 1.9,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "render fantasia: anciano con capucha burdeos vierte liquido dorado en el oido de un joven"
+  },
+  {
+   "t0": 1.9,
+   "t1": 3.9,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "medico ~50 con parche junto a la cara y caja Tinicalm en la otra mano, sonrie a camara"
+  },
+  {
+   "t0": 3.9,
+   "t1": 5.6,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "primer plano de paciente acostado de perfil; medico con guantes azules, parche pegado bajo la oreja"
+  },
+  {
+   "t0": 5.6,
+   "t1": 8.1,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "mujer ~42 coleta, remera roja, cocina, de perfil, se toca detras de la oreja"
+  },
+  {
+   "t0": 8.1,
+   "t1": 12.2,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "3D cabeza translucida de perfil, parche en el cuello, chorro arcoiris al oido"
+  },
+  {
+   "t0": 12.2,
+   "t1": 14.6,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "3D macro de capas de piel con el disco, lucecitas hacia capilares"
+  },
+  {
+   "t0": 14.6,
+   "t1": 17.8,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "3D corte del oido externo/medio/interno, coclea, particulas"
+  },
+  {
+   "t0": 17.8,
+   "t1": 21.7,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "3D microvasos rosa-rojos sobre bruma dorada"
+  },
+  {
+   "t0": 21.7,
+   "t1": 23.8,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": null,
+   "bn": false,
+   "tipo_imagen": "pov",
+   "desc": "POV de pasajero: bandeja de avion con sobre Tinicalm acostado, rodillas con jean"
+  },
+  {
+   "t0": 23.8,
+   "t1": 26.2,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "selfie",
+   "desc": "mujer ~58 blusa floreada en parque, sube la caja hasta el menton"
+  },
+  {
+   "t0": 26.2,
+   "t1": 28.8,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "selfie",
+   "desc": "mujer ~38 musculosa verde oliva en jardin, caja grande a la izquierda, mira a camara"
+  },
+  {
+   "t0": 28.8,
+   "t1": 31.4,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "silueta translucida de cabeza/cuello con orbe en el oido; caja y disco se acercan"
+  },
+  {
+   "t0": 31.4,
+   "t1": 34.9,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "producto",
+   "desc": "3D caja que gira sobre su eje sobre durazno; sello '30' tenue"
+  },
+  {
+   "t0": 34.9,
+   "t1": 37.68,
+   "quien": "placa",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": null,
+   "bn": false,
+   "tipo_imagen": "endcard",
+   "desc": "placa de diseno: titular, producto, boton MAS INFORMACION con mano que hace clic, lista, pildora al pie"
+  }
+ ],
+ "transiciones": [],
+ "cortes_falsos_scene": [],
+ "overlays": [],
+ "subtitulo": {
+  "hay": true,
+  "estilo": "mayus_caja_color_por_palabra",
+  "color_caja": "rojo",
+  "mayusculas": true,
+  "karaoke": true,
+  "y_centro": 0.75,
+  "altura_fija": false,
+  "nota": "condensada bold mayuscula blanca con contorno negro, 2-3 lineas de 3-6 palabras; caja roja que sigue palabra por palabra con la voz; y 49 % (plano 1), 61 % (2), 78 % (3), 73-77 % (4-12), 67-71 % (13)"
+ },
+ "musica": false,
+ "estructura": {
+  "broll_hasta_s": 37.68,
+  "pct_persona_sola": 0.0
+ },
+ "no_determinado": [
+  "objeto amarillo/negro junto al oido en el plano 1",
+  "plano 9 (avion): video o foto quieta -> medio null",
+  "plano 14 (endcard con animacion): medio null",
+  "si en el plano 10 la mujer habla o solo rie",
+  "si en el plano 13 aparece de verdad un sello '30' muy tenue (no se cargo como overlay)",
+  "tipografia y color exacto de la caja roja",
+  "zooms de edicion muy suaves",
+  "y_centro 0,75 = valor dominante (planos 4-12); altura_fija false"
+ ]
+}

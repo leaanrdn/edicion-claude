@@ -1,0 +1,11 @@
+{
+ "fecha": "21-10",
+ "quien": "Leandro",
+ "cita": "jamás deben haber textos de lo que sea, menores al tamaño del subtitulo",
+ "reglas_archivo": "reglas/SUBS-CARTELES-OVERLAYS.md",
+ "reglas_seccion": "## Subtítulo SIN estándar: se varía por video (20-10)",
+ "reglas_texto": "⛔⛔ (21-10, Leandro, todos los videos) JAMÁS un texto en pantalla (cartel, número, placa, texto eventual, preset, rótulo, lo que sea) con letra MENOR que la del SUBTÍTULO de ese video: el tamaño del sub es el PISO. Un cartel que con la letra del sub no entra → más renglones, nunca letra más chica. (Leandro 21-10: «jamás deben haber textos de lo que sea, menores al tamaño del subtitulo»)",
+ "skills": ["renovacion"],
+ "skill_texto": "(21-10, Leandro) Ningún texto en pantalla con letra MENOR que la del subtítulo de ese video (piso = sub).",
+ "recordatorio": "JAMÁS un texto en pantalla menor que la letra del SUBTÍTULO (piso = sub) (Leandro 21-10)."
+}

@@ -1,0 +1,430 @@
+{
+ "serie": "R69",
+ "analistas": {
+  "ocr_texto": "D"
+ },
+ "avisos": [],
+ "convenciones": {
+  "tol_corte_igual": 0.25,
+  "tol_corte_corrido": 0.6,
+  "solape_min_plano": 0.5,
+  "familias_contadas": [
+   "G",
+   "L",
+   "D"
+  ],
+  "nota": "familia en contra = analistas suyos en contra >= a favor, en el mayor grupo que da el MISMO valor alternativo; tier A = >=2 familias coincidentes; B = 1 familia con >=3 analistas coincidentes; C = el resto"
+ },
+ "resumen": {
+  "cortes": {
+   "unidades": 135,
+   "con_dato": 0,
+   "sin_dato": 135,
+   "0_familias_en_contra": 0,
+   "1_familia_en_contra": 0,
+   "2+_familias_en_contra": 0,
+   "1_familia_con_3+_analistas": 0,
+   "algun_analista_en_contra": 0,
+   "por_subtipo(0/1/2+)": {}
+  },
+  "quien": {
+   "unidades": 141,
+   "con_dato": 0,
+   "sin_dato": 141,
+   "0_familias_en_contra": 0,
+   "1_familia_en_contra": 0,
+   "2+_familias_en_contra": 0,
+   "1_familia_con_3+_analistas": 0,
+   "algun_analista_en_contra": 0,
+   "por_subtipo(0/1/2+)": {}
+  },
+  "composicion": {
+   "unidades": 141,
+   "con_dato": 0,
+   "sin_dato": 141,
+   "0_familias_en_contra": 0,
+   "1_familia_en_contra": 0,
+   "2+_familias_en_contra": 0,
+   "1_familia_con_3+_analistas": 0,
+   "algun_analista_en_contra": 0,
+   "por_subtipo(0/1/2+)": {}
+  },
+  "costura": {
+   "unidades": 2,
+   "con_dato": 0,
+   "sin_dato": 2,
+   "0_familias_en_contra": 0,
+   "1_familia_en_contra": 0,
+   "2+_familias_en_contra": 0,
+   "1_familia_con_3+_analistas": 0,
+   "algun_analista_en_contra": 0,
+   "por_subtipo(0/1/2+)": {}
+  },
+  "caja": {
+   "unidades": 64,
+   "con_dato": 0,
+   "sin_dato": 64,
+   "0_familias_en_contra": 0,
+   "1_familia_en_contra": 0,
+   "2+_familias_en_contra": 0,
+   "1_familia_con_3+_analistas": 0,
+   "algun_analista_en_contra": 0,
+   "por_subtipo(0/1/2+)": {}
+  },
+  "medio": {
+   "unidades": 137,
+   "con_dato": 0,
+   "sin_dato": 137,
+   "0_familias_en_contra": 0,
+   "1_familia_en_contra": 0,
+   "2+_familias_en_contra": 0,
+   "1_familia_con_3+_analistas": 0,
+   "algun_analista_en_contra": 0,
+   "por_subtipo(0/1/2+)": {}
+  },
+  "bn": {
+   "unidades": 141,
+   "con_dato": 0,
+   "sin_dato": 141,
+   "0_familias_en_contra": 0,
+   "1_familia_en_contra": 0,
+   "2+_familias_en_contra": 0,
+   "1_familia_con_3+_analistas": 0,
+   "algun_analista_en_contra": 0,
+   "por_subtipo(0/1/2+)": {}
+  },
+  "tipo": {
+   "unidades": 141,
+   "con_dato": 0,
+   "sin_dato": 141,
+   "0_familias_en_contra": 0,
+   "1_familia_en_contra": 0,
+   "2+_familias_en_contra": 0,
+   "1_familia_con_3+_analistas": 0,
+   "algun_analista_en_contra": 0,
+   "por_subtipo(0/1/2+)": {}
+  },
+  "habla": {
+   "unidades": 18,
+   "con_dato": 0,
+   "sin_dato": 18,
+   "0_familias_en_contra": 0,
+   "1_familia_en_contra": 0,
+   "2+_familias_en_contra": 0,
+   "1_familia_con_3+_analistas": 0,
+   "algun_analista_en_contra": 0,
+   "por_subtipo(0/1/2+)": {}
+  },
+  "transiciones": {
+   "unidades": 15,
+   "con_dato": 0,
+   "sin_dato": 15,
+   "0_familias_en_contra": 0,
+   "1_familia_en_contra": 0,
+   "2+_familias_en_contra": 0,
+   "1_familia_con_3+_analistas": 0,
+   "algun_analista_en_contra": 0,
+   "por_subtipo(0/1/2+)": {}
+  },
+  "transiciones_tipo": {
+   "unidades": 0,
+   "con_dato": 0,
+   "sin_dato": 0,
+   "0_familias_en_contra": 0,
+   "1_familia_en_contra": 0,
+   "2+_familias_en_contra": 0,
+   "1_familia_con_3+_analistas": 0,
+   "algun_analista_en_contra": 0,
+   "por_subtipo(0/1/2+)": {}
+  },
+  "overlays": {
+   "unidades": 7,
+   "con_dato": 6,
+   "sin_dato": 1,
+   "0_familias_en_contra": 0,
+   "1_familia_en_contra": 6,
+   "2+_familias_en_contra": 0,
+   "1_familia_con_3+_analistas": 0,
+   "algun_analista_en_contra": 6,
+   "por_subtipo(0/1/2+)": {
+    "texto_sin_ocr": [
+     0,
+     6,
+     0
+    ]
+   }
+  },
+  "overlays_tipo": {
+   "unidades": 0,
+   "con_dato": 0,
+   "sin_dato": 0,
+   "0_familias_en_contra": 0,
+   "1_familia_en_contra": 0,
+   "2+_familias_en_contra": 0,
+   "1_familia_con_3+_analistas": 0,
+   "algun_analista_en_contra": 0,
+   "por_subtipo(0/1/2+)": {}
+  },
+  "subtitulo": {
+   "unidades": 34,
+   "con_dato": 0,
+   "sin_dato": 34,
+   "0_familias_en_contra": 0,
+   "1_familia_en_contra": 0,
+   "2+_familias_en_contra": 0,
+   "1_familia_con_3+_analistas": 0,
+   "algun_analista_en_contra": 0,
+   "por_subtipo(0/1/2+)": {}
+  },
+  "persona": {
+   "unidades": 0,
+   "con_dato": 0,
+   "sin_dato": 0,
+   "0_familias_en_contra": 0,
+   "1_familia_en_contra": 0,
+   "2+_familias_en_contra": 0,
+   "1_familia_con_3+_analistas": 0,
+   "algun_analista_en_contra": 0,
+   "por_subtipo(0/1/2+)": {}
+  }
+ },
+ "fallos_por_familia": {
+  "G": {
+   "por_analista": {},
+   "total_pares_analista_unidad": 0,
+   "respaldados_por_otra_familia": 0,
+   "unidades_con_algun_fallo": 0,
+   "unidades_respaldadas": 0,
+   "unidades_respaldadas_por_lectura": {}
+  },
+  "L": {
+   "por_analista": {},
+   "total_pares_analista_unidad": 0,
+   "respaldados_por_otra_familia": 0,
+   "unidades_con_algun_fallo": 0,
+   "unidades_respaldadas": 0,
+   "unidades_respaldadas_por_lectura": {}
+  },
+  "D": {
+   "por_analista": {
+    "ocr_texto": {
+     "fallos": 6,
+     "respaldados_por_otra_familia": 0,
+     "sin_respaldo": 6,
+     "respaldados_por_lectura": {}
+    }
+   },
+   "total_pares_analista_unidad": 6,
+   "respaldados_por_otra_familia": 0,
+   "unidades_con_algun_fallo": 6,
+   "unidades_respaldadas": 0,
+   "unidades_respaldadas_por_lectura": {}
+  }
+ },
+ "patrones": [],
+ "coherencia_interna_de_la_verdad": [
+  {
+   "ref": "R69-f3",
+   "t0": 6.1,
+   "t1": 9.0,
+   "campo": "overlays",
+   "aviso": "overlay «SEMANA 1» (rotulo) con la ventana exacta del pip 6.10-9.43: entra y sale con él = texto DEL insert, no de la edición"
+  },
+  {
+   "ref": "R69-f3",
+   "t0": 34.5,
+   "t1": 37.5,
+   "campo": "overlays",
+   "aviso": "overlay «SEMANA 4» (rotulo) con la ventana exacta del pip 34.33-37.80: entra y sale con él = texto DEL insert, no de la edición"
+  },
+  {
+   "ref": "R69-f3",
+   "t0": 51.1,
+   "t1": 54.0,
+   "campo": "overlays",
+   "aviso": "overlay «SEMANA 8» (rotulo) con la ventana exacta del pip 51.07-54.27: entra y sale con él = texto DEL insert, no de la edición"
+  }
+ ],
+ "casos": [
+  {
+   "campo": "overlays",
+   "ref": "R69-f1",
+   "t0": 0.0,
+   "t1": 4.7,
+   "verdad": "cartel «BAJA LOS ZUMBIDOS»",
+   "subtipo": "texto_sin_ocr",
+   "analistas": {
+    "ocr_texto": "no lo ve"
+   },
+   "familias_en_contra": [
+    "D"
+   ],
+   "analistas_en_contra": [
+    "ocr_texto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "no overlay",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [],
+   "analistas_a_favor": [],
+   "n_analistas": 1,
+   "n_contra_total": 1,
+   "id": 1,
+   "cita_md": "| 1 | 0,00-1,87 | otro (objetos) | cuadro completo + cartel + insert desde 0,97 | mortero con ungüento verde, mano moliendo, frasco, hierbas (cenital) | ¦ | 2 | 1,87-4,73 | persona muda | completo + cartel | hombre mayor de perfil, ungüento en la mejilla, mano en la oreja, luz dorada | ¦ - Cartel 0-4,7 s: \"BAJA LOS ZUMBIDOS\" — \"BAJA LOS\" blanco y \"ZUMBIDOS\" amarillo, itálica negrita, contorno negro, sin caja, 2 líneas centradas, caja x 27-73 %, y 12-24 %.",
+   "tier": "C"
+  },
+  {
+   "campo": "overlays",
+   "ref": "R69-f3",
+   "t0": 6.1,
+   "t1": 9.0,
+   "verdad": "rotulo «SEMANA 1»",
+   "subtipo": "texto_sin_ocr",
+   "analistas": {
+    "ocr_texto": "no lo ve"
+   },
+   "familias_en_contra": [
+    "D"
+   ],
+   "analistas_en_contra": [
+    "ocr_texto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "no overlay",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [],
+   "analistas_a_favor": [],
+   "n_analistas": 1,
+   "n_contra_total": 1,
+   "id": 2,
+   "cita_md": "| 3 | 6.10-9.43 | 3d | pip [0.5, 0.55, 1.0, 1.0] | video | 3D cabeza humana de perfil transparente, oido con ondas naranjas, fondo amarillo; rotulo SEMANA 1 |",
+   "tier": "C"
+  },
+  {
+   "campo": "overlays",
+   "ref": "R69-f3",
+   "t0": 34.5,
+   "t1": 37.5,
+   "verdad": "rotulo «SEMANA 4»",
+   "subtipo": "texto_sin_ocr",
+   "analistas": {
+    "ocr_texto": "no lo ve"
+   },
+   "familias_en_contra": [
+    "D"
+   ],
+   "analistas_en_contra": [
+    "ocr_texto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "no overlay",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [],
+   "analistas_a_favor": [],
+   "n_analistas": 1,
+   "n_contra_total": 1,
+   "id": 3,
+   "cita_md": "| 11 | 34.33-37.80 | 3d | pip [0.5, 0.55, 1.0, 1.0] | video | 3D hombre ~35 de perfil, cabeza transparente con cerebro naranja que pasa a verde, fondo turquesa; rotulo SEMANA 4 | ¦ Animacion interna sin corte (no son cambios de plano): 35,5-36,1 el cerebro pasa de naranja a verde (plano 11); 44,7-45,5 anillos celestes que se expanden (plano 14); 70-72 el hombre pixar se acerca (plano 21).",
+   "tier": "C"
+  },
+  {
+   "campo": "overlays",
+   "ref": "R69-f3",
+   "t0": 51.1,
+   "t1": 54.0,
+   "verdad": "rotulo «SEMANA 8»",
+   "subtipo": "texto_sin_ocr",
+   "analistas": {
+    "ocr_texto": "no lo ve"
+   },
+   "familias_en_contra": [
+    "D"
+   ],
+   "analistas_en_contra": [
+    "ocr_texto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "no overlay",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [],
+   "analistas_a_favor": [],
+   "n_analistas": 1,
+   "n_contra_total": 1,
+   "id": 4,
+   "cita_md": "| 16 | 51.07-54.27 | 3d | pip [0.5, 0.55, 1.0, 1.0] | video | 3D oreja grande en primer plano con timpano verde y ondas verdes, fondo verde oscuro; rotulo SEMANA 8 |",
+   "tier": "C"
+  },
+  {
+   "campo": "overlays",
+   "ref": "R69-f4",
+   "t0": 0.0,
+   "t1": 4.3,
+   "verdad": "cartel «7 años de tinnitus desaparecieron con esto + 2 emojis (uno rojo tachado no identificable y una oreja)»",
+   "subtipo": "texto_sin_ocr",
+   "analistas": {
+    "ocr_texto": "no lo ve"
+   },
+   "familias_en_contra": [
+    "D"
+   ],
+   "analistas_en_contra": [
+    "ocr_texto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "no overlay",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [],
+   "analistas_a_favor": [],
+   "n_analistas": 1,
+   "n_contra_total": 1,
+   "id": 5,
+   "cita_md": "| 1 | 0,00-4,30 | persona a cámara (¿habla o VO? no determinado), VIDEO, color | cuadro completo | doctor ~55 años, bata blanca, corbata azul, consultorio con afiche \"EAR ANATOMY\", laptop; sostiene bandeja con paño, lo destapa y aparecen el sobre Tinicalm y parches redondos |",
+   "tier": "C"
+  },
+  {
+   "campo": "overlays",
+   "ref": "R69-f6",
+   "t0": 0.0,
+   "t1": 3.6,
+   "verdad": "cartel «Cuando los pitidos te están robando el silencio ‼️»",
+   "subtipo": "texto_sin_ocr",
+   "analistas": {
+    "ocr_texto": "no lo ve"
+   },
+   "familias_en_contra": [
+    "D"
+   ],
+   "analistas_en_contra": [
+    "ocr_texto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "no overlay",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [],
+   "analistas_a_favor": [],
+   "n_analistas": 1,
+   "n_contra_total": 1,
+   "id": 6,
+   "cita_md": "| 1 | 0-2,03 | 3D | obrero con casco/chaleco amarillo, fabrica, cabeza transparente, cerebro rojo, anillos en el oido | ¦ | 2 | 2,03-3,75 | 3D | hombre durmiendo, cabeza transparente, oido rojo, lampara | ¦ [no_determinado] momento exacto de las dos disolvencias (10.4 y 57.4: centro de ~1 s)",
+   "tier": "C"
+  }
+ ]
+}

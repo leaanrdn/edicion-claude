@@ -1,0 +1,4117 @@
+{
+ "planos": [
+  {
+   "t0": 0.0,
+   "t1": 1.9,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Hombre con túnica vertiendo aceite en la oreja de otro",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 1.65,
+    "dif_principio_fin": 15.24,
+    "n_cuadros": 43,
+    "n_pares": 15,
+    "margen_cuadros": [
+     7,
+     7
+    ],
+    "residuo": 6.36,
+    "rho1": 0.417,
+    "rho2": 0.519,
+    "transformacion": {
+     "escala": 0.997,
+     "tx": -0.002,
+     "ty": 0.03
+    },
+    "cola": 0.094,
+    "cola2": 0.04
+   },
+   "actividad_tramos": [
+    {
+     "t0": 0.23,
+     "t1": 0.73,
+     "zona": "abajo-der",
+     "energia": 1.3,
+     "activo": true
+    },
+    {
+     "t0": 0.73,
+     "t1": 1.63,
+     "zona": "centro-izq",
+     "energia": 2.13,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": null,
+    "motivo": "inicio del video"
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.03,
+     "brillo0": 0.8,
+     "contraste0": 0.99,
+     "mov_ke": 9
+    }
+   }
+  },
+  {
+   "t0": 1.9,
+   "t1": 3.93,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Médico sosteniendo un parche y el envase del producto",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 1.76,
+    "dif_principio_fin": 9.99,
+    "n_cuadros": 46,
+    "n_pares": 16,
+    "margen_cuadros": [
+     7,
+     7
+    ],
+    "residuo": 11.08,
+    "rho1": 1.109,
+    "rho2": 1.139,
+    "transformacion": {
+     "escala": 1.004,
+     "tx": -0.008,
+     "ty": -0.003
+    },
+    "cola": 0.187,
+    "cola2": 0.121
+   },
+   "actividad_tramos": [
+    {
+     "t0": 2.13,
+     "t1": 3.63,
+     "zona": "centro-izq",
+     "energia": 1.66,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.05,
+     "brillo0": 3.8,
+     "contraste0": 0.95,
+     "mov_ke": 8
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.96,
+     "brillo0": 3.7,
+     "contraste0": 1.06,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "t0": 3.93,
+   "t1": 5.57,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Médico colocando un parche detrás de la oreja de un paciente",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 8.28,
+    "dif_principio_fin": 36.74,
+    "n_cuadros": 37,
+    "n_pares": 13,
+    "margen_cuadros": [
+     6,
+     6
+    ],
+    "residuo": 12.29,
+    "rho1": 0.334,
+    "rho2": 0.293,
+    "transformacion": {
+     "escala": 0.867,
+     "tx": 0.102,
+     "ty": 0.125
+    },
+    "cola": 0.252,
+    "cola2": 0.102
+   },
+   "actividad_tramos": [
+    {
+     "t0": 4.13,
+     "t1": 5.33,
+     "zona": "centro-izq",
+     "energia": 6.51,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.71,
+     "brillo0": 9.9,
+     "contraste0": 0.99,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.93,
+     "brillo0": 9.0,
+     "contraste0": 0.98,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "t0": 5.57,
+   "t1": 8.13,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "selfie",
+   "desc": "Mujer mostrando el parche colocado detrás de su oreja",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 1.59,
+    "dif_principio_fin": 13.01,
+    "n_cuadros": 57,
+    "n_pares": 19,
+    "margen_cuadros": [
+     9,
+     9
+    ],
+    "residuo": 13.45,
+    "rho1": 1.034,
+    "rho2": 1.092,
+    "transformacion": {
+     "escala": 1.029,
+     "tx": 0.025,
+     "ty": -0.027
+    },
+    "cola": 0.274,
+    "cola2": 0.121
+   },
+   "actividad_tramos": [
+    {
+     "t0": 5.9,
+     "t1": 7.7,
+     "zona": "abajo-der",
+     "energia": 3.2,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.49,
+     "sigma0": 0.9,
+     "nit_gruesa0": 0.63,
+     "nit_ke": 5,
+     "brillo0": 0.1,
+     "contraste0": 0.98,
+     "mov_ke": 5
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.97,
+     "brillo0": 3.4,
+     "contraste0": 0.98,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "t0": 8.13,
+   "t1": 12.2,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Modelo anatómico 3D de la cabeza liberando partículas desde el parche",
+   "movimiento": "zoom_paneo",
+   "movimiento_detalle": {
+    "act_10fps": 1.89,
+    "dif_principio_fin": 34.07,
+    "n_cuadros": 92,
+    "n_pares": 31,
+    "margen_cuadros": [
+     15,
+     15
+    ],
+    "residuo": 4.65,
+    "rho1": 0.136,
+    "rho2": 0.15,
+    "transformacion": {
+     "escala": 0.851,
+     "tx": 0.072,
+     "ty": 0.061
+    },
+    "cola": 0.083,
+    "cola2": 0.055
+   },
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.51,
+     "sigma0": 0.9,
+     "nit_gruesa0": 0.68,
+     "nit_ke": null,
+     "brillo0": 5.7,
+     "contraste0": 0.92,
+     "mov_ke": 6
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.03,
+     "brillo0": 0.1,
+     "contraste0": 0.99,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "t0": 12.2,
+   "t1": 14.6,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Render 3D de absorción cutánea del parche",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 0.75,
+    "dif_principio_fin": 8.33,
+    "n_cuadros": 54,
+    "n_pares": 18,
+    "margen_cuadros": [
+     9,
+     9
+    ],
+    "residuo": 3.55,
+    "rho1": 0.426,
+    "rho2": 0.465,
+    "transformacion": {
+     "escala": 0.973,
+     "tx": 0.013,
+     "ty": 0.033
+    },
+    "cola": 0.039,
+    "cola2": 0.011
+   },
+   "actividad_tramos": [
+    {
+     "t0": 12.5,
+     "t1": 14.2,
+     "zona": "centro-izq",
+     "energia": 0.74,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.42,
+     "sigma0": 0.9,
+     "nit_gruesa0": 0.59,
+     "nit_ke": 8,
+     "brillo0": 2.5,
+     "contraste0": 0.87,
+     "mov_ke": 8
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.55,
+     "sigma0": 0.9,
+     "nit_gruesa0": 0.69,
+     "nit_ke": 5,
+     "brillo0": 0.6,
+     "contraste0": 0.86,
+     "mov_ke": 5
+    }
+   }
+  },
+  {
+   "t0": 14.6,
+   "t1": 17.77,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Corte anatómico 3D del oído y flujo de activos",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 0.99,
+    "dif_principio_fin": 14.75,
+    "n_cuadros": 73,
+    "n_pares": 25,
+    "margen_cuadros": [
+     11,
+     11
+    ],
+    "residuo": 9.05,
+    "rho1": 0.613,
+    "rho2": 0.608,
+    "transformacion": {
+     "escala": 0.949,
+     "tx": 0.035,
+     "ty": 0.031
+    },
+    "cola": 0.169,
+    "cola2": 0.088
+   },
+   "actividad_tramos": [
+    {
+     "t0": 14.97,
+     "t1": 17.37,
+     "zona": "abajo-izq",
+     "energia": 1.04,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.54,
+     "sigma0": 0.9,
+     "nit_gruesa0": 0.66,
+     "nit_ke": 33,
+     "brillo0": 2.5,
+     "contraste0": 0.93,
+     "mov_ke": 2
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.55,
+     "sigma0": 0.9,
+     "nit_gruesa0": 0.72,
+     "nit_ke": 4,
+     "brillo0": 8.7,
+     "contraste0": 1.05,
+     "mov_ke": 4
+    }
+   }
+  },
+  {
+   "t0": 17.77,
+   "t1": 21.7,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Animación 3D de microvasos sanguíneos dilatándose",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 0.88,
+    "dif_principio_fin": 11.62,
+    "n_cuadros": 89,
+    "n_pares": 30,
+    "margen_cuadros": [
+     14,
+     14
+    ],
+    "residuo": 9.82,
+    "rho1": 0.845,
+    "rho2": 0.865,
+    "transformacion": {
+     "escala": 0.962,
+     "tx": 0.013,
+     "ty": 0.006
+    },
+    "cola": 0.321,
+    "cola2": 0.166
+   },
+   "actividad_tramos": [
+    {
+     "t0": 18.27,
+     "t1": 21.17,
+     "zona": "abajo-izq",
+     "energia": 1.02,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.42,
+     "sigma0": 0.9,
+     "nit_gruesa0": 0.59,
+     "nit_ke": 1,
+     "brillo0": 0.0,
+     "contraste0": 0.95,
+     "mov_ke": 1
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.0,
+     "brillo0": 0.4,
+     "contraste0": 0.98,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "t0": 21.7,
+   "t1": 23.77,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "producto",
+   "desc": "Paquete de parches sobre la bandeja de un avión",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 1.35,
+    "dif_principio_fin": 2.31,
+    "n_cuadros": 48,
+    "n_pares": 16,
+    "margen_cuadros": [
+     7,
+     7
+    ],
+    "residuo": 1.22,
+    "rho1": 0.528,
+    "rho2": 0.611,
+    "transformacion": {
+     "escala": 1.003,
+     "tx": -0.001,
+     "ty": -0.004
+    },
+    "cola": 0.01,
+    "cola2": 0.013
+   },
+   "actividad_tramos": [
+    {
+     "t0": 21.93,
+     "t1": 23.43,
+     "zona": "arriba-izq",
+     "energia": 1.29,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.47,
+     "sigma0": 0.9,
+     "nit_gruesa0": 0.66,
+     "nit_ke": 1,
+     "brillo0": 1.2,
+     "contraste0": 0.99,
+     "mov_ke": 9
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.99,
+     "brillo0": 0.6,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "t0": 23.77,
+   "t1": 26.17,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "selfie",
+   "desc": "Mujer en un parque sosteniendo el paquete del producto",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 1.6,
+    "dif_principio_fin": 5.76,
+    "n_cuadros": 53,
+    "n_pares": 18,
+    "margen_cuadros": [
+     9,
+     9
+    ],
+    "residuo": 4.0,
+    "rho1": 0.693,
+    "rho2": 1.156,
+    "transformacion": {
+     "escala": 1.0,
+     "tx": 0.001,
+     "ty": -0.0
+    },
+    "cola": 0.057,
+    "cola2": 0.076
+   },
+   "actividad_tramos": [
+    {
+     "t0": 24.1,
+     "t1": 25.8,
+     "zona": "centro-der",
+     "energia": 2.11,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.01,
+     "brillo0": 1.6,
+     "contraste0": 1.04,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.99,
+     "brillo0": 0.7,
+     "contraste0": 0.99,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "t0": 26.17,
+   "t1": 28.8,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "selfie",
+   "desc": "Mujer en un jardín sonriendo con el producto",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 1.9,
+    "dif_principio_fin": 8.89,
+    "n_cuadros": 60,
+    "n_pares": 20,
+    "margen_cuadros": [
+     9,
+     9
+    ],
+    "residuo": 7.7,
+    "rho1": 0.866,
+    "rho2": 0.81,
+    "transformacion": {
+     "escala": 0.988,
+     "tx": 0.007,
+     "ty": -0.0
+    },
+    "cola": 0.092,
+    "cola2": 0.086
+   },
+   "actividad_tramos": [
+    {
+     "t0": 26.5,
+     "t1": 28.4,
+     "zona": "centro-izq",
+     "energia": 2.27,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.92,
+     "brillo0": 3.7,
+     "contraste0": 1.01,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.87,
+     "brillo0": 3.0,
+     "contraste0": 0.98,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "t0": 28.8,
+   "t1": 31.4,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Silueta humana con empaque y parche flotando al lado",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 0.89,
+    "dif_principio_fin": 8.74,
+    "n_cuadros": 60,
+    "n_pares": 20,
+    "margen_cuadros": [
+     9,
+     9
+    ]
+   },
+   "actividad_tramos": [
+    {
+     "t0": 29.1,
+     "t1": 31.0,
+     "zona": "centro-izq",
+     "energia": 1.05,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.01,
+     "brillo0": 0.3,
+     "contraste0": 1.04,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.97,
+     "brillo0": 7.6,
+     "contraste0": 1.06,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "t0": 31.4,
+   "t1": 34.93,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "producto",
+   "desc": "Empaque de parches rotando en 3D sobre fondo neutro",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 3.78,
+    "dif_principio_fin": 22.6,
+    "n_cuadros": 79,
+    "n_pares": 27,
+    "margen_cuadros": [
+     13,
+     13
+    ],
+    "residuo": 22.08,
+    "rho1": 0.977,
+    "rho2": 1.152,
+    "transformacion": {
+     "escala": 1.177,
+     "tx": -0.354,
+     "ty": 0.035
+    },
+    "cola": 0.457,
+    "cola2": 0.424
+   },
+   "actividad_tramos": [
+    {
+     "t0": 31.83,
+     "t1": 34.43,
+     "zona": "centro-der",
+     "energia": 4.0,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.17,
+     "brillo0": 4.4,
+     "contraste0": 0.96,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.98,
+     "brillo0": 9.9,
+     "contraste0": 1.03,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "t0": 34.93,
+   "t1": 37.68,
+   "quien": "placa",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "endcard",
+   "desc": "Placa final con llamado a la acción, oferta y botón animado",
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 0.43,
+    "dif_principio_fin": 4.77,
+    "n_cuadros": 61,
+    "n_pares": 21,
+    "margen_cuadros": [
+     9,
+     9
+    ],
+    "residuo": 6.11,
+    "rho1": 1.28,
+    "rho2": 1.335,
+    "transformacion": {
+     "escala": 0.999,
+     "tx": 0.001,
+     "ty": 0.0
+    },
+    "cola": 0.057,
+    "cola2": 0.049
+   },
+   "actividad_tramos": [
+    {
+     "t0": 35.23,
+     "t1": 37.23,
+     "zona": "centro-der",
+     "energia": 0.45,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.98,
+     "brillo0": 3.6,
+     "contraste0": 0.98,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": null,
+    "motivo": "fin del video"
+   }
+  }
+ ],
+ "transiciones": [],
+ "overlays": [],
+ "subtitulo": {
+  "hay": true,
+  "estilo": "mayus_caja_color_por_palabra",
+  "color_caja": "rojo",
+  "mayusculas": true,
+  "karaoke": true,
+  "y_centro": 0.777,
+  "altura_fija": false,
+  "tramos": [
+   {
+    "t0": 0.25,
+    "t1": 1.75,
+    "y": 0.508
+   },
+   {
+    "t0": 1.75,
+    "t1": 2.25,
+    "y": 0.712
+   },
+   {
+    "t0": 4.25,
+    "t1": 24.25,
+    "y": 0.775
+   }
+  ],
+  "fuente_pos": "ocr",
+  "_pos_fuente": "eventos_video (OCR de 25 cuadros)"
+ },
+ "estructura": {
+  "broll_hasta_s": 37.68,
+  "pct_persona_sola": 0.0,
+  "gemini": {
+   "broll_hasta_s": 37.68,
+   "pct_persona_sola": 0.0
+  }
+ },
+ "musica": false,
+ "cortes_falsos_scene": [],
+ "ref": "R68-jj4",
+ "dur_s": 37.68,
+ "auditado_hasta_s": null,
+ "no_determinado": [],
+ "_meta": {
+  "modelo": "gemini-3.8-flash",
+  "clave": 1,
+  "seg_llamada": 48.3,
+  "llamadas": 1,
+  "cache": false,
+  "errores_validacion": [],
+  "marcas_scene": 13,
+  "racimos": [],
+  "prompt_hash": "913a2a629b"
+ },
+ "_meta_trans": "transiciones_video.py (determinista, sin modelo)",
+ "_meta_fusion": {
+  "pasos": [
+   "_paso-A",
+   "_paso-B",
+   "_paso-C"
+  ],
+  "por": "fusionar_pasos.py"
+ },
+ "_meta_segunda_lectura": {
+  "modelo": "gemini-3.8-flash",
+  "llamadas_con_imagenes": 1,
+  "intentos_api": 1,
+  "cache": true,
+  "seg_llamada": 5.0,
+  "seg_total_sin_cache": 6.6,
+  "seg_preparar": 1.6,
+  "candidatos_transicion": 3,
+  "transiciones_nuevas": 0,
+  "grupos_overlay": 3,
+  "overlays_descartados": 3,
+  "respuesta": {
+   "transiciones": [
+    {
+     "id": 0,
+     "tipo": "ninguna"
+    },
+    {
+     "id": 1,
+     "tipo": "ninguna"
+    },
+    {
+     "id": 2,
+     "tipo": "ninguna"
+    }
+   ],
+   "overlays": [
+    {
+     "id": 0,
+     "clase": "imagen"
+    },
+    {
+     "id": 1,
+     "clase": "subtitulo"
+    },
+    {
+     "id": 2,
+     "clase": "subtitulo"
+    }
+   ]
+  }
+ },
+ "overlays_eventos": [
+  {
+   "t0": 2.2,
+   "t1": 3.3,
+   "tipo": "overlay",
+   "caja": [
+    0.0,
+    0.562,
+    0.444,
+    0.844
+   ],
+   "fuente": "solo_salida",
+   "texto": "CUANDO COMIENZAS USAR LOS PARCHES TRANSDERMICOS"
+  }
+ ],
+ "eventos": {
+  "fps": 30.0,
+  "dur_s": 37.57,
+  "cortes": [
+   1.9,
+   3.93,
+   5.57,
+   8.13,
+   12.2,
+   14.6,
+   17.77,
+   21.7,
+   23.77,
+   26.17,
+   28.8,
+   31.4,
+   34.93
+  ],
+  "transiciones": [],
+  "_n_cuadros": 1127,
+  "_ocr_de_cache": true,
+  "_ocr_cuadros": 24,
+  "subtitulo": {
+   "hay": true,
+   "y_centro": 0.777,
+   "altura_fija": false,
+   "frac_en_sitio": 0.895,
+   "n_obs": 25,
+   "fuera_de_banda": [
+    0.495,
+    0.495
+   ],
+   "h_letra": 0.0438,
+   "mayusculas": true,
+   "y0": 0.703,
+   "y1": 0.85
+  },
+  "bandas_subtitulo": [
+   {
+    "t0": 0.0,
+    "t1": 1.9,
+    "filas": [
+     13,
+     19
+    ],
+    "y0": 0.446,
+    "y1": 0.546,
+    "n_obs": 3,
+    "textos_distintos": 2
+   },
+   {
+    "t0": 3.93,
+    "t1": 31.4,
+    "filas": [
+     21,
+     29
+    ],
+    "y0": 0.703,
+    "y1": 0.85,
+    "n_obs": 15,
+    "textos_distintos": 12
+   },
+   {
+    "t0": 23.77,
+    "t1": 31.4,
+    "filas": [
+     14,
+     21
+    ],
+    "y0": 0.496,
+    "y1": 0.6,
+    "n_obs": 3,
+    "textos_distintos": 2
+   }
+  ],
+  "banda_subtitulo_filas": [
+   21,
+   29
+  ],
+  "elementos": [
+   {
+    "tipo": "overlay",
+    "t0": 2.2,
+    "t1": 3.3,
+    "caja": [
+     0.0,
+     0.562,
+     0.444,
+     0.844
+    ],
+    "fuente": "solo_salida",
+    "paso": 38.1,
+    "relleno": 0.43,
+    "anillo_en_movimiento": 0.13,
+    "requiere_texto": true,
+    "plateau": [
+     2.2,
+     2.5
+    ],
+    "_caja_b": [
+     18,
+     27,
+     0,
+     8
+    ],
+    "_ts": [
+     2.35
+    ],
+    "textos": [
+     {
+      "t": 2.35,
+      "texto": "CUANDO COMIENZAS USAR LOS PARCHES TRANSDERMICOS",
+      "caja": [
+       0.174,
+       0.541,
+       0.772,
+       0.682
+      ],
+      "contraste": 252.0,
+      "h": 0.0417
+     }
+    ],
+    "apertura": {
+     "tipo": "seco",
+     "duracion_s": 0.03,
+     "antes_s": 0.0,
+     "despues_s": 0.0,
+     "diag": {
+      "huella0": 0.09,
+      "huella": {
+       "fill0": 0.29,
+       "area0": 0.18,
+       "ke": null
+      },
+      "nit0": 1.15,
+      "brillo0": 10.7,
+      "contraste0": 0.91,
+      "mov_ke": 0
+     }
+    },
+    "salida": {
+     "duracion_s": 1.17,
+     "antes_s": 0.5,
+     "despues_s": 0.67,
+     "tipo": null,
+     "transicion": "fundido",
+     "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+    }
+   }
+  ],
+  "composiciones_parciales": [
+   {
+    "t0": 3.93,
+    "t1": 8.13,
+    "orientacion": "h",
+    "costura": 0.759,
+    "caja_cambia": [
+     0.0,
+     0.759,
+     1.0,
+     1.0
+    ],
+    "cortes": [
+     5.57
+    ],
+    "fuente": "costura_persistente",
+    "sin_aroll": true
+   },
+   {
+    "t0": 21.7,
+    "t1": 26.17,
+    "orientacion": "h",
+    "costura": 0.734,
+    "caja_cambia": [
+     0.0,
+     0.734,
+     1.0,
+     1.0
+    ],
+    "cortes": [
+     23.77
+    ],
+    "fuente": "costura_persistente",
+    "sin_aroll": true
+   }
+  ],
+  "textos": [
+   {
+    "texto": "ANATOMY IPOSTER",
+    "t": 2.25,
+    "caja": [
+     0.015,
+     0.091,
+     0.217,
+     0.121
+    ],
+    "h": 0.0302,
+    "contraste": 54.0
+   },
+   {
+    "texto": "CUANDO COMIENZAS USAR LOS PARCHES TRANSDERMICOS Tinicalm",
+    "t": 2.25,
+    "caja": [
+     0.174,
+     0.541,
+     0.772,
+     0.731
+    ],
+    "h": 0.0417,
+    "contraste": 252.0
+   },
+   {
+    "texto": "ANATOMY IPONTER",
+    "t": 2.35,
+    "caja": [
+     0.015,
+     0.091,
+     0.217,
+     0.121
+    ],
+    "h": 0.0302,
+    "contraste": 55.0
+   },
+   {
+    "texto": "CUANDO COMIENZAS USAR LOS PARCHES TRANSDERMICOS",
+    "t": 2.35,
+    "caja": [
+     0.174,
+     0.541,
+     0.772,
+     0.682
+    ],
+    "h": 0.0417,
+    "contraste": 252.0
+   },
+   {
+    "texto": "Tinicalm",
+    "t": 2.35,
+    "caja": [
+     0.517,
+     0.699,
+     0.693,
+     0.73
+    ],
+    "h": 0.0312,
+    "contraste": 86.0
+   },
+   {
+    "texto": "ANATOMYI.POSTER",
+    "t": 2.48,
+    "caja": [
+     0.013,
+     0.091,
+     0.217,
+     0.121
+    ],
+    "h": 0.0302,
+    "contraste": 55.0
+   },
+   {
+    "texto": "CUANDO COMIENZAS USAR LOS PARCHES TRANSDERMICOS Tinicalm",
+    "t": 2.48,
+    "caja": [
+     0.174,
+     0.541,
+     0.772,
+     0.732
+    ],
+    "h": 0.0417,
+    "contraste": 252.0
+   },
+   {
+    "texto": "ANATOMYTPOSTER",
+    "t": 3.2,
+    "caja": [
+     0.013,
+     0.091,
+     0.217,
+     0.121
+    ],
+    "h": 0.0302,
+    "contraste": 55.0
+   },
+   {
+    "texto": "ANATOMY POSTER",
+    "t": 3.2,
+    "caja": [
+     0.335,
+     0.121,
+     0.489,
+     0.146
+    ],
+    "h": 0.025,
+    "contraste": 58.0
+   },
+   {
+    "texto": "CUANDO COMIENZAS A USARLOSPARCHES TRANSDERMICOS Tinicalm",
+    "t": 3.2,
+    "caja": [
+     0.174,
+     0.54,
+     0.809,
+     0.73
+    ],
+    "h": 0.0401,
+    "contraste": 252.0
+   },
+   {
+    "texto": "ANATOMYTPOSTER",
+    "t": 3.51,
+    "caja": [
+     0.013,
+     0.091,
+     0.217,
+     0.121
+    ],
+    "h": 0.0302,
+    "contraste": 55.0
+   },
+   {
+    "texto": "ANATOMYPOSTER",
+    "t": 3.51,
+    "caja": [
+     0.335,
+     0.121,
+     0.489,
+     0.146
+    ],
+    "h": 0.025,
+    "contraste": 58.0
+   },
+   {
+    "texto": "CUANDO COMIENZAS A USAR LOSPARCHES TRANSDERMICOS Tinicalm",
+    "t": 3.51,
+    "caja": [
+     0.176,
+     0.542,
+     0.811,
+     0.728
+    ],
+    "h": 0.0406,
+    "contraste": 251.0
+   },
+   {
+    "texto": "Tinicalm",
+    "t": 22.05,
+    "caja": [
+     0.481,
+     0.528,
+     0.787,
+     0.609
+    ],
+    "h": 0.0813,
+    "contraste": 84.0
+   },
+   {
+    "texto": "bytloravance",
+    "t": 22.05,
+    "caja": [
+     0.594,
+     0.574,
+     0.757,
+     0.619
+    ],
+    "h": 0.0448,
+    "contraste": 84.0
+   },
+   {
+    "texto": "byflorovonce",
+    "t": 24.12,
+    "caja": [
+     0.593,
+     0.607,
+     0.72,
+     0.623
+    ],
+    "h": 0.0156,
+    "contraste": 45.0
+   },
+   {
+    "texto": "byflorovonce",
+    "t": 25.4,
+    "caja": [
+     0.535,
+     0.559,
+     0.696,
+     0.578
+    ],
+    "h": 0.0187,
+    "contraste": 47.0
+   },
+   {
+    "texto": "Tinicalm",
+    "t": 26.52,
+    "caja": [
+     0.211,
+     0.441,
+     0.411,
+     0.478
+    ],
+    "h": 0.0375,
+    "contraste": 107.0
+   },
+   {
+    "texto": "Tinicalm",
+    "t": 28.18,
+    "caja": [
+     0.135,
+     0.405,
+     0.441,
+     0.459
+    ],
+    "h": 0.0542,
+    "contraste": 111.0
+   },
+   {
+    "texto": "by Bloraniore",
+    "t": 28.18,
+    "caja": [
+     0.285,
+     0.451,
+     0.437,
+     0.472
+    ],
+    "h": 0.0209,
+    "contraste": 44.1
+   },
+   {
+    "texto": "Tinicalm",
+    "t": 29.15,
+    "caja": [
+     0.232,
+     0.451,
+     0.606,
+     0.542
+    ],
+    "h": 0.0907,
+    "contraste": 130.7
+   },
+   {
+    "texto": "12Piezas",
+    "t": 29.15,
+    "caja": [
+     0.594,
+     0.671,
+     0.689,
+     0.699
+    ],
+    "h": 0.0282,
+    "contraste": 101.0
+   },
+   {
+    "texto": "CON ENVIO TOTALMENTE",
+    "t": 29.15,
+    "caja": [
+     0.13,
+     0.697,
+     0.85,
+     0.756
+    ],
+    "h": 0.0593,
+    "contraste": 246.0
+   },
+   {
+    "texto": "Tinicalm",
+    "t": 31.75,
+    "caja": [
+     0.246,
+     0.293,
+     0.767,
+     0.377
+    ],
+    "h": 0.0844,
+    "contraste": 151.0
+   },
+   {
+    "texto": "byFloravance",
+    "t": 31.75,
+    "caja": [
+     0.509,
+     0.371,
+     0.761,
+     0.396
+    ],
+    "h": 0.025,
+    "contraste": 118.0
+   },
+   {
+    "texto": "12Piezas",
+    "t": 31.75,
+    "caja": [
+     0.628,
+     0.622,
+     0.763,
+     0.645
+    ],
+    "h": 0.0229,
+    "contraste": 111.0
+   },
+   {
+    "texto": "TU PEDIDO ESTA PROTEGIDO POR UNA GARANTIADE SATISFACCION DE 30 DIAS",
+    "t": 31.75,
+    "caja": [
+     0.124,
+     0.645,
+     0.876,
+     0.842
+    ],
+    "h": 0.0458,
+    "contraste": 252.0
+   },
+   {
+    "texto": "Tinicalm",
+    "t": 31.93,
+    "caja": [
+     0.248,
+     0.293,
+     0.765,
+     0.37
+    ],
+    "h": 0.0771,
+    "contraste": 151.0
+   },
+   {
+    "texto": "by Floravance",
+    "t": 31.93,
+    "caja": [
+     0.509,
+     0.37,
+     0.763,
+     0.396
+    ],
+    "h": 0.026,
+    "contraste": 114.0
+   },
+   {
+    "texto": "12Piezas",
+    "t": 31.93,
+    "caja": [
+     0.628,
+     0.623,
+     0.763,
+     0.647
+    ],
+    "h": 0.024,
+    "contraste": 110.0
+   },
+   {
+    "texto": "TU PEDIDO ESTA PROTECIDO POR UNA GARANTIADE SATISFACCION DE 30 DIAS",
+    "t": 31.93,
+    "caja": [
+     0.124,
+     0.644,
+     0.874,
+     0.842
+    ],
+    "h": 0.0469,
+    "contraste": 252.0
+   },
+   {
+    "texto": "Tinicalm",
+    "t": 32.77,
+    "caja": [
+     0.278,
+     0.297,
+     0.744,
+     0.366
+    ],
+    "h": 0.0687,
+    "contraste": 134.0
+   },
+   {
+    "texto": "loravance",
+    "t": 32.77,
+    "caja": [
+     0.548,
+     0.371,
+     0.737,
+     0.391
+    ],
+    "h": 0.0198,
+    "contraste": 115.0
+   },
+   {
+    "texto": "12Piez",
+    "t": 32.77,
+    "caja": [
+     0.602,
+     0.628,
+     0.702,
+     0.652
+    ],
+    "h": 0.024,
+    "contraste": 115.0
+   },
+   {
+    "texto": "TU PEDIDO ESTA PROTEGIDO POR UNA GARANTIADE SATISFACCION DE 30 DIAS",
+    "t": 32.77,
+    "caja": [
+     0.124,
+     0.649,
+     0.876,
+     0.842
+    ],
+    "h": 0.0453,
+    "contraste": 251.0
+   },
+   {
+    "texto": "icaln",
+    "t": 33.6,
+    "caja": [
+     0.443,
+     0.31,
+     0.565,
+     0.353
+    ],
+    "h": 0.0427,
+    "contraste": 101.0
+   },
+   {
+    "texto": "byfloun",
+    "t": 33.6,
+    "caja": [
+     0.463,
+     0.366,
+     0.569,
+     0.394
+    ],
+    "h": 0.0281,
+    "contraste": 54.0
+   },
+   {
+    "texto": "TU PEDIDO ESTA PROTEGIDO PORUNA GARANTIADE SATISFACCIONDE 30DIAS",
+    "t": 33.6,
+    "caja": [
+     0.126,
+     0.646,
+     0.874,
+     0.841
+    ],
+    "h": 0.0448,
+    "contraste": 252.0
+   },
+   {
+    "texto": "Recupera silencio",
+    "t": 35.28,
+    "caja": [
+     0.152,
+     0.124,
+     0.883,
+     0.398
+    ],
+    "h": 0.1474,
+    "contraste": 185.0
+   },
+   {
+    "texto": "Tinicalm",
+    "t": 35.28,
+    "caja": [
+     0.368,
+     0.406,
+     0.631,
+     0.459
+    ],
+    "h": 0.0532,
+    "contraste": 175.0
+   },
+   {
+    "texto": "byFloravance",
+    "t": 35.28,
+    "caja": [
+     0.5,
+     0.45,
+     0.624,
+     0.467
+    ],
+    "h": 0.0167,
+    "contraste": 92.0
+   },
+   {
+    "texto": "Hazclicenelboton deMASINFORMACION",
+    "t": 35.28,
+    "caja": [
+     0.319,
+     0.561,
+     0.689,
+     0.606
+    ],
+    "h": 0.0203,
+    "contraste": 162.0
+   },
+   {
+    "texto": "Perdida",
+    "t": 35.28,
+    "caja": [
+     0.481,
+     0.643,
+     0.539,
+     0.655
+    ],
+    "h": 0.0125,
+    "contraste": 45.9
+   },
+   {
+    "texto": "Efectivo",
+    "t": 35.28,
+    "caja": [
+     0.37,
+     0.643,
+     0.441,
+     0.658
+    ],
+    "h": 0.0156,
+    "contraste": 39.1
+   },
+   {
+    "texto": "Garantiade30dias Compra 2unidades y llevatela tercera gratis",
+    "t": 35.28,
+    "caja": [
+     0.359,
+     0.722,
+     0.756,
+     0.808
+    ],
+    "h": 0.026,
+    "contraste": 196.0
+   },
+   {
+    "texto": "Envio gratis Pidelo en Floravance.com",
+    "t": 35.28,
+    "caja": [
+     0.27,
+     0.808,
+     0.761,
+     0.894
+    ],
+    "h": 0.0334,
+    "contraste": 193.0
+   },
+   {
+    "texto": "Recupera silencio",
+    "t": 35.69,
+    "caja": [
+     0.152,
+     0.124,
+     0.883,
+     0.398
+    ],
+    "h": 0.1479,
+    "contraste": 185.0
+   },
+   {
+    "texto": "Tinicalm",
+    "t": 35.69,
+    "caja": [
+     0.368,
+     0.406,
+     0.631,
+     0.459
+    ],
+    "h": 0.0532,
+    "contraste": 175.0
+   },
+   {
+    "texto": "byFloravance",
+    "t": 35.69,
+    "caja": [
+     0.496,
+     0.448,
+     0.626,
+     0.468
+    ],
+    "h": 0.0198,
+    "contraste": 95.0
+   },
+   {
+    "texto": "Haz clic en el boton de MAS INFORMACION",
+    "t": 35.69,
+    "caja": [
+     0.281,
+     0.561,
+     0.737,
+     0.616
+    ],
+    "h": 0.025,
+    "contraste": 154.0
+   },
+   {
+    "texto": "Pendida",
+    "t": 35.69,
+    "caja": [
+     0.481,
+     0.667,
+     0.539,
+     0.68
+    ],
+    "h": 0.0135,
+    "contraste": 34.0
+   },
+   {
+    "texto": "Efectivo",
+    "t": 35.69,
+    "caja": [
+     0.374,
+     0.669,
+     0.435,
+     0.68
+    ],
+    "h": 0.0115,
+    "contraste": 34.8
+   },
+   {
+    "texto": "Audltin",
+    "t": 35.69,
+    "caja": [
+     0.485,
+     0.679,
+     0.535,
+     0.688
+    ],
+    "h": 0.0083,
+    "contraste": 57.0
+   },
+   {
+    "texto": "Garantiade30dias Compra 2unidadesy llevatela tercera gratis",
+    "t": 35.69,
+    "caja": [
+     0.359,
+     0.722,
+     0.756,
+     0.808
+    ],
+    "h": 0.026,
+    "contraste": 197.0
+   },
+   {
+    "texto": "Envio gratis Pidelo en Floravance.com",
+    "t": 35.69,
+    "caja": [
+     0.27,
+     0.808,
+     0.761,
+     0.894
+    ],
+    "h": 0.0334,
+    "contraste": 193.0
+   },
+   {
+    "texto": "Recupera silencio",
+    "t": 37.37,
+    "caja": [
+     0.152,
+     0.125,
+     0.883,
+     0.398
+    ],
+    "h": 0.1468,
+    "contraste": 185.0
+   },
+   {
+    "texto": "Tinicalm",
+    "t": 37.37,
+    "caja": [
+     0.368,
+     0.406,
+     0.63,
+     0.459
+    ],
+    "h": 0.0532,
+    "contraste": 175.0
+   },
+   {
+    "texto": "byFloravance",
+    "t": 37.37,
+    "caja": [
+     0.496,
+     0.448,
+     0.626,
+     0.468
+    ],
+    "h": 0.0198,
+    "contraste": 95.0
+   },
+   {
+    "texto": "Haz clic en el boton de MAS INFORMACION",
+    "t": 37.37,
+    "caja": [
+     0.22,
+     0.558,
+     0.806,
+     0.627
+    ],
+    "h": 0.0312,
+    "contraste": 156.0
+   },
+   {
+    "texto": "Perdida",
+    "t": 37.37,
+    "caja": [
+     0.481,
+     0.667,
+     0.539,
+     0.68
+    ],
+    "h": 0.0135,
+    "contraste": 36.0
+   },
+   {
+    "texto": "Efectivo",
+    "t": 37.37,
+    "caja": [
+     0.374,
+     0.67,
+     0.435,
+     0.68
+    ],
+    "h": 0.0104,
+    "contraste": 42.0
+   },
+   {
+    "texto": "Garantia de30 dias Compra 2unidades y llevatela tercera gratis Envio gratis Pidelo en Floravance.com",
+    "t": 37.37,
+    "caja": [
+     0.272,
+     0.72,
+     0.759,
+     0.894
+    ],
+    "h": 0.0281,
+    "contraste": 198.0
+   }
+  ],
+  "_descartados": [
+   {
+    "t0": 0.23,
+    "t1": 1.43,
+    "motivo": "overlay que pide texto y no lee ninguno en su caja",
+    "fuente": "solo_salida"
+   },
+   {
+    "t0": 1.97,
+    "t1": 3.03,
+    "motivo": "overlay que pide texto y no lee ninguno en su caja",
+    "fuente": "solo_salida"
+   },
+   {
+    "t0": 2.5,
+    "t1": 3.73,
+    "motivo": "overlay que pide texto y no lee ninguno en su caja",
+    "fuente": "solo_entrada"
+   },
+   {
+    "t0": 6.4,
+    "t1": 8.03,
+    "motivo": "overlay que pide texto y no lee ninguno en su caja",
+    "fuente": "solo_entrada"
+   },
+   {
+    "t0": 8.17,
+    "t1": 9.67,
+    "motivo": "overlay que pide texto y no lee ninguno en su caja",
+    "fuente": "solo_salida_movil"
+   },
+   {
+    "t0": 14.67,
+    "t1": 16.83,
+    "motivo": "overlay que pide texto y no lee ninguno en su caja",
+    "fuente": "solo_salida"
+   },
+   {
+    "t0": 16.7,
+    "t1": 17.7,
+    "motivo": "overlay que pide texto y no lee ninguno en su caja",
+    "fuente": "solo_entrada"
+   }
+  ],
+  "_lineas_ocr_dirigido": [
+   {
+    "t": 0.42,
+    "txt": "MIRA LO QUE LE OCURRE A",
+    "sc": 0.958,
+    "x0": 0.1074,
+    "y0": 0.4458,
+    "x1": 0.8704,
+    "y1": 0.4917,
+    "con": 251.0
+   },
+   {
+    "t": 0.42,
+    "txt": "TU OIDO",
+    "sc": 0.907,
+    "x0": 0.3778,
+    "y0": 0.4948,
+    "x1": 0.6204,
+    "y1": 0.5458,
+    "con": 250.0
+   },
+   {
+    "t": 2.35,
+    "txt": "ANATOMY IPONTER",
+    "sc": 0.873,
+    "x0": 0.0148,
+    "y0": 0.0906,
+    "x1": 0.2167,
+    "y1": 0.1208,
+    "con": 55.0
+   },
+   {
+    "t": 2.35,
+    "txt": "CUANDO COMIENZAS",
+    "sc": 0.978,
+    "x0": 0.1741,
+    "y0": 0.5406,
+    "x1": 0.7667,
+    "y1": 0.5833,
+    "con": 250.0
+   },
+   {
+    "t": 2.35,
+    "txt": "USAR LOS PARCHES",
+    "sc": 0.963,
+    "x0": 0.2111,
+    "y0": 0.5906,
+    "x1": 0.7722,
+    "y1": 0.6323,
+    "con": 251.0
+   },
+   {
+    "t": 2.35,
+    "txt": "TRANSDERMICOS",
+    "sc": 0.966,
+    "x0": 0.263,
+    "y0": 0.6406,
+    "x1": 0.7426,
+    "y1": 0.6823,
+    "con": 252.0
+   },
+   {
+    "t": 2.35,
+    "txt": "Tinicalm",
+    "sc": 0.984,
+    "x0": 0.5167,
+    "y0": 0.699,
+    "x1": 0.6926,
+    "y1": 0.7302,
+    "con": 86.0
+   },
+   {
+    "t": 2.48,
+    "txt": "ANATOMYI.POSTER",
+    "sc": 0.879,
+    "x0": 0.013,
+    "y0": 0.0906,
+    "x1": 0.2167,
+    "y1": 0.1208,
+    "con": 55.0
+   },
+   {
+    "t": 2.48,
+    "txt": "CUANDO COMIENZAS",
+    "sc": 0.984,
+    "x0": 0.1741,
+    "y0": 0.5406,
+    "x1": 0.763,
+    "y1": 0.5833,
+    "con": 250.0
+   },
+   {
+    "t": 2.48,
+    "txt": "USAR LOS PARCHES",
+    "sc": 0.951,
+    "x0": 0.2111,
+    "y0": 0.5906,
+    "x1": 0.7722,
+    "y1": 0.6323,
+    "con": 251.0
+   },
+   {
+    "t": 2.48,
+    "txt": "TRANSDERMICOS",
+    "sc": 0.994,
+    "x0": 0.263,
+    "y0": 0.6406,
+    "x1": 0.7426,
+    "y1": 0.6823,
+    "con": 252.0
+   },
+   {
+    "t": 2.48,
+    "txt": "Tinicalm",
+    "sc": 0.986,
+    "x0": 0.5185,
+    "y0": 0.7,
+    "x1": 0.6944,
+    "y1": 0.7323,
+    "con": 85.0
+   },
+   {
+    "t": 3.2,
+    "txt": "ANATOMYTPOSTER",
+    "sc": 0.934,
+    "x0": 0.013,
+    "y0": 0.0906,
+    "x1": 0.2167,
+    "y1": 0.1208,
+    "con": 55.0
+   },
+   {
+    "t": 3.2,
+    "txt": "ANATOMY POSTER",
+    "sc": 0.931,
+    "x0": 0.3352,
+    "y0": 0.1208,
+    "x1": 0.4889,
+    "y1": 0.1458,
+    "con": 58.0
+   },
+   {
+    "t": 3.2,
+    "txt": "CUANDO COMIENZAS A",
+    "sc": 0.989,
+    "x0": 0.1741,
+    "y0": 0.5396,
+    "x1": 0.8093,
+    "y1": 0.5823,
+    "con": 251.0
+   },
+   {
+    "t": 3.2,
+    "txt": "USARLOSPARCHES",
+    "sc": 0.983,
+    "x0": 0.213,
+    "y0": 0.5906,
+    "x1": 0.7741,
+    "y1": 0.6333,
+    "con": 250.0
+   },
+   {
+    "t": 3.2,
+    "txt": "TRANSDERMICOS",
+    "sc": 0.993,
+    "x0": 0.263,
+    "y0": 0.6438,
+    "x1": 0.7426,
+    "y1": 0.6813,
+    "con": 252.0
+   },
+   {
+    "t": 3.2,
+    "txt": "Tinicalm",
+    "sc": 0.984,
+    "x0": 0.5333,
+    "y0": 0.6958,
+    "x1": 0.7074,
+    "y1": 0.7302,
+    "con": 83.9
+   },
+   {
+    "t": 3.51,
+    "txt": "ANATOMYTPOSTER",
+    "sc": 0.932,
+    "x0": 0.013,
+    "y0": 0.0906,
+    "x1": 0.2167,
+    "y1": 0.1208,
+    "con": 55.0
+   },
+   {
+    "t": 3.51,
+    "txt": "ANATOMYPOSTER",
+    "sc": 0.956,
+    "x0": 0.3352,
+    "y0": 0.1208,
+    "x1": 0.4889,
+    "y1": 0.1458,
+    "con": 58.0
+   },
+   {
+    "t": 3.51,
+    "txt": "CUANDO COMIENZAS A",
+    "sc": 0.969,
+    "x0": 0.1759,
+    "y0": 0.5417,
+    "x1": 0.8111,
+    "y1": 0.5823,
+    "con": 251.0
+   },
+   {
+    "t": 3.51,
+    "txt": "USAR LOSPARCHES",
+    "sc": 0.961,
+    "x0": 0.2148,
+    "y0": 0.5917,
+    "x1": 0.7722,
+    "y1": 0.6323,
+    "con": 251.0
+   },
+   {
+    "t": 3.51,
+    "txt": "TRANSDERMICOS",
+    "sc": 0.99,
+    "x0": 0.263,
+    "y0": 0.6406,
+    "x1": 0.7426,
+    "y1": 0.6823,
+    "con": 251.0
+   },
+   {
+    "t": 3.51,
+    "txt": "Tinicalm",
+    "sc": 0.987,
+    "x0": 0.5315,
+    "y0": 0.6958,
+    "x1": 0.7056,
+    "y1": 0.7281,
+    "con": 84.7
+   },
+   {
+    "t": 7.5,
+    "txt": "AL COLOCARESTE",
+    "sc": 0.967,
+    "x0": 0.2463,
+    "y0": 0.7031,
+    "x1": 0.7574,
+    "y1": 0.7458,
+    "con": 249.0
+   },
+   {
+    "t": 7.5,
+    "txt": "PEQUENO Y DISCRETO",
+    "sc": 0.962,
+    "x0": 0.1815,
+    "y0": 0.75,
+    "x1": 0.8,
+    "y1": 0.7969,
+    "con": 250.0
+   },
+   {
+    "t": 7.5,
+    "txt": "PARCHE EN LA PIEL",
+    "sc": 0.932,
+    "x0": 0.2222,
+    "y0": 0.8052,
+    "x1": 0.7778,
+    "y1": 0.8448,
+    "con": 249.0
+   },
+   {
+    "t": 7.6,
+    "txt": "AL COLOCARESTE",
+    "sc": 0.97,
+    "x0": 0.2463,
+    "y0": 0.7031,
+    "x1": 0.7574,
+    "y1": 0.7458,
+    "con": 249.0
+   },
+   {
+    "t": 7.6,
+    "txt": "PEQUENO Y DISCRETO",
+    "sc": 0.959,
+    "x0": 0.1815,
+    "y0": 0.75,
+    "x1": 0.8,
+    "y1": 0.7969,
+    "con": 250.0
+   },
+   {
+    "t": 7.6,
+    "txt": "PARCHE EN LA PIEL",
+    "sc": 0.934,
+    "x0": 0.2222,
+    "y0": 0.8052,
+    "x1": 0.7778,
+    "y1": 0.8448,
+    "con": 249.0
+   },
+   {
+    "t": 8.72,
+    "txt": "JUSTO DETRAS DE LA",
+    "sc": 0.991,
+    "x0": 0.187,
+    "y0": 0.726,
+    "x1": 0.7944,
+    "y1": 0.7771,
+    "con": 248.0
+   },
+   {
+    "t": 8.72,
+    "txt": "OREJA",
+    "sc": 0.995,
+    "x0": 0.4074,
+    "y0": 0.7802,
+    "x1": 0.5944,
+    "y1": 0.826,
+    "con": 251.0
+   },
+   {
+    "t": 10.77,
+    "txt": "SE ACTIVA UN SISTEMA DE",
+    "sc": 0.983,
+    "x0": 0.113,
+    "y0": 0.726,
+    "x1": 0.8796,
+    "y1": 0.776,
+    "con": 249.0
+   },
+   {
+    "t": 10.77,
+    "txt": "LIBERACION AVANZADA",
+    "sc": 0.978,
+    "x0": 0.1704,
+    "y0": 0.7792,
+    "x1": 0.8296,
+    "y1": 0.8198,
+    "con": 252.0
+   },
+   {
+    "t": 16.4,
+    "txt": "VIAJAN DEINMEDIATO",
+    "sc": 0.951,
+    "x0": 0.1796,
+    "y0": 0.7292,
+    "x1": 0.8093,
+    "y1": 0.7708,
+    "con": 250.0
+   },
+   {
+    "t": 16.4,
+    "txt": "HACIA LA ZONA AFECTADA",
+    "sc": 0.973,
+    "x0": 0.1296,
+    "y0": 0.7792,
+    "x1": 0.8704,
+    "y1": 0.8198,
+    "con": 250.0
+   },
+   {
+    "t": 17.27,
+    "txt": "VIAJANDEINMEDIATO",
+    "sc": 0.991,
+    "x0": 0.1815,
+    "y0": 0.7302,
+    "x1": 0.8056,
+    "y1": 0.7708,
+    "con": 252.0
+   },
+   {
+    "t": 17.27,
+    "txt": "HACIA LA ZONA AFECTADA",
+    "sc": 0.978,
+    "x0": 0.1259,
+    "y0": 0.7771,
+    "x1": 0.8759,
+    "y1": 0.8219,
+    "con": 249.0
+   },
+   {
+    "t": 25.4,
+    "txt": "Tinicalm",
+    "sc": 0.985,
+    "x0": 0.3815,
+    "y0": 0.5135,
+    "x1": 0.7,
+    "y1": 0.5656,
+    "con": 126.0
+   },
+   {
+    "t": 25.4,
+    "txt": "byflorovonce",
+    "sc": 0.942,
+    "x0": 0.5352,
+    "y0": 0.5594,
+    "x1": 0.6963,
+    "y1": 0.5781,
+    "con": 47.0
+   },
+   {
+    "t": 25.4,
+    "txt": "TEENVIAMOSOTRASDOS",
+    "sc": 0.993,
+    "x0": 0.1352,
+    "y0": 0.7302,
+    "x1": 0.8537,
+    "y1": 0.7708,
+    "con": 252.0
+   },
+   {
+    "t": 25.4,
+    "txt": "COMPLETAMENTE",
+    "sc": 0.992,
+    "x0": 0.1407,
+    "y0": 0.7802,
+    "x1": 0.6537,
+    "y1": 0.8208,
+    "con": 250.0
+   },
+   {
+    "t": 25.4,
+    "txt": "GRATIS",
+    "sc": 0.991,
+    "x0": 0.6426,
+    "y0": 0.7792,
+    "x1": 0.8667,
+    "y1": 0.8219,
+    "con": 248.0
+   },
+   {
+    "t": 32.77,
+    "txt": "Tinicalm",
+    "sc": 0.985,
+    "x0": 0.2778,
+    "y0": 0.2969,
+    "x1": 0.7444,
+    "y1": 0.3656,
+    "con": 134.0
+   },
+   {
+    "t": 32.77,
+    "txt": "loravance",
+    "sc": 0.946,
+    "x0": 0.5481,
+    "y0": 0.3708,
+    "x1": 0.737,
+    "y1": 0.3906,
+    "con": 115.0
+   },
+   {
+    "t": 32.77,
+    "txt": "12Piez",
+    "sc": 0.967,
+    "x0": 0.6019,
+    "y0": 0.6281,
+    "x1": 0.7019,
+    "y1": 0.6521,
+    "con": 115.0
+   },
+   {
+    "t": 32.77,
+    "txt": "TU PEDIDO ESTA",
+    "sc": 0.96,
+    "x0": 0.2611,
+    "y0": 0.649,
+    "x1": 0.7278,
+    "y1": 0.6917,
+    "con": 251.0
+   },
+   {
+    "t": 32.77,
+    "txt": "PROTEGIDO POR UNA",
+    "sc": 0.953,
+    "x0": 0.1963,
+    "y0": 0.6969,
+    "x1": 0.7907,
+    "y1": 0.7448,
+    "con": 250.0
+   },
+   {
+    "t": 32.77,
+    "txt": "GARANTIADE",
+    "sc": 0.958,
+    "x0": 0.3037,
+    "y0": 0.749,
+    "x1": 0.6833,
+    "y1": 0.7906,
+    "con": 251.0
+   },
+   {
+    "t": 32.77,
+    "txt": "SATISFACCION DE 30 DIAS",
+    "sc": 0.949,
+    "x0": 0.1241,
+    "y0": 0.7937,
+    "x1": 0.8759,
+    "y1": 0.8417,
+    "con": 250.0
+   },
+   {
+    "t": 33.6,
+    "txt": "icaln",
+    "sc": 0.862,
+    "x0": 0.4426,
+    "y0": 0.3104,
+    "x1": 0.5648,
+    "y1": 0.3531,
+    "con": 101.0
+   },
+   {
+    "t": 33.6,
+    "txt": "byfloun",
+    "sc": 0.591,
+    "x0": 0.463,
+    "y0": 0.3656,
+    "x1": 0.5685,
+    "y1": 0.3937,
+    "con": 54.0
+   },
+   {
+    "t": 33.6,
+    "txt": "TU PEDIDO ESTA",
+    "sc": 0.949,
+    "x0": 0.2574,
+    "y0": 0.6458,
+    "x1": 0.7222,
+    "y1": 0.6896,
+    "con": 252.0
+   },
+   {
+    "t": 33.6,
+    "txt": "PROTEGIDO PORUNA",
+    "sc": 0.965,
+    "x0": 0.1981,
+    "y0": 0.6979,
+    "x1": 0.7852,
+    "y1": 0.7417,
+    "con": 251.0
+   },
+   {
+    "t": 33.6,
+    "txt": "GARANTIADE",
+    "sc": 0.983,
+    "x0": 0.3,
+    "y0": 0.7458,
+    "x1": 0.6889,
+    "y1": 0.7917,
+    "con": 250.0
+   },
+   {
+    "t": 33.6,
+    "txt": "SATISFACCIONDE 30DIAS",
+    "sc": 0.944,
+    "x0": 0.1259,
+    "y0": 0.7948,
+    "x1": 0.8741,
+    "y1": 0.8406,
+    "con": 250.0
+   },
+   {
+    "t": 37.37,
+    "txt": "Recupera",
+    "sc": 0.993,
+    "x0": 0.1519,
+    "y0": 0.125,
+    "x1": 0.8722,
+    "y1": 0.2635,
+    "con": 185.0
+   },
+   {
+    "t": 37.37,
+    "txt": "silencio",
+    "sc": 0.991,
+    "x0": 0.1574,
+    "y0": 0.2427,
+    "x1": 0.8833,
+    "y1": 0.3979,
+    "con": 183.0
+   },
+   {
+    "t": 37.37,
+    "txt": "tu",
+    "sc": 0.948,
+    "x0": 0.4204,
+    "y0": 0.2448,
+    "x1": 0.5296,
+    "y1": 0.2844,
+    "con": 155.0
+   },
+   {
+    "t": 37.37,
+    "txt": "Tinicalm",
+    "sc": 0.988,
+    "x0": 0.3685,
+    "y0": 0.4062,
+    "x1": 0.6296,
+    "y1": 0.4594,
+    "con": 175.0
+   },
+   {
+    "t": 37.37,
+    "txt": "byFloravance",
+    "sc": 0.992,
+    "x0": 0.4963,
+    "y0": 0.4479,
+    "x1": 0.6259,
+    "y1": 0.4677,
+    "con": 95.0
+   },
+   {
+    "t": 37.37,
+    "txt": "Haz clic en el boton",
+    "sc": 0.953,
+    "x0": 0.2667,
+    "y0": 0.5583,
+    "x1": 0.7556,
+    "y1": 0.5885,
+    "con": 156.0
+   },
+   {
+    "t": 37.37,
+    "txt": "de MAS INFORMACION",
+    "sc": 0.928,
+    "x0": 0.2204,
+    "y0": 0.5948,
+    "x1": 0.8056,
+    "y1": 0.6271,
+    "con": 153.0
+   },
+   {
+    "t": 37.37,
+    "txt": "Efectivo",
+    "sc": 0.955,
+    "x0": 0.3741,
+    "y0": 0.6698,
+    "x1": 0.4352,
+    "y1": 0.6802,
+    "con": 42.0
+   },
+   {
+    "t": 37.37,
+    "txt": "Perdida",
+    "sc": 0.927,
+    "x0": 0.4815,
+    "y0": 0.6667,
+    "x1": 0.5389,
+    "y1": 0.6802,
+    "con": 36.0
+   },
+   {
+    "t": 37.37,
+    "txt": "Garantia de30 dias",
+    "sc": 0.971,
+    "x0": 0.363,
+    "y0": 0.7198,
+    "x1": 0.7093,
+    "y1": 0.7458,
+    "con": 198.0
+   },
+   {
+    "t": 37.37,
+    "txt": "Compra 2unidades y",
+    "sc": 0.968,
+    "x0": 0.3611,
+    "y0": 0.7552,
+    "x1": 0.7241,
+    "y1": 0.7833,
+    "con": 195.0
+   },
+   {
+    "t": 37.37,
+    "txt": "llevatela tercera gratis",
+    "sc": 0.921,
+    "x0": 0.3593,
+    "y0": 0.7823,
+    "x1": 0.7556,
+    "y1": 0.8083,
+    "con": 195.0
+   },
+   {
+    "t": 37.37,
+    "txt": "Envio gratis",
+    "sc": 0.977,
+    "x0": 0.3574,
+    "y0": 0.8094,
+    "x1": 0.5796,
+    "y1": 0.8406,
+    "con": 193.1
+   },
+   {
+    "t": 37.37,
+    "txt": "Pidelo en Floravance.com",
+    "sc": 0.961,
+    "x0": 0.2722,
+    "y0": 0.8604,
+    "x1": 0.7593,
+    "y1": 0.8938,
+    "con": 161.0
+   }
+  ],
+  "textos_dirigidos": [
+   {
+    "texto": "ANATOMY IPONTER",
+    "t": 2.35,
+    "caja": [
+     0.015,
+     0.091,
+     0.217,
+     0.121
+    ],
+    "h": 0.0302,
+    "contraste": 55.0
+   },
+   {
+    "texto": "CUANDO COMIENZAS USAR LOS PARCHES TRANSDERMICOS",
+    "t": 2.35,
+    "caja": [
+     0.174,
+     0.541,
+     0.772,
+     0.682
+    ],
+    "h": 0.0417,
+    "contraste": 252.0
+   },
+   {
+    "texto": "Tinicalm",
+    "t": 2.35,
+    "caja": [
+     0.517,
+     0.699,
+     0.693,
+     0.73
+    ],
+    "h": 0.0312,
+    "contraste": 86.0
+   },
+   {
+    "texto": "ANATOMYI.POSTER",
+    "t": 2.48,
+    "caja": [
+     0.013,
+     0.091,
+     0.217,
+     0.121
+    ],
+    "h": 0.0302,
+    "contraste": 55.0
+   },
+   {
+    "texto": "CUANDO COMIENZAS USAR LOS PARCHES TRANSDERMICOS Tinicalm",
+    "t": 2.48,
+    "caja": [
+     0.174,
+     0.541,
+     0.772,
+     0.732
+    ],
+    "h": 0.0417,
+    "contraste": 252.0
+   },
+   {
+    "texto": "ANATOMYTPOSTER",
+    "t": 3.2,
+    "caja": [
+     0.013,
+     0.091,
+     0.217,
+     0.121
+    ],
+    "h": 0.0302,
+    "contraste": 55.0
+   },
+   {
+    "texto": "ANATOMY POSTER",
+    "t": 3.2,
+    "caja": [
+     0.335,
+     0.121,
+     0.489,
+     0.146
+    ],
+    "h": 0.025,
+    "contraste": 58.0
+   },
+   {
+    "texto": "CUANDO COMIENZAS A USARLOSPARCHES TRANSDERMICOS Tinicalm",
+    "t": 3.2,
+    "caja": [
+     0.174,
+     0.54,
+     0.809,
+     0.73
+    ],
+    "h": 0.0401,
+    "contraste": 252.0
+   },
+   {
+    "texto": "ANATOMYTPOSTER",
+    "t": 3.51,
+    "caja": [
+     0.013,
+     0.091,
+     0.217,
+     0.121
+    ],
+    "h": 0.0302,
+    "contraste": 55.0
+   },
+   {
+    "texto": "ANATOMYPOSTER",
+    "t": 3.51,
+    "caja": [
+     0.335,
+     0.121,
+     0.489,
+     0.146
+    ],
+    "h": 0.025,
+    "contraste": 58.0
+   },
+   {
+    "texto": "CUANDO COMIENZAS A USAR LOSPARCHES TRANSDERMICOS Tinicalm",
+    "t": 3.51,
+    "caja": [
+     0.176,
+     0.542,
+     0.811,
+     0.728
+    ],
+    "h": 0.0406,
+    "contraste": 251.0
+   },
+   {
+    "texto": "byflorovonce",
+    "t": 25.4,
+    "caja": [
+     0.535,
+     0.559,
+     0.696,
+     0.578
+    ],
+    "h": 0.0187,
+    "contraste": 47.0
+   },
+   {
+    "texto": "Tinicalm",
+    "t": 32.77,
+    "caja": [
+     0.278,
+     0.297,
+     0.744,
+     0.366
+    ],
+    "h": 0.0687,
+    "contraste": 134.0
+   },
+   {
+    "texto": "loravance",
+    "t": 32.77,
+    "caja": [
+     0.548,
+     0.371,
+     0.737,
+     0.391
+    ],
+    "h": 0.0198,
+    "contraste": 115.0
+   },
+   {
+    "texto": "12Piez",
+    "t": 32.77,
+    "caja": [
+     0.602,
+     0.628,
+     0.702,
+     0.652
+    ],
+    "h": 0.024,
+    "contraste": 115.0
+   },
+   {
+    "texto": "TU PEDIDO ESTA PROTEGIDO POR UNA GARANTIADE SATISFACCION DE 30 DIAS",
+    "t": 32.77,
+    "caja": [
+     0.124,
+     0.649,
+     0.876,
+     0.842
+    ],
+    "h": 0.0453,
+    "contraste": 251.0
+   },
+   {
+    "texto": "icaln",
+    "t": 33.6,
+    "caja": [
+     0.443,
+     0.31,
+     0.565,
+     0.353
+    ],
+    "h": 0.0427,
+    "contraste": 101.0
+   },
+   {
+    "texto": "byfloun",
+    "t": 33.6,
+    "caja": [
+     0.463,
+     0.366,
+     0.569,
+     0.394
+    ],
+    "h": 0.0281,
+    "contraste": 54.0
+   },
+   {
+    "texto": "TU PEDIDO ESTA PROTEGIDO PORUNA GARANTIADE SATISFACCIONDE 30DIAS",
+    "t": 33.6,
+    "caja": [
+     0.126,
+     0.646,
+     0.874,
+     0.841
+    ],
+    "h": 0.0448,
+    "contraste": 252.0
+   },
+   {
+    "texto": "Recupera silencio",
+    "t": 37.37,
+    "caja": [
+     0.152,
+     0.125,
+     0.883,
+     0.398
+    ],
+    "h": 0.1468,
+    "contraste": 185.0
+   },
+   {
+    "texto": "Tinicalm",
+    "t": 37.37,
+    "caja": [
+     0.368,
+     0.406,
+     0.63,
+     0.459
+    ],
+    "h": 0.0532,
+    "contraste": 175.0
+   },
+   {
+    "texto": "byFloravance",
+    "t": 37.37,
+    "caja": [
+     0.496,
+     0.448,
+     0.626,
+     0.468
+    ],
+    "h": 0.0198,
+    "contraste": 95.0
+   },
+   {
+    "texto": "Haz clic en el boton de MAS INFORMACION",
+    "t": 37.37,
+    "caja": [
+     0.22,
+     0.558,
+     0.806,
+     0.627
+    ],
+    "h": 0.0312,
+    "contraste": 156.0
+   },
+   {
+    "texto": "Perdida",
+    "t": 37.37,
+    "caja": [
+     0.481,
+     0.667,
+     0.539,
+     0.68
+    ],
+    "h": 0.0135,
+    "contraste": 36.0
+   },
+   {
+    "texto": "Efectivo",
+    "t": 37.37,
+    "caja": [
+     0.374,
+     0.67,
+     0.435,
+     0.68
+    ],
+    "h": 0.0104,
+    "contraste": 42.0
+   },
+   {
+    "texto": "Garantia de30 dias Compra 2unidades y llevatela tercera gratis Envio gratis Pidelo en Floravance.com",
+    "t": 37.37,
+    "caja": [
+     0.272,
+     0.72,
+     0.759,
+     0.894
+    ],
+    "h": 0.0281,
+    "contraste": 198.0
+   }
+  ],
+  "_ocr_cuadros_elementos": 16,
+  "_ocr_cuadros_dirigidos": 7,
+  "_ocr_errores": [],
+  "_candidatos_escalon": 14,
+  "_tiempos": {
+   "decodificar_s": 0.4,
+   "pasada1_s": 1.22,
+   "ocr_subtitulo_s": 8.88,
+   "leer_cuadros_s": 0.3,
+   "elementos_s": 0.23,
+   "ocr_elementos_s": 5.78,
+   "pasada2_s": 1.18
+  },
+  "overlays": [
+   {
+    "tipo": "overlay",
+    "t0": 2.2,
+    "t1": 3.3,
+    "caja": [
+     0.0,
+     0.562,
+     0.444,
+     0.844
+    ],
+    "fuente": "solo_salida",
+    "paso": 38.1,
+    "relleno": 0.43,
+    "anillo_en_movimiento": 0.13,
+    "requiere_texto": true,
+    "plateau": [
+     2.2,
+     2.5
+    ],
+    "_caja_b": [
+     18,
+     27,
+     0,
+     8
+    ],
+    "_ts": [
+     2.35
+    ],
+    "textos": [
+     {
+      "t": 2.35,
+      "texto": "CUANDO COMIENZAS USAR LOS PARCHES TRANSDERMICOS",
+      "caja": [
+       0.174,
+       0.541,
+       0.772,
+       0.682
+      ],
+      "contraste": 252.0,
+      "h": 0.0417
+     }
+    ],
+    "apertura": {
+     "tipo": "seco",
+     "duracion_s": 0.03,
+     "antes_s": 0.0,
+     "despues_s": 0.0,
+     "diag": {
+      "huella0": 0.09,
+      "huella": {
+       "fill0": 0.29,
+       "area0": 0.18,
+       "ke": null
+      },
+      "nit0": 1.15,
+      "brillo0": 10.7,
+      "contraste0": 0.91,
+      "mov_ke": 0
+     }
+    },
+    "salida": {
+     "duracion_s": 1.17,
+     "antes_s": 0.5,
+     "despues_s": 0.67,
+     "tipo": null,
+     "transicion": "fundido",
+     "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+    }
+   }
+  ],
+  "_tiempo_total_s": 3.05,
+  "_lineas_ocr": [
+   {
+    "t": 0.35,
+    "txt": "MIRA LO QUE LE OCURRE A",
+    "sc": 0.945,
+    "x0": 0.1093,
+    "y0": 0.4448,
+    "x1": 0.8722,
+    "y1": 0.4927,
+    "con": 250.0
+   },
+   {
+    "t": 0.35,
+    "txt": "TU OIDO",
+    "sc": 0.905,
+    "x0": 0.3778,
+    "y0": 0.4948,
+    "x1": 0.6204,
+    "y1": 0.5458,
+    "con": 250.0
+   },
+   {
+    "t": 1.88,
+    "txt": "MIRA LO QUE LEOCURRE A",
+    "sc": 0.931,
+    "x0": 0.1204,
+    "y0": 0.451,
+    "x1": 0.8667,
+    "y1": 0.4896,
+    "con": 252.0
+   },
+   {
+    "t": 1.88,
+    "txt": "TUOiDO",
+    "sc": 0.906,
+    "x0": 0.3815,
+    "y0": 0.4917,
+    "x1": 0.6222,
+    "y1": 0.5458,
+    "con": 250.0
+   },
+   {
+    "t": 2.25,
+    "txt": "ANATOMY IPOSTER",
+    "sc": 0.894,
+    "x0": 0.0148,
+    "y0": 0.0906,
+    "x1": 0.2167,
+    "y1": 0.1208,
+    "con": 54.0
+   },
+   {
+    "t": 2.25,
+    "txt": "CUANDO COMIENZAS",
+    "sc": 0.979,
+    "x0": 0.1741,
+    "y0": 0.5406,
+    "x1": 0.7667,
+    "y1": 0.5833,
+    "con": 250.0
+   },
+   {
+    "t": 2.25,
+    "txt": "USAR LOS PARCHES",
+    "sc": 0.983,
+    "x0": 0.2093,
+    "y0": 0.5906,
+    "x1": 0.7722,
+    "y1": 0.6323,
+    "con": 251.0
+   },
+   {
+    "t": 2.25,
+    "txt": "TRANSDERMICOS",
+    "sc": 0.993,
+    "x0": 0.263,
+    "y0": 0.6406,
+    "x1": 0.7426,
+    "y1": 0.6823,
+    "con": 252.0
+   },
+   {
+    "t": 2.25,
+    "txt": "Tinicalm",
+    "sc": 0.989,
+    "x0": 0.5185,
+    "y0": 0.6979,
+    "x1": 0.6926,
+    "y1": 0.7312,
+    "con": 84.5
+   },
+   {
+    "t": 4.28,
+    "txt": "TINICALM DE FLORAVANCE",
+    "sc": 0.977,
+    "x0": 0.1259,
+    "y0": 0.7542,
+    "x1": 0.8778,
+    "y1": 0.7969,
+    "con": 251.0
+   },
+   {
+    "t": 5.92,
+    "txt": "ALCOLOCARESTE",
+    "sc": 0.994,
+    "x0": 0.2463,
+    "y0": 0.7031,
+    "x1": 0.7574,
+    "y1": 0.7458,
+    "con": 249.0
+   },
+   {
+    "t": 5.92,
+    "txt": "PEQUENO Y DISCRETO",
+    "sc": 0.948,
+    "x0": 0.187,
+    "y0": 0.7542,
+    "x1": 0.7981,
+    "y1": 0.7948,
+    "con": 252.0
+   },
+   {
+    "t": 5.92,
+    "txt": "PARCHE EN LA PIEL",
+    "sc": 0.933,
+    "x0": 0.2222,
+    "y0": 0.8042,
+    "x1": 0.7778,
+    "y1": 0.8458,
+    "con": 249.0
+   },
+   {
+    "t": 8.48,
+    "txt": "JUSTO DETRAS DE LA",
+    "sc": 0.953,
+    "x0": 0.1907,
+    "y0": 0.7302,
+    "x1": 0.7907,
+    "y1": 0.776,
+    "con": 249.0
+   },
+   {
+    "t": 8.48,
+    "txt": "OREJA",
+    "sc": 0.995,
+    "x0": 0.4074,
+    "y0": 0.7802,
+    "x1": 0.5944,
+    "y1": 0.826,
+    "con": 251.0
+   },
+   {
+    "t": 9.39,
+    "txt": "JUSTO DETRAS DE LA",
+    "sc": 0.948,
+    "x0": 0.1963,
+    "y0": 0.7323,
+    "x1": 0.7889,
+    "y1": 0.7729,
+    "con": 250.0
+   },
+   {
+    "t": 9.39,
+    "txt": "OREJA",
+    "sc": 0.997,
+    "x0": 0.4074,
+    "y0": 0.7802,
+    "x1": 0.5944,
+    "y1": 0.826,
+    "con": 249.0
+   },
+   {
+    "t": 12.55,
+    "txt": "SE ABSORBE DEFORMA",
+    "sc": 0.945,
+    "x0": 0.1556,
+    "y0": 0.7031,
+    "x1": 0.8222,
+    "y1": 0.7479,
+    "con": 249.0
+   },
+   {
+    "t": 12.55,
+    "txt": "DIRECTAATRAVESDELA",
+    "sc": 0.992,
+    "x0": 0.1352,
+    "y0": 0.7542,
+    "x1": 0.8481,
+    "y1": 0.7948,
+    "con": 249.0
+   },
+   {
+    "t": 12.55,
+    "txt": "PIEL",
+    "sc": 0.979,
+    "x0": 0.4315,
+    "y0": 0.801,
+    "x1": 0.5741,
+    "y1": 0.85,
+    "con": 248.0
+   },
+   {
+    "t": 13.15,
+    "txt": "SEABSORBEDEFORMA",
+    "sc": 0.989,
+    "x0": 0.1593,
+    "y0": 0.7063,
+    "x1": 0.8204,
+    "y1": 0.7458,
+    "con": 250.0
+   },
+   {
+    "t": 13.15,
+    "txt": "DIRECTAATRAVESDELA",
+    "sc": 0.99,
+    "x0": 0.1352,
+    "y0": 0.7552,
+    "x1": 0.8481,
+    "y1": 0.7948,
+    "con": 249.0
+   },
+   {
+    "t": 13.15,
+    "txt": "PIEL",
+    "sc": 0.986,
+    "x0": 0.4315,
+    "y0": 0.801,
+    "x1": 0.5741,
+    "y1": 0.85,
+    "con": 249.0
+   },
+   {
+    "t": 14.95,
+    "txt": "LOS",
+    "sc": 0.991,
+    "x0": 0.2167,
+    "y0": 0.7292,
+    "x1": 0.337,
+    "y1": 0.7729,
+    "con": 250.0
+   },
+   {
+    "t": 14.95,
+    "txt": "COMPONENTES",
+    "sc": 0.992,
+    "x0": 0.3352,
+    "y0": 0.7292,
+    "x1": 0.7648,
+    "y1": 0.7698,
+    "con": 250.0
+   },
+   {
+    "t": 14.95,
+    "txt": "ACTIVOS",
+    "sc": 0.989,
+    "x0": 0.3722,
+    "y0": 0.7771,
+    "x1": 0.6259,
+    "y1": 0.824,
+    "con": 250.0
+   },
+   {
+    "t": 16.91,
+    "txt": "VIAJAN DEINMEDIATO",
+    "sc": 0.975,
+    "x0": 0.1815,
+    "y0": 0.7312,
+    "x1": 0.8019,
+    "y1": 0.7688,
+    "con": 252.0
+   },
+   {
+    "t": 16.91,
+    "txt": "HACIA LA ZONA AFECTADA",
+    "sc": 0.96,
+    "x0": 0.1222,
+    "y0": 0.7771,
+    "x1": 0.8741,
+    "y1": 0.8229,
+    "con": 249.0
+   },
+   {
+    "t": 18.12,
+    "txt": "FORZANDO LA APERTURA",
+    "sc": 0.962,
+    "x0": 0.1352,
+    "y0": 0.7281,
+    "x1": 0.8426,
+    "y1": 0.7708,
+    "con": 249.0
+   },
+   {
+    "t": 18.12,
+    "txt": "DELOSMICROVASOS",
+    "sc": 0.989,
+    "x0": 0.2093,
+    "y0": 0.7792,
+    "x1": 0.7944,
+    "y1": 0.8198,
+    "con": 250.0
+   },
+   {
+    "t": 20.66,
+    "txt": "SANGUINEOS QUE",
+    "sc": 0.99,
+    "x0": 0.2426,
+    "y0": 0.7021,
+    "x1": 0.7426,
+    "y1": 0.751,
+    "con": 251.0
+   },
+   {
+    "t": 20.66,
+    "txt": "ALIMENTAN EL OIDO",
+    "sc": 0.94,
+    "x0": 0.2019,
+    "y0": 0.7531,
+    "x1": 0.7815,
+    "y1": 0.801,
+    "con": 249.0
+   },
+   {
+    "t": 20.66,
+    "txt": "INTERNO",
+    "sc": 0.988,
+    "x0": 0.3704,
+    "y0": 0.8052,
+    "x1": 0.6296,
+    "y1": 0.851,
+    "con": 250.0
+   },
+   {
+    "t": 22.05,
+    "txt": "Tinicalm",
+    "sc": 0.987,
+    "x0": 0.4815,
+    "y0": 0.5281,
+    "x1": 0.787,
+    "y1": 0.6094,
+    "con": 84.0
+   },
+   {
+    "t": 22.05,
+    "txt": "bytloravance",
+    "sc": 0.884,
+    "x0": 0.5944,
+    "y0": 0.574,
+    "x1": 0.7574,
+    "y1": 0.6188,
+    "con": 84.0
+   },
+   {
+    "t": 22.05,
+    "txt": "AL ORDENAR DOS CAJAS DE",
+    "sc": 0.981,
+    "x0": 0.1019,
+    "y0": 0.7219,
+    "x1": 0.8981,
+    "y1": 0.7771,
+    "con": 248.0
+   },
+   {
+    "t": 22.05,
+    "txt": "PARCHES TINICALM",
+    "sc": 0.963,
+    "x0": 0.2315,
+    "y0": 0.7792,
+    "x1": 0.7889,
+    "y1": 0.8219,
+    "con": 252.0
+   },
+   {
+    "t": 24.12,
+    "txt": "Tinicalm",
+    "sc": 0.982,
+    "x0": 0.4741,
+    "y0": 0.5708,
+    "x1": 0.7241,
+    "y1": 0.6125,
+    "con": 122.0
+   },
+   {
+    "t": 24.12,
+    "txt": "byflorovonce",
+    "sc": 0.915,
+    "x0": 0.5926,
+    "y0": 0.6073,
+    "x1": 0.7204,
+    "y1": 0.6229,
+    "con": 45.0
+   },
+   {
+    "t": 24.12,
+    "txt": "TE ENVIAMOS OTRAS DOS",
+    "sc": 0.961,
+    "x0": 0.1222,
+    "y0": 0.724,
+    "x1": 0.8611,
+    "y1": 0.7771,
+    "con": 248.0
+   },
+   {
+    "t": 24.12,
+    "txt": "COMPLETAMENTE GRATIS",
+    "sc": 0.968,
+    "x0": 0.1407,
+    "y0": 0.7802,
+    "x1": 0.863,
+    "y1": 0.8208,
+    "con": 250.0
+   },
+   {
+    "t": 24.42,
+    "txt": "Tinicalm",
+    "sc": 0.986,
+    "x0": 0.4833,
+    "y0": 0.5042,
+    "x1": 0.7481,
+    "y1": 0.55,
+    "con": 111.0
+   },
+   {
+    "t": 24.42,
+    "txt": "TEE",
+    "sc": 0.982,
+    "x0": 0.1315,
+    "y0": 0.7292,
+    "x1": 0.2426,
+    "y1": 0.7708,
+    "con": 247.0
+   },
+   {
+    "t": 24.42,
+    "txt": "ENVIAMOSOTRASDOS",
+    "sc": 0.985,
+    "x0": 0.2037,
+    "y0": 0.7281,
+    "x1": 0.8556,
+    "y1": 0.7719,
+    "con": 250.0
+   },
+   {
+    "t": 24.42,
+    "txt": "COMPLETAMENTE GRATIS",
+    "sc": 0.969,
+    "x0": 0.1389,
+    "y0": 0.7802,
+    "x1": 0.8648,
+    "y1": 0.8208,
+    "con": 251.0
+   },
+   {
+    "t": 26.52,
+    "txt": "Tinicalm",
+    "sc": 0.984,
+    "x0": 0.2111,
+    "y0": 0.4406,
+    "x1": 0.4111,
+    "y1": 0.4781,
+    "con": 107.0
+   },
+   {
+    "t": 28.18,
+    "txt": "Tinicalm",
+    "sc": 0.987,
+    "x0": 0.1352,
+    "y0": 0.4052,
+    "x1": 0.4407,
+    "y1": 0.4594,
+    "con": 111.0
+   },
+   {
+    "t": 28.18,
+    "txt": "by Bloraniore",
+    "sc": 0.758,
+    "x0": 0.2852,
+    "y0": 0.451,
+    "x1": 0.437,
+    "y1": 0.4719,
+    "con": 44.1
+   },
+   {
+    "t": 28.18,
+    "txt": "iES UNA PROMOCION",
+    "sc": 0.989,
+    "x0": 0.1944,
+    "y0": 0.725,
+    "x1": 0.787,
+    "y1": 0.776,
+    "con": 249.0
+   },
+   {
+    "t": 28.18,
+    "txt": "DE 2 + 2 GRATIS!",
+    "sc": 0.943,
+    "x0": 0.2481,
+    "y0": 0.7771,
+    "x1": 0.7481,
+    "y1": 0.8281,
+    "con": 245.0
+   },
+   {
+    "t": 29.15,
+    "txt": "Tinicalm",
+    "sc": 0.984,
+    "x0": 0.2315,
+    "y0": 0.451,
+    "x1": 0.6056,
+    "y1": 0.5417,
+    "con": 130.7
+   },
+   {
+    "t": 29.15,
+    "txt": "byFloravance",
+    "sc": 0.995,
+    "x0": 0.4315,
+    "y0": 0.4938,
+    "x1": 0.6056,
+    "y1": 0.5385,
+    "con": 104.0
+   },
+   {
+    "t": 29.15,
+    "txt": "12Piezas",
+    "sc": 0.962,
+    "x0": 0.5944,
+    "y0": 0.6708,
+    "x1": 0.6889,
+    "y1": 0.699,
+    "con": 101.0
+   },
+   {
+    "t": 29.15,
+    "txt": "CON ENVIO TOTALMENTE",
+    "sc": 0.976,
+    "x0": 0.1296,
+    "y0": 0.6969,
+    "x1": 0.85,
+    "y1": 0.7562,
+    "con": 246.0
+   },
+   {
+    "t": 29.15,
+    "txt": "GRATUITO HASTA LA",
+    "sc": 0.955,
+    "x0": 0.2037,
+    "y0": 0.7583,
+    "x1": 0.7778,
+    "y1": 0.799,
+    "con": 250.0
+   },
+   {
+    "t": 29.15,
+    "txt": "PUERTA DETU CASA",
+    "sc": 0.935,
+    "x0": 0.2167,
+    "y0": 0.8083,
+    "x1": 0.787,
+    "y1": 0.8479,
+    "con": 250.0
+   },
+   {
+    "t": 31.75,
+    "txt": "Tinicalm",
+    "sc": 0.989,
+    "x0": 0.2463,
+    "y0": 0.2927,
+    "x1": 0.7667,
+    "y1": 0.3771,
+    "con": 151.0
+   },
+   {
+    "t": 31.75,
+    "txt": "byFloravance",
+    "sc": 0.996,
+    "x0": 0.5093,
+    "y0": 0.3708,
+    "x1": 0.7611,
+    "y1": 0.3958,
+    "con": 118.0
+   },
+   {
+    "t": 31.75,
+    "txt": "12Piezas",
+    "sc": 0.971,
+    "x0": 0.6278,
+    "y0": 0.6219,
+    "x1": 0.763,
+    "y1": 0.6448,
+    "con": 111.0
+   },
+   {
+    "t": 31.75,
+    "txt": "TU PEDIDO ESTA",
+    "sc": 0.959,
+    "x0": 0.2556,
+    "y0": 0.6448,
+    "x1": 0.7296,
+    "y1": 0.6927,
+    "con": 250.0
+   },
+   {
+    "t": 31.75,
+    "txt": "PROTEGIDO POR UNA",
+    "sc": 0.948,
+    "x0": 0.1981,
+    "y0": 0.699,
+    "x1": 0.7852,
+    "y1": 0.7417,
+    "con": 252.0
+   },
+   {
+    "t": 31.75,
+    "txt": "GARANTIADE",
+    "sc": 0.969,
+    "x0": 0.3037,
+    "y0": 0.7479,
+    "x1": 0.687,
+    "y1": 0.7917,
+    "con": 251.0
+   },
+   {
+    "t": 31.75,
+    "txt": "SATISFACCION DE 30 DIAS",
+    "sc": 0.916,
+    "x0": 0.1241,
+    "y0": 0.7937,
+    "x1": 0.8759,
+    "y1": 0.8417,
+    "con": 250.0
+   },
+   {
+    "t": 31.93,
+    "txt": "Tinicalm",
+    "sc": 0.985,
+    "x0": 0.2481,
+    "y0": 0.2927,
+    "x1": 0.7648,
+    "y1": 0.3698,
+    "con": 151.0
+   },
+   {
+    "t": 31.93,
+    "txt": "by Floravance",
+    "sc": 0.966,
+    "x0": 0.5093,
+    "y0": 0.3698,
+    "x1": 0.763,
+    "y1": 0.3958,
+    "con": 114.0
+   },
+   {
+    "t": 31.93,
+    "txt": "12Piezas",
+    "sc": 0.973,
+    "x0": 0.6278,
+    "y0": 0.6229,
+    "x1": 0.763,
+    "y1": 0.6469,
+    "con": 110.0
+   },
+   {
+    "t": 31.93,
+    "txt": "TU PEDIDO ESTA",
+    "sc": 0.966,
+    "x0": 0.2556,
+    "y0": 0.6438,
+    "x1": 0.7278,
+    "y1": 0.6937,
+    "con": 249.0
+   },
+   {
+    "t": 31.93,
+    "txt": "PROTECIDO POR UNA",
+    "sc": 0.938,
+    "x0": 0.2,
+    "y0": 0.699,
+    "x1": 0.7852,
+    "y1": 0.7417,
+    "con": 252.0
+   },
+   {
+    "t": 31.93,
+    "txt": "GARANTIADE",
+    "sc": 0.959,
+    "x0": 0.3037,
+    "y0": 0.7458,
+    "x1": 0.687,
+    "y1": 0.7917,
+    "con": 251.0
+   },
+   {
+    "t": 31.93,
+    "txt": "SATISFACCION DE 30 DIAS",
+    "sc": 0.954,
+    "x0": 0.1241,
+    "y0": 0.7937,
+    "x1": 0.8741,
+    "y1": 0.8417,
+    "con": 250.0
+   },
+   {
+    "t": 35.28,
+    "txt": "Recupera",
+    "sc": 0.993,
+    "x0": 0.1519,
+    "y0": 0.124,
+    "x1": 0.8722,
+    "y1": 0.2646,
+    "con": 185.0
+   },
+   {
+    "t": 35.28,
+    "txt": "silencio",
+    "sc": 0.992,
+    "x0": 0.1574,
+    "y0": 0.2437,
+    "x1": 0.8833,
+    "y1": 0.3979,
+    "con": 183.0
+   },
+   {
+    "t": 35.28,
+    "txt": "tu",
+    "sc": 0.953,
+    "x0": 0.4204,
+    "y0": 0.2448,
+    "x1": 0.5296,
+    "y1": 0.2844,
+    "con": 155.0
+   },
+   {
+    "t": 35.28,
+    "txt": "Tinicalm",
+    "sc": 0.988,
+    "x0": 0.3685,
+    "y0": 0.4062,
+    "x1": 0.6315,
+    "y1": 0.4594,
+    "con": 175.0
+   },
+   {
+    "t": 35.28,
+    "txt": "byFloravance",
+    "sc": 0.994,
+    "x0": 0.5,
+    "y0": 0.45,
+    "x1": 0.6241,
+    "y1": 0.4667,
+    "con": 92.0
+   },
+   {
+    "t": 35.28,
+    "txt": "Hazclicenelboton",
+    "sc": 0.995,
+    "x0": 0.3463,
+    "y0": 0.5615,
+    "x1": 0.6574,
+    "y1": 0.5813,
+    "con": 156.0
+   },
+   {
+    "t": 35.28,
+    "txt": "deMASINFORMACION",
+    "sc": 0.985,
+    "x0": 0.3185,
+    "y0": 0.5854,
+    "x1": 0.6889,
+    "y1": 0.6062,
+    "con": 162.0
+   },
+   {
+    "t": 35.28,
+    "txt": "Efectivo",
+    "sc": 0.959,
+    "x0": 0.3704,
+    "y0": 0.6427,
+    "x1": 0.4407,
+    "y1": 0.6583,
+    "con": 39.1
+   },
+   {
+    "t": 35.28,
+    "txt": "Perdida",
+    "sc": 0.981,
+    "x0": 0.4815,
+    "y0": 0.6427,
+    "x1": 0.5389,
+    "y1": 0.6552,
+    "con": 45.9
+   },
+   {
+    "t": 35.28,
+    "txt": "Garantiade30dias",
+    "sc": 0.991,
+    "x0": 0.3648,
+    "y0": 0.7219,
+    "x1": 0.7111,
+    "y1": 0.7448,
+    "con": 195.0
+   },
+   {
+    "t": 35.28,
+    "txt": "Compra 2unidades y",
+    "sc": 0.96,
+    "x0": 0.3611,
+    "y0": 0.7552,
+    "x1": 0.7259,
+    "y1": 0.7833,
+    "con": 194.0
+   },
+   {
+    "t": 35.28,
+    "txt": "llevatela tercera gratis",
+    "sc": 0.936,
+    "x0": 0.3593,
+    "y0": 0.7823,
+    "x1": 0.7556,
+    "y1": 0.8083,
+    "con": 196.0
+   },
+   {
+    "t": 35.28,
+    "txt": "Envio gratis",
+    "sc": 0.987,
+    "x0": 0.3556,
+    "y0": 0.8083,
+    "x1": 0.5796,
+    "y1": 0.8417,
+    "con": 193.0
+   },
+   {
+    "t": 35.28,
+    "txt": "Pidelo en Floravance.com",
+    "sc": 0.969,
+    "x0": 0.2704,
+    "y0": 0.8604,
+    "x1": 0.7611,
+    "y1": 0.8938,
+    "con": 161.0
+   },
+   {
+    "t": 35.69,
+    "txt": "Recupera",
+    "sc": 0.993,
+    "x0": 0.1519,
+    "y0": 0.124,
+    "x1": 0.8722,
+    "y1": 0.2646,
+    "con": 185.0
+   },
+   {
+    "t": 35.69,
+    "txt": "silencio",
+    "sc": 0.991,
+    "x0": 0.1574,
+    "y0": 0.2427,
+    "x1": 0.8833,
+    "y1": 0.3979,
+    "con": 183.0
+   },
+   {
+    "t": 35.69,
+    "txt": "tu",
+    "sc": 0.953,
+    "x0": 0.4204,
+    "y0": 0.2448,
+    "x1": 0.5296,
+    "y1": 0.2844,
+    "con": 155.0
+   },
+   {
+    "t": 35.69,
+    "txt": "Tinicalm",
+    "sc": 0.988,
+    "x0": 0.3685,
+    "y0": 0.4062,
+    "x1": 0.6315,
+    "y1": 0.4594,
+    "con": 175.0
+   },
+   {
+    "t": 35.69,
+    "txt": "byFloravance",
+    "sc": 0.991,
+    "x0": 0.4963,
+    "y0": 0.4479,
+    "x1": 0.6259,
+    "y1": 0.4677,
+    "con": 95.0
+   },
+   {
+    "t": 35.69,
+    "txt": "Haz clic en el boton",
+    "sc": 0.948,
+    "x0": 0.3167,
+    "y0": 0.5615,
+    "x1": 0.6963,
+    "y1": 0.5865,
+    "con": 154.0
+   },
+   {
+    "t": 35.69,
+    "txt": "de MAS INFORMACION",
+    "sc": 0.932,
+    "x0": 0.2815,
+    "y0": 0.5906,
+    "x1": 0.737,
+    "y1": 0.6156,
+    "con": 154.0
+   },
+   {
+    "t": 35.69,
+    "txt": "Efectivo",
+    "sc": 0.904,
+    "x0": 0.3741,
+    "y0": 0.6687,
+    "x1": 0.4352,
+    "y1": 0.6802,
+    "con": 34.8
+   },
+   {
+    "t": 35.69,
+    "txt": "Pendida",
+    "sc": 0.924,
+    "x0": 0.4815,
+    "y0": 0.6667,
+    "x1": 0.5389,
+    "y1": 0.6802,
+    "con": 34.0
+   },
+   {
+    "t": 35.69,
+    "txt": "Audltin",
+    "sc": 0.581,
+    "x0": 0.4852,
+    "y0": 0.6792,
+    "x1": 0.5352,
+    "y1": 0.6875,
+    "con": 57.0
+   },
+   {
+    "t": 35.69,
+    "txt": "Garantiade30dias",
+    "sc": 0.993,
+    "x0": 0.3648,
+    "y0": 0.7219,
+    "x1": 0.7093,
+    "y1": 0.7448,
+    "con": 197.0
+   },
+   {
+    "t": 35.69,
+    "txt": "Compra 2unidadesy",
+    "sc": 0.976,
+    "x0": 0.3611,
+    "y0": 0.7552,
+    "x1": 0.7241,
+    "y1": 0.7833,
+    "con": 194.0
+   },
+   {
+    "t": 35.69,
+    "txt": "llevatela tercera gratis",
+    "sc": 0.936,
+    "x0": 0.3593,
+    "y0": 0.7823,
+    "x1": 0.7556,
+    "y1": 0.8083,
+    "con": 196.0
+   },
+   {
+    "t": 35.69,
+    "txt": "Envio gratis",
+    "sc": 0.984,
+    "x0": 0.3556,
+    "y0": 0.8083,
+    "x1": 0.5796,
+    "y1": 0.8417,
+    "con": 193.0
+   },
+   {
+    "t": 35.69,
+    "txt": "Pidelo en Floravance.com",
+    "sc": 0.966,
+    "x0": 0.2704,
+    "y0": 0.8604,
+    "x1": 0.7611,
+    "y1": 0.8938,
+    "con": 161.0
+   }
+  ]
+ },
+ "_meta_eventos": "eventos_video.py + fusionar_eventos.py (determinista; OCR de pocos cuadros)"
+}

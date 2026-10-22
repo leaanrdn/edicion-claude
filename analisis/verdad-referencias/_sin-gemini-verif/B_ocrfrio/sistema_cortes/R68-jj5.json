@@ -1,0 +1,74 @@
+{
+ "ref": "R68-jj5",
+ "dur_s": 87.72,
+ "planos": [
+  {
+   "t0": 0.0,
+   "t1": 0.43,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.0,
+    0.574,
+    0.577,
+    1.0
+   ]
+  },
+  {
+   "t0": 0.43,
+   "t1": 0.97,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.0,
+    0.575,
+    0.586,
+    1.0
+   ]
+  },
+  {
+   "t0": 0.97,
+   "t1": 1.43,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.0,
+    0.569,
+    0.576,
+    1.0
+   ]
+  },
+  {
+   "t0": 1.43,
+   "t1": 1.97,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.0,
+    0.569,
+    0.575,
+    1.0
+   ]
+  },
+  {
+   "t0": 1.97,
+   "t1": 2.5,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null
+  },
+  {
+   "t0": 2.5,
+   "t1": 87.72,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null
+  }
+ ]
+}

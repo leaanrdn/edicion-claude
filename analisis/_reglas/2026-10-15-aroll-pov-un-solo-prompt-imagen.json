@@ -1,0 +1,16 @@
+{
+  "fecha": "15-10",
+  "quien": "Leandro",
+  "cita": "«R75 · c4 · de t11, tus cambios son simplemente gesticulares de las manos, tu lo capturas diferente por el frame, pero a lo largo de los clips estas manos se mueven constantemente. no es motivo para nuevo prompt imagen. es a-roll de un único prompt-imagen. no static camera porque es pov.»",
+  "reglas_archivo": "reglas/PROMPTS-E-IMAGENES.md",
+  "reglas_seccion": "## A-roll POV = UN solo prompt-imagen: un gesto distinto de las manos NO pide imagen nueva · POV = «Handheld POV.» (15-10, R75 c4)",
+  "reglas_texto": "⛔ En un a-roll POV (manos de quien filma; ref hecha con Veo, R75 c3/c4) las manos se mueven TODO el tiempo dentro de cada clip de 6-8 s: el cuadro que el análisis toma de cada clip (palmas arriba, señalando, mano con el frasco) es sólo un instante de ese movimiento. Un gesto distinto NO es motivo para un prompt de imagen nuevo: TODOS los bloques a-roll POV de la pieza salen de la MISMA imagen madre (un solo Nanobanana) y lo que cambia es el Veo (el gesto, o una acción con lo que YA está en la imagen). Lo mismo vale para un plano POV mudo que sólo cambia el gesto en el mismo lugar. Imagen nueva sólo si la referencia cambia de LUGAR, de CÁMARA (POV → persona de perfil en 3.ª persona) o muestra un OBJETO que no está en la madre. Aclara la regla del 14-10 «la ACCIÓN de cada plano a-roll es la de la referencia»: esa acción va al Veo, no a otra imagen. El Veo de un POV arranca «Handheld POV.», NUNCA «Static camera.» (es alguien filmando con el teléfono en la mano). En el doc: el bloque sin imagen propia dice «Imagen: NO se genera — la MISMA del BLOQUE 1».",
+  "skills": ["prompteo", "renovacion"],
+  "skill_texto": "(15-10, Leandro, R75 c4) A-roll POV = UN solo prompt-imagen: un gesto distinto de las manos (palmas arriba, señalar, sostener el frasco) NO pide imagen nueva — todos los bloques POV salen de la madre y sólo cambia el Veo; imagen nueva sólo si cambia el lugar, la cámara (POV → perfil) o aparece un objeto que no está en la madre. Veo de un POV = «Handheld POV.», nunca «Static camera.». Detalle `reglas/PROMPTS-E-IMAGENES.md`.",
+  "recordatorio": "A-roll POV = UN solo prompt-imagen (la madre); un gesto distinto de las manos NO es imagen nueva, va en el Veo. POV → «Handheld POV.», nunca «Static camera.» (Leandro 15-10, R75 c4).",
+  "imprevisto": {
+    "sintoma": "(15-10, COORDINADOR) R75 c4: los 9 bloques a-roll POV traían 9 prompts de imagen (madre + 8 derivadas que sólo cambiaban el gesto de las manos) y Veo «Static camera.»",
+    "causa": "el análisis toma UN cuadro por clip y describe la pose de ese instante; pov_voz arma una derivada por plano y el Veo salió con la cámara default",
+    "accion": "un solo prompt-imagen para todo el a-roll POV; el gesto va al Veo; POV = «Handheld POV.»; imagen nueva sólo si cambia lugar, cámara u objeto"
+  }
+}

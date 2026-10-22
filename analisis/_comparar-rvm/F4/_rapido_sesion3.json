@@ -1,0 +1,16 @@
+{
+ "tiempo_s": 64.4,
+ "actual_s": 106.2,
+ "vram_mb": 731,
+ "ram_mb": 4868,
+ "cuadros": 180,
+ "cuadros_con_objeto": 0,
+ "tramos": [],
+ "iou_sin_objeto_medio": 99.77,
+ "iou_sin_objeto_peor": 99.03,
+ "iou_con_objeto_medio": null,
+ "cubierto_alertas": [],
+ "gate_actual": "OK: recorte estable, persona y objeto en mano enteros",
+ "gate_rapido": "OK: recorte estable, persona y objeto en mano enteros",
+ "frames_cambio_cuadros_alfa": 0
+}

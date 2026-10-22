@@ -1,0 +1,11 @@
+{"fecha": "08-10", "quien": "Leandro",
+ "cita": "si es un video con a-roll, no poner más de 3 b-Rolls consecutivos",
+ "linea_claude": "⛔⛔ **Video con A-ROLL: nunca más de 3 b-rolls CONSECUTIVOS** (Leandro 08-10, R4-JOACO ad7 cerraba con 6 seguidos 37-48 s): después del 3.º vuelve la persona (a-roll o split con la persona) antes del siguiente; cuenta todo b-roll full/cutaway seguido sin a-roll en el medio. Lo valida `plan_broll.py`. Detalle `reglas/BROLL.md` § Posición del b-roll en la frase.",
+ "claude_seccion": "## Reglas duras — B-ROLL",
+ "reglas_archivo": "reglas/BROLL.md",
+ "reglas_seccion": "## Posición del b-roll en la frase",
+ "reglas_texto": "(08-10, Leandro: «si es un video con a-roll, no poner más de 3 b-Rolls consecutivos») En todo video con a-roll (talking-head, FOUNDER), una racha de b-rolls a pantalla completa/cutaways sin la persona en el medio tiene como MÁXIMO 3 clips; el 4.º no va: vuelve la persona (a-roll solo o pantalla dividida con la persona) al menos un tramo (una minipausa a otra). Si el texto pide más ilustración, el tramo siguiente va en SPLIT (la persona abajo) en vez de otro full. Medido: R4-JOACO ad7 cerraba con 6 seguidos (pitido, paquetes, garantía, billetes, 2x1, frasco). Gate: `plan_broll.py` (rojo «RACHA > 3»).",
+ "skills": ["edicion-aroll"],
+ "skill_texto": "Video con a-roll: máx. 3 b-rolls consecutivos sin la persona; el 4.º → vuelve la persona o split (Leandro 08-10). reglas/BROLL.md § Posición del b-roll en la frase.",
+ "recordatorio": "Video con a-roll: máx. 3 b-rolls seguidos (Leandro 08-10). Ver CLAUDE.md § B-ROLL.",
+ "imprevisto": {"sintoma": "Final del video con 6 b-rolls seguidos sin ver a la persona (R4-JOACO ad7 37-48 s)", "causa": "ninguna regla ni gate limitaba la racha de b-rolls; el CTA (garantía, 2x1, frasco) invitaba a uno por ítem", "accion": "máx. 3 consecutivos; el resto en split con la persona o persona sola; `plan_broll.py` lo valida"}}

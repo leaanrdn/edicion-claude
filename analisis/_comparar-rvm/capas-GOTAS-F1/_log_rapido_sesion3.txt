@@ -1,0 +1,10 @@
+Using cache found in C:\Users\user\Downloads\EdicionClaude\.venv-matanyone\modelos\hub\PeterL1n_RobustVideoMatting_master
+  placa de fondo: 30 muestras · desvío 2.2 · elegible 52 % del cuadro
+máscara del cuadro 0: 51.4 % del cuadro
+  RVM + detector: 180 cuadros en 18 s · tramos con objeto: ninguno · 0 % del clip
+alfa -> C:\Users\user\Downloads\EdicionClaude\analisis\_comparar-rvm\capas-GOTAS-F1\rapido\tramo_alfa.mp4  (180 cuadros, 26 s, --rapido: 0 tramos con objeto)
+180 cuadros (medido a 360x640)
+OK: nada entra ni sale del recorte
+frente -> C:\Users\user\Downloads\EdicionClaude\analisis\_comparar-rvm\capas-GOTAS-F1\rapido\tramo_frente.mp4  (usar ESTE video con la alfa: el borde no trae color del fondo)
+  etapas: ritmo+geometria 0.1 s · analisis(placa+control) 35.2 s · RVM+detector 18.4 s · empalme+posproceso+codificar(180cuad) 7.6 s · recorte(rapido) 28.4 s · gate alfa_parpadeo 3.2 s · control_final 3.5 s
+OK: recorte estable, persona y objeto en mano enteros

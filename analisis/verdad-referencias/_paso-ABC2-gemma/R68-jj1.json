@@ -1,0 +1,381 @@
+{
+ "planos": [
+  {
+   "t0": 0.0,
+   "t1": 1.63,
+   "quien": "broll",
+   "composicion": "split_h",
+   "costura": 0.575,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "Doctora arriba y mano sosteniendo frasco de ginkgo biloba abajo."
+  },
+  {
+   "t0": 1.63,
+   "t1": 2.87,
+   "quien": "broll",
+   "composicion": "split_h",
+   "costura": 0.554,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "Doctora arriba y hombre con audifonos frente a laptop abajo."
+  },
+  {
+   "t0": 2.87,
+   "t1": 3.9,
+   "quien": "broll",
+   "composicion": "split_h",
+   "costura": 0.53,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "Doctora arriba y hombre colocandose audifono abajo."
+  },
+  {
+   "t0": 3.9,
+   "t1": 5.2,
+   "quien": "broll",
+   "composicion": "insert",
+   "costura": null,
+   "caja": [
+    0.23,
+    0.512,
+    0.844,
+    0.796
+   ],
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "Doctora con recuadro insertado de manos con caja de pastillas."
+  },
+  {
+   "t0": 5.2,
+   "t1": 10.47,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "Doctora hablando a camara en su consultorio."
+  },
+  {
+   "t0": 10.47,
+   "t1": 14.7,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Doctora examinando muestras en el microscopio."
+  },
+  {
+   "t0": 14.7,
+   "t1": 19.07,
+   "quien": "broll",
+   "composicion": "split_h",
+   "costura": 0.575,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "Doctora arriba y hombre mayor tomando pastillas abajo."
+  },
+  {
+   "t0": 19.07,
+   "t1": 24.1,
+   "quien": "broll",
+   "composicion": "split_h",
+   "costura": 0.575,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "Doctora arriba y doctora atendiendo a paciente abajo."
+  },
+  {
+   "t0": 24.1,
+   "t1": 26.9,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "Doctora hablando a camara en su consultorio."
+  },
+  {
+   "t0": 26.9,
+   "t1": 29.4,
+   "quien": "broll",
+   "composicion": "split_h",
+   "costura": 0.575,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "Doctora arriba y manos vertiendo pastillas abajo."
+  },
+  {
+   "t0": 29.4,
+   "t1": 31.33,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": true,
+   "tipo_imagen": "persona_muda",
+   "desc": "Medico hablando en blanco y negro."
+  },
+  {
+   "t0": 31.33,
+   "t1": 33.43,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": true,
+   "tipo_imagen": "pov",
+   "desc": "Manos escribiendo en teclado de laptop en blanco y negro."
+  },
+  {
+   "t0": 33.43,
+   "t1": 37.7,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "Doctora hablando a camara en su consultorio."
+  },
+  {
+   "t0": 37.7,
+   "t1": 40.93,
+   "quien": "broll",
+   "composicion": "split_h",
+   "costura": 0.575,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "Doctora arriba y hombre tomando pastilla abajo."
+  },
+  {
+   "t0": 40.93,
+   "t1": 44.8,
+   "quien": "broll",
+   "composicion": "split_h",
+   "costura": 0.571,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "Doctora arriba y modelo 3D con dolor de oido abajo."
+  },
+  {
+   "t0": 44.8,
+   "t1": 49.2,
+   "quien": "broll",
+   "composicion": "split_h",
+   "costura": 0.575,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "Doctora arriba y animacion 3D de circulacion sanguinea abajo."
+  },
+  {
+   "t0": 49.2,
+   "t1": 53.13,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Animacion 3D microscopica de celula ciliada danada."
+  },
+  {
+   "t0": 53.13,
+   "t1": 56.07,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "Doctora hablando a camara en su consultorio."
+  },
+  {
+   "t0": 56.07,
+   "t1": 61.13,
+   "quien": "broll",
+   "composicion": "split_h",
+   "costura": 0.554,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "Doctora arriba y render 3D de digestion estomacal abajo."
+  },
+  {
+   "t0": 61.13,
+   "t1": 66.2,
+   "quien": "broll",
+   "composicion": "apilado",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Render 3D de pastilla en estomago arriba y fibras nerviosas abajo."
+  },
+  {
+   "t0": 66.2,
+   "t1": 333.39,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "Doctora hablando a camara explicando causas y solucion hasta el final."
+  }
+ ],
+ "transiciones": [
+  {
+   "t": 3.87,
+   "tipo": "apertura",
+   "dur": 0.33
+  }
+ ],
+ "overlays": [],
+ "subtitulo": {
+  "hay": true,
+  "estilo": "caja_blanca_texto_negro",
+  "color_caja": "#FFFFFF",
+  "mayusculas": false,
+  "karaoke": false,
+  "y_centro": 0.599,
+  "altura_fija": true,
+  "tramos": [
+   {
+    "t0": 0.0,
+    "t1": 2.75,
+    "y": 0.599
+   },
+   {
+    "t0": 0.0,
+    "t1": 0.25,
+    "y": 0.846
+   },
+   {
+    "t0": 2.75,
+    "t1": 332.75,
+    "y": 0.599
+   }
+  ],
+  "fuente_pos": "ocr"
+ },
+ "estructura": {
+  "broll_hasta_s": 66.2,
+  "pct_persona_sola": 0.85,
+  "gemini": {
+   "broll_hasta_s": 66.2,
+   "pct_persona_sola": 0.85
+  }
+ },
+ "musica": false,
+ "cortes_falsos_scene": [],
+ "ref": "R68-jj1",
+ "dur_s": 333.39,
+ "auditado_hasta_s": null,
+ "no_determinado": [],
+ "_meta": {
+  "modelo": "gemini-3.8-flash",
+  "clave": 1,
+  "seg_llamada": 198.1,
+  "llamadas": 1,
+  "cache": false,
+  "errores_validacion": [],
+  "marcas_scene": 20,
+  "racimos": [],
+  "prompt_hash": "f25c403204"
+ },
+ "_meta_trans": "transiciones_video.py (determinista, sin modelo)",
+ "_meta_fusion": {
+  "pasos": [
+   "_paso-A",
+   "_paso-B",
+   "_paso-C"
+  ],
+  "por": "fusionar_pasos.py"
+ },
+ "_meta_segunda_lectura": {
+  "modelo": "gemma-4-31b-it",
+  "llamadas_con_imagenes": 1,
+  "intentos_api": 1,
+  "cache": false,
+  "seg_llamada": 10.6,
+  "seg_total": 19.7,
+  "seg_preparar": 9.2,
+  "candidatos_transicion": 6,
+  "transiciones_nuevas": 0,
+  "grupos_overlay": 2,
+  "overlays_descartados": 2,
+  "respuesta": {
+   "transiciones": [
+    {
+     "id": 0,
+     "tipo": "ninguna"
+    },
+    {
+     "id": 1,
+     "tipo": "corte_seco"
+    },
+    {
+     "id": 2,
+     "tipo": "corte_seco"
+    },
+    {
+     "id": 3,
+     "tipo": "corte_seco"
+    },
+    {
+     "id": 4,
+     "tipo": "corte_seco"
+    },
+    {
+     "id": 5,
+     "tipo": "corte_seco"
+    }
+   ],
+   "overlays": [
+    {
+     "id": 0,
+     "clase": "imagen"
+    },
+    {
+     "id": 1,
+     "clase": "imagen"
+    }
+   ]
+  }
+ }
+}

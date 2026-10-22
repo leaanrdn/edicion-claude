@@ -1,0 +1,668 @@
+# -*- coding: utf-8 -*-
+"""flow_runner.py — ejecuta la cola de generacion en Google Flow, 100 % local (Playwright, sin Claude).
+
+    python scripts/flow/flow_runner.py R69 --seco            # imprime el plan, NO abre navegador ni escribe estado
+    python scripts/flow/flow_runner.py R69                   # corre (necesita login.py hecho y selectores.json lleno)
+    python scripts/flow/flow_runner.py R69 --max 3 --piezas c5,c6 --ids c5-03,c5-04
+    python scripts/flow/flow_runner.py R69 --reintentar-fallos   # fallo -> pendiente (reinicia intentos)
+    python scripts/flow/flow_runner.py R69 --camoufox --verbose
+
+ENTRADA  Downloads/<T>/_flow/cola.json  = lista de items (o {"items":[...]}):
+   id · pieza · carpeta (relativa a Downloads/<T>/, o absoluta) · tipo imagen|video_aroll|video_broll|imagen_fija
+   prompt_imagen · derivada_de (id madre) · prompt_video · depende_de [ids] · destino
+   Video: el frame inicial es la imagen de su depende_de (tipo imagen/imagen_fija); si el item trae
+   prompt_imagen y no tiene esa dependencia, el runner genera primero la imagen (fase intermedia) y despues el video.
+   video_aroll usa prompt_video tal cual (ya trae Audioline/Expresiones/cierre).
+SALIDA   Downloads/<T>/_flow/estado.json = {id:{estado, variantes:[rutas], intentos, motivo, regenerar, ...}}
+   estado: pendiente -> generando -> bajado -> elegido (lo pone elegir.py) | fallo (motivo)
+   variantes en <carpeta>/_variantes/<id>__vK.ext (la imagen intermedia de un video: <id>__img_vK.ext).
+   `regenerar: true` en un item bajado/fallo/elegido lo vuelve a pendiente y ESCRIBE variantes nuevas (K sigue).
+LOG      Downloads/<T>/_logs/flow.log (corto; --verbose tambien a pantalla).
+
+Concurrencia --max N (default 2): N pestañas del mismo perfil enviando/esperando a la vez, cola respetada
+(item listo = todas sus dependencias en bajado/elegido). Pausas aleatorias humanas entre acciones y envios.
+Reintento x2 por item (intentos > 2 -> fallo). Reanuda sin duplicar: un item `generando` con tiles guardados
+se retoma esperando SUS tiles; sin tiles vuelve a pendiente. Ctrl+C guarda estado y sale.
+Selectores y tiempos: scripts/flow/selectores.json (valores «POR_DESCUBRIR» = falta la etapa de descubrimiento).
+"""
+import argparse
+import json
+import os
+import random
+import re
+import sys
+import time
+from datetime import datetime
+from pathlib import Path
+
+sys.path.insert(0, __file__.rsplit("scripts", 1)[0] + "scripts")
+from flow import _comun as C  # noqa: E402
+
+REINTENTOS = 2
+LISTOS = ("bajado", "elegido")
+TIPOS = ("imagen", "imagen_fija", "video_aroll", "video_broll")
+ESTADO_BASE = {"estado": "pendiente", "variantes": [], "intentos": 0, "motivo": "", "regenerar": False}
+SELECTORES = C.AQUI / "selectores.json"
+
+
+# ───────────────────────── cola / estado ─────────────────────────
+def dir_tanda(t):
+    """`R69` -> Downloads/R69 ; tambien acepta una ruta (pruebas: Downloads/_flow_prueba)."""
+    p = Path(t)
+    if p.is_absolute() or (not (C.DOWNLOADS / t).exists() and p.exists()):
+        return p.resolve()
+    return C.DOWNLOADS / t
+
+
+def cargar_cola(t):
+    ruta = dir_tanda(t) / "_flow" / "cola.json"
+    if not ruta.exists():
+        sys.exit(f"No existe {ruta} (lo genera scripts/flow/cola.py).")
+    d = json.loads(ruta.read_text(encoding="utf-8"))
+    items = d["items"] if isinstance(d, dict) else d
+    for it in items:
+        it.setdefault("depende_de", [])
+        it.setdefault("derivada_de", None)
+        if it.get("derivada_de") and it["derivada_de"] not in it["depende_de"]:
+            it["depende_de"] = [it["derivada_de"]] + list(it["depende_de"])
+    return items
+
+
+def validar(cola):
+    ids = [i["id"] for i in cola]
+    errs = []
+    if len(set(ids)) != len(ids):
+        errs.append("ids repetidos: " + ", ".join(sorted({x for x in ids if ids.count(x) > 1})))
+    for it in cola:
+        if it.get("tipo") not in TIPOS:
+            errs.append(f"{it['id']}: tipo invalido «{it.get('tipo')}»")
+        for d in it["depende_de"]:
+            if d not in ids:
+                errs.append(f"{it['id']}: depende de «{d}» que no esta en la cola")
+        if it.get("tipo") in ("imagen", "imagen_fija") and not it.get("prompt_imagen"):
+            errs.append(f"{it['id']}: imagen sin prompt_imagen")
+        if it.get("tipo") in ("video_aroll", "video_broll") and not it.get("prompt_video"):
+            errs.append(f"{it['id']}: video sin prompt_video")
+    # ciclos
+    por_id = {i["id"]: i for i in cola}
+    visto, pila = set(), set()
+
+    def dfs(x):
+        if x in pila:
+            errs.append(f"ciclo de dependencias en {x}")
+            return
+        if x in visto or x not in por_id:
+            return
+        pila.add(x)
+        for d in por_id[x]["depende_de"]:
+            dfs(d)
+        pila.discard(x)
+        visto.add(x)
+    for i in ids:
+        dfs(i)
+    return errs
+
+
+def ruta_estado(t):
+    return dir_tanda(t) / "_flow" / "estado.json"
+
+
+def cargar_estado(t):
+    r = ruta_estado(t)
+    if r.exists():
+        try:
+            return json.loads(r.read_text(encoding="utf-8"))
+        except Exception:
+            bak = r.with_suffix(".corrupto.json")
+            r.replace(bak)
+            print(f"estado.json ilegible, guardado como {bak.name}; empiezo vacio")
+    return {}
+
+
+def guardar_estado(t, estado):
+    r = ruta_estado(t)
+    r.parent.mkdir(parents=True, exist_ok=True)
+    tmp = r.with_suffix(".tmp")
+    tmp.write_text(json.dumps(estado, ensure_ascii=False, indent=1), encoding="utf-8")
+    os.replace(tmp, r)
+
+
+def ent(estado, i):
+    return estado.setdefault(i, dict(ESTADO_BASE, variantes=[]))
+
+
+def carpeta_de(t, it):
+    c = Path(it.get("carpeta") or it["pieza"])
+    return c if c.is_absolute() else dir_tanda(t) / c
+
+
+def fases_de(it, por_id):
+    """Fases de un item: ['imagen'] | ['video'] | ['imagen','video'] (imagen intermedia propia)."""
+    if it["tipo"] in ("imagen", "imagen_fija"):
+        return ["imagen"]
+    if imagen_dep(it, por_id) is None and it.get("prompt_imagen"):
+        return ["imagen", "video"]
+    return ["video"]
+
+
+def imagen_dep(it, por_id):
+    for d in it["depende_de"]:
+        if por_id.get(d, {}).get("tipo") in ("imagen", "imagen_fija"):
+            return d
+    return None
+
+
+def archivo_de(estado, i):
+    """Imagen a usar de un item ya generado: la elegida, si no la primera variante."""
+    e = estado.get(i, {})
+    if e.get("elegida"):
+        return e["elegida"]
+    return (e.get("variantes") or [None])[0]
+
+
+def listos_para_correr(cola, estado):
+    out = []
+    for it in cola:
+        e = ent(estado, it["id"])
+        if e["estado"] != "pendiente":
+            continue
+        if all(estado.get(d, {}).get("estado") in LISTOS for d in it["depende_de"]):
+            out.append(it)
+    return out
+
+
+# ───────────────────────── selectores ─────────────────────────
+class PorDescubrir(Exception):
+    pass
+
+
+def _ph(v):
+    return (not v) or (isinstance(v, str) and v.startswith("POR_DESCUBRIR"))
+
+
+class Selectores:
+    def __init__(self):
+        d = json.loads(SELECTORES.read_text(encoding="utf-8"))
+        self.sel, self.t = d["sel"], d["tiempos"]
+        self.url_re = d.get("url_proyecto_regex")
+
+    def pausa(self, clave="pausa_accion_s"):
+        lo, hi = self.t[clave]
+        time.sleep(random.uniform(lo, hi))
+
+    def spec(self, clave):
+        if clave not in self.sel:
+            raise PorDescubrir(f"selector «{clave}» no existe en selectores.json")
+        return self.sel[clave]
+
+    def css(self, clave, opcional=False):
+        v = self.spec(clave).get("css")
+        if _ph(v):
+            if opcional:
+                return None
+            raise PorDescubrir(f"{clave}.css = POR_DESCUBRIR")
+        return v
+
+    def attr(self, clave):
+        v = self.spec(clave).get("attr")
+        return None if _ph(v) else v
+
+    def definido(self, clave):
+        s = self.spec(clave)
+        return any(not _ph(s.get(k)) for k in ("css", "rol", "texto"))
+
+    def loc(self, page, clave):
+        s = self.spec(clave)
+        if not _ph(s.get("css")):
+            return page.locator(s["css"])
+        if not _ph(s.get("rol")):
+            return page.get_by_role(s["rol"], name=None if _ph(s.get("nombre")) else s["nombre"])
+        if not _ph(s.get("texto")):
+            return page.get_by_text(s["texto"])
+        raise PorDescubrir(f"{clave} = POR_DESCUBRIR (correr descubrir.py con sesion y llenar selectores.json)")
+
+    def click(self, page, clave, pausa=True):
+        if pausa:
+            self.pausa()
+        self.loc(page, clave).first.click(timeout=int(self.t["timeout_selector_s"] * 1000))
+
+    def escribir(self, page, clave, texto):
+        self.pausa()
+        l = self.loc(page, clave).first
+        l.click(timeout=int(self.t["timeout_selector_s"] * 1000))
+        l.fill(texto)
+
+
+# ───────────────────────── plan en seco ─────────────────────────
+def pasos(t, it, por_id, estado):
+    """Lista de acciones legibles que ejecutaria el runner para este item."""
+    out = [f"proyecto Flow «{dir_tanda(t).name}-{it['pieza']}» (abrir o crear)"]
+    for f in fases_de(it, por_id):
+        if f == "imagen":
+            pr = it["prompt_imagen"]
+            out.append("modo Imagen · modelo Nanobanana Pro · vertical 9:16")
+            if it.get("derivada_de"):
+                out.append(f"adjuntar referencia = imagen de «{it['derivada_de']}» (madre)")
+            out.append(f"escribir prompt_imagen ({len(pr)} car.) y enviar")
+        else:
+            src = imagen_dep(it, por_id)
+            out.append("modo Frames to Video · modelo Veo 3.1")
+            out.append("frame inicial = " + (f"imagen de «{src}»" if src else "imagen intermedia recien generada"))
+            kind = "prompt_video COMPLETO (Audioline+Expresiones+cierre)" if it["tipo"] == "video_aroll" else "prompt_video"
+            out.append(f"escribir {kind} ({len(it['prompt_video'])} car.) y enviar")
+        out.append("esperar tiles nuevos (sondeo) hasta listo/error")
+        sufijo = "__img_vK" if (f == "imagen" and it["tipo"].startswith("video")) else "__vK"
+        out.append(f"bajar TODAS las variantes -> {carpeta_de(t, it).name}/_variantes/{it['id']}{sufijo}.ext")
+    return out
+
+
+def plan_seco(t, cola, estado, max_n):
+    por_id = {i["id"]: i for i in cola}
+    print(f"PLAN {t}: {len(cola)} items · concurrencia {max_n} · estado previo: {len(estado)} entradas")
+    cuentas = {}
+    for it in cola:
+        cuentas[it["tipo"]] = cuentas.get(it["tipo"], 0) + 1
+    print("  tipos: " + ", ".join(f"{k}={v}" for k, v in sorted(cuentas.items())))
+    # olas por dependencia (simulando que cada item termina bien)
+    sim = {i["id"]: dict(ent(dict(estado), i["id"])) for i in cola}
+    hechos = {i for i, e in sim.items() if e["estado"] in LISTOS}
+    pend = [i for i in cola if i["id"] not in hechos]
+    n, ola = 0, 0
+    while pend:
+        ola += 1
+        lista = [i for i in pend if all(d in hechos for d in i["depende_de"])]
+        if not lista:
+            print("  !! hay items que nunca quedan listos (dependencias sin salida): "
+                  + ", ".join(i["id"] for i in pend))
+            break
+        print(f"\n== OLA {ola} ({len(lista)} items, de a {max_n} a la vez) ==")
+        for it in lista:
+            n += 1
+            fs = "+".join(fases_de(it, por_id))
+            dep = f" depende_de={it['depende_de']}" if it["depende_de"] else ""
+            print(f"[{n}] {it['id']} · {it['pieza']} · {it['tipo']} · fases {fs}{dep} -> {carpeta_de(t, it)}")
+            for k, p in enumerate(pasos(t, it, por_id, estado), 1):
+                print(f"      {k}. {p}")
+        hechos |= {i["id"] for i in lista}
+        pend = [i for i in pend if i["id"] not in hechos]
+    saltados = [i for i in cola if sim[i["id"]]["estado"] in LISTOS]
+    if saltados:
+        print(f"\n(ya bajados/elegidos, se saltean: {', '.join(i['id'] for i in saltados)})")
+    print("\nSELECTORES: " + resumen_selectores())
+
+
+def resumen_selectores():
+    try:
+        s = Selectores()
+        falta = [k for k in s.sel if not s.definido(k) and k != "proyecto.tile_id_attr"]
+        return f"{len(s.sel) - len(falta)}/{len(s.sel)} definidos" + (f" · POR_DESCUBRIR: {len(falta)}" if falta else "")
+    except Exception as e:
+        return f"selectores.json ilegible ({e})"
+
+
+# ───────────────────────── interfaz Flow ─────────────────────────
+JS_TILES = """([css, attr, cssGen, cssErr]) => [...document.querySelectorAll(css)].map(e => ({
+  id: (attr ? e.getAttribute(attr) : null) || ((e.querySelector('img,video') || {}).src || ''),
+  gen: cssGen ? !!e.querySelector(cssGen) : false,
+  err: cssErr ? !!e.querySelector(cssErr) : false}))"""
+
+
+class Log:
+    def __init__(self, t, verbose):
+        d = dir_tanda(t) / "_logs"
+        d.mkdir(parents=True, exist_ok=True)
+        self.f = d / "flow.log"
+        self.verbose = verbose
+
+    def __call__(self, msg):
+        linea = f"{datetime.now():%m-%d %H:%M:%S} {msg}"
+        with open(self.f, "a", encoding="utf-8") as fh:
+            fh.write(linea + "\n")
+        if self.verbose:
+            print(linea)
+
+
+class Trabajo:
+    """Un item en vuelo: su pestaña, la fase actual y los tiles que son suyos."""
+
+    def __init__(self, it, fases, e):
+        self.it, self.fases, self.e = it, fases, e
+        self.page = None
+        self.t_envio = 0.0
+        self.antes = set()
+
+
+class FlowUI:
+    def __init__(self, tanda, cx, sel, estado, cola, log):
+        self.t, self.cx, self.sel, self.estado, self.log = tanda, cx, sel, estado, log
+        self.por_id = {i["id"]: i for i in cola}
+
+    # --- proyecto ---
+    def url_proyecto(self, pieza):
+        return self.estado.setdefault("_proyectos", {}).get(pieza)
+
+    def abrir_proyecto(self, pieza):
+        """Abre una pestaña nueva en el proyecto de la pieza (lo crea la 1.ª vez)."""
+        pg = self.cx.ctx.new_page()
+        url = self.url_proyecto(pieza)
+        if url:
+            pg.goto(url, wait_until="domcontentloaded")
+            return pg
+        pg.goto(C.URL_FLOW, wait_until="domcontentloaded")
+        self.sel.click(pg, "inicio.nuevo_proyecto")
+        rx = self.sel.url_re
+        if _ph(rx):
+            raise PorDescubrir("url_proyecto_regex = POR_DESCUBRIR")
+        pg.wait_for_url(re.compile(rx), timeout=30000)
+        self.estado["_proyectos"][pieza] = pg.url
+        if self.sel.definido("proyecto.nombre_input"):
+            try:
+                self.sel.escribir(pg, "proyecto.nombre_input", f"{dir_tanda(self.t).name}-{pieza}")
+                pg.keyboard.press("Enter")
+            except Exception as e:
+                self.log(f"renombrar proyecto fallo (no critico): {str(e)[:80]}")
+        guardar_estado(self.t, self.estado)
+        self.log(f"proyecto {pieza} creado {pg.url}")
+        return pg
+
+    # --- configurar y enviar ---
+    def configurar(self, pg, fase):
+        s = self.sel
+        s.click(pg, "proyecto.modo_selector")
+        s.click(pg, "proyecto.modo_imagen" if fase == "imagen" else "proyecto.modo_frames_to_video")
+        s.click(pg, "proyecto.modelo_selector")
+        s.click(pg, "proyecto.modelo_nanobanana_pro" if fase == "imagen" else "proyecto.modelo_veo31")
+        if fase == "imagen" and s.definido("proyecto.proporcion_vertical"):
+            s.click(pg, "proyecto.proporcion_vertical")
+        if s.definido("proyecto.cantidad_variantes"):
+            s.click(pg, "proyecto.cantidad_variantes")  # ajustar a la maxima aceptada tras el piloto
+
+    def adjuntar(self, pg, ruta, clave):
+        """Sube un archivo local como referencia (imagen) o frame inicial (video)."""
+        ruta = str(ruta)
+        if not Path(ruta).exists():
+            raise FileNotFoundError(f"falta {ruta}")
+        s = self.sel
+        s.pausa()
+        if s.definido("proyecto.input_archivo"):
+            s.loc(pg, "proyecto.input_archivo").first.set_input_files(ruta)
+        else:
+            with pg.expect_file_chooser(timeout=15000) as fc:
+                s.click(pg, clave, pausa=False)
+            fc.value.set_files(ruta)
+        self.log(f"adjunto {Path(ruta).name}")
+
+    def tiles(self, pg):
+        s = self.sel
+        css = s.css("proyecto.tile")
+        return pg.evaluate(JS_TILES, [css, s.attr("proyecto.tile_id_attr"),
+                                      s.css("proyecto.tile_generando", True), s.css("proyecto.tile_error", True)])
+
+    def enviar(self, tr):
+        it, fase = tr.it, tr.fases[tr.e.get("fase_i", 0)]
+        pg = tr.page
+        self.configurar(pg, fase)
+        if fase == "imagen":
+            if it.get("derivada_de"):
+                self.adjuntar(pg, archivo_de(self.estado, it["derivada_de"]), "proyecto.adjuntar_referencia")
+            prompt = it["prompt_imagen"]
+        else:
+            src = tr.e.get("imagen_ruta") or archivo_de(self.estado, imagen_dep(it, self.por_id))
+            self.adjuntar(pg, src, "proyecto.frame_inicial_slot")
+            prompt = it["prompt_video"]
+        tr.antes = {t["id"] for t in self.tiles(pg)}
+        self.sel.escribir(pg, "proyecto.prompt_input", prompt)
+        self.sel.click(pg, "proyecto.enviar")
+        tr.t_envio = time.time()
+        tr.e["tiles"], tr.e["url"] = [], pg.url
+        self.log(f"{it['id']} enviado fase {fase} ({len(prompt)} car.)")
+
+    def sondear(self, tr):
+        """-> 'esperando' | 'listo' | 'error:<motivo>'. Fija tr.e['tiles'] con los tiles propios."""
+        s, pg = self.sel, tr.page
+        fase = tr.fases[tr.e.get("fase_i", 0)]
+        espera = time.time() - tr.t_envio
+        tout = s.t["timeout_imagen_s"] if fase == "imagen" else s.t["timeout_video_s"]
+        if s.definido("proyecto.aviso_bloqueado") and s.loc(pg, "proyecto.aviso_bloqueado").count():
+            return "error:Flow mostro aviso de bloqueo/politica"
+        ts = self.tiles(pg)
+        mios = [t for t in ts if t["id"] not in tr.antes] if not tr.e.get("tiles") else \
+               [t for t in ts if t["id"] in tr.e["tiles"]]
+        if mios and not tr.e.get("tiles"):
+            tr.e["tiles"] = [t["id"] for t in mios]
+        if not mios:
+            return "error:no aparecieron tiles tras enviar" if espera > 90 else "esperando"
+        if any(t["gen"] for t in mios):
+            return f"error:timeout {int(tout)} s" if espera > tout else "esperando"
+        ok = [t for t in mios if not t["err"]]
+        return "listo" if ok else "error:Flow reporto error en todas las variantes"
+
+    def bajar(self, tr, ids_ok=None):
+        """Descarga todas las variantes sin error del trabajo. Devuelve lista de rutas."""
+        s, pg, it = self.sel, tr.page, tr.it
+        fase = tr.fases[tr.e.get("fase_i", 0)]
+        interm = fase == "imagen" and it["tipo"].startswith("video")
+        base = carpeta_de(self.t, it) / "_variantes"
+        base.mkdir(parents=True, exist_ok=True)
+        pref = f"{it['id']}__img_v" if interm else f"{it['id']}__v"
+        k0 = len(list(base.glob(f"{pref}*")))
+        css = s.css("proyecto.tile")
+        attr = s.attr("proyecto.tile_id_attr")
+        rutas = []
+        vivos = {t["id"]: t for t in self.tiles(pg)}
+        for k, tid in enumerate([x for x in tr.e["tiles"] if not vivos.get(x, {}).get("err")], 1):
+            if s.definido("proyecto.tile_abrir"):
+                s.click(pg, "proyecto.tile_abrir")
+            else:
+                tile = pg.locator(f'{css}[{attr}="{tid}"]') if attr else pg.locator(css).nth(k - 1)
+                s.pausa()
+                tile.first.click()
+            s.click(pg, "proyecto.boton_descargar")
+            with pg.expect_download(timeout=120000) as di:
+                if s.definido("proyecto.opcion_calidad"):
+                    s.click(pg, "proyecto.opcion_calidad")
+            d = di.value
+            ext = Path(d.suggested_filename).suffix or (".png" if fase == "imagen" else ".mp4")
+            dest = base / f"{pref}{k0 + k}{ext}"
+            d.save_as(str(dest))
+            rutas.append(str(dest))
+            self.log(f"{it['id']} bajada {dest.name}")
+            if s.definido("proyecto.cerrar_detalle"):
+                s.click(pg, "proyecto.cerrar_detalle")
+        if not rutas:
+            raise RuntimeError("no se pudo bajar ninguna variante")
+        return rutas
+
+
+# ───────────────────────── bucle principal ─────────────────────────
+def correr(a):
+    t = a.tanda
+    cola = cargar_cola(t)
+    errs = validar(cola)
+    if errs:
+        sys.exit("cola.json invalida:\n  " + "\n  ".join(errs))
+    por_id = {i["id"]: i for i in cola}
+    estado = cargar_estado(t)
+    if a.piezas:
+        ps = set(a.piezas.split(","))
+        mantener = {i["id"] for i in cola if i["pieza"] in ps}
+        cambio = True
+        while cambio:                      # arrastra las dependencias de otras piezas
+            cambio = False
+            for i in cola:
+                if i["id"] in mantener:
+                    for d in i["depende_de"]:
+                        if d not in mantener:
+                            mantener.add(d)
+                            cambio = True
+        cola = [i for i in cola if i["id"] in mantener]
+    if a.ids:
+        xs = set(a.ids.split(","))
+        cola = [i for i in cola if i["id"] in xs]
+    if a.seco:
+        plan_seco(t, cola, estado, a.max)
+        return 0
+
+    sel = Selectores()
+    log = Log(t, a.verbose)
+    # normalizar estado: reanudar / regenerar / reintentar
+    for it in cola:
+        e = ent(estado, it["id"])
+        if e.get("regenerar"):
+            e.update(estado="pendiente", regenerar=False, intentos=0, motivo="", tiles=[], fase_i=0)
+        elif e["estado"] == "fallo" and a.reintentar_fallos:
+            e.update(estado="pendiente", intentos=0, motivo="", tiles=[], fase_i=0)
+        elif e["estado"] == "generando" and not e.get("tiles"):
+            e["estado"] = "pendiente"      # no llego a enviarse: seguro reenviar
+    guardar_estado(t, estado)
+
+    cx = C.abrir(camoufox=a.camoufox)
+    ui = FlowUI(t, cx, sel, estado, cola, log)
+    if not C.tiene_sesion(cx.ctx):
+        cx.cerrar()
+        sys.exit("Sin sesion de Google en el perfil: correr `python scripts/flow/login.py` primero.")
+    vuelo = {}
+    cola_ids = {i["id"] for i in cola}
+    log(f"inicio {t}: {len(cola)} items max={a.max}")
+    try:
+        # retomar los que estaban generando (tiles guardados)
+        for it in cola:
+            e = estado[it["id"]]
+            if e["estado"] == "generando" and e.get("tiles") and e.get("url"):
+                tr = Trabajo(it, fases_de(it, por_id), e)
+                tr.page = cx.ctx.new_page()
+                tr.page.goto(e["url"], wait_until="domcontentloaded")
+                tr.t_envio = time.time() - 60
+                vuelo[it["id"]] = tr
+                log(f"{it['id']} retomado (tiles guardados)")
+        while True:
+            # fallo por dependencia
+            for it in cola:
+                e = estado[it["id"]]
+                if e["estado"] == "pendiente":
+                    malas = [d for d in it["depende_de"] if estado.get(d, {}).get("estado") == "fallo"]
+                    if malas:
+                        e.update(estado="fallo", motivo=f"dependencia en fallo: {','.join(malas)}")
+                        log(f"{it['id']} fallo por dependencia {malas}")
+            # lanzar
+            for it in listos_para_correr(cola, estado):
+                if len(vuelo) >= a.max:
+                    break
+                if it["id"] in vuelo:
+                    continue
+                e = estado[it["id"]]
+                tr = Trabajo(it, fases_de(it, por_id), e)
+                try:
+                    tr.page = ui.abrir_proyecto(it["pieza"])
+                    e["fase_i"] = e.get("fase_i", 0)
+                    ui.enviar(tr)
+                    e["estado"] = "generando"
+                    vuelo[it["id"]] = tr
+                except PorDescubrir as ex:
+                    cierre_por_selector(t, estado, vuelo, cx, ex)
+                    return 3
+                except Exception as ex:
+                    fallar(t, estado, it["id"], f"envio: {str(ex)[:150]}", log, tr)
+                guardar_estado(t, estado)
+                sel.pausa("pausa_entre_envios_s")
+            # sondear
+            for iid, tr in list(vuelo.items()):
+                try:
+                    r = ui.sondear(tr)
+                    if r == "esperando":
+                        continue
+                    if r.startswith("error:"):
+                        raise RuntimeError(r[6:])
+                    fase = tr.fases[tr.e.get("fase_i", 0)]
+                    rutas = ui.bajar(tr)
+                    if fase == "imagen" and tr.it["tipo"].startswith("video"):
+                        tr.e["imagen_ruta"] = rutas[0]
+                        tr.e["fase_i"] = tr.e.get("fase_i", 0) + 1
+                        tr.e["tiles"] = []
+                        ui.enviar(tr)   # sigue con la fase de video en la misma pestaña
+                    else:
+                        tr.e["variantes"] = list(tr.e.get("variantes", [])) + rutas
+                        tr.e.update(estado="bajado", motivo="", tiles=[])
+                        log(f"{iid} bajado ({len(rutas)} variantes)")
+                        cerrar_pagina(tr)
+                        vuelo.pop(iid)
+                except PorDescubrir as ex:
+                    cierre_por_selector(t, estado, vuelo, cx, ex)
+                    return 3
+                except Exception as ex:
+                    cerrar_pagina(tr)
+                    vuelo.pop(iid, None)
+                    fallar(t, estado, iid, str(ex)[:150], log, tr)
+                guardar_estado(t, estado)
+            if not vuelo and not listos_para_correr(cola, estado):
+                break
+            time.sleep(sel.t["poll_s"])
+    except KeyboardInterrupt:
+        log("interrumpido por el usuario")
+    finally:
+        for e in estado.values():
+            if isinstance(e, dict) and e.get("estado") == "generando" and not e.get("tiles"):
+                e["estado"] = "pendiente"
+        guardar_estado(t, estado)
+        cx.cerrar()
+    resumen(t, cola, estado)
+    return 0
+
+
+def cerrar_pagina(tr):
+    try:
+        if tr.page:
+            tr.page.close()
+    except Exception:
+        pass
+
+
+def fallar(t, estado, iid, motivo, log, tr=None):
+    e = estado[iid]
+    e["intentos"] = e.get("intentos", 0) + 1
+    e["motivo"] = motivo
+    e["tiles"] = []
+    if e["intentos"] > REINTENTOS:
+        e["estado"] = "fallo"
+        log(f"{iid} FALLO definitivo ({e['intentos']} intentos): {motivo}")
+    else:
+        e["estado"] = "pendiente"
+        log(f"{iid} reintento {e['intentos']}/{REINTENTOS}: {motivo}")
+
+
+def cierre_por_selector(t, estado, vuelo, cx, ex):
+    for iid in vuelo:
+        estado[iid]["estado"] = "pendiente"
+        estado[iid]["tiles"] = []
+    guardar_estado(t, estado)
+    cx.cerrar()
+    print(f"PARADO: {ex}\nFalta la etapa 2 (descubrimiento con sesion): python scripts/flow/descubrir.py --pantalla ...")
+
+
+def resumen(t, cola, estado):
+    c = {}
+    for i in cola:
+        c[estado[i["id"]]["estado"]] = c.get(estado[i["id"]]["estado"], 0) + 1
+    print(f"{t}: " + " · ".join(f"{k} {v}" for k, v in sorted(c.items())))
+    for i in cola:
+        e = estado[i["id"]]
+        if e["estado"] == "fallo":
+            print(f"  FALLO {i['id']}: {e['motivo']}")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("tanda")
+    ap.add_argument("--seco", action="store_true", help="plan de acciones, sin navegador ni escritura")
+    ap.add_argument("--max", type=int, default=2, help="items en vuelo a la vez (default 2)")
+    ap.add_argument("--piezas", help="c5,c6")
+    ap.add_argument("--ids", help="c5-03,c5-04")
+    ap.add_argument("--reintentar-fallos", action="store_true")
+    ap.add_argument("--camoufox", action="store_true")
+    ap.add_argument("--verbose", action="store_true")
+    a = ap.parse_args()
+    return correr(a)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

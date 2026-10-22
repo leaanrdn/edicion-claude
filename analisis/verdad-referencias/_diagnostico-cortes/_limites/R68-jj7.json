@@ -1,0 +1,243 @@
+{
+ "video": "referencias/verdad/R68-jj7.mp4",
+ "segundos": 22.8,
+ "limites": [
+  {
+   "t": 4.8,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 4.5,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ],
+   "senales": {
+    "imp": 25.6,
+    "gem3": 29.11,
+    "gem6": 22.27,
+    "gem10": 17.18,
+    "gem16": 14.38,
+    "ecr6": 0.27,
+    "par": 0.96,
+    "parfrac": 0.96,
+    "tn_s": 0.99,
+    "tn_a": 0.97
+   }
+  },
+  {
+   "t": 7.133,
+   "tipo": "gradual",
+   "confianza": 0.25,
+   "puntos": 1.0,
+   "fuentes": [
+    "gem10",
+    "gem16"
+   ],
+   "senales": {
+    "imp": 1.53,
+    "gem3": 2.16,
+    "gem6": 2.69,
+    "gem10": 3.01,
+    "gem16": 3.32,
+    "ecr6": 0.07,
+    "par": 0.0,
+    "parfrac": 0.21,
+    "tn_s": 0.0,
+    "tn_a": 0.02
+   }
+  },
+  {
+   "t": 7.97,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 4.5,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ],
+   "senales": {
+    "imp": 48.55,
+    "gem3": 15.68,
+    "gem6": 12.31,
+    "gem10": 11.07,
+    "gem16": 10.16,
+    "ecr6": 0.33,
+    "par": 0.89,
+    "parfrac": 0.89,
+    "tn_s": 0.98,
+    "tn_a": 0.95
+   }
+  },
+  {
+   "t": 11.13,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 5.5,
+   "fuentes": [
+    "ecr6",
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ],
+   "senales": {
+    "imp": 165.64,
+    "gem3": 43.96,
+    "gem6": 39.55,
+    "gem10": 32.82,
+    "gem16": 26.62,
+    "ecr6": 0.62,
+    "par": 0.94,
+    "parfrac": 0.94,
+    "tn_s": 1.0,
+    "tn_a": 0.99
+   }
+  },
+  {
+   "t": 14.3,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 5.5,
+   "fuentes": [
+    "ecr6",
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ],
+   "senales": {
+    "imp": 135.72,
+    "gem3": 27.51,
+    "gem6": 15.86,
+    "gem10": 12.25,
+    "gem16": 9.07,
+    "ecr6": 0.63,
+    "par": 0.86,
+    "parfrac": 0.86,
+    "tn_s": 0.99,
+    "tn_a": 0.96
+   }
+  },
+  {
+   "t": 16.167,
+   "tipo": "gradual",
+   "confianza": 0.38,
+   "puntos": 1.5,
+   "fuentes": [
+    "gem16",
+    "par"
+   ],
+   "senales": {
+    "imp": 2.06,
+    "gem3": 2.23,
+    "gem6": 2.48,
+    "gem10": 2.77,
+    "gem16": 3.1,
+    "ecr6": 0.14,
+    "par": 0.49,
+    "parfrac": 0.49,
+    "tn_s": 0.0,
+    "tn_a": 0.0
+   }
+  },
+  {
+   "t": 18.37,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 4.5,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ],
+   "senales": {
+    "imp": 15.32,
+    "gem3": 10.32,
+    "gem6": 7.29,
+    "gem10": 5.97,
+    "gem16": 4.27,
+    "ecr6": 0.45,
+    "par": 0.84,
+    "parfrac": 0.84,
+    "tn_s": 0.94,
+    "tn_a": 0.8
+   }
+  },
+  {
+   "t": 22.43,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 4.5,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ],
+   "senales": {
+    "imp": 38.43,
+    "gem3": 30.19,
+    "gem6": 24.68,
+    "gem10": 23.0,
+    "gem16": 20.42,
+    "ecr6": 0.4,
+    "par": 0.94,
+    "parfrac": 0.94,
+    "tn_s": 0.98,
+    "tn_a": 0.92
+   }
+  },
+  {
+   "t": 26.6,
+   "tipo": "parcial",
+   "confianza": 0.62,
+   "puntos": 2.5,
+   "fuentes": [
+    "gem16",
+    "imp",
+    "tv"
+   ],
+   "senales": {
+    "imp": 29.75,
+    "gem3": 2.33,
+    "gem6": 2.31,
+    "gem10": 2.48,
+    "gem16": 3.27,
+    "ecr6": 0.04,
+    "par": 0.38,
+    "parfrac": 0.38,
+    "tn_s": 0.01,
+    "tn_a": 0.01
+   }
+  }
+ ]
+}

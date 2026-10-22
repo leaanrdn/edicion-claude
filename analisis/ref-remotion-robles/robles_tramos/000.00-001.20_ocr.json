@@ -1,0 +1,45 @@
+{
+ "subtitulo": {
+  "hay": true,
+  "y_centro": 0.739,
+  "altura_fija": false,
+  "frac_en_sitio": 0.727,
+  "tramos": [
+   {
+    "t0": 0.28,
+    "t1": 1.08,
+    "y": 0.739
+   },
+   {
+    "t0": 0.88,
+    "t1": 1.18,
+    "y": 0.647
+   }
+  ],
+  "mayusculas": false,
+  "prop_mayusculas": 0.143,
+  "n_carteles": 2,
+  "h_letra": 0.0456
+ },
+ "overlays": [
+  {
+   "t0": 0.28,
+   "t1": 1.18,
+   "texto": "Google",
+   "caja": [
+    0.313,
+    0.178,
+    0.685,
+    0.259
+   ],
+   "tipo": "rotulo",
+   "contraste": 128.0
+  }
+ ],
+ "texto_de_imagen": [],
+ "_meta": {
+  "dur_s": 1.2,
+  "seg_ocr": 2.1,
+  "fps": 30.0
+ }
+}

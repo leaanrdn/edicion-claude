@@ -1,0 +1,167 @@
+{
+ "fps": 30.0,
+ "detector": "limites_plano",
+ "cortes": [
+  4.53,
+  8.37,
+  11.1,
+  13.4,
+  17.47,
+  22.53,
+  26.7
+ ],
+ "limites": [
+  {
+   "t": 4.53,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 4.5,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ]
+  },
+  {
+   "t": 8.37,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 4.5,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ]
+  },
+  {
+   "t": 11.1,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 4.0,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "tn_s",
+    "tv"
+   ]
+  },
+  {
+   "t": 13.4,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 4.5,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ]
+  },
+  {
+   "t": 17.47,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 4.5,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ]
+  },
+  {
+   "t": 22.53,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 4.5,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ]
+  },
+  {
+   "t": 26.7,
+   "tipo": "parcial",
+   "confianza": 0.62,
+   "puntos": 2.5,
+   "fuentes": [
+    "gem16",
+    "imp",
+    "tv"
+   ]
+  }
+ ],
+ "parcial_parte": true,
+ "transiciones": [],
+ "cortes_falsos_scene": [],
+ "planos": [
+  {
+   "t0": 0.0,
+   "t1": 4.53
+  },
+  {
+   "t0": 4.53,
+   "t1": 8.37
+  },
+  {
+   "t0": 8.37,
+   "t1": 11.1
+  },
+  {
+   "t0": 11.1,
+   "t1": 13.4
+  },
+  {
+   "t0": 13.4,
+   "t1": 17.47
+  },
+  {
+   "t0": 17.47,
+   "t1": 22.53
+  },
+  {
+   "t0": 22.53,
+   "t1": 26.7
+  },
+  {
+   "t0": 26.7,
+   "t1": 30.252744
+  }
+ ],
+ "_seg": {
+  "t_dec": 0.7,
+  "t_tv": 0.2,
+  "t_gem": 0.4,
+  "t_ecr": 0.3,
+  "t_par": 0.0,
+  "t_tn": 4.6,
+  "total": 6.3
+ }
+}

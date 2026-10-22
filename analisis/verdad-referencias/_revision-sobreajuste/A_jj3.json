@@ -1,0 +1,325 @@
+{
+ "ref": "jj3",
+ "dur_s": 144.57,
+ "n_cortes": 55,
+ "banda": [
+  19,
+  25
+ ],
+ "sub": {
+  "hay": true,
+  "y_centro": 0.702
+ },
+ "n_eventos_escalon_crudos": 1436,
+ "n_eventos_corte_crudos": 49,
+ "n_candidatos_overlay": 11,
+ "candidatos": [
+  {
+   "t": 31.03,
+   "t_ini": 30.87,
+   "t_fin": 31.23,
+   "caja_f": [
+    0.0,
+    0.5,
+    0.833,
+    0.781
+   ],
+   "nmax": 50,
+   "kind": "sale",
+   "step": 47.5,
+   "stab_a": 4.5,
+   "stab_b": 2.5
+  },
+  {
+   "t": 32.85,
+   "t_ini": 32.53,
+   "t_fin": 33.03,
+   "caja_f": [
+    0.111,
+    0.625,
+    0.889,
+    0.812
+   ],
+   "nmax": 47,
+   "kind": "entra",
+   "step": 76.4,
+   "stab_a": 2.8,
+   "stab_b": 5.6
+  },
+  {
+   "t": 36.2,
+   "t_ini": 36.2,
+   "t_fin": 36.2,
+   "caja_f": [
+    0.278,
+    0.344,
+    0.667,
+    0.625
+   ],
+   "nmax": 36,
+   "kind": "sale",
+   "step": 99.0,
+   "stab_a": 99.0,
+   "stab_b": 1.5
+  },
+  {
+   "t": 36.92,
+   "t_ini": 36.9,
+   "t_fin": 36.97,
+   "caja_f": [
+    0.167,
+    0.406,
+    1.0,
+    0.75
+   ],
+   "nmax": 69,
+   "kind": "entra",
+   "step": 54.6,
+   "stab_a": 2.5,
+   "stab_b": 6.0
+  },
+  {
+   "t": 45.87,
+   "t_ini": 45.67,
+   "t_fin": 46.1,
+   "caja_f": [
+    0.389,
+    0.062,
+    1.0,
+    0.312
+   ],
+   "nmax": 42,
+   "kind": "entra",
+   "step": 99.0,
+   "stab_a": 3.4,
+   "stab_b": 99.0
+  },
+  {
+   "t": 80.98,
+   "t_ini": 80.3,
+   "t_fin": 81.4,
+   "caja_f": [
+    0.0,
+    0.0,
+    0.389,
+    0.594
+   ],
+   "nmax": 53,
+   "kind": "ambos",
+   "step": 65.0,
+   "stab_a": 3.5,
+   "stab_b": 1.7
+  },
+  {
+   "t": 99.78,
+   "t_ini": 98.8,
+   "t_fin": 100.13,
+   "caja_f": [
+    0.0,
+    0.0,
+    1.0,
+    0.562
+   ],
+   "nmax": 125,
+   "kind": "sale",
+   "step": 104.5,
+   "stab_a": 9.4,
+   "stab_b": 2.3
+  },
+  {
+   "t": 116.8,
+   "t_ini": 116.67,
+   "t_fin": 116.93,
+   "caja_f": [
+    0.389,
+    0.188,
+    1.0,
+    0.531
+   ],
+   "nmax": 67,
+   "kind": "sale",
+   "step": 69.3,
+   "stab_a": 19.7,
+   "stab_b": 1.2
+  },
+  {
+   "t": 119.07,
+   "t_ini": 118.8,
+   "t_fin": 119.2,
+   "caja_f": [
+    0.111,
+    0.531,
+    1.0,
+    1.0
+   ],
+   "nmax": 88,
+   "kind": "entra",
+   "step": 51.1,
+   "stab_a": 1.7,
+   "stab_b": 11.5
+  },
+  {
+   "t": 143.67,
+   "t_ini": 143.67,
+   "t_fin": 143.67,
+   "caja_f": [
+    0.167,
+    0.0,
+    0.667,
+    0.219
+   ],
+   "nmax": 41,
+   "kind": "sale",
+   "step": 99.0,
+   "stab_a": 99.0,
+   "stab_b": 0.5
+  },
+  {
+   "t": 143.67,
+   "t_ini": 143.67,
+   "t_fin": 143.67,
+   "caja_f": [
+    0.0,
+    0.625,
+    1.0,
+    1.0
+   ],
+   "nmax": 130,
+   "kind": "sale",
+   "step": 99.0,
+   "stab_a": 99.0,
+   "stab_b": 0.7
+  }
+ ],
+ "elementos_sin_ocr": [
+  {
+   "tipo": "insert",
+   "t0": 4.6,
+   "t1": 5.62,
+   "caja": [
+    0.167,
+    0.0,
+    1.0,
+    0.594
+   ],
+   "fuente": "corte_parcial",
+   "cortes": null,
+   "dist_base": 121.4
+  }
+ ],
+ "descartados_por_falta_de_texto": [],
+ "ocr_de_cache": true,
+ "splits": [],
+ "info_cortes_parciales": [
+  {
+   "t": 4.6,
+   "ig_big": 0.427,
+   "ch_big": 0.335,
+   "ig_fill": 0.43,
+   "ch_fill": 0.68,
+   "ig_caja": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "ch_caja": [
+    0.167,
+    0.0,
+    1.0,
+    0.594
+   ]
+  },
+  {
+   "t": 13.9,
+   "ig_big": 0.109,
+   "ch_big": 0.658,
+   "ig_fill": 0.88,
+   "ch_fill": 0.7,
+   "ig_caja": [
+    0.0,
+    0.0,
+    0.444,
+    0.281
+   ],
+   "ch_caja": [
+    0.0,
+    0.062,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "t": 51.7,
+   "ig_big": 0.076,
+   "ch_big": 0.863,
+   "ig_fill": 0.73,
+   "ch_fill": 0.86,
+   "ig_caja": [
+    0.278,
+    0.812,
+    0.944,
+    0.969
+   ],
+   "ch_caja": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "t": 90.95,
+   "ig_big": 0.267,
+   "ch_big": 0.314,
+   "ig_fill": 0.69,
+   "ch_fill": 0.63,
+   "ig_caja": [
+    0.556,
+    0.125,
+    1.0,
+    1.0
+   ],
+   "ch_caja": [
+    0.0,
+    0.312,
+    0.722,
+    1.0
+   ]
+  },
+  {
+   "t": 114.57,
+   "ig_big": 0.198,
+   "ch_big": 0.5,
+   "ig_fill": 0.79,
+   "ch_fill": 0.6,
+   "ig_caja": [
+    0.0,
+    0.25,
+    0.333,
+    1.0
+   ],
+   "ch_caja": [
+    0.111,
+    0.062,
+    1.0,
+    1.0
+   ]
+  }
+ ],
+ "verdad_overlays": [
+  [
+   4.23,
+   5.6,
+   "globo",
+   "¡EL TINNITUS NO TIENE CURA!"
+  ],
+  [
+   139.8,
+   143.87,
+   "sello",
+   "30 DIAS"
+  ]
+ ],
+ "verdad_pip_insert": []
+}

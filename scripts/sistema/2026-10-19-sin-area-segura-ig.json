@@ -1,0 +1,11 @@
+{
+ "fecha": "19-10",
+ "quien": "Leandro",
+ "cita": "b. olvidate area segura de ig, borra esa area.",
+ "reglas_archivo": "reglas/SUBS-CARTELES-OVERLAYS.md",
+ "reglas_seccion": "## ⛔⛔⛔ Uso del espacio — la regla de la que salen las demás (Leandro 01-10, «esto es fundamental»)",
+ "reglas_texto": "⛔⛔ (19-10, Leandro, H39 chat 9) El ÁREA SEGURA DE IG (y 230-1460) se BORRA: nada se descarta ni se mueve por quedar fuera de esa franja (p. ej. un insert ABAJO del subtítulo vale). PISA el «debajo de los subs queda fuera del safe zone de IG» del 25-09 (`reglas/BROLL.md` insert flotante). Siguen valiendo: no tapar cabeza/cuello, ningún elemento pisa a otro, el sub no salta de altura. ⏭ Los scripts que todavía la usan (`insert_recuadro.py`, `espacio_libre.py`, `texto_pantalla.py`…) se ajustan con copia previa (chat 10). (Leandro 19-10: «olvidate area segura de ig, borra esa area»)",
+ "skills": ["edicion-aroll", "composicion"],
+ "skill_texto": "(19-10, Leandro) El área segura de IG (y 230-1460) ya NO existe: nada se descarta por quedar fuera (un insert abajo del sub vale). Siguen: no tapar cabeza/cuello, nada pisa a otro.",
+ "recordatorio": "Área segura de IG BORRADA (Leandro 19-10): nada se descarta por quedar fuera de y 230-1460."
+}

@@ -1,0 +1,11 @@
+{"fecha": "08-10", "quien": "Leandro",
+ "cita": "un tramo finaliza o empieza en un punto o mini-pausa · \"y lo aceptaste. El problema es\" debe dividirse también",
+ "linea_claude": "⛔⛔ **Dos ORACIONES seguidas (separadas por PUNTO) nunca comparten el mismo recurso con el mismo plano: cada oración nueva cambia algo** (modo Gonza/split/full o clip) (Leandro 08-10, R4-ANG ad2: «y lo aceptaste. | El problema es…» iba todo con Gonza) · un tramo empieza/termina en un punto o minipausa real; un bache ≤60 ms dentro de la frase no es borde. Detalle `reglas/BROLL.md` § Posición del b-roll en la frase.",
+ "claude_seccion": "## Reglas duras — B-ROLL",
+ "reglas_archivo": "reglas/BROLL.md",
+ "reglas_seccion": "## Posición del b-roll en la frase",
+ "reglas_texto": "(08-10, Leandro, R4-ANG ad2: «un tramo finaliza o empieza en un punto o mini-pausa, ¿entendemos eso?» · «\"y lo aceptaste. El problema es\" debe dividirse también») (1) Borde de tramo = PUNTO o MINIPAUSA real que separa ideas (≥ ~80 ms tras coma/punto); un bache de 50-60 ms entre palabras pegadas («costo, el | pitido», «Por eso | te damos») NO es borde. (2) En el PUNTO cambia algo SIEMPRE: la oración siguiente no puede seguir con el mismo recurso y el mismo plano (Gonza solo → split/full; full → otro clip o Gonza; split → otro clip o Gonza). Ejemplo corregido: «que te acostumbres, que convivas con eso y lo aceptaste.» = split (hombre resignado, cubre hasta el punto) · «El problema es que resignarte también tiene un costo,» = Gonza. Dentro de UNA oración con varias minipausas sigue la regla del 07-10 (≥2 de sus tramos comparten algo). Gate pendiente: `plan_broll.py` rojo «ORACIÓN SIN CAMBIO».",
+ "skills": ["edicion-aroll"],
+ "skill_texto": "En cada PUNTO cambia algo (modo o clip); un bache ≤60 ms dentro de la frase no es borde (Leandro 08-10).",
+ "recordatorio": "Cada oración nueva cambia de recurso o de clip; bordes en punto o minipausa real (Leandro 08-10). Ver CLAUDE.md § B-ROLL.",
+ "imprevisto": {"sintoma": "Video monótono: dos o más oraciones seguidas con Gonza solo o con el mismo plano («y lo aceptaste. El problema es…», R4-ANG ad2)", "causa": "el plan agrupaba tramos por recurso sin mirar los puntos; ninguna regla obligaba a cambiar en el punto", "accion": "en cada punto cambia el modo o el clip; `plan_broll.py` lo valida (pendiente)"}}

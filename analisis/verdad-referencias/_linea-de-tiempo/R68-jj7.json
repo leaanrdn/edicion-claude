@@ -1,0 +1,91 @@
+{
+ "ref": "R68-jj7",
+ "eventos": [
+  {
+   "t": 0.0,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — medico ~50 con bata y estetoscopio, tira una banda LED roja y acerca el sobre a camara",
+   "donde": null,
+   "t_fin": 4.8,
+   "orden": 1,
+   "guion": null,
+   "guion_fin": null
+  },
+  {
+   "t": 0.0,
+   "tipo": "musica_entra",
+   "que": "musica (entrada no medida: se asume desde el inicio)",
+   "donde": null,
+   "orden": 2,
+   "guion": null
+  },
+  {
+   "t": 4.8,
+   "tipo": "plano_entra",
+   "que": "B-ROLL split_h — arriba mano apoya parche corcho detras de la oreja; abajo corte anatomico del oido naranja a verde (union difuminada)",
+   "donde": "costura 50 %",
+   "t_fin": 7.97,
+   "orden": 3,
+   "guion": null,
+   "guion_fin": null
+  },
+  {
+   "t": 7.97,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — 3D cabeza translucida de perfil, disco corcho en el cuello, estela arcoiris, fondo violeta",
+   "donde": null,
+   "t_fin": 11.13,
+   "orden": 4,
+   "guion": null,
+   "guion_fin": null
+  },
+  {
+   "t": 11.13,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — hombre ~50 dormido de costado, noche, acting",
+   "donde": null,
+   "t_fin": 14.3,
+   "orden": 5,
+   "guion": null,
+   "guion_fin": null
+  },
+  {
+   "t": 14.3,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — hombre ~50 polo azul oscuro en sendero de jardin, sonrie, camina a camara",
+   "donde": null,
+   "t_fin": 18.37,
+   "orden": 6,
+   "guion": null,
+   "guion_fin": null
+  },
+  {
+   "t": 18.37,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — mismo hombre en sala, sostiene el sobre y el parche",
+   "donde": null,
+   "t_fin": 22.43,
+   "orden": 7,
+   "guion": null,
+   "guion_fin": null
+  },
+  {
+   "t": 22.43,
+   "tipo": "endcard_entra",
+   "que": "placa/endcard — placa endcard animada 7,7 s: titulo, lista, pildora, boton con mano",
+   "donde": null,
+   "t_fin": 30.14,
+   "orden": 8,
+   "guion": null,
+   "guion_fin": null
+  },
+  {
+   "t": 30.14,
+   "tipo": "musica_sale",
+   "que": "musica",
+   "donde": null,
+   "orden": 9,
+   "guion": null
+  }
+ ]
+}

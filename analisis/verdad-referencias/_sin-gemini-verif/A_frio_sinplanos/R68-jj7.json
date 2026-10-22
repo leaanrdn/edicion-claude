@@ -1,0 +1,145 @@
+{
+ "ref": "R68-jj7",
+ "dur_s": 30.14,
+ "planos": [],
+ "subtitulo": {
+  "hay": true,
+  "y_centro": 0.43,
+  "altura_fija": false,
+  "frac_en_sitio": 0.22,
+  "tramos": [
+   {
+    "t0": 0.0,
+    "t1": 2.75,
+    "y": 0.624
+   },
+   {
+    "t0": 4.75,
+    "t1": 7.75,
+    "y": 0.4
+   },
+   {
+    "t0": 7.75,
+    "t1": 18.25,
+    "y": 0.241
+   },
+   {
+    "t0": 18.25,
+    "t1": 22.25,
+    "y": 0.694
+   },
+   {
+    "t0": 21.25,
+    "t1": 21.75,
+    "y": 0.739
+   },
+   {
+    "t0": 22.25,
+    "t1": 26.25,
+    "y": 0.565
+   },
+   {
+    "t0": 22.75,
+    "t1": 23.25,
+    "y": 0.451
+   },
+   {
+    "t0": 25.75,
+    "t1": 26.25,
+    "y": 0.938
+   },
+   {
+    "t0": 26.25,
+    "t1": 29.75,
+    "y": 0.43
+   }
+  ],
+  "mayusculas": false,
+  "prop_mayusculas": 0.177,
+  "n_carteles": 12,
+  "h_letra": 0.0459,
+  "estilo": "blanco_contorno_sin_caja",
+  "color_caja": null,
+  "karaoke": false
+ },
+ "overlays": [
+  {
+   "t0": 0.0,
+   "t1": 3.75,
+   "texto": "EarAnaton",
+   "caja": [
+    0.054,
+    0.174,
+    0.2,
+    0.207
+   ],
+   "tipo": "rotulo",
+   "contraste": 71.0
+  },
+  {
+   "t0": 2.25,
+   "t1": 3.25,
+   "texto": "Tinicmi tinnitus",
+   "caja": [
+    0.199,
+    0.653,
+    0.712,
+    0.725
+   ],
+   "tipo": "rotulo",
+   "contraste": 244.5
+  },
+  {
+   "t0": 22.25,
+   "t1": 26.25,
+   "texto": "Perdida Auditiva",
+   "caja": [
+    0.487,
+    0.762,
+    0.554,
+    0.785
+   ],
+   "tipo": "sello",
+   "contraste": 53.5
+  },
+  {
+   "t0": 22.25,
+   "t1": 26.25,
+   "texto": "Efectivo ySeguro",
+   "caja": [
+    0.368,
+    0.765,
+    0.441,
+    0.787
+   ],
+   "tipo": "sello",
+   "contraste": 52.0
+  },
+  {
+   "t0": 24.25,
+   "t1": 26.75,
+   "texto": "Recupera silencio",
+   "caja": [
+    0.109,
+    0.204,
+    0.93,
+    0.503
+   ],
+   "tipo": "rotulo",
+   "contraste": 177.0
+  },
+  {
+   "t0": 25.25,
+   "t1": 29.75,
+   "texto": "Garantia de30 dias Compra 2 unidadesy llevate la tercera gratis Envio gratis Pidelo en Floravance.com",
+   "caja": [
+    0.352,
+    0.732,
+    0.774,
+    0.911
+   ],
+   "tipo": "rotulo",
+   "contraste": 194.0
+  }
+ ]
+}

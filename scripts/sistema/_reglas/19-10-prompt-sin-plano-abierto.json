@@ -1,0 +1,12 @@
+{
+ "fecha": "19-10",
+ "quien": "Leandro",
+ "cita": "mira la mierda que me dieron tus prompts (captura: «Plano abierto de una cocina argentina a la mañana…» → cocina entera, mujer chiquita; «Plano abierto de un living argentino de tarde…» → living VACÍO)",
+ "reglas_archivo": "reglas/PROMPTS-E-IMAGENES.md",
+ "reglas_seccion": "## Reglas traídas del índice (2026-10-09)",
+ "reglas_texto": "⛔⛔ **Prompt de b-roll = arranca por el SUJETO y la ACCIÓN, nunca por el lugar** (Leandro 19-10, arranques H50/H53: «Plano abierto de una cocina/living argentino…» salió la habitación entera con la persona chiquita o sin nadie = AMBIENTE). Prohibido «plano abierto» / «plano general» y describir muebles, decoración o luz como protagonistas. Forma: «ugc, iphone shot. Plano medio cerrado de <quién> <acción>, que ocupa más de la mitad del cuadro… de fondo, <lugar> desenfocado» (lugar ≤ 6 palabras, al final). La variedad entre clips sale del ÁNGULO (frente/perfil/cenital/sobre el hombro), no de alejar la cámara. Test: sin el lugar, ¿se entiende la frase? ¿la acción se lee en miniatura de celular?",
+ "skills": ["prompteo"],
+ "skill_texto": "⛔⛔ (19-10, Leandro) Prompt de b-roll arranca por SUJETO + ACCIÓN en plano medio cerrado (> mitad del cuadro); nunca «plano abierto de un <lugar>» (Nanobanana pinta el lugar: persona chiquita o ausente = ambiente). Lugar al final, ≤ 6 palabras, desenfocado. Detalle `reglas/PROMPTS-E-IMAGENES.md`.",
+ "recordatorio": "Prompt de b-roll: arranca por SUJETO+ACCIÓN, plano medio cerrado; nunca «plano abierto de un <lugar>» (sale el lugar vacío = ambiente) → reglas/PROMPTS-E-IMAGENES.md.",
+ "imprevisto": {"sintoma": "(19-10, COORDINADOR, H50 arranques) Nanobanana devuelve una cocina/living entero con la persona chiquita o un living vacío", "causa": "el prompt empezaba por «Plano abierto de un <lugar> argentino…» y el modelo prioriza lo primero que se describe", "accion": "arrancar por sujeto + acción en plano medio cerrado; lugar al final ≤ 6 palabras; regla en reglas/PROMPTS-E-IMAGENES.md"}
+}

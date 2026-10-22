@@ -1,0 +1,156 @@
+{
+ "notas": [
+  "> **Guión:** `mentra-r39-sabado-10.md` · **Público:** mujeres 65+ · avatares en pantalla 50-58.",
+  "> **Los tres ganchos virales** (video de Lucía Germano) van uno por pieza: c9 «nunca hagas», c1 «hice X y esto fue lo que pasó», c3 «si vas a hacer X, primero mirá esto».",
+  "> **Coherencia resuelta antes de promptear:** el c2 va SOLA en la cabina (la VO no lleva imagen) · el c9 con la radio APAGADA · el c10 de día y descansada, con el antes en selfie · el c1 con el frasco EMPEZADO · el c7 él solo, la esposa por props."
+ ],
+ "broll": [
+  {
+   "id": "OID1",
+   "titulo": "la zona del oído que se queda sin flujo",
+   "para": "el mecanismo — c1, c3, c4, c5, c6, c8, c9 (siete variantes, una por pieza)",
+   "nanobanana": "Ilustración 3D médica limpia en formato VERTICAL 9:16, la composición llena todo el alto del cuadro, sobre fondo oscuro azulado con partículas tenues fuera de foco. En el centro y ocupando casi todo el alto, un corte del oído interno con la cóclea en espiral bien detallada, ENCENDIDA en dorado cálido en su base — es el punto más brillante del cuadro y el foco de entrada. Alrededor de la espiral, una red de vasos finísimos, algunos llenos y otros pálidos y vacíos. SIN NINGÚN TEXTO NI RÓTULO. NADIE EN CUADRO. plano cerrado del gráfico, composición vertical centrada, camera at eye level, cámara al frente. no text. no ui. no blur.",
+   "veo": "Los vasos pálidos se van llenando de a poco desde abajo y la espiral entera pasa de apagada a encendida, estable. Push-in muy lento hacia la cóclea. Sin voz.",
+   "nota": "**Siete variantes, una por pieza** — cambia el ángulo y el encuadre (más cerrado, de perfil, cenital), no el estilo. Un clip nunca se repite entre creativos."
+  },
+  {
+   "id": "PRO1",
+   "titulo": "el frasco que se apoya en la mesa",
+   "para": "cierres de producto — c1, c2, c5, c7, c8",
+   "nanobanana": "ugc, iphone shot. CLOSE-UP de un frasco de gotero Mentra, que LLENA el cuadro y es lo único en foco, sostenido por la mano de una persona adulta a media altura sobre una mesa de madera clara, todavía en el aire. La etiqueta clara se ve entera, con texto demasiado chico para leerse. NADIE EN CUADRO salvo la mano y el antebrazo. close-up, el frasco ocupa el alto del cuadro, camera at eye level, luz cálida de interior de casa, fondo completamente desenfocado. no text. no ui. no blur.",
+   "veo": "La mano baja el frasco y lo apoya en la mesa; el frasco queda parado y solo en el centro del cuadro mientras la mano sale. Cámara fija apoyada. Sonido seco del vidrio contra la madera. Sin voz.",
+   "nota": "**CLOSE-UP, siempre.** Un b-roll de producto va con el frasco llenando el cuadro: en plano medio el producto queda chico y el inserto no muestra nada. ⚠ Y zoom a la etiqueta antes de usarlo: En un plano de producto quieto y en foco el motor escribe pseudo-idioma y se lee (R38: «SERUMENTO ALMINESANT CIGNE»). Si es legible y está mal, va a `_DESCARTADOS/etiqueta-texto-inventado/`."
+  },
+  {
+   "id": "DOM1",
+   "titulo": "el antes — sola en su casa un domingo al mediodía",
+   "para": "c4 `[LO QUE ME DIJERON]`",
+   "nanobanana": "ugc, iphone selfie shot. Mujer argentina de 54 años, pelo castaño con canas sueltas, ropa de entrecasa, SENTADA sola a la mesa de su cocina un domingo al mediodía, con una sola taza servida delante y el resto de la mesa vacío, MIRANDO hacia la ventana, no a cámara. Sostiene la taza con las dos manos. plano cerrado, de la cintura para arriba, cámara a la altura de los ojos sostenida con el brazo estirado, luz de mediodía nublado entrando por la ventana. NADIE MÁS EN CUADRO. no text. no ui. no blur.",
+   "veo": "Ella suelta la taza, mira la silla vacía de al lado y vuelve a mirar la ventana. La mano del teléfono tiembla apenas, como una selfie sostenida. Sin voz.",
+   "nota": "**Selfie, filmado por ella** — es lo que lo hace orgánico. Es **el antes** de una pieza cuyo a-roll ya es el después: en el a-roll está en la juntada, acá está sola en su casa."
+  },
+  {
+   "id": "MAD1",
+   "titulo": "el antes — el reloj en las tres y catorce",
+   "para": "c10 · entra en `[LA MADRUGADA]`, sobre «miraba el reloj»",
+   "nanobanana": "ugc, iphone selfie shot. Plano cerrado y nocturno tomado con el teléfono en la mano desde la cama: una mesa de luz con un reloj despertador digital APOYADO de frente, marcando las tres y catorce, el display en rojo tenue como única luz del cuarto. Al lado, un vaso de agua y unos anteojos de lectura. NADIE EN CUADRO. close-up, cámara en mano a la altura de la almohada, en ángulo de selfie hacia la mesa, penumbra total salvo el display. no text. no ui. no blur.",
+   "veo": "El display cambia de minuto y el cuarto queda igual de quieto; el pulso de la mano mueve apenas el encuadre. Cámara en mano, selfie. Sin voz.",
+   "nota": "Es el ANTES, y va en **selfie**: filmado por ella, no un plano de producción."
+  },
+  {
+   "id": "MAD2",
+   "titulo": "el antes — ella despierta en la cama a oscuras",
+   "para": "c10 · entra en `[LO QUE HACÍA]`, sobre «prendía el celular»",
+   "nanobanana": "ugc, iphone selfie shot. Selfie de una mujer argentina de 52 años ACOSTADA de costado en su cama a oscuras, con los ojos abiertos y cara de no haber dormido, ojeras marcadas, pelo suelto revuelto, remera de dormir lisa, MIRANDO A CÁMARA de reojo. El brazo que sostiene el teléfono entra en cuadro desde abajo y la única luz es la de la pantalla sobre su cara. close-up, cabeza y hombros llenan el cuadro, cámara en mano en ángulo de selfie, penumbra con la luz azulada del teléfono. no text. no ui. no blur.",
+   "veo": "Suelta el aire y cierra los ojos un momento; el pulso de la mano mueve apenas el encuadre. Cámara en mano, selfie. Sin voz.",
+   "nota": "Es el ANTES: acá SÍ van las ojeras. En el a-roll del c10 va descansada."
+  }
+ ],
+ "creativos": {
+  "1": {
+   "titulo": "1 · Mujer 55 — el experimento de noventa días",
+   "genero": "FEMALE",
+   "edad": 55,
+   "imagen": "Mujer del living con el cuaderno",
+   "prompt": "ugc, iphone shot. Mujer argentina de 55 años, pelo castaño con canas a la vista recogido en una cola baja, cara descansada y de buen color, blusa lisa clara, SENTADA en el sillón del living de su casa, MIRANDO A CÁMARA. Sobre la mesa ratona, un cuaderno de tapa dura abierto con una hoja de anotaciones a mano ilegibles y un frasco de gotero Mentra YA EMPEZADO, con el líquido por la mitad. Tiene las dos manos apoyadas sobre las rodillas. medium shot, de la cintura para arriba, camera at eye level, subject centred, luz de tarde entrando por la ventana. no text. no ui. no blur.",
+   "vo": null,
+   "nota": "**El frasco va EMPEZADO** (a la mitad): la pieza dice «noventa días» y un frasco sin abrir desmiente el número. Cara descansada: los noventa días ya pasaron."
+  },
+  "2": {
+   "titulo": "2 · Fonoaudióloga 52 — la cabina",
+   "genero": "FEMALE",
+   "edad": 52,
+   "imagen": "Fonoaudióloga de la cabina",
+   "prompt": "ugc, iphone shot. Fonoaudióloga argentina de 52 años, pelo castaño recogido, anteojos de marco fino, guardapolvo blanco sobre camisa celeste, SENTADA frente al monitor del audiómetro en una cabina de audiometría de paredes acolchadas grises, MIRANDO A CÁMARA. Sobre la mesa, unos auriculares de audiometría grandes y una carpeta cerrada. La pantalla del audiómetro muestra una curva simple SIN NINGÚN TEXTO NI RÓTULO. Tiene las dos manos apoyadas sobre la mesa. medium shot, de la cintura para arriba, camera at eye level, subject centred, luz pareja y fría de cabina. no text. no ui. no blur.",
+   "vo": {
+    "genero": "hombre",
+    "edad": 55
+   },
+   "nota": "⚠ **SOLA en cuadro.** La voz en off no lleva imagen: si entra la paciente, queda una persona muda toda la pieza. La paciente se nombra en tercera persona. La curva del audiómetro va **sin texto**: el motor lo escribe en inglés."
+  },
+  "3": {
+   "titulo": "3 · Mujer 58 — antes de resignarte",
+   "genero": "FEMALE",
+   "edad": 58,
+   "imagen": "Mujer de la cocina",
+   "prompt": "ugc, iphone shot. Mujer argentina de 58 años, pelo corto canoso bien peinado, remera lisa oscura y delantal de cocina desatado, PARADA apoyada contra la mesada de su cocina, MIRANDO A CÁMARA. Sobre la mesada, una taza de té a medio tomar y un frutero. Tiene las dos manos apoyadas en el borde de la mesada. medium shot, de la cintura para arriba, camera at eye level, subject centred, luz de mañana entrando por la ventana de la cocina. no text. no ui. no blur.",
+   "vo": null,
+   "nota": "Estado neutro: es una advertencia, no un testimonio de cambio. Ni cansada ni radiante."
+  },
+  "4": {
+   "titulo": "4 · Mujer 54 — la mesa del domingo",
+   "genero": "FEMALE",
+   "edad": 54,
+   "imagen": "Vecina de la mesa del domingo",
+   "prompt": "ugc, iphone shot. Mujer argentina de 54 años, pelo castaño con canas sueltas hasta los hombros, camisa liviana estampada, SENTADA a una mesa larga de comedor con mantel claro en una casa de barrio, MIRANDO A CÁMARA. Sobre la mesa, tazas usadas, una jarra y los restos de una picada. Detrás, la juntada del domingo charlando, fuera de foco. Tiene una mano apoyada en la mesa y la otra sobre el respaldo de la silla de al lado. medium shot, de la cintura para arriba, camera at eye level, subject centred, luz de tarde de domingo entrando por la ventana. no text. no ui. no blur.",
+   "vo": {
+    "genero": "hombre",
+    "edad": 55
+   },
+   "nota": "**Nació vox-pop y Leandro lo bajó (2026-08-09):** con una persona sola el formato es dualcast, y cuesta **1 imagen en vez de 3**. ⚠ **Ella sola habla.** La voz en off no lleva imagen y la juntada de atrás va **fuera de foco**: si alguien más queda nítido, es una persona muda toda la pieza. El cuadro es el **DESPUÉS** —está en la mesa, que es adonde volvió—; el domingo que se quedó en casa entra por el b-roll `DOM1` en selfie."
+  },
+  "5": {
+   "titulo": "5 · Otorrina 50 — no es un diagnóstico",
+   "genero": "FEMALE",
+   "edad": 50,
+   "imagen": "Otorrina del consultorio",
+   "prompt": "ugc, iphone shot. Otorrinolaringóloga argentina de 50 años, pelo oscuro recogido, guardapolvo blanco sobre camisa lisa, SENTADA detrás del escritorio de su consultorio, MIRANDO A CÁMARA. Sobre el escritorio, un otoscopio apoyado y un frasco de gotero Mentra de pie a un costado. Detrás, colgada en la pared, una lámina anatómica grande y a color del oído con el corte del oído interno bien marcado, SIN NINGÚN TEXTO NI RÓTULO — solo el dibujo. Tiene las dos manos apoyadas sobre el escritorio. medium shot, de la cintura para arriba, camera at eye level, subject centred, luz de consultorio pareja y clara. no text. no ui. no blur.",
+   "vo": {
+    "genero": "hombre",
+    "edad": 55
+   },
+   "nota": "La lámina **sin ningún texto**: «rótulos demasiado chicos» falló tres veces seguidas y el motor los escribe en inglés."
+  },
+  "6": {
+   "titulo": "6 · Mujer 56 — desde que me jubilé",
+   "genero": "FEMALE",
+   "edad": 56,
+   "imagen": "Mujer de la galería",
+   "prompt": "ugc, iphone shot. Mujer argentina de 56 años, pelo castaño con canas suelto, cara descansada, cárdigan liviano sobre remera lisa, SENTADA en una silla de la galería de su casa con el jardín detrás, MIRANDO A CÁMARA. A su lado, una mesita con una taza de té y un frasco de gotero Mentra. La casa se ve vacía y quieta detrás de ella, NADIE MÁS EN CUADRO. Tiene las dos manos apoyadas sobre la falda. medium shot, de la cintura para arriba, camera at eye level, subject centred, luz de media mañana. no text. no ui. no blur.",
+   "vo": null,
+   "nota": "**El punto es el silencio**: la casa vacía y quieta detrás, nadie más en cuadro. El arco cierra resuelto, así que va la cara del DESPUÉS."
+  },
+  "7": {
+   "titulo": "7 · Marido 58 — mi mujer volvió a dormir",
+   "genero": "MALE",
+   "edad": 58,
+   "imagen": "Hombre del living con las dos tazas",
+   "prompt": "ugc, iphone shot. Hombre argentino de 58 años, pelo canoso corto, barba prolija, camisa a cuadros arremangada, SENTADO en un sillón del living de su casa, MIRANDO A CÁMARA, con cara tranquila. Sobre la mesa ratona, DOS tazas de té servidas y un frasco de gotero Mentra. A su lado, el otro sillón vacío con una manta doblada sobre el respaldo. NADIE MÁS EN CUADRO. medium shot, de la cintura para arriba, camera at eye level, subject centred, luz cálida de tarde. no text. no ui. no blur.",
+   "vo": null,
+   "nota": "⚠ **Él SOLO en cuadro.** Si aparece la esposa sin hablar, el espectador espera que hable. Ella se cuenta con los props: las dos tazas, el sillón de ella con la manta."
+  },
+  "8": {
+   "titulo": "8 · Enfermera 51 — el Ginkgo y nada más",
+   "genero": "FEMALE",
+   "edad": 51,
+   "imagen": "Enfermera del office",
+   "prompt": "ugc, iphone shot. Enfermera argentina de 51 años, pelo recogido, ambo sanitario liso de color verde agua —NO guardapolvo blanco—, SENTADA en el office de enfermería, MIRANDO A CÁMARA. Sobre el mostrador, una planilla boca abajo y un frasco de gotero Mentra de pie. Detrás, los estantes con insumos ordenados y desenfocados. Tiene las dos manos apoyadas sobre el mostrador. medium shot, de la cintura para arriba, camera at eye level, subject centred, luz clara de interior sanitario. no text. no ui. no blur.",
+   "vo": {
+    "genero": "hombre",
+    "edad": 45
+   },
+   "nota": "**Ambo de enfermera, no guardapolvo de médica** — la pieza vale por lo que ella ve en la práctica. **MONO-ACTIVO:** abre nombrando el Ginkgo y es el único activo de toda la pieza."
+  },
+  "9": {
+   "titulo": "9 · Mujer 53 — la radio prendida",
+   "genero": "FEMALE",
+   "edad": 53,
+   "imagen": "Mujer de la cocina con la radio apagada",
+   "prompt": "ugc, iphone shot. Mujer argentina de 53 años, pelo castaño atado, remera lisa clara, PARADA apoyada contra la mesada de su cocina, MIRANDO A CÁMARA. Sobre la mesada y bien visible a su lado, una radio portátil vieja de plástico APAGADA, con el dial quieto y ninguna luz encendida. Al lado, un frasco de gotero Mentra. Tiene una mano apoyada en la mesada y la otra al costado. medium shot, de la cintura para arriba, camera at eye level, subject centred, luz de tarde de cocina, la casa en silencio. no text. no ui. no blur.",
+   "vo": null,
+   "nota": "⚠ **La radio va APAGADA**, sin luces ni dial encendido. La pieza cierra en que dejó de taparlo: una radio sonando cuenta el ANTES mientras la voz cuenta el DESPUÉS."
+  },
+  "10": {
+   "titulo": "10 · Mujer 52 — las tres de la madrugada",
+   "genero": "FEMALE",
+   "edad": 52,
+   "imagen": "Mujer del dormitorio de día",
+   "prompt": "ugc, iphone shot. Mujer argentina de 52 años, pelo castaño suelto y peinado, cara descansada y de buen color —SIN ojeras—, remera lisa clara, SENTADA en el borde de su cama con la cama ya hecha, MIRANDO A CÁMARA. Sobre la mesa de luz, un reloj despertador digital apagado y un frasco de gotero Mentra. La persiana está levantada y entra luz de media mañana. Tiene las dos manos apoyadas sobre las rodillas. medium shot, de la cintura para arriba, camera at eye level, subject centred, luz de día clara. no text. no ui. no blur.",
+   "vo": null,
+   "nota": "⚠ **De día y descansada.** Si el a-roll es el dormitorio a oscuras, la pieza entera cuenta el ANTES y el cierre se cae. La madrugada entra por los dos b-roll en selfie (MAD1, MAD2)."
+  }
+ },
+ "notas_final": [
+  "\n---\n\n## Resumen de generación\n\n**12 imágenes de avatar** — una por creativo salvo el c4, que lleva tres (una por entrevistada).\n\n**B-roll a generar:** 6 variantes de `OID1` (mecanismo, una por pieza) · 5 de `PRO1` (producto) · `MAD1` y `MAD2` (el antes del c10, en selfie). Total ~13 clips.\n\n**Antes de generar:** la curva del audiómetro del c2 y la lámina del c5 van **sin ningún texto**. Al recibir los clips de producto, zoom a la etiqueta.\n"
+ ]
+}

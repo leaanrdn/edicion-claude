@@ -1,0 +1,27 @@
+{
+ "etapa": "B7",
+ "candidato": "parakeet_tdt_v3",
+ "fecha": "2026-10-14",
+ "puntaje": 0.3488,
+ "metrica": "WER (palabras, normalizado)",
+ "sentido": "menor",
+ "n": 2,
+ "detalle": {
+  "wer": 0.3488,
+  "filas_sin_error": 0
+ },
+ "info": {},
+ "s_por_fila": 0.25,
+ "segundos_total": 0.5,
+ "segundos_carga": 1.6,
+ "version": {
+  "python": "3.12.8",
+  "sherpa_onnx": "1.13.8"
+ },
+ "estado": "ok",
+ "comando": "python.exe scripts/analisis/bench_adaptadores.py parakeet_tdt_v3 B7 --n 2",
+ "vram_pico_gb": 0.0,
+ "rss_proceso_pico_gb": 0.78,
+ "filas": "parakeet_tdt_v3_filas.json",
+ "gb_disco": 0.62
+}

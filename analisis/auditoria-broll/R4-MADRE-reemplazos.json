@@ -1,0 +1,140 @@
+[
+ {
+  "frase": "b12, vitamina c y selenio.",
+  "sin_broll": true,
+  "motivo": "ningún clip del banco coincide con lo que dice la voz (queda la persona / zoom progresivo)",
+  "clips": [],
+  "nota": "descartes: ingrediente: sólo real 404, cuarentena 178, ingrediente: no lo nombra 142, noche/exterior 56, OCR texto 56, texto visible 41",
+  "id": "R4-MADRE-ad2-20.02",
+  "clip_actual": "otros/varios/r66-c3_s4.mp4",
+  "t0": 20.02,
+  "t1": 22.5,
+  "anterior": "ingredientes/real/r20-ginkgo_hoja_rocio.mp4"
+ },
+ {
+  "frase": "baja la intensidad después dormís mejor y",
+  "sin_broll": false,
+  "motivo": "",
+  "nota": "rerank Gemma LOCAL (53 s). descartes: sexo/edad 206, cuarentena 178, noche/exterior 56, OCR texto 56, texto visible 41, ya usado 27",
+  "clips": [
+   {
+    "clip": "alivio/3d/Brain_relief_from_light_202606152230 (1).mp4",
+    "tipo": "3d",
+    "persona": "con persona",
+    "puntaje": 6.13,
+    "por_que": "Este clip muestra una transformación clara: comienza con impulsos eléctricos rojos (tensión/síntoma) y luego se revela el sistema nervioso brillando en tonos azules (alivio/mejora), lo cual encaja perfectamente con el resultado/progreso de la frase: \"bajá la intensidad después dormís mejor y...\""
+   },
+   {
+    "clip": "oido/cerebro-nervio/r69-ad1_woman-shifts-restlessly-with-brain.mp4",
+    "tipo": "real",
+    "persona": "con persona: F 50",
+    "puntaje": 5.73,
+    "por_que": "Este clip es el más cercano a la realidad del síntoma. Muestra a una mujer con signos de dolor de cabeza intenso (el problema inicial), lo que permite al espectador visualizar el 'antes' de la mejora que promete la frase."
+   },
+   {
+    "clip": "pastillas/genericas/Glowing_blue_pill_in_cage_202606152101.mp4",
+    "tipo": "3d",
+    "persona": "sin persona",
+    "puntaje": 7.62,
+    "por_que": "Aunque es abstracto, el cambio de intensidad en las estructuras luminosas (pulsar/cambiar) puede interpretarse como la disminución de la intensidad mencionada en la frase, representando un cambio de estado."
+   }
+  ],
+  "id": "R4-MADRE-ad2-22.47",
+  "clip_actual": "insomnio/ugc/r69-ad1_couple-sleeps-peacefully.mp4",
+  "t0": 22.4667,
+  "t1": 25.0,
+  "anterior": "otros/varios/r66-c3_s4.mp4"
+ },
+ {
+  "frase": "mesa afloja y a los tres meses le",
+  "sin_broll": false,
+  "motivo": "",
+  "nota": "rerank Gemma LOCAL (48 s). descartes: sexo/edad 206, cuarentena 178, noche/exterior 56, OCR texto 56, texto visible 41, ya usado 27",
+  "clips": [
+   {
+    "clip": "medico/ugc/adulto__r64-c7_paciente-y-medico.mp4",
+    "tipo": "real",
+    "persona": "con persona: F 50, F 50",
+    "puntaje": 2.8,
+    "por_que": "Muestra a dos personas sentadas en una mesa con expresiones serias, lo cual se alinea con la idea de un problema de salud o preocupación que se está discutiendo o que está presente, sin mostrar una solución clara."
+   },
+   {
+    "clip": "oido/ciencia/Plano_detalle_de_una_1783411160122.mp4",
+    "tipo": "real",
+    "persona": "con persona",
+    "puntaje": 2.39,
+    "por_que": "Muestra un dossier sobre tinnitus junto a un frasco, sugiriendo la documentación o el seguimiento de un problema de salud (como el que se menciona en el contexto), lo cual es más específico que solo estar sentados."
+   },
+   {
+    "clip": "frasco/real/Gotero_apoyado_en_mesa_202607152324.mp4",
+    "tipo": "real",
+    "persona": "sin persona",
+    "puntaje": 2.34,
+    "por_que": "Muestra el producto (Mentra Labs) junto a hojas de Ginkgo Biloba sobre una mesa, estableciendo el contexto de la preocupación o el tratamiento relacionado con la salud, aunque es más ambiental que de acción directa."
+   }
+  ],
+  "id": "R4-MADRE-ad3-31.74",
+  "clip_actual": "aislamiento/ugc/adulto__Woman_sitting_in_quiet_room_202607142037.mp4",
+  "t0": 31.744666666666667,
+  "t1": 33.62233333333333,
+  "anterior": "alivio/ugc/Woman_reading_on_sofa_202606031854 (1).mp4"
+ },
+ {
+  "frase": "probablemente te diga bien,",
+  "sin_broll": true,
+  "motivo": "ningún clip del banco coincide con lo que dice la voz (queda la persona / zoom progresivo)",
+  "clips": [],
+  "nota": "descartes: sexo/edad 206, cuarentena 178, OCR texto 56, noche/exterior 56, texto visible 41, ya usado 27",
+  "id": "R4-MADRE-ad5-6.83",
+  "clip_actual": "alivio/ugc/Plano_de_perfil_de_u_1783468166353.mp4",
+  "t0": 6.833,
+  "t1": 8.467,
+  "anterior": "aislamiento/ugc/adulto__Woman_sitting_in_quiet_room_202607142037.mp4"
+ },
+ {
+  "frase": "Le dijeron que se acostumbre, y se acostumbró a no decirlo.",
+  "sin_broll": true,
+  "motivo": "tramo de tensión (retención): queda la persona, sin b-roll hasta que llegue el contenido",
+  "clips": [],
+  "nota": "regla léxica: se acostumbre",
+  "id": "R4-MADRE-ad5-10.63",
+  "clip_actual": "aislamiento/ugc/adulto-mayor__Woman_standing_still_in_silence_202608280023.mp4",
+  "t0": 10.633,
+  "t1": 14.233,
+  "anterior": "alivio/ugc/Plano_de_perfil_de_u_1783468166353.mp4"
+ },
+ {
+  "frase": "Tenés 60 días de garantía.",
+  "sin_broll": false,
+  "motivo": "",
+  "nota": "rerank Gemma LOCAL (54 s). descartes: sexo/edad 206, cuarentena 178, OCR texto 56, noche/exterior 56, texto visible 41, ya usado 27",
+  "clips": [
+   {
+    "clip": "frasco/real/Pink_liquid_pouring_into_bottle_202609082133.mp4",
+    "tipo": "real",
+    "persona": "con persona",
+    "puntaje": 3.28,
+    "por_que": "Aunque el contexto es de producto, la frase \"Tenés 60 días de garantía\" implica seguridad y respaldo. El clip de un líquido siendo dosificado en un entorno controlado (laboratorio/producción) sugiere calidad, proceso y respaldo detrás del producto, lo cual se alinea con la idea de una garantía."
+   },
+   {
+    "clip": "frasco/3d/NEW20_3d_digital_represent_1783832074075.mp4",
+    "tipo": "3d",
+    "persona": "sin persona",
+    "puntaje": 1.81,
+    "por_que": "El clip 3D dorado y cinemático de un frasco flotando, rodeado de íconos de salud y un destello dorado, evoca confianza, valor y promesa (como una garantía). Es más abstracto, pero comunica solidez y respaldo."
+   },
+   {
+    "clip": "alivio/ugc/Woman_working_on_iPhone_202606031850 (1).mp4",
+    "tipo": "3d",
+    "persona": "con persona: F 50",
+    "puntaje": 1.75,
+    "por_que": "Muestra a una persona trabajando concentrada y luego tomando un bolígrafo para anotar. Esto puede interpretarse como la tranquilidad o la resolución de un problema, lo cual es el resultado de tener una garantía."
+   }
+  ],
+  "id": "R4-MADRE-ad6-26.90",
+  "clip_actual": "frasco/real/r67-c1_woman-nodding-next-to-bottle.mp4",
+  "t0": 26.9,
+  "t1": 29.105,
+  "anterior": "frasco/real/r68-ad4_woman-smiling-with-mentra-bottle.mp4"
+ }
+]

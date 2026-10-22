@@ -1,0 +1,291 @@
+{
+ "ref": "G7",
+ "planos": [
+  {
+   "t0": 0.0,
+   "t1": 3.1,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "persona_muda",
+   "_pr_tipo": 0.9999,
+   "persona": {
+    "mirada": true,
+    "postura": "de_pie",
+    "orient": "frente",
+    "animo": "preocupado",
+    "sexo": "hombre"
+   }
+  },
+  {
+   "t0": 3.1,
+   "t1": 5.53,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "persona_muda",
+   "_pr_tipo": 0.9998,
+   "persona": {
+    "mirada": true,
+    "postura": null,
+    "orient": "frente",
+    "animo": "preocupado",
+    "sexo": "hombre"
+   }
+  },
+  {
+   "t0": 5.53,
+   "t1": 8.7,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "3d",
+   "_pr_tipo": 0.6629,
+   "persona": {
+    "mirada": false,
+    "postura": null,
+    "orient": "perfil",
+    "animo": "preocupado",
+    "sexo": "hombre"
+   }
+  },
+  {
+   "t0": 8.7,
+   "t1": 11.87,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "3d",
+   "_pr_tipo": 0.9995,
+   "persona": {
+    "mirada": false,
+    "postura": null,
+    "orient": "perfil",
+    "animo": null,
+    "sexo": "mujer"
+   }
+  },
+  {
+   "t0": 11.87,
+   "t1": 15.03,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "persona_muda",
+   "_pr_tipo": 0.9999,
+   "persona": {
+    "mirada": false,
+    "postura": "acostado",
+    "orient": "perfil",
+    "animo": "preocupado",
+    "sexo": "hombre"
+   }
+  },
+  {
+   "t0": 15.03,
+   "t1": 19.1,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "persona_muda",
+   "_pr_tipo": 0.9996,
+   "persona": {
+    "mirada": true,
+    "postura": "de_pie",
+    "orient": "frente",
+    "animo": "sonriente",
+    "sexo": "hombre"
+   }
+  },
+  {
+   "t0": 19.1,
+   "t1": 23.17,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "persona_muda",
+   "_pr_tipo": 0.9995,
+   "persona": {
+    "mirada": true,
+    "postura": "de_pie",
+    "orient": "frente",
+    "animo": "sonriente",
+    "sexo": "hombre"
+   }
+  },
+  {
+   "t0": 23.17,
+   "t1": 27.1,
+   "quien": "placa",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "otro",
+   "_pr_tipo": 0.9529,
+   "persona": {
+    "mirada": null,
+    "postura": null,
+    "orient": null,
+    "animo": null,
+    "sexo": null
+   }
+  },
+  {
+   "t0": 27.1,
+   "t1": 30.87966,
+   "quien": "placa",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "endcard",
+   "_pr_tipo": 0.9287,
+   "persona": {
+    "mirada": null,
+    "postura": null,
+    "orient": null,
+    "animo": null,
+    "sexo": null
+   }
+  }
+ ],
+ "transiciones": [],
+ "cortes_falsos_scene": [],
+ "overlays": [],
+ "_meta_banco_c": {
+  "pasos": [
+   "overlays",
+   "persona",
+   "tipo",
+   "trans"
+  ],
+  "trans_detalle": [
+   {
+    "t": 15.03,
+    "origen": "umbral_bajo",
+    "p_mezcla": [
+     0.0,
+     0.001,
+     0.001,
+     0.002,
+     0.002,
+     0.001
+    ]
+   },
+   {
+    "t": 23.2,
+    "origen": "umbral_bajo",
+    "p_mezcla": [
+     0.002,
+     0.003,
+     0.005,
+     0.003,
+     0.004,
+     0.009
+    ]
+   },
+   {
+    "t": 24.2,
+    "origen": "umbral_bajo",
+    "p_mezcla": [
+     0.068,
+     0.029,
+     0.047,
+     0.047,
+     0.053,
+     0.053
+    ]
+   },
+   {
+    "t": 25.23,
+    "origen": "umbral_bajo",
+    "p_mezcla": [
+     0.014,
+     0.012,
+     0.033,
+     0.026,
+     0.033,
+     0.068
+    ]
+   },
+   {
+    "t": 27.27,
+    "origen": "umbral_bajo",
+    "p_mezcla": [
+     0.023,
+     0.02,
+     0.018,
+     0.02,
+     0.023,
+     0.026
+    ]
+   }
+  ],
+  "overlays_detalle": [
+   {
+    "t0": 23.17,
+    "t1": 30.73,
+    "texto": "tu silencio / Tinicalm / Hazclicenel boton deMASINFORMACION / byFloravance / Recupera / tu silencio / Haz clic en el boton de MAS INFORMACION",
+    "op": "B",
+    "pr": {
+     "A": 0.4073,
+     "B": 0.5927,
+     "C": 0.0
+    }
+   },
+   {
+    "t0": 23.17,
+    "t1": 30.73,
+    "texto": "Efectivo / Efectivo",
+    "op": "B",
+    "pr": {
+     "A": 0.0022,
+     "B": 0.9978,
+     "C": 0.0
+    }
+   },
+   {
+    "t0": 23.17,
+    "t1": 30.73,
+    "texto": "Perdida / Perdida / Perdida Auditiy / Garantiade30dias",
+    "op": "B",
+    "pr": {
+     "A": 0.0013,
+     "B": 0.9987,
+     "C": 0.0
+    }
+   },
+   {
+    "t0": 23.17,
+    "t1": 30.73,
+    "texto": "Garantiade30dias / Perdida Aoditiva / Efectivo ySeguro",
+    "op": "B",
+    "pr": {
+     "A": 0.0067,
+     "B": 0.9933,
+     "C": 0.0
+    }
+   }
+  ],
+  "segundos": {
+   "region": 0.4,
+   "frames_tipo": 1.0,
+   "gemma_tipo": 145.7,
+   "frames_persona": 0.0,
+   "gemma_persona": 158.1,
+   "candidatos_transicion": 0.8,
+   "frames_trans": 1.6,
+   "gemma_trans": 1089.2,
+   "frames_overlays": 0.2,
+   "gemma_overlays": 60.1
+  },
+  "segundos_gemma_y_frames": 1457.1,
+  "segundos_total_ref": 1456.9
+ }
+}

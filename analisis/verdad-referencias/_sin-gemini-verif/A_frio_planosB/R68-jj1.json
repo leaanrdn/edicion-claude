@@ -1,0 +1,63 @@
+{
+ "ref": "R68-jj1",
+ "dur_s": 333.39,
+ "planos": [],
+ "subtitulo": {
+  "hay": true,
+  "y_centro": 0.599,
+  "altura_fija": true,
+  "frac_en_sitio": 0.999,
+  "tramos": [
+   {
+    "t0": 0.0,
+    "t1": 2.75,
+    "y": 0.599
+   },
+   {
+    "t0": 0.0,
+    "t1": 0.25,
+    "y": 0.846
+   },
+   {
+    "t0": 2.75,
+    "t1": 332.75,
+    "y": 0.599
+   }
+  ],
+  "mayusculas": false,
+  "prop_mayusculas": 0.006,
+  "n_carteles": 160,
+  "h_letra": 0.0297,
+  "estilo": "caja_blanca_texto_negro",
+  "color_caja": "blanco",
+  "karaoke": false
+ },
+ "overlays": [
+  {
+   "t0": 0.0,
+   "t1": 1.75,
+   "texto": "NATURE'S BOUNT Ginkgo Biloba",
+   "caja": [
+    0.374,
+    0.726,
+    0.594,
+    0.822
+   ],
+   "tipo": "rotulo",
+   "contraste": 188.0
+  },
+  {
+   "t0": 26.75,
+   "t1": 28.38,
+   "texto": "PHARMATON",
+   "caja": [
+    0.426,
+    0.766,
+    0.54,
+    0.857
+   ],
+   "tipo": "rotulo",
+   "contraste": 138.0
+  }
+ ]
+}

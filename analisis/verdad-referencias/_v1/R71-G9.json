@@ -1,0 +1,44 @@
+{
+  "ref": "R71-G9",
+  "dur_s": 30.9,
+  "auditado_hasta_s": null,
+  "planos": [
+    {"t0": 0.0, "t1": 3.1, "quien": "broll", "composicion": "full", "costura": null, "caja": null, "medio": "video", "bn": false, "tipo_imagen": "persona", "desc": "medico con bata blanca en consultorio con laminas de anatomia del oido sostiene un parche redondo en una mano (lo sube hacia la cara) y el sobre Tinicalm en la otra", "mirada_a_camara": true, "orientacion": "frente", "postura": "de pie, plano medio, frente a consultorio con escritorio y laminas del oido", "animo": "serio al inicio, sonrisa leve desde ~2,2 s", "apertura": "seco", "salida": "seco"},
+    {"t0": 3.1, "t1": 5.53, "quien": "broll", "composicion": "full", "costura": null, "caja": null, "medio": "video", "bn": false, "tipo_imagen": "persona", "desc": "el mismo medico, ahora con ropa quirurgica verde y gorro en quirofano, sostiene el parche cerca de la oreja y el sobre Tinicalm; se pone el parche detras de la oreja y sonrie", "mirada_a_camara": true, "orientacion": "frente", "postura": "de pie, plano medio-corto, contrapicado leve, frente a mesa de instrumental de quirofano", "animo": "serio, pasa a sonrisa de complicidad", "apertura": "seco", "salida": "seco"},
+    {"t0": 5.53, "t1": 8.7, "quien": "broll", "composicion": "split_h", "costura": 0.53, "caja": null, "medio": "video", "bn": false, "tipo_imagen": "render_3d", "estilo": "medico", "desc": "arriba close-up de mano pegando un parche detras de la oreja de un hombre; abajo corte anatomico del oido con nervio naranja inflamado que pasa a verde sano hacia ~7,9 s; union difuminada", "apertura": "seco", "salida": "seco"},
+    {"t0": 8.7, "t1": 11.87, "quien": "broll", "composicion": "full", "costura": null, "caja": null, "medio": "video", "bn": false, "tipo_imagen": "render_3d", "estilo": "medico", "desc": "cabeza humana translucida de perfil con cerebro y nervio auditivo rojo; parche redondo en el cuello y particulas de colores subiendo hacia el oido", "apertura": "seco", "salida": "seco"},
+    {"t0": 11.87, "t1": 15.03, "quien": "broll", "composicion": "full", "costura": null, "caja": null, "medio": "video", "bn": false, "tipo_imagen": "persona", "desc": "hombre mayor durmiendo de costado sobre la almohada, luz calida lateral, cuarto oscuro", "mirada_a_camara": false, "orientacion": "no_mira_a_camara", "postura": "acostado, close-up de cara", "animo": "sereno, dormido", "apertura": "seco", "salida": "seco"},
+    {"t0": 15.03, "t1": 19.1, "quien": "broll", "composicion": "full", "costura": null, "caja": null, "medio": "video", "bn": false, "tipo_imagen": "persona", "desc": "hombre con polo azul oscuro camina hacia camara por sendero de jardin florido; baja la vista ~16 s y mira arriba ~18 s", "mirada_a_camara": true, "orientacion": "frente", "postura": "de pie caminando, plano medio", "animo": "feliz, relajado", "apertura": "seco", "salida": "seco"},
+    {"t0": 19.1, "t1": 23.17, "quien": "broll", "composicion": "full", "costura": null, "caja": null, "medio": "video", "bn": false, "tipo_imagen": "persona", "desc": "el mismo hombre en un living sostiene un parche en una mano y el sobre Tinicalm en la otra frente a camara; en ~22 s sube el parche", "mirada_a_camara": true, "orientacion": "frente", "postura": "de pie, plano medio-corto, frente a vitrina de madera y cortina", "animo": "muy feliz, sonrisa amplia", "apertura": "seco", "salida": "seco"},
+    {"t0": 23.17, "t1": 30.9, "quien": "placa", "composicion": "full", "costura": null, "caja": null, "medio": "animada", "bn": false, "tipo_imagen": "placa", "desc": "endcard animada: bosque con luz, sobre Tinicalm y parche sobre musgo; entran titulo dorado «Recupera tu silencio» (~23,6 s, grande y bajo, sube y se achica hasta ~25,7), lista con checks Garantia de 30 dias / Compra 2 unidades y llevate la tercera gratis / Envio gratis (~25,7-27,2), boton «Pidelo en Floravance.com» (~27,2), pastilla «Haz clic en el boton de MAS INFORMACION» con mano que toca (~28,3, crece y ondas de toque ~30)", "apertura": "seco"}
+  ],
+  "transiciones": [],
+  "overlays": [
+    {"t0": 0.0, "t1": 3.1, "tipo": "cartel", "texto": "Si sufres de Pitidos en el oído presta atención...", "caja": [0.07, 0.19, 0.93, 0.29], "nota": "blanco, Poppins negrita con contorno negro, sin caja, 2 lineas centradas, y_centro ~0.24; frase propia que cambia por plano; no hay voz en el audio (ver no_determinado)"},
+    {"t0": 3.1, "t1": 5.53, "tipo": "cartel", "texto": "Un parche qué se colocá detrás de la oreja", "caja": [0.07, 0.19, 0.93, 0.29], "nota": "mismo estilo, y_centro ~0.24; ortografia tal cual se ve"},
+    {"t0": 5.53, "t1": 8.7, "tipo": "cartel", "texto": "Aplicación transdermica", "caja": [0.04, 0.37, 0.96, 0.43], "nota": "mismo estilo, 1 linea, y_centro ~0.40: sobre la foto de la mano/cuello, arriba de la costura (0.53), no la cruza"},
+    {"t0": 8.7, "t1": 11.87, "tipo": "cartel", "texto": "Actua directamente en el nervio auditivo", "caja": [0.07, 0.19, 0.93, 0.29], "nota": "mismo estilo, y_centro ~0.24 (sobre la cabeza del render)"},
+    {"t0": 11.87, "t1": 15.03, "tipo": "cartel", "texto": "¿Te imaginas todas tus noches en silencio?", "caja": [0.07, 0.19, 0.93, 0.29], "nota": "mismo estilo, y_centro ~0.24 (arriba de la cara)"},
+    {"t0": 15.03, "t1": 19.1, "tipo": "cartel", "texto": "VOLVER A ESCUCHAR EL SILENCIO", "caja": [0.07, 0.19, 0.93, 0.29], "nota": "mismo estilo pero en MAYUSCULAS, y_centro ~0.24 (arriba de la cabeza)"},
+    {"t0": 19.1, "t1": 23.17, "tipo": "cartel", "texto": "Haz click en el botón de MÁS INFORMACIÓN y consigue el tuyo", "caja": [0.06, 0.64, 0.94, 0.76], "nota": "mismo estilo, 3 lineas, y_centro ~0.69, sobre el torso/camisa y el sobre; la cara queda libre"}
+  ],
+  "subtitulo": {
+    "hay": false,
+    "estilo": null,
+    "color_caja": null,
+    "mayusculas": false,
+    "karaoke": false,
+    "y_centro": null,
+    "altura_fija": null,
+    "nota": "No hay subtitulo: el audio no trae voz (Whisper medium CPU devuelve sólo alucinaciones tipo «No es el momento para la música»; audio continuo = musica). Todo el texto quemado es cartel (frase propia que cambia por plano), no transcribe nada."
+  },
+  "endcard": {"t0": 23.17, "t1": 30.9, "estilo": "placa animada diseño grafico sobre foto de bosque", "textos": ["Recupera tu silencio", "Garantía de 30 días", "Compra 2 unidades y llévate la tercera gratis", "Envío gratis", "Pídelo en Floravance.com", "Haz clic en el botón de MÁS INFORMACIÓN"]},
+  "musica": null,
+  "estructura": {"broll_hasta_s": 23.17, "pct_persona_sola": 0.0},
+  "no_determinado": [
+    "audio: no se detecta voz (Whisper medium CPU: sólo alucinaciones); por eso todo el texto se tomo como cartel y no como subtitulo. Si la version final lleva VO, esos textos serian subtitulos",
+    "plano 5,53-8.7: si la costura difuminada (y~0.53) es una sola imagen animada o dos capas (se tomo split_h)",
+    "si el medico (planos 1-2) y el hombre (planos 6-7) hablan: boca cerrada o sonrisa sin lipsync apreciable; se tomaron como b-roll",
+    "musica: no se evaluo"
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "md": "guiones/R27-MIERCOLES/mentra-r27-miercoles-12.md",
+  "out": "C:/Users/user/Downloads/R27-MIERCOLES-guiones.pdf",
+  "titulo": "MENTRA LABS — R27 · MIÉRCOLES",
+  "subtitulo": "Renovación de <b>búsqueda de público</b>: <b>10 creativos con público + 2 videos pizarrón</b>. Los 12 editados y entregados en <font name='PopSB'>FINAL CLAUDE/</font>.<br/>Villano único: al oído le llega menos sangre y esas células mandan una señal fantasma. Héroe: <b>Ginkgo</b>. Formato: gotas sublinguales.",
+  "intro": "• <b>10 públicos nuevos</b>, uno por creativo, todos dentro del universo tinnitus — incluye 3 de audiencia tibia (carrito/web) y 2 compradores que no son el usuario (la hija, la compañera de guardia).<br/>• <b>CTA sutil, corto y distinto en cada pieza</b>: se cayó el bloque enumerado “plan de 90 días + envío gratis + 60 de garantía + link”, que venía calcado en las 4 renovaciones anteriores.<br/>• <b>Hooks ≤7 palabras</b> y con contexto: se tiene que entender de qué habla sin nada más en pantalla.<br/>• <b>2 pizarrones</b> con el formato del ref (pizarra verde, marcador, solo la mano, cámara fija, VO nativo).",
+  "creativos": [
+    {
+      "n": 1,
+      "publico": "Mujer 41 · busca el síntoma de madrugada",
+      "formato": "UGC talking-head · confesional nocturno",
+      "dur": "34,4 s",
+      "subs": "estáticos",
+      "hook": "De madrugada busqué qué era ese pitido.",
+      "archivo": "mentra_ugc_r27-c1_madrugada41"
+    },
+    {
+      "n": 2,
+      "publico": "Hombre 43 · desconfía de comprar salud online",
+      "formato": "UGC talking-head · objeción de canal",
+      "dur": "38,1 s",
+      "subs": "estáticos",
+      "hook": "Nunca compré nada de salud por internet.",
+      "archivo": "mentra_ugc_r27-c2_desconfia43"
+    },
+    {
+      "n": 3,
+      "publico": "Hombre 57 · esperaba stock",
+      "formato": "UGC talking-head · escasez real",
+      "dur": "39,8 s",
+      "subs": "karaoke",
+      "hook": "Volvió el gotero para el pitido.",
+      "archivo": "mentra_ugc_r27-c3_stock57"
+    },
+    {
+      "n": 4,
+      "publico": "— sin público (entra por el problema)",
+      "formato": "Faceless PIZARRÓN · VO hombre",
+      "dur": "46,1 s",
+      "subs": "est. mv470",
+      "hook": "Ese pitido tiene una razón concreta.",
+      "archivo": "mentra_pizarron_r27-c4_tinnitus"
+    },
+    {
+      "n": 5,
+      "publico": "— sin público (réplica del ref)",
+      "formato": "Faceless PIZARRÓN · VO hombre",
+      "dur": "44,7 s",
+      "subs": "est. mv470",
+      "hook": "El Ginkgo, el más comprado del mundo.",
+      "archivo": "mentra_pizarron_r27-c5_replica-ref"
+    },
+    {
+      "n": 6,
+      "publico": "Mujer 52 · perimenopausia",
+      "formato": "Dualcast · VO hija",
+      "dur": "40,1 s",
+      "subs": "estáticos",
+      "hook": "Empezó justo con los calores.",
+      "archivo": "mentra_dualcast_r27-c6_perimenopausia52"
+    },
+    {
+      "n": 7,
+      "publico": "Hombre 36 · auriculares todo el día",
+      "formato": "UGC talking-head · confesional",
+      "dur": "37,5 s",
+      "subs": "karaoke",
+      "hook": "Tengo treinta y seis y ya me pita.",
+      "archivo": "mentra_ugc_r27-c7_auriculares36"
+    },
+    {
+      "n": 8,
+      "publico": "Hombre 47 · ex-músico",
+      "formato": "Dualcast podcast · VO mujer",
+      "dur": "38,8 s",
+      "subs": "estáticos",
+      "hook": "Toqué veinte años sin protección.",
+      "archivo": "mentra_dualcast_r27-c8_exmusico47"
+    },
+    {
+      "n": 9,
+      "publico": "Mujer 49 · docente",
+      "formato": "UGC talking-head · autoridad cercana",
+      "dur": "40,0 s",
+      "subs": "estáticos",
+      "hook": "Treinta chicos gritando, todos los días.",
+      "archivo": "mentra_ugc_r27-c9_docente49"
+    },
+    {
+      "n": 10,
+      "publico": "Mujer 45 · enfermera de guardia",
+      "formato": "UGC unboxing",
+      "dur": "39,0 s",
+      "subs": "karaoke",
+      "hook": "Me lo mandó una compañera de guardia.",
+      "archivo": "mentra_unboxing_r27-c10_enfermera45"
+    },
+    {
+      "n": 11,
+      "publico": "Mujer 34 · compra para el padre",
+      "formato": "UGC testimonial · comprador ≠ usuario",
+      "dur": "38,5 s",
+      "subs": "estáticos",
+      "hook": "Mi viejo me contestaba cualquier cosa.",
+      "archivo": "mentra_ugc_r27-c11_hija34"
+    },
+    {
+      "n": 12,
+      "publico": "Mujer 66 · jubilada que se aísla",
+      "formato": "UGC talking-head · emocional",
+      "dur": "39,5 s",
+      "subs": "estáticos",
+      "hook": "Dejé de ir a los cumpleaños.",
+      "archivo": "mentra_ugc_r27-c12_jubilada66"
+    }
+  ],
+  "notas": [
+    [
+      "Pizarrones (4 y 5)",
+      "Se editan <b>sin b-roll encima</b> — solo los 7 a-rolls, uno por bloque. <b>Sí llevan subtítulos</b>, pero a <b>MarginV 470</b> en vez de 520: con 520 el sub caía sobre la última fila y el remate; 470 lo baja 50 px y es el piso posible (el safe zone de IG termina en 1460). Cámara fija en los 7 clips; el grafismo viene resuelto en la imagen de Nanobanana y la mano solo señala."
+    ],
+    [
+      "El 5 es réplica del ref",
+      "Estructura calcada del video de referencia: pizarra de marca (hook) · 3 filas · 3 filas · 2 filas + remate · mapa conceptual · producto · vuelta al bookend. Es la única pieza que enumera los activos y que usa filas síntoma → activo, porque la pizarra es el objeto visual que lo sostiene."
+    ],
+    [
+      "B-roll de los 10 con público",
+      "53 clips del banco, <b>cero repetidos entre los 12</b> (ledger r27). Los 7 clips a medida de los creativos 1-3 (POV celular, carrito, frasco, gotas) quedaron copiados al banco en _EXCLUSIVOS/r27-."
+    ],
+    [
+      "Karaoke en 3 de 12",
+      "Los más dinámicos (3, 7 y 10) con resalte naranja en MarginV 470; el resto estáticos en 520; los 2 pizarrones estáticos pero en 470 por la altura del contenido de la pizarra."
+    ],
+    [
+      "Dos frames a pulir en el 5",
+      "En la pizarra de 3 filas y en el mapa conceptual el sub todavía roza el borde de la última línea. No hay más margen hacia abajo: la palanca es pedirle a Nanobanana que <b>deje libre el 20% inferior</b> de la pizarra (es lo que hace el ref) y regenerar solo esas dos imágenes."
+    ],
+    [
+      "Un desvío a revisar",
+      "Los <b>dos pizarrones quedaron con voz en off masculina</b> (F0 ≈150 Hz en los dos). La regla del par pide uno de cada género — el 4 estaba escrito para VO mujer 50. Se puede regenerar el VO del 4 en voz femenina sin tocar las pizarras."
+    ]
+  ]
+}

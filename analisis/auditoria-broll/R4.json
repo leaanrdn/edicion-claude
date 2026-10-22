@@ -1,0 +1,3178 @@
+{
+ "filas": [
+  {
+   "id": "R4-MADRE-ad1-10.20",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad1",
+   "t0": 10.2,
+   "t1": 13.067,
+   "modo": "split",
+   "clip": "aislamiento/ugc/Plano_detalle_de_dos_1783417430237.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "que en la mesa no escucha lo que le dicen que",
+   "oracion": "está todo bien pero vos sabes de que se queja todos los días del pitido que en la mesa no escucha lo que le dicen que se duerme con la tele prendida para taparlo y seguro ya le dijeron que se acostumbre así que dejó de contarlo pero este año regalale",
+   "sistema": {
+    "descripcion": "Una familia comparte una cena en una mesa rústica, con el primer plano enfocado en una mano con uñas azules usando un tenedor para comer pollo de su plato.",
+    "sirve_para": [
+     "Volver a disfrutar de las cenas familiares sin el zumbido constante en los oídos.",
+     "Recuperar la concentración y la paz durante los momentos con tus seres queridos.",
+     "Disfrutar de las conversaciones claras en la mesa sin perderse de nada."
+    ],
+    "estilo": "acting",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 0.0,
+    "texto_visible": "",
+    "es_endcard": null,
+    "modelo": "gemini-3.5-flash"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad1-10.20.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad1-13.07",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad1",
+   "t0": 13.067,
+   "t1": 15.567,
+   "modo": "split",
+   "clip": "otros/varios/r69-ad1_thumb-presses-remote-and-tv.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "se duerme con la tele prendida para taparlo",
+   "oracion": "todo bien pero vos sabes de que se queja todos los días del pitido que en la mesa no escucha lo que le dicen que se duerme con la tele prendida para taparlo y seguro ya le dijeron que se acostumbre así que dejó de contarlo pero este año regalale algo que de verdad necesita mientras un gotero",
+   "sistema": {
+    "descripcion": "una mano sostiene un control remoto apuntando hacia un televisor que cambia de contenido en una sala de estar",
+    "sirve_para": [
+     "controlando el entretenimiento en casa",
+     "fallos en la señal de televisión",
+     "usando el mando a distancia"
+    ],
+    "estilo": "producto-real",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 0.62,
+    "frac_cara": 0.0,
+    "texto_visible": "NEWS",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad1-13.07.jpg",
+   "corregido_0710": {
+    "malo": "alivio/ugc/ugc_iphone_shot_Un_1783477140751.mp4",
+    "reemplazo": "otros/varios/r69-ad1_thumb-presses-remote-and-tv.mp4",
+    "nota": "SIN persona; descripcion indice: taza de cafe caliente humeando sobre mesa rustica junto a un termo azul y una ventana iluminada; un solo plano de 4 s (calma/silencio)"
+   }
+  },
+  {
+   "id": "R4-MADRE-ad1-23.20",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad1",
+   "t0": 23.2,
+   "t1": 24.367,
+   "modo": "full",
+   "clip": "oido/circulacion/producto_mesa.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "un gotero zulingual",
+   "oracion": "para taparlo y seguro ya le dijeron que se acostumbre así que dejó de contarlo pero este año regalale algo que de verdad necesita mientras un gotero zulingual que ayuda a bajar la intensidad del zumbido más de 5000 personas ya lo usan vas a quedar como el mejor de todos si vos",
+   "sistema": {
+    "descripcion": "Una mano toma un frasco gotero de suplemento líquido Mentra Labs que se encuentra sobre una caja de cartón en un depósito.",
+    "sirve_para": [
+     "Presentamos Mentra Labs, tu aliado diario para la claridad mental.",
+     "Elaborado y despachado con los más altos estándares directamente a tu hogar.",
+     "Llevá tu rendimiento al siguiente nivel con nuestro suplemento natural."
+    ],
+    "estilo": "producto-real",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 0.78,
+    "frac_cara": 0.0,
+    "texto_visible": "MENTRA LABS SUPLEMENTO ALIMENTARIO LÍQUIDO ENFOQUE CLARIDAD RENDIMIENTO 60 ml INDUSTRIA ARGENTINA",
+    "es_endcard": null,
+    "modelo": "gemini-3.5-flash"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad1-23.20.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad1-24.37",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad1",
+   "t0": 24.367,
+   "t1": 26.367,
+   "modo": "verde",
+   "clip": "frasco/real/r71-ad3_man-holds-mentra-bottle-laughing.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "que ayuda a bajar la intensidad del zumbido",
+   "oracion": "seguro ya le dijeron que se acostumbre así que dejó de contarlo pero este año regalale algo que de verdad necesita mientras un gotero zulingual que ayuda a bajar la intensidad del zumbido más de 5000 personas ya lo usan vas a quedar como el mejor de todos si vos le regalas lo mismo de siempre el lunes",
+   "sistema": {
+    "descripcion": "Un hombre mayor con una camiseta azul sostiene y muestra un pequeño frasco de color marrón con un gotero en su sala de estar.",
+    "sirve_para": [
+     "Testimonio de un cliente satisfecho con un producto de bienestar.",
+     "Promoción de un suplemento natural mediante un usuario real.",
+     "Mostrar la felicidad y el bienestar que aporta el producto."
+    ],
+    "estilo": "selfie",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 0.96,
+    "texto_visible": "MENTRA",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad1-24.37.jpg",
+   "corregido_0710": {
+    "malo": "frasco/real/r69-c2_man-handing-out-mentra-bottles.mp4",
+    "reemplazo": "frasco/real/r71-ad3_man-holds-mentra-bottle-laughing.mp4",
+    "nota": ""
+   }
+  },
+  {
+   "id": "R4-MADRE-ad1-26.33",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad1",
+   "t0": 26.333,
+   "t1": 28.467,
+   "modo": "verde",
+   "clip": "otros/varios/r68-ad3_thumb-scrolls-through-comments.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "más de 5000 personas ya lo usan",
+   "oracion": "que dejó de contarlo pero este año regalale algo que de verdad necesita mientras un gotero zulingual que ayuda a bajar la intensidad del zumbido más de 5000 personas ya lo usan vas a quedar como el mejor de todos si vos le regalas lo mismo de siempre el lunes va a seguir con el mismo pitido",
+   "sistema": {
+    "descripcion": "una mano sostiene un teléfono inteligente y desliza el pulgar hacia arriba para navegar por una sección de comentarios en una habitación con luz tenue",
+    "sirve_para": [
+     "Pasando horas en las redes sociales",
+     "Leyendo la opinión de los demás",
+     "La adicción al contenido digital"
+    ],
+    "estilo": "producto-real",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 0.0,
+    "texto_visible": "COMMENTS 100",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad1-26.33.jpg",
+   "corregido_0710": {
+    "malo": "frasco/real/r69-c2_man-handing-out-mentra-bottles.mp4",
+    "reemplazo": "otros/varios/r68-ad3_thumb-scrolls-through-comments.mp4",
+    "nota": ""
+   }
+  },
+  {
+   "id": "R4-MADRE-ad1-28.47",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad1",
+   "t0": 28.467,
+   "t1": 30.567,
+   "modo": "verde",
+   "clip": "aislamiento/ugc/adulto-mayor__Woman_nodding_without_changing_e…_202608280021.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "usan vas a quedar como el mejor de todos",
+   "oracion": "año regalale algo que de verdad necesita mientras un gotero zulingual que ayuda a bajar la intensidad del zumbido más de 5000 personas ya lo usan vas a quedar como el mejor de todos si vos le regalas lo mismo de siempre el lunes va a seguir con el mismo pitido por el día de la madre tienes 2",
+   "sistema": {
+    "descripcion": "Una mujer mayor está sentada en un sillón dentro de su casa, sonriendo con tranquilidad y mirando hacia un costado.",
+    "sirve_para": [
+     "Mostrar el alivio y la paz mental que genera el fin de los zumbidos en el oído.",
+     "Ilustrar el testimonio visual de una clienta satisfecha con el tratamiento.",
+     "Transmitir serenidad y bienestar en el hogar durante la vejez."
+    ],
+    "estilo": "acting",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 1.0,
+    "texto_visible": "",
+    "es_endcard": null,
+    "modelo": "gemini-3.5-flash"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad1-28.47.jpg",
+   "corregido_0710": {
+    "malo": "frasco/real/r69-c2_man-handing-out-mentra-bottles.mp4",
+    "reemplazo": "aislamiento/ugc/adulto-mayor__Woman_nodding_without_changing_e…_202608280021.mp4",
+    "nota": ""
+   }
+  },
+  {
+   "id": "R4-MADRE-ad1-34.67",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad1",
+   "t0": 34.667,
+   "t1": 36.167,
+   "modo": "full",
+   "clip": "frasco/real/r68-ad3_mentra-bottle-rotates-slowly.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "por el día de la madre tienes",
+   "oracion": "vas a quedar como el mejor de todos si vos le regalas lo mismo de siempre el lunes va a seguir con el mismo pitido por el día de la madre tienes 2 por 1 con envío gratis uno para ella y otro para quien lo necesite 60 días de garantía si no notas que el zumbido",
+   "sistema": {
+    "descripcion": "Un frasco de vidrio ámbar con gotero es mostrado mediante un movimiento de cámara orbital sobre una superficie de mármol.",
+    "sirve_para": [
+     "Demostración de producto para e-commerce",
+     "Anuncio de suplementos naturales",
+     "Video promocional de marca de bienestar"
+    ],
+    "estilo": "producto-real",
+    "real_o_3d": null,
+    "hay_persona": false,
+    "frac_persona": 0.0,
+    "frac_cara": 0.0,
+    "texto_visible": "MENTRA LABS SUPLEMENTO ALIMENTARIO LÍQUIDO OÍDOS EQUILIBRIO DESCANSO 60 ml INDUSTRIA ARGENTINA",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad1-34.67.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad1-40.23",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad1",
+   "t0": 40.233,
+   "t1": 44.1,
+   "modo": "verde",
+   "clip": "frasco/real/r66-c3_camera-pushes-in-on-bottle.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "60 días de garantía si no notas que el zumbido bajó",
+   "oracion": "el mismo pitido por el día de la madre tienes 2 por 1 con envío gratis uno para ella y otro para quien lo necesite 60 días de garantía si no notas que el zumbido bajó te devolvemos todo el dinero",
+   "sistema": {
+    "descripcion": "Un gotero deja caer una gota de líquido rosado dentro de un frasco de vidrio ámbar de Mentra Labs.",
+    "sirve_para": [
+     "Mostrar la consistencia del suplemento líquido.",
+     "Anuncio de producto de bienestar y equilibrio.",
+     "Demostración de la dosificación del producto."
+    ],
+    "estilo": "producto-real",
+    "real_o_3d": null,
+    "hay_persona": false,
+    "frac_persona": 0.0,
+    "frac_cara": 0.0,
+    "texto_visible": "MENTRA LABS SUPLEMENTO ALIMENTARIO LÍQUIDO OÍDOS EQUILIBRIO DESCANSO 60 ml INDUSTRIA ARGENTINA",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad1-40.23.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad1-4.33-viejo",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad1",
+   "t0": 4.333,
+   "t1": 6.667,
+   "modo": null,
+   "clip": "frasco/unboxing/Plano_detalle_de_las_1783417794571.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "flores, perfume, está todo bien",
+   "oracion": "Este año no le regales a tu mamá lo mismo de siempre si tienes un bio en el oído flores, perfume, está todo bien pero vos sabes de que se queja todos los días del pitido que en la mesa no escucha lo que le dicen que se duerme",
+   "sistema": {
+    "descripcion": "Un profesional con guantes azules sostiene y presenta una caja negra con el logo dorado de Mentra Labs sobre una mesa blanca.",
+    "sirve_para": [
+     "Presentar el empaque premium del tratamiento para el tinnitus.",
+     "Ilustrar el respaldo médico o profesional de Mentra Labs.",
+     "Mostrar el momento de la entrega o consulta con el especialista."
+    ],
+    "estilo": "producto-real",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 0.4,
+    "frac_cara": 0.0,
+    "texto_visible": "MENTRA LABS",
+    "es_endcard": null,
+    "modelo": "gemini-3.5-flash"
+   },
+   "estado": "reemplazado",
+   "frame": null,
+   "corregido_0710": {
+    "malo": "frasco/unboxing/Plano_detalle_de_las_1783417794571.mp4",
+    "reemplazo": null,
+    "nota": "SUSTITUTO declarado: el banco no tiene flores ni perfume (caja de regalo Mentra presentada)"
+   }
+  },
+  {
+   "id": "R4-MADRE-ad1-15.57-viejo",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad1",
+   "t0": 15.567,
+   "t1": 19.567,
+   "modo": null,
+   "clip": "alivio/ugc/ugc_iphone_shot_Un_1783477140751.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "taparlo y seguro ya le dijeron que se acostumbre así que dejó de contarlo",
+   "oracion": "se queja todos los días del pitido que en la mesa no escucha lo que le dicen que se duerme con la tele prendida para taparlo y seguro ya le dijeron que se acostumbre así que dejó de contarlo pero este año regalale algo que de verdad necesita mientras un gotero zulingual que ayuda a bajar la intensidad del zumbido más de 5000 personas",
+   "sistema": {
+    "descripcion": "Una taza de café caliente humeando sobre una mesa rústica de madera junto a un termo azul y una ventana iluminada por el sol.",
+    "sirve_para": [
+     "Disfruta de tus mañanas con el silencio que te mereces.",
+     "¿El pitido en tu oído no te deja disfrutar de un café tranquilo?",
+     "Imagina empezar el día en completa paz, sin zumbidos molestos."
+    ],
+    "estilo": "escena-sin-persona",
+    "real_o_3d": null,
+    "hay_persona": false,
+    "frac_persona": 0.0,
+    "frac_cara": 0.0,
+    "texto_visible": "Hydro Flask",
+    "es_endcard": null,
+    "modelo": "gemini-3.5-flash"
+   },
+   "estado": "reemplazado",
+   "frame": null,
+   "corregido_0710": {
+    "malo": "alivio/ugc/ugc_iphone_shot_Un_1783477140751.mp4",
+    "reemplazo": "otros/varios/r69-ad1_thumb-presses-remote-and-tv.mp4",
+    "nota": "SIN persona; descripcion indice: taza de cafe caliente humeando sobre mesa rustica junto a un termo azul y una ventana iluminada; un solo plano de 4 s (calma/silencio)"
+   }
+  },
+  {
+   "id": "R4-MADRE-ad1-26.37-viejo",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad1",
+   "t0": 26.367,
+   "t1": 28.467,
+   "modo": null,
+   "clip": "frasco/real/r69-c2_man-handing-out-mentra-bottles.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "más de 5000 personas ya lo usan",
+   "oracion": "que dejó de contarlo pero este año regalale algo que de verdad necesita mientras un gotero zulingual que ayuda a bajar la intensidad del zumbido más de 5000 personas ya lo usan vas a quedar como el mejor de todos si vos le regalas lo mismo de siempre el lunes va a seguir con el mismo pitido",
+   "sistema": {
+    "descripcion": "Un hombre mayor con traje celebra con un grupo de trabajadores en un almacén mientras sostienen frascos con goteros.",
+    "sirve_para": [
+     "El éxito de nuestro producto es un logro de todo el equipo.",
+     "Celebrando el lanzamiento de nuestra nueva línea de productos.",
+     "Nuestro equipo trabaja con pasión por la excelencia."
+    ],
+    "estilo": "acting",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 0.48,
+    "texto_visible": "MENTRA",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "reemplazado",
+   "frame": null,
+   "corregido_0710": {
+    "malo": "frasco/real/r69-c2_man-handing-out-mentra-bottles.mp4",
+    "reemplazo": "otros/varios/r68-ad3_thumb-scrolls-through-comments.mp4",
+    "nota": ""
+   }
+  },
+  {
+   "id": "R4-MADRE-ad2-4.37",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad2",
+   "t0": 4.367,
+   "t1": 6.9,
+   "modo": "full",
+   "clip": "frasco/real/r65-ad1_frasco-mesa-luz.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "y hoy está 2 por 1 por el día de la madre",
+   "oracion": "te doy tres razones por las que Mentra te puede bajar el zumbido en el oído y hoy está 2 por 1 por el día de la madre La primera razón, se toma debajo de la lengua así entra directo a la sangre y que no se pierde en el estómago como las",
+   "sistema": {
+    "descripcion": "Un frasco de suplemento líquido de Mentra Labs descansa estático sobre una superficie de madera con una lámpara de luz cálida al fondo.",
+    "sirve_para": [
+     "Presentación estética del producto Mentra Labs.",
+     "Ilustrar un momento de bienestar o rutina de cuidado personal.",
+     "Mostrar el empaque y la identidad visual de la marca."
+    ],
+    "estilo": "producto-real",
+    "real_o_3d": null,
+    "hay_persona": false,
+    "frac_persona": 0.0,
+    "frac_cara": 0.0,
+    "texto_visible": "M MENTRA LABS SUPLEMENTO ALIMENTARIO LÍQUIDO ENFOQUE CLARIDAD RENDIMIENTO 60 ml INDUSTRIA ARGENTINA",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad2-4.37.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad2-6.90",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad2",
+   "t0": 6.9,
+   "t1": 10.76,
+   "modo": "split",
+   "clip": "oido/circulacion/r66-c3_pink-particles-flow-into-vessels.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "La primera razón, se toma debajo de la lengua así entra directo a la",
+   "oracion": "razones por las que Mentra te puede bajar el zumbido en el oído y hoy está 2 por 1 por el día de la madre La primera razón, se toma debajo de la lengua así entra directo a la sangre y que no se pierde en el estómago como las cápsulas.",
+   "sistema": {
+    "descripcion": "una animación 3D médica que muestra patógenos rosados penetrando desde la lengua y la encía hacia el sistema vascular de la boca",
+    "sirve_para": [
+     "Explicar cómo una infección bucal puede pasar al torrente sanguíneo.",
+     "Ilustrar la propagación de bacterias o virus en el cuerpo humano.",
+     "Mostrar el mecanismo de invasión de patógenos en tejidos blandos."
+    ],
+    "estilo": "3d-limpio-esquema",
+    "real_o_3d": null,
+    "hay_persona": false,
+    "frac_persona": 0.4,
+    "frac_cara": 0.0,
+    "texto_visible": "",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad2-6.90.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad2-10.76",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad2",
+   "t0": 10.76,
+   "t1": 13.85,
+   "modo": "split",
+   "clip": "pastillas/genericas/r68-ad1_pill-dissolves-in-stomach.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "sangre y que no se pierde en el estómago como las cápsulas.",
+   "oracion": "hoy está 2 por 1 por el día de la madre La primera razón, se toma debajo de la lengua así entra directo a la sangre y que no se pierde en el estómago como las cápsulas.",
+   "sistema": {
+    "descripcion": "un modelo anatómico 3D del sistema digestivo muestra la expansión de partículas doradas brillantes y la presencia de cápsulas a través de los órganos abdominales",
+    "sirve_para": [
+     "explicar el proceso de absorción de un medicamento en el estómago",
+     "ilustrar la liberación de nutrientes en el sistema digestivo",
+     "representar visualmente la acción de un suplemento alimenticio"
+    ],
+    "estilo": "3d-limpio-esquema",
+    "real_o_3d": null,
+    "hay_persona": false,
+    "frac_persona": 0.09,
+    "frac_cara": 0.0,
+    "texto_visible": "",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad2-10.76.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad2-13.85",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad2",
+   "t0": 13.85,
+   "t1": 17.2,
+   "modo": "split",
+   "clip": "ingredientes/3d/NEW30_cinematic_A_ginkgo__1783830026673.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "La segunda, no ataca una sola cosa, son 7 activos,",
+   "oracion": "La segunda, no ataca una sola cosa, son 7 activos, melisa, ginkgo biloba, b6, b9, b12, vitamina c y selenio.",
+   "sistema": {
+    "descripcion": "Una hoja de ginkgo biloba dorada brilla sobre una superficie oscura y reflectante mientras asciende humo sutil a su alrededor y flotan íconos de documentos y libros brillantes al fondo.",
+    "sirve_para": [
+     "El ginkgo biloba es uno de los ingredientes naturales más estudiados para el alivio del tinnitus.",
+     "Nuestra fórmula combina la sabiduría de la naturaleza respaldada por la ciencia.",
+     "Descubre el poder de los extractos botánicos puros para silenciar los zumbidos."
+    ],
+    "estilo": "3d-dorado-cinematico",
+    "real_o_3d": null,
+    "hay_persona": false,
+    "frac_persona": 0.04,
+    "frac_cara": 0.0,
+    "texto_visible": "",
+    "es_endcard": null,
+    "modelo": "gemini-3.5-flash"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad2-13.85.jpg",
+   "corregido_0710": {
+    "malo": "ingredientes/3d/NEW33_cinematic_Extreme_c_1783832690103.mp4",
+    "reemplazo": "ingredientes/3d/NEW30_cinematic_A_ginkgo__1783830026673.mp4",
+    "nota": "REEMPLAZADO 07-10"
+   }
+  },
+  {
+   "id": "R4-MADRE-ad2-17.20",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad2",
+   "t0": 17.2,
+   "t1": 17.78,
+   "modo": "split",
+   "clip": "otros/varios/r69-ad1_hand-shows-lemon-balm-sprig.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "melisa,",
+   "oracion": "La segunda, no ataca una sola cosa, son 7 activos, melisa, ginkgo biloba, b6, b9, b12, vitamina c y selenio.",
+   "sistema": {
+    "descripcion": "una persona sostiene una rama de melisa con flores blancas en una cocina iluminada por el sol",
+    "sirve_para": [
+     "las propiedades relajantes de la melisa",
+     "cómo cultivar hierbas aromáticas en casa",
+     "la frescura de los ingredientes naturales"
+    ],
+    "estilo": "producto-real",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 0.0,
+    "texto_visible": "",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad2-17.20.jpg",
+   "corregido_0710": {
+    "malo": "ingredientes/3d/NEW33_cinematic_Extreme_c_1783832690103.mp4",
+    "reemplazo": "otros/varios/r69-ad1_hand-shows-lemon-balm-sprig.mp4",
+    "nota": "REEMPLAZADO 07-10"
+   }
+  },
+  {
+   "id": "R4-MADRE-ad2-17.78",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad2",
+   "t0": 17.78,
+   "t1": 20.02,
+   "modo": "split",
+   "clip": "ingredientes/real/r20-ginkgo_hoja_rocio.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "ginkgo biloba, b6, b9,",
+   "oracion": "La segunda, no ataca una sola cosa, son 7 activos, melisa, ginkgo biloba, b6, b9, b12, vitamina c y selenio.",
+   "sistema": {
+    "descripcion": "Una gota de agua cae, se desliza y gotea sobre una hoja de ginkgo biloba en un entorno natural boscoso.",
+    "sirve_para": [
+     "Descubre el poder del ginkgo biloba para calmar el zumbido en tus oídos.",
+     "Extractos naturales puros concentrados gota a gota.",
+     "Una solución herbal directa y efectiva para el tinnitus."
+    ],
+    "estilo": "escena-sin-persona",
+    "real_o_3d": null,
+    "hay_persona": false,
+    "frac_persona": 0.0,
+    "frac_cara": 0.0,
+    "texto_visible": "",
+    "es_endcard": null,
+    "modelo": "gemini-3.5-flash"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad2-17.78.jpg",
+   "corregido_0710": {
+    "malo": "ingredientes/3d/3d_digital_representation_Ginkgo_202606031832 (1).mp4",
+    "reemplazo": "ingredientes/real/r20-ginkgo_hoja_rocio.mp4",
+    "nota": "REEMPLAZADO 07-10"
+   }
+  },
+  {
+   "id": "R4-MADRE-ad2-20.02",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad2",
+   "t0": 20.02,
+   "t1": 22.5,
+   "modo": "split",
+   "clip": "otros/varios/r66-c3_s4.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "b12, vitamina c y selenio.",
+   "oracion": "La segunda, no ataca una sola cosa, son 7 activos, melisa, ginkgo biloba, b6, b9, b12, vitamina c y selenio.",
+   "sistema": {
+    "descripcion": "La cámara realiza un acercamiento constante hacia frascos de suplementos y pastillas sobre un mostrador, con una figura humana anatómica traslúcida al fondo.",
+    "sirve_para": [
+     "\"Entiende cómo funcionan los suplementos en tu organismo.\"",
+     "\"La ciencia de la nutrición avanzada para tu cuerpo.\"",
+     "\"Optimiza tu salud interna con nuestra nueva fórmula.\""
+    ],
+    "estilo": "3d-limpio-esquema",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 0.0,
+    "texto_visible": "SUPPLEMENT 1, SUPPLEMENT 2",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad2-20.02.jpg",
+   "corregido_0710": {
+    "malo": "ingredientes/3d/3d_digital_representation_Ginkgo_202606031832 (1).mp4",
+    "reemplazo": "otros/varios/r66-c3_s4.mp4",
+    "nota": "REEMPLAZADO 07-10"
+   }
+  },
+  {
+   "id": "R4-MADRE-ad2-22.47",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad2",
+   "t0": 22.4667,
+   "t1": 25.0,
+   "modo": "esquina",
+   "clip": "insomnio/ugc/r69-ad1_couple-sleeps-peacefully.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "baja la intensidad después dormís mejor y",
+   "oracion": "baja la intensidad después dormís mejor y con las semanas el pitido pierde el volumen.",
+   "sistema": {
+    "descripcion": "una pareja de adultos mayores duermen plácidamente en una cama con sábanas de color crema.",
+    "sirve_para": [
+     "El amor que perdura con el paso de los años",
+     "La importancia de un descanso reparador",
+     "Momentos de paz y tranquilidad en el hogar"
+    ],
+    "estilo": "acting",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 0.98,
+    "frac_cara": 0.85,
+    "texto_visible": "",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad2-22.47.jpg",
+   "corregido_0710": {
+    "malo": "alivio/ugc/she_glances_at_him_w_1783639420261.mp4",
+    "reemplazo": "insomnio/ugc/r69-ad1_couple-sleeps-peacefully.mp4",
+    "nota": "REEMPLAZADO 07-10 (antes alivio/ugc/she_glances_at_him_w_1783639420261; onda sonora 3D que se atenúa, sin persona; ss 3.0 x1.07)"
+   }
+  },
+  {
+   "id": "R4-MADRE-ad2-25.00",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad2",
+   "t0": 25.0,
+   "t1": 27.7667,
+   "modo": "esquina",
+   "clip": "alivio/3d/NEW32_cinematic_A_sound-w_1783830652567.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "y con las semanas el pitido pierde el volumen.",
+   "oracion": "baja la intensidad después dormís mejor y con las semanas el pitido pierde el volumen.",
+   "sistema": {
+    "descripcion": "Una onda sonora digital en 3D de color dorado vibra intensamente sobre un fondo oscuro y se va atenuando hacia el final.",
+    "sirve_para": [
+     "¿Sientes un pitido insoportable en el oído que no te deja dormir?",
+     "Así es como nuestro tratamiento apaga el zumbido de forma progresiva.",
+     "Imagina recuperar el silencio y la paz mental que tanto extrañas."
+    ],
+    "estilo": "3d-dorado-cinematico",
+    "real_o_3d": null,
+    "hay_persona": false,
+    "frac_persona": 0.0,
+    "frac_cara": 0.02,
+    "texto_visible": "",
+    "es_endcard": null,
+    "modelo": "gemini-3.5-flash"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad2-25.00.jpg",
+   "corregido_0710": {
+    "malo": "alivio/ugc/she_glances_at_him_w_1783639420261.mp4",
+    "reemplazo": "alivio/3d/NEW32_cinematic_A_sound-w_1783830652567.mp4",
+    "nota": "REEMPLAZADO 07-10 (antes alivio/ugc/she_glances_at_him_w_1783639420261; onda sonora 3D que se atenúa, sin persona; ss 3.0 x1.07)"
+   }
+  },
+  {
+   "id": "R4-MADRE-ad2-28.61",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad2",
+   "t0": 28.61,
+   "t1": 30.07,
+   "modo": "full",
+   "clip": "frasco/real/r68-ad3_hand-turns-mentra-bottle.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "lo probas sin riesgo",
+   "oracion": "La tercera lo probas sin riesgo 60 días de garantías y vos no notas que baja te vamos a devolver todo el dinero.",
+   "sistema": {
+    "descripcion": "Una persona sostiene un frasco de Mentra Labs frente a una ventana mientras abre el gotero con la otra mano.",
+    "sirve_para": [
+     "Mostrar el uso del producto Mentra Labs",
+     "Presentar el empaque en un entorno natural",
+     "Ilustrar una rutina de bienestar"
+    ],
+    "estilo": "producto-real",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 0.0,
+    "texto_visible": "M MENTRA LABS EQUILIBRIO DESCANSO 60 ml",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad2-28.61.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad2-34.87",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad2",
+   "t0": 34.867,
+   "t1": 38.65015,
+   "modo": "fondo",
+   "clip": "alivio/ugc/adulto-mayor__Persona_mayor_agilidad_mental_202606031848.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "A las dos semanas se nota al mes afloja y a los",
+   "oracion": "A las dos semanas se nota al mes afloja y a los 3 meses te preguntan qué haces de distinto más de 5000 personas ya lo usan y no es que te mentimos que lo elimina va",
+   "sistema": {
+    "descripcion": "Una mujer mayor con anteojos coloca con cuidado una pieza de dragón sobre un tablero de ajedrez en un ambiente cálido.",
+    "sirve_para": [
+     "No dejes que los molestos zumbidos arruinen tu concentración en lo que más disfrutas.",
+     "Recuperá el silencio y la paz mental para tus momentos de estrategia y ocio.",
+     "Un paso firme y sin distracciones de tinnitus hacia una vida más tranquila."
+    ],
+    "estilo": "acting",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 0.98,
+    "texto_visible": "1 2 3 4 5 A B C D E F",
+    "es_endcard": null,
+    "modelo": "gemini-3.5-flash"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad2-34.87.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad2-38.65",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad2",
+   "t0": 38.65015,
+   "t1": 42.4333,
+   "modo": "fondo",
+   "clip": "otros/varios/r69-c2_woman-chatting-with-grandchildren.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "los 3 meses te preguntan qué haces de distinto",
+   "oracion": "y a los 3 meses te preguntan qué haces de distinto más de 5000 personas ya lo usan y no es que te mentimos que lo elimina va a reducir el zumbido en el oído Hace",
+   "sistema": {
+    "descripcion": "Una mujer y dos niños se sientan en un sofá en una sala de estar, pasando de una conversación gestual a una risa colectiva.",
+    "sirve_para": [
+     "Ilustrar momentos de conexión y alegría familiar",
+     "Representar la felicidad en el hogar",
+     "Mostrar la importancia de compartir tiempo de calidad"
+    ],
+    "estilo": "acting",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 0.31,
+    "texto_visible": "",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad2-38.65.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad2-42.40",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad2",
+   "t0": 42.4,
+   "t1": 44.867,
+   "modo": "full",
+   "clip": "frasco/real/r70-ad1_man-raising-mentra-bottle.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "más de 5000 personas ya lo usan",
+   "oracion": "y a los 3 meses te preguntan qué haces de distinto más de 5000 personas ya lo usan y no es que te mentimos que lo elimina va a reducir el zumbido en el oído Hace años que cuidas de todos, este año",
+   "sistema": {
+    "descripcion": "un hombre mayor sostiene un frasco de Mentra hacia la cámara en una habitación con estanterías y plantas",
+    "sirve_para": [
+     "presentar un suplemento de bienestar",
+     "un testimonio de usuario sobre un producto",
+     "mostrar la marca Mentra en un entorno natural"
+    ],
+    "estilo": "selfie",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 1.0,
+    "texto_visible": "M MENTRA LABS ÓLEOS EQUILIBRIO DESCANSO 60 ml",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad2-42.40.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad2-48.70",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad2",
+   "t0": 48.7,
+   "t1": 52.333,
+   "modo": "esquina",
+   "clip": "frasco/real/r68-ad4_woman-raising-bottle.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "Hace años que cuidas de todos, este año regalate algo a vos,",
+   "oracion": "distinto más de 5000 personas ya lo usan y no es que te mentimos que lo elimina va a reducir el zumbido en el oído Hace años que cuidas de todos, este año regalate algo a vos, hoy están dos por uno con envío gratis hasta el día de hoy",
+   "sistema": {
+    "descripcion": "una mujer rubia con blusa floral sostiene un frasco de Mentra Labs frente a la cámara en un interior iluminado por luz natural",
+    "sirve_para": [
+     "Presentación de un producto de bienestar",
+     "Testimonio visual de un consumidor",
+     "Promoción de marca de suplementos"
+    ],
+    "estilo": "selfie",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 1.0,
+    "texto_visible": "MENTRA LABS, CBD, FULL SPECTRUM, 60 ml",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad2-48.70.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad2-52.30",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad2",
+   "t0": 52.3,
+   "t1": 54.51,
+   "modo": "full",
+   "clip": "frasco/real/r67-c1_hand-turns-bottle.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "hoy están dos por uno con envío gratis",
+   "oracion": "te mentimos que lo elimina va a reducir el zumbido en el oído Hace años que cuidas de todos, este año regalate algo a vos, hoy están dos por uno con envío gratis hasta el día de hoy",
+   "sistema": {
+    "descripcion": "una mujer de mediana edad sostiene un frasco de Mentra Labs frente a la cámara en un interior luminoso",
+    "sirve_para": [
+     "presentación de producto de bienestar",
+     "testimonio de usuario de suplementos",
+     "promoción de marca de salud natural"
+    ],
+    "estilo": "selfie",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 1.0,
+    "texto_visible": "M MENTRA LABS SUPLEMENTO REMEDIO CUERPO 01003 FOCO/RELAJO DESCANSO 60 ml",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad2-52.30.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad2-17.12-viejo",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad2",
+   "t0": 17.12,
+   "t1": 19.99,
+   "modo": null,
+   "clip": "ingredientes/3d/NEW33_cinematic_Extreme_c_1783832690103.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "melisa, ginkgo biloba, b6, b9,",
+   "oracion": "La segunda, no ataca una sola cosa, son 7 activos, melisa, ginkgo biloba, b6, b9, b12, vitamina c y selenio.",
+   "sistema": {
+    "descripcion": "Animación de transición que muestra una hoja de ginkgo biloba transformándose en el sistema vascular de un oído humano, junto a un frasco de gotero Mentra.",
+    "sirve_para": [
+     "¿Sabías que la estructura del ginkgo biloba es idéntica a los vasos de tu oído?",
+     "Mejora la microcirculación de tu oído interno de forma natural.",
+     "La solución definitiva para el zumbido constante."
+    ],
+    "estilo": "3d-dorado-cinematico",
+    "real_o_3d": null,
+    "hay_persona": false,
+    "frac_persona": 0.6,
+    "frac_cara": 0.0,
+    "texto_visible": "MENTRA GOTAS ORGANIC & NUTRITIONAL MEMORIA CLARIDAD ENERGIA 50 ml",
+    "es_endcard": null,
+    "modelo": "gemini-3.5-flash"
+   },
+   "estado": "reemplazado",
+   "frame": null,
+   "corregido_0710": {
+    "malo": "ingredientes/3d/NEW33_cinematic_Extreme_c_1783832690103.mp4",
+    "reemplazo": [
+     "ingredientes/3d/NEW30_cinematic_A_ginkgo__1783830026673.mp4",
+     "otros/varios/r69-ad1_hand-shows-lemon-balm-sprig.mp4",
+     "ingredientes/real/r20-ginkgo_hoja_rocio.mp4",
+     "otros/varios/r66-c3_s4.mp4"
+    ],
+    "nota": "REEMPLAZADO 07-10"
+   }
+  },
+  {
+   "id": "R4-MADRE-ad2-19.99-viejo",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad2",
+   "t0": 19.99,
+   "t1": 22.41,
+   "modo": null,
+   "clip": "ingredientes/3d/3d_digital_representation_Ginkgo_202606031832 (1).mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "b12, vitamina c y selenio.",
+   "oracion": "La segunda, no ataca una sola cosa, son 7 activos, melisa, ginkgo biloba, b6, b9, b12, vitamina c y selenio.",
+   "sistema": {
+    "descripcion": "Un render 3D cinemático de una rama de ginkgo biloba dorada con partículas brillantes flotando en un fondo oscuro, mientras la cámara se acerca lentamente y algunas hojas caen.",
+    "sirve_para": [
+     "El poder del Ginkgo Biloba concentrado para combatir el zumbido de oídos.",
+     "Ingredientes premium de origen natural seleccionados con la máxima pureza.",
+     "Mejora tu circulación interna y recupera el silencio que tanto deseas."
+    ],
+    "estilo": "3d-dorado-cinematico",
+    "real_o_3d": null,
+    "hay_persona": false,
+    "frac_persona": 0.5,
+    "frac_cara": 0.0,
+    "texto_visible": "",
+    "es_endcard": null,
+    "modelo": "gemini-3.5-flash"
+   },
+   "estado": "reemplazado",
+   "frame": null,
+   "corregido_0710": {
+    "malo": "ingredientes/3d/3d_digital_representation_Ginkgo_202606031832 (1).mp4",
+    "reemplazo": [
+     "ingredientes/real/r20-ginkgo_hoja_rocio.mp4",
+     "otros/varios/r66-c3_s4.mp4",
+     "insomnio/ugc/r69-ad1_couple-sleeps-peacefully.mp4"
+    ],
+    "nota": "REEMPLAZADO 07-10"
+   }
+  },
+  {
+   "id": "R4-MADRE-ad2-25.00-viejo",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad2",
+   "t0": 25.0,
+   "t1": 27.77,
+   "modo": null,
+   "clip": "alivio/ugc/she_glances_at_him_w_1783639420261.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "y con las semanas el pitido pierde el volumen.",
+   "oracion": "baja la intensidad después dormís mejor y con las semanas el pitido pierde el volumen.",
+   "sistema": {
+    "descripcion": "Una mujer y un hombre están sentados en sillones dentro de una sala de estar mirando hacia una ventana, hasta que la mujer gira su cabeza hacia el frente mostrando un gesto de molestia o agobio.",
+    "sirve_para": [
+     "Cuando el zumbido constante no te deja disfrutar de un momento de paz en el hogar.",
+     "¿Sientes que el tinnitus está empezando a desgastar tu paciencia y tus días?",
+     "Esa mirada de frustración cuando el pitido vuelve a aparecer de la nada."
+    ],
+    "estilo": "acting",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 0.11,
+    "texto_visible": "MENTRA",
+    "es_endcard": null,
+    "modelo": "gemini-3.5-flash"
+   },
+   "estado": "reemplazado",
+   "frame": null,
+   "corregido_0710": {
+    "malo": "alivio/ugc/she_glances_at_him_w_1783639420261.mp4",
+    "reemplazo": "alivio/3d/NEW32_cinematic_A_sound-w_1783830652567.mp4",
+    "nota": "REEMPLAZADO 07-10 (antes alivio/ugc/she_glances_at_him_w_1783639420261; onda sonora 3D que se atenúa, sin persona; ss 3.0 x1.07)"
+   }
+  },
+  {
+   "id": "R4-MADRE-ad3-4.57",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad3",
+   "t0": 4.567,
+   "t1": 6.033,
+   "modo": "full",
+   "clip": "frasco/3d/Push-in_on_bottle_lamp_dims_202608020633.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "Es un suplemento en gotas,",
+   "oracion": "Es un suplemento en gotas, 15 gotas a la mañana, 15 gotas a la noche, debajo de la lengua.",
+   "sistema": {
+    "descripcion": "Un frasco de Mentra Labs y un vaso de agua permanecen estáticos sobre una mesa de luz de madera en un dormitorio durante la noche.",
+    "sirve_para": [
+     "Dejalo en tu mesa de luz para recordar tu dosis antes de dormir.",
+     "Un hábito simple cada noche para combatir el zumbido en el oído.",
+     "Incorporalo a tu rutina nocturna junto a un vaso de agua."
+    ],
+    "estilo": "escena-sin-persona",
+    "real_o_3d": null,
+    "hay_persona": false,
+    "frac_persona": 0.0,
+    "frac_cara": 0.0,
+    "texto_visible": "MENTRA LABS ALIMENTO ALIMENTICIO LIQUIDO BIENESTAR CLARIDAD ENERGIA 60 ml INDUSTRIA ARGENTINA",
+    "es_endcard": null,
+    "modelo": "gemini-3.5-flash"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad3-4.57.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad3-8.63",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad3",
+   "t0": 8.633,
+   "t1": 10.467,
+   "modo": "full",
+   "clip": "oido/cerebro-nervio/3D_medical_visualization_brain_202606152136.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "debajo de la lengua. Sin",
+   "oracion": "Es un suplemento en gotas, 15 gotas a la mañana, 15 gotas a la noche, debajo de la lengua. Sin cafeína, sin azúcar, sin gluten y sin estimulantes.",
+   "sistema": {
+    "descripcion": "Animación 3D que muestra gotas azules en la lengua liberando energía que viaja por el sistema nervioso hasta el cerebro, logrando un equilibrio óptimo en un conteo regresivo.",
+    "sirve_para": [
+     "Mira cómo los ingredientes activos viajan directamente desde tu lengua hasta el cerebro.",
+     "Restaura el equilibrio óptimo de tu sistema nervioso en cuestión de segundos.",
+     "Alivio rápido, directo y científicamente diseñado para calmar los zumbidos."
+    ],
+    "estilo": "3d-limpio-esquema",
+    "real_o_3d": null,
+    "hay_persona": false,
+    "frac_persona": 0.97,
+    "frac_cara": 0.0,
+    "texto_visible": "3... 2... 1... 0... Optimal Balance",
+    "es_endcard": null,
+    "modelo": "gemini-3.5-flash"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad3-8.63.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad3-10.47",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad3",
+   "t0": 10.467,
+   "t1": 12.1,
+   "modo": "split",
+   "clip": "aislamiento/ugc/adulto-mayor__Plano_detalle_de_dos_1783416385743.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "cafeína, sin azúcar,",
+   "oracion": "Sin cafeína, sin azúcar, sin gluten y sin estimulantes.",
+   "sistema": {
+    "descripcion": "Las manos de una pareja de adultos mayores gesticulan y señalan una taza de café sobre una mesa de madera.",
+    "sirve_para": [
+     "Disfrutá de tus mañanas y charlas cotidianas sin zumbidos molestos.",
+     "Volvé a conectar con las personas que querés en los momentos simples.",
+     "Recuperá la tranquilidad y el silencio para escuchar lo que de verdad importa."
+    ],
+    "estilo": "acting",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 0.0,
+    "texto_visible": "",
+    "es_endcard": null,
+    "modelo": "gemini-3.5-flash"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad3-10.47.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad3-12.10",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad3",
+   "t0": 12.1,
+   "t1": 14.267,
+   "modo": "split",
+   "clip": "otros/varios/r67-c6_7asd.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "sin gluten y sin estimulantes. Si",
+   "oracion": "Sin cafeína, sin azúcar, sin gluten y sin estimulantes. Si tu mamá toma alguna medicación, que lo consulte con su médico antes de empezar.",
+   "sistema": {
+    "descripcion": "una mujer de mediana edad examina la etiqueta de un pequeño frasco ámbar con gotero en una cocina",
+    "sirve_para": [
+     "Conoce todos los ingredientes de MENTRA",
+     "La importancia de leer la etiqueta de tus productos",
+     "Un momento de cuidado personal en casa"
+    ],
+    "estilo": "producto-real",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 1.0,
+    "texto_visible": "MENTRA, 45 ml",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad3-12.10.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad3-14.27",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad3",
+   "t0": 14.267,
+   "t1": 16.267,
+   "modo": "split",
+   "clip": "pastillas/genericas/r69-c2_hand-tilts-rolling-pills.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "tu mamá toma alguna medicación,",
+   "oracion": "Si tu mamá toma alguna medicación, que lo consulte con su médico antes de empezar.",
+   "sistema": {
+    "descripcion": "una mano sostiene un montón de pastillas de colores, las aprieta en un puño y luego abre la palma dejando caer algunas sobre una mesa de madera",
+    "sirve_para": [
+     "ilustrar la adicción a los fármacos",
+     "representar la sobredosis de medicamentos",
+     "mostrar el peligro del consumo excesivo de pastillas"
+    ],
+    "estilo": "acting",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 0.0,
+    "texto_visible": "",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad3-14.27.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad3-16.27",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad3",
+   "t0": 16.267,
+   "t1": 18.667,
+   "modo": "split",
+   "clip": "medico/ugc/r68-ad3_doctor-explaining-to-patient.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "que lo consulte con su médico antes de empezar.",
+   "oracion": "Si tu mamá toma alguna medicación, que lo consulte con su médico antes de empezar.",
+   "sistema": {
+    "descripcion": "Un médico de edad avanzada con bata blanca explica un documento médico a una mujer en un consultorio.",
+    "sirve_para": [
+     "Explicación de un diagnóstico médico",
+     "Importancia de la comunicación médico-paciente",
+     "Uso de material visual en consultas de salud"
+    ],
+    "estilo": "acting",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 0.98,
+    "texto_visible": "",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad3-16.27.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad3-21.57",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad3",
+   "t0": 21.567,
+   "t1": 23.5,
+   "modo": "verde",
+   "clip": "otros/varios/r69-ad1_hands-lower-bouquet-toward-mortar.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "activos. Melisa, ginkgo biloba,",
+   "oracion": "Tiene 7 activos. Melisa, ginkgo biloba, B6, B9, B12, vitamina C y selenio.",
+   "sistema": {
+    "descripcion": "Unas manos colocan un manojo de hojas de ginkgo amarillas y menta verde dentro de un mortero de piedra sobre una encimera de madera.",
+    "sirve_para": [
+     "Preparación de remedios naturales artesanales",
+     "Estética de herbolaria y bienestar",
+     "Uso de ingredientes orgánicos en la cocina"
+    ],
+    "estilo": "producto-real",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 0.0,
+    "texto_visible": "Vitamix",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad3-21.57.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad3-23.50",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad3",
+   "t0": 23.5,
+   "t1": 25.633,
+   "modo": "verde",
+   "clip": "ingredientes/real/Hand_lifting_dried_ginkgo_leaves_202609082139 (2).mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "B6, B9, B12,",
+   "oracion": "Melisa, ginkgo biloba, B6, B9, B12, vitamina C y selenio.",
+   "sistema": {
+    "descripcion": "Una persona con guantes grises manipula un puñado de hojas de ginkgo secas sobre una bandeja de metal.",
+    "sirve_para": [
+     "Procesamiento de ingredientes botánicos para suplementos.",
+     "Preparación de extractos de ginkgo biloba.",
+     "Control de calidad en la industria de productos naturales."
+    ],
+    "estilo": "producto-real",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 0.38,
+    "frac_cara": 0.0,
+    "texto_visible": "",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad3-23.50.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad3-25.52",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad3",
+   "t0": 25.522333333333332,
+   "t1": 27.5,
+   "modo": "fondo",
+   "clip": "pastillas/genericas/r69-c2_capsule-dissolves-in-glowing-liquid.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "B12, vitamina C y selenio.",
+   "oracion": "Melisa, ginkgo biloba, B6, B9, B12, vitamina C y selenio.",
+   "sistema": {
+    "descripcion": "una cápsula cae en un líquido amarillo dentro de un entorno orgánico naranja, provocando una reacción de efervescencia con burbujas.",
+    "sirve_para": [
+     "Cómo actúa un medicamento en el sistema digestivo",
+     "Representación visual de la absorción de una cápsula",
+     "Explicación del proceso de efervescencia gástrica"
+    ],
+    "estilo": "3d-dorado-cinematico",
+    "real_o_3d": null,
+    "hay_persona": false,
+    "frac_persona": 0.1,
+    "frac_cara": 0.0,
+    "texto_visible": "",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad3-25.52.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad3-25.63",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad3",
+   "t0": 25.633,
+   "t1": 27.5,
+   "modo": "verde",
+   "clip": "ingredientes/3d/Vitaminas_3d_digital_representation_202606031831 (2).mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "vitamina C y selenio.",
+   "oracion": "Melisa, ginkgo biloba, B6, B9, B12, vitamina C y selenio.",
+   "sistema": {
+    "descripcion": "Varias cápsulas y gotas de color amarillo, rojo y blanco flotan en un fondo azul brillante.",
+    "sirve_para": [
+     "Promocionar un suplemento para el tinnitus.",
+     "Mostrar la composición de un producto natural.",
+     "Atraer la atención sobre la eficacia del gotero."
+    ],
+    "estilo": "3d-limpio-esquema",
+    "real_o_3d": "3d",
+    "hay_persona": false,
+    "frac_persona": 0.0,
+    "frac_cara": 0.0,
+    "texto_visible": "",
+    "es_endcard": false,
+    "modelo": "gemma-4-E4B-it local"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad3-25.63.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad3-29.87",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad3",
+   "t0": 29.867,
+   "t1": 32.0,
+   "modo": "verde",
+   "clip": "alivio/ugc/Woman_reading_on_sofa_202606031854 (1).mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "A las dos semanas se nota, al mesa",
+   "oracion": "A las dos semanas se nota, al mesa afloja y a los tres meses le preguntan que hacen de distinto.",
+   "sistema": {
+    "descripcion": "Una mujer madura lee un libro plácidamente sentada en el sofá de su sala de estar, iluminada por la luz cálida del atardecer.",
+    "sirve_para": [
+     "Ilustrar la tranquilidad de poder concentrarse en una buena lectura sin molestos pitidos en el oído.",
+     "Representar el bienestar y la paz mental que se recupera en el hogar.",
+     "Conectar con un público de mediana o avanzada edad que valora momentos de calma y silencio."
+    ],
+    "estilo": "acting",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 0.17,
+    "texto_visible": "",
+    "es_endcard": null,
+    "modelo": "gemini-3.5-flash"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad3-29.87.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad3-32.00",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad3",
+   "t0": 32.0,
+   "t1": 34.133,
+   "modo": "verde",
+   "clip": "aislamiento/ugc/adulto__Woman_sitting_in_quiet_room_202607142037.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "afloja y a los tres meses le preguntan",
+   "oracion": "A las dos semanas se nota, al mesa afloja y a los tres meses le preguntan que hacen de distinto.",
+   "sistema": {
+    "descripcion": "Una mujer mayor está sentada en un sillón beige con los ojos cerrados, descansando pacíficamente junto a una ventana.",
+    "sirve_para": [
+     "Imagínate volver a disfrutar del silencio absoluto en tu propio hogar.",
+     "Un alivio profundo que te devuelve la paz mental que tanto extrañas.",
+     "Descansa y desconéctate por fin del molesto zumbido en tus oídos."
+    ],
+    "estilo": "acting",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 1.0,
+    "texto_visible": "",
+    "es_endcard": null,
+    "modelo": "gemini-3.5-flash"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad3-32.00.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad3-34.13",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad3",
+   "t0": 34.133,
+   "t1": 35.5,
+   "modo": "verde",
+   "clip": "otros/varios/r69-ad1_woman-laughs-and-man-nods.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "que hacen de distinto.",
+   "oracion": "A las dos semanas se nota, al mesa afloja y a los tres meses le preguntan que hacen de distinto.",
+   "sistema": {
+    "descripcion": "Un hombre y una mujer interactúan sentados a una mesa de madera en una cocina mientras comen.",
+    "sirve_para": [
+     "Un silencio reflexivo después de una broma.",
+     "La complicidad silenciosa de una pareja durante la cena.",
+     "Él se quedó pensando en lo que ella acababa de decir."
+    ],
+    "estilo": "acting",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 0.04,
+    "texto_visible": "",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad3-34.13.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad3-37.40",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad3",
+   "t0": 37.4,
+   "t1": 39.109,
+   "modo": "full",
+   "clip": "frasco/real/r71-ad2_man-holding-mentra-bottle.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "y por el día de la madre está",
+   "oracion": "más de 5000 personas ya lo usan y por el día de la madre está 2x1 con envío gratis si en 60 días no notás que baja te vamos a devolver todo el dinero sin excusas",
+   "sistema": {
+    "descripcion": "Un hombre muestra un frasco de suplemento Mentra Labs a la cámara en una habitación.",
+    "sirve_para": [
+     "Presentación de un suplemento para el descanso.",
+     "Demostración visual de un producto de bienestar.",
+     "Introducción de una marca de salud natural."
+    ],
+    "estilo": "selfie",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 0.5,
+    "texto_visible": "MENTRA LABS SUPLEMENTO ALIMENTARIO LIQUIDO oídos EQUILIBRIO DESCANSO 60 ml INDUSTRIA ARGENTINA",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad3-37.40.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad3-40.67",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad3",
+   "t0": 40.667,
+   "t1": 43.633,
+   "modo": "verde",
+   "clip": "otros/varios/r67-c1_woman-gives-thumbs-up.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "si en 60 días no notás que baja te vamos a devolver",
+   "oracion": "más de 5000 personas ya lo usan y por el día de la madre está 2x1 con envío gratis si en 60 días no notás que baja te vamos a devolver todo el dinero sin excusas",
+   "sistema": {
+    "descripcion": "una mujer de mediana edad hace un gesto de pulgar arriba y cambia sus expresiones faciales frente a una caja de frascos de gotas en una sala de estar",
+    "sirve_para": [
+     "¡Por fin llegó mi pedido de bienestar!",
+     "Mira todo lo que recibí hoy",
+     "Lista para probar mis nuevos suplementos"
+    ],
+    "estilo": "selfie",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 1.0,
+    "texto_visible": "MENTRA, ELIXIR",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad3-40.67.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad3-43.63",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad3",
+   "t0": 43.633,
+   "t1": 45.5,
+   "modo": "verde",
+   "clip": "frasco/real/Contenido_frasco_no_ui_202606041720 (1).mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "todo el dinero sin excusas",
+   "oracion": "usan y por el día de la madre está 2x1 con envío gratis si en 60 días no notás que baja te vamos a devolver todo el dinero sin excusas",
+   "sistema": {
+    "descripcion": "Una mano femenina sostiene un frasco de Mentra Labs mientras una mano masculina extrae el gotero con líquido amarillento y vierte unas gotas en una taza de café sobre una mesa de madera.",
+    "sirve_para": [
+     "Agrega unas gotas a tu bebida de la mañana para potenciar tu enfoque diario.",
+     "Un suplemento natural y fácil de integrar en tu rutina de café.",
+     "Mejora tu rendimiento y claridad mental desde el primer café del día."
+    ],
+    "estilo": "producto-real",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 0.75,
+    "frac_cara": 0.0,
+    "texto_visible": "MENTRA LABS, SUPLEMENTO ALIMENTARIO LÍQUIDO, ENFOQUE CLARIDAD RENDIMIENTO, 60 ml, INDUSTRIA ARGENTINA",
+    "es_endcard": null,
+    "modelo": "gemini-3.5-flash"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad3-43.63.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad4-0.00",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad4",
+   "t0": 0.0,
+   "t1": 2.65,
+   "modo": "fondo",
+   "clip": "frasco/real/r67-c1_daylight-moves-across-bottles.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "Por el día de la madre, mentra está 2x1.",
+   "oracion": "Por el día de la madre, mentra está 2x1.",
+   "sistema": {
+    "descripcion": "Dos frascos de vidrio ámbar con goteros de la marca MENTRA LABR reposan sobre una mesa de madera en una habitación iluminada con plantas de fondo.",
+    "sirve_para": [
+     "Presentación estética de una línea de cuidado natural.",
+     "Mostrar el packaging de productos de bienestar.",
+     "Establecer una atmósfera de calma y hogar para una marca de cosmética."
+    ],
+    "estilo": "producto-real",
+    "real_o_3d": null,
+    "hay_persona": false,
+    "frac_persona": 0.0,
+    "frac_cara": 0.0,
+    "texto_visible": "M MENTRA LABR RECONANTA UNA ARGENOCHO OTORS BOCONINO DECAINED 60 ml AQUA USA ARGENTINA",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad4-0.00.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad4-2.65",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad4",
+   "t0": 2.65,
+   "t1": 5.3,
+   "modo": "fondo",
+   "clip": "frasco/real/r68-ad3_mentra-bottle-rotates-slowly.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "2x1. Te explico cómo aprovecharlo. Uno es para tu mamá,",
+   "oracion": "Por el día de la madre, mentra está 2x1. Te explico cómo aprovecharlo. Uno es para tu mamá, el otro para la abuela, la tía o para la familia que tenga pitido en el oído.",
+   "sistema": {
+    "descripcion": "Un frasco de vidrio ámbar con gotero es mostrado mediante un movimiento de cámara orbital sobre una superficie de mármol.",
+    "sirve_para": [
+     "Demostración de producto para e-commerce",
+     "Anuncio de suplementos naturales",
+     "Video promocional de marca de bienestar"
+    ],
+    "estilo": "producto-real",
+    "real_o_3d": null,
+    "hay_persona": false,
+    "frac_persona": 0.0,
+    "frac_cara": 0.0,
+    "texto_visible": "MENTRA LABS SUPLEMENTO ALIMENTARIO LÍQUIDO OÍDOS EQUILIBRIO DESCANSO 60 ml INDUSTRIA ARGENTINA",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad4-2.65.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad4-6.80",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad4",
+   "t0": 6.8,
+   "t1": 8.4,
+   "modo": "full",
+   "clip": "alivio/ugc/adulto__Woman_leans_toward_child_202608280021.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "la tía o para la familia que",
+   "oracion": "Uno es para tu mamá, el otro para la abuela, la tía o para la familia que tenga pitido en el oído.",
+   "sistema": {
+    "descripcion": "Una abuela sentada en la cocina conversa y sonríe cálidamente a su nieto, quien está de espaldas a la cámara.",
+    "sirve_para": [
+     "No te pierdas de las charlas con quienes más querés por culpa del zumbido.",
+     "Recuperá el silencio y la claridad para escuchar a tu familia.",
+     "Volvé a disfrutar de los momentos cotidianos con tus seres queridos."
+    ],
+    "estilo": "acting",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 1.0,
+    "texto_visible": "",
+    "es_endcard": null,
+    "modelo": "gemini-3.5-flash"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad4-6.80.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad4-8.40",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad4",
+   "t0": 8.4,
+   "t1": 9.7667,
+   "modo": "full",
+   "clip": "aislamiento/ugc/adulto-mayor__La_abuela_se_inclina_1783549416998.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "que tenga pitido en el oído.",
+   "oracion": "Uno es para tu mamá, el otro para la abuela, la tía o para la familia que tenga pitido en el oído.",
+   "sistema": {
+    "descripcion": "Una abuela se ríe y charla alegremente con su nieta y su familia durante un almuerzo al aire libre en el jardín.",
+    "sirve_para": [
+     "No te pierdas las risas de los que más quieres por culpa del zumbido.",
+     "Recupera la claridad para escuchar cada conversación familiar.",
+     "Disfruta de los momentos compartidos con total nitidez auditiva."
+    ],
+    "estilo": "producto-real",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 0.12,
+    "texto_visible": "",
+    "es_endcard": null,
+    "modelo": "gemini-3.5-flash"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad4-8.40.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad4-11.13",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad4",
+   "t0": 11.1333,
+   "t1": 13.6667,
+   "modo": "split",
+   "clip": "frasco/real/r66-c3_orbiting-two-bottles.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "con dos frascos le llega el segundo mes, que es",
+   "oracion": "O los dos para ella, con dos frascos le llega el segundo mes, que es cuando más se nota el cambio.",
+   "sistema": {
+    "descripcion": "Dos frascos de vidrio ámbar de la marca Mentra Labs sobre una superficie clara con un movimiento de cámara de acercamiento.",
+    "sirve_para": [
+     "Presentación estética de un suplemento natural.",
+     "Introducción visual de la marca Mentra Labs.",
+     "Video promocional de productos de bienestar."
+    ],
+    "estilo": "producto-real",
+    "real_o_3d": null,
+    "hay_persona": false,
+    "frac_persona": 0.77,
+    "frac_cara": 0.0,
+    "texto_visible": "M MENTRA LABS SUPLEMENTO ALIMENTARIO LÍQUIDO OÍDOS EQUILIBRIO DESCANSO 60 ml INDUSTRIA ARGENTINA",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad4-11.13.jpg",
+   "corregido_0710": {
+    "malo": "Woman_showing_mental_agility_202606031850.mp4",
+    "reemplazo": "frasco/real/r66-c3_orbiting-two-bottles.mp4",
+    "nota": "REEMPLAZADO 07-10 (antes Woman_showing_mental_agility_202606031850.mp4; hombre con mate); tiempos +0,1667 s"
+   }
+  },
+  {
+   "id": "R4-MADRE-ad4-13.67",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad4",
+   "t0": 13.6667,
+   "t1": 14.8333,
+   "modo": "split",
+   "clip": "alivio/ugc/adulto-mayor__ugc_iphone_shot_Un_1783474288768.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "cuando más se nota el",
+   "oracion": "O los dos para ella, con dos frascos le llega el segundo mes, que es cuando más se nota el cambio.",
+   "sistema": {
+    "descripcion": "Un hombre de mediana edad toma mate sonriente y relajado en el patio arbolado de su casa.",
+    "sirve_para": [
+     "Encontrá la paz y el alivio que tu mente necesita.",
+     "Volvé a disfrutar de tus momentos de tranquilidad cotidianos sin zumbidos.",
+     "Un alivio natural para recuperar el silencio en tu día a día."
+    ],
+    "estilo": "acting",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 0.95,
+    "texto_visible": "TARAGUI, YERBA MATE, STANLEY",
+    "es_endcard": null,
+    "modelo": "gemini-3.5-flash"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad4-13.67.jpg",
+   "corregido_0710": {
+    "malo": "Woman_showing_mental_agility_202606031850.mp4",
+    "reemplazo": "alivio/ugc/adulto-mayor__ugc_iphone_shot_Un_1783474288768.mp4",
+    "nota": "REEMPLAZADO 07-10 (antes Woman_showing_mental_agility_202606031850.mp4; hombre con mate); tiempos +0,1667 s"
+   }
+  },
+  {
+   "id": "R4-MADRE-ad4-14.83",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad4",
+   "t0": 14.8333,
+   "t1": 17.1667,
+   "modo": "split",
+   "clip": "sublingual/3d/r70-ad5_pink-drops-soaking-under-tongue.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "cambio. Un gotero sublingual con siete activos que",
+   "oracion": "O los dos para ella, con dos frascos le llega el segundo mes, que es cuando más se nota el cambio. Un gotero sublingual con siete activos que ayuda a bajar la intensidad del zumbido, que no lo elimina, solo lo baja.",
+   "sistema": {
+    "descripcion": "Un modelo anatómico 3D de una mandíbula humana muestra partículas brillantes de color rosa recorriendo la red de nervios y vasos sanguíneos.",
+    "sirve_para": [
+     "Explicar el mecanismo de acción de un analgésico dental.",
+     "Ilustrar la transmisión de señales nerviosas en la mandíbula.",
+     "Mostrar la absorción de un tratamiento para la sensibilidad dental."
+    ],
+    "estilo": "3d-limpio-esquema",
+    "real_o_3d": null,
+    "hay_persona": false,
+    "frac_persona": 1.0,
+    "frac_cara": 0.0,
+    "texto_visible": "",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad4-14.83.jpg",
+   "corregido_0710": {
+    "malo": "Woman_showing_mental_agility_202606031850.mp4",
+    "reemplazo": "sublingual/3d/r70-ad5_pink-drops-soaking-under-tongue.mp4",
+    "nota": "REEMPLAZADO 07-10 (antes Woman_showing_mental_agility_202606031850.mp4; hombre con mate); tiempos +0,1667 s"
+   }
+  },
+  {
+   "id": "R4-MADRE-ad4-17.17",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad4",
+   "t0": 17.1667,
+   "t1": 19.2667,
+   "modo": "split",
+   "clip": "otros/varios/r66-c3_red-wave-thickens-slowly.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "que ayuda a bajar la intensidad del zumbido,",
+   "oracion": "Un gotero sublingual con siete activos que ayuda a bajar la intensidad del zumbido, que no lo elimina, solo lo baja.",
+   "sistema": {
+    "descripcion": "Una animación médica en 3D de la cóclea y los canales semicirculares donde una onda de energía roja recorre la espiral interna.",
+    "sirve_para": [
+     "Explicación de cómo el sonido viaja por la cóclea.",
+     "Representación visual de la actividad nerviosa auditiva.",
+     "Contenido educativo sobre la anatomía del oído interno."
+    ],
+    "estilo": "3d-limpio-esquema",
+    "real_o_3d": null,
+    "hay_persona": false,
+    "frac_persona": 0.0,
+    "frac_cara": 0.0,
+    "texto_visible": "",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad4-17.17.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad4-23.53",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad4",
+   "t0": 23.5333,
+   "t1": 25.5333,
+   "modo": "full",
+   "clip": "frasco/real/r68-ad4_mentra-bottle-rotates-on-axis.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "Hay 2x1 con envío gratis",
+   "oracion": "Hay 2x1 con envío gratis hasta el día de hoy.",
+   "sistema": {
+    "descripcion": "Una botella de vidrio ámbar con gotero de la marca Mentra Labs gira lentamente en un movimiento de órbita sobre un fondo beige neutro.",
+    "sirve_para": [
+     "Promocionar un suplemento de bienestar natural",
+     "Mostrar el diseño de packaging de Mentra Labs",
+     "Video de catálogo para productos de salud"
+    ],
+    "estilo": "producto-real",
+    "real_o_3d": null,
+    "hay_persona": false,
+    "frac_persona": 0.02,
+    "frac_cara": 0.0,
+    "texto_visible": "MENTRA LABS SUPLAMENTO ALIMENTARIO LÍQUIDO OÍDOS EQUILIBRIO DESCANSO 60 ml INDUSTRIA ARGENTINA",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad4-23.53.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad4-26.30",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad4",
+   "t0": 26.3,
+   "t1": 28.73335,
+   "modo": "esquina",
+   "clip": "alivio/ugc/adulto__Woman_reading_book_peacefully_202607071627.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "Tenés 60 días de garantía. Si no funciona",
+   "oracion": "Tenés 60 días de garantía. Si no funciona te devolvemos todo el dinero sin excusas.",
+   "sistema": {
+    "descripcion": "Una mujer mayor lee un libro tranquilamente sentada en un sillón junto a la ventana durante el atardecer.",
+    "sirve_para": [
+     "Disfrutá de una tarde de lectura en paz y sin zumbidos molestos.",
+     "Recuperá el silencio que necesitás para concentrarte en lo que más te gusta.",
+     "Volvé a conectar con tus pasatiempos favoritos sin la distracción constante del tinnitus."
+    ],
+    "estilo": "acting",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 0.65,
+    "texto_visible": "\"THE HOLY BIBLE\" escrito en la portada del libro.",
+    "es_endcard": null,
+    "modelo": "gemini-3.5-flash"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad4-26.30.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad4-28.73",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad4",
+   "t0": 28.73335,
+   "t1": 31.1667,
+   "modo": "esquina",
+   "clip": "frasco/real/r69-ad1_man-lifts-dropper-bottle.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "funciona te devolvemos todo el dinero sin excusas.",
+   "oracion": "Si no funciona te devolvemos todo el dinero sin excusas.",
+   "sistema": {
+    "descripcion": "un hombre mayor con anteojos sonríe a la cámara mientras acerca un frasco de Mentra Labs hacia el lente en un interior.",
+    "sirve_para": [
+     "Presentación de un suplemento alimenticio",
+     "Testimonio de usuario sobre un producto de bienestar",
+     "Promoción de marca Mentra Labs"
+    ],
+    "estilo": "selfie",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 1.0,
+    "texto_visible": "M MENTRA LABS SUPLEMENTO ALIMENTAR LÍQUIDO 60 ml ALIMENTAR LÍQUIDO 60 ml SUPLEMENTO LÍQUIDO",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad4-28.73.jpg",
+   "corregido_0710": {
+    "malo": "frasco/real/r69-ad1_man-lifts-dropper-bottle.mp4",
+    "reemplazo": "frasco/real/r69-ad1_man-lifts-dropper-bottle.mp4",
+    "nota": "REEMPLAZADO 07-10 (antes frasco/real/r69-ad1_man-lifts-dropper-bottle.mp4); último b-roll = producto; r66-c3 también en ad4 17.0 (red-wave-thickens) y ad5 (orbiting-two-bottles): ordenado por Leandro"
+   }
+  },
+  {
+   "id": "R4-MADRE-ad4-13.67-viejo",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad4",
+   "t0": 13.67,
+   "t1": 15.17,
+   "modo": null,
+   "clip": "alivio/ugc/Woman_showing_mental_agility_202606031850.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "cuando más se nota el cambio.",
+   "oracion": "O los dos para ella, con dos frascos le llega el segundo mes, que es cuando más se nota el cambio.",
+   "sistema": {
+    "descripcion": "Una mujer de mediana edad sentada frente a un escritorio resuelve concentrada un crucigrama y sonríe con alivio.",
+    "sirve_para": [
+     "Ilustrar el retorno de la concentración y la claridad mental.",
+     "Representar el alivio de poder realizar actividades tranquilas sin zumbidos molestos.",
+     "Mostrar un momento de paz, bienestar y resolución cognitiva."
+    ],
+    "estilo": "acting",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 1.0,
+    "texto_visible": "",
+    "es_endcard": null,
+    "modelo": "gemini-3.5-flash"
+   },
+   "estado": "reemplazado",
+   "frame": null,
+   "corregido_0710": {
+    "malo": "Woman_showing_mental_agility_202606031850.mp4",
+    "reemplazo": "alivio/ugc/adulto-mayor__ugc_iphone_shot_Un_1783474288768.mp4",
+    "nota": "REEMPLAZADO 07-10 (antes Woman_showing_mental_agility_202606031850.mp4; hombre con mate); tiempos +0,1667 s"
+   }
+  },
+  {
+   "id": "R4-MADRE-ad4-29.07-viejo",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad4",
+   "t0": 29.07,
+   "t1": 31.17,
+   "modo": null,
+   "clip": "frasco/real/r69-ad1_man-lifts-dropper-bottle.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "te devolvemos todo el dinero sin excusas.",
+   "oracion": "Si no funciona te devolvemos todo el dinero sin excusas.",
+   "sistema": {
+    "descripcion": "un hombre mayor con anteojos sonríe a la cámara mientras acerca un frasco de Mentra Labs hacia el lente en un interior.",
+    "sirve_para": [
+     "Presentación de un suplemento alimenticio",
+     "Testimonio de usuario sobre un producto de bienestar",
+     "Promoción de marca Mentra Labs"
+    ],
+    "estilo": "selfie",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 1.0,
+    "texto_visible": "M MENTRA LABS SUPLEMENTO ALIMENTAR LÍQUIDO 60 ml ALIMENTAR LÍQUIDO 60 ml SUPLEMENTO LÍQUIDO",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "reemplazado",
+   "frame": null,
+   "corregido_0710": {
+    "malo": "frasco/real/r69-ad1_man-lifts-dropper-bottle.mp4",
+    "reemplazo": "frasco/real/r66-c3_orbiting-two-bottles.mp4",
+    "nota": "REEMPLAZADO 07-10 (antes frasco/real/r69-ad1_man-lifts-dropper-bottle.mp4); último b-roll = producto; r66-c3 también en ad4 17.0 (red-wave-thickens) y ad5 (orbiting-two-bottles): ordenado por Leandro"
+   }
+  },
+  {
+   "id": "R4-MADRE-ad5-4.00",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad5",
+   "t0": 4.0,
+   "t1": 5.2,
+   "modo": "verde",
+   "clip": "aislamiento/ugc/adulto__Woman_sitting_in_quiet_room_202607142037.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "y preguntale cómo durmió",
+   "oracion": "antes de comprarle algo a tu mamá para este día de la madre llamala y preguntale cómo durmió Si tienes un bio en el oído, probablemente te diga bien, pero hace años que dejó de contarlo.",
+   "sistema": {
+    "descripcion": "Una mujer mayor está sentada en un sillón beige con los ojos cerrados, descansando pacíficamente junto a una ventana.",
+    "sirve_para": [
+     "Imagínate volver a disfrutar del silencio absoluto en tu propio hogar.",
+     "Un alivio profundo que te devuelve la paz mental que tanto extrañas.",
+     "Descansa y desconéctate por fin del molesto zumbido en tus oídos."
+    ],
+    "estilo": "acting",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 1.0,
+    "texto_visible": "",
+    "es_endcard": null,
+    "modelo": "gemini-3.5-flash"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad5-4.00.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad5-6.83",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad5",
+   "t0": 6.833,
+   "t1": 8.467,
+   "modo": "full",
+   "clip": "alivio/ugc/Plano_de_perfil_de_u_1783468166353.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "probablemente te diga bien,",
+   "oracion": "antes de comprarle algo a tu mamá para este día de la madre llamala y preguntale cómo durmió Si tienes un bio en el oído, probablemente te diga bien, pero hace años que dejó de contarlo.",
+   "sistema": {
+    "descripcion": "Una mujer madura de cabello canoso está de pie en un sendero de parque arbolado, con los ojos cerrados y el rostro hacia el sol, disfrutando de un momento de paz.",
+    "sirve_para": [
+     "Representar la sensación de silencio y paz al aliviar el zumbido en los oídos.",
+     "Ilustrar un momento de bienestar y reconexión con la naturaleza en la madurez.",
+     "Acompañar un testimonio sobre cómo recuperar la tranquilidad en el día a día."
+    ],
+    "estilo": "acting",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 0.0,
+    "texto_visible": "",
+    "es_endcard": null,
+    "modelo": "gemini-3.5-flash"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad5-6.83.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad5-10.63",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad5",
+   "t0": 10.633,
+   "t1": 14.233,
+   "modo": "verde",
+   "clip": "aislamiento/ugc/adulto-mayor__Woman_standing_still_in_silence_202608280023.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "Le dijeron que se acostumbre, y se acostumbró a no decirlo.",
+   "oracion": "Le dijeron que se acostumbre, y se acostumbró a no decirlo.",
+   "sistema": {
+    "descripcion": "Una mujer mayor se encuentra sentada de perfil en una silla en su patio soleado, rodeada de plantas.",
+    "sirve_para": [
+     "¿El zumbido constante no te deja disfrutar de un momento de paz en tu hogar?",
+     "Recuperá el silencio y la tranquilidad que te merecés.",
+     "Imaginá volver a disfrutar de una tarde en calma, sin zumbidos molestos."
+    ],
+    "estilo": "acting",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 0.0,
+    "texto_visible": "",
+    "es_endcard": null,
+    "modelo": "gemini-3.5-flash"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad5-10.63.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad5-16.83",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad5",
+   "t0": 16.833,
+   "t1": 18.0,
+   "modo": "split",
+   "clip": "otros/varios/r66-c3_s2.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "Por eso a mí me entra un",
+   "oracion": "Por eso a mí me entra un Un gotero que se toma debajo de la lengua.",
+   "sistema": {
+    "descripcion": "Un frasco de suplemento líquido Mentra Labs sobre una superficie blanca con un busto de maniquí transparente al fondo.",
+    "sirve_para": [
+     "Mejora tu equilibrio y descanso con Mentra Labs.",
+     "Un suplemento líquido diseñado para el cuidado de tus oídos.",
+     "Bienestar y equilibrio en cada gota."
+    ],
+    "estilo": "producto-real",
+    "real_o_3d": null,
+    "hay_persona": false,
+    "frac_persona": 0.71,
+    "frac_cara": 0.02,
+    "texto_visible": "MENTRA LABS, SUPLEMENTO ALIMENTARIO LÍQUIDO, OÍDOS EQUILIBRIO DESCANSO, 60 ml, INDUSTRIA ARGENTINA",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad5-16.83.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad5-18.00",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad5",
+   "t0": 18.0,
+   "t1": 20.333,
+   "modo": "split",
+   "clip": "frasco/real/r68-ad4_bottle-glides-toward-silhouette.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "un Un gotero que se toma debajo de la lengua.",
+   "oracion": "Por eso a mí me entra un Un gotero que se toma debajo de la lengua.",
+   "sistema": {
+    "descripcion": "una cabeza 3D traslúcida de perfil recibe gotas de un frasco de Mentra Labs frente a un fondo dorado con partículas brillantes",
+    "sirve_para": [
+     "Mejora tu equilibrio con Mentra Labs.",
+     "Un suplemento diseñado para tus oídos.",
+     "Descanso y bienestar en cada gota."
+    ],
+    "estilo": "3d-dorado-cinematico",
+    "real_o_3d": null,
+    "hay_persona": false,
+    "frac_persona": 0.71,
+    "frac_cara": 0.0,
+    "texto_visible": "MENTRA LABS SUPLEMENTO ALIMENTARIO LIQUIDO OÍDOS EQUILIBRIO DESCANSO 60 ml INDUSTRIA ARGENTINA",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad5-18.00.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad5-20.33",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad5",
+   "t0": 20.333,
+   "t1": 22.633,
+   "modo": "split",
+   "clip": "frasco/real/r67-c1_woman-smashes-giant-bottle.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "Más de 5000 personas ya lo usan para",
+   "oracion": "Más de 5000 personas ya lo usan para bajarlo.",
+   "sistema": {
+    "descripcion": "Una mujer golpea con una escoba un frasco gigante de suplemento que se rompe y se transforma en múltiples frascos pequeños esparcidos por el suelo.",
+    "sirve_para": [
+     "Visualizar el concepto de que un producto contiene múltiples dosis",
+     "Publicidad de impacto para redes sociales",
+     "Transición creativa de marca"
+    ],
+    "estilo": "acting",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 0.06,
+    "texto_visible": "MENTRA LABS SUPLEMENTO ALIMENTARIO OÍDOS FGUICIBRA DESCANSIN 60 B INDUSTRIA TE",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad5-20.33.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad5-22.63",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad5",
+   "t0": 22.633,
+   "t1": 25.633,
+   "modo": "split",
+   "clip": "frasco/real/r69-c2_woman-lifting-bottle.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "bajarlo. Este año regalale algo que de verdad necesita.",
+   "oracion": "Más de 5000 personas ya lo usan para bajarlo. Este año regalale algo que de verdad necesita.",
+   "sistema": {
+    "descripcion": "Una mujer sonríe a la cámara mientras sostiene un frasco de Mentra Labs en un interior iluminado.",
+    "sirve_para": [
+     "Presentación de producto de bienestar",
+     "Testimonio de uso de aceites esenciales",
+     "Promoción de marca en redes sociales"
+    ],
+    "estilo": "selfie",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 1.0,
+    "texto_visible": "M MENTRA LABB ÓLEOS ESENCIALES 60 ml",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad5-22.63.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad5-26.33",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad5",
+   "t0": 26.333,
+   "t1": 27.933,
+   "modo": "full",
+   "clip": "frasco/real/r69-c2_three-bottles-on-display.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "con envío gratis hasta hoy,",
+   "oracion": "2x1 con envío gratis hasta hoy, Tenés 60 días de garantía.",
+   "sistema": {
+    "descripcion": "Tres frascos de vidrio ámbar de Mentra Labs se encuentran sobre una superficie de madera decorada con hojas de menta, ginkgo y piedras pequeñas.",
+    "sirve_para": [
+     "Presentación estética de un suplemento natural.",
+     "Mostrar el empaque y la identidad de marca Mentra Labs.",
+     "Ilustrar un concepto de bienestar y equilibrio."
+    ],
+    "estilo": "producto-real",
+    "real_o_3d": null,
+    "hay_persona": false,
+    "frac_persona": 0.0,
+    "frac_cara": 0.0,
+    "texto_visible": "M MENTRA LABS SUPLEMENTO ALIMENTARIO LIQUIDO OÍDOS EQUILIBRIO DESCANSO 60 ml INDUSTRIA ARGENTINA",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad5-26.33.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad5-29.53",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad5",
+   "t0": 29.533,
+   "t1": 32.0,
+   "modo": "verde",
+   "clip": "frasco/real/r69-ad1_hand-turning-dropper-bottle.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "Si no funciona el producto, si no le bajas un",
+   "oracion": "Si no funciona el producto, si no le bajas un video te devolvemos todo el dinero sin excusas.",
+   "sistema": {
+    "descripcion": "una mano sostiene un frasco ámbar de suplemento Mentra Labs frente a un fondo de plantas en una cocina",
+    "sirve_para": [
+     "Presentación visual de un suplemento natural.",
+     "Mostrar el diseño de empaque de la marca Mentra Labs.",
+     "Clip de estilo de vida para bienestar."
+    ],
+    "estilo": "producto-real",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 0.0,
+    "texto_visible": "M MENTRA LABS SUPLEMENTO ALIMENTARIO LÍQUIDO OÍDOS EQUILIBRIO DESCANSO 60 ml INDUSTRIA ARGENTINA",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad5-29.53.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad5-32.00",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad5",
+   "t0": 32.0,
+   "t1": 34.467,
+   "modo": "verde",
+   "clip": "frasco/real/r69-c2_leaves-turn-around-mentra-bottle.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "un video te devolvemos todo el dinero sin excusas.",
+   "oracion": "Si no funciona el producto, si no le bajas un video te devolvemos todo el dinero sin excusas.",
+   "sistema": {
+    "descripcion": "Un frasco de suplemento líquido de Mentra Labs se muestra estático en el centro de un arreglo de hojas de ginkgo, flores blancas y cristales.",
+    "sirve_para": [
+     "Promover la sensación de equilibrio y descanso natural.",
+     "Presentación estética de productos de bienestar.",
+     "Ilustrar los beneficios de un suplemento basado en la naturaleza."
+    ],
+    "estilo": "producto-real",
+    "real_o_3d": null,
+    "hay_persona": false,
+    "frac_persona": 0.0,
+    "frac_cara": 0.0,
+    "texto_visible": "M MENTRA LABS SUPLEMENTO ALIMENTARIO LÍQUIDO OÍDOS EQUILIBRIO DESCANSO 60 ml INDUSTRIA ARGENTINA",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad5-32.00.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad6-4.57",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad6",
+   "t0": 4.57,
+   "t1": 5.39,
+   "modo": "full",
+   "clip": "aislamiento/ugc/ugc_iphone_shot_Pl_1783477191801.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "los chicos, de los",
+   "oracion": "te ocupas de todos, de los chicos, de los nietos, la casa y el pitido en el oído te acompaña desde que te levantas hace años que te queda para después.",
+   "sistema": {
+    "descripcion": "Dos niños juegan felices con bloques de madera de colores sobre una alfombra en la sala de estar mientras sus padres los observan de fondo.",
+    "sirve_para": [
+     "Recuperá la alegría de compartir momentos sin molestias en tus oídos.",
+     "Protegé los momentos más valiosos junto a tu familia.",
+     "Silenciá el zumbido para concentrarte y disfrutar del juego con tus hijos."
+    ],
+    "estilo": "acting",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 0.0,
+    "texto_visible": "",
+    "es_endcard": null,
+    "modelo": "gemini-3.5-flash"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad6-4.57.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad6-5.39",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad6",
+   "t0": 5.39,
+   "t1": 6.12,
+   "modo": "full",
+   "clip": "aislamiento/ugc/adulto__Man_conversing_with_family_202607142010.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "los nietos, la",
+   "oracion": "te ocupas de todos, de los chicos, de los nietos, la casa y el pitido en el oído te acompaña desde que te levantas hace años que te queda para después.",
+   "sistema": {
+    "descripcion": "Una familia de cuatro integrantes (padre, madre y dos niños pequeños) está sentada en el sofá de su sala de estar conversando y sonriendo afectuosamente.",
+    "sirve_para": [
+     "Disfruta de los momentos en familia sin que el zumbido te distraiga.",
+     "Recupera la paz en tu hogar y vuelve a escuchar lo que realmente importa.",
+     "Protege tu audición para seguir compartiendo risas con quienes más quieres."
+    ],
+    "estilo": "acting",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 0.0,
+    "texto_visible": "",
+    "es_endcard": null,
+    "modelo": "gemini-3.5-flash"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad6-5.39.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad6-6.12",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad6",
+   "t0": 6.12,
+   "t1": 6.82,
+   "modo": "full",
+   "clip": "aislamiento/ugc/Woman_searching_in_drawers_202606031853 (1).mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "la casa y",
+   "oracion": "te ocupas de todos, de los chicos, de los nietos, la casa y el pitido en el oído te acompaña desde que te levantas hace años que te queda para después.",
+   "sistema": {
+    "descripcion": "Una mujer de mediana edad con suéter azul abre un cajón de una cómoda de madera en su dormitorio para revisar ropa doblada.",
+    "sirve_para": [
+     "Ilustrar cómo las tareas cotidianas del hogar se ven afectadas por la desconcentración.",
+     "Representar la rutina de una persona en casa buscando comenzar su día.",
+     "Mostrar un momento de calma o introspección en el dormitorio."
+    ],
+    "estilo": "acting",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 0.54,
+    "texto_visible": "",
+    "es_endcard": null,
+    "modelo": "gemini-3.5-flash"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad6-6.12.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad6-7.90",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad6",
+   "t0": 7.9,
+   "t1": 9.8,
+   "modo": "full",
+   "clip": "pitido/ugc/r67-c1_woman-covers-ear-and-shakes.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "te acompaña desde que te levantas",
+   "oracion": "te ocupas de todos, de los chicos, de los nietos, la casa y el pitido en el oído te acompaña desde que te levantas hace años que te queda para después.",
+   "sistema": {
+    "descripcion": "Una mujer de cabello rubio ceniza con una camiseta morada se toca suavemente el cabello cerca de su oreja mientras mira a la cámara en una habitación luminosa.",
+    "sirve_para": [
+     "Consejos de cuidado personal o belleza.",
+     "Introducción de un blog sobre estilo de vida.",
+     "Ilustración de un momento de calma y confianza."
+    ],
+    "estilo": "selfie",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 1.0,
+    "texto_visible": "",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad6-7.90.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad6-11.94",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad6",
+   "t0": 11.94,
+   "t1": 14.67,
+   "modo": "split",
+   "clip": "oido/circulacion/r19-inner_ear_irritated_2.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "Eliminarlo no se puede, bajarlo si,",
+   "oracion": "Eliminarlo no se puede, bajarlo si, por eso armé Mentra, un gotero que se toma debajo de la lengua, ya más de 5000 personas lo están usando.",
+   "sistema": {
+    "descripcion": "SIN DESCRIPCIÓN",
+    "sirve_para": null,
+    "estilo": null,
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 1.0,
+    "texto_visible": null,
+    "es_endcard": null,
+    "modelo": null
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad6-11.94.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad6-14.67",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad6",
+   "t0": 14.67,
+   "t1": 15.9,
+   "modo": "split",
+   "clip": "oido/circulacion/Golden_light_illuminates_glass_b…_202608120641.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "por eso armé Mentra,",
+   "oracion": "Eliminarlo no se puede, bajarlo si, por eso armé Mentra, un gotero que se toma debajo de la lengua, ya más de 5000 personas lo están usando.",
+   "sistema": {
+    "descripcion": "Un frasco gotero de color ámbar de la marca Mentra Labs se muestra estático en primer plano sobre un fondo oscuro con iluminación cálida lateral.",
+    "sirve_para": [
+     "Presentar el frasco de Mentra Labs como una opción premium y confiable.",
+     "Establecer la estética de la marca en un anuncio de alta conversión.",
+     "Acompañar la explicación de los componentes activos del producto."
+    ],
+    "estilo": "3d-dorado-cinematico",
+    "real_o_3d": null,
+    "hay_persona": false,
+    "frac_persona": 0.0,
+    "frac_cara": 0.0,
+    "texto_visible": "M MENTRA LABS",
+    "es_endcard": null,
+    "modelo": "gemini-3.5-flash"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad6-14.67.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad6-15.90",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad6",
+   "t0": 15.9,
+   "t1": 18.3,
+   "modo": "split",
+   "clip": "oido/circulacion/r71-ad5_drops-seep-into-blood-vessels.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "un gotero que se toma debajo de la lengua,",
+   "oracion": "Eliminarlo no se puede, bajarlo si, por eso armé Mentra, un gotero que se toma debajo de la lengua, ya más de 5000 personas lo están usando.",
+   "sistema": {
+    "descripcion": "Una animación médica en 3D muestra partículas brillantes de color rosa moviéndose desde un vaso sanguíneo hacia los tejidos debajo de la lengua.",
+    "sirve_para": [
+     "Demostración de la absorción sublingual de un compuesto.",
+     "Explicación visual de la entrada de nutrientes al torrente sanguíneo.",
+     "Representación de la rapidez de acción de un suplemento."
+    ],
+    "estilo": "3d-limpio-esquema",
+    "real_o_3d": null,
+    "hay_persona": false,
+    "frac_persona": 0.38,
+    "frac_cara": 0.0,
+    "texto_visible": "",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad6-15.90.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad6-18.30",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad6",
+   "t0": 18.3,
+   "t1": 21.033,
+   "modo": "split",
+   "clip": "otros/varios/r67-c6_11asd.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "ya más de 5000 personas lo están usando.",
+   "oracion": "Eliminarlo no se puede, bajarlo si, por eso armé Mentra, un gotero que se toma debajo de la lengua, ya más de 5000 personas lo están usando.",
+   "sistema": {
+    "descripcion": "Una mujer sonríe a la cámara mientras muestra un frasco de Mentra Labs en un interior luminoso.",
+    "sirve_para": [
+     "Presentación de un producto de cuidado de la piel.",
+     "Testimonio de una usuaria de Mentra Labs.",
+     "Introducción a una rutina de belleza diaria."
+    ],
+    "estilo": "selfie",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 1.0,
+    "texto_visible": "MENTRA LABS 60ml",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad6-18.30.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad6-23.95",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad6",
+   "t0": 23.95,
+   "t1": 26.42,
+   "modo": "full",
+   "clip": "frasco/real/r68-ad4_woman-smiling-with-mentra-bottle.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "Hoy está 2x1 con envío gratis hasta",
+   "oracion": "Hoy está 2x1 con envío gratis hasta hoy.",
+   "sistema": {
+    "descripcion": "Una mujer rubia con pecas sostiene un frasco de Mentra Labs frente a la cámara mientras cambia su expresión de una sonrisa a un gesto de calma con los ojos cerrados.",
+    "sirve_para": [
+     "Demostrar la sensación de bienestar que produce el suplemento",
+     "Presentar el producto Mentra Labs para el equilibrio y descanso",
+     "Testimonio visual de uso de suplemento alimentario"
+    ],
+    "estilo": "selfie",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 1.0,
+    "texto_visible": "M MENTRA LABS SUPLEMENTO ALIMENTARIO LIQUIDO OÍDOS EQUILIBRIO DESCANSO 60 ml INDUSTRIA ARGENTINA",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad6-23.95.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad6-26.90",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad6",
+   "t0": 26.9,
+   "t1": 29.105,
+   "modo": "verde",
+   "clip": "frasco/real/r67-c1_woman-nodding-next-to-bottle.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "Tenés 60 días de garantía.",
+   "oracion": "Tenés 60 días de garantía.",
+   "sistema": {
+    "descripcion": "una mujer de mediana edad sostiene un frasco de Mentra Labs frente a su cara mientras cambia su expresión de una sonrisa a una de sorpresa en una sala de estar.",
+    "sirve_para": [
+     "¡No puedo creer el efecto de este aceite!",
+     "Probando Mentra Labs por primera vez.",
+     "La reacción real al usar este suplemento."
+    ],
+    "estilo": "selfie",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 1.0,
+    "texto_visible": "M MENTRA LABS OÍDOS SOMBREMERO LASCÍNDO 60 ml",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad6-26.90.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad6-29.11",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad6",
+   "t0": 29.105,
+   "t1": 31.245,
+   "modo": "verde",
+   "clip": "frasco/real/ugc_iphone_shot_Pl_1783480726555.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "Si a vos no te funciona te vamos a devolver",
+   "oracion": "Si a vos no te funciona te vamos a devolver todo el dinero sin excusas.",
+   "sistema": {
+    "descripcion": "Un frasco de Mentra Labs reposa sobre un estante de madera junto a una colchoneta enrollada y una toalla, mientras la cámara se desplaza lentamente hacia la derecha.",
+    "sirve_para": [
+     "Un estilo de vida saludable y natural para combatir el molesto zumbido constante.",
+     "Un producto de bienestar y claridad mental para acompañar tu rutina diaria.",
+     "Suplemento natural líquido para recuperar la paz y el silencio que necesitas."
+    ],
+    "estilo": "escena-sin-persona",
+    "real_o_3d": null,
+    "hay_persona": false,
+    "frac_persona": 0.0,
+    "frac_cara": 0.02,
+    "texto_visible": "MENTRA LABS, SUPLEMENTO ALIMENTARIO LÍQUIDO, BIENESTAR CLARIDAD ENERGÍA, 60 ml, INDUSTRIA ARGENTINA",
+    "es_endcard": null,
+    "modelo": "gemini-3.5-flash"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad6-29.11.jpg"
+  },
+  {
+   "id": "R4-MADRE-ad6-31.25",
+   "proyecto": "FOUNDER-R4-MADRE",
+   "pieza": "ad6",
+   "t0": 31.245,
+   "t1": 33.155,
+   "modo": "verde",
+   "clip": "frasco/3d/Camera_orbiting_around_bottle_202609082220.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "devolver todo el dinero sin excusas.",
+   "oracion": "Si a vos no te funciona te vamos a devolver todo el dinero sin excusas.",
+   "sistema": {
+    "descripcion": "Una mujer sostiene un frasco de Mentra Labs y levanta el gotero con líquido rosa en un living.",
+    "sirve_para": [
+     "Así es la textura y el color de las gotas que alivian el zumbido.",
+     "Fácil de aplicar, solo unas gotas bajo la lengua para recuperar el silencio.",
+     "Mentra Labs formuló este suplemento natural para devolverle el equilibrio a tus oídos."
+    ],
+    "estilo": "producto-real",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 0.0,
+    "texto_visible": "MENTRA LABS SUPLEMENTO ALIMENTARIO LÍQUIDO OÍDOS EQUILIBRIO DESCANSO 60 ml INDUSTRIA ARGENTINA",
+    "es_endcard": null,
+    "modelo": "gemini-3.5-flash"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-MADRE-ad6-31.25.jpg"
+  },
+  {
+   "id": "R4-SUSC-ad2-2.30",
+   "proyecto": "FOUNDER-R4-SUSC",
+   "pieza": "ad2",
+   "t0": 2.3,
+   "t1": 5.433,
+   "modo": "fondo",
+   "clip": "frasco/real/r70-ad3_woman-looks-at-mentra-bottle.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "mira esto antes de que se te termine el frasco.",
+   "oracion": "Mentra te bajó el zumbido en el oído, mira esto antes de que se te termine el frasco.",
+   "sistema": {
+    "descripcion": "una mujer sentada en un avión utiliza un frasco de la marca Mentra para tratar su malestar",
+    "sirve_para": [
+     "Aliviar dolores de cabeza durante vuelos largos",
+     "Rutina de bienestar en viajes",
+     "Uso de aceites esenciales para el estrés en el avión"
+    ],
+    "estilo": "acting",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 0.56,
+    "texto_visible": "M MENTRA",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-SUSC-ad2-2.30.jpg"
+  },
+  {
+   "id": "R4-SUSC-ad2-8.50",
+   "proyecto": "FOUNDER-R4-SUSC",
+   "pieza": "ad2",
+   "t0": 8.5,
+   "t1": 11.3,
+   "modo": "split",
+   "clip": "niebla-fatiga/ugc/r71-ad2_man-rubbing-tired-face.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "pasaron unas semanas una mala racha de estrés o de sueño",
+   "oracion": "Lo que más nos escriben los que cortan es lo mismo, pasaron unas semanas una mala racha de estrés o de sueño y el pitido volvió a subir Es como un auto, apagado no arranca solo, pero si vos le metes la llave arranca no lo elimina,",
+   "sistema": {
+    "descripcion": "un hombre con camiseta blanca se toca la cara con gesto de dolor mientras está acostado en una cama",
+    "sirve_para": [
+     "Describir los síntomas de una migraña al despertar.",
+     "Ilustrar el efecto del estrés en la salud física.",
+     "Mostrar el agotamiento crónico de una persona."
+    ],
+    "estilo": "acting",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 0.54,
+    "texto_visible": "",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-SUSC-ad2-8.50.jpg"
+  },
+  {
+   "id": "R4-SUSC-ad2-11.30",
+   "proyecto": "FOUNDER-R4-SUSC",
+   "pieza": "ad2",
+   "t0": 11.3,
+   "t1": 13.2,
+   "modo": "split",
+   "clip": "pitido/ugc/adulto-mayor__Man_pinching_nose_shut_202608292156.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "y el pitido volvió a subir Es",
+   "oracion": "Lo que más nos escriben los que cortan es lo mismo, pasaron unas semanas una mala racha de estrés o de sueño y el pitido volvió a subir Es como un auto, apagado no arranca solo, pero si vos le metes la llave arranca no lo elimina, le da al cuerpo lo que necesita",
+   "sistema": {
+    "descripcion": "SIN DESCRIPCIÓN",
+    "sirve_para": null,
+    "estilo": null,
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 0.84,
+    "texto_visible": null,
+    "es_endcard": null,
+    "modelo": null
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-SUSC-ad2-11.30.jpg"
+  },
+  {
+   "id": "R4-SUSC-ad2-13.20",
+   "proyecto": "FOUNDER-R4-SUSC",
+   "pieza": "ad2",
+   "t0": 13.2,
+   "t1": 15.8,
+   "modo": "split",
+   "clip": "otros/varios/r69-c2_man-resting-hands-on-wheel.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "Es como un auto, apagado no arranca solo,",
+   "oracion": "nos escriben los que cortan es lo mismo, pasaron unas semanas una mala racha de estrés o de sueño y el pitido volvió a subir Es como un auto, apagado no arranca solo, pero si vos le metes la llave arranca no lo elimina, le da al cuerpo lo que necesita para mantenerlo bajo.",
+   "sistema": {
+    "descripcion": "un hombre de mediana edad sonríe mientras conduce un coche clásico en un garaje, con una interfaz gráfica de un cerebro y ondas sonoras en color verde superpuesta en su cabeza",
+    "sirve_para": [
+     "Mantén tu mente ágil en cada momento de tu vida.",
+     "Tecnología avanzada para el bienestar de tu cerebro.",
+     "Siente la claridad mental mientras disfrutas de tus pasiones."
+    ],
+    "estilo": "otro",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 0.0,
+    "texto_visible": "",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-SUSC-ad2-13.20.jpg"
+  },
+  {
+   "id": "R4-SUSC-ad2-15.80",
+   "proyecto": "FOUNDER-R4-SUSC",
+   "pieza": "ad2",
+   "t0": 15.8,
+   "t1": 17.4333,
+   "modo": "split",
+   "clip": "otros/varios/r67-c6_12asd.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "pero si vos le metes la llave",
+   "oracion": "pasaron unas semanas una mala racha de estrés o de sueño y el pitido volvió a subir Es como un auto, apagado no arranca solo, pero si vos le metes la llave arranca no lo elimina, le da al cuerpo lo que necesita para mantenerlo bajo.",
+   "sistema": {
+    "descripcion": "Una mano sostiene un gotero y deja caer una gota de líquido transparente sobre una mesa de madera junto a un frasco de Mentra Labs.",
+    "sirve_para": [
+     "Demostrar la consistencia líquida del suplemento.",
+     "Presentación estética de un producto de bienestar.",
+     "Mostrar la aplicación o el uso del gotero."
+    ],
+    "estilo": "producto-real",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 0.75,
+    "frac_cara": 0.0,
+    "texto_visible": "M MENTRA LABS SUPLEMENTO ALIMENTARIO LIQUIDO OÍDOS EQUILIBRIO DESCANSO 60 ml INDUSTRIA ARGENTINA",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-SUSC-ad2-15.80.jpg"
+  },
+  {
+   "id": "R4-SUSC-ad2-19.93",
+   "proyecto": "FOUNDER-R4-SUSC",
+   "pieza": "ad2",
+   "t0": 19.9333,
+   "t1": 22.2333,
+   "modo": "full",
+   "clip": "oido/circulacion/NEW01_3d_digital_represent_1783829335054.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "cuerpo lo que necesita para mantenerlo bajo.",
+   "oracion": "volvió a subir Es como un auto, apagado no arranca solo, pero si vos le metes la llave arranca no lo elimina, le da al cuerpo lo que necesita para mantenerlo bajo.",
+   "sistema": {
+    "descripcion": "Se observa una representación macroscópica de un conducto con partículas rojas dentro.",
+    "sirve_para": [
+     "Ilustrar la acción del gotero sublingual.",
+     "Mostrar el mecanismo de acción en el oído.",
+     "Representar la circulación o el tratamiento del tinnitus."
+    ],
+    "estilo": "3d-limpio-esquema",
+    "real_o_3d": "3d",
+    "hay_persona": false,
+    "frac_persona": 0.79,
+    "frac_cara": 0.0,
+    "texto_visible": "",
+    "es_endcard": false,
+    "modelo": "gemma-4-E4B-it local"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-SUSC-ad2-19.93.jpg"
+  },
+  {
+   "id": "R4-SUSC-ad2-22.23",
+   "proyecto": "FOUNDER-R4-SUSC",
+   "pieza": "ad2",
+   "t0": 22.2333,
+   "t1": 25.033,
+   "modo": "esquina",
+   "clip": "insomnio/ugc/r70-ad6_couple-sleeping-peacefully.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "bajo. Por eso funciona mejor cuando no se carta. con",
+   "oracion": "auto, apagado no arranca solo, pero si vos le metes la llave arranca no lo elimina, le da al cuerpo lo que necesita para mantenerlo bajo. Por eso funciona mejor cuando no se carta. con la suscripción te llega solo todos los meses y con envío gratis, toca el botón de acá abajo",
+   "sistema": {
+    "descripcion": "un hombre y una mujer de edad avanzada duermen abrazados en una cama",
+    "sirve_para": [
+     "El amor que permanece intacto con el paso de los años.",
+     "La paz de un hogar compartido y tranquilo.",
+     "Un momento de descanso profundo en la vejez."
+    ],
+    "estilo": "acting",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 0.0,
+    "texto_visible": "",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-SUSC-ad2-22.23.jpg"
+  },
+  {
+   "id": "R4-SUSC-ad2-25.80",
+   "proyecto": "FOUNDER-R4-SUSC",
+   "pieza": "ad2",
+   "t0": 25.8,
+   "t1": 27.9,
+   "modo": "full",
+   "clip": "frasco/unboxing/Unboxing_iPhone_no_UI_202606031819 (1).mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "suscripción te llega solo todos los meses",
+   "oracion": "con la suscripción te llega solo todos los meses y con envío gratis, toca el botón de acá abajo",
+   "sistema": {
+    "descripcion": "Un líquido ámbar gotea sobre una superficie de madera oscura.",
+    "sirve_para": [
+     "Mostrar la textura del producto.",
+     "Enfatizar la calidad del líquido.",
+     "Visualizar el proceso de aplicación."
+    ],
+    "estilo": "producto-real",
+    "real_o_3d": "real",
+    "hay_persona": false,
+    "frac_persona": 0.44,
+    "frac_cara": 0.0,
+    "texto_visible": "",
+    "es_endcard": false,
+    "modelo": "gemma-4-E4B-it llama.cpp Q4_K_M"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-SUSC-ad2-25.80.jpg"
+  },
+  {
+   "id": "R4-SUSC-ad2-29.27",
+   "proyecto": "FOUNDER-R4-SUSC",
+   "pieza": "ad2",
+   "t0": 29.267,
+   "t1": 30.9,
+   "modo": "fondo",
+   "clip": "frasco/real/r69-c2_man-hands-bottle-to-woman.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "gratis, toca el botón de acá abajo",
+   "oracion": "con la suscripción te llega solo todos los meses y con envío gratis, toca el botón de acá abajo",
+   "sistema": {
+    "descripcion": "Un grupo de trabajadores celebra en un almacén mientras una mujer le entrega un frasco de gotas a un hombre mayor con traje azul.",
+    "sirve_para": [
+     "Celebración del lanzamiento de un nuevo producto",
+     "El espíritu de equipo en el centro de logística",
+     "Liderazgo y éxito empresarial en la fábrica"
+    ],
+    "estilo": "producto-real",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 0.02,
+    "texto_visible": "MENTRA",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-SUSC-ad2-29.27.jpg"
+  },
+  {
+   "id": "R4-SUSC-ad3-2.98",
+   "proyecto": "FOUNDER-R4-SUSC",
+   "pieza": "ad3",
+   "t0": 2.98,
+   "t1": 4.633,
+   "modo": "full",
+   "clip": "frasco/real/r68-ad4_daylight-shifts-across-bottle.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "para nunca quedarte sin gotas.",
+   "oracion": "Así te suscribes a MENTRA en 30 segundos para nunca quedarte sin gotas.",
+   "sistema": {
+    "descripcion": "Un frasco de MENTRA LABS reposa sobre la bandeja de un asiento de avión junto a la ventana.",
+    "sirve_para": [
+     "Mantén tu bienestar durante los vuelos largos.",
+     "Tu aliado esencial para viajar con estilo y cuidado.",
+     "La rutina de cuidado perfecta para el viajero moderno."
+    ],
+    "estilo": "producto-real",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 0.62,
+    "frac_cara": 0.0,
+    "texto_visible": "MENTRA LABS 60 ml",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-SUSC-ad3-2.98.jpg"
+  },
+  {
+   "id": "R4-SUSC-ad3-4.63",
+   "proyecto": "FOUNDER-R4-SUSC",
+   "pieza": "ad3",
+   "t0": 4.633,
+   "t1": 7.2,
+   "modo": "fondo",
+   "clip": "niebla-fatiga/ugc/r68-ad1_hands-typing-on-keyboard.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "gotas. Paso 1, entras al link. Paso 2:",
+   "oracion": "Así te suscribes a MENTRA en 30 segundos para nunca quedarte sin gotas. Paso 1, entras al link. Paso 2: elegís la suscripción mensual.",
+   "sistema": {
+    "descripcion": "Un hombre escribe rítmicamente en el teclado de una computadora portátil plateada sobre un escritorio de madera.",
+    "sirve_para": [
+     "Representar el trabajo remoto o home office.",
+     "Ilustrar la concentración y la productividad digital.",
+     "Mostrar un estilo de vida tranquilo y enfocado."
+    ],
+    "estilo": "producto-real",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 0.0,
+    "texto_visible": "",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-SUSC-ad3-4.63.jpg"
+  },
+  {
+   "id": "R4-SUSC-ad3-11.67",
+   "proyecto": "FOUNDER-R4-SUSC",
+   "pieza": "ad3",
+   "t0": 11.667,
+   "t1": 14.3,
+   "modo": "split",
+   "clip": "frasco/unboxing/Woman_packs_bottle_into_bag_202609082118.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "Todos los meses llega a tu casa con envío gratis",
+   "oracion": "Todos los meses llega a tu casa con envío gratis antes de que se te termine el frasco.",
+   "sistema": {
+    "descripcion": "Manos sostienen un objeto de color marrón en una superficie de madera.",
+    "sirve_para": [
+     "Mostrar el uso del producto en manos.",
+     "Enfatizar la textura del envase.",
+     "Secuencia de aplicación del tratamiento."
+    ],
+    "estilo": "producto-real",
+    "real_o_3d": "real",
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 0.0,
+    "texto_visible": "",
+    "es_endcard": false,
+    "modelo": "gemma-4-E4B-it llama.cpp Q4_K_M"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-SUSC-ad3-11.67.jpg"
+  },
+  {
+   "id": "R4-SUSC-ad3-14.30",
+   "proyecto": "FOUNDER-R4-SUSC",
+   "pieza": "ad3",
+   "t0": 14.3,
+   "t1": 16.1,
+   "modo": "split",
+   "clip": "frasco/real/r68-ad3_man-reading-bottle.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "gratis antes de que se te termine el frasco.",
+   "oracion": "Todos los meses llega a tu casa con envío gratis antes de que se te termine el frasco.",
+   "sistema": {
+    "descripcion": "un hombre mayor examina con atención un frasco de color ámbar en una cocina",
+    "sirve_para": [
+     "Un hombre descubre los beneficios de MENTRA.",
+     "Leyendo cuidadosamente las instrucciones de un suplemento.",
+     "Explorando los ingredientes de un nuevo producto natural."
+    ],
+    "estilo": "producto-real",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 1.0,
+    "texto_visible": "MENTRA, 1 fl oz",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-SUSC-ad3-14.30.jpg"
+  },
+  {
+   "id": "R4-SUSC-ad3-16.10",
+   "proyecto": "FOUNDER-R4-SUSC",
+   "pieza": "ad3",
+   "t0": 16.1,
+   "t1": 18.4,
+   "modo": "split",
+   "clip": "frasco/real/r71-ad6_man-holding-bottle-nodding.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "No tenés que acordarte de nada más.",
+   "oracion": "No tenés que acordarte de nada más.",
+   "sistema": {
+    "descripcion": "un hombre con bata de médico sostiene un frasco de Mentra frente a la cámara en un consultorio",
+    "sirve_para": [
+     "Un experto en salud respalda nuestra fórmula.",
+     "La confianza médica que necesitas para tu bienestar.",
+     "Descubre el secreto detrás de Mentra."
+    ],
+    "estilo": "producto-real",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 1.0,
+    "texto_visible": "MENTRA",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-SUSC-ad3-16.10.jpg"
+  },
+  {
+   "id": "R4-SUSC-ad3-18.40",
+   "proyecto": "FOUNDER-R4-SUSC",
+   "pieza": "ad3",
+   "t0": 18.4,
+   "t1": 21.333,
+   "modo": "split",
+   "clip": "frasco/real/r68-ad7_man-raises-mentra-bottle.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "entonces tenes el link aca abajo y listo.",
+   "oracion": "entonces tenes el link aca abajo y listo.",
+   "sistema": {
+    "descripcion": "Un hombre de mediana edad sonríe a la cámara mientras sostiene un frasco de Mentra con un gotero en un interior.",
+    "sirve_para": [
+     "Presentar el producto de forma cercana y humana.",
+     "Mostrar la marca de manera clara en un entorno cotidiano.",
+     "Transmitir confianza y bienestar mediante la expresión del modelo."
+    ],
+    "estilo": "producto-real",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 1.0,
+    "texto_visible": "M MENTRA 60 ml",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-SUSC-ad3-18.40.jpg"
+  },
+  {
+   "id": "R4-SUSC-ad4-3.30",
+   "proyecto": "FOUNDER-R4-SUSC",
+   "pieza": "ad4",
+   "t0": 3.3,
+   "t1": 4.8333,
+   "modo": "full",
+   "clip": "oido/circulacion/Camera_pushing_toward_jar_202608152011.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "de volver a comprarlo suelto.",
+   "oracion": "Si ya tomas mentra para el zumbido en el oído, hacé esta cuenta antes de volver a comprarlo suelto.",
+   "sistema": {
+    "descripcion": "Un frasco de vidrio ámbar con gotero de la marca Mentra Labs permanece inmóvil sobre una mesa de madera rústica, iluminado por una lámpara de luz cálida al fondo.",
+    "sirve_para": [
+     "Presentamos una solución natural para recuperar tu concentración diaria.",
+     "Descubre el suplemento diseñado para devolverte la claridad y el enfoque mental.",
+     "Un hábito simple antes de dormir para calmar tu mente de los molestos zumbidos."
+    ],
+    "estilo": "escena-sin-persona",
+    "real_o_3d": null,
+    "hay_persona": false,
+    "frac_persona": 0.0,
+    "frac_cara": 0.0,
+    "texto_visible": "MENTRA LABS SUPLEMENTO ALIMENTARIO LÍQUIDO ENFOQUE CLARIDAD RENDIMIENTO 60 ml INDUSTRIA ARGENTINA",
+    "es_endcard": null,
+    "modelo": "gemini-3.5-flash"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-SUSC-ad4-3.30.jpg"
+  },
+  {
+   "id": "R4-SUSC-ad4-9.30",
+   "proyecto": "FOUNDER-R4-SUSC",
+   "pieza": "ad4",
+   "t0": 9.3,
+   "t1": 13.8,
+   "modo": "fondo",
+   "clip": "otros/varios/r69-c2_ugc.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "pesos y con la suscripción vale $49.990 pesos.",
+   "oracion": "Un frasco suelto por mes vale $61.990 pesos y con la suscripción vale $49.990 pesos.",
+   "sistema": {
+    "descripcion": "Una mano sostiene y rota lentamente un pequeño frasco de vidrio ámbar de Mentra Labs frente a un fondo de plantas iluminado por luz natural.",
+    "sirve_para": [
+     "Presentación estética de un suplemento natural.",
+     "Mostrar el packaging y diseño de marca de Mentra Labs.",
+     "Contenido de estilo de vida saludable y bienestar."
+    ],
+    "estilo": "producto-real",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 0.0,
+    "texto_visible": "M MENTRA LABS SUPLEMENTO ALIMENTARIO LÍQUIDO OÍDOS EQUILIBRIO DESCANSO 60 ml INDUSTRIA ARGENTINA",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-SUSC-ad4-9.30.jpg"
+  },
+  {
+   "id": "R4-SUSC-ad4-18.63",
+   "proyecto": "FOUNDER-R4-SUSC",
+   "pieza": "ad4",
+   "t0": 18.6333,
+   "t1": 19.8,
+   "modo": "full",
+   "clip": "otros/varios/r68-ad3_finger-taps-play-and-slide.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "sin que tengas que acordarte,",
+   "oracion": "Y además solo todos los meses con envío gratis, sin que tengas que acordarte, Si ya sabes de que vas a seguir tomando los formas más barata.",
+   "sistema": {
+    "descripcion": "Un hombre sostiene un smartphone y utiliza sus dedos para interactuar con una aplicación de reproducción de audio que muestra una forma de onda en una sala de estar.",
+    "sirve_para": [
+     "Tutorial sobre cómo usar aplicaciones de audio",
+     "Demostración de una interfaz de reproductor de música",
+     "Escena de una persona escuchando un podcast en casa"
+    ],
+    "estilo": "producto-real",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 0.0,
+    "texto_visible": "0:40",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-SUSC-ad4-18.63.jpg"
+  },
+  {
+   "id": "R4-SUSC-ad4-23.20",
+   "proyecto": "FOUNDER-R4-SUSC",
+   "pieza": "ad4",
+   "t0": 23.2,
+   "t1": 25.0,
+   "modo": "fondo",
+   "clip": "frasco/real/r69-c2_mentra-bottle-floats-and-ear.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "barata. así que toca el botón de acá abajo.",
+   "oracion": "además solo todos los meses con envío gratis, sin que tengas que acordarte, Si ya sabes de que vas a seguir tomando los formas más barata. así que toca el botón de acá abajo.",
+   "sistema": {
+    "descripcion": "Un frasco de suplemento líquido Mentra Labs se muestra en primer plano junto a una silueta estilizada de una cabeza humana con el oído iluminado en un ambiente cálido y brillante.",
+    "sirve_para": [
+     "Recupera tu equilibrio y descanso con Mentra Labs.",
+     "Cuidado auditivo natural en cada gota.",
+     "Mentra Labs: bienestar para tus oídos."
+    ],
+    "estilo": "3d-dorado-cinematico",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 0.98,
+    "frac_cara": 0.0,
+    "texto_visible": "M MENTRA LABS SUPLEMENTO ALIMENTARIO LIQUIDO OÍDOS EQUILIBRIO DESCANSO 60 ml INDUSTRIA ARGENTINA",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-SUSC-ad4-23.20.jpg"
+  },
+  {
+   "id": "R4-SUSC-ad5-4.70",
+   "proyecto": "FOUNDER-R4-SUSC",
+   "pieza": "ad5",
+   "t0": 4.7,
+   "t1": 7.567,
+   "modo": "fondo",
+   "clip": "insomnio/ugc/r71-ad6_couple-sleeping-peacefully.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "y que alguien me cuente que volvió a dormir de corrido",
+   "oracion": "y que alguien me cuente que volvió a dormir de corrido es lo que me hace seguir con esto.",
+   "sistema": {
+    "descripcion": "Una pareja de mediana edad duerme abrazada en una cama dentro de una habitación con luz cálida.",
+    "sirve_para": [
+     "La importancia del afecto y la conexión en la pareja.",
+     "Momentos de paz y descanso en el hogar.",
+     "Estabilidad emocional y convivencia."
+    ],
+    "estilo": "acting",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 0.0,
+    "texto_visible": "",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-SUSC-ad5-4.70.jpg"
+  },
+  {
+   "id": "R4-SUSC-ad5-11.40",
+   "proyecto": "FOUNDER-R4-SUSC",
+   "pieza": "ad5",
+   "t0": 11.4,
+   "t1": 12.933,
+   "modo": "cutaway",
+   "clip": "frasco/unboxing/Unboxing_iPhone_no_UI_202606031819.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "Armamos la suscripción para que",
+   "oracion": "Si a vos también te bajó, no lo cortes Armamos la suscripción para que te llegue todos los meses con envío gratis, acá te dejo el link",
+   "sistema": {
+    "descripcion": "Un frasco de vidrio con tapa de rosca se encuentra sobre una superficie de madera.",
+    "sirve_para": [
+     "Mostrar el producto en un entorno natural.",
+     "Enfatizar la calidad del envase.",
+     "Presentación de producto en un ambiente cálido."
+    ],
+    "estilo": "producto-real",
+    "real_o_3d": "real",
+    "hay_persona": false,
+    "frac_persona": 0.58,
+    "frac_cara": 0.0,
+    "texto_visible": "",
+    "es_endcard": false,
+    "modelo": "gemma-4-E4B-it llama.cpp Q4_K_M"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-SUSC-ad5-11.40.jpg"
+  },
+  {
+   "id": "R4-SUSC-ad5-15.07",
+   "proyecto": "FOUNDER-R4-SUSC",
+   "pieza": "ad5",
+   "t0": 15.067,
+   "t1": 16.3,
+   "modo": "cutaway",
+   "clip": "otros/varios/r69-c2_ugc.mp4",
+   "clip_en_banco": true,
+   "frase_tapada": "acá te dejo el link",
+   "oracion": "Si a vos también te bajó, no lo cortes Armamos la suscripción para que te llegue todos los meses con envío gratis, acá te dejo el link",
+   "sistema": {
+    "descripcion": "Una mano sostiene y rota lentamente un pequeño frasco de vidrio ámbar de Mentra Labs frente a un fondo de plantas iluminado por luz natural.",
+    "sirve_para": [
+     "Presentación estética de un suplemento natural.",
+     "Mostrar el packaging y diseño de marca de Mentra Labs.",
+     "Contenido de estilo de vida saludable y bienestar."
+    ],
+    "estilo": "producto-real",
+    "real_o_3d": null,
+    "hay_persona": true,
+    "frac_persona": 1.0,
+    "frac_cara": 0.0,
+    "texto_visible": "M MENTRA LABS SUPLEMENTO ALIMENTARIO LÍQUIDO OÍDOS EQUILIBRIO DESCANSO 60 ml INDUSTRIA ARGENTINA",
+    "es_endcard": null,
+    "modelo": "gemma-4-26b-a4b-it"
+   },
+   "estado": "vigente",
+   "frame": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\auditoria-broll\\R4_frames\\R4-SUSC-ad5-15.07.jpg"
+  }
+ ],
+ "avisos": [
+  "FOUNDER-R4-SUSC/ad1: sin timeline.json"
+ ]
+}

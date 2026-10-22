@@ -1,0 +1,14 @@
+[
+ {
+  "id": "B7-ad1-00",
+  "verdad": "¿Cuánto tiempo tengo que tomar Mentra para ver resultados? No me baja el pitido en el oído con nada.",
+  "pred": "¿Cuánto tiempo tengo que tomar mentra para ver resultados? No me baja el pitido en el oído con nada. Esto lo tendría que saber todo el mundo. Así es.",
+  "s": 11.491
+ },
+ {
+  "id": "B7-ad1-01",
+  "verdad": "La respuesta es tres meses, y te explico por qué. Y también te cuento qué pasa después, así matamos dos pájaros de un tiro.",
+  "pred": "La respuesta es tres meses y te explico por qué. Y también te cuento qué pasa después. Así matamos dos pájaros de un tiro. Tenelo muy en cuenta.",
+  "s": 10.705
+ }
+]

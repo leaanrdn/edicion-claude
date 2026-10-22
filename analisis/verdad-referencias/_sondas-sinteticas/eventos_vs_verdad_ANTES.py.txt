@@ -1,0 +1,211 @@
+"""eventos_vs_verdad.py - mide la salida de fusionar_eventos.py contra la VERDAD auditada (solo numeros).
+
+Uso (PYTHONUTF8=1, `.venv-voz/Scripts/python.exe`):
+    python scripts/verificar/eventos_vs_verdad.py <dir_E> <dir_verdad> <dir_ocr_completo> [--json salida.json]
+        dir_E             `_paso-E/` (salida de fusionar_eventos.py; trae `eventos` dentro de cada JSON)
+        dir_verdad        analisis/verdad-referencias (R68-jjN.json; solo los R68, R69 NO se abre)
+        dir_ocr_completo  `_paso-A/_ocr/` (OCR a 2 cuadros/s cacheado: jjN.json)
+Imprime:
+  (ii)  elementos: recall de entrada y de salida (+-TOL_EL s), error medio en s, falsos
+  (iii) textos: pistas de texto del OCR completo (sin subtitulo) y de la verdad que los eventos NO leyeron
+  (iv)  movimiento -> medio contra la verdad (matriz) y las verificaciones puntuales (3D que gira, placa)
+  (v)   reloj por etapa y cuadros de OCR contra el OCR completo
+"""
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import eventos_video as ev  # noqa: E402
+
+tev = ev.tev
+TOL_EL = 0.5
+SOLAPE_MIN = 0.3
+RATIO_TXT = 0.7
+
+
+def cargar(p):
+    return json.loads(Path(p).read_text(encoding="utf-8"))
+
+
+def elementos_verdad(v):
+    """overlays + planos insert/pip de la verdad (los pip contiguos son UN elemento); solo antes de auditado_hasta_s."""
+    T = v.get("auditado_hasta_s") or 1e9
+    out = []
+    for o in v.get("overlays") or []:
+        if o["t0"] < T:
+            out.append({"t0": o["t0"], "t1": o["t1"], "tipo": o["tipo"], "texto": o.get("texto")})
+    pips = []
+    for p in v["planos"]:
+        if p["t0"] >= T:
+            continue
+        if p["composicion"] == "insert":
+            out.append({"t0": p["t0"], "t1": min(p["t1"], T), "tipo": "insert", "texto": None})
+        elif p["composicion"] == "pip":
+            if pips and abs(pips[-1]["t1"] - p["t0"]) < 0.05:
+                pips[-1]["t1"] = p["t1"]
+            else:
+                pips.append({"t0": p["t0"], "t1": p["t1"], "tipo": "pip", "texto": None})
+    return out + pips
+
+
+def solape(a, b):
+    return max(0.0, min(a["t1"], b["t1"]) - max(a["t0"], b["t0"]))
+
+
+def chequeo_elementos(E, v):
+    T = v.get("auditado_hasta_s") or 1e9
+    sis = [e for e in E["eventos"]["elementos"] if e["t0"] < T]
+    ver = elementos_verdad(v)
+    r = {"verdad": len(ver), "sistema": len(sis), "entrada_ok": 0, "salida_ok": 0, "err_t0": [], "err_t1": [], "perdidos": [], "falsos": []}
+    usados = set()
+    for o in ver:
+        c = [(solape(o, e), i) for i, e in enumerate(sis) if solape(o, e) >= SOLAPE_MIN]
+        if not c:
+            r["perdidos"].append(f"{o['t0']}-{o['t1']} {o['tipo']}")
+            continue
+        _, i = max(c)
+        usados.add(i)
+        e = sis[i]
+        e0, e1 = abs(e["t0"] - o["t0"]), abs(e["t1"] - min(o["t1"], T))
+        r["err_t0"].append(e0)
+        r["err_t1"].append(e1)
+        r["entrada_ok"] += e0 <= TOL_EL
+        r["salida_ok"] += e1 <= TOL_EL
+    for i, e in enumerate(sis):
+        if i not in usados and not any(solape(e, o) >= SOLAPE_MIN for o in ver):
+            r["falsos"].append(f"{e['t0']}-{e['t1']} {e['tipo']} {[t['texto'][:16] for t in e.get('textos', [])][:2]}")
+    return r
+
+
+def textos_sistema(E):
+    """Textos que leyeron los eventos: OCR de un cuadro por plano + el de los elementos, sin el subtitulo."""
+    sub = E["subtitulo"]
+    subd = {"hay": bool(sub.get("hay")), "h_letra": None, "y_centro": sub.get("y_centro")}
+    # h_letra no se guarda en el JSON fusionado de la base; se toma del bloque de eventos
+    ev_sub = E["eventos"]["subtitulo"]
+    subd["h_letra"] = ev_sub.get("h_letra")
+    out = []
+    for b in tev.a_bloques(E["eventos"].get("_lineas_ocr") or []):
+        if tev.texto_valido(b["txt"]) and not (subd["hay"] and subd["h_letra"] and ev._es_del_subtitulo(b, subd)):
+            out.append(b["txt"])
+    for e in E["eventos"]["elementos"]:
+        out += [t["texto"] for t in e.get("textos", [])]
+    return out
+
+
+def pistas_completas(ocr, E):
+    """Pistas de texto (>= 2 observaciones a 2 cuadros/s) del OCR completo que NO son subtitulo."""
+    ev_sub = E["eventos"]["subtitulo"]
+    subd = {"hay": bool(ev_sub.get("hay")), "h_letra": ev_sub.get("h_letra"), "y_centro": ev_sub.get("y_centro")}
+    bl = [b for b in tev.a_bloques(ocr["lineas"]) if tev.texto_valido(b["txt"])
+          and not (subd["hay"] and ev._es_del_subtitulo(b, subd))]
+    tracks = tev.a_tracks(bl, 0.5)
+    return [t for t in tracks if t["n"] >= 2]
+
+
+def chequeo_textos(E, ocr, v):
+    mios = textos_sistema(E)
+    pistas = pistas_completas(ocr, E)
+    T = v.get("auditado_hasta_s") or 1e9
+    pistas = [p for p in pistas if p["t0"] < T]
+    perd = [p for p in pistas if not any(ev.difflib_ratio(p["texto"], m) >= RATIO_TXT for m in mios)]
+    # textos que la verdad lista (overlays con texto)
+    vt = [o["texto"] for o in (v.get("overlays") or []) if o.get("texto") and o["t0"] < T]
+    perd_v = [t for t in vt if not any(ev.difflib_ratio(t, m) >= 0.6 for m in mios)]
+    return {"pistas_ocr_completo": len(pistas), "perdidas": len(perd), "perdidas_lista": [f"{p['t0']:.1f} {p['texto'][:22]}" for p in perd][:12],
+            "verdad_textos": len(vt), "verdad_perdidos": perd_v}
+
+
+def pares_planos(E, v):
+    """(plano del sistema con mayor solape, plano de la verdad) por cada plano de la verdad (el sistema puede tener otro numero)."""
+    out = []
+    for q in v["planos"]:
+        c = [(solape(q, p), p) for p in E["planos"]]
+        s, p = max(c, key=lambda x: x[0]) if c else (0, None)
+        if p is not None and s > 0:
+            out.append((p, q))
+    return out
+
+
+def chequeo_medio(E, v):
+    T = v.get("auditado_hasta_s") or 1e9
+    M = {}
+    det = []
+    for p, q in pares_planos(E, v):
+        if q["t0"] >= T:
+            continue
+        if q.get("medio") is not None:
+            got = p.get("medio")
+            M[(q["medio"], got)] = M.get((q["medio"], got), 0) + 1
+            if got != q["medio"]:
+                det.append(f"{q['t0']}-{q['t1']} verdad={q['medio']} sis={got} mov={p.get('movimiento')}")
+        else:
+            M[("null", p.get("movimiento"))] = M.get(("null", p.get("movimiento")), 0) + 1
+    return {"matriz": {f"{k[0]}->{k[1]}": n for k, n in M.items()}, "errores": det}
+
+
+def verificaciones(E, v, ref):
+    """3D que gira (jj3) y placa corta: lo que mide el sistema por plano en esos tiempos."""
+    out = []
+    for p, q in pares_planos(E, v):
+        if ref.endswith("jj3") and (abs(q["t0"] - 139.8) < 0.1 or abs(q["t0"] - 143.87) < 0.1):
+            out.append({"plano": f"{q['t0']}-{q['t1']}", "verdad_medio": q.get("medio"), "movimiento": p.get("movimiento"),
+                        "detalle": p.get("movimiento_detalle"), "actividad_tramos": p.get("actividad_tramos")})
+    return out
+
+
+def main(argv):
+    a = [x for x in argv]
+    jout = None
+    if "--json" in a:
+        i = a.index("--json"); jout = a[i + 1]; del a[i:i + 2]
+    dE, dV, dO = map(Path, a[:3])
+    tiempos = cargar(dE / "_tiempos.json") if (dE / "_tiempos.json").exists() else {}
+    res = {}
+    tot = {"verdad": 0, "entrada_ok": 0, "salida_ok": 0, "falsos": 0, "sistema": 0, "e0": [], "e1": [], "pistas": 0, "perd": 0}
+    for f in sorted(dV.glob("R68-jj*.json")):
+        ref = f.stem
+        if not (dE / f.name).exists():
+            continue
+        E, V = cargar(dE / f.name), cargar(f)
+        ocr = cargar(dO / (ref.split("-", 1)[1] + ".json"))
+        r = {"elementos": chequeo_elementos(E, V), "textos": chequeo_textos(E, ocr, V), "medio": chequeo_medio(E, V),
+             "verificaciones": verificaciones(E, V, ref)}
+        T = tiempos.get(ref, {})
+        n_ocr_completo = len({l["t"] for l in ocr["lineas"]})
+        r["reloj"] = {"etapas_s": {k: v for k, v in T.items() if k.endswith("_s")}, "dur_video_s": T.get("dur_video_s"),
+                      "cuadros_ocr_eventos": E["eventos"].get("_ocr_cuadros", 0) + E["eventos"].get("_ocr_cuadros_elementos", 0),
+                      "cuadros_ocr_completo": n_ocr_completo, "seg_ocr_completo": round(ocr.get("seg", 0), 1)}
+        res[ref] = r
+        el = r["elementos"]
+        tot["verdad"] += el["verdad"]; tot["entrada_ok"] += el["entrada_ok"]; tot["salida_ok"] += el["salida_ok"]
+        tot["falsos"] += len(el["falsos"]); tot["sistema"] += el["sistema"]; tot["e0"] += el["err_t0"]; tot["e1"] += el["err_t1"]
+        tot["pistas"] += r["textos"]["pistas_ocr_completo"]; tot["perd"] += r["textos"]["perdidas"]
+        print(f"== {ref}")
+        print(f"  (ii) elementos verdad={el['verdad']} sis={el['sistema']} entrada_ok={el['entrada_ok']} salida_ok={el['salida_ok']} "
+              f"err_t0={[round(x, 2) for x in el['err_t0']]} err_t1={[round(x, 2) for x in el['err_t1']]}")
+        if el["perdidos"]:
+            print(f"       perdidos: {el['perdidos']}")
+        if el["falsos"]:
+            print(f"       falsos ({len(el['falsos'])}): {el['falsos'][:6]}")
+        tx = r["textos"]
+        print(f"  (iii) pistas OCR completo={tx['pistas_ocr_completo']} perdidas={tx['perdidas']} | verdad textos={tx['verdad_textos']} perdidos={tx['verdad_perdidos']}")
+        if tx["perdidas_lista"]:
+            print(f"       {tx['perdidas_lista'][:6]}")
+        print(f"  (iv) medio {r['medio']['matriz']} errores={r['medio']['errores'][:4]}")
+        for x in r["verificaciones"]:
+            print(f"       verif {x}")
+        rl = r["reloj"]
+        print(f"  (v) reloj {rl['etapas_s']} · OCR cuadros eventos={rl['cuadros_ocr_eventos']} vs completo={rl['cuadros_ocr_completo']} "
+              f"(OCR completo {rl['seg_ocr_completo']} s)")
+    m = lambda l: round(sum(l) / len(l), 2) if l else None
+    print(f"TOTAL elementos: verdad={tot['verdad']} sis={tot['sistema']} entrada_ok={tot['entrada_ok']} salida_ok={tot['salida_ok']} "
+          f"err medio t0={m(tot['e0'])} t1={m(tot['e1'])} falsos={tot['falsos']} | textos: pistas={tot['pistas']} perdidas={tot['perd']}")
+    if jout:
+        Path(jout).write_text(json.dumps({"por_ref": res, "total": {k: v for k, v in tot.items() if k not in ("e0", "e1")}},
+                                         ensure_ascii=False, indent=1, default=ev._json_np), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

@@ -1,0 +1,136 @@
+{
+ "video": "referencias/verdad/R70-G5.mp4",
+ "segundos": 5.9,
+ "limites": [
+  {
+   "t": 1.2,
+   "tipo": "parcial",
+   "confianza": 0.38,
+   "puntos": 1.5,
+   "fuentes": [
+    "gem10",
+    "gem6",
+    "imp"
+   ],
+   "senales": {
+    "imp": 10.07,
+    "gem3": 3.43,
+    "gem6": 3.54,
+    "gem10": 3.1,
+    "gem16": 2.95,
+    "ecr6": 0.06,
+    "par": 0.25,
+    "parfrac": 0.25,
+    "tn_s": 0.05,
+    "tn_a": 0.05
+   }
+  },
+  {
+   "t": 4.07,
+   "tipo": "parcial",
+   "confianza": 0.38,
+   "puntos": 1.5,
+   "fuentes": [
+    "imp",
+    "tv"
+   ],
+   "senales": {
+    "imp": 23.48,
+    "gem3": 2.88,
+    "gem6": 2.94,
+    "gem10": 2.98,
+    "gem16": 2.76,
+    "ecr6": 0.19,
+    "par": 0.44,
+    "parfrac": 0.44,
+    "tn_s": 0.07,
+    "tn_a": 0.07
+   }
+  },
+  {
+   "t": 6.0,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 5.5,
+   "fuentes": [
+    "ecr6",
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ],
+   "senales": {
+    "imp": 44.75,
+    "gem3": 13.41,
+    "gem6": 10.18,
+    "gem10": 7.24,
+    "gem16": 6.08,
+    "ecr6": 0.55,
+    "par": 0.89,
+    "parfrac": 0.89,
+    "tn_s": 0.99,
+    "tn_a": 0.96
+   }
+  },
+  {
+   "t": 8.97,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 4.5,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ],
+   "senales": {
+    "imp": 35.95,
+    "gem3": 25.41,
+    "gem6": 22.98,
+    "gem10": 18.45,
+    "gem16": 14.45,
+    "ecr6": 0.45,
+    "par": 0.86,
+    "parfrac": 0.86,
+    "tn_s": 0.98,
+    "tn_a": 0.93
+   }
+  },
+  {
+   "t": 11.1,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 4.5,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ],
+   "senales": {
+    "imp": 46.33,
+    "gem3": 19.28,
+    "gem6": 14.42,
+    "gem10": 11.43,
+    "gem16": 9.94,
+    "ecr6": 0.34,
+    "par": 0.81,
+    "parfrac": 0.81,
+    "tn_s": 0.91,
+    "tn_a": 0.77
+   }
+  }
+ ]
+}

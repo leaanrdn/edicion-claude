@@ -1,0 +1,181 @@
+{
+ "ref": "R68-jj6",
+ "dur_s": 301.39,
+ "planos": [
+  {
+   "t0": 0.0,
+   "t1": 0.47,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video"
+  },
+  {
+   "t0": 0.47,
+   "t1": 2.43,
+   "quien": "broll",
+   "composicion": "insert",
+   "costura": null,
+   "caja": [
+    0.193,
+    0.479,
+    0.815,
+    0.979
+   ],
+   "medio": "video"
+  },
+  {
+   "t0": 2.43,
+   "t1": 4.57,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video"
+  },
+  {
+   "t0": 4.57,
+   "t1": 5.13,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video"
+  },
+  {
+   "t0": 5.13,
+   "t1": 6.47,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video"
+  },
+  {
+   "t0": 6.47,
+   "t1": 7.13,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video"
+  },
+  {
+   "t0": 7.13,
+   "t1": 9.03,
+   "quien": "broll",
+   "composicion": "insert",
+   "costura": null,
+   "caja": [
+    0.17,
+    0.6,
+    0.859,
+    0.904
+   ],
+   "medio": "video"
+  },
+  {
+   "t0": 9.03,
+   "t1": 11.57,
+   "quien": "broll",
+   "composicion": "insert",
+   "costura": null,
+   "caja": [
+    0.163,
+    0.567,
+    0.844,
+    0.9
+   ],
+   "medio": "video"
+  },
+  {
+   "t0": 11.57,
+   "t1": 14.1,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video"
+  },
+  {
+   "t0": 14.1,
+   "t1": 15.53,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video"
+  },
+  {
+   "t0": 15.53,
+   "t1": 16.97,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video"
+  },
+  {
+   "t0": 16.97,
+   "t1": 23.4,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video"
+  },
+  {
+   "t0": 23.4,
+   "t1": 25.67,
+   "quien": "broll",
+   "composicion": "insert",
+   "costura": null,
+   "caja": [
+    0.089,
+    0.179,
+    0.904,
+    0.525
+   ],
+   "medio": "video"
+  },
+  {
+   "t0": 25.67,
+   "t1": 35.93,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video"
+  },
+  {
+   "t0": 35.93,
+   "t1": 38.57,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video"
+  },
+  {
+   "t0": 38.57,
+   "t1": 150.0,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video"
+  }
+ ],
+ "_meta": {
+  "paso_c": {
+   "seg": 6.4,
+   "medio_pisados": 16,
+   "medio_ambiguos": 0,
+   "cajas_pisadas": 4,
+   "costuras_pisadas": 0,
+   "costuras_consenso": 0,
+   "musica_fuente": null
+  }
+ }
+}

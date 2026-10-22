@@ -1,0 +1,9 @@
+{"fecha": "15-10", "quien": "Leandro",
+ "cita": "TAMPOCO PUEDES CAMBIAR LA POSICIÓN/ALTURA DEL SUBTITULOS POR PLANO (o formato visual). TAMBIEN TE OLVIDASTE QUE EN PIP CROMA ESQUINA, LOS SUBTITULOS VAN JUSTO ARRIBA DE LA CABEZA DE LA PERSONA/PERSONAJE Y NO EN TODO EL CENTRO.",
+ "reglas_archivo": "reglas/SUBS-CARTELES-OVERLAYS.md",
+ "reglas_seccion": "## Textos de 2 renglones y comentarios leídos (15-10)",
+ "reglas_texto": "⛔⛔ (15-10 noche, Leandro) (1) La posición/altura del SUBTÍTULO NO cambia por plano ni por formato visual: el sub no salta de altura entre tomas (en H35 `mv_zonas` lo movía por tramo: ad6 470→830, ad9 470/600/1010, ad5 530, ad7 512). (2) En PIP CROMA ESQUINA el subtítulo va JUSTO ARRIBA DE LA CABEZA de la persona/personaje del pip, no en el centro de la pantalla. ⚠ A CONFIRMAR con Leandro cómo conviven (1) y (2) en un video que alterna a-roll y pip esquina (¿una sola altura = la de arriba de la cabeza del pip en todo el video?). Revisar `mv_zonas` de los 9 hooks H35 y del cuerpo.",
+ "skills": ["edicion-aroll", "croma-pip"],
+ "skill_texto": "(15-10, Leandro) El sub NO cambia de altura por plano/formato; en PIP croma esquina va JUSTO ARRIBA de la cabeza del pip, no al centro. Ver reglas/SUBS-CARTELES-OVERLAYS.md.",
+ "recordatorio": "Sub: NO cambia de altura por plano/formato (nada de mv_zonas por tramo) · PIP croma esquina → sub JUSTO ARRIBA de la cabeza del pip, no al centro (Leandro 15-10).",
+ "imprevisto": {"sintoma": "(Leandro) H35: el subtítulo cambia de altura entre tomas y en el pip croma esquina queda al centro, no arriba de la cabeza", "causa": "`mv_zonas` por tramo (ad6 470→830, ad9 470/600/1010) y la banda del sub tomada como centro de pantalla en pip", "accion": "una altura de sub para todo el video; en pip esquina, justo arriba de la cabeza del pip; confirmar con Leandro la convivencia"}}

@@ -1,0 +1,111 @@
+{
+ "R68": {
+  "inicio": "2026-10-01 20:00:00",
+  "cierre": "2026-10-04 08:40:00",
+  "retroactivo": true,
+  "piezas": 7,
+  "agentes_M": 209.9,
+  "coordinador_M_rango": [
+   140,
+   200
+  ],
+  "total_M_rango": [
+   350,
+   410
+  ],
+  "nota": "medido 04-10 con costo_edicion_tanda.py; agentes exactos (etiqueta [TAREA]); coordinador: 140 = sólo pedidos de edición/estado/música/entregas (análisis por tema), 200 = + reglas asentadas por correcciones; la cuenta automática da 412 M porque hereda R68 en pedidos sin tanda (sistema de análisis de referencias del 02-10, herramienta de tipografía, costos)"
+ },
+ "R69": {
+  "inicio": "2026-10-04 20:22:36",
+  "cierre": "2026-10-05 00:30:46",
+  "total_M": 222.9,
+  "agentes_M": 161.2,
+  "coordinador_M": 61.7
+ },
+ "R70": {
+  "inicio": "2026-10-05 21:18:26",
+  "cierre": "2026-10-05 22:36:15",
+  "total_M": 97.4,
+  "agentes_M": 62.4,
+  "coordinador_M": 35.0
+ },
+ "R71": {
+  "inicio": "2026-10-05 22:45:38",
+  "cierre": "2026-10-05 23:47:41",
+  "total_M": 143.6,
+  "agentes_M": 37.1,
+  "coordinador_M": 106.5
+ },
+ "R74": {
+  "inicio": "2026-10-09 20:50:12",
+  "cierre": "2026-10-12 12:41:06",
+  "total_M": 335.8,
+  "agentes_M": 102.6,
+  "coordinador_M": 233.2
+ },
+ "R75": {
+  "inicio": "2026-10-12 21:01:53"
+ },
+ "FOUNDER-H35": {
+  "cierre": "2026-10-18 23:11:31",
+  "total_M": 19.8,
+  "agentes_M": 19.8,
+  "coordinador_M": 0.0
+ },
+ "R75-H19": {
+  "cierre": "2026-10-16 01:54:22",
+  "total_M": 56.5,
+  "agentes_M": 56.5,
+  "coordinador_M": 0.0
+ },
+ "H30": {
+  "cierre": "2026-10-17 00:23:33",
+  "total_M": 4.3,
+  "agentes_M": 4.3,
+  "coordinador_M": 0.0
+ },
+ "H40": {
+  "cierre": "2026-10-18 00:05:57",
+  "total_M": 84.6,
+  "agentes_M": 46.5,
+  "coordinador_M": 38.1
+ },
+ "FOUNDER-H39-FIN-DE-ANIO": {
+  "cierre": "2026-10-19 07:48:53",
+  "total_M": 72.3,
+  "agentes_M": 72.3,
+  "coordinador_M": 0.0
+ },
+ "FOUNDER-H40-TAPA-VS-BAJA": {
+  "cierre": "2026-10-19 07:48:54",
+  "total_M": 39.8,
+  "agentes_M": 39.8,
+  "coordinador_M": 0.0
+ },
+ "H50": {
+  "cierre": "2026-10-20 04:04:48",
+  "total_M": 118.1,
+  "agentes_M": 67.1,
+  "coordinador_M": 51.0
+ },
+ "H53": {
+  "cierre": "2026-10-20 04:04:50",
+  "total_M": 87.1,
+  "agentes_M": 34.8,
+  "coordinador_M": 52.3
+ },
+ "FOUNDER-H59-RENOVADA-3": {
+  "inicio": "2026-10-20 15:43:45",
+  "cierre": "2026-10-20 22:40:41",
+  "total_M": 68.9,
+  "agentes_M": 68.9,
+  "coordinador_M": 0.0
+ },
+ "FOUNDER-H60-RENOVADA-4": {
+  "inicio": "2026-10-20 15:43:45",
+  "cierre": "2026-10-20 22:40:18",
+  "total_M": 57.3,
+  "agentes_M": 57.3,
+  "coordinador_M": 0.0
+ }
+}

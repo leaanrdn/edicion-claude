@@ -1,0 +1,640 @@
+{
+ "video": "robles.mp4",
+ "palabras": [
+  {
+   "t": 1.8,
+   "texto": "modelo",
+   "limpio_t": 1.6,
+   "positivo": true,
+   "color": "#FFFAF5",
+   "oscurece_anillo_1a6px": [
+    5.0,
+    10.0,
+    8.3,
+    6.0,
+    5.7,
+    4.7
+   ],
+   "sombra_corrida_px": [
+    25.4,
+    4.0
+   ],
+   "alto_tinta_px": 55,
+   "ancho_tinta_px": 224,
+   "ranking": [
+    {
+     "fuente": "Roboto%5Bwdth%2Cwght%5D.ttf w900",
+     "puntaje": 0.825,
+     "iou": 0.925,
+     "proporcion": 0.061,
+     "tinta": 0.016
+    },
+    {
+     "fuente": "Roboto%5Bwdth%2Cwght%5D.ttf w800",
+     "puntaje": 0.82,
+     "iou": 0.929,
+     "proporcion": 0.063,
+     "tinta": 0.032
+    },
+    {
+     "fuente": "Roboto%5Bwdth%2Cwght%5D.ttf w700",
+     "puntaje": 0.807,
+     "iou": 0.938,
+     "proporcion": 0.058,
+     "tinta": 0.088
+    },
+    {
+     "fuente": "Roboto%5Bwdth%2Cwght%5D.ttf w600",
+     "puntaje": 0.772,
+     "iou": 0.938,
+     "proporcion": 0.056,
+     "tinta": 0.162
+    },
+    {
+     "fuente": "Lato-Black.ttf",
+     "puntaje": 0.761,
+     "iou": 0.92,
+     "proporcion": 0.063,
+     "tinta": 0.129
+    },
+    {
+     "fuente": "Urbanist%5Bwght%5D.ttf w900",
+     "puntaje": 0.754,
+     "iou": 0.902,
+     "proporcion": 0.081,
+     "tinta": 0.051
+    },
+    {
+     "fuente": "Urbanist%5Bwght%5D.ttf w800",
+     "puntaje": 0.753,
+     "iou": 0.918,
+     "proporcion": 0.077,
+     "tinta": 0.101
+    },
+    {
+     "fuente": "Outfit%5Bwght%5D.ttf w700",
+     "puntaje": 0.749,
+     "iou": 0.922,
+     "proporcion": 0.107,
+     "tinta": 0.024
+    }
+   ]
+  },
+  {
+   "t": 6.9,
+   "texto": "presentado",
+   "limpio_t": 7.1,
+   "positivo": true,
+   "color": "#FFFBF7",
+   "oscurece_anillo_1a6px": [
+    15.7,
+    12.0,
+    8.3,
+    6.7,
+    5.0,
+    3.3
+   ],
+   "sombra_corrida_px": [
+    100.6,
+    1.8
+   ],
+   "alto_tinta_px": 69,
+   "ancho_tinta_px": 354,
+   "ranking": [
+    {
+     "fuente": "Roboto%5Bwdth%2Cwght%5D.ttf w900",
+     "puntaje": 0.754,
+     "iou": 0.81,
+     "proporcion": 0.028,
+     "tinta": 0.027
+    },
+    {
+     "fuente": "Roboto%5Bwdth%2Cwght%5D.ttf w800",
+     "puntaje": 0.73,
+     "iou": 0.807,
+     "proporcion": 0.027,
+     "tinta": 0.073
+    },
+    {
+     "fuente": "Urbanist%5Bwght%5D.ttf w900",
+     "puntaje": 0.719,
+     "iou": 0.815,
+     "proporcion": 0.02,
+     "tinta": 0.132
+    },
+    {
+     "fuente": "Roboto%5Bwdth%2Cwght%5D.ttf w700",
+     "puntaje": 0.708,
+     "iou": 0.805,
+     "proporcion": 0.021,
+     "tinta": 0.132
+    },
+    {
+     "fuente": "Urbanist%5Bwght%5D.ttf w800",
+     "puntaje": 0.702,
+     "iou": 0.814,
+     "proporcion": 0.014,
+     "tinta": 0.179
+    },
+    {
+     "fuente": "Poppins-Bold",
+     "puntaje": 0.68,
+     "iou": 0.904,
+     "proporcion": 0.136,
+     "tinta": 0.041
+    },
+    {
+     "fuente": "Roboto%5Bwdth%2Cwght%5D.ttf w600",
+     "puntaje": 0.672,
+     "iou": 0.792,
+     "proporcion": 0.017,
+     "tinta": 0.19
+    },
+    {
+     "fuente": "Poppins-ExtraBold",
+     "puntaje": 0.669,
+     "iou": 0.885,
+     "proporcion": 0.136,
+     "tinta": 0.024
+    }
+   ]
+  },
+  {
+   "t": 45.0,
+   "texto": "hora",
+   "limpio_t": 44.8,
+   "positivo": true,
+   "color": "#FFFBF6",
+   "oscurece_anillo_1a6px": [
+    8.0,
+    10.0,
+    7.0,
+    6.7,
+    5.7,
+    4.0
+   ],
+   "sombra_corrida_px": [
+    34.2,
+    13.6
+   ],
+   "alto_tinta_px": 57,
+   "ancho_tinta_px": 132,
+   "ranking": [
+    {
+     "fuente": "Roboto%5Bwdth%2Cwght%5D.ttf w800",
+     "puntaje": 0.684,
+     "iou": 0.856,
+     "proporcion": 0.108,
+     "tinta": 0.022
+    },
+    {
+     "fuente": "Roboto%5Bwdth%2Cwght%5D.ttf w900",
+     "puntaje": 0.681,
+     "iou": 0.853,
+     "proporcion": 0.113,
+     "tinta": 0.006
+    },
+    {
+     "fuente": "helvetica-compressed-5871d14b6903a",
+     "puntaje": 0.669,
+     "iou": 0.811,
+     "proporcion": 0.003,
+     "tinta": 0.277
+    },
+    {
+     "fuente": "Roboto%5Bwdth%2Cwght%5D.ttf w700",
+     "puntaje": 0.653,
+     "iou": 0.848,
+     "proporcion": 0.1,
+     "tinta": 0.091
+    },
+    {
+     "fuente": "Roboto%5Bwdth%2Cwght%5D.ttf w600",
+     "puntaje": 0.64,
+     "iou": 0.85,
+     "proporcion": 0.092,
+     "tinta": 0.144
+    },
+    {
+     "fuente": "Roboto%5Bwdth%2Cwght%5D.ttf w500",
+     "puntaje": 0.603,
+     "iou": 0.831,
+     "proporcion": 0.082,
+     "tinta": 0.212
+    },
+    {
+     "fuente": "Lato-Black.ttf",
+     "puntaje": 0.597,
+     "iou": 0.801,
+     "proporcion": 0.096,
+     "tinta": 0.119
+    },
+    {
+     "fuente": "PlusJakartaSans%5Bwght%5D.ttf w900",
+     "puntaje": 0.594,
+     "iou": 0.874,
+     "proporcion": 0.171,
+     "tinta": 0.048
+    }
+   ]
+  },
+  {
+   "t": 49.7,
+   "texto": "espera",
+   "limpio_t": 49.9,
+   "positivo": true,
+   "color": "#FFFBF4",
+   "oscurece_anillo_1a6px": [
+    9.7,
+    9.7,
+    5.7,
+    4.0,
+    3.0,
+    2.7
+   ],
+   "sombra_corrida_px": [
+    46.6,
+    13.4
+   ],
+   "alto_tinta_px": 61,
+   "ancho_tinta_px": 204,
+   "ranking": [
+    {
+     "fuente": "Roboto%5Bwdth%2Cwght%5D.ttf w800",
+     "puntaje": 0.567,
+     "iou": 0.864,
+     "proporcion": 0.192,
+     "tinta": 0.017
+    },
+    {
+     "fuente": "Roboto%5Bwdth%2Cwght%5D.ttf w700",
+     "puntaje": 0.563,
+     "iou": 0.856,
+     "proporcion": 0.184,
+     "tinta": 0.034
+    },
+    {
+     "fuente": "Roboto%5Bwdth%2Cwght%5D.ttf w900",
+     "puntaje": 0.542,
+     "iou": 0.864,
+     "proporcion": 0.196,
+     "tinta": 0.057
+    },
+    {
+     "fuente": "Poppins-Bold",
+     "puntaje": 0.533,
+     "iou": 0.878,
+     "proporcion": 0.226,
+     "tinta": 0.011
+    },
+    {
+     "fuente": "Roboto%5Bwdth%2Cwght%5D.ttf w600",
+     "puntaje": 0.531,
+     "iou": 0.852,
+     "proporcion": 0.181,
+     "tinta": 0.1
+    },
+    {
+     "fuente": "Figtree%5Bwght%5D.ttf w700",
+     "puntaje": 0.526,
+     "iou": 0.873,
+     "proporcion": 0.225,
+     "tinta": 0.019
+    },
+    {
+     "fuente": "helvetica-compressed-5871d14b6903a",
+     "puntaje": 0.524,
+     "iou": 0.758,
+     "proporcion": 0.056,
+     "tinta": 0.301
+    },
+    {
+     "fuente": "Manrope%5Bwght%5D.ttf w900",
+     "puntaje": 0.524,
+     "iou": 0.894,
+     "proporcion": 0.215,
+     "tinta": 0.096
+    }
+   ]
+  },
+  {
+   "t": 50.9,
+   "texto": "meses",
+   "limpio_t": 50.5,
+   "positivo": true,
+   "color": "#FFFAF5",
+   "oscurece_anillo_1a6px": [
+    4.7,
+    11.7,
+    7.3,
+    6.0,
+    5.0,
+    4.0
+   ],
+   "sombra_corrida_px": [
+    65.3,
+    -1.0
+   ],
+   "alto_tinta_px": 48,
+   "ancho_tinta_px": 199,
+   "ranking": [
+    {
+     "fuente": "helvetica-compressed-5871d14b6903a",
+     "puntaje": 0.589,
+     "iou": 0.837,
+     "proporcion": 0.06,
+     "tinta": 0.317
+    },
+    {
+     "fuente": "Roboto%5Bwdth%2Cwght%5D.ttf w600",
+     "puntaje": 0.444,
+     "iou": 0.805,
+     "proporcion": 0.235,
+     "tinta": 0.018
+    },
+    {
+     "fuente": "Roboto%5Bwdth%2Cwght%5D.ttf w700",
+     "puntaje": 0.437,
+     "iou": 0.817,
+     "proporcion": 0.234,
+     "tinta": 0.059
+    },
+    {
+     "fuente": "Lato-Black.ttf",
+     "puntaje": 0.432,
+     "iou": 0.785,
+     "proporcion": 0.223,
+     "tinta": 0.038
+    },
+    {
+     "fuente": "Urbanist%5Bwght%5D.ttf w700",
+     "puntaje": 0.416,
+     "iou": 0.782,
+     "proporcion": 0.241,
+     "tinta": 0.01
+    },
+    {
+     "fuente": "Roboto%5Bwdth%2Cwght%5D.ttf w800",
+     "puntaje": 0.412,
+     "iou": 0.827,
+     "proporcion": 0.24,
+     "tinta": 0.108
+    },
+    {
+     "fuente": "Helvetica-Bold",
+     "puntaje": 0.408,
+     "iou": 0.822,
+     "proporcion": 0.252,
+     "tinta": 0.071
+    },
+    {
+     "fuente": "PlusJakartaSans%5Bwght%5D.ttf w700",
+     "puntaje": 0.408,
+     "iou": 0.808,
+     "proporcion": 0.262,
+     "tinta": 0.015
+    }
+   ]
+  },
+  {
+   "t": 6.0,
+   "texto": "septiembre",
+   "limpio_t": 6.4,
+   "positivo": true,
+   "color": "#FAF3EA",
+   "oscurece_anillo_1a6px": [
+    5.3,
+    8.5,
+    4.7,
+    3.7,
+    3.7,
+    3.0
+   ],
+   "sombra_corrida_px": [
+    45.3,
+    3.9
+   ],
+   "alto_tinta_px": 37,
+   "ancho_tinta_px": 165,
+   "ranking": [
+    {
+     "fuente": "Urbanist%5Bwght%5D.ttf w800",
+     "puntaje": 0.47,
+     "iou": 0.711,
+     "proporcion": 0.157,
+     "tinta": 0.012
+    },
+    {
+     "fuente": "Urbanist%5Bwght%5D.ttf w900",
+     "puntaje": 0.455,
+     "iou": 0.726,
+     "proporcion": 0.162,
+     "tinta": 0.055
+    },
+    {
+     "fuente": "Roboto%5Bwdth%2Cwght%5D.ttf w600",
+     "puntaje": 0.447,
+     "iou": 0.7,
+     "proporcion": 0.166,
+     "tinta": 0.006
+    },
+    {
+     "fuente": "Urbanist%5Bwght%5D.ttf w700",
+     "puntaje": 0.426,
+     "iou": 0.691,
+     "proporcion": 0.149,
+     "tinta": 0.085
+    },
+    {
+     "fuente": "Roboto%5Bwdth%2Cwght%5D.ttf w700",
+     "puntaje": 0.424,
+     "iou": 0.72,
+     "proporcion": 0.17,
+     "tinta": 0.082
+    },
+    {
+     "fuente": "Roboto%5Bwdth%2Cwght%5D.ttf w500",
+     "puntaje": 0.416,
+     "iou": 0.69,
+     "proporcion": 0.158,
+     "tinta": 0.073
+    },
+    {
+     "fuente": "Poppins-SemiBold",
+     "puntaje": 0.413,
+     "iou": 0.733,
+     "proporcion": 0.212,
+     "tinta": 0.004
+    },
+    {
+     "fuente": "Roboto%5Bwdth%2Cwght%5D.ttf w800",
+     "puntaje": 0.396,
+     "iou": 0.728,
+     "proporcion": 0.177,
+     "tinta": 0.133
+    }
+   ]
+  },
+  {
+   "t": 14.1,
+   "texto": "podrían",
+   "limpio_t": 14.3,
+   "positivo": true,
+   "color": "#FBF3ED",
+   "oscurece_anillo_1a6px": [
+    4.0,
+    6.0,
+    5.0,
+    4.3,
+    4.3,
+    3.0
+   ],
+   "sombra_corrida_px": [
+    26.3,
+    -0.7
+   ],
+   "alto_tinta_px": 44,
+   "ancho_tinta_px": 123,
+   "ranking": [
+    {
+     "fuente": "Urbanist%5Bwght%5D.ttf w600",
+     "puntaje": 0.324,
+     "iou": 0.66,
+     "proporcion": 0.206,
+     "tinta": 0.054
+    },
+    {
+     "fuente": "Manrope%5Bwght%5D.ttf w600",
+     "puntaje": 0.308,
+     "iou": 0.633,
+     "proporcion": 0.202,
+     "tinta": 0.044
+    },
+    {
+     "fuente": "Nunito%5Bwght%5D.ttf w600",
+     "puntaje": 0.308,
+     "iou": 0.633,
+     "proporcion": 0.211,
+     "tinta": 0.018
+    },
+    {
+     "fuente": "Urbanist%5Bwght%5D.ttf w700",
+     "puntaje": 0.297,
+     "iou": 0.691,
+     "proporcion": 0.218,
+     "tinta": 0.136
+    },
+    {
+     "fuente": "Roboto%5Bwdth%2Cwght%5D.ttf w400",
+     "puntaje": 0.294,
+     "iou": 0.581,
+     "proporcion": 0.19,
+     "tinta": 0.003
+    },
+    {
+     "fuente": "Manrope%5Bwght%5D.ttf w700",
+     "puntaje": 0.291,
+     "iou": 0.664,
+     "proporcion": 0.21,
+     "tinta": 0.116
+    },
+    {
+     "fuente": "Outfit%5Bwght%5D.ttf w500",
+     "puntaje": 0.279,
+     "iou": 0.684,
+     "proporcion": 0.238,
+     "tinta": 0.097
+    },
+    {
+     "fuente": "Urbanist%5Bwght%5D.ttf w500",
+     "puntaje": 0.276,
+     "iou": 0.617,
+     "proporcion": 0.187,
+     "tinta": 0.121
+    }
+   ]
+  }
+ ],
+ "total": [
+  {
+   "fuente": "Roboto%5Bwdth%2Cwght%5D.ttf w700",
+   "promedio": 0.54
+  },
+  {
+   "fuente": "Roboto%5Bwdth%2Cwght%5D.ttf w800",
+   "promedio": 0.54
+  },
+  {
+   "fuente": "Roboto%5Bwdth%2Cwght%5D.ttf w900",
+   "promedio": 0.536
+  },
+  {
+   "fuente": "Roboto%5Bwdth%2Cwght%5D.ttf w600",
+   "promedio": 0.531
+  },
+  {
+   "fuente": "Urbanist%5Bwght%5D.ttf w800",
+   "promedio": 0.51
+  },
+  {
+   "fuente": "Urbanist%5Bwght%5D.ttf w900",
+   "promedio": 0.507
+  },
+  {
+   "fuente": "Roboto%5Bwdth%2Cwght%5D.ttf w500",
+   "promedio": 0.502
+  },
+  {
+   "fuente": "Urbanist%5Bwght%5D.ttf w700",
+   "promedio": 0.494
+  },
+  {
+   "fuente": "helvetica-compressed-5871d14b6903a",
+   "promedio": 0.486
+  },
+  {
+   "fuente": "Lato-Black.ttf",
+   "promedio": 0.461
+  },
+  {
+   "fuente": "Figtree%5Bwght%5D.ttf w700",
+   "promedio": 0.461
+  },
+  {
+   "fuente": "AlbertSans%5Bwght%5D.ttf w800",
+   "promedio": 0.461
+  },
+  {
+   "fuente": "Helvetica-Bold",
+   "promedio": 0.461
+  },
+  {
+   "fuente": "Manrope%5Bwght%5D.ttf w900",
+   "promedio": 0.452
+  },
+  {
+   "fuente": "Manrope%5Bwght%5D.ttf w800",
+   "promedio": 0.452
+  },
+  {
+   "fuente": "AlbertSans%5Bwght%5D.ttf w700",
+   "promedio": 0.452
+  },
+  {
+   "fuente": "Urbanist%5Bwght%5D.ttf w600",
+   "promedio": 0.445
+  },
+  {
+   "fuente": "Manrope%5Bwght%5D.ttf w700",
+   "promedio": 0.444
+  },
+  {
+   "fuente": "Poppins-Bold",
+   "promedio": 0.441
+  },
+  {
+   "fuente": "AlbertSans%5Bwght%5D.ttf w900",
+   "promedio": 0.439
+  }
+ ]
+}

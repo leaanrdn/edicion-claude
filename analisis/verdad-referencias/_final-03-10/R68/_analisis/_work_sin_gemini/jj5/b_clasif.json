@@ -1,0 +1,93 @@
+{
+ "clasif": [
+  {
+   "t0": 0.0,
+   "t1": 0.43,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.0,
+    0.574,
+    0.577,
+    1.0
+   ],
+   "_razon": "persona chica pegada abajo-costado con otra figura mayor y el a-roll del video",
+   "_hablando": false,
+   "_combo": 0.0075499992817640305
+  },
+  {
+   "t0": 0.43,
+   "t1": 0.97,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.0,
+    0.575,
+    0.586,
+    1.0
+   ],
+   "_razon": "persona chica pegada abajo-costado con otra figura mayor y el a-roll del video",
+   "_hablando": false,
+   "_combo": 0.10900000110268593
+  },
+  {
+   "t0": 0.97,
+   "t1": 1.43,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.0,
+    0.569,
+    0.576,
+    1.0
+   ],
+   "_razon": "persona chica pegada abajo-costado con otra figura mayor y el a-roll del video",
+   "_hablando": true,
+   "_combo": 0.8617227077484131
+  },
+  {
+   "t0": 1.43,
+   "t1": 1.97,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.0,
+    0.569,
+    0.575,
+    1.0
+   ],
+   "_razon": "persona chica pegada abajo-costado con otra figura mayor y el a-roll del video",
+   "_hablando": false,
+   "_combo": 0.018500001169741154
+  },
+  {
+   "t0": 1.97,
+   "t1": 2.5,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "cambia 0.83: otro plano entero",
+   "_hablando": true,
+   "_combo": 1.436009906232357
+  },
+  {
+   "t0": 2.5,
+   "t1": 87.723583,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "persona unica hablando (sin otro a-roll con que comparar)",
+   "_hablando": true,
+   "_combo": 1.3319239020347595
+  }
+ ],
+ "n_planos": 6,
+ "boca_contra": "voz_aislada",
+ "placas_unidas": []
+}

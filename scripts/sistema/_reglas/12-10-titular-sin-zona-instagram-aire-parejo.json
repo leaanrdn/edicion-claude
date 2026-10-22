@@ -1,0 +1,7 @@
+{"fecha":"12-10","quien":"Leandro",
+ "cita":"BORRA LA ZONA DE INSTAGRAM. ESE CRITERIO NO ES MÁS VALIDO. DEJAR MISMO ESPACIO CABEZA-TEXTO Y TEXTO-TECHO DEL ENCUADRE.",
+ "reglas_archivo":"reglas/SUBS-CARTELES-OVERLAYS.md","reglas_seccion":"## Cartel del hook: alternancia y posición fija (10-10)",
+ "reglas_texto":"(12-10, Leandro — PISA toda regla de «zona segura / zona de Instagram» para el texto de arriba) El titular/cartel de arriba YA NO se ubica por la zona de Instagram (y≈240, banda arriba fija). Criterio nuevo: MISMO AIRE entre el techo del encuadre y el texto que entre el texto y el tope de la cabeza de la persona: y_centro_texto = y_tope_cabeza / 2 (tope de cabeza = el MÍNIMO medido en la ventana del titular, `capa_vs_persona`/`sub_vs_cabeza_pip` lo miden). Si el texto no entra con aire parejo, se achica su ancho/cuerpo o se acorta su ventana (nunca se reencuadra a la persona, regla 12-10). Las menciones viejas a la zona de Instagram en reglas y scripts quedan sin efecto hasta que se borren.",
+ "skills":["composicion","edicion-aroll"],
+ "skill_texto":"(12-10) Titular de arriba SIN zona de Instagram: mismo aire techo↔texto que texto↔cabeza (y_centro = y_tope_cabeza/2, mínimo en su ventana).",
+ "recordatorio":"Titular arriba: NO más zona de Instagram · mismo aire techo↔texto y texto↔cabeza (12-10)."}

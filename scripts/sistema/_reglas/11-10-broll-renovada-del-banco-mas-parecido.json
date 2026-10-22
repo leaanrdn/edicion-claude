@@ -1,0 +1,7 @@
+{"fecha":"11-10","quien":"Leandro",
+ "cita":"los b-rolls usas del banco de Mentra, los más parecidos.",
+ "reglas_archivo":"reglas/BROLL.md","reglas_seccion":"## Origen del b-roll en una renovada",
+ "reglas_texto":"(11-10, Leandro) Un plano de b-roll del guión que NO vino generado sale del BANCO DE MENTRA: el clip MÁS PARECIDO al plano (`scripts/banco/elegir_broll.py \"<descripción del plano>\" --oracion \"<oración>\" -n 3`), sin repetir uno ya usado en otra pieza de la misma tanda ni dentro del video. Los b-roll generados para cada renovada se depositan en el banco al cerrarla (`armar_publicar_banco.py <T> --publicar`). Topes de la casa intactos (≤2,2 s, sublingual 3D con ≥4). Un `SIN B-ROLL` de `elegir_broll` en una frase de tensión sigue valiendo (queda la persona).",
+ "skills":["renovacion","ugc-broll-ad"],
+ "skill_texto":"(11-10) Plano de b-roll del guión sin clip generado → el MÁS PARECIDO del banco de Mentra (`elegir_broll.py`), sin repetir en la tanda. Lo generado se deposita en el banco al cerrar la renovada.",
+ "recordatorio":"B-roll de renovada sin clip generado → el MÁS PARECIDO del banco de Mentra (elegir_broll.py); lo generado va al banco al cerrar (11-10)."}

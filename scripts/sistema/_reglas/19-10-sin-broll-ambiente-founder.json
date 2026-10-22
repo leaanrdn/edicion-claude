@@ -1,0 +1,11 @@
+{
+ "fecha": "19-10",
+ "quien": "Leandro",
+ "cita": "no quiero b-rolls ambiente · enviá un agente a quitar los b-rolls ambiente del pdf (ARRANQUES H50/H53) y reemplazarlos",
+ "reglas_archivo": "reglas/BROLL.md",
+ "reglas_seccion": "## Criterio por tipo de frase (07-10)",
+ "reglas_texto": "⛔⛔ **NADA de b-roll de AMBIENTE, también en FOUNDER, en los arranques generados y en el BANCO** (Leandro 19-10, H50/H53: «no quiero b-rolls ambiente»). Test: tapar el audio — si el clip mudo no cuenta lo que dice la ORACIÓN, es ambiente y sale (un lugar, un cuarto, luz, partículas o textura «de clima», un 3D abstracto que no muestra un mecanismo concreto). Vale lo de la lista cerrada: 3D del mecanismo concreto · producto real close-up · objeto + ACCIÓN literal (manos valen) · persona viviendo el síntoma. En el banco: el `fallback_bloque` de `elegir_broll.py` y los 3D vagos (`otros/varios`, «silueta que brilla», «partículas que se agrupan») NO son literales → si la frase no tiene clip literal libre, va Gonza (A) con cartel/interactivo o se GENERA, nunca un ambiente de relleno.",
+ "skills": ["prompteo", "ugc-broll-ad"],
+ "skill_texto": "⛔⛔ (19-10, Leandro) Nada de b-roll de AMBIENTE (también FOUNDER y arranques): test del audio tapado; si el clip mudo no cuenta la oración, sale. Sin clip literal → A con cartel/interactivo o se genera. Detalle `reglas/BROLL.md` § Criterio por tipo de frase.",
+ "recordatorio": "B-roll de AMBIENTE prohibido también en FOUNDER/arranques/banco (test: audio tapado; fallback_bloque y 3D vagos no son literales → A con cartel o generar) → reglas/BROLL.md § Criterio por tipo de frase."
+}

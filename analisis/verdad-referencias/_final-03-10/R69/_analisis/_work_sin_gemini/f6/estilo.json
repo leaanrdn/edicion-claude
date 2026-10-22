@@ -1,0 +1,123 @@
+{
+ "estilo": {
+  "estilo": "caja_blanca_texto_negro",
+  "color_caja": "blanco",
+  "karaoke": false,
+  "mayusculas": false,
+  "origen": "subtitulo",
+  "n_muestras": 48,
+  "medidas": {
+   "caja_frac": 0.9,
+   "sat_frac": 0.003,
+   "sat_presente": 0.21,
+   "mov_x_sat": 0.01,
+   "color_consistente": false,
+   "hue_med": 49.5,
+   "hue_sd": 24.5,
+   "contorno_cerca_oscuro": 0.11,
+   "n_contorno": 4,
+   "prop_mayus": 0.005,
+   "color_sat": "naranja",
+   "color_anillo": "blanco"
+  },
+  "seg": 1.0
+ },
+ "cuadros_ocr_estilo": 54,
+ "textos_placas": [
+  {
+   "t0": 68.53,
+   "t1": 73.488277,
+   "texto": "Recupera"
+  },
+  {
+   "t0": 68.53,
+   "t1": 73.488277,
+   "texto": "silencio"
+  },
+  {
+   "t0": 68.53,
+   "t1": 73.488277,
+   "texto": "Tinicalm"
+  },
+  {
+   "t0": 68.53,
+   "t1": 73.488277,
+   "texto": "byFloravance"
+  },
+  {
+   "t0": 68.53,
+   "t1": 73.488277,
+   "texto": "Hazclicenel boton"
+  },
+  {
+   "t0": 68.53,
+   "t1": 73.488277,
+   "texto": "deMASINFORMACION"
+  },
+  {
+   "t0": 68.53,
+   "t1": 73.488277,
+   "texto": "Perdida"
+  },
+  {
+   "t0": 68.53,
+   "t1": 73.488277,
+   "texto": "Efectivo"
+  },
+  {
+   "t0": 68.53,
+   "t1": 73.488277,
+   "texto": "pero probablemente no por"
+  },
+  {
+   "t0": 68.53,
+   "t1": 73.488277,
+   "texto": "mucho tiempo"
+  },
+  {
+   "t0": 68.53,
+   "t1": 73.488277,
+   "texto": "atis"
+  },
+  {
+   "t0": 68.53,
+   "t1": 73.488277,
+   "texto": "Envio gratis"
+  },
+  {
+   "t0": 68.53,
+   "t1": 73.488277,
+   "texto": "PideloenFloravance.com"
+  },
+  {
+   "t0": 68.53,
+   "t1": 73.488277,
+   "texto": "Haz clic en el boton"
+  },
+  {
+   "t0": 68.53,
+   "t1": 73.488277,
+   "texto": "de MAS INFORMACION"
+  },
+  {
+   "t0": 68.53,
+   "t1": 73.488277,
+   "texto": "Garantiade30dias"
+  },
+  {
+   "t0": 68.53,
+   "t1": 73.488277,
+   "texto": "Compra 2unidadesy"
+  },
+  {
+   "t0": 68.53,
+   "t1": 73.488277,
+   "texto": "llevate la tercera gratis"
+  },
+  {
+   "t0": 68.53,
+   "t1": 73.488277,
+   "texto": "Pidelo en Floravance.com"
+  }
+ ]
+}

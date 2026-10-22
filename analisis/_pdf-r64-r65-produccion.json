@@ -1,0 +1,2825 @@
+{
+ "out": "C:/Users/user/Downloads/MENTRA-R64-R65-PRODUCCION.pdf",
+ "pie": "EdicionClaude · Mentra Labs · R64 / R65 · doc de producción",
+ "titulo": "MENTRA — R64 / R65 · doc de producción",
+ "subtitulo": "Las <b>14 piezas</b> de las dos tandas, con su referencia del Drive: el frame del video original, el prompt del avatar adaptado a Mentra y <b>todos los bloques de producción</b>. Texto <b>verbatim</b> del <code>.docx</code> del cliente.",
+ "resumen": [
+  [
+   "De dónde salen estos bloques",
+   "Generados con <code>armar_bloques.py</code> desde el guión —nunca a mano—, y parseados de ahí para este PDF, así que el doc y el <code>.md</code> no pueden divergir. <b>164 bloques</b> en total (R65·c5 y c7 llevan un bloque generado DOS veces, con dos encuadres: ver «EN EDICIÓN» en cada una)."
+  ],
+  [
+   "Cambio de generación (2026-09-23): clip de 10 s, sin relleno ni «Corte.»",
+   "El texto no se tocó; lo que cambió es <b>dónde se corta</b>. Con el clip de 10 s cada bloque apunta a <b>120-132 fonemas</b> con techo físico <b>137</b> (antes 105-112, techo 112). Se corta en fin de oración y, cuando la oración siguiente no entra, en «:» o en coma — nunca en medio de una lista. Algunos quedan más cortos igual (un hook suelto, una oración de 80 que no entra con la siguiente). <b>No lleva relleno ni la palabra «Corte.»</b>: cada bloque cierra con <code>At \"&lt;2 últimas palabras&gt;\" se calla N segundos. mujer/hombre habla cadencia muy rapida.</code>, y los segundos salen del largo del bloque. <b>121 de 164</b> bloques van en el formato nuevo; los de R64·c1-c3 ya están filmados y quedan como se generaron."
+  ],
+  [
+   "Tres reglas de la casa van declaradas",
+   "La dosis («15 gotas»), los 7 activos enumerados y «más de 5.000 personas» quedan con <code>LISTA DECLARADA</code> y <code>LÉXICO DECLARADO</code>: el control las deja pasar <b>y las imprime en cada corrida</b>, en vez de quedar en rojo silencioso."
+  ],
+  [
+   "Cómo se llama cada cosa",
+   "<b>bloque Lalanne</b> = el tramo del arco, puede abarcar varios clips · <b>bloque de guión</b> = una línea del `.md`, sólo lo que se dice, y equivale a UN clip · <b>bloque de producción</b> (= <i>bloque Veo</i> = <i>bloque Veo 3.1</i>) = el pegable completo con `[UGC…]`, `Audioline:`, `Expresiones:` y `ACCENT:` · <b>prompt de imagen</b> (= <i>Nanobanana</i>) = el opening frame · <b>prompt de Veo</b> = el movimiento del clip · <b>audioline</b> = sólo esa línea · <b>relleno</b> = lo que va después del «Corte.»"
+  ],
+  [
+   "Las 14 referencias están",
+   "Las 7 de cada tanda salieron de las dos carpetas del Drive. ⚠ El <b>índice de búsqueda</b> de Drive devolvía sólo 3 por carpeta, sin aviso ni paginación: el listado real se sacó del HTML de la carpeta."
+  ],
+  [
+   "16 avatares en 12 piezas",
+   "Avatar es <b>quien habla</b>, mire o no a cámara — más una excepción: el <b>reactor de croma</b> de R64·c2, que no habla pero está en cuadro toda la pieza y hay que generarlo igual. <b>R64·c2 lleva TRES</b>, R64·c5 y R65·c6 llevan dos, y dos piezas no llevan ninguno: <b>R64·c4</b> y <b>R64·c7</b> son montajes con voz en off. El frame de cada card es <b>del avatar</b>, con las PIP de croma recortadas de su esquina."
+  ]
+ ],
+ "tablero": {
+  "titulo": "LAS 14 PIEZAS",
+  "cols": [
+   "pieza",
+   "referencia",
+   "formato",
+   "bloques"
+  ],
+  "widths": [
+   60,
+   70,
+   280,
+   60
+  ],
+  "rows": [
+   [
+    "R64 · c1",
+    "tinn 1",
+    "de tinn1 — Otorrino a cámara + demo de sonido + noche",
+    "16"
+   ],
+   [
+    "R64 · c2",
+    "tinn 4",
+    "de tinn4 — VSL \"esto es lo que pasaría\" (mecanismo activo por activo)",
+    "13"
+   ],
+   [
+    "R64 · c3",
+    "tinn 5",
+    "de tinn5 — Checklist \"las señales definitivas\" (placas numeradas)",
+    "14"
+   ],
+   [
+    "R64 · c4",
+    "tinn 6",
+    "de tinn6 — Timeline \"esto le pasa en 3 semanas\" (mañana + placas Semana 1/2/3)",
+    "8"
+   ],
+   [
+    "R64 · c5",
+    "tinn 2",
+    "de tinn2 — Testimonio 1ª persona + cuenta regresiva (avatar, ya en el resultado)",
+    "11"
+   ],
+   [
+    "R64 · c6",
+    "tinn 3",
+    "de tinn3 — Testimonio de la pareja → producto + fórmula",
+    "8"
+   ],
+   [
+    "R64 · c7",
+    "tinn 7",
+    "de tinn7 — Timeline \"esto le pasa en 3 semanas\" — eje \"la pastilla no llega\"",
+    "8"
+   ],
+   [
+    "R65 · c1",
+    "1 vid",
+    "de VID 1 — Otorrino: \"mirá lo que le pasa a tus oídos\" + por qué falla todo + timeline",
+    "15"
+   ],
+   [
+    "R65 · c2",
+    "2 vid",
+    "de VID 2 — Testimonio conversacional (chat/mensaje de voz entre dos personas)",
+    "7"
+   ],
+   [
+    "R65 · c3",
+    "3 vid",
+    "de VID 3 — Otorrinolaringóloga: \"no tiene cura = mentira\" + la vía de administración",
+    "12"
+   ],
+   [
+    "R65 · c4",
+    "4 vid",
+    "de VID 4 — Otorrino \"5 factores de los que el zumbido te avisa\" (listicle)",
+    "14"
+   ],
+   [
+    "R65 · c5",
+    "5 vid",
+    "de VID 5 — Otorrinolaringóloga: \"sí hay algo que hacer\" + múltiples causas, mismo destino",
+    "12"
+   ],
+   [
+    "R65 · c6",
+    "6 vid",
+    "de VID 6 — Otorrino \"señales de advertencia antes de que se vuelva crónico\"",
+    "13"
+   ],
+   [
+    "R65 · c7",
+    "vid 7",
+    "de VID 7 — Otorrinolaringóloga: \"te dieron información incompleta\" (variante de VID 5 → usar como A/B, no juntos)",
+    "13"
+   ]
+  ]
+ },
+ "lectura": [
+  [
+   "Qué es un bloque",
+   "Un bloque = <b>un clip de Veo</b>. La etiqueta lo ubica en el arco Lalanne; el número de fonemas es lo que fija la velocidad de habla, no la duración."
+  ],
+  [
+   "Qué sigue",
+   "R65 ya trae el <b>b-roll que hay que GENERAR</b> (la misma avatar en c2, c3, c5 y c7, con sus prompts de Veo) y la <b>llamada</b> de c2 con la segunda voz. Falta el b-roll que sale del banco. La pieza R64·c7 además necesita el mapeo plano a plano contra el montaje de <code>tinn 7</code>."
+  ]
+ ],
+ "videos": [
+  {
+   "n": "R64 · c1",
+   "archivo": "de tinn1 — Otorrino a cámara + demo de sonido + noche",
+   "meta": "Referencia <b>tinn 1</b> · 16 bloques de producción. <b>YA FILMADA</b> — bloques en el formato viejo (con «Corte.» y relleno), tal como se generaron.",
+   "veredicto_badge": "16 CLIPS",
+   "secciones": [
+    {
+     "t": "REFERENCIA",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-r64-r65/r64c1-martin.jpg",
+     "img_w": 44,
+     "img_cap": "tinn 1 @ 6 s · el Dr. Martín con el celular en la mano. Plano medio, sentado, cámara a la altura del pecho."
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — MARTIN",
+     "cita": "ugc, iphone shot. Otorrino latino 58 años, pelo canoso, guardapolvo blanco sobre camisa celeste, sentado en consultorio, sostiene un celular en la mano. Detrás, pizarra blanca near off-screen, discreta, con dibujo con marcador sobre anatomía del oído. Plano medio hasta la cintura, cámara a la altura del pecho. Mira a cámara. TEXTO SIEMPRE EN ESPAÑOL, sin reemplazar ninguna palabra por un sinónimo y sin comillas."
+    },
+    {
+     "t": "ÍNDICE DE BLOQUES DE GUIÓN · 16 clips",
+     "tabla": {
+      "cols": [
+       "#",
+       "lo dice",
+       "etiqueta",
+       "fon"
+      ],
+      "widths": [
+       22,
+       110,
+       250,
+       40
+      ],
+      "rows": [
+       [
+        "1",
+        "Martin",
+        "HOOK 1/2",
+        "91+r"
+       ],
+       [
+        "2",
+        "Martin",
+        "HOOK 2/2",
+        "90+r"
+       ],
+       [
+        "3",
+        "Martin",
+        "DOLOR 1/2",
+        "107"
+       ],
+       [
+        "4",
+        "Martin",
+        "DOLOR 2/2",
+        "91+r"
+       ],
+       [
+        "5",
+        "Martin",
+        "SEMILLA 1/3",
+        "27+r"
+       ],
+       [
+        "6",
+        "Martin",
+        "SEMILLA 2/3",
+        "89+r"
+       ],
+       [
+        "7",
+        "Martin",
+        "SEMILLA 3/3",
+        "68+r"
+       ],
+       [
+        "8",
+        "Martin",
+        "PRODUCTO 1/5",
+        "41+r"
+       ],
+       [
+        "9",
+        "Martin",
+        "PRODUCTO 2/5",
+        "106"
+       ],
+       [
+        "10",
+        "Martin",
+        "PRODUCTO 3/5",
+        "110"
+       ],
+       [
+        "11",
+        "Martin",
+        "PRODUCTO 4/5",
+        "57+r"
+       ],
+       [
+        "12",
+        "Martin",
+        "PRODUCTO 5/5",
+        "90+r"
+       ],
+       [
+        "13",
+        "Martin",
+        "PRUEBA SOCIAL 1/2",
+        "91+r"
+       ],
+       [
+        "14",
+        "Martin",
+        "PRUEBA SOCIAL 2/2",
+        "36+r"
+       ],
+       [
+        "15",
+        "Martin",
+        "OFERTA 1/2",
+        "92+r"
+       ],
+       [
+        "16",
+        "Martin",
+        "OFERTA 2/2",
+        "76+r"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "BLOQUES DE PRODUCCIÓN (= bloque Veo 3.1) · ya filmados, formato viejo",
+     "tabla": {
+      "cols": [
+       "#",
+       "bloque completo"
+      ],
+      "widths": [
+       34,
+       460
+      ],
+      "rows": [
+       [
+        "1<br/><font size=6 color='#888888'>HOOK 1/2</font>",
+        "[UGC, MALE, 58, ARGENTINIAN.]<br/>Audioline: \"Soy el doctor Martín, médico otorrino laringólogo. Y antes de explicarte nada, quiero que escuches esto. ¿Molesto, no? Corte. Escuchalo bien, porque es exactamente eso lo que muchos oyen.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta."
+       ],
+       [
+        "2<br/><font size=6 color='#888888'>HOOK 2/2</font>",
+        "[UGC, MALE, 58, ARGENTINIAN.]<br/>Audioline: \"Bueno, hay personas que escuchan algo parecido a esto todos los días, incluso cuando alrededor no hay ningún ruido. Corte. Todos los días, sin excepción.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta."
+       ],
+       [
+        "3<br/><font size=6 color='#888888'>DOLOR 1/2</font>",
+        "[UGC, MALE, 58, ARGENTINIAN.]<br/>Audioline: \"Eso es un pitido en el oído. Como me dicen mis pacientes: 'doctor, tengo un zumbido que no para'. Durante el día lo disimula el ruido de todo. Corte.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta."
+       ],
+       [
+        "4<br/><font size=6 color='#888888'>DOLOR 2/2</font>",
+        "[UGC, MALE, 58, ARGENTINIAN.]<br/>Audioline: \"Pero llega la noche, apagás la tele, te acostás, queda todo en silencio, y ahí lo escuchás muchísimo más. Y no te deja dormir. Corte. Justo cuando querés dormir.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta."
+       ],
+       [
+        "5<br/><font size=6 color='#888888'>SEMILLA 1/3</font>",
+        "[UGC, MALE, 58, ARGENTINIAN.]<br/>Audioline: \"Y acá está lo que casi nadie te dice: Corte. Es algo que casi no se explica en la consulta y sin embargo cambia todo lo que viene después, porque marca el camino.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta."
+       ],
+       [
+        "6<br/><font size=6 color='#888888'>SEMILLA 2/3</font>",
+        "[UGC, MALE, 58, ARGENTINIAN.]<br/>Audioline: \"mientras no se trabaje lo que lo causa, el cerebro se va acostumbrando a ese ruido y tiende a subirle el volumen. Corte. Le sube el volumen solo.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta."
+       ],
+       [
+        "7<br/><font size=6 color='#888888'>SEMILLA 3/3</font>",
+        "[UGC, MALE, 58, ARGENTINIAN.]<br/>Audioline: \"Por eso el que lo deja pasar, meses después lo escucha peor y le cuesta mucho más bajarlo. Corte. Meses después cuesta bastante más que al principio.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta."
+       ],
+       [
+        "8<br/><font size=6 color='#888888'>PRODUCTO 1/5</font>",
+        "[UGC, MALE, 58, ARGENTINIAN.]<br/>Audioline: \"Ese pitido casi siempre arranca en la circulación: Corte. Ahí es donde arranca todo, en la sangre que llega y en la que deja de llegar a esa zona.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta."
+       ],
+       [
+        "9<br/><font size=6 color='#888888'>PRODUCTO 2/5</font>",
+        "[UGC, MALE, 58, ARGENTINIAN.]<br/>Audioline: \"cuando al oído interno le llega poca sangre, las células mandan una señal que el cerebro escucha como zumbido. Por eso existe Mentra: Corte.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta."
+       ],
+       [
+        "10<br/><font size=6 color='#888888'>PRODUCTO 3/5</font>",
+        "[UGC, MALE, 58, ARGENTINIAN.]<br/>Audioline: \"un gotero sublingual con 7 activos —ginkgo, melisa, vitaminas B, D3 y selenio— que ayudan a mejorar el riego al oído para que ese zumbido afloje. Corte.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta."
+       ],
+       [
+        "11<br/><font size=6 color='#888888'>PRODUCTO 4/5</font>",
+        "[UGC, MALE, 58, ARGENTINIAN.]<br/>Audioline: \"Son 15 gotas debajo de la lengua a la mañana y 15 a la noche, directo a la sangre. Corte. Es un gesto de todos los días, a la mañana y a la noche, sin vueltas.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta."
+       ],
+       [
+        "12<br/><font size=6 color='#888888'>PRODUCTO 5/5</font>",
+        "[UGC, MALE, 58, ARGENTINIAN.]<br/>Audioline: \"Aclaro: esto no reemplaza un diagnóstico; si apareció de golpe o es de un solo lado, consultá con un profesional. Corte. Con tu profesional de confianza.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta."
+       ],
+       [
+        "13<br/><font size=6 color='#888888'>PRUEBA SOCIAL 1/2</font>",
+        "[UGC, MALE, 58, ARGENTINIAN.]<br/>Audioline: \"Más de 5.000 personas que convivían con ese pitido hoy lo escuchan mucho menos y volvieron a dormir tranquilas con Mentra. Corte. Volvieron a descansar.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta."
+       ],
+       [
+        "14<br/><font size=6 color='#888888'>PRUEBA SOCIAL 2/2</font>",
+        "[UGC, MALE, 58, ARGENTINIAN.]<br/>Audioline: \"No están 'probando': ya recuperaron sus noches. Corte. Ya no lo están intentando, ya lo consiguieron, y eso es lo que más me llama la atención de todo esto.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta."
+       ],
+       [
+        "15<br/><font size=6 color='#888888'>OFERTA 1/2</font>",
+        "[UGC, MALE, 58, ARGENTINIAN.]<br/>Audioline: \"Hoy va 2x1 con envío gratis y 60 días de garantía: si no lo notás, te devolvemos hasta el último peso. Tocá el botón de abajo. Corte. El botón de abajo.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta."
+       ],
+       [
+        "16<br/><font size=6 color='#888888'>OFERTA 2/2</font>",
+        "[UGC, MALE, 58, ARGENTINIAN.]<br/>Audioline: \"Y pensá esto: ese sonido que escuchaste cuatro segundos, hay personas que lo escuchan durante horas. Corte. Ahí abajo está el link, entrás y lo ves, nada más que eso.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta."
+       ]
+      ]
+     }
+    },
+    {
+     "t": "LA ENVOLTURA",
+     "texto": "Cada bloque se pega en Veo así: <code>[UGC, MALE, 58, ARGENTINIAN.] Audioline: \"&lt;lo que dice&gt; Corte. &lt;relleno&gt;\" Expresiones: tono tranquilo, gesticula activamente con manos. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural.</code> El <b>relleno</b> (marcado <code>+r</code>) va DESPUÉS del ancla: el motor lo dice, el trim lo corta, y sirve para que el clip no salga arrastrado. La línea completa está en el <code>.md</code>, lista para copiar."
+    },
+    {
+     "t": "OJO",
+     "texto": "El <b>celular</b> es el prop del hook: con eso hace escuchar el pitido.",
+     "warn": false
+    }
+   ]
+  },
+  {
+   "n": "R64 · c2",
+   "archivo": "de tinn4 — VSL \"esto es lo que pasaría\" (mecanismo activo por activo)",
+   "meta": "Referencia <b>tinn 4</b> · 13 bloques de producción. <b>YA FILMADA</b> — bloques en el formato viejo (con «Corte.» y relleno), tal como se generaron.",
+   "veredicto_badge": "13 CLIPS",
+   "secciones": [
+    {
+     "t": "REFERENCIA",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-r64-r65/r64c2c-pipbordo.jpg",
+     "img_w": 44,
+     "img_cap": "tinn 4 @ 2,4 s · la <b>PIP de ambo bordó</b> recortada de su esquina — en el cuadro entero mide 100 px y no se ve quién es."
+    },
+    {
+     "t": "",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-r64-r65/r64c2b-pipcroma.jpg",
+     "img_w": 44,
+     "img_cap": "el otro avatar de la misma referencia"
+    },
+    {
+     "t": "",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-r64-r65/r64c2a-blazer.jpg",
+     "img_w": 44,
+     "img_cap": "el otro avatar de la misma referencia"
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — PIPBORDO",
+     "cita": "ugc, iphone shot. Mujer latina 30 años, gorro quirúrgico bordó y ambo bordó, pelo oscuro recogido, de pie sobre fondo verde liso. Primer plano hasta el pecho, cámara a la altura de los ojos. Mira a cámara. no text."
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — PIPREACCION",
+     "cita": "ugc, iphone shot. Hombre 35 años, barba corta, gorro quirúrgico azul y ambo azul, sobre fondo verde liso, de pie, asombrado, mira hacia abajo, manos cruzadas. Primer plano, cámara a la altura de los ojos. no text."
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — CHARLA",
+     "cita": "ugc, iphone shot. Mujer latina 48 años, anteojos, blazer rojo, de pie, sostiene un micrófono de mano, sobre fondo oscuro. Plano medio hasta la cintura, cámara a la altura del pecho. Mira a cámara. no text."
+    },
+    {
+     "t": "ÍNDICE DE BLOQUES DE GUIÓN · 13 clips",
+     "tabla": {
+      "cols": [
+       "#",
+       "lo dice",
+       "etiqueta",
+       "fon"
+      ],
+      "widths": [
+       22,
+       110,
+       250,
+       40
+      ],
+      "rows": [
+       [
+        "1",
+        "PipBordo",
+        "HOOK",
+        "84+r"
+       ],
+       [
+        "2",
+        "Charla",
+        "DOLOR 1/2",
+        "89+r"
+       ],
+       [
+        "3",
+        "Charla",
+        "DOLOR 2/2",
+        "48+r"
+       ],
+       [
+        "4",
+        "Charla",
+        "SEMILLA 1/2",
+        "80+r"
+       ],
+       [
+        "5",
+        "Charla",
+        "SEMILLA 2/2",
+        "58+r"
+       ],
+       [
+        "6",
+        "Charla",
+        "PRODUCTO COMO TRANSFORMACION ACTIVO POR ACTIVO 1/4",
+        "91+r"
+       ],
+       [
+        "7",
+        "Charla",
+        "PRODUCTO COMO TRANSFORMACION ACTIVO POR ACTIVO 2/4",
+        "98"
+       ],
+       [
+        "8",
+        "Charla",
+        "PRODUCTO COMO TRANSFORMACION ACTIVO POR ACTIVO 3/4",
+        "71+r"
+       ],
+       [
+        "9",
+        "Charla",
+        "PRODUCTO COMO TRANSFORMACION ACTIVO POR ACTIVO 4/4",
+        "70+r"
+       ],
+       [
+        "10",
+        "Charla",
+        "PRUEBA SOCIAL 1/2",
+        "69+r"
+       ],
+       [
+        "11",
+        "Charla",
+        "PRUEBA SOCIAL 2/2",
+        "91+r"
+       ],
+       [
+        "12",
+        "Charla",
+        "OFERTA 1/2",
+        "104"
+       ],
+       [
+        "13",
+        "Charla",
+        "OFERTA 2/2",
+        "45+r"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "BLOQUES DE PRODUCCIÓN (= bloque Veo 3.1) · ya filmados, formato viejo",
+     "tabla": {
+      "cols": [
+       "#",
+       "bloque completo"
+      ],
+      "widths": [
+       34,
+       460
+      ],
+      "rows": [
+       [
+        "1<br/><font size=6 color='#888888'>HOOK</font>",
+        "[UGC, FEMALE, 30, ARGENTINIAN.]<br/>Audioline: \"Si una persona con un pitido en el oído usara Mentra dos veces al día, esto es exactamente lo que pasaría. Corte. Te lo cuento paso por paso, que es como se entiende mejor.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta."
+       ],
+       [
+        "2<br/><font size=6 color='#888888'>DOLOR 1/2</font>",
+        "[UGC, FEMALE, 48, ARGENTINIAN.]<br/>Audioline: \"Porque hay gente que convive años con ese zumbido: lo tapa con ruido, con audífonos, con pastillas que no mueven nada. Corte. Y ninguna le movió nada.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta."
+       ],
+       [
+        "3<br/><font size=6 color='#888888'>DOLOR 2/2</font>",
+        "[UGC, FEMALE, 48, ARGENTINIAN.]<br/>Audioline: \"Y el ruido sigue ahí igual, a la mañana y a la noche, todos los días. Corte. A la mañana está, a la noche está, y al otro día vuelve a estar igual que siempre.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta."
+       ],
+       [
+        "4<br/><font size=6 color='#888888'>SEMILLA 1/2</font>",
+        "[UGC, FEMALE, 48, ARGENTINIAN.]<br/>Audioline: \"Y mientras no toques la causa, esas células del oído siguen sin oxígeno mandando la señal de alarma. Corte. Siguen mandando esa alarma sin parar.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta."
+       ],
+       [
+        "5<br/><font size=6 color='#888888'>SEMILLA 2/2</font>",
+        "[UGC, FEMALE, 48, ARGENTINIAN.]<br/>Audioline: \"Cuanto más tiempo pasa, más se instala ese zumbido y más cuesta bajarlo. Corte. Cada mes que pasa lo vuelve un poco más difícil de correr.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta."
+       ],
+       [
+        "6<br/><font size=6 color='#888888'>PRODUCTO COMO TRANSFORMACION ACTIVO POR ACTIVO 1/4</font>",
+        "[UGC, FEMALE, 48, ARGENTINIAN.]<br/>Audioline: \"En los primeros días, el ginkgo empieza a llevar más sangre a los vasos finos del oído, que estaban recibiendo poca. Corte. Que venían recibiendo poca.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta."
+       ],
+       [
+        "7<br/><font size=6 color='#888888'>PRODUCTO COMO TRANSFORMACION ACTIVO POR ACTIVO 2/4</font>",
+        "[UGC, FEMALE, 48, ARGENTINIAN.]<br/>Audioline: \"La melisa actúa como un botón de silencio, ayudando a calmar la sobreexcitación para que el estrés no le suba el volumen. Corte.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta."
+       ],
+       [
+        "8<br/><font size=6 color='#888888'>PRODUCTO COMO TRANSFORMACION ACTIVO POR ACTIVO 3/4</font>",
+        "[UGC, FEMALE, 48, ARGENTINIAN.]<br/>Audioline: \"Las vitaminas B6 y B12 ayudan a cuidar el nervio, y la B9, la D3 y el selenio protegen las células. Corte. Cada una cumple su papel adentro de la fórmula.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta."
+       ],
+       [
+        "9<br/><font size=6 color='#888888'>PRODUCTO COMO TRANSFORMACION ACTIVO POR ACTIVO 4/4</font>",
+        "[UGC, FEMALE, 48, ARGENTINIAN.]<br/>Audioline: \"Todo en un gotero sublingual que entra directo a la sangre, sin perderse en el estómago. Corte. Sin perder nada en el camino hacia donde tiene que llegar.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta."
+       ],
+       [
+        "10<br/><font size=6 color='#888888'>PRUEBA SOCIAL 1/2</font>",
+        "[UGC, FEMALE, 48, ARGENTINIAN.]<br/>Audioline: \"En las primeras dos semanas ya se nota; al mes afloja; al tercer mes pesa cada vez menos. Corte. Semana a semana se nota un poco más que la anterior.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta."
+       ],
+       [
+        "11<br/><font size=6 color='#888888'>PRUEBA SOCIAL 2/2</font>",
+        "[UGC, FEMALE, 48, ARGENTINIAN.]<br/>Audioline: \"Por eso más de 5.000 personas ya lo usan y hoy viven con el volumen del zumbido mucho más bajo. Ya no lo pelean: ya lo bajaron. Corte. Ya lo bajaron, listo.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta."
+       ],
+       [
+        "12<br/><font size=6 color='#888888'>OFERTA 1/2</font>",
+        "[UGC, FEMALE, 48, ARGENTINIAN.]<br/>Audioline: \"Dejá de vivir con esa molestia constante en el oído. Hoy va 2x1 con envío gratis y 60 días de garantía: si no lo notás, te devolvemos todo. Corte.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta."
+       ],
+       [
+        "13<br/><font size=6 color='#888888'>OFERTA 2/2</font>",
+        "[UGC, FEMALE, 48, ARGENTINIAN.]<br/>Audioline: \"Tocá el botón y empezá a recuperar el silencio hoy mismo. Corte. Está justo ahí abajo, el mismo link de siempre, entrás y ya lo tenés, sin ninguna vuelta ni complicación.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta."
+       ]
+      ]
+     }
+    },
+    {
+     "t": "LA ENVOLTURA",
+     "texto": "Cada bloque se pega en Veo así: <code>[UGC, FEMALE, 48, ARGENTINIAN.] Audioline: \"&lt;lo que dice&gt; Corte. &lt;relleno&gt;\" Expresiones: tono tranquilo, gesticula activamente con manos. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural.</code> El <b>relleno</b> (marcado <code>+r</code>) va DESPUÉS del ancla: el motor lo dice, el trim lo corta, y sirve para que el clip no salga arrastrado. La línea completa está en el <code>.md</code>, lista para copiar."
+    },
+    {
+     "t": "OJO",
+     "texto": "<b>TRES avatares.</b> El <b>HOOK lo dice la mujer de ambo bordó</b> (la PIP de croma que sólo aparece al inicio). Los otros 12 bloques los dice la del blazer rojo: es la VSL, y <b>no mira a cámara</b> —está dando una charla— lo cual no la saca de avatar. Los otros dos son <b>overlays de croma</b>, no bloques del guión. ⛔ El hombre de gorro azul es la <b>EXCEPCIÓN</b>: no habla, <b>reacciona</b> toda la pieza — su clip de Veo va <b>SIN LIPSYNC</b>.",
+     "warn": false
+    }
+   ]
+  },
+  {
+   "n": "R64 · c3",
+   "archivo": "de tinn5 — Checklist \"las señales definitivas\" (placas numeradas)",
+   "meta": "Referencia <b>tinn 5</b> · 14 bloques de producción. <b>YA FILMADA</b> — bloques en el formato viejo (con «Corte.» y relleno), tal como se generaron.",
+   "veredicto_badge": "14 CLIPS",
+   "secciones": [
+    {
+     "t": "REFERENCIA",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-r64-r65/r64c3-doctora3d.jpg",
+     "img_w": 44,
+     "img_cap": "tinn 5 @ 1,5 s · plano medio hasta la cintura, cámara a la altura del pecho."
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — DOCTORA3D",
+     "cita": "3d pixar render. Doctora latina joven, pelo oscuro, anteojos, guardapolvo blanco, estetoscopio al cuello, de pie en farmacia con estantes de suplementos sin texto. Plano medio hasta la cintura, cámara a la altura del pecho. Mira a cámara. no text."
+    },
+    {
+     "t": "ÍNDICE DE BLOQUES DE GUIÓN · 14 clips",
+     "tabla": {
+      "cols": [
+       "#",
+       "lo dice",
+       "etiqueta",
+       "fon"
+      ],
+      "widths": [
+       22,
+       110,
+       250,
+       40
+      ],
+      "rows": [
+       [
+        "1",
+        "Doctora3D",
+        "HOOK 1/2",
+        "104+r"
+       ],
+       [
+        "2",
+        "Doctora3D",
+        "HOOK 2/2",
+        "31+r"
+       ],
+       [
+        "3",
+        "Doctora3D",
+        "DOLOR PLACAS NUMERADAS 1/3",
+        "100"
+       ],
+       [
+        "4",
+        "Doctora3D",
+        "DOLOR PLACAS NUMERADAS 2/3",
+        "65+r"
+       ],
+       [
+        "5",
+        "Doctora3D",
+        "DOLOR PLACAS NUMERADAS 3/3",
+        "54+r"
+       ],
+       [
+        "6",
+        "Doctora3D",
+        "SEMILLA 1/2",
+        "68+r"
+       ],
+       [
+        "7",
+        "Doctora3D",
+        "SEMILLA 2/2",
+        "82+r"
+       ],
+       [
+        "8",
+        "Doctora3D",
+        "PRODUCTO 1/3",
+        "99"
+       ],
+       [
+        "9",
+        "Doctora3D",
+        "PRODUCTO 2/3",
+        "65+r"
+       ],
+       [
+        "10",
+        "Doctora3D",
+        "PRODUCTO 3/3",
+        "87+r"
+       ],
+       [
+        "11",
+        "Doctora3D",
+        "PRUEBA SOCIAL 1/2",
+        "102"
+       ],
+       [
+        "12",
+        "Doctora3D",
+        "PRUEBA SOCIAL 2/2",
+        "33+r"
+       ],
+       [
+        "13",
+        "Doctora3D",
+        "OFERTA 1/2",
+        "109"
+       ],
+       [
+        "14",
+        "Doctora3D",
+        "OFERTA 2/2",
+        "16+r"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "BLOQUES DE PRODUCCIÓN (= bloque Veo 3.1) · ya filmados, formato viejo",
+     "tabla": {
+      "cols": [
+       "#",
+       "bloque completo"
+      ],
+      "widths": [
+       34,
+       460
+      ],
+      "rows": [
+       [
+        "1<br/><font size=6 color='#888888'>HOOK 1/2</font>",
+        "[UGC, FEMALE, 35, ARGENTINIAN.]<br/>Audioline: \"Estas son las señales definitivas para saber si padecés un pitido en el oído, o si estás a punto de sufrirlo de forma permanente. Corte. Son pocas y las vas a reconocer enseguida, por eso conviene escucharlas.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta."
+       ],
+       [
+        "2<br/><font size=6 color='#888888'>HOOK 2/2</font>",
+        "[UGC, FEMALE, 35, ARGENTINIAN.]<br/>Audioline: \"Si tenés dos de estas, prestá atención. Corte. Son señales chiquitas, fáciles de pasar por alto, y justamente por eso conviene escucharlas con atención desde el principio.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta."
+       ],
+       [
+        "3<br/><font size=6 color='#888888'>DOLOR PLACAS NUMERADAS 1/3</font>",
+        "[UGC, FEMALE, 35, ARGENTINIAN.]<br/>Audioline: \"Pitidos cortos en ambientes silenciosos que aparecen cada vez más seguido. El oído tapado o con presión, como si hubiera agua. Corte.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta."
+       ],
+       [
+        "4<br/><font size=6 color='#888888'>DOLOR PLACAS NUMERADAS 2/3</font>",
+        "[UGC, FEMALE, 35, ARGENTINIAN.]<br/>Audioline: \"Intolerancia a ruidos cotidianos, que los cubiertos o la tele te molesten de más. Corte. Cosas de todos los días que antes no te molestaban nada.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta."
+       ],
+       [
+        "5<br/><font size=6 color='#888888'>DOLOR PLACAS NUMERADAS 3/3</font>",
+        "[UGC, FEMALE, 35, ARGENTINIAN.]<br/>Audioline: \"Y que en el silencio de la noche un siseo de fondo no te deje descansar. Corte. Ese siseo de fondo que aparece justo cuando se apaga todo lo demás.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta."
+       ],
+       [
+        "6<br/><font size=6 color='#888888'>SEMILLA 1/2</font>",
+        "[UGC, FEMALE, 35, ARGENTINIAN.]<br/>Audioline: \"Todas esas señales son la misma causa avisando: al oído le está llegando poca sangre. Corte. Es siempre la misma causa avisando de distintas maneras.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta."
+       ],
+       [
+        "7<br/><font size=6 color='#888888'>SEMILLA 2/2</font>",
+        "[UGC, FEMALE, 35, ARGENTINIAN.]<br/>Audioline: \"Y si lo dejás pasar, el cerebro se acostumbra al ruido, se vuelve permanente y bajarlo cuesta mucho más. Corte. Y después cuesta bastante más.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta."
+       ],
+       [
+        "8<br/><font size=6 color='#888888'>PRODUCTO 1/3</font>",
+        "[UGC, FEMALE, 35, ARGENTINIAN.]<br/>Audioline: \"Para ayudar a reducir ese zumbido existe Mentra: un gotero sublingual con 7 activos —ginkgo, melisa, vitaminas, D3 y selenio— Corte.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta."
+       ],
+       [
+        "9<br/><font size=6 color='#888888'>PRODUCTO 2/3</font>",
+        "[UGC, FEMALE, 35, ARGENTINIAN.]<br/>Audioline: \"que ayudan a mejorar el riego al oído y a devolverle oxígeno al nervio auditivo, Corte. Para que esa zona vuelva a recibir lo que necesita.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta."
+       ],
+       [
+        "10<br/><font size=6 color='#888888'>PRODUCTO 3/3</font>",
+        "[UGC, FEMALE, 35, ARGENTINIAN.]<br/>Audioline: \"para que las molestias aflojen y el volumen baje cada vez más. 15 gotas a la mañana y 15 a la noche, debajo de la lengua. Corte. Abajo de la lengua.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta."
+       ],
+       [
+        "11<br/><font size=6 color='#888888'>PRUEBA SOCIAL 1/2</font>",
+        "[UGC, FEMALE, 35, ARGENTINIAN.]<br/>Audioline: \"Más de 5.000 personas que tenían varias de esas señales hoy la pasan distinto con Mentra: duermen mejor y el ruido les pesa mucho menos. Corte.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta."
+       ],
+       [
+        "12<br/><font size=6 color='#888888'>PRUEBA SOCIAL 2/2</font>",
+        "[UGC, FEMALE, 35, ARGENTINIAN.]<br/>Audioline: \"Ya no están pendientes de eso todo el día. Corte. Dejaron de estar pendientes de eso a cada rato, y esa es la diferencia más grande que cuentan todas ellas.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta."
+       ],
+       [
+        "13<br/><font size=6 color='#888888'>OFERTA 1/2</font>",
+        "[UGC, FEMALE, 35, ARGENTINIAN.]<br/>Audioline: \"Hoy Mentra va 2x1 con envío gratis hasta tu casa, y con 60 días de garantía: si no recuperás el descanso, se te devuelve cada peso, sin preguntas. Corte.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta."
+       ],
+       [
+        "14<br/><font size=6 color='#888888'>OFERTA 2/2</font>",
+        "[UGC, FEMALE, 35, ARGENTINIAN.]<br/>Audioline: \"Tocá el link de abajo. Corte. Ahí abajo lo tenés, entrás y lo ves, es el mismo de siempre, no tiene ninguna vuelta ni hace falta buscar nada más.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta."
+       ]
+      ]
+     }
+    },
+    {
+     "t": "LA ENVOLTURA",
+     "texto": "Cada bloque se pega en Veo así: <code>[UGC, FEMALE, 35, ARGENTINIAN.] Audioline: \"&lt;lo que dice&gt; Corte. &lt;relleno&gt;\" Expresiones: tono tranquilo, gesticula activamente con manos. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural.</code> El <b>relleno</b> (marcado <code>+r</code>) va DESPUÉS del ancla: el motor lo dice, el trim lo corta, y sirve para que el clip no salga arrastrado. La línea completa está en el <code>.md</code>, lista para copiar."
+    },
+    {
+     "t": "OJO",
+     "texto": "Personaje <b>3D pixar</b>, no avatar filmado. Después va en PIP sobre b-roll.",
+     "warn": false
+    }
+   ]
+  },
+  {
+   "n": "R64 · c4",
+   "archivo": "de tinn6 — Timeline \"esto le pasa en 3 semanas\" (mañana + placas Semana 1/2/3)",
+   "meta": "Referencia <b>tinn 6</b> · 8 bloques de producción. <b>Formato nuevo</b>: clip de 10 s, sin relleno ni «Corte.».",
+   "veredicto_badge": "8 CLIPS",
+   "secciones": [
+    {
+     "t": "REFERENCIA",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-r64-r65/r64c4-broll.jpg",
+     "img_w": 44,
+     "img_cap": "tinn 6 @ 3 s · el plano que define la pieza. <b>No es un avatar</b>: nadie habla a cámara."
+    },
+    {
+     "t": "PROMPT DE IMAGEN",
+     "texto": "— sin avatar: esta pieza no lleva prompt de Nanobanana."
+    },
+    {
+     "t": "ÍNDICE DE BLOQUES DE GUIÓN · 8 clips",
+     "tabla": {
+      "cols": [
+       "#",
+       "lo dice",
+       "etiqueta",
+       "fon · silencio · habla si es corto"
+      ],
+      "widths": [
+       22,
+       110,
+       250,
+       40
+      ],
+      "rows": [
+       [
+        "1",
+        "SinAvatar",
+        "HOOK",
+        "97 · calla 3 s · ≈7,3 s habla"
+       ],
+       [
+        "2",
+        "SinAvatar",
+        "DOLOR MANANA",
+        "122 · calla 1 s"
+       ],
+       [
+        "3",
+        "SinAvatar",
+        "SEMILLA 1/2",
+        "106 · calla 2 s · ≈8,0 s habla"
+       ],
+       [
+        "4",
+        "SinAvatar",
+        "SEMILLA 2/2",
+        "109 · calla 2 s · ≈8,2 s habla"
+       ],
+       [
+        "5",
+        "SinAvatar",
+        "PRODUCTO PLACAS SEMANALES 1/2",
+        "133 · calla 1 s"
+       ],
+       [
+        "6",
+        "SinAvatar",
+        "PRODUCTO PLACAS SEMANALES 2/2",
+        "131 · calla 1 s"
+       ],
+       [
+        "7",
+        "SinAvatar",
+        "PRUEBA SOCIAL",
+        "109 · calla 2 s · ≈8,2 s habla"
+       ],
+       [
+        "8",
+        "SinAvatar",
+        "OFERTA",
+        "107 · calla 2 s · ≈8,0 s habla"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "BLOQUES DE PRODUCCIÓN (= bloque Veo 3.1) · clip de 10 s · listos para copiar",
+     "tabla": {
+      "cols": [
+       "#",
+       "bloque completo"
+      ],
+      "widths": [
+       34,
+       460
+      ],
+      "rows": [
+       [
+        "1<br/><font size=6 color='#888888'>HOOK</font>",
+        "[UGC, FEMALE, 48, ARGENTINIAN.]<br/>Audioline: \"Esto es lo que le ocurre al pitido en el oído de una persona cuando empieza a usar Mentra cada mañana durante tres semanas.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"tres semanas.\" se calla 3 segundos. mujer habla cadencia muy rapida."
+       ],
+       [
+        "2<br/><font size=6 color='#888888'>DOLOR MANANA</font>",
+        "[UGC, FEMALE, 48, ARGENTINIAN.]<br/>Audioline: \"Porque hay gente que se despierta y antes que el despertador ya está el zumbido. Arranca el día con ese ruido metido en la cabeza, y no hay mate ni ducha que lo saque.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"lo saque.\" se calla 1 segundo. mujer habla cadencia muy rapida."
+       ],
+       [
+        "3<br/><font size=6 color='#888888'>SEMILLA 1/2</font>",
+        "[UGC, FEMALE, 48, ARGENTINIAN.]<br/>Audioline: \"Ese pitido viene de la microcirculación: al oído le llega poca sangre, las células se quedan sin oxígeno y el nervio entra en alarma.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"en alarma.\" se calla 2 segundos. mujer habla cadencia muy rapida."
+       ],
+       [
+        "4<br/><font size=6 color='#888888'>SEMILLA 2/2</font>",
+        "[UGC, FEMALE, 48, ARGENTINIAN.]<br/>Audioline: \"Y mientras no se trabaje eso, se instala, y cada mañana cuesta más arrancar. Las pastillas comunes no llegan, porque el estómago las degrada.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"las degrada.\" se calla 2 segundos. mujer habla cadencia muy rapida."
+       ],
+       [
+        "5<br/><font size=6 color='#888888'>PRODUCTO PLACAS SEMANALES 1/2</font>",
+        "[UGC, FEMALE, 48, ARGENTINIAN.]<br/>Audioline: \"Mentra es sublingual: entra directo a la sangre. Semana 1: su fórmula de ginkgo, melisa, vitaminas B, D3 y selenio empieza a trabajar y alivia la fatiga del nervio. Semana 2:\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"Semana 2:\" se calla 1 segundo. mujer habla cadencia muy rapida."
+       ],
+       [
+        "6<br/><font size=6 color='#888888'>PRODUCTO PLACAS SEMANALES 2/2</font>",
+        "[UGC, FEMALE, 48, ARGENTINIAN.]<br/>Audioline: \"ayuda a mejorar el riego de esos vasos finos. Semana 3: con más oxígeno, las células dejan de asfixiarse, la alarma afloja y el volumen del pitido baja cada vez más.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"vez más.\" se calla 1 segundo. mujer habla cadencia muy rapida."
+       ],
+       [
+        "7<br/><font size=6 color='#888888'>PRUEBA SOCIAL</font>",
+        "[UGC, FEMALE, 48, ARGENTINIAN.]<br/>Audioline: \"Más de 5.000 personas que arrancaban el día con ese ruido de fondo hoy se despiertan sin tenerlo encima. Ya no lo pelean a la mañana: ya lo bajaron.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"lo bajaron.\" se calla 2 segundos. mujer habla cadencia muy rapida."
+       ],
+       [
+        "8<br/><font size=6 color='#888888'>OFERTA</font>",
+        "[UGC, FEMALE, 48, ARGENTINIAN.]<br/>Audioline: \"Hoy va 2x1 con envío gratis y 60 días de garantía: si no lo notás, te devolvemos todo. Tocá el botón de abajo y empezá a recuperar tus mañanas.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"tus mañanas.\" se calla 2 segundos. mujer habla cadencia muy rapida."
+       ]
+      ]
+     }
+    },
+    {
+     "t": "LA ENVOLTURA",
+     "texto": "Cada bloque se pega en Veo así: <code>[UGC, FEMALE, 48, ARGENTINIAN.] Audioline: \"&lt;lo que dice&gt;\" Expresiones: tono tranquilo, gesticula activamente con manos. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. At \"&lt;2 últimas palabras&gt;\" se calla N segundos. mujer habla cadencia muy rapida.</code> <b>Sin relleno y sin «Corte.»</b>: el clip dura 10 s y los segundos de silencio salen del largo del bloque (más corto → más silencio, de 1 a 6 s). La línea completa está en el <code>.md</code>, lista para copiar."
+    },
+    {
+     "t": "OJO",
+     "texto": "⛔ <b>B-ROLL con voz en off.</b> No lleva prompt de avatar. Los bloques son el texto de la VO y hay que mapearlos plano a plano. Pipeline <code>/ugc-broll-ad</code>.",
+     "warn": true
+    }
+   ]
+  },
+  {
+   "n": "R64 · c5",
+   "archivo": "de tinn2 — Testimonio 1ª persona + cuenta regresiva (avatar, ya en el resultado)",
+   "meta": "Referencia <b>tinn 2</b> · 11 bloques de producción. <b>Formato nuevo</b>: clip de 10 s, sin relleno ni «Corte.».",
+   "veredicto_badge": "11 CLIPS",
+   "secciones": [
+    {
+     "t": "REFERENCIA",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-r64-r65/r64c5a-otorrino.jpg",
+     "img_w": 44,
+     "img_cap": "tinn 2 @ 1,6 s · el otorrino con la bandeja tapada."
+    },
+    {
+     "t": "",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-r64-r65/r64c5b-cocina.jpg",
+     "img_w": 44,
+     "img_cap": "el otro avatar de la misma referencia"
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — OTORRINO",
+     "cita": "ugc, iphone shot. Otorrino latino 58 años, canoso, anteojos, guardapolvo blanco, corbata azul, de pie en consultorio, sostiene bandeja metálica tapada con paño celeste. Detrás, lámina near off-screen, discreta, con dibujo sobre anatomía del oído. Plano medio hasta el muslo, cámara a la altura del pecho. Mira a cámara. TEXTO SIEMPRE EN ESPAÑOL, sin reemplazar ninguna palabra por un sinónimo y sin comillas."
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — COCINA",
+     "cita": "ugc, iphone shot. Mujer latina 50 años, pelo recogido, remera roja, de pie en una cocina, sostiene junto a su cara un frasco de gotero Mentra. Plano corto, cámara a la altura de los ojos. Mira a cámara. no text."
+    },
+    {
+     "t": "ÍNDICE DE BLOQUES DE GUIÓN · 11 clips",
+     "tabla": {
+      "cols": [
+       "#",
+       "lo dice",
+       "etiqueta",
+       "fon · silencio · habla si es corto"
+      ],
+      "widths": [
+       22,
+       110,
+       250,
+       40
+      ],
+      "rows": [
+       [
+        "1",
+        "Otorrino",
+        "HOOK 1/2",
+        "10 · calla 6 s · ≈0,8 s habla"
+       ],
+       [
+        "2",
+        "Cocina",
+        "HOOK 2/2",
+        "74 · calla 4 s · ≈5,6 s habla"
+       ],
+       [
+        "3",
+        "Cocina",
+        "DOLOR 1/2",
+        "72 · calla 5 s · ≈5,4 s habla"
+       ],
+       [
+        "4",
+        "Cocina",
+        "DOLOR 2/2",
+        "45 · calla 6 s · ≈3,4 s habla"
+       ],
+       [
+        "5",
+        "Cocina",
+        "SEMILLA 1/2",
+        "93 · calla 3 s · ≈7,0 s habla"
+       ],
+       [
+        "6",
+        "Cocina",
+        "SEMILLA 2/2",
+        "34 · calla 6 s · ≈2,6 s habla"
+       ],
+       [
+        "7",
+        "Cocina",
+        "PRODUCTO 1/3",
+        "71 · calla 5 s · ≈5,3 s habla"
+       ],
+       [
+        "8",
+        "Cocina",
+        "PRODUCTO 2/3",
+        "86 · calla 4 s · ≈6,5 s habla"
+       ],
+       [
+        "9",
+        "Cocina",
+        "PRODUCTO 3/3",
+        "44 · calla 6 s · ≈3,3 s habla"
+       ],
+       [
+        "10",
+        "Cocina",
+        "PRUEBA SOCIAL",
+        "98 · calla 3 s · ≈7,4 s habla"
+       ],
+       [
+        "11",
+        "Cocina",
+        "OFERTA",
+        "92 · calla 3 s · ≈6,9 s habla"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "BLOQUES DE PRODUCCIÓN (= bloque Veo 3.1) · clip de 10 s · listos para copiar",
+     "tabla": {
+      "cols": [
+       "#",
+       "bloque completo"
+      ],
+      "widths": [
+       34,
+       460
+      ],
+      "rows": [
+       [
+        "1<br/><font size=6 color='#888888'>HOOK 1/2</font>",
+        "[UGC, MALE, 58, ARGENTINIAN.]<br/>Audioline: \"Tres, dos, uno.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. At 'uno' quita la tela de la bandeja y descubre el frasco de gotero Mentra. encuadre fijo. misma imagen exacta.<br/>At \"dos, uno.\" se calla 6 segundos. hombre habla cadencia muy rapida."
+       ],
+       [
+        "2<br/><font size=6 color='#888888'>HOOK 2/2</font>",
+        "[UGC, FEMALE, 50, ARGENTINIAN.]<br/>Audioline: \"Perdí la esperanza cuando el doctor me dijo que aprendiera a vivir con ese pitido en el oído.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. SIEMPRE camara sostenido con mano izquierda. misma imagen exacta.<br/>At \"el oído.\" se calla 4 segundos. mujer habla cadencia muy rapida."
+       ],
+       [
+        "3<br/><font size=6 color='#888888'>DOLOR 1/2</font>",
+        "[UGC, FEMALE, 50, ARGENTINIAN.]<br/>Audioline: \"Años sin dormir. Me acostaba, quedaba todo en silencio, y ahí estaba ese zumbido que no paraba.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. SIEMPRE camara sostenido con mano izquierda. misma imagen exacta.<br/>At \"no paraba.\" se calla 5 segundos. mujer habla cadencia muy rapida."
+       ],
+       [
+        "4<br/><font size=6 color='#888888'>DOLOR 2/2</font>",
+        "[UGC, FEMALE, 50, ARGENTINIAN.]<br/>Audioline: \"Llegué a creer que ya nada iba a cambiar, que era para siempre.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. SIEMPRE camara sostenido con mano izquierda. misma imagen exacta.<br/>At \"para siempre.\" se calla 6 segundos. mujer habla cadencia muy rapida."
+       ],
+       [
+        "5<br/><font size=6 color='#888888'>SEMILLA 1/2</font>",
+        "[UGC, FEMALE, 50, ARGENTINIAN.]<br/>Audioline: \"Y cuanto más me resignaba, peor lo llevaba: cada vez lo escuchaba más fuerte, dormía menos y andaba agotada todo el día.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. SIEMPRE camara sostenido con mano izquierda. misma imagen exacta.<br/>At \"el día.\" se calla 3 segundos. mujer habla cadencia muy rapida."
+       ],
+       [
+        "6<br/><font size=6 color='#888888'>SEMILLA 2/2</font>",
+        "[UGC, FEMALE, 50, ARGENTINIAN.]<br/>Audioline: \"La resignación fue lo que más caro me salió.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. SIEMPRE camara sostenido con mano izquierda. misma imagen exacta.<br/>At \"me salió.\" se calla 6 segundos. mujer habla cadencia muy rapida."
+       ],
+       [
+        "7<br/><font size=6 color='#888888'>PRODUCTO 1/3</font>",
+        "[UGC, FEMALE, 50, ARGENTINIAN.]<br/>Audioline: \"Hasta que empecé con Mentra: 15 gotas debajo de la lengua 2 veces en el día, a la mañana y a la noche.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. SIEMPRE camara sostenido con mano izquierda. misma imagen exacta.<br/>At \"la noche.\" se calla 5 segundos. mujer habla cadencia muy rapida."
+       ],
+       [
+        "8<br/><font size=6 color='#888888'>PRODUCTO 2/3</font>",
+        "[UGC, FEMALE, 50, ARGENTINIAN.]<br/>Audioline: \"Adentro tiene ginkgo, melisa y vitaminas que ayudan a mejorar el riego al oído, que es de donde venía el ruido.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. SIEMPRE camara sostenido con mano izquierda. misma imagen exacta.<br/>At \"el ruido.\" se calla 4 segundos. mujer habla cadencia muy rapida."
+       ],
+       [
+        "9<br/><font size=6 color='#888888'>PRODUCTO 3/3</font>",
+        "[UGC, FEMALE, 50, ARGENTINIAN.]<br/>Audioline: \"Y de a poco ese zumbido me empezó a pesar cada vez menos.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. SIEMPRE camara sostenido con mano izquierda. misma imagen exacta.<br/>At \"vez menos.\" se calla 6 segundos. mujer habla cadencia muy rapida."
+       ],
+       [
+        "10<br/><font size=6 color='#888888'>PRUEBA SOCIAL</font>",
+        "[UGC, FEMALE, 50, ARGENTINIAN.]<br/>Audioline: \"Hoy vuelvo a dormir toda la noche tranquila. Y no soy solo yo: más de 5.000 personas que estaban igual hoy la pasan distinto con Mentra.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. SIEMPRE camara sostenido con mano izquierda. misma imagen exacta.<br/>At \"con Mentra.\" se calla 3 segundos. mujer habla cadencia muy rapida."
+       ],
+       [
+        "11<br/><font size=6 color='#888888'>OFERTA</font>",
+        "[UGC, FEMALE, 50, ARGENTINIAN.]<br/>Audioline: \"Si estás como estaba yo, no te resignes: hoy va 2x1 con envío gratis y 60 días de garantía. Probalo, no tenés nada que perder.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. SIEMPRE camara sostenido con mano izquierda. misma imagen exacta.<br/>At \"que perder.\" se calla 3 segundos. mujer habla cadencia muy rapida."
+       ]
+      ]
+     }
+    },
+    {
+     "t": "LA ENVOLTURA",
+     "texto": "Cada bloque se pega en Veo así: <code>[UGC, MALE, 58, ARGENTINIAN.] Audioline: \"&lt;lo que dice&gt;\" Expresiones: tono tranquilo, gesticula activamente con manos. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. At \"&lt;2 últimas palabras&gt;\" se calla N segundos. hombre habla cadencia muy rapida.</code> <b>Sin relleno y sin «Corte.»</b>: el clip dura 10 s y los segundos de silencio salen del largo del bloque (más corto → más silencio, de 1 a 6 s). La línea completa está en el <code>.md</code>, lista para copiar."
+    },
+    {
+     "t": "OJO",
+     "texto": "⚠ <b>Resuelto</b>: medido sobre la referencia, el otorrino <b>sí habla</b> los primeros 4 s. Pero el hook de este guión está en primera persona femenina, así que <b>los 10 bloques los dice la mujer</b> y el otorrino queda como <b>inserto visual mudo</b> al arranque — su clip de Veo va <b>SIN LIPSYNC</b>.",
+     "warn": false
+    }
+   ]
+  },
+  {
+   "n": "R64 · c6",
+   "archivo": "de tinn3 — Testimonio de la pareja → producto + fórmula",
+   "meta": "Referencia <b>tinn 3</b> · 8 bloques de producción. <b>Formato nuevo</b>: clip de 10 s, sin relleno ni «Corte.».",
+   "veredicto_badge": "8 CLIPS",
+   "secciones": [
+    {
+     "t": "REFERENCIA",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-r64-r65/r64c6-living.jpg",
+     "img_w": 44,
+     "img_cap": "tinn 3 @ 0,9 s · recortada la mitad de arriba, que es donde está su cara."
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — LIVING",
+     "cita": "ugc, iphone shot. Mujer latina 42 años, pelo largo oscuro suelto, blusa floreada, de pie en el living de su casa. Primer plano hasta los hombros, cámara a la altura de los ojos. Mira a cámara. no text."
+    },
+    {
+     "t": "ÍNDICE DE BLOQUES DE GUIÓN · 8 clips",
+     "tabla": {
+      "cols": [
+       "#",
+       "lo dice",
+       "etiqueta",
+       "fon · silencio · habla si es corto"
+      ],
+      "widths": [
+       22,
+       110,
+       250,
+       40
+      ],
+      "rows": [
+       [
+        "1",
+        "Living",
+        "HOOK",
+        "122 · calla 1 s"
+       ],
+       [
+        "2",
+        "Living",
+        "DOLOR",
+        "129 · calla 1 s"
+       ],
+       [
+        "3",
+        "Living",
+        "SEMILLA",
+        "120 · calla 1 s"
+       ],
+       [
+        "4",
+        "Living",
+        "SEMILLA + PRODUCTO COMO TRANSFORMACION FORMULA",
+        "126 · calla 1 s"
+       ],
+       [
+        "5",
+        "Living",
+        "PRODUCTO COMO TRANSFORMACION FORMULA",
+        "129 · calla 1 s"
+       ],
+       [
+        "6",
+        "Living",
+        "PRODUCTO COMO TRANSFORMACION FORMULA + PRUEBA SOCIAL",
+        "112 · calla 2 s · ≈8,4 s habla"
+       ],
+       [
+        "7",
+        "Living",
+        "PRUEBA SOCIAL + OFERTA",
+        "128 · calla 1 s"
+       ],
+       [
+        "8",
+        "Living",
+        "OFERTA",
+        "118 · calla 1 s · ≈8,9 s habla"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "BLOQUES DE PRODUCCIÓN (= bloque Veo 3.1) · clip de 10 s · listos para copiar",
+     "tabla": {
+      "cols": [
+       "#",
+       "bloque completo"
+      ],
+      "widths": [
+       34,
+       460
+      ],
+      "rows": [
+       [
+        "1<br/><font size=6 color='#888888'>HOOK</font>",
+        "[UGC, FEMALE, 42, ARGENTINIAN.]<br/>Audioline: \"Vos probablemente te quedás corto con el silencio. O mejor dicho, con ese ruido insoportable en el oído que no te deja dormir. A mi marido le pasaba lo mismo.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"lo mismo.\" se calla 1 segundo. mujer habla cadencia muy rapida."
+       ],
+       [
+        "2<br/><font size=6 color='#888888'>DOLOR</font>",
+        "[UGC, FEMALE, 42, ARGENTINIAN.]<br/>Audioline: \"Se acostaba, quedaba todo en silencio, y ese zumbido lo tenía despierto la noche entera. Probó pastillas, probó audífonos, y nada: solo le tapaban el síntoma un rato.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"un rato.\" se calla 1 segundo. mujer habla cadencia muy rapida."
+       ],
+       [
+        "3<br/><font size=6 color='#888888'>SEMILLA</font>",
+        "[UGC, FEMALE, 42, ARGENTINIAN.]<br/>Audioline: \"Y así, la cosa iba a peor: dormía cada vez menos, andaba de mal humor, y ya se había resignado a que era para toda la vida. Porque mientras no se trabaja la causa,\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"la causa,\" se calla 1 segundo. mujer habla cadencia muy rapida."
+       ],
+       [
+        "4<br/><font size=6 color='#888888'>SEMILLA + PRODUCTO COMO TRANSFORMACION FORMULA</font>",
+        "[UGC, FEMALE, 42, ARGENTINIAN.]<br/>Audioline: \"eso no afloja solo. Hasta que empezó con Mentra, un gotero sublingual que ayuda a mejorar la circulación del oído. A diferencia de las pastillas o los audífonos,\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"los audífonos,\" se calla 1 segundo. mujer habla cadencia muy rapida."
+       ],
+       [
+        "5<br/><font size=6 color='#888888'>PRODUCTO COMO TRANSFORMACION FORMULA</font>",
+        "[UGC, FEMALE, 42, ARGENTINIAN.]<br/>Audioline: \"que solo tapan el síntoma, Mentra apunta a la causa: el riego. Y es la fórmula completa: ginkgo para la microcirculación, melisa para calmar la sobreexcitación,\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"la sobreexcitación,\" se calla 1 segundo. mujer habla cadencia muy rapida."
+       ],
+       [
+        "6<br/><font size=6 color='#888888'>PRODUCTO COMO TRANSFORMACION FORMULA + PRUEBA SOCIAL</font>",
+        "[UGC, FEMALE, 42, ARGENTINIAN.]<br/>Audioline: \"vitaminas B6, B9 y B12 para el nervio, y D3 con selenio para las células. Todo en un solo gotero, directo a la sangre. Ahora duerme toda la noche en calma,\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"en calma,\" se calla 2 segundos. mujer habla cadencia muy rapida."
+       ],
+       [
+        "7<br/><font size=6 color='#888888'>PRUEBA SOCIAL + OFERTA</font>",
+        "[UGC, FEMALE, 42, ARGENTINIAN.]<br/>Audioline: \"sin despertarse por ese ruido. Pasó de escuchar estática todo el día a disfrutar de mucho más silencio. Y como él, más de 5.000 personas. Ahora mismo está la mejor oferta:\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"mejor oferta:\" se calla 1 segundo. mujer habla cadencia muy rapida."
+       ],
+       [
+        "8<br/><font size=6 color='#888888'>OFERTA</font>",
+        "[UGC, FEMALE, 42, ARGENTINIAN.]<br/>Audioline: \"2x1 con envío gratis y 60 días de garantía. Y cuando un lote se acaba, tarda semanas en volver. Si querés recuperar el descanso, tocá el link mientras dure.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"mientras dure.\" se calla 1 segundo. mujer habla cadencia muy rapida."
+       ]
+      ]
+     }
+    },
+    {
+     "t": "LA ENVOLTURA",
+     "texto": "Cada bloque se pega en Veo así: <code>[UGC, FEMALE, 42, ARGENTINIAN.] Audioline: \"&lt;lo que dice&gt;\" Expresiones: tono tranquilo, gesticula activamente con manos. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. At \"&lt;2 últimas palabras&gt;\" se calla N segundos. mujer habla cadencia muy rapida.</code> <b>Sin relleno y sin «Corte.»</b>: el clip dura 10 s y los segundos de silencio salen del largo del bloque (más corto → más silencio, de 1 a 6 s). La línea completa está en el <code>.md</code>, lista para copiar."
+    },
+    {
+     "t": "OJO",
+     "texto": "Va en <b>PANTALLA DIVIDIDA</b>: su cara arriba, el b-roll abajo. El split es edición, después de los subtítulos.",
+     "warn": false
+    }
+   ]
+  },
+  {
+   "n": "R64 · c7",
+   "archivo": "de tinn7 — Timeline \"esto le pasa en 3 semanas\" — eje \"la pastilla no llega\"",
+   "meta": "Referencia <b>tinn 7</b> · 8 bloques de producción. <b>Formato nuevo</b>: clip de 10 s, sin relleno ni «Corte.».",
+   "veredicto_badge": "8 CLIPS",
+   "secciones": [
+    {
+     "t": "REFERENCIA",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-r64-r65/r64c7-broll.jpg",
+     "img_w": 44,
+     "img_cap": "tinn 7 @ 1 s · el plano de apertura. <b>No es un avatar</b>: nadie habla a cámara."
+    },
+    {
+     "t": "PROMPT DE IMAGEN",
+     "texto": "— sin avatar: esta pieza no lleva prompt de Nanobanana."
+    },
+    {
+     "t": "ÍNDICE DE BLOQUES DE GUIÓN · 8 clips",
+     "tabla": {
+      "cols": [
+       "#",
+       "lo dice",
+       "etiqueta",
+       "fon · silencio · habla si es corto"
+      ],
+      "widths": [
+       22,
+       110,
+       250,
+       40
+      ],
+      "rows": [
+       [
+        "1",
+        "SinAvatar",
+        "HOOK",
+        "97 · calla 3 s · ≈7,3 s habla"
+       ],
+       [
+        "2",
+        "SinAvatar",
+        "DOLOR ENEMIGO LA PASTILLA",
+        "99 · calla 3 s · ≈7,4 s habla"
+       ],
+       [
+        "3",
+        "SinAvatar",
+        "DOLOR ENEMIGO LA PASTILLA + SEMILLA DE CONSECUENCIA MECANISMO",
+        "129 · calla 1 s"
+       ],
+       [
+        "4",
+        "SinAvatar",
+        "SEMILLA DE CONSECUENCIA MECANISMO + PRODUCTO PLACAS SEMANALES",
+        "125 · calla 1 s"
+       ],
+       [
+        "5",
+        "SinAvatar",
+        "PRODUCTO PLACAS SEMANALES 1/2",
+        "102 · calla 2 s · ≈7,7 s habla"
+       ],
+       [
+        "6",
+        "SinAvatar",
+        "PRODUCTO PLACAS SEMANALES 2/2",
+        "123 · calla 1 s"
+       ],
+       [
+        "7",
+        "SinAvatar",
+        "PRUEBA SOCIAL",
+        "100 · calla 2 s · ≈7,5 s habla"
+       ],
+       [
+        "8",
+        "SinAvatar",
+        "OFERTA",
+        "114 · calla 1 s · ≈8,6 s habla"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "BLOQUES DE PRODUCCIÓN (= bloque Veo 3.1) · clip de 10 s · listos para copiar",
+     "tabla": {
+      "cols": [
+       "#",
+       "bloque completo"
+      ],
+      "widths": [
+       34,
+       460
+      ],
+      "rows": [
+       [
+        "1<br/><font size=6 color='#888888'>HOOK</font>",
+        "[UGC, FEMALE, 48, ARGENTINIAN.]<br/>Audioline: \"Esto es lo que le ocurre al pitido en el oído de una persona cuando empieza a usar Mentra cada mañana durante tres semanas.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"tres semanas.\" se calla 3 segundos. mujer habla cadencia muy rapida."
+       ],
+       [
+        "2<br/><font size=6 color='#888888'>DOLOR ENEMIGO LA PASTILLA</font>",
+        "[UGC, FEMALE, 48, ARGENTINIAN.]<br/>Audioline: \"Porque la mayoría arranca el día con ese zumbido e intenta con pastillas comunes. Pero la pastilla se disuelve en el estómago,\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"el estómago,\" se calla 3 segundos. mujer habla cadencia muy rapida."
+       ],
+       [
+        "3<br/><font size=6 color='#888888'>DOLOR ENEMIGO LA PASTILLA + SEMILLA DE CONSECUENCIA MECANISMO</font>",
+        "[UGC, FEMALE, 48, ARGENTINIAN.]<br/>Audioline: \"y buena parte del activo se pierde antes de llegar al oído. Por eso probaste y no pasó nada. El oído es de los primeros en avisar cuando la circulación fina no anda,\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"no anda,\" se calla 1 segundo. mujer habla cadencia muy rapida."
+       ],
+       [
+        "4<br/><font size=6 color='#888888'>SEMILLA DE CONSECUENCIA MECANISMO + PRODUCTO PLACAS SEMANALES</font>",
+        "[UGC, FEMALE, 48, ARGENTINIAN.]<br/>Audioline: \"y lo hace disparando pitidos. Y si el activo no llega, no lo movés: el zumbido se instala y cada vez cuesta más bajarlo. Mentra actúa donde se genera el problema,\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"el problema,\" se calla 1 segundo. mujer habla cadencia muy rapida."
+       ],
+       [
+        "5<br/><font size=6 color='#888888'>PRODUCTO PLACAS SEMANALES 1/2</font>",
+        "[UGC, FEMALE, 48, ARGENTINIAN.]<br/>Audioline: \"porque es sublingual: entra directo a la sangre, sin pasar por el estómago. Semana 1: la fórmula llega al nervio auditivo fatigado.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"auditivo fatigado.\" se calla 2 segundos. mujer habla cadencia muy rapida."
+       ],
+       [
+        "6<br/><font size=6 color='#888888'>PRODUCTO PLACAS SEMANALES 2/2</font>",
+        "[UGC, FEMALE, 48, ARGENTINIAN.]<br/>Audioline: \"Semana 2: ayuda a trabajar la microcirculación local. Semana 3: al mejorar el riego y el oxígeno, la alarma afloja y el volumen del pitido baja cada vez más.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"vez más.\" se calla 1 segundo. mujer habla cadencia muy rapida."
+       ],
+       [
+        "7<br/><font size=6 color='#888888'>PRUEBA SOCIAL</font>",
+        "[UGC, FEMALE, 48, ARGENTINIAN.]<br/>Audioline: \"Más de 5.000 personas que arrancaban el día con ese ruido de fondo hoy se despiertan sin tenerlo encima. Ya no lo pelean: ya lo bajaron.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"lo bajaron.\" se calla 2 segundos. mujer habla cadencia muy rapida."
+       ],
+       [
+        "8<br/><font size=6 color='#888888'>OFERTA</font>",
+        "[UGC, FEMALE, 48, ARGENTINIAN.]<br/>Audioline: \"Hoy va 2x1 con envío gratis y 60 días de garantía: si no lo notás, te devolvemos todo. Tocá el botón de abajo y empezá a recuperar el silencio hoy mismo.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"hoy mismo.\" se calla 1 segundo. mujer habla cadencia muy rapida."
+       ]
+      ]
+     }
+    },
+    {
+     "t": "LA ENVOLTURA",
+     "texto": "Cada bloque se pega en Veo así: <code>[UGC, FEMALE, 48, ARGENTINIAN.] Audioline: \"&lt;lo que dice&gt;\" Expresiones: tono tranquilo, gesticula activamente con manos. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. At \"&lt;2 últimas palabras&gt;\" se calla N segundos. mujer habla cadencia muy rapida.</code> <b>Sin relleno y sin «Corte.»</b>: el clip dura 10 s y los segundos de silencio salen del largo del bloque (más corto → más silencio, de 1 a 6 s). La línea completa está en el <code>.md</code>, lista para copiar."
+    },
+    {
+     "t": "OJO",
+     "texto": "⛔ <b>B-ROLL con voz en off.</b> No lleva prompt de avatar. Pipeline <code>/ugc-broll-ad</code>.",
+     "warn": true
+    }
+   ]
+  },
+  {
+   "n": "R65 · c1",
+   "archivo": "de VID 1 — Otorrino: \"mirá lo que le pasa a tus oídos\" + por qué falla todo + timeline",
+   "meta": "Referencia <b>1 vid</b> · 15 bloques de producción. <b>Formato nuevo</b>: clip de 10 s, sin relleno ni «Corte.».",
+   "veredicto_badge": "15 CLIPS",
+   "secciones": [
+    {
+     "t": "REFERENCIA",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-r64-r65/r65c1-laboratorio.jpg",
+     "img_w": 44,
+     "img_cap": "1 vid @ 5 s · plano medio, sentado, cámara a la altura del pecho."
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — LABORATORIO",
+     "cita": "ugc, iphone shot. Otorrino latino 68 años, pelo blanco, anteojos, guardapolvo blanco sobre ambo azul, sentado junto a audiómetro y una maqueta del oído, en un laboratorio. Detrás, una pizarra blanca grande titulada «Inflamación del nervio auditivo», debajo «Causas · Mecanismos · Soluciones»; arriba, un corte del oído a color con el nervio auditivo en rojo y rótulos «Oído externo», «Oído medio», «Oído interno», «Nervio auditivo» e «Inflamación»; debajo, en fila con flechas, la cóclea, células inflamadas y una molécula, rótulos «Cóclea» y «Estrés oxidativo»; a la derecha, una flecha verde hacia «Solución» y la foto del frasco de gotero Mentra. Plano medio largo, cámara a la altura del pecho. Mira a cámara. TEXTO SIEMPRE EN ESPAÑOL, sin reemplazar ninguna palabra por un sinónimo y sin comillas."
+    },
+    {
+     "t": "ÍNDICE DE BLOQUES DE GUIÓN · 15 clips",
+     "tabla": {
+      "cols": [
+       "#",
+       "lo dice",
+       "etiqueta",
+       "duración"
+      ],
+      "widths": [
+       22,
+       100,
+       220,
+       80
+      ],
+      "rows": [
+       [
+        "1",
+        "Laboratorio",
+        "HOOK 1/2",
+        "<b>≈8,8 s</b> habla + 1 s silencio<br/><font size=6 color='#888888'>117 fonemas</font>"
+       ],
+       [
+        "2",
+        "Laboratorio",
+        "HOOK 2/2",
+        "<b>≈8,3 s</b> habla + 2 s silencio<br/><font size=6 color='#888888'>110 fonemas</font>"
+       ],
+       [
+        "3",
+        "Laboratorio",
+        "DOLOR",
+        "<b>≈8,4 s</b> habla + 2 s silencio<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "4",
+        "Laboratorio",
+        "DOLOR + SEMILLA DE CONSECUENCIA POR QUE FALLA TODO",
+        "<b>≈8,3 s</b> habla + 2 s silencio<br/><font size=6 color='#888888'>111 fonemas</font>"
+       ],
+       [
+        "5",
+        "Laboratorio",
+        "SEMILLA DE CONSECUENCIA POR QUE FALLA TODO 1/3",
+        "<b>≈9,9 s</b> habla + 1 s silencio<br/><font size=6 color='#888888'>132 fonemas</font>"
+       ],
+       [
+        "6",
+        "Laboratorio",
+        "SEMILLA DE CONSECUENCIA POR QUE FALLA TODO 2/3",
+        "<b>≈8,0 s</b> habla + 2 s silencio<br/><font size=6 color='#888888'>107 fonemas</font>"
+       ],
+       [
+        "7",
+        "Laboratorio",
+        "SEMILLA DE CONSECUENCIA POR QUE FALLA TODO 3/3",
+        "<b>≈9,2 s</b> habla + 1 s silencio<br/><font size=6 color='#888888'>123 fonemas</font>"
+       ],
+       [
+        "8",
+        "Laboratorio",
+        "PRODUCTO 1/2",
+        "<b>≈9,2 s</b> habla + 1 s silencio<br/><font size=6 color='#888888'>123 fonemas</font>"
+       ],
+       [
+        "9",
+        "Laboratorio",
+        "PRODUCTO 2/2",
+        "<b>≈8,0 s</b> habla + 2 s silencio<br/><font size=6 color='#888888'>107 fonemas</font>"
+       ],
+       [
+        "10",
+        "Laboratorio",
+        "PRODUCTO + TIMELINE",
+        "<b>≈10,1 s</b> habla + 1 s silencio<br/><font size=6 color='#888888'>134 fonemas</font>"
+       ],
+       [
+        "11",
+        "Laboratorio",
+        "TIMELINE",
+        "<b>≈9,8 s</b> habla + 1 s silencio<br/><font size=6 color='#888888'>130 fonemas</font>"
+       ],
+       [
+        "12",
+        "Laboratorio",
+        "TIMELINE + PRUEBA SOCIAL",
+        "<b>≈8,2 s</b> habla + 2 s silencio<br/><font size=6 color='#888888'>109 fonemas</font>"
+       ],
+       [
+        "13",
+        "Laboratorio",
+        "PRUEBA SOCIAL",
+        "<b>≈10,3 s</b> habla + 1 s silencio<br/><font size=6 color='#888888'>137 fonemas</font>"
+       ],
+       [
+        "14",
+        "Laboratorio",
+        "PRUEBA SOCIAL + OFERTA",
+        "<b>≈7,6 s</b> habla + 2 s silencio<br/><font size=6 color='#888888'>101 fonemas</font>"
+       ],
+       [
+        "15",
+        "Laboratorio",
+        "OFERTA",
+        "<b>≈6,5 s</b> habla + 3 s silencio<br/><font size=6 color='#888888'>87 fonemas</font>"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "BLOQUES DE PRODUCCIÓN (= bloque Veo 3.1) · clip de 10 s · listos para copiar",
+     "tabla": {
+      "cols": [
+       "#",
+       "bloque completo"
+      ],
+      "widths": [
+       34,
+       460
+      ],
+      "rows": [
+       [
+        "1<br/><b>≈8,8 s</b><br/><font size=6 color='#888888'>HOOK 1/2</font>",
+        "[UGC, MALE, 68, ARGENTINIAN.]<br/>Audioline: \"Mirá atentamente lo que le pasa a tus oídos. Si escuchás pitidos o zumbidos, murmullos, o incluso si sentís latidos dentro del oído, esto te interesa.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"te interesa.\" se calla 1 segundo. hombre habla cadencia muy rapida."
+       ],
+       [
+        "2<br/><b>≈8,3 s</b><br/><font size=6 color='#888888'>HOOK 2/2</font>",
+        "[UGC, MALE, 68, ARGENTINIAN.]<br/>Audioline: \"Soy otorrinolaringólogo, cuarenta años tratando el tinnitus. Y aunque no lo creas, el problema no es la edad ni que tengas los oídos sucios.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"oídos sucios.\" se calla 2 segundos. hombre habla cadencia muy rapida."
+       ],
+       [
+        "3<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>DOLOR</font>",
+        "[UGC, MALE, 68, ARGENTINIAN.]<br/>Audioline: \"Seguro escuchaste a alguien decir que su médico le dijo 'aprendé a vivir con ese zumbido'. Yo lo escuché cientos de veces, y cada vez sé lo que viene:\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"que viene:\" se calla 2 segundos. hombre habla cadencia muy rapida."
+       ],
+       [
+        "4<br/><b>≈8,3 s</b><br/><font size=6 color='#888888'>DOLOR + SEMILLA DE CONSECUENCIA POR QUE FALLA TODO</font>",
+        "[UGC, MALE, 68, ARGENTINIAN.]<br/>Audioline: \"esa persona va a pasar años probando cosas que nunca llegan al origen. Porque el problema casi nunca está en el oído: está detrás, en el nervio.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. At 'nervio' señalar cartel de atrás. encuadre fijo. misma imagen exacta.<br/>At \"el nervio.\" se calla 2 segundos. hombre habla cadencia muy rapida."
+       ],
+       [
+        "5<br/><b>≈9,9 s</b><br/><font size=6 color='#888888'>SEMILLA DE CONSECUENCIA POR QUE FALLA TODO 1/3</font>",
+        "[UGC, MALE, 68, ARGENTINIAN.]<br/>Audioline: \"Cuando le llega poca sangre, empieza a mandar señales alteradas que el cerebro escucha como pitido. Y ese nervio está protegido por una barrera difícil de atravesar:\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"de atravesar:\" se calla 1 segundo. hombre habla cadencia muy rapida."
+       ],
+       [
+        "6<br/><b>≈8,0 s</b><br/><font size=6 color='#888888'>SEMILLA DE CONSECUENCIA POR QUE FALLA TODO 2/3</font>",
+        "[UGC, MALE, 68, ARGENTINIAN.]<br/>Audioline: \"por eso fracasa casi todo lo que probaste. El ginkgo en pastilla se degrada en el estómago antes de llegar; el magnesio en cápsula, igual;\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"cápsula, igual;\" se calla 2 segundos. hombre habla cadencia muy rapida."
+       ],
+       [
+        "7<br/><b>≈9,2 s</b><br/><font size=6 color='#888888'>SEMILLA DE CONSECUENCIA POR QUE FALLA TODO 3/3</font>",
+        "[UGC, MALE, 68, ARGENTINIAN.]<br/>Audioline: \"las vitaminas que venden por internet, lo mismo. No es que los compuestos no sirvan: es que la vía es la equivocada. Es como regar un jardín con una manguera rota.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"manguera rota.\" se calla 1 segundo. hombre habla cadencia muy rapida."
+       ],
+       [
+        "8<br/><b>≈9,2 s</b><br/><font size=6 color='#888888'>PRODUCTO 1/2</font>",
+        "[UGC, MALE, 68, ARGENTINIAN.]<br/>Audioline: \"Por eso dejé de recomendar solo pastillas. Lo que ayuda de verdad es llevar los compuestos correctos por la vía correcta. Eso es Mentra: un gotero sublingual.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"gotero sublingual.\" se calla 1 segundo. hombre habla cadencia muy rapida."
+       ],
+       [
+        "9<br/><b>≈8,0 s</b><br/><font size=6 color='#888888'>PRODUCTO 2/2</font>",
+        "[UGC, MALE, 68, ARGENTINIAN.]<br/>Audioline: \"15 gotas a la mañana y 15 gotas a la noche debajo de la lengua que entran directo a la sangre, sin pasar por el estómago. Adentro tiene 7 activos:\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"7 activos:\" se calla 2 segundos. hombre habla cadencia muy rapida."
+       ],
+       [
+        "10<br/><b>≈10,1 s</b><br/><font size=6 color='#888888'>PRODUCTO + TIMELINE</font>",
+        "[UGC, MALE, 68, ARGENTINIAN.]<br/>Audioline: \"ginkgo para la microcirculación, melisa para calmar la sobreexcitación, vitaminas B6, B9 y B12 para el nervio, y D3 con selenio para proteger las células. Esto es lo que veo:\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"que veo:\" se calla 1 segundo. hombre habla cadencia muy rapida."
+       ],
+       [
+        "11<br/><b>≈9,8 s</b><br/><font size=6 color='#888888'>TIMELINE</font>",
+        "[UGC, MALE, 68, ARGENTINIAN.]<br/>Audioline: \"entre la semana 2 y la 3, el zumbido empieza a bajar de intensidad. En la semana 4 se levanta la niebla mental y aguantás la concentración más allá de las dos de la tarde.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"la tarde.\" se calla 1 segundo. hombre habla cadencia muy rapida."
+       ],
+       [
+        "12<br/><b>≈8,2 s</b><br/><font size=6 color='#888888'>TIMELINE + PRUEBA SOCIAL</font>",
+        "[UGC, MALE, 68, ARGENTINIAN.]<br/>Audioline: \"Semana 6 a 8, muchos vuelven diciendo que el pitido les pesa cada vez menos. No te voy a prometer que el ruido desaparezca de un día para el otro:\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"el otro:\" se calla 2 segundos. hombre habla cadencia muy rapida."
+       ],
+       [
+        "13<br/><b>≈10,3 s</b><br/><font size=6 color='#888888'>PRUEBA SOCIAL</font>",
+        "[UGC, MALE, 68, ARGENTINIAN.]<br/>Audioline: \"cualquiera que te diga eso, te está mintiendo. Lo que muchos reportan es que con el tiempo el pitido se vuelve más bajo, más manejable, y que vuelven a dormir sin la tele encendida.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"tele encendida.\" se calla 1 segundo. hombre habla cadencia muy rapida."
+       ],
+       [
+        "14<br/><b>≈7,6 s</b><br/><font size=6 color='#888888'>PRUEBA SOCIAL + OFERTA</font>",
+        "[UGC, MALE, 68, ARGENTINIAN.]<br/>Audioline: \"Más de 5.000 personas ya lo usan. Esto es lo que le recomendaría a alguien de mi familia: hoy va 2x1 —que es un mes, justo donde veo las mejoras—,\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"las mejoras—,\" se calla 2 segundos. hombre habla cadencia muy rapida."
+       ],
+       [
+        "15<br/><b>≈6,5 s</b><br/><font size=6 color='#888888'>OFERTA</font>",
+        "[UGC, MALE, 68, ARGENTINIAN.]<br/>Audioline: \"con envío gratis y 60 días de garantía. Si no notás cambios, te devuelven cada peso, sin discusión. Enlace abajo.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"Enlace abajo.\" se calla 3 segundos. hombre habla cadencia muy rapida."
+       ]
+      ]
+     }
+    },
+    {
+     "t": "LA ENVOLTURA",
+     "texto": "Cada bloque se pega en Veo así: <code>[UGC, MALE, 68, ARGENTINIAN.] Audioline: \"&lt;lo que dice&gt;\" Expresiones: tono tranquilo, gesticula activamente con manos. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. At \"&lt;2 últimas palabras&gt;\" se calla N segundos. hombre habla cadencia muy rapida.</code> <b>Sin relleno y sin «Corte.»</b>: el clip dura 10 s y los segundos de silencio salen del largo del bloque (más corto → más silencio, de 1 a 6 s). La línea completa está en el <code>.md</code>, lista para copiar."
+    },
+    {
+     "t": "OJO",
+     "texto": "El <b>audiómetro</b> y la <b>maqueta del oído</b> hacen leer «laboratorio de audiología» sin una palabra.",
+     "warn": false
+    }
+   ]
+  },
+  {
+   "n": "R65 · c2",
+   "archivo": "de VID 2 — Testimonio conversacional (chat/mensaje de voz entre dos personas)",
+   "meta": "Referencia <b>2 vid</b> · 7 bloques de producción. <b>Formato nuevo</b>: clip de 10 s, sin relleno ni «Corte.».",
+   "veredicto_badge": "7 CLIPS",
+   "secciones": [
+    {
+     "t": "REFERENCIA",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-r64-r65/r65c2-deposito.jpg",
+     "img_w": 44,
+     "img_cap": "2 vid @ 1,5 s · cámara a la altura de la mesa: por eso el producto domina el primer plano."
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — DEPOSITO",
+     "cita": "ugc, iphone shot. Mujer 45 años, camisa beige, sentada, teléfono al oído y una mano en la notebook, sobre mesa blanca. Delante, frascos de gotero Mentra. Cámara a la altura de la mesa. No mira a cámara. Depósito. no text."
+    },
+    {
+     "t": "ÍNDICE DE BLOQUES DE GUIÓN · 7 clips",
+     "tabla": {
+      "cols": [
+       "#",
+       "lo dice",
+       "etiqueta",
+       "duración"
+      ],
+      "widths": [
+       22,
+       100,
+       220,
+       80
+      ],
+      "rows": [
+       [
+        "1",
+        "Deposito",
+        "HOOK",
+        "<b>≈8,9 s</b> habla + 1 s silencio<br/><font size=6 color='#888888'>119 fonemas</font>"
+       ],
+       [
+        "2",
+        "Deposito",
+        "DOLOR 1/2",
+        "<b>≈9,9 s</b> habla + 1 s silencio<br/><font size=6 color='#888888'>132 fonemas</font>"
+       ],
+       [
+        "3",
+        "Deposito",
+        "DOLOR 2/2",
+        "<b>≈8,3 s</b> habla + 2 s silencio<br/><font size=6 color='#888888'>111 fonemas</font>"
+       ],
+       [
+        "4",
+        "Deposito",
+        "SEMILLA + PRODUCTO RESULTADO",
+        "<b>≈10,0 s</b> habla + 1 s silencio<br/><font size=6 color='#888888'>133 fonemas</font>"
+       ],
+       [
+        "5",
+        "Deposito",
+        "PRODUCTO RESULTADO",
+        "<b>≈9,9 s</b> habla + 1 s silencio<br/><font size=6 color='#888888'>132 fonemas</font>"
+       ],
+       [
+        "6",
+        "Deposito",
+        "PRUEBA SOCIAL",
+        "<b>≈6,2 s</b> habla + 4 s silencio<br/><font size=6 color='#888888'>82 fonemas</font>"
+       ],
+       [
+        "7",
+        "Deposito",
+        "OFERTA",
+        "<b>≈6,3 s</b> habla + 4 s silencio<br/><font size=6 color='#888888'>84 fonemas</font>"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "BLOQUES DE PRODUCCIÓN (= bloque Veo 3.1) · clip de 10 s · listos para copiar",
+     "tabla": {
+      "cols": [
+       "#",
+       "bloque completo"
+      ],
+      "widths": [
+       34,
+       460
+      ],
+      "rows": [
+       [
+        "1<br/><b>≈8,9 s</b><br/><font size=6 color='#888888'>HOOK</font>",
+        "[UGC, FEMALE, 45, ARGENTINIAN.]<br/>Audioline: mujer argentina de 45 años(perfect lipsync) DICE: \"Hola, vi que compraste un montón de Mentra.\" hombre argentino de 30 años por teléfono(no-lipsync): \"Sí, pedí como diez. Y te soy honesto: al principio no me la creía. ¿Unas gotitas para el pitido en el oído? Ajá, claro…\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. FEMALE 45 TALKING just desde 'Hola, vi' hasta 'Mentra.'. MALE 30 NO-TALKING NO-LIPSYNC just desde 'Sí, pedí' hasta 'claro…'. encuadre fijo. misma imagen exacta.<br/>At \"Ajá, claro…\" se calla 1 segundo. mujer y hombre hablan cadencia muy rapida. Woman with smartphone to her ear, like a phone call. MALE 30 NO-LIPSYNC"
+       ],
+       [
+        "2<br/><b>≈9,9 s</b><br/><font size=6 color='#888888'>DOLOR 1/2</font>",
+        "[UGC, FEMALE, 45, ARGENTINIAN.]<br/>Audioline: mujer argentina de 45 años(perfect lipsync): \"Ajá, contame.\" hombre argentino de 30 años por teléfono(no-lipsync): \"Pero es que yo llevaba siete años con ese zumbido. Y lo peor es que en internet solo encontraba gente diciendo que no había solución, que te tenías que resignar.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. FEMALE 45 TALKING just desde 'Ajá, contame.' hasta 'contame.'. MALE 30 NO-TALKING NO-LIPSYNC just desde 'Pero es' hasta 'resignar.'. encuadre fijo. misma imagen exacta.<br/>At \"que resignar.\" se calla 1 segundo. mujer y hombre hablan cadencia muy rapida. Woman with smartphone to her ear, like a phone call. MALE 30 NO-LIPSYNC"
+       ],
+       [
+        "3<br/><b>≈8,3 s</b><br/><font size=6 color='#888888'>DOLOR 2/2</font>",
+        "[UGC, FEMALE, 45, ARGENTINIAN.]<br/>Audioline: mujer argentina de 45 años(perfect lipsync): \"Mirá vos.\" hombre argentino de 30 años por teléfono(no-lipsync): \"Fui al médico y me condenó: 'aguantate, aprendé a vivir así'. Había probado de todo: pastillas, gotas, cosas carísimas de internet. Nada.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. FEMALE 45 TALKING just desde 'Mirá vos.' hasta 'vos.'. MALE 30 NO-TALKING NO-LIPSYNC just desde 'Fui al' hasta 'Nada.'. encuadre fijo. misma imagen exacta.<br/>At \"internet. Nada.\" se calla 2 segundos. mujer y hombre hablan cadencia muy rapida. Woman with smartphone to her ear, like a phone call. MALE 30 NO-LIPSYNC"
+       ],
+       [
+        "4<br/><b>≈10,0 s</b><br/><font size=6 color='#888888'>SEMILLA + PRODUCTO RESULTADO</font>",
+        "[UGC, FEMALE, 45, ARGENTINIAN.]<br/>Audioline: mujer argentina de 45 años(perfect lipsync): \"¿En serio?\" hombre argentino de 30 años por teléfono(no-lipsync): \"Y cada año que pasaba lo escuchaba más fuerte y dormía peor. Ya me había resignado a que era para siempre. Así que probé Mentra sin nada de fe. Los primeros días, nada.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. FEMALE 45 TALKING just desde '¿En serio?' hasta 'serio?'. MALE 30 NO-TALKING NO-LIPSYNC just desde 'Y cada' hasta 'nada.'. encuadre fijo. misma imagen exacta.<br/>At \"días, nada.\" se calla 1 segundo. mujer y hombre hablan cadencia muy rapida. Woman with smartphone to her ear, like a phone call. MALE 30 NO-LIPSYNC"
+       ],
+       [
+        "5<br/><b>≈9,9 s</b><br/><font size=6 color='#888888'>PRODUCTO RESULTADO</font>",
+        "[UGC, FEMALE, 45, ARGENTINIAN.]<br/>Audioline: mujer argentina de 45 años(perfect lipsync): \"¿Y después?\" hombre argentino de 30 años por teléfono(no-lipsync): \"Pero como a la semana me di cuenta de que ya no necesitaba prender la tele para taparlo. Que estaba en silencio y no me molestaba. Se me salieron las lágrimas.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. FEMALE 45 TALKING just desde '¿Y después?' hasta 'después?'. MALE 30 NO-TALKING NO-LIPSYNC just desde 'Pero como' hasta 'lágrimas.'. encuadre fijo. misma imagen exacta.<br/>At \"las lágrimas.\" se calla 1 segundo. mujer y hombre hablan cadencia muy rapida. Woman with smartphone to her ear, like a phone call. MALE 30 NO-LIPSYNC"
+       ],
+       [
+        "6<br/><b>≈6,2 s</b><br/><font size=6 color='#888888'>PRUEBA SOCIAL</font>",
+        "[UGC, FEMALE, 45, ARGENTINIAN.]<br/>Audioline: mujer argentina de 45 años(perfect lipsync): \"Qué bueno.\" hombre argentino de 30 años por teléfono(no-lipsync): \"Tuve que pedir más para mi mujer y mi hermana, que también sufren de zumbido en el oído. Para todos.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. FEMALE 45 TALKING just desde 'Qué bueno.' hasta 'bueno.'. MALE 30 NO-TALKING NO-LIPSYNC just desde 'Tuve que' hasta 'todos.'. encuadre fijo. misma imagen exacta.<br/>At \"Para todos.\" se calla 4 segundos. mujer y hombre hablan cadencia muy rapida. Woman with smartphone to her ear, like a phone call. MALE 30 NO-LIPSYNC"
+       ],
+       [
+        "7<br/><b>≈6,3 s</b><br/><font size=6 color='#888888'>OFERTA</font>",
+        "[UGC, FEMALE, 45, ARGENTINIAN.]<br/>Audioline: mujer argentina de 45 años(perfect lipsync): \"Te escucho.\" hombre argentino de 30 años por teléfono(no-lipsync): \"Si estás igual que estaba yo, no te resignes: hoy va 2x1 con envío gratis y 60 días de garantía. Probalo.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. FEMALE 45 TALKING just desde 'Te escucho.' hasta 'escucho.'. MALE 30 NO-TALKING NO-LIPSYNC just desde 'Si estás' hasta 'Probalo.'. encuadre fijo. misma imagen exacta.<br/>At \"garantía. Probalo.\" se calla 4 segundos. mujer y hombre hablan cadencia muy rapida. Woman with smartphone to her ear, like a phone call. MALE 30 NO-LIPSYNC"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "EN EDICIÓN",
+     "bullets": [
+      "<b>[HOOK]</b> Formato <b>LLAMADA</b> (vid2): <b>ella (la de la imagen) saluda</b> —«Hola, vi que compraste…»— y <b>la otra punta del teléfono contesta</b>; desde ahí ella escucha con la boca quieta y toda la pieza es la voz del cliente (roles corregidos por Leandro, 24-09). <b>La persona de la llamada es HOMBRE, 30.</b> El <b>filtro de teléfono</b> (banda 300-3400 Hz) va igual sobre TODA la voz del cliente: es lo que la hace leer como llamada."
+     ]
+    },
+    {
+     "t": "B-ROLL A GENERAR · 2",
+     "tabla": {
+      "cols": [
+       "plano",
+       "prompts"
+      ],
+      "widths": [
+       110,
+       384
+      ],
+      "rows": [
+       [
+        "<b>c2-SEL1</b><br/>él con el frasco, sin fe<br/><font size=6 color='#888888'>SELFIE · entra en [SEMILLA + PRODUCTO RESULTADO]</font>",
+        "<b>Nanobanana:</b> ugc, iphone selfie shot. Hombre argentino de 30 años, remera verde, de pie en el baño de su casa de día, sostiene un frasco de gotero Mentra cerrado junto a la cara, gesto escéptico. Mira a cámara. no text.<br/><b>Veo:</b> Cámara en la mano de él, sin otro movimiento. Acerca el frasco cerrado a la cámara y lo mira con desconfianza, levanta apenas una ceja. No habla. Sin voz.<br/><i>Reemplaza la selfie del PARQUE con la caja de la competencia (vid2 36,5-38,25): <b>interior y frasco Mentra</b>. Entra en «probé Mentra sin nada de fe». Otra habitación y otra ropa que el a-roll (camisa beige, depósito). Frasco CERRADO: no aplica el líquido rosa.</i>"
+       ],
+       [
+        "<b>c2-SEL2</b><br/>los primeros días, nada<br/><font size=6 color='#888888'>SELFIE · entra en [SEMILLA + PRODUCTO RESULTADO]</font>",
+        "<b>Nanobanana:</b> ugc, iphone selfie shot. El mismo hombre de c2-SEL1, remera verde, en la cocina de su casa de día, una mano apoyada sobre la oreja, gesto cansado. Mira a cámara. no text.<br/><b>Veo:</b> Cámara en la mano de él, sin otro movimiento. Se aprieta suavemente la oreja con la mano y suelta el aire, cansado. No habla. Sin voz.<br/><i>Es la mujer en la cocina tocándose la oreja de vid2 (38,25-39,75), sobre «Los primeros días, nada». Va pegado a c2-SEL1: los dos son selfie, <b>un solo estilo con gente en la pieza</b>.</i>"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "LA ENVOLTURA",
+     "texto": "Cada bloque se pega en Veo así: <code>[UGC, FEMALE, 45, ARGENTINIAN.] Audioline: \"&lt;lo que dice&gt;\" Expresiones: tono tranquilo, gesticula activamente con manos. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. At \"&lt;2 últimas palabras&gt;\" se calla N segundos. mujer habla cadencia muy rapida.</code> <b>Sin relleno y sin «Corte.»</b>: el clip dura 10 s y los segundos de silencio salen del largo del bloque (más corto → más silencio, de 1 a 6 s). La línea completa está en el <code>.md</code>, lista para copiar."
+    },
+    {
+     "t": "OJO",
+     "texto": "<b>No mira a cámara</b> porque habla por teléfono — y sigue siendo avatar.",
+     "warn": false
+    }
+   ]
+  },
+  {
+   "n": "R65 · c3",
+   "archivo": "de VID 3 — Otorrinolaringóloga: \"no tiene cura = mentira\" + la vía de administración",
+   "meta": "Referencia <b>3 vid</b> · 12 bloques de producción. <b>Formato nuevo</b>: clip de 10 s, sin relleno ni «Corte.».",
+   "veredicto_badge": "12 CLIPS",
+   "secciones": [
+    {
+     "t": "REFERENCIA",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-r64-r65/r65c3-consultorio.jpg",
+     "img_w": 44,
+     "img_cap": "3 vid @ 6 s · plano medio, sentada, cámara a la altura del pecho."
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — CONSULTORIO",
+     "cita": "ugc, iphone shot. Otorrinolaringóloga latina 58 años, rodete canoso, anteojos, guardapolvo blanco sobre ambo celeste, sentada en consultorio. Detrás, lámina near off-screen, discreta, con dibujo sobre anatomía del oído; al costado, una maqueta del oído. Plano medio hasta la cintura, cámara a la altura del pecho. Mira a cámara. TEXTO SIEMPRE EN ESPAÑOL, sin reemplazar ninguna palabra por un sinónimo y sin comillas."
+    },
+    {
+     "t": "ÍNDICE DE BLOQUES DE GUIÓN · 12 clips",
+     "tabla": {
+      "cols": [
+       "#",
+       "lo dice",
+       "etiqueta",
+       "duración"
+      ],
+      "widths": [
+       22,
+       100,
+       220,
+       80
+      ],
+      "rows": [
+       [
+        "1",
+        "Consultorio",
+        "HOOK 1/2",
+        "<b>≈6,7 s</b> habla + 3 s silencio<br/><font size=6 color='#888888'>89 fonemas</font>"
+       ],
+       [
+        "2",
+        "Consultorio",
+        "HOOK 2/2",
+        "<b>≈8,0 s</b> habla + 2 s silencio<br/><font size=6 color='#888888'>106 fonemas</font>"
+       ],
+       [
+        "3",
+        "Consultorio",
+        "DOLOR MECANISMO 1/2",
+        "<b>≈6,1 s</b> habla + 4 s silencio<br/><font size=6 color='#888888'>81 fonemas</font>"
+       ],
+       [
+        "4",
+        "Consultorio",
+        "DOLOR MECANISMO 2/2",
+        "<b>≈9,7 s</b> habla + 1 s silencio<br/><font size=6 color='#888888'>129 fonemas</font>"
+       ],
+       [
+        "5",
+        "Consultorio",
+        "DOLOR MECANISMO + SEMILLA DE CONSECUENCIA POR QUE FALLA",
+        "<b>≈9,4 s</b> habla + 1 s silencio<br/><font size=6 color='#888888'>125 fonemas</font>"
+       ],
+       [
+        "6",
+        "Consultorio",
+        "SEMILLA DE CONSECUENCIA POR QUE FALLA 1/2",
+        "<b>≈8,4 s</b> habla + 2 s silencio<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "7",
+        "Consultorio",
+        "SEMILLA DE CONSECUENCIA POR QUE FALLA 2/2",
+        "<b>≈9,7 s</b> habla + 1 s silencio<br/><font size=6 color='#888888'>129 fonemas</font>"
+       ],
+       [
+        "8",
+        "Consultorio",
+        "PRODUCTO 1/2",
+        "<b>≈6,8 s</b> habla + 3 s silencio<br/><font size=6 color='#888888'>90 fonemas</font>"
+       ],
+       [
+        "9",
+        "Consultorio",
+        "PRODUCTO 2/2",
+        "<b>≈9,5 s</b> habla + 1 s silencio<br/><font size=6 color='#888888'>126 fonemas</font>"
+       ],
+       [
+        "10",
+        "Consultorio",
+        "PRODUCTO + PRUEBA SOCIAL",
+        "<b>≈9,7 s</b> habla + 1 s silencio<br/><font size=6 color='#888888'>129 fonemas</font>"
+       ],
+       [
+        "11",
+        "Consultorio",
+        "PRUEBA SOCIAL + OFERTA",
+        "<b>≈6,2 s</b> habla + 4 s silencio<br/><font size=6 color='#888888'>83 fonemas</font>"
+       ],
+       [
+        "12",
+        "Consultorio",
+        "OFERTA",
+        "<b>≈6,9 s</b> habla + 3 s silencio<br/><font size=6 color='#888888'>92 fonemas</font>"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "BLOQUES DE PRODUCCIÓN (= bloque Veo 3.1) · clip de 10 s · listos para copiar",
+     "tabla": {
+      "cols": [
+       "#",
+       "bloque completo"
+      ],
+      "widths": [
+       34,
+       460
+      ],
+      "rows": [
+       [
+        "1<br/><b>≈6,7 s</b><br/><font size=6 color='#888888'>HOOK 1/2</font>",
+        "[UGC, FEMALE, 58, ARGENTINIAN.]<br/>Audioline: \"'No tiene cura, aprenda a vivir con ello.' Si un médico te dijo eso sobre el zumbido en tu oído, necesito que veas esto.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"veas esto.\" se calla 3 segundos. mujer habla cadencia muy rapida."
+       ],
+       [
+        "2<br/><b>≈8,0 s</b><br/><font size=6 color='#888888'>HOOK 2/2</font>",
+        "[UGC, FEMALE, 58, ARGENTINIAN.]<br/>Audioline: \"Soy otorrinolaringóloga, 40 años tratando el oído, y esa frase le robó años de vida a miles de pacientes que no tenían por qué resignarse.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"qué resignarse.\" se calla 2 segundos. mujer habla cadencia muy rapida."
+       ],
+       [
+        "3<br/><b>≈6,1 s</b><br/><font size=6 color='#888888'>DOLOR MECANISMO 1/2</font>",
+        "[UGC, FEMALE, 58, ARGENTINIAN.]<br/>Audioline: \"El problema casi nunca está en el oído: está detrás, en el nervio auditivo. Cuando le llega poca sangre,\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"poca sangre,\" se calla 4 segundos. mujer habla cadencia muy rapida."
+       ],
+       [
+        "4<br/><b>≈9,7 s</b><br/><font size=6 color='#888888'>DOLOR MECANISMO 2/2</font>",
+        "[UGC, FEMALE, 58, ARGENTINIAN.]<br/>Audioline: \"la señal llega distorsionada y el cerebro la interpreta como un silbido, un zumbido, ese ruido que te acompaña a todas partes y que nadie más escucha. ¿Cuándo es peor?\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"es peor?\" se calla 1 segundo. mujer habla cadencia muy rapida."
+       ],
+       [
+        "5<br/><b>≈9,4 s</b><br/><font size=6 color='#888888'>DOLOR MECANISMO + SEMILLA DE CONSECUENCIA POR QUE FALLA</font>",
+        "[UGC, FEMALE, 58, ARGENTINIAN.]<br/>Audioline: \"De noche, en el silencio, cuando no hay nada que lo tape. Por eso llevás años durmiendo con la tele de fondo. Y te explico por qué nada de lo que compraste cambió esto:\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"cambió esto:\" se calla 1 segundo. mujer habla cadencia muy rapida."
+       ],
+       [
+        "6<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>SEMILLA DE CONSECUENCIA POR QUE FALLA 1/2</font>",
+        "[UGC, FEMALE, 58, ARGENTINIAN.]<br/>Audioline: \"todo lo que tomás por la boca —el ginkgo, el magnesio, cualquier suplemento— tiene que sobrevivir al ácido del estómago y al filtrado del hígado.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"del hígado.\" se calla 2 segundos. mujer habla cadencia muy rapida."
+       ],
+       [
+        "7<br/><b>≈9,7 s</b><br/><font size=6 color='#888888'>SEMILLA DE CONSECUENCIA POR QUE FALLA 2/2</font>",
+        "[UGC, FEMALE, 58, ARGENTINIAN.]<br/>Audioline: \"Al nervio le llega una fracción mínima. Estás pagando por compuestos que se pierden por el camino. Y los audífonos trabajan sobre lo que escuchás, no sobre la causa.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"la causa.\" se calla 1 segundo. mujer habla cadencia muy rapida."
+       ],
+       [
+        "8<br/><b>≈6,8 s</b><br/><font size=6 color='#888888'>PRODUCTO 1/2</font>",
+        "[UGC, FEMALE, 58, ARGENTINIAN.]<br/>Audioline: \"En algún momento entendí que la pregunta no era qué darle al paciente: era por dónde. Por eso Mentra es sublingual:\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"es sublingual:\" se calla 3 segundos. mujer habla cadencia muy rapida."
+       ],
+       [
+        "9<br/><b>≈9,5 s</b><br/><font size=6 color='#888888'>PRODUCTO 2/2</font>",
+        "[UGC, FEMALE, 58, ARGENTINIAN.]<br/>Audioline: \"las gotas entran al torrente sanguíneo sin pasar por el estómago, directo a donde se necesita. Con 7 activos elegidos por su papel en la circulación y la calma:\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"la calma:\" se calla 1 segundo. mujer habla cadencia muy rapida."
+       ],
+       [
+        "10<br/><b>≈9,7 s</b><br/><font size=6 color='#888888'>PRODUCTO + PRUEBA SOCIAL</font>",
+        "[UGC, FEMALE, 58, ARGENTINIAN.]<br/>Audioline: \"ginkgo, melisa, vitaminas B6, B9 y B12, D3 y selenio. Los pacientes que lo trabajaron así cuentan que el zumbido les pesa cada vez menos y que volvieron a dormir en silencio.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"en silencio.\" se calla 1 segundo. mujer habla cadencia muy rapida."
+       ],
+       [
+        "11<br/><b>≈6,2 s</b><br/><font size=6 color='#888888'>PRUEBA SOCIAL + OFERTA</font>",
+        "[UGC, FEMALE, 58, ARGENTINIAN.]<br/>Audioline: \"Más de 5.000 personas. Con 60 días de garantía: si no notás la diferencia, te devolvemos tu dinero, sin discusión.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"sin discusión.\" se calla 4 segundos. mujer habla cadencia muy rapida."
+       ],
+       [
+        "12<br/><b>≈6,9 s</b><br/><font size=6 color='#888888'>OFERTA</font>",
+        "[UGC, FEMALE, 58, ARGENTINIAN.]<br/>Audioline: \"No tenías por qué resignarte a ese ruido, pero hay que llegar al origen. Hoy va 2x1 con envío gratis. Tocá el enlace de abajo.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"de abajo.\" se calla 3 segundos. mujer habla cadencia muy rapida."
+       ]
+      ]
+     }
+    },
+    {
+     "t": "B-ROLL A GENERAR · 2",
+     "tabla": {
+      "cols": [
+       "plano",
+       "prompts"
+      ],
+      "widths": [
+       110,
+       384
+      ],
+      "rows": [
+       [
+        "<b>c3-ACT1</b><br/>la doctora en el microscopio<br/><font size=6 color='#888888'>ACTING · entra en [HOOK 2/2]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. La misma otorrinolaringóloga de «Consultorio», sentada en un laboratorio de día, mirando por un microscopio, de perfil. Plano medio, cámara a la altura del hombro. No mira a cámara. no text.<br/><b>Veo:</b> Cámara fija. Ella gira la perilla del microscopio y sigue mirando por el ocular, concentrada. No habla. Sin voz.<br/><i>vid3 8,0-10,1: entra <b>con la luz</b> en «otorrinolaringóloga» (gatillo <code>identidad</code>). HOOK 2/2 cae a ~8 s: la captura del HOOK 1/2 sigue en cara. Otra habitación (laboratorio); el guardapolvo se queda porque ES la identidad.</i>"
+       ],
+       [
+        "<b>c3-ACT2</b><br/>la doctora atiende a un paciente<br/><font size=6 color='#888888'>ACTING · entra en [HOOK 2/2]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. La misma otorrinolaringóloga de «Consultorio», de pie, revisa con otoscopio el oído de un paciente sentado de espaldas, consultorio de día. Plano medio desde atrás del hombro del paciente. No mira a cámara. no text.<br/><b>Veo:</b> Cámara fija. Ella acerca el otoscopio al oído del paciente y mira con atención; el paciente queda quieto. Nadie habla. Sin voz.<br/><i>vid3 10,1-12,5, sobre «40 años tratando el oído». Vuelve al a-roll con corte seco (en vid3 la vuelta va seca).</i>"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "LA ENVOLTURA",
+     "texto": "Cada bloque se pega en Veo así: <code>[UGC, FEMALE, 58, ARGENTINIAN.] Audioline: \"&lt;lo que dice&gt;\" Expresiones: tono tranquilo, gesticula activamente con manos. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. At \"&lt;2 últimas palabras&gt;\" se calla N segundos. mujer habla cadencia muy rapida.</code> <b>Sin relleno y sin «Corte.»</b>: el clip dura 10 s y los segundos de silencio salen del largo del bloque (más corto → más silencio, de 1 a 6 s). La línea completa está en el <code>.md</code>, lista para copiar."
+    },
+    {
+     "t": "OJO",
+     "texto": "⚠ <b>Misma actriz que c5 y c7</b>: tres piezas comparten cara. Las separa el encuadre, el lugar y el prop.",
+     "warn": false
+    }
+   ]
+  },
+  {
+   "n": "R65 · c4",
+   "archivo": "de VID 4 — Otorrino \"5 factores de los que el zumbido te avisa\" (listicle)",
+   "meta": "Referencia <b>4 vid</b> · 14 bloques de producción. <b>Formato nuevo</b>: clip de 10 s, sin relleno ni «Corte.».",
+   "veredicto_badge": "14 CLIPS",
+   "secciones": [
+    {
+     "t": "REFERENCIA",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-r64-r65/r65c4-amboazul.jpg",
+     "img_w": 44,
+     "img_cap": "4 vid @ 123 s · plano medio corto, de pie, cámara a la altura del pecho."
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — AMBOAZUL",
+     "cita": "ugc, iphone shot. Otorrino latino 65 años, pelo canoso, ambo azul sin guardapolvo, de pie en consultorio, las dos manos a la vista. Detrás, láminas antiguas del oído enmarcadas near off-screen, discretas, y un microscopio de bronce. Plano medio corto, cámara a la altura del pecho. Mira a cámara. no text."
+    },
+    {
+     "t": "ÍNDICE DE BLOQUES DE GUIÓN · 14 clips",
+     "tabla": {
+      "cols": [
+       "#",
+       "lo dice",
+       "etiqueta",
+       "duración"
+      ],
+      "widths": [
+       22,
+       100,
+       220,
+       80
+      ],
+      "rows": [
+       [
+        "1",
+        "AmboAzul",
+        "HOOK 1/2",
+        "<b>≈9,6 s</b> habla + 1 s silencio<br/><font size=6 color='#888888'>128 fonemas</font>"
+       ],
+       [
+        "2",
+        "AmboAzul",
+        "HOOK 2/2",
+        "<b>≈8,9 s</b> habla + 1 s silencio<br/><font size=6 color='#888888'>119 fonemas</font>"
+       ],
+       [
+        "3",
+        "AmboAzul",
+        "DOLOR LISTICLE 1/4",
+        "<b>≈5,9 s</b> habla + 4 s silencio<br/><font size=6 color='#888888'>79 fonemas</font>"
+       ],
+       [
+        "4",
+        "AmboAzul",
+        "DOLOR LISTICLE 2/4",
+        "<b>≈7,3 s</b> habla + 3 s silencio<br/><font size=6 color='#888888'>97 fonemas</font>"
+       ],
+       [
+        "5",
+        "AmboAzul",
+        "DOLOR LISTICLE 3/4",
+        "<b>≈9,1 s</b> habla + 1 s silencio<br/><font size=6 color='#888888'>121 fonemas</font>"
+       ],
+       [
+        "6",
+        "AmboAzul",
+        "DOLOR LISTICLE 4/4",
+        "<b>≈7,7 s</b> habla + 2 s silencio<br/><font size=6 color='#888888'>102 fonemas</font>"
+       ],
+       [
+        "7",
+        "AmboAzul",
+        "DOLOR LISTICLE + SEMILLA",
+        "<b>≈9,1 s</b> habla + 1 s silencio<br/><font size=6 color='#888888'>121 fonemas</font>"
+       ],
+       [
+        "8",
+        "AmboAzul",
+        "SEMILLA 1/2",
+        "<b>≈8,4 s</b> habla + 2 s silencio<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "9",
+        "AmboAzul",
+        "SEMILLA 2/2",
+        "<b>≈5,6 s</b> habla + 4 s silencio<br/><font size=6 color='#888888'>75 fonemas</font>"
+       ],
+       [
+        "10",
+        "AmboAzul",
+        "PRODUCTO 1/3",
+        "<b>≈8,1 s</b> habla + 2 s silencio<br/><font size=6 color='#888888'>108 fonemas</font>"
+       ],
+       [
+        "11",
+        "AmboAzul",
+        "PRODUCTO 2/3",
+        "<b>≈7,3 s</b> habla + 3 s silencio<br/><font size=6 color='#888888'>97 fonemas</font>"
+       ],
+       [
+        "12",
+        "AmboAzul",
+        "PRODUCTO 3/3",
+        "<b>≈9,9 s</b> habla + 1 s silencio<br/><font size=6 color='#888888'>132 fonemas</font>"
+       ],
+       [
+        "13",
+        "AmboAzul",
+        "PRUEBA SOCIAL + OFERTA",
+        "<b>≈9,5 s</b> habla + 1 s silencio<br/><font size=6 color='#888888'>126 fonemas</font>"
+       ],
+       [
+        "14",
+        "AmboAzul",
+        "OFERTA",
+        "<b>≈8,4 s</b> habla + 2 s silencio<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "BLOQUES DE PRODUCCIÓN (= bloque Veo 3.1) · clip de 10 s · listos para copiar",
+     "tabla": {
+      "cols": [
+       "#",
+       "bloque completo"
+      ],
+      "widths": [
+       34,
+       460
+      ],
+      "rows": [
+       [
+        "1<br/><b>≈9,6 s</b><br/><font size=6 color='#888888'>HOOK 1/2</font>",
+        "[UGC, MALE, 65, ARGENTINIAN.]<br/>Audioline: \"El zumbido en el oído es escuchar un pitido o zumbido aunque no haya ningún sonido afuera. Si es constante, tu cuerpo puede estar avisándote de algo más profundo.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"más profundo.\" se calla 1 segundo. hombre habla cadencia muy rapida."
+       ],
+       [
+        "2<br/><b>≈8,9 s</b><br/><font size=6 color='#888888'>HOOK 2/2</font>",
+        "[UGC, MALE, 65, ARGENTINIAN.]<br/>Audioline: \"Soy otorrinolaringólogo, y acá tenés cinco factores que se asocian al zumbido crónico. Mirá hasta el final: puede que necesites esto más de lo que crees.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"que crees.\" se calla 1 segundo. hombre habla cadencia muy rapida."
+       ],
+       [
+        "3<br/><b>≈5,9 s</b><br/><font size=6 color='#888888'>DOLOR LISTICLE 1/4</font>",
+        "[UGC, MALE, 65, ARGENTINIAN.]<br/>Audioline: \"Uno: la presión alta, que daña los vasos más finos del cuerpo, y los del oído están entre los más finos.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"más finos.\" se calla 4 segundos. hombre habla cadencia muy rapida."
+       ],
+       [
+        "4<br/><b>≈7,3 s</b><br/><font size=6 color='#888888'>DOLOR LISTICLE 2/4</font>",
+        "[UGC, MALE, 65, ARGENTINIAN.]<br/>Audioline: \"Dos: el azúcar alta, que deteriora la microcirculación y le baja el riego al nervio auditivo. Tres: los cambios hormonales,\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"cambios hormonales,\" se calla 3 segundos. hombre habla cadencia muy rapida."
+       ],
+       [
+        "5<br/><b>≈9,1 s</b><br/><font size=6 color='#888888'>DOLOR LISTICLE 3/4</font>",
+        "[UGC, MALE, 65, ARGENTINIAN.]<br/>Audioline: \"como en la menopausia, cuando cae el estrógeno y baja la circulación del oído —por eso a muchas mujeres les empieza entre los 45 y los 60 y les dicen 'es la edad'.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"la edad'.\" se calla 1 segundo. hombre habla cadencia muy rapida."
+       ],
+       [
+        "6<br/><b>≈7,7 s</b><br/><font size=6 color='#888888'>DOLOR LISTICLE 4/4</font>",
+        "[UGC, MALE, 65, ARGENTINIAN.]<br/>Audioline: \"Cuatro: los problemas de mandíbula, apretar los dientes de noche, que tensiona los nervios cercanos al oído. Y cinco, el más común:\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"más común:\" se calla 2 segundos. hombre habla cadencia muy rapida."
+       ],
+       [
+        "7<br/><b>≈9,1 s</b><br/><font size=6 color='#888888'>DOLOR LISTICLE + SEMILLA</font>",
+        "[UGC, MALE, 65, ARGENTINIAN.]<br/>Audioline: \"el estrés crónico, que reduce la microcirculación y mantiene al nervio en alerta. ¿Y el detalle que casi nadie te explica? Los cinco tienen algo en común:\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"en común:\" se calla 1 segundo. hombre habla cadencia muy rapida."
+       ],
+       [
+        "8<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>SEMILLA 1/2</font>",
+        "[UGC, MALE, 65, ARGENTINIAN.]<br/>Audioline: \"todos afectan la circulación y el nervio auditivo. La mala circulación al oído y el estrés están detrás de la enorme mayoría de los casos.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"los casos.\" se calla 2 segundos. hombre habla cadencia muy rapida."
+       ],
+       [
+        "9<br/><b>≈5,6 s</b><br/><font size=6 color='#888888'>SEMILLA 2/2</font>",
+        "[UGC, MALE, 65, ARGENTINIAN.]<br/>Audioline: \"Por eso las pastillas no te funcionaron: se destruyen en el estómago antes de llegar al nervio.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"al nervio.\" se calla 4 segundos. hombre habla cadencia muy rapida."
+       ],
+       [
+        "10<br/><b>≈8,1 s</b><br/><font size=6 color='#888888'>PRODUCTO 1/3</font>",
+        "[UGC, MALE, 65, ARGENTINIAN.]<br/>Audioline: \"Acá es donde entra Mentra: un gotero sublingual que entra directo a la sangre, sin pasar por el estómago, con 7 activos naturales —ginkgo,\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"naturales —ginkgo,\" se calla 2 segundos. hombre habla cadencia muy rapida."
+       ],
+       [
+        "11<br/><b>≈7,3 s</b><br/><font size=6 color='#888888'>PRODUCTO 2/3</font>",
+        "[UGC, MALE, 65, ARGENTINIAN.]<br/>Audioline: \"melisa, vitaminas B6, B9 y B12, D3 y selenio— conocidos por su papel en la microcirculación, el sistema nervioso y la relajación.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"la relajación.\" se calla 3 segundos. hombre habla cadencia muy rapida."
+       ],
+       [
+        "12<br/><b>≈9,9 s</b><br/><font size=6 color='#888888'>PRODUCTO 3/3</font>",
+        "[UGC, MALE, 65, ARGENTINIAN.]<br/>Audioline: \"Ayuda a mejorar el riego en la zona del oído y a calmar esa hiperactividad que genera el ruido. No genera dependencia y lo tomás mientras trabajás, dormís o estudiás.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"o estudiás.\" se calla 1 segundo. hombre habla cadencia muy rapida."
+       ],
+       [
+        "13<br/><b>≈9,5 s</b><br/><font size=6 color='#888888'>PRUEBA SOCIAL + OFERTA</font>",
+        "[UGC, MALE, 65, ARGENTINIAN.]<br/>Audioline: \"Más de 5.000 personas que arrastraban ese zumbido hoy lo escuchan mucho menos. Hoy llevás 2x1 con envío gratis y 60 días de garantía: si no te convence, te devuelven tu dinero.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"tu dinero.\" se calla 1 segundo. hombre habla cadencia muy rapida."
+       ],
+       [
+        "14<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>OFERTA</font>",
+        "[UGC, MALE, 65, ARGENTINIAN.]<br/>Audioline: \"Tocá el botón de más información acá abajo. (Y si tenés presión alta, azúcar o alguno de esos factores, seguí siempre el control con tu médico.)\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"tu médico.)\" se calla 2 segundos. hombre habla cadencia muy rapida."
+       ]
+      ]
+     }
+    },
+    {
+     "t": "LA ENVOLTURA",
+     "texto": "Cada bloque se pega en Veo así: <code>[UGC, MALE, 65, ARGENTINIAN.] Audioline: \"&lt;lo que dice&gt;\" Expresiones: tono tranquilo, gesticula activamente con manos. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. At \"&lt;2 últimas palabras&gt;\" se calla N segundos. hombre habla cadencia muy rapida.</code> <b>Sin relleno y sin «Corte.»</b>: el clip dura 10 s y los segundos de silencio salen del largo del bloque (más corto → más silencio, de 1 a 6 s). La línea completa está en el <code>.md</code>, lista para copiar."
+    },
+    {
+     "t": "OJO",
+     "texto": "<b>Sin guardapolvo</b>, sólo el ambo: es lo que lo separa de los otros médicos de la tanda.",
+     "warn": false
+    }
+   ]
+  },
+  {
+   "n": "R65 · c5",
+   "archivo": "de VID 5 — Otorrinolaringóloga: \"sí hay algo que hacer\" + múltiples causas, mismo destino",
+   "meta": "Referencia <b>5 vid</b> · 12 bloques de producción. <b>Formato nuevo</b>: clip de 10 s, sin relleno ni «Corte.».",
+   "veredicto_badge": "12 CLIPS",
+   "secciones": [
+    {
+     "t": "REFERENCIA",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-r64-r65/r65c5-maqueta.jpg",
+     "img_w": 44,
+     "img_cap": "5 vid @ 5 s · plano medio, de pie apoyada en la mesada."
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — MAQUETA",
+     "cita": "ugc, iphone shot. Otorrinolaringóloga latina 58 años, rodete canoso, anteojos, guardapolvo blanco sobre ambo celeste, de pie apoyada en mesada, junto a una maqueta grande del oído. Plano medio, cámara a la altura del pecho. Mira a cámara. no text."
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — MAQUETACERCA · derivada",
+     "cita": "Sobre «Maqueta»: plano cerrado de pecho y cara, la misma mujer, mismo guardapolvo y anteojos, misma luz, gesto serio. Mira a cámara. no text."
+    },
+    {
+     "t": "ÍNDICE DE BLOQUES DE GUIÓN · 12 clips",
+     "tabla": {
+      "cols": [
+       "#",
+       "lo dice",
+       "etiqueta",
+       "duración"
+      ],
+      "widths": [
+       22,
+       100,
+       220,
+       80
+      ],
+      "rows": [
+       [
+        "1",
+        "Maqueta",
+        "HOOK 1/2",
+        "<b>≈9,5 s</b> habla + 1 s silencio<br/><font size=6 color='#888888'>126 fonemas</font>"
+       ],
+       [
+        "2",
+        "MaquetaCerca",
+        "HOOK 1/2",
+        "<b>≈9,5 s</b> habla + 1 s silencio<br/><font size=6 color='#888888'>126 fonemas</font>"
+       ],
+       [
+        "3",
+        "Maqueta",
+        "HOOK 2/2",
+        "<b>≈3,2 s</b> habla + 6 s silencio<br/><font size=6 color='#888888'>43 fonemas</font>"
+       ],
+       [
+        "4",
+        "Maqueta",
+        "DOLOR",
+        "<b>≈9,2 s</b> habla + 1 s silencio<br/><font size=6 color='#888888'>123 fonemas</font>"
+       ],
+       [
+        "5",
+        "Maqueta",
+        "SEMILLA DE CONSECUENCIA MECANISMO 1/3",
+        "<b>≈9,8 s</b> habla + 1 s silencio<br/><font size=6 color='#888888'>131 fonemas</font>"
+       ],
+       [
+        "6",
+        "Maqueta",
+        "SEMILLA DE CONSECUENCIA MECANISMO 2/3",
+        "<b>≈8,9 s</b> habla + 1 s silencio<br/><font size=6 color='#888888'>119 fonemas</font>"
+       ],
+       [
+        "7",
+        "Maqueta",
+        "SEMILLA DE CONSECUENCIA MECANISMO 3/3",
+        "<b>≈8,9 s</b> habla + 1 s silencio<br/><font size=6 color='#888888'>119 fonemas</font>"
+       ],
+       [
+        "8",
+        "Maqueta",
+        "SEMILLA DE CONSECUENCIA MECANISMO + PRODUCTO",
+        "<b>≈9,9 s</b> habla + 1 s silencio<br/><font size=6 color='#888888'>132 fonemas</font>"
+       ],
+       [
+        "9",
+        "Maqueta",
+        "PRODUCTO 1/2",
+        "<b>≈9,6 s</b> habla + 1 s silencio<br/><font size=6 color='#888888'>128 fonemas</font>"
+       ],
+       [
+        "10",
+        "Maqueta",
+        "PRODUCTO 2/2",
+        "<b>≈10,3 s</b> habla + 1 s silencio<br/><font size=6 color='#888888'>137 fonemas</font>"
+       ],
+       [
+        "11",
+        "Maqueta",
+        "PRUEBA SOCIAL",
+        "<b>≈9,4 s</b> habla + 1 s silencio<br/><font size=6 color='#888888'>125 fonemas</font>"
+       ],
+       [
+        "12",
+        "Maqueta",
+        "PRUEBA SOCIAL + OFERTA",
+        "<b>≈8,0 s</b> habla + 2 s silencio<br/><font size=6 color='#888888'>107 fonemas</font>"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "BLOQUES DE PRODUCCIÓN (= bloque Veo 3.1) · clip de 10 s · listos para copiar",
+     "tabla": {
+      "cols": [
+       "#",
+       "bloque completo"
+      ],
+      "widths": [
+       34,
+       460
+      ],
+      "rows": [
+       [
+        "1<br/><b>≈9,5 s</b><br/><font size=6 color='#888888'>HOOK 1/2 · Maqueta</font>",
+        "[UGC, FEMALE, 58, ARGENTINIAN.]<br/>Audioline: \"Si tenés tinnitus y creés que no hay nada que puedas hacer, eso no es cierto. Existe una forma diferente de abordar el zumbido en tus oídos que casi nadie te contó.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"te contó.\" se calla 1 segundo. mujer habla cadencia muy rapida."
+       ],
+       [
+        "2<br/><b>≈9,5 s</b><br/><font size=6 color='#888888'>HOOK 1/2 · MaquetaCerca</font>",
+        "[UGC, FEMALE, 58, ARGENTINIAN.]<br/>Audioline: \"Si tenés tinnitus y creés que no hay nada que puedas hacer, eso no es cierto. Existe una forma diferente de abordar el zumbido en tus oídos que casi nadie te contó.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"te contó.\" se calla 1 segundo. mujer habla cadencia muy rapida."
+       ],
+       [
+        "3<br/><b>≈3,2 s</b><br/><font size=6 color='#888888'>HOOK 2/2 · Maqueta</font>",
+        "[UGC, FEMALE, 58, ARGENTINIAN.]<br/>Audioline: \"Soy otorrinolaringóloga, 40 años tratando el tinnitus.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"el tinnitus.\" se calla 6 segundos. mujer habla cadencia muy rapida."
+       ],
+       [
+        "4<br/><b>≈9,2 s</b><br/><font size=6 color='#888888'>DOLOR · Maqueta</font>",
+        "[UGC, FEMALE, 58, ARGENTINIAN.]<br/>Audioline: \"El mes pasado atendí a un paciente de 63 años. No podía dormir por el zumbido, no podía concentrarse, estaba agotado. Y esto es lo que nadie le había explicado.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"había explicado.\" se calla 1 segundo. mujer habla cadencia muy rapida."
+       ],
+       [
+        "5<br/><b>≈9,8 s</b><br/><font size=6 color='#888888'>SEMILLA DE CONSECUENCIA MECANISMO 1/3 · Maqueta</font>",
+        "[UGC, FEMALE, 58, ARGENTINIAN.]<br/>Audioline: \"En la gran mayoría de los casos, el zumbido no nace en el oído: nace detrás, en el nervio auditivo. Y ese nervio se resiente por muchos caminos: años de ruido —el trabajo,\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"—el trabajo,\" se calla 1 segundo. mujer habla cadencia muy rapida."
+       ],
+       [
+        "6<br/><b>≈8,9 s</b><br/><font size=6 color='#888888'>SEMILLA DE CONSECUENCIA MECANISMO 2/3 · Maqueta</font>",
+        "[UGC, FEMALE, 58, ARGENTINIAN.]<br/>Audioline: \"el tráfico, los auriculares a todo volumen—, la pérdida auditiva de la edad, el estrés sostenido que le baja el riego, o simplemente el paso del tiempo.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"del tiempo.\" se calla 1 segundo. mujer habla cadencia muy rapida."
+       ],
+       [
+        "7<br/><b>≈8,9 s</b><br/><font size=6 color='#888888'>SEMILLA DE CONSECUENCIA MECANISMO 3/3 · Maqueta</font>",
+        "[UGC, FEMALE, 58, ARGENTINIAN.]<br/>Audioline: \"Caminos distintos, mismo destino: un nervio con poca circulación que deja de mandar señales limpias, y el cerebro crea ese zumbido para compensar.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"para compensar.\" se calla 1 segundo. mujer habla cadencia muy rapida."
+       ],
+       [
+        "8<br/><b>≈9,9 s</b><br/><font size=6 color='#888888'>SEMILLA DE CONSECUENCIA MECANISMO + PRODUCTO · Maqueta</font>",
+        "[UGC, FEMALE, 58, ARGENTINIAN.]<br/>Audioline: \"Si fuiste a un especialista y te dijo que no hay nada que hacer, esa no es la respuesta que merecías. ¿Y si trabajás sobre esa causa, sin audífonos, sin máquina de ruido blanco,\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"ruido blanco,\" se calla 1 segundo. mujer habla cadencia muy rapida."
+       ],
+       [
+        "9<br/><b>≈9,6 s</b><br/><font size=6 color='#888888'>PRODUCTO 1/2 · Maqueta</font>",
+        "[UGC, FEMALE, 58, ARGENTINIAN.]<br/>Audioline: \"sin otra pastilla que se pierde en el estómago? Mentra es un gotero sublingual: las gotas entran directo a la sangre, apuntando a la zona del problema. Con 7 activos:\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"7 activos:\" se calla 1 segundo. mujer habla cadencia muy rapida."
+       ],
+       [
+        "10<br/><b>≈10,3 s</b><br/><font size=6 color='#888888'>PRODUCTO 2/2 · Maqueta</font>",
+        "[UGC, FEMALE, 58, ARGENTINIAN.]<br/>Audioline: \"ginkgo, melisa, vitaminas B6, B9 y B12, D3 y selenio. Cuando el riego mejora y la zona se calma, el cerebro deja de amplificar el ruido y el zumbido puede ir bajando de forma natural.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"forma natural.\" se calla 1 segundo. mujer habla cadencia muy rapida."
+       ],
+       [
+        "11<br/><b>≈9,4 s</b><br/><font size=6 color='#888888'>PRUEBA SOCIAL · Maqueta</font>",
+        "[UGC, FEMALE, 58, ARGENTINIAN.]<br/>Audioline: \"Algunos notan cambios en cuestión de semanas; otros cuentan que el volumen baja de a poco hasta recuperar algo que hacía años no tenían: dormirse en silencio.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"en silencio.\" se calla 1 segundo. mujer habla cadencia muy rapida."
+       ],
+       [
+        "12<br/><b>≈8,0 s</b><br/><font size=6 color='#888888'>PRUEBA SOCIAL + OFERTA · Maqueta</font>",
+        "[UGC, FEMALE, 58, ARGENTINIAN.]<br/>Audioline: \"Más de 5.000 personas. Hoy va 2x1 con envío gratis y 60 días de garantía: si no notás la diferencia, te devuelven tu dinero. Tocá el enlace de abajo.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta.<br/>At \"de abajo.\" se calla 2 segundos. mujer habla cadencia muy rapida."
+       ]
+      ]
+     }
+    },
+    {
+     "t": "EN EDICIÓN",
+     "bullets": [
+      "<b>[HOOK 1/2]</b> <b>Este bloque se genera DOS veces</b>, con «Maqueta» y con «MaquetaCerca». En edición (vid5, 3,0-4,25 s): <b>«eso no es cierto» sale de la toma cerrada y DESATURADA (B/N)</b>; antes y después, la toma normal. Se corta por la palabra, no por el segundo."
+     ]
+    },
+    {
+     "t": "B-ROLL A GENERAR · 3",
+     "tabla": {
+      "cols": [
+       "plano",
+       "prompts"
+      ],
+      "widths": [
+       110,
+       384
+      ],
+      "rows": [
+       [
+        "<b>c5-ACT1</b><br/>manos en el microscopio<br/><font size=6 color='#888888'>ACTING · entra en [HOOK 2/2]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. La misma otorrinolaringóloga de «Maqueta», sentada en un laboratorio de día, manos en las perillas de un microscopio, cara inclinada sobre el ocular. Plano cerrado. No mira a cámara. no text.<br/><b>Veo:</b> Cámara fija. Sus dedos giran despacio la perilla del microscopio mientras mira por el ocular. No habla. Sin voz.<br/><i>vid5 10,5-12,25, sobre «Soy otorrinolaringóloga». <b>Plano CERRADO de manos</b>, distinto del de c3 (misma actriz: que no se lea como el mismo insert).</i>"
+       ],
+       [
+        "<b>c5-ACT2</b><br/>otoscopio con una paciente<br/><font size=6 color='#888888'>ACTING · entra en [HOOK 2/2]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. La misma otorrinolaringóloga de «Maqueta», de pie, revisa con otoscopio el oído de una paciente de 65 años sentada en una camilla, consultorio de día, de costado. Plano medio. Ninguna mira a cámara. no text.<br/><b>Veo:</b> Cámara fija. Ella le inclina apenas la cabeza a la paciente y mira el oído por el otoscopio. Nadie habla. Sin voz.<br/><i>vid5 13,5-14,75, sobre «40 años tratando el tinnitus». ⛔ La <b>foto sepia de ella joven</b> (vid5 12,25-13,5) NO se genera: es historia fabricada.</i>"
+       ],
+       [
+        "<b>c5-ACT3</b><br/>el paciente de 63 años<br/><font size=6 color='#888888'>ACTING · entra en [DOLOR]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. La misma otorrinolaringóloga de «Maqueta», sentada frente a un paciente de 63 años de espaldas, le muestra una maqueta del oído sobre el escritorio, consultorio de día. Plano medio desde atrás del hombro del paciente. no text.<br/><b>Veo:</b> Cámara fija. Ella señala una parte de la maqueta del oído mientras el paciente asiente despacio. Nadie habla. Sin voz.<br/><i>vid5 16,25-19,75, sobre «El mes pasado atendí a un paciente de 63 años». Paciente HOMBRE de 63: el guión lo dice.</i>"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "LA ENVOLTURA",
+     "texto": "Cada bloque se pega en Veo así: <code>[UGC, FEMALE, 58, ARGENTINIAN.] Audioline: \"&lt;lo que dice&gt;\" Expresiones: tono tranquilo, gesticula activamente con manos. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. At \"&lt;2 últimas palabras&gt;\" se calla N segundos. mujer habla cadencia muy rapida.</code> <b>Sin relleno y sin «Corte.»</b>: el clip dura 10 s y los segundos de silencio salen del largo del bloque (más corto → más silencio, de 1 a 6 s). La línea completa está en el <code>.md</code>, lista para copiar."
+    },
+    {
+     "t": "OJO",
+     "texto": "⚠ El brief avisa que <b>5 vid y vid 7 son casi el mismo guión</b>: usarlos como A/B, no correrlos juntos.",
+     "warn": false
+    }
+   ]
+  },
+  {
+   "n": "R65 · c6",
+   "archivo": "de VID 6 — Otorrino \"señales de advertencia antes de que se vuelva crónico\"",
+   "meta": "Referencia <b>6 vid</b> · 13 bloques de producción. <b>Formato nuevo</b>: clip de 10 s, sin relleno ni «Corte.».",
+   "veredicto_badge": "13 CLIPS",
+   "secciones": [
+    {
+     "t": "REFERENCIA",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-r64-r65/r65c6b-pipcroma.jpg",
+     "img_w": 44,
+     "img_cap": "6 vid @ 1,5 s · el <b>PIP de croma</b> recortado de la esquina."
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — PIPCROMA",
+     "cita": "ugc, iphone shot. Mujer latina 40 años, pelo enrulado oscuro, camisa gris, índice levantado, de pie sobre fondo verde liso. Primer plano hasta el pecho, cámara a la altura de los ojos. Mira a cámara. no text."
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — SELFIE",
+     "cita": "ugc, iphone shot. Otorrinolaringólogo latino 60 años, bigote canoso, guardapolvo blanco, de pie en consultorio. Primer plano hasta el pecho, cámara a la altura de los ojos a un brazo. Mira a cámara, gesto serio. no text."
+    },
+    {
+     "t": "ÍNDICE DE BLOQUES DE GUIÓN · 13 clips",
+     "tabla": {
+      "cols": [
+       "#",
+       "lo dice",
+       "etiqueta",
+       "duración"
+      ],
+      "widths": [
+       22,
+       100,
+       220,
+       80
+      ],
+      "rows": [
+       [
+        "1",
+        "PipCroma",
+        "HOOK PIP",
+        "<b>≈2,6 s</b> habla<br/><font size=6 color='#888888'>34 fonemas</font>"
+       ],
+       [
+        "2",
+        "Selfie",
+        "HOOK 1/2",
+        "<b>≈9,8 s</b> habla<br/><font size=6 color='#888888'>131 fonemas</font>"
+       ],
+       [
+        "3",
+        "Selfie",
+        "HOOK 2/2",
+        "<b>≈9,3 s</b> habla<br/><font size=6 color='#888888'>124 fonemas</font>"
+       ],
+       [
+        "4",
+        "Selfie",
+        "DOLOR SENALES 1/4",
+        "<b>≈4,3 s</b> habla<br/><font size=6 color='#888888'>57 fonemas</font>"
+       ],
+       [
+        "5",
+        "Selfie",
+        "DOLOR SENALES 2/4",
+        "<b>≈9,0 s</b> habla<br/><font size=6 color='#888888'>120 fonemas</font>"
+       ],
+       [
+        "6",
+        "Selfie",
+        "DOLOR SENALES 3/4",
+        "<b>≈9,4 s</b> habla<br/><font size=6 color='#888888'>125 fonemas</font>"
+       ],
+       [
+        "7",
+        "Selfie",
+        "DOLOR SENALES 4/4",
+        "<b>≈7,7 s</b> habla<br/><font size=6 color='#888888'>102 fonemas</font>"
+       ],
+       [
+        "8",
+        "Selfie",
+        "SEMILLA",
+        "<b>≈9,2 s</b> habla<br/><font size=6 color='#888888'>122 fonemas</font>"
+       ],
+       [
+        "9",
+        "Selfie",
+        "SEMILLA + PRODUCTO",
+        "<b>≈9,4 s</b> habla<br/><font size=6 color='#888888'>125 fonemas</font>"
+       ],
+       [
+        "10",
+        "Selfie",
+        "PRODUCTO 1/2",
+        "<b>≈9,5 s</b> habla<br/><font size=6 color='#888888'>127 fonemas</font>"
+       ],
+       [
+        "11",
+        "Selfie",
+        "PRODUCTO 2/2",
+        "<b>≈8,2 s</b> habla<br/><font size=6 color='#888888'>109 fonemas</font>"
+       ],
+       [
+        "12",
+        "Selfie",
+        "PRUEBA SOCIAL",
+        "<b>≈9,3 s</b> habla<br/><font size=6 color='#888888'>124 fonemas</font>"
+       ],
+       [
+        "13",
+        "Selfie",
+        "OFERTA",
+        "<b>≈10,1 s</b> habla<br/><font size=6 color='#888888'>134 fonemas</font>"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "BLOQUES DE PRODUCCIÓN (= bloque Veo 3.1) · clip de 10 s · listos para copiar",
+     "tabla": {
+      "cols": [
+       "#",
+       "bloque completo"
+      ],
+      "widths": [
+       34,
+       460
+      ],
+      "rows": [
+       [
+        "1<br/><b>≈2,6 s</b><br/><font size=6 color='#888888'>HOOK PIP · PipCroma</font>",
+        "[UGC, FEMALE, 40, ARGENTINIAN.]<br/>Audioline: \"Escuchá esto antes de que se vuelva crónico.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "2<br/><b>≈9,8 s</b><br/><font size=6 color='#888888'>HOOK 1/2 · Selfie</font>",
+        "[UGC, MALE, 60, ARGENTINIAN.]<br/>Audioline: \"Meses antes de que el zumbido en el oído se instale del todo, el cuerpo suele empezar a mandarte señales. Prestarles atención a tiempo puede ayudarte a reducirlo.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. SIEMPRE camara sostenido con mano izquierda. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "3<br/><b>≈9,3 s</b><br/><font size=6 color='#888888'>HOOK 2/2 · Selfie</font>",
+        "[UGC, MALE, 60, ARGENTINIAN.]<br/>Audioline: \"Soy otorrinolaringólogo, y vi de primera mano el daño que el zumbido crónico le hace a las personas y a sus familias: el insomnio, la ansiedad, el aislamiento.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. SIEMPRE camara sostenido con mano izquierda. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "4<br/><b>≈4,3 s</b><br/><font size=6 color='#888888'>DOLOR SENALES 1/4 · Selfie</font>",
+        "[UGC, MALE, 60, ARGENTINIAN.]<br/>Audioline: \"Señal uno: pitidos ocasionales después del ruido —una comida ruidosa,\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. SIEMPRE camara sostenido con mano izquierda. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "5<br/><b>≈9,0 s</b><br/><font size=6 color='#888888'>DOLOR SENALES 2/4 · Selfie</font>",
+        "[UGC, MALE, 60, ARGENTINIAN.]<br/>Audioline: \"un recital, un día intenso— que pensás que son normales porque se van a las horas, pero indican que el nervio ya está teniendo dificultad para recuperarse.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. SIEMPRE camara sostenido con mano izquierda. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "6<br/><b>≈9,4 s</b><br/><font size=6 color='#888888'>DOLOR SENALES 3/4 · Selfie</font>",
+        "[UGC, MALE, 60, ARGENTINIAN.]<br/>Audioline: \"Señal dos: necesitar ruido de fondo para dormir, porque en el silencio el zumbido aparece. Señal tres: presión o sensación de oído tapado sin estar resfriado.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. SIEMPRE camara sostenido con mano izquierda. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "7<br/><b>≈7,7 s</b><br/><font size=6 color='#888888'>DOLOR SENALES 4/4 · Selfie</font>",
+        "[UGC, MALE, 60, ARGENTINIAN.]<br/>Audioline: \"Señal cuatro: perder concentración, niebla mental, releer la misma frase, porque el cerebro gasta recursos filtrando el oído.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. SIEMPRE camara sostenido con mano izquierda. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "8<br/><b>≈9,2 s</b><br/><font size=6 color='#888888'>SEMILLA · Selfie</font>",
+        "[UGC, MALE, 60, ARGENTINIAN.]<br/>Audioline: \"Si no se atiende a tiempo, ese zumbido ocasional evoluciona a uno constante que no da tregua ni de día ni de noche. Todas esas señales tienen la misma raíz:\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. SIEMPRE camara sostenido con mano izquierda. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "9<br/><b>≈9,4 s</b><br/><font size=6 color='#888888'>SEMILLA + PRODUCTO · Selfie</font>",
+        "[UGC, MALE, 60, ARGENTINIAN.]<br/>Audioline: \"la microcirculación del oído empezando a fallar. Para apoyar la salud del nervio auditivo suelo recomendar los compuestos naturales bien absorbidos.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. SIEMPRE camara sostenido con mano izquierda. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "10<br/><b>≈9,5 s</b><br/><font size=6 color='#888888'>PRODUCTO 1/2 · Selfie</font>",
+        "[UGC, MALE, 60, ARGENTINIAN.]<br/>Audioline: \"Mentra los combina en un gotero sublingual: ginkgo, melisa, vitaminas B6, B9 y B12, D3 y selenio, clave para la microcirculación del oído y para proteger las células.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. SIEMPRE camara sostenido con mano izquierda. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "11<br/><b>≈8,2 s</b><br/><font size=6 color='#888888'>PRODUCTO 2/2 · Selfie</font>",
+        "[UGC, MALE, 60, ARGENTINIAN.]<br/>Audioline: \"A diferencia de las pastillas, lo sublingual no se pierde en la digestión: entra directo a la sangre, con apoyo constante durante el día.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. SIEMPRE camara sostenido con mano izquierda. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "12<br/><b>≈9,3 s</b><br/><font size=6 color='#888888'>PRUEBA SOCIAL · Selfie</font>",
+        "[UGC, MALE, 60, ARGENTINIAN.]<br/>Audioline: \"Muchos cuentan que, tras un tiempo de uso, el pitido baja de intensidad, vuelven a dormirse sin ruido de fondo y recuperan la concentración. Más de 5.000 personas.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. SIEMPRE camara sostenido con mano izquierda. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "13<br/><b>≈10,1 s</b><br/><font size=6 color='#888888'>OFERTA · Selfie</font>",
+        "[UGC, MALE, 60, ARGENTINIAN.]<br/>Audioline: \"Hoy va 2x1 con envío gratis; el stock se agota rápido cada vez que se muestra. Con 60 días de garantía: si no notás la diferencia, te devuelven tu dinero. Tocá el enlace de abajo.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. SIEMPRE camara sostenido con mano izquierda. misma imagen exacta. audio sin microfono, voz no aislada."
+       ]
+      ]
+     }
+    },
+    {
+     "t": "",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-r64-r65/r65c6a-gorra.jpg",
+     "img_w": 44,
+     "img_cap": "el otro avatar de la misma referencia"
+    },
+    {
+     "t": "LA ENVOLTURA",
+     "texto": "Cada bloque se pega en Veo así: <code>[UGC, FEMALE, 40, ARGENTINIAN.] Audioline: \"&lt;lo que dice&gt;\" Expresiones: tono tranquilo, gesticula activamente con manos. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. At \"&lt;2 últimas palabras&gt;\" se calla N segundos. mujer habla cadencia muy rapida.</code> <b>Sin relleno y sin «Corte.»</b>: el clip dura 10 s y los segundos de silencio salen del largo del bloque (más corto → más silencio, de 1 a 6 s). La línea completa está en el <code>.md</code>, lista para copiar."
+    },
+    {
+     "t": "OJO",
+     "texto": "<b>DOS avatares.</b> La PIP de croma dice <b>sólo el primer bloque del hook</b> —está en cuadro unos 4 s, o sea un clip— y el resto lo lleva el hombre en primer plano de selfie. Los dos hablan, medido.",
+     "warn": false
+    }
+   ]
+  },
+  {
+   "n": "R65 · c7",
+   "archivo": "de VID 7 — Otorrinolaringóloga: \"te dieron información incompleta\" (variante de VID 5 → usar como A/B, no juntos)",
+   "meta": "Referencia <b>vid 7</b> · 13 bloques de producción. <b>Formato nuevo</b>: clip de 10 s, sin relleno ni «Corte.».",
+   "veredicto_badge": "13 CLIPS",
+   "secciones": [
+    {
+     "t": "REFERENCIA",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-r64-r65/r65c7-microfono.jpg",
+     "img_w": 44,
+     "img_cap": "vid 7 @ 0,8 s · plano medio hasta el muslo, cámara a la altura del pecho."
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — MICROFONO",
+     "cita": "ugc, iphone shot. Otorrinolaringóloga 50 años, pelo ondulado, guardapolvo blanco, de pie en clínica, sostiene micrófono con paravientos peludo, junto a maqueta del oído. Detrás, póster near off-screen, discreto, con dibujo sobre anatomía del oído. Plano medio hasta el muslo, cámara a la altura del pecho. Mira a cámara. TEXTO SIEMPRE EN ESPAÑOL, sin reemplazar ninguna palabra por un sinónimo y sin comillas."
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — MICROFONOCERCA · derivada",
+     "cita": "Sobre «Microfono»: plano cerrado de pecho y cara delante del mismo póster, la misma mujer con el mismo micrófono, misma luz. Mira a cámara. TEXTO SIEMPRE EN ESPAÑOL, sin reemplazar ninguna palabra por un sinónimo."
+    },
+    {
+     "t": "ÍNDICE DE BLOQUES DE GUIÓN · 13 clips",
+     "tabla": {
+      "cols": [
+       "#",
+       "lo dice",
+       "etiqueta",
+       "duración"
+      ],
+      "widths": [
+       22,
+       100,
+       220,
+       80
+      ],
+      "rows": [
+       [
+        "1",
+        "Microfono",
+        "HOOK 1/3",
+        "<b>≈6,3 s</b> habla<br/><font size=6 color='#888888'>84 fonemas</font>"
+       ],
+       [
+        "2",
+        "MicrofonoCerca",
+        "HOOK 2/3",
+        "<b>≈5,9 s</b> habla<br/><font size=6 color='#888888'>78 fonemas</font>"
+       ],
+       [
+        "3",
+        "Microfono",
+        "HOOK 2/3",
+        "<b>≈5,9 s</b> habla<br/><font size=6 color='#888888'>78 fonemas</font>"
+       ],
+       [
+        "4",
+        "Microfono",
+        "HOOK 3/3",
+        "<b>≈5,0 s</b> habla<br/><font size=6 color='#888888'>66 fonemas</font>"
+       ],
+       [
+        "5",
+        "Microfono",
+        "DOLOR + SEMILLA DE CONSECUENCIA MECANISMO",
+        "<b>≈10,2 s</b> habla<br/><font size=6 color='#888888'>135 fonemas</font>"
+       ],
+       [
+        "6",
+        "Microfono",
+        "SEMILLA DE CONSECUENCIA MECANISMO 1/2",
+        "<b>≈10,3 s</b> habla<br/><font size=6 color='#888888'>137 fonemas</font>"
+       ],
+       [
+        "7",
+        "Microfono",
+        "SEMILLA DE CONSECUENCIA MECANISMO 2/2",
+        "<b>≈9,5 s</b> habla<br/><font size=6 color='#888888'>127 fonemas</font>"
+       ],
+       [
+        "8",
+        "Microfono",
+        "SEMILLA DE CONSECUENCIA MECANISMO + PRODUCTO",
+        "<b>≈9,2 s</b> habla<br/><font size=6 color='#888888'>122 fonemas</font>"
+       ],
+       [
+        "9",
+        "Microfono",
+        "PRODUCTO 1/2",
+        "<b>≈9,0 s</b> habla<br/><font size=6 color='#888888'>120 fonemas</font>"
+       ],
+       [
+        "10",
+        "Microfono",
+        "PRODUCTO 2/2",
+        "<b>≈7,8 s</b> habla<br/><font size=6 color='#888888'>104 fonemas</font>"
+       ],
+       [
+        "11",
+        "Microfono",
+        "PRUEBA SOCIAL",
+        "<b>≈9,8 s</b> habla<br/><font size=6 color='#888888'>130 fonemas</font>"
+       ],
+       [
+        "12",
+        "Microfono",
+        "PRUEBA SOCIAL + OFERTA",
+        "<b>≈7,8 s</b> habla<br/><font size=6 color='#888888'>104 fonemas</font>"
+       ],
+       [
+        "13",
+        "Microfono",
+        "OFERTA",
+        "<b>≈8,6 s</b> habla<br/><font size=6 color='#888888'>114 fonemas</font>"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "BLOQUES DE PRODUCCIÓN (= bloque Veo 3.1) · clip de 10 s · listos para copiar",
+     "tabla": {
+      "cols": [
+       "#",
+       "bloque completo"
+      ],
+      "widths": [
+       34,
+       460
+      ],
+      "rows": [
+       [
+        "1<br/><b>≈6,3 s</b><br/><font size=6 color='#888888'>HOOK 1/3 · Microfono</font>",
+        "[UGC, FEMALE, 50, ARGENTINIAN.]<br/>Audioline: \"Si tenés tinnitus y creés que no hay nada que hacer, permitime decirte que te dieron información incompleta.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "2<br/><b>≈5,9 s</b><br/><font size=6 color='#888888'>HOOK 2/3 · MicrofonoCerca</font>",
+        "[UGC, FEMALE, 50, ARGENTINIAN.]<br/>Audioline: \"Hay un camino muy distinto para el silbido constante en tus oídos del que casi ningún médico habla.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "3<br/><b>≈5,9 s</b><br/><font size=6 color='#888888'>HOOK 2/3 · Microfono</font>",
+        "[UGC, FEMALE, 50, ARGENTINIAN.]<br/>Audioline: \"Hay un camino muy distinto para el silbido constante en tus oídos del que casi ningún médico habla.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "4<br/><b>≈5,0 s</b><br/><font size=6 color='#888888'>HOOK 3/3 · Microfono</font>",
+        "[UGC, FEMALE, 50, ARGENTINIAN.]<br/>Audioline: \"Llevo más de 40 años como otorrinolaringóloga, tratando a miles de personas con esto.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "5<br/><b>≈10,2 s</b><br/><font size=6 color='#888888'>DOLOR + SEMILLA DE CONSECUENCIA MECANISMO · Microfono</font>",
+        "[UGC, FEMALE, 50, ARGENTINIAN.]<br/>Audioline: \"Hace poco recibí a un hombre de 63 años. Estaba al límite: no lograba dormir, le resultaba imposible trabajar y el agotamiento mental lo tenía abatido. Lo primero que le aclaré:\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "6<br/><b>≈10,3 s</b><br/><font size=6 color='#888888'>SEMILLA DE CONSECUENCIA MECANISMO 1/2 · Microfono</font>",
+        "[UGC, FEMALE, 50, ARGENTINIAN.]<br/>Audioline: \"en la inmensa mayoría, el origen no está dentro del oído, sino detrás, en el nervio auditivo. Ese nervio se resiente por el ruido prolongado, la pérdida auditiva de la edad,\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "7<br/><b>≈9,5 s</b><br/><font size=6 color='#888888'>SEMILLA DE CONSECUENCIA MECANISMO 2/2 · Microfono</font>",
+        "[UGC, FEMALE, 50, ARGENTINIAN.]<br/>Audioline: \"el estrés que le corta el riego, o el simple paso del tiempo. Detonantes distintos, mismo desenlace: un nervio falto de riego que emite señales distorsionadas,\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "8<br/><b>≈9,2 s</b><br/><font size=6 color='#888888'>SEMILLA DE CONSECUENCIA MECANISMO + PRODUCTO · Microfono</font>",
+        "[UGC, FEMALE, 50, ARGENTINIAN.]<br/>Audioline: \"y el cerebro sube el volumen para compensar, creando ese pitido permanente. ¿Y si vamos a la causa, sin audífonos caros, sin generadores de ruido blanco,\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "9<br/><b>≈9,0 s</b><br/><font size=6 color='#888888'>PRODUCTO 1/2 · Microfono</font>",
+        "[UGC, FEMALE, 50, ARGENTINIAN.]<br/>Audioline: \"sin fármacos que terminan destruidos en el estómago? Mentra es sublingual: las gotas entran directo a la sangre, sin perder potencia en la digestión,\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "10<br/><b>≈7,8 s</b><br/><font size=6 color='#888888'>PRODUCTO 2/2 · Microfono</font>",
+        "[UGC, FEMALE, 50, ARGENTINIAN.]<br/>Audioline: \"con ginkgo, melisa, vitaminas B6, B9 y B12, D3 y selenio, en proporciones pensadas para eso. No busca tapar el ruido: va al foco del problema.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "11<br/><b>≈9,8 s</b><br/><font size=6 color='#888888'>PRUEBA SOCIAL · Microfono</font>",
+        "[UGC, FEMALE, 50, ARGENTINIAN.]<br/>Audioline: \"Muchos notan diferencia en cuestión de semanas: el volumen del zumbido cede de a poco, hasta devolverles algo invaluable —acostarse y quedarse dormidos en calma.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "12<br/><b>≈7,8 s</b><br/><font size=6 color='#888888'>PRUEBA SOCIAL + OFERTA · Microfono</font>",
+        "[UGC, FEMALE, 50, ARGENTINIAN.]<br/>Audioline: \"Y lo que antes solo se intentaba en clínicas carísimas, hoy lo hacés desde casa. Más de 5.000 personas. Hoy va 2x1 con envío gratis hasta tu casa,\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "13<br/><b>≈8,6 s</b><br/><font size=6 color='#888888'>OFERTA · Microfono</font>",
+        "[UGC, FEMALE, 50, ARGENTINIAN.]<br/>Audioline: \"y con 60 días de garantía para que lo pruebes sin arriesgar tu dinero. Tocá el botón de abajo y darle a tu mente el descanso en silencio que necesita.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ]
+      ]
+     }
+    },
+    {
+     "t": "EN EDICIÓN",
+     "bullets": [
+      "<b>[HOOK 2/3]</b> <b>Este bloque se genera DOS veces</b>, con «MicrofonoCerca» y con «Microfono». En edición (vid7, 4,0-7,5 s): <b>el arranque sale de la toma cerrada y DESATURADA (B/N)</b> —«Hay un camino muy distinto para el silbido constante»— y a mitad de la oración se vuelve a la toma normal, por palabra. Es un cambio de plano de a-roll, no un b-roll: ella habla en los dos."
+     ]
+    },
+    {
+     "t": "B-ROLL A GENERAR · 1",
+     "tabla": {
+      "cols": [
+       "plano",
+       "prompts"
+      ],
+      "widths": [
+       110,
+       384
+      ],
+      "rows": [
+       [
+        "<b>c7-ACT1</b><br/>la doctora con otoscopio (sepia)<br/><font size=6 color='#888888'>ACTING · entra en [HOOK 3/3]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. La misma otorrinolaringóloga de «Microfono», sin micrófono, de pie, revisa con otoscopio el oído de un paciente de 40 años sentado en una camilla, consultorio de día, de costado. Plano medio. Ninguno mira a cámara. no text.<br/><b>Veo:</b> Cámara fija. Ella sostiene la oreja del paciente y mira por el otoscopio con calma; él queda quieto. Nadie habla. Sin voz.<br/><i>vid7 13,5-16,75, sobre «más de 40 años como otorrinolaringóloga». <b>En edición va en SEPIA</b> como el flashback de vid7, pero con ella a su edad de hoy: rejuvenecerla sería historia fabricada. El obrero del hook (1,25-4,0) NO se genera: es hombre y cae en el hook → 3D del banco.</i>"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "LA ENVOLTURA",
+     "texto": "Cada bloque se pega en Veo así: <code>[UGC, FEMALE, 50, ARGENTINIAN.] Audioline: \"&lt;lo que dice&gt;\" Expresiones: tono tranquilo, gesticula activamente con manos. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. At \"&lt;2 últimas palabras&gt;\" se calla N segundos. mujer habla cadencia muy rapida.</code> <b>Sin relleno y sin «Corte.»</b>: el clip dura 10 s y los segundos de silencio salen del largo del bloque (más corto → más silencio, de 1 a 6 s). La línea completa está en el <code>.md</code>, lista para copiar."
+    },
+    {
+     "t": "OJO",
+     "texto": "El <b>micrófono de mano</b> y la <b>maqueta del oído</b> se conservan.",
+     "warn": false
+    }
+   ]
+  }
+ ],
+ "cierre": [
+  {
+   "t": "ESTADO DE LOS CONTROLES",
+   "secciones": [
+    {
+     "t": "En verde",
+     "bullets": [
+      "<code>sync_bloques</code> — 78/78 y 86/86: cada bloque coincide con su guión.",
+      "<code>qa_prompts_imagen</code> — R65 <b>14/14 prompts madre</b> (avatar + b-roll): pose, mirada, encuadre, torso, frasco, luz y el <b>idioma del texto en cuadro</b>; los 8 de Veo abren con la cámara.",
+      "<b>40 palabras</b> — 0 prompts se pasan. El tope mide la <b>descripción</b>: lo que transcribe la lámina de la referencia y la guarda de idioma no gastan presupuesto, porque no son descripción elegida.",
+      "<code>qa_coherencia</code> — guión y producción cierran.",
+      "<code>Expresiones</code> — 164/164 con la línea fija."
+     ]
+    },
+    {
+     "t": "En rojo, y por qué",
+     "warn": true,
+     "bullets": [
+      "<b>RITMO / fonemas</b> — <code>qa_tanda</code> ya mide cada pieza contra SU clip: las de 10 s contra 120-132 (techo 137), las filmadas a 8 s contra 105-112. En rojo quedan sólo R64·c1-c3, ya filmadas: se corrigen regenerando, no reescribiendo.",
+      "<b>RITMO / fonemas</b> — <code>qa_tanda</code> ya mide cada pieza contra SU clip: las de 10 s contra 110-122 (techo 128), las filmadas a 8 s contra 105-112. En rojo quedan sólo R64·c1-c3, ya filmadas: se corrigen regenerando, no reescribiendo.",
+      "<b>RITMO</b> — la dispersión va de 16 a 111 fonemas dentro de una misma pieza. Es consecuencia del texto verbatim: las oraciones del cliente no se reparten parejo.",
+      "<b>VARIEDAD</b> — con 3 piezas por tanda no hay bases distintas suficientes. Se resuelve solo cuando lleguen las 4 referencias que faltan de cada una.",
+      "<b>REPETICIÓN</b> — el cierre del cliente se repite entre piezas, y <b>R64 y R65 comparten 10 frases entre sí</b>: si salen juntas, Meta las lee parecidas."
+     ]
+    }
+   ]
+  }
+ ]
+}

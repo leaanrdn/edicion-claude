@@ -1,0 +1,291 @@
+{
+ "ref": "R70-G1",
+ "eventos": [
+  {
+   "t": 0.0,
+   "tipo": "apertura",
+   "que": "apertura None",
+   "donde": null,
+   "orden": 1,
+   "guion": null
+  },
+  {
+   "t": 0.0,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — persona_muda full · de pie · frente · no mira a cámara · hombre",
+   "donde": null,
+   "t_fin": 2.0,
+   "orden": 2,
+   "guion": null,
+   "guion_fin": null
+  },
+  {
+   "t": 0,
+   "tipo": "forma_entra",
+   "que": "circulo",
+   "donde": null,
+   "t_fin": 2.0,
+   "orden": 3,
+   "guion": null,
+   "guion_fin": null
+  },
+  {
+   "t": 0.0,
+   "tipo": "musica_entra",
+   "que": "musica (entrada no medida: se asume desde el inicio)",
+   "donde": null,
+   "orden": 4,
+   "guion": null
+  },
+  {
+   "t": 2.0,
+   "tipo": "salida",
+   "que": "salida fundido",
+   "donde": null,
+   "orden": 5,
+   "guion": null
+  },
+  {
+   "t": 2.0,
+   "tipo": "forma_sale",
+   "que": "circulo",
+   "donde": null,
+   "orden": 6,
+   "guion": null
+  },
+  {
+   "t": 2.0,
+   "tipo": "apertura",
+   "que": "apertura fundido",
+   "donde": null,
+   "orden": 7,
+   "guion": null
+  },
+  {
+   "t": 2.0,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — persona_muda full · de pie · frente · mira a cámara · hombre",
+   "donde": null,
+   "t_fin": 4.8,
+   "orden": 8,
+   "guion": null,
+   "guion_fin": null
+  },
+  {
+   "t": 4.8,
+   "tipo": "salida",
+   "que": "salida seco",
+   "donde": null,
+   "orden": 9,
+   "guion": null
+  },
+  {
+   "t": 4.8,
+   "tipo": "apertura",
+   "que": "apertura seco",
+   "donde": null,
+   "orden": 10,
+   "guion": null
+  },
+  {
+   "t": 4.8,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — 3d full · perfil · no mira a cámara · hombre",
+   "donde": null,
+   "t_fin": 7.97,
+   "orden": 11,
+   "guion": null,
+   "guion_fin": null
+  },
+  {
+   "t": 7.97,
+   "tipo": "salida",
+   "que": "salida seco",
+   "donde": null,
+   "orden": 12,
+   "guion": null
+  },
+  {
+   "t": 7.97,
+   "tipo": "apertura",
+   "que": "apertura seco",
+   "donde": null,
+   "orden": 13,
+   "guion": null
+  },
+  {
+   "t": 7.97,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — 3d full · perfil · no mira a cámara · mujer",
+   "donde": null,
+   "t_fin": 11.13,
+   "orden": 14,
+   "guion": null,
+   "guion_fin": null
+  },
+  {
+   "t": 11.13,
+   "tipo": "salida",
+   "que": "salida seco",
+   "donde": null,
+   "orden": 15,
+   "guion": null
+  },
+  {
+   "t": 11.13,
+   "tipo": "apertura",
+   "que": "apertura seco",
+   "donde": null,
+   "orden": 16,
+   "guion": null
+  },
+  {
+   "t": 11.13,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — persona_muda full · acostado · perfil · no mira a cámara · hombre",
+   "donde": null,
+   "t_fin": 14.3,
+   "orden": 17,
+   "guion": null,
+   "guion_fin": null
+  },
+  {
+   "t": 14.3,
+   "tipo": "salida",
+   "que": "salida seco",
+   "donde": null,
+   "orden": 18,
+   "guion": null
+  },
+  {
+   "t": 14.3,
+   "tipo": "apertura",
+   "que": "apertura seco",
+   "donde": null,
+   "orden": 19,
+   "guion": null
+  },
+  {
+   "t": 14.3,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — persona_muda full · de pie · frente · mira a cámara · hombre",
+   "donde": null,
+   "t_fin": 18.37,
+   "orden": 20,
+   "guion": null,
+   "guion_fin": null
+  },
+  {
+   "t": 18.37,
+   "tipo": "salida",
+   "que": "salida seco",
+   "donde": null,
+   "orden": 21,
+   "guion": null
+  },
+  {
+   "t": 18.37,
+   "tipo": "apertura",
+   "que": "apertura seco",
+   "donde": null,
+   "orden": 22,
+   "guion": null
+  },
+  {
+   "t": 18.37,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — persona_muda full · de pie · frente · mira a cámara · hombre",
+   "donde": null,
+   "t_fin": 22.43,
+   "orden": 23,
+   "guion": null,
+   "guion_fin": null
+  },
+  {
+   "t": 22.43,
+   "tipo": "salida",
+   "que": "salida seco",
+   "donde": null,
+   "orden": 24,
+   "guion": null
+  },
+  {
+   "t": 22.43,
+   "tipo": "apertura",
+   "que": "apertura seco",
+   "donde": null,
+   "orden": 25,
+   "guion": null
+  },
+  {
+   "t": 22.43,
+   "tipo": "endcard_entra",
+   "que": "placa/endcard — placa gráfica",
+   "donde": null,
+   "t_fin": 26.37,
+   "orden": 26,
+   "guion": null,
+   "guion_fin": null
+  },
+  {
+   "t": 26.37,
+   "tipo": "salida",
+   "que": "salida fundido",
+   "donde": null,
+   "orden": 27,
+   "guion": null
+  },
+  {
+   "t": 26.37,
+   "tipo": "apertura",
+   "que": "apertura fundido",
+   "donde": null,
+   "orden": 28,
+   "guion": null
+  },
+  {
+   "t": 26.37,
+   "tipo": "endcard_entra",
+   "que": "placa/endcard — placa gráfica",
+   "donde": null,
+   "t_fin": 30.14,
+   "orden": 29,
+   "guion": null,
+   "guion_fin": null
+  },
+  {
+   "t": 28,
+   "tipo": "forma_entra",
+   "que": "circulo",
+   "donde": null,
+   "t_fin": 30.0,
+   "orden": 30,
+   "guion": null,
+   "guion_fin": null
+  },
+  {
+   "t": 30.0,
+   "tipo": "forma_sale",
+   "que": "circulo",
+   "donde": null,
+   "orden": 31,
+   "guion": null
+  },
+  {
+   "t": 30.14,
+   "tipo": "salida",
+   "que": "salida None",
+   "donde": null,
+   "orden": 32,
+   "guion": null
+  },
+  {
+   "t": 30.14,
+   "tipo": "musica_sale",
+   "que": "musica",
+   "donde": null,
+   "orden": 33,
+   "guion": null
+  }
+ ]
+}

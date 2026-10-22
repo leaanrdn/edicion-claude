@@ -1,0 +1,82 @@
+{
+ "clasif": [
+  {
+   "t0": 0.0,
+   "t1": 2.17,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "",
+   "_hablando": false,
+   "_combo": 0.5291787777096033
+  },
+  {
+   "t0": 2.17,
+   "t1": 5.07,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "",
+   "_hablando": false,
+   "_combo": 0.6150006800889969
+  },
+  {
+   "t0": 5.07,
+   "t1": 9.1,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "",
+   "_hablando": false,
+   "_combo": null
+  },
+  {
+   "t0": 9.1,
+   "t1": 12.37,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "",
+   "_hablando": false,
+   "_combo": null
+  },
+  {
+   "t0": 12.37,
+   "t1": 17.43,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "",
+   "_hablando": false,
+   "_combo": 0.5569190704263747
+  },
+  {
+   "t0": 17.43,
+   "t1": 21.37,
+   "quien": "placa",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "sin persona + 6 lineas de texto fijas en 3 bandas",
+   "_hablando": false,
+   "_combo": null
+  },
+  {
+   "t0": 21.37,
+   "t1": 25.144331,
+   "quien": "placa",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "sin persona + 10 lineas de texto fijas en 7 bandas",
+   "_hablando": false,
+   "_combo": null
+  }
+ ],
+ "n_planos": 7
+}

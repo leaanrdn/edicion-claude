@@ -1,0 +1,31 @@
+{
+ "subtitulo": {
+  "hay": true,
+  "y_centro": 0.296,
+  "altura_fija": false,
+  "frac_en_sitio": 0.945,
+  "tramos": [
+   {
+    "t0": 0.0,
+    "t1": 0.08,
+    "y": 0.122
+   },
+   {
+    "t0": 0.25,
+    "t1": 1.68,
+    "y": 0.296
+   }
+  ],
+  "mayusculas": false,
+  "prop_mayusculas": 0.0,
+  "n_carteles": 2,
+  "h_letra": 0.0343
+ },
+ "overlays": [],
+ "texto_de_imagen": [],
+ "_meta": {
+  "dur_s": 1.7,
+  "seg_ocr": 2.5,
+  "fps": 30.0
+ }
+}

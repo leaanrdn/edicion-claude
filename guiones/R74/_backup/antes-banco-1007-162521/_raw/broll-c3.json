@@ -1,0 +1,52 @@
+[
+ {
+  "id": "c3-P03-MARIDO-DESVELADO",
+  "titulo": "el marido al borde de la cama, sin dormir",
+  "para": "c3 [DOLOR]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 55 años sentado al borde de la cama de día, manos juntas, mirada al piso, de perfil, no mira a cámara, desanimado; hombro de una mujer de espaldas en primer plano. Dormitorio.",
+  "veo": "Static camera. He rubs his clasped hands and lets out a long tired breath while the woman beside him stays still. No dialogue.",
+  "nota": "t3 plano 3 · 11,0-13,8 s · pantalla completa · VIDEO. Otra persona (el marido); la mujer del hombro puede ser la del a-roll. En la ref: mismo cuadro, hombre de ~45 con canas, remera gris. Acá: no duerme de corrido por el zumbido. Mirada baja = «no mira a cámara»."
+ },
+ {
+  "id": "c3-P03b-TELE-FUERTE",
+  "titulo": "el marido sube el volumen de la tele",
+  "para": "c3 [SEMILLA DE CONSECUENCIA]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 55 años sentado en un sillón de living de día, remera gris, control remoto en la mano apuntando a la tele encendida; no mira a cámara, resignado. Plano medio, de perfil.",
+  "veo": "Static camera. He presses the remote and the TV glows brighter; he leans back, resigned. No dialogue.",
+  "nota": "t3 plano 3 (estilo) · clip extra: el guión es más largo · pantalla completa · VIDEO. = MISMO HOMBRE DEL P03 (marido), mismo ropa gris, otro cuarto y otro encuadre (living, sentado en sillón, perfil). Cubre «cada vez sube más la tele»."
+ },
+ {
+  "id": "c3-P03c-MESA-SIN-CHARLA",
+  "titulo": "el marido callado en la mesa de comidas",
+  "para": "c3 [SEMILLA DE CONSECUENCIA]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 55 años sentado a una mesa de comedor durante el almuerzo, de día, mirando su plato; no mira a cámara, resignado. Dos personas borrosas charlan a su lado. Plano medio frontal.",
+  "veo": "Static camera. He eats in silence, eyes on the plate, while the blurred people beside him talk. No dialogue.",
+  "nota": "t3 plano 3 (estilo) · clip extra: el guión es más largo · pantalla completa · VIDEO. = MISMO HOMBRE DEL P03 (marido). Cubre «en las comidas ya casi no participa de las charlas»."
+ },
+ {
+  "id": "c3-P06-GOTA-ACTIVOS",
+  "titulo": "render 3d: gota rosa con siete orbes de luz girando",
+  "para": "c3 [PRODUCTO 2/3]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "render 3d ultrarrealista: una gran gota rosa translúcida flotando sobre fondo azul oscuro, siete orbes de luz dorados giran a su alrededor en órbitas luminosas, rayos de luz suave. no text.",
+  "veo": "Slow push-in. The seven glowing orbs orbit the pink drop as light rays sweep behind. No dialogue.",
+  "nota": "t3 plano 6 · 19,6-20,6 s · pantalla completa · VIDEO. En la ref: cápsula dorada con átomos «Mg» girando; acá la gota Mentra con siete activos (sin letras). Ginkgo/melisa nombrados en la voz: si el coordinador prefiere clip REAL de ginkgo para el siguiente corte, va como P07."
+ },
+ {
+  "id": "c3-P07-OIDO-CALMA",
+  "titulo": "render 3d: oído con ondas que se calman y orbes entrando",
+  "para": "c3 [PRODUCTO 2/3]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "render 3d ultrarrealista: oído interno translúcido sobre fondo azul oscuro, ondas rojas que se aquietan hasta volverse azules, siete orbes de luz dorados entran y rodean el oído con órbitas luminosas. no text.",
+  "veo": "Slow push-in. The red waves around the inner ear slowly turn blue while golden orbs circle it. No dialogue.",
+  "nota": "t3 plano 7 · 20,6-21,9 s · pantalla completa · VIDEO. En la ref: orbes «Mg» orbitando la cápsula con grilla en el piso; acá el oído con el zumbido que baja (mecanismo = render 3d)."
+ }
+]

@@ -1,0 +1,18 @@
+{
+  "fecha": "07-10",
+  "quien": "Leandro",
+  "cita": "auditoría R4-MADRE ad1 24,37: «no se ve el b-roll de fondo, es decir, tapa Gonza. lo que es de tipo personas, debes hacerlo pip esquina achicado. pd: revisa que gonza no esté mal cortado» · ad1 28,47 y 40,27: «gonza mal recortado en esquina»",
+  "linea_claude": "⛔ **FOUNDER: pantalla verde con b-roll de PERSONAS → el founder va en PIP ESQUINA ACHICADO**, nunca centrado tapándolo (Leandro 07-10, R4-MADRE ad1 24,37: «no se ve el b-roll de fondo, tapa Gonza»); y el recorte de la esquina se revisa (ad1 28,47 y 40,27: «Gonza mal recortado en esquina»). Detalle `reglas/FOUNDER-GRABACION-REAL.md` § Pantalla verde.",
+  "claude_seccion": "## Reglas duras — B-ROLL",
+  "reglas_archivo": "reglas/FOUNDER-GRABACION-REAL.md",
+  "reglas_seccion": "## Pantalla verde: centro o esquina según el fondo (07-10)",
+  "reglas_texto": "Leandro (auditoría R4-MADRE, 07-10): cuando el fondo de la «pantalla verde» es un b-roll de PERSONAS (gente, una mujer con el frasco, alguien sonriendo), el founder centrado lo tapa y el fondo no se ve → el founder va en PIP ESQUINA ACHICADO (abajo). Centrado sólo con fondos sin persona (3D, objeto, lugar) donde lo que importa del fondo queda a los costados. Además el recorte en esquina tiene que estar limpio: en ad1 28,47 y 40,27 «Gonza mal recortado en esquina» — revisar el borde del matte (MatAnyone) en los tramos de esquina antes de entregar.",
+  "skills": ["edicion-aroll"],
+  "skill_texto": "07-10 (Leandro, R4-MADRE): FOUNDER pantalla verde con b-roll de PERSONAS de fondo → founder en PIP ESQUINA ACHICADO (centrado lo tapa); y el recorte de la esquina se revisa (salió «mal recortado»). Detalle reglas/FOUNDER-GRABACION-REAL.md.",
+  "recordatorio": "FOUNDER (07-10): pantalla verde con b-roll de PERSONAS → founder en PIP esquina achicado; revisar el recorte de la esquina.",
+  "imprevisto": {
+    "sintoma": "Auditoría de b-roll: el cuadro mostraba un clip y la descripción era de otro (R4-MADRE ad2 22,47)",
+    "causa": "`_broll_extra.json` trae varios clips en un `src` («a + b (2.º clip desde 25.0 s…)»); se tomaba sólo el 1.º y el cuadro salía del medio (ya el 2.º)",
+    "accion": "`hoja_broll._partir_src` parte cada clip en su tramo (corte de la nota «desde N s» o partes iguales); `auditoria_broll` lee «antes <ruta>» con o sin .mp4"
+  }
+}

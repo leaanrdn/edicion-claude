@@ -1,0 +1,27 @@
+{
+ "estilo": {
+  "estilo": "blanco_sin_caja",
+  "color_caja": null,
+  "karaoke": false,
+  "mayusculas": false,
+  "origen": "subtitulo",
+  "n_muestras": 46,
+  "medidas": {
+   "caja_frac": 0.0,
+   "sat_frac": 0.092,
+   "sat_presente": 0.85,
+   "mov_x_sat": 0.014,
+   "color_consistente": true,
+   "hue_med": 225.4,
+   "hue_sd": 0.4,
+   "contorno_cerca_oscuro": 0.22,
+   "n_contorno": 38,
+   "prop_mayus": 0.018,
+   "color_sat": "azul",
+   "color_anillo": "azul"
+  },
+  "seg": 1.0
+ },
+ "cuadros_ocr_estilo": 56,
+ "textos_placas": []
+}

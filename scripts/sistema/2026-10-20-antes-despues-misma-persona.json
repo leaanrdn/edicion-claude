@@ -1,0 +1,8 @@
+{"fecha": "20-10", "quien": "Leandro",
+ "cita": "(¿antes/después de la misma persona cuenta como 1 persona?) si. el antes/despues puede ser b-roll pantalla dividida(imagen o video), b-roll fullscreen(imagen o video) uno a la vez, o mismo inserts uno a la vez o generar imagen dividida.",
+ "reglas_archivo": "reglas/FOUNDER-GRABACION-REAL.md",
+ "reglas_seccion": "## B-roll FOUNDER: GENERADO y sin personas (16-10)",
+ "reglas_texto": "(20-10, Leandro, H59/H60) ANTES/DESPUÉS de la MISMA persona = UN clip con persona (el permitido de 1 por video), aunque sean dos tomas (antes · después) salidas de una sola imagen. Formas válidas: (1) b-roll en PANTALLA DIVIDIDA (imagen o video); (2) b-roll FULLSCREEN (imagen o video), UNO A LA VEZ (primero el antes, después el después); (3) INSERTS, uno a la vez; (4) una IMAGEN DIVIDIDA generada (antes | después en un solo cuadro). Se reparten entre los hooks de la tanda para no repetir la forma.",
+ "skills": ["edicion-aroll"],
+ "skill_texto": "FOUNDER antes/después de la MISMA persona = 1 clip con persona; va en split · full uno a la vez · inserts uno a la vez · imagen dividida generada (imagen o video) — Leandro 20-10.",
+ "recordatorio": "(20-10) FOUNDER antes/después de la misma persona = 1 clip con persona; forma: split · full uno a la vez · inserts uno a la vez · imagen dividida generada (imagen o video) → reglas/FOUNDER-GRABACION-REAL.md § B-roll FOUNDER."}

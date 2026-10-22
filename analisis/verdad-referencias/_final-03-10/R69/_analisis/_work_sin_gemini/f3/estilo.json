@@ -1,0 +1,27 @@
+{
+ "estilo": {
+  "estilo": "mayus_caja_color_por_palabra",
+  "color_caja": "naranja",
+  "karaoke": true,
+  "mayusculas": true,
+  "origen": "subtitulo",
+  "n_muestras": 41,
+  "medidas": {
+   "caja_frac": 0.0,
+   "sat_frac": 0.139,
+   "sat_presente": 0.95,
+   "mov_x_sat": 0.285,
+   "color_consistente": true,
+   "hue_med": 25.6,
+   "hue_sd": 0.6,
+   "contorno_cerca_oscuro": 0.87,
+   "n_contorno": 27,
+   "prop_mayus": 0.85,
+   "color_sat": "naranja",
+   "color_anillo": "azul"
+  },
+  "seg": 1.0
+ },
+ "cuadros_ocr_estilo": 54,
+ "textos_placas": []
+}

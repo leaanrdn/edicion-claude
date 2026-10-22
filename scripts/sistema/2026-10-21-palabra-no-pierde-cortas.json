@@ -1,0 +1,11 @@
+{
+ "fecha": "21-10",
+ "quien": "Leandro",
+ "cita": "el subtitulo no debe perder palabras muy cortas. el estilo HOOK (que es cuando haciamos PALABRA pero en un inicio y descartando palabras) queda.",
+ "reglas_archivo": "reglas/SUBS-CARTELES-OVERLAYS.md",
+ "reglas_seccion": "## Estilo de subtítulo «palabra» (Leandro 07-10)",
+ "reglas_texto": "⛔⛔ (21-10, Leandro) El SUBTÍTULO PALABRA NO pierde palabras: toda palabra dicha se ve, también las muy cortas («como», «si», «te» de 0,06 s) — cada una con un mínimo legible tomando tiempo de las vecinas. Distinto del estilo HOOK (palabra a la vez sólo al INICIO, que SÍ descarta palabras): HOOK queda como está. (Leandro 21-10: «el subtitulo no debe perder palabras muy cortas. el estilo HOOK … queda»)",
+ "skills": ["renovacion"],
+ "skill_texto": "(21-10, Leandro) Sub PALABRA: ninguna palabra se pierde (mínimo legible por palabra); el estilo HOOK (inicio, descarta palabras) queda igual.",
+ "recordatorio": "Sub PALABRA no pierde palabras cortas (mínimo legible); estilo HOOK queda igual (Leandro 21-10)."
+}

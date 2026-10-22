@@ -1,0 +1,33 @@
+{
+ "etapa": "B5",
+ "candidato": "florence2",
+ "fecha": "2026-10-14",
+ "puntaje": 0.5,
+ "metrica": "recall con IoU>=0,5 (cuadros con forma dibujada)",
+ "sentido": "mayor",
+ "n": 2,
+ "detalle": {
+  "recall_iou50": 0.5,
+  "iou_medio": 0.453,
+  "falsos_positivos_en_sin_forma": null,
+  "por_forma": {
+   "flecha": 1.0,
+   "circulo": 0.0
+  }
+ },
+ "info": {},
+ "s_por_fila": 0.178,
+ "segundos_total": 0.4,
+ "segundos_carga": 20.7,
+ "version": {
+  "python": "3.12.8",
+  "torch": "2.6.0+cu124",
+  "transformers": "5.19.0"
+ },
+ "estado": "ok",
+ "comando": "python.exe scripts/analisis/bench_adaptadores.py florence2 B5 --n 2",
+ "vram_pico_gb": 0.0,
+ "rss_proceso_pico_gb": 1.71,
+ "filas": "florence2_filas.json",
+ "gb_disco": 1.45
+}

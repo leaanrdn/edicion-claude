@@ -1,0 +1,16 @@
+{
+ "fecha": "22-10",
+ "quien": "Leandro",
+ "cita": "el numero no se expande para abajo para obligar la separacion de renglones, sino para arriba. entonces la separación está de más cuando una o más palabras o numeros quedan mas grandes en el renglón. en caso de que sea un renglón mas abajo donde si hay renglón encima, la palabra/numero se agranda pero para abajo(el espacio).",
+ "reglas_archivo": "reglas/SUBS-CARTELES-OVERLAYS.md",
+ "reglas_seccion": "## Cartel vs texto eventual (21-10 noche)",
+ "reglas_texto": "⛔⛔ (22-10, Leandro) PALABRA / NÚMERO AGRANDADO en un cartel crece HACIA EL ESPACIO LIBRE, nunca separa renglones: en el 1.er renglón crece PARA ARRIBA (alineado a la base del renglón); en un renglón de más abajo (con renglón encima) crece PARA ABAJO (alineado al tope del renglón, hacia el espacio libre de abajo). El interlineado es SIEMPRE el de la letra base. Caso: H46 ad9-v3, el «3» ×2,5 en el 1.er renglón abría 106 px entre renglones (base 38).",
+ "skills": ["renovacion"],
+ "skill_texto": "(22-10) Palabra/número agrandado: 1.er renglón crece para ARRIBA; renglón de abajo crece para ABAJO; interlineado siempre el de la letra base.",
+ "recordatorio": "Palabra/número AGRANDADO en un cartel: 1.er renglón crece para ARRIBA, renglón de abajo crece para ABAJO; nunca separa renglones (Leandro 22-10).",
+ "imprevisto": {
+  "sintoma": "Un número o palabra agrandada en un renglón de abajo choca con el renglón de arriba",
+  "causa": "el arreglo de interlineado alinea siempre lo agrandado a la base (crece para arriba), también en renglones con texto encima",
+  "accion": "1.er renglón → crece para arriba (base); renglones de abajo → crece para abajo (tope) (Leandro 22-10)"
+ }
+}

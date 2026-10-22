@@ -1,0 +1,302 @@
+{
+ "ref": "G9",
+ "planos": [
+  {
+   "t0": 0.0,
+   "t1": 3.1,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "persona_muda",
+   "_pr_tipo": 0.9997,
+   "persona": {
+    "mirada": true,
+    "postura": "de_pie",
+    "orient": "frente",
+    "animo": "sonriente",
+    "sexo": "hombre"
+   }
+  },
+  {
+   "t0": 3.1,
+   "t1": 5.53,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "persona_muda",
+   "_pr_tipo": 0.9998,
+   "persona": {
+    "mirada": true,
+    "postura": "de_pie",
+    "orient": "frente",
+    "animo": "preocupado",
+    "sexo": "hombre"
+   }
+  },
+  {
+   "t0": 5.53,
+   "t1": 8.7,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "persona_muda",
+   "_pr_tipo": 0.6276,
+   "persona": {
+    "mirada": false,
+    "postura": null,
+    "orient": "perfil",
+    "animo": "preocupado",
+    "sexo": "hombre"
+   }
+  },
+  {
+   "t0": 8.7,
+   "t1": 11.87,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "3d",
+   "_pr_tipo": 0.9996,
+   "persona": {
+    "mirada": false,
+    "postura": null,
+    "orient": "perfil",
+    "animo": null,
+    "sexo": "mujer"
+   }
+  },
+  {
+   "t0": 11.87,
+   "t1": 15.03,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "persona_muda",
+   "_pr_tipo": 0.9999,
+   "persona": {
+    "mirada": false,
+    "postura": "acostado",
+    "orient": "perfil",
+    "animo": "preocupado",
+    "sexo": "hombre"
+   }
+  },
+  {
+   "t0": 15.03,
+   "t1": 19.1,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "persona_muda",
+   "_pr_tipo": 0.9993,
+   "persona": {
+    "mirada": true,
+    "postura": "de_pie",
+    "orient": "frente",
+    "animo": "sonriente",
+    "sexo": "hombre"
+   }
+  },
+  {
+   "t0": 19.1,
+   "t1": 23.17,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "persona_muda",
+   "_pr_tipo": 0.9996,
+   "persona": {
+    "mirada": true,
+    "postura": "de_pie",
+    "orient": "frente",
+    "animo": "sonriente",
+    "sexo": "hombre"
+   }
+  },
+  {
+   "t0": 23.17,
+   "t1": 27.1,
+   "quien": "placa",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "otro",
+   "_pr_tipo": 0.946,
+   "persona": {
+    "mirada": null,
+    "postura": null,
+    "orient": null,
+    "animo": null,
+    "sexo": null
+   }
+  },
+  {
+   "t0": 27.1,
+   "t1": 30.87966,
+   "quien": "placa",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "endcard",
+   "_pr_tipo": 0.9212,
+   "persona": {
+    "mirada": null,
+    "postura": null,
+    "orient": null,
+    "animo": null,
+    "sexo": null
+   }
+  }
+ ],
+ "transiciones": [],
+ "cortes_falsos_scene": [],
+ "overlays": [],
+ "_meta_banco_c": {
+  "pasos": [
+   "overlays",
+   "persona",
+   "tipo",
+   "trans"
+  ],
+  "trans_detalle": [
+   {
+    "t": 15.03,
+    "origen": "umbral_bajo",
+    "p_mezcla": [
+     0.002,
+     0.002,
+     0.002,
+     0.002,
+     0.002,
+     0.002
+    ]
+   },
+   {
+    "t": 23.2,
+    "origen": "umbral_bajo",
+    "p_mezcla": [
+     0.002,
+     0.004,
+     0.004,
+     0.003,
+     0.005,
+     0.005
+    ]
+   },
+   {
+    "t": 24.2,
+    "origen": "umbral_bajo",
+    "p_mezcla": [
+     0.076,
+     0.053,
+     0.068,
+     0.06,
+     0.047,
+     0.076
+    ]
+   },
+   {
+    "t": 25.23,
+    "origen": "umbral_bajo",
+    "p_mezcla": [
+     0.012,
+     0.011,
+     0.037,
+     0.042,
+     0.029,
+     0.047
+    ]
+   },
+   {
+    "t": 27.27,
+    "origen": "umbral_bajo",
+    "p_mezcla": [
+     0.033,
+     0.033,
+     0.023,
+     0.037,
+     0.047,
+     0.033
+    ]
+   }
+  ],
+  "overlays_detalle": [
+   {
+    "t0": 23.23,
+    "t1": 24.73,
+    "texto": "Recupera / tu silencio",
+    "op": "B",
+    "pr": {
+     "A": 0.2942,
+     "B": 0.7058,
+     "C": 0.0
+    }
+   },
+   {
+    "t0": 25.1,
+    "t1": 27.0,
+    "texto": "Recupera silencio",
+    "op": "B",
+    "pr": {
+     "A": 0.2227,
+     "B": 0.7773,
+     "C": 0.0
+    }
+   },
+   {
+    "t0": 29.27,
+    "t1": 30.33,
+    "texto": "Haz clic en el boton de MAS INFORMACION",
+    "op": "B",
+    "pr": {
+     "A": 0.1645,
+     "B": 0.8355,
+     "C": 0.0
+    }
+   },
+   {
+    "t0": 29.27,
+    "t1": 30.33,
+    "texto": "Efectivo",
+    "op": "B",
+    "pr": {
+     "A": 0.0076,
+     "B": 0.9923,
+     "C": 0.0001
+    }
+   },
+   {
+    "t0": 29.27,
+    "t1": 30.33,
+    "texto": "Perdida Auditis / Garantiade30dias",
+    "op": "B",
+    "pr": {
+     "A": 0.0097,
+     "B": 0.9903,
+     "C": 0.0
+    }
+   }
+  ],
+  "segundos": {
+   "region": 0.3,
+   "frames_tipo": 1.1,
+   "gemma_tipo": 122.8,
+   "frames_persona": 0.0,
+   "gemma_persona": 107.9,
+   "candidatos_transicion": 0.9,
+   "frames_trans": 2.0,
+   "gemma_trans": 540.1,
+   "frames_overlays": 0.2,
+   "gemma_overlays": 63.8
+  },
+  "segundos_gemma_y_frames": 839.1,
+  "segundos_total_ref": 839.2
+ }
+}

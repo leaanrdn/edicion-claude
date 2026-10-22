@@ -1,0 +1,792 @@
+{
+ "R71-G10": {
+  "cortes_R": {
+   "num": 4,
+   "den": 4,
+   "nm": 0,
+   "fallos": []
+  },
+  "cortes_P": {
+   "num": 4,
+   "den": 6,
+   "nm": 0,
+   "fallos": [
+    "corte sis 2.17: sin corte real +-0,25 s",
+    "corte sis 21.37: sin corte real +-0,25 s"
+   ]
+  },
+  "composicion": {
+   "num": 4,
+   "den": 5,
+   "nm": 0,
+   "fallos": [
+    "5.07-9.10: sis=full verdad=split_h"
+   ]
+  },
+  "quien": {
+   "num": 5,
+   "den": 5,
+   "nm": 0,
+   "fallos": []
+  },
+  "costura": {
+   "num": 0,
+   "den": 1,
+   "nm": 1,
+   "fallos": [
+    "5.07-9.10: no medido"
+   ]
+  },
+  "caja": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "medio": {
+   "num": 4,
+   "den": 5,
+   "nm": 0,
+   "fallos": [
+    "17.43-25.10: sis=video verdad=animada"
+   ]
+  },
+  "bn": {
+   "num": 5,
+   "den": 5,
+   "nm": 0,
+   "fallos": []
+  },
+  "tipo": {
+   "num": 4,
+   "den": 5,
+   "nm": 0,
+   "fallos": [
+    "17.43-25.10: sis=render_3d verdad=placa"
+   ]
+  },
+  "manos_desc": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "ap_R": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "ap_P": {
+   "num": 0,
+   "den": 4,
+   "nm": 0,
+   "fallos": [
+    "apertura sis 2.17 fundido: no existe en la verdad",
+    "apertura sis 2.17 fundido: no existe en la verdad",
+    "apertura sis 21.37 fundido: no existe en la verdad",
+    "apertura sis 21.37 fundido: no existe en la verdad"
+   ]
+  },
+  "ap_tipo": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "trans_P": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "trans_R": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "trans_tipo": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "overlays": {
+   "num": 0,
+   "den": 2,
+   "nm": 0,
+   "fallos": [
+    "0.00-5.07 cartel: el sistema no lo ve",
+    "12.37-17.43 cartel: el sistema no lo ve"
+   ]
+  },
+  "overlays_P": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "sub_estilo": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "sub_y": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "sub_fija": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "musica": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "estructura": {
+   "num": 0,
+   "den": 1,
+   "nm": 0,
+   "fallos": [
+    "broll_hasta_s: sis=25.144331 verdad=17.43"
+   ]
+  },
+  "formato": {
+   "num": 7,
+   "den": 7,
+   "nm": 0,
+   "fallos": []
+  }
+ },
+ "R71-G7": {
+  "cortes_R": {
+   "num": 7,
+   "den": 7,
+   "nm": 0,
+   "fallos": []
+  },
+  "cortes_P": {
+   "num": 7,
+   "den": 8,
+   "nm": 0,
+   "fallos": [
+    "corte sis 27.10: sin corte real +-0,25 s"
+   ]
+  },
+  "composicion": {
+   "num": 8,
+   "den": 8,
+   "nm": 0,
+   "fallos": []
+  },
+  "quien": {
+   "num": 8,
+   "den": 8,
+   "nm": 0,
+   "fallos": []
+  },
+  "costura": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "caja": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "medio": {
+   "num": 7,
+   "den": 8,
+   "nm": 0,
+   "fallos": [
+    "23.17-30.73: sis=video verdad=animada"
+   ]
+  },
+  "bn": {
+   "num": 8,
+   "den": 8,
+   "nm": 0,
+   "fallos": []
+  },
+  "tipo": {
+   "num": 7,
+   "den": 8,
+   "nm": 0,
+   "fallos": [
+    "23.17-30.73: sis=render_3d verdad=placa"
+   ]
+  },
+  "manos_desc": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "ap_R": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "ap_P": {
+   "num": 0,
+   "den": 2,
+   "nm": 0,
+   "fallos": [
+    "apertura sis 27.10 fundido: no existe en la verdad",
+    "apertura sis 27.10 fundido: no existe en la verdad"
+   ]
+  },
+  "ap_tipo": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "trans_P": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "trans_R": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "trans_tipo": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "overlays": {
+   "num": 0,
+   "den": 7,
+   "nm": 0,
+   "fallos": [
+    "0.00-3.10 cartel: el sistema no lo ve",
+    "3.10-5.53 cartel: el sistema no lo ve",
+    "5.53-8.70 cartel: el sistema no lo ve",
+    "8.70-11.87 cartel: el sistema no lo ve",
+    "11.87-15.03 cartel: el sistema no lo ve",
+    "15.03-19.10 cartel: el sistema no lo ve",
+    "19.10-23.17 cartel: el sistema no lo ve"
+   ]
+  },
+  "overlays_P": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "sub_estilo": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "sub_y": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "sub_fija": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "musica": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "estructura": {
+   "num": 0,
+   "den": 1,
+   "nm": 0,
+   "fallos": [
+    "broll_hasta_s: sis=30.87966 verdad=23.17"
+   ]
+  },
+  "formato": {
+   "num": 9,
+   "den": 9,
+   "nm": 0,
+   "fallos": []
+  }
+ },
+ "R71-G8": {
+  "cortes_R": {
+   "num": 4,
+   "den": 4,
+   "nm": 0,
+   "fallos": []
+  },
+  "cortes_P": {
+   "num": 4,
+   "den": 5,
+   "nm": 0,
+   "fallos": [
+    "corte sis 21.23: sin corte real +-0,25 s"
+   ]
+  },
+  "composicion": {
+   "num": 5,
+   "den": 5,
+   "nm": 0,
+   "fallos": []
+  },
+  "quien": {
+   "num": 4,
+   "den": 5,
+   "nm": 0,
+   "fallos": [
+    "7.23-17.30: sis=broll verdad=aroll"
+   ]
+  },
+  "costura": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "caja": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "medio": {
+   "num": 4,
+   "den": 5,
+   "nm": 0,
+   "fallos": [
+    "17.30-24.87: sis=video verdad=animada"
+   ]
+  },
+  "bn": {
+   "num": 5,
+   "den": 5,
+   "nm": 0,
+   "fallos": []
+  },
+  "tipo": {
+   "num": 4,
+   "den": 5,
+   "nm": 0,
+   "fallos": [
+    "17.30-24.87: sis=render_3d verdad=placa"
+   ]
+  },
+  "manos_desc": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "ap_R": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "ap_P": {
+   "num": 0,
+   "den": 2,
+   "nm": 0,
+   "fallos": [
+    "apertura sis 21.23 fundido: no existe en la verdad",
+    "apertura sis 21.23 fundido: no existe en la verdad"
+   ]
+  },
+  "ap_tipo": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "trans_P": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "trans_R": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "trans_tipo": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "overlays": {
+   "num": 0,
+   "den": 2,
+   "nm": 0,
+   "fallos": [
+    "0.00-7.10 cartel: el sistema no lo ve",
+    "7.23-17.30 cartel: el sistema no lo ve"
+   ]
+  },
+  "overlays_P": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "sub_estilo": {
+   "num": 0,
+   "den": 1,
+   "nm": 0,
+   "fallos": [
+    "subtitulo: sis=caja_blanca_texto_negro verdad=caja_blanca_redondeada_texto_negro_regular"
+   ]
+  },
+  "sub_y": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "sub_fija": {
+   "num": 0,
+   "den": 1,
+   "nm": 0,
+   "fallos": [
+    "subtitulo: sis=False verdad=True"
+   ]
+  },
+  "musica": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "estructura": {
+   "num": 0,
+   "den": 1,
+   "nm": 0,
+   "fallos": [
+    "broll_hasta_s: sis=25.005011 verdad=7.23"
+   ]
+  },
+  "formato": {
+   "num": 6,
+   "den": 6,
+   "nm": 0,
+   "fallos": []
+  }
+ },
+ "R71-G9": {
+  "cortes_R": {
+   "num": 7,
+   "den": 7,
+   "nm": 0,
+   "fallos": []
+  },
+  "cortes_P": {
+   "num": 7,
+   "den": 8,
+   "nm": 0,
+   "fallos": [
+    "corte sis 27.10: sin corte real +-0,25 s"
+   ]
+  },
+  "composicion": {
+   "num": 7,
+   "den": 8,
+   "nm": 0,
+   "fallos": [
+    "5.53-8.70: sis=full verdad=split_h"
+   ]
+  },
+  "quien": {
+   "num": 8,
+   "den": 8,
+   "nm": 0,
+   "fallos": []
+  },
+  "costura": {
+   "num": 0,
+   "den": 1,
+   "nm": 1,
+   "fallos": [
+    "5.53-8.70: no medido"
+   ]
+  },
+  "caja": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "medio": {
+   "num": 7,
+   "den": 8,
+   "nm": 0,
+   "fallos": [
+    "23.17-30.90: sis=video verdad=animada"
+   ]
+  },
+  "bn": {
+   "num": 8,
+   "den": 8,
+   "nm": 0,
+   "fallos": []
+  },
+  "tipo": {
+   "num": 6,
+   "den": 8,
+   "nm": 0,
+   "fallos": [
+    "5.53-8.70: sis=persona verdad=render_3d",
+    "23.17-30.90: sis=render_3d verdad=placa"
+   ]
+  },
+  "manos_desc": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "ap_R": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "ap_P": {
+   "num": 0,
+   "den": 2,
+   "nm": 0,
+   "fallos": [
+    "apertura sis 27.10 fundido: no existe en la verdad",
+    "apertura sis 27.10 fundido: no existe en la verdad"
+   ]
+  },
+  "ap_tipo": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "trans_P": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "trans_R": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "trans_tipo": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "overlays": {
+   "num": 0,
+   "den": 7,
+   "nm": 0,
+   "fallos": [
+    "0.00-3.10 cartel: el sistema no lo ve",
+    "3.10-5.53 cartel: el sistema no lo ve",
+    "5.53-8.70 cartel: el sistema no lo ve",
+    "8.70-11.87 cartel: el sistema no lo ve",
+    "11.87-15.03 cartel: el sistema no lo ve",
+    "15.03-19.10 cartel: el sistema no lo ve",
+    "19.10-23.17 cartel: el sistema no lo ve"
+   ]
+  },
+  "overlays_P": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "sub_estilo": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "sub_y": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "sub_fija": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "musica": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "estructura": {
+   "num": 0,
+   "den": 1,
+   "nm": 0,
+   "fallos": [
+    "broll_hasta_s: sis=30.87966 verdad=23.17"
+   ]
+  },
+  "formato": {
+   "num": 9,
+   "den": 9,
+   "nm": 0,
+   "fallos": []
+  }
+ },
+ "TOTAL": {
+  "cortes_R": {
+   "num": 22,
+   "den": 22,
+   "nm": 0
+  },
+  "cortes_P": {
+   "num": 22,
+   "den": 27,
+   "nm": 0
+  },
+  "composicion": {
+   "num": 24,
+   "den": 26,
+   "nm": 0
+  },
+  "quien": {
+   "num": 25,
+   "den": 26,
+   "nm": 0
+  },
+  "costura": {
+   "num": 0,
+   "den": 2,
+   "nm": 2
+  },
+  "caja": {
+   "num": 0,
+   "den": 0,
+   "nm": 0
+  },
+  "medio": {
+   "num": 22,
+   "den": 26,
+   "nm": 0
+  },
+  "bn": {
+   "num": 26,
+   "den": 26,
+   "nm": 0
+  },
+  "tipo": {
+   "num": 21,
+   "den": 26,
+   "nm": 0
+  },
+  "manos_desc": {
+   "num": 0,
+   "den": 0,
+   "nm": 0
+  },
+  "ap_R": {
+   "num": 0,
+   "den": 0,
+   "nm": 0
+  },
+  "ap_P": {
+   "num": 0,
+   "den": 10,
+   "nm": 0
+  },
+  "ap_tipo": {
+   "num": 0,
+   "den": 0,
+   "nm": 0
+  },
+  "trans_P": {
+   "num": 0,
+   "den": 0,
+   "nm": 0
+  },
+  "trans_R": {
+   "num": 0,
+   "den": 0,
+   "nm": 0
+  },
+  "trans_tipo": {
+   "num": 0,
+   "den": 0,
+   "nm": 0
+  },
+  "overlays": {
+   "num": 0,
+   "den": 18,
+   "nm": 0
+  },
+  "overlays_P": {
+   "num": 0,
+   "den": 0,
+   "nm": 0
+  },
+  "sub_estilo": {
+   "num": 0,
+   "den": 1,
+   "nm": 0
+  },
+  "sub_y": {
+   "num": 1,
+   "den": 1,
+   "nm": 0
+  },
+  "sub_fija": {
+   "num": 0,
+   "den": 1,
+   "nm": 0
+  },
+  "musica": {
+   "num": 0,
+   "den": 0,
+   "nm": 0
+  },
+  "estructura": {
+   "num": 0,
+   "den": 4,
+   "nm": 0
+  },
+  "formato": {
+   "num": 31,
+   "den": 31,
+   "nm": 0
+  }
+ }
+}

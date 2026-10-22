@@ -1,0 +1,144 @@
+{
+ "total": {
+  "quien": [
+   128,
+   128
+  ],
+  "comp": [
+   117,
+   128
+  ],
+  "comp_sin_full_aroll": [
+   0,
+   0
+  ]
+ },
+ "refs": {
+  "R68-jj1": {
+   "planos": 21,
+   "quien": [
+    21,
+    21
+   ],
+   "composicion": [
+    18,
+    21
+   ],
+   "aroll_refs": 15,
+   "aroll_dur": 16.9,
+   "fallos": [
+    "2.9-3.9 verdad=broll/split_h sis=broll/insert cov=0.147",
+    "56.1-61.1 verdad=broll/split_h sis=broll/insert cov=0.191",
+    "61.1-66.2 verdad=broll/apilado sis=broll/full cov=0.562"
+   ]
+  },
+  "R68-jj2": {
+   "planos": 9,
+   "quien": [
+    9,
+    9
+   ],
+   "composicion": [
+    8,
+    9
+   ],
+   "aroll_refs": 0,
+   "aroll_dur": 0.0,
+   "fallos": [
+    "0.0-0.8 verdad=broll/full sis=broll/split_v cov=None"
+   ]
+  },
+  "R68-jj3": {
+   "planos": 55,
+   "quien": [
+    55,
+    55
+   ],
+   "composicion": [
+    55,
+    55
+   ],
+   "aroll_refs": 0,
+   "aroll_dur": 3.8,
+   "fallos": []
+  },
+  "R68-jj4": {
+   "planos": 14,
+   "quien": [
+    14,
+    14
+   ],
+   "composicion": [
+    14,
+    14
+   ],
+   "aroll_refs": 0,
+   "aroll_dur": 0.0,
+   "fallos": []
+  },
+  "R68-jj5": {
+   "planos": 6,
+   "quien": [
+    6,
+    6
+   ],
+   "composicion": [
+    1,
+    6
+   ],
+   "aroll_refs": 3,
+   "aroll_dur": 85.2,
+   "fallos": [
+    "0.0-0.4 verdad=broll/pip sis=broll/full cov=0.731",
+    "0.4-1.0 verdad=broll/pip sis=broll/full cov=0.629",
+    "1.0-1.4 verdad=broll/pip sis=broll/full cov=0.763",
+    "1.4-2.0 verdad=broll/pip sis=broll/full cov=0.639",
+    "2.0-2.5 verdad=broll/pip sis=broll/full cov=0.829"
+   ]
+  },
+  "R68-jj6": {
+   "planos": 16,
+   "quien": [
+    16,
+    16
+   ],
+   "composicion": [
+    15,
+    16
+   ],
+   "aroll_refs": 18,
+   "aroll_dur": 131.9,
+   "fallos": [
+    "0.5-2.4 verdad=broll/insert sis=broll/split_h cov=0.208"
+   ]
+  },
+  "R68-jj7": {
+   "planos": 7,
+   "quien": [
+    7,
+    7
+   ],
+   "composicion": [
+    6,
+    7
+   ],
+   "aroll_refs": 0,
+   "aroll_dur": 0.0,
+   "fallos": [
+    "4.8-8.0 verdad=broll/split_h sis=broll/full cov=None"
+   ]
+  }
+ },
+ "confusion": {
+  "split_h->split_h": 8,
+  "split_h->insert": 2,
+  "insert->insert": 4,
+  "full->full": 104,
+  "apilado->full": 1,
+  "full->split_v": 1,
+  "split_v->split_v": 1,
+  "pip->full": 5,
+  "insert->split_h": 1,
+  "split_h->full": 1
+ }
+}

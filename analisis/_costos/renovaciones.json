@@ -1,0 +1,1452 @@
+{
+ "R64": {
+  "SISTEMA": {
+   "hilo": {
+    "pasos": 1151.3,
+    "tokens": 561502070.7,
+    "eq": 64245309.9,
+    "min": 339.7,
+    "directo": 561.5
+   },
+   "agentes": {
+    "pasos": 19.5,
+    "tokens": 2798283.5,
+    "eq": 481618.4,
+    "min": 4.2,
+    "directo": 4.5
+   }
+  },
+  "OTRO": {
+   "hilo": {
+    "pasos": 167.6,
+    "tokens": 59092449.6,
+    "eq": 10050496.1,
+    "min": 34.7,
+    "directo": 0.0
+   }
+  },
+  "GATES": {
+   "hilo": {
+    "pasos": 65.2,
+    "tokens": 27700529.1,
+    "eq": 3219742.7,
+    "min": 18.6,
+    "directo": 46.2
+   }
+  },
+  "REFERENCIAS": {
+   "hilo": {
+    "pasos": 61.1,
+    "tokens": 17585997.3,
+    "eq": 2143692.2,
+    "min": 24.9,
+    "directo": 25.6
+   },
+   "agentes": {
+    "pasos": 63.5,
+    "tokens": 9351774.5,
+    "eq": 1893479.0,
+    "min": 15.7,
+    "directo": 20.5
+   }
+  },
+  "DESCARGA": {
+   "hilo": {
+    "pasos": 10.2,
+    "tokens": 3514552.2,
+    "eq": 402068.3,
+    "min": 2.8,
+    "directo": 5.5
+   },
+   "agentes": {
+    "pasos": 1.0,
+    "tokens": 154122.0,
+    "eq": 21469.1,
+    "min": 0.1,
+    "directo": 0.5
+   }
+  },
+  "PDF": {
+   "hilo": {
+    "pasos": 62.0,
+    "tokens": 27461354.0,
+    "eq": 3009475.9,
+    "min": 10.0,
+    "directo": 27.8
+   },
+   "agentes": {
+    "pasos": 1.0,
+    "tokens": 113362.0,
+    "eq": 13974.3,
+    "min": 0.1,
+    "directo": 0.5
+   }
+  },
+  "EDICION": {
+   "hilo": {
+    "pasos": 1048.0,
+    "tokens": 379516792.3,
+    "eq": 44786970.9,
+    "min": 462.5,
+    "directo": 505.9
+   },
+   "agentes": {
+    "pasos": 399.0,
+    "tokens": 123348347.5,
+    "eq": 16651661.9,
+    "min": 117.8,
+    "directo": 342.5
+   }
+  },
+  "GUION": {
+   "hilo": {
+    "pasos": 121.9,
+    "tokens": 37381139.3,
+    "eq": 4593750.9,
+    "min": 24.7,
+    "directo": 34.4
+   },
+   "agentes": {
+    "pasos": 6.5,
+    "tokens": 1245126.5,
+    "eq": 140163.5,
+    "min": 1.2,
+    "directo": 1.0
+   }
+  },
+  "BLOQUES": {
+   "hilo": {
+    "pasos": 126.5,
+    "tokens": 58851699.0,
+    "eq": 6698645.4,
+    "min": 24.2,
+    "directo": 95.5
+   }
+  },
+  "_t0": "2026-09-19T22:16",
+  "_t1": "2026-09-30T23:24"
+ },
+ "R65": {
+  "SISTEMA": {
+   "hilo": {
+    "pasos": 619.1,
+    "tokens": 255488117.1,
+    "eq": 30374679.1,
+    "min": 169.6,
+    "directo": 302.7
+   },
+   "agentes": {
+    "pasos": 116.5,
+    "tokens": 25930551.0,
+    "eq": 3363999.8,
+    "min": 39.8,
+    "directo": 65.5
+   }
+  },
+  "OTRO": {
+   "hilo": {
+    "pasos": 165.9,
+    "tokens": 45297478.6,
+    "eq": 7771442.5,
+    "min": 30.9,
+    "directo": 0.0
+   }
+  },
+  "GATES": {
+   "hilo": {
+    "pasos": 83.3,
+    "tokens": 28096343.7,
+    "eq": 3313119.1,
+    "min": 19.4,
+    "directo": 57.2
+   }
+  },
+  "EDICION": {
+   "hilo": {
+    "pasos": 286.9,
+    "tokens": 80592529.3,
+    "eq": 10924968.2,
+    "min": 84.8,
+    "directo": 147.2
+   },
+   "agentes": {
+    "pasos": 3285.0,
+    "tokens": 722673400.7,
+    "eq": 87979135.0,
+    "min": 899.7,
+    "directo": 3128.5
+   }
+  },
+  "GUION": {
+   "hilo": {
+    "pasos": 34.0,
+    "tokens": 9559173.1,
+    "eq": 1252783.4,
+    "min": 5.6,
+    "directo": 21.5
+   },
+   "agentes": {
+    "pasos": 9.0,
+    "tokens": 1697538.0,
+    "eq": 195393.2,
+    "min": 1.5,
+    "directo": 3.5
+   }
+  },
+  "REFERENCIAS": {
+   "hilo": {
+    "pasos": 28.4,
+    "tokens": 8213181.3,
+    "eq": 979082.0,
+    "min": 6.1,
+    "directo": 13.1
+   },
+   "agentes": {
+    "pasos": 83.5,
+    "tokens": 13366599.5,
+    "eq": 2484350.7,
+    "min": 20.0,
+    "directo": 28.5
+   }
+  },
+  "DESCARGA": {
+   "hilo": {
+    "pasos": 12.2,
+    "tokens": 3411454.2,
+    "eq": 412742.5,
+    "min": 3.3,
+    "directo": 6.5
+   },
+   "agentes": {
+    "pasos": 1.0,
+    "tokens": 154122.0,
+    "eq": 21469.1,
+    "min": 0.1,
+    "directo": 0.5
+   }
+  },
+  "BLOQUES": {
+   "hilo": {
+    "pasos": 166.7,
+    "tokens": 56273853.3,
+    "eq": 6708288.1,
+    "min": 27.3,
+    "directo": 127.7
+   },
+   "agentes": {
+    "pasos": 3.5,
+    "tokens": 580517.0,
+    "eq": 66729.1,
+    "min": 0.3,
+    "directo": 3.0
+   }
+  },
+  "PDF": {
+   "hilo": {
+    "pasos": 74.2,
+    "tokens": 30691271.0,
+    "eq": 3436881.8,
+    "min": 12.4,
+    "directo": 35.9
+   },
+   "agentes": {
+    "pasos": 1.0,
+    "tokens": 113362.0,
+    "eq": 13974.3,
+    "min": 0.1,
+    "directo": 0.5
+   }
+  },
+  "_t0": "2026-09-19T22:16",
+  "_t1": "2026-09-30T23:24"
+ },
+ "R66": {
+  "REFERENCIAS": {
+   "hilo": {
+    "pasos": 36.4,
+    "tokens": 12358347.8,
+    "eq": 1519336.1,
+    "min": 17.7,
+    "directo": 26.1
+   },
+   "agentes": {
+    "pasos": 29.2,
+    "tokens": 3992850.8,
+    "eq": 753407.9,
+    "min": 16.3,
+    "directo": 11.8
+   }
+  },
+  "SISTEMA": {
+   "hilo": {
+    "pasos": 161.3,
+    "tokens": 57458279.0,
+    "eq": 6828072.4,
+    "min": 33.9,
+    "directo": 90.3
+   },
+   "agentes": {
+    "pasos": 159.4,
+    "tokens": 51144006.9,
+    "eq": 5595550.6,
+    "min": 72.1,
+    "directo": 97.8
+   }
+  },
+  "DESCARGA": {
+   "hilo": {
+    "pasos": 1.2,
+    "tokens": 265858.2,
+    "eq": 31540.2,
+    "min": 0.5,
+    "directo": 1.0
+   }
+  },
+  "PDF": {
+   "hilo": {
+    "pasos": 23.3,
+    "tokens": 8268772.5,
+    "eq": 968294.3,
+    "min": 4.2,
+    "directo": 17.1
+   },
+   "agentes": {
+    "pasos": 16.1,
+    "tokens": 3389084.2,
+    "eq": 409653.8,
+    "min": 4.8,
+    "directo": 11.1
+   }
+  },
+  "GATES": {
+   "hilo": {
+    "pasos": 41.8,
+    "tokens": 15361976.0,
+    "eq": 1790143.9,
+    "min": 8.2,
+    "directo": 34.6
+   },
+   "agentes": {
+    "pasos": 6.0,
+    "tokens": 1447482.5,
+    "eq": 304466.3,
+    "min": 0.6,
+    "directo": 5.0
+   }
+  },
+  "GUION": {
+   "hilo": {
+    "pasos": 31.4,
+    "tokens": 9766003.5,
+    "eq": 1212174.1,
+    "min": 6.3,
+    "directo": 21.0
+   },
+   "agentes": {
+    "pasos": 5.5,
+    "tokens": 1598324.2,
+    "eq": 192477.5,
+    "min": 1.8,
+    "directo": 4.2
+   }
+  },
+  "BLOQUES": {
+   "hilo": {
+    "pasos": 47.0,
+    "tokens": 18906700.0,
+    "eq": 2198601.3,
+    "min": 8.2,
+    "directo": 41.5
+   },
+   "agentes": {
+    "pasos": 12.5,
+    "tokens": 3301245.5,
+    "eq": 361255.4,
+    "min": 2.1,
+    "directo": 8.5
+   }
+  },
+  "EDICION": {
+   "hilo": {
+    "pasos": 121.2,
+    "tokens": 28782380.0,
+    "eq": 3657538.9,
+    "min": 22.5,
+    "directo": 57.9
+   },
+   "agentes": {
+    "pasos": 1986.2,
+    "tokens": 453530464.2,
+    "eq": 57560613.0,
+    "min": 638.8,
+    "directo": 1907.1
+   }
+  },
+  "OTRO": {
+   "hilo": {
+    "pasos": 24.2,
+    "tokens": 7210404.5,
+    "eq": 997679.9,
+    "min": 3.0,
+    "directo": 0.0
+   }
+  },
+  "_t0": "2026-09-20T18:00",
+  "_t1": "2026-09-30T22:02"
+ },
+ "R67": {
+  "REFERENCIAS": {
+   "hilo": {
+    "pasos": 27.4,
+    "tokens": 9174026.2,
+    "eq": 1100400.8,
+    "min": 23.8,
+    "directo": 16.2
+   },
+   "agentes": {
+    "pasos": 58.2,
+    "tokens": 8750955.8,
+    "eq": 1223415.7,
+    "min": 25.9,
+    "directo": 33.8
+   }
+  },
+  "SISTEMA": {
+   "hilo": {
+    "pasos": 174.5,
+    "tokens": 65512392.5,
+    "eq": 7815913.4,
+    "min": 41.8,
+    "directo": 96.8
+   },
+   "agentes": {
+    "pasos": 94.4,
+    "tokens": 21158034.4,
+    "eq": 2391216.4,
+    "min": 35.9,
+    "directo": 52.7
+   }
+  },
+  "DESCARGA": {
+   "hilo": {
+    "pasos": 2.2,
+    "tokens": 383569.2,
+    "eq": 46863.2,
+    "min": 0.5,
+    "directo": 2.0
+   }
+  },
+  "PDF": {
+   "hilo": {
+    "pasos": 28.7,
+    "tokens": 10280938.0,
+    "eq": 1172903.6,
+    "min": 4.4,
+    "directo": 22.4
+   },
+   "agentes": {
+    "pasos": 30.1,
+    "tokens": 6309481.2,
+    "eq": 719870.4,
+    "min": 6.3,
+    "directo": 18.1
+   }
+  },
+  "GATES": {
+   "hilo": {
+    "pasos": 51.1,
+    "tokens": 23076099.9,
+    "eq": 2691547.7,
+    "min": 12.4,
+    "directo": 44.5
+   },
+   "agentes": {
+    "pasos": 19.0,
+    "tokens": 4230790.5,
+    "eq": 612084.6,
+    "min": 3.5,
+    "directo": 16.0
+   }
+  },
+  "OTRO": {
+   "hilo": {
+    "pasos": 21.0,
+    "tokens": 8125604.5,
+    "eq": 1069439.0,
+    "min": 3.9,
+    "directo": 0.0
+   }
+  },
+  "GUION": {
+   "hilo": {
+    "pasos": 19.4,
+    "tokens": 5689627.4,
+    "eq": 811054.1,
+    "min": 3.9,
+    "directo": 14.4
+   },
+   "agentes": {
+    "pasos": 7.0,
+    "tokens": 1315850.7,
+    "eq": 166849.1,
+    "min": 2.4,
+    "directo": 4.7
+   }
+  },
+  "BLOQUES": {
+   "hilo": {
+    "pasos": 37.2,
+    "tokens": 14587565.8,
+    "eq": 1668603.3,
+    "min": 6.2,
+    "directo": 32.7
+   },
+   "agentes": {
+    "pasos": 34.0,
+    "tokens": 5855886.5,
+    "eq": 690078.2,
+    "min": 6.5,
+    "directo": 25.5
+   }
+  },
+  "EDICION": {
+   "hilo": {
+    "pasos": 144.5,
+    "tokens": 38808990.2,
+    "eq": 4722622.7,
+    "min": 27.0,
+    "directo": 75.4
+   },
+   "agentes": {
+    "pasos": 1804.3,
+    "tokens": 436303431.1,
+    "eq": 54005435.3,
+    "min": 571.2,
+    "directo": 1762.1
+   }
+  },
+  "_t0": "2026-09-26T14:57",
+  "_t1": "2026-09-30T23:23"
+ },
+ "R68": {
+  "BLOQUES": {
+   "hilo": {
+    "pasos": 58.2,
+    "tokens": 13902856.3,
+    "eq": 1806790.4,
+    "min": 7.0,
+    "directo": 45.2
+   },
+   "agentes": {
+    "pasos": 20.5,
+    "tokens": 3015114.0,
+    "eq": 432086.3,
+    "min": 8.7,
+    "directo": 13.5
+   }
+  },
+  "GUION": {
+   "hilo": {
+    "pasos": 12.3,
+    "tokens": 1993261.8,
+    "eq": 316969.8,
+    "min": 1.4,
+    "directo": 6.5
+   }
+  },
+  "PDF": {
+   "hilo": {
+    "pasos": 35.8,
+    "tokens": 11756330.0,
+    "eq": 1401769.5,
+    "min": 5.8,
+    "directo": 22.8
+   },
+   "agentes": {
+    "pasos": 5.2,
+    "tokens": 637073.8,
+    "eq": 92984.9,
+    "min": 0.5,
+    "directo": 4.2
+   }
+  },
+  "REFERENCIAS": {
+   "hilo": {
+    "pasos": 152.6,
+    "tokens": 39052932.9,
+    "eq": 5017116.0,
+    "min": 92.8,
+    "directo": 108.9
+   },
+   "agentes": {
+    "pasos": 103.8,
+    "tokens": 12485094.8,
+    "eq": 2728126.3,
+    "min": 51.2,
+    "directo": 62.2
+   }
+  },
+  "GATES": {
+   "hilo": {
+    "pasos": 40.1,
+    "tokens": 12865855.8,
+    "eq": 1577154.6,
+    "min": 7.9,
+    "directo": 32.6
+   },
+   "agentes": {
+    "pasos": 20.5,
+    "tokens": 4295216.5,
+    "eq": 480575.3,
+    "min": 2.0,
+    "directo": 19.0
+   }
+  },
+  "EDICION": {
+   "hilo": {
+    "pasos": 133.8,
+    "tokens": 30176359.6,
+    "eq": 4271275.9,
+    "min": 60.0,
+    "directo": 94.7
+   },
+   "agentes": {
+    "pasos": 175.9,
+    "tokens": 23949124.2,
+    "eq": 3468108.1,
+    "min": 82.8,
+    "directo": 175.9
+   }
+  },
+  "SISTEMA": {
+   "hilo": {
+    "pasos": 316.2,
+    "tokens": 89977714.6,
+    "eq": 11663787.3,
+    "min": 121.8,
+    "directo": 174.7
+   },
+   "agentes": {
+    "pasos": 21.2,
+    "tokens": 2752733.8,
+    "eq": 408828.6,
+    "min": 7.8,
+    "directo": 9.2
+   }
+  },
+  "OTRO": {
+   "hilo": {
+    "pasos": 30.0,
+    "tokens": 7600507.5,
+    "eq": 956853.8,
+    "min": 5.4,
+    "directo": 0.0
+   }
+  },
+  "DESCARGA": {
+   "hilo": {
+    "pasos": 15.0,
+    "tokens": 5383824.0,
+    "eq": 755022.1,
+    "min": 4.5,
+    "directo": 15.0
+   },
+   "agentes": {
+    "pasos": 16.0,
+    "tokens": 2958413.0,
+    "eq": 359166.6,
+    "min": 5.8,
+    "directo": 16.0
+   }
+  },
+  "_t0": "2026-09-28T16:00",
+  "_t1": "2026-10-02T01:42"
+ },
+ "R69": {
+  "BLOQUES": {
+   "hilo": {
+    "pasos": 3.5,
+    "tokens": 694570.0,
+    "eq": 81747.7,
+    "min": 0.3,
+    "directo": 1.5
+   },
+   "agentes": {
+    "pasos": 2.5,
+    "tokens": 377705.0,
+    "eq": 65559.3,
+    "min": 0.1,
+    "directo": 2.5
+   }
+  },
+  "GUION": {
+   "hilo": {
+    "pasos": 5.0,
+    "tokens": 810638.5,
+    "eq": 152249.7,
+    "min": 0.7,
+    "directo": 2.5
+   }
+  },
+  "PDF": {
+   "hilo": {
+    "pasos": 20.5,
+    "tokens": 6082673.5,
+    "eq": 679262.1,
+    "min": 2.1,
+    "directo": 11.0
+   },
+   "agentes": {
+    "pasos": 1.2,
+    "tokens": 145138.8,
+    "eq": 18498.8,
+    "min": 0.2,
+    "directo": 1.2
+   }
+  },
+  "REFERENCIAS": {
+   "hilo": {
+    "pasos": 20.0,
+    "tokens": 5587361.0,
+    "eq": 669591.7,
+    "min": 6.5,
+    "directo": 16.7
+   },
+   "agentes": {
+    "pasos": 16.8,
+    "tokens": 1747896.8,
+    "eq": 374324.2,
+    "min": 6.1,
+    "directo": 11.2
+   }
+  },
+  "GATES": {
+   "hilo": {
+    "pasos": 6.3,
+    "tokens": 1486068.7,
+    "eq": 198220.4,
+    "min": 1.4,
+    "directo": 4.3
+   },
+   "agentes": {
+    "pasos": 5.5,
+    "tokens": 1140593.5,
+    "eq": 129047.9,
+    "min": 0.6,
+    "directo": 5.0
+   }
+  },
+  "OTRO": {
+   "hilo": {
+    "pasos": 3.5,
+    "tokens": 572763.0,
+    "eq": 100808.1,
+    "min": 0.2,
+    "directo": 0.0
+   }
+  },
+  "SISTEMA": {
+   "hilo": {
+    "pasos": 14.4,
+    "tokens": 4899536.2,
+    "eq": 572250.5,
+    "min": 2.1,
+    "directo": 10.7
+   },
+   "agentes": {
+    "pasos": 15.2,
+    "tokens": 1735594.8,
+    "eq": 289597.4,
+    "min": 3.8,
+    "directo": 3.2
+   }
+  },
+  "EDICION": {
+   "hilo": {
+    "pasos": 1.0,
+    "tokens": 269495.3,
+    "eq": 32420.1,
+    "min": 0.1,
+    "directo": 0.3
+   },
+   "agentes": {
+    "pasos": 0.2,
+    "tokens": 32320.2,
+    "eq": 3457.2,
+    "min": 0.2,
+    "directo": 0.2
+   }
+  },
+  "DESCARGA": {
+   "agentes": {
+    "pasos": 7.0,
+    "tokens": 1165077.0,
+    "eq": 156487.5,
+    "min": 4.3,
+    "directo": 7.0
+   }
+  },
+  "_t0": "2026-09-28T16:00",
+  "_t1": "2026-10-01T00:57"
+ },
+ "R70": {
+  "REFERENCIAS": {
+   "hilo": {
+    "pasos": 26.3,
+    "tokens": 10179593.5,
+    "eq": 1433997.7,
+    "min": 9.3,
+    "directo": 18.4
+   },
+   "agentes": {
+    "pasos": 120.2,
+    "tokens": 17388097.7,
+    "eq": 4094158.6,
+    "min": 148.5,
+    "directo": 72.0
+   }
+  },
+  "OTRO": {
+   "hilo": {
+    "pasos": 15.8,
+    "tokens": 9132673.2,
+    "eq": 1000108.2,
+    "min": 4.2,
+    "directo": 0.0
+   }
+  },
+  "SISTEMA": {
+   "hilo": {
+    "pasos": 17.4,
+    "tokens": 5819791.9,
+    "eq": 939495.6,
+    "min": 4.0,
+    "directo": 8.8
+   },
+   "agentes": {
+    "pasos": 67.8,
+    "tokens": 15387465.8,
+    "eq": 2541077.2,
+    "min": 43.3,
+    "directo": 30.2
+   }
+  },
+  "EDICION": {
+   "hilo": {
+    "pasos": 2.1,
+    "tokens": 1548504.3,
+    "eq": 407751.7,
+    "min": 1.7,
+    "directo": 1.3
+   },
+   "agentes": {
+    "pasos": 14.3,
+    "tokens": 2596761.3,
+    "eq": 440474.2,
+    "min": 5.6,
+    "directo": 11.0
+   }
+  },
+  "BLOQUES": {
+   "hilo": {
+    "pasos": 7.8,
+    "tokens": 2836992.5,
+    "eq": 328445.3,
+    "min": 0.9,
+    "directo": 6.8
+   },
+   "agentes": {
+    "pasos": 0.5,
+    "tokens": 146031.2,
+    "eq": 16425.8,
+    "min": 0.4,
+    "directo": 0.2
+   }
+  },
+  "DESCARGA": {
+   "hilo": {
+    "pasos": 5.7,
+    "tokens": 1605390.7,
+    "eq": 325591.3,
+    "min": 3.5,
+    "directo": 5.7
+   }
+  },
+  "GATES": {
+   "hilo": {
+    "pasos": 16.8,
+    "tokens": 5578741.8,
+    "eq": 652624.3,
+    "min": 2.5,
+    "directo": 16.2
+   }
+  },
+  "PDF": {
+   "hilo": {
+    "pasos": 3.5,
+    "tokens": 1453688.0,
+    "eq": 162234.1,
+    "min": 0.4,
+    "directo": 3.0
+   }
+  },
+  "_t0": "2026-10-01T20:01",
+  "_t1": "2026-10-03T18:31"
+ },
+ "R71": {
+  "REFERENCIAS": {
+   "hilo": {
+    "pasos": 40.0,
+    "tokens": 14358924.8,
+    "eq": 2661020.5,
+    "min": 17.3,
+    "directo": 29.2
+   },
+   "agentes": {
+    "pasos": 88.0,
+    "tokens": 13993661.0,
+    "eq": 3210229.4,
+    "min": 108.1,
+    "directo": 46.0
+   }
+  },
+  "OTRO": {
+   "hilo": {
+    "pasos": 5.5,
+    "tokens": 4499849.2,
+    "eq": 483546.6,
+    "min": 1.0,
+    "directo": 0.0
+   }
+  },
+  "SISTEMA": {
+   "hilo": {
+    "pasos": 9.8,
+    "tokens": 4629978.4,
+    "eq": 740136.1,
+    "min": 12.9,
+    "directo": 5.7
+   },
+   "agentes": {
+    "pasos": 67.8,
+    "tokens": 15387465.8,
+    "eq": 2541077.2,
+    "min": 43.3,
+    "directo": 30.2
+   }
+  },
+  "EDICION": {
+   "hilo": {
+    "pasos": 1.8,
+    "tokens": 1359994.0,
+    "eq": 375739.1,
+    "min": 1.3,
+    "directo": 1.0
+   },
+   "agentes": {
+    "pasos": 12.2,
+    "tokens": 2413453.0,
+    "eq": 390892.6,
+    "min": 5.5,
+    "directo": 9.0
+   }
+  },
+  "BLOQUES": {
+   "hilo": {
+    "pasos": 9.8,
+    "tokens": 2603298.5,
+    "eq": 324924.6,
+    "min": 1.7,
+    "directo": 5.8
+   },
+   "agentes": {
+    "pasos": 0.5,
+    "tokens": 146031.2,
+    "eq": 16425.8,
+    "min": 0.4,
+    "directo": 0.2
+   }
+  },
+  "GATES": {
+   "hilo": {
+    "pasos": 9.5,
+    "tokens": 3269212.5,
+    "eq": 409172.6,
+    "min": 1.8,
+    "directo": 8.0
+   }
+  },
+  "DESCARGA": {
+   "hilo": {
+    "pasos": 2.7,
+    "tokens": 724187.7,
+    "eq": 107977.8,
+    "min": 0.9,
+    "directo": 2.7
+   }
+  },
+  "PDF": {
+   "hilo": {
+    "pasos": 3.5,
+    "tokens": 1453688.0,
+    "eq": 162234.1,
+    "min": 0.4,
+    "directo": 3.0
+   }
+  },
+  "_t0": "2026-10-02T13:43",
+  "_t1": "2026-10-03T18:31"
+ },
+ "R72": {
+  "REFERENCIAS": {
+   "hilo": {
+    "pasos": 27.1,
+    "tokens": 5229627.6,
+    "eq": 774285.9,
+    "min": 9.8,
+    "directo": 21.6
+   }
+  },
+  "DESCARGA": {
+   "hilo": {
+    "pasos": 20.7,
+    "tokens": 5712659.7,
+    "eq": 849714.6,
+    "min": 7.4,
+    "directo": 8.8
+   }
+  },
+  "BLOQUES": {
+   "hilo": {
+    "pasos": 7.5,
+    "tokens": 2265302.5,
+    "eq": 276952.4,
+    "min": 1.0,
+    "directo": 7.5
+   }
+  },
+  "GATES": {
+   "hilo": {
+    "pasos": 18.5,
+    "tokens": 5628345.0,
+    "eq": 679252.8,
+    "min": 3.1,
+    "directo": 17.5
+   }
+  },
+  "GUION": {
+   "hilo": {
+    "pasos": 1.5,
+    "tokens": 447917.0,
+    "eq": 67177.4,
+    "min": 0.3,
+    "directo": 1.5
+   }
+  },
+  "PDF": {
+   "hilo": {
+    "pasos": 13.2,
+    "tokens": 4765115.8,
+    "eq": 538178.1,
+    "min": 1.6,
+    "directo": 5.0
+   }
+  },
+  "SISTEMA": {
+   "hilo": {
+    "pasos": 27.5,
+    "tokens": 9036961.5,
+    "eq": 1109035.0,
+    "min": 15.9,
+    "directo": 8.5
+   }
+  },
+  "EDICION": {
+   "hilo": {
+    "pasos": 38.9,
+    "tokens": 11458867.4,
+    "eq": 1333328.4,
+    "min": 21.1,
+    "directo": 9.3
+   },
+   "agentes": {
+    "pasos": 52.8,
+    "tokens": 10494017.8,
+    "eq": 1284819.5,
+    "min": 33.9,
+    "directo": 52.8
+   }
+  },
+  "OTRO": {
+   "hilo": {
+    "pasos": 14.0,
+    "tokens": 4959496.3,
+    "eq": 653577.1,
+    "min": 3.5,
+    "directo": 0.0
+   }
+  },
+  "_t0": "2026-10-04T22:24",
+  "_t1": "2026-10-05T23:49"
+ },
+ "R74": {
+  "SISTEMA": {
+   "hilo": {
+    "pasos": 79.7,
+    "tokens": 17512488.6,
+    "eq": 2305054.4,
+    "min": 15.8,
+    "directo": 47.6
+   },
+   "agentes": {
+    "pasos": 1.0,
+    "tokens": 133334.0,
+    "eq": 16683.8,
+    "min": 0.1,
+    "directo": 0.5
+   }
+  },
+  "OTRO": {
+   "hilo": {
+    "pasos": 20.2,
+    "tokens": 2700815.2,
+    "eq": 538266.8,
+    "min": 4.5,
+    "directo": 0.0
+   }
+  },
+  "EDICION": {
+   "hilo": {
+    "pasos": 17.2,
+    "tokens": 2671154.0,
+    "eq": 632965.6,
+    "min": 4.5,
+    "directo": 5.5
+   },
+   "agentes": {
+    "pasos": 16.0,
+    "tokens": 2307918.5,
+    "eq": 321330.3,
+    "min": 2.6,
+    "directo": 16.0
+   }
+  },
+  "DESCARGA": {
+   "hilo": {
+    "pasos": 16.8,
+    "tokens": 5687002.8,
+    "eq": 662458.2,
+    "min": 1.8,
+    "directo": 14.2
+   },
+   "agentes": {
+    "pasos": 23.0,
+    "tokens": 3534321.5,
+    "eq": 817308.3,
+    "min": 13.1,
+    "directo": 19.0
+   }
+  },
+  "REFERENCIAS": {
+   "hilo": {
+    "pasos": 73.1,
+    "tokens": 18596626.8,
+    "eq": 2495091.8,
+    "min": 17.0,
+    "directo": 52.9
+   },
+   "agentes": {
+    "pasos": 27.0,
+    "tokens": 3403142.0,
+    "eq": 721008.7,
+    "min": 6.8,
+    "directo": 22.0
+   }
+  },
+  "GUION": {
+   "hilo": {
+    "pasos": 12.5,
+    "tokens": 4160654.5,
+    "eq": 477360.7,
+    "min": 1.4,
+    "directo": 10.0
+   }
+  },
+  "BLOQUES": {
+   "hilo": {
+    "pasos": 53.5,
+    "tokens": 12272508.0,
+    "eq": 1522629.4,
+    "min": 5.5,
+    "directo": 42.0
+   }
+  },
+  "GATES": {
+   "hilo": {
+    "pasos": 55.1,
+    "tokens": 15398072.9,
+    "eq": 1832930.3,
+    "min": 6.9,
+    "directo": 40.1
+   },
+   "agentes": {
+    "pasos": 0.5,
+    "tokens": 54713.0,
+    "eq": 7444.1,
+    "min": 0.3,
+    "directo": 0.5
+   }
+  },
+  "PDF": {
+   "hilo": {
+    "pasos": 21.0,
+    "tokens": 3536031.5,
+    "eq": 427231.2,
+    "min": 2.1,
+    "directo": 10.0
+   }
+  },
+  "_t0": "2026-10-06T21:04",
+  "_t1": "2026-10-09T20:29"
+ },
+ "R75": {
+  "REFERENCIAS": {
+   "hilo": {
+    "pasos": 43.4,
+    "tokens": 11022294.2,
+    "eq": 1363549.8,
+    "min": 18.1,
+    "directo": 22.4
+   },
+   "agentes": {
+    "pasos": 13.0,
+    "tokens": 1557051.0,
+    "eq": 346876.0,
+    "min": 3.4,
+    "directo": 12.5
+   }
+  },
+  "DESCARGA": {
+   "hilo": {
+    "pasos": 13.3,
+    "tokens": 3810626.0,
+    "eq": 453072.2,
+    "min": 1.2,
+    "directo": 11.3
+   },
+   "agentes": {
+    "pasos": 8.5,
+    "tokens": 1100198.0,
+    "eq": 344813.2,
+    "min": 3.6,
+    "directo": 8.0
+   }
+  },
+  "SISTEMA": {
+   "hilo": {
+    "pasos": 14.7,
+    "tokens": 3207997.8,
+    "eq": 407351.6,
+    "min": 2.7,
+    "directo": 8.8
+   },
+   "agentes": {
+    "pasos": 1.0,
+    "tokens": 133334.0,
+    "eq": 16683.8,
+    "min": 0.1,
+    "directo": 0.5
+   }
+  },
+  "BLOQUES": {
+   "hilo": {
+    "pasos": 12.0,
+    "tokens": 3917030.0,
+    "eq": 434481.5,
+    "min": 1.0,
+    "directo": 12.0
+   }
+  },
+  "GUION": {
+   "hilo": {
+    "pasos": 3.5,
+    "tokens": 1009016.5,
+    "eq": 117730.2,
+    "min": 0.4,
+    "directo": 2.0
+   }
+  },
+  "GATES": {
+   "hilo": {
+    "pasos": 16.1,
+    "tokens": 5270220.4,
+    "eq": 602736.1,
+    "min": 2.2,
+    "directo": 15.1
+   }
+  },
+  "OTRO": {
+   "hilo": {
+    "pasos": 1.0,
+    "tokens": 286525.0,
+    "eq": 31525.0,
+    "min": 0.0,
+    "directo": 0.0
+   }
+  },
+  "PDF": {
+   "hilo": {
+    "pasos": 8.0,
+    "tokens": 2950789.0,
+    "eq": 319183.8,
+    "min": 0.6,
+    "directo": 8.0
+   }
+  },
+  "EDICION": {
+   "agentes": {
+    "pasos": 40.0,
+    "tokens": 5365401.5,
+    "eq": 789955.7,
+    "min": 7.5,
+    "directo": 40.0
+   }
+  },
+  "_t0": "2026-10-07T13:33",
+  "_t1": "2026-10-07T16:24"
+ },
+ "H29": {
+  "OTRO": {
+   "hilo": {
+    "pasos": 9.6,
+    "tokens": 2087146.1,
+    "eq": 239024.3,
+    "min": 1.5,
+    "directo": 0.0
+   },
+   "agentes": {
+    "pasos": 2.8,
+    "tokens": 307255.0,
+    "eq": 48549.0,
+    "min": 0.3,
+    "directo": 0.0
+   }
+  },
+  "GUION": {
+   "hilo": {
+    "pasos": 5.0,
+    "tokens": 647788.3,
+    "eq": 151607.8,
+    "min": 2.3,
+    "directo": 1.0
+   },
+   "agentes": {
+    "pasos": 18.2,
+    "tokens": 2466665.5,
+    "eq": 316203.0,
+    "min": 2.6,
+    "directo": 11.2
+   }
+  },
+  "SISTEMA": {
+   "hilo": {
+    "pasos": 17.4,
+    "tokens": 4568373.4,
+    "eq": 564087.3,
+    "min": 3.4,
+    "directo": 6.5
+   },
+   "agentes": {
+    "pasos": 41.2,
+    "tokens": 5903308.2,
+    "eq": 688854.1,
+    "min": 7.4,
+    "directo": 21.0
+   }
+  },
+  "REFERENCIAS": {
+   "hilo": {
+    "pasos": 29.2,
+    "tokens": 8059702.2,
+    "eq": 979767.9,
+    "min": 7.8,
+    "directo": 12.6
+   },
+   "agentes": {
+    "pasos": 34.5,
+    "tokens": 4158876.2,
+    "eq": 751555.8,
+    "min": 13.0,
+    "directo": 28.8
+   }
+  },
+  "EDICION": {
+   "hilo": {
+    "pasos": 8.6,
+    "tokens": 2142688.5,
+    "eq": 336907.4,
+    "min": 2.0,
+    "directo": 1.9
+   },
+   "agentes": {
+    "pasos": 5.5,
+    "tokens": 859912.5,
+    "eq": 189317.6,
+    "min": 0.8,
+    "directo": 3.0
+   }
+  },
+  "DESCARGA": {
+   "hilo": {
+    "pasos": 1.0,
+    "tokens": 177534.5,
+    "eq": 26631.6,
+    "min": 0.2,
+    "directo": 0.5
+   },
+   "agentes": {
+    "pasos": 25.5,
+    "tokens": 3031732.5,
+    "eq": 616522.9,
+    "min": 8.9,
+    "directo": 17.5
+   }
+  },
+  "GATES": {
+   "hilo": {
+    "pasos": 2.0,
+    "tokens": 294987.5,
+    "eq": 39847.9,
+    "min": 0.3,
+    "directo": 0.2
+   },
+   "agentes": {
+    "pasos": 14.8,
+    "tokens": 2659494.0,
+    "eq": 336779.5,
+    "min": 1.2,
+    "directo": 10.8
+   }
+  },
+  "BLOQUES": {
+   "agentes": {
+    "pasos": 6.0,
+    "tokens": 1396104.0,
+    "eq": 160042.1,
+    "min": 0.9,
+    "directo": 4.0
+   }
+  },
+  "PDF": {
+   "agentes": {
+    "pasos": 7.8,
+    "tokens": 1491193.5,
+    "eq": 163423.4,
+    "min": 0.9,
+    "directo": 5.5
+   }
+  },
+  "_t0": "2026-10-14T22:30",
+  "_t1": "2026-10-16T17:22"
+ }
+}

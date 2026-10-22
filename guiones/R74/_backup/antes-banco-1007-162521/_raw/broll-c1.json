@@ -1,0 +1,62 @@
+[
+ {
+  "id": "c1-P06-VASO-3D",
+  "titulo": "render 3d: vaso sanguíneo del oído con poca sangre",
+  "para": "c1 [PRODUCTO 2/8]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d ultrarrealista: interior de un vaso sanguíneo del oído con pocos glóbulos rojos que pasan lentos, paredes rosadas, luz tenue. no text.",
+  "veo": "Slow push-in. A few red blood cells drift slowly through the narrow vessel. No dialogue.",
+  "nota": "t1 plano 6 · 75,2-76,9 s · pantalla completa · VIDEO. Frase: «ese riego baja… si la sangre no llega bien»."
+ },
+ {
+  "id": "c1-P08-ESFERAS-3D",
+  "titulo": "render 3d: esferas de colores con estelas de luz",
+  "para": "c1 [PRODUCTO 3/8]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: cuatro esferas luminosas de colores (azul, violeta, dorado, celeste) flotando con estelas de luz curvas sobre fondo oscuro. no text.",
+  "veo": "Slow push-in. The glowing spheres drift while light trails curve around them. No dialogue.",
+  "nota": "t1 plano 8 · 86,8-89,8 s · pantalla completa · VIDEO. Frase: «Con varios activos juntos, y cada uno hace lo suyo»."
+ },
+ {
+  "id": "c1-P09-NUCLEO-DORADO-3D",
+  "titulo": "render 3d: siete esferas de luz convergen en un núcleo dorado",
+  "para": "c1 [PRODUCTO 7/8]",
+  "org": "madre",
+  "estilo": "3D GOLDEN",
+  "nanobanana": "Render 3d: siete esferas de luz convergen en un núcleo cristalino dorado con anillos concéntricos luminosos, partículas azules y violetas, fondo oscuro. no text.",
+  "veo": "Slow push-in. Seven light spheres converge into the golden crystal core while the rings pulse outward. No dialogue.",
+  "nota": "t1 plano 9 · 89,8-92,6 s · pantalla completa · VIDEO. Frase: «junta los siete activos en un gotero». Para «debajo de la lengua» puede ir además el 3D sublingual del banco (sublingual/)."
+ },
+ {
+  "id": "c1-P12-HOMBRE-FRASCO-VENTANA",
+  "titulo": "selfie de hombre canoso con lentes y el frasco Mentra",
+  "para": "c1 [PRODUCTO + PRUEBA SOCIAL]",
+  "org": "madre",
+  "estilo": "SELFIE",
+  "nanobanana": "ugc, iphone shot. Selfie: hombre argentino 55 años, de pie, canoso, lentes, mira a cámara, sostiene el frasco de gotero Mentra a media altura del pecho, serio; llena medio cuadro. Living luminoso con ventana.",
+  "veo": "Static camera. He holds the dropper bottle steady toward the lens and gives a slight nod. No dialogue.",
+  "nota": "t1 plano 12 · 131,4-132,4 s · pantalla completa · VIDEO (persona de otra edad que el médico: no es el médico). Frase: «más de 5.000 personas en Argentina»."
+ },
+ {
+  "id": "c1-P13-HOMBRE-FRASCO-COCINA",
+  "titulo": "selfie de hombre de barba con el frasco, ojos cerrados",
+  "para": "c1 [PRODUCTO + PRUEBA SOCIAL]",
+  "org": "madre",
+  "estilo": "SELFIE",
+  "nanobanana": "ugc, iphone shot. Selfie: hombre argentino 50 años, pelo despeinado, barba corta, sentado en una cocina, sostiene el frasco de gotero Mentra a la altura del pecho, ojos cerrados, no mira a cámara, sereno.",
+  "veo": "Static camera. He lifts the dropper bottle slightly, eyes closed, calm. No dialogue.",
+  "nota": "t1 plano 13 · 132,4-133,3 s · pantalla completa · VIDEO. Frase: «ya lo usan». Cocina con heladera al fondo."
+ },
+ {
+  "id": "c1-P14-HOMBRE-FRASCO-LADRILLO",
+  "titulo": "selfie de hombre de camisa azul, el frasco tapa media cara",
+  "para": "c1 [PRODUCTO + PRUEBA SOCIAL]",
+  "org": "madre",
+  "estilo": "SELFIE",
+  "nanobanana": "ugc, iphone shot. Selfie: hombre argentino 45 años, de pie, barba oscura, camisa azul, mira a cámara; el frasco de gotero Mentra tapa la mitad de su cara. Living con pared de ladrillo, luz de día.",
+  "veo": "Static camera. He holds the dropper bottle beside his face and looks into the lens. No dialogue.",
+  "nota": "t1 plano 14 · 133,3-134,0 s · pantalla completa · VIDEO. Frase: «para bajar el zumbido». En la ref es un patio con ladrillo: acá puertas adentro."
+ }
+]

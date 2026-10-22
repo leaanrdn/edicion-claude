@@ -1,0 +1,4620 @@
+{
+ "serie": "R68",
+ "analistas": {
+  "L:gemma_26b": "L",
+  "L:gemma_e4b": "L",
+  "L:qwen25vl": "L",
+  "L:qwen3vl8b": "L",
+  "banco_A_bn_hsv": "D",
+  "banco_A_estilo": "D",
+  "banco_A_estilo_windows": "D",
+  "banco_A_medio_diff": "D",
+  "banco_B_geometria": "D",
+  "detector_cortes_B": "D",
+  "gemini_2a_lectura": "G",
+  "gemini_piloto": "G",
+  "habla_boca": "D",
+  "ocr_texto": "D",
+  "paso_A_ocr_sub": "D",
+  "paso_E_movimiento": "D",
+  "paso_E_ocr_sub": "D",
+  "persona_mediapipe": "D",
+  "persona_yolo": "D",
+  "transiciones_B": "D"
+ },
+ "avisos": [],
+ "convenciones": {
+  "tol_corte_igual": 0.25,
+  "tol_corte_corrido": 0.6,
+  "solape_min_plano": 0.5,
+  "familias_contadas": [
+   "G",
+   "L",
+   "D"
+  ],
+  "nota": "familia en contra = analistas suyos en contra >= a favor, en el mayor grupo que da el MISMO valor alternativo; tier A = >=2 familias coincidentes; B = 1 familia con >=3 analistas coincidentes; C = el resto"
+ },
+ "resumen": {
+  "cortes": {
+   "unidades": 124,
+   "con_dato": 124,
+   "sin_dato": 0,
+   "0_familias_en_contra": 117,
+   "1_familia_en_contra": 7,
+   "2+_familias_en_contra": 0,
+   "1_familia_con_3+_analistas": 0,
+   "algun_analista_en_contra": 7,
+   "por_subtipo(0/1/2+)": {
+    "corrido": [
+     0,
+     2,
+     0
+    ],
+    "falta": [
+     0,
+     2,
+     0
+    ],
+    "ok": [
+     117,
+     0,
+     0
+    ],
+    "sobra": [
+     0,
+     3,
+     0
+    ]
+   }
+  },
+  "quien": {
+   "unidades": 128,
+   "con_dato": 128,
+   "sin_dato": 0,
+   "0_familias_en_contra": 128,
+   "1_familia_en_contra": 0,
+   "2+_familias_en_contra": 0,
+   "1_familia_con_3+_analistas": 0,
+   "algun_analista_en_contra": 0,
+   "por_subtipo(0/1/2+)": {
+    "-": [
+     128,
+     0,
+     0
+    ]
+   }
+  },
+  "composicion": {
+   "unidades": 128,
+   "con_dato": 128,
+   "sin_dato": 0,
+   "0_familias_en_contra": 122,
+   "1_familia_en_contra": 6,
+   "2+_familias_en_contra": 0,
+   "1_familia_con_3+_analistas": 0,
+   "algun_analista_en_contra": 6,
+   "por_subtipo(0/1/2+)": {
+    "-": [
+     122,
+     6,
+     0
+    ]
+   }
+  },
+  "costura": {
+   "unidades": 12,
+   "con_dato": 12,
+   "sin_dato": 0,
+   "0_familias_en_contra": 12,
+   "1_familia_en_contra": 0,
+   "2+_familias_en_contra": 0,
+   "1_familia_con_3+_analistas": 0,
+   "algun_analista_en_contra": 0,
+   "por_subtipo(0/1/2+)": {
+    "-": [
+     12,
+     0,
+     0
+    ]
+   }
+  },
+  "caja": {
+   "unidades": 10,
+   "con_dato": 10,
+   "sin_dato": 0,
+   "0_familias_en_contra": 9,
+   "1_familia_en_contra": 1,
+   "2+_familias_en_contra": 0,
+   "1_familia_con_3+_analistas": 0,
+   "algun_analista_en_contra": 1,
+   "por_subtipo(0/1/2+)": {
+    "-": [
+     9,
+     1,
+     0
+    ]
+   }
+  },
+  "medio": {
+   "unidades": 112,
+   "con_dato": 112,
+   "sin_dato": 0,
+   "0_familias_en_contra": 104,
+   "1_familia_en_contra": 7,
+   "2+_familias_en_contra": 1,
+   "1_familia_con_3+_analistas": 0,
+   "algun_analista_en_contra": 8,
+   "por_subtipo(0/1/2+)": {
+    "-": [
+     104,
+     7,
+     1
+    ]
+   }
+  },
+  "bn": {
+   "unidades": 127,
+   "con_dato": 127,
+   "sin_dato": 0,
+   "0_familias_en_contra": 127,
+   "1_familia_en_contra": 0,
+   "2+_familias_en_contra": 0,
+   "1_familia_con_3+_analistas": 0,
+   "algun_analista_en_contra": 0,
+   "por_subtipo(0/1/2+)": {
+    "-": [
+     127,
+     0,
+     0
+    ]
+   }
+  },
+  "tipo": {
+   "unidades": 128,
+   "con_dato": 128,
+   "sin_dato": 0,
+   "0_familias_en_contra": 106,
+   "1_familia_en_contra": 17,
+   "2+_familias_en_contra": 5,
+   "1_familia_con_3+_analistas": 1,
+   "algun_analista_en_contra": 30,
+   "por_subtipo(0/1/2+)": {
+    "-": [
+     106,
+     17,
+     5
+    ]
+   }
+  },
+  "habla": {
+   "unidades": 56,
+   "con_dato": 55,
+   "sin_dato": 1,
+   "0_familias_en_contra": 49,
+   "1_familia_en_contra": 6,
+   "2+_familias_en_contra": 0,
+   "1_familia_con_3+_analistas": 0,
+   "algun_analista_en_contra": 6,
+   "por_subtipo(0/1/2+)": {
+    "-": [
+     49,
+     6,
+     0
+    ]
+   }
+  },
+  "transiciones": {
+   "unidades": 11,
+   "con_dato": 11,
+   "sin_dato": 0,
+   "0_familias_en_contra": 6,
+   "1_familia_en_contra": 3,
+   "2+_familias_en_contra": 2,
+   "1_familia_con_3+_analistas": 0,
+   "algun_analista_en_contra": 8,
+   "por_subtipo(0/1/2+)": {
+    "existe": [
+     3,
+     0,
+     2
+    ],
+    "sobra": [
+     3,
+     3,
+     0
+    ]
+   }
+  },
+  "transiciones_tipo": {
+   "unidades": 5,
+   "con_dato": 5,
+   "sin_dato": 0,
+   "0_familias_en_contra": 4,
+   "1_familia_en_contra": 1,
+   "2+_familias_en_contra": 0,
+   "1_familia_con_3+_analistas": 0,
+   "algun_analista_en_contra": 1,
+   "por_subtipo(0/1/2+)": {
+    "-": [
+     4,
+     1,
+     0
+    ]
+   }
+  },
+  "overlays": {
+   "unidades": 34,
+   "con_dato": 34,
+   "sin_dato": 0,
+   "0_familias_en_contra": 17,
+   "1_familia_en_contra": 15,
+   "2+_familias_en_contra": 2,
+   "1_familia_con_3+_analistas": 0,
+   "algun_analista_en_contra": 18,
+   "por_subtipo(0/1/2+)": {
+    "extra_gemini": [
+     0,
+     6,
+     0
+    ],
+    "forma": [
+     2,
+     0,
+     0
+    ],
+    "grupo_ocr": [
+     14,
+     9,
+     2
+    ],
+    "texto": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  "overlays_tipo": {
+   "unidades": 3,
+   "con_dato": 3,
+   "sin_dato": 0,
+   "0_familias_en_contra": 2,
+   "1_familia_en_contra": 1,
+   "2+_familias_en_contra": 0,
+   "1_familia_con_3+_analistas": 0,
+   "algun_analista_en_contra": 1,
+   "por_subtipo(0/1/2+)": {
+    "-": [
+     2,
+     1,
+     0
+    ]
+   }
+  },
+  "subtitulo": {
+   "unidades": 39,
+   "con_dato": 39,
+   "sin_dato": 0,
+   "0_familias_en_contra": 32,
+   "1_familia_en_contra": 7,
+   "2+_familias_en_contra": 0,
+   "1_familia_con_3+_analistas": 0,
+   "algun_analista_en_contra": 7,
+   "por_subtipo(0/1/2+)": {
+    "altura_fija": [
+     6,
+     1,
+     0
+    ],
+    "color_caja": [
+     4,
+     1,
+     0
+    ],
+    "estilo": [
+     6,
+     1,
+     0
+    ],
+    "karaoke": [
+     6,
+     1,
+     0
+    ],
+    "mayusculas": [
+     7,
+     0,
+     0
+    ],
+    "y_centro": [
+     3,
+     3,
+     0
+    ]
+   }
+  },
+  "persona": {
+   "unidades": 41,
+   "con_dato": 41,
+   "sin_dato": 0,
+   "0_familias_en_contra": 27,
+   "1_familia_en_contra": 12,
+   "2+_familias_en_contra": 2,
+   "1_familia_con_3+_analistas": 0,
+   "algun_analista_en_contra": 14,
+   "por_subtipo(0/1/2+)": {
+    "mirada": [
+     20,
+     5,
+     0
+    ],
+    "orient": [
+     2,
+     6,
+     2
+    ],
+    "postura": [
+     5,
+     1,
+     0
+    ]
+   }
+  }
+ },
+ "fallos_por_familia": {
+  "G": {
+   "por_analista": {
+    "gemini_2a_lectura": {
+     "fallos": 3,
+     "respaldados_por_otra_familia": 3,
+     "sin_respaldo": 0,
+     "respaldados_por_lectura": {
+      "error_verdad": 1,
+      "convencion_ambigua": 2
+     }
+    },
+    "gemini_piloto": {
+     "fallos": 49,
+     "respaldados_por_otra_familia": 11,
+     "sin_respaldo": 38,
+     "respaldados_por_lectura": {
+      "error_comun_sistemas": 4,
+      "indeterminado": 5,
+      "convencion_ambigua": 2
+     }
+    }
+   },
+   "total_pares_analista_unidad": 52,
+   "respaldados_por_otra_familia": 14,
+   "unidades_con_algun_fallo": 50,
+   "unidades_respaldadas": 12,
+   "unidades_respaldadas_por_lectura": {
+    "error_comun_sistemas": 4,
+    "indeterminado": 5,
+    "error_verdad": 1,
+    "convencion_ambigua": 2
+   }
+  },
+  "L": {
+   "por_analista": {
+    "L:gemma_26b": {
+     "fallos": 20,
+     "respaldados_por_otra_familia": 7,
+     "sin_respaldo": 13,
+     "respaldados_por_lectura": {
+      "error_comun_sistemas": 4,
+      "indeterminado": 1,
+      "convencion_ambigua": 2
+     }
+    },
+    "L:gemma_e4b": {
+     "fallos": 22,
+     "respaldados_por_otra_familia": 6,
+     "sin_respaldo": 16,
+     "respaldados_por_lectura": {
+      "indeterminado": 3,
+      "error_verdad": 1,
+      "convencion_ambigua": 2
+     }
+    },
+    "L:qwen25vl": {
+     "fallos": 13,
+     "respaldados_por_otra_familia": 3,
+     "sin_respaldo": 10,
+     "respaldados_por_lectura": {
+      "indeterminado": 3
+     }
+    },
+    "L:qwen3vl8b": {
+     "fallos": 17,
+     "respaldados_por_otra_familia": 8,
+     "sin_respaldo": 9,
+     "respaldados_por_lectura": {
+      "error_comun_sistemas": 3,
+      "indeterminado": 4,
+      "convencion_ambigua": 1
+     }
+    }
+   },
+   "total_pares_analista_unidad": 72,
+   "respaldados_por_otra_familia": 24,
+   "unidades_con_algun_fallo": 46,
+   "unidades_respaldadas": 14,
+   "unidades_respaldadas_por_lectura": {
+    "error_comun_sistemas": 4,
+    "indeterminado": 5,
+    "error_verdad": 1,
+    "convencion_ambigua": 4
+   }
+  },
+  "D": {
+   "por_analista": {
+    "banco_A_estilo_windows": {
+     "fallos": 2,
+     "respaldados_por_otra_familia": 0,
+     "sin_respaldo": 2,
+     "respaldados_por_lectura": {}
+    },
+    "banco_A_medio_diff": {
+     "fallos": 2,
+     "respaldados_por_otra_familia": 1,
+     "sin_respaldo": 1,
+     "respaldados_por_lectura": {
+      "error_comun_sistemas": 1
+     }
+    },
+    "banco_B_geometria": {
+     "fallos": 5,
+     "respaldados_por_otra_familia": 0,
+     "sin_respaldo": 5,
+     "respaldados_por_lectura": {}
+    },
+    "detector_cortes_B": {
+     "fallos": 5,
+     "respaldados_por_otra_familia": 0,
+     "sin_respaldo": 5,
+     "respaldados_por_lectura": {}
+    },
+    "habla_boca": {
+     "fallos": 1,
+     "respaldados_por_otra_familia": 0,
+     "sin_respaldo": 1,
+     "respaldados_por_lectura": {}
+    },
+    "paso_E_movimiento": {
+     "fallos": 1,
+     "respaldados_por_otra_familia": 1,
+     "sin_respaldo": 0,
+     "respaldados_por_lectura": {
+      "error_comun_sistemas": 1
+     }
+    },
+    "persona_mediapipe": {
+     "fallos": 5,
+     "respaldados_por_otra_familia": 1,
+     "sin_respaldo": 4,
+     "respaldados_por_lectura": {
+      "convencion_ambigua": 1
+     }
+    },
+    "persona_yolo": {
+     "fallos": 6,
+     "respaldados_por_otra_familia": 1,
+     "sin_respaldo": 5,
+     "respaldados_por_lectura": {
+      "convencion_ambigua": 1
+     }
+    },
+    "transiciones_B": {
+     "fallos": 4,
+     "respaldados_por_otra_familia": 2,
+     "sin_respaldo": 2,
+     "respaldados_por_lectura": {
+      "error_comun_sistemas": 2
+     }
+    }
+   },
+   "total_pares_analista_unidad": 31,
+   "respaldados_por_otra_familia": 6,
+   "unidades_con_algun_fallo": 30,
+   "unidades_respaldadas": 5,
+   "unidades_respaldadas_por_lectura": {
+    "error_comun_sistemas": 3,
+    "convencion_ambigua": 2
+   }
+  }
+ },
+ "patrones": [
+  {
+   "campo": "medio",
+   "clase": "error_comun_sistemas",
+   "n": 1
+  },
+  {
+   "campo": "overlays",
+   "clase": "convencion_ambigua",
+   "n": 2
+  },
+  {
+   "campo": "persona",
+   "clase": "convencion_ambigua",
+   "n": 2
+  },
+  {
+   "campo": "tipo",
+   "clase": "error_comun_sistemas",
+   "n": 2
+  },
+  {
+   "campo": "tipo",
+   "clase": "indeterminado",
+   "n": 6
+  },
+  {
+   "campo": "transiciones",
+   "clase": "error_comun_sistemas",
+   "n": 2
+  },
+  {
+   "campo": "transiciones",
+   "clase": "error_verdad",
+   "n": 1
+  }
+ ],
+ "coherencia_interna_de_la_verdad": [],
+ "casos": [
+  {
+   "campo": "transiciones",
+   "ref": "R68-jj3",
+   "t0": 22.0,
+   "t1": 22.1,
+   "verdad": "disolvencia 22.00",
+   "subtipo": "existe",
+   "analistas": {
+    "gemini_piloto": "ninguna",
+    "transiciones_B": "ninguna",
+    "gemini_2a_lectura": "disolvencia",
+    "L:gemma_e4b": "disolvencia",
+    "L:qwen25vl": "disolvencia",
+    "L:gemma_26b": "ninguna",
+    "L:qwen3vl8b": "ninguna"
+   },
+   "familias_en_contra": [
+    "D",
+    "G",
+    "L"
+   ],
+   "analistas_en_contra": [
+    "L:gemma_26b",
+    "L:qwen3vl8b",
+    "gemini_piloto",
+    "transiciones_B"
+   ],
+   "n_familias_en_contra": 3,
+   "n_en_contra": 4,
+   "n_en_familia_max": 2,
+   "valor_alternativo": "no existe",
+   "coincidencia_cruzada": true,
+   "otros_en_contra": [],
+   "familias_a_favor": [],
+   "analistas_a_favor": [
+    "L:gemma_e4b",
+    "L:qwen25vl",
+    "gemini_2a_lectura"
+   ],
+   "n_analistas": 7,
+   "n_contra_total": 4,
+   "id": 1,
+   "cita_md": "| 12 | 18,10-~21,9 | 3D realista cinematografico oscuro, video | completo | cabeza/busto calvo en un remolino de burbujas de comentario grises y rojas, ojos rojos brillantes | ¦ | (T2) | ~21,8-22,1 | TRANSICION | disolvencia (cross-fade) ~0,3 s, el scene score no la vio | ¦ | 13 | ~22,0-25,17 | POV mano, video | completo | celular vertical en la cama, hilo de comentarios de un foro legible-borroso, mano a la derecha; azul oscuro, de noche |",
+   "lectura": {
+    "clase": "error_comun_sistemas",
+    "razon": "disolvencia entre renders oscuros: los detectores no la separan de un movimiento suave (README paso B)."
+   },
+   "tier": "A"
+  },
+  {
+   "campo": "tipo",
+   "ref": "R68-jj4",
+   "t0": 0.0,
+   "t1": 1.9,
+   "verdad": "render_3d",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "persona",
+    "L:gemma_e4b": "persona",
+    "L:qwen25vl": "persona",
+    "L:gemma_26b": "persona",
+    "L:qwen3vl8b": "persona"
+   },
+   "familias_en_contra": [
+    "G",
+    "L"
+   ],
+   "analistas_en_contra": [
+    "L:gemma_26b",
+    "L:gemma_e4b",
+    "L:qwen25vl",
+    "L:qwen3vl8b",
+    "gemini_piloto"
+   ],
+   "n_familias_en_contra": 2,
+   "n_en_contra": 5,
+   "n_en_familia_max": 4,
+   "valor_alternativo": "persona",
+   "coincidencia_cruzada": true,
+   "otros_en_contra": [],
+   "familias_a_favor": [],
+   "analistas_a_favor": [],
+   "n_analistas": 5,
+   "n_contra_total": 5,
+   "id": 2,
+   "cita_md": "| 1 | 0,0-1,9 | VIDEO (render cinematográfico/fantasía, NO iphone) | Anciano con capucha burdeos bordada en oro vierte líquido dorado de una tetera antigua en el oído de un joven que mira hacia abajo/ojos cerrados y acaba sonriendo. Brillo naranja en el oído y algo con rayas amarillo/negro (¿abeja de luz?) colgando del lóbulo: no se ve c… ¦ - El cartel arranca con el plano o 0,5 s después (plano 6: la 1ª tarjeta aparece a 12,7). Las frases cruzan los cortes (1→2→3 es una oración). ¦ [no_determinado] objeto amarillo/negro junto al oido en el plano 1",
+   "lectura": {
+    "clase": "indeterminado",
+    "razon": "verdad «render_3d», los analistas coinciden en «persona»; la desc de la verdad no lo contradice."
+   },
+   "tier": "A"
+  },
+  {
+   "campo": "tipo",
+   "ref": "R68-jj3",
+   "t0": 34.97,
+   "t1": 36.33,
+   "verdad": "manos",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "persona",
+    "L:gemma_e4b": "persona",
+    "L:qwen25vl": "persona",
+    "L:qwen3vl8b": "persona"
+   },
+   "familias_en_contra": [
+    "G",
+    "L"
+   ],
+   "analistas_en_contra": [
+    "L:gemma_e4b",
+    "L:qwen25vl",
+    "L:qwen3vl8b",
+    "gemini_piloto"
+   ],
+   "n_familias_en_contra": 2,
+   "n_en_contra": 4,
+   "n_en_familia_max": 3,
+   "valor_alternativo": "persona",
+   "coincidencia_cruzada": true,
+   "otros_en_contra": [],
+   "familias_a_favor": [],
+   "analistas_a_favor": [],
+   "n_analistas": 4,
+   "n_contra_total": 4,
+   "id": 3,
+   "cita_md": "| 17 | 34,97-36,33 | filmado por otro, video | completo | desde atras del hombro: mano con gotero sobre la oreja de un hombre; en el espejo de fondo se ve su cara; bano/granito |",
+   "lectura": {
+    "clase": "indeterminado",
+    "razon": "verdad «manos», los analistas coinciden en «persona»; la desc de la verdad no lo contradice."
+   },
+   "tier": "A"
+  },
+  {
+   "campo": "overlays",
+   "ref": "R68-jj6",
+   "t0": 23.75,
+   "t1": 25.75,
+   "verdad": "no es overlay: «CelulasReparadas»",
+   "subtipo": "grupo_ocr",
+   "analistas": {
+    "gemini_2a_lectura": "edicion",
+    "gemini_piloto": "cartel",
+    "L:gemma_e4b": "imagen",
+    "L:gemma_26b": "edicion",
+    "L:qwen3vl8b": "edicion"
+   },
+   "familias_en_contra": [
+    "G",
+    "L"
+   ],
+   "analistas_en_contra": [
+    "L:gemma_26b",
+    "L:qwen3vl8b",
+    "gemini_2a_lectura",
+    "gemini_piloto"
+   ],
+   "n_familias_en_contra": 2,
+   "n_en_contra": 4,
+   "n_en_familia_max": 2,
+   "valor_alternativo": "overlay",
+   "coincidencia_cruzada": true,
+   "otros_en_contra": [],
+   "familias_a_favor": [],
+   "analistas_a_favor": [
+    "L:gemma_e4b"
+   ],
+   "n_analistas": 5,
+   "n_contra_total": 4,
+   "id": 4,
+   "cita_md": "| 13 | 23,40-25,67 | doctor (cuerpo visible, cara tapada) + INSERT | INSERT SUPERIOR x≈9-91 %, y≈18-52 % (cubre lámina y la cara del doctor); dos mitades 50/50 con divisor blanco fino. ENTRADA ANIMADA: en 23,37-23,43 aparece a pantalla completa y borroso (zoom) y baja a su caja en ~0,3 s | VIDEO 3D de estereocilios (células ciliadas): iz… ¦ 2.3 Pastillas «Células Dañadas» (rojo ≈#D9344A) y «Células Reparadas» (verde ≈#4C9F1A), texto blanco sans, esquinas redondeadas, 23,7-25,67 s.",
+   "lectura": {
+    "clase": "convencion_ambigua",
+    "razon": "la ventana 23.75-25.75 s es la del insert 23.40-25.67: entra y sale con él = texto DEL insert, no overlay de edición."
+   },
+   "tier": "A"
+  },
+  {
+   "campo": "tipo",
+   "ref": "R68-jj1",
+   "t0": 3.87,
+   "t1": 5.4,
+   "verdad": "producto",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "persona",
+    "L:qwen25vl": "manos",
+    "L:gemma_26b": "persona",
+    "L:qwen3vl8b": "persona"
+   },
+   "familias_en_contra": [
+    "G",
+    "L"
+   ],
+   "analistas_en_contra": [
+    "L:gemma_26b",
+    "L:qwen3vl8b",
+    "gemini_piloto"
+   ],
+   "n_familias_en_contra": 2,
+   "n_en_contra": 3,
+   "n_en_familia_max": 2,
+   "valor_alternativo": "persona",
+   "coincidencia_cruzada": true,
+   "otros_en_contra": [
+    "L:qwen25vl"
+   ],
+   "familias_a_favor": [],
+   "analistas_a_favor": [],
+   "n_analistas": 4,
+   "n_contra_total": 4,
+   "id": 5,
+   "cita_md": "| 4 | ~4,0-5,4 | INSERT | blíster y caja de betahistina en manos · parece FOTO · caja x 12-87 % → se asienta en **x 16-84 %, y 51-82 %**, esquinas rectas, sin borde · la médica detrás AMPLIADA ~1,35× | ¦ - **Transiciones:** todos cortes SECOS, salvo la apertura 3,87-4,0. Sin carteles, placas ni gráficos. ¦ [no_determinado] plano 1 (frasco/taza) y blister del plano 4: foto o video de movimiento minimo",
+   "lectura": {
+    "clase": "error_comun_sistemas",
+    "razon": "el plano es insert: los analistas ven a la persona del a-roll y no al b-roll (banco_c_region.py ya lo documenta)."
+   },
+   "tier": "A"
+  },
+  {
+   "campo": "tipo",
+   "ref": "R68-jj3",
+   "t0": 45.43,
+   "t1": 48.5,
+   "verdad": "manos",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "persona",
+    "L:gemma_e4b": "persona",
+    "L:qwen3vl8b": "persona"
+   },
+   "familias_en_contra": [
+    "G",
+    "L"
+   ],
+   "analistas_en_contra": [
+    "L:gemma_e4b",
+    "L:qwen3vl8b",
+    "gemini_piloto"
+   ],
+   "n_familias_en_contra": 2,
+   "n_en_contra": 3,
+   "n_en_familia_max": 2,
+   "valor_alternativo": "persona",
+   "coincidencia_cruzada": true,
+   "otros_en_contra": [],
+   "familias_a_favor": [],
+   "analistas_a_favor": [],
+   "n_analistas": 3,
+   "n_contra_total": 3,
+   "id": 6,
+   "cita_md": "| 21 | 45,43-48,50 | filmado por otro, video | completo | manos juntando una pila de frascos de remedios en una mesada, ventana atras |",
+   "lectura": {
+    "clase": "indeterminado",
+    "razon": "verdad «manos», los analistas coinciden en «persona»; la desc de la verdad no lo contradice."
+   },
+   "tier": "A"
+  },
+  {
+   "campo": "transiciones",
+   "ref": "R68-jj3",
+   "t0": 118.7,
+   "t1": 118.7,
+   "verdad": "disolvencia 118.70",
+   "subtipo": "existe",
+   "analistas": {
+    "gemini_piloto": "disolvencia",
+    "transiciones_B": "ninguna",
+    "gemini_2a_lectura": "disolvencia",
+    "L:gemma_e4b": "disolvencia",
+    "L:qwen25vl": "disolvencia",
+    "L:gemma_26b": "ninguna",
+    "L:qwen3vl8b": "ninguna"
+   },
+   "familias_en_contra": [
+    "D",
+    "L"
+   ],
+   "analistas_en_contra": [
+    "L:gemma_26b",
+    "L:qwen3vl8b",
+    "transiciones_B"
+   ],
+   "n_familias_en_contra": 2,
+   "n_en_contra": 3,
+   "n_en_familia_max": 2,
+   "valor_alternativo": "no existe",
+   "coincidencia_cruzada": true,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "G"
+   ],
+   "analistas_a_favor": [
+    "L:gemma_e4b",
+    "L:qwen25vl",
+    "gemini_2a_lectura",
+    "gemini_piloto"
+   ],
+   "n_analistas": 7,
+   "n_contra_total": 3,
+   "id": 7,
+   "cita_md": "| 44 | 115,97-~118,6 | 3D medico, video | completo | arteria roja: pared con placa/escombros que se abre y deja pasar globulos rojos | ¦ | (T3) | ~118,5-118,9 | TRANSICION | disolvencia ~0,4 s (scene score no la vio) | ¦ | 45 | ~118,8-122,27 | 3D medico, video | completo | cerebro con columna neuronal; rayo cian en espiral que se vuelve ondas concentricas calmas |",
+   "lectura": {
+    "clase": "error_comun_sistemas",
+    "razon": "disolvencia entre renders oscuros: los detectores no la separan de un movimiento suave (README paso B)."
+   },
+   "tier": "A"
+  },
+  {
+   "campo": "medio",
+   "ref": "R68-jj3",
+   "t0": 143.87,
+   "t1": 144.59,
+   "verdad": "animada",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "video",
+    "banco_A_medio_diff": "video",
+    "paso_E_movimiento": "video"
+   },
+   "familias_en_contra": [
+    "D",
+    "G"
+   ],
+   "analistas_en_contra": [
+    "banco_A_medio_diff",
+    "gemini_piloto",
+    "paso_E_movimiento"
+   ],
+   "n_familias_en_contra": 2,
+   "n_en_contra": 3,
+   "n_en_familia_max": 2,
+   "valor_alternativo": "video",
+   "coincidencia_cruzada": true,
+   "otros_en_contra": [],
+   "familias_a_favor": [],
+   "analistas_a_favor": [],
+   "n_analistas": 3,
+   "n_contra_total": 3,
+   "id": 8,
+   "cita_md": "| 55 | 143,87-144,59 (0,7 s) | placa de diseno grafico sobre foto de bosque, quieta | completo | ver 2.4. El subtitulo del plano anterior se queda ~0,4 s encima | ¦ Subtitulo: mayuscula blanca, sans muy gruesa (tipo Montserrat/Poppins ExtraBold), borde/sombra negra; las vocales con tilde salen en glifo mas chico (OÍDO, LEÍDO: fuente de reemplazo). Cartel de 2-4 palabras en 1-3 renglones centrados (max ~75 % del ancho), cambia cada ~0,8-1,5 s. Karaoke tipo caja: la palabra que suena lleva una CAJA NA…",
+   "lectura": {
+    "clase": "error_comun_sistemas",
+    "razon": "la verdad dice VIDEO y ≥2 familias ven imagen quieta (foto con zoom, o movimiento que no se mide)."
+   },
+   "tier": "A"
+  },
+  {
+   "campo": "overlays",
+   "ref": "R68-jj6",
+   "t0": 23.75,
+   "t1": 25.75,
+   "verdad": "no es overlay: «CelulasDanadas»",
+   "subtipo": "grupo_ocr",
+   "analistas": {
+    "gemini_2a_lectura": "edicion",
+    "gemini_piloto": "cartel",
+    "L:gemma_e4b": "imagen",
+    "L:gemma_26b": "edicion"
+   },
+   "familias_en_contra": [
+    "G",
+    "L"
+   ],
+   "analistas_en_contra": [
+    "L:gemma_26b",
+    "gemini_2a_lectura",
+    "gemini_piloto"
+   ],
+   "n_familias_en_contra": 2,
+   "n_en_contra": 3,
+   "n_en_familia_max": 2,
+   "valor_alternativo": "overlay",
+   "coincidencia_cruzada": true,
+   "otros_en_contra": [],
+   "familias_a_favor": [],
+   "analistas_a_favor": [
+    "L:gemma_e4b"
+   ],
+   "n_analistas": 4,
+   "n_contra_total": 3,
+   "id": 9,
+   "cita_md": "| 13 | 23,40-25,67 | doctor (cuerpo visible, cara tapada) + INSERT | INSERT SUPERIOR x≈9-91 %, y≈18-52 % (cubre lámina y la cara del doctor); dos mitades 50/50 con divisor blanco fino. ENTRADA ANIMADA: en 23,37-23,43 aparece a pantalla completa y borroso (zoom) y baja a su caja en ~0,3 s | VIDEO 3D de estereocilios (células ciliadas): iz… ¦ 2.3 Pastillas «Células Dañadas» (rojo ≈#D9344A) y «Células Reparadas» (verde ≈#4C9F1A), texto blanco sans, esquinas redondeadas, 23,7-25,67 s.",
+   "lectura": {
+    "clase": "convencion_ambigua",
+    "razon": "la ventana 23.75-25.75 s es la del insert 23.40-25.67: entra y sale con él = texto DEL insert, no overlay de edición."
+   },
+   "tier": "A"
+  },
+  {
+   "campo": "tipo",
+   "ref": "R68-jj4",
+   "t0": 21.7,
+   "t1": 23.8,
+   "verdad": "manos",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "producto",
+    "L:gemma_e4b": "persona",
+    "L:gemma_26b": "persona",
+    "L:qwen3vl8b": "producto"
+   },
+   "familias_en_contra": [
+    "G",
+    "L"
+   ],
+   "analistas_en_contra": [
+    "L:qwen3vl8b",
+    "gemini_piloto"
+   ],
+   "n_familias_en_contra": 2,
+   "n_en_contra": 2,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "producto",
+   "coincidencia_cruzada": true,
+   "otros_en_contra": [
+    "L:gemma_26b",
+    "L:gemma_e4b"
+   ],
+   "familias_a_favor": [],
+   "analistas_a_favor": [],
+   "n_analistas": 4,
+   "n_contra_total": 4,
+   "id": 10,
+   "cita_md": "| 9 | 21,7-23,8 | FOTO o VIDEO casi quieto (no se ve claro) | POV de pasajero: bandeja plegable de avión, respaldo gris, ventanilla arriba-izquierda, sobre Tinicalm acostado en la bandeja; abajo se ven las rodillas con jean. Luz diurna. Los cuadros 21,7-23,7 son casi idénticos. | completo | ¦ [no_determinado] plano 9 (avion): video o foto quieta -> medio null",
+   "lectura": {
+    "clase": "indeterminado",
+    "razon": "verdad «manos», los analistas coinciden en «producto»; la desc de la verdad no lo contradice. (el .md duda en ese tramo)"
+   },
+   "tier": "A"
+  },
+  {
+   "campo": "persona",
+   "ref": "R68-jj3",
+   "t0": 79.2,
+   "t1": 83.27,
+   "verdad": "orient=perfil",
+   "subtipo": "orient",
+   "analistas": {
+    "persona_mediapipe": "diagonal",
+    "persona_yolo": "perfil",
+    "L:gemma_e4b": "diagonal"
+   },
+   "detalle_yaw": "(yaw 0.143, perfil desde 0,30) ",
+   "familias_en_contra": [
+    "D",
+    "L"
+   ],
+   "analistas_en_contra": [
+    "L:gemma_e4b",
+    "persona_mediapipe"
+   ],
+   "n_familias_en_contra": 2,
+   "n_en_contra": 2,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "diagonal",
+   "coincidencia_cruzada": true,
+   "otros_en_contra": [],
+   "familias_a_favor": [],
+   "analistas_a_favor": [
+    "persona_yolo"
+   ],
+   "n_analistas": 3,
+   "n_contra_total": 2,
+   "id": 11,
+   "cita_md": "| 33 | 79,20-83,27 | 3D medico translucido, video con camara | completo | hombre ~28 DE PIE de perfil, fondo celeste, nervio naranja del oido hacia el cuello; la camara hace un acercamiento hasta la oreja a pantalla llena (81,7-83,2) | ¦ 2.5 Zooms/punch-in de edicion: no vi ninguno (a 2 cuadros/s). Los acercamientos que hay son de camara 3D (33: 81,7-83,2 hasta la oreja; 39: entra por el capilar; 37). No puedo descartar un micro-zoom lento en 10, 23 o 35.",
+   "lectura": {
+    "clase": "convencion_ambigua",
+    "razon": "perfil / diagonal / frente no tienen límite en la verdad (CLAUDE.md: diagonal = «no mira a cámara»); los analistas miden «diagonal» (yaw 0.143, perfil desde 0,30) contra «perfil» del .md."
+   },
+   "tier": "A"
+  },
+  {
+   "campo": "persona",
+   "ref": "R68-jj3",
+   "t0": 110.07,
+   "t1": 112.07,
+   "verdad": "orient=perfil",
+   "subtipo": "orient",
+   "analistas": {
+    "persona_mediapipe": "perfil",
+    "persona_yolo": "diagonal",
+    "L:gemma_e4b": "diagonal"
+   },
+   "detalle_yaw": "",
+   "familias_en_contra": [
+    "D",
+    "L"
+   ],
+   "analistas_en_contra": [
+    "L:gemma_e4b",
+    "persona_yolo"
+   ],
+   "n_familias_en_contra": 2,
+   "n_en_contra": 2,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "diagonal",
+   "coincidencia_cruzada": true,
+   "otros_en_contra": [],
+   "familias_a_favor": [],
+   "analistas_a_favor": [
+    "persona_mediapipe"
+   ],
+   "n_analistas": 3,
+   "n_contra_total": 2,
+   "id": 12,
+   "cita_md": "| 42 | 110,07-112,07 | filmado por otro, video | completo | mujer ~35 coleta, blusa celeste, tipea en laptop en oficina luminosa, de perfil; CEREBRO HOLOGRAFICO VERDE sobre la cabeza + linea verde del nervio por oreja/cuello |",
+   "lectura": {
+    "clase": "convencion_ambigua",
+    "razon": "perfil / diagonal / frente no tienen límite en la verdad (CLAUDE.md: diagonal = «no mira a cámara»); los analistas miden «diagonal» contra «perfil» del .md."
+   },
+   "tier": "A"
+  },
+  {
+   "campo": "tipo",
+   "ref": "R68-jj3",
+   "t0": 3.4,
+   "t1": 5.6,
+   "verdad": "render_3d",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "render_3d",
+    "L:gemma_e4b": "persona",
+    "L:qwen25vl": "persona",
+    "L:gemma_26b": "persona",
+    "L:qwen3vl8b": "persona"
+   },
+   "familias_en_contra": [
+    "L"
+   ],
+   "analistas_en_contra": [
+    "L:gemma_26b",
+    "L:gemma_e4b",
+    "L:qwen25vl",
+    "L:qwen3vl8b"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 4,
+   "n_en_familia_max": 4,
+   "valor_alternativo": "persona",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "G"
+   ],
+   "analistas_a_favor": [
+    "gemini_piloto"
+   ],
+   "n_analistas": 5,
+   "n_contra_total": 4,
+   "id": 13,
+   "cita_md": "| 3 | 3,40-5,60 | ilustracion/3D pictorico oscuro, video leve | completo | hombre ~55 en bata tecleando, cuarto oscuro con post-its y monitor; humo en la pared. GLOBO ver 2.1 | ¦ 2.1 GLOBO de historieta, plano 3: «¡EL TINNITUS NO TIENE CURA!» en 2 renglones, mayuscula italica negra gruesa sobre globo blanco con cola hacia abajo-izq. (a la cabeza del hombre). Caja x 22-100 %, y 5-40 %. Aparece entre 4,23 y 4,73 y dura hasta el corte 5,60. Pop-in: no se ve si es animacion de edicion o si viene dentro del clip (el t… ¦ Ritmo: 1 corte cada ~2,6 s de media; la mas larga es el 39 (6 s) y el 12 (3,8 s); el 54 dura 4,1 s.",
+   "lectura": {
+    "clase": "indeterminado",
+    "razon": "verdad «render_3d», los analistas coinciden en «persona»; la desc de la verdad no lo contradice."
+   },
+   "tier": "B"
+  },
+  {
+   "campo": "tipo",
+   "ref": "R68-jj3",
+   "t0": 25.17,
+   "t1": 29.23,
+   "verdad": "render_3d",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "render_3d",
+    "L:gemma_e4b": "persona",
+    "L:gemma_26b": "persona",
+    "L:qwen3vl8b": "render_3d"
+   },
+   "familias_en_contra": [
+    "L"
+   ],
+   "analistas_en_contra": [
+    "L:gemma_26b",
+    "L:gemma_e4b"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 2,
+   "n_en_familia_max": 2,
+   "valor_alternativo": "persona",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "G"
+   ],
+   "analistas_a_favor": [
+    "L:qwen3vl8b",
+    "gemini_piloto"
+   ],
+   "n_analistas": 4,
+   "n_contra_total": 2,
+   "id": 14,
+   "cita_md": "| 14 | 25,17-29,23 | 3D realista cinematografico, video | completo | hombre ~40 con campera y gorra enterrado hasta el pecho bajo una pila de burbujas de comentario, brazo en alto, cielo de tormenta con rayos de luz |",
+   "tier": "C"
+  },
+  {
+   "campo": "overlays",
+   "ref": "R68-jj3",
+   "t0": 58.75,
+   "t1": 60.75,
+   "verdad": "no es overlay: «White / Noise / SOLO TAPAN EL RUIDO»",
+   "subtipo": "grupo_ocr",
+   "analistas": {
+    "gemini_2a_lectura": "subtitulo",
+    "gemini_piloto": "no es overlay",
+    "L:gemma_e4b": "imagen",
+    "L:gemma_26b": "edicion",
+    "L:qwen3vl8b": "edicion"
+   },
+   "familias_en_contra": [
+    "L"
+   ],
+   "analistas_en_contra": [
+    "L:gemma_26b",
+    "L:qwen3vl8b"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 2,
+   "n_en_familia_max": 2,
+   "valor_alternativo": "overlay",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "G"
+   ],
+   "analistas_a_favor": [
+    "L:gemma_e4b",
+    "gemini_2a_lectura",
+    "gemini_piloto"
+   ],
+   "n_analistas": 5,
+   "n_contra_total": 2,
+   "id": 15,
+   "cita_md": "| 25 | 58,87-60,97 | POV mano, video | completo | celular en el aire con app «Tintles Sound Therapy» (onda + toggles), el dedo toca; living desenfocado |",
+   "tier": "C"
+  },
+  {
+   "campo": "tipo",
+   "ref": "R68-jj3",
+   "t0": 124.73,
+   "t1": 127.1,
+   "verdad": "persona",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "persona",
+    "L:gemma_e4b": "persona",
+    "L:qwen25vl": "render_3d",
+    "L:qwen3vl8b": "render_3d"
+   },
+   "familias_en_contra": [
+    "L"
+   ],
+   "analistas_en_contra": [
+    "L:qwen25vl",
+    "L:qwen3vl8b"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 2,
+   "n_en_familia_max": 2,
+   "valor_alternativo": "render_3d",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "G"
+   ],
+   "analistas_a_favor": [
+    "L:gemma_e4b",
+    "gemini_piloto"
+   ],
+   "n_analistas": 4,
+   "n_contra_total": 2,
+   "id": 16,
+   "cita_md": "| 47 | 124,73-127,10 | filmado por otro, video | completo | mujer ~50 camisa blanca en la playa al atardecer, de perfil, CEREBRO VERDE holografico; sube la mano a la frente. Corte 126,23 = FALSO (plano continuo) | ¦ Scene score: marco de mas = 7,97-8,57 (5 cortes), 99,27-101,93 (17), 126,23; se comio = la barra blanca ~7,1 (el scene score la partio como parte del 6,60), la disolvencia ~22,0 y la disolvencia ~118,7 (cambios reales de plano); y 6,60 vs 7,10 (plano 5 corto de 0,5 s).",
+   "tier": "C"
+  },
+  {
+   "campo": "overlays",
+   "ref": "R68-jj4",
+   "t0": 1.75,
+   "t1": 3.75,
+   "verdad": "no es overlay: «CUANDO COMIENZAS A USAR LOSPARCHES TRANS»",
+   "subtipo": "grupo_ocr",
+   "analistas": {
+    "gemini_2a_lectura": "subtitulo",
+    "gemini_piloto": "no es overlay",
+    "L:gemma_e4b": "edicion",
+    "L:gemma_26b": "edicion"
+   },
+   "familias_en_contra": [
+    "L"
+   ],
+   "analistas_en_contra": [
+    "L:gemma_26b",
+    "L:gemma_e4b"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 2,
+   "n_en_familia_max": 2,
+   "valor_alternativo": "overlay",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "G"
+   ],
+   "analistas_a_favor": [
+    "gemini_2a_lectura",
+    "gemini_piloto"
+   ],
+   "n_analistas": 4,
+   "n_contra_total": 2,
+   "id": 17,
+   "cita_md": "| 2 | 1,9-3,9 | VIDEO (persona, filmada por otro) | Médico ~50, pelo gris, bata blanca, consultorio con láminas de anatomía del oído y diplomas detrás, computadora. Sostiene un PARCHE redondo beige junto a la cara (2,2) y una CAJA Tinicalm en la otra mano a la altura del pecho. Sonríe a cámara; a ~3,2 mira el parche. Boca cerrada (sonris…",
+   "tier": "C"
+  },
+  {
+   "campo": "overlays",
+   "ref": "R68-jj4",
+   "t0": 23.75,
+   "t1": 26.25,
+   "verdad": "no es overlay: «TEENVIAMOSOTRASDOS COMPLETAMENTE GRATIS»",
+   "subtipo": "grupo_ocr",
+   "analistas": {
+    "gemini_2a_lectura": "subtitulo",
+    "gemini_piloto": "no es overlay",
+    "L:gemma_e4b": "edicion",
+    "L:gemma_26b": "edicion"
+   },
+   "familias_en_contra": [
+    "L"
+   ],
+   "analistas_en_contra": [
+    "L:gemma_26b",
+    "L:gemma_e4b"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 2,
+   "n_en_familia_max": 2,
+   "valor_alternativo": "overlay",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "G"
+   ],
+   "analistas_a_favor": [
+    "gemini_2a_lectura",
+    "gemini_piloto"
+   ],
+   "n_analistas": 4,
+   "n_contra_total": 2,
+   "id": 18,
+   "cita_md": "| 10 | 23,8-26,2 | VIDEO selfie | Mujer ~58, blusa floreada, parque con césped/árboles. La caja arranca bajita a la izquierda (24,2) y la sube hasta el mentón (24,7-25,7). Mira a cámara; sonriente, boca abierta/reidora (VO o ambiente, no se ve claro si habla). El brazo del selfie sale por abajo-izquierda. | completo |",
+   "tier": "C"
+  },
+  {
+   "campo": "tipo",
+   "ref": "R68-jj5",
+   "t0": 0.43,
+   "t1": 0.97,
+   "verdad": "persona",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "persona",
+    "L:gemma_e4b": "persona",
+    "L:qwen25vl": "persona",
+    "L:gemma_26b": "render_3d",
+    "L:qwen3vl8b": "render_3d"
+   },
+   "familias_en_contra": [
+    "L"
+   ],
+   "analistas_en_contra": [
+    "L:gemma_26b",
+    "L:qwen3vl8b"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 2,
+   "n_en_familia_max": 2,
+   "valor_alternativo": "render_3d",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "G"
+   ],
+   "analistas_a_favor": [
+    "L:gemma_e4b",
+    "L:qwen25vl",
+    "gemini_piloto"
+   ],
+   "n_analistas": 5,
+   "n_contra_total": 2,
+   "id": 19,
+   "cita_md": "El video es en realidad DOS cosas: una cadena de 5 imágenes a pantalla completa con el médico recortado encima (0-2,5 s) y un plano único sostenido (2,5-87,7 s). ¦ | 2 | 0,43-0,97 | IMAGEN fija (tono ámbar/niebla, atardecer) | Hombre ~55, campera gris, junto a la puerta abierta de un auto en una calle; mano en la cintura, columna y oído con luz naranja. | idem | ¦ | PIP | 0,0-2,5 | recorte del médico (persona sola, sin fondo) | El mismo médico del plano 6, sentado con manos juntas, boca en movimiento (dice «uno…cinco»). Va en la esquina inferior IZQUIERDA: x ≈ 3-52 % del ancho, y ≈ 57-100 % del alto (cortado por el borde inferior); cabeza ~15 % del ancho. Sin borde ni marco. | PIP recortado |",
+   "tier": "C"
+  },
+  {
+   "campo": "tipo",
+   "ref": "R68-jj5",
+   "t0": 0.97,
+   "t1": 1.43,
+   "verdad": "persona",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "persona",
+    "L:qwen25vl": "render_3d",
+    "L:qwen3vl8b": "render_3d"
+   },
+   "familias_en_contra": [
+    "L"
+   ],
+   "analistas_en_contra": [
+    "L:qwen25vl",
+    "L:qwen3vl8b"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 2,
+   "n_en_familia_max": 2,
+   "valor_alternativo": "render_3d",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "G"
+   ],
+   "analistas_a_favor": [
+    "gemini_piloto"
+   ],
+   "n_analistas": 3,
+   "n_contra_total": 2,
+   "id": 20,
+   "cita_md": "El video es en realidad DOS cosas: una cadena de 5 imágenes a pantalla completa con el médico recortado encima (0-2,5 s) y un plano único sostenido (2,5-87,7 s). ¦ | 3 | 0,97-1,43 | IMAGEN fija (noche, azul-gris) | Hombre ~50 sentado al borde de la cama de noche, ventana y reloj despertador, una mujer duerme atrás; cerebro y columna dibujados con luz roja y rayos. | idem | ¦ | PIP | 0,0-2,5 | recorte del médico (persona sola, sin fondo) | El mismo médico del plano 6, sentado con manos juntas, boca en movimiento (dice «uno…cinco»). Va en la esquina inferior IZQUIERDA: x ≈ 3-52 % del ancho, y ≈ 57-100 % del alto (cortado por el borde inferior); cabeza ~15 % del ancho. Sin borde ni marco. | PIP recortado |",
+   "tier": "C"
+  },
+  {
+   "campo": "tipo",
+   "ref": "R68-jj5",
+   "t0": 1.97,
+   "t1": 2.5,
+   "verdad": "render_3d",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "render_3d",
+    "L:gemma_e4b": "persona",
+    "L:qwen25vl": "render_3d",
+    "L:gemma_26b": "render_3d",
+    "L:qwen3vl8b": "persona"
+   },
+   "familias_en_contra": [
+    "L"
+   ],
+   "analistas_en_contra": [
+    "L:gemma_e4b",
+    "L:qwen3vl8b"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 2,
+   "n_en_familia_max": 2,
+   "valor_alternativo": "persona",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "G"
+   ],
+   "analistas_a_favor": [
+    "L:gemma_26b",
+    "L:qwen25vl",
+    "gemini_piloto"
+   ],
+   "n_analistas": 5,
+   "n_contra_total": 2,
+   "id": 21,
+   "cita_md": "El video es en realidad DOS cosas: una cadena de 5 imágenes a pantalla completa con el médico recortado encima (0-2,5 s) y un plano único sostenido (2,5-87,7 s). ¦ | 5 | 1,97-2,5 | IMAGEN fija (render 3D) | Cóclea y estructuras del oído interno con brasas rojas/lava y chispas sobre fondo azul-negro. | idem | ¦ | PIP | 0,0-2,5 | recorte del médico (persona sola, sin fondo) | El mismo médico del plano 6, sentado con manos juntas, boca en movimiento (dice «uno…cinco»). Va en la esquina inferior IZQUIERDA: x ≈ 3-52 % del ancho, y ≈ 57-100 % del alto (cortado por el borde inferior); cabeza ~15 % del ancho. Sin borde ni marco. | PIP recortado |",
+   "tier": "C"
+  },
+  {
+   "campo": "overlays",
+   "ref": "R68-jj6",
+   "t0": 40.25,
+   "t1": 42.25,
+   "verdad": "no es overlay: «veces»",
+   "subtipo": "grupo_ocr",
+   "analistas": {
+    "gemini_2a_lectura": "subtitulo",
+    "gemini_piloto": "no es overlay",
+    "L:gemma_e4b": "edicion",
+    "L:gemma_26b": "edicion"
+   },
+   "familias_en_contra": [
+    "L"
+   ],
+   "analistas_en_contra": [
+    "L:gemma_26b",
+    "L:gemma_e4b"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 2,
+   "n_en_familia_max": 2,
+   "valor_alternativo": "overlay",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "G"
+   ],
+   "analistas_a_favor": [
+    "gemini_2a_lectura",
+    "gemini_piloto"
+   ],
+   "n_analistas": 4,
+   "n_contra_total": 2,
+   "id": 22,
+   "cita_md": "| 16 | 38,57-301 | doctor HABLA | completo, sin cortes | mismo set; 38,6-39,2 el doctor entra algo más grande y asienta (posible zoom-out ~0,5 s, no se ve claro). Después, 262 s de doctor solo sin b-roll, sin inserts, sin placas. Sólo hay UN elemento de edición: ver 2.2 | resto del guión |",
+   "tier": "C"
+  },
+  {
+   "campo": "persona",
+   "ref": "R68-jj1",
+   "t0": 10.47,
+   "t1": 14.7,
+   "verdad": "orient=perfil",
+   "subtipo": "orient",
+   "analistas": {
+    "persona_mediapipe": "perfil",
+    "persona_yolo": "frente",
+    "L:gemma_e4b": "diagonal"
+   },
+   "detalle_yaw": "",
+   "familias_en_contra": [
+    "D"
+   ],
+   "analistas_en_contra": [
+    "persona_yolo"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "frente",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [
+    "L:gemma_e4b"
+   ],
+   "familias_a_favor": [],
+   "analistas_a_favor": [
+    "persona_mediapipe"
+   ],
+   "n_analistas": 3,
+   "n_contra_total": 2,
+   "id": 23,
+   "cita_md": "| 6 | 10,47-14,70 | FULL | médica al microscopio, de perfil, anota · VIDEO |",
+   "tier": "C"
+  },
+  {
+   "campo": "tipo",
+   "ref": "R68-jj1",
+   "t0": 26.9,
+   "t1": 29.4,
+   "verdad": "manos",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "persona",
+    "L:qwen25vl": "manos",
+    "L:gemma_26b": "persona",
+    "L:qwen3vl8b": "manos"
+   },
+   "familias_en_contra": [
+    "G"
+   ],
+   "analistas_en_contra": [
+    "gemini_piloto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "persona",
+   "coincidencia_cruzada": true,
+   "otros_en_contra": [
+    "L:gemma_26b"
+   ],
+   "familias_a_favor": [
+    "L"
+   ],
+   "analistas_a_favor": [
+    "L:qwen25vl",
+    "L:qwen3vl8b"
+   ],
+   "n_analistas": 4,
+   "n_contra_total": 2,
+   "id": 24,
+   "cita_md": "| 10 | 26,90-29,40 | SPLIT ~58 % | manos volcando pastillas de ginkgo · VIDEO |",
+   "lectura": {
+    "clase": "error_comun_sistemas",
+    "razon": "el plano es split_h: los analistas ven a la persona del a-roll y no al b-roll (banco_c_region.py ya lo documenta)."
+   },
+   "tier": "C"
+  },
+  {
+   "campo": "transiciones",
+   "ref": "R68-jj2",
+   "t0": 0.67,
+   "t1": 0.67,
+   "verdad": "ninguna",
+   "subtipo": "sobra",
+   "analistas": {
+    "gemini_piloto": "ninguna",
+    "transiciones_B": "ninguna",
+    "gemini_2a_lectura": "apertura",
+    "L:gemma_e4b": "disolvencia",
+    "L:gemma_26b": "ninguna",
+    "L:qwen3vl8b": "ninguna"
+   },
+   "familias_en_contra": [
+    "G"
+   ],
+   "analistas_en_contra": [
+    "gemini_2a_lectura"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "existe",
+   "coincidencia_cruzada": true,
+   "otros_en_contra": [
+    "L:gemma_e4b"
+   ],
+   "familias_a_favor": [
+    "D",
+    "L"
+   ],
+   "analistas_a_favor": [
+    "L:gemma_26b",
+    "L:qwen3vl8b",
+    "gemini_piloto",
+    "transiciones_B"
+   ],
+   "n_analistas": 6,
+   "n_contra_total": 2,
+   "id": 25,
+   "cita_md": "Cortes reales: 0,80 · 5,10-5,23 (con destello) · 7,97 · 12,77 · 15,73 · 18,27 · 20,73 · 22,97. Coinciden con el scene score; no se comió ni agregó ninguno. ¦ | 1 | 0,00-0,80 | 3D realista/médico, cerebro visto desde arriba (corte axial), color | VIDEO (el brillo y las chispas cambian entre 0,23 y 0,73) | cuadro completo; UNA imagen con línea negra vertical fina al 50 % de ancho (izq. gris con zona roja-naranja inflamada y espiral de oído apagada; der. verde luminoso con partículas). No se ve … ¦ | 2 | 0,80-5,10 | selfie EN ESPEJO (se ve el dorso del celular en su mano, a la altura del pecho) | VIDEO: arranca desborrado (0,8-1,4 s, enfoque que entra) y después el hombre se mueve apenas | cuadro completo | hombre ~40, ojeras marcadas, serio y agotado, buzo AZUL con capucha PUESTA, de pie y de frente, gimnasio con máquinas al fondo…",
+   "lectura": {
+    "clase": "error_verdad",
+    "razon": "transición que ≥2 familias ven y la verdad no anotó: una tira a 2 fps no ve destellos ni desenfoques de <0,5 s."
+   },
+   "tier": "C"
+  },
+  {
+   "campo": "tipo",
+   "ref": "R68-jj3",
+   "t0": 110.07,
+   "t1": 112.07,
+   "verdad": "persona",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "persona",
+    "L:gemma_e4b": "persona",
+    "L:qwen25vl": "ilustracion_2d",
+    "L:qwen3vl8b": "render_3d"
+   },
+   "familias_en_contra": [
+    "L"
+   ],
+   "analistas_en_contra": [
+    "L:qwen25vl"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "ilustracion_2d",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [
+    "L:qwen3vl8b"
+   ],
+   "familias_a_favor": [
+    "G"
+   ],
+   "analistas_a_favor": [
+    "L:gemma_e4b",
+    "gemini_piloto"
+   ],
+   "n_analistas": 4,
+   "n_contra_total": 2,
+   "id": 26,
+   "cita_md": "| 42 | 110,07-112,07 | filmado por otro, video | completo | mujer ~35 coleta, blusa celeste, tipea en laptop en oficina luminosa, de perfil; CEREBRO HOLOGRAFICO VERDE sobre la cabeza + linea verde del nervio por oreja/cuello |",
+   "tier": "C"
+  },
+  {
+   "campo": "persona",
+   "ref": "R68-jj3",
+   "t0": 136.83,
+   "t1": 138.63,
+   "verdad": "orient=perfil",
+   "subtipo": "orient",
+   "analistas": {
+    "persona_mediapipe": "perfil",
+    "persona_yolo": "frente",
+    "L:gemma_e4b": "diagonal"
+   },
+   "detalle_yaw": "",
+   "familias_en_contra": [
+    "D"
+   ],
+   "analistas_en_contra": [
+    "persona_yolo"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "frente",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [
+    "L:gemma_e4b"
+   ],
+   "familias_a_favor": [],
+   "analistas_a_favor": [
+    "persona_mediapipe"
+   ],
+   "n_analistas": 3,
+   "n_contra_total": 2,
+   "id": 27,
+   "cita_md": "| 52 | 136,83-138,63 | filmado por otro, video | completo | hombre ~35 camisa azul marino en reunion, de perfil, escribe, parche en la oreja; gente borrosa atras |",
+   "tier": "C"
+  },
+  {
+   "campo": "tipo",
+   "ref": "R68-jj6",
+   "t0": 0.47,
+   "t1": 2.43,
+   "verdad": "render_3d",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "ilustracion_2d",
+    "L:qwen25vl": "ilustracion_2d",
+    "L:gemma_26b": "render_3d",
+    "L:qwen3vl8b": "render_3d"
+   },
+   "familias_en_contra": [
+    "G"
+   ],
+   "analistas_en_contra": [
+    "gemini_piloto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "ilustracion_2d",
+   "coincidencia_cruzada": true,
+   "otros_en_contra": [
+    "L:qwen25vl"
+   ],
+   "familias_a_favor": [
+    "L"
+   ],
+   "analistas_a_favor": [
+    "L:gemma_26b",
+    "L:qwen3vl8b"
+   ],
+   "n_analistas": 4,
+   "n_contra_total": 2,
+   "id": 28,
+   "cita_md": "| 2 | 0,47-2,43 | doctor habla (VIDEO) + INSERT | INSERT recuadro INFERIOR, sin borde, esquinas rectas, x≈18-82 %, y≈53-98 %; tapa torso y piernas, no cabeza ni lámina | imagen IA en color: oreja gigante derretida goteando miel sobre un queso gruyer, dos ratoncitos científicos con pinzas, resonancias de cerebro a los lados. Arranca con u… ¦ - Posición vertical: ≈50 % en 0-5 s (sobre el 3D y sobre el doctor con insert); ≈56-59 % del cuadro (altura del pecho del doctor) de 5 s a 301 s. Sin cambio entre «completo» y «insert»: con los inserts inferiores el sub queda pegado ARRIBA del insert y lo roza/solapa unos puntos (insert desde 53-57 %, sub termina ≈56-60 %). Con el insert… ¦ - Si 7 (hombre con dolor), 10 (otoscopio sepia) y 13 (split) son foto con zoom/paneo o video corto: se mueven poco entre 2 s; no se ve claro. Sí es video 8, 11, 15, 3, 5.",
+   "lectura": {
+    "clase": "indeterminado",
+    "razon": "verdad «render_3d», los analistas coinciden en «ilustracion_2d»; la desc de la verdad no lo contradice. (el .md duda en ese tramo)"
+   },
+   "tier": "C"
+  },
+  {
+   "campo": "persona",
+   "ref": "R68-jj6",
+   "t0": 14.1,
+   "t1": 15.53,
+   "verdad": "orient=perfil",
+   "subtipo": "orient",
+   "analistas": {
+    "persona_mediapipe": "frente",
+    "persona_yolo": "perfil",
+    "L:gemma_e4b": "diagonal"
+   },
+   "detalle_yaw": "(yaw 0.072, perfil desde 0,30) ",
+   "familias_en_contra": [
+    "D"
+   ],
+   "analistas_en_contra": [
+    "persona_mediapipe"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "frente",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [
+    "L:gemma_e4b"
+   ],
+   "familias_a_favor": [],
+   "analistas_a_favor": [
+    "persona_yolo"
+   ],
+   "n_analistas": 3,
+   "n_contra_total": 2,
+   "id": 29,
+   "cita_md": "Método: 10 mosaicos (0-301 s) + 3 cuadros grandes + 3 montajes extra míos (54-58 s; 14,0-16,9 s; ±0,03 s de cada corte). `ffmpeg scene > 0,12` da EXACTAMENTE los mismos 16 cortes → no hay corte oculto después de 38,6 s. Transcripción: NO existe (`frase_por_plano.py` falló: falta `edit/transcripts/jj6.json`); la voz de cada plano se deduc… ¦ | T | 14,10-14,30 | TRANSICIÓN de luz | — | destello blanco → naranja cálido sobre el corte doctor→foto sepia (14,13 casi todo blanco, 14,2 naranja). Es la ÚNICA transición del video | — | ¦ - Transiciones: cortes SECOS en todo, salvo una luz cálida de 0,2 s en 14,10 (doctor → foto sepia). Los dos «cortes» 14,10/14,30 = inicio y fin de esa luz. Entrada animada (zoom desde pantalla completa borrosa) del insert split en 23,4. Los 15 cortes restantes: sin SFX visible, sin whip.",
+   "tier": "C"
+  },
+  {
+   "campo": "tipo",
+   "ref": "R68-jj1",
+   "t0": 0.0,
+   "t1": 1.63,
+   "verdad": "manos",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "persona",
+    "L:qwen25vl": "manos",
+    "L:gemma_26b": "manos",
+    "L:qwen3vl8b": "manos"
+   },
+   "familias_en_contra": [
+    "G"
+   ],
+   "analistas_en_contra": [
+    "gemini_piloto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "persona",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "L"
+   ],
+   "analistas_a_favor": [
+    "L:gemma_26b",
+    "L:qwen25vl",
+    "L:qwen3vl8b"
+   ],
+   "n_analistas": 4,
+   "n_contra_total": 1,
+   "id": 30,
+   "cita_md": "| 1 | 0-1,63 | SPLIT, costura ~58 % | mano con frasco de ginkgo frente a una taza · color · parece FOTO con zoom lento | ¦ [no_determinado] plano 1 (frasco/taza) y blister del plano 4: foto o video de movimiento minimo",
+   "tier": "C"
+  },
+  {
+   "campo": "subtitulo",
+   "ref": "R68-jj1",
+   "t0": 0.0,
+   "t1": 333.39,
+   "verdad": "y_centro=0.59",
+   "subtipo": "y_centro",
+   "analistas": {
+    "gemini_piloto": "0.68",
+    "paso_A_ocr_sub": "0.60",
+    "paso_E_ocr_sub": "0.60"
+   },
+   "familias_en_contra": [
+    "G"
+   ],
+   "analistas_en_contra": [
+    "gemini_piloto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "0.68",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "D"
+   ],
+   "analistas_a_favor": [
+    "paso_A_ocr_sub",
+    "paso_E_ocr_sub"
+   ],
+   "n_analistas": 3,
+   "n_contra_total": 1,
+   "id": 31,
+   "cita_md": "| 12 | 31,33-33,43 | FULL | manos tecleando, cenital · B/N · VIDEO | ¦ | 13 | 33,43-37,70 | A-ROLL | médica sola | ¦ | 14 | 37,70-40,93 | SPLIT ~58 % | hombre de saco oscuro toma una pastilla · casi B/N · VIDEO · línea negra fina en la costura |",
+   "tier": "C"
+  },
+  {
+   "campo": "subtitulo",
+   "ref": "R68-jj1",
+   "t0": 0.0,
+   "t1": 333.39,
+   "verdad": "altura_fija=sí",
+   "subtipo": "altura_fija",
+   "analistas": {
+    "gemini_piloto": "no",
+    "paso_A_ocr_sub": "sí",
+    "paso_E_ocr_sub": "sí"
+   },
+   "familias_en_contra": [
+    "G"
+   ],
+   "analistas_en_contra": [
+    "gemini_piloto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "no",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "D"
+   ],
+   "analistas_a_favor": [
+    "paso_A_ocr_sub",
+    "paso_E_ocr_sub"
+   ],
+   "n_analistas": 3,
+   "n_contra_total": 1,
+   "id": 32,
+   "cita_md": "| 12 | 31,33-33,43 | FULL | manos tecleando, cenital · B/N · VIDEO | ¦ | 13 | 33,43-37,70 | A-ROLL | médica sola | ¦ | 14 | 37,70-40,93 | SPLIT ~58 % | hombre de saco oscuro toma una pastilla · casi B/N · VIDEO · línea negra fina en la costura |",
+   "tier": "C"
+  },
+  {
+   "campo": "subtitulo",
+   "ref": "R68-jj1",
+   "t0": 0.0,
+   "t1": 333.39,
+   "verdad": "color_caja=blanco",
+   "subtipo": "color_caja",
+   "analistas": {
+    "gemini_piloto": "#FFFFFF",
+    "banco_A_estilo": "blanco",
+    "banco_A_estilo_windows": "blanco"
+   },
+   "familias_en_contra": [
+    "G"
+   ],
+   "analistas_en_contra": [
+    "gemini_piloto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "#FFFFFF",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "D"
+   ],
+   "analistas_a_favor": [
+    "banco_A_estilo",
+    "banco_A_estilo_windows"
+   ],
+   "n_analistas": 3,
+   "n_contra_total": 1,
+   "id": 33,
+   "cita_md": "| 12 | 31,33-33,43 | FULL | manos tecleando, cenital · B/N · VIDEO | ¦ | 13 | 33,43-37,70 | A-ROLL | médica sola | ¦ | 14 | 37,70-40,93 | SPLIT ~58 % | hombre de saco oscuro toma una pastilla · casi B/N · VIDEO · línea negra fina en la costura |",
+   "tier": "C"
+  },
+  {
+   "campo": "habla",
+   "ref": "R68-jj1",
+   "t0": 1.63,
+   "t1": 2.87,
+   "verdad": "vo",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "habla"
+   },
+   "familias_en_contra": [
+    "G"
+   ],
+   "analistas_en_contra": [
+    "gemini_piloto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "habla",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [],
+   "analistas_a_favor": [],
+   "n_analistas": 1,
+   "n_contra_total": 1,
+   "id": 34,
+   "cita_md": "| 2 | 1,63-2,87 | SPLIT ~58 % | hombre con auriculares frente a laptop con ondas, penumbra cálida · VIDEO |",
+   "tier": "C"
+  },
+  {
+   "campo": "composicion",
+   "ref": "R68-jj1",
+   "t0": 2.87,
+   "t1": 3.87,
+   "verdad": "split_h",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "split_h",
+    "banco_B_geometria": "pip"
+   },
+   "familias_en_contra": [
+    "D"
+   ],
+   "analistas_en_contra": [
+    "banco_B_geometria"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "pip",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "G"
+   ],
+   "analistas_a_favor": [
+    "gemini_piloto"
+   ],
+   "n_analistas": 2,
+   "n_contra_total": 1,
+   "id": 35,
+   "cita_md": "| 3 | 2,87-3,87 | SPLIT ~58 % | primer plano de hombre calvo colocándose un audífono · VIDEO | ¦ - **Transiciones:** todos cortes SECOS, salvo la apertura 3,87-4,0. Sin carteles, placas ni gráficos.",
+   "tier": "C"
+  },
+  {
+   "campo": "habla",
+   "ref": "R68-jj1",
+   "t0": 2.87,
+   "t1": 3.87,
+   "verdad": "vo",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "habla"
+   },
+   "familias_en_contra": [
+    "G"
+   ],
+   "analistas_en_contra": [
+    "gemini_piloto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "habla",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [],
+   "analistas_a_favor": [],
+   "n_analistas": 1,
+   "n_contra_total": 1,
+   "id": 36,
+   "cita_md": "| 3 | 2,87-3,87 | SPLIT ~58 % | primer plano de hombre calvo colocándose un audífono · VIDEO | ¦ - **Transiciones:** todos cortes SECOS, salvo la apertura 3,87-4,0. Sin carteles, placas ni gráficos.",
+   "tier": "C"
+  },
+  {
+   "campo": "caja",
+   "ref": "R68-jj1",
+   "t0": 3.87,
+   "t1": 5.4,
+   "verdad": "[0.16,0.51,0.84,0.82]",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "[0.12,0.38,0.88,0.92]",
+    "banco_B_geometria": "[0.23,0.51,0.84,0.80]"
+   },
+   "familias_en_contra": [
+    "G"
+   ],
+   "analistas_en_contra": [
+    "gemini_piloto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "[0.12,0.38,0.88,0.92]",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "D"
+   ],
+   "analistas_a_favor": [
+    "banco_B_geometria"
+   ],
+   "n_analistas": 2,
+   "n_contra_total": 1,
+   "id": 37,
+   "cita_md": "| 4 | ~4,0-5,4 | INSERT | blíster y caja de betahistina en manos · parece FOTO · caja x 12-87 % → se asienta en **x 16-84 %, y 51-82 %**, esquinas rectas, sin borde · la médica detrás AMPLIADA ~1,35× | ¦ - **Transiciones:** todos cortes SECOS, salvo la apertura 3,87-4,0. Sin carteles, placas ni gráficos. ¦ [no_determinado] plano 1 (frasco/taza) y blister del plano 4: foto o video de movimiento minimo",
+   "tier": "C"
+  },
+  {
+   "campo": "transiciones",
+   "ref": "R68-jj1",
+   "t0": 3.87,
+   "t1": 3.87,
+   "verdad": "ninguna",
+   "subtipo": "sobra",
+   "analistas": {
+    "gemini_piloto": "ninguna",
+    "transiciones_B": "apertura",
+    "L:gemma_e4b": "ninguna",
+    "L:qwen25vl": "ninguna",
+    "L:qwen3vl8b": "ninguna"
+   },
+   "familias_en_contra": [
+    "D"
+   ],
+   "analistas_en_contra": [
+    "transiciones_B"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "existe",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "G",
+    "L"
+   ],
+   "analistas_a_favor": [
+    "L:gemma_e4b",
+    "L:qwen25vl",
+    "L:qwen3vl8b",
+    "gemini_piloto"
+   ],
+   "n_analistas": 5,
+   "n_contra_total": 1,
+   "id": 38,
+   "cita_md": "| 3 | 2,87-3,87 | SPLIT ~58 % | primer plano de hombre calvo colocándose un audífono · VIDEO | ¦ | 3b | 3,87-~4,0 | apertura split→insert | panel desenfocado/estirado (motion blur), ~0,15-0,3 s — ÚNICA transición del tramo | ¦ | 4 | ~4,0-5,4 | INSERT | blíster y caja de betahistina en manos · parece FOTO · caja x 12-87 % → se asienta en **x 16-84 %, y 51-82 %**, esquinas rectas, sin borde · la médica detrás AMPLIADA ~1,35× |",
+   "tier": "C"
+  },
+  {
+   "campo": "persona",
+   "ref": "R68-jj1",
+   "t0": 10.47,
+   "t1": 14.7,
+   "verdad": "mirada=no",
+   "subtipo": "mirada",
+   "analistas": {
+    "persona_mediapipe": "no",
+    "persona_yolo": "sí",
+    "L:gemma_e4b": "no"
+   },
+   "detalle_yaw": "",
+   "familias_en_contra": [
+    "D"
+   ],
+   "analistas_en_contra": [
+    "persona_yolo"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "sí",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "L"
+   ],
+   "analistas_a_favor": [
+    "L:gemma_e4b",
+    "persona_mediapipe"
+   ],
+   "n_analistas": 3,
+   "n_contra_total": 1,
+   "id": 39,
+   "cita_md": "| 6 | 10,47-14,70 | FULL | médica al microscopio, de perfil, anota · VIDEO |",
+   "tier": "C"
+  },
+  {
+   "campo": "habla",
+   "ref": "R68-jj1",
+   "t0": 14.7,
+   "t1": 19.07,
+   "verdad": "vo",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "habla"
+   },
+   "familias_en_contra": [
+    "G"
+   ],
+   "analistas_en_contra": [
+    "gemini_piloto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "habla",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [],
+   "analistas_a_favor": [],
+   "n_analistas": 1,
+   "n_contra_total": 1,
+   "id": 40,
+   "cita_md": "| 7 | 14,70-19,07 | SPLIT ~58 % | hombre con vaso y pastillas, cocina rústica sepia · VIDEO |",
+   "tier": "C"
+  },
+  {
+   "campo": "habla",
+   "ref": "R68-jj1",
+   "t0": 19.07,
+   "t1": 24.1,
+   "verdad": "vo",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "habla"
+   },
+   "familias_en_contra": [
+    "G"
+   ],
+   "analistas_en_contra": [
+    "gemini_piloto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "habla",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [],
+   "analistas_a_favor": [],
+   "n_analistas": 1,
+   "n_contra_total": 1,
+   "id": 41,
+   "cita_md": "| 8 | 19,07-24,10 | SPLIT ~58 % | la médica atendiendo a un paciente de espaldas · VIDEO |",
+   "tier": "C"
+  },
+  {
+   "campo": "habla",
+   "ref": "R68-jj1",
+   "t0": 37.7,
+   "t1": 40.93,
+   "verdad": "vo",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "habla"
+   },
+   "familias_en_contra": [
+    "G"
+   ],
+   "analistas_en_contra": [
+    "gemini_piloto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "habla",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [],
+   "analistas_a_favor": [],
+   "n_analistas": 1,
+   "n_contra_total": 1,
+   "id": 42,
+   "cita_md": "| 14 | 37,70-40,93 | SPLIT ~58 % | hombre de saco oscuro toma una pastilla · casi B/N · VIDEO · línea negra fina en la costura | ¦ [no_determinado] plano 14: 'casi B/N' -> bn null",
+   "tier": "C"
+  },
+  {
+   "campo": "tipo",
+   "ref": "R68-jj1",
+   "t0": 40.93,
+   "t1": 44.8,
+   "verdad": "render_3d",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "persona",
+    "L:qwen25vl": "render_3d",
+    "L:qwen3vl8b": "render_3d"
+   },
+   "familias_en_contra": [
+    "G"
+   ],
+   "analistas_en_contra": [
+    "gemini_piloto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "persona",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "L"
+   ],
+   "analistas_a_favor": [
+    "L:qwen25vl",
+    "L:qwen3vl8b"
+   ],
+   "n_analistas": 3,
+   "n_contra_total": 1,
+   "id": 43,
+   "cita_md": "| 15 | 40,93-44,80 | SPLIT ~58 % | 3D hombre con mano en la oreja, oído iluminado, fondo celeste · zoom a la oreja ~44,0 dentro del clip |",
+   "tier": "C"
+  },
+  {
+   "campo": "tipo",
+   "ref": "R68-jj1",
+   "t0": 44.8,
+   "t1": 49.2,
+   "verdad": "render_3d",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "persona",
+    "L:qwen25vl": "render_3d",
+    "L:gemma_26b": "render_3d",
+    "L:qwen3vl8b": "render_3d"
+   },
+   "familias_en_contra": [
+    "G"
+   ],
+   "analistas_en_contra": [
+    "gemini_piloto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "persona",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "L"
+   ],
+   "analistas_a_favor": [
+    "L:gemma_26b",
+    "L:qwen25vl",
+    "L:qwen3vl8b"
+   ],
+   "n_analistas": 4,
+   "n_contra_total": 1,
+   "id": 44,
+   "cita_md": "| 16 | 44,80-49,20 | SPLIT ~58 % | 3D glóbulos rojos con partículas doradas |",
+   "tier": "C"
+  },
+  {
+   "campo": "tipo",
+   "ref": "R68-jj1",
+   "t0": 56.07,
+   "t1": 61.13,
+   "verdad": "render_3d",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "persona",
+    "L:qwen25vl": "render_3d",
+    "L:qwen3vl8b": "render_3d"
+   },
+   "familias_en_contra": [
+    "G"
+   ],
+   "analistas_en_contra": [
+    "gemini_piloto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "persona",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "L"
+   ],
+   "analistas_a_favor": [
+    "L:qwen25vl",
+    "L:qwen3vl8b"
+   ],
+   "n_analistas": 3,
+   "n_contra_total": 1,
+   "id": 45,
+   "cita_md": "| 19 | 56,07-61,13 | SPLIT ~58 % | 3D estómago e hígado, partícula luminosa que viaja |",
+   "tier": "C"
+  },
+  {
+   "campo": "composicion",
+   "ref": "R68-jj1",
+   "t0": 61.13,
+   "t1": 66.2,
+   "verdad": "apilado",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "apilado",
+    "banco_B_geometria": "split_h"
+   },
+   "familias_en_contra": [
+    "D"
+   ],
+   "analistas_en_contra": [
+    "banco_B_geometria"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "split_h",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "G"
+   ],
+   "analistas_a_favor": [
+    "gemini_piloto"
+   ],
+   "n_analistas": 2,
+   "n_contra_total": 1,
+   "id": 46,
+   "cita_md": "| 20 | 61,13-66,20 | FULL = dos b-rolls apilados 50/50 | arriba pastilla en jugo gástrico · abajo fibras nerviosas rojas · la médica no se ve | ¦ Frasco (0-1,6) y blíster: ¿foto o video de movimiento mínimo? · ¿reinicio o corte del clip de arriba a ~62,6 s? · costura exacta del plano 20. ¦ [no_determinado] reinicio o corte del clip de arriba a ~62,6 s",
+   "tier": "C"
+  },
+  {
+   "campo": "composicion",
+   "ref": "R68-jj2",
+   "t0": 0.0,
+   "t1": 0.8,
+   "verdad": "full",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "full",
+    "banco_B_geometria": "split_v"
+   },
+   "familias_en_contra": [
+    "D"
+   ],
+   "analistas_en_contra": [
+    "banco_B_geometria"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "split_v",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "G"
+   ],
+   "analistas_a_favor": [
+    "gemini_piloto"
+   ],
+   "n_analistas": 2,
+   "n_contra_total": 1,
+   "id": 47,
+   "cita_md": "Cortes reales: 0,80 · 5,10-5,23 (con destello) · 7,97 · 12,77 · 15,73 · 18,27 · 20,73 · 22,97. Coinciden con el scene score; no se comió ni agregó ninguno. ¦ | 1 | 0,00-0,80 | 3D realista/médico, cerebro visto desde arriba (corte axial), color | VIDEO (el brillo y las chispas cambian entre 0,23 y 0,73) | cuadro completo; UNA imagen con línea negra vertical fina al 50 % de ancho (izq. gris con zona roja-naranja inflamada y espiral de oído apagada; der. verde luminoso con partículas). No se ve … ¦ - 0,0-2,7 «día 0 6 años con tinnitus» (1 línea; cruza el corte de 0,80 sin cambiar).",
+   "tier": "C"
+  },
+  {
+   "campo": "tipo",
+   "ref": "R68-jj2",
+   "t0": 5.1,
+   "t1": 7.97,
+   "verdad": "manos",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "producto",
+    "L:gemma_e4b": "manos",
+    "L:qwen25vl": "manos",
+    "L:qwen3vl8b": "manos"
+   },
+   "familias_en_contra": [
+    "G"
+   ],
+   "analistas_en_contra": [
+    "gemini_piloto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "producto",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "L"
+   ],
+   "analistas_a_favor": [
+    "L:gemma_e4b",
+    "L:qwen25vl",
+    "L:qwen3vl8b"
+   ],
+   "n_analistas": 4,
+   "n_contra_total": 1,
+   "id": 48,
+   "cita_md": "| 3 | 5,10-7,97 | POV de mano mostrando un sobre (Tinicalm) | VIDEO (el sobre se inclina y gira) | cuadro completo | mano abierta con el sobre azul-celeste, mesa de madera clara desenfocada, luz cálida | «Ya probé de todo y nada, a ver si esto sirve de algo.» |",
+   "tier": "C"
+  },
+  {
+   "campo": "subtitulo",
+   "ref": "R68-jj3",
+   "t0": 0.0,
+   "t1": 144.59,
+   "verdad": "y_centro=0.69",
+   "subtipo": "y_centro",
+   "analistas": {
+    "gemini_piloto": "0.74",
+    "paso_A_ocr_sub": "0.70",
+    "paso_E_ocr_sub": "0.70"
+   },
+   "familias_en_contra": [
+    "G"
+   ],
+   "analistas_en_contra": [
+    "gemini_piloto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "0.74",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "D"
+   ],
+   "analistas_a_favor": [
+    "paso_A_ocr_sub",
+    "paso_E_ocr_sub"
+   ],
+   "n_analistas": 3,
+   "n_contra_total": 1,
+   "id": 49,
+   "cita_md": "Metodo: tiras a 2 cuadros/s (todas), montajes de la rafaga 7,8-8,8 s y 99,1-102,1 s, cuadros sueltos 4,9 · 6,9 · 7,05 · 7,15 · 21,7-22,1 · 56,5 · 107,0 · 118,5-118,9 · 126,1/126,4 · 141,0 · 144,5. Lo que el 2 cuadros/s no permite ver esta en la seccion 6. ¦ | 10 | 13,90-15,80 | filmado por otro, casi quieto, BLANCO Y NEGRO | completo | mujer ~55 sweater en sillon, mano en la frente, laptop encendida, taza (freeze 14,23 = muy poco movimiento) | ¦ | 11 | 15,80-18,10 | filmado por otro, video | completo | hombre ~45 remera gris, borde de la cama, se tapa los oidos, velador calido; CEREBRO ROJO + ondas encima |",
+   "tier": "C"
+  },
+  {
+   "campo": "subtitulo",
+   "ref": "R68-jj3",
+   "t0": 0.0,
+   "t1": 144.59,
+   "verdad": "estilo=mayus_caja_color_por_palabra",
+   "subtipo": "estilo",
+   "analistas": {
+    "gemini_piloto": "mayus_caja_color_por_palabra",
+    "banco_A_estilo": "mayus_caja_color_por_palabra",
+    "banco_A_estilo_windows": "blanco_contorno_sin_caja"
+   },
+   "familias_en_contra": [
+    "D"
+   ],
+   "analistas_en_contra": [
+    "banco_A_estilo_windows"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "blanco_contorno_sin_caja",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "G"
+   ],
+   "analistas_a_favor": [
+    "banco_A_estilo",
+    "gemini_piloto"
+   ],
+   "n_analistas": 3,
+   "n_contra_total": 1,
+   "id": 50,
+   "cita_md": "Metodo: tiras a 2 cuadros/s (todas), montajes de la rafaga 7,8-8,8 s y 99,1-102,1 s, cuadros sueltos 4,9 · 6,9 · 7,05 · 7,15 · 21,7-22,1 · 56,5 · 107,0 · 118,5-118,9 · 126,1/126,4 · 141,0 · 144,5. Lo que el 2 cuadros/s no permite ver esta en la seccion 6. ¦ | 10 | 13,90-15,80 | filmado por otro, casi quieto, BLANCO Y NEGRO | completo | mujer ~55 sweater en sillon, mano en la frente, laptop encendida, taza (freeze 14,23 = muy poco movimiento) | ¦ | 11 | 15,80-18,10 | filmado por otro, video | completo | hombre ~45 remera gris, borde de la cama, se tapa los oidos, velador calido; CEREBRO ROJO + ondas encima |",
+   "tier": "C"
+  },
+  {
+   "campo": "subtitulo",
+   "ref": "R68-jj3",
+   "t0": 0.0,
+   "t1": 144.59,
+   "verdad": "karaoke=sí",
+   "subtipo": "karaoke",
+   "analistas": {
+    "gemini_piloto": "sí",
+    "banco_A_estilo": "sí",
+    "banco_A_estilo_windows": "no"
+   },
+   "familias_en_contra": [
+    "D"
+   ],
+   "analistas_en_contra": [
+    "banco_A_estilo_windows"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "no",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "G"
+   ],
+   "analistas_a_favor": [
+    "banco_A_estilo",
+    "gemini_piloto"
+   ],
+   "n_analistas": 3,
+   "n_contra_total": 1,
+   "id": 51,
+   "cita_md": "Metodo: tiras a 2 cuadros/s (todas), montajes de la rafaga 7,8-8,8 s y 99,1-102,1 s, cuadros sueltos 4,9 · 6,9 · 7,05 · 7,15 · 21,7-22,1 · 56,5 · 107,0 · 118,5-118,9 · 126,1/126,4 · 141,0 · 144,5. Lo que el 2 cuadros/s no permite ver esta en la seccion 6. ¦ | 10 | 13,90-15,80 | filmado por otro, casi quieto, BLANCO Y NEGRO | completo | mujer ~55 sweater en sillon, mano en la frente, laptop encendida, taza (freeze 14,23 = muy poco movimiento) | ¦ | 11 | 15,80-18,10 | filmado por otro, video | completo | hombre ~45 remera gris, borde de la cama, se tapa los oidos, velador calido; CEREBRO ROJO + ondas encima |",
+   "tier": "C"
+  },
+  {
+   "campo": "cortes",
+   "ref": "R68-jj3",
+   "t0": 4.6,
+   "t1": 4.6,
+   "verdad": "sin corte",
+   "subtipo": "sobra",
+   "analistas": {
+    "gemini_piloto": "sin corte",
+    "detector_cortes_B": "4.60"
+   },
+   "familias_en_contra": [
+    "D"
+   ],
+   "analistas_en_contra": [
+    "detector_cortes_B"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "corte",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "G"
+   ],
+   "analistas_a_favor": [
+    "gemini_piloto"
+   ],
+   "n_analistas": 2,
+   "n_contra_total": 1,
+   "id": 52,
+   "cita_md": "| 3 | 3,40-5,60 | ilustracion/3D pictorico oscuro, video leve | completo | hombre ~55 en bata tecleando, cuarto oscuro con post-its y monitor; humo en la pared. GLOBO ver 2.1 | ¦ 2.1 GLOBO de historieta, plano 3: «¡EL TINNITUS NO TIENE CURA!» en 2 renglones, mayuscula italica negra gruesa sobre globo blanco con cola hacia abajo-izq. (a la cabeza del hombre). Caja x 22-100 %, y 5-40 %. Aparece entre 4,23 y 4,73 y dura hasta el corte 5,60. Pop-in: no se ve si es animacion de edicion o si viene dentro del clip (el t…",
+   "tier": "C"
+  },
+  {
+   "campo": "tipo",
+   "ref": "R68-jj3",
+   "t0": 6.6,
+   "t1": 7.1,
+   "verdad": "persona",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "ilustracion_2d",
+    "L:gemma_e4b": "persona",
+    "L:qwen25vl": "persona",
+    "L:qwen3vl8b": "persona"
+   },
+   "familias_en_contra": [
+    "G"
+   ],
+   "analistas_en_contra": [
+    "gemini_piloto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "ilustracion_2d",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "L"
+   ],
+   "analistas_a_favor": [
+    "L:gemma_e4b",
+    "L:qwen25vl",
+    "L:qwen3vl8b"
+   ],
+   "n_analistas": 4,
+   "n_contra_total": 1,
+   "id": 53,
+   "cita_md": "| 5 | 6,60-~7,10 | filmado por otro, video | completo | hombre ~45 barba gris, remera oliva, primerisimo primer plano de la cara, sonrie mirando fuera de cuadro (derecha); parche oliva detras de la oreja. El sistema lo fusiono con el 4 | ¦ Scene score: marco de mas = 7,97-8,57 (5 cortes), 99,27-101,93 (17), 126,23; se comio = la barra blanca ~7,1 (el scene score la partio como parte del 6,60), la disolvencia ~22,0 y la disolvencia ~118,7 (cambios reales de plano); y 6,60 vs 7,10 (plano 5 corto de 0,5 s). ¦ Subtitulo: mayuscula blanca, sans muy gruesa (tipo Montserrat/Poppins ExtraBold), borde/sombra negra; las vocales con tilde salen en glifo mas chico (OÍDO, LEÍDO: fuente de reemplazo). Cartel de 2-4 palabras en 1-3 renglones centrados (max ~75 % del ancho), cambia cada ~0,8-1,5 s. Karaoke tipo caja: la palabra que suena lleva una CAJA NA…",
+   "tier": "C"
+  },
+  {
+   "campo": "transiciones_tipo",
+   "ref": "R68-jj3",
+   "t0": 6.6,
+   "t1": 7.2,
+   "verdad": "barra_luz",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "luz",
+    "transiciones_B": "barra_luz"
+   },
+   "familias_en_contra": [
+    "G"
+   ],
+   "analistas_en_contra": [
+    "gemini_piloto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "luz",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "D"
+   ],
+   "analistas_a_favor": [
+    "transiciones_B"
+   ],
+   "n_analistas": 2,
+   "n_contra_total": 1,
+   "id": 54,
+   "cita_md": "| 5 | 6,60-~7,10 | filmado por otro, video | completo | hombre ~45 barba gris, remera oliva, primerisimo primer plano de la cara, sonrie mirando fuera de cuadro (derecha); parche oliva detras de la oreja. El sistema lo fusiono con el 4 | ¦ | (T1) | ~7,05-7,35 | TRANSICION | barra blanca vertical que barre de izq. a der. revelando el plano 6 (ver 3) | ¦ Scene score: marco de mas = 7,97-8,57 (5 cortes), 99,27-101,93 (17), 126,23; se comio = la barra blanca ~7,1 (el scene score la partio como parte del 6,60), la disolvencia ~22,0 y la disolvencia ~118,7 (cambios reales de plano); y 6,60 vs 7,10 (plano 5 corto de 0,5 s).",
+   "tier": "C"
+  },
+  {
+   "campo": "cortes",
+   "ref": "R68-jj3",
+   "t0": 7.1,
+   "t1": 7.1,
+   "verdad": "7.10",
+   "subtipo": "corrido",
+   "analistas": {
+    "gemini_piloto": "6.60 (-0.50)",
+    "detector_cortes_B": "7.27"
+   },
+   "deltas": {
+    "gemini_piloto": -0.5
+   },
+   "familias_en_contra": [
+    "G"
+   ],
+   "analistas_en_contra": [
+    "gemini_piloto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "corrido antes",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "D"
+   ],
+   "analistas_a_favor": [
+    "detector_cortes_B"
+   ],
+   "n_analistas": 2,
+   "n_contra_total": 1,
+   "id": 55,
+   "cita_md": "| 5 | 6,60-~7,10 | filmado por otro, video | completo | hombre ~45 barba gris, remera oliva, primerisimo primer plano de la cara, sonrie mirando fuera de cuadro (derecha); parche oliva detras de la oreja. El sistema lo fusiono con el 4 | ¦ | (T1) | ~7,05-7,35 | TRANSICION | barra blanca vertical que barre de izq. a der. revelando el plano 6 (ver 3) | ¦ | 6 | ~7,2-9,10 | ilustracion 2D animada, video | completo | cigarras verdes gritando dentro de un canal auditivo rosado. La «rafaga» 7,97-8,57 son falsos cortes: es un solo clip animado continuo (confirmado en montaje) |",
+   "tier": "C"
+  },
+  {
+   "campo": "cortes",
+   "ref": "R68-jj3",
+   "t0": 22.0,
+   "t1": 22.0,
+   "verdad": "22.00",
+   "subtipo": "falta",
+   "analistas": {
+    "gemini_piloto": "22.00",
+    "detector_cortes_B": "sin corte"
+   },
+   "deltas": {},
+   "familias_en_contra": [
+    "D"
+   ],
+   "analistas_en_contra": [
+    "detector_cortes_B"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "sin corte",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "G"
+   ],
+   "analistas_a_favor": [
+    "gemini_piloto"
+   ],
+   "n_analistas": 2,
+   "n_contra_total": 1,
+   "id": 56,
+   "cita_md": "| 12 | 18,10-~21,9 | 3D realista cinematografico oscuro, video | completo | cabeza/busto calvo en un remolino de burbujas de comentario grises y rojas, ojos rojos brillantes | ¦ | (T2) | ~21,8-22,1 | TRANSICION | disolvencia (cross-fade) ~0,3 s, el scene score no la vio | ¦ | 13 | ~22,0-25,17 | POV mano, video | completo | celular vertical en la cama, hilo de comentarios de un foro legible-borroso, mano a la derecha; azul oscuro, de noche |",
+   "tier": "C"
+  },
+  {
+   "campo": "habla",
+   "ref": "R68-jj3",
+   "t0": 51.7,
+   "t1": 55.53,
+   "verdad": "vo",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "vo",
+    "habla_boca": "habla"
+   },
+   "familias_en_contra": [
+    "D"
+   ],
+   "analistas_en_contra": [
+    "habla_boca"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "habla",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "G"
+   ],
+   "analistas_a_favor": [
+    "gemini_piloto"
+   ],
+   "n_analistas": 2,
+   "n_contra_total": 1,
+   "id": 57,
+   "cita_md": "| 23 | 51,70-55,53 | filmado por otro, casi quieto | completo | hombre ~60 con anteojos, remera azul, mano en el menton mirando la laptop, ventana con calle; foto con zoom o video muy lento: no se ve claro |",
+   "tier": "C"
+  },
+  {
+   "campo": "composicion",
+   "ref": "R68-jj3",
+   "t0": 55.53,
+   "t1": 58.87,
+   "verdad": "full",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "split_h",
+    "banco_B_geometria": "full"
+   },
+   "familias_en_contra": [
+    "G"
+   ],
+   "analistas_en_contra": [
+    "gemini_piloto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "split_h",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "D"
+   ],
+   "analistas_a_favor": [
+    "banco_B_geometria"
+   ],
+   "n_analistas": 2,
+   "n_contra_total": 1,
+   "id": 58,
+   "cita_md": "| 24 | 55,53-58,87 | VIDEO, composicion fusionada | completo, SIN costura | arriba foto real: mano con frasco «Ginkgo Biloba 120 mg» (marca de tercero) sobre mesa con taza; un tubo amarillo brillante baja desde el frasco hasta un estomago 3D abajo; la pastilla cae y se disuelve; el brillo recorre el intestino. NO es pantalla dividida (ve…",
+   "tier": "C"
+  },
+  {
+   "campo": "overlays",
+   "ref": "R68-jj3",
+   "t0": 87.25,
+   "t1": 88.75,
+   "verdad": "no es overlay: «AQUIES DONDE ENTRA / INIL»",
+   "subtipo": "grupo_ocr",
+   "analistas": {
+    "gemini_2a_lectura": "subtitulo",
+    "gemini_piloto": "no es overlay",
+    "L:gemma_e4b": "imagen",
+    "L:gemma_26b": "edicion"
+   },
+   "familias_en_contra": [
+    "L"
+   ],
+   "analistas_en_contra": [
+    "L:gemma_26b"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "overlay",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "G"
+   ],
+   "analistas_a_favor": [
+    "L:gemma_e4b",
+    "gemini_2a_lectura",
+    "gemini_piloto"
+   ],
+   "n_analistas": 4,
+   "n_contra_total": 1,
+   "id": 59,
+   "cita_md": "| 35 | 87,33-89,33 | selfie / a camara (no se ve si mueve la boca), video | completo | mujer ~45 pelo recogido, living claro con cuadros, sonrie a camara; sobre en la mano izquierda (abajo-izq.), con la derecha sube un parche redondo a la altura de la oreja y lo muestra | ¦ Subtitulo: mayuscula blanca, sans muy gruesa (tipo Montserrat/Poppins ExtraBold), borde/sombra negra; las vocales con tilde salen en glifo mas chico (OÍDO, LEÍDO: fuente de reemplazo). Cartel de 2-4 palabras en 1-3 renglones centrados (max ~75 % del ancho), cambia cada ~0,8-1,5 s. Karaoke tipo caja: la palabra que suena lleva una CAJA NA…",
+   "tier": "C"
+  },
+  {
+   "campo": "persona",
+   "ref": "R68-jj3",
+   "t0": 87.33,
+   "t1": 89.33,
+   "verdad": "mirada=sí",
+   "subtipo": "mirada",
+   "analistas": {
+    "persona_mediapipe": "no",
+    "persona_yolo": "sí",
+    "L:gemma_e4b": "sí"
+   },
+   "detalle_yaw": "(yaw -0.167, perfil desde 0,30) ",
+   "familias_en_contra": [
+    "D"
+   ],
+   "analistas_en_contra": [
+    "persona_mediapipe"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "no",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "L"
+   ],
+   "analistas_a_favor": [
+    "L:gemma_e4b",
+    "persona_yolo"
+   ],
+   "n_analistas": 3,
+   "n_contra_total": 1,
+   "id": 60,
+   "cita_md": "| 35 | 87,33-89,33 | selfie / a camara (no se ve si mueve la boca), video | completo | mujer ~45 pelo recogido, living claro con cuadros, sonrie a camara; sobre en la mano izquierda (abajo-izq.), con la derecha sube un parche redondo a la altura de la oreja y lo muestra | ¦ Subtitulo: mayuscula blanca, sans muy gruesa (tipo Montserrat/Poppins ExtraBold), borde/sombra negra; las vocales con tilde salen en glifo mas chico (OÍDO, LEÍDO: fuente de reemplazo). Cartel de 2-4 palabras en 1-3 renglones centrados (max ~75 % del ancho), cambia cada ~0,8-1,5 s. Karaoke tipo caja: la palabra que suena lleva una CAJA NA…",
+   "tier": "C"
+  },
+  {
+   "campo": "medio",
+   "ref": "R68-jj3",
+   "t0": 95.03,
+   "t1": 97.53,
+   "verdad": "video",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "foto",
+    "banco_A_medio_diff": "video",
+    "paso_E_movimiento": "video"
+   },
+   "familias_en_contra": [
+    "G"
+   ],
+   "analistas_en_contra": [
+    "gemini_piloto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "foto",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "D"
+   ],
+   "analistas_a_favor": [
+    "banco_A_medio_diff",
+    "paso_E_movimiento"
+   ],
+   "n_analistas": 3,
+   "n_contra_total": 1,
+   "id": 61,
+   "cita_md": "| 38 | 95,03-97,53 | POV mano, video | completo | dos manos sosteniendo hojas de ginkgo, espinaca y una flor, fondo verde de campo desenfocado | ¦ Subtitulo: mayuscula blanca, sans muy gruesa (tipo Montserrat/Poppins ExtraBold), borde/sombra negra; las vocales con tilde salen en glifo mas chico (OÍDO, LEÍDO: fuente de reemplazo). Cartel de 2-4 palabras en 1-3 renglones centrados (max ~75 % del ancho), cambia cada ~0,8-1,5 s. Karaoke tipo caja: la palabra que suena lleva una CAJA NA…",
+   "tier": "C"
+  },
+  {
+   "campo": "tipo",
+   "ref": "R68-jj3",
+   "t0": 95.03,
+   "t1": 97.53,
+   "verdad": "manos",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "render_3d",
+    "L:gemma_e4b": "manos",
+    "L:qwen25vl": "manos",
+    "L:qwen3vl8b": "manos"
+   },
+   "familias_en_contra": [
+    "G"
+   ],
+   "analistas_en_contra": [
+    "gemini_piloto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "render_3d",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "L"
+   ],
+   "analistas_a_favor": [
+    "L:gemma_e4b",
+    "L:qwen25vl",
+    "L:qwen3vl8b"
+   ],
+   "n_analistas": 4,
+   "n_contra_total": 1,
+   "id": 62,
+   "cita_md": "| 38 | 95,03-97,53 | POV mano, video | completo | dos manos sosteniendo hojas de ginkgo, espinaca y una flor, fondo verde de campo desenfocado | ¦ Subtitulo: mayuscula blanca, sans muy gruesa (tipo Montserrat/Poppins ExtraBold), borde/sombra negra; las vocales con tilde salen en glifo mas chico (OÍDO, LEÍDO: fuente de reemplazo). Cartel de 2-4 palabras en 1-3 renglones centrados (max ~75 % del ancho), cambia cada ~0,8-1,5 s. Karaoke tipo caja: la palabra que suena lleva una CAJA NA…",
+   "tier": "C"
+  },
+  {
+   "campo": "cortes",
+   "ref": "R68-jj3",
+   "t0": 114.57,
+   "t1": 114.57,
+   "verdad": "sin corte",
+   "subtipo": "sobra",
+   "analistas": {
+    "gemini_piloto": "sin corte",
+    "detector_cortes_B": "114.57"
+   },
+   "familias_en_contra": [
+    "D"
+   ],
+   "analistas_en_contra": [
+    "detector_cortes_B"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "corte",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "G"
+   ],
+   "analistas_a_favor": [
+    "gemini_piloto"
+   ],
+   "n_analistas": 2,
+   "n_contra_total": 1,
+   "id": 63,
+   "cita_md": "| 43 | 112,07-115,97 | 3D medico con persona, video continuo | completo | hombre ~28 sin remera, perfil, mano en la mandibula/oido, mueca de dolor; fondo turquesa; el cerebro/oido pasa de naranja a verde y el sonrie (114,2-115,7) |",
+   "tier": "C"
+  },
+  {
+   "campo": "cortes",
+   "ref": "R68-jj3",
+   "t0": 118.7,
+   "t1": 118.7,
+   "verdad": "118.70",
+   "subtipo": "falta",
+   "analistas": {
+    "gemini_piloto": "118.70",
+    "detector_cortes_B": "sin corte"
+   },
+   "deltas": {},
+   "familias_en_contra": [
+    "D"
+   ],
+   "analistas_en_contra": [
+    "detector_cortes_B"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "sin corte",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "G"
+   ],
+   "analistas_a_favor": [
+    "gemini_piloto"
+   ],
+   "n_analistas": 2,
+   "n_contra_total": 1,
+   "id": 64,
+   "cita_md": "| 44 | 115,97-~118,6 | 3D medico, video | completo | arteria roja: pared con placa/escombros que se abre y deja pasar globulos rojos | ¦ | (T3) | ~118,5-118,9 | TRANSICION | disolvencia ~0,4 s (scene score no la vio) | ¦ | 45 | ~118,8-122,27 | 3D medico, video | completo | cerebro con columna neuronal; rayo cian en espiral que se vuelve ondas concentricas calmas |",
+   "tier": "C"
+  },
+  {
+   "campo": "tipo",
+   "ref": "R68-jj3",
+   "t0": 122.27,
+   "t1": 124.73,
+   "verdad": "manos",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "producto",
+    "L:gemma_e4b": "manos",
+    "L:qwen25vl": "manos",
+    "L:gemma_26b": "manos",
+    "L:qwen3vl8b": "manos"
+   },
+   "familias_en_contra": [
+    "G"
+   ],
+   "analistas_en_contra": [
+    "gemini_piloto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "producto",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "L"
+   ],
+   "analistas_a_favor": [
+    "L:gemma_26b",
+    "L:gemma_e4b",
+    "L:qwen25vl",
+    "L:qwen3vl8b"
+   ],
+   "n_analistas": 5,
+   "n_contra_total": 1,
+   "id": 65,
+   "cita_md": "| 46 | 122,27-124,73 | POV mano, video | completo | mano sosteniendo el sobre Tinicalm en un parque soleado; la mano baja a 124,2 |",
+   "tier": "C"
+  },
+  {
+   "campo": "persona",
+   "ref": "R68-jj3",
+   "t0": 124.73,
+   "t1": 127.1,
+   "verdad": "orient=perfil",
+   "subtipo": "orient",
+   "analistas": {
+    "persona_mediapipe": "perfil",
+    "persona_yolo": "diagonal",
+    "L:gemma_e4b": "perfil"
+   },
+   "detalle_yaw": "",
+   "familias_en_contra": [
+    "D"
+   ],
+   "analistas_en_contra": [
+    "persona_yolo"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "diagonal",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "L"
+   ],
+   "analistas_a_favor": [
+    "L:gemma_e4b",
+    "persona_mediapipe"
+   ],
+   "n_analistas": 3,
+   "n_contra_total": 1,
+   "id": 66,
+   "cita_md": "| 47 | 124,73-127,10 | filmado por otro, video | completo | mujer ~50 camisa blanca en la playa al atardecer, de perfil, CEREBRO VERDE holografico; sube la mano a la frente. Corte 126,23 = FALSO (plano continuo) | ¦ Scene score: marco de mas = 7,97-8,57 (5 cortes), 99,27-101,93 (17), 126,23; se comio = la barra blanca ~7,1 (el scene score la partio como parte del 6,60), la disolvencia ~22,0 y la disolvencia ~118,7 (cambios reales de plano); y 6,60 vs 7,10 (plano 5 corto de 0,5 s).",
+   "tier": "C"
+  },
+  {
+   "campo": "persona",
+   "ref": "R68-jj3",
+   "t0": 131.63,
+   "t1": 133.77,
+   "verdad": "orient=perfil",
+   "subtipo": "orient",
+   "analistas": {
+    "persona_mediapipe": "perfil",
+    "persona_yolo": "perfil",
+    "L:gemma_e4b": "diagonal"
+   },
+   "detalle_yaw": "",
+   "familias_en_contra": [
+    "L"
+   ],
+   "analistas_en_contra": [
+    "L:gemma_e4b"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "diagonal",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "D"
+   ],
+   "analistas_a_favor": [
+    "persona_mediapipe",
+    "persona_yolo"
+   ],
+   "n_analistas": 3,
+   "n_contra_total": 1,
+   "id": 67,
+   "cita_md": "| 50 | 131,63-133,77 | filmado por otro, video | completo | hombre ~45 manejando, perfil, parche redondo detras de la oreja, luz de atardecer |",
+   "tier": "C"
+  },
+  {
+   "campo": "persona",
+   "ref": "R68-jj3",
+   "t0": 133.77,
+   "t1": 136.83,
+   "verdad": "mirada=sí",
+   "subtipo": "mirada",
+   "analistas": {
+    "persona_mediapipe": "no",
+    "persona_yolo": "sí",
+    "L:gemma_e4b": "sí"
+   },
+   "detalle_yaw": "(yaw 0.166, perfil desde 0,30) ",
+   "familias_en_contra": [
+    "D"
+   ],
+   "analistas_en_contra": [
+    "persona_mediapipe"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "no",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "L"
+   ],
+   "analistas_a_favor": [
+    "L:gemma_e4b",
+    "persona_yolo"
+   ],
+   "n_analistas": 3,
+   "n_contra_total": 1,
+   "id": 68,
+   "cita_md": "| 51 | 133,77-136,83 | filmado por otro, video, mira a camara | completo | hombre ~45 camisa azul, oficina con iMac, sonrie a camara con el sobre abajo-izq. y lo sube hasta tapar media cara (134,7-136,7) | ¦ Subtitulo: mayuscula blanca, sans muy gruesa (tipo Montserrat/Poppins ExtraBold), borde/sombra negra; las vocales con tilde salen en glifo mas chico (OÍDO, LEÍDO: fuente de reemplazo). Cartel de 2-4 palabras en 1-3 renglones centrados (max ~75 % del ancho), cambia cada ~0,8-1,5 s. Karaoke tipo caja: la palabra que suena lleva una CAJA NA…",
+   "tier": "C"
+  },
+  {
+   "campo": "persona",
+   "ref": "R68-jj3",
+   "t0": 136.83,
+   "t1": 138.63,
+   "verdad": "mirada=no",
+   "subtipo": "mirada",
+   "analistas": {
+    "persona_mediapipe": "no",
+    "persona_yolo": "sí",
+    "L:gemma_e4b": "no"
+   },
+   "detalle_yaw": "",
+   "familias_en_contra": [
+    "D"
+   ],
+   "analistas_en_contra": [
+    "persona_yolo"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "sí",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "L"
+   ],
+   "analistas_a_favor": [
+    "L:gemma_e4b",
+    "persona_mediapipe"
+   ],
+   "n_analistas": 3,
+   "n_contra_total": 1,
+   "id": 69,
+   "cita_md": "| 52 | 136,83-138,63 | filmado por otro, video | completo | hombre ~35 camisa azul marino en reunion, de perfil, escribe, parche en la oreja; gente borrosa atras |",
+   "tier": "C"
+  },
+  {
+   "campo": "overlays",
+   "ref": "R68-jj3",
+   "t0": 143.87,
+   "t1": 144.59,
+   "verdad": "no es overlay (Gemini: cartel «Recupera tu silencio»)",
+   "subtipo": "extra_gemini",
+   "analistas": {
+    "gemini_piloto": "cartel"
+   },
+   "familias_en_contra": [
+    "G"
+   ],
+   "analistas_en_contra": [
+    "gemini_piloto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "overlay",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [],
+   "analistas_a_favor": [],
+   "n_analistas": 1,
+   "n_contra_total": 1,
+   "id": 70,
+   "cita_md": "| 55 | 143,87-144,59 (0,7 s) | placa de diseno grafico sobre foto de bosque, quieta | completo | ver 2.4. El subtitulo del plano anterior se queda ~0,4 s encima | ¦ Subtitulo: mayuscula blanca, sans muy gruesa (tipo Montserrat/Poppins ExtraBold), borde/sombra negra; las vocales con tilde salen en glifo mas chico (OÍDO, LEÍDO: fuente de reemplazo). Cartel de 2-4 palabras en 1-3 renglones centrados (max ~75 % del ancho), cambia cada ~0,8-1,5 s. Karaoke tipo caja: la palabra que suena lleva una CAJA NA…",
+   "tier": "C"
+  },
+  {
+   "campo": "overlays",
+   "ref": "R68-jj3",
+   "t0": 143.87,
+   "t1": 144.59,
+   "verdad": "no es overlay (Gemini: boton «Floravance»)",
+   "subtipo": "extra_gemini",
+   "analistas": {
+    "gemini_piloto": "boton"
+   },
+   "familias_en_contra": [
+    "G"
+   ],
+   "analistas_en_contra": [
+    "gemini_piloto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "overlay",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [],
+   "analistas_a_favor": [],
+   "n_analistas": 1,
+   "n_contra_total": 1,
+   "id": 71,
+   "cita_md": "| 55 | 143,87-144,59 (0,7 s) | placa de diseno grafico sobre foto de bosque, quieta | completo | ver 2.4. El subtitulo del plano anterior se queda ~0,4 s encima | ¦ Subtitulo: mayuscula blanca, sans muy gruesa (tipo Montserrat/Poppins ExtraBold), borde/sombra negra; las vocales con tilde salen en glifo mas chico (OÍDO, LEÍDO: fuente de reemplazo). Cartel de 2-4 palabras en 1-3 renglones centrados (max ~75 % del ancho), cambia cada ~0,8-1,5 s. Karaoke tipo caja: la palabra que suena lleva una CAJA NA…",
+   "tier": "C"
+  },
+  {
+   "campo": "persona",
+   "ref": "R68-jj4",
+   "t0": 5.6,
+   "t1": 8.1,
+   "verdad": "orient=perfil",
+   "subtipo": "orient",
+   "analistas": {
+    "persona_mediapipe": "perfil",
+    "persona_yolo": "perfil",
+    "L:gemma_e4b": "diagonal"
+   },
+   "detalle_yaw": "",
+   "familias_en_contra": [
+    "L"
+   ],
+   "analistas_en_contra": [
+    "L:gemma_e4b"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "diagonal",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "D"
+   ],
+   "analistas_a_favor": [
+    "persona_mediapipe",
+    "persona_yolo"
+   ],
+   "n_analistas": 3,
+   "n_contra_total": 1,
+   "id": 72,
+   "cita_md": "| 4 | 5,6-8,1 | VIDEO (NO selfie; filmada por otro) | Mujer ~42, coleta negra alta, remera roja, aros grandes de aro, cocina blanca con ventana a la derecha. De PERFIL mirando hacia la derecha del cuadro; se toca con el dedo detrás de la oreja; sonríe y a ~7,2 cierra los ojos (placer/alivio). | completo, plano medio |",
+   "tier": "C"
+  },
+  {
+   "campo": "medio",
+   "ref": "R68-jj5",
+   "t0": 0.0,
+   "t1": 0.43,
+   "verdad": "foto",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "video",
+    "banco_A_medio_diff": "foto",
+    "paso_E_movimiento": "foto"
+   },
+   "familias_en_contra": [
+    "G"
+   ],
+   "analistas_en_contra": [
+    "gemini_piloto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "video",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "D"
+   ],
+   "analistas_a_favor": [
+    "banco_A_medio_diff",
+    "paso_E_movimiento"
+   ],
+   "n_analistas": 3,
+   "n_contra_total": 1,
+   "id": 73,
+   "cita_md": "Método: `inicio_01` (0-10 s a 2 cuadros/s), `todo_01..04` (1 cuadro/s hasta 87,5 s) y el cuadro grande 0,2 s. Revisé los 87 s buscando carteles/placas/inserts sin corte. ¦ El video es en realidad DOS cosas: una cadena de 5 imágenes a pantalla completa con el médico recortado encima (0-2,5 s) y un plano único sostenido (2,5-87,7 s). ¦ | 1 | 0,0-0,43 | IMAGEN fija (generada, con filtro duotono azul/térmico) | MUJER ~48, camisa azul, en una oficina con colegas borrosos, mano en la mejilla, oreja con brillo naranja-amarillo. | pantalla completa + PIP del médico |",
+   "tier": "C"
+  },
+  {
+   "campo": "composicion",
+   "ref": "R68-jj5",
+   "t0": 1.97,
+   "t1": 2.5,
+   "verdad": "pip",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "pip",
+    "banco_B_geometria": "full"
+   },
+   "familias_en_contra": [
+    "D"
+   ],
+   "analistas_en_contra": [
+    "banco_B_geometria"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "full",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "G"
+   ],
+   "analistas_a_favor": [
+    "gemini_piloto"
+   ],
+   "n_analistas": 2,
+   "n_contra_total": 1,
+   "id": 74,
+   "cita_md": "El video es en realidad DOS cosas: una cadena de 5 imágenes a pantalla completa con el médico recortado encima (0-2,5 s) y un plano único sostenido (2,5-87,7 s). ¦ | 5 | 1,97-2,5 | IMAGEN fija (render 3D) | Cóclea y estructuras del oído interno con brasas rojas/lava y chispas sobre fondo azul-negro. | idem | ¦ | PIP | 0,0-2,5 | recorte del médico (persona sola, sin fondo) | El mismo médico del plano 6, sentado con manos juntas, boca en movimiento (dice «uno…cinco»). Va en la esquina inferior IZQUIERDA: x ≈ 3-52 % del ancho, y ≈ 57-100 % del alto (cortado por el borde inferior); cabeza ~15 % del ancho. Sin borde ni marco. | PIP recortado |",
+   "tier": "C"
+  },
+  {
+   "campo": "medio",
+   "ref": "R68-jj5",
+   "t0": 1.97,
+   "t1": 2.5,
+   "verdad": "foto",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "video",
+    "banco_A_medio_diff": "foto",
+    "paso_E_movimiento": "foto"
+   },
+   "familias_en_contra": [
+    "G"
+   ],
+   "analistas_en_contra": [
+    "gemini_piloto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "video",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "D"
+   ],
+   "analistas_a_favor": [
+    "banco_A_medio_diff",
+    "paso_E_movimiento"
+   ],
+   "n_analistas": 3,
+   "n_contra_total": 1,
+   "id": 75,
+   "cita_md": "El video es en realidad DOS cosas: una cadena de 5 imágenes a pantalla completa con el médico recortado encima (0-2,5 s) y un plano único sostenido (2,5-87,7 s). ¦ | 5 | 1,97-2,5 | IMAGEN fija (render 3D) | Cóclea y estructuras del oído interno con brasas rojas/lava y chispas sobre fondo azul-negro. | idem | ¦ | PIP | 0,0-2,5 | recorte del médico (persona sola, sin fondo) | El mismo médico del plano 6, sentado con manos juntas, boca en movimiento (dice «uno…cinco»). Va en la esquina inferior IZQUIERDA: x ≈ 3-52 % del ancho, y ≈ 57-100 % del alto (cortado por el borde inferior); cabeza ~15 % del ancho. Sin borde ni marco. | PIP recortado |",
+   "tier": "C"
+  },
+  {
+   "campo": "medio",
+   "ref": "R68-jj6",
+   "t0": 0.0,
+   "t1": 0.47,
+   "verdad": "video",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "video",
+    "banco_A_medio_diff": "foto",
+    "paso_E_movimiento": "video"
+   },
+   "familias_en_contra": [
+    "D"
+   ],
+   "analistas_en_contra": [
+    "banco_A_medio_diff"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "foto",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "G"
+   ],
+   "analistas_a_favor": [
+    "gemini_piloto",
+    "paso_E_movimiento"
+   ],
+   "n_analistas": 3,
+   "n_contra_total": 1,
+   "id": 76,
+   "cita_md": "Método: 10 mosaicos (0-301 s) + 3 cuadros grandes + 3 montajes extra míos (54-58 s; 14,0-16,9 s; ±0,03 s de cada corte). `ffmpeg scene > 0,12` da EXACTAMENTE los mismos 16 cortes → no hay corte oculto después de 38,6 s. Transcripción: NO existe (`frase_por_plano.py` falló: falta `edit/transcripts/jj6.json`); la voz de cada plano se deduc… ¦ | 1 | 0,00-0,47 | doctor HABLA a cámara (boca abierta), VIDEO | cuadro completo | doctor sentado, manos en rodillas. Sub «mira atentamente lo que le ocurre a tus oídos» ya puesto | «mira atentamente lo que le ocurre a tus oídos» | ¦ - Posición vertical: ≈50 % en 0-5 s (sobre el 3D y sobre el doctor con insert); ≈56-59 % del cuadro (altura del pecho del doctor) de 5 s a 301 s. Sin cambio entre «completo» y «insert»: con los inserts inferiores el sub queda pegado ARRIBA del insert y lo roza/solapa unos puntos (insert desde 53-57 %, sub termina ≈56-60 %). Con el insert…",
+   "tier": "C"
+  },
+  {
+   "campo": "subtitulo",
+   "ref": "R68-jj6",
+   "t0": 0.0,
+   "t1": 301.39,
+   "verdad": "y_centro=0.57",
+   "subtipo": "y_centro",
+   "analistas": {
+    "gemini_piloto": "0.48",
+    "paso_A_ocr_sub": "0.57",
+    "paso_E_ocr_sub": "0.57"
+   },
+   "familias_en_contra": [
+    "G"
+   ],
+   "analistas_en_contra": [
+    "gemini_piloto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "0.48",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "D"
+   ],
+   "analistas_a_favor": [
+    "paso_A_ocr_sub",
+    "paso_E_ocr_sub"
+   ],
+   "n_analistas": 3,
+   "n_contra_total": 1,
+   "id": 77,
+   "cita_md": "Método: 10 mosaicos (0-301 s) + 3 cuadros grandes + 3 montajes extra míos (54-58 s; 14,0-16,9 s; ±0,03 s de cada corte). `ffmpeg scene > 0,12` da EXACTAMENTE los mismos 16 cortes → no hay corte oculto después de 38,6 s. Transcripción: NO existe (`frase_por_plano.py` falló: falta `edit/transcripts/jj6.json`); la voz de cada plano se deduc… ¦ | 14 | 25,67-35,93 | doctor HABLA | completo | señala/gesticula; nunca señala la lámina de forma visible | «sino porque los médicos no han seguido de cerca esta patología y siguen recomendando soluciones que no atacan la causa ¿Alguna vez escuchaste a alguien decir que su doctor le dijo que aprendiera a vivir con ese…» | ¦ | 15 | 35,93-38,57 | persona NO habla a cámara; VIDEO (cambian gestos y brazos entre 36,2 y 38,2), BLANCO Y NEGRO, mudo | PANTALLA COMPLETA | consultorio: médico ~50 canoso de perfil a la izquierda, gesticula explicando con ambas manos; paciente ~50 de camisa oscura, brazos cruzados, mirada baja, desanimado, a la derecha; escritorio con …",
+   "tier": "C"
+  },
+  {
+   "campo": "persona",
+   "ref": "R68-jj6",
+   "t0": 14.1,
+   "t1": 15.53,
+   "verdad": "mirada=no",
+   "subtipo": "mirada",
+   "analistas": {
+    "persona_mediapipe": "sí",
+    "persona_yolo": "no",
+    "L:gemma_e4b": "no"
+   },
+   "detalle_yaw": "(yaw 0.072, perfil desde 0,30) ",
+   "familias_en_contra": [
+    "D"
+   ],
+   "analistas_en_contra": [
+    "persona_mediapipe"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "sí",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "L"
+   ],
+   "analistas_a_favor": [
+    "L:gemma_e4b",
+    "persona_yolo"
+   ],
+   "n_analistas": 3,
+   "n_contra_total": 1,
+   "id": 78,
+   "cita_md": "Método: 10 mosaicos (0-301 s) + 3 cuadros grandes + 3 montajes extra míos (54-58 s; 14,0-16,9 s; ±0,03 s de cada corte). `ffmpeg scene > 0,12` da EXACTAMENTE los mismos 16 cortes → no hay corte oculto después de 38,6 s. Transcripción: NO existe (`frase_por_plano.py` falló: falta `edit/transcripts/jj6.json`); la voz de cada plano se deduc… ¦ | T | 14,10-14,30 | TRANSICIÓN de luz | — | destello blanco → naranja cálido sobre el corte doctor→foto sepia (14,13 casi todo blanco, 14,2 naranja). Es la ÚNICA transición del video | — | ¦ - Transiciones: cortes SECOS en todo, salvo una luz cálida de 0,2 s en 14,10 (doctor → foto sepia). Los dos «cortes» 14,10/14,30 = inicio y fin de esa luz. Entrada animada (zoom desde pantalla completa borrosa) del insert split en 23,4. Los 15 cortes restantes: sin SFX visible, sin whip.",
+   "tier": "C"
+  },
+  {
+   "campo": "persona",
+   "ref": "R68-jj6",
+   "t0": 14.1,
+   "t1": 15.53,
+   "verdad": "postura=sentado",
+   "subtipo": "postura",
+   "analistas": {
+    "persona_mediapipe": "sentado",
+    "persona_yolo": "sentado",
+    "L:gemma_e4b": "de_pie"
+   },
+   "detalle_yaw": "",
+   "familias_en_contra": [
+    "L"
+   ],
+   "analistas_en_contra": [
+    "L:gemma_e4b"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "de_pie",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "D"
+   ],
+   "analistas_a_favor": [
+    "persona_mediapipe",
+    "persona_yolo"
+   ],
+   "n_analistas": 3,
+   "n_contra_total": 1,
+   "id": 79,
+   "cita_md": "Método: 10 mosaicos (0-301 s) + 3 cuadros grandes + 3 montajes extra míos (54-58 s; 14,0-16,9 s; ±0,03 s de cada corte). `ffmpeg scene > 0,12` da EXACTAMENTE los mismos 16 cortes → no hay corte oculto después de 38,6 s. Transcripción: NO existe (`frase_por_plano.py` falló: falta `edit/transcripts/jj6.json`); la voz de cada plano se deduc… ¦ | T | 14,10-14,30 | TRANSICIÓN de luz | — | destello blanco → naranja cálido sobre el corte doctor→foto sepia (14,13 casi todo blanco, 14,2 naranja). Es la ÚNICA transición del video | — | ¦ - Transiciones: cortes SECOS en todo, salvo una luz cálida de 0,2 s en 14,10 (doctor → foto sepia). Los dos «cortes» 14,10/14,30 = inicio y fin de esa luz. Entrada animada (zoom desde pantalla completa borrosa) del insert split en 23,4. Los 15 cortes restantes: sin SFX visible, sin whip.",
+   "tier": "C"
+  },
+  {
+   "campo": "medio",
+   "ref": "R68-jj6",
+   "t0": 15.53,
+   "t1": 16.97,
+   "verdad": "video",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "foto",
+    "banco_A_medio_diff": "video"
+   },
+   "familias_en_contra": [
+    "G"
+   ],
+   "analistas_en_contra": [
+    "gemini_piloto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "foto",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "D"
+   ],
+   "analistas_a_favor": [
+    "banco_A_medio_diff"
+   ],
+   "n_analistas": 2,
+   "n_contra_total": 1,
+   "id": 80,
+   "cita_md": "Método: 10 mosaicos (0-301 s) + 3 cuadros grandes + 3 montajes extra míos (54-58 s; 14,0-16,9 s; ±0,03 s de cada corte). `ffmpeg scene > 0,12` da EXACTAMENTE los mismos 16 cortes → no hay corte oculto después de 38,6 s. Transcripción: NO existe (`frase_por_plano.py` falló: falta `edit/transcripts/jj6.json`); la voz de cada plano se deduc… ¦ | 11 | 15,53-16,97 | retro COLOR cálido, VIDEO (la mano pasa de abajo a arriba entre 15,6 y 16,9), mudo | PANTALLA COMPLETA | doctor joven flaco, anteojos, bata beige y corbata, tras un atril con micrófono, pantalla de proyección y cortinas oscuras; gesticula, mira en diagonal. COLOR, no b/n | misma frase |",
+   "tier": "C"
+  },
+  {
+   "campo": "medio",
+   "ref": "R68-jj6",
+   "t0": 23.4,
+   "t1": 25.67,
+   "verdad": "video",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "foto",
+    "paso_E_movimiento": "video"
+   },
+   "familias_en_contra": [
+    "G"
+   ],
+   "analistas_en_contra": [
+    "gemini_piloto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "foto",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "D"
+   ],
+   "analistas_a_favor": [
+    "paso_E_movimiento"
+   ],
+   "n_analistas": 2,
+   "n_contra_total": 1,
+   "id": 81,
+   "cita_md": "| 13 | 23,40-25,67 | doctor (cuerpo visible, cara tapada) + INSERT | INSERT SUPERIOR x≈9-91 %, y≈18-52 % (cubre lámina y la cara del doctor); dos mitades 50/50 con divisor blanco fino. ENTRADA ANIMADA: en 23,37-23,43 aparece a pantalla completa y borroso (zoom) y baja a su caja en ~0,3 s | VIDEO 3D de estereocilios (células ciliadas): iz… ¦ 2.3 Pastillas «Células Dañadas» (rojo ≈#D9344A) y «Células Reparadas» (verde ≈#4C9F1A), texto blanco sans, esquinas redondeadas, 23,7-25,67 s. ¦ [no_determinado] plano 13: es un insert con divisor 50/50 interno; la entrada zoom (23,40) va en transiciones; composicion = insert",
+   "tier": "C"
+  },
+  {
+   "campo": "transiciones",
+   "ref": "R68-jj6",
+   "t0": 23.4,
+   "t1": 23.4,
+   "verdad": "ninguna",
+   "subtipo": "sobra",
+   "analistas": {
+    "gemini_piloto": "ninguna",
+    "transiciones_B": "zoom",
+    "L:gemma_e4b": "ninguna",
+    "L:qwen25vl": "ninguna",
+    "L:qwen3vl8b": "ninguna"
+   },
+   "familias_en_contra": [
+    "D"
+   ],
+   "analistas_en_contra": [
+    "transiciones_B"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "existe",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "G",
+    "L"
+   ],
+   "analistas_a_favor": [
+    "L:gemma_e4b",
+    "L:qwen25vl",
+    "L:qwen3vl8b",
+    "gemini_piloto"
+   ],
+   "n_analistas": 5,
+   "n_contra_total": 1,
+   "id": 82,
+   "cita_md": "| 12 | 16,97-23,40 | doctor HABLA | completo (framing medio, doctor a la izquierda) | gesticula | «y aunque no lo creas / el problema no es la edad / ni que tus oídos estén sucios / la mayoría de la gente desconoce el verdadero motivo» | ¦ | 13 | 23,40-25,67 | doctor (cuerpo visible, cara tapada) + INSERT | INSERT SUPERIOR x≈9-91 %, y≈18-52 % (cubre lámina y la cara del doctor); dos mitades 50/50 con divisor blanco fino. ENTRADA ANIMADA: en 23,37-23,43 aparece a pantalla completa y borroso (zoom) y baja a su caja en ~0,3 s | VIDEO 3D de estereocilios (células ciliadas): iz… ¦ 2.3 Pastillas «Células Dañadas» (rojo ≈#D9344A) y «Células Reparadas» (verde ≈#4C9F1A), texto blanco sans, esquinas redondeadas, 23,7-25,67 s.",
+   "tier": "C"
+  },
+  {
+   "campo": "medio",
+   "ref": "R68-jj6",
+   "t0": 35.93,
+   "t1": 38.57,
+   "verdad": "video",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "foto",
+    "banco_A_medio_diff": "video",
+    "paso_E_movimiento": "video"
+   },
+   "familias_en_contra": [
+    "G"
+   ],
+   "analistas_en_contra": [
+    "gemini_piloto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "foto",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "D"
+   ],
+   "analistas_a_favor": [
+    "banco_A_medio_diff",
+    "paso_E_movimiento"
+   ],
+   "n_analistas": 3,
+   "n_contra_total": 1,
+   "id": 83,
+   "cita_md": "| 15 | 35,93-38,57 | persona NO habla a cámara; VIDEO (cambian gestos y brazos entre 36,2 y 38,2), BLANCO Y NEGRO, mudo | PANTALLA COMPLETA | consultorio: médico ~50 canoso de perfil a la izquierda, gesticula explicando con ambas manos; paciente ~50 de camisa oscura, brazos cruzados, mirada baja, desanimado, a la derecha; escritorio con …",
+   "tier": "C"
+  },
+  {
+   "campo": "overlays_tipo",
+   "ref": "R68-jj6",
+   "t0": 54.9,
+   "t1": 57.7,
+   "verdad": "flecha",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "circulo"
+   },
+   "familias_en_contra": [
+    "G"
+   ],
+   "analistas_en_contra": [
+    "gemini_piloto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "circulo",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [],
+   "analistas_a_favor": [],
+   "n_analistas": 1,
+   "n_contra_total": 1,
+   "id": 84,
+   "cita_md": "Método: 10 mosaicos (0-301 s) + 3 cuadros grandes + 3 montajes extra míos (54-58 s; 14,0-16,9 s; ±0,03 s de cada corte). `ffmpeg scene > 0,12` da EXACTAMENTE los mismos 16 cortes → no hay corte oculto después de 38,6 s. Transcripción: NO existe (`frase_por_plano.py` falló: falta `edit/transcripts/jj6.json`); la voz de cada plano se deduc… ¦ | 16 | 38,57-301 | doctor HABLA | completo, sin cortes | mismo set; 38,6-39,2 el doctor entra algo más grande y asienta (posible zoom-out ~0,5 s, no se ve claro). Después, 262 s de doctor solo sin b-roll, sin inserts, sin placas. Sólo hay UN elemento de edición: ver 2.2 | resto del guión | ¦ 2.2 Anotación sobre la lámina (la ÚNICA en 262 s): dibujo animado a mano ENCIMA de la lámina, añadido por la edición (no lo hace el doctor): primero una FLECHA VERDE gruesa que se dibuja (aparece como trazo corto en 54,4 y completa en 55,2-55,8) desde ≈(46 %, 40 %) hasta ≈(64 %, 26 %) y luego un CÍRCULO ROJO doble, trazo irregular de mar…",
+   "tier": "C"
+  },
+  {
+   "campo": "overlays",
+   "ref": "R68-jj6",
+   "t0": 55.75,
+   "t1": 57.75,
+   "verdad": "no es overlay: «CAUSAS-MECA»",
+   "subtipo": "grupo_ocr",
+   "analistas": {
+    "gemini_2a_lectura": "imagen",
+    "gemini_piloto": "circulo",
+    "L:gemma_e4b": "imagen",
+    "L:gemma_26b": "imagen"
+   },
+   "familias_en_contra": [
+    "G"
+   ],
+   "analistas_en_contra": [
+    "gemini_piloto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "overlay",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "L"
+   ],
+   "analistas_a_favor": [
+    "L:gemma_26b",
+    "L:gemma_e4b",
+    "gemini_2a_lectura"
+   ],
+   "n_analistas": 4,
+   "n_contra_total": 1,
+   "id": 85,
+   "cita_md": "Método: 10 mosaicos (0-301 s) + 3 cuadros grandes + 3 montajes extra míos (54-58 s; 14,0-16,9 s; ±0,03 s de cada corte). `ffmpeg scene > 0,12` da EXACTAMENTE los mismos 16 cortes → no hay corte oculto después de 38,6 s. Transcripción: NO existe (`frase_por_plano.py` falló: falta `edit/transcripts/jj6.json`); la voz de cada plano se deduc… ¦ | 16 | 38,57-301 | doctor HABLA | completo, sin cortes | mismo set; 38,6-39,2 el doctor entra algo más grande y asienta (posible zoom-out ~0,5 s, no se ve claro). Después, 262 s de doctor solo sin b-roll, sin inserts, sin placas. Sólo hay UN elemento de edición: ver 2.2 | resto del guión | ¦ 2.2 Anotación sobre la lámina (la ÚNICA en 262 s): dibujo animado a mano ENCIMA de la lámina, añadido por la edición (no lo hace el doctor): primero una FLECHA VERDE gruesa que se dibuja (aparece como trazo corto en 54,4 y completa en 55,2-55,8) desde ≈(46 %, 40 %) hasta ≈(64 %, 26 %) y luego un CÍRCULO ROJO doble, trazo irregular de mar…",
+   "tier": "C"
+  },
+  {
+   "campo": "overlays",
+   "ref": "R68-jj6",
+   "t0": 55.75,
+   "t1": 57.75,
+   "verdad": "no es overlay: «CAUSAS COMUNES .Infeccienes / rdativo / »",
+   "subtipo": "grupo_ocr",
+   "analistas": {
+    "gemini_2a_lectura": "imagen",
+    "gemini_piloto": "circulo",
+    "L:gemma_e4b": "imagen",
+    "L:gemma_26b": "imagen",
+    "L:qwen3vl8b": "imagen"
+   },
+   "familias_en_contra": [
+    "G"
+   ],
+   "analistas_en_contra": [
+    "gemini_piloto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "overlay",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "L"
+   ],
+   "analistas_a_favor": [
+    "L:gemma_26b",
+    "L:gemma_e4b",
+    "L:qwen3vl8b",
+    "gemini_2a_lectura"
+   ],
+   "n_analistas": 5,
+   "n_contra_total": 1,
+   "id": 86,
+   "cita_md": "Método: 10 mosaicos (0-301 s) + 3 cuadros grandes + 3 montajes extra míos (54-58 s; 14,0-16,9 s; ±0,03 s de cada corte). `ffmpeg scene > 0,12` da EXACTAMENTE los mismos 16 cortes → no hay corte oculto después de 38,6 s. Transcripción: NO existe (`frase_por_plano.py` falló: falta `edit/transcripts/jj6.json`); la voz de cada plano se deduc… ¦ | 16 | 38,57-301 | doctor HABLA | completo, sin cortes | mismo set; 38,6-39,2 el doctor entra algo más grande y asienta (posible zoom-out ~0,5 s, no se ve claro). Después, 262 s de doctor solo sin b-roll, sin inserts, sin placas. Sólo hay UN elemento de edición: ver 2.2 | resto del guión | ¦ 2.2 Anotación sobre la lámina (la ÚNICA en 262 s): dibujo animado a mano ENCIMA de la lámina, añadido por la edición (no lo hace el doctor): primero una FLECHA VERDE gruesa que se dibuja (aparece como trazo corto en 54,4 y completa en 55,2-55,8) desde ≈(46 %, 40 %) hasta ≈(64 %, 26 %) y luego un CÍRCULO ROJO doble, trazo irregular de mar…",
+   "tier": "C"
+  },
+  {
+   "campo": "overlays",
+   "ref": "R68-jj6",
+   "t0": 190.75,
+   "t1": 192.75,
+   "verdad": "no es overlay: «PEROIDA IDITIVA zincantioxidanteclinico»",
+   "subtipo": "grupo_ocr",
+   "analistas": {
+    "gemini_2a_lectura": "subtitulo",
+    "gemini_piloto": "no es overlay",
+    "L:gemma_e4b": "imagen",
+    "L:gemma_26b": "edicion"
+   },
+   "familias_en_contra": [
+    "L"
+   ],
+   "analistas_en_contra": [
+    "L:gemma_26b"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "overlay",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "G"
+   ],
+   "analistas_a_favor": [
+    "L:gemma_e4b",
+    "gemini_2a_lectura",
+    "gemini_piloto"
+   ],
+   "n_analistas": 4,
+   "n_contra_total": 1,
+   "id": 87,
+   "cita_md": "| 16 | 38,57-301 | doctor HABLA | completo, sin cortes | mismo set; 38,6-39,2 el doctor entra algo más grande y asienta (posible zoom-out ~0,5 s, no se ve claro). Después, 262 s de doctor solo sin b-roll, sin inserts, sin placas. Sólo hay UN elemento de edición: ver 2.2 | resto del guión |",
+   "tier": "C"
+  },
+  {
+   "campo": "overlays",
+   "ref": "R68-jj7",
+   "t0": 2.15,
+   "t1": 3.25,
+   "verdad": "no es overlay: «Tinicmi tinnitus»",
+   "subtipo": "grupo_ocr",
+   "analistas": {
+    "gemini_2a_lectura": "subtitulo",
+    "gemini_piloto": "no es overlay",
+    "L:gemma_e4b": "imagen",
+    "L:gemma_26b": "edicion"
+   },
+   "familias_en_contra": [
+    "L"
+   ],
+   "analistas_en_contra": [
+    "L:gemma_26b"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "overlay",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "G"
+   ],
+   "analistas_a_favor": [
+    "L:gemma_e4b",
+    "gemini_2a_lectura",
+    "gemini_piloto"
+   ],
+   "n_analistas": 4,
+   "n_contra_total": 1,
+   "id": 88,
+   "cita_md": "Cortes reales: 4,80 · 7,97 · 11,13 · 14,30 · 18,37 · 22,43. Falsos positivos del scene score: 2,07-2,40 (la banda LED roja pasa por delante de cámara), 14,70 y 16,03-16,20 (el hombre del jardín se mueve). Todos los cortes son SECOS (se miró ±0,3 s en los seis): **no hay crossfades**. ¦ | 1 | 0,00-4,80 | persona filmada por otro, plano medio, mira a cámara (no se ve que hable) | VIDEO | cuadro completo | médico ~50, anteojos, bata blanca, estetoscopio, consultorio con póster «Ear Anatomy»; sostiene una banda LED roja en arco, la baja/tira hacia cámara (1,9-2,5 s) y con la otra mano levanta el sobre, que acerca a cámara …",
+   "tier": "C"
+  },
+  {
+   "campo": "composicion",
+   "ref": "R68-jj7",
+   "t0": 4.8,
+   "t1": 7.97,
+   "verdad": "split_h",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "split_h",
+    "banco_B_geometria": "full"
+   },
+   "familias_en_contra": [
+    "D"
+   ],
+   "analistas_en_contra": [
+    "banco_B_geometria"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "full",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "G"
+   ],
+   "analistas_a_favor": [
+    "gemini_piloto"
+   ],
+   "n_analistas": 2,
+   "n_contra_total": 1,
+   "id": 89,
+   "cita_md": "| 2 | 4,80-7,97 | composición vertical: ARRIBA foto-real de un hombre (mano que apoya un parche redondo color corcho detrás de la oreja); ABAJO corte anatómico del oído en naranja | VIDEO (el dedo se mueve; a 7,0-7,3 el interior pasa de naranja inflamado a VERDE sano) | partido en dos (arriba/abajo) con unión difuminada al ~47-53 % de la… ¦ [no_determinado] plano 2: dos clips con mascara difuminada o una sola generacion; costura ~47-53 % -> 0,50",
+   "tier": "C"
+  },
+  {
+   "campo": "cortes",
+   "ref": "R68-jj7",
+   "t0": 18.37,
+   "t1": 18.37,
+   "verdad": "18.37",
+   "subtipo": "corrido",
+   "analistas": {
+    "gemini_piloto": "18.03 (-0.34)",
+    "detector_cortes_B": "18.37"
+   },
+   "deltas": {
+    "gemini_piloto": -0.34
+   },
+   "familias_en_contra": [
+    "G"
+   ],
+   "analistas_en_contra": [
+    "gemini_piloto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "corrido antes",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "D"
+   ],
+   "analistas_a_favor": [
+    "detector_cortes_B"
+   ],
+   "n_analistas": 2,
+   "n_contra_total": 1,
+   "id": 90,
+   "cita_md": "Cortes reales: 4,80 · 7,97 · 11,13 · 14,30 · 18,37 · 22,43. Falsos positivos del scene score: 2,07-2,40 (la banda LED roja pasa por delante de cámara), 14,70 y 16,03-16,20 (el hombre del jardín se mueve). Todos los cortes son SECOS (se miró ±0,3 s en los seis): **no hay crossfades**. ¦ | 5 | 14,30-18,37 | persona filmada por otro, plano medio, mira a cámara y luego arriba, camina hacia cámara | VIDEO | cuadro completo | hombre ~50, polo azul oscuro/negro, sonríe, sendero de jardín con arbustos floridos, árboles, luz de día | «VOLVER A ESCUCHAR EL / SILENCIO» (mayúscula) | ¦ | 6 | 18,37-22,43 | persona filmada por otro, mira a cámara (no se ve que hable) | VIDEO (el sobre sube de la cintura al pecho; muestra el disco) | cuadro completo | mismo hombre, polo oscuro, sonrisa amplia, sala con mueble de madera y cortina; sostiene el sobre a la derecha y el parche redondo a la izquierda | «Haz click en el botón de…",
+   "tier": "C"
+  },
+  {
+   "campo": "overlays",
+   "ref": "R68-jj7",
+   "t0": 23.0,
+   "t1": 30.14,
+   "verdad": "no es overlay (Gemini: cartel «Recupera tu silencio»)",
+   "subtipo": "extra_gemini",
+   "analistas": {
+    "gemini_piloto": "cartel"
+   },
+   "familias_en_contra": [
+    "G"
+   ],
+   "analistas_en_contra": [
+    "gemini_piloto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "overlay",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [],
+   "analistas_a_favor": [],
+   "n_analistas": 1,
+   "n_contra_total": 1,
+   "id": 91,
+   "cita_md": "| 7 | 22,43-30,10 | placa endcard ANIMADA (movimiento de diseño) | VIDEO | cuadro completo | bosque verde con sol; el sobre sube desde el musgo con el disco al lado | ver abajo | ¦ - Plano 7 (endcard animado): 22,7 el sobre sube desde el musgo y aparece «Recupera tu silencio» grande (dorado/crema, condensado, tres líneas «Recupera / tu / silencio»); 22,9-24,2 el título sube y se acomoda arriba; 25,2 aparecen la 1ª y la 2ª línea de la lista «Garantía de 30 días» y «Compra 2 unidades y llévate la tercera gratis» (con…",
+   "tier": "C"
+  },
+  {
+   "campo": "overlays",
+   "ref": "R68-jj7",
+   "t0": 24.75,
+   "t1": 30.14,
+   "verdad": "no es overlay (Gemini: rotulo «✔ Garantía de 30 días\n✔ Compra 2 unidades y llévat»)",
+   "subtipo": "extra_gemini",
+   "analistas": {
+    "gemini_piloto": "rotulo"
+   },
+   "familias_en_contra": [
+    "G"
+   ],
+   "analistas_en_contra": [
+    "gemini_piloto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "overlay",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [],
+   "analistas_a_favor": [],
+   "n_analistas": 1,
+   "n_contra_total": 1,
+   "id": 92,
+   "cita_md": "| 7 | 22,43-30,10 | placa endcard ANIMADA (movimiento de diseño) | VIDEO | cuadro completo | bosque verde con sol; el sobre sube desde el musgo con el disco al lado | ver abajo | ¦ - Plano 7 (endcard animado): 22,7 el sobre sube desde el musgo y aparece «Recupera tu silencio» grande (dorado/crema, condensado, tres líneas «Recupera / tu / silencio»); 22,9-24,2 el título sube y se acomoda arriba; 25,2 aparecen la 1ª y la 2ª línea de la lista «Garantía de 30 días» y «Compra 2 unidades y llévate la tercera gratis» (con…",
+   "tier": "C"
+  },
+  {
+   "campo": "cortes",
+   "ref": "R68-jj7",
+   "t0": 26.37,
+   "t1": 26.37,
+   "verdad": "sin corte",
+   "subtipo": "sobra",
+   "analistas": {
+    "gemini_piloto": "sin corte",
+    "detector_cortes_B": "26.37"
+   },
+   "familias_en_contra": [
+    "D"
+   ],
+   "analistas_en_contra": [
+    "detector_cortes_B"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "corte",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [
+    "G"
+   ],
+   "analistas_a_favor": [
+    "gemini_piloto"
+   ],
+   "n_analistas": 2,
+   "n_contra_total": 1,
+   "id": 93,
+   "cita_md": "| 7 | 22,43-30,10 | placa endcard ANIMADA (movimiento de diseño) | VIDEO | cuadro completo | bosque verde con sol; el sobre sube desde el musgo con el disco al lado | ver abajo | ¦ - Plano 7 (endcard animado): 22,7 el sobre sube desde el musgo y aparece «Recupera tu silencio» grande (dorado/crema, condensado, tres líneas «Recupera / tu / silencio»); 22,9-24,2 el título sube y se acomoda arriba; 25,2 aparecen la 1ª y la 2ª línea de la lista «Garantía de 30 días» y «Compra 2 unidades y llévate la tercera gratis» (con…",
+   "tier": "C"
+  },
+  {
+   "campo": "overlays",
+   "ref": "R68-jj7",
+   "t0": 26.5,
+   "t1": 30.14,
+   "verdad": "no es overlay (Gemini: boton «Pídelo en Floravance.com»)",
+   "subtipo": "extra_gemini",
+   "analistas": {
+    "gemini_piloto": "boton"
+   },
+   "familias_en_contra": [
+    "G"
+   ],
+   "analistas_en_contra": [
+    "gemini_piloto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "overlay",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [],
+   "analistas_a_favor": [],
+   "n_analistas": 1,
+   "n_contra_total": 1,
+   "id": 94,
+   "cita_md": "| 7 | 22,43-30,10 | placa endcard ANIMADA (movimiento de diseño) | VIDEO | cuadro completo | bosque verde con sol; el sobre sube desde el musgo con el disco al lado | ver abajo | ¦ - Plano 7 (endcard animado): 22,7 el sobre sube desde el musgo y aparece «Recupera tu silencio» grande (dorado/crema, condensado, tres líneas «Recupera / tu / silencio»); 22,9-24,2 el título sube y se acomoda arriba; 25,2 aparecen la 1ª y la 2ª línea de la lista «Garantía de 30 días» y «Compra 2 unidades y llévate la tercera gratis» (con…",
+   "tier": "C"
+  },
+  {
+   "campo": "overlays",
+   "ref": "R68-jj7",
+   "t0": 27.5,
+   "t1": 30.14,
+   "verdad": "no es overlay (Gemini: boton «Haz clic en el botón de MÁS INFORMACIÓN»)",
+   "subtipo": "extra_gemini",
+   "analistas": {
+    "gemini_piloto": "boton"
+   },
+   "familias_en_contra": [
+    "G"
+   ],
+   "analistas_en_contra": [
+    "gemini_piloto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "overlay",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [],
+   "analistas_a_favor": [],
+   "n_analistas": 1,
+   "n_contra_total": 1,
+   "id": 95,
+   "cita_md": "| 7 | 22,43-30,10 | placa endcard ANIMADA (movimiento de diseño) | VIDEO | cuadro completo | bosque verde con sol; el sobre sube desde el musgo con el disco al lado | ver abajo | ¦ - Plano 7 (endcard animado): 22,7 el sobre sube desde el musgo y aparece «Recupera tu silencio» grande (dorado/crema, condensado, tres líneas «Recupera / tu / silencio»); 22,9-24,2 el título sube y se acomoda arriba; 25,2 aparecen la 1ª y la 2ª línea de la lista «Garantía de 30 días» y «Compra 2 unidades y llévate la tercera gratis» (con…",
+   "tier": "C"
+  },
+  {
+   "campo": "transiciones",
+   "ref": "R68-jj1",
+   "t0": 40.6,
+   "t1": 40.6,
+   "verdad": "ninguna",
+   "subtipo": "sobra",
+   "analistas": {
+    "gemini_piloto": "ninguna",
+    "transiciones_B": "ninguna",
+    "L:gemma_e4b": "ninguna",
+    "L:qwen25vl": "disolvencia",
+    "L:qwen3vl8b": "ninguna"
+   },
+   "familias_en_contra": [],
+   "analistas_en_contra": [],
+   "n_familias_en_contra": 0,
+   "n_en_contra": 0,
+   "n_en_familia_max": 0,
+   "valor_alternativo": null,
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [
+    "L:qwen25vl"
+   ],
+   "familias_a_favor": [
+    "D",
+    "G",
+    "L"
+   ],
+   "analistas_a_favor": [
+    "L:gemma_e4b",
+    "L:qwen3vl8b",
+    "gemini_piloto",
+    "transiciones_B"
+   ],
+   "n_analistas": 5,
+   "n_contra_total": 1,
+   "id": 96,
+   "cita_md": "| 14 | 37,70-40,93 | SPLIT ~58 % | hombre de saco oscuro toma una pastilla · casi B/N · VIDEO · línea negra fina en la costura |",
+   "tier": "C"
+  },
+  {
+   "campo": "tipo",
+   "ref": "R68-jj3",
+   "t0": 7.1,
+   "t1": 9.1,
+   "verdad": "ilustracion_2d",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "ilustracion_2d",
+    "L:gemma_e4b": "render_3d",
+    "L:qwen25vl": "ilustracion_2d",
+    "L:gemma_26b": "ilustracion_2d",
+    "L:qwen3vl8b": "ilustracion_2d"
+   },
+   "familias_en_contra": [],
+   "analistas_en_contra": [],
+   "n_familias_en_contra": 0,
+   "n_en_contra": 0,
+   "n_en_familia_max": 0,
+   "valor_alternativo": null,
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [
+    "L:gemma_e4b"
+   ],
+   "familias_a_favor": [
+    "G",
+    "L"
+   ],
+   "analistas_a_favor": [
+    "L:gemma_26b",
+    "L:qwen25vl",
+    "L:qwen3vl8b",
+    "gemini_piloto"
+   ],
+   "n_analistas": 5,
+   "n_contra_total": 1,
+   "id": 97,
+   "cita_md": "Metodo: tiras a 2 cuadros/s (todas), montajes de la rafaga 7,8-8,8 s y 99,1-102,1 s, cuadros sueltos 4,9 · 6,9 · 7,05 · 7,15 · 21,7-22,1 · 56,5 · 107,0 · 118,5-118,9 · 126,1/126,4 · 141,0 · 144,5. Lo que el 2 cuadros/s no permite ver esta en la seccion 6. ¦ | (T1) | ~7,05-7,35 | TRANSICION | barra blanca vertical que barre de izq. a der. revelando el plano 6 (ver 3) | ¦ | 6 | ~7,2-9,10 | ilustracion 2D animada, video | completo | cigarras verdes gritando dentro de un canal auditivo rosado. La «rafaga» 7,97-8,57 son falsos cortes: es un solo clip animado continuo (confirmado en montaje) |",
+   "tier": "C"
+  },
+  {
+   "campo": "tipo",
+   "ref": "R68-jj3",
+   "t0": 9.1,
+   "t1": 10.2,
+   "verdad": "persona",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "persona",
+    "L:gemma_e4b": "persona",
+    "L:qwen25vl": "render_3d",
+    "L:qwen3vl8b": "persona"
+   },
+   "familias_en_contra": [],
+   "analistas_en_contra": [],
+   "n_familias_en_contra": 0,
+   "n_en_contra": 0,
+   "n_en_familia_max": 0,
+   "valor_alternativo": null,
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [
+    "L:qwen25vl"
+   ],
+   "familias_a_favor": [
+    "G",
+    "L"
+   ],
+   "analistas_a_favor": [
+    "L:gemma_e4b",
+    "L:qwen3vl8b",
+    "gemini_piloto"
+   ],
+   "n_analistas": 4,
+   "n_contra_total": 1,
+   "id": 98,
+   "cita_md": "| 7 | 9,10-10,20 | filmado por otro, casi quieto | completo | hombre ~50 camisa azul marino, escritorio con monitor, manos en las sienes; CEREBRO ROJO brillante encima de la cabeza con ondas. Foto con microanimacion o video: no se ve claro |",
+   "tier": "C"
+  },
+  {
+   "campo": "tipo",
+   "ref": "R68-jj3",
+   "t0": 12.07,
+   "t1": 13.9,
+   "verdad": "persona",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "persona",
+    "L:gemma_e4b": "persona",
+    "L:qwen25vl": "placa",
+    "L:qwen3vl8b": "persona"
+   },
+   "familias_en_contra": [],
+   "analistas_en_contra": [],
+   "n_familias_en_contra": 0,
+   "n_en_contra": 0,
+   "n_en_familia_max": 0,
+   "valor_alternativo": null,
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [
+    "L:qwen25vl"
+   ],
+   "familias_a_favor": [
+    "G",
+    "L"
+   ],
+   "analistas_a_favor": [
+    "L:gemma_e4b",
+    "L:qwen3vl8b",
+    "gemini_piloto"
+   ],
+   "n_analistas": 4,
+   "n_contra_total": 1,
+   "id": 99,
+   "cita_md": "| 9 | 12,07-13,90 | filmado por otro, video, BLANCO Y NEGRO | completo | hombre ~55 acostado de noche, cara iluminada por el celular, reloj «3:00» a la izquierda |",
+   "tier": "C"
+  },
+  {
+   "campo": "transiciones",
+   "ref": "R68-jj3",
+   "t0": 18.67,
+   "t1": 18.67,
+   "verdad": "ninguna",
+   "subtipo": "sobra",
+   "analistas": {
+    "gemini_piloto": "ninguna",
+    "transiciones_B": "ninguna",
+    "L:gemma_e4b": "disolvencia",
+    "L:qwen25vl": "ninguna",
+    "L:gemma_26b": "ninguna",
+    "L:qwen3vl8b": "ninguna"
+   },
+   "familias_en_contra": [],
+   "analistas_en_contra": [],
+   "n_familias_en_contra": 0,
+   "n_en_contra": 0,
+   "n_en_familia_max": 0,
+   "valor_alternativo": null,
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [
+    "L:gemma_e4b"
+   ],
+   "familias_a_favor": [
+    "D",
+    "G",
+    "L"
+   ],
+   "analistas_a_favor": [
+    "L:gemma_26b",
+    "L:qwen25vl",
+    "L:qwen3vl8b",
+    "gemini_piloto",
+    "transiciones_B"
+   ],
+   "n_analistas": 6,
+   "n_contra_total": 1,
+   "id": 100,
+   "cita_md": "| 12 | 18,10-~21,9 | 3D realista cinematografico oscuro, video | completo | cabeza/busto calvo en un remolino de burbujas de comentario grises y rojas, ojos rojos brillantes |",
+   "tier": "C"
+  },
+  {
+   "campo": "tipo",
+   "ref": "R68-jj3",
+   "t0": 48.5,
+   "t1": 51.7,
+   "verdad": "manos",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "manos",
+    "L:gemma_e4b": "manos",
+    "L:qwen25vl": "manos",
+    "L:gemma_26b": "persona",
+    "L:qwen3vl8b": "manos"
+   },
+   "familias_en_contra": [],
+   "analistas_en_contra": [],
+   "n_familias_en_contra": 0,
+   "n_en_contra": 0,
+   "n_en_familia_max": 0,
+   "valor_alternativo": null,
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [
+    "L:gemma_26b"
+   ],
+   "familias_a_favor": [
+    "G",
+    "L"
+   ],
+   "analistas_a_favor": [
+    "L:gemma_e4b",
+    "L:qwen25vl",
+    "L:qwen3vl8b",
+    "gemini_piloto"
+   ],
+   "n_analistas": 5,
+   "n_contra_total": 1,
+   "id": 101,
+   "cita_md": "| 22 | 48,50-51,70 | filmado por otro, video | completo | cenital y OSCURO: manos tipeando en teclado de laptop |",
+   "tier": "C"
+  },
+  {
+   "campo": "transiciones",
+   "ref": "R68-jj3",
+   "t0": 69.5,
+   "t1": 69.5,
+   "verdad": "ninguna",
+   "subtipo": "sobra",
+   "analistas": {
+    "gemini_piloto": "ninguna",
+    "transiciones_B": "ninguna",
+    "L:gemma_e4b": "disolvencia",
+    "L:qwen25vl": "ninguna",
+    "L:gemma_26b": "ninguna",
+    "L:qwen3vl8b": "ninguna"
+   },
+   "familias_en_contra": [],
+   "analistas_en_contra": [],
+   "n_familias_en_contra": 0,
+   "n_en_contra": 0,
+   "n_en_familia_max": 0,
+   "valor_alternativo": null,
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [
+    "L:gemma_e4b"
+   ],
+   "familias_a_favor": [
+    "D",
+    "G",
+    "L"
+   ],
+   "analistas_a_favor": [
+    "L:gemma_26b",
+    "L:qwen25vl",
+    "L:qwen3vl8b",
+    "gemini_piloto",
+    "transiciones_B"
+   ],
+   "n_analistas": 6,
+   "n_contra_total": 1,
+   "id": 102,
+   "cita_md": "| 29 | 67,27-70,63 | 3D medico translucido, video | completo | cabeza/cuello de perfil, fondo turquesa, oido y nervio naranja que estalla en una esfera (69,7) y se expande |",
+   "tier": "C"
+  },
+  {
+   "campo": "tipo",
+   "ref": "R68-jj3",
+   "t0": 127.1,
+   "t1": 129.77,
+   "verdad": "persona",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "persona",
+    "L:gemma_e4b": "persona",
+    "L:qwen25vl": "render_3d",
+    "L:qwen3vl8b": "persona"
+   },
+   "familias_en_contra": [],
+   "analistas_en_contra": [],
+   "n_familias_en_contra": 0,
+   "n_en_contra": 0,
+   "n_en_familia_max": 0,
+   "valor_alternativo": null,
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [
+    "L:qwen25vl"
+   ],
+   "familias_a_favor": [
+    "G",
+    "L"
+   ],
+   "analistas_a_favor": [
+    "L:gemma_e4b",
+    "L:qwen3vl8b",
+    "gemini_piloto"
+   ],
+   "n_analistas": 4,
+   "n_contra_total": 1,
+   "id": 103,
+   "cita_md": "| 48 | 127,10-129,77 | filmado por otro, video | completo | hombre ~65 tocando la guitarra en el living; CEREBRO VERDE + nervio |",
+   "tier": "C"
+  },
+  {
+   "campo": "tipo",
+   "ref": "R68-jj3",
+   "t0": 133.77,
+   "t1": 136.83,
+   "verdad": "persona",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "persona",
+    "L:gemma_e4b": "persona",
+    "L:qwen25vl": "producto",
+    "L:gemma_26b": "persona",
+    "L:qwen3vl8b": "persona"
+   },
+   "familias_en_contra": [],
+   "analistas_en_contra": [],
+   "n_familias_en_contra": 0,
+   "n_en_contra": 0,
+   "n_en_familia_max": 0,
+   "valor_alternativo": null,
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [
+    "L:qwen25vl"
+   ],
+   "familias_a_favor": [
+    "G",
+    "L"
+   ],
+   "analistas_a_favor": [
+    "L:gemma_26b",
+    "L:gemma_e4b",
+    "L:qwen3vl8b",
+    "gemini_piloto"
+   ],
+   "n_analistas": 5,
+   "n_contra_total": 1,
+   "id": 104,
+   "cita_md": "| 51 | 133,77-136,83 | filmado por otro, video, mira a camara | completo | hombre ~45 camisa azul, oficina con iMac, sonrie a camara con el sobre abajo-izq. y lo sube hasta tapar media cara (134,7-136,7) | ¦ Subtitulo: mayuscula blanca, sans muy gruesa (tipo Montserrat/Poppins ExtraBold), borde/sombra negra; las vocales con tilde salen en glifo mas chico (OÍDO, LEÍDO: fuente de reemplazo). Cartel de 2-4 palabras en 1-3 renglones centrados (max ~75 % del ancho), cambia cada ~0,8-1,5 s. Karaoke tipo caja: la palabra que suena lleva una CAJA NA…",
+   "tier": "C"
+  },
+  {
+   "campo": "tipo",
+   "ref": "R68-jj5",
+   "t0": 1.43,
+   "t1": 1.97,
+   "verdad": "persona",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "persona",
+    "L:gemma_e4b": "persona",
+    "L:qwen25vl": "persona",
+    "L:qwen3vl8b": "render_3d"
+   },
+   "familias_en_contra": [],
+   "analistas_en_contra": [],
+   "n_familias_en_contra": 0,
+   "n_en_contra": 0,
+   "n_en_familia_max": 0,
+   "valor_alternativo": null,
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [
+    "L:qwen3vl8b"
+   ],
+   "familias_a_favor": [
+    "G",
+    "L"
+   ],
+   "analistas_a_favor": [
+    "L:gemma_e4b",
+    "L:qwen25vl",
+    "gemini_piloto"
+   ],
+   "n_analistas": 4,
+   "n_contra_total": 1,
+   "id": 105,
+   "cita_md": "El video es en realidad DOS cosas: una cadena de 5 imágenes a pantalla completa con el médico recortado encima (0-2,5 s) y un plano único sostenido (2,5-87,7 s). ¦ | 4 | 1,43-1,97 | IMAGEN fija | Hombre ~45 en cabina de avión, ojos apretados, mano en la mejilla/oreja, campera negra. | idem | ¦ | PIP | 0,0-2,5 | recorte del médico (persona sola, sin fondo) | El mismo médico del plano 6, sentado con manos juntas, boca en movimiento (dice «uno…cinco»). Va en la esquina inferior IZQUIERDA: x ≈ 3-52 % del ancho, y ≈ 57-100 % del alto (cortado por el borde inferior); cabeza ~15 % del ancho. Sin borde ni marco. | PIP recortado |",
+   "tier": "C"
+  },
+  {
+   "campo": "tipo",
+   "ref": "R68-jj6",
+   "t0": 7.13,
+   "t1": 9.03,
+   "verdad": "persona",
+   "subtipo": null,
+   "analistas": {
+    "gemini_piloto": "persona",
+    "L:gemma_e4b": "persona",
+    "L:qwen25vl": "persona",
+    "L:qwen3vl8b": "render_3d"
+   },
+   "familias_en_contra": [],
+   "analistas_en_contra": [],
+   "n_familias_en_contra": 0,
+   "n_en_contra": 0,
+   "n_en_familia_max": 0,
+   "valor_alternativo": null,
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [
+    "L:qwen3vl8b"
+   ],
+   "familias_a_favor": [
+    "G",
+    "L"
+   ],
+   "analistas_a_favor": [
+    "L:gemma_e4b",
+    "L:qwen25vl",
+    "gemini_piloto"
+   ],
+   "n_analistas": 4,
+   "n_contra_total": 1,
+   "id": 106,
+   "cita_md": "| 7 | 7,13-9,03 | doctor habla + INSERT | INSERT INFERIOR, sin borde, x≈14-85 %, y≈57-90 % | foto en color: hombre ~55-60, canoso, de perfil en un dormitorio con lámpara encendida, con las manos en la cabeza/oído y gesto de dolor; gráfico de cerebro 3D con resplandor rojo y ondas pegado sobre su cabeza. Fija o casi fija (no se ve claro s…",
+   "tier": "C"
+  },
+  {
+   "campo": "overlays",
+   "ref": "R68-jj6",
+   "t0": 215.25,
+   "t1": 217.25,
+   "verdad": "no es overlay: «fRDIDA»",
+   "subtipo": "grupo_ocr",
+   "analistas": {
+    "gemini_2a_lectura": "imagen",
+    "gemini_piloto": "no es overlay",
+    "L:gemma_e4b": "imagen",
+    "L:gemma_26b": "edicion",
+    "L:qwen3vl8b": "imagen"
+   },
+   "familias_en_contra": [],
+   "analistas_en_contra": [],
+   "n_familias_en_contra": 0,
+   "n_en_contra": 0,
+   "n_en_familia_max": 0,
+   "valor_alternativo": null,
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [
+    "L:gemma_26b"
+   ],
+   "familias_a_favor": [
+    "G",
+    "L"
+   ],
+   "analistas_a_favor": [
+    "L:gemma_e4b",
+    "L:qwen3vl8b",
+    "gemini_2a_lectura",
+    "gemini_piloto"
+   ],
+   "n_analistas": 5,
+   "n_contra_total": 1,
+   "id": 107,
+   "cita_md": "| 16 | 38,57-301 | doctor HABLA | completo, sin cortes | mismo set; 38,6-39,2 el doctor entra algo más grande y asienta (posible zoom-out ~0,5 s, no se ve claro). Después, 262 s de doctor solo sin b-roll, sin inserts, sin placas. Sólo hay UN elemento de edición: ver 2.2 | resto del guión |",
+   "tier": "C"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "fecha": "19-10",
+ "quien": "Leandro",
+ "cita": "en el artifac poner también en las notas de las renovadas la versión de renovada que es → «a»: primera línea de «Notas de Lean» = número de entrega H<NN>-V<n>",
+ "reglas_archivo": "reglas/SISTEMA-Y-PROTOCOLO.md",
+ "reglas_seccion": "## Entregas: lo entregado NO se pisa",
+ "reglas_texto": "⛔ (19-10, Leandro) Al ENTREGAR o subir una versión nueva de una renovada, actualizar en el artifact REAL https://claude.ai/artifact/Qk4SbzTVBqrtSktt17iBSQ (es de otra org: ArtifactData falla → por Chrome; la «Copy» F6eaAbqfmckkJarpbkGb6c NO se toca nunca) la 1.ª línea de `notaEditor` («Notas de Lean») de esa renovada (`renovadas/<id>`, campo `codigo` = H<NN>) con el número de entrega «H<NN>-V<n>» (mismo formato que el campo `archivo`), vía `ArtifactData` (`update`/`batch` con `if_version`), dejando intacto el resto del texto de la nota. No se toca el HTML ni otros campos. Si el código de la renovada no está en el artifact, avisar a Leandro, no inventar. (Leandro 19-10: «en el artifac poner también en las notas de las renovadas la versión de renovada que es» → opción a.)",
+ "skills": ["renovacion"],
+ "skill_texto": "(19-10, Leandro) Al entregar/subir una versión nueva de una renovada: 1.ª línea de `notaEditor` en el artifact REAL Qk4SbzTVBqrtSktt17iBSQ = «H<NN>-V<n>»; la Copy NO se toca nunca.",
+ "recordatorio": "Entrega/versión nueva de una renovada → 1.ª línea de `notaEditor` en el artifact REAL https://claude.ai/artifact/Qk4SbzTVBqrtSktt17iBSQ = «H<NN>-V<n>»; la Copy NO se toca nunca (Leandro 19-10)."
+}

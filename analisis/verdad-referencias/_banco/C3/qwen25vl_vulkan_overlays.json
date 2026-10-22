@@ -1,0 +1,410 @@
+{
+ "filas": [
+  {
+   "ref": "R68-jj1",
+   "i": 0,
+   "t0": 0.0,
+   "t1": 1.75,
+   "texto": "NATURE'S BOUNT Ginkgo Biloba",
+   "verdad": "no_edicion",
+   "op": "B",
+   "pr": {
+    "A": 0.0218,
+    "B": 0.9695,
+    "C": 0.0087
+   },
+   "s": 0.79
+  },
+  {
+   "ref": "R68-jj1",
+   "i": 1,
+   "t0": 26.75,
+   "t1": 28.38,
+   "texto": "PHARMATON",
+   "verdad": "no_edicion",
+   "op": "B",
+   "pr": {
+    "A": 0.0116,
+    "B": 0.9871,
+    "C": 0.0013
+   },
+   "s": 0.77
+  },
+  {
+   "ref": "R68-jj2",
+   "i": 0,
+   "t0": 5.25,
+   "t1": 6.25,
+   "texto": "12Piezas",
+   "verdad": "no_edicion",
+   "op": "B",
+   "pr": {
+    "A": 0.0109,
+    "B": 0.9885,
+    "C": 0.0006
+   },
+   "s": 0.75
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 0,
+   "t0": 4.75,
+   "t1": 5.75,
+   "texto": "IELTINNITUSNO TIENECURA!",
+   "verdad": "edicion",
+   "op": "A",
+   "pr": {
+    "A": 0.803,
+    "B": 0.1907,
+    "C": 0.0063
+   },
+   "s": 0.75
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 1,
+   "t0": 29.25,
+   "t1": 33.75,
+   "texto": "Vitamins",
+   "verdad": "no_edicion",
+   "op": "B",
+   "pr": {
+    "A": 0.0307,
+    "B": 0.9659,
+    "C": 0.0034
+   },
+   "s": 0.76
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 2,
+   "t0": 45.25,
+   "t1": 48.25,
+   "texto": "Pharmaton",
+   "verdad": "no_edicion",
+   "op": "B",
+   "pr": {
+    "A": 0.0255,
+    "B": 0.9729,
+    "C": 0.0016
+   },
+   "s": 0.79
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 3,
+   "t0": 58.75,
+   "t1": 60.75,
+   "texto": "TintlesSound Therapy App",
+   "verdad": "no_edicion",
+   "op": "B",
+   "pr": {
+    "A": 0.0869,
+    "B": 0.9045,
+    "C": 0.0086
+   },
+   "s": 0.82
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 4,
+   "t0": 58.75,
+   "t1": 60.75,
+   "texto": "White / Noise / SOLO TAPAN EL RUIDO",
+   "verdad": "no_edicion",
+   "op": "B",
+   "pr": {
+    "A": 0.383,
+    "B": 0.6104,
+    "C": 0.0066
+   },
+   "s": 0.8
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 5,
+   "t0": 87.25,
+   "t1": 88.75,
+   "texto": "AQUIES DONDE ENTRA / INIL",
+   "verdad": "no_edicion",
+   "op": "B",
+   "pr": {
+    "A": 0.1568,
+    "B": 0.8423,
+    "C": 0.0009
+   },
+   "s": 0.77
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 6,
+   "t0": 122.75,
+   "t1": 124.75,
+   "texto": "Dolordr",
+   "verdad": "no_edicion",
+   "op": "B",
+   "pr": {
+    "A": 0.0519,
+    "B": 0.9466,
+    "C": 0.0015
+   },
+   "s": 0.77
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 7,
+   "t0": 135.25,
+   "t1": 136.75,
+   "texto": "bylFlonivooso",
+   "verdad": "no_edicion",
+   "op": "B",
+   "pr": {
+    "A": 0.0627,
+    "B": 0.9364,
+    "C": 0.0009
+   },
+   "s": 0.76
+  },
+  {
+   "ref": "R68-jj4",
+   "i": 0,
+   "t0": 1.75,
+   "t1": 3.75,
+   "texto": "ANATOMYIN.POSTER",
+   "verdad": "no_edicion",
+   "op": "B",
+   "pr": {
+    "A": 0.0335,
+    "B": 0.9648,
+    "C": 0.0017
+   },
+   "s": 0.75
+  },
+  {
+   "ref": "R68-jj4",
+   "i": 1,
+   "t0": 1.75,
+   "t1": 3.75,
+   "texto": "CUANDO COMIENZAS A USAR LOSPARCHES TRANSDERMICOS Tinicalm",
+   "verdad": "no_edicion",
+   "op": "B",
+   "pr": {
+    "A": 0.2546,
+    "B": 0.7441,
+    "C": 0.0013
+   },
+   "s": 0.84
+  },
+  {
+   "ref": "R68-jj4",
+   "i": 2,
+   "t0": 23.75,
+   "t1": 26.25,
+   "texto": "TEENVIAMOSOTRASDOS COMPLETAMENTE GRATIS",
+   "verdad": "no_edicion",
+   "op": "B",
+   "pr": {
+    "A": 0.4117,
+    "B": 0.5856,
+    "C": 0.0026
+   },
+   "s": 0.79
+  },
+  {
+   "ref": "R68-jj6",
+   "i": 0,
+   "t0": 0.0,
+   "t1": 1.25,
+   "texto": "SENALES / ILTERADAS",
+   "verdad": "no_edicion",
+   "op": "B",
+   "pr": {
+    "A": 0.149,
+    "B": 0.8427,
+    "C": 0.0083
+   },
+   "s": 0.75
+  },
+  {
+   "ref": "R68-jj6",
+   "i": 1,
+   "t0": 23.75,
+   "t1": 25.75,
+   "texto": "UNES / idos / temica",
+   "verdad": "no_edicion",
+   "op": "B",
+   "pr": {
+    "A": 0.2115,
+    "B": 0.7758,
+    "C": 0.0127
+   },
+   "s": 0.75
+  },
+  {
+   "ref": "R68-jj6",
+   "i": 2,
+   "t0": 23.75,
+   "t1": 25.75,
+   "texto": "CelulasDanadas",
+   "verdad": "edicion",
+   "op": "B",
+   "pr": {
+    "A": 0.3897,
+    "B": 0.5895,
+    "C": 0.0208
+   },
+   "s": 0.79
+  },
+  {
+   "ref": "R68-jj6",
+   "i": 3,
+   "t0": 23.75,
+   "t1": 25.75,
+   "texto": "CelulasReparadas",
+   "verdad": "edicion",
+   "op": "B",
+   "pr": {
+    "A": 0.4216,
+    "B": 0.5513,
+    "C": 0.0271
+   },
+   "s": 0.76
+  },
+  {
+   "ref": "R68-jj6",
+   "i": 4,
+   "t0": 40.25,
+   "t1": 42.25,
+   "texto": "veces",
+   "verdad": "no_edicion",
+   "op": "B",
+   "pr": {
+    "A": 0.1913,
+    "B": 0.7782,
+    "C": 0.0305
+   },
+   "s": 0.88
+  },
+  {
+   "ref": "R68-jj6",
+   "i": 5,
+   "t0": 55.75,
+   "t1": 57.75,
+   "texto": "CAUSAS-MECA",
+   "verdad": "no_edicion",
+   "op": "B",
+   "pr": {
+    "A": 0.0903,
+    "B": 0.9047,
+    "C": 0.005
+   },
+   "s": 0.78
+  },
+  {
+   "ref": "R68-jj6",
+   "i": 6,
+   "t0": 55.75,
+   "t1": 57.75,
+   "texto": "CAUSAS COMUNES .Infeccienes / rdativo / Inflamacin sistemica",
+   "verdad": "no_edicion",
+   "op": "B",
+   "pr": {
+    "A": 0.0813,
+    "B": 0.9148,
+    "C": 0.0039
+   },
+   "s": 0.78
+  },
+  {
+   "ref": "R68-jj6",
+   "i": 7,
+   "t0": 190.75,
+   "t1": 192.75,
+   "texto": "PEROIDA IDITIVA zincantioxidanteclinico",
+   "verdad": "no_edicion",
+   "op": "B",
+   "pr": {
+    "A": 0.299,
+    "B": 0.6601,
+    "C": 0.0408
+   },
+   "s": 0.77
+  },
+  {
+   "ref": "R68-jj6",
+   "i": 8,
+   "t0": 215.25,
+   "t1": 217.25,
+   "texto": "fRDIDA",
+   "verdad": "no_edicion",
+   "op": "B",
+   "pr": {
+    "A": 0.2032,
+    "B": 0.7826,
+    "C": 0.0142
+   },
+   "s": 0.75
+  },
+  {
+   "ref": "R68-jj7",
+   "i": 0,
+   "t0": 0.0,
+   "t1": 3.75,
+   "texto": "EarAnaton",
+   "verdad": "no_edicion",
+   "op": "B",
+   "pr": {
+    "A": 0.0998,
+    "B": 0.8913,
+    "C": 0.0089
+   },
+   "s": 0.76
+  },
+  {
+   "ref": "R68-jj7",
+   "i": 1,
+   "t0": 2.15,
+   "t1": 3.25,
+   "texto": "Tinicmi tinnitus",
+   "verdad": "no_edicion",
+   "op": "B",
+   "pr": {
+    "A": 0.1568,
+    "B": 0.841,
+    "C": 0.0022
+   },
+   "s": 0.79
+  },
+  {
+   "ref": "R68-jj7",
+   "i": 2,
+   "t0": 3.75,
+   "t1": 4.75,
+   "texto": "byFloravance",
+   "verdad": "no_edicion",
+   "op": "B",
+   "pr": {
+    "A": 0.1091,
+    "B": 0.8895,
+    "C": 0.0014
+   },
+   "s": 0.81
+  }
+ ],
+ "segundos_total": 20.4,
+ "s_por_fila": 0.78,
+ "info_carga": {
+  "modelo": "qwen25vl (Qwen2.5-VL-7B-Instruct-Q4_K_M.gguf + mmproj-Qwen2.5-VL-7B-Instruct-f16.gguf)",
+  "motor": "llama.cpp vulkan",
+  "tamano_disco_gb": 5.62,
+  "tokens_por_imagen": 280,
+  "segundos_carga": 13.7,
+  "primera_llamada_s": 0.5,
+  "comando": "C:\\Users\\user\\AppData\\Local\\Microsoft\\WinGet\\Packages\\ggml.llamacpp_Microsoft.Winget.Source_8wekyb3d8bbwe\\llama-server.exe -m C:\\Users\\user\\.cache\\huggingface\\hub\\models--ggml-org--Qwen2.5-VL-7B-Instruct-GGUF\\snapshots\\508edd0afaa66bb9e9f40587acc2184f02daf1f6\\Qwen2.5-VL-7B-Instruct-Q4_K_M.gguf --mmproj C:\\Users\\user\\.cache\\huggingface\\hub\\models--ggml-org--Qwen2.5-VL-7B-Instruct-GGUF\\snapshots\\508edd0afaa66bb9e9f40587acc2184f02daf1f6\\mmproj-Qwen2.5-VL-7B-Instruct-f16.gguf -ngl 99 -c 8192 -np 1 -fa on --port 8103 --host 127.0.0.1 --no-warmup --image-min-tokens 280 --image-max-tokens 280",
+  "vram_base_mib": 1295.0,
+  "vram_pico_mib": 6594.0,
+  "vram_servidor_pico_gb": 5.17,
+  "rss_servidor_pico_gb": 5.75,
+  "ram_libre_min_gb": 0.26
+ }
+}

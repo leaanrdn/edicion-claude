@@ -1,0 +1,235 @@
+# -*- coding: utf-8 -*-
+"""broll_vs_reglas.py — mide el b-roll ENTREGADO de piezas a-roll contra las reglas B1-B5 del cerebro.
+
+    python scripts/verificar/broll_vs_reglas.py <TANDA> [pieza …] [--json]
+    (sin piezas = todas las adN de la tanda con edit/timeline.json; exit 1 si hay rojo → sirve de gate)
+
+Por qué: Leandro 06-10 dictó DÓNDE entra un b-roll sobre el a-roll (`analisis/CEREBRO-EDICION.md`, B1-B5) y nada lo
+medía sobre lo ya entregado. Todo sale de `scripts/cerebro/linea_tiempo.py` (palabras y b-roll en tiempos de SALIDA).
+
+Por b-roll:
+  POSICIÓN (B1) en su oración (oraciones = palabras partidas por . ? !):
+      INICIO = entra con la 1.ª palabra · DELAY = entra tras la 1.ª o 2.ª · FINAL = termina con la última (±0,15 s) · MEDIO = ninguna
+      (entrar = el borde cae entre fin de la palabra anterior −0,05 y inicio de la siguiente +0,15)
+  A MITAD DE PALABRA (B2) ROJO: un borde dentro de [s+0,04, e−0,04] de una palabra (se dice la palabra y los ms al borde más cercano)
+  DURACIÓN (B3) ROJO si > 2,6 s (2,5 + 0,1 de tolerancia) · aviso si < 0,8 s · «>2,5» se cuenta aparte
+  HOOK (B10) aviso: primer bloque (con `_lectura.json`: bloque HOOK; sin él: entra antes de 7 s)
+  Con `edit/_lectura.json` (esquema del doc): TENSIÓN (B5) ROJO si pisa un tramo `tension` · REMATE (B4) ROJO si es FINAL
+  en una oración con `remate_con_cara`.
+  B6 (11-10) aviso: cruza un fin de oración · por pieza (aviso): promedio (~1,9 s) y cuántos < 1,5 s.
+  --solo-duracion (07-10, Leandro; tope 2,2 s desde el 10-10): GATE NO DECLARABLE «ningún b-roll > 2,2 s en pantalla» sobre TODO b-roll (full, cutaway, split,
+  fondo/esquina de pantalla verde; endcard afuera) — `scripts/comun/tope_broll.py`; lo corre `cierre_pieza.py`.
+Los b-roll de formato `pip`/`split`/`insert` se miden igual y se marcan en su formato. VO/slideshow: «fuera».
+"""
+import json
+import sys
+from pathlib import Path
+
+sys.stdout.reconfigure(encoding="utf-8")   # (11-10) «→» rompía en la consola cp1252 sin PYTHONUTF8
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "cerebro"))
+import linea_tiempo as LT  # noqa: E402
+
+DL = Path.home() / "Downloads"
+TOL_ENTRA_ANT, TOL_ENTRA_POST, TOL_FINAL = 0.05, 0.15, 0.15
+MARGEN = 0.04
+
+
+def _dlx(n, estricto=False):
+    """16-10: carpeta de la tanda con el TIPO (H29-REF) o en Downloads/FOUNDER/ -> tanda_nombre.dl_o (estricto: corta si no existe)."""
+    _c = next(p for p in Path(__file__).resolve().parents if (p / "scripts" / "comun" / "tanda_nombre.py").exists()) / "scripts" / "comun"
+    if str(_c) not in sys.path:
+        sys.path.append(str(_c))
+    import tanda_nombre as _TN
+    return _TN.dl_o(n, estricto)
+
+
+def oraciones(w):
+    """lista de (w0, w1) índices inclusive; corta tras una palabra que termina en . ? ! (o …)."""
+    res, a = [], 0
+    for i, x in enumerate(w):
+        t = x["text"].rstrip('"»”)\'')
+        if t.endswith((".", "?", "!", "…")) or i == len(w) - 1:
+            res.append((a, i))
+            a = i + 1
+    return res
+
+
+def _palabra_borde(w, b):
+    for x in w:
+        if x["s"] + MARGEN < b < x["e"] - MARGEN:
+            return x, round(min(b - x["s"], x["e"] - b) * 1000)
+    return None, 0
+
+
+def medir(T, p):
+    w = LT.palabras(T, p)
+    bs = LT.broll_entregado(T, p)
+    ors = oraciones(w)
+    lect = LT._j(_dlx(T, True) / p / "edit" / "_lectura.json") or {}
+    lor = lect.get("oraciones", [])
+    res = []
+    for k, b in enumerate(bs):
+        t0, t1 = b["t0"], b["t1"]
+        a = next((i for i, x in enumerate(w) if x["e"] > t0 + MARGEN), len(w) - 1)
+        z = max((i for i, x in enumerate(w) if x["s"] < t1 - MARGEN), default=a)
+        z = max(z, a)
+        oi = next(i for i, (a0, a1) in enumerate(ors) if a0 <= a <= a1)
+        o0, o1 = ors[oi]
+        rel = a - o0
+        entra = w[a]["s"] + TOL_ENTRA_POST >= t0 and (a == 0 or t0 >= w[a - 1]["e"] - TOL_ENTRA_ANT)
+        zo = next(i for i, (a0, a1) in enumerate(ors) if a0 <= z <= a1)
+        if entra and rel == 0:
+            pos = "INICIO"
+        elif entra and rel in (1, 2) and zo == oi:
+            pos = "DELAY"
+        elif abs(t1 - w[ors[zo][1]]["e"]) <= TOL_FINAL and z == ors[zo][1]:
+            pos = "FINAL"
+        else:
+            pos = "MEDIO"
+        rojos, avisos = [], []
+        for nom_, bd in (("entra", t0), ("sale", t1)):
+            pw, ms = _palabra_borde(w, bd)
+            if pw:
+                rojos.append(f"B2 {nom_} a mitad de «{pw['text']}» ({ms} ms)")
+        d = t1 - t0
+        if d > 2.6:
+            rojos.append(f"B3 dura {d:.2f} s")
+        # (11-10) B6 «nunca cruza un punto» (reglas/BROLL.md): un fin de oración ADENTRO del b-roll. AVISO hasta probarlo.
+        for a0_, a1_ in ors[:-1]:
+            fin_ = (w[a1_]["e"] + w[a1_ + 1]["s"]) / 2
+            if t0 + 0.05 < fin_ < t1 - 0.05:
+                avisos.append(f"B6 cruza el punto tras «{w[a1_]['text']}»")
+        if d < 0.8:
+            avisos.append(f"dura {d:.2f} s (<0,8)")
+        # bloque HOOK / lectura
+        hook = False
+        lo = next((x for x in lor if x.get("w0", -1) <= a <= x.get("w1", -2)), None)
+        if lor:
+            hook = bool(lo and lo.get("bloque") == "HOOK")
+        else:
+            hook = t0 < 7.0
+        if hook:
+            avisos.append("en el HOOK (B10)")
+        if lor:
+            for tn in [tn for x in lor for tn in (x.get("tension") or [])]:
+                ta, tb = w[tn["w0"]]["s"], w[min(tn["w1"], len(w) - 1)]["e"]
+                if min(t1, tb) - max(t0, ta) > 0.05:
+                    rojos.append(f"B5 pisa tensión «{tn.get('por', '')[:30]}»")
+            lz = next((x for x in lor if x.get("w0", -1) <= z <= x.get("w1", -2)), None)
+            if pos == "FINAL" and lz and lz.get("remate_con_cara"):
+                rojos.append("B4 FINAL en remate con cara")
+        res.append({"n": k, "t0": t0, "t1": t1, "dur": round(d, 2), "formato": b["formato"], "clip": b["clip"],
+                    "oracion": oi, "texto": " ".join(x["text"] for x in w[o0:min(o1, o0 + 7) + 1]), "pos": pos,
+                    "rojos": rojos, "avisos": avisos})
+    return res
+
+
+def broll_pantalla(T, p):
+    """TODO b-roll en pantalla de la pieza (full/cutaway, planos del split, inserts de compose, fondos y esquinas de pantalla
+    verde de `_broll_extra.json`). [{t0, t1, clip, formato}] sin duplicados. Lo usan el gate de 3,0 s y `tramos_minipausa.py`."""
+    res = list(LT.broll_entregado(T, p))
+    o = LT._off(LT._tl(T, p))
+    bx = LT._j(_dlx(T, True) / p / "edit" / "_broll_extra.json") or {}
+    for x in bx.get("tramos", []):
+        a, b = x["t0"] + o, x["t1"] + o
+        # un tramo de `_broll_extra` que ya está cubierto por inserts/planos (≥ 50 % de su largo) es el MISMO b-roll
+        cub = sum(max(0.0, min(b, y["t1"]) - max(a, y["t0"])) for y in res)
+        if cub >= 0.5 * (b - a):
+            continue
+        src = str(x.get("src", ""))
+        n = src.split("(")[0].count(" + ") + 1      # varios clips en un tramo: «clipA + clipB (nota)»
+        res.append({"t0": round(a, 3), "t1": round(b, 3), "clip": Path(src.split(" + ")[0]).name, "n": n,
+                    "fuente": "_broll_extra", "formato": {"fondo": "verde", "esquina": "verde-esq", "cutaway": "full"}.get(x.get("tipo"), "full")})
+    return sorted(res, key=lambda x: (x["t0"], x["t1"]))
+
+
+def solo_duracion(args, js=False):
+    """GATE NO DECLARABLE (Leandro 07-10): ningún b-roll > 3,0 s en pantalla (endcard afuera). exit 1 si hay alguno."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "comun"))
+    import tope_broll as TB  # noqa: E402
+    T, piezas = args[0], args[1:]
+    _dlx(T, True)                                  # 16-10: sin carpeta de tanda NO pasa en verde (corta rc 1)
+    if not piezas:
+        piezas = sorted(d.name for d in (_dlx(T, True)).glob("ad*") if (d / "edit" / "timeline.json").exists())
+    malos, n_tot, salida = 0, 0, {}
+    for p in piezas:
+        try:
+            bs = broll_pantalla(T, p)
+        except LT.NoAplica as e:
+            print(f"{p}: fuera ({e})")
+            continue
+        n_tot += len(bs)
+        # tramo de `_broll_extra` con N clips: se mide el largo medio por clip (los cortes internos no están anotados)
+        viol = [b for b in bs if TB.excede((b["t1"] - b["t0"]) / b.get("n", 1), b["clip"])]
+        malos += len(viol)
+        salida[p] = viol
+        for b in viol:
+            print(f"  !! {p} {b['t0']:.2f}-{b['t1']:.2f} dura {b['t1'] - b['t0']:.2f} s > {TB.tope_para(b['clip'])} ({b['formato']} · {b['clip'][:40]}) → agregar 2.º clip")
+        print(f"{p}: {len(bs)} b-roll · {len(viol)} > {TB.TOPE_BROLL_S} s")
+    if js:
+        print(json.dumps(salida, ensure_ascii=False))
+    print(f"b-roll_3s: {n_tot} b-roll · {malos} violan el tope de {TB.TOPE_BROLL_S} s / {TB.TOPE_CAMINANDO_S} s persona caminando (NO declarable)")
+    return 1 if malos else 0
+
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    js = "--json" in sys.argv
+    if "--solo-duracion" in sys.argv and args:
+        return solo_duracion(args, js)
+    if not args:
+        print(__doc__)
+        return 2
+    T, piezas = args[0], args[1:]
+    _dlx(T, True)                                  # 16-10: sin carpeta de tanda NO pasa en verde (corta rc 1)
+    if not piezas:
+        piezas = sorted(d.name for d in (_dlx(T, True)).glob("ad*") if (d / "edit" / "timeline.json").exists())
+    todo, fuera = {}, []
+    if len(args) == 1:   # tanda entera: las adN sin timeline (VO/slideshow/sin armar) se listan como «fuera»
+        fuera += [f"{d.name}: fuera (sin edit/timeline.json: VO/slideshow/sin armar)" for d in sorted((_dlx(T, True)).glob("ad*"))
+                  if d.is_dir() and not (d / "edit" / "timeline.json").exists()]
+    for p in piezas:
+        try:
+            todo[p] = medir(T, p)
+        except LT.NoAplica as e:
+            fuera.append(f"{p}: fuera ({e})")
+    if js:
+        print(json.dumps({"pieza": todo, "fuera": fuera}, ensure_ascii=False, indent=1))
+        return 1 if any(x["rojos"] for v in todo.values() for x in v) else 0
+    tot = {"INICIO": 0, "DELAY": 0, "FINAL": 0, "MEDIO": 0, "n": 0, "mitad": 0, "gt25": 0, "rojo": 0}
+    for p, v in todo.items():
+        c = {"INICIO": 0, "DELAY": 0, "FINAL": 0, "MEDIO": 0}
+        print(f"== {T}/{p}")
+        for x in v:
+            c[x["pos"]] += 1
+            marca = ("ROJO " + "; ".join(x["rojos"])) if x["rojos"] else ""
+            av = (" aviso " + "; ".join(x["avisos"])) if x["avisos"] else ""
+            print(f" {x['t0']:6.2f}-{x['t1']:6.2f} {x['dur']:4.1f}s {x['formato']:6} {x['pos']:6} o{x['oracion']:<2} «{x['texto'][:34]}» {marca}{av}")
+        mitad = sum(1 for x in v for r in x["rojos"] if r.startswith("B2"))
+        gt = sum(1 for x in v if x["dur"] > 2.5)
+        rj = sum(1 for x in v if x["rojos"])
+        print(f"   {len(v)} b-roll · INICIO {c['INICIO']} DELAY {c['DELAY']} FINAL {c['FINAL']} MEDIO {c['MEDIO']} · "
+              f"bordes a mitad de palabra {mitad} · >2,5 s {gt} · con rojo {rj}")
+        # (11-10, Leandro 10-10) promedio ~1,9 s · cortos (< 1,5 s) sólo en enumeraciones o clips sin narrativa — AVISO
+        if v:
+            prom = sum(x["dur"] for x in v) / len(v)
+            cortos = sum(1 for x in v if x["dur"] < 1.5)
+            pto = sum(1 for x in v if any(a.startswith("B6") for a in x["avisos"]))
+            marca = "  ← aviso" if (prom < 1.6 or prom > 2.2 or cortos > max(1, 0.3 * len(v)) or pto) else ""
+            print(f"   promedio {prom:.2f} s (~1,9) · < 1,5 s: {cortos} de {len(v)} · cruzan un punto: {pto}{marca}")
+        for k in c:
+            tot[k] += c[k]
+        tot["n"] += len(v)
+        tot["mitad"] += mitad
+        tot["gt25"] += gt
+        tot["rojo"] += rj
+    for f in fuera:
+        print(f)
+    print(f"== TANDA {T}: {len(todo)} piezas · {tot['n']} b-roll · INICIO {tot['INICIO']} DELAY {tot['DELAY']} "
+          f"FINAL {tot['FINAL']} MEDIO {tot['MEDIO']} · a mitad de palabra {tot['mitad']} · >2,5 s {tot['gt25']} · "
+          f"con rojo {tot['rojo']}")
+    return 1 if tot["rojo"] else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

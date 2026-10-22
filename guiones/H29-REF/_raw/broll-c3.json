@@ -1,0 +1,202 @@
+[
+ {
+  "id": "c3-P01-ACOSTADA-DESPIERTA",
+  "titulo": "mujer acostada despierta, mano al oído",
+  "para": "c3 [HOOK + DOLOR]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 47 años, pelo castaño oscuro con canas sutiles, acostada de costado en la cama, mano junto al oído, no mira a cámara, cansada. Dormitorio, luz suave de mañana. no text.",
+  "veo": "Static camera. She shifts on the pillow and touches her ear, eyes tired. No dialogue.",
+  "nota": "b24 plano 1 · 0,0-2,7 s · pantalla completa · VIDEO. = MISMA MUJER DEL A-ROLL. En edición: rótulo de 2 líneas centrado (y≈0,41 y y≈0,56, 1,1-2,8 s) con el texto del cliente (ANTES / AHORA según el beat)."
+ },
+ {
+  "id": "c3-P02-DESPERTADOR",
+  "titulo": "manos apagando el despertador",
+  "para": "c3 [HOOK + DOLOR]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Close-up manos de mujer sentada apagando un despertador sobre la mesita de luz, junto a un vaso de agua; no mira a cámara, sólo las manos en cuadro. Luz de mañana. no text.",
+  "veo": "Static camera. A hand reaches in, switches off the alarm clock and rests on the nightstand. No dialogue.",
+  "nota": "b24 plano 2 · 2,7-4,1 s · pantalla completa · VIDEO. En la ref es una mano con comida; acá = la escena equivalente de «habré dormido mal»."
+ },
+ {
+  "id": "c3-P03-POV-TECHO",
+  "titulo": "POV desde la cama mirando el techo",
+  "para": "c3 [HOOK + DOLOR]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. POV desde la cama, plano abierto: se ve el techo del dormitorio y la persiana entreabierta, una mano sobre la sábana arrugada. Luz gris de mañana, almohada hundida. no text.",
+  "veo": "Handheld POV. The view drifts slightly toward the blinds while the hand tightens on the sheet. No dialogue.",
+  "nota": "b24 plano 3 · 4,1-5,5 s · pantalla completa · VIDEO. En la ref cuchara con sal; acá = «ayer dormí poco». Corte a nuestro a-roll en 5,5."
+ },
+ {
+  "id": "c3-P05-ALMOHADA",
+  "titulo": "manos acomodando la almohada",
+  "para": "c3 [DOLOR 1/4]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Close-up manos de mujer de pie acomodando la almohada y alisando el acolchado de una cama, dormitorio ordenado; no mira a cámara, sólo las manos en cuadro. Luz cálida de tarde. no text.",
+  "veo": "Static camera. The hands plump the pillow and smooth the quilt. No dialogue.",
+  "nota": "b24 plano 5 · 6,7-8,7 s · pantalla completa · VIDEO. En la ref manos cortando pepino; acá = «hoy me voy a acostar más temprano»."
+ },
+ {
+  "id": "c3-P06-PIES-BORDE-CAMA",
+  "titulo": "POV sentada en el borde de la cama",
+  "para": "c3 [DOLOR 1/4]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. POV, plano abierto, de una mujer sentada en el borde de la cama: manos sobre los muslos, pies descalzos en la alfombra, mirando hacia abajo. Dormitorio, luz de día. no text.",
+  "veo": "Handheld POV. The hands press on the knees, a tired sigh makes the frame sink slightly. No dialogue.",
+  "nota": "b24 plano 6 · 8,7-10,8 s · pantalla completa · VIDEO. En la ref cuchara removiendo sal; acá = «dormir poco no tiene que ser la causa». Apertura (transición) en 8,7."
+ },
+ {
+  "id": "c3-P08-3D-OIDO-CORTISOL",
+  "titulo": "render 3d del oído con poca sangre llegando",
+  "para": "c3 [DOLOR 2/4]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d ultrarrealista: corte del oído humano de perfil con el oído interno, vasos finos casi vacíos de sangre y un resplandor rojo tenue del zumbido; fondo oscuro. no text.",
+  "veo": "Slow push-in. Render 3d: a few red blood cells trickle through the thin vessels toward the inner ear while a faint red glow pulses. No dialogue.",
+  "nota": "b24 plano 8 · 12,4-14,9 s · pantalla completa · VIDEO. Render 3d de la ref (cuerpo con escaneo láser) → oído con poca circulación, según «de madrugada sube el cortisol y le llega menos sangre al oído»."
+ },
+ {
+  "id": "c3-P10-BATA-ESPEJO",
+  "titulo": "mujer en bata frente al espejo del baño",
+  "para": "c3 [DOLOR 2/4]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 47 años, pelo castaño oscuro con canas sutiles, en bata de baño, de pie en el baño frente al espejo, mano junto al oído, no mira a cámara, preocupada. Luz de mañana. no text.",
+  "veo": "Static camera. She studies herself in the mirror and presses her fingers near the ear. No dialogue.",
+  "nota": "b24 plano 10 · 16,1-18,1 s · pantalla completa · VIDEO. = MISMA MUJER DEL A-ROLL. En la ref se aplica crema; acá = «por eso aparece el pitido al despertarte»."
+ },
+ {
+  "id": "c3-P11-CAFETERA",
+  "titulo": "cafetera goteando café",
+  "para": "c3 [DOLOR 3/4]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Close-up de una cafetera de filtro goteando café en la jarra, sobre la mesada de una cocina, sin personas en cuadro. Luz de tarde, tono cálido. no text.",
+  "veo": "Static camera. Coffee drips steadily into the glass pot as steam rises. No dialogue.",
+  "nota": "b24 plano 11 · 18,1-19,7 s · pantalla completa · VIDEO. En la ref se sirve agua; acá = «voy a tomar menos café antes de dormir»."
+ },
+ {
+  "id": "c3-P12-DURMIENDO-LAMPARA",
+  "titulo": "mujer durmiendo con la lámpara encendida",
+  "para": "c3 [DOLOR 3/4]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 47 años, pelo castaño oscuro con canas sutiles, acostada en la cama durmiendo, ojos cerrados, no mira a cámara, cansada. Lámpara de mesita encendida, luz cálida en la cara. no text.",
+  "veo": "Static camera, subtle motion. Her chest rises slowly while the lamp glows. No dialogue.",
+  "nota": "b24 plano 12 · 19,7-21,0 s · pantalla completa · en la ref es FOTO (medio dudoso: manda la medición): igual VIDEO, zoom en edición. = MISMA MUJER DEL A-ROLL."
+ },
+ {
+  "id": "c3-P13-TAZA-Y-VASO",
+  "titulo": "manos tomando una taza junto a un vaso de agua",
+  "para": "c3 [DOLOR 3/4]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Close-up manos de mujer agarrando una taza de café junto a un vaso de agua sobre la mesa del comedor; no mira a cámara, sólo las manos en cuadro. Luz de día. no text.",
+  "veo": "Static camera. The hand slides the cup away from the glass of water. No dialogue.",
+  "nota": "b24 plano 13 · 21,0-23,1 s · pantalla completa · VIDEO. En la ref botella de agua; acá = «tampoco es solo el café»."
+ },
+ {
+  "id": "c3-P15-3D-SANGRE-CORTISOL",
+  "titulo": "render 3d de glóbulos rojos hacia el oído",
+  "para": "c3 [DOLOR 4/4]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: pocos glóbulos rojos circulan lentamente por un capilar fino hacia el oído interno, con partículas doradas de cortisol alrededor; fondo oscuro azulado. no text.",
+  "veo": "Slow push-in. Render 3d: red blood cells drift slowly through the capillary while golden particles swirl around them. No dialogue.",
+  "nota": "b24 plano 15 · 25,8-28,0 s · pantalla completa · VIDEO. Render 3d de la ref (glóbulos y partículas doradas) → mismo estilo hacia el oído; «cortisol alto de noche, menos sangre al oído»."
+ },
+ {
+  "id": "c3-P16-TE-COCINA",
+  "titulo": "mujer de pie en la cocina con una taza",
+  "para": "c3 [DOLOR 4/4]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 47 años, pelo castaño oscuro con canas sutiles, de pie en la cocina sosteniendo una taza con ambas manos, no mira a cámara, resignada. Luz de día. no text.",
+  "veo": "Static camera. She lifts the cup, hesitates and lowers it again. No dialogue.",
+  "nota": "b24 plano 16 · 28,0-30,0 s · pantalla completa · VIDEO. = MISMA MUJER DEL A-ROLL. En la ref hace ejercicio; acá = «independientemente de lo que tomes»."
+ },
+ {
+  "id": "c3-P18-TETERA",
+  "titulo": "manos sirviendo té de una tetera",
+  "para": "c3 [DOLOR 4/4]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Close-up manos de mujer sirviendo té de una tetera de vidrio en una taza sobre la mesa de la cocina; no mira a cámara, sólo las manos en cuadro. Luz de día. no text.",
+  "veo": "Static camera. Tea pours into the cup and steam curls upward. No dialogue.",
+  "nota": "b24 plano 18 · 30,9-32,3 s · pantalla completa · VIDEO. En la ref ensalada; acá = «de lo que tomes»."
+ },
+ {
+  "id": "c3-P19-SILLON-RESIGNADA",
+  "titulo": "mujer resignada en el sillón",
+  "para": "c3 [DOLOR 4/4]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 47 años, pelo castaño oscuro con canas sutiles, recostada en el sillón del living, se incorpora con esfuerzo, no mira a cámara, resignada. Luz de tarde. no text.",
+  "veo": "Static camera. She pushes herself up from the couch with a heavy sigh. No dialogue.",
+  "nota": "b24 plano 19 · 32,3-35,3 s · pantalla completa · VIDEO. = MISMA MUJER DEL A-ROLL. «Supongo que es la edad y hay que aceptarlo»."
+ },
+ {
+  "id": "c3-P20-3D-FLUJO-POCO",
+  "titulo": "render 3d de arteria con poco flujo hacia el oído",
+  "para": "c3 [DOLOR + SEMILLA DE CONSECUENCIA]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: interior de una arteria fina que lleva al oído, pocos glóbulos rojos pasando despacio, paredes rosadas, luz suave desde el fondo. no text.",
+  "veo": "Slow push-in. Render 3d: the camera glides inside the vessel as only a few red cells pass by. No dialogue.",
+  "nota": "b24 plano 20 · 35,3-37,8 s · pantalla completa · VIDEO. Render 3d de la ref (flujo en conducto) → «la poca sangre que le llega al oído»."
+ },
+ {
+  "id": "c3-P21-3D-ONDAS-ROJAS",
+  "titulo": "render 3d del oído con ondas rojas del zumbido",
+  "para": "c3 [DOLOR + SEMILLA DE CONSECUENCIA]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d del oído interno con ondas rojas del zumbido que se expanden y pulsan, tejido rosado inflamado, fondo oscuro. no text.",
+  "veo": "Slow push-in. Render 3d: red waves ripple outward from the inner ear and pulse. No dialogue.",
+  "nota": "b24 plano 21 · 37,8-39,1 s · pantalla completa · VIDEO. Render 3d de la ref (inflamación) → «puede influir en el zumbido»."
+ },
+ {
+  "id": "c3-P22-SE-TAPA-EL-OIDO",
+  "titulo": "mujer en el borde de la cama tapándose el oído",
+  "para": "c3 [DOLOR + SEMILLA DE CONSECUENCIA]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 47 años, pelo castaño oscuro con canas sutiles, sentada en el borde de la cama, se tapa el oído con la mano, no mira a cámara, angustiada. Luz de día. no text.",
+  "veo": "Static camera. She presses her hand over her ear and lowers her head. No dialogue.",
+  "nota": "b24 plano 22 · 39,1-40,6 s · pantalla completa · VIDEO. = MISMA MUJER DEL A-ROLL. En la ref se agarra el abdomen; acá = «el pitido se instala»."
+ },
+ {
+  "id": "c3-P23-DESPIERTA-BIEN",
+  "titulo": "mujer despertando tranquila y estirándose",
+  "para": "c3 [PRODUCTO]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 47 años, pelo castaño oscuro con canas sutiles, acostada en la cama estirándose al despertar, sonriente, no mira a cámara, tranquila. Luz de ventana, dormitorio. no text.",
+  "veo": "Static camera. She stretches her arms, smiles and relaxes into the pillow. No dialogue.",
+  "nota": "b24 plano 23 · 40,6-42,4 s · pantalla completa · VIDEO. = MISMA MUJER DEL A-ROLL. «Me levanto diferente»."
+ },
+ {
+  "id": "c3-P25-FRASCO-FONDO-OSCURO",
+  "titulo": "frasco Mentra en toma de estudio",
+  "para": "c3 [PRODUCTO]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up del frasco de gotero Mentra apoyado sobre fondo oscuro con luz lateral suave, de frente, el frasco llena medio cuadro.",
+  "veo": "Macro static shot. Soft light slides across the bottle while it stays still. No dialogue.",
+  "nota": "b24 plano 25 · 44,1-46,7 s · pantalla completa · VIDEO. Toma de estudio del frasco morado Meno → frasco Mentra. «Quince gotas a la mañana y quince a la noche»."
+ },
+ {
+  "id": "c3-P26-CAJA-EN-MANOS",
+  "titulo": "manos mostrando la caja del frasco",
+  "para": "c3 [PRODUCTO]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up manos de mujer sosteniendo la caja de cartón del frasco de gotero Mentra, girándola de frente; no mira a cámara, sólo las manos en cuadro. Mesa de madera.",
+  "veo": "Handheld POV. The hands tilt the box toward the camera and turn it slowly. No dialogue.",
+  "nota": "b24 plano 26 · 46,7-49,1 s · pantalla completa · VIDEO. Caja de Meno → caja de cartón del frasco Mentra (sin describir diseño). «Sin cafeína ni estimulantes»."
+ }
+]

@@ -1,0 +1,7 @@
+{"fecha":"12-10","quien":"Leandro",
+ "cita":"intentar que: o haya cartel o comentario, y no ambas a la vez (el cartel puede existir mientras comentario unicamente para cumplir con el tiempo de lectura de las palabras)",
+ "reglas_archivo":"reglas/SUBS-CARTELES-OVERLAYS.md","reglas_seccion":"## Reglas traídas del índice (2026-10-09)",
+ "reglas_texto":"(12-10, hooks FOUNDER H25/H26) En pantalla va O el CARTEL (titular del hook) O el COMENTARIO (captura de reseña / card / sticker), no los dos a la vez. Excepción única: el cartel puede seguir mientras ya está el comentario SÓLO lo que falte para cumplir su tiempo de LECTURA MÍNIMA (la de la casa para ese texto); cumplida, sale. En los tramos sin comentario (p. ej. el a-roll full) el cartel puede estar. Reemplaza «titular desde 0 s hasta el fin de la voz» cuando hay comentario.",
+ "skills":["croma-pip"],
+ "skill_texto":"(12-10) Hook con comentario: O cartel O comentario en pantalla; el cartel sólo convive con el comentario lo que falte para su lectura mínima.",
+ "recordatorio":"Hook: O cartel O comentario, no ambos; el cartel convive sólo hasta cumplir su lectura mínima (12-10)."}

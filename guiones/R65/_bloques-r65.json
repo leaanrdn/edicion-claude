@@ -1,0 +1,286 @@
+{
+ "notas": [
+  "Doc de bloques de **R65** (RENOVADA 2). Texto **verbatim** del `.docx` del cliente.",
+  "⚠ Son **VSL largos**: el propio brief avisa que no son de 55 s. La c1 sola da 24 clips.",
+  "⚠ **Tres reglas de la casa quedan declaradas** en cada pieza, por decisión de Leandro del 22-09.",
+  "⚠ **c3, c5 y c7 comparten la misma actriz** (la otorrinolaringóloga). Lo que las separa es el encuadre, el lugar y el prop."
+ ],
+ "broll": [
+  {
+   "id": "c2-SEL1",
+   "titulo": "él con el frasco, sin fe",
+   "para": "c2 [SEMILLA + PRODUCTO RESULTADO]",
+   "org": "madre · el CLIENTE (la voz del teléfono, hombre desde el 25-09), no la del depósito",
+   "estilo": "SELFIE",
+   "nanobanana": "ugc, iphone selfie shot. Hombre argentino de 30 años, remera verde, de pie en el baño de su casa de día, sostiene un frasco de gotero Mentra cerrado junto a la cara, gesto escéptico. Mira a cámara. no text.",
+   "veo": "Cámara en la mano de él, sin otro movimiento. Acerca el frasco cerrado a la cámara y lo mira con desconfianza, levanta apenas una ceja. No habla. Sin voz.",
+   "nota": "Reemplaza la selfie del PARQUE con la caja de la competencia (vid2 36,5-38,25): **interior y frasco Mentra**. Entra en «probé Mentra sin nada de fe». Otra habitación y otra ropa que el a-roll (camisa beige, depósito). Frasco CERRADO: no aplica el líquido rosa."
+  },
+  {
+   "id": "c2-SEL2",
+   "titulo": "los primeros días, nada",
+   "para": "c2 [SEMILLA + PRODUCTO RESULTADO]",
+   "org": "derivada · con c2-SEL1 de referencia (el mismo cliente)",
+   "estilo": "SELFIE",
+   "nanobanana": "ugc, iphone selfie shot. El mismo hombre de c2-SEL1, remera verde, en la cocina de su casa de día, una mano apoyada sobre la oreja, gesto cansado. Mira a cámara. no text.",
+   "veo": "Cámara en la mano de él, sin otro movimiento. Se aprieta suavemente la oreja con la mano y suelta el aire, cansado. No habla. Sin voz.",
+   "nota": "Es la mujer en la cocina tocándose la oreja de vid2 (38,25-39,75), sobre «Los primeros días, nada». Va pegado a c2-SEL1: los dos son selfie, **un solo estilo con gente en la pieza**."
+  },
+  {
+   "id": "c3-ACT1",
+   "titulo": "la doctora en el microscopio",
+   "para": "c3 [HOOK 2/2]",
+   "org": "madre · con «Consultorio» de referencia",
+   "estilo": "ACTING",
+   "nanobanana": "ugc, iphone shot. La misma otorrinolaringóloga de «Consultorio», sentada en un laboratorio de día, mirando por un microscopio, de perfil. Plano medio, cámara a la altura del hombro. No mira a cámara. no text.",
+   "veo": "Cámara fija. Ella gira la perilla del microscopio y sigue mirando por el ocular, concentrada. No habla. Sin voz.",
+   "nota": "vid3 8,0-10,1: entra **con la luz** en «otorrinolaringóloga» (gatillo `identidad`). HOOK 2/2 cae a ~8 s: la captura del HOOK 1/2 sigue en cara. Otra habitación (laboratorio); el guardapolvo se queda porque ES la identidad."
+  },
+  {
+   "id": "c3-ACT2",
+   "titulo": "la doctora atiende a un paciente",
+   "para": "c3 [HOOK 2/2]",
+   "org": "madre · con «Consultorio» de referencia",
+   "estilo": "ACTING",
+   "nanobanana": "ugc, iphone shot. La misma otorrinolaringóloga de «Consultorio», de pie, revisa con otoscopio el oído de un paciente sentado de espaldas, consultorio de día. Plano medio desde atrás del hombro del paciente. No mira a cámara. no text.",
+   "veo": "Cámara fija. Ella acerca el otoscopio al oído del paciente y mira con atención; el paciente queda quieto. Nadie habla. Sin voz.",
+   "nota": "vid3 10,1-12,5, sobre «40 años tratando el oído». Vuelve al a-roll con corte seco (en vid3 la vuelta va seca)."
+  },
+  {
+   "id": "c5-ACT1",
+   "titulo": "manos en el microscopio",
+   "para": "c5 [HOOK 2/2]",
+   "org": "madre · con «Maqueta» de referencia",
+   "estilo": "ACTING",
+   "nanobanana": "ugc, iphone shot. La misma otorrinolaringóloga de «Maqueta», sentada en un laboratorio de día, manos en las perillas de un microscopio, cara inclinada sobre el ocular. Plano cerrado. No mira a cámara. no text.",
+   "veo": "Cámara fija. Sus dedos giran despacio la perilla del microscopio mientras mira por el ocular. No habla. Sin voz.",
+   "nota": "vid5 10,5-12,25, sobre «Soy otorrinolaringóloga». **Plano CERRADO de manos**, distinto del de c3 (misma actriz: que no se lea como el mismo insert)."
+  },
+  {
+   "id": "c5-ACT2",
+   "titulo": "otoscopio con una paciente",
+   "para": "c5 [HOOK 2/2]",
+   "org": "madre · con «Maqueta» de referencia",
+   "estilo": "ACTING",
+   "nanobanana": "ugc, iphone shot. La misma otorrinolaringóloga de «Maqueta», de pie, revisa con otoscopio el oído de una paciente de 65 años sentada en una camilla, consultorio de día, de costado. Plano medio. Ninguna mira a cámara. no text.",
+   "veo": "Cámara fija. Ella le inclina apenas la cabeza a la paciente y mira el oído por el otoscopio. Nadie habla. Sin voz.",
+   "nota": "vid5 13,5-14,75, sobre «40 años tratando el tinnitus». ⛔ La **foto sepia de ella joven** (vid5 12,25-13,5) NO se genera: es historia fabricada."
+  },
+  {
+   "id": "c5-ACT3",
+   "titulo": "el paciente de 63 años",
+   "para": "c5 [DOLOR]",
+   "org": "madre · con «Maqueta» de referencia",
+   "estilo": "ACTING",
+   "nanobanana": "ugc, iphone shot. La misma otorrinolaringóloga de «Maqueta», sentada frente a un paciente de 63 años de espaldas, le muestra una maqueta del oído sobre el escritorio, consultorio de día. Plano medio desde atrás del hombro del paciente. no text.",
+   "veo": "Cámara fija. Ella señala una parte de la maqueta del oído mientras el paciente asiente despacio. Nadie habla. Sin voz.",
+   "nota": "vid5 16,25-19,75, sobre «El mes pasado atendí a un paciente de 63 años». Paciente HOMBRE de 63: el guión lo dice."
+  },
+  {
+   "id": "c7-ACT1",
+   "titulo": "la doctora con otoscopio (sepia)",
+   "para": "c7 [HOOK 3/3]",
+   "org": "madre · con «Microfono» de referencia",
+   "estilo": "ACTING",
+   "nanobanana": "ugc, iphone shot. La misma otorrinolaringóloga de «Microfono», sin micrófono, de pie, revisa con otoscopio el oído de un paciente de 40 años sentado en una camilla, consultorio de día, de costado. Plano medio. Ninguno mira a cámara. no text.",
+   "veo": "Cámara fija. Ella sostiene la oreja del paciente y mira por el otoscopio con calma; él queda quieto. Nadie habla. Sin voz.",
+   "nota": "vid7 13,5-16,75, sobre «más de 40 años como otorrinolaringóloga». **En edición va en SEPIA** como el flashback de vid7, pero con ella a su edad de hoy: rejuvenecerla sería historia fabricada. El obrero del hook (1,25-4,0) NO se genera: es hombre y cae en el hook → 3D del banco."
+  }
+ ],
+ "creativos": {
+  "1": {
+   "titulo": "1 · de VID 1 — Otorrino: \"mirá lo que le pasa a tus oídos\" + por qué falla todo + timeline",
+   "generacion": "silencio",
+   "cola_silencio_vieja": true,
+   "genero": "MALE",
+   "edad": 68,
+   "imagen": "Laboratorio",
+   "senalar": {
+    "DOLOR + SEMILLA DE CONSECUENCIA POR QUE FALLA TODO": "nervio"
+   },
+   "prompt": "ugc, iphone shot. Otorrino latino 68 años, pelo blanco, anteojos, guardapolvo blanco sobre ambo azul, sentado junto a audiómetro y una maqueta del oído, en un laboratorio. Detrás, una pizarra blanca grande titulada «Inflamación del nervio auditivo», debajo «Causas · Mecanismos · Soluciones»; arriba, un corte del oído a color con el nervio auditivo en rojo y rótulos «Oído externo», «Oído medio», «Oído interno», «Nervio auditivo» e «Inflamación»; debajo, en fila con flechas, la cóclea, células inflamadas y una molécula, rótulos «Cóclea» y «Estrés oxidativo»; a la derecha, una flecha verde hacia «Solución» y la foto del frasco de gotero Mentra. Plano medio largo, cámara a la altura del pecho. Mira a cámara. TEXTO SIEMPRE EN ESPAÑOL, sin reemplazar ninguna palabra por un sinónimo y sin comillas.",
+   "nota": "Referencia `1 vid`. El **audiómetro** y la **maqueta del oído** se conservan: son lo que hace leer «laboratorio de audiología» sin una palabra. ⚠ **La pizarra MANDA en el cuadro** (2/3 de arriba en la ref), así que se TRANSCRIBE entera (Leandro, 2026-09-24): **el MISMO DIBUJO de la referencia** (Leandro, 2026-09-24): corte del oído con el nervio en rojo, fila cóclea → células inflamadas → molécula, flecha verde a «Solución» con **el gotero Mentra en lugar del parche Tinicalm**; rótulos en español. Fuera sólo la lista de causas y el libro en inglés."
+  },
+  "2": {
+   "titulo": "2 · de VID 2 — Testimonio conversacional (chat/mensaje de voz entre dos personas)",
+   "generacion": "silencio",
+   "cola_silencio_vieja": true,
+   "genero": "FEMALE",
+   "edad": 45,
+   "imagen": "Deposito",
+   "prompt": "ugc, iphone shot. Mujer 45 años, camisa beige, sentada, teléfono al oído y una mano en la notebook, sobre mesa blanca. Delante, frascos de gotero Mentra. Cámara a la altura de la mesa. No mira a cámara. Depósito. no text.",
+   "vo": {
+    "genero": "hombre",
+    "edad": 30,
+    "canal": "por teléfono"
+   },
+   "winner": "vid2",
+   "cola_bloque": "Woman with smartphone to her ear, like a phone call.",
+   "relleno_inicio": {
+    "_por_que": "Leandro 2026-09-25: los bloques con SÓLO la voz del teléfono salían con ella moviendo la boca por él; el HOOK (ella habla primero) salió bien. Relleno corto de ella al arranque, distinto por bloque; SE CORTA EN EDICIÓN (no está en el guión).",
+    "DOLOR 1/2": "Ajá, contame.",
+    "DOLOR 2/2": "Mirá vos.",
+    "SEMILLA + PRODUCTO RESULTADO": "¿En serio?",
+    "PRODUCTO RESULTADO": "¿Y después?",
+    "PRUEBA SOCIAL": "Qué bueno.",
+    "OFERTA": "Te escucho."
+   },
+   "escena": {
+    "HOOK": "Formato **LLAMADA** (vid2): **ella (la de la imagen) saluda** —«Hola, vi que compraste…»— y **la otra punta del teléfono contesta**; desde ahí ella escucha con la boca quieta y toda la pieza es la voz del cliente (roles corregidos por Leandro, 24-09). **La persona de la llamada es HOMBRE, 30.** El **filtro de teléfono** (banda 300-3400 Hz) va igual sobre TODA la voz del cliente: es lo que la hace leer como llamada."
+   },
+   "nota": "Referencia `2 vid`. **No mira a cámara**: habla por teléfono. La cámara va **a la altura de la mesa**, que es lo que hace que los goteros dominen el primer plano. ⚠ **ROLES (Leandro, 2026-09-24):** «Hola, vi que compraste…» lo dice **ella, la de la imagen** (llama desde el depósito); **el testimonio entero es el cliente al teléfono — HOMBRE de 30 desde el 25-09** (VO, no se ve), y ella escucha en cuadro con `NO-TALKING` en todos los bloques."
+  },
+  "3": {
+   "titulo": "3 · de VID 3 — Otorrinolaringóloga: \"no tiene cura = mentira\" + la vía de administración",
+   "generacion": "silencio",
+   "cola_silencio_vieja": true,
+   "genero": "FEMALE",
+   "edad": 58,
+   "imagen": "Consultorio",
+   "prompt": "ugc, iphone shot. Otorrinolaringóloga latina 58 años, rodete canoso, anteojos, guardapolvo blanco sobre ambo celeste, sentada en consultorio. Detrás, lámina near off-screen, discreta, con dibujo sobre anatomía del oído; al costado, una maqueta del oído. Plano medio hasta la cintura, cámara a la altura del pecho. Mira a cámara. TEXTO SIEMPRE EN ESPAÑOL, sin reemplazar ninguna palabra por un sinónimo y sin comillas.",
+   "nota": "Referencia `3 vid`. ⚠ **Es la misma actriz que c5 y c7**: tres piezas de la tanda comparten cara. Lo que las separa es el encuadre y el lugar."
+  },
+  "4": {
+   "titulo": "4 · de VID 4 — Otorrino \"5 factores de los que el zumbido te avisa\" (listicle)",
+   "generacion": "silencio",
+   "cola_silencio_vieja": true,
+   "genero": "MALE",
+   "edad": 65,
+   "imagen": "AmboAzul",
+   "prompt": "ugc, iphone shot. Otorrino latino 65 años, pelo canoso, ambo azul sin guardapolvo, de pie en consultorio, las dos manos a la vista. Detrás, láminas antiguas del oído enmarcadas near off-screen, discretas, y un microscopio de bronce. Plano medio corto, cámara a la altura del pecho. Mira a cámara. no text.",
+   "nota": "Referencia `4 vid`. **Sin guardapolvo**, sólo el ambo: es lo que lo separa visualmente de los otros médicos de la tanda. Gesticula con las dos manos en cuadro."
+  },
+  "5": {
+   "titulo": "5 · de VID 5 — Otorrinolaringóloga: \"sí hay algo que hacer\" + múltiples causas, mismo destino",
+   "generacion": "silencio",
+   "cola_silencio_vieja": true,
+   "genero": "FEMALE",
+   "edad": 58,
+   "imagenes": [
+    [
+     "Maqueta",
+     "madre",
+     "ugc, iphone shot. Otorrinolaringóloga latina 58 años, rodete canoso, anteojos, guardapolvo blanco sobre ambo celeste, de pie apoyada en mesada, junto a una maqueta grande del oído. Plano medio, cámara a la altura del pecho. Mira a cámara. no text."
+    ],
+    [
+     "MaquetaCerca",
+     "derivada",
+     "Sobre «Maqueta»: plano cerrado de pecho y cara, la misma mujer, mismo guardapolvo y anteojos, misma luz, gesto serio. Mira a cámara. no text."
+    ]
+   ],
+   "mapa": {
+    "HOOK 1/2": [
+     0,
+     1
+    ],
+    "HOOK 2/2": 0,
+    "DOLOR": 0,
+    "SEMILLA DE CONSECUENCIA MECANISMO 1/3": 0,
+    "SEMILLA DE CONSECUENCIA MECANISMO 2/3": 0,
+    "SEMILLA DE CONSECUENCIA MECANISMO 3/3": 0,
+    "SEMILLA DE CONSECUENCIA MECANISMO + PRODUCTO": 0,
+    "PRODUCTO 1/2": 0,
+    "PRODUCTO 2/2": 0,
+    "PRUEBA SOCIAL": 0,
+    "PRUEBA SOCIAL + OFERTA": 0
+   },
+   "multi_avatar": true,
+   "escena": {
+    "HOOK 1/2": "**Este bloque se genera DOS veces**, con «Maqueta» y con «MaquetaCerca». En edición (vid5, 3,0-4,25 s): **«eso no es cierto» sale de la toma cerrada y DESATURADA (B/N)**; antes y después, la toma normal. Se corta por la palabra, no por el segundo."
+   },
+   "nota": "Referencia `5 vid`. **Dos imágenes de la MISMA toma** (2026-09-24): la cerrada existe sólo para el plano B/N de «eso no es cierto» — `multi_avatar` porque repetir la madre en todos los bloques es lo correcto, no un dibujo congelado. Misma actriz que c3 y c7, **de pie y con la maqueta grande**. ⚠ El brief avisa que `5 vid` y `vid 7` son casi el mismo guión: **usarlos como A/B, no correrlos juntos**."
+  },
+  "6": {
+   "titulo": "6 · de VID 6 — Otorrino \"señales de advertencia antes de que se vuelva crónico\"",
+   "generacion": "silencio",
+   "genero": "MALE",
+   "edad": 60,
+   "imagenes": [
+    [
+     "PipCroma",
+     "madre",
+     "ugc, iphone shot. Mujer latina 40 años, pelo enrulado oscuro, camisa gris, índice levantado, de pie sobre fondo verde liso. Primer plano hasta el pecho, cámara a la altura de los ojos. Mira a cámara. no text."
+    ],
+    [
+     "Selfie",
+     "madre",
+     "ugc, iphone shot. Otorrinolaringólogo latino 60 años, bigote canoso, guardapolvo blanco, de pie en consultorio. Primer plano hasta el pecho, cámara a la altura de los ojos a un brazo. Mira a cámara, gesto serio. no text."
+    ]
+   ],
+   "mapa": {
+    "HOOK PIP": 0,
+    "HOOK 1/2": 1,
+    "HOOK 2/2": 1,
+    "DOLOR SENALES 1/4": 1,
+    "DOLOR SENALES 2/4": 1,
+    "DOLOR SENALES 3/4": 1,
+    "DOLOR SENALES 4/4": 1,
+    "SEMILLA": 1,
+    "SEMILLA + PRODUCTO": 1,
+    "PRODUCTO 1/2": 1,
+    "PRODUCTO 2/2": 1,
+    "PRUEBA SOCIAL": 1,
+    "OFERTA": 1
+   },
+   "multi_avatar": true,
+   "nota": "Referencia `6 vid`, con **DOS avatares**: el **PIP de croma** (mujer de camisa gris con el índice levantado) abre, y sigue el hombre en primer plano de selfie. De la referencia se calca el encuadre; la persona pasa a otorrinolaringólogo y la escena entra a interior.",
+   "voces": {
+    "PipCroma": [
+     "FEMALE",
+     40
+    ],
+    "Selfie": [
+     "MALE",
+     60
+    ]
+   },
+   "selfie": [
+    "Selfie"
+   ]
+  },
+  "7": {
+   "titulo": "7 · de VID 7 — Otorrinolaringóloga: \"te dieron información incompleta\" (variante de VID 5 → usar como A/B, no juntos)",
+   "generacion": "silencio",
+   "genero": "FEMALE",
+   "edad": 50,
+   "imagenes": [
+    [
+     "Microfono",
+     "madre",
+     "ugc, iphone shot. Otorrinolaringóloga 50 años, pelo ondulado, guardapolvo blanco, de pie en clínica, sostiene micrófono con paravientos peludo, junto a maqueta del oído. Detrás, póster near off-screen, discreto, con dibujo sobre anatomía del oído. Plano medio hasta el muslo, cámara a la altura del pecho. Mira a cámara. TEXTO SIEMPRE EN ESPAÑOL, sin reemplazar ninguna palabra por un sinónimo y sin comillas."
+    ],
+    [
+     "MicrofonoCerca",
+     "derivada",
+     "Sobre «Microfono»: plano cerrado de pecho y cara delante del mismo póster, la misma mujer con el mismo micrófono, misma luz. Mira a cámara. TEXTO SIEMPRE EN ESPAÑOL, sin reemplazar ninguna palabra por un sinónimo."
+    ]
+   ],
+   "mapa": {
+    "HOOK 1/3": 0,
+    "HOOK 2/3": [
+     1,
+     0
+    ],
+    "HOOK 3/3": 0,
+    "DOLOR + SEMILLA DE CONSECUENCIA MECANISMO": 0,
+    "SEMILLA DE CONSECUENCIA MECANISMO 1/2": 0,
+    "SEMILLA DE CONSECUENCIA MECANISMO 2/2": 0,
+    "SEMILLA DE CONSECUENCIA MECANISMO + PRODUCTO": 0,
+    "PRODUCTO 1/2": 0,
+    "PRODUCTO 2/2": 0,
+    "PRUEBA SOCIAL": 0,
+    "PRUEBA SOCIAL + OFERTA": 0,
+    "OFERTA": 0
+   },
+   "multi_avatar": true,
+   "escena": {
+    "HOOK 2/3": "**Este bloque se genera DOS veces**, con «MicrofonoCerca» y con «Microfono». En edición (vid7, 4,0-7,5 s): **el arranque sale de la toma cerrada y DESATURADA (B/N)** —«Hay un camino muy distinto para el silbido constante»— y a mitad de la oración se vuelve a la toma normal, por palabra. Es un cambio de plano de a-roll, no un b-roll: ella habla en los dos."
+   },
+   "nota": "Referencia `vid 7`. **Dos imágenes de la MISMA toma** (2026-09-24): la cerrada es la escena 2 en B/N del hook de vid7 (sale de color y se desatura en edición); `multi_avatar` porque la madre repetida en los bloques es lo correcto. El **micrófono de mano** y la **maqueta del oído** se conservan: definen el formato y el argumento."
+  }
+ },
+ "notas_final": [
+  "⚠ **`5 vid` y `vid 7` son casi el mismo guión.** El brief pide usarlos como A/B o quedarse con uno: **no correrlos juntos**.",
+  "**Lo que falta:** los prompts de **Veo** y el **b-roll** por bloque."
+ ]
+}

@@ -1,0 +1,110 @@
+{
+  "md": "guiones/R42-MARTES/mentra-r42-martes-10.md",
+  "out": "C:/Users/user/Downloads/R42-MARTES-guiones.pdf",
+  "titulo": "MENTRA LABS — R42 · MARTES",
+  "subtitulo": "Segundo día del <b>método de explotación</b>: la guía semanal dicta, por creativo, <b>qué winner se calca</b>, <b>a qué público va</b> y <b>con qué hook abre</b>. El martes es el día del <b>pizarrón, los siete vasos y el unboxing</b>: dos pizarrones verdes sin cara, la pizarra blanca de los siete síntomas, la demostración de los vasos, tres piezas de cabina/consultorio y tres unboxings — con el <b>BOF del 3x2</b> al cierre. Públicos de 45 a 65+, hombres y mujeres.",
+  "intro_titulo": "Qué se calcó, y qué se declaró",
+  "intro": "<b>La estructura de cada pieza salió de medir SU winner sobre el video</b>: duración, reparto de bloques y —en los dualcast— la cantidad y la ubicación exacta de las participaciones de la voz en off. El rango de duraciones es el de los winners: <b>de 39 a 77 segundos</b>, ninguno de 45.<br/><br/><b>Cuatro piezas van declaradas CALCO LIBRE</b> — la guía pidió dos winners que ya gastamos al 100 % (v12, v14) y dos casi (v17 al 80 %, v06 al 90 %): todo lo que decían ya lo dijimos en tandas entregadas, así que en esas cuatro se calca <b>estructura, escenario y ritmo</b> (el árbol de Ginkgo en el pizarrón, la cabeza con la zeta roja, los siete vasos, el patio del unboxing) y el texto es nuevo. Y desde el 13-08 rige la regla nueva: <b>la estructura sigue a los winners; el texto NO</b> — de los winners se toma sólo la lista de errores a evitar. Cada pieza cuenta una historia distinta: los estudios que dan bien, la cuenta de los siete vasos, la tarea única, la línea que no baja, lo que probaste por afuera, las reuniones, la juntada, el cuadro hormonal, <b>el nervio y la estática</b>, y la oferta.<br/><br/><b>Y a los winners hubo que cambiarles lo de siempre</b>: la fórmula vieja (los vasos del v17 y la pizarra del v18 la llevan ESCRITA — los rótulos van rehechos con los siete activos nuevos), el «se puede revertir», y la enumeración síntoma-activo, que la regla de la casa prohíbe calcar: los síntomas se listan como chequeo, el diagnóstico es uno y la fórmula cierra como conjunto.<br/><br/><b>Y una regla nueva estrena en esta tanda: la cantidad de gotas ya no se dice.</b> La posología vive en la etiqueta y en la landing, igual que el precio — el guión se queda con el <b>mecanismo de la vía</b>, que ahora tiene frase textual — <i>«gotitas abajo de la lengua, y el cuerpo lo absorbe yendo por la sangre sin pasar por el estómago»</i> — y con la rutina sin números. Los diez creativos se reescribieron para sacarla.",
+  "creativos": [
+    {
+      "n": 1,
+      "publico": "Mujeres 65+ · los estudios que dan bien",
+      "formato": "TALKING-HEAD · enumerativa · pizarra blanca, los estudios que no lo ven · calco de v18 (EJE NUEVO)",
+      "dur": "77 s · 11 bloques",
+      "subs": "karaoke amarillo",
+      "hook": "A los sesenta y cinco ya te hiciste todos los estudios por el zumbido, y todos dieron bien. Lo que esos estudios no miran, te lo dibujo acá.",
+      "archivo": "r42-c1_talkinghead_pizarra-estudios_mujeres65"
+    },
+    {
+      "n": 2,
+      "publico": "Hombres 55-64 · el checklist sobre la mesa",
+      "formato": "TALKING-HEAD · checklist · los tres frascos rotulados · CALCO LIBRE de v17",
+      "dur": "~42 s · 7 bloques",
+      "subs": "estáticos",
+      "hook": "Tres cosas le faltan a tu oído para que el pitido empiece a aflojar. La tercera es la más importante.",
+      "archivo": "r42-c2_talkinghead_tres-frascos_hombres55"
+    },
+    {
+      "n": 3,
+      "publico": "Hombres 65+ · acostumbrarte está sobrevalorado",
+      "formato": "FACELESS · mono-activo · pizarrón verde, la canilla y las mangueras · estructura de v12",
+      "dur": "50 s · 7 bloques",
+      "subs": "estáticos",
+      "hook": "Acostumbrarte al pitido está sobrevalorado. Y hay una sola cosa que te falta para que afloje.",
+      "archivo": "r42-c3_faceless_pizarron-arbol-ginkgo_hombres65"
+    },
+    {
+      "n": 4,
+      "publico": "Mujeres 55-64 · el ranking de lo que probó",
+      "formato": "QA-DUALCAST · tier list, calco del reel transcripto · CALCO LIBRE de v14",
+      "dur": "~60 s · 9 bloques",
+      "subs": "estáticos",
+      "hook": "¿Esperar a que se vaya el zumbido? — Esa va a la C, porque no es un plan: es aguantar.",
+      "archivo": "r42-c4_talkinghead_tierlist_mujeres55"
+    },
+    {
+      "n": 5,
+      "publico": "Mujeres 45-54 · probaste de todo",
+      "formato": "DUALCAST · Q&A · cabina de audiometría, fono nueva · calco de v11",
+      "dur": "69 s · 10 bloques",
+      "subs": "karaoke amarillo",
+      "hook": "Probé de todo y el pitido sigue. — Porque todo eso fue al costado del problema. Mirá esta pantalla…",
+      "archivo": "r42-c5_dualcast_cabina-probaste-de-todo_mujeres45"
+    },
+    {
+      "n": 6,
+      "publico": "Hombres 45-54 · los estudios del activo",
+      "formato": "TALKING-HEAD · educacional · los estudios en la mano, plano cerrado",
+      "dur": "~57 s · 9 bloques",
+      "subs": "karaoke amarillo",
+      "hook": "Todo esto que tengo en la mano es de un solo ingrediente y el zumbido del oído. No entra en una consulta de diez minutos, así que te lo resumo yo.",
+      "archivo": "r42-c6_dualcast_cabina-reuniones_hombres45"
+    },
+    {
+      "n": 7,
+      "publico": "Hombres 65+ · lo pedí sin decirle a nadie",
+      "formato": "TALKING-HEAD · unboxing en el auto, pregunta retórica (v06 = RETÓRICA, sin VO) · CALCO LIBRE de v06",
+      "dur": "48 s · 7 bloques",
+      "subs": "estáticos",
+      "hook": "Lo estoy abriendo acá en el auto para que en casa no me vean. Es para el pitido del oído, y no le dije a nadie que lo pedí.",
+      "archivo": "r42-c7_talkinghead_unboxing-juntada_hombres65"
+    },
+    {
+      "n": 8,
+      "publico": "Mujeres 55-64 · no es solo la edad",
+      "formato": "TALKING-HEAD · unboxing hormonal, sin preguntas · calco de v07",
+      "dur": "41 s · 6 bloques",
+      "subs": "estáticos",
+      "hook": "El zumbido te empezó con los calores y las noches en vela. No es solo la edad, y no empezaron juntos por casualidad. Mirá lo que me llegó.",
+      "archivo": "r42-c8_talkinghead_unboxing-hormonal_mujeres55"
+    },
+    {
+      "n": 9,
+      "publico": "Hombres 55-64 · ¿y si no es el oído?",
+      "formato": "DUALCAST · Q&A · consultorio, póster «EL NERVIO» · capa COMENTARIO (card 2,7 s) · estructura de v04 · historia propia: la estática",
+      "dur": "71 s · 10 bloques",
+      "subs": "karaoke amarillo",
+      "hook": "Doc, escucho un ruido que no está sonando. ¿Qué es? — Nada. No es el oído — el oído tuyo está sano. Es el cable que lo une con el cerebro.",
+      "archivo": "r42-c9_dualcast_consultorio-resignarse_hombres55"
+    },
+    {
+      "n": 10,
+      "publico": "Mujeres 65+ · BOF, tres por dos",
+      "formato": "TALKING-HEAD · unboxing de oferta · calco de v08",
+      "dur": "53 s · 8 bloques",
+      "subs": "estáticos",
+      "hook": "Tres por dos en el gotero para el zumbido: pagás dos frascos y llevás tres. Me cansé del pitido en el oído, así lo estoy frenando.",
+      "archivo": "r42-c10_talkinghead_unboxing-3x2_mujeres65"
+    }
+  ],
+  "notas": [
+    [
+      "Las pizarras sin cara vuelven con DIBUJOS NUEVOS",
+      "En cuadro no hay nadie: <b>solo la mano con el útil cerrado en la palma, señalando</b>. Los dibujos de los winners NO se calcan — R29 ya los corrió enteros —: el c3 dibuja <b>la canilla y las mangueras</b> (el riego que se ramifica, la oreja colgando de la más finita) y el c4 <b>los tres volúmenes y la línea que no baja</b> (calle alta · living media · cama vacía, y la línea roja del pitido cruzando siempre a la misma altura). El dibujo acumula estados bloque a bloque, los rótulos no se acumulan, y cada bloque cierra con <b>«Cámara estática. Señala X. No modificar pizarra.»</b>"
+    ],
+    [
+      "Dónde chocan los gates, y qué se declaró",
+      "El registro de formatos marca <b>dos colisiones contra el lunes</b> — dualcast-QA repite en M45-54 y en H55-64 — porque la guía repite el combo en los públicos ganadores a propósito. Van <b>declaradas e impresas en cada corrida</b>: si el CTR cae en esos dos públicos a mitad de semana, esto es lo primero a mirar. El hook del c4 es el del winner textual (lo dicta la guía) y colisiona con R29, que ya lo había calcado: <b>colisión aceptada y declarada</b>, mismo criterio que los nueve hooks dictados del lunes."
+    ]
+  ]
+}

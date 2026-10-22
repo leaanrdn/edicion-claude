@@ -1,0 +1,112 @@
+[
+ {
+  "id": "c1-P02-POTE-GENERICO",
+  "titulo": "mano con el pote genérico de farmacia",
+  "para": "c1 [DOLOR]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up de la mano de una mujer sosteniendo un pote blanco de cápsulas con etiqueta lisa, sobre una mesa de madera; no mira a cámara, sólo la mano en cuadro. Luz de día. no text.",
+  "veo": "Static camera. The hand tilts the white bottle slightly toward the lens, then holds still. No dialogue.",
+  "nota": "b23 plano 2 · 7,4-9,4 s · pantalla completa · VIDEO. Es el genérico de farmacia (pote sin marca). Cortes secos."
+ },
+ {
+  "id": "c1-P03-CAJA-MENTRA",
+  "titulo": "manos mostrando la caja sellada de Mentra",
+  "para": "c1 [SEMILLA DE CONSECUENCIA + PRODUCTO]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up manos de mujer sentada a la mesa de madera sosteniendo la caja de cartón del frasco de gotero Mentra, sellada, de frente; no mira a cámara, sólo las manos en cuadro. Luz de día.",
+  "veo": "Static camera. The hands turn the sealed box slightly to show its front, then hold still. No dialogue.",
+  "nota": "b23 plano 3 · 9,4-11,9 s · pantalla completa · VIDEO. La ref muestra la caja de Meno; acá la caja del frasco de gotero Mentra (Mentra en cuadro = sin «no text.»)."
+ },
+ {
+  "id": "c1-P05-SACA-FRASCO",
+  "titulo": "manos abren la caja y sacan el frasco",
+  "para": "c1 [PRODUCTO 1/5]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up manos de mujer sentada sacando de una caja de cartón abierta el frasco de gotero Mentra; no mira a cámara, sólo las manos en cuadro, el frasco llena medio cuadro. Mesa de madera, luz de día.",
+  "veo": "Static camera. The hands lift the dropper bottle out of the open box and hold it up. No dialogue.",
+  "nota": "b23 plano 5 · 14,8-16,2 s · pantalla completa · VIDEO. Corte seco desde el a-roll."
+ },
+ {
+  "id": "c1-P06-RENDER-FRASCO",
+  "titulo": "render 3d del frasco Mentra con gota rosa",
+  "para": "c1 [PRODUCTO 1/5]",
+  "org": "madre",
+  "estilo": "3D GOLDEN",
+  "nanobanana": "Render 3d de un frasco de gotero Mentra flotando sobre fondo oscuro liso, el gotero afuera con una gota rosa en la punta, reflejos dorados suaves, iluminación de estudio, de frente.",
+  "veo": "Slow push-in. The bottle rotates slowly while a pink drop swells at the dropper tip. No dialogue.",
+  "nota": "b23 plano 6 · 16,2-20,0 s · pantalla completa · VIDEO. En la ref es render 3d del frasco derramando cápsulas; acá el frasco con gota rosa (frase «sesenta mililitros que te duran un mes»)."
+ },
+ {
+  "id": "c1-P08-DOS-FRASCOS-VENTANA",
+  "titulo": "dos frascos Mentra junto a la ventana con sol",
+  "para": "c1 [PRODUCTO 2/5]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up de dos frascos de gotero Mentra apoyados uno al lado del otro sobre el alféizar de una ventana, luz solar de día entrando de costado, de frente; los frascos llenan medio cuadro.",
+  "veo": "Static camera. Sunlight shifts slowly across the two bottles; dust motes drift in the beam. No dialogue.",
+  "nota": "b23 plano 8 · 22,4-24,8 s · pantalla completa · VIDEO. Calza con «dos frascos en una caja: el doble de duración»."
+ },
+ {
+  "id": "c1-P12-OTRA-MUJER-SELFIE",
+  "titulo": "otra mujer sonríe y muestra el frasco a cámara",
+  "para": "c1 [PRODUCTO 4/5]",
+  "org": "madre",
+  "estilo": "SELFIE",
+  "nanobanana": "ugc, iphone shot. Selfie: mujer argentina 42 años de pelo castaño oscuro y camisa a cuadros, de pie en un pasillo claro, sonríe y muestra a cámara el frasco de gotero Mentra; mira a cámara.",
+  "veo": "Handheld POV. She smiles and raises the bottle toward the lens, then tilts it slightly. No dialogue.",
+  "nota": "b23 plano 12 · 33,1-36,1 s · pantalla completa · VIDEO. Es OTRA mujer (no la hablante): castaña, camisa a cuadros azul, pared clara con puerta verde al fondo."
+ },
+ {
+  "id": "c1-P15-PEDESTAL",
+  "titulo": "frasco Mentra sobre un pedestal de yeso",
+  "para": "c1 [PRODUCTO 5/5]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up del frasco de gotero Mentra apoyado sobre un pedestal redondo de yeso crema, fondo liso beige suave, luz de estudio cálida, de frente; el frasco llena medio cuadro.",
+  "veo": "Macro static shot. Soft light glides over the bottle's surface; nothing else moves. No dialogue.",
+  "nota": "b23 plano 15 · 41,6-45,6 s · pantalla completa · VIDEO. La ref lo tiene sobre pedestal lila con lavanda; acá pedestal crema sin flores. Calza con «en la etiqueta dice oídos, equilibrio y descanso»."
+ },
+ {
+  "id": "c1-P17-SUBLINGUAL-3D",
+  "titulo": "render 3d de las gotas bajo la lengua",
+  "para": "c1 [PRODUCTO + PRUEBA SOCIAL]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d en corte lateral de una boca cerrada: bajo la lengua, tres gotas rosas se absorben en el tejido con un brillo suave; fondo oscuro liso, vista de perfil. no text.",
+  "veo": "Slow push-in. Pink drops gently sink into the tissue under the tongue and glow softly. No dialogue.",
+  "nota": "b23 plano 17 · 52,0-55,3 s · pantalla completa · VIDEO. La ref es una mujer tomando una cápsula con agua; la pipeta no entra a la boca, va el 3D sublingual (o DEL BANCO sublingual/)."
+ },
+ {
+  "id": "c1-P20-DEPOSITO",
+  "titulo": "pasillo de depósito con pallets de cajas Mentra",
+  "para": "c1 [OFERTA 1/3]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up de pallets de cajas de cartón del frasco de gotero Mentra apiladas en un pasillo de depósito con estantes metálicos, las cajas llenan el cuadro, luz de tubos blanca, nadie en cuadro.",
+  "veo": "Static camera. Dust drifts in the fluorescent light; the stacked boxes stay still. No dialogue.",
+  "nota": "b23 plano 20 · 63,7-67,5 s · pantalla completa · VIDEO. Calza con «60 días para pedir que te devuelvan todo el dinero»."
+ },
+ {
+  "id": "c1-P23-FRASCO-EN-PALMA",
+  "titulo": "palma abierta con el frasco Mentra, cenital",
+  "para": "c1 [OFERTA 3/3]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up cenital: la palma abierta de una mujer con el frasco de gotero Mentra apoyado, sobre un mantel de lino claro; no mira a cámara, sólo la mano en cuadro, el frasco llena medio cuadro.",
+  "veo": "Static camera. The fingers curl slowly around the bottle. No dialogue.",
+  "nota": "b23 plano 23 · 78,3-80,6 s · pantalla completa · VIDEO. La ref: mano con varias cápsulas; acá el frasco. Calza con «les dejo el link donde yo lo conseguí»."
+ },
+ {
+  "id": "c1-P25-ENDCARD",
+  "titulo": "endcard reciclada",
+  "para": "c1 [OFERTA 3/3]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ENDCARD RECICLADA (no se genera)",
+  "veo": "",
+  "nota": "b23 plano 25 · 82,1-82,7 s · pantalla negra de cierre con subtítulo; entra con disolvencia en 82,1. Se recicla, no se genera: placa Mentra ya hecha (R68/ad7 animar_endcard_20261004005542.mp4, 60 días · 2x1 · envío gratis; alternativa R68/ad4 Placa_publicitaria_de_gotero_Mentra_20261003232528.mp4). Cubre «Les dejo el link… acá abajo»."
+ }
+]

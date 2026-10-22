@@ -1,0 +1,3398 @@
+{
+ "subtitulo": {
+  "hay": true,
+  "y_centro": 0.575,
+  "altura_fija": false,
+  "frac_en_sitio": 0.98,
+  "tramos": [
+   {
+    "t0": 0.0,
+    "t1": 4.25,
+    "y": 0.529
+   },
+   {
+    "t0": 4.58,
+    "t1": 54.25,
+    "y": 0.574
+   },
+   {
+    "t0": 57.25,
+    "t1": 190.25,
+    "y": 0.574
+   },
+   {
+    "t0": 192.75,
+    "t1": 264.75,
+    "y": 0.574
+   },
+   {
+    "t0": 265.25,
+    "t1": 300.75,
+    "y": 0.574
+   }
+  ],
+  "mayusculas": false,
+  "prop_mayusculas": 0.248,
+  "n_carteles": 133,
+  "h_letra": 0.0281
+ },
+ "overlays": [
+  {
+   "t0": 0.0,
+   "t1": 1.25,
+   "texto": "SENALES",
+   "caja": [
+    0.378,
+    0.45,
+    0.444,
+    0.47
+   ],
+   "tipo": "rotulo",
+   "contraste": 75.5
+  },
+  {
+   "t0": 0.0,
+   "t1": 1.25,
+   "texto": "'LTERADAS",
+   "caja": [
+    0.389,
+    0.467,
+    0.461,
+    0.48
+   ],
+   "tipo": "rotulo",
+   "contraste": 122.8
+  },
+  {
+   "t0": 23.75,
+   "t1": 25.75,
+   "texto": "UNES",
+   "caja": [
+    0.906,
+    0.208,
+    0.944,
+    0.224
+   ],
+   "tipo": "rotulo",
+   "contraste": 99.0
+  },
+  {
+   "t0": 23.75,
+   "t1": 25.75,
+   "texto": "idos",
+   "caja": [
+    0.906,
+    0.243,
+    0.933,
+    0.254
+   ],
+   "tipo": "rotulo",
+   "contraste": 82.2
+  },
+  {
+   "t0": 23.75,
+   "t1": 25.75,
+   "texto": "temica",
+   "caja": [
+    0.906,
+    0.277,
+    0.954,
+    0.287
+   ],
+   "tipo": "rotulo",
+   "contraste": 81.0
+  },
+  {
+   "t0": 23.75,
+   "t1": 25.75,
+   "texto": "CelulasDanadas",
+   "caja": [
+    0.143,
+    0.444,
+    0.457,
+    0.471
+   ],
+   "tipo": "rotulo",
+   "contraste": 131.0
+  },
+  {
+   "t0": 23.75,
+   "t1": 25.75,
+   "texto": "CelulasReparadas",
+   "caja": [
+    0.541,
+    0.449,
+    0.872,
+    0.474
+   ],
+   "tipo": "rotulo",
+   "contraste": 113.0
+  },
+  {
+   "t0": 40.25,
+   "t1": 42.25,
+   "texto": "veces",
+   "caja": [
+    0.433,
+    0.581,
+    0.569,
+    0.603
+   ],
+   "tipo": "rotulo",
+   "contraste": 239.0
+  },
+  {
+   "t0": 55.75,
+   "t1": 57.75,
+   "texto": "CAUSAS-MECA",
+   "caja": [
+    0.463,
+    0.092,
+    0.615,
+    0.127
+   ],
+   "tipo": "rotulo",
+   "contraste": 93.3
+  },
+  {
+   "t0": 55.75,
+   "t1": 57.75,
+   "texto": "CAUSAS COMUNES .Infeccienes",
+   "caja": [
+    0.798,
+    0.207,
+    0.944,
+    0.249
+   ],
+   "tipo": "rotulo",
+   "contraste": 76.0
+  },
+  {
+   "t0": 55.75,
+   "t1": 57.75,
+   "texto": "rdativo",
+   "caja": [
+    0.86,
+    0.256,
+    0.918,
+    0.267
+   ],
+   "tipo": "rotulo",
+   "contraste": 139.5
+  },
+  {
+   "t0": 55.75,
+   "t1": 57.75,
+   "texto": "Inflamacin sistemica",
+   "caja": [
+    0.795,
+    0.273,
+    0.959,
+    0.296
+   ],
+   "tipo": "rotulo",
+   "contraste": 62.0
+  },
+  {
+   "t0": 190.75,
+   "t1": 192.75,
+   "texto": "PEROIDA IDITIVA zincantioxidanteclinico",
+   "caja": [
+    0.236,
+    0.521,
+    0.763,
+    0.584
+   ],
+   "tipo": "rotulo",
+   "contraste": 232.0
+  },
+  {
+   "t0": 215.25,
+   "t1": 217.25,
+   "texto": "fRDIDA",
+   "caja": [
+    0.426,
+    0.519,
+    0.483,
+    0.541
+   ],
+   "tipo": "sello",
+   "contraste": 57.0
+  }
+ ],
+ "texto_de_imagen": [
+  {
+   "t0": 0.0,
+   "t1": 2.25,
+   "texto": "INFLAMACIONDELNERVIOAUDITIVO",
+   "caja": [
+    0.428,
+    0.021,
+    0.944,
+    0.108
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 0.0,
+   "t1": 2.25,
+   "texto": "CAUSAS-MECANISMOS-SOLUCIONES",
+   "caja": [
+    0.463,
+    0.065,
+    0.856,
+    0.127
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 0.0,
+   "t1": 2.25,
+   "texto": "AUDITORY RESEARCH LABORATORY",
+   "caja": [
+    0.213,
+    0.091,
+    0.317,
+    0.147
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 0.0,
+   "t1": 2.25,
+   "texto": "OiDOINTERNO",
+   "caja": [
+    0.674,
+    0.102,
+    0.789,
+    0.13
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 0.0,
+   "t1": 2.25,
+   "texto": "NERVIO AUDITIVO INFLAMACION",
+   "caja": [
+    0.824,
+    0.102,
+    0.961,
+    0.181
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 0.0,
+   "t1": 2.25,
+   "texto": "OIDO MEDIO",
+   "caja": [
+    0.518,
+    0.121,
+    0.6,
+    0.144
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 0.0,
+   "t1": 2.25,
+   "texto": "OiIO EXTERNO",
+   "caja": [
+    0.37,
+    0.133,
+    0.456,
+    0.154
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 0.0,
+   "t1": 2.25,
+   "texto": "CAUSAS COMUNES -Infecciones Eapicinruidos Estres oxidativo Inflamacin sistemica",
+   "caja": [
+    0.794,
+    0.207,
+    0.959,
+    0.296
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 0.0,
+   "t1": 2.25,
+   "texto": "COCHLEA",
+   "caja": [
+    0.23,
+    0.219,
+    0.3,
+    0.235
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 0.0,
+   "t1": 2.25,
+   "texto": ".Toxinas",
+   "caja": [
+    0.8,
+    0.27,
+    0.87,
+    0.28
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 0.0,
+   "t1": 2.25,
+   "texto": "INFLAMACION",
+   "caja": [
+    0.5,
+    0.328,
+    0.6,
+    0.344
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 0.0,
+   "t1": 2.25,
+   "texto": "ESTRES",
+   "caja": [
+    0.643,
+    0.327,
+    0.698,
+    0.346
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 0.0,
+   "t1": 2.25,
+   "texto": "COCLEA",
+   "caja": [
+    0.387,
+    0.33,
+    0.437,
+    0.345
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 0.0,
+   "t1": 2.25,
+   "texto": "SOLUCION",
+   "caja": [
+    0.813,
+    0.331,
+    0.957,
+    0.357
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 0.0,
+   "t1": 2.25,
+   "texto": "OXIDATIVO",
+   "caja": [
+    0.646,
+    0.344,
+    0.722,
+    0.357
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 0.0,
+   "t1": 2.25,
+   "texto": "Tinicalm",
+   "caja": [
+    0.78,
+    0.396,
+    0.911,
+    0.427
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 0.0,
+   "t1": 2.25,
+   "texto": "CITOQUNAS IL-1β TNf-a 1L-6",
+   "caja": [
+    0.552,
+    0.421,
+    0.626,
+    0.462
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 0.0,
+   "t1": 2.25,
+   "texto": "DANO CELULAR",
+   "caja": [
+    0.426,
+    0.424,
+    0.478,
+    0.447
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 0.0,
+   "t1": 2.25,
+   "texto": "PROTEGER-REDUCIR-RECUPERAR",
+   "caja": [
+    0.807,
+    0.581,
+    0.97,
+    0.609
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 6.25,
+   "t1": 14.25,
+   "texto": "INFLAMACIONDELNERVIOAUDITIVO",
+   "caja": [
+    0.428,
+    0.02,
+    0.944,
+    0.108
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 6.25,
+   "t1": 14.25,
+   "texto": "CAUSAS-MECANISMOS-SOLUCIONES",
+   "caja": [
+    0.463,
+    0.066,
+    0.856,
+    0.127
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 6.25,
+   "t1": 14.25,
+   "texto": "AUDITORY RESEARCH LABORATORY",
+   "caja": [
+    0.213,
+    0.091,
+    0.317,
+    0.147
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 6.25,
+   "t1": 14.25,
+   "texto": "OiDOINTERNO",
+   "caja": [
+    0.674,
+    0.103,
+    0.789,
+    0.13
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 6.25,
+   "t1": 14.25,
+   "texto": "NERVIO AUDITIVO INFLAMACION",
+   "caja": [
+    0.824,
+    0.101,
+    0.959,
+    0.181
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 6.25,
+   "t1": 14.25,
+   "texto": "iDO EXTERNO",
+   "caja": [
+    0.37,
+    0.132,
+    0.456,
+    0.154
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 6.25,
+   "t1": 14.25,
+   "texto": "CAUSAS COMUNES .Infeccines Eapicinaruidos Estnes oidativo Inflamacin sistemica",
+   "caja": [
+    0.794,
+    0.207,
+    0.959,
+    0.296
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 6.25,
+   "t1": 14.25,
+   "texto": "COCHLEA",
+   "caja": [
+    0.23,
+    0.219,
+    0.3,
+    0.234
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 6.25,
+   "t1": 10.75,
+   "texto": ".Infecciones",
+   "caja": [
+    0.798,
+    0.231,
+    0.898,
+    0.248
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 6.25,
+   "t1": 14.25,
+   "texto": "+Toinas",
+   "caja": [
+    0.8,
+    0.27,
+    0.87,
+    0.28
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 6.25,
+   "t1": 14.25,
+   "texto": "INFLAMACION",
+   "caja": [
+    0.5,
+    0.328,
+    0.6,
+    0.344
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 6.25,
+   "t1": 14.25,
+   "texto": "ESTRES",
+   "caja": [
+    0.643,
+    0.327,
+    0.698,
+    0.346
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 6.25,
+   "t1": 14.25,
+   "texto": "COCLEA",
+   "caja": [
+    0.387,
+    0.33,
+    0.437,
+    0.345
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 6.25,
+   "t1": 14.25,
+   "texto": "SOLUCION",
+   "caja": [
+    0.813,
+    0.331,
+    0.957,
+    0.357
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 6.25,
+   "t1": 14.25,
+   "texto": "OXIDATIVO",
+   "caja": [
+    0.644,
+    0.344,
+    0.72,
+    0.357
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 6.25,
+   "t1": 14.25,
+   "texto": "Tinicalm",
+   "caja": [
+    0.78,
+    0.396,
+    0.911,
+    0.427
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 6.25,
+   "t1": 14.25,
+   "texto": "CITOQUINAS IL-18 Dif-a 1L-6",
+   "caja": [
+    0.552,
+    0.421,
+    0.626,
+    0.462
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 6.25,
+   "t1": 14.25,
+   "texto": "DANO CELULAR",
+   "caja": [
+    0.426,
+    0.424,
+    0.48,
+    0.447
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 6.25,
+   "t1": 14.25,
+   "texto": "SENALES ILTERADAS",
+   "caja": [
+    0.378,
+    0.45,
+    0.463,
+    0.482
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 6.25,
+   "t1": 14.25,
+   "texto": "NEUROINFLAMACION",
+   "caja": [
+    0.504,
+    0.469,
+    0.648,
+    0.494
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 6.25,
+   "t1": 11.75,
+   "texto": "R-RECUPERAR",
+   "caja": [
+    0.837,
+    0.583,
+    0.972,
+    0.609
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 6.25,
+   "t1": 14.25,
+   "texto": "AUDIOLOGY",
+   "caja": [
+    0.191,
+    0.927,
+    0.424,
+    0.979
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 10.25,
+   "t1": 11.75,
+   "texto": "PERDIDA YDITIVA",
+   "caja": [
+    0.43,
+    0.521,
+    0.485,
+    0.551
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 10.25,
+   "t1": 11.25,
+   "texto": "ACTIACION MICROGLIAL",
+   "caja": [
+    0.522,
+    0.539,
+    0.596,
+    0.571
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 11.75,
+   "t1": 12.75,
+   "texto": "DITIVA",
+   "caja": [
+    0.433,
+    0.533,
+    0.485,
+    0.551
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 11.75,
+   "t1": 12.75,
+   "texto": "OBJETIVO:",
+   "caja": [
+    0.761,
+    0.558,
+    0.86,
+    0.581
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 11.75,
+   "t1": 12.75,
+   "texto": "PROTEGER-REDUCIR-RECUPERAR",
+   "caja": [
+    0.703,
+    0.572,
+    0.97,
+    0.609
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 12.25,
+   "t1": 14.25,
+   "texto": "OIDO MEDIO",
+   "caja": [
+    0.518,
+    0.121,
+    0.6,
+    0.144
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 16.75,
+   "t1": 35.75,
+   "texto": "INFLAMACIONDELNERVIOAUDITIVO",
+   "caja": [
+    0.428,
+    0.021,
+    0.944,
+    0.108
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 16.75,
+   "t1": 35.75,
+   "texto": "CAUSAS-MECANISMOS-SOLUCIONES",
+   "caja": [
+    0.463,
+    0.066,
+    0.856,
+    0.127
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 16.75,
+   "t1": 35.75,
+   "texto": "AUDITORY RESEARCH LABORATORY",
+   "caja": [
+    0.213,
+    0.091,
+    0.317,
+    0.147
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 16.75,
+   "t1": 35.75,
+   "texto": "OiDOINTERNO",
+   "caja": [
+    0.676,
+    0.102,
+    0.789,
+    0.13
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 16.75,
+   "t1": 35.75,
+   "texto": "NERVIO AUDITIVO INFLAMACION",
+   "caja": [
+    0.824,
+    0.101,
+    0.961,
+    0.181
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 16.75,
+   "t1": 35.75,
+   "texto": "OIDO NEDIO",
+   "caja": [
+    0.518,
+    0.121,
+    0.6,
+    0.144
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 16.75,
+   "t1": 35.75,
+   "texto": "QiO EXTERNO",
+   "caja": [
+    0.37,
+    0.132,
+    0.456,
+    0.154
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 16.75,
+   "t1": 23.25,
+   "texto": "CAUSAS COMUNES .Infecciones Eapicinaruidos Estres oxidativo Inflamacin sistemica",
+   "caja": [
+    0.794,
+    0.207,
+    0.959,
+    0.296
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 16.75,
+   "t1": 23.25,
+   "texto": "COCHLEA",
+   "caja": [
+    0.23,
+    0.219,
+    0.3,
+    0.234
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 16.75,
+   "t1": 23.25,
+   "texto": "Toinas",
+   "caja": [
+    0.8,
+    0.27,
+    0.87,
+    0.28
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 16.75,
+   "t1": 23.25,
+   "texto": "INFLAMACION",
+   "caja": [
+    0.5,
+    0.328,
+    0.6,
+    0.344
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 16.75,
+   "t1": 23.25,
+   "texto": "ESTRES",
+   "caja": [
+    0.643,
+    0.327,
+    0.698,
+    0.346
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 16.75,
+   "t1": 23.25,
+   "texto": "COCLEA",
+   "caja": [
+    0.387,
+    0.33,
+    0.437,
+    0.345
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 16.75,
+   "t1": 23.25,
+   "texto": "SOLUCION",
+   "caja": [
+    0.813,
+    0.331,
+    0.957,
+    0.357
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 16.75,
+   "t1": 23.25,
+   "texto": "OXIDATIVO",
+   "caja": [
+    0.645,
+    0.344,
+    0.722,
+    0.357
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 16.75,
+   "t1": 23.25,
+   "texto": "Tinicalm",
+   "caja": [
+    0.778,
+    0.395,
+    0.911,
+    0.427
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 16.75,
+   "t1": 23.25,
+   "texto": "CITOQUNAS IL-18 Tif-a 1L-6",
+   "caja": [
+    0.552,
+    0.421,
+    0.626,
+    0.462
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 16.75,
+   "t1": 23.25,
+   "texto": "DANO CELLAR",
+   "caja": [
+    0.426,
+    0.424,
+    0.48,
+    0.447
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 16.75,
+   "t1": 23.25,
+   "texto": "SENALES SALTERADAS",
+   "caja": [
+    0.378,
+    0.449,
+    0.463,
+    0.482
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 16.75,
+   "t1": 23.25,
+   "texto": "NEUROINFLAMACION",
+   "caja": [
+    0.504,
+    0.469,
+    0.648,
+    0.494
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 16.75,
+   "t1": 19.75,
+   "texto": "OBJETIVO:",
+   "caja": [
+    0.763,
+    0.558,
+    0.859,
+    0.582
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 16.75,
+   "t1": 19.75,
+   "texto": "PROTEGER-REDUCIR-RECUPERAR",
+   "caja": [
+    0.743,
+    0.576,
+    0.97,
+    0.609
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 17.25,
+   "t1": 18.25,
+   "texto": "PERDIDA WDITIVA",
+   "caja": [
+    0.418,
+    0.52,
+    0.483,
+    0.551
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 17.75,
+   "t1": 31.75,
+   "texto": "AUDIOLOGY",
+   "caja": [
+    0.191,
+    0.927,
+    0.424,
+    0.979
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 19.25,
+   "t1": 21.25,
+   "texto": "PEROIDA DITINA",
+   "caja": [
+    0.422,
+    0.52,
+    0.485,
+    0.55
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 19.75,
+   "t1": 21.25,
+   "texto": "R-RECUPERAR",
+   "caja": [
+    0.833,
+    0.583,
+    0.972,
+    0.609
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 23.75,
+   "t1": 27.25,
+   "texto": "PERDIDA",
+   "caja": [
+    0.424,
+    0.52,
+    0.483,
+    0.546
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 24.25,
+   "t1": 25.75,
+   "texto": "DITVA",
+   "caja": [
+    0.433,
+    0.535,
+    0.481,
+    0.55
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 24.25,
+   "t1": 25.75,
+   "texto": "-RECUPERAR",
+   "caja": [
+    0.848,
+    0.584,
+    0.971,
+    0.609
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 25.75,
+   "t1": 35.75,
+   "texto": "CAUSAS COMUNES .Infecciones Eapeaicinaruidos Estnes oxidativo ·Inflamacisn sistemica",
+   "caja": [
+    0.794,
+    0.207,
+    0.959,
+    0.296
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 25.75,
+   "t1": 35.75,
+   "texto": "COCHLEA",
+   "caja": [
+    0.23,
+    0.219,
+    0.3,
+    0.235
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 25.75,
+   "t1": 35.75,
+   "texto": "+Tosinas",
+   "caja": [
+    0.8,
+    0.27,
+    0.87,
+    0.28
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 25.75,
+   "t1": 35.75,
+   "texto": "INFLAMACION",
+   "caja": [
+    0.5,
+    0.328,
+    0.6,
+    0.344
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 25.75,
+   "t1": 35.75,
+   "texto": "ESTRES",
+   "caja": [
+    0.643,
+    0.327,
+    0.698,
+    0.346
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 25.75,
+   "t1": 35.75,
+   "texto": "COCLEA",
+   "caja": [
+    0.387,
+    0.33,
+    0.437,
+    0.345
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 25.75,
+   "t1": 35.75,
+   "texto": "SOLUCION",
+   "caja": [
+    0.813,
+    0.331,
+    0.957,
+    0.357
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 25.75,
+   "t1": 35.75,
+   "texto": "OXIDATIVO",
+   "caja": [
+    0.646,
+    0.344,
+    0.72,
+    0.357
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 25.75,
+   "t1": 35.75,
+   "texto": "Tinicalm",
+   "caja": [
+    0.778,
+    0.395,
+    0.911,
+    0.427
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 25.75,
+   "t1": 35.75,
+   "texto": "DANO CELULAR",
+   "caja": [
+    0.426,
+    0.424,
+    0.48,
+    0.447
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 25.75,
+   "t1": 35.75,
+   "texto": "SENALES LTERADAS",
+   "caja": [
+    0.378,
+    0.449,
+    0.463,
+    0.482
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 25.75,
+   "t1": 35.75,
+   "texto": "NEUROINFLAMACION",
+   "caja": [
+    0.504,
+    0.469,
+    0.648,
+    0.494
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 25.75,
+   "t1": 27.25,
+   "texto": "JETIVO:",
+   "caja": [
+    0.785,
+    0.56,
+    0.857,
+    0.581
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 25.75,
+   "t1": 28.25,
+   "texto": "REDUCIR-RECUPERAR",
+   "caja": [
+    0.745,
+    0.577,
+    0.97,
+    0.609
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 26.25,
+   "t1": 35.75,
+   "texto": "CITOQUNAS IL-18 Tef-a 1L-6",
+   "caja": [
+    0.552,
+    0.421,
+    0.626,
+    0.462
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 29.25,
+   "t1": 31.05,
+   "texto": "REDUCIR-RECUPERAR",
+   "caja": [
+    0.744,
+    0.576,
+    0.97,
+    0.609
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 29.75,
+   "t1": 33.75,
+   "texto": "ERDIDA DITVA",
+   "caja": [
+    0.426,
+    0.521,
+    0.484,
+    0.551
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 30.75,
+   "t1": 32.75,
+   "texto": "CUPERAR",
+   "caja": [
+    0.883,
+    0.588,
+    0.971,
+    0.609
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 32.75,
+   "t1": 33.75,
+   "texto": "ACTNACION MICROGLIAL",
+   "caja": [
+    0.522,
+    0.538,
+    0.598,
+    0.572
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 32.75,
+   "t1": 33.75,
+   "texto": "OBJETIVO:",
+   "caja": [
+    0.762,
+    0.557,
+    0.861,
+    0.582
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 32.75,
+   "t1": 33.75,
+   "texto": "PROTEGER-REDUCIR-RECUPERAR",
+   "caja": [
+    0.704,
+    0.573,
+    0.97,
+    0.609
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 33.75,
+   "t1": 35.25,
+   "texto": "AUDIOLOGY",
+   "caja": [
+    0.191,
+    0.927,
+    0.424,
+    0.979
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 38.75,
+   "t1": 300.75,
+   "texto": "INFLAMACIONDELNERVIOAUDITIVO",
+   "caja": [
+    0.428,
+    0.021,
+    0.944,
+    0.108
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 38.75,
+   "t1": 300.75,
+   "texto": "CAUSAS-MECANISMOS-SOLUCIONES",
+   "caja": [
+    0.463,
+    0.066,
+    0.856,
+    0.127
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 38.75,
+   "t1": 300.75,
+   "texto": "AUDITORY RESEARCH LABORATORY",
+   "caja": [
+    0.213,
+    0.091,
+    0.319,
+    0.147
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 38.75,
+   "t1": 300.75,
+   "texto": "QiBO EXTERNO",
+   "caja": [
+    0.37,
+    0.132,
+    0.456,
+    0.154
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 38.75,
+   "t1": 300.75,
+   "texto": "NERVIO AUDITIVO INFLAMACION",
+   "caja": [
+    0.824,
+    0.101,
+    0.959,
+    0.181
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 38.75,
+   "t1": 55.75,
+   "texto": "CAUSAS COMUNES -Infecciones Eapicinarvidos Estres oidativo Inflamacin sistemica",
+   "caja": [
+    0.794,
+    0.207,
+    0.959,
+    0.296
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 38.75,
+   "t1": 300.75,
+   "texto": "COCHLEA",
+   "caja": [
+    0.23,
+    0.219,
+    0.3,
+    0.235
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 38.75,
+   "t1": 300.75,
+   "texto": "+Totinas",
+   "caja": [
+    0.8,
+    0.27,
+    0.87,
+    0.28
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 38.75,
+   "t1": 300.75,
+   "texto": "INFLAMACION",
+   "caja": [
+    0.5,
+    0.328,
+    0.6,
+    0.344
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 38.75,
+   "t1": 300.75,
+   "texto": "ESTRES",
+   "caja": [
+    0.643,
+    0.327,
+    0.698,
+    0.346
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 38.75,
+   "t1": 300.75,
+   "texto": "COCLEA",
+   "caja": [
+    0.387,
+    0.33,
+    0.437,
+    0.345
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 38.75,
+   "t1": 300.75,
+   "texto": "SOLUCION",
+   "caja": [
+    0.813,
+    0.331,
+    0.957,
+    0.357
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 38.75,
+   "t1": 300.75,
+   "texto": "OXIDATIVO",
+   "caja": [
+    0.644,
+    0.344,
+    0.72,
+    0.357
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 38.75,
+   "t1": 300.75,
+   "texto": "Tinicalm",
+   "caja": [
+    0.778,
+    0.395,
+    0.913,
+    0.427
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 38.75,
+   "t1": 249.25,
+   "texto": "CITOQUNAS IL-1β TNf-a 1L-6",
+   "caja": [
+    0.552,
+    0.421,
+    0.626,
+    0.462
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 38.75,
+   "t1": 46.75,
+   "texto": "DANO CELILAR",
+   "caja": [
+    0.426,
+    0.424,
+    0.48,
+    0.447
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 38.75,
+   "t1": 163.25,
+   "texto": "SENALES LTERADAS",
+   "caja": [
+    0.378,
+    0.45,
+    0.463,
+    0.482
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 38.75,
+   "t1": 217.25,
+   "texto": "NEUROINFLAMACION",
+   "caja": [
+    0.504,
+    0.469,
+    0.648,
+    0.494
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 38.75,
+   "t1": 40.25,
+   "texto": "OBJETIVO:",
+   "caja": [
+    0.761,
+    0.558,
+    0.859,
+    0.581
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 38.75,
+   "t1": 40.25,
+   "texto": "EGER-REDUCIR-RECUPERAR",
+   "caja": [
+    0.735,
+    0.576,
+    0.97,
+    0.609
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 38.75,
+   "t1": 44.25,
+   "texto": "AUDIOLOGY",
+   "caja": [
+    0.191,
+    0.927,
+    0.424,
+    0.978
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 39.25,
+   "t1": 300.75,
+   "texto": "OiDOINTERNO",
+   "caja": [
+    0.674,
+    0.102,
+    0.789,
+    0.13
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 42.25,
+   "t1": 57.75,
+   "texto": "OiDMEDIO",
+   "caja": [
+    0.52,
+    0.121,
+    0.6,
+    0.144
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 42.25,
+   "t1": 44.75,
+   "texto": "APEROIDA DIDTIVA",
+   "caja": [
+    0.422,
+    0.52,
+    0.483,
+    0.551
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 42.25,
+   "t1": 44.75,
+   "texto": "TIVO:",
+   "caja": [
+    0.809,
+    0.564,
+    0.857,
+    0.58
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 42.25,
+   "t1": 44.75,
+   "texto": "DUCIR-RECUPERAR",
+   "caja": [
+    0.804,
+    0.581,
+    0.97,
+    0.609
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 46.25,
+   "t1": 49.25,
+   "texto": "-REDUCIR-RECUPERAR",
+   "caja": [
+    0.77,
+    0.578,
+    0.97,
+    0.609
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 46.75,
+   "t1": 300.75,
+   "texto": "DANO CELILAR",
+   "caja": [
+    0.426,
+    0.424,
+    0.48,
+    0.447
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 47.25,
+   "t1": 100.25,
+   "texto": "AUDIOLOGY",
+   "caja": [
+    0.191,
+    0.927,
+    0.424,
+    0.979
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 51.25,
+   "t1": 52.25,
+   "texto": "ERDIDA DITIVA",
+   "caja": [
+    0.425,
+    0.519,
+    0.485,
+    0.552
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 51.25,
+   "t1": 52.25,
+   "texto": "ACTIVACOON MICROGLIAL",
+   "caja": [
+    0.523,
+    0.538,
+    0.598,
+    0.571
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 51.25,
+   "t1": 52.25,
+   "texto": "OBJETIVO:",
+   "caja": [
+    0.763,
+    0.558,
+    0.86,
+    0.582
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 51.25,
+   "t1": 52.25,
+   "texto": "PROTEGER-REDUCIR-RECUPERAR",
+   "caja": [
+    0.704,
+    0.573,
+    0.97,
+    0.609
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 54.25,
+   "t1": 57.25,
+   "texto": "EROIDA DITINA",
+   "caja": [
+    0.425,
+    0.52,
+    0.485,
+    0.551
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 54.75,
+   "t1": 56.75,
+   "texto": "estadetrasenelnervioauditivo",
+   "caja": [
+    0.147,
+    0.56,
+    0.852,
+    0.587
+   ],
+   "motivo": "el subtitulo no cambia mientras persiste"
+  },
+  {
+   "t0": 54.75,
+   "t1": 56.75,
+   "texto": "RECUPERAR",
+   "caja": [
+    0.869,
+    0.587,
+    0.972,
+    0.609
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 55.75,
+   "t1": 56.75,
+   "texto": "\"CNALES",
+   "caja": [
+    0.381,
+    0.448,
+    0.445,
+    0.471
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 56.75,
+   "t1": 57.75,
+   "texto": "ITIVO",
+   "caja": [
+    0.841,
+    0.02,
+    0.946,
+    0.056
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 56.75,
+   "t1": 66.25,
+   "texto": "PROTEGER-REDUCIR-RECUPERAR",
+   "caja": [
+    0.7,
+    0.573,
+    0.972,
+    0.609
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 57.75,
+   "t1": 300.75,
+   "texto": "OiDOMEDIO",
+   "caja": [
+    0.518,
+    0.121,
+    0.6,
+    0.144
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 57.75,
+   "t1": 300.75,
+   "texto": "CAUSAS COMUNES .Infecciones Eapicinaruidos Estres oxidativo Inflamacin sistemica",
+   "caja": [
+    0.794,
+    0.207,
+    0.959,
+    0.296
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 62.25,
+   "t1": 65.25,
+   "texto": "OBJETIVO:",
+   "caja": [
+    0.761,
+    0.558,
+    0.859,
+    0.581
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 68.25,
+   "t1": 72.75,
+   "texto": "PERDIDA OITIVA",
+   "caja": [
+    0.424,
+    0.52,
+    0.484,
+    0.551
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 68.75,
+   "t1": 72.25,
+   "texto": "CUPERAR",
+   "caja": [
+    0.882,
+    0.588,
+    0.972,
+    0.609
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 76.25,
+   "t1": 79.25,
+   "texto": "RECUPERAR",
+   "caja": [
+    0.869,
+    0.587,
+    0.972,
+    0.609
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 78.25,
+   "t1": 79.75,
+   "texto": "PEROIDA DITIVA",
+   "caja": [
+    0.423,
+    0.52,
+    0.482,
+    0.544
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 83.25,
+   "t1": 84.75,
+   "texto": "OBJETIVO:",
+   "caja": [
+    0.761,
+    0.557,
+    0.861,
+    0.581
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 83.25,
+   "t1": 84.75,
+   "texto": "PROTEGER-REDUCIR-RECUPERAR",
+   "caja": [
+    0.702,
+    0.573,
+    0.97,
+    0.609
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 83.75,
+   "t1": 84.75,
+   "texto": "PERDIDA",
+   "caja": [
+    0.423,
+    0.52,
+    0.481,
+    0.541
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 86.25,
+   "t1": 95.25,
+   "texto": "TKUIEGER-REDUCIR-RECUPERAR",
+   "caja": [
+    0.706,
+    0.573,
+    0.972,
+    0.609
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 87.75,
+   "t1": 90.25,
+   "texto": "ERDIDA DTIVA",
+   "caja": [
+    0.426,
+    0.522,
+    0.483,
+    0.551
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 92.25,
+   "t1": 93.25,
+   "texto": "DEROIDA",
+   "caja": [
+    0.42,
+    0.518,
+    0.485,
+    0.542
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 92.25,
+   "t1": 93.25,
+   "texto": "DITTVA",
+   "caja": [
+    0.433,
+    0.533,
+    0.485,
+    0.551
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 92.25,
+   "t1": 93.25,
+   "texto": "ACTINACION MICROGLIAL",
+   "caja": [
+    0.523,
+    0.538,
+    0.598,
+    0.571
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 92.25,
+   "t1": 93.25,
+   "texto": "OBJETIVO:",
+   "caja": [
+    0.761,
+    0.558,
+    0.861,
+    0.581
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 101.25,
+   "t1": 107.75,
+   "texto": "TNUIEGER-REDUCIR-RECUPERAR",
+   "caja": [
+    0.704,
+    0.573,
+    0.972,
+    0.609
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 101.25,
+   "t1": 104.75,
+   "texto": "AUDIOLOGY",
+   "caja": [
+    0.191,
+    0.927,
+    0.424,
+    0.979
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 108.75,
+   "t1": 114.75,
+   "texto": "AUDIOLOGY",
+   "caja": [
+    0.191,
+    0.927,
+    0.424,
+    0.979
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 110.75,
+   "t1": 111.75,
+   "texto": "OBJETIVO:",
+   "caja": [
+    0.761,
+    0.558,
+    0.861,
+    0.582
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 110.75,
+   "t1": 111.75,
+   "texto": "PROTEGER-REDUCIR-RECUPERAR",
+   "caja": [
+    0.704,
+    0.573,
+    0.97,
+    0.609
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 113.75,
+   "t1": 119.75,
+   "texto": "TRUIEGER-REDUCIR-RECUPERAR",
+   "caja": [
+    0.7,
+    0.573,
+    0.972,
+    0.609
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 115.75,
+   "t1": 169.75,
+   "texto": "AUDIOLOGY",
+   "caja": [
+    0.191,
+    0.927,
+    0.424,
+    0.979
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 122.25,
+   "t1": 124.75,
+   "texto": "TKUIEGER-REDUCIR-RECUPERAR",
+   "caja": [
+    0.7,
+    0.573,
+    0.972,
+    0.609
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 127.25,
+   "t1": 130.25,
+   "texto": "TRUIEGER-REDUCIR-RECUPERAR",
+   "caja": [
+    0.698,
+    0.573,
+    0.972,
+    0.609
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 135.25,
+   "t1": 138.25,
+   "texto": "TETIVO:",
+   "caja": [
+    0.789,
+    0.559,
+    0.859,
+    0.581
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 135.25,
+   "t1": 138.25,
+   "texto": "PROTEGER-REDUCIR-RECUPERAR",
+   "caja": [
+    0.698,
+    0.573,
+    0.972,
+    0.61
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 140.75,
+   "t1": 142.25,
+   "texto": "RECUPERAR",
+   "caja": [
+    0.867,
+    0.587,
+    0.972,
+    0.609
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 142.25,
+   "t1": 145.75,
+   "texto": "PEROIDA RIDITIVA",
+   "caja": [
+    0.42,
+    0.518,
+    0.485,
+    0.551
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 142.25,
+   "t1": 145.75,
+   "texto": "PROTEGER-REDUCIR-RECUPERAR",
+   "caja": [
+    0.704,
+    0.573,
+    0.97,
+    0.609
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 142.75,
+   "t1": 145.75,
+   "texto": "OBJETIVO:",
+   "caja": [
+    0.763,
+    0.557,
+    0.861,
+    0.581
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 147.75,
+   "t1": 150.75,
+   "texto": "PERDIDA DITINA",
+   "caja": [
+    0.423,
+    0.519,
+    0.483,
+    0.551
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 148.25,
+   "t1": 150.75,
+   "texto": "CUPERAR",
+   "caja": [
+    0.883,
+    0.588,
+    0.97,
+    0.609
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 150.75,
+   "t1": 153.25,
+   "texto": "OBJETIVO:",
+   "caja": [
+    0.761,
+    0.557,
+    0.861,
+    0.581
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 150.75,
+   "t1": 156.25,
+   "texto": "PROTEGER-REDUCIR-RECUPERAR",
+   "caja": [
+    0.719,
+    0.573,
+    0.97,
+    0.609
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 154.25,
+   "t1": 156.25,
+   "texto": "EROIDA DITIVA",
+   "caja": [
+    0.425,
+    0.52,
+    0.484,
+    0.551
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 154.25,
+   "t1": 155.25,
+   "texto": "ACTINACION MICROGLIAL",
+   "caja": [
+    0.522,
+    0.539,
+    0.598,
+    0.571
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 154.25,
+   "t1": 155.25,
+   "texto": "OBJETIVO:",
+   "caja": [
+    0.762,
+    0.558,
+    0.859,
+    0.581
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 162.25,
+   "t1": 163.25,
+   "texto": "RDIDA TINA",
+   "caja": [
+    0.441,
+    0.524,
+    0.482,
+    0.544
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 162.25,
+   "t1": 164.75,
+   "texto": "ETIVO:",
+   "caja": [
+    0.794,
+    0.561,
+    0.857,
+    0.581
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 162.25,
+   "t1": 168.25,
+   "texto": "UIEGER-REDUCIR-RECUPERAR",
+   "caja": [
+    0.713,
+    0.574,
+    0.971,
+    0.609
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 162.75,
+   "t1": 276.75,
+   "texto": "SENALES LTERADAS",
+   "caja": [
+    0.378,
+    0.45,
+    0.463,
+    0.482
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 163.25,
+   "t1": 164.75,
+   "texto": "PERDIDA DITVA",
+   "caja": [
+    0.424,
+    0.521,
+    0.483,
+    0.551
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 171.25,
+   "t1": 173.75,
+   "texto": "AUDIOLOGY",
+   "caja": [
+    0.191,
+    0.927,
+    0.424,
+    0.979
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 173.25,
+   "t1": 174.75,
+   "texto": "TIVO:",
+   "caja": [
+    0.806,
+    0.564,
+    0.857,
+    0.581
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 173.25,
+   "t1": 174.75,
+   "texto": "DUCIR-RECUPERAR",
+   "caja": [
+    0.802,
+    0.581,
+    0.97,
+    0.609
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 173.75,
+   "t1": 174.75,
+   "texto": "OITINA",
+   "caja": [
+    0.434,
+    0.534,
+    0.482,
+    0.55
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 174.75,
+   "t1": 176.75,
+   "texto": "AUDIOLOGY",
+   "caja": [
+    0.191,
+    0.927,
+    0.424,
+    0.979
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 177.75,
+   "t1": 179.75,
+   "texto": "ETIVO:",
+   "caja": [
+    0.794,
+    0.561,
+    0.857,
+    0.581
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 177.75,
+   "t1": 179.75,
+   "texto": "IEDUCIR-RECUPERAR",
+   "caja": [
+    0.793,
+    0.58,
+    0.97,
+    0.609
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 177.75,
+   "t1": 184.25,
+   "texto": "AUDIOLOGY",
+   "caja": [
+    0.191,
+    0.927,
+    0.424,
+    0.979
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 181.75,
+   "t1": 184.25,
+   "texto": "EROIDA DITIVA",
+   "caja": [
+    0.426,
+    0.521,
+    0.483,
+    0.551
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 182.25,
+   "t1": 184.25,
+   "texto": "ECUPERAR",
+   "caja": [
+    0.878,
+    0.588,
+    0.972,
+    0.609
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 184.25,
+   "t1": 186.75,
+   "texto": "TRUIEGER-REDUCIR-RECUPERAR",
+   "caja": [
+    0.7,
+    0.573,
+    0.972,
+    0.609
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 185.25,
+   "t1": 209.75,
+   "texto": "AUDIOLOGY",
+   "caja": [
+    0.191,
+    0.927,
+    0.424,
+    0.979
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 186.25,
+   "t1": 190.75,
+   "texto": "DEROIDA DITIVA",
+   "caja": [
+    0.424,
+    0.521,
+    0.485,
+    0.551
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 186.75,
+   "t1": 190.25,
+   "texto": "R-RECUPERAR",
+   "caja": [
+    0.862,
+    0.586,
+    0.972,
+    0.609
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 190.25,
+   "t1": 193.75,
+   "texto": "PROTEGER-REDUCIR-RECUPERAR",
+   "caja": [
+    0.776,
+    0.573,
+    0.97,
+    0.609
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 191.75,
+   "t1": 193.75,
+   "texto": "OBJETIVO:",
+   "caja": [
+    0.768,
+    0.559,
+    0.859,
+    0.581
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 199.25,
+   "t1": 200.25,
+   "texto": "FRUIEGER-REDUCIR-RECUPERAR",
+   "caja": [
+    0.701,
+    0.573,
+    0.971,
+    0.61
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 201.25,
+   "t1": 204.75,
+   "texto": "PROTEGER-REDUCIR-RECUPERAR",
+   "caja": [
+    0.7,
+    0.573,
+    0.972,
+    0.609
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 203.75,
+   "t1": 204.75,
+   "texto": "TIACION OGLIAL",
+   "caja": [
+    0.546,
+    0.543,
+    0.595,
+    0.57
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 203.75,
+   "t1": 204.75,
+   "texto": "OBJETIVO:",
+   "caja": [
+    0.762,
+    0.557,
+    0.861,
+    0.582
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 204.75,
+   "t1": 206.25,
+   "texto": "RECUPERAR",
+   "caja": [
+    0.87,
+    0.587,
+    0.972,
+    0.609
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 210.25,
+   "t1": 211.75,
+   "texto": "Infecciones",
+   "caja": [
+    0.8,
+    0.231,
+    0.898,
+    0.248
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 211.75,
+   "t1": 219.75,
+   "texto": "AUDIOLOGY",
+   "caja": [
+    0.191,
+    0.927,
+    0.424,
+    0.978
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 212.25,
+   "t1": 217.25,
+   "texto": "PROTEGER-REDUCIR-RECUPERAR",
+   "caja": [
+    0.7,
+    0.573,
+    0.971,
+    0.609
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 215.25,
+   "t1": 217.25,
+   "texto": "OTINA",
+   "caja": [
+    0.437,
+    0.534,
+    0.483,
+    0.55
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 215.25,
+   "t1": 217.25,
+   "texto": "OBJETIVO:",
+   "caja": [
+    0.763,
+    0.558,
+    0.861,
+    0.582
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 217.75,
+   "t1": 219.75,
+   "texto": "Infecciones",
+   "caja": [
+    0.8,
+    0.231,
+    0.898,
+    0.248
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 218.25,
+   "t1": 273.75,
+   "texto": "NEUROINFLAMACION",
+   "caja": [
+    0.504,
+    0.469,
+    0.648,
+    0.494
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 221.75,
+   "t1": 230.25,
+   "texto": "AUDIOLOGY",
+   "caja": [
+    0.191,
+    0.927,
+    0.424,
+    0.979
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 222.75,
+   "t1": 225.75,
+   "texto": "OBJETIVO:",
+   "caja": [
+    0.763,
+    0.558,
+    0.859,
+    0.581
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 222.75,
+   "t1": 225.75,
+   "texto": "PROTEGER-REDUCIR-RECUPERAR",
+   "caja": [
+    0.704,
+    0.573,
+    0.97,
+    0.609
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 224.75,
+   "t1": 225.75,
+   "texto": "OITIVA",
+   "caja": [
+    0.431,
+    0.533,
+    0.485,
+    0.551
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 231.75,
+   "t1": 233.25,
+   "texto": "ACTINACION MICROGLIAL",
+   "caja": [
+    0.524,
+    0.545,
+    0.597,
+    0.571
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 231.75,
+   "t1": 233.25,
+   "texto": "OBJETIVO:",
+   "caja": [
+    0.763,
+    0.558,
+    0.859,
+    0.581
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 231.75,
+   "t1": 238.25,
+   "texto": "PROTEGER-REDUCIR-RECUPERAR",
+   "caja": [
+    0.702,
+    0.573,
+    0.97,
+    0.609
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 231.75,
+   "t1": 233.75,
+   "texto": "AUDIOLOGY",
+   "caja": [
+    0.191,
+    0.927,
+    0.424,
+    0.979
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 235.25,
+   "t1": 238.25,
+   "texto": "OBJETIVO:",
+   "caja": [
+    0.762,
+    0.557,
+    0.861,
+    0.581
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 235.75,
+   "t1": 242.25,
+   "texto": "AUDIOLOGY",
+   "caja": [
+    0.191,
+    0.927,
+    0.424,
+    0.979
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 236.75,
+   "t1": 238.25,
+   "texto": "RERDIDA",
+   "caja": [
+    0.422,
+    0.518,
+    0.485,
+    0.542
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 236.75,
+   "t1": 238.25,
+   "texto": "DITIVA",
+   "caja": [
+    0.433,
+    0.533,
+    0.485,
+    0.551
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 236.75,
+   "t1": 238.25,
+   "texto": "ACTINACION HICROGLIAL",
+   "caja": [
+    0.522,
+    0.539,
+    0.598,
+    0.571
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 238.25,
+   "t1": 240.75,
+   "texto": "RECUPERAR",
+   "caja": [
+    0.867,
+    0.587,
+    0.972,
+    0.609
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 243.75,
+   "t1": 251.75,
+   "texto": "AUDIOLOGY",
+   "caja": [
+    0.191,
+    0.927,
+    0.424,
+    0.979
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 244.75,
+   "t1": 249.25,
+   "texto": "FNUIEGER-REDUCIR-RECUPERAR",
+   "caja": [
+    0.703,
+    0.573,
+    0.97,
+    0.609
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 246.75,
+   "t1": 249.25,
+   "texto": "PERDIDA OIIVA",
+   "caja": [
+    0.424,
+    0.52,
+    0.483,
+    0.551
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 246.75,
+   "t1": 249.25,
+   "texto": "ETIVO:",
+   "caja": [
+    0.794,
+    0.561,
+    0.857,
+    0.58
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 248.75,
+   "t1": 274.25,
+   "texto": "CITOQUNAS IL-18 Tif-a 1L-6",
+   "caja": [
+    0.552,
+    0.421,
+    0.626,
+    0.462
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 249.25,
+   "t1": 251.75,
+   "texto": "ECUPERAR",
+   "caja": [
+    0.874,
+    0.588,
+    0.972,
+    0.609
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 250.75,
+   "t1": 252.25,
+   "texto": "PEROIDA IDITIVA",
+   "caja": [
+    0.42,
+    0.519,
+    0.485,
+    0.551
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 254.25,
+   "t1": 264.75,
+   "texto": "AUDIOLOGY",
+   "caja": [
+    0.191,
+    0.927,
+    0.424,
+    0.979
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 257.75,
+   "t1": 262.25,
+   "texto": "PROTEGER-REDUCIR-RECUPERAR",
+   "caja": [
+    0.7,
+    0.573,
+    0.972,
+    0.609
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 260.25,
+   "t1": 262.25,
+   "texto": "DEROIDA YDITIA",
+   "caja": [
+    0.422,
+    0.518,
+    0.485,
+    0.551
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 260.25,
+   "t1": 262.25,
+   "texto": "OBJETIVO:",
+   "caja": [
+    0.773,
+    0.559,
+    0.858,
+    0.581
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 264.75,
+   "t1": 267.25,
+   "texto": "PEROIDA DITTVA",
+   "caja": [
+    0.422,
+    0.518,
+    0.485,
+    0.551
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 265.25,
+   "t1": 268.75,
+   "texto": "RECUPERAR",
+   "caja": [
+    0.843,
+    0.584,
+    0.971,
+    0.609
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 266.75,
+   "t1": 268.25,
+   "texto": "DITTVA",
+   "caja": [
+    0.435,
+    0.535,
+    0.481,
+    0.55
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 271.75,
+   "t1": 272.75,
+   "texto": "DEROIDA DITIVA",
+   "caja": [
+    0.42,
+    0.518,
+    0.487,
+    0.552
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 271.75,
+   "t1": 272.75,
+   "texto": "ACTINACION MICROGLIAL",
+   "caja": [
+    0.522,
+    0.54,
+    0.599,
+    0.571
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 271.75,
+   "t1": 272.75,
+   "texto": "OBJETIVO:",
+   "caja": [
+    0.761,
+    0.558,
+    0.861,
+    0.581
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 271.75,
+   "t1": 278.25,
+   "texto": "PROTEGER-REDUCIR-RECUPERAR",
+   "caja": [
+    0.704,
+    0.573,
+    0.97,
+    0.609
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 272.25,
+   "t1": 280.25,
+   "texto": "AUDIOLOGY",
+   "caja": [
+    0.191,
+    0.927,
+    0.424,
+    0.979
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 274.25,
+   "t1": 300.75,
+   "texto": "CITOQUNAS IL-1β TNf-a 1L-6",
+   "caja": [
+    0.552,
+    0.421,
+    0.626,
+    0.462
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 274.25,
+   "t1": 278.25,
+   "texto": "OBJETIVO:",
+   "caja": [
+    0.762,
+    0.557,
+    0.861,
+    0.582
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 274.75,
+   "t1": 300.75,
+   "texto": "NEUROINFLAMACION",
+   "caja": [
+    0.504,
+    0.469,
+    0.648,
+    0.495
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 276.75,
+   "t1": 280.25,
+   "texto": "SENALES 1LTERADAS",
+   "caja": [
+    0.381,
+    0.45,
+    0.462,
+    0.482
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 276.75,
+   "t1": 277.75,
+   "texto": "PEROIDA \"DIVA",
+   "caja": [
+    0.42,
+    0.518,
+    0.485,
+    0.547
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 277.25,
+   "t1": 278.25,
+   "texto": "ERDIDA OTIVA",
+   "caja": [
+    0.43,
+    0.526,
+    0.485,
+    0.551
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 277.25,
+   "t1": 278.25,
+   "texto": "ACTINACION HICROGLIAL",
+   "caja": [
+    0.524,
+    0.538,
+    0.598,
+    0.571
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 281.25,
+   "t1": 282.75,
+   "texto": "OBJETIVO:",
+   "caja": [
+    0.763,
+    0.558,
+    0.859,
+    0.581
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 281.25,
+   "t1": 285.25,
+   "texto": "PROTEGER-REDUCIR-RECUPERAR",
+   "caja": [
+    0.701,
+    0.573,
+    0.972,
+    0.609
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 281.25,
+   "t1": 284.75,
+   "texto": "AUDIOLOGY",
+   "caja": [
+    0.191,
+    0.927,
+    0.424,
+    0.978
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 282.25,
+   "t1": 284.75,
+   "texto": "ALES",
+   "caja": [
+    0.394,
+    0.45,
+    0.444,
+    0.471
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 283.75,
+   "t1": 284.75,
+   "texto": "UDAS",
+   "caja": [
+    0.417,
+    0.468,
+    0.461,
+    0.481
+   ],
+   "motivo": "el subtitulo no cambia mientras persiste"
+  },
+  {
+   "t0": 284.75,
+   "t1": 300.75,
+   "texto": "SENALES LTERADAS",
+   "caja": [
+    0.378,
+    0.45,
+    0.463,
+    0.482
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 288.25,
+   "t1": 289.25,
+   "texto": "DEROIDA DITTVA",
+   "caja": [
+    0.42,
+    0.518,
+    0.485,
+    0.552
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 288.25,
+   "t1": 289.25,
+   "texto": "ACTIVACOON NICROGLIAL",
+   "caja": [
+    0.524,
+    0.538,
+    0.598,
+    0.571
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 288.25,
+   "t1": 289.25,
+   "texto": "OBJETIVO:",
+   "caja": [
+    0.763,
+    0.557,
+    0.861,
+    0.582
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 288.25,
+   "t1": 291.25,
+   "texto": "PROTEGER-REDUCIR-RECUPERAR",
+   "caja": [
+    0.7,
+    0.573,
+    0.972,
+    0.609
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 288.25,
+   "t1": 289.25,
+   "texto": "AUDIOLOGY",
+   "caja": [
+    0.191,
+    0.927,
+    0.422,
+    0.979
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 290.25,
+   "t1": 294.75,
+   "texto": "AUDIOLOGY",
+   "caja": [
+    0.191,
+    0.927,
+    0.424,
+    0.979
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 295.75,
+   "t1": 299.75,
+   "texto": "AUDIOLOGY",
+   "caja": [
+    0.191,
+    0.927,
+    0.423,
+    0.979
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 296.25,
+   "t1": 297.75,
+   "texto": "TNUIEGER-REDUCIR-RECUPERAR",
+   "caja": [
+    0.7,
+    0.573,
+    0.972,
+    0.609
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 298.75,
+   "t1": 300.75,
+   "texto": "UCIR-RECUPERAR",
+   "caja": [
+    0.815,
+    0.581,
+    0.972,
+    0.609
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 299.25,
+   "t1": 300.75,
+   "texto": "ERDIDA DITIVA",
+   "caja": [
+    0.428,
+    0.522,
+    0.485,
+    0.551
+   ],
+   "motivo": "reaparece en otro tramo"
+  }
+ ],
+ "_meta": {
+  "dur_s": 301.2,
+  "seg_ocr": 303.1,
+  "fps": 2.0
+ }
+}

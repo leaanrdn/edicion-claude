@@ -1,0 +1,165 @@
+{
+ "fecha": "2026-10-02 20:06",
+ "modo": "sin_gemini",
+ "rehacer": true,
+ "reloj_total_s": 7025.5,
+ "reloj_pool_s": 5303.2,
+ "reloj_gemma_s": 1721.2,
+ "reloj_musica_s": 0.0,
+ "etapas_suma_por_referencia_s": {
+  "cortes": 37.0,
+  "T": 120.0,
+  "Q": 9966.7,
+  "A": 480.6,
+  "C": 19.6,
+  "V": 1705.0,
+  "F": 0.2
+ },
+ "llamadas_gemini_video": 0,
+ "llamadas_gemini_imagenes": 0,
+ "modulos_gemini_cargados": [],
+ "formas": true,
+ "hilos": 2,
+ "refs": {
+  "jj1": {
+   "dur_s": 333.4,
+   "etapas_s": {
+    "cortes": 8.9,
+    "T": 49.8,
+    "Q": 2213.7
+   },
+   "estado": {
+    "cortes": "ok",
+    "T": "ok",
+    "Q": "ok"
+   },
+   "error": "Traceback (most recent call last):\n  File \"C:\\Users\\user\\AppData\\Roaming\\Python\\Python312\\site-packages\\rapidocr_onnxruntime\\utils\\infer_engine.py\", line 196, in __call__\n    return self.session.run(s"
+  },
+  "jj6": {
+   "dur_s": 301.4,
+   "etapas_s": {
+    "cortes": 16.2,
+    "T": 29.7,
+    "Q": 1765.7,
+    "A": 367.4,
+    "C": 7.8,
+    "V": 532.8,
+    "F": 0.2
+   },
+   "estado": {
+    "cortes": "ok",
+    "T": "ok",
+    "Q": "ok",
+    "A": "ok",
+    "C": "ok",
+    "V": "ok"
+   },
+   "error": null
+  },
+  "jj3": {
+   "dur_s": 144.6,
+   "etapas_s": {
+    "T": 20.4,
+    "cortes": 6.1,
+    "Q": 264.7,
+    "A": 38.2,
+    "C": 1.8,
+    "V": 586.2,
+    "F": 0.0
+   },
+   "estado": {
+    "T": "ok",
+    "cortes": "ok",
+    "Q": "ok",
+    "A": "ok",
+    "C": "ok",
+    "V": "ok"
+   },
+   "error": null
+  },
+  "jj5": {
+   "dur_s": 87.7,
+   "etapas_s": {
+    "T": 10.1,
+    "cortes": 2.9,
+    "Q": 1261.5,
+    "A": 27.6,
+    "C": 6.4,
+    "V": 143.2,
+    "F": 0.0
+   },
+   "estado": {
+    "T": "ok",
+    "cortes": "ok",
+    "Q": "ok",
+    "A": "ok",
+    "C": "ok",
+    "V": "ok"
+   },
+   "error": null
+  },
+  "jj4": {
+   "dur_s": 37.7,
+   "etapas_s": {
+    "T": 5.4,
+    "cortes": 1.3,
+    "Q": 1095.5,
+    "A": 12.8,
+    "C": 0.8,
+    "V": 135.4,
+    "F": 0.0
+   },
+   "estado": {
+    "T": "ok",
+    "cortes": "ok",
+    "Q": "ok",
+    "A": "ok",
+    "C": "ok",
+    "V": "ok"
+   },
+   "error": null
+  },
+  "jj7": {
+   "dur_s": 30.1,
+   "etapas_s": {
+    "T": 0.7,
+    "cortes": 0.9,
+    "Q": 1670.8,
+    "A": 10.6,
+    "C": 0.6,
+    "V": 158.0,
+    "F": 0.0
+   },
+   "estado": {
+    "T": "ok",
+    "cortes": "ok",
+    "Q": "ok",
+    "A": "ok",
+    "C": "ok",
+    "V": "ok"
+   },
+   "error": null
+  },
+  "jj2": {
+   "dur_s": 25.6,
+   "etapas_s": {
+    "T": 3.9,
+    "cortes": 0.7,
+    "Q": 1694.8,
+    "A": 24.0,
+    "C": 2.2,
+    "V": 149.4,
+    "F": 0.0
+   },
+   "estado": {
+    "T": "ok",
+    "cortes": "ok",
+    "Q": "ok",
+    "A": "ok",
+    "C": "ok",
+    "V": "ok"
+   },
+   "error": null
+  }
+ }
+}

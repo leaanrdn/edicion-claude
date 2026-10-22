@@ -1,0 +1,11 @@
+{"fecha": "20-10", "quien": "Leandro",
+ "cita": "pero antes/despues muestra el problema y la solución, entiendes eso?",
+ "reglas_archivo": "reglas/FOUNDER-GRABACION-REAL.md",
+ "reglas_seccion": "## B-roll FOUNDER: GENERADO y sin personas (16-10)",
+ "reglas_texto": "(20-10, Leandro, H59/H60 — precisa el párrafo anterior) ANTES/DESPUÉS = DOS ESTADOS: el ANTES muestra el PROBLEMA (el síntoma) y el DESPUÉS muestra la SOLUCIÓN (el problema resuelto), cada uno en su propio cuadro desde el primer fotograma. Por eso son DOS imágenes Nanobanana (misma persona, mismo lugar: la 2.ª se genera con la 1.ª como referencia), cada una con su Veo; NUNCA una sola imagen del problema con un Veo que «la resuelve» (el después arrancaría mostrando el problema). Error de H60 ad3/ad6 v1 (chat 1: «UNA imagen + DOS prompts Veo»).",
+ "skills": ["edicion-aroll"],
+ "skill_texto": "Antes/después = antes PROBLEMA · después SOLUCIÓN, DOS imágenes (misma persona/lugar), nunca una imagen del problema + Veo que lo resuelve — Leandro 20-10.",
+ "recordatorio": "(20-10) Antes/después = antes muestra el PROBLEMA, después la SOLUCIÓN: DOS imágenes (misma persona y lugar), nunca una imagen del problema + Veo que lo resuelve → reglas/FOUNDER-GRABACION-REAL.md § B-roll FOUNDER.",
+ "imprevisto": {"sintoma": "(COORDINADOR) prompts de antes/después con UNA imagen del problema + 2 Veo: el «después» arranca mostrando el síntoma (H60 ad3/ad6, PDF v1)",
+                "causa": "decisión del chat 1 («antes/después = una imagen + dos Veo») tomada para ahorrar generaciones, sin ver que el después tiene que mostrar la solución desde el primer cuadro",
+                "accion": "dos imágenes por par (la 2.ª con la 1.ª de referencia), cada una con su Veo; asentado en reglas/FOUNDER-GRABACION-REAL.md"}}

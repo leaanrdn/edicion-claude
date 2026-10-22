@@ -1,0 +1,389 @@
+{
+ "subtitulo": {
+  "hay": true,
+  "y_centro": 0.782,
+  "altura_fija": true,
+  "frac_en_sitio": 1.0,
+  "tramos": [
+   {
+    "t0": 0.25,
+    "t1": 4.25,
+    "y": 0.782
+   }
+  ],
+  "mayusculas": false,
+  "prop_mayusculas": 0.0,
+  "n_carteles": 2,
+  "h_letra": 0.0276
+ },
+ "overlays": [
+  {
+   "t0": 0.0,
+   "t1": 4.25,
+   "texto": "SITIENESTINNITUS MIRA ESTO...",
+   "caja": [
+    0.109,
+    0.182,
+    0.885,
+    0.263
+   ],
+   "tipo": "rotulo",
+   "contraste": 253.0
+  }
+ ],
+ "texto_de_imagen": [
+  {
+   "t0": 0.0,
+   "t1": 4.25,
+   "texto": "Tinicalm",
+   "caja": [
+    0.4,
+    0.516,
+    0.544,
+    0.557
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 5.48,
+   "t1": 7.25,
+   "texto": "Tinicalm",
+   "caja": [
+    0.801,
+    0.827,
+    0.947,
+    0.872
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 7.25,
+   "t1": 10.75,
+   "texto": "Te imaginas noches mas tranquilas? - Sin pitidos - Sin Zumbidos - Simplemente CALMA",
+   "caja": [
+    0.17,
+    0.132,
+    0.828,
+    0.382
+   ],
+   "motivo": "el subtitulo no cambia mientras persiste"
+  },
+  {
+   "t0": 10.75,
+   "t1": 14.95,
+   "texto": "Tinicalm",
+   "caja": [
+    0.365,
+    0.535,
+    0.643,
+    0.588
+   ],
+   "motivo": "dentro de una placa"
+  },
+  {
+   "t0": 10.75,
+   "t1": 14.95,
+   "texto": "byFloravance",
+   "caja": [
+    0.502,
+    0.58,
+    0.637,
+    0.598
+   ],
+   "motivo": "dentro de una placa"
+  },
+  {
+   "t0": 10.75,
+   "t1": 14.95,
+   "texto": "Perdida Auditiva",
+   "caja": [
+    0.487,
+    0.761,
+    0.554,
+    0.783
+   ],
+   "motivo": "dentro de una placa"
+  },
+  {
+   "t0": 10.75,
+   "t1": 14.95,
+   "texto": "Efectivo ySeguro",
+   "caja": [
+    0.368,
+    0.763,
+    0.441,
+    0.788
+   ],
+   "motivo": "dentro de una placa"
+  },
+  {
+   "t0": 11.25,
+   "t1": 11.75,
+   "texto": "Roriinora",
+   "caja": [
+    0.048,
+    0.342,
+    0.972,
+    0.521
+   ],
+   "motivo": "dentro de una placa"
+  },
+  {
+   "t0": 11.75,
+   "t1": 12.75,
+   "texto": "Recupera",
+   "caja": [
+    0.028,
+    0.207,
+    0.991,
+    0.432
+   ],
+   "motivo": "dentro de una placa"
+  },
+  {
+   "t0": 11.75,
+   "t1": 12.75,
+   "texto": "tu silencio",
+   "caja": [
+    0.062,
+    0.385,
+    0.979,
+    0.533
+   ],
+   "motivo": "dentro de una placa"
+  },
+  {
+   "t0": 12.75,
+   "t1": 15.25,
+   "texto": "Recupera silencio",
+   "caja": [
+    0.11,
+    0.204,
+    0.931,
+    0.504
+   ],
+   "motivo": "dentro de una placa"
+  },
+  {
+   "t0": 12.75,
+   "t1": 15.25,
+   "texto": "tu",
+   "caja": [
+    0.421,
+    0.339,
+    0.518,
+    0.377
+   ],
+   "motivo": "dentro de una placa"
+  },
+  {
+   "t0": 13.25,
+   "t1": 13.75,
+   "texto": "Garantia de 30 dias",
+   "caja": [
+    0.356,
+    0.81,
+    0.728,
+    0.837
+   ],
+   "motivo": "dentro de una placa"
+  },
+  {
+   "t0": 13.75,
+   "t1": 14.95,
+   "texto": "Garantia de 30 dias Compra 2unidades y llevatela tercera gratis",
+   "caja": [
+    0.352,
+    0.811,
+    0.778,
+    0.912
+   ],
+   "motivo": "dentro de una placa"
+  },
+  {
+   "t0": 14.25,
+   "t1": 14.95,
+   "texto": "Envio gratis",
+   "caja": [
+    0.352,
+    0.921,
+    0.589,
+    0.954
+   ],
+   "motivo": "dentro de una placa"
+  },
+  {
+   "t0": 14.75,
+   "t1": 17.75,
+   "texto": "Tinicalm",
+   "caja": [
+    0.363,
+    0.402,
+    0.637,
+    0.457
+   ],
+   "motivo": "dentro de una placa"
+  },
+  {
+   "t0": 14.75,
+   "t1": 15.25,
+   "texto": "byBurdaiee",
+   "caja": [
+    0.498,
+    0.469,
+    0.633,
+    0.486
+   ],
+   "motivo": "dentro de una placa"
+  },
+  {
+   "t0": 14.75,
+   "t1": 15.25,
+   "texto": "FortAa",
+   "caja": [
+    0.489,
+    0.649,
+    0.543,
+    0.66
+   ],
+   "motivo": "dentro de una placa"
+  },
+  {
+   "t0": 14.75,
+   "t1": 17.75,
+   "texto": "Garantia de30 dias Compra 2 unidades y llevate la tercera gratis Envio gratis Pidelo en Floravance.com",
+   "caja": [
+    0.304,
+    0.723,
+    0.774,
+    0.884
+   ],
+   "motivo": "dentro de una placa"
+  },
+  {
+   "t0": 14.75,
+   "t1": 16.25,
+   "texto": "Pidelo en Floravance.com",
+   "caja": [
+    0.259,
+    0.882,
+    0.774,
+    0.91
+   ],
+   "motivo": "dentro de una placa"
+  },
+  {
+   "t0": 15.25,
+   "t1": 17.75,
+   "texto": "Recupera silencio",
+   "caja": [
+    0.126,
+    0.103,
+    0.913,
+    0.395
+   ],
+   "motivo": "dentro de una placa"
+  },
+  {
+   "t0": 15.25,
+   "t1": 17.75,
+   "texto": "tu",
+   "caja": [
+    0.422,
+    0.236,
+    0.526,
+    0.271
+   ],
+   "motivo": "dentro de una placa"
+  },
+  {
+   "t0": 15.25,
+   "t1": 17.75,
+   "texto": "byFloravance",
+   "caja": [
+    0.496,
+    0.447,
+    0.631,
+    0.465
+   ],
+   "motivo": "dentro de una placa"
+  },
+  {
+   "t0": 15.25,
+   "t1": 16.75,
+   "texto": "Perdida Auditiva",
+   "caja": [
+    0.481,
+    0.641,
+    0.543,
+    0.655
+   ],
+   "motivo": "dentro de una placa"
+  },
+  {
+   "t0": 15.25,
+   "t1": 17.75,
+   "texto": "Efectivo",
+   "caja": [
+    0.369,
+    0.649,
+    0.432,
+    0.665
+   ],
+   "motivo": "dentro de una placa"
+  },
+  {
+   "t0": 15.75,
+   "t1": 17.75,
+   "texto": "Haz clic en el boton de MAS INFORMACION",
+   "caja": [
+    0.306,
+    0.563,
+    0.702,
+    0.612
+   ],
+   "motivo": "dentro de una placa"
+  },
+  {
+   "t0": 16.75,
+   "t1": 17.75,
+   "texto": "Perdida",
+   "caja": [
+    0.481,
+    0.671,
+    0.541,
+    0.683
+   ],
+   "motivo": "dentro de una placa"
+  },
+  {
+   "t0": 16.75,
+   "t1": 17.25,
+   "texto": "lelho",
+   "caja": [
+    0.37,
+    0.668,
+    0.431,
+    0.677
+   ],
+   "motivo": "dentro de una placa"
+  },
+  {
+   "t0": 17.25,
+   "t1": 17.75,
+   "texto": "Garantiade30dias",
+   "caja": [
+    0.356,
+    0.734,
+    0.717,
+    0.757
+   ],
+   "motivo": "dentro de una placa"
+  }
+ ],
+ "_meta": {
+  "dur_s": 18.4,
+  "seg_ocr": 4.6,
+  "fps": 2.0
+ }
+}

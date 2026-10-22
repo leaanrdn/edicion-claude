@@ -1,0 +1,131 @@
+[
+ {
+  "id": "c2-P01-SEGURIDAD",
+  "titulo": "cámara de seguridad: duerme, se sienta y toma el celular",
+  "para": "c2 [DOLOR + PRUEBA]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "Cámara de seguridad en blanco y negro desde una esquina alta: dormitorio de día con cortinas cerradas, hombre argentino 45 años acostado de costado, dormido, sereno, no mira a cámara; televisor apagado. Gran angular. no text.",
+  "veo": "Static security camera. He sleeps, then sits up on the edge of the bed and picks up his phone. No dialogue.",
+  "nota": "G2 planos 1 y 2 (auditoría 02-10): de 0,00 a 2,65 · pantalla completa · VIDEO en B/N (cámara de seguridad; en la ref de NOCHE: acá cortinas cerradas de día). Un clip para los dos planos: en la ref son saltos de tiempo de la misma toma. Sin cartel (el «Así se ven 7 años…» de la ref no está en el texto del cliente)."
+ },
+ {
+  "id": "c2-P03-SEGURIDAD-TELE",
+  "titulo": "cámara de seguridad: enciende la tele y vuelve a la cama",
+  "para": "c2 [DOLOR + PRUEBA]",
+  "org": "derivada de c2-P01-SEGURIDAD",
+  "estilo": "ACTING",
+  "nanobanana": "Sobre «c2-P01-SEGURIDAD»: misma cámara, mismo dormitorio y misma luz; el hombre de pie junto al televisor, de espaldas a cámara, acomodando las sábanas.",
+  "veo": "Static security camera. He turns on the TV, crouches, then walks back to the bed with the blanket. No dialogue.",
+  "nota": "G2 planos 3 y 4 (auditoría 02-10): de 2,65 a 5,31 · B/N · VIDEO. Un clip para los dos planos. Cartel «El zumbido en mi oído es insoportable y tengo que prender la tele para dormir…» desde 2,65 hasta 8,45 (en la ref, de 4,0 a 8,45; acá entra con el clip de la tele)."
+ },
+ {
+  "id": "c2-P05-SEGURIDAD-OIDO",
+  "titulo": "cámara de seguridad: acostado con la tele, se tapa el oído",
+  "para": "c2 [DOLOR + PRUEBA]",
+  "org": "derivada de c2-P01-SEGURIDAD",
+  "estilo": "ACTING",
+  "nanobanana": "Sobre «c2-P01-SEGURIDAD»: misma cámara, mismo dormitorio y misma luz; el hombre acostado boca arriba con el televisor encendido, una mano tapándose el oído.",
+  "veo": "Static security camera. Lying in bed with the TV on, he covers his ear; then the TV goes off and he keeps his hand on the ear. No dialogue.",
+  "nota": "G2 planos 5 y 6 (auditoría 02-10): de 5,31 a 8,45 · B/N · VIDEO. Un clip para los dos planos. El cartel del dolor sigue encima."
+ },
+ {
+  "id": "c2-P07-SELFIE-FRASCO",
+  "titulo": "selfie en la cama mostrando el frasco",
+  "para": "c2 [DOLOR + PRUEBA]",
+  "org": "madre",
+  "estilo": "SELFIE",
+  "nanobanana": "ugc, iphone selfie shot. Hombre argentino 45 años, camiseta azul, sentado en la cama, mira a cámara, serio, boca cerrada; muestra un frasco de gotero Mentra cerrado cerca del lente. Dormitorio de día. Plano cercano.",
+  "veo": "Static camera. He holds the Mentra bottle up to the lens, then lowers it, looking at the camera. Mouth closed. No dialogue.",
+  "nota": "G2 plano 7 (auditoría 02-10): en la ref va en 8,45-11,88 s · pantalla completa · VIDEO selfie (en la ref el sobre con un parche: acá el frasco). Sin cartel (el «Hoy es mi primer día de terapia transdérmica…» de la ref no está en el texto del cliente)."
+ },
+ {
+  "id": "c2-P08-SELFIE-GOTERO",
+  "titulo": "selfie: el gotero afuera con el líquido rosa",
+  "para": "c2 [DOLOR + PRUEBA]",
+  "org": "derivada de c2-P07-SELFIE-FRASCO",
+  "estilo": "SELFIE",
+  "nanobanana": "Sobre «c2-P07-SELFIE-FRASCO»: mismo hombre, mismo encuadre y misma luz; ahora sostiene el gotero afuera del frasco de gotero Mentra con líquido rosa junto al mentón, boca cerrada, mira a cámara.",
+  "veo": "Static camera. He holds the dropper still near his chin, mouth closed, no drops falling. No dialogue.",
+  "nota": "G2 plano 8 (auditoría 02-10): en la ref va en 11,88-15,05 s · VIDEO selfie. En la ref HABLA y se lleva el parche detrás de la oreja: acá MUDO (el cliente da ese momento como cartel) y el gotero afuera, sin aplicarse nada (la pipeta nunca a la boca). Cartel «15 gotas debajo de la lengua, a la mañana y a la noche.»"
+ },
+ {
+  "id": "c2-P09-ALMOHADA",
+  "titulo": "acostado, cansado, se frota la cara",
+  "para": "c2 [DOLOR + PRUEBA]",
+  "org": "madre",
+  "estilo": "SELFIE",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 45 años, camiseta azul, acostado de costado en la almohada, cansado, se frota los ojos, no mira a cámara. Dormitorio de día, cortinas a medio cerrar. Cámara sobre la almohada, plano cercano. no text.",
+  "veo": "Static camera. He rubs his face and eyes, tired, then lets his hand fall. No dialogue.",
+  "nota": "G2 plano 9 (auditoría 02-10): en la ref va en 15,05-18,22 s · VIDEO (en la ref de noche y con el parche detrás de la oreja: acá de día, sin parche). Sin cartel (el «VOLVEMOS EN 30 DÍAS…» de la ref no está en el texto del cliente)."
+ },
+ {
+  "id": "c2-P10-SEGURIDAD-PLACIDO",
+  "titulo": "cámara de seguridad: duerme plácido (día 30)",
+  "para": "c2 [DOLOR + PRUEBA]",
+  "org": "derivada de c2-P01-SEGURIDAD",
+  "estilo": "ACTING",
+  "nanobanana": "Sobre «c2-P01-SEGURIDAD»: misma cámara, mismo dormitorio y misma luz; el hombre dormido boca arriba, relajado, brazos sueltos, el televisor apagado.",
+  "veo": "Static security camera. He sleeps deeply and peacefully, then turns slowly onto his side. No dialogue.",
+  "nota": "G2 plano 10 (auditoría 02-10): en la ref va en 18,22-23,28 s · B/N · VIDEO. Cartel «DÍA 30. Ahora mis noches se ven así: SILENCIO.»"
+ },
+ {
+  "id": "c2-P12-ENDCARD",
+  "titulo": "placa final con el producto (endcard)",
+  "para": "c2 [PRODUCTO + OFERTA]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "Placa de diseño gráfico 9:16: bosque verde soleado; abajo, dos frascos de gotero Mentra cerrados sobre musgo. Arriba título dorado «Recuperá tu silencio»; lista con checks «60 días», «2x1», «Envío gratis»; al pie píldora blanca con una mano «Tocá el botón de MÁS INFORMACIÓN», sin las comillas. TEXTO SIEMPRE EN ESPAÑOL, exactamente esos textos, sin reemplazar ninguna palabra.",
+  "nota": "G2 plano 12 (auditoría 02-10): en la ref va en 33,36-42,10 s · IMAGEN fija: endcard ANIMADA en edición (la misma de G1: frascos que entran, título dorado que sube, lista, píldora con la mano desde ~5,4 s). Textos del cliente ADENTRO de la placa; el botón «Pídelo en Floravance.com» NO va."
+ },
+ {
+  "id": "c4-P02-SILLON",
+  "titulo": "hombre en el sillón junto a la ventana mira el frasco",
+  "para": "c4 [PRODUCTO]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 62 años, canoso, cárdigan gris, sentado en un sillón verde junto a la ventana, mano detrás de la oreja, preocupado, mira el frasco de gotero Mentra en su mano, no mira a cámara. Plano medio.",
+  "veo": "Static camera. He keeps his hand behind his ear and looks down at the Mentra bottle, worried. No dialogue.",
+  "nota": "G4 plano 2 (auditoría 02-10): en la ref va en 4,05-7,43 s · pantalla completa · VIDEO (en la ref mira un parche y el sobre está en la mesa: acá el frasco, nadie se pone nada). Sin texto."
+ },
+ {
+  "id": "c4-P03-PAREJA",
+  "titulo": "la pareja duerme abrazada (siesta)",
+  "para": "c4 [PRODUCTO]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Pareja argentina de 62 años acostada, dormida, ella lo abraza; serenos, ojos cerrados, no miran a cámara. Siesta de día, cortina corrida, luz tenue cálida. Plano medio cenital. no text.",
+  "veo": "animar",
+  "nota": "G4 plano 3 (auditoría 02-10): en la ref va en 7,43-10,85 s · VIDEO (en la ref casi estático, sin acción clara → Veo «animar»; corregido 05-10: decía IMAGEN fija y llegó sólo la imagen; en la ref de noche: acá siesta de día). Cartel «¿Te imaginás noches más tranquilas? · Con el pitido más bajo · Simplemente CALMA.» en lista, arriba (x 17-83 %, y 13-37 %)."
+ },
+ {
+  "id": "c4-P04-ENDCARD",
+  "titulo": "placa final con el producto (endcard)",
+  "para": "c4 [PRODUCTO]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "Placa de diseño gráfico 9:16: bosque verde con haces de luz; al centro, un frasco de gotero Mentra cerrado sobre musgo. Arriba título dorado «Recuperá tu silencio»; lista con checks «60 días», «2x1», «Envío gratis»; al pie píldora blanca con una mano «Tocá el botón de MÁS INFORMACIÓN», sin las comillas. TEXTO SIEMPRE EN ESPAÑOL, exactamente esos textos, sin reemplazar ninguna palabra.",
+  "nota": "G4 plano 4 (auditoría 02-10): en la ref va en 10,85-18,60 s · IMAGEN fija: endcard ANIMADA en edición (el producto ya está al entrar; título dorado grande y bajo ~0,5 s que se achica y sube ~2 s; lista ~2,2-3,6 s; píldora con la mano ~5,1 s, crece y toca ~6,7 s). El botón «Pídelo en Floravance.com» NO va."
+ },
+ {
+  "id": "c5-P03-SUBLINGUAL",
+  "titulo": "3D sublingual: las gotas debajo de la lengua",
+  "para": "c5 [PRODUCTO]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3D médico realista vertical 9:16, corte de perfil de una boca: gotas de líquido rosa debajo de la lengua que atraviesan la mucosa hacia los vasos sanguíneos, fondo azul oscuro. Nadie más en cuadro. Sin texto.",
+  "veo": "Slow push-in as the pink drops soak in under the tongue and glowing particles travel into the blood vessels. No text, no dialogue.",
+  "nota": "G5 plano 3 (auditoría 02-10): en la ref va en 6,00-8,97 s · pantalla completa · en la ref es un macro de la oreja con el parche y los dedos que lo presionan: acá corta al 3D sublingual GENERADO (no del banco) justo cuando la voz dice «unas gotas debajo de la lengua» (la pipeta nunca a la boca en UGC). Subtítulo en caja blanca: «Mentra · gotero sublingual, unas gotas debajo de la lengua.» · SE GENERA (arranca a 6,0 s (< 7 s) y los 3D sublinguales del banco ya están usados; 04-10)",
+  "_antes_banco": "BANCO (sin prompt): 3D sublingual de `sublingual/`, p. ej. the_drops_absorb_und_1783638239184.mp4"
+ },
+ {
+  "id": "c5-P05-SILLON",
+  "titulo": "relajado en el sillón gris, ojos cerrados",
+  "para": "c5 [PRODUCTO]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. El mismo hombre argentino 58 años, remera amarilla, sentado, recostado en un sillón gris ante una pared azul con un cuadro; ojos cerrados, relajado, sonríe, no mira a cámara. Luz cálida de día. Plano abierto. no text.",
+  "veo": "Static camera. He leans back, breathes out slowly and smiles with his eyes closed. Mouth closed. No dialogue.",
+  "nota": "G5 plano 5 (auditoría 02-10): en la ref va en 11,10-15,18 s · VIDEO, plano más abierto (en la ref la boca se mueve como un suspiro, sin subtítulo: acá mudo). Cartel «Tocá el botón de MÁS INFORMACIÓN y conseguí los tuyos.» (y 22-35 %); el «solo disponible en FLORAVANCE.COM» de la ref NO va."
+ }
+]

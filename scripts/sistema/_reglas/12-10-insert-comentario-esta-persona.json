@@ -1,0 +1,7 @@
+{"fecha":"12-10","quien":"Leandro",
+ "cita":"si dice 'esta persona', 'esta cliente', etc. muestra en pantalla un insert del comentario (si se puede mientras cartel, pero mientras menos coincidan mejor. siempre tener en cuenta el tiempo de lectura porfavor)",
+ "reglas_archivo":"reglas/FOUNDER-GRABACION-REAL.md","reglas_seccion":"## Reglas traídas del índice (2026-10-09)",
+ "reglas_texto":"(12-10, hooks FOUNDER) Cuando el que habla REFIERE al autor de un comentario («esta persona», «esta cliente», «este señor», «ella me escribió»…), en ese momento va en pantalla un INSERT DEL COMENTARIO (captura/card de esa reseña) desde la palabra de referencia. Puede coincidir con el cartel si no hay otra, pero cuanto MENOS coincidan mejor (regla «o cartel o comentario»). SIEMPRE con su TIEMPO DE LECTURA mínimo (el texto del comentario se tiene que poder leer); si no entra, se adelanta/estira dentro del tramo sin cruzar cortes.",
+ "skills":["croma-pip"],
+ "skill_texto":"(12-10) «esta persona/cliente…» → insert del comentario en pantalla desde esa palabra, con su tiempo de lectura; lo menos posible junto al cartel.",
+ "recordatorio":"Hook: «esta persona/esta cliente…» → INSERT del comentario desde esa palabra, con tiempo de lectura; mínimo solape con el cartel (12-10)."}

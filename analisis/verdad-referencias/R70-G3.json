@@ -1,0 +1,174 @@
+{
+ "ref": "R70-G3",
+ "dur_s": 10.3,
+ "auditado_hasta_s": null,
+ "planos": [
+  {
+   "t0": 0.0,
+   "t1": 2.05,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona",
+   "desc": "mujer ~50 sentada junto a la ventanilla de un avion con la mano en la oreja, gesto de dolor, bostezo/mueca",
+   "orientacion": "no_mira_a_camara",
+   "mirada_a_camara": false,
+   "postura": "sentada en asiento de avion, mano en la oreja",
+   "animo": "dolor",
+   "apertura": "seco",
+   "salida": "seco"
+  },
+  {
+   "t0": 2.05,
+   "t1": 4.0,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona",
+   "desc": "hombre ~45 sentado en un avion con la mano en la mejilla/oreja, mueca de dolor y bostezo",
+   "orientacion": "no_mira_a_camara",
+   "mirada_a_camara": false,
+   "postura": "sentado en asiento de avion, mano en la mejilla",
+   "animo": "dolor",
+   "apertura": "seco",
+   "salida": "seco"
+  },
+  {
+   "t0": 4.0,
+   "t1": 6.63,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona",
+   "desc": "mujer ~50 de perfil con parche detras de la oreja, manos en la cara, sobre la mesa abatible un sobre Tinicalm",
+   "orientacion": "perfil",
+   "mirada_a_camara": false,
+   "postura": "sentada frente a la mesa abatible del avion, manos en la mejilla",
+   "animo": "preocupada, molesta",
+   "toma": null,
+   "apertura": "seco",
+   "salida": "seco"
+  },
+  {
+   "t0": 6.63,
+   "t1": 8.0,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona",
+   "desc": "hombre de perfil con parche en la mejilla junto a la oreja y la mano en la cara, sobre Tinicalm en la mesa abatible, pasajeros al fondo",
+   "orientacion": "perfil",
+   "mirada_a_camara": false,
+   "postura": "sentado en el avion, mano en la cara",
+   "animo": "serio, concentrado",
+   "apertura": "seco",
+   "salida": "seco"
+  },
+  {
+   "t0": 8.0,
+   "t1": 10.3,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona",
+   "desc": "mujer ~50 con cardigan azul de perfil, reclinada con los ojos cerrados en el asiento del avion",
+   "orientacion": "perfil",
+   "mirada_a_camara": false,
+   "postura": "reclinada en el asiento, ojos cerrados",
+   "animo": "alivio, calma",
+   "apertura": "seco",
+   "salida": "seco"
+  }
+ ],
+ "transiciones": [],
+ "cortes_falsos_scene": [],
+ "overlays": [
+  {
+   "t0": 0.0,
+   "t1": 4.0,
+   "tipo": "cartel",
+   "texto": "POV: Zumbidos constante durante el vuelo",
+   "caja": [
+    0.08,
+    0.25,
+    0.92,
+    0.31
+   ],
+   "nota": "blanco, sin caja, sombra fina negra, 2 lineas centradas, y_centro ~0.28; atraviesa el corte de 2.05"
+  },
+  {
+   "t0": 4.0,
+   "t1": 8.0,
+   "tipo": "cartel",
+   "texto": "Por eso siempre viajo con estos parches Tinicalm de floravance",
+   "caja": [
+    0.02,
+    0.19,
+    0.98,
+    0.25
+   ],
+   "nota": "blanco sin caja, 2 lineas, y_centro ~0.22; atraviesa el corte de 6.63"
+  },
+  {
+   "t0": 4.0,
+   "t1": 8.0,
+   "tipo": "cartel",
+   "texto": "Ayudan a liberar la presión y calmar el sistema nervioso.",
+   "caja": [
+    0.02,
+    0.5,
+    0.98,
+    0.57
+   ],
+   "nota": "blanco sin caja, 2 lineas, y_centro ~0.535; atraviesa el corte de 6.63"
+  },
+  {
+   "t0": 8.0,
+   "t1": 10.3,
+   "tipo": "cartel",
+   "texto": "Pulsa el boton de mas informacion 👇",
+   "caja": [
+    0.1,
+    0.2,
+    0.9,
+    0.26
+   ],
+   "nota": "blanco sin caja, 2 lineas, emoji de dedo hacia abajo, y_centro ~0.23"
+  }
+ ],
+ "subtitulo": {
+  "hay": false,
+  "estilo": null,
+  "color_caja": null,
+  "mayusculas": false,
+  "karaoke": false,
+  "y_centro": null,
+  "altura_fija": null,
+  "nota": "no hay subtitulo sincronizado a palabra; los textos son bloques estaticos de 2-4 s (se anotaron como carteles) en la misma tipografia blanca fina con sombra"
+ },
+ "musica": null,
+ "estructura": {
+  "broll_hasta_s": 10.3,
+  "pct_persona_sola": 0.0
+ },
+ "no_determinado": [
+  "si los textos de 4.0-8.0 y 8.0-10.3 son subtitulos por frase (VO) o carteles: no se ven sincronizados con palabras; se anotaron como carteles",
+  "si hay voz en off o musica: sin audio analizado; ninguna persona habla a camara",
+  "plano 1 y 2 parecen imagenes generadas por IA animadas; planos 3-5 parecen video real/estilo UGC filmado por otro; no se puede asegurar el origen"
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "fecha": "22-10",
+ "quien": "Leandro",
+ "cita": "«el zumbido no me deja»; esa cantidad de caractéres me parece excesiva para un renglón, con 15car. por renglón me parece bien el límite · 1- que sea 75% · 2- no era una regla, era una indicación solo para ese momento · 3- como estamos viendo en este chat es mejor",
+ "reglas_archivo": "reglas/SUBS-CARTELES-OVERLAYS.md",
+ "reglas_seccion": "## ⛔⛔ CARTEL: tamaño por CARACTERES DEL RENGLÓN MÁS LARGO (22-10)",
+ "reglas_texto": "⛔⛔ (22-10 noche, Leandro) (1) UN SOLO ANCHO para TODO texto que no es subtítulo (cartel/texto en pantalla, texto eventual, rótulo, placa): el renglón más largo al 75 % = 810 px. Pisa 784 (estándar 07-10), 864 (cartel_auto) y 969 (presets). (2) MÁXIMO 15 caracteres por renglón (con espacios y signos; la tilde no suma), igual en mayúscula y minúscula; 21 («EL ZUMBIDO NO ME DEJA») es excesivo. (3) El tamaño sale de MEDIR el ancho real al 75 % con la tipografía usada (como en `Downloads/PROPUESTA-CARACTERES-RENGLON.pdf`), no de la tabla: la tabla de alturas por caracteres es sólo referencia y cambia entre MAYÚSCULA y minúscula (15 car. en MAYÚSCULA Poppins ≈ 58 px de mayúscula). (4) La prohibición de `--ancho-pct` del 18-10 (H39 ad2) NO era regla: fue una indicación para ese momento.",
+ "skills": ["renovacion", "composicion"],
+ "skill_texto": "(22-10 noche) Todo texto que no es subtítulo: renglón más largo al 75 % (810 px), máx. 15 caracteres por renglón; el tamaño se MIDE (no tabla). El «nunca --ancho-pct» del 18-10 fue de ese momento, no regla.",
+ "recordatorio": "Texto no-subtítulo: renglón más largo al 75 % (810 px) · máx. 15 car./renglón · tamaño MEDIDO; el «nunca --ancho-pct» del 18-10 NO es regla (Leandro 22-10 noche)."
+}

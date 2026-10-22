@@ -1,0 +1,703 @@
+{
+ "eventos": [
+  {
+   "ref": "R68-jj1",
+   "i": 0,
+   "t": 3.87,
+   "origen": "normal",
+   "verdad": "apertura",
+   "tipo_detector": "apertura",
+   "cos_AB": 0.7897,
+   "mezcla": 0.7938,
+   "puntaje": 0.0041
+  },
+  {
+   "ref": "R68-jj1",
+   "i": 1,
+   "t": 5.4,
+   "origen": "sin_impulso",
+   "verdad": "ninguna",
+   "tipo_detector": null,
+   "cos_AB": 0.905,
+   "mezcla": 0.9094,
+   "puntaje": 0.0044
+  },
+  {
+   "ref": "R68-jj1",
+   "i": 2,
+   "t": 18.77,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "tipo_detector": "disolvencia",
+   "cos_AB": 0.8008,
+   "mezcla": 0.8859,
+   "puntaje": 0.0851
+  },
+  {
+   "ref": "R68-jj1",
+   "i": 3,
+   "t": 31.07,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "tipo_detector": "disolvencia",
+   "cos_AB": 0.5832,
+   "mezcla": 0.6047,
+   "puntaje": 0.0215
+  },
+  {
+   "ref": "R68-jj1",
+   "i": 4,
+   "t": 40.6,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "tipo_detector": "disolvencia",
+   "cos_AB": 0.7393,
+   "mezcla": 0.8295,
+   "puntaje": 0.0902
+  },
+  {
+   "ref": "R68-jj1",
+   "i": 5,
+   "t": 44.53,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "tipo_detector": "disolvencia",
+   "cos_AB": 0.7013,
+   "mezcla": 0.8177,
+   "puntaje": 0.1164
+  },
+  {
+   "ref": "R68-jj1",
+   "i": 6,
+   "t": 55.9,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "tipo_detector": "disolvencia",
+   "cos_AB": 0.7768,
+   "mezcla": 0.8206,
+   "puntaje": 0.0438
+  },
+  {
+   "ref": "R68-jj2",
+   "i": 0,
+   "t": 0.67,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "tipo_detector": "disolvencia",
+   "cos_AB": 0.559,
+   "mezcla": 0.6613,
+   "puntaje": 0.1023
+  },
+  {
+   "ref": "R68-jj2",
+   "i": 1,
+   "t": 2.37,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "tipo_detector": "disolvencia",
+   "cos_AB": 0.8578,
+   "mezcla": 0.8672,
+   "puntaje": 0.0094
+  },
+  {
+   "ref": "R68-jj2",
+   "i": 2,
+   "t": 5.1,
+   "origen": "normal",
+   "verdad": "luz",
+   "tipo_detector": "luz",
+   "cos_AB": 0.4967,
+   "mezcla": 0.5451,
+   "puntaje": 0.0484
+  },
+  {
+   "ref": "R68-jj2",
+   "i": 3,
+   "t": 16.37,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "tipo_detector": "disolvencia",
+   "cos_AB": 0.83,
+   "mezcla": 0.8362,
+   "puntaje": 0.0062
+  },
+  {
+   "ref": "R68-jj2",
+   "i": 4,
+   "t": 18.03,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "tipo_detector": "disolvencia",
+   "cos_AB": 0.631,
+   "mezcla": 0.6598,
+   "puntaje": 0.0287
+  },
+  {
+   "ref": "R68-jj2",
+   "i": 5,
+   "t": 18.93,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "tipo_detector": "disolvencia",
+   "cos_AB": 0.8197,
+   "mezcla": 0.8342,
+   "puntaje": 0.0145
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 0,
+   "t": 7.2,
+   "origen": "normal",
+   "verdad": "barra_luz",
+   "tipo_detector": "barra_luz",
+   "cos_AB": 0.5179,
+   "mezcla": 0.7141,
+   "puntaje": 0.1962
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 1,
+   "t": 13.77,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "tipo_detector": "disolvencia",
+   "cos_AB": 0.6026,
+   "mezcla": 0.7644,
+   "puntaje": 0.1619
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 2,
+   "t": 18.67,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "tipo_detector": "disolvencia",
+   "cos_AB": 0.8765,
+   "mezcla": 0.8963,
+   "puntaje": 0.0197
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 3,
+   "t": 22.1,
+   "origen": "umbral_bajo",
+   "verdad": "disolvencia",
+   "tipo_detector": "disolvencia",
+   "cos_AB": 0.7094,
+   "mezcla": 0.726,
+   "puntaje": 0.0166
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 4,
+   "t": 36.2,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "tipo_detector": "disolvencia",
+   "cos_AB": 0.588,
+   "mezcla": 0.7004,
+   "puntaje": 0.1124
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 5,
+   "t": 49.7,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "tipo_detector": "disolvencia",
+   "cos_AB": 0.7543,
+   "mezcla": 0.7579,
+   "puntaje": 0.0036
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 6,
+   "t": 69.5,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "tipo_detector": "disolvencia",
+   "cos_AB": 0.768,
+   "mezcla": 0.797,
+   "puntaje": 0.029
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 7,
+   "t": 118.7,
+   "origen": "sin_impulso",
+   "verdad": "disolvencia",
+   "tipo_detector": null,
+   "cos_AB": 0.6375,
+   "mezcla": 0.7184,
+   "puntaje": 0.0809
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 8,
+   "t": 140.57,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "tipo_detector": "disolvencia",
+   "cos_AB": 0.862,
+   "mezcla": 0.8743,
+   "puntaje": 0.0123
+  },
+  {
+   "ref": "R68-jj4",
+   "i": 0,
+   "t": 9.47,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "tipo_detector": "disolvencia",
+   "cos_AB": 0.7749,
+   "mezcla": 0.7769,
+   "puntaje": 0.0021
+  },
+  {
+   "ref": "R68-jj4",
+   "i": 1,
+   "t": 19.4,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "tipo_detector": "disolvencia",
+   "cos_AB": 0.8078,
+   "mezcla": 0.8134,
+   "puntaje": 0.0055
+  },
+  {
+   "ref": "R68-jj4",
+   "i": 2,
+   "t": 32.6,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "tipo_detector": "disolvencia",
+   "cos_AB": 0.9002,
+   "mezcla": 0.9023,
+   "puntaje": 0.0021
+  },
+  {
+   "ref": "R68-jj5",
+   "i": 0,
+   "t": 1.67,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "tipo_detector": "luz",
+   "cos_AB": 0.6499,
+   "mezcla": 0.6508,
+   "puntaje": 0.0008
+  },
+  {
+   "ref": "R68-jj6",
+   "i": 0,
+   "t": 0.47,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "tipo_detector": "zoom",
+   "cos_AB": 0.886,
+   "mezcla": 0.9172,
+   "puntaje": 0.0313
+  },
+  {
+   "ref": "R68-jj6",
+   "i": 1,
+   "t": 4.83,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "tipo_detector": "luz",
+   "cos_AB": 0.7068,
+   "mezcla": 0.7116,
+   "puntaje": 0.0049
+  },
+  {
+   "ref": "R68-jj6",
+   "i": 2,
+   "t": 11.27,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "tipo_detector": "disolvencia",
+   "cos_AB": 0.8979,
+   "mezcla": 0.8861,
+   "puntaje": -0.0118
+  },
+  {
+   "ref": "R68-jj6",
+   "i": 3,
+   "t": 14.1,
+   "origen": "normal",
+   "verdad": "luz",
+   "tipo_detector": "luz",
+   "cos_AB": 0.6494,
+   "mezcla": 0.7132,
+   "puntaje": 0.0639
+  },
+  {
+   "ref": "R68-jj6",
+   "i": 4,
+   "t": 23.4,
+   "origen": "normal",
+   "verdad": "zoom",
+   "tipo_detector": "zoom",
+   "cos_AB": 0.7634,
+   "mezcla": 0.8397,
+   "puntaje": 0.0763
+  },
+  {
+   "ref": "R68-jj7",
+   "i": 0,
+   "t": 22.47,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "tipo_detector": "disolvencia",
+   "cos_AB": 0.6088,
+   "mezcla": 0.6313,
+   "puntaje": 0.0225
+  },
+  {
+   "ref": "R68-jj7",
+   "i": 1,
+   "t": 23.47,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "tipo_detector": "disolvencia",
+   "cos_AB": 0.9339,
+   "mezcla": 0.961,
+   "puntaje": 0.027
+  },
+  {
+   "ref": "R68-jj7",
+   "i": 2,
+   "t": 24.5,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "tipo_detector": "disolvencia",
+   "cos_AB": 0.9291,
+   "mezcla": 0.9568,
+   "puntaje": 0.0277
+  },
+  {
+   "ref": "R68-jj7",
+   "i": 3,
+   "t": 26.53,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "tipo_detector": "disolvencia",
+   "cos_AB": 0.8819,
+   "mezcla": 0.9165,
+   "puntaje": 0.0346
+  }
+ ],
+ "overlays": [
+  {
+   "ref": "R68-jj1",
+   "i": 0,
+   "texto": "NATURE'S BOUNT Ginkgo Biloba",
+   "verdad": "no_edicion",
+   "zs": "imagen",
+   "pun": {
+    "edicion": -0.029,
+    "imagen": 0.044,
+    "subtitulo": -0.048
+   }
+  },
+  {
+   "ref": "R68-jj1",
+   "i": 1,
+   "texto": "PHARMATON",
+   "verdad": "no_edicion",
+   "zs": "imagen",
+   "pun": {
+    "edicion": -0.034,
+    "imagen": 0.056,
+    "subtitulo": -0.056
+   }
+  },
+  {
+   "ref": "R68-jj2",
+   "i": 0,
+   "texto": "12Piezas",
+   "verdad": "no_edicion",
+   "zs": "edicion",
+   "pun": {
+    "edicion": 0.05,
+    "imagen": 0.003,
+    "subtitulo": 0.027
+   }
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 0,
+   "texto": "IELTINNITUSNO TIENECURA!",
+   "verdad": "edicion",
+   "zs": "edicion",
+   "pun": {
+    "edicion": 0.084,
+    "imagen": 0.014,
+    "subtitulo": 0.073
+   }
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 1,
+   "texto": "Vitamins",
+   "verdad": "no_edicion",
+   "zs": "imagen",
+   "pun": {
+    "edicion": -0.004,
+    "imagen": 0.065,
+    "subtitulo": -0.019
+   }
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 2,
+   "texto": "Pharmaton",
+   "verdad": "no_edicion",
+   "zs": "imagen",
+   "pun": {
+    "edicion": -0.033,
+    "imagen": 0.057,
+    "subtitulo": -0.049
+   }
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 3,
+   "texto": "TintlesSound Therapy App",
+   "verdad": "no_edicion",
+   "zs": "subtitulo",
+   "pun": {
+    "edicion": 0.046,
+    "imagen": 0.007,
+    "subtitulo": 0.09
+   }
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 4,
+   "texto": "White / Noise / SOLO TAPAN EL RUIDO",
+   "verdad": "no_edicion",
+   "zs": "edicion",
+   "pun": {
+    "edicion": 0.05,
+    "imagen": -0.028,
+    "subtitulo": 0.029
+   }
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 5,
+   "texto": "AQUIES DONDE ENTRA / INIL",
+   "verdad": "no_edicion",
+   "zs": "subtitulo",
+   "pun": {
+    "edicion": 0.007,
+    "imagen": -0.008,
+    "subtitulo": 0.017
+   }
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 6,
+   "texto": "Dolordr",
+   "verdad": "no_edicion",
+   "zs": "imagen",
+   "pun": {
+    "edicion": 0.025,
+    "imagen": 0.05,
+    "subtitulo": -0.002
+   }
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 7,
+   "texto": "bylFlonivooso",
+   "verdad": "no_edicion",
+   "zs": "subtitulo",
+   "pun": {
+    "edicion": 0.019,
+    "imagen": 0.02,
+    "subtitulo": 0.042
+   }
+  },
+  {
+   "ref": "R68-jj4",
+   "i": 0,
+   "texto": "ANATOMYIN.POSTER",
+   "verdad": "no_edicion",
+   "zs": "imagen",
+   "pun": {
+    "edicion": -0.002,
+    "imagen": 0.084,
+    "subtitulo": 0.017
+   }
+  },
+  {
+   "ref": "R68-jj4",
+   "i": 1,
+   "texto": "CUANDO COMIENZAS A USAR LOSPARCHES TRANSDERMICOS Tinicalm",
+   "verdad": "no_edicion",
+   "zs": "subtitulo",
+   "pun": {
+    "edicion": 0.007,
+    "imagen": 0.019,
+    "subtitulo": 0.022
+   }
+  },
+  {
+   "ref": "R68-jj4",
+   "i": 2,
+   "texto": "TEENVIAMOSOTRASDOS COMPLETAMENTE GRATIS",
+   "verdad": "no_edicion",
+   "zs": "edicion",
+   "pun": {
+    "edicion": 0.037,
+    "imagen": 0.006,
+    "subtitulo": 0.016
+   }
+  },
+  {
+   "ref": "R68-jj6",
+   "i": 0,
+   "texto": "SENALES / ILTERADAS",
+   "verdad": "no_edicion",
+   "zs": "imagen",
+   "pun": {
+    "edicion": 0.019,
+    "imagen": 0.049,
+    "subtitulo": 0.008
+   }
+  },
+  {
+   "ref": "R68-jj6",
+   "i": 1,
+   "texto": "UNES / idos / temica",
+   "verdad": "no_edicion",
+   "zs": "subtitulo",
+   "pun": {
+    "edicion": 0.062,
+    "imagen": 0.064,
+    "subtitulo": 0.109
+   }
+  },
+  {
+   "ref": "R68-jj6",
+   "i": 2,
+   "texto": "CelulasDanadas",
+   "verdad": "edicion",
+   "zs": "imagen",
+   "pun": {
+    "edicion": -0.003,
+    "imagen": 0.035,
+    "subtitulo": 0.011
+   }
+  },
+  {
+   "ref": "R68-jj6",
+   "i": 3,
+   "texto": "CelulasReparadas",
+   "verdad": "edicion",
+   "zs": "imagen",
+   "pun": {
+    "edicion": 0.007,
+    "imagen": 0.024,
+    "subtitulo": -0.012
+   }
+  },
+  {
+   "ref": "R68-jj6",
+   "i": 4,
+   "texto": "veces",
+   "verdad": "no_edicion",
+   "zs": "subtitulo",
+   "pun": {
+    "edicion": 0.047,
+    "imagen": 0.032,
+    "subtitulo": 0.056
+   }
+  },
+  {
+   "ref": "R68-jj6",
+   "i": 5,
+   "texto": "CAUSAS-MECA",
+   "verdad": "no_edicion",
+   "zs": "imagen",
+   "pun": {
+    "edicion": 0.031,
+    "imagen": 0.036,
+    "subtitulo": 0.015
+   }
+  },
+  {
+   "ref": "R68-jj6",
+   "i": 6,
+   "texto": "CAUSAS COMUNES .Infeccienes / rdativo / Inflamacin sistemica",
+   "verdad": "no_edicion",
+   "zs": "imagen",
+   "pun": {
+    "edicion": -0.03,
+    "imagen": 0.014,
+    "subtitulo": 0.002
+   }
+  },
+  {
+   "ref": "R68-jj6",
+   "i": 7,
+   "texto": "PEROIDA IDITIVA zincantioxidanteclinico",
+   "verdad": "no_edicion",
+   "zs": "edicion",
+   "pun": {
+    "edicion": 0.033,
+    "imagen": 0.031,
+    "subtitulo": -0.002
+   }
+  },
+  {
+   "ref": "R68-jj6",
+   "i": 8,
+   "texto": "fRDIDA",
+   "verdad": "no_edicion",
+   "zs": "edicion",
+   "pun": {
+    "edicion": 0.036,
+    "imagen": 0.02,
+    "subtitulo": 0.033
+   }
+  },
+  {
+   "ref": "R68-jj7",
+   "i": 0,
+   "texto": "EarAnaton",
+   "verdad": "no_edicion",
+   "zs": "subtitulo",
+   "pun": {
+    "edicion": 0.004,
+    "imagen": -0.002,
+    "subtitulo": 0.028
+   }
+  },
+  {
+   "ref": "R68-jj7",
+   "i": 1,
+   "texto": "Tinicmi tinnitus",
+   "verdad": "no_edicion",
+   "zs": "edicion",
+   "pun": {
+    "edicion": 0.021,
+    "imagen": 0.01,
+    "subtitulo": 0.015
+   }
+  },
+  {
+   "ref": "R68-jj7",
+   "i": 2,
+   "texto": "byFloravance",
+   "verdad": "no_edicion",
+   "zs": "subtitulo",
+   "pun": {
+    "edicion": 0.051,
+    "imagen": 0.032,
+    "subtitulo": 0.068
+   }
+  }
+ ]
+}

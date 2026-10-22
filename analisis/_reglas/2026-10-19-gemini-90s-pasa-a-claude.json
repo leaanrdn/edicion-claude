@@ -1,0 +1,16 @@
+{
+  "fecha": "19-10",
+  "quien": "Leandro",
+  "cita": "no puedes estar tanto tiempo colgado flaco. revisa cual es el estandar de tiempo de respuesta de gemini, y simplemente si se pasa de 1:30 cambias a Claude",
+  "reglas_archivo": "reglas/SISTEMA-Y-PROTOCOLO.md",
+  "reglas_seccion": "## Gemini: tope de espera 1:30 → Claude (19-10)",
+  "reglas_texto": "⛔⛔ (19-10, Leandro — PISA «Gemini colgado → Gemma» del 12-10) Tiempo estándar de Gemini en `leer_frames.py` (su docstring, medido 24-09): Flash ~8 s por cuadro, hasta ~45 s con cola; Gemma ~30 s. TOPE: si una llamada a Gemini no contestó en **90 s** (1:30), se corta (`timeout 90 python scripts/verificar/leer_frames.py …` o `TaskStop`) y esos cuadros los mira CLAUDE (Read de las imágenes, achicadas a ~540 px) — no se reintenta ni se espera más, ni se pasa a Gemma. Lotes chicos (≤ 8 cuadros por llamada) para que 90 s alcancen. Origen: muestras de subtítulo H50/H53, 10 cuadros con Gemini colgado 10 min sin una línea. (Leandro 19-10: «no puedes estar tanto tiempo colgado flaco… si se pasa de 1:30 cambias a Claude»)",
+  "skills": ["edicion-aroll", "renovacion"],
+  "skill_texto": "(19-10, Leandro) `leer_frames` con Gemini: tope 90 s por llamada (`timeout 90`); si no contestó → los cuadros los mira Claude. Pisa «Gemini colgado → Gemma» (`reglas/SISTEMA-Y-PROTOCOLO.md` § Gemini: tope de espera).",
+  "recordatorio": "(19-10) Gemini en `leer_frames` > 90 s sin contestar → cortar (`timeout 90`) y los cuadros los mira CLAUDE (pisa «→ Gemma»); lotes ≤ 8 cuadros.",
+  "imprevisto": {
+    "sintoma": "`leer_frames.py` con Gemini sin una línea de salida 10 min (10 cuadros de muestras H50/H53)",
+    "causa": "Gemini colgado; la llamada no tiene tope de espera y el coordinador esperó el timeout de 600 s del Bash",
+    "accion": "`timeout 90` en toda llamada; pasado 1:30 los cuadros los mira Claude (regla 19-10). Pendiente HERRAMIENTA: tope 90 s dentro de leer_frames"
+  }
+}

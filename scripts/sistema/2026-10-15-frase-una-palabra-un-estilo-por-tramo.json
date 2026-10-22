@@ -1,0 +1,9 @@
+{"fecha": "15-10", "quien": "Leandro",
+ "cita": "EN versión FRASE te dije que es UNA PALABRA A LA VEZ. en cualquiera de las dos versiones, debe ser 1 estilo POR TRAMO.",
+ "reglas_archivo": "reglas/SUBS-CARTELES-OVERLAYS.md",
+ "reglas_seccion": "## Textos de 2 renglones y comentarios leídos (15-10)",
+ "reglas_texto": "⛔⛔ (15-10 noche, Leandro, 2.ª vez) Versión FRASE (URGENTE 6: el texto sigue la 1.ª frase hablada, no enumera claves) = UNA PALABRA A LA VEZ, nunca bloques de 1-3 palabras. Y UN ESTILO POR TRAMO en CUALQUIER versión: un tramo con palabras grandes NO tiene subtítulo en ninguna parte (ni antes, ni entre, ni después de los textos); un tramo con subtítulo no lleva palabra grande. Error 15-10: FRASE salió con «ESTAR DE NOCHE»/«SI YA ENTRASTE» y en ad4 la frase cubría 0-2,5 s de un tramo 0-4,65 (el resto con sub). Chequeo: `textos_renglones.py` en seco → la suma de ventanas del tramo = el tramo entero.",
+ "skills": ["edicion-aroll"],
+ "skill_texto": "(15-10, Leandro) Texto FRASE = UNA palabra a la vez; y UN estilo por TRAMO en cualquier versión: tramo con palabras grandes = sin subtítulo en todo el tramo. Ver reglas/SUBS-CARTELES-OVERLAYS.md.",
+ "recordatorio": "FRASE (URGENTE 6) = UNA palabra a la vez · UN estilo por TRAMO: si el tramo lleva palabras grandes, no hay subtítulo en NINGUNA parte de ese tramo (Leandro 15-10, 2.ª vez).",
+ "imprevisto": {"sintoma": "(Leandro) versión FRASE con bloques de 1-3 palabras y tramo mezclado (palabras grandes + subtítulo en el mismo tramo, ad4 0-4,65)", "causa": "se copió la medida de URGENTE 6 (1-3 palabras) en vez de la regla de casa y la frase terminaba antes que el tramo", "accion": "una palabra por texto, `sale: siguiente` en todas las del tramo; cubrir el tramo entero o dejarlo sólo con sub"}}

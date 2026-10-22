@@ -1,0 +1,172 @@
+[
+ {
+  "id": "c5-P01-GINKGO-HOJAS",
+  "titulo": "hojas reales de ginkgo sobre la mesa",
+  "para": "c5 [HOOK]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Vista cenital de hojas reales de ginkgo en forma de abanico, esparcidas sobre una mesa de madera clara, luz de ventana de día. Nadie en cuadro. no text.",
+  "veo": "Handheld POV. The camera drifts slowly over the scattered ginkgo leaves. No dialogue.",
+  "nota": "t12 plano 1 · 0,0-1,5 s · pantalla completa · VIDEO. En la ref es un POV cenital de una escoba esparciendo membrana gris; acá hojas de ginkgo REAL (nunca el 3D dorado). Subtítulo de una palabra en la ref = subtítulo estándar de la casa."
+ },
+ {
+  "id": "c5-P02-MELISA-RAMITA",
+  "titulo": "ramita de melisa sobre la mesada",
+  "para": "c5 [HOOK]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Primer plano de una ramita de melisa con hojas verdes y florcitas blancas sobre la mesada de una cocina, luz de día de ventana, fondo desenfocado. Nadie en cuadro. no text.",
+  "veo": "Static camera. A soft breeze moves the melisa leaves slightly. No dialogue.",
+  "nota": "t12 plano 2 · 1,5-2,97 s · pantalla completa · VIDEO. En la ref: close-up de un rodillo aplicando membrana (sin manos); acá la melisa."
+ },
+ {
+  "id": "c5-P03-FRASCO-MESA",
+  "titulo": "frasco de gotero Mentra de frente sobre la mesa",
+  "para": "c5 [HOOK + DOLOR]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Frasco de gotero Mentra de frente sobre una mesa de madera junto a la ventana de un living, llena medio cuadro, de día, ventana desenfocada al fondo. Primer plano a la altura del frasco.",
+  "veo": "Static camera, the Mentra dropper bottle stays still; the window light shifts slightly. No dialogue.",
+  "nota": "t12 plano 3 · 2,97-6,03 s · pantalla completa · VIDEO. La ref muestra el balde del producto de frente en una terraza (el balde llena el cuadro); acá el frasco Mentra puertas adentro. Dura 3 s: un solo clip."
+ },
+ {
+  "id": "c5-P03b-OIDO-ZUMBIDO",
+  "titulo": "render 3d: el oído con ondas rojas que no paran",
+  "para": "c5 [HOOK + DOLOR]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3D de una cabeza humana de perfil, translúcida, con el oído interno resaltado en rojo y ondas rojas que salen sin parar, fondo oscuro liso. Nadie más en cuadro. no text.",
+  "veo": "Slow push-in. The red ear pulses and rings of sound waves ripple outward. No dialogue.",
+  "nota": "t12 plano 3 (clip extra para cubrir «si probaste uno solo… el zumbido sigue ahí») · 2,97-6,03 s · pantalla completa · VIDEO. Va después de P03; nuestro guión es más largo que el de la ref."
+ },
+ {
+  "id": "c5-P04-FRASCO-GRANDE",
+  "titulo": "placa: el frasco Mentra llena el cuadro",
+  "para": "c5 [SEMILLA DE CONSECUENCIA + PRODUCTO]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Frasco de gotero Mentra de frente muy cerca de la cámara, ocupa casi todo el cuadro, sobre una mesada de cocina, luz de día, fondo desenfocado. Primer plano.",
+  "veo": "Static camera. The Mentra dropper bottle stays still, light shifts slightly. No dialogue.",
+  "nota": "t12 plano 4 · 6,03-9,27 s · pantalla completa · VIDEO. En la ref es una placa: el balde llena el cuadro y encima aparece ese mismo balde chico (zoom en edición). Acá: el frasco grande; en edición se superpone el frasco chico centrado arriba. Dura 3,2 s."
+ },
+ {
+  "id": "c5-P04b-ESPIRAL-SE-INSTALA",
+  "titulo": "render 3d: la espiral del pitido que crece",
+  "para": "c5 [SEMILLA DE CONSECUENCIA + PRODUCTO]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3D de un primer plano del oído interno translúcido con una espiral naranja luminosa que va creciendo y ocupando más espacio, fondo oscuro liso. Nadie más en cuadro. no text.",
+  "veo": "Slow push-in. The orange spiral slowly grows and fills more of the inner ear. No dialogue.",
+  "nota": "t12 plano 4 (clip extra para «cuanto más lo dejás, más se instala») · 6,03-9,27 s · pantalla completa · VIDEO. Va antes de P04 en la lectura del guión."
+ },
+ {
+  "id": "c5-P05-MANOS-FRASCO",
+  "titulo": "manos de mujer con el frasco Mentra",
+  "para": "c5 [SEMILLA DE CONSECUENCIA + PRODUCTO]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up manos de mujer de pie sosteniendo un frasco de gotero Mentra frente a ella, el frasco llena medio cuadro; no mira a cámara, sólo las manos en cuadro. Cocina de día.",
+  "veo": "Static camera. The hands turn the Mentra dropper bottle slightly toward the light. No dialogue.",
+  "nota": "t12 plano 5 · 9,27-11,47 s · pantalla completa · VIDEO. En la ref: hombre con guante lleva el balde (manos y balde). Acá las manos con el frasco."
+ },
+ {
+  "id": "c5-P05b-SANGRE-OIDO",
+  "titulo": "render 3d: la sangre fluye hacia el oído (ginkgo) y calma (melisa)",
+  "para": "c5 [SEMILLA DE CONSECUENCIA + PRODUCTO]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3D de capilares y vasos translúcidos con sangre roja que fluye hacia el oído interno, brillo cálido que se vuelve verde suave al llegar, fondo oscuro liso. Nadie más en cuadro. no text.",
+  "veo": "Slow push-in. Red blood flows along the vessels toward the ear and a soft green glow spreads. No dialogue.",
+  "nota": "t12 plano 5 (clip extra para «el riego que el ginkgo le da al oído y la calma de la melisa») · 9,27-11,47 s · pantalla completa · VIDEO."
+ },
+ {
+  "id": "c5-P06-MUJER-ETIQUETA",
+  "titulo": "mujer de perfil lee el frasco en la cocina",
+  "para": "c5 [PRODUCTO]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 45 años, de pie en una cocina de día, de perfil, mira el frasco de gotero Mentra que sostiene en la mano; no mira a cámara, serena. Plano medio.",
+  "veo": "Static camera. She looks closely at the Mentra dropper bottle in her hand and nods slightly. No dialogue.",
+  "nota": "t12 plano 6 · 11,47-13,2 s · pantalla completa · VIDEO. En la ref: hombre ~30 de pie de perfil aplicando con rodillo. Persona distinta en cada plano."
+ },
+ {
+  "id": "c5-P06b-NUTRIENTES-3D",
+  "titulo": "render 3d: gota dorada con partículas de nutrientes",
+  "para": "c5 [PRODUCTO]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3D de una gota dorada translúcida suspendida, con cinco partículas de colores distintos girando adentro, fondo oscuro liso con brillo cálido. Nadie en cuadro. no text.",
+  "veo": "Slow push-in. The golden drop rotates slowly while the colored particles orbit inside. No dialogue.",
+  "nota": "t12 plano 6 (clip extra para «la B6, la B9, la B12, la vitamina C y el selenio») · 11,47-13,2 s · pantalla completa · VIDEO."
+ },
+ {
+  "id": "c5-P07-MUJER-PERFIL",
+  "titulo": "mujer de pie de perfil, frasco en la mano",
+  "para": "c5 [PRODUCTO]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 42 años, de pie en un living de día, de perfil, sostiene un frasco de gotero Mentra a la altura del pecho; no mira a cámara, tranquila. Plano medio, luz de ventana.",
+  "veo": "Static camera. She holds the Mentra dropper bottle and breathes out, relaxing her shoulders. No dialogue.",
+  "nota": "t12 plano 7 (primera mitad) · 13,2-15,3 s · pantalla completa · VIDEO. En la ref: mujer 40 años de pie de perfil rodillando una terraza con el balde al lado. Persona distinta de P06 (otra edad, otro cuarto)."
+ },
+ {
+  "id": "c5-P07b-SUBLINGUAL-3D",
+  "titulo": "3D sublingual: las gotas se absorben debajo de la lengua",
+  "para": "c5 [PRODUCTO]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3D de corte de la boca: gotas rosas que se absorben debajo de la lengua y pasan a los vasos de sangre, fondo oscuro liso. Nadie más en cuadro. no text.",
+  "veo": "Slow push-in. The pink drops are absorbed under the tongue and flow into the blood vessels. No dialogue.",
+  "nota": "t12 plano 7 (segunda mitad, para «gotas debajo de la lengua que entran directo a la sangre») · 15,3-17,43 s · pantalla completa · VIDEO. O DEL BANCO sublingual/. La pipeta NUNCA entra a la boca."
+ },
+ {
+  "id": "c5-P08-HOMBRE-MANANA",
+  "titulo": "hombre de perfil con el frasco, por la mañana",
+  "para": "c5 [PRODUCTO + PRUEBA SOCIAL]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 45 años, con gorra, de pie en una cocina de mañana con luz de ventana, de perfil, sostiene el frasco de gotero Mentra; no mira a cámara, serio. Plano medio.",
+  "veo": "Static camera. He looks at the Mentra dropper bottle and puts it on the counter. No dialogue.",
+  "nota": "t12 plano 8 · 17,43-19,73 s · pantalla completa · VIDEO. En la ref: hombre con gorra y mameluco rodillando una terraza. Para «quince gotas a la mañana, quince a la noche»."
+ },
+ {
+  "id": "c5-P09-MUJER-ALIVIADA",
+  "titulo": "mujer mayor sentada, aliviada",
+  "para": "c5 [PRODUCTO + PRUEBA SOCIAL]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 60 años, sentada en un sillón del living de día con una taza, de perfil, no mira a cámara, aliviada y sonriente. Plano medio, luz de ventana.",
+  "veo": "Static camera. She smiles softly and takes a sip from the cup. No dialogue.",
+  "nota": "t12 plano 9 · 19,73-21,3 s · pantalla completa · VIDEO. En la ref: hombre joven de perfil rodillando una chapa. Para «ya lo usan más de 5.000 personas en Argentina»."
+ },
+ {
+  "id": "c5-P10-MANOS-OIDO",
+  "titulo": "manos de mujer que se tapan el oído en la cama",
+  "para": "c5 [OFERTA 1/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Close-up manos de mujer sentada en el borde de la cama de día que se tapan el oído; no mira a cámara, sólo las manos en cuadro, agobiada.",
+  "veo": "Static camera. The hands press against the ear and then slowly drop. No dialogue.",
+  "nota": "t12 plano 10 · 21,3-22,73 s · pantalla completa · VIDEO. En la ref: close-up de manos con un cepillo aplicando membrana. Para «si no hacés nada, mañana te levantás con el mismo pitido»."
+ },
+ {
+  "id": "c5-P11-DOS-FRASCOS",
+  "titulo": "dos frascos Mentra sobre la mesa de madera",
+  "para": "c5 [OFERTA 1/2]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Dos frascos de gotero Mentra juntos, de frente, sobre una mesa de madera rústica de un taller luminoso de día, llenan medio cuadro. Primer plano a la altura de los frascos.",
+  "veo": "Static camera, the two Mentra dropper bottles stay still. No dialogue.",
+  "nota": "t12 plano 11 · 22,73-25,53 s · pantalla completa · VIDEO. En la ref: el balde sobre un banco de taller con herramientas (placa de producto; la ref lo anima con un cartel). Para «60 días de garantía y el segundo frasco gratis a la puerta»."
+ },
+ {
+  "id": "c5-P12-HOMBRE-PAQUETE",
+  "titulo": "hombre recibe el paquete en la puerta de casa",
+  "para": "c5 [OFERTA 2/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 45 años, de pie en la puerta de su casa de día, de perfil, recibe una caja de cartón; no mira a cámara, contento. Plano medio.",
+  "veo": "Static camera. He takes the cardboard box and smiles. No dialogue.",
+  "nota": "t12 plano 12 · 25,53-29,28 s · pantalla completa · VIDEO. En la ref: hombre rodillando una pared con el balde al lado. Para «tocá acá abajo: dos por uno y envío gratis». La ref no trae endcard: el último plano es éste."
+ }
+]

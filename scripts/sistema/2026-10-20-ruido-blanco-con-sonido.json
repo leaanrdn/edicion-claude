@@ -1,0 +1,8 @@
+{"fecha": "20-10", "quien": "Leandro",
+ "cita": "a todo clip b-roll de ruido blanco, le debes poner el sonido de ruido blanco de la carpeta sonidos.",
+ "reglas_archivo": "reglas/TRANSICIONES-RITMO-SONIDO.md",
+ "reglas_seccion": "## Sonido sobre el b-roll: tinnitus y ambiente (Leandro 08-10)",
+ "reglas_texto": "(20-10, Leandro, H59 ad5) TODO b-roll que muestra RUIDO BLANCO (parlante/máquina/app de ruido blanco encendida) suena con el sonido de ruido blanco de la casa: `SONIDOS/ruido blanco/Ruido Blanco Lluvia.mp3`, durante TODO el clip, con fade de entrada/salida y bajo la voz (nivel: ver la línea de abajo cuando Leandro lo fije). Pisa al «ambiente sutil» (audio propio de Veo) si ese clip cae en la ventana 0:12-0:20. Hoy `sonido_broll.py` no lo hace solo: el editor lo pone como sonido suelto de la pieza y lo declara en el informe.",
+ "skills": ["edicion-aroll"],
+ "skill_texto": "B-roll de RUIDO BLANCO → suena con `SONIDOS/ruido blanco/Ruido Blanco Lluvia.mp3` todo el clip, bajo la voz — Leandro 20-10.",
+ "recordatorio": "(20-10) Todo b-roll de RUIDO BLANCO suena con `SONIDOS/ruido blanco/Ruido Blanco Lluvia.mp3` todo el clip, bajo la voz → reglas/TRANSICIONES-RITMO-SONIDO.md § Sonido sobre el b-roll."}

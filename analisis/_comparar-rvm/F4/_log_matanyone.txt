@@ -1,0 +1,9 @@
+Using cache found in C:\Users\user\Downloads\EdicionClaude\.venv-matanyone\modelos\hub\PeterL1n_RobustVideoMatting_master
+  placa de fondo: 30 muestras · desvío 2.6 · elegible 58 % del cuadro
+  - objeto x338-408 y1058-1125 (0.4 % del cuadro, 0 % de borde): pegado a la persona pero lejos de las muñecas (fondo)
+máscara del cuadro 0: 41.9 % del cuadro
+alfa -> C:\Users\user\Downloads\EdicionClaude\analisis\_comparar-rvm\F4\tramo_alfa.mp4  (180 cuadros, 61 s, 1 reanclas por lo que entra)
+180 cuadros (medido a 360x640)
+OK: nada entra ni sale del recorte
+frente -> C:\Users\user\Downloads\EdicionClaude\analisis\_comparar-rvm\F4\tramo_frente.mp4  (usar ESTE video con la alfa: el borde no trae color del fondo)
+OK: recorte estable, persona y objeto en mano enteros

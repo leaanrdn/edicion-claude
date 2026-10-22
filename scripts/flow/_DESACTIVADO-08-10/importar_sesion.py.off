@@ -1,0 +1,138 @@
+# -*- coding: utf-8 -*-
+"""Pasa la sesión de Google que Leandro YA tiene en su Chrome al perfil del robot de Flow, sin iniciar sesión.
+
+Por qué (04-10): Leandro no puede iniciar sesión directamente en otro navegador (Google lo bloquea o pide
+verificaciones), así que la cuenta se MIGRA desde su Chrome de siempre. Dos caminos:
+
+    python scripts/flow/importar_sesion.py --listar
+        perfiles de Chrome con la cuenta de cada uno (de `Local State`)
+
+    python scripts/flow/importar_sesion.py --perfil "Profile 3"
+        COPIA ese perfil (+ `Local State`, que tiene la clave de las cookies) a ~/.flow_perfil.
+        ⛔ Chrome tiene que estar CERRADO (si no, las cookies están bloqueadas).
+        ⛔⛔ MEDIDO 05-10 (Profile 19, aelabs7015): NO SIRVE. Las cookies son `v20` (cifrado ligado a la carpeta
+        original de Chrome): en la copia ni Playwright ni el Chrome real las leen (3 de 29), y Google pide
+        «Demuestra que eres tú» + reCAPTCHA. CAMINO QUE VA: Leandro inicia sesión UNA vez a mano en la ventana
+        del robot (Chrome real, `--user-data-dir=~/.flow_perfil`, SIN `--remote-debugging-port`); después
+        `login.py --verificar` con Python312 (el `python` del PATH no tiene Playwright).
+
+    python scripts/flow/importar_sesion.py --cookies <archivo.json|.txt> [--camoufox]
+        importa cookies exportadas con una extensión («Get cookies.txt LOCALLY» u otra que dé JSON) desde
+        Chrome con la sesión abierta en labs.google. Sirve también para camoufox. El archivo tiene la sesión:
+        borrarlo después (el script lo dice).
+
+Al final verifica (`tiene_sesion`) y dice si quedó. Después: `login.py --verificar`.
+"""
+import argparse
+import json
+import shutil
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _comun import PERFIL_CHROME, URL_FLOW, abrir, pagina, tiene_sesion  # noqa: E402
+
+USER_DATA = Path.home() / r"AppData\Local\Google\Chrome\User Data"
+# lo que no hace falta copiar (pesado o regenerable)
+SALTEAR = {"Cache", "Code Cache", "GPUCache", "Service Worker", "DawnCache", "DawnGraphiteCache",
+           "DawnWebGPUCache", "GrShaderCache", "ShaderCache", "Media Cache", "File System", "IndexedDB",
+           "optimization_guide_model_store", "VideoDecodeStats", "blob_storage"}
+
+
+def listar():
+    ls = json.loads((USER_DATA / "Local State").read_text(encoding="utf-8"))
+    cache = (ls.get("profile") or {}).get("info_cache") or {}
+    for carpeta, info in sorted(cache.items()):
+        print(f"  {carpeta:12}  {info.get('user_name') or '(sin cuenta)':40}  {info.get('name', '')}")
+
+
+def chrome_abierto():
+    import subprocess
+    # tasklist en Windows en español responde en cp850, no UTF-8: con text=True a secas stdout quedaba None (05-10)
+    r = subprocess.run(["tasklist", "/FI", "IMAGENAME eq chrome.exe"], capture_output=True,
+                       text=True, encoding="cp850", errors="replace")
+    return "chrome.exe" in (r.stdout or "")
+
+
+def copiar_perfil(nombre):
+    src = USER_DATA / nombre
+    if not src.is_dir():
+        sys.exit(f"!! no existe el perfil «{nombre}» — ver --listar")
+    if chrome_abierto():
+        sys.exit("!! Chrome está ABIERTO: cerralo del todo (también el ícono de la bandeja) y repetí")
+    if PERFIL_CHROME.exists():
+        bak = PERFIL_CHROME.with_name(PERFIL_CHROME.name + "_viejo")
+        shutil.rmtree(bak, ignore_errors=True)
+        PERFIL_CHROME.rename(bak)
+        print(f"~ el perfil anterior del robot quedó en {bak}")
+    PERFIL_CHROME.mkdir(parents=True)
+    shutil.copy2(USER_DATA / "Local State", PERFIL_CHROME / "Local State")
+    shutil.copytree(src, PERFIL_CHROME / "Default", ignore=lambda d, fs: [f for f in fs if f in SALTEAR])
+    print(f"~ copiado «{nombre}» → {PERFIL_CHROME}\\Default")
+
+
+def leer_cookies(archivo):
+    txt = Path(archivo).read_text(encoding="utf-8")
+    out = []
+    if txt.lstrip().startswith("["):
+        for c in json.loads(txt):
+            d = {"name": c["name"], "value": c["value"], "domain": c["domain"], "path": c.get("path", "/"),
+                 "secure": bool(c.get("secure", True)), "httpOnly": bool(c.get("httpOnly", False))}
+            exp = c.get("expirationDate") or c.get("expires")
+            if exp and exp > 0:
+                d["expires"] = float(exp)
+            ss = str(c.get("sameSite", "")).lower()
+            d["sameSite"] = {"strict": "Strict", "lax": "Lax", "no_restriction": "None", "none": "None"}.get(ss, "Lax")
+            out.append(d)
+        return out
+    for linea in txt.splitlines():                          # formato Netscape cookies.txt
+        if not linea.strip() or (linea.startswith("#") and not linea.startswith("#HttpOnly_")):
+            continue
+        partes = linea.split("\t")
+        if len(partes) < 7:
+            continue
+        dom, _, path, sec, exp, name, value = partes[:7]
+        http_only = dom.startswith("#HttpOnly_")
+        dom = dom.replace("#HttpOnly_", "")
+        d = {"name": name, "value": value.strip(), "domain": dom, "path": path,
+             "secure": sec.upper() == "TRUE", "httpOnly": http_only, "sameSite": "Lax"}
+        if exp.isdigit() and int(exp) > 0:
+            d["expires"] = float(exp)
+        out.append(d)
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    g = ap.add_mutually_exclusive_group(required=True)
+    g.add_argument("--listar", action="store_true")
+    g.add_argument("--perfil")
+    g.add_argument("--cookies")
+    ap.add_argument("--camoufox", action="store_true", help="sólo con --cookies")
+    a = ap.parse_args()
+
+    if a.listar:
+        return listar()
+    if a.perfil:
+        copiar_perfil(a.perfil)
+    c = abrir(camoufox=bool(a.cookies and a.camoufox))
+    try:
+        if a.cookies:
+            cookies = [x for x in leer_cookies(a.cookies) if "google" in x["domain"]]
+            c.ctx.add_cookies(cookies)
+            print(f"~ {len(cookies)} cookies de Google importadas")
+        p = pagina(c.ctx)
+        p.goto(URL_FLOW, wait_until="domcontentloaded")
+        p.wait_for_timeout(6000)
+        ok = tiene_sesion(c.ctx)
+    finally:
+        c.cerrar()
+    print("SESIÓN OK — el robot ya puede usar Flow" if ok else
+          "!! NO quedó la sesión: probar el otro camino (--perfil ↔ --cookies)")
+    if a.cookies:
+        print(f"⚠ borrá {a.cookies}: tiene tu sesión de Google")
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main() or 0)

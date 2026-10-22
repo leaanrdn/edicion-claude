@@ -1,0 +1,8 @@
+{"fecha": "20-10", "quien": "Leandro",
+ "cita": "(si un mismo clip cubre «pitido» y «ruido blanco» suenan los dos apilados) no se ponen a la vez. los sonidos se ponen en una pausa, o b-roll",
+ "reglas_archivo": "reglas/TRANSICIONES-RITMO-SONIDO.md",
+ "reglas_seccion": "## Sonido sobre el b-roll: tinnitus y ambiente (Leandro 08-10)",
+ "reglas_texto": "(20-10, Leandro) Los SONIDOS sobre el video (tono del pitido, ruido blanco, ambiente) NUNCA suenan a la vez: cada uno va en SU b-roll o en una PAUSA de la voz. Si un mismo clip califica para dos, suena el que coincide con lo que se VE (una fuente de ruido → el ruido blanco de su tipo; si no, el tono), y el otro pasa al b-roll siguiente que le corresponda o a una pausa; si no hay lugar, se omite y se avisa en el log.",
+ "skills": ["edicion-aroll"],
+ "skill_texto": "Sonidos (tono, ruido blanco, ambiente) NUNCA a la vez: uno por b-roll o en una pausa — Leandro 20-10.",
+ "recordatorio": "(20-10) Sonidos sobre el video (tono, ruido blanco, ambiente) NUNCA a la vez: cada uno en su b-roll o en una pausa → reglas/TRANSICIONES-RITMO-SONIDO.md."}

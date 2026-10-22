@@ -1,0 +1,40 @@
+{
+ "etapa": "B3",
+ "candidato": "pyscenedetect_adaptive",
+ "fecha": "2026-10-14",
+ "puntaje": 0.974,
+ "metrica": "F1 de cortes (±0,25 s) sobre R68 jj1-7",
+ "sentido": "mayor",
+ "n": 19,
+ "detalle": {
+  "cortes_R": "19/20",
+  "cortes_P": "19/19",
+  "recall": 0.95,
+  "precision": 1.0,
+  "transiciones_R": "0/0",
+  "transiciones_P": "0/0",
+  "transiciones_con_corte_cerca": "0/0",
+  "por_ref": {
+   "R68-jj1": {
+    "cortes_R": "19/20",
+    "cortes_P": "19/19",
+    "trans_R": "0/0",
+    "trans_P": "0/0"
+   }
+  },
+  "config": "AdaptiveDetector() por defecto (adaptive_threshold 3.0, min_scene_len 15)"
+ },
+ "s_por_fila": 2.676,
+ "segundos_total": 2.7,
+ "segundos_carga": 0.0,
+ "version": {
+  "python": "3.12.8",
+  "scenedetect": "0.7.2",
+  "cv2": "4.10.0"
+ },
+ "estado": "ok",
+ "comando": "python.exe scripts/analisis/bench_adaptadores.py pyscenedetect_adaptive B3 --n 2",
+ "vram_pico_gb": 0.0,
+ "rss_proceso_pico_gb": 0.14,
+ "gb_disco": 0.0
+}

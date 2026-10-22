@@ -1,0 +1,824 @@
+{
+ "ref": "R70-G2",
+ "eventos": [
+  {
+   "t": 0.0,
+   "tipo": "insert_entra",
+   "que": "persona_muda insert · sentado · frente · no mira a cámara · hombre",
+   "donde": "x22-74 % y58-100 %",
+   "t_fin": 2.67,
+   "orden": 1,
+   "guion": {
+    "palabra": "En",
+    "dt": -8.62,
+    "idx_palabra": 0,
+    "frase": "En las noches esos pitidos se hacían más fuertes y no me dejaban dormir.",
+    "parte": "hook",
+    "en_silencio": true
+   },
+   "guion_fin": {
+    "palabra": "En",
+    "dt": -5.95,
+    "idx_palabra": 0,
+    "frase": "En las noches esos pitidos se hacían más fuertes y no me dejaban dormir.",
+    "parte": "hook",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 0.0,
+   "tipo": "musica_entra",
+   "que": "musica (entrada no medida: se asume desde el inicio)",
+   "donde": null,
+   "orden": 2,
+   "guion": {
+    "palabra": "En",
+    "dt": -8.62,
+    "idx_palabra": 0,
+    "frase": "En las noches esos pitidos se hacían más fuertes y no me dejaban dormir.",
+    "parte": "hook",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 2.67,
+   "tipo": "salida",
+   "que": "salida seco",
+   "donde": null,
+   "orden": 3,
+   "guion": {
+    "palabra": "En",
+    "dt": -5.95,
+    "idx_palabra": 0,
+    "frase": "En las noches esos pitidos se hacían más fuertes y no me dejaban dormir.",
+    "parte": "hook",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 2.67,
+   "tipo": "insert_entra",
+   "que": "persona_muda insert · sentado · no mira a cámara [apertura seco]",
+   "donde": "x22-74 % y59-100 %",
+   "t_fin": 4.0,
+   "orden": 4,
+   "guion": {
+    "palabra": "En",
+    "dt": -5.95,
+    "idx_palabra": 0,
+    "frase": "En las noches esos pitidos se hacían más fuertes y no me dejaban dormir.",
+    "parte": "hook",
+    "en_silencio": true
+   },
+   "guion_fin": {
+    "palabra": "En",
+    "dt": -4.62,
+    "idx_palabra": 0,
+    "frase": "En las noches esos pitidos se hacían más fuertes y no me dejaban dormir.",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 4.0,
+   "tipo": "salida",
+   "que": "salida seco",
+   "donde": null,
+   "orden": 5,
+   "guion": {
+    "palabra": "En",
+    "dt": -4.62,
+    "idx_palabra": 0,
+    "frase": "En las noches esos pitidos se hacían más fuertes y no me dejaban dormir.",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 4.0,
+   "tipo": "insert_entra",
+   "que": "persona_muda insert · de pie · no mira a cámara [apertura seco]",
+   "donde": "x22-74 % y58-100 %",
+   "t_fin": 5.33,
+   "orden": 6,
+   "guion": {
+    "palabra": "En",
+    "dt": -4.62,
+    "idx_palabra": 0,
+    "frase": "En las noches esos pitidos se hacían más fuertes y no me dejaban dormir.",
+    "parte": "cuerpo",
+    "en_silencio": true
+   },
+   "guion_fin": {
+    "palabra": "En",
+    "dt": -3.29,
+    "idx_palabra": 0,
+    "frase": "En las noches esos pitidos se hacían más fuertes y no me dejaban dormir.",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 5.33,
+   "tipo": "insert_sale",
+   "que": "persona_muda insert · de pie · no mira a cámara [salida seco]",
+   "donde": "x22-74 % y58-100 %",
+   "orden": 7,
+   "guion": {
+    "palabra": "En",
+    "dt": -3.29,
+    "idx_palabra": 0,
+    "frase": "En las noches esos pitidos se hacían más fuertes y no me dejaban dormir.",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 5.33,
+   "tipo": "salida",
+   "que": "salida seco",
+   "donde": null,
+   "orden": 8,
+   "guion": {
+    "palabra": "En",
+    "dt": -3.29,
+    "idx_palabra": 0,
+    "frase": "En las noches esos pitidos se hacían más fuertes y no me dejaban dormir.",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 5.33,
+   "tipo": "apertura",
+   "que": "apertura seco",
+   "donde": null,
+   "orden": 9,
+   "guion": {
+    "palabra": "En",
+    "dt": -3.29,
+    "idx_palabra": 0,
+    "frase": "En las noches esos pitidos se hacían más fuertes y no me dejaban dormir.",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 5.33,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — persona_muda full · acostado · no mira a cámara · mujer",
+   "donde": null,
+   "t_fin": 6.67,
+   "orden": 10,
+   "guion": {
+    "palabra": "En",
+    "dt": -3.29,
+    "idx_palabra": 0,
+    "frase": "En las noches esos pitidos se hacían más fuertes y no me dejaban dormir.",
+    "parte": "cuerpo",
+    "en_silencio": true
+   },
+   "guion_fin": {
+    "palabra": "En",
+    "dt": -1.95,
+    "idx_palabra": 0,
+    "frase": "En las noches esos pitidos se hacían más fuertes y no me dejaban dormir.",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 6.67,
+   "tipo": "salida",
+   "que": "salida seco",
+   "donde": null,
+   "orden": 11,
+   "guion": {
+    "palabra": "En",
+    "dt": -1.95,
+    "idx_palabra": 0,
+    "frase": "En las noches esos pitidos se hacían más fuertes y no me dejaban dormir.",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 6.67,
+   "tipo": "insert_entra",
+   "que": "persona_muda insert · acostado · no mira a cámara [apertura seco]",
+   "donde": "x24-74 % y57-100 %",
+   "t_fin": 8.47,
+   "orden": 12,
+   "guion": {
+    "palabra": "En",
+    "dt": -1.95,
+    "idx_palabra": 0,
+    "frase": "En las noches esos pitidos se hacían más fuertes y no me dejaban dormir.",
+    "parte": "cuerpo",
+    "en_silencio": true
+   },
+   "guion_fin": {
+    "palabra": "En",
+    "dt": -0.15,
+    "idx_palabra": 0,
+    "frase": "En las noches esos pitidos se hacían más fuertes y no me dejaban dormir.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 8.47,
+   "tipo": "salida",
+   "que": "salida seco",
+   "donde": null,
+   "orden": 13,
+   "guion": {
+    "palabra": "En",
+    "dt": -0.15,
+    "idx_palabra": 0,
+    "frase": "En las noches esos pitidos se hacían más fuertes y no me dejaban dormir.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 8.47,
+   "tipo": "insert_entra",
+   "que": "selfie insert · acostado · frente · mira a cámara · hombre [apertura seco]",
+   "donde": "x4-72 % y22-84 %",
+   "t_fin": 11.9,
+   "orden": 14,
+   "guion": {
+    "palabra": "En",
+    "dt": -0.15,
+    "idx_palabra": 0,
+    "frase": "En las noches esos pitidos se hacían más fuertes y no me dejaban dormir.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "noches",
+    "dt": 2.58,
+    "idx_palabra": 2,
+    "frase": "En las noches esos pitidos se hacían más fuertes y no me dejaban dormir.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 11.9,
+   "tipo": "insert_sale",
+   "que": "selfie insert · acostado · frente · mira a cámara · hombre [salida seco]",
+   "donde": "x4-72 % y22-84 %",
+   "orden": 15,
+   "guion": {
+    "palabra": "noches",
+    "dt": 2.58,
+    "idx_palabra": 2,
+    "frase": "En las noches esos pitidos se hacían más fuertes y no me dejaban dormir.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 11.9,
+   "tipo": "salida",
+   "que": "salida seco",
+   "donde": null,
+   "orden": 16,
+   "guion": {
+    "palabra": "noches",
+    "dt": 2.58,
+    "idx_palabra": 2,
+    "frase": "En las noches esos pitidos se hacían más fuertes y no me dejaban dormir.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 11.9,
+   "tipo": "apertura",
+   "que": "apertura seco",
+   "donde": null,
+   "orden": 17,
+   "guion": {
+    "palabra": "noches",
+    "dt": 2.58,
+    "idx_palabra": 2,
+    "frase": "En las noches esos pitidos se hacían más fuertes y no me dejaban dormir.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 11.9,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — selfie full · sentado · frente · mira a cámara · hombre",
+   "donde": null,
+   "t_fin": 15.07,
+   "orden": 18,
+   "guion": {
+    "palabra": "noches",
+    "dt": 2.58,
+    "idx_palabra": 2,
+    "frase": "En las noches esos pitidos se hacían más fuertes y no me dejaban dormir.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "noches",
+    "dt": 5.75,
+    "idx_palabra": 2,
+    "frase": "En las noches esos pitidos se hacían más fuertes y no me dejaban dormir.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 12,
+   "tipo": "forma_entra",
+   "que": "circulo",
+   "donde": null,
+   "t_fin": 14.0,
+   "orden": 19,
+   "guion": {
+    "palabra": "noches",
+    "dt": 2.68,
+    "idx_palabra": 2,
+    "frase": "En las noches esos pitidos se hacían más fuertes y no me dejaban dormir.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "noches",
+    "dt": 4.68,
+    "idx_palabra": 2,
+    "frase": "En las noches esos pitidos se hacían más fuertes y no me dejaban dormir.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 14.0,
+   "tipo": "forma_sale",
+   "que": "circulo",
+   "donde": null,
+   "orden": 20,
+   "guion": {
+    "palabra": "noches",
+    "dt": 4.68,
+    "idx_palabra": 2,
+    "frase": "En las noches esos pitidos se hacían más fuertes y no me dejaban dormir.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 15.07,
+   "tipo": "salida",
+   "que": "salida seco",
+   "donde": null,
+   "orden": 21,
+   "guion": {
+    "palabra": "noches",
+    "dt": 5.75,
+    "idx_palabra": 2,
+    "frase": "En las noches esos pitidos se hacían más fuertes y no me dejaban dormir.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 15.07,
+   "tipo": "apertura",
+   "que": "apertura seco",
+   "donde": null,
+   "orden": 22,
+   "guion": {
+    "palabra": "noches",
+    "dt": 5.75,
+    "idx_palabra": 2,
+    "frase": "En las noches esos pitidos se hacían más fuertes y no me dejaban dormir.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 15.07,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — persona_muda full · acostado · perfil · no mira a cámara · hombre",
+   "donde": null,
+   "t_fin": 18.23,
+   "orden": 23,
+   "guion": {
+    "palabra": "noches",
+    "dt": 5.75,
+    "idx_palabra": 2,
+    "frase": "En las noches esos pitidos se hacían más fuertes y no me dejaban dormir.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "noches",
+    "dt": 8.91,
+    "idx_palabra": 2,
+    "frase": "En las noches esos pitidos se hacían más fuertes y no me dejaban dormir.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 18.23,
+   "tipo": "salida",
+   "que": "salida seco",
+   "donde": null,
+   "orden": 24,
+   "guion": {
+    "palabra": "noches",
+    "dt": 8.91,
+    "idx_palabra": 2,
+    "frase": "En las noches esos pitidos se hacían más fuertes y no me dejaban dormir.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 18.23,
+   "tipo": "insert_entra",
+   "que": "persona_muda insert · acostado · no mira a cámara [apertura seco]",
+   "donde": "x25-73 % y58-100 %",
+   "t_fin": 23.3,
+   "orden": 25,
+   "guion": {
+    "palabra": "noches",
+    "dt": 8.91,
+    "idx_palabra": 2,
+    "frase": "En las noches esos pitidos se hacían más fuertes y no me dejaban dormir.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "noches",
+    "dt": 13.98,
+    "idx_palabra": 2,
+    "frase": "En las noches esos pitidos se hacían más fuertes y no me dejaban dormir.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 23.3,
+   "tipo": "insert_sale",
+   "que": "persona_muda insert · acostado · no mira a cámara [salida seco]",
+   "donde": "x25-73 % y58-100 %",
+   "orden": 26,
+   "guion": {
+    "palabra": "noches",
+    "dt": 13.98,
+    "idx_palabra": 2,
+    "frase": "En las noches esos pitidos se hacían más fuertes y no me dejaban dormir.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 23.3,
+   "tipo": "salida",
+   "que": "salida seco",
+   "donde": null,
+   "orden": 27,
+   "guion": {
+    "palabra": "noches",
+    "dt": 13.98,
+    "idx_palabra": 2,
+    "frase": "En las noches esos pitidos se hacían más fuertes y no me dejaban dormir.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 23.3,
+   "tipo": "apertura",
+   "que": "apertura seco",
+   "donde": null,
+   "orden": 28,
+   "guion": {
+    "palabra": "noches",
+    "dt": 13.98,
+    "idx_palabra": 2,
+    "frase": "En las noches esos pitidos se hacían más fuertes y no me dejaban dormir.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 23.3,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — selfie full · de pie · frente · mira a cámara · hombre",
+   "donde": null,
+   "t_fin": 33.37,
+   "orden": 29,
+   "guion": {
+    "palabra": "noches",
+    "dt": 13.98,
+    "idx_palabra": 2,
+    "frase": "En las noches esos pitidos se hacían más fuertes y no me dejaban dormir.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "tuyos",
+    "dt": 0.09,
+    "idx_palabra": 45,
+    "frase": "Te dejo abajo el botón más información para que consigas los tuyos.",
+    "parte": "cta",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 33.37,
+   "tipo": "salida",
+   "que": "salida seco",
+   "donde": null,
+   "orden": 30,
+   "guion": {
+    "palabra": "tuyos",
+    "dt": 0.09,
+    "idx_palabra": 45,
+    "frase": "Te dejo abajo el botón más información para que consigas los tuyos.",
+    "parte": "cta",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 33.37,
+   "tipo": "apertura",
+   "que": "apertura seco",
+   "donde": null,
+   "orden": 31,
+   "guion": {
+    "palabra": "tuyos",
+    "dt": 0.09,
+    "idx_palabra": 45,
+    "frase": "Te dejo abajo el botón más información para que consigas los tuyos.",
+    "parte": "cta",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 33.37,
+   "tipo": "endcard_entra",
+   "que": "placa/endcard — placa gráfica",
+   "donde": null,
+   "t_fin": 37.83,
+   "orden": 32,
+   "guion": {
+    "palabra": "tuyos",
+    "dt": 0.09,
+    "idx_palabra": 45,
+    "frase": "Te dejo abajo el botón más información para que consigas los tuyos.",
+    "parte": "cta",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "tuyos",
+    "dt": 4.37,
+    "idx_palabra": 45,
+    "frase": "Te dejo abajo el botón más información para que consigas los tuyos.",
+    "parte": "cta",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 37.83,
+   "tipo": "salida",
+   "que": "salida fundido",
+   "donde": null,
+   "orden": 33,
+   "guion": {
+    "palabra": "tuyos",
+    "dt": 4.37,
+    "idx_palabra": 45,
+    "frase": "Te dejo abajo el botón más información para que consigas los tuyos.",
+    "parte": "cta",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 37.83,
+   "tipo": "transicion",
+   "que": "zoom (0.57 s)",
+   "donde": null,
+   "orden": 34,
+   "guion": {
+    "palabra": "tuyos",
+    "dt": 4.37,
+    "idx_palabra": 45,
+    "frase": "Te dejo abajo el botón más información para que consigas los tuyos.",
+    "parte": "cta",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 37.83,
+   "tipo": "apertura",
+   "que": "apertura fundido",
+   "donde": null,
+   "orden": 35,
+   "guion": {
+    "palabra": "tuyos",
+    "dt": 4.37,
+    "idx_palabra": 45,
+    "frase": "Te dejo abajo el botón más información para que consigas los tuyos.",
+    "parte": "cta",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 37.83,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — endcard full",
+   "donde": null,
+   "t_fin": 38.1,
+   "orden": 36,
+   "guion": {
+    "palabra": "tuyos",
+    "dt": 4.37,
+    "idx_palabra": 45,
+    "frase": "Te dejo abajo el botón más información para que consigas los tuyos.",
+    "parte": "cta",
+    "en_silencio": true
+   },
+   "guion_fin": {
+    "palabra": "tuyos",
+    "dt": 4.64,
+    "idx_palabra": 45,
+    "frase": "Te dejo abajo el botón más información para que consigas los tuyos.",
+    "parte": "cta",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 38.1,
+   "tipo": "salida",
+   "que": "salida fundido",
+   "donde": null,
+   "orden": 37,
+   "guion": {
+    "palabra": "tuyos",
+    "dt": 4.64,
+    "idx_palabra": 45,
+    "frase": "Te dejo abajo el botón más información para que consigas los tuyos.",
+    "parte": "cta",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 38.1,
+   "tipo": "apertura",
+   "que": "apertura fundido",
+   "donde": null,
+   "orden": 38,
+   "guion": {
+    "palabra": "tuyos",
+    "dt": 4.64,
+    "idx_palabra": 45,
+    "frase": "Te dejo abajo el botón más información para que consigas los tuyos.",
+    "parte": "cta",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 38.1,
+   "tipo": "endcard_entra",
+   "que": "placa/endcard — placa gráfica",
+   "donde": null,
+   "t_fin": 42.14,
+   "orden": 39,
+   "guion": {
+    "palabra": "tuyos",
+    "dt": 4.64,
+    "idx_palabra": 45,
+    "frase": "Te dejo abajo el botón más información para que consigas los tuyos.",
+    "parte": "cta",
+    "en_silencio": true
+   },
+   "guion_fin": {
+    "palabra": "tuyos",
+    "dt": 8.68,
+    "idx_palabra": 45,
+    "frase": "Te dejo abajo el botón más información para que consigas los tuyos.",
+    "parte": "cta",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 39,
+   "tipo": "forma_entra",
+   "que": "flecha",
+   "donde": null,
+   "t_fin": 42.0,
+   "orden": 40,
+   "guion": {
+    "palabra": "tuyos",
+    "dt": 5.54,
+    "idx_palabra": 45,
+    "frase": "Te dejo abajo el botón más información para que consigas los tuyos.",
+    "parte": "cta",
+    "en_silencio": true
+   },
+   "guion_fin": {
+    "palabra": "tuyos",
+    "dt": 8.54,
+    "idx_palabra": 45,
+    "frase": "Te dejo abajo el botón más información para que consigas los tuyos.",
+    "parte": "cta",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 39,
+   "tipo": "forma_entra",
+   "que": "circulo",
+   "donde": null,
+   "t_fin": 42.0,
+   "orden": 41,
+   "guion": {
+    "palabra": "tuyos",
+    "dt": 5.54,
+    "idx_palabra": 45,
+    "frase": "Te dejo abajo el botón más información para que consigas los tuyos.",
+    "parte": "cta",
+    "en_silencio": true
+   },
+   "guion_fin": {
+    "palabra": "tuyos",
+    "dt": 8.54,
+    "idx_palabra": 45,
+    "frase": "Te dejo abajo el botón más información para que consigas los tuyos.",
+    "parte": "cta",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 42.0,
+   "tipo": "forma_sale",
+   "que": "flecha",
+   "donde": null,
+   "orden": 42,
+   "guion": {
+    "palabra": "tuyos",
+    "dt": 8.54,
+    "idx_palabra": 45,
+    "frase": "Te dejo abajo el botón más información para que consigas los tuyos.",
+    "parte": "cta",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 42.0,
+   "tipo": "forma_sale",
+   "que": "circulo",
+   "donde": null,
+   "orden": 43,
+   "guion": {
+    "palabra": "tuyos",
+    "dt": 8.54,
+    "idx_palabra": 45,
+    "frase": "Te dejo abajo el botón más información para que consigas los tuyos.",
+    "parte": "cta",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 42.14,
+   "tipo": "musica_sale",
+   "que": "musica",
+   "donde": null,
+   "orden": 44,
+   "guion": {
+    "palabra": "tuyos",
+    "dt": 8.68,
+    "idx_palabra": 45,
+    "frase": "Te dejo abajo el botón más información para que consigas los tuyos.",
+    "parte": "cta",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 42.14,
+   "tipo": "salida",
+   "que": "salida None",
+   "donde": null,
+   "orden": 45,
+   "guion": {
+    "palabra": "tuyos",
+    "dt": 8.68,
+    "idx_palabra": 45,
+    "frase": "Te dejo abajo el botón más información para que consigas los tuyos.",
+    "parte": "cta",
+    "en_silencio": true
+   }
+  }
+ ]
+}

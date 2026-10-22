@@ -1,0 +1,13 @@
+G1 conf 10s rc=0
+G1 amp 9s rc=0
+G2 conf 10s rc=0
+G2 amp 10s rc=0
+G3 conf 4s rc=0
+G3 amp 4s rc=0
+G4 conf 5s rc=0
+G4 amp 6s rc=0
+G5 conf 5s rc=0
+G5 amp 4s rc=0
+G6 conf 5s rc=0
+G6 amp 5s rc=0
+FIN

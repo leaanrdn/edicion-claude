@@ -1,0 +1,7 @@
+{"fecha":"12-10","quien":"Leandro",
+ "cita":"H26-ad9: subtitulos a la altura justo encima de la cabeza de la persona (anotar para futuro en pip croma esquina achicado)",
+ "reglas_archivo":"reglas/FOUNDER-GRABACION-REAL.md","reglas_seccion":"## Pip croma de esquina — tamaño estándar",
+ "reglas_texto":"(12-10, Leandro, H26 ad9) Con PIP CROMA DE ESQUINA (achicado, ~45 %), el SUBTÍTULO va JUSTO ENCIMA de la cabeza de la persona del pip: la base del sub ≈ 30-35 px sobre el tope de cabeza+cuello que mide `sub_vs_cabeza_pip` (margen del gate 30 px), no más arriba. Se pone con `mv_zonas` del tramo pip en `_edicion.json` (y `job.json`): `mv = 1920 − (y_tope_cabeza − 33)`. H26 ad9: cabeza y 1067 → mv 910 (59 px de aire) pasó a 885 (31 px). La ventana toca la apertura → `parche_ventana` NO SOPORTADO → `editar.py <T> adN --desde subs --hasta fx` y `--solo cierre`.",
+ "skills":["croma-pip","edicion-aroll"],
+ "skill_texto":"(12-10) Pip croma ESQUINA: el sub va JUSTO ENCIMA de la cabeza del pip (base ≈ 30-35 px sobre el tope de cabeza que da `sub_vs_cabeza_pip`), con `mv_zonas` del tramo pip.",
+ "recordatorio":"Pip croma ESQUINA: sub JUSTO ENCIMA de la cabeza del pip (≈30-35 px de aire, `mv_zonas`) (12-10)."}

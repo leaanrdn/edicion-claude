@@ -1,0 +1,566 @@
+{
+ "serie": "R71",
+ "analistas": {
+  "ocr_texto": "D"
+ },
+ "avisos": [],
+ "convenciones": {
+  "tol_corte_igual": 0.25,
+  "tol_corte_corrido": 0.6,
+  "solape_min_plano": 0.5,
+  "familias_contadas": [
+   "G",
+   "L",
+   "D"
+  ],
+  "nota": "familia en contra = analistas suyos en contra >= a favor, en el mayor grupo que da el MISMO valor alternativo; tier A = >=2 familias coincidentes; B = 1 familia con >=3 analistas coincidentes; C = el resto"
+ },
+ "resumen": {
+  "cortes": {
+   "unidades": 22,
+   "con_dato": 0,
+   "sin_dato": 22,
+   "0_familias_en_contra": 0,
+   "1_familia_en_contra": 0,
+   "2+_familias_en_contra": 0,
+   "1_familia_con_3+_analistas": 0,
+   "algun_analista_en_contra": 0,
+   "por_subtipo(0/1/2+)": {}
+  },
+  "quien": {
+   "unidades": 26,
+   "con_dato": 0,
+   "sin_dato": 26,
+   "0_familias_en_contra": 0,
+   "1_familia_en_contra": 0,
+   "2+_familias_en_contra": 0,
+   "1_familia_con_3+_analistas": 0,
+   "algun_analista_en_contra": 0,
+   "por_subtipo(0/1/2+)": {}
+  },
+  "composicion": {
+   "unidades": 26,
+   "con_dato": 0,
+   "sin_dato": 26,
+   "0_familias_en_contra": 0,
+   "1_familia_en_contra": 0,
+   "2+_familias_en_contra": 0,
+   "1_familia_con_3+_analistas": 0,
+   "algun_analista_en_contra": 0,
+   "por_subtipo(0/1/2+)": {}
+  },
+  "costura": {
+   "unidades": 2,
+   "con_dato": 0,
+   "sin_dato": 2,
+   "0_familias_en_contra": 0,
+   "1_familia_en_contra": 0,
+   "2+_familias_en_contra": 0,
+   "1_familia_con_3+_analistas": 0,
+   "algun_analista_en_contra": 0,
+   "por_subtipo(0/1/2+)": {}
+  },
+  "caja": {
+   "unidades": 0,
+   "con_dato": 0,
+   "sin_dato": 0,
+   "0_familias_en_contra": 0,
+   "1_familia_en_contra": 0,
+   "2+_familias_en_contra": 0,
+   "1_familia_con_3+_analistas": 0,
+   "algun_analista_en_contra": 0,
+   "por_subtipo(0/1/2+)": {}
+  },
+  "medio": {
+   "unidades": 26,
+   "con_dato": 0,
+   "sin_dato": 26,
+   "0_familias_en_contra": 0,
+   "1_familia_en_contra": 0,
+   "2+_familias_en_contra": 0,
+   "1_familia_con_3+_analistas": 0,
+   "algun_analista_en_contra": 0,
+   "por_subtipo(0/1/2+)": {}
+  },
+  "bn": {
+   "unidades": 26,
+   "con_dato": 0,
+   "sin_dato": 26,
+   "0_familias_en_contra": 0,
+   "1_familia_en_contra": 0,
+   "2+_familias_en_contra": 0,
+   "1_familia_con_3+_analistas": 0,
+   "algun_analista_en_contra": 0,
+   "por_subtipo(0/1/2+)": {}
+  },
+  "tipo": {
+   "unidades": 26,
+   "con_dato": 0,
+   "sin_dato": 26,
+   "0_familias_en_contra": 0,
+   "1_familia_en_contra": 0,
+   "2+_familias_en_contra": 0,
+   "1_familia_con_3+_analistas": 0,
+   "algun_analista_en_contra": 0,
+   "por_subtipo(0/1/2+)": {}
+  },
+  "habla": {
+   "unidades": 13,
+   "con_dato": 0,
+   "sin_dato": 13,
+   "0_familias_en_contra": 0,
+   "1_familia_en_contra": 0,
+   "2+_familias_en_contra": 0,
+   "1_familia_con_3+_analistas": 0,
+   "algun_analista_en_contra": 0,
+   "por_subtipo(0/1/2+)": {}
+  },
+  "transiciones": {
+   "unidades": 0,
+   "con_dato": 0,
+   "sin_dato": 0,
+   "0_familias_en_contra": 0,
+   "1_familia_en_contra": 0,
+   "2+_familias_en_contra": 0,
+   "1_familia_con_3+_analistas": 0,
+   "algun_analista_en_contra": 0,
+   "por_subtipo(0/1/2+)": {}
+  },
+  "transiciones_tipo": {
+   "unidades": 0,
+   "con_dato": 0,
+   "sin_dato": 0,
+   "0_familias_en_contra": 0,
+   "1_familia_en_contra": 0,
+   "2+_familias_en_contra": 0,
+   "1_familia_con_3+_analistas": 0,
+   "algun_analista_en_contra": 0,
+   "por_subtipo(0/1/2+)": {}
+  },
+  "overlays": {
+   "unidades": 11,
+   "con_dato": 11,
+   "sin_dato": 0,
+   "0_familias_en_contra": 0,
+   "1_familia_en_contra": 11,
+   "2+_familias_en_contra": 0,
+   "1_familia_con_3+_analistas": 0,
+   "algun_analista_en_contra": 11,
+   "por_subtipo(0/1/2+)": {
+    "texto_sin_ocr": [
+     0,
+     11,
+     0
+    ]
+   }
+  },
+  "overlays_tipo": {
+   "unidades": 0,
+   "con_dato": 0,
+   "sin_dato": 0,
+   "0_familias_en_contra": 0,
+   "1_familia_en_contra": 0,
+   "2+_familias_en_contra": 0,
+   "1_familia_con_3+_analistas": 0,
+   "algun_analista_en_contra": 0,
+   "por_subtipo(0/1/2+)": {}
+  },
+  "subtitulo": {
+   "unidades": 11,
+   "con_dato": 0,
+   "sin_dato": 11,
+   "0_familias_en_contra": 0,
+   "1_familia_en_contra": 0,
+   "2+_familias_en_contra": 0,
+   "1_familia_con_3+_analistas": 0,
+   "algun_analista_en_contra": 0,
+   "por_subtipo(0/1/2+)": {}
+  },
+  "persona": {
+   "unidades": 0,
+   "con_dato": 0,
+   "sin_dato": 0,
+   "0_familias_en_contra": 0,
+   "1_familia_en_contra": 0,
+   "2+_familias_en_contra": 0,
+   "1_familia_con_3+_analistas": 0,
+   "algun_analista_en_contra": 0,
+   "por_subtipo(0/1/2+)": {}
+  }
+ },
+ "fallos_por_familia": {
+  "G": {
+   "por_analista": {},
+   "total_pares_analista_unidad": 0,
+   "respaldados_por_otra_familia": 0,
+   "unidades_con_algun_fallo": 0,
+   "unidades_respaldadas": 0,
+   "unidades_respaldadas_por_lectura": {}
+  },
+  "L": {
+   "por_analista": {},
+   "total_pares_analista_unidad": 0,
+   "respaldados_por_otra_familia": 0,
+   "unidades_con_algun_fallo": 0,
+   "unidades_respaldadas": 0,
+   "unidades_respaldadas_por_lectura": {}
+  },
+  "D": {
+   "por_analista": {
+    "ocr_texto": {
+     "fallos": 11,
+     "respaldados_por_otra_familia": 0,
+     "sin_respaldo": 11,
+     "respaldados_por_lectura": {}
+    }
+   },
+   "total_pares_analista_unidad": 11,
+   "respaldados_por_otra_familia": 0,
+   "unidades_con_algun_fallo": 11,
+   "unidades_respaldadas": 0,
+   "unidades_respaldadas_por_lectura": {}
+  }
+ },
+ "patrones": [],
+ "coherencia_interna_de_la_verdad": [
+  {
+   "ref": "R71-G9",
+   "t0": 5.53,
+   "t1": 8.7,
+   "campo": "overlays",
+   "aviso": "overlay «Aplicación transdermica» (cartel) con la ventana exacta del split_h 5.53-8.70: entra y sale con él = texto DEL insert, no de la edición"
+  }
+ ],
+ "casos": [
+  {
+   "campo": "overlays",
+   "ref": "R71-G10",
+   "t0": 0.0,
+   "t1": 5.07,
+   "verdad": "cartel «\"Me dijeron que tenía que aprender a vivir con mi Tinnitus\"»",
+   "subtipo": "texto_sin_ocr",
+   "analistas": {
+    "ocr_texto": "no lo ve"
+   },
+   "familias_en_contra": [
+    "D"
+   ],
+   "analistas_en_contra": [
+    "ocr_texto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "no overlay",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [],
+   "analistas_a_favor": [],
+   "n_analistas": 1,
+   "n_contra_total": 1,
+   "id": 1,
+   "cita_md": "",
+   "tier": "C"
+  },
+  {
+   "campo": "overlays",
+   "ref": "R71-G10",
+   "t0": 12.37,
+   "t1": 17.43,
+   "verdad": "cartel «¿Te imaginas noches más tranquilas?\n\n- Sin pitidos\n- Sin Zumbidos\n- Simplemente CALMA»",
+   "subtipo": "texto_sin_ocr",
+   "analistas": {
+    "ocr_texto": "no lo ve"
+   },
+   "familias_en_contra": [
+    "D"
+   ],
+   "analistas_en_contra": [
+    "ocr_texto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "no overlay",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [],
+   "analistas_a_favor": [],
+   "n_analistas": 1,
+   "n_contra_total": 1,
+   "id": 2,
+   "cita_md": "",
+   "tier": "C"
+  },
+  {
+   "campo": "overlays",
+   "ref": "R71-G8",
+   "t0": 0.0,
+   "t1": 7.1,
+   "verdad": "cartel «Encontré el secreto para aliviar +5 años de tinnitus»",
+   "subtipo": "texto_sin_ocr",
+   "analistas": {
+    "ocr_texto": "no lo ve"
+   },
+   "familias_en_contra": [
+    "D"
+   ],
+   "analistas_en_contra": [
+    "ocr_texto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "no overlay",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [],
+   "analistas_a_favor": [],
+   "n_analistas": 1,
+   "n_contra_total": 1,
+   "id": 3,
+   "cita_md": "",
+   "tier": "C"
+  },
+  {
+   "campo": "overlays",
+   "ref": "R71-G8",
+   "t0": 7.23,
+   "t1": 17.3,
+   "verdad": "cartel «DÍA 30»",
+   "subtipo": "texto_sin_ocr",
+   "analistas": {
+    "ocr_texto": "no lo ve"
+   },
+   "familias_en_contra": [
+    "D"
+   ],
+   "analistas_en_contra": [
+    "ocr_texto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "no overlay",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [],
+   "analistas_a_favor": [],
+   "n_analistas": 1,
+   "n_contra_total": 1,
+   "id": 4,
+   "cita_md": "",
+   "tier": "C"
+  },
+  {
+   "campo": "overlays",
+   "ref": "R71-G9",
+   "t0": 0.0,
+   "t1": 3.1,
+   "verdad": "cartel «Si sufres de Pitidos en el oído presta atención...»",
+   "subtipo": "texto_sin_ocr",
+   "analistas": {
+    "ocr_texto": "no lo ve"
+   },
+   "familias_en_contra": [
+    "D"
+   ],
+   "analistas_en_contra": [
+    "ocr_texto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "no overlay",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [],
+   "analistas_a_favor": [],
+   "n_analistas": 1,
+   "n_contra_total": 1,
+   "id": 5,
+   "cita_md": "",
+   "tier": "C"
+  },
+  {
+   "campo": "overlays",
+   "ref": "R71-G9",
+   "t0": 3.1,
+   "t1": 5.53,
+   "verdad": "cartel «Un parche qué se colocá detrás de la oreja»",
+   "subtipo": "texto_sin_ocr",
+   "analistas": {
+    "ocr_texto": "no lo ve"
+   },
+   "familias_en_contra": [
+    "D"
+   ],
+   "analistas_en_contra": [
+    "ocr_texto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "no overlay",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [],
+   "analistas_a_favor": [],
+   "n_analistas": 1,
+   "n_contra_total": 1,
+   "id": 6,
+   "cita_md": "",
+   "tier": "C"
+  },
+  {
+   "campo": "overlays",
+   "ref": "R71-G9",
+   "t0": 5.53,
+   "t1": 8.7,
+   "verdad": "cartel «Aplicación transdermica»",
+   "subtipo": "texto_sin_ocr",
+   "analistas": {
+    "ocr_texto": "no lo ve"
+   },
+   "familias_en_contra": [
+    "D"
+   ],
+   "analistas_en_contra": [
+    "ocr_texto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "no overlay",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [],
+   "analistas_a_favor": [],
+   "n_analistas": 1,
+   "n_contra_total": 1,
+   "id": 7,
+   "cita_md": "",
+   "tier": "C"
+  },
+  {
+   "campo": "overlays",
+   "ref": "R71-G9",
+   "t0": 8.7,
+   "t1": 11.87,
+   "verdad": "cartel «Actua directamente en el nervio auditivo»",
+   "subtipo": "texto_sin_ocr",
+   "analistas": {
+    "ocr_texto": "no lo ve"
+   },
+   "familias_en_contra": [
+    "D"
+   ],
+   "analistas_en_contra": [
+    "ocr_texto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "no overlay",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [],
+   "analistas_a_favor": [],
+   "n_analistas": 1,
+   "n_contra_total": 1,
+   "id": 8,
+   "cita_md": "",
+   "tier": "C"
+  },
+  {
+   "campo": "overlays",
+   "ref": "R71-G9",
+   "t0": 11.87,
+   "t1": 15.03,
+   "verdad": "cartel «¿Te imaginas todas tus noches en silencio?»",
+   "subtipo": "texto_sin_ocr",
+   "analistas": {
+    "ocr_texto": "no lo ve"
+   },
+   "familias_en_contra": [
+    "D"
+   ],
+   "analistas_en_contra": [
+    "ocr_texto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "no overlay",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [],
+   "analistas_a_favor": [],
+   "n_analistas": 1,
+   "n_contra_total": 1,
+   "id": 9,
+   "cita_md": "",
+   "tier": "C"
+  },
+  {
+   "campo": "overlays",
+   "ref": "R71-G9",
+   "t0": 15.03,
+   "t1": 19.1,
+   "verdad": "cartel «VOLVER A ESCUCHAR EL SILENCIO»",
+   "subtipo": "texto_sin_ocr",
+   "analistas": {
+    "ocr_texto": "no lo ve"
+   },
+   "familias_en_contra": [
+    "D"
+   ],
+   "analistas_en_contra": [
+    "ocr_texto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "no overlay",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [],
+   "analistas_a_favor": [],
+   "n_analistas": 1,
+   "n_contra_total": 1,
+   "id": 10,
+   "cita_md": "",
+   "tier": "C"
+  },
+  {
+   "campo": "overlays",
+   "ref": "R71-G9",
+   "t0": 19.1,
+   "t1": 23.17,
+   "verdad": "cartel «Haz click en el botón de MÁS INFORMACIÓN y consigue el tuyo»",
+   "subtipo": "texto_sin_ocr",
+   "analistas": {
+    "ocr_texto": "no lo ve"
+   },
+   "familias_en_contra": [
+    "D"
+   ],
+   "analistas_en_contra": [
+    "ocr_texto"
+   ],
+   "n_familias_en_contra": 1,
+   "n_en_contra": 1,
+   "n_en_familia_max": 1,
+   "valor_alternativo": "no overlay",
+   "coincidencia_cruzada": false,
+   "otros_en_contra": [],
+   "familias_a_favor": [],
+   "analistas_a_favor": [],
+   "n_analistas": 1,
+   "n_contra_total": 1,
+   "id": 11,
+   "cita_md": "",
+   "tier": "C"
+  }
+ ]
+}

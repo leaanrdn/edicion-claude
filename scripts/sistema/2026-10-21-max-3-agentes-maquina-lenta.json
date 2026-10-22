@@ -1,0 +1,11 @@
+{
+ "fecha": "21-10",
+ "quien": "Leandro",
+ "cita": "SOLO 3 AGENTES A LA VEZ PORQUE ANDA LENTA LA MAQUINA",
+ "reglas_archivo": "reglas/SISTEMA-Y-PROTOCOLO.md",
+ "reglas_seccion": "## Agentes",
+ "reglas_texto": "⛔ (21-10 noche, Leandro — PISA el «≤4 a la vez» del 11-10) MÁXIMO 3 agentes `editor` a la vez, siempre (la máquina anda lenta con 4). Si hay 4 corriendo, no se lanza otro hasta que queden ≤2. Sigue el «3 si hay MatAnyone/rembg/Whisper» como tope (ahora es el tope general) y el commit de RAM < 85 %. (Leandro 21-10: «SOLO 3 AGENTES A LA VEZ PORQUE ANDA LENTA LA MAQUINA»)",
+ "skills": ["renovacion"],
+ "skill_texto": "(21-10 noche) Máximo 3 agentes editor a la vez (máquina lenta).",
+ "recordatorio": "Máx 3 agentes editor a la vez (Leandro 21-10, máquina lenta)."
+}

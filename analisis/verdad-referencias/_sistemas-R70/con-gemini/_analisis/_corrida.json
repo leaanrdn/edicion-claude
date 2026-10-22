@@ -1,0 +1,93 @@
+{
+ "fecha": "2026-10-02 21:15",
+ "rehacer": false,
+ "reloj_total_s": 137.0,
+ "reloj_pool_s": 136.8,
+ "reloj_musica_s": 0.0,
+ "llamadas_gemini_video": 0,
+ "llamadas_gemini_imagenes": 0,
+ "gemini_rechazos": 0,
+ "gemini_espera_cuota_s": 0.0,
+ "gemini_espera_sobrecarga_s": 0.0,
+ "ocr_fps": 2.0,
+ "hilos": 0,
+ "ocr_hilos": 2,
+ "refs": {
+  "G2": {
+   "dur_s": 42.1,
+   "etapas_s": {
+    "T": 0.0
+   },
+   "estado": {
+    "T": "caché"
+   },
+   "error": "G G2: ode': 429, 'message': 'You exceeded your current quot\n   ! gemini-3.8-flash · clave 4/5: cuota_dia tras 0 s · 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your curren",
+   "gemini_porque": null
+  },
+  "G1": {
+   "dur_s": 30.1,
+   "etapas_s": {
+    "T": 0.0
+   },
+   "estado": {
+    "T": "caché"
+   },
+   "error": "G G1: ode': 429, 'message': 'You exceeded your current quot\n   ! gemini-3.8-flash · clave 4/5: cuota_dia tras 1 s · 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your curren",
+   "gemini_porque": null
+  },
+  "G4": {
+   "dur_s": 18.6,
+   "etapas_s": {
+    "T": 0.0,
+    "G": 70.6,
+    "B": 0.9,
+    "C": 1.6,
+    "A": 8.0,
+    "F": 0.0
+   },
+   "estado": {
+    "T": "caché",
+    "G": "ok",
+    "B": "ok",
+    "C": "ok",
+    "A": "ok",
+    "F": "ok"
+   },
+   "error": "S: Gemini sin capacidad (todas las combinaciones fallaron; último error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'mes)",
+   "gemini_porque": null
+  },
+  "G6": {
+   "dur_s": 16.9,
+   "etapas_s": {
+    "T": 0.0
+   },
+   "estado": {
+    "T": "caché"
+   },
+   "error": "G G6: ode': 429, 'message': 'You exceeded your current quot\n   ! gemini-3.8-flash · clave 5/5: cuota_dia tras 0 s · 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your curren",
+   "gemini_porque": null
+  },
+  "G5": {
+   "dur_s": 15.2,
+   "etapas_s": {
+    "T": 0.0
+   },
+   "estado": {
+    "T": "caché"
+   },
+   "error": "G G5: ode': 429, 'message': 'You exceeded your current quot\n   ! gemini-3.8-flash · clave 5/5: cuota_dia tras 7 s · 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your curren",
+   "gemini_porque": null
+  },
+  "G3": {
+   "dur_s": 10.3,
+   "etapas_s": {
+    "T": 0.0
+   },
+   "estado": {
+    "T": "caché"
+   },
+   "error": "G G3: de': 429, 'message': 'You exceeded your current quot\n   ! gemini-3.8-flash · clave 5/5: cuota_dia tras 11 s · 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your curren",
+   "gemini_porque": null
+  }
+ }
+}

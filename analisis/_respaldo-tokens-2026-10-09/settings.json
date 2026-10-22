@@ -1,0 +1,83 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__claude_ai_Google_Drive__*"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "PYTHONUTF8=1 python \"C:/Users/user/Downloads/EdicionClaude/scripts/watcher/session_start_watcher.py\"",
+            "timeout": 60,
+            "statusMessage": "Estado de la tanda R61…"
+          }
+        ]
+      },
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"C:/Users/user/Downloads/EdicionClaude/.claude/hooks/control_contexto.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"C:/Users/user/Downloads/EdicionClaude/.claude/hooks/control_contexto.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"C:/Users/user/Downloads/EdicionClaude/.claude/hooks/control_contexto.py\"",
+            "timeout": 60,
+            "statusMessage": "Escribiendo checkpoint antes de compactar…"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"C:/Users/user/Downloads/EdicionClaude/.claude/hooks/no_editar_desde_shell.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"C:/Users/user/Downloads/EdicionClaude/.claude/hooks/protocolo_renovacion.py\"",
+            "timeout": 10,
+            "statusMessage": "Cargando protocolo de renovación…"
+          },
+          {
+            "type": "command",
+            "command": "python \"C:/Users/user/Downloads/EdicionClaude/.claude/hooks/control_contexto.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

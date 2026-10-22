@@ -1,0 +1,619 @@
+{
+ "ref": "R69-f2",
+ "dur_s": 95.92,
+ "auditado_hasta_s": 95.92,
+ "planos": [
+  {
+   "t0": 0,
+   "t1": 5.07,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "pov",
+   "desc": "mano abierta sostiene el sobre Tinicalm (celeste/verde) sobre mesa de madera; lo gira; color"
+  },
+  {
+   "t0": 5.07,
+   "t1": 7.08,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "otro",
+   "desc": "hombre ~55 polo azul oscuro en escritorio con computadora, manos en las sienes, cerebro rojo brillante 3D superpuesto y onda roja en el oido; interior calido"
+  },
+  {
+   "t0": 7.08,
+   "t1": 9.0,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "otro",
+   "desc": "hombre ~55 remera beige se estira sentado en la cama, cerebro verde brillante superpuesto, luz de manana; reloj 9:15"
+  },
+  {
+   "t0": 9.0,
+   "t1": 11.87,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "cabeza transparente 3D azul con cerebro y nervio dorado hacia hombre durmiendo abajo; fondo azul noche"
+  },
+  {
+   "t0": 11.87,
+   "t1": 14.03,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "cabeza humana de perfil hecha de niebla gris/marron (niebla mental), fondo beige difuminado"
+  },
+  {
+   "t0": 14.03,
+   "t1": 16.52,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "otro",
+   "desc": "hombre mayor ~65 canoso con barba, sueter negro, mano en la oreja (no oye), mesa de madera abajo; biblioteca de fondo"
+  },
+  {
+   "t0": 16.52,
+   "t1": 19.5,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "otro",
+   "desc": "hombre mayor canoso en cena familiar, copa de vino en mano, perfil, parche color piel en la oreja; mesa con gente sonriendo"
+  },
+  {
+   "t0": 19.5,
+   "t1": 21.87,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "otro",
+   "desc": "hombre ~40 en oficina, virado a azul/turquesa, mano en la sien, oido naranja-rojo brillante; computadora y papeles"
+  },
+  {
+   "t0": 21.87,
+   "t1": 23.73,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "otro",
+   "desc": "hombre ~40 de perfil con cerebro verde brillante y nervio verde, camisa azul marino, fondo oficina luminosa"
+  },
+  {
+   "t0": 23.73,
+   "t1": 25.73,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "otro",
+   "desc": "hombre mayor ~70 canoso en sillon mira TV de futbol, mano en la mejilla/oreja, camisa jean; sala"
+  },
+  {
+   "t0": 25.73,
+   "t1": 27.37,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "otro",
+   "desc": "primer plano de oreja y cuello de hombre canoso, dedo tocando un parche beige redondo detras de la oreja; luz de ventana"
+  },
+  {
+   "t0": 27.37,
+   "t1": 29.63,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "otro",
+   "desc": "hombre mayor toca guitarra acustica en el sofa, cerebro verde 3D brillante con nervio, parche detras de la oreja; sala luminosa"
+  },
+  {
+   "t0": 29.63,
+   "t1": 31.6,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "anillo animado de flores/hojas de ginkgo, lavanda y minerales sobre fondo crema-turquesa; a ~30,6 s gira y aparece el sobre Tinicalm con 3 parches (mismo plano animado)"
+  },
+  {
+   "t0": 31.6,
+   "t1": 33.6,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "cabeza humana translucida 3D azul con cerebro, zona roja en el oido y nervio cian hacia un parche en el cuello; fondo azul oscuro con particulas"
+  },
+  {
+   "t0": 33.6,
+   "t1": 35.3,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "otro",
+   "desc": "mano abierta llena de capsulas/pastillas de colores sobre mesa de madera, frascos atras"
+  },
+  {
+   "t0": 35.3,
+   "t1": 37.12,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "ilustracion medica del estomago y los intestinos (naranja) con liquido amarillo brillante; fondo anaranjado"
+  },
+  {
+   "t0": 37.12,
+   "t1": 39.3,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "pov",
+   "desc": "manos de un hombre acostado en la cama con celular que muestra onda de sonido y boton PLAY; auricular blanco; luz azul de noche"
+  },
+  {
+   "t0": 39.3,
+   "t1": 42.5,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "otro",
+   "desc": "hombre mayor ~60 sin camiseta frente a espejo de bano se toca un audifono en la oreja, mira a camara; tonos beige/gris"
+  },
+  {
+   "t0": 42.5,
+   "t1": 45.37,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "parche Tinicalm sobre piel 3D (corte de dermis) con particulas de colores bajando hacia capilares"
+  },
+  {
+   "t0": 45.37,
+   "t1": 50.43,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "pov",
+   "desc": "mano sostiene el sobre Tinicalm, mesa de madera (mismo escenario que plano 1)"
+  },
+  {
+   "t0": 50.43,
+   "t1": 52.93,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "otro",
+   "desc": "hombre mayor con saco en almacen, caja abierta de sobres Tinicalm adelante, personal aplaudiendo; levanta los brazos con un sobre"
+  },
+  {
+   "t0": 52.93,
+   "t1": 55.63,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "otro",
+   "desc": "mismo almacen: el hombre entrega sobres a empleados que aplauden, caja de carton"
+  },
+  {
+   "t0": 55.63,
+   "t1": 58.27,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "otro",
+   "desc": "mismo almacen, plano mas cerrado: el hombre abre la caja y entrega sobres a empleados que sonrien"
+  },
+  {
+   "t0": 58.27,
+   "t1": 59.33,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "selfie",
+   "desc": "camionero ~45 sonriente en cabina, chaleco reflectivo amarillo, sostiene un parche; mira a camara"
+  },
+  {
+   "t0": 59.33,
+   "t1": 60.67,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "otro",
+   "desc": "consultorio: doctor de bata blanca y anteojos muestra un parche y un sobre Tinicalm a un paciente de espaldas; afiches de oidos"
+  },
+  {
+   "t0": 60.67,
+   "t1": 62.07,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "selfie",
+   "desc": "mujer ~50 castana en sala, sonrie a camara, muestra un parche con una mano y el sobre abajo"
+  },
+  {
+   "t0": 62.07,
+   "t1": 63.33,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "selfie",
+   "desc": "mujer ~55 rubia dentro de un auto, remera coral, muestra un parche a camara"
+  },
+  {
+   "t0": 63.33,
+   "t1": 65.0,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "otro",
+   "desc": "mujer ~40 morena de coleta, remera roja, perfil, dedo en la oreja con parche; cocina blanca"
+  },
+  {
+   "t0": 65.0,
+   "t1": 66.97,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "pov",
+   "desc": "mano sostiene el sobre Tinicalm en un parque al aire libre, arboles de fondo"
+  },
+  {
+   "t0": 66.97,
+   "t1": 69.13,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "otro",
+   "desc": "mujer ~45 de perfil blusa celeste escribe en laptop, cerebro verde brillante con nervio y ondas; oficina luminosa"
+  },
+  {
+   "t0": 69.13,
+   "t1": 71.47,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "otro",
+   "desc": "hombre ~50 manejando auto de perfil, cerebro verde brillante, onda de sonido verde en el oido; luz de atardecer"
+  },
+  {
+   "t0": 71.47,
+   "t1": 72.93,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "otro",
+   "desc": "mujer ~50 de perfil en la playa al atardecer, camisa beige, cerebro verde con nervio"
+  },
+  {
+   "t0": 72.93,
+   "t1": 74.67,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "otro",
+   "desc": "otorrino ~50 con gorro y ropa celeste en quirofano, sostiene un parche y el sobre Tinicalm, mira a camara"
+  },
+  {
+   "t0": 74.67,
+   "t1": 76.4,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "selfie",
+   "desc": "mujer ~40 en un jardin con flores sonrie a camara y sostiene el sobre Tinicalm junto a la cara; el sobre se agranda"
+  },
+  {
+   "t0": 76.4,
+   "t1": 81.47,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "producto",
+   "desc": "tres sobres Tinicalm inclinados sobre musgo en un bosque, luz dorada"
+  },
+  {
+   "t0": 81.47,
+   "t1": 84.53,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "producto",
+   "desc": "sobre Tinicalm con un parche grande flotando sobre silueta humana de cabeza/cuello con oido brillante naranja; fondo crema-naranja"
+  },
+  {
+   "t0": 84.53,
+   "t1": 86.4,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "otro",
+   "desc": "abuela de pelo gris y blusa naranja habla gesticulando a dos ninos en el sofa; luz calida"
+  },
+  {
+   "t0": 86.4,
+   "t1": 89.47,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "otro",
+   "desc": "hombre ~45 remera gris juega con un perro en un parque, rie, parche detras de la oreja"
+  },
+  {
+   "t0": 89.47,
+   "t1": 95.92,
+   "quien": "placa",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": null,
+   "bn": false,
+   "tipo_imagen": "endcard",
+   "desc": "placa grafica: bosque con titulo dorado 'Recupera tu silencio', sobre Tinicalm con parche, 3 bullets, boton y pastilla con icono de mano animado"
+  }
+ ],
+ "transiciones": [
+  {
+   "t": 7.08,
+   "tipo": "luz"
+  },
+  {
+   "t": 16.52,
+   "tipo": "luz"
+  },
+  {
+   "t": 21.8,
+   "tipo": "luz"
+  },
+  {
+   "t": 37.12,
+   "tipo": "otro"
+  }
+ ],
+ "cortes_falsos_scene": [
+  89.93
+ ],
+ "overlays": [
+  {
+   "t0": 0,
+   "t1": 5.07,
+   "texto": "LO SIENTO, LES MENTÍ...🥹",
+   "caja": [
+    0.06,
+    0.21,
+    0.93,
+    0.29
+   ],
+   "estilo": "caja blanca redondeada, texto negro MAYUSCULAS con emoji"
+  },
+  {
+   "t0": 7.03,
+   "t1": 11.87,
+   "texto": "✅ Apagan el Pitido",
+   "caja": [
+    0.12,
+    0.21,
+    0.87,
+    0.29
+   ],
+   "estilo": "caja blanca redondeada, texto negro, emoji check verde, capitalizado"
+  },
+  {
+   "t0": 16.52,
+   "t1": 19.5,
+   "texto": "✅ Dejar de estar Ausente",
+   "caja": [
+    0.05,
+    0.21,
+    0.94,
+    0.29
+   ],
+   "estilo": "caja blanca redondeada, texto negro, emoji check verde"
+  },
+  {
+   "t0": 21.8,
+   "t1": 23.73,
+   "texto": "✅ Menos Agotado",
+   "caja": [
+    0.16,
+    0.21,
+    0.84,
+    0.29
+   ],
+   "estilo": "caja blanca redondeada, texto negro, emoji check verde"
+  },
+  {
+   "t0": 29.63,
+   "t1": 33.6,
+   "texto": "✅ Ingredientes Naturales",
+   "caja": [
+    0.04,
+    0.25,
+    0.96,
+    0.33
+   ],
+   "estilo": "caja blanca redondeada, texto negro, emoji check verde"
+  },
+  {
+   "t0": 33.6,
+   "t1": 37.07,
+   "texto": "Sin Pastillas",
+   "caja": [
+    0.1,
+    0.25,
+    0.88,
+    0.34
+   ],
+   "estilo": "caja roja plana, texto blanco bold"
+  },
+  {
+   "t0": 37.07,
+   "t1": 39.3,
+   "texto": "Sin Terapías de Sonido",
+   "caja": [
+    0.07,
+    0.25,
+    0.93,
+    0.33
+   ],
+   "estilo": "caja roja plana, texto blanco bold"
+  },
+  {
+   "t0": 39.3,
+   "t1": 42.5,
+   "texto": "Sin Audifonos",
+   "caja": [
+    0.1,
+    0.25,
+    0.88,
+    0.34
+   ],
+   "estilo": "caja roja plana, texto blanco bold"
+  }
+ ],
+ "subtitulo": {
+  "hay": true,
+  "estilo": "caja_blanca_texto_negro",
+  "color_caja": "blanco",
+  "mayusculas": false,
+  "karaoke": false,
+  "y_centro": 0.7,
+  "altura_fija": true,
+  "nota": "cajas blancas redondeadas ajustadas a cada linea, texto negro minuscula, 1-2 lineas, frase por frase; de 0 a 89,47 s, ausente en endcard"
+ },
+ "musica": null,
+ "estructura": {
+  "broll_hasta_s": 89.47,
+  "pct_persona_sola": 0.0
+ },
+ "no_determinado": [
+  "si alguien habla a camara (nunca se ve lipsync claro: todo apunta a voz en off)",
+  "transiciones en cortes no verificados con cuadros extra: el muestreo a 2 cuadros/s puede perder una barra de luz de <0,2 s; solo se verificaron 5,07/7,08/16,52/21,87/37,12",
+  "corte 37,12: desenfoque de movimiento (whip/zoom blur), no barra de luz; tipo 'otro'",
+  "cortes 52,93 y 55,63: pueden ser el mismo clip de almacen con reencuadre; se tomaron como cortes",
+  "foto fija vs video: en todos se ve movimiento sutil (imagen a video IA); no se separo zoom de edicion",
+  "tipografia exacta de subtitulo y titulos",
+  "endcard: video o foto animada (medio null)",
+  "edad/sexo de personas aproximados"
+ ]
+}

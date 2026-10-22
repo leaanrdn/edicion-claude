@@ -1,0 +1,127 @@
+{
+ "ref": "R68-jj2",
+ "dur_s": 24.3,
+ "auditado_hasta_s": null,
+ "planos": [
+  {
+   "t0": 0.0,
+   "t1": 0.8,
+   "quien": "broll",
+   "composicion": "split_h",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "3D realista/médico nadie          mira:n/a Corte transversal de cerebro en 3D comparando l"
+  },
+  {
+   "t0": 0.8,
+   "t1": 5.2,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "selfie_espejo",
+   "desc": "selfie espejo      hombre 40 con buzo azul con capucha mira:sí  Hombre con ojeras marcadas"
+  },
+  {
+   "t0": 5.2,
+   "t1": 8.0,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "pov",
+   "desc": "POV mano           nadie          mira:n/a Primer plano de mano mostrando empaque de Tinic"
+  },
+  {
+   "t0": 8.0,
+   "t1": 12.8,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "3D realista/médico hombre 50 con casco blanco y chaleco mira:no  Obrero en fábrica sujetán"
+  },
+  {
+   "t0": 12.8,
+   "t1": 15.7,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "selfie",
+   "desc": "selfie             hombre 40 con chaleco reflectante mira:sí  Conductor dentro de cabina d"
+  },
+  {
+   "t0": 15.7,
+   "t1": 18.3,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "3D realista/médico hombre 30 sin remera mira:no  Perfil de hombre con ojos cerrados y mano"
+  },
+  {
+   "t0": 18.3,
+   "t1": 20.7,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "3D pixar           hombre 40 sin remera estilo animación mira:no  Hombre estilizado colocá"
+  },
+  {
+   "t0": 20.7,
+   "t1": 23.0,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "selfie",
+   "desc": "selfie             hombre 40 con remera verde mira:sí  Hombre sonriente en su sala mostran"
+  },
+  {
+   "t0": 23.0,
+   "t1": 24.3,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "otro",
+   "desc": "endcard            nadie          mira:n/a Placa final con producto, parche, llamado a la "
+  }
+ ],
+ "transiciones": [
+  {
+   "t": 5.17,
+   "tipo": "luz"
+  }
+ ],
+ "cortes_falsos_scene": [],
+ "overlays": null,
+ "subtitulo": null,
+ "musica": true,
+ "estructura": null,
+ "no_determinado": []
+}

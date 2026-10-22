@@ -1,0 +1,413 @@
+{
+ "ref": "R71-G10",
+ "eventos": [
+  {
+   "t": 0.0,
+   "tipo": "apertura",
+   "que": "apertura None",
+   "donde": null,
+   "orden": 1,
+   "guion": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -23.62,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "hook",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 0.0,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — persona_muda full · de pie · frente · mira a cámara · hombre",
+   "donde": null,
+   "t_fin": 2.17,
+   "orden": 2,
+   "guion": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -23.62,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "hook",
+    "en_silencio": true
+   },
+   "guion_fin": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -21.45,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "hook",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 0.0,
+   "tipo": "musica_entra",
+   "que": "musica (entrada no medida: se asume desde el inicio)",
+   "donde": null,
+   "orden": 3,
+   "guion": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -23.62,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "hook",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 2.17,
+   "tipo": "salida",
+   "que": "salida fundido",
+   "donde": null,
+   "orden": 4,
+   "guion": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -21.45,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "hook",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 2.17,
+   "tipo": "apertura",
+   "que": "apertura fundido",
+   "donde": null,
+   "orden": 5,
+   "guion": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -21.45,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "hook",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 2.17,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — persona_muda full · de pie · frente · mira a cámara · hombre",
+   "donde": null,
+   "t_fin": 5.07,
+   "orden": 6,
+   "guion": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -21.45,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "hook",
+    "en_silencio": true
+   },
+   "guion_fin": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -18.55,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 5.07,
+   "tipo": "salida",
+   "que": "salida seco",
+   "donde": null,
+   "orden": 7,
+   "guion": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -18.55,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 5.07,
+   "tipo": "apertura",
+   "que": "apertura seco",
+   "donde": null,
+   "orden": 8,
+   "guion": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -18.55,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 5.07,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — otro full · perfil · no mira a cámara · hombre",
+   "donde": null,
+   "t_fin": 9.1,
+   "orden": 9,
+   "guion": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -18.55,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   },
+   "guion_fin": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -14.52,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 9.1,
+   "tipo": "salida",
+   "que": "salida seco",
+   "donde": null,
+   "orden": 10,
+   "guion": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -14.52,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 9.1,
+   "tipo": "apertura",
+   "que": "apertura seco",
+   "donde": null,
+   "orden": 11,
+   "guion": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -14.52,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 9.1,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — 3d full · perfil · no mira a cámara",
+   "donde": null,
+   "t_fin": 12.37,
+   "orden": 12,
+   "guion": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -14.52,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   },
+   "guion_fin": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -11.25,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 12.37,
+   "tipo": "salida",
+   "que": "salida seco",
+   "donde": null,
+   "orden": 13,
+   "guion": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -11.25,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 12.37,
+   "tipo": "apertura",
+   "que": "apertura seco",
+   "donde": null,
+   "orden": 14,
+   "guion": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -11.25,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 12.37,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — persona_muda full · acostado · perfil · no mira a cámara · hombre",
+   "donde": null,
+   "t_fin": 17.43,
+   "orden": 15,
+   "guion": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -11.25,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   },
+   "guion_fin": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -6.19,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 17.43,
+   "tipo": "salida",
+   "que": "salida seco",
+   "donde": null,
+   "orden": 16,
+   "guion": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -6.19,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 17.43,
+   "tipo": "apertura",
+   "que": "apertura seco",
+   "donde": null,
+   "orden": 17,
+   "guion": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -6.19,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 17.43,
+   "tipo": "endcard_entra",
+   "que": "placa/endcard — placa gráfica",
+   "donde": null,
+   "t_fin": 21.37,
+   "orden": 18,
+   "guion": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -6.19,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   },
+   "guion_fin": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -2.25,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 21.37,
+   "tipo": "salida",
+   "que": "salida fundido",
+   "donde": null,
+   "orden": 19,
+   "guion": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -2.25,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 21.37,
+   "tipo": "apertura",
+   "que": "apertura fundido",
+   "donde": null,
+   "orden": 20,
+   "guion": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -2.25,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 21.37,
+   "tipo": "endcard_entra",
+   "que": "placa/endcard — placa gráfica",
+   "donde": null,
+   "t_fin": 25.14,
+   "orden": 21,
+   "guion": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -2.25,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   },
+   "guion_fin": {
+    "palabra": "SUSCRÍBETE",
+    "dt": 0.12,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 25.14,
+   "tipo": "musica_sale",
+   "que": "musica",
+   "donde": null,
+   "orden": 22,
+   "guion": {
+    "palabra": "SUSCRÍBETE",
+    "dt": 0.12,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 25.14,
+   "tipo": "salida",
+   "que": "salida None",
+   "donde": null,
+   "orden": 23,
+   "guion": {
+    "palabra": "SUSCRÍBETE",
+    "dt": 0.12,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  }
+ ]
+}

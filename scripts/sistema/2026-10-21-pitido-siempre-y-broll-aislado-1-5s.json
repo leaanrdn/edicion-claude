@@ -1,0 +1,11 @@
+{
+ "fecha": "21-10",
+ "quien": "Leandro",
+ "cita": "los CLIP DE PITIDO EN EL OÍDO SIEMPRE LOS PODÉS USAR, VE A ESO. clips b-roll NO consecutivos deben durar al menos 1.5 segundos.",
+ "reglas_archivo": "reglas/BROLL.md",
+ "reglas_seccion": "## Origen del b-roll en una renovada",
+ "reglas_texto": "⛔⛔ (21-10 noche, Leandro) (1) Los clips de PITIDO EN EL OÍDO (`pitido/`, `pitido/first pitido/`) se pueden usar SIEMPRE, en cualquier renovada (también en la tanda todo-stock) y aunque ya se hayan usado en otro FOUNDER: quedan EXENTOS de `broll_reuso_founder` y del «nunca el banco»; dentro de un mismo video siguen sin repetirse. Cuando se dice pitido/zumbido/oído, ir a esos primero. (2) DURACIÓN MÍNIMA: un b-roll NO consecutivo (suelto, entre tramos de a-roll) dura AL MENOS 1,5 s; sólo en una racha de b-rolls seguidos (enumeración) puede haber clips más cortos. PISA el «cortos <1,5 s en clips sin narrativa» del 10-10. Tope 2,2 s sigue igual. (Leandro 21-10: «los CLIP DE PITIDO EN EL OÍDO SIEMPRE LOS PODÉS USAR, VE A ESO. clips b-roll NO consecutivos deben durar al menos 1.5 segundos.»)",
+ "skills": ["renovacion"],
+ "skill_texto": "(21-10 noche) Pitido en el oído: siempre usable (exento de reuso FOUNDER y del todo-stock). B-roll suelto ≥1,5 s (≤2,2 s).",
+ "recordatorio": "Clips de PITIDO siempre usables (exentos de reuso FOUNDER). B-roll suelto (no consecutivo) ≥1,5 s (Leandro 21-10)."
+}

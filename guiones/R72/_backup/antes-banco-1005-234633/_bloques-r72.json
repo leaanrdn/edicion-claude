@@ -1,0 +1,164 @@
+{
+  "notas": [
+    "Doc de bloques de **R72 (+ R73)** — RÉPLICAS de las 5 referencias `rehook 1-5` (competencia: parche de hierbas QuietPatch). R73 trae los MISMOS 5 archivos: son 5 piezas en total. Los `hN` (winners rehookeados) NO entran (Leandro 05-10).",
+    "⚠ **Competencia = parche detrás de la oreja:** en ningún prompt va el parche, el sobre, el gesto de pegarlo ni su marca — el producto es siempre el **frasco de gotero Mentra** y el argumento de la referencia pasa a la vía SUBLINGUAL. La pipeta nunca entra a la boca: gotero afuera junto al mentón o 3D sublingual.",
+    "Planos, tiempos y estilo: `Downloads/R72/_referencias/_analisis/rehook N.md`. Toda escena de NOCHE pasa a DÍA (la noche se cuenta); el lago de rehook 5 pasa a interior.",
+    "**c1, c2 y c3 son el MISMO anuncio con tres hooks** (como rehook 1, 3 y 4): el cuerpo y sus clips se generan UNA vez (c1); de c2 y c3 se generan sólo el HOOK y el CIERRE, con la misma mujer (imagen «Oficina»)."
+  ],
+  "broll_files": [
+    "_raw/broll-planos.json"
+  ],
+  "broll": [],
+  "creativos": {
+    "1": {
+      "titulo": "1 · de rehook 1 — «Lo que por fin me funcionó» (VO sobre b-roll)",
+      "generacion": "silencio",
+      "clip_s": 8,
+      "genero": "FEMALE",
+      "edad": 55,
+      "imagen": "Oficina",
+      "prompt": "ugc, iphone shot. Mujer argentina 55 años, lentes finos negros, remera azul, sentada en silla de oficina negra, pared gris clara; de frente, mira a cámara, tranquila. Luz de día. Plano medio a la altura de los ojos. no text.",
+      "winner": "rehook 1",
+      "nota": "Referencia `rehook 1` (35 s): **VO sobre b-roll** — la voz es de esta mujer (a-roll generado en bloques); se la VE sólo en «Probé» (3,4-3,9 s) y «Esa fue la prueba» (29,4-30,9 s), sentada en la silla de oficina, gesticulando con las dos manos. El resto: 15 b-rolls a pantalla completa (c1-P01 a c1-P17) y un split horizontal (P13 arriba / P13b abajo). Cortes SECOS salvo una APERTURA en 11,3 s (entra el 3D del nervio). Edición encima, como la ref: rótulo del hook arriba (0-3,2 s) + flecha al oído · sello de cruz roja sobre la alacena en B/N (5,9-6,9) · flechas sobre el frasco y el gotero (17,2-20,6) · círculo sobre el frasco (26,7-27,7). Subtítulo = el ESTÁNDAR de la casa. Sin música (la ref no tiene). Sin endcard (la ref cierra con el producto).",
+      "relleno": {
+        "HOOK": "Esto lo tendría que saber todo el mundo. Es una de esas cosas que conviene saber. Así es.",
+        "DOLOR": "Y te lo digo con conocimiento de causa. Tenelo muy en cuenta.",
+        "LA PASTILLA + EL GOTERO": "Es así.",
+        "PRUEBA": "Eso es lo que quiero que entiendas. Y esto le pasa a muchísima gente. Te lo digo en serio.",
+        "OFERTA": "Lo digo con total tranquilidad. Lo repito porque importa mucho. Es así, de verdad.",
+        "MECANISMO": "Te juro.",
+        "ABSORCIÓN": "Esto lo tendría que saber todo el mundo."
+      }
+    },
+    "2": {
+      "titulo": "2 · de rehook 3 — «¿Por qué nadie me dijo esto antes?» (VO sobre b-roll, cuerpo de c1)",
+      "generacion": "silencio",
+      "clip_s": 8,
+      "genero": "FEMALE",
+      "edad": 55,
+      "imagen": "Oficina",
+      "prompt": "ugc, iphone shot. Mujer argentina 55 años, lentes finos negros, remera azul, sentada en silla de oficina negra, pared gris clara; de frente, mira a cámara, tranquila. Luz de día. Plano medio a la altura de los ojos. no text.",
+      "winner": "rehook 3",
+      "nota": "Referencia `rehook 3` (34 s): el MISMO anuncio que rehook 1 con otro hook. Se generan sólo estos 2 bloques (con la MISMA imagen «Oficina» de c1: es la misma mujer) + el clip del hook c2-P01; el cuerpo (bloques DOLOR a PRUEBA de c1 y sus clips c1-P03 a c1-P15) y el plano de cierre c1-P17 se reutilizan. Cortes SECOS. El hook va como texto arriba (y≈0,12, 0-2,1 s): «¿POR QUÉ NADIE ME DIJO ESTO ANTES?».",
+      "relleno": {
+        "HOOK": "Esto lo tendría que saber todo el mundo. Es una de esas cosas que conviene saber. Eso es lo que quiero que entiendas.",
+        "OFERTA": "Y te lo digo con conocimiento de causa. Es algo que casi nadie te explica. Así es."
+      }
+    },
+    "3": {
+      "titulo": "3 · de rehook 4 — «Para los que la pelean» (VO sobre b-roll, cuerpo de c1)",
+      "generacion": "silencio",
+      "clip_s": 8,
+      "genero": "FEMALE",
+      "edad": 55,
+      "imagen": "Oficina",
+      "prompt": "ugc, iphone shot. Mujer argentina 55 años, lentes finos negros, remera azul, sentada en silla de oficina negra, pared gris clara; de frente, mira a cámara, tranquila. Luz de día. Plano medio a la altura de los ojos. no text.",
+      "winner": "rehook 4",
+      "nota": "Referencia `rehook 4` (37 s): el MISMO anuncio que rehook 1 con otro hook. Se generan sólo estos 2 bloques (MISMA imagen «Oficina» de c1) + el clip del hook c3-P01; el cuerpo y el cierre son los de c1. Cortes SECOS. Hook como texto arriba (y≈0,16, 0-3,3 s): «PARA LOS QUE LA PELEAN CON EL ZUMBIDO EN EL OÍDO». Rótulo «60 DÍAS DE GARANTÍA» al cierre (en la ref 33,8-36,3 s).",
+      "relleno": {
+        "OFERTA": "Es una de esas cosas que conviene saber. Te juro.",
+        "HOOK": "Esto lo tendría que saber todo el mundo. Es más común de lo que parece."
+      }
+    },
+    "4": {
+      "titulo": "4 · de rehook 2 — «Señora, si te encuentro, te doy el abrazo más grande» (talking-head)",
+      "generacion": "silencio",
+      "clip_s": 8,
+      "genero": "FEMALE",
+      "edad": 62,
+      "imagenes": [
+        [
+          "Auto",
+          "madre",
+          "ugc, iphone selfie shot. Mujer argentina 40 años, buzo blanco con capucha, sentada en el asiento de un auto estacionado, cinturón puesto; de frente, mira a cámara, emocionada y sonriente. Luz de día. Plano cercano, brazo extendido. no text."
+        ],
+        [
+          "Mesa",
+          "madre",
+          "ugc, iphone shot. Mujer argentina 62 años, lentes finos, pelo corto canoso, suéter beige, sentada a la mesa del comedor; de frente, mira a cámara, serena. Luz de día. Plano medio, lente a la altura de los ojos. no text."
+        ],
+        [
+          "MesaFrasco",
+          "derivada",
+          "Sobre «Mesa»: frasco de gotero Mentra en mano."
+        ],
+        [
+          "AutoFrasco",
+          "derivada",
+          "Sobre «Auto»: frasco de gotero Mentra en mano."
+        ]
+      ],
+      "mapa": {
+        "HOOK": 0,
+        "LA EDAD": 1,
+        "DOLOR": 1,
+        "LA NOCHE + RESIGNACIÓN": 1,
+        "EL GIRO": 1,
+        "LA VÍA": 1,
+        "PRODUCTO": 2,
+        "REMATE": 3,
+        "OFERTA": 3
+      },
+      "voces": {
+        "Auto": [
+          "FEMALE",
+          40
+        ],
+        "AutoFrasco": [
+          "FEMALE",
+          40
+        ],
+        "Mesa": [
+          "FEMALE",
+          62
+        ],
+        "MesaFrasco": [
+          "FEMALE",
+          62
+        ]
+      },
+      "selfie": [
+        "Auto",
+        "AutoFrasco"
+      ],
+      "multi_avatar": true,
+      "objeto_en_mano": true,
+      "_objeto_en_mano": "rehook 2: la señora sostiene el producto desde 35,7 s (plano 6, «explica cómo usarlo») y la mujer del auto en el cierre (45,5 s, plano 7) → derivadas con el frasco desde PRODUCTO y REMATE (sin «no text»).",
+      "winner": "rehook 2",
+      "nota": "Referencia `rehook 2` (55 s): **dos mujeres que HABLAN a cámara.** Hook 0-6,2 s: la del auto (40, buzo blanco) en selfie, reacciona y habla; la mitad de abajo del cuadro es un RECUADRO con el video de la señora (~50 % del alto, 70 % del ancho, centrado) = un tramo MUDO de nuestro a-roll «Mesa» (bloques LA EDAD/DOLOR); rótulo arriba del recuadro. Cuerpo: la señora 62 (lentes, beige, a la mesa) habla 6,2-15,8 · 19,2-27,4 · 35,7-45,5 (desde PRODUCTO con el frasco); b-rolls c4-P03 (cama, 15,8-19,2, con DISOLVENCIA de entrada y salida) y c4-P05 + c4-P05b (3D, 27,4-35,7). Cierre 45,5-54,7: la del auto otra vez, con el frasco. Subtítulo = el ESTÁNDAR de la casa, al medio salvo cabeza/cuello. Sin música (la ref no tiene). Sin endcard (la ref cierra con la selfie).",
+      "relleno": {
+        "HOOK": "Lo repito porque importa mucho.",
+        "DOLOR": "Es una de esas cosas que conviene saber. Es así, de verdad.",
+        "LA NOCHE + RESIGNACIÓN": "Ojo con esto.",
+        "EL GIRO": "Y te lo digo con conocimiento de causa. Mirá lo que te estoy diciendo.",
+        "OFERTA": "Es algo que casi nadie te explica. Eso es lo que quiero que entiendas. Y esto le pasa a muchísima gente. Así es.",
+        "REMATE": "No lo tomes a la ligera.",
+        "LA EDAD": "Esto lo tendría que saber todo el mundo."
+      }
+    },
+    "5": {
+      "titulo": "5 · de rehook 5 — «Más de 50 y no para: última oportunidad» (médica en PIP sobre b-roll)",
+      "generacion": "silencio",
+      "clip_s": 8,
+      "genero": "FEMALE",
+      "edad": 45,
+      "imagen": "MedicaCroma",
+      "prompt": "ugc, iphone shot. Médica argentina 45 años, lentes finos, guardapolvo blanco, de pie ante pared lisa verde croma; de frente, mira a cámara, sonriente. Luz pareja. Plano medio de la cintura para arriba. no text.",
+      "winner": "rehook 5",
+      "nota": "Referencia `rehook 5` (44 s): **la médica HABLA todo el video recortada (sin fondo) abajo a la derecha**, de la cintura para arriba, ~30 % del alto del cuadro, sobre 19 b-rolls a pantalla completa (c5-P01 a c5-P19) con DISOLVENCIAS cortas entre ellos (17 en la ref). Fondo verde croma para recortarla (`/croma-pip`; o MatAnyone si queda borde). Sin carteles. Subtítulo = el ESTÁNDAR de la casa, al medio (no tapa a la médica). Música de SU referencia (`Downloads/R72/_referencias/_musica.json`). Sin endcard (la ref cierra con el producto).",
+      "relleno": {
+        "HOOK": "Esto lo tendría que saber todo el mundo. Tal cual.",
+        "ÚLTIMA OPORTUNIDAD": "Y te lo digo con conocimiento de causa. Es así, de verdad.",
+        "DOLOR": "Es algo que casi nadie te explica. Te juro.",
+        "URGENCIA": "Quedate con esto.",
+        "LA PROMO": "Esto lo tendría que saber todo el mundo. Es así, de verdad.",
+        "LA VÍA": "Así es.",
+        "OFERTA": "Es una de esas cosas que conviene saber. Clarísimo."
+      }
+    }
+  },
+  "notas_final": [
+    "**Qué se genera:** c1 7 bloques a-roll + 15 VIDEO de b-roll · c2 2 bloques + 1 VIDEO · c3 2 bloques + 1 VIDEO · c4 9 bloques (4 imágenes: 2 madres + 2 derivadas) + 3 VIDEO · c5 7 bloques (médica en croma) + 19 VIDEO. Ninguna endcard (ninguna referencia la tiene).",
+    "**Edición:** c1-c3 y c4 sin música (sus refs no tienen); c5 con la música de rehook 5. Cortes de la referencia: c1 secos + 1 apertura · c2 y c3 secos · c4 2 disolvencias · c5 disolvencias entre b-rolls."
+  ]
+}

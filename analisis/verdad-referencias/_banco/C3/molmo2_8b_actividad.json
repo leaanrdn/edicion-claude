@@ -1,0 +1,30 @@
+{
+ "filas": [
+  {
+   "ref": "R68-jj2",
+   "k": 0,
+   "t0": 0.0,
+   "t1": 0.8,
+   "texto": "Cerebro dividido muestra actividad eléctrica y sonora en ambos hemisferios.",
+   "s": 94.85
+  },
+  {
+   "ref": "R68-jj2",
+   "k": 1,
+   "t0": 0.8,
+   "t1": 5.1,
+   "texto": "Hombre toma selfie en gimnasio con ojeras.",
+   "s": 87.37
+  }
+ ],
+ "segundos_total": 182.2,
+ "s_por_fila": 91.1,
+ "info_carga": {
+  "modelo": "molmo2_8b",
+  "motor": "transformers 4-bit nf4",
+  "comando": "bench_adaptadores.py molmo2_8b A",
+  "transformers": "4.57.1",
+  "repo": "allenai/Molmo2-8B",
+  "vram_pico_gb_torch": 9.18
+ }
+}

@@ -1,0 +1,43 @@
+Using cache found in C:\Users\user\Downloads\EdicionClaude\.venv-matanyone\modelos\hub\PeterL1n_RobustVideoMatting_master
+  placa de fondo: 34 muestras · desvío 1.5 · elegible 61 % del cuadro
+  - objeto x401-449 y817-883 (0.2 % del cuadro, 0 % de borde): pegado a la persona pero lejos de las muñecas (fondo)
+máscara del cuadro 0: 42.4 % del cuadro
+  RVM + detector: 135 cuadros en 14 s · tramos con objeto: 27-63 (1.2 s) · 27 % del clip
+Using cache found in C:\Users\user\Downloads\EdicionClaude\.venv-matanyone\modelos\hub\PeterL1n_RobustVideoMatting_master
+
+frame loading (JPEG):   0%|          | 0/36 [00:00<?, ?it/s]
+frame loading (JPEG):  14%|█▍        | 5/36 [00:00<00:00, 41.60it/s]
+frame loading (JPEG):  28%|██▊       | 10/36 [00:00<00:00, 42.61it/s]
+frame loading (JPEG):  42%|████▏     | 15/36 [00:00<00:00, 37.78it/s]
+frame loading (JPEG):  53%|█████▎    | 19/36 [00:00<00:00, 37.34it/s]
+frame loading (JPEG):  64%|██████▍   | 23/36 [00:00<00:00, 35.25it/s]
+frame loading (JPEG):  75%|███████▌  | 27/36 [00:00<00:00, 35.84it/s]
+frame loading (JPEG):  86%|████████▌ | 31/36 [00:00<00:00, 36.16it/s]
+frame loading (JPEG):  97%|█████████▋| 35/36 [00:00<00:00, 36.64it/s]
+frame loading (JPEG): 100%|██████████| 36/36 [00:00<00:00, 37.11it/s]
+
+propagate in video:   0%|          | 0/36 [00:00<?, ?it/s]
+propagate in video:   8%|▊         | 3/36 [00:00<00:01, 23.37it/s]
+propagate in video:  17%|█▋        | 6/36 [00:00<00:01, 20.58it/s]
+propagate in video:  25%|██▌       | 9/36 [00:00<00:01, 18.33it/s]
+propagate in video:  31%|███       | 11/36 [00:00<00:01, 17.65it/s]
+propagate in video:  36%|███▌      | 13/36 [00:00<00:01, 17.74it/s]
+propagate in video:  42%|████▏     | 15/36 [00:00<00:01, 16.69it/s]
+propagate in video:  47%|████▋     | 17/36 [00:00<00:01, 16.79it/s]
+propagate in video:  53%|█████▎    | 19/36 [00:01<00:01, 16.38it/s]
+propagate in video:  58%|█████▊    | 21/36 [00:01<00:00, 16.47it/s]
+propagate in video:  64%|██████▍   | 23/36 [00:01<00:00, 16.05it/s]
+propagate in video:  69%|██████▉   | 25/36 [00:01<00:00, 16.31it/s]
+propagate in video:  75%|███████▌  | 27/36 [00:01<00:00, 16.05it/s]
+propagate in video:  81%|████████  | 29/36 [00:01<00:00, 15.86it/s]
+propagate in video:  86%|████████▌ | 31/36 [00:01<00:00, 16.53it/s]
+propagate in video:  92%|█████████▏| 33/36 [00:01<00:00, 15.95it/s]
+propagate in video:  97%|█████████▋| 35/36 [00:02<00:00, 16.08it/s]
+propagate in video: 100%|██████████| 36/36 [00:02<00:00, 16.83it/s]
+  tramo con objeto 0: cuadros 27-63 · 16 s
+alfa -> C:\Users\user\Downloads\EdicionClaude\analisis\_comparar-rvm\capas-H4-N\rapido\tramo_alfa.mp4  (135 cuadros, 37 s, --rapido: 1 tramos con objeto)
+135 cuadros (medido a 360x640)
+OK: nada entra ni sale del recorte
+frente -> C:\Users\user\Downloads\EdicionClaude\analisis\_comparar-rvm\capas-H4-N\rapido\tramo_frente.mp4  (usar ESTE video con la alfa: el borde no trae color del fondo)
+  etapas: ritmo+geometria 0.1 s · analisis(placa+control) 39.4 s · RVM+detector 13.9 s · objeto tramo0(36cuad) 16.3 s · empalme+posproceso+codificar(135cuad) 7.0 s · recorte(rapido) 37.4 s · gate alfa_parpadeo 2.6 s · control_final 3.7 s
+OK: recorte estable, persona y objeto en mano enteros

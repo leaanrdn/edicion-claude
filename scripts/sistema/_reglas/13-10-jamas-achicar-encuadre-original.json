@@ -1,0 +1,8 @@
+{"fecha":"13-10","quien":"Leandro",
+ "cita":"JAMÁS, NUNCA JAMÁS, ACHIQUES EL ENCUADRE ORIGINAL [H32 ad7: el founder bajado a escala 0,81 con bajar_aroll_titular para que entre el titular]",
+ "reglas_archivo":"reglas/FOUNDER-GRABACION-REAL.md","reglas_seccion":"## Reglas traídas del índice (2026-10-09)",
+ "reglas_texto":"⛔⛔ (13-10, Leandro, H32 ad7) JAMÁS se ACHICA el encuadre original del a-roll: nada de `bajar_aroll_titular`, «Gonza bajado 0,8x» ni pip centrado a menos de 1080 de ancho. El a-roll va a escala 1,0. Si el titular choca con la cara, se achica o se acorta el TITULAR (`--fs`, `--ancho-pct`, menos renglones) o se corta antes; puede pisar el pelo, nunca ojos ni boca. Pisa las recetas viejas «titular con Gonza bajado 0,86» (H26 ad3) y «pip centrado 0,78-0,93» (H25 ad4 / H26 ad4). El pip de ESQUINA (45 %) es un formato, no un achique del encuadre.",
+ "skills":["croma-pip"],
+ "skill_texto":"(13-10) ⛔⛔ JAMÁS achicar el encuadre original del a-roll (ni `bajar_aroll_titular` ni pip centrado <1080): se achica el titular, nunca la persona.",
+ "recordatorio":"⛔⛔ JAMÁS achicar el encuadre original del a-roll (bajar_aroll_titular / pip centrado <1080 prohibidos): se achica el titular, nunca la persona (13-10).",
+ "imprevisto":{"sintoma":"FOUNDER: el founder aparece más chico (escala 0,81 / pip centrado 1000 px) para que entre el titular o por bordes_broll","causa":"receta vieja `bajar_aroll_titular` (H26 ad3) y pip centrado 92,6 % (H26 ad4); Leandro 13-10: JAMÁS achicar el encuadre original","accion":"a-roll y pip centrado a escala 1,0 / 1080 px; achicar o acortar el TITULAR (--fs, --ancho-pct) o cortarlo antes; nunca la persona"}}

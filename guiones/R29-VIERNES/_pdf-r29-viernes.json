@@ -1,0 +1,148 @@
+{
+  "md": "guiones/R29-VIERNES/mentra-r29-viernes-12.md",
+  "out": "C:/Users/user/Downloads/R29-VIERNES-guiones.pdf",
+  "titulo": "MENTRA LABS — R29 · VIERNES",
+  "subtitulo": "Público del día: <b>mujeres 35-55 que trabajan, entrenan y tienen hijos</b>. Viven a mil y el pitido aparece justo cuando frenan; se acostumbraron a taparlo con ruido de fondo.<br/>12 creativos = <b>10 con público</b> (los 10 avatares del brief) + <b>2 videos PIZARRÓN</b>. Es el día del <b>unboxing</b>, el formato que mejor captura de toda la cuenta.<br/><b>Los 12 editados y entregados</b> (35-42 s cada uno).",
+  "intro_titulo": "El ángulo que unifica la tanda",
+  "intro": "<b>Vos organizás todo — menos esto.</b> El villano no es el pitido suelto: es <b>taparlo con ruido de fondo</b> (el ventilador, la tele, la música bajita) en vez de ir a la causa. Es lo único de la semana que no se arregla acomodando mejor los horarios.<br/><br/>Eso permite hablarle a una mujer que resuelve todo <b>sin decirle que está fallando</b>: el problema no es su organización, es que esto no se resuelve por ahí. Y le da al producto un lugar muy concreto — no le pide cambiar la rutina, el entrenamiento ni los horarios, que es justo lo que este público no está dispuesto a mover.<br/><br/>Cada creativo usa el rasgo de su avatar <b>como hook</b>: el ventilador prendido todo el año, la tele para dormirse, el pitido que aparece al terminar de correr, el silencio del campo que lo delató.",
+  "creativos": [
+    {
+      "n": 1,
+      "publico": "Empresaria 50 · abre el paquete en la oficina",
+      "formato": "UGC unboxing · caja de cartón",
+      "dur": "38 s",
+      "subs": "estáticos",
+      "hook": "Me lo hice mandar a la oficina."
+    },
+    {
+      "n": 2,
+      "publico": "Mujer 45 · abre el paquete post entrenamiento",
+      "formato": "UGC unboxing · bolsa de correo",
+      "dur": "39 s",
+      "subs": "karaoke",
+      "hook": "Llegó justo el día que entrené."
+    },
+    {
+      "n": 3,
+      "publico": "Mujer 38 · abre el paquete en el escritorio",
+      "formato": "UGC unboxing · sobre acolchado",
+      "dur": "38 s",
+      "subs": "estáticos",
+      "hook": "Lo abrí en el escritorio, entre reuniones."
+    },
+    {
+      "n": 4,
+      "publico": "(sin público — entra por el problema)",
+      "formato": "Faceless PIZARRÓN 1 · VO nativo Veo mujer 45",
+      "dur": "39 s",
+      "subs": "mv 470 · sin b-roll",
+      "hook": "El pitido no viene de afuera."
+    },
+    {
+      "n": 5,
+      "publico": "(sin público — entra por el ingrediente)",
+      "formato": "Faceless PIZARRÓN 2 · VO nativo Veo hombre 50",
+      "dur": "42 s",
+      "subs": "mv 470 · sin b-roll",
+      "hook": "El Ginkgo tiene una sola tarea."
+    },
+    {
+      "n": 6,
+      "publico": "Mujer 55 · se lo mandó la hija",
+      "formato": "UGC unboxing · caja con nota manuscrita",
+      "dur": "38 s",
+      "subs": "estáticos",
+      "hook": "Me lo mandó mi hija."
+    },
+    {
+      "n": 7,
+      "publico": "Mujer 42 · desde el auto",
+      "formato": "UGC talking-head · auto estacionado",
+      "dur": "38 s",
+      "subs": "karaoke",
+      "hook": "Manejando es cuando más lo escucho."
+    },
+    {
+      "n": 8,
+      "publico": "Mujer 40 · el ventilador todo el año",
+      "formato": "UGC talking-head · dormitorio",
+      "dur": "35 s",
+      "subs": "estáticos",
+      "hook": "Duermo con el ventilador todo el año."
+    },
+    {
+      "n": 9,
+      "publico": "Fonoaudióloga 38 · las de cuarenta consultan más",
+      "formato": "DUALCAST · consultorio (VO hombre pregunta)",
+      "dur": "38 s",
+      "subs": "estáticos",
+      "hook": "¿El pitido no es de gente grande?"
+    },
+    {
+      "n": 10,
+      "publico": "Mujer 48 · se duerme con la tele",
+      "formato": "UGC talking-head · living de noche",
+      "dur": "36 s",
+      "subs": "karaoke",
+      "hook": "Me duermo con la tele prendida."
+    },
+    {
+      "n": 11,
+      "publico": "Mujer 36 · lo nota al terminar de correr",
+      "formato": "DUALCAST · post running (VO hombre pregunta)",
+      "dur": "40 s",
+      "subs": "estáticos",
+      "hook": "¿El pitido te aparece al correr?"
+    },
+    {
+      "n": 12,
+      "publico": "Mujer 52 · lo detectó en el campo",
+      "formato": "DUALCAST · living (VO hombre, ella relata)",
+      "dur": "38 s",
+      "subs": "estáticos",
+      "hook": "¿Cuándo te diste cuenta del pitido?"
+    }
+  ],
+  "notas": [
+    [
+      "Unboxing, el formato del día",
+      "Cuatro piezas (1, 2, 3 y 6) y <b>un envoltorio distinto en cada una</b>: caja de cartón en la oficina, bolsa de correo después de entrenar, sobre acolchado en el escritorio, y caja con nota manuscrita en la que le manda la hija. Cada una suma planos de apoyo —manos abriendo, etiqueta de cerca, gotero en la mano—. Es la corrección del brief: es el formato que mejor captura y el que más rápido se cae si se queda en un solo plano."
+    ],
+    [
+      "Hooks",
+      "Los 12 en ≤7 palabras <b>y con contexto</b>: escuchando la primera frase sola ya se entiende de qué se habla. Cada uno sale del rasgo que define a su avatar, así que si se cae un avatar del brief se cae el creativo entero, no una línea."
+    ],
+    [
+      "Fonemas",
+      "Verificados con el contador rioplatense: los <b>62 bloques de cuerpo en 105-112</b> y los <b>12 de OFERTA en 44-70</b> (el CTA rompe el rango a propósito). En el primer pase 72 de 74 caían fuera — el rango no se estima a ojo."
+    ],
+    [
+      "CTA",
+      "Uno distinto por pieza, sutil y corto. <b>Un solo dato de oferta en toda la tanda</b>: la garantía de sesenta días, en el unboxing del 2. Cero enumeración de plan + envío + garantía + link."
+    ],
+    [
+      "Activos",
+      "Ginkgo protagonista y ningún soporte nombrado en once de los doce. La única dosis va en el pizarrón 5, que es el creativo del ingrediente y tiene la pizarra que la sostiene visualmente."
+    ],
+    [
+      "Tres dualcast: 9, 11 y 12",
+      "La fonoaudióloga, la que corre y la del campo pasaron a <b>dualcast</b>: una voz en off de hombre pregunta y ellas responden a cámara. <b>Mismos guiones</b>, reformados —la respuesta se acorta para que entre la pregunta y el bloque siga midiendo lo mismo—. <b>No reparten igual</b>: el 9 abre con una suposición que ella corrige (4 preguntas), el 11 va con 4 dejando dolor y prueba de ella sola, y el 12 con solo 3, porque es un relato y conviene dejarla hablar. Voz en off de <b>género opuesto</b> al avatar, como manda la regla, y en ninguno hay pregunta en todos los bloques."
+    ],
+    [
+      "Pizarrones: ahora son GRÁFICOS",
+      "La pizarra dejó de ser un texto: es un <b>dibujo grande tipo mapa conceptual</b> con rótulos sueltos de una a tres palabras, nunca renglones ni listas. Se entiende mirándola, sin leerla. El <b>4</b> va con <i>el mapa del pitido</i> —la cabeza de perfil con el zigzag saliendo de la oreja, y alrededor el parlante tachado, las dos figuritas y la llave de luz apagada— y el <b>5</b> con <i>el árbol de vasos</i>, del tronco grueso al hilito que termina en la oreja. Cámara estática, sin b-roll, subs a mv 470, y la primera pizarra vuelve al cierre. <b>Un VO de mujer y otro de hombre.</b>"
+    ],
+    [
+      "Tres dualcast: 9, 11 y 12",
+      "Voz en off de hombre que pregunta, ellas responden a cámara. <b>No reparten igual</b>: el 9 abre con una suposición que ella corrige (4 preguntas), el 11 va con 4 dejando dolor y prueba de ella sola, y el 12 con solo 3, porque es un relato. En ninguno hay pregunta en todos los bloques, y la voz en off es siempre del <b>género opuesto</b> al avatar."
+    ],
+    [
+      "B-roll: cero repetición con la semana",
+      "<b>56 clips, ninguno repetido entre creativos y ninguno usado en R26, R27 ni R28.</b> El banco se filtró contra el ledger de toda la semana antes del criterio de frescura. Se sumaron dos reglas nuevas: <b>ningún b-roll muestra pies</b> (dos clips salieron a cuarentena) y <b>el clip se elige mirando frames, no el nombre del archivo</b> — por nombre se colaron un hombre durmiendo la siesta, un esqueleto dorado y una silueta en llamas."
+    ],
+    [
+      "Estado: tanda cerrada",
+      "<b>12 de 12 editados y entregados</b> en <i>FINAL CLAUDE</i>, con el nombre <i>mentra_&lt;formato&gt;_r29-cN_&lt;publico&gt;.mp4</i>. Duraciones de 35 a 42 s (los dos pizarrones son los más largos porque llevan siete bloques en vez de seis). Audio y video al mismo largo en los doce."
+    ]
+  ]
+}

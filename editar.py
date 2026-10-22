@@ -1,0 +1,1468 @@
+# -*- coding: utf-8 -*-
+"""editar.py — ORQUESTADOR de la ruta de edición a-roll.
+
+Corre la secuencia de `RUNBOOK-EDITAR-ADN.md` sobre una pieza o una tanda entera,
+resolviendo solo dónde vive cada herramienta: los gates acá, el motor en
+`~/.claude/skills/edicion-aroll/`, los QA finales en `scripts/watcher/`.
+
+⛔ NO reemplaza al runbook: lo EJECUTA. El runbook sigue siendo el porqué de cada paso
+y la tabla de qué declarar cuando un gate se pone rojo.
+
+POR QUÉ EXISTE (CLAUDE.md, 2026-09-16): la causa de que una sesión entregue con «Corte»
+o una palabra mordida no es que falte el runbook — es que cada sesión se escribe su
+`edit_rNN.sh` y **ese script se saltea el gate**. Acá `cortes` es un paso de la ruta,
+no algo que haya que acordarse de correr, y `job` no se puede pisar por accidente.
+
+NO ES CERRADO. Todo paso se corre suelto, se saltea, se reanuda o se mira sin ejecutar,
+así que desviarse de la ruta cuesta un flag y no un script nuevo:
+
+    python editar.py <TANDA>                      ruta completa, toda la tanda
+    python editar.py <TANDA> ad3 ad5              sólo esas piezas
+    python editar.py <TANDA> --estado             dónde quedó cada pieza
+    python editar.py <TANDA> --plan               qué haría, paso por paso
+    python editar.py <TANDA> --init               escribe el _edicion.json esqueleto
+    python editar.py <TANDA> ad3 --desde subs     reanudar desde un paso
+    python editar.py <TANDA> ad3 --hasta build    cortar antes de los subs
+    python editar.py <TANDA> ad3 --solo fx        un paso solo
+    python editar.py <TANDA> --saltear cartel
+    python editar.py <TANDA> ad3 -n               imprime los comandos, no corre nada
+    python editar.py <TANDA> ad3 -o fx:--crf=16   pasa flags sueltos a un paso
+    python editar.py <TANDA> ad3 --rehacer-job    desbloquea pisar un job existente
+    python editar.py <TANDA> ad3 --verbose        volcado completo (default: SILENCIOSO,
+                                                  sólo rojos/avisos; todo va a <tanda>/_logs/)
+
+LOS PASOS (ámbito entre paréntesis):
+
+    listar      (tanda)  el listado RECURSIVO: a-roll 8 s vs. b-roll 4 s
+    transcribir (tanda)  Whisper medium
+    anclar      (tanda)  normaliza el ancla «Corte» — PASO FIJO desde el relleno
+    qa_clips    (tanda)  guiones DISTINTOS vs. bloques
+    job         (pieza)  arma edit/job.json          [protegido: ver --rehacer-job]
+    build       (pieza)  spine -> av_nosubs.mp4 + timeline.json
+    cortes      (pieza)  qa_cortes hasta 0 muerde · 0 chasquido
+    subs        (pieza)  quema los subtítulos -> final.mp4
+    qa_subs     (pieza)  contraste + subs_vs_guion (el .ass contra los bloques; rojo = no se entrega)
+    cartel      (pieza)  texto en pantalla, si la pieza lo lleva
+    fx          (pieza)  apertura (+ luz sólo en saltos de plano dentro de la voz; 20-10 «nunca luz») -> entregable en _FINAL/
+    qa_final    (pieza)  transcribe el entregable + caption sobre la cara
+    cierre      (pieza)  UN comando, TODOS los controles de cierre (scripts/verificar/cierre_pieza.py)
+
+⭐ 11-10 ETAPAS (solas, sin pedirlas): ANTES de `subs` corre `etapa_pieza.py <T> <p> av` (controles del cierre sobre
+av_nosubs: b-roll, cortes, coherencia, cuadro intruso, voz escondida…) y ANTES de `fx` `etapa_pieza.py <T> <p> texto`
+(sobre final_txt/final: cartel, texto sobre caras, sub sobre la cabeza del pip, tamaño, presets). ROJO = ese render NO
+corre (se arregla ahí; `--seguir` pasa a la pieza siguiente). Sin cambios desde la última etapa verde → no se repite
+(`edit/_etapas.json`). `--sin-etapas` o EDITAR_SIN_ETAPAS=1 las apagan (emergencia). El cierre completo sigue igual.
+
+CONFIGURACIÓN POR PIEZA — `_edicion.json` en la raíz de la tanda (opcional).
+Es el reemplazo declarativo del `edit_rNN.sh` escrito a mano: lo que antes vivía en un
+script de una tanda, acá es data que el orquestador lee.
+
+    {
+      "_default": { "estilo": "montserrat2", "mv": 470, "fx": "--every 0 --solo-apertura" },   (20-10: NUNCA luz; ver fx_default.py)
+      "ad3": { "guion": "guiones/R61-LUNES/mentra-r61-lunes-10.md", "n": 3,
+               "karaoke": true, "cartel": "EL PITIDO NO SE TAPA",
+               "cartel_opts": "--banda arriba --desde 0 --hasta 3.0" }
+    }
+
+`"estilo": "ugc-dinamico"` (sólo a pedido de Leandro, 28-09) = toda la pieza con PRESETS de texto:
+`scripts/presets/ugc_dinamico.py <T> <p> --plan` → revisar → `--aplicar` (parchea "presets" en el job);
+el paso `subs` corre antes su `--verificar` y para en rojo si los presets no cubren el 100 %.
+⭐ 02-10: el quemado de ugc-dinámico lo hace REMOTION (`scripts/remotion/render_ugc.py`: palabra por palabra +
+`"placas"` de la pieza con gate de lectura; doc analisis/UGC-DINAMICO-REMOTION.md); `"motor": "ass"` = el de antes.
+
+⭐ 08-10: `"autocorregir": true` (pieza o `_default`; APAGADO por default) → ante un ROJO de qa_subs/qa_final/cierre se corre
+`scripts/verificar/autocorregir.py <T> <pieza>` (máx. 2 vueltas): arregla SÓLO lo determinista y con la condición de su PORQUÉ
+(sub sobre la cara · contraste · cuadro intruso en luz · borde en plena voz · palabra de 0 s · casi-homófono · toma sin su
+última palabra → sólo mide) y deja `<pieza>/edit/_AUTOCORRECCION.md`; lo que pide criterio queda en rojo. `--sin-autocorregir`
+o `EDITAR_SIN_AUTOCORREGIR=1` lo apagan (así lo llama el propio autocorregir, sin recursión).
+
+Si la tanda ya trae `_mapa.json` (folder -> [pieza, avatar, avatar2, karaoke]) se usa
+para el nombre del entregable y el color del karaoke, sin duplicar nada.
+"""
+import atexit
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+EDIC = Path(__file__).resolve().parent
+SKILL = Path(os.environ.get("EDICION_AROLL") or Path.home() / ".claude" / "skills" / "edicion-aroll")
+WATCH = EDIC / "scripts" / "watcher"
+# El entregable NO vive en `<tanda>/_FINAL/` (eso es staging de una sesión): la tanda se da por
+# editada cuando está `FINAL CLAUDE/<TANDA>-<PIEZA>.mp4` — es lo que mide `estado_tanda.py`.
+UGC_DINAMICO = "ugc-dinamico"   # estilo de subtítulo de presets (scripts/presets/ugc_dinamico.py), sólo a pedido
+ROBLES = "robles"               # (03-10) las órdenes del ejemplo de Remotion SIN ugc-dinámico: render_ugc.py --robles
+ALIAS_ESTILO = {"single": "palabra", "1palabra": "palabra"}   # (07-10, Leandro) nombres del estilo de 1 palabra a la vez
+ENTREGA = Path(os.environ.get("FINAL_CLAUDE") or Path.home() / "Downloads" / "FINAL CLAUDE")
+
+# La consola es cp1252 y un print con «·» mata el script a mitad ([[shell-windows-trampas]]).
+ENV = {**os.environ, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"}
+
+# (09-10, Leandro: «no quiero ventanas de consola») todo subprocess sale con CREATE_NO_WINDOW.
+try:
+    sys.path.insert(0, str(Path(__file__).resolve().parent / "scripts"))
+    from sistema.sin_ventana import kwargs_sin_ventana as _ksv
+except Exception:  # fallback sin dependencias
+    def _ksv(detach=False):
+        if sys.platform != "win32":
+            return {}
+        si = subprocess.STARTUPINFO()
+        si.dwFlags |= subprocess.STARTF_USESHOWWINDOW
+        si.wShowWindow = 0
+        return {"startupinfo": si}  # sin CREATE_NO_WINDOW: perdía la salida heredada (09-10)
+_SV = _ksv()
+# 20-10: default del `fx` (nueva = sin luces · ya editada = como vino) — ÚNICA fuente, la comparten cierre_pieza/bordes_broll/parche_ventana
+sys.path.insert(0, str(Path(__file__).resolve().parent / "scripts"))
+from comun import fx_default as _fxd  # noqa: E402
+
+# Sin esto el padre bufferea y el log sale DESORDENADO: la salida del subproceso aparece
+# antes del encabezado que la anuncia, y un rojo parece pertenecer al paso equivocado.
+try:
+    sys.stdout.reconfigure(line_buffering=True, encoding="utf-8")
+except Exception:
+    pass
+
+# ⛔ SILENCIOSO POR DEFAULT (Leandro, 2026-09-25 — costo de tokens por sesión). Cada línea que un
+# paso imprime entra al contexto del agente y se re-paga en CADA request siguiente: un build +
+# Whisper + qa sueltan cientos de líneas que nadie lee. La salida completa va a
+# `<tanda>/_logs/<pieza>_<paso>.log`; a la consola sólo llega lo que pide acción (rojos, avisos,
+# el entregable) y, si el paso falla, la cola del log. `--verbose` devuelve el volcado entero.
+VERBOSE = False
+LOGDIR = None
+IMPORTA = re.compile(r"!!|⚠|⛔|Traceback|Error|ERROR|FAIL|ROJO|MUERDE|muerde|chasquido|COLA CERO|"
+                     r"LEAK|ancla reubicada|entregable|estilo:|OK —|en rojo|verde")
+
+# ⛔ El orden NO es libre: `anclar` va DESPUÉS de `job` (necesita el `g` de cada take, que el
+# job trae) y ANTES de `build`. Ponerlo antes falla con FileNotFoundError sobre job.json.
+PASOS = ["listar", "transcribir", "qa_clips",
+         "job", "anclar", "build", "qa_build", "subs", "qa_subs", "cartel", "fx", "qa_final", "cierre"]
+TANDA = {"listar", "transcribir", "qa_clips"}
+# 11-10: antes de estos pasos (renders que consumen lo anterior) corre `etapa_pieza.py <etapa>`
+ETAPA_ANTES = {"subs": "av", "fx": "texto"}
+# «cortes» era el nombre viejo de qa_build: se acepta para no romper la costumbre.
+ALIAS = {"cortes": "qa_build", "contraste": "qa_subs"}
+DESC = {
+    "listar":      "listado recursivo · a-roll 8 s vs. b-roll 4 s",
+    "transcribir": "Whisper medium  (re-corrido da «0 clips»: SALTA los .json que ya existen)",
+    "qa_clips":    "guiones DISTINTOS vs. bloques",
+    "job":         "arma edit/job.json",
+    "anclar":      "corrige el transcript con el doc y deja las anclas (PASO FIJO)",
+    "build":       "spine -> av_nosubs.mp4 + timeline.json",
+    "qa_build":    "cortes + costura (aire_bloques) + orden_bloques + subs_guion",
+    "subs":        "quema subtítulos -> final.mp4",
+    "qa_subs":     "contraste del subtítulo + el sub QUEMADO contra los bloques (subs_vs_guion)",
+    "cartel":      "texto en pantalla (si la pieza lo lleva)",
+    "fx":          "luz en cada corte + apertura -> entregable",
+    "qa_final":    "transcribe el entregable + caption sobre la cara",
+    "cierre":      "UN comando, TODOS los controles de cierre (cierre_pieza.py) — muestra sólo lo rojo",
+}
+
+
+# ─────────────────────────────────────────────────────────── infraestructura
+
+def q(s):
+    """Cita para que el comando impreso se pueda pegar tal cual."""
+    s = str(s)
+    return f'"{s}"' if (" " in s or "(" in s) else s
+
+
+def linea(argv):
+    return " ".join(q(a) for a in argv)
+
+
+def test_cortes_al_dia():
+    """True si la batería de cortes pasó con el `build.py` y el `qa_cortes.py` de HOY. Si alguno
+    cambió desde el último verde (o nunca corrió), la corre ahora y sella el resultado."""
+    sello = EDIC / "scripts" / "verificar" / ".test_cortes_ok"
+    firma = " ".join(f"{p.name}:{p.stat().st_mtime_ns}" for p in
+                     (SKILL / "build.py", EDIC / "qa_cortes.py") if p.exists())
+    if sello.exists() and sello.read_text(encoding="utf-8").strip() == firma:
+        print("-- test_cortes: al día (motor y control sin cambios desde el último verde)")
+        return True
+    print("-- test_cortes: build.py o qa_cortes.py cambiaron → corre la batería (~25 s)")
+    rc = subprocess.run([sys.executable, str(EDIC / "scripts" / "verificar" / "test_cortes.py")],
+                        env={**os.environ, "PYTHONUTF8": "1"}, **_SV).returncode
+    if rc == 0:
+        sello.write_text(firma, encoding="utf-8")
+    return rc == 0
+
+
+def tiempo_paso(tanda, pieza, paso, t0, rc, dry):
+    """⛔ 20-10 (Leandro: «SI O SI se registren los tiempos de CADA PROCESO»): una línea por paso en
+    `<tanda>/_logs/_tiempos_pasos.jsonl`. Sólo escribe; nunca frena la edición."""
+    if dry:
+        return
+    try:
+        t1 = time.time()
+        (tanda / "_logs").mkdir(exist_ok=True)
+        with open(tanda / "_logs" / "_tiempos_pasos.jsonl", "a", encoding="utf-8") as fh:
+            fh.write(json.dumps({"pieza": pieza, "paso": paso, "rc": rc,
+                                 "ini": time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(t0)),
+                                 "fin": time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(t1)),
+                                 "seg": round(t1 - t0, 1)}, ensure_ascii=False) + "\n")
+    except Exception:
+        pass
+
+
+def correr(argv, dry, cwd=None):
+    """Devuelve el exit code. Imprime SIEMPRE el comando: nada corre a escondidas."""
+    print(f"   $ {linea(argv)}")
+    if dry:
+        return 0
+    if VERBOSE or LOGDIR is None:
+        r = subprocess.run([str(a) for a in argv], env=ENV, cwd=str(cwd or EDIC), **_SV)
+        return r.returncode
+    r = subprocess.run([str(a) for a in argv], env=ENV, cwd=str(cwd or EDIC),
+                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                       text=True, encoding="utf-8", errors="replace", **_SV)
+    LOGDIR.mkdir(exist_ok=True)
+    nombre = re.sub(r"[^\w.-]+", "_", Path(str(argv[1] if len(argv) > 1 else argv[0])).stem)
+    log = LOGDIR / f"{nombre}.log"
+    with open(log, "a", encoding="utf-8") as fh:
+        fh.write(f"\n$ {linea(argv)}\n{r.stdout}")
+    lineas = r.stdout.splitlines()
+    clave = [l for l in lineas if IMPORTA.search(l)]
+    for l in clave[-15:]:
+        print(f"     {l}")
+    if len(clave) > 15:
+        print(f"     … {len(clave) - 15} líneas clave más en el log")
+    if r.returncode != 0:
+        print(f"   !! rc={r.returncode} · últimas líneas:")
+        for l in lineas[-20:]:
+            print(f"     {l}")
+    print(f"   (log completo: {log})")
+    return r.returncode
+
+
+MP4_PASOS = ("build", "subs", "cartel", "fx")
+
+
+def mp4_malos(paso, tanda, folder, cfg, t0):
+    """⛔ 11-10 (Leandro): después de CADA paso que renderiza, el mp4 que dejó tiene que estar SANO (> 10 kB y stream de
+    video ≈ la duración de su entrada; con NVENC un ffmpeg que cae deja 48 bytes y nadie lo ve hasta el final).
+    Devuelve [(ruta, motivo)] de los mp4 de ESTE paso (modificados desde t0) que no lo están."""
+    if str(SKILL) not in sys.path:
+        sys.path.insert(0, str(SKILL))
+    from venc import mp4_sano, vdur
+    edit = tanda / folder / "edit"
+    nuevos = lambda pats: [f for pat in pats for f in sorted(edit.glob(pat)) if f.stat().st_mtime >= t0 - 1]
+    items = []                                    # (mp4, duración esperada | None = la de su audio)
+    if paso == "build":
+        items = [(f, None) for f in nuevos(["av_nosubs.mp4"])]
+    elif paso == "subs":
+        av = edit / "av_nosubs.mp4"
+        D = vdur(av) if av.exists() else None
+        items = [(f, D) for f in nuevos(["final.mp4"])]
+    elif paso == "cartel":
+        fin = edit / "final.mp4"
+        D = vdur(fin) if fin.exists() else None
+        items = [(f, D) for f in nuevos(["final_txt*.mp4", "final_rot_*.mp4"])]
+    elif paso == "fx":
+        out, _, _ = entregable(tanda, folder, cfg)
+        src = edit / "final_txt.mp4"
+        src = src if src.exists() else edit / "final.mp4"
+        if out.exists() and out.stat().st_mtime >= t0 - 1:
+            items = [(out, vdur(src) if src.exists() else None)]
+    malos = []
+    for f, D in items:
+        ok, why = mp4_sano(f, D)
+        if not ok:
+            malos.append((f, why))
+    return malos
+
+
+def verificar_mp4_paso(paso, tanda, folder, cfg, cs, t0, dry):
+    """Chequea los mp4 del paso; si alguno está roto lo borra y repite el paso UNA vez con libx264
+    (`EDICION_NO_NVENC=1`). Devuelve 0 (sano) o 1 (rojo claro). Si todo está sano: ~0,1 s por mp4 y nada impreso."""
+    if dry or paso not in MP4_PASOS:
+        return 0
+    malos = mp4_malos(paso, tanda, folder, cfg, t0)
+    if not malos:
+        return 0
+    for f, why in malos:
+        print(f"   ⚠ {folder}/{paso}: {f.name} NO está sano ({why}) — se borra y se repite el paso con libx264")
+        f.unlink(missing_ok=True)
+    antes = ENV.get("EDICION_NO_NVENC")
+    ENV["EDICION_NO_NVENC"] = "1"
+    try:
+        t1 = time.time()
+        rc = 0
+        for c in cs:
+            rc = correr(c, dry) or rc
+    finally:
+        if antes is None:
+            ENV.pop("EDICION_NO_NVENC", None)
+        else:
+            ENV["EDICION_NO_NVENC"] = antes
+    malos = mp4_malos(paso, tanda, folder, cfg, t1) if rc == 0 else [(Path("?"), f"el reintento salió con rc={rc}")]
+    if malos:
+        for f, why in malos:
+            print(f"   !! {folder}/{paso}: MP4 ROTO ({f.name}: {why}) también con libx264 — NO se sigue con un archivo roto. "
+                  f"Mirá el log del paso y re-corré `--desde {paso}`.")
+        return 1
+    print(f"   ✓ {folder}/{paso}: el reintento con libx264 dejó el mp4 sano")
+    return 0
+
+
+def diagnostico_rojo(tanda, pieza, paso):
+    """⛔ 04-10 (R68: los `editor` gastaron ~22 M tokens leyendo `_logs/` + grep de IMPREVISTOS.md para entender un
+    rojo). Un paso en rojo → `diagnostico_rojo.py` escribe `<pieza>/edit/_ROJO.md` (gate · qué dijo · filas de
+    IMPREVISTOS · comando) y acá se muestran ≤ 15 líneas. Un fallo del diagnóstico NUNCA frena la edición."""
+    try:
+        r = subprocess.run([sys.executable, str(EDIC / "scripts" / "verificar" / "diagnostico_rojo.py"),
+                            str(tanda), pieza, "--paso", paso], env=ENV, cwd=str(EDIC), capture_output=True,
+                           text=True, encoding="utf-8", errors="replace", timeout=90, **_SV)
+        ls = [l for l in (r.stdout or "").splitlines() if l.strip()]
+        if ls:
+            print("   ── diagnóstico (leer esto, no los logs):")
+            for l in ls[:15]:
+                print(f"     {l}")
+    except Exception as e:  # noqa: BLE001
+        print(f"   ⚠ diagnostico_rojo no corrió ({type(e).__name__}) — se sigue")
+
+
+def _autocorregir_activo(cfg, pieza):
+    """`"autocorregir": true` en `_edicion.json` (pieza o `_default`). Apagado por default; `EDITAR_SIN_AUTOCORREGIR=1` lo apaga
+    para los `editar.py` que lanza el propio autocorregir (sin recursión)."""
+    if os.environ.get("EDITAR_SIN_AUTOCORREGIR") or "--sin-autocorregir" in sys.argv:
+        return False
+    return bool(cfg.get(pieza, "autocorregir", False))
+
+
+def _autocorregir(tanda, pieza):
+    """Corre `scripts/verificar/autocorregir.py <tanda> <pieza>` (arregla lo determinista, hasta 2 vueltas, escribe
+    `<pieza>/edit/_AUTOCORRECCION.md`). True = el cierre quedó sin ROJO."""
+    print(f"   ↻ autocorregir {pieza} (probando los arreglos deterministas; `_AUTOCORRECCION.md` dice qué hizo)")
+    r = subprocess.run([PY_PASOS, str(EDIC / "scripts" / "verificar" / "autocorregir.py"), str(tanda), pieza], env=ENV,
+                       cwd=str(EDIC), capture_output=True, text=True, encoding="utf-8", errors="replace", **_SV)
+    for l in (r.stdout or "").splitlines()[-14:]:
+        print(f"     {l}")
+    return r.returncode == 0
+
+
+def _py_con_cv2():
+    """Intérprete para los pasos: el actual si tiene cv2; si no, Python312 (05-10, R69 ad3/ad4: `python` de
+    Git Bash = venv de video-use SIN cv2 → fx_pass fallaba y dejaba el FINAL a medias)."""
+    try:
+        import cv2  # noqa: F401
+        return sys.executable
+    except ImportError:
+        alt = Path(r"C:/Program Files/Python312/python.exe")
+        if alt.exists():
+            print(f"   ⓘ {sys.executable} no tiene cv2 → los pasos corren con {alt}")
+            return str(alt)
+        return sys.executable
+
+
+PY_PASOS = _py_con_cv2()
+
+
+def py(script, *args):
+    return [PY_PASOS, str(script), *args]
+
+
+class Cfg:
+    """Config de la tanda: `_edicion.json` manda, `_mapa.json` completa."""
+
+    def __init__(self, tanda):
+        self.ed = self._leer(tanda / "_edicion.json")
+        self.mapa = self._leer(tanda / "_mapa.json")
+        # renovada réplica: pieza → música de SU referencia sin voz (scripts/musica/musica_referencias.py)
+        self.musica_ref = self._leer(tanda / "_referencias" / "_musica.json").get("piezas", {})
+        # carpetas cN (R66/R67/R69 c2) = adN del mapa de música (IMPREVISTOS: «c2 sin la música de su ref»)
+        self.musica_ref.update({re.sub(r"^ad", "c", k): v for k, v in list(self.musica_ref.items()) if k.startswith("ad")})
+
+    @staticmethod
+    def _leer(p):
+        if not p.exists():
+            return {}
+        try:
+            return json.loads(p.read_text(encoding="utf-8"))
+        except Exception as e:
+            print(f"!! {p.name} no se pudo leer ({e}) — se sigue sin él")
+            return {}
+
+    def get(self, pieza, clave, default=None):
+        if clave == "music" and "music" not in self.ed.get(pieza, {}) and pieza in self.musica_ref:
+            return self.musica_ref[pieza]   # la de su referencia le gana al _default (Leandro 30-09)
+        for d in (self.ed.get(pieza, {}), self.ed.get("_default", {})):
+            if clave in d:
+                # (07-10, Leandro) el estilo `palabra` también se pide `single` o `1palabra`
+                return ALIAS_ESTILO.get(d[clave], d[clave]) if clave == "estilo" else d[clave]
+        return default
+
+    def pieza_nombre(self, folder):
+        """El nombre del entregable: del _mapa.json si está, si no el folder."""
+        v = self.get(folder, "pieza")
+        if v:
+            return v
+        m = self.mapa.get(folder)
+        return m[0] if isinstance(m, list) and m else folder
+
+    def karaoke(self, folder):
+        v = self.get(folder, "karaoke")
+        if v is not None:
+            return bool(v)
+        m = self.mapa.get(folder)
+        return bool(isinstance(m, list) and len(m) > 3 and m[3])
+
+
+def aviso_musica_referencias(tanda, cfg, piezas):
+    """Renovada réplica: la música es la de SU referencia sin voz (Leandro 30-09).
+    Avisa si hay referencias sin medir, o si la pieza / su job.json usan otra música."""
+    refs = tanda / "_referencias"
+    vids = [p for p in refs.glob("*") if p.suffix.lower() in (".mp4", ".mov", ".webm", ".mkv")] if refs.is_dir() else []
+    if vids and not (refs / "_musica.json").exists():
+        print(f"!! MÚSICA: {len(vids)} referencias sin medir → .venv-voz/Scripts/python "
+              f"scripts/musica/musica_referencias.py {tanda}   (cada pieza va con la música de SU referencia)")
+        return
+    for p in piezas:
+        quiere = cfg.musica_ref.get(p)
+        # `"music_pedido": "<qué y quién>"` en la pieza = Leandro trajo OTRA música (R68-ad2 04-10, «Raw Vibrations»):
+        # el aviso era un falso positivo que invitaba a deshacer su pedido.
+        if not quiere or cfg.ed.get(p, {}).get("music_pedido"):
+            continue
+        propia = cfg.ed.get(p, {}).get("music")
+        if propia and propia != quiere:
+            print(f"!! MÚSICA {p}: _edicion.json dice {propia!r} pero su referencia trae {quiere!r} — "
+                  "sacar el \"music\" de la pieza salvo pedido de Leandro")
+        job = tanda / p / "edit" / "job.json"
+        try:
+            en_job = json.loads(job.read_text(encoding="utf-8")).get("music") if job.exists() else None
+        except Exception:
+            en_job = None
+        if en_job and en_job != quiere:
+            print(f"!! MÚSICA {p}: el job.json tiene {en_job!r}, su referencia trae {quiere!r} — "
+                  "parchear \"music\" en el job (NO --rehacer-job) y rehacer desde la capa de música")
+
+
+def piezas_de(tanda):
+    """Carpetas de pieza: `ad*` o `c<N>`, sin `_FINAL` ni auxiliares.
+
+    ⭐ `c1`, `c2`… entró el 2026-09-22 porque es como Leandro nombra las carpetas y como se llama
+    la pieza en el doc de bloques (`## 1 · de tinn1`, `R64 · c1`). **Que coincidan mata el
+    desfasaje de [[numeracion-doc-vs-carpetas]]**: con `adN` había que recordar que la carpeta N
+    no era el creativo N. `num_de` saca el número igual de los dos.
+    """
+    return sorted(d.name for d in tanda.iterdir()
+                  if d.is_dir() and not d.name.startswith("_")
+                  and (d.name.startswith("ad") or re.fullmatch(r"c\d+[A-Za-z]*", d.name)))
+
+
+def num_de(folder):
+    """adNO3 -> 3 · ad7 -> 7 · ad1N -> 1. El número que pide armar_job."""
+    m = re.search(r"(\d+)", folder)
+    return int(m.group(1)) if m else None
+
+
+def ruta(x, base):
+    """Una relativa mal parada devuelve «0 clips» con exit 0: acá se absolutiza."""
+    p = Path(x)
+    return p if p.is_absolute() else (base / p).resolve()
+
+
+def entregable(tanda, folder, cfg):
+    """⛔ RÉPLICA (03-10, RETRO 02-10 E3): con planos de la referencia SIN material el entregable es PROVISORIO y no
+    va a FINAL CLAUDE. -> (Path, faltan[str], ref|None). La usan `fx`, `qa_final`, `cierre` y `cierre_pieza.py`."""
+    pieza = cfg.pieza_nombre(folder)
+    final_dir = ruta(cfg.get(folder, "entrega", ENTREGA), EDIC)
+    try:
+        sys.path.insert(0, str(EDIC / "scripts" / "verificar"))
+        import estructura_referencia as er
+        faltan, ref = er.faltan_planos(str(tanda), folder), er.winner_de(str(tanda), folder)
+    except Exception as ex:  # noqa: BLE001
+        print(f"   ⚠ estructura_referencia no cargó ({ex}): sin chequeo PROVISORIO")
+        faltan, ref = [], None
+    if faltan:
+        return tanda / folder / f"{tanda.name}-{pieza}-PROVISORIO.mp4", faltan, ref
+    return final_dir / f"{tanda.name}-{pieza}.mp4", [], ref
+
+
+# ─────────────────────────────────────────────────────────── pasos de tanda
+
+def paso_listar(tanda, dry):
+    """El listado recursivo, separando por duración. No shellea `find`: lo mide."""
+    exts = {".mp4", ".jpg", ".jpeg", ".png"}
+    files = [f for f in tanda.rglob("*")
+             if f.is_file() and f.suffix.lower() in exts and "edit" not in f.parts]
+    # El motor entrega 8,00 s (a-roll = un bloque) o 4,00 s (b-roll). Cualquier otra duración
+    # NO es ninguno de los dos y hay que mirarla: un binario por umbral la esconde.
+    grupos = {"a-roll": [], "b-roll": [], "imagen": [], "RARO": []}
+    for f in sorted(files):
+        if f.suffix.lower() != ".mp4":
+            grupos["imagen"].append((f, None))
+            continue
+        d = duracion(f)
+        if d is None:
+            grupos["RARO"].append((f, d))
+        elif abs(d - 8.0) <= 0.35:
+            grupos["a-roll"].append((f, d))
+        elif abs(d - 4.0) <= 0.35:
+            grupos["b-roll"].append((f, d))
+        else:
+            grupos["RARO"].append((f, d))
+    print(f"   {len(files)} archivos · " + " · ".join(f"{len(v)} {k}" for k, v in grupos.items()))
+    for rot, lst in grupos.items():
+        for f, d in lst:
+            dd = f"{d:5.2f}s" if d else "     —"
+            print(f"     {rot:7} {dd}  {f.relative_to(tanda)}")
+    if grupos["b-roll"]:
+        print("   ⚠ el b-roll NUNCA va al spine: 4 s de silencio en el medio de la pieza")
+    if grupos["RARO"]:
+        print("   ⚠ hay clips que no miden ni 8 s ni 4 s: mirarlos antes de armar el job")
+        print("     (un clip ya recortado, un b-roll de banco, o un a-roll que el motor cortó)")
+    return 0
+
+
+def duracion(f):
+    try:
+        r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                            "-of", "csv=p=0", str(f)], capture_output=True, text=True, **_SV)
+        return float(r.stdout.strip())
+    except Exception:
+        return None
+
+
+def cmds_tanda(paso, tanda, cfg, piezas):
+    if paso == "transcribir":
+        return [py(EDIC / "transcribir.py", str(tanda), *piezas)]
+    if paso == "qa_clips":
+        # ⛔ 12-10: el guión es el de CADA PIEZA (campo `guion` de su entrada en _edicion.json; cae al `_default`).
+        por_guion = {}
+        for p in piezas:
+            g = cfg.get(p, "guion")
+            if g and cierre_declarado(cfg, p, "clips"):
+                print(f"   – qa_clips de {p} declarado en _edicion.json (_cierre_clips) — se saltea")
+                continue
+            if g:
+                por_guion.setdefault(str(ruta(g, EDIC)), []).append(p)
+        if not por_guion:
+            print("   – sin `guion` en _edicion.json (ni por pieza ni en `_default`): qa_clips se saltea")
+            return []
+        return [py(EDIC / "qa_clips_generados.py", str(tanda), g, ",".join(ps)) for g, ps in por_guion.items()]
+    return []
+
+
+# ─────────────────────────────────────────────────────────── pasos de pieza
+
+def storyboard_de(d):
+    """El `storyboard.json` de una pieza VO SOBRE B-ROLL (motor `build_av.py`), o None si es a-roll.
+    Es la misma señal que usa `cierre_pieza.py` para correr `aire_bloques --vo`."""
+    return next((p for p in (d / "storyboard.json", d / "edit" / "storyboard.json") if p.exists()), None)
+
+
+def silueta_normal(v, folder=""):
+    """`silueta_fuerza` va en escala 0,0-1,0 (`subs.py`: ≥ 1 = silueta COMPLETA, sin escalar). El gate
+    `qa_contraste_render` la imprimía «60/100» y se escribía `60` (R68 ad3 80, ad4 60 → salieron al 100 %).
+    ✅ 04-10: un valor > 1 se toma como PORCENTAJE (60 → 0.6), con aviso. 1.0 sigue siendo 1.0 (FOUNDER)."""
+    if v is None or v == "":
+        return None
+    try:
+        f = float(v)
+    except (TypeError, ValueError):
+        return v
+    if 1.0 < f <= 2.0:   # 08-10 JOACO ad2/ad4: 1.2 se tomaba como 0.012 (sin sombra) → tope 1.0
+        print(f"   ⚠ {folder}: \"silueta_fuerza\": {v} > 1 → se toma como 1.0 (sombra completa)")
+        return 1.0
+    if f > 2.0:
+        print(f"   ⚠ {folder}: \"silueta_fuerza\": {v} está en escala 0-1 → se toma como {f / 100:g} ({v} %)")
+        return round(f / 100, 3)
+    return f
+
+
+def propagar_silueta(job, cfg, folder):
+    """✅ 04-10 (R68-ad4): `"silueta_fuerza"` de la PIEZA en `_edicion.json` sólo llegaba al job al CREARLO; con
+    `edit/job.json` ya existente `qa_contraste_render` seguía rojo. Antes de `subs` se copia al job (normalizada a
+    0-1). Si el job ya trae el MISMO valor crudo (p. ej. 80 en los dos, R68 ad3), no se toca: sólo se avisa."""
+    v = cfg.ed.get(folder, {}).get("silueta_fuerza")
+    if v is None or not job.exists():
+        return
+    try:
+        J = json.loads(job.read_text(encoding="utf-8"))
+    except Exception as ex:  # noqa: BLE001
+        print(f"   !! {folder}: no pude leer {job} para propagar silueta_fuerza ({ex})")
+        return
+    if J.get("silueta_fuerza") == v:
+        if isinstance(v, (int, float)) and v > 1:
+            print(f"   ⚠ {folder}: \"silueta_fuerza\": {v} en job y _edicion.json = silueta COMPLETA (subs.py va en 0-1); "
+                  f"si se quería {v} %, poner {v / 100:g} en _edicion.json")
+        return
+    nuevo = silueta_normal(v, folder)
+    if J.get("silueta_fuerza") == nuevo:
+        return
+    print(f"   + {folder}: silueta_fuerza del job {J.get('silueta_fuerza')} → {nuevo} (de _edicion.json)")
+    J["silueta_fuerza"] = nuevo
+    job.write_text(json.dumps(J, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def cmds_pieza(paso, tanda, folder, cfg, o, rehacer_job, dry=False):
+    d = tanda / folder
+    edit = d / "edit"
+    job = edit / "job.json"
+    pieza = cfg.pieza_nombre(folder)
+    final_dir = ruta(cfg.get(folder, "entrega", ENTREGA), EDIC)
+    sb = storyboard_de(d)
+
+    # ⭐ VO SOBRE B-ROLL EN LA MISMA RUTA (01-10, OK de Leandro; R68-ad2 costó 6 corridas encadenadas a mano):
+    # con `storyboard.json` en la pieza, `python editar.py <T> <p>` hace job mínimo → (transcribe la VO si
+    # falta) → build_av → aire_bloques --vo → subs (+ `sub_zonas`) → rótulos + cartel → fx → cierre.
+    if sb and paso == "job":
+        if job.exists():
+            print(f"   – {folder}: job.json ya existe (VO sobre b-roll) — no se pisa")
+        elif not dry:
+            edit.mkdir(parents=True, exist_ok=True)
+            try:   # ✅ 04-10 (R68-ad4): sin `music` el job rompía `cortes_al_compas` (KeyError) en qa_final
+                _mus = json.loads(sb.read_text(encoding="utf-8")).get("music")
+            except Exception:  # noqa: BLE001
+                _mus = None
+            _sf = silueta_normal(cfg.get(folder, "silueta_fuerza"), folder)
+            job.write_text(json.dumps({
+                "_comentario": f"{tanda.name}-{folder} — VO sobre b-roll. Este job SÓLO alimenta subs.py; av_nosubs.mp4 "
+                               "+ timeline.json los escribe build_av.py con el storyboard.json de la pieza. `music` "
+                               "va sólo para cortes_al_compas (subs.py no la usa; la mezcla es de build_av).",
+                "estilo": str(cfg.get(folder, "estilo", "montserrat2")), "mv": cfg.get(folder, "mv", 470),
+                "proper": ["mentra"], "concepts": ["tinnitus"], "shadow_style": "silueta",
+                # `"silueta_fuerza"` en _edicion.json: lo que pide `qa_contraste_render` en rojo (escala 0-1)
+                **({"silueta_fuerza": _sf} if _sf else {}),
+                **({"music": _mus} if _mus else {}),
+                "fix": {}},
+                ensure_ascii=False, indent=2), encoding="utf-8")
+            print(f"   + {folder}: job.json mínimo creado (VO sobre b-roll: estilo y mv de _edicion.json)")
+        return []
+    if sb and paso == "anclar":
+        print(f"   – {folder}: VO sobre b-roll — no hay takes que anclar")
+        return []
+    if sb and paso == "build":
+        cs = []
+        try:
+            audio = json.loads(sb.read_text(encoding="utf-8"))["audio"]
+        except Exception as ex:  # noqa: BLE001
+            print(f"   !! {folder}: no pude leer `audio` de {sb} ({ex})")
+            return None
+        if not (edit / "transcripts" / (Path(audio).stem + ".json")).exists():
+            cs.append(py(EDIC / "scripts" / "audio" / "transcribir_vo.py", str(d), audio))
+        return cs + [py(SKILL.parent / "ugc-broll-ad" / "build_av.py", str(sb)) + o.get("build", [])]
+    if sb and paso == "qa_build":
+        # qa_cortes y qa_orden_bloques miden TAKES (no hay): acá el control es la pausa de la voz, una por una.
+        cs = [py(EDIC / "scripts" / "verificar" / "aire_bloques.py", str(tanda), folder, "--vo") + o.get("qa_build", []),
+              # 04-10: ¿el motor recortó VOZ? (sílabas bajas tomadas por silencio; R68-ad3/ad4 con todo verde)
+              py(EDIC / "scripts" / "verificar" / "voz_recortada.py", str(tanda), folder)]
+        g = cfg.get(folder, "guion") or cfg.get("_default", "guion")
+        n = cfg.get(folder, "n") or num_de(folder)
+        if g and n is not None:
+            cs.append(py(EDIC / "qa_subs_guion.py", str(tanda), str(ruta(g, EDIC)), str(n)))
+        return cs
+
+    if paso == "job":
+        g = cfg.get(folder, "guion") or cfg.get("_default", "guion")
+        if not g:
+            print(f"   – {folder}: sin `guion` en _edicion.json — job se saltea")
+            return []
+        if job.exists() and not rehacer_job:
+            # ⛔ Re-correr armar_job PISA el job y BORRA los tails, el fix dict,
+            # keep_internal y el b-roll ([[armar-job-pisa-el-job-entero]]).
+            print(f"   – {folder}: job.json ya existe — NO se pisa. `--rehacer-job` si es a propósito.")
+            return []
+        n = cfg.get(folder, "n") or num_de(folder)
+        if n is None:
+            print(f"   !! {folder}: no pude deducir el número de pieza — poné \"n\" en _edicion.json")
+            return None
+        c = py(EDIC / "armar_job.py", str(d), str(ruta(g, EDIC)), str(n))
+        if cfg.karaoke(folder):
+            c.append("--karaoke")
+        for flag, clave in (("--mv", "mv"), ("--music", "music"), ("--estilo", "estilo")):
+            v = cfg.get(folder, clave)
+            if v is not None and not (clave == "estilo" and v in (UGC_DINAMICO, ROBLES)):   # no son estilos de subs.py
+                c += [flag, str(v)]
+        return [c + o.get("job", [])]
+
+    if paso == "anclar":
+        # Toma el directorio de la PIEZA (no el de la tanda) y necesita el job ya armado:
+        # lee el `g` de cada take para corregir el transcript contra el guión.
+        if not job.exists():
+            print(f"   !! {folder}: falta {job} — `anclar` va DESPUÉS de `job`")
+            return None
+        return [py(SKILL / "scripts" / "anclar_bloques.py", str(d))]
+
+    if paso == "build":
+        if not job.exists():
+            print(f"   !! {folder}: falta {job} — corré el paso `job` primero")
+            return None
+        cs = [py(SKILL / "build.py", str(job)) + o.get("build", [])]
+        # ⛔ FV4 tras cada build (08-10, R4-ANG «single»: el build re-mezcla el spine CRUDO y `--desde build` dejaba la
+        # voz sin aislar; los agentes re-corrían `voz_fv4_en_base.py` a mano). FOUNDER = siempre (regla del 30-09);
+        # otra tanda, sólo con `"fv4": true`. Va ANTES del split: `split_aroll` conserva el audio de av_nosubs.
+        _fv4 = cfg.get(folder, "fv4", None)
+        if _fv4 is None:
+            _fv4 = "FOUNDER" in str(tanda).upper()
+        # ⭐ `"verdes_auto": true` (08-10, default APAGADO): el build re-compone SOLO pantallas verdes (marco_pip) + split
+        # (`recomponer_verdes.py`, receta de R4-JOACO). marco_pip mezcla la voz de spine.wav (no la FV4) → FV4 va DESPUÉS.
+        # ✅ 08-10 (probado JOACO ad5 centrado + ad6 esquina, cierre verde y duración igual): PRENDIDO por default en
+        # FOUNDER cuando hay `compose.json` y NO hay `_broll_extra.json` (ese caso no lo cubre → sigue verdes_tras_build).
+        _va = cfg.get(folder, "verdes_auto", None)
+        if _va is None:
+            _va = ("FOUNDER" in str(tanda).upper() and (edit / "compose.json").exists()
+                   and not (edit / "_broll_extra.json").exists())
+        if _va:
+            cs.append(py(EDIC / "scripts" / "componer" / "recomponer_verdes.py", str(tanda), folder))
+            if _fv4:
+                cs.append(py(EDIC / "scripts" / "audio" / "voz_fv4_en_base.py", str(tanda), folder))
+            return cs
+        if _fv4:
+            cs.append(py(EDIC / "scripts" / "audio" / "voz_fv4_en_base.py", str(tanda), folder))
+        # ⭐ PANTALLA DIVIDIDA como paso del build (01-10, OK de Leandro): con `edit/split.json`, cada rebuild
+        # vuelve a componer el split/full/placas y a parchear el job (`mv_zonas`, `cortes_forzados`); antes un
+        # `--desde build` lo perdía y había que acordarse de re-correr `split_aroll.py` a mano.
+        # ⛔ SÓLO el split.json de `split_aroll` (planos con `modo`): las piezas FOUNDER tienen OTRO `split.json`
+        # (el de `split_founder.py`, sin `modo`) y ahí este paso NO corre (02-10: lo marcó el agente de quitar_tramo).
+        if (edit / "split.json").exists():
+            try:
+                _pl = json.loads((edit / "split.json").read_text(encoding="utf-8")).get("planos") or []
+            except Exception:  # noqa: BLE001
+                _pl = []
+            # Se decide por el FORMATO, no por el proyecto: R3-GOTAS ad1 (FOUNDER) usa split_aroll a propósito.
+            if _pl and all("modo" in p for p in _pl):
+                cs.append(py(EDIC / "scripts" / "componer" / "split_aroll.py", str(edit), "--job"))
+        # ⛔ 07-10 (R4-MADRE ad5/ad6): un re-build BORRA las pantallas verdes compuestas aparte (compose.json /
+        # _broll_extra fondo-esquina) y se entregó sin ellas. Este paso FRENA con la receta para re-aplicarlas.
+        cs.append(py(EDIC / "scripts" / "verificar" / "verdes_tras_build.py", str(tanda), folder))
+        return cs
+
+    if paso == "qa_build":
+        # ⛔ Los TRES no se saltean: los tres se arreglan con un re-build, y correrlos
+        # después de entregar obliga a rehacer subs, cartel y fx (RUNBOOK, encabezado).
+        cs = [py(EDIC / "qa_cortes.py", str(tanda), folder) + o.get("qa_build", [])]
+        # 30-09 (FOUNDER R2-GON ad2/ad3/ad6 «…con gotas.», «la re—», «esta no—» con todo verde; ad7 con 4 de 6
+        # takes): grabación real cortada en tomas → la última palabra de cada toma entera + N takes = N tomas.
+        if (tanda / folder / "_tomas.json").exists():
+            cs.append(py(EDIC / "scripts" / "verificar" / "fin_de_toma.py", str(tanda), folder))
+            # 16-10 (LOTAPA ad1/03 «…s, afloja», H40 ad3/01 sin «Con»): el gemelo de `fin_de_toma` para el INICIO de cada toma
+            # (Whisper sobre el clip cortado + volumen del arranque); rojo = frena igual que `fin_de_toma`.
+            cs.append(py(EDIC / "scripts" / "verificar" / "inicio_de_toma.py", str(tanda), folder))
+            # 01-10 (C1, OK de Leandro): frase repetida dentro de una toma → queda el ÚLTIMO intento. Rojo sólo por
+            # lo que el `removed`/`start` del job todavía no saca (R2-GON ad5: se dejó el intento cortado).
+            cs.append(py(EDIC / "scripts" / "verificar" / "intentos_repetidos.py", str(tanda), folder))
+        # LA COSTURA (Leandro 27-09): cabeza justa en ≥80 % + hueco parejo 100-180 ms, sobre el
+        # spine. Sólo a-roll (`build.py`): el VO sobre b-roll (`build_av`) no tiene costuras de clip.
+        try:
+            _tipo = json.loads(job.read_text(encoding="utf-8")).get("type") if job.exists() else None
+        except Exception:
+            _tipo = None
+        if _tipo == "aroll":
+            cs.append(py(EDIC / "scripts" / "verificar" / "aire_bloques.py", str(tanda), folder))
+        g = cfg.get(folder, "guion") or cfg.get("_default", "guion")
+        if g:
+            gp = str(ruta(g, EDIC))
+            n = cfg.get(folder, "n") or num_de(folder)
+            dec_orden = cierre_declarado(cfg, folder, "orden")
+            if dec_orden:
+                # ⛔ 12-10: `_cierre_orden` (p. ej. clip partido en dos tomas) ya lo declara el cierre; el paso no corta antes
+                print(f"   – qa_orden_bloques declarado en _edicion.json (_cierre_orden): «{dec_orden[:110]}» — se saltea")
+            else:
+                cs.append(py(EDIC / "qa_orden_bloques.py", str(tanda), gp, folder))
+            if n is not None:
+                cs.append(py(EDIC / "qa_subs_guion.py", str(tanda), gp, str(n)))
+        else:
+            print("   – sin `guion`: corre qa_cortes solo (faltan orden_bloques y subs_guion)")
+        return cs
+
+    if paso == "qa_subs":
+        est = str(cfg.get(folder, "estilo", "montserrat2"))
+        if est == UGC_DINAMICO:
+            # (29-09) el gate ya recorta los presets a su ventana y, con presets, mide el estilo `presets`: la
+            # escalera del HALO (sub + presets) desde abajo, el primero que pasa el umbral + uno (Leandro: «en
+            # relación al umbral contraste texto-fondo»). Rojo = fijar "silueta_fuerza" en el job y --desde subs.
+            cs = [py(EDIC / "qa_contraste_render.py", str(tanda), folder) + o.get("qa_subs", [])]
+        elif est == ROBLES:
+            # (03-10) el contraste de cada renglón ya lo midió el gate de la CAPA (render_ugc → verificar_render)
+            cs = []
+        else:
+            cs = [py(EDIC / "qa_contraste_render.py", str(tanda), folder, "--estilo", est) + o.get("qa_subs", [])]
+        # ⛔ EL SUB CONTRA LOS BLOQUES (Leandro 27-09: «debes verificar par a par transcripción-bloques
+        # para los subtítulos»). Mide el `master.ass` QUEMADO contra el texto de cada bloque y CORTA:
+        # R66-c5 salió con «Provémentra» y todo en verde porque `qa_subs_guion` (en qa_build) sólo
+        # imprime y `qa_final_video` no compara contra el guión. Va antes de `cartel`/`fx`.
+        g = cfg.get(folder, "guion") or cfg.get("_default", "guion")
+        if g:
+            cs.append(py(EDIC / "scripts" / "verificar" / "subs_vs_guion.py", str(tanda), folder,
+                         "--guion", str(ruta(g, EDIC))))
+        else:
+            print("   ⚠ sin `guion` en _edicion.json: subs_vs_guion NO corre — el sub no se compara contra nada")
+        return cs
+
+    if paso == "subs":
+        if not job.exists():
+            print(f"   !! {folder}: falta {job}")
+            return None
+        if not dry:
+            propagar_silueta(job, cfg, folder)
+            # (07-10, R4-ANG ad3/ad4) el job armado ANTES de cambiar el estilo en _edicion.json se quedaba con el
+            # viejo (montserrat2) y subs.py quemaba ése: el estilo de _edicion.json manda y se copia al job.
+            est = cfg.get(folder, "estilo")
+            if est and est not in (UGC_DINAMICO, ROBLES):
+                jj = json.loads(job.read_text(encoding="utf-8"))
+                if str(jj.get("estilo")) != str(est):
+                    print(f"   estilo del job: {jj.get('estilo')} → {est} (manda _edicion.json)")
+                    jj["estilo"] = est
+                    job.write_text(json.dumps(jj, ensure_ascii=False, indent=1), encoding="utf-8")
+            # (21-10, H36 ad2 salió k-bold + karaoke amarillo) karaoke HEREDADO del job viejo: el job manda lo de
+            # `_edicion.json` (cfg.karaoke); k-bold (estilo 4/5 o karaoke_caja) JAMÁS lleva karaoke.
+            if est and est not in (UGC_DINAMICO, ROBLES):
+                jj = json.loads(job.read_text(encoding="utf-8"))
+                kb = str(jj.get("estilo")) in ("4", "5") or "bold" in str(jj.get("estilo")).lower() or bool(jj.get("karaoke_caja"))
+                if jj.get("karaoke") and (kb or not cfg.karaoke(folder)):
+                    print(f"   karaoke heredado del job descartado (estilo {jj.get('estilo')}; karaoke en _edicion.json: {cfg.karaoke(folder)})")
+                    jj["karaoke"] = False
+                    jj.pop("karaoke_color", None)
+                    job.write_text(json.dumps(jj, ensure_ascii=False, indent=1), encoding="utf-8")
+            # (08-10, R4-ANG ad4 «tarea» volvió a pisar la cabeza) `split_aroll --job` REHACE `mv_zonas` en cada build y
+            # se perdían las zonas puestas a mano. Las FIJAS van en `_edicion.json` de la pieza: `"mv_zonas":
+            # [[t0, t1, mv], …]` y se copian acá; donde se superponen con las del job, mandan ellas.
+            reaplicar_mv_zonas(job, cfg, folder)
+        cs = [py(SKILL / "subs.py", str(job)) + o.get("subs", [])]
+        if cfg.get(folder, "estilo") == UGC_DINAMICO:
+            # ⛔ UGC-DINÁMICO (Leandro 28-09): toda la pieza con presets. Antes de quemar, el gate: el job
+            # tiene que traer "presets" que cubran y MUESTREN el 100 % de las palabras, sin repetidos
+            # seguidos, al cuadro, en el safe zone y sin tocar cabeza/cuello. Rojo = no se quema.
+            # ⭐ 02-10 (Leandro: «quisiera que ugc-dinámico sea con REMOTION»): el quemado lo hace Remotion
+            # (scripts/remotion/render_ugc.py: mismos renglones + palabra por palabra + PLACAS con gate de
+            # lectura); el motor ASS de subs.py queda sólo con `"motor": "ass"` en _edicion.json.
+            if (cfg.get(folder, "motor") or "remotion") != "ass":
+                cs = [py(EDIC / "scripts" / "remotion" / "render_ugc.py", str(tanda), folder) + o.get("subs", [])]
+            cs.insert(0, py(EDIC / "scripts" / "presets" / "ugc_dinamico.py", str(tanda), folder, "--verificar"))
+        elif cfg.get(folder, "estilo") == ROBLES:
+            # ⭐ 03-10 (Leandro: «con Remotion, sin ugc-dinámico»): subtítulo de lo dicho armado chico/GRANDE/chico
+            # como el ejemplo + placas, sin presets ni plan (scripts/remotion/render_ugc.py --robles)
+            cs = [py(EDIC / "scripts" / "remotion" / "render_ugc.py", str(tanda), folder, "--robles") + o.get("subs", [])]
+        # `"sub_zonas": [[desde, hasta, y], …]` en _edicion.json: el sub cambia de altura en esa ventana (el
+        # endcard con textos, un tramo en split) — `subs_zona.py` re-quema; va SIEMPRE después de subs.py.
+        for z in (cfg.get(folder, "sub_zonas") or []):
+            cs.append(py(EDIC / "scripts" / "componer" / "subs_zona.py", str(edit), *[str(x) for x in z]))
+        return cs
+
+    if paso == "cartel":
+        # (04-10) `"cartel_auto": true` en la pieza → ANTES del cartel, `scripts/componer/cartel_auto.py <T> <p>
+        # --aplicar` (escribe el cartel de la pieza); después se RE-LEE `_edicion.json` para tomar lo que dejó.
+        if cfg.ed.get(folder, {}).get("cartel_auto"):
+            ca = EDIC / "scripts" / "componer" / "cartel_auto.py"
+            if not ca.exists():
+                print(f"   ⚠ {folder}: \"cartel_auto\": true pero no existe {ca} — sigue con el cartel declarado")
+            elif dry:
+                print(f"   $ {linea(py(ca, str(tanda), folder, '--aplicar'))}   [DRY]")
+            else:
+                if correr(py(ca, str(tanda), folder, "--aplicar"), dry) != 0:
+                    print(f"   !! {folder}: cartel_auto.py en rojo — no se pone un cartel que no se armó")
+                    return None
+                cfg.ed = cfg._leer(tanda / "_edicion.json")
+        txt = cfg.get(folder, "cartel")
+        # `"rotulos": [{"texto": "DÍA 0", "desde": 0, "hasta": 1.2, "y": 232, "fs": 72}, …]` (rótulo blanco sin
+        # caja, `rotulo_dia.py`): se encadenan ANTES del cartel, partiendo de final.mp4; el último eslabón
+        # escribe final_txt.mp4, que es lo que toma fx. Así `final.mp4` queda sólo con subtítulos.
+        rot = cfg.get(folder, "rotulos") or []
+        if rot:
+            cmds, cur = [], edit / "final.mp4"
+            for i, r in enumerate(rot):
+                ultimo = (i == len(rot) - 1) and not txt
+                dst = edit / ("final_txt.mp4" if ultimo else f"final_rot_{i + 1}.mp4")
+                cmds.append(py(EDIC / "scripts" / "componer" / "rotulo_dia.py", r["texto"], "--fs", str(r.get("fs", 96)),
+                               "--y", str(r["y"]), "--video", str(cur), "--desde", str(r["desde"]),
+                               "--hasta", str(r["hasta"]), "--out-video", str(dst)))
+                cur = dst
+            if not txt:
+                return cmds
+            if isinstance(txt, list):
+                print(f"   !! {folder}: `rotulos` + lista de carteles no está soportado — un solo cartel o ninguno")
+                return None
+            extra = str(cfg.get(folder, "cartel_opts", "--banda arriba")).split()
+            return cmds + [py(EDIC / "texto_pantalla.py", txt, "--video", str(cur),
+                              "--out-video", str(edit / "final_txt.mp4")) + extra + o.get("cartel", [])]
+        if not txt:
+            print(f"   – {folder}: sin cartel declarado")
+            return []
+        src, out = edit / "final.mp4", edit / "final_txt.mp4"
+        if isinstance(txt, list):
+            # VARIOS carteles (2026-09-23, R64-c5: hook + CTA como tinn2): lista de
+            # {"texto", "opts"} que se encadenan — cada uno parte de la salida del anterior
+            # y el último escribe final_txt.mp4, que es lo que toma fx.
+            cmds, cur = [], src
+            for i, c in enumerate(txt):
+                dst = out if i == len(txt) - 1 else edit / f"final_txt_{i + 1}.mp4"
+                cmds.append(py(EDIC / "texto_pantalla.py", c["texto"], "--video", str(cur),
+                               "--out-video", str(dst)) + str(c.get("opts", "--banda arriba")).split()
+                            + o.get("cartel", []))
+                cur = dst
+            return cmds
+        extra = str(cfg.get(folder, "cartel_opts", "--banda arriba")).split()
+        return [py(EDIC / "texto_pantalla.py", txt, "--video", str(src),
+                   "--out-video", str(out)) + extra + o.get("cartel", [])]
+
+    if paso == "fx":
+        # ⚠ Si la pieza lleva cartel, el fx parte de final_txt.mp4: partir del archivo
+        # equivocado entrega la pieza SIN el cartel y nada avisa (RUNBOOK PASO 6).
+        txt_mp4 = edit / "final_txt.mp4"
+        src = txt_mp4 if txt_mp4.exists() else edit / "final.mp4"
+        out, faltan, _ = entregable(tanda, folder, cfg)
+        if faltan:
+            print(f"   ⛔ RÉPLICA SIN TODO EL MATERIAL → PROVISORIO, NO va a FINAL CLAUDE: {out}")
+            for x in faltan:
+                print(f"      - falta: {x}")
+            if (final_dir / f"{tanda.name}-{pieza}.mp4").exists():
+                print(f"      (hay una versión anterior en {final_dir}: queda como está; decidir con Leandro)")
+        if pieza == folder:
+            print(f"   ⚠ {folder} no tiene nombre de pieza en _mapa.json/_edicion.json:")
+            print(f"     el entregable saldría «{out.name}». Declará \"pieza\" si va con otro nombre.")
+        if cfg.get(folder, "cartel") and not txt_mp4.exists():
+            print(f"   ⚠ {folder} declara cartel pero no existe final_txt.mp4 — saldría SIN el cartel")
+        # ⛔ Sin los cortes, fx_pass no pone ninguna luz y sale en rojo: la luz es LA
+        # transición de corte y el build ya no pone ninguna.
+        tl = ["--cuts-from-timeline", str(edit / "timeline.json")] if (edit / "timeline.json").exists() else []
+        # fx_pass no crea el directorio de salida: ffmpeg muere con «No such file or directory»
+        # y el traceback tapa la causa. En la ruta normal `FINAL CLAUDE` ya existe y no se ve.
+        if not dry:
+            final_dir.mkdir(parents=True, exist_ok=True)
+        # 20-10 (Leandro: «NUNCA luz en los videos»; reglas/TRANSICIONES-RITMO-SONIDO.md § Luz: dónde va): sin `fx` explícito, la
+        # pieza NUEVA sale `--every 0 --solo-apertura` y la YA EDITADA antes del 20-10 18:50 conserva `--every 1 --solo-apertura`
+        # (criterio y marcador en scripts/comun/fx_default.py). La luz del SALTO DE PLANO dentro de la voz la pone fx_pass igual.
+        if not dry:
+            _fxd.fijar_marcador(edit, out)
+        extra = str(cfg.get(folder, "fx", None) or _fxd.fx_por_defecto(edit, out)).split()
+        if tl and _fxd.saltos_activos(edit, out):
+            extra.append("--saltos-luz")      # excepción (a): luz en cada salto de plano dentro de la voz, aunque el fx diga --every 0
+        cs = [py(SKILL / "scripts" / "fx_pass.py", str(src), str(out)) + tl + extra + o.get("fx", [])]
+        # 15-10 (H35 ad2: el re-render por fx borró la card del comentario REAL y ningún gate lo vio): si la pieza declara
+        # `<pieza>/cards/cards.json`, las cards se aplican SIEMPRE acá, sobre el entregable recién hecho (antes del audio de
+        # sonido_broll, que sólo toca audio). Gate: `cards_presentes` en el cierre.
+        cards_js = edit.parent / "cards" / "cards.json"
+        if cards_js.exists():
+            cs.append(py(EDIC / "scripts" / "componer" / "cards_escalonadas.py", str(out), str(cards_js), "--directo"))
+        # (Leandro 08-10) tinnitus 4000 Hz en el 1.er clip del pitido + ambiente sutilísimo (el audio propio de UN b-roll
+        # entre 0:12 y 0:20). Va DENTRO de fx para que toda corrida que rehace el entregable (`--hasta fx`) lo vuelva a
+        # poner. `"sonido_broll": false` lo apaga; un dict pasa parámetros ({"tinnitus_db": 12, "ambiente_db": 26,
+        # "ventana": [12, 20], "tinnitus": true, "ambiente": true}).
+        sb = cfg.get(folder, "sonido_broll", True)
+        if sb is not False:
+            sb = sb if isinstance(sb, dict) else {}
+            arg = ["--tinnitus-db", str(sb.get("tinnitus_db", 12)), "--ambiente-db", str(sb.get("ambiente_db", 26)),
+                   "--ventana", *[str(x) for x in sb.get("ventana", [12, 20])]]
+            # (Leandro 12-10: «que ningún video tenga sonido de tinnitus») APAGADO por defecto; sólo con "tinnitus": true.
+            arg += [] if sb.get("tinnitus") is True else ["--sin-tinnitus"]
+            arg += ["--sin-ambiente"] if sb.get("ambiente") is False else []
+            cs.append(py(EDIC / "scripts" / "componer" / "sonido_broll.py", str(edit.parent), str(out)) + arg)
+        return cs
+
+    if paso == "qa_final":
+        out, _, _ = entregable(tanda, folder, cfg)
+        if not out.exists():
+            print(f"   !! no existe el entregable {out} — corré `fx` antes")
+            return None
+        cs = [py(WATCH / "qa_final_video.py", str(out))]
+        av = edit / "av_nosubs.mp4"
+        if av.exists():
+            cs.append(py(WATCH / "qa_caption_face.py", str(edit / "final.mp4"), str(av)))
+        # (Leandro 2026-09-26) los cortes van SOBRE EL BEAT; pocas jugadas (justo antes/después) a propósito.
+        # Rojo = <60 % en beat o >25 % jugadas; se corrige con `cortes_al_compas.py … --ajustar` (compose.json).
+        if (edit / "timeline.json").exists():
+            cs.append(py(Path(__file__).resolve().parent / "scripts" / "musica" / "cortes_al_compas.py",
+                         str(tanda), folder))   # el FOLDER, no el nombre del entregable (R65 ad1→c1, 2026-09-25)
+        return cs
+
+    if paso == "cierre":
+        # ⛔ UN comando, no los controles uno por uno (auditoría 27-09: 29-38 pasos sueltos por
+        # pieza ≈10 M tokens). `cierre_pieza.py` REUSA estas mismas invocaciones (qa_build/qa_subs/
+        # qa_final de acá arriba) + freeze/cuadro_intruso/capa_vs_persona/sub_vs_cabeza_pip, y
+        # muestra sólo lo rojo. Necesita el entregable ya puesto por `fx`.
+        out, _, ref = entregable(tanda, folder, cfg)
+        if not out.exists():
+            print(f"   !! no existe el entregable {out} — corré `fx` antes de `cierre`")
+            return None
+        cs = [py(EDIC / "scripts" / "verificar" / "cierre_pieza.py", str(tanda), folder) + o.get("cierre", [])]
+        # ⛔ RÉPLICA (03-10): la edición contra SU referencia — cortes/luces, tramos b-roll vs persona sola, largo de
+        # b-roll, primer plano, carteles (OCR), altura del subtítulo. ~1-2 min CPU. Rojo = no se entrega; diferencias a
+        # propósito → <pieza>/edit/diferencias_declaradas.json.
+        if ref:
+            cs.append(py(EDIC / "scripts" / "verificar" / "edicion_vs_referencia.py", str(out), str(tanda), ref,
+                         "--pieza", folder))
+        # 11-10: FOUNDER (hay edit/spine_fv4.wav) → final_sinmusica.mp4 solo (remux, idempotente; antes a mano en cada editor)
+        cs.append(py(EDIC / "scripts" / "componer" / "final_sinmusica.py", str(tanda), folder, "--out", str(out)))
+        return cs
+    return []
+
+
+# ─────────────────────────────────────────────────────────── estado
+
+def init_cfg(tanda, cfg, piezas, dry):
+    """Escribe un `_edicion.json` esqueleto con las piezas que hay. No pisa uno existente."""
+    dst = tanda / "_edicion.json"
+    if dst.exists():
+        print(f"!! {dst} ya existe — no se pisa. Editalo a mano.")
+        return 1
+    d = {"_default": {"guion": "guiones/R<NN>-<DIA>/mentra-r<nn>-<dia>-10.md",
+                      "estilo": "montserrat2", "mv": 470,
+                      "fx": _fxd.FX_NUEVO}}     # 20-10: sin luces (reglas/TRANSICIONES-RITMO-SONIDO.md § Luz: dónde va)
+    for p in piezas:
+        e = {"n": num_de(p)}
+        nom = cfg.pieza_nombre(p)
+        if nom != p:
+            e["pieza"] = nom
+        e["karaoke"] = cfg.karaoke(p)
+        d[p] = e
+    txt = json.dumps(d, ensure_ascii=False, indent=2)
+    print(f"   -> {dst}\n{txt}")
+    if not dry:
+        dst.write_text(txt + "\n", encoding="utf-8")
+        print("\n   escrito. Ajustá `guion` (y `cartel` donde la pieza lo lleve) antes de correr.")
+    return 0
+
+
+TOPE_COLA = 8000
+
+
+def aviso_cola(tanda):
+    """⛔ LA COLA SE LEE ENTERA EN CADA PASO DE LA SESIÓN (Leandro, 2026-09-25: bajar tokens). R64 había
+    llegado a 44 k caracteres de Novedades apiladas. Por encima del tope se avisa: lo que no afecte a
+    una tarea pendiente va al final de `_HISTORIAL.md`, y las decisiones se REESCRIBEN, no se apilan."""
+    cola = tanda / "_SIGUIENTE-SESION.md"
+    if cola.exists():
+        n = len(cola.read_text(encoding="utf-8"))
+        if n > TOPE_COLA:
+            print(f"   ⚠ {cola.name} tiene {n} caracteres (tope {TOPE_COLA}): mover a `_HISTORIAL.md` lo que no "
+                  f"afecte a una tarea pendiente y reescribir las decisiones en vez de apilarlas.")
+
+
+def registro_costo(tanda):
+    """REGISTRO del costo de edición (Leandro 04-10: «agenda un registro para la próxima renovada a editar»): la primera
+    corrida real de `editar.py` sobre una tanda R<NN> anota el comienzo en `analisis/_costos/registro-edicion.json`;
+    al entregar la última pieza, `scripts/analisis/costo_edicion_tanda.py <T> --cerrar` mide agentes + coordinador."""
+    if not re.fullmatch(r"R\d{2}", tanda.name.upper()):
+        return
+    reg_p = EDIC / "analisis/_costos/registro-edicion.json"
+    try:
+        reg = json.loads(reg_p.read_text(encoding="utf-8")) if reg_p.exists() else {}
+        if reg.get(tanda.name.upper(), {}).get("inicio"):
+            return
+        import datetime
+        ahora = datetime.datetime.now().replace(microsecond=0).isoformat(sep=" ")
+        reg.setdefault(tanda.name.upper(), {})["inicio"] = ahora
+        reg_p.parent.mkdir(parents=True, exist_ok=True)
+        reg_p.write_text(json.dumps(reg, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"   ⏱ registro de costo: {tanda.name} edición desde {ahora} → al entregar la última pieza: "
+              f"python scripts/analisis/costo_edicion_tanda.py {tanda.name} --cerrar")
+    except Exception as e:  # noqa: BLE001 — el registro nunca frena una edición
+        print(f"   ⚠ registro de costo no escrito: {e}")
+
+
+def estado(tanda, cfg, piezas):
+    aviso_cola(tanda)
+    print(f"\n=== {tanda.name} · dónde quedó cada pieza\n")
+    print(f"  {'folder':10}{'pieza':9}{'clips':>6}{'job':>5}{'av':>4}{'subs':>6}{'entrega':>9}   siguiente")
+    for f in piezas:
+        d, edit = tanda / f, tanda / f / "edit"
+        pieza = cfg.pieza_nombre(f)
+        clips = len([x for x in d.rglob("*.mp4") if "edit" not in x.parts])
+        # ⛔ Cada capa cuenta sólo si es MÁS NUEVA que la anterior (27-09: R65 ad5-ad7 quedaron con
+        # av_nosubs rehecho y final/entrega del día anterior —un agente murió a mitad de rebuild— y el
+        # estado decía «listo»). Capa vieja = hay que rehacer desde ahí. El job NO entra en la cadena:
+        # un parche de `fix` al job es legítimo sin rebuild (sólo rehace subs; R66-c6 11:09).
+        capas = [edit / "job.json", edit / "av_nosubs.mp4", edit / "final.mp4",
+                 ruta(cfg.get(f, "entrega", ENTREGA), EDIC) / f"{tanda.name}-{pieza}.mp4"]
+        ok, prev = [], 0.0
+        for i, c in enumerate(capas):
+            vale = c.exists() and (not ok or ok[-1]) and c.stat().st_mtime >= prev
+            ok.append(vale)
+            if c.exists() and i > 0:
+                prev = max(prev, c.stat().st_mtime)
+        hay = dict(zip(("job", "av", "subs", "ent"), ok))
+        sig = ("listo" if hay["ent"] else "fx" if hay["subs"] else "subs" if hay["av"]
+               else "build" if hay["job"] else "job")
+        t = lambda b: "  ok" if b else "   –"
+        print(f"  {f:10}{pieza:9}{clips:>6}{t(hay['job']):>5}{t(hay['av']):>4}"
+              f"{t(hay['subs']):>6}{t(hay['ent']):>9}   {sig}")
+    print()
+    return 0
+
+
+# ─────────────────────────────────────────────────────────── main
+
+def cierre_declarado(cfg, folder, clave):
+    """El texto de `"_cierre_<clave>"` de `_edicion.json` (en la entrada de la pieza o en la raíz/_default) si dice
+    «aceptad…» y nombra la pieza; si no, None. Es la MISMA declaración que lee `cierre_pieza.buscar_declarado`."""
+    nombre = (cfg.pieza_nombre(folder) or "").lower()
+    for d in (cfg.ed.get(folder) if isinstance(cfg.ed.get(folder), dict) else {}, cfg.ed, cfg.ed.get("_default") or {}):
+        v = d.get(f"_cierre_{clave}") if isinstance(d, dict) else None
+        if isinstance(v, (list, tuple)):
+            v = v[0] if v else None
+        if isinstance(v, str) and re.search(r"aceptad", v, re.I) and any(
+                re.search(rf"\b{re.escape(o)}\b", v.lower()) for o in {folder.lower(), nombre} if o):
+            return v
+    return None
+
+
+def reaplicar_mv_zonas(job, cfg, folder):
+    """⛔ 12-10: las `mv_zonas` FIJAS de la pieza (`_edicion.json[<pieza>]["mv_zonas"] = [[t0, t1, mv], …]`) se re-aplican
+    al job después de CADA build (que las rehace con split_aroll) y antes de subs. Donde se superponen con las del job
+    mandan ellas; las que el job ya trae y no se superponen se CONSERVAN. Se guardan con `--guardar-mv`."""
+    fijas = (cfg.ed.get(folder) or {}).get("mv_zonas") or []
+    if not fijas or not Path(job).exists():
+        return False
+    jj = json.loads(Path(job).read_text(encoding="utf-8"))
+    quedan = []
+    for a_, b_, mv_ in jj.get("mv_zonas") or []:
+        trozos = [(a_, b_)]
+        for fa, fb, _m in fijas:
+            trozos = [p for x0, x1 in trozos for p in ((x0, min(x1, fa)), (max(x0, fb), x1)) if p[1] - p[0] > 0.05]
+        quedan += [[round(x0, 3), round(x1, 3), mv_] for x0, x1 in trozos]
+    nuevo = sorted(quedan + [[float(x[0]), float(x[1]), x[2]] for x in fijas])
+    if nuevo == jj.get("mv_zonas"):
+        return False
+    print(f"   mv_zonas: {len(fijas)} fija(s) de _edicion.json copiadas al job (mandan sobre las de split_aroll)")
+    jj["mv_zonas"] = nuevo
+    Path(job).write_text(json.dumps(jj, ensure_ascii=False, indent=1), encoding="utf-8")
+    return True
+
+
+def guardar_mv_zonas(tanda, folder):
+    """`--guardar-mv`: copia las `mv_zonas` del job de la pieza a su entrada de `_edicion.json` (campo `mv_zonas`)."""
+    job = tanda / folder / "edit" / "job.json"
+    ed = tanda / "_edicion.json"
+    if not job.exists() or not ed.exists():
+        print(f"!! {folder}: falta job.json o _edicion.json")
+        return 2
+    zonas = json.loads(job.read_text(encoding="utf-8")).get("mv_zonas") or []
+    E = json.loads(ed.read_text(encoding="utf-8"))
+    if not isinstance(E.get(folder), dict):
+        E[folder] = {}
+    E[folder]["mv_zonas"] = zonas
+    ed.write_text(json.dumps(E, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"   {folder}: {len(zonas)} mv_zonas guardadas en _edicion.json (se re-aplican en cada build/subs)")
+    return 0
+
+
+def tomar_candados(tanda, piezas, forzar=False):
+    """Candado por PIEZA (07-10): dos sesiones corriendo `editar.py` sobre la misma pieza se pisan los json y los videos
+    (R4-MADRE: a las 11:20 otra sesión re-armaba ad3 mientras se lanzaban correcciones). `<pieza>/edit/_EN_USO.lock`
+    = «pid hora pasos»; si su dueño sigue vivo y no somos nosotros, NO se corre esa pieza (salida 4). Un candado de un
+    proceso muerto se pisa solo. `--forzar-candado` lo ignora (sólo si Leandro lo pide). → [rutas de candados tomados]"""
+    from scripts.comun.gpu_lock import _pid_vivo
+    tomados, ocupadas = [], []
+    padre = os.environ.get("EDITAR_CANDADO_PID", "")   # un editar.py lanzado por un paso de OTRO editar.py hereda
+    os.environ.setdefault("EDITAR_CANDADO_PID", str(os.getpid()))
+    for p in piezas:
+        lk = tanda / p / "edit" / "_EN_USO.lock"
+        try:
+            dueno = lk.read_text(encoding="utf-8").split()
+        except OSError:
+            dueno = []
+        if dueno and dueno[0] not in (str(os.getpid()), padre) and _pid_vivo(dueno[0]) and not forzar:
+            ocupadas.append(f"{p} (pid {dueno[0]}, desde {' '.join(dueno[1:3])})")
+            continue
+        try:
+            lk.parent.mkdir(parents=True, exist_ok=True)
+            lk.write_text(f"{os.getpid()} {time.strftime('%d-%m %H:%M:%S')} editar.py", encoding="utf-8")
+            tomados.append(lk)
+        except OSError:
+            pass
+    return tomados, ocupadas
+
+
+def soltar_candados(tomados):
+    for lk in tomados:
+        try:
+            if lk.read_text(encoding="utf-8").split()[0] == str(os.getpid()):
+                lk.unlink()
+        except (OSError, IndexError):
+            pass
+
+
+def resolver_tanda(tanda_arg):
+    """Carpeta de la tanda para `editar.py <T>`: ruta absoluta · cwd/EDIC/Downloads (como siempre) · y, si no, el
+    resolvedor único (16-10): `H29` (nueva), `R76` (alias → H29), `R75` (→ R75-H19), `FOUNDER-H35` (→ Downloads/FOUNDER/)."""
+    tanda = Path(tanda_arg)
+    if not tanda.is_absolute():
+        for base in (Path.cwd(), EDIC, Path.home() / "Downloads"):
+            if (base / tanda_arg).is_dir():
+                return (base / tanda_arg).resolve()
+        try:
+            sys.path.insert(0, str(EDIC / "scripts" / "comun"))
+            import tanda_nombre as _TN
+            d = _TN.dl_dir(tanda_arg)
+            if _TN.resolver(tanda_arg) and d.is_dir():
+                return d.resolve()
+        except Exception:
+            pass
+    return tanda
+
+
+def main(argv):
+    if not argv or argv[0] in ("-h", "--help"):
+        print(__doc__)
+        return 0
+
+    tanda_arg, rest = argv[0], argv[1:]
+    tanda = resolver_tanda(tanda_arg)
+    if not tanda.is_dir():
+        print(f"!! no encuentro la tanda «{tanda_arg}»")
+        return 2
+
+    # Los flags con valor se comen el token siguiente: si no, «--solo pepe» deja «pepe»
+    # como nombre de pieza y el error que sale es el equivocado.
+    CON_VALOR = {"--solo", "--desde", "--hasta", "--saltear", "--vueltas", "-o", "--opts"}
+    piezas_pedidas, flags, saltar = [], [], False
+    for a in rest:
+        if saltar:
+            saltar = False
+            continue
+        if a.startswith("-"):
+            flags.append(a)
+            saltar = a in CON_VALOR
+        else:
+            piezas_pedidas.append(a)
+
+    def val(f, d=None):
+        return rest[rest.index(f) + 1] if f in rest and rest.index(f) + 1 < len(rest) else d
+
+    dry = "-n" in flags or "--dry" in flags
+    plan = "--plan" in flags
+    solo_estado = "--estado" in flags
+    rehacer_job = "--rehacer-job" in flags
+    seguir = "--seguir" in flags
+    # 11-10: `--sin-etapas` / EDITAR_SIN_ETAPAS=1 apagan los controles del cierre ANTES de cada render (emergencia)
+    sin_etapas = "--sin-etapas" in flags or os.environ.get("EDITAR_SIN_ETAPAS") == "1"
+    vueltas = int(val("--vueltas", 2))
+    global VERBOSE, LOGDIR
+    VERBOSE = "--verbose" in flags or "-v" in flags
+    LOGDIR = tanda / "_logs"
+    if not (dry or plan or solo_estado):
+        registro_costo(tanda)
+
+    o = {}
+    i = 0
+    while i < len(rest):
+        if rest[i] in ("-o", "--opts") and i + 1 < len(rest):
+            paso, _, extra = rest[i + 1].partition(":")
+            o.setdefault(paso, []).extend(extra.replace("=", " ").split())
+            i += 2
+            continue
+        i += 1
+
+    cfg = Cfg(tanda)
+    piezas = [p for p in piezas_pedidas if not p.startswith("-")] or piezas_de(tanda)
+    # ⛔ 12-10: con pieza(s) pedida(s) se corre SÓLO esa/s (`--seguir` no salta a otras); una pedida que no existe
+    # se avisa y corta, nunca se ignora en silencio.
+    if piezas_pedidas:
+        faltan = [p for p in piezas if not (tanda / p).is_dir()]
+        if faltan:
+            print(f"!! no existe(n) la(s) pieza(s) pedida(s): {', '.join(faltan)} (en {tanda})")
+            return 2
+    piezas = [p for p in piezas if (tanda / p).is_dir()]
+    if not piezas:
+        print(f"!! sin carpetas de pieza en {tanda}")
+        return 2
+
+    if "--guardar-mv" in flags:
+        return max([guardar_mv_zonas(tanda, p) for p in piezas] or [0])
+    if solo_estado:
+        return estado(tanda, cfg, piezas)
+    if "--init" in flags:
+        return init_cfg(tanda, cfg, piezas, dry)
+
+    # qué pasos corren
+    norm = lambda s: [ALIAS.get(x, x) for x in s.split(",") if x]
+    pedidos = norm(val("--solo", "")) + norm(val("--desde", "")) + norm(val("--hasta", "")) \
+        + norm(val("--saltear", ""))
+    malos = [p for p in pedidos if p not in PASOS]
+    if malos:
+        print(f"!! paso desconocido: {', '.join(malos)}\n   válidos: {', '.join(PASOS)}")
+        return 2
+
+    sel = PASOS[:]
+    if val("--solo"):
+        sel = [p for p in PASOS if p in norm(val("--solo"))]
+    if val("--desde"):
+        d = norm(val("--desde"))[0]
+        sel = sel[sel.index(d):] if d in sel else sel
+    if val("--hasta"):
+        h = norm(val("--hasta"))[0]
+        sel = sel[:sel.index(h) + 1] if h in sel else sel
+    if val("--saltear"):
+        fuera = set(norm(val("--saltear")))
+        sel = [p for p in sel if p not in fuera]
+    if not sel:
+        print("!! la selección de pasos quedó vacía")
+        return 2
+
+    print(f"\n=== {tanda.name} · {len(piezas)} pieza(s) · pasos: {' → '.join(sel)}"
+          + ("   [DRY: no corre nada]" if dry else ""))
+    if not (tanda / "_edicion.json").exists():
+        print("    (sin _edicion.json: `job` y `cartel` se saltean — ver el encabezado del script)")
+    aviso_musica_referencias(tanda, cfg, piezas)
+
+    if plan:
+        for p in sel:
+            amb = "tanda" if p in TANDA else "pieza"
+            print(f"  {p:12} ({amb})  {DESC[p]}")
+        print()
+        return 0
+
+    fallos = []
+    if not dry:
+        tomados, ocupadas = tomar_candados(tanda, piezas, "--forzar-candado" in flags)
+        _TOMADOS.extend(tomados)
+        atexit.register(soltar_candados, tomados)
+        if ocupadas:
+            print("!! PIEZA EN USO por otro proceso (otra sesión o agente): " + " · ".join(ocupadas)
+                  + "\n   No se corre (se pisarían json y videos). Esperar a que termine, o pasarle a esa sesión lo que"
+                  " haya que corregir. Ver `scripts/estado/actividad_proyecto.py`. Forzar: --forzar-candado.")
+            return 4
+
+    # ── pasos de tanda
+    for p in [x for x in sel if x in TANDA]:
+        if piezas and all(storyboard_de(tanda / x) for x in piezas):
+            # VO sobre b-roll: los clips son MUDOS (no hay diálogo que transcribir ni contar contra bloques)
+            print(f"\n-- {p} · se saltea: pieza(s) VO sobre b-roll (storyboard.json)")
+            continue
+        print(f"\n-- {p} · {DESC[p]}")
+        if p == "listar":
+            paso_listar(tanda, dry)
+            continue
+        for c in cmds_tanda(p, tanda, cfg, piezas):
+            if correr(c, dry) != 0:
+                fallos.append(f"{p} (tanda)")
+                if not seguir:
+                    print(f"!! {p} salió en rojo — se para. `--seguir` para no parar.")
+                    return 1
+
+    # ⛔ LA BATERÍA DE CORTES ANTES DEL PRIMER BUILD (2026-09-23, Leandro: *«haz muchos testeos de
+    # cortes para que tengas control SIEMPRE»*). Corre `test_cortes.py` si `build.py` o
+    # `qa_cortes.py` cambiaron desde la última corrida en verde (sello `.test_cortes_ok`): sin
+    # cambios el resultado sería el mismo y no se paga de nuevo; con cambios son ~25 s, y en rojo
+    # NO se edita — el motor roto corta mal en silencio. `--sin-test-cortes` lo saltea.
+    if "build" in sel and not dry and "--sin-test-cortes" not in flags:
+        if not test_cortes_al_dia():
+            print("!! test_cortes en ROJO — el motor de corte está roto; no se edita. "
+                  "`python scripts/verificar/test_cortes.py --verbose`")
+            return 1
+
+    # ── pasos de pieza
+    for pieza in piezas:
+        pasos_pieza = [p for p in sel if p not in TANDA]
+        if not pasos_pieza:
+            break
+        print(f"\n===== {pieza}")
+        for p in pasos_pieza:
+            # ⭐ 11-10 (Leandro: «en el mientras haces cada tarea, lo identifiques y lo hagas bien al tiro»; 86/93 piezas
+            # con rojo en el 1.er cierre): ANTES de cada render que consume lo anterior, los controles del cierre que ya
+            # se pueden medir (`etapa_pieza.py`: av antes de subs · texto antes de fx). Rojo = esa pieza NO renderiza
+            # (con `--seguir` pasa a la pieza siguiente). Sin cambios desde la última etapa verde → no se repite.
+            et = ETAPA_ANTES.get(p)
+            if et and not sin_etapas:
+                print(f"\n-- {pieza} · etapa {et} · controles del cierre sobre lo que `{p}` va a usar")
+                if correr(py(EDIC / "scripts" / "verificar" / "etapa_pieza.py", str(tanda), pieza, et), dry) != 0:
+                    fallos.append(f"{pieza}/etapa_{et}")
+                    diagnostico_rojo(tanda, pieza, "etapa")
+                    print(f"   !! {pieza}: etapa {et} en ROJO — `{p}` NO se renderiza: arreglá ahí y re-corré "
+                          f"`python editar.py {tanda.name} {pieza} --desde {p}` (detalle: {tanda / pieza / 'edit' / '_ROJO.md'})")
+                    if not seguir:
+                        return 1
+                    break
+            print(f"\n-- {pieza} · {p} · {DESC[p]}")
+            cs = cmds_pieza(p, tanda, pieza, cfg, o, rehacer_job, dry)
+            if cs is None:
+                # En DRY el paso previo no corrió, así que su salida falta por diseño:
+                # es un aviso, no un fallo.
+                if dry:
+                    continue
+                fallos.append(f"{pieza}/{p}")
+                if not seguir:
+                    return 1
+                continue
+            rc = 0
+            t_paso = time.time()
+            for c in cs:
+                rc = correr(c, dry) or rc
+                if rc and p == "subs":   # (28-09) el gate ugc-dinámico va ANTES de subs.py: en rojo no se quema
+                    break
+            if rc == 0:
+                rc = verificar_mp4_paso(p, tanda, pieza, cfg, cs, t_paso, dry)   # 11-10: mp4 sano o rojo claro
+            if rc == 0 and p == "build" and not dry:
+                reaplicar_mv_zonas(tanda / pieza / "edit" / "job.json", cfg, pieza)   # 12-10: no se pierden en --desde build
+
+            # ⛔ El bucle build→qa_build: el gate que las sesiones se saltean.
+            if p == "qa_build" and rc != 0 and not dry:
+                for v in range(vueltas):
+                    print(f"   ↻ qa_build en rojo · rebuild {v + 1}/{vueltas}")
+                    b = cmds_pieza("build", tanda, pieza, cfg, o, rehacer_job, dry)
+                    # ✅ 04-10 (R68-ad6): corría sólo b[0] (build.py) y pisaba el compuesto de `edit/split.json`
+                    # (av_nosubs SIN split). El rebuild es el paso `build` ENTERO: build.py + split_aroll si toca.
+                    if not b or any(correr(x, dry) != 0 for x in b):
+                        break
+                    rc = 0
+                    for c in cs:
+                        rc = correr(c, dry) or rc
+                    if rc == 0:
+                        break
+
+            # ⭐ 08-10 (Leandro aprobó): `"autocorregir": true` en `_edicion.json` → ante un ROJO del cierre (o de qa_subs/qa_final,
+            # que el cierre también corre) se prueban los arreglos deterministas conocidos, cada uno con la condición de su
+            # PORQUÉ (scripts/verificar/autocorregir.py, máx. 2 vueltas) y recién ahí se frena. Apagado por default.
+            if rc != 0 and not dry and p in ("qa_subs", "qa_final", "cierre") and _autocorregir_activo(cfg, pieza):
+                if _autocorregir(tanda, pieza):
+                    tiempo_paso(tanda, pieza, p + "+autocorregir", t_paso, 0, dry)
+                    print(f"   ✓ {pieza}: autocorregir dejó el cierre en VERDE (ver {tanda / pieza / 'edit' / '_AUTOCORRECCION.md'})")
+                    break                      # fx + cierre ya corrieron dentro de autocorregir: no se repiten
+                print(f"   !! {pieza}: autocorregir no alcanzó — queda para criterio (ver {tanda / pieza / 'edit' / '_AUTOCORRECCION.md'})")
+
+            tiempo_paso(tanda, pieza, p, t_paso, rc, dry)
+            if rc != 0:
+                fallos.append(f"{pieza}/{p}")
+                if not dry:
+                    diagnostico_rojo(tanda, pieza, p)
+                if p == "qa_build":
+                    print("   !! 0 muerde · 0 chasquido NO se alcanzó.")
+                    print("      El fix va en el JOB (tail por take), no en el timeline")
+                    print("      [[parches-viven-en-el-job]] — y NO re-corras armar_job: pisa el job.")
+                    print(f"      Parcheá {tanda / pieza / 'edit' / 'job.json'} y:")
+                    print(f"      python editar.py {tanda.name} {pieza} --desde build")
+                if not seguir:
+                    print(f"!! {pieza}/{p} en rojo — se para. `--seguir` para no parar.")
+                    return 1
+
+    print("\n" + "=" * 60)
+    if fallos:
+        print(f"!! {len(fallos)} en rojo: {', '.join(fallos)}")
+        print("   Nada se entrega con un gate en rojo.")
+        return 1
+    print("OK — todos los pasos en verde." + ("  (DRY: no se corrió nada)" if dry else ""))
+    aviso_cola(tanda)
+
+    # ⛔ AL CERRAR UNA PIEZA SE GUARDA EL ESTADO DE LA RENOVACIÓN Y SE AVISA LA FRONTERA.
+    # Una sesión larga es cara —contexto medio 526k tokens, 89 % historia acumulada— y cortar en
+    # la frontera de una pieza la abarata 3,5×. Pero cortar pierde lo que sólo vivía en la
+    # conversación: los parches a mano, qué está bloqueado y **qué ya se descartó**.
+    # Por eso el corte se avisa SÓLO después de dejar el estado escrito.
+    # ⚠ `/clear` NO lo puede ejecutar un script: es un comando del usuario. Lo automatizable es
+    # el handoff y el aviso; apretar la tecla es de Leandro — y debe serlo, porque cortar a mitad
+    # de un diagnóstico es justo lo que no hay que hacer.
+    if not dry and sel and sel[-1] in ("fx", "qa_final") and len(piezas) == 1:
+        est = EDIC / "scripts" / "verificar" / "estado_tanda.py"
+        if est.exists():
+            print()
+            subprocess.run(py(est, tanda.name, "--cerro", piezas[0]), check=False, **_SV)
+    return 0
+
+
+_TOMADOS = []
+
+
+def main_seguro(argv):
+    """12-10: el candado `_EN_USO.lock` se suelta SIEMPRE al terminar (también con error o excepción), no sólo por atexit."""
+    try:
+        return main(argv)
+    finally:
+        soltar_candados(_TOMADOS)
+
+
+if __name__ == "__main__":
+    sys.exit(main_seguro(sys.argv[1:]))

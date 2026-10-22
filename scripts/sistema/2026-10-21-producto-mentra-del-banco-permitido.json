@@ -1,0 +1,11 @@
+{
+ "fecha": "21-10",
+ "quien": "Leandro",
+ "cita": "SE PUEDE USAR B-ROLLS DE PRODUCT MENTRA / Y 3D RENDER / DEL BANCO DE MENTRA / 3D RENDER O CUALQUIER 3D",
+ "reglas_archivo": "reglas/BROLL.md",
+ "reglas_seccion": "## Origen del b-roll en una renovada",
+ "reglas_texto": "(21-10 noche, Leandro — EXCEPCIÓN al «todo stock, nunca el banco» de la tanda H36 · H45 · H46 · H49) Del BANCO DE MENTRA SÍ se usan: (1) los b-rolls de PRODUCTO MENTRA (categoría PRODUCT: el gotero/frasco real) — donde se nombra el producto va ese clip en vez de texto/zoom/split; (2) los 3D: 3D RENDER o CUALQUIER 3D (oído, cóclea, sublingual, etc.). Todo lo demás (escenas de vida, lugares, manos, personas) sigue con stock real. Sigue valiendo `broll_reuso_founder` (no declarable): un clip ya usado en otra pieza/proyecto FOUNDER no va; si no queda ninguno libre, stock o el recurso alternativo. (Leandro 21-10: «SE PUEDE USAR B-ROLLS DE PRODUCT MENTRA» · «Y 3D RENDER» · «DEL BANCO DE MENTRA» · «3D RENDER O CUALQUIER 3D»)",
+ "skills": ["renovacion"],
+ "skill_texto": "(21-10 noche) Tanda 21-10: del banco de Mentra SÍ se usan los PRODUCT y cualquier 3D (excepción al todo-stock), respetando broll_reuso_founder.",
+ "recordatorio": "Tanda 21-10: del banco Mentra SÍ PRODUCT + cualquier 3D (excepción al todo-stock), sin repetir uno usado en otro FOUNDER (Leandro 21-10)."
+}

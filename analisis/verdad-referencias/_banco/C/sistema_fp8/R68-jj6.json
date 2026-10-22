@@ -1,0 +1,468 @@
+{
+ "ref": "R68-jj6",
+ "planos": [
+  {
+   "t0": 0.0,
+   "t1": 0.47,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "habla_a_camara",
+   "bn": false,
+   "persona": {
+    "mirada": true,
+    "postura": "sentado",
+    "orient": "frente",
+    "animo": "preocupado"
+   }
+  },
+  {
+   "t0": 0.47,
+   "t1": 2.43,
+   "quien": "broll",
+   "composicion": "insert",
+   "costura": null,
+   "caja": [
+    0.185,
+    0.479,
+    0.815,
+    0.979
+   ],
+   "tipo_imagen": "3d",
+   "bn": false,
+   "persona": {
+    "mirada": true,
+    "postura": null,
+    "orient": "frente",
+    "animo": "preocupado"
+   }
+  },
+  {
+   "t0": 2.43,
+   "t1": 4.57,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "3d",
+   "bn": false,
+   "persona": {
+    "mirada": false,
+    "postura": null,
+    "orient": "perfil",
+    "animo": null
+   }
+  },
+  {
+   "t0": 4.57,
+   "t1": 5.13,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "habla_a_camara",
+   "bn": false,
+   "persona": {
+    "mirada": true,
+    "postura": "sentado",
+    "orient": "frente",
+    "animo": "preocupado"
+   }
+  },
+  {
+   "t0": 5.13,
+   "t1": 6.47,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "3d",
+   "bn": false,
+   "persona": {
+    "mirada": false,
+    "postura": "de_pie",
+    "orient": "perfil",
+    "animo": "preocupado"
+   }
+  },
+  {
+   "t0": 6.47,
+   "t1": 7.13,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "habla_a_camara",
+   "bn": false,
+   "persona": {
+    "mirada": true,
+    "postura": "sentado",
+    "orient": "frente",
+    "animo": "preocupado"
+   }
+  },
+  {
+   "t0": 7.13,
+   "t1": 9.03,
+   "quien": "broll",
+   "composicion": "insert",
+   "costura": null,
+   "caja": [
+    0.148,
+    0.617,
+    0.859,
+    0.904
+   ],
+   "tipo_imagen": "persona_muda",
+   "bn": false,
+   "persona": {
+    "mirada": true,
+    "postura": null,
+    "orient": "frente",
+    "animo": "preocupado"
+   }
+  },
+  {
+   "t0": 9.03,
+   "t1": 11.57,
+   "quien": "broll",
+   "composicion": "insert",
+   "costura": null,
+   "caja": [
+    0.156,
+    0.567,
+    0.844,
+    0.9
+   ],
+   "tipo_imagen": "3d",
+   "bn": false,
+   "persona": {
+    "mirada": true,
+    "postura": "sentado",
+    "orient": "frente",
+    "animo": "preocupado"
+   }
+  },
+  {
+   "t0": 11.57,
+   "t1": 14.1,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "habla_a_camara",
+   "bn": false,
+   "persona": {
+    "mirada": true,
+    "postura": "sentado",
+    "orient": "frente",
+    "animo": "preocupado"
+   }
+  },
+  {
+   "t0": 14.1,
+   "t1": 15.53,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "persona_muda",
+   "bn": false,
+   "persona": {
+    "mirada": false,
+    "postura": "de_pie",
+    "orient": "perfil",
+    "animo": "preocupado"
+   }
+  },
+  {
+   "t0": 15.53,
+   "t1": 16.97,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "persona_muda",
+   "bn": false,
+   "persona": {
+    "mirada": false,
+    "postura": "de_pie",
+    "orient": "perfil",
+    "animo": "preocupado"
+   }
+  },
+  {
+   "t0": 16.97,
+   "t1": 23.4,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "habla_a_camara",
+   "bn": false,
+   "persona": {
+    "mirada": true,
+    "postura": "sentado",
+    "orient": "frente",
+    "animo": "preocupado"
+   }
+  },
+  {
+   "t0": 23.4,
+   "t1": 25.67,
+   "quien": "broll",
+   "composicion": "insert",
+   "costura": null,
+   "caja": [
+    0.089,
+    0.179,
+    0.904,
+    0.525
+   ],
+   "tipo_imagen": "3d",
+   "bn": false,
+   "persona": {
+    "mirada": false,
+    "postura": "sentado",
+    "orient": "perfil",
+    "animo": "preocupado"
+   }
+  },
+  {
+   "t0": 25.67,
+   "t1": 35.93,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "habla_a_camara",
+   "bn": false,
+   "persona": {
+    "mirada": true,
+    "postura": "sentado",
+    "orient": "frente",
+    "animo": "serio"
+   }
+  },
+  {
+   "t0": 35.93,
+   "t1": 38.57,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "persona_muda",
+   "bn": true,
+   "persona": {
+    "mirada": false,
+    "postura": "de_pie",
+    "orient": "perfil",
+    "animo": "preocupado"
+   }
+  },
+  {
+   "t0": 38.57,
+   "t1": 150.0,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "habla_a_camara",
+   "bn": false,
+   "persona": {
+    "mirada": true,
+    "postura": "sentado",
+    "orient": "frente",
+    "animo": "serio"
+   }
+  }
+ ],
+ "transiciones": [
+  {
+   "t": 14.1,
+   "tipo": "luz",
+   "dur": 0.1
+  },
+  {
+   "t": 23.4,
+   "tipo": "zoom",
+   "dur": 0.4
+  }
+ ],
+ "cortes_falsos_scene": [
+  [
+   14.23,
+   14.3
+  ]
+ ],
+ "overlays": [
+  {
+   "t0": 23.75,
+   "t1": 25.75,
+   "texto": "CelulasDanadas",
+   "caja": [
+    0.143,
+    0.444,
+    0.457,
+    0.471
+   ],
+   "tipo": "rotulo",
+   "contraste": 131.0,
+   "fuente": "banco_c_gemma"
+  },
+  {
+   "t0": 40.25,
+   "t1": 42.25,
+   "texto": "veces",
+   "caja": [
+    0.433,
+    0.581,
+    0.569,
+    0.603
+   ],
+   "tipo": "rotulo",
+   "contraste": 239.0,
+   "fuente": "banco_c_gemma"
+  }
+ ],
+ "_meta_banco_c": {
+  "pasos": [
+   "overlays",
+   "persona",
+   "tipo",
+   "trans"
+  ],
+  "trans_detalle": [
+   {
+    "t": 0.47,
+    "origen": "umbral_bajo",
+    "p_mezcla": [
+     0.042,
+     0.119,
+     0.107,
+     0.133,
+     0.133,
+     0.294
+    ]
+   },
+   {
+    "t": 4.83,
+    "origen": "umbral_bajo",
+    "p_mezcla": [
+     0.107,
+     0.042,
+     0.02,
+     0.107,
+     0.06,
+     0.053
+    ]
+   },
+   {
+    "t": 11.27,
+    "origen": "umbral_bajo",
+    "p_mezcla": [
+     0.378,
+     0.321,
+     0.029,
+     0.037,
+     0.06,
+     0.053
+    ]
+   }
+  ],
+  "overlays_detalle": [
+   {
+    "t0": 0.0,
+    "t1": 1.25,
+    "texto": "SENALES / ILTERADAS",
+    "op": "B",
+    "pr": {
+     "A": 0.0203,
+     "B": 0.9796,
+     "C": 0.0001
+    }
+   },
+   {
+    "t0": 23.75,
+    "t1": 25.75,
+    "texto": "UNES / idos / temica",
+    "op": "B",
+    "pr": {
+     "A": 0.1645,
+     "B": 0.8355,
+     "C": 0.0
+    }
+   },
+   {
+    "t0": 23.75,
+    "t1": 25.75,
+    "texto": "CelulasDanadas",
+    "op": "A",
+    "pr": {
+     "A": 0.5622,
+     "B": 0.4378,
+     "C": 0.0
+    }
+   },
+   {
+    "t0": 23.75,
+    "t1": 25.75,
+    "texto": "CelulasReparadas",
+    "op": "B",
+    "pr": {
+     "A": 0.0203,
+     "B": 0.9797,
+     "C": 0.0
+    }
+   },
+   {
+    "t0": 40.25,
+    "t1": 42.25,
+    "texto": "veces",
+    "op": "A",
+    "pr": {
+     "A": 0.5927,
+     "B": 0.4073,
+     "C": 0.0
+    }
+   },
+   {
+    "t0": 55.75,
+    "t1": 57.75,
+    "texto": "CAUSAS-MECA",
+    "op": "B",
+    "pr": {
+     "A": 0.0028,
+     "B": 0.9971,
+     "C": 0.0001
+    }
+   },
+   {
+    "t0": 55.75,
+    "t1": 57.75,
+    "texto": "CAUSAS COMUNES .Infeccienes / rdativo / Inflamacin sistemica",
+    "op": "B",
+    "pr": {
+     "A": 0.0025,
+     "B": 0.9975,
+     "C": 0.0001
+    }
+   }
+  ],
+  "segundos": {
+   "region": 1.1,
+   "frames_tipo": 0.0,
+   "gemma_tipo_bn": 9.0,
+   "frames_persona": 0.0,
+   "gemma_persona": 11.1,
+   "candidatos_transicion": 7.1,
+   "frames_trans": 0.0,
+   "gemma_trans": 24.4,
+   "frames_overlays": 0.0,
+   "gemma_overlays": 6.2
+  },
+  "segundos_gemma_y_frames": 58.9,
+  "segundos_total_ref": 59.0
+ }
+}

@@ -1,0 +1,16 @@
+{
+  "fecha": "09-10",
+  "quien": "Leandro",
+  "cita": "«clips b-Rolls de persona(no 3d)/ugc se dividen en: 1.Mirando a cámara con producto en mano, 2. NO mirando a cámara y/o haciendo algo(por lo general si no mira a cámara es que está transmitiendo/haciendo otra cosa)»",
+  "reglas_archivo": "reglas/BROLL.md",
+  "reglas_seccion": "## B-roll de PERSONA: dos tipos (Leandro 09-10)",
+  "reglas_texto": "El b-roll de persona REAL (UGC, no 3d) se divide en dos: 1) **mira a cámara con el producto en mano** (`tipo_ugc: camara-producto`) · 2) **NO mira a cámara y/o está haciendo algo** (`tipo_ugc: haciendo-algo`; si no mira, por lo general está transmitiendo un estado o haciendo otra cosa). El índice del banco (`_INDICE_GEMINI.json`) trae `mira_a_camara`, `producto_en_mano` y `tipo_ugc` por clip (`indexar_gemma_local.py`: lo nuevo en la pregunta normal; lo ya descrito, con PREGUNTA_CLASE corta que se fusiona sin pisar la descripción). Al elegir un b-roll de persona, decidir primero el TIPO por la frase y después el clip.",
+  "skills": ["edicion-aroll"],
+  "skill_texto": "09-10 (Leandro): b-roll de persona real = 2 tipos: 1) mira a cámara con producto en mano · 2) no mira a cámara y/o haciendo algo. Campo `tipo_ugc` del índice del banco. Detalle reglas/BROLL.md.",
+  "recordatorio": "B-ROLL (09-10): persona real = 1) mira a cámara con producto en mano · 2) no mira / haciendo algo → `tipo_ugc` del índice.",
+  "imprevisto": {
+    "sintoma": "El índice del banco no distinguía b-roll de persona «a cámara con producto» de «haciendo algo»",
+    "causa": "07-10 se sacó `mira_a_camara` de la pregunta de Gemma para ganar velocidad",
+    "accion": "`indexar_gemma_local.py` pregunta `mira_a_camara`+`producto_en_mano` → `tipo_ugc`; lo ya descrito recibe PREGUNTA_CLASE corta y se fusiona (no pisa la descripción)"
+  }
+}

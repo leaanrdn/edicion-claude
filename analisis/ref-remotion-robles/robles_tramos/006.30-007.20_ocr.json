@@ -1,0 +1,17 @@
+{
+ "subtitulo": {
+  "hay": false,
+  "y_centro": null,
+  "altura_fija": null,
+  "tramos": [],
+  "mayusculas": null,
+  "n_carteles": 0
+ },
+ "overlays": [],
+ "texto_de_imagen": [],
+ "_meta": {
+  "dur_s": 0.9,
+  "seg_ocr": 1.1,
+  "fps": 30.0
+ }
+}

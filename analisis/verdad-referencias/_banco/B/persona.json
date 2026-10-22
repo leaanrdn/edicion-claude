@@ -1,0 +1,27 @@
+{
+ "mirada": {
+  "n": 25,
+  "medido": 24,
+  "ok": 21,
+  "fallos": [
+   "R68-jj3 k34 87.3-89.3 verdad=True sis=False yaw=-0.167",
+   "R68-jj3 k50 133.8-136.8 verdad=True sis=False yaw=0.166",
+   "R68-jj6 k9 14.1-15.5 verdad=False sis=True yaw=0.072"
+  ]
+ },
+ "orient": {
+  "n": 10,
+  "medido": 10,
+  "ok": 8,
+  "fallos": [
+   "R68-jj3 k32 79.2-83.3 verdad=perfil sis=diagonal yaw=0.143",
+   "R68-jj6 k9 14.1-15.5 verdad=perfil sis=frente yaw=0.072"
+  ]
+ },
+ "postura": {
+  "n": 6,
+  "medido": 1,
+  "ok": 1,
+  "fallos": []
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "etapa": "B5",
+ "candidato": "sam3",
+ "fecha": "2026-10-14",
+ "puntaje": 0.0,
+ "metrica": "recall con IoU>=0,5 (cuadros con forma dibujada)",
+ "sentido": "mayor",
+ "n": 2,
+ "detalle": {
+  "recall_iou50": 0.0,
+  "iou_medio": 0.0,
+  "falsos_positivos_en_sin_forma": null,
+  "por_forma": {
+   "flecha": 0.0,
+   "circulo": 0.0
+  }
+ },
+ "info": {},
+ "s_por_fila": 0.27,
+ "segundos_total": 0.5,
+ "segundos_carga": 8.5,
+ "version": {
+  "python": "3.12.8",
+  "torch": "2.6.0+cu124",
+  "transformers": "5.19.0"
+ },
+ "estado": "ok",
+ "comando": "python.exe scripts/analisis/bench_adaptadores.py sam3 B5 --n 2",
+ "vram_pico_gb": 0.16,
+ "rss_proceso_pico_gb": 0.83,
+ "filas": "sam3_filas.json",
+ "gb_disco": 0.01
+}

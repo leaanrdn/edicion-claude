@@ -1,0 +1,11 @@
+{
+ "fecha": "19-10",
+ "quien": "Leandro",
+ "cita": "quiero que no agregues 1 sino 4 consecutivos uno justo debajo del otro (…) quiero que esto lo hagas SIEMPRE que me des un pdf producción con los prompts/bloques",
+ "reglas_archivo": "reglas/PROMPTS-E-IMAGENES.md",
+ "reglas_seccion": "## PDF de producción: prompts COPIABLES (19-10)",
+ "reglas_texto": "⛔⛔ (19-10, Leandro, H39 chat 10) TODO PDF de producción / doc de prompts que se le da a Leandro (prompts de imagen, de video, bloques/audiolines, inserts, b-roll): cada prompt/bloque se imprime en su caja legible y JUSTO DEBAJO **4 copias seguidas** del MISMO texto en letra mínima, **cada copia en UN SOLO renglón** (tamaño calculado para que entre en el ancho; triple clic → Ctrl+C copia el prompt entero; 4 = más margen para apuntar con el mouse). Las imágenes de referencia van IMPRESAS en el PDF (en un .md sólo se ven con hover: «no me sirve si no están impresas»). Modelo: `scripts/pdf/prompts_md_a_pdf.py` (md → PDF, verificado con fitz: 4 × prompts renglones completos). ⏭ Falta llevarlo a los generadores del PDF de producción (`scripts/pdf/pdf_produccion_desde_bloques.py`, `omni_desde_bloques.py`, `config_base`) con copia previa. (Leandro 19-10: «quiero que esto lo hagas SIEMPRE que me des un pdf producción con los prompts/bloques»)",
+ "skills": ["prompteo", "renovacion"],
+ "skill_texto": "(19-10, Leandro) PDF de producción: bajo cada prompt/bloque, 4 copias del mismo texto en letra mínima, 1 renglón cada una (para copiar con triple clic); imágenes impresas. Modelo `scripts/pdf/prompts_md_a_pdf.py`.",
+ "recordatorio": "PDF de producción/prompts: bajo CADA prompt/bloque 4 copias en letra mínima de 1 renglón (copiables) + imágenes impresas (Leandro 19-10)."
+}

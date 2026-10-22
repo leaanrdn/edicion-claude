@@ -1,0 +1,11 @@
+{
+ "fecha": "21-10",
+ "quien": "Leandro",
+ "cita": "cuando el texto es muy largo que sea cartel con fondo blanco o negro y algunas palabras resaltadas en rojo. corregir por ejemplo h45 ad6",
+ "reglas_archivo": "reglas/SUBS-CARTELES-OVERLAYS.md",
+ "reglas_seccion": "## Subtítulo SIN estándar: se varía por video (20-10)",
+ "reglas_texto": "⛔⛔ (21-10, Leandro, H45 ad6) TEXTO EN PANTALLA LARGO (no entra en 2 renglones a la letra estándar fs 70) = CARTEL con fondo BLANCO o NEGRO (`texto_pantalla --estilo blanca|negra`), nunca roja/amarilla de fondo, con ALGUNAS palabras clave resaltadas en ROJO (`--palabras-estilo`); el rojo es el único color de acento de ese video (≤1 acento, cartel incluido). Ref. visual: caja negra redondeada, texto blanco + palabras clave en color. (Leandro 21-10: «cuando el texto es muy largo que sea cartel con fondo blanco o negro y algunas palabras resaltadas en rojo»)",
+ "skills": ["renovacion"],
+ "skill_texto": "(21-10, Leandro) Texto en pantalla LARGO (>2 renglones a fs 70) → cartel fondo BLANCO o NEGRO con algunas palabras clave en ROJO (`--palabras-estilo`); nunca cartel roja/amarilla de fondo para texto largo.",
+ "recordatorio": "Texto LARGO → cartel blanco/negro + palabras clave en ROJO (Leandro 21-10)."
+}

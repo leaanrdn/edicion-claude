@@ -1,0 +1,52 @@
+[
+ {
+  "id": "c4-P02-ESPEJO-OIDO",
+  "titulo": "selfie en el espejo, se toca el oído cansada",
+  "para": "c4 [DOLOR 1/2]",
+  "org": "madre",
+  "estilo": "SELFIE",
+  "nanobanana": "ugc, iphone shot, selfie mirror shot. Mujer argentina 45 años, pelo oscuro, remera gris, de pie frente al espejo con un celular, se toca el oído; no mira a cámara, cansada. no text.",
+  "veo": "Static camera. She presses two fingers against her ear and sighs, eyes on her own reflection. No dialogue.",
+  "nota": "b29 plano 2 · 5,5-9,0 s · pantalla completa · VIDEO. En la ref es selfie en el espejo mostrando el abdomen; acá el dolor del texto (mal humor, noches sin dormir). Entra con apertura en 5,57 y zoom en 7,17 (edición)."
+ },
+ {
+  "id": "c4-P05-BATA-BANO",
+  "titulo": "mujer en bata se toca la cara frente al espejo del baño",
+  "para": "c4 [SEMILLA DE CONSECUENCIA]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 60 años de pelo castaño oscuro hacia atrás, en bata blanca de toalla, de pie en un baño de azulejos frente al espejo, se toca la cara; no mira a cámara, angustiada. no text.",
+  "veo": "Static camera. She touches her cheek and then her ear, studying her reflection with a worried look. No dialogue.",
+  "nota": "b29 plano 5 · 15,0-19,2 s · pantalla completa · VIDEO. Es OTRA mujer (no la hablante). Entra con apertura en 15,13."
+ },
+ {
+  "id": "c4-P07-FRASCO-FLORERO",
+  "titulo": "frasco Mentra sobre la mesa junto a un florero",
+  "para": "c4 [SEMILLA DE CONSECUENCIA + PRODUCTO]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up del frasco de gotero Mentra sobre una mesa de madera junto a un florero de vidrio con flores blancas, de frente, luz de ventana de día; el frasco llena medio cuadro.",
+  "veo": "Macro static shot. Window light softly shifts across the bottle and the flowers. No dialogue.",
+  "nota": "b29 plano 7 · 20,2-23,3 s · pantalla completa · VIDEO. Entra con luz en 20,27. Calza con «Mentra trabaja sobre esa causa, no sobre el síntoma»."
+ },
+ {
+  "id": "c4-P09-ESPEJO-DORMITORIO",
+  "titulo": "mujer tranquila frente al espejo de cuerpo entero",
+  "para": "c4 [PRODUCTO]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 48 años, pelo castaño con canas, remera blanca, de pie frente al espejo de un dormitorio, se acomoda el pelo tras la oreja; no mira a cámara, serena. no text.",
+  "veo": "Static camera. She tucks her hair behind her ear and breathes out with a calm smile. No dialogue.",
+  "nota": "b29 plano 9 · 24,5-27,1 s · pantalla completa · VIDEO. En la ref es una mujer en un probador acomodándose la ropa; acá el «después» tranquilo («los cambios son graduales pero se sostienen»). OTRA mujer (no la hablante). Entra con luz en 24,57."
+ },
+ {
+  "id": "c4-P11-DOS-FRASCOS-MARMOL",
+  "titulo": "dos frascos Mentra sobre mármol",
+  "para": "c4 [OFERTA]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up de dos frascos de gotero Mentra uno al lado del otro sobre una mesada de mármol blanco, de frente, luz suave de día; los frascos llenan medio cuadro.",
+  "veo": "Macro static shot. Soft light slides slowly across the marble and the two bottles. No dialogue.",
+  "nota": "b29 plano 11 · 28,8-31,4 s · pantalla completa · VIDEO. En la ref es foto de dos envases con ramita de lavanda: zoom en edición, sin lavanda. Entra con luz en 28,8. Calza con «el dos por uno con envío gratis»."
+ }
+]

@@ -1,0 +1,123 @@
+{
+ "estilo": {
+  "estilo": "caja_color_por_palabra",
+  "color_caja": "amarillo",
+  "karaoke": true,
+  "mayusculas": false,
+  "origen": "subtitulo",
+  "n_muestras": 32,
+  "medidas": {
+   "caja_frac": 0.0,
+   "sat_frac": 0.124,
+   "sat_presente": 0.88,
+   "mov_x_sat": 0.293,
+   "color_consistente": true,
+   "hue_med": 62.5,
+   "hue_sd": 2.5,
+   "contorno_cerca_oscuro": 0.93,
+   "n_contorno": 13,
+   "prop_mayus": 0.0,
+   "color_sat": "amarillo",
+   "color_anillo": "naranja"
+  },
+  "seg": 0.8
+ },
+ "cuadros_ocr_estilo": 54,
+ "textos_placas": [
+  {
+   "t0": 60.17,
+   "t1": 65.918571,
+   "texto": "Recupera"
+  },
+  {
+   "t0": 60.17,
+   "t1": 65.918571,
+   "texto": "silencio"
+  },
+  {
+   "t0": 60.17,
+   "t1": 65.918571,
+   "texto": "Tinicalm"
+  },
+  {
+   "t0": 60.17,
+   "t1": 65.918571,
+   "texto": "byFloravance"
+  },
+  {
+   "t0": 60.17,
+   "t1": 65.918571,
+   "texto": "consigue el tuyo"
+  },
+  {
+   "t0": 60.17,
+   "t1": 65.918571,
+   "texto": "clic en elboton"
+  },
+  {
+   "t0": 60.17,
+   "t1": 65.918571,
+   "texto": "deMASINFORMACION"
+  },
+  {
+   "t0": 60.17,
+   "t1": 65.918571,
+   "texto": "Perdida"
+  },
+  {
+   "t0": 60.17,
+   "t1": 65.918571,
+   "texto": "Efectivo"
+  },
+  {
+   "t0": 60.17,
+   "t1": 65.918571,
+   "texto": "Garantia de30 dias"
+  },
+  {
+   "t0": 60.17,
+   "t1": 65.918571,
+   "texto": "Compra 2unidades y"
+  },
+  {
+   "t0": 60.17,
+   "t1": 65.918571,
+   "texto": "llevate la tercera gratis"
+  },
+  {
+   "t0": 60.17,
+   "t1": 65.918571,
+   "texto": "Envio gratis"
+  },
+  {
+   "t0": 60.17,
+   "t1": 65.918571,
+   "texto": "Pidelo enFloravance.com"
+  },
+  {
+   "t0": 60.17,
+   "t1": 65.918571,
+   "texto": "Haz clic en el boton"
+  },
+  {
+   "t0": 60.17,
+   "t1": 65.918571,
+   "texto": "de MAS INFORMACION"
+  },
+  {
+   "t0": 60.17,
+   "t1": 65.918571,
+   "texto": "Garantiade30dias"
+  },
+  {
+   "t0": 60.17,
+   "t1": 65.918571,
+   "texto": "Compra 2unidadesy"
+  },
+  {
+   "t0": 60.17,
+   "t1": 65.918571,
+   "texto": "Pidelo en Floravance.com"
+  }
+ ]
+}

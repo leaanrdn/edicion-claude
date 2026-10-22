@@ -1,0 +1,11 @@
+{
+ "fecha": "21-10",
+ "quien": "Leandro",
+ "cita": "del cuerpo B que pongas textos pero no me gusta que sean en minúscula y no tengan apertura (textos eventuales nunca en minúscula ni sin apertura)",
+ "reglas_archivo": "reglas/SUBS-CARTELES-OVERLAYS.md",
+ "reglas_seccion": "## Subtítulo SIN estándar: se varía por video (20-10)",
+ "reglas_texto": "⛔⛔ (21-10, Leandro, FOUNDER H36 cuerpo B) TEXTO EVENTUAL (preset ligado a lo que se dice) = SIEMPRE en MAYÚSCULAS (TODOS sus renglones, no sólo el de abajo: pisa el «arriba en minúscula» del preset de dos renglones) y SIEMPRE con APERTURA (entra con su animación de apertura, nunca aparece seco/sin animación). (Leandro 21-10: «textos eventuales nunca en minúscula ni sin apertura»)",
+ "skills": ["renovacion"],
+ "skill_texto": "(21-10, Leandro) Texto eventual = SIEMPRE MAYÚSCULAS (todos los renglones) y SIEMPRE con APERTURA.",
+ "recordatorio": "Texto EVENTUAL: SIEMPRE MAYÚSCULAS (todos los renglones) y con APERTURA (Leandro 21-10)."
+}

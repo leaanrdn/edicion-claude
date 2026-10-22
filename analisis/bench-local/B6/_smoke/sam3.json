@@ -1,0 +1,30 @@
+{
+ "etapa": "B6",
+ "candidato": "sam3",
+ "fecha": "2026-10-14",
+ "puntaje": 0.0,
+ "metrica": "IoU medio de la máscara",
+ "sentido": "mayor",
+ "n": 2,
+ "detalle": {
+  "iou_min": 0.0,
+  "iou_ge_080": 0.0,
+  "iou_ge_090": 0.0,
+  "prompt": "caja (verdad ±4 %) — igual que SAM 2; el IoU con sólo texto «bottle» va en `iou_texto` de las filas"
+ },
+ "info": {},
+ "s_por_fila": 0.139,
+ "segundos_total": 0.3,
+ "segundos_carga": 8.5,
+ "version": {
+  "python": "3.12.8",
+  "torch": "2.6.0+cu124",
+  "transformers": "5.19.0"
+ },
+ "estado": "ok",
+ "comando": "python.exe scripts/analisis/bench_adaptadores.py sam3 B6 --n 2",
+ "vram_pico_gb": 0.34,
+ "rss_proceso_pico_gb": 1.42,
+ "filas": "sam3_filas.json",
+ "gb_disco": 0.01
+}

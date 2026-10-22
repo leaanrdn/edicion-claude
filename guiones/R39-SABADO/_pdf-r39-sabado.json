@@ -1,0 +1,118 @@
+{
+  "md": "guiones/R39-SABADO/mentra-r39-sabado-10.md",
+  "out": "C:/Users/user/Downloads/R39-SABADO-guiones.pdf",
+  "titulo": "MENTRA LABS — R39 · SÁBADO",
+  "subtitulo": "Público del día: <b>mujeres de 65 años o más</b> — <b>23 % de las ventas</b> y el segmento que <i>más barato convierte</i> de toda la cuenta. Conviven con el zumbido hace años y ya se acomodaron a que no hay nada que hacer: <b>nadie les explicó nunca por qué aparece</b>. Avatares en pantalla de 50 a 58.<br/>Brief: <b>MENTRA_INFO_EDITOR_R31_v2.md · SÁBADO 1</b>.<br/><b>EDITADA Y ENTREGADA — 10 de 10</b>, de 43,0 a 47,8 s. Clips en <b>Downloads/SAB8/</b>, finales en <b>FINAL CLAUDE/r39-cN_*</b>.",
+  "intro_titulo": "El molde del día: los tres ganchos virales",
+  "intro": "<b>El punto de partida no es un brief: son tres fórmulas de gancho medidas.</b> Leandro trajo un video que las muestra con su alcance real — <b>6,1 M</b>, <b>1,2 M</b> y <b>59,8 M</b> de reproducciones — y las tres entran acá, <b>una vez cada una</b>, con la construcción intacta y el contenido nuestro:<br/><br/>· <i>«Nunca hagas [X], porque es lo peor que podés hacer»</i> → el <b>9</b>, con la radio prendida todo el día.<br/>· <i>«Hice [X], y esto fue lo que pasó»</i> → el <b>1</b>, con los noventa días anotados en un cuaderno.<br/>· <i>«Si vas a hacer [X], primero mirá este video»</i> → el <b>3</b>, donde el «X» no es hacer algo: es <b>aguantárselo</b>, que es lo que este público ya hizo.<br/><br/>Los otros siete hooks son propios y <b>ninguno repite construcción</b>, ni con esos tres ni entre sí.<br/><br/><b>El ángulo: aguantártelo no es un diagnóstico.</b> A este público nadie le explicó nunca de dónde sale el pitido — le dijeron que se acostumbre, y se acostumbró. Por eso el hilo del día es <b>LA FRASE QUE NO ERA UN DIAGNÓSTICO</b>: cada pieza trae la frase que le dijeron —«acostumbrate», «es la edad», «a tu edad es esperable»— y la trata como lo que es, una respuesta para cerrar la consulta.<br/><br/><b>Y una precisión de marca:</b> el brief cuenta que la fonoaudióloga que dijo <i>«se puede revertir»</i> fue el creativo #1 de toda la cuenta, y pide reforzar ese ángulo. Se refuerza el <b>formato</b> —la cabina, el 2— pero <b>no la promesa</b>: acá se dice <b>«se puede acompañar»</b> y <b>«baja»</b>. Nunca <i>se cura</i> ni <i>se va</i>.",
+  "creativos": [
+    {
+      "n": 1,
+      "publico": "Mujer 55 · diez años conviviendo con el zumbido",
+      "formato": "TALKING-HEAD · testimonial · living, el cuaderno · EL EXPERIMENTO",
+      "dur": "~45 s",
+      "subs": "karaoke amarillo",
+      "hook": "Hice noventa días de gotas para el pitido y esto fue lo que pasó.",
+      "archivo": "r39-c1_talkinghead_noventa-dias-de-cuaderno_mujeres65"
+    },
+    {
+      "n": 2,
+      "publico": "Fonoaudióloga 52 · la cabina de audiometría",
+      "formato": "DUALCAST autoridad · cabina, los auriculares · DEMOSTRATIVA — el molde del #1 de la cuenta",
+      "dur": "~47 s",
+      "subs": "estáticos",
+      "hook": "¿A los sesenta y cinco el pitido ya no se toca?",
+      "archivo": "r39-c2_dualcast_la-cabina_mujeres65"
+    },
+    {
+      "n": 3,
+      "publico": "Mujer 58 · «a tu edad el zumbido es esperable»",
+      "formato": "TALKING-HEAD · cocina · LA ADVERTENCIA PREVIA",
+      "dur": "~45 s",
+      "subs": "estáticos",
+      "hook": "Si te vas a aguantar el pitido, primero mirá esto.",
+      "archivo": "r39-c3_talkinghead_antes-de-aguantartelo_mujeres65"
+    },
+    {
+      "n": 4,
+      "publico": "Mujer 54 · dejó las juntadas del domingo",
+      "formato": "DUALCAST · testimonial de vecina · comedor, la mesa del domingo · RECONOCIMIENTO",
+      "dur": "~46 s",
+      "subs": "estáticos",
+      "hook": "¿El pitido te sacó de la mesa?",
+      "archivo": "r39-c4_dualcast_la-mesa-del-domingo_mujeres65"
+    },
+    {
+      "n": 5,
+      "publico": "Otorrina 50 · aguantárselo no es la única opción",
+      "formato": "DUALCAST autoridad · consultorio · OBJECION",
+      "dur": "~44 s",
+      "subs": "estáticos",
+      "hook": "Aguantarte el pitido no es un diagnóstico.",
+      "archivo": "r39-c5_dualcast_no-es-un-diagnostico_mujeres65"
+    },
+    {
+      "n": 6,
+      "publico": "Mujer 56 jubilada · lo nota más fuerte desde que dejó de trabajar",
+      "formato": "TALKING-HEAD · confesional · galería · CONFESIONAL",
+      "dur": "~48 s",
+      "subs": "karaoke naranja",
+      "hook": "Desde que me jubilé el pitido se puso más fuerte.",
+      "archivo": "r39-c6_talkinghead_la-casa-en-silencio_mujeres65"
+    },
+    {
+      "n": 7,
+      "publico": "Marido 58 · su esposa volvió a dormir",
+      "formato": "TALKING-HEAD · testimonial de un tercero · comedor, las dos tazas · EL TERCERO QUE NO VENDE",
+      "dur": "~43 s",
+      "subs": "estáticos",
+      "hook": "A mi mujer se le achicó el pitido y volvió a dormir.",
+      "archivo": "r39-c7_talkinghead_mi-mujer-volvio-a-dormir_mujeres65"
+    },
+    {
+      "n": 8,
+      "publico": "Enfermera 51 · por qué pasa a segundo plano",
+      "formato": "DUALCAST autoridad · office de enfermería · MONO-TEMA (Ginkgo)",
+      "dur": "~47 s",
+      "subs": "estáticos",
+      "hook": "¿Por qué a los dos meses el pitido pasa a segundo plano?",
+      "archivo": "r39-c8_dualcast_solo-ginkgo_mujeres65"
+    },
+    {
+      "n": 9,
+      "publico": "Mujer 53 · lo tapa con la radio encendida todo el día",
+      "formato": "TALKING-HEAD · cocina, la radio apagada · NUNCA HAGAS",
+      "dur": "~45 s",
+      "subs": "karaoke amarillo",
+      "hook": "Nunca tapes el pitido con la radio prendida.",
+      "archivo": "r39-c9_talkinghead_nunca-tapes-con-la-radio_mujeres65"
+    },
+    {
+      "n": 10,
+      "publico": "Mujer 52 · se despierta a las tres y no vuelve a dormir",
+      "formato": "TALKING-HEAD · dormitorio de día + b-roll selfie del antes · COMPARATIVA",
+      "dur": "~45 s",
+      "subs": "estáticos",
+      "hook": "A las tres de la madrugada me despierta el pitido.",
+      "archivo": "r39-c10_talkinghead_las-tres-de-la-madrugada_mujeres65"
+    }
+  ],
+  "notas": [
+    [
+      "La coherencia imagen ↔ guión se resolvió ANTES de escribir los prompts",
+      "Cinco de las diez tenían una contradicción que habría aparecido recién en el clip generado, y las cinco están resueltas en el prompt:<br/><br/><b>El 2 va SOLA en la cabina.</b> El brief dice «le muestra a la paciente», pero en dualcast la voz en off <b>no lleva imagen</b>: si entra la paciente, queda una persona muda toda la pieza. Y hay un choque más duro — el dualcast es <b>únicamente mixto</b>, así que el que pregunta es un hombre y la paciente no puede ser la voz. Se la nombra en tercera persona.<br/><br/><b>El 9 lleva la radio APAGADA.</b> La pieza cierra en que dejó de taparlo: una radio sonando cuenta el ANTES mientras la voz cuenta el DESPUÉS.<br/><br/><b>El 10 se filma de día y descansada.</b> Si el a-roll fuera el dormitorio a oscuras, la pieza entera sería el ANTES. La madrugada entra por <b>b-roll en selfie</b>, filmado por ella con el teléfono — que es lo que lo hace orgánico.<br/><br/><b>El 1 lleva el frasco empezado</b> (noventa días son tres frascos; uno sin abrir desmiente el número) y <b>el 7 va él solo en cuadro</b>: si aparece la esposa sin hablar, el espectador espera que hable. Ella se cuenta con las dos tazas y el sillón con la manta."
+    ],
+    [
+      "El 4 nació vox-pop y sale dualcast",
+      "Leandro lo bajó: <b>nada de vox-pop</b>. Con una sola persona el formato es <b>dualcast</b> — el mismo testimonio con <b>1 imagen en vez de 3</b>, y encima entra en la fórmula que la carpeta de winners premia. Lo que se pierde es la convergencia de tres, que acá no era el argumento: el argumento es que <b>una sola vuelve a la mesa del domingo</b>.<br/><br/>No es autoridad, es <b>una vecina en una juntada</b> — eso lo separa de los otros tres dualcast (cabina, consultorio, office). Va <b>sola en cuadro</b>, con la juntada detrás fuera de foco: la voz en off no lleva imagen, así que cualquier otro que quede nítido es una persona muda toda la pieza. Y como dejó de ser vox-pop, <b>ahora sí lleva CTA</b>.<br/><br/>⚠ <b>Excepción declarada:</b> sacar el vox-pop deja la tanda en <b>2 bases</b> (talking-head 6 · dualcast 4). Se asume, como en R38: lo que la norma persigue —que las diez no se vean iguales— se sostiene con <b>4 de 10 fuera de talking-head</b>, diez dinámicas distintas y ningún par que comparta escenario. Reponer la tercera base cuesta una pieza sin cara, y los tres últimos formatos sin cara los bajó él."
+    ],
+    [
+      "Cómo quedaron editadas",
+      "<b>Transición rápida en los seis cortes de cada pieza</b> (slideleft/slideright alternados, 0,15 s) y encima el <b>light-leak cálido 1,8×</b> en una de cada dos uniones: la pieza alterna dos texturas de corte en vez de repetir la misma seis veces en 45 segundos. Va también el zoom-out de apertura y los whooshes.<br/><br/><b>Subtítulos u7</b>, Poppins Bold 134, con el <b>signo de interrogación de cierre</b> — sin él la pregunta se lee como afirmación, y en los dualcast el cartel de la voz en off queda sonando a sentencia. Karaoke en tres piezas y en <b>los dos colores</b>: 1 y 9 en amarillo, 6 en naranja.<br/><br/><b>Solo 3 inserts en toda la tanda:</b> el mecanismo en el 6, y el reloj de las 3:14 y la selfie de noche en el 10. El b-roll llegó <b>4 de 15</b>. El del frasco se descartó por <b>etiqueta con texto inventado</b> (segunda tanda seguida) y el del reloj traía <b>un brazo masculino</b> en una selfie de mujer: se salvó recortando el tercio izquierdo."
+    ],
+    [
+      "Lo que queda abierto",
+      "<b>Tres piezas llevan el copy de anteayer.</b> El 1, el 2 y el 3 se generaron entre las 17:57 y las 19:18, y las correcciones de copy cerraron 19:30-19:43: el <b>3</b> dice <i>«resignar»</i> en el hook y en el cierre —la palabra que pediste sacar— y el <b>1</b> dice <i>«no se fue»</i> en el bloque del número, que es el disclaimer que sacamos. Son cuatro clips; rehacerlos son tres piezas de dos minutos cada una.<br/><br/><b>Falta b-roll:</b> seis variantes de mecanismo y cinco cierres de producto. Con las de mecanismo entran inserts en el 1, el 3, el 4, el 5, el 8 y el 9 sin tocar nada más que el job.<br/><br/><b>Chico:</b> el cierre del 7 perdió el <i>«Yo no vendo nada»</i>, que era la marca de su dinámica."
+    ]
+  ]
+}

@@ -1,0 +1,488 @@
+{
+ "ref": "G8",
+ "planos": [
+  {
+   "t0": 0.0,
+   "t1": 2.4,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "persona",
+   "_pr_tipo": 1.0,
+   "_letra": "C",
+   "toma": "selfie",
+   "persona": {
+    "mirada": true,
+    "postura": "sentado",
+    "orient": "frente",
+    "sexo": "hombre",
+    "edad": "35-50",
+    "animo": "aliviado",
+    "tono": "luz cálida tenue",
+    "orientacion": "frente"
+   },
+   "_sondeo": {
+    "mov": 11.88,
+    "mirada": {
+     "A": 1.0,
+     "B": 0.0,
+     "C": 0.0
+    },
+    "postura": {
+     "A": 0.9095,
+     "B": 0.0033,
+     "C": 0.0659,
+     "D": 0.0214
+    },
+    "orient": {
+     "A": 1.0,
+     "B": 0.0,
+     "C": 0.0,
+     "D": 0.0
+    },
+    "sexo": {
+     "A": 1.0,
+     "B": 0.0,
+     "C": 0.0
+    },
+    "edad": {
+     "A": 0.0,
+     "B": 0.0001,
+     "C": 0.9999,
+     "D": 0.0,
+     "E": 0.0,
+     "F": 0.0
+    },
+    "animo": {
+     "A": 0.0004,
+     "B": 0.0327,
+     "C": 0.31,
+     "D": 0.0003,
+     "E": 0.0002,
+     "F": 0.0,
+     "G": 0.0,
+     "H": 0.0002,
+     "I": 0.6562,
+     "J": 0.0
+    },
+    "tono": {
+     "A": 0.0,
+     "B": 0.9999,
+     "C": 0.0,
+     "D": 0.0,
+     "E": 0.0,
+     "F": 0.0
+    },
+    "toma": {
+     "A": 0.9194,
+     "B": 0.0043,
+     "C": 0.0007,
+     "D": 0.0755,
+     "E": 0.0001
+    },
+    "tipo": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 1.0,
+     "D": 0.0,
+     "E": 0.0,
+     "F": 0.0,
+     "G": 0.0,
+     "H": 0.0,
+     "I": 0.0
+    },
+    "mp": {
+     "A": 0.0001,
+     "B": 0.0,
+     "C": 0.9998,
+     "D": 0.0001
+    }
+   },
+   "orientacion": "frente"
+  },
+  {
+   "t0": 2.4,
+   "t1": 4.07,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "persona",
+   "_pr_tipo": 0.9997,
+   "_letra": "C",
+   "toma": "selfie",
+   "persona": {
+    "mirada": true,
+    "postura": "sentado",
+    "orient": "frente",
+    "sexo": "hombre",
+    "edad": "35-50",
+    "animo": "aliviado",
+    "tono": "luz cálida tenue",
+    "orientacion": "frente"
+   },
+   "_sondeo": {
+    "mov": 9.76,
+    "mirada": {
+     "A": 1.0,
+     "B": 0.0,
+     "C": 0.0
+    },
+    "postura": {
+     "A": 0.9962,
+     "B": 0.0,
+     "C": 0.0036,
+     "D": 0.0002
+    },
+    "orient": {
+     "A": 1.0,
+     "B": 0.0,
+     "C": 0.0,
+     "D": 0.0
+    },
+    "sexo": {
+     "A": 1.0,
+     "B": 0.0,
+     "C": 0.0
+    },
+    "edad": {
+     "A": 0.0,
+     "B": 0.0001,
+     "C": 0.9999,
+     "D": 0.0,
+     "E": 0.0,
+     "F": 0.0
+    },
+    "animo": {
+     "A": 0.0001,
+     "B": 0.0014,
+     "C": 0.0674,
+     "D": 0.0001,
+     "E": 0.0,
+     "F": 0.0,
+     "G": 0.0001,
+     "H": 0.0,
+     "I": 0.9308,
+     "J": 0.0
+    },
+    "tono": {
+     "A": 0.0,
+     "B": 0.9998,
+     "C": 0.0001,
+     "D": 0.0,
+     "E": 0.0,
+     "F": 0.0
+    },
+    "toma": {
+     "A": 0.0003,
+     "B": 0.0001,
+     "C": 0.0,
+     "D": 0.9996,
+     "E": 0.0
+    },
+    "tipo": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.9997,
+     "D": 0.0,
+     "E": 0.0,
+     "F": 0.0,
+     "G": 0.0,
+     "H": 0.0002,
+     "I": 0.0001
+    },
+    "mp": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 1.0,
+     "D": 0.0
+    }
+   },
+   "orientacion": "frente"
+  },
+  {
+   "t0": 4.07,
+   "t1": 7.23,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "persona",
+   "_pr_tipo": 0.9999,
+   "_letra": "H",
+   "persona": {
+    "mirada": false,
+    "postura": "acostado",
+    "orient": "perfil",
+    "sexo": "hombre",
+    "edad": "35-50",
+    "animo": "dolorido",
+    "tono": "luz cálida tenue",
+    "orientacion": "perfil"
+   },
+   "_sondeo": {
+    "mov": 7.22,
+    "mirada": {
+     "A": 0.0,
+     "B": 1.0,
+     "C": 0.0
+    },
+    "postura": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.9988,
+     "D": 0.0012
+    },
+    "orient": {
+     "A": 0.0001,
+     "B": 0.9979,
+     "C": 0.0012,
+     "D": 0.0008
+    },
+    "sexo": {
+     "A": 1.0,
+     "B": 0.0,
+     "C": 0.0
+    },
+    "edad": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.9994,
+     "D": 0.0005,
+     "E": 0.0,
+     "F": 0.0
+    },
+    "animo": {
+     "A": 0.0,
+     "B": 0.0002,
+     "C": 0.9997,
+     "D": 0.0,
+     "E": 0.0,
+     "F": 0.0,
+     "G": 0.0,
+     "H": 0.0,
+     "I": 0.0,
+     "J": 0.0
+    },
+    "tono": {
+     "A": 0.0,
+     "B": 0.984,
+     "C": 0.0001,
+     "D": 0.0,
+     "E": 0.0,
+     "F": 0.0159
+    },
+    "toma": {
+     "A": 0.0,
+     "B": 0.0001,
+     "C": 0.0001,
+     "D": 0.9998,
+     "E": 0.0
+    },
+    "tipo": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.0,
+     "D": 0.0,
+     "E": 0.0,
+     "F": 0.0,
+     "G": 0.0,
+     "H": 0.9999,
+     "I": 0.0001
+    },
+    "mp": {
+     "A": 0.0012,
+     "B": 0.0007,
+     "C": 0.9966,
+     "D": 0.0015
+    }
+   },
+   "orientacion": "perfil"
+  },
+  {
+   "t0": 7.23,
+   "t1": 17.3,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "persona",
+   "_pr_tipo": 1.0,
+   "_letra": "C",
+   "toma": "selfie",
+   "persona": {
+    "mirada": true,
+    "postura": "de_pie",
+    "orient": "frente",
+    "sexo": "hombre",
+    "edad": "35-50",
+    "animo": "tranquilo",
+    "tono": "luz natural de día",
+    "orientacion": "frente"
+   },
+   "_sondeo": {
+    "mov": 22.79,
+    "mirada": {
+     "A": 1.0,
+     "B": 0.0,
+     "C": 0.0
+    },
+    "postura": {
+     "A": 0.0,
+     "B": 0.9991,
+     "C": 0.0001,
+     "D": 0.0007
+    },
+    "orient": {
+     "A": 1.0,
+     "B": 0.0,
+     "C": 0.0,
+     "D": 0.0
+    },
+    "sexo": {
+     "A": 1.0,
+     "B": 0.0,
+     "C": 0.0
+    },
+    "edad": {
+     "A": 0.0,
+     "B": 0.0001,
+     "C": 0.9999,
+     "D": 0.0,
+     "E": 0.0,
+     "F": 0.0
+    },
+    "animo": {
+     "A": 0.005,
+     "B": 0.0009,
+     "C": 0.0013,
+     "D": 0.0027,
+     "E": 0.0002,
+     "F": 0.0004,
+     "G": 0.839,
+     "H": 0.1135,
+     "I": 0.0369,
+     "J": 0.0002
+    },
+    "tono": {
+     "A": 0.5617,
+     "B": 0.386,
+     "C": 0.0522,
+     "D": 0.0001,
+     "E": 0.0,
+     "F": 0.0
+    },
+    "toma": {
+     "A": 0.0002,
+     "B": 0.0001,
+     "C": 0.0001,
+     "D": 0.9996,
+     "E": 0.0
+    },
+    "tipo": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 1.0,
+     "D": 0.0,
+     "E": 0.0,
+     "F": 0.0,
+     "G": 0.0,
+     "H": 0.0,
+     "I": 0.0
+    },
+    "mp": {
+     "A": 0.0001,
+     "B": 0.0,
+     "C": 0.9999,
+     "D": 0.0
+    }
+   },
+   "orientacion": "frente"
+  },
+  {
+   "t0": 17.3,
+   "t1": 25.005011,
+   "quien": "placa",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "placa",
+   "_pr_tipo": 0.7721,
+   "_letra": "G",
+   "medio": "animada",
+   "_sondeo": {
+    "mov": 44.6,
+    "tipo": {
+     "A": 0.0718,
+     "B": 0.0041,
+     "C": 0.0076,
+     "D": 0.0052,
+     "E": 0.0019,
+     "F": 0.0019,
+     "G": 0.7721,
+     "H": 0.0013,
+     "I": 0.1342
+    },
+    "mp": {
+     "A": 0.0066,
+     "B": 0.0139,
+     "C": 0.0031,
+     "D": 0.9764
+    }
+   }
+  }
+ ],
+ "transiciones": [],
+ "cortes_falsos_scene": [],
+ "overlays": [],
+ "_meta_banco_c": {
+  "pasos": [
+   "overlays",
+   "persona",
+   "tipo",
+   "trans"
+  ],
+  "version_tipo_persona": "v2-03-10",
+  "overlays_detalle": [
+   {
+    "t0": 19.23,
+    "t1": 21.1,
+    "texto": "Recupera silencio",
+    "op": "B",
+    "pr": {
+     "A": 0.2451,
+     "B": 0.7549,
+     "C": 0.0
+    }
+   }
+  ],
+  "segundos": {
+   "region": 0.2,
+   "frames_tipo": 0.2,
+   "gemma_tipo": 18.0,
+   "gemma_persona": 9.0,
+   "gemma_desc": 0.0,
+   "frames_overlays": 0.0,
+   "gemma_overlays": 3.6,
+   "candidatos_transicion": 0.0,
+   "frames_trans": 0.0,
+   "gemma_trans": 23.5
+  },
+  "segundos_gemma_y_frames": 54.5,
+  "trans_detalle": [
+   {
+    "t": 2.4,
+    "origen": "limite_parcial",
+    "confianza": 1.0,
+    "p_mezcla": [
+     0.042,
+     0.001,
+     0.001
+    ]
+   }
+  ],
+  "trans_candidatos": "limites_plano: 1 de 4 (no secos o confianza < 0.75)",
+  "segundos_total_ref": 54.4
+ }
+}

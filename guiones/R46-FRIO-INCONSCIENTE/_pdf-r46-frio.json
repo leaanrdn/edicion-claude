@@ -1,0 +1,122 @@
+{
+ "md": "guiones/R46-FRIO-INCONSCIENTE/mentra-r46-frio-10.md",
+ "out": "C:/Users/user/Downloads/R46-FRIO-guiones.pdf",
+ "titulo": "MENTRA LABS — R46 · FRÍO INCONSCIENTE",
+ "subtitulo": "10 creativos · reparto dictado: qa-dualcast, 3 qa-comentario, EGC, pizarra, unboxing, animado y 2 pantalla dividida",
+ "intro_titulo": "Qué ordena esta tanda",
+ "intro": "Las diez le hablan al **frío inconsciente**: el que escucha un ruido y no sabe que eso tiene nombre. Ningún hook presupone una consulta médica, un intento fallido ni una búsqueda abandonada — ese público no vivió ninguna de las tres, y Meta arma la audiencia leyendo el creativo.\n\nEl problema se comunica **explícitamente** por dos canales en cada pieza: **dicho** en los primeros 3 segundos y **visto** en la escena del a-roll, que en esta tanda es el audiómetro, la lámina anatómica, la pizarra dibujada, la caja del producto o el 3D de la pantalla dividida. Ninguna necesita cartel de edición: la escena dura todo el video, un cartel dura tres segundos.\n\nEl cuerpo va **educacional directo**, sin analogías: el mecanismo se dice como es. Las cuatro piezas de comentario llevan su captura real pegada sobre el hook.",
+ "notas": [
+  [
+   "Los 5 controles en verde",
+   "70 bloques · 47 prompts madre · <b>25 b-roll</b>. Ritmo, léxico, hooks, n-gramas internos y cruzados, sync guión contra bloques, prompts de imagen y coherencia: todo pasa."
+  ],
+  [
+   "El problema, explícito",
+   "Cada pieza lo comunica por <b>dos canales</b>: dicho en los primeros 3 segundos, y visto en la escena del a-roll — el audiómetro, la lámina anatómica, la pizarra dibujada, la caja o el 3D del split. Un deíctico («ese ruido») no cuenta como nombrarlo: en el primer borrador, 5 de los 10 hooks se apoyaban en uno."
+  ],
+  [
+   "Pantalla dividida (c9, c10)",
+   "El split 50/50 se compone en <b>edición</b> — arriba el 3D del oído, abajo el a-roll — y se abre a pantalla completa al terminar el hook. Referencia medida: el reel de MenLab, 87 s. Se copia el dispositivo, no el guión."
+  ],
+  [
+   "Sin grillos",
+   "R45 gastó el cupo de tres piezas y las tres son suyas. Repetirlos haría que Meta lea las dos tandas como una sola campaña."
+  ],
+  [
+   "Falta generar",
+   "Los 47 prompts madre (a-roll, las seis pizarras, los cuatro estados del animado y las cuatro capturas de comentario) y los 25 b-roll."
+  ]
+ ],
+ "creativos": [
+  {
+   "n": 1,
+   "publico": "frío inconsciente · fonoaudióloga 46, cabina de audiometría",
+   "formato": "QA-DUALCAST · Q&A · autoridad · constr. 45",
+   "dur": "~50 s · 7 bloques",
+   "subs": "karaoke amarillo",
+   "hook": "VO: ¿Es normal escuchar un pitido de un solo lado? / A: Es muy frecuente. Y que sea de un oído solo ya dice bastante de dónde viene.",
+   "archivo": "r46-c1_qa-dualcast_de-un-solo-lado_"
+  },
+  {
+   "n": 2,
+   "publico": "frío inconsciente · otorrino 58, consultorio",
+   "formato": "QA-COMENTARIO · COMPARATIVA · autoridad · constr. 10",
+   "dur": "~49 s · 7 bloques",
+   "subs": "estáticos",
+   "hook": "Este comentario habla de un zumbido de heladera. No es la heladera: lo fabrica el oído y suena igual con todo apagado.",
+   "archivo": "r46-c2_qa-comentario_suena-como-una-heladera-gonz_"
+  },
+  {
+   "n": 3,
+   "publico": "frío inconsciente · médica clínica 52, sala de espera con lámina",
+   "formato": "QA-COMENTARIO · CONVERGENCIA · autoridad · constr. 02",
+   "dur": "~50 s · 7 bloques",
+   "subs": "estáticos",
+   "hook": "Me preguntan si el pitido es del cansancio. El cansancio lo sube de volumen, pero el ruido ya estaba antes de que te cansaras.",
+   "archivo": "r46-c3_qa-comentario_el-cansancio-lo-sube-no-lo-c_"
+  },
+  {
+   "n": 4,
+   "publico": "frío inconsciente · la que atiende los mensajes, 34, oficina de la marca",
+   "formato": "COMENTARIO · CONFESIONAL · EGC · constr. 09",
+   "dur": "~50 s · 7 bloques",
+   "subs": "estáticos",
+   "hook": "Nos escriben: un silbido en el medio de la cabeza. Pasa muchísimo más seguido de lo que se cree, y tiene explicación.",
+   "archivo": "r46-c4_comentario_suena-en-el-medio-de-la-cabe_"
+  },
+  {
+   "n": 5,
+   "publico": "frío inconsciente · el dueño, 48, oficina con pizarra blanca",
+   "formato": "EGC · DESPIECE · PIZARRA · constr. 92",
+   "dur": "~48 s · 7 bloques",
+   "subs": "estáticos",
+   "hook": "A nadie le dijeron que un zumbido tenga nombre. Es tinnitus, y le pasa a muchísima más gente de la que parece.",
+   "archivo": "r46-c5_egc_a-nadie-le-dijeron-que-tenia_"
+  },
+  {
+   "n": 6,
+   "publico": "frío inconsciente · mujer 44, mesa de comedor con la caja",
+   "formato": "UNBOXING · DEMOSTRATIVA · constr. 08",
+   "dur": "~48 s · 7 bloques",
+   "subs": "estáticos",
+   "hook": "Me llegó esta caja por el pitido del oído. Adentro hay un gotero con los siete activos que esa zona deja de recibir.",
+   "archivo": "r46-c6_unboxing_que-es-esto-que-llego_"
+  },
+  {
+   "n": 7,
+   "publico": "frío inconsciente · la venita del oído (3D)",
+   "formato": "ANIMADO · PERSONIFICACIÓN · personajes · constr. 07",
+   "dur": "~46 s · 7 bloques",
+   "subs": "estáticos",
+   "hook": "Un pitido en el oído empieza acá. Yo soy una de las venitas que alimentan esa zona.",
+   "archivo": "r46-c7_animado_las-venitas-en-primera-perso_"
+  },
+  {
+   "n": 8,
+   "publico": "frío inconsciente · la que prepara los pedidos, 37, mesada",
+   "formato": "QA-COMENTARIO · CRONOLÓGICA · constr. 23",
+   "dur": "~48 s · 7 bloques",
+   "subs": "estáticos",
+   "hook": "Un pitido desde chico, dice este comentario. Nunca supo qué era: eso tiene nombre y tiene explicación.",
+   "archivo": "r46-c8_qa-comentario_lo-tiene-desde-chico_"
+  },
+  {
+   "n": 9,
+   "publico": "frío inconsciente · hombre 50, split con el oído 3D arriba",
+   "formato": "PANTALLA DIVIDIDA · ENUMERATIVA · constr. 33",
+   "dur": "~47 s · 7 bloques",
+   "subs": "estáticos",
+   "hook": "Siete señales de un zumbido que nace adentro. La primera: suena igual con todo apagado.",
+   "archivo": "r46-c9_pantalla-dividida_siete-senales_"
+  },
+  {
+   "n": 10,
+   "publico": "frío inconsciente · hombre 55, split con el oído 3D arriba",
+   "formato": "PANTALLA DIVIDIDA · MONO-TEMA · constr. 92-bis",
+   "dur": "~46 s · 7 bloques",
+   "subs": "estáticos",
+   "hook": "A los cincuenta nadie me habló del zumbido. Ojalá alguien me lo hubiera explicado mucho antes.",
+   "archivo": "r46-c10_pantalla-dividida_la-edad_"
+  }
+ ]
+}

@@ -1,0 +1,228 @@
+{
+  "notas": [
+    "Doc de bloques de **R69** (RENOVADA REFERENCIAS 4 · f1-f6 · UGC con IA). Texto **verbatim** del `.docx` del cliente, cortado en bloques de **8 s** (formato silencio).",
+    "⚠ **Las 6 referencias son de la competencia (parche Tinicalm by Floravance):** en ningún prompt va el parche, la caja del competidor ni el gesto de pegarlo detrás de la oreja, ni el activo inventado «bimposetina» — el producto es siempre el **frasco de gotero Mentra**.",
+    "Fichas visuales de cada referencia: `analisis/composicion/R69-referencias.md`. Manda el guión en quién habla; la referencia, en encuadre, lugar y b-roll.",
+    "Fuera de la referencia: toda escena de NOCHE (la cama de f1/f3 pasa a día; lo nocturno se cuenta), la lámina en inglés y el cold-open del hombre de bata de f4, el 3D «sin pastillas» de f2 (la vía que NO sirve).",
+    "⛔ La pipeta NUNCA entra a la boca: donde la voz dice «debajo de la lengua», corte al 3D sublingual del banco (`sublingual/`, uno sin usar)."
+  ],
+  "broll_files": ["_raw/broll-planos.json"],
+  "broll": [
+    {
+      "id": "c3-ACT0",
+      "titulo": "semana uno: el pitido sigue",
+      "para": "c3 [DOLOR 1/2]",
+      "org": "madre · el PACIENTE (hombre 55), el mismo en los tres",
+      "estilo": "ACTING",
+      "nanobanana": "ugc, iphone shot. Hombre argentino 55 años, pelo entrecano, buzo azul marino, recostado en el sillón del living de día, detrás una ventana, se aprieta la oreja cansado. Plano medio. No mira a cámara. no text.",
+      "veo": "Cámara fija. Él se aprieta la oreja y cierra los ojos, cansado. No habla. Sin voz.",
+      "nota": "f3: el hombre en la cama de NOCHE → sillón de DÍA (la noche se cuenta). Fondo del PIP sobre «el pitido sigue de noche»."
+    },
+    {
+      "id": "c3-ACT1",
+      "titulo": "semana cuatro: un rato sin pensar en el pitido",
+      "para": "c3 [SEMILLA DE CONSECUENCIA 1/2]",
+      "org": "derivada · con c3-ACT0 de referencia",
+      "estilo": "ACTING",
+      "nanobanana": "ugc, iphone shot. El mismo hombre de c3-ACT0, sentado a la mesa de la cocina de día con un mate, lee el diario tranquilo y relajado, detrás una ventana luminosa. Plano medio. No mira a cámara. no text.",
+      "veo": "Cámara fija. Él da vuelta la página y toma un sorbo de mate, relajado. No habla. Sin voz.",
+      "nota": "Sobre «Semana cuatro: ahí lo notás»."
+    },
+    {
+      "id": "c3-ACT2",
+      "titulo": "semana ocho: apaga la tele y descansa",
+      "para": "c3 [PRODUCTO 2/2]",
+      "org": "derivada · con c3-ACT0 de referencia",
+      "estilo": "ACTING",
+      "nanobanana": "ugc, iphone shot. El mismo hombre de c3-ACT0, sentado en el sillón del living de día, apaga la tele con el control remoto y se acomoda en silencio, sereno. Plano medio. No mira a cámara. no text.",
+      "veo": "Cámara fija. Él apaga la tele con el control, lo deja y apoya la cabeza en el respaldo, sereno. No habla. Sin voz.",
+      "nota": "Sobre «apagás la tele y te dormís sin ruido de fondo» — DE DÍA (la noche se cuenta)."
+    },
+    {
+      "id": "c5-ACT0",
+      "titulo": "aprieta los dientes frente a la compu",
+      "para": "c5 [DOLOR 1/2]",
+      "org": "madre · la PACIENTE (mujer 50), la misma en los dos",
+      "estilo": "ACTING",
+      "nanobanana": "ugc, iphone shot. Mujer argentina 50 años, pelo castaño lacio a los hombros, camisa blanca, sentada frente a la computadora de día, detrás una biblioteca, aprieta la mandíbula tensa. Primer plano. No mira a cámara. no text.",
+      "veo": "Cámara fija. Ella aprieta la mandíbula y se la frota con dos dedos, tensa. No habla. Sin voz.",
+      "nota": "f5: la mujer tocándose el cuello/mandíbula. Fondo del PIP sobre «apretando los dientes por el estrés»."
+    },
+    {
+      "id": "c5-ACT1",
+      "titulo": "se despierta descansada",
+      "para": "c5 [PRUEBA SOCIAL]",
+      "org": "derivada · con c5-ACT0 de referencia",
+      "estilo": "ACTING",
+      "nanobanana": "ugc, iphone shot. La misma mujer de c5-ACT0, con pijama celeste, sentada en su cama a la mañana, luz de sol por la ventana, se estira sonriente y descansada. Plano medio. No mira a cámara. no text.",
+      "veo": "Cámara fija. Ella se estira con los brazos arriba y sonríe, descansada. No habla. Sin voz.",
+      "nota": "Sobre «Imaginate despertar a la mañana con el ruido mucho más bajo». Mañana, de día."
+    },
+    {
+      "id": "c5-RX",
+      "titulo": "radiografía mandíbula-oído",
+      "para": "c5 [DOLOR 2/2]",
+      "org": "madre · 3D",
+      "estilo": "3D DIGITAL",
+      "nanobanana": "Primer plano. Render 3D médico vertical 9:16 de un cráneo de perfil tipo radiografía azul, con la articulación de la mandíbula y el oído resaltados en rojo, unidos por un nervio brillante. Fondo oscuro liso. Nadie en cuadro. Sin texto.",
+      "veo": "Slow push-in while the red jaw joint pulses and the glow travels along the nerve to the ear. No text, no dialogue.",
+      "nota": "f5: la radiografía de cráneo con la zona roja. Sobre «la zona del nervio auditivo, que pasa justo al lado de la mandíbula»."
+    },
+    {
+      "id": "c6-ACT0",
+      "titulo": "se levanta con energía",
+      "para": "c6 [DOLOR 2/2]",
+      "org": "madre · el PROTAGONISTA (hombre 55), el mismo en los tres",
+      "estilo": "ACTING",
+      "nanobanana": "ugc, iphone shot. Hombre argentino 55 años, canoso, anteojos, remera gris, sentado en el borde de la cama, sol de mañana por la ventana, se pone de pie contento, con energía. Plano medio. No mira a cámara. no text.",
+      "veo": "Cámara fija. Él se sienta en la cama, se estira y se pone de pie con energía. No habla. Sin voz.",
+      "nota": "f6: hombre con anteojos en su casa. Sobre «y se levanta con más energía»."
+    },
+    {
+      "id": "c6-ACT1",
+      "titulo": "concentrado en el trabajo",
+      "para": "c6 [SEMILLA DE CONSECUENCIA 1/2]",
+      "org": "derivada · con c6-ACT0 de referencia",
+      "estilo": "ACTING",
+      "nanobanana": "ugc, iphone shot. El mismo hombre de c6-ACT0, con camisa celeste, trabaja concentrado en la computadora de su escritorio de día, detrás una ventana y una planta. Plano medio. No mira a cámara. no text.",
+      "veo": "Cámara fija. Él escribe en el teclado, concentrado y tranquilo. No habla. Sin voz.",
+      "nota": "Sobre «se concentra mejor»."
+    },
+    {
+      "id": "c6-ACT2",
+      "titulo": "la cabeza liviana",
+      "para": "c6 [PRODUCTO + PRUEBA SOCIAL]",
+      "org": "derivada · con c6-ACT0 de referencia",
+      "estilo": "ACTING",
+      "nanobanana": "ugc, iphone shot. El mismo hombre de c6-ACT0, con la remera gris, sentado en el sillón del living de día junto a la ventana, cierra los ojos relajado y sonríe. Plano medio. No mira a cámara. no text.",
+      "veo": "Cámara fija. Él respira hondo, relajado, y sonríe con los ojos cerrados. No habla. Sin voz.",
+      "nota": "f6: el hombre durmiendo en el sofá → descanso de DÍA. Sobre «la cabeza se siente liviana y el ruido, cada vez más lejos»."
+    }
+  ],
+  "creativos": {
+    "1": {
+      "titulo": "1 · de f1 — \"Tenés los calmantes más potentes y no te llegan\" (VO sobre b-roll)",
+      "genero": "MALE",
+      "edad": 60,
+      "raw_file": "_raw/c1-planos.md",
+      "winner": "f1",
+      "nota": "Referencia `f1`: **faceless, VO sobre b-roll** (22 cortes en 66 s, ~1 cada 3 s), mosaico de personas de stock. Acá: UN protagonista (hombre 60) en ACTING, en su casa de DÍA, + manos con plantas + 3D de vasos del banco; cierra PRODUCT. Fuera: la pareja durmiendo de noche, el parche y la «bimocetino». Se edita con `/ugc-broll-ad`.",
+      "raw": "**LOS 12 CLIPS A GENERAR + 3 DEL BANCO** — **3-4 s cada uno y todos mudos**; la voz va aparte, en una sola lectura (al final). El hombre es el MISMO en todos (argentino 60, pelo canoso corto, barba corta canosa, pulóver bordó), en su casa de día, ACTING (filmado por otro, NO mira a cámara) y **nunca habla**. Cierra PRODUCT real.\n\n### ▸ Clip **01 · las plantas en la mano** — `[HOOK]` plano A\n\n`Nanobanana Pro:` `Close-up de dos manos que sostienen hojas de ginkgo frescas y ramitas de melisa sobre una mesa de madera, luz de día de ventana. Nadie en cuadro salvo las manos. Sin texto.`\n\n`Veo 3.1:` `Static camera. The hands open slowly, showing the fresh leaves. No dialogue.`\n\n### ▸ Clip **02 · se toca el oído** — `[HOOK]` plano B\n\n`Nanobanana Pro:` `ugc, iphone shot. Hombre argentino 60 años, pelo canoso corto, barba corta canosa, pulóver bordó, sentado en el living de día, detrás una ventana, se toca el oído con gesto molesto. Plano medio. No mira a cámara. no text.`\n\n`Veo 3.1:` `Static camera. He presses his ear and frowns. No dialogue.`\n\n### ▸ Clip **03 · la tele encendida para dormirse** — `[DOLOR 1/2]` plano A\n\n`Nanobanana Pro:` `ugc, iphone shot. El mismo hombre argentino 60 años, pulóver bordó, recostado en el sillón del living de día con la tele encendida enfrente, ojos cerrados, intenta descansar. Plano medio. No mira a cámara. no text.`\n\n`Veo 3.1:` `Static camera. He shifts on the sofa with his eyes closed, restless, the TV glowing. No dialogue.`\n\n### ▸ Clip **04 · asiente sin entender** — `[DOLOR 1/2]` plano B\n\n`Nanobanana Pro:` `ugc, iphone shot. El mismo hombre argentino 60 años, pulóver bordó, sentado a la mesa del comedor de día con dos amigos que charlan, asiente con sonrisa forzada, desconectado. Plano medio. No mira a cámara. no text.`\n\n`Veo 3.1:` `Static camera. The friends talk; he nods with a forced smile, lost. No dialogue.`\n\n### ▸ Clip **05 · el silencio** — `[DOLOR 2/2]`\n\n`Nanobanana Pro:` `ugc, iphone shot. El mismo hombre argentino 60 años, pulóver bordó, sentado solo en el living silencioso de día, se queda quieto y se tapa un oído con la mano, agobiado. Plano medio. No mira a cámara. no text.`\n\n`Veo 3.1:` `Static camera. He freezes, then covers one ear and closes his eyes. No dialogue.`\n\n### ▸ Clip **06 · el nervio inflamado** — `[SEMILLA DE CONSECUENCIA 1/2]` — **DEL BANCO, no se genera** (3D DIGITAL REPRESENTATION: nervio auditivo inflamado / vasos con poco flujo)\n\n### ▸ Clip **07 · le roba el sueño** — `[SEMILLA DE CONSECUENCIA 2/2]` plano A\n\n`Nanobanana Pro:` `ugc, iphone shot. El mismo hombre argentino 60 años, pulóver bordó, sentado al borde de la cama de día, se frota los ojos, agotado. Plano medio. No mira a cámara. no text.`\n\n`Veo 3.1:` `Static camera. He rubs his eyes and sighs, exhausted. No dialogue.`\n\n### ▸ Clip **08 · pierde la concentración** — `[SEMILLA DE CONSECUENCIA 2/2]` plano B\n\n`Nanobanana Pro:` `ugc, iphone shot. El mismo hombre argentino 60 años, pulóver bordó, sentado frente a un libro abierto en el escritorio de día, se sostiene la cabeza sin poder leer. Plano medio. No mira a cámara. no text.`\n\n`Veo 3.1:` `Static camera. He stares at the page, then rests his head in his hand. No dialogue.`\n\n### ▸ Clip **09 · el frasco junto a las plantas** — `[PRODUCTO 1/3]`\n\n`Nanobanana Pro:` `Close-up de un frasco de gotero Mentra cerrado llenando el cuadro, rodeado de hojas de ginkgo y melisa, sobre una mesa de madera con luz de día.`\n\n`Veo 3.1:` `Static camera. Soft daylight moves across the bottle and the leaves. No dialogue.`\n\n### ▸ Clip **10 · debajo de la lengua** — `[PRODUCTO 2/3]` plano A — **DEL BANCO, no se genera** (3D sublingual, `sublingual/`, uno sin usar: las gotas se absorben bajo la lengua)\n\n### ▸ Clip **11 · a la sangre** — `[PRODUCTO 2/3]` plano B — **DEL BANCO, no se genera** (3D DIGITAL REPRESENTATION: vasos con glóbulos rojos que fluyen hacia el oído)\n\n### ▸ Clip **12 · se calma** — `[PRODUCTO 3/3]`\n\n`Nanobanana Pro:` `ugc, iphone shot. El mismo hombre argentino 60 años, pulóver bordó, sentado junto a la ventana del living de día, cierra los ojos y respira aliviado. Primer plano. No mira a cámara. no text.`\n\n`Veo 3.1:` `Static camera. He breathes out slowly and relaxes his shoulders. No dialogue.`\n\n### ▸ Clip **13 · vuelve a la charla** — `[PRUEBA SOCIAL]`\n\n`Nanobanana Pro:` `ugc, iphone shot. El mismo hombre argentino 60 años, pulóver bordó, sentado de nuevo a la mesa del comedor de día con sus amigos, se ríe y participa de la charla. Plano medio. No mira a cámara. no text.`\n\n`Veo 3.1:` `Static camera. He laughs and talks with his friends. No dialogue.`\n\n### ▸ Clip **14 · el frasco en la mano** — `[OFERTA]` plano A\n\n`Nanobanana Pro:` `Close-up de las manos de un hombre mayor con pulóver bordó que sostienen un frasco de gotero Mentra cerrado llenando el cuadro, cocina de día fuera de foco atrás. Nadie en cuadro salvo las manos.`\n\n`Veo 3.1:` `Static camera. The hands turn the bottle slightly toward the lens. No dialogue.`\n\n### ▸ Clip **15 · el 2x1** — `[OFERTA]` plano B (último plano: PRODUCT)\n\n`Nanobanana Pro:` `Close-up de dos frascos de gotero Mentra juntos llenando el cuadro, sobre una mesa de madera con luz de día.`\n\n`Veo 3.1:` `Static camera. Soft daylight moves across the two bottles. No dialogue.`\n\n### ▸ **EL VO — una sola lectura, corrida**\n\n> Voz masculina argentina de 55 años, cálida con urgencia suave, como la referencia. Se genera **entera de una vez** y los clips se cortan encima con `/ugc-broll-ad`. **Sin `Corte.`**.\n\n```\nLos calmantes más potentes de la naturaleza para el zumbido en el oído existen en un puñado de plantas… pero seguramente no te están llegando al oído.\n\nVos lo conocés: la tele encendida para poder dormirte, las charlas donde asentís sin haber entendido nada, ese pitido que aparece justo cuando todo se queda en silencio.\n\nNo es la edad: son los primeros síntomas de un nervio auditivo que se inflama por falta de riego. Y si no le llega lo que necesita, te sigue robando el sueño, la concentración y las conversaciones.\n\nPor eso Mentra combina esos calmantes —ginkgo, melisa y vitaminas, 7 activos— en un gotero sublingual: van debajo de la lengua, directo a la sangre, para devolverle riego a la zona y ayudar a que el zumbido se calme. No promete eliminarlo: ayuda a reducirlo.\n\nSon los mismos activos que miles ya usan para calmar su zumbido: más de 5.000 personas ya lo usan para bajarlo.\n\n15 gotas a la mañana y 15 a la noche. Hoy 2x1 con envío gratis y 60 días de garantía. Conseguí el tuyo antes de que se agote. Link abajo.\n```"
+    },
+    "2": {
+      "titulo": "2 · de f2 — \"Confesión: te mentí\" (VO sobre b-roll · carteles tipo chat)",
+      "genero": "FEMALE",
+      "edad": 45,
+      "raw_file": "_raw/c2-planos.md",
+      "winner": "f2",
+      "nota": "Referencia `f2`: **faceless, VO sobre b-roll** (33 cortes en 96 s) — Leandro 28-09: va como la referencia, no a cámara. Acá: UNA protagonista (mujer 55) en ACTING, en su casa de DÍA, viviendo cada «es verdad que…»; + 3D sublingual del banco sobre la vía. Carteles tipo chat (caja blanca redondeada, texto negro, emoji: «LO SIENTO, LES MENTÍ 😥», «porque mentí 🙊») en edición. Fuera: el depósito con cajas del competidor, el médico mostrando el parche y el 3D «sin pastillas» (la vía que NO sirve). Se edita con `/ugc-broll-ad`.",
+      "raw": "**LOS 12 CLIPS A GENERAR + 2 DEL BANCO** — **3-4 s cada uno y todos mudos**; la voz va aparte, en una sola lectura (al final). La mujer es la MISMA en todos (argentina 55, pelo rubio ceniza a los hombros, blusa verde agua), en su casa de día, ACTING (filmada por otro, NO mira a cámara) y **nunca habla**. Cierra PRODUCT real.\n\n### ▸ Clip **01 · el frasco sobre la mesa** — `[HOOK]` plano A\n\n`Nanobanana Pro:` `Close-up de un frasco de gotero Mentra cerrado llenando el cuadro, sobre una mesa de madera junto a una taza de café, luz de día de ventana.`\n\n`Veo 3.1:` `Static camera. Soft daylight moves across the bottle. No dialogue.`\n\n### ▸ Clip **02 · la mujer con el zumbido** — `[HOOK]` plano B\n\n`Nanobanana Pro:` `ugc, iphone shot. Mujer argentina 55 años, pelo rubio ceniza a los hombros, blusa verde agua, sentada en el living de día, detrás una ventana con plantas, se toca el oído seria. Plano medio. No mira a cámara. no text.`\n\n`Veo 3.1:` `Static camera. She touches her ear and looks down, worried. No dialogue.`\n\n### ▸ Clip **03 · el silencio de la tarde** — `[HOOK + DOLOR]`\n\n`Nanobanana Pro:` `ugc, iphone shot. La misma mujer argentina 55 años, blusa verde agua, recostada tranquila en el sillón del living de día con los ojos cerrados, serena, en silencio. Plano medio. No mira a cámara. no text.`\n\n`Veo 3.1:` `Static camera. She rests with her eyes closed and a calm smile. No dialogue.`\n\n### ▸ Clip **04 · la niebla mental** — `[DOLOR 1/2]` plano A\n\n`Nanobanana Pro:` `ugc, iphone shot. La misma mujer argentina 55 años, blusa verde agua, sentada en una charla con dos amigas en la cocina de día, se queda perdida mirando la nada. Plano medio. No mira a cámara. no text.`\n\n`Veo 3.1:` `Static camera. Her friends talk; she blinks, lost in the conversation. No dialogue.`\n\n### ▸ Clip **05 · vuelve a seguir la charla** — `[DOLOR 1/2]` plano B\n\n`Nanobanana Pro:` `ugc, iphone shot. La misma mujer argentina 55 años, blusa verde agua, sentada en la cocina de día con sus dos amigas, atenta, se ríe y responde animada. Plano medio. No mira a cámara. no text.`\n\n`Veo 3.1:` `Static camera. She laughs and answers her friends, fully present. No dialogue.`\n\n### ▸ Clip **06 · el final del día sin tensión** — `[DOLOR 2/2]`\n\n`Nanobanana Pro:` `ugc, iphone shot. La misma mujer argentina 55 años, blusa verde agua, de pie en el living de su casa de día, deja la cartera y suelta los hombros aliviada. Plano medio. No mira a cámara. no text.`\n\n`Veo 3.1:` `Static camera. She drops her bag on the chair and relaxes her shoulders. No dialogue.`\n\n### ▸ Clip **07 · ya se había rendido** — `[SEMILLA DE CONSECUENCIA]` plano A\n\n`Nanobanana Pro:` `ugc, iphone shot. Un hombre argentino 70 años, pelo blanco, cárdigan marrón, sentado solo a la mesa del comedor de día, mira la ventana resignado. Plano medio. No mira a cámara. no text.`\n\n`Veo 3.1:` `Static camera. He sighs and looks out the window, resigned. No dialogue.`\n\n### ▸ Clip **08 · y funciona** — `[SEMILLA DE CONSECUENCIA]` plano B\n\n`Nanobanana Pro:` `ugc, iphone shot. El mismo hombre argentino 70 años, cárdigan marrón, sentado en el comedor de día, sonríe tranquilo y toma un mate. Plano medio. No mira a cámara. no text.`\n\n`Veo 3.1:` `Static camera. He smiles and sips his mate calmly. No dialogue.`\n\n### ▸ Clip **09 · debajo de la lengua** — `[PRODUCTO 1/2]` — **DEL BANCO, no se genera** (3D sublingual, `sublingual/`, uno sin usar)\n\n### ▸ Clip **10 · directo a la sangre** — `[PRODUCTO 2/2]` — **DEL BANCO, no se genera** (3D DIGITAL REPRESENTATION: el flujo en los vasos llegando al oído — la vía por donde SÍ pasa)\n\n### ▸ Clip **11 · la mentira** — `[PRODUCTO + PRUEBA SOCIAL]`\n\n`Nanobanana Pro:` `ugc, iphone shot. La misma mujer argentina 55 años, blusa verde agua, sentada en el living de día, se lleva la mano a la boca con cara de culpa divertida. Plano medio. No mira a cámara. no text.`\n\n`Veo 3.1:` `Static camera. She covers her mouth with a guilty, amused look. No dialogue.`\n\n### ▸ Clip **12 · el 2x1** — `[PRUEBA SOCIAL + OFERTA]` plano A\n\n`Nanobanana Pro:` `Close-up de dos frascos de gotero Mentra juntos llenando el cuadro, sobre la mesa ratona de un living de día.`\n\n`Veo 3.1:` `Static camera. Soft daylight moves across the two bottles. No dialogue.`\n\n### ▸ Clip **13 · abre la caja** — `[PRUEBA SOCIAL + OFERTA]` plano B\n\n`Nanobanana Pro:` `Close-up de dos manos de mujer que sacan dos frascos de gotero Mentra de una caja de cartón abierta, llenando el cuadro, mesa de cocina de día. Nadie en cuadro salvo las manos.`\n\n`Veo 3.1:` `Static camera. The hands lift the two bottles out of the box. No dialogue.`\n\n### ▸ Clip **14 · no esperes** — `[OFERTA]` (último plano: PRODUCT)\n\n`Nanobanana Pro:` `Close-up de una mano que sostiene un frasco de gotero Mentra llenando el cuadro, living de día fuera de foco atrás. Nadie en cuadro salvo la mano.`\n\n`Veo 3.1:` `Static camera. The hand turns the bottle slightly toward the lens. No dialogue.`\n\n### ▸ **EL VO — una sola lectura, corrida**\n\n> Voz femenina argentina de 45 años, confesional y cómplice (engancha con la disculpa, sube en el giro de la oferta). Se genera **entera de una vez** y los clips se cortan encima con `/ugc-broll-ad`. **Sin `Corte.`**.\n\n```\nLe debo una disculpa a cada persona que probó Mentra para el zumbido en el oído. ¿Por qué? Porque les mentí en una cosa. Ya te la cuento.\n\nEs verdad que ayuda a calmar ese pitido para que vuelvas a escuchar tus noches en silencio. Es verdad que despeja la niebla mental para que dejes de perder el hilo de las charlas. Es verdad que baja esa presión en el oído para llegar al final del día sin esa tensión que agota.\n\nY es verdad que funciona en gente que creía que era 'solo la edad' y ya se había rendido. Todo eso es cierto.\n\nPorque son 7 activos naturales que van directo por debajo de la lengua a la sangre —no pastillas que se destruyen en el estómago, ni terapias que solo tapan el ruido, ni audífonos carísimos que lo disimulan. No promete eliminarlo: ayuda a reducirlo.\n\nPero acá está mi mentira: te dije que no ibas a encontrar mejor oferta… y no era verdad. Más de 5.000 personas ya lo usan para bajarlo.\n\nPorque hoy va 2x1 con envío gratis y 60 días de garantía. Si llevabas tiempo pensándolo, no esperes: conseguí el tuyo antes de que se agote. Link abajo.\n```"
+    },
+    "3": {
+      "titulo": "3 · de f3 — Timeline 8 semanas (médica en PIP + placas)",
+      "generacion": "silencio",
+      "genero": "FEMALE",
+      "edad": 50,
+      "imagen": "MedicaPip",
+      "prompt": "ugc, iphone shot. Médica argentina 50 años, pelo castaño oscuro recogido, bata blanca, de pie sobre fondo verde liso. Plano medio a la altura de los ojos. Mira a cámara, cálida. no text.",
+      "winner": "f3",
+      "nota": "Referencia `f3`: **PIP** — la médica real (bata blanca) en un **círculo chico abajo-izquierda** sobre TODOS los fondos, que cambian cada ~4 s: acting del paciente (c3-ACT0…2, en la lista de b-roll) + 3D del banco (ginkgo, vasos, nervio). Se genera sobre **verde** para el croma (`/croma-pip`). Placas amarillas **SEMANA 1 / SEMANA 4 / SEMANA 8** en edición, sobre la palabra. Subs arriba del PIP. Fuera: el dormitorio de noche, la «bimposetina» y el parche.",
+      "clip_s": 8,
+      "relleno": {
+        "HOOK": "Esto lo tendría que saber todo el mundo. Así es.",
+        "DOLOR 1/2": "Es una de esas cosas que conviene saber. Y te lo digo con conocimiento de causa. Posta.",
+        "SEMILLA DE CONSECUENCIA 1/2": "Es algo que casi nadie te explica. Te lo cuento tal cual es.",
+        "SEMILLA DE CONSECUENCIA 2/2": "Mirá lo que te estoy diciendo.",
+        "PRODUCTO 1/2": "Es así.",
+        "PRODUCTO 2/2": "Eso es lo que quiero que entiendas. Ojo con esto.",
+        "PRUEBA SOCIAL": "Es importante que lo sepas.",
+        "OFERTA": "Así de simple."
+      }
+    },
+    "4": {
+      "titulo": "4 · de f4 — Testimonio corto emotivo (selfie, 1ª persona)",
+      "generacion": "silencio",
+      "genero": "FEMALE",
+      "edad": 58,
+      "imagenes": [
+        [
+          "Ventana",
+          "madre",
+          "ugc, iphone selfie shot. Mujer argentina 58 años, pelo gris corto, cárdigan celeste, sentada junto a la ventana de su casa de día, jardín detrás. Primer plano a la altura de los ojos. Mira a cámara, emocionada. no text."
+        ],
+        [
+          "VentanaFrasco",
+          "derivada",
+          "Sobre «Ventana»: misma mujer, mismo encuadre y misma luz, ahora sostiene un frasco de gotero Mentra cerrado en la mano, junto a la cara. Mira a cámara."
+        ]
+      ],
+      "mapa": {
+        "HOOK + DOLOR": 0,
+        "DOLOR + SEMILLA DE CONSECUENCIA": 0,
+        "PRODUCTO": 1,
+        "PRODUCTO + PRUEBA SOCIAL": 1,
+        "OFERTA": 1
+      },
+      "objeto_en_mano": true,
+      "_objeto_en_mano": "f4 (ficha 28-09): la mujer sostiene el paquete del competidor casi todo su tramo. Traducido: el frasco Mentra entra cuando la voz NOMBRA Mentra (PRODUCTO) y sigue hasta el final. Sin «no text» en la derivada.",
+      "winner": "f4",
+      "nota": "Referencia `f4`: **talking-head selfie** (2 cortes en 26 s), mujer mayor pelo gris, cárdigan celeste, primer plano, luz de ventana — selfie COMÚN (no se ve el teléfono). Fuera: el cold-open del hombre de bata con la lámina «EAR ANATOMY» (no está en el guión) y el paquete del competidor (→ frasco Mentra desde que lo nombra). La pieza es corta (5 bloques), como la referencia.",
+      "clip_s": 8,
+      "relleno": {
+        "HOOK + DOLOR": "Esto lo tendría que saber todo el mundo. Así es.",
+        "DOLOR + SEMILLA DE CONSECUENCIA": "Es así, de verdad.",
+        "PRODUCTO + PRUEBA SOCIAL": "Mirá lo que te estoy diciendo.",
+        "OFERTA": "Eso es lo que quiero que entiendas."
+      }
+    },
+    "5": {
+      "titulo": "5 · de f5 — Bruxismo / mandíbula (autoridad animada en la esquina)",
+      "generacion": "silencio",
+      "genero": "MALE",
+      "edad": 55,
+      "imagen": "DoctorPixar",
+      "prompt": "3D pixar. Doctor animado de 55 años, pelo canoso corto, bata azul médica, estetoscopio al cuello, de pie sobre fondo verde liso. Plano medio a la altura del pecho. Mira a cámara. no text.",
+      "winner": "f5",
+      "nota": "Referencia `f5`: formato **AUTORIDAD ANIMADA EN LA ESQUINA** (`/croma-pip`): el doctor 3D Pixar en **PIP abajo-izquierda** sobre TODOS los fondos: la paciente (c5-ACT0/ACT1), la radiografía mandíbula-oído (c5-RX) y 3D del banco (nervio, cápsulas que se disuelven en el estómago). Se genera sobre **verde** para el croma. El cliente no trae texto de hook → cartel ≤5 palabras en edición («¿Y si es tu mandíbula?»). Fuera: el parche y el cartel «transdérmicos».",
+      "clip_s": 8,
+      "relleno": {
+        "HOOK": "Esto lo tendría que saber todo el mundo. De verdad.",
+        "DOLOR 1/2": "Ojo con esto.",
+        "DOLOR 2/2": "Eso es lo que quiero que entiendas.",
+        "SEMILLA DE CONSECUENCIA": "Así es.",
+        "PRODUCTO 2/2": "Es una de esas cosas que conviene saber.",
+        "PRUEBA SOCIAL": "Lo repito porque importa mucho.",
+        "OFERTA 1/2": "Te lo cuento tal cual es.",
+        "OFERTA 2/2": "Y te lo digo con conocimiento de causa. Es algo que casi nadie te explica. Así nomás."
+      }
+    },
+    "6": {
+      "titulo": "6 · de f6 — Timeline 30 días, activo por activo (presentador 2D en PIP + placas)",
+      "generacion": "silencio",
+      "genero": "MALE",
+      "edad": 50,
+      "imagen": "Presentador2D",
+      "prompt": "Ilustración 2D plana. Médico dibujado de 50 años, trazo simple, pelo castaño corto, bata blanca, de pie sobre fondo verde liso. Plano medio a la altura del pecho. Mira a cámara, sonriente. no text.",
+      "winner": "f6",
+      "nota": "Referencia `f6`: **PIP muy chico** — presentador ilustrado 2D plano abajo-izquierda sobre b-roll casi todo **3D del banco** (nervio, sinapsis, ginkgo, melisa, vitaminas) + el protagonista en acting (c6-ACT0…2). Se genera sobre **verde** para el croma. Placas por tramo en edición: **DÍA 1 · SEMANA 1 · SEMANA 2 · SEMANA 3 · DÍA 30**. El PIP NO sigue sobre la placa final del CTA. Fuera: la «bimposetina», la marca «Tini» y el parche.",
+      "clip_s": 8,
+      "relleno": {
+        "HOOK": "Es algo que casi nadie te explica.",
+        "DOLOR 1/2": "Esto lo tendría que saber todo el mundo. Mirá lo que te estoy diciendo.",
+        "DOLOR 2/2": "Es una de esas cosas que conviene saber. Tal cual.",
+        "SEMILLA DE CONSECUENCIA 1/2": "Y te lo digo con conocimiento de causa. Lo repito porque importa mucho.",
+        "SEMILLA DE CONSECUENCIA 2/2": "Así de simple.",
+        "PRODUCTO 1/2": "Eso es lo que quiero que entiendas. Te lo digo en serio.",
+        "PRODUCTO 2/2": "Y esto le pasa a muchísima gente. Así es.",
+        "PRODUCTO + PRUEBA SOCIAL": "Es así, de verdad.",
+        "PRUEBA SOCIAL": "Lo digo con total tranquilidad. Ojo con esto.",
+        "OFERTA": "De verdad."
+      }
+    }
+  },
+  "notas_final": [
+    "**B-roll:** del banco en edición (buscar por CONTENIDO en el índice local); el último b-roll de cada pieza es el frasco (PRODUCT). A GENERAR: c3-ACT0…2, c5-ACT0/ACT1, c5-RX, c6-ACT0…2 (fondos de los PIP) y los clips de c1 (12) y c2 (12).",
+    "**Carteles:** TEXTO HOOK del cliente verbatim en c1, c2, c3, c4 y c6; c5 no lo trae → cartel ≤5 palabras.",
+    "**PIP (c3, c5, c6):** los tres se generan sobre verde liso y se componen con `/croma-pip` abajo-izquierda; el cambio de fondo va en minipausa real de la voz."
+  ]
+}

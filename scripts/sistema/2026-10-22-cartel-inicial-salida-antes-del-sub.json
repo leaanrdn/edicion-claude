@@ -1,0 +1,16 @@
+{
+ "fecha": "22-10",
+ "quien": "Leandro",
+ "cita": "regla futuro: por si CARTEL/TEXTO EN PANTALLA INICIAL pero no subtitulo aún, el texto debe tener una salida o esperar un tramo para que el subtitulo se incorpore.",
+ "reglas_archivo": "reglas/SUBS-CARTELES-OVERLAYS.md",
+ "reglas_seccion": "## Cartel vs texto eventual (21-10 noche)",
+ "reglas_texto": "⛔ (22-10, Leandro, regla a futuro) CARTEL / TEXTO EN PANTALLA INICIAL con el sub oculto: el paso cartel → subtítulo NUNCA es un cambio seco en el mismo cuadro. O el cartel tiene una SALIDA animada (fade/desliza/se achica, ~0,2-0,3 s) antes de que entre el sub, o se deja un TRAMO de respiro (~0,2-0,4 s, idealmente en una minipausa de la voz) entre que se va el cartel y entra el sub. Nunca los dos a la vez (UNA lectura por tramo). No se rehacen las piezas ya entregadas.",
+ "skills": ["renovacion"],
+ "skill_texto": "(22-10) Cartel inicial → sub: el cartel SALE animado o hay un respiro antes de que entre el sub; nunca cambio seco en el mismo cuadro.",
+ "recordatorio": "CARTEL inicial → SUB: el cartel tiene SALIDA animada (~0,2-0,3 s) o se espera un tramo antes de que entre el sub; nunca cambio seco en el mismo cuadro (Leandro 22-10, a futuro).",
+ "imprevisto": {
+  "sintoma": "El cartel inicial desaparece y el subtítulo aparece de golpe en el mismo cuadro",
+  "causa": "ocultar_sub terminaba justo donde terminaba el cartel, sin salida ni respiro",
+  "accion": "dar salida animada al cartel o dejar un tramo de ~0,2-0,4 s antes del primer sub (Leandro 22-10)"
+ }
+}

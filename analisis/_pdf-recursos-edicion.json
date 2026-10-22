@@ -1,0 +1,319 @@
+{
+ "titulo": "Recursos de edición",
+ "subtitulo": "Catálogo 22-10: orden A–K, con un cuadro real de cada recurso",
+ "meta": "22-10-2026 · fuente: RECURSOS-EDICION.md",
+ "out": "C:\\Users\\user\\Downloads\\RECURSOS-EDICION-VISUAL.pdf",
+ "aviso": "<b>Cómo pedirlo:</b> CLASE + NOMBRE (+ dónde). Ej.: «subtítulo K-BOLD verde en todo el ad1» · «cartel NEGRA en el hook» · «zoom PUNCH en «tres causas»». Lo que no aclares sale con el ESTÁNDAR. <b>Tres clases de texto:</b> SUBTÍTULO = lo que se dice, un solo estilo en todo el video · CARTEL = fijo, no sigue la voz · TEXTO EVENTUAL = énfasis puntual, nunca con caja.",
+ "secciones": [
+  {
+   "tipo": "tabla",
+   "titulo": "1 · A1 · Subtítulo: animación (UNA por video)",
+   "negrita_col": 0,
+   "header": [
+    "NOMBRE",
+    "qué es",
+    "estado"
+   ],
+   "anchos": [
+    32,
+    114,
+    28
+   ],
+   "filas": [
+    [
+     "APERTURA",
+     "",
+     "FOUNDER: sí"
+    ],
+    [
+     "KARAOKE",
+     "",
+     "FOUNDER: no"
+    ],
+    [
+     "KARAOKE-mandarina",
+     "",
+     "FOUNDER: no"
+    ],
+    [
+     "REVELA",
+     "",
+     "FOUNDER: sí"
+    ],
+    [
+     "REVELA SECO",
+     "",
+     "FOUNDER: sí"
+    ],
+    [
+     "PALABRA",
+     "",
+     "FOUNDER: sí"
+    ],
+    [
+     "POP",
+     "",
+     "FOUNDER: sí"
+    ]
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "titulo": "2 · A2 · Subtítulo: letra (varía por video)",
+   "negrita_col": 0,
+   "header": [
+    "NOMBRE",
+    "qué es",
+    "estado"
+   ],
+   "anchos": [
+    32,
+    114,
+    28
+   ],
+   "filas": []
+  },
+  {
+   "tipo": "tabla",
+   "titulo": "3 · A3 · Subtítulo: tamaño y retoques",
+   "negrita_col": 0,
+   "header": [
+    "NOMBRE",
+    "qué es",
+    "estado"
+   ],
+   "anchos": [
+    32,
+    114,
+    28
+   ],
+   "filas": [],
+   "nota": "Con otra tipografía el tamaño se ajusta para mantener la misma altura de letra."
+  },
+  {
+   "tipo": "tabla",
+   "titulo": "4 · B1 · Cartel: tamaño según los caracteres",
+   "negrita_col": 0,
+   "header": [
+    "NOMBRE",
+    "qué es",
+    "estado"
+   ],
+   "anchos": [
+    32,
+    114,
+    28
+   ],
+   "filas": [],
+   "nota": "Siempre centrado; para esquivar algo sólo se mueve en altura. Nunca se achica la letra."
+  },
+  {
+   "tipo": "tabla",
+   "titulo": "5 · B2 · Cartel: tipos",
+   "negrita_col": 0,
+   "header": [
+    "NOMBRE",
+    "qué es",
+    "estado"
+   ],
+   "anchos": [
+    32,
+    114,
+    28
+   ],
+   "filas": []
+  },
+  {
+   "tipo": "tabla",
+   "titulo": "6 · C · Texto eventual (énfasis puntual, sin caja)",
+   "negrita_col": 0,
+   "header": [
+    "NOMBRE",
+    "qué es",
+    "estado"
+   ],
+   "anchos": [
+    32,
+    114,
+    28
+   ],
+   "filas": []
+  },
+  {
+   "tipo": "tabla",
+   "titulo": "7 · D · Espacios: dónde va cada cosa",
+   "negrita_col": 0,
+   "header": [
+    "NOMBRE",
+    "qué es",
+    "estado"
+   ],
+   "anchos": [
+    32,
+    114,
+    28
+   ],
+   "filas": []
+  },
+  {
+   "tipo": "tabla",
+   "titulo": "8 · E · Cómo entra y sale el texto",
+   "negrita_col": 0,
+   "header": [
+    "NOMBRE",
+    "qué es",
+    "estado"
+   ],
+   "anchos": [
+    32,
+    114,
+    28
+   ],
+   "filas": []
+  },
+  {
+   "tipo": "tabla",
+   "titulo": "9 · F · Placas animadas",
+   "negrita_col": 0,
+   "header": [
+    "NOMBRE",
+    "qué es",
+    "estado"
+   ],
+   "anchos": [
+    32,
+    114,
+    28
+   ],
+   "filas": []
+  },
+  {
+   "tipo": "tabla",
+   "titulo": "10 · G · Insert",
+   "negrita_col": 0,
+   "header": [
+    "NOMBRE",
+    "qué es",
+    "estado"
+   ],
+   "anchos": [
+    32,
+    114,
+    28
+   ],
+   "filas": []
+  },
+  {
+   "tipo": "tabla",
+   "titulo": "11 · H · Elementos",
+   "negrita_col": 0,
+   "header": [
+    "NOMBRE",
+    "qué es",
+    "estado"
+   ],
+   "anchos": [
+    32,
+    114,
+    28
+   ],
+   "filas": []
+  },
+  {
+   "tipo": "tabla",
+   "titulo": "12 · I · Cuadro: apertura, transición, zoom",
+   "negrita_col": 0,
+   "header": [
+    "NOMBRE",
+    "qué es",
+    "estado"
+   ],
+   "anchos": [
+    32,
+    114,
+    28
+   ],
+   "filas": []
+  },
+  {
+   "tipo": "tabla",
+   "titulo": "13 · J · Formatos",
+   "negrita_col": 0,
+   "header": [
+    "NOMBRE",
+    "qué es",
+    "estado"
+   ],
+   "anchos": [
+    32,
+    114,
+    28
+   ],
+   "filas": []
+  },
+  {
+   "tipo": "tabla",
+   "titulo": "14 · Sonido (no visual)",
+   "negrita_col": 0,
+   "header": [
+    "NOMBRE",
+    "qué es",
+    "estado"
+   ],
+   "anchos": [
+    32,
+    114,
+    28
+   ],
+   "filas": [
+    [
+     "WHOOSH · DING · CLICK",
+     "Efectos cortos (sfx_presets.py).",
+     ""
+    ],
+    [
+     "AMBIENTE",
+     "Sonido propio del b-roll.",
+     ""
+    ],
+    [
+     "PAUSA",
+     "Silencio marcado con un efecto.",
+     ""
+    ],
+    [
+     "CAMA",
+     "Capa continua de sonido de fondo.",
+     ""
+    ],
+    [
+     "MÚSICA",
+     "Catálogo en MUSIC/_CATALOGO.md.",
+     ""
+    ]
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "titulo": "15 · K · No existe todavía",
+   "negrita_col": 0,
+   "header": [
+    "NOMBRE",
+    "qué es",
+    "estado"
+   ],
+   "anchos": [
+    32,
+    114,
+    28
+   ],
+   "filas": [
+    [
+     "GLITCH · KENBURNS · SLIDE · RISER · CHIP",
+     "No existen todavía. Se piden como «armar X» (KENBURNS y SLIDE son para b-roll).",
+     ""
+    ]
+   ]
+  }
+ ]
+}

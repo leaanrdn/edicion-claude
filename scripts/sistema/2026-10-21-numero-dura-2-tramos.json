@@ -1,0 +1,11 @@
+{
+ "fecha": "21-10",
+ "quien": "Leandro",
+ "cita": "si vas a poner un numero, cuando sea(hoy y futuro), el numero debe durar al menos 2 tramos.",
+ "reglas_archivo": "reglas/SUBS-CARTELES-OVERLAYS.md",
+ "reglas_seccion": "## Subtítulo SIN estándar: se varía por video (20-10)",
+ "reglas_texto": "⛔⛔ (21-10, Leandro, todos los videos) Un NÚMERO en pantalla (cartel/placa/texto eventual con una cifra: «3», «30 días», «2 gotas»…) dura AL MENOS 2 TRAMOS (tramo = frase entre punto o mini-pausa, ver BROLL § Criterio por tipo de frase): entra en su tramo y sigue hasta el final del tramo siguiente; nunca un número que aparece y se va dentro de un solo tramo. (Leandro 21-10: «si vas a poner un numero, cuando sea (hoy y futuro), el numero debe durar al menos 2 tramos»)",
+ "skills": ["renovacion"],
+ "skill_texto": "(21-10, Leandro) Número en pantalla = dura al menos 2 TRAMOS (su frase + la siguiente).",
+ "recordatorio": "Número en pantalla dura ≥ 2 TRAMOS (su frase + la siguiente) (Leandro 21-10)."
+}

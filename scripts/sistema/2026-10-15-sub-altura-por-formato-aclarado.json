@@ -1,0 +1,8 @@
+{"fecha": "15-10", "quien": "Leandro",
+ "cita": "el subtitulo si el formato visual mejor dicho es 'a-roll fullscreen + b-roll fullscreen' en un única altura/posición. el subtitulo en pip croma esquina puede ser otra posición/altura distinta (en este caso SIEMPRE justo encima de la cabeza)",
+ "reglas_archivo": "reglas/SUBS-CARTELES-OVERLAYS.md",
+ "reglas_seccion": "## Textos de 2 renglones y comentarios leídos (15-10)",
+ "reglas_texto": "✅ ACLARADO (15-10 noche, Leandro; reemplaza el «A CONFIRMAR» de arriba): altura del SUBTÍTULO por FORMATO VISUAL, no por plano. Formato «a-roll fullscreen + b-roll fullscreen» = UNA sola altura/posición para todos sus planos. PIP CROMA ESQUINA = otra altura, SIEMPRE justo encima de la cabeza de la persona/personaje del pip. Nada de `mv_zonas` distinto entre planos del mismo formato. Los textos grandes que toman la banda del sub siguen la misma regla.",
+ "skills": ["edicion-aroll", "croma-pip"],
+ "skill_texto": "(15-10, Leandro, aclarado) Sub: a-roll full + b-roll full = UNA altura en todo el video; pip croma esquina = SIEMPRE justo encima de la cabeza del pip. Sólo cambia entre esos dos formatos.",
+ "recordatorio": "Sub por FORMATO: a-roll full + b-roll full = UNA altura fija; pip croma esquina = SIEMPRE justo encima de la cabeza del pip (Leandro 15-10, aclarado)."}

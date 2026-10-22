@@ -1,0 +1,155 @@
+{
+ "hoy": {
+  "cortes_R": [
+   22,
+   22
+  ],
+  "cortes_P": [
+   22,
+   26
+  ],
+  "overlays": [
+   18,
+   18
+  ],
+  "overlays_P": [
+   16,
+   18
+  ],
+  "ap_R": [
+   0,
+   0
+  ],
+  "ap_P": [
+   0,
+   0
+  ],
+  "ap_tipo": [
+   0,
+   0
+  ],
+  "trans_R": [
+   0,
+   0
+  ],
+  "trans_P": [
+   0,
+   0
+  ],
+  "trans_tipo": [
+   0,
+   0
+  ],
+  "composicion": [
+   24,
+   26
+  ],
+  "quien": [
+   25,
+   26
+  ],
+  "medio": [
+   22,
+   26
+  ],
+  "tipo": [
+   21,
+   26
+  ],
+  "manos_desc": [
+   0,
+   0
+  ],
+  "p_animo": [
+   8,
+   16
+  ],
+  "p_mirada": [
+   16,
+   16
+  ],
+  "p_orient": [
+   16,
+   16
+  ],
+  "p_postura": [
+   15,
+   16
+  ],
+  "p_toma": [
+   3,
+   3
+  ],
+  "sub_estilo": [
+   0,
+   1
+  ],
+  "sub_y": [
+   1,
+   1
+  ],
+  "sub_fija": [
+   0,
+   1
+  ],
+  "estructura": [
+   0,
+   4
+  ]
+ },
+ "previo": {},
+ "fallos": {
+  "cortes_R": [],
+  "cortes_P": [
+   "G10 corte sis 21.60: sin corte real +-0,25 s",
+   "-G7 corte sis 27.33: sin corte real +-0,25 s",
+   "-G8 corte sis 21.47: sin corte real +-0,25 s",
+   "-G9 corte sis 27.33: sin corte real +-0,25 s"
+  ],
+  "overlays": [],
+  "overlays_P": [
+   "G10 overlay sis 2.75-5.25 cartel: sin overlay de la verdad (mismo tipo, solape)",
+   "-G8 overlay sis 0.00-2.75 cartel: sin overlay de la verdad (mismo tipo, solape)"
+  ],
+  "ap_R": [],
+  "ap_P": [],
+  "ap_tipo": [],
+  "trans_R": [],
+  "trans_P": [],
+  "trans_tipo": [],
+  "composicion": [
+   "G10 5.07-9.10: sis=full verdad=split_h",
+   "-G9 5.53-8.70: sis=full verdad=split_h"
+  ],
+  "quien": [
+   "-G8 7.23-17.30: sis=broll verdad=aroll"
+  ],
+  "medio": [
+   "G10 17.43-25.10: sis=video verdad=animada",
+   "-G7 23.17-30.73: sis=video verdad=animada",
+   "-G8 17.30-24.87: sis=video verdad=animada",
+   "-G9 23.17-30.90: sis=video verdad=animada"
+  ],
+  "tipo": [
+   "G10 17.43-25.10: sis=producto verdad=placa",
+   "-G7 23.17-30.73: sis=producto verdad=placa",
+   "-G8 17.30-24.87: sis=producto verdad=placa",
+   "-G9 5.53-8.70: sis=manos verdad=render_3d",
+   "-G9 23.17-30.90: sis=producto verdad=placa"
+  ],
+  "manos_desc": [],
+  "sub_estilo": [
+   "-G8 subtitulo: sis=caja_blanca_texto_negro verdad=caja_blanca_redondeada_texto_negro_regular"
+  ],
+  "sub_y": [],
+  "sub_fija": [
+   "-G8 subtitulo: sis=False verdad=True"
+  ],
+  "estructura": [
+   "G10 broll_hasta_s: sis=25.144331 verdad=17.43",
+   "-G7 broll_hasta_s: sis=30.87966 verdad=23.17",
+   "-G8 broll_hasta_s: sis=25.005011 verdad=7.23",
+   "-G9 broll_hasta_s: sis=30.87966 verdad=23.17"
+  ]
+ }
+}

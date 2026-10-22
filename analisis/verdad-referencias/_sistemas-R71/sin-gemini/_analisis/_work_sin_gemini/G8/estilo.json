@@ -1,0 +1,178 @@
+{
+ "estilo": {
+  "estilo": "caja_blanca_texto_negro",
+  "color_caja": "blanco",
+  "karaoke": false,
+  "mayusculas": false,
+  "origen": "subtitulo",
+  "n_muestras": 30,
+  "medidas": {
+   "caja_frac": 0.73,
+   "sat_frac": 0.031,
+   "sat_presente": 0.5,
+   "mov_x_sat": 0.064,
+   "color_consistente": true,
+   "hue_med": 25.0,
+   "hue_sd": 0.0,
+   "contorno_cerca_oscuro": null,
+   "n_contorno": 0,
+   "prop_mayus": 0.017,
+   "color_sat": "naranja",
+   "color_anillo": "blanco"
+  },
+  "seg": 0.3
+ },
+ "cuadros_ocr_estilo": 51,
+ "textos_placas": [
+  {
+   "t0": 17.3,
+   "t1": 21.23,
+   "texto": "Recupera"
+  },
+  {
+   "t0": 17.3,
+   "t1": 21.23,
+   "texto": "tu silencio"
+  },
+  {
+   "t0": 17.3,
+   "t1": 21.23,
+   "texto": "Tinicalm"
+  },
+  {
+   "t0": 17.3,
+   "t1": 21.23,
+   "texto": "byFloravance"
+  },
+  {
+   "t0": 17.3,
+   "t1": 21.23,
+   "texto": "Perdida"
+  },
+  {
+   "t0": 17.3,
+   "t1": 21.23,
+   "texto": "Efectivo"
+  },
+  {
+   "t0": 17.3,
+   "t1": 21.23,
+   "texto": "Auditiva"
+  },
+  {
+   "t0": 17.3,
+   "t1": 21.23,
+   "texto": "y Seguro"
+  },
+  {
+   "t0": 17.3,
+   "t1": 21.23,
+   "texto": "silencio"
+  },
+  {
+   "t0": 17.3,
+   "t1": 21.23,
+   "texto": "ySeguro"
+  },
+  {
+   "t0": 17.3,
+   "t1": 21.23,
+   "texto": "Garantia de30 dias"
+  },
+  {
+   "t0": 21.23,
+   "t1": 25.005011,
+   "texto": "Recupera"
+  },
+  {
+   "t0": 21.23,
+   "t1": 25.005011,
+   "texto": "silencio"
+  },
+  {
+   "t0": 21.23,
+   "t1": 25.005011,
+   "texto": "Tinicalm"
+  },
+  {
+   "t0": 21.23,
+   "t1": 25.005011,
+   "texto": "byFloravance"
+  },
+  {
+   "t0": 21.23,
+   "t1": 25.005011,
+   "texto": "Hazclicenel boton"
+  },
+  {
+   "t0": 21.23,
+   "t1": 25.005011,
+   "texto": "deMASINFORMACION"
+  },
+  {
+   "t0": 21.23,
+   "t1": 25.005011,
+   "texto": "Perdida"
+  },
+  {
+   "t0": 21.23,
+   "t1": 25.005011,
+   "texto": "Efectivo"
+  },
+  {
+   "t0": 21.23,
+   "t1": 25.005011,
+   "texto": "Aditiv"
+  },
+  {
+   "t0": 21.23,
+   "t1": 25.005011,
+   "texto": "Segurn"
+  },
+  {
+   "t0": 21.23,
+   "t1": 25.005011,
+   "texto": "Garantia de30 dias"
+  },
+  {
+   "t0": 21.23,
+   "t1": 25.005011,
+   "texto": "Compra2unidadesy"
+  },
+  {
+   "t0": 21.23,
+   "t1": 25.005011,
+   "texto": "llevate la tercera gratis"
+  },
+  {
+   "t0": 21.23,
+   "t1": 25.005011,
+   "texto": "Envio gratis"
+  },
+  {
+   "t0": 21.23,
+   "t1": 25.005011,
+   "texto": "Pidelo en Floravance.com"
+  },
+  {
+   "t0": 21.23,
+   "t1": 25.005011,
+   "texto": "Haz clic en el boton"
+  },
+  {
+   "t0": 21.23,
+   "t1": 25.005011,
+   "texto": "de MAS INFORMACION"
+  },
+  {
+   "t0": 21.23,
+   "t1": 25.005011,
+   "texto": "Garantiade30dias"
+  },
+  {
+   "t0": 21.23,
+   "t1": 25.005011,
+   "texto": "Compra 2unidadesy"
+  }
+ ]
+}

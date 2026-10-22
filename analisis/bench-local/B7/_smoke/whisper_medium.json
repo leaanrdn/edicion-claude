@@ -1,0 +1,28 @@
+{
+ "etapa": "B7",
+ "candidato": "whisper_medium",
+ "fecha": "2026-10-14",
+ "puntaje": 0.3488,
+ "metrica": "WER (palabras, normalizado)",
+ "sentido": "menor",
+ "n": 2,
+ "detalle": {
+  "wer": 0.3488,
+  "filas_sin_error": 0
+ },
+ "info": {},
+ "s_por_fila": 1.88,
+ "segundos_total": 3.8,
+ "segundos_carga": 18.5,
+ "version": {
+  "python": "3.12.8",
+  "torch": "2.6.0+cu124",
+  "whisper": "20250625"
+ },
+ "estado": "ok",
+ "comando": "python.exe scripts/analisis/bench_adaptadores.py whisper_medium B7 --n 2",
+ "vram_pico_gb": 4.46,
+ "rss_proceso_pico_gb": 3.2,
+ "filas": "whisper_medium_filas.json",
+ "gb_disco": 0.0
+}

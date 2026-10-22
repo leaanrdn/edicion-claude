@@ -1,0 +1,105 @@
+[
+ {
+  "id": "c1-P04-OIDO-CIRCULACION",
+  "titulo": "render 3d del oído con la circulación que se enciende",
+  "para": "c1 [PRODUCTO 1/6]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d de un oído humano en corte, los vasos capilares dorados se encienden y la sangre fluye con brillo cálido hacia el oído interno, fondo oscuro liso. Nadie más en cuadro. Sin texto.",
+  "veo": "Slow push-in. Golden light travels along the capillaries toward the inner ear, which glows warmer. No dialogue.",
+  "nota": "t8 plano 4 · 13,0-16,9 s · pantalla completa · VIDEO. En la ref es render 3d de células con luz naranja (AMPK) con el médico en off; acá cubre «entran directo a la sangre: el ginkgo mejora la circulación que le llega al oído». Sin rótulo escrito.",
+  "banco": "oido/circulacion/r66-c3_blood-vessels-lighting-up.mp4",
+  "banco_desc": "Una animación 3D del oído interno con una hoja de ginkgo que flota y sale del encuadre hacia la derecha.",
+  "banco_dur": 6.0
+ },
+ {
+  "id": "c1-P07-MUJER-DESPIERTA",
+  "titulo": "mujer que se estira descansada en la cama de día",
+  "para": "c1 [PRODUCTO 2/6]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 48 años sentada en el borde de una cama hecha, se estira con los brazos arriba, aliviada, de perfil, no mira a cámara. Dormitorio luminoso de día, sábanas claras. no text.",
+  "veo": "Static camera. She stretches her arms up, breathes in and smiles softly. No dialogue.",
+  "nota": "t8 plano 7 · 23,6-27,1 s · insert según el JSON de la ref (el cuadro del medio se ve a pantalla completa: confirmar con caja_sobre_aroll.py antes de editar) · VIDEO. En la ref: mujer de 45 que sonríe mirando sus jeans con un hombre sonriendo atrás, luz cálida; acá cubre «dormís mejor». La ref dura 6,9 s: dos clips (P07 y P07b)."
+ },
+ {
+  "id": "c1-P07b-CHARLA",
+  "titulo": "pareja charlando en el living, ella sigue la conversación",
+  "para": "c1 [PRODUCTO 3/6]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 48 años sentada en el sillón del living charlando con su marido de 52, sonriente y relajada, de perfil, no mira a cámara. Luz cálida de día, plano medio. no text.",
+  "veo": "Static camera. She listens to him, nods and laughs lightly without asking him to repeat. No dialogue.",
+  "nota": "t8 plano 7 (2.ª parte) · 27,1-30,5 s · insert según el JSON de la ref (confirmar con caja_sobre_aroll.py) · VIDEO. Cubre «seguís las charlas sin pedir que te repitan». Misma mujer que P07 (misma ropa)."
+ },
+ {
+  "id": "c1-P09-MANOS-ALMOHADA",
+  "titulo": "manos de mujer alisando las sábanas de una cama hecha",
+  "para": "c1 [PRODUCTO 4/6]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Close-up manos de mujer de pie alisando las sábanas claras de una cama hecha, tranquila; no mira a cámara, sólo las manos en cuadro. Dormitorio con luz de día. no text.",
+  "veo": "Static camera. The hands smooth the sheet and plump the pillow slowly. No dialogue.",
+  "nota": "t8 plano 9 · 32,9-36,0 s · pantalla completa · VIDEO. En la ref son manos acomodando el botón del jean (close-up de manos); acá cubre «el pitido pesa cada vez menos, dormís de corrido». La ref dura 9,3 s: tres clips (P09, P09b, P09c)."
+ },
+ {
+  "id": "c1-P09b-MANOS-TAZA",
+  "titulo": "manos de mujer con una taza en la mesada, relajadas",
+  "para": "c1 [PRODUCTO 4/6]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Close-up manos de mujer de pie sosteniendo una taza de té en la mesada de una cocina, relajada; no mira a cámara, sólo las manos en cuadro. Luz de ventana de día. no text.",
+  "veo": "Static camera. The hands lift the cup, hold it warm against the chest and breathe out. No dialogue.",
+  "nota": "t8 plano 9 · 36,0-39,1 s · pantalla completa · VIDEO. Cubre «dormís de corrido» (mañana tranquila). Otra habitación que P09 (cocina), mismas manos."
+ },
+ {
+  "id": "c1-P09c-AMIGAS",
+  "titulo": "dos amigas conversando, una le pregunta a la otra",
+  "para": "c1 [PRODUCTO 4/6]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Dos mujeres argentinas de 48 y 50 años sentadas en una mesa de cocina, una le pregunta a la otra con curiosidad, la otra sonriente; ninguna mira a cámara. Plano medio, luz de día. no text.",
+  "veo": "Static camera. One woman leans in asking something; the other smiles and shrugs. No dialogue.",
+  "nota": "t8 plano 9 · 39,1-42,2 s · pantalla completa · VIDEO. Cubre «la gente te pregunta qué estás haciendo distinto». La mujer de la derecha = misma mujer de P07 (misma ropa)."
+ },
+ {
+  "id": "c1-P10-MUJER-FRASCO",
+  "titulo": "mujer de pie en el living mostrando el frasco de gotero Mentra",
+  "para": "c1 [PRODUCTO 5/6]",
+  "org": "madre",
+  "estilo": "SELFIE",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 48 años de pie en un living luminoso, sostiene un frasco de gotero Mentra en la mano izquierda a la altura del hombro, sonriente, mira a cámara. Plano medio, cardigan verde, luz de día.",
+  "veo": "Static camera. She raises the bottle slightly, smiles and gives a small nod. No dialogue.",
+  "nota": "t8 plano 10 · 42,2-44,7 s · pantalla completa · VIDEO. La ref lo marca a-roll pero es OTRA persona (mujer de cardigan verde con el frasco LIPO, living con sillón gris y plantas) mientras sigue la voz del médico: se trata como b-roll. Boca cerrada o casi. Sin «no text.» por el producto en cuadro."
+ },
+ {
+  "id": "c1-P11-ESPEJO",
+  "titulo": "mujer frente al espejo de cuerpo entero, satisfecha",
+  "para": "c1 [PRODUCTO 6/6]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 55 años de pie frente a un espejo de cuerpo entero en un dormitorio de día, manos en las caderas, sonriente, mira su reflejo, no mira a cámara. Remera verde oliva, jean. no text.",
+  "veo": "Static camera. She smooths her shirt, tilts her head and smiles at her reflection. No dialogue.",
+  "nota": "t8 plano 11 · 44,7-48,7 s · insert según el JSON de la ref (el cuadro se ve a pantalla completa: confirmar con caja_sobre_aroll.py) · VIDEO. Cubre «siete activos naturales… se puede sostener en el tiempo». Otra mujer que P07/P10."
+ },
+ {
+  "id": "c1-P14-MANOS-FRASCO-COCINA",
+  "titulo": "mano abierta con el frasco de gotero Mentra en la mesada de la cocina",
+  "para": "c1 [PRODUCTO + PRUEBA SOCIAL]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up mano de mujer, palma abierta junto al frasco de gotero Mentra sobre una mesada de cocina, taza de café y tostada con palta; frasco llena medio cuadro; no mira a cámara. Luz de ventana de día.",
+  "veo": "Static camera. The open hand stays still beside the bottle while soft sunlight shifts across the counter. No dialogue.",
+  "nota": "t8 plano 14 · 59,8-62,0 s · pantalla completa · VIDEO. En la ref la mano muestra una cápsula rosa y el frasco LIPO; acá no hay cápsula: la mano abierta y el frasco Mentra (gotero cerrado, sin gotas). Cubre «quince gotas a la mañana». Sin «no text.» por el producto en cuadro."
+ },
+ {
+  "id": "c1-P16-ENDCARD",
+  "titulo": "endcard: placa de oferta (se recicla)",
+  "para": "c1 [OFERTA 3/3]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ENDCARD RECICLADA (no se genera)",
+  "veo": "",
+  "nota": "t8 plano 16 · 63,9-67,6 s · pantalla completa · endcard animada (dos frascos sobre pedestal con rayos dorados y placas 2x1 / ENVÍO GRATIS / 3 CUOTAS SIN INTERÉS / GARANTÍA 30 DÍAS). Se recicla una placa Mentra ya hecha (R68/ad7 animar_endcard_* con 60 días · 2x1 · envío gratis); declarar en diferencias_declaradas.json. Cubre «te dejo acá abajo el link de la tienda oficial: hoy está dos por uno con envío gratis»."
+ }
+]

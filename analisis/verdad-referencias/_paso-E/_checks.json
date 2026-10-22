@@ -1,0 +1,419 @@
+{
+ "por_ref": {
+  "R68-jj1": {
+   "elementos": {
+    "verdad": 1,
+    "sistema": 0,
+    "entrada_ok": 0,
+    "salida_ok": 0,
+    "err_t0": [],
+    "err_t1": [],
+    "perdidos": [
+     "3.87-5.4 insert"
+    ],
+    "falsos": []
+   },
+   "textos": {
+    "pistas_ocr_completo": 3,
+    "perdidas": 0,
+    "perdidas_lista": [],
+    "verdad_textos": 0,
+    "verdad_perdidos": []
+   },
+   "medio": {
+    "matriz": {
+     "null->video": 7,
+     "video->video": 14
+    },
+    "errores": []
+   },
+   "verificaciones": [],
+   "reloj": {
+    "etapas_s": {
+     "decodificar_s": 3.44,
+     "pasada1_s": 9.06,
+     "leer_cuadros_s": 1.95,
+     "ocr_subtitulo_s": 9.0,
+     "elementos_s": 0.04,
+     "ocr_elementos_s": 0.75,
+     "pasada2_s": 0.35,
+     "total_s": 24.63,
+     "dur_video_s": 333.23
+    },
+    "dur_video_s": 333.23,
+    "cuadros_ocr_eventos": 47,
+    "cuadros_ocr_completo": 581,
+    "seg_ocr_completo": 148.5
+   }
+  },
+  "R68-jj2": {
+   "elementos": {
+    "verdad": 0,
+    "sistema": 0,
+    "entrada_ok": 0,
+    "salida_ok": 0,
+    "err_t0": [],
+    "err_t1": [],
+    "perdidos": [],
+    "falsos": []
+   },
+   "textos": {
+    "pistas_ocr_completo": 12,
+    "perdidas": 0,
+    "perdidas_lista": [],
+    "verdad_textos": 0,
+    "verdad_perdidos": []
+   },
+   "medio": {
+    "matriz": {
+     "video->video": 8,
+     "null->video": 1
+    },
+    "errores": []
+   },
+   "verificaciones": [],
+   "reloj": {
+    "etapas_s": {
+     "decodificar_s": 0.32,
+     "pasada1_s": 0.69,
+     "leer_cuadros_s": 0.22,
+     "ocr_subtitulo_s": 4.66,
+     "elementos_s": 0.01,
+     "ocr_elementos_s": 0.0,
+     "pasada2_s": 0.2,
+     "total_s": 6.1,
+     "dur_video_s": 25.47
+    },
+    "dur_video_s": 25.47,
+    "cuadros_ocr_eventos": 19,
+    "cuadros_ocr_completo": 54,
+    "seg_ocr_completo": 14.1
+   }
+  },
+  "R68-jj3": {
+   "elementos": {
+    "verdad": 2,
+    "sistema": 1,
+    "entrada_ok": 1,
+    "salida_ok": 1,
+    "err_t0": [
+     0.3699999999999992
+    ],
+    "err_t1": [
+     0.020000000000000462
+    ],
+    "perdidos": [
+     "139.8-143.87 sello"
+    ],
+    "falsos": []
+   },
+   "textos": {
+    "pistas_ocr_completo": 23,
+    "perdidas": 2,
+    "perdidas_lista": [
+     "135.2 bylFlonivooso",
+     "143.8 Envio gratis"
+    ],
+    "verdad_textos": 2,
+    "verdad_perdidos": [
+     "30 DIAS"
+    ]
+   },
+   "medio": {
+    "matriz": {
+     "video->video": 51,
+     "null->video": 3,
+     "foto->video": 1
+    },
+    "errores": [
+     "143.87-144.59 verdad=foto sis=video mov=video"
+    ]
+   },
+   "verificaciones": [
+    {
+     "plano": "139.8-143.87",
+     "verdad_medio": "video",
+     "movimiento": "video",
+     "detalle": {
+      "act_10fps": 4.73,
+      "dif_principio_fin": 11.07,
+      "n_cuadros": 92,
+      "margen_cuadros": 15,
+      "residuo": 6.51
+     },
+     "actividad_tramos": [
+      {
+       "t0": 140.3,
+       "t1": 143.3,
+       "zona": "centro-der",
+       "energia": 4.81,
+       "activo": true
+      }
+     ]
+    },
+    {
+     "plano": "143.87-144.59",
+     "verdad_medio": "foto",
+     "movimiento": "video",
+     "detalle": {
+      "act_10fps": 9.18,
+      "dif_principio_fin": 15.92,
+      "n_cuadros": 16,
+      "margen_cuadros": 2,
+      "residuo": 13.58
+     },
+     "actividad_tramos": [
+      {
+       "t0": 143.97,
+       "t1": 144.47,
+       "zona": "centro-der",
+       "energia": 9.31,
+       "activo": true
+      }
+     ]
+    }
+   ],
+   "reloj": {
+    "etapas_s": {
+     "decodificar_s": 0.87,
+     "pasada1_s": 3.98,
+     "leer_cuadros_s": 0.32,
+     "ocr_subtitulo_s": 14.07,
+     "elementos_s": 0.03,
+     "ocr_elementos_s": 0.55,
+     "pasada2_s": 1.35,
+     "total_s": 21.18,
+     "dur_video_s": 144.57
+    },
+    "dur_video_s": 144.57,
+    "cuadros_ocr_eventos": 72,
+    "cuadros_ocr_completo": 310,
+    "seg_ocr_completo": 78.9
+   }
+  },
+  "R68-jj4": {
+   "elementos": {
+    "verdad": 0,
+    "sistema": 0,
+    "entrada_ok": 0,
+    "salida_ok": 0,
+    "err_t0": [],
+    "err_t1": [],
+    "perdidos": [],
+    "falsos": []
+   },
+   "textos": {
+    "pistas_ocr_completo": 21,
+    "perdidas": 1,
+    "perdidas_lista": [
+     "27.2 byCiorariorce"
+    ],
+    "verdad_textos": 0,
+    "verdad_perdidos": []
+   },
+   "medio": {
+    "matriz": {
+     "video->video": 12,
+     "null->video": 1,
+     "null->fijo": 1
+    },
+    "errores": []
+   },
+   "verificaciones": [],
+   "reloj": {
+    "etapas_s": {
+     "decodificar_s": 0.43,
+     "pasada1_s": 1.02,
+     "leer_cuadros_s": 0.26,
+     "ocr_subtitulo_s": 5.67,
+     "elementos_s": 0.0,
+     "ocr_elementos_s": 0.0,
+     "pasada2_s": 0.43,
+     "total_s": 7.83,
+     "dur_video_s": 37.57
+    },
+    "dur_video_s": 37.57,
+    "cuadros_ocr_eventos": 24,
+    "cuadros_ocr_completo": 85,
+    "seg_ocr_completo": 24.5
+   }
+  },
+  "R68-jj5": {
+   "elementos": {
+    "verdad": 1,
+    "sistema": 1,
+    "entrada_ok": 1,
+    "salida_ok": 1,
+    "err_t0": [
+     0.0
+    ],
+    "err_t1": [
+     0.0
+    ],
+    "perdidos": [],
+    "falsos": []
+   },
+   "textos": {
+    "pistas_ocr_completo": 1,
+    "perdidas": 1,
+    "perdidas_lista": [
+     "61.8 nosemueve"
+    ],
+    "verdad_textos": 0,
+    "verdad_perdidos": []
+   },
+   "medio": {
+    "matriz": {
+     "foto->foto": 5,
+     "video->video": 1
+    },
+    "errores": []
+   },
+   "verificaciones": [],
+   "reloj": {
+    "etapas_s": {
+     "decodificar_s": 0.82,
+     "pasada1_s": 2.0,
+     "leer_cuadros_s": 0.46,
+     "ocr_subtitulo_s": 2.41,
+     "elementos_s": 0.01,
+     "ocr_elementos_s": 0.29,
+     "pasada2_s": 0.04,
+     "total_s": 6.05,
+     "dur_video_s": 87.6
+    },
+    "dur_video_s": 87.6,
+    "cuadros_ocr_eventos": 18,
+    "cuadros_ocr_completo": 149,
+    "seg_ocr_completo": 34.8
+   }
+  },
+  "R68-jj6": {
+   "elementos": {
+    "verdad": 8,
+    "sistema": 4,
+    "entrada_ok": 6,
+    "salida_ok": 6,
+    "err_t0": [
+     0.1999999999999993,
+     0.1999999999999993,
+     0.0,
+     0.0,
+     0.0,
+     0.10000000000000142
+    ],
+    "err_t1": [
+     0.0,
+     0.0,
+     0.020000000000000018,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "perdidos": [
+     "54.9-57.7 flecha",
+     "54.9-57.7 circulo"
+    ],
+    "falsos": []
+   },
+   "textos": {
+    "pistas_ocr_completo": 299,
+    "perdidas": 5,
+    "perdidas_lista": [
+     "40.2 yo loheescuchado cient",
+     "72.8 y aqui esta lo que cas",
+     "158.8 quela absorciontransde",
+     "191.2 PEROIDA IDITIVA zincan",
+     "262.2 quevuelvenadormirsinla"
+    ],
+    "verdad_textos": 2,
+    "verdad_perdidos": []
+   },
+   "medio": {
+    "matriz": {
+     "video->video": 12,
+     "null->video": 3,
+     "video->foto": 1
+    },
+    "errores": [
+     "15.53-16.97 verdad=video sis=foto mov=zoom_paneo"
+    ]
+   },
+   "verificaciones": [],
+   "reloj": {
+    "etapas_s": {
+     "decodificar_s": 3.18,
+     "pasada1_s": 6.64,
+     "leer_cuadros_s": 1.61,
+     "ocr_subtitulo_s": 19.29,
+     "elementos_s": 0.01,
+     "ocr_elementos_s": 3.68,
+     "pasada2_s": 0.22,
+     "total_s": 34.68,
+     "dur_video_s": 301.23
+    },
+    "dur_video_s": 301.23,
+    "cuadros_ocr_eventos": 48,
+    "cuadros_ocr_completo": 616,
+    "seg_ocr_completo": 350.4
+   }
+  },
+  "R68-jj7": {
+   "elementos": {
+    "verdad": 0,
+    "sistema": 0,
+    "entrada_ok": 0,
+    "salida_ok": 0,
+    "err_t0": [],
+    "err_t1": [],
+    "perdidos": [],
+    "falsos": []
+   },
+   "textos": {
+    "pistas_ocr_completo": 27,
+    "perdidas": 4,
+    "perdidas_lista": [
+     "23.2 Recupera",
+     "23.2 tu silencio",
+     "25.8 Envio gratis",
+     "26.8 Perdida"
+    ],
+    "verdad_textos": 0,
+    "verdad_perdidos": []
+   },
+   "medio": {
+    "matriz": {
+     "video->video": 7
+    },
+    "errores": []
+   },
+   "verificaciones": [],
+   "reloj": {
+    "etapas_s": {
+     "decodificar_s": 0.36,
+     "pasada1_s": 0.77,
+     "leer_cuadros_s": 0.22,
+     "ocr_subtitulo_s": 4.29,
+     "elementos_s": 0.01,
+     "ocr_elementos_s": 0.0,
+     "pasada2_s": 0.06,
+     "total_s": 5.72,
+     "dur_video_s": 30.0
+    },
+    "dur_video_s": 30.0,
+    "cuadros_ocr_eventos": 19,
+    "cuadros_ocr_completo": 67,
+    "seg_ocr_completo": 16.9
+   }
+  }
+ },
+ "total": {
+  "verdad": 12,
+  "entrada_ok": 8,
+  "salida_ok": 8,
+  "falsos": 0,
+  "sistema": 6,
+  "pistas": 386,
+  "perd": 13
+ }
+}

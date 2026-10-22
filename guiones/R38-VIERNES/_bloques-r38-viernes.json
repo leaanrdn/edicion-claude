@@ -1,0 +1,138 @@
+{
+ "notas": [
+  "## El molde de generación de R38\n\n**Cada pieza lleva UNA sola imagen** y sus siete takes salen de ahí, con jump-cuts internos. La\ntanda es **conservadora a propósito**: arco de winners, sin dispositivo formal. Nueve imágenes de\navatar en total; el c10 no lleva ninguna (es voz en off sobre b-roll).\n\n**Las reglas que rigen este doc:**\n\n1. **Encuadre medio o medio corto** (de la cintura para arriba), con el prop —cuando lo hay— en el\n   tercio inferior del cuadro.\n2. **`Expresiones: tono tranquilo.` en todos los bloques**, sin excepción.\n3. ⛔ **Ningún bloque lleva línea `Acción:`.** Lo que pasa durante el clip lo resuelve el motor: al\n   prompt le llega el audioline, las expresiones y el acento, nada más.\n4. **El producto está en cuadro desde el primer frame** en las piezas que lo nombran temprano (los\n   dos unboxings), pero **nunca en la mano del avatar** — el gotero Mentra lo agrega Leandro.\n\n⚠ **La lámina del c3 y el póster del c6 llevan QA de texto ANTES de generar clips**: todo texto\nlegible va en español y corto; lo que no debe leerse se declara «demasiado chico para leerse» (el\nbug «INTERNAL HATRED» del winner l1 y «THE INNER'L EAR» de R36-c2)."
+ ],
+ "broll": [
+  {
+   "id": "OID1",
+   "titulo": "la zona del oído que se queda sin flujo",
+   "para": "el mecanismo — c2, c3, c4, c5, c6, c7, c9 (siete variantes, una por pieza)",
+   "nanobanana": "Ilustración 3D médica limpia en formato VERTICAL 9:16, la composición llena todo el alto del cuadro, sobre fondo oscuro azulado con partículas tenues fuera de foco. En el centro y ocupando casi todo el alto, un corte del oído interno con la cóclea en espiral bien detallada, ENCENDIDA en dorado cálido en su base — es el punto más brillante del cuadro y el foco de entrada. Alrededor de la espiral, una red de vasos finísimos, algunos llenos y otros pálidos y vacíos. NADIE EN CUADRO. plano cerrado del gráfico, composición vertical centrada, camera at eye level, cámara al frente. no text. no ui. no blur.",
+   "veo": "Los vasos pálidos se van llenando de a poco desde abajo y la espiral entera pasa de apagada a encendida, estable. Push-in muy lento hacia la cóclea. Sin voz.",
+   "nota": "**Siete variantes, una por pieza** — cambia el ángulo y el encuadre (más cerrado, de perfil, cenital), no el estilo. Un clip nunca se repite entre creativos."
+  },
+  {
+   "id": "PRO1",
+   "titulo": "el frasco que se apoya en la mesa",
+   "para": "cierres de producto — c2, c3, c4, c5, c7, c9",
+   "nanobanana": "ugc, iphone shot. CLOSE-UP de una mesa de madera clara con un frasco de gotero Mentra, sostenido por la mano de una persona adulta a media altura sobre la mesa, todavía en el aire. NADIE EN CUADRO salvo la mano y el antebrazo. close-up, camera at eye level, luz cálida de interior de casa, fondo desenfocado. no text. no ui. no blur.",
+   "veo": "La mano baja el frasco y lo apoya en la mesa; el frasco queda parado y solo en el centro del cuadro mientras la mano sale. Cámara fija apoyada. Sonido seco del vidrio contra la madera. Sin voz.",
+   "nota": "**CLOSE-UP, siempre.** Un b-roll de producto va con el frasco llenando el cuadro: en plano medio el producto queda chico y el inserto no muestra nada. "
+  },
+  {
+   "id": "CAJ1",
+   "titulo": "la caja abierta con el frasco adentro",
+   "para": "c1 y c8 (los dos unboxings)",
+   "nanobanana": "ugc, iphone shot. Plano cenital cerrado de una caja de cartón chica ABIERTA sobre una mesa, con el frasco de gotero Mentra acostado adentro sobre el relleno, y las solapas levantadas. Las manos de una persona adulta a los costados de la caja, quietas, sin agarrar nada todavía. NADIE EN CUADRO salvo las manos. close-up cenital, camera overhead, luz de día pareja entrando de costado. no text. no ui. no blur.",
+   "veo": "Las manos sacan el frasco de la caja, lo giran para dejar la etiqueta mirando a cámara y lo sostienen quieto. Cámara fija arriba. Sonido del cartón y del vidrio. Sin voz."
+  },
+  {
+   "id": "ANT1",
+   "titulo": "el antes — las tres de la tarde con el antifaz puesto",
+   "para": "c9 · entra en `[LA CUENTA]`, sobre «duermo cinco horas con luz de día»",
+   "nanobanana": "ugc, iphone selfie shot. Selfie de un hombre argentino de 37 años ACOSTADO de costado en su cama a media tarde, con el antifaz negro para dormir SUBIDO a la frente, cara de no haber dormido y ojeras marcadas, remera lisa oscura, MIRANDO A CÁMARA con los ojos apenas abiertos. El brazo que sostiene el teléfono entra en cuadro desde abajo. La persiana está baja y deja franjas finas de luz de día sobre la cama y sobre la cara. close-up, cabeza y hombros llenan el cuadro, cámara en mano a la altura de la cara, en ángulo de selfie, penumbra de día con franjas de luz. no text. no ui. no blur.",
+   "veo": "Suelta el aire y cierra los ojos un momento; el pulso de la mano mueve apenas el encuadre. Cámara en mano, selfie. Sin voz.",
+   "nota": "Es el ANTES: acá SÍ van las ojeras. Selfie a propósito — filmado por él, no un plano de producción."
+  },
+  {
+   "id": "ANT2",
+   "titulo": "el antes — el cajón de lo que probó",
+   "para": "c9 · entra en `[LO QUE PROBÉ]`, sobre «antifaz, tapones y cortina blackout»",
+   "nanobanana": "ugc, iphone selfie shot. Plano cerrado tomado con el teléfono en la mano sobre una mesa de luz: un antifaz negro para dormir arrugado, tres pares de tapones de espuma sueltos y una caja de cortina blackout abierta al costado, todo amontonado. Al fondo y fuera de foco, la ventana con la persiana baja y las franjas de luz de día. NADIE EN CUADRO salvo la mano que sostiene el teléfono. close-up, cámara en mano a la altura de la mesa, en ángulo de selfie hacia abajo, luz de día tenue entrando por los costados. no text. no ui. no blur.",
+   "veo": "La mano libre empuja el antifaz a un costado y los tapones ruedan; el encuadre se mueve apenas con el pulso. Cámara en mano, selfie. Sonido seco del plástico. Sin voz."
+  }
+ ],
+ "creativos": {
+  "1": {
+   "titulo": "1 · Hombre 35 — la etiqueta",
+   "genero": "MALE",
+   "edad": 35,
+   "imagen": "Hombre del escritorio con la caja",
+   "prompt": "ugc, iphone shot. Hombre argentino de 35 años, pelo oscuro corto y prolijo, barba muy corta, buzo liso gris, SENTADO al escritorio de su casa, MIRANDO A CÁMARA. Sobre el escritorio, adelante y bien visible, una caja de cartón chica ABIERTA con relleno adentro, y al lado un monitor apagado y unos auriculares grandes de vincha apoyados de costado. Tiene las dos manos apoyadas sobre el escritorio, a los lados de la caja. medium close-up, de la cintura para arriba, con la caja abierta en el tercio inferior del cuadro, camera at eye level, subject centred, luz de día lateral de ventana. no text. no ui. no blur.",
+   "vo": null
+  },
+  "2": {
+   "titulo": "2 · Mujer 38 — apago la luz",
+   "genero": "FEMALE",
+   "edad": 38,
+   "imagen": "Mujer del dormitorio",
+   "prompt": "ugc, iphone shot. Mujer argentina de 38 años, pelo castaño suelto a los hombros, cara sin maquillaje y descansada, remera lisa de dormir, SENTADA en el borde de su cama de noche, MIRANDO A CÁMARA. Sobre la mesa de luz, a su lado, un velador encendido de luz cálida y un vaso de agua. Tiene las dos manos apoyadas sobre las piernas. medium close-up, de la cintura para arriba, con el velador entrando en el borde del cuadro, camera at eye level, subject centred, luz cálida de velador que le ilumina bien la cara, con el resto del dormitorio en penumbra detrás. no text. no ui. no blur.",
+   "vo": null
+  },
+  "3": {
+   "titulo": "3 · Otorrino 35 — el cuestionario",
+   "genero": "MALE",
+   "edad": 35,
+   "imagen": "Otorrino joven del consultorio",
+   "prompt": "Hombre argentino de 35 años, pelo oscuro corto, afeitado, guardapolvo blanco sobre camisa celeste, SENTADO detrás del escritorio de su consultorio, MIRANDO A CÁMARA. Sobre el escritorio, un otoscopio apoyado y una carpeta cerrada. Detrás, colgada en la pared, una lámina anatómica grande y a color del oído con el corte del oído interno bien marcado, SIN NINGÚN TEXTO NI RÓTULO — solo el dibujo. Tiene las dos manos apoyadas sobre el escritorio, relajadas. medium shot, de la cintura para arriba, camera at eye level, subject centred, luz de consultorio pareja y clara. no text. no ui. no blur.",
+   "vo": {
+    "genero": "mujer",
+    "edad": 40
+   }
+  },
+  "4": {
+   "titulo": "4 · Hombre 40 — el que no se fue",
+   "genero": "MALE",
+   "edad": 40,
+   "imagen": "Hombre del living",
+   "prompt": "ugc, iphone shot. Hombre argentino de 40 años, pelo castaño corto con alguna cana, barba de dos días, remera lisa azul, SENTADO en el sillón de su living de tarde, MIRANDO A CÁMARA. Al lado, sobre una mesita baja, una taza y un libro cerrado. Detrás, una biblioteca baja con plantas. Tiene los antebrazos apoyados sobre las piernas, las manos entrelazadas. medium close-up, de la cintura para arriba, camera at eye level, subject centred, luz natural de tarde entrando por una ventana lateral. no text. no ui. no blur.",
+   "vo": null
+  },
+  "5": {
+   "titulo": "5 · Mujer 36 — después de entrenar",
+   "genero": "FEMALE",
+   "edad": 36,
+   "imagen": "Mujer después de entrenar",
+   "prompt": "ugc, iphone shot. Mujer argentina de 36 años, pelo oscuro atado en cola, cara todavía colorada del esfuerzo pero descansada, remera deportiva lisa, SENTADA en el piso de su living apoyada contra el sillón, MIRANDO A CÁMARA. A su lado, en el piso, una botella de agua y una toalla chica doblada. Tiene una mano apoyada en el piso y la otra sobre la rodilla. medium close-up, de la cintura para arriba, con la botella entrando en el borde inferior del cuadro, camera at eye level, subject centred, luz de mañana entrando por el ventanal. no text. no ui. no blur.",
+   "vo": null
+  },
+  "6": {
+   "titulo": "6 · Especialista en sueño 38 — lo que no se dice",
+   "genero": "FEMALE",
+   "edad": 38,
+   "imagen": "Especialista del consultorio de sueño",
+   "prompt": "Mujer argentina de 38 años, pelo castaño recogido, anteojos de marco fino, guardapolvo blanco sobre remera lisa, SENTADA detrás del escritorio de un consultorio de sueño, MIRANDO A CÁMARA. Sobre el escritorio, una carpeta abierta con un gráfico de sueño impreso, de líneas, SIN NINGÚN TEXTO. Detrás, en la pared, un póster grande con un diagrama simple de las fases del sueño, SIN NINGÚN TEXTO NI RÓTULO — solo el dibujo. Tiene las dos manos apoyadas sobre la carpeta. medium shot, de la cintura para arriba, camera at eye level, subject centred, luz de consultorio pareja y templada. no text. no ui. no blur.",
+   "vo": {
+    "genero": "hombre",
+    "edad": 45
+   }
+  },
+  "7": {
+   "titulo": "7 · Hombre 38 — el ruido de fondo",
+   "genero": "MALE",
+   "edad": 38,
+   "imagen": "Hombre del ventilador",
+   "prompt": "ugc, iphone shot. Hombre argentino de 38 años, pelo oscuro corto algo despeinado, remera lisa gris de dormir, SENTADO en el borde de su cama de noche, MIRANDO A CÁMARA. Al lado de la cama, parado en el piso, un ventilador de pie apagado, con el cabezal entrando en el cuadro a la altura de su hombro. Sobre la mesa de luz, el celular boca arriba. Tiene las dos manos apoyadas sobre el acolchado. medium close-up, de la cintura para arriba, con el cabezal del ventilador visible al costado, camera at eye level, subject centred, luz cálida de velador que le ilumina bien la cara, con el resto del cuarto en penumbra detrás. no text. no ui. no blur.",
+   "vo": null
+  },
+  "8": {
+   "titulo": "8 · Mujer 42 — muy joven para esto",
+   "genero": "FEMALE",
+   "edad": 42,
+   "imagen": "Mujer de la cocina con la caja",
+   "prompt": "ugc, iphone shot. Mujer argentina de 42 años, pelo castaño claro suelto, camisa de jean sobre remera blanca, SENTADA a la mesa de su cocina, MIRANDO A CÁMARA. Sobre la mesa, adelante, una caja de cartón chica ABIERTA con el frasco de gotero Mentra todavía adentro, y al lado una taza de café. Tiene las dos manos apoyadas sobre la mesa, a los costados de la caja. medium close-up, de la cintura para arriba, con la caja abierta en el tercio inferior del cuadro, camera at eye level, subject centred, luz de mañana en una cocina clara. no text. no ui. no blur.",
+   "vo": null
+  },
+  "9": {
+   "titulo": "9 · Hombre 37 — la cuenta del turno noche",
+   "genero": "MALE",
+   "edad": 37,
+   "imagen": "Hombre del dormitorio de día",
+   "prompt": "ugc, iphone shot. Hombre argentino de 37 años, pelo oscuro corto, cara descansada y de buen color —SIN ojeras—, remera lisa oscura, SENTADO en el borde de su cama con la persiana BAJA a media mañana, MIRANDO A CÁMARA. Sobre la mesa de luz, un antifaz negro para dormir y un par de tapones de espuma, apoyados sin usar. Por los costados de la persiana entra luz de día en franjas finas. Tiene las dos manos apoyadas sobre las rodillas. medium close-up, de la cintura para arriba, con el antifaz visible en el borde del cuadro, camera at eye level, subject centred, penumbra de día con franjas de luz de la persiana. no text. no ui. no blur.",
+   "vo": null,
+   "nota": "**La cara va DESCANSADA.** La pieza testimonia un cambio ya conseguido («tomo Mentra hace dos meses… ahora duermo seis horas seguidas»), así que el hombre que habla es el de DESPUÉS. El cansancio se cuenta con los dos b-roll del ANTES (ANT1, ANT2), que van en **selfie UGC** para que se lean como material propio y no como recurso."
+  },
+  "10": {
+   "titulo": "10 · Mujer 40 — las cinco cosas (réplica del winner r6m-c4)",
+   "genero": "FEMALE",
+   "edad": 40,
+   "imagen": "Mujer del living con el control remoto",
+   "prompt": "ugc, iphone shot. Mujer argentina de 40 años, pelo castaño suelto hasta los hombros, cara descansada y de buen color, remera lisa clara, SENTADA en el sillón del living de su casa, MIRANDO A CÁMARA. Sobre la mesa ratona, el control remoto y un vaso de agua. Detrás, la tele apagada y una biblioteca baja. Tiene las dos manos apoyadas sobre las rodillas. medium shot, de la cintura para arriba, camera at eye level, subject centred, luz de tarde entrando por la ventana. no text. no ui. no blur.",
+   "vo": null,
+   "nota": "**Réplica del winner `r6m-c4_tele50`** — la mejor retención relativa de la cuenta. Diez bloques, ~65 s. **Texto en pantalla numerado 1) a 5)**, uno por cosa: va en la EDICIÓN con ficha medida, no prompteado. El avatar es de otra edad y otro género que el original (hombre 50) — que el cambio se vea es parte de la regla de renovar un winner."
+  }
+ },
+ "notas_final": [
+  "---\n\n# Resumen de generación\n\n| | R37 jueves | **R38 viernes** |\n|---|---|---|\n| imágenes de avatar | 14 | **9** (7 talking-head + 2 dualcast) |\n| clips de b-roll a generar | 3 | **~16** (7 variantes de mecanismo + 6 de producto + los 7 del c10, con reuso) |\n| bloques de video | 70 | **70** |\n\n**Menos avatares y más b-roll que R37, y es a propósito:** la tanda es conservadora —una imagen por\npieza, sin props que fabricar— pero el c10 es faceless y se lleva siete clips él solo. El banco está\nseco de oído/sangre y de cierres de producto, así que el mecanismo hay que generarlo igual.\n\n**Al elegir del banco:** `banco.py buscar <tema>` y tomar SOLO los `[sin usar]`. Un clip entra una\nsola vez en toda la renovación — la guarda de `build.py` corta si se repite."
+ ]
+}

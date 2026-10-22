@@ -1,0 +1,87 @@
+{
+ "ref": "R69-f4",
+ "dur_s": 25.89,
+ "auditado_hasta_s": null,
+ "planos": [
+  {
+   "t0": 0.0,
+   "t1": 4.3,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "doctor ~55 anios, bata blanca y corbata azul, consultorio con afiche EAR ANATOMY y laptop; sonrie a camara con una bandeja tapada con pano; la destapa y aparecen el sobre Tinicalm y parches redondos; cartel de hook encima"
+  },
+  {
+   "t0": 4.3,
+   "t1": 13.67,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "mujer ~65, pelo gris corto, cardigan azul y blusa blanca, jardin con cerco de madera y geranios; selfie, muestra la caja Tinnitus Patch a la izquierda y la mueve; habla a camara, plano medio-cercano"
+  },
+  {
+   "t0": 13.67,
+   "t1": 25.89,
+   "quien": "placa",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "placa",
+   "desc": "placa de diseno grafico sobre bosque verde con musgo; sobre Tinicalm y parche; titulo dorado Recupera tu silencio, lista de 3 items, boton Pidelo en Floravance.com y pildora Haz clic en el boton de MAS INFORMACION con mano; elementos entran animados uno a uno"
+  }
+ ],
+ "transiciones": [],
+ "cortes_falsos_scene": [
+  [
+   19.87,
+   19.93
+  ]
+ ],
+ "overlays": [
+  {
+   "t0": 0.0,
+   "t1": 4.3,
+   "tipo": "cartel",
+   "texto": "7 años de tinnitus desaparecieron con esto + 2 emojis (uno rojo tachado no identificable y una oreja)",
+   "caja": [
+    0.08,
+    0.49,
+    0.9,
+    0.57
+   ]
+  }
+ ],
+ "subtitulo": {
+  "hay": true,
+  "estilo": "caja_blanca_texto_negro",
+  "color_caja": "blanco",
+  "mayusculas": false,
+  "karaoke": false,
+  "y_centro": 0.775,
+  "altura_fija": true,
+  "nota": "solo sobre la mujer (4.7-13.5 s): caja blanca redondeada pequena, texto negro sans minuscula sin signos, 1-2 lineas, frase por frase, ancho 40-75 %, y 76-79 %; no hay subtitulo sobre el doctor (el cartel del hook en el medio, blanco con contorno negro, es otro elemento) ni sobre el endcard"
+ },
+ "musica": null,
+ "estructura": {
+  "broll_hasta_s": 0.0,
+  "pct_persona_sola": 0.528
+ },
+ "no_determinado": [
+  "si el doctor del plano 1 habla o es voz en off (no hay transcripcion; se supone aroll por estar solo en cuadro mirando a camara)",
+  "emoji rojo del cartel: no se identifica (parece un objeto rojo tachado)",
+  "doctor: si es video o foto con movimiento (el pano y las manos se mueven: se toma video)",
+  "tipografia exacta del subtitulo y del cartel",
+  "cortes_falsos_scene 19.90 es un instante: el boton Pidelo en Floravance aparece y la placa cambia (no es corte)",
+  "sonido y musica: no se evaluaron (solo cuadros)"
+ ]
+}

@@ -1,0 +1,149 @@
+{
+ "ref": "R71-G10",
+ "dur_s": 25.1,
+ "auditado_hasta_s": null,
+ "planos": [
+  {
+   "t0": 0.0,
+   "t1": 5.07,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona",
+   "desc": "medico con anteojos, bata blanca y estetoscopio en consultorio sostiene una banda LED roja frente a camara (la aparta hacia la izquierda y sale hacia ~2,7 s) y acerca el sobre Tinicalm (toma continua)",
+   "mirada_a_camara": true,
+   "orientacion": "frente",
+   "postura": "de pie, plano medio, frente a consultorio con lamina Ear-Anatomy",
+   "animo": "serio, ceño fruncido, sonrisa leve desde ~4,2 s",
+   "apertura": "seco",
+   "salida": "seco"
+  },
+  {
+   "t0": 5.07,
+   "t1": 9.1,
+   "quien": "broll",
+   "composicion": "split_h",
+   "costura": 0.5,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "render_3d",
+   "estilo": "medico",
+   "desc": "arriba close-up de mano pegando un parche detras de la oreja de un hombre; abajo corte anatomico del oido con nervio naranja inflamado que pasa a verde sano hacia ~7,9 s; union difuminada",
+   "apertura": "seco",
+   "salida": "seco"
+  },
+  {
+   "t0": 9.1,
+   "t1": 12.37,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "render_3d",
+   "estilo": "medico",
+   "desc": "oreja y cuello en anatomia azul con parche celeste detras de la oreja; particulas doradas suben por el cuello hasta la coclea en espiral dorada; camara baja y se aleja",
+   "apertura": "seco",
+   "salida": "seco"
+  },
+  {
+   "t0": 12.37,
+   "t1": 17.43,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona",
+   "desc": "pareja mayor durmiendo abrazada en la cama, hombre en primer plano y mujer detras con la mano en su pecho, cuarto de noche con luz calida",
+   "mirada_a_camara": false,
+   "orientacion": "no_mira_a_camara",
+   "postura": "acostados de costado, plano general desde arriba",
+   "animo": "sereno, dormidos",
+   "apertura": "seco",
+   "salida": "seco"
+  },
+  {
+   "t0": 17.43,
+   "t1": 25.1,
+   "quien": "placa",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "animada",
+   "bn": false,
+   "tipo_imagen": "placa",
+   "desc": "endcard animada: bosque con luz, sobre Tinicalm y parche sobre musgo; entran titulo dorado «Recupera tu silencio» (~18,0 s, grande y bajo, sube y se achica hasta ~20,0), lista con checks Garantia de 30 dias / Compra 2 unidades y llevate la tercera gratis / Envio gratis (~20,0-21,2), boton «Pidelo en Floravance.com» (~21,7), pastilla «Haz clic en el boton de MAS INFORMACION» con mano que toca (~22,5, crece y ondas de toque ~24,7)",
+   "apertura": "seco"
+  }
+ ],
+ "transiciones": [],
+ "overlays": [
+  {
+   "t0": 0.0,
+   "t1": 5.07,
+   "tipo": "cartel",
+   "texto": "\"Me dijeron que tenía que aprender a vivir con mi Tinnitus\"",
+   "caja": [
+    0.05,
+    0.71,
+    0.95,
+    0.85
+   ],
+   "nota": "amarillo, tipografia condensada negrita con contorno negro grueso, sin caja, 3 lineas centradas, y_centro ~0.78, entre comillas; tapa el sobre y el torso, la cara queda libre; frase propia (no hay voz en el audio)"
+  },
+  {
+   "t0": 12.37,
+   "t1": 17.43,
+   "tipo": "cartel",
+   "texto": "¿Te imaginas noches más tranquilas?\n\n- Sin pitidos\n- Sin Zumbidos\n- Simplemente CALMA",
+   "caja": [
+    0.17,
+    0.13,
+    0.83,
+    0.38
+   ],
+   "nota": "blanco, tipografia condensada negrita con contorno negro, sin caja, titulo + 3 vinetas con guion, y_centro ~0.26; aparece con el corte y sale con el corte; arriba de la pareja, no tapa a nadie"
+  }
+ ],
+ "subtitulo": {
+  "hay": false,
+  "estilo": null,
+  "color_caja": null,
+  "mayusculas": false,
+  "karaoke": false,
+  "y_centro": null,
+  "altura_fija": null,
+  "nota": "No hay subtitulo: el audio no trae voz (Whisper medium CPU devuelve sólo alucinacion «SUSCRIBETE»; audio continuo = musica). Los dos textos quemados son carteles (frase propia/lista), ademas planos 2-3 (5,07-12,37) no llevan texto."
+ },
+ "endcard": {
+  "t0": 17.43,
+  "t1": 25.1,
+  "estilo": "placa animada diseño grafico sobre foto de bosque",
+  "textos": [
+   "Recupera tu silencio",
+   "Garantía de 30 días",
+   "Compra 2 unidades y llévate la tercera gratis",
+   "Envío gratis",
+   "Pídelo en Floravance.com",
+   "Haz clic en el botón de MÁS INFORMACIÓN"
+  ]
+ },
+ "musica": null,
+ "estructura": {
+  "broll_hasta_s": 17.43,
+  "pct_persona_sola": 0.0
+ },
+ "no_determinado": [
+  "audio: no se detecta voz (Whisper medium CPU: sólo alucinacion); por eso el texto se tomo como cartel y no como subtitulo",
+  "plano 5,07-9,1: si la costura difuminada (y~0.5) es una sola imagen animada o dos capas (se tomo split_h)",
+  "si el medico del plano 1 habla: boca cerrada o neutra; se tomo como b-roll",
+  "musica: no se evaluo"
+ ]
+}

@@ -1,0 +1,322 @@
+{
+ "filas": [
+  {
+   "id": "B5-flecha-00",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B5\\flecha_00.jpg",
+   "forma": "flecha",
+   "caja": [
+    0.4595038951168128,
+    0.3563486044140166,
+    0.5645065197469782,
+    0.5584791259267552
+   ]
+  },
+  {
+   "id": "B5-circulo-01",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B5\\circulo_01.jpg",
+   "forma": "circulo",
+   "caja": [
+    0.16698867661200797,
+    0.3588612199406561,
+    0.5191455858331866,
+    0.5706319947104935
+   ]
+  },
+  {
+   "id": "B5-flecha-02",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B5\\flecha_02.jpg",
+   "forma": "flecha",
+   "caja": [
+    0.5512097214403258,
+    0.2093046313553136,
+    0.7665514333964781,
+    0.4089838651940543
+   ]
+  },
+  {
+   "id": "B5-circulo-03",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B5\\circulo_03.jpg",
+   "forma": "circulo",
+   "caja": [
+    0.1367626901153107,
+    0.3526302636680898,
+    0.5543505764865055,
+    0.6118553183769991
+   ]
+  },
+  {
+   "id": "B5-flecha-04",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B5\\flecha_04.jpg",
+   "forma": "flecha",
+   "caja": [
+    0.277765659113266,
+    0.49741116909722766,
+    0.4092624683863111,
+    0.6849847386813922
+   ]
+  },
+  {
+   "id": "B5-circulo-05",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B5\\circulo_05.jpg",
+   "forma": "circulo",
+   "caja": [
+    0.36826115733660514,
+    0.36629032631752606,
+    0.6883281237151105,
+    0.6355504369760195
+   ]
+  },
+  {
+   "id": "B5-flecha-06",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B5\\flecha_06.jpg",
+   "forma": "flecha",
+   "caja": [
+    0.3320428933342067,
+    0.40065685720293615,
+    0.4662378709047928,
+    0.6355446888497525
+   ]
+  },
+  {
+   "id": "B5-circulo-07",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B5\\circulo_07.jpg",
+   "forma": "circulo",
+   "caja": [
+    0.15525359683353812,
+    0.459568999971747,
+    0.5555812051661164,
+    0.6414848488509828
+   ]
+  },
+  {
+   "id": "B5-flecha-08",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B5\\flecha_08.jpg",
+   "forma": "flecha",
+   "caja": [
+    0.5110369325036117,
+    0.62473157338647,
+    0.8545412388360184,
+    0.6944275311132441
+   ]
+  },
+  {
+   "id": "B5-circulo-09",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B5\\circulo_09.jpg",
+   "forma": "circulo",
+   "caja": [
+    0.32869245049726964,
+    0.34869387293517157,
+    0.6665091036167831,
+    0.5939462402771345
+   ]
+  },
+  {
+   "id": "B5-flecha-10",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B5\\flecha_10.jpg",
+   "forma": "flecha",
+   "caja": [
+    0.18254338529339892,
+    0.3909251053610664,
+    0.4381625021790968,
+    0.5103642054030169
+   ]
+  },
+  {
+   "id": "B5-circulo-11",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B5\\circulo_11.jpg",
+   "forma": "circulo",
+   "caja": [
+    0.4879619015231305,
+    0.3801758869903331,
+    0.8603630060681126,
+    0.6003222795928942
+   ]
+  },
+  {
+   "id": "B5-flecha-12",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B5\\flecha_12.jpg",
+   "forma": "flecha",
+   "caja": [
+    0.3172404338357043,
+    0.35375938246914784,
+    0.6515914774820816,
+    0.48718257302759216
+   ]
+  },
+  {
+   "id": "B5-circulo-13",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B5\\circulo_13.jpg",
+   "forma": "circulo",
+   "caja": [
+    0.5663070499053953,
+    0.3830432648210143,
+    0.8057025776278436,
+    0.5534380924036224
+   ]
+  },
+  {
+   "id": "B5-flecha-14",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B5\\flecha_14.jpg",
+   "forma": "flecha",
+   "caja": [
+    0.39304869096882067,
+    0.26152375998736127,
+    0.7321113830059036,
+    0.3528858708856849
+   ]
+  },
+  {
+   "id": "B5-circulo-15",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B5\\circulo_15.jpg",
+   "forma": "circulo",
+   "caja": [
+    0.16733179335900558,
+    0.4040481609122007,
+    0.5337663695968693,
+    0.5400404786203689
+   ]
+  },
+  {
+   "id": "B5-flecha-16",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B5\\flecha_16.jpg",
+   "forma": "flecha",
+   "caja": [
+    0.4039990833461629,
+    0.619130911047616,
+    0.5717359246477426,
+    0.7793683553621171
+   ]
+  },
+  {
+   "id": "B5-circulo-17",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B5\\circulo_17.jpg",
+   "forma": "circulo",
+   "caja": [
+    0.20251844457708698,
+    0.5197712052097675,
+    0.5200398571624246,
+    0.7827348266890829
+   ]
+  },
+  {
+   "id": "B5-flecha-18",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B5\\flecha_18.jpg",
+   "forma": "flecha",
+   "caja": [
+    0.3218875604585966,
+    0.4884596180974017,
+    0.7337375775003302,
+    0.5762320646666912
+   ]
+  },
+  {
+   "id": "B5-circulo-19",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B5\\circulo_19.jpg",
+   "forma": "circulo",
+   "caja": [
+    0.19010341848279105,
+    0.510213508330052,
+    0.45913155604791683,
+    0.7094635124635807
+   ]
+  },
+  {
+   "id": "B5-flecha-20",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B5\\flecha_20.jpg",
+   "forma": "flecha",
+   "caja": [
+    0.3321331790045164,
+    0.46206470957820983,
+    0.6406504029181455,
+    0.5419707916115069
+   ]
+  },
+  {
+   "id": "B5-circulo-21",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B5\\circulo_21.jpg",
+   "forma": "circulo",
+   "caja": [
+    0.32438945296022936,
+    0.4655799948465236,
+    0.7253118913180944,
+    0.7077543040326013
+   ]
+  },
+  {
+   "id": "B5-flecha-22",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B5\\flecha_22.jpg",
+   "forma": "flecha",
+   "caja": [
+    0.2860529095748721,
+    0.41471321341552414,
+    0.542321182086041,
+    0.5890556155081627
+   ]
+  },
+  {
+   "id": "B5-circulo-23",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B5\\circulo_23.jpg",
+   "forma": "circulo",
+   "caja": [
+    0.44578745595314734,
+    0.2587294785688021,
+    0.8515684989900175,
+    0.5201805989698032
+   ]
+  },
+  {
+   "id": "B5-ninguna-00",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B5\\ninguna_00.jpg",
+   "forma": "ninguna",
+   "caja": null
+  },
+  {
+   "id": "B5-ninguna-01",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B5\\ninguna_01.jpg",
+   "forma": "ninguna",
+   "caja": null
+  },
+  {
+   "id": "B5-ninguna-02",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B5\\ninguna_02.jpg",
+   "forma": "ninguna",
+   "caja": null
+  },
+  {
+   "id": "B5-ninguna-03",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B5\\ninguna_03.jpg",
+   "forma": "ninguna",
+   "caja": null
+  },
+  {
+   "id": "B5-ninguna-04",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B5\\ninguna_04.jpg",
+   "forma": "ninguna",
+   "caja": null
+  },
+  {
+   "id": "B5-ninguna-05",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B5\\ninguna_05.jpg",
+   "forma": "ninguna",
+   "caja": null
+  },
+  {
+   "id": "B5-ninguna-06",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B5\\ninguna_06.jpg",
+   "forma": "ninguna",
+   "caja": null
+  },
+  {
+   "id": "B5-ninguna-07",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B5\\ninguna_07.jpg",
+   "forma": "ninguna",
+   "caja": null
+  }
+ ],
+ "clases": [
+  "flecha",
+  "circulo",
+  "ninguna"
+ ],
+ "nota": "caja exacta en fracciones del cuadro (x0,y0,x1,y1)"
+}

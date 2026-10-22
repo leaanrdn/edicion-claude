@@ -1,0 +1,243 @@
+{
+ "video": "robles.mp4",
+ "fps": 4.0,
+ "modelo": "gemini-3.8-flash",
+ "seg": 104.7,
+ "subtitulo": {
+  "posicion": "Superior, flotando sobre la cabeza del presentador (aprox. 10% a 15% desde el borde superior); en tomas completas de gráficos baja al tercio inferior (aprox. 75% a 85%)",
+  "composicion": "1 a 3 renglones apilados, estructura texto chico / PALABRA CLAVE GRANDE / texto chico; interlineado compacto",
+  "tipografia_chico": {
+   "parecida_a": [
+    "Inter",
+    "Roboto",
+    "DM Sans"
+   ],
+   "peso": "600",
+   "caja": "oración",
+   "tracking": "normal"
+  },
+  "tipografia_grande": {
+   "parecida_a": [
+    "Poppins",
+    "Montserrat",
+    "Plus Jakarta Sans"
+   ],
+   "peso": "800",
+   "caja": "minúsculas/bold con inicial si corresponde",
+   "tracking": "apretado"
+  },
+  "color_chico": "#FFFFFF",
+  "color_grande": "#FFFFFF",
+  "color_destacado": "#0055FF para enfatizar palabras clave sobre fondo claro o azul",
+  "contorno": "no",
+  "sombra": "difusa suave oscura para contraste sobre video (#000000 con 30% opacidad)",
+  "caja_fondo": "ocasional pastilla negra translúcida con bordes redondeados",
+  "sobre_placa": "Pasa a la parte inferior o superior con texto oscuro (#111111) o blanco (#FFFFFF) y acentos en azul eléctrico (#0055FF)"
+ },
+ "placas": {
+  "fondos": [
+   "Blanco puro degradado a gris tenue (#FFFFFF a #F0F4F8) con sutil cuadrícula de puntos",
+   "Azul eléctrico saturado (#0052FF)",
+   "Fondo oscuro/desenfocado con halo lumínico"
+  ],
+  "tarjetas": "Rectángulos redondeados (border-radius 16-24px), fondo blanco puro, borde sutil grisáceo/azul y sombra difusa elevada",
+  "tipografias": [
+   "Sans-serif geométrica bold/extrabold para títulos y métricas",
+   "Serif cursiva/itálica elegante para subtítulos estilizados ('Gemini 4')",
+   "Monospace técnica para etiquetas y datos secundarios"
+  ],
+  "numeros": "Cifras gigantes en acabado cromado metálico/degradado plateado con brillo horizontal en barrido",
+  "paleta": [
+   "#FFFFFF (fondo/tarjetas)",
+   "#0052FF (azul de acento y fondo pleno)",
+   "#111111 (tipografía principal)",
+   "#D97745 (naranja Anthropic/Claude)",
+   "#4285F4 (azul Google)"
+  ],
+  "recursos": [
+   {
+    "recurso": "Logotipo central animado con halo",
+    "t": [
+     0.0,
+     1.0
+    ],
+    "como": "Estrella multicolor de Gemini con anillo circular que gira y se expande"
+   },
+   {
+    "recurso": "Gráfico comparativo y matriz de checks",
+    "t": [
+     2.0,
+     3.5
+    ],
+    "como": "Íconos enfrentados (Gemini vs OpenAI) y cuadrícula que se llena secuencialmente con tildes y cruces"
+   },
+   {
+    "recurso": "Tipografía y números cromados '1/5'",
+    "t": [
+     4.0,
+     5.0
+    ],
+    "como": "Número 1/5 metálico plateado gigante sobre fondo azul cobalto pleno"
+   },
+   {
+    "recurso": "Línea de tiempo mensual",
+    "t": [
+     8.5,
+     10.5
+    ],
+    "como": "Eje temporal horizontal con indicador que avanza de febrero a septiembre destacando hitos"
+   },
+   {
+    "recurso": "Pista de carreras de logos de IA",
+    "t": [
+     10.7,
+     13.0,
+     46.7,
+     48.7
+    ],
+    "como": "Carriles horizontales con logos compitiendo hacia la línea de meta"
+   },
+   {
+    "recurso": "Gráfico de barras benchmark",
+    "t": [
+     15.2,
+     18.0
+    ],
+    "como": "Barras verticales animadas en altura con puntuaciones y logos de competidores"
+   },
+   {
+    "recurso": "Barra de precio comparativa con divisor",
+    "t": [
+     22.7,
+     23.2
+    ],
+    "como": "Barras horizontales con reducción de escala y divisor animado '÷5'"
+   },
+   {
+    "recurso": "Tabla de métricas detallada",
+    "t": [
+     24.5,
+     27.0
+    ],
+    "como": "Hoja de cálculo limpia que resalta filas específicas en azul"
+   },
+   {
+    "recurso": "Contador rápido de tokens y pila de hojas",
+    "t": [
+     27.2,
+     29.5
+    ],
+    "como": "Contador numérico veloz hasta 1.000.000 mientras se apilan hojas blancas con efecto 3D"
+   },
+   {
+    "recurso": "Gráfico de barras diferencial negativo",
+    "t": [
+     31.7,
+     33.7
+    ],
+    "como": "Barras que crecen, destacando la diferencia negativa '-5' con caja punteada"
+   },
+   {
+    "recurso": "Ecosistema Google Workspace con conectores",
+    "t": [
+     36.7,
+     38.5
+    ],
+    "como": "Íconos de Gmail, Drive, Meet y Calendar enlazándose con líneas punteadas al nodo Gemini"
+   },
+   {
+    "recurso": "Curva exponencial de crecimiento",
+    "t": [
+     51.0,
+     52.5
+    ],
+    "como": "Línea azul ascendente con área iluminada y logos posicionándose sobre la trayectoria"
+   }
+  ]
+ },
+ "transiciones": [
+  {
+   "entre": "placa→cámara",
+   "tipo": "corte directo",
+   "dur_ms": 0,
+   "t": [
+    1.2,
+    5.2,
+    13.5,
+    18.5,
+    21.7,
+    23.5,
+    29.5,
+    34.2,
+    38.7,
+    44.2,
+    49.0,
+    52.7,
+    56.7
+   ]
+  },
+  {
+   "entre": "cámara→placa",
+   "tipo": "corte directo o barrido rápido",
+   "dur_ms": 100,
+   "t": [
+    2.0,
+    3.7,
+    7.2,
+    8.5,
+    10.7,
+    15.2,
+    19.5,
+    22.7,
+    24.5,
+    27.2,
+    31.7,
+    36.7,
+    41.5,
+    46.7,
+    51.0,
+    54.7
+   ]
+  },
+  {
+   "entre": "placa→placa",
+   "tipo": "reemplazo rápido con animación interna / morphing",
+   "dur_ms": 150,
+   "t": [
+    20.7,
+    55.7
+   ]
+  }
+ ],
+ "sonido": [
+  {
+   "tipo": "whoosh suave / pop",
+   "cuando": "aparición de iconos y cambio a placas",
+   "t": [
+    0.7,
+    2.0,
+    7.2,
+    10.7,
+    15.2,
+    22.7,
+    27.2,
+    36.7,
+    51.0
+   ]
+  },
+  {
+   "tipo": "clics mecánicos rápidos / contador",
+   "cuando": "acumulación de tokens y tildes en cuadrícula",
+   "t": [
+    3.0,
+    28.0
+   ]
+  }
+ ],
+ "otros": [
+  "Presentador sosteniendo micrófono miniatura / ring clicker",
+  "Plano medio corto centrado con fondo de hormigón arquitectónico",
+  "Iluminación suave y estética tecnológica limpia estilo Apple/Fintech",
+  "Fade out a negro en el cierre"
+ ]
+}

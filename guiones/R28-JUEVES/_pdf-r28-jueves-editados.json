@@ -1,0 +1,134 @@
+{
+  "md": "guiones/R28-JUEVES/mentra-r28-jueves-12.md",
+  "out": "C:/Users/user/Downloads/R28-JUEVES-editados.pdf",
+  "titulo": "MENTRA LABS — R28 · JUEVES · lo editado",
+  "subtitulo": "Público del día: <b>personas que ya toman varios suplementos o remedios y el zumbido sigue</b>.<br/><b>10 creativos editados y entregados</b> en <i>FINAL CLAUDE/</i>. De los 12 de la tanda quedan pendientes solo los dos pizarrones (4 y 5), todavía sin generar.",
+  "intro_titulo": "El ángulo que unifica la tanda",
+  "intro": "<b>No es sumar otro frasco: es que ninguno de los que ya tenés apunta al oído.</b> El villano es el criterio de ir agregando un producto por síntoma; la salida es empezar por la causa (el riego del oído interno). Eso permite hablarle a alguien que ya gastó mucho <b>sin decirle que hizo todo mal</b> — no se le pide que abandone lo que toma, se le pide que cambie por dónde empieza.<br/><br/>Cada creativo usa el rasgo que define a su avatar <b>como hook</b>, no como decorado: el 11 abre con “en cada control me agregan otro remedio” y el 7 con “no sé para qué es cada frasco”. Ninguno comparte hook, cuerpo ni CTA. Las dos autoridades (3 y 9) están separadas por escenario y por función: la doctora explica el mecanismo señalando un póster, la farmacéutica cuenta lo que ve pasar del otro lado del mostrador.",
+  "creativos": [
+    {
+      "n": 1,
+      "publico": "Mujer 62 · mesa de luz llena de frascos",
+      "formato": "UGC talking-head · confesional nocturno",
+      "dur": "38,1 s",
+      "subs": "estáticos",
+      "hook": "Seis frascos y el pitido sigue igual.",
+      "archivo": "mentra_ugc_r28-c1_mujer62"
+    },
+    {
+      "n": 2,
+      "publico": "Hombre 65 · seis productos por día",
+      "formato": "UGC talking-head · hartazgo",
+      "dur": "38,8 s",
+      "subs": "estáticos",
+      "hook": "Llegué a tomar seis cosas por día.",
+      "archivo": "mentra_ugc_r28-c2_hombre65"
+    },
+    {
+      "n": 3,
+      "publico": "Doctora 50 · un frasco por síntoma",
+      "formato": "Autoridad con póster (lo señala)",
+      "dur": "38,6 s",
+      "subs": "karaoke",
+      "hook": "No hace falta un frasco por síntoma.",
+      "archivo": "mentra_autoridad_r28-c3_doctora50"
+    },
+    {
+      "n": 6,
+      "publico": "Mujer 58 · cansada de sumar",
+      "formato": "Dualcast · VO hombre",
+      "dur": "39,1 s",
+      "subs": "estáticos",
+      "hook": "Ya no quiero sumar otro frasco más.",
+      "archivo": "mentra_dualcast_r28-c6_mujer58"
+    },
+    {
+      "n": 7,
+      "publico": "Hombre 55 · el botiquín que ya no entiende",
+      "formato": "UGC talking-head · humor seco",
+      "dur": "37,6 s",
+      "subs": "karaoke",
+      "hook": "No sé para qué es cada frasco.",
+      "archivo": "mentra_ugc_r28-c7_hombre55"
+    },
+    {
+      "n": 8,
+      "publico": "Empresaria 50 · algo para dormir hace 4 años",
+      "formato": "UGC talking-head · oficina",
+      "dur": "39,3 s",
+      "subs": "estáticos",
+      "hook": "Tomo algo para dormir hace cuatro años.",
+      "archivo": "mentra_ugc_r28-c8_empresaria50"
+    },
+    {
+      "n": 9,
+      "publico": "Farmacéutica 45 · lo ve todos los días",
+      "formato": "UGC autoridad cercana (mostrador)",
+      "dur": "38,0 s",
+      "subs": "estáticos",
+      "hook": "Acá me piden algo para el pitido.",
+      "archivo": "mentra_autoridad_r28-c9_farmaceutica45"
+    },
+    {
+      "n": 10,
+      "publico": "Mujer 47 · probó cinco naturales",
+      "formato": "UGC unboxing",
+      "dur": "39,2 s",
+      "subs": "karaoke",
+      "hook": "Este es el sexto que pruebo.",
+      "archivo": "mentra_unboxing_r28-c10_mujer47"
+    },
+    {
+      "n": 11,
+      "publico": "Mujer 66 · un producto nuevo en cada control",
+      "formato": "UGC talking-head · emocional",
+      "dur": "38,6 s",
+      "subs": "estáticos",
+      "hook": "En cada control me agregan otro remedio.",
+      "archivo": "mentra_ugc_r28-c11_mujer66"
+    },
+    {
+      "n": 12,
+      "publico": "Hombre 52 · no suma más hasta entender",
+      "formato": "Dualcast podcast · VO mujer",
+      "dur": "38,6 s",
+      "subs": "estáticos",
+      "hook": "Frené todo hasta entender por qué pita.",
+      "archivo": "mentra_dualcast_r28-c12_hombre52"
+    }
+  ],
+  "notas": [
+    [
+      "Qué falta de la tanda",
+      "<b>Creativos 4 y 5</b>: los dos pizarrones, todavía sin generar (imágenes de Nanobanana + Veo). Los dos guiones están escritos y verificados en el documento de la tanda — siete bloques cada uno, con un VO de mujer y otro de hombre. <b>Las pizarras se rehicieron gráficas</b> (dibujo tipo mapa conceptual, sin renglones de texto) antes de generarlas."
+    ],
+    [
+      "B-roll",
+      "58 inserts en los diez — 50 del banco y 8 a medida — y <b>ningún clip repetido entre creativos</b>. Cinco o seis por pieza, apoyo obligatorio en el bloque de mecanismo y <b>el último b-roll siempre es producto</b>."
+    ],
+    [
+      "Estilo BOTIQUÍN",
+      "El b-roll propio de esta tanda <b>es la acumulación</b>: pastillas separándose en la palma, el pastillero semanal cerrándose, el cajón que no cierra, el botiquín abriéndose. El remate visual es el contraste de cantidad — la mano aparta todos los envases y deja <b>un solo gotero</b> en el espacio vacío. Cuenta el ángulo del día sin que la voz lo diga. Los ocho clips quedaron copiados al banco general."
+    ],
+    [
+      "Fonemas",
+      "Los bloques de cuerpo verificados en 105-112 fonemas y los de CTA en 44-70 (el cierre rompe el rango a propósito). Medido con contador rioplatense, no a ojo: en el primer pase 50 de 72 bloques caían fuera, casi todos cortos."
+    ],
+    [
+      "CTA",
+      "Uno distinto por pieza, sutil y corto. <b>Un solo dato de oferta en toda la tanda</b> — la garantía, en el unboxing del 10, que es donde cae natural. Cero enumeración de plan + envío + garantía + link."
+    ],
+    [
+      "Activos",
+      "Ginkgo protagonista y ningún soporte nombrado en ninguna de las diez piezas. La única dosis de la tanda va en el pizarrón 5, que es el creativo del ingrediente y tiene la pizarra que la sostiene visualmente."
+    ],
+    [
+      "Terminación",
+      "Todos con apertura en zoom-out sobre la persona, transición de luz cálida cada dos cortes, whoosh de entrada y campana en el remate del hook. Subtítulos Poppins en el tercio inferior — verificado frame a frame que no tapan caras y que entran en el safe zone de Instagram."
+    ],
+    [
+      "Del brief",
+      "Los diez avatares del JUEVES 30 están cubiertos uno por creativo, y los diez quedaron editados. Correcciones del brief aplicadas: unboxing con envoltorio propio y planos de apoyo, activos no listados sin objeto que los sostenga, y CTA informativo en los que abren un dolor que la persona no sabía que tenía."
+    ]
+  ]
+}

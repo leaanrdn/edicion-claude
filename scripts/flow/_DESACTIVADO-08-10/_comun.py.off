@@ -1,0 +1,86 @@
+# -*- coding: utf-8 -*-
+"""Piezas comunes de scripts/flow: perfil persistente, abrir navegador, detectar sesion de Google.
+
+No se corre solo. Lo importan login.py, descubrir.py y flow_runner.py.
+Perfil: ~/.flow_perfil (Chrome real) y ~/.flow_perfil_camoufox (Firefox anti-deteccion).
+"""
+import os
+import sys
+from pathlib import Path
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
+RAIZ = Path(__file__).resolve().parents[2]          # .../EdicionClaude
+DOWNLOADS = RAIZ.parent                              # .../Downloads  (ahi viven las tandas)
+AQUI = Path(__file__).resolve().parent
+URL_FLOW = "https://labs.google/fx/tools/flow"
+PERFIL_CHROME = Path.home() / ".flow_perfil"
+PERFIL_CAMOUFOX = Path.home() / ".flow_perfil_camoufox"
+
+# Unicos flags tocados: sacar la barra "Chrome is being controlled" y el flag que delata a webdriver.
+ARGS_CHROME = ["--disable-blink-features=AutomationControlled"]
+IGNORAR_CHROME = ["--enable-automation"]
+
+
+class Contexto:
+    """Envuelve el contexto de playwright y sabe cerrarlo (Chrome o camoufox)."""
+
+    def __init__(self, ctx, cierre):
+        self.ctx = ctx
+        self._cierre = cierre
+
+    def cerrar(self):
+        try:
+            self.ctx.close()
+        except Exception:
+            pass
+        try:
+            self._cierre()
+        except Exception:
+            pass
+
+
+def chrome_instalado():
+    for p in (r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+              r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+              str(Path.home() / r"AppData\Local\Google\Chrome\Application\chrome.exe")):
+        if os.path.exists(p):
+            return True
+    return False
+
+
+def abrir(camoufox=False, headless=False):
+    """Devuelve Contexto con perfil persistente. camoufox=True -> Firefox anti-deteccion."""
+    if camoufox:
+        from camoufox.sync_api import Camoufox
+        PERFIL_CAMOUFOX.mkdir(parents=True, exist_ok=True)
+        cm = Camoufox(persistent_context=True, user_data_dir=str(PERFIL_CAMOUFOX),
+                      headless=headless, locale="es-AR", humanize=True)
+        ctx = cm.__enter__()
+        return Contexto(ctx, lambda: cm.__exit__(None, None, None))
+    from playwright.sync_api import sync_playwright
+    pw = sync_playwright().start()
+    PERFIL_CHROME.mkdir(parents=True, exist_ok=True)
+    kw = dict(user_data_dir=str(PERFIL_CHROME), headless=headless, args=ARGS_CHROME,
+              ignore_default_args=IGNORAR_CHROME, accept_downloads=True,
+              viewport=None if not headless else {"width": 1440, "height": 900},
+              locale="es-AR")
+    if chrome_instalado():
+        kw["channel"] = "chrome"
+    ctx = pw.chromium.launch_persistent_context(**kw)
+    return Contexto(ctx, pw.stop)
+
+
+def tiene_sesion(ctx):
+    """True si el perfil tiene cookies de sesion de Google (SAPISID / __Secure-1PSID)."""
+    try:
+        nombres = {c["name"] for c in ctx.cookies("https://accounts.google.com", "https://labs.google",
+                                                  "https://www.google.com")}
+    except Exception:
+        return False
+    return bool({"SAPISID", "__Secure-1PSID", "__Secure-3PSID"} & nombres)
+
+
+def pagina(ctx):
+    return ctx.pages[0] if ctx.pages else ctx.new_page()

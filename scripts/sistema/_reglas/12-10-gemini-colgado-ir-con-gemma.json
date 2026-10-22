@@ -1,0 +1,7 @@
+{"fecha":"12-10","quien":"Leandro",
+ "cita":"cuando se cuelga gemini, ir con gemma.",
+ "reglas_archivo":"reglas/SISTEMA-Y-PROTOCOLO.md","reglas_seccion":"## Desde IMPREVISTOS (movido el 28-09)",
+ "reglas_texto":"(12-10, Leandro) Verificación visual con `leer_frames.py`: si Gemini se CUELGA (timeout / sin respuesta, no sólo 429), se sigue con GEMMA (`--modelo gemma-4-26b-a4b-it` por API, o `--local` si la RAM lo permite) y se verifica igual; nunca se deja la verificación sin hacer por Gemini colgado. (H26 ad1/ad5 quedaron sin verificar por eso.) Pendiente HERRAMIENTA: que `leer_frames.py` pase solo a Gemma también por timeout, no sólo por 429.",
+ "skills":["edicion-aroll"],
+ "skill_texto":"(12-10) `leer_frames`: Gemini colgado/timeout → seguir con GEMMA (`--modelo gemma-4-26b-a4b-it`); nunca saltear la verificación.",
+ "recordatorio":"Gemini colgado en `leer_frames` → seguir con GEMMA (`--modelo gemma-4-26b-a4b-it`), nunca saltear la verificación (12-10)."}

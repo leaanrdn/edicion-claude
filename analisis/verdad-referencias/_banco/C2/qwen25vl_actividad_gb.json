@@ -1,0 +1,1041 @@
+{
+ "filas": [
+  {
+   "ref": "R68-jj1",
+   "k": 0,
+   "t0": 0.0,
+   "t1": 1.63,
+   "texto": "Mujer sostiene una botella de Ginkgo Biloba en una oficina médica.",
+   "s": 1.61
+  },
+  {
+   "ref": "R68-jj1",
+   "k": 1,
+   "t0": 1.63,
+   "t1": 2.87,
+   "texto": "Médico habla sobre Ginkgo Biloba en pastillas en una consulta médica.",
+   "s": 1.43
+  },
+  {
+   "ref": "R68-jj1",
+   "k": 2,
+   "t0": 2.87,
+   "t1": 3.87,
+   "texto": "Mujer habla en una oficina médica. Hombre se toca la oreja en un consultorio médico.",
+   "s": 1.73
+  },
+  {
+   "ref": "R68-jj1",
+   "k": 3,
+   "t0": 3.87,
+   "t1": 5.4,
+   "texto": "Médico sostiene paquete de medicamentos en consultorio médico.",
+   "s": 1.35
+  },
+  {
+   "ref": "R68-jj1",
+   "k": 4,
+   "t0": 5.4,
+   "t1": 10.47,
+   "texto": "Médico habla en una oficina médica.",
+   "s": 1.32
+  },
+  {
+   "ref": "R68-jj1",
+   "k": 5,
+   "t0": 10.47,
+   "t1": 14.7,
+   "texto": "Médica examina muestras bajo microscopio en laboratorio.",
+   "s": 1.51
+  },
+  {
+   "ref": "R68-jj1",
+   "k": 6,
+   "t0": 14.7,
+   "t1": 19.07,
+   "texto": "mujer bebe agua en cocina",
+   "s": 1.41
+  },
+  {
+   "ref": "R68-jj1",
+   "k": 7,
+   "t0": 19.07,
+   "t1": 24.1,
+   "texto": "Médica habla con paciente en consultorio médico.",
+   "s": 1.32
+  },
+  {
+   "ref": "R68-jj1",
+   "k": 8,
+   "t0": 24.1,
+   "t1": 26.9,
+   "texto": "Médica habla en una oficina médica.",
+   "s": 1.28
+  },
+  {
+   "ref": "R68-jj1",
+   "k": 9,
+   "t0": 26.9,
+   "t1": 29.4,
+   "texto": "Médico muestra pastillas de ginkgo biloba en una oficina médica.",
+   "s": 1.59
+  },
+  {
+   "ref": "R68-jj1",
+   "k": 10,
+   "t0": 29.4,
+   "t1": 31.33,
+   "texto": "médico se sienta en una mesa con un estetoscopio en un consultorio",
+   "s": 2.11
+  },
+  {
+   "ref": "R68-jj1",
+   "k": 11,
+   "t0": 31.33,
+   "t1": 33.43,
+   "texto": "Persona escribe en un teclado de laptop en una habitación",
+   "s": 1.43
+  },
+  {
+   "ref": "R68-jj1",
+   "k": 12,
+   "t0": 33.43,
+   "t1": 37.7,
+   "texto": "Médico habla en una oficina médica.",
+   "s": 1.36
+  },
+  {
+   "ref": "R68-jj1",
+   "k": 13,
+   "t0": 37.7,
+   "t1": 40.93,
+   "texto": "Mujer sostiene y muestra una píldora en una oficina médica.",
+   "s": 1.78
+  },
+  {
+   "ref": "R68-jj1",
+   "k": 14,
+   "t0": 40.93,
+   "t1": 44.8,
+   "texto": "Médico explica dolor de oído en consulta.",
+   "s": 1.86
+  },
+  {
+   "ref": "R68-jj1",
+   "k": 15,
+   "t0": 44.8,
+   "t1": 49.2,
+   "texto": "Mujer habla sobre el ginkgo biloba en un laboratorio.",
+   "s": 1.5
+  },
+  {
+   "ref": "R68-jj1",
+   "k": 16,
+   "t0": 49.2,
+   "t1": 53.13,
+   "texto": "nervio auditivo en el oído interno",
+   "s": 1.28
+  },
+  {
+   "ref": "R68-jj1",
+   "k": 17,
+   "t0": 53.13,
+   "t1": 56.07,
+   "texto": "Médica habla en consulta médica.",
+   "s": 1.27
+  },
+  {
+   "ref": "R68-jj1",
+   "k": 18,
+   "t0": 56.07,
+   "t1": 61.13,
+   "texto": "Médico explica proceso digestivo en una oficina médica.",
+   "s": 1.37
+  },
+  {
+   "ref": "R68-jj1",
+   "k": 19,
+   "t0": 61.13,
+   "t1": 66.2,
+   "texto": "Persona regaño con manguera en jardín.",
+   "s": 1.37
+  },
+  {
+   "ref": "R68-jj1",
+   "k": 20,
+   "t0": 66.2,
+   "t1": 68.0,
+   "texto": "Mujer habla en una oficina médica.",
+   "s": 1.24
+  },
+  {
+   "ref": "R68-jj2",
+   "k": 0,
+   "t0": 0.0,
+   "t1": 0.8,
+   "texto": "Cerebro con tinnitus en un anuncio de video",
+   "s": 1.35
+  },
+  {
+   "ref": "R68-jj2",
+   "k": 1,
+   "t0": 0.8,
+   "t1": 5.1,
+   "texto": "Hombre se toca la oreja en un gimnasio",
+   "s": 1.95
+  },
+  {
+   "ref": "R68-jj2",
+   "k": 2,
+   "t0": 5.1,
+   "t1": 7.97,
+   "texto": "Mano sostiene paquete de Tinicalm en mesa.",
+   "s": 1.44
+  },
+  {
+   "ref": "R68-jj2",
+   "k": 3,
+   "t0": 7.97,
+   "t1": 12.77,
+   "texto": "hombre se toca la oreja en una fábrica",
+   "s": 1.43
+  },
+  {
+   "ref": "R68-jj2",
+   "k": 4,
+   "t0": 12.77,
+   "t1": 15.73,
+   "texto": "Hombre sonríe en el interior de un vehículo.",
+   "s": 1.81
+  },
+  {
+   "ref": "R68-jj2",
+   "k": 5,
+   "t0": 15.73,
+   "t1": 18.27,
+   "texto": "Hombre se toca la cabeza en un estudio",
+   "s": 2.08
+  },
+  {
+   "ref": "R68-jj2",
+   "k": 6,
+   "t0": 18.27,
+   "t1": 20.73,
+   "texto": "hombre se toca la oreja con un parche Tinicalm",
+   "s": 1.46
+  },
+  {
+   "ref": "R68-jj2",
+   "k": 7,
+   "t0": 20.73,
+   "t1": 22.97,
+   "texto": "Hombre sostiene un paquete de Tincalim en un salón.",
+   "s": 1.52
+  },
+  {
+   "ref": "R68-jj2",
+   "k": 8,
+   "t0": 22.97,
+   "t1": 25.59,
+   "texto": "Botón de información se destaca en anuncio de Tincalm.",
+   "s": 1.52
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 0,
+   "t0": 0.0,
+   "t1": 1.63,
+   "texto": "ratas comen queso en un laboratorio",
+   "s": 1.29
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 1,
+   "t0": 1.63,
+   "t1": 3.4,
+   "texto": "Cabeza con espiral en el oído, sugiere pitidos en el oído.",
+   "s": 2.01
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 2,
+   "t0": 3.4,
+   "t1": 5.6,
+   "texto": "hombre trabaja en computadora en oficina",
+   "s": 1.71
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 3,
+   "t0": 5.6,
+   "t1": 6.6,
+   "texto": "Persona aplica parche en la oreja.",
+   "s": 1.82
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 4,
+   "t0": 6.6,
+   "t1": 7.1,
+   "texto": "Hombre sonríe en un estudio de video.",
+   "s": 1.42
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 5,
+   "t0": 7.1,
+   "t1": 9.1,
+   "texto": "Cicadas zumban en una oreja.",
+   "s": 1.56
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 6,
+   "t0": 9.1,
+   "t1": 10.2,
+   "texto": "Hombre se frota la frente en un escritorio con computadora.",
+   "s": 1.86
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 7,
+   "t0": 10.2,
+   "t1": 12.07,
+   "texto": "Hombre se toca la oreja en un plano de fondo azul",
+   "s": 1.53
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 8,
+   "t0": 12.07,
+   "t1": 13.9,
+   "texto": "Hombre mira el teléfono en la cama.",
+   "s": 1.64
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 9,
+   "t0": 13.9,
+   "t1": 15.8,
+   "texto": "mujer duerme en un sofá con un ordenador portátil",
+   "s": 1.48
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 10,
+   "t0": 15.8,
+   "t1": 18.1,
+   "texto": "Hombre se toca la cabeza con expresión de dolor en una cama.",
+   "s": 1.84
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 11,
+   "t0": 18.1,
+   "t1": 22.0,
+   "texto": "Persona con rostro cubierto por fragmentos rojos y grises, en un entorno oscuro.",
+   "s": 1.78
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 12,
+   "t0": 22.0,
+   "t1": 25.17,
+   "texto": "Persona sostiene teléfono con comentarios en una cama.",
+   "s": 1.4
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 13,
+   "t0": 25.17,
+   "t1": 29.23,
+   "texto": "Hombre se levanta en medio de escombros en un cielo tormentoso.",
+   "s": 1.86
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 14,
+   "t0": 29.23,
+   "t1": 33.6,
+   "texto": "Hombre toma medicamentos en una cocina.",
+   "s": 1.97
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 15,
+   "t0": 33.6,
+   "t1": 34.97,
+   "texto": "hombre se toca la oreja en un baño",
+   "s": 1.72
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 16,
+   "t0": 34.97,
+   "t1": 36.33,
+   "texto": "Hombre aplica aceite en la cabeza en un baño",
+   "s": 2.16
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 17,
+   "t0": 36.33,
+   "t1": 37.7,
+   "texto": "manos sosteniendo un espejo en un baño",
+   "s": 1.48
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 18,
+   "t0": 37.7,
+   "t1": 41.77,
+   "texto": "orejas en túnel con texto sobre tinnitus",
+   "s": 1.3
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 19,
+   "t0": 41.77,
+   "t1": 45.43,
+   "texto": "Hombre habla con médico en consulta médica.",
+   "s": 1.95
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 20,
+   "t0": 45.43,
+   "t1": 48.5,
+   "texto": "Mano sostiene frascos de medicamentos en una cocina.",
+   "s": 1.56
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 21,
+   "t0": 48.5,
+   "t1": 51.7,
+   "texto": "Manos escribiendo en un teclado de laptop en una mesa.",
+   "s": 1.73
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 22,
+   "t0": 51.7,
+   "t1": 55.53,
+   "texto": "hombre trabaja en un escritorio con una computadora portátil en un espacio de oficina",
+   "s": 1.98
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 23,
+   "t0": 55.53,
+   "t1": 58.87,
+   "texto": "Mano sostiene pastillas de ginkgo biloba en un estómago ilustrado.",
+   "s": 1.69
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 24,
+   "t0": 58.87,
+   "t1": 60.97,
+   "texto": "Mano sostiene teléfono con aplicación de terapia de sonido en un interior.",
+   "s": 1.56
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 25,
+   "t0": 60.97,
+   "t1": 63.83,
+   "texto": "Mano sostiene audífonos en un sofá.",
+   "s": 1.59
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 26,
+   "t0": 63.83,
+   "t1": 65.63,
+   "texto": "Sangre circula en un vaso sanguíneo.",
+   "s": 1.33
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 27,
+   "t0": 65.63,
+   "t1": 67.27,
+   "texto": "hombre se toca la oreja en un escritorio",
+   "s": 1.4
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 28,
+   "t0": 67.27,
+   "t1": 70.63,
+   "texto": "Figura humana con tinnitus en el cerebro",
+   "s": 1.83
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 29,
+   "t0": 70.63,
+   "t1": 73.57,
+   "texto": "Cerebro en alerta permanente en un túnel con electricidad.",
+   "s": 1.76
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 30,
+   "t0": 73.57,
+   "t1": 76.3,
+   "texto": "microcirculación del ojo se reduce en un vaso sanguíneo",
+   "s": 1.39
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 31,
+   "t0": 76.3,
+   "t1": 79.2,
+   "texto": "Nervio inflamado emite sonidos en un cuerpo.",
+   "s": 1.49
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 32,
+   "t0": 79.2,
+   "t1": 83.27,
+   "texto": "Hombre con zumbidos en el oído en un estudio",
+   "s": 2.11
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 33,
+   "t0": 83.27,
+   "t1": 87.33,
+   "texto": "Hombre mira un teléfono móvil en un entorno oscuro.",
+   "s": 1.37
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 34,
+   "t0": 87.33,
+   "t1": 89.33,
+   "texto": "mujer sostiene un paquete de Tinnitus en un interior",
+   "s": 1.48
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 35,
+   "t0": 89.33,
+   "t1": 91.43,
+   "texto": "hombre ajusta pendiente en oreja",
+   "s": 1.38
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 36,
+   "t0": 91.43,
+   "t1": 95.03,
+   "texto": "Cabeza con sistema nervioso iluminado, texto sobre la liberación gradual de una combinació",
+   "s": 1.71
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 37,
+   "t0": 95.03,
+   "t1": 97.53,
+   "texto": "Manos sosteniendo una planta con hojas verdes y flores azules en un jardín.",
+   "s": 1.74
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 38,
+   "t0": 97.53,
+   "t1": 103.57,
+   "texto": "Flechas de colores fluyen en microcirculación en intestino.",
+   "s": 1.5
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 39,
+   "t0": 103.57,
+   "t1": 105.63,
+   "texto": "Ilustración de la audición en el oído humano.",
+   "s": 1.35
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 40,
+   "t0": 105.63,
+   "t1": 110.07,
+   "texto": "Tableta en el cerebro y en el oído, sugiere distracción.",
+   "s": 1.43
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 41,
+   "t0": 110.07,
+   "t1": 112.07,
+   "texto": "Mujer trabaja en computadora en una oficina",
+   "s": 1.31
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 42,
+   "t0": 112.07,
+   "t1": 115.97,
+   "texto": "Hombre se toca la oreja en un anuncio de video.",
+   "s": 1.88
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 43,
+   "t0": 115.97,
+   "t1": 118.7,
+   "texto": "Flujos sanguíneos en el oído",
+   "s": 1.29
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 44,
+   "t0": 118.7,
+   "t1": 122.27,
+   "texto": "Cerebro con actividad neuronal intensa en un anuncio de video.",
+   "s": 1.43
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 45,
+   "t0": 122.27,
+   "t1": 124.73,
+   "texto": "Mano sostiene paquete de Tinnitus en un parque.",
+   "s": 1.46
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 46,
+   "t0": 124.73,
+   "t1": 127.1,
+   "texto": "Persona con cerebro iluminado en la playa",
+   "s": 1.86
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 47,
+   "t0": 127.1,
+   "t1": 129.77,
+   "texto": "Hombre toca guitarra en un salón",
+   "s": 2.59
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 48,
+   "t0": 129.77,
+   "t1": 131.63,
+   "texto": "la abuela habla con los niños en un sofá",
+   "s": 2.28
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 49,
+   "t0": 131.63,
+   "t1": 133.77,
+   "texto": "hombre se toca la oreja en un coche",
+   "s": 1.55
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 50,
+   "t0": 133.77,
+   "t1": 136.83,
+   "texto": "Hombre sostiene paquete de Tincalm en oficina.",
+   "s": 2.03
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 51,
+   "t0": 136.83,
+   "t1": 138.63,
+   "texto": "hombre escribe en un cuaderno en una oficina",
+   "s": 1.75
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 52,
+   "t0": 138.63,
+   "t1": 139.8,
+   "texto": "Mujer medita en una clase de yoga.",
+   "s": 1.38
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 53,
+   "t0": 139.8,
+   "t1": 143.87,
+   "texto": "Anuncio de Tinicalm, producto para el ruido de la oreja, en un fondo neutro.",
+   "s": 1.62
+  },
+  {
+   "ref": "R68-jj3",
+   "k": 54,
+   "t0": 143.87,
+   "t1": 144.59,
+   "texto": "Anuncio de Tincalm en un bosque. Promociones y garantías.",
+   "s": 1.42
+  },
+  {
+   "ref": "R68-jj4",
+   "k": 0,
+   "t0": 0.0,
+   "t1": 1.9,
+   "texto": "hombre sostiene una lámpara mágica en un cuarto",
+   "s": 2.19
+  },
+  {
+   "ref": "R68-jj4",
+   "k": 1,
+   "t0": 1.9,
+   "t1": 3.9,
+   "texto": "Hombre muestra parches transdérmicos en consultorio médico.",
+   "s": 1.48
+  },
+  {
+   "ref": "R68-jj4",
+   "k": 2,
+   "t0": 3.9,
+   "t1": 5.6,
+   "texto": "Médico realiza procedimiento en cuello de paciente en consultorio",
+   "s": 2.11
+  },
+  {
+   "ref": "R68-jj4",
+   "k": 3,
+   "t0": 5.6,
+   "t1": 8.1,
+   "texto": "Mujer se toca la oreja en una cocina",
+   "s": 1.38
+  },
+  {
+   "ref": "R68-jj4",
+   "k": 4,
+   "t0": 8.1,
+   "t1": 12.2,
+   "texto": "Cerebro activa sistema de liberación en la parte trasera de la oreja.",
+   "s": 1.41
+  },
+  {
+   "ref": "R68-jj4",
+   "k": 5,
+   "t0": 12.2,
+   "t1": 14.6,
+   "texto": "Dispositivo médico absorbe directamente a través de la piel.",
+   "s": 1.43
+  },
+  {
+   "ref": "R68-jj4",
+   "k": 6,
+   "t0": 14.6,
+   "t1": 17.8,
+   "texto": "Componentes activos viajan hacia la zona afectada.",
+   "s": 1.22
+  },
+  {
+   "ref": "R68-jj4",
+   "k": 7,
+   "t0": 17.8,
+   "t1": 21.7,
+   "texto": "Fuerza la apertura de los microvasos en el oído interno.",
+   "s": 1.54
+  },
+  {
+   "ref": "R68-jj4",
+   "k": 8,
+   "t0": 21.7,
+   "t1": 23.8,
+   "texto": "Libro de Tinnitus en avión",
+   "s": 1.66
+  },
+  {
+   "ref": "R68-jj4",
+   "k": 9,
+   "t0": 23.8,
+   "t1": 26.2,
+   "texto": "mujer sostiene un libro de Tinnitus en un parque",
+   "s": 1.72
+  },
+  {
+   "ref": "R68-jj4",
+   "k": 10,
+   "t0": 26.2,
+   "t1": 28.8,
+   "texto": "Mujer sostiene paquete de Tinicalm en jardín.",
+   "s": 2.03
+  },
+  {
+   "ref": "R68-jj4",
+   "k": 11,
+   "t0": 28.8,
+   "t1": 31.4,
+   "texto": "Muestra un paquete de Tincalum en un plano de fondo con texto promocional.",
+   "s": 1.78
+  },
+  {
+   "ref": "R68-jj4",
+   "k": 12,
+   "t0": 31.4,
+   "t1": 34.9,
+   "texto": "Anuncio de Tinicalm con texto de garantía de 30 días.",
+   "s": 1.61
+  },
+  {
+   "ref": "R68-jj4",
+   "k": 13,
+   "t0": 34.9,
+   "t1": 37.68,
+   "texto": "Botón de información se destaca en anuncio de producto.",
+   "s": 2.21
+  },
+  {
+   "ref": "R68-jj5",
+   "k": 0,
+   "t0": 0.0,
+   "t1": 0.43,
+   "texto": "mujer se toca la oreja en una oficina",
+   "s": 1.55
+  },
+  {
+   "ref": "R68-jj5",
+   "k": 1,
+   "t0": 0.43,
+   "t1": 0.97,
+   "texto": "hombre se toca la espalda en un coche",
+   "s": 2.18
+  },
+  {
+   "ref": "R68-jj5",
+   "k": 2,
+   "t0": 0.97,
+   "t1": 1.43,
+   "texto": "Hombre con cerebro iluminado en cama, 'Tres' en pantalla",
+   "s": 2.67
+  },
+  {
+   "ref": "R68-jj5",
+   "k": 3,
+   "t0": 1.43,
+   "t1": 1.97,
+   "texto": "Hombre se toca la oreja en un avión.",
+   "s": 2.52
+  },
+  {
+   "ref": "R68-jj5",
+   "k": 4,
+   "t0": 1.97,
+   "t1": 2.5,
+   "texto": "Hombre en uniforme médico frente a imagen abstracta",
+   "s": 1.66
+  },
+  {
+   "ref": "R68-jj5",
+   "k": 5,
+   "t0": 2.5,
+   "t1": 87.72,
+   "texto": "Hombre en uniforme médico hablando en una oficina médica.",
+   "s": 2.59
+  },
+  {
+   "ref": "R68-jj6",
+   "k": 0,
+   "t0": 0.0,
+   "t1": 0.47,
+   "texto": "Hombre habla en un consultorio médico con un modelo de oído en la mesa.",
+   "s": 1.71
+  },
+  {
+   "ref": "R68-jj6",
+   "k": 1,
+   "t0": 0.47,
+   "t1": 2.43,
+   "texto": "Hombre explica anatomía del oído en un laboratorio.",
+   "s": 1.66
+  },
+  {
+   "ref": "R68-jj6",
+   "k": 2,
+   "t0": 2.43,
+   "t1": 4.57,
+   "texto": "Muestra el proceso de aplicación de un parche contra el úlceras en el abdomen.",
+   "s": 1.83
+  },
+  {
+   "ref": "R68-jj6",
+   "k": 3,
+   "t0": 4.57,
+   "t1": 5.13,
+   "texto": "Médico explica sobre el oído en una clínica.",
+   "s": 1.76
+  },
+  {
+   "ref": "R68-jj6",
+   "k": 4,
+   "t0": 5.13,
+   "t1": 6.47,
+   "texto": "Cabeza con zumbido en el oído en un fondo oscuro",
+   "s": 2.92
+  },
+  {
+   "ref": "R68-jj6",
+   "k": 5,
+   "t0": 6.47,
+   "t1": 7.13,
+   "texto": "Médico explica el oído en una clínica.",
+   "s": 1.89
+  },
+  {
+   "ref": "R68-jj6",
+   "k": 6,
+   "t0": 7.13,
+   "t1": 9.03,
+   "texto": "médico explica sobre audición en una clínica",
+   "s": 2.02
+  },
+  {
+   "ref": "R68-jj6",
+   "k": 7,
+   "t0": 9.03,
+   "t1": 11.57,
+   "texto": "médico explica anatomía del oído en un consultorio médico",
+   "s": 2.03
+  },
+  {
+   "ref": "R68-jj6",
+   "k": 8,
+   "t0": 11.57,
+   "t1": 14.1,
+   "texto": "médico explica anatomía en consultorio",
+   "s": 1.9
+  },
+  {
+   "ref": "R68-jj6",
+   "k": 9,
+   "t0": 14.1,
+   "t1": 15.53,
+   "texto": "Hombre examina oído con lupa en consultorio médico.",
+   "s": 2.33
+  },
+  {
+   "ref": "R68-jj6",
+   "k": 10,
+   "t0": 15.53,
+   "t1": 16.97,
+   "texto": "Hombre habla en un escenario con un micrófono en un evento profesional.",
+   "s": 2.47
+  },
+  {
+   "ref": "R68-jj6",
+   "k": 11,
+   "t0": 16.97,
+   "t1": 23.4,
+   "texto": "Hombre habla en un consultorio médico.",
+   "s": 1.56
+  },
+  {
+   "ref": "R68-jj6",
+   "k": 12,
+   "t0": 23.4,
+   "t1": 25.67,
+   "texto": "Médico señala modelo de hueso en consultorio médico.",
+   "s": 2.08
+  },
+  {
+   "ref": "R68-jj6",
+   "k": 13,
+   "t0": 25.67,
+   "t1": 35.93,
+   "texto": "Médico explica patología en consultorio.",
+   "s": 1.82
+  },
+  {
+   "ref": "R68-jj6",
+   "k": 14,
+   "t0": 35.93,
+   "t1": 38.57,
+   "texto": "Hombre habla con médico en consulta médica.",
+   "s": 2.05
+  },
+  {
+   "ref": "R68-jj6",
+   "k": 15,
+   "t0": 38.57,
+   "t1": 150.0,
+   "texto": "médico habla sobre zumbido en el oído en una clínica",
+   "s": 2.17
+  },
+  {
+   "ref": "R68-jj7",
+   "k": 0,
+   "t0": 0.0,
+   "t1": 4.8,
+   "texto": "médico sostiene y muestra un producto para tinnitus en un consultorio médico",
+   "s": 2.05
+  },
+  {
+   "ref": "R68-jj7",
+   "k": 1,
+   "t0": 4.8,
+   "t1": 7.97,
+   "texto": "Persona aplica parche en oreja, con efecto transdérmico.",
+   "s": 2.09
+  },
+  {
+   "ref": "R68-jj7",
+   "k": 2,
+   "t0": 7.97,
+   "t1": 11.13,
+   "texto": "Actúa directamente en el nervio auditivo.",
+   "s": 1.82
+  },
+  {
+   "ref": "R68-jj7",
+   "k": 3,
+   "t0": 11.13,
+   "t1": 14.3,
+   "texto": "Hombre durmiendo en cama con ojos cerrados.",
+   "s": 2.66
+  },
+  {
+   "ref": "R68-jj7",
+   "k": 4,
+   "t0": 14.3,
+   "t1": 18.37,
+   "texto": "Hombre sonríe en un jardín con flores.",
+   "s": 2.43
+  },
+  {
+   "ref": "R68-jj7",
+   "k": 5,
+   "t0": 18.37,
+   "t1": 22.43,
+   "texto": "Hombre sostiene un libro y sonríe en un interior.",
+   "s": 2.23
+  },
+  {
+   "ref": "R68-jj7",
+   "k": 6,
+   "t0": 22.43,
+   "t1": 30.14,
+   "texto": "Botón interactivo en un bosque promociona producto.",
+   "s": 1.58
+  }
+ ],
+ "segundos_total": 222.2,
+ "s_por_fila": 1.74,
+ "info_carga": {
+  "modelo": "Qwen2.5-VL-7B-Instruct Q4_K_M + mmproj f16 (llama.cpp Vulkan)",
+  "tokens_por_imagen": 70,
+  "segundos_carga": 14.1,
+  "comando": "C:\\Users\\user\\AppData\\Local\\Microsoft\\WinGet\\Packages\\ggml.llamacpp_Microsoft.Winget.Source_8wekyb3d8bbwe\\llama-server.exe -m C:\\Users\\user\\.cache\\huggingface\\hub\\models--ggml-org--Qwen2.5-VL-7B-Instruct-GGUF\\snapshots\\508edd0afaa66bb9e9f40587acc2184f02daf1f6\\Qwen2.5-VL-7B-Instruct-Q4_K_M.gguf --mmproj C:\\Users\\user\\.cache\\huggingface\\hub\\models--ggml-org--Qwen2.5-VL-7B-Instruct-GGUF\\snapshots\\508edd0afaa66bb9e9f40587acc2184f02daf1f6\\mmproj-Qwen2.5-VL-7B-Instruct-f16.gguf -ngl 99 -c 6144 -np 1 -fa on --port 8097 --host 127.0.0.1 --no-warmup --image-min-tokens 70 --image-max-tokens 70",
+  "vram_base_mib": 637.0,
+  "vram_pico_mib": 6084.0,
+  "vram_servidor_pico_gb": 5.32,
+  "rss_servidor_pico_gb": 6.15,
+  "ram_libre_min_gb": 0.44
+ }
+}

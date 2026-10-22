@@ -1,0 +1,173 @@
+{
+ "ref": "R68-jj5",
+ "planos": [
+  {
+   "t0": 0.0,
+   "t1": 0.43,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.0,
+    0.574,
+    0.577,
+    1.0
+   ],
+   "tipo_imagen": "persona_muda",
+   "bn": false,
+   "persona": {
+    "mirada": false,
+    "postura": "sentado",
+    "orient": "perfil",
+    "animo": "preocupado"
+   },
+   "actividad": "La mujer toca su sien en una oficina moderna."
+  },
+  {
+   "t0": 0.43,
+   "t1": 0.97,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.0,
+    0.575,
+    0.586,
+    1.0
+   ],
+   "tipo_imagen": "persona_muda",
+   "bn": false,
+   "persona": {
+    "mirada": false,
+    "postura": "de_pie",
+    "orient": "perfil",
+    "animo": "preocupado"
+   },
+   "actividad": "El hombre se toca la oreja en un coche."
+  },
+  {
+   "t0": 0.97,
+   "t1": 1.43,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.0,
+    0.569,
+    0.576,
+    1.0
+   ],
+   "tipo_imagen": "persona_muda",
+   "bn": false,
+   "persona": {
+    "mirada": true,
+    "postura": "sentado",
+    "orient": "frente",
+    "animo": "preocupado"
+   },
+   "actividad": "Los tres cuadros son idénticos.\n\nHombre con cabeza brillante en cama con otras personas."
+  },
+  {
+   "t0": 1.43,
+   "t1": 1.97,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.0,
+    0.569,
+    0.575,
+    1.0
+   ],
+   "tipo_imagen": "persona_muda",
+   "bn": false,
+   "persona": {
+    "mirada": false,
+    "postura": "sentado",
+    "orient": "perfil",
+    "animo": "preocupado"
+   },
+   "actividad": "Hombre se toca la oreja en un avión."
+  },
+  {
+   "t0": 1.97,
+   "t1": 2.5,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "persona_muda",
+   "bn": false,
+   "persona": {
+    "mirada": true,
+    "postura": "sentado",
+    "orient": "frente",
+    "animo": "serio"
+   },
+   "actividad": "Hombre mira cámara frente a fondo rojo abstracto."
+  },
+  {
+   "t0": 2.5,
+   "t1": 87.72,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "habla_a_camara",
+   "bn": false,
+   "persona": {
+    "mirada": true,
+    "postura": "sentado",
+    "orient": "frente",
+    "animo": "serio"
+   },
+   "actividad": "Hombre sonríe en bata médica en consultorio."
+  }
+ ],
+ "transiciones": [],
+ "cortes_falsos_scene": [],
+ "overlays": [],
+ "_meta_banco_c": {
+  "pasos": [
+   "actividad",
+   "formas",
+   "overlays",
+   "persona",
+   "tipo",
+   "trans"
+  ],
+  "trans_detalle": [
+   {
+    "t": 1.67,
+    "origen": "umbral_bajo",
+    "p_mezcla": [
+     0.119,
+     0.107,
+     0.107,
+     0.107,
+     0.085,
+     0.095
+    ]
+   }
+  ],
+  "overlays_detalle": [],
+  "segundos": {
+   "region": 0.7,
+   "frames_tipo": 0.0,
+   "gemma_tipo_bn": 4.1,
+   "frames_persona": 0.0,
+   "gemma_persona": 4.6,
+   "frames_actividad": 0.0,
+   "gemma_actividad": 9.5,
+   "candidatos_transicion": 2.0,
+   "frames_trans": 0.0,
+   "gemma_trans": 6.7,
+   "frames_overlays": 0.0,
+   "gemma_overlays": 0.0,
+   "frames_formas": 0.6,
+   "gemma_formas": 45.0
+  },
+  "segundos_gemma_y_frames": 73.2,
+  "segundos_total_ref": 73.2
+ }
+}

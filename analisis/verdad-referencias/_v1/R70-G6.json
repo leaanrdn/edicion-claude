@@ -1,0 +1,43 @@
+{
+  "ref": "R70-G6",
+  "dur_s": 16.88,
+  "auditado_hasta_s": null,
+  "planos": [
+    {"t0": 0.0, "t1": 2.57, "quien": "broll", "composicion": "full", "costura": null, "caja": null, "medio": "video", "bn": false,
+     "tipo_imagen": "persona", "orientacion": "no_mira_a_camara", "mira_a_camara": false, "apertura": "seco", "salida": "seco",
+     "desc": "doctor de bata blanca en consultorio muestra un parche redondo y un sobre Tinicalm a un paciente de remera amarilla que lo escucha de espaldas/perfil; láminas de oído al fondo"},
+    {"t0": 2.57, "t1": 5.73, "quien": "broll", "composicion": "full", "costura": null, "caja": null, "medio": "video", "bn": false,
+     "tipo_imagen": "persona", "orientacion": "no_mira_a_camara", "mira_a_camara": false, "apertura": "seco", "salida": "seco",
+     "desc": "hombre mayor sentado en un sillón con luz cálida de lámpara, mano en la oreja, mira un parche en la otra mano; sobre Tinicalm sobre la mesa; luego se coloca el parche detrás de la oreja"},
+    {"t0": 5.73, "t1": 9.17, "quien": "broll", "composicion": "full", "costura": null, "caja": null, "medio": "video", "bn": false,
+     "tipo_imagen": "persona", "orientacion": "perfil", "mira_a_camara": false, "apertura": "seco", "salida": "seco",
+     "desc": "pareja mayor durmiendo abrazada en la cama, de noche con luz tenue; el hombre con parche detrás de la oreja; cartel DÍA 30"},
+    {"t0": 9.17, "t1": 16.88, "quien": "placa", "composicion": "full", "costura": null, "caja": null, "medio": "animada", "bn": false,
+     "tipo_imagen": "placa", "apertura": "seco", "salida": "seco",
+     "desc": "endcard de diseño gráfico sobre bosque verde con luz: sobre Tinicalm con parche sobre el musgo; entran título dorado Recupera tu silencio (sube desde abajo y se asienta arriba), lista Garantía de 30 días / Compra 2 unidades y llévate la tercera gratis / Envío gratis, botón Pídelo en Floravance.com y píldora Haz clic en el botón de MÁS INFORMACIÓN con mano que toca (~14,2 s)",
+     "texto_insert": [
+       {"texto": "Recupera tu silencio", "t0": 9.5, "t1": 16.88},
+       {"texto": "Garantía de 30 días", "t0": 11.7, "t1": 16.88},
+       {"texto": "Compra 2 unidades y llévate la tercera gratis", "t0": 12.0, "t1": 16.88},
+       {"texto": "Envío gratis", "t0": 12.7, "t1": 16.88},
+       {"texto": "Pídelo en Floravance.com", "t0": 13.3, "t1": 16.88},
+       {"texto": "Haz clic en el botón de MÁS INFORMACIÓN", "t0": 14.2, "t1": 16.88}
+     ]}
+  ],
+  "transiciones": [],
+  "cortes_falsos_scene": [],
+  "overlays": [
+    {"t0": 0.0, "t1": 5.73, "tipo": "cartel", "texto": "Encontré el secreto para aliviar +5 años de tinnitus", "caja": [0.07, 0.2, 0.93, 0.28]},
+    {"t0": 5.73, "t1": 9.17, "tipo": "cartel", "texto": "DÍA 30", "caja": [0.32, 0.2, 0.68, 0.28]}
+  ],
+  "subtitulo": {"hay": true, "estilo": "caja_blanca_texto_negro", "color_caja": "blanco", "mayusculas": false, "karaoke": false, "y_centro": 0.78, "altura_fija": true,
+                "nota": "sólo se ve en 0-2,57 s («usa estos parches durante tres semanas», caja blanca con texto negro, abajo); después no hay subtítulo hasta el final"},
+  "musica": null,
+  "estructura": {"broll_hasta_s": 9.17, "pct_persona_sola": 0.0, "nota": "sin a-roll: tres clips de persona/escena generados (9,17 s) + endcard animada 7,7 s (46 %)"},
+  "no_determinado": [
+    "Plano 0-2,57: si el doctor habla (la boca se mueve y hay subtítulo sólo ahí); se tomó b-roll (acting con voz en off) porque no mira a cámara y no está solo.",
+    "Si el subtítulo 0-2,57 es de verdad el único o si el resto del VO no se subtituló.",
+    "Tiempos exactos de entrada de cada línea de la endcard (±0,2 s) y de la mano de la píldora.",
+    "Plano 5,73-9,17: si hay movimiento real (video) o casi estático; se anotó video."
+  ]
+}

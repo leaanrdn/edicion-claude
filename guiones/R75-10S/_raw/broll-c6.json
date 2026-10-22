@@ -1,0 +1,172 @@
+[
+  {
+    "id": "c6-P01-HOMBRE-CAJA",
+    "titulo": "hombre con la caja en el pasillo",
+    "para": "c6 [HOOK + DOLOR]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "nanobanana": "ugc, iphone shot. Hombre argentino 45 años, remera azul oscuro, de pie en el pasillo de su casa de día con una caja de cartón lisa bajo el brazo; de perfil, no mira a cámara, tranquilo. no text.",
+    "veo": "Static camera. He walks a few steps along the hallway carrying the box. No dialogue.",
+    "nota": "t13 plano 1 · 0,0-1,9 s · pantalla completa · VIDEO. Placa «LLEGAN» y demás palabras = cartel de edición."
+  },
+  {
+    "id": "c6-P02-DOS-FRASCOS-OSCURO",
+    "titulo": "dos frascos sobre fondo oscuro",
+    "para": "c6 [HOOK + DOLOR]",
+    "org": "madre",
+    "estilo": "PRODUCT",
+    "nanobanana": "Dos frascos de gotero Mentra uno junto al otro sobre una superficie de piedra oscura, foco de luz lateral que marca el borde, fondo negro. Primer plano frontal, los frascos llenan el cuadro.",
+    "veo": "Static camera. Soft light slowly sweeps across the two bottles. No dialogue.",
+    "nota": "t13 plano 2 · 1,9-5,4 s · pantalla completa · VIDEO. Fondo con frascos SIN texto; «PROMO · 2x1» va en edición."
+  },
+  {
+    "id": "c6-P04b-HOMBRE-CAMA",
+    "titulo": "se levanta con el zumbido",
+    "para": "c6 [HOOK + DOLOR]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "nanobanana": "ugc, iphone shot. Hombre argentino 50 años, pijama gris, sentado al borde de la cama de día con luz de ventana, de perfil, se toca la oreja, no mira a cámara, agobiado. no text.",
+    "veo": "Static camera. He presses two fingers behind his ear and frowns slightly. No dialogue.",
+    "nota": "t13 plano 4 (estilo, extra para cubrir el guión) · pantalla completa · VIDEO. ≤ 4 s."
+  },
+  {
+    "id": "c6-P07b-MUJER-OREJA-COCINA",
+    "titulo": "mano en la oreja en la cocina",
+    "para": "c6 [HOOK + DOLOR]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "nanobanana": "ugc, iphone shot. Mujer argentina 50 años, buzo gris, de pie en la cocina de día junto a la ventana, de perfil, con una mano en la oreja, no mira a cámara, agobiada. no text.",
+    "veo": "Static camera. She lowers her hand from her ear and sighs. No dialogue.",
+    "nota": "t13 plano 7 (estilo, extra para cubrir el guión) · pantalla completa · VIDEO. ≤ 4 s."
+  },
+  {
+    "id": "c6-P03-MANOS-DOS-FRASCOS",
+    "titulo": "dos frascos en las manos",
+    "para": "c6 [SEMILLA DE CONSECUENCIA + PRODUCTO]",
+    "org": "madre",
+    "estilo": "PRODUCT",
+    "nanobanana": "ugc, iphone shot. Close-up manos de hombre sentado a una mesa de madera, sostienen un frasco de gotero Mentra y otro igual apoyado al lado; no mira a cámara, sólo las manos en cuadro.",
+    "veo": "Static camera. The hands lift the first bottle slightly and set it down. No dialogue.",
+    "nota": "t13 plano 3 · 5,4-7,7 s · pantalla completa · VIDEO."
+  },
+  {
+    "id": "c6-P03b-MANOS-SEGUNDO-REGALO",
+    "titulo": "el segundo va de regalo",
+    "para": "c6 [SEMILLA DE CONSECUENCIA + PRODUCTO]",
+    "org": "madre",
+    "estilo": "PRODUCT",
+    "nanobanana": "ugc, iphone shot. Close-up manos de mujer de pie en la mesada de la cocina, apoyan un segundo frasco de gotero Mentra junto al primero; no mira a cámara, sólo las manos en cuadro.",
+    "veo": "Static camera. One hand places the second bottle next to the first. No dialogue.",
+    "nota": "t13 plano 3 · 7,7-10,0 s · pantalla completa · VIDEO."
+  },
+  {
+    "id": "c6-P04-HOMBRE-PRIMER-FRASCO",
+    "titulo": "el primero, tu primer mes",
+    "para": "c6 [SEMILLA DE CONSECUENCIA + PRODUCTO]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "nanobanana": "ugc, iphone shot. Hombre argentino 50 años, camisa a cuadros, de pie junto a la mesada de la cocina de día, de perfil, mira el frasco de gotero Mentra en su mano, no mira a cámara, tranquilo.",
+    "veo": "Static camera. He turns the bottle slowly in his hand, calm. No dialogue.",
+    "nota": "t13 plano 4 · 10,0-12,13 s · pantalla completa · VIDEO."
+  },
+  {
+    "id": "c6-P05-TECHO-CALMA",
+    "titulo": "el techo en calma",
+    "para": "c6 [SEMILLA DE CONSECUENCIA + PRODUCTO]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "nanobanana": "ugc, iphone shot. Techo blanco liso de un living con cornisa y luz suave de ventana, contrapicado desde abajo mirando hacia arriba, ambiente en calma. Nadie en cuadro. no text.",
+    "veo": "Static camera. The window light shifts very gently across the ceiling. No dialogue.",
+    "nota": "t13 plano 5 · 12,13-15,3 s · pantalla completa · VIDEO. Sin persona."
+  },
+  {
+    "id": "c6-P08-FRASCO-MESADA",
+    "titulo": "el segundo frasco en la mesada",
+    "para": "c6 [PRODUCTO]",
+    "org": "madre",
+    "estilo": "PRODUCT",
+    "nanobanana": "Frasco de gotero Mentra solo sobre una mesada de mármol claro de día, luz de ventana, pared de azulejos desenfocada atrás; primer plano frontal, el frasco llena medio cuadro.",
+    "veo": "Static camera. Soft daylight moves slowly over the bottle. No dialogue.",
+    "nota": "t13 plano 8 · 21,43-24,4 s · pantalla completa · VIDEO."
+  },
+  {
+    "id": "c6-P06-SUBLINGUAL-3D",
+    "titulo": "gotas debajo de la lengua (3D)",
+    "para": "c6 [PRODUCTO]",
+    "org": "madre",
+    "estilo": "3D DIGITAL",
+    "nanobanana": "Render 3d de la boca en corte, gotas de líquido rosa que caen debajo de la lengua y se absorben en los vasos de la zona, fondo oscuro con brillo dorado. no text.",
+    "veo": "Slow push-in. Pink drops fall under the tongue and are absorbed. No dialogue.",
+    "nota": "t13 plano 6 · 15,3-18,37 s · pantalla completa · VIDEO. La pipeta NUNCA a la boca: 3D sublingual, o DEL BANCO sublingual/."
+  },
+  {
+    "id": "c6-P03c-MANOS-FRASCO-TAZA",
+    "titulo": "frasco y taza a la mañana",
+    "para": "c6 [PRODUCTO]",
+    "org": "madre",
+    "estilo": "PRODUCT",
+    "nanobanana": "ugc, iphone shot. Close-up manos de hombre de pie en la mesada de la cocina de mañana sostienen un frasco de gotero Mentra junto a una taza de café; no mira a cámara, sólo las manos en cuadro.",
+    "veo": "Static camera. One hand sets the bottle down beside the cup. No dialogue.",
+    "nota": "t13 plano 3 (estilo, extra para cubrir el guión) · pantalla completa · VIDEO. ≤ 4 s."
+  },
+  {
+    "id": "c6-P02b-DOS-FRASCOS-CENITAL",
+    "titulo": "dos frascos desde arriba",
+    "para": "c6 [PRODUCTO + PRUEBA SOCIAL + OFERTA]",
+    "org": "madre",
+    "estilo": "PRODUCT",
+    "nanobanana": "Dos frascos de gotero Mentra sobre una mesa de madera clara en plano cenital, junto a una libreta cerrada, luz de día de ventana; los frascos llenan medio cuadro.",
+    "veo": "Static camera. Gentle daylight shifts over the table. No dialogue.",
+    "nota": "t13 plano 2 (estilo, extra para cubrir el guión) · pantalla completa · VIDEO. ≤ 4 s."
+  },
+  {
+    "id": "c6-P01b-CAJAS-APILADAS",
+    "titulo": "cajas de envío apiladas",
+    "para": "c6 [PRODUCTO + PRUEBA SOCIAL + OFERTA]",
+    "org": "madre",
+    "estilo": "PRODUCT",
+    "nanobanana": "Pila de cajas de cartón lisas selladas con cinta, apiladas en el pasillo de un depósito de día con luz de ventana, plano general frontal. Nadie en cuadro. no text.",
+    "veo": "Static camera. Dust floats slowly in the window light over the stacked boxes. No dialogue.",
+    "nota": "t13 plano 1 (estilo, extra para cubrir el guión) · pantalla completa · VIDEO. Sin persona. ≤ 4 s."
+  },
+  {
+    "id": "c6-P09-HOMBRE-SILLON",
+    "titulo": "el mismo pitido mañana",
+    "para": "c6 [PRODUCTO + PRUEBA SOCIAL + OFERTA]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "nanobanana": "ugc, iphone shot. Hombre argentino 55 años, suéter gris, sentado en el sillón del living de día, de perfil, mano en la oreja, no mira a cámara, resignado. no text.",
+    "veo": "Static camera. He keeps his hand on his ear and looks down, resigned. No dialogue.",
+    "nota": "t13 plano 9 · 24,4-26,47 s · pantalla completa · VIDEO."
+  },
+  {
+    "id": "c6-P01c-MANOS-RECIBEN-CAJA",
+    "titulo": "reciben la caja en la puerta",
+    "para": "c6 [OFERTA]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "nanobanana": "ugc, iphone shot. Close-up manos de mujer de pie en la puerta de su casa reciben una caja de cartón lisa que otra mano entrega; no mira a cámara, sólo las manos en cuadro. no text.",
+    "veo": "Static camera. The hands take the box from the other hand. No dialogue.",
+    "nota": "t13 plano 1 (estilo, extra para cubrir el guión) · pantalla completa · VIDEO. ≤ 4 s."
+  },
+  {
+    "id": "c6-P03d-MANOS-ABREN-CAJA",
+    "titulo": "se abre la caja: dos frascos",
+    "para": "c6 [OFERTA]",
+    "org": "madre",
+    "estilo": "PRODUCT",
+    "nanobanana": "ugc, iphone shot. Close-up manos de hombre sentado a la mesa del comedor abren una caja de cartón y dentro hay dos frascos de gotero Mentra; no mira a cámara, sólo las manos en cuadro.",
+    "veo": "Static camera. The hands open the flaps of the box and reveal the two bottles. No dialogue.",
+    "nota": "t13 plano 3 (estilo, extra para cubrir el guión) · pantalla completa · VIDEO. ≤ 4 s."
+  },
+  {
+    "id": "c6-P10-ENDCARD",
+    "titulo": "endcard",
+    "para": "c6 [OFERTA]",
+    "org": "madre",
+    "estilo": "PRODUCT",
+    "nanobanana": "ENDCARD RECICLADA (no se genera)",
+    "veo": "",
+    "nota": "t13 plano 10 · 26,47-28,68 s · pantalla completa · ENDCARD RECICLADA: placa Mentra ya hecha (R68/ad7/animar_endcard_*.mp4 o R68/ad4/Placa_publicitaria_*.mp4)."
+  }
+]

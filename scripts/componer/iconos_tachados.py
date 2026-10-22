@@ -1,0 +1,150 @@
+#!/usr/bin/env python
+"""iconos_tachados.py — ÍCONOS planos (sin texto) que entran de a uno (pop) y a los ~0,3 s se TACHAN con una X roja
+que se dibuja; quedan hasta el final del video. Video -> video (audio copiado). Sin dependencias raras: Pillow + ffmpeg.
+
+  python scripts/componer/iconos_tachados.py --video final.mp4 --out-video final_txt.mp4 \
+      --items "audifono@2.68,parlante@3.58,pastillas@4.66" [--y 250] [--size 180] [--gap 40] [--x0 N] [--cruz-delay 0.3]
+
+Íconos: audifono (retroauricular, para sordera) · parlante (ruido blanco) · pastillas (caja de pastillas).
+Zona: fila centrada en X, arriba (y 230-460 suele estar libre sobre la cabeza: medir con espacio_libre.py).
+Se usa como paso manual entre `--hasta subs` y `--desde fx` (editar.py toma final_txt.mp4 si existe). H40 ad10 (17-10).
+"""
+import argparse, json, subprocess, sys, math
+from PIL import Image, ImageDraw, ImageFilter
+
+NAVY = (30, 41, 59, 255); BLUE = (59, 130, 246, 255); ORANGE = (249, 115, 22, 255)
+RED = (225, 29, 29, 255); WHITE = (255, 255, 255, 255)
+SS = 4
+
+
+def ease_pop(p):  # 0..1 -> escala con rebote corto
+    if p <= 0: return 0.0
+    if p >= 1: return 1.0
+    return 1 + 2.2 * (p - 1) ** 3 + 1.2 * (p - 1) ** 2 if p > 0 else 0.0
+
+
+def icono(nombre, S):
+    """Dibuja el ícono en un lienzo S*S (RGBA, fondo transparente) a SS× y devuelve la imagen a S×S."""
+    N = S * SS
+    im = Image.new("RGBA", (N, N), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    u = N / 100.0
+    P = lambda *a: [v * u for v in a]
+    if nombre == "audifono":
+        d.arc(P(22, 14, 82, 86), start=170, end=395, fill=NAVY, width=int(15 * u))
+        d.ellipse(P(63, 63, 83, 85), fill=NAVY)           # cuerpo/pila
+        d.ellipse(P(63, 63, 73, 73), fill=BLUE)
+        d.line(P(26, 50, 24, 70), fill=ORANGE, width=int(4.5 * u))   # tubito
+        d.ellipse(P(16, 69, 32, 85), fill=ORANGE)         # molde
+    elif nombre == "parlante":
+        d.rounded_rectangle(P(10, 38, 34, 62), radius=3 * u, fill=NAVY)
+        d.polygon(P(32, 38, 56, 20, 56, 80, 32, 62), fill=NAVY)
+        for r, w in ((14, 5), (25, 5), (36, 5)):
+            d.arc(P(56 - r, 50 - r, 56 + r, 50 + r), start=-42, end=42, fill=BLUE, width=int(w * u))
+    elif nombre == "pastillas":
+        d.rounded_rectangle(P(14, 40, 86, 84), radius=6 * u, fill=NAVY)
+        d.rounded_rectangle(P(10, 30, 90, 48), radius=6 * u, fill=BLUE)
+        d.rectangle(P(44, 56, 56, 74), fill=WHITE); d.rectangle(P(38, 62, 62, 68), fill=WHITE)   # cruz de farmacia
+        cap = Image.new("RGBA", (N, N), (0, 0, 0, 0)); c = ImageDraw.Draw(cap)
+        c.rounded_rectangle(P(52, 8, 90, 24), radius=8 * u, fill=ORANGE)
+        c.rectangle(P(71, 8, 90, 24), fill=WHITE); c.rounded_rectangle(P(71, 8, 90, 24), radius=8 * u, fill=WHITE)
+        c.rectangle(P(71, 8, 76, 24), fill=WHITE); c.rounded_rectangle(P(52, 8, 90, 24), radius=8 * u, outline=NAVY, width=int(1.5 * u))
+        cap = cap.rotate(-28, center=(71 * u, 16 * u), resample=Image.BICUBIC)
+        im = Image.alpha_composite(im, cap)
+    elif nombre == "consulta":   # carpeta/portapapeles de consulta médica con cruz (20-10, H59 ad2)
+        d.rounded_rectangle(P(18, 14, 82, 90), radius=6 * u, fill=NAVY)
+        d.rounded_rectangle(P(24, 24, 76, 84), radius=3 * u, fill=WHITE)
+        d.rounded_rectangle(P(36, 8, 64, 24), radius=4 * u, fill=ORANGE)
+        d.rectangle(P(45, 36, 55, 66), fill=BLUE); d.rectangle(P(35, 46, 65, 56), fill=BLUE)   # cruz médica
+        d.line(P(32, 74, 68, 74), fill=NAVY, width=int(3 * u))
+    else:
+        raise SystemExit(f"ícono desconocido: {nombre}")
+    return im.resize((S, S), Image.LANCZOS)
+
+
+def tile(nombre, S):
+    """Tarjeta blanca redondeada con sombra + ícono."""
+    pad = int(S * 0.12)
+    T = Image.new("RGBA", (S + 2 * pad, S + 2 * pad), (0, 0, 0, 0))
+    sh = Image.new("RGBA", T.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle(
+        [pad, pad + 6, pad + S, pad + S + 6], radius=int(S * 0.2), fill=(0, 0, 0, 120))
+    T = Image.alpha_composite(T, sh.filter(ImageFilter.GaussianBlur(8)))
+    ImageDraw.Draw(T).rounded_rectangle([pad, pad, pad + S, pad + S], radius=int(S * 0.2), fill=(255, 255, 255, 245))
+    ic = icono(nombre, int(S * 0.78))
+    T.alpha_composite(ic, (pad + (S - ic.width) // 2, pad + (S - ic.height) // 2))
+    return T, pad
+
+
+def cruz(S, p1, p2):
+    """X roja sobre la tarjeta S×S: trazo 1 (\\) hasta p1, trazo 2 (/) hasta p2."""
+    N = S * SS; im = Image.new("RGBA", (N, N), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    a, b = 0.17 * N, 0.83 * N; w = int(0.11 * N)
+    for (x0, y0, x1, y1), p in (((a, a, b, b), p1), ((b, a, a, b), p2)):
+        if p <= 0: continue
+        xe, ye = x0 + (x1 - x0) * p, y0 + (y1 - y0) * p
+        d.line([x0, y0, xe, ye], fill=RED, width=w)
+        for (cx, cy) in ((x0, y0), (xe, ye)):
+            d.ellipse([cx - w / 2, cy - w / 2, cx + w / 2, cy + w / 2], fill=RED)
+    return im.resize((S, S), Image.LANCZOS)
+
+
+def sonda(video):
+    j = json.loads(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                                   "stream=width,height,r_frame_rate:format=duration", "-of", "json", video],
+                                  capture_output=True, text=True).stdout)
+    s = j["streams"][0]; a, b = s["r_frame_rate"].split("/")
+    return int(s["width"]), int(s["height"]), float(a) / float(b), float(j["format"]["duration"])
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--video", required=True); ap.add_argument("--out-video", required=True)
+    ap.add_argument("--items", required=True, help="nombre@t,nombre@t,…")
+    ap.add_argument("--y", type=int, default=250); ap.add_argument("--size", type=int, default=180)
+    ap.add_argument("--gap", type=int, default=40); ap.add_argument("--x0", type=int, default=None)
+    ap.add_argument("--cruz-delay", type=float, default=0.3); ap.add_argument("--pop", type=float, default=0.2)
+    ap.add_argument("--hasta", type=float, default=None, help="s en que los íconos se van (default: quedan hasta el final)")
+    a = ap.parse_args()
+    W, H, fps, dur = sonda(a.video)
+    items = [(n.split("@")[0], float(n.split("@")[1])) for n in a.items.split(",")]
+    S, gap = a.size, a.gap
+    tiles = {n: tile(n, S) for n, _ in items}
+    pad = tiles[items[0][0]][1]
+    tot = len(items) * S + (len(items) - 1) * gap
+    x0 = a.x0 if a.x0 is not None else (W - tot) // 2
+    rx, ry = x0 - pad - 20, a.y - pad - 20          # región recortada (margen para el rebote)
+    rw, rh = tot + 2 * pad + 40, S + 2 * pad + 40
+    rw += rw % 2; rh += rh % 2
+    cache = {}
+    def cruz_c(p1, p2):
+        k = (round(p1, 2), round(p2, 2))
+        if k not in cache: cache[k] = cruz(S, *k)
+        return cache[k]
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", a.video, "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{rw}x{rh}",
+           "-r", f"{fps}", "-i", "-", "-filter_complex", f"[0:v][1:v]overlay={rx}:{ry}:format=auto:eof_action=pass:shortest=1[v]",
+           "-map", "[v]", "-map", "0:a?", "-c:v", "libx264", "-crf", "12", "-preset", "fast", "-pix_fmt", "yuv420p",
+           "-c:a", "copy", "-movflags", "+faststart", a.out_video]
+    pr = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    nf = int(math.ceil(dur * fps)) + 2
+    for f in range(nf):
+        t = f / fps
+        fr = Image.new("RGBA", (rw, rh), (0, 0, 0, 0))
+        for i, (n, t0) in enumerate(items):
+            if a.hasta is not None and t >= a.hasta: break
+            if t < t0: continue
+            T, _ = tiles[n]
+            sc = ease_pop((t - t0) / a.pop)
+            if sc <= 0.02: continue
+            ex = x0 + i * (S + gap) - pad - rx
+            ey = a.y - pad - ry
+            Ts = T if abs(sc - 1) < 1e-3 else T.resize((max(2, int(T.width * sc)), max(2, int(T.height * sc))), Image.BICUBIC)
+            fr.alpha_composite(Ts, (ex + (T.width - Ts.width) // 2, ey + (T.height - Ts.height) // 2))
+            p1 = min(1, max(0, (t - t0 - a.cruz_delay) / 0.12)); p2 = min(1, max(0, (t - t0 - a.cruz_delay - 0.1) / 0.12))
+            if p1 > 0:
+                fr.alpha_composite(cruz_c(p1, p2), (ex + pad, ey + pad))
+        pr.stdin.write(fr.tobytes())
+    pr.stdin.close()
+    sys.exit(pr.wait())
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,60 @@
+{
+ "clasif": [
+  {
+   "t0": 0.0,
+   "t1": 4.07,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "cambia 0.12: otro plano entero",
+   "_hablando": true,
+   "_combo": 0.9615427106618881
+  },
+  {
+   "t0": 4.07,
+   "t1": 6.0,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "cambia 0.10: otro plano entero",
+   "_hablando": true,
+   "_combo": 0.9478836506605148
+  },
+  {
+   "t0": 6.0,
+   "t1": 8.97,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "cambia 0.49: otro plano entero",
+   "_hablando": false,
+   "_combo": 0.11692998604848981
+  },
+  {
+   "t0": 8.97,
+   "t1": 11.1,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "cambia 0.13: otro plano entero",
+   "_hablando": true,
+   "_combo": 1.2281100302934647
+  },
+  {
+   "t0": 11.1,
+   "t1": 15.182993,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "cambia 0.31: otro plano entero",
+   "_hablando": true,
+   "_combo": 0.8369316309690475
+  }
+ ],
+ "n_planos": 5
+}

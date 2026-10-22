@@ -1,0 +1,139 @@
+{
+ "planos": [
+  {
+   "t0": 0.0,
+   "t1": 0.5,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.02,
+    0.55,
+    0.46,
+    1.0
+   ],
+   "medio": "foto",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Mujer en oficina con dolor de oído y médico recortado en PIP."
+  },
+  {
+   "t0": 0.5,
+   "t1": 1.0,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.02,
+    0.55,
+    0.46,
+    1.0
+   ],
+   "medio": "foto",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Hombre con dolor lumbar junto a un auto y médico en PIP."
+  },
+  {
+   "t0": 1.0,
+   "t1": 1.5,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.02,
+    0.55,
+    0.46,
+    1.0
+   ],
+   "medio": "foto",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Hombre con dolor de cabeza al borde de la cama y médico en PIP."
+  },
+  {
+   "t0": 1.5,
+   "t1": 2.0,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.02,
+    0.55,
+    0.46,
+    1.0
+   ],
+   "medio": "foto",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Hombre en avión con dolor en el oído y médico en PIP."
+  },
+  {
+   "t0": 2.0,
+   "t1": 2.5,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.02,
+    0.55,
+    0.46,
+    1.0
+   ],
+   "medio": "foto",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Ilustración 3D de cóclea inflamada y médico en PIP."
+  },
+  {
+   "t0": 2.5,
+   "t1": 87.72,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "Médico con ambo azul en consultorio hablando a cámara."
+  }
+ ],
+ "transiciones": [],
+ "overlays": [],
+ "subtitulo": {
+  "hay": true,
+  "estilo": "blanco_sin_caja",
+  "color_caja": null,
+  "mayusculas": false,
+  "karaoke": false,
+  "y_centro": 0.69,
+  "altura_fija": true
+ },
+ "estructura": {
+  "broll_hasta_s": 2.5,
+  "pct_persona_sola": 0.97
+ },
+ "musica": null,
+ "cortes_falsos_scene": [],
+ "ref": "R68-jj5",
+ "dur_s": 87.72,
+ "auditado_hasta_s": null,
+ "no_determinado": [],
+ "_meta": {
+  "modelo": "gemini-3.8-flash",
+  "clave": 1,
+  "seg_llamada": 34.3,
+  "llamadas": 1,
+  "cache": false,
+  "errores_validacion": [],
+  "marcas_scene": 5,
+  "racimos": [
+   [
+    0.43,
+    2.5,
+    5
+   ]
+  ],
+  "prompt_hash": "a3fd975117"
+ }
+}

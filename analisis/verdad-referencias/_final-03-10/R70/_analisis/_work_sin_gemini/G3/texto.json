@@ -1,0 +1,216 @@
+{
+ "subtitulo": {
+  "hay": false,
+  "estilo": null,
+  "color_caja": null,
+  "mayusculas": null,
+  "karaoke": null,
+  "y_centro": null,
+  "altura_fija": null,
+  "fuente_pos": "clasificar_texto",
+  "_motivo": "sin voz real: todo texto quemado es cartel"
+ },
+ "overlays": [
+  {
+   "t0": 0.0,
+   "t1": 3.75,
+   "texto": "PoV:Zumbidos constanteduranteelvuelo",
+   "caja": [
+    0.082,
+    0.243,
+    0.906,
+    0.311
+   ],
+   "clase": "cartel",
+   "h_letra": 0.0318,
+   "contraste": 245.0,
+   "_voz": 0.0,
+   "_n_obs": 8,
+   "fuente": "clasificar_texto",
+   "tipo": "cartel",
+   "estilo": {
+    "estilo": "blanco_sin_caja",
+    "color_caja": null,
+    "mayusculas": false,
+    "karaoke": false,
+    "contorno": null,
+    "color_anillo": "amarillo",
+    "posicion": {
+     "x_centro": 0.494,
+     "y_centro": 0.277
+    }
+   }
+  },
+  {
+   "t0": 3.75,
+   "t1": 7.75,
+   "texto": "Por eso siempre viajo con estos parches Tinicalm de floravance",
+   "caja": [
+    0.049,
+    0.192,
+    0.953,
+    0.258
+   ],
+   "clase": "cartel",
+   "h_letra": 0.0338,
+   "contraste": 236.0,
+   "_voz": 0.0,
+   "_n_obs": 8,
+   "fuente": "clasificar_texto",
+   "tipo": "cartel",
+   "estilo": {
+    "estilo": "blanco_contorno_sin_caja",
+    "color_caja": null,
+    "mayusculas": false,
+    "karaoke": false,
+    "contorno": 0.75,
+    "color_anillo": "naranja",
+    "posicion": {
+     "x_centro": 0.501,
+     "y_centro": 0.225
+    }
+   }
+  },
+  {
+   "t0": 3.75,
+   "t1": 7.75,
+   "texto": "Ayudan a liberar la presi6n y calmar elsistemanervioso.",
+   "caja": [
+    0.019,
+    0.51,
+    0.966,
+    0.57
+   ],
+   "clase": "cartel",
+   "h_letra": 0.0292,
+   "contraste": 233.0,
+   "_voz": 0.0,
+   "_n_obs": 8,
+   "fuente": "clasificar_texto",
+   "tipo": "cartel",
+   "estilo": {
+    "estilo": "blanco_contorno_sin_caja",
+    "color_caja": null,
+    "mayusculas": false,
+    "karaoke": false,
+    "contorno": 0.82,
+    "color_anillo": "amarillo",
+    "posicion": {
+     "x_centro": 0.492,
+     "y_centro": 0.54
+    }
+   }
+  },
+  {
+   "t0": 7.75,
+   "t1": 9.75,
+   "texto": "Pulsa el boton de mas informacion",
+   "caja": [
+    0.172,
+    0.194,
+    0.761,
+    0.267
+   ],
+   "clase": "cartel",
+   "h_letra": 0.0367,
+   "contraste": 241.0,
+   "_voz": 0.0,
+   "_n_obs": 4,
+   "fuente": "clasificar_texto",
+   "tipo": "cartel",
+   "estilo": {
+    "estilo": "blanco_sin_caja",
+    "color_caja": null,
+    "mayusculas": false,
+    "karaoke": false,
+    "contorno": null,
+    "color_anillo": "amarillo",
+    "posicion": {
+     "x_centro": 0.467,
+     "y_centro": 0.231
+    }
+   }
+  }
+ ],
+ "texto_insert": [],
+ "texto_placa": [],
+ "texto_imagen": [],
+ "_voz": {
+  "hay": false,
+  "palabras_distintas": 0,
+  "min": 8
+ },
+ "_paso_ocr": 0.5,
+ "_tracks": [
+  {
+   "t0": 0.0,
+   "t1": 3.75,
+   "texto": "PoV:Zumbidos constanteduranteelvuelo",
+   "caja": [
+    0.082,
+    0.243,
+    0.906,
+    0.311
+   ],
+   "h": 0.03180000000000001,
+   "voz": 0.0,
+   "mov": 0.001,
+   "presencia": 1.0,
+   "n_cuadro": 1,
+   "n": 8
+  },
+  {
+   "t0": 3.75,
+   "t1": 7.75,
+   "texto": "Por eso siempre viajo con estos parches Tinicalm de floravance",
+   "caja": [
+    0.049,
+    0.192,
+    0.953,
+    0.258
+   ],
+   "h": 0.03379999999999998,
+   "voz": 0.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 2,
+   "n": 8
+  },
+  {
+   "t0": 3.75,
+   "t1": 7.75,
+   "texto": "Ayudan a liberar la presi6n y calmar elsistemanervioso.",
+   "caja": [
+    0.019,
+    0.51,
+    0.966,
+    0.57
+   ],
+   "h": 0.029200000000000004,
+   "voz": 0.0,
+   "mov": 0.001,
+   "presencia": 1.0,
+   "n_cuadro": 2,
+   "n": 8
+  },
+  {
+   "t0": 7.75,
+   "t1": 9.75,
+   "texto": "Pulsa el boton de mas informacion",
+   "caja": [
+    0.172,
+    0.194,
+    0.761,
+    0.267
+   ],
+   "h": 0.036699999999999997,
+   "voz": 0.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 1,
+   "n": 4
+  }
+ ],
+ "_sub_tracks": [],
+ "_ocr_fuente": "ocr_denso nuevo"
+}

@@ -1,0 +1,1247 @@
+{
+ "subtitulo": {
+  "hay": true,
+  "estilo": "caja_blanca_texto_negro",
+  "color_caja": "blanco",
+  "mayusculas": false,
+  "karaoke": false,
+  "y_centro": 0.222,
+  "altura_fija": true,
+  "h_letra": 0.0229,
+  "n_obs": 8,
+  "tramos": [
+   {
+    "t0": 0.25,
+    "t1": 4.25,
+    "y": 0.782
+   }
+  ],
+  "fuente_pos": "eventos_video",
+  "_y_voz": 0.782,
+  "_fija_voz": true,
+  "_n_textos": 2,
+  "_estilo_medidas": {
+   "origen": "subtitulo_voz",
+   "n_muestras": 8,
+   "medidas": {
+    "caja_frac": 1.0,
+    "sat_frac": 0.018,
+    "sat_presente": 0.0,
+    "mov_x_sat": 0.005,
+    "color_consistente": false,
+    "hue_med": null,
+    "hue_sd": null,
+    "contorno_cerca_oscuro": null,
+    "n_contorno": 0,
+    "prop_mayus": 0.0,
+    "color_sat": "naranja",
+    "color_anillo": "blanco"
+   }
+  }
+ },
+ "overlays": [
+  {
+   "t0": 0.0,
+   "t1": 4.25,
+   "texto": "SITIENESTINNITUS MIRA ESTO...",
+   "caja": [
+    0.109,
+    0.182,
+    0.885,
+    0.263
+   ],
+   "clase": "cartel",
+   "h_letra": 0.0386,
+   "contraste": 253.0,
+   "_voz": 0.21,
+   "_n_obs": 10,
+   "fuente": "clasificar_texto",
+   "tipo": "cartel",
+   "estilo": {
+    "estilo": "blanco_contorno_sin_caja",
+    "color_caja": null,
+    "mayusculas": true,
+    "karaoke": false,
+    "contorno": 0.88,
+    "color_anillo": "azul",
+    "posicion": {
+     "x_centro": 0.497,
+     "y_centro": 0.223
+    }
+   }
+  },
+  {
+   "t0": 7.25,
+   "t1": 10.75,
+   "texto": "Te imaginas noches mas tranquilas? - Sin pitidos - Sin Zumbidos - Simplemente CALMA",
+   "caja": [
+    0.17,
+    0.132,
+    0.828,
+    0.382
+   ],
+   "clase": "cartel",
+   "h_letra": 0.0448,
+   "contraste": 253.0,
+   "_voz": 0.0,
+   "_n_obs": 8,
+   "fuente": "clasificar_texto",
+   "tipo": "cartel",
+   "dudoso": true,
+   "_dudas": [
+    "¿texto de la imagen? texto vertical/girado (ancho por letra / alto 0.22 < 0.3): impreso en un objeto que gira con él (etiqueta de caja)",
+    "letra del subtítulo y Whisper sin palabras alrededor (¿subtítulo de una voz no transcripta?)"
+   ],
+   "estilo": {
+    "estilo": "blanco_contorno_sin_caja",
+    "color_caja": null,
+    "mayusculas": false,
+    "karaoke": false,
+    "contorno": 0.91,
+    "color_anillo": "naranja",
+    "posicion": {
+     "x_centro": 0.499,
+     "y_centro": 0.257
+    }
+   }
+  }
+ ],
+ "texto_insert": [],
+ "texto_placa": [
+  {
+   "t0": 10.75,
+   "t1": 14.95,
+   "texto": "Tinicalm",
+   "caja": [
+    0.365,
+    0.535,
+    0.643,
+    0.588
+   ],
+   "clase": "placa",
+   "h_letra": 0.0542,
+   "contraste": 176.0,
+   "_voz": 0.0,
+   "_n_obs": 9,
+   "fuente": "clasificar_texto",
+   "_plano": [
+    10.87,
+    18.57
+   ]
+  },
+  {
+   "t0": 10.75,
+   "t1": 14.95,
+   "texto": "byFloravance",
+   "caja": [
+    0.502,
+    0.58,
+    0.637,
+    0.598
+   ],
+   "clase": "placa",
+   "h_letra": 0.0177,
+   "contraste": 99.0,
+   "_voz": 0.0,
+   "_n_obs": 9,
+   "fuente": "clasificar_texto",
+   "_plano": [
+    10.87,
+    18.57
+   ]
+  },
+  {
+   "t0": 10.75,
+   "t1": 14.95,
+   "texto": "Perdida Auditiva",
+   "caja": [
+    0.487,
+    0.761,
+    0.554,
+    0.783
+   ],
+   "clase": "placa",
+   "h_letra": 0.012,
+   "contraste": 53.0,
+   "_voz": 0.0,
+   "_n_obs": 9,
+   "fuente": "clasificar_texto",
+   "_plano": [
+    10.87,
+    18.57
+   ]
+  },
+  {
+   "t0": 10.75,
+   "t1": 14.95,
+   "texto": "Efectivo ySeguro",
+   "caja": [
+    0.368,
+    0.763,
+    0.441,
+    0.788
+   ],
+   "clase": "placa",
+   "h_letra": 0.012,
+   "contraste": 52.0,
+   "_voz": 0.0,
+   "_n_obs": 9,
+   "fuente": "clasificar_texto",
+   "_plano": [
+    10.87,
+    18.57
+   ]
+  },
+  {
+   "t0": 11.25,
+   "t1": 11.75,
+   "texto": "Roriinora",
+   "caja": [
+    0.048,
+    0.342,
+    0.972,
+    0.521
+   ],
+   "clase": "placa",
+   "h_letra": 0.1791,
+   "contraste": 195.0,
+   "_voz": 0.0,
+   "_n_obs": 1,
+   "fuente": "clasificar_texto",
+   "_plano": [
+    10.87,
+    18.57
+   ]
+  },
+  {
+   "t0": 11.75,
+   "t1": 12.75,
+   "texto": "Recupera",
+   "caja": [
+    0.028,
+    0.207,
+    0.991,
+    0.432
+   ],
+   "clase": "placa",
+   "h_letra": 0.225,
+   "contraste": 186.5,
+   "_voz": 0.0,
+   "_n_obs": 2,
+   "fuente": "clasificar_texto",
+   "_plano": [
+    10.87,
+    18.57
+   ]
+  },
+  {
+   "t0": 11.75,
+   "t1": 12.75,
+   "texto": "silencio tu",
+   "caja": [
+    0.062,
+    0.385,
+    0.979,
+    0.533
+   ],
+   "clase": "placa",
+   "h_letra": 0.1416,
+   "contraste": 178.0,
+   "_voz": 0.0,
+   "_n_obs": 2,
+   "fuente": "clasificar_texto",
+   "_plano": [
+    10.87,
+    18.57
+   ]
+  },
+  {
+   "t0": 12.75,
+   "t1": 15.25,
+   "texto": "Recupera silencio",
+   "caja": [
+    0.11,
+    0.204,
+    0.931,
+    0.504
+   ],
+   "clase": "placa",
+   "h_letra": 0.17,
+   "contraste": 176.0,
+   "_voz": 0.0,
+   "_n_obs": 6,
+   "fuente": "clasificar_texto",
+   "_plano": [
+    10.87,
+    18.57
+   ]
+  },
+  {
+   "t0": 13.25,
+   "t1": 13.75,
+   "texto": "Garantia de 30 dias",
+   "caja": [
+    0.356,
+    0.81,
+    0.728,
+    0.837
+   ],
+   "clase": "placa",
+   "h_letra": 0.0261,
+   "contraste": 182.0,
+   "_voz": 0.0,
+   "_n_obs": 1,
+   "fuente": "clasificar_texto",
+   "_plano": [
+    10.87,
+    18.57
+   ]
+  },
+  {
+   "t0": 13.75,
+   "t1": 14.95,
+   "texto": "Garantia de 30 dias Compra 2unidades y llevatela tercera gratis",
+   "caja": [
+    0.352,
+    0.811,
+    0.778,
+    0.912
+   ],
+   "clase": "placa",
+   "h_letra": 0.0292,
+   "contraste": 186.0,
+   "_voz": 0.0,
+   "_n_obs": 3,
+   "fuente": "clasificar_texto",
+   "_plano": [
+    10.87,
+    18.57
+   ]
+  },
+  {
+   "t0": 14.25,
+   "t1": 14.95,
+   "texto": "Envio gratis",
+   "caja": [
+    0.352,
+    0.921,
+    0.589,
+    0.954
+   ],
+   "clase": "placa",
+   "h_letra": 0.0334,
+   "contraste": 191.5,
+   "_voz": 0.0,
+   "_n_obs": 2,
+   "fuente": "clasificar_texto",
+   "_plano": [
+    10.87,
+    18.57
+   ]
+  },
+  {
+   "t0": 14.75,
+   "t1": 17.75,
+   "texto": "Tinicalm",
+   "caja": [
+    0.363,
+    0.402,
+    0.637,
+    0.457
+   ],
+   "clase": "placa",
+   "h_letra": 0.0552,
+   "contraste": 173.0,
+   "_voz": 0.0,
+   "_n_obs": 6,
+   "fuente": "clasificar_texto",
+   "_plano": [
+    10.87,
+    18.57
+   ]
+  },
+  {
+   "t0": 14.75,
+   "t1": 15.25,
+   "texto": "byBurdaiee",
+   "caja": [
+    0.498,
+    0.469,
+    0.633,
+    0.486
+   ],
+   "clase": "placa",
+   "h_letra": 0.0177,
+   "contraste": 81.0,
+   "_voz": 0.0,
+   "_n_obs": 1,
+   "fuente": "clasificar_texto",
+   "_plano": [
+    10.87,
+    18.57
+   ]
+  },
+  {
+   "t0": 14.75,
+   "t1": 15.25,
+   "texto": "FortAa",
+   "caja": [
+    0.489,
+    0.649,
+    0.543,
+    0.66
+   ],
+   "clase": "placa",
+   "h_letra": 0.0114,
+   "contraste": 41.0,
+   "_voz": 0.0,
+   "_n_obs": 1,
+   "fuente": "clasificar_texto",
+   "_plano": [
+    10.87,
+    18.57
+   ]
+  },
+  {
+   "t0": 14.75,
+   "t1": 17.75,
+   "texto": "Garantia de30 dias Compra 2 unidades y llevate la tercera gratis Envio gratis Pidelo en Floravance.com",
+   "caja": [
+    0.304,
+    0.723,
+    0.774,
+    0.884
+   ],
+   "clase": "placa",
+   "h_letra": 0.0305,
+   "contraste": 193.0,
+   "_voz": 0.0,
+   "_n_obs": 6,
+   "fuente": "clasificar_texto",
+   "_plano": [
+    10.87,
+    18.57
+   ]
+  },
+  {
+   "t0": 14.75,
+   "t1": 15.25,
+   "texto": "en Florava",
+   "caja": [
+    0.411,
+    0.882,
+    0.606,
+    0.91
+   ],
+   "clase": "placa",
+   "h_letra": 0.0281,
+   "contraste": 90.0,
+   "_voz": 0.0,
+   "_n_obs": 1,
+   "fuente": "clasificar_texto",
+   "_plano": [
+    10.87,
+    18.57
+   ]
+  },
+  {
+   "t0": 15.25,
+   "t1": 16.25,
+   "texto": "Pidelo en Floravance.com",
+   "caja": [
+    0.259,
+    0.876,
+    0.774,
+    0.907
+   ],
+   "clase": "placa",
+   "h_letra": 0.0307,
+   "contraste": 153.5,
+   "_voz": 0.0,
+   "_n_obs": 2,
+   "fuente": "clasificar_texto",
+   "_plano": [
+    10.87,
+    18.57
+   ]
+  },
+  {
+   "t0": 15.25,
+   "t1": 17.75,
+   "texto": "Recupera silencio",
+   "caja": [
+    0.126,
+    0.103,
+    0.913,
+    0.395
+   ],
+   "clase": "placa",
+   "h_letra": 0.1599,
+   "contraste": 186.0,
+   "_voz": 0.0,
+   "_n_obs": 5,
+   "fuente": "clasificar_texto",
+   "_plano": [
+    10.87,
+    18.57
+   ]
+  },
+  {
+   "t0": 15.25,
+   "t1": 17.75,
+   "texto": "byFloravance",
+   "caja": [
+    0.496,
+    0.447,
+    0.631,
+    0.465
+   ],
+   "clase": "placa",
+   "h_letra": 0.0177,
+   "contraste": 88.0,
+   "_voz": 0.0,
+   "_n_obs": 5,
+   "fuente": "clasificar_texto",
+   "_plano": [
+    10.87,
+    18.57
+   ]
+  },
+  {
+   "t0": 15.25,
+   "t1": 16.75,
+   "texto": "Perdida Auditiv.",
+   "caja": [
+    0.481,
+    0.641,
+    0.543,
+    0.655
+   ],
+   "clase": "placa",
+   "h_letra": 0.013,
+   "contraste": 47.8,
+   "_voz": 0.0,
+   "_n_obs": 3,
+   "fuente": "clasificar_texto",
+   "_plano": [
+    10.87,
+    18.57
+   ]
+  },
+  {
+   "t0": 15.25,
+   "t1": 17.75,
+   "texto": "Efectivo",
+   "caja": [
+    0.369,
+    0.649,
+    0.432,
+    0.665
+   ],
+   "clase": "placa",
+   "h_letra": 0.0104,
+   "contraste": 38.05,
+   "_voz": 0.0,
+   "_n_obs": 4,
+   "fuente": "clasificar_texto",
+   "_plano": [
+    10.87,
+    18.57
+   ]
+  },
+  {
+   "t0": 15.75,
+   "t1": 17.75,
+   "texto": "Haz clic en el boton de MAS INFORMACION",
+   "caja": [
+    0.306,
+    0.563,
+    0.702,
+    0.612
+   ],
+   "clase": "placa",
+   "h_letra": 0.0235,
+   "contraste": 157.0,
+   "_voz": 0.0,
+   "_n_obs": 4,
+   "fuente": "clasificar_texto",
+   "_plano": [
+    10.87,
+    18.57
+   ]
+  },
+  {
+   "t0": 16.75,
+   "t1": 17.75,
+   "texto": "Perdida",
+   "caja": [
+    0.481,
+    0.671,
+    0.541,
+    0.683
+   ],
+   "clase": "placa",
+   "h_letra": 0.012,
+   "contraste": 34.5,
+   "_voz": 0.0,
+   "_n_obs": 2,
+   "fuente": "clasificar_texto",
+   "_plano": [
+    10.87,
+    18.57
+   ]
+  },
+  {
+   "t0": 16.75,
+   "t1": 17.25,
+   "texto": "lelho",
+   "caja": [
+    0.37,
+    0.668,
+    0.431,
+    0.677
+   ],
+   "clase": "placa",
+   "h_letra": 0.0094,
+   "contraste": 28.0,
+   "_voz": 0.0,
+   "_n_obs": 1,
+   "fuente": "clasificar_texto",
+   "_plano": [
+    10.87,
+    18.57
+   ]
+  },
+  {
+   "t0": 17.25,
+   "t1": 17.75,
+   "texto": "Garantiade30dias",
+   "caja": [
+    0.356,
+    0.734,
+    0.717,
+    0.757
+   ],
+   "clase": "placa",
+   "h_letra": 0.0229,
+   "contraste": 196.0,
+   "_voz": 0.0,
+   "_n_obs": 1,
+   "fuente": "clasificar_texto",
+   "_plano": [
+    10.87,
+    18.57
+   ]
+  }
+ ],
+ "texto_imagen": [
+  {
+   "t0": 0.0,
+   "t1": 4.25,
+   "texto": "Tinicalm",
+   "caja": [
+    0.4,
+    0.516,
+    0.544,
+    0.557
+   ],
+   "clase": "imagen",
+   "h_letra": 0.0407,
+   "contraste": 55.0,
+   "_voz": 0.0,
+   "_n_obs": 10,
+   "fuente": "clasificar_texto",
+   "_motivo": "objeto filmado: el mismo texto reaparece en otro lugar/tamaño (10.75 s)"
+  },
+  {
+   "t0": 4.25,
+   "t1": 7.25,
+   "texto": "Tinicalm",
+   "caja": [
+    0.809,
+    0.826,
+    0.957,
+    0.873
+   ],
+   "clase": "imagen",
+   "h_letra": 0.0469,
+   "contraste": 61.0,
+   "_voz": 0.0,
+   "_n_obs": 5,
+   "fuente": "clasificar_texto",
+   "_motivo": "objeto filmado: el mismo texto reaparece en otro lugar/tamaño (10.75 s)"
+  }
+ ],
+ "_voz": {
+  "hay": true,
+  "palabras_distintas": 13,
+  "min": 8
+ },
+ "_paso_ocr": 0.5,
+ "_tracks": [
+  {
+   "t0": 0.25,
+   "t1": 2.283,
+   "texto": "usaestosparchesdurantetres semanas",
+   "caja": [
+    0.148,
+    0.753,
+    0.839,
+    0.81
+   ],
+   "h": 0.02290000000000003,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 3,
+   "n": 5
+  },
+  {
+   "t0": 2.75,
+   "t1": 4.25,
+   "texto": "uno al dia detras de la oreja",
+   "caja": [
+    0.191,
+    0.766,
+    0.809,
+    0.798
+   ],
+   "h": 0.032300000000000106,
+   "voz": 1.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 3,
+   "n": 3
+  },
+  {
+   "t0": 0.0,
+   "t1": 4.25,
+   "texto": "SITIENESTINNITUS MIRA ESTO...",
+   "caja": [
+    0.109,
+    0.182,
+    0.885,
+    0.263
+   ],
+   "h": 0.03857500000000001,
+   "voz": 0.21,
+   "mov": 0.001,
+   "presencia": 1.0,
+   "n_cuadro": 3,
+   "n": 10
+  },
+  {
+   "t0": 0.0,
+   "t1": 4.25,
+   "texto": "Tinicalm",
+   "caja": [
+    0.4,
+    0.516,
+    0.544,
+    0.557
+   ],
+   "h": 0.040650000000000075,
+   "voz": 0.0,
+   "mov": 0.001,
+   "presencia": 1.0,
+   "n_cuadro": 3,
+   "n": 10
+  },
+  {
+   "t0": 4.25,
+   "t1": 7.25,
+   "texto": "Tinicalm",
+   "caja": [
+    0.809,
+    0.826,
+    0.957,
+    0.873
+   ],
+   "h": 0.04690000000000005,
+   "voz": 0.0,
+   "mov": 0.003,
+   "presencia": 0.83,
+   "n_cuadro": 1,
+   "n": 5
+  },
+  {
+   "t0": 7.25,
+   "t1": 10.75,
+   "texto": "Te imaginas noches mas tranquilas? - Sin pitidos - Sin Zumbidos - Simplemente CALMA",
+   "caja": [
+    0.17,
+    0.132,
+    0.828,
+    0.382
+   ],
+   "h": 0.04479999999999995,
+   "voz": 0.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 1,
+   "n": 8
+  },
+  {
+   "t0": 10.75,
+   "t1": 14.95,
+   "texto": "Tinicalm",
+   "caja": [
+    0.365,
+    0.535,
+    0.643,
+    0.588
+   ],
+   "h": 0.054200000000000026,
+   "voz": 0.0,
+   "mov": 0.004,
+   "presencia": 1.0,
+   "n_cuadro": 6,
+   "n": 9
+  },
+  {
+   "t0": 10.75,
+   "t1": 14.95,
+   "texto": "byFloravance",
+   "caja": [
+    0.502,
+    0.58,
+    0.637,
+    0.598
+   ],
+   "h": 0.017699999999999938,
+   "voz": 0.0,
+   "mov": 0.003,
+   "presencia": 1.0,
+   "n_cuadro": 6,
+   "n": 9
+  },
+  {
+   "t0": 10.75,
+   "t1": 14.95,
+   "texto": "Perdida Auditiva",
+   "caja": [
+    0.487,
+    0.761,
+    0.554,
+    0.783
+   ],
+   "h": 0.01200000000000001,
+   "voz": 0.0,
+   "mov": 0.004,
+   "presencia": 1.0,
+   "n_cuadro": 6,
+   "n": 9
+  },
+  {
+   "t0": 10.75,
+   "t1": 14.95,
+   "texto": "Efectivo ySeguro",
+   "caja": [
+    0.368,
+    0.763,
+    0.441,
+    0.788
+   ],
+   "h": 0.01200000000000001,
+   "voz": 0.0,
+   "mov": 0.003,
+   "presencia": 1.0,
+   "n_cuadro": 6,
+   "n": 9
+  },
+  {
+   "t0": 11.25,
+   "t1": 11.75,
+   "texto": "Roriinora",
+   "caja": [
+    0.048,
+    0.342,
+    0.972,
+    0.521
+   ],
+   "h": 0.17910000000000004,
+   "voz": 0.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 5,
+   "n": 1
+  },
+  {
+   "t0": 11.75,
+   "t1": 12.75,
+   "texto": "Recupera",
+   "caja": [
+    0.028,
+    0.207,
+    0.991,
+    0.432
+   ],
+   "h": 0.22500000000000003,
+   "voz": 0.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 6,
+   "n": 2
+  },
+  {
+   "t0": 11.75,
+   "t1": 12.75,
+   "texto": "silencio tu",
+   "caja": [
+    0.062,
+    0.385,
+    0.979,
+    0.533
+   ],
+   "h": 0.14165,
+   "voz": 0.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 6,
+   "n": 2
+  },
+  {
+   "t0": 12.75,
+   "t1": 15.25,
+   "texto": "Recupera silencio",
+   "caja": [
+    0.11,
+    0.204,
+    0.931,
+    0.504
+   ],
+   "h": 0.17002499999999998,
+   "voz": 0.0,
+   "mov": 0.002,
+   "presencia": 1.0,
+   "n_cuadro": 6,
+   "n": 6
+  },
+  {
+   "t0": 13.25,
+   "t1": 13.75,
+   "texto": "Garantia de 30 dias",
+   "caja": [
+    0.356,
+    0.81,
+    0.728,
+    0.837
+   ],
+   "h": 0.026100000000000012,
+   "voz": 0.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 6,
+   "n": 1
+  },
+  {
+   "t0": 13.75,
+   "t1": 14.95,
+   "texto": "Garantia de 30 dias Compra 2unidades y llevatela tercera gratis",
+   "caja": [
+    0.352,
+    0.811,
+    0.778,
+    0.912
+   ],
+   "h": 0.029200000000000004,
+   "voz": 0.0,
+   "mov": 0.001,
+   "presencia": 1.0,
+   "n_cuadro": 7,
+   "n": 3
+  },
+  {
+   "t0": 14.25,
+   "t1": 14.95,
+   "texto": "Envio gratis",
+   "caja": [
+    0.352,
+    0.921,
+    0.589,
+    0.954
+   ],
+   "h": 0.033400000000000096,
+   "voz": 0.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 7,
+   "n": 2
+  },
+  {
+   "t0": 14.75,
+   "t1": 17.75,
+   "texto": "Tinicalm",
+   "caja": [
+    0.363,
+    0.402,
+    0.637,
+    0.457
+   ],
+   "h": 0.05519999999999997,
+   "voz": 0.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 7,
+   "n": 6
+  },
+  {
+   "t0": 14.75,
+   "t1": 15.25,
+   "texto": "byBurdaiee",
+   "caja": [
+    0.498,
+    0.469,
+    0.633,
+    0.486
+   ],
+   "h": 0.017699999999999994,
+   "voz": 0.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 6,
+   "n": 1
+  },
+  {
+   "t0": 14.75,
+   "t1": 15.25,
+   "texto": "FortAa",
+   "caja": [
+    0.489,
+    0.649,
+    0.543,
+    0.66
+   ],
+   "h": 0.011399999999999966,
+   "voz": 0.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 6,
+   "n": 1
+  },
+  {
+   "t0": 14.75,
+   "t1": 17.75,
+   "texto": "Garantia de30 dias Compra 2 unidades y llevate la tercera gratis Envio gratis Pidelo en Floravance.com",
+   "caja": [
+    0.304,
+    0.723,
+    0.774,
+    0.884
+   ],
+   "h": 0.030450000000000005,
+   "voz": 0.0,
+   "mov": 0.022,
+   "presencia": 1.0,
+   "n_cuadro": 7,
+   "n": 6
+  },
+  {
+   "t0": 14.75,
+   "t1": 15.25,
+   "texto": "en Florava",
+   "caja": [
+    0.411,
+    0.882,
+    0.606,
+    0.91
+   ],
+   "h": 0.028100000000000014,
+   "voz": 0.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 6,
+   "n": 1
+  },
+  {
+   "t0": 15.25,
+   "t1": 16.25,
+   "texto": "Pidelo en Floravance.com",
+   "caja": [
+    0.259,
+    0.876,
+    0.774,
+    0.907
+   ],
+   "h": 0.03075,
+   "voz": 0.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 7,
+   "n": 2
+  },
+  {
+   "t0": 15.25,
+   "t1": 17.75,
+   "texto": "Recupera silencio",
+   "caja": [
+    0.126,
+    0.103,
+    0.913,
+    0.395
+   ],
+   "h": 0.15994999999999998,
+   "voz": 0.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 7,
+   "n": 5
+  },
+  {
+   "t0": 15.25,
+   "t1": 17.75,
+   "texto": "byFloravance",
+   "caja": [
+    0.496,
+    0.447,
+    0.631,
+    0.465
+   ],
+   "h": 0.017699999999999994,
+   "voz": 0.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 7,
+   "n": 5
+  },
+  {
+   "t0": 15.25,
+   "t1": 16.75,
+   "texto": "Perdida Auditiv.",
+   "caja": [
+    0.481,
+    0.641,
+    0.543,
+    0.655
+   ],
+   "h": 0.013000000000000012,
+   "voz": 0.0,
+   "mov": 0.01,
+   "presencia": 1.0,
+   "n_cuadro": 7,
+   "n": 3
+  },
+  {
+   "t0": 15.25,
+   "t1": 17.75,
+   "texto": "Efectivo",
+   "caja": [
+    0.369,
+    0.649,
+    0.432,
+    0.665
+   ],
+   "h": 0.01042499999999999,
+   "voz": 0.0,
+   "mov": 0.014,
+   "presencia": 0.8,
+   "n_cuadro": 7,
+   "n": 4
+  },
+  {
+   "t0": 15.75,
+   "t1": 17.75,
+   "texto": "Haz clic en el boton de MAS INFORMACION",
+   "caja": [
+    0.306,
+    0.563,
+    0.702,
+    0.612
+   ],
+   "h": 0.023450000000000026,
+   "voz": 0.0,
+   "mov": 0.002,
+   "presencia": 1.0,
+   "n_cuadro": 7,
+   "n": 4
+  },
+  {
+   "t0": 16.75,
+   "t1": 17.75,
+   "texto": "Perdida",
+   "caja": [
+    0.481,
+    0.671,
+    0.541,
+    0.683
+   ],
+   "h": 0.011950000000000016,
+   "voz": 0.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 7,
+   "n": 2
+  },
+  {
+   "t0": 16.75,
+   "t1": 17.25,
+   "texto": "lelho",
+   "caja": [
+    0.37,
+    0.668,
+    0.431,
+    0.677
+   ],
+   "h": 0.009400000000000075,
+   "voz": 0.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 7,
+   "n": 1
+  },
+  {
+   "t0": 17.25,
+   "t1": 17.75,
+   "texto": "Garantiade30dias",
+   "caja": [
+    0.356,
+    0.734,
+    0.717,
+    0.757
+   ],
+   "h": 0.02289999999999992,
+   "voz": 0.0,
+   "mov": 0.0,
+   "presencia": 1.0,
+   "n_cuadro": 8,
+   "n": 1
+  }
+ ],
+ "_sub_tracks": [
+  {
+   "t0": 0.25,
+   "t1": 2.28,
+   "texto": "usaestosparchesdurantetres semanas",
+   "caja": [
+    0.148,
+    0.753,
+    0.839,
+    0.81
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0229,
+   "contraste": 237.0,
+   "_voz": 1.0,
+   "_n_obs": 5,
+   "fuente": "clasificar_texto"
+  },
+  {
+   "t0": 2.75,
+   "t1": 4.25,
+   "texto": "uno al dia detras de la oreja",
+   "caja": [
+    0.191,
+    0.766,
+    0.809,
+    0.798
+   ],
+   "clase": "subtitulo",
+   "h_letra": 0.0323,
+   "contraste": 219.0,
+   "_voz": 1.0,
+   "_n_obs": 3,
+   "fuente": "clasificar_texto"
+  }
+ ],
+ "_ocr_fuente": "C:\\Users\\user\\Downloads\\R70\\_referencias\\_analisis\\_work\\_paso-A\\_ocr\\G4.json"
+}

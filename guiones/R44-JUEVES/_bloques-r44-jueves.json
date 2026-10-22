@@ -1,0 +1,284 @@
+{
+  "notas": [
+    "R44 JUEVES — specs de bloques. Dispositivo: EL TIEMPO.",
+    "Los carteles de SEMANA de c1/c2 van en EDICIÓN (`texto_pantalla.py`), nunca prompteados.",
+    "Todo rótulo declarado va SIN comillas angulares y con veto de sinónimos."
+  ],
+  "creativos": {
+    "1": {
+      "titulo": "1 · Mujer 58 — la cronología en el living (M55-64)",
+      "genero": "FEMALE",
+      "edad": 58,
+      "winner": "v03",
+      "nota": "CRONOLÓGICA calco de v03 (en semanas, nunca los 14 días del winner). Carteles SEMANA 1 / 2-3 / 4-5 / 6 en edición, estilo blanca. Par declarado con c2.",
+      "imagen": "Mujer 58 en el living, el frasco en la mesa",
+      "prompt": "ugc, iphone shot. Mujer argentina de 58 años, pelo castaño con canas, blusa clara, sentada en el living de su casa junto a un frasco de gotero Mentra cerrado sobre la mesa ratona, de frente a cámara y mirando a cámara. luz de día pareja. no text. no ui. no blur.",
+      "vo": null,
+      "escena": {
+        "SEMANA UNO": "CARTEL de edición SEMANA 1 (texto_pantalla, estilo blanca, fs 96, arriba). Igual en los tres bloques de semanas siguientes con su número.",
+        "EL FRASCO": "Toma el frasco de la mesa al nombrarlo.",
+        "CIERRE · OFERTA": "A cámara, el frasco de vuelta en la mesa."
+      }
+    },
+    "2": {
+      "titulo": "2 · Hombre 60 — la cronología del trabajo (H55-64)",
+      "genero": "MALE",
+      "edad": 60,
+      "winner": "v03",
+      "nota": "CRONOLÓGICA calco de v03, la vida laboral. Escritorio de casa de noche, notebook CERRADA (a ese tamaño una pantalla no se lee — lección R42-c6). Carteles de semana en edición.",
+      "imagen": "Hombre 60 al escritorio de noche",
+      "prompt": "ugc, iphone shot. Hombre argentino de 60 años, pelo gris, camisa arremangada, sentado al escritorio de su casa de noche junto a una notebook cerrada, con una lámpara de escritorio prendida, de frente a cámara y mirando a cámara. luz cálida de lámpara. no text. no ui. no blur.",
+      "vo": null,
+      "escena": {
+        "SEMANA UNO": "CARTEL de edición SEMANA 1 (texto_pantalla, blanca) — misma serie que c1 pero pieza propia.",
+        "CIERRE · OFERTA": "A cámara, directo."
+      }
+    },
+    "3": {
+      "titulo": "3 · Fonoaudióloga 58 — si ya te resignaste (M65+)",
+      "genero": "FEMALE",
+      "edad": 58,
+      "winner": "v11",
+      "nota": "EDUCACIONAL: habla sola, sin VO (evita el 3er QA@M65+ en cuatro días). Reescrita el 15-08: el eje pasa de «nunca es tarde» (aliento genérico) a NOMBRAR LA RESIGNACIÓN — constr. viral 93, le habla al que ya abandonó. Espacio: la sala de espera vacía, la maqueta del oído en la mano — NO cabina. Fono DISTINTA de las de R42-c5 y R43-c1: 58, pelo canoso corto. B-roll 3D CEL3 en [LA PARTE VIVA].",
+      "imagen": "Fono 58 en la sala de espera, la maqueta en la mano",
+      "prompt": "ugc, iphone shot. Mujer argentina de 58 años, pelo canoso corto, guardapolvo blanco, sentada en una silla de la sala de espera vacía de su consultorio con una maqueta anatómica del oído en una mano, de frente a cámara y mirando a cámara. luz cálida de sala. no text. no ui. no blur.",
+      "vo": null,
+      "escena": {
+        "EL DOLOR": "A cámara, tono tranquilo — el dolor lo pone el texto.",
+        "LA PARTE VIVA": "B-ROLL 3D **CEL3** (células encendidas que titilan pidiendo) al decir «células vivas y mal alimentadas».",
+        "LA PRUEBA": "A cámara — la prueba es su consulta, no una anécdota con nombre.",
+        "CIERRE · OFERTA": "A cámara, directo y corto."
+      }
+    },
+    "4": {
+      "titulo": "4 · Mujer 47 — el banquito de tres patas (M45-54)",
+      "genero": "FEMALE",
+      "edad": 47,
+      "winner": "v16",
+      "nota": "DEMOSTRATIVA de pizarra blanca CON CARA. CALCO LIBRE (v16 agotado). Elemento nuevo por orden 15-08: EL BANQUITO de tres patas — la cadena de eslabones NO va. El Ginkgo es una pata sola. Marcador cerrado en la palma.",
+      "senalar": {
+        "LA PATA": "pata"
+      },
+      "imagenes": [
+        [
+          "Banquito 1 · la pata del Ginkgo",
+          "madre",
+          "ugc, iphone shot. Mujer argentina de 47 años, pelo castaño atado, camisa clara, de pie junto a una pizarra blanca de pared, con un marcador negro cerrado en una mano, abajo, mientras la otra mano señala el dibujo, de frente a cámara y mirando a cámara. En la pizarra hay un DIBUJO grande: un banquito de tres patas visto de frente, dibujado a marcador negro, con UNA sola pata trazada en firme y una hoja de ginkgo dibujada al lado de esa pata; las otras dos patas apenas punteadas, y sobre ellas dos cruces de MARCADOR ROJO. Un solo rótulo arriba escrito a mano: EL BANQUITO. Nada más escrito. Los rótulos van SIN comillas angulares, sin sinónimos, y nunca escribir riego, tinnitus, curar ni revertir. texto solo en español, nunca traducir al inglés. luz pareja. no ui. no blur."
+        ],
+        [
+          "Banquito 2 · la segunda pata",
+          "derivada ← Banquito 1 (cambio MÍNIMO)",
+          "Sobre Banquito 1: la misma mujer, misma pizarra blanca, mismo encuadre, misma luz, de frente a cámara y mirando a cámara, el marcador cerrado en una mano y la otra señalando. EL DIBUJO EXISTENTE NO SE REDIBUJA NI SE MUEVE. Se suma SOLO esto: la segunda pata pasa de punteada a trazo firme de MARCADOR VERDE, su cruz roja desaparece, y al lado queda dibujada una luna chiquita. Nada nuevo escrito. Los rótulos van SIN comillas angulares, sin sinónimos, y nunca escribir riego, tinnitus, curar ni revertir. texto solo en español, nunca traducir al inglés. no ui. no blur."
+        ],
+        [
+          "Banquito 3 · la tercera pata",
+          "derivada ← Banquito 2 (cambio MÍNIMO)",
+          "Sobre Banquito 2: la misma mujer, misma pizarra, mismo encuadre, misma luz, de frente a cámara y mirando a cámara, el marcador cerrado en una mano y la otra señalando. EL DIBUJO NO SE REDIBUJA NI SE MUEVE, y la pata verde queda idéntica. Se suma SOLO esto: la tercera pata pasa de punteada a trazo firme de MARCADOR VERDE, su cruz roja desaparece, y al lado queda dibujada una llave inglesa chiquita. Nada nuevo escrito. Los rótulos van SIN comillas angulares, sin sinónimos, y nunca escribir riego, tinnitus, curar ni revertir. texto solo en español, nunca traducir al inglés. no ui. no blur."
+        ],
+        [
+          "Banquito 4 · el banco firme",
+          "derivada ← Banquito 3 (cambio MÍNIMO)",
+          "Sobre Banquito 3: la misma mujer, misma pizarra, mismo encuadre, misma luz, de frente a cámara y mirando a cámara, el marcador cerrado en una mano y la otra señalando. EL DIBUJO NO SE REDIBUJA NI SE MUEVE. Se suma SOLO esto: una tilde grande de MARCADOR VERDE arriba del banquito. Sin frascos ni goteros dibujados. Nada nuevo escrito. Los rótulos van SIN comillas angulares, sin sinónimos, y nunca escribir riego, tinnitus, curar ni revertir. texto solo en español, nunca traducir al inglés. no ui. no blur."
+        ],
+        [
+          "Banquito 5 · el frasco del costado (CTA)",
+          "derivada ← Banquito 4 (cambio MÍNIMO)",
+          "Sobre Banquito 4: la misma mujer, misma pizarra, mismo encuadre, misma luz, de frente a cámara y mirando a cámara, el marcador cerrado en una mano y la otra señalando. EL DIBUJO NO SE REDIBUJA NI SE MUEVE, y la tilde verde queda idéntica. Se suma SOLO esto: abajo a la derecha, un frasco de gotero dibujado a marcador negro, chiquito, sin ninguna letra. Nada nuevo escrito. Los rótulos van SIN comillas angulares, sin sinónimos, y nunca escribir riego, tinnitus, curar ni revertir. texto solo en español, nunca traducir al inglés. no ui. no blur."
+        ]
+      ],
+      "mapa": {
+        "HOOK": 0,
+        "LA FAMA": 0,
+        "LA PATA": 1,
+        "LAS TRES PATAS": 2,
+        "EL FRASCO": 3,
+        "LA VÍA": 3,
+        "CIERRE · OFERTA": 4
+      },
+      "vo": null
+    },
+    "5": {
+      "titulo": "5 · Hombre 62 — el tablero del auto (H65+)",
+      "genero": "MALE",
+      "edad": 62,
+      "winner": "v18",
+      "nota": "ENUMERATIVA de pizarrón verde CON CARA (v18, el intacto). Elemento nuevo por orden 15-08: EL TABLERO DEL AUTO con tres luces de aviso — el oído con compuertas NO va. Un estado por ítem. Tiza cerrada en la palma.",
+      "imagenes": [
+        [
+          "Tablero 1 · las tres luces apagadas",
+          "madre",
+          "ugc, iphone shot. Hombre argentino de 62 años, pelo canoso, pulóver, de pie junto a un pizarrón verde de pared, con una tiza cerrada en una mano, abajo, mientras la otra mano señala el dibujo, de frente a cámara y mirando a cámara. En el pizarrón hay un DIBUJO grande a tiza blanca: el tablero de un auto de trazo simple con tres luces de aviso redondas en fila, las tres vacías, cada una con su dibujito arriba — una gota, una luna, una llave inglesa. Un solo rótulo arriba escrito a mano: EL TABLERO. Nada más escrito. Los rótulos van SIN comillas angulares, sin sinónimos, y nunca escribir riego, tinnitus, curar ni revertir. texto solo en español, nunca traducir al inglés. luz de aula pareja. no ui. no blur."
+        ],
+        [
+          "Tablero 2 · la primera luz",
+          "derivada ← Tablero 1 (cambio MÍNIMO)",
+          "Sobre Tablero 1: el mismo hombre, mismo pizarrón verde, mismo encuadre, misma luz, de frente a cámara y mirando a cámara, la tiza cerrada en una mano y la otra señalando. EL DIBUJO NO SE REDIBUJA NI SE MUEVE. Se suma SOLO esto: la primera luz del tablero, la de la gota, aparece rellena con TIZA ROJA y con rayitas de brillo alrededor, como encendida. Nada nuevo escrito. Los rótulos van SIN comillas angulares, sin sinónimos, y nunca escribir riego, tinnitus, curar ni revertir. texto solo en español, nunca traducir al inglés. no ui. no blur."
+        ],
+        [
+          "Tablero 3 · la segunda luz",
+          "derivada ← Tablero 2 (cambio MÍNIMO)",
+          "Sobre Tablero 2: el mismo hombre, mismo pizarrón, mismo encuadre, misma luz, de frente a cámara y mirando a cámara, la tiza cerrada en una mano y la otra señalando. EL DIBUJO NO SE REDIBUJA NI SE MUEVE, y la primera luz roja encendida queda idéntica. Se suma SOLO esto: la segunda luz, la de la luna, aparece rellena con TIZA ROJA y rayitas de brillo, como encendida. Nada nuevo escrito. Los rótulos van SIN comillas angulares, sin sinónimos, y nunca escribir riego, tinnitus, curar ni revertir. texto solo en español, nunca traducir al inglés. no ui. no blur."
+        ],
+        [
+          "Tablero 4 · la tercera luz",
+          "derivada ← Tablero 3 (cambio MÍNIMO)",
+          "Sobre Tablero 3: el mismo hombre, mismo pizarrón, mismo encuadre, misma luz, de frente a cámara y mirando a cámara, la tiza cerrada en una mano y la otra señalando. EL DIBUJO NO SE REDIBUJA NI SE MUEVE, y las dos luces rojas encendidas quedan idénticas. Se suma SOLO esto: la tercera luz, la de la llave inglesa, aparece rellena con TIZA ROJA y rayitas de brillo, como encendida. Nada nuevo escrito. Los rótulos van SIN comillas angulares, sin sinónimos, y nunca escribir riego, tinnitus, curar ni revertir. texto solo en español, nunca traducir al inglés. no ui. no blur."
+        ],
+        [
+          "Tablero 5 · las tres apagadas",
+          "derivada ← Tablero 1 (cambio TOTAL)",
+          "Sobre Tablero 1: el mismo hombre, mismo pizarrón verde, mismo encuadre, misma luz, de frente a cámara y mirando a cámara, la tiza cerrada en una mano y la otra señalando. LA PIZARRA ES LA MISMA pero EL CONTENIDO CAMBIÓ ENTERO: quedó el mismo tablero dibujado a tiza blanca, con las tres luces vacías otra vez y una tilde de TIZA VERDE al lado de cada una. Sin frascos ni goteros dibujados. Ningún rótulo nuevo. Los rótulos van SIN comillas angulares, sin sinónimos, y nunca escribir riego, tinnitus, curar ni revertir. texto solo en español, nunca traducir al inglés. no ui. no blur."
+        ],
+        [
+          "Tablero 6 · el frasco del costado (CTA)",
+          "derivada ← Tablero 5 (cambio MÍNIMO)",
+          "Sobre Tablero 5: el mismo hombre, mismo pizarrón, mismo encuadre, misma luz, de frente a cámara y mirando a cámara, la tiza cerrada en una mano y la otra señalando. EL DIBUJO NO SE REDIBUJA NI SE MUEVE, y las tres tildes verdes quedan idénticas. Se suma SOLO esto: abajo a la derecha, un frasco de gotero dibujado a tiza blanca, chiquito, sin ninguna letra. Nada nuevo escrito. Los rótulos van SIN comillas angulares, sin sinónimos, y nunca escribir riego, tinnitus, curar ni revertir. texto solo en español, nunca traducir al inglés. no ui. no blur."
+        ]
+      ],
+      "mapa": {
+        "HOOK": 0,
+        "LA PRIMERA": 1,
+        "LA SEGUNDA": 2,
+        "LA TERCERA": 3,
+        "EL 7=1": 3,
+        "LA VÍA": 4,
+        "EL PLAZO": 4,
+        "CIERRE · OFERTA": 5
+      },
+      "vo": null
+    },
+    "6": {
+      "titulo": "6 · FACELESS — las dos líneas (H55-64)",
+      "genero": "MALE",
+      "edad": 57,
+      "winner": "v14",
+      "nota": "FACELESS de pizarra blanca: sólo la mano con el dedo señalando (sin útil). VO hombre 57 (no-lipsync). CALCO LIBRE (v14 agotado). Elemento nuevo por orden 15-08: LAS DOS LÍNEAS — la recta del pitido y la ola del ruido del día; el reloj NO va. CTA con imagen única y gotero dibujado.",
+      "imagenes": [
+        [
+          "Lineas 1 · la recta y la ola",
+          "madre",
+          "Plano frontal cerrado de una pizarra blanca de pared, ocupando todo el cuadro. En la pizarra hay un DIBUJO grande: tres franjas verticales de izquierda a derecha dibujadas a marcador negro, cada una con su dibujito arriba — un sol saliendo, un sol alto, una luna — y dos líneas que cruzan las tres franjas: una línea de MARCADOR ROJO, recta, siempre a la misma altura media, y una línea de MARCADOR AZUL en forma de ola que arranca baja, sube por encima de la roja en la franja del sol alto y cae casi al piso en la franja de la luna. Un solo rótulo arriba escrito a mano en negro: EL PITIDO. Entra en cuadro, desde el borde inferior derecho, SOLO una mano de hombre con el dedo señalando. Sin renglones de texto. NADIE EN CUADRO salvo la mano. plano cerrado frontal de la pizarra llenando el cuadro, cámara perpendicular. Los rótulos van SIN comillas angulares, sin sinónimos, y nunca escribir riego, tinnitus, curar ni revertir. texto solo en español, nunca traducir al inglés. luz pareja. no ui. no blur."
+        ],
+        [
+          "Lineas 2 · la mañana",
+          "derivada ← Lineas 1 (cambio MÍNIMO)",
+          "Sobre Lineas 1: la misma pizarra, mismo encuadre, misma luz, misma mano señalando. EL DIBUJO NO SE REDIBUJA NI SE MUEVE, y las dos líneas quedan con sus colores. Se suma SOLO esto: en la primera franja, la del sol saliendo, la línea roja aparece remarcada con un círculo de MARCADOR ROJO. Nada nuevo escrito. Los rótulos van SIN comillas angulares, sin sinónimos, y nunca escribir riego, tinnitus, curar ni revertir. texto solo en español, nunca traducir al inglés. no ui. no blur."
+        ],
+        [
+          "Lineas 3 · el mediodía",
+          "derivada ← Lineas 2 (cambio MÍNIMO)",
+          "Sobre Lineas 2: la misma pizarra, mismo encuadre, misma luz, misma mano señalando. EL DIBUJO NO SE REDIBUJA NI SE MUEVE, y el círculo anterior queda idéntico. Se suma SOLO esto: en la franja del sol alto, el tramo donde la ola azul pasa por encima de la recta roja aparece sombreado con rayitas de MARCADOR AZUL. Nada nuevo escrito. Los rótulos van SIN comillas angulares, sin sinónimos, y nunca escribir riego, tinnitus, curar ni revertir. texto solo en español, nunca traducir al inglés. no ui. no blur."
+        ],
+        [
+          "Lineas 4 · la noche",
+          "derivada ← Lineas 3 (cambio MÍNIMO)",
+          "Sobre Lineas 3: la misma pizarra, mismo encuadre, misma luz, misma mano señalando. EL DIBUJO NO SE REDIBUJA NI SE MUEVE. Se suma SOLO esto: en la franja de la luna, donde la ola azul cae al piso, la línea roja aparece remarcada con un círculo de MARCADOR ROJO más grueso. Nada nuevo escrito. Los rótulos van SIN comillas angulares, sin sinónimos, y nunca escribir riego, tinnitus, curar ni revertir. texto solo en español, nunca traducir al inglés. no ui. no blur."
+        ],
+        [
+          "Lineas 5 · el origen",
+          "derivada ← Lineas 1 (cambio TOTAL)",
+          "Sobre Lineas 1: la misma pizarra blanca, mismo marco, mismo encuadre, misma luz, misma mano señalando. LA PIZARRA ES LA MISMA pero EL CONTENIDO CAMBIÓ ENTERO: todo quedó borrado y hay un solo DIBUJO de conclusión — una oreja de trazo simple a marcador negro con vasitos finos adentro, y la línea de MARCADOR ROJO del pitido bajando en escalones hacia la derecha hasta una tilde de MARCADOR VERDE. Sin frascos ni goteros dibujados. Ningún rótulo nuevo. Entra en cuadro, desde el borde inferior derecho, SOLO una mano de hombre con el dedo señalando. Sin renglones de texto. NADIE EN CUADRO salvo la mano. plano cerrado frontal de la pizarra llenando el cuadro, cámara perpendicular. Los rótulos van SIN comillas angulares, sin sinónimos, y nunca escribir riego, tinnitus, curar ni revertir. texto solo en español, nunca traducir al inglés. luz pareja. no ui. no blur."
+        ],
+        [
+          "Lineas 6 · el frasco del costado (CTA)",
+          "derivada ← Lineas 5 (cambio MÍNIMO)",
+          "Sobre Lineas 5: la misma pizarra, mismo encuadre, misma luz, misma mano señalando. EL DIBUJO NO SE REDIBUJA NI SE MUEVE: la línea ROJA del pitido y la tilde VERDE quedan idénticas. Se suma SOLO esto: abajo a la derecha, DIBUJADO a marcador negro igual que el resto, chiquito y a un costado, un frasco de gotero sin ninguna letra, sin que nada lo señale. Nada nuevo escrito. Los rótulos van SIN comillas angulares, sin sinónimos, y nunca escribir riego, tinnitus, curar ni revertir. texto solo en español, nunca traducir al inglés. no ui. no blur."
+        ]
+      ],
+      "mapa": {
+        "HOOK": 0,
+        "LA MAÑANA": 1,
+        "EL MEDIODÍA": 2,
+        "LA NOCHE": 3,
+        "EL ORIGEN": 4,
+        "LA VÍA": 4,
+        "CIERRE · OFERTA": 5
+      },
+      "senala": {
+        "HOOK": "las dos líneas, siguiéndolas de izquierda a derecha",
+        "LA MAÑANA": "el círculo de la primera franja",
+        "EL MEDIODÍA": "el tramo sombreado donde la ola tapa la recta",
+        "LA NOCHE": "el círculo grueso de la franja de la luna",
+        "EL ORIGEN": "la oreja con los vasitos",
+        "LA VÍA": "los vasitos de adentro",
+        "CIERRE · OFERTA": "el frasco dibujado del costado"
+      },
+      "vo": {
+        "genero": "hombre",
+        "edad": 57
+      }
+    },
+    "7": {
+      "titulo": "7 · Mujer 48 — la cocina del cortisol (M45-54)",
+      "genero": "FEMALE",
+      "edad": 48,
+      "winner": "v07",
+      "nota": "RETÓRICA con unboxing: ella pregunta y se responde, una vez, como gancho. Cocina de DÍA (la de noche fue R42-c8). Mono-activo Melisa + conjunto.",
+      "imagen": "Mujer 48 en la cocina de día",
+      "prompt": "ugc, iphone shot. Mujer argentina de 48 años, pelo oscuro suelto, camisa liviana, de pie en la cocina de su casa de día con una caja de cartón chica abierta sobre la mesada, de frente a cámara y mirando a cámara. luz de día natural. no text. no ui. no blur.",
+      "vo": null,
+      "escena": {
+        "LO QUE PEDÍ": "Saca el frasco de la caja al decir «por eso pedí esto».",
+        "CIERRE · OFERTA": "A cámara, el frasco en la mano."
+      }
+    },
+    "8": {
+      "titulo": "8 · Hombre 68 — el recibidor (H65+)",
+      "genero": "MALE",
+      "edad": 68,
+      "winner": "v06",
+      "nota": "MONO-TEMA social con unboxing. CALCO LIBRE (v06 agotado). Recién llegado de una juntada: campera puesta, la caja en la mesa del recibidor. Escenario distinto del auto (R42-c7).",
+      "imagen": "Hombre 68 en el recibidor, campera puesta",
+      "prompt": "ugc, iphone shot. Hombre argentino de 68 años, pelo blanco, campera de abrigo todavía puesta, de pie en el recibidor de su casa junto a una caja de cartón chica sin abrir sobre la mesita del recibidor, de frente a cámara y mirando a cámara. luz cálida de entrada. no text. no ui. no blur.",
+      "vo": null,
+      "escena": {
+        "LO QUE LLEGÓ": "Abre la caja y muestra el frasco al decir «esto es un gotero».",
+        "CIERRE · OFERTA": "A cámara, la caja abierta a la vista."
+      }
+    },
+    "9": {
+      "titulo": "9 · Hombre 58 — los siete vasos, uno solo (H55-64)",
+      "genero": "MALE",
+      "edad": 58,
+      "winner": "v17",
+      "nota": "MONO-TEMA Ginkgo con el prop de los siete vasos (v17). El guión desarrolla UN vaso; los otros seis son conjunto. Avatar distinto del de R42-c2 (58, camisa a cuadros).",
+      "imagen": "Hombre 58 y los siete vasos",
+      "prompt": "ugc, iphone shot. Hombre argentino de 58 años, pelo entrecano, camisa a cuadros, de pie detrás de una mesa de madera con siete vasos de plástico rojos alineados en fila, cada uno con una etiqueta blanca escrita a mano en español que de izquierda a derecha dicen: GINKGO, MELISA, SELENIO, B6, B12, B9, D3, de frente a cámara y mirando a cámara. Los rótulos van escritos SIN comillas angulares, exactamente esas palabras, sin sinónimos, y nunca escribir riego, tinnitus, curar ni revertir. Ninguna otra palabra en la imagen. texto solo en español, nunca traducir al inglés. luz de día pareja. no ui. no blur.",
+      "vo": null,
+      "escena": {
+        "EL VASO": "Levanta el primer vaso (GINKGO) al nombrarlo y lo sostiene el resto del bloque.",
+        "LOS OTROS SEIS": "Gesto amplio hacia la fila completa, sin levantar ninguno.",
+        "CIERRE · OFERTA": "A cámara, el vaso del Ginkgo de vuelta en la fila."
+      }
+    },
+    "10": {
+      "titulo": "10 · ANIMADO — el Ginkgo se presenta (M55-64)",
+      "genero": "MALE",
+      "edad": 50,
+      "winner": "v01",
+      "nota": "PERSONIFICACIÓN 3D (v01): el personaje-hoja habla a cámara con perfect lipsync. Estilo 3D golden (/prompteo §3): penumbra + dorado, sin texto. La enumeración del v01 NO se calca: habla UNO y presenta al resto como conjunto.",
+      "raw": "> **ANIMADO · PERSONIFICACIÓN (v01).** El personaje es UNA HOJA DE GINKGO antropomorfa 3D estilo pixar. Habla a cámara en `(perfect lipsync)`. Voz masculina cálida de unos 50, ACCENT rioplatense. Los bloques del viaje ([LA VÍA]) van como b-roll 3D mudo.\n\n### ▸ Imagen **Hoja 1 · el Ginkgo se presenta** (madre)\n\n`Nanobanana Pro:` `render 3d cinematográfico: una hoja de ginkgo antropomorfa con ojos grandes y expresión amable, personaje estilo pixar de pie sobre un escenario en penumbra con partículas y reflejos dorados flotando, de frente a cámara y mirando a cámara. plano cerrado del personaje. fondo en penumbra. Sin texto.`\n\n▸ **a-roll: Hoja 1 · el Ginkgo se presenta**\n**[HOOK]** `[PERSONAJE 3D, voz masculina cálida de 50, ARGENTINIAN.] Audioline: personaje hoja de ginkgo(perfect lipsync): \"Tu oído me pide hace años y vos nunca me mandaste. Soy el Ginkgo biloba, y hoy vengo a presentarme — con mis seis compañeros. Corte.\" Expresiones: tono tranquilo. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. Cámara estática.`\n\n▸ **a-roll: Hoja 1 · el Ginkgo se presenta**\n**[QUIÉN SOY]** `[PERSONAJE 3D, voz masculina cálida de 50, ARGENTINIAN.] Audioline: personaje hoja de ginkgo(perfect lipsync): \"Mi trabajo es simple de decir y muy difícil de hacer: abrir el paso de la sangre en los conductos más finos que tenés — los que alimentan tu oído. Corte.\" Expresiones: tono tranquilo. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. Cámara estática.`\n\n### ▸ Imagen **Hoja 2 · el conducto dorado** (derivada ← Hoja 1 (cambio TOTAL))\n\n`Nanobanana Pro:` `render 3d cinematográfico: un conducto orgánico estrecho visto por dentro, en penumbra, con un hilo de luz dorada que avanza por el centro y paredes que se abren suavemente a su paso. plano cercano. fondo en penumbra con reflejos dorados. nadie en cuadro. Sin texto.`\n\n▸ **VO sobre: Hoja 2 · el conducto dorado**\n**[EL PROBLEMA]** `Audioline: voz masculina cálida de 50(no-lipsync): \"Porque tu pitido empezó ahí: esa zona pide sangre, recibe menos de la que necesita, y avisa. Ese aviso es el ruido que escuchás todas las noches. Corte.\" Expresiones: tono tranquilo. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. Cámara estática.`\n\n▸ **VO sobre: Hoja 2 · el conducto dorado**\n**[MI LLEGADA]** `Audioline: voz masculina cálida de 50(no-lipsync): \"Cuando yo llego, la sangre vuelve a pasar. Y cuando pasa, ese aviso pierde su razón de ser: se va aflojando de a poco, semana a semana. Corte.\" Expresiones: tono tranquilo. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. Cámara estática.`\n\n### ▸ Imagen **Hoja 3 · los seis compañeros** (derivada ← Hoja 1 (cambio MÍNIMO))\n\n`Nanobanana Pro:` `Sobre Hoja 1: el mismo personaje hoja de ginkgo, de pie en el mismo escenario en penumbra, mismas partículas doradas, mismo encuadre, de frente a cámara y mirando a cámara. EL PERSONAJE NO CAMBIA. Se suma SOLO esto: detrás del personaje, seis siluetas doradas pequeñas y difusas en semicírculo, sin rasgos definidos. Sin texto.`\n\n▸ **a-roll: Hoja 3 · los seis compañeros**\n**[LOS AMIGOS]** `[PERSONAJE 3D, voz masculina cálida de 50, ARGENTINIAN.] Audioline: personaje hoja de ginkgo(perfect lipsync): \"Mis seis compañeros hacen el resto: calman la noche, cuidan las células, sostienen el nervio. Juntos cubrimos lo que a tu oído dejó de llegarle. Corte.\" Expresiones: tono tranquilo. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. Cámara estática.`\n\n▸ **a-roll: Hoja 3 · los seis compañeros**\n**[LA VÍA]** `[PERSONAJE 3D, voz masculina cálida de 50, ARGENTINIAN.] Audioline: personaje hoja de ginkgo(perfect lipsync): \"Viajamos en gotas, abajo de tu lengua. De ahí a la sangre sin escalas — al estómago ni lo saludamos, ahí se pierde la mitad de lo bueno. Corte.\" Expresiones: tono tranquilo. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. Cámara estática.`\n\n▸ **a-roll: Hoja 3 · los seis compañeros**\n**[EL PLAZO]** `[PERSONAJE 3D, voz masculina cálida de 50, ARGENTINIAN.] Audioline: personaje hoja de ginkgo(perfect lipsync): \"El primer día no vas a notar nada: yo trabajo por semanas. Para la quinta o la sexta me vas a escuchar menos… bah, a mí no — al pitido. Corte.\" Expresiones: tono tranquilo. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. Cámara estática.`\n\n▸ **a-roll: Hoja 1 · el Ginkgo se presenta**\n**[CIERRE · OFERTA]** `[PERSONAJE 3D, voz masculina cálida de 50, ARGENTINIAN.] Audioline: personaje hoja de ginkgo(perfect lipsync): \"Mandame a buscar de una vez: tocá el link de abajo. Sesenta días de garantía, sin riesgo para vos. Corte.\" Expresiones: tono tranquilo. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. Cámara estática.`\n",
+      "vo": null
+    }
+  },
+  "broll": [
+    {
+      "id": "CEL3",
+      "titulo": "las células vivas que piden",
+      "para": "c3 [LA PARTE VIVA]",
+      "nanobanana": "render 3d cinematográfico: un grupo de células ciliadas del oído interno encendidas en dorado tenue sobre fondo en penumbra, algunas titilando como si pidieran, con partículas y reflejos dorados flotando. plano cercano. Sin texto.",
+      "veo": "Push-in lento hacia las células mientras el titileo se hace más notorio. Sin audio."
+    },
+    {
+      "id": "FRA4",
+      "titulo": "el frasco del recibidor",
+      "para": "c8 [CIERRE · OFERTA]",
+      "nanobanana": "ugc, iphone shot. Close-up de un frasco de gotero Mentra cerrado parado sobre una mesita de madera de recibidor, el frasco llenando el cuadro y único elemento en foco, con la caja de cartón abierta desenfocada detrás. nadie en cuadro. luz cálida de entrada. no text. no ui. no blur.",
+      "veo": "Cámara casi estática con un push-in mínimo hacia el frasco. Sin audio."
+    }
+  ],
+  "notas_final": [
+    "**B-ROLL A GENERAR (2):** CEL3 (3D, c3) · FRA4 (producto, c8). Antes: `banco.py buscar celulas` / `frasco recibidor` — el banco primero.",
+    "Los carteles SEMANA 1/2-3/4-5/6 de c1 y c2 van en EDICIÓN (`texto_pantalla.py`, estilo blanca, fs 96)."
+  ]
+}

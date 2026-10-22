@@ -1,0 +1,1031 @@
+{
+ "ref": "G2",
+ "planos": [
+  {
+   "t0": 0.0,
+   "t1": 1.3,
+   "quien": "broll",
+   "composicion": "insert",
+   "costura": null,
+   "caja": [
+    0.222,
+    0.575,
+    0.741,
+    1.0
+   ],
+   "tipo_imagen": "pov",
+   "_pr_tipo": 0.9931,
+   "_letra": "H",
+   "desc": "POV: se ve una cama blanca con personas en ella, en un dormitorio con suelo claro",
+   "_sondeo": {
+    "mov": 1.69,
+    "tipo": {
+     "A": 0.0025,
+     "B": 0.0003,
+     "C": 0.001,
+     "D": 0.0001,
+     "E": 0.0001,
+     "F": 0.0001,
+     "G": 0.0003,
+     "H": 0.9931,
+     "I": 0.0025
+    },
+    "mp": {
+     "A": 0.0016,
+     "B": 0.8132,
+     "C": 0.0038,
+     "D": 0.1815
+    },
+    "desc_txt": "Se ve una cama blanca con personas en ella, en un dormitorio con suelo claro."
+   }
+  },
+  {
+   "t0": 1.3,
+   "t1": 2.67,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "persona",
+   "_pr_tipo": 0.9998,
+   "_letra": "H",
+   "persona": {
+    "mirada": false,
+    "postura": "acostado",
+    "orient": "perfil",
+    "sexo": "hombre",
+    "edad": "25-35",
+    "animo": "dolorido",
+    "tono": "luz cálida tenue",
+    "orientacion": "perfil"
+   },
+   "_sondeo": {
+    "mov": 5.48,
+    "mirada": {
+     "A": 0.0005,
+     "B": 0.9995,
+     "C": 0.0
+    },
+    "postura": {
+     "A": 0.018,
+     "B": 0.0005,
+     "C": 0.9809,
+     "D": 0.0006
+    },
+    "orient": {
+     "A": 0.0258,
+     "B": 0.9691,
+     "C": 0.0045,
+     "D": 0.0005
+    },
+    "sexo": {
+     "A": 1.0,
+     "B": 0.0,
+     "C": 0.0
+    },
+    "edad": {
+     "A": 0.2224,
+     "B": 0.7762,
+     "C": 0.0013,
+     "D": 0.0,
+     "E": 0.0,
+     "F": 0.0001
+    },
+    "animo": {
+     "A": 0.0,
+     "B": 0.0009,
+     "C": 0.9991,
+     "D": 0.0,
+     "E": 0.0,
+     "F": 0.0,
+     "G": 0.0,
+     "H": 0.0,
+     "I": 0.0,
+     "J": 0.0
+    },
+    "tono": {
+     "A": 0.0003,
+     "B": 0.9663,
+     "C": 0.0002,
+     "D": 0.0,
+     "E": 0.0001,
+     "F": 0.0331
+    },
+    "toma": {
+     "A": 0.0001,
+     "B": 0.0003,
+     "C": 0.0006,
+     "D": 0.9989,
+     "E": 0.0001
+    },
+    "tipo": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.0,
+     "D": 0.0,
+     "E": 0.0,
+     "F": 0.0,
+     "G": 0.0,
+     "H": 0.9998,
+     "I": 0.0001
+    },
+    "mp": {
+     "A": 0.0248,
+     "B": 0.0409,
+     "C": 0.9305,
+     "D": 0.0038
+    }
+   },
+   "orientacion": "perfil"
+  },
+  {
+   "t0": 2.67,
+   "t1": 4.0,
+   "quien": "broll",
+   "composicion": "insert",
+   "costura": null,
+   "caja": [
+    0.222,
+    0.588,
+    0.741,
+    1.0
+   ],
+   "tipo_imagen": "persona",
+   "_pr_tipo": 0.9696,
+   "_letra": "H",
+   "persona": {
+    "mirada": null,
+    "postura": null,
+    "orient": null,
+    "sexo": null,
+    "edad": null,
+    "animo": null,
+    "tono": "luz cálida tenue",
+    "orientacion": null
+   },
+   "_sondeo": {
+    "mov": 2.45,
+    "mirada": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 1.0
+    },
+    "postura": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.0,
+     "D": 1.0
+    },
+    "orient": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.0,
+     "D": 1.0
+    },
+    "sexo": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 1.0
+    },
+    "edad": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.0,
+     "D": 0.0,
+     "E": 0.0,
+     "F": 1.0
+    },
+    "animo": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.0,
+     "D": 0.0,
+     "E": 0.0,
+     "F": 0.0,
+     "G": 0.0,
+     "H": 0.0,
+     "I": 0.0,
+     "J": 1.0
+    },
+    "tono": {
+     "A": 0.0195,
+     "B": 0.9408,
+     "C": 0.0014,
+     "D": 0.0172,
+     "E": 0.0118,
+     "F": 0.0092
+    },
+    "toma": {
+     "A": 0.0002,
+     "B": 0.0,
+     "C": 0.0002,
+     "D": 0.0025,
+     "E": 0.9971
+    },
+    "tipo": {
+     "A": 0.0045,
+     "B": 0.001,
+     "C": 0.0045,
+     "D": 0.0009,
+     "E": 0.0005,
+     "F": 0.0007,
+     "G": 0.0005,
+     "H": 0.9696,
+     "I": 0.0178
+    },
+    "mp": {
+     "A": 0.0004,
+     "B": 0.0474,
+     "C": 0.0004,
+     "D": 0.9518
+    }
+   }
+  },
+  {
+   "t0": 4.0,
+   "t1": 5.33,
+   "quien": "broll",
+   "composicion": "insert",
+   "costura": null,
+   "caja": [
+    0.222,
+    0.583,
+    0.741,
+    1.0
+   ],
+   "tipo_imagen": "persona",
+   "_pr_tipo": 0.9435,
+   "_letra": "H",
+   "persona": {
+    "mirada": null,
+    "postura": null,
+    "orient": null,
+    "sexo": null,
+    "edad": null,
+    "animo": null,
+    "tono": "luz cálida tenue",
+    "orientacion": null
+   },
+   "_sondeo": {
+    "mov": 6.95,
+    "mirada": {
+     "A": 0.0,
+     "B": 0.0001,
+     "C": 0.9999
+    },
+    "postura": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.0005,
+     "D": 0.9995
+    },
+    "orient": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.0,
+     "D": 1.0
+    },
+    "sexo": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 1.0
+    },
+    "edad": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.0,
+     "D": 0.0,
+     "E": 0.0,
+     "F": 0.9999
+    },
+    "animo": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.0,
+     "D": 0.0,
+     "E": 0.0,
+     "F": 0.0,
+     "G": 0.0,
+     "H": 0.0,
+     "I": 0.0,
+     "J": 1.0
+    },
+    "tono": {
+     "A": 0.0067,
+     "B": 0.9883,
+     "C": 0.0005,
+     "D": 0.0009,
+     "E": 0.0031,
+     "F": 0.0005
+    },
+    "toma": {
+     "A": 0.0001,
+     "B": 0.0001,
+     "C": 0.0003,
+     "D": 0.0036,
+     "E": 0.996
+    },
+    "tipo": {
+     "A": 0.0064,
+     "B": 0.0014,
+     "C": 0.0039,
+     "D": 0.0011,
+     "E": 0.0004,
+     "F": 0.001,
+     "G": 0.001,
+     "H": 0.9435,
+     "I": 0.0415
+    },
+    "mp": {
+     "A": 0.0008,
+     "B": 0.0022,
+     "C": 0.0002,
+     "D": 0.9968
+    }
+   }
+  },
+  {
+   "t0": 5.33,
+   "t1": 6.67,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "pov",
+   "_pr_tipo": 0.9982,
+   "_letra": "H",
+   "desc": "POV: un hombre duerme en una cama blanca en un dormitorio, con una televisión encendida en la pared",
+   "_sondeo": {
+    "mov": 5.09,
+    "tipo": {
+     "A": 0.0001,
+     "B": 0.0,
+     "C": 0.0004,
+     "D": 0.0,
+     "E": 0.0,
+     "F": 0.0,
+     "G": 0.0001,
+     "H": 0.9982,
+     "I": 0.001
+    },
+    "mp": {
+     "A": 0.0232,
+     "B": 0.7675,
+     "C": 0.0917,
+     "D": 0.1177
+    },
+    "desc_txt": "Un hombre duerme en una cama blanca en un dormitorio, con una televisión encendida en la pared."
+   }
+  },
+  {
+   "t0": 6.67,
+   "t1": 8.47,
+   "quien": "broll",
+   "composicion": "insert",
+   "costura": null,
+   "caja": [
+    0.244,
+    0.575,
+    0.741,
+    1.0
+   ],
+   "tipo_imagen": "pov",
+   "_pr_tipo": 0.9894,
+   "_letra": "H",
+   "desc": "POV: no se distingue un objeto principal claro en el plano, solo una cama blanca en un interior",
+   "_sondeo": {
+    "mov": 1.64,
+    "tipo": {
+     "A": 0.0022,
+     "B": 0.0003,
+     "C": 0.0019,
+     "D": 0.0002,
+     "E": 0.0003,
+     "F": 0.0002,
+     "G": 0.0004,
+     "H": 0.9894,
+     "I": 0.0052
+    },
+    "mp": {
+     "A": 0.0004,
+     "B": 0.9876,
+     "C": 0.001,
+     "D": 0.011
+    },
+    "desc_txt": "No se distingue un objeto principal claro en el plano, solo una cama blanca en un interior."
+   }
+  },
+  {
+   "t0": 8.47,
+   "t1": 11.9,
+   "quien": "broll",
+   "composicion": "insert",
+   "costura": null,
+   "caja": [
+    0.037,
+    0.221,
+    0.719,
+    0.838
+   ],
+   "tipo_imagen": "persona",
+   "_pr_tipo": 1.0,
+   "_letra": "C",
+   "toma": "selfie",
+   "persona": {
+    "mirada": true,
+    "postura": "acostado",
+    "orient": "frente",
+    "sexo": "hombre",
+    "edad": "35-50",
+    "animo": "dolorido",
+    "tono": "luz cálida tenue",
+    "orientacion": "frente"
+   },
+   "_sondeo": {
+    "mov": 10.74,
+    "mirada": {
+     "A": 1.0,
+     "B": 0.0,
+     "C": 0.0
+    },
+    "postura": {
+     "A": 0.2661,
+     "B": 0.0002,
+     "C": 0.7233,
+     "D": 0.0103
+    },
+    "orient": {
+     "A": 1.0,
+     "B": 0.0,
+     "C": 0.0,
+     "D": 0.0
+    },
+    "sexo": {
+     "A": 1.0,
+     "B": 0.0,
+     "C": 0.0
+    },
+    "edad": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 1.0,
+     "D": 0.0,
+     "E": 0.0,
+     "F": 0.0
+    },
+    "animo": {
+     "A": 0.2893,
+     "B": 0.3278,
+     "C": 0.3714,
+     "D": 0.0032,
+     "E": 0.0036,
+     "F": 0.0009,
+     "G": 0.0022,
+     "H": 0.0006,
+     "I": 0.0003,
+     "J": 0.0006
+    },
+    "tono": {
+     "A": 0.0072,
+     "B": 0.937,
+     "C": 0.0529,
+     "D": 0.0023,
+     "E": 0.0006,
+     "F": 0.0001
+    },
+    "toma": {
+     "A": 0.9721,
+     "B": 0.0035,
+     "C": 0.0015,
+     "D": 0.0229,
+     "E": 0.0001
+    },
+    "tipo": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 1.0,
+     "D": 0.0,
+     "E": 0.0,
+     "F": 0.0,
+     "G": 0.0,
+     "H": 0.0,
+     "I": 0.0
+    },
+    "mp": {
+     "A": 0.0001,
+     "B": 0.0,
+     "C": 0.9999,
+     "D": 0.0
+    }
+   },
+   "orientacion": "frente"
+  },
+  {
+   "t0": 11.9,
+   "t1": 15.07,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "persona",
+   "_pr_tipo": 1.0,
+   "_letra": "C",
+   "toma": "selfie",
+   "persona": {
+    "mirada": true,
+    "postura": "sentado",
+    "orient": "frente",
+    "sexo": "hombre",
+    "edad": "35-50",
+    "animo": "dolorido",
+    "tono": "luz cálida tenue",
+    "orientacion": "frente"
+   },
+   "_sondeo": {
+    "mov": 15.98,
+    "mirada": {
+     "A": 1.0,
+     "B": 0.0,
+     "C": 0.0
+    },
+    "postura": {
+     "A": 0.8309,
+     "B": 0.0195,
+     "C": 0.0221,
+     "D": 0.1274
+    },
+    "orient": {
+     "A": 1.0,
+     "B": 0.0,
+     "C": 0.0,
+     "D": 0.0
+    },
+    "sexo": {
+     "A": 1.0,
+     "B": 0.0,
+     "C": 0.0
+    },
+    "edad": {
+     "A": 0.0,
+     "B": 0.0001,
+     "C": 0.9999,
+     "D": 0.0,
+     "E": 0.0,
+     "F": 0.0
+    },
+    "animo": {
+     "A": 0.0003,
+     "B": 0.0006,
+     "C": 0.9988,
+     "D": 0.0,
+     "E": 0.0,
+     "F": 0.0,
+     "G": 0.0002,
+     "H": 0.0,
+     "I": 0.0,
+     "J": 0.0
+    },
+    "tono": {
+     "A": 0.0001,
+     "B": 0.9991,
+     "C": 0.0006,
+     "D": 0.0,
+     "E": 0.0001,
+     "F": 0.0
+    },
+    "toma": {
+     "A": 0.0019,
+     "B": 0.0003,
+     "C": 0.0001,
+     "D": 0.9977,
+     "E": 0.0
+    },
+    "tipo": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 1.0,
+     "D": 0.0,
+     "E": 0.0,
+     "F": 0.0,
+     "G": 0.0,
+     "H": 0.0,
+     "I": 0.0
+    },
+    "mp": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 1.0,
+     "D": 0.0
+    }
+   },
+   "orientacion": "frente"
+  },
+  {
+   "t0": 15.07,
+   "t1": 18.23,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "persona",
+   "_pr_tipo": 0.9996,
+   "_letra": "H",
+   "persona": {
+    "mirada": false,
+    "postura": "acostado",
+    "orient": "perfil",
+    "sexo": "hombre",
+    "edad": "35-50",
+    "animo": "dolorido",
+    "tono": "luz cálida tenue",
+    "orientacion": "perfil"
+   },
+   "_sondeo": {
+    "mov": 7.24,
+    "mirada": {
+     "A": 0.0,
+     "B": 1.0,
+     "C": 0.0
+    },
+    "postura": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.989,
+     "D": 0.011
+    },
+    "orient": {
+     "A": 0.0046,
+     "B": 0.9866,
+     "C": 0.0066,
+     "D": 0.0022
+    },
+    "sexo": {
+     "A": 1.0,
+     "B": 0.0,
+     "C": 0.0
+    },
+    "edad": {
+     "A": 0.0,
+     "B": 0.0002,
+     "C": 0.9998,
+     "D": 0.0,
+     "E": 0.0,
+     "F": 0.0
+    },
+    "animo": {
+     "A": 0.0,
+     "B": 0.0015,
+     "C": 0.9985,
+     "D": 0.0,
+     "E": 0.0,
+     "F": 0.0,
+     "G": 0.0,
+     "H": 0.0,
+     "I": 0.0,
+     "J": 0.0
+    },
+    "tono": {
+     "A": 0.0,
+     "B": 0.9512,
+     "C": 0.0014,
+     "D": 0.0,
+     "E": 0.0,
+     "F": 0.0474
+    },
+    "toma": {
+     "A": 0.0001,
+     "B": 0.0003,
+     "C": 0.0006,
+     "D": 0.999,
+     "E": 0.0001
+    },
+    "tipo": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.0,
+     "D": 0.0,
+     "E": 0.0,
+     "F": 0.0,
+     "G": 0.0001,
+     "H": 0.9996,
+     "I": 0.0002
+    },
+    "mp": {
+     "A": 0.0046,
+     "B": 0.0022,
+     "C": 0.9892,
+     "D": 0.004
+    }
+   },
+   "orientacion": "perfil"
+  },
+  {
+   "t0": 18.23,
+   "t1": 23.3,
+   "quien": "broll",
+   "composicion": "insert",
+   "costura": null,
+   "caja": [
+    0.252,
+    0.579,
+    0.733,
+    0.996
+   ],
+   "tipo_imagen": "pov",
+   "_pr_tipo": 0.9801,
+   "_letra": "H",
+   "desc": "POV: se ve un objeto blanco sobre una superficie clara, con un fondo de cama",
+   "_sondeo": {
+    "mov": 1.7,
+    "tipo": {
+     "A": 0.0085,
+     "B": 0.0005,
+     "C": 0.0013,
+     "D": 0.0003,
+     "E": 0.0003,
+     "F": 0.0001,
+     "G": 0.0004,
+     "H": 0.9801,
+     "I": 0.0085
+    },
+    "mp": {
+     "A": 0.0199,
+     "B": 0.9582,
+     "C": 0.0065,
+     "D": 0.0155
+    },
+    "desc_txt": "Se ve un objeto blanco sobre una superficie clara, con un fondo de cama."
+   }
+  },
+  {
+   "t0": 23.3,
+   "t1": 33.37,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "persona",
+   "_pr_tipo": 1.0,
+   "_letra": "C",
+   "toma": "selfie",
+   "persona": {
+    "mirada": true,
+    "postura": "de_pie",
+    "orient": "frente",
+    "sexo": "hombre",
+    "edad": "35-50",
+    "animo": "tranquilo",
+    "tono": "luz cálida tenue",
+    "orientacion": "frente"
+   },
+   "_sondeo": {
+    "mov": 23.13,
+    "mirada": {
+     "A": 1.0,
+     "B": 0.0,
+     "C": 0.0
+    },
+    "postura": {
+     "A": 0.0,
+     "B": 0.9987,
+     "C": 0.0002,
+     "D": 0.0012
+    },
+    "orient": {
+     "A": 1.0,
+     "B": 0.0,
+     "C": 0.0,
+     "D": 0.0
+    },
+    "sexo": {
+     "A": 1.0,
+     "B": 0.0,
+     "C": 0.0
+    },
+    "edad": {
+     "A": 0.0,
+     "B": 0.0001,
+     "C": 0.9999,
+     "D": 0.0,
+     "E": 0.0,
+     "F": 0.0
+    },
+    "animo": {
+     "A": 0.003,
+     "B": 0.0002,
+     "C": 0.0005,
+     "D": 0.0016,
+     "E": 0.0001,
+     "F": 0.0003,
+     "G": 0.9545,
+     "H": 0.037,
+     "I": 0.0027,
+     "J": 0.0
+    },
+    "tono": {
+     "A": 0.1436,
+     "B": 0.7294,
+     "C": 0.1268,
+     "D": 0.0002,
+     "E": 0.0,
+     "F": 0.0
+    },
+    "toma": {
+     "A": 0.0003,
+     "B": 0.0001,
+     "C": 0.0001,
+     "D": 0.9995,
+     "E": 0.0
+    },
+    "tipo": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 1.0,
+     "D": 0.0,
+     "E": 0.0,
+     "F": 0.0,
+     "G": 0.0,
+     "H": 0.0,
+     "I": 0.0
+    },
+    "mp": {
+     "A": 0.0001,
+     "B": 0.0,
+     "C": 0.9998,
+     "D": 0.0
+    }
+   },
+   "orientacion": "frente"
+  },
+  {
+   "t0": 33.37,
+   "t1": 42.141361,
+   "quien": "placa",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "producto",
+   "_pr_tipo": 0.7756,
+   "_letra": "I",
+   "persona": {
+    "sexo": null,
+    "orientacion": null
+   },
+   "desc": "producto: anuncio de Tinicalm sobre bosque verde, promoviendo recuperar el silencio",
+   "_sondeo": {
+    "mov": 44.59,
+    "estilo": {
+     "A": 0.0021,
+     "B": 0.0473,
+     "C": 0.0002,
+     "D": 0.9504
+    },
+    "postura": {
+     "A": 0.0,
+     "B": 0.0002,
+     "C": 0.0,
+     "D": 0.9998
+    },
+    "orient": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.0,
+     "D": 1.0
+    },
+    "sexo": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 1.0
+    },
+    "edad": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.0,
+     "D": 0.0,
+     "E": 0.0,
+     "F": 1.0
+    },
+    "tipo": {
+     "A": 0.0721,
+     "B": 0.0036,
+     "C": 0.0076,
+     "D": 0.0036,
+     "E": 0.0028,
+     "F": 0.0032,
+     "G": 0.1189,
+     "H": 0.0125,
+     "I": 0.7756
+    },
+    "mp": {
+     "A": 0.0036,
+     "B": 0.0019,
+     "C": 0.0005,
+     "D": 0.994
+    },
+    "desc_txt": "Anuncio de Tinicalm sobre bosque verde, promoviendo recuperar el silencio."
+   }
+  }
+ ],
+ "transiciones": [],
+ "cortes_falsos_scene": [],
+ "overlays": [],
+ "_meta_banco_c": {
+  "pasos": [
+   "overlays",
+   "persona",
+   "tipo",
+   "trans"
+  ],
+  "version_tipo_persona": "v2-03-10",
+  "overlays_detalle": [
+   {
+    "t0": 33.43,
+    "t1": 35.13,
+    "texto": "Recupera / silencio tu",
+    "op": "B",
+    "pr": {
+     "A": 0.2018,
+     "B": 0.7982,
+     "C": 0.0
+    }
+   }
+  ],
+  "segundos": {
+   "region": 0.4,
+   "frames_tipo": 0.5,
+   "gemma_tipo": 10.0,
+   "gemma_persona": 13.0,
+   "gemma_desc": 12.3,
+   "frames_overlays": 0.0,
+   "gemma_overlays": 1.6,
+   "candidatos_transicion": 0.0,
+   "frames_trans": 1.9,
+   "gemma_trans": 55.6
+  },
+  "segundos_gemma_y_frames": 95.3,
+  "trans_detalle": [
+   {
+    "t": 1.3,
+    "origen": "limite_parcial",
+    "confianza": 0.5,
+    "p_mezcla": [
+     0.029,
+     0.037,
+     0.02
+    ]
+   },
+   {
+    "t": 2.67,
+    "origen": "limite_parcial",
+    "confianza": 1.0,
+    "p_mezcla": [
+     0.023,
+     0.023,
+     0.053
+    ]
+   },
+   {
+    "t": 4.0,
+    "origen": "limite_parcial",
+    "confianza": 1.0,
+    "p_mezcla": [
+     0.042,
+     0.023,
+     0.018
+    ]
+   },
+   {
+    "t": 5.33,
+    "origen": "limite_parcial",
+    "confianza": 1.0,
+    "p_mezcla": [
+     0.321,
+     0.165,
+     0.202
+    ]
+   },
+   {
+    "t": 6.67,
+    "origen": "limite_parcial",
+    "confianza": 1.0,
+    "p_mezcla": [
+     0.349,
+     0.223,
+     0.085
+    ]
+   },
+   {
+    "t": 11.9,
+    "origen": "limite_parcial",
+    "confianza": 1.0,
+    "p_mezcla": [
+     0.018,
+     0.001,
+     0.001
+    ]
+   }
+  ],
+  "trans_candidatos": "limites_plano: 6 de 11 (no secos o confianza < 0.75)",
+  "segundos_total_ref": 95.3
+ }
+}

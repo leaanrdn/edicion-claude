@@ -1,0 +1,299 @@
+{
+ "ref": "jj6",
+ "dur_s": 301.23,
+ "n_cortes": 15,
+ "banda": [
+  15,
+  21
+ ],
+ "sub": {
+  "hay": true,
+  "y_centro": 0.574
+ },
+ "n_eventos_escalon_crudos": 869,
+ "n_eventos_corte_crudos": 9,
+ "n_candidatos_overlay": 2,
+ "candidatos": [
+  {
+   "t": 13.95,
+   "t_ini": 13.87,
+   "t_fin": 14.0,
+   "caja_f": [
+    0.0,
+    0.0,
+    0.333,
+    0.438
+   ],
+   "nmax": 57,
+   "kind": "sale",
+   "step": 99.0,
+   "stab_a": 99.0,
+   "stab_b": 0.7
+  },
+  {
+   "t": 17.33,
+   "t_ini": 17.2,
+   "t_fin": 17.5,
+   "caja_f": [
+    0.111,
+    0.531,
+    0.722,
+    0.844
+   ],
+   "nmax": 39,
+   "kind": "entra",
+   "step": 99.0,
+   "stab_a": 2.9,
+   "stab_b": 99.0
+  }
+ ],
+ "elementos_sin_ocr": [
+  {
+   "tipo": "insert",
+   "t0": 0.47,
+   "t1": 2.45,
+   "caja": [
+    0.167,
+    0.656,
+    0.833,
+    1.0
+   ],
+   "fuente": "corte_parcial",
+   "cortes": null,
+   "dist_base": 101.0
+  },
+  {
+   "tipo": "insert",
+   "t0": 7.13,
+   "t1": 9.03,
+   "caja": [
+    0.111,
+    0.656,
+    0.889,
+    0.906
+   ],
+   "fuente": "corte_parcial",
+   "cortes": null,
+   "dist_base": 112.5
+  },
+  {
+   "tipo": "insert",
+   "t0": 9.03,
+   "t1": 11.57,
+   "caja": [
+    0.111,
+    0.656,
+    0.889,
+    0.906
+   ],
+   "fuente": "corte_parcial",
+   "cortes": null,
+   "dist_base": 77.0
+  },
+  {
+   "tipo": "insert",
+   "t0": 23.5,
+   "t1": 25.67,
+   "caja": [
+    0.056,
+    0.156,
+    0.944,
+    0.688
+   ],
+   "fuente": "corte_parcial",
+   "cortes": null,
+   "dist_base": 99.1
+  }
+ ],
+ "descartados_por_falta_de_texto": [],
+ "ocr_de_cache": true,
+ "splits": [],
+ "info_cortes_parciales": [
+  {
+   "t": 0.47,
+   "ig_big": 0.637,
+   "ch_big": 0.229,
+   "ig_fill": 0.64,
+   "ch_fill": 1.0,
+   "ig_caja": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "ch_caja": [
+    0.167,
+    0.656,
+    0.833,
+    1.0
+   ]
+  },
+  {
+   "t": 7.13,
+   "ig_big": 0.618,
+   "ch_big": 0.184,
+   "ig_fill": 0.62,
+   "ch_fill": 0.95,
+   "ig_caja": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "ch_caja": [
+    0.111,
+    0.656,
+    0.889,
+    0.906
+   ]
+  },
+  {
+   "t": 9.03,
+   "ig_big": 0.653,
+   "ch_big": 0.193,
+   "ig_fill": 0.65,
+   "ch_fill": 0.99,
+   "ig_caja": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "ch_caja": [
+    0.111,
+    0.656,
+    0.889,
+    0.906
+   ]
+  },
+  {
+   "t": 11.57,
+   "ig_big": 0.642,
+   "ch_big": 0.238,
+   "ig_fill": 0.64,
+   "ch_fill": 0.58,
+   "ig_caja": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "ch_caja": [
+    0.111,
+    0.375,
+    0.889,
+    0.906
+   ]
+  },
+  {
+   "t": 23.5,
+   "ig_big": 0.342,
+   "ch_big": 0.293,
+   "ig_fill": 0.61,
+   "ch_fill": 0.62,
+   "ig_caja": [
+    0.0,
+    0.438,
+    1.0,
+    1.0
+   ],
+   "ch_caja": [
+    0.056,
+    0.156,
+    0.944,
+    0.688
+   ]
+  },
+  {
+   "t": 25.67,
+   "ig_big": 0.354,
+   "ch_big": 0.28,
+   "ig_fill": 0.63,
+   "ch_fill": 0.59,
+   "ig_caja": [
+    0.0,
+    0.438,
+    1.0,
+    1.0
+   ],
+   "ch_caja": [
+    0.056,
+    0.156,
+    0.944,
+    0.688
+   ]
+  }
+ ],
+ "verdad_overlays": [
+  [
+   54.9,
+   57.7,
+   "flecha",
+   null
+  ],
+  [
+   54.9,
+   57.7,
+   "circulo",
+   null
+  ],
+  [
+   23.7,
+   25.67,
+   "rotulo",
+   "Células Dañadas"
+  ],
+  [
+   23.7,
+   25.67,
+   "rotulo",
+   "Células Reparadas"
+  ]
+ ],
+ "verdad_pip_insert": [
+  [
+   0.47,
+   2.43,
+   "insert",
+   [
+    0.18,
+    0.53,
+    0.82,
+    0.98
+   ]
+  ],
+  [
+   7.13,
+   9.03,
+   "insert",
+   [
+    0.14,
+    0.57,
+    0.85,
+    0.9
+   ]
+  ],
+  [
+   9.03,
+   11.57,
+   "insert",
+   [
+    0.15,
+    0.55,
+    0.85,
+    0.92
+   ]
+  ],
+  [
+   23.4,
+   25.67,
+   "insert",
+   [
+    0.09,
+    0.18,
+    0.91,
+    0.52
+   ]
+  ]
+ ]
+}

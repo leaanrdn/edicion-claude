@@ -1,0 +1,51 @@
+{
+ "notas": [
+  "Doc de bloques de **R74** — RÉPLICAS de 7 winners de OTRAS marcas (`t1`–`t7`: Forte Max, MenLab) con el TEXTO DEL CLIENTE verbatim (`MENTRA_RENOVADA_H16.docx`). Parte 1 de 2: la parte 2 (t8–t13) es R75.",
+  "De la referencia se copia la FORMA (orden de planos, estilo, encuadre, toma, ritmo, cortes, carteles, música); el contenido de cada plano es lo que dice NUESTRO guión ahí (las refs venden otra cosa: potencia, energía). Su producto pasa a **frasco de gotero Mentra**; la pipeta nunca entra a la boca (3D sublingual). Toda escena de NOCHE pasa a DÍA.",
+  "**Pieza 4 es VOZ EN OFF sobre b-roll** (la 6 es PIZARRA FACELESS: la mano señala, la voz en off sale de sus mismos bloques): la voz se genera igual en bloques de 8 s con un avatar (c4 «Narrador») que no sale en cuadro; en edición se usa su AUDIO sobre el b-roll (como R72 c1).",
+  "**c1 es DUALCAST con los dos EN CUADRO** (Leandro 07-10): el médico y la entrevistadora sentados juntos; cada bloque lleva quién habla y los dos con lipsync."
+ ],
+ "broll_files": [
+  "_raw/broll-c1.json",
+  "_raw/broll-c2.json",
+  "_raw/broll-c3.json",
+  "_raw/broll-c4.json",
+  "_raw/broll-c5.json",
+  "_raw/broll-c7.json"
+ ],
+ "broll": [],
+ "notas_final": [
+  "**Qué se genera:** c1 22 bloques (dualcast, 2 imágenes) · c2 11 · c3 10 (3 imágenes: paquete → caja → frasco) · c4 18 (sólo la voz) · c5 14 · c6 16 (pizarra faceless, 12 imágenes, sin b-roll) · c7 15 + el b-roll de cada pieza (VIDEO). Endcard: siempre RECICLADA (no se genera).",
+  "**Edición:** música de su referencia en las 7. Subtítulo = el ESTÁNDAR de la casa en todas."
+ ],
+ "creativos": {
+  "2": {
+   "titulo": "2 · de Forte Max — \"No compres Mentra si…\" (psicología inversa) · NIVEL PRODUCTO (avatar hombre 45-55, living luminoso)",
+   "generacion": "silencio",
+   "clip_s": 8,
+   "genero": "MALE",
+   "edad": 48,
+   "imagen": "LivingFrasco",
+   "prompt": "ugc, iphone selfie shot. Hombre argentino 48 años, canoso, barba corta canosa, remera gris, sentado en un living con estantería blanca; frasco de gotero Mentra en mano izquierda; de frente, mira a cámara, serio. Luz de día. Plano cercano.",
+   "selfie": [
+    "LivingFrasco"
+   ],
+   "objeto_en_mano": true,
+   "_objeto_en_mano": "t2: el hombre sostiene el producto desde el plano 1 y durante todo el a-roll → frasco de gotero Mentra en la imagen madre (sin «no text»).",
+   "winner": "t2",
+   "nota": "Referencia `t2` (49 s): **el hombre HABLA a cámara en selfie, sentado en el living, con el frasco en la mano** (planos 1, 2, 5, 7, 8, 12 = nuestro a-roll). B-rolls: c2-P03, P04 (= MISMO HOMBRE DEL A-ROLL en otro cuarto y otra ropa) · P06 (otro hombre mayor) · P09, P10, P11 (manos / caja con el frasco); los planos 6 y 9 pueden ser recuadro: medir con `caja_sobre_aroll.py` al editar. ⚠ La ref vende potencia sexual: en los b-roll sólo entra lo que dice nuestra frase. Cortes SECOS. Subtítulo = el ESTÁNDAR de la casa. Música de su referencia. Sin endcard (la ref cierra con el a-roll).",
+   "relleno": {
+    "HOOK": "Esto lo tendría que saber todo el mundo. Ojo con esto.",
+    "DOLOR 1/3": "Así es.",
+    "DOLOR 2/3": "Lo repito porque importa mucho.",
+    "DOLOR 3/3": "Es una de esas cosas que conviene saber. Así de simple.",
+    "SEMILLA DE CONSECUENCIA": "Y te lo digo con conocimiento de causa.",
+    "PRODUCTO 1/2": "Clarísimo.",
+    "PRODUCTO 2/2": "Tenelo muy en cuenta.",
+    "OFERTA 1/3": "Es algo que casi nadie te explica. Eso es lo que quiero que entiendas. Pensalo un segundo.",
+    "OFERTA 2/3": "No lo tomes a la ligera.",
+    "OFERTA 3/3": "Y esto le pasa a muchísima gente. Lo digo con total tranquilidad. Y nadie te lo dice así de claro. Posta."
+   }
+  }
+ }
+}

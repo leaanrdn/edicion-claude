@@ -1,0 +1,254 @@
+{
+ "clasif": [
+  {
+   "t0": 0.0,
+   "t1": 1.63,
+   "quien": "broll",
+   "composicion": "split_h",
+   "costura": 0.608,
+   "caja": null,
+   "_razon": "costura de consenso 0.61: arriba coincide (0.00), abajo cambia (0.51)",
+   "_hablando": true,
+   "_combo": 0.9322883635759354
+  },
+  {
+   "t0": 1.63,
+   "t1": 2.87,
+   "quien": "broll",
+   "composicion": "split_h",
+   "costura": 0.608,
+   "caja": null,
+   "_razon": "franja 0.61-1.00 a todo el ancho contra el a-roll (std 71)",
+   "_hablando": true,
+   "_combo": 1.2398307621479034
+  },
+  {
+   "t0": 2.87,
+   "t1": 3.87,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.56,
+    0.576,
+    0.999,
+    1.0
+   ],
+   "_razon": "persona chica pegada abajo-costado con otra figura mayor y el a-roll del video [consenso 0.61: arriba 0.00 abajo 0.43 ancho 0.62 seam 0.75 std 58]",
+   "_hablando": false,
+   "_combo": 0.7145899161696434
+  },
+  {
+   "t0": 3.87,
+   "t1": 5.33,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "cambia 0.11: otro plano entero [consenso 0.61: arriba 0.04 abajo 0.16 ancho 0.29 seam 0.70 std 66]",
+   "_hablando": true,
+   "_combo": 1.2212541997432709
+  },
+  {
+   "t0": 5.33,
+   "t1": 10.47,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "habla y no cambia contra el a-roll (cov 0.00)",
+   "_hablando": true,
+   "_combo": 1.057141274213791
+  },
+  {
+   "t0": 10.47,
+   "t1": 14.7,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "cambia 0.47: otro plano entero",
+   "_hablando": false,
+   "_combo": 0.3057957764249295
+  },
+  {
+   "t0": 14.7,
+   "t1": 19.07,
+   "quien": "broll",
+   "composicion": "split_h",
+   "costura": 0.608,
+   "caja": null,
+   "_razon": "franja 0.61-1.00 a todo el ancho contra el a-roll (std 67)",
+   "_hablando": true,
+   "_combo": 1.2369935810565948
+  },
+  {
+   "t0": 19.07,
+   "t1": 24.1,
+   "quien": "broll",
+   "composicion": "split_h",
+   "costura": 0.608,
+   "caja": null,
+   "_razon": "costura de consenso 0.61: arriba coincide (0.00), abajo cambia (0.54)",
+   "_hablando": true,
+   "_combo": 1.0481874719262123
+  },
+  {
+   "t0": 24.1,
+   "t1": 26.9,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "habla y no cambia contra el a-roll (cov 0.01)",
+   "_hablando": true,
+   "_combo": 1.0202122181653976
+  },
+  {
+   "t0": 26.9,
+   "t1": 29.4,
+   "quien": "broll",
+   "composicion": "split_h",
+   "costura": 0.608,
+   "caja": null,
+   "_razon": "costura de consenso 0.61: arriba coincide (0.00), abajo cambia (0.30)",
+   "_hablando": true,
+   "_combo": 0.8932070732116699
+  },
+  {
+   "t0": 29.4,
+   "t1": 31.33,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "cambia 0.51: otro plano entero",
+   "_hablando": false,
+   "_combo": null
+  },
+  {
+   "t0": 31.33,
+   "t1": 33.43,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "cambia 0.47: otro plano entero",
+   "_hablando": false,
+   "_combo": null
+  },
+  {
+   "t0": 33.43,
+   "t1": 37.7,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "habla y no cambia contra el a-roll (cov 0.01)",
+   "_hablando": true,
+   "_combo": 1.1493709087371826
+  },
+  {
+   "t0": 37.7,
+   "t1": 40.93,
+   "quien": "broll",
+   "composicion": "split_h",
+   "costura": 0.608,
+   "caja": null,
+   "_razon": "costura de consenso 0.61: arriba coincide (0.01), abajo cambia (0.29)",
+   "_hablando": false,
+   "_combo": 0.7416921108961105
+  },
+  {
+   "t0": 40.93,
+   "t1": 44.8,
+   "quien": "broll",
+   "composicion": "split_h",
+   "costura": 0.608,
+   "caja": null,
+   "_razon": "costura de consenso 0.61: arriba coincide (0.00), abajo cambia (0.24)",
+   "_hablando": true,
+   "_combo": 1.129919320344925
+  },
+  {
+   "t0": 44.8,
+   "t1": 49.2,
+   "quien": "broll",
+   "composicion": "split_h",
+   "costura": 0.608,
+   "caja": null,
+   "_razon": "costura de consenso 0.61: arriba coincide (0.00), abajo cambia (0.57)",
+   "_hablando": true,
+   "_combo": 0.8771323785185814
+  },
+  {
+   "t0": 49.2,
+   "t1": 53.13,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "cambia 0.56: otro plano entero",
+   "_hablando": false,
+   "_combo": null
+  },
+  {
+   "t0": 53.13,
+   "t1": 56.07,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "habla y no cambia contra el a-roll (cov 0.01)",
+   "_hablando": true,
+   "_combo": 0.9859402030706406
+  },
+  {
+   "t0": 56.07,
+   "t1": 61.13,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "cambia 0.15: otro plano entero [consenso 0.61: arriba 0.00 abajo 0.33 ancho 0.56 seam 0.81 std 58]",
+   "_hablando": true,
+   "_combo": 0.9234784170985222
+  },
+  {
+   "t0": 61.13,
+   "t1": 66.2,
+   "quien": "broll",
+   "composicion": "split_h",
+   "costura": 0.504,
+   "caja": null,
+   "_razon": "todo cambia + costura dura h en 0.504 (cob 0.81 marg 0.22)",
+   "_hablando": false,
+   "_combo": null
+  },
+  {
+   "t0": 66.2,
+   "t1": 108.367,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "habla y no cambia contra el a-roll (cov 0.00)",
+   "_hablando": true,
+   "_combo": 1.126343309879303
+  },
+  {
+   "t0": 108.367,
+   "t1": 333.389229,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "habla y no cambia contra el a-roll (cov 0.00)",
+   "_hablando": true,
+   "_combo": 1.166908159852028
+  }
+ ],
+ "n_planos": 22,
+ "boca_contra": "voz_aislada",
+ "placas_unidas": []
+}

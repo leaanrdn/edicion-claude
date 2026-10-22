@@ -1,0 +1,7 @@
+{"fecha":"12-10","quien":"Leandro",
+ "cita":"los recortes de comments de h25 solo quita espacio blanco. en el que ves algo que te estuve nombrando no lo quites, porque eso estuviste haciendo.",
+ "reglas_archivo":"reglas/SUBS-CARTELES-OVERLAYS.md","reglas_seccion":"## Cartel del hook: alternancia y posición fija (10-10)",
+ "reglas_texto":"(12-10, Leandro — corrige lo que se venía haciendo) RECORTAR una captura de comentario = SÓLO SACAR EL ESPACIO BLANCO de alrededor. NUNCA se saca ningún elemento del comentario: foto, usuario, tiempo, texto, corazón/like, «Responder», «Ocultar», «Enviar mensaje», nombre mencionado, emojis… Si un elemento de esos está en la captura, queda. (Error repetido: se recortaba al rectángulo del texto y se perdían foto/usuario/acciones.) Después, el recorte se escala de ancho a ancho.",
+ "skills":["edicion-aroll","composicion"],
+ "skill_texto":"(12-10) Recortar un comentario = SÓLO quitar el blanco de alrededor; ningún elemento (foto, usuario, tiempo, ♡, Responder, Ocultar…) se saca.",
+ "recordatorio":"Recorte de comentario = SÓLO quitar el BLANCO de alrededor; nunca sacar foto/usuario/tiempo/♡/Responder/Ocultar (12-10)."}

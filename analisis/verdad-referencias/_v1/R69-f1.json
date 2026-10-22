@@ -1,0 +1,74 @@
+{
+ "ref": "R69-f1",
+ "dur_s": 65.92,
+ "auditado_hasta_s": null,
+ "planos": [
+  {"t0": 0.0, "t1": 1.87, "quien": "broll", "composicion": "full", "costura": null, "caja": null, "medio": "video", "bn": false, "tipo_imagen": "otro", "desc": "close-up cenital de mesa de madera: frasco con ungüento verde, mano moliendo en mortero de piedra, hierbas alrededor; con cartel y desde 0.97 un insert 3D"},
+  {"t0": 1.87, "t1": 4.73, "quien": "broll", "composicion": "full", "costura": null, "caja": null, "medio": "video", "bn": false, "tipo_imagen": "persona_muda", "desc": "hombre mayor de perfil con ungüento verde aplicado en la mejilla y la mano sobre la oreja, luz dorada de exterior; cartel arriba"},
+  {"t0": 4.73, "t1": 6.5, "quien": "broll", "composicion": "full", "costura": null, "caja": null, "medio": "video", "bn": false, "tipo_imagen": "pov", "desc": "mano sosteniendo hojas de ginkgo sobre campo verde desenfocado"},
+  {"t0": 6.5, "t1": 7.53, "quien": "broll", "composicion": "full", "costura": null, "caja": null, "medio": "video", "bn": false, "tipo_imagen": "pov", "desc": "mano con ramita de vinca con flor violeta, campo"},
+  {"t0": 7.53, "t1": 8.2, "quien": "broll", "composicion": "full", "costura": null, "caja": null, "medio": "video", "bn": false, "tipo_imagen": "pov", "desc": "mano abierta con semillas, campo desenfocado"},
+  {"t0": 8.2, "t1": 8.97, "quien": "broll", "composicion": "full", "costura": null, "caja": null, "medio": "video", "bn": false, "tipo_imagen": "pov", "desc": "mano con manojo de espinaca con raíces y tierra, campo"},
+  {"t0": 8.97, "t1": 11.2, "quien": "broll", "composicion": "full", "costura": null, "caja": null, "medio": "video", "bn": false, "tipo_imagen": "otro", "desc": "el mismo mortero con ungüento y frasco del plano 1 (misma imagen repetida), sin cartel ni insert"},
+  {"t0": 11.2, "t1": 13.4, "quien": "broll", "composicion": "full", "costura": null, "caja": null, "medio": "video", "bn": false, "tipo_imagen": "pov", "desc": "mano con control remoto, televisión encendida al fondo, ambiente oscuro casi monocromo azul-gris (pulgar presiona botón)"},
+  {"t0": 13.4, "t1": 16.6, "quien": "broll", "composicion": "full", "costura": null, "caja": null, "medio": "video", "bn": false, "tipo_imagen": "persona_muda", "desc": "hombre ~50 camisa a cuadros en la mesa de cocina con plato de sopa, serio y luego sonríe; mujer ríe a un lado; tono desaturado"},
+  {"t0": 16.6, "t1": 19.8, "quien": "broll", "composicion": "full", "costura": null, "caja": null, "medio": "video", "bn": false, "tipo_imagen": "persona_muda", "desc": "hombre ~50 sentado en la cama con las manos en la cabeza, cerebro 3D translúcido con ondas dentro de la imagen, tono sepia desaturado, humo; se disuelve al 3D siguiente"},
+  {"t0": 19.8, "t1": 22.5, "quien": "broll", "composicion": "full", "costura": null, "caja": null, "medio": "video", "bn": false, "tipo_imagen": "3d", "desc": "3D nervio auditivo naranja translúcido con fibras y anillos concéntricos, fondo naranja"},
+  {"t0": 22.5, "t1": 24.23, "quien": "broll", "composicion": "full", "costura": null, "caja": null, "medio": "video", "bn": false, "tipo_imagen": "3d", "desc": "3D nervio auditivo con zona roja inflamada que lo aprieta, fondo azul-verdoso"},
+  {"t0": 24.23, "t1": 27.4, "quien": "broll", "composicion": "full", "costura": null, "caja": null, "medio": "video", "bn": false, "tipo_imagen": "pov", "desc": "manos sosteniendo ginkgo, vinca y espinaca; abajo manos moliendo en mortero, licuadora con jugo verde; entra con destello y sale en disolvencia"},
+  {"t0": 27.4, "t1": 30.1, "quien": "broll", "composicion": "full", "costura": null, "caja": null, "medio": "video", "bn": false, "tipo_imagen": "3d", "desc": "3D cabeza humana de perfil con cerebro y cuello, nervio amarillo luminoso, fondo azul"},
+  {"t0": 30.1, "t1": 32.1, "quien": "broll", "composicion": "split_v", "costura": 0.5, "caja": null, "medio": "video", "bn": false, "tipo_imagen": "3d", "desc": "3D microscópico de células ciliadas: mitad izquierda oscura roja dañada, mitad derecha rosada sana, separadas por una línea blanca fina en x≈50 %; no se sabe si es una sola imagen comparativa o dos clips"},
+  {"t0": 32.1, "t1": 34.8, "quien": "broll", "composicion": "full", "costura": null, "caja": null, "medio": "video", "bn": false, "tipo_imagen": "persona_muda", "desc": "mujer ~60 en la cama de noche, mano en la oreja, cerebro rojo 3D con ondas dentro de la imagen, luz azul de ventana"},
+  {"t0": 34.8, "t1": 37.87, "quien": "broll", "composicion": "full", "costura": null, "caja": null, "medio": "video", "bn": false, "tipo_imagen": "persona_muda", "desc": "hombre ~45 camisa azul en oficina, se pellizca el puente de la nariz, cerebro rojo 3D con ondas sobre la cabeza (dentro de la imagen)"},
+  {"t0": 37.87, "t1": 40.37, "quien": "broll", "composicion": "full", "costura": null, "caja": null, "medio": "video", "bn": false, "tipo_imagen": "persona_muda", "desc": "hombre ~55 remera beige sentado en sillón, parche redondo detrás de la oreja, sobre Tinicalm sobre la mesa, lámpara cálida"},
+  {"t0": 40.37, "t1": 42.67, "quien": "broll", "composicion": "full", "costura": null, "caja": null, "medio": "video", "bn": false, "tipo_imagen": "persona_muda", "desc": "pareja mayor durmiendo en cama, luz cálida de cabecera"},
+  {"t0": 42.67, "t1": 44.27, "quien": "broll", "composicion": "full", "costura": null, "caja": null, "medio": "video", "bn": false, "tipo_imagen": "producto", "desc": "mano sostiene sobre Tinicalm by Floravance frente a parque verde soleado (POV)"},
+  {"t0": 44.27, "t1": 45.57, "quien": "broll", "composicion": "full", "costura": null, "caja": null, "medio": "video", "bn": false, "tipo_imagen": "persona_muda", "desc": "doctor ~50 bata blanca en consultorio con diplomas y láminas de oído, sostiene un parche y el sobre; el cuadro se acerca/se mueve"},
+  {"t0": 45.57, "t1": 47.07, "quien": "broll", "composicion": "full", "costura": null, "caja": null, "medio": "video", "bn": false, "tipo_imagen": "persona_muda", "desc": "hombre ~45 camisa azul marino escribiendo en una mesa de oficina, perfil, cerebro verde luminoso 3D con trazo hasta el cuello dentro de la imagen"},
+  {"t0": 47.07, "t1": 48.23, "quien": "broll", "composicion": "full", "costura": null, "caja": null, "medio": "video", "bn": false, "tipo_imagen": "persona_muda", "desc": "mujer ~50 de perfil en una playa al atardecer, cerebro verde luminoso 3D en la cabeza dentro de la imagen"},
+  {"t0": 48.23, "t1": 50.0, "quien": "broll", "composicion": "split_v", "costura": 0.5, "caja": null, "medio": "video", "bn": false, "tipo_imagen": "3d", "desc": "3D dividido: izquierda pastilla blanca flotando en burbujas de jugo gástrico, derecha parche redondo con haces dorados sobre la piel; la mitad izquierda se disuelve al clip siguiente hacia 49.9"},
+  {"t0": 50.0, "t1": 53.73, "quien": "broll", "composicion": "full", "costura": null, "caja": null, "medio": "video", "bn": false, "tipo_imagen": "3d", "desc": "3D viaje: parche sobre piel con cuatro esferas de color que bajan, entran a un vaso sanguíneo con glóbulos y llegan al oído interno con la cóclea"},
+  {"t0": 53.73, "t1": 57.1, "quien": "broll", "composicion": "full", "costura": null, "caja": null, "medio": "video", "bn": false, "tipo_imagen": "persona_muda", "desc": "primer plano macro de oreja de hombre con parche redondo detrás; sus dedos se lo ajustan; fondo beige"},
+  {"t0": 57.1, "t1": 60.17, "quien": "broll", "composicion": "full", "costura": null, "caja": null, "medio": "video", "bn": false, "tipo_imagen": "selfie", "desc": "hombre ~55 canoso, remera oscura, sonríe a cámara en sala cálida con biblioteca, sostiene el sobre Tinicalm abajo; plano muy cercano"},
+  {"t0": 60.17, "t1": 65.92, "quien": "placa", "composicion": "full", "costura": null, "caja": null, "medio": "video", "bn": false, "tipo_imagen": "endcard", "desc": "placa de diseño gráfico sobre bosque verde: título dorado Recupera tu silencio, sobre Tinicalm con parche, lista de 3 ítems, botón Pídelo en Floravance.com y píldora Haz clic con mano; ya construida casi del todo al entrar, anima el asentamiento del título y la píldora"}
+ ],
+ "transiciones": [
+  {"t": 19.8, "tipo": "disolvencia"},
+  {"t": 22.5, "tipo": "disolvencia"},
+  {"t": 24.23, "tipo": "luz"},
+  {"t": 27.4, "tipo": "disolvencia"},
+  {"t": 50.0, "tipo": "disolvencia"}
+ ],
+ "cortes_falsos_scene": [
+  [0.9, 1.05],
+  [24.13, 24.33]
+ ],
+ "overlays": [
+  {"t0": 0.0, "t1": 4.7, "tipo": "cartel", "texto": "BAJA LOS ZUMBIDOS", "caja": [0.27, 0.12, 0.73, 0.24]},
+  {"t0": 0.97, "t1": 3.3, "tipo": "insert", "texto": null, "caja": [0.27, 0.62, 0.78, 0.92]}
+ ],
+ "subtitulo": {
+  "hay": true,
+  "estilo": "blanco_contorno_sin_caja",
+  "color_caja": null,
+  "mayusculas": false,
+  "karaoke": true,
+  "y_centro": 0.54,
+  "altura_fija": true,
+  "nota": "sans itálica semibold blanca con contorno/sombra negra, sin caja, minúscula, 1-2 líneas de 2-3 palabras centradas; la palabra activa va en amarillo y salta de palabra en palabra; parte palabras en dos líneas (transdé/rmico, promoci/ón, sue/ño); y 52-55 % fijo en toda la pieza, también sobre el endcard hasta ~63.8 s; sin subtítulo entre frases (ej. 36.0 s)"
+ },
+ "musica": null,
+ "estructura": {
+  "broll_hasta_s": 60.17,
+  "pct_persona_sola": 0.0
+ },
+ "no_determinado": [
+  "si el hombre del plano 27 (57.1-60.2) o el doctor del plano 21 hablan o es voz en off (se tomó como voz en off por el subtítulo; todo plano con persona = broll)",
+  "plano 15 (30.1-32.1) y plano 24 (48.2-50.0): si la costura vertical x≈50 % es una composición de dos clips o una sola imagen comparativa dentro del propio clip",
+  "plano 25 (50-53.7): si hay disolvencias internas hacia 50.6 y 52.0 o es un único viaje de cámara 3D (el scene score no marcó cortes)",
+  "si los planos de manos con plantas (3-6) son video o foto con zoom lento (se comparó pocos cuadros: se tomó video)",
+  "zooms de edición leves (punch-in) en los planos de personas",
+  "tiempo exacto de las disolvencias (±0.2 s) y del fin del insert (3.25-3.4 s)",
+  "música y sonido: no se evaluaron (solo cuadros); no hay transcripción en disco"
+ ]
+}

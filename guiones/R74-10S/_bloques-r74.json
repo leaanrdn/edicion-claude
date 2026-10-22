@@ -1,0 +1,272 @@
+{
+  "notas": [
+    "Doc de bloques de **R74** — RÉPLICAS de 7 winners de OTRAS marcas (`t1`–`t7`: Forte Max, MenLab) con el TEXTO DEL CLIENTE verbatim (`MENTRA_RENOVADA_H16.docx`). Parte 1 de 2: la parte 2 (t8–t13) es R75.",
+    "De la referencia se copia la FORMA (orden de planos, estilo, encuadre, toma, ritmo, cortes, carteles, música); el contenido de cada plano es lo que dice NUESTRO guión ahí (las refs venden otra cosa: potencia, energía). Su producto pasa a **frasco de gotero Mentra**; la pipeta nunca entra a la boca (3D sublingual). Toda escena de NOCHE pasa a DÍA.",
+    "**Pieza 4 es VOZ EN OFF sobre b-roll** (la 6 es PIZARRA FACELESS: la mano señala, la voz en off sale de sus mismos bloques): la voz se genera igual en bloques de 10 s con un avatar (c4 «Narrador») que no sale en cuadro; en edición se usa su AUDIO sobre el b-roll (como R72 c1).",
+    "**c1 es DUALCAST con los dos EN CUADRO** (Leandro 07-10): el médico y la entrevistadora sentados juntos; cada bloque lleva quién habla y los dos con lipsync."
+  ],
+  "broll_files": [
+    "_raw/broll-c1.json",
+    "_raw/broll-c4.json",
+    "_raw/broll-c7.json"
+  ],
+  "broll": [],
+  "creativos": {
+    "1": {
+      "titulo": "1 · de Forte Max — Un médico puntúa del 1 al 10 lo que se toma para el pitido · NIVEL SOLUCIÓN (avatar médico hombre 50-60 + entrevistadora joven)",
+      "generacion": "silencio",
+      "clip_s": 10,
+      "genero": "MALE",
+      "edad": 58,
+      "vo": {
+        "genero": "mujer",
+        "edad": 28,
+        "en_cuadro": true
+      },
+      "imagenes": [
+        [
+          "Entrevista",
+          "madre",
+          "ugc, iphone shot. Médico argentino 58 años, calvo, guardapolvo blanco, sentado a la izquierda; a su derecha mujer argentina 28 años, blazer negro, sentada con micrófono en mano; cada uno mira a cámara, tranquilo. Consultorio. Plano medio. no text."
+        ],
+        [
+          "EntrevistaFrasco",
+          "derivada",
+          "Sobre «Entrevista»: frasco de gotero Mentra en la mano del médico, a la altura del pecho."
+        ]
+      ],
+      "mapa": {
+        "HOOK": 0,
+        "HOOK + DOLOR": 0,
+        "DOLOR 1/4": 0,
+        "DOLOR 2/4": 0,
+        "DOLOR 3/4": 0,
+        "DOLOR 4/4": 0,
+        "SEMILLA DE CONSECUENCIA": 0,
+        "SEMILLA DE CONSECUENCIA + PRODUCTO": 0,
+        "PRODUCTO 1/5": 0,
+        "PRODUCTO 2/5": 0,
+        "PRODUCTO 3/5": 0,
+        "PRODUCTO 4/5": 1,
+        "PRODUCTO 5/5": 1,
+        "PRODUCTO + PRUEBA SOCIAL": 1,
+        "PRUEBA SOCIAL + OFERTA": 1,
+        "OFERTA 1/2": 1,
+        "OFERTA 2/2": 1
+      },
+      "objeto_en_mano": true,
+      "_objeto_en_mano": "t1: el médico sostiene el producto en el plano 11 (111-131 s, cuando lo nombra) → derivada con el frasco desde el bloque de «Mentra.» (PRODUCTO 3/3, en bloques de 11 s) hasta el final (sin «no text»).",
+      "winner": "t1",
+      "nota": "Referencia `t1` (147 s): **el médico (izquierda) y la entrevistadora (derecha, con micrófono) sentados juntos en el consultorio, LOS DOS EN CUADRO y los dos HABLAN** (en la ref el que pregunta es un hombre 35-50; acá una mujer ~28, Leandro 07-10). Planos 1-5, 7, 10, 11, 15, 16 = nuestro a-roll (mismo cuadro con acercamientos mínimos). B-rolls: c1-P06, P08, P09 (render 3D, pantalla completa) · P12, P13, P14 (selfies cortas de hombres con el frasco, 0,7-1 s c/u). **Carteles de puntaje** en edición, estilo de la ref (caja roja redondeada, texto blanco en mayúsculas condensadas, arriba del médico, centrada, entra con la respuesta y dura ~7-9 s): RUIDO BLANCO · GINKGO DE FARMACIA · COMPLEJOS DE 2 O 3 (rojos) · MENTRA 10/10 (verde). Sticker de reseñas sobre «Tienen muchísimas reseñas» (card, en edición). Cortes SECOS. Subtítulo = el ESTÁNDAR de la casa, sin tapar caras. Música de su referencia. Sin endcard (la ref cierra con el a-roll). ⛔ **Bloques de 10 s** (Leandro 10-10, todas las piezas sin generar; antes 11 s): 17 bloques que terminan en punto, relleno hasta el piso (140 fonemas) que se corta en edición.",
+      "relleno": {
+        "DOLOR 1/4": "Tal cual.",
+        "DOLOR 2/4": "Ojo con esto.",
+        "SEMILLA DE CONSECUENCIA": "Sin vueltas.",
+        "SEMILLA DE CONSECUENCIA + PRODUCTO": "Clarísimo.",
+        "PRODUCTO 1/5": "Así es.",
+        "PRODUCTO 2/5": "Posta.",
+        "PRODUCTO 3/5": "No lo tomes a la ligera.",
+        "PRODUCTO 4/5": "Es más común de lo que parece.",
+        "PRODUCTO 5/5": "Esto lo tendría que saber todo el mundo.",
+        "PRODUCTO + PRUEBA SOCIAL": "Es una de esas cosas que conviene saber.",
+        "PRUEBA SOCIAL + OFERTA": "Y te lo digo con conocimiento de causa. Tenelo muy en cuenta.",
+        "OFERTA 1/2": "Es algo que casi nadie te explica.",
+        "OFERTA 2/2": "Eso es lo que quiero que entiendas. Y esto le pasa a muchísima gente. Lo digo con total tranquilidad. Seguime un segundo más."
+      }
+    },
+    "4": {
+      "titulo": "4 · de Forte Max — \"Qué le pasa a tu cuerpo del día 1 al día 90\" (respuesta a comentario) · NIVEL PRODUCTO (voz en off masculina, sin persona a cámara)",
+      "generacion": "silencio",
+      "clip_s": 10,
+      "genero": "MALE",
+      "edad": 50,
+      "imagen": "Narrador",
+      "prompt": "ugc, iphone shot. Hombre argentino 50 años, pelo corto canoso, camisa azul, sentado en un escritorio de su casa; de frente, mira a cámara, tranquilo. Luz de día. Plano medio. no text.",
+      "winner": "t4",
+      "nota": "Referencia `t4` (117 s): **VOZ EN OFF masculina sobre 39 renders 3D** (nadie habla en cuadro). La voz sale de estos bloques (avatar «Narrador», no sale en cuadro); en edición va SÓLO su audio sobre los clips c4-P… (46: los 39 planos + 7 extra porque nuestra VO es más larga). Planos 14, 17, 28 y 37 de la ref = FOTO con zoom (zoom en edición). **En edición, no se generan:** el sticker «Respondiendo a [EJEMPLO – reemplazar por comentario real]: ¿En cuánto tiempo funciona?» al arrancar · las placas SEMANA 1 · SEMANA 2 · MES 1 · MES 3 con el estilo de la ref · las capturas de reseñas sobre P35-P37. Subtítulo = el ESTÁNDAR de la casa. Música de su referencia. Endcard = RECICLADA.",
+      "relleno": {
+        "HOOK": "Es importante que lo sepas.",
+        "DOLOR": "Te lo cuento tal cual es.",
+        "SEMILLA DE CONSECUENCIA + PRODUCTO": "Esto lo tendría que saber todo el mundo. Así es.",
+        "PRODUCTO 2/8": "Es una de esas cosas que conviene saber.",
+        "PRODUCTO 3/8": "Ojo con esto.",
+        "PRODUCTO 4/8": "Y te lo digo con conocimiento de causa.",
+        "PRODUCTO 5/8": "Es algo que casi nadie te explica. Posta.",
+        "PRODUCTO 6/8": "Te juro.",
+        "PRODUCTO + PRUEBA SOCIAL": "De verdad.",
+        "PRUEBA SOCIAL + OFERTA": "Eso es lo que quiero que entiendas. Es más común de lo que parece.",
+        "OFERTA": "Te lo digo en serio."
+      }
+    },
+    "6": {
+      "titulo": "6 · de MenLab — \"Tu pitido en el oído no es solo la edad\" (3 mentiras) · NIVEL PROBLEMA (PIZARRA FACELESS: sólo la mano que señala + voz en off masculina)",
+      "generacion": "silencio",
+      "clip_s": 10,
+      "genero": "MALE",
+      "edad": 45,
+      "imagenes": [
+        [
+          "Mentiras 1 · la cabeza",
+          "madre",
+          "Plano frontal cerrado de una pizarra blanca de pared, ocupando todo el cuadro. En la pizarra, un DIBUJO grande a marcador negro: una cabeza de perfil de trazo simple con tres ondas saliendo del oído; alrededor, tres rótulos escritos a mano, cada uno tachado con una línea de MARCADOR ROJO: LA EDAD · ESTÁS LOCO · ACOSTUMBRARSE. Desde abajo a la derecha entra SOLO una mano de hombre con el dedo señalando, sin marcador; nadie en cuadro salvo la mano. Plano cerrado, frontal y perpendicular de la pizarra llenando el cuadro, luz pareja, sin renglones de texto. Rótulos exactos, sin comillas ni sinónimos. No escribir riego, tinnitus, curar ni revertir. texto solo en español, nunca traducir al inglés. no ui. no blur."
+        ],
+        [
+          "Mentiras 2 · el encadenado",
+          "derivada ← Mentiras 1 (cambio TOTAL)",
+          "Sobre Mentiras 1: la misma pizarra blanca, marco, encuadre, luz y mano. LA PIZARRA ES LA MISMA pero quedó borrada y tiene un DIBUJO nuevo a marcador negro: un muñeco de palo de pie, con tres cadenas que lo atan al piso, cada una con un candado numerado 1, 2 y 3; arriba, un solo rótulo: 3 MENTIRAS. Desde abajo a la derecha entra SOLO una mano de hombre con el dedo señalando, sin marcador; nadie en cuadro salvo la mano. Plano cerrado, frontal y perpendicular de la pizarra llenando el cuadro, luz pareja, sin renglones de texto. Rótulos exactos, sin comillas ni sinónimos. No escribir riego, tinnitus, curar ni revertir. texto solo en español, nunca traducir al inglés. no ui. no blur."
+        ],
+        [
+          "Mentiras 3 · la edad",
+          "derivada ← Mentiras 2 (cambio MÍNIMO)",
+          "Sobre Mentiras 2: la misma pizarra, encuadre, luz y mano. EL DIBUJO NO SE REDIBUJA NI SE MUEVE. En la pizarra se suma SOLO esto: junto al candado 1, el rótulo LA EDAD y dos muñequitos chicos: uno viejito con bastón durmiendo con zzz, y uno joven en la cama con los ojos abiertos y ondas saliendo del oído. Rótulos exactos, sin comillas ni sinónimos. No escribir riego, tinnitus, curar ni revertir. texto solo en español, nunca traducir al inglés. no ui. no blur."
+        ],
+        [
+          "Mentiras 4 · la edad tachada",
+          "derivada ← Mentiras 3 (cambio MÍNIMO)",
+          "Sobre Mentiras 3: la misma pizarra, encuadre, luz y mano. EL DIBUJO NO SE REDIBUJA NI SE MUEVE. En la pizarra se suma SOLO esto: el rótulo LA EDAD aparece tachado con una cruz de MARCADOR ROJO. Nada nuevo escrito. Rótulos exactos, sin comillas ni sinónimos. No escribir riego, tinnitus, curar ni revertir. texto solo en español, nunca traducir al inglés. no ui. no blur."
+        ],
+        [
+          "Mentiras 5 · tu cabeza",
+          "derivada ← Mentiras 4 (cambio MÍNIMO)",
+          "Sobre Mentiras 4: la misma pizarra, encuadre, luz y mano. EL DIBUJO NO SE REDIBUJA NI SE MUEVE, y la cruz roja anterior queda idéntica. En la pizarra se suma SOLO esto: junto al candado 2, el rótulo TU CABEZA tachado con una cruz de MARCADOR ROJO. Rótulos exactos, sin comillas ni sinónimos. No escribir riego, tinnitus, curar ni revertir. texto solo en español, nunca traducir al inglés. no ui. no blur."
+        ],
+        [
+          "Mentiras 6 · lo que lo sube",
+          "derivada ← Mentiras 5 (cambio MÍNIMO)",
+          "Sobre Mentiras 5: la misma pizarra, encuadre, luz y mano. EL DIBUJO NO SE REDIBUJA NI SE MUEVE, y las cruces rojas quedan idénticas. En la pizarra se suma SOLO esto: junto a la cabeza del muñeco, un rayito y una lunita dibujados, con una flecha de MARCADOR NARANJA hacia arriba. Nada nuevo escrito. Rótulos exactos, sin comillas ni sinónimos. No escribir riego, tinnitus, curar ni revertir. texto solo en español, nunca traducir al inglés. no ui. no blur."
+        ],
+        [
+          "Mentiras 7 · acostumbrarse",
+          "derivada ← Mentiras 6 (cambio MÍNIMO)",
+          "Sobre Mentiras 6: la misma pizarra, encuadre, luz y mano. EL DIBUJO NO SE REDIBUJA NI SE MUEVE. En la pizarra se suma SOLO esto: junto al candado 3, el rótulo ACOSTUMBRARSE, y tres flechitas negras que le llegan desde un estetoscopio, una casita y un celular dibujados chiquitos. Rótulos exactos, sin comillas ni sinónimos. No escribir riego, tinnitus, curar ni revertir. texto solo en español, nunca traducir al inglés. no ui. no blur."
+        ],
+        [
+          "Mentiras 8 · acostumbrarse tachado",
+          "derivada ← Mentiras 7 (cambio MÍNIMO)",
+          "Sobre Mentiras 7: la misma pizarra, encuadre, luz y mano. EL DIBUJO NO SE REDIBUJA NI SE MUEVE. En la pizarra se suma SOLO esto: el rótulo ACOSTUMBRARSE aparece tachado con una cruz de MARCADOR ROJO. Nada nuevo escrito. Rótulos exactos, sin comillas ni sinónimos. No escribir riego, tinnitus, curar ni revertir. texto solo en español, nunca traducir al inglés. no ui. no blur."
+        ],
+        [
+          "Mentiras 9 · todo el día",
+          "derivada ← Mentiras 1 (cambio TOTAL)",
+          "Sobre Mentiras 1: la misma pizarra blanca, marco, encuadre, luz y mano. LA PIZARRA ES LA MISMA pero quedó borrada y tiene un solo DIBUJO a marcador negro: un muñeco de palo acostado en una cama, con ondas saliendo del oído; un sol arriba a la izquierda y una luna arriba a la derecha, y una línea de MARCADOR ROJO que va del sol a la luna sin cortarse. Ningún rótulo. Desde abajo a la derecha entra SOLO una mano de hombre con el dedo señalando, sin marcador; nadie en cuadro salvo la mano. Plano cerrado, frontal y perpendicular de la pizarra llenando el cuadro, luz pareja, sin renglones de texto. Rótulos exactos, sin comillas ni sinónimos. No escribir riego, tinnitus, curar ni revertir. texto solo en español, nunca traducir al inglés. no ui. no blur."
+        ],
+        [
+          "Mentiras 10 · se instala",
+          "derivada ← Mentiras 9 (cambio MÍNIMO)",
+          "Sobre Mentiras 9: la misma pizarra, encuadre, luz y mano. EL DIBUJO NO SE REDIBUJA NI SE MUEVE, y la línea roja queda idéntica. En la pizarra se suma SOLO esto: al costado de la cama, una flecha de MARCADOR ROJO en escalones que sube. Nada nuevo escrito. Rótulos exactos, sin comillas ni sinónimos. No escribir riego, tinnitus, curar ni revertir. texto solo en español, nunca traducir al inglés. no ui. no blur."
+        ],
+        [
+          "Mentiras 11 · las cadenas cortadas",
+          "derivada ← Mentiras 2 (cambio TOTAL)",
+          "Sobre Mentiras 2: la misma pizarra blanca, marco, encuadre, luz y mano. LA PIZARRA ES LA MISMA pero quedó borrada y tiene un solo DIBUJO de conclusión a marcador negro: el muñeco de palo de pie y libre, las tres cadenas cortadas en el piso, y las ondas del oído más chicas, con una flecha de MARCADOR VERDE hacia abajo. Sin frascos ni goteros dibujados. Ningún rótulo. Desde abajo a la derecha entra SOLO una mano de hombre con el dedo señalando, sin marcador; nadie en cuadro salvo la mano. Plano cerrado, frontal y perpendicular de la pizarra llenando el cuadro, luz pareja, sin renglones de texto. Rótulos exactos, sin comillas ni sinónimos. No escribir riego, tinnitus, curar ni revertir. texto solo en español, nunca traducir al inglés. no ui. no blur."
+        ],
+        [
+          "Mentiras 12 · el frasco del costado (CTA)",
+          "derivada ← Mentiras 11 (cambio MÍNIMO)",
+          "Sobre Mentiras 11: la misma pizarra, encuadre, luz y mano. EL DIBUJO NO SE REDIBUJA NI SE MUEVE: las cadenas cortadas y la flecha VERDE quedan idénticas. En la pizarra se suma SOLO esto: abajo a la derecha, DIBUJADO a marcador negro igual que el resto, chiquito y a un costado, un frasco de gotero sin ninguna letra, sin que nada lo señale. Nada nuevo escrito. Rótulos exactos, sin comillas ni sinónimos. No escribir riego, tinnitus, curar ni revertir. texto solo en español, nunca traducir al inglés. no ui. no blur."
+        ]
+      ],
+      "mapa": {
+        "HOOK": 0,
+        "HOOK + DOLOR": 1,
+        "DOLOR 1/6": 2,
+        "DOLOR 2/6": 3,
+        "DOLOR 3/6": 5,
+        "DOLOR 4/6": 6,
+        "DOLOR 5/6": 7,
+        "DOLOR 6/6": 8,
+        "DOLOR + SEMILLA DE CONSECUENCIA": 8,
+        "SEMILLA DE CONSECUENCIA": 9,
+        "PRODUCTO + PRUEBA SOCIAL": 10,
+        "OFERTA 1/2": 10,
+        "OFERTA 2/2": 11
+      },
+      "senala": {
+        "HOOK": "los tres rótulos tachados, de a uno",
+        "HOOK + DOLOR": "el muñeco encadenado y los tres candados",
+        "DOLOR 1/6": "los dos muñequitos, primero el viejito y después el joven",
+        "DOLOR 2/6": "la cruz roja sobre LA EDAD",
+        "DOLOR 3/6": "la cruz roja sobre TU CABEZA y después el rayito y la lunita",
+        "DOLOR 4/6": "el estetoscopio, la casita y el celular",
+        "DOLOR 5/6": "la cruz roja sobre ACOSTUMBRARSE",
+        "DOLOR 6/6": "la línea roja, del sol a la luna",
+        "DOLOR + SEMILLA DE CONSECUENCIA": "el sol y después la luna",
+        "SEMILLA DE CONSECUENCIA": "el muñeco acostado en la cama",
+        "PRODUCTO + PRUEBA SOCIAL": "las cadenas cortadas en el piso y la flecha verde",
+        "OFERTA 1/2": "las cadenas cortadas, una por una",
+        "OFERTA 2/2": "la flecha verde que baja"
+      },
+      "winner": "t6",
+      "nota": "Referencia `t6` (120 s): voz en off masculina sobre pizarra blanca. **PIZARRA FACELESS (Leandro 09-10):** sólo la mano de hombre que SEÑALA (sin marcador), cámara estática, VO hombre 45 (no-lipsync), SIN b-roll. 12 imágenes (madre «Mentiras 1» + derivadas; reparto 1×8 · 2×4): la cabeza con los 3 rótulos tachados → el muñeco encadenado con 3 candados (dibujo de la ref) → una cadena por mentira → cadenas cortadas → gotero dibujado al costado sólo en la oferta. ⚠ Al generar: los rótulos tienen que decir EXACTO LA EDAD / TU CABEZA / ACOSTUMBRARSE / 3 MENTIRAS (Nanobanana usa sinónimos). Subtítulo = ESTÁNDAR de la casa. Música de su referencia. Endcard = RECICLADA.",
+      "relleno": {
+        "HOOK": "Esto lo tendría que saber todo el mundo. Pensalo un segundo.",
+        "HOOK + DOLOR": "Es importante que lo sepas.",
+        "DOLOR 1/6": "Fijate bien en esto.",
+        "DOLOR 2/6": "Es una de esas cosas que conviene saber. Tal cual.",
+        "DOLOR 4/6": "Y te lo digo con conocimiento de causa. Así es.",
+        "DOLOR 5/6": "Lo repito porque importa mucho.",
+        "DOLOR 6/6": "Es así, de verdad.",
+        "SEMILLA DE CONSECUENCIA": "Es algo que casi nadie te explica. No lo tomes a la ligera.",
+        "PRODUCTO + PRUEBA SOCIAL": "Por eso te lo quiero contar.",
+        "OFERTA 1/2": "Mirá lo que te estoy diciendo."
+      }
+    },
+    "7": {
+      "titulo": "7 · de MenLab — \"Por qué son tres meses\" (testimonio mes a mes) · NIVEL PRODUCTO (avatar hombre 35-50, calvo con barba, selfie en su cuarto)",
+      "generacion": "silencio",
+      "clip_s": 10,
+      "genero": "MALE",
+      "edad": 45,
+      "imagenes": [
+        [
+          "Cuarto",
+          "madre",
+          "ugc, iphone selfie shot. Hombre argentino 45 años, calvo, barba corta entrecana, remera verde oliva, sentado en su cuarto, estantería de madera y cortina blanca atrás; de frente, mira a cámara, tranquilo. Luz de día. Plano cercano. no text."
+        ],
+        [
+          "CuartoFrasco",
+          "derivada",
+          "Sobre «Cuarto»: frasco de gotero Mentra en mano izquierda, abajo del cuadro."
+        ]
+      ],
+      "mapa": {
+        "HOOK + DOLOR": 0,
+        "DOLOR + SEMILLA DE CONSECUENCIA": 0,
+        "PRODUCTO 1/7": 0,
+        "PRODUCTO 2/7": 1,
+        "PRODUCTO 3/7": 1,
+        "PRODUCTO 4/7": 1,
+        "PRODUCTO 5/7": 1,
+        "PRODUCTO 6/7": 1,
+        "PRODUCTO 7/7": 1,
+        "PRUEBA SOCIAL + OFERTA": 1,
+        "OFERTA": 1
+      },
+      "selfie": [
+        "Cuarto",
+        "CuartoFrasco"
+      ],
+      "objeto_en_mano": true,
+      "_objeto_en_mano": "t7: el frasco aparece abajo del cuadro desde el plano 17 (18,8 s, ~28 % del video; visible en 17, 22, 27, 35, 40, 41) → derivada desde PRODUCTO 1/8 (sin «no text»).",
+      "winner": "t7",
+      "nota": "Referencia `t7` (68 s): **el hombre HABLA en selfie en su cuarto** en ~12 tramos cortos (planos 3-5, 15, 17, 22, 27, 28, 35, 36, 40, 41 = nuestro a-roll; desde el 17 con el frasco); el resto son 32 b-rolls (16 ACTING de otros hombres, 7 render 3d, producto con plantas) + c7-P33 = el MISMO HOMBRE en selfie EN ESPEJO en otro cuarto y otra ropa. Planos 13 y 30 pueden ser recuadro (medir con `caja_sobre_aroll.py`); el 43 es un recuadro arriba. Cifras de la ref («4 meses») → «tres meses» en edición (caja blanca chica al centro, y≈0,75). Cierre (planos 49-50): cartel con el link en caja negra con borde luminoso, estilo de la ref + endcard RECICLADA. Cortes SECOS. Subtítulo = el ESTÁNDAR de la casa. Música de su referencia.",
+      "relleno": {
+        "HOOK + DOLOR": "Pensalo un segundo.",
+        "DOLOR + SEMILLA DE CONSECUENCIA": "Es más común de lo que parece.",
+        "PRODUCTO 1/7": "Lo repito porque importa mucho.",
+        "PRODUCTO 2/7": "Esto lo tendría que saber todo el mundo. Es así, de verdad.",
+        "PRODUCTO 3/7": "Es una de esas cosas que conviene saber.",
+        "PRODUCTO 4/7": "Y te lo digo con conocimiento de causa. Fijate bien en esto.",
+        "PRODUCTO 5/7": "Ojo con esto.",
+        "PRODUCTO 6/7": "Tal cual.",
+        "PRODUCTO 7/7": "Quedate con esto.",
+        "PRUEBA SOCIAL + OFERTA": "Es algo que casi nadie te explica.",
+        "OFERTA": "Sin vueltas."
+      }
+    }
+  },
+  "notas_final": [
+    "**Qué se genera:** c1 22 bloques (dualcast, 2 imágenes) · c2 11 · c3 10 (3 imágenes: paquete → caja → frasco) · c4 18 (sólo la voz) · c5 14 · c6 16 (pizarra faceless, 12 imágenes, sin b-roll) · c7 15 + el b-roll de cada pieza (VIDEO). Endcard: siempre RECICLADA (no se genera).",
+    "**Edición:** música de su referencia en las 7. Subtítulo = el ESTÁNDAR de la casa en todas."
+  ]
+}

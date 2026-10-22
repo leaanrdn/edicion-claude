@@ -1,0 +1,7 @@
+{"fecha":"12-10","quien":"Leandro",
+ "cita":"H26-ad7 está MAL. desde segundo 0:03,5. además NO quiero este remarco blureado; debe ser el video a-roll normal, sin modificar el encuadre.",
+ "reglas_archivo":"reglas/FOUNDER-GRABACION-REAL.md","reglas_seccion":"## Pip croma de esquina — tamaño estándar",
+ "reglas_texto":"(12-10, Leandro, H26 ad7) El A-ROLL FULL va NORMAL, SIN modificar el encuadre: prohibido achicarlo/bajarlo con el borde blureado alrededor (`bajar_aroll_titular.py`, `_titular_bajo.mp4`, escala 0,80-0,93). El titular va encima del a-roll tal cual (`--tapar-cabeza` / `--y` del cartel; si choca la cabeza, se acorta el titular a su lectura mínima o se mueve, nunca se reencuadra a la persona). Además: un tramo de RESEÑAS a pantalla completa sobre fondo blanco salió como pantalla BLANCA casi vacía con texto chico y pálido (3,3-7,05 s) y ningún gate lo vio (contraste «SIN MEDIR» sobre blanco): las reseñas van como CARD sobre el a-roll (método H25 ad4/ad7, y≈1400) y la lectura de coherencia/`leer_frames` tiene que confirmar que el texto se LEE.",
+ "skills":["edicion-aroll","croma-pip"],
+ "skill_texto":"(12-10) A-roll FULL = encuadre NORMAL: nunca achicado/bajado con borde blureado (`bajar_aroll_titular` prohibido). Reseñas = card sobre el a-roll, no pantalla blanca completa.",
+ "recordatorio":"A-roll FULL sin reencuadre: NUNCA `bajar_aroll_titular` / borde blureado · reseñas = card sobre a-roll, no pantalla blanca (12-10)."}

@@ -1,0 +1,16 @@
+{
+ "fecha": "21-10",
+ "quien": "Leandro",
+ "cita": "subiste todo mal, la re cagaste. entregaste en h54 y h59; en tu defensa estaban mal rotulados los drives con el numero de renovada. ahora sí ya lo corregí. cuando veas un drive sin numero de renovada, lo corriges SI O SI.",
+ "reglas_archivo": "reglas/SISTEMA-Y-PROTOCOLO.md",
+ "reglas_seccion": "## Nombre de una renovada = H<NN> (16-10)",
+ "reglas_texto": "⛔⛔ (21-10, Leandro) CARPETA DE DRIVE DE UNA RENOVADA SIN SU NÚMERO → SE CORRIGE SÍ O SÍ, antes de bajar, editar o entregar. El número lo da la tarjeta del artifact REAL que la enlaza («CARPETA» → «ABRIR»; campo `codigo` = H<NN>). Si el nombre de la carpeta no empieza con ese «H<NN>», se renombra a «H<NN> <nombre que tenía>»: conector Drive `update_file` con el ID exacto (sale de `tabs_context_mcp` al abrir «ABRIR»; `get_file_metadata` da `readOnly:false` = se puede) o, si falla, Chrome con `/u/0/`. Verificar con `get_file_metadata` que el título quedó. Si la carpeta trae OTRO número que la tarjeta (dos tarjetas a la misma carpeta, o «H59» enlazada desde H54), NO se edita ni se entrega: se frena y se le pregunta a Leandro. Causa (21-10): la carpeta «H59 Renovada 3» era la de H54 → se entregó en H54 y H59 cruzado.",
+ "skills": ["renovacion"],
+ "skill_texto": "(21-10, Leandro) Carpeta de Drive de una renovada sin «H<NN>» al principio → renombrarla SÍ O SÍ con el número de la tarjeta del artifact que la enlaza, antes de bajar/editar/entregar; número distinto al de la tarjeta → frenar y preguntar.",
+ "recordatorio": "Carpeta de Drive de renovada sin «H<NN>» (el de la tarjeta del artifact que la enlaza) → renombrarla SÍ O SÍ antes de bajar/editar/entregar; con OTRO número → frenar y preguntar (Leandro 21-10).",
+ "imprevisto": {
+  "sintoma": "Entrega cruzada H54/H59: la tarjeta H54 del artifact enlazaba la carpeta «H59 Renovada 3»",
+  "causa": "carpeta de Drive mal rotulada (número de renovada equivocado/ausente); se tomó el nombre de la carpeta como verdad",
+  "accion": "renombrar la carpeta con el H<NN> de la tarjeta que la enlaza (update_file); número distinto → frenar y preguntar. reglas/SISTEMA-Y-PROTOCOLO.md § Nombre de una renovada"
+ }
+}

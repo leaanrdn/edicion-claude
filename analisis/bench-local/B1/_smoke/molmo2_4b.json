@@ -1,0 +1,34 @@
+{
+ "etapa": "B1",
+ "candidato": "molmo2_4b",
+ "fecha": "2026-10-14",
+ "puntaje": 0.5,
+ "metrica": "acc 4 clases (1,00/1,05/1,10/1,20)",
+ "sentido": "mayor",
+ "n": 2,
+ "detalle": {
+  "acc_4clases": 0.5,
+  "acc_hay_zoom": 0.5,
+  "acc_por_zoom": {
+   "1.0": 0.0,
+   "1.05": 1.0
+  },
+  "azar": 0.25
+ },
+ "info": {},
+ "s_por_fila": 1.508,
+ "segundos_total": 3.0,
+ "segundos_carga": 45.6,
+ "version": {
+  "python": "3.12.8",
+  "torch": "2.6.0+cu124",
+  "transformers": "4.57.1",
+  "bitsandbytes": "0.50.2"
+ },
+ "estado": "ok",
+ "comando": "python.exe scripts/analisis/bench_adaptadores.py molmo2_4b B1 --n 2",
+ "vram_pico_gb": 5.84,
+ "rss_proceso_pico_gb": 5.3,
+ "filas": "molmo2_4b_filas.json",
+ "gb_disco": 18.09
+}

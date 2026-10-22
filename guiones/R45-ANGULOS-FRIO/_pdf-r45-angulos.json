@@ -1,0 +1,135 @@
+{
+ "md": "guiones/R45-ANGULOS-FRIO/mentra-r45-angulos-frio-10.md",
+ "out": "C:/Users/user/Downloads/R45-ANGULOS-guiones.pdf",
+ "titulo": "MENTRA LABS — R45 · ÁNGULOS · 100 % FRÍO",
+ "subtitulo": "10 creativos para público frío inconsciente — el que escucha un ruido y todavía no sabe que eso tiene nombre",
+ "intro_titulo": "Qué cambia en esta tanda",
+ "intro": "Primera tanda del método por ÁNGULOS: Gonza tira el ángulo y qué busca el video, y el formato, el guión y el avatar los elegimos nosotros. No hay winner asignado por slot.\n\nLas diez piezas le hablan al MISMO público —frío inconsciente— por decisión explícita: el retargeting lo cubren las imágenes. Ninguna asume que el que mira ya fue al médico, ya probó algo o conoce la palabra «tinnitus».\n\nLos hooks salen del BANCO VIRAL —el ángulo da el tema, el banco da la construcción— y cada pieza declara su número. Dos reglas más ordenan el arranque. Primero, el problema se nombra dentro de los primeros 3 segundos —35 fonemas—, con vocabulario cerrado: tinnitus, tinnitus crónico, zumbido, pitido, silbido o ruido, más «grillos» con cupo de 3 piezas. Segundo, las piezas que responden un comentario lo nombran en la primera oración (c7 y c9).\n\nReparto: 4 AUTORIDAD · 4 EGC · 2 OTRO. EGC es el formato nuevo —la marca poniendo la cara— y son cuatro personas distintas de la empresa: el dueño, la que fracciona, el que responde los mensajes y el fabricante. Si fuera el mismo avatar cuatro veces, el formato pierde lo único que lo hace creíble.",
+ "notas": [
+  [
+   "Los 7 controles en verde",
+   "64 bloques · 13 prompts de avatar · <b>37 b-roll</b>. Ritmo, léxico, hooks, n-gramas internos y cruzados, estructura, lista de activos, sync guión contra bloques, prompts de imagen y coherencia: todo pasa."
+  ],
+  [
+   "Vocabulario cerrado en el hook",
+   "<b>tinnitus · tinnitus crónico · zumbido · pitido · silbido · ruido</b> sin restricción, y <b>grillos con cupo de 3 piezas</b> (c1, c2, c3). Quedaron fuera el mar, la caracola y la chicharra. El problema entra dentro de los primeros 3 segundos en las diez."
+  ],
+  [
+   "Las dos piezas de comentario",
+   "El c7 y el c9 <b>nombran el mensaje en la primera oración</b> — el formato vive de que la pieza no arranca vendiendo sino contestándole a alguien."
+  ],
+  [
+   "c1 con LÉXICO DECLARADO",
+   "Dice <b>«tinnitus»</b> en el bloque [TIENE NOMBRE]: es el ángulo entero — el que escucha grillos se entera de que eso tiene nombre. En el resto del guión va «el ruido»."
+  ],
+  [
+   "c10 · aclaración de dosis",
+   "Tiene su propio doc y <b>dos declaraciones</b>: la dosis va en el guión a propósito (es el objeto de la pieza) y <b>la fábrica de fondo sólo se muestra si es la real</b> — si no, va depósito con cajas del producto."
+  ],
+  [
+   "Subtítulos",
+   "Las diez en <b>karaoke de coloreo</b>, alternando amarillo puro y naranja para que no queden dos consecutivas iguales."
+  ]
+ ],
+ "creativos": [
+  {
+   "n": 1,
+   "publico": "frío inconsciente · fonoaudióloga 45, consultorio (fondo desenfocado)",
+   "formato": "AUTORIDAD · MONO-TEMA",
+   "dur": "~43 s · 7 bloques",
+   "subs": "karaoke amarillo",
+   "hook": "¿Escuchás grillos en el oído a la noche? Eso tiene nombre.",
+   "archivo": "r45-c1_grillos-gonza-6_fonoaudiologa-45-celular-en_mono-tema",
+   "angulo": "grillos ⭐"
+  },
+  {
+   "n": 2,
+   "publico": "frío inconsciente · otorrino 62, sala de estudios",
+   "formato": "AUTORIDAD · COMPARATIVA · constr. 80",
+   "dur": "~57 s · 8 bloques",
+   "subs": "karaoke naranja",
+   "hook": "Escuchás grillos y te dijeron que estabas bien. Pero el estudio que te hicieron mide lo que entra por la oreja, y esto se origina más adentro.",
+   "archivo": "r45-c2_grillos-pero-ois-perfecto-gonza-7_otorrino-62-consultorio_comparativa",
+   "angulo": "grillos pero oís perfecto"
+  },
+  {
+   "n": 3,
+   "publico": "frío inconsciente · mujer 47, pizarra blanca (EL GRILLO QUE NO ESTÁ)",
+   "formato": "OTRO · DEMOSTRATIVA · FACELESS pizarra · constr. 07",
+   "dur": "~48 s · 7 bloques",
+   "subs": "karaoke amarillo",
+   "hook": "Lo más raro: esos grillos los fabrica tu oído. El sonido nace adentro, en un sector diminuto al que le está llegando poca sangre.",
+   "archivo": "r45-c3_no-hay-ningun-grillo-gonza-8-reconvertido_mujer-47-pizarra-blanca-el-g_demostrativa",
+   "angulo": "no hay ningún grillo"
+  },
+  {
+   "n": 4,
+   "publico": "frío inconsciente · fonoaudióloga 58, sala de espera",
+   "formato": "AUTORIDAD · DESPIECE · constr. 05",
+   "dur": "~48 s · 7 bloques",
+   "subs": "karaoke naranja",
+   "hook": "Casi nadie sabe que ese pitido tiene nombre. Se llama tinnitus, le pasa a una de cada diez personas, y casi ninguna lo consulta nunca.",
+   "archivo": "r45-c4_una-de-cada-diez-personas_fonoaudiologa-58-sala-de-esp_despiece",
+   "angulo": "una de cada diez personas"
+  },
+  {
+   "n": 5,
+   "publico": "frío inconsciente · el dueño, 45, depósito",
+   "formato": "EGC · CONFESIONAL · constr. 78",
+   "dur": "~46 s · 7 bloques",
+   "subs": "karaoke amarillo",
+   "hook": "Escuchás un zumbido y no se lo contás a nadie. Porque suena raro decir que oís algo que los demás no. Y no te lo estás inventando.",
+   "archivo": "r45-c5_lo-escuchas-solo-vos_el-dueno-45-deposito_confesional",
+   "angulo": "lo escuchás solo vos"
+  },
+  {
+   "n": 6,
+   "publico": "frío inconsciente · médica clínica 50, junto a la camilla",
+   "formato": "AUTORIDAD · CONVERGENCIA · constr. 69",
+   "dur": "~49 s · 7 bloques",
+   "subs": "karaoke naranja",
+   "hook": "Ese silbido no es de los nervios. Ni de la presión, ni de la edad, ni de dormir mal. Es otra cosa, y tiene una explicación bastante concreta.",
+   "archivo": "r45-c6_crees-que-son-los-nervios_medica-clinica-50-junto-a-la_convergencia",
+   "angulo": "creés que son los nervios"
+  },
+  {
+   "n": 7,
+   "publico": "frío inconsciente · la que fracciona, 38, mesada de trabajo",
+   "formato": "EGC · CRONOLÓGICA · constr. 23",
+   "dur": "~48 s · 7 bloques",
+   "subs": "karaoke amarillo",
+   "hook": "Me escribió una clienta con un pitido nuevo. Le apareció de golpe un martes cualquiera, y ya lleva semanas sonando. Eso asusta, con razón.",
+   "archivo": "r45-c7_empezo-de-un-dia-para-el-otro-gonza-10_la-que-fracciona-38-mesada-d_cronologica",
+   "angulo": "empezó de un día para el otro"
+  },
+  {
+   "n": 8,
+   "publico": "frío inconsciente · mujer 52, dormitorio de día",
+   "formato": "OTRO · RETÓRICA · DUALCAST · constr. 86",
+   "dur": "~49 s · 7 bloques",
+   "subs": "karaoke naranja",
+   "hook": "VO: ¿El zumbido te aparece al apagar la luz? / A: No arranca de noche. Estaba sonando todo el día, tapado por el ruido de la casa.",
+   "archivo": "r45-c8_aparece-cuando-todo-se-calla_mujer-52-dormitorio-de-noche_retorica",
+   "angulo": "aparece cuando todo se calla"
+  },
+  {
+   "n": 9,
+   "publico": "frío inconsciente · el que responde los mensajes, 40, escritorio",
+   "formato": "EGC · Q&A · constr. 41",
+   "dur": "~49 s · 7 bloques",
+   "subs": "karaoke amarillo",
+   "hook": "Me escriben por el zumbido todos los días. Y llegan casi todos con la misma frase: me revisaron el oído y no encontraron nada.",
+   "archivo": "r45-c9_no-viene-del-oido-gonza-17_el-que-responde-los-mensajes_q-a",
+   "angulo": "no viene del oído"
+  },
+  {
+   "n": 10,
+   "publico": "frío inconsciente · la socia fundadora, 50, oficina",
+   "formato": "EGC · ENUMERATIVA · constr. 95",
+   "dur": "~49 s · 7 bloques",
+   "subs": "estáticos",
+   "hook": "Esto es para el que escucha un zumbido hace años. Nunca lo contó ni supo que eso tenía nombre: se lo bancó solo, como si fuera algo suyo.",
+   "archivo": "r45-c10_egc_te-acostumbraste-gonza-4_"
+  }
+ ]
+}

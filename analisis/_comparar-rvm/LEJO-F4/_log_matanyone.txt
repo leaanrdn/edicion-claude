@@ -1,0 +1,10 @@
+[gpu_lock] esperé 76 s la GPU
+Using cache found in C:\Users\user\Downloads\EdicionClaude\.venv-matanyone\modelos\hub\PeterL1n_RobustVideoMatting_master
+  placa de fondo: 36 muestras · desvío 1.2 · elegible 44 % del cuadro
+máscara del cuadro 0: 56.6 % del cuadro
+alfa -> C:\Users\user\Downloads\EdicionClaude\analisis\_comparar-rvm\LEJO-F4\tramo_alfa.mp4  (179 cuadros, 63 s, 0 reanclas por lo que entra)
+179 cuadros (medido a 360x640)
+  B se mete/se va x630-804 y387-600: 0.30 % del cuadro · distinto del inicio en 160 cuadros (89 %)
+OK: nada entra ni sale del recorte
+frente -> C:\Users\user\Downloads\EdicionClaude\analisis\_comparar-rvm\LEJO-F4\tramo_frente.mp4  (usar ESTE video con la alfa: el borde no trae color del fondo)
+OK: recorte estable, persona y objeto en mano enteros

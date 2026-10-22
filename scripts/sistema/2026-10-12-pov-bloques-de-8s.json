@@ -1,0 +1,16 @@
+{
+ "fecha": "12-10",
+ "quien": "Leandro",
+ "cita": "bloques de 8s. c3 y c4 están hechos con veo3.1 8s, alguna que otra tomita está recortada. pero para que sepas que cada plano del a-roll corresponde un bloque de guión",
+ "reglas_archivo": "reglas/BLOQUES-Y-GENERACION.md",
+ "reglas_seccion": "## VO sobre b-roll SIN a-roll (12-10, R75 c3-c6)",
+ "reglas_texto": "⛔ (12-10, Leandro: «bloques de 8s. c3 y c4 están hechos con veo3.1 8s, alguna que otra tomita está recortada. pero para que sepas que cada plano del a-roll corresponde un bloque de guión») Réplica POV/VO con voz en el plano: cada plano de a-roll de la referencia = UN bloque de guión de 8 s (112-119 fonemas; Veo 3.1 genera de 8 s; en la ref algunas tomas se ven más cortas porque se recortaron en edición). Bloques de 6/10 s no (PISA el «~6/8/10 s»). `armar_bloques.py`: un bloque `pov_voz` que no sea de 8 s FALLA salvo `pov_voz.clip_s_declarado: true`.",
+ "skills": ["prompteo"],
+ "skill_texto": "(12-10) Réplica POV/VO con voz en el plano: cada plano de a-roll de la ref = UN bloque de guión de 8 s (112-119 fonemas; Veo 3.1 genera de 8 s, las tomas más cortas de la ref se recortaron en edición). Bloques de 6/10 s no (pisa el «~6/8/10 s»).",
+ "recordatorio": "(12-10) Réplica POV/VO con voz en el plano: cada plano de a-roll de la ref = UN bloque de 8 s (112-119 fonemas; Veo 3.1 genera de 8 s; en la ref algunas tomas están recortadas). Bloques de 6/10 s no (reglas/BLOQUES-Y-GENERACION.md § VO sobre b-roll)",
+ "imprevisto": {
+  "sintoma": "R75 c3/c4: bloques POV de 6 s (relleno corto «Así es.») aunque Veo 3.1 genera de 8 s",
+  "causa": "se asentó «~6/8/10 s» por plano y `armar_bloques` aceptaba clip_s 6/10 en `pov_voz`",
+  "accion": "todo bloque `pov_voz` = 8 s (112-119 fon, relleno hasta el piso); el gate FALLA si no, salvo `clip_s_declarado: true`"
+ }
+}

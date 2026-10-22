@@ -1,0 +1,50 @@
+{
+  "_nota": "UN solo lugar que arreglar si Flow cambia. Cada selector: {css, rol, nombre, texto} - se usa el primero que no sea POR_DESCUBRIR (orden: css, rol+nombre, texto). Llenar con scripts/flow/descubrir.py (etapa 2, con sesion).",
+  "idioma_ui": "POR_DESCUBRIR",
+  "tiempos": {
+    "poll_s": 5,
+    "timeout_imagen_s": 300,
+    "timeout_video_s": 900,
+    "timeout_selector_s": 15,
+    "pausa_accion_s": [1.2, 3.5],
+    "pausa_entre_envios_s": [8, 25],
+    "pausa_entre_piezas_s": [20, 60]
+  },
+  "limites_medidos": {
+    "_nota": "se miden en el piloto y se anotan aca",
+    "concurrencia_aceptada": "POR_MEDIR",
+    "minutos_por_imagen": "POR_MEDIR",
+    "minutos_por_video": "POR_MEDIR",
+    "variantes_por_prompt_imagen": "POR_MEDIR",
+    "variantes_por_prompt_video": "POR_MEDIR",
+    "duracion_clip_s": "POR_MEDIR"
+  },
+  "url_proyecto_regex": "POR_DESCUBRIR",
+  "sel": {
+    "inicio.nuevo_proyecto":        {"css": "POR_DESCUBRIR", "rol": "POR_DESCUBRIR", "nombre": "POR_DESCUBRIR", "texto": "POR_DESCUBRIR"},
+    "proyecto.nombre_input":        {"css": "POR_DESCUBRIR", "rol": "POR_DESCUBRIR", "nombre": "POR_DESCUBRIR", "texto": "POR_DESCUBRIR"},
+    "proyecto.prompt_input":        {"css": "POR_DESCUBRIR", "rol": "POR_DESCUBRIR", "nombre": "POR_DESCUBRIR", "texto": "POR_DESCUBRIR"},
+    "proyecto.enviar":              {"css": "POR_DESCUBRIR", "rol": "POR_DESCUBRIR", "nombre": "POR_DESCUBRIR", "texto": "POR_DESCUBRIR"},
+    "proyecto.modo_selector":       {"css": "POR_DESCUBRIR", "rol": "POR_DESCUBRIR", "nombre": "POR_DESCUBRIR", "texto": "POR_DESCUBRIR"},
+    "proyecto.modo_imagen":         {"css": "POR_DESCUBRIR", "rol": "POR_DESCUBRIR", "nombre": "POR_DESCUBRIR", "texto": "POR_DESCUBRIR"},
+    "proyecto.modo_frames_to_video":{"css": "POR_DESCUBRIR", "rol": "POR_DESCUBRIR", "nombre": "POR_DESCUBRIR", "texto": "POR_DESCUBRIR"},
+    "proyecto.modelo_selector":     {"css": "POR_DESCUBRIR", "rol": "POR_DESCUBRIR", "nombre": "POR_DESCUBRIR", "texto": "POR_DESCUBRIR"},
+    "proyecto.modelo_nanobanana_pro":{"css": "POR_DESCUBRIR", "rol": "POR_DESCUBRIR", "nombre": "POR_DESCUBRIR", "texto": "POR_DESCUBRIR"},
+    "proyecto.modelo_veo31":        {"css": "POR_DESCUBRIR", "rol": "POR_DESCUBRIR", "nombre": "POR_DESCUBRIR", "texto": "POR_DESCUBRIR"},
+    "proyecto.cantidad_variantes":  {"css": "POR_DESCUBRIR", "rol": "POR_DESCUBRIR", "nombre": "POR_DESCUBRIR", "texto": "POR_DESCUBRIR"},
+    "proyecto.proporcion_vertical": {"css": "POR_DESCUBRIR", "rol": "POR_DESCUBRIR", "nombre": "POR_DESCUBRIR", "texto": "POR_DESCUBRIR"},
+    "proyecto.adjuntar_referencia": {"css": "POR_DESCUBRIR", "rol": "POR_DESCUBRIR", "nombre": "POR_DESCUBRIR", "texto": "POR_DESCUBRIR"},
+    "proyecto.input_archivo":       {"css": "POR_DESCUBRIR", "rol": "POR_DESCUBRIR", "nombre": "POR_DESCUBRIR", "texto": "POR_DESCUBRIR"},
+    "proyecto.frame_inicial_slot":  {"css": "POR_DESCUBRIR", "rol": "POR_DESCUBRIR", "nombre": "POR_DESCUBRIR", "texto": "POR_DESCUBRIR"},
+    "proyecto.tile":                {"css": "POR_DESCUBRIR", "rol": "POR_DESCUBRIR", "nombre": "POR_DESCUBRIR", "texto": "POR_DESCUBRIR"},
+    "proyecto.tile_id_attr":        {"attr": "POR_DESCUBRIR"},
+    "proyecto.tile_generando":      {"css": "POR_DESCUBRIR", "rol": "POR_DESCUBRIR", "nombre": "POR_DESCUBRIR", "texto": "POR_DESCUBRIR"},
+    "proyecto.tile_error":          {"css": "POR_DESCUBRIR", "rol": "POR_DESCUBRIR", "nombre": "POR_DESCUBRIR", "texto": "POR_DESCUBRIR"},
+    "proyecto.tile_abrir":          {"css": "POR_DESCUBRIR", "rol": "POR_DESCUBRIR", "nombre": "POR_DESCUBRIR", "texto": "POR_DESCUBRIR"},
+    "proyecto.boton_descargar":     {"css": "POR_DESCUBRIR", "rol": "POR_DESCUBRIR", "nombre": "POR_DESCUBRIR", "texto": "POR_DESCUBRIR"},
+    "proyecto.opcion_calidad":      {"css": "POR_DESCUBRIR", "rol": "POR_DESCUBRIR", "nombre": "POR_DESCUBRIR", "texto": "POR_DESCUBRIR"},
+    "proyecto.cerrar_detalle":      {"css": "POR_DESCUBRIR", "rol": "POR_DESCUBRIR", "nombre": "POR_DESCUBRIR", "texto": "POR_DESCUBRIR"},
+    "proyecto.aviso_cola_llena":    {"css": "POR_DESCUBRIR", "rol": "POR_DESCUBRIR", "nombre": "POR_DESCUBRIR", "texto": "POR_DESCUBRIR"},
+    "proyecto.aviso_bloqueado":     {"css": "POR_DESCUBRIR", "rol": "POR_DESCUBRIR", "nombre": "POR_DESCUBRIR", "texto": "POR_DESCUBRIR"}
+  }
+}

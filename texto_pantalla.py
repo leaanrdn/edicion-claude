@@ -1,0 +1,1392 @@
+# -*- coding: utf-8 -*-
+"""TEXTO EN PANTALLA — el cartel de la casa, como herramienta (2026-08-14).
+
+Renderiza el cartel de headline según la ficha de `TEXTO-EN-PANTALLA.md`: caja redondeada +
+Poppins Bold, en los rellenos del catálogo. Nace del badge del tier list de R42-c4
+(`ad4/edit/overlay_tierlist.py`), que se escribió a mano dentro del proyecto — un estilo que se
+va a repetir no puede vivir en el script de una pieza.
+
+    python texto_pantalla.py "PARA EL ZUMBIDO" --out cartel.png
+    python texto_pantalla.py "«¿Y si a mí no me funciona?»" --bajada "(la duda de todos)" \\
+        --fs 96 --out cartel.png
+    python texto_pantalla.py "EL OÍDO 101" --video in.mp4 --y 300 --desde 0 --hasta 3.2 \\
+        --out-video out.mp4
+
+Estilos (relleno × letra, del catálogo de la ficha):
+    blanca     caja BLANCA, letra NEGRA bold          <- default (pedido de Leandro, 14-08)
+    invertida  caja casi negra + borde blanco finito, letra blanca (el badge del c4)
+    tintada    caja lavanda pálido, letra negra
+    amarillo   caja amarilla, letra roja (ref UGC)
+    roja       caja roja, letra blanca (banda fija de referencia, R66-c2/n2)
+
+Reglas que este tool hace cumplir solo:
+  · SIEMPRE en edición, nunca prompteado (el motor deforma letras) [[texto-en-pantalla-ficha-medida]]
+  · estático, y NO TAPA LA CABEZA: la mide y se sienta arriba, achicando la letra si hace falta
+  · dentro del SAFE ZONE de IG (y 230-1460): si no entra arriba de la cabeza, ACHICA la letra
+  · Poppins Bold del banco; SF Pro no existe acá (licencia) — su reemplazo es Inter
+  · (21-10) POSICIÓN = centro-centro del HUECO (y=0 → pelo medido en el a-roll) y CARTEL EN FASES de ≤ 2 renglones cuando con la letra
+    ≥ sub pasa de 2 o no entra (la letra no se achica; si ni así entra: «NO ENTRA»). Ver el bloque «CARTEL EN FASES» y `--help`
+  · la BAJADA va más chica (0,55x), como la ficha de A09
+"""
+import argparse, subprocess, sys
+from pathlib import Path
+sys.path.insert(0, str(Path.home() / ".claude/skills/edicion-aroll"))
+from venc import venc   # ⛔ 28-09: NVENC si hay GPU (CQ=CRF+4), si no libx264
+from PIL import Image, ImageDraw, ImageFont
+
+sys.stdout.reconfigure(encoding="utf-8")
+FONTS = Path(__file__).parent / "fonts"
+W, H = 1080, 1920                      # el lienzo de referencia del estudio
+SAFE_Y = (230, 1460)
+MARGEN_CABEZA = 28     # aire entre el borde de abajo del cartel y donde empieza el pelo
+SUBS_TOP = 1180        # donde arranca la banda de subtítulos con el `mv` estándar (470)
+PISO_ARRIBA = 150     # el techo real del cartel cuando el ancho manda (safe zone: 230)
+ULTIMOS_RENGLONES = None
+ULTIMA_GEOM = None   # 22-10: geometría del último render por palabra (bases, letra base, paso) -> gate de interlineado
+ULTIMAS_LINEAS = None   # 21-10: texto de cada renglón REAL del último render (el sidecar guarda estos, no los del plan)
+ANCHO_MAX = round(W * 0.80)   # ⛔ el cartel va al 80 % del ancho (Leandro, 30-08)
+FS_MIN   = 44          # más chico que esto no se lee en un vertical a un brazo de distancia
+sys.path.insert(0, str(Path(__file__).parent / "scripts" / "comun"))
+from texto_estandar import ANCHO_MAX as ANCHO_STD, INTERLINEA, fs_para  # 07-10: estándar fijo de texto en pantalla
+from texto_estandar import asc_px, fs_para_asc, sub_tinta_px   # 21-10: PISO = SUB (cartel ≥ letra del subtítulo)
+
+ESTILOS = {
+    #            caja                 borde (color, px)        letra
+    "blanca":    ((250, 250, 250, 255), None,                 (16, 16, 16, 255)),
+    "invertida": ((16, 16, 16, 235),   ((245, 245, 245, 255), 4), (255, 255, 255, 255)),
+    "tintada":   ((225, 222, 245, 255), None,                 (16, 16, 16, 255)),
+    "amarillo":  ((255, 216, 0, 255),   None,                 (214, 22, 30, 255)),   # caja amarilla, letra ROJA (ref UGC)
+    "roja":      ((214, 22, 30, 255),   None,                 (255, 255, 255, 255)), # caja ROJA, letra blanca (banda fija, ref n2 — R66-c2)
+    "verde":     ((22, 163, 74, 255),   None,                 (255, 255, 255, 255)), # caja VERDE, letra blanca (carteles de nota 10/10, R74-ad1; par de `roja`)
+    # ⛔ LOS DOS ESTILOS VIGENTES DEL TEXTO EN PANTALLA (Leandro, 2026-09-27: «variar entre videos:
+    # fondo negro y oración mayormente blanca con ~20 % en rojo, y otros con fondo amarillo y oración
+    # en negro»). Se ALTERNAN entre piezas de una tanda. En `negra` las palabras rojas se marcan con
+    # *asteriscos*; sin marcas, se eligen solas (~20 % de las palabras, las de más contenido).
+    "negra":     ((16, 16, 16, 255),    None,                 (255, 255, 255, 255)),
+    "amarilla":  ((255, 216, 0, 255),   None,                 (16, 16, 16, 255)),
+    # RÉPLICA (05-10, R70 G4/G5): letra BLANCA con CONTORNO negro y SIN caja — el estilo de cartel más común en las
+    # referencias. Antes no existía y los agentes caían a `blanca` (caja blanca, letra oscura), que no es el de la ref.
+    "contorno":  (None,                 None,                 (255, 255, 255, 255)),
+    # (Leandro 11-10, captura «SI PENSAS QUE TESTEAR ES "PERDER TIEMPO"…»): MAYÚSCULAS blancas, Montserrat ExtraBold
+    # APRETADA (-5 % de interletrado, metido en el .ttf con `scripts/comun/fuente_apretada.py`), borde negro FINO y
+    # sombra suave. Sin caja.
+    "mayuscula": (None,                 None,                 (255, 255, 255, 255)),
+    # (Leandro 15-10, cuerpo EVALUACIÓN, «como el ad6 de URGENTE»): letra BLANCA con SOMBRA negra difusa, SIN contorno y SIN
+    # caja. Usar con `--fuente fonts/Poppins/Poppins-ExtraBold.ttf --ancho-pct 65`.
+    "sombra":    (None,                 None,                 (255, 255, 255, 255)),
+    # (Leandro 15-10, H35, elegido sobre MUESTRA-RENGLONES-H35) UN RENGLÓN de un texto de 2 renglones (o el único): Poppins
+    # ExtraBold blanca, sin caja, sombra de 3 capas; entra con `--entrada pop|sube` POR CUADROS (curva de la muestra) y sale
+    # de golpe. Lo arma `scripts/componer/textos_renglones.py` (tamaño, posición, tiempos); ver `main_renglon`.
+    "renglon":   (None,                 None,                 (255, 255, 255, 255)),
+}
+ACENTO = {"negra": (230, 32, 40, 255)}   # color de las *palabras marcadas*
+CONTORNO = {"contorno": ((0, 0, 0, 255), 0.09),   # estilo -> (color, grosor como fracción del fs)
+            "mayuscula": ((0, 0, 0, 255), 0.035)}
+FUENTE_ESTILO = {"mayuscula": "Montserrat/static/MontserratApretada-ExtraBold.ttf"}   # estilo -> .ttf (bajo fonts/)
+MAYUSCULAS = {"mayuscula"}                                                            # el texto se pasa a mayúsculas
+SOMBRA = {"mayuscula": ((0, 0, 0, 150), 0.04, 0.05),
+          "sombra": ((0, 0, 0, 235), 0.03, 0.07)}   # estilo -> (color, desplazamiento y desenfoque como fracción del fs)
+# Emoji a color (05-10: el 💧👂 del hook de G5 salía como cuadrados): los caracteres emoji se dibujan con la fuente de
+# emoji de Windows (COLR, `embedded_color`), el resto con la fuente del cartel.
+EMOJI_FONT = "C:/Windows/Fonts/seguiemj.ttf"
+
+
+def _es_emoji(ch):
+    o = ord(ch)
+    return o >= 0x1F000 or 0x2600 <= o <= 0x27BF or o in (0xFE0F, 0x200D)
+
+
+def _runs(linea):
+    """[(texto, es_emoji)] consecutivos."""
+    out = []
+    for ch in linea:
+        e = _es_emoji(ch)
+        if out and out[-1][1] == e:
+            out[-1] = (out[-1][0] + ch, e)
+        else:
+            out.append((ch, e))
+    return out
+
+
+def _fuente_emoji(fs):
+    try:
+        return ImageFont.truetype(EMOJI_FONT, fs)
+    except OSError:
+        return None
+
+
+def _largo(f, fe, linea):
+    """Ancho de una línea mezclando texto y emoji."""
+    if not fe or not any(_es_emoji(c) for c in linea):
+        return f.getbbox(linea)[2]
+    return sum((fe if e else f).getlength(t) for t, e in _runs(linea))
+SIN_ACENTO_AUTO = False   # 21-10 (cartel en FASES): True = el acento (rojo) SÓLO en las palabras elegidas (palabras_rojas), nunca el ~20 % automático
+_VACIAS = set("a al como con de del el en es la las lo los me mi no para por que se sin su te tu un una y ya".split())
+
+
+def _marcar(texto, estilo):
+    """[(palabra, es_acento)] — `*así*` marca; si el estilo tiene acento y no hay marcas, ~20 %."""
+    # ⛔ `.strip("*")` sólo pela los bordes: en `*necesita*.` el cierre queda pegado a la puntuación
+    # y NO es el último carácter, así que el asterisco sobrevivía literal en el cartel (medido
+    # R66-c3, 27-09). `w.replace("*","")` saca TODOS los asteriscos estén donde estén.
+    toks = [(w.replace("*", ""), "*" in w) for w in texto.split()]
+    if estilo in ACENTO and not any(r for _, r in toks) and not SIN_ACENTO_AUTO:
+        n = max(1, round(len(toks) * 0.2))
+        cand = sorted((i for i, (w, _) in enumerate(toks)
+                       if w.strip(".,:;¿?¡!\"«»").lower() not in _VACIAS),
+                      key=lambda i: -len(toks[i][0]))[:n]
+        toks = [(w, i in cand) for i, (w, _) in enumerate(toks)]
+    return toks
+RADIO = 28                             # el r de la ficha (subs.py usa el mismo)
+
+
+FUENTE_TTF = None                      # --fuente <ruta.ttf> (05-10 R70-ad5): None = Poppins de la casa
+
+
+def _fuente(fs, peso="Bold", estilo=None):
+    if FUENTE_TTF:
+        return ImageFont.truetype(str(FUENTE_TTF), fs)
+    if estilo in FUENTE_ESTILO:
+        return ImageFont.truetype(str(FONTS / FUENTE_ESTILO[estilo]), fs)
+    return ImageFont.truetype(str(FONTS / "Poppins" / f"Poppins-{peso}.ttf"), fs)
+
+
+NUBE = False            # (17-10) `--sombra nube` (estilo sombra): halo negro difuso en 4 capas; agranda el lienzo (NUBE_MARGEN px por lado)
+NUBE_MARGEN = 0
+NUBE_CAPAS = ((0.025, 0.02, 2.6), (0.06, 0.035, 2.6), (0.14, 0.05, 2.2), (0.30, 0.04, 1.8))   # (radio, dy, ganancia) × fs
+NUBE_OPACIDAD = 0.92
+
+
+def _nube(im, fs):
+    """Nube (17-10): las 4 capas de `rg_capa` sobre el alfa del cartel, en un lienzo agrandado M px por lado (la letra no se mueve:
+    el overlay compensa x/y). Devuelve la imagen agrandada."""
+    global NUBE_MARGEN
+    import numpy as np
+    from PIL import ImageFilter
+    m = round(fs * 0.8)
+    NUBE_MARGEN = m
+    big = Image.new("RGBA", (im.size[0] + 2 * m, im.size[1] + 2 * m), (0, 0, 0, 0))
+    big.paste(im, (m, m))
+    Mk = big.split()[3]
+    sh = np.zeros((big.size[1], big.size[0]), np.float32)
+    for r, dy, g in NUBE_CAPAS:
+        o = Mk.transform(big.size, Image.AFFINE, (1, 0, 0, 0, 1, -dy * fs)).filter(ImageFilter.GaussianBlur(r * fs))
+        a = np.clip(np.asarray(o, np.float32) / 255 * g, 0, 1)
+        sh = 1 - (1 - sh) * (1 - a * NUBE_OPACIDAD)
+    lay = Image.new("RGBA", big.size, (0, 0, 0, 0))
+    lay.putalpha(Image.fromarray(np.clip(sh * 255, 0, 255).astype(np.uint8)))
+    return Image.alpha_composite(lay, big)
+
+
+def _con_sombra(im, estilo, fs):
+    """Sombra suave abajo-derecha (estilos de SOMBRA), hecha con el alfa del cartel. Entra en el padding del lienzo."""
+    if estilo not in SOMBRA:
+        return im
+    if NUBE and estilo == "sombra":
+        return _nube(im, fs)
+    from PIL import ImageFilter
+    col, dfr, bfr = SOMBRA[estilo]
+    d = max(1, round(fs * dfr))
+    a = im.split()[3].point(lambda v: v * col[3] // 255).filter(ImageFilter.GaussianBlur(max(1, fs * bfr)))
+    sh = Image.new("RGBA", im.size, col[:3] + (0,))
+    sh.putalpha(a)
+    base = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    base.paste(sh, (d, d))
+    return Image.alpha_composite(base, im)
+
+
+PALABRAS = None    # (11-10, editor de retoques V6) `--palabras-estilo`: {n.º de palabra: {"color","escala","font"}}; None = como siempre
+_COL_NOM = {"amarillo": (255, 216, 0, 255), "dorado": (224, 156, 36, 255), "blanco": (255, 255, 255, 255),
+            "rojo": (230, 32, 40, 255), "negro": (16, 16, 16, 255)}
+
+
+def _color_pal(c):
+    if not c:
+        return None
+    c = str(c).strip()
+    if c.lower() in _COL_NOM:
+        return _COL_NOM[c.lower()]
+    c = c.lstrip("#")
+    if len(c) == 6:
+        try:
+            return (int(c[0:2], 16), int(c[2:4], 16), int(c[4:6], 16), 255)
+        except ValueError:
+            return None
+    return None
+
+
+def _fuente_pal(nombre, fs):
+    """`nombre` = archivo .ttf (p. ej. «Anton-Regular.ttf») que se busca en fonts/**; sin él, la fuente del cartel."""
+    if nombre:
+        hit = next(iter(FONTS.rglob(Path(str(nombre)).name)), None)
+        if hit:
+            return ImageFont.truetype(str(hit), fs)
+    return _fuente(fs, estilo=_ESTILO_PAL)
+
+
+_ESTILO_PAL = None   # estilo del cartel en curso, para la fuente por defecto de `_fuente_pal`
+
+
+def _render_pal(texto, estilo, fs, bajada, max_w):
+    """(V6) Cartel con estilo POR PALABRA (color / escala / fuente). Misma geometría que `render` (caja, padding, interlínea,
+    estándar de ancho); sólo se usa si hay `--palabras-estilo`. Sin emoji (con emoji `render` ignora el estilo por palabra)."""
+    global _ESTILO_PAL
+    _ESTILO_PAL = estilo
+    if estilo in MAYUSCULAS:
+        texto = texto.upper()
+    caja, borde, letra = ESTILOS[estilo]
+    sw = round(fs * CONTORNO[estilo][1]) if estilo in CONTORNO else 0
+    sf = CONTORNO[estilo][0] if estilo in CONTORNO else None
+    pad_x, pad_y = round(fs * 0.55), round(fs * 0.34)
+    max_w = max_w or (ANCHO_STD + 2 * pad_x)
+    interl = round(fs * (0.42 if estilo == "sombra" else 0.22))   # sombra (15-10): aire entre conector y clave (gate texto_vs_cara ≥20 px)
+    fb = _fuente(max(28, round(fs * 0.55)), estilo=estilo)
+    acento = ACENTO.get(estilo)
+    base = _fuente(fs, estilo=estilo)
+    gap = base.getlength(" ")
+    pals, k = [], 0                                   # [(texto, fuente, color)] por párrafo
+    for parr in texto.split("\n"):
+        fila = []
+        for w_, marca in _marcar(parr, estilo):
+            st = PALABRAS.get(k) or {}
+            esc = min(2.5, max(0.4, float(st.get("escala") or 1)))
+            f = _fuente_pal(st.get("font"), max(10, round(fs * esc))) if (st.get("font") or abs(esc - 1) > 1e-6) else base
+            col = _color_pal(st.get("color")) or (acento if (acento and marca) else letra)
+            fila.append((w_, f, col))
+            k += 1
+        pals.append(fila)
+    lineas = []
+    for fila in pals:
+        actual, aw = [], 0.0
+        for it in fila:
+            wl = it[1].getlength(it[0])
+            if not actual or aw + gap + wl + 2 * sw <= max_w - 2 * pad_x:
+                aw = wl if not actual else aw + gap + wl
+                actual.append(it)
+            else:
+                lineas.append((actual, aw)); actual, aw = [it], wl
+        lineas.append((actual, aw))
+    global ULTIMOS_RENGLONES
+    ULTIMOS_RENGLONES = len(lineas)    # 21-10: también en el camino por palabra (antes el sidecar quedaba sin `renglones`)
+    global ULTIMAS_LINEAS
+    ULTIMAS_LINEAS = [" ".join(it[0] for it in l) for l, _ in lineas]
+    # 22-10 (Leandro: «los renglones siempre deben estar juntos»): el interlineado sale de la letra BASE (palabras sin
+    # escala); una palabra agrandada sobresale hacia ARRIBA (misma línea de base) y NO empuja el renglón siguiente.
+    def _asc(it): return -it[1].getbbox(it[0], anchor="ls")[1]
+    def _des(it): return it[1].getbbox(it[0], anchor="ls")[3]
+    _bas = [it for l, _ in lineas for it in l if it[1] is base] or [it for l, _ in lineas for it in l]
+    Ab, Db = max(_asc(i) for i in _bas), max(_des(i) for i in _bas)
+    # 22-10 (regla precisada): lo agrandado crece HACIA EL ESPACIO LIBRE. 1.er renglón: hacia ARRIBA (misma base).
+    # Renglón de más abajo (hay renglón encima): hacia ABAJO, alineado al TOPE del renglón (baja su base `_off`).
+    def _off(k, it): return 0 if (k == 0 or it[1] is base) else max(0, _asc(it) - Ab)
+    A_l = [max([Ab] + ([_asc(i) for i in l] if k == 0 else [])) for k, (l, _) in enumerate(lineas)]
+    D_l = [max([Db] + [_off(k, i) + _des(i) for i in l]) for k, (l, _) in enumerate(lineas)]
+    h = Ab + Db + 2 * sw
+    bw = round(max(aw for _, aw in lineas)) + 2 * sw
+    paso = max(INTERLINEA, h + interl)
+    bases = [sw + A_l[0]]
+    for i in range(1, len(lineas)):
+        bases.append(max(bases[-1] + paso, bases[-1] + D_l[i - 1] + A_l[i] + 2 * sw + interl))
+    bh = bases[-1] + D_l[-1] + sw
+    global ULTIMA_GEOM
+    ULTIMA_GEOM = dict(fs=fs, letra_base=Ab, bases=list(bases), asc=A_l, desc=D_l, interl=interl, paso=paso)
+    if bajada:
+        bb = fb.getbbox(bajada)
+        bw = max(bw, bb[2] - bb[0])
+        bh += round(fs * 0.30) + (bb[3] - bb[1])
+    im = Image.new("RGBA", (bw + 2 * pad_x, bh + 2 * pad_y), (0, 0, 0, 0))
+    dr = ImageDraw.Draw(im)
+    if caja is not None:
+        if borde:
+            dr.rounded_rectangle([0, 0, im.size[0] - 1, im.size[1] - 1], radius=RADIO, fill=caja, outline=borde[0], width=borde[1])
+        else:
+            dr.rounded_rectangle([0, 0, im.size[0] - 1, im.size[1] - 1], radius=RADIO, fill=caja)
+    for k, ((l, aw), bl) in enumerate(zip(lineas, bases)):
+        x = (im.size[0] - aw) / 2
+        for (w_, f, col) in l:
+            dr.text((x, pad_y + bl + _off(k, (w_, f, col))), w_, font=f, fill=col, anchor="ls", stroke_width=sw, stroke_fill=sf)
+            x += f.getlength(w_) + gap
+    if bajada:
+        y = pad_y + bases[-1] + D_l[-1] + sw + round(fs * 0.30)
+        bb = fb.getbbox(bajada)
+        dr.text(((im.size[0] - (bb[2] - bb[0])) // 2 - bb[0], y - bb[1]), bajada, font=fb, fill=letra)
+    return _con_sombra(im, estilo, fs)
+
+
+def render(texto, estilo="blanca", fs=140, bajada=None, max_w=None, out=None):
+    """El cartel como PNG con alfa. Devuelve (Image, path|None).
+
+    `max_w` (default 90 % de 1080): si el texto no entra, se parte en líneas por palabra.
+    """
+    if PALABRAS and not any(_es_emoji(c) for c in texto):      # (V6) estilo por palabra: otro camino; sin la clave, el de siempre
+        im = _render_pal(texto, estilo, fs, bajada, max_w)
+        if out:
+            im.save(out)
+        return im, out
+    if estilo in MAYUSCULAS:
+        texto = texto.upper()
+    caja, borde, letra = ESTILOS[estilo]
+    f = _fuente(fs, estilo=estilo)
+    fb = _fuente(max(28, round(fs * 0.55)), estilo=estilo)
+    fe = _fuente_emoji(fs) if any(_es_emoji(c) for c in texto) else None
+    sw = round(fs * CONTORNO[estilo][1]) if estilo in CONTORNO else 0
+    sf = CONTORNO[estilo][0] if estilo in CONTORNO else None
+    pad_x, pad_y = round(fs * 0.55), round(fs * 0.34)
+    # ⛔ 07-10 ESTÁNDAR FIJO (Leandro): el TEXTO ocupa como mucho ANCHO_STD (784 px a 1080; margen 148 por lado); la caja
+    # suma su padding afuera. Sin `max_w` explícito (--ancho-pct) = estándar.
+    max_w = max_w or (ANCHO_STD + 2 * pad_x)
+    interl = round(fs * 0.22)
+
+    # palabras de ACENTO (estilo `negra`): se recuerdan por posición y se sacan los asteriscos
+    acento = ACENTO.get(estilo)
+    marcas = [r for parr in texto.split("\n") for _, r in _marcar(parr, estilo)]
+    texto = "\n".join(" ".join(w for w, _ in _marcar(parr, estilo)) for parr in texto.split("\n"))
+
+    # wrap por palabra contra el ancho útil
+    lineas = []
+    for parr in texto.split("\n"):
+        actual = ""
+        for w_ in parr.split():
+            cand = (actual + " " + w_).strip()
+            if _largo(f, fe, cand) + 2 * sw <= max_w - 2 * pad_x or not actual:
+                actual = cand
+            else:
+                lineas.append(actual); actual = w_
+        lineas.append(actual)
+    global ULTIMOS_RENGLONES
+    ULTIMOS_RENGLONES = len(lineas)    # 21-10: renglones REALES tras el wrap (sidecar -> gate cartel_max_renglones)
+    global ULTIMAS_LINEAS
+    ULTIMAS_LINEAS = list(lineas)
+
+    sin_emoji = lambda l: "".join(c for c in l if not _es_emoji(c)) or "M"
+    anchos = [round(_largo(f, fe, l)) - f.getbbox(sin_emoji(l))[0] + 2 * sw for l in lineas]
+    altos = [f.getbbox(sin_emoji(l))[3] - f.getbbox(sin_emoji(l))[1] + 2 * sw for l in lineas]
+    bw = max(anchos)
+    # 07-10: interlínea estándar = 85 px (renglón a renglón) como PISO; con letra grande manda la natural
+    paso = max(INTERLINEA, max(altos) + interl)
+    bh = max(altos) + paso * (len(lineas) - 1)
+    interl = paso - max(altos)       # el bucle de dibujo avanza `h + interl` por renglón: lo igualamos al paso
+    altos = [max(altos)] * len(lineas)
+    if bajada:
+        bb = fb.getbbox(bajada)
+        bw = max(bw, bb[2] - bb[0])
+        bh += round(fs * 0.30) + (bb[3] - bb[1])
+
+    im = Image.new("RGBA", (bw + 2 * pad_x, bh + 2 * pad_y), (0, 0, 0, 0))
+    dr = ImageDraw.Draw(im)
+    if caja is None:
+        pass                                 # `contorno`: sin caja, sólo la letra con su contorno
+    elif borde:
+        dr.rounded_rectangle([0, 0, im.size[0] - 1, im.size[1] - 1], radius=RADIO,
+                             fill=caja, outline=borde[0], width=borde[1])
+    else:
+        dr.rounded_rectangle([0, 0, im.size[0] - 1, im.size[1] - 1], radius=RADIO, fill=caja)
+    y = pad_y
+    k = 0                                    # índice de palabra (para las marcas de acento)
+    for l, a, h in zip(lineas, anchos, altos):
+        bx = f.getbbox(sin_emoji(l))
+        x0 = (im.size[0] - a) // 2 - bx[0] + sw
+        if fe and any(_es_emoji(c) for c in l):   # línea con emoji: tramo por tramo, cada uno con su fuente
+            x = x0
+            for t, e in _runs(l):
+                if e:
+                    dr.text((x, y - bx[1] + sw), t, font=fe, embedded_color=True)
+                else:
+                    dr.text((x, y - bx[1] + sw), t, font=f, fill=letra, stroke_width=sw, stroke_fill=sf)
+                x += (fe if e else f).getlength(t)
+        elif not acento:
+            dr.text((x0, y - bx[1] + sw), l, font=f, fill=letra, stroke_width=sw, stroke_fill=sf)
+        else:                                # palabra por palabra, en su color
+            x = x0
+            for w_ in l.split():
+                col = acento if k < len(marcas) and marcas[k] else letra
+                dr.text((x, y - bx[1]), w_, font=f, fill=col)
+                x += f.getlength(w_ + " ")
+                k += 1
+        y += h + interl
+    if bajada:
+        y += round(fs * 0.30) - interl
+        bb = fb.getbbox(bajada)
+        dr.text(((im.size[0] - (bb[2] - bb[0])) // 2 - bb[0], y - bb[1]),
+                bajada, font=fb, fill=letra)
+    im = _con_sombra(im, estilo, fs)
+    if out:
+        im.save(out)
+    return im, out
+
+
+def banda_cabeza(video, desde=0.0, hasta=3.0):
+    """(y0, y1) de la CABEZA en el tramo visible, en píxeles de 1920. None si no la encuentra.
+
+    El haar devuelve la caja de la CARA, y la cabeza sigue bastante más arriba (pelo, frente).
+    Se sube un 45 % del alto de la caja, medido sobre los cinco avatares de la tanda FRÍO.
+    Solo cuenta lo que aparece en >=50 % de los frames muestreados: sobre texturas el haar ve
+    caras fantasma (manos, cajas, una lámina anatómica).
+    """
+    try:
+        import cv2
+    except ImportError:
+        return None
+    cap = cv2.VideoCapture(str(video))
+    fps = cap.get(cv2.CAP_PROP_FPS) or 30
+    alto = cap.get(cv2.CAP_PROP_FRAME_HEIGHT) or 1920
+    det = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
+    cajas, vistos = [], 0
+    for k in range(int(desde * fps), int(hasta * fps), max(1, int(fps // 4))):
+        cap.set(cv2.CAP_PROP_POS_FRAMES, k)
+        ok, fr = cap.read()
+        if not ok:
+            break
+        vistos += 1
+        e = alto / 1920.0
+        for (x, yy, w, h) in det.detectMultiScale(
+                cv2.cvtColor(fr, cv2.COLOR_BGR2GRAY), 1.12, 6, minSize=(70, 70)):
+            # ⛔ 2026-08-21: descartar las caras del TERCIO DE ABAJO. Ahí no hay cabezas en un UGC
+            # vertical —el encuadre siempre pone la cara en los dos tercios de arriba— y sí hay
+            # objetos que el haar lee como cara: en la c8 tomó el frasco y la notebook del
+            # escritorio (pelo «en y=1096»), concluyó que no había banda y tiró el cartel a
+            # y=1252, ENCIMA de los subtítulos. El filtro de fantasmas por frecuencia no lo
+            # atrapó porque el objeto está quieto y aparece en TODOS los frames.
+            if yy / e > 1150:
+                continue
+            cajas.append((int(yy / e), int((yy + h) / e)))
+    cap.release()
+    if not cajas or not vistos:
+        return None
+    from collections import Counter
+    c = Counter(b for a, z in cajas for b in range(a // 100, z // 100 + 1))
+    solidas = [b for b, n in c.items() if n >= max(2, vistos * 0.5)]
+    if not solidas:
+        return None
+    # ⚠ los buckets de 100 px sirven para descartar fantasmas, NO para dar la coordenada: redondean
+    # hacia abajo y en la tanda FRÍO ponían el pelo 100-200 px más arriba de lo real, o sea que el
+    # cartel se achicaba de gusto. La cifra sale de la MEDIANA de las cajas que caen en la banda
+    # sólida (mediana y no promedio: un frame con la cabeza girada corre el promedio).
+    lo, hi = min(solidas) * 100, (max(solidas) + 1) * 100
+    dentro = [c for c in cajas if lo <= c[0] <= hi]
+    if not dentro:
+        return None
+    ys = sorted(c[0] for c in dentro)
+    y1s = sorted(c[1] for c in dentro)
+    y0, y1 = ys[len(ys) // 2], y1s[len(y1s) // 2]
+    return max(0, int(y0 - (y1 - y0) * 0.45)), y1
+
+
+# ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+# (21-10, Leandro) CARTEL EN FASES + POSICIÓN CENTRO-CENTRO DEL HUECO (reglas/SUBS-CARTELES-OVERLAYS.md: «NINGÚN CARTEL de 4
+# renglones», «POSICIÓN DEL CARTEL = CENTRO-CENTRO del HUECO», PISO = SUB, CRITERIO DE PALABRAS EN ROJO).
+# Si con la letra ≥ sub el cartel pasa de `--reng-fase` renglones (default 2) se parte en FASES que se REEMPLAZAN a la misma
+# altura (mismo centro), cada una con su lectura mínima. La letra NUNCA se achica. El hueco = y=0 → tope del pelo MEDIDO en el
+# a-roll (scripts/verificar/pelo_aroll.py), no en el final con b-roll/split.
+# ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+def tinta(im, thr=128):
+    """(22-10) Caja de TINTA real de un cartel RGBA: (top, bottom_excl) en filas del PNG con alpha>thr (>=12 px por fila), el mismo
+    criterio con que `cartel_centro_hueco` mide final_txt-final. La caja nominal incluye el alto reservado a acentos y un margen propio."""
+    import numpy as np
+    a = np.array(im.convert("RGBA"))[..., 3]
+    f = np.where((a > thr).sum(1) >= 12)[0]
+    return (int(f[0]), int(f[-1]) + 1) if len(f) else (0, a.shape[0])
+
+
+AIRE_MIN = 24            # aire mínimo (px) arriba y abajo del cartel dentro del hueco; sin él → «NO ENTRA»
+RENG_FASE = 2            # renglones máximos por fase
+ROJO_FASE = "#FF2D2D"
+ESTILOS_ROJAS = ("negra", "blanca")      # estilos de texto LARGO donde se reparten las rojas solas (palabras_rojas)
+_DEBILES = set("el la los las un una unos unas lo al del de en a con por para sin sobre entre hasta desde hacia ante bajo tras "
+               "segun según y e o u ni que como se su sus mi mis tu tus me te le les mas más muy no si cuando donde porque pero "
+               "aunque pues".split())
+
+
+_ARTICULOS = set("el la los las un una unos unas lo".split())   # abren un sintagma nuevo; la preposición («en el oído») se pega al anterior
+_CLAUSULA = set("porque pero aunque cuando mientras y e o ni que si sino pues entonces después luego además".split())
+
+
+def _lectura_fase(texto):
+    """Segundos MÍNIMOS de lectura de un cartel (la de la casa, presets_texto.json: max(piso_cartel_s, letras / letras_por_s))."""
+    import json as _j
+    try:
+        L = _j.loads((Path(__file__).parent / "scripts" / "presets" / "presets_texto.json").read_text(encoding="utf-8"))["frecuencia"]["lectura"]
+        piso, lps = float(L["piso_cartel_s"]), float(L["letras_por_s"])
+    except Exception:
+        piso, lps = 0.8, 20.0
+    return max(piso, sum(c.isalnum() for c in texto) / lps)
+
+
+def partir_al_ancho(lineas, estilo, fs, max_w):
+    """(21-10) Parte cada renglón EXPLÍCITO de una fase con la MISMA medida que `planear_fases` (la más estricta de las dos que usa
+    `render`: largo de la línea entera y suma de palabras + espacios), así plan = render. Devuelve (lineas_nuevas, [(original, partes)])."""
+    if estilo in MAYUSCULAS:
+        lineas = [l.upper() for l in lineas]
+    f = _fuente(fs, estilo=estilo)
+    sw = round(fs * CONTORNO[estilo][1]) if estilo in CONTORNO else 0
+    util = max_w - 2 * round(fs * 0.55)
+    gap = f.getlength(" ")
+
+    def ancho(pals):
+        ln = " ".join(pals)
+        fe = _fuente_emoji(fs) if any(_es_emoji(c) for c in ln) else None
+        return max(_largo(f, fe, ln), sum(f.getlength(w) for w in pals) + gap * (len(pals) - 1)) + 2 * sw
+    out, cambios = [], []
+    for ln in lineas:
+        actual, partes = [], []
+        for w in ln.split():
+            if actual and ancho(actual + [w]) > util:
+                partes.append(" ".join(actual)); actual = [w]
+            else:
+                actual.append(w)
+        partes.append(" ".join(actual))
+        if len(partes) > 1:
+            cambios.append((ln, partes))
+        out += partes
+    return out, cambios
+
+
+def planear_fases(texto, estilo, fs, max_w, max_reng=RENG_FASE):
+    """Parte `texto` en FASES de ≤ `max_reng` renglones a la letra `fs` (nunca la achica). Devuelve [[renglón, …], …].
+    Criterio (DP, costo mínimo): pocas fases · el corte de fase cae en puntuación (frase/coma) · ningún renglón termina en
+    artículo/preposición/conjunción suelta («EN EL», «DE LA») · renglones parejos · fases de ≥ 2 palabras · las fases de igual
+    cantidad de renglones (una sola altura de caja). Cada renglón cabe en el ancho (mismas dos medidas que usa `render`)."""
+    if estilo in MAYUSCULAS:
+        texto = texto.upper()
+    pal = texto.split()
+    n = len(pal)
+    f = _fuente(fs, estilo=estilo)
+    fe = _fuente_emoji(fs) if any(_es_emoji(c) for c in texto) else None
+    sw = round(fs * CONTORNO[estilo][1]) if estilo in CONTORNO else 0
+    util = max_w - 2 * round(fs * 0.55)
+    gap = f.getlength(" ")
+    cache = {}
+
+    def ancho(i, j):
+        if (i, j) not in cache:
+            ln = " ".join(pal[i:j])
+            cache[(i, j)] = max(_largo(f, fe, ln), sum(f.getlength(w) for w in pal[i:j]) + gap * (j - i - 1)) + 2 * sw
+        return cache[(i, j)]
+    maxj = []
+    for i in range(n):
+        j = i + 1
+        while j < n and ancho(i, j + 1) <= util:
+            j += 1
+        maxj.append(j)            # una palabra sola más ancha que el ancho útil igual cuenta como renglón (j = i+1)
+
+    def pun(j):
+        return pal[j - 1].rstrip("\"»”)").endswith((".", ",", ";", ":", "?", "!", "…"))
+
+    def fin_debil(j):
+        w = pal[j - 1].strip(".,;:¿?¡!\"«»()…").lower()
+        return (not pun(j)) and w in _DEBILES
+
+    autor, c_ = set(), 0                     # cortes que el autor marcó con «\n» (valen como corte de frase si no dejan una palabra débil al final)
+    for par in texto.split("\n")[:-1]:
+        c_ += len(par.split())
+        autor.add(c_)
+
+    def corte(j):
+        """Costo de cortar la FASE después de la palabra j-1: 0 frase/coma/salto del autor · 10 la siguiente abre cláusula
+        («porque», «pero») · 40 abre sintagma (artículo/preposición) · 200 parte un sintagma."""
+        if j >= n or pun(j) or (j in autor and not fin_debil(j)):
+            return 0
+        nxt = pal[j].strip(".,;:¿?¡!\"«»()…").lower()
+        return 10 if nxt in _CLAUSULA else (40 if nxt in _ARTICULOS else (320 if nxt in _DEBILES else 260))
+
+    INF = float("inf")
+    best = [(INF, None)] * (n + 1)
+    best[0] = (0.0, None)
+    for i in range(n):
+        if best[i][0] == INF:
+            continue
+        opciones = []
+        for j in range(i + 1, maxj[i] + 1):                       # fase de 1 renglón
+            c = 100 + (500 if fin_debil(j) else 0) + (80 if j - i < 2 else 0) + (45 if max_reng >= 2 else 0)
+            opciones.append((j, c, [(i, j)]))
+        if max_reng >= 2:
+            for m in range(i + 1, min(maxj[i], n - 1) + 1):        # fase de 2 renglones
+                for j in range(m + 1, maxj[m] + 1):
+                    c = (100 + (500 if fin_debil(m) else 0) + (500 if fin_debil(j) else 0) + (70 if m - i < 2 else 0) + (70 if j - m < 2 else 0)
+                         + abs(ancho(i, m) - ancho(m, j)) / 20.0 - (20 if pun(m) else 0))
+                    opciones.append((j, c, [(i, m), (m, j)]))
+        for j, c, lns in opciones:
+            c += corte(j)
+            tot = best[i][0] + c
+            if tot < best[j][0]:
+                best[j] = (tot, (i, lns))
+    if best[n][1] is None:
+        return [[" ".join(pal)]]
+    fases, j = [], n
+    while j > 0:
+        i, lns = best[j][1]
+        fases.append([" ".join(pal[a:b]) for a, b in lns])
+        j = i
+    return fases[::-1]
+
+
+def sobre_video_fases(fases, video, out_video, x_centro=None, entrada=None, ms=250, salida=None, ms_salida=250):
+    """Cadena de overlays: cada fase = {png, y, t0, t1, mg} en su ventana [t0, t1); a la MISMA altura (centro), en seco.
+    La 1.ª fase entra con `entrada` y la última sale con `salida` (fundido/sube/baja/lados, igual que `sobre_video`); las del
+    medio entran y salen de golpe (reemplazo seco)."""
+    entradas, partes, prev = [], [], "0:v"
+    for k, fz in enumerate(fases):
+        im = Image.open(fz["png"])
+        mg = fz.get("mg", 0)
+        ancho = im.size[0] - 2 * mg
+        x = "(W-w)/2"
+        if x_centro is not None:
+            x = str(max(0, min(W - ancho, int(x_centro) - ancho // 2)) - mg)
+        t0, t1 = fz["t0"], fz["t1"]
+        py = fz["y"] - mg
+        en = f":enable='gte(t,{t0:.3f})*lt(t,{t1:.3f})'"
+        ent_ = k == 0 and entrada in ("fundido", "sube", "baja", "derecha", "izquierda")
+        sal_ = k == len(fases) - 1 and salida in ("fundido", "baja", "sube", "derecha", "izquierda")
+        yy, cad = str(py), "format=rgba"
+        if ent_ or sal_:
+            d0 = float(t0); dd = max(0.03, min(1.5, float(ms) / 1000.0))
+            ds = max(0.03, min(1.5, float(ms_salida) / 1000.0)); h0 = float(t1) - ds
+            off = ""
+            if ent_ and entrada == "sube": off += f"+56*pow(1-min(1,max(0,(t-{d0})/{dd})),2)"
+            if ent_ and entrada == "baja": off += f"-56*pow(1-min(1,max(0,(t-{d0})/{dd})),2)"
+            if sal_ and salida == "baja": off += f"+56*pow(min(1,max(0,(t-{h0:.3f})/{ds})),2)"
+            if sal_ and salida == "sube": off += f"-56*pow(min(1,max(0,(t-{h0:.3f})/{ds})),2)"
+            if off: yy = f"'{py}{off}'"
+            offx = ""
+            if ent_ and entrada in ("derecha", "izquierda"):
+                offx += f"{'+' if entrada == 'derecha' else '-'}{LADO_PX}*pow(1-min(1,max(0,(t-{d0})/{dd})),2)"
+            if sal_ and salida in ("derecha", "izquierda"):
+                offx += f"{'+' if salida == 'derecha' else '-'}{LADO_PX}*pow(min(1,max(0,(t-{h0:.3f})/{ds})),2)"
+            if offx: x = f"'{x}{offx}'"
+            entradas += ["-loop", "1", "-framerate", "30", "-i", str(fz["png"])]
+            if ent_: cad += f",fade=t=in:st={d0}:d={dd}:alpha=1"
+            if sal_: cad += f",fade=t=out:st={h0:.3f}:d={ds}:alpha=1"
+        else:
+            entradas += ["-i", str(fz["png"])]
+        partes.append(f"[{k + 1}:v]{cad}[c{k}]")
+        # shortest=1 SÓLO con la entrada en loop (infinita); con un PNG de un cuadro cortaría el video en ese cuadro (como sobre_video)
+        partes.append(f"[{prev}][c{k}]overlay={x}:{yy}{en}{':shortest=1' if (ent_ or sal_) else ''}[v{k}]")
+        prev = f"v{k}"
+    r = subprocess.run(["ffmpeg", "-y", "-i", video, *entradas, "-filter_complex", ";".join(partes),
+                        "-map", f"[{prev}]", "-map", "0:a?", *venc(18), "-pix_fmt", "yuv420p", "-c:a", "copy", out_video],
+                       capture_output=True, text=True)
+    if r.returncode:
+        print(r.stderr[-800:]); sys.exit(1)
+    print(f"OK -> {out_video} ({len(fases)} fases)")
+
+
+LADO_PX = 160   # (11-10 V11a) recorrido lateral de la entrada/salida «derecha»/«izquierda» del cartel
+
+
+def sobre_video(png, video, out_video, y, desde=None, hasta=None, x_centro=None, entrada=None, ms=250, salida=None, ms_salida=250, margen=0):
+    """Overlay ESTÁTICO, centrado en X (o con el centro en `x_centro` px de 1080, 11-10 V5). Avisa si sale del safe zone.
+    `margen` (17-10, `--sombra nube`): el PNG trae `margen` px de nube por lado; `y` y las cuentas son de la caja SIN margen,
+    el overlay se corre `margen` px para que la letra quede en el mismo píxel."""
+    im = Image.open(png)
+    if margen:
+        _big = im
+        im = Image.new("RGBA", (_big.size[0] - 2 * margen, _big.size[1] - 2 * margen))   # sólo el tamaño de la caja
+        png_y = y - margen
+    else:
+        png_y = y
+    # ⛔ EL CARTEL NO TAPA LA CABEZA (Leandro, 2026-08-20: *«LOS TEXTOS NO DEBEN TAPAR LA CABEZA
+    # DE LA PERSONA»*). El `--y 300` fijo funcionaba con un plano medio y apoyaba justo sobre el
+    # pelo en los planos más cerrados: en la tanda FRÍO tapó 3 de 5 piezas. La posición se MIDE
+    # sobre el material, no se elige de memoria — es la misma regla que ya valía para la tarjeta
+    # de comentario ([[overlay-cara-se-detecta]]) y que este script no tenía.
+    if y < SAFE_Y[0] or y + im.size[1] > SAFE_Y[1]:
+        print(f"⚠ el cartel ocupa y {y}-{y + im.size[1]} y el safe zone es {SAFE_Y[0]}-{SAFE_Y[1]} "
+              f"— lo tapa la UI de IG o pisa la zona de subs. Verificar por frame igual.")
+    en = f":enable='between(t,{desde},{hasta})'" if desde is not None else ""
+    x = f"(W-w)/2"
+    if x_centro is not None:      # (11-10 V5) `--x-manual`: el recuadro entero queda adentro del cuadro
+        x = str(max(0, min(W - im.size[0], int(x_centro) - im.size[0] // 2)) - margen)
+        print(f"   --x-manual: cartel centrado en x={int(x_centro)} (borde izquierdo {x})")
+    entrada_in, fc = [], f"[0:v][1:v]overlay={x}:{png_y}{en}[v]"
+    ent_ = entrada in ("fundido", "sube", "baja", "derecha", "izquierda")      # V21: + «baja» (entra bajando desde arriba)
+    sal_ = salida in ("fundido", "baja", "sube", "derecha", "izquierda") and hasta is not None   # V21: + «sube» (sale hacia arriba)
+    if ent_ or sal_:
+        # (11-10, editor de retoques V9c/V10a) ENTRADA y SALIDA del cartel: la imagen se repite como video (-loop 1) y entra con un
+        # fundido de alfa de `ms` ms desde `desde` (o 0); «sube» además lo trae 56 px desde abajo (ease-out). La SALIDA es el espejo:
+        # fundido de alfa los últimos `ms_salida` ms antes de `hasta`; «baja» además lo lleva 56 px hacia abajo (ease-in).
+        # Sin --entrada ni --salida: el comando de siempre.
+        d0 = float(desde or 0); dd = max(0.03, min(1.5, float(ms) / 1000.0))
+        ds = max(0.03, min(1.5, float(ms_salida) / 1000.0)); h0 = (float(hasta) - ds) if sal_ else 0.0
+        off = ""
+        if entrada == "sube":
+            off += f"+56*pow(1-min(1,max(0,(t-{d0})/{dd})),2)"
+        if entrada == "baja":      # V21: parte 56 px más arriba y baja a su lugar
+            off += f"-56*pow(1-min(1,max(0,(t-{d0})/{dd})),2)"
+        if salida == "baja" and sal_:
+            off += f"+56*pow(min(1,max(0,(t-{h0:.3f})/{ds})),2)"
+        if salida == "sube" and sal_:   # V21: sale 56 px hacia arriba
+            off += f"-56*pow(min(1,max(0,(t-{h0:.3f})/{ds})),2)"
+        yy = f"'{png_y}{off}'" if off else str(png_y)
+        # (11-10 V11a) LADOS: entrada «derecha» = llega desde la derecha, «izquierda» = desde la izquierda (LADO_PX px, ease-out);
+        # salida «derecha» = se va hacia la derecha, «izquierda» = hacia la izquierda (ease-in). Sólo mueve X (con fundido).
+        offx = ""
+        if entrada in ("derecha", "izquierda"):
+            offx += f"{'+' if entrada == 'derecha' else '-'}{LADO_PX}*pow(1-min(1,max(0,(t-{d0})/{dd})),2)"
+        if salida in ("derecha", "izquierda") and sal_:
+            offx += f"{'+' if salida == 'derecha' else '-'}{LADO_PX}*pow(min(1,max(0,(t-{h0:.3f})/{ds})),2)"
+        if offx:
+            x = f"'{x}{offx}'"
+        entrada_in = ["-loop", "1", "-framerate", "30"]
+        cad = "format=rgba"
+        if ent_:
+            cad += f",fade=t=in:st={d0}:d={dd}:alpha=1"
+        if sal_:
+            cad += f",fade=t=out:st={h0:.3f}:d={ds}:alpha=1"
+        fc = (f"[1:v]{cad}[c];"
+              f"[0:v][c]overlay={x}:{yy}{en}:shortest=1[v]")
+        if ent_:
+            print(f"   --entrada {entrada}: {int(dd * 1000)} ms desde t={d0:g}")
+        if sal_:
+            print(f"   --salida {salida}: {int(ds * 1000)} ms hasta t={float(hasta):g}")
+    r = subprocess.run(["ffmpeg", "-y", "-i", video, *entrada_in, "-i", str(png),
+                        "-filter_complex", fc,
+                        "-map", "[v]", "-map", "0:a?", *venc(18),
+                        "-pix_fmt", "yuv420p", "-c:a", "copy", out_video],
+                       capture_output=True, text=True)
+    if r.returncode:
+        print(r.stderr[-800:]); sys.exit(1)
+    print(f"OK -> {out_video}")
+
+
+def subs_reales(video, out_video=None, desde=None, hasta=None):
+    """(top, bottom) en px de 1920 de la banda REAL del subtítulo, leída de `edit/master.ass` (junto al video o al
+    out-video); None si no hay ASS o el subtítulo no está en la mitad de abajo.
+
+    ⛔ 07-10 (Leandro: «NO SUPERPONER TEXTO-SUBTÍTULO»; R71-ad2: «DÍA 30» encima del subtítulo kbold): `SUBS_TOP = 1180`
+    era fijo, pero el subtítulo real va donde diga su `\\pos` / MarginV y tamaño (kbold fs 134 en y 1450 ocupa
+    1296-1450, o 1156 con dos renglones). Se toma el tope MÁS ALTO de los eventos del tramo [desde, hasta]."""
+    import re
+    ass = None
+    for v in (video, out_video):
+        if v and (Path(v).parent / "master.ass").exists():
+            ass = Path(v).parent / "master.ass"
+            break
+    if ass is None:
+        return None
+
+    def seg(s):
+        h, m, sec = s.split(":")
+        return int(h) * 3600 + int(m) * 60 + float(sec)
+    estilos, tops, bots = {}, [], []
+    for ln in ass.read_text(encoding="utf-8", errors="ignore").splitlines():
+        if ln.startswith("Style:"):
+            p = ln[6:].strip().split(",")
+            try:
+                estilos[p[0]] = (float(p[2]), int(p[21]) if len(p) > 21 else 400)   # fontsize, MarginV
+            except (ValueError, IndexError):
+                pass
+        elif ln.startswith("Dialogue:"):
+            p = ln[9:].split(",", 8)
+            if len(p) < 9 or "Caja" in p[3]:
+                continue
+            t0, t1 = seg(p[1]), seg(p[2])
+            if (desde is not None and t1 < desde) or (hasta is not None and t0 > hasta):
+                continue
+            txt = p[8]
+            limpio = re.sub(r"\{[^}]*\}", "", txt).strip()
+            if not limpio:
+                continue
+            fs0, mv = estilos.get(p[3], (100.0, 400))
+            m = re.search(r"\\pos\((-?[\d.]+),(-?[\d.]+)\)", txt)
+            yb = float(m.group(2)) if m else H - mv
+            m2 = re.search(r"\\fs(\d+(?:\.\d+)?)", txt)
+            fs = float(m2.group(1)) if m2 else fs0
+            nl = 1 if len(limpio) < 22 else 2
+            tops.append(yb - fs * 1.1 * nl)
+            bots.append(yb)
+    if not tops and ass is not None and (desde is not None or hasta is not None):
+        return H, H       # (15-10) subtítulo OCULTO en este tramo (job.ocultar_sub): no hay banda de sub que esquivar
+    if not tops or min(tops) < H / 2:
+        return None
+    return int(min(tops)), int(max(bots))
+
+
+SUBS_BOT = H           # se actualiza con `subs_reales`
+
+
+# ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+# (15-10, Leandro, H35 — elegido sobre MUESTRA-RENGLONES-H35) ESTILO `renglon`: UN renglón de un texto de 2 renglones.
+# Las funciones son las de `analisis/muestra-renglones-h35.py` (build/xf/pop/eo), la muestra que Leandro aprobó:
+# misma sombra, misma interlínea, mismas curvas POR CUADROS a 30 fps. `textos_renglones.py` las importa para calcular
+# el layout; el CLI (`--estilo renglon`) dibuja el renglón y lo pone sobre el video, cuadro-exacto, con salida de corte.
+# ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+RG_ANCHO = round(0.75 * W)    # 810: ancho del bloque (75 % de 1080; Leandro 15-10, antes 85 %)
+RG_RATIO = 0.6                # renglón 1 = 0,6 × el 2
+RG_GAP = 0.16                 # base del 1 → tope de mayúscula del 2 = 0,16 · fs2
+RG_TOPE = 200                 # tope de letra del renglón 2 (palabras cortas: más angostas que el 75 %, nunca gigantes)
+RG_FPS = 30
+RG_SOMBRA = {                 # nivel -> [(radio/fs_ref, desplazamiento y/fs_ref, ganancia)], todo en fracción de fs_ref (la del BLOQUE)
+    "normal": [(0.05, 0.035, 2.2)],
+    "fuerte": [(0.025, 0.02, 2.6), (0.06, 0.035, 2.6), (0.14, 0.05, 2.2)],
+}
+RG_SOMBRA_OPACIDAD = 0.92
+RG_FONT = FONTS / "Poppins" / "Poppins-ExtraBold.ttf"
+
+
+def _rg_f(sz, font=None):
+    return ImageFont.truetype(str(font or FUENTE_TTF or RG_FONT), sz)
+
+
+def rg_eo(p):
+    return 1 - (1 - min(max(p, 0), 1)) ** 3
+
+
+def rg_pop(j, N=6):
+    """Escala del POP en el cuadro j (0,80 → 1,06 → 1,00 en N cuadros; N=6 es la curva de la muestra)."""
+    if N != 6:
+        j = j * 5.0 / (N - 1)
+    if j >= 5:
+        return 1.0
+    if j <= 3:
+        return 0.80 + 0.26 * rg_eo(j / 3)
+    return 1.06 - 0.06 * rg_eo((j - 3) / 2)
+
+
+def rg_layout(l1, l2, cy, font=None, tope=RG_TOPE, ancho=RG_ANCHO):
+    """Tamaños y líneas base del bloque centrado en `cy`: max(ancho(r2,fs2), ancho(r1,0,6·fs2)) ≤ `ancho`, fs2 ≤ `tope`.
+    Un solo renglón (l1 vacío): sólo r2, centrado en cy por su mayúscula. Devuelve un dict (px de 1080×1920)."""
+    bb = lambda t, s: _rg_f(s, font).getbbox(t, anchor="ls")
+    aw = lambda t, s: bb(t, s)[2] - bb(t, s)[0]
+    cabe = lambda m: max(aw(l2, m), aw(l1, m * RG_RATIO) if l1 else 0) <= ancho
+    lo, hi = 10.0, float(tope)
+    if cabe(hi):
+        lo = hi
+    else:
+        for _ in range(40):
+            m = (lo + hi) / 2
+            if cabe(m):
+                lo = m
+            else:
+                hi = m
+    fs2 = lo
+    fs1 = fs2 * RG_RATIO if l1 else 0.0
+    cap2 = -bb("H", fs2)[1]
+    gap = RG_GAP * fs2
+    if l1:
+        asc1 = -bb(l1, fs1)[1]
+        top = cy - (asc1 + gap + cap2) / 2
+        base1 = top + asc1
+        base2 = base1 + gap + cap2
+    else:
+        asc1, base1 = 0.0, None
+        top = cy - cap2 / 2
+        base2 = top + cap2
+    w1 = aw(l1, fs1) if l1 else 0
+    w2 = aw(l2, fs2)
+    ink_top = (base1 - asc1) if l1 else base2 + bb(l2, fs2)[1]
+    ink_bot = base2 + bb(l2, fs2)[3]
+    return dict(fs1=fs1, fs2=fs2, cap2=cap2, asc1=asc1, base1=base1, base2=base2, w1=w1, w2=w2,
+                ancho=max(w1, w2), interlinea=(base2 - base1) if l1 else 0.0, ink_top=ink_top, ink_bot=ink_bot,
+                ink_top2=base2 + bb(l2, fs2)[1], ink_bot1=(base1 + bb(l1, fs1)[3]) if l1 else None)
+
+
+def rg_capa(txt, fs, fs_ref, base, nivel="fuerte", font=None):
+    """RGBA 1080×1920 con UN renglón (blanco, centrado en x, línea base en `base`) y su sombra negra de `nivel`
+    (radios/desplazamientos en fracción de `fs_ref` = la letra del BLOQUE, también para el renglón 1)."""
+    import numpy as np
+    from PIL import ImageFilter
+    F = _rg_f(fs, font)
+    b = F.getbbox(txt, anchor="ls")
+    M = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(M).text(((W - (b[2] - b[0])) / 2 - b[0], base), txt, font=F, fill=255, anchor="ls")
+    La = np.asarray(M, np.float32) / 255
+    sh = np.zeros((H, W), np.float32)
+    for r, dy, g in RG_SOMBRA[nivel]:
+        o = M.transform((W, H), Image.AFFINE, (1, 0, 0, 0, 1, -dy * fs_ref)).filter(ImageFilter.GaussianBlur(r * fs_ref))
+        a = np.clip(np.asarray(o, np.float32) / 255 * g, 0, 1)
+        sh = 1 - (1 - sh) * (1 - a * RG_SOMBRA_OPACIDAD)
+    ao = La + sh * (1 - La)
+    c = np.where(ao > 0, 255 * La / np.maximum(ao, 1e-6), 0)
+    return Image.fromarray(np.clip(np.dstack([c, c, c, ao * 255]), 0, 255).astype(np.uint8))
+
+
+def rg_xf(ly, s, dy, al, c):
+    """`ly` escalada `s` sobre el centro `c`, bajada `dy` px, con alfa × `al`."""
+    cx, cy = c
+    im = ly.convert("RGBa").transform((W, H), Image.AFFINE, (1 / s, 0, cx - cx / s, 0, 1 / s, cy - cy / s - dy),
+                                      Image.BICUBIC).convert("RGBA")
+    if al < 0.999:
+        im.putalpha(im.getchannel("A").point(lambda v: int(v * al)))
+    return im
+
+
+def rg_frames(capa, entrada, n, centro):
+    """Capas por cuadro de la ENTRADA (la última = estado quieto, que se repite hasta la salida).
+    sube: p = min((k+1)/n, 1), baja `40·(1−eo(p))` px → 0, alfa = p · pop: escala `rg_pop(j, n)` sobre `centro`."""
+    if entrada == "sube":
+        return [rg_xf(capa, 1, 40 * (1 - rg_eo(min((k + 1) / n, 1))), min((k + 1) / n, 1), centro) for k in range(n)]
+    if entrada == "pop":
+        return [rg_xf(capa, rg_pop(j, n), 0, 1, centro) for j in range(n)]
+    return [rg_xf(capa, 1, 0, 1, centro)]
+
+
+def main_renglon(a):
+    """CLI del estilo `renglon`: `texto` = UN renglón. Cuadro-exacto: entra en el cuadro round(desde·30) y sale (corte) en
+    round(hasta·30). La posición NO se decide acá (la calcula textos_renglones.py): `--base-y` = línea base en px."""
+    fs = float(a.fs_px if a.fs_px else (a.fs or 0))
+    if not fs or a.base_y is None or a.desde is None or a.hasta is None:
+        sys.exit("estilo renglon: hacen falta --fs (o --fs-px), --base-y, --desde y --hasta")
+    fs_ref = float(a.fs_ref or fs)
+    n_in, n_out = round(a.desde * RG_FPS), round(a.hasta * RG_FPS)
+    ent = a.entrada if a.entrada in ("pop", "sube") else "corte"
+    n = int(a.entrada_cuadros or (6 if ent == "pop" else 5))
+    if n_out <= n_in:
+        sys.exit(f"estilo renglon: la salida (cuadro {n_out}) no es posterior a la entrada (cuadro {n_in})")
+    capa = rg_capa(a.texto, fs, fs_ref, a.base_y, a.sombra)
+    cap = -_rg_f(fs).getbbox("H", anchor="ls")[1]
+    frames = rg_frames(capa, ent, n, (W / 2, a.base_y - cap / 2))
+    base = Path(a.out_video).with_suffix("") if a.out_video else Path(a.out or "renglon").with_suffix("")
+    base.parent.mkdir(parents=True, exist_ok=True)
+    for i, f in enumerate(frames):
+        f.save(f"{base}_f{i:02d}.png")
+    try:   # 21-10: sidecar para el gate `texto_min_vs_sub` (tinta del ascendente «lhk» real de este renglón)
+        import json as _j
+        Path(f"{base}.json").write_text(_j.dumps(
+            {"fs": round(fs, 1), "asc_px": round(-_rg_f(fs).getbbox("lhk", anchor="ls")[1], 1), "estilo": "renglon",
+             "texto": a.texto}, ensure_ascii=False), encoding="utf-8")
+    except Exception as _ex:
+        print(f"   ~ sidecar del renglón no escrito: {_ex}")
+    print(f"renglón «{a.texto}» fs {fs:.1f} (sombra {a.sombra} sobre fs-ref {fs_ref:.1f}) base y={a.base_y:.1f} · "
+          f"entrada {ent} {len(frames)} cuadros desde el {n_in} ({n_in / RG_FPS:.3f} s) · salida de corte en el {n_out} "
+          f"({n_out / RG_FPS:.3f} s) · {len(frames)} png {base.name}_fNN.png")
+    if not a.video:
+        return 0
+    fc = (f"[1:v]format=rgba,setpts=PTS+{n_in}/({RG_FPS}*TB)[c];"
+          f"[0:v][c]overlay=0:0:enable='between(t,{(n_in - 0.5) / RG_FPS:.5f},{(n_out - 0.5) / RG_FPS:.5f})'[v]")
+    r = subprocess.run(["ffmpeg", "-y", "-i", a.video, "-framerate", str(RG_FPS), "-i", f"{base}_f%02d.png",
+                        "-filter_complex", fc, "-map", "[v]", "-map", "0:a?", *venc(18),
+                        "-pix_fmt", "yuv420p", "-c:a", "copy", a.out_video or "con_cartel.mp4"],
+                       capture_output=True, text=True)
+    if r.returncode:
+        print(r.stderr[-800:])
+        return 1
+    print(f"OK -> {a.out_video or 'con_cartel.mp4'}")
+    return 0
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("texto")
+    ap.add_argument("--estilo", choices=list(ESTILOS), default="blanca")
+    ap.add_argument("--fs", type=int, default=None,
+                    help="tamaño de fuente. Default (07-10) = ESTÁNDAR FIJO: el que da 49 px de ascendente con la fuente "
+                         "(texto_estandar.fs_para), texto ≤ 784 px, más renglones si no entra. Pisarlo sólo si Leandro lo pide")
+    ap.add_argument("--bajada", help="segunda línea chica, p.ej. «(edición 55+)»")
+    # ✅ 04-10 (R68 ad1+ad3: el final de una pieza salió con el CARTEL DE OTRA): el default era `cartel.png` en el
+    # CWD, el mismo para todas las piezas → dos `editar.py --desde cartel` en paralelo se pisaban el PNG. Ahora,
+    # con `--video`, el PNG va al lado del `--out-video` (`<edit>/final_txt.png`, `final_txt_1.png`…): uno por salida.
+    ap.add_argument("--out", default=None,
+                    help="PNG del cartel (default: junto al --out-video; sin --video, cartel.png)")
+    ap.add_argument("--video"); ap.add_argument("--out-video")
+    ap.add_argument("--y", type=int, default=300)
+    ap.add_argument("--y-manual", type=int, default=None,
+                    help="(11-10, editor de retoques) y elegida A MANO por Leandro: se respeta si NO tapa la cabeza "
+                         "(si la tapa, queda la ubicación automática). El choque con el subtítulo se sigue cuidando")
+    ap.add_argument("--x-manual", type=int, default=None,
+                    help="(11-10, editor de retoques V5) centro X (px de 1080) elegido A MANO por Leandro; default = centrado. "
+                         "Se recorta para que el cartel no se salga del cuadro. Sin el flag la salida es idéntica")
+    ap.add_argument("--desde", type=float); ap.add_argument("--hasta", type=float)
+    ap.add_argument("--banda", choices=("auto", "arriba", "menton"), default="auto",
+                    help="dónde sentar el cartel: auto (arriba si entra, si no mentón) · "
+                         "arriba · menton (la banda entre el mentón y los subs)")
+    ap.add_argument("--tapar-cabeza", action="store_true",
+                    help="desactiva SÓLO la guarda de la cabeza (deja el --y aunque pise el pelo). El choque con el "
+                         "SUBTÍTULO se sigue cuidando siempre (07-10: antes esto lo desactivaba también)")
+    # ⛔ EL CARTEL VA AL 80 % DEL ANCHO (Leandro, 2026-08-30: *«el texto que vaya por encima de la
+    # cabeza y mas grande (80 % de width 9:16)»*). Antes el cuerpo se fijaba a ojo (`--fs`) y el
+    # ancho salía de lo que midiera el texto: dos carteles con la misma letra quedaban de anchos
+    # muy distintos según cuántas palabras tuvieran, y ninguno llenaba el cuadro. Ahora el ancho
+    # es el objetivo y **el cuerpo se calcula para llegar a él**.
+    ap.add_argument("--ancho-pct", type=float, default=0.0,
+                    help="LEGADO: llenar este %% de los 1080 px buscando el cuerpo (default 0 = estándar fijo 07-10; "
+                         "sólo si Leandro pide un ancho distinto)")
+    # ⛔ Y UN TOPE DE ALTO (2026-08-31). El ancho objetivo hace crecer la letra hasta llenarlo, y
+    # con un texto corto eso da una letra enorme: «MAREO, ESTUDIOS NORMALES» llegaba a fs 126 y un
+    # cartel de **427 px de alto**, que en la banda del mentón tapaba la maqueta del oído — el
+    # prop que argumenta la pieza. El ancho es el objetivo, pero el alto es el límite.
+    ap.add_argument("--alto-max", type=int, default=240,
+                    help="alto máximo de la caja en px (default 240 ≈ dos líneas)")
+    ap.add_argument("--fuente", default=None,
+                    help="ruta a un .ttf (p.ej. fonts-tools/gfonts/Almarai/Almarai-Light.ttf); default Poppins Bold")
+    ap.add_argument("--palabras-estilo", default=None,
+                    help="(11-10, editor de retoques V6) JSON SIN espacios: [{\"i\":2,\"color\":\"#E09C24\",\"escala\":1.3,\"font\":\"Anton-Regular.ttf\"}] "
+                         "= estilo de la palabra n.º i (0 = la primera del texto, sin asteriscos). Sin el flag la salida es idéntica")
+    # (15-10, estilo `renglon`) tamaño/posición/curvas exactas por cuadros; los calcula `scripts/componer/textos_renglones.py`
+    ap.add_argument("--fs-min-sub", type=float, default=None,
+                    help="(21-10) tinta del subtítulo en px (ascendente a 1080): el cartel nunca baja de esa letra. Sin esto lo lee del "
+                         "master.ass junto al --video; 0 = sin piso")
+    ap.add_argument("--fases", choices=("auto", "si", "no"), default="auto",
+                    help="(21-10) CARTEL EN FASES: auto (default) = se parte en fases de ≤ --reng-fase renglones cuando con la letra ≥ sub pasa de "
+                         "ese tope o no entra en el hueco · si = fuerza el plan de fases · no = nunca (un solo cartel, como antes)")
+    ap.add_argument("--reng-fase", type=int, default=RENG_FASE, help="(21-10) renglones máximos por fase (default 2; 1 fuerza fases de un renglón)")
+    ap.add_argument("--rojas", choices=("auto", "no"), default="auto",
+                    help="(21-10) con fases y estilo negra/blanca: las rojas se reparten solas con palabras_rojas.py sobre el texto ENTERO "
+                         "(≤1 por renglón, ≤3 en total). `--palabras-estilo` explícito manda. no = ninguna roja automática")
+    ap.add_argument("--sin-hueco", action="store_true",
+                    help="(21-10) apaga la posición CENTRO-CENTRO del hueco (y=0 → pelo del a-roll): vuelve a la ubicación de antes (--y / guarda de cabeza)")
+    ap.add_argument("--lado", choices=("auto", "arriba", "abajo"), default="auto",
+                    help="(22-10, Leandro CLAVE) lado de la cabeza donde va el cartel: auto (default) = el de MÁS aire (arriba = y 0 → pelo; abajo = mentón → 1460), "
+                         "centrado en ese espacio · arriba/abajo = fuerza. --y-manual / --pelo / --sin-hueco / sin cara = como antes")
+    ap.add_argument("--pelo", type=int, default=None, help="(21-10) tope del pelo en px de 1920 a mano (default: lo mide pelo_aroll.py sobre edit/av_nosubs_prebroll.mp4)")
+    ap.add_argument("--fases-texto", default=None,
+                    help="(21-10) fases EXPLÍCITAS del autor: 'a|b|c' (una fase por tramo; '/' = salto de renglón dentro de la fase). "
+                         "Ej.: 'Asentís en la mesa|porque el zumbido/en el oído|no te deja/escuchar.' («_» = espacio, para _edicion.json). Manda sobre el plan automático")
+    ap.add_argument("--extender", action="store_true",
+                    help="(21-10) con fases: si la ventana --desde/--hasta no alcanza para la lectura mínima de todas, se extiende --hasta hasta lo necesario (sin él sólo avisa)")
+    ap.add_argument("--solo-plan", action="store_true",
+                    help="(21-10) dry-run: mide el hueco, planea fases/rojas/posición, escribe los PNG y el sidecar (--out) y NO renderiza video")
+    ap.add_argument("--fs-px", type=float, default=None, help="(estilo renglon) letra EXACTA en px (float); --fs queda como su redondeo para los gates")
+    ap.add_argument("--fs-ref", type=float, default=None, help="(estilo renglon) letra del BLOQUE (fs2): escala de la sombra, también para el renglón 1")
+    ap.add_argument("--sombra", choices=("normal", "fuerte", "nube"), default="fuerte", help="(estilo renglon) nivel de sombra; default fuerte (contraste garantizado). `nube` (17-10): sólo estilo sombra, halo difuso de 4 capas (lienzo agrandado, la letra no se mueve)")
+    ap.add_argument("--base-y", type=float, default=None, help="(estilo renglon) línea base del renglón en px de 1920")
+    ap.add_argument("--entrada-cuadros", type=int, default=None, help="(estilo renglon) cuadros de la entrada pop (6) / sube (5), a 30 fps")
+    ap.add_argument("--entrada", choices=("corte", "fundido", "sube", "baja", "derecha", "izquierda", "pop"), default=None,
+                    help="(11-10, editor de retoques V9c) cómo ENTRA el cartel: fundido (alfa) · sube (fundido + 56 px desde abajo). "
+                         "Sin el flag (o `corte`) = de golpe, el comando de siempre")
+    ap.add_argument("--entrada-ms", type=int, default=250, help="duración de la entrada en ms (30-1500; default 250)")
+    ap.add_argument("--salida", choices=("corte", "fundido", "baja", "sube", "derecha", "izquierda"), default=None,
+                    help="(11-10, editor de retoques V10a) cómo SALE el cartel: fundido (alfa) · baja (fundido + 56 px hacia abajo). "
+                         "Sin el flag (o `corte`) = de golpe, el comando de siempre")
+    ap.add_argument("--salida-ms", type=int, default=250, help="duración de la salida en ms (30-1500; default 250)")
+    a = ap.parse_args()
+    if a.sombra == "nube" and a.estilo not in SOMBRA:
+        sys.exit("--sombra nube sólo vale con --estilo sombra")
+    if a.palabras_estilo:
+        import json as _json
+        PALABRAS = {int(e["i"]): e for e in _json.loads(a.palabras_estilo) if isinstance(e, dict) and "i" in e} or None
+    if a.fuente:
+        FUENTE_TTF = a.fuente
+    if a.estilo == "renglon":
+        sys.exit(main_renglon(a))
+    if a.entrada == "pop":
+        sys.exit("--entrada pop sólo vale con --estilo renglon (cuadro-exacto)")
+    if a.out is None:
+        a.out = str(Path(a.out_video or "con_cartel.mp4").with_suffix(".png")) if a.video else "cartel.png"
+    estandar = a.fs is None and not a.ancho_pct
+    if a.fs is None:
+        _ttf = FUENTE_TTF or (FONTS / FUENTE_ESTILO[a.estilo] if a.estilo in FUENTE_ESTILO else FONTS / "Poppins" / "Poppins-Bold.ttf")
+        a.fs = fs_para(_ttf, W) if not a.ancho_pct else 140
+        if estandar:
+            print(f"   ESTÁNDAR 07-10: fs {a.fs} (ascendente 49 px) · texto ≤ {ANCHO_STD} px")
+    # ⛔⛔ 21-10 (Leandro: «jamás textos menores al tamaño del subtítulo»): PISO = SUB. La letra del cartel = la MAYOR entre la
+    # elegida (estándar fs 70 / --fs) y la que iguala la TINTA del subtítulo de la pieza (master.ass junto al video, o
+    # `--fs-min-sub PX` a mano; 0 = apagado). Si no entra → más renglones (el wrap ya lo hace), nunca letra menor ni --ancho-pct.
+    _ttf_p = FUENTE_TTF or (FONTS / FUENTE_ESTILO[a.estilo] if a.estilo in FUENTE_ESTILO else FONTS / "Poppins" / "Poppins-Bold.ttf")
+    sub_px = a.fs_min_sub
+    if sub_px is None and a.video:
+        for _v in (a.video, a.out_video):
+            if _v and (Path(_v).parent / "master.ass").exists():
+                sub_px = sub_tinta_px(Path(_v).parent / "master.ass")
+                break
+    if sub_px and not a.ancho_pct:
+        _fs_sub = fs_para_asc(_ttf_p, sub_px, W)
+        if _fs_sub > a.fs:
+            print(f"   PISO = SUB (21-10): subtítulo {sub_px:.0f} px de tinta → cartel fs {a.fs}->{_fs_sub} "
+                  f"({asc_px(_ttf_p, a.fs):.0f}->{asc_px(_ttf_p, _fs_sub):.0f} px)")
+            a.fs = _fs_sub
+    fs, y = a.fs, a.y
+    if a.video:
+        _sr = subs_reales(a.video, a.out_video, a.desde, a.hasta)
+        if _sr:
+            SUBS_TOP, SUBS_BOT = _sr
+            print(f"   subtítulo real (master.ass): y {SUBS_TOP}-{SUBS_BOT} (antes fijo 1180)")
+        elif a.y_manual is not None and (Path(a.video).parent / "master.ass").exists():
+            # 20-10 (H59 ad1): hay master.ass pero el sub NO está en la mitad de abajo (sub arriba de la cabeza / en el b-roll):
+            # el 1180 fijo empujaba el cartel --y-manual hacia arriba, sobre las caras. Sin banda abajo → no se empuja.
+            SUBS_TOP = H
+            print("   subtítulo real: no está en la mitad de abajo → el cartel --y-manual no se empuja")
+    # ✅ 04-10: el ancho del wrap FINAL = el ancho objetivo (`--ancho-pct`). Antes el fs se buscaba envolviendo a
+    # `objetivo` pero el render final (y la guarda de cabeza) envolvía a ANCHO_MAX (80 %): `--ancho-pct 90` no daba
+    # 90 % y podía partir en más renglones que los medidos (más alto que `--alto-max`). Con 80 (default) es idéntico.
+    max_w_final = round(W * a.ancho_pct / 100) if a.ancho_pct else ANCHO_STD + 2 * round(fs * 0.55)
+
+    # el cuerpo se BUSCA para que la caja mida el ancho pedido (no al revés). Se prueba de a 2 px
+    # y se toma el mayor que no se pase; el wrap por palabra ya está adentro de `render`.
+    if a.ancho_pct:
+        objetivo = round(W * a.ancho_pct / 100)
+        mejor = None
+        for _fs in range(28, 201, 2):
+            _im, _ = render(a.texto, a.estilo, _fs, a.bajada, max_w=objetivo, out=None)
+            if _im.width <= objetivo and _im.height <= a.alto_max:
+                mejor = _fs
+            else:
+                break
+        if mejor:
+            fs = mejor
+            print(f"   ancho objetivo {objetivo} px ({a.ancho_pct:.0f} %) -> cuerpo fs {fs}")
+
+    # ⛔ EL CARTEL NO TAPA LA CABEZA (Leandro, 2026-08-20: *«LOS TEXTOS NO DEBEN TAPAR LA CABEZA
+    # DE LA PERSONA»* · *«NO IMPORTA EL SAFE ZONE EN ESTE CASO»*). Un `--y` fijo funciona con un
+    # plano medio y apoya sobre el pelo en los cerrados: en la tanda FRÍO tapó 3 de 5 piezas.
+    # Se MIDE la cabeza y el cartel se sienta arriba de ella; si a ese cuerpo no entra, **se
+    # achica la letra** hasta que entre —antes que bajarlo sobre la cara—, y puede subir por
+    # encima del safe zone, que acá no manda. Misma regla que la tarjeta de comentario
+    # ([[overlay-cara-se-detecta]]), que este script no tenía.
+    # ⛔⛔ 21-10 (Leandro, SIEMPRE): POSICIÓN = CENTRO-CENTRO del HUECO entre y=0 y el PELO de quien habla, medido en el A-ROLL
+    # (edit/av_nosubs_prebroll.mp4: sin b-roll ni split, que confunden). Reemplaza la guarda de cabeza de antes; `--sin-hueco` la vuelve.
+    hueco = None
+    if a.video and not a.sin_hueco and a.banda != "menton":
+        if a.pelo is not None:
+            hueco = {"pelo": int(a.pelo), "fuente": "--pelo", "n": 0}
+        else:
+            try:
+                sys.path.insert(0, str(Path(__file__).parent / "scripts" / "verificar"))
+                import pelo_aroll as _PA
+                if _PA.fuente_aroll(Path(a.video).parent) is None:
+                    raise FileNotFoundError("falta edit/av_nosubs_prebroll.mp4 o video_concat.mp4")
+                hueco = _PA.pelo_tramo(Path(a.video).parent, a.desde or 0.0, a.hasta if a.hasta is not None else 3.0)
+            except Exception as _ex:
+                # 21-10 (imprevisto H36 ad3): sin cv2 (python por defecto) caía EN SILENCIO a la ubicación vieja -> ahora error claro
+                sys.exit(f"ERROR: no pude medir el pelo del a-roll ({type(_ex).__name__}: {_ex}). Corre con .venv-voz/Scripts/python.exe "
+                         f"(tiene cv2), o pasa --pelo Y (px de 1920) o --sin-hueco.")
+        if hueco:
+            print(f"   HUECO (21-10): pelo del a-roll en y={hueco['pelo']} ({hueco['fuente']}, {hueco['n']} muestras) → cartel centro-centro")
+            # ⛔⛔ 22-10 (Leandro, CLAVE): el cartel va del LADO DE LA CABEZA CON MÁS AIRE (arriba: 0 → pelo · abajo: mentón → 1460)
+            hueco["z0"], hueco["z1"], hueco["lado"] = 0, hueco["pelo"], "arriba"
+            if a.lado != "arriba" and a.y_manual is None and a.pelo is None:
+                _m = None
+                try:
+                    import cartel_centro_hueco as _CC
+                    _t0, _t1 = a.desde or 0.0, (a.hasta if a.hasta is not None else 3.0)
+                    _m = _CC.menton_tramo(Path(a.video).parent, _t0, _t1)
+                    _mc = _CC.menton_comun(Path(a.video).parent)
+                    if _m is not None and _mc is not None:
+                        _m = max(_m, _mc)
+                except Exception as _ex:
+                    print(f"   ~ lado: no pude medir el mentón ({type(_ex).__name__}: {_ex}) → arriba como antes")
+                if _m is not None:
+                    _aa, _ab = hueco["pelo"], _CC.LIMITE_INF - _m
+                    print(f"   LADO (22-10): aire ARRIBA {_aa} px (0 → pelo) · ABAJO {_ab} px (mentón {_m} → {_CC.LIMITE_INF})")
+                    if a.lado == "abajo" or (a.lado == "auto" and _ab >= 1.3 * max(_aa, 1) and _ab - _aa >= 80):   # mismo umbral que el gate cartel_lado_aire: diferencia chica = como siempre (arriba)
+                        hueco["z0"], hueco["z1"], hueco["lado"] = int(_m), int(_CC.LIMITE_INF), "abajo"
+                        print(f"   → cartel ABAJO de la cabeza (el lado con más aire), centrado en y {_m}-{_CC.LIMITE_INF}")
+        else:
+            print("   ~ hueco: sin pelo medible en el a-roll → ubicación de antes (--y / guarda de cabeza)")
+    cab = None
+    if a.video and not a.tapar_cabeza and not hueco:
+        cab = banda_cabeza(a.video, a.desde or 0.0, a.hasta if a.hasta is not None else 3.0)
+        if cab:
+            pelo, menton = cab
+            alto_de = lambda f: render(a.texto, a.estilo, f, a.bajada, max_w=max_w_final)[0].size[1]
+            # ⚠ la escala arranca en el fs que da el ANCHO PEDIDO, no en `--fs`: si arranca en 140
+            # la guarda baja desde ahí y el ancho objetivo queda ignorado (el cartel salía a 760
+            # px con 864 pedidos).
+            # estándar (07-10): nunca letra más chica → una sola opción de cuerpo
+            escala = [fs] if not a.ancho_pct else list(range(fs, FS_MIN - 1, -4))
+            arriba = [] if a.banda == 'menton' else escala   # 'menton' saltea la banda de arriba
+
+            # 1º ARRIBA DE LA CABEZA, dentro del safe zone. Se achica la letra hasta que entre
+            #    (Leandro, 2026-08-20: *«sí importa el safezone, entonces achicá el tamaño»*).
+            # ⛔ EL ANCHO PEDIDO MANDA SOBRE EL SAFE ZONE SUPERIOR (Leandro, 2026-08-30: el
+            # cartel va «por encima de la cabeza y más grande, 80 % del ancho»). Sobre una cabeza
+            # que arranca en y≈400 el safe zone deja 149 px de alto, y un cartel de 864 px de
+            # ancho no entra ahí: achicarlo hasta que entre devuelve un cartel del 70 %, que es
+            # justo lo que se pidió cambiar. Se permite subir hasta PISO_ARRIBA — sigue lejos del
+            # borde y del header de Reels—, y sólo si ni así entra se achica la letra.
+            for cand in arriba:
+                if pelo - MARGEN_CABEZA - alto_de(cand) >= PISO_ARRIBA:
+                    fs, y = cand, pelo - MARGEN_CABEZA - alto_de(cand)
+                    print(f"   pelo en y={pelo} · fs {a.fs}->{fs} · cartel en y={y} "
+                          f"(arriba de la cabeza, dentro del safe zone)")
+                    break
+            else:
+                # 2º Si la cabeza arranca ARRIBA del safe zone, ningún cuerpo de letra alcanza:
+                #    entre y=230 y el pelo no hay lugar físico. Va a la banda mentón↔subtítulos,
+                #    que sigue sin tapar la cabeza y sigue dentro del safe zone.
+                for cand in escala:
+                    if menton + MARGEN_CABEZA + alto_de(cand) <= SUBS_TOP:
+                        # ⛔ 2026-08-21 (Leandro): el cartel va **en el MEDIO de la banda**, no
+                        # pegado al mentón. Pegado deja todo el aire de un lado y el cartel se lee
+                        # como si colgara de la barbilla; centrado reparte el aire y queda claro
+                        # que es una capa aparte, ni de la cara ni de los subtítulos.
+                        libre = SUBS_TOP - menton - alto_de(cand)
+                        y = int(menton + max(MARGEN_CABEZA, libre / 2))
+                        fs, y = cand, max(y, SAFE_Y[0])
+                        if a.banda == "menton":
+                            print(f"   banda mentón · cartel CENTRADO en y={y} con fs {fs} "
+                                  f"(mentón {menton} · subs {SUBS_TOP} · aire {libre // 2} px "
+                                  f"de cada lado)")
+                        else:
+                            print(f"⚠ el pelo arranca en y={pelo}, por ENCIMA del borde del "
+                                  f"safe zone ({SAFE_Y[0]}): entre el borde y la cabeza no entra "
+                                  f"un cartel de ningún cuerpo. Va a la banda mentón↔subs, en "
+                                  f"y={y} con fs {fs}.")
+                        break
+                else:
+                    fs, y = (FS_MIN if a.ancho_pct else fs), max(menton + MARGEN_CABEZA, SAFE_Y[0])
+                    print(f"⚠ no entra en ninguna banda a fs {fs} (estándar: no se achica): hace falta menos texto.")
+        else:
+            print("   ~ no encontré cabeza en el tramo: dejo el --y pedido y hay que mirarlo")
+
+    # (11-10) `--y-manual`: la altura que Leandro arrastró en el editor de retoques manda SI no tapa la cabeza
+    if a.y_manual is not None:
+        _h = render(a.texto, a.estilo, fs, a.bajada, max_w=max_w_final)[0].size[1]
+        _ym = int(a.y_manual)
+        if cab and _ym < cab[1] + MARGEN_CABEZA and _ym + _h > cab[0] - MARGEN_CABEZA:
+            print(f"   ~ --y-manual {_ym} taparía la cabeza (pelo {cab[0]} · mentón {cab[1]}): queda la ubicación automática y={y}")
+        else:
+            print(f"   --y-manual: cartel en y={_ym} (elegido en el editor; no tapa la cabeza)")
+            y = _ym
+
+    # ═══ 21-10 CARTEL EN FASES ═══
+    pelo_h = (hueco["z1"] - hueco["z0"]) if hueco else None     # alto del ESPACIO elegido (22-10: arriba 0→pelo · abajo mentón→1460)
+    z0_h = hueco["z0"] if hueco else 0
+    _im0, _ = render(a.texto, a.estilo, fs, a.bajada, max_w=max_w_final)
+    nreng0, alto0 = ULTIMOS_RENGLONES, _im0.size[1]
+    no_cabe0 = pelo_h is not None and alto0 + 2 * AIRE_MIN > pelo_h
+    if a.fases != "no" and not a.bajada and (a.fases_texto or a.fases == "si" or nreng0 > a.reng_fase or no_cabe0):
+        if a.fases_texto:
+            _tx = a.fases_texto.replace("_", " ")      # «_» = espacio (cartel_opts de _edicion.json se parte por espacios)
+            _tx = _tx.upper() if a.estilo in MAYUSCULAS else _tx
+            fl = [[ln.strip() for ln in fz.split("/") if ln.strip()] for fz in _tx.split("|") if fz.strip()]
+            for _k, _fz in enumerate(fl):      # plan = render: la fase explícita se parte con la misma medida de ancho
+                fl[_k], _cb = partir_al_ancho(_fz, a.estilo, fs, max_w_final)
+                for _o, _p in _cb:
+                    print(f"   ⚠ fase {_k + 1} explícita «{_o}» NO entra en 1 renglón al ancho útil: partida como el render en {' / '.join(_p)}")
+            print(f"   --fases-texto: {len(fl)} fases explícitas del autor")
+        else:
+            fl = planear_fases(a.texto, a.estilo, fs, max_w_final, max(1, a.reng_fase))
+        if len(fl) == 1 and a.fases != "si" and not a.fases_texto:
+            if nreng0 > a.reng_fase:       # los saltos del autor daban de más: el mismo texto re-acomodado entra en un solo bloque
+                a.texto = "\n".join(fl[0])
+                print(f"   FASES (21-10): {nreng0} renglones → re-acomodado en {len(fl[0])} (una sola fase)")
+        else:
+            todas = [ln for fz in fl for ln in fz]
+            rengl_pal, k_ = [], 0
+            for ln in todas:
+                rengl_pal += [k_] * len(ln.split()); k_ += 1
+            texto_flat = " ".join(todas)
+            rojas_aplicadas, sugeridas = {}, []
+            try:
+                sys.path.insert(0, str(Path(__file__).parent / "scripts" / "guion"))
+                import palabras_rojas as _PR
+                _el, _limp = _PR.elegir(texto_flat, None, 3, rengl=rengl_pal)
+                sugeridas = [{"i": i, "palabra": _limp[i]} for i in _el]
+            except Exception as _ex:
+                print(f"   ~ palabras_rojas no corrió: {_ex}")
+                _el = []
+            if PALABRAS:
+                rojas_aplicadas = dict(PALABRAS)
+            elif a.estilo in ESTILOS_ROJAS and a.rojas == "auto":
+                rojas_aplicadas = {i: {"color": ROJO_FASE} for i in _el}
+            _PAL0 = PALABRAS
+            SIN_ACENTO_AUTO = True
+            stem = Path(a.out).with_suffix("")
+            fases_info, off = [], 0
+            for idx, fz in enumerate(fl):
+                texto_f = "\n".join(fz)
+                nw = len(texto_f.split())
+                PALABRAS = {i - off: v for i, v in rojas_aplicadas.items() if off <= i < off + nw} or None
+                png = a.out if idx == 0 else f"{stem}_f{idx}.png"
+                imf, _ = render(texto_f, a.estilo, fs, None, max_w=max_w_final, out=png)
+                real = list(ULTIMAS_LINEAS or fz)
+                desf = ULTIMOS_RENGLONES != len(fz)
+                if desf:
+                    print(f"⚠ ROJO fase {idx + 1}: el render dio {ULTIMOS_RENGLONES} renglones ({' / '.join(real)}) y el plan {len(fz)} ({' / '.join(fz)}) "
+                          f"(medida de wrap distinta). El sidecar guarda lo RENDERIZADO y los gates cartel_max_renglones/cartel_centro_hueco dan ROJO: "
+                          f"reescribir la fase con los renglones que entran")
+                palabras_f = texto_f.split()
+                fases_info.append({"texto": " ".join(fz), "renglones": real, "renglones_plan": list(fz), "desfasaje": bool(desf),
+                                   "n_renglones": ULTIMOS_RENGLONES,
+                                   "rojas": [palabras_f[i - off].strip(".,;:¿?¡!\"«»()…") for i in sorted(rojas_aplicadas) if off <= i < off + nw],
+                                   "png": png, "alto": imf.size[1], "ancho": imf.size[0],
+                                   "tinta_top": tinta(imf)[0], "tinta_bot": tinta(imf)[1], "lectura_min_s": round(_lectura_fase(texto_f), 2)})
+                off += nw
+            PALABRAS, SIN_ACENTO_AUTO = _PAL0, False
+            # posición: MISMO CENTRO para todas las fases (centro-centro del hueco); NO ENTRA = arriba con el aire mínimo
+            alto_max = max(f_["tinta_bot"] - f_["tinta_top"] for f_ in fases_info)    # 22-10: alto de TINTA, no de caja
+            no_entra = False
+            if a.y_manual is not None:
+                for f_ in fases_info: f_["y"] = int(a.y_manual)
+                print(f"   --y-manual: fases con el tope en y={int(a.y_manual)}")
+            elif pelo_h is not None:
+                if alto_max + 2 * AIRE_MIN <= pelo_h:
+                    for f_ in fases_info: f_["y"] = int(round((2 * z0_h + pelo_h - f_["tinta_top"] - f_["tinta_bot"]) / 2))   # centro de la TINTA = centro del espacio
+                else:
+                    no_entra = True
+                    for f_ in fases_info: f_["y"] = z0_h + AIRE_MIN - f_["tinta_top"]
+                    print(f"⚠ NO ENTRA: la fase más alta ({alto_max} px, {max(f_['n_renglones'] for f_ in fases_info)} renglones) no cabe en el hueco "
+                          f"({pelo_h} px; mínimo {alto_max + 2 * AIRE_MIN}). No se achica la letra: cartel arriba con aire {AIRE_MIN} px — decisión de Leandro (pregunta 33)")
+            else:
+                for f_ in fases_info: f_["y"] = int(y)
+            # tiempos: lectura mínima de la casa por fase, repartiendo lo que sobra en la ventana en proporción a las letras
+            d0 = float(a.desde or 0.0)
+            mins = [f_["lectura_min_s"] for f_ in fases_info]
+            d1 = float(a.hasta) if a.hasta is not None else d0 + sum(mins)
+            lectura_ok = (d1 - d0) + 1e-6 >= sum(mins)
+            if not lectura_ok and a.extender:
+                d1, lectura_ok = d0 + sum(mins), True
+                print(f"   --extender: ventana ampliada a {d0:g}-{d1:.2f} s (suma de las lecturas mínimas)")
+            elif not lectura_ok:
+                print(f"⚠ LECTURA CORTA: la ventana {d0:g}-{d1:g} s ({d1 - d0:.2f} s) no alcanza para leer {len(fases_info)} fases (mínimo {sum(mins):.2f} s): "
+                      f"ampliar --hasta a {d0 + sum(mins):.2f} (o --extender)")
+            tot_l = sum(sum(c.isalnum() for c in f_["texto"]) for f_ in fases_info) or 1
+            peso = [(sum(c.isalnum() for c in f_["texto"]) / tot_l) for f_ in fases_info]
+            ventana = d1 - d0
+            durs = ([m + (ventana - sum(mins)) * p for m, p in zip(mins, peso)] if lectura_ok else [ventana * m / sum(mins) for m in mins])
+            t = d0
+            for f_, dur_ in zip(fases_info, durs):
+                f_["t0"], f_["t1"] = round(t, 3), round(t + dur_, 3)
+                t += dur_
+            fases_info[-1]["t1"] = round(d1, 3)
+            for f_ in fases_info:
+                f_["aire_arriba"] = f_["y"] + f_["tinta_top"] - z0_h        # 22-10: aires de TINTA dentro del espacio elegido
+                f_["aire_abajo"] = (z0_h + pelo_h - f_["y"] - f_["tinta_bot"]) if pelo_h is not None else None
+                print(f"   fase {f_['t0']:.2f}-{f_['t1']:.2f} s ({f_['n_renglones']} reng, y={f_['y']}, alto {f_['alto']}, aire {f_['aire_arriba']}/{f_['aire_abajo']}): "
+                      f"{' / '.join(f_['renglones'])}" + (f"  · rojas: {', '.join(f_['rojas'])}" if f_["rojas"] else ""))
+            print(f"cartel en {len(fases_info)} FASES ({a.estilo}, fs {fs}) -> {a.out}")
+            try:
+                import json as _j
+                Path(a.out).with_suffix(".json").write_text(_j.dumps(
+                    {"fs": fs, "asc_px": round(asc_px(_ttf_p, fs), 1), "sub_px": round(sub_px, 1) if sub_px else None,
+                     "estilo": a.estilo, "texto": a.texto, "renglones": max(f_["n_renglones"] for f_ in fases_info),
+                     "fases": [{k_: v_ for k_, v_ in f_.items() if k_ != "png"} for f_ in fases_info],
+                     "hueco": ({"pelo": hueco["pelo"], "lado": hueco["lado"], "z0": hueco["z0"], "z1": hueco["z1"], "fuente": hueco["fuente"], "muestras": hueco["n"]} if hueco else None),
+                     "no_entra": no_entra, "lectura_ok": lectura_ok, "hasta_necesario": round(d0 + sum(mins), 2),
+                     "rojas_sugeridas": sugeridas, "rojas_aplicadas": bool(rojas_aplicadas)}, ensure_ascii=False, indent=1), encoding="utf-8")
+            except Exception as _ex:
+                print(f"   ~ sidecar del cartel no escrito: {_ex}")
+            if a.video and not a.solo_plan:
+                sobre_video_fases(fases_info, a.video, a.out_video or "con_cartel.mp4", a.x_manual, a.entrada, a.entrada_ms, a.salida, a.salida_ms)
+            sys.exit(0)
+
+    im, _ = render(a.texto, a.estilo, fs, a.bajada, max_w=max_w_final, out=a.out)   # caja SIN nube: todas las cuentas
+    mg = 0
+    no_entra1 = False
+    if hueco and a.y_manual is None:      # 21-10: centro-centro del hueco (un solo cartel); NO ENTRA = arriba con el aire mínimo
+        _tt, _tb = tinta(im)                  # 22-10: centra la TINTA real, no la caja nominal
+        _z0, _zh = hueco["z0"], hueco["z1"] - hueco["z0"]
+        if _tb - _tt + 2 * AIRE_MIN <= _zh:
+            y = int(round((2 * _z0 + _zh - _tt - _tb) / 2))
+        else:
+            y, no_entra1 = _z0 + AIRE_MIN - _tt, True
+            print(f"⚠ NO ENTRA: el cartel ({im.size[1]} px, {ULTIMOS_RENGLONES} renglones) no cabe en el espacio {hueco['lado']} ({_zh} px). No se achica la letra: con aire {AIRE_MIN} px")
+    if a.sombra == "nube" and a.estilo == "sombra":
+        NUBE = True
+        render(a.texto, a.estilo, fs, a.bajada, max_w=max_w_final, out=a.out)        # PNG final con nube (lienzo +2·mg)
+        NUBE = False
+        mg = NUBE_MARGEN
+    # ⛔ 07-10: el cartel NUNCA pisa el subtítulo, también con --tapar-cabeza (esa bandera saltea sólo la cabeza).
+    # Si la caja [y, y+alto] cruza la banda del subtítulo se SUBE hasta quedar 20 px arriba; si no entra (< 0) se avisa.
+    if a.video and not (hueco and hueco.get("lado") == "abajo") and y < SUBS_BOT and y + im.size[1] > SUBS_TOP - 20 and SUBS_TOP < H:
+        ny = SUBS_TOP - 20 - im.size[1]
+        if ny >= 0:
+            print(f"   ⚠ el cartel (y {y}-{y + im.size[1]}) pisaba el subtítulo (y {SUBS_TOP}-{SUBS_BOT}): sube a y={ny}")
+            y = ny
+        else:
+            print(f"⚠ el cartel (alto {im.size[1]}) no entra arriba del subtítulo (y {SUBS_TOP}): achicá la letra o el texto")
+    print(f"cartel {im.size[0]}x{im.size[1]} ({a.estilo}, fs {fs}) en y={y} -> {a.out}")
+    try:   # 21-10: sidecar para el gate `texto_min_vs_sub` (tinta real del cartel vs la del subtítulo)
+        import json as _j
+        Path(a.out).with_suffix(".json").write_text(_j.dumps(
+            {"fs": fs, "asc_px": round(asc_px(_ttf_p, fs), 1), "sub_px": round(sub_px, 1) if sub_px else None,
+             "estilo": a.estilo, "texto": a.texto, "renglones": ULTIMOS_RENGLONES,
+             "y": y, "alto": im.size[1], "tinta_top": tinta(im)[0], "tinta_bot": tinta(im)[1],
+             "hueco": ({"pelo": hueco["pelo"], "fuente": hueco["fuente"], "muestras": hueco["n"],
+                        "lado": hueco["lado"], "z0": hueco["z0"], "z1": hueco["z1"],
+                        "aire_arriba": y + tinta(im)[0] - hueco["z0"], "aire_abajo": hueco["z1"] - y - tinta(im)[1]} if hueco else None),
+             "no_entra": no_entra1}, ensure_ascii=False), encoding="utf-8")
+    except Exception as _ex:
+        print(f"   ~ sidecar del cartel no escrito: {_ex}")
+    if a.video and not a.solo_plan:
+        sobre_video(a.out, a.video, a.out_video or "con_cartel.mp4", y, a.desde, a.hasta, a.x_manual, a.entrada, a.entrada_ms, a.salida, a.salida_ms, mg)

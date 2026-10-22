@@ -1,0 +1,650 @@
+{
+ "filas": [
+  {
+   "ref": "R68-jj1",
+   "i": 0,
+   "t": 3.87,
+   "origen": "normal",
+   "verdad": "apertura",
+   "pA": [
+    null,
+    0.0046,
+    0.0019,
+    0.018,
+    0.0044,
+    0.0028,
+    0.0041,
+    null
+   ],
+   "s": 35.23
+  },
+  {
+   "ref": "R68-jj1",
+   "i": 1,
+   "t": 5.4,
+   "origen": "sin_impulso",
+   "verdad": "ninguna",
+   "pA": [
+    null,
+    0.0003,
+    0.0002,
+    0.0002,
+    0.0002,
+    0.0003,
+    0.0002,
+    null
+   ],
+   "s": 27.19
+  },
+  {
+   "ref": "R68-jj1",
+   "i": 2,
+   "t": 18.77,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "pA": [
+    null,
+    0.0017,
+    0.0006,
+    0.0005,
+    0.0006,
+    0.0007,
+    0.0007,
+    null
+   ],
+   "s": 27.35
+  },
+  {
+   "ref": "R68-jj1",
+   "i": 3,
+   "t": 31.07,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "pA": [
+    null,
+    0.0005,
+    0.0007,
+    0.0003,
+    0.0,
+    0.0,
+    0.0001,
+    null
+   ],
+   "s": 28.93
+  },
+  {
+   "ref": "R68-jj1",
+   "i": 4,
+   "t": 40.6,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "pA": [
+    null,
+    0.0013,
+    0.001,
+    0.0005,
+    0.003,
+    0.004,
+    0.0028,
+    null
+   ],
+   "s": 27.56
+  },
+  {
+   "ref": "R68-jj1",
+   "i": 5,
+   "t": 44.53,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "pA": [
+    null,
+    0.0007,
+    0.0013,
+    0.0006,
+    0.0005,
+    0.0006,
+    0.0004,
+    null
+   ],
+   "s": 27.74
+  },
+  {
+   "ref": "R68-jj1",
+   "i": 6,
+   "t": 55.9,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "pA": [
+    null,
+    0.0004,
+    0.0002,
+    0.0012,
+    0.0017,
+    0.0008,
+    0.0009,
+    null
+   ],
+   "s": 27.47
+  },
+  {
+   "ref": "R68-jj2",
+   "i": 0,
+   "t": 0.67,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "pA": [
+    null,
+    0.0022,
+    0.0019,
+    0.0003,
+    0.0004,
+    0.0003,
+    0.0001,
+    null
+   ],
+   "s": 27.25
+  },
+  {
+   "ref": "R68-jj2",
+   "i": 1,
+   "t": 2.37,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "pA": [
+    null,
+    0.0006,
+    0.0004,
+    0.0002,
+    0.0004,
+    0.0001,
+    0.0003,
+    null
+   ],
+   "s": 27.49
+  },
+  {
+   "ref": "R68-jj2",
+   "i": 2,
+   "t": 5.1,
+   "origen": "normal",
+   "verdad": "luz",
+   "pA": [
+    null,
+    0.0002,
+    0.0003,
+    0.0004,
+    0.0001,
+    0.0002,
+    0.0,
+    null
+   ],
+   "s": 30.01
+  },
+  {
+   "ref": "R68-jj2",
+   "i": 3,
+   "t": 16.37,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "pA": [
+    null,
+    0.0011,
+    0.001,
+    0.0007,
+    0.0005,
+    0.0007,
+    0.0008,
+    null
+   ],
+   "s": 28.46
+  },
+  {
+   "ref": "R68-jj2",
+   "i": 4,
+   "t": 18.03,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "pA": [
+    null,
+    0.0006,
+    0.0009,
+    0.0018,
+    0.0001,
+    0.0002,
+    0.0001,
+    null
+   ],
+   "s": 28.37
+  },
+  {
+   "ref": "R68-jj2",
+   "i": 5,
+   "t": 18.93,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "pA": [
+    null,
+    0.0007,
+    0.0012,
+    0.0005,
+    0.0007,
+    0.0006,
+    0.0008,
+    null
+   ],
+   "s": 27.33
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 0,
+   "t": 7.2,
+   "origen": "normal",
+   "verdad": "barra_luz",
+   "pA": [
+    null,
+    0.0005,
+    0.0012,
+    0.0019,
+    0.0014,
+    0.0,
+    0.0,
+    null
+   ],
+   "s": 28.68
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 1,
+   "t": 13.77,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "pA": [
+    null,
+    0.0006,
+    0.0002,
+    0.0001,
+    0.0001,
+    0.0001,
+    0.0001,
+    null
+   ],
+   "s": 29.73
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 2,
+   "t": 18.67,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "pA": [
+    null,
+    0.0031,
+    0.0024,
+    0.0011,
+    0.0024,
+    0.0012,
+    0.0017,
+    null
+   ],
+   "s": 27.42
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 3,
+   "t": 22.1,
+   "origen": "umbral_bajo",
+   "verdad": "disolvencia",
+   "pA": [
+    null,
+    0.0226,
+    0.0056,
+    0.0006,
+    0.0,
+    0.0,
+    0.0001,
+    null
+   ],
+   "s": 31.15
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 4,
+   "t": 36.2,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "pA": [
+    null,
+    0.0002,
+    0.0002,
+    0.0,
+    0.0001,
+    0.0,
+    0.0,
+    null
+   ],
+   "s": 29.05
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 5,
+   "t": 49.7,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "pA": [
+    null,
+    0.0013,
+    0.0017,
+    0.0018,
+    0.0013,
+    0.0019,
+    0.0014,
+    null
+   ],
+   "s": 29.67
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 6,
+   "t": 69.5,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "pA": [
+    null,
+    0.0267,
+    0.0271,
+    0.0144,
+    0.0272,
+    0.0191,
+    0.0123,
+    null
+   ],
+   "s": 28.62
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 7,
+   "t": 118.7,
+   "origen": "sin_impulso",
+   "verdad": "disolvencia",
+   "pA": [
+    null,
+    0.0017,
+    0.0258,
+    0.0092,
+    0.0024,
+    0.0007,
+    0.0004,
+    null
+   ],
+   "s": 27.72
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 8,
+   "t": 140.57,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "pA": [
+    null,
+    0.0109,
+    0.0126,
+    0.0123,
+    0.0109,
+    0.0115,
+    0.0163,
+    null
+   ],
+   "s": 29.04
+  },
+  {
+   "ref": "R68-jj4",
+   "i": 0,
+   "t": 9.47,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "pA": [
+    null,
+    0.0019,
+    0.001,
+    0.0013,
+    0.0013,
+    0.0008,
+    0.0014,
+    null
+   ],
+   "s": 29.24
+  },
+  {
+   "ref": "R68-jj4",
+   "i": 1,
+   "t": 19.4,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "pA": [
+    null,
+    0.0088,
+    0.0056,
+    0.0039,
+    0.0026,
+    0.0042,
+    0.0046,
+    null
+   ],
+   "s": 28.09
+  },
+  {
+   "ref": "R68-jj4",
+   "i": 2,
+   "t": 32.6,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "pA": [
+    null,
+    0.0103,
+    0.0063,
+    0.0067,
+    0.0068,
+    0.0065,
+    0.0038,
+    null
+   ],
+   "s": 34.71
+  },
+  {
+   "ref": "R68-jj5",
+   "i": 0,
+   "t": 1.67,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "pA": [
+    null,
+    0.0082,
+    0.0055,
+    0.0066,
+    0.0093,
+    0.0058,
+    0.0054,
+    null
+   ],
+   "s": 31.5
+  },
+  {
+   "ref": "R68-jj6",
+   "i": 0,
+   "t": 0.47,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "pA": [
+    null,
+    0.0087,
+    0.0028,
+    0.0165,
+    0.0151,
+    0.0361,
+    0.0175,
+    null
+   ],
+   "s": 44.13
+  },
+  {
+   "ref": "R68-jj6",
+   "i": 1,
+   "t": 4.83,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "pA": [
+    null,
+    0.0017,
+    0.0014,
+    0.0013,
+    0.0009,
+    0.0016,
+    0.0008,
+    null
+   ],
+   "s": 40.89
+  },
+  {
+   "ref": "R68-jj6",
+   "i": 2,
+   "t": 11.27,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "pA": [
+    null,
+    0.0022,
+    0.0006,
+    0.0007,
+    0.0004,
+    0.001,
+    0.0007,
+    null
+   ],
+   "s": 35.35
+  },
+  {
+   "ref": "R68-jj6",
+   "i": 3,
+   "t": 14.1,
+   "origen": "normal",
+   "verdad": "luz",
+   "pA": [
+    null,
+    0.0003,
+    0.0016,
+    0.0014,
+    0.0002,
+    0.0001,
+    0.0001,
+    null
+   ],
+   "s": 34.01
+  },
+  {
+   "ref": "R68-jj6",
+   "i": 4,
+   "t": 23.4,
+   "origen": "normal",
+   "verdad": "zoom",
+   "pA": [
+    null,
+    0.0044,
+    0.0063,
+    0.0047,
+    0.0211,
+    0.0103,
+    0.0098,
+    null
+   ],
+   "s": 27.18
+  },
+  {
+   "ref": "R68-jj7",
+   "i": 0,
+   "t": 22.47,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "pA": [
+    null,
+    0.001,
+    0.0014,
+    0.001,
+    0.001,
+    0.0031,
+    0.0013,
+    null
+   ],
+   "s": 27.26
+  },
+  {
+   "ref": "R68-jj7",
+   "i": 1,
+   "t": 23.47,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "pA": [
+    null,
+    0.004,
+    0.005,
+    0.0021,
+    0.002,
+    0.0024,
+    0.0023,
+    null
+   ],
+   "s": 27.69
+  },
+  {
+   "ref": "R68-jj7",
+   "i": 2,
+   "t": 24.5,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "pA": [
+    null,
+    0.0019,
+    0.0038,
+    0.0027,
+    0.002,
+    0.0024,
+    0.0017,
+    null
+   ],
+   "s": 29.38
+  },
+  {
+   "ref": "R68-jj7",
+   "i": 3,
+   "t": 26.53,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "pA": [
+    null,
+    0.0015,
+    0.0015,
+    0.0013,
+    0.001,
+    0.0012,
+    0.0011,
+    null
+   ],
+   "s": 14.38
+  }
+ ],
+ "segundos_total": 1035.3,
+ "s_por_fila": 29.58,
+ "info_carga": {
+  "modelo": "qwen3vl8b (Qwen3VL-8B-Instruct-Q4_K_M.gguf + mmproj-Qwen3VL-8B-Instruct-F16.gguf)",
+  "motor": "llama.cpp cuda",
+  "tamano_disco_gb": 5.76,
+  "tokens_por_imagen": 140,
+  "segundos_carga": 18.7,
+  "primera_llamada_s": 1.8,
+  "comando": "C:\\Users\\user\\Downloads\\EdicionClaude\\tools\\llama-cuda\\llama-server.exe -m C:\\Users\\user\\.cache\\huggingface\\hub\\models--Qwen--Qwen3-VL-8B-Instruct-GGUF\\snapshots\\f982a07559d4a2f6c8744d840bf6fccab30eea96\\Qwen3VL-8B-Instruct-Q4_K_M.gguf --mmproj C:\\Users\\user\\.cache\\huggingface\\hub\\models--Qwen--Qwen3-VL-8B-Instruct-GGUF\\snapshots\\f982a07559d4a2f6c8744d840bf6fccab30eea96\\mmproj-Qwen3VL-8B-Instruct-F16.gguf -ngl 99 -c 8192 -np 1 -fa on --port 8103 --host 127.0.0.1 --no-warmup --image-min-tokens 140 --image-max-tokens 140",
+  "vram_base_mib": 1508.0,
+  "vram_pico_mib": 7902.0,
+  "vram_servidor_pico_gb": 6.24,
+  "rss_servidor_pico_gb": 6.13,
+  "ram_libre_min_gb": 0.11
+ }
+}

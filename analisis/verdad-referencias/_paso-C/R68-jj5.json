@@ -1,0 +1,151 @@
+{
+ "planos": [
+  {
+   "t0": 0.0,
+   "t1": 0.5,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.02,
+    0.55,
+    0.45,
+    1.0
+   ],
+   "medio": "foto",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Mujer en oficina tocándose el oído adolorido con el médico en PIP"
+  },
+  {
+   "t0": 0.5,
+   "t1": 1.0,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.02,
+    0.55,
+    0.45,
+    1.0
+   ],
+   "medio": "foto",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Hombre junto a un auto con dolor de espalda y oído con el médico en PIP"
+  },
+  {
+   "t0": 1.0,
+   "t1": 1.5,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.02,
+    0.55,
+    0.45,
+    1.0
+   ],
+   "medio": "foto",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Hombre sentado en la cama con dolor de cabeza ilustrado y el médico en PIP"
+  },
+  {
+   "t0": 1.5,
+   "t1": 2.0,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.02,
+    0.55,
+    0.45,
+    1.0
+   ],
+   "medio": "foto",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Hombre en avión tapándose el oído con expresión de dolor y el médico en PIP"
+  },
+  {
+   "t0": 2.0,
+   "t1": 2.5,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.02,
+    0.55,
+    0.45,
+    1.0
+   ],
+   "medio": "foto",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Render 3D de la cóclea del oído inflamada con el médico en PIP"
+  },
+  {
+   "t0": 2.5,
+   "t1": 87.72,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "Médico con uniforme quirúrgico sentado en consultorio hablando a cámara"
+  }
+ ],
+ "transiciones": [],
+ "overlays": [],
+ "subtitulo": {
+  "hay": true,
+  "estilo": "blanco_sin_caja",
+  "color_caja": null,
+  "mayusculas": false,
+  "karaoke": false,
+  "y_centro": 0.68,
+  "altura_fija": true
+ },
+ "estructura": {
+  "broll_hasta_s": 2.5,
+  "pct_persona_sola": 0.97,
+  "gemini": {
+   "broll_hasta_s": 2.5,
+   "pct_persona_sola": 0.97
+  }
+ },
+ "musica": false,
+ "cortes_falsos_scene": [],
+ "ref": "R68-jj5",
+ "dur_s": 87.72,
+ "auditado_hasta_s": null,
+ "no_determinado": [],
+ "_meta": {
+  "modelo": "gemini-3.8-flash",
+  "clave": 1,
+  "seg_llamada": 77.7,
+  "llamadas": 1,
+  "cache": false,
+  "errores_validacion": [],
+  "marcas_scene": 5,
+  "racimos": [
+   [
+    0.43,
+    2.5,
+    5
+   ]
+  ],
+  "prompt_hash": "b284cd20f1",
+  "paso_c": {
+   "seg": 1.9,
+   "medio_pisados": 2,
+   "medio_ambiguos": 0,
+   "cajas_pisadas": 0,
+   "costuras_pisadas": 0,
+   "musica_fuente": "_musica.json"
+  }
+ }
+}

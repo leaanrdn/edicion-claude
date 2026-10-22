@@ -1,0 +1,774 @@
+{
+ "R68-jj1": {
+  "cortes_P": {
+   "num": 20,
+   "den": 20,
+   "nm": 0,
+   "fallos": []
+  },
+  "cortes_R": {
+   "num": 20,
+   "den": 20,
+   "nm": 0,
+   "fallos": []
+  },
+  "composicion": {
+   "num": 19,
+   "den": 21,
+   "nm": 0,
+   "fallos": [
+    "19.07-24.10: sis=full verdad=split_h",
+    "61.13-66.20: sis=split_h verdad=apilado"
+   ]
+  },
+  "quien": {
+   "num": 21,
+   "den": 21,
+   "nm": 0,
+   "fallos": []
+  },
+  "costura": {
+   "num": 9,
+   "den": 10,
+   "nm": 1,
+   "fallos": [
+    "19.07-24.10: no medido"
+   ]
+  },
+  "caja": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "medio": {
+   "num": 14,
+   "den": 14,
+   "nm": 0,
+   "fallos": []
+  },
+  "bn": {
+   "num": 20,
+   "den": 20,
+   "nm": 0,
+   "fallos": []
+  },
+  "trans_P": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "trans_R": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "trans_tipo": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "overlays": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "overlays_P": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "sub_estilo": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "sub_y": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "sub_fija": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "musica": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "estructura": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  }
+ },
+ "R68-jj3": {
+  "cortes_P": {
+   "num": 54,
+   "den": 54,
+   "nm": 0,
+   "fallos": []
+  },
+  "cortes_R": {
+   "num": 54,
+   "den": 54,
+   "nm": 0,
+   "fallos": []
+  },
+  "composicion": {
+   "num": 54,
+   "den": 55,
+   "nm": 0,
+   "fallos": [
+    "55.53-58.87: sis=split_h verdad=full"
+   ]
+  },
+  "quien": {
+   "num": 55,
+   "den": 55,
+   "nm": 0,
+   "fallos": []
+  },
+  "costura": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "caja": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "medio": {
+   "num": 51,
+   "den": 52,
+   "nm": 0,
+   "fallos": [
+    "143.87-144.59: sis=video verdad=foto"
+   ]
+  },
+  "bn": {
+   "num": 55,
+   "den": 55,
+   "nm": 0,
+   "fallos": []
+  },
+  "trans_P": {
+   "num": 3,
+   "den": 3,
+   "nm": 0,
+   "fallos": []
+  },
+  "trans_R": {
+   "num": 3,
+   "den": 3,
+   "nm": 0,
+   "fallos": []
+  },
+  "trans_tipo": {
+   "num": 3,
+   "den": 3,
+   "nm": 0,
+   "fallos": []
+  },
+  "overlays": {
+   "num": 1,
+   "den": 2,
+   "nm": 0,
+   "fallos": [
+    "139.80-143.87 sello: el sistema no lo ve"
+   ]
+  },
+  "overlays_P": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "sub_estilo": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "sub_y": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "sub_fija": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "musica": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "estructura": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  }
+ },
+ "R68-jj4": {
+  "cortes_P": {
+   "num": 13,
+   "den": 13,
+   "nm": 0,
+   "fallos": []
+  },
+  "cortes_R": {
+   "num": 13,
+   "den": 13,
+   "nm": 0,
+   "fallos": []
+  },
+  "composicion": {
+   "num": 14,
+   "den": 14,
+   "nm": 0,
+   "fallos": []
+  },
+  "quien": {
+   "num": 14,
+   "den": 14,
+   "nm": 0,
+   "fallos": []
+  },
+  "costura": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "caja": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "medio": {
+   "num": 12,
+   "den": 12,
+   "nm": 0,
+   "fallos": []
+  },
+  "bn": {
+   "num": 14,
+   "den": 14,
+   "nm": 0,
+   "fallos": []
+  },
+  "trans_P": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "trans_R": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "trans_tipo": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "overlays": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "overlays_P": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "sub_estilo": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "sub_y": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "sub_fija": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "musica": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "estructura": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  }
+ },
+ "R68-jj5": {
+  "cortes_P": {
+   "num": 5,
+   "den": 5,
+   "nm": 0,
+   "fallos": []
+  },
+  "cortes_R": {
+   "num": 5,
+   "den": 5,
+   "nm": 0,
+   "fallos": []
+  },
+  "composicion": {
+   "num": 6,
+   "den": 6,
+   "nm": 0,
+   "fallos": []
+  },
+  "quien": {
+   "num": 6,
+   "den": 6,
+   "nm": 0,
+   "fallos": []
+  },
+  "costura": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "caja": {
+   "num": 5,
+   "den": 5,
+   "nm": 0,
+   "fallos": []
+  },
+  "medio": {
+   "num": 6,
+   "den": 6,
+   "nm": 0,
+   "fallos": []
+  },
+  "bn": {
+   "num": 6,
+   "den": 6,
+   "nm": 0,
+   "fallos": []
+  },
+  "trans_P": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "trans_R": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "trans_tipo": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "overlays": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "overlays_P": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "sub_estilo": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "sub_y": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "sub_fija": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "musica": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "estructura": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  }
+ },
+ "R68-jj6": {
+  "cortes_P": {
+   "num": 15,
+   "den": 15,
+   "nm": 0,
+   "fallos": []
+  },
+  "cortes_R": {
+   "num": 15,
+   "den": 15,
+   "nm": 0,
+   "fallos": []
+  },
+  "composicion": {
+   "num": 16,
+   "den": 16,
+   "nm": 0,
+   "fallos": []
+  },
+  "quien": {
+   "num": 16,
+   "den": 16,
+   "nm": 0,
+   "fallos": []
+  },
+  "costura": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "caja": {
+   "num": 4,
+   "den": 4,
+   "nm": 0,
+   "fallos": []
+  },
+  "medio": {
+   "num": 12,
+   "den": 13,
+   "nm": 0,
+   "fallos": [
+    "23.40-25.67: sis=foto verdad=video"
+   ]
+  },
+  "bn": {
+   "num": 16,
+   "den": 16,
+   "nm": 0,
+   "fallos": []
+  },
+  "trans_P": {
+   "num": 2,
+   "den": 3,
+   "nm": 0,
+   "fallos": [
+    "trans sis 0.47 disolvencia: no existe en la verdad"
+   ]
+  },
+  "trans_R": {
+   "num": 2,
+   "den": 2,
+   "nm": 0,
+   "fallos": []
+  },
+  "trans_tipo": {
+   "num": 2,
+   "den": 2,
+   "nm": 0,
+   "fallos": []
+  },
+  "overlays": {
+   "num": 2,
+   "den": 4,
+   "nm": 0,
+   "fallos": [
+    "54.90-57.70 flecha: el sistema no lo ve",
+    "54.90-57.70 circulo: el sistema no lo ve"
+   ]
+  },
+  "overlays_P": {
+   "num": 2,
+   "den": 2,
+   "nm": 0,
+   "fallos": []
+  },
+  "sub_estilo": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "sub_y": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "sub_fija": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "musica": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "estructura": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  }
+ },
+ "R68-jj7": {
+  "cortes_P": {
+   "num": 6,
+   "den": 6,
+   "nm": 0,
+   "fallos": []
+  },
+  "cortes_R": {
+   "num": 6,
+   "den": 6,
+   "nm": 0,
+   "fallos": []
+  },
+  "composicion": {
+   "num": 7,
+   "den": 7,
+   "nm": 0,
+   "fallos": []
+  },
+  "quien": {
+   "num": 7,
+   "den": 7,
+   "nm": 0,
+   "fallos": []
+  },
+  "costura": {
+   "num": 0,
+   "den": 1,
+   "nm": 0,
+   "fallos": [
+    "4.80-7.97: sis=0.412 verdad=0.5 err=0.09"
+   ]
+  },
+  "caja": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "medio": {
+   "num": 7,
+   "den": 7,
+   "nm": 0,
+   "fallos": []
+  },
+  "bn": {
+   "num": 7,
+   "den": 7,
+   "nm": 0,
+   "fallos": []
+  },
+  "trans_P": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "trans_R": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "trans_tipo": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "overlays": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "overlays_P": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "sub_estilo": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "sub_y": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "sub_fija": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "musica": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "estructura": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  }
+ },
+ "TOTAL": {
+  "cortes_P": {
+   "num": 113,
+   "den": 113,
+   "nm": 0
+  },
+  "cortes_R": {
+   "num": 113,
+   "den": 113,
+   "nm": 0
+  },
+  "composicion": {
+   "num": 116,
+   "den": 119,
+   "nm": 0
+  },
+  "quien": {
+   "num": 119,
+   "den": 119,
+   "nm": 0
+  },
+  "costura": {
+   "num": 10,
+   "den": 12,
+   "nm": 1
+  },
+  "caja": {
+   "num": 10,
+   "den": 10,
+   "nm": 0
+  },
+  "medio": {
+   "num": 102,
+   "den": 104,
+   "nm": 0
+  },
+  "bn": {
+   "num": 118,
+   "den": 118,
+   "nm": 0
+  },
+  "trans_P": {
+   "num": 6,
+   "den": 7,
+   "nm": 0
+  },
+  "trans_R": {
+   "num": 6,
+   "den": 6,
+   "nm": 0
+  },
+  "trans_tipo": {
+   "num": 6,
+   "den": 6,
+   "nm": 0
+  },
+  "overlays": {
+   "num": 3,
+   "den": 6,
+   "nm": 0
+  },
+  "overlays_P": {
+   "num": 3,
+   "den": 3,
+   "nm": 0
+  },
+  "sub_estilo": {
+   "num": 6,
+   "den": 6,
+   "nm": 0
+  },
+  "sub_y": {
+   "num": 5,
+   "den": 5,
+   "nm": 0
+  },
+  "sub_fija": {
+   "num": 6,
+   "den": 6,
+   "nm": 0
+  },
+  "musica": {
+   "num": 6,
+   "den": 6,
+   "nm": 0
+  },
+  "estructura": {
+   "num": 6,
+   "den": 6,
+   "nm": 0
+  }
+ }
+}

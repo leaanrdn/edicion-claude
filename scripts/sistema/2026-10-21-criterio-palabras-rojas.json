@@ -1,0 +1,11 @@
+{
+ "fecha": "21-10",
+ "quien": "Leandro",
+ "cita": "mal. solo palabras eventuales. por ejemplo: \"Cuando\" \"pitido\" \"oido\" \"fuerte\" \"trabajo\" \"aparece\", pero nunca seguidos; por ejemplo o decides por ponerlo en oído o en aparece, pero oído al nombrar uno de los objetos de la quote, es más importante; aparece es reemplazable sin que cambie la quote pero oído no. haz un criterio coherente para esa selección de palabra en rojo.",
+ "reglas_archivo": "reglas/SUBS-CARTELES-OVERLAYS.md",
+ "reglas_seccion": "## Subtítulo SIN estándar: se varía por video (20-10)",
+ "reglas_texto": "⛔⛔ (21-10, Leandro) CRITERIO DE PALABRAS EN ROJO (cartel de texto largo): se resaltan PALABRAS SUELTAS, nunca una frase entera. (1) Candidatas = sólo palabras con contenido; NUNCA artículos, preposiciones, conjunciones, pronombres ni «más/muy». (2) Orden de importancia = cuánto cambia la frase si la saco o la reemplazo: A) lo que NOMBRA el problema, el cuerpo o el producto (pitido, zumbido, oído, gotero, tinnitus) y los NÚMEROS > B) la palabra de intensidad o contraste que sostiene la promesa (fuerte, nunca, peor, gratis) > C) el contexto concreto (trabajo, noche, cama) > D) verbos y conectores reemplazables (aparece, volvés, cuando). (3) NUNCA dos rojas SEGUIDAS: entre dos rojas va al menos una palabra blanca; si dos candidatas quedan pegadas, gana la de mayor orden. (4) Cantidad: hasta 1 roja por renglón y como máximo 3 por cartel, de mayor a menor orden. Ej.: «Cuando volvés del trabajo el pitido en el oído aparece más fuerte.» → pitido · oído · fuerte (no «aparece»: está pegada a oído y es reemplazable). (Leandro 21-10: «solo palabras eventuales… nunca seguidos… oído al nombrar uno de los objetos de la quote es más importante; aparece es reemplazable»)",
+ "skills": ["renovacion"],
+ "skill_texto": "(21-10, Leandro) Rojo en el cartel: palabras SUELTAS, nunca seguidas; orden problema/cuerpo/producto/número > intensidad > contexto > verbo/conector reemplazable; ≤1 por renglón, ≤3 por cartel.",
+ "recordatorio": "Rojo del cartel: palabras SUELTAS nunca seguidas, la que no se puede reemplazar (objeto/problema/número) primero; ≤1 por renglón, ≤3 (Leandro 21-10)."
+}

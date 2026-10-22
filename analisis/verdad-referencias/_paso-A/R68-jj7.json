@@ -1,0 +1,201 @@
+{
+ "planos": [
+  {
+   "t0": 0.0,
+   "t1": 4.8,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Médico muestra dispositivo de luz roja, lo descarta y exhibe el paquete de parches"
+  },
+  {
+   "t0": 4.8,
+   "t1": 7.97,
+   "quien": "broll",
+   "composicion": "split_h",
+   "costura": 0.5,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Hombre colocándose parche tras la oreja arriba y animación 3D de anatomía auditiva abajo"
+  },
+  {
+   "t0": 7.97,
+   "t1": 11.13,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Render 3D de cabeza transparente mostrando el parche y los impulsos nerviosos"
+  },
+  {
+   "t0": 11.13,
+   "t1": 14.3,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Hombre durmiendo plácidamente en su cama"
+  },
+  {
+   "t0": 14.3,
+   "t1": 18.03,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Hombre sonriente caminando por un sendero en un jardín florido"
+  },
+  {
+   "t0": 18.03,
+   "t1": 22.43,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Hombre sosteniendo sonriente el parche y el sobre de Tinicalm"
+  },
+  {
+   "t0": 22.43,
+   "t1": 30.14,
+   "quien": "placa",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "endcard",
+   "desc": "Placa final con producto en entorno natural, textos promocionales y llamados a la acción"
+  }
+ ],
+ "transiciones": [],
+ "overlays": [
+  {
+   "t0": 0.0,
+   "t1": 3.75,
+   "texto": "EarAnaton",
+   "caja": [
+    0.054,
+    0.174,
+    0.2,
+    0.207
+   ],
+   "tipo": "rotulo",
+   "contraste": 71.0,
+   "fuente": "ocr"
+  },
+  {
+   "t0": 2.15,
+   "t1": 3.25,
+   "texto": "Tinicmi tinnitus",
+   "caja": [
+    0.215,
+    0.654,
+    0.711,
+    0.724
+   ],
+   "tipo": "rotulo",
+   "contraste": 245.0,
+   "fuente": "ocr"
+  },
+  {
+   "t0": 3.75,
+   "t1": 4.75,
+   "texto": "byFloravance",
+   "caja": [
+    0.49,
+    0.373,
+    0.758,
+    0.404
+   ],
+   "tipo": "rotulo",
+   "contraste": 67.5,
+   "fuente": "ocr"
+  }
+ ],
+ "subtitulo": {
+  "hay": true,
+  "estilo": "blanco_contorno_sin_caja",
+  "color_caja": null,
+  "mayusculas": false,
+  "karaoke": false,
+  "y_centro": 0.4,
+  "altura_fija": false,
+  "tramos": [
+   {
+    "t0": 0.0,
+    "t1": 2.75,
+    "y": 0.628
+   },
+   {
+    "t0": 4.75,
+    "t1": 7.75,
+    "y": 0.4
+   },
+   {
+    "t0": 7.75,
+    "t1": 18.25,
+    "y": 0.241
+   },
+   {
+    "t0": 18.25,
+    "t1": 22.25,
+    "y": 0.694
+   },
+   {
+    "t0": 21.25,
+    "t1": 21.75,
+    "y": 0.739
+   }
+  ],
+  "fuente_pos": "ocr"
+ },
+ "estructura": {
+  "broll_hasta_s": 30.14,
+  "pct_persona_sola": 0.0,
+  "gemini": {
+   "broll_hasta_s": 30.14,
+   "pct_persona_sola": 0.0
+  }
+ },
+ "musica": null,
+ "cortes_falsos_scene": [],
+ "ref": "R68-jj7",
+ "dur_s": 30.14,
+ "auditado_hasta_s": null,
+ "no_determinado": [],
+ "_meta": {
+  "modelo": "gemini-3.8-flash",
+  "clave": 1,
+  "seg_llamada": 38.6,
+  "llamadas": 1,
+  "cache": false,
+  "errores_validacion": [],
+  "marcas_scene": 13,
+  "racimos": [
+   [
+    2.07,
+    2.4,
+    3
+   ]
+  ],
+  "prompt_hash": "a84cb71dcd"
+ }
+}

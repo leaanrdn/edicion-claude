@@ -1,0 +1,16 @@
+{
+ "fecha": "21-10",
+ "quien": "Leandro",
+ "cita": "CARTEL ... es el texto con fondo ... pero tambien el que va al inicio y es estático. texto eventual JAMÁS ES CARTEL, jamás con recuadro/fondo. los textos que ofrece el doc madre, son carteles o textos en pantalla iniciales ESTÁTICOS. jamás puede ser karaoke y k-bold a la vez [en esta tanda: ninguno de los dos]. los carteles ... dejalo como estaba ayer pero SOLO para cartel. todo lo que es tipografías, recursos de edición, SON VARIABLES EN CASO DE QUE TE DICTE, pero si no te dicto algo entonces va como el estandar que se viene manejando previamente. Variables por video, por renovada, etc.",
+ "reglas_archivo": "reglas/SUBS-CARTELES-OVERLAYS.md",
+ "reglas_seccion": "## Cartel vs texto eventual (21-10 noche)",
+ "reglas_texto": "⛔⛔ (21-10 noche, Leandro) (1) CARTEL = el texto CON FONDO y también el texto ESTÁTICO del INICIO (con o sin fondo). Los textos que ofrece el DOC MADRE son eso: cartel o texto en pantalla inicial ESTÁTICO (no subtítulo) y VAN SIEMPRE (pisa el «el texto del hook del doc madre NO obliga a cartel»). (2) TEXTO EVENTUAL JAMÁS es cartel: JAMÁS lleva recuadro, caja ni fondo (pisa «cajas redondeadas» para eventuales). (3) KARAOKE y K-BOLD: jamás los dos a la vez; en la tanda FOUNDER H36/H45/H46/H49, NINGUNO de los dos (sub = apertura, palabra o revela). (4) TAMAÑO DEL CARTEL (inicial / doc madre) = como estaba AYER (20-10, default de `texto_pantalla.py`): se QUITA para el cartel el mínimo «letra ≥ sub» del 21-10; siguen el tope de 3 renglones y el CENTRO-CENTRO entre y=0 y el pelo; fases sólo si igual no entra. El mínimo ≥ sub sigue para los textos eventuales. (5) TIPOGRAFÍAS y RECURSOS DE EDICIÓN = VARIABLES por video y por renovada (lo dictado: subtítulo y cartel varían tipografía/animación); lo que Leandro NO dictó (tamaños, posiciones, cajas, colores, transiciones, zooms) va con el ESTÁNDAR que se venía manejando; lo que dicte para un video manda.",
+ "skills": ["renovacion"],
+ "skill_texto": "(21-10 noche) Cartel = con fondo o estático inicial (doc madre: va siempre). Eventual jamás con caja. Ni karaoke ni k-bold en FOUNDER 21-10. Cartel con el tamaño de ayer (sin mínimo ≥ sub). Tipografías/recursos varían por video y renovada; lo no dictado = estándar previo.",
+ "recordatorio": "Cartel = con fondo o estático inicial (doc madre SIEMPRE) · eventual JAMÁS con caja · FOUNDER 21-10: ni karaoke ni k-bold · cartel tamaño de AYER (sin mínimo ≥sub) · tipografía/recursos varían por video; lo no dictado = estándar (Leandro 21-10).",
+ "imprevisto": {
+  "sintoma": "COORDINADOR · H36 ad2: sub k-bold + karaoke amarillo a la vez",
+  "causa": "job.json con karaoke:true (&H00FFFF) junto al k-bold; regla FOUNDER 21-10 = ni karaoke ni k-bold; ningún gate lo mide",
+  "accion": "ad2-v2 con otro sub; falta gate sub_animacion_vs_regla (UPGRADE)"
+ }
+}

@@ -1,0 +1,514 @@
+{
+ "planos": [
+  {
+   "t0": 0.0,
+   "t1": 0.47,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "Médico hablando a cámara en su consultorio frente a una lámina médica explicativa."
+  },
+  {
+   "t0": 0.47,
+   "t1": 2.43,
+   "quien": "broll",
+   "composicion": "insert",
+   "costura": null,
+   "caja": [
+    0.193,
+    0.479,
+    0.815,
+    0.979
+   ],
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "2d",
+   "desc": "Médico en consultorio con recuadro inferior de ilustración surrealista de oído y ratones."
+  },
+  {
+   "t0": 2.43,
+   "t1": 4.57,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Animación 3D anatómica que muestra la colocación del parche detrás de la oreja."
+  },
+  {
+   "t0": 4.57,
+   "t1": 5.13,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "Médico en consultorio hablando a cámara."
+  },
+  {
+   "t0": 5.13,
+   "t1": 6.47,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Render 3D de cabeza humana con ondas concéntricas rojas en el oído."
+  },
+  {
+   "t0": 6.47,
+   "t1": 7.13,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "Médico en consultorio continuando su explicación."
+  },
+  {
+   "t0": 7.13,
+   "t1": 9.03,
+   "quien": "broll",
+   "composicion": "insert",
+   "costura": null,
+   "caja": [
+    0.17,
+    0.6,
+    0.859,
+    0.904
+   ],
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Médico con recuadro superpuesto de hombre sufriendo dolor de oído de noche."
+  },
+  {
+   "t0": 9.03,
+   "t1": 11.57,
+   "quien": "broll",
+   "composicion": "insert",
+   "costura": null,
+   "caja": [
+    0.163,
+    0.567,
+    0.844,
+    0.9
+   ],
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Médico con recuadro superpuesto de modelo 3D del aparato auditivo interno."
+  },
+  {
+   "t0": 11.57,
+   "t1": 14.1,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "Médico sentado en el consultorio explicando su trayectoria."
+  },
+  {
+   "t0": 14.1,
+   "t1": 15.53,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "otro",
+   "desc": "Fotografía retro del médico examinando el oído de un paciente con un otoscopio."
+  },
+  {
+   "t0": 15.53,
+   "t1": 16.97,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "otro",
+   "desc": "Fotografía histórica del médico dando una conferencia en un atril."
+  },
+  {
+   "t0": 16.97,
+   "t1": 23.4,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "Médico hablando a cámara y gesticulando en su consultorio."
+  },
+  {
+   "t0": 23.4,
+   "t1": 25.67,
+   "quien": "broll",
+   "composicion": "insert",
+   "costura": null,
+   "caja": [
+    0.089,
+    0.179,
+    0.904,
+    0.525
+   ],
+   "medio": "foto",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Médico con recuadro comparativo de células dañadas frente a células reparadas."
+  },
+  {
+   "t0": 25.67,
+   "t1": 35.93,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "Médico hablando a cámara explicando los motivos del tinnitus."
+  },
+  {
+   "t0": 35.93,
+   "t1": 38.57,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": true,
+   "tipo_imagen": "persona_muda",
+   "desc": "Fotografía en blanco y negro de médico conversando con paciente en consultorio."
+  },
+  {
+   "t0": 38.57,
+   "t1": 301.39,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "Médico explicando detalladamente la solución y señalando el afiche en su clínica."
+  }
+ ],
+ "transiciones": [
+  {
+   "t": 14.1,
+   "tipo": "luz",
+   "dur": 0.1
+  },
+  {
+   "t": 23.4,
+   "tipo": "zoom",
+   "dur": 0.4
+  }
+ ],
+ "overlays": [
+  {
+   "t0": 0.0,
+   "t1": 1.25,
+   "texto": "SENALES",
+   "caja": [
+    0.378,
+    0.45,
+    0.444,
+    0.47
+   ],
+   "tipo": "rotulo",
+   "contraste": 75.5,
+   "fuente": "ocr"
+  },
+  {
+   "t0": 0.0,
+   "t1": 1.25,
+   "texto": "'LTERADAS",
+   "caja": [
+    0.389,
+    0.467,
+    0.461,
+    0.48
+   ],
+   "tipo": "rotulo",
+   "contraste": 122.8,
+   "fuente": "ocr"
+  },
+  {
+   "t0": 23.75,
+   "t1": 25.75,
+   "texto": "UNES",
+   "caja": [
+    0.906,
+    0.208,
+    0.944,
+    0.224
+   ],
+   "tipo": "rotulo",
+   "contraste": 99.0,
+   "fuente": "ocr"
+  },
+  {
+   "t0": 23.75,
+   "t1": 25.75,
+   "texto": "idos",
+   "caja": [
+    0.906,
+    0.243,
+    0.933,
+    0.254
+   ],
+   "tipo": "rotulo",
+   "contraste": 82.2,
+   "fuente": "ocr"
+  },
+  {
+   "t0": 23.75,
+   "t1": 25.75,
+   "texto": "temica",
+   "caja": [
+    0.906,
+    0.277,
+    0.954,
+    0.287
+   ],
+   "tipo": "rotulo",
+   "contraste": 81.0,
+   "fuente": "ocr"
+  },
+  {
+   "t0": 23.75,
+   "t1": 25.75,
+   "texto": "CelulasDanadas",
+   "caja": [
+    0.143,
+    0.444,
+    0.457,
+    0.471
+   ],
+   "tipo": "rotulo",
+   "contraste": 131.0,
+   "fuente": "ocr"
+  },
+  {
+   "t0": 23.75,
+   "t1": 25.75,
+   "texto": "CelulasReparadas",
+   "caja": [
+    0.541,
+    0.448,
+    0.872,
+    0.474
+   ],
+   "tipo": "rotulo",
+   "contraste": 112.0,
+   "fuente": "ocr"
+  },
+  {
+   "t0": 40.25,
+   "t1": 42.25,
+   "texto": "veces",
+   "caja": [
+    0.433,
+    0.581,
+    0.569,
+    0.603
+   ],
+   "tipo": "rotulo",
+   "contraste": 239.0,
+   "fuente": "ocr"
+  },
+  {
+   "t0": 54.8,
+   "t1": 57.2,
+   "tipo": "flecha",
+   "texto": null,
+   "caja": [
+    0.3,
+    0.22,
+    0.45,
+    0.38
+   ],
+   "fuente": "gemini"
+  },
+  {
+   "t0": 55.4,
+   "t1": 57.2,
+   "tipo": "circulo",
+   "texto": null,
+   "caja": [
+    0.38,
+    0.08,
+    0.72,
+    0.32
+   ],
+   "fuente": "gemini"
+  },
+  {
+   "t0": 55.75,
+   "t1": 57.75,
+   "texto": "CAUSAS-MECA",
+   "caja": [
+    0.463,
+    0.092,
+    0.615,
+    0.127
+   ],
+   "tipo": "rotulo",
+   "contraste": 93.3,
+   "fuente": "ocr"
+  },
+  {
+   "t0": 55.75,
+   "t1": 57.75,
+   "texto": "CAUSAS COMUNES .Infeccienes",
+   "caja": [
+    0.798,
+    0.207,
+    0.944,
+    0.249
+   ],
+   "tipo": "rotulo",
+   "contraste": 76.0,
+   "fuente": "ocr"
+  },
+  {
+   "t0": 55.75,
+   "t1": 57.75,
+   "texto": "rdativo",
+   "caja": [
+    0.86,
+    0.256,
+    0.918,
+    0.267
+   ],
+   "tipo": "rotulo",
+   "contraste": 139.5,
+   "fuente": "ocr"
+  },
+  {
+   "t0": 55.75,
+   "t1": 57.75,
+   "texto": "Inflamacin sistemica",
+   "caja": [
+    0.795,
+    0.273,
+    0.959,
+    0.296
+   ],
+   "tipo": "rotulo",
+   "contraste": 62.0,
+   "fuente": "ocr"
+  },
+  {
+   "t0": 190.75,
+   "t1": 192.75,
+   "texto": "PEROIDA IDITIVA zincantioxidanteclinico",
+   "caja": [
+    0.236,
+    0.521,
+    0.763,
+    0.584
+   ],
+   "tipo": "rotulo",
+   "contraste": 232.0,
+   "fuente": "ocr"
+  }
+ ],
+ "subtitulo": {
+  "hay": true,
+  "estilo": "caja_blanca_texto_negro",
+  "color_caja": "blanco",
+  "mayusculas": false,
+  "karaoke": false,
+  "y_centro": 0.575,
+  "altura_fija": false,
+  "tramos": [
+   {
+    "t0": 0.0,
+    "t1": 4.25,
+    "y": 0.529
+   },
+   {
+    "t0": 4.58,
+    "t1": 54.25,
+    "y": 0.574
+   },
+   {
+    "t0": 57.25,
+    "t1": 190.25,
+    "y": 0.574
+   },
+   {
+    "t0": 192.75,
+    "t1": 264.75,
+    "y": 0.574
+   },
+   {
+    "t0": 265.25,
+    "t1": 300.75,
+    "y": 0.574
+   }
+  ],
+  "fuente_pos": "ocr"
+ },
+ "estructura": {
+  "broll_hasta_s": 38.57,
+  "pct_persona_sola": 0.94,
+  "gemini": {
+   "broll_hasta_s": 38.57,
+   "pct_persona_sola": 0.94
+  }
+ },
+ "musica": null,
+ "cortes_falsos_scene": [
+  [
+   14.23,
+   14.3
+  ]
+ ],
+ "ref": "jj6",
+ "dur_s": 301.39,
+ "auditado_hasta_s": null,
+ "no_determinado": [],
+ "_meta": {
+  "modelo": "gemini-3.8-flash",
+  "clave": 1,
+  "seg_llamada": 36.9,
+  "llamadas": 1,
+  "cache": false,
+  "errores_validacion": [],
+  "marcas_scene": 16,
+  "racimos": [],
+  "prompt_hash": "b31d2fd7f8"
+ },
+ "_meta_trans": "transiciones_video.py (determinista, sin modelo)",
+ "_meta_fusion": {
+  "pasos": [
+   "_paso-A",
+   "_paso-B",
+   "_paso-C"
+  ],
+  "por": "fusionar_pasos.py"
+ }
+}

@@ -1,0 +1,281 @@
+{
+ "ref": "R68-jj2",
+ "eventos": [
+  {
+   "t": 0.0,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — cerebro 3D desde arriba, izq. rojo-naranja inflamado, der. verde; linea negra fina al 50 % (una imagen o dos clips: no claro)",
+   "donde": null,
+   "t_fin": 0.8,
+   "orden": 1,
+   "guion": {
+    "palabra": "Día",
+    "dt": 0.0,
+    "idx_palabra": 0,
+    "frase": "Día 0, 6 años con Tinitus escuchando este pinche zumbido que no se calla ni de noche.",
+    "parte": "hook",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "0",
+    "dt": 0.04,
+    "idx_palabra": 1,
+    "frase": "Día 0, 6 años con Tinitus escuchando este pinche zumbido que no se calla ni de noche.",
+    "parte": "hook",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 0.0,
+   "tipo": "musica_entra",
+   "que": "musica (entrada no medida: se asume desde el inicio)",
+   "donde": null,
+   "orden": 2,
+   "guion": {
+    "palabra": "Día",
+    "dt": 0.0,
+    "idx_palabra": 0,
+    "frase": "Día 0, 6 años con Tinitus escuchando este pinche zumbido que no se calla ni de noche.",
+    "parte": "hook",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 0.8,
+   "tipo": "apertura",
+   "que": "apertura desenfoque",
+   "donde": null,
+   "orden": 3,
+   "guion": {
+    "palabra": "0",
+    "dt": 0.04,
+    "idx_palabra": 1,
+    "frase": "Día 0, 6 años con Tinitus escuchando este pinche zumbido que no se calla ni de noche.",
+    "parte": "hook",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 0.8,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — hombre ~40, buzo azul con capucha, gimnasio, celular en la mano",
+   "donde": null,
+   "t_fin": 5.1,
+   "orden": 4,
+   "guion": {
+    "palabra": "0",
+    "dt": 0.04,
+    "idx_palabra": 1,
+    "frase": "Día 0, 6 años con Tinitus escuchando este pinche zumbido que no se calla ni de noche.",
+    "parte": "hook",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "noche",
+    "dt": 0.04,
+    "idx_palabra": 16,
+    "frase": "Día 0, 6 años con Tinitus escuchando este pinche zumbido que no se calla ni de noche.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 5.1,
+   "tipo": "transicion",
+   "que": "luz",
+   "donde": null,
+   "orden": 5,
+   "guion": {
+    "palabra": "noche",
+    "dt": 0.04,
+    "idx_palabra": 16,
+    "frase": "Día 0, 6 años con Tinitus escuchando este pinche zumbido que no se calla ni de noche.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 5.1,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — close-up manos de persona abierta con sobre azul-celeste, mesa de madera",
+   "donde": null,
+   "t_fin": 7.97,
+   "orden": 6,
+   "guion": {
+    "palabra": "noche",
+    "dt": 0.04,
+    "idx_palabra": 16,
+    "frase": "Día 0, 6 años con Tinitus escuchando este pinche zumbido que no se calla ni de noche.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "algo",
+    "dt": 0.07,
+    "idx_palabra": 29,
+    "frase": "Ya probé de todo y nada, a ver si esto sirve de algo.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 7.97,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — 3D realista cabeza transparente de obrero con casco, cerebro naranja, anillos en el oido",
+   "donde": null,
+   "t_fin": 12.77,
+   "orden": 7,
+   "guion": {
+    "palabra": "algo",
+    "dt": 0.07,
+    "idx_palabra": 29,
+    "frase": "Ya probé de todo y nada, a ver si esto sirve de algo.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "loco",
+    "dt": 0.07,
+    "idx_palabra": 44,
+    "frase": "Día 7, antes manejaba todo el día con ese pitido en el oído, volviéndome loco.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 12.77,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — hombre ~40 en cabina de camion, sostiene parche corcho",
+   "donde": null,
+   "t_fin": 15.73,
+   "orden": 8,
+   "guion": {
+    "palabra": "loco",
+    "dt": 0.07,
+    "idx_palabra": 44,
+    "frase": "Día 7, antes manejaba todo el día con ese pitido en el oído, volviéndome loco.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "Día",
+    "dt": -0.11,
+    "idx_palabra": 56,
+    "frase": "Día 20, pensaba que ya no había nada que hacer.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 15.73,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — 3D medico hombre ~30 de perfil, ojos cerrados, mano en la frente, fondo turquesa",
+   "donde": null,
+   "t_fin": 18.27,
+   "orden": 9,
+   "guion": {
+    "palabra": "Día",
+    "dt": -0.11,
+    "idx_palabra": 56,
+    "frase": "Día 20, pensaba que ya no había nada que hacer.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "Y",
+    "dt": -0.11,
+    "idx_palabra": 66,
+    "frase": "Y míralo ahora, se llaman parches tinical y los puedes conseguir en floravances .com.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 18.27,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — 3D pixar hombre ~40, dedo detras de la oreja, caja en la otra mano, fondo azul vivo",
+   "donde": null,
+   "t_fin": 20.73,
+   "orden": 10,
+   "guion": {
+    "palabra": "Y",
+    "dt": -0.11,
+    "idx_palabra": 66,
+    "frase": "Y míralo ahora, se llaman parches tinical y los puedes conseguir en floravances .com.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "y",
+    "dt": 0.23,
+    "idx_palabra": 73,
+    "frase": "Y míralo ahora, se llaman parches tinical y los puedes conseguir en floravances .com.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 20.73,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — hombre ~40 sonrie, remera beige, living, sobre abajo-izquierda",
+   "donde": null,
+   "t_fin": 22.97,
+   "orden": 11,
+   "guion": {
+    "palabra": "y",
+    "dt": 0.23,
+    "idx_palabra": 73,
+    "frase": "Y míralo ahora, se llaman parches tinical y los puedes conseguir en floravances .com.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "com",
+    "dt": 0.73,
+    "idx_palabra": 79,
+    "frase": "Y míralo ahora, se llaman parches tinical y los puedes conseguir en floravances .com.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 22.97,
+   "tipo": "endcard_entra",
+   "que": "placa/endcard — placa de diseno grafico sobre bosque; titulo, sobre, boton, lista, pildora; casi fija (anima icono de mano)",
+   "donde": null,
+   "t_fin": 25.59,
+   "orden": 12,
+   "guion": {
+    "palabra": "com",
+    "dt": 0.73,
+    "idx_palabra": 79,
+    "frase": "Y míralo ahora, se llaman parches tinical y los puedes conseguir en floravances .com.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "información",
+    "dt": 0.49,
+    "idx_palabra": 89,
+    "frase": "Te dejo el enlace en el botón de más información.",
+    "parte": "cta",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 25.59,
+   "tipo": "musica_sale",
+   "que": "musica",
+   "donde": null,
+   "orden": 13,
+   "guion": {
+    "palabra": "información",
+    "dt": 0.49,
+    "idx_palabra": 89,
+    "frase": "Te dejo el enlace en el botón de más información.",
+    "parte": "cta",
+    "en_silencio": true
+   }
+  }
+ ]
+}

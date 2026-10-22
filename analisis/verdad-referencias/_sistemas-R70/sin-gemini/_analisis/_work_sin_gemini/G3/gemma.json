@@ -1,0 +1,129 @@
+{
+ "ref": "G3",
+ "planos": [
+  {
+   "t0": 0.0,
+   "t1": 2.07,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "persona_muda",
+   "_pr_tipo": 0.9998,
+   "persona": {
+    "mirada": false,
+    "postura": "sentado",
+    "orient": "perfil",
+    "animo": "preocupado",
+    "sexo": "mujer"
+   }
+  },
+  {
+   "t0": 2.07,
+   "t1": 4.0,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "persona_muda",
+   "_pr_tipo": 0.9998,
+   "persona": {
+    "mirada": false,
+    "postura": "sentado",
+    "orient": "perfil",
+    "animo": "preocupado",
+    "sexo": "hombre"
+   }
+  },
+  {
+   "t0": 4.0,
+   "t1": 6.63,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "persona_muda",
+   "_pr_tipo": 0.9999,
+   "persona": {
+    "mirada": false,
+    "postura": "sentado",
+    "orient": "perfil",
+    "animo": "preocupado",
+    "sexo": "mujer"
+   }
+  },
+  {
+   "t0": 6.63,
+   "t1": 8.0,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "persona_muda",
+   "_pr_tipo": 0.9999,
+   "persona": {
+    "mirada": false,
+    "postura": "sentado",
+    "orient": "perfil",
+    "animo": "neutro",
+    "sexo": "hombre"
+   }
+  },
+  {
+   "t0": 8.0,
+   "t1": 10.285034,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "persona_muda",
+   "_pr_tipo": 0.9999,
+   "persona": {
+    "mirada": false,
+    "postura": "sentado",
+    "orient": "perfil",
+    "animo": "sonriente",
+    "sexo": "mujer"
+   }
+  }
+ ],
+ "transiciones": [],
+ "cortes_falsos_scene": [],
+ "overlays": [
+  {
+   "t0": 8,
+   "t1": 10.0,
+   "tipo": "flecha",
+   "texto": null,
+   "caja": null,
+   "fuente": "banco_c_gemma"
+  }
+ ],
+ "_meta_banco_c": {
+  "pasos": [
+   "formas",
+   "overlays",
+   "persona",
+   "tipo",
+   "trans"
+  ],
+  "trans_detalle": [],
+  "overlays_detalle": [],
+  "segundos": {
+   "region": 0.1,
+   "frames_tipo": 0.6,
+   "gemma_tipo": 51.2,
+   "frames_persona": 0.0,
+   "gemma_persona": 70.9,
+   "candidatos_transicion": 0.3,
+   "frames_trans": 0.0,
+   "gemma_trans": 0.0,
+   "frames_overlays": 0.0,
+   "gemma_overlays": 0.0,
+   "frames_formas": 0.1,
+   "gemma_formas": 93.5
+  },
+  "segundos_gemma_y_frames": 216.7,
+  "segundos_total_ref": 216.8
+ }
+}

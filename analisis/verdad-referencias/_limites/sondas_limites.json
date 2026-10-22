@@ -1,0 +1,341 @@
+{
+ "perfil": "completo",
+ "resumen": {
+  "limites": {
+   "ok": "22/30"
+  },
+  "limites_control": {
+   "ok": "4/4"
+  }
+ },
+ "filas": [
+  {
+   "grupo": "limites",
+   "caso": "limite_movil_movil_seco",
+   "par": "movil>movil",
+   "modo": "seco",
+   "ok": true,
+   "rec": true,
+   "fp": 0,
+   "tipo": "seco"
+  },
+  {
+   "grupo": "limites",
+   "caso": "limite_movil_movil_fundido20",
+   "par": "movil>movil",
+   "modo": "fundido20",
+   "ok": true,
+   "rec": true,
+   "fp": 0,
+   "tipo": "gradual"
+  },
+  {
+   "grupo": "limites",
+   "caso": "limite_movil_movil_fundido40",
+   "par": "movil>movil",
+   "modo": "fundido40",
+   "ok": true,
+   "rec": true,
+   "fp": 0,
+   "tipo": "gradual"
+  },
+  {
+   "grupo": "limites",
+   "caso": "limite_movil_movil_fundido60",
+   "par": "movil>movil",
+   "modo": "fundido60",
+   "ok": true,
+   "rec": true,
+   "fp": 0,
+   "tipo": "gradual"
+  },
+  {
+   "grupo": "limites",
+   "caso": "limite_movil_movil_slide40",
+   "par": "movil>movil",
+   "modo": "slide40",
+   "ok": false,
+   "rec": false,
+   "fp": 0,
+   "tipo": null
+  },
+  {
+   "grupo": "limites",
+   "caso": "limite_hablante_movil_seco",
+   "par": "hablante>movil",
+   "modo": "seco",
+   "ok": true,
+   "rec": true,
+   "fp": 0,
+   "tipo": "seco"
+  },
+  {
+   "grupo": "limites",
+   "caso": "limite_hablante_movil_fundido20",
+   "par": "hablante>movil",
+   "modo": "fundido20",
+   "ok": true,
+   "rec": true,
+   "fp": 0,
+   "tipo": "seco"
+  },
+  {
+   "grupo": "limites",
+   "caso": "limite_hablante_movil_fundido40",
+   "par": "hablante>movil",
+   "modo": "fundido40",
+   "ok": true,
+   "rec": true,
+   "fp": 0,
+   "tipo": "gradual"
+  },
+  {
+   "grupo": "limites",
+   "caso": "limite_hablante_movil_fundido60",
+   "par": "hablante>movil",
+   "modo": "fundido60",
+   "ok": true,
+   "rec": true,
+   "fp": 0,
+   "tipo": "gradual"
+  },
+  {
+   "grupo": "limites",
+   "caso": "limite_hablante_movil_slide40",
+   "par": "hablante>movil",
+   "modo": "slide40",
+   "ok": true,
+   "rec": true,
+   "fp": 0,
+   "tipo": "seco"
+  },
+  {
+   "grupo": "limites",
+   "caso": "limite_3d_3d_seco",
+   "par": "3d>3d",
+   "modo": "seco",
+   "ok": true,
+   "rec": true,
+   "fp": 0,
+   "tipo": "gradual"
+  },
+  {
+   "grupo": "limites",
+   "caso": "limite_3d_3d_fundido20",
+   "par": "3d>3d",
+   "modo": "fundido20",
+   "ok": false,
+   "rec": false,
+   "fp": 0,
+   "tipo": null
+  },
+  {
+   "grupo": "limites",
+   "caso": "limite_3d_3d_fundido40",
+   "par": "3d>3d",
+   "modo": "fundido40",
+   "ok": false,
+   "rec": false,
+   "fp": 0,
+   "tipo": null
+  },
+  {
+   "grupo": "limites",
+   "caso": "limite_3d_3d_fundido60",
+   "par": "3d>3d",
+   "modo": "fundido60",
+   "ok": false,
+   "rec": false,
+   "fp": 0,
+   "tipo": null
+  },
+  {
+   "grupo": "limites",
+   "caso": "limite_3d_3d_slide40",
+   "par": "3d>3d",
+   "modo": "slide40",
+   "ok": true,
+   "rec": true,
+   "fp": 0,
+   "tipo": "parcial"
+  },
+  {
+   "grupo": "limites",
+   "caso": "limite_3dgemelo_3dgemelo_seco",
+   "par": "3dgemelo>3dgemelo",
+   "modo": "seco",
+   "ok": true,
+   "rec": true,
+   "fp": 0,
+   "tipo": "gradual"
+  },
+  {
+   "grupo": "limites",
+   "caso": "limite_3dgemelo_3dgemelo_fundido20",
+   "par": "3dgemelo>3dgemelo",
+   "modo": "fundido20",
+   "ok": false,
+   "rec": false,
+   "fp": 0,
+   "tipo": null
+  },
+  {
+   "grupo": "limites",
+   "caso": "limite_3dgemelo_3dgemelo_fundido40",
+   "par": "3dgemelo>3dgemelo",
+   "modo": "fundido40",
+   "ok": false,
+   "rec": false,
+   "fp": 0,
+   "tipo": null
+  },
+  {
+   "grupo": "limites",
+   "caso": "limite_3dgemelo_3dgemelo_fundido60",
+   "par": "3dgemelo>3dgemelo",
+   "modo": "fundido60",
+   "ok": false,
+   "rec": false,
+   "fp": 0,
+   "tipo": null
+  },
+  {
+   "grupo": "limites",
+   "caso": "limite_3dgemelo_3dgemelo_slide40",
+   "par": "3dgemelo>3dgemelo",
+   "modo": "slide40",
+   "ok": false,
+   "rec": false,
+   "fp": 0,
+   "tipo": null
+  },
+  {
+   "grupo": "limites",
+   "caso": "limite_oscura_oscura_seco",
+   "par": "oscura>oscura",
+   "modo": "seco",
+   "ok": true,
+   "rec": true,
+   "fp": 0,
+   "tipo": "parcial"
+  },
+  {
+   "grupo": "limites",
+   "caso": "limite_oscura_oscura_fundido20",
+   "par": "oscura>oscura",
+   "modo": "fundido20",
+   "ok": true,
+   "rec": true,
+   "fp": 0,
+   "tipo": "gradual"
+  },
+  {
+   "grupo": "limites",
+   "caso": "limite_oscura_oscura_fundido40",
+   "par": "oscura>oscura",
+   "modo": "fundido40",
+   "ok": true,
+   "rec": true,
+   "fp": 0,
+   "tipo": "gradual"
+  },
+  {
+   "grupo": "limites",
+   "caso": "limite_oscura_oscura_fundido60",
+   "par": "oscura>oscura",
+   "modo": "fundido60",
+   "ok": true,
+   "rec": true,
+   "fp": 0,
+   "tipo": "gradual"
+  },
+  {
+   "grupo": "limites",
+   "caso": "limite_oscura_oscura_slide40",
+   "par": "oscura>oscura",
+   "modo": "slide40",
+   "ok": true,
+   "rec": true,
+   "fp": 0,
+   "tipo": "parcial"
+  },
+  {
+   "grupo": "limites",
+   "caso": "limite_foto_foto_seco",
+   "par": "foto>foto",
+   "modo": "seco",
+   "ok": true,
+   "rec": true,
+   "fp": 0,
+   "tipo": "parcial"
+  },
+  {
+   "grupo": "limites",
+   "caso": "limite_foto_foto_fundido20",
+   "par": "foto>foto",
+   "modo": "fundido20",
+   "ok": true,
+   "rec": true,
+   "fp": 0,
+   "tipo": "gradual"
+  },
+  {
+   "grupo": "limites",
+   "caso": "limite_foto_foto_fundido40",
+   "par": "foto>foto",
+   "modo": "fundido40",
+   "ok": true,
+   "rec": true,
+   "fp": 0,
+   "tipo": "gradual"
+  },
+  {
+   "grupo": "limites",
+   "caso": "limite_foto_foto_fundido60",
+   "par": "foto>foto",
+   "modo": "fundido60",
+   "ok": true,
+   "rec": true,
+   "fp": 0,
+   "tipo": "gradual"
+  },
+  {
+   "grupo": "limites",
+   "caso": "limite_foto_foto_slide40",
+   "par": "foto>foto",
+   "modo": "slide40",
+   "ok": true,
+   "rec": true,
+   "fp": 0,
+   "tipo": "parcial"
+  },
+  {
+   "grupo": "limites_control",
+   "caso": "limite_control_movil",
+   "ok": true,
+   "rec": true,
+   "fp": 0
+  },
+  {
+   "grupo": "limites_control",
+   "caso": "limite_control_3d",
+   "ok": true,
+   "rec": true,
+   "fp": 0
+  },
+  {
+   "grupo": "limites_control",
+   "caso": "limite_control_hablante",
+   "ok": true,
+   "rec": true,
+   "fp": 0
+  },
+  {
+   "grupo": "limites_control",
+   "caso": "limite_control_oscura",
+   "ok": true,
+   "rec": true,
+   "fp": 0
+  }
+ ]
+}

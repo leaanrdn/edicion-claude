@@ -1,0 +1,11 @@
+{
+ "fecha": "21-10",
+ "quien": "Leandro",
+ "cita": "confirmo todo (preguntas 22, 30, 31, 32 del 21-10)",
+ "reglas_archivo": "reglas/SUBS-CARTELES-OVERLAYS.md",
+ "reglas_seccion": "## Subtítulo SIN estándar: se varía por video (20-10)",
+ "reglas_texto": "⛔⛔ (21-10, Leandro confirma) PISO = SUB, cómo se aplica: (a) CARTEL: su letra = la MAYOR entre fs 70 y la del subtítulo del video (medido: fs 70 = 54 px de tinta vs sub 85 px en H46 → el cartel sube); si no entra, MÁS RENGLONES, nunca letra menor ni `--ancho-pct`. PISA el «fs 70 fijo» del 12-10/18-10. (b) TEXTO DE DOS RENGLONES: el renglón CHICO mide lo mismo que el sub y el GRANDE se agranda para mantener la proporción (pisa el «1.er renglón = 3/5 del 2.º» del 15-10 cuando ese 3/5 queda bajo el sub). (c) Las CARDS / capturas de comentario NO cuentan (la letra viene en la imagen). (d) TEXTOS SIN FONDO = default para todo texto que no es largo (los largos → cartel blanco/negro + rojo); vale desde el 21-10 para lo que falta editar, lo entregado no se toca salvo pedido. (Leandro 21-10: «confirmo todo»)",
+ "skills": ["renovacion"],
+ "skill_texto": "(21-10, Leandro) Cartel = letra MAYOR entre fs 70 y la del sub (más renglones si no entra); 2 renglones: el chico = sub; cards no cuentan; texto no largo = SIN fondo.",
+ "recordatorio": "Cartel con letra ≥ SUB (fs70 = 54 px < sub 85 px → sube); 2 renglones: chico = sub; texto no largo = sin fondo (Leandro 21-10)."
+}

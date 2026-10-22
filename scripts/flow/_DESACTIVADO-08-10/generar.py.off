@@ -1,0 +1,279 @@
+# -*- coding: utf-8 -*-
+"""generar.py — UN comando que genera en Google Flow lo que falta de una tanda (plan flow, punto 5). 0 tokens de Claude.
+
+    python scripts/flow/generar.py <TANDA> [--piezas c5,c6] [--max N] [--seco] [--sin-elegir] [-v]
+
+Orden (cada paso es un script que ya existe; esto sólo los encadena):
+  1. cola.py <T> --faltantes [--piezas]       qué falta contra el disco -> Downloads/<T>/_flow/cola.json
+  2. login.py --verificar                      sin sesión de Google corta e imprime el comando para loguearse
+  3. flow_runner.py <T> --max N [--piezas]     genera y baja las variantes (_flow/estado.json)
+  4. elegir.py <T>                             Whisper/freezedetect/Gemma en local: elige la mejor o `fallo`
+  5. ítems en `fallo` + `regenerar: true` -> vuelven a `pendiente` (lo hace el runner al arrancar) y se repiten
+     3-4 hasta 2 vueltas MÁS (3 en total)
+  6. resumen de UNA pantalla por pieza: elegidos · fallos con motivo · banco · avisos (p. ej. 120 fonemas)
+  7. scripts/estado/cola_actualizar.py <T>     sólo si algún ítem cambió de estado en esta corrida
+  8. aviso de Windows (globo de PowerShell / `msg`; nada que instalar) — no con --seco
+
+Silencioso por default: todo lo que sacan los pasos va a Downloads/<T>/_logs/flow.log; `-v` lo vuelca también a pantalla.
+--seco: cola.py + `flow_runner --seco` (plan por olas, sin navegador ni login ni elegir); escribe sólo cola.json.
+--sin-elegir: una sola pasada del runner, sin elegir ni repetir (queda `bajado`).
+
+Salida: 0 todo elegido (o plan en --seco) · 1 quedó algún fallo/pendiente · 3 falta la etapa 2 (selectores POR_DESCUBRIR)
+        · 4 sin sesión de Google · 2 un paso se cayó (ver el log).
+"""
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parents[2]
+DL = RAIZ.parent
+AQUI = Path(__file__).resolve().parent
+PY = sys.executable
+VUELTAS = 3          # 1 + 2 repeticiones por `regenerar`
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
+
+class Paso:
+    """Corre un script, lo vuelca al log (y a pantalla con -v), devuelve (rc, texto)."""
+
+    def __init__(self, tanda, verbose):
+        d = DL / tanda / "_logs"
+        d.mkdir(parents=True, exist_ok=True)
+        self.log = d / "flow.log"
+        self.verbose = verbose
+
+    def anotar(self, msg):
+        with open(self.log, "a", encoding="utf-8") as fh:
+            fh.write(f"{time.strftime('%m-%d %H:%M:%S')} [generar] {msg}\n")
+        if self.verbose:
+            print(f"[generar] {msg}")
+
+    def correr(self, titulo, cmd):
+        self.anotar(f"== {titulo}: {' '.join(str(c) for c in cmd[1:])}")
+        env = dict(os.environ, PYTHONUTF8="1")
+        p = subprocess.Popen([str(c) for c in cmd], cwd=str(RAIZ), env=env, stdout=subprocess.PIPE,
+                             stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")
+        lineas = []
+        with open(self.log, "a", encoding="utf-8") as fh:
+            for ln in p.stdout:
+                ln = ln.rstrip("\n")
+                lineas.append(ln)
+                fh.write(ln + "\n")
+                if self.verbose:
+                    print(ln)
+        rc = p.wait()
+        self.anotar(f"-- {titulo} rc={rc}")
+        return rc, "\n".join(lineas)
+
+
+def jload(p, defecto):
+    try:
+        return json.loads(Path(p).read_text(encoding="utf-8"))
+    except Exception:
+        return defecto
+
+
+def items_de(tanda):
+    d = jload(DL / tanda / "_flow" / "cola.json", {})
+    return d if isinstance(d, dict) else {"items": d, "banco": [], "avisos": []}
+
+
+def estados(tanda):
+    return {k: v.get("estado") for k, v in jload(DL / tanda / "_flow" / "estado.json", {}).items()
+            if isinstance(v, dict)}
+
+
+def hay_regenerar(tanda, ids):
+    est = jload(DL / tanda / "_flow" / "estado.json", {})
+    return [i for i in ids if isinstance(est.get(i), dict) and est[i].get("estado") == "fallo"
+            and est[i].get("regenerar")]
+
+
+def aviso_windows(titulo, texto):
+    """Globo de la bandeja (System.Windows.Forms, viene con Windows); si no, `msg *`. Sin esperar."""
+    t = texto.replace("'", " ").replace('"', " ").replace("\n", " ")[:200]
+    ti = titulo.replace("'", " ")
+    ps = ("Add-Type -AssemblyName System.Windows.Forms,System.Drawing;"
+          "$n=New-Object System.Windows.Forms.NotifyIcon;$n.Icon=[System.Drawing.SystemIcons]::Information;"
+          f"$n.Visible=$true;$n.ShowBalloonTip(15000,'{ti}','{t}',[System.Windows.Forms.ToolTipIcon]::Info);"
+          "Start-Sleep 16;$n.Dispose()")
+    flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+    try:
+        subprocess.Popen(["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", ps],
+                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=flags)
+        return
+    except Exception:
+        pass
+    try:
+        subprocess.Popen(["msg", "*", "/time:30", f"{ti}: {t}"], stdout=subprocess.DEVNULL,
+                         stderr=subprocess.DEVNULL, creationflags=flags)
+    except Exception:
+        pass
+
+
+def resumen(tanda, ids_ok=None):
+    """Una pantalla por pieza desde cola.json + estado.json. Devuelve (líneas, hay_problemas)."""
+    cola = items_de(tanda)
+    est = jload(DL / tanda / "_flow" / "estado.json", {})
+    por_pieza = {}
+    for it in cola["items"]:
+        por_pieza.setdefault(it["pieza"], []).append(it)
+    banco = {}
+    for b in cola.get("banco", []):
+        banco.setdefault(b.get("pieza") or b["id"].split("-")[0], []).append(b)
+    out, problemas, avisos = [], False, []
+    for pieza in sorted(set(por_pieza) | set(banco), key=lambda p: (len(p), p)):
+        its = por_pieza.get(pieza, [])
+        c = {}
+        for it in its:
+            c[(est.get(it["id"]) or {}).get("estado", "pendiente")] = \
+                c.get((est.get(it["id"]) or {}).get("estado", "pendiente"), 0) + 1
+        el, fa = c.get("elegido", 0), c.get("fallo", 0)
+        resto = len(its) - el - fa
+        partes = [f"{el}/{len(its)} elegidos"]
+        if fa:
+            partes.append(f"{fa} fallo(s)")
+        if resto:
+            partes.append(f"{resto} sin cerrar ({', '.join(f'{k} {v}' for k, v in sorted(c.items()) if k not in ('elegido', 'fallo'))})")
+        if banco.get(pieza):
+            partes.append("banco: " + " ".join(b["id"].split("-", 1)[-1] for b in banco[pieza]))
+        out.append(f"{pieza}: " + " · ".join(partes))
+        for it in its:
+            e = est.get(it["id"]) or {}
+            if e.get("estado") == "fallo":
+                regen = " (se repitió y sigue)" if e.get("regenerar") is False else ""
+                out.append(f"    FALLO {it['id']}: {str(e.get('motivo') or '?')[:110]}{regen}")
+            if it.get("aviso"):
+                avisos.append(f"{it['id']}: {it['aviso'][:120]}")
+        if fa or resto:
+            problemas = True
+    for m in cola.get("avisos", []):
+        avisos.append(str(m)[:130])
+    if avisos:
+        out.append("avisos:")
+        out += [f"  ⚠ {a}" for a in avisos[:10]]
+        if len(avisos) > 10:
+            out.append(f"  … y {len(avisos) - 10} más (cola.json)")
+    return out, problemas
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Genera en Flow lo que falta de una tanda (cola -> login -> runner -> elegir -> repetir).")
+    ap.add_argument("tanda")
+    ap.add_argument("--piezas", default="", help="c5,c6")
+    ap.add_argument("--max", type=int, default=2, help="ítems en vuelo a la vez (default 2)")
+    ap.add_argument("--seco", action="store_true", help="plan sin navegador (cola + runner --seco)")
+    ap.add_argument("--sin-elegir", action="store_true", help="sólo generar y bajar; no elegir ni repetir")
+    ap.add_argument("-v", "--verbose", action="store_true", help="vuelca el log a pantalla")
+    a = ap.parse_args()
+    T = Path(a.tanda).name
+    p = Paso(T, a.verbose)
+    piezas = ["--piezas", a.piezas] if a.piezas else []
+    t0 = time.time()
+    p.anotar(f"inicio {T} piezas={a.piezas or 'todas'} max={a.max} seco={a.seco}")
+
+    # 1. cola de lo que falta (también en --seco: el runner la necesita escrita)
+    rc, txt = p.correr("cola", [PY, AQUI / "cola.py", T, "--faltantes", *piezas])
+    if rc != 0:
+        print(f"!! cola.py falló (rc {rc}):\n" + "\n".join(txt.splitlines()[-6:]))
+        return 2
+    cola = items_de(T)
+    ids = [i["id"] for i in cola["items"]]
+    if not ids:
+        print(f"{T}: no falta nada por generar (cola vacía)." + (f" Banco sin archivo: {len(cola['banco'])}." if cola["banco"] else ""))
+        return 0
+
+    if a.seco:
+        print("\n".join(ln[:170] + ("…" if len(ln) > 170 else "") for ln in txt.splitlines()[:16]))
+        rc, plan = p.correr("runner --seco", [PY, AQUI / "flow_runner.py", T, "--seco", "--max", a.max, *piezas])
+        if rc != 0:
+            print(f"!! flow_runner --seco falló (rc {rc}):\n" + "\n".join(plan.splitlines()[-6:]))
+            return 2
+        ola = {}                                    # plan por olas, una línea por pieza (sin listar cada ítem)
+
+        def volcar():
+            for pz, tp in ola.items():
+                print(f"    {pz}: {sum(tp.values())} (" + ", ".join(f"{k} {v}" for k, v in sorted(tp.items())) + ")")
+            ola.clear()
+        for ln in plan.splitlines():
+            m = re.match(r"\[\d+\] (\S+) · (\S+) · (\S+) ·", ln)
+            if m:
+                ola.setdefault(m.group(2), {}).setdefault(m.group(3), 0)
+                ola[m.group(2)][m.group(3)] += 1
+            elif not ln.startswith("      "):
+                volcar()
+                if ln.strip():
+                    print(ln)
+        volcar()
+        if "POR_DESCUBRIR" in plan:
+            print("-> Falta la etapa 2 (descubrimiento): sin selectores el runner real PARA. "
+                  "Ver scripts/flow/descubrir.py y selectores.json.")
+        print("(--seco: se escribió sólo _flow/cola.json; sin navegador, sin login, sin elegir)")
+        return 0
+
+    # 2. sesión de Google
+    rc, _ = p.correr("login --verificar", [PY, AQUI / "login.py", "--verificar"])
+    if rc != 0:
+        msg = ("no pude abrir el navegador (ver _logs/flow.log; probar --camoufox en login.py)" if rc == 2
+               else "sin sesión de Google en el perfil de Flow")
+        print(f"!! {msg}. Una sola vez:  python scripts/flow/login.py   (después volvé a correr este comando)")
+        aviso_windows(f"Flow {T}: falta iniciar sesión", "Correr python scripts/flow/login.py")
+        return 4
+
+    antes = estados(T)
+    ids_set = set(ids)
+    parado = None
+    for vuelta in range(1, VUELTAS + 1):
+        rc, txt = p.correr(f"runner (vuelta {vuelta})", [PY, AQUI / "flow_runner.py", T, "--max", a.max, *piezas])
+        if rc == 3 or "POR_DESCUBRIR" in txt:
+            parado = ("PARADO: falta la etapa 2 (descubrimiento): un selector de Flow está POR_DESCUBRIR. "
+                      "Correr scripts/flow/descubrir.py con sesión y llenar scripts/flow/selectores.json.")
+            break
+        if rc != 0:
+            parado = f"flow_runner terminó mal (rc {rc}): " + " | ".join(txt.splitlines()[-3:])
+            break
+        if a.sin_elegir:
+            break
+        rc, txt = p.correr(f"elegir (vuelta {vuelta})", [PY, AQUI / "elegir.py", T])
+        if rc != 0:
+            parado = f"elegir.py terminó mal (rc {rc}): " + " | ".join(txt.splitlines()[-3:])
+            break
+        rep = hay_regenerar(T, ids_set)
+        if not rep:
+            break
+        p.anotar(f"vuelta {vuelta}: a regenerar {len(rep)}: {','.join(rep)}")
+        if vuelta == VUELTAS:
+            break
+
+    # 6-8. resumen, cola de sesión, aviso
+    lineas, problemas = resumen(T)
+    despues = estados(T)
+    cambio = {i for i in ids if despues.get(i) != antes.get(i)}
+    mins = (time.time() - t0) / 60
+    print(f"== generar {T} · {len(ids)} ítems · {len(cambio)} cambiaron · {mins:.0f} min · log: Downloads/{T}/_logs/flow.log")
+    print("\n".join(lineas))
+    if parado:
+        print(parado)
+    if cambio:
+        rc, txt = p.correr("cola_actualizar", [PY, RAIZ / "scripts" / "estado" / "cola_actualizar.py", T])
+        if rc != 0:
+            print(f"(cola_actualizar rc {rc}: {txt.splitlines()[-1] if txt else ''})")
+    corto = (f"{T}: " + ("PARADO por selector (falta etapa 2)" if parado and "etapa 2" in parado else
+             "con problemas, ver resumen" if (problemas or parado) else "todo elegido"))
+    aviso_windows("Flow terminó", corto)
+    if parado and "etapa 2" in parado:
+        return 3
+    if parado:
+        return 2
+    return 1 if problemas else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

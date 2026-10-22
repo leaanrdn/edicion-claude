@@ -1,0 +1,102 @@
+{
+ "ref": "R68-jj2",
+ "dur_s": 25.59,
+ "planos": [],
+ "subtitulo": {
+  "hay": true,
+  "y_centro": 0.729,
+  "altura_fija": false,
+  "frac_en_sitio": 0.894,
+  "tramos": [
+   {
+    "t0": 0.25,
+    "t1": 22.75,
+    "y": 0.729
+   },
+   {
+    "t0": 22.75,
+    "t1": 24.75,
+    "y": 0.59
+   },
+   {
+    "t0": 22.75,
+    "t1": 23.25,
+    "y": 0.852
+   }
+  ],
+  "mayusculas": false,
+  "prop_mayusculas": 0.048,
+  "n_carteles": 15,
+  "h_letra": 0.032,
+  "estilo": "caja_blanca_texto_negro",
+  "color_caja": "blanco",
+  "karaoke": false
+ },
+ "overlays": [
+  {
+   "t0": 5.25,
+   "t1": 6.25,
+   "texto": "12Piezas",
+   "caja": [
+    0.641,
+    0.629,
+    0.777,
+    0.654
+   ],
+   "tipo": "rotulo",
+   "contraste": 107.5
+  },
+  {
+   "t0": 22.75,
+   "t1": 24.75,
+   "texto": "Recupera silencio",
+   "caja": [
+    0.153,
+    0.126,
+    0.885,
+    0.398
+   ],
+   "tipo": "rotulo",
+   "contraste": 184.5
+  },
+  {
+   "t0": 22.75,
+   "t1": 24.75,
+   "texto": "Perdida",
+   "caja": [
+    0.48,
+    0.668,
+    0.539,
+    0.679
+   ],
+   "tipo": "sello",
+   "contraste": 39.0
+  },
+  {
+   "t0": 22.75,
+   "t1": 24.75,
+   "texto": "Efectivo",
+   "caja": [
+    0.374,
+    0.669,
+    0.435,
+    0.68
+   ],
+   "tipo": "sello",
+   "contraste": 35.2
+  },
+  {
+   "t0": 22.75,
+   "t1": 24.75,
+   "texto": "Garantia de 30 dias Compra2unidadesy llevate la tercera gratis Envio gratis Pidelo en Floravance.com",
+   "caja": [
+    0.269,
+    0.72,
+    0.761,
+    0.894
+   ],
+   "tipo": "rotulo",
+   "contraste": 195.0
+  }
+ ]
+}

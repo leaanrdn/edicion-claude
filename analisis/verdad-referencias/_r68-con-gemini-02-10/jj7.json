@@ -1,0 +1,232 @@
+{
+ "planos": [
+  {
+   "t0": 0.0,
+   "t1": 4.8,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Médico descarta dispositivo de luz roja y muestra parche Tinicalm."
+  },
+  {
+   "t0": 4.8,
+   "t1": 7.97,
+   "quien": "broll",
+   "composicion": "split_h",
+   "costura": 0.412,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Hombre colocándose parche detrás de la oreja y animación de anatomía del oído."
+  },
+  {
+   "t0": 7.97,
+   "t1": 11.13,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Modelo 3D transparente de cabeza mostrando acción en nervio auditivo."
+  },
+  {
+   "t0": 11.13,
+   "t1": 14.3,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Hombre durmiendo plácidamente en su cama."
+  },
+  {
+   "t0": 14.3,
+   "t1": 18.37,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Hombre sonriente caminando en un jardín florecido."
+  },
+  {
+   "t0": 18.37,
+   "t1": 22.43,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Hombre sosteniendo el paquete y parche Tinicalm."
+  },
+  {
+   "t0": 22.43,
+   "t1": 30.14,
+   "quien": "placa",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "endcard",
+   "desc": "Endcard con producto en bosque, beneficios y llamada a la acción."
+  }
+ ],
+ "transiciones": [],
+ "overlays": [],
+ "subtitulo": {
+  "hay": true,
+  "estilo": "blanco_contorno_sin_caja",
+  "color_caja": null,
+  "mayusculas": false,
+  "karaoke": false,
+  "y_centro": 0.4,
+  "altura_fija": false,
+  "tramos": [
+   {
+    "t0": 0.0,
+    "t1": 2.75,
+    "y": 0.628
+   },
+   {
+    "t0": 4.75,
+    "t1": 7.75,
+    "y": 0.4
+   },
+   {
+    "t0": 7.75,
+    "t1": 18.25,
+    "y": 0.241
+   },
+   {
+    "t0": 18.25,
+    "t1": 22.25,
+    "y": 0.694
+   },
+   {
+    "t0": 21.25,
+    "t1": 21.75,
+    "y": 0.739
+   }
+  ],
+  "fuente_pos": "ocr"
+ },
+ "estructura": {
+  "broll_hasta_s": 30.14,
+  "pct_persona_sola": 0.0,
+  "gemini": {
+   "broll_hasta_s": 30.14,
+   "pct_persona_sola": 0.0
+  },
+  "tramos": [
+   {
+    "t0": 0.0,
+    "t1": 22.43,
+    "tipo": "broll"
+   },
+   {
+    "t0": 22.43,
+    "t1": 30.14,
+    "tipo": "placa"
+   }
+  ]
+ },
+ "musica": true,
+ "cortes_falsos_scene": [],
+ "ref": "R68-jj7",
+ "dur_s": 30.14,
+ "auditado_hasta_s": null,
+ "no_determinado": [],
+ "_meta": {
+  "modelo": "gemini-3.8-flash",
+  "clave": 3,
+  "seg_llamada": 159.6,
+  "llamadas": 1,
+  "cache": false,
+  "errores_validacion": [],
+  "marcas_scene": 13,
+  "racimos": [
+   [
+    2.07,
+    2.4,
+    3
+   ]
+  ],
+  "prompt_hash": "a84cb71dcd",
+  "n_dudosos": 0,
+  "dudosos": []
+ },
+ "_meta_trans": "transiciones_video.py (determinista, sin modelo)",
+ "_meta_fusion": {
+  "pasos": [
+   "_paso-A",
+   "_paso-B",
+   "_paso-C"
+  ],
+  "por": "fusionar_pasos.py"
+ },
+ "_meta_segunda_lectura": {
+  "modelo": "gemini-3.7-flash",
+  "llamadas_con_imagenes": 1,
+  "intentos_api": 25,
+  "cache": false,
+  "seg_llamada": 654.9,
+  "seg_total_sin_cache": 656.3,
+  "seg_preparar": 1.4,
+  "candidatos_transicion": 4,
+  "transiciones_nuevas": 0,
+  "grupos_overlay": 3,
+  "overlays_descartados": 3,
+  "respuesta": {
+   "transiciones": [
+    {
+     "id": 0,
+     "tipo": "ninguna"
+    },
+    {
+     "id": 1,
+     "tipo": "ninguna"
+    },
+    {
+     "id": 2,
+     "tipo": "ninguna"
+    },
+    {
+     "id": 3,
+     "tipo": "ninguna"
+    }
+   ],
+   "overlays": [
+    {
+     "id": 0,
+     "clase": "imagen"
+    },
+    {
+     "id": 1,
+     "clase": "subtitulo"
+    },
+    {
+     "id": 2,
+     "clase": "imagen"
+    }
+   ]
+  }
+ },
+ "_musica": {
+  "parcial": false,
+  "fraccion_con_musica": 0.67
+ }
+}

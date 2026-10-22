@@ -1,0 +1,157 @@
+{
+ "ref": "R68-jj5",
+ "fps": 30.0,
+ "n": 2628,
+ "auditado_hasta_s": null,
+ "segundos": {
+  "t_dec": 1.9,
+  "t_tv": 0.4,
+  "t_gem": 1.2,
+  "t_ecr": 0.8,
+  "t_par": 0.2,
+  "t_tn": 14.3,
+  "t_total": 19.5
+ },
+ "limites": [
+  {
+   "t": 0.43,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 5.5,
+   "fuentes": [
+    "gem10",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ],
+   "senales": {
+    "imp": 119.33,
+    "gem3": 45.39,
+    "gem6": 43.85,
+    "gem10": 39.91,
+    "gem16": 2.29,
+    "ecr6": 0.23,
+    "par": 0.82,
+    "parfrac": 0.82,
+    "tn_s": 0.98,
+    "tn_a": 0.85
+   }
+  },
+  {
+   "t": 0.97,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 5.0,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ],
+   "senales": {
+    "imp": 109.98,
+    "gem3": 32.85,
+    "gem6": 32.12,
+    "gem10": 31.58,
+    "gem16": 3.16,
+    "ecr6": 0.25,
+    "par": 0.79,
+    "parfrac": 0.79,
+    "tn_s": 0.8,
+    "tn_a": 0.41
+   }
+  },
+  {
+   "t": 1.43,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 5.0,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ],
+   "senales": {
+    "imp": 139.84,
+    "gem3": 40.22,
+    "gem6": 40.13,
+    "gem10": 40.2,
+    "gem16": 4.76,
+    "ecr6": 0.23,
+    "par": 0.76,
+    "parfrac": 0.76,
+    "tn_s": 0.68,
+    "tn_a": 0.28
+   }
+  },
+  {
+   "t": 1.97,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 5.0,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ],
+   "senales": {
+    "imp": 181.06,
+    "gem3": 55.39,
+    "gem6": 54.28,
+    "gem10": 53.35,
+    "gem16": 53.8,
+    "ecr6": 0.43,
+    "par": 0.73,
+    "parfrac": 0.73,
+    "tn_s": 0.87,
+    "tn_a": 0.43
+   }
+  },
+  {
+   "t": 2.5,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 5.5,
+   "fuentes": [
+    "ecr6",
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ],
+   "senales": {
+    "imp": 213.69,
+    "gem3": 39.12,
+    "gem6": 25.82,
+    "gem10": 24.62,
+    "gem16": 25.11,
+    "ecr6": 0.53,
+    "par": 0.94,
+    "parfrac": 0.94,
+    "tn_s": 0.97,
+    "tn_a": 0.89
+   }
+  }
+ ]
+}

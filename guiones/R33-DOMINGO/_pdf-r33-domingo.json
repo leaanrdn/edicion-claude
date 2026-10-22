@@ -1,0 +1,134 @@
+{
+  "md": "guiones/R33-DOMINGO/mentra-r33-domingo-10.md",
+  "out": "C:/Users/user/Downloads/R33-DOMINGO-guiones.pdf",
+  "titulo": "MENTRA LABS — R33 · DOMINGO",
+  "subtitulo": "Público del día: <b>mujeres de 55 a 64 años</b> — segundo segmento de la cuenta (21 % de las ventas) y <b>el gancho validado con mejor costo por venta</b>. Avatares en pantalla de 45 a 52.<br/><b>10 réplicas estructurales</b> de los 11 anuncios de la competencia analizados el 2 de agosto (Forte Max · LIPO · MenLab · Aqualo): misma estructura, mismo tipo de comunicación y mismo encuadre, con el problema de Mentra adentro.<br/>Brief: <b>MENTRA_INFO_EDITOR_R31_v2.md · DOMINGO 2</b>.",
+  "intro_titulo": "El ángulo del día, y la tensión que hubo que resolver",
+  "intro": "<b>Empezó con los calores y las noches en vela, y te dijeron que era la edad.</b><br/><br/><b>La tensión:</b> el brief pide el ángulo hormonal y la auditoría del 1 de agosto mató <b>el estrógeno como mecanismo</b> («no le interesó a la gente»). Lo que murió es <b>explicar por la vía hormonal</b>, no el público — que sigue siendo el de mejor costo por venta de toda la cuenta.<br/><br/><b>Cómo se resolvió:</b> la coincidencia temporal es la <b>puerta</b>, el riego es el <b>mecanismo</b>. Ninguna de las diez piezas explica el pitido por hormonas. Todas hacen el mismo giro —<i>aparecieron juntos, pero el pitido no viene de ahí: viene del riego del oído</i>— y cada una lo dice con otra construcción.<br/><br/><b>Dispositivo del día — LA COINCIDENCIA.</b> Las diez arrancan del mismo hecho y ninguna repite la frase con que lo desarma.",
+  "creativos": [
+    {
+      "n": 1,
+      "publico": "Mujer 48 · sofocos, zumbido e insomnio al mismo tiempo",
+      "formato": "Réplica A01 Forte Max · TALKING-HEAD · CUESTIONARIO · comentario respondido",
+      "dur": "~50 s",
+      "subs": "estáticos",
+      "hook": "¿Es normal que aparezca el zumbido después de los cincuenta?",
+      "archivo": "mentra_th-cuestionario_r33-c1_mujer48"
+    },
+    {
+      "n": 2,
+      "publico": "Mujer 50 · se despierta a las tres hace años",
+      "formato": "Réplica A04 LIPO · FACELESS 100 % b-roll · CRONOLOGICA",
+      "dur": "~42 s",
+      "subs": "cartel blanco",
+      "hook": "Me preguntan en cuánto tiempo se nota.",
+      "archivo": "mentra_faceless-cronologia_r33-c2_mujer50"
+    },
+    {
+      "n": 3,
+      "publico": "Doctora clínica 48",
+      "formato": "Réplica A05 LIPO · DUALCAST autoridad · ENUMERATIVA",
+      "dur": "~55 s",
+      "subs": "estáticos",
+      "hook": "Me preguntan, ¿el gotero da sueño o el cuerpo se acostumbra?",
+      "archivo": "mentra_dualcast-efectos_r33-c3_doctora48"
+    },
+    {
+      "n": 4,
+      "publico": "— (voz en off, sin avatar)",
+      "formato": "Réplica A06 Aqualo · FACELESS lifestyle · PROHIBICION",
+      "dur": "~26 s",
+      "subs": "estáticos",
+      "hook": "No uses Mentra Labs, a menos que…",
+      "archivo": "mentra_faceless-prohibicion_r33-c4"
+    },
+    {
+      "n": 5,
+      "publico": "Mujer 49 · cambió de almohada cuatro veces",
+      "formato": "Réplica A07 LIPO · TALKING-HEAD unboxing · CONFESIONAL",
+      "dur": "~45 s",
+      "subs": "karaoke",
+      "hook": "Me preguntan si todavía queda stock.",
+      "archivo": "mentra_th-unboxing_r33-c5_mujer49"
+    },
+    {
+      "n": 6,
+      "publico": "Mujer 51 docente",
+      "formato": "Réplica A08 Aqualo · TALKING-HEAD oferta · URGENCIA",
+      "dur": "~32 s",
+      "subs": "karaoke",
+      "hook": "Quedan veinticuatro horas y este gotero vuelve a su precio normal.",
+      "archivo": "mentra_th-urgencia_r33-c6_docente51"
+    },
+    {
+      "n": 7,
+      "publico": "Enfermera 48 · guardias nocturnas",
+      "formato": "Réplica A09 MenLab · FACELESS sobre 3D médico · SIMULACION",
+      "dur": "~52 s",
+      "subs": "cartel blanco",
+      "hook": "Esto es lo que le pasaría al oído de una mujer que hace guardias…",
+      "archivo": "mentra_faceless-simulacion_r33-c7_enfermera48"
+    },
+    {
+      "n": 8,
+      "publico": "Fonoaudióloga 49 · presta solo la voz",
+      "formato": "Réplica A10 Forte Max · ANIMADO 3D · PERSONIFICACION",
+      "dur": "~50 s",
+      "subs": "amarillo/caja",
+      "hook": "Soy Mentra Labs.",
+      "archivo": "mentra_animado-activos_r33-c8"
+    },
+    {
+      "n": 9,
+      "publico": "El oído y el riego · dos personajes 3D",
+      "formato": "Réplica A11 Forte Max · ANIMADO 100 % · QA",
+      "dur": "~48 s",
+      "subs": "estáticos",
+      "hook": "Porque ya no me callo ni de noche.",
+      "archivo": "mentra_animado-oido-riego_r33-c9"
+    },
+    {
+      "n": 10,
+      "publico": "Instructora de yoga 50",
+      "formato": "Réplica A03 Forte Max · TALKING-HEAD producto · COMPARATIVA",
+      "dur": "~45 s",
+      "subs": "estáticos",
+      "hook": "No compres Mentra Labs en cualquier lado.",
+      "archivo": "mentra_th-comparativa_r33-c10_yoga50"
+    }
+  ],
+  "notas": [
+    [
+      "El encuadre: el hallazgo que cambia los prompts",
+      "Medido con <b>shot_analysis.py</b> sobre los once anuncios del corpus y sobre nuestro R32-c1: en los talking-head de la competencia el <b>primer plano extremo es el 80 al 100 %</b> de los planos (A01 82 % · A03 80 % · A07 100 %); en el nuestro es el <b>30 %</b>. <b>Ellos filman al doble de cerca.</b> Nuestro «medium shot at eye level» por default deja a la avatar lejos, y en el feed una cara chica se lee como anuncio. En esta tanda los talking-head van con <b>cabeza y hombros llenando el cuadro</b>, cámara a la altura de los ojos y sujeto centrado. Y el movimiento: el detector <b>no midió desplazamiento en ninguno</b> de los talking-head del corpus — son cámara en mano casi quieta, sin push-in ni paneo. El movimiento está en el b-roll, no en la cara."
+    ],
+    [
+      "Los cinco esqueletos que Mentra no tenía",
+      "Ninguno de los once anuncios del corpus usa Lalanne, y esta tanda trae <b>cinco dinámicas nuevas</b> para la cuenta: <b>CUESTIONARIO</b> (cuatro preguntas de sí/no, cada una atada a un síntoma, y un recuento al final) · <b>PROHIBICION</b> («no uses esto, a menos que…») · <b>URGENCIA</b> (deadline duro) · <b>SIMULACION</b> («esto le pasa al oído de una mujer que…», en tercera persona) · <b>PERSONIFICACION</b> (los activos hablan en primera persona). Más ANIMADO como base, que no se usaba desde antes de R27."
+    ],
+    [
+      "El hook de comentario respondido, en cuatro piezas",
+      "Cuatro de los once anuncios del corpus abren con una pregunta real de un comentario, con la captura pegada arriba 3-4 segundos. Acá lo usan el <b>1, el 2, el 3 y el 5</b>, con cuatro preguntas distintas: «¿el zumbido es por la menopausia?» · «¿en cuánto tiempo se nota?» · «¿da sueño o el cuerpo se acostumbra?» · «¿todavía hay stock?». No es la marca la que abre el tema: es alguien preguntando."
+    ],
+    [
+      "El ritmo, que es donde estábamos cortos",
+      "En el corpus las piezas <b>sin talking-head están todas arriba de 27 cortes por minuto</b> (una llega a 54) y las de talking-head puro todas abajo de 9. Nuestro faceless de R32 corría a 12. Los tres faceless de esta tanda (2, 4 y 7) entran con <b>27+ cortes/min declarado</b>, un plano por frase. Los talking-head, un pico cada 4 segundos."
+    ],
+    [
+      "Promesa y urgencia: subidas al techo permitido",
+      "Esta versión <b>sí replica la promesa dura y la urgencia</b> del corpus. Las afirmaciones pasan de sugerir a afirmar —«a las tres semanas el pitido baja», «se duermen en la mitad de tiempo», «a las cuatro semanas apagan el ventilador», «en un mes vas a apagar el ventilador y vas a dormir igual»— y <b>siete de las diez piezas cierran con escasez o deadline</b>, cada una con otra construcción para que no se lea como una plantilla.<br/><br/><b>El único techo que no se movió</b> son las palabras que pueden costar la cuenta: <b>cura · se va · desaparece · elimina · nunca más</b>. El gate de léxico las bloquea y no es criterio de estilo: un creativo que convierte y hace caer la cuenta tiene ROAS negativo. La promesa máxima permitida es <b>baja · se achica · pasa a segundo plano</b>, dicha de frente y con tiempo. Tampoco se copió <b>la transformación con actores distintos</b> de A04: la cronología del creativo 2 va con la misma persona."
+    ],
+    [
+      "QA",
+      "<b>Los 5 gates en verde</b> sobre 72 bloques. Ritmo: cero creativos con dispersión mayor al 20 % dentro de la pieza. Variedad: 4 bases (talking-head 4 · faceless 3 · animado 2 · dualcast 1) y <b>10 dinámicas distintas, ninguna repetida</b>; contra R32 no se repite ninguna tripleta. Léxico limpio, cero oraciones calcadas, estructura completa."
+    ],
+    [
+      "Falta generar",
+      "<b>La toma correcta del gotero</b> sigue siendo el único bloqueante: el segundo intento del 2 de agosto también salió con la boca abierta y la lengua a la vista, y está en descartados. Además: los <b>cuatro personajes 3D del creativo 8</b> (Ginkgo, Hesperidina, B12 y L-Teanina, uno por color) y el <b>personaje del riego</b> del 9 · pasillo de hospital de noche y salida de guardia al amanecer (7) · las cuatro almohadas (5) · la góndola con las presentaciones distintas (10) · el techo del dormitorio y la almohada hundida (2)."
+    ],
+    [
+      "El método: replicar es clavar el HOOK, no aproximarlo",
+      "<b>El hook es el molde principal: se mantiene exacto y solo se cambian el producto y el dolor.</b> Los diez de esta tanda se reescribieron contra el original palabra por palabra — «No compres X en cualquier lado. Están apareciendo copias…» · «No uses X, a menos que…» · «Quedan 24 horas y este X vuelve a su precio normal» · «Esto es lo que le pasaría al cuerpo de… si empezara a…» · «Soy X. Esas cuatro cosas que…». Donde yo había adaptado de más, volvió el molde.<br/><br/><b>Y una corrección del análisis:</b> A11 no es un dualcast. El personaje habla <b>19 de 22 veces</b> y el humano solo da <b>tres pies</b> — es un monólogo con interrupciones. El creativo 9 replica ese reparto exacto (el riego seis bloques, el oído tres líneas) y va <b>100 % animado</b>: los dos que hablan son personajes y no hay ninguna persona real en cuadro. <b>Una pieza es de personas reales o es animada, nunca las dos.</b>"
+    ]
+  ]
+}

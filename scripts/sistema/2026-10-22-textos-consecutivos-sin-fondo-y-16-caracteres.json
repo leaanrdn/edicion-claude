@@ -1,0 +1,11 @@
+{
+ "fecha": "22-10",
+ "quien": "Leandro",
+ "cita": "a partir de la cantidad de caracteres como las del texto \"NO ES TU FAMILIA\", debe bajar linea(segundo renglón). cuando pones textos en consecutivo, JAMÁS cartel(fondo). minimo que sea la misma tipografía PERO con distintas aperturas entre renglones. puedes tomar de referencia SONIDO-QUE-NO-EXISTE-v12-SFX-curvas.mp4",
+ "reglas_archivo": "reglas/SUBS-CARTELES-OVERLAYS.md",
+ "reglas_seccion": "## Cartel vs texto eventual (21-10 noche)",
+ "reglas_texto": "⛔⛔ (21/22-10, Leandro; aplicadas las recomendaciones al pedir «termina H36») (1) TEXTOS EN CONSECUTIVO (uno detrás de otro: las TANDAS de un mismo cartel o un texto seguido de otro) → JAMÁS con fondo/cartel con caja: van sin fondo (sombra), con la MISMA tipografía y APERTURA DISTINTA entre renglones (o por tanda cuando `cartel_hook_una_altura` no permite una entrada por renglón). El fondo queda sólo para un cartel que se muestra ENTERO de una vez. PISA el «cartel largo = negra o blanca» cuando el cartel va en tandas. (2) Todo texto que no sea subtítulo con ≥16 caracteres (el largo de «NO ES TU FAMILIA») va en 2 renglones; el 2.º renglón dice algo. Referencia visual de aperturas: `Downloads/SONIDO-QUE-NO-EXISTE-v12-SFX-curvas.mp4` (sólo referencia; ese proyecto sigue fuera del sistema).",
+ "skills": ["renovacion"],
+ "skill_texto": "(22-10) Textos en consecutivo (tandas o texto tras texto) SIN fondo, misma tipografía, apertura distinta; ≥16 caracteres → 2 renglones.",
+ "recordatorio": "Textos en CONSECUTIVO (tandas o uno tras otro) = SIN fondo, misma tipografía, apertura distinta · texto no-sub ≥16 caracteres → 2 renglones (Leandro 22-10)."
+}

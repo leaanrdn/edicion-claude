@@ -1,0 +1,130 @@
+{
+  "md": "guiones/R34-LUNES/mentra-r34-lunes-10.md",
+  "out": "C:/Users/user/Downloads/R34-LUNES-guiones.pdf",
+  "titulo": "MENTRA LABS — R34 · LUNES",
+  "subtitulo": "Público del día: <b>hombres de 65 años o más</b> — el <b>público masculino más grande</b> de la cuenta (16,5 % de las ventas) y el que menos atención tuvo hasta ahora. Avatares en pantalla de 52 a 60.<br/><b>PRIMERA TANDA DE HOMBRES</b>: R32 (mujeres 65+) y R33 (mujeres 55-64) fueron las dos anteriores, así que el cambio de público ya rompe con la tanda previa por sí solo.<br/><b>10 réplicas</b> de un corpus nuevo de 10 referencias (<i>REFES LUNES</i>: 6 del Drive de Gonza y 4 de fuera del nicho, en inglés), medidas de 3 a 52 cortes por minuto.<br/>Brief: <b>MENTRA_INFO_EDITOR_R31_v2.md · LUNES 3</b>.",
+  "intro_titulo": "El ángulo del día y el dispositivo que lo sostiene",
+  "intro": "<b>Lo tenés hace años, nunca lo consultaste, y no es una condena.</b> El brief lo dice con todas las letras: <i>«lo aguantan en silencio porque les parece menor consultar por un ruido»</i>.<br/><br/><b>Dispositivo del día — LA CONSULTA QUE NO HIZO.</b> Cada pieza nombra <b>un momento concreto en que pudo preguntar y no preguntó</b>, y qué le costó ese silencio: el control remoto que sube sin darse cuenta, la mesa del asado donde ya no sigue la charla, el turno que quedó tres meses en la mesa de la entrada, el audiólogo que solo le ofreció un audífono, la frase <i>«y bueno, es la edad»</i>. <b>Ningún momento se repite.</b><br/><br/><b>El ángulo, en una línea: no es la edad, y no es tarde.</b> Los diez desarman la misma excusa y ninguno lo dice con la misma construcción.",
+  "creativos": [
+    {
+      "n": 1,
+      "publico": "Hombre 56 · sube el volumen de la tele sin darse cuenta",
+      "formato": "Réplica D4 · TALKING-HEAD · LISTICLE-SEÑALES · NUEVA",
+      "dur": "58,8 s",
+      "subs": "estáticos",
+      "hook": "Cinco señales de que lo venís tapando.",
+      "archivo": "r34-c1_talkinghead_D4-cinco-senales_hombres65"
+    },
+    {
+      "n": 2,
+      "publico": "Doctor clínico 55 · pizarrón",
+      "formato": "Réplica D3 · PIZARRA · CONDICIONAL · NUEVA",
+      "dur": "48,1 s",
+      "subs": "estáticos",
+      "hook": "El Ginkgo es el más estudiado para el pitido.",
+      "archivo": "r34-c2_pizarra_D3-siete-activos_hombres65"
+    },
+    {
+      "n": 3,
+      "publico": "Otorrino 55 · entrevista de podcast",
+      "formato": "Réplica D6 · DUALCAST autoridad · QA",
+      "dur": "46,0 s",
+      "subs": "estáticos",
+      "hook": "¿Por qué los hombres llegan tan tarde?",
+      "archivo": "r34-c3_dualcast_D6-podcast_hombres65"
+    },
+    {
+      "n": 4,
+      "publico": "Esposa 57 (voz) + su marido 60 en cámara",
+      "formato": "Réplica L4 · DUALCAST · NARRATIVA-ELIPSIS · NUEVA",
+      "dur": "38,7 s",
+      "subs": "karaoke amarillo",
+      "hook": "El turno era el martes a las diez. ¿Se puede saber por qué no fuiste?",
+      "archivo": "r34-c4_dualcast_L4-elipsis-turno_hombres65"
+    },
+    {
+      "n": 5,
+      "publico": "Hombre 54 · pitido post-covid",
+      "formato": "Réplica D5 · TALKING-HEAD testimonial · CRONOLOGICA",
+      "dur": "43,0 s",
+      "subs": "estáticos + captura de comentario",
+      "hook": "Me contagié en la primera ola y me quedó este pitido.",
+      "archivo": "r34-c5_talkinghead_D5-cronologia-covid_hombres65"
+    },
+    {
+      "n": 6,
+      "publico": "Hombre 61 · le dijeron que aprendiera a convivir",
+      "formato": "Réplica L1 · DUALCAST · OBJECION · NUEVA",
+      "dur": "33,4 s",
+      "subs": "karaoke amarillo",
+      "hook": "A mí el ventilador me sirve, no me vendas nada.",
+      "archivo": "r34-c6_dualcast_L1-ventilador_hombres65"
+    },
+    {
+      "n": 7,
+      "publico": "Hombre 57 · mecánico sin protección auditiva",
+      "formato": "Réplica L3 · TALKING-HEAD en el auto · DESPIECE · NUEVA",
+      "dur": "44,0 s",
+      "subs": "karaoke amarillo",
+      "hook": "Hace años que no puedo dormirme en silencio.",
+      "archivo": "r34-c7_talkinghead_L3-tres-cosas_hombres65"
+    },
+    {
+      "n": 8,
+      "publico": "Hombre 53 · recién ahora se anima a hablarlo",
+      "formato": "Réplica L2 · TALKING-HEAD · CONFESIONAL",
+      "dur": "36,2 s",
+      "subs": "estáticos + captura del mensaje",
+      "hook": "Me escribió un tipo de sesenta y dos y me dejó pensando todo el día.",
+      "archivo": "r34-c8_talkinghead_L2-comentario_hombres65"
+    },
+    {
+      "n": 9,
+      "publico": "Hombre 58 · décadas de ruido laboral",
+      "formato": "Réplica D2 · TALKING-HEAD unboxing · DEMOSTRATIVA",
+      "dur": "43,5 s",
+      "subs": "karaoke amarillo",
+      "hook": "Me llegó esto y lo abro con vos.",
+      "archivo": "r34-c9_unboxing_D2-taller_hombres65"
+    },
+    {
+      "n": 10,
+      "publico": "Hombre 60 jubilado + dos más, en la vereda",
+      "formato": "Réplica D1 · VOX-POP · URGENCIA",
+      "dur": "48,7 s",
+      "subs": "karaoke amarillo",
+      "hook": "¿Hace cuánto lo escuchás?",
+      "archivo": "r34-c10_voxpop_D1-urgencia_hombres65"
+    }
+  ],
+  "notas": [
+    [
+      "Los 10 están editados y entregados",
+      "Duraciones de <b>33 a 59 segundos</b>, todos en <b>FINAL CLAUDE</b>. Cinco llevan <b>karaoke amarillo</b> y cinco subtítulos estáticos; dos llevan <b>captura pegada</b> (el comentario del 5 y el mensaje directo del 8). El b-roll va de 0 a 7 inserts según el formato: la <b>pizarra del 2 no lleva ninguno porque el formato lo prohíbe</b>, y el <b>6 se pidió sin b-roll</b>."
+    ],
+    [
+      "Cinco dinámicas nuevas para la cuenta",
+      "<b>LISTICLE-SEÑALES</b> (cinco señales en primera persona, sin diagnóstico) · <b>CONDICIONAL</b> (ocho <i>«si X, necesitás Y»</i> sobre la pizarra) · <b>NARRATIVA-ELIPSIS</b> (dos escenas separadas por tres meses que nadie explica) · <b>OBJECION</b> (arranca con el escéptico y el que responde destapa lo que hace el competidor — acá el competidor no es una marca, es <b>el ventilador</b>) · <b>DESPIECE</b> (tres cosas que el ruido de fondo NO hace por vos, una por bloque).<br/><br/>Y vuelven dos bases: la <b>PIZARRA</b>, sin usar desde R29 y el mejor ROAS de la cuenta (4,61 y 4,01 en R27), y el <b>VOX-POP</b>, sin usar desde R32, que cierra con la recomendación de los tres y <b>sin CTA</b>."
+    ],
+    [
+      "Los tres dualcast no se parecen entre sí",
+      "Difieren en <b>3 de los 4 ejes</b>: el <b>3</b> es una entrevista de podcast a un profesional (consultorio · QA), el <b>6</b> es su mujer discutiéndole por el ventilador (dormitorio · objeción) y el <b>4</b> es su mujer preguntándole por el turno que no fue (recibidor · elipsis). Ninguno comparte escenario, prop ni enfoque.<br/><br/><b>El 4 se rehízo entero dos veces.</b> El original L4 era animado y se pasó a personas reales; después hubo que arreglarle la coherencia de la elipsis: las cinco preguntas de ella encadenaban con <i>«¿Y…»</i> y eso <b>suelda los cinco bloques en una sola charla</b>, así que el cambio de recibidor a cocina se leía como que la conversación se había mudado de cuarto a mitad de frase. Ahora son dos conversaciones separadas por tres meses: ella abre la segunda sin encadenar y <b>nombrando el tiempo que pasó</b>, y en el cierre ya no pregunta, afirma."
+    ],
+    [
+      "Una transición solo se ve si cambia el plano",
+      "En el <b>7</b> los siete takes salen de <b>una sola imagen</b> —mismo encuadre, mismo auto, misma luz—, así que un <i>xfade</i> entre dos de ellos mezcla dos cuadros casi idénticos y <b>no marca nada</b>. Se resolvió en dos capas: el xfade queda (le saca la dureza al jump-cut sobre el mismo plano) y encima va el <b>light-leak cálido a 1,8×</b> en el centro de esos tres cortes, así cada ítem del listicle entra con un destello.<br/><br/>En el <b>10</b> pasa lo contrario: entre rondas cambia la persona y el fondo, así que ahí el <b>dissolve se lee solo</b>. Van cuatro, uno por ronda. Y en el <b>4</b> el dissolve marca la elipsis: el recibidor de tarde se funde en la cocina de noche y ahí se entiende que pasaron tres meses."
+    ],
+    [
+      "Los subtítulos se rehicieron con dos reglas nuevas de motor",
+      "<b>Ningún cartel cruza un punto.</b> Salían cosas como <i>«ventilador anda»</i> —el final de una oración pegado al arranque de la siguiente— que se leen como una frase que no existe. Ahora si la oración cierra, el cartel termina ahí.<br/><br/>Eso destapó un segundo problema: quedaban carteles de <b>una sola palabra</b>. El pase de huérfanas los une con el vecino midiendo el <b>ancho real del renglón</b>, no caracteres, así que entran <i>«tapa el Pitido»</i> o <i>«tengo una sorpresa»</i> sin saltar a dos líneas.<br/><br/>Además se corrigieron los nombres de los activos en toda la tanda: <b>L-Teanina</b> (Whisper la parte en <i>«L»</i> + <i>«-Tanina»</i>), <b>Ginkgo Biloba</b>, <b>Fosfatidilserina</b>, <b>B12</b>, <b>Zinc</b>. Y se dejó de imprimir el ancla <b>«Corte»</b>, que se colaba al final de dos piezas."
+    ],
+    [
+      "QA — un gate en amarillo, dicho de frente",
+      "<b>Cuatro de los cinco gates en verde</b> sobre 76 bloques: léxico limpio (la dosis textual y <i>«el pitido»</i> en hook y dolor), cero oraciones calcadas hacia adentro y <b>cero contra las tandas ya entregadas</b>, estructura completa, y variedad OK — 5 bases y <b>10 dinámicas distintas, ninguna repetida</b>, sin repetir ninguna tripleta contra R33.<br/><br/><b>El gate de ritmo queda en rojo en el creativo 4</b>: 25 % de dispersión (99 a 124 fonemas) cuando el tope es 20. El motor generó el bloque del mecanismo más corto que el guión, y medido sobre el audio real ese bloque se habla un 24 % más lento que el del teléfono. <b>No es un outlier de la tanda</b> —los diez van de 26 a 90 % de dispersión real, contando los cierres— pero es el único que el gate marca, y se deja anotado en vez de tapado."
+    ],
+    [
+      "El banco de b-roll no sirve para este público",
+      "Medido sobre los 479 clips: <b>el banco se construyó para público femenino</b>. De hombres sin estrenar hay 15 clips repartidos en 3 avatares. Solo se reutiliza <b>mecanismo y producto</b> (sin personas). Falta generar b-roll propio de hombres 65+: la mesa del asado, el taller, el auto, la vereda del barrio."
+    ]
+  ]
+}

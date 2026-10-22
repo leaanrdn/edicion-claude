@@ -1,0 +1,299 @@
+{
+ "filas": [
+  {
+   "id": "B1-00-100",
+   "base": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\_base\\base_00.jpg",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B1\\z100_00.jpg",
+   "zoom": 1.0
+  },
+  {
+   "id": "B1-00-105",
+   "base": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\_base\\base_00.jpg",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B1\\z105_00.jpg",
+   "zoom": 1.05
+  },
+  {
+   "id": "B1-00-110",
+   "base": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\_base\\base_00.jpg",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B1\\z110_00.jpg",
+   "zoom": 1.1
+  },
+  {
+   "id": "B1-00-120",
+   "base": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\_base\\base_00.jpg",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B1\\z120_00.jpg",
+   "zoom": 1.2
+  },
+  {
+   "id": "B1-01-100",
+   "base": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\_base\\base_01.jpg",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B1\\z100_01.jpg",
+   "zoom": 1.0
+  },
+  {
+   "id": "B1-01-105",
+   "base": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\_base\\base_01.jpg",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B1\\z105_01.jpg",
+   "zoom": 1.05
+  },
+  {
+   "id": "B1-01-110",
+   "base": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\_base\\base_01.jpg",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B1\\z110_01.jpg",
+   "zoom": 1.1
+  },
+  {
+   "id": "B1-01-120",
+   "base": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\_base\\base_01.jpg",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B1\\z120_01.jpg",
+   "zoom": 1.2
+  },
+  {
+   "id": "B1-02-100",
+   "base": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\_base\\base_02.jpg",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B1\\z100_02.jpg",
+   "zoom": 1.0
+  },
+  {
+   "id": "B1-02-105",
+   "base": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\_base\\base_02.jpg",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B1\\z105_02.jpg",
+   "zoom": 1.05
+  },
+  {
+   "id": "B1-02-110",
+   "base": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\_base\\base_02.jpg",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B1\\z110_02.jpg",
+   "zoom": 1.1
+  },
+  {
+   "id": "B1-02-120",
+   "base": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\_base\\base_02.jpg",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B1\\z120_02.jpg",
+   "zoom": 1.2
+  },
+  {
+   "id": "B1-03-100",
+   "base": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\_base\\base_03.jpg",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B1\\z100_03.jpg",
+   "zoom": 1.0
+  },
+  {
+   "id": "B1-03-105",
+   "base": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\_base\\base_03.jpg",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B1\\z105_03.jpg",
+   "zoom": 1.05
+  },
+  {
+   "id": "B1-03-110",
+   "base": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\_base\\base_03.jpg",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B1\\z110_03.jpg",
+   "zoom": 1.1
+  },
+  {
+   "id": "B1-03-120",
+   "base": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\_base\\base_03.jpg",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B1\\z120_03.jpg",
+   "zoom": 1.2
+  },
+  {
+   "id": "B1-04-100",
+   "base": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\_base\\base_04.jpg",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B1\\z100_04.jpg",
+   "zoom": 1.0
+  },
+  {
+   "id": "B1-04-105",
+   "base": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\_base\\base_04.jpg",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B1\\z105_04.jpg",
+   "zoom": 1.05
+  },
+  {
+   "id": "B1-04-110",
+   "base": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\_base\\base_04.jpg",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B1\\z110_04.jpg",
+   "zoom": 1.1
+  },
+  {
+   "id": "B1-04-120",
+   "base": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\_base\\base_04.jpg",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B1\\z120_04.jpg",
+   "zoom": 1.2
+  },
+  {
+   "id": "B1-05-100",
+   "base": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\_base\\base_05.jpg",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B1\\z100_05.jpg",
+   "zoom": 1.0
+  },
+  {
+   "id": "B1-05-105",
+   "base": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\_base\\base_05.jpg",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B1\\z105_05.jpg",
+   "zoom": 1.05
+  },
+  {
+   "id": "B1-05-110",
+   "base": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\_base\\base_05.jpg",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B1\\z110_05.jpg",
+   "zoom": 1.1
+  },
+  {
+   "id": "B1-05-120",
+   "base": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\_base\\base_05.jpg",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B1\\z120_05.jpg",
+   "zoom": 1.2
+  },
+  {
+   "id": "B1-06-100",
+   "base": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\_base\\base_06.jpg",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B1\\z100_06.jpg",
+   "zoom": 1.0
+  },
+  {
+   "id": "B1-06-105",
+   "base": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\_base\\base_06.jpg",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B1\\z105_06.jpg",
+   "zoom": 1.05
+  },
+  {
+   "id": "B1-06-110",
+   "base": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\_base\\base_06.jpg",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B1\\z110_06.jpg",
+   "zoom": 1.1
+  },
+  {
+   "id": "B1-06-120",
+   "base": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\_base\\base_06.jpg",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B1\\z120_06.jpg",
+   "zoom": 1.2
+  },
+  {
+   "id": "B1-07-100",
+   "base": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\_base\\base_07.jpg",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B1\\z100_07.jpg",
+   "zoom": 1.0
+  },
+  {
+   "id": "B1-07-105",
+   "base": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\_base\\base_07.jpg",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B1\\z105_07.jpg",
+   "zoom": 1.05
+  },
+  {
+   "id": "B1-07-110",
+   "base": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\_base\\base_07.jpg",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B1\\z110_07.jpg",
+   "zoom": 1.1
+  },
+  {
+   "id": "B1-07-120",
+   "base": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\_base\\base_07.jpg",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B1\\z120_07.jpg",
+   "zoom": 1.2
+  },
+  {
+   "id": "B1-08-100",
+   "base": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\_base\\base_08.jpg",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B1\\z100_08.jpg",
+   "zoom": 1.0
+  },
+  {
+   "id": "B1-08-105",
+   "base": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\_base\\base_08.jpg",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B1\\z105_08.jpg",
+   "zoom": 1.05
+  },
+  {
+   "id": "B1-08-110",
+   "base": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\_base\\base_08.jpg",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B1\\z110_08.jpg",
+   "zoom": 1.1
+  },
+  {
+   "id": "B1-08-120",
+   "base": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\_base\\base_08.jpg",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B1\\z120_08.jpg",
+   "zoom": 1.2
+  },
+  {
+   "id": "B1-09-100",
+   "base": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\_base\\base_09.jpg",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B1\\z100_09.jpg",
+   "zoom": 1.0
+  },
+  {
+   "id": "B1-09-105",
+   "base": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\_base\\base_09.jpg",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B1\\z105_09.jpg",
+   "zoom": 1.05
+  },
+  {
+   "id": "B1-09-110",
+   "base": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\_base\\base_09.jpg",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B1\\z110_09.jpg",
+   "zoom": 1.1
+  },
+  {
+   "id": "B1-09-120",
+   "base": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\_base\\base_09.jpg",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B1\\z120_09.jpg",
+   "zoom": 1.2
+  },
+  {
+   "id": "B1-10-100",
+   "base": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\_base\\base_10.jpg",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B1\\z100_10.jpg",
+   "zoom": 1.0
+  },
+  {
+   "id": "B1-10-105",
+   "base": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\_base\\base_10.jpg",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B1\\z105_10.jpg",
+   "zoom": 1.05
+  },
+  {
+   "id": "B1-10-110",
+   "base": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\_base\\base_10.jpg",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B1\\z110_10.jpg",
+   "zoom": 1.1
+  },
+  {
+   "id": "B1-10-120",
+   "base": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\_base\\base_10.jpg",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B1\\z120_10.jpg",
+   "zoom": 1.2
+  },
+  {
+   "id": "B1-11-100",
+   "base": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\_base\\base_11.jpg",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B1\\z100_11.jpg",
+   "zoom": 1.0
+  },
+  {
+   "id": "B1-11-105",
+   "base": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\_base\\base_11.jpg",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B1\\z105_11.jpg",
+   "zoom": 1.05
+  },
+  {
+   "id": "B1-11-110",
+   "base": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\_base\\base_11.jpg",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B1\\z110_11.jpg",
+   "zoom": 1.1
+  },
+  {
+   "id": "B1-11-120",
+   "base": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\_base\\base_11.jpg",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B1\\z120_11.jpg",
+   "zoom": 1.2
+  }
+ ],
+ "clases": [
+  1.0,
+  1.05,
+  1.1,
+  1.2
+ ],
+ "nota": "imagen 2 = recorte central 1/z reescalado al tamaño original (zoom z)"
+}

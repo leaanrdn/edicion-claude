@@ -1,0 +1,87 @@
+{
+ "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8": {
+  "gb": 0.62,
+  "t": "2026-10-14 14:05",
+  "borrado": "2026-10-14 14:05"
+ },
+ "florence-community/Florence-2-large": {
+  "gb": 1.45,
+  "t": "2026-10-14 14:06",
+  "borrado": "2026-10-14 14:10"
+ },
+ "google/owlv2-base-patch16-ensemble": {
+  "gb": 0.58,
+  "t": "2026-10-14 14:10",
+  "borrado": "2026-10-14 14:11"
+ },
+ "google/owlv2-large-patch14-ensemble": {
+  "gb": 1.63,
+  "t": "2026-10-14 14:11",
+  "borrado": "2026-10-14 14:12"
+ },
+ "IDEA-Research/grounding-dino-tiny": {
+  "gb": 0.64,
+  "t": "2026-10-14 14:12",
+  "borrado": "2026-10-14 14:13"
+ },
+ "tiny-random/sam3": {
+  "gb": 0.01,
+  "t": "2026-10-14 14:13",
+  "borrado": "2026-10-14 14:13"
+ },
+ "Qwen/Qwen3-VL-8B-Instruct-GGUF": {
+  "gb": 5.76,
+  "t": "2026-10-14 14:45",
+  "borrado": "2026-10-14 14:54"
+ },
+ "Qwen/Qwen3-VL-4B-Instruct-GGUF": {
+  "gb": 3.1,
+  "t": "2026-10-14 14:54",
+  "borrado": "2026-10-14 14:56"
+ },
+ "ggml-org/SmolVLM2-2.2B-Instruct-GGUF": {
+  "gb": 1.85,
+  "t": "2026-10-14 14:56",
+  "borrado": "2026-10-14 14:58"
+ },
+ "ggml-org/moondream2-20250414-GGUF": {
+  "gb": 3.49,
+  "t": "2026-10-14 14:58",
+  "borrado": "2026-10-14 15:00"
+ },
+ "openbmb/MiniCPM-V-4_5-gguf": {
+  "gb": 5.7,
+  "t": "2026-10-14 14:22",
+  "borrado": "2026-10-14 14:26"
+ },
+ "ggml-org/InternVL3-8B-Instruct-GGUF": {
+  "gb": 4.98,
+  "t": "2026-10-14 14:26",
+  "borrado": "2026-10-14 14:29"
+ },
+ "allenai/Molmo2-4B": {
+  "gb": 18.09,
+  "t": "2026-10-14 15:09",
+  "borrado": "2026-10-14 15:18"
+ },
+ "allenai/Molmo2-8B": {
+  "gb": 32.28,
+  "t": "2026-10-14 15:18",
+  "borrado": "2026-10-14 15:46"
+ },
+ "Qwen/Qwen3-8B-GGUF": {
+  "gb": 4.68,
+  "t": "2026-10-14 16:00",
+  "borrado": "2026-10-14 16:03"
+ },
+ "Qwen/Qwen3-30B-A3B-GGUF": {
+  "gb": 17.28,
+  "t": "2026-10-14 16:03",
+  "borrado": "2026-10-14 16:28"
+ },
+ "unsloth/gemma-4-26B-A4B-it-GGUF": {
+  "gb": 16.9,
+  "t": "2026-10-14 16:28",
+  "borrado": "2026-10-14 16:41"
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "etapa": "B2",
+ "candidato": "raft",
+ "fecha": "2026-10-14",
+ "puntaje": 1.0,
+ "metrica": "acc dirección (izq/der/arriba/abajo/quieto)",
+ "sentido": "mayor",
+ "n": 2,
+ "detalle": {
+  "acc_por_direccion": {
+   "izq": 1.0,
+   "der": 1.0
+  },
+  "azar": 0.2
+ },
+ "info": {},
+ "s_por_fila": 0.517,
+ "segundos_total": 1.0,
+ "segundos_carga": 15.0,
+ "version": {
+  "python": "3.12.8",
+  "torch": "2.6.0+cu124",
+  "torchvision": "0.21.0+cu124"
+ },
+ "estado": "ok",
+ "comando": "python.exe scripts/analisis/bench_adaptadores.py raft B2 --n 2",
+ "vram_pico_gb": 0.77,
+ "rss_proceso_pico_gb": 0.98,
+ "filas": "raft_filas.json",
+ "gb_disco": 0.0
+}

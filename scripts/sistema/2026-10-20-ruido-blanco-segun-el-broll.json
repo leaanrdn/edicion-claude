@@ -1,0 +1,8 @@
+{"fecha": "20-10", "quien": "Leandro",
+ "cita": "hay distintos tipos de ruido blanco, intenta que coincida con el b-roll. por ejemplo si el b-roll es una tele, el ruido blanco debe ser de una tele, si el ruido blanco es de una grabación en la tele de lluvia, el ruido blanco debe ser de lluvia",
+ "reglas_archivo": "reglas/TRANSICIONES-RITMO-SONIDO.md",
+ "reglas_seccion": "## Sonido sobre el b-roll: tinnitus y ambiente (Leandro 08-10)",
+ "reglas_texto": "(20-10, Leandro — PRECISA el archivo del RUIDO BLANCO) El TIPO de ruido blanco COINCIDE con lo que se ve en el b-roll: tele (estática/nieve) → ruido de TELE · la tele mostrando una grabación de lluvia → LLUVIA · parlante/máquina de ruido blanco → ruido de máquina · ventilador → VENTILADOR · etc. Biblioteca por tipo en `SONIDOS/ruido blanco/` (un archivo por tipo). El tipo de cada clip se DECLARA en el plan/`_edicion.json` (los clips generados: lo dice su prompt); si no está declarado se deduce de la descripción del clip y, si no, `leer_frames --local` elige entre los tipos de la biblioteca; si nada lo resuelve, se avisa en el log (nunca un tipo al azar). Vale para TODO b-roll que muestre una fuente de ruido blanco, también si la voz no dice «ruido blanco» (p. ej. «la tele prendida toda la noche»).",
+ "skills": ["edicion-aroll"],
+ "skill_texto": "Ruido blanco = del TIPO que se ve en el b-roll (tele → tele · tele con lluvia → lluvia · máquina → máquina · ventilador → ventilador); biblioteca `SONIDOS/ruido blanco/` — Leandro 20-10.",
+ "recordatorio": "(20-10) Ruido blanco del TIPO que se ve en el b-roll (tele → tele, tele con lluvia → lluvia, máquina, ventilador…), también sin la palabra «ruido blanco» → reglas/TRANSICIONES-RITMO-SONIDO.md."}

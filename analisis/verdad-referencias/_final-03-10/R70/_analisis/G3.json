@@ -1,0 +1,781 @@
+{
+ "ref": "R70-G3",
+ "dur_s": 10.29,
+ "auditado_hasta_s": null,
+ "planos": [
+  {
+   "t0": 0.0,
+   "t1": 2.07,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona",
+   "orientacion": "perfil",
+   "persona": {
+    "mirada": false,
+    "postura": "sentado",
+    "orient": "perfil",
+    "sexo": "mujer",
+    "edad": "35-50",
+    "animo": "dolorida",
+    "tono": "luz natural de día",
+    "orientacion": "perfil"
+   },
+   "desc": "persona full · sentado · perfil · no mira a cámara · mujer",
+   "_hablando": true,
+   "_razon": "cambia 0.43: otro plano entero",
+   "_mov": 3.127,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 1.0,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 1.49,
+    "dif_principio_fin": 4.87,
+    "n_cuadros": 48,
+    "n_pares": 16,
+    "margen_cuadros": [
+     7,
+     7
+    ],
+    "residuo": 4.29,
+    "rho1": 0.881,
+    "rho2": 0.805,
+    "transformacion": {
+     "escala": 0.996,
+     "tx": 0.004,
+     "ty": 0.0
+    },
+    "cola": 0.033,
+    "cola2": 0.019
+   },
+   "actividad_tramos": [
+    {
+     "t0": 0.23,
+     "t1": 1.73,
+     "zona": "centro-der",
+     "energia": 1.49,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": null,
+    "motivo": "inicio del video"
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.01,
+     "brillo0": 0.3,
+     "contraste0": 1.0,
+     "mov_ke": 13
+    }
+   }
+  },
+  {
+   "t0": 2.07,
+   "t1": 4.0,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona",
+   "orientacion": "perfil",
+   "persona": {
+    "mirada": false,
+    "postura": "sentado",
+    "orient": "perfil",
+    "sexo": "hombre",
+    "edad": "35-50",
+    "animo": "dolorido",
+    "tono": "luz cálida tenue",
+    "orientacion": "perfil"
+   },
+   "desc": "persona full · sentado · perfil · no mira a cámara · hombre",
+   "_hablando": true,
+   "_razon": "cambia 0.51: otro plano entero",
+   "_mov": 4.435,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 1.0,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 2.4,
+    "dif_principio_fin": 10.26,
+    "n_cuadros": 43,
+    "n_pares": 15,
+    "margen_cuadros": [
+     7,
+     7
+    ],
+    "residuo": 9.31,
+    "rho1": 0.907,
+    "rho2": 0.899,
+    "transformacion": {
+     "escala": 1.009,
+     "tx": -0.045,
+     "ty": -0.0
+    },
+    "cola": 0.199,
+    "cola2": 0.115
+   },
+   "actividad_tramos": [
+    {
+     "t0": 2.33,
+     "t1": 3.73,
+     "zona": "centro-der",
+     "energia": 2.33,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.99,
+     "brillo0": 1.3,
+     "contraste0": 1.01,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.01,
+     "brillo0": 4.8,
+     "contraste0": 0.99,
+     "mov_ke": 7
+    }
+   }
+  },
+  {
+   "t0": 4.0,
+   "t1": 6.63,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona",
+   "orientacion": "perfil",
+   "persona": {
+    "mirada": false,
+    "postura": "sentado",
+    "orient": "perfil",
+    "sexo": "mujer",
+    "edad": "35-50",
+    "animo": "dolorida",
+    "tono": "luz cálida tenue",
+    "orientacion": "perfil"
+   },
+   "desc": "persona full · sentado · perfil · no mira a cámara · mujer",
+   "_hablando": false,
+   "_razon": "cambia 0.56: otro plano entero",
+   "_mov": 1.279,
+   "_medio_ambiguo": true,
+   "_pr_tipo": 1.0,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 0.69,
+    "dif_principio_fin": 4.73,
+    "n_cuadros": 60,
+    "n_pares": 20,
+    "margen_cuadros": [
+     9,
+     9
+    ],
+    "residuo": 5.35,
+    "rho1": 1.13,
+    "rho2": 1.13,
+    "transformacion": {
+     "escala": 1.003,
+     "tx": 0.004,
+     "ty": -0.001
+    },
+    "cola": 0.08,
+    "cola2": 0.065
+   },
+   "actividad_tramos": [
+    {
+     "t0": 4.3,
+     "t1": 6.2,
+     "zona": "centro-izq",
+     "energia": 0.79,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.97,
+     "brillo0": 1.6,
+     "contraste0": 1.02,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.01,
+     "brillo0": 1.0,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "t0": 6.63,
+   "t1": 8.0,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona",
+   "orientacion": "perfil",
+   "persona": {
+    "mirada": false,
+    "postura": "sentado",
+    "orient": "perfil",
+    "sexo": "hombre",
+    "edad": "35-50",
+    "animo": "tranquilo",
+    "tono": "luz cálida tenue",
+    "orientacion": "perfil"
+   },
+   "desc": "persona full · sentado · perfil · no mira a cámara · hombre",
+   "_hablando": false,
+   "_razon": "cambia 0.50: otro plano entero",
+   "_mov": 1.558,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 1.0,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 0.9,
+    "dif_principio_fin": 3.93,
+    "n_cuadros": 31,
+    "n_pares": 11,
+    "margen_cuadros": [
+     5,
+     5
+    ],
+    "residuo": 3.97,
+    "rho1": 1.009,
+    "rho2": 0.842,
+    "transformacion": {
+     "escala": 1.002,
+     "tx": 0.002,
+     "ty": 0.001
+    },
+    "cola": 0.037,
+    "cola2": 0.01
+   },
+   "actividad_tramos": [
+    {
+     "t0": 6.8,
+     "t1": 7.8,
+     "zona": "centro-der",
+     "energia": 0.91,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.99,
+     "brillo0": 0.6,
+     "contraste0": 1.01,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.01,
+     "brillo0": 0.5,
+     "contraste0": 0.99,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "t0": 8.0,
+   "t1": 10.285,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona",
+   "orientacion": "perfil",
+   "persona": {
+    "mirada": false,
+    "postura": "sentado",
+    "orient": "perfil",
+    "sexo": "mujer",
+    "edad": "35-50",
+    "animo": "tranquila",
+    "tono": "luz natural de día",
+    "orientacion": "perfil"
+   },
+   "desc": "persona full · sentado · perfil · no mira a cámara · mujer",
+   "_hablando": false,
+   "_razon": "cambia 0.44: otro plano entero",
+   "_mov": 1.143,
+   "_medio_ambiguo": true,
+   "_pr_tipo": 1.0,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 0.61,
+    "dif_principio_fin": 5.56,
+    "n_cuadros": 49,
+    "n_pares": 17,
+    "margen_cuadros": [
+     8,
+     8
+    ],
+    "residuo": 5.86,
+    "rho1": 1.054,
+    "rho2": 1.161,
+    "transformacion": {
+     "escala": 0.997,
+     "tx": 0.005,
+     "ty": 0.004
+    },
+    "cola": 0.084,
+    "cola2": 0.038
+   },
+   "actividad_tramos": [
+    {
+     "t0": 8.27,
+     "t1": 8.87,
+     "zona": "centro-izq",
+     "energia": 0.9,
+     "activo": true
+    },
+    {
+     "t0": 8.87,
+     "t1": 9.87,
+     "zona": "abajo-izq",
+     "energia": 0.48,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.0,
+     "brillo0": 1.6,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": null,
+    "motivo": "fin del video"
+   }
+  }
+ ],
+ "transiciones": [],
+ "cortes_falsos_scene": [],
+ "overlays": [
+  {
+   "t0": 0.0,
+   "t1": 3.75,
+   "texto": "PoV:Zumbidos constanteduranteelvuelo",
+   "caja": [
+    0.082,
+    0.243,
+    0.906,
+    0.311
+   ],
+   "h_letra": 0.0318,
+   "contraste": 245.0,
+   "_voz": 0.0,
+   "_n_obs": 8,
+   "fuente": "clasificar_texto",
+   "tipo": "cartel",
+   "estilo": {
+    "estilo": "blanco_sin_caja",
+    "color_caja": null,
+    "mayusculas": false,
+    "karaoke": false,
+    "contorno": null,
+    "color_anillo": "amarillo",
+    "posicion": {
+     "x_centro": 0.494,
+     "y_centro": 0.277
+    }
+   }
+  },
+  {
+   "t0": 3.75,
+   "t1": 7.75,
+   "texto": "Por eso siempre viajo con estos parches Tinicalm de floravance",
+   "caja": [
+    0.049,
+    0.192,
+    0.953,
+    0.258
+   ],
+   "h_letra": 0.0338,
+   "contraste": 236.0,
+   "_voz": 0.0,
+   "_n_obs": 8,
+   "fuente": "clasificar_texto",
+   "tipo": "cartel",
+   "estilo": {
+    "estilo": "blanco_contorno_sin_caja",
+    "color_caja": null,
+    "mayusculas": false,
+    "karaoke": false,
+    "contorno": 0.75,
+    "color_anillo": "naranja",
+    "posicion": {
+     "x_centro": 0.501,
+     "y_centro": 0.225
+    }
+   }
+  },
+  {
+   "t0": 3.75,
+   "t1": 7.75,
+   "texto": "Ayudan a liberar la presi6n y calmar elsistemanervioso.",
+   "caja": [
+    0.019,
+    0.51,
+    0.966,
+    0.57
+   ],
+   "h_letra": 0.0292,
+   "contraste": 233.0,
+   "_voz": 0.0,
+   "_n_obs": 8,
+   "fuente": "clasificar_texto",
+   "tipo": "cartel",
+   "estilo": {
+    "estilo": "blanco_contorno_sin_caja",
+    "color_caja": null,
+    "mayusculas": false,
+    "karaoke": false,
+    "contorno": 0.82,
+    "color_anillo": "amarillo",
+    "posicion": {
+     "x_centro": 0.492,
+     "y_centro": 0.54
+    }
+   }
+  },
+  {
+   "t0": 7.75,
+   "t1": 9.75,
+   "texto": "Pulsa el boton de mas informacion",
+   "caja": [
+    0.172,
+    0.194,
+    0.761,
+    0.267
+   ],
+   "h_letra": 0.0367,
+   "contraste": 241.0,
+   "_voz": 0.0,
+   "_n_obs": 4,
+   "fuente": "clasificar_texto",
+   "tipo": "cartel",
+   "estilo": {
+    "estilo": "blanco_sin_caja",
+    "color_caja": null,
+    "mayusculas": false,
+    "karaoke": false,
+    "contorno": null,
+    "color_anillo": "amarillo",
+    "posicion": {
+     "x_centro": 0.467,
+     "y_centro": 0.231
+    }
+   }
+  }
+ ],
+ "subtitulo": {
+  "hay": false,
+  "estilo": null,
+  "color_caja": null,
+  "mayusculas": null,
+  "karaoke": null,
+  "y_centro": null,
+  "altura_fija": null,
+  "fuente_pos": "clasificar_texto",
+  "_motivo": "sin voz real: todo texto quemado es cartel"
+ },
+ "estructura": {
+  "broll_hasta_s": 10.285034,
+  "pct_persona_sola": 0.0,
+  "tramos": [
+   {
+    "t0": 0.0,
+    "t1": 10.285,
+    "tipo": "broll"
+   }
+  ]
+ },
+ "no_determinado": [
+  "overlays de edición, flechas y círculos: sin ganador local (medición local, DUDOSO)",
+  "desc: frase derivada de las medidas, no una lectura del plano"
+ ],
+ "_meta": {
+  "modo": "sin_gemini",
+  "estilo_subtitulo": {
+   "origen": "subtitulo",
+   "n_muestras": 30,
+   "medidas": {
+    "caja_frac": 0.0,
+    "sat_frac": 0,
+    "sat_presente": 0.0,
+    "mov_x_sat": 0.0,
+    "color_consistente": false,
+    "hue_med": null,
+    "hue_sd": null,
+    "contorno_cerca_oscuro": null,
+    "n_contorno": 1,
+    "prop_mayus": 0.065,
+    "color_sat": null,
+    "color_anillo": "amarillo"
+   }
+  },
+  "gemma": 14.4,
+  "texto": {
+   "fuente": "clasificar_texto",
+   "voz": {
+    "hay": false,
+    "palabras_distintas": 0,
+    "min": 8
+   },
+   "n_carteles": 4,
+   "n_dudosos": 0,
+   "n_imagen": 0
+  },
+  "n_dudosos": 1,
+  "dudosos": [
+   "medio foto/video en zona de duda (movimiento 0,6-1,5) en 2 planos (4, 8)"
+  ],
+  "gemini": {
+   "llamadas_video": 0,
+   "llamadas_imagenes": 0
+  }
+ },
+ "overlays_eventos": [],
+ "eventos": {
+  "fps": 30.0,
+  "dur_s": 10.17,
+  "cortes": [
+   2.07,
+   4.0,
+   6.63,
+   8.0
+  ],
+  "transiciones": [],
+  "_n_cuadros": 305,
+  "_ocr_de_cache": true,
+  "_ocr_cuadros": 15,
+  "subtitulo": {
+   "hay": true,
+   "y_centro": 0.23,
+   "altura_fija": false,
+   "frac_en_sitio": 0.6,
+   "n_obs": 21,
+   "fuera_de_banda": [
+    0.277,
+    0.277,
+    0.277,
+    0.278,
+    0.278,
+    0.277
+   ],
+   "h_letra": 0.0338,
+   "mayusculas": false,
+   "y0": 0.19,
+   "y1": 0.314
+  },
+  "bandas_subtitulo": [
+   {
+    "t0": 0.0,
+    "t1": 10.17,
+    "filas": [
+     5,
+     12
+    ],
+    "y0": 0.19,
+    "y1": 0.314,
+    "n_obs": 15,
+    "textos_distintos": 3
+   }
+  ],
+  "banda_subtitulo_filas": [
+   5,
+   12
+  ],
+  "elementos": [],
+  "composiciones_parciales": [
+   {
+    "t0": 0.0,
+    "t1": 4.0,
+    "orientacion": "h",
+    "costura": 0.291,
+    "caja_cambia": [
+     0.0,
+     0.291,
+     1.0,
+     1.0
+    ],
+    "cortes": [
+     2.07
+    ],
+    "fuente": "costura_persistente",
+    "sin_aroll": true
+   },
+   {
+    "t0": 4.0,
+    "t1": 8.0,
+    "orientacion": "h",
+    "costura": 0.2,
+    "caja_cambia": [
+     0.0,
+     0.2,
+     1.0,
+     1.0
+    ],
+    "cortes": [
+     6.63
+    ],
+    "fuente": "costura_persistente",
+    "sin_aroll": true
+   }
+  ],
+  "textos": [
+   {
+    "texto": "Ayudan a liberar la presi6n y calmar elsistemanervioso.",
+    "t": 4.35,
+    "caja": [
+     0.019,
+     0.508,
+     0.968,
+     0.57
+    ],
+    "h": 0.0307,
+    "contraste": 232.0
+   },
+   {
+    "texto": "Ayudan a liberar la presiony calmar elsistemanervioso.",
+    "t": 4.58,
+    "caja": [
+     0.021,
+     0.51,
+     0.966,
+     0.57
+    ],
+    "h": 0.0292,
+    "contraste": 232.0
+   },
+   {
+    "texto": "Ayudan a liberarla presi6n y calmar elsistemanervioso.",
+    "t": 5.59,
+    "caja": [
+     0.019,
+     0.51,
+     0.966,
+     0.57
+    ],
+    "h": 0.0292,
+    "contraste": 233.0
+   },
+   {
+    "texto": "Ayudan a liberar la presi6n y calmar elsistemanervioso.",
+    "t": 6.61,
+    "caja": [
+     0.019,
+     0.51,
+     0.966,
+     0.57
+    ],
+    "h": 0.0292,
+    "contraste": 233.0
+   },
+   {
+    "texto": "Ayudan a liberar la presion y calmar el sistema nervioso.",
+    "t": 6.98,
+    "caja": [
+     0.021,
+     0.509,
+     0.968,
+     0.571
+    ],
+    "h": 0.0297,
+    "contraste": 234.0
+   },
+   {
+    "texto": "Ayudanaliberarlapresionycalmar el sistema nervioso.",
+    "t": 7.62,
+    "caja": [
+     0.022,
+     0.511,
+     0.968,
+     0.571
+    ],
+    "h": 0.0286,
+    "contraste": 236.0
+   }
+  ],
+  "_descartados": [],
+  "_lineas_ocr_dirigido": [],
+  "textos_dirigidos": [],
+  "_ocr_cuadros_elementos": 0,
+  "_ocr_cuadros_dirigidos": 0,
+  "_ocr_errores": [],
+  "_candidatos_escalon": 1,
+  "_tiempos": {
+   "decodificar_s": 0.17,
+   "pasada1_s": 0.32,
+   "ocr_subtitulo_s": 1.57,
+   "leer_cuadros_s": 0.15,
+   "elementos_s": 0.04,
+   "ocr_elementos_s": 0.0,
+   "pasada2_s": 0.21
+  },
+  "overlays": []
+ },
+ "_meta_eventos": "eventos_video.py + fusionar_eventos.py (determinista; OCR de pocos cuadros)",
+ "musica": true,
+ "_musica": {
+  "parcial": false,
+  "fraccion_con_musica": 1.0
+ }
+}

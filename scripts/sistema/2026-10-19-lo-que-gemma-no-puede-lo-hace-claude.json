@@ -1,0 +1,11 @@
+{
+ "fecha": "19-10",
+ "quien": "Leandro",
+ "cita": "lo que gemma no puede hacer que lo haga con claude. regla",
+ "reglas_archivo": "reglas/SISTEMA-Y-PROTOCOLO.md",
+ "reglas_seccion": "## Desde IMPREVISTOS (movido el 28-09)",
+ "reglas_texto": "⛔⛔ (19-10, Leandro, H39 chat 11) Cadena de la verificación VISUAL: `leer_frames.py` (Gemini; colgado → Gemma) PRIMERO; lo que Gemma NO PUEDE resolver (respuestas que se contradicen entre cuadros, «no del todo», no ve el detalle, duda si el gesto/objeto está) lo resuelve CLAUDE mirando SÓLO esos cuadros (chicos, 540 px, los mínimos). Nunca se deja una duda visual sin cerrar ni se entrega «Gemma no supo». Pisa el «Claude sólo si no hay API» para estos casos; lo que Gemma contesta claro NO se vuelve a mirar. Ej.: H39 19-10 H02-d/H07-c — Gemma dijo «no se toca la oreja» en un cuadro y «sí» en otro → Claude miró y fijó en qué segundos el gesto se ve. (Leandro 19-10: «lo que gemma no puede hacer que lo haga con claude. regla»)",
+ "skills": ["edicion-aroll"],
+ "skill_texto": "(19-10, Leandro) Verificación visual: Gemini/Gemma primero; lo que Gemma no puede resolver (se contradice, duda, no ve el detalle) lo mira CLAUDE, sólo esos cuadros. Nunca queda una duda visual abierta.",
+ "recordatorio": "Visual: Gemini/Gemma primero; lo que Gemma no puede resolver lo mira CLAUDE (sólo esos cuadros) (Leandro 19-10)."
+}

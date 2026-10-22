@@ -1,0 +1,7 @@
+{"fecha":"12-10","quien":"Leandro",
+ "cita":"no importa ese silencio. prefiero que no haya dicho silencio a que haya un corte bug · anotalo para rever mas tarde tambien",
+ "reglas_archivo":"reglas/EDICION-CORTES-Y-MOTOR.md","reglas_seccion":"## Reglas traídas del índice (2026-10-09)",
+ "reglas_texto":"(12-10, completos H26 ad1/ad3) Costura hook→CUERPO del COMPLETO (`hook_mas_cuerpo.py`): si para llegar a los 0,185 s de aire hay que rellenar con cuadros CRUDOS del final de la toma (salen sin reseñas/stickers/titular del hook → plano de 4 cuadros = «corte bug», `micro_plano`), NO se rellena: la costura va pegada con el aire que traen hook y cuerpo (Leandro: «prefiero que no haya dicho silencio a que haya un corte bug»). Default del script desde 12-10; `--relleno-crudo` vuelve al relleno viejo. B-roll estirado / split / pip compuestos siguen; si fallan, también sin relleno (no se aborta). ⏭ PARA REVER con Leandro más adelante (si el aire corto se nota: alargar la cola del hook al editarlo).",
+ "skills":["edicion-aroll"],
+ "skill_texto":"(12-10) Completo hook+CUERPO: costura SIN relleno de crudo (mejor menos silencio que un corte bug); `--relleno-crudo` lo vuelve a prender. Para rever con Leandro.",
+ "recordatorio":"Completo hook+CUERPO: costura SIN relleno de crudo (mejor menos silencio que corte bug) · `hook_mas_cuerpo.py` default · PARA REVER (12-10)."}

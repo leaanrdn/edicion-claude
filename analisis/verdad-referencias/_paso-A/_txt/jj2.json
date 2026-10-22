@@ -1,0 +1,209 @@
+{
+ "subtitulo": {
+  "hay": true,
+  "y_centro": 0.729,
+  "altura_fija": true,
+  "frac_en_sitio": 1.0,
+  "tramos": [
+   {
+    "t0": 0.15,
+    "t1": 22.75,
+    "y": 0.729
+   }
+  ],
+  "mayusculas": false,
+  "prop_mayusculas": 0.0,
+  "n_carteles": 13,
+  "h_letra": 0.0323
+ },
+ "overlays": [
+  {
+   "t0": 5.25,
+   "t1": 6.25,
+   "texto": "12Piezas",
+   "caja": [
+    0.641,
+    0.629,
+    0.777,
+    0.654
+   ],
+   "tipo": "rotulo",
+   "contraste": 107.5
+  }
+ ],
+ "texto_de_imagen": [
+  {
+   "t0": 5.25,
+   "t1": 7.75,
+   "texto": "Tinicalm",
+   "caja": [
+    0.351,
+    0.291,
+    0.746,
+    0.405
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 5.25,
+   "t1": 6.25,
+   "texto": "by Floravance",
+   "caja": [
+    0.53,
+    0.368,
+    0.784,
+    0.406
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 18.25,
+   "t1": 20.25,
+   "texto": "Tinicalm",
+   "caja": [
+    0.672,
+    0.624,
+    0.839,
+    0.657
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 20.75,
+   "t1": 22.75,
+   "texto": "Tinicalm",
+   "caja": [
+    0.149,
+    0.513,
+    0.409,
+    0.562
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 20.75,
+   "t1": 22.75,
+   "texto": "byFloravance",
+   "caja": [
+    0.277,
+    0.555,
+    0.402,
+    0.572
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 22.75,
+   "t1": 24.75,
+   "texto": "Recupera silencio",
+   "caja": [
+    0.153,
+    0.126,
+    0.884,
+    0.398
+   ],
+   "motivo": "dentro de una placa"
+  },
+  {
+   "t0": 22.75,
+   "t1": 24.75,
+   "texto": "tu",
+   "caja": [
+    0.424,
+    0.251,
+    0.525,
+    0.282
+   ],
+   "motivo": "dentro de una placa"
+  },
+  {
+   "t0": 22.75,
+   "t1": 24.75,
+   "texto": "Tinicalm",
+   "caja": [
+    0.368,
+    0.406,
+    0.63,
+    0.459
+   ],
+   "motivo": "dentro de una placa"
+  },
+  {
+   "t0": 22.75,
+   "t1": 24.75,
+   "texto": "byFloravance",
+   "caja": [
+    0.497,
+    0.448,
+    0.624,
+    0.468
+   ],
+   "motivo": "dentro de una placa"
+  },
+  {
+   "t0": 22.75,
+   "t1": 24.75,
+   "texto": "Haz clic en el boton de MAS INFORMACION",
+   "caja": [
+    0.243,
+    0.56,
+    0.783,
+    0.625
+   ],
+   "motivo": "dentro de una placa"
+  },
+  {
+   "t0": 22.75,
+   "t1": 24.75,
+   "texto": "Perdida",
+   "caja": [
+    0.48,
+    0.669,
+    0.538,
+    0.679
+   ],
+   "motivo": "dentro de una placa"
+  },
+  {
+   "t0": 22.75,
+   "t1": 24.75,
+   "texto": "Efectivo",
+   "caja": [
+    0.374,
+    0.669,
+    0.434,
+    0.68
+   ],
+   "motivo": "dentro de una placa"
+  },
+  {
+   "t0": 22.75,
+   "t1": 24.75,
+   "texto": "Garantia de30 dias Compra2unidadesy llevatelaterceragratis Envio gratis Pidelo en Floravance.com",
+   "caja": [
+    0.269,
+    0.72,
+    0.761,
+    0.894
+   ],
+   "motivo": "dentro de una placa"
+  },
+  {
+   "t0": 22.75,
+   "t1": 23.25,
+   "texto": "Envio gratis Pidelo en Floravance.com",
+   "caja": [
+    0.269,
+    0.809,
+    0.761,
+    0.894
+   ],
+   "motivo": "dentro de una placa"
+  }
+ ],
+ "_meta": {
+  "dur_s": 25.5,
+  "seg_ocr": 14.1,
+  "fps": 2.0
+ }
+}

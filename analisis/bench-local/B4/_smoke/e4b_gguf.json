@@ -1,0 +1,37 @@
+{
+ "etapa": "B4",
+ "candidato": "e4b_gguf",
+ "fecha": "2026-10-14",
+ "puntaje": 1.0,
+ "metrica": "1-CER del texto del cartel (emoji aparte)",
+ "sentido": "mayor",
+ "n": 2,
+ "detalle": {
+  "texto_sim_media": 1.0,
+  "texto_exacto": 1.0,
+  "n_texto": 2
+ },
+ "info": {
+  "motor": "llama.cpp cuda",
+  "comando": "C:\\Users\\user\\Downloads\\EdicionClaude\\tools\\llama-cuda\\llama-server.exe -m C:\\Users\\user\\.cache\\huggingface\\hub\\models--unsloth--gemma-4-E4B-it-GGUF\\snapshots\\bfc15c382204943c3a8fff0c750b94ae2364d7a3\\gemma-4-E4B-it-Q4_K_M.gguf --mmproj C:\\Users\\user\\.cache\\huggingface\\hub\\models--unsloth--gemma-4-E4B-it-GGUF\\snapshots\\bfc15c382204943c3a8fff0c750b94ae2364d7a3\\mmproj-F16.gguf -ngl 99 -c 8192 -np 1 -fa on --port 8103 --host 127.0.0.1 --no-warmup --reasoning off --image-min-tokens 280 --image-max-tokens 280",
+  "tamano_disco_gb": 5.56,
+  "segundos_carga": 9.7,
+  "vram_base_mib": 733.0,
+  "vram_pico_mib": 5664.0,
+  "vram_servidor_pico_gb": 4.82,
+  "rss_servidor_pico_gb": 3.0,
+  "ram_libre_min_gb": 0.56
+ },
+ "s_por_fila": 0.706,
+ "segundos_total": 1.4,
+ "segundos_carga": 10.7,
+ "version": {
+  "python": "3.12.8"
+ },
+ "estado": "ok",
+ "comando": "python.exe scripts/analisis/bench_adaptadores.py e4b_gguf B4 --n 2",
+ "vram_pico_gb": 4.83,
+ "rss_proceso_pico_gb": 0.05,
+ "filas": "e4b_gguf_filas.json",
+ "gb_disco": 0.0
+}

@@ -1,0 +1,20 @@
+tramo 720x1280 @ 359/12 → se procesa a 720x1280
+recorte actual reusado: 109.1 s · OK: recorte estable, persona y objeto en mano enteros
+# --rapido vs actual — analisis\_comparar-rvm\SUSC-F3\tramo.mp4
+
+| medida | valor |
+|---|---|
+| tiempo_s | 64.6 |
+| actual_s | 109.1 |
+| vram_mb | 396 |
+| ram_mb | 4490 |
+| cuadros | 180 |
+| cuadros_con_objeto | 0 |
+| tramos | [] |
+| iou_sin_objeto_medio | 99.53 |
+| iou_sin_objeto_peor | 98.52 |
+| iou_con_objeto_medio | None |
+| cubierto_alertas | [] |
+| gate_actual | OK: recorte estable, persona y objeto en mano enteros |
+| gate_rapido | OK: recorte estable, persona y objeto en mano enteros |
+| frames_cambio_cuadros_alfa | 0 |

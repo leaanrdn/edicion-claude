@@ -1,0 +1,140 @@
+{
+  "md": "guiones/R28-JUEVES/mentra-r28-jueves-12.md",
+  "out": "C:/Users/user/Downloads/R28-JUEVES-guiones.pdf",
+  "titulo": "MENTRA LABS — R28 · JUEVES",
+  "subtitulo": "Público del día: <b>personas que ya toman varios suplementos o remedios y el zumbido sigue</b>. Acumularon productos para dormir, para los nervios y para la ansiedad, y el ruido nunca se fue.<br/>12 creativos = <b>10 con público</b> (los 10 avatares del brief, uno por creativo) + <b>2 videos PIZARRÓN</b> (uno entra por el problema, otro por el ingrediente).",
+  "intro_titulo": "El ángulo que unifica la tanda",
+  "intro": "<b>No es sumar otro frasco: es que ninguno de los que ya tenés apunta al oído.</b> El villano es el criterio de ir agregando un producto por síntoma; la salida es empezar por la causa (el riego del oído interno). Eso permite hablarle a alguien que ya gastó mucho <b>sin decirle que hizo todo mal</b> — no se le pide que abandone lo que toma, se le pide que cambie por dónde empieza.<br/><br/>Los 10 con público no comparten hook, cuerpo ni CTA. Las dos autoridades (3 y 9) están separadas por escenario y por función: la doctora explica el mecanismo señalando un póster, la farmacéutica cuenta lo que ve pasar del otro lado del mostrador. Los tres de b-roll BOTIQUÍN (1, 2 y 7) usan clips distintos entre sí.",
+  "creativos": [
+    {
+      "n": 1,
+      "publico": "Mujer 62 · mesa de luz llena de frascos",
+      "formato": "UGC talking-head · confesional nocturno",
+      "dur": "—",
+      "subs": "estáticos",
+      "hook": "Seis frascos y el pitido sigue igual."
+    },
+    {
+      "n": 2,
+      "publico": "Hombre 65 · seis productos por día",
+      "formato": "UGC talking-head · hartazgo",
+      "dur": "—",
+      "subs": "estáticos",
+      "hook": "Llegué a tomar seis cosas por día."
+    },
+    {
+      "n": 3,
+      "publico": "Doctora 50 · un frasco por síntoma",
+      "formato": "Autoridad con póster (lo señala)",
+      "dur": "—",
+      "subs": "karaoke",
+      "hook": "No hace falta un frasco por síntoma."
+    },
+    {
+      "n": 4,
+      "publico": "(sin público — entra por el problema)",
+      "formato": "Faceless PIZARRÓN 1 · VO nativo Veo mujer 50",
+      "dur": "—",
+      "subs": "mv 470",
+      "hook": "Ninguna pastilla apunta al oído."
+    },
+    {
+      "n": 5,
+      "publico": "(sin público — entra por el ingrediente)",
+      "formato": "Faceless PIZARRÓN 2 · VO nativo Veo hombre 55",
+      "dur": "—",
+      "subs": "mv 470",
+      "hook": "El Ginkgo trabaja en el riego."
+    },
+    {
+      "n": 6,
+      "publico": "Mujer 58 · cansada de sumar",
+      "formato": "Dualcast · VO hombre",
+      "dur": "—",
+      "subs": "estáticos",
+      "hook": "Ya no quiero sumar otro frasco más."
+    },
+    {
+      "n": 7,
+      "publico": "Hombre 55 · el botiquín que ya no entiende",
+      "formato": "UGC talking-head · humor seco",
+      "dur": "—",
+      "subs": "karaoke",
+      "hook": "No sé para qué es cada frasco."
+    },
+    {
+      "n": 8,
+      "publico": "Empresaria 50 · algo para dormir hace 4 años",
+      "formato": "UGC talking-head · oficina",
+      "dur": "—",
+      "subs": "estáticos",
+      "hook": "Tomo algo para dormir hace cuatro años."
+    },
+    {
+      "n": 9,
+      "publico": "Farmacéutica 45 · lo ve todos los días",
+      "formato": "UGC autoridad cercana (mostrador)",
+      "dur": "—",
+      "subs": "estáticos",
+      "hook": "Acá me piden algo para el pitido."
+    },
+    {
+      "n": 10,
+      "publico": "Mujer 47 · probó cinco naturales",
+      "formato": "UGC unboxing",
+      "dur": "—",
+      "subs": "karaoke",
+      "hook": "Este es el sexto que pruebo."
+    },
+    {
+      "n": 11,
+      "publico": "Mujer 66 · un producto nuevo en cada control",
+      "formato": "UGC talking-head · emocional",
+      "dur": "—",
+      "subs": "estáticos",
+      "hook": "En cada control me agregan otro remedio."
+    },
+    {
+      "n": 12,
+      "publico": "Hombre 52 · no suma más hasta entender",
+      "formato": "Dualcast podcast · VO mujer",
+      "dur": "—",
+      "subs": "estáticos",
+      "hook": "Frené todo hasta entender por qué pita."
+    }
+  ],
+  "notas": [
+    [
+      "Hooks",
+      "Los 12 entran en ≤7 palabras <b>y dan contexto</b>: escuchando la primera frase sola ya se entiende de qué se habla. En el 10 el contexto lo aporta el paquete en la mano (unboxing) y en el 6 y el 12 la pregunta previa de la voz en off."
+    ],
+    [
+      "Fonemas",
+      "Verificados con contador rioplatense: los <b>62 bloques de cuerpo en 105-112</b>, los <b>12 de OFERTA en 44-70</b> (el CTA rompe el rango a propósito, no se rellena). En los dualcast la cuenta suma las dos voces."
+    ],
+    [
+      "CTA",
+      "Uno distinto por pieza, sutil y corto. <b>Un solo dato de oferta en toda la tanda</b> — la garantía de sesenta días, en el unboxing del 10, que es donde cae natural. Cero enumeración de plan + envío + garantía + link."
+    ],
+    [
+      "Activos",
+      "Ginkgo protagonista y ningún soporte nombrado en 11 de los 12. El único que dice una dosis es el 5, porque es el creativo del ingrediente y la pizarra la sostiene visualmente (regla del brief: sin objeto visual, no se listan)."
+    ],
+    [
+      "Pizarrones",
+      "7 clips cada uno: 4 pizarras + la primera repetida al cierre + 2 de producto. Cámara estática, la imagen ya viene dibujada (es el opening frame) y <b>Veo nunca dibuja ni escribe</b> — la mano solo señala. <b>Uno con voz de mujer y otro de hombre</b> (en R27 los dos salieron masculinos).<br/><br/><b>La pizarra es gráfica:</b> un dibujo grande tipo mapa conceptual con rótulos sueltos de una a tres palabras — nunca renglones de texto. Se entiende mirándola, sin leerla. El <b>4</b> va con <b>el estante del botiquín</b> y el <b>5</b> con <b>la canilla del riego</b>."
+    ],
+    [
+      "Dispositivos nuevos",
+      "Ninguno repite los de R27. El 4 va con <i>inventario del botiquín → tabla de dos columnas → la pila que crece → la anatomía del oído</i>; el 5 con <i>ficha del ingrediente → escalera de calibres → la llave que manda todo a otro lado → ficha de la toma</i>. Sin flechas X → Y, sin filas-pregunta, sin cápsula convergente."
+    ],
+    [
+      "B-roll",
+      "Estilo BOTIQUÍN en 1, 2 y 7 — el b-roll <b>es la acumulación</b>: frascos, blísteres, pastilleros y cajones que no cierran, contra un solo gotero. El resto sale del banco vía ledger (tope 2 por renovación, sin repetir clip entre creativos). Apoyo obligatorio en los bloques de mecanismo y último b-roll siempre producto."
+    ],
+    [
+      "Del brief",
+      "Los 10 avatares del JUEVES 30 están cubiertos uno por creativo. Correcciones del brief aplicadas: unboxing con envoltorio propio y planos de apoyo (10), activos no listados sin objeto que los sostenga, y CTA informativo en los que abren un dolor que la persona no sabía que tenía."
+    ]
+  ]
+}

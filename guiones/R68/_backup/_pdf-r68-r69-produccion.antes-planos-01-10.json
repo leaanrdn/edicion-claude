@@ -1,0 +1,1714 @@
+{
+ "out": "C:/Users/user/Downloads/MENTRA-R68-R69-PRODUCCION.pdf",
+ "pie": "EdicionClaude · Mentra Labs · R68 / R69 · doc de producción",
+ "titulo": "MENTRA — R68 / R69 · doc de producción",
+ "subtitulo": "Las <b>12 piezas con voz</b> de RENOVADA «REFERENCIAS 3» (jj1-jj6) y «REFERENCIAS 4» (f1-f6), UGC con IA, con su referencia: el frame del video original, el prompt adaptado a Mentra y <b>todos los bloques de producción</b>. Texto <b>verbatim</b> del <code>.docx</code> del cliente, en bloques de <b>8 s</b>.",
+ "resumen": [
+  [
+   "De dónde salen estos bloques",
+   "Generados con <code>armar_bloques.py</code> desde el guión —nunca a mano— y parseados de ahí para este PDF. Cortados con <code>scripts/guion/partir_10s.py --clip 8</code>: <b>cada bloque termina en punto</b> y junta todas las oraciones enteras que entren (hasta ~115 fonemas). Excepción: las oraciones del cliente que solas no entran en 8 s, partidas en su pausa natural."
+  ],
+  [
+   "Bloques de 8 s",
+   "Clip de <b>8 s</b> con el cierre actual (<code>audio sin microfono, voz no aislada.</code>), sin «Corte.». Este motor <b>estira la voz hasta llenar el clip</b>, así que el bloque que no llega a <b>112 fonemas</b> lleva un relleno <b>corto, sólo hasta el mínimo</b> (en rojo), pegado al final; se corta en edición."
+  ],
+  [
+   "Las referencias son de la COMPETENCIA",
+   "Los 13 videos son anuncios de <b>Tinicalm</b> (parche detrás de la oreja). Dan formato, encuadre y ritmo; <b>el parche, la caja y el gesto de pegarlo no pasan</b>: el producto es siempre el frasco de gotero Mentra. Fuera también: las tomas de noche (pasan a día), la chicharra en el oído (jj3), el envase dibujado en la lámina (jj6) y el activo inventado «bimposetina» (f1, f3, f6)."
+  ],
+  [
+   "Réplica declarada",
+   "Variedad, pares parecidos, largo, dosis, «riego», la lista de activos y las frases repetidas vienen del texto del cliente: van <b>declarados</b> (<code>EXCEPCIÓN DECLARADA</code> + <code>TEXTO DEL CLIENTE</code> + <code>LÉXICO DECLARADO</code>, Leandro 28-09). Los controles pasan e imprimen el motivo."
+  ],
+  [
+   "Decisiones de Leandro (28-09)",
+   "R68·c3 y R69·c2 van <b>VO sobre b-roll</b> como sus referencias · R68·c1 es <b>mujer</b>, como su referencia (texto «otorrinolaringóloga», Leandro 29-09) · R68·c2 Día 7 en la <b>cabina de su camioneta estacionada, de día</b> · «No promete eliminarlo: ayuda a reducirlo» (R69) va <b>verbatim, declarado</b>."
+  ],
+  [
+   "Aparte",
+   "El <b>slideshow de placas sin voz</b> (jj7) está en <code>guiones/R68/mentra-r68-lunes-placas.md</code>."
+  ]
+ ],
+ "tablero": {
+  "titulo": "LAS 12 PIEZAS",
+  "cols": [
+   "pieza",
+   "referencia",
+   "formato",
+   "bloques"
+  ],
+  "widths": [
+   60,
+   70,
+   280,
+   60
+  ],
+  "rows": [
+   [
+    "R68 · c1",
+    "jj1",
+    "Otorrino 52 a cámara · las 4 soluciones fallidas · frasco desde que nombra Mentra",
+    "12"
+   ],
+   [
+    "R68 · c2",
+    "jj2",
+    "VO sobre b-roll · diario en selfie MUDA (Día 0 living → Día 7 camioneta estacionada → Día 20 living) + 3D del banco",
+    "12 clips + VO"
+   ],
+   [
+    "R68 · c3",
+    "jj3",
+    "FACELESS · VO sobre acting (hombre 55) · los foros de gente resignada",
+    "13 clips + VO"
+   ],
+   [
+    "R68 · c4",
+    "jj4",
+    "FACELESS · VO sobre 3D del mecanismo sublingual",
+    "11 clips + VO"
+   ],
+   [
+    "R68 · c5",
+    "jj5",
+    "Médico 38 a cámara, un solo plano · conteo 1-5 en edición",
+    "8"
+   ],
+   [
+    "R68 · c6",
+    "jj6",
+    "Otorrino 68 a cámara · lámina «INFLAMACIÓN DEL NERVIO AUDITIVO» · flashback en video",
+    "11"
+   ],
+   [
+    "R69 · c1",
+    "f1",
+    "FACELESS · VO sobre acting (hombre 60) · los calmantes que no te llegan",
+    "12 clips + VO"
+   ],
+   [
+    "R69 · c2",
+    "f2",
+    "FACELESS · VO sobre acting · «te mentí» · carteles tipo chat en edición",
+    "12 clips + VO"
+   ],
+   [
+    "R69 · c3",
+    "f3",
+    "PIP · médica real sobre verde + fondos · placas SEMANA 1/4/8",
+    "9"
+   ],
+   [
+    "R69 · c4",
+    "f4",
+    "Testimonio SELFIE · mujer 58 · frasco desde que nombra Mentra",
+    "5"
+   ],
+   [
+    "R69 · c5",
+    "f5",
+    "AUTORIDAD ANIMADA EN LA ESQUINA · doctor 3D Pixar · bruxismo",
+    "9"
+   ],
+   [
+    "R69 · c6",
+    "f6",
+    "PIP · presentador 2D sobre verde · placas DÍA 1 / SEMANA 1-3 / DÍA 30",
+    "10"
+   ]
+  ]
+ },
+ "lectura": [
+  [
+   "Qué es un bloque",
+   "Un bloque = <b>un clip de Veo de 8 s</b>. La etiqueta lo ubica en el arco Lalanne; el relleno, cuando lo hay, va pegado al final del audioline y se corta en edición."
+  ],
+  [
+   "Qué sigue",
+   "Generar imágenes y clips. A GENERAR además del a-roll: R68·c6 el flashback (c6-FLASH), los clips de R68·c3 y c4 y los de las piezas faceless/PIP de R69. El resto del b-roll sale del banco en edición."
+  ]
+ ],
+ "videos": [
+  {
+   "n": "R68 · c1",
+   "archivo": "1 · de jj1 — Otorrino · las 4 soluciones fallidas (avatar médico)",
+   "meta": "Referencia <b>jj1</b> · clip de 8 s.",
+   "veredicto_badge": "12 CLIPS",
+   "secciones": [
+    {
+     "t": "REFERENCIA",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-r68-r69/jj1.jpg",
+     "img_w": 44,
+     "img_cap": "jj1 @ 4 s · otorrino a cámara, plano medio fijo (mujer, como en la referencia, Leandro 29-09)."
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — CONSULTORIO",
+     "cita": "ugc, iphone shot. Otorrinolaringóloga argentina 52 años, pelo castaño entrecano, camisa celeste bajo guardapolvo blanco, sentada, lapicera en la mano, consultorio de día, lámina del oído en la pared. Plano medio a la altura de los ojos. Mira a cámara. no text."
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — CONSULTORIOFRASCO · derivada",
+     "cita": "Sobre «Consultorio»: misma mujer, mismo encuadre y misma luz, ahora sostiene un frasco de gotero Mentra cerrado en la mano, a la altura del pecho. Mira a cámara."
+    },
+    {
+     "t": "ÍNDICE DE BLOQUES DE GUIÓN · 12 clips",
+     "tabla": {
+      "cols": [
+       "#",
+       "lo dice",
+       "etiqueta",
+       "duración"
+      ],
+      "widths": [
+       22,
+       100,
+       220,
+       80
+      ],
+      "rows": [
+       [
+        "1",
+        "Consultorio",
+        "HOOK 1/2",
+        "<b>≈8,7 s</b> habla<br/><font size=6 color='#888888'>116 fonemas</font>"
+       ],
+       [
+        "2",
+        "Consultorio",
+        "HOOK 2/2",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "3",
+        "Consultorio",
+        "DOLOR 1/2",
+        "<b>≈8,6 s</b> habla<br/><font size=6 color='#888888'>115 fonemas</font>"
+       ],
+       [
+        "4",
+        "Consultorio",
+        "DOLOR 2/2",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "5",
+        "Consultorio",
+        "DOLOR + SEMILLA DE CONSECUENCIA",
+        "<b>≈8,5 s</b> habla<br/><font size=6 color='#888888'>113 fonemas</font>"
+       ],
+       [
+        "6",
+        "Consultorio",
+        "SEMILLA DE CONSECUENCIA",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "7",
+        "Consultorio",
+        "PRODUCTO 1/3",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "8",
+        "Consultorio",
+        "PRODUCTO 2/3",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "9",
+        "Consultorio",
+        "PRODUCTO 3/3",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "10",
+        "Consultorio",
+        "PRUEBA SOCIAL",
+        "<b>≈8,5 s</b> habla<br/><font size=6 color='#888888'>113 fonemas</font>"
+       ],
+       [
+        "11",
+        "Consultorio",
+        "PRUEBA SOCIAL + OFERTA",
+        "<b>≈8,6 s</b> habla<br/><font size=6 color='#888888'>114 fonemas</font>"
+       ],
+       [
+        "12",
+        "Consultorio",
+        "OFERTA",
+        "<b>≈8,5 s</b> habla<br/><font size=6 color='#888888'>113 fonemas</font>"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "BLOQUES DE PRODUCCIÓN (= bloque Veo 3.1) · listos para copiar",
+     "tabla": {
+      "cols": [
+       "#",
+       "bloque completo"
+      ],
+      "widths": [
+       34,
+       460
+      ],
+      "rows": [
+       [
+        "1<br/><b>≈8,7 s</b><br/><font size=6 color='#888888'>HOOK 1/2</font>",
+        "[UGC, FEMALE, 52, ARGENTINIAN.]<br/>Audioline: \"Ginkgo en pastillas, terapia de sonido, audífonos, betahistina: vi a pacientes probar las cuatro para el zumbido en el oído, y vi a las cuatro fallar.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "2<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>HOOK 2/2</font>",
+        "[UGC, FEMALE, 52, ARGENTINIAN.]<br/>Audioline: \"Te explico por qué. Soy otorrinolaringóloga, 22 años tratando el oído. <font color='#D32F2F'><b>Esto lo tendría que saber todo el mundo. No lo tomes a la ligera.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "3<br/><b>≈8,6 s</b><br/><font size=6 color='#888888'>DOLOR 1/2</font>",
+        "[UGC, FEMALE, 52, ARGENTINIAN.]<br/>Audioline: \"Uno: el ginkgo en pastilla, que se destruye en el estómago y al oído le llega menos del 5%. <font color='#D32F2F'><b>Es una de esas cosas que conviene saber. Así es.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. At 'oído' señalar cartel de atrás. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "4<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>DOLOR 2/2</font>",
+        "[UGC, FEMALE, 52, ARGENTINIAN.]<br/>Audioline: \"Dos: la terapia de sonido, que solo tapa el ruido. Tres: los audífonos, que compensan desde afuera. <font color='#D32F2F'><b>Y te lo digo con conocimiento de causa. Te juro.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "5<br/><b>≈8,5 s</b><br/><font size=6 color='#888888'>DOLOR + SEMILLA DE CONSECUENCIA</font>",
+        "[UGC, FEMALE, 52, ARGENTINIAN.]<br/>Audioline: \"Cuatro: la betahistina, que sube la circulación pero no toca la inflamación. Las cuatro tienen algo en común: apuntan al lugar equivocado. <font color='#D32F2F'><b>Posta.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "6<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>SEMILLA DE CONSECUENCIA</font>",
+        "[UGC, FEMALE, 52, ARGENTINIAN.]<br/>Audioline: \"Y mientras el compuesto correcto no llegue a la zona, no importa cuánto gastes: el zumbido sigue igual. <font color='#D32F2F'><b>Es algo que casi nadie te explica. Es real.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "7<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>PRODUCTO 1/3</font>",
+        "[UGC, FEMALE, 52, ARGENTINIAN.]<br/>Audioline: \"Por eso dejé de recomendar solo pastillas: la clave es llevar los activos por la vía correcta. <font color='#D32F2F'><b>Eso es lo que quiero que entiendas. Es un punto clave.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "8<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>PRODUCTO 2/3</font><br/><font size=6 color='#1565C0'><b>ConsultorioFrasco</b></font>",
+        "[UGC, FEMALE, 52, ARGENTINIAN.]<br/>Audioline: \"Mentra es un gotero sublingual, las gotas entran directo a la sangre sin perderse en el estómago, con 7 activos <font color='#D32F2F'><b>Te lo cuento tal cual es.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "9<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>PRODUCTO 3/3</font><br/><font size=6 color='#1565C0'><b>ConsultorioFrasco</b></font>",
+        "[UGC, FEMALE, 52, ARGENTINIAN.]<br/>Audioline: \"ginkgo, melisa, B6, B9, B12, D3 y selenio, pensados para el riego del oído. <font color='#D32F2F'><b>Y esto le pasa a muchísima gente. Pensalo un segundo.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "10<br/><b>≈8,5 s</b><br/><font size=6 color='#888888'>PRUEBA SOCIAL</font><br/><font size=6 color='#1565C0'><b>ConsultorioFrasco</b></font>",
+        "[UGC, FEMALE, 52, ARGENTINIAN.]<br/>Audioline: \"Lo que veo es que, con el tiempo, el zumbido baja de intensidad y la gente vuelve a dormir. <font color='#D32F2F'><b>Lo digo con total tranquilidad. Escuchá bien lo que te digo.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "11<br/><b>≈8,6 s</b><br/><font size=6 color='#888888'>PRUEBA SOCIAL + OFERTA</font><br/><font size=6 color='#1565C0'><b>ConsultorioFrasco</b></font>",
+        "[UGC, FEMALE, 52, ARGENTINIAN.]<br/>Audioline: \"Más de 5.000 personas ya lo usan. 15 gotas a la mañana y 15 a la noche. <font color='#D32F2F'><b>Lo repito porque importa mucho. Y nadie te lo dice así de claro. Es así.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "12<br/><b>≈8,5 s</b><br/><font size=6 color='#888888'>OFERTA</font><br/><font size=6 color='#1565C0'><b>ConsultorioFrasco</b></font>",
+        "[UGC, FEMALE, 52, ARGENTINIAN.]<br/>Audioline: \"Con 60 días de garantía: si no notás que baja, te devolvemos el dinero. Y hoy va 2x1 con envío gratis. Enlace abajo. <font color='#D32F2F'><b>Te lo digo en serio.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ]
+      ]
+     }
+    },
+    {
+     "t": "RELLENO",
+     "texto": "Lo que va en <font color='#D32F2F'><b>rojo</b></font> es <b>relleno</b>: el motor lo dice para no estirar la voz y <b>se corta en edición</b>. No es guión: no se sube a subtítulos ni queda en el video."
+    }
+   ]
+  },
+  {
+   "n": "R68 · c2",
+   "archivo": "2 · de jj2 — Diario en 1ª persona (VO sobre b-roll)",
+   "meta": "Referencia <b>jj2</b> · VO sobre b-roll (reescrita 30-09: jj2 es 0 % habla en cuadro) · clips mudos de 3-4 s.",
+   "veredicto_badge": "12 CLIPS + VO",
+   "secciones": [
+    {
+     "t": "REFERENCIA",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-r68-r69/jj2.jpg",
+     "img_w": 44,
+     "img_cap": "jj2 @ 3 s · diario en selfie, el mismo hombre en lugares distintos según el día."
+    },
+    {
+     "t": "CLIPS MUDOS A GENERAR · 12 (Nanobanana → Veo, 3-4 s)",
+     "tabla": {
+      "cols": [
+       "clip",
+       "prompts"
+      ],
+      "widths": [
+       110,
+       384
+      ],
+      "rows": [
+       [
+        "<b>01 · el pitido en el oído (3D)</b><br/><font size=6 color='#888888'>[HOOK] «Día 0.» — <b>BANCO</b></font>",
+        "<b>DEL BANCO (no se genera):</b> 3D DIGITAL REPRESENTATION del banco: cerebro y oído interno con una onda que late (buscar por contenido en el índice local, <code>[sin usar]</code>)."
+       ],
+       [
+        "<b>02 · Día 0, cansado</b><br/><font size=6 color='#888888'>[HOOK] — imagen madre <code>Dia0</code></font>",
+        "<b>Nanobanana:</b> ugc, iphone selfie shot. Hombre argentino 42 años, pelo corto oscuro, ojeras, buzo gris con capucha, sentado en el sillón de su living de día, cansado. Primer plano, celular a la cara. Mira a cámara, boca cerrada. no text.<br/><b>Veo:</b> Static camera. He looks into the lens, tired, and slowly touches his ear. Mouth closed, he does not speak. No dialogue."
+       ],
+       [
+        "<b>03 · probé de todo</b><br/><font size=6 color='#888888'>[HOOK + DOLOR] «Ya probé de todo y nada…» — derivada <code>Dia0Suple</code></font>",
+        "<b>Nanobanana:</b> Sobre «Dia0»: mismo hombre, mismo encuadre y misma luz, levanta hacia la cámara un puñado de frascos y blísters de suplementos sin marca, gesto de fastidio. Boca cerrada. no text.<br/><b>Veo:</b> Static camera. He shows the pile of supplement bottles, then lowers his hand, annoyed. Mouth closed. No dialogue."
+       ],
+       [
+        "<b>04 · el pitido que vuelve loco (3D)</b><br/><font size=6 color='#888888'>[HOOK + DOLOR] «…con ese pitido volviéndome loco.» — <b>BANCO</b></font>",
+        "<b>DEL BANCO (no se genera):</b> 3D DIGITAL REPRESENTATION del banco: cabeza de perfil con ondas que laten saliendo del oído."
+       ],
+       [
+        "<b>05 · en el silencio</b><br/><font size=6 color='#888888'>[DOLOR + SEMILLA DE CONSECUENCIA] «En el silencio era imposible.» — derivada <code>Dia0Oido</code></font>",
+        "<b>Nanobanana:</b> Sobre «Dia0»: mismo hombre, mismo encuadre y misma luz, se tapa el oído con la mano y cierra los ojos, agobiado. Boca cerrada. no text.<br/><b>Veo:</b> Static camera. He presses his hand against his ear and closes his eyes. Mouth closed. No dialogue."
+       ],
+       [
+        "<b>06 · a un paso de resignarse</b><br/><font size=6 color='#888888'>[DOLOR + SEMILLA DE CONSECUENCIA] «Estaba a un paso de resignarme…» — derivada <code>Dia0Baja</code></font>",
+        "<b>Nanobanana:</b> Sobre «Dia0»: mismo hombre, mismo encuadre y misma luz, baja la mirada, resignado, hombros caídos. Boca cerrada. no text.<br/><b>Veo:</b> Static camera. He looks down and exhales slowly, resigned. Mouth closed. No dialogue."
+       ],
+       [
+        "<b>07 · empezó con Mentra</b><br/><font size=6 color='#888888'>[PRODUCTO 1/2] «Empecé con Mentra, un gotero sublingual…» — derivada <code>Dia0Frasco</code> (el frasco entra cuando la voz dice «Mentra»)</font>",
+        "<b>Nanobanana:</b> Sobre «Dia0»: mismo hombre, mismo encuadre y misma luz, ahora sostiene un frasco de gotero Mentra cerrado junto a la cara. Mira a cámara, boca cerrada.<br/><b>Veo:</b> Static camera. He holds the Mentra dropper bottle next to his face and looks into the lens. Mouth closed. No dialogue."
+       ],
+       [
+        "<b>08 · directo a la sangre (3D sublingual)</b><br/><font size=6 color='#888888'>[PRODUCTO 1/2] «…directo a la sangre para trabajar el riego del oído.» — <b>BANCO</b></font>",
+        "<b>DEL BANCO (no se genera):</b> 3D del banco <code>sublingual/</code> (p. ej. <code>the_drops_absorb_und_1783638239184.mp4</code>): las gotas se absorben abajo de la lengua y pasan a la sangre. La pipeta NUNCA a la boca en UGC."
+       ],
+       [
+        "<b>09 · Día 7 en la camioneta</b><br/><font size=6 color='#888888'>[PRODUCTO 2/2] — derivada <code>Dia7</code></font>",
+        "<b>Nanobanana:</b> Sobre «Dia0»: mismo hombre, ahora con chaleco reflectante, reubicado en la cabina de su camioneta estacionada, de día, volante y parabrisas detrás, frasco de gotero Mentra cerrado en la mano. Primer plano selfie, tranquilo. Mira a cámara, boca cerrada.<br/><b>Veo:</b> Static camera. He smiles calmly into the lens, the Mentra bottle in his hand. Mouth closed. No dialogue."
+       ],
+       [
+        "<b>10 · el oído se calma (3D)</b><br/><font size=6 color='#888888'>[PRUEBA SOCIAL] «Día 20: pensaba que ya no había nada que hacer…» — <b>BANCO</b></font>",
+        "<b>DEL BANCO (no se genera):</b> 3D DIGITAL REPRESENTATION del banco: las ondas del oído se apagan, luz que pasa de roja a azul (calma)."
+       ],
+       [
+        "<b>11 · Día 20, descansado</b><br/><font size=6 color='#888888'>[PRUEBA SOCIAL] «…y mirá. Como yo, más de 5.000 personas…» — derivada <code>Dia20</code></font>",
+        "<b>Nanobanana:</b> Sobre «Dia0»: mismo hombre, ahora con remera blanca, en el mismo living de día, sonriente y descansado, sostiene un frasco de gotero Mentra cerrado. Primer plano selfie. Mira a cámara, boca cerrada.<br/><b>Veo:</b> Static camera. He smiles, relaxed, and lifts the Mentra bottle slightly. Mouth closed. No dialogue."
+       ],
+       [
+        "<b>12 · el frasco</b><br/><font size=6 color='#888888'>[OFERTA] — <b>BANCO</b></font>",
+        "<b>DEL BANCO (no se genera):</b> PRODUCT real del banco: frasco de gotero Mentra en close-up llenando el cuadro (cierra la pieza)."
+       ]
+      ]
+     }
+    },
+    {
+     "t": "EL VO — una sola lectura, corrida (sin «Corte.»)",
+     "cita": "Día 0. Seis años continuos escuchando este zumbido en el oído que no se calla ni de noche. Ya probé de todo y nada. A ver si esto sirve. Manejaba todo el día con ese pitido volviéndome loco.<br/><br/>En el silencio era imposible. Estaba a un paso de resignarme, como todos los que me decían que me acostumbrara. Empecé con Mentra, un gotero sublingual: 15 gotas a la mañana y 15 a la noche, directo a la sangre para trabajar el riego del oído.<br/><br/>Día 7: esta semana se calmó, manejar por fin se siente tranquilo. Día 20: pensaba que ya no había nada que hacer… y mirá. Como yo, más de 5.000 personas ya lo usan para bajarlo.<br/><br/>15 a la mañana y 15 a la noche. 60 días de garantía y hoy 2x1 con envío gratis. Te dejo el link abajo."
+    }
+   ]
+  },
+  {
+   "n": "R68 · c3",
+   "archivo": "3 · de jj3 — «Dejá de leer foros de gente resignada» (VO sobre b-roll)",
+   "meta": "Referencia <b>jj3</b> · faceless, VO corrida.",
+   "veredicto_badge": "13 CLIPS + VO",
+   "secciones": [
+    {
+     "t": "REFERENCIA",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-r68-r69/jj3.jpg",
+     "img_w": 44,
+     "img_cap": "jj3 @ 5 s · VO sobre b-roll, corte cada ~3 s."
+    },
+    {
+     "t": "CLIPS MUDOS A GENERAR · 13 (Nanobanana → Veo, 3-4 s)",
+     "tabla": {
+      "cols": [
+       "clip",
+       "prompts"
+      ],
+      "widths": [
+       110,
+       384
+      ],
+      "rows": [
+       [
+        "<b>01 · lee el foro en el celular</b><br/><font size=6 color='#888888'>[HOOK 1/2] </font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Hombre argentino 55 años, canoso, camisa azul, sentado en el sillón del living de día, lee el celular con gesto preocupado, pantalla sin texto legible. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Static camera. He scrolls on his phone slowly, frowning. No dialogue."
+       ],
+       [
+        "<b>02 · se toma la cabeza</b><br/><font size=6 color='#888888'>[HOOK 2/2] </font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Hombre argentino 55 años, canoso, camisa azul, sentado a la mesa de la cocina de día, la cabeza entre las manos, el celular sobre la mesa. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Static camera. He rubs his forehead and sighs, discouraged. No dialogue."
+       ],
+       [
+        "<b>03 · el pitido (3D)</b><br/><font size=6 color='#888888'>[DOLOR 1/2] — <b>BANCO</b></font>",
+        "<b>DEL BANCO (no se genera):</b> 3D DIGITAL REPRESENTATION del banco: cabeza/oído con ondas que laten (buscar por contenido en el índice local, <code>[sin usar]</code>)."
+       ],
+       [
+        "<b>04 · las pastillas en la mesada</b><br/><font size=6 color='#888888'>[DOLOR 2/2] plano A</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Hombre argentino 55 años, canoso, camisa azul, de pie en la cocina de día, toma una pastilla con un vaso de agua, varios frascos de suplementos sobre la mesada. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Static camera. He swallows a pill with a sip of water. No dialogue."
+       ],
+       [
+        "<b>05 · la pastilla se destruye en el estómago (3D)</b><br/><font size=6 color='#888888'>[DOLOR 2/2] plano B — <b>BANCO</b></font>",
+        "<b>DEL BANCO (no se genera):</b> 3D DIGITAL REPRESENTATION del banco: la cápsula que se disuelve en el estómago."
+       ],
+       [
+        "<b>06 · los auriculares de ruido</b><br/><font size=6 color='#888888'>[DOLOR 2/2] plano C</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Hombre argentino 55 años, canoso, camisa azul, sentado en el sillón del living de día con auriculares grandes puestos, ojos cerrados, gesto tenso. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Static camera. He presses the headphones against his ears, still tense. No dialogue."
+       ],
+       [
+        "<b>07 · escribe con bronca</b><br/><font size=6 color='#888888'>[SEMILLA DE CONSECUENCIA] plano A</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Hombre argentino 55 años, canoso, camisa azul, sentado frente a la notebook en el escritorio de día, tipea rápido con gesto de bronca, pantalla de espaldas a cámara. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Static camera. He types fast, then stops and shakes his head. No dialogue."
+       ],
+       [
+        "<b>08 · se resigna</b><br/><font size=6 color='#888888'>[SEMILLA DE CONSECUENCIA] plano B</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Hombre argentino 55 años, canoso, camisa azul, de pie junto a la ventana del living de día, mira afuera resignado, se toca la oreja. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Static camera. He touches his ear and lowers his gaze. No dialogue."
+       ],
+       [
+        "<b>09 · la circulación al oído (3D)</b><br/><font size=6 color='#888888'>[PRODUCTO 1/3] — <b>BANCO</b></font>",
+        "<b>DEL BANCO (no se genera):</b> 3D DIGITAL REPRESENTATION del banco: microcirculación / vasos finos llegando al oído."
+       ],
+       [
+        "<b>10 · el frasco en la mano</b><br/><font size=6 color='#888888'>[PRODUCTO 2/3] </font>",
+        "<b>Nanobanana:</b> Close-up de la mano de un hombre sentado a la mesa de la cocina de día, sostiene un frasco de gotero Mentra cerrado que llena el cuadro. No mira a cámara.<br/><b>Veo:</b> Static camera. He turns the bottle slowly in his hand. No dialogue."
+       ],
+       [
+        "<b>11 · el gotero afuera</b><br/><font size=6 color='#888888'>[PRODUCTO 3/3] </font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Hombre argentino 55 años, canoso, camisa azul, de pie en la cocina de día, sostiene el gotero afuera del frasco de gotero Mentra con líquido rosa, lejos de la boca. Primer plano. No mira a cámara.<br/><b>Veo:</b> Static camera. He holds the dropper steady above the bottle, no drops falling. No dialogue."
+       ],
+       [
+        "<b>12 · tranquilo en el living</b><br/><font size=6 color='#888888'>[PRUEBA SOCIAL + OFERTA] </font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Hombre argentino 55 años, canoso, camisa azul, sentado en el sillón del living de día, lee un libro tranquilo y sonríe apenas. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Static camera. He turns a page calmly and smiles. No dialogue."
+       ],
+       [
+        "<b>13 · el frasco en primer plano</b><br/><font size=6 color='#888888'>[OFERTA] </font>",
+        "<b>Nanobanana:</b> Close-up de un frasco de gotero Mentra cerrado sobre una mesa de madera con luz de día. Nadie en cuadro.<br/><b>Veo:</b> Static camera. Soft daylight moves across the bottle. No dialogue."
+       ]
+      ]
+     }
+    },
+    {
+     "t": "EL VO — una sola lectura, corrida (sin «Corte.»)",
+     "cita": "Mirá lo que le pasa a tu pitido en el oído cuando dejás de leer a la gente resignada en los foros de tinnitus. Si pasaste noches leyendo que 'no tiene cura, que es para siempre', esto te interesa.<br/><br/>El problema de esos foros no es que mientan: es que están llenos de gente que probó las soluciones equivocadas y sacó la conclusión equivocada. Ginkgo en pastilla que se destruye en el estómago, terapia de sonido que solo tapa, audífonos carísimos… nadie estaba tratando el origen.<br/><br/>Y cada uno que fracasa lo escribe, y el que llega después lee que no hay esperanza. Así te convencen de que te resignes.<br/><br/>Pero el origen de la enorme mayoría de los casos es la mala circulación al oído y el estrés. Por eso Mentra va justo ahí: un gotero sublingual con 7 activos —ginkgo, melisa y vitaminas— que ayudan a mejorar el riego y a calmar esa hiperactividad, sin pasar por el estómago.<br/><br/>Y a diferencia de lo que leíste, a la gente le baja de a poco: más de 5.000 personas ya lo usan para bajarlo. 15 gotas a la mañana y 15 a la noche. La próxima vez que abras ese foro, que sea para contar tu propia historia. 60 días de garantía y hoy 2x1 con envío gratis. Link abajo."
+    }
+   ]
+  },
+  {
+   "n": "R68 · c4",
+   "archivo": "4 · de jj4 — «Mirá lo que le ocurre a tu oído» (mecanismo · VO sobre b-roll)",
+   "meta": "Referencia <b>jj4</b> · faceless, VO corrida.",
+   "veredicto_badge": "11 CLIPS + VO",
+   "secciones": [
+    {
+     "t": "REFERENCIA",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-r68-r69/jj4.jpg",
+     "img_w": 44,
+     "img_cap": "jj4 @ 5 s · VO sobre animación del mecanismo (el parche pasa a sublingual)."
+    },
+    {
+     "t": "CLIPS MUDOS A GENERAR · 11 (Nanobanana → Veo, 3-4 s)",
+     "tabla": {
+      "cols": [
+       "clip",
+       "prompts"
+      ],
+      "widths": [
+       110,
+       384
+      ],
+      "rows": [
+       [
+        "<b>01 · el oído recibe (3D)</b><br/><font size=6 color='#888888'>[HOOK] — <b>BANCO</b></font>",
+        "<b>DEL BANCO (no se genera):</b> 3D DIGITAL REPRESENTATION del banco: oído interno que se ilumina cuando le llega un flujo dorado (buscar por contenido en el índice local, <code>[sin usar]</code>)."
+       ],
+       [
+        "<b>02 · prueba de todo por afuera</b><br/><font size=6 color='#888888'>[DOLOR] plano A</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Mujer argentina 50 años, pelo castaño claro a los hombros, sweater verde, sentada en el borde de la cama de día, se pone un tapón en el oído, frustrada. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Static camera. She pushes the earplug in, then takes it out and sighs. No dialogue."
+       ],
+       [
+        "<b>03 · el ruido blanco</b><br/><font size=6 color='#888888'>[DOLOR] plano B</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Mujer argentina 50 años, pelo castaño claro a los hombros, sweater verde, sentada en el sillón del living de día, con auriculares puestos, se toca la sien, cansada. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Static camera. She presses her temple and closes her eyes. No dialogue."
+       ],
+       [
+        "<b>04 · el oído interno sin flujo (3D)</b><br/><font size=6 color='#888888'>[SEMILLA DE CONSECUENCIA] — <b>BANCO</b></font>",
+        "<b>DEL BANCO (no se genera):</b> 3D DIGITAL REPRESENTATION del banco: oído interno / cóclea con vasos finos apagados."
+       ],
+       [
+        "<b>05 · el frasco y el gotero</b><br/><font size=6 color='#888888'>[PRODUCTO 1/2] plano A</font>",
+        "<b>Nanobanana:</b> Close-up de una mano que sostiene el gotero afuera de un frasco de gotero Mentra, con líquido rosa, sobre una mesada de cocina con luz de día. Nadie más en cuadro.<br/><b>Veo:</b> Static camera. The hand holds the dropper steady above the bottle, no drops falling. No dialogue."
+       ],
+       [
+        "<b>06 · la gota bajo la lengua (3D)</b><br/><font size=6 color='#888888'>[PRODUCTO 1/2] plano B — <b>BANCO</b></font>",
+        "<b>DEL BANCO (no se genera):</b> 3D sublingual del banco (<code>sublingual/</code>, p. ej. <code>the_drops_absorb_und_1783638239184.mp4</code>): las gotas se absorben bajo la lengua y pasan a la sangre."
+       ],
+       [
+        "<b>07 · de la sangre al oído (3D)</b><br/><font size=6 color='#888888'>[PRODUCTO 1/2] plano C — <b>BANCO</b></font>",
+        "<b>DEL BANCO (no se genera):</b> 3D DIGITAL REPRESENTATION del banco: torrente sanguíneo que sube hacia la zona del oído."
+       ],
+       [
+        "<b>08 · la microcirculación se abre (3D)</b><br/><font size=6 color='#888888'>[PRODUCTO 2/2] — <b>BANCO</b></font>",
+        "<b>DEL BANCO (no se genera):</b> 3D DIGITAL REPRESENTATION del banco: vasos finos que se abren y se llenan de flujo alrededor del oído interno."
+       ],
+       [
+        "<b>09 · tranquila en su casa</b><br/><font size=6 color='#888888'>[PRUEBA SOCIAL] plano A</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Mujer argentina 50 años, pelo castaño claro a los hombros, sweater verde, sentada en el sillón del living de día, lee tranquila con una taza de té, sonríe. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Static camera. She sips her tea and smiles calmly. No dialogue."
+       ],
+       [
+        "<b>10 · el oído en calma (3D)</b><br/><font size=6 color='#888888'>[PRUEBA SOCIAL] plano B — <b>BANCO</b></font>",
+        "<b>DEL BANCO (no se genera):</b> 3D DIGITAL REPRESENTATION del banco: el oído con flujo parejo, ondas que se apagan."
+       ],
+       [
+        "<b>11 · el frasco en primer plano</b><br/><font size=6 color='#888888'>[OFERTA] </font>",
+        "<b>Nanobanana:</b> Close-up de un frasco de gotero Mentra cerrado sobre una mesa de madera junto a una planta, con luz de día. Nadie en cuadro.<br/><b>Veo:</b> Static camera. Soft daylight moves across the bottle. No dialogue."
+       ]
+      ]
+     }
+    },
+    {
+     "t": "EL VO — una sola lectura, corrida (sin «Corte.»)",
+     "cita": "Mirá lo que le ocurre a tu oído cuando por fin le llega lo que necesita para bajar el zumbido.<br/><br/>Porque el que convive con ese pitido probó de todo por afuera, pero nada llegó a la zona donde nace el ruido. Y esa es la clave: si el activo no llega al oído interno, el zumbido no se mueve.<br/><br/>Con Mentra, las gotas van debajo de la lengua directo a la sangre, y de ahí a la zona del oído, ayudando a abrir la microcirculación que alimenta el oído interno. 7 activos, sin pasar por el estómago.<br/><br/>Con las semanas, el zumbido empieza a pesar cada vez menos. Más de 5.000 personas ya lo usan para bajarlo.<br/><br/>15 gotas a la mañana y 15 a la noche. 60 días de garantía y hoy 2x1 con envío gratis. Tocá el botón de abajo."
+    }
+   ]
+  },
+  {
+   "n": "R68 · c5",
+   "archivo": "5 · de jj5 — «¿Cuántas contaste?» · conteo de señales (avatar médico)",
+   "meta": "Referencia <b>jj5</b> · clip de 8 s.",
+   "veredicto_badge": "8 CLIPS",
+   "secciones": [
+    {
+     "t": "REFERENCIA",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-r68-r69/jj5.jpg",
+     "img_w": 44,
+     "img_cap": "jj5 @ 10 s · un solo plano sostenido, médico a cámara."
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — MEDICO",
+     "cita": "ugc, iphone shot. Médico argentino 38 años, pelo oscuro rulado, barba corta, ambo celeste, sentado de día frente a una pared clara lisa. Plano medio corto a la altura de los ojos. Mira a cámara, calmo. no text."
+    },
+    {
+     "t": "ÍNDICE DE BLOQUES DE GUIÓN · 8 clips",
+     "tabla": {
+      "cols": [
+       "#",
+       "lo dice",
+       "etiqueta",
+       "duración"
+      ],
+      "widths": [
+       22,
+       100,
+       220,
+       80
+      ],
+      "rows": [
+       [
+        "1",
+        "Medico",
+        "HOOK",
+        "<b>≈8,9 s</b> habla<br/><font size=6 color='#888888'>118 fonemas</font>"
+       ],
+       [
+        "2",
+        "Medico",
+        "DOLOR 1/2",
+        "<b>≈8,5 s</b> habla<br/><font size=6 color='#888888'>113 fonemas</font>"
+       ],
+       [
+        "3",
+        "Medico",
+        "DOLOR 2/2",
+        "<b>≈8,5 s</b> habla<br/><font size=6 color='#888888'>113 fonemas</font>"
+       ],
+       [
+        "4",
+        "Medico",
+        "SEMILLA DE CONSECUENCIA",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "5",
+        "Medico",
+        "SEMILLA DE CONSECUENCIA + PRODUCTO",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "6",
+        "Medico",
+        "PRODUCTO",
+        "<b>≈9,4 s</b> habla<br/><font size=6 color='#888888'>125 fonemas</font>"
+       ],
+       [
+        "7",
+        "Medico",
+        "PRUEBA SOCIAL",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "8",
+        "Medico",
+        "OFERTA",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "BLOQUES DE PRODUCCIÓN (= bloque Veo 3.1) · listos para copiar",
+     "tabla": {
+      "cols": [
+       "#",
+       "bloque completo"
+      ],
+      "widths": [
+       34,
+       460
+      ],
+      "rows": [
+       [
+        "1<br/><b>≈8,9 s</b><br/><font size=6 color='#888888'>HOOK</font>",
+        "[UGC, MALE, 38, ARGENTINIAN.]<br/>Audioline: \"Uno, dos, tres, cuatro, cinco… ¿cuántas de estas señales tenés? Si son dos o más, hay un factor oculto que las conecta todas: la microcirculación de tu oído.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "2<br/><b>≈8,5 s</b><br/><font size=6 color='#888888'>DOLOR 1/2</font>",
+        "[UGC, MALE, 38, ARGENTINIAN.]<br/>Audioline: \"Y hay una señal más que no podés ver: no aparece en el espejo ni en la piel. <font color='#D32F2F'><b>Esto lo tendría que saber todo el mundo. Es algo que casi nadie te explica.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "3<br/><b>≈8,5 s</b><br/><font size=6 color='#888888'>DOLOR 2/2</font>",
+        "[UGC, MALE, 38, ARGENTINIAN.]<br/>Audioline: \"Pasa en los vasos más finos del oído interno, y la mayoría de los médicos la deja pasar. <font color='#D32F2F'><b>Es una de esas cosas que conviene saber. Es así, de verdad.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "4<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>SEMILLA DE CONSECUENCIA</font>",
+        "[UGC, MALE, 38, ARGENTINIAN.]<br/>Audioline: \"Ese bloqueo silencioso muestra qué ahogado está el nervio auditivo, no de hoy: desde hace meses. <font color='#D32F2F'><b>Y te lo digo con conocimiento de causa. De verdad.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "5<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>SEMILLA DE CONSECUENCIA + PRODUCTO</font>",
+        "[UGC, MALE, 38, ARGENTINIAN.]<br/>Audioline: \"Y muchos de los que empiezan con ese zumbido nunca lo bajan, porque atacan lo de afuera. El tema es de absorción local. <font color='#D32F2F'><b>Es importante que lo sepas.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "6<br/><b>≈9,4 s</b><br/><font size=6 color='#888888'>PRODUCTO</font>",
+        "[UGC, MALE, 38, ARGENTINIAN.]<br/>Audioline: \"Por eso Mentra es sublingual: entra directo a la sangre y ayuda a mejorar el riego en la zona del oído, con 7 activos que trabajan esa microcirculación.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "7<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>PRUEBA SOCIAL</font>",
+        "[UGC, MALE, 38, ARGENTINIAN.]<br/>Audioline: \"Cuando el problema se ataca desde ahí, el zumbido empieza a bajar. Más de 5.000 personas ya lo usan para bajarlo. <font color='#D32F2F'><b>Escuchá bien lo que te digo.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "8<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>OFERTA</font>",
+        "[UGC, MALE, 38, ARGENTINIAN.]<br/>Audioline: \"15 gotas a la mañana y 15 a la noche. 60 días de garantía y hoy 2x1 con envío gratis. Link abajo. <font color='#D32F2F'><b>Lo repito porque importa mucho.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ]
+      ]
+     }
+    },
+    {
+     "t": "RELLENO",
+     "texto": "Lo que va en <font color='#D32F2F'><b>rojo</b></font> es <b>relleno</b>: el motor lo dice para no estirar la voz y <b>se corta en edición</b>. No es guión: no se sube a subtítulos ni queda en el video."
+    }
+   ]
+  },
+  {
+   "n": "R68 · c6",
+   "archivo": "6 · de jj6 — Otorrino 40 años · «por qué nada te lo bajó» (avatar médico)",
+   "meta": "Referencia <b>jj6</b> · clip de 8 s.",
+   "veredicto_badge": "11 CLIPS",
+   "secciones": [
+    {
+     "t": "REFERENCIA",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-r68-r69/jj6.jpg",
+     "img_w": 44,
+     "img_cap": "jj6 @ 6 s · otorrino mayor con lámina del nervio auditivo detrás."
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — ESCRITORIO",
+     "cita": "ugc, iphone shot. Otorrino argentino 68 años, pelo y bigote canosos, anteojos, guardapolvo blanco, sentado tras un escritorio de madera de día, biblioteca detrás y una lámina del oído con el título INFLAMACIÓN DEL NERVIO AUDITIVO, sin comillas. Plano medio. Mira a cámara. TEXTO SIEMPRE EN ESPAÑOL."
+    },
+    {
+     "t": "ÍNDICE DE BLOQUES DE GUIÓN · 11 clips",
+     "tabla": {
+      "cols": [
+       "#",
+       "lo dice",
+       "etiqueta",
+       "duración"
+      ],
+      "widths": [
+       22,
+       100,
+       220,
+       80
+      ],
+      "rows": [
+       [
+        "1",
+        "Escritorio",
+        "HOOK 1/2",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "2",
+        "Escritorio",
+        "HOOK 2/2",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "3",
+        "Escritorio",
+        "DOLOR 1/2",
+        "<b>≈8,5 s</b> habla<br/><font size=6 color='#888888'>113 fonemas</font>"
+       ],
+       [
+        "4",
+        "Escritorio",
+        "DOLOR 2/2",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "5",
+        "Escritorio",
+        "SEMILLA DE CONSECUENCIA 1/2",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "6",
+        "Escritorio",
+        "SEMILLA DE CONSECUENCIA 2/2",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "7",
+        "Escritorio",
+        "PRODUCTO 1/2",
+        "<b>≈8,5 s</b> habla<br/><font size=6 color='#888888'>113 fonemas</font>"
+       ],
+       [
+        "8",
+        "Escritorio",
+        "PRODUCTO 2/2",
+        "<b>≈8,5 s</b> habla<br/><font size=6 color='#888888'>113 fonemas</font>"
+       ],
+       [
+        "9",
+        "Escritorio",
+        "PRUEBA SOCIAL",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "10",
+        "Escritorio",
+        "PRUEBA SOCIAL + OFERTA",
+        "<b>≈8,6 s</b> habla<br/><font size=6 color='#888888'>114 fonemas</font>"
+       ],
+       [
+        "11",
+        "Escritorio",
+        "OFERTA",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "BLOQUES DE PRODUCCIÓN (= bloque Veo 3.1) · listos para copiar",
+     "tabla": {
+      "cols": [
+       "#",
+       "bloque completo"
+      ],
+      "widths": [
+       34,
+       460
+      ],
+      "rows": [
+       [
+        "1<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>HOOK 1/2</font>",
+        "[UGC, MALE, 68, ARGENTINIAN.]<br/>Audioline: \"Mirá bien lo que le pasa a tus oídos con el zumbido. <font color='#D32F2F'><b>Esto lo tendría que saber todo el mundo. Es una de esas cosas que conviene saber. Así de simple.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "2<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>HOOK 2/2</font>",
+        "[UGC, MALE, 68, ARGENTINIAN.]<br/>Audioline: \"Soy otorrinolaringólogo, 40 años tratando el tinnitus, y el problema no es la edad ni que tengas los oídos sucios. <font color='#D32F2F'><b>Pensalo un segundo.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "3<br/><b>≈8,5 s</b><br/><font size=6 color='#888888'>DOLOR 1/2</font>",
+        "[UGC, MALE, 68, ARGENTINIAN.]<br/>Audioline: \"Seguro escuchaste a alguien decir que su médico le dijo 'aprendé a vivir con ese zumbido'. <font color='#D32F2F'><b>Y te lo digo con conocimiento de causa. Es así, de verdad.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "4<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>DOLOR 2/2</font>",
+        "[UGC, MALE, 68, ARGENTINIAN.]<br/>Audioline: \"Lo escuché cientos de veces, y sé lo que viene: años probando tratamientos que nunca llegan al origen. <font color='#D32F2F'><b>Es algo que casi nadie te explica. Tal cual.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "5<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>SEMILLA DE CONSECUENCIA 1/2</font>",
+        "[UGC, MALE, 68, ARGENTINIAN.]<br/>Audioline: \"Porque el problema casi nunca está en el oído: está en el riego que le llega. <font color='#D32F2F'><b>Eso es lo que quiero que entiendas. Y esto le pasa a muchísima gente. Así es.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "6<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>SEMILLA DE CONSECUENCIA 2/2</font>",
+        "[UGC, MALE, 68, ARGENTINIAN.]<br/>Audioline: \"Y mientras no se toque eso, el nervio sigue mandando esa señal que escuchás como pitido. <font color='#D32F2F'><b>Lo digo con total tranquilidad. Escuchá bien lo que te digo.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. At 'nervio' señalar cartel de atrás. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "7<br/><b>≈8,5 s</b><br/><font size=6 color='#888888'>PRODUCTO 1/2</font>",
+        "[UGC, MALE, 68, ARGENTINIAN.]<br/>Audioline: \"Y te explico por qué nada de lo que compraste lo movió: el ginkgo en pastilla se degrada en el estómago, el magnesio igual, las vitaminas lo mismo.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "8<br/><b>≈8,5 s</b><br/><font size=6 color='#888888'>PRODUCTO 2/2</font>",
+        "[UGC, MALE, 68, ARGENTINIAN.]<br/>Audioline: \"No es que no sirvan: es la vía equivocada. Por eso Mentra es sublingual, entra directo a la sangre, con 7 activos para el riego del oído. <font color='#D32F2F'><b>Posta.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "9<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>PRUEBA SOCIAL</font>",
+        "[UGC, MALE, 68, ARGENTINIAN.]<br/>Audioline: \"Lo que muchos reportan es que con el tiempo el pitido se vuelve más bajo, más manejable, y vuelven a dormir. <font color='#D32F2F'><b>Lo repito porque importa mucho. Te juro.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "10<br/><b>≈8,6 s</b><br/><font size=6 color='#888888'>PRUEBA SOCIAL + OFERTA</font>",
+        "[UGC, MALE, 68, ARGENTINIAN.]<br/>Audioline: \"Más de 5.000 personas ya lo usan. 15 gotas a la mañana y 15 a la noche. <font color='#D32F2F'><b>Y nadie te lo dice así de claro. Esto conviene tenerlo claro. Es así.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "11<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>OFERTA</font>",
+        "[UGC, MALE, 68, ARGENTINIAN.]<br/>Audioline: \"Con 60 días de garantía: si no notás la diferencia, te devolvemos el dinero. Y hoy va 2x1 con envío gratis. Enlace abajo. <font color='#D32F2F'><b>De verdad.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ]
+      ]
+     }
+    },
+    {
+     "t": "RELLENO",
+     "texto": "Lo que va en <font color='#D32F2F'><b>rojo</b></font> es <b>relleno</b>: el motor lo dice para no estirar la voz y <b>se corta en edición</b>. No es guión: no se sube a subtítulos ni queda en el video."
+    },
+    {
+     "t": "B-ROLL A GENERAR · 1",
+     "tabla": {
+      "cols": [
+       "plano",
+       "prompts"
+      ],
+      "widths": [
+       110,
+       384
+      ],
+      "rows": [
+       [
+        "<b>c6-FLASH</b><br/>flashback: el otorrino joven en una consulta<br/><font size=6 color='#888888'>ACTING · entra en [DOLOR 2/2]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Otorrino argentino 38 años, pelo oscuro y bigote, guardapolvo blanco, revisa con un otoscopio el oído de un paciente sentado en un consultorio de día. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Cámara fija. Él examina el oído del paciente con el otoscopio y anota algo. No habla. Sin voz.<br/><i>jj6: flashback en BLANCO Y NEGRO de una consulta (VIDEO con movimiento → se genera, nunca foto congelada). Se pasa a b/n en edición. Entra sobre «Lo escuché cientos de veces», a pantalla completa, mudo.</i>"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": "R69 · c1",
+   "archivo": "1 · de f1 — \"Tenés los calmantes más potentes y no te llegan\"",
+   "meta": "Referencia <b>f1</b> · faceless, VO corrida.",
+   "veredicto_badge": "15 CLIPS + VO",
+   "secciones": [
+    {
+     "t": "REFERENCIA",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-r68-r69/f1.jpg",
+     "img_w": 44,
+     "img_cap": "f1 @ 5 s · VO sobre b-roll de stock (acá: un solo protagonista en acting)."
+    },
+    {
+     "t": "CLIPS MUDOS A GENERAR · 15 (Nanobanana → Veo, 3-4 s)",
+     "tabla": {
+      "cols": [
+       "clip",
+       "prompts"
+      ],
+      "widths": [
+       110,
+       384
+      ],
+      "rows": [
+       [
+        "<b>01 · las plantas en la mano</b><br/><font size=6 color='#888888'>[HOOK] plano A</font>",
+        "<b>Nanobanana:</b> Close-up de dos manos que sostienen hojas de ginkgo frescas y ramitas de melisa sobre una mesa de madera, luz de día de ventana. Nadie en cuadro salvo las manos. Sin texto.<br/><b>Veo:</b> Static camera. The hands open slowly, showing the fresh leaves. No dialogue."
+       ],
+       [
+        "<b>02 · se toca el oído</b><br/><font size=6 color='#888888'>[HOOK] plano B</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Hombre argentino 60 años, pelo canoso corto, barba corta canosa, pulóver bordó, sentado en el living de día, detrás una ventana, se toca el oído con gesto molesto. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Static camera. He presses his ear and frowns. No dialogue."
+       ],
+       [
+        "<b>03 · la tele encendida para dormirse</b><br/><font size=6 color='#888888'>[DOLOR 1/2] plano A</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. El mismo hombre argentino 60 años, pulóver bordó, recostado en el sillón del living de día con la tele encendida enfrente, ojos cerrados, intenta descansar. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Static camera. He shifts on the sofa with his eyes closed, restless, the TV glowing. No dialogue."
+       ],
+       [
+        "<b>04 · asiente sin entender</b><br/><font size=6 color='#888888'>[DOLOR 1/2] plano B</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. El mismo hombre argentino 60 años, pulóver bordó, sentado a la mesa del comedor de día con dos amigos que charlan, asiente con sonrisa forzada, desconectado. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Static camera. The friends talk; he nods with a forced smile, lost. No dialogue."
+       ],
+       [
+        "<b>05 · el silencio</b><br/><font size=6 color='#888888'>[DOLOR 2/2] </font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. El mismo hombre argentino 60 años, pulóver bordó, sentado solo en el living silencioso de día, se queda quieto y se tapa un oído con la mano, agobiado. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Static camera. He freezes, then covers one ear and closes his eyes. No dialogue."
+       ],
+       [
+        "<b>06 · el nervio inflamado</b><br/><font size=6 color='#888888'>[SEMILLA DE CONSECUENCIA 1/2] — <b>DEL BANCO, no se genera</b> (3D DIGITAL REPRESENTATION: nervio auditivo inflamado / vasos con poco flujo)</font>",
+        "<b>DEL BANCO (no se genera):</b> — <b>DEL BANCO, no se genera</b> (3D DIGITAL REPRESENTATION: nervio auditivo inflamado / vasos con poco flujo)"
+       ],
+       [
+        "<b>07 · le roba el sueño</b><br/><font size=6 color='#888888'>[SEMILLA DE CONSECUENCIA 2/2] plano A</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. El mismo hombre argentino 60 años, pulóver bordó, sentado al borde de la cama de día, se frota los ojos, agotado. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Static camera. He rubs his eyes and sighs, exhausted. No dialogue."
+       ],
+       [
+        "<b>08 · pierde la concentración</b><br/><font size=6 color='#888888'>[SEMILLA DE CONSECUENCIA 2/2] plano B</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. El mismo hombre argentino 60 años, pulóver bordó, sentado frente a un libro abierto en el escritorio de día, se sostiene la cabeza sin poder leer. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Static camera. He stares at the page, then rests his head in his hand. No dialogue."
+       ],
+       [
+        "<b>09 · el frasco junto a las plantas</b><br/><font size=6 color='#888888'>[PRODUCTO 1/3] </font>",
+        "<b>Nanobanana:</b> Close-up de un frasco de gotero Mentra cerrado llenando el cuadro, rodeado de hojas de ginkgo y melisa, sobre una mesa de madera con luz de día.<br/><b>Veo:</b> Static camera. Soft daylight moves across the bottle and the leaves. No dialogue."
+       ],
+       [
+        "<b>10 · debajo de la lengua</b><br/><font size=6 color='#888888'>[PRODUCTO 2/3] plano A — <b>DEL BANCO, no se genera</b> (3D sublingual, <code>sublingual/</code>, uno sin usar: las gotas se absorben bajo la lengua)</font>",
+        "<b>DEL BANCO (no se genera):</b> plano A — <b>DEL BANCO, no se genera</b> (3D sublingual, <code>sublingual/</code>, uno sin usar: las gotas se absorben bajo la lengua)"
+       ],
+       [
+        "<b>11 · a la sangre</b><br/><font size=6 color='#888888'>[PRODUCTO 2/3] plano B — <b>DEL BANCO, no se genera</b> (3D DIGITAL REPRESENTATION: vasos con glóbulos rojos que fluyen hacia el oído)</font>",
+        "<b>DEL BANCO (no se genera):</b> plano B — <b>DEL BANCO, no se genera</b> (3D DIGITAL REPRESENTATION: vasos con glóbulos rojos que fluyen hacia el oído)"
+       ],
+       [
+        "<b>12 · se calma</b><br/><font size=6 color='#888888'>[PRODUCTO 3/3] </font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. El mismo hombre argentino 60 años, pulóver bordó, sentado junto a la ventana del living de día, cierra los ojos y respira aliviado. Primer plano. No mira a cámara. no text.<br/><b>Veo:</b> Static camera. He breathes out slowly and relaxes his shoulders. No dialogue."
+       ],
+       [
+        "<b>13 · vuelve a la charla</b><br/><font size=6 color='#888888'>[PRUEBA SOCIAL] </font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. El mismo hombre argentino 60 años, pulóver bordó, sentado de nuevo a la mesa del comedor de día con sus amigos, se ríe y participa de la charla. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Static camera. He laughs and talks with his friends. No dialogue."
+       ],
+       [
+        "<b>14 · el frasco en la mano</b><br/><font size=6 color='#888888'>[OFERTA] plano A</font>",
+        "<b>Nanobanana:</b> Close-up de las manos de un hombre mayor con pulóver bordó que sostienen un frasco de gotero Mentra cerrado llenando el cuadro, cocina de día fuera de foco atrás. Nadie en cuadro salvo las manos.<br/><b>Veo:</b> Static camera. The hands turn the bottle slightly toward the lens. No dialogue."
+       ],
+       [
+        "<b>15 · el 2x1</b><br/><font size=6 color='#888888'>[OFERTA] plano B (último plano: PRODUCT)</font>",
+        "<b>Nanobanana:</b> Close-up de dos frascos de gotero Mentra juntos llenando el cuadro, sobre una mesa de madera con luz de día.<br/><b>Veo:</b> Static camera. Soft daylight moves across the two bottles. No dialogue."
+       ]
+      ]
+     }
+    },
+    {
+     "t": "EL VO — una sola lectura, corrida (sin «Corte.»)",
+     "cita": "Los calmantes más potentes de la naturaleza para el zumbido en el oído existen en un puñado de plantas… pero seguramente no te están llegando al oído.<br/><br/>Vos lo conocés: la tele encendida para poder dormirte, las charlas donde asentís sin haber entendido nada, ese pitido que aparece justo cuando todo se queda en silencio.<br/><br/>No es la edad: son los primeros síntomas de un nervio auditivo que se inflama por falta de riego. Y si no le llega lo que necesita, te sigue robando el sueño, la concentración y las conversaciones.<br/><br/>Por eso Mentra combina esos calmantes —ginkgo, melisa y vitaminas, 7 activos— en un gotero sublingual: van debajo de la lengua, directo a la sangre, para devolverle riego a la zona y ayudar a que el zumbido se calme. No promete eliminarlo: ayuda a reducirlo.<br/><br/>Son los mismos activos que miles ya usan para calmar su zumbido: más de 5.000 personas ya lo usan para bajarlo.<br/><br/>15 gotas a la mañana y 15 a la noche. Hoy 2x1 con envío gratis y 60 días de garantía. Conseguí el tuyo antes de que se agote. Link abajo."
+    }
+   ]
+  },
+  {
+   "n": "R69 · c2",
+   "archivo": "2 · de f2 — \"Confesión: te mentí\" (giro de oferta)",
+   "meta": "Referencia <b>f2</b> · faceless, VO corrida.",
+   "veredicto_badge": "14 CLIPS + VO",
+   "secciones": [
+    {
+     "t": "REFERENCIA",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-r68-r69/f2.jpg",
+     "img_w": 44,
+     "img_cap": "f2 @ 5 s · VO sobre b-roll con carteles tipo chat (caja blanca + emoji)."
+    },
+    {
+     "t": "CLIPS MUDOS A GENERAR · 14 (Nanobanana → Veo, 3-4 s)",
+     "tabla": {
+      "cols": [
+       "clip",
+       "prompts"
+      ],
+      "widths": [
+       110,
+       384
+      ],
+      "rows": [
+       [
+        "<b>01 · el frasco sobre la mesa</b><br/><font size=6 color='#888888'>[HOOK] plano A</font>",
+        "<b>Nanobanana:</b> Close-up de un frasco de gotero Mentra cerrado llenando el cuadro, sobre una mesa de madera junto a una taza de café, luz de día de ventana.<br/><b>Veo:</b> Static camera. Soft daylight moves across the bottle. No dialogue."
+       ],
+       [
+        "<b>02 · la mujer con el zumbido</b><br/><font size=6 color='#888888'>[HOOK] plano B</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Mujer argentina 55 años, pelo rubio ceniza a los hombros, blusa verde agua, sentada en el living de día, detrás una ventana con plantas, se toca el oído seria. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Static camera. She touches her ear and looks down, worried. No dialogue."
+       ],
+       [
+        "<b>03 · el silencio de la tarde</b><br/><font size=6 color='#888888'>[HOOK + DOLOR] </font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. La misma mujer argentina 55 años, blusa verde agua, recostada tranquila en el sillón del living de día con los ojos cerrados, serena, en silencio. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Static camera. She rests with her eyes closed and a calm smile. No dialogue."
+       ],
+       [
+        "<b>04 · la niebla mental</b><br/><font size=6 color='#888888'>[DOLOR 1/2] plano A</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. La misma mujer argentina 55 años, blusa verde agua, sentada en una charla con dos amigas en la cocina de día, se queda perdida mirando la nada. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Static camera. Her friends talk; she blinks, lost in the conversation. No dialogue."
+       ],
+       [
+        "<b>05 · vuelve a seguir la charla</b><br/><font size=6 color='#888888'>[DOLOR 1/2] plano B</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. La misma mujer argentina 55 años, blusa verde agua, sentada en la cocina de día con sus dos amigas, atenta, se ríe y responde animada. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Static camera. She laughs and answers her friends, fully present. No dialogue."
+       ],
+       [
+        "<b>06 · el final del día sin tensión</b><br/><font size=6 color='#888888'>[DOLOR 2/2] </font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. La misma mujer argentina 55 años, blusa verde agua, de pie en el living de su casa de día, deja la cartera y suelta los hombros aliviada. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Static camera. She drops her bag on the chair and relaxes her shoulders. No dialogue."
+       ],
+       [
+        "<b>07 · ya se había rendido</b><br/><font size=6 color='#888888'>[SEMILLA DE CONSECUENCIA] plano A</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Un hombre argentino 70 años, pelo blanco, cárdigan marrón, sentado solo a la mesa del comedor de día, mira la ventana resignado. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Static camera. He sighs and looks out the window, resigned. No dialogue."
+       ],
+       [
+        "<b>08 · y funciona</b><br/><font size=6 color='#888888'>[SEMILLA DE CONSECUENCIA] plano B</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. El mismo hombre argentino 70 años, cárdigan marrón, sentado en el comedor de día, sonríe tranquilo y toma un mate. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Static camera. He smiles and sips his mate calmly. No dialogue."
+       ],
+       [
+        "<b>09 · debajo de la lengua</b><br/><font size=6 color='#888888'>[PRODUCTO 1/2] — <b>DEL BANCO, no se genera</b> (3D sublingual, <code>sublingual/</code>, uno sin usar)</font>",
+        "<b>DEL BANCO (no se genera):</b> — <b>DEL BANCO, no se genera</b> (3D sublingual, <code>sublingual/</code>, uno sin usar)"
+       ],
+       [
+        "<b>10 · directo a la sangre</b><br/><font size=6 color='#888888'>[PRODUCTO 2/2] — <b>DEL BANCO, no se genera</b> (3D DIGITAL REPRESENTATION: el flujo en los vasos llegando al oído — la vía por donde SÍ pasa)</font>",
+        "<b>DEL BANCO (no se genera):</b> — <b>DEL BANCO, no se genera</b> (3D DIGITAL REPRESENTATION: el flujo en los vasos llegando al oído — la vía por donde SÍ pasa)"
+       ],
+       [
+        "<b>11 · la mentira</b><br/><font size=6 color='#888888'>[PRODUCTO + PRUEBA SOCIAL] </font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. La misma mujer argentina 55 años, blusa verde agua, sentada en el living de día, se lleva la mano a la boca con cara de culpa divertida. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Static camera. She covers her mouth with a guilty, amused look. No dialogue."
+       ],
+       [
+        "<b>12 · el 2x1</b><br/><font size=6 color='#888888'>[PRUEBA SOCIAL + OFERTA] plano A</font>",
+        "<b>Nanobanana:</b> Close-up de dos frascos de gotero Mentra juntos llenando el cuadro, sobre la mesa ratona de un living de día.<br/><b>Veo:</b> Static camera. Soft daylight moves across the two bottles. No dialogue."
+       ],
+       [
+        "<b>13 · abre la caja</b><br/><font size=6 color='#888888'>[PRUEBA SOCIAL + OFERTA] plano B</font>",
+        "<b>Nanobanana:</b> Close-up de dos manos de mujer que sacan dos frascos de gotero Mentra de una caja de cartón abierta, llenando el cuadro, mesa de cocina de día. Nadie en cuadro salvo las manos.<br/><b>Veo:</b> Static camera. The hands lift the two bottles out of the box. No dialogue."
+       ],
+       [
+        "<b>14 · no esperes</b><br/><font size=6 color='#888888'>[OFERTA] (último plano: PRODUCT)</font>",
+        "<b>Nanobanana:</b> Close-up de una mano que sostiene un frasco de gotero Mentra llenando el cuadro, living de día fuera de foco atrás. Nadie en cuadro salvo la mano.<br/><b>Veo:</b> Static camera. The hand turns the bottle slightly toward the lens. No dialogue."
+       ]
+      ]
+     }
+    },
+    {
+     "t": "EL VO — una sola lectura, corrida (sin «Corte.»)",
+     "cita": "Le debo una disculpa a cada persona que probó Mentra para el zumbido en el oído. ¿Por qué? Porque les mentí en una cosa. Ya te la cuento.<br/><br/>Es verdad que ayuda a calmar ese pitido para que vuelvas a escuchar tus noches en silencio. Es verdad que despeja la niebla mental para que dejes de perder el hilo de las charlas. Es verdad que baja esa presión en el oído para llegar al final del día sin esa tensión que agota.<br/><br/>Y es verdad que funciona en gente que creía que era 'solo la edad' y ya se había rendido. Todo eso es cierto.<br/><br/>Porque son 7 activos naturales que van directo por debajo de la lengua a la sangre —no pastillas que se destruyen en el estómago, ni terapias que solo tapan el ruido, ni audífonos carísimos que lo disimulan. No promete eliminarlo: ayuda a reducirlo.<br/><br/>Pero acá está mi mentira: te dije que no ibas a encontrar mejor oferta… y no era verdad. Más de 5.000 personas ya lo usan para bajarlo.<br/><br/>Porque hoy va 2x1 con envío gratis y 60 días de garantía. Si llevabas tiempo pensándolo, no esperes: conseguí el tuyo antes de que se agote. Link abajo."
+    }
+   ]
+  },
+  {
+   "n": "R69 · c3",
+   "archivo": "3 · de f3 — Timeline 8 semanas (plantas circulatorias · PIP + placas)",
+   "meta": "Referencia <b>f3</b> · clip de 8 s.",
+   "veredicto_badge": "9 CLIPS",
+   "secciones": [
+    {
+     "t": "REFERENCIA",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-r68-r69/f3.jpg",
+     "img_w": 44,
+     "img_cap": "f3 @ 10 s · médica en PIP redondo abajo-izquierda sobre fondos que cambian."
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — MEDICAPIP",
+     "cita": "ugc, iphone shot. Médica argentina 50 años, pelo castaño oscuro recogido, bata blanca, de pie sobre fondo verde liso. Plano medio a la altura de los ojos. Mira a cámara, cálida. no text."
+    },
+    {
+     "t": "ÍNDICE DE BLOQUES DE GUIÓN · 9 clips",
+     "tabla": {
+      "cols": [
+       "#",
+       "lo dice",
+       "etiqueta",
+       "duración"
+      ],
+      "widths": [
+       22,
+       100,
+       220,
+       80
+      ],
+      "rows": [
+       [
+        "1",
+        "MedicaPip",
+        "HOOK",
+        "<b>≈8,6 s</b> habla<br/><font size=6 color='#888888'>115 fonemas</font>"
+       ],
+       [
+        "2",
+        "MedicaPip",
+        "DOLOR 1/2",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "3",
+        "MedicaPip",
+        "DOLOR 2/2",
+        "<b>≈9,2 s</b> habla<br/><font size=6 color='#888888'>123 fonemas</font>"
+       ],
+       [
+        "4",
+        "MedicaPip",
+        "SEMILLA DE CONSECUENCIA 1/2",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "5",
+        "MedicaPip",
+        "SEMILLA DE CONSECUENCIA 2/2",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "6",
+        "MedicaPip",
+        "PRODUCTO 1/2",
+        "<b>≈8,6 s</b> habla<br/><font size=6 color='#888888'>115 fonemas</font>"
+       ],
+       [
+        "7",
+        "MedicaPip",
+        "PRODUCTO 2/2",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "8",
+        "MedicaPip",
+        "PRUEBA SOCIAL",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "9",
+        "MedicaPip",
+        "OFERTA",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "BLOQUES DE PRODUCCIÓN (= bloque Veo 3.1) · listos para copiar",
+     "tabla": {
+      "cols": [
+       "#",
+       "bloque completo"
+      ],
+      "widths": [
+       34,
+       460
+      ],
+      "rows": [
+       [
+        "1<br/><b>≈8,6 s</b><br/><font size=6 color='#888888'>HOOK</font>",
+        "[UGC, FEMALE, 50, ARGENTINIAN.]<br/>Audioline: \"Esto le pasa a tu zumbido en el oído cuando le das, cada día, las plantas que trabajan la circulación. <font color='#D32F2F'><b>Esto lo tendría que saber todo el mundo. Así es.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "2<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>DOLOR 1/2</font>",
+        "[UGC, FEMALE, 50, ARGENTINIAN.]<br/>Audioline: \"Semana uno: nada visible todavía, el pitido sigue de noche. <font color='#D32F2F'><b>Es una de esas cosas que conviene saber. Y te lo digo con conocimiento de causa. Posta.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "3<br/><b>≈9,2 s</b><br/><font size=6 color='#888888'>DOLOR 2/2</font>",
+        "[UGC, FEMALE, 50, ARGENTINIAN.]<br/>Audioline: \"Pero por dentro algo cambia: el ginkgo empieza a mover años de mala circulación en la zona del nervio, y el oído recibe su primer riego real en mucho tiempo.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "4<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>SEMILLA DE CONSECUENCIA 1/2</font>",
+        "[UGC, FEMALE, 50, ARGENTINIAN.]<br/>Audioline: \"Semana cuatro: ahí lo notás. Te das cuenta de que llevás un rato sin pensar en el pitido. <font color='#D32F2F'><b>Es algo que casi nadie te explica. Te lo cuento tal cual es.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "5<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>SEMILLA DE CONSECUENCIA 2/2</font>",
+        "[UGC, FEMALE, 50, ARGENTINIAN.]<br/>Audioline: \"Más calma, menos presión, esa sensación pesada en la cabeza más liviana, y la tensión del final del día bajando. <font color='#D32F2F'><b>Mirá lo que te estoy diciendo.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "6<br/><b>≈8,6 s</b><br/><font size=6 color='#888888'>PRODUCTO 1/2</font>",
+        "[UGC, FEMALE, 50, ARGENTINIAN.]<br/>Audioline: \"Todo eso lo trabaja Mentra: un gotero sublingual con 7 activos que ayudan al riego y a calmar el nervio, entrando directo a la sangre. <font color='#D32F2F'><b>Es así.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "7<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>PRODUCTO 2/2</font>",
+        "[UGC, FEMALE, 50, ARGENTINIAN.]<br/>Audioline: \"Semana ocho: noches enteras sin pelear con el pitido; apagás la tele y te dormís sin ruido de fondo. <font color='#D32F2F'><b>Eso es lo que quiero que entiendas. Ojo con esto.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "8<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>PRUEBA SOCIAL</font>",
+        "[UGC, FEMALE, 50, ARGENTINIAN.]<br/>Audioline: \"Y esa cabeza liviana todo el día vuelve por primera vez en años. Más de 5.000 personas ya lo usan para bajarlo. <font color='#D32F2F'><b>Es importante que lo sepas.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "9<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>OFERTA</font>",
+        "[UGC, FEMALE, 50, ARGENTINIAN.]<br/>Audioline: \"Tomalo cada día: 15 gotas a la mañana y 15 a la noche. 60 días de garantía y hoy 2x1 con envío gratis. Link abajo. <font color='#D32F2F'><b>Así de simple.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ]
+      ]
+     }
+    },
+    {
+     "t": "RELLENO",
+     "texto": "Lo que va en <font color='#D32F2F'><b>rojo</b></font> es <b>relleno</b>: el motor lo dice para no estirar la voz y <b>se corta en edición</b>. No es guión: no se sube a subtítulos ni queda en el video."
+    },
+    {
+     "t": "B-ROLL A GENERAR · 3",
+     "tabla": {
+      "cols": [
+       "plano",
+       "prompts"
+      ],
+      "widths": [
+       110,
+       384
+      ],
+      "rows": [
+       [
+        "<b>c3-ACT0</b><br/>semana uno: el pitido sigue<br/><font size=6 color='#888888'>ACTING · entra en [DOLOR 1/2]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Hombre argentino 55 años, pelo entrecano, buzo azul marino, recostado en el sillón del living de día, detrás una ventana, se aprieta la oreja cansado. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Cámara fija. Él se aprieta la oreja y cierra los ojos, cansado. No habla. Sin voz.<br/><i>f3: el hombre en la cama de NOCHE → sillón de DÍA (la noche se cuenta). Fondo del PIP sobre «el pitido sigue de noche».</i>"
+       ],
+       [
+        "<b>c3-ACT1</b><br/>semana cuatro: un rato sin pensar en el pitido<br/><font size=6 color='#888888'>ACTING · entra en [SEMILLA DE CONSECUENCIA 1/2]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. El mismo hombre de c3-ACT0, sentado a la mesa de la cocina de día con un mate, lee el diario tranquilo y relajado, detrás una ventana luminosa. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Cámara fija. Él da vuelta la página y toma un sorbo de mate, relajado. No habla. Sin voz.<br/><i>Sobre «Semana cuatro: ahí lo notás».</i>"
+       ],
+       [
+        "<b>c3-ACT2</b><br/>semana ocho: apaga la tele y descansa<br/><font size=6 color='#888888'>ACTING · entra en [PRODUCTO 2/2]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. El mismo hombre de c3-ACT0, sentado en el sillón del living de día, apaga la tele con el control remoto y se acomoda en silencio, sereno. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Cámara fija. Él apaga la tele con el control, lo deja y apoya la cabeza en el respaldo, sereno. No habla. Sin voz.<br/><i>Sobre «apagás la tele y te dormís sin ruido de fondo» — DE DÍA (la noche se cuenta).</i>"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": "R69 · c4",
+   "archivo": "4 · de f4 — Testimonio corto emotivo (avatar 1ª persona)",
+   "meta": "Referencia <b>f4</b> · clip de 8 s.",
+   "veredicto_badge": "5 CLIPS",
+   "secciones": [
+    {
+     "t": "REFERENCIA",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-r68-r69/f4.jpg",
+     "img_w": 44,
+     "img_cap": "f4 @ 8 s · la mujer en selfie (4,3-13,6 s); el cold-open del hombre no va."
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — VENTANA",
+     "cita": "ugc, iphone selfie shot. Mujer argentina 58 años, pelo gris corto, cárdigan celeste, sentada junto a la ventana de su casa de día, jardín detrás. Primer plano a la altura de los ojos. Mira a cámara, emocionada. no text."
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — VENTANAFRASCO · derivada",
+     "cita": "Sobre «Ventana»: misma mujer, mismo encuadre y misma luz, ahora sostiene un frasco de gotero Mentra cerrado en la mano, junto a la cara. Mira a cámara."
+    },
+    {
+     "t": "ÍNDICE DE BLOQUES DE GUIÓN · 5 clips",
+     "tabla": {
+      "cols": [
+       "#",
+       "lo dice",
+       "etiqueta",
+       "duración"
+      ],
+      "widths": [
+       22,
+       100,
+       220,
+       80
+      ],
+      "rows": [
+       [
+        "1",
+        "Ventana",
+        "HOOK + DOLOR",
+        "<b>≈8,5 s</b> habla<br/><font size=6 color='#888888'>113 fonemas</font>"
+       ],
+       [
+        "2",
+        "Ventana",
+        "DOLOR + SEMILLA DE CONSECUENCIA",
+        "<b>≈8,5 s</b> habla<br/><font size=6 color='#888888'>113 fonemas</font>"
+       ],
+       [
+        "3",
+        "Ventana",
+        "PRODUCTO",
+        "<b>≈9,0 s</b> habla<br/><font size=6 color='#888888'>120 fonemas</font>"
+       ],
+       [
+        "4",
+        "Ventana",
+        "PRODUCTO + PRUEBA SOCIAL",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "5",
+        "Ventana",
+        "OFERTA",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "BLOQUES DE PRODUCCIÓN (= bloque Veo 3.1) · listos para copiar",
+     "tabla": {
+      "cols": [
+       "#",
+       "bloque completo"
+      ],
+      "widths": [
+       34,
+       460
+      ],
+      "rows": [
+       [
+        "1<br/><b>≈8,5 s</b><br/><font size=6 color='#888888'>HOOK + DOLOR</font>",
+        "[UGC SELFIE SHOT, FEMALE, 58, ARGENTINIAN.]<br/>Audioline: \"No pierdas la esperanza. Mi pitido en el oído parecía no tener fin. Me sentía frustrada y triste. <font color='#D32F2F'><b>Esto lo tendría que saber todo el mundo. Así es.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "2<br/><b>≈8,5 s</b><br/><font size=6 color='#888888'>DOLOR + SEMILLA DE CONSECUENCIA</font>",
+        "[UGC SELFIE SHOT, FEMALE, 58, ARGENTINIAN.]<br/>Audioline: \"Convivía con ese ruido todo el día y ya no sabía qué hacer. Estaba a punto de resignarme, como cuando te dicen que te acostumbres. <font color='#D32F2F'><b>Es así, de verdad.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "3<br/><b>≈9,0 s</b><br/><font size=6 color='#888888'>PRODUCTO</font><br/><font size=6 color='#1565C0'><b>VentanaFrasco</b></font>",
+        "[UGC SELFIE SHOT, FEMALE, 58, ARGENTINIAN.]<br/>Audioline: \"Hasta que empecé con Mentra: unas gotas debajo de la lengua, 15 a la mañana y 15 a la noche, que van directo a la sangre para trabajar el riego del oído.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "4<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>PRODUCTO + PRUEBA SOCIAL</font><br/><font size=6 color='#1565C0'><b>VentanaFrasco</b></font>",
+        "[UGC SELFIE SHOT, FEMALE, 58, ARGENTINIAN.]<br/>Audioline: \"De a poco ese zumbido me empezó a pesar menos. Y no soy la única: más de 5.000 personas ya lo usan para bajarlo. <font color='#D32F2F'><b>Mirá lo que te estoy diciendo.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "5<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>OFERTA</font><br/><font size=6 color='#1565C0'><b>VentanaFrasco</b></font>",
+        "[UGC SELFIE SHOT, FEMALE, 58, ARGENTINIAN.]<br/>Audioline: \"Si estás como estaba yo, no te resignes: hoy va 2x1 con envío gratis y 60 días de garantía. Probalo. <font color='#D32F2F'><b>Eso es lo que quiero que entiendas.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ]
+      ]
+     }
+    },
+    {
+     "t": "RELLENO",
+     "texto": "Lo que va en <font color='#D32F2F'><b>rojo</b></font> es <b>relleno</b>: el motor lo dice para no estirar la voz y <b>se corta en edición</b>. No es guión: no se sube a subtítulos ni queda en el video."
+    }
+   ]
+  },
+  {
+   "n": "R69 · c5",
+   "archivo": "5 · de f5 — Bruxismo / mandíbula (autoridad animada en la esquina)",
+   "meta": "Referencia <b>f5</b> · clip de 8 s.",
+   "veredicto_badge": "9 CLIPS",
+   "secciones": [
+    {
+     "t": "REFERENCIA",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-r68-r69/f5.jpg",
+     "img_w": 44,
+     "img_cap": "f5 @ 20 s · doctor 3D Pixar en PIP abajo-izquierda."
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — DOCTORPIXAR",
+     "cita": "3D pixar. Doctor animado de 55 años, pelo canoso corto, bata azul médica, estetoscopio al cuello, de pie sobre fondo verde liso. Plano medio a la altura del pecho. Mira a cámara. no text."
+    },
+    {
+     "t": "ÍNDICE DE BLOQUES DE GUIÓN · 9 clips",
+     "tabla": {
+      "cols": [
+       "#",
+       "lo dice",
+       "etiqueta",
+       "duración"
+      ],
+      "widths": [
+       22,
+       100,
+       220,
+       80
+      ],
+      "rows": [
+       [
+        "1",
+        "DoctorPixar",
+        "HOOK",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "2",
+        "DoctorPixar",
+        "DOLOR 1/2",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "3",
+        "DoctorPixar",
+        "DOLOR 2/2",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "4",
+        "DoctorPixar",
+        "SEMILLA DE CONSECUENCIA",
+        "<b>≈8,7 s</b> habla<br/><font size=6 color='#888888'>116 fonemas</font>"
+       ],
+       [
+        "5",
+        "DoctorPixar",
+        "PRODUCTO 1/2",
+        "<b>≈8,5 s</b> habla<br/><font size=6 color='#888888'>113 fonemas</font>"
+       ],
+       [
+        "6",
+        "DoctorPixar",
+        "PRODUCTO 2/2",
+        "<b>≈8,6 s</b> habla<br/><font size=6 color='#888888'>114 fonemas</font>"
+       ],
+       [
+        "7",
+        "DoctorPixar",
+        "PRUEBA SOCIAL",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "8",
+        "DoctorPixar",
+        "OFERTA 1/2",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "9",
+        "DoctorPixar",
+        "OFERTA 2/2",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "BLOQUES DE PRODUCCIÓN (= bloque Veo 3.1) · listos para copiar",
+     "tabla": {
+      "cols": [
+       "#",
+       "bloque completo"
+      ],
+      "widths": [
+       34,
+       460
+      ],
+      "rows": [
+       [
+        "1<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>HOOK</font>",
+        "[UGC, MALE, 55, ARGENTINIAN.]<br/>Audioline: \"El zumbido constante en el oído muchas veces no empieza en el oído: empieza en tu mandíbula. <font color='#D32F2F'><b>Esto lo tendría que saber todo el mundo. De verdad.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "2<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>DOLOR 1/2</font>",
+        "[UGC, MALE, 55, ARGENTINIAN.]<br/>Audioline: \"La mayoría culpa a los oídos y toma pastillas esperando un milagro. Pero si te pasás el día apretando los dientes por el estrés <font color='#D32F2F'><b>Ojo con esto.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "3<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>DOLOR 2/2</font>",
+        "[UGC, MALE, 55, ARGENTINIAN.]<br/>Audioline: \"bruxismo, esa tensión termina afectando la zona del nervio auditivo, que pasa justo al lado de la mandíbula. <font color='#D32F2F'><b>Eso es lo que quiero que entiendas.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "4<br/><b>≈8,7 s</b><br/><font size=6 color='#888888'>SEMILLA DE CONSECUENCIA</font>",
+        "[UGC, MALE, 55, ARGENTINIAN.]<br/>Audioline: \"Esa tensión y la falta de oxígeno en la zona es lo que alimenta el pitido. Y tapar el ruido de fondo no relaja ese nervio: por eso seguís igual. <font color='#D32F2F'><b>Así es.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "5<br/><b>≈8,5 s</b><br/><font size=6 color='#888888'>PRODUCTO 1/2</font>",
+        "[UGC, MALE, 55, ARGENTINIAN.]<br/>Audioline: \"Por eso Mentra va a la zona por otra vía: un gotero sublingual con 7 activos, a diferencia de las cápsulas que se destruyen en el estómago,\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "6<br/><b>≈8,6 s</b><br/><font size=6 color='#888888'>PRODUCTO 2/2</font>",
+        "[UGC, MALE, 55, ARGENTINIAN.]<br/>Audioline: \"que ayudan a relajar esa tensión y a mejorar el riego del oído. No promete eliminarlo: ayuda a reducirlo. <font color='#D32F2F'><b>Es una de esas cosas que conviene saber.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "7<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>PRUEBA SOCIAL</font>",
+        "[UGC, MALE, 55, ARGENTINIAN.]<br/>Audioline: \"Imaginate despertar a la mañana con el ruido mucho más bajo. Más de 5.000 personas ya lo usan para bajarlo. <font color='#D32F2F'><b>Lo repito porque importa mucho.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "8<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>OFERTA 1/2</font>",
+        "[UGC, MALE, 55, ARGENTINIAN.]<br/>Audioline: \"15 gotas a la mañana y 15 a la noche. Con 60 días de garantía: si el zumbido no baja, te devolvemos cada peso. <font color='#D32F2F'><b>Te lo cuento tal cual es.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "9<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>OFERTA 2/2</font>",
+        "[UGC, MALE, 55, ARGENTINIAN.]<br/>Audioline: \"Y hoy va 2x1 con envío gratis. Tocá el botón de abajo. <font color='#D32F2F'><b>Y te lo digo con conocimiento de causa. Es algo que casi nadie te explica. Así nomás.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ]
+      ]
+     }
+    },
+    {
+     "t": "RELLENO",
+     "texto": "Lo que va en <font color='#D32F2F'><b>rojo</b></font> es <b>relleno</b>: el motor lo dice para no estirar la voz y <b>se corta en edición</b>. No es guión: no se sube a subtítulos ni queda en el video."
+    },
+    {
+     "t": "B-ROLL A GENERAR · 3",
+     "tabla": {
+      "cols": [
+       "plano",
+       "prompts"
+      ],
+      "widths": [
+       110,
+       384
+      ],
+      "rows": [
+       [
+        "<b>c5-ACT0</b><br/>aprieta los dientes frente a la compu<br/><font size=6 color='#888888'>ACTING · entra en [DOLOR 1/2]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Mujer argentina 50 años, pelo castaño lacio a los hombros, camisa blanca, sentada frente a la computadora de día, detrás una biblioteca, aprieta la mandíbula tensa. Primer plano. No mira a cámara. no text.<br/><b>Veo:</b> Cámara fija. Ella aprieta la mandíbula y se la frota con dos dedos, tensa. No habla. Sin voz.<br/><i>f5: la mujer tocándose el cuello/mandíbula. Fondo del PIP sobre «apretando los dientes por el estrés».</i>"
+       ],
+       [
+        "<b>c5-ACT1</b><br/>se despierta descansada<br/><font size=6 color='#888888'>ACTING · entra en [PRUEBA SOCIAL]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. La misma mujer de c5-ACT0, con pijama celeste, sentada en su cama a la mañana, luz de sol por la ventana, se estira sonriente y descansada. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Cámara fija. Ella se estira con los brazos arriba y sonríe, descansada. No habla. Sin voz.<br/><i>Sobre «Imaginate despertar a la mañana con el ruido mucho más bajo». Mañana, de día.</i>"
+       ],
+       [
+        "<b>c5-RX</b><br/>radiografía mandíbula-oído<br/><font size=6 color='#888888'>3D DIGITAL · entra en [DOLOR 2/2]</font>",
+        "<b>Nanobanana:</b> Primer plano. Render 3D médico vertical 9:16 de un cráneo de perfil tipo radiografía azul, con la articulación de la mandíbula y el oído resaltados en rojo, unidos por un nervio brillante. Fondo oscuro liso. Nadie en cuadro. Sin texto.<br/><b>Veo:</b> Slow push-in while the red jaw joint pulses and the glow travels along the nerve to the ear. No text, no dialogue.<br/><i>f5: la radiografía de cráneo con la zona roja. Sobre «la zona del nervio auditivo, que pasa justo al lado de la mandíbula».</i>"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": "R69 · c6",
+   "archivo": "6 · de f6 — Timeline 30 días, activo por activo (presentador 2D en PIP + placas)",
+   "meta": "Referencia <b>f6</b> · clip de 8 s.",
+   "veredicto_badge": "10 CLIPS",
+   "secciones": [
+    {
+     "t": "REFERENCIA",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-r68-r69/f6.jpg",
+     "img_w": 44,
+     "img_cap": "f6 @ 15 s · presentador ilustrado 2D en PIP chico sobre 3D."
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — PRESENTADOR2D",
+     "cita": "Ilustración 2D plana. Médico dibujado de 50 años, trazo simple, pelo castaño corto, bata blanca, de pie sobre fondo verde liso. Plano medio a la altura del pecho. Mira a cámara, sonriente. no text."
+    },
+    {
+     "t": "ÍNDICE DE BLOQUES DE GUIÓN · 10 clips",
+     "tabla": {
+      "cols": [
+       "#",
+       "lo dice",
+       "etiqueta",
+       "duración"
+      ],
+      "widths": [
+       22,
+       100,
+       220,
+       80
+      ],
+      "rows": [
+       [
+        "1",
+        "Presentador2D",
+        "HOOK",
+        "<b>≈8,5 s</b> habla<br/><font size=6 color='#888888'>113 fonemas</font>"
+       ],
+       [
+        "2",
+        "Presentador2D",
+        "DOLOR 1/2",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "3",
+        "Presentador2D",
+        "DOLOR 2/2",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "4",
+        "Presentador2D",
+        "SEMILLA DE CONSECUENCIA 1/2",
+        "<b>≈8,5 s</b> habla<br/><font size=6 color='#888888'>113 fonemas</font>"
+       ],
+       [
+        "5",
+        "Presentador2D",
+        "SEMILLA DE CONSECUENCIA 2/2",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "6",
+        "Presentador2D",
+        "PRODUCTO 1/2",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "7",
+        "Presentador2D",
+        "PRODUCTO 2/2",
+        "<b>≈8,7 s</b> habla<br/><font size=6 color='#888888'>116 fonemas</font>"
+       ],
+       [
+        "8",
+        "Presentador2D",
+        "PRODUCTO + PRUEBA SOCIAL",
+        "<b>≈8,6 s</b> habla<br/><font size=6 color='#888888'>114 fonemas</font>"
+       ],
+       [
+        "9",
+        "Presentador2D",
+        "PRUEBA SOCIAL",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "10",
+        "Presentador2D",
+        "OFERTA",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "BLOQUES DE PRODUCCIÓN (= bloque Veo 3.1) · listos para copiar",
+     "tabla": {
+      "cols": [
+       "#",
+       "bloque completo"
+      ],
+      "widths": [
+       34,
+       460
+      ],
+      "rows": [
+       [
+        "1<br/><b>≈8,5 s</b><br/><font size=6 color='#888888'>HOOK</font>",
+        "[UGC, MALE, 50, ARGENTINIAN.]<br/>Audioline: \"Esto es lo que le pasa al zumbido en el oído de una persona que lo trabaja todos los días durante 30 días. <font color='#D32F2F'><b>Es algo que casi nadie te explica.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "2<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>DOLOR 1/2</font>",
+        "[UGC, MALE, 50, ARGENTINIAN.]<br/>Audioline: \"Desde el primer día, el oído empieza a recibir el descanso que le faltaba: <font color='#D32F2F'><b>Esto lo tendría que saber todo el mundo. Mirá lo que te estoy diciendo.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "3<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>DOLOR 2/2</font>",
+        "[UGC, MALE, 50, ARGENTINIAN.]<br/>Audioline: \"el ginkgo reactiva la circulación de la zona y baja la tensión, y se levanta con más energía. <font color='#D32F2F'><b>Es una de esas cosas que conviene saber. Tal cual.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "4<br/><b>≈8,5 s</b><br/><font size=6 color='#888888'>SEMILLA DE CONSECUENCIA 1/2</font>",
+        "[UGC, MALE, 50, ARGENTINIAN.]<br/>Audioline: \"A la semana, el pitido molesta menos durante el día y se concentra mejor. <font color='#D32F2F'><b>Y te lo digo con conocimiento de causa. Lo repito porque importa mucho.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "5<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>SEMILLA DE CONSECUENCIA 2/2</font>",
+        "[UGC, MALE, 50, ARGENTINIAN.]<br/>Audioline: \"A las dos semanas, la melisa ayuda a calmar el nervio que llevaba años sobreexcitado: duerme antes y se despierta menos veces. <font color='#D32F2F'><b>Así de simple.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "6<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>PRODUCTO 1/2</font>",
+        "[UGC, MALE, 50, ARGENTINIAN.]<br/>Audioline: \"Todo eso lo hace Mentra: un gotero sublingual con 7 activos que van directo a la sangre. <font color='#D32F2F'><b>Eso es lo que quiero que entiendas. Te lo digo en serio.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "7<br/><b>≈8,7 s</b><br/><font size=6 color='#888888'>PRODUCTO 2/2</font>",
+        "[UGC, MALE, 50, ARGENTINIAN.]<br/>Audioline: \"A las tres semanas, las vitaminas y el selenio ayudan a proteger la zona para que el pitido no vuelva a subir; <font color='#D32F2F'><b>Y esto le pasa a muchísima gente. Así es.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "8<br/><b>≈8,6 s</b><br/><font size=6 color='#888888'>PRODUCTO + PRUEBA SOCIAL</font>",
+        "[UGC, MALE, 50, ARGENTINIAN.]<br/>Audioline: \"la cabeza se siente liviana y el ruido, cada vez más lejos. Al día 30, duerme de corrido y ya no piensa en el pitido a toda hora. <font color='#D32F2F'><b>Es así, de verdad.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "9<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>PRUEBA SOCIAL</font>",
+        "[UGC, MALE, 50, ARGENTINIAN.]<br/>Audioline: \"No cambió nada de su vida: solo calmó el nervio. Más de 5.000 personas ya lo usan para bajarlo. <font color='#D32F2F'><b>Lo digo con total tranquilidad. Ojo con esto.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "10<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>OFERTA</font>",
+        "[UGC, MALE, 50, ARGENTINIAN.]<br/>Audioline: \"15 gotas a la mañana y 15 a la noche. Probalo sin riesgo: 60 días de garantía y hoy 2x1 con envío gratis. Link abajo. <font color='#D32F2F'><b>De verdad.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ]
+      ]
+     }
+    },
+    {
+     "t": "RELLENO",
+     "texto": "Lo que va en <font color='#D32F2F'><b>rojo</b></font> es <b>relleno</b>: el motor lo dice para no estirar la voz y <b>se corta en edición</b>. No es guión: no se sube a subtítulos ni queda en el video."
+    },
+    {
+     "t": "B-ROLL A GENERAR · 3",
+     "tabla": {
+      "cols": [
+       "plano",
+       "prompts"
+      ],
+      "widths": [
+       110,
+       384
+      ],
+      "rows": [
+       [
+        "<b>c6-ACT0</b><br/>se levanta con energía<br/><font size=6 color='#888888'>ACTING · entra en [DOLOR 2/2]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Hombre argentino 55 años, canoso, anteojos, remera gris, sentado en el borde de la cama, sol de mañana por la ventana, se pone de pie con energía. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Cámara fija. Él se sienta en la cama, se estira y se pone de pie con energía. No habla. Sin voz.<br/><i>f6: hombre con anteojos en su casa. Sobre «y se levanta con más energía».</i>"
+       ],
+       [
+        "<b>c6-ACT1</b><br/>concentrado en el trabajo<br/><font size=6 color='#888888'>ACTING · entra en [SEMILLA DE CONSECUENCIA 1/2]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. El mismo hombre de c6-ACT0, con camisa celeste, trabaja concentrado en la computadora de su escritorio de día, detrás una ventana y una planta. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Cámara fija. Él escribe en el teclado, concentrado y tranquilo. No habla. Sin voz.<br/><i>Sobre «se concentra mejor».</i>"
+       ],
+       [
+        "<b>c6-ACT2</b><br/>la cabeza liviana<br/><font size=6 color='#888888'>ACTING · entra en [PRODUCTO + PRUEBA SOCIAL]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. El mismo hombre de c6-ACT0, con la remera gris, sentado en el sillón del living de día junto a la ventana, cierra los ojos relajado y sonríe. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Cámara fija. Él respira hondo, relajado, y sonríe con los ojos cerrados. No habla. Sin voz.<br/><i>f6: el hombre durmiendo en el sofá → descanso de DÍA. Sobre «la cabeza se siente liviana y el ruido, cada vez más lejos».</i>"
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "cierre": [
+  {
+   "t": "ESTADO DE LOS CONTROLES",
+   "secciones": [
+    {
+     "t": "En verde (qa_reno, 28-09)",
+     "bullets": [
+      "<b>R68</b> — qa_tanda 8/8 · qa_cruzado · sync_bloques 38/38 · qa_prompts_imagen 24/24 · qa_coherencia 6/6.",
+      "<b>R69</b> — qa_tanda 8/8 · qa_cruzado · sync_bloques 33/33 · qa_prompts_imagen 38/38 · qa_coherencia 6/6. «No promete eliminarlo: ayuda a reducirlo» (c1, c2, c5) va verbatim bajo <code>LÉXICO DECLARADO</code>.",
+      "Clip de 8 s declarado en el spec (<code>\"clip_s\": 8</code>): cada bloque termina en punto; relleno —sólo hasta el mínimo— en todo audioline de menos de 112 fonemas.",
+      "Declarado y a la vista en cada corrida: <code>EXCEPCIÓN DECLARADA</code>, <code>TEXTO DEL CLIENTE</code>, <code>LÉXICO DECLARADO</code>, <code>LISTA DECLARADA</code> (R68·c1) y <code>CONTEXTO VISUAL</code> (R68·c5: las señales son placas de edición)."
+     ]
+    }
+   ]
+  }
+ ]
+}

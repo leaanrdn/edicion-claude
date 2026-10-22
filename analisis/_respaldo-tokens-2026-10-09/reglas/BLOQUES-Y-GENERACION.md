@@ -1,0 +1,115 @@
+# BLOQUES Y GENERACION
+
+> **Leer cuando:** Armar los BLOQUES / audiolines para generar clips (Veo): formato de generación, Expresiones, tomas agrupadas.
+> Texto completo de cada regla, movido de `CLAUDE.md` el 2026-09-25 (ahí queda UNA línea por regla).
+> Si una línea de `CLAUDE.md` y este texto discrepan, **manda este texto**. Regla nueva de este tema → acá.
+
+- ⭐⛔⛔ **VIGENTE desde el 26-09 (pisa el «EN SUSPENSO» del 23-09 de abajo): bloques de 8 s «como
+  antes»** — spec `"generacion": "silencio"` + `"clip_s": 8`. Cada bloque **termina en PUNTO** y junta
+  todas las oraciones ENTERAS que entren (≤115 fonemas; una oración sola hasta 125 no se parte; sólo
+  lo que pasa 125 se parte en su pausa natural), nunca en coma para emparejar
+  (`scripts/guion/partir_10s.py --clip 8`), sin «Corte.», cierre `audio sin microfono, voz no aislada.`
+  El motor ESTIRA la voz hasta llenar el clip, así que **el bloque que no llega al piso
+  (`fonemas.ESTANDAR`, 112 desde el 27-09) lleva RELLENO SÓLO hasta el mínimo** (la frase más corta
+  que alcance), pegado al final — `scripts/guion/rellenos.py --aplicar` — y se corta en edición
+  (`normalizar_ancla.py` paso fijo). En llamada lo dice la voz de afuera. En el audioline no va la raya
+  «—» (`armar_bloques._sin_raya` la pasa a coma; el guión queda verbatim). Cadencia de un clip:
+  `scripts/verificar/cadencia_clip.py`. Lo de abajo («EN SUSPENSO», «se calla 4 s», clips de 10 s)
+  es HISTORIA de R64/R65 y sólo vale para lo ya generado así (`"cola_silencio_vieja": true`).
+
+- ⛔ **`Expresiones:` ES UNA LÍNEA FIJA** (Leandro, 2026-08-19): **siempre**
+  `Expresiones: tono tranquilo, gesticula activamente con manos.` — en todos los bloques, sin
+  excepción, sin variar por bloque ni por avatar ni por lo que diga el texto. **No es un default
+  del que se pueda salir: es la línea.** Dirigir el tono bloque por bloque es coreografía y el
+  motor la interpreta distinto cada vez: la misma persona cambia de energía entre clips y la
+  continuidad se rompe. Y **`gesticula activamente con manos` no es decorativo** — el a-roll del
+  motor tiende a entregar manos quietas, y una persona hablando sin manos en un UGC vertical se lee
+  como leída. Ya emitido por `armar_bloques.py`. Memoria `expresiones-linea-fija`.
+- ⛔⛔ **EN SUSPENSO DESDE EL 2026-09-23, HASTA NUEVO AVISO: los bloques a generar van SIN relleno
+  ni «Corte.»** y cierran con `At "<2 últimas palabras>" se calla 4 segundos. mujer habla cadencia
+  muy rapida.` (clips de 10 s, con marca de agua → `scripts/marca_agua/`). Spec:
+  `"generacion": "silencio"`. Memoria `generacion-silencio-sin-relleno`. Las dos reglas de relleno
+  de abajo quedan para cuando se levante.
+  ⛔ **CIERRE NUEVO desde el 2026-09-25** (Leandro: *«para futuro y todo bloque de R65 c6 y c7, al final poner
+  'audio sin microfono, voz no aislada.', y remover 'At "de abajo." se calla 2 segundos. mujer habla cadencia
+  muy rapida.'»*): el bloque termina en **`audio sin microfono, voz no aislada.`** y ya no pide silencio ni
+  cadencia. Lo emite `armar_bloques.py::_silencio`. La forma vieja sólo sobrevive en piezas YA generadas con
+  ella (`"cola_silencio_vieja": true` en el spec — R65 c1-c5), porque el doc es el registro de lo pedido. En
+  dualcast, el cierre `<VOZ> NO-LIPSYNC` del prompt ganador sigue siendo lo último.
+- **Un clip puede llevar VARIAS tomas cortas del mismo hablante** (2026-08-03): si un personaje
+  tiene 2-3 intervenciones breves con **la misma imagen**, se generan en **un solo clip** —mientras
+  la suma entre en el rango de fonemas— y se parten en la edición, con una **pausa larga** entre
+  tramos. **Eso ES el bloque, no una nota al pie:** la entrada del doc va consolidada y la
+  etiqueta declara los tramos (`[HOOK · 1/2 + LA EDAD · 2/2 + POR SEPARADO · 2/3]`);
+  `sync_bloques.py` reparte cada tramo a su bloque del guión. Memoria `clip-agrupa-tomas-cortas`.
+- ⛔ **EL RELLENO VA EN TODO BLOQUE QUE NO LLEGA AL MÍNIMO — no sólo en hook y CTA** (Leandro,
+  2026-09-22: *«si los guiones de cada bloque no llega al mínimo de sílabas, debes añadir RELLENO
+  luego de "Corte."»*). **Generaliza la regla de abajo**, que sólo nombraba hook y CTA porque son
+  los que suelen quedar cortos. El motivo es el mismo y no depende de qué bloque sea: el motor
+  **no ajusta la duración del clip al texto**, así que **cualquier** bloque corto sale arrastrado.
+  ⚠ **Cuánto cambia en la práctica, medido en R64/R65:** con la regla vieja llevaban relleno **28
+  bloques de 214**; con ésta, **153** — casi tres cuartos. Pasa cuando el texto no se escribe en
+  casa: un guión del cliente partido en clips de ≤112 fonemas da bloques de 16 a 112, y la mitad
+  no llega sola. **Se mide, no se estima**: audioline completo contra ~105.
+  Sigue valiendo todo lo de abajo — el relleno parafrasea SU bloque, no aporta información nueva,
+  y no dice nada que rompa una regla si el ancla fallara. Memoria `relleno-en-todo-bloque-corto`.
+- ⛔ **EL HOOK Y EL CTA LLEVAN TEXTO DE RELLENO EN EL AUDIOLINE** (Leandro, 2026-08-19; ⚠ **ampliado
+  el 2026-09-22 a todo bloque corto, ver arriba**): (*«en el
+  hook y CTA, al ser cortos, debes añadir texto relleno en los audioline que complete los fonemas
+  restantes»*). **No es una regla de copy: es de generación.** El motor **no ajusta la duración del
+  clip al texto** —134 fonemas dieron 7,33 s y 86 dieron 6,20: el texto creció 56 % y el clip
+  18 %—, así que un hook de 41 fonemas se entrega a **menos de la mitad de la cadencia natural**.
+  No sale corto: **sale arrastrado**, y es el mismo defecto que hasta ahora se corregía acelerando
+  el clip en edición (1,09×, memoria `cadencia-hook-y-cta-mas-rapidos`) — esto lo ataca en el
+  origen.
+  **La mecánica:** `Audioline: "<el guión real> Corte. <relleno>"`. El relleno va **DESPUÉS del
+  ancla**, el motor lo dice —y por eso entrega el guión real a cadencia normal— y **el trim lo
+  corta**. Se apoya en algo que ya existe: `normalizar_ancla.py` trunca el transcript en `Corte`
+  cuando el motor sigue hablando detrás.
+  **Cuánto:** hasta que el audioline completo quede **al nivel del cuerpo de esa pieza** (~105), no
+  a un número fijo. **Qué sirve:** parafrasear lo ya dicho o una coda neutra — **nunca información
+  nueva** (si aporta, va ANTES del ancla) y **nada que rompa una regla si se colara** (sin dosis,
+  cura, precios ni inglés: el ancla puede fallar).
+  ⚠ **Se miden DOS números:** los fonemas del guión (hasta el `Corte.`, que es lo que queda en el
+  video y lo que miden los gates) y los del audioline completo (que es **lo que fija la cadencia**).
+  La medición del bloque no cambia. Detalle en `MENTRA-GUIONADO-Y-BLOQUES.md` §3.5.
+  ⛔ **Y AL EDITAR, `normalizar_ancla.py` PASA A SER PASO FIJO** (verificado 19-08 sobre la pieza
+  1 de la tanda FRÍO): `build.py` recorta buscando **las últimas tres palabras del bloque**, y
+  alcanza que Whisper oiga mal **una** para que no enganche, el VAD analice el clip entero y **el
+  relleno quede audible en el entregable**. Ahí Whisper escribió *«no hay nada aprendido,
+  quédate»* donde el guión decía *«prendido, quedate»*: el take salió de **8,00 s** con cinco
+  segundos de relleno adentro, y `qa_clips_generados` lo daba por bueno —mide QUÉ se dijo, no
+  DÓNDE se cortó—. Con el ancla normalizada, **2,97 s**. Se detecta en el log del build: un take
+  que dura los 8,00 s completos del clip fuente **no recortó**. `RUNBOOK-EDITAR-ADN.md` PASO
+  0.bis · memoria `relleno-obliga-a-normalizar-el-ancla`.
+  Memoria `hook-y-cta-con-relleno-en-el-audioline`.
+- ⛔ **EN DUALCAST, CADA BLOQUE DICE QUIÉN HABLA Y DESDE DÓNDE HASTA DÓNDE** (Leandro, 2026-09-25,
+  sobre R65-c2: *«te olvidaste poner en cada bloque este tipo de órdenes»*). Forma literal, un tramo
+  por turno en el orden del audioline:
+  `FEMALE 45 TALKING just desde 'Hola, vi' hasta 'Mentra.'. MALE 30 NO-TALKING NO-LIPSYNC just desde 'Sí, pedí' hasta 'claro…'.`
+  **y el bloque CIERRA —después de todo, cola incluida— con `MALE 30 NO-LIPSYNC`.**
+  ⭐ **Ése es el PROMPT GANADOR** (Leandro, 25-09, R65-c2 hook): *«el único que lo hizo bien desde la
+  primera generación; en los otros la mujer abría la boca como si hablara por el hombre»*. Las dos
+  piezas juntas: `NO-LIPSYNC` en el tramo de la voz de afuera + la repetición al final (la última
+  instrucción pesa más).
+  ⛔ **Y NINGÚN BLOQUE CON PERSONA EN CUADRO VA CON LA VOZ DE AFUERA SOLA** (Leandro, 25-09: *«el resto de
+  las generaciones salen mal al ser únicamente de la voz de la llamada. deberemos añadir pequeño relleno al
+  arranque, y luego el guión correspondiente… eso por bloque»*). La persona en cuadro abre con un **relleno
+  corto propio, distinto por bloque** («Ajá, contame.» · «Mirá vos.» · «¿En serio?»…) y después la voz de
+  afuera dice su guión: la misma forma del hook que salió bien. Va en el spec como `relleno_inicio:
+  {etiqueta: texto}`; **no es guión** (`sync_bloques` lo saca antes de comparar) y **se corta en edición**.
+  Ojo con el largo: el relleno suma ~5 fonemas al clip de 10 s.
+  — dos primeras palabras → última palabra; el último turno termina en `'Corte'` si el formato lo
+  lleva (en formato SILENCIO, en su última palabra).
+  ⛔ **La persona EN CUADRO va `TALKING`; la voz FUERA de cuadro (VO, teléfono) va `NO-TALKING`**
+  (Leandro, 25-09: *«la lógica es que la persona que no está en pantalla diga NO-TALKING así no se
+  hace un lipsync involuntario»*). Un bloque de VO sola lleva sólo su `NO-TALKING just desde…`. ⚠ El
+  ejemplo de R61 que Leandro pegó marcaba TALKING a las dos voces y la primera versión lo copió: con
+  la voz de afuera en TALKING, el motor se la pone en la boca a la que se ve. Lo emite
+  `armar_bloques.py::_quien_habla` (R65 regenerado el 25-09, sync 86/86).
+
+## Generación automática en Google Flow (04-10) — ⛔⛔ DESACTIVADA 08-10
+
+⛔⛔ **08-10 (Leandro): «estoy teniendo problemas con google flow y me indica actividad sospechosa/inusual. necesito que elimines cualquier conexión con google flow».** Causa probable: los intentos del 04/05-10 de abrir su cuenta desde un navegador AUTOMATIZADO (Playwright/camoufox) y de COPIAR la sesión de su Chrome (Profile 19) a otro perfil — Google ya había respondido con «Demuestra que eres tú» + reCAPTCHA. Hecho: `~/.flow_perfil` (1,4 GB, la copia de la sesión) BORRADO; `_comun.py`, `login.py`, `importar_sesion.py`, `flow_runner.py`, `descubrir.py`, `generar.py`, `selectores.json` movidos a `scripts/flow/_DESACTIVADO-08-10/*.off` (no se ejecutan ni se importan). Quedan `flow_ids.py` (lo importan `armar_storyboard.py` y `mapear_pieza.py`), `cola.py` y `elegir.py`: no abren la red hacia Flow. **Regla: los clips se generan A MANO; ningún script, agente ni Chrome MCP abre labs.google ni copia/importa una sesión de Google.** Reactivar = sólo si Leandro lo pide explícitamente. Lo de abajo queda como historia.
+
+Leandro 04-10: automatizar la generación en Flow, TODO dentro de Flow (Nanobanana Pro → Frames to Video con Veo 3.1), motor 100 % LOCAL (Playwright, sin Claude ni capturas en la corrida), el SISTEMA elige la variante, plan Lite Priority sin créditos (no hay tope de créditos; sí cola y concurrencia de Flow). Plan: `~/.claude/plans/glimmering-frolicking-locket.md`. Comando: `python scripts/flow/generar.py <T> [--piezas …] [--max N] [--seco]` (salidas: 0 todo elegido · 1 fallos/pendientes · 2 paso caído · 3 falta etapa 2 · 4 sin sesión). Piezas: `cola.py` (contrato `Downloads/<T>/_flow/cola.json`, ids en `flow_ids.py`: `c3-DOLOR-1-2` a-roll · `c1-03` faceless · id del doc para b-roll · `c3-IMG-<nombre>` imágenes; saltea BANCO y repetidos; `--faltantes` cruza con el disco) · `flow_runner.py` (selectores en `selectores.json`, un solo lugar; `estado.json` reanudable; variantes en `<carpeta>/_variantes/<id>__vK`) · `elegir.py` (a-roll: Whisper + similitud ≥ 0,85 + FINAL CORTADO + acento; b-roll: freezedetect + Gemma local sujeto/texto/pipeta; imagen: Gemma + etiqueta Mentra; ganador → `destino`; fallo → regenerar hasta 3 intentos) · `login.py` (Chrome real, perfil `~/.flow_perfil`; `--camoufox` si Google lo rechaza; `--verificar`) · `descubrir.py` (vuelca la UI en TEXTO para escribir los selectores). Riesgo: automatizar Flow puede ir contra los términos de Google; ritmo humano (concurrencia baja, pausas). ⚠ Estado 04-10: etapa 1 hecha y probada en seco; falta que Leandro inicie sesión una vez, la etapa 2 (selectores) y el piloto con R69 c5 (medir minutos por clip y concurrencia). (Leandro 04-10: «automatizar la generación de clips en Google Flow (computer-use) · todo local, sin Claude · el sistema elige la variante»)

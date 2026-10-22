@@ -1,0 +1,7 @@
+{"fecha":"12-10","quien":"Leandro",
+ "cita":"el tamaño de letra del texto en pantalla/cartel debe ser estandar como el de H26-ad9",
+ "reglas_archivo":"reglas/SUBS-CARTELES-OVERLAYS.md","reglas_seccion":"## Cartel del hook: alternancia y posición fija (10-10)",
+ "reglas_texto":"(12-10, Leandro) TAMAÑO DE LETRA del texto en pantalla / cartel = ESTÁNDAR FIJO, el de H26 ad9 («Por qué nada te bajó el pitido en el oído»): `texto_pantalla.py … --fs 74` (medido en su log: «cartel 863x230 (amarilla, fs 74)»). Ya NO se deriva del `--ancho-pct` (eso daba fs 48-70 según el largo del texto: H26 tenía 48/52/54/56/60/70/74). Texto largo → más renglones al mismo cuerpo (y su ventana/posición se ajusta con el aire parejo techo↔texto↔cabeza), nunca letra más chica.",
+ "skills":["edicion-aroll","composicion"],
+ "skill_texto":"(12-10) Cartel/texto en pantalla = cuerpo FIJO fs 74 (`--fs 74`, el de H26 ad9); no se achica por el largo del texto.",
+ "recordatorio":"Cartel / texto en pantalla = cuerpo FIJO `--fs 74` (estándar H26 ad9), nunca derivado del ancho (12-10)."}

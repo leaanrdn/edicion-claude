@@ -1,0 +1,11 @@
+{
+ "fecha": "19-10",
+ "quien": "Leandro",
+ "cita": "las imagenes que sean sencillas. no describir fondos",
+ "reglas_archivo": "reglas/PROMPTS-E-IMAGENES.md",
+ "reglas_seccion": "## PDF de producción: prompts COPIABLES (19-10)",
+ "reglas_texto": "⛔⛔ (19-10, Leandro, H39 chat 11) Prompts de IMAGEN para INSERT y B-ROLL que genera Leandro: SENCILLOS — persona (argentina/o + edad) + la acción/gesto + dónde va el foco (p. ej. la oreja en el centro) + «Vertical 9:16. no text. no ui. no blur.». NO se describe el fondo (ni paredes, ni luz de ventana, ni mar y arena, ni muebles); a lo sumo UNA palabra de lugar si la frase la necesita («de noche», «en una reposera»). Pendiente de Leandro: si vale también para los prompts del AVATAR (choca con «el fondo es un lugar, no un vacío» 20-08 y «misma persona, otro fondo → se describe» 27-09). (Leandro 19-10: «las imagenes que sean sencillas. no describir fondos»)",
+ "skills": ["prompteo"],
+ "skill_texto": "(19-10, Leandro) Imágenes de INSERT/B-ROLL: prompts SENCILLOS (persona + gesto + foco + 9:16 + no text), SIN describir el fondo. Para el avatar sigue lo vigente hasta que Leandro diga.",
+ "recordatorio": "Prompts de imagen de insert/b-roll: SENCILLOS, sin describir el fondo (Leandro 19-10)."
+}

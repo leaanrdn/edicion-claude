@@ -1,0 +1,332 @@
+[
+ {
+  "id": "c7-P01-FRASCO-MANOS",
+  "titulo": "hook: manos con el frasco Mentra sobre mármol",
+  "para": "c7 [HOOK]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up manos de hombre sosteniendo el frasco de gotero Mentra sobre una mesa de mármol blanco, el frasco llena medio cuadro; no mira a cámara, sólo las manos en cuadro. Luz de día.",
+  "veo": "Static camera. The hands turn the bottle slightly toward the lens, then set it down on the marble. No dialogue.",
+  "nota": "t7 planos 1, 2 (de 0,0 a 2,67) · pantalla completa · VIDEO. En la ref son 2 planos de manos abriendo la caja y tocando el frasco sobre mármol blanco; acá un solo clip (misma escena). En edición: subtítulo estándar de la casa (la ref lo pone en caja blanca)."
+ },
+ {
+  "id": "c7-P06-CAMA-AGOBIADO",
+  "titulo": "hombre agobiado con la mano en la oreja, borde de la cama",
+  "para": "c7 [DOLOR]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 45 años sentado en el borde de la cama de un cuarto, de día, mano en la oreja, agobiado, no mira a cámara; camiseta gris, barba corta. Luz suave de ventana. no text.",
+  "veo": "Static camera. He presses his ear, rubs his eyes and sighs heavily. No dialogue.",
+  "nota": "t7 plano 6 · 5,93-7,57 s · pantalla completa · VIDEO. En la ref: hombre de remera gris mirándose la panza, gesto de fastidio (filmado por otro, plano medio). Acá el síntoma que cuenta nuestra frase (zumbido, mal humor). Otra persona que el a-roll (no es el calvo)."
+ },
+ {
+  "id": "c7-P07-SUBLINGUAL-3D",
+  "titulo": "3D: gotas absorbidas debajo de la lengua",
+  "para": "c7 [PRODUCTO 1/8]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: corte transversal de la boca con la lengua; gotas doradas se absorben por los vasos debajo de la lengua, brillo cálido, fondo oscuro. no text.",
+  "veo": "Slow push-in. Golden drops are absorbed into the vessels under the tongue, soft glow pulsing. No dialogue.",
+  "nota": "t7 plano 7 · 7,57-8,4 s · pantalla completa · VIDEO · o DEL BANCO sublingual/ (la frase dice «debajo de la lengua»: 3D sublingual sí o sí; la pipeta nunca entra a la boca). En la ref es un close-up de cuchara con té verde en polvo: la forma (close-up real, 0,8 s) se reemplaza por lo que dice nuestra frase."
+ },
+ {
+  "id": "c7-P08-SANGRE-3D",
+  "titulo": "3D: partículas doradas entrando al flujo de sangre",
+  "para": "c7 [PRODUCTO 1/8]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: interior de un vaso sanguíneo, glóbulos rojos fluyendo y partículas doradas que se mezclan con la sangre, fondo oscuro rojizo. no text.",
+  "veo": "Slow push-in. Red cells flow while golden particles blend into the bloodstream. No dialogue.",
+  "nota": "t7 plano 8 · 8,4-9,4 s · pantalla completa · VIDEO. En la ref: naranjas cortadas (comida). Acá «así entran directo a la sangre»."
+ },
+ {
+  "id": "c7-P09-GINKGO-MELISA",
+  "titulo": "hojas reales de ginkgo y melisa",
+  "para": "c7 [PRODUCTO 1/8]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Macro hojas reales de ginkgo en abanico y ramita de melisa sobre tabla de madera clara, luz natural de ventana, fondo desenfocado; nadie en cuadro. no text.",
+  "veo": "Macro static shot. A light breeze moves the leaves slightly. No dialogue.",
+  "nota": "t7 planos 9, 10 (de 9,4 a 11,1) · pantalla completa · VIDEO · o DEL BANCO ingredientes/real/r20-ginkgo (el ginkgo nombrado va con planta REAL, nunca el 3D dorado). En la ref son 2 planos render 3d de AMPK; acá la frase nombra ginkgo y melisa."
+ },
+ {
+  "id": "c7-P11-CAPILARES-3D",
+  "titulo": "3D: capilares del oído con flujo dorado que se acelera",
+  "para": "c7 [PRODUCTO 1/8]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: capilares del oído interno, flujo de sangre dorada que se acelera entre paredes translúcidas, brillo cálido, fondo oscuro verdoso. no text.",
+  "veo": "Slow push-in. The golden blood flow pulses and speeds along the capillaries. No dialogue.",
+  "nota": "t7 planos 11, 12 (de 11,1 a 12,63) · pantalla completa · VIDEO. Ráfaga render 3d de la ref (esferas amarillas) → «empiezan a trabajar»."
+ },
+ {
+  "id": "c7-P13-DORMIRSE",
+  "titulo": "hombre que se duerme rápido en la cama",
+  "para": "c7 [PRODUCTO 2/8]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 45 años acostado de lado en la cama, ojos cerrándose, tranquilo, no mira a cámara; almohada blanca, luz tenue de tarde por la persiana. no text.",
+  "veo": "Static camera. His breathing slows as his eyes close and his face relaxes. No dialogue.",
+  "nota": "t7 plano 13 · 12,63-14,1 s · PIP (el que habla achicado sobre el b-roll de fondo; la composición la midió el análisis: confirmar con caja_sobre_aroll antes de editar) · VIDEO. En la ref: hombre trotando en cinta. Acá «te dormís más rápido»."
+ },
+ {
+  "id": "c7-P14-TAZA-TE",
+  "titulo": "manos relajadas con una taza de té",
+  "para": "c7 [PRODUCTO 2/8]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Close-up manos de hombre sentado sosteniendo una taza de té humeante sobre una mesa de madera; no mira a cámara, sólo las manos en cuadro. Luz de día. no text.",
+  "veo": "Static camera. Steam rises as the hands relax around the cup. No dialogue.",
+  "nota": "t7 plano 14 · 14,1-15,5 s · pantalla completa · VIDEO. En la ref: manos abrochando el cinturón (close-up manos). Acá «menos ansioso»."
+ },
+ {
+  "id": "c7-P16-OIDO-CALMA-3D",
+  "titulo": "3D: oído con ondas rojas que pasan a azul calmo",
+  "para": "c7 [PRODUCTO 2/8]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: oído humano translúcido con ondas rojas de molestia que se apagan y pasan a azul calmo, fondo negro. no text.",
+  "veo": "Slow push-in. The red waves fade and turn into a calm blue glow. No dialogue.",
+  "nota": "t7 plano 16 · 17,03-18,83 s · pantalla completa · VIDEO. En la ref: render 3d de cuerpo humano con nervios fucsia y naranja sobre negro. Acá «el primer mes, la molestia afloja»."
+ },
+ {
+  "id": "c7-P18-NUECES-SEMILLAS",
+  "titulo": "nueces de Brasil y semillas sobre pizarra",
+  "para": "c7 [PRODUCTO 3/8]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up nueces de Brasil y semillas de girasol en un plato negro sobre una tabla de piedra oscura, fondo desenfocado, luz cálida de día. no text.",
+  "veo": "Macro static shot. Light shifts slowly across the seeds. No dialogue.",
+  "nota": "t7 plano 18 · 19,97-20,4 s · pantalla completa · VIDEO. En la ref: semillas de calabaza y ostras sobre pizarra oscura con subtítulo en caja blanca. Acá activos (selenio, B6)."
+ },
+ {
+  "id": "c7-P19-NARANJA-ESPINACA",
+  "titulo": "naranja cortada y espinaca en un bol",
+  "para": "c7 [PRODUCTO 3/8]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up naranja cortada y hojas de espinaca en un bol blanco, luz de día, fondo claro; nadie en cuadro. no text.",
+  "veo": "Macro static shot. A droplet slides down the orange slice. No dialogue.",
+  "nota": "t7 plano 19 · 20,4-20,97 s · pantalla completa · VIDEO. En la ref: espinaca y almendras en bol blanco. Acá activos (vitamina C, B9)."
+ },
+ {
+  "id": "c7-P20-ACTIVOS-3D",
+  "titulo": "3D: siete moléculas doradas conectadas en red",
+  "para": "c7 [PRODUCTO 3/8]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: siete moléculas doradas brillantes que se conectan entre sí en una red, glóbulos rojos desenfocados al fondo, ámbar oscuro. no text.",
+  "veo": "Slow push-in. The golden molecules link up one by one into a glowing network. No dialogue.",
+  "nota": "t7 planos 20, 21 (de 20,97 a 23,23) · pantalla completa · VIDEO. En la ref: moléculas doradas sobre fondo rojo (testosterona). Acá «los siete activos trabajando juntos»."
+ },
+ {
+  "id": "c7-P23-DORMIDO",
+  "titulo": "hombre dormido de lado, plano medio",
+  "para": "c7 [PRODUCTO 4/8]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 45 años dormido de lado en su cama, sereno, no mira a cámara, plano medio; sábanas claras, luz suave de mañana por la persiana. no text.",
+  "veo": "Static camera. He breathes slowly, deeply asleep, light creeping across the sheets. No dialogue.",
+  "nota": "t7 plano 23 · 26,2-27,43 s · pantalla completa · VIDEO. En la ref: hombre de remera verde ajustándose el pantalón (panza que se achica). Acá «dormir de corrido»."
+ },
+ {
+  "id": "c7-P24-CAMINA-DESCANSADO",
+  "titulo": "hombre camina hacia cámara descansado",
+  "para": "c7 [PRODUCTO 4/8]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 45 años caminando hacia cámara por el pasillo luminoso de su casa, sonriente, descansado, no mira a cámara; remera gris, campera verde abierta. Luz de día. no text.",
+  "veo": "Static camera. He walks toward the lens with a relaxed smile, getting closer. No dialogue.",
+  "nota": "t7 plano 24 · 27,43-28,5 s · pantalla completa · VIDEO (la ref ya era render IA en video: camina hacia cámara; adentro de una casa en vez del parque, regla puertas adentro). Acá «despertarme descansado»."
+ },
+ {
+  "id": "c7-P25-ACOSTADO-SERENO",
+  "titulo": "primer plano acostado, sereno, mira al techo",
+  "para": "c7 [PRODUCTO 4/8]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Primer plano hombre argentino 45 años acostado de espaldas sobre almohada blanca, mira al techo, sereno, aliviado, no mira a cámara; luz cálida de mañana. no text.",
+  "veo": "Static camera. He opens his eyes slowly and a faint smile appears. No dialogue.",
+  "nota": "t7 plano 25 · 28,5-29,67 s · pantalla completa · VIDEO. En la ref: primer plano de hombre acostado sonriendo (igual forma). Acá «dormir de corrido»."
+ },
+ {
+  "id": "c7-P26-DESPEREZARSE",
+  "titulo": "hombre desperezándose junto a la cama",
+  "para": "c7 [PRODUCTO 4/8]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 50 años de pie junto a la cama, brazos arriba desperezándose, sonriente, no mira a cámara; remera gris, pijama a cuadros, ventana con cortinas, luz de mañana. no text.",
+  "veo": "Static camera. He stretches his arms up, sighs and smiles, rested. No dialogue.",
+  "nota": "t7 plano 26 · 29,67-32,63 s · pantalla completa · VIDEO. Igual forma que la ref (desperezándose, 3 s). Acá «despertarme descansado de verdad»."
+ },
+ {
+  "id": "c7-P29-ESPEJO-CANSADO",
+  "titulo": "sobre el hombro, hombre cansado frente al espejo",
+  "para": "c7 [PRODUCTO 5/8]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Over the shoulder shot, hombre argentino 45 años de pie ante el espejo del baño, de perfil, no mira a cámara, cansado; remera azul oscuro. Luz tenue de día. no text.",
+  "veo": "Handheld POV. Over his shoulder, he exhales and lowers his gaze at his reflection. No dialogue.",
+  "nota": "t7 plano 29 · 34,13-35,7 s · pantalla completa · VIDEO (foto/video dudoso en el análisis: se genera VIDEO; si en edición queda foto con zoom, igual sirve). En la ref: POV sobre el hombro de hombre gordo mirándose en el espejo, tono azul triste. Acá «lo que venía pasando adentro»."
+ },
+ {
+  "id": "c7-P30-COCINA-CHARLA",
+  "titulo": "sobre el hombro, hombre riendo con una mujer en la cocina",
+  "para": "c7 [PRODUCTO 5/8]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Over the shoulder shot, hombre argentino 45 años de pie en la cocina conversando con una mujer, de perfil, sonriente, no mira a cámara; luz de día. no text.",
+  "veo": "Static camera. He laughs and nods while the woman speaks, following the chat. No dialogue.",
+  "nota": "t7 plano 30 · 35,7-36,57 s · PIP (b-roll de fondo con el que habla achicado; confirmar con caja_sobre_aroll) · VIDEO. En la ref: sobre el hombro, hombre sonriente en espejo con luz cálida. Acá «ahora lo ven los demás»."
+ },
+ {
+  "id": "c7-P31-LIVING-AMIGOS",
+  "titulo": "hombre riendo con amigos en el living",
+  "para": "c7 [PRODUCTO 5/8]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 45 años sentado en un sillón del living con dos amigos, escucha atento y se ríe, no mira a cámara, sonriente; luz de día. no text.",
+  "veo": "Static camera. He listens, laughs and answers his friend easily. No dialogue.",
+  "nota": "t7 plano 31 · 36,57-37,9 s · pantalla completa · VIDEO. En la ref: hombre de remera blanca sonriendo con el cinturón. Acá «volvés a seguir las charlas»."
+ },
+ {
+  "id": "c7-P32-ROSTRO-RELAJADO",
+  "titulo": "primer plano de rostro sonriente y relajado",
+  "para": "c7 [PRODUCTO 5/8]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Primer plano rostro de hombre argentino 45 años, sentado, barba corta, sonriente y relajado, no mira a cámara; fondo de living desenfocado, luz de día. no text.",
+  "veo": "Static camera. His face relaxes into a gentle, easy smile. No dialogue.",
+  "nota": "t7 plano 32 · 37,9-39,9 s · pantalla completa · VIDEO. Igual forma que la ref (extreme close-up de rostro). Acá «estás de mejor humor»."
+ },
+ {
+  "id": "c7-P33-ESPEJO-SELFIE",
+  "titulo": "selfie en espejo del hombre del a-roll",
+  "para": "c7 [PRODUCTO 6/8]",
+  "org": "madre",
+  "estilo": "SELFIE",
+  "nanobanana": "ugc, iphone shot. selfie mirror shot. Hombre argentino 40 años calvo con barba, de pie en su cuarto frente al espejo, camiseta gris, celular en la mano, sonríe, no mira a cámara; piso de parqué. no text.",
+  "veo": "Static camera. He lowers the phone slightly, smiles at his reflection and nods. No dialogue.",
+  "nota": "t7 plano 33 · 39,9-41,83 s · pantalla completa · VIDEO. = MISMO HOMBRE DEL A-ROLL (calvo con barba); en la ref cambia de cuarto y de ropa en este plano (selfie en espejo, de pie, parqué). Edición: cartel/cita «¿che, qué estás haciendo distinto?» según la ref."
+ },
+ {
+  "id": "c7-P34-FRASCO-EN-MANO",
+  "titulo": "frasco Mentra en la mano, torso al fondo",
+  "para": "c7 [PRODUCTO 6/8]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up manos de hombre sosteniendo el frasco de gotero Mentra, el frasco llena medio cuadro; no mira a cámara, sólo las manos en cuadro; camiseta gris desenfocada de fondo, luz de día.",
+  "veo": "Static camera. The hand lifts the bottle slightly toward the lens and holds it. No dialogue.",
+  "nota": "t7 plano 34 · 41,83-43,63 s · pantalla completa · VIDEO. En la ref: close-up de torso en movimiento. Acá «ahí te das cuenta que va en serio» con el producto."
+ },
+ {
+  "id": "c7-P37-LIVING-ALIVIADO",
+  "titulo": "hombre sentado en el living, aliviado",
+  "para": "c7 [PRODUCTO 7/8]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 45 años sentado en un sillón del living, mano cerca de la oreja, tranquilo, aliviado, no mira a cámara, plano medio; luz suave de día. no text.",
+  "veo": "Static camera. He lowers his hand from his ear, breathes out and relaxes his shoulders. No dialogue.",
+  "nota": "t7 plano 37 · 45,9-47,33 s · pantalla completa · VIDEO. En la ref: hombre de pie en gimnasio sonriendo, plano medio. Acá «el pitido pesa cada vez menos»."
+ },
+ {
+  "id": "c7-P38-APAGA-VELADOR",
+  "titulo": "hombre apaga el velador en su cuarto",
+  "para": "c7 [PRODUCTO 7/8]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 45 años de pie en su cuarto con persianas bajas, de día, apaga el velador de la mesa de luz, tranquilo, no mira a cámara; remera blanca. no text.",
+  "veo": "Static camera. He switches off the bedside lamp and the room dims softly. No dialogue.",
+  "nota": "t7 plano 38 · 47,33-49,23 s · pantalla completa · VIDEO (la ref era render IA en video, cámara que sigue al personaje). Acá «apagás la luz y ya no es lo único que escuchás»."
+ },
+ {
+  "id": "c7-P39-ONDA-BAJA-3D",
+  "titulo": "3D: onda roja que baja a una línea fina",
+  "para": "c7 [PRODUCTO 7/8]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: onda sonora roja que baja de altura hasta una línea fina sobre fondo negro, con un halo azul calmo alrededor. no text.",
+  "veo": "Slow push-in. The red sound wave shrinks into a thin line while the blue halo grows calm. No dialogue.",
+  "nota": "t7 plano 39 · 49,23-51,5 s · pantalla completa · VIDEO. En la ref: sobre el hombro, hombre mirándose en espejo de gimnasio. Acá «no se va del todo, pero baja» (se reemplaza por render 3d: la frase es del mecanismo)."
+ },
+ {
+  "id": "c7-P42-VENTANA-SERENO",
+  "titulo": "hombre sereno junto a la ventana del living",
+  "para": "c7 [PRODUCTO 8/8]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 45 años de pie junto a la ventana de su living, mira hacia afuera, sereno, no mira a cámara; remera azul, luz de día. no text.",
+  "veo": "Static camera. He gazes outside, takes a calm breath and nods slowly. No dialogue.",
+  "nota": "t7 plano 42 · 54,57-56,17 s · pantalla completa · VIDEO. En la ref: torso de camisa celeste ajustándose el cinturón. Acá «es el tiempo que tu cuerpo necesita»."
+ },
+ {
+  "id": "c7-P43-OJOS-CERRADOS",
+  "titulo": "insert: hombre con los ojos cerrados en silencio",
+  "para": "c7 [PRODUCTO 8/8]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 45 años sentado en el sillón, ojos cerrados y leve sonrisa, en silencio, tranquilo, no mira a cámara, plano cercano hombros para arriba; luz cálida de día. no text.",
+  "veo": "Static camera. He sits with closed eyes, a slow breath and a faint smile of calm. No dialogue.",
+  "nota": "t7 plano 43 · 56,17-58,27 s · INSERT arriba (recuadro sobre el que habla, centrado arriba de la cabeza, sin tapar subs ni cara) · VIDEO. En la ref: hombre caminando en la playa, imagen en recuadro. Acá «para que el zumbido baje de verdad»."
+ },
+ {
+  "id": "c7-P44-FRASCO-CERRADO",
+  "titulo": "manos con el frasco Mentra cerrado sobre madera",
+  "para": "c7 [PRODUCTO + PRUEBA SOCIAL]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up manos de hombre sosteniendo el frasco de gotero Mentra cerrado sobre una mesa de madera clara, el frasco llena medio cuadro; no mira a cámara, sólo las manos en cuadro; camisa verde clara desenfocada.",
+  "veo": "Static camera. The hands tilt the bottle gently toward the lens. No dialogue.",
+  "nota": "t7 plano 44 · 58,27-58,9 s · pantalla completa · VIDEO. Igual forma que la ref (manos con el producto sobre mesa de madera). Acá «quince gotas a la mañana»."
+ },
+ {
+  "id": "c7-P45-DESENROSCA-TAPA",
+  "titulo": "manos desenroscan la tapa del frasco, gotero con líquido rosa",
+  "para": "c7 [PRODUCTO + PRUEBA SOCIAL]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up manos de hombre desenroscando la tapa del frasco de gotero Mentra sobre una mesa de madera, el frasco llena medio cuadro; el gotero sale con líquido rosa; no mira a cámara, sólo las manos.",
+  "veo": "Static camera. The hands unscrew the cap and lift the dropper, pink liquid visible. No dialogue.",
+  "nota": "t7 plano 45 · 58,9-60,33 s · pantalla completa · VIDEO. En la ref: manos abren el frasco de cápsulas. Acá «y quince a la noche, y listo». Gotero afuera = líquido rosa; no se lleva a la boca."
+ },
+ {
+  "id": "c7-P46-BOLSA-KRAFT",
+  "titulo": "manos sacan el frasco de una bolsa de papel",
+  "para": "c7 [OFERTA 2/3]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up manos de hombre sacando el frasco de gotero Mentra de una bolsa de papel kraft sobre una mesa gris claro, el frasco llena medio cuadro; no mira a cámara, sólo las manos en cuadro.",
+  "veo": "Static camera. The hands pull the bottle out of the paper bag and hold it up. No dialogue.",
+  "nota": "t7 plano 46 · 60,33-61,73 s · pantalla completa · VIDEO. En la ref: manos abren la caja sobre fondo gris. Acá «60 días de garantía». En edición: cartel «60 DÍAS DE GARANTÍA» según estilo de la ref."
+ },
+ {
+  "id": "c7-P47-FRASCO-GIRA",
+  "titulo": "manos giran el frasco Mentra, llena el cuadro",
+  "para": "c7 [OFERTA 2/3]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up manos de hombre de pie girando el frasco de gotero Mentra entre ambas manos, el frasco llena el cuadro; no mira a cámara, sólo las manos en cuadro; fondo gris claro desenfocado. Luz de día.",
+  "veo": "Static camera. The hands slowly rotate the bottle in front of the lens. No dialogue.",
+  "nota": "t7 plano 47 · 61,73-63,7 s · pantalla completa · VIDEO. Igual forma que la ref (manos girando el frasco sobre fondo gris). Acá «te devuelven todo el dinero»."
+ },
+ {
+  "id": "c7-P48-DOS-FRASCOS",
+  "titulo": "dos frascos Mentra en la mesada, hombre desenfocado detrás",
+  "para": "c7 [OFERTA 3/3]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up de dos frascos de gotero Mentra sobre una mesada blanca; detrás, desenfocado, un hombre argentino 45 años de camisa gris, tranquilo, extiende la mano, no mira a cámara; cocina luminosa, de día.",
+  "veo": "Static camera. The man in the background reaches out toward the two bottles. No dialogue.",
+  "nota": "t7 plano 48 · 63,7-65,87 s · pantalla completa · VIDEO. Igual forma que la ref (producto adelante, hombre desenfocado extendiendo la mano). Acá «dos por uno con envío gratis»."
+ },
+ {
+  "id": "c7-P49-ENDCARD",
+  "titulo": "endcard reciclada (link)",
+  "para": "c7 [OFERTA 3/3]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ENDCARD RECICLADA (no se genera)",
+  "veo": "",
+  "nota": "t7 planos 49, 50 (de 65,87 a 67,57) · pantalla completa · VIDEO. En la ref es captura de la web scrolleando con el link («menlabargentina.com») en caja negra grande; foto/video dudoso del plano 50 resuelto como VIDEO (scroll). Acá: placa Mentra reciclada (R68/ad7/animar_endcard_* o R68/ad4/Placa_publicitaria_*); cartel del link en edición según el estilo de la ref."
+ }
+]

@@ -1,0 +1,86 @@
+{
+ "ref": "R68-jj5",
+ "dur_s": 87.0,
+ "auditado_hasta_s": null,
+ "planos": [
+  {
+   "t0": 0.0,
+   "t1": 0.4,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "foto",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "filmado por otro   hombre 50      mira:no  Plano medio corto de hombre tocándose la cabeza"
+  },
+  {
+   "t0": 0.4,
+   "t1": 1.0,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "foto",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "filmado por otro   hombre 50 con campera gris y jeans mira:no  Plano medio de hombre al la"
+  },
+  {
+   "t0": 1.0,
+   "t1": 1.4,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "foto",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "filmado por otro   hombre 50      mira:no  Plano medio corto de hombre sufriendo malestar "
+  },
+  {
+   "t0": 1.4,
+   "t1": 2.0,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "foto",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "filmado por otro   hombre 50 con campera negra mira:no  Plano medio corto de hombre tapánd"
+  },
+  {
+   "t0": 2.0,
+   "t1": 2.5,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "foto",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "3D realista/médico nadie          mira:n/a Render anatómico de cóclea e inflamación del oí"
+  },
+  {
+   "t0": 2.5,
+   "t1": 87.0,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "filmado por otro   hombre 35 con ambo azul celeste mira:sí  Plano medio de médico en ambo "
+  }
+ ],
+ "transiciones": [],
+ "cortes_falsos_scene": [],
+ "overlays": null,
+ "subtitulo": null,
+ "musica": false,
+ "estructura": null,
+ "no_determinado": []
+}

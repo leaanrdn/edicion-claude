@@ -1,0 +1,16 @@
+{
+ "fecha": "22-10",
+ "quien": "Leandro",
+ "cita": "hay mas espacio del lado debajo de la cabeza que arriba, entonces el texto va del lado de abajo de la cabeza. RECUERDA LA REGLA, ESTA ES CLAVE",
+ "reglas_archivo": "reglas/SUBS-CARTELES-OVERLAYS.md",
+ "reglas_seccion": "## Cartel vs texto eventual (21-10 noche)",
+ "reglas_texto": "⛔⛔ (22-10, Leandro, CLAVE) CARTEL / TEXTO EN PANTALLA va del LADO DE LA CABEZA CON MÁS AIRE: se mide el espacio libre ARRIBA (borde sup. de la zona segura ↔ pelo) y ABAJO (mentón ↔ 1460) en el tramo del cartel; el texto va en el MÁS GRANDE, centrado en ese espacio (cartel_centro_hueco). Nunca arriba por costumbre cuando abajo hay más lugar. Mismo principio que el sub (pegado a cabeza+cuello del lado con más aire). Caso: H36 ad4-v3, «PARA TAPAR / EL PITIDO / EN EL OÍDO,» arriba y apretado con todo el espacio libre debajo del mentón.",
+ "skills": ["renovacion"],
+ "skill_texto": "(22-10, CLAVE) Cartel / texto en pantalla: del lado de la cabeza con MÁS aire (arriba del pelo vs debajo del mentón), centrado en ese espacio; nunca arriba por costumbre.",
+ "recordatorio": "CARTEL = del lado de la cabeza con MÁS AIRE (arriba del pelo vs debajo del mentón), centrado en ese hueco; nunca arriba por costumbre (Leandro 22-10, CLAVE).",
+ "imprevisto": {
+  "sintoma": "El cartel del hook queda arriba, apretado contra el borde y el pelo, con mucho espacio libre debajo del mentón",
+  "causa": "texto_pantalla ubica el cartel en el hueco de ARRIBA por defecto (--pelo) sin comparar con el espacio de abajo",
+  "accion": "medir aire arriba vs abajo y poner el cartel en el lado más grande, centrado (Leandro 22-10, CLAVE)"
+ }
+}

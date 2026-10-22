@@ -1,0 +1,39 @@
+{
+ "out": "C:/Users/user/Downloads/MENTRA-R74-c6-BLOQUE-QUE-FALTA.pdf",
+ "pie": "EdicionClaude · Mentra Labs · R74 · c6 · bloque que falta",
+ "titulo": "MENTRA — R74 · c6 (pizarra) · el bloque que falta",
+ "subtitulo": "1 prompt Google Omni de 10 s, con la imagen de la pizarra adjunta. Sin avatar (faceless: sólo la mano).",
+ "resumen": [
+  ["Qué falta", "Bloque <b>5 · DOLOR 3/6</b> («El pitido es real…»). Llegaron 12 de 13 clips."],
+  ["Imagen", "El prompt arranca de la pizarra adjunta («Starting from the attached whiteboard image»). Se adjunta el <b>último cuadro del bloque 4</b> (abajo; también en <b>Downloads/R74-c6-FRAME-PIZARRA-bloque5.png</b>), así la pizarra sigue igual que en el clip anterior."],
+  ["Después", "Dejar el clip en <b>Downloads/R74/c6/</b>."]
+ ],
+ "videos": [
+  {
+   "n": "R74 · c6",
+   "archivo": "6 · de MenLab — \"Tu pitido en el oído no es solo la edad\" (3 mentiras) · NIVEL PROBLEMA (pizarra faceless: sólo la mano + voz en off masculina)",
+   "meta": "1 bloque Google Omni de 10 s · imagen adjunta = último cuadro del bloque 4",
+   "veredicto_badge": "FALTA 1",
+   "secciones": [
+    {
+     "t": "IMAGEN A ADJUNTAR · último cuadro del bloque 4 (DOLOR 2/6)",
+     "texto": "De <b>Hand_drawing_on_whiteboard_20261011214940.mp4</b> (el clip que termina en «Otra mentira.»).",
+     "imgs": [
+      {"img": "C:/Users/user/Downloads/R74-c6-FRAME-PIZARRA-bloque5.png", "cap": "<b>Pizarra</b> · estado al final del bloque 4 = arranque del bloque 5"}
+     ]
+    },
+    {
+     "t": "BLOQUE QUE FALTA (= prompt Google Omni de 10 s) · listo para copiar",
+     "tabla": {
+      "cols": ["#", "prompt completo"],
+      "widths": [44, 450],
+      "rows": [
+       ["<b>5</b><br/><font size=6 color='#888888'>DOLOR 3/6</font>", "Whiteboard, vertical 9:16, 10-second clip with 3 shots and hard cuts. Starting from the attached whiteboard image. Every shot is the whole board seen frontally, fixed camera, no zoom, only the hand changes. SHOT 1 (0-3.5 s): the finger taps the red cross over \"TU CABEZA\"; the board shows \"LA EDAD\" and \"TU CABEZA\" crossed out in red, \"ACOSTUMBRARSE\" not crossed out. HARD CUT. SHOT 2 (3.5-7 s): the hand draws a lightning bolt and moon beside the head with an orange arrow pointing up; \"LA EDAD\" and \"TU CABEZA\" stay crossed out, \"ACOSTUMBRARSE\" not. HARD CUT. SHOT 3 (7-10 s): the finger follows the orange arrow upward; the board is unchanged. Off-screen male voice-over, Argentinian Spanish (Rioplatense), voseo, calm; nobody on camera speaks; keep these words exactly: \"El pitido es real: lo escuchás vos y nadie más, pero es real. Y no se va porque lo ignores. Lo que sí pasa es que el estrés y el mal dormir lo suben, y cuanto más lo sufrís, más fuerte lo sentís.\" Audio without microphone, voice not isolated. The hand-written board labels are the only text allowed. No ui, no subtitles."]
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "cierre": [{"t": "Después", "secciones": [{"texto": "Clip a <b>Downloads/R74/c6/</b> → aviso y se edita c6 entera."}]}]
+}

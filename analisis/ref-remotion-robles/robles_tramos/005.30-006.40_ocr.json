@@ -1,0 +1,45 @@
+{
+ "subtitulo": {
+  "hay": true,
+  "y_centro": 0.221,
+  "altura_fija": false,
+  "frac_en_sitio": 0.9,
+  "tramos": [
+   {
+    "t0": 0.58,
+    "t1": 0.88,
+    "y": 0.221
+   },
+   {
+    "t0": 1.05,
+    "t1": 1.08,
+    "y": 0.129
+   }
+  ],
+  "mayusculas": false,
+  "prop_mayusculas": 0.056,
+  "n_carteles": 2,
+  "h_letra": 0.0385
+ },
+ "overlays": [
+  {
+   "t0": 0.05,
+   "t1": 0.88,
+   "texto": "Este",
+   "caja": [
+    0.435,
+    0.096,
+    0.561,
+    0.129
+   ],
+   "tipo": "rotulo",
+   "contraste": 186.0
+  }
+ ],
+ "texto_de_imagen": [],
+ "_meta": {
+  "dur_s": 1.1,
+  "seg_ocr": 1.4,
+  "fps": 30.0
+ }
+}

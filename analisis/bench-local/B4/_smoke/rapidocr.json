@@ -1,0 +1,28 @@
+{
+ "etapa": "B4",
+ "candidato": "rapidocr",
+ "fecha": "2026-10-14",
+ "puntaje": 0.936,
+ "metrica": "1-CER del texto del cartel (emoji aparte)",
+ "sentido": "mayor",
+ "n": 2,
+ "detalle": {
+  "texto_sim_media": 0.936,
+  "texto_exacto": 0.0,
+  "n_texto": 2
+ },
+ "info": {},
+ "s_por_fila": 0.453,
+ "segundos_total": 0.9,
+ "segundos_carga": 0.8,
+ "version": {
+  "python": "3.12.8",
+  "onnxruntime": "1.30.0"
+ },
+ "estado": "ok",
+ "comando": "python.exe scripts/analisis/bench_adaptadores.py rapidocr B4 --n 2",
+ "vram_pico_gb": 0.04,
+ "rss_proceso_pico_gb": 0.13,
+ "filas": "rapidocr_filas.json",
+ "gb_disco": 0.0
+}

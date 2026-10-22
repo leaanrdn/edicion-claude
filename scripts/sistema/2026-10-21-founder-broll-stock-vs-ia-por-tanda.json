@@ -1,0 +1,11 @@
+{
+ "fecha": "21-10",
+ "quien": "Leandro",
+ "cita": "probemos mitad de tanda solo stock y la otra ia · 1. sí (stock = stock real de internet) · misma tolerancia de repeticion b-roll para stock. la regla que choca que mencionas es variable. hoy era como decías pero quiero emplear esta estrategia hoy",
+ "reglas_archivo": "reglas/FOUNDER-GRABACION-REAL.md",
+ "reglas_seccion": "## B-roll FOUNDER: GENERADO y sin personas (16-10)",
+ "reglas_texto": "⛔ (21-10, Leandro) El ORIGEN del b-roll FOUNDER (generado en Flow por Leandro vs stock real de internet) es VARIABLE: lo define Leandro POR TANDA; la regla del 16-10 («GENERADO, ni stock ni banco») es el default cuando no dice nada. Tanda del 21-10 (H36 · H45 · H46 · H49) = PRUEBA mitad y mitad, POR RENOVADA: H36 y H46 sólo STOCK REAL de internet (gratis: `scripts/banco/stock_video.py`, Pexels/Mixkit; nunca el banco) · H45 y H49 GENERADO (prompts → Leandro en Flow). Para el stock rige la MISMA tolerancia de repetición que para el generado (nada repetido dentro del video ni entre FOUNDER: `broll_reuso_founder`) y el resto de la regla 16-10 (sin cabezas/caras, 1 clip con persona por video). Antes de una tanda FOUNDER, si Leandro no dijo el origen, se usa el default (generado). (Leandro 21-10: «probemos mitad de tanda solo stock y la otra ia» · «misma tolerancia de repeticion b-roll para stock» · «la regla… es variable… quiero emplear esta estrategia hoy»)",
+ "skills": ["renovacion"],
+ "skill_texto": "(21-10, Leandro) FOUNDER: origen del b-roll (generado vs stock real) = VARIABLE, lo define Leandro por tanda (default 16-10: generado). 21-10: H36/H46 stock real, H45/H49 generado; stock con la misma tolerancia de repetición.",
+ "recordatorio": "FOUNDER: origen del b-roll (Flow vs stock real de internet) lo define Leandro POR TANDA (default: generado). 21-10: H36/H46 stock · H45/H49 IA; misma tolerancia de repetición (Leandro 21-10)."
+}

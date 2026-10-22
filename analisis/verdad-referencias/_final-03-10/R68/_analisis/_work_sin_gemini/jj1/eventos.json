@@ -1,0 +1,4921 @@
+{
+ "fps": 30.0,
+ "dur_s": 333.23,
+ "cortes": [
+  1.63,
+  2.87,
+  3.87,
+  5.33,
+  10.47,
+  14.7,
+  19.07,
+  24.1,
+  26.9,
+  29.4,
+  31.4,
+  33.43,
+  37.7,
+  40.93,
+  44.8,
+  49.22,
+  53.13,
+  56.07,
+  61.13,
+  65.82,
+  66.2
+ ],
+ "transiciones": [
+  {
+   "t": 3.87,
+   "tipo": "apertura",
+   "dur": 0.33
+  }
+ ],
+ "_n_cuadros": 9997,
+ "_ocr_cuadros": 46,
+ "subtitulo": {
+  "hay": true,
+  "y_centro": 0.599,
+  "altura_fija": true,
+  "frac_en_sitio": 1.0,
+  "n_obs": 41,
+  "fuera_de_banda": [],
+  "h_letra": 0.0297,
+  "mayusculas": false,
+  "y0": 0.567,
+  "y1": 0.632
+ },
+ "bandas_subtitulo": [
+  {
+   "t0": 0.0,
+   "t1": 333.23,
+   "filas": [
+    17,
+    22
+   ],
+   "y0": 0.567,
+   "y1": 0.632,
+   "n_obs": 40,
+   "textos_distintos": 36
+  },
+  {
+   "t0": 0.0,
+   "t1": 1.63,
+   "filas": [
+    24,
+    29
+   ],
+   "y0": 0.805,
+   "y1": 0.845,
+   "n_obs": 1,
+   "textos_distintos": 1
+  }
+ ],
+ "banda_subtitulo_filas": [
+  17,
+  22
+ ],
+ "elementos": [
+  {
+   "tipo": "insert",
+   "t0": 5.33,
+   "t1": 10.47,
+   "caja": [
+    0.0,
+    0.469,
+    0.889,
+    1.0
+   ],
+   "fuente": "corte_parcial",
+   "dist_base": 70.2,
+   "encadenado": false,
+   "_ts": [
+    7.13,
+    9.19
+   ],
+   "textos": [],
+   "apertura": {
+    "tipo": null,
+    "transicion": "zoom",
+    "duracion_s": 1.46,
+    "antes_s": 0.43,
+    "despues_s": 1.03,
+    "motivo": "el otro plano tambien cambia (zoom 0.43 s): transicion, no apertura"
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 0.98,
+     "nit0": 1.05,
+     "brillo0": 8.0,
+     "contraste0": 0.99,
+     "mov_ke": 7
+    }
+   },
+   "interior": "video",
+   "medio": "video"
+  }
+ ],
+ "composiciones_parciales": [
+  {
+   "t0": 0.0,
+   "t1": 5.33,
+   "caja_cambia": [
+    0.0,
+    0.5,
+    1.0,
+    1.0
+   ],
+   "cortes": [
+    1.63,
+    2.87,
+    3.87
+   ],
+   "orientacion": "h",
+   "costura": 0.578,
+   "fuente": "corte_parcial"
+  },
+  {
+   "t0": 5.33,
+   "t1": 14.7,
+   "orientacion": "h",
+   "costura": 0.6,
+   "caja_cambia": [
+    0.0,
+    0.6,
+    1.0,
+    1.0
+   ],
+   "cortes": [
+    10.47
+   ],
+   "fuente": "costura_persistente",
+   "sin_aroll": true
+  },
+  {
+   "t0": 14.7,
+   "t1": 29.4,
+   "caja_cambia": [
+    0.0,
+    0.438,
+    1.0,
+    1.0
+   ],
+   "cortes": [
+    19.07,
+    24.1,
+    26.9
+   ],
+   "orientacion": "h",
+   "costura": 0.572,
+   "fuente": "corte_parcial"
+  },
+  {
+   "t0": 29.4,
+   "t1": 33.43,
+   "orientacion": "h",
+   "costura": 0.556,
+   "caja_cambia": [
+    0.0,
+    0.556,
+    1.0,
+    1.0
+   ],
+   "cortes": [
+    31.4
+   ],
+   "fuente": "costura_persistente",
+   "sin_aroll": true
+  },
+  {
+   "t0": 33.43,
+   "t1": 49.22,
+   "caja_cambia": [
+    0.0,
+    0.688,
+    1.0,
+    1.0
+   ],
+   "cortes": [
+    37.7,
+    40.93,
+    44.8
+   ],
+   "orientacion": "h",
+   "costura": 0.581,
+   "fuente": "corte_parcial"
+  },
+  {
+   "t0": 53.13,
+   "t1": 61.13,
+   "caja_cambia": [
+    0.0,
+    0.5,
+    1.0,
+    1.0
+   ],
+   "cortes": [
+    56.07
+   ],
+   "orientacion": "h",
+   "costura": 0.581,
+   "fuente": "corte_parcial"
+  }
+ ],
+ "textos": [
+  {
+   "texto": "NATURE'S BOUNT Ginkgo Biloba",
+   "t": 0.35,
+   "caja": [
+    0.349,
+    0.723,
+    0.574,
+    0.82
+   ],
+   "h": 0.0427,
+   "contraste": 185.0
+  },
+  {
+   "texto": "aMemory'",
+   "t": 0.35,
+   "caja": [
+    0.454,
+    0.834,
+    0.551,
+    0.853
+   ],
+   "h": 0.0187,
+   "contraste": 128.0
+  },
+  {
+   "texto": "PHARMATO",
+   "t": 27.25,
+   "caja": [
+    0.424,
+    0.782,
+    0.518,
+    0.871
+   ],
+   "h": 0.0885,
+   "contraste": 139.0
+  }
+ ],
+ "_descartados": [
+  {
+   "t0": 255.93,
+   "t1": 257.4,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 329.8,
+   "t1": 331.03,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 178.9,
+   "t1": 180.47,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 319.3,
+   "t1": 320.53,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 112.7,
+   "t1": 114.8,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 203.8,
+   "t1": 205.23,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 177.7,
+   "t1": 179.37,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 147.87,
+   "t1": 150.0,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 32.13,
+   "t1": 33.33,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "solo_entrada"
+  },
+  {
+   "t0": 263.7,
+   "t1": 265.37,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 193.33,
+   "t1": 195.03,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 315.97,
+   "t1": 317.73,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 223.43,
+   "t1": 225.0,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 271.4,
+   "t1": 272.17,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 153.93,
+   "t1": 155.33,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 328.1,
+   "t1": 331.27,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 92.9,
+   "t1": 95.0,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 112.8,
+   "t1": 114.03,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 210.8,
+   "t1": 212.93,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 315.0,
+   "t1": 316.47,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 129.2,
+   "t1": 130.73,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 130.07,
+   "t1": 132.73,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 216.97,
+   "t1": 219.2,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 297.33,
+   "t1": 298.87,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 158.13,
+   "t1": 161.0,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 78.17,
+   "t1": 78.97,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 111.57,
+   "t1": 113.23,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 249.8,
+   "t1": 251.73,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 259.97,
+   "t1": 261.87,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 271.37,
+   "t1": 272.0,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 279.73,
+   "t1": 280.3,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 295.13,
+   "t1": 297.4,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 246.93,
+   "t1": 249.5,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 325.3,
+   "t1": 326.3,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 324.17,
+   "t1": 325.4,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 176.7,
+   "t1": 179.7,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 246.13,
+   "t1": 247.53,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 111.1,
+   "t1": 113.07,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 182.03,
+   "t1": 185.77,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 311.8,
+   "t1": 312.9,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 161.03,
+   "t1": 163.4,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 85.0,
+   "t1": 85.6,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 274.77,
+   "t1": 276.57,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 252.03,
+   "t1": 252.9,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 299.97,
+   "t1": 301.97,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 126.1,
+   "t1": 127.87,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 306.37,
+   "t1": 307.2,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 264.9,
+   "t1": 268.33,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 327.43,
+   "t1": 328.2,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 68.67,
+   "t1": 70.2,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 269.5,
+   "t1": 272.0,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 255.57,
+   "t1": 257.77,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 287.2,
+   "t1": 287.83,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 159.3,
+   "t1": 168.23,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 318.37,
+   "t1": 319.13,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 98.03,
+   "t1": 100.9,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 287.17,
+   "t1": 288.2,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 178.97,
+   "t1": 180.27,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 306.37,
+   "t1": 308.67,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 299.53,
+   "t1": 301.77,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 268.9,
+   "t1": 269.57,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 324.13,
+   "t1": 326.93,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 321.8,
+   "t1": 322.93,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 312.4,
+   "t1": 314.73,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 84.53,
+   "t1": 85.23,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 238.77,
+   "t1": 240.97,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 144.2,
+   "t1": 145.83,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 267.03,
+   "t1": 268.3,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 169.27,
+   "t1": 170.47,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 75.43,
+   "t1": 77.23,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 143.67,
+   "t1": 145.13,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 292.87,
+   "t1": 293.97,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 68.1,
+   "t1": 70.23,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 312.33,
+   "t1": 313.5,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 293.8,
+   "t1": 294.97,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 267.87,
+   "t1": 269.2,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 111.73,
+   "t1": 112.8,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 225.57,
+   "t1": 228.13,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 327.37,
+   "t1": 328.13,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 225.37,
+   "t1": 226.13,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 175.1,
+   "t1": 175.83,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 241.43,
+   "t1": 243.3,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 253.93,
+   "t1": 255.63,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 308.67,
+   "t1": 309.4,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 90.27,
+   "t1": 92.0,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 94.1,
+   "t1": 96.5,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 153.6,
+   "t1": 159.43,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 86.73,
+   "t1": 88.2,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 281.6,
+   "t1": 284.13,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 145.67,
+   "t1": 147.4,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 176.9,
+   "t1": 179.43,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 108.4,
+   "t1": 112.7,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 198.9,
+   "t1": 199.8,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 239.13,
+   "t1": 240.23,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 227.1,
+   "t1": 228.1,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 95.63,
+   "t1": 97.7,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 214.9,
+   "t1": 216.1,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 83.73,
+   "t1": 84.67,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 263.7,
+   "t1": 264.6,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 239.9,
+   "t1": 241.03,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 67.87,
+   "t1": 69.0,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 150.63,
+   "t1": 151.87,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 269.43,
+   "t1": 270.13,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 97.53,
+   "t1": 98.27,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 249.33,
+   "t1": 255.3,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 314.0,
+   "t1": 315.6,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 210.87,
+   "t1": 212.93,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 183.3,
+   "t1": 184.17,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 282.47,
+   "t1": 284.63,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 290.73,
+   "t1": 292.37,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 177.3,
+   "t1": 178.0,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 193.17,
+   "t1": 195.87,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 236.97,
+   "t1": 239.33,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 261.8,
+   "t1": 263.93,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 296.37,
+   "t1": 297.97,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 115.43,
+   "t1": 117.37,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 326.03,
+   "t1": 331.27,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 297.77,
+   "t1": 298.93,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 264.2,
+   "t1": 266.7,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 317.17,
+   "t1": 318.07,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 190.63,
+   "t1": 192.17,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 123.07,
+   "t1": 124.6,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 265.37,
+   "t1": 266.4,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 104.73,
+   "t1": 106.07,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 67.87,
+   "t1": 69.0,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 252.0,
+   "t1": 252.9,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 151.63,
+   "t1": 154.2,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 285.4,
+   "t1": 288.33,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 168.0,
+   "t1": 168.57,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 221.33,
+   "t1": 222.27,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 168.33,
+   "t1": 169.93,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 75.37,
+   "t1": 76.23,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 180.9,
+   "t1": 182.67,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 76.67,
+   "t1": 79.73,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 94.73,
+   "t1": 96.07,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 327.37,
+   "t1": 329.53,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 172.2,
+   "t1": 175.07,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 255.67,
+   "t1": 257.37,
+   "motivo": "sin cupo de OCR (pide texto y hay mas de 40 candidatos)",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 10.6,
+   "t1": 12.57,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "solo_salida"
+  },
+  {
+   "t0": 12.33,
+   "t1": 13.8,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_movil"
+  },
+  {
+   "t0": 17.77,
+   "t1": 19.0,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "solo_entrada"
+  },
+  {
+   "t0": 31.47,
+   "t1": 31.87,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "solo_salida"
+  },
+  {
+   "t0": 32.13,
+   "t1": 33.33,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "solo_entrada_movil"
+  },
+  {
+   "t0": 71.03,
+   "t1": 73.87,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 74.37,
+   "t1": 76.97,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 94.1,
+   "t1": 96.5,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 98.63,
+   "t1": 99.43,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 108.23,
+   "t1": 110.4,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 110.9,
+   "t1": 112.23,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 111.57,
+   "t1": 113.27,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 117.6,
+   "t1": 119.43,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 120.97,
+   "t1": 123.6,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 124.13,
+   "t1": 126.2,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 128.67,
+   "t1": 129.23,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_movil"
+  },
+  {
+   "t0": 130.53,
+   "t1": 131.63,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 133.23,
+   "t1": 134.13,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 135.57,
+   "t1": 137.37,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 140.47,
+   "t1": 142.53,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 148.7,
+   "t1": 149.83,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 156.9,
+   "t1": 158.37,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 173.57,
+   "t1": 174.67,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 178.93,
+   "t1": 180.23,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 182.07,
+   "t1": 183.43,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 185.13,
+   "t1": 187.6,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 186.17,
+   "t1": 188.23,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 192.5,
+   "t1": 193.83,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 199.2,
+   "t1": 201.6,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 204.9,
+   "t1": 208.2,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 210.87,
+   "t1": 212.9,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 233.37,
+   "t1": 233.97,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 235.77,
+   "t1": 237.3,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 236.93,
+   "t1": 237.87,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 247.07,
+   "t1": 248.8,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 261.83,
+   "t1": 263.97,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 274.73,
+   "t1": 275.83,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 282.27,
+   "t1": 285.13,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 312.37,
+   "t1": 313.43,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 324.23,
+   "t1": 324.73,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_movil"
+  }
+ ],
+ "_lineas_ocr_dirigido": [
+  {
+   "t": 7.13,
+   "txt": "hevistoatodosfracasar",
+   "sc": 0.998,
+   "x0": 0.2262,
+   "y0": 0.5854,
+   "x1": 0.7738,
+   "y1": 0.6125,
+   "con": 224.0
+  },
+  {
+   "t": 9.19,
+   "txt": "aqui te explico por qué soy",
+   "sc": 0.954,
+   "x0": 0.1981,
+   "y0": 0.5854,
+   "x1": 0.8019,
+   "y1": 0.6156,
+   "con": 214.0
+  },
+  {
+   "t": 9.33,
+   "txt": "aqui te explico por qué soy",
+   "sc": 0.952,
+   "x0": 0.1981,
+   "y0": 0.5854,
+   "x1": 0.8019,
+   "y1": 0.6156,
+   "con": 214.0
+  },
+  {
+   "t": 10.77,
+   "txt": "otorrinolaringologa",
+   "sc": 0.994,
+   "x0": 0.2897,
+   "y0": 0.5833,
+   "x1": 0.7103,
+   "y1": 0.6167,
+   "con": 214.1
+  },
+  {
+   "t": 12.43,
+   "txt": "22anostratandoenfermedadesdel",
+   "sc": 0.999,
+   "x0": 0.1028,
+   "y0": 0.5687,
+   "x1": 0.8953,
+   "y1": 0.5948,
+   "con": 229.0
+  },
+  {
+   "t": 12.43,
+   "txt": "oido",
+   "sc": 0.979,
+   "x0": 0.4542,
+   "y0": 0.601,
+   "x1": 0.5645,
+   "y1": 0.6302,
+   "con": 225.0
+  },
+  {
+   "t": 13.12,
+   "txt": "22anostratandoenfermedadesdel",
+   "sc": 0.996,
+   "x0": 0.1047,
+   "y0": 0.5687,
+   "x1": 0.8953,
+   "y1": 0.5948,
+   "con": 229.0
+  },
+  {
+   "t": 13.12,
+   "txt": "oido",
+   "sc": 0.982,
+   "x0": 0.4542,
+   "y0": 0.601,
+   "x1": 0.5626,
+   "y1": 0.6302,
+   "con": 226.7
+  },
+  {
+   "t": 18.54,
+   "txt": "dejame repasar",
+   "sc": 0.979,
+   "x0": 0.3234,
+   "y0": 0.5844,
+   "x1": 0.6748,
+   "y1": 0.6188,
+   "con": 208.0
+  },
+  {
+   "t": 18.54,
+   "txt": "nn",
+   "sc": 0.74,
+   "x0": 0.1869,
+   "y0": 0.5958,
+   "x1": 0.3159,
+   "y1": 0.6417,
+   "con": 125.0
+  },
+  {
+   "t": 31.67,
+   "txt": "门店团长的这保",
+   "sc": 0.742,
+   "x0": 0.8897,
+   "y0": 0.1635,
+   "x1": 0.9925,
+   "y1": 0.1844,
+   "con": 41.0
+  },
+  {
+   "t": 31.67,
+   "txt": "通过兴盛代选社区",
+   "sc": 0.814,
+   "x0": 0.8748,
+   "y0": 0.1927,
+   "x1": 0.9963,
+   "y1": 0.2156,
+   "con": 45.0
+  },
+  {
+   "t": 31.67,
+   "txt": "下生意变得更加大爆",
+   "sc": 0.884,
+   "x0": 0.8729,
+   "y0": 0.2073,
+   "x1": 0.9981,
+   "y1": 0.2302,
+   "con": 51.0
+  },
+  {
+   "t": 31.67,
+   "txt": "在这种利好形势下，",
+   "sc": 0.824,
+   "x0": 0.8598,
+   "y0": 0.2406,
+   "x1": 0.9888,
+   "y1": 0.2594,
+   "con": 44.0
+  },
+  {
+   "t": 31.67,
+   "txt": "全果道管销，兴盛优选",
+   "sc": 0.683,
+   "x0": 0.8579,
+   "y0": 0.2562,
+   "x1": 0.9981,
+   "y1": 0.274,
+   "con": 50.0
+  },
+  {
+   "t": 31.67,
+   "txt": "大社群的关盛优选指幕乐",
+   "sc": 0.661,
+   "x0": 0.8523,
+   "y0": 0.2708,
+   "x1": 0.9981,
+   "y1": 0.2885,
+   "con": 50.5
+  },
+  {
+   "t": 31.67,
+   "txt": "轻美乡村团长分绍，在审核",
+   "sc": 0.742,
+   "x0": 0.8393,
+   "y0": 0.301,
+   "x1": 0.9981,
+   "y1": 0.3177,
+   "con": 46.0
+  },
+  {
+   "t": 31.67,
+   "txt": "方能正式开团类货，在定仪",
+   "sc": 0.812,
+   "x0": 0.8374,
+   "y0": 0.3156,
+   "x1": 0.9981,
+   "y1": 0.3344,
+   "con": 42.0
+  },
+  {
+   "t": 31.67,
+   "txt": "国的众多夫委店、便利结题",
+   "sc": 0.799,
+   "x0": 0.8318,
+   "y0": 0.3302,
+   "x1": 0.9981,
+   "y1": 0.3521,
+   "con": 45.0
+  },
+  {
+   "t": 31.67,
+   "txt": "EKY",
+   "sc": 0.641,
+   "x0": 0.8187,
+   "y0": 0.3583,
+   "x1": 0.8692,
+   "y1": 0.376,
+   "con": 50.0
+  },
+  {
+   "t": 31.67,
+   "txt": "肉委1855个字中交中国",
+   "sc": 0.582,
+   "x0": 0.5514,
+   "y0": 0.4594,
+   "x1": 0.7178,
+   "y1": 0.4979,
+   "con": 39.0
+  },
+  {
+   "t": 31.67,
+   "txt": "在这量轴入你要投素的内容",
+   "sc": 0.859,
+   "x0": 0.5701,
+   "y0": 0.4792,
+   "x1": 0.7159,
+   "y1": 0.5188,
+   "con": 210.0
+  },
+  {
+   "t": 31.67,
+   "txt": "cualquier pagina",
+   "sc": 0.996,
+   "x0": 0.314,
+   "y0": 0.5865,
+   "x1": 0.6897,
+   "y1": 0.6167,
+   "con": 221.0
+  },
+  {
+   "t": 33.05,
+   "txt": "通过兴盛优选社区区",
+   "sc": 0.835,
+   "x0": 0.8785,
+   "y0": 0.1854,
+   "x1": 0.9981,
+   "y1": 0.2083,
+   "con": 44.0
+  },
+  {
+   "t": 33.05,
+   "txt": "下生意变得更加火您",
+   "sc": 0.845,
+   "x0": 0.8748,
+   "y0": 0.2,
+   "x1": 0.9981,
+   "y1": 0.224,
+   "con": 50.0
+  },
+  {
+   "t": 33.05,
+   "txt": "在过种利好形务下，",
+   "sc": 0.873,
+   "x0": 0.8617,
+   "y0": 0.2333,
+   "x1": 0.9869,
+   "y1": 0.2521,
+   "con": 45.0
+  },
+  {
+   "t": 33.05,
+   "txt": "全采造营销，兴盛优选",
+   "sc": 0.653,
+   "x0": 0.8579,
+   "y0": 0.249,
+   "x1": 0.9981,
+   "y1": 0.2677,
+   "con": 49.0
+  },
+  {
+   "t": 33.05,
+   "txt": "大社都的兴盛优选招幕",
+   "sc": 0.739,
+   "x0": 0.8542,
+   "y0": 0.2646,
+   "x1": 0.9981,
+   "y1": 0.2823,
+   "con": 51.0
+  },
+  {
+   "t": 33.05,
+   "txt": "提美乡村团长介绍、在审程",
+   "sc": 0.681,
+   "x0": 0.843,
+   "y0": 0.2938,
+   "x1": 0.9981,
+   "y1": 0.3115,
+   "con": 45.0
+  },
+  {
+   "t": 33.05,
+   "txt": "方极正式开团类货，在定位",
+   "sc": 0.776,
+   "x0": 0.8393,
+   "y0": 0.3094,
+   "x1": 0.9981,
+   "y1": 0.3281,
+   "con": 42.0
+  },
+  {
+   "t": 33.05,
+   "txt": "国的众多夫委店、便利重",
+   "sc": 0.787,
+   "x0": 0.8336,
+   "y0": 0.324,
+   "x1": 0.9981,
+   "y1": 0.3448,
+   "con": 45.0
+  },
+  {
+   "t": 33.05,
+   "txt": "汽页185个字2中文中0",
+   "sc": 0.579,
+   "x0": 0.557,
+   "y0": 0.4542,
+   "x1": 0.7215,
+   "y1": 0.4917,
+   "con": 37.0
+  },
+  {
+   "t": 33.05,
+   "txt": "在这量输入你要投素的内容",
+   "sc": 0.876,
+   "x0": 0.5682,
+   "y0": 0.4729,
+   "x1": 0.7196,
+   "y1": 0.5135,
+   "con": 211.0
+  },
+  {
+   "t": 33.05,
+   "txt": "webcualquierforodetinnitustoma",
+   "sc": 0.998,
+   "x0": 0.1065,
+   "y0": 0.5687,
+   "x1": 0.8972,
+   "y1": 0.5979,
+   "con": 220.0
+  },
+  {
+   "t": 33.05,
+   "txt": "Gingko",
+   "sc": 1.0,
+   "x0": 0.4243,
+   "y0": 0.601,
+   "x1": 0.5944,
+   "y1": 0.6333,
+   "con": 213.0
+  },
+  {
+   "t": 73.0,
+   "txt": "después de que el Gingko",
+   "sc": 0.961,
+   "x0": 0.2093,
+   "y0": 0.5833,
+   "x1": 0.7925,
+   "y1": 0.6167,
+   "con": 219.0
+  },
+  {
+   "t": 75.91,
+   "txt": "falla los pacientes prueban terapia",
+   "sc": 0.997,
+   "x0": 0.1065,
+   "y0": 0.5667,
+   "x1": 0.8785,
+   "y1": 0.6021,
+   "con": 207.0
+  },
+  {
+   "t": 75.91,
+   "txt": "desonido",
+   "sc": 0.999,
+   "x0": 0.3869,
+   "y0": 0.6021,
+   "x1": 0.6168,
+   "y1": 0.6302,
+   "con": 223.0
+  },
+  {
+   "t": 80.17,
+   "txt": "generadoresquecuestancientos",
+   "sc": 0.997,
+   "x0": 0.1215,
+   "y0": 0.5677,
+   "x1": 0.8673,
+   "y1": 0.599,
+   "con": 219.0
+  },
+  {
+   "t": 80.17,
+   "txt": "dedolares",
+   "sc": 0.994,
+   "x0": 0.3794,
+   "y0": 0.6,
+   "x1": 0.6262,
+   "y1": 0.6302,
+   "con": 219.0
+  },
+  {
+   "t": 88.97,
+   "txt": "laterapiadesonidonotocael",
+   "sc": 0.997,
+   "x0": 0.1589,
+   "y0": 0.5677,
+   "x1": 0.8318,
+   "y1": 0.5979,
+   "con": 216.0
+  },
+  {
+   "t": 88.97,
+   "txt": "origendelproblema",
+   "sc": 0.998,
+   "x0": 0.2748,
+   "y0": 0.6,
+   "x1": 0.729,
+   "y1": 0.6323,
+   "con": 213.8
+  },
+  {
+   "t": 93.8,
+   "txt": "lascelulasciliadassiguen",
+   "sc": 0.988,
+   "x0": 0.2037,
+   "y0": 0.5667,
+   "x1": 0.7832,
+   "y1": 0.5979,
+   "con": 221.0
+  },
+  {
+   "t": 93.8,
+   "txt": "muriendose",
+   "sc": 0.981,
+   "x0": 0.3664,
+   "y0": 0.6031,
+   "x1": 0.6336,
+   "y1": 0.6292,
+   "con": 232.6
+  },
+  {
+   "t": 94.68,
+   "txt": "lascelulasciliadassiguen",
+   "sc": 0.988,
+   "x0": 0.2037,
+   "y0": 0.5667,
+   "x1": 0.7832,
+   "y1": 0.5979,
+   "con": 221.0
+  },
+  {
+   "t": 94.68,
+   "txt": "muriendose",
+   "sc": 0.981,
+   "x0": 0.3664,
+   "y0": 0.6031,
+   "x1": 0.6336,
+   "y1": 0.6292,
+   "con": 232.6
+  },
+  {
+   "t": 98.93,
+   "txt": "mientras la causa se sigue",
+   "sc": 0.981,
+   "x0": 0.1963,
+   "y0": 0.5677,
+   "x1": 0.7907,
+   "y1": 0.6,
+   "con": 211.0
+  },
+  {
+   "t": 98.93,
+   "txt": "agravando",
+   "sc": 0.978,
+   "x0": 0.3776,
+   "y0": 0.6021,
+   "x1": 0.6224,
+   "y1": 0.6323,
+   "con": 222.2
+  },
+  {
+   "t": 99.25,
+   "txt": "mientras la causa se sigue",
+   "sc": 0.982,
+   "x0": 0.1963,
+   "y0": 0.5677,
+   "x1": 0.7907,
+   "y1": 0.6,
+   "con": 211.3
+  },
+  {
+   "t": 99.25,
+   "txt": "agravando",
+   "sc": 0.995,
+   "x0": 0.3776,
+   "y0": 0.6021,
+   "x1": 0.6243,
+   "y1": 0.6323,
+   "con": 221.3
+  },
+  {
+   "t": 101.43,
+   "txt": "auncocheconelmotor",
+   "sc": 0.998,
+   "x0": 0.228,
+   "y0": 0.5865,
+   "x1": 0.7701,
+   "y1": 0.6125,
+   "con": 218.0
+  },
+  {
+   "t": 105.2,
+   "txt": "el motor se sigue rompiendo",
+   "sc": 0.948,
+   "x0": 0.1832,
+   "y0": 0.5854,
+   "x1": 0.8187,
+   "y1": 0.6156,
+   "con": 217.0
+  },
+  {
+   "t": 107.3,
+   "txt": "solucionfallidanumerotres",
+   "sc": 0.996,
+   "x0": 0.1869,
+   "y0": 0.5698,
+   "x1": 0.7981,
+   "y1": 0.5948,
+   "con": 229.0
+  },
+  {
+   "t": 107.3,
+   "txt": "audifonosparatinitus",
+   "sc": 0.997,
+   "x0": 0.2598,
+   "y0": 0.6042,
+   "x1": 0.7421,
+   "y1": 0.6292,
+   "con": 233.0
+  },
+  {
+   "t": 109.0,
+   "txt": "solucionfallidanumerotres",
+   "sc": 0.996,
+   "x0": 0.1869,
+   "y0": 0.5698,
+   "x1": 0.8,
+   "y1": 0.5948,
+   "con": 229.0
+  },
+  {
+   "t": 109.0,
+   "txt": "audifonosparatinitus",
+   "sc": 0.997,
+   "x0": 0.2561,
+   "y0": 0.601,
+   "x1": 0.7439,
+   "y1": 0.6302,
+   "con": 222.0
+  },
+  {
+   "t": 109.41,
+   "txt": "solucionfallidanumerotres",
+   "sc": 0.996,
+   "x0": 0.1869,
+   "y0": 0.5698,
+   "x1": 0.8,
+   "y1": 0.5948,
+   "con": 229.0
+  },
+  {
+   "t": 109.41,
+   "txt": "audifonosparatinitus",
+   "sc": 0.998,
+   "x0": 0.2579,
+   "y0": 0.601,
+   "x1": 0.7439,
+   "y1": 0.6302,
+   "con": 223.0
+  },
+  {
+   "t": 110.33,
+   "txt": "1500-2000$por un audifono",
+   "sc": 0.969,
+   "x0": 0.1701,
+   "y0": 0.5833,
+   "x1": 0.8299,
+   "y1": 0.6135,
+   "con": 219.0
+  },
+  {
+   "t": 111.45,
+   "txt": "1500-2000$porunaudifono",
+   "sc": 0.992,
+   "x0": 0.172,
+   "y0": 0.5854,
+   "x1": 0.8299,
+   "y1": 0.6125,
+   "con": 226.0
+  },
+  {
+   "t": 112.41,
+   "txt": "1500-2000$porunaudifono",
+   "sc": 0.992,
+   "x0": 0.172,
+   "y0": 0.5854,
+   "x1": 0.8299,
+   "y1": 0.6125,
+   "con": 226.0
+  },
+  {
+   "t": 113.43,
+   "txt": "que supuestamenteredirige el",
+   "sc": 0.973,
+   "x0": 0.1551,
+   "y0": 0.5677,
+   "x1": 0.8336,
+   "y1": 0.6,
+   "con": 214.0
+  },
+  {
+   "t": 113.43,
+   "txt": "ruido",
+   "sc": 0.998,
+   "x0": 0.4411,
+   "y0": 0.6021,
+   "x1": 0.5607,
+   "y1": 0.6292,
+   "con": 227.7
+  },
+  {
+   "t": 116.03,
+   "txt": "lospacientesloscomprancon",
+   "sc": 0.995,
+   "x0": 0.1514,
+   "y0": 0.5687,
+   "x1": 0.8393,
+   "y1": 0.601,
+   "con": 214.0
+  },
+  {
+   "t": 116.03,
+   "txt": "esperanza",
+   "sc": 0.998,
+   "x0": 0.385,
+   "y0": 0.6062,
+   "x1": 0.6206,
+   "y1": 0.6323,
+   "con": 230.0
+  },
+  {
+   "t": 118.28,
+   "txt": "alasdossemanas",
+   "sc": 0.998,
+   "x0": 0.2916,
+   "y0": 0.5865,
+   "x1": 0.7084,
+   "y1": 0.6125,
+   "con": 224.0
+  },
+  {
+   "t": 121.8,
+   "txt": "vuelve igual que antes",
+   "sc": 0.951,
+   "x0": 0.2505,
+   "y0": 0.5844,
+   "x1": 0.7495,
+   "y1": 0.6167,
+   "con": 215.4
+  },
+  {
+   "t": 122.83,
+   "txt": "aqui estaporquefalla",
+   "sc": 0.981,
+   "x0": 0.2617,
+   "y0": 0.5854,
+   "x1": 0.7421,
+   "y1": 0.6156,
+   "con": 222.0
+  },
+  {
+   "t": 124.8,
+   "txt": "los audifonos para tinitus",
+   "sc": 0.996,
+   "x0": 0.2187,
+   "y0": 0.5833,
+   "x1": 0.7832,
+   "y1": 0.6156,
+   "con": 211.0
+  },
+  {
+   "t": 128.92,
+   "txt": "tunervio",
+   "sc": 0.999,
+   "x0": 0.4,
+   "y0": 0.5865,
+   "x1": 0.6,
+   "y1": 0.6125,
+   "con": 215.6
+  },
+  {
+   "t": 129.37,
+   "txt": "auditivononecesitaundispositivo",
+   "sc": 0.998,
+   "x0": 0.1103,
+   "y0": 0.5698,
+   "x1": 0.8766,
+   "y1": 0.5969,
+   "con": 223.0
+  },
+  {
+   "t": 129.37,
+   "txt": "electronico",
+   "sc": 0.997,
+   "x0": 0.3757,
+   "y0": 0.601,
+   "x1": 0.6262,
+   "y1": 0.6292,
+   "con": 231.0
+  },
+  {
+   "t": 131.06,
+   "txt": "auditivononecesitaundispositivo",
+   "sc": 0.998,
+   "x0": 0.1103,
+   "y0": 0.5698,
+   "x1": 0.8766,
+   "y1": 0.5969,
+   "con": 225.0
+  },
+  {
+   "t": 131.06,
+   "txt": "electronico",
+   "sc": 0.998,
+   "x0": 0.3757,
+   "y0": 0.601,
+   "x1": 0.6262,
+   "y1": 0.6292,
+   "con": 233.0
+  },
+  {
+   "t": 133.83,
+   "txt": "llegandoa lascelulascorrectas",
+   "sc": 0.975,
+   "x0": 0.1495,
+   "y0": 0.5844,
+   "x1": 0.8505,
+   "y1": 0.6146,
+   "con": 220.0
+  },
+  {
+   "t": 134.23,
+   "txt": "llegando a las células correctas",
+   "sc": 0.948,
+   "x0": 0.1477,
+   "y0": 0.5833,
+   "x1": 0.8523,
+   "y1": 0.6156,
+   "con": 213.0
+  },
+  {
+   "t": 136.33,
+   "txt": "ningun audifonova a regenerar una",
+   "sc": 0.964,
+   "x0": 0.1065,
+   "y0": 0.5677,
+   "x1": 0.8991,
+   "y1": 0.599,
+   "con": 213.0
+  },
+  {
+   "t": 136.33,
+   "txt": "célula",
+   "sc": 0.918,
+   "x0": 0.4355,
+   "y0": 0.601,
+   "x1": 0.5794,
+   "y1": 0.6302,
+   "con": 226.5
+  },
+  {
+   "t": 138.63,
+   "txt": "ningun audifonova areducir la",
+   "sc": 0.977,
+   "x0": 0.1514,
+   "y0": 0.5687,
+   "x1": 0.8374,
+   "y1": 0.5979,
+   "con": 217.0
+  },
+  {
+   "t": 138.63,
+   "txt": "inflamaciondelnervio",
+   "sc": 0.994,
+   "x0": 0.2542,
+   "y0": 0.6,
+   "x1": 0.7458,
+   "y1": 0.6292,
+   "con": 223.0
+  },
+  {
+   "t": 141.48,
+   "txt": "estas gastando una fortuna en un",
+   "sc": 0.974,
+   "x0": 0.1178,
+   "y0": 0.5677,
+   "x1": 0.8729,
+   "y1": 0.599,
+   "con": 218.0
+  },
+  {
+   "t": 141.48,
+   "txt": "parcheexterno",
+   "sc": 0.999,
+   "x0": 0.3271,
+   "y0": 0.6,
+   "x1": 0.671,
+   "y1": 0.6323,
+   "con": 218.7
+  },
+  {
+   "t": 148.99,
+   "txt": "betahistina$300al mes",
+   "sc": 0.963,
+   "x0": 0.2355,
+   "y0": 0.5833,
+   "x1": 0.7645,
+   "y1": 0.6125,
+   "con": 225.0
+  },
+  {
+   "t": 157.22,
+   "txt": "sanguineoeneloidointernoesoes",
+   "sc": 0.997,
+   "x0": 0.1047,
+   "y0": 0.5687,
+   "x1": 0.8972,
+   "y1": 0.5979,
+   "con": 215.0
+  },
+  {
+   "t": 157.22,
+   "txt": "real",
+   "sc": 0.997,
+   "x0": 0.4579,
+   "y0": 0.6031,
+   "x1": 0.5533,
+   "y1": 0.6302,
+   "con": 222.5
+  },
+  {
+   "t": 161.37,
+   "txt": "no reducela inflamacion cronica",
+   "sc": 0.962,
+   "x0": 0.1327,
+   "y0": 0.5698,
+   "x1": 0.8523,
+   "y1": 0.5948,
+   "con": 229.0
+  },
+  {
+   "t": 161.37,
+   "txt": "delnervioauditivo",
+   "sc": 0.997,
+   "x0": 0.2953,
+   "y0": 0.6031,
+   "x1": 0.7047,
+   "y1": 0.6281,
+   "con": 228.0
+  },
+  {
+   "t": 168.47,
+   "txt": "estastomandoelmedicamento",
+   "sc": 0.998,
+   "x0": 0.1421,
+   "y0": 0.5677,
+   "x1": 0.843,
+   "y1": 0.5969,
+   "con": 221.0
+  },
+  {
+   "t": 168.47,
+   "txt": "indefinidamente",
+   "sc": 0.996,
+   "x0": 0.3196,
+   "y0": 0.601,
+   "x1": 0.6785,
+   "y1": 0.6292,
+   "con": 228.0
+  },
+  {
+   "t": 171.1,
+   "txt": "gastando $300 al mes",
+   "sc": 0.999,
+   "x0": 0.2505,
+   "y0": 0.5802,
+   "x1": 0.7495,
+   "y1": 0.6177,
+   "con": 198.0
+  },
+  {
+   "t": 174.15,
+   "txt": "y no estas arreglando la causa raiz",
+   "sc": 0.951,
+   "x0": 0.1121,
+   "y0": 0.5813,
+   "x1": 0.8879,
+   "y1": 0.6156,
+   "con": 202.0
+  },
+  {
+   "t": 175.33,
+   "txt": "estoesloquelas4soluciones",
+   "sc": 0.998,
+   "x0": 0.1533,
+   "y0": 0.5698,
+   "x1": 0.8355,
+   "y1": 0.5979,
+   "con": 222.0
+  },
+  {
+   "t": 175.33,
+   "txt": "tienenencomun",
+   "sc": 0.997,
+   "x0": 0.3103,
+   "y0": 0.6021,
+   "x1": 0.686,
+   "y1": 0.6292,
+   "con": 223.0
+  },
+  {
+   "t": 177.33,
+   "txt": "todasseenfocanenloequivocado",
+   "sc": 0.998,
+   "x0": 0.1009,
+   "y0": 0.5677,
+   "x1": 0.8804,
+   "y1": 0.5979,
+   "con": 218.0
+  },
+  {
+   "t": 177.33,
+   "txt": "el Gingko",
+   "sc": 0.962,
+   "x0": 0.3888,
+   "y0": 0.6,
+   "x1": 0.6112,
+   "y1": 0.6344,
+   "con": 214.0
+  },
+  {
+   "t": 179.88,
+   "txt": "enpastillaintentallegaraloidosin",
+   "sc": 0.994,
+   "x0": 0.1084,
+   "y0": 0.5687,
+   "x1": 0.8748,
+   "y1": 0.5979,
+   "con": 221.0
+  },
+  {
+   "t": 179.88,
+   "txt": "poderllegar",
+   "sc": 0.986,
+   "x0": 0.3626,
+   "y0": 0.6021,
+   "x1": 0.6393,
+   "y1": 0.6333,
+   "con": 221.1
+  },
+  {
+   "t": 182.7,
+   "txt": "la terapia de sonido enmascara el",
+   "sc": 0.946,
+   "x0": 0.1159,
+   "y0": 0.5677,
+   "x1": 0.871,
+   "y1": 0.5979,
+   "con": 222.0
+  },
+  {
+   "t": 182.7,
+   "txt": "sintoma",
+   "sc": 0.998,
+   "x0": 0.4075,
+   "y0": 0.601,
+   "x1": 0.5925,
+   "y1": 0.6302,
+   "con": 216.0
+  },
+  {
+   "t": 182.99,
+   "txt": "la terapia de sonido enmascara el",
+   "sc": 0.945,
+   "x0": 0.1159,
+   "y0": 0.5677,
+   "x1": 0.871,
+   "y1": 0.5979,
+   "con": 222.0
+  },
+  {
+   "t": 182.99,
+   "txt": "sintoma",
+   "sc": 0.998,
+   "x0": 0.4093,
+   "y0": 0.601,
+   "x1": 0.5944,
+   "y1": 0.6302,
+   "con": 216.0
+  },
+  {
+   "t": 193.17,
+   "txt": "tunervioauditivonecesita4cosas",
+   "sc": 0.999,
+   "x0": 0.1084,
+   "y0": 0.5698,
+   "x1": 0.8785,
+   "y1": 0.5948,
+   "con": 227.0
+  },
+  {
+   "t": 193.17,
+   "txt": "especificas",
+   "sc": 0.957,
+   "x0": 0.3757,
+   "y0": 0.6031,
+   "x1": 0.6318,
+   "y1": 0.6312,
+   "con": 228.0
+  },
+  {
+   "t": 200.24,
+   "txt": "lleguen donde tienen que llegar",
+   "sc": 0.964,
+   "x0": 0.1495,
+   "y0": 0.5833,
+   "x1": 0.8486,
+   "y1": 0.6167,
+   "con": 211.0
+  },
+  {
+   "t": 202.57,
+   "txt": "estastratandoelproblema",
+   "sc": 0.997,
+   "x0": 0.1963,
+   "y0": 0.5698,
+   "x1": 0.7944,
+   "y1": 0.5969,
+   "con": 227.1
+  },
+  {
+   "t": 202.57,
+   "txt": "equivocado",
+   "sc": 0.998,
+   "x0": 0.3682,
+   "y0": 0.6021,
+   "x1": 0.6336,
+   "y1": 0.6323,
+   "con": 222.3
+  },
+  {
+   "t": 204.43,
+   "txt": "quesirestauralasaluddelnervio",
+   "sc": 0.997,
+   "x0": 0.1234,
+   "y0": 0.5667,
+   "x1": 0.8654,
+   "y1": 0.5979,
+   "con": 214.0
+  },
+  {
+   "t": 204.43,
+   "txt": "auditivo",
+   "sc": 0.969,
+   "x0": 0.4093,
+   "y0": 0.6021,
+   "x1": 0.5944,
+   "y1": 0.6302,
+   "con": 228.0
+  },
+  {
+   "t": 206.04,
+   "txt": "quesirestauralasaluddelnervio",
+   "sc": 0.998,
+   "x0": 0.1215,
+   "y0": 0.5667,
+   "x1": 0.8654,
+   "y1": 0.5979,
+   "con": 216.0
+  },
+  {
+   "t": 206.04,
+   "txt": "auditivo",
+   "sc": 0.998,
+   "x0": 0.4075,
+   "y0": 0.6021,
+   "x1": 0.5944,
+   "y1": 0.6302,
+   "con": 230.0
+  },
+  {
+   "t": 211.8,
+   "txt": "transdermicadirectasobrelapiel",
+   "sc": 0.996,
+   "x0": 0.1215,
+   "y0": 0.5698,
+   "x1": 0.8673,
+   "y1": 0.5969,
+   "con": 226.0
+  },
+  {
+   "t": 211.8,
+   "txt": "detrasdelaoreja",
+   "sc": 0.996,
+   "x0": 0.3047,
+   "y0": 0.599,
+   "x1": 0.6935,
+   "y1": 0.6323,
+   "con": 208.0
+  },
+  {
+   "t": 212.47,
+   "txt": "justoencima del nervio",
+   "sc": 0.968,
+   "x0": 0.2374,
+   "y0": 0.5854,
+   "x1": 0.7589,
+   "y1": 0.6146,
+   "con": 214.9
+  },
+  {
+   "t": 217.53,
+   "txt": "llega directo al oido interno",
+   "sc": 0.961,
+   "x0": 0.1944,
+   "y0": 0.5844,
+   "x1": 0.8019,
+   "y1": 0.6146,
+   "con": 218.0
+  },
+  {
+   "t": 226.3,
+   "txt": "concentraciones que una pastilla",
+   "sc": 0.984,
+   "x0": 0.1252,
+   "y0": 0.5677,
+   "x1": 0.8636,
+   "y1": 0.601,
+   "con": 210.0
+  },
+  {
+   "t": 226.3,
+   "txt": "nuncaconsigue",
+   "sc": 0.998,
+   "x0": 0.3178,
+   "y0": 0.6042,
+   "x1": 0.6785,
+   "y1": 0.6323,
+   "con": 220.0
+  },
+  {
+   "t": 233.68,
+   "txt": "losestudiosmuestranque",
+   "sc": 0.998,
+   "x0": 0.1963,
+   "y0": 0.5677,
+   "x1": 0.7907,
+   "y1": 0.5979,
+   "con": 218.0
+  },
+  {
+   "t": 233.68,
+   "txt": "superaal",
+   "sc": 0.998,
+   "x0": 0.3925,
+   "y0": 0.6031,
+   "x1": 0.6093,
+   "y1": 0.6333,
+   "con": 220.0
+  },
+  {
+   "t": 236.6,
+   "txt": "Gingko en pastilla para marcadores",
+   "sc": 0.99,
+   "x0": 0.1028,
+   "y0": 0.5667,
+   "x1": 0.8972,
+   "y1": 0.6,
+   "con": 214.0
+  },
+  {
+   "t": 236.6,
+   "txt": "dedanodelnervio",
+   "sc": 0.997,
+   "x0": 0.2972,
+   "y0": 0.601,
+   "x1": 0.7159,
+   "y1": 0.6292,
+   "con": 222.0
+  },
+  {
+   "t": 237.72,
+   "txt": "el compuesto que ignoran",
+   "sc": 0.988,
+   "x0": 0.2075,
+   "y0": 0.5833,
+   "x1": 0.7944,
+   "y1": 0.6177,
+   "con": 204.0
+  },
+  {
+   "t": 247.76,
+   "txt": "esascelulasseestanmuriendoen",
+   "sc": 0.996,
+   "x0": 0.1121,
+   "y0": 0.5698,
+   "x1": 0.8748,
+   "y1": 0.5948,
+   "con": 229.0
+  },
+  {
+   "t": 247.76,
+   "txt": "silencio",
+   "sc": 0.998,
+   "x0": 0.4131,
+   "y0": 0.6021,
+   "x1": 0.5888,
+   "y1": 0.6302,
+   "con": 231.3
+  },
+  {
+   "t": 248.87,
+   "txt": "aplicadodirecto al mastoides",
+   "sc": 0.977,
+   "x0": 0.172,
+   "y0": 0.5833,
+   "x1": 0.828,
+   "y1": 0.6156,
+   "con": 219.0
+  },
+  {
+   "t": 254.57,
+   "txt": "zincantioxidanteclinicodisuelveel",
+   "sc": 0.995,
+   "x0": 0.1047,
+   "y0": 0.5698,
+   "x1": 0.8804,
+   "y1": 0.5948,
+   "con": 228.0
+  },
+  {
+   "t": 254.57,
+   "txt": "dano",
+   "sc": 0.997,
+   "x0": 0.4411,
+   "y0": 0.6021,
+   "x1": 0.5626,
+   "y1": 0.6292,
+   "con": 227.2
+  },
+  {
+   "t": 260.6,
+   "txt": "cuandoesos4compuestos",
+   "sc": 0.999,
+   "x0": 0.185,
+   "y0": 0.5677,
+   "x1": 0.8037,
+   "y1": 0.5979,
+   "con": 218.0
+  },
+  {
+   "t": 260.6,
+   "txt": "trabajanjuntos",
+   "sc": 0.997,
+   "x0": 0.3327,
+   "y0": 0.6031,
+   "x1": 0.6692,
+   "y1": 0.6302,
+   "con": 232.0
+  },
+  {
+   "t": 262.2,
+   "txt": "restauranloquehaestadofallando",
+   "sc": 0.996,
+   "x0": 0.1009,
+   "y0": 0.5687,
+   "x1": 0.8841,
+   "y1": 0.5979,
+   "con": 221.0
+  },
+  {
+   "t": 262.2,
+   "txt": "duranteanos",
+   "sc": 0.997,
+   "x0": 0.3514,
+   "y0": 0.6031,
+   "x1": 0.6486,
+   "y1": 0.6292,
+   "con": 229.0
+  },
+  {
+   "t": 262.7,
+   "txt": "restauranloquehaestadofallando",
+   "sc": 0.996,
+   "x0": 0.0991,
+   "y0": 0.5687,
+   "x1": 0.8841,
+   "y1": 0.5979,
+   "con": 221.1
+  },
+  {
+   "t": 262.7,
+   "txt": "duranteanos",
+   "sc": 0.997,
+   "x0": 0.3514,
+   "y0": 0.6031,
+   "x1": 0.6486,
+   "y1": 0.6292,
+   "con": 229.0
+  },
+  {
+   "t": 264.87,
+   "txt": "semana2a3elzumbidoempiezaa",
+   "sc": 0.998,
+   "x0": 0.0972,
+   "y0": 0.5677,
+   "x1": 0.9028,
+   "y1": 0.5979,
+   "con": 213.1
+  },
+  {
+   "t": 264.87,
+   "txt": "bajardeintensidad",
+   "sc": 0.996,
+   "x0": 0.2935,
+   "y0": 0.601,
+   "x1": 0.7215,
+   "y1": 0.6302,
+   "con": 225.9
+  },
+  {
+   "t": 275.37,
+   "txt": "la concentracion aguanta mas alla",
+   "sc": 0.968,
+   "x0": 0.1159,
+   "y0": 0.5833,
+   "x1": 0.8804,
+   "y1": 0.6156,
+   "con": 212.0
+  },
+  {
+   "t": 275.63,
+   "txt": "la concentracion aguanta mas alla",
+   "sc": 0.967,
+   "x0": 0.1196,
+   "y0": 0.5833,
+   "x1": 0.8804,
+   "y1": 0.6156,
+   "con": 213.0
+  },
+  {
+   "t": 283.2,
+   "txt": "lospacientesvuelvenalaconsulta",
+   "sc": 0.996,
+   "x0": 0.114,
+   "y0": 0.5865,
+   "x1": 0.886,
+   "y1": 0.6135,
+   "con": 223.0
+  },
+  {
+   "t": 283.52,
+   "txt": "lospacientesvuelvenalaconsulta",
+   "sc": 0.996,
+   "x0": 0.114,
+   "y0": 0.5865,
+   "x1": 0.886,
+   "y1": 0.6135,
+   "con": 223.0
+  },
+  {
+   "t": 285.8,
+   "txt": "la formula que yo recomiendo es",
+   "sc": 0.976,
+   "x0": 0.1252,
+   "y0": 0.5667,
+   "x1": 0.8598,
+   "y1": 0.6,
+   "con": 202.0
+  },
+  {
+   "t": 285.8,
+   "txt": "tinicalmdefloravance",
+   "sc": 0.997,
+   "x0": 0.2523,
+   "y0": 0.601,
+   "x1": 0.7495,
+   "y1": 0.6292,
+   "con": 225.0
+  },
+  {
+   "t": 313.13,
+   "txt": "si tus sintomasnomejorante",
+   "sc": 0.984,
+   "x0": 0.1645,
+   "y0": 0.5677,
+   "x1": 0.8224,
+   "y1": 0.5979,
+   "con": 213.0
+  },
+  {
+   "t": 313.13,
+   "txt": "devuelvencadadolar",
+   "sc": 0.994,
+   "x0": 0.2617,
+   "y0": 0.6031,
+   "x1": 0.7383,
+   "y1": 0.6281,
+   "con": 233.0
+  },
+  {
+   "t": 324.48,
+   "txt": "carisimoquetucerebrovaa",
+   "sc": 0.997,
+   "x0": 0.1757,
+   "y0": 0.5698,
+   "x1": 0.815,
+   "y1": 0.5969,
+   "con": 222.0
+  },
+  {
+   "t": 324.48,
+   "txt": "ignorar a las dos semanas",
+   "sc": 0.947,
+   "x0": 0.2056,
+   "y0": 0.6,
+   "x1": 0.7981,
+   "y1": 0.6323,
+   "con": 212.0
+  },
+  {
+   "t": 333.07,
+   "txt": "todoslos dias enlace abajo",
+   "sc": 0.96,
+   "x0": 0.1907,
+   "y0": 0.5823,
+   "x1": 0.8037,
+   "y1": 0.6156,
+   "con": 208.0
+  }
+ ],
+ "textos_dirigidos": [],
+ "_ocr_cuadros_elementos": 82,
+ "_ocr_cuadros_dirigidos": 40,
+ "_ocr_errores": [],
+ "_candidatos_escalon": 618,
+ "_tiempos": {
+  "decodificar_s": 3.14,
+  "pasada1_s": 13.88,
+  "leer_cuadros_s": 2.27,
+  "ocr_subtitulo_s": 10.24,
+  "elementos_s": 43.08,
+  "ocr_elementos_s": 18.91,
+  "pasada2_s": 1.45
+ },
+ "_lineas_ocr": [
+  {
+   "t": 0.35,
+   "txt": "Gingko biloba en pastillas, terapia",
+   "sc": 0.98,
+   "x0": 0.1178,
+   "y0": 0.5687,
+   "x1": 0.8729,
+   "y1": 0.599,
+   "con": 220.0
+  },
+  {
+   "t": 0.35,
+   "txt": "de sonido",
+   "sc": 0.959,
+   "x0": 0.385,
+   "y0": 0.6021,
+   "x1": 0.615,
+   "y1": 0.6302,
+   "con": 223.0
+  },
+  {
+   "t": 0.35,
+   "txt": "NATURE'S BOUNT",
+   "sc": 0.924,
+   "x0": 0.3495,
+   "y0": 0.7229,
+   "x1": 0.5607,
+   "y1": 0.7688,
+   "con": 165.9
+  },
+  {
+   "t": 0.35,
+   "txt": "Ginkgo",
+   "sc": 0.99,
+   "x0": 0.3907,
+   "y0": 0.7531,
+   "x1": 0.5701,
+   "y1": 0.7958,
+   "con": 184.0
+  },
+  {
+   "t": 0.35,
+   "txt": "Biloba",
+   "sc": 0.99,
+   "x0": 0.4056,
+   "y0": 0.7781,
+   "x1": 0.5738,
+   "y1": 0.8198,
+   "con": 185.0
+  },
+  {
+   "t": 0.35,
+   "txt": "120mg",
+   "sc": 0.997,
+   "x0": 0.4467,
+   "y0": 0.8052,
+   "x1": 0.5514,
+   "y1": 0.8323,
+   "con": 150.5
+  },
+  {
+   "t": 0.35,
+   "txt": "ortaBrelnFunctlon",
+   "sc": 0.883,
+   "x0": 0.4467,
+   "y0": 0.8187,
+   "x1": 0.5981,
+   "y1": 0.8448,
+   "con": 160.0
+  },
+  {
+   "t": 0.35,
+   "txt": "aMemory'",
+   "sc": 0.74,
+   "x0": 0.4542,
+   "y0": 0.8344,
+   "x1": 0.5514,
+   "y1": 0.8531,
+   "con": 128.0
+  },
+  {
+   "t": 1.98,
+   "txt": "Gingko biloba en pastillas, terapia",
+   "sc": 0.99,
+   "x0": 0.1178,
+   "y0": 0.5677,
+   "x1": 0.8729,
+   "y1": 0.5979,
+   "con": 220.0
+  },
+  {
+   "t": 1.98,
+   "txt": "desonido",
+   "sc": 0.998,
+   "x0": 0.3869,
+   "y0": 0.6031,
+   "x1": 0.615,
+   "y1": 0.6292,
+   "con": 229.0
+  },
+  {
+   "t": 3.22,
+   "txt": "audifonos",
+   "sc": 0.999,
+   "x0": 0.3794,
+   "y0": 0.5667,
+   "x1": 0.6112,
+   "y1": 0.601,
+   "con": 212.0
+  },
+  {
+   "t": 4.22,
+   "txt": "betaistina",
+   "sc": 0.998,
+   "x0": 0.3907,
+   "y0": 0.5708,
+   "x1": 0.6112,
+   "y1": 0.599,
+   "con": 227.0
+  },
+  {
+   "t": 5.68,
+   "txt": "hevistoapacientesprobartodos",
+   "sc": 0.999,
+   "x0": 0.1271,
+   "y0": 0.5844,
+   "x1": 0.8729,
+   "y1": 0.6135,
+   "con": 220.0
+  },
+  {
+   "t": 10.82,
+   "txt": "otorrinolaringologa",
+   "sc": 0.994,
+   "x0": 0.2897,
+   "y0": 0.5833,
+   "x1": 0.7103,
+   "y1": 0.6167,
+   "con": 215.0
+  },
+  {
+   "t": 15.05,
+   "txt": "y tengo que decirte",
+   "sc": 0.995,
+   "x0": 0.2804,
+   "y0": 0.5833,
+   "x1": 0.7196,
+   "y1": 0.6167,
+   "con": 211.0
+  },
+  {
+   "t": 19.42,
+   "txt": "las4solucionesqueveoa",
+   "sc": 0.998,
+   "x0": 0.2,
+   "y0": 0.5667,
+   "x1": 0.7907,
+   "y1": 0.6,
+   "con": 205.9
+  },
+  {
+   "t": 19.42,
+   "txt": "pacientesprobar",
+   "sc": 0.998,
+   "x0": 0.3103,
+   "y0": 0.601,
+   "x1": 0.6935,
+   "y1": 0.6312,
+   "con": 222.0
+  },
+  {
+   "t": 20.83,
+   "txt": "las4solucionesqueveoa",
+   "sc": 0.997,
+   "x0": 0.2,
+   "y0": 0.5687,
+   "x1": 0.7907,
+   "y1": 0.5979,
+   "con": 218.0
+  },
+  {
+   "t": 20.83,
+   "txt": "pacientesprobar",
+   "sc": 0.968,
+   "x0": 0.3103,
+   "y0": 0.601,
+   "x1": 0.6935,
+   "y1": 0.6312,
+   "con": 223.0
+  },
+  {
+   "t": 27.25,
+   "txt": "ginko biloba en pastillas",
+   "sc": 0.992,
+   "x0": 0.2299,
+   "y0": 0.5833,
+   "x1": 0.7701,
+   "y1": 0.6156,
+   "con": 214.0
+  },
+  {
+   "t": 27.25,
+   "txt": "PHARMATO",
+   "sc": 0.988,
+   "x0": 0.4243,
+   "y0": 0.7823,
+   "x1": 0.5178,
+   "y1": 0.8708,
+   "con": 139.0
+  },
+  {
+   "t": 29.75,
+   "txt": "esloprimeroquecualquiermedico",
+   "sc": 0.99,
+   "x0": 0.1009,
+   "y0": 0.5698,
+   "x1": 0.886,
+   "y1": 0.5979,
+   "con": 222.0
+  },
+  {
+   "t": 29.75,
+   "txt": "terecomienda",
+   "sc": 0.997,
+   "x0": 0.3364,
+   "y0": 0.6042,
+   "x1": 0.6636,
+   "y1": 0.6292,
+   "con": 232.0
+  },
+  {
+   "t": 31.75,
+   "txt": "门自团长的这保",
+   "sc": 0.778,
+   "x0": 0.8897,
+   "y0": 0.1656,
+   "x1": 0.9944,
+   "y1": 0.1865,
+   "con": 43.0
+  },
+  {
+   "t": 31.75,
+   "txt": "通过兴盛代选社区院",
+   "sc": 0.751,
+   "x0": 0.8785,
+   "y0": 0.1948,
+   "x1": 0.9981,
+   "y1": 0.2177,
+   "con": 46.0
+  },
+  {
+   "t": 31.75,
+   "txt": "下生意变得更加火缘",
+   "sc": 0.843,
+   "x0": 0.8748,
+   "y0": 0.2104,
+   "x1": 0.9981,
+   "y1": 0.2323,
+   "con": 51.0
+  },
+  {
+   "t": 31.75,
+   "txt": "在这种利好形外下，共",
+   "sc": 0.832,
+   "x0": 0.8617,
+   "y0": 0.2417,
+   "x1": 0.9944,
+   "y1": 0.2625,
+   "con": 44.0
+  },
+  {
+   "t": 31.75,
+   "txt": "全果道营销，兴盛优选",
+   "sc": 0.704,
+   "x0": 0.8579,
+   "y0": 0.2573,
+   "x1": 0.9981,
+   "y1": 0.276,
+   "con": 50.0
+  },
+  {
+   "t": 31.75,
+   "txt": "大社群的兴盛优选招幕",
+   "sc": 0.709,
+   "x0": 0.8561,
+   "y0": 0.274,
+   "x1": 0.9981,
+   "y1": 0.2896,
+   "con": 54.0
+  },
+  {
+   "t": 31.75,
+   "txt": "新美乡村团长分绍，在审税",
+   "sc": 0.742,
+   "x0": 0.8411,
+   "y0": 0.3031,
+   "x1": 0.9981,
+   "y1": 0.3198,
+   "con": 46.0
+  },
+  {
+   "t": 31.75,
+   "txt": "方单正式开团卖货，在定仪",
+   "sc": 0.736,
+   "x0": 0.8374,
+   "y0": 0.3177,
+   "x1": 0.9981,
+   "y1": 0.3365,
+   "con": 42.0
+  },
+  {
+   "t": 31.75,
+   "txt": "国的众多犬妻店、便利店题",
+   "sc": 0.758,
+   "x0": 0.8318,
+   "y0": 0.3323,
+   "x1": 0.9981,
+   "y1": 0.3521,
+   "con": 46.0
+  },
+  {
+   "t": 31.75,
+   "txt": "EKy",
+   "sc": 0.547,
+   "x0": 0.8206,
+   "y0": 0.3594,
+   "x1": 0.871,
+   "y1": 0.3792,
+   "con": 50.6
+  },
+  {
+   "t": 31.75,
+   "txt": "开2页185个字中文中",
+   "sc": 0.637,
+   "x0": 0.557,
+   "y0": 0.4615,
+   "x1": 0.7178,
+   "y1": 0.5,
+   "con": 37.0
+  },
+  {
+   "t": 31.75,
+   "txt": "在达型输入你要控素的内容",
+   "sc": 0.775,
+   "x0": 0.5645,
+   "y0": 0.4802,
+   "x1": 0.7159,
+   "y1": 0.5219,
+   "con": 210.0
+  },
+  {
+   "t": 31.75,
+   "txt": "cualquier pagina",
+   "sc": 0.991,
+   "x0": 0.3121,
+   "y0": 0.5844,
+   "x1": 0.6897,
+   "y1": 0.6167,
+   "con": 215.9
+  },
+  {
+   "t": 33.78,
+   "txt": "webcualquierforodetinnitustoma",
+   "sc": 0.99,
+   "x0": 0.1084,
+   "y0": 0.5687,
+   "x1": 0.8935,
+   "y1": 0.5958,
+   "con": 225.0
+  },
+  {
+   "t": 33.78,
+   "txt": "Gingko",
+   "sc": 0.999,
+   "x0": 0.4262,
+   "y0": 0.601,
+   "x1": 0.5944,
+   "y1": 0.6333,
+   "con": 214.3
+  },
+  {
+   "t": 34.71,
+   "txt": "webcualquierforodetinnitustoma",
+   "sc": 0.99,
+   "x0": 0.1084,
+   "y0": 0.5698,
+   "x1": 0.8953,
+   "y1": 0.5969,
+   "con": 224.5
+  },
+  {
+   "t": 34.71,
+   "txt": "Gingko",
+   "sc": 0.999,
+   "x0": 0.4243,
+   "y0": 0.601,
+   "x1": 0.5925,
+   "y1": 0.6333,
+   "con": 214.3
+  },
+  {
+   "t": 38.05,
+   "txt": "tomarlo religiosamente durante 6 8",
+   "sc": 0.976,
+   "x0": 0.1009,
+   "y0": 0.5667,
+   "x1": 0.8879,
+   "y1": 0.599,
+   "con": 217.0
+  },
+  {
+   "t": 38.05,
+   "txt": "12meses",
+   "sc": 0.998,
+   "x0": 0.3888,
+   "y0": 0.6021,
+   "x1": 0.615,
+   "y1": 0.6302,
+   "con": 219.0
+  },
+  {
+   "t": 41.28,
+   "txt": "su tinnitus sigue exactamenteigual",
+   "sc": 0.982,
+   "x0": 0.1065,
+   "y0": 0.5854,
+   "x1": 0.8935,
+   "y1": 0.6146,
+   "con": 221.0
+  },
+  {
+   "t": 45.15,
+   "txt": "el Gingkobilobamejorala",
+   "sc": 0.976,
+   "x0": 0.2056,
+   "y0": 0.5698,
+   "x1": 0.785,
+   "y1": 0.5979,
+   "con": 224.0
+  },
+  {
+   "t": 45.15,
+   "txt": "microcirculacion",
+   "sc": 0.997,
+   "x0": 0.3121,
+   "y0": 0.6021,
+   "x1": 0.6897,
+   "y1": 0.6292,
+   "con": 224.0
+  },
+  {
+   "t": 48.6,
+   "txt": "esoescienciareal",
+   "sc": 0.997,
+   "x0": 0.2953,
+   "y0": 0.5865,
+   "x1": 0.7065,
+   "y1": 0.6125,
+   "con": 223.0
+  },
+  {
+   "t": 49.57,
+   "txt": "perotunervioauditivo",
+   "sc": 0.999,
+   "x0": 0.2505,
+   "y0": 0.5833,
+   "x1": 0.7514,
+   "y1": 0.6146,
+   "con": 211.0
+  },
+  {
+   "t": 53.48,
+   "txt": "esunproblema de absorcion",
+   "sc": 0.962,
+   "x0": 0.1738,
+   "y0": 0.5833,
+   "x1": 0.8243,
+   "y1": 0.6146,
+   "con": 216.0
+  },
+  {
+   "t": 56.42,
+   "txt": "Gingko se destruye en el estomago",
+   "sc": 0.989,
+   "x0": 0.1065,
+   "y0": 0.5677,
+   "x1": 0.8935,
+   "y1": 0.601,
+   "con": 212.0
+  },
+  {
+   "t": 56.42,
+   "txt": "pasa",
+   "sc": 0.999,
+   "x0": 0.4467,
+   "y0": 0.6042,
+   "x1": 0.5701,
+   "y1": 0.6333,
+   "con": 225.0
+  },
+  {
+   "t": 61.48,
+   "txt": "menos del 5%",
+   "sc": 0.955,
+   "x0": 0.3346,
+   "y0": 0.5833,
+   "x1": 0.6598,
+   "y1": 0.6125,
+   "con": 218.0
+  },
+  {
+   "t": 66.01,
+   "txt": "lo poco que llega no es suficiente",
+   "sc": 0.975,
+   "x0": 0.1178,
+   "y0": 0.5667,
+   "x1": 0.8729,
+   "y1": 0.601,
+   "con": 206.9
+  },
+  {
+   "t": 66.01,
+   "txt": "parahacernada",
+   "sc": 0.997,
+   "x0": 0.314,
+   "y0": 0.6,
+   "x1": 0.686,
+   "y1": 0.6323,
+   "con": 217.0
+  },
+  {
+   "t": 66.55,
+   "txt": "lo poco que llega no es suficiente",
+   "sc": 0.979,
+   "x0": 0.1196,
+   "y0": 0.5677,
+   "x1": 0.8692,
+   "y1": 0.601,
+   "con": 210.0
+  },
+  {
+   "t": 66.55,
+   "txt": "parahacernada",
+   "sc": 0.996,
+   "x0": 0.314,
+   "y0": 0.6,
+   "x1": 0.686,
+   "y1": 0.6323,
+   "con": 217.0
+  },
+  {
+   "t": 90.25,
+   "txt": "laterapiadesonidonotocael",
+   "sc": 0.998,
+   "x0": 0.1589,
+   "y0": 0.5677,
+   "x1": 0.8318,
+   "y1": 0.5979,
+   "con": 217.0
+  },
+  {
+   "t": 90.25,
+   "txt": "origendel problema",
+   "sc": 0.984,
+   "x0": 0.2748,
+   "y0": 0.6,
+   "x1": 0.729,
+   "y1": 0.6323,
+   "con": 214.0
+  },
+  {
+   "t": 104.14,
+   "txt": "estropeadopara no oirel ruido del",
+   "sc": 0.952,
+   "x0": 0.1084,
+   "y0": 0.5667,
+   "x1": 0.8785,
+   "y1": 0.599,
+   "con": 212.0
+  },
+  {
+   "t": 104.14,
+   "txt": "motor",
+   "sc": 0.998,
+   "x0": 0.4299,
+   "y0": 0.6042,
+   "x1": 0.5738,
+   "y1": 0.6292,
+   "con": 231.3
+  },
+  {
+   "t": 118.02,
+   "txt": "alasdossemanas",
+   "sc": 0.997,
+   "x0": 0.2935,
+   "y0": 0.5865,
+   "x1": 0.7084,
+   "y1": 0.6125,
+   "con": 225.0
+  },
+  {
+   "t": 131.9,
+   "txt": "necesitaloscompuestoscorrectos",
+   "sc": 0.982,
+   "x0": 0.1084,
+   "y0": 0.5854,
+   "x1": 0.8916,
+   "y1": 0.6135,
+   "con": 222.0
+  },
+  {
+   "t": 145.79,
+   "txt": "solucionfallidanumero4",
+   "sc": 0.996,
+   "x0": 0.2243,
+   "y0": 0.5865,
+   "x1": 0.7794,
+   "y1": 0.6115,
+   "con": 226.0
+  },
+  {
+   "t": 159.67,
+   "txt": "peronorestauralascelulasciliadas",
+   "sc": 0.987,
+   "x0": 0.1009,
+   "y0": 0.5667,
+   "x1": 0.8972,
+   "y1": 0.5979,
+   "con": 221.0
+  },
+  {
+   "t": 159.67,
+   "txt": "danadas",
+   "sc": 0.994,
+   "x0": 0.4093,
+   "y0": 0.601,
+   "x1": 0.6093,
+   "y1": 0.6292,
+   "con": 234.0
+  },
+  {
+   "t": 173.56,
+   "txt": "y no estas arreglando la causa raiz",
+   "sc": 0.95,
+   "x0": 0.1121,
+   "y0": 0.5813,
+   "x1": 0.8879,
+   "y1": 0.6156,
+   "con": 202.0
+  },
+  {
+   "t": 187.44,
+   "txt": "labetaistinaaumenta",
+   "sc": 0.997,
+   "x0": 0.2617,
+   "y0": 0.5865,
+   "x1": 0.7383,
+   "y1": 0.6115,
+   "con": 228.0
+  },
+  {
+   "t": 201.33,
+   "txt": "nadafunciona",
+   "sc": 0.997,
+   "x0": 0.3458,
+   "y0": 0.5865,
+   "x1": 0.6598,
+   "y1": 0.6125,
+   "con": 223.0
+  },
+  {
+   "t": 215.21,
+   "txt": "Gingko aplicado transdé",
+   "sc": 0.982,
+   "x0": 0.2262,
+   "y0": 0.5667,
+   "x1": 0.7776,
+   "y1": 0.601,
+   "con": 217.0
+  },
+  {
+   "t": 215.21,
+   "txt": "rmicamentenoenpastilla",
+   "sc": 0.987,
+   "x0": 0.2112,
+   "y0": 0.6021,
+   "x1": 0.7869,
+   "y1": 0.6312,
+   "con": 220.0
+  },
+  {
+   "t": 229.1,
+   "txt": "bimposetino un protector",
+   "sc": 0.997,
+   "x0": 0.2168,
+   "y0": 0.5833,
+   "x1": 0.7832,
+   "y1": 0.6156,
+   "con": 214.0
+  },
+  {
+   "t": 242.98,
+   "txt": "usanparadefendersedelruido",
+   "sc": 0.998,
+   "x0": 0.1514,
+   "y0": 0.5833,
+   "x1": 0.8449,
+   "y1": 0.6156,
+   "con": 212.0
+  },
+  {
+   "t": 256.87,
+   "txt": "oxidativoacumuladoporanosde",
+   "sc": 0.998,
+   "x0": 0.1234,
+   "y0": 0.5698,
+   "x1": 0.8654,
+   "y1": 0.5969,
+   "con": 225.0
+  },
+  {
+   "t": 256.87,
+   "txt": "ruidoyestréscronico",
+   "sc": 0.983,
+   "x0": 0.2542,
+   "y0": 0.601,
+   "x1": 0.7458,
+   "y1": 0.6302,
+   "con": 212.0
+  },
+  {
+   "t": 284.64,
+   "txt": "preguntandoquécambio",
+   "sc": 0.954,
+   "x0": 0.2187,
+   "y0": 0.5833,
+   "x1": 0.7794,
+   "y1": 0.6156,
+   "con": 216.0
+  },
+  {
+   "t": 298.52,
+   "txt": "mastoideo,elhueso detras de la",
+   "sc": 0.954,
+   "x0": 0.1308,
+   "y0": 0.5698,
+   "x1": 0.8561,
+   "y1": 0.5948,
+   "con": 229.0
+  },
+  {
+   "t": 298.52,
+   "txt": "orejalazona",
+   "sc": 0.994,
+   "x0": 0.3607,
+   "y0": 0.6042,
+   "x1": 0.6467,
+   "y1": 0.6323,
+   "con": 220.0
+  },
+  {
+   "t": 326.29,
+   "txt": "tu oido necesita lo que ha pedido",
+   "sc": 0.994,
+   "x0": 0.1178,
+   "y0": 0.5667,
+   "x1": 0.8654,
+   "y1": 0.599,
+   "con": 211.0
+  },
+  {
+   "t": 326.29,
+   "txt": "duranteanos",
+   "sc": 0.996,
+   "x0": 0.3533,
+   "y0": 0.6031,
+   "x1": 0.6505,
+   "y1": 0.6292,
+   "con": 230.0
+  }
+ ],
+ "overlays": [],
+ "planos_medidos": [
+  {
+   "movimiento": {
+    "act_10fps": 2.0,
+    "dif_principio_fin": 7.84,
+    "n_cuadros": 36,
+    "n_pares": 12,
+    "margen_cuadros": [
+     6,
+     6
+    ],
+    "residuo": 9.55,
+    "rho1": 1.219,
+    "rho2": 1.132,
+    "transformacion": {
+     "escala": 0.99,
+     "tx": -0.123,
+     "ty": 0.017
+    },
+    "cola": 0.093,
+    "cola2": 0.01,
+    "movimiento": "video",
+    "motivo": "mitad de b-roll (la otra queda igual al vecino: a-roll)"
+   },
+   "movimiento_mitades": {
+    "mitad_a": {
+     "act_10fps": 1.3,
+     "dif_principio_fin": 4.04,
+     "n_cuadros": 36,
+     "n_pares": 12,
+     "margen_cuadros": [
+      6,
+      6
+     ],
+     "residuo": 5.04,
+     "rho1": 1.247,
+     "rho2": 1.254,
+     "transformacion": {
+      "escala": 0.999,
+      "tx": 0.0,
+      "ty": -0.002
+     },
+     "cola": 0.071,
+     "cola2": 0.089,
+     "movimiento": "video"
+    },
+    "mitad_b": {
+     "act_10fps": 2.0,
+     "dif_principio_fin": 7.84,
+     "n_cuadros": 36,
+     "n_pares": 12,
+     "margen_cuadros": [
+      6,
+      6
+     ],
+     "residuo": 9.55,
+     "rho1": 1.219,
+     "rho2": 1.132,
+     "transformacion": {
+      "escala": 0.99,
+      "tx": -0.123,
+      "ty": 0.017
+     },
+     "cola": 0.093,
+     "cola2": 0.01,
+     "movimiento": "video"
+    },
+    "persiste": [
+     true,
+     false
+    ],
+    "broll": "b"
+   },
+   "actividad_tramos": [],
+   "apertura": {
+    "tipo": null,
+    "motivo": "inicio del video"
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.01,
+     "brillo0": 0.7,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 1.01,
+    "dif_principio_fin": 5.64,
+    "n_cuadros": 29,
+    "n_pares": 10,
+    "margen_cuadros": [
+     4,
+     4
+    ],
+    "residuo": 2.47,
+    "rho1": 0.439,
+    "rho2": 0.556,
+    "transformacion": {
+     "escala": 0.99,
+     "tx": 0.019,
+     "ty": 0.006
+    },
+    "cola": 0.005,
+    "cola2": 0.003,
+    "movimiento": "video",
+    "motivo": "mitad de b-roll (la otra queda igual al vecino: a-roll)"
+   },
+   "movimiento_mitades": {
+    "mitad_a": {
+     "act_10fps": 1.39,
+     "dif_principio_fin": 2.56,
+     "n_cuadros": 29,
+     "n_pares": 10,
+     "margen_cuadros": [
+      4,
+      4
+     ],
+     "residuo": 3.3,
+     "rho1": 1.287,
+     "rho2": 1.215,
+     "transformacion": {
+      "escala": 1.0,
+      "tx": 0.001,
+      "ty": 0.002
+     },
+     "cola": 0.029,
+     "cola2": 0.009,
+     "movimiento": "video"
+    },
+    "mitad_b": {
+     "act_10fps": 1.01,
+     "dif_principio_fin": 5.64,
+     "n_cuadros": 29,
+     "n_pares": 10,
+     "margen_cuadros": [
+      4,
+      4
+     ],
+     "residuo": 2.47,
+     "rho1": 0.439,
+     "rho2": 0.556,
+     "transformacion": {
+      "escala": 0.99,
+      "tx": 0.019,
+      "ty": 0.006
+     },
+     "cola": 0.005,
+     "cola2": 0.003,
+     "movimiento": "video"
+    },
+    "persiste": [
+     true,
+     false
+    ],
+    "broll": "b"
+   },
+   "actividad_tramos": [],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.15,
+     "brillo0": 5.8,
+     "contraste0": 1.04,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.91,
+     "brillo0": 3.9,
+     "contraste0": 0.98,
+     "mov_ke": 10
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 1.26,
+    "dif_principio_fin": 3.44,
+    "n_cuadros": 17,
+    "n_pares": 6,
+    "margen_cuadros": [
+     3,
+     9
+    ],
+    "residuo": 3.68,
+    "rho1": 1.069,
+    "rho2": 1.052,
+    "transformacion": {
+     "escala": 0.995,
+     "tx": -0.001,
+     "ty": 0.002
+    },
+    "cola": 0.02,
+    "cola2": 0.01,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 3.0,
+     "t1": 3.5,
+     "zona": "abajo-izq",
+     "energia": 1.74,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.02,
+     "brillo0": 2.1,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "duracion_s": 0.37,
+    "antes_s": 0.33,
+    "despues_s": 0.03,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 1.05,
+    "dif_principio_fin": 6.37,
+    "n_cuadros": 32,
+    "n_pares": 11,
+    "margen_cuadros": [
+     5,
+     5
+    ],
+    "residuo": 8.12,
+    "rho1": 1.276,
+    "rho2": 1.335,
+    "transformacion": {
+     "escala": 1.004,
+     "tx": -0.004,
+     "ty": -0.001
+    },
+    "cola": 0.13,
+    "cola2": 0.107,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 4.07,
+     "t1": 5.07,
+     "zona": "abajo-izq",
+     "energia": 2.62,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "duracion_s": 0.37,
+    "antes_s": 0.33,
+    "despues_s": 0.03,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.26,
+     "brillo0": 1.4,
+     "contraste0": 1.07,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "movimiento": "video",
+    "motivo": "a-roll (la persona habla): no se mide"
+   },
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.01,
+     "brillo0": 2.7,
+     "contraste0": 1.02,
+     "mov_ke": 7
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.01,
+     "brillo0": 3.7,
+     "contraste0": 0.99,
+     "mov_ke": 3
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 7.2,
+    "dif_principio_fin": 25.02,
+    "n_cuadros": 96,
+    "n_pares": 32,
+    "margen_cuadros": [
+     15,
+     15
+    ],
+    "residuo": 19.21,
+    "rho1": 0.768,
+    "rho2": 0.828,
+    "transformacion": {
+     "escala": 0.977,
+     "tx": 0.031,
+     "ty": 0.018
+    },
+    "cola": 0.434,
+    "cola2": 0.604,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 11.0,
+     "t1": 14.1,
+     "zona": "abajo-izq",
+     "energia": 6.82,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.88,
+     "brillo0": 0.9,
+     "contraste0": 0.97,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.99,
+     "brillo0": 1.6,
+     "contraste0": 0.99,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 1.81,
+    "dif_principio_fin": 20.78,
+    "n_cuadros": 99,
+    "n_pares": 33,
+    "margen_cuadros": [
+     16,
+     16
+    ],
+    "residuo": 63.5,
+    "movimiento": "video",
+    "motivo": "mitad de b-roll (la otra queda igual al vecino: a-roll)"
+   },
+   "movimiento_mitades": {
+    "mitad_a": {
+     "act_10fps": 0.94,
+     "dif_principio_fin": 4.69,
+     "n_cuadros": 99,
+     "n_pares": 33,
+     "margen_cuadros": [
+      16,
+      16
+     ],
+     "residuo": 5.32,
+     "rho1": 1.136,
+     "rho2": 1.471,
+     "transformacion": {
+      "escala": 0.996,
+      "tx": -0.0,
+      "ty": 0.0
+     },
+     "cola": 0.046,
+     "cola2": 0.063,
+     "movimiento": "video"
+    },
+    "mitad_b": {
+     "act_10fps": 1.81,
+     "dif_principio_fin": 20.78,
+     "n_cuadros": 99,
+     "n_pares": 33,
+     "margen_cuadros": [
+      16,
+      16
+     ],
+     "residuo": 63.5,
+     "movimiento": "video"
+    },
+    "persiste": [
+     true,
+     false
+    ],
+    "broll": "b"
+   },
+   "actividad_tramos": [],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.94,
+     "brillo0": 2.4,
+     "contraste0": 0.98,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.07,
+     "brillo0": 5.0,
+     "contraste0": 1.06,
+     "mov_ke": 9
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 4.65,
+    "dif_principio_fin": 27.85,
+    "n_cuadros": 114,
+    "n_pares": 38,
+    "margen_cuadros": [
+     18,
+     18
+    ],
+    "residuo": 27.85,
+    "rho1": 1.0,
+    "rho2": 0.782,
+    "transformacion": {
+     "escala": 1.041,
+     "tx": 0.024,
+     "ty": -0.055
+    },
+    "cola": 0.463,
+    "cola2": 0.308,
+    "movimiento": "video",
+    "motivo": "mitad de b-roll (la otra queda igual al vecino: a-roll)"
+   },
+   "movimiento_mitades": {
+    "mitad_a": {
+     "act_10fps": 1.16,
+     "dif_principio_fin": 2.91,
+     "n_cuadros": 114,
+     "n_pares": 38,
+     "margen_cuadros": [
+      18,
+      18
+     ],
+     "residuo": 3.55,
+     "rho1": 1.218,
+     "rho2": 1.398,
+     "transformacion": {
+      "escala": 0.997,
+      "tx": 0.001,
+      "ty": 0.0
+     },
+     "cola": 0.023,
+     "cola2": 0.078,
+     "movimiento": "video"
+    },
+    "mitad_b": {
+     "act_10fps": 4.65,
+     "dif_principio_fin": 27.85,
+     "n_cuadros": 114,
+     "n_pares": 38,
+     "margen_cuadros": [
+      18,
+      18
+     ],
+     "residuo": 27.85,
+     "rho1": 1.0,
+     "rho2": 0.782,
+     "transformacion": {
+      "escala": 1.041,
+      "tx": 0.024,
+      "ty": -0.055
+     },
+     "cola": 0.463,
+     "cola2": 0.308,
+     "movimiento": "video"
+    },
+    "persiste": [
+     true,
+     false
+    ],
+    "broll": "b"
+   },
+   "actividad_tramos": [],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.98,
+     "brillo0": 0.2,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.98,
+     "brillo0": 0.6,
+     "contraste0": 0.99,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "movimiento": "video",
+    "motivo": "a-roll (la persona habla): no se mide"
+   },
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.9,
+     "brillo0": 1.9,
+     "contraste0": 0.97,
+     "mov_ke": 6
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.89,
+     "brillo0": 2.5,
+     "contraste0": 0.97,
+     "mov_ke": 4
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "movimiento": "video",
+    "motivo": "split sin mitad de a-roll identificable: una mitad es video"
+   },
+   "movimiento_mitades": {
+    "mitad_a": {
+     "act_10fps": 0.64,
+     "dif_principio_fin": 6.11,
+     "n_cuadros": 57,
+     "n_pares": 19,
+     "margen_cuadros": [
+      9,
+      9
+     ],
+     "residuo": 7.91,
+     "rho1": 1.296,
+     "rho2": 1.344,
+     "transformacion": {
+      "escala": 0.999,
+      "tx": -0.004,
+      "ty": -0.002
+     },
+     "cola": 0.093,
+     "cola2": 0.064,
+     "movimiento": "video"
+    },
+    "mitad_b": {
+     "act_10fps": 6.95,
+     "dif_principio_fin": 34.04,
+     "n_cuadros": 57,
+     "n_pares": 19,
+     "margen_cuadros": [
+      9,
+      9
+     ],
+     "residuo": 31.13,
+     "rho1": 0.915,
+     "rho2": 0.433,
+     "transformacion": {
+      "escala": 0.897,
+      "tx": 0.685,
+      "ty": -0.034
+     },
+     "cola": 0.643,
+     "cola2": 0.186,
+     "movimiento": "video"
+    },
+    "persiste": [
+     false,
+     false
+    ]
+   },
+   "actividad_tramos": [],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.9,
+     "brillo0": 1.0,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.15,
+     "brillo0": 4.8,
+     "contraste0": 0.98,
+     "mov_ke": 28
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 1.15,
+    "dif_principio_fin": 2.33,
+    "n_cuadros": 43,
+    "n_pares": 15,
+    "margen_cuadros": [
+     7,
+     7
+    ],
+    "residuo": 2.44,
+    "rho1": 1.051,
+    "rho2": 0.998,
+    "transformacion": {
+     "escala": 0.996,
+     "tx": 0.002,
+     "ty": 0.001
+    },
+    "cola": 0.013,
+    "cola2": 0.089,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 29.63,
+     "t1": 31.03,
+     "zona": "abajo-der",
+     "energia": 1.23,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.95,
+     "brillo0": 2.4,
+     "contraste0": 0.99,
+     "mov_ke": 4
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.97,
+     "brillo0": 7.1,
+     "contraste0": 0.8,
+     "mov_ke": 4
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 2.25,
+    "dif_principio_fin": 15.72,
+    "n_cuadros": 48,
+    "n_pares": 16,
+    "margen_cuadros": [
+     7,
+     7
+    ],
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 31.57,
+     "t1": 32.07,
+     "zona": "abajo-der",
+     "energia": 5.53,
+     "activo": true
+    },
+    {
+     "t0": 32.07,
+     "t1": 33.07,
+     "zona": "abajo-der",
+     "energia": 1.73,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.6,
+     "sigma0": 0.9,
+     "nit_gruesa0": 0.68,
+     "nit_ke": 32,
+     "brillo0": 6.5,
+     "contraste0": 0.91,
+     "mov_ke": 32
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.45,
+     "brillo0": 4.7,
+     "contraste0": 1.07,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "movimiento": "video",
+    "motivo": "a-roll (la persona habla): no se mide"
+   },
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.99,
+     "brillo0": 5.3,
+     "contraste0": 1.0,
+     "mov_ke": 10
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.07,
+     "brillo0": 1.3,
+     "contraste0": 1.03,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 7.58,
+    "dif_principio_fin": 28.31,
+    "n_cuadros": 72,
+    "n_pares": 24,
+    "margen_cuadros": [
+     12,
+     12
+    ],
+    "movimiento": "video",
+    "motivo": "mitad de b-roll (la otra queda igual al vecino: a-roll)"
+   },
+   "movimiento_mitades": {
+    "mitad_a": {
+     "act_10fps": 0.64,
+     "dif_principio_fin": 3.7,
+     "n_cuadros": 72,
+     "n_pares": 24,
+     "margen_cuadros": [
+      12,
+      12
+     ],
+     "residuo": 4.67,
+     "rho1": 1.264,
+     "rho2": 1.245,
+     "transformacion": {
+      "escala": 0.999,
+      "tx": 0.002,
+      "ty": 0.0
+     },
+     "cola": 0.035,
+     "cola2": 0.035,
+     "movimiento": "video"
+    },
+    "mitad_b": {
+     "act_10fps": 7.58,
+     "dif_principio_fin": 28.31,
+     "n_cuadros": 72,
+     "n_pares": 24,
+     "margen_cuadros": [
+      12,
+      12
+     ],
+     "movimiento": "video"
+    },
+    "persiste": [
+     true,
+     false
+    ],
+    "broll": "b"
+   },
+   "actividad_tramos": [],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.07,
+     "brillo0": 4.9,
+     "contraste0": 0.96,
+     "mov_ke": 3
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.02,
+     "brillo0": 2.8,
+     "contraste0": 0.95,
+     "mov_ke": null
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 4.27,
+    "dif_principio_fin": 41.44,
+    "n_cuadros": 88,
+    "n_pares": 30,
+    "margen_cuadros": [
+     14,
+     14
+    ],
+    "movimiento": "video",
+    "motivo": "mitad de b-roll (la otra queda igual al vecino: a-roll)"
+   },
+   "movimiento_mitades": {
+    "mitad_a": {
+     "act_10fps": 1.07,
+     "dif_principio_fin": 8.23,
+     "n_cuadros": 88,
+     "n_pares": 30,
+     "margen_cuadros": [
+      14,
+      14
+     ],
+     "residuo": 11.76,
+     "rho1": 1.428,
+     "rho2": 1.373,
+     "transformacion": {
+      "escala": 1.003,
+      "tx": 0.009,
+      "ty": -0.004
+     },
+     "cola": 0.132,
+     "cola2": 0.086,
+     "movimiento": "video"
+    },
+    "mitad_b": {
+     "act_10fps": 4.27,
+     "dif_principio_fin": 41.44,
+     "n_cuadros": 88,
+     "n_pares": 30,
+     "margen_cuadros": [
+      14,
+      14
+     ],
+     "movimiento": "video"
+    },
+    "persiste": [
+     true,
+     false
+    ],
+    "broll": "b"
+   },
+   "actividad_tramos": [],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.98,
+     "brillo0": 2.0,
+     "contraste0": 0.99,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.1,
+     "brillo0": 3.9,
+     "contraste0": 1.03,
+     "mov_ke": null
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 6.54,
+    "dif_principio_fin": 34.79,
+    "n_cuadros": 100,
+    "n_pares": 34,
+    "margen_cuadros": [
+     16,
+     16
+    ],
+    "residuo": 21.7,
+    "rho1": 0.624,
+    "rho2": 0.715,
+    "transformacion": {
+     "escala": 0.955,
+     "tx": 0.303,
+     "ty": -0.092
+    },
+    "cola": 0.425,
+    "cola2": 0.426,
+    "movimiento": "video",
+    "motivo": "mitad de b-roll (la otra queda igual al vecino: a-roll)"
+   },
+   "movimiento_mitades": {
+    "mitad_a": {
+     "act_10fps": 0.81,
+     "dif_principio_fin": 6.79,
+     "n_cuadros": 100,
+     "n_pares": 34,
+     "margen_cuadros": [
+      16,
+      16
+     ],
+     "residuo": 9.57,
+     "rho1": 1.41,
+     "rho2": 1.393,
+     "transformacion": {
+      "escala": 1.003,
+      "tx": 0.007,
+      "ty": -0.003
+     },
+     "cola": 0.113,
+     "cola2": 0.123,
+     "movimiento": "video"
+    },
+    "mitad_b": {
+     "act_10fps": 6.54,
+     "dif_principio_fin": 34.79,
+     "n_cuadros": 100,
+     "n_pares": 34,
+     "margen_cuadros": [
+      16,
+      16
+     ],
+     "residuo": 21.7,
+     "rho1": 0.624,
+     "rho2": 0.715,
+     "transformacion": {
+      "escala": 0.955,
+      "tx": 0.303,
+      "ty": -0.092
+     },
+     "cola": 0.425,
+     "cola2": 0.426,
+     "movimiento": "video"
+    },
+    "persiste": [
+     true,
+     false
+    ],
+    "broll": "b"
+   },
+   "actividad_tramos": [],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.92,
+     "brillo0": 4.9,
+     "contraste0": 1.02,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.97,
+     "brillo0": 0.8,
+     "contraste0": 0.98,
+     "mov_ke": 7
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 1.38,
+    "dif_principio_fin": 16.39,
+    "n_cuadros": 89,
+    "n_pares": 30,
+    "margen_cuadros": [
+     14,
+     14
+    ],
+    "residuo": 9.33,
+    "rho1": 0.569,
+    "rho2": 0.453,
+    "transformacion": {
+     "escala": 0.875,
+     "tx": -0.007,
+     "ty": 0.044
+    },
+    "cola": 0.212,
+    "cola2": 0.07,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 49.67,
+     "t1": 52.57,
+     "zona": "abajo-izq",
+     "energia": 1.41,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.84,
+     "brillo0": 8.2,
+     "contraste0": 0.79,
+     "mov_ke": 1
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.81,
+     "brillo0": 1.9,
+     "contraste0": 0.84,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "movimiento": "video",
+    "motivo": "a-roll (la persona habla): no se mide"
+   },
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.07,
+     "brillo0": 3.0,
+     "contraste0": 1.02,
+     "mov_ke": 24,
+     "geo": {
+      "escala": 0.991,
+      "tx": -0.012,
+      "ty": -0.002,
+      "encadenado": true,
+      "rho": 1.86,
+      "mov_rel": 6.4
+     }
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.07,
+     "brillo0": 4.7,
+     "contraste0": 1.03,
+     "mov_ke": 33
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 2.0,
+    "dif_principio_fin": 18.3,
+    "n_cuadros": 114,
+    "n_pares": 38,
+    "margen_cuadros": [
+     18,
+     18
+    ],
+    "residuo": 20.17,
+    "rho1": 1.103,
+    "rho2": 1.109,
+    "transformacion": {
+     "escala": 0.997,
+     "tx": -0.012,
+     "ty": -0.002
+    },
+    "cola": 0.289,
+    "cola2": 0.244,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 56.7,
+     "t1": 60.4,
+     "zona": "abajo-der",
+     "energia": 2.07,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.0,
+     "brillo0": 0.2,
+     "contraste0": 0.99,
+     "mov_ke": 10
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.99,
+     "brillo0": 2.4,
+     "contraste0": 0.94,
+     "mov_ke": 6
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "movimiento": "video",
+    "motivo": "split sin mitad de a-roll identificable: una mitad es video"
+   },
+   "movimiento_mitades": {
+    "mitad_a": {
+     "act_10fps": 1.2,
+     "dif_principio_fin": 14.33,
+     "n_cuadros": 116,
+     "n_pares": 39,
+     "margen_cuadros": [
+      18,
+      18
+     ],
+     "residuo": 10.48,
+     "rho1": 0.732,
+     "rho2": 0.83,
+     "transformacion": {
+      "escala": 0.953,
+      "tx": 0.043,
+      "ty": 0.009
+     },
+     "cola": 0.173,
+     "cola2": 0.113,
+     "movimiento": "video"
+    },
+    "mitad_b": {
+     "act_10fps": 1.48,
+     "dif_principio_fin": 22.19,
+     "n_cuadros": 116,
+     "n_pares": 39,
+     "margen_cuadros": [
+      18,
+      18
+     ],
+     "residuo": 12.22,
+     "rho1": 0.551,
+     "rho2": 1.732,
+     "transformacion": {
+      "escala": 0.994,
+      "tx": -0.193,
+      "ty": -0.013
+     },
+     "cola": 0.273,
+     "cola2": 0.653,
+     "movimiento": "video"
+    },
+    "persiste": [
+     false,
+     false
+    ]
+   },
+   "actividad_tramos": [],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.84,
+     "brillo0": 7.5,
+     "contraste0": 0.9,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.0,
+     "brillo0": 3.8,
+     "contraste0": 1.02,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "movimiento": "video",
+    "motivo": "a-roll (la persona habla): no se mide"
+   },
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.01,
+     "brillo0": 3.5,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "duracion_s": 0.27,
+    "antes_s": 0.2,
+    "despues_s": 0.07,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   }
+  },
+  {
+   "movimiento": {
+    "movimiento": "video",
+    "motivo": "a-roll (la persona habla): no se mide"
+   },
+   "apertura": {
+    "duracion_s": 0.27,
+    "antes_s": 0.2,
+    "despues_s": 0.07,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   },
+   "salida": {
+    "tipo": null,
+    "motivo": "fin del video"
+   }
+  }
+ ]
+}

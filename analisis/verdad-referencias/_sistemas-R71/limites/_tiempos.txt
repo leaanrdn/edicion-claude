@@ -1,0 +1,13 @@
+G7 conf 10s rc=0
+G7 amp 9s rc=0
+G8 conf 7s rc=0
+G8 amp 6s rc=0
+G9 conf 8s rc=0
+G9 amp 9s rc=0
+G10 conf 8s rc=0
+G10 amp 9s rc=0
+G11 conf 11s rc=0
+G11 amp 8s rc=0
+G12 conf 7s rc=0
+G12 amp 8s rc=0
+FIN

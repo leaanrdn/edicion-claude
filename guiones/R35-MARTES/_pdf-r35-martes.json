@@ -1,0 +1,134 @@
+{
+  "md": "guiones/R35-MARTES/mentra-r35-martes-10.md",
+  "out": "C:/Users/user/Downloads/R35-MARTES-guiones.pdf",
+  "titulo": "MENTRA LABS — R35 · MARTES",
+  "subtitulo": "Público del día: <b>hombres de 55 a 64 años</b> — cuarto segmento de la cuenta (14,6 % de las ventas) y, según el brief, <i>«el que más dinero ya puso en una solución equivocada, y por eso el que más rápido entiende el mecanismo»</i>. Avatares en pantalla de 45 a 52.<br/><b>Se solapa con R34 en el 52</b> (R34 fue 65+ con avatares 52-60), así que el elenco visible se revisó frame a frame para que no se repita ninguna cara.<br/>Brief: <b>MENTRA_INFO_EDITOR_R31_v2.md · MARTES 4</b>.",
+  "intro_titulo": "El ángulo del día y la columna que lo sostiene",
+  "intro": "<b>Te vendieron volumen para un ruido que no viene del volumen.</b> El brief lo plantea como <i>«gastaste en audífonos y el zumbido siguió igual»</i>, y las diez piezas separan la misma distinción: <b>escuchar más fuerte no es lo mismo que dejar de escuchar el pitido</b>. Ninguna lo dice con la misma construcción.<br/><br/><b>Decisión de copy del día: sin versiones amables.</b> El primer borrador decía que el audífono <i>«sirve para escuchar mejor y está bien que lo uses»</i>. Eso acolcha el argumento y lo deja sin filo. Va lo que dicen los winners: <b>el aparato le mete más sonido a un oído que ya viene mal alimentado, y el pitido no baja — sube</b>. El aparato hace lo suyo, y lo suyo le juega en contra a este ruido.<br/><br/><b>La columna de la tanda son cuatro golpes y cero palabra técnica:</b> 1) el audífono solo te sube el ruido de afuera · 2) adentro del oído es la cosa · 3) ahí llega poca sangre · 4) el Ginkgo ayuda a que la sangre sí llegue. Se van <i>microcirculación</i>, <i>señal fantasma</i>, <i>células ciliadas</i> y <b>«el riego»</b>: las cuatro tandas anteriores lo gastaron hasta el hueso y era además lo que marcaba el control de repetición contra lo ya entregado.<br/><br/><b>Dispositivo del día — EL APARATO EN CUADRO.</b> Las diez tienen el audífono <b>físicamente presente</b>, y cada una lo usa para un beat distinto: se lo saca (1), está al lado de la factura (2), lo señala en su consultorio (3), lo tacha en la pizarra (4), lo tiene en la mano mientras contesta (5), aparece en 3D empujando sonido (6), lo nombra como lo que probó antes (7), está al lado del frasco (8), está en un cajón (9), se lo ofrecieron y lo muestra (10). Y cada pieza nombra <b>un momento distinto en que el aparato no alcanzó</b>. Ninguno se repite.",
+  "creativos": [
+    {
+      "n": 1,
+      "publico": "Hombre 52 · se saca los audífonos de noche y ahí lo escucha más fuerte",
+      "formato": "TALKING-HEAD · dormitorio de noche · PRUEBA-EN-CASA · NUEVA",
+      "dur": "43,9 s",
+      "subs": "karaoke amarillo",
+      "hook": "Sacate el audífono esta noche y fijate si el ruido sigue.",
+      "archivo": "r35-c1_talkinghead_prueba-esta-noche_hombres55-64"
+    },
+    {
+      "n": 2,
+      "publico": "Hombre 53 · destinó un aguinaldo completo a comprar audífonos",
+      "formato": "TALKING-HEAD · comedor · LA CUENTA · NUEVA",
+      "dur": "43,5 s",
+      "subs": "estáticos",
+      "hook": "Puse un aguinaldo entero en audífonos.",
+      "archivo": "r35-c2_talkinghead_la-cuenta_hombres55-64"
+    },
+    {
+      "n": 3,
+      "publico": "Audiólogo 46 · lo explica a diario en su consultorio",
+      "formato": "DUALCAST autoridad · TRAICION-AL-GREMIO · NUEVA",
+      "dur": "40,5 s",
+      "subs": "estáticos",
+      "hook": "¿Qué es lo que no le dicen al paciente?",
+      "archivo": "r35-c3_dualcast_traicion-al-gremio_hombres55-64"
+    },
+    {
+      "n": 4,
+      "publico": "Fonoaudiólogo 45 · pizarrón verde con fibra",
+      "formato": "PIZARRA · DESCARTE · NUEVA",
+      "dur": "45,9 s",
+      "subs": "estáticos · mv 470",
+      "hook": "Hay tres cosas que no apuntan ahí.",
+      "archivo": "r35-c4_pizarra_tres-tachados_hombres55-64"
+    },
+    {
+      "n": 5,
+      "publico": "Hombre 50 · compró audífonos y sigue escuchando el zumbido",
+      "formato": "DUALCAST · living · CUESTIONARIO",
+      "dur": "41,6 s",
+      "subs": "karaoke amarillo",
+      "hook": "Tengo cuatro preguntas y son de sí o no.",
+      "archivo": "r35-c5_dualcast_cuestionario_hombres55-64"
+    },
+    {
+      "n": 6,
+      "publico": "Otorrino 48 · el oído por dentro, en 3D",
+      "formato": "AUTORIDAD + 3D · SIMULACION",
+      "dur": "45,3 s",
+      "subs": "estáticos",
+      "hook": "Mirá lo que le pasa a un oído con el audífono puesto.",
+      "archivo": "r35-c6_autoridad-3d_simulacion_hombres55-64"
+    },
+    {
+      "n": 7,
+      "publico": "Hombre 49 · arrastra el pitido desde el covid",
+      "formato": "TALKING-HEAD · cocina · MONO-ACTIVO (Ginkgo)",
+      "dur": "47,2 s",
+      "subs": "estáticos",
+      "hook": "Hace tres semanas que se me achicó el pitido.",
+      "archivo": "r35-c7_talkinghead_mono-activo-ginkgo_hombres55-64"
+    },
+    {
+      "n": 8,
+      "publico": "Hombre 52 · ya gastó una vez y ahora revisa antes de pagar",
+      "formato": "TALKING-HEAD · el patio · LA ETIQUETA · NUEVA",
+      "dur": "40,3 s",
+      "subs": "karaoke amarillo",
+      "hook": "Pensé que me iban a estafar, pero menos mal que confié.",
+      "archivo": "r35-c8_talkinghead_la-etiqueta_hombres55-64"
+    },
+    {
+      "n": 9,
+      "publico": "Hombre 51 · la obra social le cubrió el audífono, sin resultado",
+      "formato": "TALKING-HEAD testimonial · el garaje · OBJECION",
+      "dur": "41,2 s",
+      "subs": "estáticos",
+      "hook": "La obra social me cubrió el audífono.",
+      "archivo": "r35-c9_talkinghead_no-fue-la-plata_hombres55-64"
+    },
+    {
+      "n": 10,
+      "publico": "Hombre 45 · consultó por audífonos y le ofrecieron solo eso",
+      "formato": "TALKING-HEAD · la sala de espera · SEGUNDA-OPINION · NUEVA",
+      "dur": "37,4 s",
+      "subs": "estáticos",
+      "hook": "Estoy acá en el consultorio porque ando con un problema del oído.",
+      "archivo": "r35-c10_talkinghead_la-otra-pregunta_hombres55-64"
+    }
+  ],
+  "notas": [
+    [
+      "Los 10 están editados y entregados",
+      "Duraciones de <b>37 a 47 segundos</b>, las diez en <b>FINAL CLAUDE</b>. Tres llevan <b>karaoke amarillo</b> (1, 5 y 8) y siete subtítulos estáticos. El b-roll va de 0 a 8 inserts según el formato: la <b>pizarra del 4 no lleva ninguno porque el formato lo prohíbe</b>, el <b>5 y el 10 llevan uno solo</b> —al 10 se le sacaron los dos últimos a propósito, sin reemplazarlos: el tramo final se sostiene en la cara del que habla— y el <b>6 lleva ocho</b>, densidad alta a propósito porque ahí el 3D <i>es</i> el contenido.<br/><br/><b>Ojo con las carpetas:</b> llegaron cruzadas — <b>ad9 traía los clips del 8 y ad10 los del 9</b>. Se renombraron antes de armar nada, porque todo el pipeline resuelve el creativo por el nombre de la carpeta y no por lo que dicen los clips."
+    ],
+    [
+      "Seis dinámicas nuevas para la cuenta",
+      "<b>PRUEBA-EN-CASA</b> (le pide al espectador hacer algo esta noche, y el resultado de esa prueba <i>es</i> el mecanismo) · <b>LA CUENTA</b> (el gasto detallado, sin decir un solo precio de Mentra) · <b>TRAICION-AL-GREMIO</b> (<i>«soy audiólogo y voy a decir lo que no decimos»</i>) · <b>DESCARTE</b> (tres cosas tachadas y una cuarta vía dibujada al lado) · <b>LA ETIQUETA</b> (girar el frasco y leer lo de atrás en cámara) · <b>SEGUNDA-OPINION</b> (volvió a los tres meses a hacer la otra pregunta).<br/><br/><b>Diez dinámicas distintas, ninguna repetida, y ninguna de las diez la usó R34.</b> Vuelve la <b>PIZARRA</b> —mejor ROAS de la cuenta, 4,61 y 4,01 en R27— con dibujo nuevo, sin tocar el árbol de vasos de R29 ni el río de R32.<br/><br/>El ángulo del gasto no es un capricho: lo pidió la auditoría del 1 de agosto (<i>«el tema del gasto, el ahorro, vende una banda»</i>). Acá lo lleva el 2, y el <b>9 lo da vuelta</b>: es el único donde el aparato <b>no costó nada</b>, y eso saca la plata de la ecuación — si fuera cuestión de precio, con el aparato gratis se tendría que haber arreglado."
+    ],
+    [
+      "Tres piezas cambiaron de forma en el camino, y conviene saber cuál",
+      "<b>El 8 era FACELESS y pasó a talking-head.</b> El guión no cambió ni una línea —todas funcionan en primera persona a cámara, y girar el frasco funciona <i>mejor</i> si el que habla lo hace en el momento—, pero al pasar a cámara quedaba <b>gemelo del 2</b>: dos hombres de más de 50 en la mesa del comedor contando lo que compraron. Se lo mudó <b>al patio</b>, que lo separa por escenario, por luz y por prop.<br/><br/><b>El 9 era un vox-pop de tres personas y se hizo conservador.</b> Era la pieza más arriesgada de la tanda: tres en cuadro sin entrevistador, un avatar que no está en el brief, y dos hombres de 51 y 47 a los que el motor les daba el mismo timbre. Ahora es una sola persona a cámara contando lo suyo, que es la forma más probada de la cuenta.<br/><br/><b>El 6 dejó de ser el ANIMADO.</b> Estaba escrito como voz en off sobre siete planos 3D, con el otorrino sin verse. Llegaron los clips del otorrino hablando, así que se armó con <b>él en cámara</b> —despacho con biblioteca, distinto del consultorio del 3— y el 3D como inserts, con la lista <b>OID1 → OID7 completa y en orden</b>, uno por bloque. La dinámica SIMULACION se mantiene. Para que sea el animado escrito hay que rehacerlo con el pipeline de voz en off sobre b-roll, tirando el video del otorrino."
+    ],
+    [
+      "El b-roll hubo que fabricarlo casi entero",
+      "<b>El banco no tiene un solo clip de audífono</b> — 496 clips construidos alrededor de otros props. Esta tanda se apoya en uno que no existía, así que se generaron <b>20 b-roll nuevos</b> como pares imagen + video (Nanobanana Pro para el cuadro de arranque, Veo 3.1 para lo que pasa durante). <b>Llegaron 17.</b> Faltan tres que ninguna pieza necesita ya: el estuche que se cierra, el montón de blísteres y girar el frasco.<br/><br/>Los 17 quedaron en el banco con nombre propio, y <b>ningún clip aparece en dos piezas de la tanda</b>. Eso obligó a un rebalanceo cuando llegó el 6: los cinco planos 3D nuevos se habían repartido entre el 1, el 2 y el 3 mientras esa pieza no existía; al llegar volvieron a su dueño y los otros tres se rehicieron con mecanismo del banco.<br/><br/><b>La etiqueta salió bien:</b> el clip del dedo bajando por la lista muestra los activos reales y en orden —<i>Ginkgo Biloba 120 mg · L-Teanina 200 mg…</i>— porque el prompt los transcribía. Cuando no se transcriben, el motor inventa ingredientes."
+    ],
+    [
+      "QA — el gate de ritmo marca rojo en el 8 y el 10, y es una falsa alarma",
+      "Marca 81 % y 88 % de dispersión porque <b>los hooks nuevos son cortos</b> (58 y 67 fonemas) al lado de bloques de 105-126. Pero ese gate <b>predice</b> que el motor va a acelerar al locutor para meter el texto en el clip, y con los clips en la mano se puede <b>medir en vez de predecir</b>. Medido sobre el audio: el cuerpo del <b>8</b> corre de 14,2 a 15,5 fonemas por segundo (<b>9 % de dispersión</b>), el del <b>10</b> de 13,0 a 18,2 (<b>40 %</b>, la media de la tanda) y el del <b>9</b> de 14,1 a 16,5 (17 %).<br/><br/><b>El motor no aceleró a nadie: hizo clips más cortos.</b> Los únicos takes lentos son la <b>dosis</b> y el <b>CTA</b>, que se dicen despacio a propósito. No se tocó el guión para poner el gate en verde —eso falsearía el registro de lo que realmente se generó—, y queda anotado como lo que es: un gate de pre-generación no sirve para juzgar una pieza ya hecha.<br/><br/>Lo demás, en verde: léxico limpio (la dosis textual y <i>«el pitido»</i> en hook y dolor), cero oraciones calcadas hacia adentro y <b>cero contra las tandas ya entregadas</b>, estructura completa, y variedad OK sobre 69 bloques."
+    ],
+    [
+      "Lo que quedó anotado, dicho de frente",
+      "· En el <b>1</b>, el clip de la prueba dice <i>«Apaga… haces»</i> sin voseo: <b>acento neutro</b>. Se corrigió en los subtítulos, pero el audio queda así.<br/>· En el <b>2</b>, el b-roll de la factura volvió con <b>billetes</b> en vez de facturas.<br/>· Al <b>5</b> hubo que cortarle dos inventos del motor —<i>«Dale, no me des vueltas»</i> y <i>«Muchas gracias gordita»</i>—, los dos <b>antes</b> del ancla, que es justo donde la herramienta de limpieza no llega (esa arregla lo que viene después). Se resolvió adelantando el ancla. <b>Costo: la pieza pierde el CTA hablado y cierra en la dosis.</b> Si se regenera ese clip con la línea del guión, vuelve.<br/>· En el <b>10</b> vino un clip repetido; se usó uno solo.<br/><br/><b>Dos hooks los cambiaste vos al generar y el guión se actualizó a lo que salió.</b> El del <b>8</b> —<i>«pensé que me iban a estafar, pero menos mal que confié»</i>— arma el mismo terreno que después paga el bloque del envío. El del <b>10</b> sitúa la escena en el primer segundo, que es lo que le faltaba al viejo. Y el 10 además cambió casi todas sus líneas al generarse (<i>«parece que tengo una sirena de policía»</i>, <i>«un audífono para sordos»</i>) y quedó <b>más filoso</b> que lo escrito."
+    ],
+    [
+      "Una transición solo se ve si cambia el plano",
+      "El <b>8</b> y el <b>9</b> llevan transición rápida en el <b>primer corte y en el último</b>. Pero las dos piezas son talking-head salidos de <b>una sola imagen</b> —mismo encuadre, mismo fondo, misma luz—, así que el <i>xfade</i> de siempre mezcla dos cuadros casi idénticos y <b>no marca nada</b>: medido, los dos planos difieren <b>10 de 255</b>, y la transición apenas movía la aguja sobre el ruido normal de la imagen.<br/><br/>Se resolvió cambiando el tipo de transición: en vez de una fusión va un <b>desplazamiento</b> — el cuadro entero sale empujado hacia un lado y entra el siguiente. Eso <b>se lee aunque los dos planos sean iguales</b>, porque lo que se mueve es la imagen, no el contenido. El pico de cambio pasó de 5 a <b>48 sobre un piso de 1,5</b>. Dura 0,15 s, que es lo más rápido que se puede sin comerse una palabra.<br/><br/>La alternativa era el <b>destello cálido</b> que se usó en R34, pero ahí dura medio segundo y es un evento visual mucho más grande que la transición pedida. Queda anotado como la otra opción si en algún momento se busca justamente ese golpe."
+    ],
+    [
+      "Dos arreglos de motor que salieron de esta tanda",
+      "El armador de subtítulos sacaba <b>un solo</b> ancla <i>«Corte»</i> del final de cada toma, y el <b>3</b> vino con <b>dos seguidas</b>: la segunda se imprimía en pantalla. Ahora las saca todas.<br/><br/>Y el karaoke seguía escribiéndose en <b>naranja</b> por defecto pese a que hace dos tandas se pide amarillo; el default pasó a amarillo, así que ya no hay que acordarse de pisarlo pieza por pieza."
+    ]
+  ]
+}

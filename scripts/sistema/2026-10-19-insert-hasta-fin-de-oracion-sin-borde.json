@@ -1,0 +1,12 @@
+{
+ "fecha": "19-10",
+ "quien": "Leandro",
+ "cita": "el insert puede durar desde que se nombra lo que sea que trate el insert, hasta el final de la oración misma, no tramo. INSERTS JAMÁS CON BORDE",
+ "reglas_archivo": "reglas/FOUNDER-GRABACION-REAL.md",
+ "reglas_seccion": "## Hooks FOUNDER: el PITIDO EN EL OÍDO se tiene que entender (18-10)",
+ "reglas_texto": "⛔⛔ (19-10, Leandro, H39 chat 10) DURACIÓN del insert: desde la palabra que nombra lo que muestra el insert (p. ej. «pitido/zumbido») hasta el FINAL DE ESA ORACIÓN (el punto del GUIÓN, no lo que puntúa Whisper) — no un tramo del subtítulo. Si dentro de la oración entra un b-roll, el insert corta donde empieza el b-roll. Con esa duración casi siempre cruza más de un tramo → va ABAJO del sub. ⛔⛔⛔ INSERTS JAMÁS CON BORDE: sin marco blanco ni sombra (vale para todo insert/recuadro de la casa; `insert_recuadro.py` ya sale sin borde por default, `--con-borde` = lo viejo). (Leandro 19-10: «el insert puede durar desde que se nombra lo que sea que trate el insert, hasta el final de la oración misma, no tramo. INSERTS JAMÁS CON BORDE»)",
+ "skills": ["edicion-aroll", "composicion"],
+ "skill_texto": "(19-10, Leandro) Insert: dura desde que se nombra lo que muestra hasta el FIN DE LA ORACIÓN (punto del guión), no un tramo de sub. INSERTS JAMÁS CON BORDE (sin marco ni sombra; `insert_recuadro.py` default sin borde).",
+ "recordatorio": "Insert = desde que se nombra hasta el FIN DE LA ORACIÓN (guión) · INSERTS JAMÁS CON BORDE (Leandro 19-10).",
+ "imprevisto": {"sintoma": "H39 hooks v2 (ad1/4/8/9) salieron con el insert del oído con MARCO BLANCO y durando sólo «pitido en el oído»", "causa": "`insert_recuadro.py` traía marco + sombra por default (lenguaje de cards) y la ventana se midió por tramo de sub", "accion": "default SIN borde (copia `_backup-motor/2026-10-19-insert-sin-borde/`) · ventana hasta el punto del GUIÓN · hooks/completos v3"}
+}

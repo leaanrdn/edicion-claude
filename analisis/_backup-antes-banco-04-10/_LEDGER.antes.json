@@ -1,0 +1,3252 @@
+{
+ "_desc": "b-roll usados por video (ruta relativa al banco). Minimizar repeticion.",
+ "videos": {
+  "ren1": {
+   "reno": "ren1",
+   "clips": [
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/3d_digital_represent_1783480726542.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Close-up_sublingual_product_202606041755.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Close-up_sublingual_product_202606052214.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Clip_Plano_cenital__1783392587286.mp4"
+   ]
+  },
+  "ren7": {
+   "reno": "ren7",
+   "clips": [
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/3d_digital_represent_1783482601137.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Dropper_bottle_with_falling_droplet_202606152135.mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/3d_digital_representation_Ginkgo_202606031832.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Close-up_sublingual_product_202606041755 (1).mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/the_drops_absorb_und_1783638239184.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Clip_Una_toma_de_pe_1783389399560.mp4"
+   ]
+  },
+  "r9": {
+   "reno": "r9",
+   "clips": [
+    "4_PRODUCTO/PASTILLAS_GENERICAS/3d_digital_represent_1783833722646.mp4",
+    "4_PRODUCTO/PASTILLAS_GENERICAS/Clip_Plano_detalle__1783392363279.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/3d_digital_represent_1783834138890.mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/3d_digital_representation_L-Teanina_202606031832 (1).mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/cinematic_The_Mentr_1783834138038.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Clip_Una_toma_de_un_1783392374417.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Contenido_frasco_no_ui_202606041720 (1).mp4"
+   ]
+  },
+  "r14-c1": {
+   "reno": "r14",
+   "clips": [
+    "4_PRODUCTO/PRODUCTO_FRASCO/NEW25_PRODUCTO_sublingua_1783830037497.mp4"
+   ]
+  },
+  "r14-c2": {
+   "reno": "r14",
+   "clips": [
+    "4_PRODUCTO/PRODUCTO_FRASCO/NEW26_PRODUCTO_sublingua_1783830226430.mp4"
+   ]
+  },
+  "r14-c3": {
+   "reno": "r14",
+   "clips": [
+    "4_PRODUCTO/PRODUCTO_FRASCO/Tres_gotas_caen_en_s_1783549520364.mp4"
+   ]
+  },
+  "r14-c4": {
+   "reno": "r14",
+   "clips": [
+    "4_PRODUCTO/PRODUCTO_FRASCO/La_mano_inclina_el_g_1783549781868.mp4"
+   ]
+  },
+  "r14-c5": {
+   "reno": "r14",
+   "clips": [
+    "_EXCLUSIVOS/r14-/3D_ear_with_blood_flow_202607142000.mp4",
+    "_EXCLUSIVOS/r14-/Stylized_brain_with_sound_waves_202607142006.mp4",
+    "_EXCLUSIVOS/r14-/Dropper_falling_drops_under_tongue_202607142006.mp4",
+    "_EXCLUSIVOS/r14-/Man_enjoying_quiet_room_202607142010.mp4",
+    "_EXCLUSIVOS/r14-/MentraLabs_bottle_on_table_202607142005.mp4"
+   ]
+  },
+  "r14-c8": {
+   "reno": "r14",
+   "clips": [
+    "_EXCLUSIVOS/r14-/Woman_sleeping_peacefully_all_night_202607142000.mp4",
+    "_EXCLUSIVOS/r14-/Woman_drinking_coffee_by_window_202607142000.mp4",
+    "_EXCLUSIVOS/r14-/Inner_ear_blood_circulation_infl…_202607142010.mp4",
+    "_EXCLUSIVOS/r14-/MentraLabs_bottle_on_kitchen_table_202607142001.mp4"
+   ]
+  },
+  "r14-c9": {
+   "reno": "r14",
+   "clips": [
+    "_EXCLUSIVOS/r14-/Woman_sitting_in_quiet_room_202607142037.mp4",
+    "_EXCLUSIVOS/r14-/Elderly_woman_watching_TV_202607142037.mp4",
+    "_EXCLUSIVOS/r14-/Stylized_brain_calming_down_202607142037.mp4",
+    "_EXCLUSIVOS/r14-/MentraLabs_bottle_on_kitchen_table_202607142001.mp4"
+   ]
+  },
+  "r19-c4": {
+   "reno": "r19",
+   "clips": [
+    "4_PRODUCTO/UNBOXING/Una_mano_abre_la_caj_1783546055141.mp4"
+   ]
+  },
+  "r19-c5": {
+   "reno": "r19",
+   "clips": [
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/Ginkgo_leaf_digital_representation_202607152322.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/3D_representation_inner_ear_bloo…_202607152323.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/Ear_capillary_opens_blood_flows_202607152323.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Gotero_apoyado_en_mesa_202607152324.mp4"
+   ]
+  },
+  "r19-c8": {
+   "reno": "r19",
+   "clips": [
+    "4_PRODUCTO/PRODUCTO_FRASCO/cinematic_The_Mentr_1783834138038.mp4"
+   ]
+  },
+  "r19c1": {
+   "reno": "r19",
+   "clips": [
+    "2_MECANISMO/OIDO_MICROCIRCULACION/r19-inner_ear_irritated_1.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/r19-inner_ear_irritated_2.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/r19-gotero_sublingual.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Slow_orbit_around_the_bottle._202607131825.mp4"
+   ]
+  },
+  "r19c2": {
+   "reno": "r19",
+   "clips": [
+    "2_MECANISMO/OIDO_MICROCIRCULACION/r19-inner_ear_irritated_3.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/Ear_capillary_opens_blood_flows_202607152323 (1).mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/cinematic_The_Mentr_1783834138038.mp4"
+   ]
+  },
+  "r19c4": {
+   "reno": "r19",
+   "clips": [
+    "2_MECANISMO/OIDO_MICROCIRCULACION/r19-inner_ear_irritated_5.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/r19-gotero_sublingual.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Dropper_slow_push-in_202607131825.mp4"
+   ]
+  },
+  "r19c5": {
+   "reno": "r19",
+   "clips": [
+    "2_MECANISMO/OIDO_MICROCIRCULACION/r19-inner_ear_irritated_6.mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/Ginkgo_leaf_digital_representation_202607152323.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/Vessel_relaxes_open_blood_rushes_202607150822.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Slow_orbit_around_the_bottle._202607131825.mp4"
+   ]
+  },
+  "r19c6": {
+   "reno": "r19",
+   "clips": [
+    "2_MECANISMO/OIDO_MICROCIRCULACION/r19-inner_ear_irritated_1.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/Vessels_reopen_and_glow_warm_202607131819.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Contenido_frasco_no_ui_202606041720 (1).mp4"
+   ]
+  },
+  "r19c7": {
+   "reno": "r19",
+   "clips": [
+    "2_MECANISMO/OIDO_MICROCIRCULACION/r19-inner_ear_irritated_2.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Three_drops_falling_from_dropper_202607150822.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Dropper_slow_push-in_202607131825.mp4"
+   ]
+  },
+  "r19j-c1": {
+   "reno": "r19",
+   "clips": [
+    "2_MECANISMO/OIDO_MICROCIRCULACION/Clip_Toma_macro_o_a_1783388183835.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/3d_digital_represent_1783834139073.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Contenido_frasco_no_ui_202606041720 (2).mp4"
+   ]
+  },
+  "r19j-c2": {
+   "reno": "r19",
+   "clips": [
+    "2_MECANISMO/OIDO_MICROCIRCULACION/La_c_lula_pulsa_de_f_1783549183876.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Contenido_frasco_no_ui_202606041720.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Las_manos_giran_la_t_1783549303379.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/3D_medical_visualization_blood_v…_202606152135.mp4"
+   ]
+  },
+  "r19j-c3": {
+   "reno": "r19",
+   "clips": [
+    "2_MECANISMO/OIDO_MICROCIRCULACION/La_c_mara_hace_un_do_1783549140057.mp4",
+    "_DESCARTADOS/3d_representation_mala_circulación_202606182104 (1).mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/NEW18_3d_digital_represent_1783832053470.mp4"
+   ]
+  },
+  "r19j-c4": {
+   "reno": "r19",
+   "clips": [
+    "2_MECANISMO/OIDO_MICROCIRCULACION/NEW00_3d_digital_represent_1783829334835.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/3d_representation_mala_circulación_202606182104.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/NEW20_3d_digital_represent_1783832074075.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/NEW34_cinematic_Extreme_m_1783831610782.mp4"
+   ]
+  },
+  "r19j-c7": {
+   "reno": "r19",
+   "clips": [
+    "2_MECANISMO/OIDO_MICROCIRCULACION/NEW04_3d_digital_represent_1783829846903.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/3d_representation_mala_circulaci…_202606182104 (1).mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/NEW37_cinematic_Three_Men_1783832700483.mp4"
+   ]
+  },
+  "r19j-c8": {
+   "reno": "r19",
+   "clips": [
+    "2_MECANISMO/OIDO_MICROCIRCULACION/NEW11_3d_digital_represent_1783830259530.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/NEW38_cinematic_Two_or_th_1783830226614.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Plano_casi_est_tico__1783549829905.mp4"
+   ]
+  },
+  "r19j-c9": {
+   "reno": "r19",
+   "clips": [
+    "2_MECANISMO/OIDO_MICROCIRCULACION/NEW12_3d_digital_represent_1783830630507.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/3d_representation_mala_circulaci…_202606182104 (2).mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Plano_detalle_est_ti_1783411235429.mp4"
+   ]
+  },
+  "r19j-c10": {
+   "reno": "r19",
+   "clips": [
+    "2_MECANISMO/OIDO_MICROCIRCULACION/NEW14_3d_digital_represent_1783831458854.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Plano_detalle_est_ti_1783467721165.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/Ear_capillary_opens_blood_flows_202607152323.mp4"
+   ]
+  },
+  "r19j-c6t": {
+   "reno": "r19",
+   "clips": [
+    "2_MECANISMO/OIDO_MICROCIRCULACION/NEW15_3d_digital_represent_1783831459069.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/the_drops_absorb_und_1783638557778.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/3d_representation_mala_circulaci…_202606182104.mp4"
+   ]
+  },
+  "r19j-c5": {
+   "reno": "r19",
+   "clips": [
+    "2_MECANISMO/OIDO_MICROCIRCULACION/NEW19_3d_digital_represent_1783832063817.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/blood_flows_back_int_1783638388010.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/ugc_iphone_shot_Pl_1783477151383.mp4"
+   ]
+  },
+  "r20-f1": {
+   "reno": "r20",
+   "clips": [
+    "4_PRODUCTO/PRODUCTO_FRASCO/r20-gotero_hojas_ginkgo.mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/r20-ginkgo_hoja_rocio.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/r20-ginkgo_capilar.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/r20-gotero_girado.mp4",
+    "4_PRODUCTO/PASTILLAS_GENERICAS/r20-capsula_estomago.mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/r20-ginkgo_balanza.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/r20-celulas_ciliadas.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/r20-torrente_dorado.mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/r20-ginkgo_prensa.mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/r20-ginkgo_moleculas.mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/r20-ginkgo_arbol.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/r20-gotero_marmol.mp4"
+   ]
+  },
+  "r20-f2": {
+   "reno": "r20",
+   "clips": [
+    "4_PRODUCTO/PRODUCTO_FRASCO/r20-gotero_marmol.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/r20-gotas_ambar.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/r20-gotero_escritorio.mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/3d_digital_representation_Ginkgo_202606031832 (1).mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/Plano_detalle_est_ti_1783416631574.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/Plano_macro_o_animac_1783417430109.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/Blood_pressure_monitor_screen_si…_202606151931.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/El_agua_apenas_gotea_1783549740227.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/ugc_iphone_shot_Pl_1783477645306.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/Waves_bouncing_off_slow_drift_202607131819.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/Vessels_reopen_and_glow_warm_202607131819.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/Ear_capillary_opens_blood_flows_202607152323.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/Waves_fade_before_cochlea_202607131821.mp4",
+    "FILL_SLEEP.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Gotero_apoyado_en_mesa_202607152324.mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/Ginkgo_leaf_digital_representation_202607152322 (1).mp4"
+   ]
+  },
+  "dom-f2": {
+   "reno": "domingo",
+   "clips": [
+    "2_MECANISMO/OIDO_MICROCIRCULACION/the_hair_cells_fire__1783638557303.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/slow_macro_orbit_aro_1783887567631.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/r19-inner_ear_irritated_4.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/Human_silhouette_cardiovascular_…_202606151957.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/NEW01_3d_digital_represent_1783829335054.mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/3d_digital_representation_L-Teanina_202606031832.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/ugc_iphone_shot_Un_1783474288383.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/ugc_iphone_shot_Pl_1783480726555.mp4",
+    "1_PROBLEMA/PITIDO/Las_ondas_rebotan_en_1783549140211.mp4",
+    "1_PROBLEMA/PITIDO/Las_ondas_violentas__1783549571137.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/NEW04_3d_digital_represent_1783829846903.mp4",
+    "1_PROBLEMA/INSOMNIO_NOCHE/he_shifts_restlessly_1783638759453.mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/Brain_vascular_system_L-Theanine…_202606151926.mp4",
+    "2_MECANISMO/NEURONAS_NERVIO_VIAJAN/Damaged_nerve_fiber_with_electri…_202606152336.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/La_mano_inclina_el_g_1783549781868.mp4",
+    "4_PRODUCTO/UNBOXING/Plano_detalle_de_las_1783417794571.mp4"
+   ]
+  },
+  "dom-f3": {
+   "reno": "domingo",
+   "clips": [
+    "1_PROBLEMA/PITIDO/3d_digital_represent_1783834962784.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/3d_digital_represent_1783834138890.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/El_agua_sale_a_cuent_1783549225280.mp4",
+    "1_PROBLEMA/INSOMNIO_NOCHE/3D_clock_shifting_backwards_dark_202606152101.mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/3d_digital_representation_L-Teanina_202606031832 (2).mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/Clip_Toma_macro_o_a_1783388183835.mp4"
+   ]
+  },
+  "dom-f5": {
+   "reno": "domingo",
+   "clips": [
+    "1_PROBLEMA/PITIDO/a_faint_ringing_wave_1783638546648.mp4",
+    "5_BIENESTAR/BIENESTAR_ALIVIO/Brain_relief_from_light_202606152230 (1).mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/3d_representation_serotonina_gaba_202606182148 (1).mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/ugc_iphone_shot_Un_1783474373179.mp4"
+   ]
+  },
+  "dom-f6": {
+   "reno": "domingo",
+   "clips": [
+    "4_PRODUCTO/UNBOXING/Plano_detalle_de_las_1783411358822.mp4",
+    "1_PROBLEMA/SINTOMAS_NIEBLA_FATIGA/Brain_visualization_dopamine_dim…_202606152101.mp4",
+    "1_PROBLEMA/PITIDO/El_diapas_n_tiembla__1783551045508.mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/3d_representation_serotonina_gaba_202606182148.mp4",
+    "5_BIENESTAR/BIENESTAR_ALIVIO/Brain_relief_from_light_202606152230.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/Heart_nervous_system_brain_visua…_202606151932.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/ugc_iphone_shot_Un_1783482600897.mp4"
+   ]
+  },
+  "dom-f7": {
+   "reno": "domingo",
+   "clips": [
+    "1_PROBLEMA/SINTOMAS_NIEBLA_FATIGA/Clip_Plano_subjetiv_1783388200948.mp4",
+    "1_PROBLEMA/INSOMNIO_NOCHE/cinematic_A_dark_be_1783834930658.mp4",
+    "1_PROBLEMA/INSOMNIO_NOCHE/Clip_Plano_medio_de_1783388173439.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/Los_gl_bulos_quedan__1783549727041.mp4",
+    "2_MECANISMO/NEURONAS_NERVIO_VIAJAN/3d_digital_represent_1783834930899.mp4",
+    "1_PROBLEMA/PITIDO/Las_agujas_pulsan_y__1783551242691.mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/Alpha-GPC_3d_digital_representation_202606031832 (1).mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/La_c_lula_pulsa_de_f_1783549183876.mp4"
+   ]
+  },
+  "dom-f8": {
+   "reno": "domingo",
+   "clips": [
+    "1_PROBLEMA/PITIDO/Las_c_lulas_ciliadas_1783551231252.mp4",
+    "2_MECANISMO/CIENCIA_ESTUDIOS/cinematic_On_a_clin_1783834149781.mp4",
+    "1_PROBLEMA/SINTOMAS_NIEBLA_FATIGA/Clip_Un_plano_medio_1783389410538.mp4",
+    "1_PROBLEMA/INSOMNIO_NOCHE/Clip_Primer_plano_d_1783388173532.mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/Alpha-GPC_3d_digital_representation_202606031832.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/La_c_mara_hace_un_do_1783549140057.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/Los_gl_bulos_se_amon_1783549151499.mp4",
+    "5_BIENESTAR/BIENESTAR_ALIVIO/Clip_Plano_medio_co_1783392687742.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/ugc_iphone_shot_Un_1783482950194.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Clip_Una_toma_de_pe_1783389399560.mp4"
+   ]
+  },
+  "dom-f9": {
+   "reno": "domingo",
+   "clips": [
+    "2_MECANISMO/OIDO_MICROCIRCULACION/NEW00_3d_digital_represent_1783829334835.mp4",
+    "2_MECANISMO/NEURONAS_NERVIO_VIAJAN/Cooling_liquid_light_neural_network_202606161943.mp4",
+    "2_MECANISMO/CEREBRO/3d_digital_representation_cerebr…_202606031855 (1).mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/Brain_protected_by_vitamin_parti…_202606152135 (1).mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/NEW02_3d_digital_represent_1783829345915.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Close-up_sublingual_product_202606041755 (1).mp4"
+   ]
+  },
+  "domgot-f8": {
+   "reno": "domingo",
+   "clips": [
+    "4_PRODUCTO/PRODUCTO_FRASCO/Close-up_sublingual_product_202606041755.mp4"
+   ]
+  },
+  "domgot-f6": {
+   "reno": "domingo",
+   "clips": [
+    "4_PRODUCTO/PRODUCTO_FRASCO/Close-up_sublingual_product_202606052214.mp4"
+   ]
+  },
+  "domgot-f1": {
+   "reno": "domingo",
+   "clips": [
+    "4_PRODUCTO/PRODUCTO_FRASCO/Contenido_frasco_no_ui_202606041720 (2).mp4"
+   ]
+  },
+  "domf1x-a": {
+   "reno": "domingo",
+   "clips": [
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/Brain_protected_by_vitamin_parti…_202606152135.mp4"
+   ]
+  },
+  "domf1x-b": {
+   "reno": "domingo",
+   "clips": [
+    "4_PRODUCTO/PRODUCTO_FRASCO/Contenido_frasco_no_ui_202606041720.mp4"
+   ]
+  },
+  "f2rot-0": {
+   "reno": "domingo",
+   "clips": [
+    "1_PROBLEMA/PITIDO/Las_ondas_rebotan_en_1783549140211.mp4"
+   ]
+  },
+  "f2rot-1": {
+   "reno": "domingo",
+   "clips": [
+    "1_PROBLEMA/PITIDO/Las_ondas_violentas__1783549571137.mp4"
+   ]
+  },
+  "f2rot-2": {
+   "reno": "domingo",
+   "clips": [
+    "2_MECANISMO/OIDO_MICROCIRCULACION/NEW04_3d_digital_represent_1783829846903.mp4"
+   ]
+  },
+  "f2rot-3": {
+   "reno": "domingo",
+   "clips": [
+    "1_PROBLEMA/INSOMNIO_NOCHE/he_shifts_restlessly_1783638759453.mp4"
+   ]
+  },
+  "f2rot-4": {
+   "reno": "domingo",
+   "clips": [
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/Brain_vascular_system_L-Theanine…_202606151926.mp4"
+   ]
+  },
+  "f2rot-5": {
+   "reno": "domingo",
+   "clips": [
+    "2_MECANISMO/NEURONAS_NERVIO_VIAJAN/Damaged_nerve_fiber_with_electri…_202606152336.mp4"
+   ]
+  },
+  "f2rot-6": {
+   "reno": "domingo",
+   "clips": [
+    "4_PRODUCTO/PRODUCTO_FRASCO/La_mano_inclina_el_g_1783549781868.mp4"
+   ]
+  },
+  "f2rot-7": {
+   "reno": "domingo",
+   "clips": [
+    "4_PRODUCTO/UNBOXING/Plano_detalle_de_las_1783417794571.mp4"
+   ]
+  },
+  "f3rot-0": {
+   "reno": "domingo",
+   "clips": [
+    "2_MECANISMO/OIDO_MICROCIRCULACION/NEW11_3d_digital_represent_1783830259530.mp4"
+   ]
+  },
+  "f3rot-2": {
+   "reno": "domingo",
+   "clips": [
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/NEW13_3d_digital_represent_1783831448256.mp4"
+   ]
+  },
+  "f3rot-4": {
+   "reno": "domingo",
+   "clips": [
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/Brain_vascular_system_L-Theanine…_202606151930.mp4"
+   ]
+  },
+  "f3rot-6": {
+   "reno": "domingo",
+   "clips": [
+    "4_PRODUCTO/PRODUCTO_FRASCO/Las_manos_giran_la_t_1783549303379.mp4"
+   ]
+  },
+  "f4-oido": {
+   "reno": "domingo",
+   "clips": [
+    "2_MECANISMO/OIDO_MICROCIRCULACION/NEW12_3d_digital_represent_1783830630507.mp4"
+   ]
+  },
+  "f4-ingr": {
+   "reno": "domingo",
+   "clips": [
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/Fosfatidilserina_202606031838 (1).mp4"
+   ]
+  },
+  "f4-bien": {
+   "reno": "domingo",
+   "clips": [
+    "5_BIENESTAR/BIENESTAR_ALIVIO/Clip_Plano_medio_de_1783388256895.mp4"
+   ]
+  },
+  "f4-prod": {
+   "reno": "domingo",
+   "clips": [
+    "4_PRODUCTO/PRODUCTO_FRASCO/NEW18_3d_digital_represent_1783832053470.mp4"
+   ]
+  },
+  "f4-ingr2": {
+   "reno": "domingo",
+   "clips": [
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/the_ginkgo_leaf_slow_1783638365987.mp4"
+   ]
+  },
+  "f4-prod2": {
+   "reno": "domingo",
+   "clips": [
+    "4_PRODUCTO/UNBOXING/ugc_product_202607080226.mp4"
+   ]
+  },
+  "sab-S6": {
+   "reno": "sabado",
+   "clips": [
+    "1_PROBLEMA/AISLAMIENTO_SOCIAL/cinematic_The_same__1783834149680.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/NEW14_3d_digital_represent_1783831458854.mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/Fosfatidilserina_202606031838.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/NEW20_3d_digital_represent_1783832074075.mp4"
+   ]
+  },
+  "sab-S7": {
+   "reno": "sabado",
+   "clips": [
+    "1_PROBLEMA/INSOMNIO_NOCHE/NEW28_cinematic_A_dark_be_1783829857485.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/NEW15_3d_digital_represent_1783831459069.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/NEW25_PRODUCTO_sublingua_1783830037497.mp4",
+    "5_BIENESTAR/BIENESTAR_ALIVIO/El_hombre_respira_le_1783549796899.mp4"
+   ]
+  },
+  "sab-S8": {
+   "reno": "sabado",
+   "clips": [
+    "1_PROBLEMA/AISLAMIENTO_SOCIAL/El_abuelo_se_inclina_1783546361957.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/NEW19_3d_digital_represent_1783832063817.mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/Las_part_culas_dorad_1783549236206.mp4",
+    "4_PRODUCTO/UNBOXING/Plano_detalle_de_las_1783468613910.mp4"
+   ]
+  },
+  "sab-S9": {
+   "reno": "sabado",
+   "clips": [
+    "1_PROBLEMA/AISLAMIENTO_SOCIAL/El_hombre_se_inclina_1783545602273.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/Plano_macro_o_animac_1783397161203.mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/Las_part_culas_dorad_1783549978892.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/NEW26_PRODUCTO_sublingua_1783830226430.mp4"
+   ]
+  },
+  "sab-S10": {
+   "reno": "sabado",
+   "clips": [
+    "1_PROBLEMA/INSOMNIO_NOCHE/NEW29_cinematic_A_dark_be_1783831480635.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/Plano_detalle_est_ti_1783416631574.mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/Neurotransmisor_3d_digital_repre…_202606031854.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/NEW34_cinematic_Extreme_m_1783831610782.mp4"
+   ]
+  },
+  "sab-S6-fix": {
+   "reno": "sabado",
+   "clips": [
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/the_ginkgo_leaf_slow_1783638546945.mp4"
+   ]
+  },
+  "sabmech-S1": {
+   "reno": "sabado",
+   "clips": [
+    "2_MECANISMO/OIDO_MICROCIRCULACION/Plano_macro_o_animac_1783417430109.mp4"
+   ]
+  },
+  "sabmech-S2": {
+   "reno": "sabado",
+   "clips": [
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/Plano_macro_o_animac_1783411193992.mp4"
+   ]
+  },
+  "sabmech-S3": {
+   "reno": "sabado",
+   "clips": [
+    "2_MECANISMO/OIDO_MICROCIRCULACION/r19-inner_ear_irritated_3.mp4"
+   ]
+  },
+  "sabmech-s4": {
+   "reno": "sabado",
+   "clips": [
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/Plano_macro_o_animac_1783416496866.mp4"
+   ]
+  },
+  "sabmech-S5": {
+   "reno": "sabado",
+   "clips": [
+    "2_MECANISMO/OIDO_MICROCIRCULACION/r19-inner_ear_irritated_4.mp4"
+   ]
+  },
+  "mentra_testimonial_r26-c7_mujer55": {
+   "reno": "r26",
+   "clips": [
+    "1_PROBLEMA/INSOMNIO_NOCHE/NEW28_cinematic_A_dark_be_1783829857485.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/r20-ginkgo_capilar.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/r19-gotero_sublingual.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/the_drops_absorb_und_1783638239184.mp4"
+   ]
+  },
+  "mentra_dualcast_r26-c1_ginecologa47": {
+   "reno": "r26",
+   "clips": [
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/the_vessel_slowly_na_1783638195551.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/r20-gotas_ambar.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/r20-gotero_hojas_ginkgo.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Gotero_apoyado_en_mesa_202607152324.mp4"
+   ]
+  },
+  "mentra_voxpop_r26-c3_3profesionales": {
+   "reno": "r26",
+   "clips": [
+    "2_MECANISMO/OIDO_MICROCIRCULACION/the_hair_cells_fire__1783638557303.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/r20-celulas_ciliadas.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Tres_gotas_caen_en_s_1783549520364.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Close-up_sublingual_product_202606041755.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/r20-gotero_marmol.mp4"
+   ]
+  },
+  "mentra_ugc-stock_r26-c5_mujer48": {
+   "reno": "r26",
+   "clips": [
+    "4_PRODUCTO/UNBOXING/Una_mano_abre_la_caj_1783546055141.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/blood_flows_back_int_1783638388010.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/NEW38_cinematic_Two_or_th_1783830226614.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/cinematic_The_Mentr_1783834138038.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/r20-gotero_girado.mp4"
+   ]
+  },
+  "mentra_5cosas_r26-c6_nutricionista45": {
+   "reno": "r26",
+   "clips": [
+    "1_PROBLEMA/INSOMNIO_NOCHE/NEW29_cinematic_A_dark_be_1783831480635.mp4",
+    "4_PRODUCTO/PASTILLAS_GENERICAS/Glowing_blue_pill_in_cage_202606152101.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Dropper_slow_push-in_202607131825.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/Vessels_reopen_and_glow_warm_202607131819.mp4",
+    "1_PROBLEMA/PITIDO/the_sound_wave_pulse_1783638567332.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Slow_orbit_around_the_bottle._202607131825.mp4"
+   ]
+  },
+  "mentra_unboxing_r26-c4_mujer50": {
+   "reno": "r26",
+   "clips": [
+    "2_MECANISMO/OIDO_MICROCIRCULACION/Trembling_hair_cells_202607131819.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Dropper_drops_falling_under_tongue_202607181129.mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/Golden_ginkgo_leaf_rotating_202607181128.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/r20-gotero_girado.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/r20-gotero_escritorio.mp4"
+   ]
+  },
+  "mentra_dualcast-podcast_r26-c8_yoga53": {
+   "reno": "r26",
+   "clips": [
+    "1_PROBLEMA/INSOMNIO_NOCHE/Dim_bedroom_with_pulsing_glow_202607181128.mp4",
+    "1_PROBLEMA/AISLAMIENTO_SOCIAL/Empty_chair_with_talking_family_202607150821.mp4",
+    "Bottle_on_dark_marble_202607172334.mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/r20-ginkgo_hoja_rocio.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Mentra_Labs_bottle_coffee_cups_202607182149.mp4"
+   ]
+  },
+  "mentra_ugc-sinceridad_r26-c9_mujer58": {
+   "reno": "r26",
+   "clips": [
+    "1_PROBLEMA/INSOMNIO_NOCHE/Bedside_clock_turning_3_00_202607181135.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/Ear_capillary_opens_blood_flows_202607152323 (2).mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/Ginkgo_leaf_dissolving_bloodstream_202607181129.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/Three_streams_flow_in_202607131823.mp4",
+    "5_BIENESTAR/BIENESTAR_ALIVIO/Woman_looking_out_window_morning_202607080100.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Mentra_Labs_bottle_nightstand_202607181128.mp4"
+   ]
+  },
+  "mentra_pizarra_r26-c10_enfermera49": {
+   "reno": "r26",
+   "clips": [
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/Fading_vessels_glow_dims_202607131812.mp4",
+    "4_PRODUCTO/PASTILLAS_GENERICAS/r20-capsula_estomago.mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/r20-ginkgo_prensa.mp4",
+    "4_PRODUCTO/UNBOXING/Unboxing_iPhone_no_UI_202606031818 (1).mp4"
+   ]
+  },
+  "mentra_dualcast_r26-c2_mujer51": {
+   "reno": "r26",
+   "clips": [
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/Camera_follows_blood_trickle_202607150822.mp4",
+    "4_PRODUCTO/PASTILLAS_GENERICAS/Pill_dissolves_releasing_blue_mist_202606152229.mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/r20-ginkgo_balanza.mp4",
+    "4_PRODUCTO/UNBOXING/Unboxing_iPhone_no_UI_202606031818.mp4"
+   ]
+  },
+  "r26m-c1": {
+   "reno": "r26m",
+   "clips": [
+    "1_PROBLEMA/AISLAMIENTO_SOCIAL/El_hombre_se_lleva_l_1783546031231.mp4",
+    "1_PROBLEMA/AISLAMIENTO_SOCIAL/he_steps_in_and_paus_1783638827253.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/r19-inner_ear_irritated_5.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/Plano_macro_o_animac_1783468032767.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/NEW37_cinematic_Three_Men_1783832700483.mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/Neurotransmisor_3d_digital_repre…_202606031855 (1).mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Plano_casi_est_tico__1783549829905.mp4"
+   ]
+  },
+  "r26m-c2": {
+   "reno": "r26m",
+   "clips": [
+    "1_PROBLEMA/PITIDO/Las_ondas_violentas__1783549672812.mp4",
+    "1_PROBLEMA/AISLAMIENTO_SOCIAL/he_steps_in_and_paus_1783638969028.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/r19-inner_ear_irritated_6.mp4",
+    "2_MECANISMO/NEURONAS_NERVIO_VIAJAN/Human_body_mesh_flashing_sparks_202606152336 (1).mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Plano_detalle_est_ti_1783411235429.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Plano_detalle_est_ti_1783467721165.mp4"
+   ]
+  },
+  "r26m-c3": {
+   "reno": "r26m",
+   "clips": [
+    "2_MECANISMO/OIDO_MICROCIRCULACION/slow_macro_orbit_aro_1783887567631.mp4",
+    "4_PRODUCTO/PASTILLAS_GENERICAS/Clip_Plano_detalle__1783392566453.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/r20-gotero_escritorio.mp4"
+   ]
+  },
+  "r26m-c4": {
+   "reno": "r26m",
+   "clips": [
+    "1_PROBLEMA/SINTOMAS_NIEBLA_FATIGA/El_hombre_se_presion_1783549559498.mp4",
+    "1_PROBLEMA/AISLAMIENTO_SOCIAL/he_walks_out_of_one__1783638759608.mp4",
+    "1_PROBLEMA/AISLAMIENTO_SOCIAL/La_abuela_se_inclina_1783549416998.mp4",
+    "1_PROBLEMA/INSOMNIO_NOCHE/NEW35_cinematic_In_a_pitc_1783833352620.mp4",
+    "1_PROBLEMA/MEDICO_ABANDONO/El_m_dico_niega_con__1783546031423.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/Silhouettes_with_glowing_cardiov…_202606151934.mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/Neurotransmisor_3d_digital_repre…_202606031855.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/the_drops_absorb_und_1783638557778.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/ugc_iphone_shot_Pl_1783477151383.mp4"
+   ]
+  },
+  "r26m-c5": {
+   "reno": "r26m",
+   "clips": [
+    "2_MECANISMO/OIDO_MICROCIRCULACION/3d_digital_represent_1783834138890.mp4",
+    "1_PROBLEMA/INSOMNIO_NOCHE/Plano_medio_corto_de_1783411134680.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/ugc_iphone_shot_Pl_1783477645306.mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/NEW08_3d_digital_represent_1783830026988.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/ugc_iphone_shot_Pl_1783480726555.mp4"
+   ]
+  },
+  "r26m-c7": {
+   "reno": "r26m",
+   "clips": [
+    "1_PROBLEMA/PITIDO/Los_anillos_brotan_u_1783550281388.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/Clip_Toma_macro_o_a_1783388183835.mp4",
+    "2_MECANISMO/NEURONAS_NERVIO_VIAJAN/Human_body_mesh_flashing_sparks_202606152336.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/ugc_iphone_shot_Un_1783474288383.mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/NEW10_3d_digital_represent_1783830237763.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/ugc_iphone_shot_Un_1783474373179.mp4"
+   ]
+  },
+  "r26m-c8": {
+   "reno": "r26m",
+   "clips": [
+    "1_PROBLEMA/AISLAMIENTO_SOCIAL/La_c_mara_se_detiene_1783545846406.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/La_c_lula_pulsa_de_f_1783549183876.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/the_vessel_slowly_na_1783638627062.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/ugc_iphone_shot_Un_1783482600897.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/ugc_iphone_shot_Un_1783482950194.mp4"
+   ]
+  },
+  "r26m-c9": {
+   "reno": "r26m",
+   "clips": [
+    "1_PROBLEMA/INSOMNIO_NOCHE/Plano_medio_corto_de_1783416329916.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Clip_Una_toma_de_pe_1783389399560.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Close-up_sublingual_product_202606041755 (1).mp4"
+   ]
+  },
+  "r26m-c10": {
+   "reno": "r26m",
+   "clips": [
+    "1_PROBLEMA/SINTOMAS_NIEBLA_FATIGA/Human_silhouette_with_low_battery_202606152245.mp4",
+    "1_PROBLEMA/AISLAMIENTO_SOCIAL/La_mujer_se_da_vuelt_1783549081519.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/La_c_mara_hace_un_do_1783549140057.mp4",
+    "2_MECANISMO/NEURONAS_NERVIO_VIAJAN/La_vaina_ra_da_deja__1783549726889.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Close-up_sublingual_product_202606052214.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Contenido_frasco_no_ui_202606041720 (1).mp4"
+   ]
+  },
+  "r27-c1": {
+   "reno": "r27",
+   "clips": [
+    "2_MECANISMO/OIDO_MICROCIRCULACION/NEW00_3d_digital_represent_1783829334835.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/NEW11_3d_digital_represent_1783830259530.mp4",
+    "_EXCLUSIVOS/r27-/Thumb_scrolls_results_in_dark_202607260006.mp4",
+    "_EXCLUSIVOS/r27-/Hand_rotates_bottle_showing_label_202607252358.mp4",
+    "_EXCLUSIVOS/r27-/Dropper_releases_two_drops_202607260002.mp4"
+   ]
+  },
+  "r27-c2": {
+   "reno": "r27",
+   "clips": [
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/3d_digital_represent_1783480726542.mp4",
+    "2_MECANISMO/NEURONAS_NERVIO_VIAJAN/Nerve_fiber_healing_with_light_202606152337.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Las_manos_giran_la_t_1783549303379.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Contenido_frasco_no_ui_202606041720 (2).mp4",
+    "_EXCLUSIVOS/r27-/Thumb_scrolls_cart_page_202607260001.mp4",
+    "_EXCLUSIVOS/r27-/Thumb_taps_page_transitions_202607260002.mp4"
+   ]
+  },
+  "r27-c7": {
+   "reno": "r27",
+   "clips": [
+    "1_PROBLEMA/PITIDO/NEW07_3d_digital_represent_1783830015598.mp4",
+    "1_PROBLEMA/PITIDO/NEW23_3d_digital_represent_1783832938984.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/NEW15_3d_digital_represent_1783831459069.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/NEW19_3d_digital_represent_1783832063817.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/NEW18_3d_digital_represent_1783832053470.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/NEW34_cinematic_Extreme_m_1783831610782.mp4"
+   ]
+  },
+  "r27-c8": {
+   "reno": "r27",
+   "clips": [
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/3d_digital_represent_1783482601137.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/3D_medical_visualization_blood_v…_202606152135.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/NEW20_3d_digital_represent_1783832074075.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/NEW38_cinematic_Two_or_th_1783830226614.mp4"
+   ]
+  },
+  "r27-c3": {
+   "reno": "r27",
+   "clips": [
+    "4_PRODUCTO/PRODUCTO_FRASCO/Plano_casi_est_tico__1783549829905.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/Plano_macro_o_animac_1783417430109.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/3d_digital_represent_1783834139073.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Plano_detalle_est_ti_1783411235429.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/r20-gotas_ambar.mp4"
+   ]
+  },
+  "r27-c6": {
+   "reno": "r27",
+   "clips": [
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/3D_representation_inner_ear_bloo…_202607152323.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/r19-inner_ear_irritated_1.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/NEW26_PRODUCTO_sublingua_1783830226430.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/Plano_detalle_est_ti_1783416631574.mp4"
+   ]
+  },
+  "r27-c9": {
+   "reno": "r27",
+   "clips": [
+    "1_PROBLEMA/AISLAMIENTO_SOCIAL/Woman_reading_on_sofa_202606031853.mp4",
+    "1_PROBLEMA/AISLAMIENTO_SOCIAL/the_others_talk_anim_1783639110963.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/slow_macro_orbit_aro_1783887567631.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/r20-celulas_ciliadas.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/NEW25_PRODUCTO_sublingua_1783830037497.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Plano_detalle_est_ti_1783467721165.mp4"
+   ]
+  },
+  "r27-c10": {
+   "reno": "r27",
+   "clips": [
+    "4_PRODUCTO/UNBOXING/ugc_iphone_shot_Un_1783474288622.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/r19-inner_ear_irritated_4.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/3d_representation_mala_circulación_202606182104.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/r20-ginkgo_capilar.mp4",
+    "4_PRODUCTO/UNBOXING/Unboxing_iPhone_no_UI_202606031818 (1).mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/r20-gotero_escritorio.mp4"
+   ]
+  },
+  "r27-c11": {
+   "reno": "r27",
+   "clips": [
+    "1_PROBLEMA/AISLAMIENTO_SOCIAL/Plano_detalle_de_dos_1783417430237.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/NEW14_3d_digital_represent_1783831458854.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/3d_representation_mala_circulaci…_202606182104 (2).mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/r20-gotero_girado.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/r20-gotero_hojas_ginkgo.mp4"
+   ]
+  },
+  "r27-c12": {
+   "reno": "r27",
+   "clips": [
+    "1_PROBLEMA/INSOMNIO_NOCHE/slow_push-in_on_the__1783886962793.mp4",
+    "1_PROBLEMA/AISLAMIENTO_SOCIAL/slow_zoom_on_the_fac_1783886951546.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/El_agua_apenas_gotea_1783549740227.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/r19-inner_ear_irritated_3.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Tres_gotas_caen_en_s_1783549520364.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/ugc_iphone_shot_Pl_1783477151383.mp4"
+   ]
+  },
+  "r28-c2": {
+   "reno": "r28",
+   "clips": [
+    "1_PROBLEMA/AISLAMIENTO_SOCIAL/NEW27_cinematic_A_dad_at__1783832689750.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/3d_representation_mala_circulaci…_202606182104 (1).mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/Ginkgo_leaf_breaking_into_particles_202607181138.mp4"
+   ]
+  },
+  "r28-c3": {
+   "reno": "r28",
+   "clips": [
+    "4_PRODUCTO/PASTILLAS_GENERICAS/Pill_dissolves_lost_bloodstream_202607240628.mp4",
+    "1_PROBLEMA/AISLAMIENTO_SOCIAL/El_abuelo_se_inclina_1783546361957.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/Inflamed_inner-ear_blood_vessel_…_202607181129.mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/NEW30_cinematic_A_ginkgo__1783830026673.mp4",
+    "2_MECANISMO/CIENCIA_ESTUDIOS/Clip_Plano_detalle__1783387557122.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Dropper_releasing_amber_drops_palm_202607240621.mp4"
+   ]
+  },
+  "r28-c6": {
+   "reno": "r28",
+   "clips": [
+    "1_PROBLEMA/PITIDO/the_white-noise_wave_1783638389187.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/Viral_load_faint_inflammation_ear_202607181129 (1).mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/NEW31_cinematic_A_ginkgo__1783831611030.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Man_turns_bottle_to_read_202607240623.mp4"
+   ]
+  },
+  "r28-c8": {
+   "reno": "r28",
+   "clips": [
+    "1_PROBLEMA/INSOMNIO_NOCHE/3D_clock_shifting_backwards_dark_202606152101.mp4",
+    "1_PROBLEMA/AISLAMIENTO_SOCIAL/La_abuela_se_inclina_1783549416998.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/r20-torrente_dorado.mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/3d_digital_representation_Ginkgo_202606031832 (1).mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/Viral_load_faint_inflammation_ear_202607181129.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Using_sublingual_dropper_in_bath…_202607231353.mp4"
+   ]
+  },
+  "r28-c9": {
+   "reno": "r28",
+   "clips": [
+    "4_PRODUCTO/PASTILLAS_GENERICAS/Pill_dissolves_releasing_blue_mist_202606152229.mp4",
+    "1_PROBLEMA/AISLAMIENTO_SOCIAL/Eyes_jump_from_face_202607240622.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/r19-inner_ear_irritated_2.mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/3d_digital_representation_Ginkgo_202606031832.mp4",
+    "5_BIENESTAR/BIENESTAR_ALIVIO/Elderly_man_laughing_at_table_202607150822.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Using_sublingual_dropper_in_bath…_202607231429.mp4"
+   ]
+  },
+  "r28-c10": {
+   "reno": "r28",
+   "clips": [
+    "4_PRODUCTO/PASTILLAS_GENERICAS/Vitamin_pill_dissolving_in_diges…_202606152337.mp4",
+    "1_PROBLEMA/INSOMNIO_NOCHE/Bedside_clock_turning_3_00_202607181135.mp4",
+    "4_PRODUCTO/PASTILLAS_GENERICAS/r20-capsula_estomago.mp4",
+    "4_PRODUCTO/UNBOXING/Unboxing_iPhone_no_UI_202606031818.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Dropper_drops_falling_under_tongue_202607181129.mp4"
+   ]
+  },
+  "r28-c11": {
+   "reno": "r28",
+   "clips": [
+    "4_PRODUCTO/PASTILLAS_GENERICAS/Glowing_blue_pill_in_cage_202606152101.mp4",
+    "1_PROBLEMA/AISLAMIENTO_SOCIAL/Man_searching_drawers_202606031853 (1).mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/r19-inner_ear_irritated_5.mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/Ginkgo_leaf_digital_representation_202607152322 (1).mp4",
+    "5_BIENESTAR/BIENESTAR_ALIVIO/Persona_adultablanca_agilidad_me…_202606031848 (1).mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Mentra_Labs_bottle_coffee_cups_202607182149.mp4"
+   ]
+  },
+  "r28-c12": {
+   "reno": "r28",
+   "clips": [
+    "1_PROBLEMA/AISLAMIENTO_SOCIAL/El_hombre_se_inclina_1783545602273.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/r19-inner_ear_irritated_6.mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/Ginkgo_leaf_digital_representation_202607152322.mp4",
+    "2_MECANISMO/CIENCIA_ESTUDIOS/Clip_Un_primer_plan_1783389410356.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Mentra_Labs_bottle_nightstand_202607181128.mp4"
+   ]
+  },
+  "r28-c1": {
+   "reno": "r28",
+   "clips": [
+    "1_PROBLEMA/INSOMNIO_NOCHE/cinematic_A_dark_be_1783834930658.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/r19-inner_ear_irritated_1.mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/the_ginkgo_leaf_slow_1783638627489.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Three_drops_falling_from_dropper_202607150822.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Contenido_frasco_no_ui_202606041720.mp4"
+   ]
+  },
+  "r28-c7": {
+   "reno": "r28",
+   "clips": [
+    "1_PROBLEMA/AISLAMIENTO_SOCIAL/Empty_chair_with_talking_family_202607150821.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/3d_representation_mala_circulaci…_202606182104.mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/Ginkgo_leaf_digital_representation_202607152323.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Close-up_sublingual_product_202606041755 (1).mp4"
+   ]
+  },
+  "r29-c2": {
+   "reno": "r29",
+   "clips": [
+    "1_PROBLEMA/PITIDO/the_amplified_waves__1783638377554.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/Waves_fade_before_cochlea_202607131819.mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/r20-ginkgo_moleculas.mp4",
+    "5_BIENESTAR/BIENESTAR_ALIVIO/slow_handheld_arc_ar_1783886973565.mp4",
+    "4_PRODUCTO/UNBOXING/ugc_iphone_shot_Un_1783482764072.mp4"
+   ]
+  },
+  "r29-c3": {
+   "reno": "r29",
+   "clips": [
+    "5_BIENESTAR/BIENESTAR_ALIVIO/Woman_in_work_meeting_202606031854.mp4",
+    "1_PROBLEMA/PITIDO/a_faint_ringing_wave_1783638546648.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/Blood_pressure_monitor_screen_si…_202606151931.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/Ear_capillary_opens_blood_flows_202607152323 (1).mp4",
+    "5_BIENESTAR/BIENESTAR_ALIVIO/ugc_iphone_shot_Un_1783474288768.mp4",
+    "4_PRODUCTO/UNBOXING/Unboxing_iPhone_no_UI_202606031819 (1).mp4",
+    "5_BIENESTAR/BIENESTAR_ALIVIO/Woman_working_on_iPhone_202606031850.mp4"
+   ]
+  },
+  "r29-c6": {
+   "reno": "r29",
+   "clips": [
+    "4_PRODUCTO/UNBOXING/Unboxing_iPhone_no_UI_202606031819.mp4",
+    "1_PROBLEMA/AISLAMIENTO_SOCIAL/Plano_detalle_de_dos_1783416385743.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/Waves_bouncing_off_slow_drift_202607131819.mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/the_ginkgo_leaf_slow_1783638365987.mp4",
+    "5_BIENESTAR/BIENESTAR_ALIVIO/Golden_sunset_light__1783732259379.mp4",
+    "4_PRODUCTO/WEB_CARRITO/Hand_holding_smartphone_Shopify_202607232036.mp4",
+    "5_BIENESTAR/BIENESTAR_ALIVIO/Woman_showing_mental_agility_202606031850.mp4"
+   ]
+  },
+  "r29-c7": {
+   "reno": "r29",
+   "clips": [
+    "5_BIENESTAR/BIENESTAR_ALIVIO/ugc_iphone_shot_Un_1783477140751.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/Plano_macro_o_animac_1783397161203.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/Vessel_relaxes_open_blood_rushes_202607150822.mp4",
+    "5_BIENESTAR/BIENESTAR_ALIVIO/Woman_feeling_good_202606031854 (1).mp4",
+    "4_PRODUCTO/UNBOXING/Plano_detalle_de_las_1783411358822.mp4"
+   ]
+  },
+  "r29-c8": {
+   "reno": "r29",
+   "clips": [
+    "1_PROBLEMA/INSOMNIO_NOCHE/Plano_medio_corto_de_1783417420161.mp4",
+    "1_PROBLEMA/INSOMNIO_NOCHE/Plano_medio_corto_de_1783468043878.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/Waves_fade_before_cochlea_202607131821.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/Ear_capillary_opens_blood_flows_202607152323.mp4",
+    "5_BIENESTAR/BIENESTAR_ALIVIO/slow_steady_push-in__1783887077417.mp4",
+    "4_PRODUCTO/UNBOXING/Plano_detalle_de_las_1783468613910.mp4",
+    "1_PROBLEMA/INSOMNIO_NOCHE/Clip_Plano_medio_de_1783388173439.mp4",
+    "1_PROBLEMA/INSOMNIO_NOCHE/Clip_Primer_plano_d_1783388173532.mp4"
+   ]
+  },
+  "r29-c9": {
+   "reno": "r29",
+   "clips": [
+    "5_BIENESTAR/BIENESTAR_ALIVIO/Woman_45_years_mental_agility_202606031850.mp4",
+    "1_PROBLEMA/AISLAMIENTO_SOCIAL/she_glances_at_him_w_1783639089074.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/NEW12_3d_digital_represent_1783830630507.mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/the_ginkgo_leaf_slow_1783638546945.mp4",
+    "5_BIENESTAR/BIENESTAR_ALIVIO/Woman_feeling_good_202606031854 (2).mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/La_mano_inclina_el_g_1783549781868.mp4"
+   ]
+  },
+  "r29-c10": {
+   "reno": "r29",
+   "clips": [
+    "1_PROBLEMA/INSOMNIO_NOCHE/static-to-handheld_s_1783886352836.mp4",
+    "1_PROBLEMA/PITIDO/slow_macro_push-in_o_1783886341747.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/Plano_macro_o_animac_1783411193992.mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/NEW17_3d_digital_represent_1783831611008.mp4",
+    "5_BIENESTAR/BIENESTAR_ALIVIO/Brain_relief_from_light_202606152230 (1).mp4",
+    "4_PRODUCTO/UNBOXING/ugc_product_202607080226.mp4",
+    "1_PROBLEMA/PITIDO/El_diapas_n_tiembla__1783551045508.mp4"
+   ]
+  },
+  "r29-c1": {
+   "reno": "r29",
+   "clips": [
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/NEW01_3d_digital_represent_1783829335054.mp4",
+    "5_BIENESTAR/BIENESTAR_ALIVIO/Woman_feeling_good_202606031854.mp4"
+   ]
+  },
+  "r29-c11": {
+   "reno": "r29",
+   "clips": [
+    "5_BIENESTAR/BIENESTAR_ALIVIO/Woman_showing_mental_agility_202606031850 (1).mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/Plano_macro_o_animac_1783416496866.mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/Las_part_culas_dorad_1783549236206.mp4",
+    "5_BIENESTAR/BIENESTAR_ALIVIO/Woman_working_on_iPhone_202606031850 (1).mp4",
+    "4_PRODUCTO/UNBOXING/Plano_detalle_de_las_1783417794571.mp4"
+   ]
+  },
+  "r29-c12": {
+   "reno": "r29",
+   "clips": [
+    "1_PROBLEMA/PITIDO/Las_ondas_rebotan_en_1783549140211.mp4",
+    "1_PROBLEMA/PITIDO/Las_c_lulas_ciliadas_1783551231252.mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/Las_part_culas_dorad_1783549978892.mp4",
+    "5_BIENESTAR/BIENESTAR_ALIVIO/Plano_de_perfil_de_u_1783468166353.mp4",
+    "2_MECANISMO/CIENCIA_ESTUDIOS/Plano_detalle_de_una_1783411160122.mp4"
+   ]
+  },
+  "r30-c1": {
+   "reno": "r30",
+   "clips": [
+    "2_MECANISMO/OIDO_MICROCIRCULACION/Inflamed_inner-ear_blood_vessel_…_202607181129.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Dropper_releasing_amber_drops_palm_202607240621.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Man_turns_bottle_to_read_202607240623.mp4",
+    "1_PROBLEMA/INSOMNIO_NOCHE/Plano_medio_corto_de_1783411134680.mp4",
+    "2_MECANISMO/CEREBRO/Brain_visualization_calming_chao…_202606151933.mp4"
+   ]
+  },
+  "r30-c2": {
+   "reno": "r30",
+   "clips": [
+    "1_PROBLEMA/INSOMNIO_NOCHE/Bedside_clock_turning_3_00_202607181135.mp4",
+    "1_PROBLEMA/PITIDO/the_sound_wave_pulse_1783638567332.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/Viral_load_faint_inflammation_ear_202607181129 (1).mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Using_sublingual_dropper_in_bath…_202607231353.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Dropper_drops_falling_under_tongue_202607181129.mp4"
+   ]
+  },
+  "r30-c3": {
+   "reno": "r30",
+   "clips": [
+    "4_PRODUCTO/PRODUCTO_FRASCO/Mentra_Labs_bottle_coffee_cups_202607182149.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Mentra_Labs_bottle_nightstand_202607181128.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/La_c_mara_hace_un_do_1783549140057.mp4"
+   ]
+  },
+  "r30-c4": {
+   "reno": "r30",
+   "clips": [
+    "1_PROBLEMA/INSOMNIO_NOCHE/cinematic_A_dark_be_1783834930658.mp4",
+    "1_PROBLEMA/PITIDO/the_white-noise_wave_1783638389187.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Three_drops_falling_from_dropper_202607150822.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Close-up_sublingual_product_202606041755.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/3d_digital_represent_1783834138890.mp4",
+    "1_PROBLEMA/INSOMNIO_NOCHE/Sleeping_man_room_desaturates_202607150821.mp4"
+   ]
+  },
+  "r30-c5": {
+   "reno": "r30",
+   "clips": [
+    "1_PROBLEMA/INSOMNIO_NOCHE/NEW28_cinematic_A_dark_be_1783829857485.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/r19-inner_ear_irritated_3.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/Camera_follows_blood_trickle_202607150822.mp4",
+    "4_PRODUCTO/UNBOXING/Una_mano_abre_la_caj_1783546055141.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Contenido_frasco_no_ui_202606041720 (1).mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Dropper_slow_push-in_202607131825.mp4"
+   ]
+  },
+  "r30-c6": {
+   "reno": "r30",
+   "clips": [
+    "4_PRODUCTO/PRODUCTO_FRASCO/Gotero_apoyado_en_mesa_202607152324.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/r19-gotero_sublingual.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/NEW00_3d_digital_represent_1783829334835.mp4"
+   ]
+  },
+  "r30-c7": {
+   "reno": "r30",
+   "clips": [
+    "1_PROBLEMA/INSOMNIO_NOCHE/NEW29_cinematic_A_dark_be_1783831480635.mp4",
+    "1_PROBLEMA/PITIDO/a_faint_ringing_wave_1783638546648.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/r20-gotero_hojas_ginkgo.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/r20-gotero_marmol.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/Trembling_hair_cells_202607131819.mp4"
+   ]
+  },
+  "r30-c8": {
+   "reno": "r30",
+   "clips": [
+    "2_MECANISMO/OIDO_MICROCIRCULACION/Waves_fade_before_cochlea_202607131821.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/Ear_capillary_opens_blood_flows_202607152323 (2).mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/NEW25_PRODUCTO_sublingua_1783830037497.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/NEW26_PRODUCTO_sublingua_1783830226430.mp4",
+    "1_PROBLEMA/INSOMNIO_NOCHE/NEW35_cinematic_In_a_pitc_1783833352620.mp4",
+    "4_PRODUCTO/UNBOXING/Unboxing_iPhone_no_UI_202606031818.mp4"
+   ]
+  },
+  "r30-c9": {
+   "reno": "r30",
+   "clips": [
+    "4_PRODUCTO/PRODUCTO_FRASCO/Slow_orbit_around_the_bottle._202607131825.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/r20-gotero_escritorio.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/the_hair_cells_fire__1783638557303.mp4"
+   ]
+  },
+  "r30-c10": {
+   "reno": "r30",
+   "clips": [
+    "1_PROBLEMA/PITIDO/slow_orbital_dolly_a_1783887678709.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/r19-inner_ear_irritated_1.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/r20-gotero_girado.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/the_drops_absorb_und_1783638239184.mp4",
+    "1_PROBLEMA/INSOMNIO_NOCHE/Woman_waking_up_coughing_202606031517 (1).mp4"
+   ]
+  },
+  "r31-c2": {
+   "reno": "r31",
+   "clips": [
+    "1_PROBLEMA/AISLAMIENTO_SOCIAL/Woman_reading_on_sofa_202606031854 (1).mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/NEW13_3d_digital_represent_1783831448256.mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/r20-ginkgo_arbol.mp4",
+    "1_PROBLEMA/AISLAMIENTO_SOCIAL/ugc_iphone_shot_Pl_1783477191801.mp4",
+    "5_BIENESTAR/BIENESTAR_ALIVIO/she_glances_at_him_w_1783639420261.mp4"
+   ]
+  },
+  "r31-c1": {
+   "reno": "r31",
+   "clips": [
+    "5_BIENESTAR/BIENESTAR_ALIVIO/he_sighs_and_lowers__1783638749008.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/Los_gl_bulos_se_amon_1783549151499.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/NEW04_3d_digital_represent_1783829846903.mp4",
+    "5_BIENESTAR/BIENESTAR_ALIVIO/the_others_talk_anim_1783639243021.mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/NEW33_cinematic_Extreme_c_1783832690103.mp4"
+   ]
+  },
+  "r31-c3": {
+   "reno": "r31",
+   "clips": [
+    "5_BIENESTAR/BIENESTAR_ALIVIO/Plano_medio_corto_de_1783468198869.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/Los_gl_bulos_quedan__1783549727041.mp4",
+    "1_PROBLEMA/PITIDO/Las_agujas_pulsan_y__1783551242691.mp4",
+    "5_BIENESTAR/BIENESTAR_ALIVIO/he_exhales_and_relax_1783638947156.mp4",
+    "5_BIENESTAR/BIENESTAR_ALIVIO/he_pauses_to_enjoy_t_1783638874325.mp4"
+   ]
+  },
+  "r31-c5": {
+   "reno": "r31",
+   "clips": [
+    "1_PROBLEMA/PITIDO/slow_push-in_on_the__1783887667718.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/NEW02_3d_digital_represent_1783829345915.mp4",
+    "2_MECANISMO/CIENCIA_ESTUDIOS/cinematic_On_a_clin_1783834149781.mp4",
+    "5_BIENESTAR/BIENESTAR_ALIVIO/Clip_Plano_medio_de_1783388256895.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/ugc_iphone_shot_Pl_1783477645306.mp4"
+   ]
+  },
+  "r31-c7": {
+   "reno": "r31",
+   "clips": [
+    "5_BIENESTAR/BIENESTAR_ALIVIO/ugc_iphone_shot_Un_1783483002908.mp4",
+    "2_MECANISMO/NEURONAS_NERVIO_VIAJAN/Gentle_drift_along_nerve_202607131824.mp4",
+    "2_MECANISMO/CEREBRO/3D_medical_visualization_brain_202606152136.mp4",
+    "2_MECANISMO/CIENCIA_ESTUDIOS/Plano_de_detalle_de__1783416428936.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/the_drops_absorb_und_1783638557778.mp4"
+   ]
+  },
+  "r31-c8": {
+   "reno": "r31",
+   "clips": [
+    "1_PROBLEMA/SINTOMAS_NIEBLA_FATIGA/Clip_Plano_subjetiv_1783388200948.mp4",
+    "2_MECANISMO/NEURONAS_NERVIO_VIAJAN/NEW03_3d_digital_represent_1783829846657.mp4",
+    "2_MECANISMO/CEREBRO/3D_head_spinning_neural_connecti…_202606161943.mp4",
+    "2_MECANISMO/CIENCIA_ESTUDIOS/Plano_detalle_close_1783411124275.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/ugc_iphone_shot_Pl_1783480726555.mp4"
+   ]
+  },
+  "r31-c9": {
+   "reno": "r31",
+   "clips": [
+    "5_BIENESTAR/BIENESTAR_ALIVIO/Woman_in_work_meeting_202606031854 (1).mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/Human_silhouette_cardiovascular_…_202606151957.mp4",
+    "2_MECANISMO/NEURONAS_NERVIO_VIAJAN/Damaged_nerve_fiber_with_electri…_202606152336.mp4",
+    "5_BIENESTAR/BIENESTAR_ALIVIO/Plano_medio_de_un_ho_1783416631772.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/ugc_iphone_shot_Un_1783474288383.mp4"
+   ]
+  },
+  "r31-c10": {
+   "reno": "r31",
+   "clips": [
+    "1_PROBLEMA/AISLAMIENTO_SOCIAL/Woman_reading_on_sofa_202606031854.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/Heart_nervous_system_brain_visua…_202606151932.mp4",
+    "2_MECANISMO/CEREBRO/Glowing_brain_with_orbiting_rings_202606152135.mp4",
+    "5_BIENESTAR/BIENESTAR_ALIVIO/Persona_mayor_agilidad_mental_202606031848.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/ugc_iphone_shot_Un_1783474373179.mp4"
+   ]
+  },
+  "r31-c11": {
+   "reno": "r31",
+   "clips": [
+    "1_PROBLEMA/SINTOMAS_NIEBLA_FATIGA/Mental_fog_digital_representation_202606041927.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/El_agua_sale_a_cuent_1783549225280.mp4",
+    "2_MECANISMO/CEREBRO/Brain_with_dripping_liquid_202606152245.mp4",
+    "5_BIENESTAR/BIENESTAR_ALIVIO/Persona_mayor_agilidad_mental_202606031848 (1).mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/ugc_iphone_shot_Un_1783482600897.mp4"
+   ]
+  },
+  "r31-c6": {
+   "reno": "r31",
+   "clips": [
+    "1_PROBLEMA/SINTOMAS_NIEBLA_FATIGA/White_woman_forgetting_words_202606031827.mp4",
+    "2_MECANISMO/NEURONAS_NERVIO_VIAJAN/Neural_pathway_with_few_molecules_202606161943.mp4",
+    "2_MECANISMO/CEREBRO/Human_silhouette_brain_glowing_n…_202606152134.mp4",
+    "5_BIENESTAR/BIENESTAR_ALIVIO/Persona_adultablanca_agilidad_me…_202606031848.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/ugc_iphone_shot_Un_1783482950194.mp4"
+   ]
+  },
+  "reels-bienestar": {
+   "reno": "reels-s2",
+   "clips": [
+    "1_PROBLEMA/INSOMNIO_NOCHE/ugc_iphone_shot_Pl_1783477151393.mp4",
+    "2_MECANISMO/CEREBRO/NEW05_3d_digital_represent_1783829868590.mp4",
+    "5_BIENESTAR/BIENESTAR_ALIVIO/NEW32_cinematic_A_sound-w_1783830652567.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Mentra_Labs_bottle_nightstand_202607181128.mp4"
+   ]
+  },
+  "reels-producto-v1": {
+   "reno": "reels-s2",
+   "clips": [
+    "4_PRODUCTO/PRODUCTO_FRASCO/Close-up_sublingual_product_202606052214.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Mentra_Labs_bottle_coffee_cups_202607182149.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Gotero_apoyado_en_mesa_202607152324.mp4"
+   ]
+  },
+  "reels-producto-v2": {
+   "reno": "reels-s2",
+   "clips": [
+    "4_PRODUCTO/PRODUCTO_FRASCO/Dropper_drops_falling_under_tongue_202607181129.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Las_manos_giran_la_t_1783549303379.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Contenido_frasco_no_ui_202606041720 (2).mp4"
+   ]
+  },
+  "r32-c6": {
+   "reno": "r32",
+   "clips": [
+    "1_PROBLEMA/AISLAMIENTO_SOCIAL/Plano_detalle_de_dos_1783416385743.mp4",
+    "1_PROBLEMA/AISLAMIENTO_SOCIAL/La_mujer_se_da_vuelt_1783549081519.mp4",
+    "1_PROBLEMA/AISLAMIENTO_SOCIAL/Woman_reading_on_sofa_202606031854 (1).mp4",
+    "1_PROBLEMA/AISLAMIENTO_SOCIAL/slow_zoom_on_the_fac_1783886951546.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/ugc_iphone_shot_Un_1783474288383.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Gotero_apoyado_en_mesa_202607152324.mp4"
+   ]
+  },
+  "r32-c9": {
+   "reno": "r32",
+   "clips": [
+    "2_MECANISMO/OIDO_MICROCIRCULACION/r19-inner_ear_irritated_1.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/r20-gotero_hojas_ginkgo.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/r20-ginkgo_capilar.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Mentra_Labs_bottle_coffee_cups_202607182149.mp4"
+   ]
+  },
+  "r32-c10": {
+   "reno": "r32",
+   "clips": [
+    "1_PROBLEMA/INSOMNIO_NOCHE/Bedside_clock_turning_3_00_202607181135.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/slow_macro_orbit_aro_1783887567631.mp4",
+    "1_PROBLEMA/INSOMNIO_NOCHE/Plano_medio_corto_de_1783411134680.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/NEW00_3d_digital_represent_1783829334835.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/r19-inner_ear_irritated_6.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Mentra_Labs_bottle_nightstand_202607181128.mp4"
+   ]
+  },
+  "mentra_th-cuestionario_r33-c1_mujer48": {
+   "reno": "r33",
+   "clips": [
+    "1_PROBLEMA/INSOMNIO_NOCHE/Clock_flips_from_3_10_to_202608020527.mp4",
+    "1_PROBLEMA/PITIDO/Woman_tilts_head_mirror_reflection_202608020510.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Using_sublingual_dropper_in_bath…_202607231429.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Three_drops_falling_from_dropper_202607150822.mp4"
+   ]
+  },
+  "mentra_faceless-cronologica_r33-c2_mujer50": {
+   "reno": "r33",
+   "clips": [
+    "1_PROBLEMA/INSOMNIO_NOCHE/Dawn_light_strengthens_window_blind_202608020528.mp4",
+    "5_BIENESTAR/BIENESTAR_ALIVIO/Woman_turns_radio_knob_202608020605.mp4",
+    "1_PROBLEMA/AISLAMIENTO_SOCIAL/Woman_leans_forward_smiles_202608020549.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Drop_hits_surface_golden_threads_202608020500.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Push-in_on_bottle_lamp_dims_202608020632.mp4"
+   ]
+  },
+  "mentra_dualcast-enumerativa_r33-c3_doctora48": {
+   "reno": "r33",
+   "clips": [
+    "1_PROBLEMA/INSOMNIO_NOCHE/Fan_drifts_toward_sleeping_woman_202608020613.mp4",
+    "5_BIENESTAR/BIENESTAR_ALIVIO/Woman_laughing_gesturing_with_hand_202608020616.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/r20-gotero_escritorio.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Orbital_dolly_around_bottle_202608020458.mp4"
+   ]
+  },
+  "mentra_th-unboxing_r33-c5_mujer49": {
+   "reno": "r33",
+   "clips": [
+    "4_PRODUCTO/UNBOXING/Hands_lift_dropper_from_box_202608020633.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Push-in_on_bottle_lamp_dims_202608020633.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/PTS-O2_espiral-coclea-t2.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Dropper_releasing_amber_drops_palm_202607240621.mp4"
+   ]
+  },
+  "mentra_th-urgencia_r33-c6_docente51": {
+   "reno": "r33",
+   "clips": [
+    "4_PRODUCTO/PRODUCTO_FRASCO/Gotero_apoyado_en_mesa_202607152324.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/PTS-O2_espiral-coclea-t1.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Man_turns_bottle_to_read_202607240623.mp4"
+   ]
+  },
+  "mentra_th-comparativa_r33-c10_yoga50": {
+   "reno": "r33",
+   "clips": [
+    "4_PRODUCTO/PRODUCTO_FRASCO/r20-gotero_hojas_ginkgo.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/r20-gotero_marmol.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/Ear_capillary_opens_blood_flows_202607152323.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Dropper_drops_falling_under_tongue_202607181129.mp4"
+   ]
+  },
+  "mentra_animado-qa_r33-c9_mujer55": {
+   "reno": "r33",
+   "clips": [
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/blood_flows_back_int_1783638388010.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/Inflamed_inner-ear_blood_vessel_…_202607181129.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/Waves_fade_before_cochlea_202607131819.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Dropper_slow_push-in_202607131825.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Mentra_Labs_bottle_nightstand_202607181128.mp4"
+   ]
+  },
+  "r34-c7": {
+   "reno": "r34",
+   "clips": [
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/Camera_follows_blood_trickle_202607150822.mp4",
+    "2_MECANISMO/NEURONAS_NERVIO_VIAJAN/Translucent_auditory_nerve_spark_202607231711.mp4",
+    "_EXCLUSIVOS/r14-/Man_unable_to_sleep_in_202607142007.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/PTS-O2_espiral-coclea-t2.mp4",
+    "_EXCLUSIVOS/r28-/Hand_moves_bottle_dim_light_202607261103.mp4"
+   ]
+  },
+  "r34-ad1": {
+   "reno": "r34",
+   "clips": [
+    "1_PROBLEMA/AISLAMIENTO_SOCIAL/Thumb_presses_volume_button_202608020536.mp4",
+    "_EXCLUSIVOS/jorge/Man_frustrated_at_noisy_dinner_202607071704.mp4",
+    "1_PROBLEMA/AISLAMIENTO_SOCIAL/WIR-Z3_voces-que-se-disuelven.mp4",
+    "1_PROBLEMA/INSOMNIO_NOCHE/Push-in_toward_ceiling_shadow_202608021004.mp4",
+    "1_PROBLEMA/AISLAMIENTO_SOCIAL/Travelling_down_empty_corridor_202608021009.mp4",
+    "_ORIGINALES-PRE-DINAMICA/OIDO_MICROCIRCULACION__3d_digital_represent_1783834138890.mp4",
+    "_EXCLUSIVOS/r14-/MentraLabs_bottle_on_table_202607142036.mp4"
+   ]
+  },
+  "r34-ad3": {
+   "reno": "r34",
+   "clips": [
+    "2_MECANISMO/NEURONAS_NERVIO_VIAJAN/Neurons_with_golden_particles_fi…_202606152135.mp4",
+    "2_MECANISMO/NEURONAS_NERVIO_VIAJAN/Neural_dendrites_growing_back_to…_202606152135.mp4",
+    "2_MECANISMO/NEURONAS_NERVIO_VIAJAN/Frayed_cable_sparks_and_cuts_202607240625.mp4",
+    "4_PRODUCTO/UNBOXING/Hands_lift_dropper_from_box_202608020633 (1).mp4",
+    "_EXCLUSIVOS/r28-/Hand_hesitates_in_front_shelf_202607261102.mp4",
+    "_EXCLUSIVOS/r28-/Hand_stands_dropper_upright_202607261059.mp4"
+   ]
+  },
+  "r34-ad5": {
+   "reno": "r34",
+   "clips": [
+    "2_MECANISMO/CEREBRO/Human_silhouette_with_glowing_brain_202606161944.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/TER-O4_riego-que-se-corta-t2.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/Red_cells_slow_down_vessel_202608020502 (1).mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Thumb_slides_down_ingredient_list_202608021011.mp4",
+    "_EXCLUSIVOS/r14-/Man_unable_to_sleep_in_202607142006.mp4",
+    "_EXCLUSIVOS/r14-/Man_conversing_with_family_202607142010.mp4"
+   ]
+  },
+  "r34-ad7": {
+   "reno": "r34",
+   "clips": [
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/Camera_follows_blood_trickle_202607150822.mp4",
+    "2_MECANISMO/NEURONAS_NERVIO_VIAJAN/Translucent_auditory_nerve_spark_202607231711.mp4",
+    "_EXCLUSIVOS/r14-/Man_unable_to_sleep_in_202607142007.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/PTS-O2_espiral-coclea-t2.mp4",
+    "_EXCLUSIVOS/r28-/Hand_moves_bottle_dim_light_202607261103.mp4"
+   ]
+  },
+  "r34-ad8": {
+   "reno": "r34",
+   "clips": [
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/Red_cells_slow_down_vessel_202608020502.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/PTS-C3_atasco-en-bifurcacion.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/White_bottle_to_amber_dropper_202608021016.mp4",
+    "1_PROBLEMA/SINTOMAS_NIEBLA_FATIGA/Man_with_mental_fatigue_202606031914.mp4"
+   ]
+  },
+  "r34-ad9": {
+   "reno": "r34",
+   "clips": [
+    "2_MECANISMO/OIDO_MICROCIRCULACION/RX-O3_pelitos-aplastados.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/Capillary_cross-section_red_bloo…_202608020520.mp4",
+    "_EXCLUSIVOS/r32-/Radio,_TV,_fan_turn_off_202608012044.mp4",
+    "_DESCARTADOS/gotero-liquido-ambar/Gotero_bajo_la_lengua_toma_correcta_r33.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/TER-O4_riego-que-se-corta-t1.mp4",
+    "4_PRODUCTO/UNBOXING/ugc_iphone_shot_Un_1783474384934.mp4"
+   ]
+  },
+  "r35-ad1": {
+   "reno": "r35",
+   "clips": [
+    "_EXCLUSIVOS/r35-/r35-DOR1_velador-se-apaga.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/PTS-O2_espiral-coclea-t1.mp4",
+    "2_MECANISMO/NEURONAS_NERVIO_VIAJAN/Neurons_with_golden_particles_fi…_202606152135 (1).mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Push-in_on_bottle_lamp_dims_202608020632.mp4",
+    "_EXCLUSIVOS/r35-/r35-AUD2_se-saca-el-audifono.mp4"
+   ]
+  },
+  "r35-ad10": {
+   "reno": "r35",
+   "clips": [
+    "2_MECANISMO/NEURONAS_NERVIO_VIAJAN/Neuro-immune_axis_visualization_…_202606152229 (1).mp4"
+   ]
+  },
+  "r35-ad2": {
+   "reno": "r35",
+   "clips": [
+    "_EXCLUSIVOS/r35-/r35-AUD5_fajo-facturas.mp4",
+    "_EXCLUSIVOS/r35-/r35-AUD7_mostrador-folleto.mp4",
+    "_EXCLUSIVOS/r14-/3D_ear_with_blood_flow_202607142000 (1).mp4",
+    "_EXCLUSIVOS/r14-/MentraLabs_bottle_on_table_202607142036.mp4"
+   ]
+  },
+  "r35-ad3": {
+   "reno": "r35",
+   "clips": [
+    "_EXCLUSIVOS/r35-/r35-AUD1_mano-tapa-audifono.mp4",
+    "2_MECANISMO/NEURONAS_NERVIO_VIAJAN/Signal_pulses_upward_along_nerve_202607131819.mp4",
+    "_EXCLUSIVOS/r14-/Golden_spheres_around_ear_202607142002.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Push-in_on_bottle_lamp_dims_202608020633.mp4"
+   ]
+  },
+  "r35-ad5": {
+   "reno": "r35",
+   "clips": [
+    "4_PRODUCTO/PRODUCTO_FRASCO/Drop_hits_surface_golden_threads_202608020500.mp4"
+   ]
+  },
+  "r35-ad6": {
+   "reno": "r35",
+   "clips": [
+    "_EXCLUSIVOS/r35-/r35-OID1_oido-en-corte.mp4",
+    "_EXCLUSIVOS/r35-/r35-OID2_ondas-frenan-timpano.mp4",
+    "_EXCLUSIVOS/r35-/r35-OID3_caracola.mp4",
+    "_EXCLUSIVOS/r35-/r35-OID4_conductos-poca-sangre.mp4",
+    "_EXCLUSIVOS/r35-/r35-OID5_pulso-la-queja.mp4",
+    "_EXCLUSIVOS/r35-/r35-OID6_oido-a-oscuras.mp4",
+    "_EXCLUSIVOS/r35-/r35-OID7_sangre-vuelve.mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/Ginkgo_leaf_dissolving_bloodstream_202607181129.mp4"
+   ]
+  },
+  "r35-ad7": {
+   "reno": "r35",
+   "clips": [
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/Golden_ginkgo_leaf_rotating_202607181128.mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/Ginkgo_leaf_breaking_into_particles_202607181138.mp4",
+    "_EXCLUSIVOS/r35-/r35-AUD2_se-saca-el-audifono.mp4",
+    "_EXCLUSIVOS/r27-/Hand_rotates_bottle_showing_label_202607252358.mp4"
+   ]
+  },
+  "r35-ad8": {
+   "reno": "r35",
+   "clips": [
+    "_EXCLUSIVOS/r14-/3D_ear_with_blood_flow_202607142001.mp4",
+    "_EXCLUSIVOS/r35-/r35-ETI2_dedo-por-la-etiqueta.mp4",
+    "_EXCLUSIVOS/r35-/r35-LOG1_caja-que-se-abre.mp4",
+    "_EXCLUSIVOS/r14-/MentraLabs_bottle_on_table_202607142005.mp4"
+   ]
+  },
+  "r35-ad9": {
+   "reno": "r35",
+   "clips": [
+    "_EXCLUSIVOS/r35-/r35-AUD6_cajon-cenital.mp4",
+    "2_MECANISMO/NEURONAS_NERVIO_VIAJAN/Neuro-immune_axis_visualization_…_202606152229.mp4",
+    "2_MECANISMO/NEURONAS_NERVIO_VIAJAN/Neurons_with_golden_particles_fi…_202606152135 (2).mp4",
+    "_EXCLUSIVOS/r28-/Hand_moves_bottle_dim_light_202607261103.mp4"
+   ]
+  },
+  "r36-ad2": {
+   "reno": "r36",
+   "clips": [
+    "_EXCLUSIVOS/r32-/3D_medical_animation_capillary_ear_202608012043.mp4",
+    "2_MECANISMO/NEURONAS_NERVIO_VIAJAN/Neuro-immune_axis_visualization_…_202606152229 (2).mp4"
+   ]
+  },
+  "r36-ad3": {
+   "reno": "r36",
+   "clips": [
+    "_EXCLUSIVOS/r36-/r36-FRA1_dos-frascos-se-juntan.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Dropper_inside_mouth_gesture_202608020941.mp4"
+   ]
+  },
+  "r36-ad4": {
+   "reno": "r36",
+   "clips": [
+    "4_PRODUCTO/PASTILLAS_GENERICAS/Clip_Plano_medio_de_1783392233675.mp4",
+    "_EXCLUSIVOS/r36-/r36-CIR1_circulo-cuatro-escalones.mp4",
+    "2_MECANISMO/CEREBRO/NEW16_3d_digital_represent_1783831469484.mp4"
+   ]
+  },
+  "r36-ad5": {
+   "reno": "r36",
+   "clips": [
+    "4_PRODUCTO/PASTILLAS_GENERICAS/Hand_takes_box_from_shelf_202608021011.mp4",
+    "_EXCLUSIVOS/r36-/r36-MOS2_frasco-suelto-mostrador.mp4"
+   ]
+  },
+  "r36-ad7": {
+   "reno": "r36",
+   "clips": [
+    "_ORIGINALES-PRE-DINAMICA/CEREBRO__NEW21_3d_digital_represent_1783832074437.mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/MAC-G7_bandeja-y-una-gota.mp4"
+   ]
+  },
+  "r36-ad8": {
+   "reno": "r36",
+   "clips": [
+    "_EXCLUSIVOS/r27-/Person_presses_hand_to_ear_202607260003.mp4"
+   ]
+  },
+  "r36-ad9": {
+   "reno": "r36",
+   "clips": [
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/RX-G2_nervadura-vena-roja.mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/MAC-G1_abanico-se-abre.mp4"
+   ]
+  },
+  "r38-ad1": {
+   "reno": "r38",
+   "clips": [
+    "4_PRODUCTO/UNBOXING/Manos_sacan_frasco_de_caja_202608081555.mp4"
+   ]
+  },
+  "r38-ad2": {
+   "reno": "r38",
+   "clips": [
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/Vasos_pálidos_llenándose_lentamente_202608081556.mp4"
+   ]
+  },
+  "r38-ad4": {
+   "reno": "r38",
+   "clips": []
+  },
+  "r39-ad6": {
+   "reno": "r39",
+   "clips": [
+    "_EXCLUSIVOS/r39-/r39-OID1_espiral-se-llena.mp4"
+   ]
+  },
+  "r39-ad10": {
+   "reno": "r39",
+   "clips": [
+    "_EXCLUSIVOS/r39-/r39-MAD1_reloj-314-recortado.mp4",
+    "_EXCLUSIVOS/r39-/r39-MAD2_selfie-despierta-de-noche.mp4"
+   ]
+  },
+  "reel1-S1-Dom-Educacion": {
+   "reno": "reels-cal",
+   "clips": [
+    "_EXCLUSIVOS/reels-cal/reel1-OID1_push-in-coclea.mp4",
+    "_EXCLUSIVOS/reels-cal/reel1-OID2_pulso-dorado-capilares.mp4",
+    "_EXCLUSIVOS/reels-cal/reel1-OID3_pull-back-estable.mp4"
+   ]
+  },
+  "r33-ad1": {
+   "reno": "r33",
+   "clips": [
+    "1_PROBLEMA/INSOMNIO_NOCHE/Clock_flips_from_3_10_to_202608020527.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Contenido_frasco_no_ui_202606041720 (2).mp4",
+    "1_PROBLEMA/PITIDO/Woman_tilts_head_mirror_reflection_202608020510.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/ugc_iphone_shot_Un_1783474288383.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/ugc_iphone_shot_Un_1783474373179.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/ugc_iphone_shot_Un_1783482950194.mp4"
+   ]
+  },
+  "r33-ad10": {
+   "reno": "r33",
+   "clips": [
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/Ear_capillary_opens_blood_flows_202607152323.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/r20-gotero_hojas_ginkgo.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/ugc_iphone_shot_Pl_1783480726555.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/ugc_iphone_shot_Un_1783482600897.mp4"
+   ]
+  },
+  "r33-ad2": {
+   "reno": "r33",
+   "clips": [
+    "1_PROBLEMA/INSOMNIO_NOCHE/Dawn_light_strengthens_window_blind_202608020528.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Drop_hits_surface_golden_threads_202608020500.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Push-in_on_bottle_lamp_dims_202608020632.mp4",
+    "1_PROBLEMA/AISLAMIENTO_SOCIAL/Woman_leans_forward_smiles_202608020549.mp4",
+    "5_BIENESTAR/BIENESTAR_ALIVIO/Woman_turns_radio_knob_202608020605.mp4"
+   ]
+  },
+  "r33-ad3": {
+   "reno": "r33",
+   "clips": [
+    "1_PROBLEMA/INSOMNIO_NOCHE/Fan_drifts_toward_sleeping_woman_202608020613.mp4",
+    "_DESCARTADOS/gotero-lengua/Orbital_dolly_around_bottle_202608020458.mp4",
+    "5_BIENESTAR/BIENESTAR_ALIVIO/Woman_laughing_gesturing_with_hand_202608020616.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/r20-gotero_escritorio.mp4"
+   ]
+  },
+  "r33-ad5": {
+   "reno": "r33",
+   "clips": [
+    "4_PRODUCTO/PRODUCTO_FRASCO/Dropper_releasing_amber_drops_palm_202607240621.mp4",
+    "4_PRODUCTO/UNBOXING/Hands_lift_dropper_from_box_202608020633.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Push-in_on_bottle_lamp_dims_202608020633.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/ugc_iphone_shot_Pl_1783477151383.mp4"
+   ]
+  },
+  "r33-ad6": {
+   "reno": "r33",
+   "clips": [
+    "4_PRODUCTO/PRODUCTO_FRASCO/Gotero_apoyado_en_mesa_202607152324.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/PTS-O2_espiral-coclea-t1.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/ugc_iphone_shot_Un_1783474288383.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/ugc_iphone_shot_Un_1783482600897.mp4"
+   ]
+  },
+  "r33-ad9": {
+   "reno": "r33",
+   "clips": [
+    "4_PRODUCTO/PRODUCTO_FRASCO/Dropper_slow_push-in_202607131825.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/Inflamed_inner-ear_blood_vessel_…_202607181129.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Mentra_Labs_bottle_nightstand_202607181128.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/Waves_fade_before_cochlea_202607131819.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/blood_flows_back_int_1783638388010.mp4"
+   ]
+  },
+  "r32-ad1": {
+   "reno": "r32",
+   "clips": [
+    "4_PRODUCTO/PRODUCTO_FRASCO/Dropper_slow_push-in_202607131825.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/PTS-O2_espiral-coclea-t1.mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/RX-G2_nervadura-vena-roja.mp4",
+    "1_PROBLEMA/PITIDO/RX-Z6_punto-que-no-se-apaga.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/TER-O4_riego-que-se-corta-t1.mp4"
+   ]
+  },
+  "r32-ad10": {
+   "reno": "r32",
+   "clips": [
+    "1_PROBLEMA/INSOMNIO_NOCHE/Bedside_clock_turning_3_00_202607181135.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Mentra_Labs_bottle_nightstand_202607181128.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/NEW00_3d_digital_represent_1783829334835.mp4",
+    "1_PROBLEMA/INSOMNIO_NOCHE/Plano_medio_corto_de_1783411134680.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/r19-inner_ear_irritated_6.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/slow_macro_orbit_aro_1783887567631.mp4"
+   ]
+  },
+  "r32-ad2": {
+   "reno": "r32",
+   "clips": [
+    "4_PRODUCTO/PRODUCTO_FRASCO/Man_turns_bottle_to_read_202607240623.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/PTS-O2_espiral-coclea-t1.mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/RX-G2_nervadura-vena-roja.mp4"
+   ]
+  },
+  "r32-ad3": {
+   "reno": "r32",
+   "clips": [
+    "4_PRODUCTO/PRODUCTO_FRASCO/Contenido_frasco_no_ui_202606041720.mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/MAC-G1_abanico-se-abre.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/PTS-C3_atasco-en-bifurcacion.mp4"
+   ]
+  },
+  "r32-ad4": {
+   "reno": "r32",
+   "clips": [
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/RX-G2_nervadura-vena-roja.mp4"
+   ]
+  },
+  "r32-ad5": {
+   "reno": "r32",
+   "clips": [
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/Fading_vessels_glow_dims_202607131812.mp4",
+    "3_INGREDIENTES/INGREDIENTES_ACTIVOS/MAC-G7_bandeja-y-una-gota.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/RX-O3_pelitos-aplastados.mp4"
+   ]
+  },
+  "r32-ad6": {
+   "reno": "r32",
+   "clips": [
+    "4_PRODUCTO/PRODUCTO_FRASCO/Gotero_apoyado_en_mesa_202607152324.mp4",
+    "1_PROBLEMA/AISLAMIENTO_SOCIAL/La_mujer_se_da_vuelt_1783549081519.mp4",
+    "1_PROBLEMA/AISLAMIENTO_SOCIAL/Plano_detalle_de_dos_1783416385743.mp4",
+    "1_PROBLEMA/AISLAMIENTO_SOCIAL/Woman_reading_on_sofa_202606031854 (1).mp4",
+    "1_PROBLEMA/AISLAMIENTO_SOCIAL/slow_zoom_on_the_fac_1783886951546.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/ugc_iphone_shot_Un_1783474288383.mp4"
+   ]
+  },
+  "r32-ad7": {
+   "reno": "r32",
+   "clips": [
+    "4_PRODUCTO/PRODUCTO_FRASCO/Clip_Una_toma_de_pe_1783389399560.mp4",
+    "1_PROBLEMA/INSOMNIO_NOCHE/Dim_bedroom_with_pulsing_glow_202607181128.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/the_vessel_slowly_na_1783638195551.mp4"
+   ]
+  },
+  "r40-ad1": {
+   "reno": "r40",
+   "clips": [
+    "_EXCLUSIVOS/r40-/Camera_pushing_in_on_jar_202608110754.mp4",
+    "_EXCLUSIVOS/r40-/Camera_pushing_in_on_vessels_202608110744.mp4",
+    "_EXCLUSIVOS/r40-/Capsule_dissolving_and_dust_disp…_202608110744.mp4",
+    "_EXCLUSIVOS/r40-/Woman_lowering_hand_looking_down_202608110744.mp4"
+   ]
+  },
+  "r40-ad2": {
+   "reno": "r40",
+   "clips": [
+    "_EXCLUSIVOS/r40-/Camera_pulling_back_to_glass_202608110745.mp4",
+    "_EXCLUSIVOS/r40-/Camera_pushing_into_jar_202608110754.mp4",
+    "_EXCLUSIVOS/r40-/Células_caídas_en_el_centro_202608110745.mp4"
+   ]
+  },
+  "r40-ad3": {
+   "reno": "r40",
+   "clips": [
+    "_EXCLUSIVOS/r40-/Camera_pushing_in_on_vessels_202608110745.mp4",
+    "_EXCLUSIVOS/r40-/Light_pulse_traveling_nerve_fibers_202608110746.mp4"
+   ]
+  },
+  "r40-ad4": {
+   "reno": "r40",
+   "clips": [
+    "_EXCLUSIVOS/r40-/Slow_pan_right_across_days_202608110746.mp4"
+   ]
+  },
+  "r40-ad8": {
+   "reno": "r40",
+   "clips": [
+    "_EXCLUSIVOS/r40-/Person_opens_box_and_bottle_202608110800.mp4",
+    "_EXCLUSIVOS/r40-/Push-in_on_closed_box_202608110747.mp4"
+   ]
+  },
+  "r33-ad8": {
+   "reno": "r33",
+   "clips": [
+    "_EXCLUSIVOS/r33-/3D_medical_animation_inner_ear_202608030527.mp4",
+    "_EXCLUSIVOS/r33-/Hand_turns_bottle_showing_label_202608030528.mp4",
+    "_EXCLUSIVOS/r33-/Woman_waking_in_bed_202608030527.mp4"
+   ]
+  },
+  "r41-ad1": {
+   "reno": "r41",
+   "clips": [
+    "_EXCLUSIVOS/r41-/Slow_push_into_duct_202608120634.mp4"
+   ]
+  },
+  "r41-ad3": {
+   "reno": "r41",
+   "clips": [
+    "_EXCLUSIVOS/r41-/Camera_moving_into_ear_202608120637.mp4"
+   ]
+  },
+  "r41-ad4": {
+   "reno": "r41",
+   "clips": [
+    "_EXCLUSIVOS/r41-/Golden_wave_grows_inside_frame_202608120635.mp4"
+   ]
+  },
+  "r41-ad5": {
+   "reno": "r41",
+   "clips": [
+    "_EXCLUSIVOS/r41-/Woman_looking_at_clock_202608120634.mp4",
+    "_EXCLUSIVOS/r41-/Light_moving_across_leaf_veins_202608120636.mp4",
+    "_EXCLUSIVOS/r41-/Vaina_cerrándose_sobre_el_nervio_202608120649.mp4",
+    "_EXCLUSIVOS/r41-/Bottles_falling_illuminating_dro…_202608120649.mp4"
+   ]
+  },
+  "r41-ad8": {
+   "reno": "r41",
+   "clips": [
+    "_EXCLUSIVOS/r41-/Golden_light_illuminates_glass_b…_202608120641.mp4"
+   ]
+  },
+  "r41-ad6": {
+   "reno": "r41",
+   "clips": [
+    "_EXCLUSIVOS/r41-/Golden_light_illuminates_glass_b…_202608120641.mp4"
+   ]
+  },
+  "r41-ad10": {
+   "reno": "r41",
+   "clips": [
+    "_EXCLUSIVOS/r41-/Hands_removing_jar_from_box_202608120641.mp4"
+   ]
+  },
+  "r42-c7_talkinghead_unboxing-auto_hombres65": {
+   "clips": [
+    "_EXCLUSIVOS/r42-/Man_nodding_at_table_202608132132.mp4",
+    "_EXCLUSIVOS/r42-/Droplet_dissolving_under_tongue_202608132131.mp4",
+    "_EXCLUSIVOS/r14-/Man_smiling_at_family_202607142005.mp4"
+   ],
+   "reno": "r42"
+  },
+  "r45-c1_autoridad_grillos_frio-inconsciente": {
+   "reno": "r45",
+   "clips": [
+    "_EXCLUSIVOS/r45-/Push-in_hacia_oreja_dorada_202608172230.mp4",
+    "_EXCLUSIVOS/r45-/Lento_push_on_drop_202608172241.mp4",
+    "1_PROBLEMA/PITIDO/Orbit_around_spiral_red_point_202608020521.mp4"
+   ]
+  },
+  "r45-c2_autoridad_grillos-pero-ois-bien_frio-inconsciente": {
+   "reno": "r45",
+   "clips": [
+    "_EXCLUSIVOS/r45-/Push-in_toward_red_dot_202608181906.mp4",
+    "_EXCLUSIVOS/r45-/Capillary_dilation_and_particle_…_202608181906.mp4"
+   ]
+  },
+  "r45-c5_egc_lo-escuchas-solo-vos_frio-inconsciente": {
+   "reno": "r45",
+   "clips": [
+    "_EXCLUSIVOS/r45-/Camera_pushing_into_red_sector_202608182247.mp4",
+    "_EXCLUSIVOS/r45-/ugc_202608182237.mp4"
+   ]
+  },
+  "r45-c6_autoridad_no-son-los-nervios_frio-inconsciente": {
+   "reno": "r45",
+   "clips": [
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/Vasos_pálidos_llenándose_lentamente_202608081556.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/Three_streams_flow_in_202607131823.mp4"
+   ]
+  },
+  "r45-c9_egc_donde-nace-el-ruido_frio-inconsciente": {
+   "reno": "r45",
+   "clips": [
+    "_EXCLUSIVOS/r45-/Push-in_lento_hacia_zona_roja_202608182252.mp4"
+   ]
+  },
+  "r45-c4_autoridad_una-de-cada-diez_frio-inconsciente": {
+   "reno": "r45",
+   "clips": [
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/Red_cells_slow_down_vessel_202608020502.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/Capillary_cross-section_red_bloo…_202608020520.mp4"
+   ]
+  },
+  "r47-c2": {
+   "reno": "r47",
+   "clips": [
+    "2_MECANISMO/OIDO_MICROCIRCULACION/r20-celulas_ciliadas.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/Clip_Toma_macro_o_a_1783388183835.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Plano_detalle_est_ti_1783467721165.mp4"
+   ]
+  },
+  "r47-c3": {
+   "reno": "r47",
+   "clips": [
+    "_EXCLUSIVOS/r47-/Vessels_narrowing_slowly_202608222046.mp4",
+    "_EXCLUSIVOS/r47-/ugc_202608222046.mp4"
+   ]
+  },
+  "r47-c7": {
+   "reno": "r47",
+   "clips": [
+    "2_MECANISMO/OIDO_MICROCIRCULACION/Viral_load_faint_inflammation_ear_202607181129.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/Capillary_cross-section_red_bloo…_202608020520.mp4",
+    "4_PRODUCTO/PRODUCTO_FRASCO/Plano_detalle_est_ti_1783411235429.mp4"
+   ]
+  },
+  "r47-c8": {
+   "reno": "r47",
+   "clips": [
+    "4_PRODUCTO/PRODUCTO_FRASCO/Contenido_frasco_no_ui_202606041720.mp4"
+   ]
+  },
+  "vids2-c1": {
+   "reno": "vids2",
+   "clips": [
+    "_EXCLUSIVOS/vids2-/Man_rubs_his_face_202608240529.mp4",
+    "_EXCLUSIVOS/vids2-/Man_cups_his_ear_202608240530.mp4",
+    "_EXCLUSIVOS/vids2-/Red_cells_traveling_narrow_section_202608240530.mp4",
+    "_EXCLUSIVOS/vids2-/Pipette_light_passing_liquid_202608240533.mp4"
+   ]
+  },
+  "vids2-c3": {
+   "reno": "vids2",
+   "clips": [
+    "_EXCLUSIVOS/vids2-/Arrow_rising_toward_inner_ear_202608240930.mp4",
+    "_EXCLUSIVOS/vids2-/ugc_202608240930.mp4"
+   ]
+  },
+  "vids2-c5": {
+   "reno": "vids2",
+   "clips": [
+    "_EXCLUSIVOS/vids2-/ugc_202608241813.mp4"
+   ]
+  },
+  "vids2-c7": {
+   "reno": "vids2",
+   "clips": [
+    "_EXCLUSIVOS/vids2-/Wave_traveling_up_cochlea_nerve_202608242230.mp4",
+    "_EXCLUSIVOS/vids2-/Pipette_moving_in_liquid_202608242232.mp4"
+   ]
+  },
+  "vids2-c8": {
+   "reno": "vids2",
+   "clips": [
+    "_EXCLUSIVOS/vids2-/Red_cells_flowing_in_cochlea_202608242251.mp4",
+    "_EXCLUSIVOS/vids2-/ugc_202608242249.mp4"
+   ]
+  },
+  "r48-c1": {
+   "reno": "r48",
+   "clips": [
+    "_EXCLUSIVOS/r48-/Camera_enters_human_cochlea_chan…_202608251318.mp4",
+    "_EXCLUSIVOS/r48-/ugc_202608251208.mp4"
+   ]
+  },
+  "r48-c2": {
+   "reno": "r48",
+   "clips": [
+    "_EXCLUSIVOS/r48-/Camera_drifting_past_cochlea_ves…_202608251644.mp4",
+    "_EXCLUSIVOS/r48-/ugc_202608251652.mp4"
+   ]
+  },
+  "r48-c4": {
+   "reno": "r48",
+   "clips": [
+    "_EXCLUSIVOS/r48-/ugc_202608251845.mp4"
+   ]
+  },
+  "r48-c6": {
+   "reno": "r48",
+   "clips": [
+    "_EXCLUSIVOS/r48-/Woman_peers_behind_fridge_202608252121.mp4",
+    "_EXCLUSIVOS/r48-/Woman_searching_around_and_above_202608252115.mp4",
+    "_EXCLUSIVOS/r48-/Woman_stopping_and_listening_202608252121.mp4",
+    "_EXCLUSIVOS/r48-/Filaments_stop_moving_202608252122.mp4",
+    "_EXCLUSIVOS/r48-/ugc_202608252122.mp4"
+   ]
+  },
+  "r48-c7": {
+   "reno": "r48",
+   "clips": [
+    "_EXCLUSIVOS/r48-/Wave_breaks_on_shore_202608252338.mp4",
+    "_EXCLUSIVOS/r48-/ugc_202608252303.mp4"
+   ]
+  },
+  "r48-c9": {
+   "reno": "r48",
+   "clips": [
+    "_EXCLUSIVOS/r48-/ugc_202608252351.mp4"
+   ]
+  },
+  "r48-c10": {
+   "reno": "r48",
+   "clips": [
+    "_EXCLUSIVOS/r48-/Pink_drop_sinking_into_vessels_202608260010.mp4",
+    "_EXCLUSIVOS/r48-/ugc_close-up_202608260009.mp4"
+   ]
+  },
+  "r51-c1_talkinghead_el-piso-se-movio_mareos": {
+   "reno": "r51",
+   "clips": [
+    "_EXCLUSIVOS/r51-/Man_rests_hand_on_counter_202608281944.mp4",
+    "_EXCLUSIVOS/r51-/Man_stopping_in_doorway_202608281945.mp4",
+    "_EXCLUSIVOS/r51-/Liquid_swirls_moving_silently_202608281945.mp4"
+   ]
+  },
+  "r51-c2_unboxing_la-rutina-para-levantarme_mareos": {
+   "reno": "r51",
+   "clips": [
+    "_EXCLUSIVOS/r14-/3D_ear_with_blood_flow_202607142000.mp4",
+    "_EXCLUSIVOS/r45-/ugc_202608182237.mp4"
+   ]
+  },
+  "r51-c3_autoridad_no-era-la-presion_mareos": {
+   "reno": "r51",
+   "clips": [
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/Red_cells_slow_down_vessel_202608020502.mp4",
+    "_EXCLUSIVOS/r45-/ugc_202608182237.mp4"
+   ]
+  },
+  "r51-c4_talkinghead_cruzar-la-calle_mareos": {
+   "reno": "r51",
+   "clips": [
+    "_EXCLUSIVOS/r14-/3D_ear_with_blood_flow_202607142000.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/Capillary_cross-section_red_bloo…_202608020520.mp4"
+   ]
+  },
+  "r51-c5_autoridad_donde-esta-el-equilibrio_mareos": {
+   "reno": "r51",
+   "clips": [
+    "_EXCLUSIVOS/r51-/Swinging_and_stopping_dead_202608282125.mp4",
+    "_EXCLUSIVOS/r51-/Object_leaning_slowly_202608282126.mp4",
+    "_EXCLUSIVOS/r51-/Pipette_liquid_under_light_202608282126.mp4"
+   ]
+  },
+  "r51-c7_autoridad_los-estudios-dieron-bien_mareos": {
+   "reno": "r51",
+   "clips": [
+    "_EXCLUSIVOS/r14-/3D_ear_with_blood_flow_202607142000.mp4",
+    "_EXCLUSIVOS/r45-/ugc_202608182237.mp4"
+   ]
+  },
+  "r51-c8_dualcast_camino-por-el-costado_mareos": {
+   "reno": "r51",
+   "clips": [
+    "2_MECANISMO/OIDO_MICROCIRCULACION/Capillary_cross-section_red_bloo…_202608020520.mp4",
+    "_EXCLUSIVOS/r45-/ugc_202608182237.mp4"
+   ]
+  },
+  "r51-c6_faceless_mareo-y-zumbido-son-uno_mareos": {
+   "reno": "r51",
+   "clips": [
+    "_EXCLUSIVOS/r14-/3D_ear_with_blood_flow_202607142000.mp4",
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/Red_cells_slow_down_vessel_202608020502.mp4",
+    "_EXCLUSIVOS/r45-/ugc_202608182237.mp4"
+   ]
+  },
+  "r51-c9_qacomentario_era-de-los-nervios_mareos": {
+   "reno": "r51",
+   "clips": [
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/Red_cells_slow_down_vessel_202608020502.mp4",
+    "_EXCLUSIVOS/r45-/ugc_202608182237.mp4"
+   ]
+  },
+  "r51-c10_talkinghead_el-cuello-no-era_mareos": {
+   "reno": "r51",
+   "clips": [
+    "_EXCLUSIVOS/r14-/3D_ear_with_blood_flow_202607142000.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/Capillary_cross-section_red_bloo…_202608020520.mp4",
+    "_EXCLUSIVOS/r45-/ugc_202608182237.mp4"
+   ]
+  },
+  "r52-c1_qaautoridad_tapado-sin-cera_oido-tapado": {
+   "reno": "r52",
+   "clips": [
+    "_EXCLUSIVOS/r52-/Swelling_presses_against_bone_202608292156.mp4",
+    "_EXCLUSIVOS/r52-/Bottle_on_wooden_table_202608292158.mp4"
+   ]
+  },
+  "r52-c2_talkinghead_nada-lo-destapa_oido-tapado": {
+   "reno": "r52",
+   "clips": [
+    "_EXCLUSIVOS/r52-/Man_pinching_nose_shut_202608292156.mp4",
+    "_EXCLUSIVOS/r52-/Man_opening_jaw_wide_202608292156.mp4",
+    "_EXCLUSIVOS/r52-/Man_drinking_from_glass_202608292156.mp4",
+    "2_MECANISMO/OIDO_MICROCIRCULACION/Capillary_cross-section_red_bloo…_202608020520.mp4",
+    "_EXCLUSIVOS/r52-/ugc_202608292158.mp4"
+   ]
+  },
+  "r52-c3_qacomentario_tu-voz-retumba_oido-tapado": {
+   "reno": "r52",
+   "clips": [
+    "2_MECANISMO/OIDO_MICROCIRCULACION/Inflamed_inner-ear_blood_vessel_…_202607181129.mp4",
+    "_EXCLUSIVOS/r52-/ugc,_no_blur._202608292158.mp4"
+   ]
+  },
+  "r52-c4_talkinghead_el-avion-que-no-baja_oido-tapado": {
+   "reno": "r52",
+   "clips": [
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/3D_representation_inner_ear_bloo…_202607152323.mp4",
+    "_EXCLUSIVOS/r52-/Bottle_on_wooden_table_202608292158.mp4"
+   ]
+  },
+  "r52-c6_qaugc_un-oido-si-el-otro-no_oido-tapado": {
+   "reno": "r52",
+   "clips": [
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/Ear_capillary_opens_blood_flows_202607152323.mp4",
+    "_EXCLUSIVOS/r52-/Bottle_on_wooden_table_202608292158.mp4"
+   ]
+  },
+  "r52-c7_egc_cambia-con-el-clima_oido-tapado": {
+   "reno": "r52",
+   "clips": [
+    "2_MECANISMO/OIDO_MICROCIRCULACION/Viral_load_faint_inflammation_ear_202607181129.mp4",
+    "_EXCLUSIVOS/r52-/ugc_202608292158.mp4"
+   ]
+  },
+  "r52-c8_egc_probaste-todas-las-gotas_oido-tapado": {
+   "reno": "r52",
+   "clips": [
+    "2_MECANISMO/OIDO_MICROCIRCULACION/r19-inner_ear_irritated_1.mp4",
+    "_EXCLUSIVOS/r52-/ugc,_no_blur._202608292158.mp4"
+   ]
+  },
+  "r52-c9_autoridad-poster_tapado-y-zumbido_oido-tapado": {
+   "reno": "r52",
+   "clips": [
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/3D_medical_visualization_blood_v…_202606152135.mp4",
+    "_EXCLUSIVOS/r52-/Bottle_on_wooden_table_202608292158.mp4"
+   ]
+  },
+  "vids3-c1_pantalla-dividida_no-podes-leer_atencion": {
+   "reno": "vids3",
+   "clips": [
+    "_EXCLUSIVOS/vids3-/Man_stops_reading_202608300600.mp4",
+    "_EXCLUSIVOS/vids3-/Man_sets_book_down_202608300600.mp4",
+    "_EXCLUSIVOS/vids3-/Area_firing_silently_202608300559.mp4",
+    "_EXCLUSIVOS/r52-/Bottle_on_wooden_table_202608292158.mp4"
+   ]
+  },
+  "vids3-c2_qacomentario_perdes-el-hilo_atencion": {
+   "reno": "vids3",
+   "clips": [
+    "2_MECANISMO/MICROCIRCULACION_SANGRE/3d_representation_mala_circulación_202606182104.mp4",
+    "_EXCLUSIVOS/r52-/ugc_202608292158.mp4"
+   ]
+  },
+  "vids3-c3_egc_el-circulo_atencion": {
+   "reno": "vids3",
+   "clips": [
+    "_EXCLUSIVOS/vids3-/Fibres_pull_tighter_vessel_narrows_202608300627.mp4",
+    "_EXCLUSIVOS/vids3-/ugc_202608300629.mp4"
+   ]
+  },
+  "vids3-c4_qaautoridad_atrapado_atencion": {
+   "reno": "vids3",
+   "clips": [
+    "_EXCLUSIVOS/vids3-/Branches_dimming_on_trunk_202608300633.mp4",
+    "_EXCLUSIVOS/r52-/Bottle_on_wooden_table_202608292158.mp4"
+   ]
+  },
+  "r53-c1_qacomentario_los-tres-juntos_tres-sintomas": {
+   "reno": "r53",
+   "clips": [
+    "_EXCLUSIVOS/r53-/Branches_empty_simultaneously_202608302111.mp4",
+    "_EXCLUSIVOS/r53-/Camera_pushes_into_spiral_202608302103.mp4",
+    "_EXCLUSIVOS/r53-/Liquid_slides_and_settles_202608302111.mp4",
+    "_EXCLUSIVOS/r53-/ugc_202608302104.mp4"
+   ]
+  },
+  "r53-c2_talkinghead_te-agarra-de-golpe_tres-sintomas": {
+   "reno": "r53",
+   "clips": [
+    "_EXCLUSIVOS/r53-/Woman_holding_counter_edge_202608302148.mp4",
+    "_EXCLUSIVOS/r53-/Woman_sits_silently_202608302148.mp4",
+    "_EXCLUSIVOS/r53-/Crystals_drift_slowly_202608302152.mp4",
+    "_EXCLUSIVOS/r53-/Structure_dims_during_pull-back_202608302156.mp4",
+    "_EXCLUSIVOS/r53-/Travelling_forward_pulse_arrives…_202608302154.mp4",
+    "_EXCLUSIVOS/r53-/ugc_202608302155.mp4"
+   ]
+  },
+  "r53-c4_qaautoridad_antes-de-resignarte_tres-sintomas": {
+   "reno": "r53",
+   "clips": [
+    "_EXCLUSIVOS/r53-/Camera_pushing_past_structure_202608302312.mp4",
+    "_EXCLUSIVOS/r53-/Orbit_building_pressure_silently_202608302312.mp4",
+    "_EXCLUSIVOS/r53-/Cells_moving_past_lens_202608302313.mp4",
+    "_EXCLUSIVOS/r53-/ugc_202608302314.mp4"
+   ]
+  },
+  "r53-c5_autoridad-poster_el-hilo-es-la-sangre_tres-sintomas": {
+   "reno": "r53",
+   "clips": [
+    "_EXCLUSIVOS/r53-/Tree_trunk_lights_dim_202608302329.mp4",
+    "_EXCLUSIVOS/r53-/Camera_moving_through_bone_202608302329.mp4",
+    "_EXCLUSIVOS/r53-/Firing_weapons_sequentially_202608302329.mp4",
+    "_EXCLUSIVOS/r53-/ugc_202608302331.mp4"
+   ]
+  },
+  "r53-c6_pantalla-dividida_quedas-tirado-dos-dias_tres-sintomas": {
+   "reno": "r53",
+   "clips": [
+    "_EXCLUSIVOS/r53-/Fibres_pull_tighter_202608310020.mp4",
+    "_EXCLUSIVOS/r53-/Liquid_swirling_in_slow_orbit_202608310020.mp4",
+    "_EXCLUSIVOS/r53-/Slow_lateral_pan_leaning_subject_202608310020.mp4",
+    "_EXCLUSIVOS/r53-/ugc_202608310023.mp4"
+   ]
+  },
+  "r53-c7_qaugc_vivis-con-miedo_tres-sintomas": {
+   "reno": "r53",
+   "clips": [
+    "_EXCLUSIVOS/r53-/Late_signal_lights_orbital_area_202608310226.mp4",
+    "_EXCLUSIVOS/r53-/Stretch_thickens_along_nerve_202608310227.mp4",
+    "_EXCLUSIVOS/r53-/ugc_202608310227.mp4"
+   ]
+  },
+  "r53-c8_checklist_los-tres-contados_tres-sintomas": {
+   "reno": "r53",
+   "clips": [
+    "_EXCLUSIVOS/r53-/r53-USO1b_gotero-gesto-cerrado.mp4"
+   ]
+  },
+  "r53-c9_egc_consulta-y-suma_tres-sintomas": {
+   "reno": "r53",
+   "clips": [
+    "_EXCLUSIVOS/r53-/Hand_setting_bottles_in_place_202608310405.mp4",
+    "_EXCLUSIVOS/r53-/ugc,_iphone_shot._202608310408.mp4",
+    "_EXCLUSIVOS/r53-/r53-USO1c_gotero-preparando.mp4"
+   ]
+  },
+  "r53-c10_ugc-comentario_volver-a-hacer-planes": {
+   "reno": "r53",
+   "clips": [
+    "_EXCLUSIVOS/r53-/r53-USO1_gotero-boca-cerrada.mp4"
+   ]
+  },
+  "r50-c1_talkinghead_pelea-por-el-volumen": {
+   "reno": "r50",
+   "clips": [
+    "_EXCLUSIVOS/r50-/People_firing_weapons_consecutively_202608272237.mp4",
+    "_EXCLUSIVOS/r50-/ugc_202608272242.mp4"
+   ]
+  },
+  "r50-c3_qa-dualcast_en-la-mesa-no-entiendo": {
+   "reno": "r50",
+   "clips": [
+    "_EXCLUSIVOS/r50-/Waves_overlap_into_blurred_mass_202608272307.mp4",
+    "_EXCLUSIVOS/r50-/ugc_202608272307.mp4"
+   ]
+  },
+  "r50-c4_qa-comentario_ya-ni-pregunto": {
+   "reno": "r50",
+   "clips": [
+    "_EXCLUSIVOS/r50-/Cells_drift_past_tissue_202608272331.mp4",
+    "_EXCLUSIVOS/r50-/ugc_202608272333.mp4"
+   ]
+  },
+  "r50-c8_talkinghead-testimonial_mi-nieto-se-dio-cuenta": {
+   "reno": "r50",
+   "clips": [
+    "_EXCLUSIVOS/r50-/Woman_leans_toward_child_202608280021.mp4",
+    "_EXCLUSIVOS/r50-/Woman_nodding_without_changing_e…_202608280021.mp4",
+    "_EXCLUSIVOS/r50-/Woman_standing_still_in_silence_202608280023.mp4",
+    "_EXCLUSIVOS/r50-/ugc_202608280022.mp4"
+   ]
+  },
+  "r54-c2_pizarra-faceless_el-circulo": {
+   "reno": "r54",
+   "clips": [
+    "_EXCLUSIVOS/r54-/producto_rosa.mp4"
+   ]
+  },
+  "r54-c3_ugc-unboxing_la-etiqueta": {
+   "reno": "r54",
+   "clips": [
+    "_EXCLUSIVOS/r54-/uso_cerrado.mp4"
+   ]
+  },
+  "r54-c4_pizarra-profesional_no-es-del-oido": {
+   "reno": "r54",
+   "clips": [
+    "_EXCLUSIVOS/r54-/producto_mesa.mp4",
+    "_EXCLUSIVOS/r54-/uso_lleva.mp4"
+   ]
+  },
+  "r54-c5_egc-comentario_probe-de-todo": {
+   "reno": "r54",
+   "clips": [
+    "_EXCLUSIVOS/r54-/uso_cerrado.mp4",
+    "_EXCLUSIVOS/r54-/producto_rosa.mp4"
+   ]
+  },
+  "r54-c6_egc-dualcast_por-que-no-capsula": {
+   "reno": "r54",
+   "clips": [
+    "_EXCLUSIVOS/r54-/producto_rosa.mp4",
+    "_EXCLUSIVOS/r54-/uso_lleva.mp4"
+   ]
+  },
+  "r54b-c1_qa-dualcast_no-viene-del-oido_manana": {
+   "reno": "r54b",
+   "clips": [
+    "_EXCLUSIVOS/r50-/Vessels_draining_color_202608280149.mp4",
+    "_EXCLUSIVOS/r49-/ugc_202608260818.mp4"
+   ]
+  },
+  "r54b-c2_comentario_todo-normal_manana": {
+   "reno": "r54b",
+   "clips": [
+    "_EXCLUSIVOS/r43-miercoles/Células_encendidas_perdiendo_brillo_202608152011.mp4",
+    "_EXCLUSIVOS/r49-/ugc_202608262018.mp4"
+   ]
+  },
+  "r54b-c3_unboxing_me-llego-esto_manana": {
+   "reno": "r54b",
+   "clips": [
+    "_EXCLUSIVOS/r44-/Push-in_lento_hacia_las_células_202608161914.mp4",
+    "_EXCLUSIVOS/r49-/ugc_202608262022.mp4"
+   ]
+  },
+  "r54b-c4_talkinghead_no-es-la-edad_manana": {
+   "reno": "r54b",
+   "clips": [
+    "_EXCLUSIVOS/r43-miercoles/Órbita_lenta_alrededor_del_círculo_202608152011.mp4",
+    "_EXCLUSIVOS/r44-/ugc,_iphone_shot._202608161930.mp4"
+   ]
+  },
+  "r54b-c5_testimonial_zumbido-solo-vos_manana": {
+   "reno": "r54b",
+   "clips": [
+    "_EXCLUSIVOS/r50-/Vessels_draining_color_202608280149.mp4",
+    "_EXCLUSIVOS/r49-/ugc_202608260818.mp4"
+   ]
+  },
+  "r54b-c6_comentario-dualcast_peor-a-la-manana_manana": {
+   "reno": "r54b",
+   "clips": [
+    "_EXCLUSIVOS/r43-miercoles/Células_encendidas_perdiendo_brillo_202608152011.mp4",
+    "_EXCLUSIVOS/r49-/ugc_202608262018.mp4"
+   ]
+  },
+  "r54b-c8_qa-dualcast_luz-apagada_noche": {
+   "reno": "r54b",
+   "clips": [
+    "_EXCLUSIVOS/r32-/Fan_spinning_in_dark_bedroom_202608012042.mp4",
+    "2_MECANISMO/NEURONAS_NERVIO_VIAJAN/Camera_zooms_in_slowly_202608101910.mp4",
+    "_EXCLUSIVOS/r49-/producto_frasco_solo.mp4"
+   ]
+  },
+  "r54b-c9_testimonial-intimo_el-silencio_noche": {
+   "reno": "r54b",
+   "clips": [
+    "1_PROBLEMA/INSOMNIO_NOCHE/Slow_drift_across_empty_bed_202608020950.mp4",
+    "2_MECANISMO/NEURONAS_NERVIO_VIAJAN/Camera_zooms_in_slowly_202608101910.mp4",
+    "_EXCLUSIVOS/r49-/producto_frasco_solo.mp4"
+   ]
+  },
+  "r54b-c10_comentario_al-acostarte_noche": {
+   "reno": "r54b",
+   "clips": [
+    "2_MECANISMO/NEURONAS_NERVIO_VIAJAN/Camera_zooms_in_slowly_202608101910.mp4",
+    "1_PROBLEMA/INSOMNIO_NOCHE/Slow_drift_across_empty_bed_202608020950.mp4",
+    "_EXCLUSIVOS/r49-/producto_frasco_solo.mp4"
+   ]
+  },
+  "r54b-c11_unboxing_ruido-de-la-noche_noche": {
+   "reno": "r54b",
+   "clips": [
+    "_EXCLUSIVOS/r32-/Fan_spinning_in_dark_bedroom_202608012042.mp4",
+    "2_MECANISMO/NEURONAS_NERVIO_VIAJAN/Camera_zooms_in_slowly_202608101910.mp4",
+    "_EXCLUSIVOS/r49-/producto_frasco_solo.mp4"
+   ]
+  },
+  "r54b-c12_talkinghead_no-podes-dormir_noche": {
+   "reno": "r54b",
+   "clips": [
+    "2_MECANISMO/NEURONAS_NERVIO_VIAJAN/Camera_zooms_in_slowly_202608101910.mp4",
+    "1_PROBLEMA/INSOMNIO_NOCHE/Slow_drift_across_empty_bed_202608020950.mp4",
+    "_EXCLUSIVOS/r49-/producto_frasco_solo.mp4"
+   ]
+  },
+  "r54b-c7_autoridad-educacional_audiometria-normal_manana": {
+   "reno": "r54b",
+   "clips": [
+    "_EXCLUSIVOS/r50-/Vessels_draining_color_202608280149.mp4",
+    "2_MECANISMO/NEURONAS_NERVIO_VIAJAN/Camera_zooms_in_slowly_202608101910.mp4",
+    "_EXCLUSIVOS/r49-/producto_frasco_solo.mp4"
+   ]
+  },
+  "r54b-c13_comentario-dualcast_probe-las-rutinas_noche": {
+   "reno": "r54b",
+   "clips": [
+    "1_PROBLEMA/AISLAMIENTO_SOCIAL/Man_searching_drawers_202606031853.mp4",
+    "_EXCLUSIVOS/r50-/Vessels_draining_color_202608280149.mp4",
+    "2_MECANISMO/CEREBRO/3d_digital_representation_cerebr…_202606031855.mp4",
+    "_EXCLUSIVOS/r49-/producto_frasco_solo.mp4"
+   ]
+  },
+  "r54b-c14_autoridad-poster_el-silencio-no-relaja_noche": {
+   "reno": "r54b",
+   "clips": [
+    "1_PROBLEMA/INSOMNIO_NOCHE/ugc_iphone_shot_Un_1783482590494.mp4",
+    "5_BIENESTAR/BIENESTAR_ALIVIO/he_sighs_and_lowers__1783638692545.mp4",
+    "2_MECANISMO/CEREBRO/3d_digital_representation_cerebr…_202606031855.mp4",
+    "4_PRODUCTO/PASTILLAS_GENERICAS/Imagen_casi_fija_con_1783549559580.mp4",
+    "2_MECANISMO/NEURONAS_NERVIO_VIAJAN/Camera_zooms_in_slowly_202608101910.mp4",
+    "_EXCLUSIVOS/r50-/Vessels_draining_color_202608280149.mp4",
+    "5_BIENESTAR/BIENESTAR_ALIVIO/he_exhales_and_relax_1783638874413.mp4",
+    "_EXCLUSIVOS/r49-/producto_frasco_solo.mp4"
+   ]
+  },
+  "r64-c4_broll-vo_tinn6": {
+   "reno": "r64",
+   "clips": [
+    "pitido/3d/slow_macro_push-in_o_1783886341747.mp4",
+    "pitido/ugc/adulto-mayor__r64-c4_hombre-perfil-mano-al-oido.mp4",
+    "otros/varios/adulto__Man_tapping_calendar_square_202608260818_2.mp4",
+    "aislamiento/ugc/Woman_searching_in_drawers_202606031853.mp4",
+    "niebla-fatiga/ugc/ugc_iphone_shot_Pl_1783480460483.mp4",
+    "otros/varios/adulto__Man_closing_drawer_202608260818_2.mp4",
+    "aislamiento/ugc/r35-MER1_mesa-merienda.mp4",
+    "oido/cerebro-nervio/r64-c4_cabeza-nervio-rojo-chispas.mp4",
+    "oido/circulacion/Finger_tracing_inner_ear_model_202609082201.mp4",
+    "otros/varios/Muscular_structure_losing_light_…_202606152245_2.mp4",
+    "oido/cerebro-nervio/3d_digital_representation_cerebr…_202606031855 (2).mp4",
+    "pitido/3d/PTS-Z2_onda-que-nace-adentro-t2.mp4",
+    "otros/varios/adulto__Man_holding_chair_back_202608281945_2.mp4",
+    "pastillas/genericas/r64-c4_capsula-se-deshace-en-estomago.mp4",
+    "sublingual/3d/r64-c4_gota-bajo-la-lengua-sube-al-oido.mp4",
+    "ingredientes/real/Hand_lifting_dried_ginkgo_leaves_202609082139.mp4",
+    "oido/cerebro-nervio/3d_digital_representation_cerebr…_202606031855 (3).mp4",
+    "sublingual/3d/r64-c4_viaje-lengua-vaso-coclea.mp4",
+    "alivio/3d/r64-c4_cabeza-nervio-cian-calmo.mp4",
+    "niebla-fatiga/3d/Mental_fog_digital_representation_202606041927 (1).mp4",
+    "alivio/ugc/Woman_leans_forward_smiles_202608020553.mp4",
+    "otros/varios/adulto__Man_rests_hand_on_counter_202608281944_2.mp4",
+    "otros/varios/adulto__Woman_holding_counter_edge_202608302148_2.mp4",
+    "alivio/ugc/Woman_working_on_iPhone_202606031854.mp4",
+    "otros/varios/adulto__Man_working_at_desk_202607142010_2.mp4",
+    "frasco/real/adulto-mayor__r64-c4_hombre-con-frasco-sonrie.mp4",
+    "frasco/real/r64-c4_frasco-en-mano-living.mp4",
+    "oido/circulacion/Moving_camera_from_ear_model_202609082200.mp4"
+   ]
+  },
+  "r64-c7_broll-vo_tinn7": {
+   "reno": "r64",
+   "clips": [
+    "pitido/ugc/adulto__r64-c7_obrero.mp4",
+    "frasco/real/adulto__r64-c7_hombre-con-frasco.mp4",
+    "medico/ugc/adulto__r64-c7_medico-revisa-oido.mp4",
+    "medico/ugc/adulto__r64-c7_paciente-y-medico.mp4",
+    "pastillas/genericas/r64-c7_pastillas.mp4",
+    "pastillas/genericas/NEW22_3d_digital_represent_1783832690451.mp4",
+    "pitido/3d/r64-c7_cabeza-anillos.mp4",
+    "pitido/ugc/adulto__r64-c7_hombre-overlay.mp4",
+    "oido/circulacion/r64-c7_cuerpos-termicos.mp4",
+    "oido/cerebro-nervio/NEW21_3d_digital_represent_1783832074437.mp4",
+    "oido/cerebro-nervio/NEURONAS_NERVIO_VIAJAN__NEW03_3d_digital_represent_1783829846657.mp4",
+    "pitido/ugc/Woman_tilts_head_mirror_reflection_202608020509.mp4",
+    "frasco/unboxing/Woman_packs_bottle_into_bag_202609082118.mp4",
+    "sublingual/3d/r64-c7_gota-sublingual.mp4",
+    "oido/circulacion/r64-c7_particulas-a-la-coclea.mp4",
+    "ingredientes/3d/r64-c7_esferas.mp4",
+    "oido/cerebro-nervio/r64-c7_nervio-se-limpia.mp4",
+    "oido/circulacion/r64-c7_vaso-se-abre.mp4",
+    "oido/cerebro-nervio/Human_silhouette_brain_glowing_n…_202606152134 (1).mp4",
+    "frasco/unboxing/Hands_placing_bottle_into_box_202609082138.mp4",
+    "medico/ugc/adulto__r64-c7_medico-con-frasco.mp4",
+    "frasco/unboxing/Hands_dropping_bottle_into_box_202609082138.mp4",
+    "frasco/real/adulto__r64-c7_frasco-al-lente.mp4"
+   ]
+  },
+  "r64-c1_autoridad_tinn1": {
+   "reno": "r64",
+   "clips": [
+    "/oido//ciencia//CIENCIA_ESTUDIOS__Plano_detalle_close_1783411124275.mp4",
+    "/pitido//3d//PTS-Z2_onda-que-nace-adentro-t1.mp4",
+    "/pitido//ugc//adulto-mayor__Man_cups_his_ear_202608240530.mp4",
+    "/oido//circulacion//MICROCIRCULACION_SANGRE__3d_digital_represent_1783480726542.mp4",
+    "/oido//circulacion//OIDO_MICROCIRCULACION__Waves_fade_before_cochlea_202607131821.mp4",
+    "/pitido//ugc//BN-Z4_volumen-que-no-alcanza.mp4",
+    "/alivio//ugc//adulto-mayor__he_sighs_and_lowers__1783638692545.mp4",
+    "/oido//cerebro-nervio//Stylized_brain_with_sound_waves_202607142007.mp4",
+    "/frasco//real//Hand_rotating_bottle_for_label_202609082212.mp4",
+    "/frasco//3d//Camera_orbiting_around_bottle_202609082220.mp4",
+    "/alivio//ugc//Woman_leans_forward_smiles_202608020552.mp4",
+    "/frasco//real//Young_hand_passing_bottle_202609082121.mp4",
+    "/alivio//ugc//adulto-mayor__he_sighs_and_lowers__1783638749008.mp4"
+   ]
+  },
+  "r64-c2_marco-pip_tinn4": {
+   "reno": "r64",
+   "clips": [
+    "pitido/3d/PTS-Z2_onda-que-nace-adentro-t1.mp4",
+    "pitido/3d/NEW06_3d_digital_represent_1783829879479.mp4",
+    "_DUPLICADOS/oido/circulacion/MICROCIRCULACION_SANGRE__TER-O4_riego-que-se-corta-t1.mp4",
+    "oido/circulacion/OIDO_MICROCIRCULACION__the_hair_cells_fire__1783638557303.mp4",
+    "_DUPLICADOS/oido/circulacion/MICROCIRCULACION_SANGRE__3d_digital_represent_1783480726542.mp4",
+    "oido/cerebro-nervio/Stylized_brain_calming_down_202607142010.mp4",
+    "ingredientes/3d/Vitaminas_B6_B9_B12_representation_202606031826.mp4",
+    "sublingual/3d/Droplet_dissolving_under_tongue_202608132131_3.mp4",
+    "pitido/3d/PTS-Z2_onda-que-nace-adentro-t2.mp4",
+    "frasco/real/Young_hand_placing_bottle_into_202609082117.mp4",
+    "oido/circulacion/OIDO_MICROCIRCULACION__slow_macro_orbit_aro_1783887567631.mp4",
+    "frasco/real/Woman_lifts_dropper_with_liquid_202609082155.mp4"
+   ]
+  },
+  "r64-c3_pip-doctora_tinn5": {
+   "reno": "r64",
+   "clips": [
+    "oido/circulacion/OIDO_MICROCIRCULACION__Trembling_hair_cells_202607131819.mp4",
+    "oido/circulacion/OIDO_MICROCIRCULACION__NEW19_3d_digital_represent_1783832063817.mp4",
+    "pitido/ugc/adulto__Man_opening_jaw_wide_202608292156.mp4",
+    "aislamiento/ugc/adulto-mayor__Man_frustrated_at_noisy_dinner_202607071704.mp4",
+    "pitido/ugc/adulto__Woman_raises_remote_202608262018.mp4",
+    "aislamiento/ugc/adulto__Woman_sitting_in_quiet_room_202607142037.mp4",
+    "insomnio/ugc/Hand_grabs_the_bed_sheet_202608310019.mp4",
+    "oido/cerebro-nervio/CEREBRO__NEW05_3d_digital_represent_1783829868590.mp4",
+    "oido/circulacion/MICROCIRCULACION_SANGRE__Fading_vessels_glow_dims_202607131812.mp4",
+    "pitido/ugc/adulto-mayor__Woman_stopping_and_listening_202608252121.mp4",
+    "oido/cerebro-nervio/Stylized_brain_with_sound_waves_202607142008.mp4",
+    "oido/cerebro-nervio/NEURONAS_NERVIO_VIAJAN__Translucent_auditory_nerve_spark_202607231711.mp4",
+    "frasco/real/Woman_turning_bottle_in_hands_202609082158.mp4",
+    "sublingual/3d/Droplet_dissolving_under_tongue_202608132131_2_2.mp4",
+    "ingredientes/3d/OIDO_MICROCIRCULACION__r20-ginkgo_capilar.mp4",
+    "oido/circulacion/MICROCIRCULACION_SANGRE__blood_flows_back_int_1783638388010.mp4",
+    "oido/cerebro-nervio/NEURONAS_NERVIO_VIAJAN__Neural_dendrites_growing_back_to…_202606152135.mp4",
+    "oido/cerebro-nervio/NEURONAS_NERVIO_VIAJAN__Cooling_liquid_light_neural_network_202606161943.mp4",
+    "frasco/real/Woman_tilting_bottle_202609082222.mp4",
+    "sublingual/3d/Pink_drop_sinking_into_vessels_202608260010_2.mp4",
+    "alivio/ugc/adulto__Woman_45_years_mental_agility_202606031850.mp4",
+    "alivio/ugc/adulto__Man_laughing_talking_to_person_202607071713.mp4",
+    "alivio/ugc/adulto__Man_enjoying_quiet_room_202607142010.mp4",
+    "alivio/ugc/adulto__Woman_drinking_coffee_by_window_202607142000.mp4",
+    "frasco/unboxing/Hands_packing_bottle_in_box_202609082150.mp4",
+    "frasco/real/Woman_handing_bottle_to_man_202609082155.mp4",
+    "alivio/ugc/adulto__Woman_reading_book_peacefully_202607071627.mp4",
+    "frasco/unboxing/Man_lifting_bottle_from_box_202609082112.mp4"
+   ]
+  },
+  "r64-c5_unboxing_tinn2": {
+   "reno": "r64",
+   "clips": [
+    "/sublingual//ugc//r53-USO1_gotero-boca-cerrada_2.mp4"
+   ]
+  },
+  "r64-c6_split_tinn3": {
+   "reno": "r64",
+   "clips": [
+    "oido/circulacion/OIDO_MICROCIRCULACION__Viral_load_faint_inflammation_ear_202607181129.mp4",
+    "niebla-fatiga/ugc/adulto-mayor__Man_rubs_his_face_202608240529.mp4",
+    "insomnio/ugc/adulto__Man_sets_book_down_202608300600.mp4",
+    "niebla-fatiga/ugc/Man_with_mental_fatigue_202606031914 (1).mp4",
+    "pastillas/genericas/Fingers_separate_pills_in_palm_202607261057.mp4",
+    "oido/circulacion/OIDO_MICROCIRCULACION__Waves_bouncing_off_slow_drift_202607131819.mp4",
+    "niebla-fatiga/ugc/adulto__Man_stops_reading_202608300600.mp4",
+    "aislamiento/ugc/adulto-mayor__Man_nodding_at_table_202608132132.mp4",
+    "oido/circulacion/MICROCIRCULACION_SANGRE__3d_representation_mala_circulaci…_202606182104 (1).mp4",
+    "oido/circulacion/MICROCIRCULACION_SANGRE__Los_gl_bulos_se_amon_1783549151499.mp4",
+    "frasco/real/Gloved_hand_lifting_bottle_202609082129.mp4",
+    "oido/circulacion/MICROCIRCULACION_SANGRE__Plano_macro_o_animac_1783397161203.mp4",
+    "pastillas/genericas/Hand_closing_organiser_lid_202607261057.mp4",
+    "pastillas/genericas/ugc_iphone_shot_Tr_1783480460244.mp4",
+    "oido/circulacion/OIDO_MICROCIRCULACION__La_c_mara_hace_un_do_1783549140057.mp4",
+    "frasco/real/Pink_drop_falls_into_bottle_202609082212.mp4",
+    "oido/circulacion/OIDO_MICROCIRCULACION__r19-inner_ear_irritated_6.mp4",
+    "ingredientes/real/Hand_lifting_dried_leaves_202609082139.mp4",
+    "ingredientes/3d/Vitaminas_3d_digital_representation_202606031831 (1).mp4",
+    "oido/cerebro-nervio/NEURONAS_NERVIO_VIAJAN__Signal_pulses_upward_along_nerve_202607131819.mp4",
+    "ingredientes/real/BN-G8_brote-en-la-grieta.mp4",
+    "insomnio/ugc/adulto-mayor__Sleeping_man_room_desaturates_202607150821.mp4",
+    "aislamiento/ugc/adulto__Man_conversing_with_family_202607142010.mp4",
+    "oido/circulacion/OIDO_MICROCIRCULACION__Plano_detalle_est_ti_1783416631574.mp4",
+    "frasco/real/Pink_liquid_pouring_into_bottle_202609082133.mp4",
+    "frasco/real/Hand_picking_pipette_from_tray_202609082140.mp4"
+   ]
+  },
+  "r65-c1_autoridad_vid1": {
+   "reno": "r65",
+   "clips": [
+    "medico/3d/NEW36_cinematic_On_a_clin_1783832678597.mp4",
+    "pitido/ugc/adulto__Woman_peers_behind_fridge_202608252121.mp4",
+    "frasco/unboxing/Hand_pushes_boxes_drawer_202607261057.mp4",
+    "oido/circulacion/MICROCIRCULACION_SANGRE__Human_silhouette_cardiovascular_…_202606151957.mp4",
+    "pitido/3d/Las_agujas_pulsan_y__1783551242691.mp4",
+    "oido/circulacion/Automatic_weapon_firing_silently_202608300522.mp4",
+    "medico/ugc/adulto__r64-c7_medico-revisa-oido.mp4",
+    "oido/cerebro-nervio/Light_pulse_traveling_nerve_fibers_202608110746.mp4",
+    "oido/circulacion/Camera_pushing_toward_jar_202608152011.mp4"
+   ]
+  },
+  "founder-alejo-lejo1": {
+   "reno": "founder-alejo",
+   "clips": [
+    "aislamiento/ugc/adulto__Woman_sits_silently_202608302148.mp4",
+    "pitido/3d/the_white-noise_wave_1783638389187.mp4",
+    "aislamiento/ugc/he_steps_in_and_paus_1783638827253.mp4",
+    "aislamiento/ugc/he_walks_out_of_one__1783638759608.mp4",
+    "ingredientes/3d/Alpha-GPC_3d_digital_representation_202606031832.mp4"
+   ]
+  },
+  "founder-alejo-lejo2": {
+   "reno": "founder-alejo",
+   "clips": [
+    "oido/circulacion/Viral_load_faint_inflammation_ear_202607181129.mp4",
+    "oido/cerebro-nervio/3d_digital_represent_1783834930899.mp4",
+    "ingredientes/3d/3d_digital_representation_L-Teanina_202606031832 (1).mp4",
+    "alivio/3d/NEW32_cinematic_A_sound-w_1783830652567.mp4"
+   ]
+  },
+  "founder-alejo-lejo3": {
+   "reno": "founder-alejo",
+   "clips": [
+    "pitido/3d/Orbit_around_spiral_red_point_202608020521.mp4",
+    "frasco/real/Pink_drop_falls_into_bottle_202609082212.mp4",
+    "frasco/real/Contenido_frasco_no_ui_202606041720 (2).mp4",
+    "frasco/real/Woman_turning_bottle_in_hands_202609082158.mp4"
+   ]
+  },
+  "founder-alejo-lejo4": {
+   "reno": "founder-alejo",
+   "clips": [
+    "ingredientes/3d/OIDO_MICROCIRCULACION__r20-ginkgo_capilar.mp4",
+    "pitido/3d/r64-c7_cabeza-anillos.mp4",
+    "medico/ugc/r35-AUD7_mostrador-folleto.mp4",
+    "ingredientes/3d/r64-c7_esferas.mp4",
+    "ingredientes/3d/Neurotransmisor_3d_digital_repre…_202606031855.mp4"
+   ]
+  },
+  "founder-alejo-lejo5": {
+   "reno": "founder-alejo",
+   "clips": [
+    "pastillas/genericas/Hand_takes_box_from_shelf_202608021011.mp4",
+    "pastillas/genericas/Fingers_separate_pills_in_palm_202607261057.mp4",
+    "ingredientes/3d/3d_representation_serotonina_gaba_202606182148 (1).mp4",
+    "aislamiento/ugc/adulto__Man_stopping_in_doorway_202608281945.mp4"
+   ]
+  },
+  "founder-alejo-lejo6": {
+   "reno": "founder-alejo",
+   "clips": [
+    "oido/ciencia/cinematic_On_a_clin_1783834149781.mp4",
+    "pastillas/genericas/r64-c7_pastillas.mp4",
+    "oido/circulacion/Push-in_lento_hacia_zona_roja_202608182252.mp4",
+    "ingredientes/3d/Vitaminas_B6_B9_B12_representation_202606031826.mp4"
+   ]
+  },
+  "founder-alejo-lejo7": {
+   "reno": "founder-alejo",
+   "clips": [
+    "ingredientes/3d/Vitaminas_3d_digital_representation_202606031831 (1).mp4",
+    "ingredientes/3d/Brain_vascular_system_L-Theanine…_202606151930.mp4",
+    "pitido/3d/Las_ondas_rebotan_en_1783549140211.mp4",
+    "frasco/unboxing/ugc_product_202607080226.mp4"
+   ]
+  },
+  "r65-c2": {
+   "reno": "r65",
+   "clips": [
+    "ingredientes/real/Vitaminas_b-roll_iphone_video_202606031833.mp4",
+    "frasco/real/Gloved_hand_picks_pipette_202609082140.mp4"
+   ]
+  },
+  "r65-c4": {
+   "reno": "r65",
+   "clips": [
+    "oido/circulacion/Vessels_narrowing_slowly_202608222046.mp4",
+    "oido/cerebro-nervio/Neuro-immune_axis_visualization_…_202606152229.mp4",
+    "oido/circulacion/Ear_capillary_opens_blood_flows_202607152323 (1).mp4",
+    "oido/cerebro-nervio/3d_digital_represent_1783834930899.mp4",
+    "oido/circulacion/blood_flows_back_int_1783638388010.mp4",
+    "pastillas/genericas/r20-capsula_estomago.mp4",
+    "frasco/real/adulto__r64-c7_frasco-al-lente.mp4",
+    "ingredientes/3d/3d_digital_representation_Ginkgo_202606031832.mp4",
+    "sublingual/the_drops_absorb_und_1783638239184.mp4",
+    "frasco/unboxing/Person_opens_box_and_bottle_202608110800.mp4"
+   ]
+  },
+  "r65-c5": {
+   "reno": "r65",
+   "clips": [
+    "_EXCLUSIVOS/r65/c5-ACT2_otoscopio.mp4"
+   ]
+  },
+  "r66-c1": {
+   "reno": "r66",
+   "clips": []
+  },
+  "r66-c5": {
+   "reno": "r66",
+   "clips": []
+  },
+  "r67-c1": {
+   "reno": "r67",
+   "clips": [
+    "otros/varios/r67-c1_woman-widens-eyes-in-surprise.mp4",
+    "frasco/real/r67-c1_woman-smashes-giant-bottle.mp4",
+    "pitido/ugc/r67-c1_woman-presses-ear-and-frowns.mp4",
+    "oido/cerebro-nervio/Glowing_brain_with_orbiting_rings_202606152135.mp4",
+    "pitido/ugc/r67-c1_woman-covers-ear-and-shakes.mp4",
+    "frasco/real/r67-c1_hand-turns-bottle.mp4",
+    "frasco/real/r67-c1_woman-nodding-next-to-bottle.mp4",
+    "sublingual/3d/r67-c1_woman-lowering-sublingual-dropper.mp4",
+    "sublingual/the_drops_absorb_und_1783638239184.mp4",
+    "otros/varios/r67-c1_woman-gives-thumbs-up.mp4",
+    "otros/varios/r67-c1_woman-pointing-down-in-selfie.mp4",
+    "frasco/real/r67-c1_daylight-moves-across-bottles.mp4"
+   ]
+  },
+  "r67-c2": {
+   "reno": "r67",
+   "clips": []
+  },
+  "r67-c5": {
+   "reno": "r67",
+   "clips": [
+    "/oido//cerebro-nervio//Translucent_auditory_nerve_spark_202607231711.mp4",
+    "otros/varios/r67-c5_authentic-ugc-snapshot.mp4",
+    "/sublingual//3d//r64-c4_viaje-lengua-vaso-coclea.mp4",
+    "/frasco//real//Plano_detalle_est_ti_1783467721165.mp4"
+   ]
+  },
+  "r67-c6": {
+   "reno": "r67",
+   "clips": [
+    "otros/varios/r67-c6_1.mp4",
+    "otros/varios/r67-c6_3asd.mp4",
+    "otros/varios/r67-c6_5asd.mp4",
+    "otros/varios/r67-c6_6asd.mp4",
+    "otros/varios/r67-c6_7asd.mp4",
+    "otros/varios/r67-c6_8asd.mp4",
+    "otros/varios/r67-c6_9asd.mp4",
+    "otros/varios/r67-c6_11asd.mp4",
+    "otros/varios/r67-c6_12asd.mp4"
+   ]
+  },
+  "r68-ad1": {
+   "reno": "r68",
+   "clips": [
+    "otros/varios/r68-ad1_c1-hook-ginkgo.mp4",
+    "otros/varios/r68-ad1_c1-hook-sonido.mp4",
+    "otros/varios/r68-ad1_c1-hook-audifono.mp4",
+    "otros/varios/r68-ad1_woman-using-microscope-and-writing.mp4",
+    "pastillas/genericas/r68-ad1_pill-dissolves-in-stomach.mp4",
+    "pastillas/genericas/r68-ad1_pill-dissolves-near-nerve.mp4",
+    "pastillas/genericas/r68-ad1_man-swallowing-pill.mp4",
+    "pitido/ugc/r68-ad1_orange-light-pulsing-in-ear.mp4",
+    "pitido/3d/r68-ad1_man-touches-glowing-ear.mp4",
+    "niebla-fatiga/ugc/r68-ad1_hands-typing-on-keyboard.mp4",
+    "sublingual/the_drops_absorb_und_1783638239184.mp4",
+    "frasco/real/Woman_turning_bottle_in_hands_202609082158.mp4",
+    "oido/circulacion/r68-ad1_red-cells-flow-through-vessel.mp4",
+    "ingredientes/3d/Golden_ginkgo_leaf_rotating_202607181128.mp4",
+    "oido/cerebro-nervio/r68-ad1_electric-discharges-along-nerve.mp4",
+    "medico/ugc/r68-ad1_woman-explaining-to-patient.mp4",
+    "frasco/real/Woman_tilting_bottle_202609082222.mp4",
+    "frasco/real/Hand_rotating_bottle_for_label_202609082212.mp4"
+   ]
+  },
+  "r68-ad2": {
+   "reno": "r68",
+   "clips": [
+    "otros/varios/r68-ad2_ugc.mp4",
+    "pitido/3d/r68-ad2_worker-touches-glowing-ear.mp4",
+    "pitido/3d/a_faint_ringing_wave_1783638546648.mp4",
+    "alivio/ugc/he_pauses_to_enjoy_t_1783638816607.mp4",
+    "otros/varios/Man_talking_with_gynecologist_202606031832 (1)_2.mp4",
+    "sublingual/the_drops_absorb_und_1783638239184.mp4",
+    "pitido/ugc/r68-ad2_man-with-ear-pathway-highlighted.mp4",
+    "frasco/real/r68-ad2_man-lifting-mentra-bottle.mp4",
+    "alivio/ugc/adulto__Man_enjoying_quiet_room_202607142010.mp4",
+    "frasco/real/adulto-mayor__r64-c4_hombre-con-frasco-sonrie.mp4",
+    "frasco/real/Pink_drop_falls_into_bottle_202609082212.mp4",
+    "otros/varios/r68-ad2_animate-lightly-without-losing-d.mp4"
+   ]
+  },
+  "r68-ad3": {
+   "reno": "r68",
+   "clips": [
+    "pitido/ugc/r68-ad3_mice-inspect-ear-with-magnifying.mp4",
+    "niebla-fatiga/ugc/r68-ad3_man-typing-on-keyboard.mp4",
+    "niebla-fatiga/ugc/r68-ad3_man-presses-his-temples.mp4",
+    "niebla-fatiga/ugc/r68-ad3_woman-staring-at-laptop.mp4",
+    "otros/varios/r68-ad3_man-with-glowing-eyes.mp4",
+    "otros/varios/r68-ad3_thumb-scrolls-through-comments.mp4",
+    "pastillas/genericas/r68-ad3_man-swallowing-pill-with-water.mp4",
+    "pitido/ugc/r68-ad3_man-inserting-hearing-aid.mp4",
+    "medico/ugc/r68-ad3_doctor-explaining-to-patient.mp4",
+    "pastillas/genericas/r68-ad3_pill-dropping-through-glowing-tube.mp4",
+    "otros/varios/r68-ad3_finger-taps-play-and-slide.mp4",
+    "niebla-fatiga/ugc/r68-ad3_man-pinching-bridge-of-nose.mp4",
+    "oido/cerebro-nervio/r68-ad3_orange-nerve-glowing-sphere-expands.mp4",
+    "oido/cerebro-nervio/r68-ad3_electric-discharges-race-toward.mp4",
+    "oido/cerebro-nervio/r68-ad3_red-sphere-on-nerve-pulses.mp4",
+    "niebla-fatiga/ugc/r68-ad3_man-looking-away-from-screen.mp4",
+    "frasco/real/r68-ad3_woman-showing-mentra-bottle.mp4",
+    "frasco/real/r68-ad3_man-reading-bottle.mp4",
+    "pastillas/genericas/r68-ad3_pill-dissolves-and-light-rises.mp4",
+    "oido/cerebro-nervio/r68-ad3_woman-types-with-holographic-brain.mp4",
+    "alivio/3d/r68-ad3_man-glowing-ear-turning-green.mp4",
+    "frasco/real/r68-ad3_hand-turns-mentra-bottle.mp4",
+    "oido/cerebro-nervio/r68-ad3_woman-smiling-with-glowing-brain.mp4",
+    "alivio/ugc/r68-ad3_man-strums-guitar-slowly.mp4",
+    "frasco/real/r68-ad3_man-smiling-holding-bottle.mp4",
+    "frasco/real/r68-ad3_mentra-bottle-rotates-slowly.mp4"
+   ]
+  },
+  "r68-ad4": {
+   "reno": "r68",
+   "clips": [
+    "alivio/ugc/r68-ad4_man-smiling-as-liquid-pours.mp4",
+    "frasco/real/r68-ad4_man-smiling-at-mentra-bottle.mp4",
+    "medico/ugc/r68-ad4_gloved-hand-touching-patient-jaw.mp4",
+    "oido/circulacion/r35-OID6_oido-a-oscuras.mp4",
+    "alivio/ugc/r68-ad4_woman-touching-ear-and-smiling.mp4",
+    "oido/circulacion/Arrow_rising_toward_inner_ear_202608240930.mp4",
+    "oido/circulacion/Ear_capillary_opens_blood_flows_202607152323.mp4",
+    "sublingual/3d/r64-c4_gota-bajo-la-lengua-sube-al-oido.mp4",
+    "oido/cerebro-nervio/NEW21_3d_digital_represent_1783832074437.mp4",
+    "oido/circulacion/Vasos_pálidos_llenándose_lentamente_202608081556.mp4",
+    "oido/circulacion/r35-OID5_pulso-la-queja.mp4",
+    "frasco/real/r68-ad4_daylight-shifts-across-bottle.mp4",
+    "frasco/real/r68-ad4_woman-raising-bottle.mp4",
+    "frasco/real/r68-ad4_woman-smiling-with-mentra-bottle.mp4",
+    "frasco/real/r68-ad4_bottle-glides-toward-silhouette.mp4",
+    "frasco/real/r68-ad4_mentra-bottle-rotates-on-axis.mp4"
+   ]
+  },
+  "r68-ad5": {
+   "reno": "r68",
+   "clips": []
+  },
+  "r68-ad6": {
+   "reno": "r68",
+   "clips": [
+    "pitido/ugc/r68-ad6_sound-waves-pulse-from-ear.mp4",
+    "medico/ugc/r68-ad6_doctor-speaking-at-lectern.mp4",
+    "oido/cerebro-nervio/r68-ad6_man-wincing-with-glowing-brain.mp4",
+    "oido/circulacion/r68-ad6_camera-moving-through-ear-canal.mp4",
+    "medico/ugc/r68-ad6_doctor-explaining-to-patient.mp4",
+    "oido/circulacion/r68-ad6_3d-medical-microscopic-cilia-com.mp4"
+   ]
+  },
+  "r68-ad7": {
+   "reno": "r68",
+   "clips": [
+    "otros/varios/r68-ad7_man-tossing-light-band-and.mp4",
+    "frasco/real/Contenido_frasco_no_ui_202606041720.mp4",
+    "frasco/real/r68-ad7_man-holding-dropper-near-chin.mp4",
+    "oido/circulacion/r68-ad7_tissue-turns-green.mp4",
+    "sublingual/the_drops_absorb_und_1783638239184.mp4",
+    "oido/cerebro-nervio/r68-ad7_rainbow-trail-rises-to-brain.mp4",
+    "insomnio/ugc/r68-ad7_man-sleeping-peacefully-on-side.mp4",
+    "alivio/ugc/r68-ad7_man-walking-smiling-looking-up.mp4",
+    "frasco/real/r68-ad7_man-raises-mentra-bottle.mp4"
+   ]
+  },
+  "r65-ad1": {
+   "reno": "r65",
+   "clips": [
+    "otros/varios/r65-ad1_oido-monitor.mp4",
+    "otros/varios/r65-ad1_busca-ruido.mp4",
+    "otros/varios/r65-ad1_agujas-pulsan.mp4",
+    "oido/circulacion/r65-ad1_celula-ciliada.mp4",
+    "medico/ugc/r65-ad1_medico-revisa-oido.mp4",
+    "otros/varios/r65-ad1_cajon-remedios.mp4",
+    "otros/varios/r65-ad1_nervio-pulso.mp4",
+    "otros/varios/r65-ad1_silueta-vasos.mp4",
+    "frasco/real/r65-ad1_frasco-mesa-luz.mp4"
+   ]
+  },
+  "r65-ad2": {
+   "reno": "r65",
+   "clips": []
+  },
+  "r65-ad3": {
+   "reno": "r65",
+   "clips": []
+  },
+  "r65-ad4": {
+   "reno": "r65",
+   "clips": []
+  },
+  "r65-ad5": {
+   "reno": "r65",
+   "clips": []
+  },
+  "r65-ad6": {
+   "reno": "r65",
+   "clips": [
+    "otros/varios/r65-ad6_b01-hookpip.mp4"
+   ]
+  },
+  "r65-ad7": {
+   "reno": "r65",
+   "clips": []
+  },
+  "r66-c2": {
+   "reno": "r66",
+   "clips": []
+  },
+  "r66-c3": {
+   "reno": "r66",
+   "clips": [
+    "otros/varios/r66-c3_s1.mp4",
+    "otros/varios/r66-c3_s2.mp4",
+    "otros/varios/r66-c3_s3.mp4",
+    "otros/varios/r66-c3_s4.mp4",
+    "otros/varios/r66-c3_particles-dissolve-and-fade.mp4",
+    "otros/varios/r66-c3_red-wave-thickens-slowly.mp4",
+    "oido/circulacion/r66-c3_blood-vessels-lighting-up.mp4",
+    "otros/varios/r66-c3_leaves-circle-red-waves.mp4",
+    "oido/cerebro-nervio/r66-c3_blue-glow-travels-along-nerve.mp4",
+    "otros/varios/r66-c3_red-pulse-fades-to-blue.mp4",
+    "oido/circulacion/r66-c3_pink-particles-flow-into-vessels.mp4",
+    "alivio/ugc/r66-c3_woman-turns-page-calmly.mp4",
+    "frasco/real/r66-c3_camera-pushes-in-on-bottle.mp4",
+    "frasco/real/r66-c3_orbiting-two-bottles.mp4"
+   ]
+  },
+  "r66-c4": {
+   "reno": "r66",
+   "clips": []
+  },
+  "r66-c6": {
+   "reno": "r66",
+   "clips": []
+  },
+  "r67-c3": {
+   "reno": "r67",
+   "clips": []
+  },
+  "r67-c4": {
+   "reno": "r67",
+   "clips": []
+  },
+  "r69-ad1": {
+   "reno": "r69",
+   "clips": [
+    "pitido/ugc/r69-ad1_comparing-inflamed-and-healthy-n.mp4",
+    "insomnio/ugc/r69-ad1_couple-sleeps-peacefully.mp4",
+    "alivio/ugc/r69-ad1_hand-grinding-green-leaves.mp4",
+    "otros/varios/r69-ad1_hand-grinding-leaves-in-mortar.mp4",
+    "otros/varios/r69-ad1_hand-shows-lemon-balm-sprig.mp4",
+    "otros/varios/r69-ad1_hand-tilting-holding-nuts.mp4",
+    "frasco/real/r69-ad1_hand-turning-dropper-bottle.mp4",
+    "otros/varios/r69-ad1_hands-lower-bouquet-toward-mortar.mp4",
+    "frasco/real/r69-ad1_man-holding-dropper-bottle.mp4",
+    "frasco/real/r69-ad1_man-lifts-dropper-bottle.mp4",
+    "niebla-fatiga/ugc/r69-ad1_man-pinching-nose-and-sighing.mp4",
+    "otros/varios/r69-ad1_man-pressing-head-with-pulsing.mp4",
+    "pitido/ugc/r69-ad1_man-rubs-ear-and-frowns.mp4",
+    "oido/cerebro-nervio/r69-ad1_man-writes-with-glowing-brain.mp4",
+    "pastillas/genericas/r69-ad1_medical-3d-render-stomach-capsule.mp4",
+    "otros/varios/r69-ad1_thumb-presses-remote-and-tv.mp4",
+    "oido/cerebro-nervio/r69-ad1_woman-breathes-with-glowing-brain.mp4",
+    "otros/varios/r69-ad1_woman-laughs-and-man-nods.mp4",
+    "oido/cerebro-nervio/r69-ad1_woman-shifts-restlessly-with-brain.mp4"
+   ]
+  },
+  "r69-c2": {
+   "reno": "r69",
+   "clips": [
+    "pastillas/genericas/r69-c2_capsule-dissolves-in-glowing-liquid.mp4",
+    "pitido/ugc/r69-c2_finger-touching-behind-ear.mp4",
+    "frasco/real/r69-c2_frascos-sobre-musgo-en-bosque.mp4",
+    "pastillas/genericas/r69-c2_hand-tilts-rolling-pills.mp4",
+    "frasco/real/r69-c2_hand-turns-mentra-dropper-bottle.mp4",
+    "frasco/real/r69-c2_leaves-turn-around-mentra-bottle.mp4",
+    "otros/varios/r69-c2_man-clinking-glasses-with-family.mp4",
+    "frasco/real/r69-c2_man-handing-out-mentra-bottles.mp4",
+    "frasco/real/r69-c2_man-hands-bottle-to-woman.mp4",
+    "otros/varios/r69-c2_man-leaning-in-listening.mp4",
+    "frasco/real/r69-c2_man-lifting-mentra-bottle.mp4",
+    "niebla-fatiga/ugc/r69-c2_man-presses-temple-grimacing.mp4",
+    "niebla-fatiga/ugc/r69-c2_man-pressing-temples-in-pain.mp4",
+    "frasco/real/r69-c2_man-raising-mentra-bottle.mp4",
+    "otros/varios/r69-c2_man-relaxing-and-exhaling.mp4",
+    "otros/varios/r69-c2_man-resting-hands-on-wheel.mp4",
+    "frasco/real/r69-c2_man-showing-bottle-to-patient.mp4",
+    "frasco/real/r69-c2_man-shows-bottle-to-lens.mp4",
+    "alivio/ugc/r69-c2_man-stretching-and-smiling.mp4",
+    "alivio/ugc/r69-c2_man-strumming-guitar-calmly.mp4",
+    "otros/varios/r69-c2_man-throwing-ball-for-dog.mp4",
+    "pitido/ugc/r69-c2_man-touches-ear-thoughtfully.mp4",
+    "frasco/real/r69-c2_mentra-bottle-floats-and-ear.mp4",
+    "otros/varios/r69-c2_mist-swirls-inside-head.mp4",
+    "frasco/real/r69-c2_three-bottles-on-display.mp4",
+    "otros/varios/r69-c2_thumb-taps-play-on-app.mp4",
+    "otros/varios/r69-c2_transparent-head-glowing-inside.mp4",
+    "otros/varios/r69-c2_ugc.mp4",
+    "otros/varios/r69-c2_woman-chatting-with-grandchildren.mp4",
+    "frasco/real/r69-c2_woman-lifting-bottle.mp4",
+    "alivio/ugc/r69-c2_woman-opens-curtains-smiling.mp4",
+    "frasco/real/r69-c2_woman-showing-bottle.mp4",
+    "pitido/ugc/r69-c2_woman-taps-behind-ear.mp4",
+    "alivio/ugc/r69-c2_woman-types-focused-and-calm.mp4"
+   ]
+  }
+ },
+ "Man_closing_drawer_202608260818.mp4": [
+  "r49"
+ ],
+ "Man_staring_at_screen_202608260818.mp4": [
+  "r49"
+ ],
+ "Man_tapping_calendar_square_202608260818.mp4": [
+  "r49"
+ ],
+ "ugc_202608260818.mp4": [
+  "r49",
+  "r54b"
+ ],
+ "Woman_raises_remote_202608262018.mp4": [
+  "r49"
+ ],
+ "ugc_202608262022.mp4": [
+  "r49",
+  "r54b"
+ ],
+ "ugc_202608262018.mp4": [
+  "r49",
+  "r54b"
+ ],
+ "producto_frasco_solo.mp4": [
+  "r49",
+  "r54b"
+ ],
+ "White_bottle_to_amber_dropper_202608021016.mp4": [
+  "r49"
+ ],
+ "Branches_empty_simultaneously_202608302111.mp4": [
+  "r53"
+ ],
+ "Camera_pushes_into_spiral_202608302103.mp4": [
+  "r53"
+ ],
+ "Liquid_slides_and_settles_202608302111.mp4": [
+  "r53"
+ ],
+ "ugc_202608302104.mp4": [
+  "r53"
+ ],
+ "Woman_holding_counter_edge_202608302148.mp4": [
+  "r53"
+ ],
+ "Woman_sits_silently_202608302148.mp4": [
+  "r53"
+ ],
+ "Crystals_drift_slowly_202608302152.mp4": [
+  "r53"
+ ],
+ "Structure_dims_during_pull-back_202608302156.mp4": [
+  "r53"
+ ],
+ "Travelling_forward_pulse_arrives…_202608302154.mp4": [
+  "r53"
+ ],
+ "ugc_202608302155.mp4": [
+  "r53"
+ ],
+ "Camera_pushing_past_structure_202608302312.mp4": [
+  "r53"
+ ],
+ "Orbit_building_pressure_silently_202608302312.mp4": [
+  "r53"
+ ],
+ "Cells_moving_past_lens_202608302313.mp4": [
+  "r53"
+ ],
+ "ugc_202608302314.mp4": [
+  "r53"
+ ],
+ "Tree_trunk_lights_dim_202608302329.mp4": [
+  "r53"
+ ],
+ "Camera_moving_through_bone_202608302329.mp4": [
+  "r53"
+ ],
+ "Firing_weapons_sequentially_202608302329.mp4": [
+  "r53"
+ ],
+ "ugc_202608302331.mp4": [
+  "r53"
+ ],
+ "Fibres_pull_tighter_202608310020.mp4": [
+  "r53"
+ ],
+ "Liquid_swirling_in_slow_orbit_202608310020.mp4": [
+  "r53"
+ ],
+ "Slow_lateral_pan_leaning_subject_202608310020.mp4": [
+  "r53"
+ ],
+ "ugc_202608310023.mp4": [
+  "r53"
+ ],
+ "Late_signal_lights_orbital_area_202608310226.mp4": [
+  "r53"
+ ],
+ "Stretch_thickens_along_nerve_202608310227.mp4": [
+  "r53"
+ ],
+ "ugc_202608310227.mp4": [
+  "r53"
+ ],
+ "r53-USO1b_gotero-gesto-cerrado.mp4": [
+  "r53"
+ ],
+ "Hand_setting_bottles_in_place_202608310405.mp4": [
+  "r53"
+ ],
+ "ugc,_iphone_shot._202608310408.mp4": [
+  "r53"
+ ],
+ "r53-USO1c_gotero-preparando.mp4": [
+  "r53"
+ ],
+ "r53-USO1_gotero-boca-cerrada.mp4": [
+  "r53"
+ ],
+ "uso_cerrado.mp4": [
+  "r54"
+ ],
+ "uso_lleva.mp4": [
+  "r54"
+ ],
+ "producto_rosa.mp4": [
+  "r54"
+ ],
+ "producto_mesa.mp4": [
+  "r54"
+ ],
+ "Dropper_inside_mouth_gesture_202608020941.mp4": [
+  "r54"
+ ],
+ "People_firing_weapons_consecutively_202608272237.mp4": [
+  "r50"
+ ],
+ "ugc_202608272242.mp4": [
+  "r50"
+ ],
+ "Waves_overlap_into_blurred_mass_202608272307.mp4": [
+  "r50"
+ ],
+ "ugc_202608272307.mp4": [
+  "r50"
+ ],
+ "Cells_drift_past_tissue_202608272331.mp4": [
+  "r50"
+ ],
+ "ugc_202608272333.mp4": [
+  "r50"
+ ],
+ "Woman_leans_toward_child_202608280021.mp4": [
+  "r50"
+ ],
+ "Woman_nodding_without_changing_e…_202608280021.mp4": [
+  "r50"
+ ],
+ "Woman_standing_still_in_silence_202608280023.mp4": [
+  "r50"
+ ],
+ "ugc_202608280022.mp4": [
+  "r50"
+ ],
+ "Vessels_draining_color_202608280149.mp4": [
+  "r54b"
+ ],
+ "Células_encendidas_perdiendo_brillo_202608152011.mp4": [
+  "r54b"
+ ],
+ "Push-in_lento_hacia_las_células_202608161914.mp4": [
+  "r54b"
+ ],
+ "Órbita_lenta_alrededor_del_círculo_202608152011.mp4": [
+  "r54b"
+ ],
+ "ugc,_iphone_shot._202608161930.mp4": [
+  "r54b"
+ ],
+ "Fan_spinning_in_dark_bedroom_202608012042.mp4": [
+  "r54b"
+ ],
+ "Camera_zooms_in_slowly_202608101910.mp4": [
+  "r54b"
+ ],
+ "Slow_drift_across_empty_bed_202608020950.mp4": [
+  "r54b"
+ ],
+ "Man_searching_drawers_202606031853.mp4": [
+  "r54b"
+ ],
+ "3d_digital_representation_cerebr…_202606031855.mp4": [
+  "r54b"
+ ],
+ "ugc_iphone_shot_Un_1783482590494.mp4": [
+  "r54b"
+ ],
+ "he_sighs_and_lowers__1783638692545.mp4": [
+  "r54b"
+ ],
+ "Imagen_casi_fija_con_1783549559580.mp4": [
+  "r54b"
+ ],
+ "he_exhales_and_relax_1783638874413.mp4": [
+  "r54b"
+ ]
+}

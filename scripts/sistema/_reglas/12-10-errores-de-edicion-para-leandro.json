@@ -1,0 +1,7 @@
+{"fecha":"12-10","quien":"Leandro",
+ "cita":"los errores los registras para al finalizar las ediciones, yo lo puedo leer y pensar soluciones/ ser consciente de los problemas.",
+ "reglas_archivo":"reglas/SISTEMA-Y-PROTOCOLO.md","reglas_seccion":"## Desde IMPREVISTOS (movido el 28-09)",
+ "reglas_texto":"(12-10, Leandro) AL TERMINAR CADA EDICIÓN (pieza o tanda) el coordinador agrega los ERRORES a `Downloads/ERRORES-EDICION.md` (sección por día/tanda, la más nueva arriba; tabla: pieza · qué pasó · por qué · qué se hizo · qué falta/para pensar), en lenguaje simple, para que Leandro los lea y piense soluciones. Entra todo: correcciones de Leandro, rojos, imprevistos de los `editor` (su línea «Imprevistos asentados»), falta de material en el banco, fallas de API. Es ADEMÁS de `IMPREVISTOS.md` (ése es para los modelos; éste para Leandro). Al cerrar, decirle a Leandro cuántos errores nuevos hay.",
+ "skills":["edicion-aroll"],
+ "skill_texto":"(12-10) Al terminar una edición: errores a `Downloads/ERRORES-EDICION.md` (para Leandro, simple: qué pasó · por qué · qué se hizo · qué falta).",
+ "recordatorio":"Al TERMINAR cada edición: errores a `Downloads/ERRORES-EDICION.md` para Leandro (qué pasó · por qué · qué se hizo · qué falta) (12-10)."}

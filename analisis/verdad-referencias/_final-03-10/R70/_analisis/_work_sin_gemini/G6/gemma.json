@@ -1,0 +1,399 @@
+{
+ "ref": "G6",
+ "planos": [
+  {
+   "t0": 0.0,
+   "t1": 2.57,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "persona",
+   "_pr_tipo": 1.0,
+   "_letra": "H",
+   "persona": {
+    "mirada": false,
+    "postura": "sentado",
+    "orient": "perfil",
+    "sexo": "hombre",
+    "edad": "35-50",
+    "animo": "dolorido",
+    "tono": "luz natural de día",
+    "orientacion": "perfil"
+   },
+   "_sondeo": {
+    "mov": 5.11,
+    "mirada": {
+     "A": 0.133,
+     "B": 0.867,
+     "C": 0.0001
+    },
+    "postura": {
+     "A": 0.9981,
+     "B": 0.0008,
+     "C": 0.0003,
+     "D": 0.0008
+    },
+    "orient": {
+     "A": 0.3755,
+     "B": 0.6191,
+     "C": 0.0054,
+     "D": 0.0
+    },
+    "sexo": {
+     "A": 1.0,
+     "B": 0.0,
+     "C": 0.0
+    },
+    "edad": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.5312,
+     "D": 0.4688,
+     "E": 0.0,
+     "F": 0.0
+    },
+    "animo": {
+     "A": 0.0118,
+     "B": 0.1436,
+     "C": 0.8266,
+     "D": 0.0005,
+     "E": 0.0002,
+     "F": 0.0,
+     "G": 0.0001,
+     "H": 0.0001,
+     "I": 0.0172,
+     "J": 0.0
+    },
+    "tono": {
+     "A": 0.4856,
+     "B": 0.4285,
+     "C": 0.058,
+     "D": 0.0274,
+     "E": 0.0005,
+     "F": 0.0
+    },
+    "toma": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.0,
+     "D": 1.0,
+     "E": 0.0
+    },
+    "tipo": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.0,
+     "D": 0.0,
+     "E": 0.0,
+     "F": 0.0,
+     "G": 0.0,
+     "H": 1.0,
+     "I": 0.0
+    },
+    "mp": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.9999,
+     "D": 0.0
+    }
+   },
+   "orientacion": "perfil"
+  },
+  {
+   "t0": 2.57,
+   "t1": 5.73,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "persona",
+   "_pr_tipo": 0.9999,
+   "_letra": "H",
+   "persona": {
+    "mirada": false,
+    "postura": "sentado",
+    "orient": "perfil",
+    "sexo": "hombre",
+    "edad": "35-50",
+    "animo": "dolorido",
+    "tono": "luz cálida tenue",
+    "orientacion": "perfil"
+   },
+   "_sondeo": {
+    "mov": 12.97,
+    "mirada": {
+     "A": 0.0,
+     "B": 1.0,
+     "C": 0.0
+    },
+    "postura": {
+     "A": 1.0,
+     "B": 0.0,
+     "C": 0.0,
+     "D": 0.0
+    },
+    "orient": {
+     "A": 0.0,
+     "B": 1.0,
+     "C": 0.0,
+     "D": 0.0
+    },
+    "sexo": {
+     "A": 1.0,
+     "B": 0.0,
+     "C": 0.0
+    },
+    "edad": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.6224,
+     "D": 0.3775,
+     "E": 0.0,
+     "F": 0.0
+    },
+    "animo": {
+     "A": 0.0,
+     "B": 0.0007,
+     "C": 0.9993,
+     "D": 0.0,
+     "E": 0.0,
+     "F": 0.0,
+     "G": 0.0,
+     "H": 0.0,
+     "I": 0.0,
+     "J": 0.0
+    },
+    "tono": {
+     "A": 0.0,
+     "B": 0.9999,
+     "C": 0.0001,
+     "D": 0.0,
+     "E": 0.0,
+     "F": 0.0
+    },
+    "toma": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.0,
+     "D": 1.0,
+     "E": 0.0
+    },
+    "tipo": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.0,
+     "D": 0.0,
+     "E": 0.0,
+     "F": 0.0,
+     "G": 0.0,
+     "H": 0.9999,
+     "I": 0.0001
+    },
+    "mp": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.9999,
+     "D": 0.0
+    }
+   },
+   "orientacion": "perfil"
+  },
+  {
+   "t0": 5.73,
+   "t1": 9.17,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "persona",
+   "_pr_tipo": 0.9999,
+   "_letra": "H",
+   "persona": {
+    "mirada": false,
+    "postura": "acostado",
+    "orient": "perfil",
+    "sexo": "hombre",
+    "edad": "35-50",
+    "animo": "dolorido",
+    "tono": "luz cálida tenue",
+    "orientacion": "perfil"
+   },
+   "_sondeo": {
+    "mov": 4.28,
+    "mirada": {
+     "A": 0.0002,
+     "B": 0.9998,
+     "C": 0.0
+    },
+    "postura": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 1.0,
+     "D": 0.0
+    },
+    "orient": {
+     "A": 0.0058,
+     "B": 0.9792,
+     "C": 0.014,
+     "D": 0.001
+    },
+    "sexo": {
+     "A": 1.0,
+     "B": 0.0,
+     "C": 0.0
+    },
+    "edad": {
+     "A": 0.0001,
+     "B": 0.0017,
+     "C": 0.9981,
+     "D": 0.0001,
+     "E": 0.0,
+     "F": 0.0
+    },
+    "animo": {
+     "A": 0.0,
+     "B": 0.0015,
+     "C": 0.9985,
+     "D": 0.0,
+     "E": 0.0,
+     "F": 0.0,
+     "G": 0.0,
+     "H": 0.0,
+     "I": 0.0,
+     "J": 0.0
+    },
+    "tono": {
+     "A": 0.0,
+     "B": 0.9999,
+     "C": 0.0,
+     "D": 0.0,
+     "E": 0.0,
+     "F": 0.0001
+    },
+    "toma": {
+     "A": 0.0,
+     "B": 0.0001,
+     "C": 0.0001,
+     "D": 0.9998,
+     "E": 0.0001
+    },
+    "tipo": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.0,
+     "D": 0.0,
+     "E": 0.0,
+     "F": 0.0,
+     "G": 0.0,
+     "H": 0.9999,
+     "I": 0.0001
+    },
+    "mp": {
+     "A": 0.0001,
+     "B": 0.0002,
+     "C": 0.9996,
+     "D": 0.0001
+    }
+   },
+   "orientacion": "perfil"
+  },
+  {
+   "t0": 9.17,
+   "t1": 16.878027,
+   "quien": "placa",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "producto",
+   "_pr_tipo": 0.7558,
+   "_letra": "I",
+   "persona": {
+    "sexo": null,
+    "orientacion": null
+   },
+   "desc": "producto: anuncio de Tinicalm sobre musgo, con bosque verde como fondo",
+   "_sondeo": {
+    "mov": 44.54,
+    "estilo": {
+     "A": 0.0077,
+     "B": 0.1058,
+     "C": 0.0003,
+     "D": 0.8862
+    },
+    "postura": {
+     "A": 0.0,
+     "B": 0.0001,
+     "C": 0.0,
+     "D": 0.9999
+    },
+    "orient": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.0,
+     "D": 1.0
+    },
+    "sexo": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 1.0
+    },
+    "edad": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.0,
+     "D": 0.0,
+     "E": 0.0,
+     "F": 1.0
+    },
+    "tipo": {
+     "A": 0.0903,
+     "B": 0.0027,
+     "C": 0.0058,
+     "D": 0.0035,
+     "E": 0.0024,
+     "F": 0.0024,
+     "G": 0.1313,
+     "H": 0.0058,
+     "I": 0.7558
+    },
+    "mp": {
+     "A": 0.0032,
+     "B": 0.0012,
+     "C": 0.0004,
+     "D": 0.9953
+    },
+    "desc_txt": "Anuncio de Tinicalm sobre musgo, con bosque verde como fondo."
+   }
+  }
+ ],
+ "transiciones": [],
+ "cortes_falsos_scene": [],
+ "overlays": [],
+ "_meta_banco_c": {
+  "pasos": [
+   "overlays",
+   "persona",
+   "tipo",
+   "trans"
+  ],
+  "version_tipo_persona": "v2-03-10",
+  "overlays_detalle": [],
+  "segundos": {
+   "region": 0.2,
+   "frames_tipo": 0.2,
+   "gemma_tipo": 2.7,
+   "gemma_persona": 7.4,
+   "gemma_desc": 2.4,
+   "frames_overlays": 0.0,
+   "gemma_overlays": 0.0,
+   "candidatos_transicion": 0.0,
+   "frames_trans": 0.0,
+   "gemma_trans": 0.0
+  },
+  "segundos_gemma_y_frames": 12.9,
+  "trans_detalle": [],
+  "trans_candidatos": "limites_plano: 0 de 3 (no secos o confianza < 0.75)",
+  "segundos_total_ref": 12.9
+ }
+}

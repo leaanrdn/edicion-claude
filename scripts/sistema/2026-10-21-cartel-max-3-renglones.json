@@ -1,0 +1,11 @@
+{
+ "fecha": "21-10",
+ "quien": "Leandro",
+ "cita": "ningun cartel debe ser de 4 renglones",
+ "reglas_archivo": "reglas/SUBS-CARTELES-OVERLAYS.md",
+ "reglas_seccion": "## Cartel del hook: fs 70 fijo (20-10)",
+ "reglas_texto": "⛔⛔ (21-10, Leandro) NINGÚN CARTEL de 4 renglones o más: TOPE 3 renglones (todos los videos). PISA el «más renglones si no entra» del cartel ≥ sub (21-10). Si con la letra ≥ sub el texto no entra en 3 renglones, NO se achica la letra ni se ensancha sobre la cara: se parte en FASES de ≤3 renglones (idealmente 2) que se reemplazan a la misma altura, cada una con su lectura mínima (pregunta 33 abierta para el caso que tapa la cara). Gate: `cartel_max_renglones` (cuenta los renglones REALES del cartel quemado, no los del texto). (Leandro 21-10: «ningun cartel debe ser de 4 renglones»)",
+ "skills": ["renovacion"],
+ "skill_texto": "(21-10, Leandro) Cartel: TOPE 3 renglones; si no entra con letra ≥ sub, en fases de ≤3 a la misma altura (pisa «más renglones si no entra»).",
+ "recordatorio": "Cartel: TOPE 3 renglones (nunca 4+); si no entra → fases de ≤3 a la misma altura (Leandro 21-10)."
+}

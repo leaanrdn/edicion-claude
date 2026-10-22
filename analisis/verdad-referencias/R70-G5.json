@@ -1,0 +1,152 @@
+{
+ "ref": "R70-G5",
+ "dur_s": 15.18,
+ "auditado_hasta_s": null,
+ "planos": [
+  {
+   "t0": 0.0,
+   "t1": 4.07,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "toma": "selfie",
+   "orientacion": "frente",
+   "mira_a_camara": false,
+   "apertura": "seco",
+   "salida": "seco",
+   "desc": "hombre ~55 de remera amarilla habla en selfie sosteniendo el celular junto a la oreja, ojos entrecerrados/cerrados, gesto de molestia; sentado frente a pared turquesa con cuadro y planta"
+  },
+  {
+   "t0": 4.07,
+   "t1": 6.0,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "toma": "selfie",
+   "orientacion": "frente",
+   "mira_a_camara": true,
+   "apertura": "seco",
+   "salida": "seco",
+   "desc": "mismo hombre y fondo (jump cut dentro de la misma toma): mira a cámara, serio, y muestra un parche redondo color piel con la mano; al final lo acerca a la oreja"
+  },
+  {
+   "t0": 6.0,
+   "t1": 8.97,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona",
+   "orientacion": "perfil",
+   "mira_a_camara": false,
+   "apertura": "seco",
+   "salida": "seco",
+   "desc": "macro de la oreja y el cuello de un hombre con un parche redondo detrás de la oreja; los dedos de la mano lo presionan y alisan"
+  },
+  {
+   "t0": 8.97,
+   "t1": 11.1,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "toma": "selfie",
+   "orientacion": "frente",
+   "mira_a_camara": true,
+   "apertura": "seco",
+   "salida": "seco",
+   "desc": "el mismo hombre vuelve a hablar a cámara en la misma sala; hacia el final sonríe y cierra los ojos aliviado"
+  },
+  {
+   "t0": 11.1,
+   "t1": 15.18,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona",
+   "orientacion": "no_mira_a_camara",
+   "mira_a_camara": false,
+   "apertura": "seco",
+   "salida": "seco",
+   "desc": "hombre sentado en un sillón gris con ojos cerrados, relajado, termina sonriendo; plano más abierto, pared azul con cuadro; clip de relajación (acting)"
+  }
+ ],
+ "transiciones": [],
+ "cortes_falsos_scene": [],
+ "overlays": [
+  {
+   "t0": 0.0,
+   "t1": 11.1,
+   "tipo": "cartel",
+   "texto": "Si escuchas pitidos y zumbidos necesitas esto.... (emoji parche + emoji oreja)",
+   "caja": [
+    0.05,
+    0.22,
+    0.95,
+    0.32
+   ]
+  },
+  {
+   "t0": 11.1,
+   "t1": 15.18,
+   "tipo": "cartel",
+   "texto": "Haz click en el botón de MÁS INFORMACIÓN y consigue los tuyos",
+   "caja": [
+    0.15,
+    0.22,
+    0.85,
+    0.35
+   ]
+  },
+  {
+   "t0": 11.1,
+   "t1": 15.18,
+   "tipo": "cartel",
+   "texto": "solo disponible en FLORAVANCE.COM",
+   "caja": [
+    0.2,
+    0.72,
+    0.8,
+    0.82
+   ]
+  }
+ ],
+ "subtitulo": {
+  "hay": true,
+  "estilo": "caja_blanca_texto_negro",
+  "color_caja": "blanco",
+  "mayusculas": false,
+  "karaoke": false,
+  "y_centro": 0.77,
+  "altura_fija": true,
+  "nota": "frases de 1-2 líneas en caja blanca de esquinas redondeadas con texto negro, abajo (y 0,76-0,78) de 0 a 11,1 s, también sobre el macro; desde 11,1 no hay caja: texto blanco con contorno negro (los dos carteles finales)"
+ },
+ "musica": null,
+ "estructura": {
+  "broll_hasta_s": null,
+  "pct_persona_sola": 0.74,
+  "nota": "a-roll selfie 0-6,0 y 8,97-11,1 (6,1 s de 15,2 = 40 %); b-roll macro oreja 6,0-8,97 y cierre de relajación 11,1-15,18; con la persona del cierre como a-roll sería 74 %"
+ },
+ "no_determinado": [
+  "Plano 11,1-15,18: si la persona habla (la boca se mueve 11,2-12,7, parece un suspiro) o es un clip mudo de relajación con el CTA sólo en cartel; se tomó b-roll por no haber subtítulo de voz.",
+  "Los carteles finales (11,1-15,18) podrían ser el subtítulo con otro estilo en vez de overlays.",
+  "Plano 6,0-8,97: si el macro es video real o generado.",
+  "Plano 1 (0-4,07): si la mirada a cámara es parcial (ojos cerrados/entrecerrados casi todo el tramo)."
+ ]
+}

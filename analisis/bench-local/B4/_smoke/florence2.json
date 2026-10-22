@@ -1,0 +1,29 @@
+{
+ "etapa": "B4",
+ "candidato": "florence2",
+ "fecha": "2026-10-14",
+ "puntaje": 1.0,
+ "metrica": "1-CER del texto del cartel (emoji aparte)",
+ "sentido": "mayor",
+ "n": 2,
+ "detalle": {
+  "texto_sim_media": 1.0,
+  "texto_exacto": 1.0,
+  "n_texto": 2
+ },
+ "info": {},
+ "s_por_fila": 0.904,
+ "segundos_total": 1.8,
+ "segundos_carga": 20.7,
+ "version": {
+  "python": "3.12.8",
+  "torch": "2.6.0+cu124",
+  "transformers": "5.19.0"
+ },
+ "estado": "ok",
+ "comando": "python.exe scripts/analisis/bench_adaptadores.py florence2 B4 --n 2",
+ "vram_pico_gb": 1.95,
+ "rss_proceso_pico_gb": 1.71,
+ "filas": "florence2_filas.json",
+ "gb_disco": 1.45
+}

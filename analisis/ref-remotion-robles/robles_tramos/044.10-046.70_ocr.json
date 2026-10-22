@@ -1,0 +1,44 @@
+{
+ "subtitulo": {
+  "hay": true,
+  "y_centro": 0.134,
+  "altura_fija": false,
+  "frac_en_sitio": 0.983,
+  "tramos": [
+   {
+    "t0": 0.0,
+    "t1": 0.02,
+    "y": 0.355
+   },
+   {
+    "t0": 0.25,
+    "t1": 1.52,
+    "y": 0.134
+   }
+  ],
+  "mayusculas": false,
+  "prop_mayusculas": 0.312,
+  "n_carteles": 4,
+  "h_letra": 0.0375
+ },
+ "overlays": [],
+ "texto_de_imagen": [
+  {
+   "t0": 1.68,
+   "t1": 2.52,
+   "texto": "otro nuevo mejor",
+   "caja": [
+    0.202,
+    0.152,
+    0.465,
+    0.183
+   ],
+   "motivo": "el subtitulo no cambia mientras persiste"
+  }
+ ],
+ "_meta": {
+  "dur_s": 2.6,
+  "seg_ocr": 2.9,
+  "fps": 30.0
+ }
+}

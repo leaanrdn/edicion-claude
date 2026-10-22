@@ -1,0 +1,158 @@
+{
+ "estilo": {
+  "estilo": "blanco_contorno_sin_caja",
+  "color_caja": null,
+  "karaoke": false,
+  "mayusculas": true,
+  "origen": "subtitulo",
+  "n_muestras": 35,
+  "medidas": {
+   "caja_frac": 0.0,
+   "sat_frac": 0.164,
+   "sat_presente": 0.97,
+   "mov_x_sat": 0.068,
+   "color_consistente": true,
+   "hue_med": 6.6,
+   "hue_sd": 11.6,
+   "contorno_cerca_oscuro": 0.94,
+   "n_contorno": 29,
+   "prop_mayus": 1.0,
+   "color_sat": "rojo",
+   "color_anillo": "naranja"
+  },
+  "seg": 0.8
+ },
+ "cuadros_ocr_estilo": 56,
+ "textos_placas": [
+  {
+   "t0": 31.4,
+   "t1": 33.0,
+   "texto": "Tinicalm"
+  },
+  {
+   "t0": 31.4,
+   "t1": 33.0,
+   "texto": "by Floravance"
+  },
+  {
+   "t0": 31.4,
+   "t1": 33.0,
+   "texto": "12Piezas"
+  },
+  {
+   "t0": 31.4,
+   "t1": 33.0,
+   "texto": "TU PEDIDO"
+  },
+  {
+   "t0": 31.4,
+   "t1": 33.0,
+   "texto": "ESTA"
+  },
+  {
+   "t0": 31.4,
+   "t1": 33.0,
+   "texto": "PROTEGIDO POR UNA"
+  },
+  {
+   "t0": 31.4,
+   "t1": 33.0,
+   "texto": "GARANTIA DE"
+  },
+  {
+   "t0": 31.4,
+   "t1": 33.0,
+   "texto": "SATISFACCION DE 30 DIAS"
+  },
+  {
+   "t0": 31.4,
+   "t1": 33.0,
+   "texto": "byFloravance"
+  },
+  {
+   "t0": 31.4,
+   "t1": 33.0,
+   "texto": "TU PEDIDO ESTA"
+  },
+  {
+   "t0": 34.93,
+   "t1": 37.68458,
+   "texto": "Recupera"
+  },
+  {
+   "t0": 34.93,
+   "t1": 37.68458,
+   "texto": "silencio"
+  },
+  {
+   "t0": 34.93,
+   "t1": 37.68458,
+   "texto": "Tinicalm"
+  },
+  {
+   "t0": 34.93,
+   "t1": 37.68458,
+   "texto": "byFloravance"
+  },
+  {
+   "t0": 34.93,
+   "t1": 37.68458,
+   "texto": "Haz clic en el boton"
+  },
+  {
+   "t0": 34.93,
+   "t1": 37.68458,
+   "texto": "de MAS INFORMACION"
+  },
+  {
+   "t0": 34.93,
+   "t1": 37.68458,
+   "texto": "Efectivo"
+  },
+  {
+   "t0": 34.93,
+   "t1": 37.68458,
+   "texto": "Perdida"
+  },
+  {
+   "t0": 34.93,
+   "t1": 37.68458,
+   "texto": "Audlti"
+  },
+  {
+   "t0": 34.93,
+   "t1": 37.68458,
+   "texto": "Garantia de 30 dias"
+  },
+  {
+   "t0": 34.93,
+   "t1": 37.68458,
+   "texto": "Compra 2unidades y"
+  },
+  {
+   "t0": 34.93,
+   "t1": 37.68458,
+   "texto": "llevatela tercera gratis"
+  },
+  {
+   "t0": 34.93,
+   "t1": 37.68458,
+   "texto": "Envio gratis"
+  },
+  {
+   "t0": 34.93,
+   "t1": 37.68458,
+   "texto": "Pidelo en Floravance.com"
+  },
+  {
+   "t0": 34.93,
+   "t1": 37.68458,
+   "texto": "Mudltt"
+  },
+  {
+   "t0": 34.93,
+   "t1": 37.68458,
+   "texto": "Compra 2unidadesy"
+  }
+ ]
+}

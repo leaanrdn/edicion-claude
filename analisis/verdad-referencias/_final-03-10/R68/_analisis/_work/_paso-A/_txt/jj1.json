@@ -1,0 +1,76 @@
+{
+ "subtitulo": {
+  "hay": true,
+  "y_centro": 0.599,
+  "altura_fija": true,
+  "frac_en_sitio": 0.999,
+  "tramos": [
+   {
+    "t0": 0.0,
+    "t1": 2.75,
+    "y": 0.599
+   },
+   {
+    "t0": 0.0,
+    "t1": 0.25,
+    "y": 0.846
+   },
+   {
+    "t0": 2.75,
+    "t1": 332.75,
+    "y": 0.599
+   }
+  ],
+  "mayusculas": false,
+  "prop_mayusculas": 0.006,
+  "n_carteles": 160,
+  "h_letra": 0.0297
+ },
+ "overlays": [
+  {
+   "t0": 0.0,
+   "t1": 1.75,
+   "texto": "NATURE'S BOUNT Ginkgo Biloba",
+   "caja": [
+    0.374,
+    0.726,
+    0.594,
+    0.822
+   ],
+   "tipo": "rotulo",
+   "contraste": 188.0
+  },
+  {
+   "t0": 26.75,
+   "t1": 28.38,
+   "texto": "PHARMATON",
+   "caja": [
+    0.426,
+    0.766,
+    0.54,
+    0.857
+   ],
+   "tipo": "rotulo",
+   "contraste": 138.0
+  }
+ ],
+ "texto_de_imagen": [
+  {
+   "t0": 0.25,
+   "t1": 1.75,
+   "texto": "120mg ortBreinFunction aMemory\"",
+   "caja": [
+    0.488,
+    0.809,
+    0.623,
+    0.853
+   ],
+   "motivo": "el subtitulo no cambia mientras persiste"
+  }
+ ],
+ "_meta": {
+  "dur_s": 333.2,
+  "seg_ocr": 46.4,
+  "fps": 2.0
+ }
+}

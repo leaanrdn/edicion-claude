@@ -1,0 +1,106 @@
+{
+ "titulo": "R36 · R37 · R38 CONTRA LOS WINNERS",
+ "subtitulo": "Las 30 piezas que escribimos en miércoles, jueves y viernes, medidas contra las 10 de la carpeta de winners del Drive. Todo lo que sigue está medido sobre los archivos —el .md de cada tanda, el transcript de cada winner y el video entregado—, no estimado.",
+ "meta": "2026-08-11 · corpus nuestro: guiones/R36-MIERCOLES · R37-JUEVES · R38-VIERNES (30 piezas). Corpus winner: Downloads/WINNERS DRIVE (10 videos con transcript y meta). Cortes medidos con detección de escena a umbral 0,30, validada contra el dato conocido de NUEVOO (15 = 15).",
+ "out": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\R36-R38-VS-WINNERS.pdf",
+ "kpis": [
+  {"n": "45 s", "label": "dura una pieza nuestra. Un winner dura <b>65 s</b>: son <b>20 segundos más</b>, un 44 % de pieza extra"},
+  {"n": "179", "label": "palabras tiene nuestro guión medio. El de un winner tiene <b>266</b> — casi <b>un 50 % más de texto</b>"},
+  {"n": "8,3", "label": "cortes por minuto tenemos. Los winners: <b>14,0</b>. Y nuestro rango es 7,7-9,4 contra el de ellos, 6,9-29,4"},
+  {"n": "0 de 10", "label": "winners dicen la dosis. Nosotros la decimos en <b>las 30 piezas</b>, una vez cada una"},
+  {"n": "7", "label": "de 10 winners cierran con la garantía. Nosotros: 0 en R36, 1 en R37, 2 en R38"}
+ ],
+ "aviso": "<b>Cómo leerlo.</b> Está armado por capas, de lo más medible a lo más interpretable: primero la FORMA (cuánto dura, cuánto se habla, cuánto se corta), después el HOOK, el CUERPO y el CIERRE, después el LÉXICO, y recién al final la lectura y las decisiones. Cada capa se puede leer sola.<br/><br/><b>Lo que este informe NO dice.</b> No hay datos de retención ni de ROAS por pieza acá — el tablero vive en <i>MENTRA-METRICAS.md</i>. Esto compara <b>la forma del guión y del montaje</b>, que es lo que sí controlamos al escribir. Que un winner haga algo no lo vuelve la causa de que ganara; lo vuelve una hipótesis con evidencia.",
+ "indice": [
+  "<b>CAPA 1 · LA FORMA</b> — duración, palabras y cortes: la diferencia más grande y la más fácil de arreglar",
+  "<b>CAPA 2 · EL HOOK</b> — los primeros tres segundos, y la única regla nuestra que ya alcanzó al winner",
+  "<b>CAPA 3 · EL CUERPO</b> — el molde de 7 bloques contra la forma libre",
+  "<b>CAPA 4 · EL CIERRE</b> — donde estamos más lejos, y por lejos",
+  "<b>CAPA 5 · EL LÉXICO</b> — las tres palabras donde nos apartamos a propósito",
+  "<b>CAPA 6 · LA EVOLUCIÓN</b> — qué corrigió cada tanda respecto de la anterior",
+  "<b>CAPA 7 · QUÉ HACER</b> — seis decisiones, ordenadas por lo que cuesta cada una"
+ ],
+ "secciones": [
+  {"tipo": "salto"},
+  {"tipo": "parrafo", "titulo": "CAPA 1 · LA FORMA", "texto": "Es la capa con las diferencias más grandes y también la más barata de corregir, porque no depende de tener una idea mejor: depende de decidir otro número.<br/><br/><b>Nuestras 30 piezas son notablemente más cortas, dicen menos y cortan menos que los winners.</b> Y —esto importa tanto como lo anterior— <b>son casi idénticas entre sí</b>: los tres promedios de tanda caen dentro de dos segundos y de siete palabras."},
+  {"tipo": "tabla", "titulo": "1.1 · Los cuatro números", "header": ["", "R36", "R37", "R38", "WINNERS"], "anchos": [42, 24, 24, 24, 30], "filas": [
+   ["Duración media del video", "44,7 s", "45,6 s", "46,5 s", "64,7 s"],
+   ["Rango (la pieza más corta y la más larga)", "40-48 s", "43-49 s", "41-65 s", "52-84 s"],
+   ["Palabras del guión", "178", "183", "176", "266"],
+   ["Bloques por pieza", "6,9", "7,0", "7,3", "— (texto corrido)"],
+   ["Cortes por minuto", "≈8,0", "≈8,3", "≈8,9", "14,0"],
+   ["Rango de cortes por minuto", "—", "—", "—", "6,9 a 29,4"]
+  ]},
+  {"tipo": "callout", "titulo": "El hallazgo de esta capa", "texto": "<b>No es que cortemos poco: es que cortamos SIEMPRE IGUAL.</b> Nuestras 30 piezas viven entre 7,7 y 9,4 cortes por minuto — una franja de menos de dos puntos. Los winners van de <b>6,9 a 29,4</b>: hay winners más lentos que nosotros y winners que cortan tres veces más. O sea que el ritmo <b>no es lo que los hace ganar</b>, pero <b>tener un solo ritmo sí es lo que nos impide descubrirlo</b>. Nunca probamos una pieza de 25 cortes por minuto."},
+  {"tipo": "parrafo", "titulo": "1.2 · Los 20 segundos que faltan", "texto": "Un winner medio dura 65 s y dice 266 palabras. Nosotros: 45 s y 179 palabras. La velocidad de habla es prácticamente la misma —4,12 palabras por segundo ellos, 3,98 nosotros—, así que <b>la diferencia no es que hablen más rápido: es que dicen más cosas</b>.<br/><br/>Los 87 palabras que faltan son, más o menos, <b>dos bloques y medio de los nuestros</b>. La pregunta que abre no es «¿nos alargamos?» sino <b>«¿qué es lo que ellos cuentan y nosotros no?»</b> — y la respuesta está en la capa 4."},
+  {"tipo": "salto"},
+  {"tipo": "parrafo", "titulo": "CAPA 2 · EL HOOK", "texto": "Medido sobre <b>los primeros 3 segundos hablados</b>, que es la ventana real del scroll: en los winners se toma del transcript por timestamps; en nuestras piezas, las primeras ~12 palabras del bloque de hook (a 4 palabras por segundo)."},
+  {"tipo": "tabla", "titulo": "2.1 · Qué hay en los primeros 3 segundos", "header": ["", "R36", "R37", "R38", "WINNERS"], "anchos": [42, 24, 24, 24, 30], "filas": [
+   ["Nombra el síntoma", "3 de 10", "6 de 10", "<b>9 de 10</b>", "8 de 10"],
+   ["Abre con pregunta", "2 de 10", "2 de 10", "2 de 10", "2 de 10"],
+   ["Dice una edad o un tiempo", "0 de 10", "1 de 10", "1 de 10", "1 de 10"],
+   ["Palabras del bloque de hook", "25", "25", "25", "19 en los 3 s"]
+  ]},
+  {"tipo": "callout", "titulo": "La única métrica donde ya alcanzamos al winner", "texto": "<b>R38 nombra el síntoma en los primeros 3 segundos en 9 de sus 10 piezas; los winners lo hacen en 8 de 10.</b> Y la progresión R36 a R37 a R38 es 3 a 6 a 9: la regla de «el síntoma va en la primera oración» se instaló entre el miércoles y el viernes, y funcionó. Es la corrección de copy más efectiva de las tres tandas.<br/><br/>Ojo con la trampa de medición: la primera vez que medí esto los winners daban 3 de 10, porque mi patrón buscaba <i>pitido</i> y <i>zumbido</i> — y la mitad de ellos nombran el síntoma con la palabra <b>tinnitus</b>, que nosotros prohibimos. El síntoma estaba; lo que cambiaba era la palabra. Ver capa 5."},
+  {"tipo": "bullets", "titulo": "2.2 · Lo que los hooks de los winners tienen y los nuestros no", "items": [
+   "<b>Empiezan por la persona, no por la escena.</b> «Pasé ocho años enteros con un pitido constante…», «Me contagié en la primera ola y quedé con tinnitus», «Soy otorrino y voy a decir lo que muchos colegas no dicen». Nuestros hooks empiezan mucho más seguido por una situación: «Se cortó la luz a la madrugada», «La máquina para y el ruido sigue».",
+   "<b>Dos de diez abren con pregunta — en los dos corpus.</b> Es de las poquísimas cosas donde ya coincidimos exactamente.",
+   "<b>Uno de ellos abre con un número seco:</b> «14 días.» y punto. Es el arranque más corto del corpus y el único sin cara. Lo estrenamos recién en R40.",
+   "<b>Ninguno de los dos corpus usa la edad en el hook</b> (1 de 10). La escalera de edad dicha —50, 55, 60, 65— que pide la auditoría no está en los winners."
+  ]},
+  {"tipo": "salto"},
+  {"tipo": "parrafo", "titulo": "CAPA 3 · EL CUERPO", "texto": "Acá aparece la diferencia estructural más rígida, y no es de contenido: es de <b>forma de escribir</b>."},
+  {"tipo": "callout", "titulo": "28 de nuestras 30 piezas tienen exactamente 7 bloques", "texto": "R36 y R37 son <b>7 bloques en las 10 piezas</b>, sin una sola excepción. R38 rompe dos veces (el c10 tiene 10). Los winners no tienen bloques: son <b>texto corrido</b> que el montaje corta donde le conviene.<br/><br/>El molde de 7 nació del arco Lalanne y hace bien su trabajo —garantiza que estén el dolor, el mecanismo y la prueba—, pero se volvió también <b>el molde del RITMO</b>: 7 bloques a ~25 palabras dan 175 palabras y 45 segundos, siempre. <b>La duración de nuestras piezas no la decide el guión: la decide la plantilla.</b>"},
+  {"tipo": "tabla", "titulo": "3.1 · Dónde entra el producto", "header": ["", "R36", "R37", "R38", "WINNERS"], "anchos": [46, 22, 22, 22, 32], "filas": [
+   ["Piezas que nombran «Mentra»", "<b>0 de 10</b>", "10 de 10", "7 de 10", "4 de 10"],
+   ["Piezas que nombran el Ginkgo", "10 de 10", "0 de 10", "2 de 10", "1 de 10"],
+   ["Veces que se dice la dosis", "10", "10", "10", "<b>0</b>"]
+  ]},
+  {"tipo": "callout", "titulo": "Dos cosas que no esperaba encontrar", "texto": "<b>1. R36 no nombra la marca ni una sola vez en sus diez piezas.</b> Ni «Mentra», ni link, ni garantía. Es una tanda entera de educación sin producto — y no fue una decisión declarada en el .md: es lo que quedó.<br/><br/><b>2. Ningún winner dice la dosis.</b> Cero de diez. Nosotros la decimos en las 30, y encima es una regla dura del estudio con su gate. La dosis no es un error —es información que el cliente pidió— pero conviene saber que <b>es una decisión nuestra, no una práctica de los que ganan</b>: nos ocupa ~15 palabras de las 179, un 8 % del guión."},
+  {"tipo": "salto"},
+  {"tipo": "parrafo", "titulo": "CAPA 4 · EL CIERRE", "texto": "Es la capa donde la distancia es más grande y más concreta. Y explica buena parte de los 87 palabras que nos faltan."},
+  {"tipo": "tabla", "titulo": "4.1 · Qué hay en el cierre", "header": ["", "R36", "R37", "R38", "WINNERS"], "anchos": [46, 22, 22, 22, 32], "filas": [
+   ["Dice «link»", "0 de 10", "10 de 10", "10 de 10", "10 de 10"],
+   ["Dice «garantía»", "<b>0</b>", "1", "2", "<b>7 de 10</b>"],
+   ["Dice «60 días» o «90 días»", "0", "0", "3", "<b>8 de 10</b>"],
+   ["Dice «envío gratis»", "0", "0", "0", "2 de 10"],
+   ["Dice «comprá / pedí»", "4", "1", "4", "5 de 10"]
+  ]},
+  {"tipo": "callout", "titulo": "El cierre es lo más lejos que estamos, y es lo más barato de corregir", "texto": "<b>7 de 10 winners cierran nombrando la garantía y 8 de 10 dicen el plazo</b> («sesenta días», «noventa días»). Nosotros pasamos de 0 en R36 a 2 en R38 — la curva va en la dirección correcta, pero está en un tercio del winner.<br/><br/>La regla del estudio dice <b>«un solo dato de oferta»</b> para no enumerar plan + envío + garantía + link, y está bien: los winners tampoco enumeran los cuatro. Pero <b>eligen la garantía</b>, y nosotros veníamos eligiendo el link solo. La garantía es lo que responde a la objeción que este público tiene de verdad —«ya gasté plata en cosas que no funcionaron»— y el link no responde nada."},
+  {"tipo": "salto"},
+  {"tipo": "parrafo", "titulo": "CAPA 5 · EL LÉXICO", "texto": "Tres palabras donde nos apartamos del winner <b>a propósito</b>. Vale tenerlas juntas para que la decisión sea consciente cada vez y no por inercia."},
+  {"tipo": "tabla", "titulo": "5.1 · Con qué palabra se nombra el síntoma en el hook", "header": ["", "pitido", "zumbido", "tinnitus", "«el oído»"], "anchos": [40, 26, 26, 26, 26], "filas": [
+   ["R36", "4", "2", "0", "1"],
+   ["R37", "2", "3", "0", "1"],
+   ["R38", "<b>10</b>", "0", "0", "2"],
+   ["WINNERS", "2", "2", "<b>3</b>", "2"]
+  ]},
+  {"tipo": "bullets", "titulo": "5.2 · Las tres divergencias declaradas", "items": [
+   "<b>«tinnitus» en el hook.</b> Tres winners lo usan; nosotros lo prohibimos porque el público mayor no entiende la palabra. Es una apuesta razonada, pero <b>es una apuesta</b>: tres de las diez piezas que más vendieron abren con esa palabra.",
+   "<b>La dosis.</b> Ningún winner la dice; nosotros siempre. Nos cuesta ~8 % del guión.",
+   "<b>El nombre de la marca.</b> Los winners la nombran en 4 de 10 piezas; R37 la nombró en las 10. <b>Nombramos la marca más que los que ganan.</b>"
+  ]},
+  {"tipo": "salto"},
+  {"tipo": "parrafo", "titulo": "CAPA 6 · LA EVOLUCIÓN", "texto": "Las tres tandas son consecutivas —miércoles, jueves, viernes— y se ve trabajar la corrección. Esto es lo que mejoró y lo que no se movió."},
+  {"tipo": "tabla", "titulo": "6.1 · Qué cambió de una tanda a la siguiente", "header": ["", "R36 a R37", "R37 a R38"], "anchos": [40, 52, 52], "filas": [
+   ["Síntoma en los 3 s", "3 a 6 de 10", "6 a <b>9 de 10</b>"],
+   ["La marca en el guión", "0 a 10 de 10", "10 a 7 de 10"],
+   ["El link en el cierre", "0 a 10 de 10", "se sostiene en 10"],
+   ["La garantía", "0 a 1", "1 a 2"],
+   ["Duración", "44,7 a 45,6 s", "45,6 a 46,5 s"],
+   ["Cortes por minuto", "≈8,0 a ≈8,3", "≈8,3 a ≈8,9"]
+  ]},
+  {"tipo": "callout", "titulo": "Lo que las tres tandas corrigieron y lo que ninguna tocó", "texto": "<b>Se corrigió lo que tenía gate.</b> El síntoma en el hook (3 a 6 a 9) y la marca/link en el cierre (0 a 10) son exactamente las dos cosas que se volvieron regla dura y control automático entre esas tandas. La corrección funciona cuando se instrumenta.<br/><br/><b>No se movió nada de lo que no tiene gate.</b> La duración subió 1,8 segundos en tres tandas. Los cortes por minuto, 0,9. Los bloques siguen en 7. <b>Las tres tandas mejoraron el texto y ninguna tocó la forma</b> — y la forma es donde está la distancia grande con el winner."},
+  {"tipo": "salto"},
+  {"tipo": "parrafo", "titulo": "CAPA 7 · QUÉ HACER", "texto": "Seis decisiones, ordenadas de la más barata a la más cara. Ninguna requiere una idea nueva: todas son cambiar un número o mover una regla."},
+  {"tipo": "tabla", "titulo": "7.1 · Las seis decisiones", "header": ["#", "Qué", "Cuesta", "Por qué"], "anchos": [8, 58, 22, 60], "filas": [
+   ["1", "<b>La garantía vuelve al cierre</b>, con su plazo dicho («sesenta días»)", "una línea", "7 de 10 winners la dicen y nosotros 2 de 10. Responde la objeción real del público; el link solo no responde nada"],
+   ["2", "<b>Romper el molde de 7 bloques en 2 o 3 piezas por tanda</b>", "nada", "28 de 30 tienen exactamente 7. La duración la decide la plantilla, no el guión"],
+   ["3", "<b>Una pieza por tanda a 20-25 cortes por minuto</b>", "b-roll", "Nuestro rango entero es 7,7-9,4. Nunca probamos el ritmo alto que sí tienen dos winners"],
+   ["4", "<b>Dos piezas por tanda de 60-70 s</b>", "escribir más", "El winner medio dura 65 s. Nuestra pieza más larga de tres tandas fue 65 s, una sola vez"],
+   ["5", "<b>Probar UNA pieza que diga «tinnitus» en el hook</b>", "una palabra", "Tres winners lo hacen. La prohibición es razonada pero nunca se testeó contra su alternativa"],
+   ["6", "<b>Probar UNA pieza sin la dosis</b>", "quince palabras", "Cero winners la dicen. Libera un 8 % del guión para prueba o mecanismo"]
+  ]},
+  {"tipo": "callout", "titulo": "La lectura de fondo", "texto": "Las tres tandas están <b>muy bien escritas y muy poco variadas</b>. Cada corrección de copy que instrumentamos con un gate se aplicó y funcionó — el hook de R38 ya está al nivel del winner. Pero <b>todo lo que no tiene gate quedó congelado</b>: 7 bloques, 45 segundos, 8 cortes por minuto, tanda tras tanda.<br/><br/>El corpus de winners no dice «hacé esto». Dice algo más útil: <b>los que ganan no se parecen entre sí</b> —van de 52 a 84 segundos y de 6,9 a 29,4 cortes por minuto—, y nosotros sí nos parecemos. La distancia que importa no es contra el winner medio: es contra <b>la dispersión</b> del winner."}
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "medios": [
+  "video",
+  "video",
+  "foto",
+  "foto",
+  "video",
+  "video",
+  "video",
+  "video",
+  "video",
+  "foto",
+  "video",
+  "video"
+ ],
+ "ambiguos": [
+  true,
+  false,
+  false,
+  false,
+  false,
+  true,
+  false,
+  false,
+  false,
+  false,
+  false,
+  true
+ ],
+ "bn": [
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  false,
+  false,
+  false,
+  true,
+  false,
+  false
+ ],
+ "movs": [
+  1.471,
+  2.027,
+  0.148,
+  0.583,
+  1.518,
+  1.297,
+  4.358,
+  4.234,
+  2.271,
+  0.379,
+  3.757,
+  1.273
+ ]
+}

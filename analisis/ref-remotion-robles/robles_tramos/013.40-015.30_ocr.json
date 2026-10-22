@@ -1,0 +1,46 @@
+{
+ "subtitulo": {
+  "hay": true,
+  "y_centro": 0.244,
+  "altura_fija": false,
+  "frac_en_sitio": 0.364,
+  "tramos": [
+   {
+    "t0": 0.0,
+    "t1": 0.02,
+    "y": 0.657
+   },
+   {
+    "t0": 1.85,
+    "t1": 1.88,
+    "y": 0.197
+   },
+   {
+    "t0": 1.85,
+    "t1": 1.88,
+    "y": 0.255
+   },
+   {
+    "t0": 1.85,
+    "t1": 1.88,
+    "y": 0.158
+   },
+   {
+    "t0": 1.85,
+    "t1": 1.88,
+    "y": 0.63
+   }
+  ],
+  "mayusculas": false,
+  "prop_mayusculas": 0.07,
+  "n_carteles": 6,
+  "h_letra": 0.0219
+ },
+ "overlays": [],
+ "texto_de_imagen": [],
+ "_meta": {
+  "dur_s": 1.9,
+  "seg_ocr": 2.4,
+  "fps": 30.0
+ }
+}

@@ -1,0 +1,110 @@
+{
+ "md": "guiones/R43-MIERCOLES/mentra-r43-miercoles-10.md",
+ "out": "C:/Users/user/Downloads/R43-MIERCOLES-guiones.pdf",
+ "titulo": "MENTRA LABS — R43 · MIÉRCOLES",
+ "subtitulo": "Cuarto día del <b>método de explotación</b>: la guía semanal dicta, por creativo, <b>qué winner se calca</b>, <b>a qué público va</b> y <b>con qué hook abre</b>. El miércoles es el día de las <b>cabinas y las autoridades</b>: dos dualcast de cabina (la pantalla del audiómetro, el monitor de la curva), la enfermera de la convergencia, el otorrino del ruido laboral, el pizarrón de la mesita de luz, la pizarra 7=1 sin cara, dos unboxings, el checklist de los tres frascos y la comparativa frasco-audífono. Públicos de 45 a 65+, hombres y mujeres.",
+ "intro_titulo": "Qué se calcó, y qué se declaró",
+ "intro": "<b>La estructura de cada pieza salió de medir SU winner sobre el video</b> (duración, reparto de bloques y, en los dualcast, la ubicación exacta de las participaciones de la voz en off), y desde el 13-08 rige la regla: <b>la estructura sigue a los winners; el texto NO</b> — cada pieza cuenta una historia distinta.<br/><br/><b>Lo declarado del día:</b> el registro marca dos colisiones contra R41 (dualcast-QA en los mismos públicos) — dictadas por la guía, <b>eximidas nombrando «registro»</b> e impresas en cada corrida; y el par c1~c3 (dos cabinas Q&A) va como <b>gemelos declarados</b>, con la enfermera en el medio para que no queden consecutivos.<br/><br/><b>Lo que se les cambió a los winners:</b> la fórmula vieja (rótulos rehechos con los siete activos nuevos), el «se puede revertir» (familia de cura — se refuerza el formato, nunca la promesa), el mecanismo del estrógeno (muerto — va por cortisol y Melisa) y la enumeración síntoma-activo, que la regla de la casa prohíbe calcar. En el c8 los tres frascos son <b>formas de intentarlo</b> (de a uno · los siete sueltos · el gotero), nunca activos. La cantidad de gotas no se dice en ninguna pieza: queda el mecanismo de la vía, con fraseo propio por pieza.",
+ "notas": [
+  [
+   "Las pizarras del día, con dibujos nuevos",
+   "Los dibujos de los winners NO se calcan. El c5 dibuja <b>la mesita de luz llena de frascos que converge en uno</b> (pizarrón verde, tiza cerrada en la palma) y el c6 —faceless, solo la mano que señala, sin útil— <b>los tres caños que entran a un solo tanque</b> en pizarra blanca. Un estado por ítem, los rótulos no se acumulan, y el CTA del faceless va con imagen propia de cambio TOTAL: el resumen de la clase y el gotero DIBUJADO, chiquito, sin ninguna letra."
+  ],
+  [
+   "B-roll pendiente de generar",
+   "Tres piezas: <b>RUEDA1</b> (3D del ciclo que se corta), <b>CEL2</b> (3D células mal alimentadas) y <b>FRA3</b> (frasco en la mesa de luz, close-up). El 3D se busca antes en _EXCLUSIVOS/ con banco.py."
+  ]
+ ],
+ "creativos": [
+  {
+   "n": 1,
+   "publico": "Mujeres 65+ · te dijeron esperable",
+   "formato": "DUALCAST · Q&A · v11 fono en consultorio claro (pantalla del equipo en el escritorio)",
+   "dur": "~67 s · 10 bloques",
+   "subs": "karaoke amarillo",
+   "hook": "El peor consejo que me dieron: que me acostumbre. — Te lo dicen porque a esa edad sería esperable. Y no: hay oídos de ochenta en silencio.",
+   "archivo": "r43-c1_dualcast_cabina-esperable_mujeres65"
+  },
+  {
+   "n": 2,
+   "publico": "Mujeres 45-54 · tres síntomas, un origen",
+   "formato": "TALKING-HEAD · convergencia · v15 enfermera en consultorio",
+   "dur": "~48 s · 7 bloques",
+   "subs": "karaoke amarillo",
+   "hook": "Lo que nadie te dice del zumbido en esta etapa: viene en combo con los sofocos y el mal dormir. Y los tres salen del mismo lugar.",
+   "archivo": "r43-c2_talkinghead_enfermera-convergencia_mujeres45"
+  },
+  {
+   "n": 3,
+   "publico": "Mujeres 55-64 · taparlo lo alimenta",
+   "formato": "DUALCAST · Q&A · v09 doctora en oficina médica de noche, el ventilador de mesa apagado",
+   "dur": "~62 s · 9 bloques",
+   "subs": "karaoke naranja",
+   "hook": "Duermo con el ventilador para tapar el pitido. — Y eso es lo que lo está alimentando: tu oído sube el volumen para escuchar por encima.",
+   "archivo": "r43-c3_dualcast_cabina-curva_mujeres55"
+  },
+  {
+   "n": 4,
+   "publico": "Hombres 65+ · años de ruido, explicación nueva",
+   "formato": "TALKING-HEAD · educacional · v10 otorrino de pie junto a la camilla",
+   "dur": "~53 s · 8 bloques",
+   "subs": "karaoke naranja",
+   "hook": "Trabajaste años con ruido y el pitido llegó recién ahora. No es por lo que creés: el oído venía tapando el desgaste, y se le acabó el repuesto.",
+   "archivo": "r43-c4_talkinghead_otorrino-ruido-laboral_hombres65"
+  },
+  {
+   "n": 5,
+   "publico": "Hombres 55-64 · un frasco por síntoma es un error",
+   "formato": "TALKING-HEAD · demostrativa · v13 pizarrón verde (dibujo: LA DIANA)",
+   "dur": "~52 s · 8 bloques",
+   "subs": "karaoke amarillo",
+   "hook": "Uno para dormir, otro para la memoria, otro para el zumbido: la mesita de luz llena de frascos. Tres gastos para un problema que es uno solo.",
+   "archivo": "r43-c5_talkinghead_pizarron-mesita-frascos_hombres55"
+  },
+  {
+   "n": 6,
+   "publico": "Hombres 45-54 · lo que te falta",
+   "formato": "FACELESS · enumerativa · v18 pizarra blanca (dibujo: LA PLANTA)",
+   "dur": "~55 s · 8 bloques",
+   "subs": "karaoke naranja",
+   "hook": "Si el zumbido no para nunca, el error no es tuyo: te están faltando tres cosas concretas. Y ninguna es fuerza de voluntad.",
+   "archivo": "r43-c6_faceless_pizarra-siete-uno_hombres45"
+  },
+  {
+   "n": 7,
+   "publico": "Mujeres 45-54 · el ruido no me dejaba entrar",
+   "formato": "TALKING-HEAD · mono-tema (insomnio) · v05 unboxing en el dormitorio",
+   "dur": "~42 s · 6 bloques",
+   "subs": "karaoke amarillo",
+   "hook": "Dejé de pelearle al insomnio y ahí dormí: mi problema nunca fue el sueño. Era el pitido, que aparecía justo cuando la casa se callaba.",
+   "archivo": "r43-c7_talkinghead_unboxing-insomnio_mujeres45"
+  },
+  {
+   "n": 8,
+   "publico": "Mujeres 55-64 · lo que ya compraste no toca el pitido",
+   "formato": "TALKING-HEAD · comparativa · checklist · v17 melatonina · magnesio · ginkgo vs. el gotero Mentra",
+   "dur": "~45 s · 7 bloques",
+   "subs": "karaoke naranja",
+   "hook": "Ninguno de estos tres toca el pitido del oído. Están sobre mi mesa porque los compré yo, uno por uno, buscando dormir de noche.",
+   "archivo": "r43-c8_talkinghead_checklist-tres-frascos_mujeres55"
+  },
+  {
+   "n": 9,
+   "publico": "Hombres 55-64 · antes de pagar un audífono",
+   "formato": "TALKING-HEAD · comparativa · v02 en el living, el frasco y el audífono en las manos",
+   "dur": "~46 s · 7 bloques",
+   "subs": "karaoke amarillo",
+   "hook": "Pagué un audífono carísimo sin dar vuelta ni un frasco. Ya en casa, con el aparato puesto, el pitido seguía igualito.",
+   "archivo": "r43-c9_talkinghead_frasco-vs-audifono_hombres55"
+  },
+  {
+   "n": 10,
+   "publico": "Mujeres 45-54 · últimas horas del 3×2",
+   "formato": "TALKING-HEAD · demostrativa · BOF · v08 unboxing en el comedor, los tres frascos",
+   "dur": "~39 s · 6 bloques",
+   "subs": "karaoke naranja",
+   "hook": "Si estás viendo esto, llegás: últimas horas del tres por dos. Es lo único que me bajó el tinnitus en años de andar probando cosas.",
+   "archivo": "r43-c10_talkinghead_unboxing-3x2_mujeres45"
+  }
+ ]
+}

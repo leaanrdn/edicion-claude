@@ -1,0 +1,1105 @@
+{
+ "R68-jj2": {
+  "cortes_R": {
+   "num": 8,
+   "den": 8,
+   "nm": 0,
+   "fallos": []
+  },
+  "cortes_P": {
+   "num": 8,
+   "den": 8,
+   "nm": 0,
+   "fallos": []
+  },
+  "composicion": {
+   "num": 8,
+   "den": 9,
+   "nm": 0,
+   "fallos": [
+    "0.00-0.80: sis=split_v verdad=full"
+   ]
+  },
+  "quien": {
+   "num": 9,
+   "den": 9,
+   "nm": 0,
+   "fallos": []
+  },
+  "costura": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "caja": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "medio": {
+   "num": 8,
+   "den": 8,
+   "nm": 0,
+   "fallos": []
+  },
+  "bn": {
+   "num": 9,
+   "den": 9,
+   "nm": 0,
+   "fallos": []
+  },
+  "tipo": {
+   "num": 8,
+   "den": 9,
+   "nm": 0,
+   "fallos": [
+    "5.10-7.97: sis=pov verdad=manos"
+   ]
+  },
+  "manos_desc": {
+   "num": 0,
+   "den": 1,
+   "nm": 0,
+   "fallos": [
+    "5.10-7.97: palabras clave 0/3 (azul/celes/mader); sis=pov full"
+   ]
+  },
+  "ap_R": {
+   "num": 0,
+   "den": 1,
+   "nm": 0,
+   "fallos": [
+    "apertura real 0.80 desenfoque: el sistema no la ve"
+   ]
+  },
+  "ap_P": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "ap_tipo": {
+   "num": 0,
+   "den": 1,
+   "nm": 0,
+   "fallos": [
+    "apertura 0.80: no detectada"
+   ]
+  },
+  "trans_P": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "trans_R": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "trans_tipo": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "overlays": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "overlays_P": {
+   "num": 0,
+   "den": 3,
+   "nm": 0,
+   "fallos": [
+    "overlay sis 8.00-13.00 circulo: sin overlay de la verdad (mismo tipo, solape)",
+    "overlay sis 23.00-25.00 flecha: sin overlay de la verdad (mismo tipo, solape)",
+    "overlay sis 23.00-25.00 circulo: sin overlay de la verdad (mismo tipo, solape)"
+   ]
+  },
+  "sub_estilo": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "sub_y": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "sub_fija": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "musica": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "estructura": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "formato": {
+   "num": 13,
+   "den": 13,
+   "nm": 0,
+   "fallos": []
+  }
+ },
+ "R68-jj3": {
+  "cortes_R": {
+   "num": 52,
+   "den": 54,
+   "nm": 0,
+   "fallos": [
+    "corte real 22.00: el sistema no lo ve",
+    "corte real 118.70: el sistema no lo ve"
+   ]
+  },
+  "cortes_P": {
+   "num": 52,
+   "den": 55,
+   "nm": 0,
+   "fallos": [
+    "corte sis 4.60: sin corte real +-0,25 s",
+    "corte sis 8.77: sin corte real +-0,25 s",
+    "corte sis 114.57: sin corte real +-0,25 s"
+   ]
+  },
+  "composicion": {
+   "num": 55,
+   "den": 55,
+   "nm": 0,
+   "fallos": []
+  },
+  "quien": {
+   "num": 55,
+   "den": 55,
+   "nm": 0,
+   "fallos": []
+  },
+  "costura": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "caja": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "medio": {
+   "num": 51,
+   "den": 52,
+   "nm": 0,
+   "fallos": [
+    "143.87-144.59: sis=video verdad=animada"
+   ]
+  },
+  "bn": {
+   "num": 55,
+   "den": 55,
+   "nm": 0,
+   "fallos": []
+  },
+  "tipo": {
+   "num": 45,
+   "den": 55,
+   "nm": 0,
+   "fallos": [
+    "3.40-5.60: sis=persona verdad=render_3d",
+    "7.10-9.10: sis=render_3d verdad=ilustracion_2d",
+    "22.00-25.17: sis=render_3d verdad=pov",
+    "25.17-29.23: sis=persona verdad=render_3d",
+    "34.97-36.33: sis=persona verdad=manos",
+    "36.33-37.70: sis=pov verdad=manos",
+    "45.43-48.50: sis=persona verdad=manos",
+    "48.50-51.70: sis=pov verdad=manos",
+    "95.03-97.53: sis=pov verdad=manos",
+    "122.27-124.73: sis=pov verdad=manos"
+   ]
+  },
+  "manos_desc": {
+   "num": 0,
+   "den": 6,
+   "nm": 0,
+   "fallos": [
+    "34.97-36.33: palabras clave 0/3 (goter/oreja/espej); sis=persona_muda full · perfil · no mira a cámara · ho",
+    "36.33-37.70: palabras clave 0/5 (mostr/diade/tipo/auric/rojos); sis=pov full",
+    "45.43-48.50: palabras clave 0/5 (junta/pila/frasc/remed/mesad); sis=persona_muda full · de pie · no mira a cámara · ho",
+    "48.50-51.70: palabras clave 0/2 (tipea/lapto); sis=pov full",
+    "95.03-97.53: palabras clave 0/4 (hojas/ginkg/espin/flor); sis=pov full · hombre",
+    "122.27-124.73: palabras clave 0/3 (tinic/parqu/solea); sis=pov full"
+   ]
+  },
+  "ap_R": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "ap_P": {
+   "num": 0,
+   "den": 8,
+   "nm": 0,
+   "fallos": [
+    "apertura sis 6.60 deslizamiento: no existe en la verdad",
+    "apertura sis 6.60 deslizamiento: no existe en la verdad",
+    "apertura sis 7.27 deslizamiento: no existe en la verdad",
+    "apertura sis 7.27 deslizamiento: no existe en la verdad",
+    "apertura sis 8.77 fundido: no existe en la verdad",
+    "apertura sis 8.77 fundido: no existe en la verdad",
+    "apertura sis 114.57 fundido: no existe en la verdad",
+    "apertura sis 114.57 fundido: no existe en la verdad"
+   ]
+  },
+  "ap_tipo": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "trans_P": {
+   "num": 2,
+   "den": 3,
+   "nm": 0,
+   "fallos": [
+    "trans sis 18.67 disolvencia: no existe en la verdad"
+   ]
+  },
+  "trans_R": {
+   "num": 2,
+   "den": 3,
+   "nm": 0,
+   "fallos": [
+    "trans real 118.70 disolvencia: el sistema no la ve"
+   ]
+  },
+  "trans_tipo": {
+   "num": 2,
+   "den": 3,
+   "nm": 0,
+   "fallos": [
+    "trans 118.70: no detectada"
+   ]
+  },
+  "overlays": {
+   "num": 0,
+   "den": 1,
+   "nm": 0,
+   "fallos": [
+    "4.23-5.60 globo: el sistema no lo ve"
+   ]
+  },
+  "overlays_P": {
+   "num": 0,
+   "den": 4,
+   "nm": 0,
+   "fallos": [
+    "overlay sis 16.00-18.00 circulo: sin overlay de la verdad (mismo tipo, solape)",
+    "overlay sis 91.00-93.00 circulo: sin overlay de la verdad (mismo tipo, solape)",
+    "overlay sis 108.00-110.00 circulo: sin overlay de la verdad (mismo tipo, solape)",
+    "overlay sis 127.00-129.00 circulo: sin overlay de la verdad (mismo tipo, solape)"
+   ]
+  },
+  "sub_estilo": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "sub_y": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "sub_fija": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "musica": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "estructura": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "formato": {
+   "num": 63,
+   "den": 63,
+   "nm": 0,
+   "fallos": []
+  }
+ },
+ "R68-jj4": {
+  "cortes_R": {
+   "num": 13,
+   "den": 13,
+   "nm": 0,
+   "fallos": []
+  },
+  "cortes_P": {
+   "num": 13,
+   "den": 13,
+   "nm": 0,
+   "fallos": []
+  },
+  "composicion": {
+   "num": 14,
+   "den": 14,
+   "nm": 0,
+   "fallos": []
+  },
+  "quien": {
+   "num": 14,
+   "den": 14,
+   "nm": 0,
+   "fallos": []
+  },
+  "costura": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "caja": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "medio": {
+   "num": 12,
+   "den": 12,
+   "nm": 0,
+   "fallos": []
+  },
+  "bn": {
+   "num": 14,
+   "den": 14,
+   "nm": 0,
+   "fallos": []
+  },
+  "tipo": {
+   "num": 12,
+   "den": 14,
+   "nm": 0,
+   "fallos": [
+    "0.00-1.90: sis=persona verdad=render_3d",
+    "21.70-23.80: sis=persona verdad=pov"
+   ]
+  },
+  "manos_desc": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "ap_R": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "ap_P": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "ap_tipo": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "trans_P": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "trans_R": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "trans_tipo": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "overlays": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "overlays_P": {
+   "num": 0,
+   "den": 6,
+   "nm": 0,
+   "fallos": [
+    "overlay sis 0.00-2.00 flecha: sin overlay de la verdad (mismo tipo, solape)",
+    "overlay sis 0.00-2.00 circulo: sin overlay de la verdad (mismo tipo, solape)",
+    "overlay sis 4.00-6.00 circulo: sin overlay de la verdad (mismo tipo, solape)",
+    "overlay sis 8.00-11.00 circulo: sin overlay de la verdad (mismo tipo, solape)",
+    "overlay sis 29.00-31.00 circulo: sin overlay de la verdad (mismo tipo, solape)",
+    "overlay sis 35.00-38.00 flecha: sin overlay de la verdad (mismo tipo, solape)"
+   ]
+  },
+  "sub_estilo": {
+   "num": 0,
+   "den": 1,
+   "nm": 0,
+   "fallos": [
+    "subtitulo: sis=blanco_contorno_sin_caja verdad=mayus_caja_color_por_palabra"
+   ]
+  },
+  "sub_y": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "sub_fija": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "musica": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "estructura": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "formato": {
+   "num": 20,
+   "den": 20,
+   "nm": 0,
+   "fallos": []
+  }
+ },
+ "R68-jj5": {
+  "cortes_R": {
+   "num": 5,
+   "den": 5,
+   "nm": 0,
+   "fallos": []
+  },
+  "cortes_P": {
+   "num": 5,
+   "den": 5,
+   "nm": 0,
+   "fallos": []
+  },
+  "composicion": {
+   "num": 5,
+   "den": 6,
+   "nm": 0,
+   "fallos": [
+    "1.97-2.50: sis=full verdad=pip"
+   ]
+  },
+  "quien": {
+   "num": 6,
+   "den": 6,
+   "nm": 0,
+   "fallos": []
+  },
+  "costura": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "caja": {
+   "num": 4,
+   "den": 5,
+   "nm": 1,
+   "fallos": [
+    "1.97-2.50: no medido"
+   ]
+  },
+  "medio": {
+   "num": 6,
+   "den": 6,
+   "nm": 0,
+   "fallos": []
+  },
+  "bn": {
+   "num": 6,
+   "den": 6,
+   "nm": 0,
+   "fallos": []
+  },
+  "tipo": {
+   "num": 5,
+   "den": 6,
+   "nm": 0,
+   "fallos": [
+    "1.97-2.50: sis=persona verdad=render_3d"
+   ]
+  },
+  "manos_desc": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "ap_R": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "ap_P": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "ap_tipo": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "trans_P": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "trans_R": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "trans_tipo": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "overlays": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "overlays_P": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "sub_estilo": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "sub_y": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "sub_fija": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "musica": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "estructura": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "formato": {
+   "num": 6,
+   "den": 6,
+   "nm": 0,
+   "fallos": []
+  }
+ },
+ "R68-jj6": {
+  "cortes_R": {
+   "num": 15,
+   "den": 15,
+   "nm": 0,
+   "fallos": []
+  },
+  "cortes_P": {
+   "num": 15,
+   "den": 15,
+   "nm": 0,
+   "fallos": []
+  },
+  "composicion": {
+   "num": 16,
+   "den": 16,
+   "nm": 0,
+   "fallos": []
+  },
+  "quien": {
+   "num": 16,
+   "den": 16,
+   "nm": 0,
+   "fallos": []
+  },
+  "costura": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "caja": {
+   "num": 4,
+   "den": 4,
+   "nm": 0,
+   "fallos": []
+  },
+  "medio": {
+   "num": 13,
+   "den": 13,
+   "nm": 0,
+   "fallos": []
+  },
+  "bn": {
+   "num": 16,
+   "den": 16,
+   "nm": 0,
+   "fallos": []
+  },
+  "tipo": {
+   "num": 16,
+   "den": 16,
+   "nm": 0,
+   "fallos": []
+  },
+  "manos_desc": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "ap_R": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "ap_P": {
+   "num": 1,
+   "den": 5,
+   "nm": 0,
+   "fallos": [
+    "apertura sis 4.57 fundido: no existe en la verdad",
+    "apertura sis 4.57 fundido: no existe en la verdad",
+    "apertura sis 14.10 fundido: no existe en la verdad",
+    "apertura sis 14.10 fundido: no existe en la verdad"
+   ]
+  },
+  "ap_tipo": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "trans_P": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "trans_R": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "trans_tipo": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "overlays": {
+   "num": 2,
+   "den": 2,
+   "nm": 0,
+   "fallos": []
+  },
+  "overlays_P": {
+   "num": 2,
+   "den": 3,
+   "nm": 0,
+   "fallos": [
+    "overlay sis 2.00-6.00 circulo: sin overlay de la verdad (mismo tipo, solape)"
+   ]
+  },
+  "sub_estilo": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "sub_y": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "sub_fija": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "musica": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "estructura": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "formato": {
+   "num": 21,
+   "den": 21,
+   "nm": 0,
+   "fallos": []
+  }
+ },
+ "R68-jj7": {
+  "cortes_R": {
+   "num": 6,
+   "den": 6,
+   "nm": 0,
+   "fallos": []
+  },
+  "cortes_P": {
+   "num": 6,
+   "den": 8,
+   "nm": 0,
+   "fallos": [
+    "corte sis 2.00: sin corte real +-0,25 s",
+    "corte sis 26.37: sin corte real +-0,25 s"
+   ]
+  },
+  "composicion": {
+   "num": 6,
+   "den": 7,
+   "nm": 0,
+   "fallos": [
+    "4.80-7.97: sis=full verdad=split_h"
+   ]
+  },
+  "quien": {
+   "num": 7,
+   "den": 7,
+   "nm": 0,
+   "fallos": []
+  },
+  "costura": {
+   "num": 0,
+   "den": 1,
+   "nm": 1,
+   "fallos": [
+    "4.80-7.97: no medido"
+   ]
+  },
+  "caja": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "medio": {
+   "num": 7,
+   "den": 7,
+   "nm": 0,
+   "fallos": []
+  },
+  "bn": {
+   "num": 7,
+   "den": 7,
+   "nm": 0,
+   "fallos": []
+  },
+  "tipo": {
+   "num": 6,
+   "den": 7,
+   "nm": 0,
+   "fallos": [
+    "22.43-30.14: sis=render_3d verdad=placa"
+   ]
+  },
+  "manos_desc": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "ap_R": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "ap_P": {
+   "num": 0,
+   "den": 4,
+   "nm": 0,
+   "fallos": [
+    "apertura sis 2.00 fundido: no existe en la verdad",
+    "apertura sis 2.00 fundido: no existe en la verdad",
+    "apertura sis 26.37 fundido: no existe en la verdad",
+    "apertura sis 26.37 fundido: no existe en la verdad"
+   ]
+  },
+  "ap_tipo": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "trans_P": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "trans_R": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "trans_tipo": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "overlays": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "overlays_P": {
+   "num": 0,
+   "den": 2,
+   "nm": 0,
+   "fallos": [
+    "overlay sis 0.00-2.00 circulo: sin overlay de la verdad (mismo tipo, solape)",
+    "overlay sis 28.00-30.00 circulo: sin overlay de la verdad (mismo tipo, solape)"
+   ]
+  },
+  "sub_estilo": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "sub_y": {
+   "num": 0,
+   "den": 0,
+   "nm": 0,
+   "fallos": []
+  },
+  "sub_fija": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "musica": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "estructura": {
+   "num": 1,
+   "den": 1,
+   "nm": 0,
+   "fallos": []
+  },
+  "formato": {
+   "num": 11,
+   "den": 11,
+   "nm": 0,
+   "fallos": []
+  }
+ },
+ "TOTAL": {
+  "cortes_R": {
+   "num": 99,
+   "den": 101,
+   "nm": 0
+  },
+  "cortes_P": {
+   "num": 99,
+   "den": 104,
+   "nm": 0
+  },
+  "composicion": {
+   "num": 104,
+   "den": 107,
+   "nm": 0
+  },
+  "quien": {
+   "num": 107,
+   "den": 107,
+   "nm": 0
+  },
+  "costura": {
+   "num": 1,
+   "den": 2,
+   "nm": 1
+  },
+  "caja": {
+   "num": 8,
+   "den": 9,
+   "nm": 1
+  },
+  "medio": {
+   "num": 97,
+   "den": 98,
+   "nm": 0
+  },
+  "bn": {
+   "num": 107,
+   "den": 107,
+   "nm": 0
+  },
+  "tipo": {
+   "num": 92,
+   "den": 107,
+   "nm": 0
+  },
+  "manos_desc": {
+   "num": 0,
+   "den": 7,
+   "nm": 0
+  },
+  "ap_R": {
+   "num": 1,
+   "den": 2,
+   "nm": 0
+  },
+  "ap_P": {
+   "num": 1,
+   "den": 17,
+   "nm": 0
+  },
+  "ap_tipo": {
+   "num": 1,
+   "den": 2,
+   "nm": 0
+  },
+  "trans_P": {
+   "num": 4,
+   "den": 5,
+   "nm": 0
+  },
+  "trans_R": {
+   "num": 4,
+   "den": 5,
+   "nm": 0
+  },
+  "trans_tipo": {
+   "num": 4,
+   "den": 5,
+   "nm": 0
+  },
+  "overlays": {
+   "num": 2,
+   "den": 3,
+   "nm": 0
+  },
+  "overlays_P": {
+   "num": 2,
+   "den": 18,
+   "nm": 0
+  },
+  "sub_estilo": {
+   "num": 5,
+   "den": 6,
+   "nm": 0
+  },
+  "sub_y": {
+   "num": 5,
+   "den": 5,
+   "nm": 0
+  },
+  "sub_fija": {
+   "num": 6,
+   "den": 6,
+   "nm": 0
+  },
+  "musica": {
+   "num": 6,
+   "den": 6,
+   "nm": 0
+  },
+  "estructura": {
+   "num": 6,
+   "den": 6,
+   "nm": 0
+  },
+  "formato": {
+   "num": 134,
+   "den": 134,
+   "nm": 0
+  }
+ }
+}

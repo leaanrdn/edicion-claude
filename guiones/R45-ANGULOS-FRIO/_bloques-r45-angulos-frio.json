@@ -1,0 +1,456 @@
+{
+ "notas": [
+  "R45 · 100 % frío inconsciente · 4 AUTORIDAD · 4 EGC · 2 OTRO. ⛔ EL GUIÓN VA EDUCACIONAL DIRECTO (17-08): el mecanismo se dice como es —sangre, nutrientes, circulación—, sin analogías ni preámbulos («la buena noticia es que…», «esto es lo que nadie dice…»). El molde es el reel de 247 mil (definir → normalizar → causa → sí se puede trabajar), NO el arco Lalanne. ⭐ Los HOOKS salen del BANCO VIRAL: el ángulo de Gonza da el tema, el banco da la construcción (constr. 80·07·05·78·69·23·86·41, ninguna repetida). Sin winner por slot → qa_calco no aplica. Los 4 EGC son 4 PERSONAS DISTINTAS de la empresa. Las 4 autoridades van en espacios distintos: consultorio (c1) · sala de estudios (c2) · sala de espera (c4) · junto a la camilla (c6)."
+ ],
+ "creativos": {
+  "1": {
+   "titulo": "1 · Fonoaudióloga 45 · consultorio, fondo desenfocado (frío inconsciente · grillos ⭐)",
+   "genero": "FEMALE",
+   "edad": 45,
+   "nota": "El molde del reel de 247 mil: definir → normalizar → causa → sí se puede trabajar. ⚠ El cierre va SIN `no blur.` a propósito: el fondo desenfocado es lo que se pide, y dejar las dos cosas en el mismo prompt es darle al motor una instrucción y su contraria. El desenfoque se declara SOLO sobre el fondo — la cara va nítida. ⚠ PIEZA FILMADA Y ENTREGADA (17-08): si se regenera esta imagen hay que rehacer los 7 clips.",
+   "imagen": "Fono 45 sentada, fondo de consultorio desenfocado",
+   "prompt": "ugc, iphone shot. Mujer argentina de 45 años, pelo castaño suelto, guardapolvo celeste sobre remera lisa, sentada frente a cámara en un consultorio, torso hacia cámara y mirando a cámara. El fondo del consultorio va desenfocado; ella queda nítida. luz de consultorio pareja y clara. no text. no ui."
+  },
+  "2": {
+   "titulo": "2 · Otorrino 62 · sala de estudios (grillos pero oís perfecto)",
+   "genero": "MALE",
+   "edad": 62,
+   "nota": "Desactiva la objeción que hace que este público nunca se sienta aludido: «yo oigo bien». El audiómetro va NOMBRADO al lado, no descrito — nombrar un objeto es pedirlo, y si compite se lleva el cuadro. ⚠ Sale del consultorio el 17-08: ese espacio pasó al c1, y dos autoridades en el mismo lugar son un par gemelo.",
+   "imagen": "Otorrino 62 en la sala de estudios, junto al audiómetro",
+   "prompt": "ugc, iphone shot. Hombre argentino de 62 años, pelo canoso corto, guardapolvo blanco sobre camisa celeste, sentado junto al audiómetro en la sala de estudios de una clínica, torso hacia cámara y mirando a cámara. luz pareja y clara. no text. no ui. no blur."
+  },
+  "3": {
+   "titulo": "3 · FACELESS pizarra · EL GRILLO QUE NO ESTÁ",
+   "genero": "FEMALE",
+   "edad": 47,
+   "nota": "FACELESS: nadie en cuadro salvo la mano, y la mano va SIN ÚTIL — sólo el dedo señalando (sin nada con qué escribir, el motor no puede escribir). Color estratégico: ROJO el problema, VERDE lo resuelto, negro la estructura. El CTA lleva imagen propia con el gotero DIBUJADO, chiquito y sin ninguna letra en la etiqueta.",
+   "imagenes": [
+    [
+     "Grillo 1 · la oreja y el grillo que no está",
+     "madre",
+     "Plano frontal cerrado de una pizarra blanca de pared, ocupando todo el cuadro. En la pizarra hay un DIBUJO grande a marcador negro: una oreja humana de perfil, de trazo simple, ocupando el centro. Adentro de la oreja, dibujado con MARCADOR ROJO, un grillo chiquito. Afuera de la oreja, alrededor, nada. Un solo rótulo escrito a mano arriba, en marcador negro: NO HAY NINGUNO. Entra en cuadro, desde el borde inferior derecho, SOLO una mano de mujer con el dedo señalando, sin nada en la mano. Sin renglones de texto. NADIE EN CUADRO salvo la mano. plano cerrado frontal de la pizarra llenando el cuadro, cámara perpendicular. Los rótulos van SIN comillas angulares, sin reemplazar ninguna palabra por un sinónimo, y nunca escribir riego, tinnitus, curar ni revertir. texto solo en español, nunca traducir al inglés. luz pareja. no ui. no blur."
+    ],
+    [
+     "Grillo 2 · el sonido no entra",
+     "derivada ← Grillo 1 (cambio MÍNIMO)",
+     "Sobre Grillo 1: la misma pizarra, mismo encuadre, misma luz, misma mano señalando. EL DIBUJO EXISTENTE NO SE REDIBUJA NI SE MUEVE: la oreja negra y el grillo rojo quedan idénticos, y el rótulo de arriba tampoco cambia. Se suma SOLO esto: una flecha negra que viene de afuera hacia la oreja y termina TACHADA con una cruz de MARCADOR ROJO. Nada nuevo escrito. Los rótulos van SIN comillas angulares, sin sinónimos, y nunca escribir riego, tinnitus, curar ni revertir. texto solo en español, nunca traducir al inglés. no ui. no blur."
+    ],
+    [
+     "Grillo 3 · las venitas finitas",
+     "derivada ← Grillo 2 (cambio TOTAL del contenido)",
+     "LA PIZARRA ES LA MISMA — mismo marco, mismo encuadre, misma luz, misma mano de mujer con el dedo señalando desde el borde inferior derecho — pero EL CONTENIDO CAMBIÓ ENTERO: se borró todo lo anterior. Ahora hay un DIBUJO grande a marcador negro de un corte del oído interno con tres venitas muy finas que llegan hasta él, y las tres están dibujadas ADELGAZADAS y en MARCADOR ROJO en el tramo final. Un solo rótulo arriba, en marcador negro: MÁS FINAS QUE UN PELO. Sin renglones de texto. NADIE EN CUADRO salvo la mano. plano cerrado frontal de la pizarra llenando el cuadro, cámara perpendicular. Los rótulos van SIN comillas angulares, sin sinónimos, y nunca escribir riego, tinnitus, curar ni revertir. texto solo en español, nunca traducir al inglés. no ui. no blur."
+    ],
+    [
+     "Grillo 4 · vuelve a pasar",
+     "derivada ← Grillo 3 (cambio MÍNIMO)",
+     "Sobre Grillo 3: la misma pizarra, mismo encuadre, misma luz, misma mano señalando. EL DIBUJO EXISTENTE NO SE REDIBUJA NI SE MUEVE: el corte del oído y las tres venitas quedan en el mismo lugar. Se suma SOLO esto: las tres venitas, en su tramo final, ahora están repasadas con MARCADOR VERDE y más gruesas, y el rojo desapareció de ellas. Nada nuevo escrito. Los rótulos van SIN comillas angulares, sin sinónimos, y nunca escribir riego, tinnitus, curar ni revertir. texto solo en español, nunca traducir al inglés. no ui. no blur."
+    ],
+    [
+     "Grillo 5 · el resumen de la clase",
+     "derivada ← Grillo 4 (cambio TOTAL del contenido)",
+     "LA PIZARRA ES LA MISMA — mismo marco, mismo encuadre, misma luz, misma mano de mujer con el dedo señalando desde el borde inferior derecho — pero EL CONTENIDO CAMBIÓ ENTERO: se borró todo. Queda un solo dibujo de conclusión a marcador negro: la oreja de perfil, ahora SIN el grillo adentro, y al costado, chiquito y dibujado con el mismo trazo de marcador, un frasco de gotero visto de frente, con la etiqueta EN BLANCO y SIN NINGUNA LETRA. Una flecha VERDE corta va del frasco a la oreja. Un solo rótulo arriba, en marcador VERDE: SE TRABAJA. Nada señala al frasco. Sin renglones de texto. NADIE EN CUADRO salvo la mano. plano cerrado frontal de la pizarra llenando el cuadro, cámara perpendicular. Los rótulos van SIN comillas angulares, sin sinónimos, y nunca escribir riego, tinnitus, curar ni revertir. texto solo en español, nunca traducir al inglés. no ui. no blur."
+    ]
+   ],
+   "mapa": {
+    "HOOK": 0,
+    "QUÉ ES": 1,
+    "POR QUÉ SUENA ASÍ": 1,
+    "DE DÓNDE VIENE": 2,
+    "SE TRABAJA": 3,
+    "EL GOTERO": 3,
+    "CIERRE · OFERTA": 4
+   }
+  },
+  "4": {
+   "titulo": "4 · Fonoaudióloga 58 · sala de espera, la maqueta del oído (una de cada diez)",
+   "genero": "FEMALE",
+   "edad": 58,
+   "nota": "El dato de prevalencia como puerta — lo mismo que hace el reel de 247 mil. Abre diciendo «tinnitus» (regla 17-08: en el hook vale). La maqueta va en la MANO porque es chica: nombrarla al lado la haría competir y saldría diminuta.",
+   "imagen": "Fono 58 en la sala de espera, la maqueta en la mano",
+   "prompt": "ugc, iphone shot. Mujer argentina de 58 años, pelo canoso corto, guardapolvo blanco, sentada en la sala de espera de un consultorio con una maqueta anatómica del oído en la mano, torso hacia cámara y mirando a cámara. luz de sala de espera pareja y cálida. no text. no ui. no blur."
+  },
+  "5": {
+   "titulo": "5 · EGC · EL DUEÑO, 45 · el depósito",
+   "genero": "MALE",
+   "edad": 45,
+   "nota": "EGC = la marca poniendo la cara. Puede decir POR QUÉ EXISTE el producto, que ningún avatar de paciente ni autoridad prestada puede decir con la misma legitimidad. ⚠ FONDO: depósito con cajas del producto. NO se muestra planta ni fábrica salvo que sea la REAL (auditoría 09-08: un galpón ajeno es fabricar evidencia).",
+   "imagen": "El dueño, 45, en el depósito con las cajas",
+   "prompt": "ugc, iphone shot. Hombre argentino de 45 años, barba corta, camisa de trabajo azul arremangada, de pie en un depósito entre estanterías con cajas de cartón cerradas, torso hacia cámara y mirando a cámara. luz de depósito pareja y fría. no text. no ui. no blur."
+  },
+  "6": {
+   "titulo": "6 · Médica clínica 50 · junto a la camilla (no son los nervios)",
+   "genero": "FEMALE",
+   "edad": 50,
+   "nota": "Desactiva la atribución equivocada, que es lo que hace que este público NUNCA busque nada. Espacio propio: junto a la camilla, para no repetir el consultorio del c2 (regla de autoridades en espacios distintos, 15-08).",
+   "imagen": "Clínica 50 junto a la camilla",
+   "prompt": "ugc, iphone shot. Mujer argentina de 50 años, pelo oscuro recogido, ambo verde de médica con el estetoscopio al cuello, de pie junto a la camilla de un consultorio, torso hacia cámara y mirando a cámara. luz de consultorio pareja y clara. no text. no ui. no blur."
+  },
+  "7": {
+   "titulo": "7 · EGC · LA QUE FRACCIONA, 38 · la mesada",
+   "genero": "FEMALE",
+   "edad": 38,
+   "nota": "Pieza de COMENTARIO: el hook nombra el mensaje de la clienta en la primera oración (regla 17-08). Comentario real de Luisa: «estos ruidos feos que empezó en noviembre del 2025». Le habla al que le arrancó hace poco — el momento de más motivación del mercado. La urgencia va contra la resignación, nunca contra el reloj.",
+   "imagen": "La que fracciona, 38, en la mesada",
+   "prompt": "ugc, iphone shot. Mujer argentina de 38 años, cofia y guardapolvo blanco, de pie en la mesada de acero de un laboratorio pequeño con frascos de gotero Mentra alineados delante, torso hacia cámara y mirando a cámara. luz de laboratorio pareja y clara. no text. no ui. no blur.",
+   "comentario": "Captura de pantalla de un comentario de Instagram, sola sobre fondo blanco, con el avatar circular de una mujer mayor a la izquierda, el nombre de usuario en gris y el texto del comentario en negro: estos ruidos feos que empezo en noviembre del 2025. Debajo, la hora y la palabra Responder en gris chico, y un corazón de me gusta a la derecha. El texto va EXACTAMENTE como está escrito, sin corregir la falta de acentos y sin reemplazar ninguna palabra por un sinónimo. texto solo en español, nunca traducir al inglés. plano cerrado de la captura llenando el cuadro. Nadie en cuadro. no ui. no blur."
+  },
+  "8": {
+   "titulo": "8 · DUALCAST · Mujer 52 · dormitorio de día (aparece cuando todo se calla)",
+   "genero": "FEMALE",
+   "edad": 52,
+   "nota": "La VO es EL PACIENTE, no el que sabe: pregunta en primera persona, nunca «tenés». VO hombre (mixto obligatorio). Dos bloques sin VO — [LO QUE HICE] y el CIERRE, que cierra ella sola. El ventilador está en cuadro desde el frame 0 porque el guión lo nombra dos veces.",
+   "imagen": "Mujer 52 en el dormitorio de día, el ventilador al lado",
+   "prompt": "ugc, iphone shot. Mujer argentina de 52 años, pelo castaño suelto, remera de dormir lisa, sentada en el borde de la cama en un dormitorio de día junto a un ventilador de pie apagado, torso hacia cámara y mirando a cámara. luz de mañana pareja. no text. no ui. no blur.",
+   "vo": {
+    "genero": "hombre",
+    "edad": 55
+   },
+   "escena": {
+    "HOOK": "La VO (él, nunca en cámara) pregunta desde su propia experiencia; ella responde a cámara.",
+    "LO QUE HICE": "Ella sola, sin pregunta — elabora lo anterior.",
+    "CIERRE · OFERTA": "Ella sola (la VO no vuelve a hablar)."
+   }
+  },
+  "9": {
+   "titulo": "9 · EGC · EL QUE RESPONDE LOS MENSAJES, 40 · el escritorio",
+   "genero": "MALE",
+   "edad": 40,
+   "nota": "Pieza de COMENTARIO: el hook abre con «me escriben por el zumbido» (regla 17-08). La card del mensaje se PEGA EN EDICIÓN sobre el hook (pegar_comentario.py, detecta la cara), nunca se promptea. El frasco va nombrado al lado.",
+   "imagen": "El que responde los mensajes, 40, en el escritorio",
+   "prompt": "ugc, iphone shot. Hombre argentino de 40 años, pelo corto oscuro, remera lisa gris, sentado a un escritorio con un frasco de gotero Mentra al lado, torso hacia cámara y mirando a cámara. luz de escritorio pareja y cálida. no text. no ui. no blur."
+  },
+  "10": {
+   "titulo": "10 · EGC · LA SOCIA FUNDADORA, 50 · la oficina (te acostumbraste)",
+   "genero": "FEMALE",
+   "edad": 50,
+   "nota": "EGC EMOCIONAL: es la única pieza no educacional de la tanda. La marca poniendo la cara para decirle al que lleva veinte años que no tenía que acostumbrarse — sin culparlo y sin prometer cura. ⚠ La oficina NO es el depósito del c5: distinta persona, distinto espacio, para que no queden gemelos. ⚠ La ENUMERACIÓN del bloque 2 son SITUACIONES, nunca activos (regla 7/7). ⚠ Ninguna escena de noche.",
+   "imagen": "La socia fundadora, 50, en la oficina de la marca",
+   "prompt": "ugc, iphone shot. Mujer argentina de 50 años, pelo castaño recogido, blusa lisa, sentada en la oficina de la marca con estanterías de cajas del producto detrás, torso hacia cámara y mirando a cámara. luz de oficina pareja y clara. no text. no ui. no blur."
+  }
+ },
+ "notas_final": [
+  "El c10 (EGC · aclaración de dosis) tiene su propio doc: guiones/EGC-ACLARACION-DOSIS/. Subtítulos: las diez en karaoke de coloreo alternando amarillo puro (&H00FFFF) y naranja (&H003CFF)."
+ ],
+ "broll": [
+  {
+   "id": "COC1",
+   "estilo": "3D GOLDEN",
+   "titulo": "la cóclea que manda la señal",
+   "para": "c1 [DE DÓNDE SALE]",
+   "nanobanana": "render 3d cinematográfico: un corte de la cóclea del oído interno iluminado en dorado sobre fondo en penumbra, apoyado al centro del cuadro, con un punto diminuto del extremo apagado y gris. plano cercano de la cóclea llenando el cuadro. Nadie en cuadro. Sin texto. no ui. no blur.",
+   "veo": "Órbita lenta alrededor de la cóclea mientras el punto gris parpadea. Sin audio."
+  },
+  {
+   "id": "SUB1",
+   "estilo": "3D GOLDEN",
+   "titulo": "la gota bajo la lengua",
+   "para": "c1 [EL GOTERO]",
+   "nanobanana": "render 3d cinematográfico: un corte anatómico de la zona sublingual en dorado sobre fondo en penumbra, con una gota rosa apoyada bajo la lengua y filamentos dorados que la absorben hacia los capilares. plano macro de la gota. Nadie en cuadro. Sin texto. no ui. no blur.",
+   "veo": "Push-in lento sobre la gota mientras los filamentos dorados la absorben. Sin audio."
+  },
+  {
+   "id": "AUD2",
+   "estilo": "3D GOLDEN",
+   "titulo": "la curva de audiometría plana",
+   "para": "c2 [POR ESO NO APARECE]",
+   "nanobanana": "render 3d cinematográfico: una curva de audiometría tridimensional en dorado flotando sobre fondo en penumbra, trazada plana y pareja de punta a punta, sin picos ni caídas. plano cerrado de la curva completa. Nadie en cuadro. Sin texto. no ui. no blur.",
+   "veo": "Travelling lateral lento a lo largo de la curva. Sin audio."
+  },
+  {
+   "id": "ORE2",
+   "estilo": "3D GOLDEN",
+   "titulo": "la onda que se detiene a mitad de camino",
+   "para": "c2 [NO ES SORDERA]",
+   "nanobanana": "render 3d cinematográfico: un corte del oído completo en dorado sobre fondo en penumbra, con una onda azul que entra por el canal y se detiene a mitad de camino, y un punto rojo latiendo mucho más adentro, sin conexión entre los dos. plano cerrado del corte. Nadie en cuadro. Sin texto. no ui. no blur.",
+   "veo": "Push-in lento desde el canal hacia el punto rojo, que late dos veces. Sin audio."
+  },
+  {
+   "id": "CAP2",
+   "estilo": "3D GOLDEN",
+   "titulo": "los capilares que se abren",
+   "para": "c2 [QUÉ RESPONDE]",
+   "nanobanana": "render 3d cinematográfico: un manojo de capilares del oído interno en dorado sobre fondo en penumbra, muy finos y contraídos, que se ensanchan y dejan pasar partículas brillantes. plano macro de los capilares. Nadie en cuadro. Sin texto. no ui. no blur.",
+   "veo": "Push-in muy lento mientras los capilares se ensanchan y las partículas avanzan. Sin audio."
+  },
+  {
+   "id": "DIE4",
+   "estilo": "3D GOLDEN",
+   "titulo": "uno de cada diez",
+   "para": "c4 [LA CUENTA]",
+   "nanobanana": "render 3d cinematográfico: diez siluetas humanas tridimensionales iguales, paradas en fila sobre fondo en penumbra, todas en gris apagado salvo una encendida en dorado. plano general cerrado de la fila completa. Nadie en cuadro. Sin texto. no ui. no blur.",
+   "veo": "Travelling lateral lento a lo largo de la fila hasta llegar a la dorada, que pulsa. Sin audio."
+  },
+  {
+   "id": "SEC4",
+   "estilo": "3D GOLDEN",
+   "titulo": "el sector que dejó de recibir",
+   "para": "c4 [NO ES NORMAL]",
+   "nanobanana": "render 3d cinematográfico: un corte del oído interno en dorado sobre fondo en penumbra, con una zona diminuta apagada en gris y el resto encendido. plano macro de la zona apagada. Nadie en cuadro. Sin texto. no ui. no blur.",
+   "veo": "Push-in muy lento sobre la zona apagada. Sin audio."
+  },
+  {
+   "id": "REC4",
+   "estilo": "3D GOLDEN",
+   "titulo": "el sector que vuelve a encenderse",
+   "para": "c4 [SE PUEDE]",
+   "nanobanana": "render 3d cinematográfico: el mismo corte del oído interno en dorado sobre fondo en penumbra, ahora con la zona antes apagada recuperando el brillo dorado desde el borde. plano macro de la zona. Nadie en cuadro. Sin texto. no ui. no blur.",
+   "veo": "Push-in muy lento mientras el brillo dorado avanza sobre la zona. Sin audio."
+  },
+  {
+   "id": "NER6",
+   "estilo": "3D GOLDEN",
+   "titulo": "el estrés sube el volumen, no es el origen",
+   "para": "c6 [LO QUE SE CREE]",
+   "nanobanana": "render 3d cinematográfico: un corte del oído interno en dorado sobre fondo en penumbra con un punto rojo latiendo, y alrededor una nube gris difusa que lo envuelve y lo hace latir más fuerte sin tocarlo. plano cerrado del punto rojo. Nadie en cuadro. Sin texto. no ui. no blur.",
+   "veo": "Push-in lento mientras la nube gris envuelve el punto y este late más fuerte. Sin audio."
+  },
+  {
+   "id": "CIR6",
+   "estilo": "3D GOLDEN",
+   "titulo": "el vaso estrechado",
+   "para": "c6 [LO QUE ES]",
+   "nanobanana": "render 3d cinematográfico: un vaso sanguíneo diminuto del oído interno en dorado sobre fondo en penumbra, estrechado en un tramo, con partículas brillantes que se acumulan antes del estrechamiento. plano macro del tramo estrecho. Nadie en cuadro. Sin texto. no ui. no blur.",
+   "veo": "Push-in muy lento sobre el tramo estrecho mientras las partículas se acumulan. Sin audio."
+  },
+  {
+   "id": "REP6",
+   "estilo": "3D GOLDEN",
+   "titulo": "las partículas que atraviesan",
+   "para": "c6 [QUÉ SÍ AYUDA]",
+   "nanobanana": "render 3d cinematográfico: el mismo vaso sanguíneo del oído interno en dorado sobre fondo en penumbra, ahora abierto, con las partículas brillantes pasando en fila y depositándose del otro lado. plano macro del tramo. Nadie en cuadro. Sin texto. no ui. no blur.",
+   "veo": "Travelling lento siguiendo a las partículas que atraviesan. Sin audio."
+  },
+  {
+   "id": "VEN9",
+   "estilo": "3D GOLDEN",
+   "titulo": "las venitas más finas que un pelo",
+   "para": "c9 [DÓNDE]",
+   "nanobanana": "render 3d cinematográfico: un manojo de vasos sanguíneos extremadamente finos que llegan al oído interno, en dorado sobre fondo en penumbra, con un pelo humano al lado para dar la escala. plano macro del manojo. Nadie en cuadro. Sin texto. no ui. no blur.",
+   "veo": "Push-in muy lento sobre el manojo. Sin audio."
+  },
+  {
+   "id": "AUD9",
+   "estilo": "3D GOLDEN",
+   "titulo": "el audífono que amplifica lo de afuera",
+   "para": "c9 [POR QUÉ FALLA LO OTRO]",
+   "nanobanana": "render 3d cinematográfico: un audífono retroauricular tridimensional en dorado flotando sobre fondo en penumbra, con ondas azules que entran en él desde afuera y se detienen, sin llegar a la oreja dorada de atrás. plano cerrado del audífono. Nadie en cuadro. Sin texto. no ui. no blur.",
+   "veo": "Órbita lenta alrededor del audífono mientras las ondas azules se detienen. Sin audio."
+  },
+  {
+   "id": "SEN3",
+   "estilo": "3D GOLDEN",
+   "titulo": "la señal continua, sin subir ni bajar",
+   "para": "c3 [POR QUÉ SUENA ASÍ]",
+   "nanobanana": "render 3d cinematográfico: una línea de onda sonora tridimensional en dorado flotando sobre fondo en penumbra, perfectamente pareja y continua de punta a punta, sin picos ni valles. plano cerrado de la línea completa. Nadie en cuadro. Sin texto. no ui. no blur.",
+   "veo": "Travelling lateral lento a lo largo de la línea pareja. Sin audio."
+  },
+  {
+   "id": "NOC1",
+   "estilo": "3D GOLDEN",
+   "titulo": "el ruido que queda solo en el silencio",
+   "para": "c1 [HOOK]",
+   "nanobanana": "render 3d cinematográfico, penumbra y dorado: una oreja humana tridimensional en dorado sobre fondo en penumbra, con una sola onda sonora dorada saliendo de su interior y expandiéndose en el vacío, sin ninguna otra fuente de sonido alrededor. La oreja apoyada al centro del cuadro. plano cerrado de la oreja. Nadie en cuadro. Sin texto. no ui. no blur.",
+   "veo": "Push-in muy lento hacia la oreja mientras la onda dorada pulsa una vez. Sin audio."
+  },
+  {
+   "id": "DEP5",
+   "estilo": "3D DIGITAL",
+   "titulo": "mucha gente con el mismo punto encendido",
+   "para": "c5 [POR ESO ESTAMOS]",
+   "nanobanana": "render 3d digital, limpio y legible sobre fondo neutro oscuro: una multitud de siluetas humanas tridimensionales iguales paradas, en gris apagado, con un punto rojo encendido a la altura del oído en muchas de ellas, repartidas por todo el cuadro. plano general de la multitud. Nadie en cuadro. Sin texto. no ui. no blur.",
+   "veo": "Travelling lateral lento sobre la multitud mientras los puntos rojos laten desfasados. Sin audio."
+  },
+  {
+   "id": "MAN5",
+   "estilo": "3D DIGITAL",
+   "titulo": "el sector diminuto que manda la señal",
+   "para": "c5 [POR ESO ESTAMOS]",
+   "nanobanana": "render 3d digital, limpio y legible sobre fondo neutro oscuro: un corte del oído interno tridimensional flotando sobre fondo neutro oscuro, con un sector diminuto marcado en rojo del que sale una línea de señal que se aleja. plano macro del sector. Nadie en cuadro. Sin texto. no ui. no blur.",
+   "veo": "Push-in muy lento sobre el sector rojo mientras la línea de señal avanza. Sin audio."
+  },
+  {
+   "id": "MES7",
+   "estilo": "3D GOLDEN",
+   "titulo": "los siete activos que reponen lo que falta",
+   "para": "c7 [QUÉ PASÓ]",
+   "nanobanana": "render 3d cinematográfico, penumbra y dorado: siete partículas doradas distintas entre sí flotando en semicírculo sobre fondo en penumbra, y delante de ellas un corte del oído interno en dorado que las recibe. plano cerrado del semicírculo completo. Nadie en cuadro. Sin texto. no ui. no blur.",
+   "veo": "Órbita lenta alrededor del semicírculo mientras las partículas avanzan hacia el oído. Sin audio."
+  },
+  {
+   "id": "GUA7",
+   "estilo": "PRODUCT",
+   "titulo": "el frasco que entra en la caja",
+   "para": "c7 [LO QUE PREPARO]",
+   "nanobanana": "ugc, iphone shot. Close-up cerrado de un frasco de gotero Mentra cerrado apoyado dentro de una caja de cartón abierta, el frasco llenando el cuadro y siendo lo único en foco. Nadie en cuadro. luz de laboratorio pareja y clara. no text. no ui. no blur.",
+   "veo": "Push-in muy lento sobre el frasco. Sin audio."
+  },
+  {
+   "id": "LUZ8",
+   "estilo": "3D DIGITAL",
+   "titulo": "el ruido que estaba y no se oía",
+   "para": "c8 [HOOK]",
+   "nanobanana": "render 3d digital, limpio y legible sobre fondo neutro oscuro: un corte del oído interno tridimensional sobre fondo neutro oscuro con una onda roja constante saliendo de él, y encima varias ondas azules más grandes que la cubren por completo. plano cerrado del oído. Nadie en cuadro. Sin texto. no ui. no blur.",
+   "veo": "Cámara fija mientras las ondas azules se apagan una por una y queda sola la roja. Sin audio."
+  },
+  {
+   "id": "VEN8",
+   "estilo": "3D DIGITAL",
+   "titulo": "las tres ondas del día que lo tapan",
+   "para": "c8 [LA ESCENA]",
+   "nanobanana": "render 3d digital, limpio y legible sobre fondo neutro oscuro: tres ondas sonoras azules tridimensionales de distinto tamaño flotando superpuestas sobre fondo neutro oscuro, y debajo de todas, más chica, una onda roja constante. plano cerrado de las cuatro ondas. Nadie en cuadro. Sin texto. no ui. no blur.",
+   "veo": "Travelling lateral lento sobre las ondas mientras las azules pulsan y la roja se mantiene fija. Sin audio."
+  },
+  {
+   "id": "CAL8",
+   "estilo": "3D GOLDEN",
+   "titulo": "la onda que no para nunca",
+   "para": "c8 [LA INVERSIÓN]",
+   "nanobanana": "render 3d cinematográfico, penumbra y dorado: una única onda sonora dorada tridimensional, pareja y sin altibajos, extendida de lado a lado sobre fondo en penumbra. plano cerrado de la onda completa. Nadie en cuadro. Sin texto. no ui. no blur.",
+   "veo": "Travelling lateral lento a lo largo de la onda. Sin audio."
+  },
+  {
+   "id": "PLA8",
+   "estilo": "3D GOLDEN",
+   "titulo": "la onda que pierde fuerza",
+   "para": "c8 [EL CAMBIO]",
+   "nanobanana": "render 3d cinematográfico, penumbra y dorado: la misma onda sonora dorada tridimensional sobre fondo en penumbra, ahora mucho más baja y tenue, apagándose hacia el borde del cuadro. plano cerrado de la onda. Nadie en cuadro. Sin texto. no ui. no blur.",
+   "veo": "Travelling lateral lento mientras la onda se va aplanando. Sin audio."
+  },
+  {
+   "id": "ESC9",
+   "estilo": "3D DIGITAL",
+   "titulo": "el oído revisado y sin hallazgos",
+   "para": "c9 [HOOK]",
+   "nanobanana": "render 3d digital, limpio y legible sobre fondo neutro oscuro: un corte del oído tridimensional flotando sobre fondo neutro oscuro, todo en verde tenue salvo una zona de más atrás marcada en rojo, fuera del alcance de un cono de luz que ilumina solo la parte de adelante. plano cerrado del corte completo. Nadie en cuadro. Sin texto. no ui. no blur.",
+   "veo": "Push-in lento desde la parte iluminada hacia la zona roja del fondo. Sin audio."
+  },
+  {
+   "id": "MTR10",
+   "estilo": "PRODUCT",
+   "titulo": "el frasco que cierra la pieza",
+   "para": "c10 [CIERRE · OFERTA]",
+   "nanobanana": "ugc, iphone shot. Close-up cerrado de un frasco de gotero Mentra apoyado en un escritorio de oficina, llenando el cuadro y siendo lo único en foco. Nadie en cuadro. luz de oficina pareja y clara. no text. no ui. no blur.",
+   "veo": "Push-in muy lento sobre el frasco. Sin audio."
+  },
+  {
+   "id": "FRA1",
+   "estilo": "PRODUCT",
+   "titulo": "el frasco en la mesa de luz",
+   "para": "c1 [CIERRE · OFERTA]",
+   "nanobanana": "ugc, iphone shot. Close-up cerrado de un frasco de gotero Mentra cerrado, apoyado en una mesa de luz de madera, llenando el cuadro y siendo lo único en foco. Nadie en cuadro. luz de día pareja. no text. no ui. no blur.",
+   "veo": "Push-in muy lento sobre el frasco. Sin audio."
+  },
+  {
+   "id": "FRA2",
+   "estilo": "PRODUCT",
+   "titulo": "el frasco en el consultorio",
+   "para": "c2 [EL GOTERO]",
+   "nanobanana": "ugc, iphone shot. Close-up cerrado de un frasco de gotero Mentra cerrado, apoyado en el escritorio de un consultorio, llenando el cuadro y siendo lo único en foco. Nadie en cuadro. luz de consultorio pareja y clara. no text. no ui. no blur.",
+   "veo": "Push-in muy lento sobre el frasco. Sin audio."
+  },
+  {
+   "id": "FRA3",
+   "estilo": "PRODUCT",
+   "titulo": "el frasco sobre la mesa clara",
+   "para": "c3 [EL GOTERO]",
+   "nanobanana": "ugc, iphone shot. Close-up cerrado de un frasco de gotero Mentra cerrado, apoyado en una mesa de madera clara, llenando el cuadro y siendo lo único en foco. Nadie en cuadro. luz pareja de ambiente. no text. no ui. no blur.",
+   "veo": "Push-in muy lento sobre el frasco. Sin audio."
+  },
+  {
+   "id": "FRA4",
+   "estilo": "PRODUCT",
+   "titulo": "el frasco en la sala de espera",
+   "para": "c4 [EL GOTERO]",
+   "nanobanana": "ugc, iphone shot. Close-up cerrado de un frasco de gotero Mentra cerrado, apoyado en la mesita de una sala de espera, llenando el cuadro y siendo lo único en foco. Nadie en cuadro. luz pareja y cálida. no text. no ui. no blur.",
+   "veo": "Push-in muy lento sobre el frasco. Sin audio."
+  },
+  {
+   "id": "FRA5",
+   "estilo": "PRODUCT",
+   "titulo": "el frasco entre las cajas",
+   "para": "c5 [QUÉ TIENE]",
+   "nanobanana": "ugc, iphone shot. Close-up cerrado de un frasco de gotero Mentra cerrado, apoyado en una caja de cartón del depósito, llenando el cuadro y siendo lo único en foco. Nadie en cuadro. luz de depósito pareja y fría. no text. no ui. no blur.",
+   "veo": "Push-in muy lento sobre el frasco. Sin audio."
+  },
+  {
+   "id": "FRA6",
+   "estilo": "PRODUCT",
+   "titulo": "el frasco junto a la camilla",
+   "para": "c6 [EL GOTERO]",
+   "nanobanana": "ugc, iphone shot. Close-up cerrado de un frasco de gotero Mentra cerrado, apoyado en la mesita junto a una camilla, llenando el cuadro y siendo lo único en foco. Nadie en cuadro. luz de consultorio pareja y clara. no text. no ui. no blur.",
+   "veo": "Push-in muy lento sobre el frasco. Sin audio."
+  },
+  {
+   "id": "FRA8",
+   "estilo": "PRODUCT",
+   "titulo": "el frasco empezado en la mesa de luz",
+   "para": "c8 [LO QUE HICE]",
+   "nanobanana": "ugc, iphone shot. Close-up cerrado de un frasco de gotero Mentra empezado, apoyado en la mesa de luz de un dormitorio, llenando el cuadro y siendo lo único en foco. Nadie en cuadro. luz de día pareja. no text. no ui. no blur.",
+   "veo": "Push-in muy lento sobre el frasco. Sin audio."
+  },
+  {
+   "id": "FRA9",
+   "estilo": "PRODUCT",
+   "titulo": "el frasco al lado del teclado",
+   "para": "c9 [QUÉ MANDAMOS]",
+   "nanobanana": "ugc, iphone shot. Close-up cerrado de un frasco de gotero Mentra cerrado, apoyado en un escritorio, junto a un teclado, llenando el cuadro y siendo lo único en foco. Nadie en cuadro. luz de escritorio pareja y cálida. no text. no ui. no blur.",
+   "veo": "Push-in muy lento sobre el frasco. Sin audio."
+  },
+  {
+   "id": "PIP7",
+   "estilo": "PRODUCT",
+   "titulo": "la pipeta cargada en la mesada",
+   "para": "c7 [LO QUE PREPARO]",
+   "nanobanana": "ugc, iphone shot. Close-up macro de una mano con guante apoyada en la mesada, sosteniendo la pipeta de un gotero Mentra fuera del frasco. El líquido que se ve adentro de la pipeta es de COLOR ROSA. Solo la mano en cuadro, sin cara en cuadro. luz de laboratorio pareja y clara. no text. no ui. no blur.",
+   "veo": "Cámara fija, la pipeta quieta, sin gotas cayendo. El líquido adentro de la pipeta es de COLOR ROSA. Sin audio."
+  },
+  {
+   "id": "ETI10",
+   "estilo": "3D GOLDEN",
+   "titulo": "las cosas que se dejan de hacer",
+   "para": "c10 [LO QUE NOS DICEN]",
+   "nanobanana": "render 3d cinematográfico, penumbra y dorado: tres objetos cotidianos tridimensionales en dorado flotando en fila sobre fondo en penumbra —un teléfono, un televisor y una cama—, los tres apagados y grises salvo un borde dorado. plano general cerrado de los tres. Nadie en cuadro. Sin texto. no text. no ui. no blur.",
+   "veo": "Travelling lateral muy lento a lo largo de los tres objetos. Sin audio."
+  },
+  {
+   "id": "PIP10",
+   "estilo": "PRODUCT",
+   "titulo": "la pipeta cargada, plano macro",
+   "para": "c10 [LO QUE HACEMOS]",
+   "nanobanana": "ugc, iphone shot. Close-up macro de una mano de hombre sosteniendo la pipeta de un gotero Mentra fuera del frasco, apoyada sobre la mesa. El líquido que se ve adentro de la pipeta es de COLOR ROSA. Solo la mano en cuadro, sin cara en cuadro. luz de depósito pareja y fría. no text. no ui. no blur.",
+   "veo": "Cámara fija, la pipeta quieta, sin gotas cayendo. El líquido adentro de la pipeta es de COLOR ROSA. Sin audio."
+  },
+  {
+   "id": "TOM5",
+   "estilo": "PERSONA-GOTERO",
+   "titulo": "el dueño toma el gotero",
+   "para": "c5 [QUÉ TIENE]",
+   "nanobanana": "ugc, iphone shot. Plano cercano de un hombre argentino de 45 años, barba corta, camisa de trabajo azul, sentado en el depósito, con la cabeza derecha y la boca apenas abierta, metiendo la pipeta del gotero Mentra debajo de la lengua. El líquido que se ve adentro de la pipeta es de COLOR ROSA. No cae ninguna gota, la lengua no sale de la boca y la cabeza no se echa hacia atrás. cabeza y hombros llenan el cuadro, mirando a cámara. luz de depósito pareja y fría. no text. no ui. no blur.",
+   "veo": "Cámara fija mientras la pipeta entra y descarga bajo la lengua, sin que caiga ninguna gota. El líquido adentro de la pipeta es de COLOR ROSA. Sin audio."
+  },
+  {
+   "id": "TOM7",
+   "estilo": "PERSONA-GOTERO",
+   "titulo": "la que fracciona toma el gotero",
+   "para": "c7 [CIERRE · OFERTA]",
+   "nanobanana": "ugc, iphone shot. Plano cercano de una mujer argentina de 38 años, cofia y guardapolvo blanco, parada en la mesada, con la cabeza derecha y la boca apenas abierta, metiendo la pipeta del gotero Mentra debajo de la lengua. El líquido que se ve adentro de la pipeta es de COLOR ROSA. No cae ninguna gota, la lengua no sale de la boca y la cabeza no se echa hacia atrás. cabeza y hombros llenan el cuadro, mirando a cámara. luz de laboratorio pareja y clara. no text. no ui. no blur.",
+   "veo": "Cámara fija mientras la pipeta entra y descarga bajo la lengua, sin que caiga ninguna gota. El líquido adentro de la pipeta es de COLOR ROSA. Sin audio."
+  },
+  {
+   "id": "TOM8",
+   "estilo": "PERSONA-GOTERO",
+   "titulo": "ella toma el gotero antes de dormir",
+   "para": "c8 [LO QUE HICE]",
+   "nanobanana": "ugc, iphone shot. Plano cercano de una mujer argentina de 52 años, pelo castaño suelto, remera de dormir lisa, sentada en el borde de la cama de un dormitorio de día, con la cabeza derecha y la boca apenas abierta, metiendo la pipeta del gotero Mentra debajo de la lengua. El líquido que se ve adentro de la pipeta es de COLOR ROSA. No cae ninguna gota, la lengua no sale de la boca y la cabeza no se echa hacia atrás. cabeza y hombros llenan el cuadro, mirando a cámara. luz de mañana pareja. no text. no ui. no blur.",
+   "veo": "Cámara fija mientras la pipeta entra y descarga bajo la lengua, sin que caiga ninguna gota. El líquido adentro de la pipeta es de COLOR ROSA. Sin audio."
+  },
+  {
+   "id": "TOM10",
+   "estilo": "PERSONA-GOTERO",
+   "titulo": "el fabricante muestra la toma",
+   "para": "c10 [SE PUEDE TRABAJAR]",
+   "nanobanana": "ugc, iphone shot. Plano cercano de un hombre argentino de 52 años, pelo canoso corto, camisa lisa clara, parado en el depósito, con la cabeza derecha y la boca apenas abierta, metiendo la pipeta del gotero Mentra debajo de la lengua. El líquido que se ve adentro de la pipeta es de COLOR ROSA. No cae ninguna gota, la lengua no sale de la boca y la cabeza no se echa hacia atrás. cabeza y hombros llenan el cuadro, mirando a cámara. luz de depósito pareja y fría. no text. no ui. no blur.",
+   "veo": "Cámara fija mientras la pipeta entra y descarga bajo la lengua, sin que caiga ninguna gota. El líquido adentro de la pipeta es de COLOR ROSA. Sin audio."
+  }
+ ]
+}

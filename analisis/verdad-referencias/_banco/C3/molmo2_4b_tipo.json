@@ -1,0 +1,52 @@
+{
+ "filas": [
+  {
+   "ref": "R68-jj2",
+   "t0": 0.0,
+   "t1": 0.8,
+   "op": "A",
+   "tipo": "3d",
+   "pr": {
+    "A": 0.9796,
+    "B": 0.0032,
+    "C": 0.0013,
+    "D": 0.001,
+    "E": 0.0001,
+    "F": 0.0013,
+    "G": 0.0026,
+    "H": 0.0011,
+    "I": 0.0098
+   },
+   "s": 3.27
+  },
+  {
+   "ref": "R68-jj2",
+   "t0": 0.8,
+   "t1": 5.1,
+   "op": "C",
+   "tipo": "selfie",
+   "pr": {
+    "A": 0.0131,
+    "B": 0.0016,
+    "C": 0.885,
+    "D": 0.0521,
+    "E": 0.0013,
+    "F": 0.0007,
+    "G": 0.0036,
+    "H": 0.036,
+    "I": 0.0066
+   },
+   "s": 2.44
+  }
+ ],
+ "segundos_total": 5.7,
+ "s_por_fila": 2.85,
+ "info_carga": {
+  "modelo": "molmo2_4b",
+  "motor": "transformers 4-bit nf4",
+  "comando": "bench_adaptadores.py molmo2_4b A",
+  "transformers": "4.57.1",
+  "repo": "allenai/Molmo2-4B",
+  "vram_pico_gb_torch": 5.49
+ }
+}

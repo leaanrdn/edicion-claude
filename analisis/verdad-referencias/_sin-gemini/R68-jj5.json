@@ -1,0 +1,1065 @@
+{
+ "ref": "R68-jj5",
+ "dur_s": 87.72,
+ "auditado_hasta_s": null,
+ "planos": [
+  {
+   "t0": 0.0,
+   "t1": 0.43,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.0,
+    0.574,
+    0.577,
+    1.0
+   ],
+   "medio": "foto",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "persona": {
+    "mirada": false,
+    "postura": "sentado",
+    "orient": "perfil",
+    "animo": "preocupado",
+    "sexo": "mujer"
+   },
+   "desc": "persona_muda pip · sentado · perfil · no mira a cámara · mujer",
+   "_hablando": false,
+   "_razon": "persona chica pegada abajo-costado con otra figura mayor y el a-roll del video",
+   "_mov": 0.004,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 1.0,
+   "movimiento": "indeterminado",
+   "movimiento_detalle": {
+    "act_10fps": 0.05,
+    "dif_principio_fin": 0.1,
+    "n_cuadros": 8,
+    "n_pares": 3,
+    "margen_cuadros": [
+     2,
+     2
+    ],
+    "motivo": "quieto en 3 muestras: no se certifica"
+   },
+   "apertura": {
+    "tipo": null,
+    "motivo": "inicio del video"
+   },
+   "salida": {
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.03,
+    "tipo": "seco"
+   }
+  },
+  {
+   "t0": 0.43,
+   "t1": 0.97,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.0,
+    0.575,
+    0.586,
+    1.0
+   ],
+   "medio": "foto",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "persona": {
+    "mirada": false,
+    "postura": "de_pie",
+    "orient": "perfil",
+    "animo": "preocupado",
+    "sexo": "hombre"
+   },
+   "desc": "persona_muda pip · de pie · perfil · no mira a cámara · hombre",
+   "_hablando": false,
+   "_razon": "persona chica pegada abajo-costado con otra figura mayor y el a-roll del video",
+   "_mov": 0.014,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 0.991,
+   "movimiento": "indeterminado",
+   "movimiento_detalle": {
+    "act_10fps": 0.02,
+    "dif_principio_fin": 0.03,
+    "n_cuadros": 12,
+    "n_pares": 4,
+    "margen_cuadros": [
+     2,
+     2
+    ],
+    "motivo": "quieto en 4 muestras: no se certifica"
+   },
+   "apertura": {
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.03,
+    "tipo": "seco"
+   },
+   "salida": {
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.03,
+    "tipo": "seco"
+   }
+  },
+  {
+   "t0": 0.97,
+   "t1": 1.43,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.0,
+    0.569,
+    0.576,
+    1.0
+   ],
+   "medio": "foto",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "persona": {
+    "mirada": true,
+    "postura": "sentado",
+    "orient": "frente",
+    "animo": "preocupado",
+    "sexo": "hombre"
+   },
+   "desc": "persona_muda pip · sentado · frente · mira a cámara · hombre",
+   "_hablando": true,
+   "_razon": "persona chica pegada abajo-costado con otra figura mayor y el a-roll del video",
+   "_mov": 0.047,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 0.999,
+   "movimiento": "indeterminado",
+   "movimiento_detalle": {
+    "act_10fps": 0.02,
+    "dif_principio_fin": 0.02,
+    "n_cuadros": 8,
+    "n_pares": 3,
+    "margen_cuadros": [
+     2,
+     2
+    ],
+    "motivo": "quieto en 3 muestras: no se certifica"
+   },
+   "apertura": {
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.03,
+    "tipo": "seco"
+   },
+   "salida": {
+    "tipo": null,
+    "motivo": "el cambio empieza fuera de la ventana"
+   }
+  },
+  {
+   "t0": 1.43,
+   "t1": 1.97,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.0,
+    0.569,
+    0.575,
+    1.0
+   ],
+   "medio": "foto",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "persona": {
+    "mirada": false,
+    "postura": "sentado",
+    "orient": "perfil",
+    "animo": "preocupado",
+    "sexo": "hombre"
+   },
+   "desc": "persona_muda pip · sentado · perfil · no mira a cámara · hombre",
+   "_hablando": false,
+   "_razon": "persona chica pegada abajo-costado con otra figura mayor y el a-roll del video",
+   "_mov": 0.001,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 1.0,
+   "movimiento": "indeterminado",
+   "movimiento_detalle": {
+    "act_10fps": 0.0,
+    "dif_principio_fin": 0.04,
+    "n_cuadros": 12,
+    "n_pares": 4,
+    "margen_cuadros": [
+     2,
+     2
+    ],
+    "motivo": "quieto en 4 muestras: no se certifica"
+   },
+   "apertura": {
+    "tipo": null,
+    "motivo": "el cambio empieza fuera de la ventana"
+   },
+   "salida": {
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.03,
+    "tipo": "seco"
+   }
+  },
+  {
+   "t0": 1.97,
+   "t1": 2.5,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "foto",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "persona": {
+    "mirada": true,
+    "postura": "sentado",
+    "orient": "frente",
+    "animo": "serio",
+    "sexo": "hombre"
+   },
+   "desc": "persona_muda full · sentado · frente · mira a cámara · hombre",
+   "_hablando": true,
+   "_razon": "cambia 0.83: otro plano entero",
+   "_mov": 0.19,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 0.995,
+   "movimiento": "indeterminado",
+   "movimiento_detalle": {
+    "act_10fps": 0.05,
+    "dif_principio_fin": 0.19,
+    "n_cuadros": 11,
+    "n_pares": 4,
+    "margen_cuadros": [
+     2,
+     2
+    ],
+    "motivo": "quieto en 4 muestras: no se certifica"
+   },
+   "apertura": {
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.03,
+    "tipo": "seco"
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "t0": 2.5,
+   "t1": 87.724,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "persona": {
+    "mirada": true,
+    "postura": "sentado",
+    "orient": "frente",
+    "animo": "serio",
+    "sexo": "hombre"
+   },
+   "desc": "persona habla a cámara · sentado · frente · mira a cámara · hombre",
+   "_hablando": true,
+   "_razon": "persona unica hablando (sin otro a-roll con que comparar)",
+   "_mov": null,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 0.992,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "motivo": "a-roll (la persona habla): no se mide"
+   },
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": null,
+    "motivo": "fin del video"
+   }
+  }
+ ],
+ "transiciones": [],
+ "cortes_falsos_scene": [],
+ "overlays": [],
+ "subtitulo": {
+  "hay": true,
+  "estilo": "blanco_sin_caja",
+  "color_caja": null,
+  "mayusculas": false,
+  "karaoke": false,
+  "y_centro": 0.679,
+  "altura_fija": true,
+  "h_letra": 0.0448,
+  "fuente_pos": "eventos_video",
+  "n_obs": 13,
+  "tramos": [
+   {
+    "t0": 0.0,
+    "t1": 87.72,
+    "y": 0.679
+   }
+  ],
+  "_pos_fuente": "eventos_video (OCR de 13 cuadros)"
+ },
+ "estructura": {
+  "broll_hasta_s": 2.5,
+  "pct_persona_sola": 0.97,
+  "tramos": [
+   {
+    "t0": 0.0,
+    "t1": 2.5,
+    "tipo": "broll"
+   },
+   {
+    "t0": 2.5,
+    "t1": 87.724,
+    "tipo": "persona_sola"
+   }
+  ]
+ },
+ "no_determinado": [
+  "overlays de edición, flechas y círculos: sin ganador local (medición local, DUDOSO)",
+  "desc: frase derivada de las medidas, no una lectura del plano"
+ ],
+ "_meta": {
+  "modo": "sin_gemini",
+  "estilo_subtitulo": {
+   "origen": "subtitulo",
+   "n_muestras": 42,
+   "medidas": {
+    "caja_frac": 0.0,
+    "sat_frac": 0.094,
+    "sat_presente": 0.88,
+    "mov_x_sat": 0.009,
+    "color_consistente": true,
+    "hue_med": 226.0,
+    "hue_sd": 1.0,
+    "contorno_cerca_oscuro": 0.22,
+    "n_contorno": 35,
+    "prop_mayus": 0.019,
+    "color_sat": "azul",
+    "color_anillo": "azul"
+   }
+  },
+  "gemma": 143.2,
+  "n_dudosos": 0,
+  "dudosos": [],
+  "gemini": {
+   "llamadas_video": 0,
+   "llamadas_imagenes": 0
+  }
+ },
+ "eventos": {
+  "fps": 30.0,
+  "dur_s": 87.6,
+  "cortes": [
+   0.43,
+   0.97,
+   1.43,
+   1.97,
+   2.5
+  ],
+  "transiciones": [],
+  "_n_cuadros": 2628,
+  "_ocr_cuadros": 16,
+  "subtitulo": {
+   "hay": true,
+   "y_centro": 0.679,
+   "altura_fija": true,
+   "frac_en_sitio": 1.0,
+   "n_obs": 13,
+   "fuera_de_banda": [],
+   "h_letra": 0.0448,
+   "mayusculas": false,
+   "y0": 0.631,
+   "y1": 0.73
+  },
+  "bandas_subtitulo": [
+   {
+    "t0": 0.97,
+    "t1": 87.6,
+    "filas": [
+     19,
+     25
+    ],
+    "y0": 0.631,
+    "y1": 0.73,
+    "n_obs": 13,
+    "textos_distintos": 13
+   }
+  ],
+  "banda_subtitulo_filas": [
+   19,
+   25
+  ],
+  "elementos": [
+   {
+    "tipo": "pip",
+    "t0": 0.0,
+    "t1": 2.5,
+    "caja": [
+     0.056,
+     0.5,
+     0.667,
+     0.969
+    ],
+    "fuente": "corte_parcial",
+    "cortes": [
+     0.43,
+     0.97,
+     1.43,
+     1.97
+    ],
+    "relleno": 0.75,
+    "textura": 19.1,
+    "_ts": [
+     0.88,
+     1.88
+    ],
+    "textos": [],
+    "apertura": {
+     "duracion_s": 0.03,
+     "antes_s": 0.0,
+     "despues_s": 0.47,
+     "tipo": "seco"
+    },
+    "salida": {
+     "tipo": "seco",
+     "duracion_s": 0.03,
+     "antes_s": 0.0,
+     "despues_s": 0.0
+    },
+    "interior": "video",
+    "medio": "video"
+   }
+  ],
+  "composiciones_parciales": [],
+  "textos": [
+   {
+    "texto": "nosemueve",
+    "t": 62.57,
+    "caja": [
+     0.248,
+     0.666,
+     0.78,
+     0.696
+    ],
+    "h": 0.0302,
+    "contraste": 200.0
+   }
+  ],
+  "_lineas_ocr_dirigido": [
+   {
+    "t": 0.88,
+    "txt": "Dos",
+    "sc": 0.997,
+    "x0": 0.413,
+    "y0": 0.6542,
+    "x1": 0.5907,
+    "y1": 0.701,
+    "con": 218.0
+   },
+   {
+    "t": 1.88,
+    "txt": "Cuatro",
+    "sc": 0.998,
+    "x0": 0.3574,
+    "y0": 0.6573,
+    "x1": 0.6463,
+    "y1": 0.701,
+    "con": 224.0
+   },
+   {
+    "t": 7.1,
+    "txt": "microcirculacion",
+    "sc": 0.998,
+    "x0": 0.15,
+    "y0": 0.6323,
+    "x1": 0.8296,
+    "y1": 0.674,
+    "con": 191.0
+   },
+   {
+    "t": 7.1,
+    "txt": "que",
+    "sc": 0.994,
+    "x0": 0.4185,
+    "y0": 0.6854,
+    "x1": 0.5889,
+    "y1": 0.7312,
+    "con": 177.3
+   },
+   {
+    "t": 9.3,
+    "txt": "los conecta a",
+    "sc": 0.979,
+    "x0": 0.2222,
+    "y0": 0.6312,
+    "x1": 0.7815,
+    "y1": 0.675,
+    "con": 183.0
+   },
+   {
+    "t": 9.3,
+    "txt": "todos",
+    "sc": 0.994,
+    "x0": 0.3722,
+    "y0": 0.6802,
+    "x1": 0.6278,
+    "y1": 0.726,
+    "con": 172.0
+   },
+   {
+    "t": 10.37,
+    "txt": "pero hay una sen",
+    "sc": 0.995,
+    "x0": 0.1389,
+    "y0": 0.6302,
+    "x1": 0.8685,
+    "y1": 0.6813,
+    "con": 172.0
+   },
+   {
+    "t": 10.37,
+    "txt": "al más y",
+    "sc": 0.945,
+    "x0": 0.3093,
+    "y0": 0.6771,
+    "x1": 0.6648,
+    "y1": 0.7323,
+    "con": 153.0
+   },
+   {
+    "t": 14.0,
+    "txt": "no aparece en tu",
+    "sc": 0.945,
+    "x0": 0.1333,
+    "y0": 0.6344,
+    "x1": 0.8444,
+    "y1": 0.6781,
+    "con": 178.0
+   },
+   {
+    "t": 14.0,
+    "txt": "piel",
+    "sc": 0.994,
+    "x0": 0.4185,
+    "y0": 0.6771,
+    "x1": 0.5889,
+    "y1": 0.7323,
+    "con": 168.5
+   },
+   {
+    "t": 15.5,
+    "txt": "no aparece en el",
+    "sc": 0.971,
+    "x0": 0.1389,
+    "y0": 0.6333,
+    "x1": 0.8352,
+    "y1": 0.6792,
+    "con": 177.0
+   },
+   {
+    "t": 15.5,
+    "txt": "espejo",
+    "sc": 0.996,
+    "x0": 0.3574,
+    "y0": 0.6813,
+    "x1": 0.6426,
+    "y1": 0.7312,
+    "con": 178.0
+   },
+   {
+    "t": 18.37,
+    "txt": "en los vasos",
+    "sc": 0.987,
+    "x0": 0.2333,
+    "y0": 0.6333,
+    "x1": 0.7481,
+    "y1": 0.674,
+    "con": 183.0
+   },
+   {
+    "t": 18.37,
+    "txt": "sanguineos",
+    "sc": 0.998,
+    "x0": 0.2463,
+    "y0": 0.6813,
+    "x1": 0.7296,
+    "y1": 0.7292,
+    "con": 195.0
+   },
+   {
+    "t": 19.8,
+    "txt": "tu oido interno",
+    "sc": 0.965,
+    "x0": 0.1907,
+    "y0": 0.6562,
+    "x1": 0.813,
+    "y1": 0.6979,
+    "con": 186.0
+   },
+   {
+    "t": 20.97,
+    "txt": "y la mayoria de",
+    "sc": 0.998,
+    "x0": 0.163,
+    "y0": 0.6281,
+    "x1": 0.8185,
+    "y1": 0.6813,
+    "con": 168.0
+   },
+   {
+    "t": 20.97,
+    "txt": "los",
+    "sc": 0.956,
+    "x0": 0.4222,
+    "y0": 0.6813,
+    "x1": 0.5574,
+    "y1": 0.7271,
+    "con": 169.0
+   },
+   {
+    "t": 22.87,
+    "txt": "médicos la dejan",
+    "sc": 0.931,
+    "x0": 0.1389,
+    "y0": 0.6292,
+    "x1": 0.837,
+    "y1": 0.6781,
+    "con": 179.0
+   },
+   {
+    "t": 22.87,
+    "txt": "pasar por alto",
+    "sc": 0.986,
+    "x0": 0.2074,
+    "y0": 0.6813,
+    "x1": 0.8,
+    "y1": 0.7302,
+    "con": 187.0
+   },
+   {
+    "t": 24.5,
+    "txt": "ese bloqueo",
+    "sc": 0.939,
+    "x0": 0.2259,
+    "y0": 0.6302,
+    "x1": 0.7481,
+    "y1": 0.6781,
+    "con": 175.0
+   },
+   {
+    "t": 24.5,
+    "txt": "silencioso",
+    "sc": 0.997,
+    "x0": 0.2944,
+    "y0": 0.6813,
+    "x1": 0.7093,
+    "y1": 0.726,
+    "con": 189.9
+   },
+   {
+    "t": 27.63,
+    "txt": "ahogado esta",
+    "sc": 0.954,
+    "x0": 0.2019,
+    "y0": 0.6542,
+    "x1": 0.7778,
+    "y1": 0.7031,
+    "con": 184.0
+   },
+   {
+    "t": 32.6,
+    "txt": "cuando el flujo de",
+    "sc": 0.934,
+    "x0": 0.1167,
+    "y0": 0.6562,
+    "x1": 0.8667,
+    "y1": 0.7021,
+    "con": 181.0
+   },
+   {
+    "t": 37.63,
+    "txt": "acabo de mostrar",
+    "sc": 0.955,
+    "x0": 0.1463,
+    "y0": 0.6594,
+    "x1": 0.887,
+    "y1": 0.6979,
+    "con": 192.0
+   },
+   {
+    "t": 42.3,
+    "txt": "su medico puede",
+    "sc": 0.983,
+    "x0": 0.1241,
+    "y0": 0.6312,
+    "x1": 0.85,
+    "y1": 0.6781,
+    "con": 178.0
+   },
+   {
+    "t": 42.3,
+    "txt": "notarlo",
+    "sc": 0.996,
+    "x0": 0.3481,
+    "y0": 0.6802,
+    "x1": 0.6537,
+    "y1": 0.724,
+    "con": 183.0
+   },
+   {
+    "t": 44.03,
+    "txt": "pero nunca se",
+    "sc": 0.965,
+    "x0": 0.1944,
+    "y0": 0.6344,
+    "x1": 0.7889,
+    "y1": 0.6781,
+    "con": 180.0
+   },
+   {
+    "t": 44.03,
+    "txt": "sienta decirles",
+    "sc": 0.991,
+    "x0": 0.2,
+    "y0": 0.6823,
+    "x1": 0.8019,
+    "y1": 0.7219,
+    "con": 201.0
+   },
+   {
+    "t": 47.17,
+    "txt": "realmente",
+    "sc": 0.99,
+    "x0": 0.2778,
+    "y0": 0.6344,
+    "x1": 0.7019,
+    "y1": 0.6719,
+    "con": 196.0
+   },
+   {
+    "t": 47.17,
+    "txt": "significa para ti",
+    "sc": 0.978,
+    "x0": 0.1852,
+    "y0": 0.6802,
+    "x1": 0.8278,
+    "y1": 0.7281,
+    "con": 191.0
+   },
+   {
+    "t": 49.03,
+    "txt": "tres de cada 4",
+    "sc": 0.962,
+    "x0": 0.1889,
+    "y0": 0.6323,
+    "x1": 0.7926,
+    "y1": 0.6729,
+    "con": 190.0
+   },
+   {
+    "t": 49.03,
+    "txt": "personas",
+    "sc": 0.997,
+    "x0": 0.3074,
+    "y0": 0.6854,
+    "x1": 0.6981,
+    "y1": 0.7292,
+    "con": 190.0
+   },
+   {
+    "t": 50.87,
+    "txt": "a escuchar ese",
+    "sc": 0.941,
+    "x0": 0.1796,
+    "y0": 0.6615,
+    "x1": 0.8019,
+    "y1": 0.6969,
+    "con": 196.0
+   },
+   {
+    "t": 52.9,
+    "txt": "bajarlo de",
+    "sc": 0.952,
+    "x0": 0.2815,
+    "y0": 0.6312,
+    "x1": 0.7037,
+    "y1": 0.6802,
+    "con": 178.0
+   },
+   {
+    "t": 52.9,
+    "txt": "volumen",
+    "sc": 0.992,
+    "x0": 0.3185,
+    "y0": 0.6833,
+    "x1": 0.687,
+    "y1": 0.724,
+    "con": 186.0
+   },
+   {
+    "t": 54.83,
+    "txt": "usan maquinas de",
+    "sc": 0.977,
+    "x0": 0.1093,
+    "y0": 0.6333,
+    "x1": 0.8704,
+    "y1": 0.676,
+    "con": 187.0
+   },
+   {
+    "t": 54.83,
+    "txt": "ruido blanco",
+    "sc": 0.958,
+    "x0": 0.2407,
+    "y0": 0.6813,
+    "x1": 0.763,
+    "y1": 0.724,
+    "con": 198.0
+   },
+   {
+    "t": 59.2,
+    "txt": "intentantodolo",
+    "sc": 0.993,
+    "x0": 0.1556,
+    "y0": 0.6344,
+    "x1": 0.8185,
+    "y1": 0.6719,
+    "con": 194.0
+   },
+   {
+    "t": 59.2,
+    "txt": "que encuentran",
+    "sc": 0.997,
+    "x0": 0.1704,
+    "y0": 0.6823,
+    "x1": 0.8352,
+    "y1": 0.7292,
+    "con": 190.0
+   },
+   {
+    "t": 60.03,
+    "txt": "intentan todo lo",
+    "sc": 0.956,
+    "x0": 0.1556,
+    "y0": 0.6323,
+    "x1": 0.8204,
+    "y1": 0.675,
+    "con": 188.0
+   },
+   {
+    "t": 60.03,
+    "txt": "que encuentran",
+    "sc": 0.975,
+    "x0": 0.1722,
+    "y0": 0.6823,
+    "x1": 0.8352,
+    "y1": 0.7292,
+    "con": 188.0
+   },
+   {
+    "t": 62.57,
+    "txt": "nosemueve",
+    "sc": 0.996,
+    "x0": 0.2481,
+    "y0": 0.6656,
+    "x1": 0.7796,
+    "y1": 0.6958,
+    "con": 200.0
+   },
+   {
+    "t": 64.43,
+    "txt": "luego la",
+    "sc": 0.971,
+    "x0": 0.3204,
+    "y0": 0.6292,
+    "x1": 0.6574,
+    "y1": 0.6781,
+    "con": 174.0
+   },
+   {
+    "t": 64.43,
+    "txt": "conversacion",
+    "sc": 0.997,
+    "x0": 0.2204,
+    "y0": 0.6833,
+    "x1": 0.7796,
+    "y1": 0.725,
+    "con": 197.0
+   },
+   {
+    "t": 67.47,
+    "txt": "cambia de vamos",
+    "sc": 0.974,
+    "x0": 0.1241,
+    "y0": 0.6323,
+    "x1": 0.863,
+    "y1": 0.675,
+    "con": 184.0
+   },
+   {
+    "t": 67.47,
+    "txt": "a darle tiempo a",
+    "sc": 0.988,
+    "x0": 0.1537,
+    "y0": 0.6802,
+    "x1": 0.8407,
+    "y1": 0.7271,
+    "con": 187.0
+   },
+   {
+    "t": 69.57,
+    "txt": "acostumbrarte a",
+    "sc": 0.988,
+    "x0": 0.1463,
+    "y0": 0.6354,
+    "x1": 0.8333,
+    "y1": 0.6729,
+    "con": 194.0
+   },
+   {
+    "t": 69.57,
+    "txt": "vivir con eso",
+    "sc": 0.957,
+    "x0": 0.2352,
+    "y0": 0.6802,
+    "x1": 0.7704,
+    "y1": 0.7281,
+    "con": 189.0
+   },
+   {
+    "t": 72.47,
+    "txt": "muy especificas",
+    "sc": 0.995,
+    "x0": 0.1611,
+    "y0": 0.6552,
+    "x1": 0.8407,
+    "y1": 0.7052,
+    "con": 181.0
+   },
+   {
+    "t": 76.93,
+    "txt": "tienen nada que",
+    "sc": 0.966,
+    "x0": 0.1463,
+    "y0": 0.6302,
+    "x1": 0.8296,
+    "y1": 0.6792,
+    "con": 177.0
+   },
+   {
+    "t": 76.93,
+    "txt": "ver",
+    "sc": 0.987,
+    "x0": 0.4167,
+    "y0": 0.6865,
+    "x1": 0.5685,
+    "y1": 0.725,
+    "con": 173.0
+   },
+   {
+    "t": 78.27,
+    "txt": "con envejecer",
+    "sc": 0.98,
+    "x0": 0.2074,
+    "y0": 0.6604,
+    "x1": 0.7981,
+    "y1": 0.7,
+    "con": 193.0
+   },
+   {
+    "t": 80.43,
+    "txt": "de absorcion local",
+    "sc": 0.955,
+    "x0": 0.1241,
+    "y0": 0.6573,
+    "x1": 0.8815,
+    "y1": 0.6979,
+    "con": 192.0
+   },
+   {
+    "t": 84.97,
+    "txt": "la solucion",
+    "sc": 0.985,
+    "x0": 0.2667,
+    "y0": 0.6573,
+    "x1": 0.7074,
+    "y1": 0.6979,
+    "con": 186.0
+   },
+   {
+    "t": 87.5,
+    "txt": "con Tinicalm esta",
+    "sc": 0.964,
+    "x0": 0.1222,
+    "y0": 0.6281,
+    "x1": 0.8537,
+    "y1": 0.676,
+    "con": 178.0
+   },
+   {
+    "t": 87.5,
+    "txt": "justo aqui",
+    "sc": 0.98,
+    "x0": 0.2889,
+    "y0": 0.6823,
+    "x1": 0.7111,
+    "y1": 0.7292,
+    "con": 192.0
+   }
+  ],
+  "textos_dirigidos": [
+   {
+    "texto": "nosemueve",
+    "t": 62.57,
+    "caja": [
+     0.248,
+     0.666,
+     0.78,
+     0.696
+    ],
+    "h": 0.0302,
+    "contraste": 200.0
+   }
+  ],
+  "_descartados": [],
+  "_ocr_cuadros_elementos": 34,
+  "_ocr_cuadros_dirigidos": 32,
+  "_candidatos_escalon": 0,
+  "_tiempos": {
+   "decodificar_s": 0.95,
+   "pasada1_s": 2.98,
+   "leer_cuadros_s": 0.49,
+   "ocr_subtitulo_s": 3.05,
+   "elementos_s": 1.64,
+   "ocr_elementos_s": 7.27,
+   "pasada2_s": 0.04
+  },
+  "overlays": []
+ },
+ "_meta_eventos": "eventos_video.py + fusionar_eventos.py (determinista; OCR de pocos cuadros)",
+ "musica": false,
+ "_musica": {
+  "fraccion_con_musica": 0.0
+ }
+}

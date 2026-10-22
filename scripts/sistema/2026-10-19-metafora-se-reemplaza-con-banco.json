@@ -1,0 +1,11 @@
+{
+ "fecha": "19-10",
+ "quien": "Leandro",
+ "cita": "3. no, usa clips del banco, todos los que necesites.",
+ "reglas_archivo": "reglas/PROMPTS-E-IMAGENES.md",
+ "reglas_seccion": "## ⛔⛔⛔ CLIPS METÁFORA: PROHIBIDOS (18-10)",
+ "reglas_texto": "⛔⛔ (19-10, Leandro, H39 chat 9) Los clips METÁFORA que se reemplazan en la revisión (H39: 4 de los hooks + ~21 del cuerpo FINDEANO) salen del BANCO, TODOS los que hagan falta — NO se le piden a Leandro para generar (pisa, para esta revisión, el «b-roll GENERADO por Leandro» de H39). Igual pasan `broll_reuso_founder` (ningún clip ya usado en otro FOUNDER), el clip muestra LITERAL lo que se dice en ese tramo y ninguno se repite en el video. (Leandro 19-10: «no, usa clips del banco, todos los que necesites»)",
+ "skills": ["edicion-aroll", "ugc-broll-ad"],
+ "skill_texto": "(19-10, Leandro) Reemplazo de clips metáfora: del BANCO, todos los que hagan falta (no se generan), literales a lo que se dice, pasando `broll_reuso_founder`.",
+ "recordatorio": "Clip metáfora a reemplazar → del BANCO, todos los necesarios, literal y sin reuso FOUNDER (Leandro 19-10)."
+}

@@ -1,0 +1,130 @@
+{
+ "ref": "R68-jj5",
+ "dur_s": 87.72,
+ "auditado_hasta_s": null,
+ "planos": [
+  {
+   "t0": 0.0,
+   "t1": 0.43,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.03,
+    0.57,
+    0.52,
+    1.0
+   ],
+   "medio": "foto",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "mujer ~48 camisa azul en oficina, mano en la mejilla, oreja con brillo (duotono azul)"
+  },
+  {
+   "t0": 0.43,
+   "t1": 0.97,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.03,
+    0.57,
+    0.52,
+    1.0
+   ],
+   "medio": "foto",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "hombre ~55 junto a puerta de auto, columna y oido con luz naranja (atardecer)"
+  },
+  {
+   "t0": 0.97,
+   "t1": 1.43,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.03,
+    0.57,
+    0.52,
+    1.0
+   ],
+   "medio": "foto",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "hombre ~50 al borde de la cama de noche, cerebro y columna en rojo"
+  },
+  {
+   "t0": 1.43,
+   "t1": 1.97,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.03,
+    0.57,
+    0.52,
+    1.0
+   ],
+   "medio": "foto",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "hombre ~45 en cabina de avion, ojos apretados, mano en la mejilla/oreja"
+  },
+  {
+   "t0": 1.97,
+   "t1": 2.5,
+   "quien": "broll",
+   "composicion": "pip",
+   "costura": null,
+   "caja": [
+    0.03,
+    0.57,
+    0.52,
+    1.0
+   ],
+   "medio": "foto",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "render 3D de coclea con brasas rojas sobre fondo azul-negro"
+  },
+  {
+   "t0": 2.5,
+   "t1": 87.72,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "medico ~35 sentado, un solo plano fijo hasta el final"
+  }
+ ],
+ "transiciones": [],
+ "cortes_falsos_scene": [],
+ "overlays": [],
+ "subtitulo": {
+  "hay": true,
+  "estilo": "blanco_sin_caja",
+  "color_caja": null,
+  "mayusculas": false,
+  "karaoke": false,
+  "y_centro": 0.665,
+  "altura_fija": true,
+  "nota": "sans geometrica peso medio, blanca, minuscula, sombra suave, sin caja ni karaoke, 1-2 lineas de 2-4 palabras; y 65-68 % fijo; 'uno..cinco' son subtitulos normales"
+ },
+ "musica": false,
+ "estructura": {
+  "broll_hasta_s": 2.5,
+  "pct_persona_sola": 0.97
+ },
+ "no_determinado": [
+  "micro-movimiento (zoom/paneo) de las 5 imagenes en sus 0,5 s",
+  "si el PIP es el mismo take a escala ~0,55x o un encuadre mas abierto de otra toma",
+  "punch-ins finos en el plano de 85 s",
+  "color/tipografia exacta del subtitulo",
+  "voz de 2,5-87 s no verificada contra el audio",
+  "caja del PIP: x 3-52 %, y 57-100 % (el PIP es persona recortada sin fondo)"
+ ]
+}

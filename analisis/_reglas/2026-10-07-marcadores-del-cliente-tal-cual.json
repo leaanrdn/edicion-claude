@@ -1,0 +1,18 @@
+{
+  "fecha": "07-10",
+  "quien": "Leandro",
+  "cita": "(R74/R75, a las 4 preguntas sobre médico ANMAT, «hace ___ años», líneas «SOLO SI ES REAL» y comentarios [EJEMPLO]) «tal cual el guión»",
+  "linea_claude": "⛔ **Marcadores del docx del cliente ([CONFIRMAR CON DATO REAL] «___», [SOLO SI ES REAL: «…»], [EJEMPLO – reemplazar…], pendientes ANMAT/médico) = TAL CUAL EL GUIÓN, no se preguntan** (Leandro 07-10, R74/R75): la línea condicional ENTRA, el hueco «___» queda escrito así en el audioline para que Leandro lo complete al generar, el comentario [EJEMPLO] va a la card y el médico sigue médico. Detalle `reglas/GUION-Y-COPY.md` § Texto del cliente.",
+  "claude_seccion": "## Reglas duras — COPY y GUIÓN",
+  "reglas_archivo": "reglas/GUION-Y-COPY.md",
+  "reglas_seccion": "## Texto del cliente",
+  "reglas_texto": "(07-10, Leandro, R74/R75) Los docx de renovadas traen marcadores para Leandro: `[CONFIRMAR CON DATO REAL]` con huecos «___», `[SOLO SI ES REAL: «…»]`, `[SOLO SI HAY UN CUPÓN REAL: …]`, `[EJEMPLO – reemplazar por comentario real]` y una lista «PENDIENTES ANTES DE PRODUCIR» (médico sin matrícula ANMAT, precio del 2x1). Respuesta de Leandro a las cuatro: «tal cual el guión». Se hace así, SIN preguntar: (1) la línea condicional entra en el guión y en el audioline, sin los corchetes; (2) el hueco «___» queda literal en el audioline y el PDF lo marca para completar al generar; (3) el comentario [EJEMPLO] es el texto de la card de comentario (se arma en edición); (4) el avatar médico sigue médico, como dice el guión; (5) la pieza «sólo si es real» (t11 de stock) se produce.",
+  "skills": ["renovacion"],
+  "skill_texto": "(07-10, Leandro: «tal cual el guión») Marcadores del docx del cliente — [CONFIRMAR CON DATO REAL] «___», [SOLO SI ES REAL], [EJEMPLO], pendientes ANMAT/médico — NO se preguntan: la línea entra, el «___» queda literal para que Leandro lo complete al generar, el [EJEMPLO] va a la card, el médico sigue médico. Detalle `reglas/GUION-Y-COPY.md` § Texto del cliente.",
+  "recordatorio": "Docx del cliente con marcadores ([CONFIRMAR] «___», [SOLO SI ES REAL], [EJEMPLO], médico/ANMAT): TAL CUAL EL GUIÓN, sin preguntar (Leandro 07-10).",
+  "imprevisto": {
+    "sintoma": "(07-10, COORDINADOR) docx de R74/R75 con [CONFIRMAR CON DATO REAL] «___», [SOLO SI ES REAL], [EJEMPLO] y pendientes ANMAT; se le preguntaron 4 cosas a Leandro",
+    "causa": "el docx los dirige a Leandro y ninguna regla decía qué hacer",
+    "accion": "tal cual el guión, sin preguntar: la línea entra, «___» literal en el audioline (lo completa al generar), [EJEMPLO] a la card, médico sigue médico"
+  }
+}

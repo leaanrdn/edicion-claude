@@ -1,0 +1,36 @@
+{
+ "subtitulo": {
+  "hay": true,
+  "y_centro": 0.132,
+  "altura_fija": false,
+  "frac_en_sitio": 0.83,
+  "tramos": [
+   {
+    "t0": 0.05,
+    "t1": 0.78,
+    "y": 0.128
+   },
+   {
+    "t0": 0.95,
+    "t1": 1.22,
+    "y": 0.169
+   },
+   {
+    "t0": 1.35,
+    "t1": 1.92,
+    "y": 0.132
+   }
+  ],
+  "mayusculas": false,
+  "prop_mayusculas": 0.0,
+  "n_carteles": 3,
+  "h_letra": 0.0383
+ },
+ "overlays": [],
+ "texto_de_imagen": [],
+ "_meta": {
+  "dur_s": 2.1,
+  "seg_ocr": 2.6,
+  "fps": 30.0
+ }
+}

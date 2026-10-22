@@ -1,0 +1,7 @@
+{"fecha":"12-10","quien":"Leandro",
+ "cita":"h25-ad5 el texto en pantalla/cartel cuando tiene esta cantidad de caractéres, 10px más de tamaño de tipografía, y estandariza para esa cantidad de caracteres (desde 5 menos aplica)",
+ "reglas_archivo":"reglas/SUBS-CARTELES-OVERLAYS.md","reglas_seccion":"## Cartel del hook: alternancia y posición fija (10-10)",
+ "reglas_texto":"(12-10, Leandro — PRECISA el «fs 74 fijo») CUERPO DEL CARTEL POR LARGO DEL TEXTO (caracteres con espacios): texto LARGO ≥ 77 car. → `--fs 52` (H25 ad5 «Esta clienta nos contó que el zumbido en el oído no baja de un día para el otro» = 82 car., tenía fs 42 → +10 = 52; «desde 5 menos aplica» → desde 77). Texto CORTO ≈ 41 car. (H26 ad9 «Por qué nada te bajó el pitido en el oído») → `--fs 74`. ENTRE 42 y 76 car.: PROVISORIO, lineal entre 74 y 52 (fs = 74 − (car − 41) × 22/36, redondeado) hasta que Leandro fije otro punto. Nunca derivar el cuerpo del `--ancho-pct`.",
+ "skills":["edicion-aroll","composicion"],
+ "skill_texto":"(12-10) Cuerpo del cartel por largo: ≥77 car. → fs 52 · ≈41 car. → fs 74 · 42-76 lineal (provisorio).",
+ "recordatorio":"Cartel: cuerpo por LARGO del texto — ≥77 car. fs 52 · ≤41 car. fs 74 · entre medio lineal (provisorio) (12-10)."}

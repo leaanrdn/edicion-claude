@@ -1,0 +1,73 @@
+{
+ "ref": "jj4",
+ "dur_s": 37.57,
+ "n_cortes": 13,
+ "banda": [
+  13,
+  29
+ ],
+ "sub": {
+  "hay": true,
+  "y_centro": 0.777
+ },
+ "n_eventos_escalon_crudos": 238,
+ "n_eventos_corte_crudos": 14,
+ "n_candidatos_overlay": 3,
+ "candidatos": [
+  {
+   "t": 24.5,
+   "t_ini": 24.17,
+   "t_fin": 24.6,
+   "caja_f": [
+    0.333,
+    0.406,
+    0.833,
+    0.75
+   ],
+   "nmax": 48,
+   "kind": "sale",
+   "step": 41.9,
+   "stab_a": 12.4,
+   "stab_b": 0.7
+  },
+  {
+   "t": 27.1,
+   "t_ini": 26.73,
+   "t_fin": 27.33,
+   "caja_f": [
+    0.0,
+    0.344,
+    0.556,
+    0.781
+   ],
+   "nmax": 47,
+   "kind": "sale",
+   "step": 41.6,
+   "stab_a": 3.9,
+   "stab_b": 0.8
+  },
+  {
+   "t": 33.23,
+   "t_ini": 33.23,
+   "t_fin": 33.5,
+   "caja_f": [
+    0.611,
+    0.219,
+    0.889,
+    0.688
+   ],
+   "nmax": 37,
+   "kind": "entra",
+   "step": 70.4,
+   "stab_a": 2.0,
+   "stab_b": 12.4
+  }
+ ],
+ "elementos_sin_ocr": [],
+ "descartados_por_falta_de_texto": [],
+ "ocr_de_cache": true,
+ "splits": [],
+ "info_cortes_parciales": [],
+ "verdad_overlays": [],
+ "verdad_pip_insert": []
+}

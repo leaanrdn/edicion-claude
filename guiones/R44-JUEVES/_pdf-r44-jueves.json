@@ -1,0 +1,110 @@
+{
+ "md": "guiones/R44-JUEVES/mentra-r44-jueves-10.md",
+ "out": "C:/Users/user/Downloads/R44-JUEVES-guiones.pdf",
+ "titulo": "MENTRA LABS — R44 · JUEVES",
+ "subtitulo": "Quinto día del <b>método de explotación</b>: la guía semanal dicta, por creativo, <b>qué winner se calca</b>, <b>a qué público va</b> y <b>con qué hook abre</b>. El jueves es el día del <b>TIEMPO</b>: dos cronológicas semana a semana (carteles de SEMANA en edición), la fonoaudióloga del «nunca es tarde», la cadena de tres eslabones en pizarra, las tres compuertas en pizarrón, el reloj de los horarios sin cara, la retórica del cortisol, el unboxing del «antisocial», los siete vasos del Ginkgo y <b>la hoja de Ginkgo animada que se presenta sola</b>. Públicos de 45 a 65+, hombres y mujeres.",
+ "intro_titulo": "Qué se calcó, y qué se declaró",
+ "intro": "<b>La estructura de cada pieza salió de medir SU winner sobre el video</b>, y desde el 13-08 rige la regla: <b>la estructura sigue a los winners; el texto NO</b> — cada pieza cuenta una historia distinta.<br/><br/><b>Lo declarado del día:</b> tres piezas van <b>CALCO LIBRE</b> (v16 al 92 %, v14 y v06 agotados — se calca el arco, el texto es nuevo) y seis llevan <b>HOOK NUEVO</b>: cuatro por orden de Leandro en el checkpoint del 15-08 (c3, c6, c8, c10), el del c1 porque la semilla dictada ya está entregada en R40, y el del c9 porque el v17 está agotado. El par c1~c2 (las dos cronológicas) va como <b>gemelos declarados</b> — es el despiece que pide la guía: la misma semana contada desde la casa y desde el trabajo.<br/><br/><b>Lo que se les cambió a los winners:</b> el v03 promete silencio al día 30 — acá el plazo va en <b>semanas, afirmando sin curar</b>; el «se puede revertir» de la guía del c3 se reemplaza (familia de cura); y la cronología va SIN posología: los carteles de SEMANA 1 · 2-3 · 4-5 · 6 se componen en edición con texto_pantalla.py, nunca prompteados.",
+ "notas": [
+  [
+   "El animado del c10 — la personificación",
+   "El personaje es <b>una hoja de Ginkgo 3D estilo pixar</b> que habla a cámara en perfect lipsync (voz masculina cálida, rioplatense). Tres imágenes: el personaje en penumbra dorada (madre), el conducto que se abre (cambio TOTAL, b-roll del mecanismo) y los seis compañeros como siluetas doradas detrás (cambio MÍNIMO). Prompts con la cola golden 3D de la casa."
+  ],
+  [
+   "B-roll pendiente de generar",
+   "Dos piezas: <b>CEL3</b> (3D células encendidas que titilan pidiendo) y <b>FRA4</b> (frasco close-up). El 3D se busca antes en _EXCLUSIVOS/ con banco.py."
+  ]
+ ],
+ "creativos": [
+  {
+   "n": 1,
+   "publico": "Mujeres 55-64 · semana a semana",
+   "formato": "TALKING-HEAD · cronológica · v03 cronología en el living, el frasco en la mesa",
+   "dur": "~56 s · 8 bloques",
+   "subs": "karaoke amarillo",
+   "hook": "¿Cuánto demora el pitido en empezar a aflojar de verdad? Seis semanas, y no pasa todo junto: cada una hace una cosa distinta.",
+   "archivo": "r44-c1_talkinghead_cronologia-living_mujeres55"
+  },
+  {
+   "n": 2,
+   "publico": "Hombres 55-64 · la misma línea, en el trabajo",
+   "formato": "TALKING-HEAD · cronológica · v03 cronología al escritorio de noche, la notebook cerrada",
+   "dur": "~55 s · 8 bloques",
+   "subs": "karaoke naranja",
+   "hook": "Hace seis semanas pedía que me repitan todo en las reuniones: el zumbido me tapaba las voces. Hoy encadené tres llamadas sin perderme nada.",
+   "archivo": "r44-c2_talkinghead_cronologia-laboral_hombres55"
+  },
+  {
+   "n": 3,
+   "publico": "Mujeres 65+ · la resignación, nombrada",
+   "formato": "TALKING-HEAD · educacional · v11 fono en la sala de espera vacía, la maqueta del oído en la mano",
+   "dur": "~59 s · 9 bloques",
+   "subs": "karaokebold púrpura",
+   "hook": "Si ya te resignaste al pitido, esto es para vos: la parte del oído que lo fabrica no es la que se gasta con los años. Sigue viva.",
+   "archivo": "r44-c3_talkinghead_fono-nunca-es-tarde_mujeres65"
+  },
+  {
+   "n": 4,
+   "publico": "Mujeres 45-54 · el Ginkgo solo no alcanza",
+   "formato": "TALKING-HEAD · demostrativa · v16 pizarra blanca (dibujo: EL BANQUITO)",
+   "dur": "~49 s · 7 bloques",
+   "subs": "karaoke amarillo",
+   "hook": "¿Todavía no probaste el Ginkgo para el pitido? Esperá antes de comprarlo suelto: te abre la sangre, pero solo no te apaga la noche.",
+   "archivo": "r44-c4_talkinghead_pizarra-cadena-ginkgo_mujeres45"
+  },
+  {
+   "n": 5,
+   "publico": "Hombres 65+ · tres fallas a la vez",
+   "formato": "TALKING-HEAD · enumerativa · v18 pizarrón verde (dibujo: EL TABLERO DEL AUTO)",
+   "dur": "~63 s · 9 bloques",
+   "subs": "karaoke naranja",
+   "hook": "Después de los sesenta y cinco fallan tres cosas en el oído a la vez. Y de la tercera no habla nadie: el oído se repara más lento.",
+   "archivo": "r44-c5_talkinghead_pizarron-compuertas_hombres65"
+  },
+  {
+   "n": 6,
+   "publico": "Hombres 55-64 · los horarios del pitido",
+   "formato": "FACELESS · convergencia · v14 pizarra (dibujo: LAS DOS LÍNEAS)",
+   "dur": "~48 s · 7 bloques",
+   "subs": "karaoke amarillo",
+   "hook": "Tu pitido tiene horarios: a la mañana grita, al mediodía se esconde, a la noche vuelve. No cambia él: cambia lo que lo tapa.",
+   "archivo": "r44-c6_faceless_reloj-horarios_hombres55"
+  },
+  {
+   "n": 7,
+   "publico": "Mujeres 45-54 · el cortisol le sube el volumen",
+   "formato": "TALKING-HEAD · retórica · v07 unboxing en la cocina",
+   "dur": "~43 s · 6 bloques",
+   "subs": "karaokebold negro",
+   "hook": "Tu zumbido no necesita que lo aguantes mejor: necesita que baje el cortisol. En esta etapa anda por las nubes.",
+   "archivo": "r44-c7_talkinghead_cocina-cortisol_mujeres45"
+  },
+  {
+   "n": 8,
+   "publico": "Hombres 65+ · me creen antisocial",
+   "formato": "TALKING-HEAD · mono-tema (social) · v06 unboxing en el recibidor",
+   "dur": "~42 s · 6 bloques",
+   "subs": "karaokebold púrpura",
+   "hook": "En casa me inventaron una versión: se puso mañoso. Si a vos también te la inventaron, no estás solo — es el pitido.",
+   "archivo": "r44-c8_talkinghead_unboxing-antisocial_hombres65"
+  },
+  {
+   "n": 9,
+   "publico": "Hombres 55-64 · el que hace el trabajo pesado",
+   "formato": "TALKING-HEAD · mono-tema (Ginkgo) · v17 los siete vasos",
+   "dur": "~47 s · 7 bloques",
+   "subs": "karaoke naranja",
+   "hook": "Comprar Ginkgo suelto no te va a bajar el pitido. Esto sí: el Ginkgo empujando la sangre, y estos seis vasos sosteniendo lo que abre.",
+   "archivo": "r44-c9_talkinghead_siete-vasos-ginkgo_hombres55"
+  },
+  {
+   "n": 10,
+   "publico": "Mujeres 55-64 · el activo se presenta",
+   "formato": "ANIMADO · animado · v01 personificación 3D",
+   "dur": "~55 s · 8 bloques",
+   "subs": "karaokebold negro",
+   "hook": "Tu oído me pide hace años y vos nunca me mandaste. Soy el Ginkgo biloba, y hoy vengo a presentarme — con mis seis compañeros.",
+   "archivo": "r44-c10_animado_hoja-de-ginkgo_mujeres55"
+  }
+ ]
+}

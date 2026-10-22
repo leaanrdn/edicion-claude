@@ -1,0 +1,6143 @@
+{
+ "ref": "R68-jj3",
+ "dur_s": 144.59,
+ "auditado_hasta_s": null,
+ "planos": [
+  {
+   "t0": 0.0,
+   "t1": 1.63,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "persona": {
+    "mirada": false,
+    "postura": "de_pie",
+    "orient": "perfil",
+    "animo": null,
+    "sexo": null
+   },
+   "desc": "3d full · de pie · perfil · no mira a cámara",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 17.78,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 0.851,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 11.93,
+    "dif_principio_fin": 31.07,
+    "n_cuadros": 36,
+    "n_pares": 12,
+    "margen_cuadros": [
+     6,
+     6
+    ],
+    "residuo": 6.51,
+    "rho1": 0.209,
+    "rho2": 0.335,
+    "transformacion": {
+     "escala": 1.016,
+     "tx": -0.035,
+     "ty": -0.018
+    }
+   },
+   "actividad_tramos": [
+    {
+     "t0": 0.2,
+     "t1": 1.3,
+     "zona": "centro-der",
+     "energia": 11.05,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": null,
+    "motivo": "inicio del video"
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "t0": 1.63,
+   "t1": 3.4,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "persona": {
+    "mirada": false,
+    "postura": null,
+    "orient": "perfil",
+    "animo": "preocupado",
+    "sexo": "hombre"
+   },
+   "desc": "3d full · perfil · no mira a cámara · hombre",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 6.152,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 0.999,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 2.8,
+    "dif_principio_fin": 9.23,
+    "n_cuadros": 41,
+    "n_pares": 14,
+    "margen_cuadros": [
+     6,
+     6
+    ],
+    "residuo": 6.46,
+    "rho1": 0.699,
+    "rho2": 0.869,
+    "transformacion": {
+     "escala": 0.974,
+     "tx": 0.006,
+     "ty": 0.013
+    }
+   },
+   "actividad_tramos": [
+    {
+     "t0": 1.83,
+     "t1": 3.13,
+     "zona": "centro-der",
+     "energia": 3.0,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "t0": 3.4,
+   "t1": 4.6,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "persona": {
+    "mirada": false,
+    "postura": "sentado",
+    "orient": "perfil",
+    "animo": "preocupado",
+    "sexo": "hombre"
+   },
+   "desc": "persona_muda full · sentado · perfil · no mira a cámara · hombre",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 5.908,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 0.999,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 2.44,
+    "dif_principio_fin": 9.85,
+    "n_cuadros": 28,
+    "n_pares": 10,
+    "margen_cuadros": [
+     4,
+     4
+    ],
+    "residuo": 11.54,
+    "rho1": 1.171,
+    "rho2": 0.763,
+    "transformacion": {
+     "escala": 0.958,
+     "tx": -0.002,
+     "ty": 0.038
+    }
+   },
+   "actividad_tramos": [
+    {
+     "t0": 3.53,
+     "t1": 4.43,
+     "zona": "arriba-der",
+     "energia": 1.6,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "t0": 4.6,
+   "t1": 5.6,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "persona": {
+    "mirada": false,
+    "postura": null,
+    "orient": "perfil",
+    "animo": "preocupado",
+    "sexo": "hombre"
+   },
+   "desc": "persona_muda full · perfil · no mira a cámara · hombre",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 9.622,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 1.0,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 4.99,
+    "dif_principio_fin": 4.53,
+    "n_cuadros": 22,
+    "n_pares": 8,
+    "margen_cuadros": [
+     4,
+     4
+    ],
+    "residuo": 3.48,
+    "rho1": 0.768,
+    "rho2": 1.094,
+    "transformacion": {
+     "escala": 0.99,
+     "tx": 0.009,
+     "ty": 0.001
+    }
+   },
+   "actividad_tramos": [
+    {
+     "t0": 4.73,
+     "t1": 5.43,
+     "zona": "arriba-der",
+     "energia": 4.95,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "t0": 5.6,
+   "t1": 6.6,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "persona": {
+    "mirada": false,
+    "postura": null,
+    "orient": "perfil",
+    "animo": "preocupado",
+    "sexo": "hombre"
+   },
+   "desc": "persona_muda full · perfil · no mira a cámara · hombre",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 6.0,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 0.988,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 4.47,
+    "dif_principio_fin": 7.1,
+    "n_cuadros": 16,
+    "n_pares": 6,
+    "margen_cuadros": [
+     4,
+     10
+    ],
+    "residuo": 4.66,
+    "rho1": 0.656,
+    "rho2": 0.622,
+    "transformacion": {
+     "escala": 1.005,
+     "tx": -0.05,
+     "ty": 0.005
+    }
+   },
+   "actividad_tramos": [
+    {
+     "t0": 5.73,
+     "t1": 6.23,
+     "zona": "centro-der",
+     "energia": 4.2,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "duracion_s": 0.97,
+    "antes_s": 0.33,
+    "despues_s": 0.63,
+    "tipo": "deslizamiento"
+   }
+  },
+  {
+   "t0": 6.6,
+   "t1": 7.27,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "persona": {
+    "mirada": true,
+    "postura": null,
+    "orient": "perfil",
+    "animo": "sonriente",
+    "sexo": "hombre"
+   },
+   "desc": "persona_muda full · perfil · mira a cámara · hombre",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 18.934,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 0.998,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 9.8,
+    "dif_principio_fin": 17.66,
+    "n_cuadros": 8,
+    "n_pares": 3,
+    "margen_cuadros": [
+     6,
+     6
+    ],
+    "residuo": 7.29,
+    "rho1": 0.413,
+    "rho2": 0.608,
+    "transformacion": {
+     "escala": 1.01,
+     "tx": -0.048,
+     "ty": -0.051
+    }
+   },
+   "actividad_tramos": [
+    {
+     "t0": 6.8,
+     "t1": 7.03,
+     "zona": null,
+     "energia": null,
+     "activo": null
+    }
+   ],
+   "apertura": {
+    "duracion_s": 0.97,
+    "antes_s": 0.33,
+    "despues_s": 0.63,
+    "tipo": "deslizamiento"
+   },
+   "salida": {
+    "duracion_s": 0.33,
+    "antes_s": 0.33,
+    "despues_s": 0.0,
+    "tipo": "deslizamiento"
+   }
+  },
+  {
+   "t0": 7.27,
+   "t1": 8.77,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "persona": {
+    "mirada": null,
+    "postura": null,
+    "orient": null,
+    "animo": null,
+    "sexo": null
+   },
+   "desc": "3d full",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 14.443,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 0.998,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 7.75,
+    "dif_principio_fin": 18.97,
+    "n_cuadros": 25,
+    "n_pares": 9,
+    "margen_cuadros": [
+     5,
+     14
+    ],
+    "residuo": 19.48,
+    "rho1": 1.027,
+    "rho2": 1.073,
+    "transformacion": {
+     "escala": 0.989,
+     "tx": 0.023,
+     "ty": -0.008
+    }
+   },
+   "actividad_tramos": [
+    {
+     "t0": 7.47,
+     "t1": 7.87,
+     "zona": "arriba-der",
+     "energia": 6.03,
+     "activo": true
+    },
+    {
+     "t0": 7.87,
+     "t1": 8.27,
+     "zona": "arriba-der",
+     "energia": 10.58,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "duracion_s": 0.33,
+    "antes_s": 0.33,
+    "despues_s": 0.0,
+    "tipo": "deslizamiento"
+   },
+   "salida": {
+    "duracion_s": 0.7,
+    "antes_s": 0.33,
+    "despues_s": 0.37,
+    "tipo": "fundido"
+   }
+  },
+  {
+   "t0": 8.77,
+   "t1": 9.1,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "2d",
+   "persona": {
+    "mirada": null,
+    "postura": null,
+    "orient": null,
+    "animo": null,
+    "sexo": null
+   },
+   "desc": "2d full",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 14.011,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 0.702,
+   "movimiento": "indeterminado",
+   "movimiento_detalle": {
+    "motivo": "2 cuadros comparables a 100 ms",
+    "n_cuadros": 4,
+    "n_pares": 2
+   },
+   "apertura": {
+    "duracion_s": 0.7,
+    "antes_s": 0.33,
+    "despues_s": 0.37,
+    "tipo": "fundido"
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "t0": 9.1,
+   "t1": 10.2,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "persona": {
+    "mirada": false,
+    "postura": "sentado",
+    "orient": "perfil",
+    "animo": "preocupado",
+    "sexo": "hombre"
+   },
+   "desc": "persona_muda full · sentado · perfil · no mira a cámara · hombre",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 2.626,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 1.0,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 1.32,
+    "dif_principio_fin": 4.89,
+    "n_cuadros": 25,
+    "n_pares": 9,
+    "margen_cuadros": [
+     4,
+     4
+    ],
+    "residuo": 3.5,
+    "rho1": 0.715,
+    "rho2": 0.828,
+    "transformacion": {
+     "escala": 0.99,
+     "tx": 0.006,
+     "ty": 0.003
+    }
+   },
+   "actividad_tramos": [
+    {
+     "t0": 9.23,
+     "t1": 10.03,
+     "zona": "centro-der",
+     "energia": 1.32,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "t0": 10.2,
+   "t1": 12.07,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "persona": {
+    "mirada": false,
+    "postura": "de_pie",
+    "orient": "perfil",
+    "animo": "preocupado",
+    "sexo": "hombre"
+   },
+   "desc": "3d full · de pie · perfil · no mira a cámara · hombre",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 5.845,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 0.999,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 2.68,
+    "dif_principio_fin": 12.74,
+    "n_cuadros": 42,
+    "n_pares": 14,
+    "margen_cuadros": [
+     7,
+     7
+    ],
+    "residuo": 11.18,
+    "rho1": 0.878,
+    "rho2": 0.821,
+    "transformacion": {
+     "escala": 1.004,
+     "tx": 0.045,
+     "ty": -0.009
+    }
+   },
+   "actividad_tramos": [
+    {
+     "t0": 10.43,
+     "t1": 10.83,
+     "zona": "abajo-izq",
+     "energia": 3.91,
+     "activo": true
+    },
+    {
+     "t0": 10.83,
+     "t1": 11.73,
+     "zona": "centro-der",
+     "energia": 2.44,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "t0": 12.07,
+   "t1": 13.9,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": true,
+   "tipo_imagen": "persona_muda",
+   "persona": {
+    "mirada": false,
+    "postura": "acostado",
+    "orient": "perfil",
+    "animo": "preocupado",
+    "sexo": "hombre"
+   },
+   "desc": "persona_muda full · acostado · perfil · no mira a cámara · hombre",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 1.493,
+   "_medio_ambiguo": true,
+   "_pr_tipo": 0.999,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 0.85,
+    "dif_principio_fin": 1.66,
+    "n_cuadros": 42,
+    "n_pares": 14,
+    "margen_cuadros": [
+     6,
+     6
+    ],
+    "residuo": 1.92,
+    "rho1": 1.153,
+    "rho2": 1.04,
+    "transformacion": {
+     "escala": 0.999,
+     "tx": -0.0,
+     "ty": 0.002
+    }
+   },
+   "actividad_tramos": [
+    {
+     "t0": 12.3,
+     "t1": 13.6,
+     "zona": "centro-der",
+     "energia": 0.94,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "t0": 13.9,
+   "t1": 15.8,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": true,
+   "tipo_imagen": "persona_muda",
+   "persona": {
+    "mirada": false,
+    "postura": "sentado",
+    "orient": "perfil",
+    "animo": "preocupado",
+    "sexo": "mujer"
+   },
+   "desc": "persona_muda full · sentado · perfil · no mira a cámara · mujer",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 1.152,
+   "_medio_ambiguo": true,
+   "_pr_tipo": 1.0,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 0.73,
+    "dif_principio_fin": 1.57,
+    "n_cuadros": 43,
+    "n_pares": 15,
+    "margen_cuadros": [
+     7,
+     7
+    ],
+    "residuo": 1.76,
+    "rho1": 1.126,
+    "rho2": 0.978,
+    "transformacion": {
+     "escala": 1.001,
+     "tx": 0.006,
+     "ty": -0.002
+    }
+   },
+   "actividad_tramos": [
+    {
+     "t0": 14.13,
+     "t1": 15.53,
+     "zona": "abajo-der",
+     "energia": 0.81,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "t0": 15.8,
+   "t1": 18.1,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "persona": {
+    "mirada": false,
+    "postura": "sentado",
+    "orient": "perfil",
+    "animo": "preocupado",
+    "sexo": "hombre"
+   },
+   "desc": "persona_muda full · sentado · perfil · no mira a cámara · hombre",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 2.886,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 0.997,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 1.18,
+    "dif_principio_fin": 7.99,
+    "n_cuadros": 53,
+    "n_pares": 18,
+    "margen_cuadros": [
+     8,
+     8
+    ],
+    "residuo": 2.64,
+    "rho1": 0.331,
+    "rho2": 0.438,
+    "transformacion": {
+     "escala": 0.949,
+     "tx": 0.03,
+     "ty": 0.024
+    }
+   },
+   "actividad_tramos": [
+    {
+     "t0": 16.07,
+     "t1": 17.77,
+     "zona": "centro-der",
+     "energia": 1.22,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "t0": 18.1,
+   "t1": 25.17,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "persona": {
+    "mirada": false,
+    "postura": null,
+    "orient": "frente",
+    "animo": "preocupado",
+    "sexo": "hombre"
+   },
+   "desc": "3d full · frente · no mira a cámara · hombre",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 3.562,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 0.958,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 2.27,
+    "dif_principio_fin": 24.61,
+    "n_cuadros": 162,
+    "n_pares": 54,
+    "margen_cuadros": [
+     25,
+     25
+    ]
+   },
+   "actividad_tramos": [
+    {
+     "t0": 18.93,
+     "t1": 24.23,
+     "zona": "arriba-der",
+     "energia": 4.53,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "t0": 25.17,
+   "t1": 29.23,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "persona": {
+    "mirada": true,
+    "postura": "de_pie",
+    "orient": "frente",
+    "animo": "preocupado",
+    "sexo": "hombre"
+   },
+   "desc": "persona_muda full · de pie · frente · mira a cámara · hombre",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 4.788,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 0.986,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 2.45,
+    "dif_principio_fin": 9.17,
+    "n_cuadros": 92,
+    "n_pares": 31,
+    "margen_cuadros": [
+     14,
+     14
+    ],
+    "residuo": 13.31,
+    "rho1": 1.45,
+    "rho2": 1.066,
+    "transformacion": {
+     "escala": 1.071,
+     "tx": -0.01,
+     "ty": -0.038
+    }
+   },
+   "actividad_tramos": [
+    {
+     "t0": 25.67,
+     "t1": 28.37,
+     "zona": "arriba-der",
+     "energia": 2.3,
+     "activo": true
+    },
+    {
+     "t0": 28.37,
+     "t1": 28.67,
+     "zona": "arriba-der",
+     "energia": 6.21,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "t0": 29.23,
+   "t1": 33.6,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "persona": {
+    "mirada": false,
+    "postura": "sentado",
+    "orient": "perfil",
+    "animo": "preocupado",
+    "sexo": "hombre"
+   },
+   "desc": "persona_muda full · sentado · perfil · no mira a cámara · hombre",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 6.097,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 1.0,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 3.21,
+    "dif_principio_fin": 25.36,
+    "n_cuadros": 99,
+    "n_pares": 33,
+    "margen_cuadros": [
+     16,
+     16
+    ],
+    "residuo": 15.92,
+    "rho1": 0.628,
+    "rho2": 0.7,
+    "transformacion": {
+     "escala": 0.953,
+     "tx": 0.051,
+     "ty": 0.007
+    }
+   },
+   "actividad_tramos": [
+    {
+     "t0": 29.77,
+     "t1": 32.97,
+     "zona": "centro-izq",
+     "energia": 3.28,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "t0": 33.6,
+   "t1": 34.97,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "persona": {
+    "mirada": true,
+    "postura": "de_pie",
+    "orient": "frente",
+    "animo": "preocupado",
+    "sexo": "hombre"
+   },
+   "desc": "persona_muda full · de pie · frente · mira a cámara · hombre",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 5.779,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 1.0,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 3.12,
+    "dif_principio_fin": 11.01,
+    "n_cuadros": 31,
+    "n_pares": 11,
+    "margen_cuadros": [
+     5,
+     5
+    ],
+    "residuo": 6.15,
+    "rho1": 0.559,
+    "rho2": 0.603,
+    "transformacion": {
+     "escala": 0.994,
+     "tx": 0.03,
+     "ty": -0.031
+    }
+   },
+   "actividad_tramos": [
+    {
+     "t0": 33.77,
+     "t1": 34.77,
+     "zona": "centro-izq",
+     "energia": 3.38,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "t0": 34.97,
+   "t1": 36.33,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "persona": {
+    "mirada": false,
+    "postura": null,
+    "orient": "perfil",
+    "animo": "preocupado",
+    "sexo": "hombre"
+   },
+   "desc": "persona_muda full · perfil · no mira a cámara · hombre",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 2.864,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 0.999,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 1.22,
+    "dif_principio_fin": 5.13,
+    "n_cuadros": 29,
+    "n_pares": 10,
+    "margen_cuadros": [
+     5,
+     5
+    ],
+    "residuo": 3.75,
+    "rho1": 0.732,
+    "rho2": 0.723,
+    "transformacion": {
+     "escala": 1.007,
+     "tx": 0.007,
+     "ty": 0.004
+    }
+   },
+   "actividad_tramos": [
+    {
+     "t0": 35.17,
+     "t1": 36.07,
+     "zona": "centro-der",
+     "energia": 1.32,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "t0": 36.33,
+   "t1": 37.7,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "pov",
+   "persona": {
+    "mirada": null,
+    "postura": null,
+    "orient": null,
+    "animo": null,
+    "sexo": null
+   },
+   "desc": "pov full",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 4.725,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 1.0,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 3.55,
+    "dif_principio_fin": 12.76,
+    "n_cuadros": 31,
+    "n_pares": 11,
+    "margen_cuadros": [
+     5,
+     5
+    ],
+    "residuo": 14.15,
+    "rho1": 1.109,
+    "rho2": 1.199,
+    "transformacion": {
+     "escala": 1.014,
+     "tx": 0.001,
+     "ty": -0.015
+    }
+   },
+   "actividad_tramos": [
+    {
+     "t0": 36.5,
+     "t1": 37.1,
+     "zona": "centro-izq",
+     "energia": 4.65,
+     "activo": true
+    },
+    {
+     "t0": 37.1,
+     "t1": 37.5,
+     "zona": "centro-izq",
+     "energia": 1.2,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "t0": 37.7,
+   "t1": 41.77,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "persona": {
+    "mirada": null,
+    "postura": null,
+    "orient": null,
+    "animo": null,
+    "sexo": null
+   },
+   "desc": "3d full",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 5.472,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 0.983,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 3.05,
+    "dif_principio_fin": 21.92,
+    "n_cuadros": 92,
+    "n_pares": 31,
+    "margen_cuadros": [
+     15,
+     15
+    ],
+    "residuo": 17.36,
+    "rho1": 0.792,
+    "rho2": 0.731,
+    "transformacion": {
+     "escala": 0.973,
+     "tx": -0.03,
+     "ty": -0.007
+    }
+   },
+   "actividad_tramos": [
+    {
+     "t0": 38.2,
+     "t1": 41.2,
+     "zona": "abajo-der",
+     "energia": 4.41,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "t0": 41.77,
+   "t1": 45.43,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "persona": {
+    "mirada": false,
+    "postura": "de_pie",
+    "orient": "perfil",
+    "animo": "preocupado",
+    "sexo": "hombre"
+   },
+   "desc": "persona_muda full · de pie · perfil · no mira a cámara · hombre",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 3.313,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 1.0,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 1.67,
+    "dif_principio_fin": 15.68,
+    "n_cuadros": 82,
+    "n_pares": 28,
+    "margen_cuadros": [
+     13,
+     13
+    ],
+    "residuo": 7.35,
+    "rho1": 0.469,
+    "rho2": 0.462,
+    "transformacion": {
+     "escala": 0.946,
+     "tx": 0.075,
+     "ty": 0.029
+    }
+   },
+   "actividad_tramos": [
+    {
+     "t0": 42.23,
+     "t1": 44.93,
+     "zona": "centro-izq",
+     "energia": 1.84,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "t0": 45.43,
+   "t1": 48.5,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "persona": {
+    "mirada": false,
+    "postura": "de_pie",
+    "orient": null,
+    "animo": null,
+    "sexo": "hombre"
+   },
+   "desc": "persona_muda full · de pie · no mira a cámara · hombre",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 4.36,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 0.993,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 2.79,
+    "dif_principio_fin": 19.54,
+    "n_cuadros": 70,
+    "n_pares": 24,
+    "margen_cuadros": [
+     11,
+     11
+    ],
+    "residuo": 13.68,
+    "rho1": 0.7,
+    "rho2": 0.863,
+    "transformacion": {
+     "escala": 0.959,
+     "tx": 0.025,
+     "ty": 0.015
+    }
+   },
+   "actividad_tramos": [
+    {
+     "t0": 45.8,
+     "t1": 48.1,
+     "zona": "arriba-der",
+     "energia": 2.79,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "t0": 48.5,
+   "t1": 51.7,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "pov",
+   "persona": {
+    "mirada": null,
+    "postura": null,
+    "orient": null,
+    "animo": null,
+    "sexo": null
+   },
+   "desc": "pov full",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 3.346,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 0.987,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 2.31,
+    "dif_principio_fin": 7.05,
+    "n_cuadros": 72,
+    "n_pares": 24,
+    "margen_cuadros": [
+     12,
+     12
+    ],
+    "residuo": 4.28,
+    "rho1": 0.607,
+    "rho2": 0.854,
+    "transformacion": {
+     "escala": 1.057,
+     "tx": -0.093,
+     "ty": -0.025
+    }
+   },
+   "actividad_tramos": [
+    {
+     "t0": 48.9,
+     "t1": 51.2,
+     "zona": "centro-der",
+     "energia": 2.31,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "t0": 51.7,
+   "t1": 55.53,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "persona": {
+    "mirada": false,
+    "postura": "sentado",
+    "orient": "frente",
+    "animo": "preocupado",
+    "sexo": "hombre"
+   },
+   "desc": "persona_muda full · sentado · frente · no mira a cámara · hombre",
+   "_hablando": true,
+   "_razon": "",
+   "_mov": 1.826,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 1.0,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 0.76,
+    "dif_principio_fin": 5.06,
+    "n_cuadros": 86,
+    "n_pares": 29,
+    "margen_cuadros": [
+     14,
+     14
+    ],
+    "residuo": 5.94,
+    "rho1": 1.176,
+    "rho2": 1.181,
+    "transformacion": {
+     "escala": 1.0,
+     "tx": 0.0,
+     "ty": 0.001
+    }
+   },
+   "actividad_tramos": [
+    {
+     "t0": 52.17,
+     "t1": 54.97,
+     "zona": "centro-der",
+     "energia": 0.89,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "t0": 55.53,
+   "t1": 58.87,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "persona": {
+    "mirada": false,
+    "postura": null,
+    "orient": null,
+    "animo": null,
+    "sexo": "mujer"
+   },
+   "desc": "3d full · no mira a cámara · mujer",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 4.337,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 0.985,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 1.51,
+    "dif_principio_fin": 20.97,
+    "n_cuadros": 76,
+    "n_pares": 26,
+    "margen_cuadros": [
+     12,
+     12
+    ]
+   },
+   "actividad_tramos": [
+    {
+     "t0": 55.93,
+     "t1": 58.43,
+     "zona": "abajo-der",
+     "energia": 0.94,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "t0": 58.87,
+   "t1": 60.97,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "pov",
+   "persona": {
+    "mirada": false,
+    "postura": null,
+    "orient": null,
+    "animo": null,
+    "sexo": "hombre"
+   },
+   "desc": "pov full · no mira a cámara · hombre",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 2.506,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 0.998,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 0.54,
+    "dif_principio_fin": 4.39,
+    "n_cuadros": 48,
+    "n_pares": 16,
+    "margen_cuadros": [
+     7,
+     7
+    ],
+    "residuo": 4.28,
+    "rho1": 0.974,
+    "rho2": 1.051,
+    "transformacion": {
+     "escala": 1.012,
+     "tx": -0.001,
+     "ty": -0.006
+    }
+   },
+   "actividad_tramos": [
+    {
+     "t0": 59.13,
+     "t1": 60.63,
+     "zona": "abajo-der",
+     "energia": 0.49,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "t0": 60.97,
+   "t1": 63.83,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "pov",
+   "persona": {
+    "mirada": null,
+    "postura": null,
+    "orient": null,
+    "animo": null,
+    "sexo": "mujer"
+   },
+   "desc": "pov full · mujer",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 2.036,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 1.0,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 0.96,
+    "dif_principio_fin": 4.98,
+    "n_cuadros": 64,
+    "n_pares": 22,
+    "margen_cuadros": [
+     10,
+     10
+    ],
+    "residuo": 5.22,
+    "rho1": 1.049,
+    "rho2": 1.14,
+    "transformacion": {
+     "escala": 1.005,
+     "tx": 0.002,
+     "ty": 0.002
+    }
+   },
+   "actividad_tramos": [
+    {
+     "t0": 61.33,
+     "t1": 63.43,
+     "zona": "centro-izq",
+     "energia": 1.02,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "t0": 63.83,
+   "t1": 65.63,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "persona": {
+    "mirada": null,
+    "postura": null,
+    "orient": null,
+    "animo": null,
+    "sexo": null
+   },
+   "desc": "3d full",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 10.408,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 1.0,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 6.18,
+    "dif_principio_fin": 25.19,
+    "n_cuadros": 41,
+    "n_pares": 14,
+    "margen_cuadros": [
+     6,
+     6
+    ],
+    "residuo": 20.25,
+    "rho1": 0.804,
+    "rho2": 0.899,
+    "transformacion": {
+     "escala": 0.875,
+     "tx": 0.112,
+     "ty": 0.018
+    }
+   },
+   "actividad_tramos": [
+    {
+     "t0": 64.03,
+     "t1": 65.33,
+     "zona": "abajo-izq",
+     "energia": 6.76,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "t0": 65.63,
+   "t1": 67.27,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "persona": {
+    "mirada": false,
+    "postura": null,
+    "orient": "perfil",
+    "animo": "preocupado",
+    "sexo": "hombre"
+   },
+   "desc": "persona_muda full · perfil · no mira a cámara · hombre",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 4.408,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 0.999,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 2.4,
+    "dif_principio_fin": 14.98,
+    "n_cuadros": 37,
+    "n_pares": 13,
+    "margen_cuadros": [
+     6,
+     6
+    ],
+    "residuo": 8.23,
+    "rho1": 0.55,
+    "rho2": 0.554,
+    "transformacion": {
+     "escala": 0.961,
+     "tx": 0.022,
+     "ty": 0.019
+    }
+   },
+   "actividad_tramos": [
+    {
+     "t0": 65.83,
+     "t1": 67.03,
+     "zona": "abajo-izq",
+     "energia": 2.74,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "t0": 67.27,
+   "t1": 70.63,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "persona": {
+    "mirada": false,
+    "postura": null,
+    "orient": "perfil",
+    "animo": "preocupado",
+    "sexo": "hombre"
+   },
+   "desc": "3d full · perfil · no mira a cámara · hombre",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 5.136,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 0.999,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 4.01,
+    "dif_principio_fin": 33.6,
+    "n_cuadros": 75,
+    "n_pares": 25,
+    "margen_cuadros": [
+     12,
+     12
+    ],
+    "residuo": 33.7,
+    "rho1": 1.003,
+    "rho2": 1.09,
+    "transformacion": {
+     "escala": 0.992,
+     "tx": -0.011,
+     "ty": 0.003
+    }
+   },
+   "actividad_tramos": [
+    {
+     "t0": 67.7,
+     "t1": 68.9,
+     "zona": "centro-izq",
+     "energia": 2.57,
+     "activo": true
+    },
+    {
+     "t0": 68.9,
+     "t1": 70.1,
+     "zona": "centro-der",
+     "energia": 6.59,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "t0": 70.63,
+   "t1": 73.57,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "persona": {
+    "mirada": null,
+    "postura": null,
+    "orient": null,
+    "animo": null,
+    "sexo": null
+   },
+   "desc": "3d full",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 8.653,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 0.999,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 6.02,
+    "dif_principio_fin": 16.23,
+    "n_cuadros": 66,
+    "n_pares": 22,
+    "margen_cuadros": [
+     11,
+     11
+    ],
+    "residuo": 16.78,
+    "rho1": 1.033,
+    "rho2": 1.09,
+    "transformacion": {
+     "escala": 0.97,
+     "tx": 0.048,
+     "ty": -0.018
+    }
+   },
+   "actividad_tramos": [
+    {
+     "t0": 71.0,
+     "t1": 71.7,
+     "zona": "centro-izq",
+     "energia": 4.25,
+     "activo": true
+    },
+    {
+     "t0": 71.7,
+     "t1": 73.1,
+     "zona": "centro-der",
+     "energia": 6.83,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "t0": 73.57,
+   "t1": 76.3,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "persona": {
+    "mirada": null,
+    "postura": null,
+    "orient": null,
+    "animo": null,
+    "sexo": null
+   },
+   "desc": "3d full",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 7.831,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 1.0,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 4.64,
+    "dif_principio_fin": 30.11,
+    "n_cuadros": 61,
+    "n_pares": 21,
+    "margen_cuadros": [
+     10,
+     10
+    ],
+    "residuo": 18.68,
+    "rho1": 0.62,
+    "rho2": 0.68,
+    "transformacion": {
+     "escala": 0.844,
+     "tx": 0.031,
+     "ty": 0.045
+    }
+   },
+   "actividad_tramos": [
+    {
+     "t0": 73.93,
+     "t1": 75.93,
+     "zona": "abajo-der",
+     "energia": 5.13,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "t0": 76.3,
+   "t1": 79.2,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "persona": {
+    "mirada": null,
+    "postura": null,
+    "orient": null,
+    "animo": null,
+    "sexo": null
+   },
+   "desc": "3d full",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 2.004,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 0.999,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 1.25,
+    "dif_principio_fin": 12.46,
+    "n_cuadros": 67,
+    "n_pares": 23,
+    "margen_cuadros": [
+     10,
+     10
+    ],
+    "residuo": 13.65,
+    "rho1": 1.095,
+    "rho2": 0.981,
+    "transformacion": {
+     "escala": 0.992,
+     "tx": -0.006,
+     "ty": 0.001
+    }
+   },
+   "actividad_tramos": [
+    {
+     "t0": 76.63,
+     "t1": 77.13,
+     "zona": "centro-der",
+     "energia": 0.7,
+     "activo": true
+    },
+    {
+     "t0": 77.13,
+     "t1": 78.83,
+     "zona": "centro-izq",
+     "energia": 1.33,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "t0": 79.2,
+   "t1": 83.27,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "persona": {
+    "mirada": false,
+    "postura": "de_pie",
+    "orient": "perfil",
+    "animo": "preocupado",
+    "sexo": "hombre"
+   },
+   "desc": "3d full · de pie · perfil · no mira a cámara · hombre",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 8.5,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 1.0,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 5.87,
+    "dif_principio_fin": 45.94,
+    "n_cuadros": 92,
+    "n_pares": 31,
+    "margen_cuadros": [
+     15,
+     15
+    ],
+    "residuo": 23.66
+   },
+   "actividad_tramos": [
+    {
+     "t0": 79.7,
+     "t1": 81.4,
+     "zona": "abajo-der",
+     "energia": 4.33,
+     "activo": true
+    },
+    {
+     "t0": 81.4,
+     "t1": 82.7,
+     "zona": "abajo-der",
+     "energia": 8.12,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "t0": 83.27,
+   "t1": 87.33,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "persona": {
+    "mirada": true,
+    "postura": null,
+    "orient": "frente",
+    "animo": "preocupado",
+    "sexo": "hombre"
+   },
+   "desc": "persona_muda full · frente · mira a cámara · hombre",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 3.298,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 0.999,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 1.79,
+    "dif_principio_fin": 7.51,
+    "n_cuadros": 92,
+    "n_pares": 31,
+    "margen_cuadros": [
+     14,
+     14
+    ],
+    "residuo": 7.24,
+    "rho1": 0.963,
+    "rho2": 0.9,
+    "transformacion": {
+     "escala": 1.035,
+     "tx": -0.053,
+     "ty": -0.021
+    }
+   },
+   "actividad_tramos": [
+    {
+     "t0": 83.77,
+     "t1": 86.77,
+     "zona": "centro-izq",
+     "energia": 1.87,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "t0": 87.33,
+   "t1": 89.33,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "selfie",
+   "persona": {
+    "mirada": true,
+    "postura": "de_pie",
+    "orient": "frente",
+    "animo": "sonriente",
+    "sexo": "mujer"
+   },
+   "desc": "selfie full · de pie · frente · mira a cámara · mujer",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 4.731,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 0.561,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 1.66,
+    "dif_principio_fin": 10.57,
+    "n_cuadros": 45,
+    "n_pares": 15,
+    "margen_cuadros": [
+     7,
+     7
+    ],
+    "residuo": 8.87,
+    "rho1": 0.839,
+    "rho2": 0.956,
+    "transformacion": {
+     "escala": 1.014,
+     "tx": -0.006,
+     "ty": -0.005
+    }
+   },
+   "actividad_tramos": [
+    {
+     "t0": 87.57,
+     "t1": 88.97,
+     "zona": "centro-der",
+     "energia": 2.21,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "t0": 89.33,
+   "t1": 91.43,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "persona": {
+    "mirada": false,
+    "postura": null,
+    "orient": "perfil",
+    "animo": "neutro",
+    "sexo": "hombre"
+   },
+   "desc": "persona_muda full · perfil · no mira a cámara · hombre",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 6.314,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 1.0,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 2.42,
+    "dif_principio_fin": 14.06,
+    "n_cuadros": 48,
+    "n_pares": 16,
+    "margen_cuadros": [
+     7,
+     7
+    ],
+    "residuo": 12.38,
+    "rho1": 0.881,
+    "rho2": 0.835,
+    "transformacion": {
+     "escala": 1.009,
+     "tx": -0.014,
+     "ty": -0.029
+    }
+   },
+   "actividad_tramos": [
+    {
+     "t0": 89.57,
+     "t1": 90.57,
+     "zona": "centro-izq",
+     "energia": 2.55,
+     "activo": true
+    },
+    {
+     "t0": 90.57,
+     "t1": 91.07,
+     "zona": "abajo-izq",
+     "energia": 8.01,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "t0": 91.43,
+   "t1": 95.03,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "persona": {
+    "mirada": false,
+    "postura": null,
+    "orient": "perfil",
+    "animo": null,
+    "sexo": null
+   },
+   "desc": "3d full · perfil · no mira a cámara",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 4.475,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 1.0,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 2.6,
+    "dif_principio_fin": 38.42,
+    "n_cuadros": 81,
+    "n_pares": 27,
+    "margen_cuadros": [
+     13,
+     13
+    ],
+    "residuo": 7.45,
+    "rho1": 0.194,
+    "rho2": 0.143,
+    "transformacion": {
+     "escala": 0.817,
+     "tx": 0.089,
+     "ty": 0.089
+    }
+   },
+   "actividad_tramos": [
+    {
+     "t0": 91.87,
+     "t1": 94.47,
+     "zona": "arriba-izq",
+     "energia": 2.53,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "t0": 95.03,
+   "t1": 97.53,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "pov",
+   "persona": {
+    "mirada": null,
+    "postura": null,
+    "orient": null,
+    "animo": null,
+    "sexo": "hombre"
+   },
+   "desc": "pov full · hombre",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 4.412,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 1.0,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 2.09,
+    "dif_principio_fin": 5.24,
+    "n_cuadros": 56,
+    "n_pares": 19,
+    "margen_cuadros": [
+     9,
+     9
+    ],
+    "residuo": 5.53,
+    "rho1": 1.055,
+    "rho2": 1.115,
+    "transformacion": {
+     "escala": 0.997,
+     "tx": 0.002,
+     "ty": -0.004
+    }
+   },
+   "actividad_tramos": [
+    {
+     "t0": 95.33,
+     "t1": 97.13,
+     "zona": "centro-izq",
+     "energia": 2.07,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "t0": 97.53,
+   "t1": 103.57,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "persona": {
+    "mirada": null,
+    "postura": null,
+    "orient": null,
+    "animo": null,
+    "sexo": null
+   },
+   "desc": "3d full",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 17.205,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 0.999,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 14.17,
+    "dif_principio_fin": 63.22,
+    "n_cuadros": 137,
+    "n_pares": 46,
+    "margen_cuadros": [
+     22,
+     22
+    ],
+    "residuo": 42.95
+   },
+   "actividad_tramos": [
+    {
+     "t0": 98.27,
+     "t1": 102.77,
+     "zona": "abajo-izq",
+     "energia": 15.32,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "t0": 103.57,
+   "t1": 105.63,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "persona": {
+    "mirada": null,
+    "postura": null,
+    "orient": null,
+    "animo": null,
+    "sexo": null
+   },
+   "desc": "3d full",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 3.972,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 1.0,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 1.54,
+    "dif_principio_fin": 11.38,
+    "n_cuadros": 46,
+    "n_pares": 16,
+    "margen_cuadros": [
+     7,
+     7
+    ],
+    "residuo": 7.55,
+    "rho1": 0.663,
+    "rho2": 0.761,
+    "transformacion": {
+     "escala": 0.949,
+     "tx": 0.031,
+     "ty": 0.026
+    }
+   },
+   "actividad_tramos": [
+    {
+     "t0": 103.83,
+     "t1": 105.33,
+     "zona": "abajo-izq",
+     "energia": 1.84,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "t0": 105.63,
+   "t1": 110.07,
+   "quien": "broll",
+   "composicion": "split_v",
+   "costura": 0.504,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "persona": {
+    "mirada": null,
+    "postura": null,
+    "orient": null,
+    "animo": null,
+    "sexo": null
+   },
+   "desc": "3d split_v",
+   "_hablando": false,
+   "_razon": "costura dura v en 0.504 (cob 0.80 marg 0.32), sin a-roll",
+   "_mov": 1.379,
+   "_medio_ambiguo": true,
+   "_pr_tipo": 1.0,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "motivo": "split sin mitad de a-roll identificable: una mitad es video"
+   },
+   "actividad_tramos": [],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "t0": 110.07,
+   "t1": 112.07,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "persona": {
+    "mirada": false,
+    "postura": "sentado",
+    "orient": "perfil",
+    "animo": "preocupado",
+    "sexo": "mujer"
+   },
+   "desc": "persona_muda full · sentado · perfil · no mira a cámara · mujer",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 3.437,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 0.999,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 1.9,
+    "dif_principio_fin": 13.12,
+    "n_cuadros": 45,
+    "n_pares": 15,
+    "margen_cuadros": [
+     7,
+     7
+    ],
+    "residuo": 8.05,
+    "rho1": 0.613,
+    "rho2": 0.758,
+    "transformacion": {
+     "escala": 0.965,
+     "tx": 0.0,
+     "ty": 0.007
+    }
+   },
+   "actividad_tramos": [
+    {
+     "t0": 110.33,
+     "t1": 110.63,
+     "zona": "abajo-der",
+     "energia": 5.27,
+     "activo": true
+    },
+    {
+     "t0": 110.63,
+     "t1": 111.73,
+     "zona": "abajo-der",
+     "energia": 2.12,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "t0": 112.07,
+   "t1": 114.57,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "persona": {
+    "mirada": false,
+    "postura": "de_pie",
+    "orient": "perfil",
+    "animo": "preocupado",
+    "sexo": "hombre"
+   },
+   "desc": "3d full · de pie · perfil · no mira a cámara · hombre",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 6.897,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 1.0,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 3.22,
+    "dif_principio_fin": 24.54,
+    "n_cuadros": 49,
+    "n_pares": 17,
+    "margen_cuadros": [
+     9,
+     16
+    ],
+    "residuo": 19.46,
+    "rho1": 0.793,
+    "rho2": 0.817,
+    "transformacion": {
+     "escala": 0.999,
+     "tx": 0.113,
+     "ty": -0.051
+    }
+   },
+   "actividad_tramos": [
+    {
+     "t0": 112.4,
+     "t1": 113.7,
+     "zona": "arriba-izq",
+     "energia": 3.15,
+     "activo": true
+    },
+    {
+     "t0": 113.7,
+     "t1": 114.0,
+     "zona": "centro-der",
+     "energia": 5.27,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "duracion_s": 0.33,
+    "antes_s": 0.37,
+    "despues_s": 0.0,
+    "tipo": "fundido"
+   }
+  },
+  {
+   "t0": 114.57,
+   "t1": 115.97,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "persona": {
+    "mirada": false,
+    "postura": "de_pie",
+    "orient": "perfil",
+    "animo": "sonriente",
+    "sexo": "hombre"
+   },
+   "desc": "3d full · de pie · perfil · no mira a cámara · hombre",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 5.839,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 1.0,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 3.17,
+    "dif_principio_fin": 6.78,
+    "n_cuadros": 31,
+    "n_pares": 11,
+    "margen_cuadros": [
+     5,
+     5
+    ],
+    "residuo": 6.27,
+    "rho1": 0.925,
+    "rho2": 0.906,
+    "transformacion": {
+     "escala": 0.993,
+     "tx": 0.01,
+     "ty": 0.005
+    }
+   },
+   "actividad_tramos": [
+    {
+     "t0": 114.77,
+     "t1": 115.77,
+     "zona": "centro-der",
+     "energia": 3.17,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "duracion_s": 0.33,
+    "antes_s": 0.37,
+    "despues_s": 0.0,
+    "tipo": "fundido"
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "t0": 115.97,
+   "t1": 122.27,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "persona": {
+    "mirada": null,
+    "postura": null,
+    "orient": null,
+    "animo": null,
+    "sexo": null
+   },
+   "desc": "3d full",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 8.565,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 0.998,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 7.27,
+    "dif_principio_fin": 48.19,
+    "n_cuadros": 142,
+    "n_pares": 48,
+    "margen_cuadros": [
+     23,
+     23
+    ],
+    "residuo": 43.32,
+    "rho1": 0.899,
+    "rho2": 0.841,
+    "transformacion": {
+     "escala": 1.077,
+     "tx": 1.383,
+     "ty": -1.256
+    }
+   },
+   "actividad_tramos": [
+    {
+     "t0": 116.77,
+     "t1": 118.67,
+     "zona": "centro-der",
+     "energia": 15.23,
+     "activo": true
+    },
+    {
+     "t0": 118.67,
+     "t1": 121.47,
+     "zona": "centro-izq",
+     "energia": 4.97,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "t0": 122.27,
+   "t1": 124.73,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "pov",
+   "persona": {
+    "mirada": null,
+    "postura": null,
+    "orient": null,
+    "animo": null,
+    "sexo": null
+   },
+   "desc": "pov full",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 6.521,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 0.999,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 3.45,
+    "dif_principio_fin": 14.34,
+    "n_cuadros": 54,
+    "n_pares": 18,
+    "margen_cuadros": [
+     9,
+     9
+    ],
+    "residuo": 10.1,
+    "rho1": 0.704,
+    "rho2": 0.846,
+    "transformacion": {
+     "escala": 1.0,
+     "tx": 0.001,
+     "ty": -0.006
+    }
+   },
+   "actividad_tramos": [
+    {
+     "t0": 122.6,
+     "t1": 124.3,
+     "zona": "centro-izq",
+     "energia": 3.35,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "t0": 124.73,
+   "t1": 127.1,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "persona": {
+    "mirada": false,
+    "postura": "de_pie",
+    "orient": "perfil",
+    "animo": "preocupado",
+    "sexo": "hombre"
+   },
+   "desc": "persona_muda full · de pie · perfil · no mira a cámara · hombre",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 15.474,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 0.999,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 10.65,
+    "dif_principio_fin": 22.2,
+    "n_cuadros": 53,
+    "n_pares": 18,
+    "margen_cuadros": [
+     9,
+     9
+    ],
+    "residuo": 17.22,
+    "rho1": 0.775,
+    "rho2": 0.581,
+    "transformacion": {
+     "escala": 1.019,
+     "tx": 0.13,
+     "ty": -0.057
+    }
+   },
+   "actividad_tramos": [
+    {
+     "t0": 125.03,
+     "t1": 126.73,
+     "zona": "abajo-izq",
+     "energia": 12.08,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "t0": 127.1,
+   "t1": 129.77,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "persona": {
+    "mirada": false,
+    "postura": "de_pie",
+    "orient": "perfil",
+    "animo": "preocupado",
+    "sexo": "hombre"
+   },
+   "desc": "persona_muda full · de pie · perfil · no mira a cámara · hombre",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 7.568,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 0.891,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 4.54,
+    "dif_principio_fin": 19.45,
+    "n_cuadros": 60,
+    "n_pares": 20,
+    "margen_cuadros": [
+     10,
+     10
+    ],
+    "residuo": 12.43,
+    "rho1": 0.639,
+    "rho2": 0.603,
+    "transformacion": {
+     "escala": 0.954,
+     "tx": 0.036,
+     "ty": 0.015
+    }
+   },
+   "actividad_tramos": [
+    {
+     "t0": 127.43,
+     "t1": 129.33,
+     "zona": "abajo-izq",
+     "energia": 4.7,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "t0": 129.77,
+   "t1": 131.63,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "persona": {
+    "mirada": false,
+    "postura": "sentado",
+    "orient": "perfil",
+    "animo": "preocupado",
+    "sexo": "mujer"
+   },
+   "desc": "persona_muda full · sentado · perfil · no mira a cámara · mujer",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 7.849,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 1.0,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 4.37,
+    "dif_principio_fin": 12.32,
+    "n_cuadros": 42,
+    "n_pares": 14,
+    "margen_cuadros": [
+     6,
+     6
+    ],
+    "residuo": 5.29,
+    "rho1": 0.429,
+    "rho2": 0.716,
+    "transformacion": {
+     "escala": 0.965,
+     "tx": 0.023,
+     "ty": 0.017
+    }
+   },
+   "actividad_tramos": [
+    {
+     "t0": 130.0,
+     "t1": 131.3,
+     "zona": "centro-der",
+     "energia": 4.24,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "t0": 131.63,
+   "t1": 133.77,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "persona": {
+    "mirada": false,
+    "postura": "de_pie",
+    "orient": "perfil",
+    "animo": "preocupado",
+    "sexo": "hombre"
+   },
+   "desc": "persona_muda full · de pie · perfil · no mira a cámara · hombre",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 3.189,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 1.0,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 1.56,
+    "dif_principio_fin": 15.59,
+    "n_cuadros": 48,
+    "n_pares": 16,
+    "margen_cuadros": [
+     8,
+     8
+    ],
+    "residuo": 7.42,
+    "rho1": 0.476,
+    "rho2": 0.522,
+    "transformacion": {
+     "escala": 0.94,
+     "tx": 0.058,
+     "ty": 0.025
+    }
+   },
+   "actividad_tramos": [
+    {
+     "t0": 131.9,
+     "t1": 133.4,
+     "zona": "centro-izq",
+     "energia": 1.61,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "t0": 133.77,
+   "t1": 136.83,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "selfie",
+   "persona": {
+    "mirada": true,
+    "postura": "sentado",
+    "orient": "frente",
+    "animo": "serio",
+    "sexo": "hombre"
+   },
+   "desc": "selfie full · sentado · frente · mira a cámara · hombre",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 5.162,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 0.952,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 2.72,
+    "dif_principio_fin": 15.39,
+    "n_cuadros": 68,
+    "n_pares": 23,
+    "margen_cuadros": [
+     11,
+     11
+    ],
+    "residuo": 15.01,
+    "rho1": 0.976,
+    "rho2": 0.988,
+    "transformacion": {
+     "escala": 0.989,
+     "tx": -0.008,
+     "ty": 0.008
+    }
+   },
+   "actividad_tramos": [
+    {
+     "t0": 134.17,
+     "t1": 135.47,
+     "zona": "centro-izq",
+     "energia": 4.58,
+     "activo": true
+    },
+    {
+     "t0": 135.47,
+     "t1": 136.37,
+     "zona": "centro-izq",
+     "energia": 1.74,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "t0": 136.83,
+   "t1": 138.63,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "persona": {
+    "mirada": false,
+    "postura": "de_pie",
+    "orient": "perfil",
+    "animo": "serio",
+    "sexo": "hombre"
+   },
+   "desc": "persona_muda full · de pie · perfil · no mira a cámara · hombre",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 2.863,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 1.0,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 1.49,
+    "dif_principio_fin": 12.75,
+    "n_cuadros": 41,
+    "n_pares": 14,
+    "margen_cuadros": [
+     6,
+     6
+    ],
+    "residuo": 13.82,
+    "rho1": 1.084,
+    "rho2": 1.101,
+    "transformacion": {
+     "escala": 1.003,
+     "tx": -0.064,
+     "ty": 0.005
+    }
+   },
+   "actividad_tramos": [
+    {
+     "t0": 137.03,
+     "t1": 138.33,
+     "zona": "arriba-der",
+     "energia": 1.69,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "t0": 138.63,
+   "t1": 139.8,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "persona": {
+    "mirada": false,
+    "postura": "de_pie",
+    "orient": "frente",
+    "animo": "preocupado",
+    "sexo": "mujer"
+   },
+   "desc": "persona_muda full · de pie · frente · no mira a cámara · mujer",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 2.737,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 1.0,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 1.65,
+    "dif_principio_fin": 7.39,
+    "n_cuadros": 27,
+    "n_pares": 9,
+    "margen_cuadros": [
+     4,
+     4
+    ],
+    "residuo": 4.17,
+    "rho1": 0.565,
+    "rho2": 0.564,
+    "transformacion": {
+     "escala": 0.981,
+     "tx": 0.02,
+     "ty": 0.007
+    }
+   },
+   "actividad_tramos": [
+    {
+     "t0": 138.77,
+     "t1": 139.57,
+     "zona": "arriba-izq",
+     "energia": 1.49,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "t0": 139.8,
+   "t1": 143.87,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "producto",
+   "persona": {
+    "mirada": null,
+    "postura": null,
+    "orient": null,
+    "animo": null,
+    "sexo": null
+   },
+   "desc": "producto full",
+   "_hablando": false,
+   "_razon": "",
+   "_mov": 5.933,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 0.898,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 2.48,
+    "dif_principio_fin": 9.48,
+    "n_cuadros": 92,
+    "n_pares": 31,
+    "margen_cuadros": [
+     15,
+     15
+    ]
+   },
+   "actividad_tramos": [
+    {
+     "t0": 140.3,
+     "t1": 143.3,
+     "zona": "arriba-izq",
+     "energia": 1.48,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "t0": 143.87,
+   "t1": 144.589,
+   "quien": "placa",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "endcard",
+   "persona": {
+    "mirada": null,
+    "postura": null,
+    "orient": null,
+    "animo": null,
+    "sexo": null
+   },
+   "desc": "placa gráfica",
+   "_hablando": false,
+   "_razon": "sin persona + 6 lineas de texto fijas en 5 bandas",
+   "_mov": 16.786,
+   "_medio_ambiguo": false,
+   "_pr_tipo": 0.498,
+   "movimiento": "video",
+   "movimiento_detalle": {
+    "act_10fps": 8.27,
+    "dif_principio_fin": 12.25,
+    "n_cuadros": 16,
+    "n_pares": 6,
+    "margen_cuadros": [
+     2,
+     2
+    ],
+    "residuo": 12.83,
+    "rho1": 1.047,
+    "rho2": 1.026,
+    "transformacion": {
+     "escala": 0.994,
+     "tx": -0.004,
+     "ty": 0.019
+    }
+   },
+   "actividad_tramos": [
+    {
+     "t0": 143.97,
+     "t1": 144.47,
+     "zona": "abajo-izq",
+     "energia": 5.15,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": null,
+    "motivo": "fin del video"
+   }
+  }
+ ],
+ "transiciones": [
+  {
+   "t": 7.2,
+   "tipo": "barra_luz",
+   "dur": 0.1
+  },
+  {
+   "t": 18.67,
+   "tipo": "disolvencia",
+   "dur": 0.43,
+   "fuente": "banco_c_gemma"
+  },
+  {
+   "t": 22.1,
+   "tipo": "disolvencia",
+   "dur": 0.6,
+   "fuente": "banco_c_gemma"
+  }
+ ],
+ "cortes_falsos_scene": [
+  [
+   7.27,
+   7.27
+  ]
+ ],
+ "overlays": [
+  {
+   "t0": 16,
+   "t1": 18.0,
+   "tipo": "circulo",
+   "texto": null,
+   "caja": null,
+   "fuente": "banco_c_gemma",
+   "dudoso": true
+  },
+  {
+   "t0": 91,
+   "t1": 93.0,
+   "tipo": "circulo",
+   "texto": null,
+   "caja": null,
+   "fuente": "banco_c_gemma",
+   "dudoso": true
+  },
+  {
+   "t0": 108,
+   "t1": 110.0,
+   "tipo": "circulo",
+   "texto": null,
+   "caja": null,
+   "fuente": "banco_c_gemma",
+   "dudoso": true
+  },
+  {
+   "t0": 127,
+   "t1": 129.0,
+   "tipo": "circulo",
+   "texto": null,
+   "caja": null,
+   "fuente": "banco_c_gemma",
+   "dudoso": true
+  }
+ ],
+ "subtitulo": {
+  "hay": true,
+  "estilo": "mayus_caja_color_por_palabra",
+  "color_caja": "naranja",
+  "mayusculas": true,
+  "karaoke": true,
+  "y_centro": 0.702,
+  "altura_fija": true,
+  "h_letra": 0.0368,
+  "fuente_pos": "eventos_video",
+  "n_obs": 63,
+  "tramos": [
+   {
+    "t0": 0.0,
+    "t1": 144.59,
+    "y": 0.702
+   }
+  ],
+  "_pos_fuente": "eventos_video (OCR de 63 cuadros)"
+ },
+ "estructura": {
+  "broll_hasta_s": 144.589002,
+  "pct_persona_sola": 0.0,
+  "tramos": [
+   {
+    "t0": 0.0,
+    "t1": 143.87,
+    "tipo": "broll"
+   },
+   {
+    "t0": 143.87,
+    "t1": 144.589,
+    "tipo": "placa"
+   }
+  ]
+ },
+ "no_determinado": [
+  "overlays de edición, flechas y círculos: sin ganador local (medición local, DUDOSO)",
+  "desc: frase derivada de las medidas, no una lectura del plano"
+ ],
+ "_meta": {
+  "modo": "sin_gemini",
+  "estilo_subtitulo": {
+   "origen": "subtitulo",
+   "n_muestras": 47,
+   "medidas": {
+    "caja_frac": 0.06,
+    "sat_frac": 0.084,
+    "sat_presente": 0.91,
+    "mov_x_sat": 0.21,
+    "color_consistente": true,
+    "hue_med": 27.5,
+    "hue_sd": 2.5,
+    "contorno_cerca_oscuro": 0.57,
+    "n_contorno": 29,
+    "prop_mayus": 0.98,
+    "color_sat": "naranja",
+    "color_anillo": "naranja"
+   }
+  },
+  "gemma": 586.2,
+  "n_dudosos": 4,
+  "dudosos": [
+   "flechas/círculos (4): medición local ruidosa (racha de 2 s a 1 cuadro/s) — DUDOSO: circulo 16-18, circulo 91-93, circulo 108-110",
+   "medio foto/video en zona de duda (movimiento 0,6-1,5) en 3 planos (12, 14, 106)",
+   "tipo_imagen con confianza < 0,5 en 1 planos (144)",
+   "split por costura dura SIN a-roll de referencia en 1 planos (106)"
+  ],
+  "gemini": {
+   "llamadas_video": 0,
+   "llamadas_imagenes": 0
+  }
+ },
+ "eventos": {
+  "fps": 30.0,
+  "dur_s": 144.57,
+  "cortes": [
+   0.28,
+   1.65,
+   3.4,
+   4.6,
+   5.62,
+   7.27,
+   9.12,
+   10.2,
+   12.08,
+   13.9,
+   15.8,
+   18.12,
+   25.17,
+   29.23,
+   33.6,
+   34.97,
+   36.52,
+   37.7,
+   41.77,
+   45.43,
+   48.52,
+   51.7,
+   55.53,
+   58.88,
+   60.97,
+   63.85,
+   65.63,
+   67.27,
+   70.63,
+   73.57,
+   76.32,
+   79.2,
+   83.28,
+   87.33,
+   89.33,
+   90.95,
+   91.43,
+   95.03,
+   97.53,
+   103.57,
+   105.63,
+   110.07,
+   112.08,
+   114.57,
+   115.98,
+   122.27,
+   124.73,
+   127.1,
+   129.78,
+   131.65,
+   133.77,
+   136.83,
+   138.63,
+   139.8,
+   144.0
+  ],
+  "transiciones": [
+   {
+    "t": 7.2,
+    "tipo": "barra_luz",
+    "dur": 0.1
+   }
+  ],
+  "_n_cuadros": 4337,
+  "_ocr_de_cache": true,
+  "_ocr_cuadros": 70,
+  "subtitulo": {
+   "hay": true,
+   "y_centro": 0.702,
+   "altura_fija": true,
+   "frac_en_sitio": 1.0,
+   "n_obs": 63,
+   "fuera_de_banda": [],
+   "h_letra": 0.0368,
+   "mayusculas": true,
+   "y0": 0.657,
+   "y1": 0.742
+  },
+  "bandas_subtitulo": [
+   {
+    "t0": 0.0,
+    "t1": 144.0,
+    "filas": [
+     20,
+     25
+    ],
+    "y0": 0.657,
+    "y1": 0.742,
+    "n_obs": 59,
+    "textos_distintos": 51
+   },
+   {
+    "t0": 3.4,
+    "t1": 4.6,
+    "filas": [
+     8,
+     12
+    ],
+    "y0": 0.292,
+    "y1": 0.323,
+    "n_obs": 1,
+    "textos_distintos": 1
+   },
+   {
+    "t0": 55.53,
+    "t1": 58.88,
+    "filas": [
+     3,
+     9
+    ],
+    "y0": 0.131,
+    "y1": 0.23,
+    "n_obs": 1,
+    "textos_distintos": 1
+   },
+   {
+    "t0": 58.88,
+    "t1": 60.97,
+    "filas": [
+     9,
+     13
+    ],
+    "y0": 0.316,
+    "y1": 0.37,
+    "n_obs": 1,
+    "textos_distintos": 1
+   },
+   {
+    "t0": 139.8,
+    "t1": 144.0,
+    "filas": [
+     10,
+     14
+    ],
+    "y0": 0.364,
+    "y1": 0.392,
+    "n_obs": 1,
+    "textos_distintos": 1
+   }
+  ],
+  "banda_subtitulo_filas": [
+   20,
+   25
+  ],
+  "elementos": [
+   {
+    "tipo": "pip",
+    "t0": 3.4,
+    "t1": 5.62,
+    "caja": [
+     0.056,
+     0.031,
+     0.5,
+     0.969
+    ],
+    "fuente": "corte_parcial",
+    "cortes": [
+     4.6
+    ],
+    "relleno": 0.65,
+    "textura": 19.2,
+    "_ts": [
+     4.18,
+     5.06
+    ],
+    "textos": [],
+    "apertura": {
+     "tipo": "seco",
+     "duracion_s": 0.03,
+     "antes_s": 0.0,
+     "despues_s": 0.0
+    },
+    "salida": {
+     "tipo": "seco",
+     "duracion_s": 0.03,
+     "antes_s": 0.0,
+     "despues_s": 0.0
+    },
+    "interior": "video",
+    "medio": "video"
+   },
+   {
+    "tipo": "overlay",
+    "t0": 50.0,
+    "t1": 51.0,
+    "caja": [
+     0.111,
+     0.656,
+     0.889,
+     0.75
+    ],
+    "fuente": "par_quieto",
+    "paso": 43.1,
+    "relleno": 0.64,
+    "anillo_en_movimiento": 0.25,
+    "requiere_texto": false,
+    "plateau": [
+     50.4,
+     51.0
+    ],
+    "_caja_b": [
+     21,
+     24,
+     2,
+     16
+    ],
+    "_ts": [
+     50.35,
+     50.75
+    ],
+    "textos": [],
+    "apertura": {
+     "duracion_s": 0.8,
+     "antes_s": 0.37,
+     "despues_s": 0.43,
+     "tipo": "fundido"
+    },
+    "salida": {
+     "duracion_s": 0.73,
+     "antes_s": 0.0,
+     "despues_s": 0.73,
+     "tipo": "fundido"
+    }
+   },
+   {
+    "tipo": "overlay",
+    "t0": 139.87,
+    "t1": 141.47,
+    "caja": [
+     0.111,
+     0.219,
+     0.889,
+     0.781
+    ],
+    "fuente": "solo_salida",
+    "paso": 55.8,
+    "relleno": 0.74,
+    "anillo_en_movimiento": 0.13,
+    "requiere_texto": true,
+    "plateau": [
+     139.87,
+     140.37
+    ],
+    "_caja_b": [
+     7,
+     25,
+     2,
+     16
+    ],
+    "_ts": [
+     140.43,
+     141.07
+    ],
+    "textos": [
+     {
+      "t": 140.43,
+      "texto": "Tinicalm",
+      "caja": [
+       0.231,
+       0.278,
+       0.781,
+       0.369
+      ],
+      "contraste": 147.0,
+      "h": 0.0907
+     },
+     {
+      "t": 140.43,
+      "texto": "12Piezas",
+      "caja": [
+       0.628,
+       0.631,
+       0.772,
+       0.656
+      ],
+      "contraste": 104.9,
+      "h": 0.025
+     },
+     {
+      "t": 140.43,
+      "texto": "Efeenvu ySegura",
+      "caja": [
+       0.236,
+       0.705,
+       0.369,
+       0.745
+      ],
+      "contraste": 55.0,
+      "h": 0.0218
+     },
+     {
+      "t": 141.07,
+      "texto": "ySegun",
+      "caja": [
+       0.258,
+       0.72,
+       0.361,
+       0.742
+      ],
+      "contraste": 46.3,
+      "h": 0.0219
+     }
+    ],
+    "apertura": {
+     "tipo": "seco",
+     "duracion_s": 0.03,
+     "antes_s": 0.0,
+     "despues_s": 0.0
+    },
+    "salida": {
+     "duracion_s": 1.03,
+     "antes_s": 0.4,
+     "despues_s": 0.63,
+     "tipo": "deslizamiento"
+    }
+   }
+  ],
+  "composiciones_parciales": [
+   {
+    "t0": 4.6,
+    "t1": 7.27,
+    "orientacion": "h",
+    "costura": 0.688,
+    "caja_cambia": [
+     0.0,
+     0.688,
+     1.0,
+     1.0
+    ],
+    "cortes": [
+     5.62
+    ],
+    "fuente": "costura_persistente",
+    "sin_aroll": true
+   },
+   {
+    "t0": 55.53,
+    "t1": 60.97,
+    "orientacion": "h",
+    "costura": 0.669,
+    "caja_cambia": [
+     0.0,
+     0.669,
+     1.0,
+     1.0
+    ],
+    "cortes": [
+     58.88
+    ],
+    "fuente": "costura_persistente",
+    "sin_aroll": true
+   },
+   {
+    "t0": 60.97,
+    "t1": 70.63,
+    "orientacion": "h",
+    "costura": 0.711,
+    "caja_cambia": [
+     0.0,
+     0.711,
+     1.0,
+     1.0
+    ],
+    "cortes": [
+     63.85,
+     65.63,
+     67.27
+    ],
+    "fuente": "costura_persistente",
+    "sin_aroll": true
+   },
+   {
+    "t0": 76.32,
+    "t1": 83.28,
+    "orientacion": "h",
+    "costura": 0.669,
+    "caja_cambia": [
+     0.0,
+     0.669,
+     1.0,
+     1.0
+    ],
+    "cortes": [
+     79.2
+    ],
+    "fuente": "costura_persistente",
+    "sin_aroll": true
+   },
+   {
+    "t0": 105.63,
+    "t1": 112.08,
+    "orientacion": "h",
+    "costura": 0.669,
+    "caja_cambia": [
+     0.0,
+     0.669,
+     1.0,
+     1.0
+    ],
+    "cortes": [
+     110.07
+    ],
+    "fuente": "costura_persistente",
+    "sin_aroll": true
+   },
+   {
+    "t0": 124.73,
+    "t1": 131.65,
+    "orientacion": "h",
+    "costura": 0.669,
+    "caja_cambia": [
+     0.0,
+     0.669,
+     1.0,
+     1.0
+    ],
+    "cortes": [
+     127.1,
+     129.78
+    ],
+    "fuente": "costura_persistente",
+    "sin_aroll": true
+   }
+  ],
+  "textos": [
+   {
+    "texto": "iELTINNITUSNO TIENECURA!",
+    "t": 4.95,
+    "caja": [
+     0.289,
+     0.159,
+     0.964,
+     0.281
+    ],
+    "h": 0.0531,
+    "contraste": 255.0
+   },
+   {
+    "texto": "iELTINNITUSNO TIENECURA!",
+    "t": 5.06,
+    "caja": [
+     0.281,
+     0.158,
+     0.975,
+     0.281
+    ],
+    "h": 0.0539,
+    "contraste": 255.0
+   },
+   {
+    "texto": "IELTINNITUSNO TIENECURA!",
+    "t": 5.16,
+    "caja": [
+     0.292,
+     0.161,
+     0.964,
+     0.281
+    ],
+    "h": 0.0524,
+    "contraste": 255.0
+   },
+   {
+    "texto": "CURA",
+    "t": 18.47,
+    "caja": [
+     0.667,
+     0.681,
+     0.872,
+     0.723
+    ],
+    "h": 0.0421,
+    "contraste": 248.0
+   },
+   {
+    "texto": "8co1ele",
+    "t": 23.5,
+    "caja": [
+     0.381,
+     0.57,
+     0.489,
+     0.584
+    ],
+    "h": 0.0141,
+    "contraste": 82.0
+   },
+   {
+    "texto": "Vitaun",
+    "t": 29.58,
+    "caja": [
+     0.125,
+     0.845,
+     0.194,
+     0.864
+    ],
+    "h": 0.0188,
+    "contraste": 81.0
+   },
+   {
+    "texto": "Vitamin",
+    "t": 29.58,
+    "caja": [
+     0.242,
+     0.856,
+     0.356,
+     0.88
+    ],
+    "h": 0.0235,
+    "contraste": 85.6
+   },
+   {
+    "texto": "Vitamins",
+    "t": 31.43,
+    "caja": [
+     0.239,
+     0.872,
+     0.361,
+     0.9
+    ],
+    "h": 0.0281,
+    "contraste": 83.0
+   },
+   {
+    "texto": "Vitat",
+    "t": 32.57,
+    "caja": [
+     0.097,
+     0.87,
+     0.158,
+     0.886
+    ],
+    "h": 0.0156,
+    "contraste": 83.2
+   },
+   {
+    "texto": "Vitamins",
+    "t": 32.57,
+    "caja": [
+     0.211,
+     0.875,
+     0.342,
+     0.905
+    ],
+    "h": 0.0297,
+    "contraste": 79.0
+   },
+   {
+    "texto": "Pharmaton",
+    "t": 45.78,
+    "caja": [
+     0.086,
+     0.588,
+     0.228,
+     0.614
+    ],
+    "h": 0.0266,
+    "contraste": 84.0
+   },
+   {
+    "texto": "Pharmaton",
+    "t": 46.47,
+    "caja": [
+     0.075,
+     0.588,
+     0.219,
+     0.614
+    ],
+    "h": 0.0266,
+    "contraste": 87.0
+   },
+   {
+    "texto": "Pharmaton",
+    "t": 47.77,
+    "caja": [
+     0.056,
+     0.591,
+     0.2,
+     0.617
+    ],
+    "h": 0.0266,
+    "contraste": 85.0
+   },
+   {
+    "texto": "NATURESBON Ginkg Bilobo",
+    "t": 56.79,
+    "caja": [
+     0.389,
+     0.13,
+     0.636,
+     0.236
+    ],
+    "h": 0.0547,
+    "contraste": 194.0
+   },
+   {
+    "texto": "Noise",
+    "t": 59.23,
+    "caja": [
+     0.55,
+     0.573,
+     0.622,
+     0.591
+    ],
+    "h": 0.0172,
+    "contraste": 80.0
+   },
+   {
+    "texto": "White",
+    "t": 59.23,
+    "caja": [
+     0.381,
+     0.573,
+     0.458,
+     0.592
+    ],
+    "h": 0.0188,
+    "contraste": 86.5
+   },
+   {
+    "texto": "::Noise",
+    "t": 59.23,
+    "caja": [
+     0.344,
+     0.627,
+     0.458,
+     0.647
+    ],
+    "h": 0.0203,
+    "contraste": 69.6
+   },
+   {
+    "texto": "AQUI ES DONDE ENTRA",
+    "t": 87.68,
+    "caja": [
+     0.086,
+     0.63,
+     0.894,
+     0.717
+    ],
+    "h": 0.0875,
+    "contraste": 214.0
+   },
+   {
+    "texto": "Dodorde",
+    "t": 87.68,
+    "caja": [
+     0.506,
+     0.902,
+     0.592,
+     0.916
+    ],
+    "h": 0.014,
+    "contraste": 54.2
+   },
+   {
+    "texto": "Penlatk",
+    "t": 87.68,
+    "caja": [
+     0.372,
+     0.903,
+     0.444,
+     0.916
+    ],
+    "h": 0.0125,
+    "contraste": 41.0
+   },
+   {
+    "texto": "AQUI ES DONDE ENTRA",
+    "t": 87.77,
+    "caja": [
+     0.083,
+     0.627,
+     0.897,
+     0.719
+    ],
+    "h": 0.0922,
+    "contraste": 209.0
+   },
+   {
+    "texto": "Dkdordr",
+    "t": 87.77,
+    "caja": [
+     0.506,
+     0.898,
+     0.589,
+     0.916
+    ],
+    "h": 0.0172,
+    "contraste": 47.0
+   },
+   {
+    "texto": "Tinicalm",
+    "t": 122.62,
+    "caja": [
+     0.275,
+     0.302,
+     0.717,
+     0.369
+    ],
+    "h": 0.0672,
+    "contraste": 128.0
+   },
+   {
+    "texto": "byFloravance",
+    "t": 122.62,
+    "caja": [
+     0.497,
+     0.364,
+     0.714,
+     0.389
+    ],
+    "h": 0.025,
+    "contraste": 85.0
+   },
+   {
+    "texto": "12Piezas",
+    "t": 122.62,
+    "caja": [
+     0.606,
+     0.583,
+     0.719,
+     0.603
+    ],
+    "h": 0.0203,
+    "contraste": 99.5
+   },
+   {
+    "texto": "Tinicalm",
+    "t": 123.97,
+    "caja": [
+     0.25,
+     0.294,
+     0.719,
+     0.378
+    ],
+    "h": 0.0843,
+    "contraste": 134.0
+   },
+   {
+    "texto": "byFloravance",
+    "t": 123.97,
+    "caja": [
+     0.5,
+     0.366,
+     0.711,
+     0.394
+    ],
+    "h": 0.0281,
+    "contraste": 85.0
+   },
+   {
+    "texto": "Dotee",
+    "t": 123.97,
+    "caja": [
+     0.656,
+     0.65,
+     0.717,
+     0.666
+    ],
+    "h": 0.0156,
+    "contraste": 45.0
+   },
+   {
+    "texto": "Pietids",
+    "t": 123.97,
+    "caja": [
+     0.489,
+     0.655,
+     0.583,
+     0.675
+    ],
+    "h": 0.0203,
+    "contraste": 47.9
+   },
+   {
+    "texto": "Tinicalm",
+    "t": 135.63,
+    "caja": [
+     0.194,
+     0.458,
+     0.611,
+     0.52
+    ],
+    "h": 0.0625,
+    "contraste": 99.0
+   },
+   {
+    "texto": "byFloravoce!",
+    "t": 135.63,
+    "caja": [
+     0.397,
+     0.516,
+     0.597,
+     0.541
+    ],
+    "h": 0.025,
+    "contraste": 43.0
+   },
+   {
+    "texto": "Tinicalm",
+    "t": 140.15,
+    "caja": [
+     0.231,
+     0.28,
+     0.781,
+     0.375
+    ],
+    "h": 0.0953,
+    "contraste": 149.0
+   },
+   {
+    "texto": "12Piezas",
+    "t": 140.15,
+    "caja": [
+     0.631,
+     0.63,
+     0.775,
+     0.655
+    ],
+    "h": 0.025,
+    "contraste": 110.0
+   },
+   {
+    "texto": "Efectivo y Segura",
+    "t": 140.15,
+    "caja": [
+     0.244,
+     0.705,
+     0.369,
+     0.744
+    ],
+    "h": 0.0204,
+    "contraste": 59.1
+   },
+   {
+    "texto": "Tinicalm",
+    "t": 140.43,
+    "caja": [
+     0.231,
+     0.278,
+     0.781,
+     0.369
+    ],
+    "h": 0.0907,
+    "contraste": 147.0
+   },
+   {
+    "texto": "12Piezas",
+    "t": 140.43,
+    "caja": [
+     0.628,
+     0.631,
+     0.772,
+     0.656
+    ],
+    "h": 0.025,
+    "contraste": 104.9
+   },
+   {
+    "texto": "Efeenvu ySegura",
+    "t": 140.43,
+    "caja": [
+     0.236,
+     0.705,
+     0.369,
+     0.745
+    ],
+    "h": 0.0218,
+    "contraste": 55.0
+   },
+   {
+    "texto": "ySegun",
+    "t": 141.07,
+    "caja": [
+     0.258,
+     0.72,
+     0.361,
+     0.742
+    ],
+    "h": 0.0219,
+    "contraste": 46.3
+   },
+   {
+    "texto": "Tinicam",
+    "t": 142.73,
+    "caja": [
+     0.25,
+     0.259,
+     0.797,
+     0.359
+    ],
+    "h": 0.1,
+    "contraste": 84.0
+   },
+   {
+    "texto": "12Piezas",
+    "t": 142.73,
+    "caja": [
+     0.661,
+     0.636,
+     0.789,
+     0.659
+    ],
+    "h": 0.0235,
+    "contraste": 74.0
+   },
+   {
+    "texto": "Perdita Audina",
+    "t": 142.73,
+    "caja": [
+     0.503,
+     0.716,
+     0.619,
+     0.759
+    ],
+    "h": 0.0242,
+    "contraste": 44.0
+   },
+   {
+    "texto": "Efeotivo ySeguro",
+    "t": 142.73,
+    "caja": [
+     0.267,
+     0.722,
+     0.403,
+     0.767
+    ],
+    "h": 0.025,
+    "contraste": 48.3
+   },
+   {
+    "texto": "Recupera sil",
+    "t": 144.28,
+    "caja": [
+     0.111,
+     0.178,
+     0.922,
+     0.47
+    ],
+    "h": 0.1726,
+    "contraste": 178.0
+   },
+   {
+    "texto": "lencio",
+    "t": 144.28,
+    "caja": [
+     0.333,
+     0.341,
+     0.906,
+     0.466
+    ],
+    "h": 0.125,
+    "contraste": 169.0
+   },
+   {
+    "texto": "Tinicalm",
+    "t": 144.28,
+    "caja": [
+     0.361,
+     0.463,
+     0.639,
+     0.514
+    ],
+    "h": 0.0516,
+    "contraste": 172.0
+   },
+   {
+    "texto": "Garantiade30 dias Compra2unidadesy llevatela tercera gratis Envio gratis",
+    "t": 144.28,
+    "caja": [
+     0.353,
+     0.756,
+     0.775,
+     0.895
+    ],
+    "h": 0.0296,
+    "contraste": 196.0
+   }
+  ],
+  "_lineas_ocr_dirigido": [
+   {
+    "t": 4.18,
+    "txt": "9462",
+    "sc": 0.713,
+    "x0": 0.6917,
+    "y0": 0.0578,
+    "x1": 0.9361,
+    "y1": 0.1062,
+    "con": 69.0
+   },
+   {
+    "t": 4.18,
+    "txt": "14万",
+    "sc": 0.518,
+    "x0": 0.6889,
+    "y0": 0.1,
+    "x1": 0.9111,
+    "y1": 0.1469,
+    "con": 66.0
+   },
+   {
+    "t": 4.18,
+    "txt": "A GENTE FRUSTRADA",
+    "sc": 0.96,
+    "x0": 0.1472,
+    "y0": 0.6578,
+    "x1": 0.8583,
+    "y1": 0.7047,
+    "con": 251.0
+   },
+   {
+    "t": 4.18,
+    "txt": "EN",
+    "sc": 0.999,
+    "x0": 0.4528,
+    "y0": 0.7016,
+    "x1": 0.5528,
+    "y1": 0.7406,
+    "con": 254.0
+   },
+   {
+    "t": 5.06,
+    "txt": "iELTINNITUSNO",
+    "sc": 0.951,
+    "x0": 0.2806,
+    "y0": 0.1578,
+    "x1": 0.975,
+    "y1": 0.2141,
+    "con": 255.0
+   },
+   {
+    "t": 5.06,
+    "txt": "TIENECURA!",
+    "sc": 0.982,
+    "x0": 0.3694,
+    "y0": 0.2297,
+    "x1": 0.8861,
+    "y1": 0.2812,
+    "con": 255.0
+   },
+   {
+    "t": 5.06,
+    "txt": "TINNITUSYEMPIEZASA",
+    "sc": 0.993,
+    "x0": 0.1056,
+    "y0": 0.6859,
+    "x1": 0.8917,
+    "y1": 0.7203,
+    "con": 255.0
+   },
+   {
+    "t": 8.43,
+    "txt": "SI ESCUCHAS",
+    "sc": 0.948,
+    "x0": 0.2667,
+    "y0": 0.6641,
+    "x1": 0.7083,
+    "y1": 0.7016,
+    "con": 254.0
+   },
+   {
+    "t": 8.43,
+    "txt": "ZUMBIDOSO",
+    "sc": 0.99,
+    "x0": 0.2833,
+    "y0": 0.7047,
+    "x1": 0.7167,
+    "y1": 0.7391,
+    "con": 251.0
+   },
+   {
+    "t": 21.43,
+    "txt": "QUE\"SOLOQUEDA",
+    "sc": 0.97,
+    "x0": 0.1611,
+    "y0": 0.6656,
+    "x1": 0.8139,
+    "y1": 0.7016,
+    "con": 255.0
+   },
+   {
+    "t": 21.43,
+    "txt": "ACOSTUMBRARSE",
+    "sc": 0.993,
+    "x0": 0.1806,
+    "y0": 0.7047,
+    "x1": 0.7806,
+    "y1": 0.7391,
+    "con": 252.0
+   },
+   {
+    "t": 22.3,
+    "txt": "CIENTOS DE",
+    "sc": 0.949,
+    "x0": 0.2917,
+    "y0": 0.6641,
+    "x1": 0.6917,
+    "y1": 0.7031,
+    "con": 251.0
+   },
+   {
+    "t": 22.3,
+    "txt": "COMENTARIOS",
+    "sc": 0.993,
+    "x0": 0.2556,
+    "y0": 0.7047,
+    "x1": 0.7472,
+    "y1": 0.7375,
+    "con": 255.0
+   },
+   {
+    "t": 23.5,
+    "txt": "8co1ele",
+    "sc": 0.59,
+    "x0": 0.3806,
+    "y0": 0.5703,
+    "x1": 0.4889,
+    "y1": 0.5844,
+    "con": 82.0
+   },
+   {
+    "t": 23.5,
+    "txt": "DE GENTE RESIGNADA",
+    "sc": 0.991,
+    "x0": 0.125,
+    "y0": 0.6641,
+    "x1": 0.8528,
+    "y1": 0.7016,
+    "con": 255.0
+   },
+   {
+    "t": 23.5,
+    "txt": "DICIENDOTE",
+    "sc": 0.952,
+    "x0": 0.3083,
+    "y0": 0.7031,
+    "x1": 0.6972,
+    "y1": 0.7359,
+    "con": 255.0
+   },
+   {
+    "t": 28.63,
+    "txt": "AUNQUE NO LO CREAS",
+    "sc": 0.934,
+    "x0": 0.1167,
+    "y0": 0.6828,
+    "x1": 0.8917,
+    "y1": 0.7219,
+    "con": 254.0
+   },
+   {
+    "t": 31.43,
+    "txt": "nn",
+    "sc": 0.724,
+    "x0": 0.0917,
+    "y0": 0.2766,
+    "x1": 0.2694,
+    "y1": 0.3266,
+    "con": 118.0
+   },
+   {
+    "t": 31.43,
+    "txt": "ES QUE ESTaN LLENOS",
+    "sc": 0.944,
+    "x0": 0.1222,
+    "y0": 0.6797,
+    "x1": 0.8778,
+    "y1": 0.7203,
+    "con": 254.0
+   },
+   {
+    "t": 31.43,
+    "txt": "Vitamins",
+    "sc": 0.972,
+    "x0": 0.2389,
+    "y0": 0.8719,
+    "x1": 0.3611,
+    "y1": 0.9,
+    "con": 83.0
+   },
+   {
+    "t": 32.57,
+    "txt": "DE PERSONAS",
+    "sc": 0.958,
+    "x0": 0.2806,
+    "y0": 0.6828,
+    "x1": 0.7472,
+    "y1": 0.7234,
+    "con": 251.0
+   },
+   {
+    "t": 32.57,
+    "txt": "Vitat",
+    "sc": 0.841,
+    "x0": 0.0972,
+    "y0": 0.8703,
+    "x1": 0.1583,
+    "y1": 0.8859,
+    "con": 83.2
+   },
+   {
+    "t": 32.57,
+    "txt": "Vitamins",
+    "sc": 0.984,
+    "x0": 0.2111,
+    "y0": 0.875,
+    "x1": 0.3417,
+    "y1": 0.9047,
+    "con": 79.0
+   },
+   {
+    "t": 39.43,
+    "txt": "DE SU TINNITUS",
+    "sc": 0.963,
+    "x0": 0.2556,
+    "y0": 0.6828,
+    "x1": 0.7694,
+    "y1": 0.7219,
+    "con": 250.0
+   },
+   {
+    "t": 40.5,
+    "txt": "NO PORQUE NO",
+    "sc": 0.944,
+    "x0": 0.2167,
+    "y0": 0.6641,
+    "x1": 0.7583,
+    "y1": 0.7016,
+    "con": 249.0
+   },
+   {
+    "t": 40.5,
+    "txt": "QUIERAN SABERLO",
+    "sc": 0.967,
+    "x0": 0.1917,
+    "y0": 0.7047,
+    "x1": 0.8139,
+    "y1": 0.7375,
+    "con": 253.0
+   },
+   {
+    "t": 44.13,
+    "txt": "LA EVOLUCIN DE ESTA",
+    "sc": 0.943,
+    "x0": 0.1,
+    "y0": 0.6813,
+    "x1": 0.8944,
+    "y1": 0.7188,
+    "con": 255.0
+   },
+   {
+    "t": 47.77,
+    "txt": "Pharmaton",
+    "sc": 0.987,
+    "x0": 0.0556,
+    "y0": 0.5906,
+    "x1": 0.2,
+    "y1": 0.6172,
+    "con": 85.0
+   },
+   {
+    "t": 47.77,
+    "txt": "CUANDO ESAS",
+    "sc": 0.951,
+    "x0": 0.2694,
+    "y0": 0.6641,
+    "x1": 0.7722,
+    "y1": 0.7031,
+    "con": 251.0
+   },
+   {
+    "t": 47.77,
+    "txt": "SOLUCIONES",
+    "sc": 0.995,
+    "x0": 0.2833,
+    "y0": 0.7031,
+    "x1": 0.7167,
+    "y1": 0.7391,
+    "con": 253.0
+   },
+   {
+    "t": 50.35,
+    "txt": "ESCRIBE ENINTERNET",
+    "sc": 0.978,
+    "x0": 0.1583,
+    "y0": 0.6844,
+    "x1": 0.8694,
+    "y1": 0.7203,
+    "con": 255.0
+   },
+   {
+    "t": 53.57,
+    "txt": "ESPERANZA PERO Fi",
+    "sc": 0.921,
+    "x0": 0.1778,
+    "y0": 0.6609,
+    "x1": 0.8556,
+    "y1": 0.7047,
+    "con": 252.0
+   },
+   {
+    "t": 53.57,
+    "txt": "JATE EN",
+    "sc": 0.961,
+    "x0": 0.3611,
+    "y0": 0.7031,
+    "x1": 0.6389,
+    "y1": 0.7391,
+    "con": 255.0
+   },
+   {
+    "t": 58.27,
+    "txt": "Ginkgo",
+    "sc": 0.994,
+    "x0": 0.425,
+    "y0": 0.1516,
+    "x1": 0.6139,
+    "y1": 0.2,
+    "con": 154.3
+   },
+   {
+    "t": 58.27,
+    "txt": "Biloba",
+    "sc": 0.991,
+    "x0": 0.4306,
+    "y0": 0.1797,
+    "x1": 0.5972,
+    "y1": 0.2203,
+    "con": 153.0
+   },
+   {
+    "t": 58.27,
+    "txt": "120mg",
+    "sc": 0.983,
+    "x0": 0.4556,
+    "y0": 0.2062,
+    "x1": 0.5639,
+    "y1": 0.2375,
+    "con": 112.1
+   },
+   {
+    "t": 58.27,
+    "txt": "SE DESTRUYEN EN EL",
+    "sc": 0.944,
+    "x0": 0.15,
+    "y0": 0.6641,
+    "x1": 0.85,
+    "y1": 0.7016,
+    "con": 254.0
+   },
+   {
+    "t": 58.27,
+    "txt": "EST6MAGO",
+    "sc": 0.953,
+    "x0": 0.3139,
+    "y0": 0.7016,
+    "x1": 0.6889,
+    "y1": 0.7375,
+    "con": 253.0
+   },
+   {
+    "t": 62.8,
+    "txt": "NADIE ESTABA",
+    "sc": 0.958,
+    "x0": 0.25,
+    "y0": 0.6656,
+    "x1": 0.7278,
+    "y1": 0.7016,
+    "con": 252.0
+   },
+   {
+    "t": 62.8,
+    "txt": "TRATANDO EL",
+    "sc": 0.977,
+    "x0": 0.2639,
+    "y0": 0.7016,
+    "x1": 0.7361,
+    "y1": 0.7422,
+    "con": 251.0
+   },
+   {
+    "t": 68.08,
+    "txt": "85%DE LOS CASOS",
+    "sc": 0.945,
+    "x0": 0.1667,
+    "y0": 0.6797,
+    "x1": 0.8611,
+    "y1": 0.725,
+    "con": 248.0
+   },
+   {
+    "t": 68.94,
+    "txt": "85%DELOSCASOS",
+    "sc": 0.993,
+    "x0": 0.1722,
+    "y0": 0.6828,
+    "x1": 0.8556,
+    "y1": 0.7219,
+    "con": 253.0
+   },
+   {
+    "t": 69.87,
+    "txt": "DE TINNITUS",
+    "sc": 0.966,
+    "x0": 0.3111,
+    "y0": 0.6828,
+    "x1": 0.7167,
+    "y1": 0.7219,
+    "con": 253.0
+   },
+   {
+    "t": 71.83,
+    "txt": "EST EN ALERTA",
+    "sc": 0.926,
+    "x0": 0.2278,
+    "y0": 0.6656,
+    "x1": 0.7722,
+    "y1": 0.7016,
+    "con": 250.0
+   },
+   {
+    "t": 71.83,
+    "txt": "PERMANENTE",
+    "sc": 0.995,
+    "x0": 0.2833,
+    "y0": 0.7063,
+    "x1": 0.7222,
+    "y1": 0.7391,
+    "con": 253.0
+   },
+   {
+    "t": 81.1,
+    "txt": "ZUMBIDOS QUE NADIE",
+    "sc": 0.96,
+    "x0": 0.1333,
+    "y0": 0.6641,
+    "x1": 0.8694,
+    "y1": 0.7,
+    "con": 255.0
+   },
+   {
+    "t": 81.1,
+    "txt": "MaSESCUCHA",
+    "sc": 0.914,
+    "x0": 0.2611,
+    "y0": 0.7,
+    "x1": 0.7389,
+    "y1": 0.7375,
+    "con": 253.0
+   },
+   {
+    "t": 81.97,
+    "txt": "ESE ES ELPROBLEMA",
+    "sc": 0.947,
+    "x0": 0.1333,
+    "y0": 0.6641,
+    "x1": 0.8417,
+    "y1": 0.7047,
+    "con": 250.0
+   },
+   {
+    "t": 81.97,
+    "txt": "REAL",
+    "sc": 0.995,
+    "x0": 0.4083,
+    "y0": 0.7,
+    "x1": 0.5944,
+    "y1": 0.7406,
+    "con": 253.0
+   },
+   {
+    "t": 86.23,
+    "txt": "DE LA MADRUGADA",
+    "sc": 0.951,
+    "x0": 0.1278,
+    "y0": 0.6844,
+    "x1": 0.7806,
+    "y1": 0.7188,
+    "con": 255.0
+   },
+   {
+    "t": 86.23,
+    "txt": "LO",
+    "sc": 0.989,
+    "x0": 0.7861,
+    "y0": 0.6828,
+    "x1": 0.8972,
+    "y1": 0.7234,
+    "con": 249.0
+   },
+   {
+    "t": 91.78,
+    "txt": "DETR&S DE LA OREJA",
+    "sc": 0.902,
+    "x0": 0.1444,
+    "y0": 0.6641,
+    "x1": 0.8583,
+    "y1": 0.7047,
+    "con": 252.0
+   },
+   {
+    "t": 91.78,
+    "txt": "QUE",
+    "sc": 0.996,
+    "x0": 0.4278,
+    "y0": 0.7016,
+    "x1": 0.5778,
+    "y1": 0.7406,
+    "con": 254.6
+   },
+   {
+    "t": 92.72,
+    "txt": "LIBERA GRADUALMENTE",
+    "sc": 0.984,
+    "x0": 0.1056,
+    "y0": 0.6641,
+    "x1": 0.8972,
+    "y1": 0.7,
+    "con": 253.0
+   },
+   {
+    "t": 92.72,
+    "txt": "UNACOMBINACI6N",
+    "sc": 0.969,
+    "x0": 0.1944,
+    "y0": 0.7016,
+    "x1": 0.8361,
+    "y1": 0.7359,
+    "con": 253.0
+   },
+   {
+    "t": 93.23,
+    "txt": "LIBERAGRADUALMENTE",
+    "sc": 0.994,
+    "x0": 0.1056,
+    "y0": 0.6641,
+    "x1": 0.8972,
+    "y1": 0.6984,
+    "con": 254.0
+   },
+   {
+    "t": 93.23,
+    "txt": "UNA COMBINACI6N",
+    "sc": 0.936,
+    "x0": 0.1889,
+    "y0": 0.7,
+    "x1": 0.8361,
+    "y1": 0.7375,
+    "con": 252.0
+   },
+   {
+    "t": 94.08,
+    "txt": "PRECISA DE",
+    "sc": 0.985,
+    "x0": 0.2944,
+    "y0": 0.6484,
+    "x1": 0.6833,
+    "y1": 0.6828,
+    "con": 251.0
+   },
+   {
+    "t": 94.08,
+    "txt": "EXTRACTOS",
+    "sc": 0.996,
+    "x0": 0.2889,
+    "y0": 0.6844,
+    "x1": 0.6917,
+    "y1": 0.7203,
+    "con": 254.0
+   },
+   {
+    "t": 94.08,
+    "txt": "NATURALES",
+    "sc": 0.989,
+    "x0": 0.3056,
+    "y0": 0.7219,
+    "x1": 0.6944,
+    "y1": 0.7562,
+    "con": 254.0
+   },
+   {
+    "t": 100.33,
+    "txt": "SORPRENDENTEMENTE",
+    "sc": 0.995,
+    "x0": 0.1222,
+    "y0": 0.6656,
+    "x1": 0.8556,
+    "y1": 0.7016,
+    "con": 254.0
+   },
+   {
+    "t": 100.33,
+    "txt": "POSITIVOS",
+    "sc": 0.981,
+    "x0": 0.3139,
+    "y0": 0.7031,
+    "x1": 0.6861,
+    "y1": 0.7391,
+    "con": 251.0
+   },
+   {
+    "t": 101.47,
+    "txt": "SOBRE LA",
+    "sc": 0.945,
+    "x0": 0.3167,
+    "y0": 0.6625,
+    "x1": 0.6583,
+    "y1": 0.7,
+    "con": 251.0
+   },
+   {
+    "t": 101.47,
+    "txt": "MICROCIRCULACI6N",
+    "sc": 0.954,
+    "x0": 0.1667,
+    "y0": 0.7,
+    "x1": 0.8361,
+    "y1": 0.7375,
+    "con": 252.0
+   },
+   {
+    "t": 102.6,
+    "txt": "EL SISTEMA NERVIOSO",
+    "sc": 0.963,
+    "x0": 0.1056,
+    "y0": 0.6641,
+    "x1": 0.8722,
+    "y1": 0.7047,
+    "con": 250.0
+   },
+   {
+    "t": 113.57,
+    "txt": "LA INFLAMACI6N",
+    "sc": 0.981,
+    "x0": 0.2,
+    "y0": 0.6656,
+    "x1": 0.775,
+    "y1": 0.7031,
+    "con": 250.0
+   },
+   {
+    "t": 113.57,
+    "txt": "NERVIOSA Y",
+    "sc": 0.955,
+    "x0": 0.2861,
+    "y0": 0.7031,
+    "x1": 0.7111,
+    "y1": 0.7406,
+    "con": 252.0
+   },
+   {
+    "t": 117.37,
+    "txt": "DE SANGRE EN LA",
+    "sc": 0.973,
+    "x0": 0.2139,
+    "y0": 0.6844,
+    "x1": 0.8139,
+    "y1": 0.7219,
+    "con": 251.0
+   },
+   {
+    "t": 119.7,
+    "txt": "LA HIPERACTIVIDAD",
+    "sc": 0.986,
+    "x0": 0.1611,
+    "y0": 0.6672,
+    "x1": 0.8194,
+    "y1": 0.7016,
+    "con": 251.0
+   },
+   {
+    "t": 119.7,
+    "txt": "NEURONAL QUE",
+    "sc": 0.962,
+    "x0": 0.2333,
+    "y0": 0.7047,
+    "x1": 0.7639,
+    "y1": 0.7375,
+    "con": 255.0
+   },
+   {
+    "t": 123.97,
+    "txt": "Tinicalm",
+    "sc": 0.982,
+    "x0": 0.25,
+    "y0": 0.2938,
+    "x1": 0.7194,
+    "y1": 0.3781,
+    "con": 134.0
+   },
+   {
+    "t": 123.97,
+    "txt": "byFloravance",
+    "sc": 0.993,
+    "x0": 0.5,
+    "y0": 0.3656,
+    "x1": 0.7111,
+    "y1": 0.3937,
+    "con": 85.0
+   },
+   {
+    "t": 123.97,
+    "txt": "12P16235",
+    "sc": 0.755,
+    "x0": 0.6139,
+    "y0": 0.5906,
+    "x1": 0.7194,
+    "y1": 0.6156,
+    "con": 104.0
+   },
+   {
+    "t": 123.97,
+    "txt": "Pietids",
+    "sc": 0.776,
+    "x0": 0.4889,
+    "y0": 0.6547,
+    "x1": 0.5833,
+    "y1": 0.675,
+    "con": 47.9
+   },
+   {
+    "t": 123.97,
+    "txt": "Dotee",
+    "sc": 0.634,
+    "x0": 0.6556,
+    "y0": 0.65,
+    "x1": 0.7167,
+    "y1": 0.6656,
+    "con": 45.0
+   },
+   {
+    "t": 123.97,
+    "txt": "NO INVASIVO Y NO",
+    "sc": 0.951,
+    "x0": 0.1667,
+    "y0": 0.6828,
+    "x1": 0.8333,
+    "y1": 0.7234,
+    "con": 249.0
+   },
+   {
+    "t": 126.57,
+    "txt": "PUEDESUSARLO",
+    "sc": 0.99,
+    "x0": 0.2167,
+    "y0": 0.6656,
+    "x1": 0.7611,
+    "y1": 0.7016,
+    "con": 254.0
+   },
+   {
+    "t": 126.57,
+    "txt": "MIENTRAS TRABAJAS",
+    "sc": 0.964,
+    "x0": 0.1472,
+    "y0": 0.7031,
+    "x1": 0.8556,
+    "y1": 0.7391,
+    "con": 255.0
+   },
+   {
+    "t": 135.63,
+    "txt": "Tinicalm",
+    "sc": 0.987,
+    "x0": 0.1944,
+    "y0": 0.4578,
+    "x1": 0.6111,
+    "y1": 0.5203,
+    "con": 99.0
+   },
+   {
+    "t": 135.63,
+    "txt": "byFloravoce!",
+    "sc": 0.821,
+    "x0": 0.3972,
+    "y0": 0.5156,
+    "x1": 0.5972,
+    "y1": 0.5406,
+    "con": 43.0
+   },
+   {
+    "t": 135.63,
+    "txt": "HISTORIA PRUEBA",
+    "sc": 0.962,
+    "x0": 0.2167,
+    "y0": 0.6844,
+    "x1": 0.8083,
+    "y1": 0.7203,
+    "con": 253.0
+   },
+   {
+    "t": 140.43,
+    "txt": "Tinicalm",
+    "sc": 0.989,
+    "x0": 0.2306,
+    "y0": 0.2781,
+    "x1": 0.7806,
+    "y1": 0.3688,
+    "con": 147.0
+   },
+   {
+    "t": 140.43,
+    "txt": "by Floravance",
+    "sc": 0.976,
+    "x0": 0.5028,
+    "y0": 0.3625,
+    "x1": 0.7722,
+    "y1": 0.3906,
+    "con": 106.0
+   },
+   {
+    "t": 140.43,
+    "txt": "12Piezas",
+    "sc": 0.984,
+    "x0": 0.6278,
+    "y0": 0.6312,
+    "x1": 0.7722,
+    "y1": 0.6562,
+    "con": 104.9
+   },
+   {
+    "t": 140.43,
+    "txt": "TEDEVOLVEMOS TU",
+    "sc": 0.979,
+    "x0": 0.1528,
+    "y0": 0.6609,
+    "x1": 0.85,
+    "y1": 0.7078,
+    "con": 249.0
+   },
+   {
+    "t": 140.43,
+    "txt": "Efeenvu",
+    "sc": 0.768,
+    "x0": 0.2444,
+    "y0": 0.7047,
+    "x1": 0.3667,
+    "y1": 0.725,
+    "con": 55.0
+   },
+   {
+    "t": 140.43,
+    "txt": "DINERO",
+    "sc": 0.996,
+    "x0": 0.375,
+    "y0": 0.7047,
+    "x1": 0.625,
+    "y1": 0.7406,
+    "con": 253.0
+   },
+   {
+    "t": 140.43,
+    "txt": "ySegura",
+    "sc": 0.944,
+    "x0": 0.2361,
+    "y0": 0.7219,
+    "x1": 0.3694,
+    "y1": 0.7453,
+    "con": 54.0
+   },
+   {
+    "t": 141.07,
+    "txt": "in",
+    "sc": 0.71,
+    "x0": 0.2806,
+    "y0": 0.2891,
+    "x1": 0.4222,
+    "y1": 0.3547,
+    "con": 131.0
+   },
+   {
+    "t": 141.07,
+    "txt": "TE DEVOLVEMOS TU",
+    "sc": 0.961,
+    "x0": 0.1556,
+    "y0": 0.6609,
+    "x1": 0.8472,
+    "y1": 0.7063,
+    "con": 251.0
+   },
+   {
+    "t": 141.07,
+    "txt": "DINERO",
+    "sc": 0.996,
+    "x0": 0.375,
+    "y0": 0.7031,
+    "x1": 0.6278,
+    "y1": 0.7406,
+    "con": 253.0
+   },
+   {
+    "t": 141.07,
+    "txt": "ySegun",
+    "sc": 0.892,
+    "x0": 0.2583,
+    "y0": 0.7203,
+    "x1": 0.3611,
+    "y1": 0.7422,
+    "con": 46.3
+   },
+   {
+    "t": 141.7,
+    "txt": "ES MOMENTO DE",
+    "sc": 0.937,
+    "x0": 0.2028,
+    "y0": 0.6641,
+    "x1": 0.7778,
+    "y1": 0.7016,
+    "con": 251.0
+   },
+   {
+    "t": 141.7,
+    "txt": "HACERLO INTELIGENTE",
+    "sc": 0.969,
+    "x0": 0.1194,
+    "y0": 0.7031,
+    "x1": 0.8833,
+    "y1": 0.7406,
+    "con": 255.0
+   },
+   {
+    "t": 142.73,
+    "txt": "Tinicam",
+    "sc": 0.922,
+    "x0": 0.25,
+    "y0": 0.2594,
+    "x1": 0.7972,
+    "y1": 0.3594,
+    "con": 84.0
+   },
+   {
+    "t": 142.73,
+    "txt": "byFn",
+    "sc": 0.688,
+    "x0": 0.5306,
+    "y0": 0.3516,
+    "x1": 0.7139,
+    "y1": 0.3859,
+    "con": 82.9
+   },
+   {
+    "t": 142.73,
+    "txt": "12Piezas",
+    "sc": 0.865,
+    "x0": 0.6611,
+    "y0": 0.6359,
+    "x1": 0.7889,
+    "y1": 0.6594,
+    "con": 74.0
+   },
+   {
+    "t": 142.73,
+    "txt": "Efeotivo",
+    "sc": 0.815,
+    "x0": 0.2694,
+    "y0": 0.7219,
+    "x1": 0.4028,
+    "y1": 0.7469,
+    "con": 43.0
+   },
+   {
+    "t": 142.73,
+    "txt": "Perdita",
+    "sc": 0.794,
+    "x0": 0.5056,
+    "y0": 0.7156,
+    "x1": 0.6194,
+    "y1": 0.7406,
+    "con": 44.0
+   },
+   {
+    "t": 142.73,
+    "txt": "ySeguro",
+    "sc": 0.964,
+    "x0": 0.2667,
+    "y0": 0.7422,
+    "x1": 0.4,
+    "y1": 0.7672,
+    "con": 48.3
+   },
+   {
+    "t": 142.73,
+    "txt": "Audina",
+    "sc": 0.953,
+    "x0": 0.5028,
+    "y0": 0.7359,
+    "x1": 0.6167,
+    "y1": 0.7594,
+    "con": 38.0
+   }
+  ],
+  "textos_dirigidos": [
+   {
+    "texto": "iELTINNITUSNO TIENECURA!",
+    "t": 5.06,
+    "caja": [
+     0.281,
+     0.158,
+     0.975,
+     0.281
+    ],
+    "h": 0.0539,
+    "contraste": 255.0
+   },
+   {
+    "texto": "8co1ele",
+    "t": 23.5,
+    "caja": [
+     0.381,
+     0.57,
+     0.489,
+     0.584
+    ],
+    "h": 0.0141,
+    "contraste": 82.0
+   },
+   {
+    "texto": "Vitamins",
+    "t": 31.43,
+    "caja": [
+     0.239,
+     0.872,
+     0.361,
+     0.9
+    ],
+    "h": 0.0281,
+    "contraste": 83.0
+   },
+   {
+    "texto": "Vitat",
+    "t": 32.57,
+    "caja": [
+     0.097,
+     0.87,
+     0.158,
+     0.886
+    ],
+    "h": 0.0156,
+    "contraste": 83.2
+   },
+   {
+    "texto": "Vitamins",
+    "t": 32.57,
+    "caja": [
+     0.211,
+     0.875,
+     0.342,
+     0.905
+    ],
+    "h": 0.0297,
+    "contraste": 79.0
+   },
+   {
+    "texto": "Pharmaton",
+    "t": 47.77,
+    "caja": [
+     0.056,
+     0.591,
+     0.2,
+     0.617
+    ],
+    "h": 0.0266,
+    "contraste": 85.0
+   },
+   {
+    "texto": "Tinicalm",
+    "t": 123.97,
+    "caja": [
+     0.25,
+     0.294,
+     0.719,
+     0.378
+    ],
+    "h": 0.0843,
+    "contraste": 134.0
+   },
+   {
+    "texto": "byFloravance",
+    "t": 123.97,
+    "caja": [
+     0.5,
+     0.366,
+     0.711,
+     0.394
+    ],
+    "h": 0.0281,
+    "contraste": 85.0
+   },
+   {
+    "texto": "Dotee",
+    "t": 123.97,
+    "caja": [
+     0.656,
+     0.65,
+     0.717,
+     0.666
+    ],
+    "h": 0.0156,
+    "contraste": 45.0
+   },
+   {
+    "texto": "Pietids",
+    "t": 123.97,
+    "caja": [
+     0.489,
+     0.655,
+     0.583,
+     0.675
+    ],
+    "h": 0.0203,
+    "contraste": 47.9
+   },
+   {
+    "texto": "Tinicalm",
+    "t": 135.63,
+    "caja": [
+     0.194,
+     0.458,
+     0.611,
+     0.52
+    ],
+    "h": 0.0625,
+    "contraste": 99.0
+   },
+   {
+    "texto": "byFloravoce!",
+    "t": 135.63,
+    "caja": [
+     0.397,
+     0.516,
+     0.597,
+     0.541
+    ],
+    "h": 0.025,
+    "contraste": 43.0
+   },
+   {
+    "texto": "Tinicalm",
+    "t": 140.43,
+    "caja": [
+     0.231,
+     0.278,
+     0.781,
+     0.369
+    ],
+    "h": 0.0907,
+    "contraste": 147.0
+   },
+   {
+    "texto": "12Piezas",
+    "t": 140.43,
+    "caja": [
+     0.628,
+     0.631,
+     0.772,
+     0.656
+    ],
+    "h": 0.025,
+    "contraste": 104.9
+   },
+   {
+    "texto": "Efeenvu ySegura",
+    "t": 140.43,
+    "caja": [
+     0.236,
+     0.705,
+     0.369,
+     0.745
+    ],
+    "h": 0.0218,
+    "contraste": 55.0
+   },
+   {
+    "texto": "ySegun",
+    "t": 141.07,
+    "caja": [
+     0.258,
+     0.72,
+     0.361,
+     0.742
+    ],
+    "h": 0.0219,
+    "contraste": 46.3
+   },
+   {
+    "texto": "Tinicam",
+    "t": 142.73,
+    "caja": [
+     0.25,
+     0.259,
+     0.797,
+     0.359
+    ],
+    "h": 0.1,
+    "contraste": 84.0
+   },
+   {
+    "texto": "12Piezas",
+    "t": 142.73,
+    "caja": [
+     0.661,
+     0.636,
+     0.789,
+     0.659
+    ],
+    "h": 0.0235,
+    "contraste": 74.0
+   },
+   {
+    "texto": "Perdita Audina",
+    "t": 142.73,
+    "caja": [
+     0.503,
+     0.716,
+     0.619,
+     0.759
+    ],
+    "h": 0.0242,
+    "contraste": 44.0
+   },
+   {
+    "texto": "Efeotivo ySeguro",
+    "t": 142.73,
+    "caja": [
+     0.267,
+     0.722,
+     0.403,
+     0.767
+    ],
+    "h": 0.025,
+    "contraste": 48.3
+   }
+  ],
+  "_descartados": [
+   {
+    "t0": 67.33,
+    "t1": 69.47,
+    "motivo": "overlay que pide texto y no lee ninguno en su caja",
+    "fuente": "solo_salida_movil"
+   },
+   {
+    "t0": 91.47,
+    "t1": 92.1,
+    "motivo": "overlay que pide texto y no lee ninguno en su caja",
+    "fuente": "solo_salida"
+   },
+   {
+    "t0": 91.53,
+    "t1": 94.93,
+    "motivo": "overlay que pide texto y no lee ninguno en su caja",
+    "fuente": "solo_entrada_movil"
+   }
+  ],
+  "_ocr_cuadros_elementos": 44,
+  "_ocr_cuadros_dirigidos": 33,
+  "_candidatos_escalon": 5,
+  "_tiempos": {
+   "decodificar_s": 1.33,
+   "pasada1_s": 5.92,
+   "ocr_subtitulo_s": 27.4,
+   "leer_cuadros_s": 0.66,
+   "elementos_s": 0.85,
+   "ocr_elementos_s": 11.89,
+   "pasada2_s": 2.34
+  },
+  "overlays": [
+   {
+    "tipo": "overlay",
+    "t0": 50.0,
+    "t1": 51.0,
+    "caja": [
+     0.111,
+     0.656,
+     0.889,
+     0.75
+    ],
+    "fuente": "par_quieto",
+    "paso": 43.1,
+    "relleno": 0.64,
+    "anillo_en_movimiento": 0.25,
+    "requiere_texto": false,
+    "plateau": [
+     50.4,
+     51.0
+    ],
+    "_caja_b": [
+     21,
+     24,
+     2,
+     16
+    ],
+    "_ts": [
+     50.35,
+     50.75
+    ],
+    "textos": [],
+    "apertura": {
+     "duracion_s": 0.8,
+     "antes_s": 0.37,
+     "despues_s": 0.43,
+     "tipo": "fundido"
+    },
+    "salida": {
+     "duracion_s": 0.73,
+     "antes_s": 0.0,
+     "despues_s": 0.73,
+     "tipo": "fundido"
+    }
+   },
+   {
+    "tipo": "overlay",
+    "t0": 139.87,
+    "t1": 141.47,
+    "caja": [
+     0.111,
+     0.219,
+     0.889,
+     0.781
+    ],
+    "fuente": "solo_salida",
+    "paso": 55.8,
+    "relleno": 0.74,
+    "anillo_en_movimiento": 0.13,
+    "requiere_texto": true,
+    "plateau": [
+     139.87,
+     140.37
+    ],
+    "_caja_b": [
+     7,
+     25,
+     2,
+     16
+    ],
+    "_ts": [
+     140.43,
+     141.07
+    ],
+    "textos": [
+     {
+      "t": 140.43,
+      "texto": "Tinicalm",
+      "caja": [
+       0.231,
+       0.278,
+       0.781,
+       0.369
+      ],
+      "contraste": 147.0,
+      "h": 0.0907
+     },
+     {
+      "t": 140.43,
+      "texto": "12Piezas",
+      "caja": [
+       0.628,
+       0.631,
+       0.772,
+       0.656
+      ],
+      "contraste": 104.9,
+      "h": 0.025
+     },
+     {
+      "t": 140.43,
+      "texto": "Efeenvu ySegura",
+      "caja": [
+       0.236,
+       0.705,
+       0.369,
+       0.745
+      ],
+      "contraste": 55.0,
+      "h": 0.0218
+     },
+     {
+      "t": 141.07,
+      "texto": "ySegun",
+      "caja": [
+       0.258,
+       0.72,
+       0.361,
+       0.742
+      ],
+      "contraste": 46.3,
+      "h": 0.0219
+     }
+    ],
+    "apertura": {
+     "tipo": "seco",
+     "duracion_s": 0.03,
+     "antes_s": 0.0,
+     "despues_s": 0.0
+    },
+    "salida": {
+     "duracion_s": 1.03,
+     "antes_s": 0.4,
+     "despues_s": 0.63,
+     "tipo": "deslizamiento"
+    }
+   }
+  ]
+ },
+ "_meta_eventos": "eventos_video.py + fusionar_eventos.py (determinista; OCR de pocos cuadros)",
+ "musica": true,
+ "_musica": {
+  "parcial": false,
+  "fraccion_con_musica": 1.0
+ }
+}

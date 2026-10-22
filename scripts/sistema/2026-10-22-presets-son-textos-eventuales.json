@@ -1,0 +1,11 @@
+{
+ "fecha": "22-10",
+ "quien": "Leandro",
+ "cita": "creo que los presets causan problemas; los presets en realidad son textos eventuales (este concepto va primero, en la misma categoría que subtitulo y texto en pantalla (siempre estatico)/cartel). los presets eran un intento de crear combinaciones de textos eventuales, pero prefiero enfocarme en la fundamentación de los textos eventuales y como hacerlos · 2- tomo tu recomendación [retirarlos sólo de las renovadas; ugc-dinámico los conserva por ahora]",
+ "reglas_archivo": "reglas/SUBS-CARTELES-OVERLAYS.md",
+ "reglas_seccion": "## ⛔⛔ PRESETS = TEXTOS EVENTUALES (22-10 noche)",
+ "reglas_texto": "⛔⛔ (22-10 noche, Leandro) Las 3 clases de texto son SUBTÍTULO · CARTEL/TEXTO EN PANTALLA (estático) · TEXTO EVENTUAL. Un «preset» NO es una clase aparte: era un intento de combinaciones prefabricadas de texto eventual y causaba problemas. En las RENOVADAS se dejan de usar como categoría: todo lo que era preset se decide y se mide como TEXTO EVENTUAL (énfasis puntual de lo que se dice, rompe el estilo del sub, sin caja, renglón más largo al 75 %, mínimo compensado por tipografía). Un estilo que gustó (p. ej. el hook palabra a palabra de H59 ad6) se guarda como ESTILO de texto eventual, no como preset. ugc-dinámico (`render_ugc.py`) conserva sus presets por ahora. Próximo tema con Leandro: la FUNDAMENTACIÓN de los textos eventuales (cuándo entra uno, por qué y cómo se hace).",
+ "skills": ["renovacion", "composicion"],
+ "skill_texto": "(22-10 noche) En renovadas no hay «presets»: todo es TEXTO EVENTUAL con sus reglas (énfasis puntual, sin caja, 75 %, mínimo compensado). ugc-dinámico conserva sus presets por ahora.",
+ "recordatorio": "Renovadas: los PRESETS se retiran como categoría; son TEXTOS EVENTUALES y se deciden/miden como tales (ugc-dinámico los conserva por ahora) — Leandro 22-10 noche."
+}

@@ -1,0 +1,8 @@
+{"fecha": "20-10", "quien": "Leandro",
+ "cita": "6: (volumen del ruido blanco) como el tono del pitido. 7: es el mismo mecanismo que cuenta pone el pitido, pero con ruido blanco y donde corresponde.",
+ "reglas_archivo": "reglas/TRANSICIONES-RITMO-SONIDO.md",
+ "reglas_seccion": "## Sonido sobre el b-roll: tinnitus y ambiente (Leandro 08-10)",
+ "reglas_texto": "(20-10, Leandro — completa el párrafo del RUIDO BLANCO) NIVEL = el mismo del tono del pitido (12 dB bajo la voz de ese tramo, medido; mismos fades). MECANISMO = el mismo que pone el tono del pitido (`sonido_broll.py`, paso fx de `editar.py`), con el archivo de ruido blanco y DONDE CORRESPONDE: el b-roll que cubre la mención «ruido blanco» (o el clip declarado de ruido blanco en el plan). Se arma en el PLAYGROUND y pasa al vigente con «pasalo»; hasta entonces, el editor lo pone a mano.",
+ "skills": ["edicion-aroll"],
+ "skill_texto": "Ruido blanco sobre b-roll: nivel del tono del pitido (12 dB bajo la voz), mismo mecanismo `sonido_broll.py` donde la voz dice «ruido blanco» — Leandro 20-10.",
+ "recordatorio": "(20-10) Ruido blanco sobre b-roll: nivel del tono del pitido (12 dB bajo la voz), mismo mecanismo `sonido_broll.py`, en el b-roll que cubre «ruido blanco» → reglas/TRANSICIONES-RITMO-SONIDO.md."}

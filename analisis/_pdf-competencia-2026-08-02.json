@@ -1,0 +1,203 @@
+{
+  "out": "C:/Users/user/Downloads/ANALISIS-COMPETENCIA-2026-08-02.pdf",
+  "img_dir": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-competencia-2026-08-02",
+  "titulo": "ANÁLISIS DE COMPETENCIA — 11 anuncios",
+  "subtitulo": "Carpeta <i>VIDEOS PARA VER FORMATOSS</i> del Drive. De los 16 archivos, <b>5 eran de Mentra (R32) y se descartaron</b>: quedan <b>11 anuncios de otras marcas</b>, todos argentinos, verticales, de 24 a 75 segundos.<br/>Marcas: <b>Forte Max</b> (magnesio 12-en-1) · <b>LIPO</b> (metabolism activator) · <b>MenLab</b> (suplemento masculino) · <b>Aqualo</b> (shampoo romero + queratina).<br/>Desglose completo en <i>analisis/COMPETENCIA-DRIVE-2026-08-02.md</i> · material por pieza en <i>Downloads/ANALISIS DRIVE 0208/</i>.",
+  "hooks_titulo": "Los 11 hooks, textuales",
+  "hooks_nota": "<b>Lo que hacen distinto de nuestros hooks.</b> <b>Cuatro de once abren con una pregunta REAL de un comentario</b>, con el comentario de Instagram pegado en pantalla los primeros 3-4 segundos: no es la marca la que abre el tema, es alguien preguntando. Mentra nunca lo usó. <b>Ninguno arranca con el síntoma en primera persona</b>, que es nuestro molde dominante — arrancan con una pregunta ajena, una prohibición, un deadline o un personaje. <b>Dos abren prohibiendo</b> («no compres…», «no uses… a menos que»): la prohibición produce el gap más barato que existe, porque para saber por qué no hay que quedarse. Y el 11 abre <b>en mitad de una discusión</b>, sin preámbulo.",
+  "ads": [
+    {
+      "id": "A01", "marca": "Forte Max", "dur": "73,7 s", "cortes": "19", "cmin": "15,5",
+      "voz": "actor 45, casa",
+      "formato": "Talking-head + 3D + dramatizado · respuesta a comentario",
+      "titulo": "el cuestionario de 4 preguntas",
+      "hook": "Es necesario tomar magnesio después de los 40, te hago 4 preguntas rápidas.",
+      "familia": "test / cuestionario",
+      "bloques": [
+        ["ESTRUCTURA", "Hook con promesa de test («si decís que no a una sola, te falta magnesio») &gt; <b>4 preguntas de sí/no</b>, cada una atada a <b>un activo con nombre propio</b> (óxido / malato / glicinato / hidróxido) &gt; <b>recuento</b> («¿cuántas dijiste que no?») &gt; «no es la edad» &gt; producto que junta las cuatro &gt; prueba &gt; oferta."],
+        ["POR QUÉ FUNCIONA", "El espectador <b>se autodiagnostica en vivo</b>. Son cuatro hooks en un mismo video: cada pregunta reinicia la atención, y el recuento del final obliga a llegar hasta ahí para saber el resultado. Es la pieza con más retención estructural de las once."],
+        ["B-ROLL", "12 de los 19 cortes van a b-roll y 7 vuelven a la cara. Tres familias: <b>3D de cápsula</b> sobre negro con esferas de luz rotuladas «Mg» · <b>dramatizado de dolor</b> (mirándose al espejo del baño, caminando al baño de noche en pijama) · <b>comparación genérico vs marca</b> a los 49,4 s, los dos frascos juntos en la mesada."],
+        ["ENTRADA DEL B-ROLL", "Entra <b>en el sustantivo</b>: «¿tenés la misma erección…?» &gt; el espejo entra en la palabra «erección». «te devuelve el flujo» &gt; la cápsula en el agua entra en «flujo». Y la cara vuelve para la frase de identidad: <b>«No es la edad»</b> (48,7 s) va a cámara, sin b-roll."],
+        ["COMUNICACIÓN", "Par que ya lo probó, en registro rioplatense crudo. Prueba social sin nombres: «más de 3.000 argentinos». Cierre con escasez: «cuando lo compré quedaban pocas unidades»."],
+        ["SUBTÍTULOS", "Blanco mayúsculas con sombra, 2-3 palabras, centro-bajo — el más parecido al nuestro."]
+      ]
+    },
+    {
+      "id": "A02", "marca": "Forte Max", "dur": "35,7 s", "cortes": "3", "cmin": "5,0",
+      "voz": "actor 45, casa",
+      "formato": "Talking-head casi puro · oferta / retargeting",
+      "titulo": "el retargeting explícito",
+      "hook": "¿Lo estuviste mirando y no lo compraste?",
+      "familia": "retargeting explícito",
+      "bloques": [
+        ["ESTRUCTURA", "Hook que <b>nombra el comportamiento del espectador</b> &gt; precio («50 % en toda la web, sin letra chica») &gt; recordatorio de producto en una línea &gt; prueba social &gt; garantía &gt; <b>deadline blando</b> («entrá ahora que quizás a la noche no está»)."],
+        ["LO NOTABLE", "<b>Cero mecanismo.</b> Es fondo de embudo puro: asume que el argumento ya está comprado y solo empuja el precio. Por eso puede permitirse <b>3 cortes en 36 segundos</b> — el ritmo más lento de los once."],
+        ["B-ROLL", "Prácticamente nada: el frasco en mano y poco más. La pieza vive del rostro y del número."],
+        ["COMUNICACIÓN", "Amigo que avisa de una oferta. «Al 50 % un producto que ya valía la pena ahora es una decisión obvia» — el argumento es aritmético, no emocional."]
+      ]
+    },
+    {
+      "id": "A03", "marca": "Forte Max", "dur": "34,9 s", "cortes": "5", "cmin": "8,6",
+      "voz": "actor 50, living",
+      "formato": "Talking-head + producto · defensa de marca",
+      "titulo": "la advertencia anti-falsificación",
+      "hook": "No compres ForteMax en cualquier lado.",
+      "familia": "advertencia / prohibición",
+      "bloques": [
+        ["ESTRUCTURA", "Prohibición &gt; motivo («están apareciendo copias») &gt; <b>«te lo digo para cuidarte»</b> &gt; cómo reconocer el original (frasco ámbar, etiqueta, caja) &gt; única tienda oficial &gt; CTA a la web."],
+        ["EL GIRO", "Convierte un problema de la marca (falsificaciones) en <b>prueba social implícita</b>: si la copian, es porque funciona. Y de paso empuja el tráfico a la tienda propia en vez de a Mercado Libre."],
+        ["B-ROLL", "El frasco original en primer plano con su caja — funciona como <b>ficha de identificación</b>, no como toma bonita de producto."],
+        ["COMUNICACIÓN", "Marca que se protege, en tono de aviso amistoso. Es el único de los once donde el que habla representa explícitamente a la empresa («nuestra única tienda oficial»)."]
+      ]
+    },
+    {
+      "id": "A04", "marca": "LIPO", "dur": "42,3 s", "cortes": "38", "cmin": "53,9",
+      "voz": "VO masculina (sin cara)",
+      "formato": "100 % b-roll · timeline de 60 días · respuesta a comentario",
+      "titulo": "la cronología semana a semana",
+      "hook": "Mirá lo que me preguntan acá: ¿cuánto tiempo tarda en hacer efecto?",
+      "familia": "pregunta del público",
+      "bloques": [
+        ["ESTRUCTURA", "Comentario pegado en pantalla &gt; «te muestro lo que pasa en 60 días» &gt; <b>semana 1 · 2 · 3 · 4 · mes 2 (sem 5-6, 7-8) · día 60</b> &gt; resumen («60 días, una cápsula por día, eso es todo») &gt; garantía + cuotas + link."],
+        ["EL DETALLE QUE LO HACE FUNCIONAR", "Los hitos <b>no son del producto, son sociales</b>: «tu mujer te pregunta qué estás haciendo» (semana 4) · «en el laburo te preguntan si estás yendo al gym» (semana 7-8) · «el espejo no miente» (día 60). El resultado se mide en <b>lo que otros notan</b>, no en lo que el producto hace."],
+        ["B-ROLL", "<b>El video es solo b-roll: no hay una sola toma de alguien hablando a cámara.</b> Un plano por frase, 1,1 s de promedio — <b>53,9 cortes por minuto</b>, el ritmo más alto de los once. Cuerpo caminando por la playa, pantalón que queda suelto, corriendo en el parque, el espejo, la pareja."],
+        ["OJO", "La «transformación» está armada con <b>actores distintos</b> ensamblados como si fueran la misma persona. Funciona, pero es un claim visual falso: no lo copiamos."],
+        ["SUBTÍTULOS", "<b>Cartel blanco redondeado con texto negro</b>, frase completa, centrado. Sobre b-roll que cambia cada segundo la caja es lo único legible. Nosotros usamos ese estilo solo para el cartel de título; acá es el subtítulo de todo el video."]
+      ]
+    },
+    {
+      "id": "A05", "marca": "LIPO", "dur": "72,2 s", "cortes": "22", "cmin": "18,3",
+      "voz": "médico 50, consultorio",
+      "formato": "Autoridad médica · listicle · respuesta a comentario",
+      "titulo": "los «efectos secundarios» invertidos",
+      "hook": "Me preguntan: ¿LIPO da nervios, insomnio o tiene efecto rebote?",
+      "familia": "objeción del público",
+      "bloques": [
+        ["EL MEJOR GIRO DE LOS ONCE", "La objeción es «¿da nervios, insomnio, rebote?». En vez de negarla, <b>la acepta y la da vuelta</b>: numera cuatro «efectos secundarios» y los cuatro son beneficios (bajaron 6-12 kilos · desapareció la panza · duermen mejor · volvieron las ganas). Recién al final: <b>«efectos secundarios negativos, cero»</b>. Usa la palabra que da miedo como <b>estructura de la lista</b>, y cuando llega la negación ya está comprada."],
+        ["CREDIBILIDAD", "La carga el <b>rol y el set</b>: bata, consultorio, frasco sobre el escritorio, y sobre todo el lenguaje — «mis pacientes», «cuando volvían a la consulta», «tenían que renovar el placar». Nunca dice «yo bajé de peso»: habla de terceros."],
+        ["MECANISMO", "Una sola línea, al final y en contraste: <b>«no tapa el síntoma con estimulantes, reactiva el metabolismo desde adentro»</b> — el mismo eje «tapar vs. resolver» que usamos en el faceless de R32."],
+        ["B-ROLL", "Transformación intercalada entre bloques + el frasco en el escritorio. El médico sostiene el encuadre; el b-roll ilustra cada «efecto»."]
+      ]
+    },
+    {
+      "id": "A06", "marca": "Aqualo", "dur": "24,1 s", "cortes": "11", "cmin": "27,4",
+      "voz": "VO femenina (sin cara)",
+      "formato": "100 % b-roll lifestyle + producto",
+      "titulo": "la prohibición invertida",
+      "hook": "No uses Aqualo, a menos que tengas muy poco cabello y estés experimentando una caída excesiva.",
+      "familia": "paradoja / prohibición invertida",
+      "bloques": [
+        ["ESTRUCTURA", "«No uses esto <b>a menos que…</b>» &gt; lista de consecuencias planteadas como advertencias que en realidad son beneficios («tu cabello crecerá muy rápido», «no vas a querer dejar de usarlo») &gt; cierre con la paradoja de nuevo («a menos que no quieras tener un cabello más grueso») &gt; escasez."],
+        ["POR QUÉ ENGANCHA", "La prohibición invierte la posición del espectador: en vez de defenderse de una venta, <b>tiene que calificar para poder comprar</b>. Y dura <b>24 segundos</b> — es el más corto de los once y no le sobra nada."],
+        ["B-ROLL", "Todo lifestyle de producto: la ducha, el pelo mojado, el shampoo en la mano, el aceite. Sin cara. 27,4 cortes/min."],
+        ["SUBTÍTULOS", "Blancos, mayúsculas, palabra por palabra, sobre imagen limpia."]
+      ]
+    },
+    {
+      "id": "A07", "marca": "LIPO", "dur": "42,3 s", "cortes": "4", "cmin": "5,7",
+      "voz": "mujer 45, living",
+      "formato": "Talking-head + unboxing · respuesta a comentario",
+      "titulo": "el unboxing con escasez",
+      "hook": "Acá me preguntan si todavía hay stock del descuento de Lipo.",
+      "familia": "escasez del público",
+      "bloques": [
+        ["ESTRUCTURA", "Comentario («¿todavía hay stock?») &gt; <b>«por lo menos yo llegué a comprar»</b> &gt; unboxing («te lo muestro para que veas exactamente lo que llega a tu casa») &gt; qué hace el producto, en una línea &gt; escasez con historia («la última vez se agotó y un montón quedaron afuera») &gt; prueba social &gt; oferta."],
+        ["EL DISPOSITIVO", "<b>Quien habla es cliente, no vendedora.</b> «Yo llegué a comprar» la pone del lado del espectador, y el unboxing es la prueba de que compró. La escasez no la afirma la marca: la reporta alguien que la vivió."],
+        ["B-ROLL", "<b>Solo 4 cortes en 42 segundos</b> — el unboxing en mano ES el b-roll, filmado en continuo. No hace falta cortar cuando el objeto se mueve."],
+        ["COMUNICACIÓN", "Par / amiga. Prueba social segmentada por género: «más de 10.000 mujeres argentinas»."]
+      ]
+    },
+    {
+      "id": "A08", "marca": "Aqualo", "dur": "30,5 s", "cortes": "6", "cmin": "11,8",
+      "voz": "mujer 40, living",
+      "formato": "Talking-head + producto · urgencia pura",
+      "titulo": "el deadline de 24 horas",
+      "hook": "Quedan 24 horas y este shampoo vuelve a su precio normal.",
+      "familia": "deadline",
+      "bloques": [
+        ["ESTRUCTURA", "Deadline &gt; <b>«si venís viendo este video hace días, esta es la señal»</b> &gt; qué se termina exactamente (3 cuotas, envío gratis, promo) &gt; qué es el producto, en una línea &gt; cierre («mañana a esta hora ya va a ser demasiado tarde»)."],
+        ["LA LÍNEA ROBABLE", "«<b>Si venís viendo este video hace días, esta es la señal</b>» — le habla directamente al que ya vio la pieza varias veces sin comprar, que es exactamente a quien Meta le está reimprimiendo el anuncio. Convierte la frecuencia alta en argumento."],
+        ["B-ROLL", "El producto en mano y en la mesada, con cartel de oferta quemado arriba («3 CUOTAS SIN INTERÉS · ENVÍO GRATIS Y LA PROMO»)."],
+        ["OJO", "Es urgencia sin ningún argumento de producto. Funciona en retargeting, no en frío."]
+      ]
+    },
+    {
+      "id": "A09", "marca": "MenLab", "dur": "74,8 s", "cortes": "48", "cmin": "38,5",
+      "voz": "VO masculina (sin cara)",
+      "formato": "VO sobre 3D médico + dramatizado · simulación",
+      "titulo": "la simulación en tercera persona",
+      "hook": "Esto es lo que le pasaría al cuerpo de un hombre que toma alcohol seguido si empezara a tomar MenLab todos los días durante tres semanas.",
+      "familia": "simulación condicional",
+      "bloques": [
+        ["ESTRUCTURA", "Premisa condicional &gt; <b>primera cápsula &gt; una semana &gt; dos semanas &gt; semana 3</b> &gt; garantía + link. Cada etapa nombra <b>el activo que actúa</b>: té verde y naranja amarga &gt; enzimas AMPK · zinc y magnesio &gt; testosterona · L-arginina &gt; circulación."],
+        ["EL DISPOSITIVO", "Habla de <b>«un hombre»</b>, no de vos. La tercera persona baja la guardia: no te está diciendo qué te va a pasar, te muestra un caso. Y el segmento es hiperespecífico — <b>«un hombre que toma alcohol seguido»</b>: no es «para hombres», es para vos si tomás birras."],
+        ["B-ROLL", "<b>48 cortes, 1,6 s de promedio.</b> Silueta 3D verde con el metabolismo encendiéndose, órganos, moléculas, más dramatizado cotidiano. Es el más denso visualmente de los once."],
+        ["PARA NOSOTROS", "Es el molde de <b>faceless explicativo largo</b> que a Mentra le falta: 75 segundos sin una sola cara y sin aflojar, sostenido por un plano nuevo cada segundo y medio."]
+      ]
+    },
+    {
+      "id": "A10", "marca": "Forte Max", "dur": "59,3 s", "cortes": "14", "cmin": "14,2",
+      "voz": "el frasco animado + 4 personajes",
+      "formato": "3D animado · el producto es el narrador",
+      "titulo": "el desfile de activos personificados",
+      "hook": "Soy Forte Max. Esas cuatro cosas que perdiste después de los 40 las tengo todas acá dentro.",
+      "familia": "producto en 1ª persona",
+      "bloques": [
+        ["ESTRUCTURA", "El frasco se presenta &gt; <b>entra un activo por vez, cada uno con su color y su cuerpo</b>: óxido nítrico (azul claro) · testosterona (dorada, con músculos y la fórmula química dibujada) · glicinato (verde) · hidróxido (azul oscuro). Cada uno dice qué hace y qué lo reactiva &gt; «comprarlos por separado es caro y complicado» &gt; comparación con el frasco blanco de farmacia &gt; oferta."],
+        ["POR QUÉ ES DIFERENCIADOR", "Resuelve el problema más difícil de un multi-activo: <b>cómo explicar cuatro ingredientes sin que suene a prospecto</b>. Dándole cara y voz a cada uno, la lista deja de ser una lista y pasa a ser un elenco. Y el frasco como narrador hace que el producto hable de sí mismo sin que suene a vendedor."],
+        ["B-ROLL", "Alterna 3D (personajes en la mesada de mármol, vasos sanguíneos, cuerpo con la testosterona resaltada) con <b>dramatizado real</b>: la pareja en la cama, el hombre despierto mirando el techo, el hombre durmiendo. La mezcla evita que se vuelva un dibujito."],
+        ["SUBTÍTULOS", "<b>Amarillo sobre caja negra</b>, palabra clave resaltada — el sistema más agresivo de los tres que aparecen en el corpus."]
+      ]
+    },
+    {
+      "id": "A11", "marca": "Forte Max", "dur": "65,3 s", "cortes": "17", "cmin": "15,6",
+      "voz": "hombre real + óxido nítrico animado",
+      "formato": "3D animado · diálogo: hombre real + personaje",
+      "titulo": "el villano que acusa",
+      "hook": "—Porque ella no se me para. —Soy el óxido nítrico y es culpa tuya.",
+      "familia": "acusación del villano",
+      "bloques": [
+        ["ESTRUCTURA", "Abre <b>en mitad de una discusión</b> &gt; el personaje explica su función («mi trabajo es abrir el flujo de sangre para que respondas») &gt; el hombre pone la creencia &gt; el personaje la desarma &gt; los otros tres activos &gt; «¿y los tengo que comprar a todos por separado?» &gt; producto &gt; oferta."],
+        ["LO QUE VALIDA NUESTRO ÁNGULO", "El hombre dice: «<b>yo pensé que era la edad, que ya estaba, que me tenía que resignar</b>». El personaje le contesta: «<b>esa es la mentira que te contaste</b>». Es exactamente el dispositivo de R32 SÁBADO — <i>que te digan que te resignes no es un diagnóstico</i> — con una ventaja: <b>la contradicción la dice alguien que no es humano</b>, así que no suena a marca discutiéndole al cliente."],
+        ["ES UN DUALCAST", "Dos voces en la misma pieza, una en cámara y otra no, con pregunta y respuesta. La diferencia con el nuestro es que <b>la segunda voz es un personaje 3D</b>, lo que resuelve de un saque el contraste de voz: nadie confunde a un hombre de 50 con una gota azul."],
+        ["B-ROLL", "Vaso sanguíneo con glóbulos rojos (el hábitat del personaje) · mitocondrias · cuerpo azul con la testosterona · y dramatizado real: la pareja en la cama, el hombre durmiendo. El personaje cierra <b>sosteniendo el frasco</b>."],
+        ["REGISTRO", "El más crudo de los once: «ella no se me para», «el amigo de abajo se apaga», «sale caro y es un quilombo». Rioplatense sin filtro."]
+      ]
+    }
+  ],
+  "cierre_titulo": "Patrones transversales y qué robar",
+  "cierre": [
+    [
+      "Las dos escuelas de ritmo — y por qué el corte no es una decisión estética",
+      "El rango va de <b>5 a 54 cortes por minuto</b>, y no es gusto: <b>las piezas sin talking-head están TODAS arriba de 27 cortes/min</b> (A04 53,9 · A09 38,5 · A06 27,4) y <b>las de talking-head puro están TODAS abajo de 9</b> (A02 5,0 · A07 5,7 · A03 8,6). Cuando hay una cara sosteniendo, el corte puede esperar; cuando no la hay, cada frase necesita su plano. Nuestros creativos corren a 6,5-7,8 b-roll/min con talking-head, o sea en el borde alto de la escuela lenta — está bien. Pero <b>para el faceless el piso real de la escuela frenética es 27, no 12</b>, y ahí sí estamos cortos."
+    ],
+    [
+      "Cinco esqueletos y ninguno es Lalanne",
+      "Ninguno de los once sigue HOOK MIEDO &gt; DOLOR &gt; SEMILLA &gt; PRODUCTO &gt; PRUEBA &gt; OFERTA. Los que aparecen son: <b>cuestionario</b> de N preguntas (A01) · <b>timeline de resultados</b> (A04, A09) · <b>listicle de objeciones invertido</b> (A05) · <b>activo en primera persona</b> (A10, A11) · <b>oferta pura sin mecanismo</b> (A02, A03, A06, A07, A08). Vale la pena leerlo así: <b>cinco de once no explican nada</b> — son fondo de embudo y viven del precio, el stock o el reloj. Nosotros no tenemos ninguna pieza de ese tipo."
+    ],
+    [
+      "1 · El hook de comentario respondido — lo más barato de robar",
+      "Cuatro de once abren con una pregunta real de un comentario, con la captura pegada arriba los primeros 3-4 segundos y el guión abriendo con «me preguntan…». Cuesta cero producir y hace dos cosas a la vez: <b>presta la voz del público</b> (no es la marca la que abre el tema) y <b>convierte cualquier guión existente en una pieza nueva</b>. Para Mentra: «¿en cuánto tiempo se nota?» · «¿esto no es para viejos?» · «¿tiene rebote si lo dejo?» · «¿sirve si ya vi a tres otorrinos?»."
+    ],
+    [
+      "2 · El cuestionario de N preguntas — lo que más subiría la retención",
+      "Cuatro preguntas de sí/no, cada una atada a <b>un activo distinto</b>, y un recuento al final. Es un despiece y un hook múltiple a la vez: cada pregunta reinicia la atención, que es exactamente el problema que tenemos (meta 20 %, mejor pieza 15,33 %). Para Mentra el mapeo ya existe: «¿escuchás la tele más fuerte que antes?» &gt; Ginkgo · «¿te cuesta seguir una charla cuando hay ruido?» &gt; L-Teanina · «¿te despertás siempre a la misma hora?» &gt; … Y cierra con el recuento: «¿a cuántas dijiste que sí?»."
+    ],
+    [
+      "3 · El listicle de objeciones invertido",
+      "Tomar la objeción que más se repite en los comentarios y <b>usarla como estructura de la lista</b> en vez de negarla al final. A05 numera cuatro «efectos secundarios» que son todos beneficios y recién al final dice «efectos secundarios negativos, cero». Para Mentra, en boca de un profesional: «me preguntan si esto da sueño o si hay que tomarlo para siempre — te cuento los efectos secundarios que tuvieron mis pacientes»."
+    ],
+    [
+      "4 · Dos b-roll que nos faltan y resuelven argumentos que hoy solo decimos",
+      "<b>La comparación genérico vs marca en un solo plano</b> (A01 49,4 s · A10 48,1 s): dos frascos juntos en la mesada, uno blanco de farmacia y el nuestro. Son dos segundos de b-roll que reemplazan una explicación entera. Y <b>el unboxing como apertura</b> (A04, A07): la caja abriéndose en el segundo 0, no a los 20. Sumado: <b>la transformación por etapas con el mismo encuadre</b> — no tenemos ninguna cronología filmada, y es lo que sostiene las dos piezas más largas del corpus."
+    ],
+    [
+      "5 · El activo como personaje — el más caro y el más diferenciador",
+      "A10 le da cara y color a cada activo (óxido nítrico azul, testosterona dorada con músculos, glicinato verde, hidróxido azul oscuro) y resuelve el problema de explicar un multi-activo sin sonar a prospecto: la lista deja de ser lista y pasa a ser elenco. A11 va más lejos: <b>un dualcast donde la segunda voz es un personaje 3D</b>, lo que además resuelve de un saque el contraste de voz. Y valida nuestro ángulo del sábado casi textualmente — «pensé que era la edad, que ya estaba, que me tenía que resignar» / «esa es la mentira que te contaste»."
+    ],
+    [
+      "Lo que NO hay que copiar",
+      "<b>La promesa dura</b> («bajaron entre 6 y 12 kilos», «elimina canas», «recuperaste tu físico»): nuestras reglas de marca la prohíben y es lo que más rápido tumba una cuenta. <b>La urgencia falsa repetida</b>: «quedan pocas unidades» aparece en A01, A07, A10 y A11 — todas de Forte Max; quien vea dos piezas seguidas ve la mentira. <b>La transformación con actores distintos</b> (A04): funciona, pero es un claim visual falso."
+    ]
+  ]
+}

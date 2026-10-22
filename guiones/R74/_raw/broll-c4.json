@@ -1,0 +1,462 @@
+[
+ {
+  "id": "c4-P01-ESPEJO",
+  "titulo": "esqueleto ansioso frente al espejo del dormitorio",
+  "para": "c4 [HOOK]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "render 3d ultrarrealista: esqueleto anatómico con venas rojas y azules y pelo canoso, pantalón beige, de perfil frente a un espejo de pie en un dormitorio, mano en la oreja, no mira a cámara, ansioso. no text.",
+  "veo": "Static camera. The skeleton touches its ear and glances at its mirror reflection, uneasy. No dialogue.",
+  "nota": "t4 plano 1 · 0,0-4,6 s · pantalla completa · VIDEO. En edición: sticker de comentario arriba del cuadro (card blanca centrada, y≈0,55): «Respondiendo a [EJEMPLO – reemplazar por comentario real]: \"¿En cuánto tiempo funciona?\"» desde 0 s, no se genera imagen. Protagonista = ESQUELETO CANOSO de pantalón beige: mismo personaje en todos los clips."
+ },
+ {
+  "id": "c4-P02-BANO-VASO",
+  "titulo": "esqueleto con pijama en el baño toma agua",
+  "para": "c4 [HOOK]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "render 3d ultrarrealista: esqueleto anatómico con venas rojas y azules y pelo canoso, pijama y pantuflas, de pie en un baño, bebe un vaso de agua, no mira a cámara, cansado. Luz de luna por la ventana. no text.",
+  "veo": "Static camera. The skeleton lifts the glass, drinks and lowers it slowly. No dialogue.",
+  "nota": "t4 plano 2 · 4,6-8,6 s · pantalla completa · VIDEO. En la ref es de noche con luna: acá también (08-10, la noche ya no está prohibida). Cubre «qué le pasa a tu cuerpo»."
+ },
+ {
+  "id": "c4-P03-CALENDARIO-DIAS",
+  "titulo": "esqueleto frente al calendario de pared en la cocina",
+  "para": "c4 [HOOK]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "render 3d ultrarrealista: esqueleto anatómico con venas rojas y azules y pelo canoso, pantalón beige, de pie en una cocina de día junto a un calendario de pared sin números legibles, mira a cámara, curioso. no text.",
+  "veo": "Static camera. The skeleton taps the calendar page and looks at the lens. No dialogue.",
+  "nota": "t4 plano 3 · 8,6-10,7 s · pantalla completa · VIDEO. En la ref: esqueleto de pie en cocina con pote blanco en la mesada. Acá cubre «del día uno al día noventa»."
+ },
+ {
+  "id": "c4-P04-ZUMBIDO-OIDO",
+  "titulo": "primer plano del cráneo con ondas rojas en el oído",
+  "para": "c4 [DOLOR]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "render 3d ultrarrealista: primer plano del esqueleto anatómico canoso con venas rojas y azules, ondas rojas vibrando alrededor del oído, manos en las sienes, no mira a cámara, agobiado. Cocina de día. no text.",
+  "veo": "Slow push-in. Red sound waves pulse around the ear while the skeleton presses its temples. No dialogue.",
+  "nota": "t4 plano 4 · 10,7-13,3 s · pantalla completa · VIDEO. En la ref: primer plano del torso con brillo rojo en las venas. Acá: el zumbido todo el día."
+ },
+ {
+  "id": "c4-P05-TELE-PRENDIDA",
+  "titulo": "esqueleto en la cama con la tele prendida",
+  "para": "c4 [DOLOR]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "render 3d ultrarrealista: esqueleto anatómico canoso con venas rojas y azules, acostado en la cama de noche, la tele frente a él le ilumina la cara, control remoto en la mano, no mira a cámara, resignado. Plano medio. no text.",
+  "veo": "Static camera. The TV light flickers on the skeleton's skull as it stares at the screen. No dialogue.",
+  "nota": "t4 plano 5 · 13,3-18,7 s · pantalla completa · VIDEO. En la ref dura 5,5 s: acá el clip es ≤ 4 s y el resto lo cubre el P06. Cubre «durmiendo con la tele prendida»."
+ },
+ {
+  "id": "c4-P06-LEVANTARSE-CANSADO",
+  "titulo": "esqueleto sentado al borde de la cama, cansado por la mañana",
+  "para": "c4 [DOLOR]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "render 3d ultrarrealista: torso del esqueleto anatómico canoso con venas rojas y azules, sentado al borde de la cama de mañana, hombros caídos, mano en la frente, no mira a cámara, agotado. Luz de ventana. no text.",
+  "veo": "Static camera. The skeleton slumps forward and rubs its forehead. No dialogue.",
+  "nota": "t4 plano 6 · 18,7-20,2 s · pantalla completa · VIDEO. En la ref: torso recortado de la cintura para arriba. Acá: «levantándote más cansado»."
+ },
+ {
+  "id": "c4-P07-CEREBRO-ACOSTUMBRA",
+  "titulo": "cráneo con el cerebro que se acostumbra al zumbido",
+  "para": "c4 [SEMILLA DE CONSECUENCIA + PRODUCTO]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "render 3d ultrarrealista: primer plano del cráneo de un esqueleto canoso, el cerebro brilla tenue y ondas rojas llegan a él desde el oído, mira a cámara, resignado. Fondo de living borroso. no text.",
+  "veo": "Static camera. The brain glow dims as the red waves keep arriving. No dialogue.",
+  "nota": "t4 plano 7 · 20,2-20,9 s · pantalla completa · VIDEO. En la ref: cara de sorpresa de frente, 0,7 s. Acá: el cerebro se acostumbra."
+ },
+ {
+  "id": "c4-P08-HOJAS-CALENDARIO",
+  "titulo": "esqueleto en el living mirando pasar las hojas del calendario",
+  "para": "c4 [SEMILLA DE CONSECUENCIA + PRODUCTO]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "render 3d ultrarrealista: esqueleto anatómico canoso con venas rojas y azules y pantalón beige, de pie en un living de día, hojas de calendario cayendo a su lado, mira a cámara, preocupado. no text.",
+  "veo": "Static camera. Calendar pages drift down beside the skeleton as it looks worried at the lens. No dialogue.",
+  "nota": "t4 plano 8 · 20,9-24,3 s · pantalla completa · VIDEO. Cubre «cada mes que lo dejás pasar»."
+ },
+ {
+  "id": "c4-P08b-ARRANCAR-HOY",
+  "titulo": "esqueleto decidido guarda el calendario y sigue",
+  "para": "c4 [SEMILLA DE CONSECUENCIA + PRODUCTO]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "render 3d ultrarrealista: esqueleto anatómico canoso con venas rojas y azules, de pie en una cocina de día, mano cerrada en el pecho, mira a cámara, decidido; reloj de pared detrás. no text.",
+  "veo": "Static camera. The skeleton nods once and straightens up, ready to start. No dialogue.",
+  "nota": "t4 plano 8 (estilo) · clip extra: el guión es más largo · pantalla completa · VIDEO. Cubre «por eso importa cuándo arrancás». En edición: placa «SEMANA 1» (cartel de edición, estilo de la ref) sobre este clip o el siguiente, no se genera."
+ },
+ {
+  "id": "c4-P09-OIDO-POCO-FLUJO",
+  "titulo": "render 3d del oído con poco flujo de sangre",
+  "para": "c4 [PRODUCTO 1/11]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "render 3d ultrarrealista: primer plano del oído de un esqueleto canoso, vasos finos y pálidos con muy poco flujo de sangre hacia la cóclea, brillo azul apagado, cara de frente, ojos cerrados. no text.",
+  "veo": "Slow push-in. A thin pale flow trickles through the vessels toward the ear. No dialogue.",
+  "nota": "t4 plano 9 · 24,3-26,5 s · pantalla completa · VIDEO. En la ref: cara de frente con ojos cerrados en el living. Acá: «tu oído venía con poco riego»."
+ },
+ {
+  "id": "c4-P10-SUBLINGUAL",
+  "titulo": "3D sublingual: gotas rosas se absorben bajo la lengua",
+  "para": "c4 [PRODUCTO 1/11]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "render 3d ultrarrealista: corte transversal de la boca de un esqueleto, gotas rosas bajo la lengua que pasan directo a los vasos de la sangre y avanzan brillando. no text.",
+  "veo": "Slow push-in. Pink drops sink under the tongue and flow into the glowing vessels. No dialogue.",
+  "nota": "t4 plano 10 · 26,5-30,9 s · pantalla completa · VIDEO (o DEL BANCO sublingual/). «Debajo de la lengua» = 3D sublingual; la pipeta nunca entra a la boca. En la ref dura 4,4 s: acá ≤ 4 s."
+ },
+ {
+  "id": "c4-P11-CIRCULACION-OIDO",
+  "titulo": "render 3d: flujo de sangre rosa llega al oído",
+  "para": "c4 [PRODUCTO 2/11]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "render 3d ultrarrealista: esqueleto anatómico canoso de pie en una cocina de día, la sangre rosa sube brillando por el cuello y llena los vasos del oído, mira a cámara, aliviado. no text.",
+  "veo": "Slow push-in. A pink glow rises along the neck vessels and reaches the ear. No dialogue.",
+  "nota": "t4 plano 11 · 30,9-35,8 s · pantalla completa · VIDEO. En la ref dos esqueletos abrazados en una cocina; acá uno solo. Cubre «el ginkgo mejora la circulación que le llega al oído» (si el coordinador prefiere clip REAL de ginkgo para esa palabra, va como P27)."
+ },
+ {
+  "id": "c4-P12-MELISA-CALMA",
+  "titulo": "esqueleto sereno de lado en el dormitorio, sin ansiedad",
+  "para": "c4 [PRODUCTO 2/11]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "render 3d ultrarrealista: esqueleto anatómico canoso con venas rojas y azules, de perfil sentado en la cama de un dormitorio, respira hondo, no mira a cámara, sereno; ondas verdes suaves en el pecho. no text.",
+  "veo": "Static camera. The skeleton breathes in and out; the soft green waves in its chest slow down. No dialogue.",
+  "nota": "t4 plano 12 · 35,8-39,1 s · pantalla completa · VIDEO. En la ref: dos esqueletos de perfil en un dormitorio. Cubre «la melisa te afloja la ansiedad»."
+ },
+ {
+  "id": "c4-P13-DESPERTAR-SEMANA2",
+  "titulo": "esqueleto se despierta descansado de mañana",
+  "para": "c4 [PRODUCTO 3/11]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "render 3d ultrarrealista: esqueleto anatómico canoso con venas rojas y azules, acostado de perfil en la cama al amanecer, abre los ojos y se estira, no mira a cámara, tranquilo. Luz cálida. no text.",
+  "veo": "Static camera. The skeleton opens its eyes and stretches an arm, calm. No dialogue.",
+  "nota": "t4 plano 13 · 39,1-41,6 s · pantalla completa · VIDEO. En la ref: esqueleto acostado preocupado con su pareja. Acá: «semana dos, una mañana te despertás y algo está distinto». En edición: placa «SEMANA 2»."
+ },
+ {
+  "id": "c4-P13b-DORMIR-RAPIDO",
+  "titulo": "esqueleto se duerme rápido, rostro relajado",
+  "para": "c4 [PRODUCTO 3/11]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "render 3d ultrarrealista: primer plano del esqueleto anatómico canoso con venas rojas y azules, acostado de frente sobre una almohada azul, ojos cerrándose, relajado; la luz de la lámpara se apaga. no text.",
+  "veo": "Static camera. The skeleton's eyelids close and the bedside lamp dims. No dialogue.",
+  "nota": "t4 plano 13 (estilo) · clip extra: el guión es más largo · pantalla completa · VIDEO. Cubre «te dormiste más rápido»."
+ },
+ {
+  "id": "c4-P14-SILENCIO",
+  "titulo": "primer plano del esqueleto: el pitido ya no es lo primero",
+  "para": "c4 [PRODUCTO 3/11]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "render 3d ultrarrealista: primer plano de frente del cráneo de un esqueleto canoso sobre una almohada, cuello con venas rojas y azules, ondas rojas pequeñas y lejanas cerca del oído, mira a cámara, sorprendido. no text.",
+  "veo": "Static camera, subtle motion. The tiny red waves fade slowly near the ear. No dialogue.",
+  "nota": "t4 plano 14 · 41,6-42,3 s · pantalla completa · en la ref es FOTO (render 3d, primer plano de frente): igual VIDEO con movimiento mínimo, zoom en edición. 0,7 s."
+ },
+ {
+  "id": "c4-P15-CENA-CHARLA",
+  "titulo": "esqueleto cena y sigue la charla con su pareja",
+  "para": "c4 [PRODUCTO 4/11]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "render 3d ultrarrealista: primer plano del esqueleto anatómico canoso con venas rojas y azules en la mesa de la cena, sonríe y escucha a otro esqueleto borroso que habla, el cerebro brilla cálido. no text.",
+  "veo": "Static camera. The skeleton nods and smiles, following the conversation. No dialogue.",
+  "nota": "t4 plano 15 · 42,3-46,0 s · pantalla completa · VIDEO. En la ref: primer plano de la cabeza con el cerebro iluminado. Acá: «mes uno, en la cena volvés a seguir la charla». En edición: placa «MES 1»."
+ },
+ {
+  "id": "c4-P15b-NO-REPITAN",
+  "titulo": "esqueleto en la mesa no pide que le repitan",
+  "para": "c4 [PRODUCTO 4/11]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "render 3d ultrarrealista: dos esqueletos con ropa de casa charlan en una mesa de comedor de día, el canoso con venas rojas y azules ríe y responde sin acercar la oreja, mira a su compañero, contento. no text.",
+  "veo": "Static camera. The gray-haired skeleton laughs and replies right away, no leaning in. No dialogue.",
+  "nota": "t4 plano 15 (estilo) · clip extra: el guión es más largo · pantalla completa · VIDEO. Cubre «sin pedir que te repitan todo»."
+ },
+ {
+  "id": "c4-P16-TELE-APAGADA",
+  "titulo": "esqueleto apaga la tele antes de dormirse",
+  "para": "c4 [PRODUCTO 5/11]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "render 3d ultrarrealista: esqueleto anatómico canoso con suéter verde, acostado en la cama de noche, velador cálido encendido, apaga la tele con el control remoto, no mira a cámara, tranquilo. Mano sobre el cobertor. no text.",
+  "veo": "Static camera, subtle motion. The skeleton clicks the remote and the TV goes dark. No dialogue.",
+  "nota": "t4 plano 16 · 46,0-48,5 s · pantalla completa · VIDEO. En la ref: esqueleto con suéter verde durmiendo. Acá apaga la tele."
+ },
+ {
+  "id": "c4-P17-GENTE-PREGUNTA",
+  "titulo": "esqueleto con suéter verde en la cama, los amigos le preguntan",
+  "para": "c4 [PRODUCTO 5/11]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "render 3d ultrarrealista: esqueleto anatómico canoso con suéter verde sentado en un sillón de living de día, un esqueleto amigo le pregunta algo y él sonríe, mira a su amigo, contento. no text.",
+  "veo": "Static camera, subtle motion. The friend gestures a question and the gray-haired skeleton smiles. No dialogue.",
+  "nota": "t4 plano 17 · 48,5-49,3 s · pantalla completa · en la ref es FOTO (render 3d, solo leve zoom/paneo): igual VIDEO con movimiento mínimo, zoom en edición. Cubre «la gente te pregunta qué estás haciendo distinto». En edición: placa «MES 3»."
+ },
+ {
+  "id": "c4-P18-ZUMBIDO-PESA-MENOS",
+  "titulo": "esqueleto en la cocina, las ondas rojas se achican",
+  "para": "c4 [PRODUCTO 5/11]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "render 3d ultrarrealista: esqueleto anatómico canoso con venas rojas y azules, de pie en una cocina de día, junto al oído una onda roja que se achica hasta ser un punto, mira a cámara, aliviado. no text.",
+  "veo": "Static camera. The red wave beside the ear shrinks slowly to a tiny dot. No dialogue.",
+  "nota": "t4 plano 18 · 49,3-55,8 s · pantalla completa · VIDEO. En la ref dura 6,4 s (esqueleto de pie con esqueleto mujer en la cocina): acá ≤ 4 s. Cubre «el zumbido pesa cada vez menos»."
+ },
+ {
+  "id": "c4-P19-LUZ-APAGADA",
+  "titulo": "esqueleto apaga la lámpara y ya no es lo único que oye",
+  "para": "c4 [PRODUCTO 6/11]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "render 3d ultrarrealista: esqueleto anatómico canoso con venas rojas y azules, sentado en la cama de noche, apaga la lámpara, queda luz tenue del pasillo; una onda roja chica cerca del oído, no mira a cámara, sereno. Dormitorio. no text.",
+  "veo": "Static camera. The skeleton switches off the lamp; the small red wave stays faint in the dim room. No dialogue.",
+  "nota": "t4 plano 19 · 55,8-62,4 s · pantalla completa · VIDEO. En la ref dura 6,6 s (esqueleto mujer sobre el hombre en la cama): acá ≤ 4 s."
+ },
+ {
+  "id": "c4-P20-TE-LO-BAJA",
+  "titulo": "perilla de volumen 3D que baja pero no llega a cero",
+  "para": "c4 [PRODUCTO 6/11]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "render 3d ultrarrealista: esqueleto anatómico canoso con venas rojas y azules, de pie en una cocina de día, gira una perilla de volumen grande hasta bajarla a la mitad, mira a cámara, tranquilo. no text.",
+  "veo": "Static camera. The skeleton turns the big knob down to half and nods. No dialogue.",
+  "nota": "t4 plano 20 · 62,4-67,4 s · pantalla completa · VIDEO. En la ref dura 5 s (esqueleto con vaso en la cocina): acá ≤ 4 s. Cubre «no te lo elimina, te lo baja»."
+ },
+ {
+  "id": "c4-P21-UN-SOLO-ACTIVO",
+  "titulo": "esqueleto con una sola cápsula de ginkgo en la palma",
+  "para": "c4 [PRODUCTO 7/11]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "render 3d ultrarrealista: esqueleto anatómico canoso con venas rojas y azules, de pie en una cocina de día, muestra una sola cápsula en la palma, mira a cámara, dudoso. Luz cálida. no text.",
+  "veo": "Static camera. The skeleton holds out the single capsule and tilts its skull. No dialogue.",
+  "nota": "t4 plano 21 · 67,4-70,5 s · pantalla completa · VIDEO. En la ref: primer plano con el pecho rojo. Acá: «toma un solo activo, el ginkgo suelto en cápsula»."
+ },
+ {
+  "id": "c4-P22-ESPERA-TODO",
+  "titulo": "esqueleto sentado a la mesa esperando que la cápsula lo haga todo",
+  "para": "c4 [PRODUCTO 7/11]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "render 3d ultrarrealista: esqueleto anatómico canoso con venas rojas y azules, sentado a una mesa de madera, pote de cápsulas delante, mira el reloj de pared, no mira a cámara, impaciente. Cocina de día. no text.",
+  "veo": "Static camera. The skeleton glances at the clock, then at the capsule bottle, waiting. No dialogue.",
+  "nota": "t4 plano 22 · 70,5-73,0 s · pantalla completa · VIDEO. Cubre «espera que haga todo»."
+ },
+ {
+  "id": "c4-P23-TRES-SOSTENES",
+  "titulo": "cráneo sostenido por tres columnas que lo mantienen",
+  "para": "c4 [PRODUCTO 8/11]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "render 3d ultrarrealista: primer plano del cráneo de un esqueleto canoso, tres hilos de luz roja, amarilla y azul sujetan el oído desde abajo, mira a cámara, preocupado. Cocina de día. no text.",
+  "veo": "Slow push-in. Three glowing threads hold the ear steady and pulse softly. No dialogue.",
+  "nota": "t4 plano 23 · 73,0-78,5 s · pantalla completa · VIDEO. En la ref dura 5,5 s (esqueleto con pote «magnesium»): acá ≤ 4 s. Cubre «el zumbido tiene más de una cosa que lo sostiene: el riego, la ansiedad, el mal dormir»."
+ },
+ {
+  "id": "c4-P24-ATACAS-UNA",
+  "titulo": "esqueleto corta un hilo y los otros siguen sosteniendo",
+  "para": "c4 [PRODUCTO 8/11]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "render 3d ultrarrealista: esqueleto anatómico canoso con venas rojas y azules, sentado a una mesa, corta un hilo de luz con unas tijeras y otros dos hilos siguen tensos, mira a cámara, frustrado. no text.",
+  "veo": "Static camera. The skeleton cuts one glowing thread; the other two stay taut. No dialogue.",
+  "nota": "t4 plano 24 · 78,5-79,4 s · pantalla completa · VIDEO. 0,8 s. Cubre «atacás una sola y las otras lo siguen sosteniendo»."
+ },
+ {
+  "id": "c4-P25-AGUJA-QUIETA",
+  "titulo": "cápsula suelta y un medidor con la aguja quieta",
+  "para": "c4 [PRODUCTO 9/11]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "render 3d ultrarrealista: esqueleto anatómico canoso con venas rojas y azules, de pie en un living, una cápsula suelta flota ante un medidor cuya aguja no se mueve, mira a cámara, resignado. no text.",
+  "veo": "Static camera. The capsule floats by the gauge; the needle barely trembles. No dialogue.",
+  "nota": "t4 plano 25 · 79,4-80,7 s · pantalla completa · VIDEO. Cubre «lo suelto nunca te movió la aguja»."
+ },
+ {
+  "id": "c4-P26-VARIOS-ACTIVOS",
+  "titulo": "engranajes de luz de colores trabajando juntos",
+  "para": "c4 [PRODUCTO 9/11]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "render 3d ultrarrealista: primer plano del oído de un esqueleto canoso, cinco engranajes de luz de colores distintos girando a la vez dentro de la cóclea, brillo cálido, de frente. no text.",
+  "veo": "Slow push-in. Five colored gears of light spin together inside the ear. No dialogue.",
+  "nota": "t4 plano 26 · 80,7-82,1 s · pantalla completa · VIDEO. Cubre «tu oído necesita varios activos trabajando juntos»."
+ },
+ {
+  "id": "c4-P26b-CADA-UNO",
+  "titulo": "cada engranaje hace algo distinto, plano abierto",
+  "para": "c4 [PRODUCTO 9/11]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "render 3d ultrarrealista: esqueleto anatómico canoso con venas rojas y azules, de pie en un living, de su cabeza salen cinco hilos de luz de colores hacia cinco engranajes distintos, mira a cámara, seguro. no text.",
+  "veo": "Static camera. Each colored thread lights its own gear in turn. No dialogue.",
+  "nota": "t4 plano 26 (estilo) · clip extra: el guión es más largo · pantalla completa · VIDEO. Cubre «porque cada uno hace algo distinto»."
+ },
+ {
+  "id": "c4-P27-GINKGO-REAL",
+  "titulo": "hoja de ginkgo real en la rama, macro",
+  "para": "c4 [PRODUCTO 10/11]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Macro de hojas reales de ginkgo en abanico, verdes y doradas, sobre una rama junto a una ventana de día, de frente, llenando medio cuadro; nadie en cuadro. Luz natural. no text.",
+  "veo": "Macro static shot. A soft breeze moves the fan-shaped leaves slightly. No dialogue.",
+  "nota": "t4 plano 27 · 82,1-84,6 s · pantalla completa · VIDEO (o DEL BANCO ingredientes/real/ ginkgo). Ginkgo nombrado = clip REAL, nunca 3D dorado. En la ref: esqueleto acostado con el pecho azul."
+ },
+ {
+  "id": "c4-P28-MELISA-DESCANSO",
+  "titulo": "esqueleto duerme profundo con brillo azul en el pecho",
+  "para": "c4 [PRODUCTO 10/11]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "render 3d ultrarrealista: esqueleto anatómico canoso con suéter verde, durmiendo profundo en la cama, hojas de melisa flotando sobre él, pecho con brillo azul suave, no mira a cámara, relajado. no text.",
+  "veo": "Static camera, subtle motion. Melissa leaves drift down over the sleeping skeleton. No dialogue.",
+  "nota": "t4 plano 28 · 84,6-86,9 s · pantalla completa · en la ref es FOTO (render 3d, pecho azul luminoso, zoom/paneo leve): igual VIDEO con movimiento mínimo, zoom en edición. Cubre «la melisa para la ansiedad y el descanso»."
+ },
+ {
+  "id": "c4-P29-NERVIOS-B",
+  "titulo": "nervios del esqueleto se encienden en verde (B6, B9, B12)",
+  "para": "c4 [PRODUCTO 10/11]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "render 3d ultrarrealista: esqueleto anatómico canoso de pie en un living de día, los nervios del brazo y del cuello se encienden en verde uno tras otro, mira a cámara, firme. no text.",
+  "veo": "Static camera. Green light runs along the nerves from neck to hand. No dialogue.",
+  "nota": "t4 plano 29 · 86,9-90,6 s · pantalla completa · VIDEO. En la ref: brillo verde en el abdomen. Cubre «la B6, la B9 y la B12 para los nervios»."
+ },
+ {
+  "id": "c4-P30-ANTIOXIDANTES",
+  "titulo": "esqueleto sentado con escudo de moléculas naranjas",
+  "para": "c4 [PRODUCTO 11/11]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "render 3d ultrarrealista: esqueleto anatómico canoso con venas rojas y azules, sentado a una mesa en la cocina, moléculas naranjas forman un escudo alrededor del oído, mira a cámara, protegido. no text.",
+  "veo": "Static camera. Orange molecules form a shield around the ear. No dialogue.",
+  "nota": "t4 plano 30 · 90,6-92,2 s · pantalla completa · VIDEO. Cubre «la vitamina C con el selenio como antioxidantes»."
+ },
+ {
+  "id": "c4-P31-SIETE-EN-UN-GOTERO",
+  "titulo": "siete orbes de luz entran en el frasco de gotero Mentra",
+  "para": "c4 [PRODUCTO 11/11]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "render 3d ultrarrealista: siete orbes de luz de colores entran uno a uno en un frasco de gotero Mentra sobre una mesa de madera, de frente, llenando medio cuadro. Living de día desenfocado.",
+  "veo": "Slow push-in. Seven colored orbs drop into the dropper bottle one by one. No dialogue.",
+  "nota": "t4 plano 31 · 92,2-94,4 s · pantalla completa · VIDEO. En la ref: esqueleto de pie en la cocina. Cubre «Mentra tiene los siete en un solo gotero»."
+ },
+ {
+  "id": "c4-P32-ESQUELETO-FRASCO",
+  "titulo": "esqueleto con el frasco de Mentra en la mano",
+  "para": "c4 [PRODUCTO + PRUEBA SOCIAL]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "render 3d ultrarrealista: esqueleto anatómico canoso con venas rojas y azules, de pie en una cocina de día, sostiene en la mano el frasco de gotero Mentra y un vaso de agua en la otra, mira a cámara, contento.",
+  "veo": "Static camera. The skeleton raises the Mentra bottle toward the lens and nods. No dialogue.",
+  "nota": "t4 plano 32 · 94,4-102,0 s · pantalla completa · VIDEO. En la ref dura 7,6 s (esqueleto con el pote del producto): acá ≤ 4 s y el resto lo cubren P32b y P33. Cubre «quince gotas a la mañana y quince a la noche»."
+ },
+ {
+  "id": "c4-P32b-DOS-MOMENTOS",
+  "titulo": "esqueleto en la cocina de mañana y en el dormitorio de noche con el frasco",
+  "para": "c4 [PRODUCTO + PRUEBA SOCIAL]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "render 3d ultrarrealista: esqueleto anatómico canoso con venas rojas y azules, sentado en el borde de la cama con el frasco de gotero Mentra en la mesa de luz, sereno, no mira a cámara. Dormitorio de noche, velador cálido encendido.",
+  "veo": "Static camera. The skeleton sets the Mentra bottle on the nightstand and settles in. No dialogue.",
+  "nota": "t4 plano 32 (estilo) · clip extra: el guión es más largo · pantalla completa · VIDEO. Cubre «a la noche»."
+ },
+ {
+  "id": "c4-P33-SUBLINGUAL-2",
+  "titulo": "3D sublingual: gotas bajo la lengua, segunda toma",
+  "para": "c4 [PRODUCTO + PRUEBA SOCIAL]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "render 3d ultrarrealista: vista frontal de la boca de un esqueleto con la lengua levantada, gotas rosas absorbiéndose en las venas de abajo, brillo cálido, ligera profundidad de campo. no text.",
+  "veo": "Macro static shot. Pink drops dissolve under the lifted tongue into the thin veins. No dialogue.",
+  "nota": "t4 plano 33 · 102,0-103,4 s · pantalla completa · VIDEO (o DEL BANCO sublingual/, otro clip que el P10). La pipeta nunca entra a la boca. Cubre «debajo de la lengua»."
+ },
+ {
+  "id": "c4-P34-ABRE-CAJA",
+  "titulo": "manos abren la caja del frasco de Mentra",
+  "para": "c4 [PRODUCTO + PRUEBA SOCIAL]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up manos de hombre abriendo la caja y sacando el frasco de gotero Mentra sobre una mesa de madera; no mira a cámara, sólo las manos en cuadro. Luz de día.",
+  "veo": "Static camera. Hands open the box flap and lift the dropper bottle. No dialogue.",
+  "nota": "t4 plano 34 · 103,4-104,2 s · pantalla completa · VIDEO. 0,8 s. Cubre «ya lo usan»."
+ },
+ {
+  "id": "c4-P34b-MAPA-ARGENTINA",
+  "titulo": "mapa 3D con puntos de luz por todo el país",
+  "para": "c4 [PRODUCTO + PRUEBA SOCIAL]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "render 3d ultrarrealista: mapa de Argentina en relieve, azul oscuro, miles de puntos de luz dorados que aparecen por todo el país y se encienden en cadena. no text.",
+  "veo": "Slow push-in. Golden dots light up across the map in waves. No dialogue.",
+  "nota": "t4 plano 34 (estilo) · clip extra: el guión es más largo · pantalla completa · VIDEO. Cubre «más de 5.000 personas en Argentina»."
+ },
+ {
+  "id": "c4-P35-RESENAS-FRASCO",
+  "titulo": "manos sostienen el frasco de Mentra, reseñas encima en edición",
+  "para": "c4 [PRUEBA SOCIAL + OFERTA]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up manos de hombre sosteniendo el frasco de gotero Mentra de frente en la palma, el frasco llena medio cuadro; no mira a cámara, sólo las manos en cuadro. Living de día.",
+  "veo": "Static camera. The hands tilt the Mentra bottle toward the lens and hold it. No dialogue.",
+  "nota": "t4 plano 35 · 104,2-106,2 s · pantalla completa · VIDEO. En edición: 3 capturas de reseñas apiladas arriba del cuadro (cards de comentario en edición, no se generan)."
+ },
+ {
+  "id": "c4-P36-RESENAS-ACERCA",
+  "titulo": "acercamiento al frasco, manos que lo giran",
+  "para": "c4 [PRUEBA SOCIAL + OFERTA]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up manos de hombre de pie girando el frasco de gotero Mentra para mostrar la etiqueta, llena casi todo el cuadro; no mira a cámara, sólo las manos en cuadro. Mesa de madera, luz de día.",
+  "veo": "Static camera. The hands slowly rotate the Mentra bottle to show the front. No dialogue.",
+  "nota": "t4 plano 36 · 106,2-106,9 s · pantalla completa · VIDEO. 0,6 s. En edición: las mismas 3 capturas de reseñas encima (cards)."
+ },
+ {
+  "id": "c4-P36b-MISMO-PITIDO",
+  "titulo": "esqueleto se despierta con el mismo pitido",
+  "para": "c4 [PRUEBA SOCIAL + OFERTA]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "render 3d ultrarrealista: esqueleto anatómico canoso con venas rojas y azules, sentado en la cama de mañana, se tapa el oído, ondas rojas vibrando, no mira a cámara, agobiado. Dormitorio. no text.",
+  "veo": "Static camera. The skeleton covers its ear as the red waves pulse around it. No dialogue.",
+  "nota": "t4 plano 36 (estilo) · clip extra: el guión es más largo · pantalla completa · VIDEO. Cubre «mañana te levantás con el mismo pitido»."
+ },
+ {
+  "id": "c4-P37-FRASCO-MESA",
+  "titulo": "frasco de Mentra sobre la mesa del living, sin capturas",
+  "para": "c4 [OFERTA 1/2]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up del frasco de gotero Mentra sobre una mesa de madera de living, de frente, el frasco llena medio cuadro, una gotita rosa en la mesa; detrás, desenfocados, dos esqueletos abrazados en un sillón. Luz de día.",
+  "veo": "Static camera, subtle motion. A slow gentle zoom toward the bottle; nothing else moves. No dialogue.",
+  "nota": "t4 plano 37 · 106,9-108,0 s · pantalla completa · en la ref es FOTO (render 3d: frasco sobre mesa con tres capturas de reseñas encima, solo zoom leve): igual VIDEO con movimiento mínimo; las capturas se superponen en edición (cards), este clip va SIN ellas."
+ },
+ {
+  "id": "c4-P38-ABRAZO-ALIVIO",
+  "titulo": "dos esqueletos abrazados en el sillón, aliviados",
+  "para": "c4 [OFERTA 2/2]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "render 3d ultrarrealista: esqueleto anatómico canoso con venas rojas y azules, abrazado a un esqueleto de mujer de pelo castaño en un sillón de living de día, ojos cerrados, aliviados, no miran a cámara. no text.",
+  "veo": "Static camera. The two skeletons hold each other and breathe out, relieved. No dialogue.",
+  "nota": "t4 plano 38 · 108,0-116,8 s · pantalla completa · VIDEO. En la ref dura 8,8 s: acá ≤ 4 s (edición reparte el resto con el P37 o el P39 reciclado). Cubre «te devuelven todo el dinero»."
+ },
+ {
+  "id": "c4-P39-ENDCARD",
+  "titulo": "endcard reciclada",
+  "para": "c4 [OFERTA 2/2]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ENDCARD RECICLADA (no se genera)",
+  "veo": "",
+  "nota": "t4 plano 39 · 116,8-117,1 s · pantalla completa. Placa final de 0,25 s (fundido sobre el abrazo); se RECICLA una placa Mentra ya hecha, no se genera."
+ }
+]

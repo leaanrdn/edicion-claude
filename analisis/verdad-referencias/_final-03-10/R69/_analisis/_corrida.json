@@ -1,0 +1,164 @@
+{
+ "fecha": "2026-10-03 17:47",
+ "modo": "sin_gemini",
+ "rehacer": true,
+ "reloj_total_s": 1147.8,
+ "reloj_pool_s": 546.1,
+ "reloj_gemma_s": 531.4,
+ "reloj_musica_s": 69.8,
+ "etapas_suma_por_referencia_s": {
+  "cortes": 140.3,
+  "T": 143.8,
+  "Q": 589.2,
+  "A": 144.0,
+  "At": 178.3,
+  "C": 13.8,
+  "V": 515.4,
+  "F": 0.0
+ },
+ "llamadas_gemini_video": 0,
+ "llamadas_gemini_imagenes": 0,
+ "modulos_gemini_cargados": [],
+ "formas": false,
+ "hilos": 2,
+ "refs": {
+  "f2": {
+   "dur_s": 95.9,
+   "etapas_s": {
+    "cortes": 19.7,
+    "T": 41.4,
+    "Q": 242.7,
+    "A": 28.3,
+    "At": 60.1,
+    "C": 3.9,
+    "V": 114.6,
+    "F": 0.0
+   },
+   "estado": {
+    "cortes": "ok",
+    "T": "ok",
+    "Q": "ok",
+    "A": "ok",
+    "At": "ok",
+    "C": "ok",
+    "V": "ok"
+   },
+   "error": null
+  },
+  "f3": {
+   "dur_s": 79.8,
+   "etapas_s": {
+    "cortes": 38.5,
+    "T": 24.4,
+    "Q": 148.9,
+    "A": 34.7,
+    "At": 36.6,
+    "C": 5.1,
+    "V": 116.8,
+    "F": 0.0
+   },
+   "estado": {
+    "cortes": "ok",
+    "T": "ok",
+    "Q": "ok",
+    "A": "ok",
+    "At": "ok",
+    "C": "ok",
+    "V": "ok"
+   },
+   "error": null
+  },
+  "f6": {
+   "dur_s": 73.5,
+   "etapas_s": {
+    "T": 23.3,
+    "cortes": 31.6,
+    "Q": 57.8,
+    "A": 20.4,
+    "At": 41.2,
+    "C": 1.4,
+    "V": 93.3,
+    "F": 0.0
+   },
+   "estado": {
+    "T": "ok",
+    "cortes": "ok",
+    "Q": "ok",
+    "A": "ok",
+    "At": "ok",
+    "C": "ok",
+    "V": "ok"
+   },
+   "error": null
+  },
+  "f1": {
+   "dur_s": 65.9,
+   "etapas_s": {
+    "T": 20.9,
+    "cortes": 24.3,
+    "Q": 55.0,
+    "A": 33.5,
+    "At": 26.3,
+    "C": 2.1,
+    "V": 112.9,
+    "F": 0.0
+   },
+   "estado": {
+    "T": "ok",
+    "cortes": "ok",
+    "Q": "ok",
+    "A": "ok",
+    "At": "ok",
+    "C": "ok",
+    "V": "ok"
+   },
+   "error": null
+  },
+  "f5": {
+   "dur_s": 59.8,
+   "etapas_s": {
+    "T": 20.3,
+    "cortes": 12.8,
+    "Q": 65.8,
+    "A": 15.3,
+    "At": 8.8,
+    "C": 0.7,
+    "V": 61.3,
+    "F": 0.0
+   },
+   "estado": {
+    "T": "ok",
+    "cortes": "ok",
+    "Q": "ok",
+    "A": "ok",
+    "At": "ok",
+    "C": "ok",
+    "V": "ok"
+   },
+   "error": null
+  },
+  "f4": {
+   "dur_s": 25.9,
+   "etapas_s": {
+    "T": 13.5,
+    "cortes": 13.4,
+    "Q": 19.0,
+    "A": 11.8,
+    "At": 5.3,
+    "C": 0.6,
+    "V": 16.5,
+    "F": 0.0
+   },
+   "estado": {
+    "T": "ok",
+    "cortes": "ok",
+    "Q": "ok",
+    "A": "ok",
+    "At": "ok",
+    "C": "ok",
+    "V": "ok"
+   },
+   "error": null
+  }
+ }
+}

@@ -1,0 +1,278 @@
+{
+ "planos": [
+  {
+   "t0": 0.0,
+   "t1": 0.47,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "Médico hablando a cámara en su consultorio."
+  },
+  {
+   "t0": 0.47,
+   "t1": 2.43,
+   "quien": "broll",
+   "composicion": "insert",
+   "costura": null,
+   "caja": [
+    0.18,
+    0.52,
+    0.72,
+    0.96
+   ],
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "2d",
+   "desc": "Ilustración animada de oído con ratones y queso sobre el médico."
+  },
+  {
+   "t0": 2.43,
+   "t1": 4.57,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Animación 3D de cabeza y nervio auditivo con parche."
+  },
+  {
+   "t0": 4.57,
+   "t1": 5.13,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "Médico hablando a cámara."
+  },
+  {
+   "t0": 5.13,
+   "t1": 6.47,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Animación 3D de cabeza con ondas sonoras en el oído."
+  },
+  {
+   "t0": 6.47,
+   "t1": 7.13,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "Médico hablando a cámara."
+  },
+  {
+   "t0": 7.13,
+   "t1": 9.03,
+   "quien": "broll",
+   "composicion": "insert",
+   "costura": null,
+   "caja": [
+    0.17,
+    0.65,
+    0.74,
+    0.98
+   ],
+   "medio": "foto",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Hombre sufriendo zumbidos insertado en la parte inferior."
+  },
+  {
+   "t0": 9.03,
+   "t1": 11.57,
+   "quien": "broll",
+   "composicion": "insert",
+   "costura": null,
+   "caja": [
+    0.12,
+    0.61,
+    0.81,
+    0.98
+   ],
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Animación 3D de oído interno insertada abajo."
+  },
+  {
+   "t0": 11.57,
+   "t1": 14.1,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "Médico hablando a cámara en su consultorio."
+  },
+  {
+   "t0": 14.1,
+   "t1": 15.53,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "foto",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Foto retro de médico revisando el oído de un paciente."
+  },
+  {
+   "t0": 15.53,
+   "t1": 16.97,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "foto",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Foto retro del médico hablando en una conferencia."
+  },
+  {
+   "t0": 16.97,
+   "t1": 23.4,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "Médico explicando la patología a cámara."
+  },
+  {
+   "t0": 23.4,
+   "t1": 25.67,
+   "quien": "broll",
+   "composicion": "insert",
+   "costura": null,
+   "caja": [
+    0.09,
+    0.17,
+    0.91,
+    0.52
+   ],
+   "medio": "foto",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Comparación de células dañadas frente a reparadas insertada arriba."
+  },
+  {
+   "t0": 25.67,
+   "t1": 35.93,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "Médico gesticulando y explicando a cámara."
+  },
+  {
+   "t0": 35.93,
+   "t1": 38.57,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "foto",
+   "bn": true,
+   "tipo_imagen": "persona_muda",
+   "desc": "Foto en blanco y negro de doctor atendiendo a paciente."
+  },
+  {
+   "t0": 38.57,
+   "t1": 301.39,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "Médico explicando en detalle la solución Tinicalm y su aplicación."
+  }
+ ],
+ "transiciones": [
+  {
+   "t": 14.1,
+   "tipo": "luz"
+  }
+ ],
+ "overlays": [
+  {
+   "t0": 55.75,
+   "t1": 57.25,
+   "tipo": "circulo",
+   "texto": null,
+   "caja": [
+    0.45,
+    0.08,
+    0.92,
+    0.28
+   ]
+  },
+  {
+   "t0": 55.75,
+   "t1": 57.25,
+   "tipo": "flecha",
+   "texto": null,
+   "caja": [
+    0.38,
+    0.18,
+    0.58,
+    0.35
+   ]
+  }
+ ],
+ "subtitulo": {
+  "hay": true,
+  "estilo": "caja_blanca_texto_negro",
+  "color_caja": "blanco",
+  "mayusculas": false,
+  "karaoke": false,
+  "y_centro": 0.5,
+  "altura_fija": false
+ },
+ "estructura": {
+  "broll_hasta_s": 38.57,
+  "pct_persona_sola": 0.94
+ },
+ "musica": null,
+ "cortes_falsos_scene": [],
+ "ref": "R68-jj6",
+ "dur_s": 301.39,
+ "auditado_hasta_s": null,
+ "no_determinado": [],
+ "_meta": {
+  "modelo": "gemini-3.8-flash",
+  "clave": 1,
+  "seg_llamada": 174.6,
+  "llamadas": 1,
+  "cache": false,
+  "errores_validacion": [],
+  "marcas_scene": 16,
+  "racimos": [],
+  "prompt_hash": "3aa78adc3e"
+ }
+}

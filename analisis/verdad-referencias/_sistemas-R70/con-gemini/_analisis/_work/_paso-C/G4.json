@@ -1,0 +1,232 @@
+{
+ "planos": [
+  {
+   "t0": 0.0,
+   "t1": 4.07,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Médico explica el uso del producto a paciente en consulta"
+  },
+  {
+   "t0": 4.07,
+   "t1": 7.43,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Hombre se aplica el parche detrás de la oreja en su sala"
+  },
+  {
+   "t0": 7.43,
+   "t1": 10.87,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "foto",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Pareja durmiendo plácidamente en la cama"
+  },
+  {
+   "t0": 10.87,
+   "t1": 18.57,
+   "quien": "placa",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "foto",
+   "bn": false,
+   "tipo_imagen": "endcard",
+   "desc": "Presentación del producto en bosque con texto promocional y CTA"
+  }
+ ],
+ "transiciones": [],
+ "overlays": [
+  {
+   "t0": 0.0,
+   "t1": 4.07,
+   "tipo": "cartel",
+   "texto": "SI TIENES TINNITUS MIRA ESTO...",
+   "caja": [
+    0.08,
+    0.17,
+    0.92,
+    0.25
+   ]
+  },
+  {
+   "t0": 7.43,
+   "t1": 10.87,
+   "tipo": "cartel",
+   "texto": "¿Te imaginas noches más tranquilas?\n- Sin pitidos\n- Sin Zumbidos\n- Simplemente CALMA",
+   "caja": [
+    0.12,
+    0.22,
+    0.88,
+    0.47
+   ]
+  },
+  {
+   "t0": 11.4,
+   "t1": 18.57,
+   "tipo": "cartel",
+   "texto": "Recupera tu silencio",
+   "caja": [
+    0.06,
+    0.31,
+    0.94,
+    0.54
+   ]
+  },
+  {
+   "t0": 13.0,
+   "t1": 18.57,
+   "tipo": "rotulo",
+   "texto": "Garantía de 30 días",
+   "caja": [
+    0.35,
+    0.81,
+    0.69,
+    0.85
+   ]
+  },
+  {
+   "t0": 13.6,
+   "t1": 18.57,
+   "tipo": "rotulo",
+   "texto": "Compra 2 unidades y llévate la tercera gratis",
+   "caja": [
+    0.28,
+    0.86,
+    0.76,
+    0.92
+   ]
+  },
+  {
+   "t0": 14.3,
+   "t1": 18.57,
+   "tipo": "rotulo",
+   "texto": "Envío gratis",
+   "caja": [
+    0.42,
+    0.93,
+    0.63,
+    0.96
+   ]
+  },
+  {
+   "t0": 14.8,
+   "t1": 18.57,
+   "tipo": "boton",
+   "texto": "Pídelo en Floravance.com",
+   "caja": [
+    0.09,
+    0.94,
+    0.91,
+    0.99
+   ]
+  },
+  {
+   "t0": 15.9,
+   "t1": 18.57,
+   "tipo": "cartel",
+   "texto": "Haz clic en el botón de MÁS INFORMACIÓN",
+   "caja": [
+    0.22,
+    0.59,
+    0.78,
+    0.69
+   ]
+  }
+ ],
+ "subtitulo": {
+  "hay": true,
+  "estilo": "caja_blanca_texto_negro",
+  "color_caja": "blanco",
+  "mayusculas": false,
+  "karaoke": false,
+  "y_centro": 0.88,
+  "altura_fija": true
+ },
+ "estructura": {
+  "broll_hasta_s": 18.57,
+  "pct_persona_sola": 0.0,
+  "gemini": {
+   "broll_hasta_s": 18.57,
+   "pct_persona_sola": 0.0
+  }
+ },
+ "musica": null,
+ "cortes_falsos_scene": [],
+ "ref": "G4",
+ "dur_s": 18.57,
+ "auditado_hasta_s": null,
+ "no_determinado": [],
+ "_meta": {
+  "modelo": "gemini-3.8-flash",
+  "clave": 5,
+  "seg_llamada": 66.0,
+  "llamadas": 1,
+  "cache": false,
+  "errores_validacion": [],
+  "marcas_scene": 3,
+  "racimos": [],
+  "prompt_hash": "eb85442d8a",
+  "porque": "4 rechazos (4×cuota_dia) = 6 s perdidos hasta gemini-3.8-flash clave 5 · subida/proceso del video 28 s · respuesta del modelo 33 s",
+  "tiempos": {
+   "total": 66.0,
+   "respuesta": 32.5,
+   "subida": 27.6,
+   "espera_cuota": 0.0,
+   "espera_sobrecarga": 0.0,
+   "rechazos": {
+    "cuota_dia": 4
+   }
+  },
+  "intentos_api": [
+   [
+    "gemini-3.8-flash",
+    1,
+    "cuota_dia"
+   ],
+   [
+    "gemini-3.8-flash",
+    2,
+    "cuota_dia"
+   ],
+   [
+    "gemini-3.8-flash",
+    3,
+    "cuota_dia"
+   ],
+   [
+    "gemini-3.8-flash",
+    4,
+    "cuota_dia"
+   ],
+   [
+    "gemini-3.8-flash",
+    5,
+    "ok"
+   ]
+  ],
+  "paso_c": {
+   "seg": 0.5,
+   "medio_pisados": 1,
+   "medio_ambiguos": 1,
+   "cajas_pisadas": 0,
+   "costuras_pisadas": 0,
+   "costuras_consenso": 0,
+   "musica_fuente": null
+  }
+ }
+}

@@ -1,0 +1,51 @@
+[
+ {
+  "id": "B5-flecha-00",
+  "verdad": "flecha",
+  "pred": "flecha",
+  "op": "A",
+  "pr": {
+   "A": 0.9836,
+   "B": 0.0004,
+   "C": 0.016
+  },
+  "s": 31.61
+ },
+ {
+  "id": "B5-circulo-01",
+  "verdad": "circulo",
+  "pred": "circulo",
+  "op": "B",
+  "pr": {
+   "A": 0.0016,
+   "B": 0.9926,
+   "C": 0.0059
+  },
+  "s": 31.46
+ },
+ {
+  "id": "_pointing",
+  "filas": [
+   {
+    "id": "B5-flecha-00",
+    "puntos": [
+     [
+      0.527,
+      0.382
+     ]
+    ],
+    "dentro": true
+   },
+   {
+    "id": "B5-circulo-01",
+    "puntos": [
+     [
+      0.474,
+      0.524
+     ]
+    ],
+    "dentro": true
+   }
+  ]
+ }
+]

@@ -1,0 +1,825 @@
+{
+ "fps": 30.0,
+ "dur_s": 10.17,
+ "cortes": [
+  2.07,
+  4.0,
+  6.63,
+  8.0
+ ],
+ "transiciones": [],
+ "_n_cuadros": 305,
+ "_ocr_cuadros": 15,
+ "subtitulo": {
+  "hay": true,
+  "y_centro": 0.23,
+  "altura_fija": false,
+  "frac_en_sitio": 0.6,
+  "n_obs": 21,
+  "fuera_de_banda": [
+   0.277,
+   0.277,
+   0.277,
+   0.278,
+   0.278,
+   0.277
+  ],
+  "h_letra": 0.0338,
+  "mayusculas": false,
+  "y0": 0.19,
+  "y1": 0.314
+ },
+ "bandas_subtitulo": [
+  {
+   "t0": 0.0,
+   "t1": 10.17,
+   "filas": [
+    5,
+    12
+   ],
+   "y0": 0.19,
+   "y1": 0.314,
+   "n_obs": 15,
+   "textos_distintos": 3
+  }
+ ],
+ "banda_subtitulo_filas": [
+  5,
+  12
+ ],
+ "elementos": [],
+ "composiciones_parciales": [
+  {
+   "t0": 0.0,
+   "t1": 4.0,
+   "orientacion": "h",
+   "costura": 0.291,
+   "caja_cambia": [
+    0.0,
+    0.291,
+    1.0,
+    1.0
+   ],
+   "cortes": [
+    2.07
+   ],
+   "fuente": "costura_persistente",
+   "sin_aroll": true
+  },
+  {
+   "t0": 4.0,
+   "t1": 8.0,
+   "orientacion": "h",
+   "costura": 0.2,
+   "caja_cambia": [
+    0.0,
+    0.2,
+    1.0,
+    1.0
+   ],
+   "cortes": [
+    6.63
+   ],
+   "fuente": "costura_persistente",
+   "sin_aroll": true
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Ayudan a liberar la presi6n y calmar elsistemanervioso.",
+   "t": 4.35,
+   "caja": [
+    0.019,
+    0.508,
+    0.968,
+    0.57
+   ],
+   "h": 0.0307,
+   "contraste": 232.0
+  },
+  {
+   "texto": "Ayudan a liberar la presiony calmar elsistemanervioso.",
+   "t": 4.58,
+   "caja": [
+    0.021,
+    0.51,
+    0.966,
+    0.57
+   ],
+   "h": 0.0292,
+   "contraste": 232.0
+  },
+  {
+   "texto": "Ayudan a liberarla presi6n y calmar elsistemanervioso.",
+   "t": 5.59,
+   "caja": [
+    0.019,
+    0.51,
+    0.966,
+    0.57
+   ],
+   "h": 0.0292,
+   "contraste": 233.0
+  },
+  {
+   "texto": "Ayudan a liberar la presi6n y calmar elsistemanervioso.",
+   "t": 6.61,
+   "caja": [
+    0.019,
+    0.51,
+    0.966,
+    0.57
+   ],
+   "h": 0.0292,
+   "contraste": 233.0
+  },
+  {
+   "texto": "Ayudan a liberar la presion y calmar el sistema nervioso.",
+   "t": 6.98,
+   "caja": [
+    0.021,
+    0.509,
+    0.968,
+    0.571
+   ],
+   "h": 0.0297,
+   "contraste": 234.0
+  },
+  {
+   "texto": "Ayudanaliberarlapresionycalmar el sistema nervioso.",
+   "t": 7.62,
+   "caja": [
+    0.022,
+    0.511,
+    0.968,
+    0.571
+   ],
+   "h": 0.0286,
+   "contraste": 236.0
+  }
+ ],
+ "_descartados": [],
+ "_lineas_ocr_dirigido": [],
+ "textos_dirigidos": [],
+ "_ocr_cuadros_elementos": 0,
+ "_ocr_cuadros_dirigidos": 0,
+ "_ocr_errores": [],
+ "_candidatos_escalon": 1,
+ "_tiempos": {
+  "decodificar_s": 0.24,
+  "pasada1_s": 0.45,
+  "leer_cuadros_s": 0.15,
+  "ocr_subtitulo_s": 1.57,
+  "elementos_s": 0.06,
+  "ocr_elementos_s": 0.0,
+  "pasada2_s": 0.18
+ },
+ "_lineas_ocr": [
+  {
+   "t": 0.35,
+   "txt": "PoV:Zumbidos",
+   "sc": 0.911,
+   "x0": 0.2374,
+   "y0": 0.2427,
+   "x1": 0.7234,
+   "y1": 0.275,
+   "con": 246.0
+  },
+  {
+   "t": 0.35,
+   "txt": "constanteduranteelvuelo",
+   "sc": 0.995,
+   "x0": 0.0822,
+   "y0": 0.2823,
+   "x1": 0.9084,
+   "y1": 0.3115,
+   "con": 245.0
+  },
+  {
+   "t": 0.51,
+   "txt": "Pov:Zumbidos",
+   "sc": 0.911,
+   "x0": 0.2393,
+   "y0": 0.2427,
+   "x1": 0.7271,
+   "y1": 0.276,
+   "con": 245.0
+  },
+  {
+   "t": 0.51,
+   "txt": "constanteduranteelvuelo",
+   "sc": 0.994,
+   "x0": 0.0822,
+   "y0": 0.2812,
+   "x1": 0.9084,
+   "y1": 0.3115,
+   "con": 243.0
+  },
+  {
+   "t": 1.52,
+   "txt": "PoV:Zumbidos",
+   "sc": 0.915,
+   "x0": 0.2393,
+   "y0": 0.2427,
+   "x1": 0.7252,
+   "y1": 0.276,
+   "con": 245.0
+  },
+  {
+   "t": 1.52,
+   "txt": "constanteduranteelvuelo",
+   "sc": 0.995,
+   "x0": 0.0822,
+   "y0": 0.2812,
+   "x1": 0.9047,
+   "y1": 0.3115,
+   "con": 244.0
+  },
+  {
+   "t": 2.42,
+   "txt": "PoV: Zumbidos",
+   "sc": 0.957,
+   "x0": 0.2393,
+   "y0": 0.2417,
+   "x1": 0.729,
+   "y1": 0.2771,
+   "con": 244.0
+  },
+  {
+   "t": 2.42,
+   "txt": "constante durante el vuelo",
+   "sc": 0.99,
+   "x0": 0.0748,
+   "y0": 0.2802,
+   "x1": 0.9047,
+   "y1": 0.3135,
+   "con": 244.0
+  },
+  {
+   "t": 2.54,
+   "txt": "PoV: Zumbidos",
+   "sc": 0.97,
+   "x0": 0.2393,
+   "y0": 0.2417,
+   "x1": 0.729,
+   "y1": 0.2771,
+   "con": 244.0
+  },
+  {
+   "t": 2.54,
+   "txt": "constante durante el vuelo",
+   "sc": 0.996,
+   "x0": 0.0748,
+   "y0": 0.2802,
+   "x1": 0.9065,
+   "y1": 0.3135,
+   "con": 244.0
+  },
+  {
+   "t": 3.56,
+   "txt": "POV: Zumbidos",
+   "sc": 0.923,
+   "x0": 0.2393,
+   "y0": 0.2406,
+   "x1": 0.729,
+   "y1": 0.2771,
+   "con": 243.0
+  },
+  {
+   "t": 3.56,
+   "txt": "constante durante el vuelo",
+   "sc": 0.988,
+   "x0": 0.0766,
+   "y0": 0.2802,
+   "x1": 0.9065,
+   "y1": 0.3135,
+   "con": 245.0
+  },
+  {
+   "t": 4.35,
+   "txt": "Por eso siempre viajo con estos",
+   "sc": 0.995,
+   "x0": 0.0486,
+   "y0": 0.1917,
+   "x1": 0.9533,
+   "y1": 0.2229,
+   "con": 235.0
+  },
+  {
+   "t": 4.35,
+   "txt": "parches Tinicalm de floravance",
+   "sc": 0.999,
+   "x0": 0.0579,
+   "y0": 0.2219,
+   "x1": 0.9439,
+   "y1": 0.2583,
+   "con": 230.1
+  },
+  {
+   "t": 4.35,
+   "txt": "Ayudan a liberar la presi6n y calmar",
+   "sc": 0.987,
+   "x0": 0.0187,
+   "y0": 0.5083,
+   "x1": 0.9682,
+   "y1": 0.5406,
+   "con": 225.0
+  },
+  {
+   "t": 4.35,
+   "txt": "elsistemanervioso.",
+   "sc": 0.996,
+   "x0": 0.2393,
+   "y0": 0.5406,
+   "x1": 0.7626,
+   "y1": 0.5698,
+   "con": 232.0
+  },
+  {
+   "t": 4.58,
+   "txt": "Por eso siempre viajo con estos",
+   "sc": 0.99,
+   "x0": 0.0486,
+   "y0": 0.1917,
+   "x1": 0.9533,
+   "y1": 0.2229,
+   "con": 235.0
+  },
+  {
+   "t": 4.58,
+   "txt": "parches Tinicalm de floravance",
+   "sc": 0.999,
+   "x0": 0.0579,
+   "y0": 0.2219,
+   "x1": 0.9439,
+   "y1": 0.2583,
+   "con": 230.0
+  },
+  {
+   "t": 4.58,
+   "txt": "Ayudan a liberar la presiony calmar",
+   "sc": 0.964,
+   "x0": 0.0206,
+   "y0": 0.5104,
+   "x1": 0.9664,
+   "y1": 0.5396,
+   "con": 228.0
+  },
+  {
+   "t": 4.58,
+   "txt": "elsistemanervioso.",
+   "sc": 0.996,
+   "x0": 0.2393,
+   "y0": 0.5406,
+   "x1": 0.7626,
+   "y1": 0.5698,
+   "con": 232.0
+  },
+  {
+   "t": 5.59,
+   "txt": "Por eso siempre viajo con estos",
+   "sc": 0.99,
+   "x0": 0.0486,
+   "y0": 0.1917,
+   "x1": 0.9533,
+   "y1": 0.2229,
+   "con": 237.0
+  },
+  {
+   "t": 5.59,
+   "txt": "parches Tinicalm de floravance",
+   "sc": 0.999,
+   "x0": 0.0579,
+   "y0": 0.2219,
+   "x1": 0.9439,
+   "y1": 0.2583,
+   "con": 232.0
+  },
+  {
+   "t": 5.59,
+   "txt": "Ayudan a liberarla presi6n y calmar",
+   "sc": 0.946,
+   "x0": 0.0187,
+   "y0": 0.5104,
+   "x1": 0.9664,
+   "y1": 0.5396,
+   "con": 231.0
+  },
+  {
+   "t": 5.59,
+   "txt": "elsistemanervioso.",
+   "sc": 0.997,
+   "x0": 0.2374,
+   "y0": 0.5406,
+   "x1": 0.7645,
+   "y1": 0.5698,
+   "con": 233.0
+  },
+  {
+   "t": 6.61,
+   "txt": "Por eso siempre viajo con estos",
+   "sc": 0.988,
+   "x0": 0.0486,
+   "y0": 0.1917,
+   "x1": 0.9533,
+   "y1": 0.2229,
+   "con": 237.0
+  },
+  {
+   "t": 6.61,
+   "txt": "parches Tinicalm de floravance",
+   "sc": 0.999,
+   "x0": 0.0579,
+   "y0": 0.2219,
+   "x1": 0.9439,
+   "y1": 0.2583,
+   "con": 231.0
+  },
+  {
+   "t": 6.61,
+   "txt": "Ayudan a liberar la presi6n y calmar",
+   "sc": 0.937,
+   "x0": 0.0187,
+   "y0": 0.5104,
+   "x1": 0.9664,
+   "y1": 0.5396,
+   "con": 230.0
+  },
+  {
+   "t": 6.61,
+   "txt": "elsistemanervioso.",
+   "sc": 0.996,
+   "x0": 0.2393,
+   "y0": 0.5406,
+   "x1": 0.7626,
+   "y1": 0.5698,
+   "con": 233.0
+  },
+  {
+   "t": 6.98,
+   "txt": "Por eso siempre viajo con estos",
+   "sc": 0.986,
+   "x0": 0.0486,
+   "y0": 0.1885,
+   "x1": 0.957,
+   "y1": 0.225,
+   "con": 234.0
+  },
+  {
+   "t": 6.98,
+   "txt": "parches Tinicalm de floravance",
+   "sc": 0.996,
+   "x0": 0.0561,
+   "y0": 0.2208,
+   "x1": 0.9477,
+   "y1": 0.2594,
+   "con": 228.0
+  },
+  {
+   "t": 6.98,
+   "txt": "Ayudan a liberar la presion y calmar",
+   "sc": 0.962,
+   "x0": 0.0206,
+   "y0": 0.5094,
+   "x1": 0.9682,
+   "y1": 0.5385,
+   "con": 234.0
+  },
+  {
+   "t": 6.98,
+   "txt": "el sistema nervioso.",
+   "sc": 0.978,
+   "x0": 0.2393,
+   "y0": 0.5406,
+   "x1": 0.7607,
+   "y1": 0.5708,
+   "con": 233.0
+  },
+  {
+   "t": 7.62,
+   "txt": "Por eso siempre viajo con estos",
+   "sc": 0.979,
+   "x0": 0.0486,
+   "y0": 0.1885,
+   "x1": 0.9551,
+   "y1": 0.225,
+   "con": 232.0
+  },
+  {
+   "t": 7.62,
+   "txt": "parches Tinicalm de floravance",
+   "sc": 0.997,
+   "x0": 0.0561,
+   "y0": 0.2208,
+   "x1": 0.9477,
+   "y1": 0.2594,
+   "con": 229.0
+  },
+  {
+   "t": 7.62,
+   "txt": "Ayudanaliberarlapresionycalmar",
+   "sc": 0.994,
+   "x0": 0.0224,
+   "y0": 0.5115,
+   "x1": 0.9682,
+   "y1": 0.5385,
+   "con": 236.0
+  },
+  {
+   "t": 7.62,
+   "txt": "el sistema nervioso.",
+   "sc": 0.963,
+   "x0": 0.2393,
+   "y0": 0.5406,
+   "x1": 0.7626,
+   "y1": 0.5708,
+   "con": 233.0
+  },
+  {
+   "t": 8.35,
+   "txt": "Pulsa el boton",
+   "sc": 0.984,
+   "x0": 0.2766,
+   "y0": 0.1938,
+   "x1": 0.7065,
+   "y1": 0.2344,
+   "con": 229.0
+  },
+  {
+   "t": 8.35,
+   "txt": "de mas informacion",
+   "sc": 0.98,
+   "x0": 0.172,
+   "y0": 0.2344,
+   "x1": 0.7607,
+   "y1": 0.2667,
+   "con": 241.0
+  },
+  {
+   "t": 8.64,
+   "txt": "Pulsa el boton",
+   "sc": 0.983,
+   "x0": 0.2766,
+   "y0": 0.1938,
+   "x1": 0.7065,
+   "y1": 0.2344,
+   "con": 229.0
+  },
+  {
+   "t": 8.64,
+   "txt": "de mas informacion",
+   "sc": 0.98,
+   "x0": 0.172,
+   "y0": 0.2344,
+   "x1": 0.7607,
+   "y1": 0.2667,
+   "con": 241.0
+  },
+  {
+   "t": 9.66,
+   "txt": "Pulsa el boton",
+   "sc": 0.981,
+   "x0": 0.2766,
+   "y0": 0.1938,
+   "x1": 0.7065,
+   "y1": 0.2344,
+   "con": 229.0
+  },
+  {
+   "t": 9.66,
+   "txt": "de mas informacion",
+   "sc": 0.974,
+   "x0": 0.172,
+   "y0": 0.2344,
+   "x1": 0.7607,
+   "y1": 0.2667,
+   "con": 241.0
+  }
+ ],
+ "overlays": [],
+ "planos_medidos": [
+  {
+   "movimiento": {
+    "act_10fps": 1.49,
+    "dif_principio_fin": 4.87,
+    "n_cuadros": 48,
+    "n_pares": 16,
+    "margen_cuadros": [
+     7,
+     7
+    ],
+    "residuo": 4.29,
+    "rho1": 0.881,
+    "rho2": 0.805,
+    "transformacion": {
+     "escala": 0.996,
+     "tx": 0.004,
+     "ty": 0.0
+    },
+    "cola": 0.033,
+    "cola2": 0.019,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 0.23,
+     "t1": 1.73,
+     "zona": "centro-der",
+     "energia": 1.49,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": null,
+    "motivo": "inicio del video"
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 2.4,
+    "dif_principio_fin": 10.26,
+    "n_cuadros": 43,
+    "n_pares": 15,
+    "margen_cuadros": [
+     7,
+     7
+    ],
+    "residuo": 9.31,
+    "rho1": 0.907,
+    "rho2": 0.899,
+    "transformacion": {
+     "escala": 1.009,
+     "tx": -0.045,
+     "ty": -0.0
+    },
+    "cola": 0.199,
+    "cola2": 0.115,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 2.33,
+     "t1": 3.73,
+     "zona": "centro-der",
+     "energia": 2.33,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 0.69,
+    "dif_principio_fin": 4.73,
+    "n_cuadros": 60,
+    "n_pares": 20,
+    "margen_cuadros": [
+     9,
+     9
+    ],
+    "residuo": 5.35,
+    "rho1": 1.13,
+    "rho2": 1.13,
+    "transformacion": {
+     "escala": 1.003,
+     "tx": 0.004,
+     "ty": -0.001
+    },
+    "cola": 0.08,
+    "cola2": 0.065,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 4.3,
+     "t1": 6.2,
+     "zona": "centro-izq",
+     "energia": 0.79,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 0.9,
+    "dif_principio_fin": 3.93,
+    "n_cuadros": 31,
+    "n_pares": 11,
+    "margen_cuadros": [
+     5,
+     5
+    ],
+    "residuo": 3.97,
+    "rho1": 1.009,
+    "rho2": 0.842,
+    "transformacion": {
+     "escala": 1.002,
+     "tx": 0.002,
+     "ty": 0.001
+    },
+    "cola": 0.037,
+    "cola2": 0.01,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 6.8,
+     "t1": 7.8,
+     "zona": "centro-der",
+     "energia": 0.91,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 0.61,
+    "dif_principio_fin": 5.56,
+    "n_cuadros": 49,
+    "n_pares": 17,
+    "margen_cuadros": [
+     8,
+     8
+    ],
+    "residuo": 5.86,
+    "rho1": 1.054,
+    "rho2": 1.161,
+    "transformacion": {
+     "escala": 0.997,
+     "tx": 0.005,
+     "ty": 0.004
+    },
+    "cola": 0.084,
+    "cola2": 0.038,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 8.27,
+     "t1": 8.87,
+     "zona": "centro-izq",
+     "energia": 0.9,
+     "activo": true
+    },
+    {
+     "t0": 8.87,
+     "t1": 9.87,
+     "zona": "abajo-izq",
+     "energia": 0.48,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0
+   },
+   "salida": {
+    "tipo": null,
+    "motivo": "fin del video"
+   }
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{"fecha": "15-10", "quien": "Leandro",
+ "cita": "si pones una palabra con un estilo, no lo puedes repetir con el otro (...) es decir, NO REPETIR GUIÓN ENTRE SUBTITULOS Y TEXTO",
+ "reglas_archivo": "reglas/SUBS-CARTELES-OVERLAYS.md",
+ "reglas_seccion": "## Textos de 2 renglones y comentarios leídos (15-10)",
+ "reglas_texto": "⛔⛔ (15-10 noche, Leandro) NO REPETIR GUIÓN ENTRE SUBTÍTULO Y TEXTO: cada palabra dicha aparece escrita UNA sola vez y en UN solo estilo; lo que sale en texto grande (renglones o 1 palabra) no vuelve en el subtítulo, ni antes ni después. Ejemplo del error: H35 ad7 «alguien con / PITIDO» (texto) y en la misma toma el subtítulo «oído aprovechá» → además de mezclar estilos en el tramo, el sub retoma la frase que el texto ya mostró. Va junto con UN estilo por tramo: el tramo con texto grande cubre TODO lo hablado de ese tramo.",
+ "skills": ["edicion-aroll"],
+ "skill_texto": "(15-10, Leandro) NO repetir guión entre subtítulo y texto: cada palabra se escribe una vez y en un solo estilo; tramo con texto grande = sin sub en todo el tramo.",
+ "recordatorio": "NO REPETIR GUIÓN entre subtítulo y texto grande: cada palabra dicha se escribe UNA vez, en UN estilo; tramo con texto = sin sub en todo el tramo (Leandro 15-10, H35 ad7).",
+ "imprevisto": {"sintoma": "(Leandro) H35 ad7: texto «alguien con / PITIDO» y en la misma toma el sub «oído aprovechá»: dos estilos en un tramo y la frase escrita dos veces", "causa": "textos_renglones ocultaba el sub sólo durante cada texto, no el tramo entero", "accion": "tramo con texto = todo lo hablado en texto (modo FRASE `sale: siguiente` + última `sale: tramo`); revisar ad2 ad5 ad7 ad8"}}

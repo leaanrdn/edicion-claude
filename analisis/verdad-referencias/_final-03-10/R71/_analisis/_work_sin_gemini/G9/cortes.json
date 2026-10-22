@@ -1,0 +1,175 @@
+{
+ "fps": 30.0,
+ "detector": "limites_plano",
+ "cortes": [
+  3.1,
+  5.53,
+  8.7,
+  11.87,
+  15.03,
+  19.1,
+  23.17
+ ],
+ "limites": [
+  {
+   "t": 3.1,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 5.5,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ]
+  },
+  {
+   "t": 5.53,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 5.5,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ]
+  },
+  {
+   "t": 8.7,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 5.5,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ]
+  },
+  {
+   "t": 11.87,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 5.5,
+   "fuentes": [
+    "ecr6",
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ]
+  },
+  {
+   "t": 15.03,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 5.5,
+   "fuentes": [
+    "ecr6",
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ]
+  },
+  {
+   "t": 19.1,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 5.5,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ]
+  },
+  {
+   "t": 23.17,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 5.5,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ]
+  }
+ ],
+ "parcial_parte": true,
+ "transiciones": [],
+ "cortes_falsos_scene": [],
+ "planos": [
+  {
+   "t0": 0.0,
+   "t1": 3.1
+  },
+  {
+   "t0": 3.1,
+   "t1": 5.53
+  },
+  {
+   "t0": 5.53,
+   "t1": 8.7
+  },
+  {
+   "t0": 8.7,
+   "t1": 11.87
+  },
+  {
+   "t0": 11.87,
+   "t1": 15.03
+  },
+  {
+   "t0": 15.03,
+   "t1": 19.1
+  },
+  {
+   "t0": 19.1,
+   "t1": 23.17
+  },
+  {
+   "t0": 23.17,
+   "t1": 30.87966
+  }
+ ],
+ "_seg": {
+  "t_dec": 0.9,
+  "t_tv": 0.2,
+  "t_gem": 0.4,
+  "t_ecr": 0.3,
+  "t_par": 0.1,
+  "t_tn": 4.6,
+  "total": 6.5
+ }
+}

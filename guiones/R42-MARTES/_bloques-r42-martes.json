@@ -1,0 +1,349 @@
+{
+  "notas": [
+    "> **Guión base:** cada pieza calca **su** winner (`Downloads/VIDEOS REFERENCIA/vNN.mp4`).\nLos encuadres, el escenario y los props salen de MIRAR el frame del winner, no de su nombre.",
+    "## Tres cosas que rigen todo este doc\n\n1. **El texto de las pizarras y de los vasos va ESCRITO, entero y en español.** El v17 rotula los\n   siete vasos con la fórmula VIEJA y el v18 escribe síntoma→activo viejo: acá los rótulos van con\n   los activos nuevos, y las pizarras llevan **dibujo grande + rótulos sueltos (máx. 5)** — nunca\n   renglones ni listas. Los dibujitos se acumulan; los rótulos NO: sólo lleva palabra el que se\n   está explicando.\n\n2. **La imagen es el OPENING FRAME del clip de Veo** y Veo nunca escribe ni dibuja: cada estado de\n   pizarra es una imagen nueva (derivada anclada a su madre), una por bloque de pizarra.\n\n3. **El prompt del que habla nombra ELEMENTOS, no posiciones** — persona · EL elemento · luz, en\n   ese orden. El torso siempre hacia cámara. El frasco se NOMBRA («frasco de gotero Mentra») y se\n   declara su estado; con la pipeta afuera del frasco, el líquido es ROSA (acá no aplica: todos\n   los frascos van cerrados o en mano).",
+    "**Dos faceless de pizarrón verde (c3, c4):** van con **voz en off de ElevenLabs sobre las tomas\nmudas** (pipeline `/ugc-broll-ad`, `silence_d` 1.2) o con el audioline en `(no-lipsync)` si los\ngenera Veo. Todos sus bloques cierran en **«Cámara estática. Señala X. No modificar pizarra.»**"
+  ],
+  "creativos": {
+    "1": {
+      "titulo": "1 · Hombre 52 — la pizarra de los estudios (M65+)",
+      "genero": "MALE",
+      "edad": 52,
+      "nota": "**Calco de v18 — FORMATO intacto, EJE NUEVO**: el estudio que no encuentra nada. Gramática de estados MÍNIMO/TOTAL (2026-08-13): tramo A la planilla (madre → SOLO las tildes), cambio TOTAL al mapa del oído en [LA TRAMPA], y de ahí sólo sumas mínimas. Cada estado vive 2-3 bloques.",
+      "senalar": {
+        "EL PRIMERO": "Ginkgo"
+      },
+      "imagenes": [
+        [
+          "Pizarra 1 · la planilla y la oreja",
+          "madre",
+          "ugc, iphone shot. Hombre argentino de 52 años, pelo canoso corto y prolijo, camisa clara arremangada, de pie junto a una pizarra blanca de pared, con un marcador negro cerrado en una mano, abajo, mientras la otra mano señala el dibujo, de frente a cámara y mirando a cámara. En la pizarra NO hay renglones de texto ni listas: hay un DIBUJO grande hecho a mano con marcador negro — a la izquierda, una planilla de estudios dibujada como un rectángulo con tres casilleros cuadrados VACÍOS en columna, y junto a cada casillero su dibujito: unos auriculares grandes de vincha, un aro grande con una cabecita de perfil adentro, y una gota con un tubito de laboratorio; a la derecha, una oreja de trazo simple con un zigzag rojo saliendo del oído. Un solo rótulo arriba, escrito a mano en español: «EL ZUMBIDO». Nada más escrito en la pizarra. texto solo en español, nunca traducir al inglés. luz de living clara y pareja. Los rótulos dicen EXACTAMENTE lo escrito entre comillas pero SIN las comillas angulares: no escribir las comillas, no reemplazar ninguna palabra por un sinónimo, y nunca escribir «riego», «tinnitus», «curar» ni «revertir». no ui. no blur."
+        ],
+        [
+          "Pizarra 2 · las tres tildes",
+          "derivada ← Pizarra 1 · la planilla y la oreja (cambio MÍNIMO)",
+          "Sobre «Pizarra 1 · la planilla y la oreja»: el mismo hombre, mismo encuadre, mismo fondo, misma luz, misma camisa clara, el marcador negro cerrado en una mano, abajo; la otra mano señalando el dibujo. EL DIBUJO EXISTENTE NO SE REDIBUJA NI SE MUEVE. Cambia SOLO esto: adentro de cada uno de los tres casilleros vacíos aparece una tilde verde grande de visto. Nada más cambia. Sin renglones de texto. texto solo en español, nunca traducir al inglés. no ui. no blur."
+        ],
+        [
+          "Pizarra 3 · el mapa del oído",
+          "derivada ← Pizarra 1 · la planilla y la oreja (cambio TOTAL)",
+          "Sobre «Pizarra 1 · la planilla y la oreja»: el mismo hombre, mismo encuadre, mismo fondo, misma luz, misma camisa clara, el marcador negro cerrado en una mano, abajo; la otra mano señalando el dibujo. LA PIZARRA ES LA MISMA — mismo marco, mismo encuadre, misma luz — pero EL CONTENIDO CAMBIÓ ENTERO: todo lo dibujado antes quedó borrado, y ahora hay UNA SOLA cosa dibujada grande al centro — una oreja de trazo simple con un zigzag rojo y, unido a la oreja con una rayita, un círculo grande de lupa; adentro del círculo, vasitos finísimos ramificados con una gotita de sangre y un signo menos al lado. Junto al círculo, un rótulo escrito a mano en español: «LA SANGRE». El rótulo «EL ZUMBIDO» sigue arriba. Sin renglones de texto. texto solo en español, nunca traducir al inglés. Los rótulos dicen EXACTAMENTE lo escrito entre comillas pero SIN las comillas angulares: no escribir las comillas, no reemplazar ninguna palabra por un sinónimo, y nunca escribir «riego», «tinnitus», «curar» ni «revertir». no ui. no blur."
+        ],
+        [
+          "Pizarra 4 · la hoja de ginkgo",
+          "derivada ← Pizarra 3 (cambio MÍNIMO)",
+          "Sobre «Pizarra 3 · el mapa del oído»: el mismo hombre, mismo encuadre, mismo fondo, misma luz, el marcador negro cerrado en una mano, abajo; la otra mano señalando. EL DIBUJO EXISTENTE NO SE REDIBUJA NI SE MUEVE. Se suma SOLO esto: abajo, una hoja de ginkgo con sus nervaduras dibujada, con una flecha verde que sube desde la hoja hasta el círculo de los vasitos, rotulada al lado en español: «GINKGO»; y el rótulo «LA SANGRE» ya no está. Sin renglones de texto. texto solo en español, nunca traducir al inglés. Los rótulos dicen EXACTAMENTE lo escrito entre comillas pero SIN las comillas angulares: no escribir las comillas, no reemplazar ninguna palabra por un sinónimo, y nunca escribir «riego», «tinnitus», «curar» ni «revertir». no ui. no blur."
+        ],
+        [
+          "Pizarra 5 · el frasco y la escala",
+          "derivada ← Pizarra 4 (cambio MÍNIMO)",
+          "Sobre «Pizarra 4 · la hoja de ginkgo»: el mismo hombre, mismo encuadre, mismo fondo, misma luz. El marcador negro cerrado en una mano, abajo; la otra mano ahora sostiene un frasco de gotero Mentra cerrado, a la altura del pecho. EL DIBUJO EXISTENTE NO SE REDIBUJA NI SE MUEVE. Se suma SOLO esto: al costado, una escala vertical dibujada del uno al diez, con una flecha bajando del ocho al tres. Sin renglones de texto. texto solo en español, nunca traducir al inglés. no ui. no blur."
+        ]
+      ],
+      "mapa": {
+        "HOOK": 0,
+        "LOS ESTUDIOS": 1,
+        "EL ALIVIO": 1,
+        "LA TRAMPA": 1,
+        "EL LUGAR": 2,
+        "LA SEÑAL": 2,
+        "EL PRIMERO": 3,
+        "NO POR SEPARADO": 3,
+        "LA MARCA": 4,
+        "LA ESCALA": 4,
+        "CIERRE · OFERTA": 4
+      },
+      "vo": null,
+      "winner": "v18"
+    },
+    "2": {
+      "titulo": "2 · Hombre 55 — los tres frascos (H55-64)",
+      "genero": "MALE",
+      "edad": 55,
+      "nota": "**FORMATO: los tres frascos** (Leandro, 2026-08-14). Molde del reel de referencia (16,3 s): cámara fija, frascos rotulados en fila y **una pelotita cae adentro del frasco en cada ítem**. Directo, sin arco Lalanne. ⚠ **Tres activos con `LISTA DECLARADA`**: pisa la regla 7/7 a pedido, y es su forma más suave — tres, cada uno con su verbo (llega · calma · protege). Una imagen por ítem: la pieza enumera. ~42 s contra los 66,9 s del v17 — desviación declarada.",
+      "imagenes": [
+        [
+          "Frascos 1 · los tres vacíos",
+          "madre",
+          "ugc, iphone shot. Hombre argentino de 55 años, pelo castaño entrecano, suéter gris liso, de pie detrás de una mesa de madera con tres frascos de vidrio grandes y vacíos alineados en fila y un montoncito de pelotitas de ping-pong naranjas al costado, de frente a cámara y mirando a cámara. Cada frasco lleva pegada al frente una etiqueta de papel de color, escrita a mano en español con letras grandes y gruesas, y de izquierda a derecha dicen: «GINKGO», «MELISA», «SELENIO». Ninguna otra palabra en la imagen. Los rótulos dicen EXACTAMENTE lo escrito entre comillas pero SIN las comillas angulares: no escribir las comillas, no reemplazar ninguna palabra por un sinónimo, y nunca escribir «riego», «tinnitus», «curar» ni «revertir». texto solo en español, nunca traducir al inglés. luz de día pareja. no ui. no blur."
+        ],
+        [
+          "Frascos 2 · el ginkgo",
+          "derivada ← Frascos 1 · los tres vacíos (cambio MÍNIMO)",
+          "Sobre «Frascos 1 · los tres vacíos»: el mismo hombre, mismo encuadre, mismo fondo, misma luz, mismo suéter gris, de pie detrás de la mesa, de frente a cámara y mirando a cámara. LOS FRASCOS Y SUS ETIQUETAS NO CAMBIAN: mismas tres etiquetas, mismo texto, mismo orden, mismo lugar. Se suma SOLO esto: adentro del primer frasco, el de «GINKGO», hay ahora una pelotita de ping-pong naranja apoyada en el fondo, y los frascos que ya tenían la suya la conservan. Los otros 2 frascos siguen vacíos. Ninguna otra palabra en la imagen. Los rótulos van escritos SIN las comillas angulares. texto solo en español, nunca traducir al inglés. no ui. no blur."
+        ],
+        [
+          "Frascos 3 · la melisa",
+          "derivada ← Frascos 1 · los tres vacíos (cambio MÍNIMO)",
+          "Sobre «Frascos 1 · los tres vacíos»: el mismo hombre, mismo encuadre, mismo fondo, misma luz, mismo suéter gris, de pie detrás de la mesa, de frente a cámara y mirando a cámara. LOS FRASCOS Y SUS ETIQUETAS NO CAMBIAN: mismas tres etiquetas, mismo texto, mismo orden, mismo lugar. Se suma SOLO esto: adentro del segundo frasco, el de «MELISA», hay ahora una pelotita de ping-pong naranja apoyada en el fondo, y los frascos que ya tenían la suya la conservan. Los otros 1 frascos siguen vacíos. Ninguna otra palabra en la imagen. Los rótulos van escritos SIN las comillas angulares. texto solo en español, nunca traducir al inglés. no ui. no blur."
+        ],
+        [
+          "Frascos 4 · el selenio",
+          "derivada ← Frascos 1 · los tres vacíos (cambio MÍNIMO)",
+          "Sobre «Frascos 1 · los tres vacíos»: el mismo hombre, mismo encuadre, mismo fondo, misma luz, mismo suéter gris, de pie detrás de la mesa, de frente a cámara y mirando a cámara. LOS FRASCOS Y SUS ETIQUETAS NO CAMBIAN: mismas tres etiquetas, mismo texto, mismo orden, mismo lugar. Se suma SOLO esto: adentro del tercer frasco, el de «SELENIO», hay ahora una pelotita de ping-pong naranja apoyada en el fondo, y los frascos que ya tenían la suya la conservan. Los tres frascos quedan con su pelotita adentro. Ninguna otra palabra en la imagen. Los rótulos van escritos SIN las comillas angulares. texto solo en español, nunca traducir al inglés. no ui. no blur."
+        ],
+        [
+          "Frascos 5 · los tres llenos (CTA)",
+          "derivada ← Frascos 1 · los tres vacíos (cambio MÍNIMO · IMAGEN ÚNICA DEL CTA)",
+          "Sobre «Frascos 1 · los tres vacíos»: el mismo hombre, mismo encuadre, mismo fondo, misma luz, mismo suéter gris, de pie detrás de la mesa, de frente a cámara y mirando a cámara. LOS FRASCOS Y SUS ETIQUETAS NO CAMBIAN: mismas tres etiquetas, mismo texto, mismo orden, mismo lugar. Los tres frascos tienen ahora una pelotita de ping-pong naranja adentro cada uno, y adelante de la fila, sobre la mesa, hay un frasco de gotero Mentra cerrado. Ninguna otra palabra en la imagen. texto solo en español, nunca traducir al inglés. no ui. no blur."
+        ]
+      ],
+      "mapa": {
+        "HOOK": 0,
+        "UNO · GINKGO": 1,
+        "DOS · MELISA": 2,
+        "TRES · SELENIO": 3,
+        "NO SON TRES SOLOS": 3,
+        "LA VÍA": 3,
+        "CIERRE · OFERTA": 4
+      },
+      "vo": null,
+      "winner": "v17"
+    },
+    "3": {
+      "titulo": "3 · FACELESS — el árbol de Ginkgo en el pizarrón (H65+)",
+      "genero": "MALE",
+      "edad": 58,
+      "nota": "**Estructura de v12 — FORMATO intacto** (pizarrón verde faceless, mono-Ginkgo). Dibujo nuevo: LA CANILLA Y LAS MANGUERAS. Texto propio (regla 13-08). ⛔ «riego» no se dice.",
+      "raw": "> **FACELESS: no hay nadie en cuadro salvo una mano, dedo señalando.** Voz de **hombre argentino de unos 58 años**, en `(no-lipsync)`.\n>\n> **El dibujo-constante es LA CANILLA Y LAS MANGUERAS — dibujo NUEVO (2026-08-13, orden de Leandro)**: la canilla arriba a la izquierda, el caño que se ramifica en mangueras cada vez más finas, y la oreja arriba a la derecha, colgando de la más finita. El árbol del v12 NO se calca: R29-c5 ya corrió el dispositivo del árbol, y un dispositivo visual usado no se reusa sin cambiarlo. El dibujo acumula estados bloque a bloque; **los rótulos NO se acumulan** — solo «GINKGO» vive en el pizarrón, porque es lo único que la pieza explica (mono-activo).\n>\n> Si la voz se resuelve con **ElevenLabs**, mismo texto **sin el «Corte.»** y `silence_d` 1.2 en `build_av.py`.\n\n### ▸ Imagen **Pizarrón canilla 1 · la canilla y la oreja** (madre)\n\n`Nanobanana Pro:` `Plano frontal cerrado de un pizarrón verde de aula, ocupando todo el cuadro. En el pizarrón hay un DIBUJO grande hecho a mano con marcador de tiza blanco: una canilla abierta arriba a la izquierda, de la que sale un caño grueso que se va ramificando en mangueras cada vez más finas hacia la derecha, y arriba a la derecha una oreja de trazo simple a la que llega la manguerita más finita de todas, con rayitas punteadas uniéndolas; de la oreja sale un zigzag de tiza roja. Un solo rótulo en un círculo amarillo de tiza, junto a la canilla, escrito a mano en español: «GINKGO». Entra en cuadro, desde el borde inferior derecho, SOLO la mano derecha de un hombre, dedo señalando. Sin renglones de texto ni listas: todo lo demás es dibujo. NADIE EN CUADRO salvo la mano. plano cerrado frontal del pizarrón llenando el cuadro, cámara al frente y perpendicular al pizarrón. Los rótulos van escritos SIN las comillas angulares. texto solo en español, nunca traducir al inglés. luz pareja de aula. no ui. no blur.`\n\n▸ **VO sobre: Pizarrón canilla 1 · la canilla y la oreja**\n**[HOOK]** `Audioline: voz en off hombre argentino de 58 años(no-lipsync): \"Acostumbrarte al pitido está sobrevalorado. Y hay una sola cosa que te falta para que afloje. Corte.\" Expresiones: tono tranquilo. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. Cámara estática. Señala el rótulo GINKGO. No modificar pizarra.`\n\n### ▸ Imagen **Pizarrón canilla 2 · las mangueritas tapadas** (derivada ← Pizarrón canilla 1 · la canilla y la oreja (cambio MÍNIMO))\n\n`Nanobanana Pro:` `Sobre «Pizarrón canilla 1 · la canilla y la oreja»: el mismo pizarrón verde, mismo encuadre frontal, misma luz, misma mano, dedo señalando. EL DIBUJO EXISTENTE NO SE REDIBUJA NI SE MUEVE. Se suma SOLO esto: sobre las mangueritas más finas del fondo aparecen equis chiquitas de tiza roja, como tramos que se van tapando. Sin renglones de texto. NADIE EN CUADRO salvo la mano. texto solo en español, nunca traducir al inglés. no ui. no blur.`\n\n▸ **VO sobre: Pizarrón canilla 2 · las mangueritas tapadas**\n**[LA CANILLA]** `Audioline: voz en off hombre argentino de 58 años(no-lipsync): \"Mirá acá: las mangueras finitas de abajo son las últimas en circular sangre. En tu cuerpo pasa igual, y el oído interno depende de la más finita que hay. Corte.\" Expresiones: tono tranquilo. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. Cámara estática. Señala las mangueritas del fondo. No modificar pizarra.`\n\n▸ **VO sobre: Pizarrón canilla 2 · las mangueritas tapadas**\n**[SE CIERRAN]** `Audioline: voz en off hombre argentino de 58 años(no-lipsync): \"Con los años esas mangueritas se van tapando de a poco, y al final le va llegando cada vez menos sangre. Ahí surge el pitido. Corte.\" Expresiones: tono tranquilo. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. Cámara estática. Señala las equis rojas. No modificar pizarra.`\n\n### ▸ Imagen **Pizarrón canilla 3 · el aviso** (derivada ← Pizarrón canilla 1 · la canilla y la oreja (cambio MÍNIMO))\n\n`Nanobanana Pro:` `Sobre «Pizarrón canilla 1 · la canilla y la oreja»: el mismo pizarrón verde, mismo encuadre frontal, misma luz, misma mano, dedo señalando. EL DIBUJO EXISTENTE NO SE REDIBUJA NI SE MUEVE. Las equis rojas de las mangueritas siguen. Se suma SOLO esto, y nada de lo que ya estaba se toca: del zigzag rojo de la oreja sale una rayita ondulada hasta una cabecita de perfil chiquita, dibujada arriba a la derecha; y abajo a la derecha, bien lejos del caño y de la oreja, tres dibujitos chiquitos de tiza — una radio, una tele y un autito — encerrados juntos dentro de un óvalo de tiza, con tres rayitas de sonido que salen del óvalo hacia la oreja pero se cortan a mitad de camino, sin llegar. Sin renglones de texto. NADIE EN CUADRO salvo la mano. texto solo en español, nunca traducir al inglés. no ui. no blur.`\n\n▸ **VO sobre: Pizarrón canilla 3 · el aviso**\n**[LA PROTESTA]** `Audioline: voz en off hombre argentino de 58 años(no-lipsync): \"Las células de ahí adentro, en silencio, no se apagan: avisan. Y ese aviso vos lo escuchás como un pitido que no corta nunca. Corte.\" Expresiones: tono tranquilo. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. Cámara estática. Señala el zigzag rojo de la oreja. No modificar pizarra.`\n\n▸ **VO sobre: Pizarrón canilla 3 · el aviso**\n**[POR ESO NO AFLOJA]** `Audioline: voz en off hombre argentino de 58 años(no-lipsync): \"Por eso no importa lo que suene alrededor: la radio, la tele, la calle. Todo eso queda fuera. Esto se trabaja desde adentro, en la sangre que llega. Corte.\" Expresiones: tono tranquilo. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. Cámara estática. Señala la oreja. No modificar pizarra.`\n\n▸ **VO sobre: Pizarrón canilla 3 · el aviso**\n**[LA TAREA]** `Audioline: voz en off hombre argentino de 58 años(no-lipsync): \"El Ginkgo hace esa tarea. Gotitas abajo de la lengua, y el cuerpo lo absorbe yendo por la sangre sin pasar por el estómago. Directo. Corte.\" Expresiones: tono tranquilo. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. Cámara estática. Señala el rótulo GINKGO. No modificar pizarra.`\n\n### ▸ Imagen **Pizarrón canilla 4 · la conclusión (CTA)** (derivada ← Pizarrón canilla 1 · la canilla y la oreja (cambio TOTAL · IMAGEN ÚNICA DEL CTA))\n\n`Nanobanana Pro:` `Sobre «Pizarrón canilla 1 · la canilla y la oreja»: el mismo pizarrón verde, mismo marco, mismo encuadre frontal, misma luz, misma mano, dedo señalando. LA PIZARRA ES LA MISMA — mismo marco, mismo encuadre, misma luz — pero EL CONTENIDO CAMBIÓ ENTERO: todo lo dibujado antes quedó borrado, y ahora hay UNA SOLA cosa dibujada, grande y limpia, como la conclusión de la clase — una hoja de ginkgo con sus nervaduras, bien grande, a la izquierda, y saliendo de ella tres flechitas cortas de tiza hacia tres dibujitos chiquitos alineados a la derecha: una canilla abierta, una manguerita fina destapada, y una oreja de trazo simple sin ningún zigzag. Un solo rótulo en un círculo amarillo de tiza, sobre la hoja, escrito a mano en español: «GINKGO». Abajo a la derecha del pizarrón, DIBUJADO a mano con tiza igual que el resto, chiquito y a un costado, hay un frasco de gotero Mentra: el dibujo del frasco no lleva ninguna letra ni etiqueta escrita, y nada lo señala. Sin renglones de texto. NADIE EN CUADRO salvo la mano. Los rótulos van escritos SIN las comillas angulares. texto solo en español, nunca traducir al inglés. no ui. no blur.`\n\n▸ **VO sobre: Pizarrón canilla 4 · la conclusión (CTA)**\n**[CIERRE · OFERTA]** `Audioline: voz en off hombre argentino de 58 años(no-lipsync): \"Pocos extractos en el mundo se estudiaron tanto, y donde más se lo estudió es justo en el oído. El link te queda acá abajo, por si querés leerlo con calma. Corte.\" Expresiones: tono tranquilo. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. Cámara estática. Señala la hoja de ginkgo. No modificar pizarra.`\n\n> ### ⚠ ALTERNATIVA del CTA — **EL ANTES Y EL AHORA** (no generar salvo que reemplace a la de arriba)\n>\n> Más directa: afirma el resultado con el puro dibujo. A cambio gasta el único rótulo libre del mono-activo y el cuadro final ya no nombra al Ginkgo. Si se elige, el señalado del `[CIERRE · OFERTA]` pasa a `Señala el lado de la derecha.`\n>\n> `Nanobanana Pro:` `Sobre «Pizarrón canilla 1 · la canilla y la oreja»: el mismo pizarrón verde, mismo marco, mismo encuadre frontal, misma luz, misma mano, dedo señalando. LA PIZARRA ES LA MISMA — mismo marco, mismo encuadre, misma luz — pero EL CONTENIDO CAMBIÓ ENTERO: todo lo dibujado antes quedó borrado, y ahora el pizarrón está partido al medio por una raya vertical de tiza. A la izquierda, una manguerita fina con equis chiquitas de tiza roja encima y una oreja de trazo simple con un zigzag rojo grande saliendo de ella. A la derecha, la misma manguerita pero abierta y limpia, y la misma oreja con el zigzag rojo dibujado chiquito y corto. Dos rótulos escritos a mano en español, uno arriba de cada lado: «ANTES» y «AHORA». Abajo a la derecha del pizarrón, DIBUJADO a mano con tiza igual que el resto, chiquito y a un costado, hay un frasco de gotero Mentra: el dibujo del frasco no lleva ninguna letra ni etiqueta escrita, y nada lo señala. Sin renglones de texto. NADIE EN CUADRO salvo la mano. Los rótulos van escritos SIN las comillas angulares. texto solo en español, nunca traducir al inglés. no ui. no blur.`\n",
+      "winner": "v12"
+    },
+    "4": {
+      "titulo": "4 · Mujer 57 — el tier list, calco del reel (M55-64)",
+      "genero": "FEMALE",
+      "edad": 57,
+      "nota": "**CALCO del reel de referencia, transcripto** (68,4 s): abre EN FRÍO, 7 ítems en orden MEZCLADO con la S al final, veredicto primero + aforismo, cierre jugado con la VO. QA-DUALCAST mixto: él (55) tira los hábitos, ella (57) juzga. ⛔ «Tier» no se dice. **El tablero se genera por DERIVADAS (Leandro, 14-08): TIER1 es el tablero vacío y TIER2…TIER8 sólo dicen «añadir en la fila X <dibujo>» — iconos, nunca texto en las tarjetas.** El título «PARA EL ZUMBIDO» va como texto de edición. ~60 s — `~dur` declarado.",
+      "imagen": "Mujer que juzga a cámara — única imagen de avatar",
+      "prompt": "ugc, iphone shot. Mujer argentina de 57 años, pelo castaño con canas recogido, blusa lisa color crudo, sentada en el living de su casa, de frente a cámara y mirando a cámara. luz de living clara y pareja. no text. no ui. no blur.",
+      "vo": {
+        "genero": "hombre",
+        "edad": 55
+      },
+      "winner": "v14",
+      "escena": {
+        "ÍTEM 1 · ESPERAR · A LA FILA C": "ABRE EN FRÍO: la VO (él, nunca en cámara) tira el primer hábito y ella lo juzga a cámara. EN EDICIÓN: entra el overlay del tablero vacío abajo (TIER1); al decir «esa va a la C» aparece la tarjeta del RELOJ agrandada sobre el tablero y baja a la fila C (queda TIER2).",
+        "ÍTEM 2 · EL VOLUMEN · A LA FILA C": "EN EDICIÓN: al veredicto, la tarjeta de la TELE agrandada y baja a la fila C (TIER3).",
+        "ÍTEM 3 · DORMIR BIEN · A LA FILA A": "EN EDICIÓN: la tarjeta de la CAMA agrandada y baja a la fila A (TIER4).",
+        "ÍTEM 4 · LOS RUIDOS · A LA FILA A": "EN EDICIÓN: la tarjeta de las OREJERAS agrandada y baja a la fila A (TIER5).",
+        "ÍTEM 5 · EL VENTILADOR · A LA FILA B": "EN EDICIÓN: la tarjeta del VENTILADOR agrandada y baja a la fila B (TIER6).",
+        "ÍTEM 6 · EL AUDÍFONO · A LA FILA C": "EN EDICIÓN: la tarjeta del AUDÍFONO agrandada y baja a la fila C (TIER7).",
+        "ÍTEM 7 · LAS GOTAS · A LA FILA S": "El último ítem y el único que va arriba de todo. EN EDICIÓN: la tarjeta del GOTERO agrandada y baja a la fila S (TIER8) — el tablero queda completo.",
+        "EL REMATE": "Sin tarjeta nueva: el tablero completo (TIER8) queda a la vista mientras los dos rematan — es el chiste del matrimonio, no un bloque de venta.",
+        "CIERRE · OFERTA": "Ella sola a cámara (la VO ya no vuelve a hablar). El tablero completo sigue abajo; el título «PARA EL ZUMBIDO» y el CTA son texto de edición."
+      }
+    },
+    "5": {
+      "titulo": "5 · Fonoaudióloga 38 — la cabina, tercer día (M45-54)",
+      "genero": "FEMALE",
+      "edad": 38,
+      "nota": "**Calco de v11** — 63,7 s, el #1 de la cuenta. VO en cinco momentos, misma ubicación que el original (hook · edad · aparato · caro · recomendás).\n⚠ **Tercer día seguido de fono en cabina** (lo dicta la guía): esta es OTRA fonoaudióloga que la de R41 — 38 años, pelo negro con flequillo, y la cabina se ve desde el lado del escritorio.",
+      "imagen": "Fonoaudióloga joven de la cabina",
+      "prompt": "ugc, iphone shot. Mujer argentina de 38 años, pelo negro suelto con flequillo, guardapolvo blanco sobre remera color crema, sentada al escritorio de una cabina de audiometría junto al monitor del audiómetro, de frente a cámara y mirando a cámara. En el monitor, dos curvas dibujadas en la pantalla —una arriba y otra abajo— sin ningún número ni rótulo. luz de cabina pareja y fría. no ui. no blur.",
+      "vo": {
+        "genero": "hombre",
+        "edad": 52
+      },
+      "winner": "v11"
+    },
+    "6": {
+      "titulo": "6 · Otorrino 45 — el fajo de estudios en la mano (H45-54)",
+      "genero": "MALE",
+      "edad": 45,
+      "nota": "**Estructura de v10** — 58,9 s. **Ya NO es dualcast** (14-08): autoridad educacional, habla de corrido, sin paciente. **SE FUE LA NOTEBOOK (14-08): los estudios van EN LA MANO, plano cerrado** — a ese tamaño de prop la pantalla no se leía (verificado por frame). Un solo texto legible: el título de la hoja de arriba; el resto va declarado ILEGIBLE para no fabricar evidencia. 5 apoyos de b-roll en 3D.",
+      "imagen": "Otorrino 45 a cámara — única imagen; el fajo en la mano",
+      "prompt": "ugc, iphone shot. Hombre argentino de 45 años, pelo castaño corto sin canas, guardapolvo blanco abierto sobre camisa celeste, sentado al escritorio de un consultorio con un fajo grueso de estudios impresos y abrochados en la mano, de frente a cámara y mirando a cámara. plano cerrado. En la hoja de arriba, que se ve de frente, hay UN SOLO texto grande y grueso, en la cabecera, escrito entero y en español: «GINKGO BILOBA Y OÍDO INTERNO», y debajo párrafos de texto ilegible, sin ninguna palabra reconocible, con una frase resaltada en marcador amarillo. Ninguna otra palabra legible en la imagen. Los rótulos dicen EXACTAMENTE lo escrito entre comillas pero SIN las comillas angulares: no escribir las comillas, no reemplazar ninguna palabra por un sinónimo, y nunca escribir «riego», «tinnitus», «curar» ni «revertir». texto solo en español, nunca traducir al inglés. luz de ventana cálida. no ui. no blur.",
+      "vo": null,
+      "winner": "v10",
+      "escena": {
+        "NO TE ACOSTUMBRÁS": "ABRE LA PIEZA (el hook del fajo no se generó — decisión de Leandro): él a cámara, directo.",
+        "EL MECANISMO · LAS CÉLULAS": "B-ROLL 3D **CEL1** (las células que inventan sonido) entra al nombrar «las células que procesan el sonido», ~2 s, y vuelve a su cara.",
+        "EL POR QUÉ · LOS CAPILARES": "B-ROLL 3D **CAP1** (el capilar semicerrado) al decir «angostando esos capilares».",
+        "EL AUDÍFONO NO ALCANZA": "B-ROLL 3D **AUD2** (el audífono que amplifica lo de afuera y no llega) al decir «amplifica lo de afuera».",
+        "LA SALIDA · EL GINKGO": "B-ROLL 3D **GOT2** (la gota que esquiva el estómago) al decir «abajo de la lengua». Él vuelve a cámara para «llega al torrente en quince minutos».",
+        "EL TIEMPO": "A cámara, sin insert: la línea de tiempo se cuenta, no se dibuja.",
+        "LA MARCA": "B-ROLL **FRA2** — CLOSE-UP del frasco Mentra (el frasco llena el cuadro) al nombrar la marca. Último b-roll de la pieza = producto.",
+        "CIERRE · OFERTA": "Él solo a cámara, directo. Sin insert, sin retórica."
+      }
+    },
+    "7": {
+      "titulo": "7 · Hombre 58 — el unboxing antes de la juntada (H65+)",
+      "genero": "MALE",
+      "edad": 58,
+      "nota": "**Calco de v06** — 38,7 s. Unboxing en el auto: recién retirado del correo, la caja sellada en las manos, sol duro por el parabrisas (molde ad8 del corpus 13-08: cero b-roll, cero música, jump cuts). **Sin voz en off** — el v06 es RETÓRICA (taxonomía §7): la pregunta del bloque 2 la hace él mismo y se la responde.",
+      "imagen": "Hombre del unboxing en el auto",
+      "prompt": "ugc, iphone shot. Hombre argentino de 58 años, pelo gris corto, camisa a cuadros arremangada, sentado en el asiento del conductor de un auto estacionado con una caja de cartón chica de correo todavía cerrada en las manos, de frente a cámara y mirando a cámara. luz de sol dura de mediodía entrando por el parabrisas. no ui. no blur.",
+      "winner": "v06"
+    },
+    "8": {
+      "titulo": "8 · Mujer 50 — el unboxing hormonal (M55-64)",
+      "genero": "FEMALE",
+      "edad": 50,
+      "nota": "**Calco de v07** — 35,8 s, la más corta del día, sin preguntas. Unboxing en casa: la caja recién llegada sobre la mesa.",
+      "imagen": "Mujer del unboxing hormonal de noche",
+      "prompt": "ugc, iphone selfie shot. Mujer argentina de 50 años, pelo castaño claro recogido flojo, blusa liviana lisa, sentada a la mesada de la cocina de noche con una caja de cartón chica recién abierta adelante y un frasco de gotero Mentra cerrado en la mano, de frente a cámara y mirando a cámara. luz baja de lámpara de cocina, la ventana oscura. no ui. no blur.",
+      "vo": null,
+      "winner": "v07"
+    },
+    "9": {
+      "titulo": "9 · Doctor 50 — el consultorio del póster (H55-64)",
+      "genero": "MALE",
+      "edad": 50,
+      "nota": "**Estructura de v04** — 62,4 s, preguntas LARGAS del paciente (se calca ese estilo), VO en cinco momentos + una afirmación. **HISTORIA PROPIA (13-08): el nervio que pierde la funda y mete estática** — B12+B9. El póster muestra EL NERVIO. CTA de autoridad directo y corto.",
+      "senalar": {
+        "QUÉ FALLA": "nervio"
+      },
+      "imagen": "Doctor 50 a cámara — única imagen; el póster del nervio",
+      "prompt": "ugc, iphone shot. Hombre argentino de 50 años, pelo entrecano peinado, guardapolvo blanco sobre camisa blanca, sentado al escritorio de un consultorio médico junto a un póster anatómico colgado en la pared de atrás, de frente a cámara y mirando a cámara. El póster es un corte del oído interno dibujado: el caracol de la cóclea y el nervio auditivo saliendo hacia el cerebro, dibujado como un cable grueso, con un solo rótulo en español: «EL NERVIO». luz cálida de consultorio. Los rótulos van escritos SIN las comillas angulares. no ui. no blur.",
+      "vo": {
+        "genero": "mujer",
+        "edad": 55
+      },
+      "winner": "v04",
+      "escena": {
+        "HOOK": "Él a cámara, el póster del NERVIO detrás. EN EDICIÓN: la card de comentario de IG pegada abajo-izquierda ~2,7 s mientras suena la pregunta de la VO, se va antes de la respuesta (pegar_comentario.py --desde=0 --hasta=2.7).",
+        "LA SEÑAL": "Entra justo después del hook (el bloque `[QUÉ FALLA]` no se generó). B-ROLL 3D **CEL1** al decir «mete ruido propio: estática» — si no hay clip 3D, va a cámara.",
+        "EL AUDÍFONO": "B-ROLL 3D **AUD2** (el audífono que amplifica lo de afuera) al decir «sube lo de afuera».",
+        "LA CLAVE": "A cámara, sin insert — el giro argumental se dice mirando al paciente.",
+        "EL PRODUCTO": "A cámara. El frasco NO está en cuadro (regla avatar-sin-gotero): la marca se nombra, el producto entra recién en b-roll si hace falta.",
+        "BAJO LA LENGUA": "B-ROLL 3D **GOT2** (la gota que esquiva el estómago) al decir «abajo de la lengua».",
+        "LA PAUTA": "A cámara, sin insert.",
+        "FUNCIONA": "A cámara. La VO pregunta por última vez — después de este bloque no vuelve a hablar nadie más que él.",
+        "CIERRE · OFERTA": "Él solo, directo y corto (CTA de autoridad). Sin insert.",
+        "QUÉ FALLA": "Al decir «El nervio auditivo» SEÑALA el póster de atrás. Único señalado de la pieza."
+      }
+    },
+    "10": {
+      "titulo": "10 · Mujer 58 — el unboxing del 3x2 (M65+)",
+      "genero": "FEMALE",
+      "edad": 58,
+      "nota": "**Calco de v08** — 51,8 s. Unboxing BOF en el **comedor**, los tres frascos en la mesa desde el frame 0. Avatar distinto del de R41-c10 (48, M45-54): acá 58. **Reescrito el 2026-08-14 a estructura LALANNE**: hook de unboxing y el resto sobre SU situación — el teléfono con la hija.",
+      "imagen": "Mujer de los tres frascos",
+      "prompt": "ugc, iphone selfie shot. Mujer argentina de 58 años, pelo canoso corto prolijo, cárdigan liso color arena, sentada a la mesa del comedor con tres frascos de gotero Mentra cerrados alineados adelante y la caja abierta al lado, de frente a cámara y mirando a cámara. luz de tarde cálida. no ui. no blur.",
+      "vo": null,
+      "winner": "v08"
+    }
+  },
+  "broll": [
+    {
+      "id": "CEL1",
+      "titulo": "las células que inventan sonido",
+      "para": "c1 [LA SEÑAL] · c5 [LA PANTALLA] · c9 [LA SEÑAL] · c6 [EL MECANISMO · LAS CÉLULAS]",
+      "nanobanana": "Render 3D cinematográfico del interior del oído: células ciliadas como fibras finas en primerísimo plano, varias apagadas y grises, y desde una de ellas una onda de señal iluminada en dorado subiendo hacia el fondo, sobre un fondo en penumbra negro azulado con partículas de luz suspendidas alrededor. NADIE EN CUADRO. plano macro. Sin texto. no ui.",
+      "veo": "Cámara estática. La onda de señal dorada pulsa y sube desde la célula hacia el fondo, y las fibras vibran apenas. no text."
+    },
+    {
+      "id": "CAP1",
+      "titulo": "el capilar semicerrado",
+      "para": "c3 [SE CIERRAN] · c6 [EL POR QUÉ · LOS CAPILARES] · c1 [EL PRIMERO]",
+      "nanobanana": "Render 3D cinematográfico de un capilar finísimo semicerrado visto por dentro, con el flujo de sangre débil iluminado en dorado y las paredes angostándose, sobre un fondo en penumbra negro azulado con partículas de luz suspendidas. NADIE EN CUADRO. plano macro. Sin texto. no ui.",
+      "veo": "Cámara con drift muy suave. El capilar se va abriendo despacio y el flujo dorado gana fuerza hasta llenar el conducto. no text."
+    },
+    {
+      "id": "AUD2",
+      "titulo": "el audífono que no llega",
+      "para": "c6 [EL AUDÍFONO NO ALCANZA] · c9 [EL AUDÍFONO] · c5 [EL APARATO]",
+      "nanobanana": "Render 3D cinematográfico de un audífono puesto en una oreja vista de costado: ondas de sonido iluminadas en dorado entrando desde afuera hacia el aparato, y en el fondo del canal auditivo un punto rojo de señal encendido, intacto, sobre un fondo en penumbra negro azulado. NADIE EN CUADRO. plano cerrado. Sin texto. no ui.",
+      "veo": "Cámara estática. Las ondas de afuera crecen amplificadas alrededor del aparato; el punto rojo del fondo sigue encendido, intacto. no text."
+    },
+    {
+      "id": "GOT2",
+      "titulo": "la gota que esquiva el estómago",
+      "para": "c9 [BAJO LA LENGUA] · c6 [LA SALIDA · EL GINKGO]",
+      "nanobanana": "Render 3D cinematográfico de una boca entreabierta vista de perfil con una gota apoyada bajo la lengua translúcida, y desde ahí una red de vasos iluminada en dorado que sube, con el estómago apenas dibujado abajo, fuera del camino, sobre un fondo en penumbra negro azulado. NADIE EN CUADRO. plano cerrado. Sin texto. no ui.",
+      "veo": "Cámara estática. La gota se disuelve bajo la lengua y la red de vasos se va iluminando hacia arriba, sin pasar por el estómago. no text."
+    },
+    {
+      "id": "MESA1",
+      "titulo": "la esquina de la mesa del domingo",
+      "para": "c7 [LA PUNTA]",
+      "nanobanana": "ugc, iphone selfie shot. Mesa larga de almuerzo familiar un domingo, vista desde una punta: hombre argentino de 60 años sentado en la esquina, mirando la mesa sin hablar, con las manos sobre el mantel, y los demás comensales charlando entre ellos, desenfocados. plano medio desde la punta de la mesa. luz de mediodía de comedor. no text. no ui.",
+      "veo": "Cámara handheld sutil. Los comensales charlan entre ellos desenfocados; él mira la mesa y asiente despacio, sin hablar. no text."
+    },
+    {
+      "id": "VELA1",
+      "titulo": "la noche en vela",
+      "para": "c8 [HOOK]",
+      "nanobanana": "ugc, iphone selfie shot. Mujer argentina de 50 años acostada en la cama a oscuras, despierta, mirando el techo, con una mano sobre la frente. plano cercano. luz azulada tenue de madrugada. no text. no ui.",
+      "veo": "Cámara handheld sutil. Ella parpadea mirando el techo y gira apenas la cabeza hacia la ventana; la mano baja de la frente. no text."
+    },
+    {
+      "id": "FRA2",
+      "titulo": "el frasco en la mesa",
+      "para": "c6 [LA MARCA] · c7 [EL GOTERO] · c8 [EL GOTERO] · c10 [LA ETIQUETA]",
+      "nanobanana": "ugc, iphone shot. Close-up de un frasco de gotero Mentra empezado, parado sobre una mesa de madera: el frasco llena el cuadro y es lo único en foco, el fondo de la cocina desenfocado. nadie en cuadro. plano macro. luz de mañana cálida. no text. no ui.",
+      "veo": "Cámara con drift muy suave. El foco respira apenas sobre el frasco quieto; el fondo desenfocado no cambia. no text."
+    },
+    {
+      "id": "TEL1",
+      "titulo": "la llamada en la oreja buena",
+      "para": "c10 `[LA LLAMADA]` · c10 `[EL SÍ, SÍ]`",
+      "nanobanana": "ugc, iphone selfie shot. Mujer argentina de 58 años de pelo canoso corto, sentada a la mesa de su casa, con el teléfono apretado contra la oreja derecha y la otra mano tapando la oreja libre, mirando hacia abajo, no a cámara. plano cerrado, cintura para arriba. luz de tarde por la ventana. no text. no ui. no blur.",
+      "veo": "Cámara fija, plano cerrado. Ella escucha con el teléfono contra la oreja, frunce apenas la cara y se cambia el teléfono a la otra oreja. Sin diálogo.",
+      "nota": "selfie orgánico — el estilo del reel. Del banco primero (`banco.py buscar telefono`)."
+    },
+    {
+      "id": "TIER1",
+      "titulo": "el tablero vacío",
+      "para": "c4 [ÍTEM 1 · ESPERAR · A LA FILA C] (el overlay arranca vacío)",
+      "nanobanana": "Plano frontal cerrado de un tablero de ranking oscuro, llenando todo el cuadro. NADIE EN CUADRO, sin manos. El tablero tiene cuatro franjas horizontales oscuras, una debajo de la otra y las cuatro vacías; al comienzo de cada franja, un cuadrado de color con una sola letra grande y gruesa en blanco, de arriba abajo: cuadrado violeta con «S», cuadrado rojo con «A», cuadrado amarillo con «B», cuadrado verde con «C». Las letras van escritas SIN las comillas angulares. Ninguna otra palabra, letra ni número en toda la imagen. No hay ninguna tarjeta pegada en ninguna franja. texto solo en español, nunca traducir al inglés. plano cerrado frontal del tablero llenando el cuadro, cámara al frente y perpendicular. luz pareja. no ui. no blur.",
+      "veo": "Cámara totalmente estática, plano fijo del tablero. No se mueve nada y no se pega ni se escribe nada: la imagen queda quieta. Sin audio."
+    },
+    {
+      "id": "TIER2",
+      "titulo": "C · el reloj (esperar)",
+      "para": "c4 [ÍTEM 1 · ESPERAR · A LA FILA C]",
+      "org": "derivada ← TIER1 (cambio MÍNIMO)",
+      "nanobanana": "Sobre «TIER1 · el tablero vacío»: el mismo tablero, mismo encuadre frontal, misma luz, mismas cuatro franjas y mismas letras. EL TABLERO NO SE REDIBUJA NI SE MUEVE. Añadir SOLO esto: en la fila de la «C», una tarjeta de cartulina blanca con UN SOLO DIBUJO grande hecho a mano con marcador negro grueso, de trazo simple, que ocupa toda la tarjeta: un reloj de pared redondo, con las dos agujas bien marcadas. La tarjeta NO lleva ninguna palabra, ninguna letra ni ningún número: es solo el dibujo. Ninguna palabra nueva en la imagen. no ui. no blur.",
+      "veo": "Cámara totalmente estática, plano fijo del tablero. No se mueve nada y no se pega ni se dibuja nada nuevo: la imagen queda quieta. Sin audio."
+    },
+    {
+      "id": "TIER3",
+      "titulo": "C · la tele (el volumen)",
+      "para": "c4 [ÍTEM 2 · EL VOLUMEN · A LA FILA C]",
+      "org": "derivada ← TIER2 (cambio MÍNIMO)",
+      "nanobanana": "Sobre «TIER2 · C · el reloj (esperar)»: el mismo tablero, mismo encuadre frontal, misma luz, mismas cuatro franjas y mismas letras. EL TABLERO NO SE REDIBUJA NI SE MUEVE. Las tarjetas que ya estaban pegadas quedan donde están, idénticas. Añadir SOLO esto: en la fila de la «C», una tarjeta de cartulina blanca con UN SOLO DIBUJO grande hecho a mano con marcador negro grueso, de trazo simple, que ocupa toda la tarjeta: un televisor con rayitas de sonido saliendo de los costados. La tarjeta NO lleva ninguna palabra, ninguna letra ni ningún número: es solo el dibujo. Ninguna palabra nueva en la imagen. no ui. no blur.",
+      "veo": "Cámara totalmente estática, plano fijo del tablero. No se mueve nada y no se pega ni se dibuja nada nuevo: la imagen queda quieta. Sin audio."
+    },
+    {
+      "id": "TIER4",
+      "titulo": "A · la cama (dormir bien)",
+      "para": "c4 [ÍTEM 3 · DORMIR BIEN · A LA FILA A]",
+      "org": "derivada ← TIER3 (cambio MÍNIMO)",
+      "nanobanana": "Sobre «TIER3 · C · la tele (el volumen)»: el mismo tablero, mismo encuadre frontal, misma luz, mismas cuatro franjas y mismas letras. EL TABLERO NO SE REDIBUJA NI SE MUEVE. Las tarjetas que ya estaban pegadas quedan donde están, idénticas. Añadir SOLO esto: en la fila de la «A», una tarjeta de cartulina blanca con UN SOLO DIBUJO grande hecho a mano con marcador negro grueso, de trazo simple, que ocupa toda la tarjeta: una cama con una almohada y una lunita arriba. La tarjeta NO lleva ninguna palabra, ninguna letra ni ningún número: es solo el dibujo. Ninguna palabra nueva en la imagen. no ui. no blur.",
+      "veo": "Cámara totalmente estática, plano fijo del tablero. No se mueve nada y no se pega ni se dibuja nada nuevo: la imagen queda quieta. Sin audio."
+    },
+    {
+      "id": "TIER5",
+      "titulo": "A · las orejeras (los ruidos)",
+      "para": "c4 [ÍTEM 4 · LOS RUIDOS · A LA FILA A]",
+      "org": "derivada ← TIER4 (cambio MÍNIMO)",
+      "nanobanana": "Sobre «TIER4 · A · la cama (dormir bien)»: el mismo tablero, mismo encuadre frontal, misma luz, mismas cuatro franjas y mismas letras. EL TABLERO NO SE REDIBUJA NI SE MUEVE. Las tarjetas que ya estaban pegadas quedan donde están, idénticas. Añadir SOLO esto: en la fila de la «A», una tarjeta de cartulina blanca con UN SOLO DIBUJO grande hecho a mano con marcador negro grueso, de trazo simple, que ocupa toda la tarjeta: unas orejeras de protección auditiva, con la vincha bien marcada. La tarjeta NO lleva ninguna palabra, ninguna letra ni ningún número: es solo el dibujo. Ninguna palabra nueva en la imagen. no ui. no blur.",
+      "veo": "Cámara totalmente estática, plano fijo del tablero. No se mueve nada y no se pega ni se dibuja nada nuevo: la imagen queda quieta. Sin audio."
+    },
+    {
+      "id": "TIER6",
+      "titulo": "B · el ventilador",
+      "para": "c4 [ÍTEM 5 · EL VENTILADOR · A LA FILA B]",
+      "org": "derivada ← TIER5 (cambio MÍNIMO)",
+      "nanobanana": "Sobre «TIER5 · A · las orejeras (los ruidos)»: el mismo tablero, mismo encuadre frontal, misma luz, mismas cuatro franjas y mismas letras. EL TABLERO NO SE REDIBUJA NI SE MUEVE. Las tarjetas que ya estaban pegadas quedan donde están, idénticas. Añadir SOLO esto: en la fila de la «B», una tarjeta de cartulina blanca con UN SOLO DIBUJO grande hecho a mano con marcador negro grueso, de trazo simple, que ocupa toda la tarjeta: un ventilador de pie, con las aspas y unas rayitas de aire saliendo. La tarjeta NO lleva ninguna palabra, ninguna letra ni ningún número: es solo el dibujo. Ninguna palabra nueva en la imagen. no ui. no blur.",
+      "veo": "Cámara totalmente estática, plano fijo del tablero. No se mueve nada y no se pega ni se dibuja nada nuevo: la imagen queda quieta. Sin audio."
+    },
+    {
+      "id": "TIER7",
+      "titulo": "C · el audífono",
+      "para": "c4 [ÍTEM 6 · EL AUDÍFONO · A LA FILA C]",
+      "org": "derivada ← TIER6 (cambio MÍNIMO)",
+      "nanobanana": "Sobre «TIER6 · B · el ventilador»: el mismo tablero, mismo encuadre frontal, misma luz, mismas cuatro franjas y mismas letras. EL TABLERO NO SE REDIBUJA NI SE MUEVE. Las tarjetas que ya estaban pegadas quedan donde están, idénticas. Añadir SOLO esto: en la fila de la «C», una tarjeta de cartulina blanca con UN SOLO DIBUJO grande hecho a mano con marcador negro grueso, de trazo simple, que ocupa toda la tarjeta: una oreja de perfil con un audífono enganchado detrás. La tarjeta NO lleva ninguna palabra, ninguna letra ni ningún número: es solo el dibujo. Ninguna palabra nueva en la imagen. no ui. no blur.",
+      "veo": "Cámara totalmente estática, plano fijo del tablero. No se mueve nada y no se pega ni se dibuja nada nuevo: la imagen queda quieta. Sin audio."
+    },
+    {
+      "id": "TIER8",
+      "titulo": "S · el gotero (las gotas)",
+      "para": "c4 [ÍTEM 7 · LAS GOTAS · A LA FILA S] · c4 [EL REMATE] · c4 [CIERRE · OFERTA]",
+      "org": "derivada ← TIER7 (cambio MÍNIMO)",
+      "nanobanana": "Sobre «TIER7 · C · el audífono»: el mismo tablero, mismo encuadre frontal, misma luz, mismas cuatro franjas y mismas letras. EL TABLERO NO SE REDIBUJA NI SE MUEVE. Las tarjetas que ya estaban pegadas quedan donde están, idénticas. Añadir SOLO esto: en la fila de la «S», una tarjeta de cartulina blanca con UN SOLO DIBUJO grande hecho a mano con marcador negro grueso, de trazo simple, que ocupa toda la tarjeta: un gotero con la pipeta inclinada y una gota cayendo debajo. La tarjeta NO lleva ninguna palabra, ninguna letra ni ningún número: es solo el dibujo. Ninguna palabra nueva en la imagen. no ui. no blur.",
+      "veo": "Cámara totalmente estática, plano fijo del tablero. No se mueve nada y no se pega ni se dibuja nada nuevo: la imagen queda quieta. Sin audio."
+    }
+  ],
+  "notas_final": "**Antes de generar el b-roll 3D:** correr `banco.py buscar celula`, `banco.py buscar capilar` y `banco.py buscar audifono` — R38-R41 dejaron 3D de oído sin estrenar en `_EXCLUSIVOS/`; lo nuevo se genera solo si no hay. La toma del gotero NO se genera: está verificada en el banco (`Dropper_inside_mouth_gesture_202608020941`, chequear ledger antes de usar)."
+}

@@ -1,0 +1,439 @@
+{
+ "notas": [
+  "R46 · 100 % frío inconsciente · reparto dictado. Guión educacional directo, sin analogías. Ninguna pieza lleva cartel de contexto.",
+  "⛔ Ninguna escena de noche. El frasco se NOMBRA, no se describe. B-roll: 3D DIGITAL · 3D GOLDEN · PRODUCT · PERSONA-GOTERO."
+ ],
+ "creativos": {
+  "1": {
+   "titulo": "1 · QA-DUALCAST · FONOAUDIÓLOGA 46 · la cabina de audiometría",
+   "genero": "FEMALE",
+   "edad": 46,
+   "imagen": "Fonoaudióloga 46 en la cabina, junto al audiómetro",
+   "prompt": "ugc, iphone shot. Mujer argentina de 46, pelo castaño recogido, guardapolvo celeste, sentada junto al audiómetro en la cabina, con los auriculares en la mesa. torso y mirada a cámara. luz pareja fría. no text, ui, blur.",
+   "vo": {
+    "genero": "hombre",
+    "edad": 55
+   },
+   "nota": "El audiómetro y los auriculares, en cuadro todo el video. La VO es el paciente; el CTA lo cierra ella sola.",
+   "relleno": {
+    "HOOK": "Es así de simple.",
+    "CIERRE · OFERTA": "Vale la pena entenderlo."
+   }
+  },
+  "2": {
+   "titulo": "2 · QA-COMENTARIO · OTORRINO 58 · el consultorio",
+   "genero": "MALE",
+   "edad": 58,
+   "imagen": "Otorrino 58 en el consultorio",
+   "prompt": "ugc, iphone shot. Hombre argentino de 58, canoso corto, guardapolvo blanco sobre camisa celeste, sentado en un consultorio otorrinolaringológico. torso y mirada a cámara. luz pareja y clara. no text, ui, blur.",
+   "comentario": "Captura de comentario de Instagram, fondo blanco, avatar y usuario en gris, texto negro: «escucho como un zumbido de heladera todo el dia y en mi casa no hay ninguna heladera prendida». EXACTO, sin corregir acentos. español. no ui, blur.",
+   "nota": "El comentario le dice «heladera» al ruido: la corrección le contesta a él, no derriba un mito.",
+   "relleno": {
+    "HOOK": "Y conviene saberlo.",
+    "CIERRE · OFERTA": "Vale la pena entenderlo."
+   }
+  },
+  "3": {
+   "titulo": "3 · QA-COMENTARIO · MÉDICA CLÍNICA 52 · la sala de espera",
+   "genero": "FEMALE",
+   "edad": 52,
+   "imagen": "Médica clínica 52 en la sala de espera",
+   "prompt": "ugc, iphone shot. Mujer argentina de 52, pelo oscuro recogido, ambo verde con estetoscopio, en una sala de espera con una lámina anatómica del oído detrás. torso y mirada a cámara. luz pareja. no text, ui, blur.",
+   "comentario": "Captura de comentario de Instagram, fondo blanco, avatar y usuario en gris, texto negro: «a mi el pitido me aparece cuando estoy cansada, sera de eso?». EXACTO, sin corregir acentos. español. no ui, blur.",
+   "nota": "Se le reconoce que el cansancio SÍ lo sube antes de mover el origen. La lámina, en cuadro todo el video.",
+   "senalar": {
+    "DÓNDE ESTÁ EL ORIGEN": "oído"
+   },
+   "relleno": {
+    "HOOK": "Es así de simple.",
+    "CIERRE · OFERTA": "Te lo cuento con calma, que da para más."
+   }
+  },
+  "4": {
+   "titulo": "4 · COMENTARIO · EGC · LA QUE ATIENDE LOS MENSAJES, 34 · la oficina",
+   "genero": "FEMALE",
+   "edad": 34,
+   "imagen": "La que atiende los mensajes, 34, en la oficina de la marca",
+   "prompt": "ugc, iphone shot. Mujer argentina de 34, pelo lacio suelto, buzo liso, sentada en la oficina de la marca con estanterías de cajas del producto detrás. torso y mirada a cámara. luz pareja y clara. no text, ui, blur.",
+   "comentario": "Captura de comentario de Instagram, fondo blanco, avatar y usuario en gris, texto negro: «yo lo escucho en el medio de la cabeza, no en un oido. eso que es?». EXACTO, sin corregir acentos. español. no ui, blur.",
+   "nota": "EGC: la marca da la cara. Frecuencia sin cifras («es de lo que más nos llega»), nunca un número.",
+   "relleno": {
+    "HOOK": "Vale la pena entenderlo.",
+    "CIERRE · OFERTA": "Te lo cuento con calma, que da para más."
+   }
+  },
+  "5": {
+   "titulo": "5 · EGC · PIZARRA · EL DUEÑO, 48 · la oficina",
+   "genero": "MALE",
+   "edad": 48,
+   "nota": "Pizarra CON CARA. Dibujo constante: oído de perfil y las venitas que llegan al sector chico. ROJO el sector que se queda corto · VERDE cuando le vuelve a llegar · negro la estructura, máx. 2 acentos por estado. Marcador CERRADO en una mano, la otra señala.",
+   "imagenes": [
+    [
+     "Pizarra 1 · el oído y la palabra",
+     "madre",
+     "ugc, iphone shot. Hombre de 48 en una pizarra blanca, marcador cerrado abajo, la otra señala. Dibujo en negro: un oído de perfil y el rótulo TINNITUS. sin ROJO ni VERDE todavía. torso y mirada a cámara. no ui, blur."
+    ],
+    [
+     "Pizarra 2 · la red de venitas",
+     "derivada ← Pizarra 1 (cambio MÍNIMO)",
+     "Sobre Pizarra 1: misma pizarra, misma pose. Nada se redibuja. Se agrega adentro del oído una red de venitas en negro hasta un sector chico, y el rótulo literal VENITAS. español. no ui, blur."
+    ],
+    [
+     "Pizarra 3 · el sector que queda corto",
+     "derivada ← Pizarra 2 (cambio MÍNIMO)",
+     "Sobre Pizarra 2: misma pizarra, misma pose. Nada se redibuja. El sector chico del final de la red queda pintado en ROJO, con el rótulo literal SIN CAUDAL al lado. español. no ui, blur."
+    ],
+    [
+     "Pizarra 4 · vuelve a llegarle",
+     "derivada ← Pizarra 3 (cambio MÍNIMO)",
+     "Sobre Pizarra 3: misma pizarra, misma pose. Nada se redibuja y SIN CAUDAL se mantiene. El sector pasa de rojo a VERDE y una flecha VERDE entra por la red hasta él. español. no ui, blur."
+    ],
+    [
+     "Pizarra 5 · el resumen de la clase",
+     "derivada ← Pizarra 4 (cambio TOTAL del contenido)",
+     "LA PIZARRA ES LA MISMA pero EL CONTENIDO CAMBIÓ ENTERO: mismo marco, misma pose, borrada. Un dibujo de conclusión en negro: el oído de perfil con la red VERDE llegando al sector. Rótulo literal: SE TRABAJA. no ui, blur."
+    ],
+    [
+     "Pizarra 6 · el frasco dibujado",
+     "derivada ← Pizarra 5 (cambio MÍNIMO)",
+     "Sobre Pizarra 5: misma pizarra, misma pose. Nada se redibuja. Se agrega a un costado, chiquito, un frasco de gotero dibujado con el mismo trazo, SIN NINGUNA LETRA en la etiqueta. no ui, blur."
+    ]
+   ],
+   "mapa": {
+    "HOOK": 0,
+    "QUÉ ES": 0,
+    "DÓNDE PASA": 1,
+    "QUÉ LE FALTA": 2,
+    "QUÉ LO REVIERTE": 3,
+    "LO QUE ARMAMOS": 4,
+    "CIERRE · OFERTA": 5
+   },
+   "senalar": {
+    "DÓNDE PASA": "oído"
+   },
+   "relleno": {
+    "HOOK": "Te lo cuento con calma, que da para más.",
+    "CIERRE · OFERTA": "Quedate tranquilo, que esto se explica sin vueltas."
+   }
+  },
+  "6": {
+   "titulo": "6 · UNBOXING · MUJER 44 · la mesa de comedor",
+   "genero": "FEMALE",
+   "edad": 44,
+   "imagen": "Mujer 44 en la mesa, con la caja del producto abierta",
+   "prompt": "ugc, iphone shot. Mujer argentina de 44, pelo castaño suelto, en la mesa del comedor con la caja abierta y el frasco de gotero Mentra en la mano. torso y mirada a cámara. luz de día. no text, ui, blur.",
+   "nota": "Oferta visible: el 2º bloque dice para qué sirve, en criollo y sin mecanismo. La caja y el frasco en cuadro desde el frame 0.",
+   "relleno": {
+    "HOOK": "Vale la pena entenderlo.",
+    "CIERRE · OFERTA": "Te lo cuento despacio, porque conviene entenderlo entero."
+   }
+  },
+  "7": {
+   "titulo": "7 · ANIMADO · LA VENITA DEL OÍDO (3D)",
+   "genero": "FEMALE",
+   "edad": 30,
+   "nota": "La venita del oído ES la cosa real: mostrarla es explicar el mecanismo. Habla en `perfect lipsync`; el resto del oído es el escenario. Mono-tema: no enumera activos.",
+   "imagenes": [
+    [
+     "Venita1",
+     "madre",
+     "render 3d pixar. dentro del oído en corte, paredes durazno y la cóclea al fondo. UNA VENITA personificada, con ojos y boca, apoyada en la pared, mirando a cámara. perfect lipsync. no text. no ui. no blur."
+    ],
+    [
+     "Venita2",
+     "derivada ← Venita1 (cambio MÍNIMO)",
+     "Sobre Venita1: mismo oído, misma luz, la venita igual. Nada se redibuja: señala el sector chico del fondo, que se ve encendido en VERDE. perfect lipsync. no text. no ui. no blur."
+    ],
+    [
+     "Venita3",
+     "derivada ← Venita2 (cambio MÍNIMO)",
+     "Sobre Venita2: mismo oído, misma luz, la venita igual. Nada se redibuja: la venita se ve más angosta y el sector del fondo pasa a ROJO. perfect lipsync. no text. no ui. no blur."
+    ],
+    [
+     "Venita4",
+     "derivada ← Venita3 (cambio MÍNIMO)",
+     "Sobre Venita3: mismo oído, misma luz, la venita igual. Nada se redibuja: del sector rojo salen unas ondas chiquitas hacia el conducto. perfect lipsync. no text. no ui. no blur."
+    ],
+    [
+     "Venita5",
+     "derivada ← Venita4 (cambio MÍNIMO)",
+     "Sobre Venita4: mismo oído, misma luz, la venita igual. Nada se redibuja: por la venita vuelve a correr flujo y el rojo del sector empieza a aclarar. perfect lipsync. no text. no ui. no blur."
+    ],
+    [
+     "Venita6",
+     "derivada ← Venita5 (cambio MÍNIMO)",
+     "Sobre Venita5: mismo oído, misma luz, la venita igual. Nada se redibuja: se suma un frasco de gotero Mentra apoyado abajo, sin ninguna letra en la etiqueta. perfect lipsync. no text. no ui. no blur."
+    ],
+    [
+     "Venita7",
+     "derivada ← Venita6 (cambio MÍNIMO)",
+     "Sobre Venita6: mismo oído, misma luz, la venita igual. Nada se redibuja: el sector del fondo está entero en VERDE y la venita queda ancha y tranquila. perfect lipsync. no text. no ui. no blur."
+    ]
+   ],
+   "mapa": {
+    "HOOK": 0,
+    "QUÉ HAGO": 1,
+    "QUÉ ME PASA": 2,
+    "QUÉ HACE ÉL": 3,
+    "QUÉ ME AYUDA": 4,
+    "DE DÓNDE SALEN": 5,
+    "CIERRE · OFERTA": 6
+   },
+   "relleno": {
+    "HOOK": "Quedate un rato más, que esto se entiende mejor con calma.",
+    "CIERRE · OFERTA": "Quedate tranquilo, que esto se explica sin vueltas."
+   }
+  },
+  "8": {
+   "titulo": "8 · QA-COMENTARIO · LA QUE PREPARA LOS PEDIDOS, 37 · la mesada",
+   "genero": "FEMALE",
+   "edad": 37,
+   "imagen": "La que prepara los pedidos, 37, en la mesada",
+   "prompt": "ugc, iphone shot. Mujer argentina de 37, pelo recogido, guardapolvo blanco, de pie en la mesada de un laboratorio chico con frascos de gotero Mentra alineados delante. torso y mirada a cámara. luz pareja y clara. no text, ui, blur.",
+   "comentario": "Captura de comentario de Instagram, fondo blanco, avatar y usuario en gris, texto negro: «yo tengo ese pitido desde que soy chico, nunca supe que era». EXACTO, sin corregir acentos. español. no ui, blur.",
+   "nota": "Frío inconsciente: no se dice «te resignaste» ni «dejaste de preguntar».",
+   "relleno": {
+    "HOOK": "Y da para explicarlo mejor.",
+    "CIERRE · OFERTA": "Y da para explicarlo mejor."
+   }
+  },
+  "9": {
+   "titulo": "9 · PANTALLA DIVIDIDA · HOMBRE 50 · las siete señales",
+   "genero": "MALE",
+   "edad": 50,
+   "imagen": "Hombre 50 en el living, de día",
+   "prompt": "ugc, iphone shot. Hombre argentino de 50, pelo corto entrecano, remera lisa, sentado en el living de una casa. torso y mirada a cámara. luz de día pareja y clara. no text, ui, blur.",
+   "nota": "Split 50/50 en EDICIÓN (SPL9 arriba), se abre a full al terminar el hook; el clip se genera full frame. Enumera SEÑALES, nunca activos: cuatro dichas y el remate agrupa las otras tres.",
+   "escena": {
+    "HOOK": "SPLIT 50/50: arriba el corte 3D del oído (b-roll SPL9), abajo el a-roll. Se abre a full al terminar el bloque."
+   },
+   "relleno": {
+    "HOOK": "Quedate tranquilo, que esto se explica sin vueltas.",
+    "CIERRE · OFERTA": "Quedate tranquilo, que esto se explica sin vueltas."
+   }
+  },
+  "10": {
+   "titulo": "10 · PANTALLA DIVIDIDA · HOMBRE 55 · la edad",
+   "genero": "MALE",
+   "edad": 55,
+   "imagen": "Hombre 55 en el escritorio, de día",
+   "prompt": "ugc, iphone shot. Hombre argentino de 55, canoso, camisa lisa, sentado a un escritorio junto a una ventana. torso y mirada a cámara. luz de día pareja y clara. no text, ui, blur.",
+   "nota": "Igual que el c9, con SPL10. Escena de DÍA, junto a la ventana.",
+   "escena": {
+    "HOOK": "SPLIT 50/50: arriba el corte 3D del oído (b-roll SPL10), abajo el a-roll. Se abre a full al terminar el bloque."
+   },
+   "relleno": {
+    "HOOK": "Te lo cuento con calma, que da para más.",
+    "CIERRE · OFERTA": "Quedate tranquilo, que esto se explica sin vueltas."
+   }
+  }
+ },
+ "broll": [
+  {
+   "id": "AUD1",
+   "titulo": "el oído de un solo lado",
+   "para": "c1 [POR QUÉ DE UN LADO]",
+   "estilo": "3D DIGITAL",
+   "nanobanana": "3d digital, fondo neutro oscuro: una cabeza en corte apoyada con los dos oídos internos a la vista, uno encendido en verde tenue y el otro con un punto rojo latiendo. plano cerrado. nadie en cuadro. no text, ui, blur.",
+   "veo": "Push-in muy lento hacia el oído del punto rojo. Sin audio."
+  },
+  {
+   "id": "VAS1",
+   "titulo": "la red de vasos que alimenta un oído",
+   "para": "c1 [QUÉ LO GENERA]",
+   "estilo": "3D GOLDEN",
+   "nanobanana": "3d cinematográfico, penumbra dorada: un manojo flotando de vasos finísimos que llegan a un sector diminuto del oído interno, en dorado, con partículas brillantes pasando de a poco. plano macro. nadie en cuadro. no text, ui, blur.",
+   "veo": "Órbita lenta alrededor del manojo mientras pasan las partículas. Sin audio."
+  },
+  {
+   "id": "PRO1",
+   "titulo": "el frasco que cierra la pieza",
+   "para": "c1 [QUÉ INDICO]",
+   "estilo": "PRODUCT",
+   "nanobanana": "ugc, iphone shot. Close-up de un frasco de gotero Mentra apoyado en la mesa de una cabina de audiometría, llenando el cuadro, único en foco. nadie en cuadro. luz pareja fría. no text, ui, blur.",
+   "veo": "Push-in muy lento sobre el frasco. Sin audio."
+  },
+  {
+   "id": "SIL2",
+   "titulo": "el ruido que no está en la habitación",
+   "para": "c2 [LA PRUEBA CASERA]",
+   "estilo": "3D DIGITAL",
+   "nanobanana": "3d digital, fondo neutro oscuro: un corte del oído interno flotando, con una onda sonora roja que sale de adentro y se expande, y alrededor el vacío. plano cerrado. nadie en cuadro. no text, ui, blur.",
+   "veo": "Push-in lento hacia el punto del que sale la onda. Sin audio."
+  },
+  {
+   "id": "ONDA2",
+   "titulo": "la onda pareja contra las del ambiente",
+   "para": "c2 [POR QUÉ SUENA ASÍ]",
+   "estilo": "3D DIGITAL",
+   "nanobanana": "3d digital, fondo neutro oscuro: dos ondas sonoras flotando una encima de la otra, la de arriba irregular con picos y valles, la de abajo pareja de punta a punta. plano cerrado. nadie en cuadro. no text, ui, blur.",
+   "veo": "Travelling lateral lento a lo largo de las dos ondas. Sin audio."
+  },
+  {
+   "id": "PRO2",
+   "titulo": "el frasco en el consultorio",
+   "para": "c2 [QUÉ HAY PARA HACER]",
+   "estilo": "PRODUCT",
+   "nanobanana": "ugc, iphone shot. Close-up de un frasco de gotero Mentra apoyado en el escritorio de un consultorio, llenando el cuadro, único en foco. nadie en cuadro. luz pareja y clara. no text, ui, blur.",
+   "veo": "Push-in muy lento sobre el frasco. Sin audio."
+  },
+  {
+   "id": "SEC3",
+   "titulo": "el sector mal irrigado",
+   "para": "c3 [DÓNDE ESTÁ EL ORIGEN]",
+   "estilo": "3D GOLDEN",
+   "nanobanana": "3d cinematográfico, penumbra dorada: un corte del oído interno flotando, en dorado, con una zona diminuta apagada en gris y el resto encendido. plano macro de la zona apagada. nadie en cuadro. no text, ui, blur.",
+   "veo": "Push-in muy lento sobre la zona apagada. Sin audio."
+  },
+  {
+   "id": "FLU3",
+   "titulo": "vuelve a circular",
+   "para": "c3 [QUÉ SÍ AYUDA]",
+   "estilo": "3D GOLDEN",
+   "nanobanana": "3d cinematográfico, penumbra dorada: un vaso diminuto flotando del oído interno en dorado, estrechado en un tramo, que se abre y deja pasar partículas brillantes en fila. plano macro del tramo. nadie en cuadro. no text, ui, blur.",
+   "veo": "Push-in lento sobre el tramo mientras se abre. Sin audio."
+  },
+  {
+   "id": "PRO3",
+   "titulo": "el frasco junto a la lámina",
+   "para": "c3 [QUÉ INDICO]",
+   "estilo": "PRODUCT",
+   "nanobanana": "ugc, iphone shot. Close-up de un frasco de gotero Mentra apoyado en el escritorio de un consultorio, llenando el cuadro, único en foco. nadie en cuadro. luz pareja y clara. no text, ui, blur.",
+   "veo": "Órbita muy lenta alrededor del frasco. Sin audio."
+  },
+  {
+   "id": "MED4",
+   "titulo": "las dos señales que se juntan en el medi",
+   "para": "c4 [POR QUÉ SE SIENTE AHÍ]",
+   "estilo": "3D DIGITAL",
+   "nanobanana": "3d digital, fondo neutro oscuro: una cabeza en corte apoyada, con una línea de señal saliendo de cada oído interno y las dos encontrándose en un punto central que se enciende. plano cerrado. nadie en cuadro. no text, ui, blur.",
+   "veo": "Push-in lento hacia el punto del centro. Sin audio."
+  },
+  {
+   "id": "ZON4",
+   "titulo": "la zona mal irrigada donde arranca",
+   "para": "c4 [DÓNDE NACE]",
+   "estilo": "3D GOLDEN",
+   "nanobanana": "3d cinematográfico, penumbra dorada: un corte del oído interno flotando, en dorado, con una zona diminuta gris de la que sale una señal continua. plano macro de la zona. nadie en cuadro. no text, ui, blur.",
+   "veo": "Órbita lenta alrededor de la zona gris. Sin audio."
+  },
+  {
+   "id": "PRO4",
+   "titulo": "el frasco en la oficina",
+   "para": "c4 [QUÉ MANDAMOS]",
+   "estilo": "PRODUCT",
+   "nanobanana": "ugc, iphone shot. Close-up de un frasco de gotero Mentra apoyado en un escritorio de oficina, llenando el cuadro, único en foco. nadie en cuadro. luz pareja y clara. no text, ui, blur.",
+   "veo": "Push-in muy lento sobre el frasco. Sin audio."
+  },
+  {
+   "id": "PRO5",
+   "titulo": "el frasco que cierra la clase",
+   "para": "c5 [CIERRE · OFERTA]",
+   "estilo": "PRODUCT",
+   "nanobanana": "ugc, iphone shot. Close-up de un frasco de gotero Mentra apoyado en el escritorio de una oficina, llenando el cuadro, único en foco. nadie en cuadro. luz pareja y clara. no text, ui, blur.",
+   "veo": "Push-in muy lento sobre el frasco. Sin audio."
+  },
+  {
+   "id": "TOM6",
+   "titulo": "la toma del gotero",
+   "para": "c6 [QUÉ TRAE]",
+   "estilo": "PERSONA-GOTERO",
+   "nanobanana": "ugc, iphone shot. Mujer de 44 sentada en el comedor, metiendo la pipeta del gotero Mentra bajo la lengua: cabeza derecha, boca apenas abierta, lengua adentro, sin gotas cayendo. Líquido COLOR ROSA. cabeza y hombros. no text, ui, blur.",
+   "veo": "Push-in lento mientras la mano sube la pipeta y la apoya debajo de la lengua, sin soltar gotas. El líquido de la pipeta es de COLOR ROSA. Sin audio."
+  },
+  {
+   "id": "SEC6",
+   "titulo": "adónde van los siete",
+   "para": "c6 [QUÉ HACE ADENTRO]",
+   "estilo": "3D GOLDEN",
+   "nanobanana": "3d cinematográfico, penumbra dorada: siete partículas doradas distintas entre sí flotando en semicírculo, y delante un corte del oído interno con una zona diminuta apagada. plano cerrado. nadie en cuadro. no text, ui, blur.",
+   "veo": "Push-in lento mientras las partículas avanzan hacia la zona apagada. Sin audio."
+  },
+  {
+   "id": "PRO6",
+   "titulo": "el frasco sobre la mesa",
+   "para": "c6 [LA GARANTÍA]",
+   "estilo": "PRODUCT",
+   "nanobanana": "ugc, iphone shot. Close-up de un frasco de gotero Mentra apoyado en una mesa de comedor de madera, llenando el cuadro, único en foco. nadie en cuadro. luz de día pareja. no text, ui, blur.",
+   "veo": "Push-in muy lento sobre el frasco. Sin audio."
+  },
+  {
+   "id": "PRO7",
+   "titulo": "el frasco que cierra el animado",
+   "para": "c7 [DE DÓNDE SALEN]",
+   "estilo": "PRODUCT",
+   "nanobanana": "ugc, iphone shot. Close-up de un frasco de gotero Mentra apoyado en una mesa lisa, llenando el cuadro, único en foco. nadie en cuadro. luz pareja y clara. no text, ui, blur.",
+   "veo": "Push-in muy lento sobre el frasco. Sin audio."
+  },
+  {
+   "id": "SEN8",
+   "titulo": "la señal que empieza y no para",
+   "para": "c8 [POR QUÉ APARECE]",
+   "estilo": "3D DIGITAL",
+   "nanobanana": "3d digital, fondo neutro oscuro: un corte del oído interno flotando, con una parte chiquita en rojo de la que sale una línea de señal continua hacia el borde. plano cerrado. nadie en cuadro. no text, ui, blur.",
+   "veo": "Travelling lateral lento siguiendo la línea de señal. Sin audio."
+  },
+  {
+   "id": "PRO8",
+   "titulo": "los frascos de la mesada",
+   "para": "c8 [LO QUE PREPARO]",
+   "estilo": "PRODUCT",
+   "nanobanana": "ugc, iphone shot. Close-up de un frasco de gotero Mentra apoyado en una mesada de acero, llenando el cuadro, único en foco. nadie en cuadro. luz pareja y clara. no text, ui, blur.",
+   "veo": "Órbita muy lenta alrededor del frasco. Sin audio."
+  },
+  {
+   "id": "SPL9",
+   "titulo": "el oído del split",
+   "para": "c9 [HOOK]",
+   "estilo": "3D DIGITAL",
+   "nanobanana": "3d digital, fondo neutro oscuro: un corte completo del oído flotando en el centro, con la zona del oído interno marcada en rojo y el resto en gris tenue. plano cerrado. nadie en cuadro. no text, ui, blur.",
+   "veo": "Órbita muy lenta alrededor del oído. Sin audio.",
+   "nota": "Va en la MITAD DE ARRIBA del split, durante todo el hook. Es el canal visual de la pieza."
+  },
+  {
+   "id": "AUD9",
+   "titulo": "la audiometría que da bien",
+   "para": "c9 [SEÑAL CUATRO]",
+   "estilo": "3D DIGITAL",
+   "nanobanana": "3d digital, fondo neutro oscuro: una curva de audiometría trazada plana y pareja de punta a punta, sin picos ni caídas, flotando. plano cerrado. nadie en cuadro. no text, ui, blur.",
+   "veo": "Travelling lateral lento a lo largo de la curva. Sin audio."
+  },
+  {
+   "id": "PRO9",
+   "titulo": "el frasco del cierre",
+   "para": "c9 [QUÉ SE HACE]",
+   "estilo": "PRODUCT",
+   "nanobanana": "ugc, iphone shot. Close-up de un frasco de gotero Mentra apoyado en una mesa baja de living, llenando el cuadro, único en foco. nadie en cuadro. luz de día pareja. no text, ui, blur.",
+   "veo": "Push-in muy lento sobre el frasco. Sin audio."
+  },
+  {
+   "id": "SPL10",
+   "titulo": "el oído del split",
+   "para": "c10 [HOOK]",
+   "estilo": "3D GOLDEN",
+   "nanobanana": "3d cinematográfico, penumbra dorada: un corte completo del oído apoyado, en dorado, con la zona del oído interno encendida y el resto en sombra. plano cerrado. nadie en cuadro. no text, ui, blur.",
+   "veo": "Órbita muy lenta alrededor del oído. Sin audio.",
+   "nota": "Va en la MITAD DE ARRIBA del split, durante todo el hook. Es el canal visual de la pieza."
+  },
+  {
+   "id": "VAS10",
+   "titulo": "los vasos que se angostan con los años",
+   "para": "c10 [POR QUÉ CON LOS AÑOS]",
+   "estilo": "3D GOLDEN",
+   "nanobanana": "3d cinematográfico, penumbra dorada: un manojo flotando de vasos finísimos del oído interno en dorado, que se van angostando hasta dejar pasar muy pocas partículas. plano macro. nadie en cuadro. no text, ui, blur.",
+   "veo": "Push-in muy lento mientras los vasos se angostan. Sin audio."
+  },
+  {
+   "id": "PRO10",
+   "titulo": "el frasco en el escritorio",
+   "para": "c10 [LO QUE TOMO]",
+   "estilo": "PRODUCT",
+   "nanobanana": "ugc, iphone shot. Close-up de un frasco de gotero Mentra apoyado en un escritorio de madera junto a una ventana, llenando el cuadro, único en foco. nadie en cuadro. luz de día pareja. no text, ui, blur.",
+   "veo": "Push-in muy lento sobre el frasco. Sin audio."
+  }
+ ],
+ "notas_final": [
+  "**PANTALLA DIVIDIDA (c9, c10):** el split 50/50 se compone en EDICIÓN sobre el hook —SPL9/SPL10 arriba— y se abre a full al terminar. El clip se genera full frame. Ref: `Downloads/video - 1787163847573.mp4`.",
+  "**Comentario (c2, c3, c4, c8):** la captura va con `pegar_comentario.py` sobre el hook · `--desde/--hasta` para la ventana · `--lateral` si pisa el prop."
+ ]
+}

@@ -1,0 +1,175 @@
+{
+  "notas": [
+    "Doc de bloques de **R75** — RÉPLICAS de 6 winners de OTRAS marcas (`t8`–`t13`: LIPO, Tierra Fértil, Humedex) con el TEXTO DEL CLIENTE verbatim (`MENTRA_RENOVADA_H19.docx`). Parte 2 de 2: la parte 1 (t1–t7) es R74.",
+    "De la referencia se copia la FORMA (orden de planos, estilo, encuadre, toma, ritmo, cortes, carteles, música); el contenido de cada plano es lo que dice NUESTRO guión ahí. El producto de la ref pasa a **frasco de gotero Mentra**; la pipeta nunca entra a la boca (3D sublingual). Toda escena de NOCHE pasa a DÍA.",
+    "**Piezas 3-6 son VOZ EN OFF sobre b-roll:** la voz se genera igual en bloques de 10 s con un avatar (c3 y c4: el dueño, imagen «Deposito»; c5 y c6: imagen «Locutor»); en edición se usa su AUDIO y en cuadro va el b-roll (como R72 c1).",
+    "Marcadores del docx (Leandro 07-10): `«___»` queda literal en el audioline — **completalo al generar** (c3 DOLOR 1/3: años y pedidos por día · c2 OFERTA 2/2: el código del cupón)."
+  ],
+  "broll_files": [
+    "_raw/broll-c1.json",
+    "_raw/broll-c2.json",
+    "_raw/broll-c3.json",
+    "_raw/broll-c4.json",
+    "_raw/broll-c5.json",
+    "_raw/broll-c6.json"
+  ],
+  "broll": [],
+  "creativos": {
+    "1": {
+      "titulo": "1 · de t8 (LIPO) — Médico responde: «¿Cuánto tiempo tengo que tomarlo?» (talking-head)",
+      "generacion": "silencio",
+      "clip_s": 10,
+      "genero": "MALE",
+      "edad": 40,
+      "imagenes": [
+        [
+          "Consultorio",
+          "madre",
+          "ugc, iphone shot. Médico argentino 40 años, barba corta canosa, bata blanca sobre ambo negro, estetoscopio, sentado tras un escritorio de madera, ventana atrás; de frente, mira a cámara, sonriente. Luz de día. Plano medio. no text."
+        ],
+        [
+          "ConsultorioFrasco",
+          "derivada",
+          "Sobre «Consultorio»: frasco de gotero Mentra en la mano izquierda, a la altura del pecho."
+        ]
+      ],
+      "mapa": {
+        "HOOK": 0,
+        "DOLOR": 0,
+        "SEMILLA DE CONSECUENCIA": 0,
+        "SEMILLA DE CONSECUENCIA + PRODUCTO": 0,
+        "PRODUCTO 1/6": 0,
+        "PRODUCTO 2/6": 0,
+        "PRODUCTO 3/6": 0,
+        "PRODUCTO 4/6": 0,
+        "PRODUCTO 5/6": 0,
+        "PRODUCTO 6/6": 0,
+        "PRUEBA SOCIAL + OFERTA": 0,
+        "OFERTA": 1
+      },
+      "objeto_en_mano": true,
+      "_objeto_en_mano": "t8: el médico sostiene el producto desde el plano 15 (61,97 s, «… 30 días de garantía») hasta el final → derivada con el frasco desde OFERTA 1/3 (sin «no text»).",
+      "winner": "t8",
+      "nota": "Referencia `t8` (73 s): **el médico HABLA a cámara sentado a su escritorio** (planos 1, 2, 3, 5, 6, 8, 12, 13, 15, 17 = nuestro a-roll; desde el 15, con el frasco). B-rolls en pantalla completa de 2-4 s: c1-P04 (3D del oído) · P07/P07b · P09/P09b/P09c · P10 (otra mujer con el frasco) · P11 · P14 (mano con el frasco en la cocina); los planos 7 y 11 pueden ser recuadro: medir con `caja_sobre_aroll.py` al editar. **Card del comentario** 0-5,0 s (caja blanca redondeada, casi todo el ancho, y 61-77 %, sin tapar cara ni subtítulo) con el comentario del cliente [EJEMPLO – reemplazar por comentario real]. Cortes SECOS. Subtítulo = el ESTÁNDAR de la casa. Música de su referencia. Endcard (plano 16, 63,9-67,6 s) = RECICLADA.",
+      "relleno": {
+        "HOOK": "Eso es lo que quiero que entiendas.",
+        "DOLOR": "Esto lo tendría que saber todo el mundo. Así es.",
+        "SEMILLA DE CONSECUENCIA": "Es una de esas cosas que conviene saber. Y esto le pasa a muchísima gente.",
+        "SEMILLA DE CONSECUENCIA + PRODUCTO": "Y te lo digo con conocimiento de causa. Es algo que casi nadie te explica.",
+        "PRODUCTO 1/6": "Lo repito porque importa mucho.",
+        "PRODUCTO 2/6": "Es más común de lo que parece.",
+        "PRODUCTO 3/6": "Lo digo con total tranquilidad. No lo tomes a la ligera.",
+        "PRODUCTO 4/6": "Y nadie te lo dice así de claro. Esto conviene tenerlo claro. Posta.",
+        "PRODUCTO 5/6": "Es algo que se repite muchísimo. Mirá lo que te estoy diciendo. Tal cual.",
+        "PRODUCTO 6/6": "Ojo con esto.",
+        "PRUEBA SOCIAL + OFERTA": "Es importante que lo sepas. De verdad.",
+        "OFERTA": "Así de simple."
+      }
+    },
+    "2": {
+      "titulo": "2 · de t9 (LIPO) — «¿Y si lo pido y no me baja?» (talking-head, objeción + garantía)",
+      "generacion": "silencio",
+      "clip_s": 10,
+      "genero": "FEMALE",
+      "edad": 48,
+      "imagen": "ComedorFrasco",
+      "prompt": "ugc, iphone selfie shot. Mujer argentina 48 años, pelo castaño con canas, remera verde azulada, sentada a la mesa del comedor; frasco de gotero Mentra en mano izquierda; de frente, mira a cámara, sonriente. Luz de día. Plano cercano.",
+      "selfie": [
+        "ComedorFrasco"
+      ],
+      "objeto_en_mano": true,
+      "_objeto_en_mano": "t9: la mujer sostiene el producto desde el plano 1 y durante todo el a-roll → frasco de gotero Mentra en la mano izquierda en la imagen madre (sin «no text»).",
+      "winner": "t9",
+      "nota": "Referencia `t9` (46 s): **la mujer HABLA a cámara en selfie, sentada a la mesa del comedor, con el frasco en la mano** (planos 1, 2, 7, 10, 11, 12 = nuestro a-roll). B-rolls: c2-P03 (otra mujer en la puerta de la cocina, preocupada) · c2-P04/P04b (ella misma en otro rincón del living, = MISMA MUJER DEL A-ROLL) · c2-P05, P06, P08, P09 (manos). Sellos y carteles en edición como la ref (23,3-26,8 s caja verde y caja amarilla; 30,3 y 43,3 s blanco sin caja) con texto del cliente. Cortes SECOS. Subtítulo = el ESTÁNDAR de la casa. Música de su referencia. Sin endcard (la ref cierra con el a-roll).",
+      "relleno": {
+        "DOLOR": "Así es.",
+        "DOLOR + SEMILLA DE CONSECUENCIA": "Esto lo tendría que saber todo el mundo. Así de simple.",
+        "PRODUCTO 1/2": "Te lo digo en serio.",
+        "PRODUCTO 2/2": "Es una de esas cosas que conviene saber. De verdad.",
+        "PRODUCTO + PRUEBA SOCIAL + OFERTA": "Y te lo digo con conocimiento de causa. Clarísimo.",
+        "OFERTA 1/2": "Es algo que casi nadie te explica. Eso es lo que quiero que entiendas. Te lo cuento tal cual es.",
+        "OFERTA 2/2": "Y esto le pasa a muchísima gente. Posta."
+      }
+    },
+    "3": {
+      "titulo": "3 · de t10 (Tierra Fértil) — POV dueño: «8 de la noche, este es el último que sale hoy» (VO sobre b-roll)",
+      "generacion": "silencio",
+      "clip_s": 10,
+      "genero": "MALE",
+      "edad": 45,
+      "imagen": "Deposito",
+      "prompt": "ugc, iphone shot. Hombre argentino 45 años, barba corta, buzo azul oscuro, de pie en un depósito con cajas de envío apiladas; de frente, mira a cámara, tranquilo. Luz de día. Plano medio. no text.",
+      "winner": "t10",
+      "nota": "Referencia `t10` (51 s): **VOZ EN OFF del dueño sobre POV de sus manos en el depósito** (nadie habla en cuadro). La voz sale de estos bloques (avatar «Deposito»); en edición va SÓLO su audio sobre los clips c3-P… (el dueño puede asomar en algún b-roll: = MISMO HOMBRE). Cortes de la ref. Subtítulo = el ESTÁNDAR de la casa. Música de su referencia (parcial). ⚠ `«___»` del DOLOR 1/3 (años · pedidos por día): completarlo al generar.",
+      "relleno": {
+        "HOOK": "Esto lo tendría que saber todo el mundo. Así es.",
+        "DOLOR 1/2": "Es una de esas cosas que conviene saber. Posta.",
+        "DOLOR + SEMILLA DE CONSECUENCIA": "Pensalo un segundo.",
+        "PRODUCTO": "Es así.",
+        "PRODUCTO + PRUEBA SOCIAL": "Y te lo digo con conocimiento de causa. Te juro.",
+        "OFERTA 1/2": "Es algo que casi nadie te explica. No lo tomes a la ligera.",
+        "OFERTA 2/2": "Es importante que lo sepas."
+      }
+    },
+    "4": {
+      "titulo": "4 · de t11 (Tierra Fértil) — POV: «Despachamos más rápido de lo que fabricamos» (VO sobre b-roll)",
+      "generacion": "silencio",
+      "clip_s": 10,
+      "genero": "MALE",
+      "edad": 45,
+      "imagen": "Deposito",
+      "prompt": "ugc, iphone shot. Hombre argentino 45 años, barba corta, buzo azul oscuro, de pie en un depósito con cajas de envío apiladas; de frente, mira a cámara, tranquilo. Luz de día. Plano medio. no text.",
+      "winner": "t11",
+      "nota": "Referencia `t11` (51 s): **VOZ EN OFF del mismo dueño (imagen «Deposito», la de c3) sobre POV de la producción**: mesa de envasado, frascos, cajas; pantallas DIVIDIDAS arriba-abajo en los planos 7-10 y 12 (arriba el POV/el dueño, abajo un render 3d). En edición va SÓLO su audio sobre los clips c4-P…. Sin música (la ref no tiene). Subtítulo = el ESTÁNDAR de la casa, en la costura del split. Sin endcard (la ref cierra con el producto).",
+      "relleno": {
+        "DOLOR 1/2": "Esto lo tendría que saber todo el mundo. Así es.",
+        "DOLOR 2/2": "Así de simple.",
+        "DOLOR + SEMILLA DE CONSECUENCIA + PRODUCTO": "Es una de esas cosas que conviene saber. Es así, de verdad.",
+        "PRODUCTO": "Quedate con esto.",
+        "PRODUCTO + PRUEBA SOCIAL": "Y te lo digo con conocimiento de causa. Es importante que lo sepas.",
+        "OFERTA 1/2": "Es algo que casi nadie te explica. Posta.",
+        "OFERTA 2/2": "Por eso te lo quiero contar."
+      }
+    },
+    "5": {
+      "titulo": "5 · de t12 (Humedex) — «El ginkgo y la melisa en un solo gotero» (VO sobre b-roll)",
+      "generacion": "silencio",
+      "clip_s": 10,
+      "genero": "MALE",
+      "edad": 45,
+      "imagen": "Locutor",
+      "prompt": "ugc, iphone shot. Hombre argentino 45 años, pelo corto oscuro, camisa celeste, sentado en un living luminoso; de frente, mira a cámara, tranquilo. Luz de día. Plano medio a la altura de los ojos. no text.",
+      "winner": "t12",
+      "nota": "Referencia `t12` (29 s): **VOZ EN OFF masculina sobre 12 b-rolls** (nadie habla en cuadro). La voz sale de estos bloques (avatar «Locutor»); en edición va SÓLO su audio sobre los clips c5-P…. El plano 4 de la ref es una placa (producto chico sobre el grande): se arma en edición con el clip del frasco. Subtítulo = el ESTÁNDAR de la casa. Música de su referencia. Sin endcard (la ref cierra con un b-roll).",
+      "relleno": {
+        "HOOK": "Esto lo tendría que saber todo el mundo. Es una de esas cosas que conviene saber. Te juro.",
+        "HOOK + DOLOR": "Y te lo digo con conocimiento de causa. Pensalo un segundo.",
+        "SEMILLA DE CONSECUENCIA + PRODUCTO": "Es algo que casi nadie te explica. Es así, de verdad.",
+        "PRODUCTO": "Escuchá bien lo que te digo.",
+        "PRODUCTO + PRUEBA SOCIAL + OFERTA": "Te lo cuento tal cual es.",
+        "OFERTA": "Eso es lo que quiero que entiendas. De verdad."
+      }
+    },
+    "6": {
+      "titulo": "6 · de t13 (Humedex) — «Dos frascos llegan a tu casa, uno solo se cobra» (VO sobre b-roll + placas, promo 2x1)",
+      "generacion": "silencio",
+      "clip_s": 10,
+      "genero": "MALE",
+      "edad": 45,
+      "imagen": "Locutor",
+      "prompt": "ugc, iphone shot. Hombre argentino 45 años, pelo corto oscuro, camisa celeste, sentado en un living luminoso; de frente, mira a cámara, tranquilo. Luz de día. Plano medio a la altura de los ojos. no text.",
+      "winner": "t13",
+      "nota": "Referencia `t13` (29 s): **VOZ EN OFF masculina (imagen «Locutor», la de c5) sobre b-rolls + placas de producto** de la promo 2x1. En edición va SÓLO su audio sobre los clips c6-P…; los textos de las placas («LLEGAN», «PROMO 2x1»…) son carteles de EDICIÓN con el estilo de la ref, sobre fondos generados sin texto. 3 transiciones de LUZ como la ref. Endcard = RECICLADA (`R68/ad7/animar_endcard_*.mp4`). Subtítulo = el ESTÁNDAR de la casa. Música de su referencia.",
+      "relleno": {
+        "HOOK + DOLOR": "Clarísimo.",
+        "PRODUCTO": "Esto lo tendría que saber todo el mundo.",
+        "PRODUCTO + PRUEBA SOCIAL + OFERTA": "Es una de esas cosas que conviene saber.",
+        "OFERTA": "Y te lo digo con conocimiento de causa. Así es."
+      }
+    }
+  },
+  "notas_final": [
+    "**Qué se genera:** c1 14 bloques (médico) · c2 10 bloques (mujer con el frasco) · c3 9 y c4 9 bloques (el dueño, MISMA imagen «Deposito»: sólo la voz) · c5 7 y c6 6 bloques (MISMA imagen «Locutor»: sólo la voz) + el b-roll de cada pieza (VIDEO). Endcard: siempre RECICLADA (no se genera).",
+    "**Edición:** música de su referencia salvo c4 (la ref no tiene). Subtítulo = el ESTÁNDAR de la casa en todas."
+  ]
+}

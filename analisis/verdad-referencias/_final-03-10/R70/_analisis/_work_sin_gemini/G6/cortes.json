@@ -1,0 +1,90 @@
+{
+ "fps": 30.0,
+ "detector": "limites_plano",
+ "cortes": [
+  2.57,
+  5.73,
+  9.17
+ ],
+ "limites": [
+  {
+   "t": 2.57,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 5.5,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ]
+  },
+  {
+   "t": 5.73,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 5.5,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ]
+  },
+  {
+   "t": 9.17,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 5.5,
+   "fuentes": [
+    "ecr6",
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ]
+  }
+ ],
+ "parcial_parte": true,
+ "transiciones": [],
+ "cortes_falsos_scene": [],
+ "planos": [
+  {
+   "t0": 0.0,
+   "t1": 2.57
+  },
+  {
+   "t0": 2.57,
+   "t1": 5.73
+  },
+  {
+   "t0": 5.73,
+   "t1": 9.17
+  },
+  {
+   "t0": 9.17,
+   "t1": 16.878027
+  }
+ ],
+ "_seg": {
+  "t_dec": 0.5,
+  "t_tv": 0.2,
+  "t_gem": 0.2,
+  "t_ecr": 0.2,
+  "t_par": 0.0,
+  "t_tn": 2.9,
+  "total": 4.0
+ }
+}

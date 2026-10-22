@@ -1,0 +1,347 @@
+{
+ "fps": 30.0,
+ "detector": "limites_plano",
+ "cortes": [
+  0.47,
+  2.43,
+  4.57,
+  5.13,
+  6.47,
+  7.13,
+  9.03,
+  11.57,
+  14.1,
+  15.53,
+  16.97,
+  23.4,
+  25.67,
+  35.93,
+  38.57
+ ],
+ "limites": [
+  {
+   "t": 0.47,
+   "tipo": "parcial",
+   "confianza": 0.94,
+   "puntos": 3.75,
+   "fuentes": [
+    "gem3",
+    "imp",
+    "tn_s",
+    "tv"
+   ]
+  },
+  {
+   "t": 2.43,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 5.5,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ]
+  },
+  {
+   "t": 4.57,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 5.5,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ]
+  },
+  {
+   "t": 5.13,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 5.5,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ]
+  },
+  {
+   "t": 6.47,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 5.5,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ]
+  },
+  {
+   "t": 7.13,
+   "tipo": "parcial",
+   "confianza": 0.5,
+   "puntos": 2.0,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "tv"
+   ]
+  },
+  {
+   "t": 9.03,
+   "tipo": "parcial",
+   "confianza": 0.94,
+   "puntos": 3.75,
+   "fuentes": [
+    "gem10",
+    "gem3",
+    "gem6",
+    "imp",
+    "tn_s",
+    "tv"
+   ]
+  },
+  {
+   "t": 11.57,
+   "tipo": "parcial",
+   "confianza": 0.88,
+   "puntos": 3.5,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "tn_s",
+    "tv"
+   ]
+  },
+  {
+   "t": 14.1,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 5.5,
+   "fuentes": [
+    "ecr6",
+    "gem16",
+    "imp",
+    "par",
+    "tn_s",
+    "trans",
+    "tv"
+   ]
+  },
+  {
+   "t": 15.53,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 5.5,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ]
+  },
+  {
+   "t": 16.97,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 5.5,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ]
+  },
+  {
+   "t": 23.4,
+   "tipo": "parcial",
+   "confianza": 1.0,
+   "puntos": 5.5,
+   "fuentes": [
+    "ecr6",
+    "gem10",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ]
+  },
+  {
+   "t": 25.67,
+   "tipo": "parcial",
+   "confianza": 1.0,
+   "puntos": 4.0,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "tn_s",
+    "tv"
+   ]
+  },
+  {
+   "t": 35.93,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 5.5,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ]
+  },
+  {
+   "t": 38.57,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 5.5,
+   "fuentes": [
+    "ecr6",
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ]
+  }
+ ],
+ "parcial_parte": true,
+ "transiciones": [
+  {
+   "t": 14.1,
+   "tipo": "luz",
+   "dur": 0.1
+  },
+  {
+   "t": 23.4,
+   "tipo": "zoom",
+   "dur": 0.4
+  }
+ ],
+ "cortes_falsos_scene": [
+  [
+   14.23,
+   14.3
+  ]
+ ],
+ "planos": [
+  {
+   "t0": 0.0,
+   "t1": 0.47
+  },
+  {
+   "t0": 0.47,
+   "t1": 2.43
+  },
+  {
+   "t0": 2.43,
+   "t1": 4.57
+  },
+  {
+   "t0": 4.57,
+   "t1": 5.13
+  },
+  {
+   "t0": 5.13,
+   "t1": 6.47
+  },
+  {
+   "t0": 6.47,
+   "t1": 7.13
+  },
+  {
+   "t0": 7.13,
+   "t1": 9.03
+  },
+  {
+   "t0": 9.03,
+   "t1": 11.57
+  },
+  {
+   "t0": 11.57,
+   "t1": 14.1
+  },
+  {
+   "t0": 14.1,
+   "t1": 15.53
+  },
+  {
+   "t0": 15.53,
+   "t1": 16.97
+  },
+  {
+   "t0": 16.97,
+   "t1": 23.4
+  },
+  {
+   "t0": 23.4,
+   "t1": 25.67
+  },
+  {
+   "t0": 25.67,
+   "t1": 35.93
+  },
+  {
+   "t0": 35.93,
+   "t1": 38.57
+  },
+  {
+   "t0": 38.57,
+   "t1": 301.392132
+  }
+ ],
+ "_seg": {
+  "t_dec": 7.8,
+  "t_tv": 2.8,
+  "t_gem": 3.7,
+  "t_ecr": 5.0,
+  "t_par": 0.7,
+  "t_tn": 46.4,
+  "total": 67.8
+ }
+}

@@ -1,0 +1,8 @@
+{"fecha": "19-10", "quien": "Leandro",
+ "cita": "la card hazla tu si no hay nada ya generado",
+ "reglas_archivo": "reglas/FOUNDER-GRABACION-REAL.md",
+ "reglas_seccion": "## Interactivos (cards, sticker, chat, íconos)",
+ "reglas_texto": "(19-10, Leandro: «la card hazla tu si no hay nada ya generado») CARD DE COMENTARIO: primero se busca una imagen REAL en `Downloads/comments/` que diga lo que el hook necesita; si NINGUNA encaja, la card la ARMA Claude (`card_comentario.py`, mismo look que las reales, texto corto en voz de seguidor) — ya no se le pide a Leandro que la genere. Pisa el «si falta, texto para que Leandro lo genere» del 13-10. Se anota en el informe qué card es armada.",
+ "skills": ["edicion-aroll"],
+ "skill_texto": "Card de comentario: real de `Downloads/comments/` si encaja; si no hay, la arma Claude con `card_comentario.py` (Leandro 19-10).",
+ "recordatorio": "(19-10) Card de comentario: real de `Downloads/comments/` primero; si ninguna encaja, la ARMA Claude (`card_comentario.py`), no se le pide a Leandro → reglas/FOUNDER-GRABACION-REAL.md § Interactivos."}

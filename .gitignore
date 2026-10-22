@@ -1,0 +1,82 @@
+# Respaldo del sistema (22-10): sólo código, reglas, guiones y análisis en texto. Nada pesado ni secreto.
+# entornos y dependencias
+.venv*/
+**/.venv/
+venv/
+node_modules/
+__pycache__/
+*.pyc
+*egg-info/
+# caches
+**/_cache/
+**/_cache-*/
+.cache/
+analisis/_cache-referencias/
+# terceros con su propio git / binarios
+hyperframes/
+video-use/
+tools/
+modelos/
+# material (videos, música, crudos, renders)
+MUSIC/
+SONIDOS/
+Downloads/
+FINAL/
+FOUNDER/
+FOUNDER-*/
+_backups/
+_backup-motor/
+referencias/
+MENTRALABS B-ROLL/
+broll-style-ref/
+videos/
+ct_*/
+remotion/out/
+remotion/public/
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.webm
+*.mkv
+*.flac
+*.ogg
+*.onnx
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.bin
+*.gguf
+*.npy
+*.npz
+*.pkl
+*.caffemodel
+*.zip
+*.7z
+*.rar
+*.dll
+*.exe
+*.lib
+*.psd
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+# varios
+*.log
+*.task
+*.bak*
+# secretos (nunca)
+.env
+.env.*
+!.env.example
+*.pem
+*cookies*
+.gemini_key*
+.claude/settings.local.json
+.claude/scheduled_tasks.lock

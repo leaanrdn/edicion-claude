@@ -1,0 +1,170 @@
+[
+ {
+  "id": "B4-texto-00",
+  "tipo": "texto",
+  "verdad": "Dormí mejor desde la primera semana",
+  "pred": "Dormi mejor desde la primera semana",
+  "s": 0.458
+ },
+ {
+  "id": "B4-texto-01",
+  "tipo": "texto",
+  "verdad": "3 CAUSAS DEL ZUMBIDO",
+  "pred": "3CAUSASDEL ZUMBIDO",
+  "s": 0.301
+ },
+ {
+  "id": "B4-texto-02",
+  "tipo": "texto",
+  "verdad": "¿Y si a mí no me funciona?",
+  "pred": "Y si a mi no me funciona?",
+  "s": 0.331
+ },
+ {
+  "id": "B4-texto-03",
+  "tipo": "texto",
+  "verdad": "ENVÍO GRATIS",
+  "pred": "ENViO GRATIS",
+  "s": 0.283
+ },
+ {
+  "id": "B4-texto-04",
+  "tipo": "texto",
+  "verdad": "30 días de garantía",
+  "pred": "30 dias de garantia",
+  "s": 0.185
+ },
+ {
+  "id": "B4-texto-05",
+  "tipo": "texto",
+  "verdad": "Mentra Labs",
+  "pred": "Mentra Labs",
+  "s": 0.27
+ },
+ {
+  "id": "B4-texto-06",
+  "tipo": "texto",
+  "verdad": "El pitido bajó un 40 %",
+  "pred": "El pitido bajo un 40 %",
+  "s": 0.292
+ },
+ {
+  "id": "B4-texto-07",
+  "tipo": "texto",
+  "verdad": "Pedilo hoy con descuento",
+  "pred": "Pedilo hoy con descuento",
+  "s": 0.284
+ },
+ {
+  "id": "B4-texto-08",
+  "tipo": "texto",
+  "verdad": "Ginkgo biloba + melisa",
+  "pred": "Ginkgo biloba + melisa",
+  "s": 0.258
+ },
+ {
+  "id": "B4-texto-09",
+  "tipo": "texto",
+  "verdad": "No es magia, es constancia",
+  "pred": "No es magia, es constancia",
+  "s": 0.263
+ },
+ {
+  "id": "B4-texto-10",
+  "tipo": "texto",
+  "verdad": "Tinnitus: lo que nadie te dice",
+  "pred": "Tinnitus: lo que nadie te dice",
+  "s": 0.19
+ },
+ {
+  "id": "B4-texto-11",
+  "tipo": "texto",
+  "verdad": "Probalo 90 días sin riesgo",
+  "pred": "Probalo 90 dias sin riesgo",
+  "s": 0.258
+ },
+ {
+  "id": "B4-texto-12",
+  "tipo": "texto",
+  "verdad": "Volví a dormir de corrido",
+  "pred": "Volvi a dormir de corrido",
+  "s": 0.272
+ },
+ {
+  "id": "B4-texto-13",
+  "tipo": "texto",
+  "verdad": "Cuántos meses tarda en bajar",
+  "pred": "Cuantos meses tarda en bajar",
+  "s": 0.279
+ },
+ {
+  "id": "B4-texto-14",
+  "tipo": "texto",
+  "verdad": "Los 5 hábitos que lo empeoran",
+  "pred": "Los 5 habitos l nb empeoran",
+  "s": 0.272
+ },
+ {
+  "id": "B4-texto-15",
+  "tipo": "texto",
+  "verdad": "Link en la descripción",
+  "pred": "Link en la descripcion",
+  "s": 0.19
+ },
+ {
+  "id": "B4-emoji-00",
+  "tipo": "texto_emoji",
+  "verdad": "Mirá abajo",
+  "pred": "Mira abajo",
+  "s": 0.185
+ },
+ {
+  "id": "B4-emoji-01",
+  "tipo": "texto_emoji",
+  "verdad": "Esto sí funciona",
+  "pred": "Esto si funciona",
+  "s": 0.238
+ },
+ {
+  "id": "B4-emoji-02",
+  "tipo": "texto_emoji",
+  "verdad": "Cuidado con esto",
+  "pred": "Cuidadqcon esto X",
+  "s": 0.243
+ },
+ {
+  "id": "B4-emoji-03",
+  "tipo": "texto_emoji",
+  "verdad": "Ojo con eso",
+  "pred": "Ojo con eso",
+  "s": 0.168
+ },
+ {
+  "id": "B4-emoji-04",
+  "tipo": "texto_emoji",
+  "verdad": "Tocá acá",
+  "pred": "Toca aca",
+  "s": 0.144
+ },
+ {
+  "id": "B4-emoji-05",
+  "tipo": "texto_emoji",
+  "verdad": "Lo que escuchás",
+  "pred": "Lo que escuchas",
+  "s": 0.243
+ },
+ {
+  "id": "B4-emoji-06",
+  "tipo": "texto_emoji",
+  "verdad": "Una gota por día",
+  "pred": "Una gota por dia",
+  "s": 0.181
+ },
+ {
+  "id": "B4-emoji-07",
+  "tipo": "texto_emoji",
+  "verdad": "Sin vueltas",
+  "pred": "Sin vueltas",
+  "s": 0.153
+ }
+]

@@ -1,0 +1,40 @@
+{
+ "clasif": [
+  {
+   "t0": 0.0,
+   "t1": 4.3,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "",
+   "_hablando": false,
+   "_combo": 0.6866756826639175
+  },
+  {
+   "t0": 4.3,
+   "t1": 13.67,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "",
+   "_hablando": true,
+   "_combo": 1.4592358469963074
+  },
+  {
+   "t0": 13.67,
+   "t1": 25.887392,
+   "quien": "placa",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "_razon": "sin persona + 7 lineas de texto fijas en 5 bandas",
+   "_hablando": false,
+   "_combo": null
+  }
+ ],
+ "n_planos": 3,
+ "boca_contra": "voz_aislada",
+ "placas_unidas": []
+}

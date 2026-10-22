@@ -1,0 +1,197 @@
+{
+ "filas": [
+  {
+   "ref": "R68-jj2",
+   "i": 0,
+   "t": 0.67,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "pA": [
+    null,
+    0.0224,
+    0.0224,
+    0.0146,
+    0.0164,
+    0.0081,
+    0.0121,
+    null
+   ],
+   "s": 163.01
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 1,
+   "t": 13.77,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "pA": [
+    null,
+    0.0026,
+    0.0014,
+    0.0007,
+    0.0002,
+    0.0012,
+    0.0002,
+    null
+   ],
+   "s": 113.89
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 2,
+   "t": 18.67,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "pA": [
+    null,
+    0.0018,
+    0.0013,
+    0.0021,
+    0.0011,
+    0.0025,
+    0.0031,
+    null
+   ],
+   "s": 150.09
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 3,
+   "t": 22.1,
+   "origen": "umbral_bajo",
+   "verdad": "disolvencia",
+   "pA": [
+    null,
+    0.0843,
+    0.0129,
+    0.0322,
+    0.0044,
+    0.0031,
+    0.0088,
+    null
+   ],
+   "s": 187.9
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 5,
+   "t": 49.7,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "pA": [
+    null,
+    0.0003,
+    0.0008,
+    0.0003,
+    0.0011,
+    0.0005,
+    0.0022,
+    null
+   ],
+   "s": 135.14
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 6,
+   "t": 69.5,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "pA": [
+    null,
+    0.0229,
+    0.0632,
+    0.0049,
+    0.0162,
+    0.0115,
+    0.0219,
+    null
+   ],
+   "s": 116.32
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 7,
+   "t": 118.7,
+   "origen": "sin_impulso",
+   "verdad": "disolvencia",
+   "pA": [
+    null,
+    0.0059,
+    0.7715,
+    0.4236,
+    0.1148,
+    0.0019,
+    0.0026,
+    null
+   ],
+   "s": 83.04
+  },
+  {
+   "ref": "R68-jj4",
+   "i": 0,
+   "t": 9.47,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "pA": [
+    null,
+    0.0129,
+    0.0025,
+    0.0025,
+    0.003,
+    0.0013,
+    0.0011,
+    null
+   ],
+   "s": 124.13
+  },
+  {
+   "ref": "R68-jj4",
+   "i": 1,
+   "t": 19.4,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "pA": [
+    null,
+    0.0024,
+    0.0021,
+    0.001,
+    0.0017,
+    0.002,
+    0.0027,
+    null
+   ],
+   "s": 88.41
+  },
+  {
+   "ref": "R68-jj4",
+   "i": 2,
+   "t": 32.6,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "pA": [
+    null,
+    0.0016,
+    0.0041,
+    0.0041,
+    0.0006,
+    0.0058,
+    0.0024,
+    null
+   ],
+   "s": 96.44
+  }
+ ],
+ "segundos_total": 1258.4,
+ "s_por_fila": 125.84,
+ "info_carga": {
+  "modelo": "gemma-4-26B-A4B-it UD-Q4_K_M (llama.cpp Vulkan)",
+  "tokens_por_imagen": 140,
+  "segundos_carga": 17.8,
+  "comando": "C:\\Users\\user\\AppData\\Local\\Microsoft\\WinGet\\Packages\\ggml.llamacpp_Microsoft.Winget.Source_8wekyb3d8bbwe\\llama-server.exe -m C:\\Users\\user\\.cache\\huggingface\\hub\\models--unsloth--gemma-4-26B-A4B-it-GGUF\\snapshots\\b8654b48d979f2853b7a81d6541ca64eea7dc3c5\\gemma-4-26B-A4B-it-UD-Q4_K_M.gguf --mmproj C:\\Users\\user\\.cache\\huggingface\\hub\\models--unsloth--gemma-4-26B-A4B-it-GGUF\\snapshots\\b8654b48d979f2853b7a81d6541ca64eea7dc3c5\\mmproj-BF16.gguf -ngl 99 --n-cpu-moe 24 -c 4096 -np 1 --image-min-tokens 140 --image-max-tokens 140 --reasoning off -fa on --port 8099 --host 127.0.0.1 --no-warmup",
+  "vram_base_mib": 490.0,
+  "vram_pico_mib": 7856.0,
+  "vram_servidor_pico_gb": 7.19,
+  "rss_servidor_pico_gb": 9.48,
+  "ram_libre_min_gb": 0.04
+ }
+}

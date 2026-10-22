@@ -1,0 +1,13 @@
+{
+ "fecha": "07-10",
+ "quien": "Leandro",
+ "cita": "los analisis de videos de referencia se hacen una sola vez, en relacion al doc produccion pdf. luego no accedes más a analizar. obviamente si es necesario hazlo, pero lo menos posible",
+ "linea_claude": "⛔ **Las REFERENCIAS se analizan UNA sola vez, para el doc de producción** (Leandro 07-10): lo que sale (`_analisis/<ref>.md|.json`, `<ref>_PLANOS.json` + `_planos/` = un cuadro por plano, `_dudosos/_RESPUESTAS.json`, los prompts del doc) es la fuente de ahí en adelante; al generar, editar o corregir NO se vuelve a mirar ni a analizar la referencia — sólo si es imprescindible, lo mínimo, y se dice. Sin cuota de Gemini, el contenido de cada plano lo describe un agente Sonnet sobre `planos_a_cuadros.py` (un cuadro por plano), una vez.",
+ "claude_seccion": "## Dónde vive cada cosa",
+ "reglas_archivo": "reglas/PROMPTS-E-IMAGENES.md",
+ "reglas_seccion": "## Análisis de la referencia",
+ "reglas_texto": "⛔ (Leandro 07-10) **El análisis de las referencias se hace UNA vez, para el doc de producción.** Queda en disco: `_referencias/_analisis/<ref>.md|.json` (sistema), `<ref>_PLANOS.json` + `_analisis/_planos/<ref>_pNN.jpg` (un cuadro por plano, `scripts/verificar/planos_a_cuadros.py`), `_dudosos/_RESPUESTAS.json` (`dudosos_a_cuadros.py`) y los prompts/notas del doc. Al generar, editar o corregir esa tanda se trabaja con eso; NO se re-mira ni se re-analiza la referencia. Si algo es imprescindible y no está, se mira lo MÍNIMO (un cuadro, una pregunta) y se dice. Sin cuota de Gemini, el contenido de cada plano lo describe UNA vez un agente Sonnet sobre los cuadros de `planos_a_cuadros.py`.",
+ "skills": ["renovacion", "mentra-doc-de-produccion"],
+ "skill_texto": "⛔ (Leandro 07-10) Referencias: se analizan UNA vez, para el doc de producción (`_analisis/`, `<ref>_PLANOS.json` + `_planos/`, `_dudosos/_RESPUESTAS.json`, notas del doc). Después, al generar/editar/corregir, NO se vuelven a analizar; sólo lo mínimo si es imprescindible, y se dice.",
+ "recordatorio": "Referencias: se analizan UNA vez para el doc de producción; después NO se re-analizan (se usa `_analisis/`, `<ref>_PLANOS.json`, `_dudosos/`, notas del doc). Sólo lo mínimo si es imprescindible (Leandro 07-10)."
+}

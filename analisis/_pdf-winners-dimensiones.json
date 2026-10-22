@@ -1,0 +1,215 @@
+{
+  "titulo": "WINNERS MENTRA — el análisis en 5 dimensiones",
+  "subtitulo": "Las 11 piezas de la carpeta de winners del Drive — ángulo (y su matiz) · dolor (y cómo lo dice el guión) · hook · estructura (y variantes en otros ads, ganadores y no) · a-roll (avatar y contexto). Con las 4 incorporaciones nuevas analizadas a fondo.",
+  "meta": "2026-08-07 · v2 — corpus: la carpeta compartida del Drive, re-bajada completa a Downloads/WINNERS DRIVE (10 videos + 1 estático). Las 4 piezas nuevas analizadas hoy con extract + Whisper + shot analysis + frames. Doc completo: analisis/WINNERS-DIMENSIONES-2026-08-07.md",
+  "out": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\WINNERS-DIMENSIONES-2026-08-07.pdf",
+  "kpis": [
+    {"n": "11", "label": "piezas en la carpeta: 10 videos + 1 estático — y sigue viva: el cliente suma cada winner nuevo"},
+    {"n": "4", "label": "incorporaciones desde julio («18/7», «22/7», «1/8») — las cuatro, autoridad FEMENINA de salud"},
+    {"n": "3", "label": "de esas 4 son piezas NUESTRAS promovidas a winner por el cliente"},
+    {"n": "1", "label": "sola pieza llega al benchmark de retención 20 %: l1, el dualcast QA (20,95 %)"}
+  ],
+  "aviso": "<b>Corrección sobre la versión anterior:</b> el corpus es LA CARPETA del Drive — la v1 mezcló otro lote de julio (r3, g7, unboxing, R4-C2/C3, R7-T2, R13-P10…) que no es esta carpeta; esas piezas quedan solo como evidencia de métricas. Y la v1 describió mal a l1: el archivo real muestra AUTORIDAD femenina con láminas detrás, no una clienta en su casa — el avatar «en su casa» era una suposición de los docs de réplica. El archivo manda.",
+  "indice": [
+    "<b>1 · El tablero de las 11</b> — qué es cada pieza, forma medida y de quién es",
+    "<b>2 · Las tres preguntas de casting</b> — respuestas corregidas con los archivos a la vista",
+    "<b>3 · Las 4 incorporaciones</b> — fichas completas: l1, la fonoaudióloga, el comentario respondido y la enfermera COVID",
+    "<b>4 · La base</b> — las 6 piezas + el estático del CICLO (análisis del 01-08, vigente)",
+    "<b>5 · Insights transversales corregidos</b> — el casting dio vuelta · el dolor · hooks · estructuras · las tareas que deja"
+  ],
+  "secciones": [
+    {"tipo": "salto"},
+    {"tipo": "tabla", "titulo": "1 · EL TABLERO DE LAS 11",
+     "header": ["Pieza", "Quién es", "BASE × DINÁMICA", "Dur", "c/min", "De quién"],
+     "anchos": [20, 46, 40, 13, 13, 44],
+     "filas": [
+       ["18/7 nuevop", "= l1, EL MÁS VENDEDOR (captura 50 %, retención 20,95 %)", "DUALCAST × QA autoridad", "56,3 s", "18,1", "de la cuenta"],
+       ["18/7 nuevoss", "réplica del fonoaudiólogo (R4-C3), hecha fonoaudióloga", "DUALCAST × QA autoridad", "63,7 s", "7,5", "NUESTRA — hoy winner"],
+       ["22/7 nuevooo", "dualcast + comentario de IG respondido", "DUALCAST × QA + comentario", "63,2 s", "7,6", "NUESTRA — hoy winner"],
+       ["1/8 newss", "= timeline_r19d8_enfermera404 (captura 46 %, ret. 10,96 %, «COVID validado»)", "TALKING-HEAD × CRONOLÓGICA", "52,6 s", "18,3", "NUESTRA — hoy winner"],
+       ["AQOB", "testimonio de 8 años, resignación a revelación", "TALKING-HEAD × CONFESIONAL", "83,7 s", "29,4", "de la cuenta"],
+       ["AQM8", "listicle invertido («5 efectos secundarios»)", "TALKING-HEAD × ENUM. invertida", "75,6 s", "19,0", "de la cuenta"],
+       ["NUEVO", "faceless cronológico («14 días.»)", "FACELESS × CRONOLÓGICA", "73,3 s", "12,3", "de la cuenta"],
+       ["P8", "unboxing con bloque de logística", "TALKING-HEAD × unboxing", "65,5 s", "11,0", "de la cuenta"],
+       ["R3-C1", "otorrino contrarian (traición al gremio)", "TALKING-HEAD × DEMOSTR. autoridad", "61,6 s", "9,7", "de la cuenta"],
+       ["AQP5", "unboxing cámara única (la etiqueta como documento)", "TALKING-HEAD × unboxing", "51,8 s", "6,9", "de la cuenta"],
+       ["estático", "el CICLO de 4 estaciones que Mentra corta", "imagen 1:1", "—", "—", "de la cuenta"]
+     ],
+     "nota": "Las 11 comparten el estándar de la cuenta: −17,1 a −17,4 LUFS, cama musical a −22/−24 dB bajo la voz, síntoma llano en el guión. Métricas: l1 según el informe de julio; r19d8 según la auditoría del 01-08."},
+    {"tipo": "callout", "titulo": "Los dos datos que cambian la lectura del corpus",
+     "texto": "1) Las 4 incorporaciones son DUALCAST / autoridad FEMENINA de salud, las cuatro — la carpeta está premiando UNA fórmula: mujer profesional con bata o ambo, consultorio con lámina o póster detrás, y una voz en off que pregunta. 2) Tres de esas cuatro son piezas NUESTRAS que el cliente promovió a winners: la instrucción de Gonza («identificá los patrones y iteralos») ahora aplica sobre nuestro propio material."},
+    {"tipo": "salto"},
+    {"tipo": "parrafos", "titulo": "2 · LAS TRES PREGUNTAS DE CASTING — corregidas",
+     "items": ["Las tres conjeturas del pedido, contrastadas ahora contra LOS ARCHIVOS de la carpeta — no contra los docs de réplica, que en dos casos habían asumido el avatar."]},
+    {"tipo": "callout", "titulo": "¿«Unboxing mujer clienta +50»? — SÍ",
+     "texto": "P8 (mesa, caja abierta, unos 50 años, con el bloque de logística) y AQP5 (living, unos 45, cámara única y cero b-roll). Siempre MUJER CLIENTA en su casa. El dolor casi no aparece: son piezas de conversión que atacan la desconfianza de compra."},
+    {"tipo": "callout", "titulo": "¿«Dualcast QA autoridad mujer y cartel detrás»? — SÍ: es EXACTAMENTE l1",
+     "texto": "«18/7 nuevop» ES l1, el winner más vendedor (retención 20,95 %, la única pieza que llega al benchmark): una profesional joven de bata blanca sobre ambo, sentada en consultorio, con LÁMINA DE GINKGO y LÁMINA ANATÓMICA detrás, respondiéndole a una voz en off masculina que pregunta. La versión anterior de este análisis dijo «clienta en su casa» — ese era el avatar ASUMIDO por la réplica de julio, no el real. Y la fórmula se repite en las otras tres incorporaciones."},
+    {"tipo": "callout", "titulo": "¿«Pizarra hombre educador»? — en esta carpeta no existe",
+     "texto": "La pizarra con presentador hombre era R13-P10, de otro lote (julio). Lo que ESTA carpeta valida como «cartel detrás» son las láminas médicas del consultorio — y en 22/7 la doctora directamente SE DA VUELTA Y SEÑALA el póster de anatomía: el cartel como pizarra viva. Nuestras pizarras con mejor ROAS de la cuenta (R27-c4 con 4,61 y R27-c5 con 4,01) siguen siendo otra especie: faceless, pizarrón verde, solo la mano y tiza."},
+    {"tipo": "salto"},
+    {"tipo": "cards", "titulo": "3 · LAS 4 INCORPORACIONES (analizadas hoy, archivo en mano)",
+     "items": [
+      {"titulo": "18/7 nuevop — ES l1, el winner más vendedor",
+       "meta": "captura 50 % · retención 20,95 % (el único ≥20 %) · 56,3 s · 18,1 cortes/min · BPM 125 · LUFS −17,2",
+       "lineas": [
+        ["ÁNGULO", "Causa oculta / reencuadre de mecanismo. Matiz: «desde adentro» — la solución es interior, contra audífono y ruido que vienen de afuera. Y el CTA es una objeción respondida («¿Y si no me hace nada?» — plan de 90 días, garantía de 60, «te devuelven todo»), no una oferta."],
+        ["DOLOR", "Nocturno y por imposibilidades encadenadas, dicho UNA sola vez: «en el silencio de la noche, sin nada que lo tape, se hace más fuerte, te roba el sueño y va soltando las charlas de a poco». En imagen lo pone el b-roll: un hombre mayor sentado en la cama a oscuras, la mano en la cara."],
+        ["HOOK", "VO: «¿El zumbido en los oídos se puede reducir desde adentro?» — Ella: «Claro que sí, y la clave está justo en entender por qué aparece de entrada.» Afirmación contraintuitiva + promesa de explicación."],
+        ["ESTRUCTURA", "SEIS preguntas del VO como esqueleto (por qué aparece · la noche · ¿una pastilla no alcanza? · ¿qué lleva? · ¿le sirve a cualquiera? · ¿y si no me hace nada?). Mecanismo agrupado por causa — «siete activos sobre las tres causas»: Ginkgo el riego, L-Teanina el cortisol, Fosfatidilserina y B12 el nervio. Sublingual vs. cápsula CON evidencia en imagen («2 % - 0 % absorption»). Prueba por colectivo. Variantes nuestras: DUALCAST×QA en R27 a R34 — la dinámica que nuestra era R27-R31 gastó y hoy está bloqueada. El molde que la cuenta sigue premiando es ESTE."],
+        ["A-ROLL", "Mujer de 35-40, bata blanca sobre ambo celeste, sentada en consultorio: lámina de hoja de ginkgo + lámina anatómica + lámpara de examen detrás. Frasco EN MANO desde que habla de la pastilla. B-roll en ping-pong sobre el sustantivo técnico: capilar 3D con glóbulos · hombre insomne · cápsula en ácido verde («2% ABSORPTION» a «0%») · macro sublingual con red dorada encendiéndose. Subs blancos de 2-3 palabras. OJO: la lámina generada dice «INTERNAL HATRED» — mismo bug que nuestra lámina de R36-c2: toda lámina generada necesita QA de texto."]
+       ]},
+      {"titulo": "18/7 nuevoss — la fonoaudióloga (réplica nuestra del R4-C3, hoy winner)",
+       "meta": "NUESTRA (renovaciones-winners #7) · 63,7 s · 7,5 cortes/min · BPM 134 · LUFS −17,4",
+       "lineas": [
+        ["ÁNGULO", "Autoridad contrarian. Matiz doble: «el ruido amplificado daña más esas células» (el audífono pasa de inútil a dañino, heredado del original) + la recomendación en primera persona del cierre: «¿Vos lo recomendás?» — «Sí, a todas mis pacientes con tinnitus.»"],
+        ["DOLOR", "Técnico-acumulativo y delegado: células «dañadas por décadas de mala microcirculación» en «la mayoría de LAS pacientes» (el guión ya habla en femenino). El giro emocional lo pone la pregunta del VO: «Nunca pensé que podían empeorar las cosas» — la paciente descubre que lo que compró la lastimaba."],
+        ["HOOK", "«¿El tinnitus crónico se puede revertir? Sabiendo lo que sé ahora, te digo que sí.» OJO: «revertir» roza la promesa prohibida — venía del original; al iterar va «aflojar»."],
+        ["ESTRUCTURA", "Nuestro guión de la réplica #7 convertido a dualcast: las preguntas retóricas del original se volvieron VO de paciente («¿Y los audífonos no sirven?» · «¿Y caro?» · «¿Vos lo recomendás?»). Timeline de resultados semana 1/2/4 + card dorada del GINKGO BILOBA (la «card del ingrediente héroe» de NUEVO). El mismo gen que 22/7."],
+        ["A-ROLL", "Fonoaudióloga de 55-60, anteojos, guardapolvo blanco, sentada al escritorio de una cabina de audiología — láminas de oído, equipos y auriculares detrás; el FRASCO parado sobre la mesa desde el segundo 8 (presente sin presentarse). Cartel quemado en el hook: «Fonoaudióloga explica a la paciente». B-roll: cabeza 3D con red vascular · células ciliadas microscópicas · card del Ginkgo. Subs MAYÚSCULA con keyword AMARILLA — rompe la regla «amarillo=venta / blanco=autoridad» del corpus base, y aun así ganó."]
+       ]},
+      {"titulo": "22/7 nuevooo — el comentario respondido (pieza nuestra, hoy winner)",
+       "meta": "NUESTRA (lote mentra-reno-dualcast-qa) · 63,2 s · 7,6 cortes/min · BPM 82 · LUFS −17,2",
+       "lineas": [
+        ["ÁNGULO", "El gasto inútil reencuadrado SIN culpa: «te dieron una solución para el problema equivocado, y esa es la parte que más frustra» — la culpa es del que vendió, no del que compró (el mismo gesto que R36: «no te pido que dejes nada»). Y NO abre con Ginkgo: nombra Hesperidina (capilares), Zinc (inflamación) y Fosfatidilserina (nervio), con el Ginkgo solo como respaldo de estudios al final."],
+        ["DOLOR", "La plata gastada + el progreso del síntoma: «con el tiempo cuesta más seguir una charla con varias voces». Delegado — lo dice la profesional, no la víctima."],
+        ["HOOK", "EL COMENTARIO RESPONDIDO: captura de IG quemada — «¿Doc, por qué gasté dinero en audífonos si el pitido sigue igual?» (respondiendo a @Dr.SaludOnline) — y el VO lee la pregunta. Este dispositivo lo dimos por «de la competencia» en el corpus del 02-08 (lo usan 4 de 11 ads ajenos) — pero la cuenta YA LO TENÍA GANANDO desde el 22/7 con esta pieza nuestra: es fórmula propia validada."],
+        ["ESTRUCTURA", "Cinco preguntas del VO (para qué sirve el audífono · de dónde nace · dónde empieza el ruido · cómo se toma · hay respaldo) con las respuestas como espina. EL PÓSTER COMO PIZARRA VIVA: en «el pitido no viene de afuera, nace dentro de tu propio oído» ella se da vuelta y SEÑALA la cóclea del póster — el cartel detrás se vuelve el argumento. Un light-leak cálido en el corte del segundo 15. OJO: dice «dos o tres gotas por día» — dosis vieja; al iterar va «30 gotas, 15 y 15»."],
+        ["A-ROLL", "Mujer de 40-45, ambo celeste, consultorio de audiología: póster «ANATOMÍA DEL OÍDO INTERNO» + audiómetro + auriculares colgados. Cámara única SIN b-roll (8 cortes): la variedad la ponen el overlay del comentario, el gesto de señalar y los jump-cuts. Subs blancos de 2-3 palabras."]
+       ]},
+      {"titulo": "1/8 newss — la enfermera COVID (= timeline_r19d8_enfermera404, pieza nuestra)",
+       "meta": "NUESTRA (réplicas F3-F9) · captura 46 % · retención 10,96 % · «COVID validado» en la auditoría · 52,6 s · 18,3 cortes/min · BPM 144 · LUFS −17,1",
+       "lineas": [
+        ["ÁNGULO", "Cronología HONESTA del producto: «voy con la verdad. Primera semana, nada — y te lo digo de una porque ahí lo deja la mayoría». La honestidad como retención: anunciar la decepción de la semana 1 para comprar la escucha de las semanas 2 a 12. Y cierra atando la oferta al mecanismo: «la circulación que el COVID te ensució tarda ese tiempo — por eso el plan es de 90 días y por eso la garantía es de 60» (la única pieza del corpus que EXPLICA la oferta)."],
+        ["DOLOR", "Biográfico mínimo (una línea: contagio y tinnitus); el dolor vive en los detalles — «hay ratos del día en que te olvidás del pito» implica que hoy no hay ninguno."],
+        ["HOOK", "«Me contagié en la primera ola y quedé con tinnitus.» Capturó 46 % pero la auditoría lo marcó: «nadie entendió de qué hablaba» — faltaba causa + síntoma juntos. Ya corregido en R34-D5: «Me contagié en la primera ola y me quedó este pitido.»"],
+        ["ESTRUCTURA", "Cronológica del producto: semana 1 nada · semanas 2-3 el sueño (L-Teanina) · al mes el Ginkgo reabre el riego · a los 2-3 meses el pitido al fondo · por eso 90 días y garantía de 60. Mono-causa COVID. Variantes: es la madre del ángulo COVID validado; la inversa que pidió Gonza — la cronología DEL PROBLEMA sin tratar — sigue sin correrse."],
+        ["A-ROLL", "Enfermera de 40-45 (ambo celeste + estetoscopio) EN SU COCINA, TOMANDO MATE — el mate en mano toda la pieza: autoridad + intimidad argentina, la única profesional del corpus en su casa. El gesto que parte la pieza: la palma al frente en «ahí lo deja la mayoría — justo ahí es donde no hay que soltarlo». B-roll denso (16 cortes, BPM 144 — la palanca «música rápida» de R3-C1): oído 3D con descargas · macro gotero en boca · tablet con anatomía señalada · cóclea con vasos · molécula 3D. Subs con resalte naranja por caja (nuestro estilo r19). OJO: la toma del gotero del segundo 6 va con la boca muy abierta — hoy no pasa la regla; al iterar se reemplaza por el clip verificado del banco."]
+       ]}
+     ]},
+    {"tipo": "salto"},
+    {"tipo": "cards", "titulo": "4 · LA BASE (análisis del 2026-08-01, vigente)",
+     "items": [
+      {"titulo": "AQOB — testimonio resignación a revelación",
+       "meta": "83,7 s · 29,4 cortes/min (la más editada) · 45 % b-roll · ping-pong 1:1",
+       "lineas": [
+        ["ÁNGULO", "Testimonio con EL TERCERO QUE NO VENDE: la revelación viene de «un amigo cardiólogo» que hace UNA pregunta — autoridad prestada sin publicidad."],
+        ["DOLOR", "Biográfico escalonado: 8 años, 4 otorrinos, «no hay nada que hacer, aprendé a convivir». La línea maestra: «primero leve, después constante, después insoportable». Villano MOSTRADO: el audífono desintegrándose en imagen."],
+        ["HOOK", "«Pasé ocho años enteros con un pitido en los oídos que nadie me sabía explicar.» Confesión biográfica con cifra de tiempo."],
+        ["ESTRUCTURA", "Confesional con ping-pong 1:1 — el b-roll entra en el sustantivo técnico, la cara vuelve en la emoción: 41 cortes sin apuro. Variantes: la confesional fue el caballo de batalla R27-R31; el «tercero que no vende» se estrenó como dinámica en R36 (el farmacéutico)."],
+        ["A-ROLL", "Mujer de 55-60, sillón de living cálido (plantas, libros, lámpara), libro en la falda. Subs blancos sin color (sistema autoridad/testimonio)."]
+       ]},
+      {"titulo": "AQM8 — listicle invertido",
+       "meta": "75,6 s · 19 cortes/min · 35 % b-roll · subs amarillos (sistema venta)",
+       "lineas": [
+        ["ÁNGULO", "Paradoja con CTA AL REVÉS: «si no estás dispuesta a sufrirlos, no lo compres» — el reto final invierte la venta."],
+        ["DOLOR", "Identidad social simulada: «vas a dejar de hacerte la que escuchás todo cuando en realidad no escuchás nada» — nombra el teatro de fingir, no el pitido."],
+        ["HOOK", "«5 efectos secundarios» de un suplemento para el oído — abre un loop de 35 segundos."],
+        ["ESTRUCTURA", "Enumerativa invertida con b-roll. Variantes: robada como dinámica en R36-c6; nuestra réplica r26-c6 retuvo 15,32 % pero dio ROAS 1,4 (cara de corrido) — el guión paradojal solo funciona CON picos."],
+        ["A-ROLL", "Mujer de unos 50, casa, luz natural, registro cómplice."]
+       ]},
+      {"titulo": "NUEVO — faceless cronológico",
+       "meta": "73,3 s · 12,3 cortes/min · 100 % b-roll — 100 % generable, la escuela más barata",
+       "lineas": [
+        ["ÁNGULO", "Proyección temporal. Matiz doble: HOOK DE NÚMERO SECO («14 días.» — punto, silencio) y LOS 3 DESCARTES CON CARTEL (audífonos, parlante de terapia, blísteres): mata a los competidores EN IMAGEN antes de presentar nada."],
+        ["DOLOR", "Invertido en beneficio, clavado en medio de la técnica: «esos silencios que hacía años no escuchabas»."],
+        ["HOOK", "«14 días.» — el arranque más fuerte del corpus sin cara ni actor."],
+        ["ESTRUCTURA", "Cronológica en 3 capas (3D médico · lifestyle · cards de producto) con fundido a negro entre capítulos. Trae los errores más graves: activos INVENTADOS (alfa GPC, Bacopa, «ocho activos más») y promesa de cura textual. Variantes: faceless cronológico en R33; el número seco sigue SIN estrenar; los 3 descartes siguen faltando en el banco."],
+        ["A-ROLL", "No hay: voz en off masculina sobre b-roll."]
+       ]},
+      {"titulo": "P8 — unboxing con logística",
+       "meta": "65,5 s · 11 cortes/min · 20 % b-roll · light-leak naranja en cada corte",
+       "lineas": [
+        ["ÁNGULO", "Prueba social + canal. Matiz: EL BLOQUE DE LOGÍSTICA — «lo pedí en la tienda oficial, me pasaron seguimiento, llegó en 5 días, sin drama» — la única pieza que ataca la desconfianza del canal, la objeción más grande del 50+."],
+        ["DOLOR", "De compra, no de síntoma: estafa, envío, trámite — respondido con hechos operativos."],
+        ["HOOK", "«Llegó el suplemento más vendido para el tinnitus, y lo abro con ustedes.» Llegada del paquete + superlativo."],
+        ["ESTRUCTURA", "Unboxing confesional. Contiene LA toma prohibida del gotero (lengua afuera, segundo 37,4) — el molde de lo que NO se hace. Variantes: unboxing en casi toda tanda; el bloque de logística sigue SIN usar."],
+        ["A-ROLL", "Mujer clienta de unos 50, mesa, caja de cartón abierta, gotero en mano."]
+       ]},
+      {"titulo": "R3-C1 — otorrino contrarian",
+       "meta": "61,6 s · 9,7 cortes/min · BPM 144 sobre shots de 5,6 s (música rápida, montaje lento)",
+       "lineas": [
+        ["ÁNGULO", "Autoridad con TRAICIÓN AL GREMIO: «soy otorrino y voy a decir lo que muchos colegas no dicen» — el experto delator, el espectador recibe un secreto."],
+        ["DOLOR", "Delegado al paciente típico: «vieron a cinco, seis otorrinos y a todos les dijeron: aprendé a convivir» — contado por el que atiende, se vuelve estadística."],
+        ["HOOK", "La credencial + el secreto. OJO: el original abría con «tinnitus crónico» — el síntoma llano va primero."],
+        ["ESTRUCTURA", "Credencial · traición · reencuadre («no es un problema del oído: es de microcirculación») · por qué el audífono no puede · Ginkgo con aval · cierre por identidad. Palanca de edición: música rápida sobre montaje lento — la solución para formatos que no pueden cortar más. Variantes: autoridad en R27/R28/R31; robo directo en R35-c6 (dualcast traición-al-gremio con el otorrino real)."],
+        ["A-ROLL", "Otorrino de 60-65, consultorio completo: ambo, estetoscopio, póster anatómico, biblioteca médica — y el gotero EN MANO en todos los planos."]
+       ]},
+      {"titulo": "AQP5 — unboxing cámara única",
+       "meta": "51,8 s · 6,9 cortes/min · 0 % b-roll — retiene poco POR DISEÑO",
+       "lineas": [
+        ["ÁNGULO", "Prueba honesta: LA ETIQUETA COMO DOCUMENTO — leer la letra del frasco a cámara como acto de transparencia."],
+        ["DOLOR", "Ninguno explícito — conversión pura para el que ya conoce el problema."],
+        ["HOOK", "Apertura sobre la caja abierta (llegada del paquete)."],
+        ["ESTRUCTURA", "Un solo encuadre, jump-cuts internos, el objeto sostiene el cuadro, cero efectos. Solo sirve para unboxing. Variantes: la dinámica LA ETIQUETA se estrenó en R35."],
+        ["A-ROLL", "Mujer de unos 45, living, caja abierta."]
+       ]},
+      {"titulo": "EL ESTÁTICO (1:1) — el CICLO",
+       "meta": "imagen, no video — el mejor dispositivo de guión de la carpeta",
+       "lineas": [
+        ["ÁNGULO", "El dolor como LOOP de 4 estaciones (pitido nocturno · falta de sueño · cansancio mental · aislamiento — y vuelve). El producto no cura: CORTA EL CÍRCULO — la píldora «MENTRA lo corta» atravesada por una línea."],
+        ["DOLOR", "Sistémico: no un síntoma sino la rueda completa; cada estación es un dolor cotidiano reconocible."],
+        ["HOOK", "Titular: «Ya es hora de reducir el zumbido en tus oídos» + bajada «El ciclo que se repite»."],
+        ["ESTRUCTURA", "Diagrama circular de píldoras + flechas doradas a mano + bodegón de 3 frascos + precio + botón. Paleta crema/negro/dorado. Variantes: estrenado como dinámica EL CICLO en R36; faltan el pizarrón del ciclo (tachar una flecha) y su despiece. Al pasarlo a VO: «corta el círculo», nunca «de raíz»."],
+        ["A-ROLL", "No aplica."]
+       ]}
+     ]},
+    {"tipo": "salto"},
+    {"tipo": "tabla", "titulo": "5 · INSIGHTS TRANSVERSALES — el casting DIO VUELTA",
+     "header": ["Capa del corpus", "Quién lo hace", "Piezas"],
+     "anchos": [42, 68, 66],
+     "filas": [
+       ["La base (hasta junio-julio)", "mujer CLIENTA en su casa (mesa, sillón, living) — o hombre AUTORIDAD en su lugar de trabajo", "AQOB, AQM8, P8, AQP5 — R3-C1"],
+       ["Las 4 incorporaciones", "MUJER PROFESIONAL DE SALUD (35-60): bata o ambo, consultorio con lámina o póster — o su cocina con ambo y mate", "18/7p (l1), 18/7ss, 22/7, 1/8"],
+       ["Sin cara (lo más barato)", "voz en off masculina sobre b-roll", "NUEVO"]
+     ],
+     "nota": "La versión anterior decía «la mujer nunca es autoridad en el corpus» — MUERTO: las 4 últimas winners son TODAS autoridad femenina. La evolución de la carpeta va hacia DUALCAST QA × autoridad femenina × cartel/lámina detrás — la fórmula de l1, el único ≥20 % de retención."},
+    {"tipo": "callout", "titulo": "La tensión que hay que decidir",
+     "texto": "Nuestra regla de variedad tiene el DUALCAST×QA bloqueado por gastado (fue dinámica fija de R27 a R31) — pero es exactamente lo que la cuenta sigue premiando: 4 de las 11 piezas de la carpeta llevan ese molde, y 2 son nuestras. La salida no es repetirlo igual ni abandonarlo: es variar ángulo y escenario manteniendo el molde, como ya hicieron 22/7 (comentario respondido) y 1/8 (la cocina con mate). Y ningún winner es vox-pop ni usa gesto-dispositivo como columna: esas apuestas siguen siendo 100 % nuestras, sin respaldo de la carpeta todavía."},
+    {"tipo": "bullets", "titulo": "5.1 · LOS 5 MODOS DE COMUNICAR EL DOLOR (la parte de guión)", "numerado": true,
+     "items": [
+      "<b>Biográfico escalonado</b> (AQOB): años + peregrinaje de médicos + la sentencia («aprendé a convivir») + la escalera de tres palabras. El dolor como historia YA superada.",
+      "<b>Por imposibilidades encadenadas</b> (l1): una sola oración, tres pérdidas — el sueño, las charlas, el aislamiento. Nunca «sufro»: siempre lo que deja de poder hacerse.",
+      "<b>Delegado</b> (R3-C1, 18/7ss, 22/7): lo cuenta la profesional sobre sus pacientes — estadística o preocupación, nunca queja. En 22/7 con el matiz «la culpa es del que te lo vendió».",
+      "<b>Invertido en beneficio</b> (AQM8, NUEVO, 1/8): el dolor nombrado desde su ausencia futura — «vas a dejar de subir la tele», «esos silencios que hacía años no escuchabas», «hay ratos del día en que te olvidás del pito».",
+      "<b>De compra, no de síntoma</b> (P8, AQP5): la desconfianza del canal — estafa, envío, trámite — respondida con hechos operativos."
+     ]},
+    {"tipo": "salto"},
+    {"tipo": "tabla", "titulo": "5.2 · HOOKS — las familias del corpus y su evidencia",
+     "header": ["Familia de hook", "Piezas", "Evidencia"],
+     "anchos": [50, 30, 96],
+     "filas": [
+       ["Pregunta contraintuitiva + promesa (VO)", "l1 (18/7p)", "50 % de captura y el ÚNICO cuerpo arriba del 20 % de retención"],
+       ["COMENTARIO RESPONDIDO", "22/7", "validado in-house desde el 22/7 — antes de detectarlo en la competencia (lo usan 4 de 11 ads ajenos): fórmula propia"],
+       ["Confesión biográfica con cifra", "AQOB, 1/8", "AQOB validada 2 veces; 1/8 capturó 46 % pero «nadie entendió de qué hablaba» — causa + síntoma juntos (ya corregido en R34-D5)"],
+       ["Credencial + secreto (traición)", "R3-C1", "validada; la regla: nunca abrir con «tinnitus»"],
+       ["Pregunta + «te digo que sí»", "18/7ss", "validada; arrastra «revertir» — se ablanda al iterar"],
+       ["Número seco", "NUEVO", "el arranque más fuerte sin cara — sigue sin estrenar por nosotros"],
+       ["Llegada del paquete + superlativo", "P8, AQP5", "validada; piezas de conversión"],
+       ["Advertencia paradojal", "AQM8", "validada; exige un pico por ítem o muere (r26-c6: ROAS 1,4)"]
+     ]},
+    {"tipo": "tabla", "titulo": "5.3 · ESTRUCTURA POR ESTRUCTURA — dónde se usó y cómo fue",
+     "header": ["Estructura", "En la carpeta", "Nuestro uso", "Resultado"],
+     "anchos": [38, 40, 44, 54],
+     "filas": [
+       ["Dualcast QA autoridad", "18/7p (l1), 18/7ss, 22/7 — y 2 de las 3 son nuestras", "R27 a R34 (era la dinámica fija)", "l1 retiene 20,95 %; la cuenta lo sigue premiando; variar ángulo y escenario, no abandonar el molde"],
+       ["Cronológica del producto", "1/8 (r19d8), NUEVO", "R32, R33, R34, R36", "COVID validado; falta la cronología DEL PROBLEMA (pedida por Gonza)"],
+       ["Confesional testimonio", "AQOB", "caballo de batalla R27-R31", "gastada como base; su dispositivo (el tercero que no vende) recién estrenado en R36"],
+       ["Enumerativa invertida", "AQM8", "r26-c6 · R36-c6", "solo gana CON picos (r26-c6: 15,32 % de retención y ROAS 1,4)"],
+       ["Unboxing", "P8, AQP5", "en casi toda tanda R27-R34", "el bloque de logística de P8 sigue SIN usar"],
+       ["Autoridad talking-head", "R3-C1", "R27 a R36, 6 variantes", "estándar de la cuenta; música rápida sobre montaje lento como palanca"],
+       ["Faceless", "NUEVO", "R33 — y nuestros pizarrones R27", "pizarrones: ROAS 4,61 y 4,01, los 2 mejores de la cuenta; número seco y 3 descartes sin robar"]
+     ]},
+    {"tipo": "salto"},
+    {"tipo": "bullets", "titulo": "5.4 · LO QUE LA CARPETA DEJA COMO TAREA", "numerado": true,
+     "items": [
+      "<b>Iterar nuestros 3 winners</b> (18/7ss, 22/7, 1/8) por bloque, no rehacerlos: otra edad, otro escenario, un bloque nuevo — corrigiendo al pasar la dosis vieja (22/7 y 18/7ss), «revertir» a «aflojar» (18/7ss), el hook causa+síntoma (1/8) y la toma del gotero (1/8, segundo 6).",
+      "<b>El comentario respondido es fórmula propia validada</b> — usarlo sin pedirle permiso a la competencia; circuito completo: pegar_comentario.py.",
+      "<b>QA de texto a toda lámina generada</b> — «INTERNAL HATRED» (l1) y «THE INNER'L EAR» (R36-c2) son el mismo bug: la lámina se verifica ANTES de generar los clips.",
+      "<b>Señalar el póster</b> (22/7) — el cartel detrás como pizarra viva; formato-autoridad-poster ahora tiene evidencia de winner.",
+      "<b>Siguen sin robar de la base:</b> el hook de número seco · los 3 descartes con cartel · el bloque de logística · la cronología del problema · el pizarrón del CICLO y su despiece."
+     ]},
+    {"tipo": "callout", "titulo": "La regla que resume la carpeta",
+     "texto": "El hook ya está resuelto en esta cuenta (los medidos capturan 40-51 %): se gana o se pierde en el CUERPO — mecanismo agrupado por causa, un solo villano (el riego) con un solo héroe, y picos que sostengan la curva. Y la fórmula que la carpeta premia hoy tiene cara: una profesional de salud mujer, un consultorio con lámina detrás, y una voz que le pregunta lo que el espectador querría preguntar."}
+  ]
+}

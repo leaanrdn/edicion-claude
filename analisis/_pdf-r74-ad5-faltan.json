@@ -1,0 +1,102 @@
+{
+ "out": "C:/Users/user/Downloads/MENTRA-R74-ad5-BLOQUES-QUE-FALTAN.pdf",
+ "pie": "EdicionClaude · Mentra Labs · R74 · ad5 · bloques que faltan",
+ "titulo": "MENTRA — R74 · ad5 · los 2 bloques que faltan",
+ "subtitulo": "Bloques Veo 3.1 de 8 s, del mismo tipo que los otros 12 de ad5. Imagen: <b>Ventana</b>.",
+ "resumen": [
+  [
+   "Qué falta",
+   "Bloque <b>3 · DOLOR 1/4</b> y bloque <b>7 · DOLOR + SEMILLA DE CONSECUENCIA</b>."
+  ],
+  [
+   "Imagen",
+   "La misma <b>Ventana</b> de los otros bloques (abajo, el primer cuadro de un clip de ad5 ya generado)."
+  ],
+  [
+   "Después",
+   "Dejar los clips en <b>Downloads/R74/ad5/</b>."
+  ]
+ ],
+ "videos": [
+  {
+   "n": "R74 · ad5",
+   "archivo": "5 · de MenLab — \"Tengo que advertirte algo antes de dárselo a tu marido\" (advertencia irónica) · NIVEL PRODUCTO (avatar mujer 30-40, primer plano)",
+   "meta": "2 bloques de 8 s · imagen Ventana",
+   "veredicto_badge": "FALTAN 2",
+   "secciones": [
+    {
+     "t": "REFERENCIA",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-r74/t5.jpg",
+     "img_w": 44,
+     "img_cap": "t5 @ 8,6 s · persona habla a cámara · sentado · frente · mira a cámara · mujer (plano 7, 7,9-9,4 s): es nuestro a-roll."
+    },
+    {
+     "t": "CLIPS SUPERIMPORTANTES · primeros 7 s, el a-roll todavía NO narra",
+     "texto": "Estos clips abren el video <b>solos</b> (el a-roll recién entra a los 7,9 s): todo el impacto de los primeros 7 s depende de ellos. Frame de la referencia de cada uno.",
+     "imgs": [
+      {
+       "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-r74/t5-P01-FRASCO-HOOK.jpg",
+       "cap": "<b>c5-P01-FRASCO-HOOK</b> · hook: mano que muestra el frasco Mentra (mitad de arriba del split) · t5 @ 1,9 s (0-3,8 s)"
+      },
+      {
+       "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-r74/t5-P03-MANOS-FRASCO.jpg",
+       "cap": "<b>c5-P03-MANOS-FRASCO</b> · manos que sostienen el frasco frente a cámara · t5 @ 4,45 s (3,8-5,1 s)"
+      },
+      {
+       "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-r74/t5-P05-FRASCO-MESADA-MANO.jpg",
+       "cap": "<b>c5-P05-FRASCO-MESADA-MANO</b> · frasco sobre la mesada con una mano al costado · t5 @ 6,75 s (6,2-7,3 s)"
+      }
+     ]
+    },
+    {
+     "t": "ENDCARD · frame de la referencia",
+     "texto": "La placa final como queda en la referencia (estilo y textos; la oferta es la del cliente).",
+     "imgs": [
+      {
+       "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-r74/t5-endcard.jpg",
+       "cap": "<b>c5-P53-ENDCARD</b> · endcard reciclada · t5 @ 68,1 s (67,1-69,1 s)"
+      }
+     ]
+    },
+    {
+     "t": "IMAGEN VENTANA · la que ya generaste (primer cuadro de un clip de ad5)",
+     "texto": "De <b>Woman_explaining_drops_dosage_20261008211126.mp4</b>.",
+     "imgs": [
+      {
+       "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-r74/ad5-ventana-generada.jpg",
+       "cap": "<b>Ventana</b> · imagen de los bloques de ad5"
+      }
+     ]
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — VENTANA",
+     "cita": "ugc, iphone selfie shot. Mujer argentina 33 años, pelo castaño claro atado, blusa blanca sobre remera negra, sentada frente a una ventana con persiana; de frente, mira a cámara, seria. Luz de día. Plano cercano. no text."
+    },
+    {
+     "t": "BLOQUES QUE FALTAN (= bloque Veo 3.1) · listos para copiar",
+     "tabla": {
+      "cols": [
+       "#",
+       "bloque completo"
+      ],
+      "widths": [
+       34,
+       460
+      ],
+      "rows": [
+       [
+        "3<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>DOLOR 1/4</font>",
+        "[UGC SELFIE SHOT, FEMALE, 33, ARGENTINIAN.]<br/>Audioline: \"Sí, toda la noche, sin levantarse a las tres a dar vueltas por la casa. Segundo, puede empezar a escuchar lo que le decís en la mesa. <font color='#D32F2F'><b>Es así, de verdad.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. SIEMPRE camara sostenido con mano izquierda. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "7<br/><b>≈8,5 s</b><br/><font size=6 color='#888888'>DOLOR + SEMILLA DE CONSECUENCIA</font>",
+        "[UGC SELFIE SHOT, FEMALE, 33, ARGENTINIAN.]<br/>Audioline: \"Y vas a tener que acompañarlo. Así que esta es mi advertencia: si no estás preparada para todo esto, no se lo des. <font color='#D32F2F'><b>Es algo que casi nadie te explica.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. SIEMPRE camara sostenido con mano izquierda. misma imagen exacta. audio sin microfono, voz no aislada."
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "cierre": []
+}

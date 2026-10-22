@@ -1,0 +1,151 @@
+{
+ "fecha": "2026-10-02 21:12",
+ "modo": "sin_gemini",
+ "rehacer": false,
+ "reloj_total_s": 3976.7,
+ "reloj_pool_s": 121.5,
+ "reloj_gemma_s": 3809.6,
+ "reloj_musica_s": 45.1,
+ "etapas_suma_por_referencia_s": {
+  "cortes": 5.2,
+  "T": 20.5,
+  "Q": 152.6,
+  "A": 74.4,
+  "C": 9.3,
+  "V": 3793.0,
+  "F": 0.0
+ },
+ "llamadas_gemini_video": 0,
+ "llamadas_gemini_imagenes": 0,
+ "modulos_gemini_cargados": [],
+ "formas": true,
+ "hilos": 2,
+ "refs": {
+  "G2": {
+   "dur_s": 42.1,
+   "etapas_s": {
+    "cortes": 1.2,
+    "T": 12.6,
+    "Q": 43.7,
+    "A": 20.4,
+    "C": 3.9,
+    "V": 794.2,
+    "F": 0.0
+   },
+   "estado": {
+    "cortes": "ok",
+    "T": "ok",
+    "Q": "ok",
+    "A": "ok",
+    "C": "ok",
+    "V": "ok"
+   },
+   "error": null
+  },
+  "G1": {
+   "dur_s": 30.1,
+   "etapas_s": {
+    "cortes": 2.0,
+    "T": 0.6,
+    "Q": 59.8,
+    "A": 11.2,
+    "C": 0.7,
+    "V": 1009.9,
+    "F": 0.0
+   },
+   "estado": {
+    "cortes": "ok",
+    "T": "ok",
+    "Q": "ok",
+    "A": "ok",
+    "C": "ok",
+    "V": "ok"
+   },
+   "error": null
+  },
+  "G4": {
+   "dur_s": 18.6,
+   "etapas_s": {
+    "T": 1.2,
+    "cortes": 0.6,
+    "Q": 11.9,
+    "A": 10.9,
+    "C": 3.5,
+    "V": 661.2,
+    "F": 0.0
+   },
+   "estado": {
+    "T": "ok",
+    "cortes": "ok",
+    "Q": "ok",
+    "A": "ok",
+    "C": "ok",
+    "V": "ok"
+   },
+   "error": null
+  },
+  "G6": {
+   "dur_s": 16.9,
+   "etapas_s": {
+    "T": 4.3,
+    "cortes": 0.6,
+    "Q": 16.6,
+    "A": 7.7,
+    "C": 0.5,
+    "V": 682.3,
+    "F": 0.0
+   },
+   "estado": {
+    "T": "ok",
+    "cortes": "ok",
+    "Q": "ok",
+    "A": "ok",
+    "C": "ok",
+    "V": "ok"
+   },
+   "error": null
+  },
+  "G5": {
+   "dur_s": 15.2,
+   "etapas_s": {
+    "T": 1.5,
+    "cortes": 0.5,
+    "Q": 8.1,
+    "A": 16.4,
+    "C": 0.3,
+    "V": 428.6,
+    "F": 0.0
+   },
+   "estado": {
+    "T": "ok",
+    "cortes": "ok",
+    "Q": "ok",
+    "A": "ok",
+    "C": "ok",
+    "V": "ok"
+   },
+   "error": null
+  },
+  "G3": {
+   "dur_s": 10.3,
+   "etapas_s": {
+    "T": 0.3,
+    "cortes": 0.3,
+    "Q": 12.5,
+    "A": 7.8,
+    "C": 0.4,
+    "V": 216.8,
+    "F": 0.0
+   },
+   "estado": {
+    "T": "ok",
+    "cortes": "ok",
+    "Q": "ok",
+    "A": "ok",
+    "C": "ok",
+    "V": "ok"
+   },
+   "error": null
+  }
+ }
+}

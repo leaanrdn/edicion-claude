@@ -1,0 +1,360 @@
+{
+ "ref": "R70-G2",
+ "dur_s": 42.1,
+ "auditado_hasta_s": null,
+ "planos": [
+  {
+   "t0": 0.0,
+   "t1": 1.31,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": true,
+   "tipo_imagen": "persona",
+   "desc": "camara de seguridad nocturna cenital del dormitorio: hombre durmiendo de costado con la manta",
+   "mirada_a_camara": false,
+   "orientacion": "no_mira_a_camara",
+   "postura": "acostado, plano general fijo",
+   "animo": "dormido, inquieto",
+   "apertura": "seco",
+   "salida": "seco"
+  },
+  {
+   "t0": 1.31,
+   "t1": 2.65,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": true,
+   "tipo_imagen": "persona",
+   "desc": "misma camara de seguridad: hombre sentado al borde de la cama toma el celular de la mesa de luz",
+   "mirada_a_camara": false,
+   "orientacion": "no_mira_a_camara",
+   "postura": "sentado al borde de la cama",
+   "animo": "molesto",
+   "apertura": "seco",
+   "salida": "seco"
+  },
+  {
+   "t0": 2.65,
+   "t1": 4.0,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": true,
+   "tipo_imagen": "persona",
+   "desc": "misma camara de seguridad: hombre se acerca al televisor apagado y acomoda las sabanas en el pie de la cama",
+   "mirada_a_camara": false,
+   "orientacion": "no_mira_a_camara",
+   "postura": "de pie y agachado junto a la cama",
+   "animo": "inquieto",
+   "apertura": "seco",
+   "salida": "seco"
+  },
+  {
+   "t0": 4.0,
+   "t1": 5.31,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": true,
+   "tipo_imagen": "persona",
+   "desc": "misma camara de seguridad: hombre enciende el televisor, se agacha ante el y vuelve a la cama con la manta",
+   "mirada_a_camara": false,
+   "orientacion": "no_mira_a_camara",
+   "postura": "de pie, agachado, sentado",
+   "animo": "desvelado",
+   "apertura": "seco",
+   "salida": "seco"
+  },
+  {
+   "t0": 5.31,
+   "t1": 6.65,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": true,
+   "tipo_imagen": "persona",
+   "desc": "misma camara de seguridad: hombre acostado con el televisor encendido iluminando el cuarto, tapandose el oido",
+   "mirada_a_camara": false,
+   "orientacion": "no_mira_a_camara",
+   "postura": "acostado",
+   "animo": "agobiado",
+   "apertura": "seco",
+   "salida": "seco"
+  },
+  {
+   "t0": 6.65,
+   "t1": 8.45,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": true,
+   "tipo_imagen": "persona",
+   "desc": "misma camara de seguridad: televisor apagado, hombre acostado de costado con la mano en la oreja",
+   "mirada_a_camara": false,
+   "orientacion": "no_mira_a_camara",
+   "postura": "acostado",
+   "animo": "agobiado",
+   "apertura": "seco",
+   "salida": "seco"
+  },
+  {
+   "t0": 8.45,
+   "t1": 11.88,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona",
+   "toma": "selfie",
+   "desc": "selfie de hombre en camiseta azul sentado en la cama de noche mostrando sobre Tinicalm con un parche en la mano",
+   "mirada_a_camara": true,
+   "orientacion": "frente",
+   "postura": "sentado en la cama frente al televisor",
+   "animo": "serio, cansado",
+   "apertura": "seco",
+   "salida": "seco"
+  },
+  {
+   "t0": 11.88,
+   "t1": 15.05,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "toma": "selfie",
+   "desc": "selfie del mismo hombre muestra un parche y se lo lleva detras de la oreja mientras habla a camara",
+   "mirada_a_camara": true,
+   "orientacion": "frente",
+   "postura": "sentado en la cama",
+   "animo": "tranquilo, explicativo",
+   "apertura": "seco",
+   "salida": "seco"
+  },
+  {
+   "t0": 15.05,
+   "t1": 18.22,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona",
+   "desc": "hombre acostado de noche con un parche detras de la oreja se frota la cara, camara cercana; mira a camara solo al final",
+   "mirada_a_camara": false,
+   "orientacion": "no_mira_a_camara",
+   "postura": "acostado en la almohada, close-up",
+   "animo": "cansado, agobiado",
+   "apertura": "seco",
+   "salida": "seco"
+  },
+  {
+   "t0": 18.22,
+   "t1": 23.28,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": true,
+   "tipo_imagen": "persona",
+   "desc": "camara de seguridad del dormitorio: hombre durmiendo placidamente de costado, cambia de postura hacia 22 s",
+   "mirada_a_camara": false,
+   "orientacion": "no_mira_a_camara",
+   "postura": "acostado, plano general fijo",
+   "animo": "sereno, dormido",
+   "apertura": "seco",
+   "salida": "seco"
+  },
+  {
+   "t0": 23.28,
+   "t1": 33.36,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "toma": "selfie",
+   "desc": "selfie en cocina de hombre en camiseta gris con una taza de cafe en la mano, habla a camara sonriendo (toma continua)",
+   "mirada_a_camara": true,
+   "orientacion": "frente",
+   "postura": "de pie en la cocina, plano medio",
+   "animo": "feliz, relajado",
+   "apertura": "seco",
+   "salida": "seco"
+  },
+  {
+   "t0": 33.36,
+   "t1": 42.1,
+   "quien": "placa",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "animada",
+   "bn": false,
+   "tipo_imagen": "placa",
+   "desc": "endcard animada identica a la de G1: bosque desenfocado, sobre Tinicalm con parche sobre musgo; entran titulo dorado «Recupera tu silencio», lista Garantia de 30 dias / Compra 2 unidades y llevate la tercera gratis / Envio gratis, boton «Pidelo en Floravance.com» y pastilla «Haz clic en el boton de MAS INFORMACION» con mano que toca (~38,8 s)",
+   "apertura": "seco"
+  }
+ ],
+ "transiciones": [],
+ "cortes_falsos_scene": [
+  [
+   5.0,
+   5.0
+  ],
+  [
+   13.57,
+   13.57
+  ],
+  [
+   24.13,
+   24.13
+  ],
+  [
+   26.1,
+   26.1
+  ],
+  [
+   26.7,
+   26.7
+  ],
+  [
+   28.73,
+   28.87
+  ],
+  [
+   29.87,
+   29.93
+  ],
+  [
+   31.27,
+   31.27
+  ],
+  [
+   32.03,
+   32.03
+  ],
+  [
+   34.2,
+   34.23
+  ]
+ ],
+ "overlays": [
+  {
+   "t0": 0.0,
+   "t1": 4.0,
+   "tipo": "cartel",
+   "texto": "Así se ven 7 años de tinnitus una noche cualquiera..🦻👂",
+   "caja": [
+    0.1,
+    0.22,
+    0.9,
+    0.32
+   ]
+  },
+  {
+   "t0": 4.0,
+   "t1": 8.45,
+   "tipo": "cartel",
+   "texto": "Los pitidos en mi oído son insoportables y tengo que prender la televisión....",
+   "caja": [
+    0.1,
+    0.22,
+    0.9,
+    0.35
+   ]
+  },
+  {
+   "t0": 8.45,
+   "t1": 11.88,
+   "tipo": "cartel",
+   "texto": "Hoy es mi primer día de terapía transdermica con estos parches",
+   "caja": [
+    0.12,
+    0.21,
+    0.88,
+    0.35
+   ]
+  },
+  {
+   "t0": 11.88,
+   "t1": 15.05,
+   "tipo": "cartel",
+   "texto": "Un Parche al día detrás de la oreja",
+   "caja": [
+    0.12,
+    0.22,
+    0.88,
+    0.32
+   ]
+  },
+  {
+   "t0": 15.05,
+   "t1": 18.22,
+   "tipo": "cartel",
+   "texto": "VOLVEMOS EN 30 DÍAS A VER QUE TAL FUNCIONÓ....",
+   "caja": [
+    0.1,
+    0.22,
+    0.9,
+    0.32
+   ]
+  },
+  {
+   "t0": 18.22,
+   "t1": 23.28,
+   "tipo": "cartel",
+   "texto": "DÍA 30: Ahora mis noches se ven así: SILENCIO",
+   "caja": [
+    0.08,
+    0.22,
+    0.92,
+    0.32
+   ]
+  }
+ ],
+ "subtitulo": {
+  "hay": true,
+  "estilo": "caja_blanca_texto_negro",
+  "color_caja": "blanco",
+  "mayusculas": false,
+  "karaoke": false,
+  "y_centro": 0.77,
+  "altura_fija": true,
+  "nota": "solo en el tramo 23,3-33,4 s (selfie de cocina): chunks de 1-2 lineas en caja blanca redondeada con texto negro, minusculas, con huecos entre frases; y 0,76-0,78 sobre la mano/taza. Textos: «en las noches esos», «pitidos se hacían más fuertes y no me dejaban dormir», «30 días con esto y por fin descanso como no lo hacía», «años son los parches», «tinicalm de floravance», «te dejo abajo el botón», «más información para que consigas los tuyos». Antes de 23,3 s no hay subtitulo: los textos de arriba se tomaron como carteles; sin subtitulo en el endcard"
+ },
+ "musica": null,
+ "estructura": {
+  "broll_hasta_s": 33.36,
+  "pct_persona_sola": 0.315
+ },
+ "no_determinado": [
+  "si los textos de 0-23,3 s (fuente tipo TikTok, blanco con sombra suave, sin caja, 1 por plano, y~0,27 fijo) son carteles o el subtitulo de lo que dice: se modelaron como overlays tipo cartel porque duran todo el plano (incluso cruzan 5 cortes con la misma frase) y no cambian por palabra",
+  "plano 8,45-11,88: si el hombre habla (boca cerrada en casi todo el plano; se tomo broll con VO). Plano 11,88-15,05 se tomo aroll porque la boca se mueve",
+  "plano 15,05-18,22: si es selfie o camara sobre la almohada (toma no asignada)",
+  "los 6 planos de camara de seguridad parecen saltos de tiempo de un mismo clip con corte seco; se contaron como 6 planos (cortes en 1,31 / 2,65 / 4,0 / 5,31 / 6,65)",
+  "musica y sonido: no se evaluaron"
+ ]
+}

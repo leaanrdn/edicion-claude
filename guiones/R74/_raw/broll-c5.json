@@ -1,0 +1,418 @@
+[
+ {
+  "id": "c5-P01-FRASCO-HOOK",
+  "titulo": "hook: mano que muestra el frasco Mentra (mitad de arriba del split)",
+  "para": "c5 [HOOK]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up mano de mujer de pie sosteniendo el frasco de gotero Mentra de frente, la etiqueta al centro, llenando medio cuadro; no mira a cámara, sólo la mano en cuadro. Cocina de día desenfocada.",
+  "veo": "Static camera. The hand turns the dropper bottle slowly to show the label, then tilts it back to the front. No dialogue.",
+  "nota": "t5 planos 1, 2 (de 0,0 a 3,8) · pantalla dividida arriba-abajo: el frasco ocupa la MITAD DE ARRIBA y nuestro a-roll (la mujer en selfie) la de abajo; plano 1 etiqueta de frente, plano 2 etiqueta girada. En edición, sobre la costura del medio: caja blanca «debo advertirte esto» + caja roja «sobre Mentra!!» (texto hook del cliente: «Pitido en el oído: debo advertirte esto sobre Mentra»), 0-3,3 s."
+ },
+ {
+  "id": "c5-P03-MANOS-FRASCO",
+  "titulo": "manos que sostienen el frasco frente a cámara",
+  "para": "c5 [HOOK + DOLOR]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up manos de mujer de pie sosteniendo el frasco de gotero Mentra frente a cámara, el frasco llena medio cuadro; no mira a cámara, sólo las manos en cuadro. Cocina de día desenfocada.",
+  "veo": "Static camera. The hands hold the dropper bottle steady and move it slightly closer to the lens. No dialogue.",
+  "nota": "t5 plano 3 · 3,8-5,1 s · pantalla completa · VIDEO. Frase: «Escuchame bien, porque esto es una advertencia». Manos de la MISMA MUJER DEL A-ROLL."
+ },
+ {
+  "id": "c5-P05-FRASCO-MESADA-MANO",
+  "titulo": "frasco sobre la mesada con una mano al costado",
+  "para": "c5 [HOOK + DOLOR]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up del frasco de gotero Mentra de pie sobre una mesada oscura, de frente, llenando el cuadro; una mano de mujer lo toma; no mira a cámara, sólo la mano en cuadro. Cocina blanca desenfocada.",
+  "veo": "Static camera. The hand slides in from the right and rests on the dropper bottle. No dialogue.",
+  "nota": "t5 plano 5 · 6,2-7,3 s · pantalla completa · VIDEO. Frase: «Si le das Mentra…»."
+ },
+ {
+  "id": "c5-P06-FRASCO-CLOSE-INCLINADO",
+  "titulo": "close-up del frasco inclinado en la mano",
+  "para": "c5 [HOOK + DOLOR]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up del frasco de gotero Mentra inclinado en la mano derecha de una mujer, visto desde arriba, la etiqueta llena el cuadro; no mira a cámara, sólo la mano en cuadro; living de día desenfocado.",
+  "veo": "Static camera. The hand tilts the dropper bottle a little more toward the lens. No dialogue.",
+  "nota": "t5 plano 6 · 7,3-7,9 s · pantalla completa · VIDEO. Frase: «…a tu marido». Plano de 0,6 s: va seguido del 5."
+ },
+ {
+  "id": "c5-P09-MARIDO-DUERME",
+  "titulo": "el marido duerme profundo de lado",
+  "para": "c5 [HOOK + DOLOR]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 45 años, barba corta, acostado de lado en la cama, durmiendo profundo, sereno; no mira a cámara. Dormitorio de noche, velador cálido tenue que le ilumina la cara. no text.",
+  "veo": "Static camera. He breathes slowly, asleep, and shifts his head slightly on the pillow. No dialogue.",
+  "nota": "t5 plano 9 · 9,9-10,6 s · pantalla completa · VIDEO. Frase: «puede empezar a dormir de corrido». EL MARIDO = hombre 45 con barba corta, el mismo en todos los clips que lo muestran; en la ref es otro hombre."
+ },
+ {
+  "id": "c5-P10-MARIDO-DESPIERTA",
+  "titulo": "el marido se despierta descansado y se estira",
+  "para": "c5 [DOLOR 1/4]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 45 años, barba corta, sentado al borde de la cama estirando los brazos hacia arriba, descansado y sonriente; no mira a cámara. Dormitorio luminoso de mañana, cortinas claras. no text.",
+  "veo": "Static camera. He sits on the edge of the bed and stretches both arms up, smiling, rested. No dialogue.",
+  "nota": "t5 plano 10 · 10,6-11,5 s · pantalla completa · VIDEO. Frase: «Sí, toda la noche…». Ráfaga con 9, 11 y 12."
+ },
+ {
+  "id": "c5-P11-MARIDO-PERFIL-VENTANA",
+  "titulo": "perfil del marido junto a la ventana, respira hondo",
+  "para": "c5 [DOLOR 1/4]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Primer plano de perfil: hombre argentino 45 años, barba corta, de pie junto a una ventana con cortina clara, ojos cerrados, respira hondo, relajado; de perfil, no mira a cámara. Luz de mañana. no text.",
+  "veo": "Static camera. He lifts his chin slightly and breathes in deeply, relaxed, eyes closed. No dialogue.",
+  "nota": "t5 plano 11 · 11,5-12,8 s · pantalla completa · VIDEO. Frase: «sin levantarse a las tres…»."
+ },
+ {
+  "id": "c5-P12-DESPERTADOR",
+  "titulo": "reloj despertador sin sonar en la mesita",
+  "para": "c5 [DOLOR 1/4]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Close-up de un reloj despertador analógico de agujas que marca las 3:00 sobre una mesita de luz, junto a un vaso de agua; de noche, iluminado por un velador cálido tenue; nadie en cuadro. no text.",
+  "veo": "Static camera. The second hand ticks past 3:00 in the dim warm lamplight; nothing else moves. No dialogue.",
+  "nota": "t5 plano 12 · 12,8-14,4 s · pantalla completa · VIDEO. Frase: «…a dar vueltas por la casa» (de noche, las 3:00: la noche ya no está prohibida, 08-10). El plano 12 de la ref es el marido taladrando madera; ese contenido va en c5-P27."
+ },
+ {
+  "id": "c5-P15-OIDO-3D",
+  "titulo": "render 3d: ondas de sonido entrando al oído",
+  "para": "c5 [DOLOR 1/4]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: sección del oído humano, ondas de sonido luminosas que entran por el canal auditivo hasta el oído interno, fondo oscuro azulado. no text.",
+  "veo": "Slow push-in. Glowing sound waves travel along the ear canal toward the inner ear. No dialogue.",
+  "nota": "t5 plano 15 · 15,8-17,4 s · INSERT sobre nuestro a-roll (en la ref: recuadro a ~33-65 % de alto y ~13-89 % de ancho, debajo del mentón, sobre el pecho de la mujer; la frase es «Segundo, puede empezar a escuchar…») · VIDEO."
+ },
+ {
+  "id": "c5-P17-HERMANA-MESA",
+  "titulo": "dos mujeres charlan en la mesa y el marido escucha al fondo",
+  "para": "c5 [DOLOR 2/4]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 40 años y su hermana conversan sentadas a la mesa del comedor; al fondo, un hombre argentino 45 años escucha atento; nadie mira a cámara, animados. Living de día, luz de ventana. no text.",
+  "veo": "Static camera. The two women chat animatedly; the man in the background turns his head toward them, listening. No dialogue.",
+  "nota": "t5 plano 17 · 18,8-20,1 s · pantalla completa · VIDEO (el detector dice pip; el cuadro muestra pantalla completa). Frase: «…lo que hablás con tu hermana»."
+ },
+ {
+  "id": "c5-P18-MARIDO-ATENTO",
+  "titulo": "primer plano del marido escuchando atento en la mesa",
+  "para": "c5 [DOLOR 2/4]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Primer plano: hombre argentino 45 años, barba corta, sentado a la mesa, la cabeza ladeada escuchando atento con una sonrisa; no mira a cámara, content. Comedor de día. no text.",
+  "veo": "Static camera. He tilts his head, listening closely, and smiles at what he hears. No dialogue.",
+  "nota": "t5 plano 18 · 20,1-21,1 s · pantalla completa · VIDEO. Frase: «Se terminó el «¿qué?»…»."
+ },
+ {
+  "id": "c5-P21-MARIDO-APAGA-TELE",
+  "titulo": "el marido apunta el control a la tele y la apaga",
+  "para": "c5 [DOLOR 2/4]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 45 años, barba corta, sentado en el sillón del living apuntando el control remoto a la tele, que queda apagada; no mira a cámara, tranquilo. De noche, lámpara de pie cálida encendida. no text.",
+  "veo": "Static camera. He points the remote at the TV; the screen turns off and he relaxes into the couch. No dialogue.",
+  "nota": "t5 plano 21 · 23,0-24,5 s · pantalla completa · VIDEO. Frase: «se puede animar a apagar la tele para dormir»."
+ },
+ {
+  "id": "c5-P22-MANO-CONTROL",
+  "titulo": "close-up de la mano que aprieta el botón rojo del control",
+  "para": "c5 [DOLOR 2/4]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "Close-up manos de hombre sentado apretando el botón rojo de un control remoto; no mira a cámara, sólo las manos en cuadro. Living de noche desenfocado, luz cálida de lámpara. no text.",
+  "veo": "Static camera. A thumb presses the red button on the remote and holds it for a moment. No dialogue.",
+  "nota": "t5 plano 22 · 24,5-27,0 s · pantalla completa · VIDEO. Plano de 2,5 s en la ref; acá cubre el final de la frase de la tele apagada."
+ },
+ {
+  "id": "c5-P23-LIVING-SILENCIO",
+  "titulo": "living en silencio, el marido lee con la tele apagada",
+  "para": "c5 [DOLOR 3/4]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Plano medio del living de día: hombre argentino 45 años, barba corta, sentado en el sillón leyendo un libro, tele apagada al fondo; no mira a cámara, sereno. no text.",
+  "veo": "Static camera. He turns a page of the book, calm; dust floats in the window light. No dialogue.",
+  "nota": "t5 plano 23 · 27,0-28,9 s · pantalla completa · VIDEO. Frase: «¿Te imaginás el silencio? Aterrador»."
+ },
+ {
+  "id": "c5-P25-MAL-HUMOR-DIVIDIDO",
+  "titulo": "dividido en dos: mal humor al despertar / sonriente",
+  "para": "c5 [DOLOR 3/4]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Imagen dividida en dos mitades verticales por una línea blanca: izquierda, hombre argentino 45 años acostado, ceño fruncido y molesto; derecha, el mismo hombre sentado en la cama, sonriente y estirándose. No mira a cámara. no text.",
+  "veo": "Static camera. Both halves move at once: on the left he grumbles in bed, on the right he sits up smiling. No dialogue.",
+  "nota": "t5 plano 25 · 29,8-31,2 s · pantalla completa · VIDEO, dos paneles verticales (antes/después) con línea blanca al medio (en la ref: torso con panza antes/después). Frase: «puede dejar de levantarse de mal humor»."
+ },
+ {
+  "id": "c5-P27-MARIDO-TALADRA",
+  "titulo": "el marido taladra una tabla con ganas, de mañana",
+  "para": "c5 [DOLOR 3/4]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 45 años, barba corta, de pie taladrando una tabla en la mesa de trabajo del garaje de su casa, sonriente y concentrado; no mira a cámara. Luz de mañana por la ventana. no text.",
+  "veo": "Static camera. He drills into the plank with a smile, sawdust falling, then checks his work. No dialogue.",
+  "nota": "t5 plano 27 · 33,6-34,8 s · pantalla completa · VIDEO. Frase: «y tener ganas de hacer cosas a la mañana». Contenido tomado del plano 12 de la ref (taladro), ubicado acá por nuestra frase."
+ },
+ {
+  "id": "c5-P28-MARIDO-CAFE",
+  "titulo": "el marido sonríe con la taza de café en la cocina",
+  "para": "c5 [DOLOR 4/4]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Primer plano: hombre argentino 45 años, barba corta, de pie, sonriendo con una taza de café en la cocina, un hombro desenfocado en primer plano; no mira a cámara, content. Luz de mañana. no text.",
+  "veo": "Static camera, subtle motion. He smiles and lifts the cup a little. No dialogue.",
+  "nota": "t5 plano 28 · 34,8-35,8 s · pantalla completa · VIDEO. En la ref es FOTO con zoom leve: el zoom va en edición. Frase: «Sí, a la mañana»."
+ },
+ {
+  "id": "c5-P30-MANOS-LLAVES",
+  "titulo": "manos que toman las llaves junto a la puerta",
+  "para": "c5 [DOLOR 4/4]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "Close-up manos de hombre de pie tomando las llaves de un gancho junto a la puerta de entrada; no mira a cámara, sólo las manos en cuadro. Interior de día. no text.",
+  "veo": "Static camera. A hand lifts the keys from the hook and closes around them. No dialogue.",
+  "nota": "t5 plano 30 · 37,4-38,7 s · pantalla completa · VIDEO (el detector dice pip; el cuadro muestra pantalla completa). Frase: «le pueden volver las ganas de salir»."
+ },
+ {
+  "id": "c5-P31-MATE-HUMEANTE",
+  "titulo": "mate humeante que se pasan los amigos",
+  "para": "c5 [DOLOR 4/4]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Close-up de un mate humeante con bombilla sobre la mesa del living; al fondo desenfocado, manos de amigos que se pasan el mate. Luz cálida de día. no text.",
+  "veo": "Static camera. Steam rises from the mate while a hand reaches in and takes it. No dialogue.",
+  "nota": "t5 plano 31 · 38,7-39,9 s · pantalla completa · VIDEO. Frase: «de juntarse con amigos»."
+ },
+ {
+  "id": "c5-P32-MARIDO-RIE-AMIGOS",
+  "titulo": "primer plano del marido riéndose entre amigos",
+  "para": "c5 [DOLOR 4/4]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Primer plano: hombre argentino 45 años, barba corta, sentado, riéndose de lado, rodeado de amigos desenfocados en un living; de perfil, no mira a cámara, content. Luz cálida de día. no text.",
+  "veo": "Static camera. He laughs warmly and turns his head toward a friend off-frame. No dialogue.",
+  "nota": "t5 plano 32 · 39,9-41,3 s · pantalla completa · VIDEO. Frase: «de ir a lugares con gente». Plano muy cercano, cálido."
+ },
+ {
+  "id": "c5-P35-FRASCO-CENTRADO",
+  "titulo": "frasco Mentra solo sobre la mesada, centrado",
+  "para": "c5 [DOLOR + SEMILLA DE CONSECUENCIA]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up del frasco de gotero Mentra solo, de pie y centrado sobre una mesada oscura de granito, cámara a la altura del frasco, sin manos; una planta verde desenfocada detrás. Luz de día.",
+  "veo": "Static camera. The dropper bottle stays still; the plant behind sways very slightly. No dialogue.",
+  "nota": "t5 plano 35 · 45,0-46,4 s · pantalla completa · VIDEO. Frase: «si no estás preparada para todo esto»."
+ },
+ {
+  "id": "c5-P36-MANOS-GIRAN-FRASCO",
+  "titulo": "manos que giran el frasco entre ambas manos",
+  "para": "c5 [DOLOR + SEMILLA DE CONSECUENCIA]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up manos de mujer de pie girando el frasco de gotero Mentra entre ambas manos sobre una mesada oscura; no mira a cámara, sólo las manos en cuadro.",
+  "veo": "Static camera. Both hands turn the dropper bottle slowly, then set it down. No dialogue.",
+  "nota": "t5 plano 36 · 46,4-47,5 s · INSERT en la ref (el cuadro muestra pantalla completa; confirmar con el análisis) · VIDEO. Frase: «no se lo des». Manos de la MISMA MUJER DEL A-ROLL."
+ },
+ {
+  "id": "c5-P36b-TELE-FUERTE",
+  "titulo": "el marido sube el volumen de la tele",
+  "para": "c5 [SEMILLA DE CONSECUENCIA]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 45 años, barba corta, sentado en el sillón mirando la tele y subiendo el volumen con el control remoto, tele encendida; no mira a cámara, resignado. Living de día. no text.",
+  "veo": "Static camera. He presses the remote to raise the volume and leans back with a tired look. No dialogue.",
+  "nota": "t5 plano 36 (estilo) · clip extra: el guión es más largo que la ref. Frase: «cada año la tele un poco más fuerte»."
+ },
+ {
+  "id": "c5-P36c-MARIDO-TOCA-OREJA",
+  "titulo": "el marido se toca la oreja, agobiado",
+  "para": "c5 [SEMILLA DE CONSECUENCIA]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Primer plano de perfil: hombre argentino 45 años, barba corta, sentado, toca su oreja con dos dedos, agobiado; de perfil, no mira a cámara. Living de día. no text.",
+  "veo": "Static camera. He touches his ear with two fingers, frowns and sighs. No dialogue.",
+  "nota": "t5 plano 18 (estilo, primer plano de él) · clip extra: el guión es más largo que la ref. Frase: «él cada vez más acostumbrado a vivir con ese pitido»."
+ },
+ {
+  "id": "c5-P38-FRASCO-BURBUJAS",
+  "titulo": "frasco Mentra envuelto en plástico de burbujas, vista desde arriba",
+  "para": "c5 [PRODUCTO 2/3]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Vista cenital: frasco de gotero Mentra envuelto en plástico de burbujas sobre una mesa de madera clara; hojas verdes en la esquina. Luz de día.",
+  "veo": "Static camera. The wrapped dropper bottle rests still; a leaf at the corner trembles slightly. No dialogue.",
+  "nota": "t5 plano 38 · 50,4-50,8 s · pantalla completa · VIDEO. Frase: «Mentra tiene…». Plano de 0,4 s."
+ },
+ {
+  "id": "c5-P39-GINKGO-REAL",
+  "titulo": "manos con hojas de ginkgo biloba reales",
+  "para": "c5 [PRODUCTO 2/3]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Close-up manos de mujer de pie sosteniendo hojas de ginkgo biloba verdes en forma de abanico, sobre una mesa de madera clara; no mira a cámara, sólo las manos en cuadro. no text.",
+  "veo": "Static camera. The hands turn the ginkgo leaves gently toward the light. No dialogue.",
+  "nota": "t5 plano 39 · 50,8-52,0 s · INSERT en la ref (manos) · VIDEO. Frase: «ginkgo para el riego del oído». Ginkgo nombrado: clip REAL; o DEL BANCO ingredientes/real/ (hoja de ginkgo real), nunca el 3D dorado."
+ },
+ {
+  "id": "c5-P40-OIDO-CAPILARES-3D",
+  "titulo": "render 3d: sangre que llega al oído interno",
+  "para": "c5 [PRODUCTO 2/3]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: oído interno con capilares finos por donde corre sangre brillante hacia la cóclea, tonos rojos y azules sobre fondo oscuro. no text.",
+  "veo": "Slow push-in. Bright blood cells flow through the thin capillaries toward the cochlea. No dialogue.",
+  "nota": "t5 plano 40 · 52,0-53,0 s · pantalla completa · VIDEO. Frase: «…para el riego del oído» (en la ref, 3D del cuerpo con puntos azules).",
+  "banco": "oido/circulacion/r66-c3_blood-vessels-lighting-up.mp4",
+  "banco_desc": "Una animación 3D del oído interno con una hoja de ginkgo que flota y sale del encuadre hacia la derecha.",
+  "banco_dur": 6.0
+ },
+ {
+  "id": "c5-P41-MELISA-MANOS",
+  "titulo": "manos con hojas frescas de melisa",
+  "para": "c5 [PRODUCTO 2/3]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Close-up manos de mujer de pie sosteniendo hojas frescas de melisa sobre una mesa de madera clara; no mira a cámara, sólo las manos en cuadro. Luz de día. no text.",
+  "veo": "Static camera. The hands rub a melissa leaf lightly between the fingers. No dialogue.",
+  "nota": "t5 plano 41 · 53,0-54,6 s · pantalla completa · VIDEO. Frase: «melisa para la ansiedad y el descanso». Distinto del 39: acá hojas de melisa, sobre madera, plano más abierto."
+ },
+ {
+  "id": "c5-P42-NERVIOS-3D",
+  "titulo": "render 3d: neuronas y fibras nerviosas con impulsos azules",
+  "para": "c5 [PRODUCTO 2/3]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: neuronas y fibras nerviosas luminosas conectadas, impulsos azules que viajan por los nervios, sobre fondo oscuro. no text.",
+  "veo": "Slow push-in. Blue impulses travel along the glowing nerve fibers between the neurons. No dialogue.",
+  "nota": "t5 plano 42 · 54,6-55,8 s · pantalla completa · VIDEO. Frase: «B6, B9 y B12» (en la ref, 3D del estómago con moléculas)."
+ },
+ {
+  "id": "c5-P43-ANTIOXIDANTES-3D",
+  "titulo": "render 3d: esferas azules protegiendo el flujo de sangre",
+  "para": "c5 [PRODUCTO 2/3]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: glóbulos rojos en un vaso sanguíneo con esferas azules brillantes que recorren el flujo y lo protegen, tonos rojos. no text.",
+  "veo": "Slow push-in. Blue glowing spheres drift through the red blood cells in the vessel. No dialogue.",
+  "nota": "t5 plano 43 · 55,8-57,8 s · pantalla completa · VIDEO. Frase: «vitamina C y selenio»."
+ },
+ {
+  "id": "c5-P44-SUBLINGUAL-3D",
+  "titulo": "render 3d sublingual: gotas que se absorben debajo de la lengua",
+  "para": "c5 [PRODUCTO 3/3]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: sección de la boca, gotas rosadas que se absorben debajo de la lengua y pasan a la sangre, fondo oscuro. no text.",
+  "veo": "Slow push-in. Pink drops sink under the tongue and merge into the bloodstream. No dialogue.",
+  "nota": "t5 plano 44 (estilo, mano con cápsula en la ref) · 57,8-58,9 s · pantalla completa · VIDEO. Frase: «Va debajo de la lengua». La pipeta nunca entra a la boca: o DEL BANCO sublingual/."
+ },
+ {
+  "id": "c5-P44b-GOTERO-ROSA",
+  "titulo": "macro del gotero afuera con líquido rosa",
+  "para": "c5 [PRODUCTO 3/3]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Macro: mano de mujer de pie sosteniendo el gotero de Mentra afuera del frasco, líquido rosa en la pipeta, sin gotas cayendo; no mira a cámara, sólo la mano; el frasco llena medio cuadro detrás, desenfocado.",
+  "veo": "Macro static shot. The hand holds the dropper still, the pink liquid shimmers in the light. No dialogue.",
+  "nota": "t5 plano 44 (macro de mano con el producto) · clip extra: el guión es más largo. Frase: «quince gotas a la mañana y quince a la noche». Manos de la MISMA MUJER DEL A-ROLL."
+ },
+ {
+  "id": "c5-P45b-MARIDO-TRANQUILO",
+  "titulo": "el marido tranquilo en el sillón con una taza",
+  "para": "c5 [PRODUCTO + PRUEBA SOCIAL]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 45 años, barba corta, sentado en el sillón con la tele a bajo volumen y una taza en la mano, tranquilo y sonriente; no mira a cámara. Living de día. no text.",
+  "veo": "Static camera. He takes a sip from the cup, calm, the TV murmuring softly. No dialogue.",
+  "nota": "t5 plano 45 (cierre de la lista de beneficios) · clip extra: el guión es más largo. Frase: «Se lo baja»."
+ },
+ {
+  "id": "c5-P45c-FRASCO-DESAYUNO",
+  "titulo": "frasco Mentra en la mesa del desayuno",
+  "para": "c5 [PRODUCTO + PRUEBA SOCIAL]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up del frasco de gotero Mentra sobre la mesa del comedor, junto a dos tazas de café, de frente, llenando medio cuadro. Luz de mañana por la ventana.",
+  "veo": "Static camera. Steam rises from the cups beside the dropper bottle. No dialogue.",
+  "nota": "t5 plano 44 (estilo producto) · clip extra: el guión es más largo. Frase: «más de 5.000 personas en Argentina»."
+ },
+ {
+  "id": "c5-P45d-MANO-VOLUMEN",
+  "titulo": "mano que sube el volumen del control, tele de fondo",
+  "para": "c5 [OFERTA 1/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "Close-up manos de hombre sentado subiendo el volumen con el control remoto; la tele encendida desenfocada al fondo; no mira a cámara, sólo las manos en cuadro. Living de día. no text.",
+  "veo": "Static camera. A thumb presses the volume button repeatedly. No dialogue.",
+  "nota": "t5 plano 22 (estilo, manos con control) · clip extra: el guión es más largo. Frase: «mañana va a estar igual, con la tele fuerte otra vez»."
+ },
+ {
+  "id": "c5-P46-FRASCO-NEGRO",
+  "titulo": "frasco Mentra sobre fondo negro, giro lento",
+  "para": "c5 [OFERTA 1/2]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "Close-up del frasco de gotero Mentra de pie, de frente sobre fondo negro, apenas girado, reflejo en el piso oscuro, iluminación de estudio; llena medio cuadro.",
+  "veo": "Static camera, the dropper bottle rotates slowly; soft rim light. No dialogue.",
+  "nota": "t5 planos 46, 47 (de 59,9 a 61,7) · pantalla completa · VIDEO. Frase: «Tiene 60 días de garantía». En el plano 47 de la ref entra un sello metálico «GARANTÍA 30 DÍAS · DEVOLUCIÓN» arriba a la derecha: en edición «60 DÍAS» (no se genera)."
+ },
+ {
+  "id": "c5-P48-MANOS-ABREN-CAJA",
+  "titulo": "manos que abren la tapa de una caja Mentra",
+  "para": "c5 [OFERTA 1/2]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up manos de mujer abriendo la tapa de una caja negra de Mentra sobre una mesa clara; no mira a cámara, sólo las manos en cuadro. Luz de día.",
+  "veo": "Static camera. A finger lifts the box flap open. No dialogue.",
+  "nota": "t5 plano 48 · 61,7-62,8 s · pantalla completa · VIDEO (el detector dice pip; el cuadro muestra pantalla completa). Frase: «si no le baja…»."
+ },
+ {
+  "id": "c5-P49-FRASCO-MANO-CAJA",
+  "titulo": "mano que sostiene el frasco inclinado, caja negra al fondo",
+  "para": "c5 [OFERTA 1/2]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up manos de mujer sosteniendo el frasco de gotero Mentra inclinado, la etiqueta llena medio cuadro; no mira a cámara, sólo las manos en cuadro. Fondo claro desenfocado con una caja negra.",
+  "veo": "Static camera. The hand holds the dropper bottle tilted and steady. No dialogue.",
+  "nota": "t5 plano 49 · 62,8-63,8 s · pantalla completa · VIDEO. Frase: «te devuelven todo el dinero». Manos de la MISMA MUJER DEL A-ROLL.",
+  "banco": "frasco/real/r69-ad1_hand-turning-dropper-bottle.mp4",
+  "banco_desc": "una mano sostiene un frasco ámbar de suplemento Mentra Labs frente a un fondo de plantas en una cocina",
+  "banco_dur": 6.0
+ },
+ {
+  "id": "c5-P50-DOS-FRASCOS",
+  "titulo": "dos frascos Mentra juntos sobre la mesada oscura",
+  "para": "c5 [OFERTA 2/2]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up de dos frascos de gotero Mentra juntos sobre una mesada oscura, de frente, llenando el cuadro; una mano de mujer apoya uno; no mira a cámara, sólo la mano en cuadro. Cocina de día desenfocada.",
+  "veo": "Static camera. The hand rests on one of the two dropper bottles. No dialogue.",
+  "nota": "t5 plano 50 · 63,8-64,8 s · pantalla completa · VIDEO. Frase: «hoy está dos por uno con envío gratis»."
+ },
+ {
+  "id": "c5-P51-FRASCO-CLOSE-BAJO",
+  "titulo": "close-up del frasco en ambas manos, ángulo bajo",
+  "para": "c5 [OFERTA 2/2]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up de ambas manos de mujer sosteniendo el frasco de gotero Mentra recto, la etiqueta llena el cuadro, ángulo bajo; no mira a cámara, sólo las manos en cuadro; ventana luminosa desenfocada detrás.",
+  "veo": "Static camera. The hands hold the dropper bottle steady, the label facing the lens. No dialogue.",
+  "nota": "t5 plano 51 · 64,8-65,5 s · pantalla completa · VIDEO. Frase: «en la tienda oficial»."
+ },
+ {
+  "id": "c5-P53-ENDCARD",
+  "titulo": "endcard reciclada",
+  "para": "c5 [OFERTA 2/2]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ENDCARD RECICLADA (no se genera)",
+  "veo": "",
+  "nota": "t5 plano 53 · 67,1-69,1 s · pantalla completa · endcard: frasco sobre negro con «MENLAB.COM / EXCLUSIVO PARA HOMBRES» abajo. Se recicla una placa Mentra ya hecha (R68 ad7/ad4) con la oferta; no se genera."
+ }
+]

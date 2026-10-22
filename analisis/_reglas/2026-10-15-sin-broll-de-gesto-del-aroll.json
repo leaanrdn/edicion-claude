@@ -1,0 +1,16 @@
+{
+  "fecha": "15-10",
+  "quien": "Leandro",
+  "cita": "«los b-rolls que corresponden a la imagen del a-roll y el cambio es simplemente gesto de manos, prefiero que los quites porque estan mal analizados» (R75 c4)",
+  "reglas_archivo": "reglas/PROMPTS-E-IMAGENES.md",
+  "reglas_seccion": "## A-roll POV = UN solo prompt-imagen: un gesto distinto de las manos NO pide imagen nueva · POV = «Handheld POV.» (15-10, R75 c4)",
+  "reglas_texto": "(15-10, Leandro) Un b-roll que sale de la imagen del a-roll y sólo cambia el GESTO de las manos NO va: en la referencia es el mismo clip del a-roll (recorte o gesto), el análisis lo tomó mal como plano aparte. Se QUITA del doc (no se pasa a «Veo desde la madre»). R75 c4: fuera «manos se abren hacia el taller» (BLOQUE 1) y «manos abiertas, si no funciona» (último bloque); el bloque queda entero, sin nada encima.",
+  "skills": ["prompteo", "renovacion"],
+  "skill_texto": "(15-10, Leandro, R75 c4) B-roll que sale de la imagen del a-roll y sólo cambia el gesto de las manos → NO va (es el mismo clip de la ref, mal analizado): se quita y el bloque queda entero.",
+  "recordatorio": "B-roll que sale de la imagen del a-roll y sólo cambia el gesto de las manos → se QUITA (mismo clip de la ref, mal analizado) (Leandro 15-10, R75 c4).",
+  "imprevisto": {
+    "sintoma": "(15-10, COORDINADOR) R75 c4: quedaban 2 b-roll mudos POV que eran la imagen del BLOQUE 1 con otro gesto de manos",
+    "causa": "el análisis de t11 contó como planos aparte los recortes/gestos dentro de un mismo clip de Veo; al pasar el a-roll a una sola imagen los dejé como «Veo desde la madre» en vez de quitarlos",
+    "accion": "b-roll = gesto del a-roll → fuera; el bloque va entero"
+  }
+}

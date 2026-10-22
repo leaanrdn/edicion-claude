@@ -1,0 +1,149 @@
+{
+ "ref": "R68-jj5",
+ "eventos": [
+  {
+   "t": 0.0,
+   "tipo": "plano_entra",
+   "que": "B-ROLL pip — mujer ~48 camisa azul en oficina, mano en la mejilla, oreja con brillo (duotono azul)",
+   "donde": null,
+   "t_fin": 0.43,
+   "orden": 1,
+   "guion": {
+    "palabra": "1",
+    "dt": 0.0,
+    "idx_palabra": 0,
+    "frase": "1, 2, 3, 4, 5.",
+    "parte": "hook",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "1",
+    "dt": 0.43,
+    "idx_palabra": 0,
+    "frase": "1, 2, 3, 4, 5.",
+    "parte": "hook",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 0.43,
+   "tipo": "plano_entra",
+   "que": "B-ROLL pip — hombre ~55 junto a puerta de auto, columna y oido con luz naranja (atardecer)",
+   "donde": null,
+   "t_fin": 0.97,
+   "orden": 2,
+   "guion": {
+    "palabra": "1",
+    "dt": 0.43,
+    "idx_palabra": 0,
+    "frase": "1, 2, 3, 4, 5.",
+    "parte": "hook",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "2",
+    "dt": 0.31,
+    "idx_palabra": 1,
+    "frase": "1, 2, 3, 4, 5.",
+    "parte": "hook",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 0.97,
+   "tipo": "plano_entra",
+   "que": "B-ROLL pip — hombre ~50 al borde de la cama de noche, cerebro y columna en rojo",
+   "donde": null,
+   "t_fin": 1.43,
+   "orden": 3,
+   "guion": {
+    "palabra": "2",
+    "dt": 0.31,
+    "idx_palabra": 1,
+    "frase": "1, 2, 3, 4, 5.",
+    "parte": "hook",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "3",
+    "dt": 0.31,
+    "idx_palabra": 2,
+    "frase": "1, 2, 3, 4, 5.",
+    "parte": "hook",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 1.43,
+   "tipo": "plano_entra",
+   "que": "B-ROLL pip — hombre ~45 en cabina de avion, ojos apretados, mano en la mejilla/oreja",
+   "donde": null,
+   "t_fin": 1.97,
+   "orden": 4,
+   "guion": {
+    "palabra": "3",
+    "dt": 0.31,
+    "idx_palabra": 2,
+    "frase": "1, 2, 3, 4, 5.",
+    "parte": "hook",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "4",
+    "dt": 0.09,
+    "idx_palabra": 3,
+    "frase": "1, 2, 3, 4, 5.",
+    "parte": "hook",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 1.97,
+   "tipo": "plano_entra",
+   "que": "B-ROLL pip — render 3D de coclea con brasas rojas sobre fondo azul-negro",
+   "donde": null,
+   "t_fin": 2.5,
+   "orden": 5,
+   "guion": {
+    "palabra": "4",
+    "dt": 0.09,
+    "idx_palabra": 3,
+    "frase": "1, 2, 3, 4, 5.",
+    "parte": "hook",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "5",
+    "dt": 0.36,
+    "idx_palabra": 4,
+    "frase": "1, 2, 3, 4, 5.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 2.5,
+   "tipo": "plano_entra",
+   "que": "A-ROLL full — medico ~35 sentado, un solo plano fijo hasta el final",
+   "donde": null,
+   "t_fin": 87.72,
+   "orden": 6,
+   "guion": {
+    "palabra": "5",
+    "dt": 0.36,
+    "idx_palabra": 4,
+    "frase": "1, 2, 3, 4, 5.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "aquí",
+    "dt": 0.14,
+    "idx_palabra": 243,
+    "frase": "Y la solución transdérmica con Tinicalm está justo aquí.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  }
+ ]
+}

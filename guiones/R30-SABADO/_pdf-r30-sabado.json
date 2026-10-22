@@ -1,0 +1,136 @@
+{
+  "md": "guiones/R30-SABADO/mentra-r30-sabado-10.md",
+  "out": "C:/Users/user/Downloads/R30-SABADO-guiones.pdf",
+  "titulo": "MENTRA LABS — R30 · SÁBADO",
+  "subtitulo": "Público del día: <b>personas 30-50 con insomnio que todavía no identificaron el zumbido como causa</b>. No se reconocen como pacientes de tinnitus: para ellos el problema es que no duermen.<br/><b>10 creativos = los 10 avatares del brief</b>, uno por creativo. Sin pizarrón y sin faceless: todas las piezas tienen cara.<br/><b>Los 10 editados y entregados.</b>",
+  "intro_titulo": "El ángulo que unifica la tanda",
+  "intro": "<b>No es que no podés dormir — es que hay algo sonando.</b> El arco entra siempre <b>por el insomnio</b>, que es con lo que este público sí se identifica, y <b>el pitido se revela recién en el bloque de mecanismo</b>, como la explicación de algo que ya venían escuchando sin registrarlo.<br/><br/>Ninguna pieza de primera persona abre nombrando el tinnitus. Si abriera por ahí, este público no se da por aludido: para ellos el ruidito es un detalle de la casa, no un síntoma. Por eso nueve de los diez hooks hablan de la noche sin dormir y de nada más; el que lo nombra es la doctora, y lo nombra para conectarlo.<br/><br/>Es el público más frío de la semana, así que la tanda va <b>informativa y sin venta directa</b>: cero datos de oferta en los diez creativos.",
+  "creativos": [
+    {
+      "n": 1,
+      "publico": "Mujer 34 · lo nota al apagar la luz",
+      "formato": "UGC talking-head · dormitorio a oscuras",
+      "dur": "37s",
+      "subs": "estáticos",
+      "hook": "Apago la luz y aparece un ruidito."
+    },
+    {
+      "n": 2,
+      "publico": "Hombre 38 · despierto en la cocina",
+      "formato": "UGC talking-head · cocina de madrugada",
+      "dur": "35s",
+      "subs": "karaoke",
+      "hook": "Tres de la mañana, otra vez despierto."
+    },
+    {
+      "n": 3,
+      "publico": "Doctora 40 · insomnio y zumbido, mismo origen",
+      "formato": "QA DUALCAST AUTORIDAD · cartel atrás (VO hombre)",
+      "dur": "38s",
+      "subs": "estáticos",
+      "hook": "¿El insomnio y el zumbido van juntos?"
+    },
+    {
+      "n": 4,
+      "publico": "Hombre 45 · horas mirando el techo",
+      "formato": "UGC talking-head · living",
+      "dur": "36s",
+      "subs": "karaoke",
+      "hook": "Te cuento cómo vengo durmiendo últimamente."
+    },
+    {
+      "n": 5,
+      "publico": "Mujer 40 · probó todas las rutinas",
+      "formato": "UGC unboxing · sobre acolchado",
+      "dur": "38s",
+      "subs": "estáticos",
+      "hook": "Probé todas las rutinas de sueño."
+    },
+    {
+      "n": 6,
+      "publico": "Pareja de 35 · los dos escuchaban lo mismo",
+      "formato": "DUALCAST · dormitorio (VO hombre)",
+      "dur": "38s",
+      "subs": "karaoke",
+      "hook": "¿Vos también lo escuchás de noche?"
+    },
+    {
+      "n": 7,
+      "publico": "Mujer 32 · trabaja de noche, duerme de día",
+      "formato": "UGC talking-head · persiana baja",
+      "dur": "37s",
+      "subs": "estáticos",
+      "hook": "Trabajo de noche y duermo de día."
+    },
+    {
+      "n": 8,
+      "publico": "Hombre 42 · se duerme con auriculares",
+      "formato": "UGC unboxing · caja chica",
+      "dur": "36s",
+      "subs": "estáticos",
+      "hook": "Me duermo con auriculares hace años."
+    },
+    {
+      "n": 9,
+      "publico": "Especialista en sueño 44",
+      "formato": "QA DUALCAST AUTORIDAD · cartel atrás (VO mujer)",
+      "dur": "38s",
+      "subs": "estáticos",
+      "hook": "¿Qué ves en la consulta de sueño?"
+    },
+    {
+      "n": 10,
+      "publico": "Mujer 47 · calcula las horas que le quedan",
+      "formato": "UGC talking-head · dormitorio con velador",
+      "dur": "36s",
+      "subs": "karaoke",
+      "hook": "Calculo cuántas horas me quedan para levantarme."
+    }
+  ],
+  "notas": [
+    [
+      "Los formatos que pediste",
+      "<b>2 QA dualcast de autoridad con cartel atrás</b> (la doctora y el especialista en sueño) · <b>2 unboxing</b> (la que probó todas las rutinas y el de los auriculares, cada uno con envoltorio distinto) · <b>1 dualcast común</b> (la pareja, que es el avatar donde el ida y vuelta se cuenta solo). El resto, talking-head. <b>Ni un pizarrón ni un faceless.</b><br/><br/><b>Falta la tercera autoridad:</b> entre los diez avatares del brief hay únicamente dos profesionales, así que el tercer QA con cartel necesita un avatar que el brief no trae — sería un creativo 11."
+    ],
+    [
+      "Distintos tipos de comunicación",
+      "El pedido era salirse un poco de la línea, así que <b>ninguna pieza se comunica igual que otra</b>: un <i>susurro</i> porque al lado duerme alguien (1), un <i>en vivo</i> a las tres de la mañana (2), un <i>poniéndote al día</i> como quien retoma una charla con un amigo (4), un <i>inventario</i> de todo lo probado (5), un <i>descubrimiento compartido</i> entre los dos (6), un <i>le habla al gremio</i> de los que hacen turnos (7), un <i>humor seco</i> que se ríe de sí mismo (8), una <i>cuenta en voz alta</i> de las horas que quedan (10). Las dos autoridades van en registro de consulta, secas."
+    ],
+    [
+      "Las dos autoridades no reparten igual",
+      "Los dos dualcast de autoridad tienen la misma cáscara, así que lo que los diferencia es <b>dónde deja de haber pregunta</b>: en el 3 el mecanismo, la prueba y el cierre los dice ella sola; en el 9, el mecanismo y la prueba. Si los dos cortaran en los mismos bloques se notaría el molde."
+    ],
+    [
+      "El hook casi nunca nombra el zumbido",
+      "<b>Nueve de los diez entran por la noche sin dormir</b>, sin nombrar el zumbido. Es la decisión más importante del día: este público <b>no se reconoce como paciente de tinnitus</b>, así que un hook que arranque por el pitido le pasa por al lado. El ruidito aparece recién cuando ya se identificó con el insomnio. La excepción es la pregunta que abre el creativo 3 —<i>¿el insomnio y el zumbido van juntos?</i>—, y ahí se nombra a propósito: conectar las dos cosas es exactamente la función de la doctora."
+    ],
+    [
+      "Sin venta directa",
+      "El brief lo pide explícito y se cumple entero: <b>cero datos de oferta en los diez</b>. Ni garantía, ni envío, ni plan, ni precio. Los CTA son solo <i>dónde está la explicación</i>, distintos uno del otro, y varios directamente invitan a leerlo al otro día."
+    ],
+    [
+      "Fonemas",
+      "Verificados con el contador rioplatense: los <b>50 bloques de cuerpo en 105-112</b> y los <b>10 de OFERTA en 44-70</b>. En los dualcast el rango suma <b>las dos voces</b>, así que la respuesta se acorta para que entre la pregunta."
+    ],
+    [
+      "Cero fórmulas repetidas",
+      "Medido por n-gramas de seis palabras entre los 60 bloques. En esta tanda <b>ni siquiera se repite la forma de nombrar el producto</b>: cada creativo lo dice a su manera —el gotero, las gotitas sublinguales, el activo, la circulación— en vez de la fórmula única de siempre."
+    ],
+    [
+      "Los carteles son anatómicos",
+      "Las dos autoridades hablan desde un consultorio, y en un lugar médico <b>el cartel de la pared es un diagrama de anatomía</b>, nunca un cartel conceptual o de texto: es lo que da la credibilidad de experto. La doctora tiene <b>«DEL OÍDO AL CEREBRO»</b> —corte del oído con la cóclea y el nervio auditivo saliendo hacia el cerebro— y el especialista en sueño <b>«LA CÓCLEA POR DENTRO»</b> —corte ampliado con las células ciliadas y los capilares que las riegan—. Mismo criterio gráfico que las pizarras: ilustración grande y rótulos sueltos, cero párrafos. Ninguno repite el póster de R29.<br/><br/><b>El contenido del cartel va dentro del prompt del avatar</b>, porque esa imagen es el opening frame del clip: si no está resuelto ahí, el motor lo inventa y cambia de toma en toma."
+    ],
+    [
+      "B-roll que falta generar",
+      "La tanda entera pasa de noche y el banco está armado para el público de día. Faltan seis clips que el guión nombra: <b>la cocina a las tres de la mañana</b> (2), <b>el techo del dormitorio</b> (4), <b>el despertador marcando la hora</b> (10), <b>los auriculares en la almohada</b> (8), <b>la persiana baja de día</b> (7) y <b>el velador que se apaga</b> (1). Conviene generarlos antes de editar."
+    ],
+    [
+      "Cómo quedaron editados",
+      "Los diez rondan los <b>35-38 segundos</b>. Ritmo <b>70/30</b>: cinco o seis b-roll en los talking-head y los unboxing, y <b>solo tres</b> en los dualcast —ahí manda la reacción en cámara—. Cada b-roll entra al principio de la frase que lo nombra y el <b>último de cada video es producto</b>. Apertura con zoom-out y whoosh, y una transición de luz cada dos cortes. Subtítulos Poppins 134: karaoke naranja en el 2, el 6 y el 8, estáticos en el resto.<br/><br/><b>Ningún clip de b-roll se repite en toda la tanda</b> — ni siquiera entre creativos distintos."
+    ],
+    [
+      "Dos cosas que vienen de los clips generados",
+      "<b>El creativo 4</b> traía la palabra <i>«Corte.»</i> pintada en pantalla en el bloque de dolor: el motor la dibujó como subtítulo y la adelantó al audio, así que el corte por ancla no alcanzaba a sacarla. Se tapó con b-roll y ya no se ve.<br/><br/><b>El creativo 5</b> tiene la caja del unboxing con el texto <i>«maten caja»</i> impreso —un invento del generador—. Eso no se puede arreglar editando: si molesta, hay que regenerar ese clip."
+    ]
+  ]
+}

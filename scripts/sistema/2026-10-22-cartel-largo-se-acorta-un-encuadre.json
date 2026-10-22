@@ -1,0 +1,16 @@
+{
+ "fecha": "22-10",
+ "quien": "Leandro",
+ "cita": "si los textos son demasiado largos como para que no entre en un solo encuadre (sin saltos), toma la misma idea/angulo y haz uno más corto.",
+ "reglas_archivo": "reglas/SUBS-CARTELES-OVERLAYS.md",
+ "reglas_seccion": "## Cartel vs texto eventual (21-10 noche)",
+ "reglas_texto": "⛔⛔ (22-10, Leandro) CARTEL = UN SOLO ENCUADRE, SIN SALTOS: el cartel del hook va ENTERO y ESTÁTICO (sin tandas). Si el texto del doc madre es tan largo que no entra en un encuadre (tope 3 renglones, letra legible ≥ la del sub, centro del hueco hasta el pelo), se REESCRIBE MÁS CORTO con la MISMA idea/ángulo (no se parte en tandas ni se achica hasta ilegible). Pisa el «cartel en tandas» de los textos en consecutivo para el cartel del hook; las tandas quedan sólo si Leandro las pide (p. ej. H36 ad4). El texto acortado se anota en el _INFORME.json de la pieza (original → corto).",
+ "skills": ["renovacion"],
+ "skill_texto": "(22-10) Cartel del hook = entero en UN encuadre, sin saltos; si es largo, se acorta con la misma idea (no tandas).",
+ "recordatorio": "CARTEL del hook = ENTERO en un encuadre, sin saltos; texto largo → reescribirlo MÁS CORTO con la misma idea, nunca tandas (Leandro 22-10).",
+ "imprevisto": {
+  "sintoma": "Cartel del doc madre largo partido en tandas/saltos o con letra chica",
+  "causa": "se respetaba el texto entero del doc madre y se partía en fases",
+  "accion": "reescribirlo más corto con la misma idea y mostrarlo entero en un solo encuadre (Leandro 22-10)"
+ }
+}

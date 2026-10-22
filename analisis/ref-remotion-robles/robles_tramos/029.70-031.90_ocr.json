@@ -1,0 +1,26 @@
+{
+ "subtitulo": {
+  "hay": true,
+  "y_centro": 0.132,
+  "altura_fija": true,
+  "frac_en_sitio": 1.0,
+  "tramos": [
+   {
+    "t0": 0.05,
+    "t1": 1.92,
+    "y": 0.132
+   }
+  ],
+  "mayusculas": false,
+  "prop_mayusculas": 0.042,
+  "n_carteles": 3,
+  "h_letra": 0.0354
+ },
+ "overlays": [],
+ "texto_de_imagen": [],
+ "_meta": {
+  "dur_s": 2.2,
+  "seg_ocr": 2.5,
+  "fps": 30.0
+ }
+}

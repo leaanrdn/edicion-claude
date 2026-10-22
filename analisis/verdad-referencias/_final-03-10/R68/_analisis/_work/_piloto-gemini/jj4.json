@@ -1,0 +1,221 @@
+{
+ "planos": [
+  {
+   "t0": 0.0,
+   "t1": 1.9,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Figura de monje vertiendo aceite en el oído de un hombre con una abeja luminosa"
+  },
+  {
+   "t0": 1.9,
+   "t1": 3.93,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Médico en consultorio sosteniendo un parche y el sobre de Tinicalm"
+  },
+  {
+   "t0": 3.93,
+   "t1": 5.57,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Médico con guantes aplicando un parche detrás de la oreja de un paciente"
+  },
+  {
+   "t0": 5.57,
+   "t1": 8.13,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "selfie",
+   "desc": "Mujer en su cocina señalando el parche detrás de su oreja"
+  },
+  {
+   "t0": 8.13,
+   "t1": 12.2,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Animación 3D anatómica mostrando la liberación de partículas desde el parche hacia los nervios"
+  },
+  {
+   "t0": 12.2,
+   "t1": 14.6,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Render 3D de capas dérmicas absorbiendo las partículas activas del parche"
+  },
+  {
+   "t0": 14.6,
+   "t1": 17.77,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Corte transversal 3D del canal auditivo y flujo hacia el oído interno"
+  },
+  {
+   "t0": 17.77,
+   "t1": 21.7,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Render macro 3D de microvasos sanguíneos dilatándose"
+  },
+  {
+   "t0": 21.7,
+   "t1": 23.77,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "producto",
+   "desc": "Sobre de Tinicalm sobre la bandeja de un avión"
+  },
+  {
+   "t0": 23.77,
+   "t1": 26.17,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "selfie",
+   "desc": "Mujer en un parque sosteniendo el paquete de Tinicalm en modo selfie"
+  },
+  {
+   "t0": 26.17,
+   "t1": 28.8,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "selfie",
+   "desc": "Mujer joven en un jardín mostrando el producto sonriendo"
+  },
+  {
+   "t0": 28.8,
+   "t1": 31.4,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "producto",
+   "desc": "Modelo 3D del perfil de una cabeza junto al empaque y un parche flotante"
+  },
+  {
+   "t0": 31.4,
+   "t1": 34.93,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "producto",
+   "desc": "Sobre de Tinicalm girando en 3D con sello de garantía de 30 días"
+  },
+  {
+   "t0": 34.93,
+   "t1": 37.68,
+   "quien": "placa",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "endcard",
+   "desc": "Pantalla final con producto, beneficios, llamado a la acción y fondo de bosque"
+  }
+ ],
+ "transiciones": [],
+ "overlays": [
+  {
+   "t0": 34.93,
+   "t1": 37.68,
+   "tipo": "boton",
+   "texto": "Haz clic en el botón de MÁS INFORMACIÓN",
+   "caja": [
+    0.26,
+    0.58,
+    0.74,
+    0.65
+   ]
+  }
+ ],
+ "subtitulo": {
+  "hay": true,
+  "estilo": "mayus_caja_color_por_palabra",
+  "color_caja": "rojo",
+  "mayusculas": true,
+  "karaoke": true,
+  "y_centro": 0.68,
+  "altura_fija": false
+ },
+ "estructura": {
+  "broll_hasta_s": 37.68,
+  "pct_persona_sola": 0.0,
+  "gemini": {
+   "broll_hasta_s": 37.68,
+   "pct_persona_sola": 0.0
+  }
+ },
+ "musica": null,
+ "cortes_falsos_scene": [],
+ "ref": "jj4",
+ "dur_s": 37.68,
+ "auditado_hasta_s": null,
+ "no_determinado": [],
+ "_meta": {
+  "modelo": "gemini-3.8-flash",
+  "clave": 1,
+  "seg_llamada": 25.5,
+  "llamadas": 1,
+  "cache": false,
+  "errores_validacion": [],
+  "marcas_scene": 13,
+  "racimos": [],
+  "prompt_hash": "913a2a629b"
+ }
+}

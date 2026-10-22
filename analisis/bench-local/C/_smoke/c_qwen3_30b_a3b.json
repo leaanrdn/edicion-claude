@@ -1,0 +1,8 @@
+{
+ "etapa": "C",
+ "candidato": "c_qwen3_30b_a3b",
+ "fecha": "2026-10-14",
+ "estado": "ok",
+ "motivo": "smoke: una frase con --modelo qwen3-30b-a3b",
+ "gb_disco": 17.28
+}

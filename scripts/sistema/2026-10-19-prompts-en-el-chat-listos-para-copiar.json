@@ -1,0 +1,11 @@
+{
+ "fecha": "19-10",
+ "quien": "Leandro",
+ "cita": "dame para copiar siempre los prompts exactos para copiar y pegar listos. no quiero tener que poner /rename ni nada.",
+ "reglas_archivo": "reglas/PROMPTS-E-IMAGENES.md",
+ "reglas_seccion": "## PDF de producción: prompts COPIABLES (19-10)",
+ "reglas_texto": "⛔⛔ (19-10, Leandro, H39 chat 11) Cada vez que se le pide a Leandro que genere algo (imagen, video, insert, b-roll) o que abra otro chat, los PROMPTS EXACTOS van PEGADOS EN EL CHAT, cada uno en su propio bloque de código (un bloque = un prompt, nada más adentro: ni título, ni comentarios, ni rutas), listos para copiar y pegar tal cual. Arriba de cada bloque, UNA línea: qué es, para qué pieza, con qué herramienta (Nanobanana / Veo) y con qué NOMBRE guardarlo y dónde. El doc/PDF sigue existiendo, pero NO alcanza con mandarle el link. Vale también para el prompt de la sesión siguiente («Leé …_SIGUIENTE-SESION.md y hacé la próxima tarea pendiente.»): va en su bloque al cerrar cada chat. (Leandro 19-10: «dame para copiar siempre los prompts exactos para copiar y pegar listos»)",
+ "skills": ["edicion-aroll", "prompteo"],
+ "skill_texto": "(19-10, Leandro) Prompts para Leandro (imagen/video/insert/b-roll y el de la sesión siguiente): PEGADOS en el chat, un bloque de código por prompt con sólo el prompt adentro, y arriba una línea con qué es, herramienta y nombre/carpeta donde guardarlo. El link al doc no alcanza.",
+ "recordatorio": "Prompts para Leandro (imagen/video/sesión siguiente): PEGADOS en el chat, un bloque de código por prompt, listos para copiar; el link al doc no alcanza (Leandro 19-10)."
+}

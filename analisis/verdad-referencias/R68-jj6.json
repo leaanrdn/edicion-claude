@@ -1,0 +1,301 @@
+{
+ "ref": "R68-jj6",
+ "dur_s": 301.39,
+ "auditado_hasta_s": null,
+ "planos": [
+  {
+   "t0": 0.0,
+   "t1": 0.47,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "doctor sentado, manos en rodillas, habla"
+  },
+  {
+   "t0": 0.47,
+   "t1": 2.43,
+   "quien": "broll",
+   "composicion": "insert",
+   "costura": null,
+   "caja": [
+    0.18,
+    0.53,
+    0.82,
+    0.98
+   ],
+   "medio": null,
+   "bn": false,
+   "tipo_imagen": "render_3d",
+   "desc": "imagen IA: oreja gigante derretida goteando miel sobre queso, ratoncitos cientificos"
+  },
+  {
+   "t0": 2.43,
+   "t1": 4.57,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "render_3d",
+   "desc": "3D cabeza translucida de 3/4 por atras, haz de nervio, disco beige, estela arcoiris"
+  },
+  {
+   "t0": 4.57,
+   "t1": 5.13,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "doctor habla, plano algo mas abierto"
+  },
+  {
+   "t0": 5.13,
+   "t1": 6.47,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "render_3d",
+   "desc": "3D cabeza translucida de perfil con anillos rojo-naranja saliendo del oido"
+  },
+  {
+   "t0": 6.47,
+   "t1": 7.13,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "doctor gesticula"
+  },
+  {
+   "t0": 7.13,
+   "t1": 9.03,
+   "quien": "broll",
+   "composicion": "insert",
+   "costura": null,
+   "caja": [
+    0.14,
+    0.57,
+    0.85,
+    0.9
+   ],
+   "medio": null,
+   "bn": false,
+   "tipo_imagen": "persona",
+   "desc": "foto: hombre ~55-60 en dormitorio, manos en la cabeza, grafico de cerebro rojo sobre la cabeza"
+  },
+  {
+   "t0": 9.03,
+   "t1": 11.57,
+   "quien": "broll",
+   "composicion": "insert",
+   "costura": null,
+   "caja": [
+    0.15,
+    0.55,
+    0.85,
+    0.92
+   ],
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "render_3d",
+   "desc": "3D viaje al interior: oreja externa, conducto rojo, coclea"
+  },
+  {
+   "t0": 11.57,
+   "t1": 14.1,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "doctor, encuadre mas abierto"
+  },
+  {
+   "t0": 14.1,
+   "t1": 15.53,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": null,
+   "bn": false,
+   "tipo_imagen": "persona",
+   "desc": "retro color calido sepia: doctor joven con otoscopio revisando el oido de un paciente"
+  },
+  {
+   "t0": 15.53,
+   "t1": 16.97,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona",
+   "desc": "retro color calido: doctor joven en atril con microfono, pantalla, cortinas"
+  },
+  {
+   "t0": 16.97,
+   "t1": 23.4,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "doctor habla"
+  },
+  {
+   "t0": 23.4,
+   "t1": 25.67,
+   "quien": "broll",
+   "composicion": "insert",
+   "costura": null,
+   "caja": [
+    0.09,
+    0.18,
+    0.91,
+    0.52
+   ],
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "render_3d",
+   "desc": "3D estereocilios en dos mitades 50/50 (danadas / reparadas), entrada con zoom",
+   "apertura": {
+    "tipo": "zoom",
+    "t": 23.4
+   },
+   "texto_insert": [
+    {
+     "texto": "Células Dañadas",
+     "t0": 23.7,
+     "t1": 25.67
+    },
+    {
+     "texto": "Células Reparadas",
+     "t0": 23.7,
+     "t1": 25.67
+    }
+   ]
+  },
+  {
+   "t0": 25.67,
+   "t1": 35.93,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "doctor habla"
+  },
+  {
+   "t0": 35.93,
+   "t1": 38.57,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": true,
+   "tipo_imagen": "persona",
+   "desc": "consultorio: medico explica con las manos a paciente de brazos cruzados"
+  },
+  {
+   "t0": 38.57,
+   "t1": 301.39,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "doctor solo hasta el final, sin b-roll ni inserts"
+  }
+ ],
+ "transiciones": [
+  {
+   "t": 14.1,
+   "tipo": "luz"
+  }
+ ],
+ "cortes_falsos_scene": [
+  [
+   14.25,
+   14.35
+  ]
+ ],
+ "overlays": [
+  {
+   "t0": 54.9,
+   "t1": 57.7,
+   "tipo": "flecha",
+   "texto": null,
+   "caja": [
+    0.46,
+    0.26,
+    0.64,
+    0.4
+   ]
+  },
+  {
+   "t0": 54.9,
+   "t1": 57.7,
+   "tipo": "circulo",
+   "texto": null,
+   "caja": [
+    0.53,
+    0.04,
+    0.91,
+    0.28
+   ]
+  }
+ ],
+ "subtitulo": {
+  "hay": true,
+  "estilo": "caja_blanca_texto_negro",
+  "color_caja": "blanco",
+  "mayusculas": false,
+  "karaoke": false,
+  "y_centro": 0.57,
+  "altura_fija": false,
+  "nota": "caja blanca redondeada, texto negro sans regular chico, 1-2 lineas, frase por frase, ancho 55-80 %; y~50 % en 0-5 s, 56-59 % de 5 a 301 s; con insert inferior queda pegado arriba del insert"
+ },
+ "musica": true,
+ "estructura": {
+  "broll_hasta_s": 38.57,
+  "pct_persona_sola": 0.94
+ },
+ "no_determinado": [
+  "voz exacta (no hay transcripcion; solo subtitulos con errores de ASR)",
+  "medio de planos 2, 7, 10 y 13-split: foto con zoom o video corto -> null en 2, 7, 10",
+  "bigote del doctor",
+  "caja gris de 1 cuadro en 0,5 (fade-in del insert o artefacto)",
+  "asentamiento de zoom 38,6-39,2",
+  "SFX",
+  "si el doctor senala la lamina en algun momento sin overlay",
+  "overlay flecha/circulo: ventana comun 54,9-57,7 (flecha aparece como trazo corto desde 54,4; circulo visible 56,4-57,2); cajas aproximadas",
+  "pastillas 'Celulas Danadas/Reparadas' sin caja (y 80-88 % DEL INSERT)",
+  "plano 13: es un insert con divisor 50/50 interno; la entrada zoom (23,40) va en transiciones; composicion = insert",
+  "d_s: auditoria 301 s; musica.json 301,3; se usa ffprobe"
+ ]
+}

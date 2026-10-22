@@ -1,0 +1,76 @@
+{
+ "ref": "R68-jj4",
+ "dur_s": 37.68,
+ "planos": [],
+ "subtitulo": {
+  "hay": true,
+  "y_centro": 0.775,
+  "altura_fija": false,
+  "frac_en_sitio": 0.885,
+  "tramos": [
+   {
+    "t0": 0.25,
+    "t1": 1.75,
+    "y": 0.508
+   },
+   {
+    "t0": 1.75,
+    "t1": 2.25,
+    "y": 0.712
+   },
+   {
+    "t0": 4.25,
+    "t1": 24.25,
+    "y": 0.775
+   }
+  ],
+  "mayusculas": true,
+  "prop_mayusculas": 0.979,
+  "n_carteles": 14,
+  "h_letra": 0.0434,
+  "estilo": "mayus_caja_color_por_palabra",
+  "color_caja": "rojo",
+  "karaoke": true
+ },
+ "overlays": [
+  {
+   "t0": 1.75,
+   "t1": 3.75,
+   "texto": "ANATOMYIN.POSTER",
+   "caja": [
+    0.013,
+    0.091,
+    0.217,
+    0.121
+   ],
+   "tipo": "sello",
+   "contraste": 55.0
+  },
+  {
+   "t0": 1.75,
+   "t1": 3.75,
+   "texto": "CUANDO COMIENZAS A USAR LOSPARCHES TRANSDERMICOS Tinicalm",
+   "caja": [
+    0.176,
+    0.542,
+    0.809,
+    0.73
+   ],
+   "tipo": "rotulo",
+   "contraste": 252.0
+  },
+  {
+   "t0": 23.75,
+   "t1": 26.25,
+   "texto": "TEENVIAMOSOTRASDOS COMPLETAMENTE GRATIS",
+   "caja": [
+    0.135,
+    0.73,
+    0.865,
+    0.821
+   ],
+   "tipo": "rotulo",
+   "contraste": 251.5
+  }
+ ]
+}

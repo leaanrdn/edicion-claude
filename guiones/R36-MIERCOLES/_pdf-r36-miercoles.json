@@ -1,0 +1,112 @@
+{
+  "md": "guiones/R36-MIERCOLES/mentra-r36-miercoles-10.md",
+  "out": "C:/Users/user/Downloads/R36-MIERCOLES-guiones.pdf",
+  "titulo": "MENTRA LABS — R36 · MIÉRCOLES",
+  "subtitulo": "Público del día: <b>mujeres de 45 a 54 años</b> — 10 % de las ventas y, según el brief, <b>el público que mejor suma al carrito de toda la cuenta</b>: <i>«acumularon productos para cada síntoma y ninguno resolvió el ruido»</i>. Avatares en pantalla de 38 a 45.<br/>Brief: <b>MENTRA_INFO_EDITOR_R31_v2.md · MIÉRCOLES 5</b>.<br/><b>Los 10 editados y entregados</b> — duraciones reales, en <b>FINAL CLAUDE</b>.",
+  "intro_titulo": "El molde del día: los winners talking-head, con un pico por pieza",
+  "intro": "<b>Las diez van al molde de los winners talking-head de la cuenta:</b> 38 a 45 segundos, siete bloques, arco completo y el b-roll donde suma. Lo que se agrega es <b>una sola cosa</b>, y es la que el tablero viene pidiendo hace dos auditorías.<br/><br/><b>El problema no es el hook, es el cuerpo.</b> La captura está resuelta —36 a 66 % medido— y no correlaciona con la retención: el ad de 66 % de captura retuvo 7,48 % y perdió plata. Lo que falta son <b>picos</b>, y está dicho con todas las letras sobre el ginkgo de R29: <i>«el ad viene muy bien, no tiene picos»</i> — buenas métricas y perdió plata igual.<br/><br/><b>Un pico no tiene por qué ser un corte.</b> El corpus lo muestra por el lado negativo: la escuela de cámara única (6,9 cortes por minuto, 0 % de b-roll) está anotada como <i>«el que menos retiene por diseño»</i>, y el pizarrón de R29 tampoco cortaba. Pero lo que a esas dos les faltaba no era el montaje: <b>era que pasara algo</b>. Un sonido fuerte y un cambio de postura hacen el mismo trabajo, y no obligan a fabricar b-roll.<br/><br/><b>Dispositivo del día — EL GESTO QUE PARTE LA PIEZA.</b> Cada creativo tiene <b>un solo gesto físico</b>, y cae exactamente donde el guión gira: corre los tres frascos y deja uno adelante (1) · deja la lapicera y se saca los anteojos (2) · junta los dos frascos en una mano (3) · apaga el velador (4) · gira la caja sobre el mostrador (5) · cierra el cajón del botiquín (6) · baja la tapa de la notebook (7) · apaga el ventilador (8) · destapa el gotero (9) · traza la cuarta flecha en la pizarra (10). <b>Los diez son distintos y el sonido de cada uno es el pico de su pieza.</b><br/><br/><b>El ángulo: no te pido que dejes nada.</b> Lo que toma hace lo suyo — la melatonina le da sueño, el magnesio le afloja el cuerpo, la valeriana le baja las revoluciones. <b>Ninguno de los tres fue recetado para el oído, y el ruido está en el oído.</b> Es <b>la única formulación que no le dice a una mujer que gastó plata que se equivocó</b> — que además es lo coherente con un público que, según el brief, es el que mejor suma al carrito.",
+  "creativos": [
+    {
+      "n": 1,
+      "publico": "Mujer 42 · probó melatonina, magnesio y valeriana",
+      "formato": "TALKING-HEAD · dormitorio, la mesa de luz · EL SWAP · NUEVA",
+      "dur": "46,8 s",
+      "subs": "karaoke amarillo",
+      "hook": "Volví a dormirme rápido sin dejar nada."
+    },
+    {
+      "n": 2,
+      "publico": "Doctora clínica 40 · la que no vende nada",
+      "formato": "DUALCAST autoridad · EL TERCERO QUE NO VENDE · NUEVA",
+      "dur": "47,9 s",
+      "subs": "estáticos",
+      "hook": "¿Alguna de esas cuatro es para el oído?"
+    },
+    {
+      "n": 3,
+      "publico": "Mujer 45 · probó Ginkgo y B12 por separado, sin resultado",
+      "formato": "TALKING-HEAD · comedor · COMPARATIVA",
+      "dur": "47,7 s",
+      "subs": "estáticos",
+      "hook": "El mismo Ginkgo, y esta vez funcionó."
+    },
+    {
+      "n": 4,
+      "publico": "Mujer 38 · toma algo para dormir hace seis años",
+      "formato": "TALKING-HEAD · living de noche · EL CICLO · NUEVA",
+      "dur": "43,6 s",
+      "subs": "estáticos",
+      "hook": "¿Dormís cortado aunque tomes algo para dormir?"
+    },
+    {
+      "n": 5,
+      "publico": "Farmacéutica 42 · ve el mismo caso todas las semanas",
+      "formato": "DUALCAST · el mostrador · RECONOCIMIENTO",
+      "dur": "39,7 s",
+      "subs": "estáticos",
+      "hook": "¿Qué te piden más en la farmacia?"
+    },
+    {
+      "n": 6,
+      "publico": "Mujer 44 · cansada de sumar cosas nuevas",
+      "formato": "TALKING-HEAD · cocina · LISTICLE-INVERTIDO · NUEVA",
+      "dur": "42,4 s",
+      "subs": "karaoke amarillo",
+      "hook": "Estas gotas tienen cuatro efectos secundarios."
+    },
+    {
+      "n": 7,
+      "publico": "Empresaria 45 · frena a la noche y ahí aparece",
+      "formato": "TALKING-HEAD · escritorio de noche · CRONOLOGICA",
+      "dur": "41,7 s",
+      "subs": "estáticos",
+      "hook": "Mi pitido empieza a las once en punto."
+    },
+    {
+      "n": 8,
+      "publico": "Mujer 40 · duerme con ruido de fondo para taparlo",
+      "formato": "TALKING-HEAD · dormitorio · LA MULETA · NUEVA",
+      "dur": "43,3 s",
+      "subs": "karaoke amarillo",
+      "hook": "Se cortó la luz a la madrugada."
+    },
+    {
+      "n": 9,
+      "publico": "Mujer 43 · pitido post-covid que confundió con estrés",
+      "formato": "TALKING-HEAD · patio · CONFESIONAL",
+      "dur": "45,9 s",
+      "subs": "estáticos",
+      "hook": "Del covid me quedó un solo síntoma."
+    },
+    {
+      "n": 10,
+      "publico": "Mujer 41 · decidió no sumar nada más hasta entender",
+      "formato": "PIZARRA · el mapa de las flechas · DEMOSTRATIVA",
+      "dur": "47,5 s",
+      "subs": "estáticos · mv 470",
+      "hook": "En este dibujo falta una flecha."
+    }
+  ],
+  "notas": [
+    [
+      "Cinco dinámicas nuevas, y cuatro salen de material ya validado que nunca usamos",
+      "<b>EL TERCERO QUE NO VENDE</b> — la pregunta que reencuadra todo no la hace un especialista del oído ni la marca, sino alguien de afuera que no tiene nada que vender. Acá es una <b>clínica</b>, no una otorrino: no deriva y no le conviene nada.<br/><b>LISTICLE-INVERTIDO</b> — una lista de «efectos secundarios» que en realidad son beneficios, con el <b>CTA al revés</b> (<i>«si no estás dispuesta a esas cuatro cosas, no lo compres»</i>). Envasa cuatro promesas sin sonar a venta ni una sola vez, y el listicle es la dinámica de mejor retención medida de la cuenta.<br/><b>EL CICLO</b> — el círculo pitido → no dormís → cansancio → lo escuchás más fuerte → vuelve. Estaba anotado en el banco como <i>sin usar en video</i>. Es la única pieza que explica <b>por qué la pastilla para dormir no puede ganar</b>: ataca el segundo eslabón mientras el primero lo sigue alimentando.<br/><b>LA MULETA</b> — el ángulo <i>«taparlo lo alimenta»</i>, validado el 1 de agosto y nunca escrito. El villano no es el pitido: <b>es el ventilador</b>. Sin él ya no puede dormir, así que donde había un problema ahora hay dos.<br/><br/>La quinta, <b>EL SWAP</b>, es la que nombra el ángulo del día: cambiar una sola cosa sin sacar nada. <b>Ninguna de las diez la usó la tanda anterior.</b>"
+    ],
+    [
+      "El b-roll baja de 20 clips a 4, y no es un recorte",
+      "<b>Los props no son b-roll: están en el plano.</b> Los tres frascos del 1, los dos del 3, el ventilador del 8, la notebook del 7 y el gotero del 9 <b>ya están en cuadro desde el primer frame</b>. Eso saca de la lista de generación todo lo que en la tanda anterior hubo que fabricar.<br/><br/>El b-roll queda <b>mixto y no uniforme</b>: las tres piezas que se apoyan enteras en el gesto (1, 6 y 10) van <b>sin un solo inserto</b>, y las de mecanismo y autoridad llevan de 2 a 4. Total: <b>18 inserts en diez piezas</b>, por debajo de los 50-70 de una tanda normal pero lejos del cero.<br/><br/>Solo hay que generar <b>cuatro clips</b>: los dos frascos que se juntan, el círculo de los cuatro escalones, y las dos del mostrador de farmacia. Y <b>la toma correcta del gotero ya está en el banco y sin estrenar</b> — era el bloqueante de R32 y R33, no hace falta volver a generarla."
+    ],
+    [
+      "Una advertencia de encuadre que va contra lo que veníamos haciendo",
+      "La tanda anterior aplicó el hallazgo de que la competencia filma <b>al doble de cerca</b>, con la cara llenando el cuadro. <b>Acá no se puede</b>: si el encuadre es cerrado desaparecen los tres frascos, el ventilador y la notebook, que son el dispositivo del día.<br/><br/>Los diez van en <b>plano medio o medio corto</b>, con el prop visible en el tercio inferior. Es una concesión consciente, y conviene tenerla anotada al leer las métricas: si esta tanda retiene peor, el encuadre es uno de los dos sospechosos junto con la duración."
+    ],
+    [
+      "QA — los cuatro controles en verde",
+      "<b>Los cinco gates de la tanda pasan</b> sobre 69 bloques: ritmo (cero creativos con dispersión por encima del 20 %), variedad y registro, léxico limpio, cero oraciones calcadas hacia adentro y estructura completa.<br/><br/><b>Y cero frases repetidas contra las nueve tandas ya entregadas.</b> La primera corrida marcó <b>22 construcciones</b> que volvían de R26 a R35 —<i>«lo más estudiado que hay para»</i>, <i>«de un día para el otro»</i>, <i>«con Ginkgo, que es lo que»</i>, toda la cola de la dosis— y se reescribieron una por una. La audiencia es la misma y ya vio lo anterior.<br/><br/>Además: los 69 bloques del documento de prompts <b>coinciden exactamente</b> con los del guión, y los 17 prompts de imagen declaran los cuatro datos obligatorios (pose, mirada, encuadre y manos)."
+    ],
+    [
+      "El ángulo se da vuelta respecto de la única tanda que tocó este tema",
+      "R28 ya habló a un público que toma de todo, con el <b>botiquín</b> como dispositivo y la línea <i>«no es sumar otro frasco»</i>. Es correcta, pero <b>suena a reproche</b>, y este público ya puso plata.<br/><br/>Acá el argumento no es que sumó mal: es que <b>ninguno de los frascos que compró estaba mirando al oído</b>. Cada uno hace bien lo suyo. Por eso el remate del 10 es <i>«no borré ninguna de las otras tres»</i> y el del 1 es <i>«no saqué nada de la mesa de luz»</i>: la pieza no le pide que tire nada, le muestra qué le falta."
+    ]
+  ]
+}

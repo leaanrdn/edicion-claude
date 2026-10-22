@@ -1,0 +1,11 @@
+{
+ "fecha": "21-10",
+ "quien": "Leandro",
+ "cita": "zooms cada 3segs post arranque(primeros 3segs de video) nunca dije que si o si eso, creo que era una regla con otros mas recursos/formatos",
+ "reglas_archivo": "reglas/FOUNDER-GRABACION-REAL.md",
+ "reglas_seccion": "## 5 · Composición (split / PIP), SIN texto",
+ "reglas_texto": "⛔⛔ (21-10, Leandro, PRECISA «cada 3 s pasa algo») El evento de cada 3 s NO es «un zoom»: se VARÍA entre TODOS los recursos (insert de imagen en seco · texto eventual · b-roll full · cambio de formato: split, pip, croma · zoom seco o progresivo). Nunca el mismo recurso dos veces seguidas y nunca un hook resuelto sólo con zooms; el zoom es uno más, no el default. Se elige el recurso por lo que se DICE en ese tramo (lo que se nombra → insert/b-roll; frase fuerte → texto eventual; continuidad → zoom). Falla del 21-10: la auditoría propuso «zoom seco cada 3 s» en todos los hooks. (Leandro 21-10: «zooms cada 3segs post arranque nunca dije que si o si eso, creo que era una regla con otros mas recursos/formatos»)",
+ "skills": ["renovacion"],
+ "skill_texto": "(21-10, Leandro) «Cada 3 s pasa algo» = VARIAR recursos (insert, texto eventual, b-roll full, split/pip/croma, zoom); nunca el mismo dos veces seguidas ni sólo zooms.",
+ "recordatorio": "Cada 3 s = VARIAR recurso (insert · texto · b-roll · split/pip/croma · zoom); nunca sólo zooms ni el mismo 2 veces seguidas (Leandro 21-10)."
+}

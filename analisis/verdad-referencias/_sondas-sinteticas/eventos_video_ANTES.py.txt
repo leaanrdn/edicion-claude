@@ -1,0 +1,1027 @@
+"""eventos_video.py - linea de tiempo de EVENTOS de un video de referencia (sin Claude, sin API externa).
+
+Uso (PYTHONUTF8=1, `.venv-voz/Scripts/python.exe`):
+    python scripts/verificar/eventos_video.py <video> [--out json] [--planos json] [--sin-ocr]
+En codigo:  from scripts.verificar.eventos_video import analizar
+            res = analizar(video, planos=None, ocr=True)
+
+PASADA 1 (barata, UNA decodificacion de cuadros chicos en gris, sin OCR):
+  (a) cambios de plano   -> `cortes` (reusa transiciones_video.detectar sobre los MISMOS cuadros)
+  (b) ENTRADA / SALIDA de elementos parciales (cartel de texto, insert, PIP, forma) -> `elementos[]` con t0, t1, caja
+      Metodo: grilla de bloques de 10x10 px; por bloque dos series (luminancia media y contraste). Un ESCALON =
+      mediana de los ~0,27 s siguientes menos la de los anteriores, grande frente a lo que ese bloque cambia
+      normalmente (el movimiento de fondo —camara en mano, un 3D que gira— sube esa vara y no da elementos).
+      Un elemento es un grupo COMPACTO de bloques con escalon a la vez (entrada) que despues vuelve (salida) o
+      queda hasta el corte. Da t0, t1 y la caja.
+  (c) banda del SUBTITULO: filas donde la estructura cambia frase a frase de forma periodica; esos cambios no son
+      eventos. Del subtitulo sale estilo/y_centro/altura_fija de pocos cuadros (OCR).
+PASADA 2 (fina, solo en los eventos): movimiento por plano (fijo / zoom_paneo / video / indeterminado), actividad_tramos,
+  apertura / salida de cada elemento y OCR de 1-2 cuadros por evento.
+"""
+import json
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import cv2
+import numpy as np
+from scipy import ndimage as ndi
+
+RAIZ = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(RAIZ))
+import transiciones_video as tv  # noqa: E402
+
+# decodificacion: cuadro CHICO en gris (la mitad de un video de 360x640). Se mantienen TODOS en memoria como uint8.
+W, H = 180, 320
+BL = 10                    # lado del bloque (px) -> grilla 32 x 18
+GH, GW = H // BL, W // BL
+VENT = 8                   # cuadros de cada ventana del escalon (~0,27 s a 30 fps)
+GAP = 2                    # cuadros entre las dos ventanas
+
+
+def decodificar(video):
+    """-> (fps, u8[n,H,W]) gris. Una sola llamada a ffmpeg."""
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                        "stream=r_frame_rate", "-of", "csv=p=0", str(video)], capture_output=True, text=True)
+    a, b = r.stdout.strip().split("/")
+    fps = float(a) / float(b)
+    p = subprocess.run(["ffmpeg", "-v", "error", "-i", str(video), "-an", "-vf",
+                        f"fps={fps},scale={W}:{H}:flags=area,format=gray", "-f", "rawvideo", "-"], capture_output=True)
+    x = np.frombuffer(p.stdout, np.uint8)
+    n = len(x) // (W * H)
+    return fps, x[:n * W * H].reshape(n, H, W)
+
+
+def perfil_desde(u8, fps):
+    """El `perfil` de transiciones_video (gris 160x90) calculado desde los cuadros ya decodificados (sin 2a decodificacion)."""
+    s = np.stack([cv2.resize(f, (tv.W, tv.H), interpolation=cv2.INTER_AREA) for f in u8])
+    n = len(s)
+    L = np.zeros(n, np.float32)
+    cols = np.zeros((n, 16), np.float32)
+    d = np.zeros(n, np.float32)
+    lap = np.zeros(n, np.float32)
+    PASO = 400
+    for a in range(0, n, PASO):
+        b = min(a + PASO, n)
+        f = s[max(a - 1, 0):b].astype(np.float32)
+        o = a - max(a - 1, 0)
+        g = f[o:]
+        L[a:b] = g.mean((1, 2))
+        cols[a:b] = g.reshape(b - a, tv.H, 16, tv.W // 16).mean((1, 3))
+        if len(f) > 1:
+            d[a + (1 - o):b] = np.abs(f[1:] - f[:-1]).mean((1, 2))
+        lp = (g[:, 1:-1, 1:-1] * 4 - g[:, :-2, 1:-1] - g[:, 2:, 1:-1] - g[:, 1:-1, :-2] - g[:, 1:-1, 2:])
+        lap[a:b] = lp.reshape(b - a, -1).var(1)
+    return fps, L, cols, d, lap, s
+
+
+def caracteristicas_bloque(u8):
+    """-> (media[n,GH*GW], contraste[n,GH*GW]) por bloque de BL x BL px."""
+    n = len(u8)
+    M = np.zeros((n, GH * GW), np.float32)
+    S = np.zeros((n, GH * GW), np.float32)
+    PASO = 300
+    for a in range(0, n, PASO):
+        b = min(a + PASO, n)
+        f = u8[a:b, :GH * BL, :GW * BL].astype(np.float32).reshape(b - a, GH, BL, GW, BL)
+        M[a:b] = f.mean((2, 4)).reshape(b - a, -1)
+        S[a:b] = f.std((2, 4)).reshape(b - a, -1)
+    return M, S
+
+
+def escalon(Y):
+    """Diferencia entre la mediana de la ventana siguiente y la anterior, para cada cuadro t (n, B)."""
+    n = len(Y)
+    med = ndi.median_filter(Y, size=(VENT, 1), mode="nearest")      # med[t] ~ mediana centrada en t
+    k = VENT // 2 + GAP
+    st = np.zeros_like(Y)
+    st[k:n - k] = med[2 * k:] - med[:n - 2 * k]
+    return st
+
+
+def vara_local(st, fps):
+    """Cuanto cambia un bloque NORMALMENTE (mediana de |escalon| en +-1,5 s, submuestreada): sube con el movimiento de fondo."""
+    a = np.abs(st)
+    sub = a[::3]
+    m = ndi.median_filter(sub, size=(max(int(fps), 3), 1), mode="nearest")
+    return np.repeat(m, 3, axis=0)[:len(st)]
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# escalones -> grupos compactos por cuadro -> eventos (seguimiento en el tiempo)
+T_M, T_S, K_VARA = 16.0, 12.0, 4.0     # escalon minimo (niveles de gris) y multiplo de la vara local del bloque
+AMIN = 5                               # bloques minimos de un grupo (0,9 % del cuadro)
+COMPACTO = 0.30                        # bloques / area de su caja
+CORTE_FRAC = 0.55                      # un grupo que cubre >= esta fraccion de la grilla es un CORTE, no un elemento
+
+
+def mapa_escalones(M, S, fps):
+    sm, ss = escalon(M), escalon(S)
+    vm, vs = vara_local(sm, fps), vara_local(ss, fps)
+    F = (np.abs(sm) >= np.maximum(T_M, K_VARA * vm)) | (np.abs(ss) >= np.maximum(T_S, K_VARA * vs))
+    return F.reshape(len(M), GH, GW), sm, ss
+
+
+def _iou(a, b):
+    ix = max(0, min(a[1], b[1]) - max(a[0], b[0]))
+    iy = max(0, min(a[3], b[3]) - max(a[2], b[2]))
+    i = ix * iy
+    u = (a[1] - a[0]) * (a[3] - a[2]) + (b[1] - b[0]) * (b[3] - b[2]) - i
+    return i / u if u > 0 else 0.0
+
+
+def grupos_por_cuadro(F):
+    """-> lista por cuadro de (n_bloques, (c0,c1,r0,r1)) de los grupos conectados >= AMIN y compactos."""
+    out = []
+    for i in range(len(F)):
+        f = F[i]
+        if f.sum() < AMIN:
+            out.append([])
+            continue
+        lab, k = ndi.label(f)
+        gs = []
+        for j, sl in enumerate(ndi.find_objects(lab), 1):
+            nb = int((lab[sl] == j).sum())
+            if nb < AMIN:
+                continue
+            r0, r1, c0, c1 = sl[0].start, sl[0].stop, sl[1].start, sl[1].stop
+            if nb / ((r1 - r0) * (c1 - c0)) < COMPACTO:
+                continue
+            gs.append((nb, (c0, c1, r0, r1)))
+        out.append(gs)
+    return out
+
+
+def seguir(grupos, fps, hueco=3, iou_min=0.3):
+    """Une los grupos de cuadros vecinos (misma zona) en eventos {i0,i1,caja(bloques),nmax,corte}."""
+    activos, listos = [], []
+    for i, gs in enumerate(grupos):
+        usados = set()
+        for e in activos:
+            mejor, bj = 0.0, None
+            for j, (nb, bx) in enumerate(gs):
+                if j in usados:
+                    continue
+                o = _iou(e["caja"], bx)
+                if o > mejor:
+                    mejor, bj = o, j
+            if bj is not None and mejor >= iou_min:
+                nb, bx = gs[bj]
+                usados.add(bj)
+                e["i1"] = i
+                e["caja"] = (min(e["caja"][0], bx[0]), max(e["caja"][1], bx[1]), min(e["caja"][2], bx[2]), max(e["caja"][3], bx[3]))
+                e["nmax"] = max(e["nmax"], nb)
+                e["serie"].append((i, nb))
+        for j, (nb, bx) in enumerate(gs):
+            if j not in usados:
+                activos.append({"i0": i, "i1": i, "caja": bx, "nmax": nb, "serie": [(i, nb)]})
+        nuevos = []
+        for e in activos:
+            (nuevos if i - e["i1"] <= hueco else listos).append(e)
+        activos = nuevos
+    listos += activos
+    for e in listos:
+        c0, c1, r0, r1 = e["caja"]
+        e["corte"] = e["nmax"] >= CORTE_FRAC * GH * GW
+        pico = [i for i, nb in e["serie"] if nb >= 0.8 * e["nmax"]]
+        e["t"] = round((e["i0"] + e["i1"]) / 2 / fps, 2)
+        e["t_pico"] = round((pico[0] + pico[-1]) / 2 / fps, 2)
+        e["t_ini"] = round(e["i0"] / fps, 2)
+        e["t_fin"] = round(e["i1"] / fps, 2)
+        e["caja_f"] = [round(c0 / GW, 3), round(r0 / GH, 3), round(c1 / GW, 3), round(r1 / GH, 3)]
+    listos.sort(key=lambda e: e["i0"])
+    return listos
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# banda del subtitulo
+BANDA_MIN_ACT = 0.20        # fraccion de los segundos del video en que una fila tiene un cambio ancho y bajo
+ANCHO_SUB = 5               # columnas minimas de un cambio de subtitulo
+ALTO_SUB = 9                # filas maximas
+
+
+def banda_subtitulo(E, dur):
+    """Filas de la grilla donde hay cambios anchos y bajos (frase a frase) en una fraccion grande de los segundos del video.
+    -> (r0, r1) en filas de bloque, o None. Los cambios del subtitulo NO son eventos."""
+    nb = max(int(dur), 1)
+    act = np.zeros((nb, GH), bool)
+    for e in E:
+        c0, c1, r0, r1 = e["caja"]
+        if e["corte"] or c1 - c0 < ANCHO_SUB or r1 - r0 > ALTO_SUB:
+            continue
+        for s in range(int(e["t_ini"]), min(int(e["t_fin"]) + 1, nb)):
+            act[s, r0:r1] = True
+    frac = act.mean(0)
+    filas = np.where(frac >= BANDA_MIN_ACT)[0]
+    if len(filas) == 0:
+        return None
+    # la racha de filas contiguas con mas actividad acumulada
+    rachas, ini = [], filas[0]
+    for a, b in zip(filas[:-1], filas[1:]):
+        if b - a > 2:
+            rachas.append((ini, a + 1))
+            ini = b
+    rachas.append((ini, filas[-1] + 1))
+    return max(rachas, key=lambda r: frac[r[0]:r[1]].sum())
+
+
+def es_subtitulo(e, banda):
+    if banda is None or e["corte"]:
+        return False
+    c0, c1, r0, r1 = e["caja"]
+    dentro = max(0, min(r1, banda[1]) - max(r0, banda[0])) / max(r1 - r0, 1)
+    return dentro >= 0.85 and (r1 - r0) <= ALTO_SUB
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# OCR de POCOS cuadros (RapidOCR, GPU si se puede) y subtitulo
+import texto_en_video as tev  # noqa: E402
+
+_MOTOR = {}
+
+
+def _motor(gpu_ok):
+    k = "gpu" if gpu_ok else "cpu"
+    if k not in _MOTOR:
+        from rapidocr_onnxruntime import RapidOCR
+        m = None
+        if gpu_ok:
+            try:
+                import torch  # noqa: F401  (trae las DLL de cuDNN/cuBLAS que onnxruntime-gpu necesita)
+                m = RapidOCR(det_use_cuda=True, cls_use_cuda=True, rec_use_cuda=True)
+            except Exception:  # noqa: BLE001
+                m = None
+        _MOTOR[k] = m or RapidOCR(intra_op_num_threads=4, inter_op_num_threads=1)
+    return _MOTOR[k]
+
+
+def leer_cuadros(video, tiempos):
+    """{t: cuadro BGR a tamano original} de los tiempos pedidos (una pasada secuencial, sin saltos)."""
+    cap = cv2.VideoCapture(str(video))
+    vfps = cap.get(cv2.CAP_PROP_FPS) or 30.0
+    n = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+    idx = {}
+    for t in tiempos:
+        idx.setdefault(min(n - 1, max(0, int(round(t * vfps)))), []).append(t)
+    out = {}
+    if not idx:
+        return out
+    last = max(idx)
+    i = 0
+    while i <= last:
+        if not cap.grab():
+            break
+        if i in idx:
+            ok, fr = cap.retrieve()
+            if ok:
+                for t in idx[i]:
+                    out[t] = fr
+        i += 1
+    cap.release()
+    return out
+
+
+def ocr_cuadros(cuadros):
+    """OCR de {t: cuadro} -> lineas como las de texto_en_video (t, txt, sc, x0,y0,x1,y1, con). Va dentro de gpu()."""
+    import contextlib
+    import os
+    from scripts.comun import gpu_lock
+    lineas = []
+    # GPU SOLO dentro de gpu(); si otro trabajo ya la tiene (candado vigente) NO se espera: OCR en CPU (pocos cuadros).
+    usar_gpu = os.environ.get("OCR_GPU", "1") != "0" and not gpu_lock.LOCK.exists()
+    with (gpu_lock.gpu("eventos_video ocr") if usar_gpu else contextlib.nullcontext()):
+        motor = _motor(usar_gpu)
+        for t, fr in sorted(cuadros.items()):
+            h0, w0 = fr.shape[:2]
+            if h0 > tev.MAX_ALTO:
+                fr = cv2.resize(fr, (int(w0 * tev.MAX_ALTO / h0), tev.MAX_ALTO), interpolation=cv2.INTER_AREA)
+            h, w = fr.shape[:2]
+            g = cv2.cvtColor(fr, cv2.COLOR_BGR2GRAY)
+            res, _ = motor(fr)
+            for box, txt, sc in res or []:
+                txt = txt.strip()
+                if float(sc) < tev.MIN_CONF or len(txt) < 2:
+                    continue
+                xs, ys = [p[0] for p in box], [p[1] for p in box]
+                x0, x1, y0, y1 = min(xs) / w, max(xs) / w, min(ys) / h, max(ys) / h
+                reg = g[int(y0 * h):int(y1 * h), int(x0 * w):int(x1 * w)]
+                con = float(np.percentile(reg, 90) - np.percentile(reg, 10)) if reg.size else 0.0
+                lineas.append({"t": round(float(t), 3), "txt": txt, "sc": round(float(sc), 3), "x0": round(x0, 4),
+                               "y0": round(y0, 4), "x1": round(x1, 4), "y1": round(y1, 4), "con": round(con, 1)})
+    return lineas
+
+
+def subtitulo_de(lineas):
+    """Del OCR de pocos cuadros: el subtitulo es texto CENTRADO, de poca altura de letra, que se repite en la misma banda.
+    -> {hay, y_centro, altura_fija, n_obs, y0, y1, h_letra, mayusculas} (y en fraccion del alto). Familia = altura de letra."""
+    bl = tev.a_bloques(lineas)
+    cand = [b for b in bl if abs((b["x0"] + b["x1"]) / 2 - 0.5) <= tev.CENTRO_TOL and b["x1"] - b["x0"] >= tev.ANCHO_MIN
+            and b["n"] <= tev.MAX_LINEAS and b["h"] <= tev.MAX_H_SUB and tev.texto_valido(b["txt"])]
+    if len(cand) < 3:
+        return {"hay": False, "y_centro": None, "altura_fija": None, "n_obs": len(cand)}
+    # familia de altura de letra con mas observaciones
+    fams = []
+    for b in sorted(cand, key=lambda b: b["h"]):
+        for f in fams:
+            if abs(b["h"] - f["h"]) / f["h"] <= tev.H_TOL:
+                f["b"].append(b)
+                f["h"] = float(np.median([x["h"] for x in f["b"]]))
+                break
+        else:
+            fams.append({"h": b["h"], "b": [b]})
+    fam = max(fams, key=lambda f: len({x["t"] for x in f["b"]}))
+    obs = [b for b in fam["b"] if abs(b["h"] - fam["h"]) / fam["h"] <= tev.H_TOL]
+    ys = np.array([(b["y0"] + b["y1"]) / 2 for b in obs])
+    # zona principal: el pico de y (ventana 0,12) con mas observaciones
+    pico = max(ys, key=lambda y: int((np.abs(ys - y) <= 0.06).sum()))
+    prin = ys[np.abs(ys - pico) <= 0.06]
+    y_med = float(np.median(prin))
+    # altura fija: en un cuadro hay UN subtitulo. Un bloque fuera de la banda cuenta como «se movio» solo si en ese cuadro no
+    # hay otro bloque en la banda (seria otro texto) ni un texto mas grande (placa / lamina). Medido sobre R68: 1 caso basta.
+    por_t = {}
+    for b in obs:
+        por_t.setdefault(b["t"], []).append(b)
+    grandes = {b["t"] for b in bl if b["h"] >= 1.3 * fam["h"] and b["x1"] - b["x0"] >= tev.ANCHO_MIN}
+    # un subtitulo de 1, 2 o 3 renglones puede estar anclado arriba, al centro o abajo: «en su sitio» = UNA de las tres aristas coincide
+    prin_b = [b for b in obs if abs((b["y0"] + b["y1"]) / 2 - y_med) <= 0.06]
+    anc = [float(np.median([b[k] for b in prin_b])) for k in ("y0", "y1")] + [y_med]
+
+    def en_sitio_b(b):
+        return min(abs(b["y0"] - anc[0]), abs(b["y1"] - anc[1]), abs((b["y0"] + b["y1"]) / 2 - anc[2])) <= tev.FIJA_TOL
+    fuera = []
+    for t, bs in por_t.items():
+        if any(en_sitio_b(b) for b in bs) or t in grandes:
+            continue
+        fuera.append(float(np.median([(b["y0"] + b["y1"]) / 2 for b in bs])))
+    coherente = len(fuera) >= 1
+    en_sitio = 1.0 - len(fuera) / max(len(por_t), 1)
+    letras = [c for b in obs for c in b["txt"] if c.isalpha()]
+    may = sum(c.isupper() for c in letras) / max(1, len(letras))
+    return {"hay": True, "y_centro": round(y_med, 3), "altura_fija": not coherente,
+            "frac_en_sitio": round(en_sitio, 3), "n_obs": len(obs), "fuera_de_banda": [round(y, 3) for y in fuera], "h_letra": round(fam["h"], 4),
+            "mayusculas": bool(may >= 0.8), "y0": round(float(np.percentile([b["y0"] for b in obs], 10)), 3),
+            "y1": round(float(np.percentile([b["y1"] for b in obs], 90)), 3)}
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# COMPOSICION EN CADA CORTE: lo que NO cambia entre antes y despues de un corte dice si el plano es parcial
+# (insert / split: el a-roll queda; pip: la persona queda). Un corte total no deja nada igual.
+IG_M, IG_S = 10.0, 8.0          # un bloque «igual» cambia menos que esto (media / contraste)
+PARCIAL_IG, PARCIAL_CH = 0.06, 0.08    # fraccion minima de la grilla: region que queda / region que cambia
+INSERT_MIN_S = 0.8              # un insert dura al menos esto (medido R68: el mas corto 1,4 s)
+PIP_FILL = 0.6                 # un PIP es un recuadro: bloques / area de su caja
+PIP_MAX = 0.25                  # si lo que queda es <= esto de la grilla, lo que queda ES el elemento (pip)
+DIST_BASE = 14.0                # una region cuyo contenido dista de la base mas que esto es un elemento
+ES_SPLIT_ANCHO = 0.9            # una region que cubre >= esto del ancho (o alto) es un split, no un insert
+
+
+def _mediana(X, a, b):
+    return np.median(X[a:b], 0)
+
+
+def _mayor_comp(mask):
+    lab, k = ndi.label(mask)
+    if k == 0:
+        return None, 0
+    tam = ndi.sum(mask, lab, range(1, k + 1))
+    j = int(np.argmax(tam)) + 1
+    m = lab == j
+    r = np.where(m.any(1))[0]
+    c = np.where(m.any(0))[0]
+    return (int(c[0]), int(c[-1]) + 1, int(r[0]), int(r[-1]) + 1), m
+
+
+def composicion_en_corte(M, S, fps, c, previo=None, siguiente=None, banda=None):
+    """Compara el estado de cada bloque ANTES y DESPUES del corte `c`. Ventanas proporcionales al largo de los planos vecinos
+    (la apertura de un insert dura ~0,3 s: la ventana de despues arranca pasada ella, salvo que el plano sea corto).
+    `banda` = (r0, r1) filas del subtitulo: no cuentan (el subtitulo sigue entre planos); se interpolan de las filas vecinas."""
+    n = len(M)
+    i = int(round(c * fps))
+    Lp = (c - previo) if previo is not None else c
+    Ls = (siguiente - c) if siguiente is not None else (n / fps - c)
+    a0, a1 = max(i - int(min(0.5, 0.85 * Lp) * fps), 0), max(i - int(0.1 * fps), 1)
+    b0 = min(i + int(min(0.35, 0.35 * Ls) * fps), n - 1)
+    b1 = min(i + int(min(0.65, 0.9 * Ls) * fps) + 1, n)
+    if a1 - a0 < 2 or b1 - b0 < 2:
+        return None
+    Ma, Sa, Mb, Sb = _mediana(M, a0, a1), _mediana(S, a0, a1), _mediana(M, b0, b1), _mediana(S, b0, b1)
+    ig = ((np.abs(Ma - Mb) < IG_M) & (np.abs(Sa - Sb) < IG_S)).reshape(GH, GW)
+    libre = np.ones((GH, GW), bool)
+    if banda:
+        r0, r1 = max(banda[0], 0), banda[1]
+        libre[r0:r1, :] = False
+        if r0 > 0 and r1 < GH:      # la banda hereda lo que pasa justo encima y justo debajo (un PIP la cruza)
+            arriba, abajo = ig[r0 - 1, :].copy(), ig[r1, :].copy()
+            ig[r0:r1, :] = (arriba & abajo)[None, :]
+            chmask = ~ig
+            chmask[r0:r1, :] = (~arriba & ~abajo)[None, :]
+            ig = ndi.binary_opening(ig, np.ones((2, 2)))
+            cb_ig, m_ig = _mayor_comp(ig)
+            cb_ch, m_ch = _mayor_comp(ndi.binary_opening(chmask, np.ones((2, 2))))
+            return _empaca(c, ig, cb_ig, m_ig, cb_ch, m_ch, Ma, Sa, Mb, Sb)
+    ig = ndi.binary_opening(ig & libre, np.ones((2, 2)))
+    cb_ig, m_ig = _mayor_comp(ig)
+    cb_ch, m_ch = _mayor_comp(ndi.binary_opening(~(ig | ~libre), np.ones((2, 2))))
+    return _empaca(c, ig, cb_ig, m_ig, cb_ch, m_ch, Ma, Sa, Mb, Sb)
+
+
+def _empaca(c, ig, cb_ig, m_ig, cb_ch, m_ch, Ma, Sa, Mb, Sb):
+    tot = GH * GW
+    f = lambda cb: [round(cb[0] / GW, 3), round(cb[2] / GH, 3), round(cb[1] / GW, 3), round(cb[3] / GH, 3)] if cb else None
+    fill = lambda cb, m: float(m.sum()) / max((cb[1] - cb[0]) * (cb[3] - cb[2]), 1) if cb else 0.0
+    return {"t": round(c, 2), "ig_frac": round(float(ig.mean()), 3), "ig_big": round(float(m_ig.sum()) / tot, 3) if cb_ig else 0.0,
+            "ch_big": round(float(m_ch.sum()) / tot, 3) if cb_ch else 0.0, "ig_caja": f(cb_ig), "ch_caja": f(cb_ch),
+            "ig_fill": round(fill(cb_ig, m_ig), 2), "ch_fill": round(fill(cb_ch, m_ch), 2),
+            "_ch_mask": m_ch, "_ig_mask": m_ig, "_a": (Ma, Sa), "_b": (Mb, Sb)}
+
+
+def _iou_f(a, b):
+    if not a or not b:
+        return 0.0
+    return _iou((a[0], a[2], a[1], a[3]), (b[0], b[2], b[1], b[3]))
+
+
+def elementos_por_cortes(info, dur):
+    """De la composicion de cada corte (lista ordenada por t) -> (elementos insert/pip, composiciones split)."""
+    els, splits = [], []
+    i = 0
+    while i < len(info):
+        c = info[i]
+        if not (c["ig_big"] >= PARCIAL_IG and c["ch_big"] >= PARCIAL_CH):
+            i += 1
+            continue
+        j = i
+        while j + 1 < len(info):
+            d = info[j + 1]
+            if (d["ig_big"] >= PARCIAL_IG and d["ch_big"] >= PARCIAL_CH and d["t"] - info[j]["t"] <= 60
+                    and (_iou_f(d["ch_caja"], info[j]["ch_caja"]) >= 0.4 or _iou_f(d["ig_caja"], info[j]["ig_caja"]) >= 0.4)):
+                j += 1
+            else:
+                break
+        ch = info[i:j + 1]
+        previo = info[i - 1]["t"] if i > 0 else 0.0
+        sig = info[j + 1]["t"] if j + 1 < len(info) else dur
+        ig_med = float(np.median([x["ig_big"] for x in ch]))
+        if ig_med <= PIP_MAX:
+            # un PIP PERSISTE por varios planos de fondo: >= 2 cortes seguidos con la misma region quieta y de forma de recuadro
+            if len(ch) < 2 or float(np.median([x["ig_fill"] for x in ch])) < PIP_FILL:
+                i = j + 1
+                continue
+            caja =[float(np.median([x["ig_caja"][k] for x in ch])) for k in range(4)]
+            els.append({"tipo": "pip", "t0": round(previo, 2), "t1": round(sig, 2), "caja": [round(v, 3) for v in caja],
+                        "fuente": "corte_parcial", "cortes": [x["t"] for x in ch]})
+        else:
+            cb = [float(np.median([x["ch_caja"][k] for x in ch])) for k in range(4)]
+            ancho, alto = cb[2] - cb[0], cb[3] - cb[1]
+            if ancho >= ES_SPLIT_ANCHO or alto >= ES_SPLIT_ANCHO:
+                splits.append({"t0": round(previo, 2), "t1": round(sig, 2), "caja_cambia": [round(v, 3) for v in cb],
+                               "cortes": [x["t"] for x in ch]})
+            else:
+                # estados entre cortes: elemento = contenido de la region que dista de la BASE (lo que habia antes del 1er corte)
+                reg = ch[0]["_ch_mask"].reshape(-1)
+                base = (ch[0]["_a"][0][reg], ch[0]["_a"][1][reg])
+                for k, x in enumerate(ch):
+                    reg_k = x["_ch_mask"].reshape(-1)
+                    dm = np.abs(x["_b"][0][reg] - base[0]).mean() + np.abs(x["_b"][1][reg] - base[1]).mean()
+                    da = np.abs(x["_a"][0][reg] - base[0]).mean() + np.abs(x["_a"][1][reg] - base[1]).mean()
+                    # elemento = lejos de la base Y no mucho mas cerca de ella que el estado anterior (si no, es la SALIDA)
+                    fin = ch[k + 1]["t"] if k + 1 < len(ch) else sig
+                    if dm >= DIST_BASE and dm >= 0.6 * da and fin - x["t"] >= INSERT_MIN_S:
+                        els.append({"tipo": "insert", "t0": x["t"], "t1": round(fin, 2), "caja": [round(v, 3) for v in cb],
+                                    "fuente": "corte_parcial", "dist_base": round(float(dm), 1),
+                                    "encadenado": bool(k > 0 and els and els[-1].get("t1") == x["t"] and els[-1]["tipo"] == "insert")})
+        i = j + 1
+    return els, splits
+
+
+def unir_cortes(*listas, tol=0.35):
+    """Une listas de tiempos de corte; los que distan <= tol son el mismo (queda el ULTIMO: ya asentado)."""
+    ts = sorted(t for l in listas for t in l)
+    out = []
+    for t in ts:
+        if out and t - out[-1] <= tol:
+            out[-1] = t
+        else:
+            out.append(t)
+    return out
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# elementos que entran/salen SIN corte (cartel, forma, globo): escalon compacto con un lado ESTABLE
+NMIN_OV = 36            # bloques minimos del grupo (~6 % del cuadro)
+FANT_S = 0.3            # un grupo a <= esto de un corte es su «fantasma»
+VENT_ESTAB_S = 0.5      # ventana a cada lado para medir si la region queda quieta
+STEP_MIN = 40.0        # diferencia media (media + contraste) entre antes y despues
+STAB_MAX = 3.5          # desviacion temporal media (niveles) de una region «quieta»
+DUR_MIN_EL = 0.4        # un elemento dura al menos esto
+MAX_OV_S = 8.0          # un cartel / forma sin corte propio dura a lo sumo esto (si no, es el plano)
+
+
+def _estabilidad(X3, i_a, i_b, cuts_i, reg):
+    """Mediana y desviacion temporal media de los bloques `reg` entre los cuadros [i_a, i_b), cortada en el primer corte."""
+    r0, r1, c0, c1 = reg
+    a, b = max(i_a, 0), min(i_b, len(X3))
+    if b - a < 6:
+        return None, 99.0
+    v = X3[a:b, r0:r1, c0:c1].reshape(b - a, -1)
+    return np.median(v, 0), float(v.std(0).mean())
+
+
+def overlays_sin_corte(E, M, S, fps, cuts, banda):
+    n = len(M)
+    M3, S3 = M.reshape(n, GH, GW), S.reshape(n, GH, GW)
+    ve = int(VENT_ESTAB_S * fps)
+    cand = []
+    for e in E:
+        if e["corte"] or es_subtitulo(e, banda) or e["nmax"] < NMIN_OV or e["t_fin"] - e["t_ini"] > 1.5:
+            continue
+        if any(abs(e["t_pico"] - c) <= FANT_S for c in cuts):
+            continue
+        c0, c1, r0, r1 = e["caja"]
+        i0, i1 = int(e["t_ini"] * fps), int(e["t_fin"] * fps)
+        # ventanas recortadas al corte mas cercano para no cruzar de plano
+        ant = [c for c in cuts if c < e["t_ini"]]
+        sig = [c for c in cuts if c > e["t_fin"]]
+        a_ini = max(i0 - 3 - ve, int((ant[-1] if ant else 0) * fps) + 3)
+        d_fin = min(i1 + 3 + ve, int((sig[0] if sig else n / fps) * fps) - 3)
+        reg = (r0, r1, c0, c1)
+        Mb, sb_m = _estabilidad(M3, a_ini, i0 - 3, None, reg)
+        Sb, sb_s = _estabilidad(S3, a_ini, i0 - 3, None, reg)
+        Ma, sa_m = _estabilidad(M3, i1 + 3, d_fin, None, reg)
+        Sa, sa_s = _estabilidad(S3, i1 + 3, d_fin, None, reg)
+        if Mb is None and Ma is None:
+            continue
+        stB, stA = (sb_m + sb_s) / 2 if Mb is not None else 99.0, (sa_m + sa_s) / 2 if Ma is not None else 99.0
+        if Mb is not None and Ma is not None:
+            step = float(np.abs(Ma - Mb).mean() + np.abs(Sa - Sb).mean())
+        else:
+            step = 99.0
+        quieto_a, quieto_b = stA <= STAB_MAX, stB <= STAB_MAX
+        if not (quieto_a or quieto_b) or step < STEP_MIN:
+            continue
+        kind = "ambos" if (quieto_a and quieto_b) else ("entra" if quieto_a else "sale")
+        cand.append({"t": e["t_pico"], "t_ini": e["t_ini"], "t_fin": e["t_fin"], "caja": e["caja"], "caja_f": e["caja_f"], "nmax": e["nmax"],
+                     "kind": kind, "step": round(step, 1), "stab_a": round(stA, 1), "stab_b": round(stB, 1)})
+    # emparejar entradas con salidas por solape de caja
+    els, abiertos = [], []
+    for c in sorted(cand, key=lambda c: c["t"]):
+        par = next((o for o in reversed(abiertos) if _iou(o["_caja"], c["caja"]) >= 0.4), None)
+        if c["kind"] in ("sale", "ambos") and par is not None:
+            par["t1"] = c["t"]
+            par["salida"] = c
+            abiertos.remove(par)
+            els.append(par)
+        elif c["kind"] in ("entra", "ambos"):
+            abiertos.append({"tipo": "overlay", "t0": c["t"], "t1": None, "caja": c["caja_f"], "_caja": c["caja"], "entrada": c,
+                             "fuente": "escalon"})
+        else:   # salida sin entrada vista: empezo en el corte anterior
+            ant = [x for x in cuts if x < c["t_ini"]]
+            els.append({"tipo": "overlay", "t0": round(ant[-1] if ant else 0.0, 2), "t1": c["t"], "caja": c["caja_f"], "_caja": c["caja"],
+                        "salida": c, "fuente": "salida_sin_entrada"})
+    for o in abiertos:
+        sig = [x for x in cuts if x > o["t0"] + 0.3]
+        o["t1"] = round(sig[0], 2) if sig else None
+        o["fuente"] = "entrada_hasta_corte"
+        if o["t1"] is not None:
+            els.append(o)
+    # SOLO los pares entrada+salida vistos como escalones en la misma caja: una entrada sin salida (o al reves) no se distingue
+    # del movimiento de la persona ni de un texto que viene DENTRO de la imagen (medido en R68: todos los impares eran falsos)
+    out = [o for o in els if o["t1"] is not None and DUR_MIN_EL <= o["t1"] - o["t0"] <= MAX_OV_S and o["fuente"] == "escalon"]
+    for o in out:
+        o.pop("_caja", None)
+    return sorted(out, key=lambda o: o["t0"]), cand
+
+
+# ---------------------------------------------------------------------------------------------------------------
+def _es_del_subtitulo(b, sub):
+    if not sub.get("hay"):
+        return False
+    yc = (b["y0"] + b["y1"]) / 2
+    return abs(b["h"] - sub["h_letra"]) / sub["h_letra"] <= tev.H_TOL and abs(yc - sub["y_centro"]) <= 0.12 \
+        and abs((b["x0"] + b["x1"]) / 2 - 0.5) <= tev.CENTRO_TOL
+
+
+def textos_en_elementos(video, res, cache=None):
+    """OCR de 1-2 cuadros por elemento. Pone `textos` en cada uno y descarta los `overlay` sin texto (un cartel sin texto no
+    se distingue de un movimiento: se anota en `_descartados`). Devuelve cuantos cuadros paso por OCR."""
+    els = res["elementos"]
+    todos = []
+    for e in els:
+        d = e["t1"] - e["t0"]
+        fr = [0.35, 0.75] if d >= 0.9 else [0.5]
+        e["_ts"] = [round(min(e["t0"] + max(0.25, f * d), e["t1"] - 0.05), 2) for f in fr]
+        todos += e["_ts"]
+    todos = sorted(set(todos))
+    cp = Path(cache) if cache else None
+    if cp and cp.exists() and json.loads(cp.read_text(encoding="utf8")).get("ts") == todos:
+        cj = json.loads(cp.read_text(encoding="utf8"))
+        lineas = cj["lineas"]
+        res["_seg_ocr_elementos"] = cj.get("seg", 0.0)
+    else:
+        t0 = time.time()
+        lineas = ocr_cuadros(leer_cuadros(video, todos)) if todos else []
+        res["_seg_ocr_elementos"] = round(time.time() - t0, 2)
+        if cp:
+            cp.parent.mkdir(parents=True, exist_ok=True)
+            cp.write_text(json.dumps({"ts": todos, "lineas": lineas, "seg": res["_seg_ocr_elementos"]}, ensure_ascii=False), encoding="utf8")
+    sub = res.get("subtitulo") or {}
+    bl = [b for b in tev.a_bloques(lineas) if tev.texto_valido(b["txt"]) and not _es_del_subtitulo(b, sub)]
+    res["_descartados"] = []
+    vivos = []
+    for e in els:
+        cx = e["caja"]
+        tx = []
+        for b in bl:
+            if b["t"] not in e["_ts"]:
+                continue
+            xc, yc = (b["x0"] + b["x1"]) / 2, (b["y0"] + b["y1"]) / 2
+            if cx and not (cx[0] - 0.03 <= xc <= cx[2] + 0.03 and cx[1] - 0.03 <= yc <= cx[3] + 0.03):
+                continue
+            if not any(difflib_ratio(b["txt"], u["texto"]) >= 0.7 for u in tx):
+                tx.append({"t": b["t"], "texto": b["txt"], "caja": [round(b["x0"], 3), round(b["y0"], 3), round(b["x1"], 3), round(b["y1"], 3)],
+                           "contraste": round(b["con"], 1), "h": round(b["h"], 4)})
+        e["textos"] = tx
+        if e["tipo"] == "overlay" and not tx:
+            res["_descartados"].append({"t0": e["t0"], "t1": e["t1"], "motivo": "overlay sin texto en su caja"})
+            continue
+        vivos.append(e)
+    res["elementos"] = vivos
+    return len(todos)
+
+
+def difflib_ratio(a, b):
+    import difflib
+    return difflib.SequenceMatcher(None, tev.norm(a), tev.norm(b)).ratio()
+
+
+def tiempos_ocr_planos(cortes, dur, k_extra):
+    """Cuadros a leer con OCR: UNO por plano (0,35 s despues de su inicio, o a la mitad si es mas corto) + k_extra repartidos."""
+    ini = [0.0] + list(cortes)
+    fin = list(cortes) + [dur]
+    ts = [round(a + min(0.35, 0.5 * (b - a)), 2) for a, b in zip(ini, fin)]
+    ts += [round(dur * (k + 0.5) / k_extra, 2) for k in range(k_extra)]
+    return sorted(set(ts))
+
+
+def analizar(video, ocr=True, cache_ocr=None, cache_el=None):
+    """PASADA 1 + OCR de pocos cuadros. -> dict con cortes, subtitulo, banda, elementos, composiciones parciales, tiempos."""
+    T = {}
+    t = time.time()
+    fps, u8 = decodificar(video)
+    dur = len(u8) / fps
+    T["decodificar_s"] = round(time.time() - t, 2)
+    t = time.time()
+    prof = perfil_desde(u8, fps)
+    r = tv.detectar(None, tv.NORMAL, prof)
+    M, S = caracteristicas_bloque(u8)
+    F, sm, ss = mapa_escalones(M, S, fps)
+    E = seguir(grupos_por_cuadro(F), fps)
+    cuts = unir_cortes(r["cortes"], [e["t"] for e in E if e["corte"]])
+    T["pasada1_s"] = round(time.time() - t, 2)
+    res = {"fps": fps, "dur_s": round(dur, 2), "cortes": cuts, "transiciones": r["transiciones"], "_n_cuadros": len(u8)}
+    sub, banda, lineas = {"hay": False, "y_centro": None, "altura_fija": None}, None, []
+    if ocr:
+        t = time.time()
+        ts = tiempos_ocr_planos(cuts, dur, min(24, max(10, int(dur / 10))))
+        cp = Path(cache_ocr) if cache_ocr else None
+        if cp and cp.exists() and json.loads(cp.read_text(encoding="utf8")).get("ts") == ts:
+            cj = json.loads(cp.read_text(encoding="utf8"))
+            lineas = cj["lineas"]
+            T["ocr_subtitulo_s"] = cj.get("seg", 0.0)       # tiempo MEDIDO cuando se hizo el OCR (el cache no lo paga)
+            T["leer_cuadros_s"] = cj.get("seg_leer", 0.0)
+            res["_ocr_de_cache"] = True
+            res["_ocr_cuadros"] = len(ts)
+        else:
+            cu = leer_cuadros(video, ts)
+            T["leer_cuadros_s"] = round(time.time() - t, 2)
+            t = time.time()
+            lineas = ocr_cuadros(cu)
+            T["ocr_subtitulo_s"] = round(time.time() - t, 2)
+            res["_ocr_cuadros"] = len(cu)
+            if cp:
+                cp.parent.mkdir(parents=True, exist_ok=True)
+                cp.write_text(json.dumps({"ts": ts, "lineas": lineas, "seg": T["ocr_subtitulo_s"], "seg_leer": T["leer_cuadros_s"]},
+                                         ensure_ascii=False), encoding="utf8")
+        sub = subtitulo_de(lineas)
+        if sub["hay"]:
+            banda = (max(int(sub["y0"] * GH) - 1, 0), min(int(sub["y1"] * GH) + 2, GH))
+    res["subtitulo"] = sub
+    res["banda_subtitulo_filas"] = list(banda) if banda else None
+    t = time.time()
+    info = [x for x in (composicion_en_corte(M, S, fps, c, cuts[k - 1] if k else None, cuts[k + 1] if k + 1 < len(cuts) else None, banda)
+                        for k, c in enumerate(cuts)) if x]
+    els, splits = elementos_por_cortes(info, dur)
+    ovs, cand = overlays_sin_corte(E, M, S, fps, cuts, banda)
+    T["elementos_s"] = round(time.time() - t, 2)
+    res["elementos"] = sorted(els + ovs, key=lambda o: o["t0"])
+    res["composiciones_parciales"] = splits
+    if ocr:
+        t = time.time()
+        res["_ocr_cuadros_elementos"] = textos_en_elementos(video, res, cache_el)
+        T["ocr_elementos_s"] = res.pop("_seg_ocr_elementos", round(time.time() - t, 2))
+    res["_candidatos_escalon"] = len(cand)
+    res["_cand"] = cand
+    res["_tiempos"] = T
+    res["_lineas_ocr"] = lineas
+    res["_cache"] = {"u8": u8, "M": M, "S": S, "info": info, "E": E}
+    return res
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# PASADA 2 (fina, solo donde hace falta): movimiento por plano, actividad, apertura/salida de elementos
+ACT_FIJO = 0.12         # actividad entre cuadros a 10 fps (niveles de gris) por debajo de la cual el interior esta quieto
+DSE_FIJO = 0.5          # diferencia principio-fin por debajo de la cual «principio ~ fin» (medido: fotos <= 0,1; video casi quieto >= 1,2)
+RES_ECC = 0.4           # el residuo tras la transformacion global debe ser <= esto x la diferencia sin ella (y <= RES_ABS)
+RES_ABS = 1.2         # residuo absoluto maximo (niveles de gris): una foto con zoom alinea casi perfecto
+MARGEN_REL = 0.12       # apertura/salida excluidas: fraccion del largo del plano (nunca 0,3 s fijos)
+MIN_COMPARABLES = 3
+
+
+def _mascara(h, w, caja=None, afuera=False, banda=None):
+    m = np.ones((h, w), bool)
+    if banda:
+        m[int(banda[0] / GH * h):int(banda[1] / GH * h), :] = False
+    if caja:
+        x0, y0, x1, y1 = caja
+        c = np.zeros((h, w), bool)
+        c[int(y0 * h):max(int(y1 * h), int(y0 * h) + 2), int(x0 * w):max(int(x1 * w), int(x0 * w) + 2)] = True
+        m &= (~c if afuera else c)
+    return m
+
+
+def _alinea(A, B, mask):
+    """ECC afin A -> B. Devuelve (residuo medio tras alinear, parametros) o None."""
+    h, w = A.shape
+    warp = np.eye(2, 3, dtype=np.float32)
+    for f in (4, 2, 1):             # de grueso a fino: un paneo de varios pixeles no converge de golpe
+        a, b = cv2.resize(A, (w // f, h // f), interpolation=cv2.INTER_AREA), cv2.resize(B, (w // f, h // f), interpolation=cv2.INTER_AREA)
+        m = cv2.resize(mask.astype(np.uint8), (w // f, h // f), interpolation=cv2.INTER_NEAREST)
+        ini = warp.copy()
+        ini[:, 2] /= f
+        try:
+            _, ini = cv2.findTransformECC(b, a, ini, cv2.MOTION_AFFINE, (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 60, 1e-4), m, 5)
+        except cv2.error:
+            return None
+        warp = ini.copy()
+        warp[:, 2] *= f
+    Aw = cv2.warpAffine(A, warp, (w, h), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP)
+    # solo donde la imagen alineada tiene pixeles reales (los bordes que entran/salen por el zoom o el paneo no cuentan)
+    val = cv2.warpAffine(np.ones((h, w), np.uint8), warp, (w, h), flags=cv2.INTER_NEAREST | cv2.WARP_INVERSE_MAP, borderValue=0)
+    val = cv2.erode(val, np.ones((7, 7), np.uint8)).astype(bool) & mask
+    if val.sum() < 40:
+        return None
+    esc = float(np.sqrt(abs(np.linalg.det(warp[:, :2]))))
+    return float(np.abs(Aw - B)[val].mean()), {"escala": round(esc, 3), "tx": round(float(warp[0, 2]) / w, 3), "ty": round(float(warp[1, 2]) / h, 3)}
+
+
+def movimiento_plano(u8, fps, t0, t1, caja=None, afuera=False, banda=None, apertura_s=None):
+    """fijo / zoom_paneo / video / indeterminado de un plano (o de su caja). Compara PRINCIPIO con FIN sin contar apertura/salida
+    (margen proporcional al largo, o la apertura medida si es mayor) y mide la quietud del INTERIOR: un 3D que da una vuelta
+    completa vuelve a su pose pero su interior se mueve -> video."""
+    i0, i1 = int(np.ceil(t0 * fps)), int(np.floor(t1 * fps)) - 1
+    i1 = min(i1, len(u8) - 1)
+    L = i1 - i0 + 1
+    m = max(2, int(round(MARGEN_REL * L)))
+    if apertura_s:
+        m = max(m, int(np.ceil(apertura_s * fps)))
+    m = min(m, max(L // 3, 1))
+    a, b = i0 + m, i1 - m
+    if b - a + 1 < MIN_COMPARABLES:
+        return {"movimiento": "indeterminado", "motivo": f"{max(b - a + 1, 0)} cuadros comparables", "n_cuadros": max(b - a + 1, 0)}
+    h, w = u8.shape[1] // 2, u8.shape[2] // 2
+    mask = _mascara(h, w, caja, afuera, banda)
+    if mask.sum() < 40:
+        return {"movimiento": "indeterminado", "motivo": "region vacia", "n_cuadros": b - a + 1}
+    paso = max(1, int(round(fps / 10)))
+    idx = list(range(a, b + 1, paso))
+    if len(idx) < MIN_COMPARABLES:
+        idx = list(range(a, b + 1))
+    G = [cv2.GaussianBlur(cv2.resize(u8[i], (w, h), interpolation=cv2.INTER_AREA), (5, 5), 0).astype(np.float32) for i in idx]
+    act = float(np.median([np.abs(G[k + 1] - G[k])[mask].mean() for k in range(len(G) - 1)])) if len(G) > 1 else 0.0
+    A = np.mean(G[:3], 0)
+    B = np.mean(G[-3:], 0)
+    dse = float(np.abs(A - B)[mask].mean())
+    r = {"act_10fps": round(act, 2), "dif_principio_fin": round(dse, 2), "n_cuadros": b - a + 1, "margen_cuadros": m}
+    if act < ACT_FIJO and dse < DSE_FIJO:
+        r["movimiento"] = "fijo"
+        return r
+    # una sola transformacion de escala/traslacion explica principio -> fin Y principio -> medio, con residuo bajo
+    if dse >= DSE_FIJO and len(G) >= 4:
+        mid = G[len(G) // 2]
+        e1, e2 = _alinea(A, B, mask), _alinea(A, mid, mask)
+        d_mid = float(np.abs(A - mid)[mask].mean())
+        if e1 and e2 and e1[0] <= min(RES_ABS, RES_ECC * dse + 0.5) and e2[0] <= min(RES_ABS, RES_ECC * d_mid + 0.5) \
+                and 0.6 <= e1[1]["escala"] <= 1.7:
+            r.update({"movimiento": "zoom_paneo", "transformacion": e1[1], "residuo": round(e1[0], 2)})
+            return r
+        r["residuo"] = round(e1[0], 2) if e1 else None
+    r["movimiento"] = "video"
+    return r
+
+
+def actividad_tramos(u8, fps, t0, t1, caja=None, afuera=False, banda=None, apertura_s=None):
+    """Para un plano de VIDEO: a lo sumo 2 tramos (un punto de cambio en el perfil de movimiento por zonas 3x2).
+    -> [{t0, t1, zona, energia, activo}]"""
+    i0, i1 = int(np.ceil(t0 * fps)), min(int(np.floor(t1 * fps)) - 1, len(u8) - 1)
+    L = i1 - i0 + 1
+    m = max(2, int(round(MARGEN_REL * L)))
+    if apertura_s:
+        m = max(m, int(np.ceil(apertura_s * fps)))
+    a, b = i0 + m, i1 - m
+    h, w = u8.shape[1] // 2, u8.shape[2] // 2
+    paso = max(1, int(round(fps / 10)))
+    idx = list(range(a, b + 1, paso))
+    if len(idx) < 6:
+        return [{"t0": round(a / fps, 2), "t1": round(b / fps, 2), "zona": None, "energia": None, "activo": None}] if b > a else []
+    mask = _mascara(h, w, caja, afuera, banda)
+    G = [cv2.GaussianBlur(cv2.resize(u8[i], (w, h), interpolation=cv2.INTER_AREA), (5, 5), 0).astype(np.float32) for i in idx]
+    zonas = [(r, c) for r in range(3) for c in range(2)]
+    nombres = {(0, 0): "arriba-izq", (0, 1): "arriba-der", (1, 0): "centro-izq", (1, 1): "centro-der", (2, 0): "abajo-izq", (2, 1): "abajo-der"}
+    Z = np.zeros((len(G) - 1, 6), np.float32)
+    for k in range(len(G) - 1):
+        d = np.abs(G[k + 1] - G[k])
+        for j, (r, c) in enumerate(zonas):
+            mm = mask[r * h // 3:(r + 1) * h // 3, c * w // 2:(c + 1) * w // 2]
+            Z[k, j] = d[r * h // 3:(r + 1) * h // 3, c * w // 2:(c + 1) * w // 2][mm].mean() if mm.sum() > 20 else 0.0
+    n = len(Z)
+    X = Z / (Z.mean() + 1e-6)
+    sse0 = float(((X - X.mean(0)) ** 2).sum())
+    mejor = None
+    for c in range(3, n - 2):
+        s = float(((X[:c] - X[:c].mean(0)) ** 2).sum() + ((X[c:] - X[c:].mean(0)) ** 2).sum())
+        if mejor is None or s < mejor[0]:
+            mejor = (s, c)
+    cortar = mejor is not None and sse0 > 0 and mejor[0] <= 0.65 * sse0 and \
+        abs(float(Z[:mejor[1]].mean()) - float(Z[mejor[1]:].mean())) >= 0.4 * float(Z.mean())
+    tramos = [(0, n)] if not cortar else [(0, mejor[1]), (mejor[1], n)]
+    out = []
+    for s, e in tramos:
+        zm = Z[s:e].mean(0)
+        out.append({"t0": round(idx[s] / fps, 2), "t1": round(idx[min(e, len(idx) - 1)] / fps, 2),
+                    "zona": nombres[zonas[int(np.argmax(zm))]], "energia": round(float(zm.mean()), 2),
+                    "activo": bool(zm.mean() >= ACT_FIJO)})
+    return out
+
+
+def medir_planos(u8, fps, planos, banda=None):
+    """Pasada 2 sobre cada plano del JSON de planos: movimiento, actividad_tramos (solo video), apertura y salida del plano.
+    No toca los campos que ya traen los planos; devuelve una lista paralela con los campos nuevos."""
+    dur = len(u8) / fps
+    out = []
+    for p in planos:
+        t0, t1 = float(p["t0"]), min(float(p["t1"]), dur)
+        comp = p.get("composicion")
+        caja = p.get("caja") if comp in ("insert", "pip") else None
+        r = {}
+        ap = apertura_elemento(u8, fps, t0, True) if t0 > 0.3 else {"tipo": None, "motivo": "inicio del video"}
+        sa = apertura_elemento(u8, fps, t1, False) if t1 < dur - 0.3 else {"tipo": None, "motivo": "fin del video"}
+        if p.get("quien") == "aroll":
+            r["movimiento"] = {"movimiento": "video", "motivo": "a-roll (la persona habla): no se mide"}
+        else:
+            r["movimiento"] = movimiento_plano(u8, fps, t0, t1, caja=caja, afuera=(comp == "pip"), banda=banda,
+                                               apertura_s=ap.get("duracion_s") if ap.get("tipo") not in (None, "seco") else None)
+            if r["movimiento"]["movimiento"] == "video":
+                r["actividad_tramos"] = actividad_tramos(u8, fps, t0, t1, caja=caja, afuera=(comp == "pip"), banda=banda,
+                                                         apertura_s=ap.get("duracion_s") if ap.get("tipo") not in (None, "seco") else None)
+        r["apertura"], r["salida"] = ap, sa
+        out.append(r)
+    return out
+
+
+def refinar_elementos(u8, fps, res):
+    for e in res["elementos"]:
+        e["apertura"] = apertura_elemento(u8, fps, e["t0"], True)
+        e["salida"] = apertura_elemento(u8, fps, e["t1"], False) if e["t1"] < len(u8) / fps - 0.3 else {"tipo": None, "motivo": "fin del video"}
+        c = e.get("caja")
+        if c and e["tipo"] in ("insert", "pip"):
+            mv = movimiento_plano(u8, fps, e["t0"], e["t1"], caja=c, afuera=(e["tipo"] == "pip"), banda=res.get("banda_subtitulo_filas"),
+                                  apertura_s=e["apertura"].get("duracion_s") if e["apertura"].get("tipo") not in (None, "seco") else None)
+            e["interior"] = mv["movimiento"]
+            e["medio"] = "foto" if mv["movimiento"] in ("fijo", "zoom_paneo") else ("video" if mv["movimiento"] == "video" else None)
+
+
+def analizar_completo(video, planos=None, cache_dir=None, ocr=True):
+    """Pasada 1 + pasada 2. `planos` = lista [{t0,t1,quien?,composicion?,caja?}] (esquema de analisis/verdad-referencias/README.md);
+    sin ellos se usan los cortes detectados. -> dict JSON-able (ver README del script):
+      cortes, transiciones, subtitulo{y_centro, altura_fija, ...}, banda_subtitulo_filas, elementos[], composiciones_parciales[],
+      planos_medidos[] (paralelo a `planos`: movimiento, actividad_tramos, apertura, salida), _tiempos, _ocr_cuadros*."""
+    nombre = Path(video).stem
+    c1 = Path(cache_dir) / f"{nombre}_sub.json" if cache_dir else None
+    c2 = Path(cache_dir) / f"{nombre}_el.json" if cache_dir else None
+    res = analizar(video, ocr, c1, c2)
+    cache = res.pop("_cache")
+    u8, fps = cache["u8"], res["fps"]
+    t = time.time()
+    refinar_elementos(u8, fps, res)
+    if planos is None:
+        ini = [0.0] + res["cortes"]
+        fin = res["cortes"] + [res["dur_s"]]
+        planos = [{"t0": a, "t1": b} for a, b in zip(ini, fin)]
+        for p in planos:          # un plano dentro de un insert / pip medido se mide en su caja (insert: dentro; pip: el fondo)
+            for e in res["elementos"]:
+                if e["tipo"] in ("insert", "pip") and min(p["t1"], e["t1"]) - max(p["t0"], e["t0"]) >= 0.7 * (p["t1"] - p["t0"]):
+                    p["composicion"], p["caja"] = e["tipo"], e["caja"]
+        res["planos_de_cortes"] = planos
+    res["planos_medidos"] = medir_planos(u8, fps, planos, res.get("banda_subtitulo_filas"))
+    res["_tiempos"]["pasada2_s"] = round(time.time() - t, 2)
+    res.pop("_cand", None)
+    return res
+
+
+def _json_np(o):
+    if hasattr(o, "item"):
+        return o.item()
+    if isinstance(o, (np.ndarray, tuple)):
+        return list(o)
+    return str(o)
+
+
+def main(argv):
+    import argparse
+    ap = argparse.ArgumentParser(description="Linea de tiempo de eventos de un video de referencia")
+    ap.add_argument("video")
+    ap.add_argument("--out")
+    ap.add_argument("--planos", help="JSON con 'planos' (esquema de verdad-referencias): mide movimiento/apertura sobre ellos")
+    ap.add_argument("--sin-ocr", action="store_true")
+    ap.add_argument("--cache-dir")
+    a = ap.parse_args(argv)
+    planos = None
+    if a.planos:
+        d = json.loads(Path(a.planos).read_text(encoding="utf-8"))
+        planos = d["planos"] if isinstance(d, dict) else d
+    t = time.time()
+    res = analizar_completo(a.video, planos, a.cache_dir, ocr=not a.sin_ocr)
+    res["_tiempo_total_s"] = round(time.time() - t, 2)
+    txt = json.dumps(res, ensure_ascii=False, indent=1, default=_json_np)
+    if a.out:
+        Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+        Path(a.out).write_text(txt, encoding="utf-8")
+    s = res["subtitulo"]
+    print(f"{Path(a.video).name}: {len(res['cortes'])} cortes · sub y={s.get('y_centro')} fija={s.get('altura_fija')} · "
+          f"{len(res['elementos'])} elementos · OCR {res.get('_ocr_cuadros', 0)}+{res.get('_ocr_cuadros_elementos', 0)} cuadros · "
+          f"{res['_tiempo_total_s']} s")
+    if not a.out:
+        print(txt)
+
+
+def apertura_elemento(u8, fps, t, entrada=True, dur_ventana=0.8):
+    """Como entra (o sale) un elemento en `t`: seco / fundido / escala / deslizamiento + duracion. Curva de progreso del cuadro
+    contra el estado final (entrada) o inicial (salida, tiempo invertido)."""
+    n = len(u8)
+    i = int(round(t * fps))
+    pre_n, post_n = int(0.45 * fps), int(0.5 * fps)
+    lo, hi = max(i - pre_n, 0), min(i + int(dur_ventana * fps), n)
+    if hi - lo < 8:
+        return {"tipo": None, "motivo": "pocos cuadros"}
+    h, w = u8.shape[1] // 2, u8.shape[2] // 2
+    fr = [cv2.GaussianBlur(cv2.resize(u8[k], (w, h), interpolation=cv2.INTER_AREA), (3, 3), 0).astype(np.float32) for k in range(lo, hi)]
+    if not entrada:
+        fr = fr[::-1]
+    ini = np.median(fr[:max(3, int(0.2 * fps))], 0)            # antes de la entrada
+    fin = np.median(fr[-max(3, int(0.2 * fps)):], 0)           # asentado
+    tot = float(np.abs(fin - ini).mean())
+    if tot < 3.0:
+        return {"tipo": None, "motivo": "sin cambio medible"}
+    p = np.array([float(np.abs(f - ini).mean()) / tot for f in fr])
+    p = np.minimum(p, 1.5)
+    k0 = next((k for k, v in enumerate(p) if v > 0.12), None)
+    if k0 is None:
+        return {"tipo": None, "motivo": "sin entrada"}
+    k1 = next((k for k in range(k0, len(p)) if p[k] >= 0.88), len(p) - 1)
+    T = (k1 - k0 + 1) / fps
+    # si el cambio ya estaba hecho al empezar la ventana, no hay apertura medible
+    if k0 == 0 and p[0] > 0.5:
+        return {"tipo": None, "motivo": "el cambio empieza fuera de la ventana"}
+    ext = []
+    for k in range(k0, k1 + 1):
+        d = np.abs(fr[k] - ini) > 22
+        ys, xs = np.where(d)
+        if len(ys) < 30:
+            ext.append(None)
+            continue
+        ext.append((xs.min() / w, ys.min() / h, xs.max() / w, ys.max() / h))
+    ext = [e for e in ext if e]
+    res = {"duracion_s": round(T, 2)}
+    if T <= 0.12:
+        res["tipo"] = "seco"
+        return res
+    if len(ext) >= 2:
+        ar = [(e[2] - e[0]) * (e[3] - e[1]) for e in ext]
+        cen = [((e[0] + e[2]) / 2, (e[1] + e[3]) / 2) for e in ext]
+        cambia_area = abs(ar[-1] - ar[0]) / max(ar[-1], ar[0], 1e-6)
+        desp = max(abs(cen[-1][0] - cen[0][0]), abs(cen[-1][1] - cen[0][1]))
+        if cambia_area >= 0.25 and desp < 0.08:
+            res["tipo"] = "escala"
+        elif desp >= 0.08:
+            res["tipo"] = "deslizamiento"
+        else:
+            res["tipo"] = "fundido"
+    else:
+        res["tipo"] = "fundido"
+    return res
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

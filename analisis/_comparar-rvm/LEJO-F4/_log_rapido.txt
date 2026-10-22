@@ -1,0 +1,12 @@
+Using cache found in C:\Users\user\Downloads\EdicionClaude\.venv-matanyone\modelos\hub\PeterL1n_RobustVideoMatting_master
+  placa de fondo: 36 muestras · desvío 1.2 · elegible 44 % del cuadro
+máscara del cuadro 0: 56.6 % del cuadro
+  YOLO: 0 aciertos en 60 cuadros mirados (14.5 ms c/u)
+  RVM + detector: 179 cuadros en 3 s · tramos con objeto: ninguno · 0 % del clip
+alfa -> C:\Users\user\Downloads\EdicionClaude\analisis\_comparar-rvm\LEJO-F4\rapido\tramo_alfa.mp4  (179 cuadros, 10 s, --rapido: 0 tramos con objeto)
+179 cuadros (medido a 360x640)
+  B se mete/se va x630-804 y375-600: 0.38 % del cuadro · distinto del inicio en 162 cuadros (91 %)
+!! PARPADEO: un elemento entra o sale del recorte con la imagen quieta
+frente -> C:\Users\user\Downloads\EdicionClaude\analisis\_comparar-rvm\LEJO-F4\rapido\tramo_frente.mp4  (usar ESTE video con la alfa: el borde no trae color del fondo)
+  etapas: ritmo+geometria 0.1 s · analisis(placa+control) 40.1 s · RVM+detector 3.0 s · empalme+posproceso+codificar(179cuad) 7.4 s · recorte(rapido) 10.6 s · gate alfa_parpadeo 3.1 s · control_final 4.3 s
+!! algo entra/sale del recorte

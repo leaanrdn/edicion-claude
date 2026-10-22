@@ -1,0 +1,2137 @@
+{
+ "R68-jj1": {
+  "eventos": [
+   {
+    "t": 3.87,
+    "dur": 0.33,
+    "origen": "normal",
+    "tipo_detector": "apertura",
+    "verdad": "apertura",
+    "tiempos": [
+     3.67,
+     3.774,
+     3.879,
+     3.983,
+     4.087,
+     4.191,
+     4.296,
+     4.4
+    ],
+    "cuadros": [
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0003.670.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0003.774.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0003.879.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0003.983.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0004.087.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0004.191.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0004.296.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0004.400.jpg"
+    ]
+   },
+   {
+    "t": 5.33,
+    "dur": 0.4,
+    "origen": "sin_impulso",
+    "tipo_detector": null,
+    "pico_luz": 4.4,
+    "verdad": "ninguna",
+    "tiempos": [
+     5.13,
+     5.244,
+     5.359,
+     5.473,
+     5.587,
+     5.701,
+     5.816,
+     5.93
+    ],
+    "cuadros": [
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0005.130.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0005.244.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0005.359.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0005.473.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0005.587.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0005.701.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0005.816.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0005.930.jpg"
+    ]
+   },
+   {
+    "t": 18.77,
+    "dur": 0.53,
+    "origen": "umbral_bajo",
+    "tipo_detector": "disolvencia",
+    "pico_luz": 1.0,
+    "verdad": "ninguna",
+    "tiempos": [
+     18.57,
+     18.703,
+     18.836,
+     18.969,
+     19.101,
+     19.234,
+     19.367,
+     19.5
+    ],
+    "cuadros": [
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0018.570.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0018.703.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0018.836.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0018.969.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0019.101.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0019.234.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0019.367.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0019.500.jpg"
+    ]
+   },
+   {
+    "t": 31.07,
+    "dur": 0.37,
+    "origen": "umbral_bajo",
+    "tipo_detector": "disolvencia",
+    "pico_luz": -2.7,
+    "verdad": "ninguna",
+    "tiempos": [
+     30.87,
+     30.98,
+     31.09,
+     31.2,
+     31.31,
+     31.42,
+     31.53,
+     31.64
+    ],
+    "cuadros": [
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0030.870.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0030.980.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0031.090.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0031.200.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0031.310.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0031.420.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0031.530.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0031.640.jpg"
+    ]
+   },
+   {
+    "t": 40.6,
+    "dur": 0.7,
+    "origen": "umbral_bajo",
+    "tipo_detector": "disolvencia",
+    "pico_luz": 0.9,
+    "verdad": "ninguna",
+    "tiempos": [
+     40.4,
+     40.557,
+     40.714,
+     40.871,
+     41.029,
+     41.186,
+     41.343,
+     41.5
+    ],
+    "cuadros": [
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0040.400.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0040.557.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0040.714.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0040.871.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0041.029.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0041.186.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0041.343.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0041.500.jpg"
+    ]
+   },
+   {
+    "t": 44.53,
+    "dur": 0.67,
+    "origen": "umbral_bajo",
+    "tipo_detector": "disolvencia",
+    "pico_luz": 8.3,
+    "verdad": "ninguna",
+    "tiempos": [
+     44.33,
+     44.483,
+     44.636,
+     44.789,
+     44.941,
+     45.094,
+     45.247,
+     45.4
+    ],
+    "cuadros": [
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0044.330.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0044.483.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0044.636.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0044.789.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0044.941.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0045.094.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0045.247.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0045.400.jpg"
+    ]
+   },
+   {
+    "t": 55.9,
+    "dur": 0.47,
+    "origen": "umbral_bajo",
+    "tipo_detector": "disolvencia",
+    "pico_luz": 3.6,
+    "verdad": "ninguna",
+    "tiempos": [
+     55.7,
+     55.824,
+     55.949,
+     56.073,
+     56.197,
+     56.321,
+     56.446,
+     56.57
+    ],
+    "cuadros": [
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0055.700.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0055.824.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0055.949.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0056.073.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0056.197.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0056.321.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0056.446.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0056.570.jpg"
+    ]
+   }
+  ],
+  "trans_verdad": [
+   {
+    "t": 3.87,
+    "tipo": "apertura"
+   }
+  ],
+  "grupos": [
+   {
+    "t0": 0.0,
+    "t1": 1.75,
+    "caja": [
+     0.374,
+     0.726,
+     0.594,
+     0.822
+    ],
+    "texto": "NATURE'S BOUNT Ginkgo Biloba",
+    "tipo": "rotulo",
+    "verdad": "no_edicion",
+    "tipos_verdad": [],
+    "cuadro": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0000.875.jpg",
+    "t_cuadro": 0.875,
+    "miembros": [
+     {
+      "t0": 0.0,
+      "t1": 1.75,
+      "texto": "NATURE'S BOUNT Ginkgo Biloba",
+      "caja": [
+       0.374,
+       0.726,
+       0.594,
+       0.822
+      ],
+      "tipo": "rotulo",
+      "contraste": 188.0
+     }
+    ]
+   },
+   {
+    "t0": 26.75,
+    "t1": 28.38,
+    "caja": [
+     0.426,
+     0.766,
+     0.54,
+     0.857
+    ],
+    "texto": "PHARMATON",
+    "tipo": "rotulo",
+    "verdad": "no_edicion",
+    "tipos_verdad": [],
+    "cuadro": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj1_0027.565.jpg",
+    "t_cuadro": 27.564999999999998,
+    "miembros": [
+     {
+      "t0": 26.75,
+      "t1": 28.38,
+      "texto": "PHARMATON",
+      "caja": [
+       0.426,
+       0.766,
+       0.54,
+       0.857
+      ],
+      "tipo": "rotulo",
+      "contraste": 138.0
+     }
+    ]
+   }
+  ],
+  "overlays_verdad": []
+ },
+ "R68-jj2": {
+  "eventos": [
+   {
+    "t": 0.67,
+    "dur": 0.5,
+    "origen": "umbral_bajo",
+    "tipo_detector": "disolvencia",
+    "pico_luz": 28.7,
+    "verdad": "ninguna",
+    "tiempos": [
+     0.47,
+     0.599,
+     0.727,
+     0.856,
+     0.984,
+     1.113,
+     1.241,
+     1.37
+    ],
+    "cuadros": [
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj2_0000.470.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj2_0000.599.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj2_0000.727.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj2_0000.856.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj2_0000.984.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj2_0001.113.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj2_0001.241.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj2_0001.370.jpg"
+    ]
+   },
+   {
+    "t": 2.37,
+    "dur": 0.43,
+    "origen": "umbral_bajo",
+    "tipo_detector": "disolvencia",
+    "pico_luz": 0.9,
+    "verdad": "ninguna",
+    "tiempos": [
+     2.17,
+     2.289,
+     2.407,
+     2.526,
+     2.644,
+     2.763,
+     2.881,
+     3.0
+    ],
+    "cuadros": [
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj2_0002.170.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj2_0002.289.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj2_0002.407.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj2_0002.526.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj2_0002.644.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj2_0002.763.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj2_0002.881.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj2_0003.000.jpg"
+    ]
+   },
+   {
+    "t": 5.1,
+    "dur": 0.1,
+    "origen": "normal",
+    "tipo_detector": "luz",
+    "verdad": "luz",
+    "tiempos": [
+     4.9,
+     4.971,
+     5.043,
+     5.114,
+     5.186,
+     5.257,
+     5.329,
+     5.4
+    ],
+    "cuadros": [
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj2_0004.900.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj2_0004.971.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj2_0005.043.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj2_0005.114.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj2_0005.186.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj2_0005.257.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj2_0005.329.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj2_0005.400.jpg"
+    ]
+   },
+   {
+    "t": 16.37,
+    "dur": 0.47,
+    "origen": "umbral_bajo",
+    "tipo_detector": "disolvencia",
+    "pico_luz": -15.5,
+    "verdad": "ninguna",
+    "tiempos": [
+     16.17,
+     16.294,
+     16.419,
+     16.543,
+     16.667,
+     16.791,
+     16.916,
+     17.04
+    ],
+    "cuadros": [
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj2_0016.170.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj2_0016.294.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj2_0016.419.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj2_0016.543.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj2_0016.667.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj2_0016.791.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj2_0016.916.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj2_0017.040.jpg"
+    ]
+   },
+   {
+    "t": 18.03,
+    "dur": 0.47,
+    "origen": "umbral_bajo",
+    "tipo_detector": "disolvencia",
+    "pico_luz": -2.6,
+    "verdad": "ninguna",
+    "tiempos": [
+     17.83,
+     17.954,
+     18.079,
+     18.203,
+     18.327,
+     18.451,
+     18.576,
+     18.7
+    ],
+    "cuadros": [
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj2_0017.830.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj2_0017.954.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj2_0018.079.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj2_0018.203.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj2_0018.327.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj2_0018.451.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj2_0018.576.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj2_0018.700.jpg"
+    ]
+   },
+   {
+    "t": 18.93,
+    "dur": 0.4,
+    "origen": "umbral_bajo",
+    "tipo_detector": "disolvencia",
+    "pico_luz": 0.9,
+    "verdad": "ninguna",
+    "tiempos": [
+     18.73,
+     18.844,
+     18.959,
+     19.073,
+     19.187,
+     19.301,
+     19.416,
+     19.53
+    ],
+    "cuadros": [
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj2_0018.730.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj2_0018.844.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj2_0018.959.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj2_0019.073.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj2_0019.187.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj2_0019.301.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj2_0019.416.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj2_0019.530.jpg"
+    ]
+   }
+  ],
+  "trans_verdad": [
+   {
+    "t": 5.1,
+    "tipo": "luz"
+   }
+  ],
+  "grupos": [
+   {
+    "t0": 5.25,
+    "t1": 6.25,
+    "caja": [
+     0.641,
+     0.629,
+     0.777,
+     0.654
+    ],
+    "texto": "12Piezas",
+    "tipo": "rotulo",
+    "verdad": "no_edicion",
+    "tipos_verdad": [],
+    "cuadro": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj2_0005.750.jpg",
+    "t_cuadro": 5.75,
+    "miembros": [
+     {
+      "t0": 5.25,
+      "t1": 6.25,
+      "texto": "12Piezas",
+      "caja": [
+       0.641,
+       0.629,
+       0.777,
+       0.654
+      ],
+      "tipo": "rotulo",
+      "contraste": 107.5
+     }
+    ]
+   }
+  ],
+  "overlays_verdad": []
+ },
+ "R68-jj3": {
+  "eventos": [
+   {
+    "t": 4.6,
+    "dur": 0.4,
+    "origen": "sin_impulso",
+    "tipo_detector": null,
+    "pico_luz": 24.3,
+    "verdad": "ninguna",
+    "tiempos": [
+     4.4,
+     4.514,
+     4.629,
+     4.743,
+     4.857,
+     4.971,
+     5.086,
+     5.2
+    ],
+    "cuadros": [
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0004.400.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0004.514.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0004.629.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0004.743.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0004.857.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0004.971.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0005.086.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0005.200.jpg"
+    ]
+   },
+   {
+    "t": 7.2,
+    "dur": 0.1,
+    "origen": "normal",
+    "tipo_detector": "barra_luz",
+    "verdad": "barra_luz",
+    "tiempos": [
+     7.0,
+     7.071,
+     7.143,
+     7.214,
+     7.286,
+     7.357,
+     7.429,
+     7.5
+    ],
+    "cuadros": [
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0007.000.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0007.071.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0007.143.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0007.214.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0007.286.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0007.357.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0007.429.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0007.500.jpg"
+    ]
+   },
+   {
+    "t": 8.77,
+    "dur": 0.4,
+    "origen": "sin_impulso",
+    "tipo_detector": null,
+    "pico_luz": -1.2,
+    "verdad": "ninguna",
+    "tiempos": [
+     8.57,
+     8.684,
+     8.799,
+     8.913,
+     9.027,
+     9.141,
+     9.256,
+     9.37
+    ],
+    "cuadros": [
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0008.570.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0008.684.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0008.799.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0008.913.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0009.027.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0009.141.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0009.256.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0009.370.jpg"
+    ]
+   },
+   {
+    "t": 13.77,
+    "dur": 0.7,
+    "origen": "umbral_bajo",
+    "tipo_detector": "disolvencia",
+    "pico_luz": -1.3,
+    "verdad": "ninguna",
+    "tiempos": [
+     13.57,
+     13.727,
+     13.884,
+     14.041,
+     14.199,
+     14.356,
+     14.513,
+     14.67
+    ],
+    "cuadros": [
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0013.570.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0013.727.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0013.884.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0014.041.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0014.199.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0014.356.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0014.513.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0014.670.jpg"
+    ]
+   },
+   {
+    "t": 18.67,
+    "dur": 0.43,
+    "origen": "umbral_bajo",
+    "tipo_detector": "disolvencia",
+    "pico_luz": -45.3,
+    "verdad": "ninguna",
+    "tiempos": [
+     18.47,
+     18.589,
+     18.707,
+     18.826,
+     18.944,
+     19.063,
+     19.181,
+     19.3
+    ],
+    "cuadros": [
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0018.470.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0018.589.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0018.707.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0018.826.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0018.944.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0019.063.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0019.181.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0019.300.jpg"
+    ]
+   },
+   {
+    "t": 22.1,
+    "dur": 0.6,
+    "origen": "umbral_bajo",
+    "tipo_detector": "disolvencia",
+    "pico_luz": -3.5,
+    "verdad": "disolvencia",
+    "tiempos": [
+     21.9,
+     22.043,
+     22.186,
+     22.329,
+     22.471,
+     22.614,
+     22.757,
+     22.9
+    ],
+    "cuadros": [
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0021.900.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0022.043.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0022.186.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0022.329.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0022.471.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0022.614.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0022.757.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0022.900.jpg"
+    ]
+   },
+   {
+    "t": 36.2,
+    "dur": 0.47,
+    "origen": "umbral_bajo",
+    "tipo_detector": "disolvencia",
+    "pico_luz": -1.0,
+    "verdad": "ninguna",
+    "tiempos": [
+     36.0,
+     36.124,
+     36.249,
+     36.373,
+     36.497,
+     36.621,
+     36.746,
+     36.87
+    ],
+    "cuadros": [
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0036.000.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0036.124.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0036.249.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0036.373.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0036.497.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0036.621.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0036.746.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0036.870.jpg"
+    ]
+   },
+   {
+    "t": 49.7,
+    "dur": 0.7,
+    "origen": "umbral_bajo",
+    "tipo_detector": "disolvencia",
+    "pico_luz": 3.4,
+    "verdad": "ninguna",
+    "tiempos": [
+     49.5,
+     49.657,
+     49.814,
+     49.971,
+     50.129,
+     50.286,
+     50.443,
+     50.6
+    ],
+    "cuadros": [
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0049.500.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0049.657.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0049.814.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0049.971.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0050.129.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0050.286.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0050.443.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0050.600.jpg"
+    ]
+   },
+   {
+    "t": 69.5,
+    "dur": 0.2,
+    "origen": "umbral_bajo",
+    "tipo_detector": "disolvencia",
+    "pico_luz": 0.8,
+    "verdad": "ninguna",
+    "tiempos": [
+     69.3,
+     69.386,
+     69.471,
+     69.557,
+     69.643,
+     69.729,
+     69.814,
+     69.9
+    ],
+    "cuadros": [
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0069.300.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0069.386.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0069.471.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0069.557.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0069.643.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0069.729.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0069.814.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0069.900.jpg"
+    ]
+   },
+   {
+    "t": 114.57,
+    "dur": 0.4,
+    "origen": "sin_impulso",
+    "tipo_detector": null,
+    "pico_luz": -4.3,
+    "verdad": "ninguna",
+    "tiempos": [
+     114.37,
+     114.484,
+     114.599,
+     114.713,
+     114.827,
+     114.941,
+     115.056,
+     115.17
+    ],
+    "cuadros": [
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0114.370.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0114.484.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0114.599.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0114.713.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0114.827.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0114.941.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0115.056.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0115.170.jpg"
+    ]
+   },
+   {
+    "t": 140.57,
+    "dur": 0.27,
+    "origen": "umbral_bajo",
+    "tipo_detector": "disolvencia",
+    "pico_luz": -6.1,
+    "verdad": "ninguna",
+    "tiempos": [
+     140.37,
+     140.466,
+     140.561,
+     140.657,
+     140.753,
+     140.849,
+     140.944,
+     141.04
+    ],
+    "cuadros": [
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0140.370.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0140.466.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0140.561.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0140.657.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0140.753.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0140.849.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0140.944.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0141.040.jpg"
+    ]
+   }
+  ],
+  "trans_verdad": [
+   {
+    "t": 7.1,
+    "tipo": "barra_luz"
+   },
+   {
+    "t": 22.0,
+    "tipo": "disolvencia"
+   },
+   {
+    "t": 118.7,
+    "tipo": "disolvencia"
+   }
+  ],
+  "grupos": [
+   {
+    "t0": 4.75,
+    "t1": 5.75,
+    "caja": [
+     0.283,
+     0.158,
+     0.972,
+     0.281
+    ],
+    "texto": "IELTINNITUSNO TIENECURA!",
+    "tipo": "globo",
+    "verdad": "edicion",
+    "tipos_verdad": [
+     "globo"
+    ],
+    "cuadro": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0005.250.jpg",
+    "t_cuadro": 5.25,
+    "miembros": [
+     {
+      "t0": 4.75,
+      "t1": 5.75,
+      "texto": "IELTINNITUSNO TIENECURA!",
+      "caja": [
+       0.283,
+       0.158,
+       0.972,
+       0.281
+      ],
+      "tipo": "globo",
+      "contraste": 255.0
+     }
+    ]
+   },
+   {
+    "t0": 29.25,
+    "t1": 33.75,
+    "caja": [
+     0.219,
+     0.867,
+     0.347,
+     0.891
+    ],
+    "texto": "Vitamins",
+    "tipo": "rotulo",
+    "verdad": "no_edicion",
+    "tipos_verdad": [],
+    "cuadro": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0031.500.jpg",
+    "t_cuadro": 31.5,
+    "miembros": [
+     {
+      "t0": 29.25,
+      "t1": 33.75,
+      "texto": "Vitamins",
+      "caja": [
+       0.219,
+       0.867,
+       0.347,
+       0.891
+      ],
+      "tipo": "rotulo",
+      "contraste": 81.3
+     }
+    ]
+   },
+   {
+    "t0": 45.25,
+    "t1": 48.25,
+    "caja": [
+     0.058,
+     0.588,
+     0.211,
+     0.614
+    ],
+    "texto": "Pharmaton",
+    "tipo": "rotulo",
+    "verdad": "no_edicion",
+    "tipos_verdad": [],
+    "cuadro": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0046.750.jpg",
+    "t_cuadro": 46.75,
+    "miembros": [
+     {
+      "t0": 45.25,
+      "t1": 48.25,
+      "texto": "Pharmaton",
+      "caja": [
+       0.058,
+       0.588,
+       0.211,
+       0.614
+      ],
+      "tipo": "rotulo",
+      "contraste": 85.0
+     }
+    ]
+   },
+   {
+    "t0": 58.75,
+    "t1": 60.75,
+    "caja": [
+     0.311,
+     0.323,
+     0.589,
+     0.381
+    ],
+    "texto": "TintlesSound Therapy App",
+    "tipo": "rotulo",
+    "verdad": "no_edicion",
+    "tipos_verdad": [],
+    "cuadro": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0059.750.jpg",
+    "t_cuadro": 59.75,
+    "miembros": [
+     {
+      "t0": 58.75,
+      "t1": 60.75,
+      "texto": "TintlesSound Therapy App",
+      "caja": [
+       0.311,
+       0.323,
+       0.589,
+       0.381
+      ],
+      "tipo": "rotulo",
+      "contraste": 150.0
+     }
+    ]
+   },
+   {
+    "t0": 58.75,
+    "t1": 60.75,
+    "caja": [
+     0.225,
+     0.581,
+     0.775,
+     0.741
+    ],
+    "texto": "White / Noise / SOLO TAPAN EL RUIDO",
+    "tipo": "rotulo",
+    "verdad": "no_edicion",
+    "tipos_verdad": [],
+    "cuadro": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0059.750.jpg",
+    "t_cuadro": 59.75,
+    "miembros": [
+     {
+      "t0": 58.75,
+      "t1": 60.75,
+      "texto": "White",
+      "caja": [
+       0.364,
+       0.581,
+       0.444,
+       0.6
+      ],
+      "tipo": "rotulo",
+      "contraste": 79.5
+     },
+     {
+      "t0": 58.75,
+      "t1": 60.75,
+      "texto": "Noise",
+      "caja": [
+       0.386,
+       0.63,
+       0.456,
+       0.644
+      ],
+      "tipo": "rotulo",
+      "contraste": 78.1
+     },
+     {
+      "t0": 59.65,
+      "t1": 60.75,
+      "texto": "SOLO TAPAN EL RUIDO",
+      "caja": [
+       0.225,
+       0.664,
+       0.775,
+       0.741
+      ],
+      "tipo": "rotulo",
+      "contraste": 255.0
+     }
+    ]
+   },
+   {
+    "t0": 87.25,
+    "t1": 88.75,
+    "caja": [
+     0.1,
+     0.651,
+     0.882,
+     0.743
+    ],
+    "texto": "AQUIES DONDE ENTRA / INIL",
+    "tipo": "rotulo",
+    "verdad": "no_edicion",
+    "tipos_verdad": [],
+    "cuadro": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0088.000.jpg",
+    "t_cuadro": 88.0,
+    "miembros": [
+     {
+      "t0": 87.25,
+      "t1": 88.75,
+      "texto": "AQUIES DONDE ENTRA",
+      "caja": [
+       0.1,
+       0.651,
+       0.882,
+       0.709
+      ],
+      "tipo": "rotulo",
+      "contraste": 237.5
+     },
+     {
+      "t0": 87.25,
+      "t1": 88.25,
+      "texto": "INIL",
+      "caja": [
+       0.432,
+       0.702,
+       0.569,
+       0.743
+      ],
+      "tipo": "rotulo",
+      "contraste": 254.0
+     }
+    ]
+   },
+   {
+    "t0": 122.75,
+    "t1": 124.75,
+    "caja": [
+     0.647,
+     0.633,
+     0.756,
+     0.65
+    ],
+    "texto": "Dolordr",
+    "tipo": "sello",
+    "verdad": "no_edicion",
+    "tipos_verdad": [],
+    "cuadro": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0123.750.jpg",
+    "t_cuadro": 123.75,
+    "miembros": [
+     {
+      "t0": 122.75,
+      "t1": 124.75,
+      "texto": "Dolordr",
+      "caja": [
+       0.647,
+       0.633,
+       0.756,
+       0.65
+      ],
+      "tipo": "sello",
+      "contraste": 45.3
+     }
+    ]
+   },
+   {
+    "t0": 135.25,
+    "t1": 136.75,
+    "caja": [
+     0.408,
+     0.509,
+     0.614,
+     0.534
+    ],
+    "texto": "bylFlonivooso",
+    "tipo": "sello",
+    "verdad": "no_edicion",
+    "tipos_verdad": [],
+    "cuadro": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj3_0136.000.jpg",
+    "t_cuadro": 136.0,
+    "miembros": [
+     {
+      "t0": 135.25,
+      "t1": 136.75,
+      "texto": "bylFlonivooso",
+      "caja": [
+       0.408,
+       0.509,
+       0.614,
+       0.534
+      ],
+      "tipo": "sello",
+      "contraste": 41.0
+     }
+    ]
+   }
+  ],
+  "overlays_verdad": [
+   {
+    "t0": 4.23,
+    "t1": 5.6,
+    "tipo": "globo",
+    "texto": "¡EL TINNITUS NO TIENE CURA!",
+    "caja": [
+     0.22,
+     0.05,
+     1.0,
+     0.4
+    ]
+   },
+   {
+    "t0": 139.8,
+    "t1": 143.87,
+    "tipo": "sello",
+    "texto": "30 DIAS",
+    "caja": [
+     0.88,
+     0.78,
+     0.97,
+     0.86
+    ]
+   }
+  ]
+ },
+ "R68-jj4": {
+  "eventos": [
+   {
+    "t": 9.47,
+    "dur": 0.43,
+    "origen": "umbral_bajo",
+    "tipo_detector": "disolvencia",
+    "pico_luz": -0.3,
+    "verdad": "ninguna",
+    "tiempos": [
+     9.27,
+     9.389,
+     9.507,
+     9.626,
+     9.744,
+     9.863,
+     9.981,
+     10.1
+    ],
+    "cuadros": [
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj4_0009.270.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj4_0009.389.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj4_0009.507.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj4_0009.626.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj4_0009.744.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj4_0009.863.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj4_0009.981.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj4_0010.100.jpg"
+    ]
+   },
+   {
+    "t": 19.4,
+    "dur": 0.5,
+    "origen": "umbral_bajo",
+    "tipo_detector": "disolvencia",
+    "pico_luz": 1.2,
+    "verdad": "ninguna",
+    "tiempos": [
+     19.2,
+     19.329,
+     19.457,
+     19.586,
+     19.714,
+     19.843,
+     19.971,
+     20.1
+    ],
+    "cuadros": [
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj4_0019.200.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj4_0019.329.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj4_0019.457.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj4_0019.586.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj4_0019.714.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj4_0019.843.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj4_0019.971.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj4_0020.100.jpg"
+    ]
+   },
+   {
+    "t": 32.6,
+    "dur": 0.3,
+    "origen": "umbral_bajo",
+    "tipo_detector": "disolvencia",
+    "pico_luz": 3.8,
+    "verdad": "ninguna",
+    "tiempos": [
+     32.4,
+     32.5,
+     32.6,
+     32.7,
+     32.8,
+     32.9,
+     33.0,
+     33.1
+    ],
+    "cuadros": [
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj4_0032.400.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj4_0032.500.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj4_0032.600.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj4_0032.700.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj4_0032.800.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj4_0032.900.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj4_0033.000.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj4_0033.100.jpg"
+    ]
+   }
+  ],
+  "trans_verdad": [],
+  "grupos": [
+   {
+    "t0": 1.75,
+    "t1": 3.75,
+    "caja": [
+     0.013,
+     0.091,
+     0.217,
+     0.121
+    ],
+    "texto": "ANATOMYIN.POSTER",
+    "tipo": "sello",
+    "verdad": "no_edicion",
+    "tipos_verdad": [],
+    "cuadro": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj4_0002.750.jpg",
+    "t_cuadro": 2.75,
+    "miembros": [
+     {
+      "t0": 1.75,
+      "t1": 3.75,
+      "texto": "ANATOMYIN.POSTER",
+      "caja": [
+       0.013,
+       0.091,
+       0.217,
+       0.121
+      ],
+      "tipo": "sello",
+      "contraste": 55.0
+     }
+    ]
+   },
+   {
+    "t0": 1.75,
+    "t1": 3.75,
+    "caja": [
+     0.176,
+     0.542,
+     0.809,
+     0.73
+    ],
+    "texto": "CUANDO COMIENZAS A USAR LOSPARCHES TRANSDERMICOS Tinicalm",
+    "tipo": "rotulo",
+    "verdad": "no_edicion",
+    "tipos_verdad": [],
+    "cuadro": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj4_0002.750.jpg",
+    "t_cuadro": 2.75,
+    "miembros": [
+     {
+      "t0": 1.75,
+      "t1": 3.75,
+      "texto": "CUANDO COMIENZAS A USAR LOSPARCHES TRANSDERMICOS Tinicalm",
+      "caja": [
+       0.176,
+       0.542,
+       0.809,
+       0.73
+      ],
+      "tipo": "rotulo",
+      "contraste": 252.0
+     }
+    ]
+   },
+   {
+    "t0": 23.75,
+    "t1": 26.25,
+    "caja": [
+     0.135,
+     0.73,
+     0.865,
+     0.821
+    ],
+    "texto": "TEENVIAMOSOTRASDOS COMPLETAMENTE GRATIS",
+    "tipo": "rotulo",
+    "verdad": "no_edicion",
+    "tipos_verdad": [],
+    "cuadro": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj4_0025.000.jpg",
+    "t_cuadro": 25.0,
+    "miembros": [
+     {
+      "t0": 23.75,
+      "t1": 26.25,
+      "texto": "TEENVIAMOSOTRASDOS COMPLETAMENTE GRATIS",
+      "caja": [
+       0.135,
+       0.73,
+       0.865,
+       0.821
+      ],
+      "tipo": "rotulo",
+      "contraste": 251.5
+     }
+    ]
+   }
+  ],
+  "overlays_verdad": []
+ },
+ "R68-jj5": {
+  "eventos": [
+   {
+    "t": 1.67,
+    "dur": 0.07,
+    "origen": "umbral_bajo",
+    "tipo_detector": "luz",
+    "pico_luz": 38.1,
+    "verdad": "ninguna",
+    "tiempos": [
+     1.47,
+     1.541,
+     1.613,
+     1.684,
+     1.756,
+     1.827,
+     1.899,
+     1.97
+    ],
+    "cuadros": [
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj5_0001.470.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj5_0001.541.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj5_0001.613.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj5_0001.684.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj5_0001.756.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj5_0001.827.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj5_0001.899.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj5_0001.970.jpg"
+    ]
+   }
+  ],
+  "trans_verdad": [],
+  "grupos": [],
+  "overlays_verdad": []
+ },
+ "R68-jj6": {
+  "eventos": [
+   {
+    "t": 0.47,
+    "dur": 0.23,
+    "origen": "umbral_bajo",
+    "tipo_detector": "zoom",
+    "pico_luz": 20.2,
+    "verdad": "ninguna",
+    "tiempos": [
+     0.27,
+     0.36,
+     0.45,
+     0.54,
+     0.63,
+     0.72,
+     0.81,
+     0.9
+    ],
+    "cuadros": [
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj6_0000.270.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj6_0000.360.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj6_0000.450.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj6_0000.540.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj6_0000.630.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj6_0000.720.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj6_0000.810.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj6_0000.900.jpg"
+    ]
+   },
+   {
+    "t": 4.83,
+    "dur": 0.03,
+    "origen": "umbral_bajo",
+    "tipo_detector": "luz",
+    "pico_luz": 44.6,
+    "verdad": "ninguna",
+    "tiempos": [
+     4.63,
+     4.701,
+     4.773,
+     4.844,
+     4.916,
+     4.987,
+     5.059,
+     5.13
+    ],
+    "cuadros": [
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj6_0004.630.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj6_0004.701.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj6_0004.773.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj6_0004.844.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj6_0004.916.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj6_0004.987.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj6_0005.059.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj6_0005.130.jpg"
+    ]
+   },
+   {
+    "t": 11.27,
+    "dur": 0.7,
+    "origen": "umbral_bajo",
+    "tipo_detector": "disolvencia",
+    "pico_luz": 1.0,
+    "verdad": "ninguna",
+    "tiempos": [
+     11.07,
+     11.227,
+     11.384,
+     11.541,
+     11.699,
+     11.856,
+     12.013,
+     12.17
+    ],
+    "cuadros": [
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj6_0011.070.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj6_0011.227.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj6_0011.384.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj6_0011.541.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj6_0011.699.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj6_0011.856.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj6_0012.013.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj6_0012.170.jpg"
+    ]
+   },
+   {
+    "t": 14.1,
+    "dur": 0.1,
+    "origen": "normal",
+    "tipo_detector": "luz",
+    "verdad": "luz",
+    "tiempos": [
+     13.9,
+     13.971,
+     14.043,
+     14.114,
+     14.186,
+     14.257,
+     14.329,
+     14.4
+    ],
+    "cuadros": [
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj6_0013.900.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj6_0013.971.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj6_0014.043.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj6_0014.114.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj6_0014.186.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj6_0014.257.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj6_0014.329.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj6_0014.400.jpg"
+    ]
+   },
+   {
+    "t": 23.4,
+    "dur": 0.4,
+    "origen": "normal",
+    "tipo_detector": "zoom",
+    "verdad": "zoom",
+    "tiempos": [
+     23.2,
+     23.314,
+     23.429,
+     23.543,
+     23.657,
+     23.771,
+     23.886,
+     24.0
+    ],
+    "cuadros": [
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj6_0023.200.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj6_0023.314.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj6_0023.429.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj6_0023.543.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj6_0023.657.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj6_0023.771.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj6_0023.886.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj6_0024.000.jpg"
+    ]
+   }
+  ],
+  "trans_verdad": [
+   {
+    "t": 14.1,
+    "tipo": "luz"
+   },
+   {
+    "t": 23.4,
+    "tipo": "zoom"
+   }
+  ],
+  "grupos": [
+   {
+    "t0": 0.0,
+    "t1": 1.25,
+    "caja": [
+     0.378,
+     0.45,
+     0.461,
+     0.48
+    ],
+    "texto": "SENALES / ILTERADAS",
+    "tipo": "rotulo",
+    "verdad": "no_edicion",
+    "tipos_verdad": [],
+    "cuadro": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj6_0000.625.jpg",
+    "t_cuadro": 0.625,
+    "miembros": [
+     {
+      "t0": 0.0,
+      "t1": 1.25,
+      "texto": "SENALES",
+      "caja": [
+       0.378,
+       0.45,
+       0.444,
+       0.47
+      ],
+      "tipo": "rotulo",
+      "contraste": 75.5
+     },
+     {
+      "t0": 0.0,
+      "t1": 1.25,
+      "texto": "ILTERADAS",
+      "caja": [
+       0.389,
+       0.467,
+       0.461,
+       0.48
+      ],
+      "tipo": "rotulo",
+      "contraste": 122.8
+     }
+    ]
+   },
+   {
+    "t0": 23.75,
+    "t1": 25.75,
+    "caja": [
+     0.906,
+     0.208,
+     0.954,
+     0.287
+    ],
+    "texto": "UNES / idos / temica",
+    "tipo": "rotulo",
+    "verdad": "edicion",
+    "tipos_verdad": [
+     "rotulo",
+     "rotulo"
+    ],
+    "cuadro": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj6_0024.750.jpg",
+    "t_cuadro": 24.75,
+    "miembros": [
+     {
+      "t0": 23.75,
+      "t1": 25.75,
+      "texto": "UNES",
+      "caja": [
+       0.906,
+       0.208,
+       0.944,
+       0.224
+      ],
+      "tipo": "rotulo",
+      "contraste": 99.0
+     },
+     {
+      "t0": 23.75,
+      "t1": 25.75,
+      "texto": "idos",
+      "caja": [
+       0.906,
+       0.243,
+       0.933,
+       0.254
+      ],
+      "tipo": "rotulo",
+      "contraste": 82.2
+     },
+     {
+      "t0": 23.75,
+      "t1": 25.75,
+      "texto": "temica",
+      "caja": [
+       0.906,
+       0.277,
+       0.954,
+       0.287
+      ],
+      "tipo": "rotulo",
+      "contraste": 81.0
+     }
+    ]
+   },
+   {
+    "t0": 23.75,
+    "t1": 25.75,
+    "caja": [
+     0.143,
+     0.444,
+     0.457,
+     0.471
+    ],
+    "texto": "CelulasDanadas",
+    "tipo": "rotulo",
+    "verdad": "edicion",
+    "tipos_verdad": [
+     "rotulo",
+     "rotulo"
+    ],
+    "cuadro": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj6_0024.750.jpg",
+    "t_cuadro": 24.75,
+    "miembros": [
+     {
+      "t0": 23.75,
+      "t1": 25.75,
+      "texto": "CelulasDanadas",
+      "caja": [
+       0.143,
+       0.444,
+       0.457,
+       0.471
+      ],
+      "tipo": "rotulo",
+      "contraste": 131.0
+     }
+    ]
+   },
+   {
+    "t0": 23.75,
+    "t1": 25.75,
+    "caja": [
+     0.541,
+     0.449,
+     0.872,
+     0.474
+    ],
+    "texto": "CelulasReparadas",
+    "tipo": "rotulo",
+    "verdad": "edicion",
+    "tipos_verdad": [
+     "rotulo",
+     "rotulo"
+    ],
+    "cuadro": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj6_0024.750.jpg",
+    "t_cuadro": 24.75,
+    "miembros": [
+     {
+      "t0": 23.75,
+      "t1": 25.75,
+      "texto": "CelulasReparadas",
+      "caja": [
+       0.541,
+       0.449,
+       0.872,
+       0.474
+      ],
+      "tipo": "rotulo",
+      "contraste": 113.0
+     }
+    ]
+   },
+   {
+    "t0": 40.25,
+    "t1": 42.25,
+    "caja": [
+     0.433,
+     0.581,
+     0.569,
+     0.603
+    ],
+    "texto": "veces",
+    "tipo": "rotulo",
+    "verdad": "no_edicion",
+    "tipos_verdad": [],
+    "cuadro": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj6_0041.250.jpg",
+    "t_cuadro": 41.25,
+    "miembros": [
+     {
+      "t0": 40.25,
+      "t1": 42.25,
+      "texto": "veces",
+      "caja": [
+       0.433,
+       0.581,
+       0.569,
+       0.603
+      ],
+      "tipo": "rotulo",
+      "contraste": 239.0
+     }
+    ]
+   },
+   {
+    "t0": 55.75,
+    "t1": 57.75,
+    "caja": [
+     0.463,
+     0.092,
+     0.615,
+     0.127
+    ],
+    "texto": "CAUSAS-MECA",
+    "tipo": "rotulo",
+    "verdad": "edicion",
+    "tipos_verdad": [
+     "circulo"
+    ],
+    "cuadro": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj6_0056.750.jpg",
+    "t_cuadro": 56.75,
+    "miembros": [
+     {
+      "t0": 55.75,
+      "t1": 57.75,
+      "texto": "CAUSAS-MECA",
+      "caja": [
+       0.463,
+       0.092,
+       0.615,
+       0.127
+      ],
+      "tipo": "rotulo",
+      "contraste": 93.3
+     }
+    ]
+   },
+   {
+    "t0": 55.75,
+    "t1": 57.75,
+    "caja": [
+     0.795,
+     0.207,
+     0.959,
+     0.296
+    ],
+    "texto": "CAUSAS COMUNES .Infeccienes / rdativo / Inflamacin sistemica",
+    "tipo": "rotulo",
+    "verdad": "edicion",
+    "tipos_verdad": [
+     "circulo"
+    ],
+    "cuadro": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj6_0056.750.jpg",
+    "t_cuadro": 56.75,
+    "miembros": [
+     {
+      "t0": 55.75,
+      "t1": 57.75,
+      "texto": "CAUSAS COMUNES .Infeccienes",
+      "caja": [
+       0.798,
+       0.207,
+       0.944,
+       0.249
+      ],
+      "tipo": "rotulo",
+      "contraste": 76.0
+     },
+     {
+      "t0": 55.75,
+      "t1": 57.75,
+      "texto": "rdativo",
+      "caja": [
+       0.86,
+       0.256,
+       0.918,
+       0.267
+      ],
+      "tipo": "rotulo",
+      "contraste": 139.5
+     },
+     {
+      "t0": 55.75,
+      "t1": 57.75,
+      "texto": "Inflamacin sistemica",
+      "caja": [
+       0.795,
+       0.273,
+       0.959,
+       0.296
+      ],
+      "tipo": "rotulo",
+      "contraste": 62.0
+     }
+    ]
+   },
+   {
+    "t0": 190.75,
+    "t1": 192.75,
+    "caja": [
+     0.236,
+     0.521,
+     0.763,
+     0.584
+    ],
+    "texto": "PEROIDA IDITIVA zincantioxidanteclinico",
+    "tipo": "rotulo",
+    "verdad": "no_edicion",
+    "tipos_verdad": [],
+    "cuadro": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj6_0191.750.jpg",
+    "t_cuadro": 191.75,
+    "miembros": [
+     {
+      "t0": 190.75,
+      "t1": 192.75,
+      "texto": "PEROIDA IDITIVA zincantioxidanteclinico",
+      "caja": [
+       0.236,
+       0.521,
+       0.763,
+       0.584
+      ],
+      "tipo": "rotulo",
+      "contraste": 232.0
+     }
+    ]
+   },
+   {
+    "t0": 215.25,
+    "t1": 217.25,
+    "caja": [
+     0.426,
+     0.519,
+     0.483,
+     0.541
+    ],
+    "texto": "fRDIDA",
+    "tipo": "sello",
+    "verdad": "no_edicion",
+    "tipos_verdad": [],
+    "cuadro": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj6_0216.250.jpg",
+    "t_cuadro": 216.25,
+    "miembros": [
+     {
+      "t0": 215.25,
+      "t1": 217.25,
+      "texto": "fRDIDA",
+      "caja": [
+       0.426,
+       0.519,
+       0.483,
+       0.541
+      ],
+      "tipo": "sello",
+      "contraste": 57.0
+     }
+    ]
+   }
+  ],
+  "overlays_verdad": [
+   {
+    "t0": 54.9,
+    "t1": 57.7,
+    "tipo": "flecha",
+    "texto": null,
+    "caja": [
+     0.46,
+     0.26,
+     0.64,
+     0.4
+    ]
+   },
+   {
+    "t0": 54.9,
+    "t1": 57.7,
+    "tipo": "circulo",
+    "texto": null,
+    "caja": [
+     0.53,
+     0.04,
+     0.91,
+     0.28
+    ]
+   },
+   {
+    "t0": 23.7,
+    "t1": 25.67,
+    "tipo": "rotulo",
+    "texto": "Células Dañadas",
+    "caja": null
+   },
+   {
+    "t0": 23.7,
+    "t1": 25.67,
+    "tipo": "rotulo",
+    "texto": "Células Reparadas",
+    "caja": null
+   }
+  ]
+ },
+ "R68-jj7": {
+  "eventos": [
+   {
+    "t": 2.0,
+    "dur": 0.4,
+    "origen": "sin_impulso",
+    "tipo_detector": null,
+    "pico_luz": -4.6,
+    "verdad": "ninguna",
+    "tiempos": [
+     1.8,
+     1.914,
+     2.029,
+     2.143,
+     2.257,
+     2.371,
+     2.486,
+     2.6
+    ],
+    "cuadros": [
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj7_0001.800.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj7_0001.914.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj7_0002.029.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj7_0002.143.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj7_0002.257.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj7_0002.371.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj7_0002.486.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj7_0002.600.jpg"
+    ]
+   },
+   {
+    "t": 22.47,
+    "dur": 0.7,
+    "origen": "umbral_bajo",
+    "tipo_detector": "disolvencia",
+    "pico_luz": -0.2,
+    "verdad": "ninguna",
+    "tiempos": [
+     22.27,
+     22.427,
+     22.584,
+     22.741,
+     22.899,
+     23.056,
+     23.213,
+     23.37
+    ],
+    "cuadros": [
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj7_0022.270.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj7_0022.427.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj7_0022.584.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj7_0022.741.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj7_0022.899.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj7_0023.056.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj7_0023.213.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj7_0023.370.jpg"
+    ]
+   },
+   {
+    "t": 23.47,
+    "dur": 0.7,
+    "origen": "umbral_bajo",
+    "tipo_detector": "disolvencia",
+    "pico_luz": 1.4,
+    "verdad": "ninguna",
+    "tiempos": [
+     23.27,
+     23.427,
+     23.584,
+     23.741,
+     23.899,
+     24.056,
+     24.213,
+     24.37
+    ],
+    "cuadros": [
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj7_0023.270.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj7_0023.427.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj7_0023.584.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj7_0023.741.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj7_0023.899.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj7_0024.056.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj7_0024.213.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj7_0024.370.jpg"
+    ]
+   },
+   {
+    "t": 24.5,
+    "dur": 0.7,
+    "origen": "umbral_bajo",
+    "tipo_detector": "disolvencia",
+    "pico_luz": 0.1,
+    "verdad": "ninguna",
+    "tiempos": [
+     24.3,
+     24.457,
+     24.614,
+     24.771,
+     24.929,
+     25.086,
+     25.243,
+     25.4
+    ],
+    "cuadros": [
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj7_0024.300.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj7_0024.457.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj7_0024.614.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj7_0024.771.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj7_0024.929.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj7_0025.086.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj7_0025.243.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj7_0025.400.jpg"
+    ]
+   },
+   {
+    "t": 26.53,
+    "dur": 0.7,
+    "origen": "umbral_bajo",
+    "tipo_detector": "disolvencia",
+    "pico_luz": -5.9,
+    "verdad": "ninguna",
+    "tiempos": [
+     26.33,
+     26.487,
+     26.644,
+     26.801,
+     26.959,
+     27.116,
+     27.273,
+     27.43
+    ],
+    "cuadros": [
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj7_0026.330.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj7_0026.487.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj7_0026.644.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj7_0026.801.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj7_0026.959.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj7_0027.116.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj7_0027.273.jpg",
+     "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj7_0027.430.jpg"
+    ]
+   }
+  ],
+  "trans_verdad": [],
+  "grupos": [
+   {
+    "t0": 0.0,
+    "t1": 3.75,
+    "caja": [
+     0.054,
+     0.174,
+     0.2,
+     0.207
+    ],
+    "texto": "EarAnaton",
+    "tipo": "rotulo",
+    "verdad": "no_edicion",
+    "tipos_verdad": [],
+    "cuadro": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj7_0001.875.jpg",
+    "t_cuadro": 1.875,
+    "miembros": [
+     {
+      "t0": 0.0,
+      "t1": 3.75,
+      "texto": "EarAnaton",
+      "caja": [
+       0.054,
+       0.174,
+       0.2,
+       0.207
+      ],
+      "tipo": "rotulo",
+      "contraste": 71.0
+     }
+    ]
+   },
+   {
+    "t0": 2.15,
+    "t1": 3.25,
+    "caja": [
+     0.215,
+     0.654,
+     0.711,
+     0.724
+    ],
+    "texto": "Tinicmi tinnitus",
+    "tipo": "rotulo",
+    "verdad": "no_edicion",
+    "tipos_verdad": [],
+    "cuadro": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj7_0002.700.jpg",
+    "t_cuadro": 2.7,
+    "miembros": [
+     {
+      "t0": 2.15,
+      "t1": 3.25,
+      "texto": "Tinicmi tinnitus",
+      "caja": [
+       0.215,
+       0.654,
+       0.711,
+       0.724
+      ],
+      "tipo": "rotulo",
+      "contraste": 245.0
+     }
+    ]
+   },
+   {
+    "t0": 3.75,
+    "t1": 4.75,
+    "caja": [
+     0.49,
+     0.373,
+     0.758,
+     0.404
+    ],
+    "texto": "byFloravance",
+    "tipo": "rotulo",
+    "verdad": "no_edicion",
+    "tipos_verdad": [],
+    "cuadro": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\verdad-referencias\\_banco\\C\\cache\\frames\\R68-jj7_0004.250.jpg",
+    "t_cuadro": 4.25,
+    "miembros": [
+     {
+      "t0": 3.75,
+      "t1": 4.75,
+      "texto": "byFloravance",
+      "caja": [
+       0.49,
+       0.373,
+       0.758,
+       0.404
+      ],
+      "tipo": "rotulo",
+      "contraste": 67.5
+     }
+    ]
+   }
+  ],
+  "overlays_verdad": []
+ }
+}

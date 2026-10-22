@@ -1,0 +1,638 @@
+{
+ "language": "es",
+ "text": "Día 0, 6 años con Tinitus escuchando este pinche zumbido que no se calla ni de noche. Ya probé de todo y nada, a ver si esto sirve de algo. Día 7, antes manejaba todo el día con ese pitido en el oído, volviéndome loco. Esta semana se calmó y manejar por fin se siente tranquilo. Día 20, pensaba que ya no había nada que hacer. Y míralo ahora, se llaman parches Tinical y los puedes conseguir en Floravances.com. Te dejo el enlace en el botón de más información.",
+ "words": [
+  {
+   "type": "word",
+   "text": "Día",
+   "start": 0.0,
+   "end": 0.36,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "0,",
+   "start": 0.36,
+   "end": 0.78,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "6",
+   "start": 1.02,
+   "end": 1.18,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "años",
+   "start": 1.18,
+   "end": 1.5,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "con",
+   "start": 1.5,
+   "end": 1.76,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "Tinitus",
+   "start": 1.76,
+   "end": 2.22,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "escuchando",
+   "start": 2.22,
+   "end": 2.76,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "este",
+   "start": 2.76,
+   "end": 2.96,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "pinche",
+   "start": 2.96,
+   "end": 3.32,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "zumbido",
+   "start": 3.32,
+   "end": 3.78,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "que",
+   "start": 3.78,
+   "end": 3.92,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "no",
+   "start": 3.92,
+   "end": 4.04,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "se",
+   "start": 4.04,
+   "end": 4.24,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "calla",
+   "start": 4.24,
+   "end": 4.46,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "ni",
+   "start": 4.46,
+   "end": 4.6,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "de",
+   "start": 4.6,
+   "end": 4.8,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "noche.",
+   "start": 4.8,
+   "end": 5.08,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "Ya",
+   "start": 5.32,
+   "end": 5.5,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "probé",
+   "start": 5.5,
+   "end": 5.76,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "de",
+   "start": 5.76,
+   "end": 5.92,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "todo",
+   "start": 5.92,
+   "end": 6.04,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "y",
+   "start": 6.04,
+   "end": 6.24,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "nada,",
+   "start": 6.24,
+   "end": 6.48,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "a",
+   "start": 6.72,
+   "end": 6.8,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "ver",
+   "start": 6.8,
+   "end": 6.9,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "si",
+   "start": 6.9,
+   "end": 7.02,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "esto",
+   "start": 7.02,
+   "end": 7.2,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "sirve",
+   "start": 7.2,
+   "end": 7.48,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "de",
+   "start": 7.48,
+   "end": 7.68,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "algo.",
+   "start": 7.68,
+   "end": 7.9,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "Día",
+   "start": 8.14,
+   "end": 8.3,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "7,",
+   "start": 8.3,
+   "end": 8.84,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "antes",
+   "start": 9.12,
+   "end": 9.3,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "manejaba",
+   "start": 9.3,
+   "end": 9.76,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "todo",
+   "start": 9.76,
+   "end": 9.96,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "el",
+   "start": 9.96,
+   "end": 10.1,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "día",
+   "start": 10.1,
+   "end": 10.22,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "con",
+   "start": 10.22,
+   "end": 10.42,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "ese",
+   "start": 10.42,
+   "end": 10.6,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "pitido",
+   "start": 10.6,
+   "end": 10.9,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "en",
+   "start": 10.9,
+   "end": 11.06,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "el",
+   "start": 11.06,
+   "end": 11.16,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "oído,",
+   "start": 11.16,
+   "end": 11.6,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "volviéndome",
+   "start": 11.84,
+   "end": 12.26,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "loco.",
+   "start": 12.26,
+   "end": 12.7,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "Esta",
+   "start": 12.98,
+   "end": 13.1,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "semana",
+   "start": 13.1,
+   "end": 13.42,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "se",
+   "start": 13.42,
+   "end": 13.64,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "calmó",
+   "start": 13.64,
+   "end": 13.9,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "y",
+   "start": 13.9,
+   "end": 14.0,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "manejar",
+   "start": 14.0,
+   "end": 14.34,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "por",
+   "start": 14.34,
+   "end": 14.54,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "fin",
+   "start": 14.54,
+   "end": 14.62,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "se",
+   "start": 14.62,
+   "end": 14.84,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "siente",
+   "start": 14.84,
+   "end": 15.08,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "tranquilo.",
+   "start": 15.08,
+   "end": 15.64,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "Día",
+   "start": 15.84,
+   "end": 16.0,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "20,",
+   "start": 16.0,
+   "end": 16.46,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "pensaba",
+   "start": 16.7,
+   "end": 16.96,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "que",
+   "start": 16.96,
+   "end": 17.12,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "ya",
+   "start": 17.12,
+   "end": 17.24,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "no",
+   "start": 17.24,
+   "end": 17.36,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "había",
+   "start": 17.36,
+   "end": 17.5,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "nada",
+   "start": 17.5,
+   "end": 17.7,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "que",
+   "start": 17.7,
+   "end": 17.9,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "hacer.",
+   "start": 17.9,
+   "end": 18.14,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "Y",
+   "start": 18.38,
+   "end": 18.52,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "míralo",
+   "start": 18.52,
+   "end": 18.78,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "ahora,",
+   "start": 18.78,
+   "end": 19.04,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "se",
+   "start": 19.22,
+   "end": 19.32,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "llaman",
+   "start": 19.32,
+   "end": 19.58,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "parches",
+   "start": 19.58,
+   "end": 19.98,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "Tinical",
+   "start": 19.98,
+   "end": 20.5,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "y",
+   "start": 20.5,
+   "end": 20.76,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "los",
+   "start": 20.76,
+   "end": 21.0,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "puedes",
+   "start": 21.0,
+   "end": 21.2,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "conseguir",
+   "start": 21.2,
+   "end": 21.54,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "en",
+   "start": 21.54,
+   "end": 21.74,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "Floravances",
+   "start": 21.74,
+   "end": 22.24,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": ".com.",
+   "start": 22.24,
+   "end": 22.9,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "Te",
+   "start": 23.06,
+   "end": 23.2,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "dejo",
+   "start": 23.2,
+   "end": 23.44,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "el",
+   "start": 23.44,
+   "end": 23.54,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "enlace",
+   "start": 23.54,
+   "end": 23.78,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "en",
+   "start": 23.78,
+   "end": 23.92,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "el",
+   "start": 23.92,
+   "end": 24.06,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "botón",
+   "start": 24.06,
+   "end": 24.26,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "de",
+   "start": 24.26,
+   "end": 24.42,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "más",
+   "start": 24.42,
+   "end": 24.54,
+   "speaker_id": null
+  },
+  {
+   "type": "word",
+   "text": "información.",
+   "start": 24.54,
+   "end": 25.1,
+   "speaker_id": null
+  }
+ ],
+ "_aviso": "",
+ "_s": 3.3
+}

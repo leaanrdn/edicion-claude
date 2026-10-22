@@ -1,0 +1,856 @@
+{
+ "video": "robles.mp4",
+ "fps": 24.0,
+ "tramos": [
+  {
+   "tramo": [
+    1.1,
+    2.0
+   ],
+   "clip": "001.10-002.00.mp4",
+   "modelo": "gemini-3.8-flash",
+   "seg": 28.4,
+   "textos": [
+    {
+     "t_aprox": 0.0,
+     "texto": "Google Gemini",
+     "rol": "placa",
+     "entrada": {
+      "tipo": "corte directo con animación de zoom in suave",
+      "dur_ms": 100,
+      "desplazamiento": "ninguno",
+      "escala_inicial_pct": 95
+     },
+     "color": "Google multicolor y Gemini negro",
+     "destacado": "logotipo y título central de apertura",
+     "quieto": "fijo en el centro",
+     "salida": {
+      "tipo": "corte seco",
+      "dur_ms": 0,
+      "juntos": "todos juntos"
+     },
+     "estilo": "sans-serif corporativa, centrado"
+    },
+    {
+     "t_aprox": 0.12,
+     "texto": "y ha sacado un",
+     "rol": "chico",
+     "entrada": {
+      "tipo": "aparición palabra por palabra sincronizada con la voz",
+      "dur_ms": 50,
+      "desplazamiento": "ninguno",
+      "escala_inicial_pct": null
+     },
+     "color": "blanco",
+     "destacado": "ninguno, texto complementario superior",
+     "quieto": "fijo",
+     "salida": {
+      "tipo": "corte seco",
+      "dur_ms": 0,
+      "juntos": "junto con la palabra destacada"
+     },
+     "estilo": "sans-serif, minúsculas, centrado, tracking estándar"
+    },
+    {
+     "t_aprox": 0.58,
+     "texto": "modelo",
+     "rol": "GRANDE",
+     "entrada": {
+      "tipo": "fundido rápido con leve escala (pop)",
+      "dur_ms": 80,
+      "desplazamiento": "ninguno",
+      "escala_inicial_pct": 90
+     },
+     "color": "blanco",
+     "destacado": "tamaño significativamente mayor y peso bold",
+     "quieto": "fijo",
+     "salida": {
+      "tipo": "corte seco al cambiar de escena",
+      "dur_ms": 0,
+      "juntos": "junto con la frase superior"
+     },
+     "estilo": "sans-serif negrita, minúsculas, centrado bajo la frase anterior"
+    },
+    {
+     "t_aprox": 0.79,
+     "texto": "GEMINI 4 ARGON / GPT-6 ASTRA",
+     "rol": "otro",
+     "entrada": {
+      "tipo": "fundido y subida secuencial bajo cada icono",
+      "dur_ms": 120,
+      "desplazamiento": "0.3 alturas",
+      "escala_inicial_pct": null
+     },
+     "color": "gris oscuro / negro",
+     "destacado": "ninguno, etiquetas de interfaz",
+     "quieto": "fijo bajo las tarjetas",
+     "salida": {
+      "tipo": "permanece en pantalla",
+      "dur_ms": 0,
+      "juntos": "no aplica"
+     },
+     "estilo": "sans-serif condensada monoespaciada, mayúsculas, tracking amplio"
+    }
+   ],
+   "resumen": "Los subtítulos del presentador usan una estructura de dos niveles: texto secundario chico en minúsculas que aparece palabra por palabra, seguido por una palabra clave en gran tamaño con un leve pop. Las transiciones entre tomas se realizan mediante cortes secos."
+  },
+  {
+   "tramo": [
+    5.3,
+    6.4
+   ],
+   "clip": "005.30-006.40.mp4",
+   "modelo": "gemini-3.7-flash",
+   "seg": 272.1,
+   "textos": [
+    {
+     "t_aprox": 0.08,
+     "texto": "Este 30 de septiembre",
+     "rol": "GRANDE",
+     "entrada": {
+      "tipo": "aparición secuencial por líneas con fundido y ligero desenfoque",
+      "dur_ms": 120,
+      "desplazamiento": "ninguno",
+      "escala_inicial_pct": 95
+     },
+     "color": "blanco sólido",
+     "destacado": "El número '30' tiene una escala mucho mayor que el resto del texto",
+     "quieto": "fijo",
+     "salida": {
+      "tipo": "corte seco",
+      "dur_ms": 0,
+      "juntos": "todos juntos"
+     },
+     "estilo": "Sans-serif geométrica bold, centrado vertical y horizontalmente en la parte superior"
+    },
+    {
+     "t_aprox": 1.04,
+     "texto": "Google",
+     "rol": "chico",
+     "entrada": {
+      "tipo": "fundido y corte",
+      "dur_ms": 80,
+      "desplazamiento": "ninguno",
+      "escala_inicial_pct": 100
+     },
+     "color": "blanco sólido",
+     "destacado": "ninguno",
+     "quieto": "fijo",
+     "salida": {
+      "tipo": "continúa",
+      "dur_ms": 0,
+      "juntos": "individual"
+     },
+     "estilo": "Sans-serif regular/medium, centrado en la parte superior"
+    }
+   ],
+   "resumen": "Los textos aparecen de forma acumulativa y sincronizada con el habla en la zona superior de la pantalla. Se emplean cortes limpios y contrastes de tamaño para enfatizar fechas y datos clave."
+  },
+  {
+   "tramo": [
+    6.3,
+    7.2
+   ],
+   "clip": "006.30-007.20.mp4",
+   "modelo": "gemini-3.7-flash",
+   "seg": 56.8,
+   "textos": [
+    {
+     "t_aprox": 0.04,
+     "texto": "Google ha",
+     "rol": "chico",
+     "entrada": {
+      "tipo": "aparición palabra por palabra con fundido rápido",
+      "dur_ms": 150,
+      "desplazamiento": "ninguno",
+      "escala_inicial_pct": null
+     },
+     "color": "blanco",
+     "destacado": "tamaño secundario pequeño",
+     "quieto": "fijo",
+     "salida": {
+      "tipo": "corte seco con cambio de plano",
+      "dur_ms": 0,
+      "juntos": "junto con presentado"
+     },
+     "estilo": "sans-serif medium, minúsculas con inicial mayúscula, centrado superior"
+    },
+    {
+     "t_aprox": 0.33,
+     "texto": "presentado",
+     "rol": "GRANDE",
+     "entrada": {
+      "tipo": "desenfoque a nítido, escala con pop y fundido",
+      "dur_ms": 120,
+      "desplazamiento": "ninguno",
+      "escala_inicial_pct": 115
+     },
+     "color": "blanco",
+     "destacado": "tamaño grande, peso extra bold",
+     "quieto": "fijo",
+     "salida": {
+      "tipo": "corte seco con transición de cámara",
+      "dur_ms": 0,
+      "juntos": "junto con Google ha"
+     },
+     "estilo": "sans-serif black, minúsculas, centrado bajo la línea superior"
+    }
+   ],
+   "resumen": "Estructura de gancho en dos líneas: una frase introductoria pequeña que aparece palabra por palabra y una palabra clave de gran tamaño que entra con desenfoque y ligero pop de escala. Ambas desaparecen juntas con una transición rápida hacia la siguiente escena."
+  },
+  {
+   "tramo": [
+    13.4,
+    15.3
+   ],
+   "clip": "013.40-015.30.mp4",
+   "modelo": "gemini-3.6-flash",
+   "seg": 291.3,
+   "textos": [
+    {
+     "t_aprox": 0.08,
+     "texto": "parece que se podrían poner",
+     "rol": "chico",
+     "entrada": {
+      "tipo": "palabra por palabra, aparece progresivamente hacia la derecha",
+      "dur_ms": 100,
+      "desplazamiento": "ninguno",
+      "escala_inicial_pct": 100
+     },
+     "color": "blanco puro",
+     "destacado": "ninguno, todas las palabras mantienen el mismo peso y tamaño chico",
+     "quieto": "fijo durante su permanencia",
+     "salida": {
+      "tipo": "fundido rápido con desenfoque",
+      "dur_ms": 120,
+      "juntos": "salen todos juntos"
+     },
+     "estilo": "sans-serif, minúsculas, peso medium, alineación izquierda, sin sombra"
+    },
+    {
+     "t_aprox": 1.0,
+     "texto": "a la cabeza otra vez.",
+     "rol": "GRANDE",
+     "entrada": {
+      "tipo": "palabra por palabra, 'cabeza' entra con desenfoque→nítido y tamaño destacado",
+      "dur_ms": 150,
+      "desplazamiento": "ninguno",
+      "escala_inicial_pct": 100
+     },
+     "color": "blanco puro",
+     "destacado": "'cabeza' destaca en tamaño mucho mayor (GRANDE) y peso bold en la línea central",
+     "quieto": "fijo",
+     "salida": {
+      "tipo": "fundido rápido",
+      "dur_ms": 100,
+      "juntos": "salen todos juntos"
+     },
+     "estilo": "sans-serif, minúsculas, alineación central en bloque de 3 líneas, peso bold en palabra clave"
+    }
+   ],
+   "resumen": "Los subtítulos aparecen palabra por palabra sincronizados con la voz sobre la parte superior del encuadre. Las palabras secundarias se muestran en un cuerpo chico y sans-serif minúscula, mientras que las palabras clave de mayor énfasis ('cabeza') cobran un tamaño destacado y entran con un breve efecto de desenfoque a nítido."
+  },
+  {
+   "tramo": [
+    29.7,
+    31.9
+   ],
+   "clip": "029.70-031.90.mp4",
+   "modelo": "gemini-3.6-flash",
+   "seg": 276.1,
+   "textos": [
+    {
+     "t_aprox": 0.04,
+     "texto": "Aún no lo he",
+     "rol": "chico",
+     "entrada": {
+      "tipo": "palabra por palabra, fundido rápido",
+      "dur_ms": 120,
+      "desplazamiento": "ninguno",
+      "escala_inicial_pct": 100
+     },
+     "color": "blanco",
+     "destacado": "ninguno, texto secundario superior en minúsculas",
+     "quieto": "fijo",
+     "salida": {
+      "tipo": "corte seco junto con la palabra grande",
+      "dur_ms": 0,
+      "juntos": "juntos"
+     },
+     "estilo": "sans-serif, peso regular, minúsculas, centrado arriba"
+    },
+    {
+     "t_aprox": 0.25,
+     "texto": "probado,",
+     "rol": "GRANDE",
+     "entrada": {
+      "tipo": "desenfoque→nítido, fundido",
+      "dur_ms": 80,
+      "desplazamiento": "ninguno",
+      "escala_inicial_pct": 105
+     },
+     "color": "blanco",
+     "destacado": "tamaño muy grande, peso bold, jerarquía principal",
+     "quieto": "fijo",
+     "salida": {
+      "tipo": "corte seco",
+      "dur_ms": 0,
+      "juntos": "juntos"
+     },
+     "estilo": "sans-serif bold, minúsculas, centrado, tamaño grande"
+    },
+    {
+     "t_aprox": 0.71,
+     "texto": "pero mi",
+     "rol": "chico",
+     "entrada": {
+      "tipo": "palabra por palabra",
+      "dur_ms": 100,
+      "desplazamiento": "ninguno",
+      "escala_inicial_pct": 100
+     },
+     "color": "blanco",
+     "destacado": "ninguno, texto secundario arriba",
+     "quieto": "fijo",
+     "salida": {
+      "tipo": "corte seco",
+      "dur_ms": 0,
+      "juntos": "juntos"
+     },
+     "estilo": "sans-serif regular, minúsculas, centrado arriba"
+    },
+    {
+     "t_aprox": 0.92,
+     "texto": "veredicto",
+     "rol": "GRANDE",
+     "entrada": {
+      "tipo": "desenfoque→nítido, fundido",
+      "dur_ms": 80,
+      "desplazamiento": "ninguno",
+      "escala_inicial_pct": 105
+     },
+     "color": "blanco",
+     "destacado": "tamaño grande, peso bold",
+     "quieto": "fijo",
+     "salida": {
+      "tipo": "corte seco",
+      "dur_ms": 0,
+      "juntos": "juntos"
+     },
+     "estilo": "sans-serif bold, minúsculas, centrado grande"
+    },
+    {
+     "t_aprox": 1.33,
+     "texto": "de momento es que",
+     "rol": "chico",
+     "entrada": {
+      "tipo": "palabra por palabra, aparece progresivamente",
+      "dur_ms": 150,
+      "desplazamiento": "ninguno",
+      "escala_inicial_pct": 100
+     },
+     "color": "blanco",
+     "destacado": "ninguno",
+     "quieto": "fijo",
+     "salida": {
+      "tipo": "transición de corte/fundido a gráfica full screen",
+      "dur_ms": 100,
+      "juntos": "juntos"
+     },
+     "estilo": "sans-serif regular, minúsculas, centrado arriba"
+    },
+    {
+     "t_aprox": 2.08,
+     "texto": "OPUS 5.5 / SONNET 5.5 / GEMINI 4 ARGON",
+     "rol": "placa",
+     "entrada": {
+      "tipo": "barras verticales que crecen y números que incrementan rápido (animación de datos/conteo)",
+      "dur_ms": 200,
+      "desplazamiento": "sube (crecimiento vertical de las barras)",
+      "escala_inicial_pct": null
+     },
+     "color": "barras marrón, beige y azul con iconos internos y etiquetas de texto en mayúsculas",
+     "destacado": "placa gráfica informativa interactiva con animación de métricas",
+     "quieto": "se mueve (animación continua de altura de barras y valor numérico)",
+     "salida": {
+      "tipo": "continúa en pantalla",
+      "dur_ms": 0,
+      "juntos": "juntos"
+     },
+     "estilo": "sans-serif bold, mayúsculas, diseño de interfaz UI con gráfico de barras"
+    }
+   ],
+   "resumen": "Los subtítulos siguen una estructura de dos niveles: la parte introductoria de la frase aparece arriba en tamaño chico palabra por palabra, mientras que la palabra clave de mayor peso aparece abajo en tamaño grande con un efecto de entrada de desenfoque a nítido. Al final del clip, el video conmuta hacia una pantalla completa informativa con un gráfico de barras animado cuyos valores numéricos crecen dinámicamente."
+  },
+  {
+   "tramo": [
+    44.1,
+    46.7
+   ],
+   "clip": "044.10-046.70.mp4",
+   "modelo": "gemini-3.7-flash",
+   "seg": 109.8,
+   "textos": [
+    {
+     "t_aprox": 0.0,
+     "texto": "DESPACHOS DE ABOGADOS, FINANZAS, JUECES, ETC.",
+     "rol": "GRANDE",
+     "entrada": {
+      "tipo": "preexistente",
+      "dur_ms": 0,
+      "desplazamiento": "ninguno",
+      "escala_inicial_pct": null
+     },
+     "color": "blanco y amarillo",
+     "destacado": "palabras clave en color amarillo",
+     "quieto": "fija centrada",
+     "salida": {
+      "tipo": "fundido",
+      "dur_ms": 80,
+      "juntos": "todos juntos"
+     },
+     "estilo": "sans-serif, bold, mayúsculas, centrado"
+    },
+    {
+     "t_aprox": 0.25,
+     "texto": "La verdad es que",
+     "rol": "chico",
+     "entrada": {
+      "tipo": "aparición acumulativa / fundido rápido",
+      "dur_ms": 100,
+      "desplazamiento": "ninguno",
+      "escala_inicial_pct": null
+     },
+     "color": "blanco",
+     "destacado": "ninguno",
+     "quieto": "fija superior",
+     "salida": {
+      "tipo": "fundido",
+      "dur_ms": 80,
+      "juntos": "todos juntos"
+     },
+     "estilo": "sans-serif, regular, minúsculas, centrado superior"
+    },
+    {
+     "t_aprox": 0.58,
+     "texto": "ya era\nhora",
+     "rol": "GRANDE",
+     "entrada": {
+      "tipo": "palabra por palabra, 'hora' aparece debajo con mayor peso",
+      "dur_ms": 120,
+      "desplazamiento": "ninguno",
+      "escala_inicial_pct": null
+     },
+     "color": "blanco",
+     "destacado": "'hora' en mayor tamaño y peso bold",
+     "quieto": "fija superior",
+     "salida": {
+      "tipo": "fundido",
+      "dur_ms": 80,
+      "juntos": "todos juntos"
+     },
+     "estilo": "sans-serif, minúsculas, centrado superior"
+    },
+    {
+     "t_aprox": 1.16,
+     "texto": "de que\nGoogle\nsacase",
+     "rol": "GRANDE",
+     "entrada": {
+      "tipo": "palabra por palabra en cascada vertical",
+      "dur_ms": 150,
+      "desplazamiento": "ninguno",
+      "escala_inicial_pct": null
+     },
+     "color": "blanco",
+     "destacado": "'Google' en tipografía de mayor tamaño",
+     "quieto": "fija superior",
+     "salida": {
+      "tipo": "fundido",
+      "dur_ms": 80,
+      "juntos": "todos juntos"
+     },
+     "estilo": "sans-serif, centrado superior"
+    },
+    {
+     "t_aprox": 1.66,
+     "texto": "otro nuevo mejor modelo",
+     "rol": "chico",
+     "entrada": {
+      "tipo": "acumulación horizontal palabra por palabra",
+      "dur_ms": 120,
+      "desplazamiento": "ninguno",
+      "escala_inicial_pct": null
+     },
+     "color": "blanco",
+     "destacado": "la última palabra en ingresar tiene mayor opacidad momentánea",
+     "quieto": "fija superior",
+     "salida": {
+      "tipo": "corte / permanece al corte",
+      "dur_ms": 0,
+      "juntos": "todos juntos"
+     },
+     "estilo": "sans-serif, regular, minúsculas, centrado superior"
+    }
+   ],
+   "resumen": "Los subtítulos aparecen en la parte superior con un estilo minimalista en blanco y tipografía sans-serif. Las frases se construyen palabra por palabra al ritmo del habla, aplicando mayor escala o grosor a las palabras clave para dar énfasis."
+  },
+  {
+   "tramo": [
+    49.0,
+    51.1
+   ],
+   "clip": "049.00-051.10.mp4",
+   "modelo": "gemini-3.7-flash",
+   "seg": 178.7,
+   "textos": [
+    {
+     "t_aprox": 0.0,
+     "texto": "y quedamos a la",
+     "rol": "chico",
+     "entrada": {
+      "tipo": "aparición palabra por palabra",
+      "dur_ms": 300,
+      "desplazamiento": "ninguno",
+      "escala_inicial_pct": null
+     },
+     "color": "blanco",
+     "destacado": "ninguno",
+     "quieto": "fijo en pantalla",
+     "salida": {
+      "tipo": "corte seco",
+      "dur_ms": 0,
+      "juntos": "junto con la segunda línea"
+     },
+     "estilo": "sans-serif, regular, minúsculas, centrado"
+    },
+    {
+     "t_aprox": 0.54,
+     "texto": "espera",
+     "rol": "GRANDE",
+     "entrada": {
+      "tipo": "desenfoque a nítido y fundido de opacidad",
+      "dur_ms": 120,
+      "desplazamiento": "ninguno",
+      "escala_inicial_pct": null
+     },
+     "color": "blanco",
+     "destacado": "mayor tamaño y peso bold",
+     "quieto": "fijo en pantalla",
+     "salida": {
+      "tipo": "corte seco",
+      "dur_ms": 0,
+      "juntos": "junto con la primera línea"
+     },
+     "estilo": "sans-serif, bold, minúsculas, centrado, debajo de la primera línea"
+    },
+    {
+     "t_aprox": 0.92,
+     "texto": "de lo que van a hacer",
+     "rol": "chico",
+     "entrada": {
+      "tipo": "aparición palabra por palabra",
+      "dur_ms": 250,
+      "desplazamiento": "ninguno",
+      "escala_inicial_pct": null
+     },
+     "color": "blanco",
+     "destacado": "ninguno",
+     "quieto": "fijo en pantalla",
+     "salida": {
+      "tipo": "corte seco",
+      "dur_ms": 0,
+      "juntos": "todos juntos"
+     },
+     "estilo": "sans-serif, regular, minúsculas, centrado"
+    },
+    {
+     "t_aprox": 1.38,
+     "texto": "los próximos",
+     "rol": "chico",
+     "entrada": {
+      "tipo": "aparición palabra por palabra",
+      "dur_ms": 200,
+      "desplazamiento": "ninguno",
+      "escala_inicial_pct": null
+     },
+     "color": "blanco",
+     "destacado": "ninguno",
+     "quieto": "fijo en pantalla",
+     "salida": {
+      "tipo": "corte seco",
+      "dur_ms": 0,
+      "juntos": "junto con la segunda línea"
+     },
+     "estilo": "sans-serif, regular, minúsculas, centrado"
+    },
+    {
+     "t_aprox": 1.71,
+     "texto": "meses",
+     "rol": "GRANDE",
+     "entrada": {
+      "tipo": "desenfoque a nítido y fundido de opacidad",
+      "dur_ms": 120,
+      "desplazamiento": "ninguno",
+      "escala_inicial_pct": null
+     },
+     "color": "blanco",
+     "destacado": "mayor tamaño y peso bold",
+     "quieto": "fijo en pantalla",
+     "salida": {
+      "tipo": "corte seco",
+      "dur_ms": 0,
+      "juntos": "junto con la primera línea"
+     },
+     "estilo": "sans-serif, bold, minúsculas, centrado, debajo de la primera línea"
+    }
+   ],
+   "resumen": "Los subtítulos se organizan en dos niveles: una línea superior que aparece secuencialmente palabra por palabra en texto chico, y una palabra clave inferior de mayor tamaño que entra con desenfoque a nítido y fundido. Cada bloque cambia mediante corte seco al ritmo de la voz."
+  },
+  {
+   "tramo": [
+    0.0,
+    1.2
+   ],
+   "clip": "000.00-001.20.mp4",
+   "modelo": "gemini-3.7-flash",
+   "seg": 86.4,
+   "textos": [
+    {
+     "t_aprox": 0.29,
+     "texto": "Google",
+     "rol": "placa",
+     "entrada": {
+      "tipo": "fundido y desenfoque a nítido",
+      "dur_ms": 150,
+      "desplazamiento": "ninguno",
+      "escala_inicial_pct": null
+     },
+     "color": "Multicolor oficial de Google (azul, rojo, amarillo, azul, verde, rojo)",
+     "destacado": "Logotipo oficial",
+     "quieto": "Fijo en posición superior",
+     "salida": {
+      "tipo": "permanece en pantalla",
+      "dur_ms": 0,
+      "juntos": "permanece"
+     },
+     "estilo": "Sans-serif geométrica corporativa (Google Product Sans), centrado superior"
+    },
+    {
+     "t_aprox": 0.29,
+     "texto": "Google ha",
+     "rol": "chico",
+     "entrada": {
+      "tipo": "palabra por palabra con fundido rápido ('Google' a 0.29s, 'ha' a 0.62s)",
+      "dur_ms": 100,
+      "desplazamiento": "ninguno",
+      "escala_inicial_pct": null
+     },
+     "color": "Gris oscuro / negro",
+     "destacado": "ninguno",
+     "quieto": "Fijo",
+     "salida": {
+      "tipo": "fundido de salida",
+      "dur_ms": 150,
+      "juntos": "sale junto a vuelto"
+     },
+     "estilo": "Sans-serif bold, minúsculas con inicial mayúscula, centrado inferior"
+    },
+    {
+     "t_aprox": 0.83,
+     "texto": "vuelto",
+     "rol": "GRANDE",
+     "entrada": {
+      "tipo": "escala pop-in con leve rebote y fundido",
+      "dur_ms": 150,
+      "desplazamiento": "sube levemente",
+      "escala_inicial_pct": 70
+     },
+     "color": "Azul vibrante",
+     "destacado": "Tamaño mayor, color azul corporativo brillante",
+     "quieto": "Fijo brevemente",
+     "salida": {
+      "tipo": "fundido y escala hacia abajo",
+      "dur_ms": 150,
+      "juntos": "junto con Google ha"
+     },
+     "estilo": "Sans-serif extra bold, minúsculas, centrado inferior"
+    },
+    {
+     "t_aprox": 0.91,
+     "texto": "Gemini",
+     "rol": "placa",
+     "entrada": {
+      "tipo": "fundido y escala suave",
+      "dur_ms": 150,
+      "desplazamiento": "ninguno",
+      "escala_inicial_pct": 90
+     },
+     "color": "Negro",
+     "destacado": "Tipografía de marca",
+     "quieto": "Fijo dentro del sello circular central",
+     "salida": {
+      "tipo": "permanece en pantalla",
+      "dur_ms": 0,
+      "juntos": "permanece"
+     },
+     "estilo": "Sans-serif moderna, peso regular/medio, centrado dentro del círculo"
+    }
+   ],
+   "resumen": "Los textos de marca ingresan mediante fundidos directos y suaves escalados limpios. Los subtítulos se revelan de forma escalonada por palabra, resaltando la palabra clave 'vuelto' en azul con un pop-up de escala antes de desvanecerse."
+  },
+  {
+   "tramo": [
+    3.6,
+    5.3
+   ],
+   "clip": "003.60-005.30.mp4",
+   "modelo": "gemini-3.6-flash",
+   "seg": 535.8,
+   "crudo": "[\n  {\n    \"textos\": [\n      {\n        \"t_aprox\": 0.0,\n        \"texto\": \"hasta en casi todo / 14/19 / pruebas ganadas\",\n        \"rol\": \"placa\",\n        \"entrada\": {\n          \"tipo\": \"corte seco, ya presente en pantalla\",\n          \"dur_ms\": 0,\n          \"desplazamiento\": \"ninguno\",\n          \"escala_inicial_pct\": 100\n        },\n        \"color\": \"negro, azul y números en degradado metálico\",\n        \"destacado\": \"número 14/19 gigante con textura metálica brillante en el centro\",\n        \"quieto\": \"fijo\",\n        \"salida\": {\n          \"tipo\": \"corte seco / transición rápida a fondo azul\",\n          \"dur_ms\": 80,\n          \"juntos\": \"todos juntos\"\n        },\n        \"estilo\": \"sans-serif moderna, centrado, mezcla de pesos y tamaños\"\n      },\n      {\n        \"t_aprox\": 0.25,\n        \"texto\": \"y cuesta\",\n        \"rol\": \"chico\",\n        \"entrada\": {\n          \"tipo\": \"palabra por palabra, fundido rápido\",\n          \"dur_ms\": 100,\n          \"desplazamiento\": \"ninguno\",\n          \"escala_inicial_pct\": 100\n        },\n        \"color\": \"blanco\",\n        \"destacado\": \"ninguno\",\n        \"quieto\": \"fijo\",\n        \"salida\": {\n          \"tipo\": \"mantiene en pantalla\",\n          \"dur_ms\": 0,\n          \"juntos\": \"no aplica\"\n        },\n        \"estilo\": \"sans-serif bold, minúsculas, centrado superior\"\n      },\n      {\n        \"t_aprox\": 0.83,\n        \"texto\": \"1/5\",\n        \"rol\": \"GRANDE\",\n        \"entrada\": {\n          \"tipo\": \"escala rápida con pop / overshoot\",\n          \"dur_ms\": 120,\n          \"desplazamiento\": \"ninguno\",\n          \"escala_inicial_pct\": 0\n        },\n        \"color\": \"blanco con degradado metálico plateado\",\n        \"destacado\": \"tamaño gigante central con acabado 3D/metálico\",\n        \"quieto\": \"fijo\",\n        \"salida\": {\n          \"tipo\": \"mantiene hasta el final\",\n          \"dur_ms\": 0,\n          \"juntos\": \"no aplica\"\n        },\n        \"estilo\": \"sans-serif extra bold, números gigantes en el centro\"\n      },\n      {\n        \"t_aprox\": 1.33,\n        \"texto\": \"$2 vs $10 · GPT-6 Astra\",\n        \"rol\": \"otro\",\n        \"entrada\": {\n          \"tipo\": \"fundido suave\",\n          \"dur_ms\": 100,\n          \"desplazamiento\": \"ninguno\",\n          \"escala_inicial_pct\": 100\n        },\n        \"color\": \"gris claro con opacidad media\",\n        \"destacado\": \"estilo de código/tech monoespaciado\",\n        \"quieto\": \"fijo\",\n        \"salida\": {\n          \"tipo\": \"mantiene hasta el final\",\n          \"dur_ms\": 0,\n          \"juntos\": \"no aplica\"\n        },\n        \"estilo\": \"monoespaciado, minúsculas, tamaño muy pequeño, centrado inferior\"\n      },\n      {\n        \"t_aprox\": 1.41,\n        \"texto\": \"del precio\",\n        \"rol\": \"chico\",\n        \"entrada\": {\n          \"tipo\": \"palabra por palabra\",\n          \"dur_ms\": 100,\n          \"desplazamiento\": \"ninguno\",\n          \"escala_inicial_pct\": 100\n        },\n        \"color\": \"blanco\",\n        \"destacado\": \"ninguno\",\n        \"quieto\": \"fijo\",\n        \"salida\": {\n          \"tipo\": \"mantiene hasta el final\",\n          \"dur_ms\": 0,\n          \"juntos\": \"no aplica\"\n        },\n        \"estilo\": \"sans-serif bold, minúsculas, centrado bajo la cifra principal\"\n      }\n    ],\n    \"resumen\": \"El clip inicia con una placa gráfica estática de comparación que se corta abruptamente hacia un fondo azul limpio. A continuación, la locución se subtitula mediante aparición progresiva de palabras acompañadas por un impacto visual gigante en el centro ('1/5') con animación de escala/pop, finalizando con datos complementarios en texto pequeño.\"\n  }\n]"
+  },
+  {
+   "tramo": [
+    7.1,
+    8.7
+   ],
+   "clip": "007.10-008.70.mp4",
+   "modelo": "gemini-3.6-flash",
+   "seg": 240.2,
+   "textos": [
+    {
+     "t_aprox": 0.25,
+     "texto": "Gemini 4",
+     "rol": "GRANDE",
+     "entrada": {
+      "tipo": "fundido, escala (desde 90% a 100%)",
+      "dur_ms": 150,
+      "desplazamiento": "ninguno",
+      "escala_inicial_pct": 90
+     },
+     "color": "Negro",
+     "destacado": "Estilo serif cursiva elegante",
+     "quieto": "fijo",
+     "salida": {
+      "tipo": "corte seco",
+      "dur_ms": 0,
+      "juntos": "juntos"
+     },
+     "estilo": "Serif, cursiva, mayúscula inicial, alineación central"
+    },
+    {
+     "t_aprox": 0.25,
+     "texto": "Argon",
+     "rol": "GRANDE",
+     "entrada": {
+      "tipo": "fundido, escala (desde 90% a 100%)",
+      "dur_ms": 150,
+      "desplazamiento": "ninguno",
+      "escala_inicial_pct": 90
+     },
+     "color": "Degradado metálico plateado",
+     "destacado": "Tamaño muy grande, relleno con textura de brillo metálico",
+     "quieto": "fijo",
+     "salida": {
+      "tipo": "corte seco",
+      "dur_ms": 0,
+      "juntos": "juntos"
+     },
+     "estilo": "Sans-serif ultra bold, mayúscula inicial, alineación central"
+    },
+    {
+     "t_aprox": 0.25,
+     "texto": "Google DeepMind",
+     "rol": "chico",
+     "entrada": {
+      "tipo": "fundido",
+      "dur_ms": 150,
+      "desplazamiento": "ninguno",
+      "escala_inicial_pct": 100
+     },
+     "color": "Negro",
+     "destacado": "ninguno",
+     "quieto": "fijo",
+     "salida": {
+      "tipo": "corte seco",
+      "dur_ms": 0,
+      "juntos": "juntos"
+     },
+     "estilo": "Sans-serif medium, mayúsculas iniciales"
+    },
+    {
+     "t_aprox": 0.75,
+     "texto": "• su nuevo mejor modelo",
+     "rol": "chico",
+     "entrada": {
+      "tipo": "escala (desde 85% a 100%), fundido",
+      "dur_ms": 200,
+      "desplazamiento": "ninguno",
+      "escala_inicial_pct": 85
+     },
+     "color": "Texto gris oscuro con viñeta azul",
+     "destacado": "Encerrado en cápsula/caja blanca con esquinas redondeadas y sombra suave",
+     "quieto": "fijo",
+     "salida": {
+      "tipo": "corte seco",
+      "dur_ms": 0,
+      "juntos": "juntos"
+     },
+     "estilo": "Monospaced / Sans-serif minúsculas, caja contenedora redondeada"
+    },
+    {
+     "t_aprox": 1.54,
+     "texto": "0 meses",
+     "rol": "GRANDE",
+     "entrada": {
+      "tipo": "escala (desde 80% a 100%), fundido",
+      "dur_ms": 150,
+      "desplazamiento": "ninguno",
+      "escala_inicial_pct": 80
+     },
+     "color": "Degradado metálico plateado",
+     "destacado": "Tamaño extra grande, textura metálica",
+     "quieto": "fijo",
+     "salida": {
+      "tipo": "corte seco",
+      "dur_ms": 0,
+      "juntos": "juntos"
+     },
+     "estilo": "Sans-serif ultra bold, minúsculas"
+    }
+   ],
+   "resumen": "Los títulos principales utilizan un rápido parpadeo inicial antes de fijarse en pantalla con acabados de textura metálica. Los elementos secundarios entran mediante una suave animación de pop (escala ligera de 80-85% a 100% con fundido) sobre un fondo blanco minimalista."
+  },
+  {
+   "tramo": [
+    41.4,
+    44.2
+   ],
+   "clip": "041.40-044.20.mp4",
+   "modelo": "gemini-3.7-flash",
+   "seg": 48.1,
+   "textos": [
+    {
+     "t_aprox": 0.1,
+     "texto": "DESPACHOS\nDE ABOGADOS,\nFINANZAS,\nJUECES, ETC.",
+     "rol": "placa",
+     "entrada": {
+      "tipo": "fundido cruzado rápido con pantalla azul",
+      "dur_ms": 100,
+      "desplazamiento": "ninguno",
+      "escala_inicial_pct": null
+     },
+     "color": "Gris azulado semitransparente con iluminación a blanco puro palabra por palabra (karaoke sincronizado)",
+     "destacado": "La palabra activa pasa a blanco opaco brillante mientras el resto permanece atenuado",
+     "quieto": "fija",
+     "salida": {
+      "tipo": "fundido cruzado a cámara",
+      "dur_ms": 100,
+      "juntos": "todos juntos"
+     },
+     "estilo": "Sans-serif bold, mayúsculas, centrado, fondo pleno azul con viñeta suave"
+    }
+   ],
+   "resumen": "Aparece una placa de texto completa en pantalla azul con opacidad reducida. Cada palabra se resalta en blanco brillante de forma secuencial al compás del habla, finalizando con un fundido de salida a la toma principal."
+  }
+ ]
+}

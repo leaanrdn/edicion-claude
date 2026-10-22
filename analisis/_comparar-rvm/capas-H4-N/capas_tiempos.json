@@ -1,0 +1,1 @@
+{"stats": {"detectar_s": 17.468021799999406, "cuadros_propagados": 93, "propagar_s": 5.619031099995482, "prompts": 1}, "pw": 720, "ph": 1280, "n": 135, "analisis_s": 42.134493299992755, "rvm_s": 2.909591799994814, "rvm_modelo_s": 1.911362699829624, "sam_s": 28.77397110000311, "sam_carga_s": 0.5891173999989405, "sam_vram_torch_mb": 777, "obj0_pct": 0.0}

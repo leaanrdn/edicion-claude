@@ -1,0 +1,7 @@
+{"fecha":"12-10","quien":"Leandro",
+ "cita":"r75 ad2, así el prompt cuando selfie shot. se modifica por 'siempre handheld camera', y en Expresiones solo 'tono tranquilo.'",
+ "reglas_archivo":"reglas/PROMPTS-E-IMAGENES.md","reglas_seccion":"# PROMPTS E IMAGENES",
+ "reglas_texto":"- ⛔ **BLOQUE SELFIE SHOT** (12-10, Leandro, R75-c2 — PISA «SIEMPRE camara sostenido con mano izquierda. misma imagen exacta.» del 22-09): `Expresiones: tono tranquilo.` (sin «gesticula activamente con manos») y el cierre `… encuadre fijo. siempre handheld camera. audio sin microfono, voz no aislada.` (sin «misma imagen exacta.»). Lo emite `armar_bloques.py` (`MANO` / `_cierre` / `_gest`) para todo bloque con `selfie`; los NO selfie siguen igual. Copia previa: `_backup-motor/2026-10-12-selfie-handheld/`.",
+ "skills":["prompteo"],
+ "skill_texto":"(12-10) Bloque SELFIE SHOT: `Expresiones: tono tranquilo.` y cierre `encuadre fijo. siempre handheld camera.` — sin «gesticula activamente con manos», sin «mano izquierda», sin «misma imagen exacta» (`armar_bloques.py`).",
+ "recordatorio":"Bloque SELFIE SHOT: «Expresiones: tono tranquilo.» + «siempre handheld camera.»; sin gesticula/mano izquierda/misma imagen exacta (armar_bloques.py) (12-10)."}

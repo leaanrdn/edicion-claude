@@ -1,0 +1,116 @@
+{
+ "orb": {
+  "B1": "OK"
+ },
+ "farneback": {
+  "B2": "OK"
+ },
+ "rapidocr": {
+  "B4": "OK"
+ },
+ "transnetv2": {
+  "B3": "OK"
+ },
+ "pyscenedetect_content": {
+  "B3": "OK"
+ },
+ "pyscenedetect_adaptive": {
+  "B3": "OK"
+ },
+ "sam2": {
+  "B6": "OK"
+ },
+ "whisper_medium": {
+  "B7": "OK"
+ },
+ "whisper_large_v3": {
+  "B7": "OK"
+ },
+ "raft": {
+  "B2": "OK"
+ },
+ "paddleocr": {
+  "B4": "fallo: NotImplementedError: (Unimplemented) ConvertPirAttribute2RuntimeAttribute not support [pir::ArrayAttribute<pir::DoubleAttribute>]  (at ..\\paddle\\fluid\\framework\\new_executor\\instruction\\onednn\\onednn_instruction.cc:118)\n"
+ },
+ "parakeet_tdt_v3": {
+  "B7": "OK"
+ },
+ "whisper_large_v3_turbo": {
+  "B7": "OK"
+ },
+ "florence2": {
+  "B4": "OK",
+  "B5": "OK"
+ },
+ "owlv2": {
+  "B5": "OK"
+ },
+ "owlv2_large": {
+  "B5": "OK"
+ },
+ "grounding_dino_tiny": {
+  "B5": "OK"
+ },
+ "sam3": {
+  "B5": "OK",
+  "B6": "OK"
+ },
+ "e4b_gguf": {
+  "B1": "OK",
+  "B2": "OK",
+  "B4": "OK",
+  "B5": "OK"
+ },
+ "qwen3vl8b": {
+  "B1": "OK",
+  "B2": "OK",
+  "B4": "OK",
+  "B5": "OK"
+ },
+ "qwen3vl4b": {
+  "A": "OK",
+  "B1": "OK",
+  "B2": "OK",
+  "B4": "OK",
+  "B5": "OK"
+ },
+ "smolvlm2": {
+  "A": "OK"
+ },
+ "moondream2": {
+  "A": "OK"
+ },
+ "minicpmv45": {
+  "A": "OK"
+ },
+ "internvl3_8b": {
+  "A": "OK"
+ },
+ "molmo2_4b": {
+  "A": "OK",
+  "B1": "OK",
+  "B2": "OK",
+  "B4": "OK",
+  "B5": "OK"
+ },
+ "molmo2_8b": {
+  "A": "OK",
+  "B1": "OK",
+  "B2": "OK",
+  "B4": "OK",
+  "B5": "OK"
+ },
+ "c_gemma_e4b": {
+  "C": "OK"
+ },
+ "c_qwen3_8b": {
+  "C": "OK"
+ },
+ "c_qwen3_30b_a3b": {
+  "C": "OK"
+ },
+ "gemma26b": {
+  "A": "OK",
+  "C": "OK"
+ }
+}

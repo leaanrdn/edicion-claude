@@ -1,0 +1,174 @@
+{
+ "ref": "R68-jj7",
+ "dur_s": 30.14,
+ "auditado_hasta_s": null,
+ "planos": [
+  {
+   "t0": 0.0,
+   "t1": 4.8,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona",
+   "desc": "medico ~50 con bata y estetoscopio, tira una banda LED roja y acerca el sobre a camara"
+  },
+  {
+   "t0": 4.8,
+   "t1": 7.97,
+   "quien": "broll",
+   "composicion": "split_h",
+   "costura": 0.5,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "render_3d",
+   "desc": "arriba mano apoya parche corcho detras de la oreja; abajo corte anatomico del oido naranja a verde (union difuminada)",
+   "estilo": "medico"
+  },
+  {
+   "t0": 7.97,
+   "t1": 11.13,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "render_3d",
+   "desc": "3D cabeza translucida de perfil, disco corcho en el cuello, estela arcoiris, fondo violeta"
+  },
+  {
+   "t0": 11.13,
+   "t1": 14.3,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona",
+   "desc": "hombre ~50 dormido de costado, noche, acting"
+  },
+  {
+   "t0": 14.3,
+   "t1": 18.37,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona",
+   "desc": "hombre ~50 polo azul oscuro en sendero de jardin, sonrie, camina a camara"
+  },
+  {
+   "t0": 18.37,
+   "t1": 22.43,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona",
+   "desc": "mismo hombre en sala, sostiene el sobre y el parche"
+  },
+  {
+   "t0": 22.43,
+   "t1": 30.14,
+   "quien": "placa",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "placa",
+   "desc": "placa endcard animada 7,7 s: titulo, lista, pildora, boton con mano"
+  }
+ ],
+ "transiciones": [],
+ "cortes_falsos_scene": [
+  [
+   2.07,
+   2.4
+  ],
+  [
+   14.6,
+   14.8
+  ],
+  [
+   16.03,
+   16.2
+  ]
+ ],
+ "overlays": [
+  {
+   "t0": 0.0,
+   "t1": 4.8,
+   "tipo": "cartel",
+   "texto": null,
+   "nota": "R8: rótulo del plano (la verdad lo anotó como subtítulo «uno por plano»; sin voz = cartel)"
+  },
+  {
+   "t0": 4.8,
+   "t1": 7.97,
+   "tipo": "cartel",
+   "texto": null,
+   "nota": "R8: rótulo del plano (la verdad lo anotó como subtítulo «uno por plano»; sin voz = cartel)"
+  },
+  {
+   "t0": 7.97,
+   "t1": 11.13,
+   "tipo": "cartel",
+   "texto": null,
+   "nota": "R8: rótulo del plano (la verdad lo anotó como subtítulo «uno por plano»; sin voz = cartel)"
+  },
+  {
+   "t0": 11.13,
+   "t1": 14.3,
+   "tipo": "cartel",
+   "texto": null,
+   "nota": "R8: rótulo del plano (la verdad lo anotó como subtítulo «uno por plano»; sin voz = cartel)"
+  },
+  {
+   "t0": 14.3,
+   "t1": 18.37,
+   "tipo": "cartel",
+   "texto": null,
+   "nota": "R8: rótulo del plano (la verdad lo anotó como subtítulo «uno por plano»; sin voz = cartel)"
+  },
+  {
+   "t0": 18.37,
+   "t1": 22.43,
+   "tipo": "cartel",
+   "texto": null,
+   "nota": "R8: rótulo del plano (la verdad lo anotó como subtítulo «uno por plano»; sin voz = cartel)"
+  }
+ ],
+ "subtitulo": {
+  "hay": false,
+  "estilo": "blanco_contorno_sin_caja",
+  "color_caja": null,
+  "mayusculas": false,
+  "karaoke": false,
+  "y_centro": null,
+  "altura_fija": false,
+  "nota": "R8 (sin voz real, 0 palabras distintas): los rótulos pasan a overlays cartel. Nota original: NO hay voz: son rotulos en pantalla (Montserrat/Poppins bold blanco con contorno, minuscula con inicial mayuscula; solo el plano 5 en MAYUSCULA), 2-3 lineas, uno por plano, quietos; altura cambia por el espacio: abajo 58-69 % (1), medio 40 % (2), arriba 14-24 % (3,4,5), abajo 64-76 % (6)"
+ },
+ "musica": true,
+ "estructura": {
+  "broll_hasta_s": 30.14,
+  "pct_persona_sola": 0.0
+ },
+ "no_determinado": [
+  "plano 2: dos clips con mascara difuminada o una sola generacion; costura ~47-53 % -> 0,50",
+  "si los hombres de los planos 1, 5 y 6 mueven la boca (no hay voz)",
+  "tipografia exacta de los rotulos",
+  "animacion de entrada de los textos 1-6",
+  "los rotulos se modelan como subtitulo (hay=true, altura_fija=false, y_centro null) y NO como overlays, para no contarlos dos veces",
+  "estructura: no hay a-roll; broll_hasta_s = dur, pct_persona_sola 0"
+ ]
+}

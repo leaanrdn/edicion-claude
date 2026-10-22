@@ -1,0 +1,343 @@
+{
+ "filas": [
+  {
+   "id": "B4-texto-00",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B4\\texto_00.jpg",
+   "tipo": "texto",
+   "texto": "Dormí mejor desde la primera semana",
+   "estilo": "blanca",
+   "caja": [
+    0.11666666666666667,
+    0.13958333333333334,
+    0.8814814814814815,
+    0.33541666666666664
+   ]
+  },
+  {
+   "id": "B4-texto-01",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B4\\texto_01.jpg",
+   "tipo": "texto",
+   "texto": "3 CAUSAS DEL ZUMBIDO",
+   "estilo": "invertida",
+   "caja": [
+    0.0962962962962963,
+    0.6604166666666667,
+    0.9037037037037037,
+    0.7958333333333333
+   ]
+  },
+  {
+   "id": "B4-texto-02",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B4\\texto_02.jpg",
+   "tipo": "texto",
+   "texto": "¿Y si a mí no me funciona?",
+   "estilo": "tintada",
+   "caja": [
+    0.08888888888888889,
+    0.3,
+    0.9111111111111111,
+    0.44583333333333336
+   ]
+  },
+  {
+   "id": "B4-texto-03",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B4\\texto_03.jpg",
+   "tipo": "texto",
+   "texto": "ENVÍO GRATIS",
+   "estilo": "amarillo",
+   "caja": [
+    0.18703703703703703,
+    0.6604166666666667,
+    0.812962962962963,
+    0.7354166666666667
+   ]
+  },
+  {
+   "id": "B4-texto-04",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B4\\texto_04.jpg",
+   "tipo": "texto",
+   "texto": "30 días de garantía",
+   "estilo": "roja",
+   "caja": [
+    0.18333333333333332,
+    0.6604166666666667,
+    0.8148148148148148,
+    0.8364583333333333
+   ]
+  },
+  {
+   "id": "B4-texto-05",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B4\\texto_05.jpg",
+   "tipo": "texto",
+   "texto": "Mentra Labs",
+   "estilo": "blanca",
+   "caja": [
+    0.2111111111111111,
+    0.6604166666666667,
+    0.7888888888888889,
+    0.7239583333333334
+   ]
+  },
+  {
+   "id": "B4-texto-06",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B4\\texto_06.jpg",
+   "tipo": "texto",
+   "texto": "El pitido bajó un 40 %",
+   "estilo": "invertida",
+   "caja": [
+    0.09074074074074075,
+    0.6604166666666667,
+    0.9092592592592592,
+    0.8145833333333333
+   ]
+  },
+  {
+   "id": "B4-texto-07",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B4\\texto_07.jpg",
+   "tipo": "texto",
+   "texto": "Pedilo hoy con descuento",
+   "estilo": "tintada",
+   "caja": [
+    0.12037037037037036,
+    0.3,
+    0.8796296296296297,
+    0.45208333333333334
+   ]
+  },
+  {
+   "id": "B4-texto-08",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B4\\texto_08.jpg",
+   "tipo": "texto",
+   "texto": "Ginkgo biloba + melisa",
+   "estilo": "amarillo",
+   "caja": [
+    0.0962962962962963,
+    0.13958333333333334,
+    0.9037037037037037,
+    0.2916666666666667
+   ]
+  },
+  {
+   "id": "B4-texto-09",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B4\\texto_09.jpg",
+   "tipo": "texto",
+   "texto": "No es magia, es constancia",
+   "estilo": "roja",
+   "caja": [
+    0.09259259259259259,
+    0.3,
+    0.9074074074074074,
+    0.45208333333333334
+   ]
+  },
+  {
+   "id": "B4-texto-10",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B4\\texto_10.jpg",
+   "tipo": "texto",
+   "texto": "Tinnitus: lo que nadie te dice",
+   "estilo": "blanca",
+   "caja": [
+    0.1537037037037037,
+    0.3,
+    0.8444444444444444,
+    0.434375
+   ]
+  },
+  {
+   "id": "B4-texto-11",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B4\\texto_11.jpg",
+   "tipo": "texto",
+   "texto": "Probalo 90 días sin riesgo",
+   "estilo": "invertida",
+   "caja": [
+    0.15,
+    0.3,
+    0.85,
+    0.434375
+   ]
+  },
+  {
+   "id": "B4-texto-12",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B4\\texto_12.jpg",
+   "tipo": "texto",
+   "texto": "Volví a dormir de corrido",
+   "estilo": "tintada",
+   "caja": [
+    0.1925925925925926,
+    0.5,
+    0.8074074074074075,
+    0.70625
+   ]
+  },
+  {
+   "id": "B4-texto-13",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B4\\texto_13.jpg",
+   "tipo": "texto",
+   "texto": "Cuántos meses tarda en bajar",
+   "estilo": "amarillo",
+   "caja": [
+    0.12037037037037036,
+    0.3,
+    0.8796296296296297,
+    0.54375
+   ]
+  },
+  {
+   "id": "B4-texto-14",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B4\\texto_14.jpg",
+   "tipo": "texto",
+   "texto": "Los 5 hábitos que lo empeoran",
+   "estilo": "roja",
+   "caja": [
+    0.1111111111111111,
+    0.6604166666666667,
+    0.8888888888888888,
+    0.89375
+   ]
+  },
+  {
+   "id": "B4-texto-15",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B4\\texto_15.jpg",
+   "tipo": "texto",
+   "texto": "Link en la descripción",
+   "estilo": "blanca",
+   "caja": [
+    0.2222222222222222,
+    0.5,
+    0.7777777777777778,
+    0.6375
+   ]
+  },
+  {
+   "id": "B4-emoji-00",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B4\\emoji_00.jpg",
+   "tipo": "emoji",
+   "texto": "Mirá abajo 👇",
+   "estilo": "blanca",
+   "caja": [
+    0.13518518518518519,
+    0.13958333333333334,
+    0.8648148148148148,
+    0.22916666666666666
+   ],
+   "emoji": "👇",
+   "opcion": "A"
+  },
+  {
+   "id": "B4-emoji-01",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B4\\emoji_01.jpg",
+   "tipo": "emoji",
+   "texto": "Esto sí funciona ✅",
+   "estilo": "invertida",
+   "caja": [
+    0.09444444444444444,
+    0.6604166666666667,
+    0.9055555555555556,
+    0.7895833333333333
+   ],
+   "emoji": "✅",
+   "opcion": "B"
+  },
+  {
+   "id": "B4-emoji-02",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B4\\emoji_02.jpg",
+   "tipo": "emoji",
+   "texto": "Cuidado con esto ❌",
+   "estilo": "tintada",
+   "caja": [
+    0.10925925925925926,
+    0.6604166666666667,
+    0.8907407407407407,
+    0.771875
+   ],
+   "emoji": "❌",
+   "opcion": "C"
+  },
+  {
+   "id": "B4-emoji-03",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B4\\emoji_03.jpg",
+   "tipo": "emoji",
+   "texto": "Ojo con eso ⚠️",
+   "estilo": "amarillo",
+   "caja": [
+    0.15185185185185185,
+    0.5,
+    0.8481481481481481,
+    0.6708333333333333
+   ],
+   "emoji": "⚠️",
+   "opcion": "D"
+  },
+  {
+   "id": "B4-emoji-04",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B4\\emoji_04.jpg",
+   "tipo": "emoji",
+   "texto": "Tocá acá 🔥",
+   "estilo": "roja",
+   "caja": [
+    0.13148148148148148,
+    0.5,
+    0.8685185185185185,
+    0.5854166666666667
+   ],
+   "emoji": "🔥",
+   "opcion": "E"
+  },
+  {
+   "id": "B4-emoji-05",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B4\\emoji_05.jpg",
+   "tipo": "emoji",
+   "texto": "Lo que escuchás 👉",
+   "estilo": "blanca",
+   "caja": [
+    0.15925925925925927,
+    0.5,
+    0.8407407407407408,
+    0.6416666666666667
+   ],
+   "emoji": "👉",
+   "opcion": "F"
+  },
+  {
+   "id": "B4-emoji-06",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B4\\emoji_06.jpg",
+   "tipo": "emoji",
+   "texto": "Una gota por día 👂",
+   "estilo": "invertida",
+   "caja": [
+    0.11296296296296296,
+    0.13958333333333334,
+    0.8870370370370371,
+    0.30104166666666665
+   ],
+   "emoji": "👂",
+   "opcion": "G"
+  },
+  {
+   "id": "B4-emoji-07",
+   "imagen": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\bench-local\\_verdad\\B4\\emoji_07.jpg",
+   "tipo": "emoji",
+   "texto": "Sin vueltas 💧",
+   "estilo": "tintada",
+   "caja": [
+    0.12962962962962962,
+    0.6604166666666667,
+    0.8703703703703703,
+    0.7354166666666667
+   ],
+   "emoji": "💧",
+   "opcion": "H"
+  }
+ ],
+ "emojis": [
+  "👇",
+  "✅",
+  "❌",
+  "⚠️",
+  "🔥",
+  "👉",
+  "👂",
+  "💧"
+ ],
+ "nota": "cartel = texto_pantalla.render (Poppins Bold + Segoe UI Emoji), estilos de la casa"
+}

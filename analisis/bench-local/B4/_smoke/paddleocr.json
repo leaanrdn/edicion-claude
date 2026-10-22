@@ -1,0 +1,28 @@
+{
+ "etapa": "B4",
+ "candidato": "paddleocr",
+ "fecha": "2026-10-14",
+ "puntaje": 1.0,
+ "metrica": "1-CER del texto del cartel (emoji aparte)",
+ "sentido": "mayor",
+ "n": 2,
+ "detalle": {
+  "texto_sim_media": 1.0,
+  "texto_exacto": 1.0,
+  "n_texto": 2
+ },
+ "info": {},
+ "s_por_fila": 4.857,
+ "segundos_total": 9.7,
+ "segundos_carga": 7.4,
+ "version": {
+  "python": "3.12.8",
+  "paddleocr": "3.7.0",
+  "paddle": "3.3.1"
+ },
+ "estado": "ok",
+ "comando": "python.exe scripts/analisis/bench_adaptadores.py paddleocr B4 --n 2",
+ "vram_pico_gb": 0.0,
+ "rss_proceso_pico_gb": 0.76,
+ "filas": "paddleocr_filas.json"
+}

@@ -1,0 +1,202 @@
+{
+ "ref": "R70-G1",
+ "dur_s": 30.1,
+ "auditado_hasta_s": null,
+ "planos": [
+  {
+   "t0": 0.0,
+   "t1": 4.78,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona",
+   "desc": "medico con bata y estetoscopio muestra una banda LED roja, la baja, y acerca un sobre Tinicalm a camara (toma continua)",
+   "mirada_a_camara": true,
+   "orientacion": "frente",
+   "postura": "de pie, plano medio, frente a consultorio con lamina de anatomia del oido",
+   "animo": "serio, ceño fruncido",
+   "apertura": "seco",
+   "salida": "seco"
+  },
+  {
+   "t0": 4.78,
+   "t1": 7.97,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "render_3d",
+   "estilo": "medico",
+   "desc": "close-up de hombre despegando un parche detras de la oreja, con corte anatomico del oido debajo: nervio naranja inflamado que pasa a verde sano hacia 7,2 s",
+   "apertura": "seco",
+   "salida": "seco"
+  },
+  {
+   "t0": 7.97,
+   "t1": 11.13,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "render_3d",
+   "estilo": "medico",
+   "desc": "cabeza humana translucida con cerebro y nervio auditivo rojo, parche en el cuello y particulas de colores subiendo hacia el oido",
+   "apertura": "seco",
+   "salida": "seco"
+  },
+  {
+   "t0": 11.13,
+   "t1": 14.3,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona",
+   "desc": "hombre mayor durmiendo de costado en la cama con luz calida de noche; deriva lenta de camara",
+   "mirada_a_camara": false,
+   "orientacion": "no_mira_a_camara",
+   "postura": "acostado, close-up de cara",
+   "animo": "sereno, dormido",
+   "apertura": "seco",
+   "salida": "seco"
+  },
+  {
+   "t0": 14.3,
+   "t1": 18.33,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona",
+   "desc": "hombre sonriente con polo azul oscuro camina hacia camara por sendero de jardin florido; mira abajo hacia 16 s y arriba hacia 17,2 s",
+   "mirada_a_camara": true,
+   "orientacion": "frente",
+   "postura": "de pie caminando, plano medio",
+   "animo": "feliz, relajado",
+   "apertura": "seco",
+   "salida": "seco"
+  },
+  {
+   "t0": 18.33,
+   "t1": 22.43,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona",
+   "desc": "hombre sonriente en living sostiene un parche en una mano y el sobre Tinicalm en la otra frente a camara",
+   "mirada_a_camara": true,
+   "orientacion": "frente",
+   "postura": "de pie, plano medio",
+   "animo": "muy feliz, sonrisa amplia",
+   "apertura": "seco",
+   "salida": "seco"
+  },
+  {
+   "t0": 22.43,
+   "t1": 30.1,
+   "quien": "placa",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "animada",
+   "bn": false,
+   "tipo_imagen": "placa",
+   "desc": "endcard animada: bosque desenfocado, sobre Tinicalm con parche sobre musgo; entran titulo dorado «Recupera tu silencio» (~23,0 s), lista Garantia de 30 dias / Compra 2 unidades y llevate la tercera gratis / Envio gratis (~25,0 s), boton «Pidelo en Floravance.com» (~26,4 s), pastilla «Haz clic en el boton de MAS INFORMACION» con mano que toca (~27,5 s)",
+   "apertura": "seco"
+  }
+ ],
+ "transiciones": [],
+ "cortes_falsos_scene": [
+  [
+   1.23,
+   4.57
+  ],
+  [
+   14.37,
+   18.2
+  ],
+  [
+   19.43,
+   21.27
+  ]
+ ],
+ "overlays": [
+  {
+   "t0": 0.0,
+   "t1": 4.78,
+   "tipo": "cartel",
+   "texto": null,
+   "nota": "R8: rótulo del plano (la verdad lo anotó como subtítulo «uno por plano»; sin voz = cartel)"
+  },
+  {
+   "t0": 4.78,
+   "t1": 7.97,
+   "tipo": "cartel",
+   "texto": null,
+   "nota": "R8: rótulo del plano (la verdad lo anotó como subtítulo «uno por plano»; sin voz = cartel)"
+  },
+  {
+   "t0": 7.97,
+   "t1": 11.13,
+   "tipo": "cartel",
+   "texto": null,
+   "nota": "R8: rótulo del plano (la verdad lo anotó como subtítulo «uno por plano»; sin voz = cartel)"
+  },
+  {
+   "t0": 11.13,
+   "t1": 14.3,
+   "tipo": "cartel",
+   "texto": null,
+   "nota": "R8: rótulo del plano (la verdad lo anotó como subtítulo «uno por plano»; sin voz = cartel)"
+  },
+  {
+   "t0": 14.3,
+   "t1": 18.33,
+   "tipo": "cartel",
+   "texto": null,
+   "nota": "R8: rótulo del plano (la verdad lo anotó como subtítulo «uno por plano»; sin voz = cartel)"
+  },
+  {
+   "t0": 18.33,
+   "t1": 22.43,
+   "tipo": "cartel",
+   "texto": null,
+   "nota": "R8: rótulo del plano (la verdad lo anotó como subtítulo «uno por plano»; sin voz = cartel)"
+  }
+ ],
+ "subtitulo": {
+  "hay": false,
+  "estilo": "poppins_bold_blanco_contorno_negro_sin_caja",
+  "color_caja": null,
+  "mayusculas": false,
+  "karaoke": false,
+  "y_centro": 0.24,
+  "altura_fija": false,
+  "nota": "R8 (sin voz real, 0 palabras distintas): los rótulos pasan a overlays cartel. Nota original: una frase completa por plano, estatica (sin palabra activa), 2-3 lineas centradas; y_centro varia por plano segun el espacio: 0-4,78 s 0,64 (3 lineas sobre el sobre); 4,78-7,97 0,40 (sobre la costura foto/anatomia); 7,97-18,33 0,24 (arriba de la cabeza); 18,33-22,43 0,69; sin subtitulo en el endcard. Textos: «Tiré a la basura todo lo que usaba para mi tinnitus», «Aplicación transdermica», «Actua directamente en el nervio auditivo», «¿Te imaginas todas tus noches en silencio?», «VOLVER A ESCUCHAR EL SILENCIO» (mayusculas), «Haz click en el botón de MÁS INFORMACIÓN y consigue el tuyo»"
+ },
+ "musica": null,
+ "estructura": {
+  "broll_hasta_s": 22.43,
+  "pct_persona_sola": 0.0
+ },
+ "no_determinado": [
+  "plano 0-4,78: si el medico habla (lipsync) o es voz en off: la boca se ve cerrada/neutra en casi todo el plano, se tomo como broll con VO",
+  "planos 14,3-22,43: si el hombre habla; sonrie sin mover la boca, se tomo VO",
+  "si la costura foto/anatomia del plano 4,78-7,97 (y~0,55) es una sola imagen animada (se tomo full)",
+  "musica y sonido: no se evaluaron"
+ ]
+}

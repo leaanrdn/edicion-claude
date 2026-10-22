@@ -1,0 +1,11 @@
+{
+  "fecha": "22-10",
+  "quien": "Leandro",
+  "cita": "SIEMPRE QUE ESTÉS POR EMPEZAR A EDITAR/HACER ACCIONES EN UNA RENOVADA ADVIERTEME CON QUE SISTEMA VAS A HACERLO(PLAYGROUND O VIGENTE). también estandariza la filosofía que te di para editar las renovadas que empezaste el 20/10/2026 a la tarde.",
+  "reglas_archivo": "reglas/SISTEMA-Y-PROTOCOLO.md",
+  "reglas_seccion": "## Sistema con que se trabaja: avisarlo SIEMPRE (22-10)",
+  "reglas_texto": "⛔⛔ (22-10, Leandro) Antes de EMPEZAR a editar o de hacer CUALQUIER acción sobre una renovada (lanzar un editor, armar ficha o plan, corregir, re-renderizar, entregar), el primer renglón a Leandro dice con qué sistema: «Sistema: VIGENTE» o «Sistema: PLAYGROUND». Tanda real = VIGENTE; pruebas/mejoras = PLAYGROUND. Si cambia a mitad de camino, se vuelve a avisar. La filosofía de edición de renovadas (recetas por video, plan de edición, lo dictado varía / lo no dictado va estándar) quedó estandarizada en `reglas/FILOSOFIA-EDICION-RENOVADAS.md`, que se abre al empezar cada renovada.",
+  "skills": ["renovacion", "edicion-aroll"],
+  "skill_texto": "(22-10, Leandro) Antes de editar/actuar sobre una renovada: primer renglón «Sistema: VIGENTE» o «Sistema: PLAYGROUND». Filosofía de edición estandarizada → `reglas/FILOSOFIA-EDICION-RENOVADAS.md` (abrir al empezar; incluye el `_PLAN-EDICION.md` de la tanda).",
+  "recordatorio": "(22-10) Antes de editar/actuar sobre una renovada: 1.er renglón «Sistema: VIGENTE» o «Sistema: PLAYGROUND». Filosofía estándar → `reglas/FILOSOFIA-EDICION-RENOVADAS.md` + `Downloads/<T>/_PLAN-EDICION.md` (Leandro 22-10)."
+}

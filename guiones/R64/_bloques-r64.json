@@ -1,0 +1,209 @@
+{
+  "notas": [
+    "Doc de bloques de **R64** (RENOVADA 1). Texto **verbatim** del `.docx` del cliente: lo único que se decidió acá es dónde se corta cada clip (techo físico 112 fonemas).",
+    "⚠ **Tres reglas de la casa quedan declaradas** en cada pieza —dosis, los 7 activos enumerados y «más de 5.000 personas»— por decisión de Leandro del 22-09. `qa_tanda` las deja pasar y las imprime en cada corrida.",
+    "**Las 7 piezas**, cada una con su referencia en el Drive. Dos de ellas (**c4** y **c7**) son **voz en off sobre b-roll**: no llevan avatar."
+  ],
+  "broll": [],
+  "creativos": {
+    "1": {
+      "titulo": "1 · de tinn1 — Otorrino a cámara + demo de sonido + noche",
+      "genero": "MALE",
+      "edad": 58,
+      "imagen": "Martin",
+      "prompt": "ugc, iphone shot. Otorrino latino 58 años, pelo canoso, guardapolvo blanco sobre camisa celeste, sentado en consultorio, sostiene un celular en la mano. Detrás, pizarra blanca near off-screen, discreta, con dibujo con marcador sobre anatomía del oído. Plano medio hasta la cintura, cámara a la altura del pecho. Mira a cámara. TEXTO SIEMPRE EN ESPAÑOL, sin reemplazar ninguna palabra por un sinónimo y sin comillas.",
+      "nota": "Referencia `tinn 1` (Dr. Martín). El **celular en la mano** es el prop del hook: es con lo que hace escuchar el pitido. La pizarra del oído va **nombrada y nada más** (`near off-screen, discreta`): medido con dos A/B, describirla la vuelve la protagonista del cuadro y el dibujo sale garabateado — en la referencia está clarita arriba, sin peso. ⚠ **No es una pieza de PIZARRA**: la lámina está fija en la pared y él no la toca ni la señala, así que sus bloques NO llevan `No escribe, solo señala.`",
+      "relleno": {
+        "HOOK 1/2": "Escuchalo bien, porque es exactamente eso lo que muchos oyen.",
+        "OFERTA 2/2": "Ahí abajo está el link, entrás y lo ves, nada más que eso.",
+        "HOOK 2/2": "Todos los días, sin excepción.",
+        "DOLOR 2/2": "Justo cuando querés dormir.",
+        "SEMILLA 1/3": "Es algo que casi no se explica en la consulta y sin embargo cambia todo lo que viene después, porque marca el camino.",
+        "SEMILLA 2/3": "Le sube el volumen solo.",
+        "SEMILLA 3/3": "Meses después cuesta bastante más que al principio.",
+        "PRODUCTO 1/5": "Ahí es donde arranca todo, en la sangre que llega y en la que deja de llegar a esa zona.",
+        "PRODUCTO 4/5": "Es un gesto de todos los días, a la mañana y a la noche, sin vueltas.",
+        "PRODUCTO 5/5": "Con tu profesional de confianza.",
+        "PRUEBA SOCIAL 1/2": "Volvieron a descansar.",
+        "PRUEBA SOCIAL 2/2": "Ya no lo están intentando, ya lo consiguieron, y eso es lo que más me llama la atención de todo esto.",
+        "OFERTA 1/2": "El botón de abajo."
+      }
+    },
+    "2": {
+      "titulo": "2 · de tinn4 — VSL \"esto es lo que pasaría\" (mecanismo activo por activo)",
+      "genero": "FEMALE",
+      "edad": 48,
+      "imagenes": [
+        [
+          "PipBordo",
+          "madre",
+          "ugc, iphone shot. Mujer latina 30 años, gorro quirúrgico bordó y ambo bordó, pelo oscuro recogido, de pie sobre fondo verde liso. Primer plano hasta el pecho, cámara a la altura de los ojos. Mira a cámara. no text."
+        ],
+        [
+          "PipReaccion",
+          "madre",
+          "ugc, iphone shot. Hombre 35 años, barba corta, gorro quirúrgico azul y ambo azul, sobre fondo verde liso, de pie, asombrado, mira hacia abajo, manos cruzadas. Primer plano, cámara a la altura de los ojos. no text."
+        ],
+        [
+          "Charla",
+          "madre",
+          "ugc, iphone shot. Mujer latina 48 años, anteojos, blazer rojo, de pie, sostiene un micrófono de mano, sobre fondo oscuro. Plano medio hasta la cintura, cámara a la altura del pecho. Mira a cámara. no text."
+        ]
+      ],
+      "mapa": {
+        "HOOK": 0,
+        "DOLOR 1/2": 2,
+        "DOLOR 2/2": 2,
+        "SEMILLA 1/2": 2,
+        "SEMILLA 2/2": 2,
+        "PRODUCTO COMO TRANSFORMACION ACTIVO POR ACTIVO 1/4": 2,
+        "PRODUCTO COMO TRANSFORMACION ACTIVO POR ACTIVO 2/4": 2,
+        "PRODUCTO COMO TRANSFORMACION ACTIVO POR ACTIVO 3/4": 2,
+        "PRODUCTO COMO TRANSFORMACION ACTIVO POR ACTIVO 4/4": 2,
+        "PRUEBA SOCIAL 1/2": 2,
+        "PRUEBA SOCIAL 2/2": 2,
+        "OFERTA 1/2": 2,
+        "OFERTA 2/2": 2
+      },
+      "multi_avatar": true,
+      "nota": "Referencia `tinn 4`, con **TRES avatares**. La **mujer del blazer rojo** dice los 13 bloques del guión: es la VSL. El **HOOK lo dice la mujer de ambo bordó**, el PIP de croma de la esquina inferior izquierda que sólo aparece al inicio — va compuesta encima (`/croma-pip`) pero **es un bloque del guión**, no un overlay mudo. El **hombre de gorro azul** (esquina inferior derecha, toda la pieza) sí es overlay. Los dos van sobre **fondo verde** porque se recortan. ⛔ **El hombre es la EXCEPCIÓN a la regla**: NO habla, **reacciona** durante todo el video — es avatar igual porque hay que generarlo, pero su clip de Veo va **SIN LIPSYNC**, es una interpretación muda de escucha y asombro. ⚠ Falta definir qué dice la mujer de bordó en su overlay.",
+      "relleno": {
+        "HOOK": "Te lo cuento paso por paso, que es como se entiende mejor.",
+        "OFERTA 2/2": "Está justo ahí abajo, el mismo link de siempre, entrás y ya lo tenés, sin ninguna vuelta ni complicación.",
+        "DOLOR 1/2": "Y ninguna le movió nada.",
+        "DOLOR 2/2": "A la mañana está, a la noche está, y al otro día vuelve a estar igual que siempre.",
+        "SEMILLA 1/2": "Siguen mandando esa alarma sin parar.",
+        "SEMILLA 2/2": "Cada mes que pasa lo vuelve un poco más difícil de correr.",
+        "PRODUCTO COMO TRANSFORMACION ACTIVO POR ACTIVO 1/4": "Que venían recibiendo poca.",
+        "PRODUCTO COMO TRANSFORMACION ACTIVO POR ACTIVO 3/4": "Cada una cumple su papel adentro de la fórmula.",
+        "PRODUCTO COMO TRANSFORMACION ACTIVO POR ACTIVO 4/4": "Sin perder nada en el camino hacia donde tiene que llegar.",
+        "PRUEBA SOCIAL 1/2": "Semana a semana se nota un poco más que la anterior.",
+        "PRUEBA SOCIAL 2/2": "Ya lo bajaron, listo."
+      },
+      "voces": {
+        "PipBordo": [
+          "FEMALE",
+          30
+        ],
+        "Charla": [
+          "FEMALE",
+          48
+        ]
+      }
+    },
+    "3": {
+      "titulo": "3 · de tinn5 — Checklist \"las señales definitivas\" (placas numeradas)",
+      "genero": "FEMALE",
+      "edad": 35,
+      "imagen": "Doctora3D",
+      "prompt": "3d pixar render. Doctora latina joven, pelo oscuro, anteojos, guardapolvo blanco, estetoscopio al cuello, de pie en farmacia con estantes de suplementos sin texto. Plano medio hasta la cintura, cámara a la altura del pecho. Mira a cámara. no text.",
+      "nota": "Referencia `tinn 5`. **Personaje 3D, no avatar filmado**: el prompt NO arranca con `ugc, iphone shot`. Después va en PIP sobre b-roll. El clip de Veo va en `perfect lipsync`.",
+      "relleno": {
+        "HOOK 1/2": "Son pocas y las vas a reconocer enseguida, por eso conviene escucharlas.",
+        "OFERTA 2/2": "Ahí abajo lo tenés, entrás y lo ves, es el mismo de siempre, no tiene ninguna vuelta ni hace falta buscar nada más.",
+        "HOOK 2/2": "Son señales chiquitas, fáciles de pasar por alto, y justamente por eso conviene escucharlas con atención desde el principio.",
+        "DOLOR PLACAS NUMERADAS 2/3": "Cosas de todos los días que antes no te molestaban nada.",
+        "DOLOR PLACAS NUMERADAS 3/3": "Ese siseo de fondo que aparece justo cuando se apaga todo lo demás.",
+        "SEMILLA 1/2": "Es siempre la misma causa avisando de distintas maneras.",
+        "SEMILLA 2/2": "Y después cuesta bastante más.",
+        "PRODUCTO 2/3": "Para que esa zona vuelva a recibir lo que necesita.",
+        "PRODUCTO 3/3": "Abajo de la lengua.",
+        "PRUEBA SOCIAL 2/2": "Dejaron de estar pendientes de eso a cada rato, y esa es la diferencia más grande que cuentan todas ellas."
+      }
+    },
+    "4": {
+      "titulo": "4 · de tinn6 — Timeline \"esto le pasa en 3 semanas\" (mañana + placas Semana 1/2/3)",
+      "generacion": "silencio",
+      "genero": "FEMALE",
+      "edad": 48,
+      "imagen": "SinAvatar",
+      "prompt": "",
+      "nota": "⛔ Referencia `tinn 6`: **montaje de VFX con voz en off, nadie habla a cámara**. No lleva prompt de avatar. Los bloques son el texto de la VO: hay que mapear cada uno a su plano. Pipeline `/ugc-broll-ad`."
+    },
+    "5": {
+      "titulo": "5 · de tinn2 — Testimonio 1ª persona + cuenta regresiva (avatar, ya en el resultado)",
+      "generacion": "silencio",
+      "genero": "FEMALE",
+      "edad": 50,
+      "imagenes": [
+        [
+          "Otorrino",
+          "madre",
+          "ugc, iphone shot. Otorrino latino 58 años, canoso, anteojos, guardapolvo blanco, corbata azul, de pie en consultorio, sostiene bandeja metálica tapada con paño celeste. Detrás, lámina near off-screen, discreta, con dibujo sobre anatomía del oído. Plano medio hasta el muslo, cámara a la altura del pecho. Mira a cámara. TEXTO SIEMPRE EN ESPAÑOL, sin reemplazar ninguna palabra por un sinónimo y sin comillas."
+        ],
+        [
+          "Cocina",
+          "madre",
+          "ugc, iphone shot. Mujer latina 50 años, pelo recogido, remera roja, de pie en una cocina, sostiene junto a su cara un frasco de gotero Mentra. Plano corto, cámara a la altura de los ojos. Mira a cámara. no text."
+        ]
+      ],
+      "mapa": {
+        "HOOK 1/2": 0,
+        "HOOK 2/2": 1,
+        "DOLOR 1/2": 1,
+        "DOLOR 2/2": 1,
+        "SEMILLA 1/2": 1,
+        "SEMILLA 2/2": 1,
+        "PRODUCTO 1/3": 1,
+        "PRODUCTO 2/3": 1,
+        "PRODUCTO 3/3": 1,
+        "PRUEBA SOCIAL": 1,
+        "OFERTA": 1
+      },
+      "multi_avatar": true,
+      "nota": "Referencia `tinn 2`, con **DOS avatares** y el hook repartido entre los dos. El **otorrino dice la cuenta regresiva** —«Tres, dos, uno.»— y **destapa la bandeja para mostrar el gotero**: ese reveal es su clip, y la imagen madre es el opening frame con la bandeja **todavía tapada**. Desde el bloque 2 sigue la **mujer** con los 10 restantes. ⚠ El texto es el mismo del brief palabra por palabra: lo único que se forzó es **dónde corta**, porque el punto de corte acá no lo decide el ritmo sino el cambio de avatar.",
+      "relleno": {
+        "HOOK 1/2": "Acá está lo que quiero mostrarte, que es justamente de lo que vamos a hablar durante todo este video que estás viendo.",
+        "OFERTA": "Es el mismo link de siempre, ahí abajo, entrás y ya lo ves.",
+        "HOOK 2/2": "Eso me dijo, con esas palabras, y yo me lo creí durante muchísimo tiempo sin cuestionarlo.",
+        "DOLOR 1/2": "Noche tras noche, siempre lo mismo, sin parar.",
+        "DOLOR 2/2": "Me hice a la idea de que era para siempre y de que no valía la pena seguir buscando.",
+        "SEMILLA 1/2": "Todo el día.",
+        "SEMILLA 2/2": "Resignarme fue lo que más caro terminé pagando, porque perdí años enteros creyendo que no había nada.",
+        "PRODUCTO 1/3": "A la mañana y a la noche, todos los días.",
+        "PRODUCTO 2/3": "De ahí venía el ruido.",
+        "PRODUCTO 3/3": "De a poco, sin que me diera cuenta, fue pesando cada vez menos hasta que casi ni lo registraba."
+      },
+      "voces": {
+        "Otorrino": [
+          "MALE",
+          58
+        ],
+        "Cocina": [
+          "FEMALE",
+          50
+        ]
+      },
+      "accion": {
+        "HOOK 1/2": [
+          "uno",
+          "quita la tela de la bandeja y descubre el frasco de gotero Mentra"
+        ]
+      },
+      "selfie": [
+        "Cocina"
+      ]
+    },
+    "6": {
+      "titulo": "6 · de tinn3 — Testimonio de la pareja → producto + fórmula",
+      "generacion": "silencio",
+      "genero": "FEMALE",
+      "edad": 42,
+      "imagen": "Living",
+      "prompt": "ugc, iphone shot. Mujer latina 42 años, pelo largo oscuro suelto, blusa floreada, de pie en el living de su casa. Primer plano hasta los hombros, cámara a la altura de los ojos. Mira a cámara. no text.",
+      "nota": "Referencia `tinn 3`. Va en **PANTALLA DIVIDIDA**: su cara arriba y el b-roll abajo. El split es un paso de edición (`split_pantalla.py`), **después** de los subtítulos."
+    },
+    "7": {
+      "titulo": "7 · de tinn7 — Timeline \"esto le pasa en 3 semanas\" — eje \"la pastilla no llega\"",
+      "generacion": "silencio",
+      "genero": "FEMALE",
+      "edad": 48,
+      "imagen": "SinAvatar",
+      "prompt": "",
+      "nota": "⛔ Referencia `tinn 7`: **montaje de b-roll con voz en off, nadie habla a cámara**. No lleva prompt de avatar. Pipeline `/ugc-broll-ad`."
+    }
+  },
+  "notas_final": [
+    "**Lo que falta:** los prompts de **Veo** (el movimiento de cada clip) y el **b-roll** por bloque. Las piezas **c4** y **c7** además necesitan el mapeo plano a plano contra sus montajes."
+  ]
+}

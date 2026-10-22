@@ -1,0 +1,120 @@
+{
+  "md": "guiones/R38-VIERNES/mentra-r38-viernes-10.md",
+  "out": "C:/Users/user/Downloads/R38-VIERNES-guiones.pdf",
+  "titulo": "MENTRA LABS — R38 · VIERNES",
+  "subtitulo": "Público del día: <b>adultos de 35 a 44 años</b> — 4,7 % de las ventas, pero <i>«llegar a esta gente cuesta menos de la mitad que a los mayores»</i>. Es el <b>único día de exploración</b> de la semana: si no rinde, el día se reasigna a 55 o más. Avatares en pantalla de 35 a 42.<br/>Brief: <b>MENTRA_INFO_EDITOR_R31_v2.md · VIERNES 7</b>.<br/><b>TANDA COMPLETA: 10 de 10 editadas y publicadas</b> (41,5 a 64,6 s), con transición rápida en cada corte.",
+  "intro_titulo": "El molde del día: conservador, el arco de los winners",
+  "intro": "<b>Pedido explícito: más conservador en estructura, como los winners.</b> Así que las diez van al arco completo con el ADN medido del corpus, sin trucos formales: <b>un solo villano</b> —la sangre que le llega al oído— y <b>un solo héroe</b>, el Ginkgo; los demás activos no se explican; el síntoma nombrado llano; el producto en cuadro temprano pero sin presentarse; <b>CTA con la fórmula genérica de los winners</b>; y <b>cierre por identidad</b>: la frase que va antes del link nombra a quién le habla.<br/><br/><b>Cero dinámicas inventadas.</b> Las diez salen del vocabulario ya corrido en tandas anteriores — eso es lo conservador. Y <b>ningún bloque lleva instrucción de acción</b>: al motor le llega el texto, las expresiones y el acento, nada más. Lo que pasa durante el clip lo resuelve él.<br/><br/><b>El ángulo: «sos muy joven para esto».</b> La objeción de este público no es que no tenga solución — es que a su edad no debería pasarle. El avatar 8 del brief literalmente consultó y le dijeron que era muy joven. Por eso el hilo del día es <b>LA EDAD, DICHA Y DESARMADA</b>: cada pieza dice la edad en el cuerpo, la usa como la objeción y la desarma en el mismo bloque. Es un hilo de guión, no una coreografía.<br/><br/><b>Y la columna es nueva:</b> el pitido no es de viejos — aparece cuando el oído deja de recibir lo que necesita, a los 35-40 ya pasa, y justamente por eso se puede acompañar temprano. Llegar antes es la única ventaja que tiene este público. Las construcciones gastadas de las tandas anteriores («el riego», «se quedó corta de sangre», «célula con hambre») no se usan: cada pieza formula la causa con su propia imagen, testeada línea por línea contra las once tandas entregadas.",
+  "creativos": [
+    {
+      "n": 1,
+      "publico": "Hombre 35 · auriculares muchas horas por día",
+      "formato": "TALKING-HEAD · UNBOXING · escritorio de casa · LA ETIQUETA",
+      "dur": "~44 s",
+      "subs": "karaoke amarillo",
+      "hook": "Me llegó el gotero que pedí para el pitido."
+    },
+    {
+      "n": 2,
+      "publico": "Mujer 38 · lo nota recién cuando apaga la luz",
+      "formato": "TALKING-HEAD · demostrativo · dormitorio, el velador · SIMULACION",
+      "dur": "~42 s",
+      "subs": "estáticos",
+      "hook": "Apago la luz y aparece el pitido."
+    },
+    {
+      "n": 3,
+      "publico": "Otorrino 35 · el zumbido temprano existe y tiene causa",
+      "formato": "DUALCAST autoridad · consultorio con lámina · CUESTIONARIO — el molde de l1",
+      "dur": "~46 s",
+      "subs": "estáticos",
+      "hook": "¿A los treinta y cinco ya aparece el pitido?"
+    },
+    {
+      "n": 4,
+      "publico": "Hombre 40 · le quedó el pitido del covid",
+      "formato": "TALKING-HEAD · testimonial · living · CRONOLOGICA",
+      "dur": "~44 s",
+      "subs": "estáticos",
+      "hook": "Pensé que el pitido del covid se iba solo."
+    },
+    {
+      "n": 5,
+      "publico": "Mujer 36 · lo escucha al terminar de entrenar",
+      "formato": "TALKING-HEAD · demostrativo · living después del gimnasio · PRUEBA-EN-CASA",
+      "dur": "~44 s",
+      "subs": "karaoke amarillo",
+      "hook": "Termino de entrenar y el pitido sube."
+    },
+    {
+      "n": 6,
+      "publico": "Especialista en sueño 38 · el zumbido como causa de insomnio",
+      "formato": "DUALCAST autoridad · consultorio de sueño · TRAICION-AL-GREMIO",
+      "dur": "~46 s",
+      "subs": "estáticos",
+      "hook": "¿Qué no se dice en tu rubro sobre el pitido?"
+    },
+    {
+      "n": 7,
+      "publico": "Hombre 38 · se duerme con ruido de fondo para taparlo",
+      "formato": "TALKING-HEAD · testimonial · dormitorio, el ventilador · PROHIBICION",
+      "dur": "~44 s",
+      "subs": "estáticos",
+      "hook": "Hace dos años que duermo con ruido de fondo."
+    },
+    {
+      "n": 8,
+      "publico": "Mujer 42 · consultó y le dijeron que era muy joven",
+      "formato": "TALKING-HEAD · UNBOXING · cocina · DESCARTE",
+      "dur": "~46 s",
+      "subs": "estáticos",
+      "hook": "Me dijeron que era muy joven para el pitido."
+    },
+    {
+      "n": 9,
+      "publico": "Hombre 37 · trabaja de noche y no descansa de día",
+      "formato": "TALKING-HEAD · demostrativo · dormitorio de día, el antifaz · LA CUENTA",
+      "dur": "~44 s",
+      "subs": "karaoke amarillo",
+      "hook": "Duermo de día y el pitido no descansa."
+    },
+    {
+      "n": 10,
+      "publico": "Mujer 40 · convive con el zumbido desde hace cinco años",
+      "formato": "TALKING-HEAD · living · texto en pantalla 1-5 · LISTICLE-SEÑALES — réplica del winner",
+      "dur": "~65 s",
+      "subs": "estáticos",
+      "hook": "Hay cinco cosas que hacés sin registrarlo."
+    }
+  ],
+  "notas": [
+    [
+      "Lo que se corrigió sobre la primera propuesta",
+      "La primera versión de la matriz tenía <b>siete piezas hablando en primera persona de lo suyo</b> — demasiado testimonio para una tanda sola. Quedó en <b>dos</b>, y el resto se repartió como lo reparte el corpus de winners: <b>2 unboxings, 2 autoridades, 3 demostrativos y 1 faceless</b>.<br/><br/><b>Los dos unboxings tienen un motivo distinto para haber comprado</b>, si no serían la misma pieza: el del 1 lo pidió por las horas de auriculares y <b>lee la etiqueta</b> buscando qué hay para el oído; la del 8 lo pidió justamente porque le dijeron que era muy joven, y antes de abrirlo <b>descarta en cámara</b> las tres explicaciones que le habían dado.<br/><br/>Y salió la pizarra, que estaba en la primera versión. Como el control de variedad exige tres bases y la pizarra cuenta como faceless, la reemplaza <b>el otro faceless del corpus</b>: voz en off sobre b-roll, la escuela más barata de producir y la que la cuenta menos usa."
+    ],
+    [
+      "El 10 pasó a ser la réplica del winner de las 5 cosas",
+      "<b>Cambio pedido sobre la marcha:</b> el 10 dejó de ser el faceless con voz en off y pasó a replicar <b>`r6m-c4_tele50`</b> — el listicle de las cinco señales, <b>la mejor retención relativa de la cuenta (14,74 %)</b> y el ad del que el cliente dijo <i>«es terrible cómo sirven las cinco señales»</i>.<br/><br/><b>Se calca la estructura, el orden y los cinco beats</b>; cambia la superficie del hook y del cuerpo lo justo para que no se lea como el mismo creativo. Lo único que gira de verdad es el quinto: en el original es <i>«lo justificás con que es la edad»</i> y acá es <b><i>«te decís que sos demasiado joven»</i></b> — el ángulo del día, dado vuelta. Van <b>diez bloques y ~65 s</b>, como el winner: el largo no es el problema, la lista retiene.<br/><br/>⚠ <b>Con esto la tanda queda con dos bases</b> (ocho talking-head y dos dualcast) en vez de tres, porque los otros nueve ya estaban generados y ninguno podía tomar la tercera. Es una excepción consciente: las <b>diez dinámicas siguen siendo distintas</b>, que es el eje que de verdad separa un creativo de otro."
+    ],
+    [
+      "Los CTA son los genéricos de los winners",
+      "<b>No se inventa un cierre por pieza.</b> La fórmula sale de los transcripts del corpus: <i>«Tenés el link abajo del vídeo…»</i> (18-7), <i>«Tenés el link abajo con 60 días de garantía»</i> (22-7), <i>«Te dejo el link»</i> (1-8). Las diez cierran con esa construcción y <b>como mucho un dato de oferta</b> — nunca la enumeración de plan, envío, garantía y link.<br/><br/><b>Lo que sí cambia en cada pieza es la frase de identidad que va antes</b>, la que nombra a quién le habla: <i>«si a vos te despacharon con que sos joven…»</i>, <i>«si vos también dormís tapando el ruido…»</i>. Ahí está la variedad; la fórmula del link es la que los winners repiten sin desgastarse.<br/><br/>El control de repetición quedó ajustado en consecuencia: el CTA genérico es un dato de marca, igual que la dosis, y no cuenta como frase calcada. Sin ese ajuste la tanda marcaba siete repeticiones que eran solo el cierre."
+    ],
+    [
+      "Los diez hooks llevan el ángulo entero, no la escena",
+      "<b>Un hook con problema y sin salida es una postal.</b> Los diez ahora traen las tres patas: el <b>síntoma</b> nombrado (que se entienda de qué se habla), la <b>situación</b> concreta (cuándo pasa, hace cuánto, qué te impide) y la <b>salida</b> — el giro que hace que exista algo para hacer.<br/><br/>La salida <b>no es vender</b>: el producto sigue sin presentarse. Es el <i>«hasta que entendí que no era el oído gastado»</i> del 2, el <i>«a esto tuve que ir a buscarlo»</i> del 4, el <i>«y taparlo no lo apaga»</i> del 7, el <i>«el sexto no va a ser igual»</i> del 10. En el 3, el giro <b>es</b> el ángulo del día: <i>«llegan sin dormir, y a esta edad es cuando mejor responde»</i>.<br/><br/>Queda como control automático: el QA de la tanda ahora <b>rechaza</b> un hook al que le falte cualquiera de las tres. Contra los hooks anteriores de esta misma tanda, salta en ocho de ocho."
+    ],
+    [
+      "Los dos dualcast usan el molde más vendedor, con voces cruzadas",
+      "El <b>3</b> y el <b>6</b> son la fórmula de l1 —dualcast con autoridad y lámina detrás, el winner de mayor retención de la cuenta— pero uno es otorrino y la otra es especialista en sueño, para que no se lean como la misma pieza. El otorrino explica <b>por qué aparece tan temprano</b>; la especialista <b>delata a su propio rubro</b>: <i>«damos pastillas para dormir y casi nunca miramos el oído»</i>.<br/><br/><b>Y la voz en off no pregunta en todos los bloques.</b> Cada uno lleva <b>cinco preguntas y dos tiradas del profesional solo</b> —donde elabora lo que viene diciendo, no donde haría falta una pregunta nueva—, que es la cadencia del winner: una pregunta por bloque suena a formulario, no a charla.<br/><br/>Las dos voces van cruzadas de género —el otorrino responde a una voz femenina, la especialista a una masculina—, que es regla dura: el motor da timbres casi idénticos dentro del mismo género y las dos voces se leerían como una sola persona haciendo dos.<br/><br/>⚠ <b>La lámina del 3 y el póster del 6 llevan QA de texto antes de generar los clips.</b> El mismo motor escribió «INTERNAL HATRED» en la lámina del winner l1 y «THE INNER'L EAR» en la nuestra de R36."
+    ],
+    [
+      "Cómo quedó editada",
+      "<b>Las diez van a-roll puro con transición rápida en CADA corte</b> (slideleft/slideright alternados, 0,15 s): seis uniones por pieza, nueve en el 10. No quedó un solo corte seco. Son ~8 transiciones por minuto y ocupan el 2 % del video — dentro de la norma medida para talking-head, donde la competencia va por debajo de 9 cortes/min.<br/><br/><b>Solo entraron dos b-roll en toda la tanda</b>, porque el banco está seco: las manos que sacan el frasco de la caja (en el 1, sobre la palabra «frasco») y la cóclea con los capilares encendidos (en el 2, justo en «con poca sangre»). <b>El tercero se descartó</b>: era el frasco apoyado en la mesada, cámara fija y etiqueta en foco… diciendo <i>«SERUMENTO ALMINESANT CIGNE»</i> y <i>«MENTRA LNOS»</i>. En un plano quieto y nítido eso se lee.<br/><br/><b>Subtítulos:</b> karaoke amarillo en el 1, el 5 y el 9; estáticos en el resto. <b>El 10 lleva además los números 1 a 5 en pantalla</b>, estáticos, arriba a la izquierda, solo durante los cinco bloques de la lista."
+    ],
+    [
+      "QA — y las tres cosas que quedaron marcadas",
+      "<b>Los controles pasan</b>: cero dispersión de ritmo, cero frases repetidas contra las once tandas entregadas, 73 bloques sincronizados y 15 prompts de imagen en regla. El único gate en rojo es el de <b>bases</b>, por la excepción consciente del 10.<br/><br/><b>1 · El avatar del 10 aparenta 55-60 y el prompt pedía 40.</b> El bloque dice «tengo cuarenta» y el ángulo del día es «sos muy joven para esto», así que la imagen contradice a la pieza en su punto más sensible. Es la única de las diez con ese problema: regenerar imagen y clips es una decisión abierta.<br/><br/><b>2 · El 1 y el 2 llevan copy previo a las correcciones</b> — se generaron mientras se corregían los hooks y los CTA. El cierre del 1 dice «tocá el link» y el 2 tiene el hook sin salida y «mirá el link». Tres clips para regenerar si se quiere.<br/><br/><b>3 · El póster del 6 salió en inglés</b> («Sleep Stage / Time (minutes)»). El prompt pedía rótulos ilegibles y el motor los escribió igual — tercer caso del mismo error. Ya quedó corregido en el spec y con control automático para que no vuelva a pasar."
+    ]
+  ]
+}

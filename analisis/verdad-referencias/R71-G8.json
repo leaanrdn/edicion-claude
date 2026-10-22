@@ -1,0 +1,146 @@
+{
+ "ref": "R71-G8",
+ "dur_s": 24.87,
+ "auditado_hasta_s": null,
+ "planos": [
+  {
+   "t0": 0.0,
+   "t1": 2.4,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona",
+   "toma": "selfie",
+   "desc": "hombre sostiene a camara el sobre Tinicalm con un parche junto a la cara y lo acerca",
+   "mirada_a_camara": true,
+   "orientacion": "frente",
+   "postura": "sentado en la cama, selfie con brazo extendido, plano medio, dormitorio con TV y cortinas al fondo",
+   "animo": "serio, concentrado",
+   "apertura": "seco",
+   "salida": "seco"
+  },
+  {
+   "t0": 2.4,
+   "t1": 4.07,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona",
+   "toma": "selfie",
+   "desc": "el mismo hombre muestra un parche entre los dedos y lo lleva detras de la oreja",
+   "mirada_a_camara": true,
+   "orientacion": "frente",
+   "postura": "sentado en la cama, selfie con brazo extendido, plano medio, mismo dormitorio",
+   "animo": "serio, explicando",
+   "apertura": "seco",
+   "salida": "seco"
+  },
+  {
+   "t0": 4.07,
+   "t1": 7.23,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona",
+   "desc": "hombre acostado de noche con un parche detras de la oreja se frota la cara y los ojos con la mano",
+   "mirada_a_camara": false,
+   "orientacion": "no_mira_a_camara",
+   "postura": "acostado en la cama, close-up de cara, luz de noche muy baja",
+   "animo": "cansado, molesto, no puede dormir",
+   "apertura": "seco",
+   "salida": "seco"
+  },
+  {
+   "t0": 7.23,
+   "t1": 17.3,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "toma": "selfie",
+   "desc": "hombre habla a camara sosteniendo una taza de cafe",
+   "mirada_a_camara": true,
+   "orientacion": "frente",
+   "postura": "de pie, selfie con brazo extendido, plano medio, frente a cocina con alacenas de madera y ventana",
+   "animo": "feliz, relajado, conversando",
+   "apertura": "seco",
+   "salida": "seco"
+  },
+  {
+   "t0": 17.3,
+   "t1": 24.87,
+   "quien": "placa",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "animada",
+   "bn": false,
+   "tipo_imagen": "placa",
+   "desc": "endcard animada: bosque desenfocado, sobre Tinicalm con parche sobre musgo; entran titulo dorado «Recupera tu silencio» (~17,7 s), lista Garantia de 30 dias / Compra 2 unidades y llevate la tercera gratis / Envio gratis (~19,7-21,2 s), boton «Pidelo en Floravance.com» (~21,7 s), pastilla «Haz clic en el boton de MAS INFORMACION» con mano que toca (~22,7 s)",
+   "apertura": "seco"
+  }
+ ],
+ "transiciones": [],
+ "cortes_falsos_scene": [],
+ "overlays": [
+  {
+   "tipo": "cartel",
+   "texto": "Encontré el secreto para aliviar +5 años de tinnitus",
+   "t0": 0.0,
+   "t1": 7.1,
+   "caja": [
+    0.07,
+    0.19,
+    0.93,
+    0.28
+   ],
+   "estilo": "blanco regular con contorno negro, sin caja, 2 lineas, estatico, igual en los 3 planos"
+  },
+  {
+   "tipo": "cartel",
+   "texto": "DÍA 30",
+   "t0": 7.23,
+   "t1": 17.3,
+   "caja": [
+    0.33,
+    0.21,
+    0.67,
+    0.27
+   ],
+   "estilo": "blanco negrita grande con contorno negro, sin caja, arriba de la cabeza, estatico"
+  }
+ ],
+ "subtitulo": {
+  "hay": true,
+  "estilo": "caja_blanca_redondeada_texto_negro_regular",
+  "color_caja": "blanco",
+  "mayusculas": false,
+  "karaoke": false,
+  "y_centro": 0.78,
+  "altura_fija": true,
+  "nota": "solo desde 7,23 s (0-7,23 no hay subtitulo: ahi va el cartel superior); trozos de 1-2 lineas que transcriben la voz, a y~0,78 fija sobre la mano con la taza, fuera del endcard. Textos: «en las noches esos» · «pitidos se hacían más fuertes y no me dejaban dormir» · «30 días con esto y por fin descanso como no lo hacía en» · «años son los parches» · «Tinalm de floravance» · «te dejo abajo el botón más» · «información para que consigas los tuyos». Criterio: el texto parte la frase a mitad (empieza «en las noches esos»), es decir transcribe la voz por trozos; NO se escucho el audio"
+ },
+ "musica": null,
+ "estructura": {
+  "broll_hasta_s": 7.23,
+  "pct_persona_sola": 0.4
+ },
+ "no_determinado": [
+  "audio no escuchado: «Encontré el secreto para aliviar +5 años de tinnitus» se tomo como cartel (titulo estatico 7 s que cruza 3 planos, estilo distinto del subtitulo posterior); si la voz lo dice textual en 0-2,4 seria subtitulo largo",
+  "planos 0-4,07: si el hombre habla (lipsync) o es VO: boca cerrada/neutra, se tomo broll con VO; la frase del subtitulo del plano 7,23 empieza a mitad de oracion, o sea que la voz de la cama continua en la cocina",
+  "plano 4,07-7,23: si es selfie o filmado por otro (la mano y la cara llenan el cuadro); no se anoto toma",
+  "musica y sonido: no se evaluaron"
+ ]
+}

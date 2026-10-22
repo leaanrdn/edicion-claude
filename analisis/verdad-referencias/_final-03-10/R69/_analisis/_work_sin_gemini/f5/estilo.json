@@ -1,0 +1,93 @@
+{
+ "estilo": {
+  "estilo": "caja_color_por_palabra",
+  "color_caja": "amarillo",
+  "karaoke": true,
+  "mayusculas": false,
+  "origen": "subtitulo",
+  "n_muestras": 49,
+  "medidas": {
+   "caja_frac": 0.02,
+   "sat_frac": 0.145,
+   "sat_presente": 1.0,
+   "mov_x_sat": 0.203,
+   "color_consistente": true,
+   "hue_med": 63.7,
+   "hue_sd": 11.3,
+   "contorno_cerca_oscuro": 0.68,
+   "n_contorno": 34,
+   "prop_mayus": 0.002,
+   "color_sat": "amarillo",
+   "color_anillo": "naranja"
+  },
+  "seg": 0.3
+ },
+ "cuadros_ocr_estilo": 54,
+ "textos_placas": [
+  {
+   "t0": 56.83,
+   "t1": 59.768005,
+   "texto": "Recupera"
+  },
+  {
+   "t0": 56.83,
+   "t1": 59.768005,
+   "texto": "silencio"
+  },
+  {
+   "t0": 56.83,
+   "t1": 59.768005,
+   "texto": "Tinicalm"
+  },
+  {
+   "t0": 56.83,
+   "t1": 59.768005,
+   "texto": "Hazclicenelboton"
+  },
+  {
+   "t0": 56.83,
+   "t1": 59.768005,
+   "texto": "deMASINFORMACION"
+  },
+  {
+   "t0": 56.83,
+   "t1": 59.768005,
+   "texto": "Garantia de30 dias"
+  },
+  {
+   "t0": 56.83,
+   "t1": 59.768005,
+   "texto": "Compra2unidadesy"
+  },
+  {
+   "t0": 56.83,
+   "t1": 59.768005,
+   "texto": "llevatela tercera gratis"
+  },
+  {
+   "t0": 56.83,
+   "t1": 59.768005,
+   "texto": "Envio gratis"
+  },
+  {
+   "t0": 56.83,
+   "t1": 59.768005,
+   "texto": "PideloenFloravance.com"
+  },
+  {
+   "t0": 56.83,
+   "t1": 59.768005,
+   "texto": "byEoruvonee"
+  },
+  {
+   "t0": 56.83,
+   "t1": 59.768005,
+   "texto": "Hazclicen elboton"
+  },
+  {
+   "t0": 56.83,
+   "t1": 59.768005,
+   "texto": "Pideloen Floravance.com"
+  }
+ ]
+}

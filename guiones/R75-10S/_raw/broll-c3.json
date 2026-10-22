@@ -1,0 +1,195 @@
+[
+  {
+    "id": "c3-P01-MANOS-CAJA",
+    "titulo": "hook: POV manos levantando una caja del pallet",
+    "para": "c3 [HOOK]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "nanobanana": "ugc, iphone shot. POV: close-up manos de hombre argentino 45 años de pie levantando una caja de cartón de una pila en un depósito; no mira a cámara, sólo las manos. Portón abierto, luz de día. no text.",
+    "veo": "Handheld POV. The hands lift the cardboard box slightly from the stack and steady it. No dialogue.",
+    "nota": "t10 plano 1 · 0,0-2,4 s · pantalla completa · VIDEO. POV de manos y antebrazos con manga negra, depósito con camión al fondo (en la ref es de noche: acá se cuenta, el plano va de día). En edición: cartel del hook arriba (texto del cliente, estilo de la ref: blanco con contorno negro, sin caja, 0-5,2 s)."
+  },
+  {
+    "id": "c3-P02-MANOS-APOYADAS",
+    "titulo": "POV manos apoyadas sobre la caja ya cargada",
+    "para": "c3 [HOOK]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "nanobanana": "ugc, iphone shot. POV: close-up manos de hombre argentino 45 años de pie apoyadas sobre una caja de cartón en una pila; no mira a cámara, sólo las manos. Portón abierto, camión al fondo, luz de día. no text.",
+    "veo": "Handheld POV. The hands pat the top of the box twice, as if closing the day's last load. No dialogue.",
+    "nota": "t10 plano 2 · 2,4-5,3 s · pantalla completa · VIDEO. Mismo depósito que P01, otro encuadre (más bajo, manos abiertas sobre la caja). El cartel del hook sigue encima (0-5,2 s)."
+  },
+  {
+    "id": "c3-P03-PILA",
+    "titulo": "pallet con la pila de cajas del día",
+    "para": "c3 [HOOK]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "nanobanana": "ugc, iphone shot. Pallet alto de cajas de cartón apiladas envueltas en film transparente en un depósito de envíos, plano general de frente, sin personas; estantes y escritorio al fondo, portón abierto con luz de día. no text.",
+    "veo": "Static camera. The wrapped pallet stands still; dust floats in the daylight from the open door. No dialogue.",
+    "nota": "t10 plano 3 · 5,3-7,6 s · pantalla completa · VIDEO. Plano general del pallet, sin manos ni personas (la ref muestra la pila a la derecha, camión al fondo)."
+  },
+  {
+    "id": "c3-P04-MANOS-GESTO",
+    "titulo": "POV manos sosteniendo una caja y abriendo una mano",
+    "para": "c3 [DOLOR 1/2]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "nanobanana": "ugc, iphone shot. POV: close-up manos de hombre argentino 45 años de pie, una mano sostiene una caja y la otra se abre en gesto de 'somos muchos'; no mira a cámara, sólo manos. Depósito de día. no text.",
+    "veo": "Handheld POV. One hand holds the box while the other opens palm-up in a small gesture. No dialogue.",
+    "nota": "t10 plano 4 · 7,6-11,4 s · pantalla completa · VIDEO. En la ref el plano dura 7,6 s: acá van dos clips (P04 y P04b) para no pasar 4 s por clip."
+  },
+  {
+    "id": "c3-P04b-COMEDOR",
+    "titulo": "manos embalando una caja en la mesa del comedor",
+    "para": "c3 [DOLOR 1/2]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "nanobanana": "ugc, iphone shot. Close-up manos de hombre argentino 45 años sentado cerrando con cinta una caja de cartón sobre la mesa de un comedor; no mira a cámara, sólo las manos. Luz de día de ventana. no text.",
+    "veo": "Static camera. The hands pull packing tape across the top of the box and press it flat. No dialogue.",
+    "nota": "t10 plano 4 (2.ª mitad) · 11,4-15,2 s · pantalla completa · VIDEO. Cubre «esto era yo solo, embalando en el comedor de mi casa»; en la ref este tramo sigue siendo el depósito, acá se agrega el comedor porque nuestro guión lo dice. Mismo hombre (manos, manga negra)."
+  },
+  {
+    "id": "c3-P05-FRASCO-MANO",
+    "titulo": "mano sosteniendo el frasco de gotero Mentra en el depósito",
+    "para": "c3 [DOLOR 2/2]",
+    "org": "madre",
+    "estilo": "PRODUCT",
+    "nanobanana": "ugc, iphone shot. Close-up mano de hombre argentino 45 años sosteniendo un frasco de gotero Mentra, el frasco llena medio cuadro, de frente; no mira a cámara; depósito borroso atrás con pallets y portón abierto, luz de día.",
+    "veo": "Handheld POV. The hand holds the bottle steady and tilts it slightly toward the camera. No dialogue.",
+    "nota": "t10 plano 5 · 15,2-19,0 s · pantalla completa · VIDEO. En la ref la mano sostiene el pote TierraFertil con el depósito atrás; el frasco de gotero Mentra entra acá porque la ref muestra el producto (regla réplica 02-10). Sin «no text.» por el producto en cuadro."
+  },
+  {
+    "id": "c3-P05b-ETIQUETA",
+    "titulo": "manos pegando una etiqueta de envío en una caja de goteros",
+    "para": "c3 [DOLOR 2/2]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "nanobanana": "ugc, iphone shot. Close-up manos de hombre argentino 45 años de pie pegando una etiqueta de envío en una caja de cartón sobre un pallet; no mira a cámara, sólo las manos. Depósito, luz de día. no text.",
+    "veo": "Handheld POV. The hands smooth a shipping label onto the box and slide it toward the next one. No dialogue.",
+    "nota": "t10 plano 5 (2.ª mitad) · 19,0-22,9 s · pantalla completa · VIDEO. Cubre «la gente lo probó y le bajó el pitido» (más pedidos); en la ref el plano es un solo tramo de 7,7 s con el pote."
+  },
+  {
+    "id": "c3-P06-ARRIBA-OREJA",
+    "titulo": "split arriba: POV mano que se toca la oreja en el depósito",
+    "para": "c3 [DOLOR 2/2]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "nanobanana": "ugc, iphone shot. POV: close-up mano de hombre argentino 45 años de pie que se aprieta la oreja, cansado, no mira a cámara, sólo la mano y el antebrazo; pallets de cajas borrosos atrás, luz de día. no text.",
+    "veo": "Handheld POV. The hand presses behind the ear, rubs once, and drops. No dialogue.",
+    "nota": "t10 plano 6 · 22,9-26,9 s · pantalla dividida arriba-abajo (mitad de arriba) · VIDEO. En la ref arriba una mano desmenuza tierra seca en una maceta dentro del depósito y abajo un macro de tierra agrietada: acá arriba va la mano en la oreja y abajo P06-ABAJO. Va junto con P06-ABAJO, mismos tiempos."
+  },
+  {
+    "id": "c3-P06-ABAJO-SANGRE",
+    "titulo": "split abajo: render 3d del oído con poca sangre llegando",
+    "para": "c3 [DOLOR 2/2]",
+    "org": "madre",
+    "estilo": "3D DIGITAL",
+    "nanobanana": "Render 3d macro del oído interno, vasos capilares finos y casi vacíos, apenas un hilo de sangre rojo oscuro que llega, textura seca y tensa, fondo oscuro liso. Nadie más en cuadro. Sin texto.",
+    "veo": "Slow push-in. A thin thread of dark red blood barely moves through the narrow vessels, which stay tense and dry. No dialogue.",
+    "nota": "t10 plano 6 · 22,9-26,9 s · pantalla dividida arriba-abajo (mitad de abajo, macro) · VIDEO. En la ref abajo hay el macro de tierra agrietada; acá el 3D del oído con poca sangre. Costura: degradé (regla del split)."
+  },
+  {
+    "id": "c3-P06c-CEREBRO",
+    "titulo": "render 3d del cerebro con una zona naranja que se instala",
+    "para": "c3 [DOLOR + SEMILLA DE CONSECUENCIA]",
+    "org": "madre",
+    "estilo": "3D DIGITAL",
+    "nanobanana": "Render 3d de un cerebro humano de perfil con una zona naranja luminosa que crece y se fija en el área auditiva, fondo oscuro liso. Nadie más en cuadro. Sin texto.",
+    "veo": "Slow push-in. The orange zone pulses and widens slowly, locking into the auditory area. No dialogue.",
+    "nota": "t10 plano 6 (cola) · 26,9-29,9 s · pantalla completa · VIDEO. Cubre «se instala: el cerebro se acostumbra a escucharlo». La ref no tiene un clip propio en este tramo (sigue el macro de la tierra); se agrega para cubrir nuestro guión más largo."
+  },
+  {
+    "id": "c3-P07-GINKGO-CAJA",
+    "titulo": "POV manos con una caja de envío abierta y hojas de ginkgo",
+    "para": "c3 [DOLOR + SEMILLA DE CONSECUENCIA]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "nanobanana": "ugc, iphone shot. POV: close-up manos de hombre argentino de 45 años sosteniendo una caja de cartón abierta con hojas frescas de ginkgo biloba dentro; no mira a cámara, sólo las manos. Depósito de envíos, luz de día. no text.",
+    "veo": "Handheld POV. The hands tilt the open box so the green ginkgo leaves catch the light. No dialogue.",
+    "nota": "t10 plano 7 · 29,9-31,9 s · pantalla completa · VIDEO. POV de manos con caja en el depósito, como la ref. Ginkgo nombrado: las hojas deben ser REALES (si no sale, usar clip real del banco `ingredientes/real/r20-ginkgo_*`)."
+  },
+  {
+    "id": "c3-P08-NEURONAS",
+    "titulo": "render 3d de neuronas que se calman con luz azul",
+    "para": "c3 [PRODUCTO]",
+    "org": "madre",
+    "estilo": "3D DIGITAL",
+    "nanobanana": "Render 3d de neuronas conectadas en el cerebro, la luz pasa de rojo agitado a azul suave y tranquilo, partículas lentas, fondo oscuro liso. Nadie más en cuadro. Sin texto.",
+    "veo": "Slow push-in. The neurons' light shifts from agitated red to a calm soft blue as the glowing particles slow down. No dialogue.",
+    "nota": "t10 plano 8 · 31,9-34,4 s · pantalla completa · VIDEO. Render 3d como el plano 8 de la ref (raíz con microorganismos); acá cubre «la melisa te baja la ansiedad y te ayuda a dormir». Se acelera a 1,07× si la acción no entra.",
+    "banco": "otros/varios/r66-c3_red-pulse-fades-to-blue.mp4",
+    "banco_desc": "Una representación 3D de un cerebro humano muestra una zona de inflamación roja que cambia gradualmente a púrpura y finalmente a un azul calmante.",
+    "banco_dur": 6.0
+  },
+  {
+    "id": "c3-P08b-SIETE",
+    "titulo": "render 3d de siete esferas de luz entrando a un capilar",
+    "para": "c3 [PRODUCTO]",
+    "org": "madre",
+    "estilo": "3D DIGITAL",
+    "nanobanana": "Render 3d de siete esferas de luz de distintos colores que entran una a una a un vaso capilar translúcido y lo iluminan por dentro, fondo oscuro liso. Nadie más en cuadro. Sin texto.",
+    "veo": "Slow push-in. Seven glowing spheres flow one by one into the translucent vessel, lighting it from inside. No dialogue.",
+    "nota": "t10 plano 8 (2.ª parte) · 34,4-36,8 s · pantalla completa · VIDEO. Cubre «B6, B9, B12, vitamina C y selenio completan los siete» sin enumerar los activos en imagen."
+  },
+  {
+    "id": "c3-P09-SUBLINGUAL",
+    "titulo": "3D sublingual: las gotas se absorben debajo de la lengua",
+    "para": "c3 [PRODUCTO + PRUEBA SOCIAL]",
+    "org": "madre",
+    "estilo": "3D DIGITAL",
+    "nanobanana": "Render 3d de dos gotas rosas que caen sobre el tejido bajo la lengua y se absorben hacia los vasos finos, corte anatómico, fondo oscuro liso. Nadie más en cuadro. Sin texto.",
+    "veo": "Slow push-in. Two pink drops land on the tissue under the tongue and sink into the tiny vessels. No dialogue.",
+    "nota": "t10 plano 9 · 36,8-38,7 s · pantalla completa · VIDEO. o DEL BANCO sublingual/ (p. ej. the_drops_absorb_und_*). La ref es POV con la caja; «debajo de la lengua» pide el 3D sublingual (la pipeta nunca va a la boca)."
+  },
+  {
+    "id": "c3-P10-ARGENTINA",
+    "titulo": "render 3d del mapa de Argentina con miles de puntos de luz",
+    "para": "c3 [PRODUCTO + PRUEBA SOCIAL]",
+    "org": "madre",
+    "estilo": "3D DIGITAL",
+    "nanobanana": "Render 3d del mapa de Argentina hecho de miles de puntos de luz cálidos que se encienden desde varias ciudades, fondo oscuro liso. Nadie más en cuadro. Sin texto.",
+    "veo": "Slow push-in. Thousands of warm points of light switch on across the map one after another. No dialogue.",
+    "nota": "t10 plano 10 · 38,7-40,9 s · pantalla completa · VIDEO. Render 3d como el plano 10 de la ref (planta con líquido negro); cubre «más de 5.000 personas en Argentina». Sin número escrito en imagen."
+  },
+  {
+    "id": "c3-P11-PILA-MANANA",
+    "titulo": "POV manos acomodando una caja sobre la pila de mañana",
+    "para": "c3 [OFERTA 1/2]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "nanobanana": "ugc, iphone shot. POV: close-up manos de hombre argentino 45 años de pie apoyando una caja arriba de una pila de cajas en un depósito; no mira a cámara, sólo las manos. Luz de día, portón abierto. no text.",
+    "veo": "Handheld POV. The hands set the box on top of the stack and press it into place. No dialogue.",
+    "nota": "t10 plano 11 · 40,9-43,5 s · pantalla completa · VIDEO. La ref dura 7,3 s en un solo POV; acá tres clips (P11, P11c, P11b) para cubrir el guión sin pasar 4 s por clip."
+  },
+  {
+    "id": "c3-P11c-ESPERANDO",
+    "titulo": "manos que golpean los dedos sobre una caja esperando",
+    "para": "c3 [OFERTA 1/2]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "nanobanana": "ugc, iphone shot. Close-up manos de hombre argentino 45 años apoyadas en una caja de cartón, los dedos golpean la tapa con impaciencia; no mira a cámara, sólo las manos. Depósito de envíos, luz de día. no text.",
+    "veo": "Static camera. The fingers tap on the box lid slowly, restless, then stop. No dialogue.",
+    "nota": "t10 plano 11 (parte) · 43,5-46,0 s · pantalla completa · VIDEO. Cubre «si seguís esperando que se vaya solo, mañana te levantás con el mismo pitido»; plano agregado, la ref no lo tiene."
+  },
+  {
+    "id": "c3-P11b-DOS-FRASCOS",
+    "titulo": "POV manos con una caja de envío y dos frascos de gotero Mentra",
+    "para": "c3 [OFERTA 2/2]",
+    "org": "madre",
+    "estilo": "PRODUCT",
+    "nanobanana": "ugc, iphone shot. POV: close-up manos de hombre argentino 45 años sosteniendo una caja de cartón abierta con dos frascos de gotero Mentra iguales adentro, los frascos llenan medio cuadro; no mira a cámara. Depósito, luz de día.",
+    "veo": "Handheld POV. The hands hold the open box steady so the two bottles stay in view. No dialogue.",
+    "nota": "t10 plano 11 (cola) · 46,0-48,2 s · pantalla completa · VIDEO. Cubre «dos por uno con envío gratis». Sin «no text.» por el producto en cuadro. En edición: cartel «2x1» sólo si la ref lo tiene (no lo tiene)."
+  },
+  {
+    "id": "c3-P12-DEVUELVO",
+    "titulo": "POV manos que entregan la caja cerrada",
+    "para": "c3 [OFERTA 2/2]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "nanobanana": "ugc, iphone shot. POV: close-up manos de hombre argentino 45 años de pie ofreciendo hacia cámara una caja cerrada, una mano la sostiene y la otra señala; no mira a cámara, sólo manos. Depósito, luz de día. no text.",
+    "veo": "Handheld POV. The hands extend the closed box toward the camera, then one hand makes a small reassuring gesture. No dialogue.",
+    "nota": "t10 plano 12 · 48,2-50,7 s · pantalla completa · VIDEO. Último plano de la ref (no hay endcard en t10): cubre «te vamos a devolver todo el dinero, sin excusas». Un clip ≤ 2,6 s; si la VO sigue después, queda este plano o una placa Mentra reciclada declarada."
+  }
+]

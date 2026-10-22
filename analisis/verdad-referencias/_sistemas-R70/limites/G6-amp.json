@@ -1,0 +1,157 @@
+{
+ "video": "C:/Users/user/Downloads/R70/_referencias/G6.mp4",
+ "segundos": 4.6,
+ "limites": [
+  {
+   "t": 0.167,
+   "tipo": "parcial",
+   "confianza": 0.5,
+   "puntos": 2.0,
+   "fuentes": [
+    "gem6",
+    "imp"
+   ],
+   "senales": {
+    "imp": 13.44,
+    "gem3": 3.8,
+    "gem6": 3.58,
+    "gem10": 0.0,
+    "gem16": 0.0,
+    "ecr6": 0.04,
+    "par": 0.12,
+    "parfrac": 0.12,
+    "tn_s": 0.01,
+    "tn_a": 0.01
+   }
+  },
+  {
+   "t": 2.57,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 4.5,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ],
+   "senales": {
+    "imp": 83.48,
+    "gem3": 30.47,
+    "gem6": 26.16,
+    "gem10": 12.85,
+    "gem16": 11.85,
+    "ecr6": 0.38,
+    "par": 0.84,
+    "parfrac": 0.84,
+    "tn_s": 0.98,
+    "tn_a": 0.94
+   }
+  },
+  {
+   "t": 5.73,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 4.5,
+   "fuentes": [
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ],
+   "senales": {
+    "imp": 101.24,
+    "gem3": 27.04,
+    "gem6": 23.34,
+    "gem10": 20.59,
+    "gem16": 16.94,
+    "ecr6": 0.47,
+    "par": 0.83,
+    "parfrac": 0.83,
+    "tn_s": 0.99,
+    "tn_a": 0.95
+   }
+  },
+  {
+   "t": 9.17,
+   "tipo": "seco",
+   "confianza": 1.0,
+   "puntos": 5.5,
+   "fuentes": [
+    "ecr6",
+    "gem10",
+    "gem16",
+    "gem3",
+    "gem6",
+    "imp",
+    "par",
+    "tn_s",
+    "tv"
+   ],
+   "senales": {
+    "imp": 99.5,
+    "gem3": 27.37,
+    "gem6": 26.36,
+    "gem10": 24.8,
+    "gem16": 23.78,
+    "ecr6": 0.6,
+    "par": 0.84,
+    "parfrac": 0.84,
+    "tn_s": 0.99,
+    "tn_a": 0.93
+   }
+  },
+  {
+   "t": 9.867,
+   "tipo": "parcial",
+   "confianza": 0.25,
+   "puntos": 1.0,
+   "fuentes": [
+    "imp"
+   ],
+   "senales": {
+    "imp": 18.32,
+    "gem3": 2.64,
+    "gem6": 2.27,
+    "gem10": 2.61,
+    "gem16": 2.7,
+    "ecr6": 0.13,
+    "par": 0.2,
+    "parfrac": 0.2,
+    "tn_s": 0.0,
+    "tn_a": 0.0
+   }
+  },
+  {
+   "t": 13.33,
+   "tipo": "parcial",
+   "confianza": 0.62,
+   "puntos": 2.5,
+   "fuentes": [
+    "gem16",
+    "imp",
+    "tv"
+   ],
+   "senales": {
+    "imp": 29.71,
+    "gem3": 2.33,
+    "gem6": 2.28,
+    "gem10": 2.47,
+    "gem16": 3.28,
+    "ecr6": 0.05,
+    "par": 0.38,
+    "parfrac": 0.38,
+    "tn_s": 0.0,
+    "tn_a": 0.01
+   }
+  }
+ ]
+}

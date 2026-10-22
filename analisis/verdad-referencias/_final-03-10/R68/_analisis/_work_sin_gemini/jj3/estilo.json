@@ -1,0 +1,98 @@
+{
+ "estilo": {
+  "estilo": "mayus_caja_color_por_palabra",
+  "color_caja": "naranja",
+  "karaoke": true,
+  "mayusculas": true,
+  "origen": "subtitulo",
+  "n_muestras": 47,
+  "medidas": {
+   "caja_frac": 0.06,
+   "sat_frac": 0.084,
+   "sat_presente": 0.91,
+   "mov_x_sat": 0.21,
+   "color_consistente": true,
+   "hue_med": 27.5,
+   "hue_sd": 2.5,
+   "contorno_cerca_oscuro": 0.57,
+   "n_contorno": 29,
+   "prop_mayus": 0.98,
+   "color_sat": "naranja",
+   "color_anillo": "naranja"
+  },
+  "seg": 0.5
+ },
+ "cuadros_ocr_estilo": 54,
+ "textos_placas": [
+  {
+   "t0": 143.87,
+   "t1": 144.589002,
+   "texto": "Recupera"
+  },
+  {
+   "t0": 143.87,
+   "t1": 144.589002,
+   "texto": "silencio"
+  },
+  {
+   "t0": 143.87,
+   "t1": 144.589002,
+   "texto": "Tinicalm"
+  },
+  {
+   "t0": 143.87,
+   "t1": 144.589002,
+   "texto": "Syorprgrce"
+  },
+  {
+   "t0": 143.87,
+   "t1": 144.589002,
+   "texto": "Y TOMAR LA DECISION"
+  },
+  {
+   "t0": 143.87,
+   "t1": 144.589002,
+   "texto": "CORRECTA"
+  },
+  {
+   "t0": 143.87,
+   "t1": 144.589002,
+   "texto": "Garantiade30 dias"
+  },
+  {
+   "t0": 143.87,
+   "t1": 144.589002,
+   "texto": "Compra2unidadesy"
+  },
+  {
+   "t0": 143.87,
+   "t1": 144.589002,
+   "texto": "llevatela terceragratis"
+  },
+  {
+   "t0": 143.87,
+   "t1": 144.589002,
+   "texto": "Envio gratis"
+  },
+  {
+   "t0": 143.87,
+   "t1": 144.589002,
+   "texto": "llorovante"
+  },
+  {
+   "t0": 143.87,
+   "t1": 144.589002,
+   "texto": "Garantia de30 dias"
+  },
+  {
+   "t0": 143.87,
+   "t1": 144.589002,
+   "texto": "llevatela tercera gratis"
+  },
+  {
+   "t0": 143.87,
+   "t1": 144.589002,
+   "texto": "Florav"
+  }
+ ]
+}

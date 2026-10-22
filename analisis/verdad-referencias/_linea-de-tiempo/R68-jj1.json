@@ -1,0 +1,524 @@
+{
+ "ref": "R68-jj1",
+ "eventos": [
+  {
+   "t": 0.0,
+   "tipo": "plano_entra",
+   "que": "B-ROLL split_h — close-up manos de persona con frasco de ginkgo frente a una taza",
+   "donde": "costura 58 %",
+   "t_fin": 1.63,
+   "orden": 1,
+   "guion": {
+    "palabra": "Jinkoviloba",
+    "dt": 0.0,
+    "idx_palabra": 0,
+    "frase": "Jinkoviloba en pastillas, terapia de sonido, audífonos, betaistina.",
+    "parte": "hook",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "terapia",
+    "dt": -0.07,
+    "idx_palabra": 3,
+    "frase": "Jinkoviloba en pastillas, terapia de sonido, audífonos, betaistina.",
+    "parte": "hook",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 1.63,
+   "tipo": "plano_entra",
+   "que": "B-ROLL split_h — hombre con auriculares frente a laptop con ondas, penumbra",
+   "donde": "costura 58 %",
+   "t_fin": 2.87,
+   "orden": 2,
+   "guion": {
+    "palabra": "terapia",
+    "dt": -0.07,
+    "idx_palabra": 3,
+    "frase": "Jinkoviloba en pastillas, terapia de sonido, audífonos, betaistina.",
+    "parte": "hook",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "audífonos",
+    "dt": -0.07,
+    "idx_palabra": 6,
+    "frase": "Jinkoviloba en pastillas, terapia de sonido, audífonos, betaistina.",
+    "parte": "hook",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 2.87,
+   "tipo": "plano_entra",
+   "que": "B-ROLL split_h — primer plano de hombre calvo colocandose un audifono",
+   "donde": "costura 58 %",
+   "t_fin": 3.87,
+   "orden": 3,
+   "guion": {
+    "palabra": "audífonos",
+    "dt": -0.07,
+    "idx_palabra": 6,
+    "frase": "Jinkoviloba en pastillas, terapia de sonido, audífonos, betaistina.",
+    "parte": "hook",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "betaistina",
+    "dt": 0.03,
+    "idx_palabra": 7,
+    "frase": "Jinkoviloba en pastillas, terapia de sonido, audífonos, betaistina.",
+    "parte": "hook",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 3.87,
+   "tipo": "insert_entra",
+   "que": "blister y caja de betahistina en manos; medica detras ampliada ~1,35x [apertura desenfoque]",
+   "donde": "x16-84 % y51-82 %",
+   "t_fin": 5.4,
+   "orden": 4,
+   "guion": {
+    "palabra": "betaistina",
+    "dt": 0.03,
+    "idx_palabra": 7,
+    "frase": "Jinkoviloba en pastillas, terapia de sonido, audífonos, betaistina.",
+    "parte": "hook",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "visto",
+    "dt": 0.14,
+    "idx_palabra": 9,
+    "frase": "He visto a pacientes probar todos.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 5.4,
+   "tipo": "insert_sale",
+   "que": "blister y caja de betahistina en manos; medica detras ampliada ~1,35x [salida seco]",
+   "donde": "x16-84 % y51-82 %",
+   "orden": 5,
+   "guion": {
+    "palabra": "visto",
+    "dt": 0.14,
+    "idx_palabra": 9,
+    "frase": "He visto a pacientes probar todos.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 5.4,
+   "tipo": "plano_entra",
+   "que": "A-ROLL full — medica sola, lapicera en mano",
+   "donde": null,
+   "t_fin": 10.47,
+   "orden": 6,
+   "guion": {
+    "palabra": "visto",
+    "dt": 0.14,
+    "idx_palabra": 9,
+    "frase": "He visto a pacientes probar todos.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "Soy",
+    "dt": -0.07,
+    "idx_palabra": 24,
+    "frase": "Soy otorrinolaringóloga, 22 años tratando enfermedades del oído, y tengo que decirte por qué todo lo que has probado ha fallado.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 10.47,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — medica al microscopio, de perfil, anota",
+   "donde": null,
+   "t_fin": 14.7,
+   "orden": 7,
+   "guion": {
+    "palabra": "Soy",
+    "dt": -0.07,
+    "idx_palabra": 24,
+    "frase": "Soy otorrinolaringóloga, 22 años tratando enfermedades del oído, y tengo que decirte por qué todo lo que has probado ha fallado.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "y",
+    "dt": 0.08,
+    "idx_palabra": 32,
+    "frase": "Soy otorrinolaringóloga, 22 años tratando enfermedades del oído, y tengo que decirte por qué todo lo que has probado ha fallado.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 14.7,
+   "tipo": "plano_entra",
+   "que": "B-ROLL split_h — hombre con vaso y pastillas, cocina rustica sepia",
+   "donde": "costura 58 %",
+   "t_fin": 19.07,
+   "orden": 8,
+   "guion": {
+    "palabra": "y",
+    "dt": 0.08,
+    "idx_palabra": 32,
+    "frase": "Soy otorrinolaringóloga, 22 años tratando enfermedades del oído, y tengo que decirte por qué todo lo que has probado ha fallado.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "cuatro",
+    "dt": 0.11,
+    "idx_palabra": 48,
+    "frase": "Déjame repasar las cuatro soluciones que veo a pacientes probar una y otra vez.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 19.07,
+   "tipo": "plano_entra",
+   "que": "B-ROLL split_h — la medica atendiendo a un paciente de espaldas",
+   "donde": "costura 58 %",
+   "t_fin": 24.1,
+   "orden": 9,
+   "guion": {
+    "palabra": "cuatro",
+    "dt": 0.11,
+    "idx_palabra": 48,
+    "frase": "Déjame repasar las cuatro soluciones que veo a pacientes probar una y otra vez.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "funciona",
+    "dt": 0.06,
+    "idx_palabra": 63,
+    "frase": "¿Y por qué ninguna funciona?",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 24.1,
+   "tipo": "plano_entra",
+   "que": "A-ROLL full — medica sola",
+   "donde": null,
+   "t_fin": 26.9,
+   "orden": 10,
+   "guion": {
+    "palabra": "funciona",
+    "dt": 0.06,
+    "idx_palabra": 63,
+    "frase": "¿Y por qué ninguna funciona?",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "uno",
+    "dt": 0.16,
+    "idx_palabra": 67,
+    "frase": "Solución fallida número uno.",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 26.9,
+   "tipo": "plano_entra",
+   "que": "B-ROLL split_h — close-up manos de persona volcando pastillas de ginkgo",
+   "donde": "costura 58 %",
+   "t_fin": 29.4,
+   "orden": 11,
+   "guion": {
+    "palabra": "uno",
+    "dt": 0.16,
+    "idx_palabra": 67,
+    "frase": "Solución fallida número uno.",
+    "parte": "cuerpo",
+    "en_silencio": true
+   },
+   "guion_fin": {
+    "palabra": "Es",
+    "dt": 0.7,
+    "idx_palabra": 71,
+    "frase": "Es lo primero que cualquier médico te recomienda.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 29.4,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — medico mayor con estetoscopio, manos entrelazadas",
+   "donde": null,
+   "t_fin": 31.33,
+   "orden": 12,
+   "guion": {
+    "palabra": "Es",
+    "dt": 0.7,
+    "idx_palabra": 71,
+    "frase": "Es lo primero que cualquier médico te recomienda.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "recomienda",
+    "dt": 0.61,
+    "idx_palabra": 78,
+    "frase": "Es lo primero que cualquier médico te recomienda.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 31.33,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — close-up manos de persona tecleando, cenital",
+   "donde": null,
+   "t_fin": 33.43,
+   "orden": 13,
+   "guion": {
+    "palabra": "recomienda",
+    "dt": 0.61,
+    "idx_palabra": 78,
+    "frase": "Es lo primero que cualquier médico te recomienda.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "foro",
+    "dt": 0.17,
+    "idx_palabra": 83,
+    "frase": "Cualquier página web, cualquier foro de tinitus, toma Jinko.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 33.43,
+   "tipo": "plano_entra",
+   "que": "A-ROLL full — medica sola",
+   "donde": null,
+   "t_fin": 37.7,
+   "orden": 14,
+   "guion": {
+    "palabra": "foro",
+    "dt": 0.17,
+    "idx_palabra": 83,
+    "frase": "Cualquier página web, cualquier foro de tinitus, toma Jinko.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "religiosamente",
+    "dt": 0.46,
+    "idx_palabra": 93,
+    "frase": "He visto a pacientes tomarlo religiosamente durante 6, 8, 12 meses.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 37.7,
+   "tipo": "plano_entra",
+   "que": "B-ROLL split_h — hombre de saco oscuro toma una pastilla; casi B/N; linea negra fina en la costura",
+   "donde": "costura 58 %",
+   "t_fin": 40.93,
+   "orden": 15,
+   "guion": {
+    "palabra": "religiosamente",
+    "dt": 0.46,
+    "idx_palabra": 93,
+    "frase": "He visto a pacientes tomarlo religiosamente durante 6, 8, 12 meses.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "Su",
+    "dt": 0.05,
+    "idx_palabra": 99,
+    "frase": "Su tinitus sigue exactamente igual.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 40.93,
+   "tipo": "plano_entra",
+   "que": "B-ROLL split_h — 3D hombre con mano en la oreja, oido iluminado, fondo celeste",
+   "donde": "costura 58 %",
+   "t_fin": 44.8,
+   "orden": 16,
+   "guion": {
+    "palabra": "Su",
+    "dt": 0.05,
+    "idx_palabra": 99,
+    "frase": "Su tinitus sigue exactamente igual.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "falla",
+    "dt": 0.04,
+    "idx_palabra": 108,
+    "frase": "Aquí está por qué falla.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 44.8,
+   "tipo": "plano_entra",
+   "que": "B-ROLL split_h — 3D globulos rojos con particulas doradas",
+   "donde": "costura 58 %",
+   "t_fin": 49.2,
+   "orden": 17,
+   "guion": {
+    "palabra": "falla",
+    "dt": 0.04,
+    "idx_palabra": 108,
+    "frase": "Aquí está por qué falla.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "Pero",
+    "dt": -0.18,
+    "idx_palabra": 118,
+    "frase": "Pero tu nervio auditivo no es un problema de circulación lejana, es un problema de absorción.",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 49.2,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — 3D celula ciliada con descargas electricas",
+   "donde": null,
+   "t_fin": 53.13,
+   "orden": 18,
+   "guion": {
+    "palabra": "Pero",
+    "dt": -0.18,
+    "idx_palabra": 118,
+    "frase": "Pero tu nervio auditivo no es un problema de circulación lejana, es un problema de absorción.",
+    "parte": "cuerpo",
+    "en_silencio": true
+   },
+   "guion_fin": {
+    "palabra": "es",
+    "dt": 0.11,
+    "idx_palabra": 129,
+    "frase": "Pero tu nervio auditivo no es un problema de circulación lejana, es un problema de absorción.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 53.13,
+   "tipo": "plano_entra",
+   "que": "A-ROLL full — medica sola",
+   "donde": null,
+   "t_fin": 56.07,
+   "orden": 19,
+   "guion": {
+    "palabra": "es",
+    "dt": 0.11,
+    "idx_palabra": 129,
+    "frase": "Pero tu nervio auditivo no es un problema de circulación lejana, es un problema de absorción.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "pastilla",
+    "dt": 0.25,
+    "idx_palabra": 138,
+    "frase": "Cuando te tragas una pastilla de Jinko, se destruye en el estómago, pasa por el hígado, y al nervio auditivo le llega menos del 5%.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 56.07,
+   "tipo": "plano_entra",
+   "que": "B-ROLL split_h — 3D estomago e higado, particula luminosa que viaja",
+   "donde": "costura 58 %",
+   "t_fin": 61.13,
+   "orden": 20,
+   "guion": {
+    "palabra": "pastilla",
+    "dt": 0.25,
+    "idx_palabra": 138,
+    "frase": "Cuando te tragas una pastilla de Jinko, se destruye en el estómago, pasa por el hígado, y al nervio auditivo le llega menos del 5%.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "menos",
+    "dt": 0.33,
+    "idx_palabra": 156,
+    "frase": "Cuando te tragas una pastilla de Jinko, se destruye en el estómago, pasa por el hígado, y al nervio auditivo le llega menos del 5%.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 61.13,
+   "tipo": "plano_entra",
+   "que": "B-ROLL apilado — dos b-rolls apilados: pastilla en jugo gastrico / fibras nerviosas rojas; la medica no se ve",
+   "donde": null,
+   "t_fin": 66.2,
+   "orden": 21,
+   "guion": {
+    "palabra": "menos",
+    "dt": 0.33,
+    "idx_palabra": 156,
+    "frase": "Cuando te tragas una pastilla de Jinko, se destruye en el estómago, pasa por el hígado, y al nervio auditivo le llega menos del 5%.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "poco",
+    "dt": 0.1,
+    "idx_palabra": 168,
+    "frase": "Lo poco que llega no es suficiente para hacer nada.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   }
+  },
+  {
+   "t": 66.2,
+   "tipo": "plano_entra",
+   "que": "A-ROLL full — medica sola hasta el final (una toma, sin cortes)",
+   "donde": null,
+   "t_fin": 333.39,
+   "orden": 22,
+   "guion": {
+    "palabra": "poco",
+    "dt": 0.1,
+    "idx_palabra": 168,
+    "frase": "Lo poco que llega no es suficiente para hacer nada.",
+    "parte": "cuerpo",
+    "en_silencio": false
+   },
+   "guion_fin": {
+    "palabra": "abajo",
+    "dt": 0.41,
+    "idx_palabra": 922,
+    "frase": "Enlace abajo.",
+    "parte": "cta",
+    "en_silencio": true
+   }
+  }
+ ]
+}

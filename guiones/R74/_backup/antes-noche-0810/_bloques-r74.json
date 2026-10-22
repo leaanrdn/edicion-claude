@@ -1,0 +1,300 @@
+{
+  "notas": [
+    "Doc de bloques de **R74** — RÉPLICAS de 7 winners de OTRAS marcas (`t1`–`t7`: Forte Max, MenLab) con el TEXTO DEL CLIENTE verbatim (`MENTRA_RENOVADA_H16.docx`). Parte 1 de 2: la parte 2 (t8–t13) es R75.",
+    "De la referencia se copia la FORMA (orden de planos, estilo, encuadre, toma, ritmo, cortes, carteles, música); el contenido de cada plano es lo que dice NUESTRO guión ahí (las refs venden otra cosa: potencia, energía). Su producto pasa a **frasco de gotero Mentra**; la pipeta nunca entra a la boca (3D sublingual). Toda escena de NOCHE pasa a DÍA.",
+    "**Piezas 4 y 6 son VOZ EN OFF sobre b-roll:** la voz se genera igual en bloques de 8 s con un avatar (c4 «Narrador», c6 «Profesor») que no sale en cuadro; en edición se usa su AUDIO sobre el b-roll (como R72 c1).",
+    "**c1 es DUALCAST con los dos EN CUADRO** (Leandro 07-10): el médico y la entrevistadora sentados juntos; cada bloque lleva quién habla y los dos con lipsync."
+  ],
+  "broll_files": [
+    "_raw/broll-c1.json",
+    "_raw/broll-c2.json",
+    "_raw/broll-c3.json",
+    "_raw/broll-c4.json",
+    "_raw/broll-c5.json",
+    "_raw/broll-c6.json",
+    "_raw/broll-c7.json"
+  ],
+  "broll": [],
+  "creativos": {
+    "1": {
+      "titulo": "1 · de Forte Max — Un médico puntúa del 1 al 10 lo que se toma para el pitido · NIVEL SOLUCIÓN (avatar médico hombre 50-60 + entrevistadora joven)",
+      "generacion": "silencio",
+      "clip_s": 11,
+      "genero": "MALE",
+      "edad": 58,
+      "vo": {
+        "genero": "mujer",
+        "edad": 28,
+        "en_cuadro": true
+      },
+      "imagenes": [
+        [
+          "Entrevista",
+          "madre",
+          "ugc, iphone shot. Médico argentino 58 años, calvo, guardapolvo blanco, sentado a la izquierda; a su derecha mujer argentina 28 años, blazer negro, sentada con micrófono en mano; cada uno mira a cámara, tranquilo. Consultorio. Plano medio. no text."
+        ],
+        [
+          "EntrevistaFrasco",
+          "derivada",
+          "Sobre «Entrevista»: frasco de gotero Mentra en la mano del médico, a la altura del pecho."
+        ]
+      ],
+      "mapa": {
+        "HOOK": 0,
+        "HOOK + DOLOR": 0,
+        "DOLOR 1/3": 0,
+        "DOLOR 2/3": 0,
+        "DOLOR 3/3": 0,
+        "DOLOR + SEMILLA DE CONSECUENCIA": 0,
+        "DOLOR + SEMILLA DE CONSECUENCIA + PRODUCTO": 0,
+        "SEMILLA DE CONSECUENCIA + PRODUCTO": 0,
+        "PRODUCTO 1/3": 0,
+        "PRODUCTO 2/3": 0,
+        "PRODUCTO 3/3": 1,
+        "PRODUCTO + PRUEBA SOCIAL": 1,
+        "PRODUCTO + PRUEBA SOCIAL + OFERTA": 1,
+        "OFERTA": 1
+      },
+      "objeto_en_mano": true,
+      "_objeto_en_mano": "t1: el médico sostiene el producto en el plano 11 (111-131 s, cuando lo nombra) → derivada con el frasco desde el bloque de «Mentra.» (PRODUCTO 3/3, en bloques de 11 s) hasta el final (sin «no text»).",
+      "winner": "t1",
+      "nota": "Referencia `t1` (147 s): **el médico (izquierda) y la entrevistadora (derecha, con micrófono) sentados juntos en el consultorio, LOS DOS EN CUADRO y los dos HABLAN** (en la ref el que pregunta es un hombre 35-50; acá una mujer ~28, Leandro 07-10). Planos 1-5, 7, 10, 11, 15, 16 = nuestro a-roll (mismo cuadro con acercamientos mínimos). B-rolls: c1-P06, P08, P09 (render 3D, pantalla completa) · P12, P13, P14 (selfies cortas de hombres con el frasco, 0,7-1 s c/u). **Carteles de puntaje** en edición, estilo de la ref (caja roja redondeada, texto blanco en mayúsculas condensadas, arriba del médico, centrada, entra con la respuesta y dura ~7-9 s): RUIDO BLANCO · GINKGO DE FARMACIA · COMPLEJOS DE 2 O 3 (rojos) · MENTRA 10/10 (verde). Sticker de reseñas sobre «Tienen muchísimas reseñas» (card, en edición). Cortes SECOS. Subtítulo = el ESTÁNDAR de la casa, sin tapar caras. Música de su referencia. Sin endcard (la ref cierra con el a-roll). ⛔ **Bloques de 11 s** (Leandro 07-10, sólo esta pieza): 14 bloques que terminan en punto, relleno hasta el piso (154 fonemas) que se corta en edición.",
+      "relleno": {
+        "HOOK": "Es así, de verdad.",
+        "HOOK + DOLOR": "Quedate con esto.",
+        "DOLOR 1/3": "Es importante que lo sepas.",
+        "DOLOR 2/3": "Lo repito porque importa mucho.",
+        "DOLOR 3/3": "Es un punto clave.",
+        "DOLOR + SEMILLA DE CONSECUENCIA": "Te lo digo en serio.",
+        "PRODUCTO 3/3": "De verdad.",
+        "PRODUCTO + PRUEBA SOCIAL + OFERTA": "Así es."
+      }
+    },
+    "2": {
+      "titulo": "2 · de Forte Max — \"No compres Mentra si…\" (psicología inversa) · NIVEL PRODUCTO (avatar hombre 45-55, living luminoso)",
+      "generacion": "silencio",
+      "clip_s": 8,
+      "genero": "MALE",
+      "edad": 48,
+      "imagen": "LivingFrasco",
+      "prompt": "ugc, iphone selfie shot. Hombre argentino 48 años, canoso, barba corta canosa, remera gris, sentado en un living con estantería blanca; frasco de gotero Mentra en mano izquierda; de frente, mira a cámara, serio. Luz de día. Plano cercano.",
+      "selfie": [
+        "LivingFrasco"
+      ],
+      "objeto_en_mano": true,
+      "_objeto_en_mano": "t2: el hombre sostiene el producto desde el plano 1 y durante todo el a-roll → frasco de gotero Mentra en la imagen madre (sin «no text»).",
+      "winner": "t2",
+      "nota": "Referencia `t2` (49 s): **el hombre HABLA a cámara en selfie, sentado en el living, con el frasco en la mano** (planos 1, 2, 5, 7, 8, 12 = nuestro a-roll). B-rolls: c2-P03, P04 (= MISMO HOMBRE DEL A-ROLL en otro cuarto y otra ropa) · P06 (otro hombre mayor) · P09, P10, P11 (manos / caja con el frasco); los planos 6 y 9 pueden ser recuadro: medir con `caja_sobre_aroll.py` al editar. ⚠ La ref vende potencia sexual: en los b-roll sólo entra lo que dice nuestra frase. Cortes SECOS. Subtítulo = el ESTÁNDAR de la casa. Música de su referencia. Sin endcard (la ref cierra con el a-roll).",
+      "relleno": {
+        "HOOK": "Esto lo tendría que saber todo el mundo. Ojo con esto.",
+        "DOLOR 1/3": "Así es.",
+        "DOLOR 2/3": "Lo repito porque importa mucho.",
+        "DOLOR 3/3": "Es una de esas cosas que conviene saber. Así de simple.",
+        "SEMILLA DE CONSECUENCIA": "Y te lo digo con conocimiento de causa.",
+        "PRODUCTO 1/2": "Clarísimo.",
+        "PRODUCTO 2/2": "Tenelo muy en cuenta.",
+        "OFERTA 1/3": "Es algo que casi nadie te explica. Eso es lo que quiero que entiendas. Pensalo un segundo.",
+        "OFERTA 2/3": "No lo tomes a la ligera.",
+        "OFERTA 3/3": "Y esto le pasa a muchísima gente. Lo digo con total tranquilidad. Y nadie te lo dice así de claro. Posta."
+      }
+    },
+    "3": {
+      "titulo": "3 · de Forte Max — \"Se lo compré a mi marido sin que me lo pida\" (unboxing) · NIVEL PRODUCTO (avatar mujer ~40, cocina o living)",
+      "generacion": "silencio",
+      "clip_s": 8,
+      "genero": "FEMALE",
+      "edad": 42,
+      "imagenes": [
+        [
+          "MesaPaquete",
+          "madre",
+          "ugc, iphone shot. Mujer argentina 42 años, pelo castaño largo, musculosa negra, sentada a una mesa de madera con un paquete de envío cerrado en las manos; de frente, mira a cámara, seria. Luz de día. Plano medio."
+        ],
+        [
+          "MesaCaja",
+          "derivada",
+          "Sobre «MesaPaquete»: caja abierta del gotero Mentra en las manos y el frasco de gotero Mentra sobre la mesa; sin el paquete."
+        ],
+        [
+          "MesaFrasco",
+          "derivada",
+          "Sobre «MesaPaquete»: frasco de gotero Mentra en la mano derecha, la caja sobre la mesa; sin el paquete."
+        ]
+      ],
+      "mapa": {
+        "HOOK": 0,
+        "HOOK + DOLOR": 0,
+        "DOLOR": 0,
+        "SEMILLA DE CONSECUENCIA": 0,
+        "PRODUCTO 1/3": 1,
+        "PRODUCTO 2/3": 1,
+        "PRODUCTO 3/3": 2,
+        "PRUEBA SOCIAL + OFERTA": 2,
+        "OFERTA 1/2": 2,
+        "OFERTA 2/2": 2
+      },
+      "objeto_en_mano": true,
+      "_objeto_en_mano": "t3: planos 1, 2, 4 el paquete de envío cerrado · plano 5 la caja · plano 8 caja + frasco sobre la mesa · plano 9 el frasco en la mano → madre con el paquete, derivadas con la caja (PRODUCTO 1/3-2/3) y con el frasco (desde PRODUCTO 3/3).",
+      "winner": "t3",
+      "nota": "Referencia `t3` (40 s): **la mujer HABLA a cámara sentada a la mesa del living-comedor (cámara apoyada, no selfie) y hace el unboxing** (planos 1, 2, 4, 5, 8, 9 = nuestro a-roll): paquete de envío → caja → frasco. B-rolls: c3-P03 (el marido) + P03b, P03c (el mismo marido, el guión es más largo) · P06, P07 (render 3D de la gota y el oído). Cortes SECOS. Subtítulo = el ESTÁNDAR de la casa. Música de su referencia. Sin endcard (la ref cierra con el a-roll).",
+      "relleno": {
+        "HOOK": "Esto lo tendría que saber todo el mundo. Es más común de lo que parece.",
+        "HOOK + DOLOR": "Es una de esas cosas que conviene saber. Te lo digo en serio.",
+        "DOLOR": "Y te lo digo con conocimiento de causa. Así es.",
+        "SEMILLA DE CONSECUENCIA": "Posta.",
+        "PRODUCTO 1/3": "Te lo cuento tal cual es.",
+        "PRODUCTO 2/3": "Es algo que casi nadie te explica. Clarísimo.",
+        "PRODUCTO 3/3": "Eso es lo que quiero que entiendas. No lo tomes a la ligera.",
+        "PRUEBA SOCIAL + OFERTA": "Mirá lo que te estoy diciendo.",
+        "OFERTA 1/2": "Te juro.",
+        "OFERTA 2/2": "Y esto le pasa a muchísima gente. Lo digo con total tranquilidad. Ojo con esto."
+      }
+    },
+    "4": {
+      "titulo": "4 · de Forte Max — \"Qué le pasa a tu cuerpo del día 1 al día 90\" (respuesta a comentario) · NIVEL PRODUCTO (voz en off masculina, sin persona a cámara)",
+      "generacion": "silencio",
+      "clip_s": 8,
+      "genero": "MALE",
+      "edad": 50,
+      "imagen": "Narrador",
+      "prompt": "ugc, iphone shot. Hombre argentino 50 años, pelo corto canoso, camisa azul, sentado en un escritorio de su casa; de frente, mira a cámara, tranquilo. Luz de día. Plano medio. no text.",
+      "winner": "t4",
+      "nota": "Referencia `t4` (117 s): **VOZ EN OFF masculina sobre 39 renders 3D** (nadie habla en cuadro). La voz sale de estos bloques (avatar «Narrador», no sale en cuadro); en edición va SÓLO su audio sobre los clips c4-P… (46: los 39 planos + 7 extra porque nuestra VO es más larga). Planos 14, 17, 28 y 37 de la ref = FOTO con zoom (zoom en edición). **En edición, no se generan:** el sticker «Respondiendo a [EJEMPLO – reemplazar por comentario real]: ¿En cuánto tiempo funciona?» al arrancar · las placas SEMANA 1 · SEMANA 2 · MES 1 · MES 3 con el estilo de la ref · las capturas de reseñas sobre P35-P37. Subtítulo = el ESTÁNDAR de la casa. Música de su referencia. Endcard = RECICLADA.",
+      "relleno": {
+        "SEMILLA DE CONSECUENCIA + PRODUCTO": "Tal cual.",
+        "PRODUCTO 1/11": "Pensalo un segundo.",
+        "PRODUCTO 3/11": "Fijate bien en esto.",
+        "PRODUCTO 4/11": "Esto lo tendría que saber todo el mundo. Así es.",
+        "PRODUCTO 5/11": "Posta.",
+        "PRODUCTO 6/11": "Es una de esas cosas que conviene saber. Es así.",
+        "PRODUCTO 7/11": "No lo tomes a la ligera.",
+        "PRODUCTO 8/11": "Te juro.",
+        "PRODUCTO 9/11": "Clarísimo.",
+        "PRODUCTO 10/11": "Es así, de verdad.",
+        "PRODUCTO 11/11": "Y te lo digo con conocimiento de causa. Es real.",
+        "PRODUCTO + PRUEBA SOCIAL": "Quedate con esto.",
+        "PRUEBA SOCIAL + OFERTA": "Te lo cuento tal cual es.",
+        "OFERTA 1/2": "Es algo que casi nadie te explica. Seguime un segundo más.",
+        "OFERTA 2/2": "Eso es lo que quiero que entiendas. Y esto le pasa a muchísima gente. De verdad."
+      }
+    },
+    "5": {
+      "titulo": "5 · de MenLab — \"Tengo que advertirte algo antes de dárselo a tu marido\" (advertencia irónica) · NIVEL PRODUCTO (avatar mujer 30-40, primer plano)",
+      "generacion": "silencio",
+      "clip_s": 8,
+      "genero": "FEMALE",
+      "edad": 33,
+      "imagen": "Ventana",
+      "prompt": "ugc, iphone selfie shot. Mujer argentina 33 años, pelo castaño claro atado, blusa blanca sobre remera negra, sentada frente a una ventana con persiana; de frente, mira a cámara, seria. Luz de día. Plano cercano. no text.",
+      "selfie": [
+        "Ventana"
+      ],
+      "winner": "t5",
+      "nota": "Referencia `t5` (69 s): **la mujer HABLA a cámara en selfie** en planos cortos (4, 7, 8, 13, 14, 16, 19, 20, 24, 26, 29, 33, 34, 37, 45, 52 = nuestro a-roll); el resto son RÁFAGAS de b-roll de 0,4-1,5 s (53 planos en 69 s) con el marido = el MISMO hombre de 45 con barba corta en todos (en la ref son varios). Planos 1-2: pantalla DIVIDIDA (frasco arriba, ella abajo) con el texto del hook del cliente en caja blanca + caja roja sobre la costura (0-3,3 s); plano 15: recuadro 3D al medio, bajo el mentón. Sello «GARANTÍA 60 DÍAS» arriba a la derecha en el plano 47 (edición). Cortes SECOS. Subtítulo = el ESTÁNDAR de la casa. Música de su referencia. Endcard (plano 53) = RECICLADA.",
+      "relleno": {
+        "HOOK": "Esto lo tendría que saber todo el mundo.",
+        "DOLOR 1/4": "Es así, de verdad.",
+        "DOLOR 2/4": "Tal cual.",
+        "DOLOR 3/4": "Pensalo un segundo.",
+        "DOLOR 4/4": "Ojo con esto.",
+        "DOLOR + SEMILLA DE CONSECUENCIA": "Es algo que casi nadie te explica.",
+        "SEMILLA DE CONSECUENCIA": "Es importante que lo sepas.",
+        "PRODUCTO 1/3": "Es una de esas cosas que conviene saber. Y te lo digo con conocimiento de causa.",
+        "PRODUCTO 2/3": "Clarísimo.",
+        "PRODUCTO 3/3": "Eso es lo que quiero que entiendas. Sin vueltas.",
+        "PRODUCTO + PRUEBA SOCIAL": "Y esto le pasa a muchísima gente. Por eso te lo quiero contar.",
+        "OFERTA 2/2": "Lo digo con total tranquilidad. Así es."
+      }
+    },
+    "6": {
+      "titulo": "6 · de MenLab — \"Tu pitido en el oído no es solo la edad\" (3 mentiras, pizarra) · NIVEL PROBLEMA (voz en off masculina + whiteboard animation (sin persona))",
+      "generacion": "silencio",
+      "clip_s": 8,
+      "genero": "MALE",
+      "edad": 45,
+      "imagen": "Profesor",
+      "prompt": "ugc, iphone shot. Hombre argentino 45 años, barba corta, buzo gris, de pie en una oficina luminosa; de frente, mira a cámara, serio. Luz de día. Plano medio. no text.",
+      "winner": "t6",
+      "nota": "Referencia `t6` (120 s): **VOZ EN OFF masculina sobre PIZARRA BLANCA: manos que dibujan con marcador** (nadie habla en cuadro). La voz sale de estos bloques (avatar «Profesor», no sale en cuadro); en edición va SÓLO su audio sobre los clips c6-P… (lo dibujado = lo que dice nuestra frase; rótulos ≤ 5 de 1-3 palabras). El subtítulo de la ref es caja blanca: acá el ESTÁNDAR de la casa. Música de su referencia. Endcard = RECICLADA.",
+      "relleno": {
+        "HOOK": "Te lo cuento tal cual es.",
+        "DOLOR 1/8": "Pensalo un segundo.",
+        "DOLOR 2/8": "Tenelo muy en cuenta.",
+        "DOLOR 3/8": "Esto lo tendría que saber todo el mundo. Así es.",
+        "DOLOR 4/8": "Te lo digo en serio.",
+        "DOLOR 5/8": "Te juro.",
+        "DOLOR 6/8": "Fijate bien en esto.",
+        "DOLOR 7/8": "No es un detalle menor.",
+        "SEMILLA DE CONSECUENCIA 1/2": "Es más común de lo que parece.",
+        "SEMILLA DE CONSECUENCIA 2/2": "Vale la pena saberlo.",
+        "OFERTA 2/3": "Es una de esas cosas que conviene saber. Y no lo digo por decir.",
+        "OFERTA 3/3": "Es algo que casi nadie te explica."
+      }
+    },
+    "7": {
+      "titulo": "7 · de MenLab — \"Por qué son tres meses\" (testimonio mes a mes) · NIVEL PRODUCTO (avatar hombre 35-50, calvo con barba, selfie en su cuarto)",
+      "generacion": "silencio",
+      "clip_s": 8,
+      "genero": "MALE",
+      "edad": 45,
+      "imagenes": [
+        [
+          "Cuarto",
+          "madre",
+          "ugc, iphone selfie shot. Hombre argentino 45 años, calvo, barba corta entrecana, remera verde oliva, sentado en su cuarto, estantería de madera y cortina blanca atrás; de frente, mira a cámara, tranquilo. Luz de día. Plano cercano. no text."
+        ],
+        [
+          "CuartoFrasco",
+          "derivada",
+          "Sobre «Cuarto»: frasco de gotero Mentra en mano izquierda, abajo del cuadro."
+        ]
+      ],
+      "mapa": {
+        "HOOK": 0,
+        "DOLOR": 0,
+        "SEMILLA DE CONSECUENCIA + PRODUCTO": 0,
+        "PRODUCTO 1/8": 1,
+        "PRODUCTO 2/8": 1,
+        "PRODUCTO 3/8": 1,
+        "PRODUCTO 4/8": 1,
+        "PRODUCTO 5/8": 1,
+        "PRODUCTO 6/8": 1,
+        "PRODUCTO 7/8": 1,
+        "PRODUCTO 8/8": 1,
+        "PRODUCTO + PRUEBA SOCIAL": 1,
+        "OFERTA 1/3": 1,
+        "OFERTA 2/3": 1,
+        "OFERTA 3/3": 1
+      },
+      "selfie": [
+        "Cuarto",
+        "CuartoFrasco"
+      ],
+      "objeto_en_mano": true,
+      "_objeto_en_mano": "t7: el frasco aparece abajo del cuadro desde el plano 17 (18,8 s, ~28 % del video; visible en 17, 22, 27, 35, 40, 41) → derivada desde PRODUCTO 1/8 (sin «no text»).",
+      "winner": "t7",
+      "nota": "Referencia `t7` (68 s): **el hombre HABLA en selfie en su cuarto** en ~12 tramos cortos (planos 3-5, 15, 17, 22, 27, 28, 35, 36, 40, 41 = nuestro a-roll; desde el 17 con el frasco); el resto son 32 b-rolls (16 ACTING de otros hombres, 7 render 3d, producto con plantas) + c7-P33 = el MISMO HOMBRE en selfie EN ESPEJO en otro cuarto y otra ropa. Planos 13 y 30 pueden ser recuadro (medir con `caja_sobre_aroll.py`); el 43 es un recuadro arriba. Cifras de la ref («4 meses») → «tres meses» en edición (caja blanca chica al centro, y≈0,75). Cierre (planos 49-50): cartel con el link en caja negra con borde luminoso, estilo de la ref + endcard RECICLADA. Cortes SECOS. Subtítulo = el ESTÁNDAR de la casa. Música de su referencia.",
+      "relleno": {
+        "HOOK": "Eso es lo que quiero que entiendas.",
+        "DOLOR": "Y esto le pasa a muchísima gente.",
+        "SEMILLA DE CONSECUENCIA + PRODUCTO": "Te lo digo en serio.",
+        "PRODUCTO 1/8": "Lo digo con total tranquilidad.",
+        "PRODUCTO 2/8": "Pensalo un segundo.",
+        "PRODUCTO 3/8": "Así es.",
+        "PRODUCTO 4/8": "Te lo cuento tal cual es.",
+        "PRODUCTO 5/8": "Esto lo tendría que saber todo el mundo.",
+        "PRODUCTO 6/8": "Es una de esas cosas que conviene saber. Posta.",
+        "PRODUCTO 7/8": "Clarísimo.",
+        "PRODUCTO 8/8": "Es más común de lo que parece.",
+        "PRODUCTO + PRUEBA SOCIAL": "Es importante que lo sepas.",
+        "OFERTA 1/3": "Y te lo digo con conocimiento de causa. Por eso te lo quiero contar.",
+        "OFERTA 2/3": "Es algo que casi nadie te explica. Prestale atención a esto.",
+        "OFERTA 3/3": "Lo repito porque importa mucho. Mirá lo que te estoy diciendo."
+      }
+    }
+  },
+  "notas_final": [
+    "**Qué se genera:** c1 22 bloques (dualcast, 2 imágenes) · c2 11 · c3 10 (3 imágenes: paquete → caja → frasco) · c4 18 (sólo la voz) · c5 14 · c6 16 (sólo la voz) · c7 15 + el b-roll de cada pieza (VIDEO). Endcard: siempre RECICLADA (no se genera).",
+    "**Edición:** música de su referencia en las 7. Subtítulo = el ESTÁNDAR de la casa en todas."
+  ]
+}

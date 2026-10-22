@@ -1,0 +1,143 @@
+{
+ "F1": {
+  "oraciones": [
+   {
+    "s": 0.0,
+    "e": 6.88,
+    "texto": "Te dijeron que para el zumbido en el oído no hay nada y que te acostumbres, esa es la frase que más daño hace.",
+    "queda": true,
+    "por": "",
+    "final": "Te dijeron que para el zumbido en el oído no hay nada y que te acostumbres, esa es la frase que más daño hace."
+   },
+   {
+    "s": 8.86,
+    "e": 12.0,
+    "texto": "Es la que más leo en los mensajes que me llegan.",
+    "queda": false,
+    "por": "intento previo de «Es la que más leo en los mensajes que me…» (queda el último)",
+    "final": null
+   },
+   {
+    "s": 13.16,
+    "e": 16.06,
+    "texto": "Es la que más leo en los mensajes que me llegan.",
+    "queda": true,
+    "por": "",
+    "final": "Es la que más leo en los mensajes que me llegan."
+   },
+   {
+    "s": 16.26,
+    "e": 21.84,
+    "texto": "Años de convivilo, de salir del consultorio con las manos vacías y de volver a casa con el mismo ruido.",
+    "queda": true,
+    "por": "",
+    "final": "Años de convivirlo, de salir del consultorio con las manos vacías y de volver a casa con el mismo ruido."
+   },
+   {
+    "s": 22.1,
+    "e": 26.88,
+    "texto": "Y lo peor que no es solo el ruido, es creerte que no hay nada para hacer y dejar de buscar.",
+    "queda": true,
+    "por": "",
+    "final": "Y lo peor que no es solo el ruido, es creerte que no hay nada para hacer y dejar de buscar."
+   },
+   {
+    "s": 26.88,
+    "e": 39.34,
+    "texto": "Y no están así, porque curarlo no se puede, pero bajar el zumbido sí, y mientras es un gotero sublingual con una fórmula europea de 7 activos que trabaja el riego del oído donde nace el zumbido para que...",
+    "queda": false,
+    "por": "intento previo de «Y no están así, curarlo no se puede, per…» (queda el último)",
+    "final": null
+   },
+   {
+    "s": 41.2,
+    "e": 53.78,
+    "texto": "Y no están así, curarlo no se puede, pero bajarlo sí, mientras un gotero sublingual con una fórmula europea de 7 activos que trabaja el riego del oído donde nace el zumbido para que pese menos en tu día.",
+    "queda": true,
+    "por": "",
+    "final": "Y no es tan así, curarlo no se puede, pero bajarlo sí, Mentra es un gotero sublingual con una fórmula europea de 7 activos que trabaja el riego del oído donde nace el zumbido para que pese menos en tu día."
+   },
+   {
+    "s": 53.78,
+    "e": 59.78,
+    "texto": "Los que ya lo usan te dicen que a las dos semanas lo notan, al mes afloja y sienten",
+    "queda": false,
+    "por": "intento previo de «Los que ya lo usan te dicen que a las do…» (queda el último)",
+    "final": null
+   },
+   {
+    "s": 62.56,
+    "e": 63.0,
+    "texto": "más...",
+    "queda": false,
+    "por": "arranque abandonado",
+    "final": null
+   },
+   {
+    "s": 63.54,
+    "e": 73.46,
+    "texto": "Los que ya lo usan te dicen que a las dos semanas lo notan, al mes afloja y sienten que recuperaron algo de control, pero...",
+    "queda": true,
+    "por": "",
+    "final": "Los que ya lo usan te dicen: a las 2 semanas lo notan, al mes afloja y sienten que recuperaron algo de control."
+   },
+   {
+    "s": 73.46,
+    "e": 78.78,
+    "texto": "Por algo es el suplemento más vendido para el tinnitus del país, con más de 5000 personas en Argentina.",
+    "queda": true,
+    "por": "",
+    "final": "Por algo es el suplemento más vendido para el tinnitus del país, con más de 5000 personas en Argentina."
+   },
+   {
+    "s": 80.52,
+    "e": 92.06,
+    "texto": "así que si te dijeron que no hay nada, probá antes de que termine el 2x1, son 15 gotas a la mañana y 15 gotas a la noche tienes envío gratis y 60 días de garantía, toca el link acá abajo",
+    "queda": true,
+    "por": "",
+    "final": "Así que si te dijeron que no hay nada, probá antes de que termine el 2x1, son 15 gotas a la mañana y 15 gotas a la noche tenés envío gratis y 60 días de garantía, tocá el link acá abajo."
+   }
+  ],
+  "escucha": [
+   {
+    "k": 2,
+    "antes": "Años de convivilo, de salir del consultorio con las manos vacías y de volver a casa con el mismo ruido.",
+    "despues": "Años de convivirlo, de salir del consultorio con las manos vacías y de volver a casa con el mismo ruido.",
+    "sim": 0.95,
+    "gemini": [
+     "convivilo → convivirlo"
+    ]
+   },
+   {
+    "k": 4,
+    "antes": "Y no están así, curarlo no se puede, pero bajarlo sí, Mentra, un gotero sublingual con una fórmula europea de 7 activos que trabaja el riego del oído donde nace el zumbido para que pese menos en tu día.",
+    "despues": "Y no es tan así, curarlo no se puede, pero bajarlo sí, Mentra es un gotero sublingual con una fórmula europea de 7 activos que trabaja el riego del oído donde nace el zumbido para que pese menos en tu día.",
+    "sim": 0.95,
+    "gemini": [
+     "están así → es tan así",
+     "Mentra, un gotero → Mentra es un gotero"
+    ]
+   },
+   {
+    "k": 5,
+    "antes": "Los que ya lo usan te dicen que a las dos semanas lo notan, al mes afloja y sienten que recuperaron algo de control.",
+    "despues": "Los que ya lo usan te dicen: a las 2 semanas lo notan, al mes afloja y sienten que recuperaron algo de control.",
+    "sim": 0.94,
+    "gemini": [
+     "que a las → a las",
+     "dos → 2"
+    ]
+   },
+   {
+    "k": 7,
+    "antes": "Así que si te dijeron que no hay nada, probá antes de que termine el 2x1, son 15 gotas a la mañana y 15 gotas a la noche tienes envío gratis y 60 días de garantía, toca el link acá abajo.",
+    "despues": "Así que si te dijeron que no hay nada, probá antes de que termine el 2x1, son 15 gotas a la mañana y 15 gotas a la noche tenés envío gratis y 60 días de garantía, tocá el link acá abajo.",
+    "sim": 0.98,
+    "gemini": [
+     "tienes → tenés",
+     "toca → tocá"
+    ]
+   }
+  ]
+ }
+}

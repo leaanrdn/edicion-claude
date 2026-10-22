@@ -1,0 +1,7 @@
+{"fecha":"13-10","quien":"Leandro",
+ "cita":"los hook no deben finalizar degradando el video, ya que lo debes concatenar despues",
+ "reglas_archivo":"reglas/FOUNDER-GRABACION-REAL.md","reglas_seccion":"## Reglas traídas del índice (2026-10-09)",
+ "reglas_texto":"(13-10, H31/H32) Un HOOK que después se concatena con un cuerpo (hookear / `hook_mas_cuerpo.py`) NO termina con fundido ni degradé (ni video ni audio): `\"final_negro_s\": 0` en `_edicion.json` (el estilo ugc-dinámico lo trae por default). Verificar el último segundo del `final_sinmusica` antes de entregar.",
+ "skills":["croma-pip"],
+ "skill_texto":"(13-10) Hook que se concatena con un cuerpo: sin fundido final (`final_negro_s: 0`).",
+ "recordatorio":"Hook que se concatena con un cuerpo = SIN fundido/degradé final (`final_negro_s: 0`) (13-10)."}

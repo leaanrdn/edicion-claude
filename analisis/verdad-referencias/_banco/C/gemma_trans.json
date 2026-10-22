@@ -1,0 +1,466 @@
+{
+ "filas": [
+  {
+   "ref": "R68-jj1",
+   "i": 0,
+   "t": 3.87,
+   "origen": "normal",
+   "verdad": "apertura",
+   "crudo": "{\"tipo\": \"corte_seco\"}",
+   "json": {
+    "tipo": "corte_seco"
+   },
+   "s": 1.52,
+   "tokens_entrada": 756
+  },
+  {
+   "ref": "R68-jj1",
+   "i": 1,
+   "t": 5.4,
+   "origen": "sin_impulso",
+   "verdad": "ninguna",
+   "crudo": "{\"tipo\": \"ninguna\"}",
+   "json": {
+    "tipo": "ninguna"
+   },
+   "s": 1.08,
+   "tokens_entrada": 756
+  },
+  {
+   "ref": "R68-jj1",
+   "i": 2,
+   "t": 18.77,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "crudo": "{\"tipo\": \"ninguna\"}",
+   "json": {
+    "tipo": "ninguna"
+   },
+   "s": 1.08,
+   "tokens_entrada": 756
+  },
+  {
+   "ref": "R68-jj1",
+   "i": 3,
+   "t": 31.07,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "crudo": "{\"tipo\": \"corte_seco\"}",
+   "json": {
+    "tipo": "corte_seco"
+   },
+   "s": 1.37,
+   "tokens_entrada": 756
+  },
+  {
+   "ref": "R68-jj1",
+   "i": 4,
+   "t": 40.6,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "crudo": "{\"tipo\": \"corte_seco\"}",
+   "json": {
+    "tipo": "corte_seco"
+   },
+   "s": 1.37,
+   "tokens_entrada": 756
+  },
+  {
+   "ref": "R68-jj1",
+   "i": 5,
+   "t": 44.53,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "crudo": "{\"tipo\": \"corte_seco\"}",
+   "json": {
+    "tipo": "corte_seco"
+   },
+   "s": 1.37,
+   "tokens_entrada": 756
+  },
+  {
+   "ref": "R68-jj1",
+   "i": 6,
+   "t": 55.9,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "crudo": "{\"tipo\": \"corte_seco\"}",
+   "json": {
+    "tipo": "corte_seco"
+   },
+   "s": 1.4,
+   "tokens_entrada": 756
+  },
+  {
+   "ref": "R68-jj2",
+   "i": 0,
+   "t": 0.67,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "crudo": "```json\n{\n  \"tipo\": \"corte_seco\"\n}\n```",
+   "json": {
+    "tipo": "corte_seco"
+   },
+   "s": 2.33,
+   "tokens_entrada": 756
+  },
+  {
+   "ref": "R68-jj2",
+   "i": 1,
+   "t": 2.37,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "crudo": "{\"tipo\": \"ninguna\"}",
+   "json": {
+    "tipo": "ninguna"
+   },
+   "s": 1.1,
+   "tokens_entrada": 756
+  },
+  {
+   "ref": "R68-jj2",
+   "i": 2,
+   "t": 5.1,
+   "origen": "normal",
+   "verdad": "luz",
+   "crudo": "```json\n{\n  \"tipo\": \"corte_seco\"\n}\n```",
+   "json": {
+    "tipo": "corte_seco"
+   },
+   "s": 2.32,
+   "tokens_entrada": 756
+  },
+  {
+   "ref": "R68-jj2",
+   "i": 3,
+   "t": 16.37,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "crudo": "{\"tipo\": \"ninguna\"}",
+   "json": {
+    "tipo": "ninguna"
+   },
+   "s": 1.08,
+   "tokens_entrada": 756
+  },
+  {
+   "ref": "R68-jj2",
+   "i": 4,
+   "t": 18.03,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "crudo": "{\"tipo\": \"corte_seco\"}",
+   "json": {
+    "tipo": "corte_seco"
+   },
+   "s": 1.36,
+   "tokens_entrada": 756
+  },
+  {
+   "ref": "R68-jj2",
+   "i": 5,
+   "t": 18.93,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "crudo": "{\"tipo\": \"ninguna\"}",
+   "json": {
+    "tipo": "ninguna"
+   },
+   "s": 1.07,
+   "tokens_entrada": 756
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 0,
+   "t": 7.2,
+   "origen": "normal",
+   "verdad": "barra_luz",
+   "crudo": "{\"tipo\": \"corte_seco\"}",
+   "json": {
+    "tipo": "corte_seco"
+   },
+   "s": 1.38,
+   "tokens_entrada": 756
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 1,
+   "t": 13.77,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "crudo": "{\"tipo\": \"corte_seco\"}",
+   "json": {
+    "tipo": "corte_seco"
+   },
+   "s": 1.36,
+   "tokens_entrada": 756
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 2,
+   "t": 18.67,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "crudo": "```json\n{\"tipo\": \"ninguna\"}\n```",
+   "json": {
+    "tipo": "ninguna"
+   },
+   "s": 1.57,
+   "tokens_entrada": 756
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 3,
+   "t": 22.1,
+   "origen": "umbral_bajo",
+   "verdad": "disolvencia",
+   "crudo": "```json\n{\"tipo\": \"corte_seco\"}\n```",
+   "json": {
+    "tipo": "corte_seco"
+   },
+   "s": 1.89,
+   "tokens_entrada": 756
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 4,
+   "t": 36.2,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "crudo": "{\"tipo\": \"corte_seco\"}",
+   "json": {
+    "tipo": "corte_seco"
+   },
+   "s": 1.41,
+   "tokens_entrada": 756
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 5,
+   "t": 49.7,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "crudo": "```json\n{\"tipo\": \"ninguna\"}\n```",
+   "json": {
+    "tipo": "ninguna"
+   },
+   "s": 1.67,
+   "tokens_entrada": 756
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 6,
+   "t": 69.5,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "crudo": "{\"tipo\": \"ninguna\"}",
+   "json": {
+    "tipo": "ninguna"
+   },
+   "s": 1.12,
+   "tokens_entrada": 756
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 7,
+   "t": 118.7,
+   "origen": "sin_impulso",
+   "verdad": "disolvencia",
+   "crudo": "{\"tipo\": \"corte_seco\"}",
+   "json": {
+    "tipo": "corte_seco"
+   },
+   "s": 1.44,
+   "tokens_entrada": 756
+  },
+  {
+   "ref": "R68-jj3",
+   "i": 8,
+   "t": 140.57,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "crudo": "{\"tipo\": \"corte_seco\"}",
+   "json": {
+    "tipo": "corte_seco"
+   },
+   "s": 1.4,
+   "tokens_entrada": 756
+  },
+  {
+   "ref": "R68-jj4",
+   "i": 0,
+   "t": 9.47,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "crudo": "{\"tipo\": \"ninguna\"}",
+   "json": {
+    "tipo": "ninguna"
+   },
+   "s": 1.09,
+   "tokens_entrada": 756
+  },
+  {
+   "ref": "R68-jj4",
+   "i": 1,
+   "t": 19.4,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "crudo": "```json\n{\n  \"tipo\": \"ninguna\"\n}\n```",
+   "json": {
+    "tipo": "ninguna"
+   },
+   "s": 2.09,
+   "tokens_entrada": 756
+  },
+  {
+   "ref": "R68-jj4",
+   "i": 2,
+   "t": 32.6,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "crudo": "{\"tipo\": \"corte_seco\"}",
+   "json": {
+    "tipo": "corte_seco"
+   },
+   "s": 1.36,
+   "tokens_entrada": 756
+  },
+  {
+   "ref": "R68-jj5",
+   "i": 0,
+   "t": 1.67,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "crudo": "{\"tipo\": \"corte_seco\"}",
+   "json": {
+    "tipo": "corte_seco"
+   },
+   "s": 1.35,
+   "tokens_entrada": 756
+  },
+  {
+   "ref": "R68-jj6",
+   "i": 0,
+   "t": 0.47,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "crudo": "{\"tipo\": \"zoom\"}",
+   "json": {
+    "tipo": "zoom"
+   },
+   "s": 0.97,
+   "tokens_entrada": 756
+  },
+  {
+   "ref": "R68-jj6",
+   "i": 1,
+   "t": 4.83,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "crudo": "{\"tipo\": \"corte_seco\"}",
+   "json": {
+    "tipo": "corte_seco"
+   },
+   "s": 1.35,
+   "tokens_entrada": 756
+  },
+  {
+   "ref": "R68-jj6",
+   "i": 2,
+   "t": 11.27,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "crudo": "{\"tipo\": \"corte_seco\"}",
+   "json": {
+    "tipo": "corte_seco"
+   },
+   "s": 1.35,
+   "tokens_entrada": 756
+  },
+  {
+   "ref": "R68-jj6",
+   "i": 3,
+   "t": 14.1,
+   "origen": "normal",
+   "verdad": "luz",
+   "crudo": "{\"tipo\": \"corte_seco\"}",
+   "json": {
+    "tipo": "corte_seco"
+   },
+   "s": 1.35,
+   "tokens_entrada": 756
+  },
+  {
+   "ref": "R68-jj6",
+   "i": 4,
+   "t": 23.4,
+   "origen": "normal",
+   "verdad": "zoom",
+   "crudo": "{\"tipo\": \"corte_seco\"}",
+   "json": {
+    "tipo": "corte_seco"
+   },
+   "s": 1.36,
+   "tokens_entrada": 756
+  },
+  {
+   "ref": "R68-jj7",
+   "i": 0,
+   "t": 22.47,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "crudo": "```json\n{\"tipo\": \"corte_seco\"}\n```",
+   "json": {
+    "tipo": "corte_seco"
+   },
+   "s": 1.85,
+   "tokens_entrada": 756
+  },
+  {
+   "ref": "R68-jj7",
+   "i": 1,
+   "t": 23.47,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "crudo": "{\"tipo\": \"ninguna\"}",
+   "json": {
+    "tipo": "ninguna"
+   },
+   "s": 1.08,
+   "tokens_entrada": 756
+  },
+  {
+   "ref": "R68-jj7",
+   "i": 2,
+   "t": 24.5,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "crudo": "```json\n{\n  \"tipo\": \"ninguna\"\n}\n```",
+   "json": {
+    "tipo": "ninguna"
+   },
+   "s": 2.03,
+   "tokens_entrada": 756
+  },
+  {
+   "ref": "R68-jj7",
+   "i": 3,
+   "t": 26.53,
+   "origen": "umbral_bajo",
+   "verdad": "ninguna",
+   "crudo": "{\"tipo\": \"corte_seco\"}",
+   "json": {
+    "tipo": "corte_seco"
+   },
+   "s": 1.36,
+   "tokens_entrada": 756
+  }
+ ],
+ "segundos_total": 50.6,
+ "info_carga": {
+  "segundos_carga": 13.3,
+  "int8_lineales": 342,
+  "vram_gb": 5.69
+ },
+ "vram_pico_gb": 6.8
+}

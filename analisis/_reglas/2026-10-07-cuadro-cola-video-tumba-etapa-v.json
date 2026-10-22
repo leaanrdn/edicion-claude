@@ -1,0 +1,9 @@
+{
+  "fecha": "07-10",
+  "quien": "COORDINADOR",
+  "imprevisto": {
+    "sintoma": "(07-10, COORDINADOR) analizar_referencias --sin-gemini: 6 de 7 refs «FALLÓ — V: … return code -22 … Nothing was written into output file» con el MISMO texto (R74)",
+    "causa": "banco_c_comun.cuadro pedía un cuadro en la cola del video (después del último decodificable) y la excepción tiraba la etapa V entera; el error real está en Downloads/RNN/_logs/analizar_referencias.log",
+    "accion": "arreglado: cuadro() reintenta 0,1-1 s antes; re-correr la tanda (lo hecho queda en caché)"
+  }
+}

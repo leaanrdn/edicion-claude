@@ -1,0 +1,9 @@
+{
+  "fecha": "19-10",
+  "quien": "COORDINADOR",
+  "imprevisto": {
+    "sintoma": "`tomas_founder.py FOUNDER-H50-RENOVADA-1 F1 … --transcribir` sale rc 0 sin transcripts: «pedacitos falló (FileNotFoundError …EdicionClaude\\FOUNDER-H50-RENOVADA-1-CRUDOS\\F1.mp4)» + `No module named 'whisper'`",
+    "causa": "con el NOMBRE pelado resuelve el proyecto dentro de EdicionClaude/, y el `python` de Git Bash no tiene whisper",
+    "accion": "ruta ABSOLUTA del proyecto (`/c/Users/user/Downloads/FOUNDER/<P>`) y `\"/c/Program Files/Python312/python.exe\"`; verificar `<P>-CRUDOS/transcripts/FN.json` (rc 0 no prueba nada)"
+  }
+}

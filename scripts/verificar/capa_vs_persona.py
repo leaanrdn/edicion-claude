@@ -1,0 +1,115 @@
+# -*- coding: utf-8 -*-
+"""capa_vs_persona.py — GATE: una CAPA de edición (cartel, insert, placa, card) contra la CABEZA+CUELLO de
+TODAS las personas en cuadro (a-roll, PIP, b-roll de fondo), cuadro a cuadro, en números.
+
+    python scripts/verificar/capa_vs_persona.py <con_capa.mp4> <sin_capa.mp4> --desde 0 --hasta 3.5
+    python scripts/verificar/capa_vs_persona.py R67/c4/edit/final_txt.mp4 R67/c4/edit/final.mp4 --hasta 3.5
+
+`con_capa` y `sin_capa` son dos capas CONSECUTIVAS del pipeline (p. ej. `final_txt.mp4` con el cartel y
+`final.mp4` sin él): la diferencia es la capa. Las personas salen de `rembg` (isnet-general-use) sobre
+`sin_capa`, separadas por componente conexo; de cada una se mide cabeza+cuello como en
+`sub_vs_cabeza_pip.py` (del tope del alfa hasta la fila de los hombros). Choque = la caja de la capa y
+alguna cabeza+cuello a < `--margen` px. Sale 1 si hay choque.
+
+⛔ POR QUÉ (27-09): R67-c4 — el cartel del hook sobre un b-roll de paciente en primer plano. El agente
+midió «40 px al cuello» con una caja de cara Haar y un modelo de visión de respaldo decía «toca la
+cabeza» en tres posiciones distintas: nadie lo sabía. Gemini sin cupo, frames prohibidos → hace falta
+una medida en números que no dependa de un detector de caras (Haar no ve perfiles ni caras chicas).
+"""
+import argparse
+import subprocess
+import sys
+from pathlib import Path
+
+import cv2
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).parent))
+from sub_vs_cabeza_pip import cabeza_cuello, leer_video  # noqa: E402
+
+sys.stdout.reconfigure(encoding="utf-8")
+W, H = 1080, 1920
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("con")
+    ap.add_argument("sin")
+    ap.add_argument("--desde", type=float, default=0.0)
+    ap.add_argument("--hasta", type=float, default=3.5)
+    ap.add_argument("--paso", type=float, default=0.25)
+    ap.add_argument("--margen", type=int, default=30)
+    ap.add_argument("--min-area", type=int, default=15000, help="px² mínimos de una persona (en 540×960)")
+    ap.add_argument("--sin-caja", action="append", default=[],
+                    help="x0,y0,x1,y1 (1080×1920) que se BORRA del alfa antes de separar personas — p. ej. "
+                         "el PIP de croma, que queda pegado a la persona de fondo y el componente conexo las "
+                         "fundía en una sola con «hombros» falsos (R67-c4, 27-09). El PIP se mide aparte.")
+    ap.add_argument("--pisa-pelo", action="store_true",
+                    help="13-10 (Leandro, H32 ad7): el CARTEL/titular PUEDE pisar el pelo; la «cabeza» pasa a ser la "
+                         "caja de la CARA (YuNet, de las cejas para abajo) + cuello. Sin cara detectada rige la "
+                         "silueta completa. SÓLO para el cartel (cierre_pieza lo pasa); inserts/placas no.")
+    a = ap.parse_args()
+    yunet = None
+    if a.pisa_pelo:
+        yunet = cv2.FaceDetectorYN.create(str(Path(__file__).resolve().parents[2] / "modelos" /
+                                              "face_detection_yunet_2023mar.onnx"), "", (W, H), 0.7, 0.3, 5000)
+    from rembg import new_session, remove
+    from PIL import Image
+    ses = new_session("isnet-general-use")
+    n = max(1, int((a.hasta - a.desde) / a.paso))
+    A = leer_video(a.con, W, H, a.desde, a.paso, n).astype(np.int16)
+    B = leer_video(a.sin, W, H, a.desde, a.paso, n)
+    k = min(len(A), len(B))
+    choques, peor = 0, None
+    print(f"===== {Path(a.con).parent.parent.name}/{Path(a.con).name}  {a.desde:.2f}-{a.hasta:.2f}s · {k} cuadros")
+    for i in range(k):
+        t = a.desde + i * a.paso
+        d = np.abs(A[i] - B[i].astype(np.int16)).max(2) > 60
+        # apertura 3×3: borra píxeles SUELTOS de ruido de codificación. Sin esto, sobre un b-roll
+        # oscuro/ruidoso unos pocos puntos >60 lejos del cartel estiraban la caja (R67-c4, 27-09:
+        # cartel real y 250-479, el gate medía 250-1058 → «holgura −516 px», falso ROJO).
+        d = cv2.morphologyEx(d.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)) > 0
+        ys, xs = np.where(d)
+        if len(ys) < 300:
+            continue
+        cb = (xs.min(), ys.min(), xs.max(), ys.max())
+        # personas a media resolución (rembg es caro)
+        chico = Image.fromarray(B[i]).resize((540, 960))
+        alfa = np.array(remove(chico, session=ses, only_mask=True))
+        for cj in a.sin_caja:
+            x0, y0, x1, y1 = (int(v) // 2 for v in cj.split(","))
+            alfa[y0:y1, x0:x1] = 0
+        nlab, lab, st, _ = cv2.connectedComponentsWithStats((alfa > 128).astype(np.uint8))
+        for c in range(1, nlab):
+            if st[c, cv2.CC_STAT_AREA] < a.min_area:
+                continue
+            cc = cabeza_cuello(np.where(lab == c, 255, 0).astype(np.uint8))
+            if cc is None:
+                continue
+            hb = tuple(v * 2 for v in cc)
+            if yunet is not None:
+                _, caras = yunet.detect(cv2.cvtColor(B[i], cv2.COLOR_RGB2BGR))
+                for f in (caras if caras is not None else []):
+                    fx, fy, fw, fh = [float(v) for v in f[:4]]
+                    if hb[0] - 20 <= fx + fw / 2 <= hb[2] + 20 and hb[1] - 20 <= fy + fh / 2 <= hb[3]:
+                        hb = (hb[0], max(hb[1], fy), hb[2], hb[3])      # el pelo queda libre: arranca la CARA
+                        break
+            hol = max(cb[1] - hb[3], hb[1] - cb[3], cb[0] - hb[2], hb[0] - cb[2])
+            if peor is None or hol < peor[0]:
+                peor = (hol, t, hb, cb)
+            if hol < a.margen:
+                choques += 1
+                print(f"   !! {t:5.2f}s capa y {cb[1]}-{cb[3]} x {cb[0]}-{cb[2]} · cabeza+cuello y {hb[1]}-{hb[3]}"
+                      f" x {hb[0]}-{hb[2]} · holgura {hol:.0f}px")
+    if peor:
+        hol, t, hb, cb = peor
+        print(f"   peor holgura {hol:.0f}px @ {t:.2f}s (capa y {cb[1]}-{cb[3]} · cabeza+cuello y {hb[1]}-{hb[3]})")
+    if choques:
+        print(f"   ROJO — {choques} cuadro(s) con la capa sobre cabeza/cuello (o a <{a.margen}px)")
+        return 1
+    print("   verde — la capa no toca ninguna cabeza ni cuello")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

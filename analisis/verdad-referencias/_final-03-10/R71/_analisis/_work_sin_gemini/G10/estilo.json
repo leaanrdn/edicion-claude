@@ -1,0 +1,118 @@
+{
+ "estilo": {
+  "estilo": "blanco_sin_caja",
+  "color_caja": null,
+  "karaoke": false,
+  "mayusculas": false,
+  "origen": "subtitulo",
+  "n_muestras": 9,
+  "medidas": {
+   "caja_frac": 0.0,
+   "sat_frac": 0.066,
+   "sat_presente": 0.56,
+   "mov_x_sat": 0.028,
+   "color_consistente": false,
+   "hue_med": 94.9,
+   "hue_sd": 88.1,
+   "contorno_cerca_oscuro": 0.0,
+   "n_contorno": 5,
+   "prop_mayus": 0.073,
+   "color_sat": "amarillo",
+   "color_anillo": "amarillo"
+  },
+  "seg": 0.4
+ },
+ "cuadros_ocr_estilo": 40,
+ "textos_placas": [
+  {
+   "t0": 17.43,
+   "t1": 25.144331,
+   "texto": "Recupera"
+  },
+  {
+   "t0": 17.43,
+   "t1": 25.144331,
+   "texto": "silencio"
+  },
+  {
+   "t0": 17.43,
+   "t1": 25.144331,
+   "texto": "Tinicalm"
+  },
+  {
+   "t0": 17.43,
+   "t1": 25.144331,
+   "texto": "byFloravance"
+  },
+  {
+   "t0": 17.43,
+   "t1": 25.144331,
+   "texto": "Perdida"
+  },
+  {
+   "t0": 17.43,
+   "t1": 25.144331,
+   "texto": "Efectivo"
+  },
+  {
+   "t0": 17.43,
+   "t1": 25.144331,
+   "texto": "Auditiva"
+  },
+  {
+   "t0": 17.43,
+   "t1": 25.144331,
+   "texto": "y'Seguro"
+  },
+  {
+   "t0": 17.43,
+   "t1": 25.144331,
+   "texto": "Garantia de 30 dias"
+  },
+  {
+   "t0": 17.43,
+   "t1": 25.144331,
+   "texto": "Hazclicenel boton"
+  },
+  {
+   "t0": 17.43,
+   "t1": 25.144331,
+   "texto": "deMASINFORMACION"
+  },
+  {
+   "t0": 17.43,
+   "t1": 25.144331,
+   "texto": "Auditis."
+  },
+  {
+   "t0": 17.43,
+   "t1": 25.144331,
+   "texto": "Segurn"
+  },
+  {
+   "t0": 17.43,
+   "t1": 25.144331,
+   "texto": "Garantia de30 dias"
+  },
+  {
+   "t0": 17.43,
+   "t1": 25.144331,
+   "texto": "Compra 2unidadesy"
+  },
+  {
+   "t0": 17.43,
+   "t1": 25.144331,
+   "texto": "llevate la tercera gratis"
+  },
+  {
+   "t0": 17.43,
+   "t1": 25.144331,
+   "texto": "Envio gratis"
+  },
+  {
+   "t0": 17.43,
+   "t1": 25.144331,
+   "texto": "Pidelo en Floravance.com"
+  }
+ ]
+}

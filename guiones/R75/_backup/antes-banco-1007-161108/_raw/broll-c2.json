@@ -1,0 +1,72 @@
+[
+ {
+  "id": "c2-P03-MUJER-DUDA",
+  "titulo": "mujer preocupada de pie en la cocina con los anteojos en la mano",
+  "para": "c2 [HOOK]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 50 años, pelo castaño a los hombros, suéter beige, de pie en la puerta de una cocina de día, mirando los anteojos en la mano, de frente, preocupada. Plano medio.",
+  "veo": "Static camera. She turns the glasses in her hand and sighs, worried. No dialogue.",
+  "nota": "t9 plano 3 · 9,3-10,93 s · pantalla completa · VIDEO. Es OTRA mujer, filmada por otro (no el avatar del a-roll). En la ref mira de frente, sin hablar, con luz cálida tenue; el subtítulo es el estándar de la casa. Nota: ACTING con persona de otra pieza SELFIE, mezcla de 4 y 5 que la ref hace."
+ },
+ {
+  "id": "c2-P04-SELFIE-FRASCO",
+  "titulo": "insert: la misma mujer del a-roll, selfie con el frasco junto a la ventana",
+  "para": "c2 [DOLOR 2/2]",
+  "org": "madre",
+  "estilo": "SELFIE",
+  "nanobanana": "ugc, iphone selfie shot. Mujer argentina 48 años, pelo castaño con canas, aros dorados, remera verde azulada, sentada en un living junto a una ventana, frasco de gotero Mentra en la mano izquierda. Mira a cámara, boca cerrada.",
+  "veo": "Static camera. Selfie framing, she lifts the Mentra dropper bottle slightly toward the lens. Mouth closed. No dialogue.",
+  "nota": "t9 plano 4 (primera parte) · 10,93-14,35 s · insert sobre el a-roll, recuadro con la mujer · VIDEO. = MISMA MUJER DEL A-ROLL, pero en OTRO lugar (living con ventana en vez del comedor). En la ref es la misma selfie hablando; acá va mudo y el audio es el del a-roll."
+ },
+ {
+  "id": "c2-P04b-SELFIE-CERCA",
+  "titulo": "insert: la misma mujer, más cerca, gesticulando con el frasco",
+  "para": "c2 [DOLOR 2/2]",
+  "org": "madre",
+  "estilo": "SELFIE",
+  "nanobanana": "ugc, iphone selfie shot. Mujer argentina 48 años, pelo castaño con canas, aros dorados, remera verde azulada, sentada en el comedor, plano muy cercano al rostro, frasco de gotero Mentra a la izquierda del cuadro. Mira a cámara, sonriente.",
+  "veo": "Static camera. Selfie framing, she tilts her head and smiles, the Mentra dropper bottle still in her hand. Mouth closed. No dialogue.",
+  "nota": "t9 plano 4 (segunda parte) · 14,35-17,77 s · insert sobre el a-roll · VIDEO. = MISMA MUJER DEL A-ROLL. Segundo clip para cubrir los 6,8 s del plano (tope 4 s por clip)."
+ },
+ {
+  "id": "c2-P05-RENDER-ACTIVOS",
+  "titulo": "render 3d: siete activos convergen en un gotero dentro del cuerpo",
+  "para": "c2 [PRODUCTO 1/3]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3D del torso translúcido de una mujer, siete chorros de líquido de colores distintos que convergen en un gotero de vidrio con líquido rosa al centro, fondo ámbar cálido. Nadie más en cuadro. no text.",
+  "veo": "Slow push-in. The colored liquid streams spiral toward the glass dropper at the center. No dialogue.",
+  "nota": "t9 plano 5 · 17,77-18,97 s · pantalla completa · VIDEO. En la ref un cartel dentro de la imagen dice «8 INGREDIENTES TRABAJANDO JUNTOS» (cápsulas): acá no se genera texto; si va un cartel con «siete activos», va en edición."
+ },
+ {
+  "id": "c2-P06-MANOS-GOTERO",
+  "titulo": "manos de mujer con el frasco Mentra en la mesada",
+  "para": "c2 [PRODUCTO 2/3]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up manos de mujer de pie junto a una mesada de cocina soleada, sostienen un frasco de gotero Mentra con dos dedos; no mira a cámara, sólo las manos en cuadro.",
+  "veo": "Static camera. The fingers hold the Mentra dropper bottle still while sunlight shifts on the counter. No dialogue.",
+  "nota": "t9 plano 6 · 18,97-20,23 s · pantalla completa · VIDEO. En la ref: dos dedos sostienen una cápsula blanca sobre una mesada con luz de sol. Para «quince gotas a la mañana y quince a la noche»."
+ },
+ {
+  "id": "c2-P08-PASTILLERO-BLANCO",
+  "titulo": "se vuelcan cápsulas de un pote blanco en el pastillero semanal",
+  "para": "c2 [PRODUCTO 3/3]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up manos: una mano vuelca un pote blanco de cápsulas azules y blancas en un pastillero semanal de plástico sobre una mesa de madera clara; luz de ventana. Sólo las manos en cuadro. no text.",
+  "veo": "Static camera. The hand tips the white bottle and capsules fall into the pill organizer. No dialogue.",
+  "nota": "t9 plano 8 · 23,07-25,23 s · pantalla completa · VIDEO. Es el producto de farmacia (sin marca, no es Mentra). En la ref sí hay un sello encima en 23,25-26,75 s (caja verde con texto oscuro) y otro de caja amarilla en 25,25-26,25 s; su texto no se lee en el análisis: se decide en edición."
+ },
+ {
+  "id": "c2-P09-PASTILLERO-AMBAR",
+  "titulo": "se vuelcan pastillas de un pote ámbar en el mismo pastillero",
+  "para": "c2 [PRODUCTO 3/3]",
+  "org": "derivada de c2-P08-PASTILLERO-BLANCO",
+  "estilo": "PRODUCT",
+  "nanobanana": "Sobre «c2-P08-PASTILLERO-BLANCO»: la mano vuelca ahora un pote ámbar de pastillas amarillas, el pote blanco queda al fondo.",
+  "veo": "Static camera. The hand tips the amber bottle and yellow pills fall toward the pill organizer. No dialogue.",
+  "nota": "t9 plano 9 · 25,23-26,57 s · pantalla completa · VIDEO. Mismo pastillero y misma mesa que plano 8; cambia el pote (ámbar) y las pastillas (amarillas)."
+ }
+]

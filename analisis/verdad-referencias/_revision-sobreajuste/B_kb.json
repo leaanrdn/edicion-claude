@@ -1,0 +1,146 @@
+[
+ {
+  "fuente": "3d_oscuro",
+  "movimiento_real": "zoom 0.0004/cuadro",
+  "movimiento": "video",
+  "act_10fps": 0.48,
+  "dif_principio_fin": 10.18,
+  "residuo": 1.35,
+  "transformacion": null,
+  "motivo": null
+ },
+ {
+  "fuente": "3d_oscuro",
+  "movimiento_real": "zoom 0.001/cuadro",
+  "movimiento": "video",
+  "act_10fps": 1.0,
+  "dif_principio_fin": 18.75,
+  "residuo": 1.81,
+  "transformacion": null,
+  "motivo": null
+ },
+ {
+  "fuente": "3d_oscuro",
+  "movimiento_real": "zoom 0.0025/cuadro",
+  "movimiento": "video",
+  "act_10fps": 2.3,
+  "dif_principio_fin": 26.83,
+  "residuo": 3.05,
+  "transformacion": null,
+  "motivo": null
+ },
+ {
+  "fuente": "3d_oscuro",
+  "movimiento_real": "paneo 1,25x",
+  "movimiento": "zoom_paneo",
+  "act_10fps": 3.59,
+  "dif_principio_fin": 30.9,
+  "residuo": 0.56,
+  "transformacion": {
+   "escala": 0.999,
+   "tx": 0.177,
+   "ty": -0.0
+  },
+  "motivo": null
+ },
+ {
+  "fuente": "persona",
+  "movimiento_real": "zoom 0.0004/cuadro",
+  "movimiento": "zoom_paneo",
+  "act_10fps": 0.32,
+  "dif_principio_fin": 6.78,
+  "residuo": 0.88,
+  "transformacion": {
+   "escala": 0.968,
+   "tx": 0.016,
+   "ty": 0.016
+  },
+  "motivo": null
+ },
+ {
+  "fuente": "persona",
+  "movimiento_real": "zoom 0.001/cuadro",
+  "movimiento": "zoom_paneo",
+  "act_10fps": 0.68,
+  "dif_principio_fin": 14.71,
+  "residuo": 1.18,
+  "transformacion": {
+   "escala": 0.923,
+   "tx": 0.039,
+   "ty": 0.038
+  },
+  "motivo": null
+ },
+ {
+  "fuente": "persona",
+  "movimiento_real": "zoom 0.0025/cuadro",
+  "movimiento": "video",
+  "act_10fps": 1.44,
+  "dif_principio_fin": 24.62,
+  "residuo": 1.61,
+  "transformacion": null,
+  "motivo": null
+ },
+ {
+  "fuente": "persona",
+  "movimiento_real": "paneo 1,25x",
+  "movimiento": "zoom_paneo",
+  "act_10fps": 2.62,
+  "dif_principio_fin": 36.02,
+  "residuo": 0.43,
+  "transformacion": {
+   "escala": 1.0,
+   "tx": 0.177,
+   "ty": 0.0
+  },
+  "motivo": null
+ },
+ {
+  "fuente": "producto",
+  "movimiento_real": "zoom 0.0004/cuadro",
+  "movimiento": "zoom_paneo",
+  "act_10fps": 0.28,
+  "dif_principio_fin": 5.28,
+  "residuo": 0.97,
+  "transformacion": {
+   "escala": 0.968,
+   "tx": 0.016,
+   "ty": 0.016
+  },
+  "motivo": null
+ },
+ {
+  "fuente": "producto",
+  "movimiento_real": "zoom 0.001/cuadro",
+  "movimiento": "video",
+  "act_10fps": 0.6,
+  "dif_principio_fin": 12.08,
+  "residuo": 1.37,
+  "transformacion": null,
+  "motivo": null
+ },
+ {
+  "fuente": "producto",
+  "movimiento_real": "zoom 0.0025/cuadro",
+  "movimiento": "video",
+  "act_10fps": 1.53,
+  "dif_principio_fin": 24.25,
+  "residuo": 2.34,
+  "transformacion": null,
+  "motivo": null
+ },
+ {
+  "fuente": "producto",
+  "movimiento_real": "paneo 1,25x",
+  "movimiento": "zoom_paneo",
+  "act_10fps": 3.0,
+  "dif_principio_fin": 26.99,
+  "residuo": 0.73,
+  "transformacion": {
+   "escala": 0.998,
+   "tx": 0.177,
+   "ty": 0.0
+  },
+  "motivo": null
+ }
+]

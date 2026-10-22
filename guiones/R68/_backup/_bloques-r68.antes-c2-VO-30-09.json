@@ -1,0 +1,190 @@
+{
+  "notas": [
+    "Doc de bloques de **R68** (RENOVADA «REFERENCIAS 3» · jj1-jj7 · UGC con IA). Texto **verbatim** del `.docx` del cliente, cortado en bloques de **8 s** (formato silencio).",
+    "⚠ **Las 7 referencias son de la competencia (parche Tinicalm):** en ningún prompt va el parche, la caja del competidor ni el gesto de pegarlo detrás de la oreja — el producto es siempre el **frasco de gotero Mentra**.",
+    "Fichas visuales de cada referencia: `analisis/composicion/R68-referencias.md`. Manda el guión en quién habla; la referencia, en encuadre, lugar y b-roll.",
+    "Fuera de la referencia: las tomas de NOCHE de jj1/jj3 (pasan a día), la chicharra en el oído de jj3 y el envase dibujado dentro de la lámina de jj6.",
+    "La placa-slideshow sin voz (c7, jj7) va aparte: `mentra-r68-lunes-placas.md`."
+  ],
+  "broll": [
+    {
+      "id": "c6-FLASH",
+      "titulo": "flashback: el otorrino joven en una consulta",
+      "para": "c6 [DOLOR 2/2]",
+      "org": "madre · el MISMO otorrino de c6, 30 años más joven",
+      "estilo": "ACTING",
+      "nanobanana": "ugc, iphone shot. Otorrino argentino 38 años, pelo oscuro y bigote, guardapolvo blanco, revisa con un otoscopio el oído de un paciente sentado en un consultorio de día. Plano medio. No mira a cámara. no text.",
+      "veo": "Cámara fija. Él examina el oído del paciente con el otoscopio y anota algo. No habla. Sin voz.",
+      "nota": "jj6: flashback en BLANCO Y NEGRO de una consulta (VIDEO con movimiento → se genera, nunca foto congelada). Se pasa a b/n en edición. Entra sobre «Lo escuché cientos de veces», a pantalla completa, mudo."
+    }
+  ],
+  "creativos": {
+    "1": {
+      "titulo": "1 · de jj1 — Otorrino · las 4 soluciones fallidas (avatar médico)",
+      "generacion": "silencio",
+      "genero": "FEMALE",
+      "edad": 52,
+      "imagenes": [
+        [
+          "Consultorio",
+          "madre",
+          "ugc, iphone shot. Otorrinolaringóloga argentina 52 años, pelo castaño entrecano, camisa celeste bajo guardapolvo blanco, sentada, lapicera en la mano, consultorio de día, lámina del oído en la pared. Plano medio a la altura de los ojos. Mira a cámara. no text."
+        ],
+        [
+          "ConsultorioFrasco",
+          "derivada",
+          "Sobre «Consultorio»: misma mujer, mismo encuadre y misma luz, ahora sostiene un frasco de gotero Mentra cerrado en la mano, a la altura del pecho. Mira a cámara."
+        ]
+      ],
+      "mapa": {
+        "HOOK 1/2": 0,
+        "HOOK 2/2": 0,
+        "DOLOR 1/2": 0,
+        "DOLOR 2/2": 0,
+        "DOLOR + SEMILLA DE CONSECUENCIA": 0,
+        "SEMILLA DE CONSECUENCIA": 0,
+        "PRODUCTO 1/3": 0,
+        "PRODUCTO 2/3": 1,
+        "PRODUCTO 3/3": 1,
+        "PRUEBA SOCIAL": 1,
+        "PRUEBA SOCIAL + OFERTA": 1,
+        "OFERTA": 1
+      },
+      "objeto_en_mano": true,
+      "_objeto_en_mano": "jj1 (ficha R68, 28-09): la otorrino gesticula a veces con una LAPICERA → va en la madre. El frasco Mentra entra cuando la voz NOMBRA Mentra (PRODUCTO 2/3) y sigue hasta el final. Sin «no text» en la derivada.",
+      "senalar": {"DOLOR 1/2": "oído"},
+      "winner": "jj1",
+      "nota": "Referencia `jj1`: otorrino a cámara, plano medio fijo, consultorio de día con lámina del oído y estantería. **MUJER 52**, como en la referencia (Leandro 29-09: «R68-c1 ES FEMALE», pisa el «hombre 52» del 28-09); el texto pasa a «otorrinolaringóloga» por concordancia. Se diferencia del otorrino de c6 (hombre 68). B-roll del banco a pantalla completa: 3D de la pastilla de ginkgo disolviéndose en el estómago, microcirculación, audífono, ruido blanco; placas «1 · 2 · 3 · 4» en edición sobre cada solución. Fuera: la toma nocturna del hombre con la laptop.",
+      "clip_s": 8,
+      "relleno": {
+        "HOOK 2/2": "Esto lo tendría que saber todo el mundo. No lo tomes a la ligera.",
+        "DOLOR 1/2": "Es una de esas cosas que conviene saber. Así es.",
+        "DOLOR 2/2": "Y te lo digo con conocimiento de causa. Te juro.",
+        "DOLOR + SEMILLA DE CONSECUENCIA": "Posta.",
+        "SEMILLA DE CONSECUENCIA": "Es algo que casi nadie te explica. Es real.",
+        "PRODUCTO 1/3": "Eso es lo que quiero que entiendas. Es un punto clave.",
+        "PRODUCTO 2/3": "Te lo cuento tal cual es.",
+        "PRODUCTO 3/3": "Y esto le pasa a muchísima gente. Pensalo un segundo.",
+        "PRUEBA SOCIAL": "Lo digo con total tranquilidad. Escuchá bien lo que te digo.",
+        "PRUEBA SOCIAL + OFERTA": "Lo repito porque importa mucho. Y nadie te lo dice así de claro. Es así.",
+        "OFERTA": "Te lo digo en serio."
+      }
+    },
+    "2": {
+      "titulo": "2 · de jj2 — Diario en 1ª persona (avatar que lo sufre)",
+      "generacion": "silencio",
+      "genero": "MALE",
+      "edad": 42,
+      "imagenes": [
+        [
+          "Dia0",
+          "madre",
+          "ugc, iphone selfie shot. Hombre argentino 42 años, pelo corto oscuro, buzo gris con capucha, sentado en el sillón de su living de día, cansado. Primer plano, celular a la altura de la cara. Mira a cámara. no text."
+        ],
+        [
+          "Dia0Frasco",
+          "derivada",
+          "Sobre «Dia0»: mismo hombre, mismo encuadre y misma luz, ahora sostiene un frasco de gotero Mentra cerrado junto a la cara. Mira a cámara."
+        ],
+        [
+          "Dia7",
+          "derivada",
+          "Sobre «Dia0»: mismo hombre, ahora con chaleco reflectante de trabajo, reubicado en la cabina de su camioneta estacionada, de día, volante y parabrisas detrás, frasco de gotero Mentra cerrado en la mano. Primer plano selfie, tranquilo. Mira a cámara."
+        ],
+        [
+          "Dia20",
+          "derivada",
+          "Sobre «Dia0»: mismo hombre, ahora con remera blanca, en el mismo living de día, sonriente y descansado, sostiene un frasco de gotero Mentra cerrado. Primer plano selfie. Mira a cámara."
+        ]
+      ],
+      "mapa": {
+        "HOOK": 0,
+        "HOOK + DOLOR": 0,
+        "DOLOR + SEMILLA DE CONSECUENCIA": 0,
+        "PRODUCTO 1/2": 1,
+        "PRODUCTO 2/2": 2,
+        "PRUEBA SOCIAL": 3,
+        "OFERTA": 3
+      },
+      "objeto_en_mano": true,
+      "_objeto_en_mano": "jj2 (ficha R68, 28-09): el hombre tiene la caja del competidor en la mano en varias tomas (mesa, camioneta, living) → frasco Mentra desde que la voz NOMBRA Mentra (PRODUCTO 1/2) y en Día 7 y Día 20. Día 0 sin frasco. Sin «no text» en las derivadas.",
+      "winner": "jj2",
+      "nota": "Referencia `jj2`: DIARIO en SELFIE (él sostiene el celular, no espejo), el mismo hombre en lugares distintos según el día: Día 0 living · Día 7 **cabina de su camioneta estacionada, de día** (Leandro 28-09) · Día 20 living. Placas **DÍA 0 / DÍA 7 / DÍA 20** en edición. B-roll: 3D del banco (cabeza con ondas, el frasco). El gimnasio de la referencia no entra (el guión no lo nombra).",
+      "clip_s": 8,
+      "relleno": {
+        "HOOK": "Esto lo tendría que saber todo el mundo. Así de simple.",
+        "HOOK + DOLOR": "Es una de esas cosas que conviene saber. Así es.",
+        "DOLOR + SEMILLA DE CONSECUENCIA": "Eso es lo que quiero que entiendas.",
+        "PRODUCTO 1/2": "Posta.",
+        "PRODUCTO 2/2": "Y te lo digo con conocimiento de causa. Es algo que casi nadie te explica.",
+        "PRUEBA SOCIAL": "Y esto le pasa a muchísima gente.",
+        "OFERTA": "Es más común de lo que parece."
+      }
+    },
+    "3": {
+      "titulo": "3 · de jj3 — «Dejá de leer foros de gente resignada» (VO sobre b-roll)",
+      "genero": "MALE",
+      "edad": 55,
+      "winner": "jj3",
+      "nota": "Referencia `jj3`: **VO sobre b-roll** (Leandro 28-09, como la referencia), corte cada ~3 s: un hombre de perfil que lee foros en el celular, pastillas en la mesada, frasco de ginkgo, la cabeza entre las manos + 3D. Se edita con `/ugc-broll-ad`. Fuera: el dormitorio de NOCHE (pasa a día: la noche se cuenta) y la ilustración de chicharras en el oído (vocabulario prohibido).",
+      "raw": "**LOS 10 CLIPS A GENERAR + 3 DEL BANCO** — **3-4 s cada uno y todos mudos**; la voz va aparte, en una sola lectura (al final). El hombre es el MISMO en todos (argentino 55 años, canoso, camisa azul), siempre de día, filmado por otro (ACTING: no mira a cámara) — se escribe entero en cada prompt. Cierra PRODUCT real.\n\n### ▸ Clip **01 · lee el foro en el celular** — `[HOOK 1/2]`\n\n`Nanobanana Pro:` `ugc, iphone shot. Hombre argentino 55 años, canoso, camisa azul, sentado en el sillón del living de día, lee el celular con gesto preocupado, pantalla sin texto legible. Plano medio. No mira a cámara. no text.`\n\n`Veo 3.1:` `Static camera. He scrolls on his phone slowly, frowning. No dialogue.`\n\n### ▸ Clip **02 · se toma la cabeza** — `[HOOK 2/2]`\n\n`Nanobanana Pro:` `ugc, iphone shot. Hombre argentino 55 años, canoso, camisa azul, sentado a la mesa de la cocina de día, la cabeza entre las manos, el celular sobre la mesa. Plano medio. No mira a cámara. no text.`\n\n`Veo 3.1:` `Static camera. He rubs his forehead and sighs, discouraged. No dialogue.`\n\n### ▸ Clip **03 · el pitido (3D)** — `[DOLOR 1/2]` — **BANCO**\n\n3D DIGITAL REPRESENTATION del banco: cabeza/oído con ondas que laten (buscar por contenido en el índice local, `[sin usar]`).\n\n### ▸ Clip **04 · las pastillas en la mesada** — `[DOLOR 2/2]` plano A\n\n`Nanobanana Pro:` `ugc, iphone shot. Hombre argentino 55 años, canoso, camisa azul, de pie en la cocina de día, toma una pastilla con un vaso de agua, varios frascos de suplementos sobre la mesada. Plano medio. No mira a cámara. no text.`\n\n`Veo 3.1:` `Static camera. He swallows a pill with a sip of water. No dialogue.`\n\n### ▸ Clip **05 · la pastilla se destruye en el estómago (3D)** — `[DOLOR 2/2]` plano B — **BANCO**\n\n3D DIGITAL REPRESENTATION del banco: la cápsula que se disuelve en el estómago.\n\n### ▸ Clip **06 · los auriculares de ruido** — `[DOLOR 2/2]` plano C\n\n`Nanobanana Pro:` `ugc, iphone shot. Hombre argentino 55 años, canoso, camisa azul, sentado en el sillón del living de día con auriculares grandes puestos, ojos cerrados, gesto tenso. Plano medio. No mira a cámara. no text.`\n\n`Veo 3.1:` `Static camera. He presses the headphones against his ears, still tense. No dialogue.`\n\n### ▸ Clip **07 · escribe con bronca** — `[SEMILLA DE CONSECUENCIA]` plano A\n\n`Nanobanana Pro:` `ugc, iphone shot. Hombre argentino 55 años, canoso, camisa azul, sentado frente a la notebook en el escritorio de día, tipea rápido con gesto de bronca, pantalla de espaldas a cámara. Plano medio. No mira a cámara. no text.`\n\n`Veo 3.1:` `Static camera. He types fast, then stops and shakes his head. No dialogue.`\n\n### ▸ Clip **08 · se resigna** — `[SEMILLA DE CONSECUENCIA]` plano B\n\n`Nanobanana Pro:` `ugc, iphone shot. Hombre argentino 55 años, canoso, camisa azul, de pie junto a la ventana del living de día, mira afuera resignado, se toca la oreja. Plano medio. No mira a cámara. no text.`\n\n`Veo 3.1:` `Static camera. He touches his ear and lowers his gaze. No dialogue.`\n\n### ▸ Clip **09 · la circulación al oído (3D)** — `[PRODUCTO 1/3]` — **BANCO**\n\n3D DIGITAL REPRESENTATION del banco: microcirculación / vasos finos llegando al oído.\n\n### ▸ Clip **10 · el frasco en la mano** — `[PRODUCTO 2/3]`\n\n`Nanobanana Pro:` `Close-up de la mano de un hombre sentado a la mesa de la cocina de día, sostiene un frasco de gotero Mentra cerrado que llena el cuadro. No mira a cámara.`\n\n`Veo 3.1:` `Static camera. He turns the bottle slowly in his hand. No dialogue.`\n\n### ▸ Clip **11 · el gotero afuera** — `[PRODUCTO 3/3]`\n\n`Nanobanana Pro:` `ugc, iphone shot. Hombre argentino 55 años, canoso, camisa azul, de pie en la cocina de día, sostiene el gotero afuera del frasco de gotero Mentra con líquido rosa, lejos de la boca. Primer plano. No mira a cámara.`\n\n`Veo 3.1:` `Static camera. He holds the dropper steady above the bottle, no drops falling. No dialogue.`\n\n> Justo después de este clip, si hace falta mostrar la toma: **corte al 3D sublingual del banco** (`sublingual/`, p. ej. `the_drops_absorb_und_1783638239184.mp4`); la pipeta NUNCA entra a la boca en UGC.\n\n### ▸ Clip **12 · tranquilo en el living** — `[PRUEBA SOCIAL + OFERTA]`\n\n`Nanobanana Pro:` `ugc, iphone shot. Hombre argentino 55 años, canoso, camisa azul, sentado en el sillón del living de día, lee un libro tranquilo y sonríe apenas. Plano medio. No mira a cámara. no text.`\n\n`Veo 3.1:` `Static camera. He turns a page calmly and smiles. No dialogue.`\n\n### ▸ Clip **13 · el frasco en primer plano** — `[OFERTA]`\n\n`Nanobanana Pro:` `Close-up de un frasco de gotero Mentra cerrado sobre una mesa de madera con luz de día. Nadie en cuadro.`\n\n`Veo 3.1:` `Static camera. Soft daylight moves across the bottle. No dialogue.`\n\n---\n\n### ▸ **EL VO — una sola lectura, corrida**\n\n> Voz masculina, 55 años: cercana y firme, de alguien que sabe del tema; seria al principio, esperanzadora al final. Se genera **entera de una vez** y los 13 clips se cortan encima con `/ugc-broll-ad`. **Sin `Corte.`**.\n\n```\nMirá lo que le pasa a tu pitido en el oído cuando dejás de leer a la gente resignada en los foros de tinnitus. Si pasaste noches leyendo que 'no tiene cura, que es para siempre', esto te interesa.\n\nEl problema de esos foros no es que mientan: es que están llenos de gente que probó las soluciones equivocadas y sacó la conclusión equivocada. Ginkgo en pastilla que se destruye en el estómago, terapia de sonido que solo tapa, audífonos carísimos… nadie estaba tratando el origen.\n\nY cada uno que fracasa lo escribe, y el que llega después lee que no hay esperanza. Así te convencen de que te resignes.\n\nPero el origen de la enorme mayoría de los casos es la mala circulación al oído y el estrés. Por eso Mentra va justo ahí: un gotero sublingual con 7 activos —ginkgo, melisa y vitaminas— que ayudan a mejorar el riego y a calmar esa hiperactividad, sin pasar por el estómago.\n\nY a diferencia de lo que leíste, a la gente le baja de a poco: más de 5.000 personas ya lo usan para bajarlo. 15 gotas a la mañana y 15 a la noche. La próxima vez que abras ese foro, que sea para contar tu propia historia. 60 días de garantía y hoy 2x1 con envío gratis. Link abajo.\n```"
+    },
+    "4": {
+      "titulo": "4 · de jj4 — «Mirá lo que le ocurre a tu oído» (mecanismo · VO sobre b-roll)",
+      "genero": "FEMALE",
+      "edad": 45,
+      "winner": "jj4",
+      "nota": "Referencia `jj4`: **VO sobre animación del mecanismo**, corte cada ~3 s, sin avatar hablante. Lo del competidor (manos con guantes pegando el parche detrás de la oreja, la caja en la bandeja del avión, «se absorbe por la piel») pasa a **sublingual**: el 3D sublingual del banco y el frasco Mentra. Se edita con `/ugc-broll-ad`.",
+      "raw": "**LOS 5 CLIPS A GENERAR + 6 DEL BANCO** — **3-4 s cada uno y todos mudos**; la voz va aparte, en una sola lectura (al final). La mujer es la MISMA en los clips de acting (argentina 50 años, pelo castaño claro a los hombros, sweater verde), siempre de día, filmada por otro (ACTING: no mira a cámara). Cierra PRODUCT real.\n\n### ▸ Clip **01 · el oído recibe (3D)** — `[HOOK]` — **BANCO**\n\n3D DIGITAL REPRESENTATION del banco: oído interno que se ilumina cuando le llega un flujo dorado (buscar por contenido en el índice local, `[sin usar]`).\n\n### ▸ Clip **02 · prueba de todo por afuera** — `[DOLOR]` plano A\n\n`Nanobanana Pro:` `ugc, iphone shot. Mujer argentina 50 años, pelo castaño claro a los hombros, sweater verde, sentada en el borde de la cama de día, se pone un tapón en el oído, frustrada. Plano medio. No mira a cámara. no text.`\n\n`Veo 3.1:` `Static camera. She pushes the earplug in, then takes it out and sighs. No dialogue.`\n\n### ▸ Clip **03 · el ruido blanco** — `[DOLOR]` plano B\n\n`Nanobanana Pro:` `ugc, iphone shot. Mujer argentina 50 años, pelo castaño claro a los hombros, sweater verde, sentada en el sillón del living de día, con auriculares puestos, se toca la sien, cansada. Plano medio. No mira a cámara. no text.`\n\n`Veo 3.1:` `Static camera. She presses her temple and closes her eyes. No dialogue.`\n\n### ▸ Clip **04 · el oído interno sin flujo (3D)** — `[SEMILLA DE CONSECUENCIA]` — **BANCO**\n\n3D DIGITAL REPRESENTATION del banco: oído interno / cóclea con vasos finos apagados.\n\n### ▸ Clip **05 · el frasco y el gotero** — `[PRODUCTO 1/2]` plano A\n\n`Nanobanana Pro:` `Close-up de una mano que sostiene el gotero afuera de un frasco de gotero Mentra, con líquido rosa, sobre una mesada de cocina con luz de día. Nadie más en cuadro.`\n\n`Veo 3.1:` `Static camera. The hand holds the dropper steady above the bottle, no drops falling. No dialogue.`\n\n### ▸ Clip **06 · la gota bajo la lengua (3D)** — `[PRODUCTO 1/2]` plano B — **BANCO**\n\n3D sublingual del banco (`sublingual/`, p. ej. `the_drops_absorb_und_1783638239184.mp4`): las gotas se absorben bajo la lengua y pasan a la sangre.\n\n### ▸ Clip **07 · de la sangre al oído (3D)** — `[PRODUCTO 1/2]` plano C — **BANCO**\n\n3D DIGITAL REPRESENTATION del banco: torrente sanguíneo que sube hacia la zona del oído.\n\n### ▸ Clip **08 · la microcirculación se abre (3D)** — `[PRODUCTO 2/2]` — **BANCO**\n\n3D DIGITAL REPRESENTATION del banco: vasos finos que se abren y se llenan de flujo alrededor del oído interno.\n\n### ▸ Clip **09 · tranquila en su casa** — `[PRUEBA SOCIAL]` plano A\n\n`Nanobanana Pro:` `ugc, iphone shot. Mujer argentina 50 años, pelo castaño claro a los hombros, sweater verde, sentada en el sillón del living de día, lee tranquila con una taza de té, sonríe. Plano medio. No mira a cámara. no text.`\n\n`Veo 3.1:` `Static camera. She sips her tea and smiles calmly. No dialogue.`\n\n### ▸ Clip **10 · el oído en calma (3D)** — `[PRUEBA SOCIAL]` plano B — **BANCO**\n\n3D DIGITAL REPRESENTATION del banco: el oído con flujo parejo, ondas que se apagan.\n\n### ▸ Clip **11 · el frasco en primer plano** — `[OFERTA]`\n\n`Nanobanana Pro:` `Close-up de un frasco de gotero Mentra cerrado sobre una mesa de madera junto a una planta, con luz de día. Nadie en cuadro.`\n\n`Veo 3.1:` `Static camera. Soft daylight moves across the bottle. No dialogue.`\n\n---\n\n### ▸ **EL VO — una sola lectura, corrida**\n\n> Voz femenina, 45 años: curiosa y clara, como quien revela algo; tranquila, sin apuro. Se genera **entera de una vez** y los 11 clips se cortan encima con `/ugc-broll-ad`. **Sin `Corte.`**.\n\n```\nMirá lo que le ocurre a tu oído cuando por fin le llega lo que necesita para bajar el zumbido.\n\nPorque el que convive con ese pitido probó de todo por afuera, pero nada llegó a la zona donde nace el ruido. Y esa es la clave: si el activo no llega al oído interno, el zumbido no se mueve.\n\nCon Mentra, las gotas van debajo de la lengua directo a la sangre, y de ahí a la zona del oído, ayudando a abrir la microcirculación que alimenta el oído interno. 7 activos, sin pasar por el estómago.\n\nCon las semanas, el zumbido empieza a pesar cada vez menos. Más de 5.000 personas ya lo usan para bajarlo.\n\n15 gotas a la mañana y 15 a la noche. 60 días de garantía y hoy 2x1 con envío gratis. Tocá el botón de abajo.\n```"
+    },
+    "5": {
+      "titulo": "5 · de jj5 — «¿Cuántas contaste?» · conteo de señales (avatar médico)",
+      "generacion": "silencio",
+      "genero": "MALE",
+      "edad": 38,
+      "imagen": "Medico",
+      "prompt": "ugc, iphone shot. Médico argentino 38 años, pelo oscuro rulado, barba corta, ambo celeste, sentado de día frente a una pared clara lisa. Plano medio corto a la altura de los ojos. Mira a cámara, calmo. no text.",
+      "winner": "jj5",
+      "nota": "Referencia `jj5`: **un solo plano sostenido** (0 cortes en 85 s) de médico a cámara, fondo liso poco detallado; no tiene nada en la mano. El cliente pide **conteo en pantalla 1-5 y placas de síntomas** (edición, sobre «Uno, dos, tres, cuatro, cinco»). Pocos b-roll → cada uno con más ruedo (3D de los vasos finos del oído, el sublingual, el frasco).",
+      "clip_s": 8,
+      "relleno": {
+        "DOLOR 1/2": "Esto lo tendría que saber todo el mundo. Es algo que casi nadie te explica.",
+        "DOLOR 2/2": "Es una de esas cosas que conviene saber. Es así, de verdad.",
+        "SEMILLA DE CONSECUENCIA": "Y te lo digo con conocimiento de causa. De verdad.",
+        "SEMILLA DE CONSECUENCIA + PRODUCTO": "Es importante que lo sepas.",
+        "PRUEBA SOCIAL": "Escuchá bien lo que te digo.",
+        "OFERTA": "Lo repito porque importa mucho."
+      }
+    },
+    "6": {
+      "titulo": "6 · de jj6 — Otorrino 40 años · «por qué nada te lo bajó» (avatar médico)",
+      "generacion": "silencio",
+      "genero": "MALE",
+      "edad": 68,
+      "imagen": "Escritorio",
+      "prompt": "ugc, iphone shot. Otorrino argentino 68 años, pelo y bigote canosos, anteojos, guardapolvo blanco, sentado tras un escritorio de madera de día, biblioteca detrás y una lámina del oído con el título INFLAMACIÓN DEL NERVIO AUDITIVO, sin comillas. Plano medio. Mira a cámara. TEXTO SIEMPRE EN ESPAÑOL.",
+      "senalar": {
+        "SEMILLA DE CONSECUENCIA 2/2": "nervio"
+      },
+      "winner": "jj6",
+      "nota": "Referencia `jj6`: otorrino mayor a cámara, plano medio fijo, escritorio de madera y biblioteca, **lámina «INFLAMACIÓN DEL NERVIO AUDITIVO»** detrás (se transcribe el título; el envase del competidor dibujado dentro de la lámina NO pasa). El flashback en blanco y negro de una consulta va como **VIDEO** (b-roll `c6-FLASH`, ACTING del mismo otorrino joven). B-roll del banco: pastilla en el estómago, sangre al oído, el frasco. La «manguera rota» de la nota del cliente no está en su texto: no se agrega.",
+      "clip_s": 8,
+      "relleno": {
+        "HOOK 1/2": "Esto lo tendría que saber todo el mundo. Es una de esas cosas que conviene saber. Así de simple.",
+        "HOOK 2/2": "Pensalo un segundo.",
+        "DOLOR 1/2": "Y te lo digo con conocimiento de causa. Es así, de verdad.",
+        "DOLOR 2/2": "Es algo que casi nadie te explica. Tal cual.",
+        "SEMILLA DE CONSECUENCIA 1/2": "Eso es lo que quiero que entiendas. Y esto le pasa a muchísima gente. Así es.",
+        "SEMILLA DE CONSECUENCIA 2/2": "Lo digo con total tranquilidad. Escuchá bien lo que te digo.",
+        "PRODUCTO 2/2": "Posta.",
+        "PRUEBA SOCIAL": "Lo repito porque importa mucho. Te juro.",
+        "PRUEBA SOCIAL + OFERTA": "Y nadie te lo dice así de claro. Esto conviene tenerlo claro. Es así.",
+        "OFERTA": "De verdad."
+      }
+    }
+  },
+  "notas_final": [
+    "**B-roll:** del banco en edición (buscar por CONTENIDO en el índice local); el último b-roll de cada pieza es el frasco (PRODUCT). A GENERAR: c6-FLASH (flashback) + los clips de c3 (11) y c4 (5).",
+    "**Carteles:** TEXTO HOOK del cliente verbatim en las 6 piezas. Placas: c1 «1·2·3·4», c2 «DÍA 0 / 7 / 20», c5 conteo «1-5»."
+  ]
+}

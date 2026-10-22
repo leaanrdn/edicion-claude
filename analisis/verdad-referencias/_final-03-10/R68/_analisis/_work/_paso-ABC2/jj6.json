@@ -1,0 +1,411 @@
+{
+ "planos": [
+  {
+   "t0": 0.0,
+   "t1": 0.47,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "Médico hablando a cámara en su consultorio frente a una lámina médica explicativa."
+  },
+  {
+   "t0": 0.47,
+   "t1": 2.43,
+   "quien": "broll",
+   "composicion": "insert",
+   "costura": null,
+   "caja": [
+    0.193,
+    0.479,
+    0.815,
+    0.979
+   ],
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "2d",
+   "desc": "Médico en consultorio con recuadro inferior de ilustración surrealista de oído y ratones."
+  },
+  {
+   "t0": 2.43,
+   "t1": 4.57,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Animación 3D anatómica que muestra la colocación del parche detrás de la oreja."
+  },
+  {
+   "t0": 4.57,
+   "t1": 5.13,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "Médico en consultorio hablando a cámara."
+  },
+  {
+   "t0": 5.13,
+   "t1": 6.47,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Render 3D de cabeza humana con ondas concéntricas rojas en el oído."
+  },
+  {
+   "t0": 6.47,
+   "t1": 7.13,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "Médico en consultorio continuando su explicación."
+  },
+  {
+   "t0": 7.13,
+   "t1": 9.03,
+   "quien": "broll",
+   "composicion": "insert",
+   "costura": null,
+   "caja": [
+    0.17,
+    0.6,
+    0.859,
+    0.904
+   ],
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Médico con recuadro superpuesto de hombre sufriendo dolor de oído de noche."
+  },
+  {
+   "t0": 9.03,
+   "t1": 11.57,
+   "quien": "broll",
+   "composicion": "insert",
+   "costura": null,
+   "caja": [
+    0.163,
+    0.567,
+    0.844,
+    0.9
+   ],
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Médico con recuadro superpuesto de modelo 3D del aparato auditivo interno."
+  },
+  {
+   "t0": 11.57,
+   "t1": 14.1,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "Médico sentado en el consultorio explicando su trayectoria."
+  },
+  {
+   "t0": 14.1,
+   "t1": 15.53,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "otro",
+   "desc": "Fotografía retro del médico examinando el oído de un paciente con un otoscopio."
+  },
+  {
+   "t0": 15.53,
+   "t1": 16.97,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "otro",
+   "desc": "Fotografía histórica del médico dando una conferencia en un atril."
+  },
+  {
+   "t0": 16.97,
+   "t1": 23.4,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "Médico hablando a cámara y gesticulando en su consultorio."
+  },
+  {
+   "t0": 23.4,
+   "t1": 25.67,
+   "quien": "broll",
+   "composicion": "insert",
+   "costura": null,
+   "caja": [
+    0.089,
+    0.179,
+    0.904,
+    0.525
+   ],
+   "medio": "foto",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Médico con recuadro comparativo de células dañadas frente a células reparadas."
+  },
+  {
+   "t0": 25.67,
+   "t1": 35.93,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "Médico hablando a cámara explicando los motivos del tinnitus."
+  },
+  {
+   "t0": 35.93,
+   "t1": 38.57,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": true,
+   "tipo_imagen": "persona_muda",
+   "desc": "Fotografía en blanco y negro de médico conversando con paciente en consultorio."
+  },
+  {
+   "t0": 38.57,
+   "t1": 301.39,
+   "quien": "aroll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "habla_a_camara",
+   "desc": "Médico explicando detalladamente la solución y señalando el afiche en su clínica."
+  }
+ ],
+ "transiciones": [
+  {
+   "t": 0.47,
+   "tipo": "disolvencia",
+   "dur": 0.23,
+   "fuente": "segunda_lectura"
+  },
+  {
+   "t": 14.1,
+   "tipo": "luz",
+   "dur": 0.1
+  },
+  {
+   "t": 23.4,
+   "tipo": "zoom",
+   "dur": 0.4
+  }
+ ],
+ "overlays": [
+  {
+   "t0": 23.75,
+   "t1": 25.75,
+   "texto": "CelulasDanadas",
+   "caja": [
+    0.143,
+    0.444,
+    0.457,
+    0.471
+   ],
+   "tipo": "rotulo",
+   "contraste": 131.0,
+   "fuente": "segunda_lectura"
+  },
+  {
+   "t0": 23.75,
+   "t1": 25.75,
+   "texto": "CelulasReparadas",
+   "caja": [
+    0.541,
+    0.449,
+    0.872,
+    0.474
+   ],
+   "tipo": "rotulo",
+   "contraste": 113.0,
+   "fuente": "segunda_lectura"
+  }
+ ],
+ "subtitulo": {
+  "hay": true,
+  "estilo": "caja_blanca_texto_negro",
+  "color_caja": "blanco",
+  "mayusculas": false,
+  "karaoke": false,
+  "y_centro": 0.575,
+  "altura_fija": false,
+  "tramos": [
+   {
+    "t0": 0.0,
+    "t1": 4.25,
+    "y": 0.529
+   },
+   {
+    "t0": 4.58,
+    "t1": 54.25,
+    "y": 0.574
+   },
+   {
+    "t0": 57.25,
+    "t1": 190.25,
+    "y": 0.574
+   },
+   {
+    "t0": 192.75,
+    "t1": 264.75,
+    "y": 0.574
+   },
+   {
+    "t0": 265.25,
+    "t1": 300.75,
+    "y": 0.574
+   }
+  ],
+  "fuente_pos": "ocr"
+ },
+ "estructura": {
+  "broll_hasta_s": 38.57,
+  "pct_persona_sola": 0.94,
+  "gemini": {
+   "broll_hasta_s": 38.57,
+   "pct_persona_sola": 0.94
+  }
+ },
+ "musica": null,
+ "cortes_falsos_scene": [
+  [
+   14.23,
+   14.3
+  ]
+ ],
+ "ref": "jj6",
+ "dur_s": 301.39,
+ "auditado_hasta_s": null,
+ "no_determinado": [],
+ "_meta": {
+  "modelo": "gemini-3.8-flash",
+  "clave": 1,
+  "seg_llamada": 36.9,
+  "llamadas": 1,
+  "cache": false,
+  "errores_validacion": [],
+  "marcas_scene": 16,
+  "racimos": [],
+  "prompt_hash": "b31d2fd7f8"
+ },
+ "_meta_trans": "transiciones_video.py (determinista, sin modelo)",
+ "_meta_fusion": {
+  "pasos": [
+   "_paso-A",
+   "_paso-B",
+   "_paso-C"
+  ],
+  "por": "fusionar_pasos.py"
+ },
+ "_meta_segunda_lectura": {
+  "modelo": "gemini-3.8-flash",
+  "llamadas_con_imagenes": 1,
+  "intentos_api": 3,
+  "cache": false,
+  "seg_llamada": 149.6,
+  "seg_total_sin_cache": 157.6,
+  "seg_preparar": 8.0,
+  "candidatos_transicion": 3,
+  "transiciones_nuevas": 1,
+  "grupos_overlay": 10,
+  "overlays_descartados": 8,
+  "respuesta": {
+   "transiciones": [
+    {
+     "id": 0,
+     "tipo": "disolvencia"
+    },
+    {
+     "id": 1,
+     "tipo": "ninguna"
+    },
+    {
+     "id": 2,
+     "tipo": "corte_seco"
+    }
+   ],
+   "overlays": [
+    {
+     "id": 0,
+     "clase": "imagen"
+    },
+    {
+     "id": 1,
+     "clase": "imagen"
+    },
+    {
+     "id": 2,
+     "clase": "edicion"
+    },
+    {
+     "id": 3,
+     "clase": "edicion"
+    },
+    {
+     "id": 4,
+     "clase": "subtitulo"
+    },
+    {
+     "id": 5,
+     "clase": "imagen"
+    },
+    {
+     "id": 6,
+     "clase": "imagen"
+    },
+    {
+     "id": 7,
+     "clase": "imagen"
+    },
+    {
+     "id": 8,
+     "clase": "subtitulo"
+    },
+    {
+     "id": 9,
+     "clase": "imagen"
+    }
+   ]
+  }
+ }
+}

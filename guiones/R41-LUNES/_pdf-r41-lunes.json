@@ -1,0 +1,114 @@
+{
+  "md": "guiones/R41-LUNES/mentra-r41-lunes-10.md",
+  "out": "C:/Users/user/Downloads/R41-LUNES-guiones.pdf",
+  "titulo": "MENTRA LABS — R41 · LUNES",
+  "subtitulo": "Primera tanda del <b>método nuevo</b>: no se escriben guiones desde cero, se <b>iteran los winners cambiando mínimo el hook</b>. La guía semanal dicta, por creativo, <b>qué video winner se calca</b>, <b>a qué público va</b> y <b>con qué hook abre</b>. El lunes es el día de la <b>fonoaudióloga en cabina y el pizarrón</b>: cinco piezas de cabina, tres de pizarra, una demostración y el <b>BOF de la promo 3x2</b>. Públicos de 45 a 65+, hombres y mujeres.",
+  "intro_titulo": "Qué se calcó, y qué hubo que cambiarles",
+  "intro": "<b>La estructura de cada pieza salió de medir SU winner sobre el video</b>, no de una descripción: duración, cortes por minuto, palabras y el reparto de bloques. El resultado desarma dos costumbres nuestras: <b>ninguno dura 45 segundos</b> —el rango real es de <b>44,7 a 82,6 s</b>— y <b>ninguno se resuelve en siete bloques</b>. Cada pieza se escribió al largo de la suya.<br/><br/><b>Pero los winners no se pueden calcar tal cual, por tres motivos.</b><br/><br/><b>1 · Están todos en fórmula vieja menos uno.</b> Nombran L-Teanina, Hesperidina, Fosfatidilserina y Zinc. Y no está solo en el audio: el v17 tiene los <b>siete vasos rotulados a mano</b> con los activos viejos, y el v13 los tiene <b>escritos en el pizarrón</b>. Cuatro de los diez creativos son del tipo «un síntoma, un activo» —su cuerpo entero <i>es</i> la lista— así que <b>hubo que rehacer cada fila, y también cada rótulo de la imagen</b>.<br/><br/><b>2 · Dos de estos winners ya los habíamos calcado.</b> El c8 salía idéntico a una pieza de R32 (63 frases de seis palabras compartidas: la pieza entera) y el c6 a una de R34. Las dos se <b>reescribieron conservando la estructura</b> —mismo winner, mismo orden, mismo largo— <b>y cambiando las palabras</b>, que es lo que la guía pide cuando dice «estructura».<br/><br/><b>3 · La posología cambió.</b> Donde el winner dice «dos gotas» va <b>treinta gotas por día, quince a la mañana y quince a la noche</b>, y donde dice «revertir» va <b>reducir</b>.",
+  "creativos": [
+    {
+      "n": 1,
+      "publico": "Mujeres 65+ · «a mi edad ya no se toca»",
+      "formato": "DUALCAST · Q&A · cabina de audiometría · calco de v11",
+      "dur": "59 s · 9 bloques",
+      "subs": "karaoke amarillo",
+      "hook": "¿El pitido se puede reducir a mi edad? — Es lo que más me preguntan acá adentro, y hoy, con lo que sabemos, la…",
+      "archivo": "r41-c1_dualcast_cabina-a-mi-edad_mujeres65"
+    },
+    {
+      "n": 2,
+      "publico": "Mujeres 55-64 · once años y cuatro consultas",
+      "formato": "DUALCAST · Q&A · cabina de audiometría · calco de v11",
+      "dur": "61 s · 9 bloques",
+      "subs": "karaoke amarillo",
+      "hook": "Cuatro otorrinos me dijeron que conviva con el pitido, once años. — Y ninguno de los cuatro te sentó donde estás…",
+      "archivo": "r41-c2_dualcast_cabina-cuatro-otorrinos_mujeres55"
+    },
+    {
+      "n": 3,
+      "publico": "Hombres 65+ · nunca lo consultó",
+      "formato": "DUALCAST · Q&A · cabina, una toma continua · calco de v10",
+      "dur": "52 s · 8 bloques",
+      "subs": "karaoke amarillo",
+      "hook": "Tengo el pitido hace años y nunca lo consulté. — Y no es una condena: es una consulta que nunca se hizo, y sí…",
+      "archivo": "r41-c3_dualcast_cabina-nunca-lo-consultaste_hombres65"
+    },
+    {
+      "n": 4,
+      "publico": "Hombres 55-64 · ya gastaron en un audífono",
+      "formato": "DUALCAST · Q&A · cabina con el audífono en cuadro · calco de v10",
+      "dur": "55 s · 8 bloques",
+      "subs": "karaoke amarillo",
+      "hook": "Gasté en audífonos y el pitido sigue igual. — Y esa plata no la tiraste: el aparato hace bien lo suyo, pero lo…",
+      "archivo": "r41-c4_dualcast_cabina-gastaste-en-audifonos_hombres55"
+    },
+    {
+      "n": 5,
+      "publico": "Mujeres 55-64 · dos síntomas de la lista",
+      "formato": "TALKING-HEAD · enumerativa · pizarra blanca, escribe mientras habla · calco de v18",
+      "dur": "75 s · 11 bloques",
+      "subs": "karaoke amarillo",
+      "hook": "Lo más importante que podés tomar para el zumbido de oídos pasados los cuarenta y cinco. Si dos de estos casos son…",
+      "archivo": "r41-c5_talkinghead_pizarra-siete-sintomas_mujeres55"
+    },
+    {
+      "n": 6,
+      "publico": "Hombres 55-64 · «cuál de estos casos es el mío»",
+      "formato": "TALKING-HEAD · enumerativa · guardapolvo y pizarrón de tiza, una sola toma · calco de v13",
+      "dur": "57 s · 10 bloques",
+      "subs": "karaoke amarillo",
+      "hook": "El Ginkgo es el activo más estudiado que existe contra el pitido en los oídos. Fijate cuál de estos casos es el tuyo.",
+      "archivo": "r41-c6_talkinghead_pizarron-cual-es-tu-caso_hombres55"
+    },
+    {
+      "n": 7,
+      "publico": "Mujeres 45-54 · ya toman algo para dormir y algo para los nervios",
+      "formato": "FACELESS · MONO-TEMA · pizarrón, sólo la mano · calco de v16",
+      "dur": "42 s · 8 bloques",
+      "subs": "karaoke amarillo",
+      "hook": "Ya tomás algo para dormir y algo para los nervios, y el zumbido en el oído sigue igual.",
+      "archivo": "r41-c7_faceless_pizarron-no-por-separado_mujeres45"
+    },
+    {
+      "n": 8,
+      "publico": "Mujeres 45-54 · les dijeron que se resignen",
+      "formato": "DUALCAST · Q&A · cabina con la curva en pantalla · calco de v09",
+      "dur": "41 s · 6 bloques",
+      "subs": "karaoke amarillo",
+      "hook": "¿Esto se puede reducir? — Que te digan que te resignes al zumbido no es un diagnóstico: es la forma más rápida de…",
+      "archivo": "r41-c8_dualcast_cabina-no-es-un-diagnostico_mujeres45"
+    },
+    {
+      "n": 9,
+      "publico": "Hombres 65+ · lo que el oído dejó de recibir",
+      "formato": "TALKING-HEAD · demostrativa · los siete vasos sobre la mesa · calco de v17",
+      "dur": "64 s · 9 bloques",
+      "subs": "karaoke amarillo",
+      "hook": "Si el pitido en los oídos no te da tregua nunca después de los cuarenta y cinco, estos siete vasos son exactamente…",
+      "archivo": "r41-c9_talkinghead_siete-vasos_hombres65"
+    },
+    {
+      "n": 10,
+      "publico": "Mujeres 45-54 · BOF, última semana de la promo",
+      "formato": "TALKING-HEAD · unboxing · cocina, la caja recién abierta · calco de v08",
+      "dur": "58 s · 9 bloques",
+      "subs": "karaoke amarillo",
+      "hook": "Me llegó el gotero más vendido para el pitido de oídos. Como es la última semana del tres por dos y envío gratis, aproveché.",
+      "archivo": "r41-c10_talkinghead_unboxing-3x2_mujeres45"
+    }
+  ],
+  "notas": [
+    [
+      "Por qué ocho bloques donde el winner tiene diecisiete frases",
+      "<b>El bloque no es la oración: es el clip.</b> En el v11 la fonoaudióloga habla de corrido y la paciente pregunta cuatro veces — eso son <b>ocho turnos de cámara</b>, no diecisiete.<br/><br/>Las <b>199 palabras del original entran igual</b>, repartidas en ocho bloques de ~130 fonemas en vez de diecisiete de ~60. Lo que se calca es <b>cuánto se dice y en qué orden</b>, no en cuántos renglones lo partió la transcripción.<br/><br/>Y por eso, en dualcast, <b>la pregunta de la voz en off va DENTRO del bloque</b> junto con la respuesta. Separarla fabrica un clip de nueve fonemas al lado de uno de ciento treinta, y el motor —que no alarga el clip, <b>acelera al locutor</b>— hace que las dos voces suenen como dos personas distintas."
+    ],
+    [
+      "La variedad del día está deliberadamente baja",
+      "El método repite <b>el v11 dos veces</b> y <b>el v10 dos veces</b>, y cinco de las diez piezas son Q&A de cabina. No es un descuido: el v10 y el v11 son <b>el mismo guión filmado de dos maneras</b>, así que los pares c1~c2 y c3~c4 salen gemelos por construcción. Lo único que el método permite mover es <b>público, ángulo y hook</b>.<br/><br/><b>Vale la pena mirarlo a mitad de semana.</b> La regla de «formato distinto por renovación» existía porque la audiencia es la misma y ve las diez. Explotar winners <b>sube el piso de cada pieza y baja la variedad del conjunto</b>: si la frecuencia se dispara o el CTR cae, es lo primero a revisar."
+    ],
+    [
+      "Qué mirar cuando lleguen los clips",
+      "<b>1 · La etiqueta del frasco.</b> Es el defecto que descartó el b-roll de producto en R38 y en R39, dos veces seguidas: el motor le escribe texto inventado. Zoom a la etiqueta en el primer frame de todo clip donde el frasco esté en foco.<br/><br/><b>2 · El texto de las pizarras.</b> Las cinco pizarras del c5, el pizarrón del c6, los cuatro del c7 y <b>los siete rótulos de los vasos del c9</b> van leídos palabra por palabra: el motor escribe en inglés apenas puede.<br/><br/><b>3 · El acento, clip por clip.</b> Hay clips que salen neutros («tienes», «vosotros»).<br/><br/><b>4 · Las carpetas <i>adN</i> pueden no ser el creativo N.</b> Se mapea por diálogo y se renombra antes de armar nada."
+    ]
+  ]
+}

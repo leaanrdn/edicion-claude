@@ -1,0 +1,467 @@
+{
+ "ref": "R71-G11",
+ "eventos": [
+  {
+   "t": 0.0,
+   "tipo": "apertura",
+   "que": "apertura None",
+   "donde": null,
+   "orden": 1,
+   "guion": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -28.58,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "hook",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 0.0,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — persona_muda full · de pie · perfil · no mira a cámara · hombre",
+   "donde": null,
+   "t_fin": 4.53,
+   "orden": 2,
+   "guion": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -28.58,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "hook",
+    "en_silencio": true
+   },
+   "guion_fin": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -24.05,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 0.0,
+   "tipo": "musica_entra",
+   "que": "musica (entrada no medida: se asume desde el inicio)",
+   "donde": null,
+   "orden": 3,
+   "guion": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -28.58,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "hook",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 4.53,
+   "tipo": "salida",
+   "que": "salida seco",
+   "donde": null,
+   "orden": 4,
+   "guion": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -24.05,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 4.53,
+   "tipo": "apertura",
+   "que": "apertura seco",
+   "donde": null,
+   "orden": 5,
+   "guion": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -24.05,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 4.53,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — persona_muda full · sentado · perfil · no mira a cámara · hombre",
+   "donde": null,
+   "t_fin": 8.37,
+   "orden": 6,
+   "guion": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -24.05,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   },
+   "guion_fin": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -20.21,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 8.37,
+   "tipo": "salida",
+   "que": "salida seco",
+   "donde": null,
+   "orden": 7,
+   "guion": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -20.21,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 8.37,
+   "tipo": "apertura",
+   "que": "apertura seco",
+   "donde": null,
+   "orden": 8,
+   "guion": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -20.21,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 8.37,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — 3d full",
+   "donde": null,
+   "t_fin": 11.1,
+   "orden": 9,
+   "guion": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -20.21,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   },
+   "guion_fin": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -17.48,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 11.1,
+   "tipo": "salida",
+   "que": "salida seco",
+   "donde": null,
+   "orden": 10,
+   "guion": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -17.48,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 11.1,
+   "tipo": "apertura",
+   "que": "apertura seco",
+   "donde": null,
+   "orden": 11,
+   "guion": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -17.48,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 11.1,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — 3d full",
+   "donde": null,
+   "t_fin": 13.4,
+   "orden": 12,
+   "guion": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -17.48,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   },
+   "guion_fin": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -15.18,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 13.4,
+   "tipo": "salida",
+   "que": "salida seco",
+   "donde": null,
+   "orden": 13,
+   "guion": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -15.18,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 13.4,
+   "tipo": "apertura",
+   "que": "apertura seco",
+   "donde": null,
+   "orden": 14,
+   "guion": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -15.18,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 13.4,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — 3d full · perfil · no mira a cámara",
+   "donde": null,
+   "t_fin": 17.47,
+   "orden": 15,
+   "guion": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -15.18,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   },
+   "guion_fin": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -11.11,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 17.47,
+   "tipo": "salida",
+   "que": "salida seco",
+   "donde": null,
+   "orden": 16,
+   "guion": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -11.11,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 17.47,
+   "tipo": "apertura",
+   "que": "apertura seco",
+   "donde": null,
+   "orden": 17,
+   "guion": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -11.11,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 17.47,
+   "tipo": "plano_entra",
+   "que": "B-ROLL full — persona_muda full · de pie · perfil · no mira a cámara · hombre",
+   "donde": null,
+   "t_fin": 22.53,
+   "orden": 18,
+   "guion": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -11.11,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   },
+   "guion_fin": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -6.05,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 22.53,
+   "tipo": "salida",
+   "que": "salida seco",
+   "donde": null,
+   "orden": 19,
+   "guion": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -6.05,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 22.53,
+   "tipo": "apertura",
+   "que": "apertura seco",
+   "donde": null,
+   "orden": 20,
+   "guion": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -6.05,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 22.53,
+   "tipo": "endcard_entra",
+   "que": "placa/endcard — placa gráfica",
+   "donde": null,
+   "t_fin": 26.47,
+   "orden": 21,
+   "guion": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -6.05,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   },
+   "guion_fin": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -2.11,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 26.47,
+   "tipo": "salida",
+   "que": "salida fundido",
+   "donde": null,
+   "orden": 22,
+   "guion": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -2.11,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 26.47,
+   "tipo": "apertura",
+   "que": "apertura fundido",
+   "donde": null,
+   "orden": 23,
+   "guion": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -2.11,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 26.47,
+   "tipo": "endcard_entra",
+   "que": "placa/endcard — placa gráfica",
+   "donde": null,
+   "t_fin": 30.25,
+   "orden": 24,
+   "guion": {
+    "palabra": "SUSCRÍBETE",
+    "dt": -2.11,
+    "idx_palabra": 0,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   },
+   "guion_fin": {
+    "palabra": "SUSCRÍBETE",
+    "dt": 0.17,
+    "idx_palabra": 1,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 30.25,
+   "tipo": "musica_sale",
+   "que": "musica",
+   "donde": null,
+   "orden": 25,
+   "guion": {
+    "palabra": "SUSCRÍBETE",
+    "dt": 0.17,
+    "idx_palabra": 1,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  },
+  {
+   "t": 30.25,
+   "tipo": "salida",
+   "que": "salida None",
+   "donde": null,
+   "orden": 26,
+   "guion": {
+    "palabra": "SUSCRÍBETE",
+    "dt": 0.17,
+    "idx_palabra": 1,
+    "frase": "¡SUSCRÍBETE!",
+    "parte": "cuerpo",
+    "en_silencio": true
+   }
+  }
+ ]
+}

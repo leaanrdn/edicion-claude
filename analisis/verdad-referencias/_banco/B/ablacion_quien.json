@@ -1,0 +1,201 @@
+{
+ "total": {
+  "yolo": [
+   79,
+   128
+  ],
+  "yolo+cara": [
+   99,
+   128
+  ],
+  "yolo+rembg": [
+   82,
+   128
+  ],
+  "yolo+boca": [
+   125,
+   128
+  ]
+ },
+ "fallos": {
+  "yolo": [
+   "jj1 31.3-33.4 verdad=broll sis=aroll (persona_muda)",
+   "jj1 44.8-49.2 verdad=broll sis=aroll (3d)",
+   "jj1 61.1-66.2 verdad=broll sis=aroll (3d)",
+   "jj2 0.8-5.1 verdad=broll sis=aroll (selfie_espejo)",
+   "jj2 8.0-12.8 verdad=broll sis=aroll (3d)",
+   "jj2 12.8-15.7 verdad=broll sis=aroll (selfie)",
+   "jj2 18.3-20.7 verdad=broll sis=aroll (3d)",
+   "jj2 20.7-23.0 verdad=broll sis=aroll (selfie)",
+   "jj3 1.6-3.4 verdad=broll sis=aroll (3d)",
+   "jj3 3.4-5.6 verdad=broll sis=aroll (otro)",
+   "jj3 6.6-7.1 verdad=broll sis=aroll (persona_muda)",
+   "jj3 9.1-10.2 verdad=broll sis=aroll (persona_muda)",
+   "jj3 10.2-12.1 verdad=broll sis=aroll (3d)",
+   "jj3 15.8-18.1 verdad=broll sis=aroll (persona_muda)",
+   "jj3 22.0-25.2 verdad=broll sis=aroll (pov)",
+   "jj3 33.6-35.0 verdad=broll sis=aroll (persona_muda)",
+   "jj3 58.9-61.0 verdad=broll sis=aroll (pov)",
+   "jj3 61.0-63.8 verdad=broll sis=aroll (pov)",
+   "jj3 65.6-67.3 verdad=broll sis=aroll (persona_muda)",
+   "jj3 67.3-70.6 verdad=broll sis=aroll (3d)",
+   "jj3 79.2-83.3 verdad=broll sis=aroll (3d)",
+   "jj3 83.3-87.3 verdad=broll sis=aroll (persona_muda)",
+   "jj3 87.3-89.3 verdad=broll sis=aroll (selfie)",
+   "jj3 89.3-91.4 verdad=broll sis=aroll (persona_muda)",
+   "jj3 91.4-95.0 verdad=broll sis=aroll (3d)",
+   "jj3 110.1-112.1 verdad=broll sis=aroll (persona_muda)",
+   "jj3 112.1-116.0 verdad=broll sis=aroll (3d)",
+   "jj3 122.3-124.7 verdad=broll sis=aroll (pov)",
+   "jj3 124.7-127.1 verdad=broll sis=aroll (persona_muda)",
+   "jj3 127.1-129.8 verdad=broll sis=aroll (persona_muda)",
+   "jj3 129.8-131.6 verdad=broll sis=aroll (persona_muda)",
+   "jj3 133.8-136.8 verdad=broll sis=aroll (persona_muda)",
+   "jj4 1.9-3.9 verdad=broll sis=aroll (persona_muda)",
+   "jj4 5.6-8.1 verdad=broll sis=aroll (persona_muda)",
+   "jj4 8.1-12.2 verdad=broll sis=aroll (3d)",
+   "jj4 17.8-21.7 verdad=broll sis=aroll (3d)",
+   "jj4 23.8-26.2 verdad=broll sis=aroll (selfie)",
+   "jj4 26.2-28.8 verdad=broll sis=aroll (selfie)",
+   "jj5 2.0-2.5 verdad=broll sis=aroll (3d)",
+   "jj6 2.4-4.6 verdad=broll sis=aroll (3d)",
+   "jj6 5.1-6.5 verdad=broll sis=aroll (3d)",
+   "jj6 6.5-7.1 verdad=aroll sis=broll (habla_a_camara)",
+   "jj6 15.5-17.0 verdad=broll sis=aroll (persona_muda)",
+   "jj6 23.4-25.7 verdad=broll sis=aroll (3d)",
+   "jj7 0.0-4.8 verdad=broll sis=aroll (persona_muda)",
+   "jj7 8.0-11.1 verdad=broll sis=aroll (3d)",
+   "jj7 11.1-14.3 verdad=broll sis=aroll (persona_muda)",
+   "jj7 14.3-18.4 verdad=broll sis=aroll (persona_muda)",
+   "jj7 18.4-22.4 verdad=broll sis=aroll (persona_muda)"
+  ],
+  "yolo+cara": [
+   "jj1 44.8-49.2 verdad=broll sis=aroll (3d)",
+   "jj2 0.8-5.1 verdad=broll sis=aroll (selfie_espejo)",
+   "jj2 8.0-12.8 verdad=broll sis=aroll (3d)",
+   "jj2 12.8-15.7 verdad=broll sis=aroll (selfie)",
+   "jj2 18.3-20.7 verdad=broll sis=aroll (3d)",
+   "jj2 20.7-23.0 verdad=broll sis=aroll (selfie)",
+   "jj3 6.6-7.1 verdad=broll sis=aroll (persona_muda)",
+   "jj3 33.6-35.0 verdad=broll sis=aroll (persona_muda)",
+   "jj3 65.6-67.3 verdad=broll sis=aroll (persona_muda)",
+   "jj3 83.3-87.3 verdad=broll sis=aroll (persona_muda)",
+   "jj3 87.3-89.3 verdad=broll sis=aroll (selfie)",
+   "jj3 110.1-112.1 verdad=broll sis=aroll (persona_muda)",
+   "jj3 129.8-131.6 verdad=broll sis=aroll (persona_muda)",
+   "jj3 133.8-136.8 verdad=broll sis=aroll (persona_muda)",
+   "jj4 1.9-3.9 verdad=broll sis=aroll (persona_muda)",
+   "jj4 23.8-26.2 verdad=broll sis=aroll (selfie)",
+   "jj4 26.2-28.8 verdad=broll sis=aroll (selfie)",
+   "jj6 0.0-0.5 verdad=aroll sis=broll (habla_a_camara)",
+   "jj6 4.6-5.1 verdad=aroll sis=broll (habla_a_camara)",
+   "jj6 6.5-7.1 verdad=aroll sis=broll (habla_a_camara)",
+   "jj6 11.6-14.1 verdad=aroll sis=broll (habla_a_camara)",
+   "jj6 15.5-17.0 verdad=broll sis=aroll (persona_muda)",
+   "jj6 17.0-23.4 verdad=aroll sis=broll (habla_a_camara)",
+   "jj6 25.7-35.9 verdad=aroll sis=broll (habla_a_camara)",
+   "jj6 38.6-150.0 verdad=aroll sis=broll (habla_a_camara)",
+   "jj7 0.0-4.8 verdad=broll sis=aroll (persona_muda)",
+   "jj7 11.1-14.3 verdad=broll sis=aroll (persona_muda)",
+   "jj7 14.3-18.4 verdad=broll sis=aroll (persona_muda)",
+   "jj7 18.4-22.4 verdad=broll sis=aroll (persona_muda)"
+  ],
+  "yolo+rembg": [
+   "jj1 44.8-49.2 verdad=broll sis=aroll (3d)",
+   "jj1 61.1-66.2 verdad=broll sis=aroll (3d)",
+   "jj2 0.8-5.1 verdad=broll sis=aroll (selfie_espejo)",
+   "jj2 8.0-12.8 verdad=broll sis=aroll (3d)",
+   "jj2 12.8-15.7 verdad=broll sis=aroll (selfie)",
+   "jj2 18.3-20.7 verdad=broll sis=aroll (3d)",
+   "jj2 20.7-23.0 verdad=broll sis=aroll (selfie)",
+   "jj3 1.6-3.4 verdad=broll sis=aroll (3d)",
+   "jj3 6.6-7.1 verdad=broll sis=aroll (persona_muda)",
+   "jj3 9.1-10.2 verdad=broll sis=aroll (persona_muda)",
+   "jj3 10.2-12.1 verdad=broll sis=aroll (3d)",
+   "jj3 15.8-18.1 verdad=broll sis=aroll (persona_muda)",
+   "jj3 33.6-35.0 verdad=broll sis=aroll (persona_muda)",
+   "jj3 58.9-61.0 verdad=broll sis=aroll (pov)",
+   "jj3 65.6-67.3 verdad=broll sis=aroll (persona_muda)",
+   "jj3 67.3-70.6 verdad=broll sis=aroll (3d)",
+   "jj3 79.2-83.3 verdad=broll sis=aroll (3d)",
+   "jj3 83.3-87.3 verdad=broll sis=aroll (persona_muda)",
+   "jj3 87.3-89.3 verdad=broll sis=aroll (selfie)",
+   "jj3 89.3-91.4 verdad=broll sis=aroll (persona_muda)",
+   "jj3 91.4-95.0 verdad=broll sis=aroll (3d)",
+   "jj3 110.1-112.1 verdad=broll sis=aroll (persona_muda)",
+   "jj3 112.1-116.0 verdad=broll sis=aroll (3d)",
+   "jj3 122.3-124.7 verdad=broll sis=aroll (pov)",
+   "jj3 124.7-127.1 verdad=broll sis=aroll (persona_muda)",
+   "jj3 127.1-129.8 verdad=broll sis=aroll (persona_muda)",
+   "jj3 129.8-131.6 verdad=broll sis=aroll (persona_muda)",
+   "jj3 133.8-136.8 verdad=broll sis=aroll (persona_muda)",
+   "jj4 1.9-3.9 verdad=broll sis=aroll (persona_muda)",
+   "jj4 5.6-8.1 verdad=broll sis=aroll (persona_muda)",
+   "jj4 8.1-12.2 verdad=broll sis=aroll (3d)",
+   "jj4 23.8-26.2 verdad=broll sis=aroll (selfie)",
+   "jj4 26.2-28.8 verdad=broll sis=aroll (selfie)",
+   "jj6 0.0-0.5 verdad=aroll sis=broll (habla_a_camara)",
+   "jj6 2.4-4.6 verdad=broll sis=aroll (3d)",
+   "jj6 5.1-6.5 verdad=broll sis=aroll (3d)",
+   "jj6 6.5-7.1 verdad=aroll sis=broll (habla_a_camara)",
+   "jj6 11.6-14.1 verdad=aroll sis=broll (habla_a_camara)",
+   "jj6 17.0-23.4 verdad=aroll sis=broll (habla_a_camara)",
+   "jj6 25.7-35.9 verdad=aroll sis=broll (habla_a_camara)",
+   "jj6 38.6-150.0 verdad=aroll sis=broll (habla_a_camara)",
+   "jj7 0.0-4.8 verdad=broll sis=aroll (persona_muda)",
+   "jj7 8.0-11.1 verdad=broll sis=aroll (3d)",
+   "jj7 11.1-14.3 verdad=broll sis=aroll (persona_muda)",
+   "jj7 14.3-18.4 verdad=broll sis=aroll (persona_muda)",
+   "jj7 18.4-22.4 verdad=broll sis=aroll (persona_muda)"
+  ],
+  "yolo+boca": [
+   "jj1 44.8-49.2 verdad=broll sis=aroll (3d)",
+   "jj5 2.0-2.5 verdad=broll sis=aroll (3d)",
+   "jj6 6.5-7.1 verdad=aroll sis=broll (habla_a_camara)"
+  ]
+ },
+ "seg": {
+  "R68-jj1": {
+   "yolo_3fps": 3.5,
+   "mediapipe_3fps": 1.4,
+   "rembg_3fps": 4.9,
+   "boca_20fps_total": 36.7
+  },
+  "R68-jj2": {
+   "yolo_3fps": 0.8,
+   "mediapipe_3fps": 0.4,
+   "rembg_3fps": 2.0,
+   "boca_20fps_total": 11.5
+  },
+  "R68-jj3": {
+   "yolo_3fps": 5.3,
+   "mediapipe_3fps": 1.9,
+   "rembg_3fps": 10.4,
+   "boca_20fps_total": 77.5
+  },
+  "R68-jj4": {
+   "yolo_3fps": 0.9,
+   "mediapipe_3fps": 0.4,
+   "rembg_3fps": 2.6,
+   "boca_20fps_total": 16.3
+  },
+  "R68-jj5": {
+   "yolo_3fps": 2.3,
+   "mediapipe_3fps": 1.5,
+   "rembg_3fps": 5.8,
+   "boca_20fps_total": 40.4
+  },
+  "R68-jj6": {
+   "yolo_3fps": 7.7,
+   "mediapipe_3fps": 1.2,
+   "rembg_3fps": 12.6,
+   "boca_20fps_total": 78.7
+  },
+  "R68-jj7": {
+   "yolo_3fps": 0.9,
+   "mediapipe_3fps": 0.4,
+   "rembg_3fps": 2.0,
+   "boca_20fps_total": 14.2
+  }
+ }
+}

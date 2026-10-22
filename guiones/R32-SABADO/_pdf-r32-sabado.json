@@ -1,0 +1,158 @@
+{
+  "md": "guiones/R32-SABADO/mentra-r32-sabado-10.md",
+  "out": "C:/Users/user/Downloads/R32-SABADO-guiones.pdf",
+  "titulo": "MENTRA LABS — R32 · SÁBADO",
+  "subtitulo": "Público del día: <b>mujeres de 65 años o más</b> — el segmento que más compra de toda la cuenta (23 % de las ventas) y el que más barato convierte.<br/><b>10 creativos = los 10 avatares del brief</b>, con avatares en pantalla de 50 a 58 años. <b>Los 10 editados y entregados</b> (44,6 a 57,0 s).<br/>Brief: <b>MENTRA_INFO_EDITOR_R31_v2.md · SÁBADO 1</b>. <i>(El doc del cliente llama R31 a la semana entera; acá se numera R32 para no pisar la tanda R31 DOMINGO ya entregada.)</i>",
+  "intro_titulo": "El ángulo que unifica la tanda",
+  "intro": "<b>Que te digan que te resignes no es un diagnóstico.</b> Este público convive con el zumbido hace años y ya se acomodó a la idea de que no hay nada que hacer. Nadie les explicó nunca por qué aparece.<br/><br/><b>El dispositivo del día es LA FRASE QUE TE DIJERON.</b> Cada creativo arranca de una frase textual de resignación y la desarma: <i>«acostumbrate» · «a tu edad es esperable» · «aprendé a convivir» · «ya está, es así» · «es normal cuando uno se jubila» · «tapalo con algo y listo» · «tomate algo para dormir»</i>. Ninguna frase se repite entre piezas. Es el hilo que une la tanda sin que los guiones se parezcan.<br/><br/>La fonoaudióloga en cabina fue el creativo #1 de toda la cuenta esta semana: acá vuelve como <b>dualcast demostrativo</b> (creativo 2), mostrando la curva en la pantalla del audiómetro.<br/><br/><b>Nota de copy:</b> el brief dice «se puede revertir». Las reglas de marca prohíben la promesa de cura, así que en los guiones se dice <b>«se puede reducir» / «eso sí se puede trabajar»</b>. Mismo efecto, sin claim.",
+  "creativos": [
+    {
+      "n": 1,
+      "publico": "Mujer 55 · convive con el zumbido hace más de diez años",
+      "formato": "UGC talking-head · CRONOLÓGICA · living",
+      "dur": "45,9 s",
+      "subs": "estáticos",
+      "hook": "Hace diez años que escucho un pitido.",
+      "archivo": "mentra_th-cronologica_r32-c1_mujer55"
+    },
+    {
+      "n": 2,
+      "publico": "Fonoaudióloga 52 · le muestra en la cabina que se puede reducir",
+      "formato": "DUALCAST · DEMOSTRATIVA · cabina de audiometría",
+      "dur": "46,4 s",
+      "subs": "estáticos",
+      "hook": "¿Esto se puede reducir?",
+      "archivo": "mentra_dualcast-cabina_r32-c2_fono52"
+    },
+    {
+      "n": 3,
+      "publico": "Mujer 58 · le dijeron que a su edad el zumbido es esperable",
+      "formato": "UGC talking-head · COMPARATIVA · cocina",
+      "dur": "45,4 s",
+      "subs": "karaoke",
+      "hook": "A mi edad el zumbido es esperable.",
+      "archivo": "mentra_th-comparativa_r32-c3_mujer58"
+    },
+    {
+      "n": 4,
+      "publico": "Mujer 54 + 2 · dejó de ir a las juntadas del domingo",
+      "formato": "VOX-POP 3 mujeres · CONVERGENCIA · mesa del domingo",
+      "dur": "57,0 s",
+      "subs": "estáticos",
+      "hook": "¿Dejaste de ir a algún lado por el pitido?",
+      "archivo": "mentra_voxpop_r32-c4_juntada54"
+    },
+    {
+      "n": 5,
+      "publico": "Otorrina 50 · resignarse no es la única opción",
+      "formato": "DUALCAST · COMPARATIVA · consultorio, póster anatómico",
+      "dur": "44,9 s",
+      "subs": "estáticos",
+      "hook": "¿Es verdad que ya no hay nada que hacer?",
+      "archivo": "mentra_dualcast-autoridad_r32-c5_otorrina50"
+    },
+    {
+      "n": 6,
+      "publico": "Mujer 56 jubilada · lo nota más desde que dejó de trabajar",
+      "formato": "UGC talking-head · ENUMERATIVA · galería · CARTEL DE TÍTULO",
+      "dur": "45,6 s",
+      "subs": "estáticos + cartel",
+      "hook": "Cinco cosas se pusieron más ruidosas.",
+      "archivo": "mentra_th-enumerativa_r32-c6_jubilada56"
+    },
+    {
+      "n": 7,
+      "publico": "Marido 58 · cuenta cómo su esposa volvió a dormir",
+      "formato": "DUALCAST · QA · comedor (VO mujer — la esposa)",
+      "dur": "44,6 s",
+      "subs": "karaoke",
+      "hook": "¿Vos por qué te metiste en esto?",
+      "archivo": "mentra_dualcast_r32-c7_marido58"
+    },
+    {
+      "n": 8,
+      "publico": "Enfermera 51 · por qué el pitido pasa a segundo plano",
+      "formato": "PIZARRA faceless · MONO-ACTIVO GINKGO · el río y sus arroyos",
+      "dur": "45,6 s",
+      "subs": "estáticos · mv 470",
+      "hook": "El Ginkgo es la hoja más estudiada.",
+      "archivo": "mentra_pizarra-ginkgo_r32-c8_enfermera51"
+    },
+    {
+      "n": 9,
+      "publico": "Mujer 53 · aprendió a taparlo con la radio prendida",
+      "formato": "FACELESS · COMPARATIVA · VO sobre b-roll mudo",
+      "dur": "50,6 s",
+      "subs": "estáticos",
+      "hook": "Tapar el pitido lo alimenta.",
+      "archivo": "mentra_faceless_r32-c9_mujer53"
+    },
+    {
+      "n": 10,
+      "publico": "Mujer 52 · se despierta a las tres y no vuelve a dormir",
+      "formato": "UGC talking-head · DESPIECE · dormitorio",
+      "dur": "50,7 s",
+      "subs": "karaoke",
+      "hook": "Me despierto tres y diez todas las madrugadas.",
+      "archivo": "mentra_th-confesional_r32-c10_mujer52"
+    }
+  ],
+  "notas": [
+    [
+      "La regla madre, cumplida y medida",
+      "Un creativo es <b>BASE × DINÁMICA × ÁNGULO</b>, y esa tripleta no se repite ni dentro de la tanda ni contra la anterior. Esta tanda trae <b>4 bases</b> (talking-head 4 · dualcast 3 · faceless 2 · vox-pop 1) y <b>8 dinámicas distintas</b>, ninguna más de dos veces. R27 a R31 usaron siempre las mismas tres (confesional, demostrativa, QA); acá entran <b>seis que la cuenta nunca usó</b>: cronológica, comparativa, convergencia, enumerativa, mono-tema y despiece. Verificado con <b>variedad.py --registro</b>: cero pares gemelos."
+    ],
+    [
+      "Vuelve el vox-pop, después de seis tandas",
+      "El creativo <b>4</b> es el primer vox-pop desde R26: tres mujeres en la mesa del domingo, misma pregunta por ronda, convergen sin coordinarse. El micrófono lavalier va <b>en la mano del entrevistador off-camera</b>, nunca en la entrevistada. Es la base que la taxonomía marcaba como desaprovechada y la que más prueba social da por segundo. <b>Sin CTA y sin marca:</b> cierra con la recomendación de las tres, cada una nombrando otra cosa (el Ginkgo · un gotero sublingual natural · «un gotero que me pasó una amiga»). La tercera <b>no dice Mentra Labs a propósito</b>: una entrevistada de la calle que nombra la marca convierte la entrevista en publicidad plantada."
+    ],
+    [
+      "El mono-activo de Ginkgo, con dibujo nuevo",
+      "El <b>8</b> es la primera pieza <b>MONO-ACTIVO</b> del sistema: abre con el Ginkgo y no nombra ningún otro activo hasta el remate de conjunto. El dibujo-constante es <b>el río y sus arroyos</b> —no el árbol de vasos, que ya se usó en R29-c5— y se completa pizarra a pizarra: ese es el pico visual del formato. Se edita <b>sin b-roll</b> y con subs a <b>mv 470</b>, que es la norma del formato pizarra."
+    ],
+    [
+      "Picos: el gate nuevo de retención",
+      "La meta es <b>20 % de retención</b> y ninguna pieza auditada llegó. Cada creativo entra con su cadencia de picos declarada: talking-head 1 cada 4 s · enumerativo <b>1 por ítem</b> · pizarra 1 cada 5 s · dualcast 1 por pregunta. <b>Nunca más de 6 segundos sin que cambie nada en pantalla.</b> Medido en el render: el 6 cierra en <b>7,8 b-roll por minuto</b>, el 10 en 7,1 y el 1 en 6,5; el 9 cambia de plano <b>12 veces</b> en 50 segundos. El 6 lleva además <b>cartel de título</b>, y el 5 copia la palanca del winner R3-C1: <b>música rápida sobre montaje lento</b>."
+    ],
+    [
+      "Dos bloques que se cayeron a propósito",
+      "El <b>6</b> va sin bloque de mecanismo y el <b>8</b> sin el de los arroyos: los dos frenaban el ritmo sin agregar información. En un enumerativo <b>la lista ya es el argumento</b> —explicar por qué se puso más ruidoso justo antes del producto corta el envión—, y en la pizarra el bloque de los arroyos decía dos veces lo mismo que el del oído. Quedan en <b>7 bloques</b> cada uno. La pizarra P3 igual se dibuja: los arroyitos aparecen mientras corre el bloque siguiente."
+    ],
+    [
+      "Fonemas, ritmo y dosis",
+      "<b>73 bloques.</b> Fuera del rango 105-112 quedan <b>dos, los dos en el creativo 7</b> (hook 86 · «la frase» 134), por los cambios de guión hechos al generar los clips; el vox-pop corre con su rango propio 55-112 porque una respuesta de entrevista es corta por naturaleza. Dato nuevo que salió de ahí: el motor <b>no alarga el clip, acelera al locutor</b> — 134 fonemas salieron en 7,33 s y 86 en 6,20 s, o sea 18,3 contra 13,9 fonemas por segundo. <b>El rango no controla duración, controla ritmo.</b> Ninguna pieza dice «tinnitus» en el hook ni en el dolor: va <b>«el pitido» / «el zumbido»</b>. <b>Pendiente de copy:</b> los seis bloques que explican la toma dicen «quince a la mañana y quince a la noche» pero <b>nunca el total</b> — la frase textual del dueño es «<b>30 gotas</b>, 15 a la mañana y 15 a la noche». Se corrige al regenerar esos bloques."
+    ],
+    [
+      "Estado de edición",
+      "<b>Los 10 están editados y entregados</b> en <i>FINAL CLAUDE</i>. Karaoke en 3 de 10 (3, 7 y 10), que es el tercio de norma; el resto con subs blancos estáticos. FX pass estándar en las diez: zoom-out de apertura 1,20x en 4 frames con whoosh, y luz cálida 1,8x cada dos cortes (cada tres en el 9, que es lento a propósito). Los seis b-roll a medida del faceless ya entraron al banco general."
+    ],
+    [
+      "Falta generar",
+      "B-roll que el banco <b>no tiene</b>: lo más urgente sigue siendo <b>la toma correcta del gotero</b> —cabeza derecha, boca apenas abierta, cero gotas cayendo—, porque las doce tomas sublinguales del banco tienen el defecto y quedó sin ninguna usable después de la auditoría. Y además: <b>el despertador marcando 3:10 y 5:30</b> · <b>la lámina anatómica rotulada del oído</b> · <b>la mesa larga del domingo con la silla vacía</b> · <b>cocina vacía, siesta con persiana baja y videollamada con nietos</b>. En el 6 y el 10 se resolvió con b-roll de personas del banco que <b>no son la misma avatar</b>: funciona como ilustración, pero es la costura más visible de las dos piezas."
+    ],
+    [
+      "Cambios de guión al generar",
+      "Ocho frases se reescribieron al promptear, todas en los creativos <b>4, 5 y 7</b>; el resto salió textual. Los guiones de este PDF son los que <b>realmente se dicen en los clips</b> (sacados por diff contra los 73 transcripts). Los cambios van en cuatro direcciones: de frase escrita a frase hablada · el dualcast del 7 deja de ser entrevista y pasa a ser <b>conversación de pareja</b>, porque el encuadre ya lo había decidido: el living, la taza, filmado en mano desde un poco más arriba — ese plano dice que quien sostiene el teléfono es alguien de la casa, y quien sostiene el teléfono <b>es</b> la voz en off · fuera el dato que delata el guión · y los dos CTA se mueven, uno a consecuencia concreta («antes de que empeore») y otro a un target más amplio («alguien que pasa por lo mismo»). El detalle bloque por bloque está en <i>mentra-r32-sabado-10.md</i>, sección «Cambios al promptear»."
+    ],
+    [
+      "Encuadre y vínculo son la misma decisión",
+      "Regla nueva que sale del 7 y queda para todas las tandas: en un dualcast, <b>el plano define quién graba y por lo tanto quién es la voz en off</b>. Casa + cámara en mano + leve picado (alguien parado filmando a alguien sentado, sin trípode) &gt; graba un íntimo &gt; la voz tutea, dice «nos» y no explica nada que el otro ya sepa. Consultorio o cabina + encuadre a la altura de los ojos + sujeto compuesto &gt; la voz viene de afuera y ahí sí el dato entra por la pregunta. Se decide junto con el diálogo, nunca después. Corolario técnico: <b>el leve picado hay que pedirlo en el prompt</b> — las diez imágenes de esta tanda salieron con «eye level» por default, que compone el plano y contradice la casa. Lo que no se negocia es el <b>contraste de voz</b>: el motor genera timbres casi idénticos dentro del mismo género y la misma franja etaria, y dos voces que no se distinguen se leen como una sola persona haciendo dos voces. Se cumple por una de dos vías — <b>género opuesto</b> (así van el 2, el 5 y el 7) o <b>mismo género con 20 años de diferencia como mínimo</b>; 5 o 10 no alcanzan. La segunda vía abre vínculos que la primera no permite: la hija que entrevista a la madre, el hijo al padre."
+    ],
+    [
+      "El vox-pop necesita escalón de edad",
+      "Lo mismo vale entre las tres personas de un vox-pop, y <b>el creativo 4 de esta tanda no lo cumple</b>: mujeres de <b>54, 57 y 51</b> — seis años de rango. Las tres suenan igual y el corte entre una y otra no se lee como cambio de persona, que es justo lo que hace fuerte al formato: tres personas distintas coincidiendo sin coordinarse. En el próximo vox-pop las tres van escalonadas <b>30 a 40 años</b> (por ejemplo 38 · 55 · 70), que además suma prueba social por rango etario."
+    ],
+    [
+      "Los cortes ahora salen del audio, no del transcript",
+      "Leandro escuchó una cola mal cortada en el creativo 6 y preguntó por qué el corte dependía de lo que dijera Whisper. Tenía razón y era un defecto del motor: <b>build.py medía el arranque con el detector de voz y el final con el transcript</b> — la función precisa ya existía y devolvía las dos puntas, pero el final se descartaba. Medido sobre los <b>66 takes</b> de esta tanda, el transcript y el final audible real discrepan <b>240 ms de media y hasta 640</b>, y solo <b>18 de 66</b> caían dentro de ±100 ms; el margen fijo de 160 ms no puede absorber un error que va de −360 a +640. El bloque que Leandro marcó a oído medía −360 ms: pidió cortar 400 y le erró por 40. Ahora el final lo decide el detector de voz, con dos guardas: se lo limita a la ventana previa al ancla «Corte», y el último tramo tiene que durar <b>al menos 200 ms</b> — los clips de Veo dejan pulsos de 40-60 ms que arrastraban el corte casi un segundo. <b>Las diez piezas se volvieron a renderizar con esto:</b> se fueron <b>11,6 segundos</b> de cola muerta repartidos en la tanda, de −0,53 s en el 5 a −1,83 s en el 2. No es solo prolijidad: una cola muerta es un tramo sin evento visual, justo lo contrario de la norma de picos."
+    ],
+    [
+      "Los transcripts pasaron de Whisper a alineación forzada (MFA)",
+      "Whisper <b>adivina</b> el texto y de ahí sacaba los tiempos: escribía «jingo» por Ginkgo, «apuesto» por acuesto, y clavaba el arranque de cada palabra con <b>83 ms de desvío medio</b> — solo el 35 % caía dentro de ±50 ms. Ahora se usa <b>MFA</b>: se le da el audio <b>más el texto exacto del guión</b> y solo calcula el cuándo, así que <b>no puede errar la palabra</b>. Afecta a lo que depende de dónde cae cada una: subtítulos, karaoke y los gatillos de b-roll (que entran 0,3-0,4 s antes de la palabra clave). Las diez piezas se re-renderizaron con esto y el diccionario de corrección de marca ya no hace falta. Para que funcione hubo que armarle un diccionario propio: el de español no tenía <b>pitido, ginkgo, gotero, arroyitos, fonoaudióloga</b> ni el voseo — 45 de las 513 palabras de la tanda. Backup de los transcripts viejos en cada proyecto; se vuelve atrás con un comando."
+    ],
+    [
+      "Tres bandas tenían marca de agua",
+      "<b>Ran Raiten – Homeward</b> (4), <b>Guy Manor – Longing</b> (7) y <b>Peter Cavallo – Motionless</b> (10) traen la marca de Artlist —«Music Licensing Reimagined»— <b>a los 80 segundos</b>. Ninguna pieza llega a esa marca (la más larga dura 57 s y el bed arranca en 0), así que <b>lo entregado nunca la hizo sonar</b>. Igual se pasaron a una <b>versión recortada a 70 s</b>, verificada limpia, para que no aparezca si alguna pieza se re-edita más larga. <b>Yehezkel Raz – Ballerina</b> (1) estaba marcada por error: el escaneo la da limpia y volvió al catálogo."
+    ]
+  ]
+}

@@ -1,0 +1,63 @@
+/* Banco de fuentes EdicionClaude — @font-face listos para HyperFrames.
+   Uso: <link rel="stylesheet" href="../fonts/fonts.css"> (ajustar ruta relativa)
+   o copiar el bloque de la familia necesaria dentro del <style> de la composición.
+   Para render determinístico HyperFrames prefiere archivo local — nunca CDN. */
+
+/* ===== GOTHAM (familia completa) ===== */
+@font-face { font-family: "Gotham"; src: url("./Gotham/Gotham/Gotham Thin/Gotham Thin.otf") format("opentype"); font-weight: 100; font-style: normal; }
+@font-face { font-family: "Gotham"; src: url("./Gotham/Gotham/Gotham Thin Italic/Gotham Thin Italic.otf") format("opentype"); font-weight: 100; font-style: italic; }
+@font-face { font-family: "Gotham"; src: url("./Gotham/Gotham/Gotham Extra Light/Gotham Extra Light.otf") format("opentype"); font-weight: 200; font-style: normal; }
+@font-face { font-family: "Gotham"; src: url("./Gotham/Gotham/Gotham Extra Light Italic/Gotham Extra Light Italic.otf") format("opentype"); font-weight: 200; font-style: italic; }
+@font-face { font-family: "Gotham"; src: url("./Gotham/Gotham/Gotham Light/Gotham Light.otf") format("opentype"); font-weight: 300; font-style: normal; }
+@font-face { font-family: "Gotham"; src: url("./Gotham/Gotham/Gotham Book/Gotham Book.otf") format("opentype"); font-weight: 350; font-style: normal; }
+@font-face { font-family: "Gotham"; src: url("./Gotham/Gotham/Gotham Regular/Gotham Regular.otf") format("opentype"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Gotham"; src: url("./Gotham/Gotham/Gotham Italic/Gotham Italic.otf") format("opentype"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Gotham"; src: url("./Gotham/Gotham/Gotham Medium/Gotham Medium.otf") format("opentype"); font-weight: 500; font-style: normal; }
+@font-face { font-family: "Gotham"; src: url("./Gotham/Gotham/Gotham Bold/Gotham Bold.otf") format("opentype"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "Gotham"; src: url("./Gotham/Gotham/Gotham Bold Italic/Gotham Bold Italic.ttf") format("truetype"); font-weight: 700; font-style: italic; }
+@font-face { font-family: "Gotham"; src: url("./Gotham/Gotham/Gotham Black/Gotham Black.otf") format("opentype"); font-weight: 800; font-style: normal; }
+@font-face { font-family: "Gotham"; src: url("./Gotham/Gotham/Gotham Ultra/Gotham Ultra.otf") format("opentype"); font-weight: 900; font-style: normal; }
+
+/* ===== HELVETICA ===== */
+@font-face { font-family: "Helvetica Neue Local"; src: url("./helvetica-255/helvetica-light-587ebe5a59211.ttf") format("truetype"); font-weight: 300; font-style: normal; }
+@font-face { font-family: "Helvetica Neue Local"; src: url("./helvetica-255/Helvetica.ttf") format("truetype"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Helvetica Neue Local"; src: url("./helvetica-255/Helvetica-Oblique.ttf") format("truetype"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Helvetica Neue Local"; src: url("./helvetica-255/Helvetica-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "Helvetica Neue Local"; src: url("./helvetica-255/Helvetica-BoldOblique.ttf") format("truetype"); font-weight: 700; font-style: italic; }
+@font-face { font-family: "Helvetica Compressed"; src: url("./helvetica-255/helvetica-compressed-5871d14b6903a.otf") format("opentype"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Helvetica Rounded"; src: url("./helvetica-255/helvetica-rounded-bold-5871d05ead8de.otf") format("opentype"); font-weight: 700; font-style: normal; }
+
+/* ===== INTER (variable, 100-900 en un archivo) ===== */
+@font-face { font-family: "Inter"; src: url("./Fjalla_One,Inter,Montserrat/Inter/Inter-VariableFont_opsz,wght.ttf") format("truetype"); font-weight: 100 900; font-style: normal; }
+@font-face { font-family: "Inter"; src: url("./Fjalla_One,Inter,Montserrat/Inter/Inter-Italic-VariableFont_opsz,wght.ttf") format("truetype"); font-weight: 100 900; font-style: italic; }
+
+/* ===== MONTSERRAT (variable, 100-900 en un archivo) ===== */
+@font-face { font-family: "Montserrat"; src: url("./Fjalla_One,Inter,Montserrat/Montserrat/Montserrat-VariableFont_wght.ttf") format("truetype"); font-weight: 100 900; font-style: normal; }
+@font-face { font-family: "Montserrat"; src: url("./Fjalla_One,Inter,Montserrat/Montserrat/Montserrat-Italic-VariableFont_wght.ttf") format("truetype"); font-weight: 100 900; font-style: italic; }
+
+/* ===== FJALLA ONE (display condensada, un solo corte) ===== */
+@font-face { font-family: "Fjalla One"; src: url("./Fjalla_One,Inter,Montserrat/Fjalla_One/FjallaOne-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; }
+
+/* ===== BOOTZY (display) ===== */
+@font-face { font-family: "Bootzy"; src: url("./Bootzy/BootzyTM.woff2") format("woff2"), url("./Bootzy/BootzyTM.woff") format("woff"), url("./Bootzy/BootzyTM.ttf") format("truetype"); font-weight: 400; font-style: normal; }
+
+/* ===== METROPOLIS (sustituto libre de Gotham) ===== */
+@font-face { font-family: "Metropolis"; src: url("./gotham-similar-fonts/metropolis/Metropolis-Light.otf") format("opentype"); font-weight: 300; font-style: normal; }
+@font-face { font-family: "Metropolis"; src: url("./gotham-similar-fonts/metropolis/Metropolis-Regular.otf") format("opentype"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Metropolis"; src: url("./gotham-similar-fonts/metropolis/Metropolis-Medium.otf") format("opentype"); font-weight: 500; font-style: normal; }
+@font-face { font-family: "Metropolis"; src: url("./gotham-similar-fonts/metropolis/Metropolis-SemiBold.otf") format("opentype"); font-weight: 600; font-style: normal; }
+@font-face { font-family: "Metropolis"; src: url("./gotham-similar-fonts/metropolis/Metropolis-Bold.otf") format("opentype"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "Metropolis"; src: url("./gotham-similar-fonts/metropolis/Metropolis-ExtraBold.otf") format("opentype"); font-weight: 800; font-style: normal; }
+@font-face { font-family: "Metropolis"; src: url("./gotham-similar-fonts/metropolis/Metropolis-Black.otf") format("opentype"); font-weight: 900; font-style: normal; }
+
+/* ===== TRUENO (display Gotham-like, cortes principales) ===== */
+@font-face { font-family: "Trueno"; src: url("./gotham-similar-fonts/trueno/TruenoLt.otf") format("opentype"); font-weight: 300; font-style: normal; }
+@font-face { font-family: "Trueno"; src: url("./gotham-similar-fonts/trueno/TruenoRg.otf") format("opentype"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Trueno"; src: url("./gotham-similar-fonts/trueno/TruenoSBd.otf") format("opentype"); font-weight: 600; font-style: normal; }
+@font-face { font-family: "Trueno"; src: url("./gotham-similar-fonts/trueno/TruenoBd.otf") format("opentype"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "Trueno"; src: url("./gotham-similar-fonts/trueno/TruenoExBd.otf") format("opentype"); font-weight: 800; font-style: normal; }
+@font-face { font-family: "Trueno"; src: url("./gotham-similar-fonts/trueno/TruenoBlk.otf") format("opentype"); font-weight: 900; font-style: normal; }
+
+/* ===== HOMEPAGE BAUKASTEN ===== */
+@font-face { font-family: "Homepage Baukasten"; src: url("./gotham-similar-fonts/homepage baukasten/Homepagebaukasten Book.ttf") format("truetype"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Homepage Baukasten"; src: url("./gotham-similar-fonts/homepage baukasten/Homepagebaukasten Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; }

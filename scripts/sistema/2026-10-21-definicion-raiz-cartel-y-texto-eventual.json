@@ -1,0 +1,12 @@
+{
+ "fecha": "21-10",
+ "quien": "Leandro",
+ "cita": "CARTEL O TEXTO EN PANTALLA LE LLAMO YO A LO QUE ES ESE TEXTO QUE ES ESTÁTICO Y NO ES EXACTO AL AUDIO. TEXTO EVENTUAL SON LOS QUE CAMBIAN Y CAUSAN RUPTURAS EVENTUALES(es decir, por momentos) DEL ESTILO DE SUBTITULO(tipografía, apertura, tamaño, posición. no hablo de que se cumple cambio en todos). esto claramente lo tienes que tener cuenta para la raíz del sistema, y así evitar errores",
+ "reglas_archivo": "reglas/SUBS-CARTELES-OVERLAYS.md",
+ "reglas_seccion": "## Cartel vs texto eventual (21-10 noche)",
+ "reglas_texto": "⛔⛔⛔ DEFINICIÓN RAÍZ (21-10 noche, Leandro — manda sobre cualquier otro uso de las palabras en reglas, scripts, fichas y briefs) Hay TRES clases de texto y NINGUNA se confunde con otra: (A) SUBTÍTULO = lo que se dice, exacto al audio, con UN estilo por video. (B) CARTEL = TEXTO EN PANTALLA = texto ESTÁTICO que NO es exacto al audio (resume, titula; p. ej. el texto del doc madre). Con o sin fondo; el fondo NO lo define. Herramienta: `texto_pantalla.py`. (C) TEXTO EVENTUAL = texto ligado a lo que se dice que, POR MOMENTOS, ROMPE el estilo del subtítulo en uno o más de: tipografía, animación de apertura, tamaño, posición (no hace falta que cambien todos); en ese momento reemplaza al sub. Herramienta: presets (`presets_texto`). JAMÁS lleva recuadro/caja/fondo y JAMÁS es cartel. Vara para clasificar: ¿es exacto al audio? NO → cartel. SÍ y rompe el estilo del sub → texto eventual. SÍ y no lo rompe → subtítulo. Un brief/ficha/informe que use «cartel» para algo exacto al audio, o «texto eventual» para algo estático, está MAL y se corrige antes de lanzar.",
+ "skills": ["renovacion"],
+ "skill_texto": "(21-10 noche, RAÍZ) Cartel = texto en pantalla ESTÁTICO, NO exacto al audio. Texto eventual = exacto al audio que por momentos ROMPE el estilo del sub (tipografía/apertura/tamaño/posición), jamás con caja. Subtítulo = exacto al audio, estilo único.",
+ "recordatorio": "RAÍZ: CARTEL = estático y NO exacto al audio · TEXTO EVENTUAL = exacto al audio que por momentos rompe el estilo del sub (tipo/apertura/tamaño/posición), jamás con caja · SUB = exacto, estilo único (Leandro 21-10).",
+ "indice": true
+}

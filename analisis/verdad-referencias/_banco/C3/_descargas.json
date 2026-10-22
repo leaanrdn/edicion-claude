@@ -1,0 +1,10 @@
+{
+ "Qwen/Qwen3-VL-8B-Instruct-GGUF": {
+  "archivos": [
+   "Qwen3VL-8B-Instruct-Q4_K_M.gguf",
+   "mmproj-Qwen3VL-8B-Instruct-F16.gguf"
+  ],
+  "gb": 5.76,
+  "t": "2026-10-02 18:04"
+ }
+}

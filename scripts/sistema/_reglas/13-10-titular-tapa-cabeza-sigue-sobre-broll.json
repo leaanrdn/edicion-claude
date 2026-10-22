@@ -1,0 +1,7 @@
+{"fecha":"13-10","quien":"Leandro",
+ "cita":"[titular rojo de H32 ad7 acortado a 2,2 s porque tapaba la cabeza; ¿extenderlo a 3 s sobre el b-roll?] si, mientras no tape algo importante, sino que dure 2,2s.",
+ "reglas_archivo":"reglas/SUBS-CARTELES-OVERLAYS.md","reglas_seccion":"## Reglas traídas del índice (2026-10-09)",
+ "reglas_texto":"(13-10, FOUNDER H32 ad7) Titular con duración pedida (p. ej. 0-3 s) que en el a-roll tapa la cabeza y por eso se corta antes: si después viene un b-roll FULL, el titular SIGUE sobre el b-roll hasta su duración pedida, siempre que no tape nada importante del b-roll (cara, el objeto que se nombra); medirlo con `leer_frames.py` sobre 2-3 cuadros. Si tapa algo importante, queda cortado donde estaba.",
+ "skills":["edicion-aroll"],
+ "skill_texto":"(13-10) Titular cortado por tapar la cabeza → sigue sobre el b-roll full siguiente hasta su duración pedida, si no tapa nada importante del b-roll.",
+ "recordatorio":"Titular cortado por la cabeza → sigue sobre el b-roll full hasta su duración pedida si no tapa nada importante (13-10)."}

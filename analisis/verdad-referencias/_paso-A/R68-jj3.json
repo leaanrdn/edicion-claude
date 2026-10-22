@@ -1,0 +1,876 @@
+{
+ "planos": [
+  {
+   "t0": 0.0,
+   "t1": 1.63,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Animación 3D de oreja goteando sustancia con ratones en bata de laboratorio"
+  },
+  {
+   "t0": 1.63,
+   "t1": 3.4,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Perfil 3D de cabeza con ondas concéntricas rojas saliendo del oído"
+  },
+  {
+   "t0": 3.4,
+   "t1": 5.6,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Hombre frustrado tecleando frente al ordenador en habitación oscura con notas"
+  },
+  {
+   "t0": 5.6,
+   "t1": 6.6,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Hombre colocándose un parche detrás de la oreja y sonriendo"
+  },
+  {
+   "t0": 6.6,
+   "t1": 8.9,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "2d",
+   "desc": "Ilustración animada de cigarras gritando dentro de un conducto auditivo"
+  },
+  {
+   "t0": 8.9,
+   "t1": 10.2,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Hombre en escritorio con dolor de cabeza y gráfico cerebral con destellos"
+  },
+  {
+   "t0": 10.2,
+   "t1": 12.07,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Modelo anatómico 3D de hombre con cerebro y oído iluminados con dolor"
+  },
+  {
+   "t0": 12.07,
+   "t1": 13.9,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": true,
+   "tipo_imagen": "persona_muda",
+   "desc": "Hombre en la cama mirando el móvil de noche"
+  },
+  {
+   "t0": 13.9,
+   "t1": 15.8,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": true,
+   "tipo_imagen": "persona_muda",
+   "desc": "Mujer en el sofá con dolor de cabeza frente al portátil"
+  },
+  {
+   "t0": 15.8,
+   "t1": 18.1,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Hombre sentado al borde de la cama tapándose los oídos con gráfico cerebral"
+  },
+  {
+   "t0": 18.1,
+   "t1": 22.0,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Cabeza 3D rodeada de burbujas de diálogo flotantes y luces rojas en oídos"
+  },
+  {
+   "t0": 22.0,
+   "t1": 25.17,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "pov",
+   "desc": "Mano en la cama sujetando móvil leyendo comentarios negativos de un foro"
+  },
+  {
+   "t0": 25.17,
+   "t1": 29.23,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Hombre atrapado bajo una montaña de bocadillos de chat flotantes"
+  },
+  {
+   "t0": 29.23,
+   "t1": 33.6,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Hombre mirando pastillas en su mano en la cocina con frascos de medicina"
+  },
+  {
+   "t0": 33.6,
+   "t1": 34.97,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Primer plano de hombre poniéndose un audífono en el baño"
+  },
+  {
+   "t0": 34.97,
+   "t1": 36.33,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Hombre aplicándose gotas en el oído frente al espejo"
+  },
+  {
+   "t0": 36.33,
+   "t1": 37.7,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "pov",
+   "desc": "Manos sosteniendo dispositivo de terapia de luz y sonido"
+  },
+  {
+   "t0": 37.7,
+   "t1": 41.77,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Interior 3D de la cóclea con células ciliadas inflamadas y relámpago"
+  },
+  {
+   "t0": 41.77,
+   "t1": 45.43,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Médico gesticulando en consulta hablando con un paciente preocupado"
+  },
+  {
+   "t0": 45.43,
+   "t1": 48.5,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Manos reuniendo múltiples frascos y cajas de medicamentos en la encimera"
+  },
+  {
+   "t0": 48.5,
+   "t1": 51.7,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "pov",
+   "desc": "Manos tecleando en teclado de portátil a oscuras"
+  },
+  {
+   "t0": 51.7,
+   "t1": 55.53,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Hombre mayor frente a la pantalla de portátil preocupado y pensativo"
+  },
+  {
+   "t0": 55.53,
+   "t1": 58.87,
+   "quien": "broll",
+   "composicion": "split_h",
+   "costura": 0.45,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Frasco de Ginkgo Biloba arriba y animación 3D de pastilla disolviéndose en el estómago abajo"
+  },
+  {
+   "t0": 58.87,
+   "t1": 60.97,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "pov",
+   "desc": "Mano manipulando aplicación de sonidos de terapia de tinnitus en móvil"
+  },
+  {
+   "t0": 60.97,
+   "t1": 63.83,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "pov",
+   "desc": "Mano sosteniendo audífono pequeño beige"
+  },
+  {
+   "t0": 63.83,
+   "t1": 65.63,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Flujo de glóbulos rojos por vaso sanguíneo estrecho"
+  },
+  {
+   "t0": 65.63,
+   "t1": 67.27,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Hombre de oficina frotándose los ojos con gráfico de cerebro estresado"
+  },
+  {
+   "t0": 67.27,
+   "t1": 70.63,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Render anatómico de cabeza con inflamación ardiente extendiéndose desde la oreja"
+  },
+  {
+   "t0": 70.63,
+   "t1": 73.57,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Canal espinal 3D con impulsos eléctricos hacia el cerebro en alerta"
+  },
+  {
+   "t0": 73.57,
+   "t1": 76.3,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Interior de vaso sanguíneo con partículas de energía y flujo sanguíneo lento"
+  },
+  {
+   "t0": 76.3,
+   "t1": 79.2,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Estructura del oído interno con nervio auditivo inflamado y brillante"
+  },
+  {
+   "t0": 79.2,
+   "t1": 83.27,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Silueta humana transparente con nervios iluminados en el cuello y oído"
+  },
+  {
+   "t0": 83.27,
+   "t1": 87.33,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Primer plano de ojos de hombre iluminados por pantalla de móvil de noche"
+  },
+  {
+   "t0": 87.33,
+   "t1": 89.33,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Mujer sonriendo sosteniendo empaque de TinCalm y un parche"
+  },
+  {
+   "t0": 89.33,
+   "t1": 91.43,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Hombre colocándose el parche detrás de la oreja"
+  },
+  {
+   "t0": 91.43,
+   "t1": 95.03,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Render de parche liberando sustancias activas hacia los nervios del oído"
+  },
+  {
+   "t0": 95.03,
+   "t1": 97.53,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "foto",
+   "bn": false,
+   "tipo_imagen": "otro",
+   "desc": "Manos sosteniendo hojas de Ginkgo, vinca y espinaca fresca"
+  },
+  {
+   "t0": 97.53,
+   "t1": 103.57,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Partículas de nutrientes atravesando capas de piel y entrando al vaso sanguíneo"
+  },
+  {
+   "t0": 103.57,
+   "t1": 105.63,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Nutrientes llegando al caracol auditivo estimulando relajación"
+  },
+  {
+   "t0": 105.63,
+   "t1": 110.07,
+   "quien": "broll",
+   "composicion": "split_v",
+   "costura": 0.5,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Comparación: pastilla en estómago a la izquierda vs parche activo en oreja a la derecha"
+  },
+  {
+   "t0": 110.07,
+   "t1": 112.07,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Mujer trabajando en portátil con holograma cerebral sereno"
+  },
+  {
+   "t0": 112.07,
+   "t1": 115.97,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Hombre con dolor que luego siente alivio con energía verde calmante en cabeza"
+  },
+  {
+   "t0": 115.97,
+   "t1": 118.7,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Desobstrucción de arteria eliminando coágulos y mejorando flujo sanguíneo"
+  },
+  {
+   "t0": 118.7,
+   "t1": 122.27,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "3d",
+   "desc": "Cerebro 3D apaciguando hiperactividad neuronal con ondas suaves"
+  },
+  {
+   "t0": 122.27,
+   "t1": 124.73,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "producto",
+   "desc": "Mano sosteniendo sobre de TinCalm en un parque verde"
+  },
+  {
+   "t0": 124.73,
+   "t1": 127.1,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Mujer caminando en la playa con contorno cerebral iluminado"
+  },
+  {
+   "t0": 127.1,
+   "t1": 129.77,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Hombre mayor tocando la guitarra relajado en casa con holograma cerebral"
+  },
+  {
+   "t0": 129.77,
+   "t1": 131.63,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Abuela conversando alegremente en el sofá con sus dos nietos"
+  },
+  {
+   "t0": 131.63,
+   "t1": 133.77,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Hombre conduciendo con parche en la oreja relajado al atardecer"
+  },
+  {
+   "t0": 133.77,
+   "t1": 136.83,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Hombre en oficina enseñando sobre y parche de TinCalm"
+  },
+  {
+   "t0": 136.83,
+   "t1": 138.63,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Hombre en reunión de trabajo con parche en la oreja sonriendo"
+  },
+  {
+   "t0": 138.63,
+   "t1": 139.8,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "persona_muda",
+   "desc": "Mujer meditando en clase de yoga con parche"
+  },
+  {
+   "t0": 139.8,
+   "t1": 143.87,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "producto",
+   "desc": "Paquete de TinCalm girando en 3D con sello de garantía de 30 días"
+  },
+  {
+   "t0": 143.87,
+   "t1": 144.59,
+   "quien": "placa",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "medio": "video",
+   "bn": false,
+   "tipo_imagen": "endcard",
+   "desc": "Placa final con producto en bosque, beneficios y botón de llamada a la acción"
+  }
+ ],
+ "transiciones": [
+  {
+   "t": 6.6,
+   "tipo": "luz"
+  },
+  {
+   "t": 118.7,
+   "tipo": "disolvencia"
+  }
+ ],
+ "overlays": [
+  {
+   "t0": 4.75,
+   "t1": 5.75,
+   "texto": "IELTINNITUSNO TIENECURA!",
+   "caja": [
+    0.283,
+    0.158,
+    0.972,
+    0.281
+   ],
+   "tipo": "globo",
+   "contraste": 255.0,
+   "fuente": "ocr"
+  },
+  {
+   "t0": 29.25,
+   "t1": 33.75,
+   "texto": "Vitamins",
+   "caja": [
+    0.219,
+    0.867,
+    0.347,
+    0.891
+   ],
+   "tipo": "rotulo",
+   "contraste": 81.3,
+   "fuente": "ocr"
+  },
+  {
+   "t0": 45.25,
+   "t1": 48.25,
+   "texto": "Pharmaton",
+   "caja": [
+    0.058,
+    0.588,
+    0.211,
+    0.614
+   ],
+   "tipo": "rotulo",
+   "contraste": 85.0,
+   "fuente": "ocr"
+  },
+  {
+   "t0": 58.75,
+   "t1": 60.75,
+   "texto": "TintlesSound Therapy App",
+   "caja": [
+    0.311,
+    0.323,
+    0.589,
+    0.381
+   ],
+   "tipo": "rotulo",
+   "contraste": 150.0,
+   "fuente": "ocr"
+  },
+  {
+   "t0": 58.75,
+   "t1": 60.75,
+   "texto": "White",
+   "caja": [
+    0.364,
+    0.581,
+    0.444,
+    0.6
+   ],
+   "tipo": "rotulo",
+   "contraste": 79.5,
+   "fuente": "ocr"
+  },
+  {
+   "t0": 58.75,
+   "t1": 60.75,
+   "texto": "Noise",
+   "caja": [
+    0.386,
+    0.63,
+    0.456,
+    0.644
+   ],
+   "tipo": "rotulo",
+   "contraste": 78.1,
+   "fuente": "ocr"
+  },
+  {
+   "t0": 59.65,
+   "t1": 60.75,
+   "texto": "SOLO TAPAN EL RUIDO",
+   "caja": [
+    0.225,
+    0.664,
+    0.775,
+    0.741
+   ],
+   "tipo": "rotulo",
+   "contraste": 255.0,
+   "fuente": "ocr"
+  },
+  {
+   "t0": 87.25,
+   "t1": 88.75,
+   "texto": "AQUIES DONDE ENTRA",
+   "caja": [
+    0.1,
+    0.651,
+    0.882,
+    0.709
+   ],
+   "tipo": "rotulo",
+   "contraste": 237.5,
+   "fuente": "ocr"
+  },
+  {
+   "t0": 87.25,
+   "t1": 88.25,
+   "texto": "INIL",
+   "caja": [
+    0.432,
+    0.702,
+    0.569,
+    0.743
+   ],
+   "tipo": "rotulo",
+   "contraste": 254.0,
+   "fuente": "ocr"
+  },
+  {
+   "t0": 122.75,
+   "t1": 124.75,
+   "texto": "Dolordr",
+   "caja": [
+    0.647,
+    0.633,
+    0.756,
+    0.65
+   ],
+   "tipo": "sello",
+   "contraste": 45.3,
+   "fuente": "ocr"
+  },
+  {
+   "t0": 135.25,
+   "t1": 136.75,
+   "texto": "bylFlonivooso",
+   "caja": [
+    0.408,
+    0.509,
+    0.614,
+    0.534
+   ],
+   "tipo": "sello",
+   "contraste": 41.0,
+   "fuente": "ocr"
+  }
+ ],
+ "subtitulo": {
+  "hay": true,
+  "estilo": "mayus_caja_color_por_palabra",
+  "color_caja": "naranja",
+  "mayusculas": true,
+  "karaoke": true,
+  "y_centro": 0.702,
+  "altura_fija": true,
+  "tramos": [
+   {
+    "t0": 0.0,
+    "t1": 55.75,
+    "y": 0.702
+   },
+   {
+    "t0": 60.75,
+    "t1": 142.75,
+    "y": 0.702
+   }
+  ],
+  "fuente_pos": "ocr"
+ },
+ "estructura": {
+  "broll_hasta_s": 144.59,
+  "pct_persona_sola": 0.0,
+  "gemini": {
+   "broll_hasta_s": 144.59,
+   "pct_persona_sola": 0.0
+  }
+ },
+ "musica": null,
+ "cortes_falsos_scene": [],
+ "ref": "R68-jj3",
+ "dur_s": 144.59,
+ "auditado_hasta_s": null,
+ "no_determinado": [],
+ "_meta": {
+  "modelo": "gemini-3.8-flash",
+  "clave": 1,
+  "seg_llamada": 42.3,
+  "llamadas": 1,
+  "cache": false,
+  "errores_validacion": [],
+  "marcas_scene": 74,
+  "racimos": [
+   [
+    7.97,
+    9.1,
+    6
+   ],
+   [
+    99.27,
+    101.93,
+    17
+   ]
+  ],
+  "prompt_hash": "cf003cca3f"
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "ref": "R68-jj2",
+ "dur_s": 25.59,
+ "planos": [],
+ "subtitulo": {
+  "hay": true,
+  "y_centro": 0.729,
+  "altura_fija": true,
+  "frac_en_sitio": 1.0,
+  "tramos": [
+   {
+    "t0": 0.15,
+    "t1": 22.75,
+    "y": 0.729
+   }
+  ],
+  "mayusculas": false,
+  "prop_mayusculas": 0.0,
+  "n_carteles": 13,
+  "h_letra": 0.0323,
+  "estilo": "caja_blanca_texto_negro",
+  "color_caja": "blanco",
+  "karaoke": false
+ },
+ "overlays": [
+  {
+   "t0": 5.25,
+   "t1": 6.25,
+   "texto": "12Piezas",
+   "caja": [
+    0.641,
+    0.629,
+    0.777,
+    0.654
+   ],
+   "tipo": "rotulo",
+   "contraste": 107.5
+  }
+ ]
+}

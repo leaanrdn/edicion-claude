@@ -1,0 +1,8 @@
+{"fecha":"13-10","quien":"Leandro",
+ "cita":"repetiste 'uno' de 'uno es para tu mamá'. NUNCA JAMÁS PONER EL A-ROLL EN MIRROR (ESPEJADO/INVERTIDO) [cuerpo FOUNDER-R4-MADRE ad7]",
+ "reglas_archivo":"reglas/FOUNDER-GRABACION-REAL.md","reglas_seccion":"## Reglas traídas del índice (2026-10-09)",
+ "reglas_texto":"⛔⛔ (13-10, Leandro, cuerpo R4-MADRE ad7) NUNCA un a-roll ESPEJADO en un entregable. La orientación se MIDE por toma (texto legible: etiqueta del frasco MENTRA, ropa, cartel) con `leer_frames.py` antes de `voltear_tomas.py` y otra vez sobre el final; nunca «por precedente». Cada toma va en SU orientación correcta (una re-cortada puede quedar distinta de las otras). Ver también la frase repetida al principio de una toma («Uno… Uno es para tu mamá»): queda el último intento.",
+ "skills":["croma-pip"],
+ "skill_texto":"(13-10) ⛔⛔ NUNCA a-roll espejado: orientación MEDIDA por toma (texto legible) antes de voltear y sobre el final; nunca por precedente.",
+ "recordatorio":"⛔⛔ NUNCA a-roll espejado: orientación MEDIDA por toma (texto del frasco/ropa) antes de voltear y en el final, nunca por precedente (13-10).",
+ "imprevisto":{"sintoma":"FOUNDER: el entregable sale con el a-roll ESPEJADO (Leandro 13-10, cuerpo R4-MADRE ad7) o con el «Uno» repetido","causa":"volteo por precedente sin medir / toma re-cortada con otra orientación; repetición al inicio de la toma no transcripta","accion":"medir orientación por toma con leer_frames (texto legible) antes y después de voltear_tomas; re-oír el arranque de cada toma re-cortada"}}

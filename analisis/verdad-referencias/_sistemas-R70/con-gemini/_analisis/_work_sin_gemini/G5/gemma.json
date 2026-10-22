@@ -1,0 +1,145 @@
+{
+ "ref": "G5",
+ "planos": [
+  {
+   "t0": 0.0,
+   "t1": 4.07,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "persona_muda",
+   "_pr_tipo": 0.9998,
+   "persona": {
+    "mirada": false,
+    "postura": null,
+    "orient": "frente",
+    "animo": "preocupado",
+    "sexo": "hombre"
+   }
+  },
+  {
+   "t0": 4.07,
+   "t1": 6.0,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "selfie",
+   "_pr_tipo": 1.0,
+   "persona": {
+    "mirada": true,
+    "postura": null,
+    "orient": "frente",
+    "animo": "preocupado",
+    "sexo": "hombre"
+   }
+  },
+  {
+   "t0": 6.0,
+   "t1": 8.97,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "persona_muda",
+   "_pr_tipo": 0.9999,
+   "persona": {
+    "mirada": false,
+    "postura": null,
+    "orient": "perfil",
+    "animo": "preocupado",
+    "sexo": "hombre"
+   }
+  },
+  {
+   "t0": 8.97,
+   "t1": 11.1,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "selfie",
+   "_pr_tipo": 0.9998,
+   "persona": {
+    "mirada": true,
+    "postura": null,
+    "orient": "frente",
+    "animo": "preocupado",
+    "sexo": "hombre"
+   }
+  },
+  {
+   "t0": 11.1,
+   "t1": 15.182993,
+   "quien": "broll",
+   "composicion": "full",
+   "costura": null,
+   "caja": null,
+   "tipo_imagen": "persona_muda",
+   "_pr_tipo": 0.9996,
+   "persona": {
+    "mirada": false,
+    "postura": "sentado",
+    "orient": "frente",
+    "animo": "preocupado",
+    "sexo": "hombre"
+   }
+  }
+ ],
+ "transiciones": [],
+ "cortes_falsos_scene": [],
+ "overlays": [],
+ "_meta_banco_c": {
+  "pasos": [
+   "formas",
+   "overlays",
+   "persona",
+   "tipo",
+   "trans"
+  ],
+  "trans_detalle": [
+   {
+    "t": 4.07,
+    "origen": "umbral_bajo",
+    "p_mezcla": [
+     0.011,
+     0.014,
+     0.001,
+     0.003,
+     0.004,
+     0.003
+    ]
+   },
+   {
+    "t": 5.6,
+    "origen": "umbral_bajo",
+    "p_mezcla": [
+     0.003,
+     0.003,
+     0.005,
+     0.001,
+     0.001,
+     0.001
+    ]
+   }
+  ],
+  "overlays_detalle": [],
+  "segundos": {
+   "region": 0.2,
+   "frames_tipo": 0.7,
+   "gemma_tipo": 48.4,
+   "frames_persona": 0.0,
+   "gemma_persona": 57.3,
+   "candidatos_transicion": 0.5,
+   "frames_trans": 0.6,
+   "gemma_trans": 184.5,
+   "frames_overlays": 0.0,
+   "gemma_overlays": 0.0,
+   "frames_formas": 0.2,
+   "gemma_formas": 136.2
+  },
+  "segundos_gemma_y_frames": 428.6,
+  "segundos_total_ref": 428.6
+ }
+}

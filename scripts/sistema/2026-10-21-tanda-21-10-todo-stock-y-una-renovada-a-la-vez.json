@@ -1,0 +1,11 @@
+{
+ "fecha": "21-10",
+ "quien": "Leandro",
+ "cita": "perdon perdon, vos estas esperando clips b-rolls generados; pero no va a pasar. quiero que termines las renovadas que ya empezaste con clips de stock. recuerda, intenta terminar una renovada y luego ve a la siguiente.",
+ "reglas_archivo": "reglas/BROLL.md",
+ "reglas_seccion": "## Origen del b-roll en una renovada",
+ "reglas_texto": "⛔⛔ (21-10 noche, Leandro — PISA el «mitad y mitad» de la tanda del 21-10) Tanda H36 · H45 · H46 · H49: los clips generados NO van a llegar → las CUATRO se terminan con STOCK REAL de internet (`scripts/banco/stock_video.py`, Pexels/Mixkit; nunca el banco), con la misma tolerancia de repetición (`broll_reuso_founder`) y el resto de la regla 16-10 (sin caras en primer plano, ≤1 clip con persona por video). Donde se nombra el PRODUCTO no va un frasco genérico de stock: otro recurso (texto, zoom, split). ORDEN DE TRABAJO: UNA RENOVADA A LA VEZ — se termina entera (hooks + cuerpo + completos) y recién después se pasa a la siguiente; los agentes libres van a piezas de la renovada en curso. Un pedido de b-roll a Flow que quedó «esperando» se reemplaza por stock sin preguntar. (Leandro 21-10: «vos estas esperando clips b-rolls generados; pero no va a pasar. quiero que termines las renovadas que ya empezaste con clips de stock. recuerda, intenta terminar una renovada y luego ve a la siguiente.»)",
+ "skills": ["renovacion"],
+ "skill_texto": "(21-10 noche, Leandro) Tanda 21-10: TODO con stock real (generados no llegan); UNA renovada a la vez, terminarla entera antes de la siguiente.",
+ "recordatorio": "Tanda 21-10 (H36·H45·H46·H49) = TODO STOCK real (no llegan generados); UNA renovada a la vez, terminarla entera (Leandro 21-10)."
+}

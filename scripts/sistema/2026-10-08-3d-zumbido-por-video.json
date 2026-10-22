@@ -1,0 +1,11 @@
+{"fecha": "08-10", "quien": "Leandro",
+ "cita": "añadir 3d zumbido al menos una vez por video",
+ "linea_claude": "⛔⛔ **Todo video MENTRA con b-roll lleva AL MENOS UN clip 3D del ZUMBIDO** (render 3D del oído con el pitido/ondas/vibración; Leandro 08-10): sobre una mención de «zumbido/pitido/tinnitus» (de preferencia la 1.ª o 2.ª). Lo valida `plan_broll.py`. Detalle `reglas/BROLL.md` § Criterio por tipo de frase.",
+ "claude_seccion": "## Reglas duras — B-ROLL",
+ "reglas_archivo": "reglas/BROLL.md",
+ "reglas_seccion": "## Criterio por tipo de frase",
+ "reglas_texto": "(08-10, Leandro: «añadir 3d zumbido al menos una vez por video») Cada video con b-roll lleva como mínimo UN clip 3D DIGITAL REPRESENTATION del zumbido en el oído (carpetas `pitido/`, `oido/*`, `*/3d` con descripción de oído/ondas/pitido/vibración; sin persona), sobre una frase que nombra el zumbido/pitido/tinnitus — de preferencia la 1.ª o 2.ª mención (regla del 07-10: si ahí va b-roll, es el pitido). Una persona sufriéndolo NO reemplaza al 3D: puede ir además. Gate: `plan_broll.py` (rojo «SIN 3D ZUMBIDO»).",
+ "skills": ["edicion-aroll"],
+ "skill_texto": "Todo video con b-roll: ≥1 clip 3D del zumbido sobre una mención del zumbido/pitido (Leandro 08-10). reglas/BROLL.md § Criterio por tipo de frase.",
+ "recordatorio": "≥1 b-roll 3D del zumbido por video (Leandro 08-10). Ver CLAUDE.md § B-ROLL.",
+ "imprevisto": {"sintoma": "Video sin ningún 3D del zumbido", "causa": "la regla del pitido sólo obligaba SI ya había b-roll en la 1.ª/2.ª mención", "accion": "≥1 3D zumbido por video; `plan_broll.py` lo valida"}}
