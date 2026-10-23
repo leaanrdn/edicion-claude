@@ -50,7 +50,10 @@ def carteles_de(ed_pieza, comp):
                  "pos": (c.get("cx"), c.get("cy")), "texto": str(c.get("texto", ""))[:30]} for c in comp["carteles"]]
     cv = (ed_pieza or {}).get("cartel")
     if isinstance(cv, list):
-        return [_item(c.get("texto", ""), str(c.get("opts", ""))) for c in cv if isinstance(c, dict)]
+        # 22-10 noche (Leandro, H46 ad1 «3» agrandado): `"eventual": true` = TEXTO EVENTUAL, no cartel → los gates de cartel
+        # no aplican (mismo trato que `renglon`)
+        return [dict(_item(c.get("texto", ""), str(c.get("opts", ""))), **({"renglon": True} if c.get("eventual") else {}))
+                for c in cv if isinstance(c, dict)]
     if cv:
         return [_item(cv, str((ed_pieza or {}).get("cartel_opts", "")))]
     return []

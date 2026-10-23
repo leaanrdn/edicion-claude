@@ -112,6 +112,14 @@ def _cars(r):
     return len(_norm(r).replace("*", ""))
 
 
+def _solo_eventuales(tdir, pieza):
+    try:
+        cv = (json.loads((tdir / "_edicion.json").read_text(encoding="utf-8")).get(pieza) or {}).get("cartel")
+    except Exception:
+        return False
+    return isinstance(cv, list) and bool(cv) and all(isinstance(c, dict) and c.get("eventual") for c in cv)
+
+
 def _config(tdir, pieza):
     try:
         ed = json.loads((tdir / "_edicion.json").read_text(encoding="utf-8"))
@@ -120,7 +128,9 @@ def _config(tdir, pieza):
     pc = ed.get(pieza) if isinstance(ed.get(pieza), dict) else {}
     cv = pc.get("cartel")
     if isinstance(cv, list):
-        return [{"texto": str(c.get("texto", "")), "opts": str(c.get("opts", ""))} for c in cv if isinstance(c, dict)]
+        # 22-10 noche: `"eventual": true` = TEXTO EVENTUAL (no cartel), no se mide como cartel (H46 ad1 «3»)
+        return [{"texto": str(c.get("texto", "")), "opts": str(c.get("opts", ""))} for c in cv
+                if isinstance(c, dict) and not c.get("eventual")]
     if cv:
         return [{"texto": str(cv), "opts": str(pc.get("cartel_opts", ""))}]
     return []
@@ -154,7 +164,7 @@ def armar_items(tdir, pieza):
         sobran = [n for n in sidecars if n not in usados]
         if sobran:
             avisos.append(f"{len(sobran)} sidecar(s) sin cartel en _edicion.json (pasos intermedios; se ignoran): {', '.join(sobran)}")
-    else:
+    elif not _solo_eventuales(tdir, pieza):     # config con sólo textos eventuales → sus sidecars tampoco son carteles
         for nom, d in sidecars.items():
             fuentes.append((nom, d.get("texto", ""), "", d))
     items = []
