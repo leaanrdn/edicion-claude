@@ -362,3 +362,4 @@
 - (22-10) Sin PLAYGROUND (todo al vigente, rama git + GitHub) · zona segura fuera también a los costados · cara medida en cada video; sub sin cara = rojo · split: cartel al centro, sin sub hasta que sale · sub sobre b-roll full = altura del plano anterior · PIP nunca se achica (DURA) · MAYÚS ≤15 / oración ≤22 · cartel inicial ≤30 car., tope 140 px · sin fundido nunca (Leandro 22-10 noche).
 - (22-10) ⛔⛔⛔ Sub: 2 renglones → SÓLO revela/revela seco · 1 renglón → karaoke/k-bold/revela/revela seco · palabra por encuadre → POP/seco/apertura que SUBE; Instrument Serif sólo GRANDE (Leandro 22-10 noche, REGLA DURA).
 - (22-10) Cartel con fondo: caja al 75 % o COMPACTA (letra ≈56 %, H59 ad5), se varía según el espacio; roja en MAYÚSCULA (Leandro 22-10 noche).
+- (22-10) Cartel inicial: ni chico (75 % del ancho) ni con poco contraste: medir con contraste_capa.py (≥ 4,5) sobre el fondo real; si no llega → sombreado fuerte o caja; en split, las dos mitades (22-10 noche).
