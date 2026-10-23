@@ -36,7 +36,7 @@
 ## 4. Texto: tres clases, una lectura por tramo
 - **SUBTÍTULO** = lo que se dice, todo el video, UN estilo = LETRA × UNA animación × UN tamaño (22-10). Animaciones:
   apertura · karaoke · k-bold · REVELA · REVELA SECO · PALABRA · POP (FOUNDER: sin karaoke ni k-bold). Tamaños: GRANDE
-  ≈85 px / CHICO ≈63 px de letra, lo elige la receta. Karaoke y k-bold: sólo subtítulos, nunca los dos juntos, y con
+  ≈85 px / CHICO ≈63 px de letra, lo elige la receta (palabra por encuadre = SÓLO GRANDE, 22-10 noche). Karaoke y k-bold: sólo subtítulos, nunca los dos juntos, y con
   ellos no hay textos eventuales. Pegado a cabeza+cuello del lado con más aire. Catálogo: `Downloads/RECURSOS-EDICION.md`.
 - **CARTEL: tamaño por el renglón más largo = 75 % del ancho** (≤15 car./renglón, ≤3 renglones; no entra → reescribir) (22-10).
 - **Cercanía (22-10):** cartel → cabeza → sub → insert APILADOS, nunca un hueco grande en el medio (insert pegado ≈35 px).

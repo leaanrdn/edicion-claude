@@ -184,6 +184,10 @@ def homofonos(dicho, guion):
 
 
 def main(proj, guion, n, karaoke, mv, music, sin_trans=False, estilo="montserrat2"):
+    # 22-10 noche (Leandro, REGLA DURA): palabra por encuadre = SÓLO GRANDE; se frena acá antes de armar el job (subs.py también da ROJO).
+    if estilo in ("palabra", "single", "1palabra") and "--sub-tamano" in sys.argv \
+            and sys.argv[sys.argv.index("--sub-tamano") + 1].lower() == "chico":
+        sys.exit("ROJO --sub-tamano chico con estilo palabra: palabra por encuadre va SÓLO en GRANDE (reglas/SUBS-CARTELES-OVERLAYS.md)")
     P = Path(proj)
     tdir = P / "edit" / "transcripts"
     tjs = sorted(tdir.glob("*.json"))
