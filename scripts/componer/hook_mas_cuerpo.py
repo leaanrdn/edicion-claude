@@ -350,10 +350,21 @@ def shutil_copy(a, b):
     shutil.copy2(a, b)
 
 
+MUSICA_DADA = None      # --musica: sólo si ni _edicion.json ni edit/job.json la traen
+
+
 def musica_de(proy, ad):
-    m = json.loads((proy / "_edicion.json").read_text(encoding="utf8"))[ad].get("music")
+    m = (json.loads((proy / "_edicion.json").read_text(encoding="utf8")).get(ad) or {}).get("music")
+    if not m:      # 23-10 (H36, H46, H61): la música a veces sólo está en adN/edit/job.json → se toma de ahí
+        job = proy / ad / "edit" / "job.json"
+        m = json.loads(job.read_text(encoding="utf8")).get("music") if job.exists() else None
+        if m:
+            print(f"  {ad}: musica de edit/job.json ({m})")
+    if not m and MUSICA_DADA:
+        m = MUSICA_DADA
+        print(f"  {ad}: musica de --musica ({m})")
     if not m:
-        sys.exit(f"{ad}: sin 'music' en _edicion.json")
+        sys.exit(f"{ad}: sin 'music' en _edicion.json ni en edit/job.json")
     p = MUSICA / m
     if not p.exists():
         c = list(MUSICA.rglob(Path(m).name))
@@ -658,9 +669,12 @@ def main():
     # fundido corto en la costura). `--musica-cuerpo ad3=ruta.WAV` (repetible, una por ad) o `--musica-cuerpo ruta` (todos los ads dados)
     ap.add_argument("--musica-cuerpo", action="append", default=[])
     ap.add_argument("--sin-insert", action="store_true", help="19-10: NO re-pegar el insert del oído (_insert_oido.json) sobre el completo")
+    # 23-10 (H61): hook editado SIN música (music "" en job y _edicion) → la pista de punta a punta se da acá (relativa a MUSIC/)
+    ap.add_argument("--musica", default=None)
     a = ap.parse_args()
-    global SIN_INSERT
+    global SIN_INSERT, MUSICA_DADA
     SIN_INSERT = a.sin_insert
+    MUSICA_DADA = a.musica
     mc = {}
     for x in a.musica_cuerpo:
         m_ = re.match(r"^(ad\d+)=(.+)$", x)

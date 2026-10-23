@@ -1,0 +1,11 @@
+{
+  "fecha": "23-10",
+  "quien": "Leandro",
+  "cita": "Para todas las tandas. también en algunas otras (no todas las restantes), se puede poner un texto eventual dentro de los 3 segundos · es variar entre recursos en el arranque · el texto eventual entra en ese pool de diversidad para las renovadas",
+  "reglas_archivo": "reglas/SUBS-CARTELES-OVERLAYS.md",
+  "reglas_seccion": "## Arranque (0-3 s): POOL de recursos que VARÍA por video (23-10)",
+  "reglas_texto": "⛔⛔ (23-10, Leandro, TODAS las tandas — PISA «el texto del doc madre que no es audio = cartel inicial SIEMPRE») El ARRANQUE (primeros 3 s) de cada video de una renovada VARÍA entre un POOL de recursos: algo distinto/nuevo tiene que pasar (insert, zoom, b-roll full, cambio de formato, cartel, TEXTO EVENTUAL…). (1) SIN CARTEL es una opción válida del pool en ALGUNOS videos de la tanda, AUNQUE el doc madre o el cliente traiga texto para el cartel (en esos videos ese texto no va). (2) TEXTO EVENTUAL dentro de los 3 s (énfasis de una palabra/frase que se dice, rompe el estilo del sub, sin caja) es otra opción del pool, en videos con o sin cartel; con cartel, el eventual reemplaza al sub en la zona del sub y el cartel queda donde está. (3) NUNCA el mismo recurso en todos los videos de la tanda ni proporción fija: se reparte variando, como el resto de la diferenciación creativa. (4) Si al video le toca eventual y su sub es karaoke/k-bold → se le cambia la animación del sub (REVELA/POP/SECO…), porque con karaoke/k-bold no van eventuales. El coordinador decide qué recurso lleva cada video en `_DECISIONES-COORDINADOR.md` / la ficha antes de lanzar los editores. Origen: H61 (ad1/ad2 sin cartel).",
+  "skills": ["renovacion"],
+  "skill_texto": "(23-10, Leandro, todas las tandas) Arranque 0-3 s = POOL que VARÍA por video: sin cartel (aunque el doc madre traiga el texto) · texto eventual en los 3 s (con o sin cartel; karaoke/k-bold → cambiar la animación del sub) · insert/zoom/b-roll full/formato/cartel. Nunca el mismo en toda la tanda; lo reparte el coordinador en las decisiones → reglas/SUBS-CARTELES-OVERLAYS.md § Arranque.",
+  "recordatorio": "(23-10) Arranque 0-3 s VARÍA por video (pool): SIN CARTEL en algunos (aunque el doc madre traiga texto) · TEXTO EVENTUAL en los 3 s en otros (karaoke/k-bold → cambiar sub) · nunca el mismo recurso en toda la tanda (Leandro 23-10)."
+}

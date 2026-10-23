@@ -430,6 +430,8 @@ def revisar(T, p, video=None):
     # (07-10) el nombre del entregable sale de "pieza" (lo que usa editar.py, p. ej. "ad3-single"); "nombre" = alias viejo
     nom = c.get("pieza") or c.get("nombre")
     src = Path(video) if video else _entregable(Path(T).name, p, nom and f"{Path(T).name}-{nom}")
+    if not video and c.get("entrega"):      # 23-10: carpeta «entrega» propia de la pieza (como editar.entregable)
+        src = Path(c["entrega"]) / f"{Path(T).name}-{nom or p}.mp4"
     if not src.exists():
         return 1, [f"⚠ no existe el entregable {src}"], {}
     cands = []

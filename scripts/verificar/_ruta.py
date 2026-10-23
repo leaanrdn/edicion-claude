@@ -41,8 +41,13 @@ def entregable_proy(proy, ad):
     renombrada no encontraban el video (bordes_broll daba VERDE)."""
     import json
     proy = Path(proy)
+    ent = None
     try:
-        pz = json.loads((proy / "_edicion.json").read_text(encoding="utf-8")).get(ad, {}).get("pieza") or ad
+        _c = json.loads((proy / "_edicion.json").read_text(encoding="utf-8")).get(ad, {})
+        pz = _c.get("pieza") or ad
+        ent = _c.get("entrega")      # 23-10: «entrega» (carpeta propia, p. ej. FINAL CLAUDE/<T>/) como editar.entregable
     except Exception:
         pz = ad
+    if ent:
+        return Path(ent) / f"{proy.name}-{pz}.mp4"
     return RAIZ / "FINAL CLAUDE" / f"{proy.name}-{pz}.mp4"
