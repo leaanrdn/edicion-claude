@@ -1,0 +1,11 @@
+{
+  "fecha": "23-10",
+  "quien": "Leandro",
+  "cita": "TEXTOS EVENTUALES/PRESETS NO tengan borde, SI SOMBREADO DETRÁS. regla dura · B un poco más negra · ambos, uno u otro; se puede en el mismo video · CONTORNO y MAYÚSCULA bloqueados para eventuales: sí, exacto",
+  "reglas_archivo": "reglas/SUBS-CARTELES-OVERLAYS.md",
+  "reglas_seccion": "## ⛔⛔ TEXTO EVENTUAL SIN BORDE, con SOMBREADO detrás (23-10, REGLA DURA)",
+  "reglas_texto": "⛔⛔ (23-10, Leandro, REGLA DURA, todos los videos) Todo TEXTO EVENTUAL (y preset) va SIN BORDE (trazo) y CON SOMBREADO DETRÁS. Dos looks válidos, uno u otro por texto, se pueden MEZCLAR en el mismo video: **B · SOMBREADO** = `texto_pantalla.py --estilo sombra` (sombra difusa ×2,2, más negra; automático con `--eventual` o `--desde` > 0) · **C · SOMBREADO NUBE** = `--estilo sombra --sombra nube` (halo difuso en capas). PROHIBIDOS en eventuales: `contorno` y `mayuscula` (traen borde) → `texto_pantalla.py` da ROJO si `--desde` > 0 o `--eventual` con esos estilos; siguen valiendo para CARTELES (arrancan en 0 s; cartel que no arranca en 0 → `--cartel`). Muestras aprobadas: `Downloads/MUESTRA-EVENTUAL-BORDE-vs-SOMBREADO-v2.png`. Origen: H61 ad1 («¿ELIMINAR? / NO.» salió en `contorno`).",
+  "skills": ["renovacion", "edicion-aroll"],
+  "skill_texto": "(23-10, Leandro, REGLA DURA) Texto eventual/preset SIN BORDE, con SOMBREADO detrás: B `--estilo sombra` (×2,2 automático con --eventual o --desde>0) o C `--estilo sombra --sombra nube`; se mezclan en el video. contorno/mayuscula = sólo carteles (texto_pantalla da ROJO en eventual) → reglas/SUBS-CARTELES-OVERLAYS.md.",
+  "recordatorio": "(23-10) REGLA DURA: TEXTO EVENTUAL/preset SIN BORDE, con SOMBREADO detrás — B `--estilo sombra` (más negra, auto) o C `--sombra nube`, mezclables; contorno/mayuscula sólo carteles (texto_pantalla ROJO) (Leandro 23-10)."
+}

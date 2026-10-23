@@ -174,6 +174,7 @@ def _nube(im, fs):
         o = Mk.transform(big.size, Image.AFFINE, (1, 0, 0, 0, 1, -dy * fs)).filter(ImageFilter.GaussianBlur(r * fs))
         a = np.clip(np.asarray(o, np.float32) / 255 * g, 0, 1)
         sh = 1 - (1 - sh) * (1 - a * NUBE_OPACIDAD)
+    sh = np.clip(sh * SOMBRA_GANANCIA, 0, 1)     # 23-10: `--sombra-ganancia` < 1 = nube menos negra (opción D)
     lay = Image.new("RGBA", big.size, (0, 0, 0, 0))
     lay.putalpha(Image.fromarray(np.clip(sh * 255, 0, 255).astype(np.uint8)))
     return Image.alpha_composite(lay, big)
@@ -189,11 +190,17 @@ def _con_sombra(im, estilo, fs):
     col, dfr, bfr = SOMBRA[estilo]
     d = max(1, round(fs * dfr))
     a = im.split()[3].point(lambda v: v * col[3] // 255).filter(ImageFilter.GaussianBlur(max(1, fs * bfr)))
+    if estilo == "sombra" and SOMBRA_GANANCIA != 1.0:    # 23-10 (Leandro): sombreado más negro, mismo difuso
+        a = a.point(lambda v: min(255, round(v * SOMBRA_GANANCIA)))
     sh = Image.new("RGBA", im.size, col[:3] + (0,))
     sh.putalpha(a)
     base = Image.new("RGBA", im.size, (0, 0, 0, 0))
     base.paste(sh, (d, d))
     return Image.alpha_composite(base, im)
+
+
+SOMBRA_GANANCIA = 1.0   # (23-10) `--sombra-ganancia G` (estilo sombra): alfa de la sombra difusa × G (más negra)
+NUBE_SUAVE_GANANCIA = 0.72   # (23-10, Leandro, muestra v4) opción D: `--sombra nube-suave`
 
 
 PALABRAS = None    # (11-10, editor de retoques V6) `--palabras-estilo`: {n.º de palabra: {"color","escala","font"}}; None = como siempre
@@ -1333,7 +1340,10 @@ if __name__ == "__main__":
                     help="(21-10) dry-run: mide el hueco, planea fases/rojas/posición, escribe los PNG y el sidecar (--out) y NO renderiza video")
     ap.add_argument("--fs-px", type=float, default=None, help="(estilo renglon) letra EXACTA en px (float); --fs queda como su redondeo para los gates")
     ap.add_argument("--fs-ref", type=float, default=None, help="(estilo renglon) letra del BLOQUE (fs2): escala de la sombra, también para el renglón 1")
-    ap.add_argument("--sombra", choices=("normal", "fuerte", "nube"), default="fuerte", help="(estilo renglon) nivel de sombra; default fuerte (contraste garantizado). `nube` (17-10): sólo estilo sombra, halo difuso de 4 capas (lienzo agrandado, la letra no se mueve)")
+    ap.add_argument("--sombra", choices=("normal", "fuerte", "nube", "nube-suave"), default="fuerte", help="(estilo renglon) nivel de sombra; default fuerte (contraste garantizado). `nube` (17-10): sólo estilo sombra, halo difuso de 4 capas (lienzo agrandado, la letra no se mueve)")
+    ap.add_argument("--sombra-ganancia", type=float, default=1.0, help="(23-10, estilo sombra) alfa de la sombra difusa × G: >1 = más negra")
+    ap.add_argument("--eventual", action="store_true", help="(23-10) es TEXTO EVENTUAL: prohíbe estilos con borde; sombra → B más negra")
+    ap.add_argument("--cartel", action="store_true", help="(23-10) es CARTEL aunque --desde > 0 (no aplica la regla de eventual)")
     ap.add_argument("--base-y", type=float, default=None, help="(estilo renglon) línea base del renglón en px de 1920")
     ap.add_argument("--entrada-cuadros", type=int, default=None, help="(estilo renglon) cuadros de la entrada pop (6) / sube (5), a 30 fps")
     ap.add_argument("--entrada", choices=("corte", "fundido", "sube", "baja", "derecha", "izquierda", "pop"), default=None,
@@ -1367,6 +1377,10 @@ if __name__ == "__main__":
                          "(se busca en edit/timeline.json, la 1.ª dentro de [--desde, --hasta]). DIRECCION = sube|baja|derecha|izquierda "
                          "(default: una distinta de --entrada). Repetible. Sólo cartel de una fase (texto inicial sin fases)")
     a = ap.parse_args()
+    if a.sombra == "nube-suave":     # 23-10: opción D = la nube (C) al 72 % de negro
+        a.sombra = "nube"
+        if a.sombra_ganancia == 1.0:
+            a.sombra_ganancia = NUBE_SUAVE_GANANCIA
     MODO_ANIM, STAG_MS, ESTILO_ANIM = a.entrada_modo, a.desfase_ms, a.estilo
     if a.clave:
         _ent0 = _norm_anim(a.entrada, "entrada")
@@ -1409,6 +1423,17 @@ if __name__ == "__main__":
         PALABRAS = {int(e["i"]): e for e in _json.loads(a.palabras_estilo) if isinstance(e, dict) and "i" in e} or None
     if a.fuente:
         FUENTE_TTF = a.fuente
+    SOMBRA_GANANCIA = a.sombra_ganancia
+    # 23-10 (Leandro, REGLA DURA): TEXTO EVENTUAL = SIN BORDE, con sombreado NUBE detrás: C = `--sombra nube` ·
+    # D = `--sombra nube-suave` (72 %); uno u otro, se mezclan en el video. El cartel arranca en 0 s → `--desde` > 0 = eventual
+    # (o `--eventual`). Estilo sombra sin nube → pasa a C solo.
+    eventual = a.eventual or (a.desde is not None and a.desde > 0 and not a.cartel)
+    if eventual and a.estilo not in ("sombra", "renglon"):     # renglon = eventual con su propia sombra, sin borde
+        sys.exit(f"!! ROJO texto eventual con --estilo {a.estilo}: eventuales SIN borde ni caja, con sombreado NUBE → --estilo sombra "
+                 f"--sombra nube (C) o --sombra nube-suave (D) · cartel que no arranca en 0 s → --cartel")
+    if eventual and a.estilo == "sombra" and a.sombra != "nube":
+        a.sombra = "nube"
+        print("   eventual: sombreado NUBE (C) — D = --sombra nube-suave")
     if a.estilo == "renglon":
         if RENGLON_CLAVE:
             sys.exit("!! --clave no aplica a --estilo renglon (cuadro-exacto, un solo renglón por capa)")

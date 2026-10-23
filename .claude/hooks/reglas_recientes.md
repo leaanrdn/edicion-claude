@@ -368,3 +368,4 @@
 - (22-10) (22-10) Rehacer cartel: queda de su lado salvo que NO ENTRE (abajo = prioridad, rige diferenciación creativa); sub durante el cartel OK · palabra por encuadre NUNCA chico, también robles (Leandro 22-10 noche).
 - (22-10) (22-10) Número suelto (3, 1/2/3) = TEXTO EVENTUAL GRANDE (fs ≥ 268; el del hook ×2), JAMÁS cartel, sin caja ni BORDE · «sombreado/contorno/nube» = sombra difusa DETRÁS, «borde» = trazo (Leandro 22-10 noche).
 - (23-10) (23-10) Arranque 0-3 s VARÍA por video (pool): SIN CARTEL en algunos (aunque el doc madre traiga texto) · TEXTO EVENTUAL en los 3 s en otros (karaoke/k-bold → cambiar sub) · nunca el mismo recurso en toda la tanda (Leandro 23-10).
+- (23-10) (23-10) REGLA DURA: TEXTO EVENTUAL/preset SIN BORDE, con SOMBREADO NUBE detrás — C `--sombra nube` o D `--sombra nube-suave` (72 %), mezclables; B afuera; contorno/mayuscula/cajas sólo carteles (texto_pantalla ROJO) (Leandro 23-10).
