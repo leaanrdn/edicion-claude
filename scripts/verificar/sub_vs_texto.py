@@ -78,7 +78,8 @@ def ventanas_texto(tanda, ad, edit, ev):
         estilo = c.get("estilo") or (es.group(1) if es else "blanca")
         # 22-10 noche (T3): cartel en PANTALLA DIVIDIDA (`--split`) = SIN sub mientras está, con o sin fondo (no hay exención)
         split = bool(re.search(r"--split\b", o)) or bool(c.get("split"))
-        if d and h and estilo in CON_FONDO and not split:
+        # 22-10 noche: `"con_sub": true` = variante cartel + sub A LA VEZ (también sin fondo); en split nunca
+        if d and h and (estilo in CON_FONDO or c.get("con_sub")) and not split:
             EXENTOS.append(f"cartel {estilo} «{c.get('texto')}» {float(d.group(1)):.2f}-{float(h.group(1)):.2f} s")
         elif d and h:
             v.append((round(float(d.group(1)) * FPS), round(float(h.group(1)) * FPS),

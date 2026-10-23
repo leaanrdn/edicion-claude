@@ -1144,6 +1144,10 @@ def ocultar_sub_carteles(job, cfg, folder):
         es = re.search(r"--estilo\s+(\S+)", o)
         estilo = c.get("estilo") or (es.group(1) if es else "blanca")
         split = bool(re.search(r"--split\b", o)) or bool(c.get("split"))
+        # 22-10 noche (Leandro: «puedes aprovechar a poner el subtítulo mientras está el cartel»): `"con_sub": true` = variante
+        # cartel + sub A LA VEZ también sin fondo (el cartel diferenciado del sub por letra/tamaño); en split NO (regla dura)
+        if c.get("con_sub") and not split:
+            continue
         if d and h and (split or estilo not in CARTEL_CON_FONDO) and estilo != "renglon":
             vent.append([round(float(d.group(1)), 3), round(float(h.group(1)), 3)])
     if not vent or not Path(job).exists():
