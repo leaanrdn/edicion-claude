@@ -40,7 +40,7 @@ def _pos_opts(o):
 def _item(texto, o):
     h = _num(o, "--hasta")
     return {"desde": _num(o, "--desde") or 0.0, "hasta": 3.0 if h is None else h,
-            "pos": _pos_opts(o), "texto": str(texto)[:30], "renglon": "--estilo renglon" in o}
+            "pos": _pos_opts(o), "texto": str(texto)[:30], "renglon": "--estilo renglon" in o, "split": "--split" in o}
 
 
 def carteles_de(ed_pieza, comp):

@@ -366,3 +366,4 @@
 - (22-10) (22-10) Sub de UNA palabra por encuadre (estilo palabra) = SÓLO GRANDE, nunca CHICO, FOUNDER y cualquier otro (ROJO en subs.py y armar_job.py) (Leandro 22-10 noche).
 - (22-10) (22-10) Split al arranque: cartel al CENTRO sobre la costura; sombreado o CAJA según el contraste medido en las 2 mitades; gate NO declarable cartel_contraste (WCAG ≥ 4,5) en el cierre (Leandro 22-10 noche).
 - (22-10) (22-10) Rehacer cartel: queda de su lado salvo que NO ENTRE (abajo = prioridad, rige diferenciación creativa); sub durante el cartel OK · palabra por encuadre NUNCA chico, también robles (Leandro 22-10 noche).
+- (22-10) (22-10) Número suelto (3, 1/2/3) = TEXTO EVENTUAL GRANDE (fs ≥ 268; el del hook ×2), JAMÁS cartel, sin caja ni BORDE · «sombreado/contorno/nube» = sombra difusa DETRÁS, «borde» = trazo (Leandro 22-10 noche).

@@ -232,6 +232,13 @@ def main():
                     rojos.append(f"{js.name} fase «{f_.get('texto', '')}»: el plan decía {len(plan_)} renglón(es) y el render dio {f_.get('n_renglones')} (medida de wrap distinta)")
     for c in sorted(cs, key=lambda c: c["desde"]):
         d0, d1 = c["desde"], c["hasta"]
+        if c.get("split"):
+            # 22-10 noche (Leandro, H46 ad5): cartel de PANTALLA DIVIDIDA (`--split`) = su lugar lo manda la costura, no el hueco
+            # sobre el pelo del a-roll full (que bajo el split no se ve); las caras las cubren capa_vs_persona y texto_vs_cara_final
+            motivo = "cartel de split (--split): se mide contra la costura y las caras, no contra el pelo"
+            print(f"   cartel {d0:g}-{d1:g} s «{c['texto']}»: NO APLICA - {motivo}")
+            sin_medir.append(f"{d0:g}-{d1:g} s «{c['texto'][:20]}»: {motivo}")
+            continue
         ph = PA.pelo_tramo(edit, d0, d1)
         pelo = ph["pelo"] if ph else None
         ventanas = [(f_["t0"], f_["t1"], f"fase «{' / '.join(f_.get('renglones') or [f_.get('texto', '')])}»", 0.15)
