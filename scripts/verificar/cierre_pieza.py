@@ -112,6 +112,7 @@ NO_DECLARABLES = {"costura_degrade", "texto_vs_cara_final", "bordes_broll", "par
                   "cartel_lado_aire",            # 22-10 (Leandro, CLAVE): el cartel del lado de la cabeza con MÁS aire (arriba 0→pelo vs abajo mentón→1920; zona segura FUERA, T1)
                   "cartel_caracteres",          # 22-10 noche (T2): REEMPLAZA a cartel_max_renglones — MAYÚS ≤15 / oración ≤22 car., ≤3 renglones, 75 % (caja si hay fondo), tope 140 px, mínimo por tipografía. Sólo piezas NUEVAS
                   "interlineado_cartel",        # 22-10 (Leandro, H46 ad9-v3): renglones del cartel JUNTOS (hueco <= 1,1 x letra base)
+                  "cartel_contraste",           # 22-10 noche (Leandro: «poco contraste con el fondo»): WCAG ≥ 4,5 sobre el fondo real; en split, las 2 mitades. Sólo piezas NUEVAS (misma marca que cartel_caracteres)
                   "cartel_hook_una_altura"}    # 16-10 (Leandro, R75-H19 ad5): el cartel del hook en UNA sola altura      # 15-10 (Leandro, H35, 2.ª vez): CERO cuadros con subtítulo mientras hay texto/preset
 VENV_VOZ = EDIC / ".venv-voz" / "Scripts" / "python.exe"
 
@@ -128,7 +129,7 @@ ETAPAS = {
     "texto": {"karaoke_vs_kbold", "capa_vs_persona(cartel)", "sub_vs_cabeza_pip", "qa_caption_face", "tamano_texto",
               "texto_vs_cara_final", "preset_abajo_mayus", "sub_un_renglon", "sub_vs_texto",
               "cartel_hook_una_altura", "ocultar_sub_huerfano", "texto_min_vs_sub", "cartel_caracteres",
-              "interlineado_cartel"},
+              "interlineado_cartel", "cartel_contraste"},
 }
 # controles que aceptan `--video <mp4>` (con `<T> <pieza>`) para medir el intermedio en vez del entregable
 CON_VIDEO = {"costura_degrade", "bordes_broll", "micro_plano", "voz_escondida"}
@@ -954,6 +955,11 @@ def _main(argv):
     ccr_ = EDIC / "scripts" / "verificar" / "cartel_caracteres.py"
     if ccr_.exists() and (list(edir.glob("final_txt*.json")) or cfg.get(folder, "cartel")) and _cartel_caracteres_activo(tanda, folder, edir):
         nuevos.append(("cartel_caracteres", ccr_))
+    # 22-10 noche (Leandro: «textos iniciales demasiado chicos o con poco contraste con el fondo»): tinta real final_txt − final,
+    # WCAG ≥ 4,5 en 3 instantes por cartel; en split cada mitad por separado. NO declarable. Misma activación (piezas NUEVAS).
+    cco_ = EDIC / "scripts" / "verificar" / "cartel_contraste.py"
+    if cco_.exists() and (list(edir.glob("final_txt*.json")) or cfg.get(folder, "cartel")) and _cartel_caracteres_activo(tanda, folder, edir):
+        nuevos.append(("cartel_contraste", cco_))
     mp_ = EDIC / "scripts" / "verificar" / "micro_plano.py"
     if mp_.exists() and (edir / "timeline.json").exists():
         nuevos.append(("micro_plano", mp_))

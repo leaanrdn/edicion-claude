@@ -188,6 +188,12 @@
 - flags: tanda · pieza · --json · --sin-video · --cuadros V
 - ⚠ (22-10 noche, COORDINADOR) `cartel_caracteres` ROJO «25 car. en 1 renglón» con un cartel ÚNICO de 3 renglones («calce 0,0 %», mayúscula 46 …
 
+### cartel_contraste.py
+`scripts/verificar/cartel_contraste.py` · [ruta] · gate NO declarable del cierre (piezas nuevas: misma marca `gate_cartel_caracteres` que cartel_caracteres)
+- uso: contraste WCAG del CARTEL (tinta real final_txt.mp4 − final.mp4) en 3 instantes por cartel; en split (`edit/split.json`) cada mitad por separado; «NO SE VE» = rojo. Salida: `--sombra fuerte` o cartel con fondo.
+- flags: tanda · pieza · --minimo 4.5 · --json
+- ⚠ desde Git Bash correr con `"/c/Program Files/Python312/python.exe"` (el `python` del PATH es video-use/.venv, sin cv2: el resto del cierre da rojo falso)
+
 ### cartel_centro_hueco.py
 `scripts/verificar/cartel_centro_hueco.py` · **.venv-voz** · [ruta]
 - uso: cartel_centro_hueco.py — GATE del cierre NO DECLARABLE (21-10, Leandro: «POSICIÓN DEL CARTEL = CENTRO-CENTRO del HUECO»). .venv-voz/Scripts/python.ex…
