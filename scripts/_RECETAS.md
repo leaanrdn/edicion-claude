@@ -1302,3 +1302,6 @@ V19d (11-10): DURACIÓN POR LUZ — `fx_pass.py --luz-ms T=MS …` (150-900 ms; 
 - `texto_vs_cara_final.py --visto` reemplaza un visto VENCIDO solapado; `cierre_pieza` corta un control colgado a los 1500 s (`CIERRE_TIMEOUT_S`) → ROJO «COLGADO»; `cola_actualizar.py H40|FOUNDER-…` ya encuentra la cola en `Downloads/FOUNDER/`; `micro_plano.py` sin pieza imprime el uso.
 - Verificar que un insert está pegado: diferencia MEDIA de píxeles por cuadro en la zona del recuadro (no `dif_tramo`, que mide la zona de bordes_broll).
 - Tras `editar.py --desde build/fx` el espejo suelto `FINAL CLAUDE/<T>-adN.mp4` (sin música ni insert) se repinta: respaldarlo antes; el tono se rehace con `sonido_broll.py <pieza> "<espejo>.mp4" --tinnitus-db 12 --sin-ambiente`; el insert con `insert_oido.py`.
+
+## Bot de Telegram → Claude Code en la PC (23-10, fuera del sistema de ads)
+- `scripts/telegram/bot_claude.py --token <TOKEN de @BotFather>` la 1.ª vez (guarda en `~/.claude/telegram_bot.json`, fuera del repo); después `pythonw scripts/telegram/bot_claude.py` (sin ventana). El 1.er chat que le escribe queda como DUEÑO; el resto se ignora. Corre `claude -p --resume` en la raíz con bypassPermissions; comandos `/nuevo` `/estado` `/cancelar`; log `~/.claude/telegram_bot.log`. Sólo texto (sin audios ni archivos).
