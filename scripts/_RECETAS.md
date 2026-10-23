@@ -596,6 +596,15 @@
 - flags: --db --fade --tramos
 - ⚠ (16-10, HERRAMIENTA) Tras renombrar la carpeta de una tanda con el TIPO (`H29` → `H29-REF`, `FOUNDER-H39` → `FOUNDER-H39-FIN-DE-ANIO`) `est…
 
+### mv_cara.py
+`scripts/componer/mv_cara.py` · Python312 (cv2 + rembg) · 22-10 noche
+- uso: `python scripts/componer/mv_cara.py <proy> <adN> [--edit DIR] [--gap 32] [--lado auto|abajo|arriba] [--paso 0.5] [--sin-afinar] [--sin-escribir]`
+- QUÉ: altura del SUBTÍTULO pegada a cabeza+cuello, MEDIDA → última línea `MV_ZONAS [[t0,t1,mv],…]` (se pega con Edit en `_edicion.json[<pieza>]["mv_zonas"]`) + detalle en `<pieza>/edit/_mv_cara.json`. NO toca `_edicion.json` ni `job.json`. Exit 2 = «FRENAR» (sin lugar ni arriba ni abajo).
+- NECESITA `edit/master.ass` (renglones/estilo del sub) y `av_nosubs.mp4`; sin master.ass → correr subs una vez con un `mv` provisorio. Idempotente: correrlo sobre el master ya re-quemado da las mismas zonas.
+- Planos: split.json (`mv_costura`, 790 si falta) · compose.json pips (alto<0,95 = pip → matte; ≥0,95 = persona «fondo» → mismo formato que a-roll) · b-roll (compose inserts, timeline `ins`, split `full`) HEREDA el formato del plano anterior · resto = a-roll (rembg sobre av_nosubs). UNA altura por formato (full / pip): cuello MÁS BAJO / pelo MÁS ALTO de todos sus planos; lado con más aire.
+- Cómo convierte a `mv` (= `\pos(540,1920-mv)`): renderiza la caja VISIBLE del sub (criterio de `caja_sub_y`) con las mismas capas/fuente/renglones de master.ass y, además, la afina sobre ~30 cuadros REALES de av_nosubs (el halo negro no «difiere» sobre fondo oscuro). Medido: hueco real al cuello/pelo = `--gap` ± ~12 px (mediana ≈ gap; por palabra 12-48 px).
+- ⚠ Con presets/textos eventuales en master.ass sólo cuenta el estilo `Sub`. Estilo `caja` (BorderStyle 3) y texto eventual NO se miden.
+
 ### ocultar_sub_huerfano.py
 `scripts/verificar/ocultar_sub_huerfano.py` · [ruta]
 - uso: ocultar_sub_huerfano.py — GATE del cierre (19-10, FINDEANO v4): todo intervalo de `job.ocultar_sub` debe coincidir con un texto en pantalla. python s…
