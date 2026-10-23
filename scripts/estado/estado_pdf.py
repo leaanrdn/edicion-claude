@@ -52,14 +52,26 @@ def leer_notas(p):
 def aplicar(md, filas):
     usadas, out = set(), []
     lineas = md.splitlines()
+    # 4.ª celda en las notas = columna «rojos aceptados» EN la tabla (Leandro 22-10: «los rojos EN LA TABLA, no aparte»)
+    extra = any(len(v) > 3 for v in filas.values())
+    en_pieza = False
     for i, l in enumerate(lineas):
         m = FILA.match(l)
+        if extra and l.startswith("| pieza |"):
+            l, en_pieza = l + " rojos aceptados |", True
+        elif extra and en_pieza and re.match(r"^\|(-+\|)+$", l):
+            l = l + "---|"
+        elif not l.startswith("|"):
+            en_pieza = False
         if m and m.group(1).strip() in filas:
             k = m.group(1).strip()
             base = [c.strip() for c in m.group(2).split("|")]
+            base += [""] * (len(filas[k]) - len(base))
             nueva = filas[k] + [""] * (len(base) - len(filas[k]))
             l = "| " + k + " | " + " | ".join(n or b for n, b in zip(nueva, base)) + " |"
             usadas.add(k)
+        elif m and extra and en_pieza:
+            l = l + " |"
         out.append(l)
         # al final de cada tabla, las filas de notas de esa H que el reporte no trae
         sig = lineas[i + 1] if i + 1 < len(lineas) else ""
