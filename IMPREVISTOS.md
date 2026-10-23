@@ -30,6 +30,7 @@ detección es un bug del instrumento, no un hallazgo.* Antes de explicar un núm
 
 | síntoma | causa | qué hacer |
 |---|---|---|
+| (22-10) cartel_lado_aire en rojo en 15 de 19 carteles de H36/H46 por ir arriba | el gate no conoce la VARIANTE (cartel arriba elegido por diferenciación); lo entregado no la declaraba | al rehacer: el cartel queda de su lado salvo que no entre; la variante se declara en el plan/_edicion.json |
 | (22-10) Cartel inicial con poco contraste con el fondo (H36 ad1 4,2:1, H46 ad1 3,4:1) y ningún gate lo vio | el cierre medía el contraste sólo del SUBTÍTULO (qa_contraste_render); el cartel no tenía control | gate NO declarable cartel_contraste.py (tinta final_txt − final, 3 instantes, split por mitades); rojo → sombreado fuerte o caja |
 | (22-10) Muestras F6 (Anton, apertura sube) y N6 (Fjalla, POP) de palabra por encuadre salieron en tamaño CHICO | la regla dejaba elegir el tamaño a la receta en cualquier modo; subs.py sólo frenaba CHICO con Instrument Serif | palabra por encuadre = SÓLO GRANDE; ROJO en subs.py (sub_tamano chico o sub explícito chico) y en armar_job.py; F6/N6 rehechas en GRANDE |
 | (22-10) Leandro: los carteles iniciales salen chicos o con poco contraste con el fondo | el tamaño se fijaba a mano (fs 70, antes del 75 % del 22-10) y ningún gate del cierre mide el contraste del CARTEL (sólo el del sub) | tamaño por `cartel_caracteres` (75 %); contraste con `contraste_capa.py` sobre tinta real ≥ 4,5 → si no, sombreado fuerte o caja; gate `cartel_contraste` en cierre_pieza = PENDIENTE |

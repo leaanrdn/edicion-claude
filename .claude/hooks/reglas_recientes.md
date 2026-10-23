@@ -365,3 +365,4 @@
 - (22-10) Cartel inicial: ni chico (75 % del ancho) ni con poco contraste: medir con contraste_capa.py (≥ 4,5) sobre el fondo real; si no llega → sombreado fuerte o caja; en split, las dos mitades (22-10 noche).
 - (22-10) (22-10) Sub de UNA palabra por encuadre (estilo palabra) = SÓLO GRANDE, nunca CHICO, FOUNDER y cualquier otro (ROJO en subs.py y armar_job.py) (Leandro 22-10 noche).
 - (22-10) (22-10) Split al arranque: cartel al CENTRO sobre la costura; sombreado o CAJA según el contraste medido en las 2 mitades; gate NO declarable cartel_contraste (WCAG ≥ 4,5) en el cierre (Leandro 22-10 noche).
+- (22-10) (22-10) Rehacer cartel: queda de su lado salvo que NO ENTRE (abajo = prioridad, rige diferenciación creativa); sub durante el cartel OK · palabra por encuadre NUNCA chico, también robles (Leandro 22-10 noche).

@@ -215,6 +215,7 @@
 `scripts/verificar/cartel_lado_aire.py` · **.venv-voz** · [ruta]
 - uso: cartel_lado_aire.py — GATE del cierre NO DECLARABLE (22-10, Leandro «ESTA ES CLAVE»): el CARTEL / texto en pantalla va del LADO DE LA CABEZA CON MÁS …
 - flags: tanda · pieza · --ratio V · --min-px V · --paso V · --json
+- ⭐ (22-10 noche, Leandro: «rige la diferenciación creativa») VARIANTE: `_edicion.json[adN].cartel_lado_variante: "arriba"|"abajo"` → el lado con menos aire declarado en el plan no es rojo. TEXTO EVENTUAL dentro de `cartel` (lista): `{"texto":…, "opts":…, "eventual": true}` → los gates de cartel (caracteres, contraste, centro_hueco, lado_aire, una_altura) no lo miden (H46 ad1 «3»); la forma `cartel` string + `cartel_opts` no lo admite: pasarla a lista.
 - ⚠ (22-10) Leandro (22-10 noche): «la zona segura la tenés que remover de todo el sistema»; muestras y gates seguían usando 230-1460. → Invent…
 
 ### cierre_pieza.py

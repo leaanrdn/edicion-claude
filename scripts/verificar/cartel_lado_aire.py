@@ -130,7 +130,11 @@ def main():
         res.append(r)
         print(f"   cartel {d0:g}-{d1:g} s «{c['texto']}»: aire ARRIBA {r['aire_arriba']} px · ABAJO {r['aire_abajo']} px · "
               f"cartel {r['lado'].upper()} (y {caja[1]}-{caja[3]})" + ("  <-- LADO CON MENOS AIRE" if r["rojo"] else ""))
-        if r["rojo"]:
+        # 22-10 noche (Leandro: «es prioridad inicial o mayoritaria, PERO rige la diferenciación creativa»): el lado con MENOS
+        # aire vale si el plan lo declara como VARIANTE (`_edicion.json[adN].cartel_lado_variante` = "arriba"|"abajo").
+        if r["rojo"] and pc.get("cartel_lado_variante") == r["lado"]:
+            print(f"     VARIANTE declarada (cartel_lado_variante={r['lado']}): diferenciación creativa, no es rojo")
+        elif r["rojo"]:
             rojos.append(f"{d0:g}-{d1:g} s «{c['texto'][:30]}»: cartel {r['lado']} ({r['aire_' + r['lado']]} px) y el lado {r['mejor']} "
                          f"tiene {r['aire_' + r['mejor']]} px (≥{a.ratio:g}× y ≥{a.min_px} px más)")
     if a.json:
