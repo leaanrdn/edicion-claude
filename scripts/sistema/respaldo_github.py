@@ -10,7 +10,11 @@ Repos (PRIVADOS, cuenta leaanrdn):
      ~/.claude-respaldo.git/info/exclude; repo «bare» afuera para no meter un .git dentro de ~/.claude)
 Cuándo: al cerrar cada sesión (hook SessionEnd `.claude/hooks/respaldo_github.py`) y ANTES de cada cambio al motor
 (reemplaza las copias a mano de `_backup-motor/`). Si otra sesión está commiteando (index.lock), se saltea sin error.
+Los .md sueltos de `Downloads/` (RECURSOS-EDICION, ANALISIS-REFS-*, ARRANQUES-*…) viven fuera del repo: antes de cada
+respaldo se copian a `_respaldo-downloads/` (24-10, Leandro: «recursos nuevos de edición también?»). Es una COPIA: el
+original sigue en `Downloads/`; `.ignore` la saca del grep para que nadie la edite por error.
 """
+import shutil
 import subprocess
 import sys
 import time
@@ -32,8 +36,23 @@ def correr(cmd):
                           creationflags=SIN_VENTANA)
 
 
+def espejar_downloads():
+    """Copia Downloads/*.md (sólo la raíz) a _respaldo-downloads/; borra la copia si el original ya no está."""
+    dest = EDIC / "_respaldo-downloads"
+    dest.mkdir(exist_ok=True)
+    origen = {p.name: p for p in EDIC.parent.glob("*.md")}
+    for nombre, p in origen.items():
+        q = dest / nombre
+        if not q.exists() or q.stat().st_size != p.stat().st_size or q.stat().st_mtime < p.stat().st_mtime:
+            shutil.copy2(p, q)
+    for q in dest.glob("*.md"):
+        if q.name not in origen:
+            q.unlink()
+    return len(origen)
+
+
 def respaldar(msg):
-    out = []
+    out = [f"Downloads/*.md copiados: {espejar_downloads()}"]
     for g, lock in zip(REPOS, LOCKS):
         if lock.exists():
             out.append(f"salteado (otra sesión commiteando): {lock}")
