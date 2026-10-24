@@ -25,7 +25,8 @@ import numpy as np
 from PIL import Image, ImageFilter
 
 sys.stdout.reconfigure(encoding="utf-8")
-SKILL = Path.home() / ".claude/skills/edicion-aroll"
+import os
+SKILL = Path(os.environ.get("EDICION_AROLL") or Path.home() / ".claude/skills/edicion-aroll")   # (24-10, D2) igual que editar.py: con EDICION_AROLL el gate re-quema con el MISMO subs.py
 # ⛔ EL UMBRAL DEPENDE DE LO QUE EL ESTILO YA TRAE (2026-08-29). Estaba fijo en 4,5 —el de un
 # estilo SIN NINGUNA defensa— y se lo aplicaba también a `montserrat`, que lleva contorno fino:
 # medido contra la vara equivocada, el gate pedía silueta para un estilo cuya definición es NO
