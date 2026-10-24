@@ -86,6 +86,24 @@ def zoom_chain(z0=1.20, nf=4):
             "crop=1080:1920:x='(in_w-1080)/2':y='(in_h-1920)/2'")
 
 
+ZIN = [1.13, 6]      # apertura zoom_in_borroso: zoom máximo y cuadros de subida (valores en scripts/comun/decisiones/aperturas.json)
+
+
+def zoom_in_chain(z=None, nf=None):
+    """24-10 (§26, vocabulario 06-10: ZOOM = del encuadre normal a uno MÁS CERRADO sobre la persona). Apertura zoom_in_borroso:
+    escala 1 -> z en `nf` cuadros con desenfoque que se va (primeros nf cuadros) y asienta de vuelta a 1 en otros nf (sin corte).
+    scale eval=frame + crop (NUNCA zoompan), centrado un poco hacia arriba (la cara)."""
+    z = z or ZIN[0]
+    nf = int(nf or ZIN[1])
+    tri = f"if(lt(n,{nf}),n/{nf},if(lt(n,{2*nf}),({2*nf}-n)/{nf},0))"
+    e = f"(1+({z:g}-1)*{tri})"
+    w = (f"[w0]scale=w='trunc(1080*{e}/2)*2':h='trunc(1920*{e}/2)*2':eval=frame,"
+         f"crop=1080:1920:x='(in_w-1080)/2':y='(in_h-1920)*0.35',"
+         f"gblur=sigma=22:enable='lt(n,{nf})'[w]")
+    return (f"[0:v]setsar=1,split[a][b];[a]trim=end_frame={2*nf},setpts=PTS-STARTPTS[w0];{w};"
+            f"[b]trim=start_frame={2*nf},setpts=PTS-STARTPTS[r];[w][r]concat=n=2:v=1:a=0,setsar=1[v]")
+
+
 def whip_chain(nf=6, amp=1.25):
     """24-10 (§26) apertura WHIP en el cuadro 0: barrido horizontal borroso de `nf` cuadros (0,2 s a 30 fps) que cae en el encuadre.
     Cuadro 0: escala `amp`, corrido todo a la derecha y con blur horizontal; cuadro nf: escala 1, centrado, nítido (sin salto).
@@ -212,9 +230,10 @@ def fx(src, out, cuts, every=1, audio=True, zoom=1.20, zoom_frames=4, sfx_vol=0.
     src, out = Path(src), Path(out)
     # 24-10 (§26) apertura WHIP: pre-paso ffmpeg (barrido borroso en los primeros 6 cuadros), el audio pasa SIN tocar;
     # la cadena de luces corre sobre ese intermedio sin zoom. Si falla, sigue sin apertura (no con otra).
-    if apertura == "whip":
+    if apertura in ("whip", "zoom_in_borroso"):
         inter = out.parent / ("_ap_" + out.name)
-        r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-filter_complex", whip_chain(),
+        r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-filter_complex",
+                            whip_chain() if apertura == "whip" else zoom_in_chain(),
                             "-map", "[v]", "-map", "0:a?", "-r", "30", *venc(CRF), "-pix_fmt", "yuv420p",
                             "-c:a", "copy", str(inter)], capture_output=True, text=True)
         if r.returncode == 0 and inter.exists():
@@ -406,8 +425,10 @@ if __name__ == "__main__":
     ap.add_argument("--crf", type=int, default=18, help="16 en piezas con zoom lento: el centelleo de bordes baja")
     ap.add_argument("--zoom", type=float, default=1.20, help="zoom-out de apertura (MimoPet: 1.5)")
     ap.add_argument("--zoom-frames", type=int, default=4, help="frames del zoom (MimoPet: 6 = 0.2s)")
-    ap.add_argument("--apertura", choices=["agresiva", "estandar", "off", "whip"], default="agresiva",
+    ap.add_argument("--apertura", choices=["agresiva", "estandar", "off", "whip", "zoom_in_borroso"], default="agresiva",
                     help="apertura: agresiva (default, 2,85x+blur) / estandar (zoom 1,20x) / off")
+    ap.add_argument("--zoom-in", type=float, default=ZIN[0], help="apertura zoom_in_borroso: zoom máximo (≈1,12-1,15)")
+    ap.add_argument("--zoom-in-frames", type=int, default=ZIN[1], help="apertura zoom_in_borroso: cuadros de subida (y otros tantos de vuelta)")
     ap.add_argument("--sin-whoosh", action="store_true",
                     help="§26 (24-10): sin el whoosh del frame 0 (apertura «sin»); no toca el de las luces")
     ap.add_argument("--leak-speed", type=float, default=SPEED,
@@ -437,6 +458,7 @@ if __name__ == "__main__":
         cuts = []          # sin cortes y sin luces: sólo la apertura (antes salía «Faltan los cortes»)
     elif not cuts:
         sys.exit("Faltan los cortes: --cuts 6.37 11.03 ... o --cuts-from-timeline edit/timeline.json")
+    ZIN[0], ZIN[1] = a.zoom_in, a.zoom_in_frames
     if a.apertura == "off":
         a.zoom = 1.0
     fx(a.src, a.out, cuts, every=a.every, audio=not a.no_audio, zoom=a.zoom,

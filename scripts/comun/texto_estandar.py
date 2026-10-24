@@ -137,7 +137,10 @@ def sub_tinta_px(ass, glifos="lhk"):
 #   · no entra o queda bajo el mínimo → aviso «reescribir más corto» (NUNCA se achica bajo el mínimo)
 #   · SUB: 2 tamaños (GRANDE 85 px de «l» / CHICO 63 px) por altura de letra
 # ─────────────────────────────────────────────────────────────────────────────────────────────
-ANCHO_PCT_CARTEL = 75
+import sys as _sys
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+from comun import decisiones as _D   # noqa: E402  (24-10: el 75 % vive en scripts/comun/decisiones/cartel_ancho.json)
+ANCHO_PCT_CARTEL = _D.valor("cartel_ancho", "pct_default")     # default; hasta pct_max_un_renglon SÓLO con 1 renglón (gate cartel_caracteres)
 CAP_MAX_CARTEL = 140            # px de mayúscula, lienzo de 1920 de alto (T2)
 MAX_CHARS_MAYUS = 15
 MAX_CHARS_ORACION = 22

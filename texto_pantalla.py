@@ -1091,7 +1091,7 @@ SUBS_BOT = H           # se actualiza con `subs_reales`
 # misma sombra, misma interlínea, mismas curvas POR CUADROS a 30 fps. `textos_renglones.py` las importa para calcular
 # el layout; el CLI (`--estilo renglon`) dibuja el renglón y lo pone sobre el video, cuadro-exacto, con salida de corte.
 # ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════
-RG_ANCHO = round(0.75 * W)    # 810: ancho del bloque (75 % de 1080; Leandro 15-10, antes 85 %)
+RG_ANCHO = round(ANCHO_PCT_CARTEL / 100 * W)    # 810: ancho del bloque (75 % de 1080; cartel_ancho.json; Leandro 15-10, antes 85 %)
 RG_RATIO = 0.6                # renglón 1 = 0,6 × el 2
 RG_GAP = 0.16                 # base del 1 → tope de mayúscula del 2 = 0,16 · fs2
 RG_TOPE = 200                 # tope de letra del renglón 2 (palabras cortas: más angostas que el 75 %, nunca gigantes)

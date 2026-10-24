@@ -23,7 +23,8 @@ def chk(n, ok, d=""):
 
 # --- unidad
 chk("sin clave -> sin flags (comportamiento de hoy)", A.flags_apertura(None) == ([], None))
-for t, esp in (("zoom_in_borroso", ["--apertura", "agresiva"]), ("zoom_out", ["--apertura", "estandar"]),
+for t, esp in (("zoom_in_borroso", ["--apertura", "zoom_in_borroso", "--zoom-in", "1.13", "--zoom-in-frames", "6"]),
+               ("zoom_out_borroso", ["--apertura", "agresiva"]), ("zoom_out", ["--apertura", "estandar"]),
                ("corte_seco", ["--apertura", "off"]), ("whip", ["--apertura", "whip"]),
                ("sin", ["--apertura", "off", "--sin-whoosh"])):
     chk("tipo " + t, A.flags_apertura(t)[0] == esp)
@@ -82,4 +83,31 @@ else:
         chk("«sin» no suena el whoosh (RMS menor que corte_seco)", base_sin < base_seco - 0.3, "%.1f vs %.1f" % (base_sin, base_seco))
     except NameError:
         chk("RMS medibles", False)
+chk("alias agresiva -> zoom_out_borroso", A.flags_apertura("agresiva")[0] == ["--apertura", "agresiva"])
+
+# --- dirección del zoom, medida con una CUADRÍCULA sintética (paso 120 px): spacing = 120 * escala
+if FX.exists():
+    import numpy as np
+    g = tmp / "grid.mp4"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "color=c=white:s=1080x1920:r=30:d=2,drawgrid=w=120:h=120:t=6:c=black",
+                    "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-shortest", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", str(g)],
+                   check=True)
+
+    def paso(video, n):
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(video), "-vf", f"select=eq(n\\,{n}),format=gray", "-frames:v", "1",
+                              "-f", "rawvideo", "-"], capture_output=True).stdout
+        fila = np.frombuffer(raw, np.uint8).reshape(1920, 1080)[1010] < 100      # fila entre dos líneas horizontales (en 960 caería sobre una)
+        idx = np.flatnonzero(np.diff(fila.astype(int)) == 1)       # arranques de línea negra
+        return float(np.median(np.diff(idx))) if len(idx) > 3 else 0.0
+
+    for tipo, esp_dir in (("zoom_in_borroso", "in"), ("zoom_out", "out")):
+        o = tmp / ("g_" + tipo + ".mp4")
+        fl, _ = A.flags_apertura(tipo)
+        subprocess.run([sys.executable, str(FX), str(g), str(o), "--every", "0", "--solo-apertura", "--no-audio"] + fl, capture_output=True)
+        p0, p6, p20 = (paso(o, n) for n in (0, 6, 20)) if o.exists() else (0, 0, 0)
+        print("    paso de cuadrícula f0/f6/f20 (120 = escala 1):", tipo, round(p0, 1), round(p6, 1), round(p20, 1))
+        if esp_dir == "in":
+            chk("zoom_in_borroso: sube de 1 a ≈1,13 hacia el cuadro 6 y asienta en 1", 126 <= p6 <= 145 and abs(p20 - 120) < 2)
+        else:
+            chk("zoom_out: arranca MÁS cerrado (>1,1x) y termina en 1", p0 > 132 and abs(p20 - 120) < 2)
 sys.exit(1 if fallas else 0)
