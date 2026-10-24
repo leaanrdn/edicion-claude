@@ -408,3 +408,4 @@
 - (24-10) 24-10 § G: insert del oído / recuadro / tono post-fx → `post_fx.py <T> <adN> --agregar …` (DECLARADO); nunca correrlos sueltos (un --desde subs|cartel|fx los borra). `presencia_capas` rojo = falta uno declarado.
 - (24-10) 24-10 RÉPLICA = se replica el video, nada más: carteles/textos/arranque como la REFERENCIA (sin cartel en la ref → sin cartel aunque el doc traiga TEXTO HOOK); el pool de arranque del 23-10 NO aplica a réplicas. SALVO el SUBTÍTULO: va con el sistema de la casa, no el de la ref (03-10, reconfirmado 24-10).
 - (24-10) 24-10 VARIEDAD ANTES DE EDITAR: `variedad_tanda.py <T>` sobre el plan antes del 1.er editor; cada aviso se resuelve EN EL PLAN (cambiar o declarar). La letra repetida = aviso.
+- (24-10) 24-10 DECISIONES COMO DATOS (Leandro «A»): cada decisión en los DOS lugares, escrita en `reglas/` + su número en `scripts/comun/decisiones/<tema>.json`; un número se cambia en los dos a la vez, sólo el coordinador con OK.
