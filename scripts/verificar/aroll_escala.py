@@ -3,6 +3,9 @@
 
     python scripts/verificar/aroll_escala.py <proy> <adN> [--split X.json]     (rc 0 verde · rc 1 ROJO)
 
+EXCEPCION (24-10, §35-C): `_edicion.json[<pieza>].aroll_ventana = [{t0, t1, formato: ventana|pip, motivo}]` + escala UNIFORME
+del a-roll ENTERO (sin crop / borde blureado / titular_bajo) en un plano dentro del tramo. Para un titular sigue ROJO.
+
 REGLA (reglas/FOUNDER-GRABACION-REAL.md 12-10 H26 ad7, 13-10 H32 ad7, 21-10): JAMAS se achica el encuadre original del a-roll
 (nada de `bajar_aroll_titular`, ni borde blureado/espejado alrededor). ROJO si `edit/split.json` tiene un plano con
 `titular_bajo`, un clip `*titular_bajo*`, o escala/zoom_aroll/scale < 1,0. Sin split.json = verde (no aplica).
@@ -17,12 +20,52 @@ DL = Path.home() / "Downloads"
 CLAVES_ESCALA = ("escala", "scale", "zoom_aroll", "aroll_escala")
 
 
-def rojos_de(split):
+def _num(v):
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def escala_uniforme(p):
+    """True si el plano escala el a-roll ENTERO de forma uniforme: todas las claves de escala presentes valen lo mismo, sin
+    escala por eje distinta (escala_x/escala_y/sx/sy), sin recorte (crop) ni borde blureado/espejado, entre 0,2 y 1."""
+    vals = [_num(p[k]) for k in CLAVES_ESCALA if k in p]
+    if not vals or any(v is None for v in vals) or max(vals) - min(vals) > 1e-6 or not (0.2 <= vals[0] < 0.999):
+        return False
+    for kx, ky in (("escala_x", "escala_y"), ("sx", "sy"), ("scale_x", "scale_y")):
+        if (kx in p or ky in p) and (_num(p.get(kx)) is None or _num(p.get(ky)) is None or abs(_num(p[kx]) - _num(p[ky])) > 1e-6):
+            return False
+    if p.get("crop") or p.get("borde_blur") or p.get("borde_espejo") or p.get("titular_bajo"):
+        return False
+    return True
+
+
+def tramos_declarados(tdir, pieza):
+    """§35-C (Leandro 24-10): `_edicion.json[<pieza>].aroll_ventana = [{"t0":..,"t1":..,"formato":"ventana"|"pip","motivo":"…"}]`
+    = el a-roll ENTERO pasa a ventana/PIP como CAMBIO DE FORMATO (no para dejarle lugar a un titular). Sin motivo = no vale."""
+    try:
+        ed = json.loads((Path(tdir) / "_edicion.json").read_text(encoding="utf-8"))
+    except Exception:
+        return []
+    out = []
+    for d in (ed.get(pieza, {}) or {}).get("aroll_ventana", []) or []:
+        if (isinstance(d, dict) and _num(d.get("t0")) is not None and _num(d.get("t1")) is not None
+                and str(d.get("formato", "")).lower() in ("ventana", "pip") and str(d.get("motivo", "")).strip()):
+            out.append((_num(d["t0"]), _num(d["t1"])))
+    return out
+
+
+def rojos_de(split, declarados=()):
     out = []
     for i, p in enumerate(split.get("planos", []) if isinstance(split, dict) else []):
         if not isinstance(p, dict):
             continue
         t = f"plano {i} ({p.get('t0')}-{p.get('t1')}s)"
+        a, b = _num(p.get("t0")), _num(p.get("t1"))
+        if (a is not None and b is not None and escala_uniforme(p) and "titular_bajo" not in str(p.get("clip", "")).lower()
+                and any(a >= d0 - 0.05 and b <= d1 + 0.05 for d0, d1 in declarados)):
+            continue          # §35-C: a-roll entero en ventana/PIP, cambio de formato DECLARADO y escala uniforme
         if p.get("titular_bajo"):
             out.append(f"{t}: titular_bajo (a-roll achicado con borde blureado)")
         if "titular_bajo" in str(p.get("clip", "")).lower():
@@ -55,7 +98,7 @@ def main():
     except Exception as ex:
         print(f"aroll_escala {a.tanda} {a.pieza}: ROJO - no pude leer {sj}: {ex}")
         return 1
-    r = rojos_de(S)
+    r = rojos_de(S, tramos_declarados(tdir, a.pieza))
     if r:
         print(f"aroll_escala {a.tanda} {a.pieza}: ROJO - a-roll achicado (JAMAS, reglas 12-10/13-10/21-10); "
               "`bajar_aroll_titular.py --quitar` y rehacer desde plan_broll/split")
