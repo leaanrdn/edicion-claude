@@ -35,7 +35,7 @@ sys.argv = ["x"]
 spec = importlib.util.spec_from_file_location("fxp", str(FX))
 fxp = importlib.util.module_from_spec(spec); spec.loader.exec_module(fxp)
 HEAD = dict(x0=0.15, y0=0.28, x1=0.45, y1=0.52, cx=0.30, cy=0.40, primer_corte_s=None)
-fxp.cabeza_cuadro0 = lambda src: dict(HEAD)
+fxp.cabeza_cuadro0 = lambda src, t=0.0: dict(HEAD)
 
 tmp = Path(tempfile.mkdtemp(prefix="test_zoomkf_"))
 r_ = np.random.default_rng(5)
@@ -71,4 +71,26 @@ for nombre, ent in ap.get("zoom_kf", {}).items():
     cuadros_ref = round(ent["keyframes"][min(len(ent["keyframes"]) - 1, 1)][0] * 30) if ent["keyframes"] else 0
     chk(f"{nombre}: arranca en el cuadro {info['n0']} +-1", abs(e["cuadro_ini"] + 1 - info["n0"]) <= 1 or abs(e["cuadro_ini"] - info["n0"]) <= 1,
         f"cuadro_ini {e['cuadro_ini']}")
+    # TEMBLOR (vuelta 2): sobre un clip ESTÁTICO todo movimiento de alta frecuencia en el tramo sostenido es del filtro. Umbral 0,6 px @1080
+    # (con ancho/alto pares a 1× y crop entero eran 1-2 px; con sobremuestreo ×2 + keyframes suavizados baja).
+    t_ = m["temblor"]["px_con_zoom"]
+    chk(f"{nombre}: temblor en el sostenido < 1,0 px", t_ is None or t_ < 1.0, f"{t_} px (piso de la medición ≈0,3-0,5)")
+
+# --- recurso PUNCH (v03) en 2 momentos de la pieza, anclado a la cabeza del cuadro del golpe
+res = ap["zoom_punch"]["punch_v03"]
+cur = src
+for i_, (t0, h0) in enumerate(((0.6, 0.8), (1.8, 1.0))):
+    ch, info = fxp.zoom_kf_chain(None, cur, [], ent=fxp.punch_ent(res, t0, h0), t_cab=t0)
+    nxt = tmp / f"pu{i_}.mp4"
+    r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(cur), "-filter_complex", ch, "-map", "[v]", "-r", "30", "-c:v", "libx264", "-crf", "12",
+                        "-pix_fmt", "yuv420p", str(nxt)], capture_output=True, text=True)
+    chk(f"punch {i_ + 1}: sale", r.returncode == 0 and nxt.exists(), r.stderr[-200:])
+    cur = nxt
+m = M.medir(cur, 3.5, ocr=False, cabeza=False)
+sub = [e for e in m["eventos"] if e["delta"] > 0.05]
+bajo = [e for e in m["eventos"] if e["delta"] < -0.05]
+chk("punch x2: 2 golpes de +9..+11 % en 1 cuadro", len(sub) == 2 and all(e["nf"] <= 1 for e in sub), str([(e["t_ini"], e["delta"], e["nf"]) for e in sub]))
+chk("punch x2: 2 vueltas secas", len(bajo) == 2 and all(e["nf"] <= 1 for e in bajo), str([(e["t_ini"], e["delta"]) for e in bajo]))
+if sub:
+    chk("punch: anclado a la cabeza simulada (+-0,06)", abs(sub[0]["punto_fijo"][0] - (0.30 + 0.1 * 0.15)) <= 0.06 and abs(sub[0]["punto_fijo"][1] - (0.40 + 0.45 * 0.12)) <= 0.06, str(sub[0]["punto_fijo"]))
 sys.exit(1 if fallas else 0)

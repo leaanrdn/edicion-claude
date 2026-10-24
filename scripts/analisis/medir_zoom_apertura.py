@@ -321,6 +321,31 @@ def medir(video, segundos=4.0, ocr=True, cabeza=True):
                 en = [c for c in cajas if c["x0"] - .08 <= pf[0] <= c["x1"] + .08 and c["y0"] - .08 <= pf[1] <= c["y1"] + .08]
                 e0["texto_en_punto_fijo"] = [c["txt"] for c in en] or "no"
             e0["texto_en_cuadro"] = [c["txt"] for c in cajas][:6]
+    # TEMBLOR (vuelta 2): componente de ALTA FRECUENCIA del movimiento cuadro a cuadro (lo que se ve como «tiembla»): en cada tramo de >= 6
+    # cuadros seguidos sin paso de zoom (|s-1| < 0,02) se toma de (s-1), tx y ty la segunda diferencia /sqrt(6) (ruido por cuadro; una rampa no cuenta) y lo que queda se pasa a px del
+    # video (escala: (s-1)*W/2 = desplazamiento en el borde). temblor_px = rms de sqrt(hs^2 + hx^2 + hy^2). «con zoom» = tramos con
+    # |S-1| > 0,02 (zoom sostenido); «sin zoom» = |S-1| < 0,01 (cámara/persona sin zoom: piso de la toma). Salto de 1-2 px por redondeo = 1-2.
+    def _hf(x):
+        # segunda diferencia / sqrt(6): sigma de un ruido blanco por cuadro; una rampa o una deriva lenta dan 0 (no se confunden con temblor)
+        x = np.asarray(x, float)
+        d2 = (x[:-2] - 2 * x[1:-1] + x[2:]) / math.sqrt(6)
+        return np.concatenate([[0.0], d2, [0.0]])
+    hz, hq, i = [], [], 1
+    while i < len(serie):
+        j = i
+        while j < len(serie) and serie[j].get("s") is not None and serie[j].get("tx") is not None and abs(serie[j]["s"] - 1) < 0.02 \
+                and serie[j]["plano"] == serie[i]["plano"] and not serie[j].get("corte"):
+            j += 1
+        if j - i >= 6:
+            tr = serie[i:j]
+            comp = np.sqrt((_hf([d["s"] - 1 for d in tr]) * W / 2) ** 2 + (_hf([d["tx"] for d in tr]) * W) ** 2 + (_hf([d["ty"] for d in tr]) * H) ** 2)
+            m = float(np.median([abs(d["S"] - 1) for d in tr]))
+            (hz if m > 0.02 else hq if m < 0.01 else []).extend(comp.tolist())
+        i = max(j, i + 1)
+    def _rms(x):
+        return round(float(np.sqrt(np.mean(np.square(x)))), 3) if x else None
+    temblor = dict(px_con_zoom=_rms(hz), p95_px_con_zoom=round(float(np.percentile(hz, 95)), 3) if hz else None, px_sin_zoom=_rms(hq),
+                   n_con_zoom=len(hz), n_sin_zoom=len(hq))
     # resumen
     primer_plano_t = (cortes[0] / fps) if cortes else None
     ap = [e for e in ev if e["plano"] == 0 and e["t_ini"] <= 1.0] or [e for e in ev if e["t_ini"] <= 1.0]
@@ -328,6 +353,7 @@ def medir(video, segundos=4.0, ocr=True, cabeza=True):
                cortes_s=[round(c / fps, 2) for c in cortes], eventos=ev, cabeza_cuadro0=ch, texto=texto,
                apertura_zoom=bool(ap), desenfoque_cuadros_plano0=cuadros_blur[:12], audio=_audio(video),
                primer_corte_s=None if primer_plano_t is None else round(primer_plano_t, 2))
+    res["temblor"] = temblor
     res["serie"] = serie
     return res
 
@@ -351,6 +377,9 @@ def resumen(r):
                  f"escala persona {e.get('escala_persona', '-')}{' (LA PERSONA SE MUEVE)' if e.get('persona_se_mueve') else ''}")
     a = r["audio"]
     L.append(f"   audio: onset {a.get('onset_s')} s, golpe/whoosh: {'SI' if a.get('golpe') else 'no'} ({a.get('nota')}, hf {a.get('hf')}, planitud {a.get('planitud')})")
+    t_ = r.get("temblor") or {}
+    L.append(f"   TEMBLOR (alta frecuencia, px del video): con zoom {t_.get('px_con_zoom')} px (p95 {t_.get('p95_px_con_zoom')}) "
+             f"(n {t_.get('n_con_zoom')}) | sin zoom {t_.get('px_sin_zoom')} px (n {t_.get('n_sin_zoom')})")
     L.append(f"   apertura zoom (evento en <=1,0 s): {'SI' if r['apertura_zoom'] else 'no'}")
     return "\n".join(L)
 
@@ -363,10 +392,14 @@ def main():
     ap.add_argument("--sin-ocr", action="store_true")
     ap.add_argument("--sin-cabeza", action="store_true")
     ap.add_argument("--serie", action="store_true", help="imprime S por cuadro")
+    ap.add_argument("--t", type=float, default=0.0, help="con --solo-cabeza: segundo del cuadro donde se busca la cabeza (default 0)")
     ap.add_argument("--solo-cabeza", action="store_true", help="imprime SOLO el JSON de la caja de la cabeza del cuadro 0 (lo usa fx_pass)")
     a = ap.parse_args()
     if a.solo_cabeza:
-        cap = cv2.VideoCapture(str(a.video)); ok, f0 = cap.read(); cap.release()
+        cap = cv2.VideoCapture(str(a.video))
+        if a.t:
+            cap.set(cv2.CAP_PROP_POS_MSEC, a.t * 1000.0)
+        ok, f0 = cap.read(); cap.release()
         c = _cabeza(f0, f0.shape[1], f0.shape[0]) if ok else None
         if c and "x0" in c:                       # primer cambio de plano en los primeros 8 s (histograma): hasta ahí «se queda» un zoom
             cap = cv2.VideoCapture(str(a.video)); fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
