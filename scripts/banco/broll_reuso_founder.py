@@ -89,8 +89,18 @@ def clips_de_md(texto):
 def pitidos():
     """21-10 (Leandro, reglas/BROLL.md § Origen del b-roll): clips de PITIDO EN EL OIDO (banco `pitido/`, `pitido/first pitido/`)
     se pueden usar SIEMPRE aunque ya salieran en otro FOUNDER; dentro de un mismo video siguen sin repetirse."""
-    b = BANCO / "pitido"
+    return _stems_de("pitido") | sublinguales()
+
+
+def _stems_de(carpeta):
+    b = BANCO / carpeta
     return {stem(f.name) for f in b.rglob("*") if f.is_file() and f.suffix.lower() in EXT} if b.is_dir() else set()
+
+
+def sublinguales():
+    """24-10 (Leandro, §33, reglas/BROLL.md): el SUBLINGUAL 3D (banco `sublingual/`, sin persona) queda EXENTO igual que `pitido/`:
+    se puede usar aunque ya saliera en otra renovada FOUNDER; dentro del mismo video sigue sin repetirse."""
+    return _stems_de("sublingual")
 
 
 def nombre_proyecto(p):
@@ -250,7 +260,7 @@ def main(argv):
                             and not (pr == proy and p == "?")})
             if st in pit:
                 if (proy, pz, st) in REP:
-                    rojas.append((st, [(proy, pz + " (pitido repetido dentro del video)")]))
+                    rojas.append((st, [(proy, pz + " (exento repetido dentro del video)")]))
             elif otros:
                 rojas.append((st, otros))
         if rojas:
