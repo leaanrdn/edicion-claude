@@ -1309,6 +1309,12 @@ V19d (11-10): DURACIÓN POR LUZ — `fx_pass.py --luz-ms T=MS …` (150-900 ms; 
 - `estado_reno.py`: fases nuevas `FINAL EN ROJO` y `SIN CIERRE` (cierre ausente/anterior al mp4); «entregada» sólo con cierre verde o aceptado y posterior.
 - `cierre_pieza.buscar_declarado`: los gates NO declarables (`NO_DECLARABLES`) nunca se aceptan; los demás exigen su NOMBRE junto al «aceptado». `sub_vs_cabeza_pip.py` corre en streaming; `quien_frena.py` muestra el padre de cada pid.
 
+## Pasos fuera de ruta → declarados (24-10, § G)
+- Declarar (el editor, sin tocar el json a mano): `python scripts/componer/post_fx.py <T> <adN> --agregar insert_recuadro --imagen <ruta> --desde 0 --hasta 1.4 [--ancho-pct 38] [--y auto|N|arriba|abajo] [--fade 0] [--in S] [--con-borde]` · `--agregar insert_oido [--imagen … --desde … --hasta …]` (sin parámetros lee `edit/_insert_oido.json`) · `--agregar tinnitus --t0 2.36 --t1 3.2 [--db 18]` · `--agregar <paso> --set clave=valor`. Mismo paso+ventana REEMPLAZA. `--plan` (orden fijo, nada se ejecuta) · `--quitar N` · `--limpiar`. Se repiten en cada `editar.py <T> <adN> --hasta fx`.
+- Correr suelto sobre un entregable ya hecho: `post_fx.py <T> <adN> --aplicar [--out <mp4>]` (idempotente: parte de `edit/_pre_post.mp4`). Pasos nuevos = una entrada en `scripts/comun/decisiones/post_fx.json` (modo cmd | json_pisado | inplace), sin tocar el código.
+- `presencia_capas.py <T> <adN> [--video mp4] [--base mp4] [--solo a|b|c] [-v]`: (a) post_fx en el mp4 (diferencial contra la base), (b) `zooms.json` aplicado en `av_nosubs.mp4`, (c) `final_sinmusica.mp4` al día. Rojo = no se entrega. Sin `post_fx`/`_pre_post.mp4` (piezas viejas) = «no aplica».
+- `mv_cara.py` guarda solo `mv_zonas` en `_edicion.json` (no con `--sin-escribir` ni FRENAR). `ocultar_sub` de un cartel = `[desde − 0,07, hasta + 0,05]` (margen en `decisiones/post_fx.json`).
+
 ## Imprevistos del 19-10 al sistema local (`_backup-motor/2026-10-19-imprevistos-locales/`)
 - `python scripts/componer/insert_oido.py <T> <adN> --video <base.mp4> --out <salida.mp4> [--json J] [--seco]` — el INSERT DEL OÍDO en 1 comando desde `adN/edit/_insert_oido.json` (imagen · desde · hasta · ancho_pct 38 · y 1480 · borde false): recorte cuadrado → zoompan 1,00→1,08 (820 px, 30 fps; guarda `edit/_insert_oido.mp4`) → `insert_recuadro` sin borde → mismos cuadros que la base. `--out` ≠ `--video`.
 - `hook_mas_cuerpo.py` re-pega solo ese insert sobre el completo si existe el json (`--sin-insert` lo apaga). `insert_recuadro.py` ya NO alarga la salida (`--alargar` = lo viejo).

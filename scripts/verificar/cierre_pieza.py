@@ -103,7 +103,7 @@ KEYWORDS = {
 # ⛔⛔ gates NO declarables (CLAUDE.md «Gates NO declarables del cierre»): rojo = no se entrega, ninguna línea «aceptado» vale
 NO_DECLARABLES = {"costura_degrade", "texto_vs_cara_final", "bordes_broll", "parche_integridad", "broll_vs_reglas",
                   "subs_vs_guion", "cuadro_intruso", "micro_plano", "sub_vs_cabeza_pip", "broll_reuso_founder",
-                  "karaoke_vs_kbold", "sub_vs_texto", "cards_presentes", "ocultar_sub_huerfano",
+                  "karaoke_vs_kbold", "sub_vs_texto", "cards_presentes", "presencia_capas", "ocultar_sub_huerfano",
                   "huecos_broll",                # 21-10 (Leandro, FOUNDER): cada 3 s de a-roll full pasa algo (huecos_broll.py)
                   "huecos_broll_4s",             # 21-10 (Leandro, FOUNDER-CUERPO-*): Gonza en a-roll full nunca > ~4 s seguidos (--legacy --max 4.0)
                   "aroll_escala",                # 21-10 (Leandro, H36 ad1): a-roll JAMAS achicado / borde blureado
@@ -1023,6 +1023,11 @@ def _main(argv):
     cpr_ = EDIC / "scripts" / "verificar" / "cards_presentes.py"
     if cpr_.exists() and (edir.parent / "cards" / "cards.json").exists() and etapa is None:
         nuevos.append(("cards_presentes", cpr_))
+    # 24-10 (§ G / B2): PRESENCIA de lo declarado — post_fx (recuadros, oído, tono) en el entregable, zooms.json aplicado en
+    # av_nosubs, final_sinmusica no más viejo que el entregable. NO declarable. Sólo cierre completo. Sin declaración = «no aplica».
+    pcp_ = EDIC / "scripts" / "verificar" / "presencia_capas.py"
+    if pcp_.exists() and etapa is None:
+        nuevos.append(("presencia_capas", pcp_))
     for label, script in nuevos:
         if not quiere(label):
             continue

@@ -55,6 +55,7 @@ Cada paso tuyo relee TODO tu contexto: menos pasos y menos lectura = menos token
 - **Uso del espacio:** todo va donde HAY espacio (cajas medidas); sub jamás sobre cabeza/cuello del que habla,
   tampoco en el cambio de modo (`scripts/verificar/sub_vs_cabeza_pip.py`).
 - **Grabación real:** frase repetida → queda el ÚLTIMO intento; antes de sacar un tramo, transcribilo aislado.
+- **Inserts, recuadros y tono DESPUÉS de fx → se DECLARAN, no se corren sueltos (24-10):** `python scripts/componer/post_fx.py <T> <adN> --agregar insert_recuadro --imagen X --desde a --hasta b [--ancho-pct 38] [--y auto]` · `--agregar insert_oido` (lee `edit/_insert_oido.json`) · `--agregar tinnitus --t0 a --t1 b [--db 18]`; `--plan` muestra qué correría. Toca SÓLO tu entrada de `_edicion.json`. `editar.py … --hasta fx` los repite solo (orden fijo recuadros → oído → tono) y el cierre mide que estén (`presencia_capas`, NO declarable). Nunca `insert_recuadro.py`/`tinnitus_en_clip.py` a mano sobre el entregable. `mv_cara.py` ya deja `mv_zonas` en `_edicion.json`.
 - PDF jamás al editar (los bloques, del `.md`).
 
 ## Qué NO hacés

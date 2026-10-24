@@ -4,8 +4,10 @@
     python scripts/componer/mv_cara.py <proy> <adN> [--edit DIR] [--paso 0.5] [--gap 32] [--lado auto|abajo|arriba]
                                                    [--ass master.ass] [--sin-escribir]
     <proy>: ruta absoluta, nombre de tanda («FOUNDER-H36-EN-FAMILIA», «FOUNDER/FOUNDER-H36-EN-FAMILIA») o carpeta bajo Downloads.
-    Última línea de la salida:  MV_ZONAS [[t0, t1, mv], …]   (se pega con Edit en `_edicion.json[<pieza>]["mv_zonas"]`).
-    Detalle por tramo en `<pieza>/edit/_mv_cara.json`. NO toca `_edicion.json` ni `job.json`. Exit 2 = FRENAR (sin lugar).
+    Última línea de la salida:  MV_ZONAS [[t0, t1, mv], …]
+    24-10 (B5): las zonas se GUARDAN solas en `_edicion.json[<pieza>]["mv_zonas"]` (atómico + candado, sólo esa clave; `--sin-escribir`
+    o FRENAR = no se guarda). `editar.py` las re-aplica al job en cada build/subs. Detalle por tramo en `<pieza>/edit/_mv_cara.json`.
+    NO toca `job.json`. Exit 2 = FRENAR (sin lugar).
 
 REGLA (reglas/SUBS-CARTELES-OVERLAYS.md § «SUBTÍTULO PEGADO A LA CABEZA»): persona a pantalla completa → se mide qué lado de
 cabeza+cuello tiene MÁS aire; abajo → el sub va JUSTO DEBAJO del cuello (--gap px); arriba → JUSTO ARRIBA del pelo. UNA altura por
@@ -464,6 +466,15 @@ def main():
     for n, t in frenar:
         print(f"FRENAR: formato «{n}» sin lugar ni arriba ni abajo a {a.gap} px para el sub (alto de caja máx {hmax}): tramos {t}")
     print("MV_ZONAS " + json.dumps(zonas))
+    # 24-10 (B5, § G): las zonas quedan en `_edicion.json[<pieza>].mv_zonas` (antes se pegaban a mano y un `--desde build` las perdía).
+    # Atómico y con candado, SÓLO esa clave de esa pieza. No se escribe si hay FRENAR (zonas incompletas) ni con --sin-escribir.
+    if not a.sin_escribir and not frenar and zonas:
+        tanda = edit.parent.parent
+        if (tanda / "_edicion.json").exists():
+            sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "comun"))
+            import edicion_json as EJ
+            EJ.poner(tanda, edit.parent.name, "mv_zonas", zonas)
+            print(f"   mv_zonas: {len(zonas)} zona(s) guardadas en {tanda.name}/_edicion.json[{edit.parent.name}] (se re-aplican en cada build/subs)")
     return 2 if frenar else 0
 
 

@@ -1019,6 +1019,11 @@ def cmds_pieza(paso, tanda, folder, cfg, o, rehacer_job, dry=False):
             arg += [] if sb.get("tinnitus") is True else ["--sin-tinnitus"]
             arg += ["--sin-ambiente"] if sb.get("ambiente") is False else []
             cs.append(py(EDIC / "scripts" / "componer" / "sonido_broll.py", str(edit.parent), str(out)) + arg)
+        # 24-10 (§ G, MAPA-PASOS-FUERA-DE-RUTA): los pasos que los editores corrían a mano DESPUÉS de fx (insert_recuadro, insert_oido,
+        # tono de tinnitus) se declaran en `_edicion.json[<pieza>].post_fx` (scripts/componer/post_fx.py --agregar …) y se repiten
+        # acá, siempre al final: un `--desde subs|cartel|fx` ya no los borra. Sin la clave NO se agrega nada (neutro). Gate: `presencia_capas`.
+        if cfg.get(folder, "post_fx"):
+            cs.append(py(EDIC / "scripts" / "componer" / "post_fx.py", str(tanda), folder, "--aplicar", "--out", str(out)))
         return cs
 
     if paso == "qa_final":
@@ -1198,6 +1203,18 @@ def reaplicar_mv_zonas(job, cfg, folder):
     return True
 
 
+def _margen_ocultar_sub():
+    """24-10: (antes del `desde`, después del `hasta`) de la ventana de `ocultar_sub` que agrega un cartel. DECISIÓN de Leandro, no
+    código: `scripts/comun/decisiones/post_fx.json` § ocultar_sub_margen (con fuente y fecha). Sin el archivo = ventana exacta (lo viejo)."""
+    try:
+        m = json.loads((EDIC / "scripts" / "comun" / "decisiones" / "post_fx.json").read_text(encoding="utf-8"))["ocultar_sub_margen"]
+        return float(m["antes_s"]), float(m["despues_s"])
+    except Exception as ex:  # noqa: BLE001
+        print(f"   ⚠ decisiones/post_fx.json no se pudo leer ({type(ex).__name__}): ocultar_sub con ventana exacta")
+        return 0.0, 0.0
+
+
+MARGEN_OCULTAR_SUB = _margen_ocultar_sub()
 CARTEL_CON_FONDO = {"blanca", "invertida", "tintada", "amarillo", "roja", "verde", "negra", "amarilla"}   # = sub_vs_texto.CON_FONDO
 
 
@@ -1219,7 +1236,9 @@ def ocultar_sub_carteles(job, cfg, folder):
         if c.get("con_sub") and not split:
             continue
         if d and h and (split or estilo not in CARTEL_CON_FONDO) and estilo != "renglon":
-            vent.append([round(float(d.group(1)), 3), round(float(h.group(1)), 3)])
+            # 24-10 (Leandro «(2) a = MARGEN», H63-V2 ad1): ventana [desde − 0,07, hasta + 0,05], no la exacta. Con la exacta un sub que
+            # arranca JUSTO en `hasta` contaba como sub del tramo y `texto_pantalla` subía el eventual a la cara (texto_vs_cara_final ROJO).
+            vent.append([round(max(0.0, float(d.group(1)) - MARGEN_OCULTAR_SUB[0]), 3), round(float(h.group(1)) + MARGEN_OCULTAR_SUB[1], 3)])
     if not vent or not Path(job).exists():
         return False
     jj = json.loads(Path(job).read_text(encoding="utf-8"))
@@ -1242,11 +1261,9 @@ def guardar_mv_zonas(tanda, folder):
         print(f"!! {folder}: falta job.json o _edicion.json")
         return 2
     zonas = json.loads(job.read_text(encoding="utf-8")).get("mv_zonas") or []
-    E = json.loads(ed.read_text(encoding="utf-8"))
-    if not isinstance(E.get(folder), dict):
-        E[folder] = {}
-    E[folder]["mv_zonas"] = zonas
-    ed.write_text(json.dumps(E, ensure_ascii=False, indent=1), encoding="utf-8")
+    # 24-10 (B5): escritura atómica y con candado de SÓLO esta entrada (varios editores escriben el mismo _edicion.json)
+    from comun import edicion_json as _ej
+    _ej.poner(tanda, folder, "mv_zonas", zonas)
     print(f"   {folder}: {len(zonas)} mv_zonas guardadas en _edicion.json (se re-aplican en cada build/subs)")
     return 0
 
