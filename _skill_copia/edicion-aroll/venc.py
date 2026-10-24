@@ -18,20 +18,37 @@ Por eso el mapeo es CQ = CRF + 4: iguala o supera la calidad de cada CRF que usa
 ⚠ La prueba de NVENC corre UNA vez por proceso (~0,3 s). Si la GPU está ocupada por otros encodes
 (las GeForce limitan las sesiones NVENC simultáneas) y un ffmpeg falla con «OpenEncodeSessionEx
 failed» / «No capable devices found», correr con `EDICION_NO_NVENC=1` → vuelve a libx264.
+⚠ 24-10 (auditoría E, `AUDITORIA-SISTEMA-2026-10-24/datos/E-nvenc/_INFORME-E.md`): con la GPU llena la prueba fallaba UNA
+vez y la pieza entera salía en libx264 SIN AVISO (fx 28 s contra 9 s, CPU al 99 %). Ahora se reintenta 3 veces (~2 s
+entre intentos) y, si igual cae, se avisa por stderr. La calidad no cambia (VMAF 97,4 NVENC contra libx264); el tiempo sí.
 """
-import functools, os, subprocess
+import functools, os, subprocess, sys, time
+
+NVENC_INTENTOS = 3
+NVENC_PAUSA_S = 2.0
 
 
-@functools.lru_cache(None)
-def nvenc_ok():
-    if os.environ.get("EDICION_NO_NVENC"):
-        return False
+def _prueba_nvenc():
     try:
         r = subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=s=256x256:d=0.2",
                             "-c:v", "h264_nvenc", "-f", "null", "-"], capture_output=True, timeout=30)
         return r.returncode == 0
     except Exception:
         return False
+
+
+@functools.lru_cache(None)
+def nvenc_ok():
+    if os.environ.get("EDICION_NO_NVENC"):
+        return False
+    for i in range(NVENC_INTENTOS):
+        if _prueba_nvenc():
+            return True
+        if i < NVENC_INTENTOS - 1:
+            time.sleep(NVENC_PAUSA_S)
+    print(f"⚠ NVENC no disponible ({NVENC_INTENTOS} pruebas) → libx264 (≈3× más lento, misma calidad)", file=sys.stderr,
+          flush=True)
+    return False
 
 
 def venc(crf=18):
