@@ -246,7 +246,8 @@ def probar(ad, t_peor, estilo, tmpbase):
                   "shadow_style", "silueta_fuerza", "mayus", "tracking_pct"):
             base.pop(k, None)
     else:
-        for k in ("font", "karaoke", "karaoke_color"):
+        # (24-10, H63 ad3) NO se saca "font": con estilo propio subs.py medía el sub explícito (Helvetica 99) contra GRANDE/CHICO de Montserrat 134/100.
+        for k in ("karaoke", "karaoke_color"):
             base.pop(k, None)
 
     sin = tmp / "sin.png"

@@ -15,3 +15,6 @@
 - **Regla/gate**: cara libre; sub sobre la frente es el estilo de la ref (choca con «sub pegado a cabeza+cuello»; réplica).
 - **Costo**: 17 s CPU.
 - **Diferencia con la ref**: ver ESPEC (fotos genéricas en B6/B9, 2 cards de texto, menos hueco arriba).
+
+## G12 (23-10) · fin de ORACIÓN + revisión del coordinador
+- Sub sin comas ni «:» («con 7 activos», «melisa ginkgo biloba», «B6 B9 B12»). Script `g12_g3.py CONSTELACION`.

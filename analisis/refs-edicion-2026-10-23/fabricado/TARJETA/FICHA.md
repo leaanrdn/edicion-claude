@@ -16,3 +16,9 @@
 ## G10 (23-10) · termina cuando termina de hablar
 - Duración: 7,90 (fuente) s -> **8,84 (fuente; 7,71 s de video por el jump cut) s**; termina con «lengua.» (silencio 12,72-13,06). Script `_scripts/g10_tarjeta.py` (copia del anterior, sin tocar el resto).
 - la 3.ª tarjeta queda hasta el final.
+
+## G12 (23-10) · fin de ORACIÓN + revisión del coordinador
+- Sin «,» ni «.» en «Adentro», «fácil», «noche». Fin en «...debajo de la lengua» (oración). Script `g12_tarjeta.py`.
+
+## G13 (23-10 noche) · revisión del coordinador
+- El audio llegaba a «debajo de la lengua» pero la última tarjeta seguía en «y 15 gotas / a la noche» hasta el final → tarjeta nueva «debajo / de la lengua» desde 11,68 (onset de «debajo» medido en `g12_x2.py`, mismo clip D). Mismo script `g12_tarjeta.py` (editado). Backup `nuestro_antes-g13.mp4`.

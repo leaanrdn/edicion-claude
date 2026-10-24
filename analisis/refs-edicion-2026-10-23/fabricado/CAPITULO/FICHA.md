@@ -14,3 +14,6 @@
 - **Regla/gate**: el fundido a blanco choca con «nunca luz»: es el recurso (como en la ref).
 - **Costo**: 8 s CPU.
 - **Diferencia con la ref**: nombre y ancho (63 %, como la placa larga de la ref) distintos; vuelve al a-roll, no a un split.
+
+## G12 (23-10) · fin de ORACIÓN + revisión del coordinador
+- Sub sin «.» («zumbido», «son 3 meses»). Blanco de la placa: el mp4 salía (251,253,250) verdoso por BT.601 sin etiquetar; ahora BT.709 etiquetado -> (253,255,255) al decodificar (ref 255,255,255). Script `g12_placas.py CAPITULO`.

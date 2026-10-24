@@ -380,3 +380,11 @@
 - (23-10) FOUNDER con LETTERBOX (cita a refutar + bordes negros difuminados) = TODO el video, sin cambiar de formato; variedad con inserts y textos eventuales (Leandro 23-10).
 - (23-10) LETTERBOX sólo con GUIÓN que refuta UNA frase (va textual de cita fija), TONO de refutación y CONTEXTO reconocible; si no, otro formato (Leandro 23-10).
 - (23-10) PALETA por video en `_PLAN-EDICION.md`: tipografía del sub + UNA de los eventuales (todos iguales) + blanco y UN acento; nada de muchas tipografías/colores en un mismo video (Leandro 23-10).
+- (23-10) Toda coordenada medida: PRIMERO respecto del encuadre (px al techo, piso y laterales, o % del cuadro); pelo/mentón/hombros de complemento (Leandro 23-10).
+- (23-10) ≤ 3 b-rolls seguidos = sólo FULL sin la persona; b-roll en SPLIT con la persona NO cuenta (Leandro 23-10).
+- (23-10) Muestras/recursos copiados de una referencia: sub con NUESTROS tamaños (GRANDE 85 / CHICO 63 px), nunca el de la ref; inserts en fila = grupo centrado en X (Leandro 23-10 noche, v08a).
+- (23-10) Recursos especiales (DETRÁS/DELANTE, BYN, DESENFOQUE…) DE VEZ EN CUANDO y nunca usados de la MISMA manera: otro motivo + otra combinación (BYN = cita en uno, aclaración rápida en otro; uno con eventual, otro sin) (Leandro 23-10 noche).
+- (24-10) (24-10) DESENFOQUE nunca solo: durante toda la ventana desenfocada hay algo encima (texto eventual, cifra, card, ícono, insert); sin nada encima, no se desenfoca (Leandro 24-10).
+- (24-10) (24-10) Subtítulo: ANTON no se usa (hasta el fix con Leandro) · espaciado entre letras 0 (editar.py lo fuerza; `\fsp-` en master.ass = error) (Leandro 24-10).
+- (24-10) (24-10) Renovada: cada video OTRO formato de arranque (a-roll+eventual · a-roll+cartel · split · b-roll full · insert comentario · insert imágenes · croma/PIP · texto hook), acento distinto y GRANDE/CHICO mezclado — H61 salió mal por repetir (Leandro 24-10). Tamaño del sub = `texto_estandar.fs_sub(grande|chico, fuente)`, nunca a ojo.
+- (24-10) (24-10) Sobre un DESENFOQUE el texto eventual va en el CENTRO-CENTRO del cuadro (x 540 · y 960, centro del bloque), no en la banda del sub (Leandro 24-10).

@@ -1,0 +1,201 @@
+{
+  "_que_es": "Cuenta de renovadas FOUNDER (Leandro 23-10 noche: «lleva una cuenta de lo que se editó/entregó y de lo que falta editar; si más tarde se añade algo, comparás con este registro» + «que sean FOUNDER»). FOUNDER = por el CONTENIDO (carpeta de Gonza «FOUNDER»), no por la etiqueta del día del artifact (H61/H62 están en un día «UGC con IA» y son FOUNDER). Estados = los del artifact: entrego · editar · falta (falta Gonza). Se actualiza con scripts/estado/registro_renovadas.py.",
+  "actualizado": "2026-10-24 02:48",
+  "fuente": "artifact REAL Qk4SbzTVBqrtSktt17iBSQ leído por Chrome, semanas 1-5 (no hay semana 6)",
+  "renovadas": {
+    "H3": {
+      "semana": 1,
+      "dia": "martes",
+      "estado": "entrego",
+      "nota": "R64-R69"
+    },
+    "H4": {
+      "semana": 1,
+      "dia": "martes",
+      "estado": "editar",
+      "hecha": true,
+      "nota": "HECHA (Leandro 21-10: «olvidate de ellas»); el artifact sigue en «Lean editar»"
+    },
+    "H7": {
+      "semana": 1,
+      "dia": "jueves",
+      "estado": "entrego",
+      "nota": "R64-R69"
+    },
+    "H8": {
+      "semana": 1,
+      "dia": "jueves",
+      "estado": "entrego",
+      "nota": "carpeta de Alejo sin número"
+    },
+    "H11": {
+      "semana": 1,
+      "dia": "sabado",
+      "estado": "falta",
+      "nota": ""
+    },
+    "H12": {
+      "semana": 1,
+      "dia": "sabado",
+      "estado": "falta",
+      "nota": ""
+    },
+    "H17": {
+      "semana": 2,
+      "dia": "martes",
+      "estado": "entrego",
+      "nota": "R75-H17"
+    },
+    "H18": {
+      "semana": 2,
+      "dia": "martes",
+      "estado": "entrego",
+      "nota": "R76-H18"
+    },
+    "H21": {
+      "semana": 2,
+      "dia": "jueves",
+      "estado": "entrego",
+      "nota": "FOUNDER-H21"
+    },
+    "H22": {
+      "semana": 2,
+      "dia": "jueves",
+      "estado": "entrego",
+      "nota": "FOUNDER-H22"
+    },
+    "H25": {
+      "semana": 2,
+      "dia": "sabado",
+      "estado": "entrego",
+      "nota": "H25 FOUNDER"
+    },
+    "H26": {
+      "semana": 2,
+      "dia": "sabado",
+      "estado": "entrego",
+      "nota": "H26 FOUNDER"
+    },
+    "H31": {
+      "semana": 3,
+      "dia": "martes",
+      "estado": "entrego",
+      "nota": ""
+    },
+    "H32": {
+      "semana": 3,
+      "dia": "martes",
+      "estado": "entrego",
+      "nota": ""
+    },
+    "H35": {
+      "semana": 3,
+      "dia": "jueves",
+      "estado": "entrego",
+      "nota": ""
+    },
+    "H36": {
+      "semana": 3,
+      "dia": "jueves",
+      "estado": "entrego",
+      "nota": "EN FAMILIA · el artifact dice entregó 23-10 00:24 (en disco estado_reno sigue «editando»: se entregó por otra carpeta/versión)"
+    },
+    "H39": {
+      "semana": 3,
+      "dia": "sabado",
+      "estado": "entrego",
+      "nota": "FIN DE AÑO"
+    },
+    "H40": {
+      "semana": 3,
+      "dia": "sabado",
+      "estado": "entrego",
+      "nota": "TAPA VS BAJA"
+    },
+    "H45": {
+      "semana": 4,
+      "dia": "martes",
+      "estado": "editar",
+      "nota": "LAS DUDAS · FOUNDER/FOUNDER-H45-LAS-DUDAS · en disco 3 de 8 entregadas (ad1, ad6, ad8), ad2-5 y ad7 a medio editar"
+    },
+    "H46": {
+      "semana": 4,
+      "dia": "martes",
+      "estado": "entrego",
+      "nota": "TRES RAZONES · entregada 22-10 23:30 (artifact 23-10 00:23)"
+    },
+    "H49": {
+      "semana": 4,
+      "dia": "jueves",
+      "estado": "editar",
+      "nota": "CARRITO + OBJECIÓN · FOUNDER/FOUNDER-H49-CARRITO-OBJECION · 0 de 10 entregadas; preparada 21-10, espera clips de Flow"
+    },
+    "H50": {
+      "semana": 4,
+      "dia": "jueves",
+      "estado": "entrego",
+      "nota": "H50-V2"
+    },
+    "H53": {
+      "semana": 4,
+      "dia": "sabado",
+      "estado": "entrego",
+      "nota": "H53-V2"
+    },
+    "H54": {
+      "semana": 4,
+      "dia": "sabado",
+      "estado": "entrego",
+      "nota": "proyecto en disco = FOUNDER-H59-RENOVADA-3*"
+    },
+    "H59": {
+      "semana": 5,
+      "dia": "martes",
+      "estado": "entrego",
+      "nota": "H59-V1 · proyecto en disco = FOUNDER-H60-RENOVADA-4*"
+    },
+    "H60": {
+      "semana": 5,
+      "dia": "martes",
+      "estado": "entrego",
+      "nota": "«Renovada 7» · crudos bajados en Downloads/PRODUCCIÓN/H60 FOUNDER Renovada 7 (6 videos, 22-10) · sin preparar · ⚠ FOUNDER/FOUNDER-H60-RENOVADA-4 es H59, no ésta"
+    },
+    "H61": {
+      "semana": 5,
+      "dia": "miercoles",
+      "estado": "entrego",
+      "nota": "«Renovada 5» · FOUNDER/FOUNDER-H61-RENOVADA-5 (día rotulado «UGC con IA» en el artifact)"
+    },
+    "H62": {
+      "semana": 5,
+      "dia": "miercoles",
+      "estado": "entrego",
+      "nota": "«Renovada 6» · hecha A MANO por Leandro (día rotulado «UGC con IA»)"
+    },
+    "H63": {
+      "semana": 5,
+      "dia": "jueves",
+      "estado": "entrego",
+      "nota": "«Renovada 8» · crudos bajados en Downloads/PRODUCCIÓN/H63 FOUNDER Renovada 8 (6 videos, 22-10) · sin preparar"
+    },
+    "H64": {
+      "semana": 5,
+      "dia": "jueves",
+      "estado": "falta",
+      "nota": ""
+    },
+    "H67": {
+      "semana": 5,
+      "dia": "sabado",
+      "estado": "falta",
+      "nota": ""
+    },
+    "H68": {
+      "semana": 5,
+      "dia": "sabado",
+      "estado": "falta",
+      "nota": ""
+    }
+  },
+  "fuera_de_la_cuenta": "UGC con IA (no FOUNDER): H29 réplica «Lean editar» (espera clips de Flow) · H6 «Lean editar» pero HECHA (Leandro 21-10)"
+}

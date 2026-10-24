@@ -17,3 +17,11 @@
 ## G10 (23-10) · termina cuando termina de hablar
 - Duración: 3,60 s -> **5,80 s**; termina con «selenio» (silencio 26,60-27,04). Script `_scripts/g10_v10c.py` (copia del anterior, sin tocar el resto).
 - sub agrega «b12», «vitamina C», «y selenio».
+
+## G13 (23-10 noche) · revisión del coordinador
+- Script vigente: `_scripts/g13_v10c.py v10c` (copia de g10_v10c.py). ⚠ La función `v10c()` de `g12_v09d.py` es VIEJA (3,6 s, corta a mitad de la lista): no correrla.
+- Vitaminas en mayúscula: palabra enorme «B6», sub «B9», «B12». Pendiente (agente G13): las palabras enormes pisan la lamparita.
+
+## G13 (23-10) · lámpara (agente G13)
+- Ninguna palabra (ni el marco con corchetes de «melisa») toca la lámpara: distancia mínima medida entre la tinta (render sobre negro, todos los cuadros) y el rectángulo conservador de la lámpara (bulbo+soporte, ya transformado por el zoom de cada plano): ≥ 31 px (antes 0). Lámpara a zoom 1,0 = x598-742 y150-302 (a 1,3 = x669-856 y−15-182).
+- Cambios (dx, dy) por palabra y plano: melisa (zoom 1,3) −40, +10 · ginkgo (1,0) 0, +115, cuerpo ×0,92 (273 px) · biloba (1,3) −70, +10 y (1,0, 1 cuadro) −110, +50, cuerpo ×0,92 · B6 (1,0) −160, 0, cuerpo 297 igual. Tinta entre x30 y x1050 (salvo la entrada deslizada de ginkgo) y a ≥ 24 px del techo; no baja de pelo + 100. Duración 5,8 s, fin en «selenio» y animaciones sin tocar. Script `g13_v10c.py` (tablas `OFF`/`KS`). Medida: `scratchpad/m_v10c.py`.

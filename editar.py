@@ -822,6 +822,34 @@ def cmds_pieza(paso, tanda, folder, cfg, o, rehacer_job, dry=False):
                     jj["karaoke"] = False
                     jj.pop("karaoke_color", None)
                     job.write_text(json.dumps(jj, ensure_ascii=False, indent=1), encoding="utf-8")
+            # (24-10, H61 ad1/ad2/ad4/ad6 y H63 ad3 salieron con `\fsp-`) los estilos palabra/montserrat2 traen
+            # tracking −12 % y la regla 21-10 («sin espaciado negativo») dependía de poner `tracking_pct: 0` a mano.
+            # Ahora el default es 0; sólo un `tracking_pct` explícito en `_edicion.json` de la pieza lo cambia.
+            # (24-10, H61 ad2 salió GRANDE y sin revela seco, ad3 sin revela; H63 ad1/ad2 los parchearon a mano en el job)
+            # tamaño y animación del sub de `_edicion.json` no llegaban a un job ya armado: se copian acá. `font`/`peso`
+            # sólo si el job no trae (el job puede tener el nombre de archivo ya resuelto: «Fjalla_One», «RedHatDisplay»).
+            if est and est not in (UGC_DINAMICO, ROBLES):
+                jj = json.loads(job.read_text(encoding="utf-8"))
+                antes = dict(jj)
+                jj["tracking_pct"] = cfg.get(folder, "tracking_pct", 0)
+                for k in ("sub", "revela", "revela_seco", "una_palabra", "mayus", "sub_entrada", "sub_entrada_zonas"):
+                    v = cfg.get(folder, k)
+                    if v is not None:
+                        jj[k] = v
+                for k in ("font", "peso"):
+                    v = cfg.get(folder, k)
+                    if v is not None and not jj.get(k):
+                        jj[k] = v
+                # (24-10, H60 ad5) `ocultar_sub` de `_edicion.json` (eventual / palabra delante) no llegaba: el sub se quemó
+                # debajo de «¿TE DIO BIEN?». Se suma a lo que ya trae el job.
+                ya = [[float(a_), float(b_)] for a_, b_ in (jj.get("ocultar_sub") or [])]
+                faltan = [[float(a_), float(b_)] for a_, b_ in (cfg.get(folder, "ocultar_sub") or []) if [float(a_), float(b_)] not in ya]
+                if faltan:
+                    jj["ocultar_sub"] = sorted(ya + faltan)
+                cambios ={k: (antes.get(k), jj.get(k)) for k in jj if antes.get(k) != jj.get(k)}
+                if cambios:
+                    print(f"   sub del job ← _edicion.json: {cambios}")
+                    job.write_text(json.dumps(jj, ensure_ascii=False, indent=1), encoding="utf-8")
             # (08-10, R4-ANG ad4 «tarea» volvió a pisar la cabeza) `split_aroll --job` REHACE `mv_zonas` en cada build y
             # se perdían las zonas puestas a mano. Las FIJAS van en `_edicion.json` de la pieza: `"mv_zonas":
             # [[t0, t1, mv], …]` y se copian acá; donde se superponen con las del job, mandan ellas.

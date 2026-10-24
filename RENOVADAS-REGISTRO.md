@@ -1,11 +1,55 @@
 # Registro de renovadas: qué figura editado y qué falta (artifact REAL de Gonza)
 
-> Fuente: artifact https://claude.ai/artifact/Qk4SbzTVBqrtSktt17iBSQ leído por Chrome (ArtifactData no anda: otra org).
-> Última revisión: **21-10 12:20** (coordinador). Se actualiza cada vez que se abre el artifact o se entrega algo.
+> ⛔ MANDA la «Cuenta FOUNDER» de acá abajo (23-10 noche, Leandro: «llevá una cuenta… si más tarde se añade algo, comparás con este registro» + «que sean FOUNDER»). Cada lectura nueva del artifact → `python scripts/estado/registro_renovadas.py --comparar "H60=editar H63=editar …"` y, si está bien, `--guardar`.
+> Fuente: artifact https://claude.ai/artifact/Qk4SbzTVBqrtSktt17iBSQ leído por Chrome (ArtifactData no anda: otra org). Leerlo: selector de semana (clic + ↑ + Enter, `End` = la última) y captura con `zoom`; se cuelga una vez sí y otra no → reintentar la captura sola.
 > ⛔ El número de una renovada lo da la TARJETA del artifact, nunca el nombre de la carpeta de Drive (21-10: «H59 Renovada 3» era la de H54).
 > Estados del artifact: **entregó** = Lean entregó · **EDITAR** = Gonza subió la carpeta y falta Lean · **falta Gonza** = no subió nada.
 
-## Para editar (EDITAR en el artifact)
+<!-- CUENTA-FOUNDER (la escribe registro_renovadas.py) -->
+## Cuenta FOUNDER · 2026-10-24 02:48 · falta editar: H45, H49
+> Fuente: artifact REAL Qk4SbzTVBqrtSktt17iBSQ leído por Chrome, semanas 1-5 (no hay semana 6). Datos en `RENOVADAS-REGISTRO.json`; comparar una lectura nueva con `python scripts/estado/registro_renovadas.py --comparar "H60=editar …"`.
+
+| H | semana · día | estado | nota |
+|---|---|---|---|
+| H45 | 4 · martes | **FALTA EDITAR** | LAS DUDAS · FOUNDER/FOUNDER-H45-LAS-DUDAS · en disco 3 de 8 entregadas (ad1, ad6, ad8), ad2-5 y ad7 a medio editar |
+| H49 | 4 · jueves | **FALTA EDITAR** | CARRITO + OBJECIÓN · FOUNDER/FOUNDER-H49-CARRITO-OBJECION · 0 de 10 entregadas; preparada 21-10, espera clips de Flow |
+| H4 | 1 · martes | hecha (artifact: editar) | HECHA (Leandro 21-10: «olvidate de ellas»); el artifact sigue en «Lean editar» |
+| H3 | 1 · martes | entregó | R64-R69 |
+| H7 | 1 · jueves | entregó | R64-R69 |
+| H8 | 1 · jueves | entregó | carpeta de Alejo sin número |
+| H17 | 2 · martes | entregó | R75-H17 |
+| H18 | 2 · martes | entregó | R76-H18 |
+| H21 | 2 · jueves | entregó | FOUNDER-H21 |
+| H22 | 2 · jueves | entregó | FOUNDER-H22 |
+| H25 | 2 · sabado | entregó | H25 FOUNDER |
+| H26 | 2 · sabado | entregó | H26 FOUNDER |
+| H31 | 3 · martes | entregó |  |
+| H32 | 3 · martes | entregó |  |
+| H35 | 3 · jueves | entregó |  |
+| H36 | 3 · jueves | entregó | EN FAMILIA · el artifact dice entregó 23-10 00:24 (en disco estado_reno sigue «editando»: se entregó por otra carpeta/versión) |
+| H39 | 3 · sabado | entregó | FIN DE AÑO |
+| H40 | 3 · sabado | entregó | TAPA VS BAJA |
+| H46 | 4 · martes | entregó | TRES RAZONES · entregada 22-10 23:30 (artifact 23-10 00:23) |
+| H50 | 4 · jueves | entregó | H50-V2 |
+| H53 | 4 · sabado | entregó | H53-V2 |
+| H54 | 4 · sabado | entregó | proyecto en disco = FOUNDER-H59-RENOVADA-3* |
+| H59 | 5 · martes | entregó | H59-V1 · proyecto en disco = FOUNDER-H60-RENOVADA-4* |
+| H60 | 5 · martes | entregó | «Renovada 7» · crudos bajados en Downloads/PRODUCCIÓN/H60 FOUNDER Renovada 7 (6 videos, 22-10) · sin preparar · ⚠ FOUNDER/FOUNDER-H60-RENOVADA-4 es H59, no ésta |
+| H61 | 5 · miercoles | entregó | «Renovada 5» · FOUNDER/FOUNDER-H61-RENOVADA-5 (día rotulado «UGC con IA» en el artifact) |
+| H62 | 5 · miercoles | entregó | «Renovada 6» · hecha A MANO por Leandro (día rotulado «UGC con IA») |
+| H63 | 5 · jueves | entregó | «Renovada 8» · crudos bajados en Downloads/PRODUCCIÓN/H63 FOUNDER Renovada 8 (6 videos, 22-10) · sin preparar |
+| H11 | 1 · sabado | falta Gonza |  |
+| H12 | 1 · sabado | falta Gonza |  |
+| H64 | 5 · jueves | falta Gonza |  |
+| H67 | 5 · sabado | falta Gonza |  |
+| H68 | 5 · sabado | falta Gonza |  |
+
+Fuera de la cuenta: UGC con IA (no FOUNDER): H29 réplica «Lean editar» (espera clips de Flow) · H6 «Lean editar» pero HECHA (Leandro 21-10)
+<!-- /CUENTA-FOUNDER -->
+
+## Historial (lectura del 21-10 12:20 · VIEJA: lo de arriba manda)
+
+### Para editar al 21-10 (EDITAR en el artifact)
 > Tanda FOUNDER del 21-10 (prueba de Leandro): **H36 y H46 = mitad de los videos con b-roll STOCK real (hooks impares) y mitad IA (pares); cuerpo con stock e IA** · **H45 y H49 = todo IA (Flow)** · preparación: H36 · H45 · H46 en paralelo, H49 después.
 
 | H | día · tipo | carpeta de Gonza (Drive) | en disco | estado real |

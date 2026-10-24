@@ -13,3 +13,6 @@
 - **Cómo se hizo**: `_scripts/eventual_lote1c.py v13d` (PIL + numpy cuadro a cuadro; reusa `eventual_lote1`/`1b`); 10 s de CPU para 7,1 s de video; sin GPU.
 - **Regla/gate**: ≤1 acento (coral) ✔; sin caja ✔; cartel hasta 3 renglones ✔; `aroll_escala` ✔; `cartel_contraste` sin correr (sombra + sombreado de piso).
 - **Difiere de la ref**: sin b-roll iPad, whip, luz, fondo desenfocado ni ventana IG (sin material); cifra «15 GOTAS» ocupa 78 % del ancho (8 caracteres); sin «TENGA TIEMPO / DE GANAR ALCANCE / ORGÁNICO» (el clip termina en «mágico»); el 2.º cartel replica el de 3 renglones «AL MENOS 4 HISTORIAS», no el de 2 «1 DÍA»; factor del reencuadre ×1,25 vs ×1,85.
+
+## G12 (23-10) · fin de ORACIÓN + revisión del coordinador
+- Sub «NO» sin coma. Fin en «no es mágico» (oración). Script `g12_v13d.py v13d`.

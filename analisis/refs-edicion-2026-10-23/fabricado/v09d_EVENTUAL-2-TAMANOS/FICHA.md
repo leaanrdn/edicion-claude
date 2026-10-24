@@ -12,3 +12,9 @@
 - **Regla/gate que toca**: TEXTO EVENTUAL ✔ (ligado a la palabra, sin caja); «UNA lectura por tramo»: aquí el sub chico queda (la ref lo hace) → choque leve declarado: el sub y el eventual conviven 0,8 s. Sin acento de color.
 - **Costo**: 1,8 s de CPU (3,0 s de video); sin GPU.
 - **Difiere de la ref**: palabra distinta («SUBLINGUAL» en vez de «EXPONENCIAL», porque C no dice «Mentra»); el grande es algo menos pesado (Instrument Serif sólo tiene Regular); agregamos la vuelta del sub (la ref corta al split).
+
+## G12 (23-10) · fin de ORACIÓN + revisión del coordinador
+- Terminaba en «...siete activos:» (colon, la lista seguía). Ahora hasta «selenio» (26,74 de C): 3,00 -> 7,70 s, sub con cada activo. Script `g12_v09d.py`.
+
+## G13 (23-10 noche) · revisión del coordinador
+- Vitaminas en mayúscula en el sub: «B6», «B9», «B12», «vitamina C» (salían «b6», «vitamina c»). Mismo script `g12_v09d.py v09d` (editado). Backup `nuestro_antes-g13.mp4`.

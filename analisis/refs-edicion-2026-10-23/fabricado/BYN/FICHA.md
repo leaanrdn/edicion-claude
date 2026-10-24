@@ -13,3 +13,6 @@
 - **Gates que toca:** `aroll_escala` OK (nunca <1,0); sin luz; una sola lectura. Recurso NUEVO (color como código narrativo).
 - **Costo:** 17 s CPU, 0 GPU.
 - **Difiere de la ref:** la ref corta a OTRA toma real (otro ángulo); acá es la misma toma, el B/N va a ×1,0 y el color a ×1,2 (declarado). Serif más angosta. Sub 50 px más abajo.
+
+## G12 (23-10) · fin de ORACIÓN + revisión del coordinador
+- Sub sin «.» final («algo distinto»); comillas de la cita se mantienen (están en la ref). Script `g12_byn.py`.

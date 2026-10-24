@@ -16,3 +16,6 @@
 ## G10 (23-10) · termina cuando termina de hablar
 - Duración: 3,20 s -> **3,32 s**; termina con «comentarios» (voz termina 19,42). Script `_scripts/g10_cta.py c` (copia del anterior, sin tocar el resto).
 - solo +0,12 s de silencio final.
+
+## G12 (23-10) · fin de ORACIÓN + revisión del coordinador
+- Sub «y no te lo digo yo» sin coma. Script `g12_cta.py c`.

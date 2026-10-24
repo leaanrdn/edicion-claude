@@ -8,19 +8,29 @@ import sys, os, subprocess, argparse
 import numpy as np, cv2
 
 BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "refs")
+# los mp4 los deja prep_refs.py acá (23-10: los H62 no estaban en BASE y la tira fallaba)
+PREP = (r"C:\Users\user\AppData\Local\Temp\claude\c--Users-user-Downloads-EdicionClaude"
+        r"\0e53d610-dc9a-49f9-95d9-cc99186653d0\scratchpad\refs")
 ap = argparse.ArgumentParser()
 ap.add_argument("vid"); ap.add_argument("t0", type=float); ap.add_argument("t1", type=float, nargs="?")
 ap.add_argument("--fps", type=float, default=10); ap.add_argument("--recorte", default="")
 ap.add_argument("--cuadro", action="store_true")
 a = ap.parse_args()
-src = os.path.join(BASE, f"{a.vid}.mp4")
+src = next((p for p in (os.path.join(BASE, f"{a.vid}.mp4"), os.path.join(PREP, f"{a.vid}.mp4")) if os.path.exists(p)),
+           None)
+if src is None:
+    sys.exit(f"no está {a.vid}.mp4 en {BASE} ni en {PREP} (correr prep_refs.py)")
 od = os.path.join(BASE, a.vid, "tiras"); os.makedirs(od, exist_ok=True)
+# tamaño REAL del video (antes fijo 720x1280: con los H62 en 1080x1920 grab() devolvía None)
+VW, VH = (int(x) for x in subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                                          "stream=width,height", "-of", "csv=p=0", src],
+                                         capture_output=True, text=True).stdout.strip().split(",")[:2])
 
 
 def grab(t):
     p = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.3f}", "-i", src, "-frames:v", "1", "-f", "rawvideo",
                         "-pix_fmt", "bgr24", "-"], capture_output=True)
-    return np.frombuffer(p.stdout, np.uint8).reshape(1280, 720, 3) if len(p.stdout) == 720 * 1280 * 3 else None
+    return np.frombuffer(p.stdout, np.uint8).reshape(VH, VW, 3) if len(p.stdout) == VW * VH * 3 else None
 
 
 if a.cuadro or a.t1 is None:
@@ -39,9 +49,9 @@ for t in ts:
     fr = grab(t)
     if fr is None:
         continue
-    fr = fr[int(r0 * 1280):int(r1 * 1280)]
+    fr = fr[int(r0 * VH):int(r1 * VH)]
     if a.recorte:
-        tw = 540; th = int(fr.shape[0] * tw / 720)
+        tw = 540; th = int(fr.shape[0] * tw / VW)
     else:
         tw, th = 270, 480
     im = cv2.resize(fr, (tw, th), interpolation=cv2.INTER_AREA)

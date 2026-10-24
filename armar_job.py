@@ -89,6 +89,10 @@ def _fix_base(texto_guion):
     dice = set(norm(texto_guion).split())
     pisa = {k: v for k, v in fix.items()
             if len(k) >= 3 and not k.startswith("-") and k in dice and norm(k) != norm(v)}
+    # (24-10, H63 ad5 quemó «escuchás» con el guión en neutro «escuchas»: TEXTO DEL CLIENTE) el de tilde también cae
+    # si el guión escribe la forma SIN tilde y nunca la con tilde; `subs_vs_guion` no lo ve (compara sin tildes).
+    crudo = set(re.findall(r"[a-záéíóúüñ]+", texto_guion.lower()))
+    pisa.update({k: v for k, v in fix.items() if k in crudo and v.lower() not in crudo and norm(k) == norm(v)})
     if pisa:
         print("  (el guión DICE estas palabras: fuera del fix " +
               ", ".join(f"{k}→{v}" for k, v in pisa.items()) + ")")

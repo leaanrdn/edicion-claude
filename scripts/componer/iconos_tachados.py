@@ -56,6 +56,20 @@ def icono(nombre, S):
         d.rounded_rectangle(P(36, 8, 64, 24), radius=4 * u, fill=ORANGE)
         d.rectangle(P(45, 36, 55, 66), fill=BLUE); d.rectangle(P(35, 46, 65, 56), fill=BLUE)   # cruz médica
         d.line(P(32, 74, 68, 74), fill=NAVY, width=int(3 * u))
+    elif nombre == "laptop":   # (23-10, H63 ad3)
+        d.rounded_rectangle(P(18, 18, 82, 68), radius=4 * u, fill=NAVY)
+        d.rectangle(P(24, 24, 76, 62), fill=BLUE)
+        d.rectangle(P(30, 32, 60, 36), fill=WHITE); d.rectangle(P(30, 42, 68, 46), fill=WHITE); d.rectangle(P(30, 52, 52, 56), fill=WHITE)
+        d.polygon(P(8, 72, 92, 72, 86, 82, 14, 82), fill=NAVY)
+    elif nombre == "charla":   # globo de charla (23-10, H63 ad3)
+        d.rounded_rectangle(P(10, 14, 90, 70), radius=14 * u, fill=BLUE)
+        d.polygon(P(26, 66, 26, 88, 50, 66), fill=BLUE)
+        for cx in (30, 50, 70): d.ellipse(P(cx - 5, 37, cx + 5, 47), fill=WHITE)
+    elif nombre == "tele":   # televisor (23-10, H63 ad3)
+        d.line(P(50, 22, 34, 6), fill=NAVY, width=int(3 * u)); d.line(P(50, 22, 66, 6), fill=NAVY, width=int(3 * u))
+        d.rounded_rectangle(P(8, 22, 92, 80), radius=7 * u, fill=NAVY)
+        d.rounded_rectangle(P(14, 28, 70, 74), radius=3 * u, fill=BLUE)
+        d.ellipse(P(77, 36, 87, 46), fill=ORANGE); d.ellipse(P(77, 55, 87, 65), fill=WHITE)
     else:
         raise SystemExit(f"ícono desconocido: {nombre}")
     return im.resize((S, S), Image.LANCZOS)
@@ -74,16 +88,16 @@ def tile(nombre, S):
     return T, pad
 
 
-def cruz(S, p1, p2):
+def cruz(S, p1, p2, col=None):
     """X roja sobre la tarjeta S×S: trazo 1 (\\) hasta p1, trazo 2 (/) hasta p2."""
     N = S * SS; im = Image.new("RGBA", (N, N), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     a, b = 0.17 * N, 0.83 * N; w = int(0.11 * N)
     for (x0, y0, x1, y1), p in (((a, a, b, b), p1), ((b, a, a, b), p2)):
         if p <= 0: continue
         xe, ye = x0 + (x1 - x0) * p, y0 + (y1 - y0) * p
-        d.line([x0, y0, xe, ye], fill=RED, width=w)
+        d.line([x0, y0, xe, ye], fill=col or RED, width=w)
         for (cx, cy) in ((x0, y0), (xe, ye)):
-            d.ellipse([cx - w / 2, cy - w / 2, cx + w / 2, cy + w / 2], fill=RED)
+            d.ellipse([cx - w / 2, cy - w / 2, cx + w / 2, cy + w / 2], fill=col or RED)
     return im.resize((S, S), Image.LANCZOS)
 
 
@@ -102,11 +116,13 @@ def main():
     ap.add_argument("--y", type=int, default=250); ap.add_argument("--size", type=int, default=180)
     ap.add_argument("--gap", type=int, default=40); ap.add_argument("--x0", type=int, default=None)
     ap.add_argument("--cruz-delay", type=float, default=0.3); ap.add_argument("--pop", type=float, default=0.2)
+    ap.add_argument("--cruz-color", default=None, help="hex de la X (default rojo), p. ej. #FFD400")
     ap.add_argument("--hasta", type=float, default=None, help="s en que los íconos se van (default: quedan hasta el final)")
     a = ap.parse_args()
     W, H, fps, dur = sonda(a.video)
     items = [(n.split("@")[0], float(n.split("@")[1])) for n in a.items.split(",")]
     S, gap = a.size, a.gap
+    ccol = (tuple(int(a.cruz_color.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)) + (255,)) if a.cruz_color else None
     tiles = {n: tile(n, S) for n, _ in items}
     pad = tiles[items[0][0]][1]
     tot = len(items) * S + (len(items) - 1) * gap
@@ -117,7 +133,7 @@ def main():
     cache = {}
     def cruz_c(p1, p2):
         k = (round(p1, 2), round(p2, 2))
-        if k not in cache: cache[k] = cruz(S, *k)
+        if k not in cache: cache[k] = cruz(S, *k, ccol)
         return cache[k]
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", a.video, "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{rw}x{rh}",
            "-r", f"{fps}", "-i", "-", "-filter_complex", f"[0:v][1:v]overlay={rx}:{ry}:format=auto:eof_action=pass:shortest=1[v]",

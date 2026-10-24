@@ -18,3 +18,9 @@
 ## G10 (23-10) · termina cuando termina de hablar
 - Duración: 3,03 (sin cambio) s -> **3,03 s**; termina con «oído». Script `_scripts/g10_detras.py` (copia del anterior, sin tocar el resto).
 - REGLA 23-10: «ESCUCHAR / EL PITIDO / EN EL OÍDO» (8/9/10) -> «PITIDO» (6 caracteres, 1 renglón, ancho 88 %, fila a -0,55 anchos de cara sobre los ojos, 74 % visible); entra con «pitido» (-2 cuadros, fundido lineal 7 cuadros); el fondo oscuro sigue hasta el final.
+
+## G12 (23-10) · fin de ORACIÓN + revisión del coordinador
+- Corte de alejamiento + oscurecido + título «PITIDO» llegan JUNTOS en el cuadro de «pitido» -2 cuadros (onset por energía; antes el corte caía en «escuchar», 0,5 s antes). Fin en «oído» (oración). Script `g12_detras.py`; par palabra = pitido.
+
+## G13 (23-10) · revisión del coordinador
+- «PITIDO» subido: ancho 88 % igual (cuerpo 280, cap 204); línea de base y=305 (antes 421), tope de las letras ≈ y=101 (≥ 24 px al techo). El pelo (cima y≈240-265 al centro, medido en la máscara) tapa ≤ 60 px de 204 = 29 % (≤ 1/3 de abajo) en los cuadros posteriores al corte (antes ≈ 83 %). Corte + oscurecido + título siguen JUNTOS en «pitido» −2 cuadros y el fin en «oído». Parámetro K_ROW −0,55 → −0,77. Script `g13_detras.py`.

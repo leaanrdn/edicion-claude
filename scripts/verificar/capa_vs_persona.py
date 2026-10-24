@@ -48,7 +48,12 @@ def main():
                     help="13-10 (Leandro, H32 ad7): el CARTEL/titular PUEDE pisar el pelo; la «cabeza» pasa a ser la "
                          "caja de la CARA (YuNet, de las cejas para abajo) + cuello. Sin cara detectada rige la "
                          "silueta completa. SÓLO para el cartel (cierre_pieza lo pasa); inserts/placas no.")
+    ap.add_argument("--edit", default=None,
+                    help="24-10: carpeta edit/ de la pieza (lee `_desenfoque.json`); por defecto la carpeta de `con`. Los cuadros dentro de un "
+                         "DESENFOQUE (`desenfoque_tramo.py`, cara ilegible) NO cuentan como capa sobre la persona: «NO APLICA».")
     a = ap.parse_args()
+    from desenfoque_ventanas import avisos as _av_desenf, cubierto as _en_desenf, tramos_aplicados as _tr_desenf
+    vent_desenf = _tr_desenf(Path(a.edit) if a.edit else Path(a.con).resolve().parent)
     yunet = None
     if a.pisa_pelo:
         yunet = cv2.FaceDetectorYN.create(str(Path(__file__).resolve().parents[2] / "modelos" /
@@ -64,6 +69,8 @@ def main():
     print(f"===== {Path(a.con).parent.parent.name}/{Path(a.con).name}  {a.desde:.2f}-{a.hasta:.2f}s · {k} cuadros")
     for i in range(k):
         t = a.desde + i * a.paso
+        if _en_desenf(vent_desenf, t):
+            continue            # 24-10: desenfoque = cara ilegible, la capa encima no choca (se avisa abajo)
         d = np.abs(A[i] - B[i].astype(np.int16)).max(2) > 60
         # apertura 3×3: borra píxeles SUELTOS de ruido de codificación. Sin esto, sobre un b-roll
         # oscuro/ruidoso unos pocos puntos >60 lejos del cartel estiraban la caja (R67-c4, 27-09:
@@ -101,6 +108,8 @@ def main():
                 choques += 1
                 print(f"   !! {t:5.2f}s capa y {cb[1]}-{cb[3]} x {cb[0]}-{cb[2]} · cabeza+cuello y {hb[1]}-{hb[3]}"
                       f" x {hb[0]}-{hb[2]} · holgura {hol:.0f}px")
+    for l_ in _av_desenf(vent_desenf, a.desde, a.hasta):
+        print(l_)
     if peor:
         hol, t, hb, cb = peor
         print(f"   peor holgura {hol:.0f}px @ {t:.2f}s (capa y {cb[1]}-{cb[3]} · cabeza+cuello y {hb[1]}-{hb[3]})")

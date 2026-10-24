@@ -17,3 +17,6 @@
 ## G10 (23-10) · termina cuando termina de hablar
 - Duración: 5,30 s -> **7,32 s**; termina con «nada.» (silencio 10,82-10,98). Script `_scripts/g10_x3.py` (copia del anterior, sin tocar el resto).
 - sub: «no podés / hacer / nada»; no hizo falta recorte nuevo (los «NO» y la píldora salen antes de 8,2).
+
+## G12 (23-10) · fin de ORACIÓN + revisión del coordinador
+- Termina en «...no podés hacer nada» (fin de oración, verificado). «NO» a >= 30 px de los bordes (antes 6 px: el derecho quedaba cortado): POS x = 1048 - ancho / 32, #3 y=830. Visibilidad del #3 detrás de la persona 0,59 (piso bajado de 0,60 a 0,55 por el margen). Script `g12_x3.py`.

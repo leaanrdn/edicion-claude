@@ -5,7 +5,7 @@ import sys, os, json, re, unicodedata, statistics as st
 
 OUT = sys.argv[1]
 ONLY = sys.argv[2].split(",") if len(sys.argv) > 2 and sys.argv[2] else None
-K = 1.5            # 720 -> 1080
+K = 1.5            # ancho real -> 1080; main() lo recalcula POR VIDEO (H62 ya viene en 1080: con 1,5 fijo todo salía ×1,5, 23-10)
 HARD = 0.35        # escena >= esto = corte seguro
 
 
@@ -114,10 +114,12 @@ def eventos_texto(O):
 
 
 def main():
+    global K
     idx = json.load(open(os.path.join(OUT, "index.json"), encoding="utf-8"))
     for vid, info in idx.items():
         if ONLY and vid not in ONLY:
             continue
+        K = 1080 / info["w"]
         d = os.path.join(OUT, vid)
         need = ["ocr.json", "pose.json", "zoom.json", "cuts.json"]
         if not all(os.path.exists(os.path.join(d, x)) for x in need):
@@ -130,7 +132,8 @@ def main():
         words = W["words"]
         dur = info["dur"]
         L = [f"# {vid} — {info['archivo']}", f"{dur:.1f} s · {info['w']}x{info['h']} · {info['fps']} fps · idioma {info['lang']}",
-             "Coordenadas en LIENZO 1080x1920 (las nuestras). Mecánico: interpretar, no creer a ciegas.", ""]
+             "Coordenadas en LIENZO 1080x1920, PRIMERO respecto del ENCUADRE: techo y=0 · piso y=1920 · laterales x=0 y x=1080 "
+             "(Leandro 23-10); la zona respecto de la cabeza/cuerpo también vale, de complemento. Mecánico: interpretar, no creer a ciegas.", ""]
         L.append("## Habla (Whisper medium; tramos por pausa ≥0,35 s)")
         L += habla(words) if words else ["(sin habla detectada)"]
         L.append("")
@@ -146,7 +149,7 @@ def main():
         # tramos entre cortes seguros
         bounds = [0.0] + [c[0] for c in hard] + [dur]
         L.append("## Por tramo entre cortes: persona (YOLO pose) + zoom (escala ORB acumulada)")
-        L.append("persona: pelo / ojos / mentón≈ / hombros = y en px · ancho caja persona % · n = personas · zoom: escala acumulada en el tramo; salto = ≥4 % entre 2 cuadros seguidos (1/3 s)")
+        L.append("persona: techo→pelo / ojos / mentón≈ / hombros = y en px desde el techo · mentón→piso px · lateral→cuerpo px (izq y der) · ancho caja persona % · n = personas · zoom: escala acumulada en el tramo; salto = ≥4 % entre 2 cuadros seguidos (1/3 s)")
         for a, b in zip(bounds[:-1], bounds[1:]):
             if b - a < 0.05:
                 continue
@@ -158,8 +161,11 @@ def main():
                     v = [c[k] for c in con if c[k] is not None]
                     return st.median(v) * K if v else None
                 f = lambda v: f"{v:.0f}" if v is not None else "?"
-                anch = st.median([(c["x1"] - c["x0"]) / 720 * 100 for c in con])
-                per = (f"pelo {f(med('pelo'))} · ojos {f(med('ojos'))} · mentón≈{f(med('menton'))} · hombros {f(med('hombros'))}"
+                anch = st.median([(c["x1"] - c["x0"]) / info["w"] * 100 for c in con])      # antes /720 fijo
+                mt, x0, x1 = med("menton"), med("x0"), med("x1")
+                per = (f"techo→pelo {f(med('pelo'))} · ojos {f(med('ojos'))} · mentón≈{f(mt)}"
+                       f" (→piso {f(1920 - mt if mt is not None else None)}) · hombros {f(med('hombros'))}"
+                       f" · lateral izq→cuerpo {f(x0)} · cuerpo→lateral der {f(1080 - x1 if x1 is not None else None)}"
                        f" · cara x≈{f(med('cx'))} · ancho {anch:.0f} % · n={max(c['n'] for c in con)}")
             else:
                 per = f"SIN PERSONA en {100 - frac * 100:.0f} % de los cuadros (b-roll / placa / pantalla / mano?)"
@@ -175,7 +181,7 @@ def main():
             L.append(f"[{a:.2f}–{b:.2f}] {per} · {zt}")
         L.append("")
         ev = eventos_texto(O)
-        L.append(f"## Textos en pantalla (OCR 3 cuadros/s; {len(ev)} eventos) — t0–t1 | texto | centro x,y | alto renglón (caja OCR) | ancho % | zona vs cabeza | ¿lo dice la voz?")
+        L.append(f"## Textos en pantalla (OCR 3 cuadros/s; {len(ev)} eventos) — t0–t1 | texto | px de la caja al techo · piso · lateral izq · lateral der | centro y % del alto | alto renglón (caja OCR) | ancho % | zona vs cabeza | ¿lo dice la voz?")
         L.append("(alto caja OCR ≈ 1,3-1,4 × altura de MAYÚSCULA; texto de pantallas/UI/afiches también aparece acá)")
         rows = []
         for e in sorted(ev, key=lambda e: (e["t0"], e["cy"])):
@@ -184,7 +190,9 @@ def main():
             z = zona(e["cy"], e["cx"], ps)
             dd = dicho(e["txt"], e["t0"], e["t1"] + 1 / 3, words)
             rows.append((e, hh, ww, z, dd))
-            L.append(f"{e['t0']:.2f}–{e['t1'] + 1/3:.2f} | {e['txt']} | {e['cx'] * K:.0f},{e['cy'] * K:.0f} | {hh:.0f} | {ww / 1080 * 100:.0f} % | {z} | {dd}")
+            cx, cy = e["cx"] * K, e["cy"] * K
+            bordes = (f"techo {cy - hh / 2:.0f} · piso {1920 - cy - hh / 2:.0f} · izq {cx - ww / 2:.0f} · der {1080 - cx - ww / 2:.0f}")
+            L.append(f"{e['t0']:.2f}–{e['t1'] + 1/3:.2f} | {e['txt']} | {bordes} | y {cy / 19.2:.0f} % | {hh:.0f} | {ww / 1080 * 100:.0f} % | {z} | {dd}")
         L.append("")
         # resumen de la zona de subtítulo probable
         dichos = [r for r in rows if r[4] == "DICHO" and r[1] >= 25]
@@ -199,7 +207,7 @@ def main():
                 zs = {}
                 for *_, z in it:
                     zs[z] = zs.get(z, 0) + 1
-                L.append(f"y≈{b_ * 80} px: {len(it)} eventos · alto mediano {st.median([h for _, h, _, _ in it]):.0f} px · "
+                L.append(f"y≈{b_ * 80} px desde el techo ({b_ * 80 / 19.2:.0f} %; {1920 - b_ * 80} px al piso): {len(it)} eventos · alto mediano {st.median([h for _, h, _, _ in it]):.0f} px · "
                          f"palabras/evento mediana {st.median(nw):.0f} (max {max(nw)}) · dura mediana {st.median(durs):.2f} s · "
                          f"zonas {', '.join(f'{k} {v}' for k, v in sorted(zs.items(), key=lambda x: -x[1]))}")
         fu = os.path.join(d, "FUENTES.md")

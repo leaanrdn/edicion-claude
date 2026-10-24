@@ -104,10 +104,16 @@ def es_tanda(x):
     return resolver(x) is not None and bool(re.match(r"^(FOUNDER-)?[RH]\d{1,3}\b", Path(str(x)).name, re.I))
 
 
-def _buscar(base, t, founder_sub=None):
+def _buscar(base, t, founder_sub=None, literal=None):
     bases = [base]
     if t.founder:
         bases = [base / "FOUNDER", base]
+    # (24-10) el nombre COMPLETO pedido manda: «FOUNDER-H60-RENOVADA-7» se recortaba a FOUNDER-H60 y caía en el
+    # primero por orden alfabético (FOUNDER-H60-RENOVADA-4 = H59) → un editor reescribió el job de otra tanda.
+    if literal:
+        for b in bases:
+            if (b / literal).is_dir():
+                return b / literal
     for b in bases:
         for n in t.nombres:
             p = b / n
@@ -130,7 +136,7 @@ def dl_dir(x):
     p = Path(str(x))
     if p.is_absolute() and p.is_dir() and re.match(r"^(FOUNDER-)?[RH]\d", p.name, re.I):
         return p
-    return _buscar(DL, t) or ((DL / "FOUNDER" / t.canon) if t.founder else DL / t.canon)
+    return _buscar(DL, t, literal=p.name) or ((DL / "FOUNDER" / t.canon) if t.founder else DL / t.canon)
 
 
 def dl_o(x, estricto=False):
@@ -155,7 +161,7 @@ def guiones_dir(x):
     p = Path(str(x))
     if p.is_absolute() and p.is_dir() and p.parent.name.lower() == "guiones":
         return p
-    return _buscar(GUIONES, t) or GUIONES / t.canon
+    return _buscar(GUIONES, t, literal=p.name.rstrip("/")) or GUIONES / t.canon
 
 
 def nombre_en_texto(s):

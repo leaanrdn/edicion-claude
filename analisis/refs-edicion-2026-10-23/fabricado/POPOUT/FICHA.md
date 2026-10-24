@@ -18,3 +18,6 @@
 ## G10 (23-10) · termina cuando termina de hablar
 - Duración: 3,00 s -> **4,08 s**; termina con «y dejarla prendida» (silencio 5,46-5,60). Script `_scripts/g10_popout.py` (copia del anterior, sin tocar el resto).
 - sub agrega «y», «dejarla», «prendida».
+
+## G12 (23-10) · fin de ORACIÓN + revisión del coordinador
+- Fin en ORACIÓN (Whisper medium sobre nuestro.mp4): termina en «...el pitido en el oído» (8,10 s del clip A). Antes cortaba en «y dejarla prendida» (la oración seguía). 4,08 -> 6,60 s; sub palabra a palabra extendido con los onsets medidos. Script `g12_popout.py`. Sin freeze en el recorte de la cara.

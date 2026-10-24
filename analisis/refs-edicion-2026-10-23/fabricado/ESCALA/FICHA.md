@@ -15,3 +15,6 @@
 
 ## G10 (23-10) · termina cuando termina de hablar
 - Duración: 6,20 s -> **5,85 s**; termina con «lengua.» (silencio 12,72-13,06 del material). Script `_scripts/g10_escala.py` (copia del anterior, sin tocar el resto).
+
+## G12 (23-10) · fin de ORACIÓN + revisión del coordinador
+- Sin «,» ni «.» en «fácil», «noche», «lengua». Fin en «lengua» (oración). Script `g12_escala.py`.

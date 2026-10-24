@@ -526,6 +526,10 @@ def main():
     if vistos_f and vistos_f.exists() and not a.sin_vistos:
         vistos = json.loads(vistos_f.read_text(encoding="utf-8"))
     Bg, Bnom = base_pura(e, Vg) if (e and e.exists()) else (None, None)
+    # 24-10 (Leandro): sobre un DESENFOQUE (`desenfoque_tramo.py`, placa desenfocada y oscurecida) el texto eventual va al CENTRO encima de la
+    # cara ilegible: esas muestras no cuentan como «texto sobre la cara» (sólo si el av_nosubs está de verdad desenfocado ahí)
+    from desenfoque_ventanas import avisos as _av_desenf, cubierto as _en_desenf, tramos_aplicados as _tr_desenf  # noqa: E402
+    vent_desenf = _tr_desenf(e) if (e and e.exists()) else []
     dur = duracion(video)
     hasta = min(a.hasta if a.hasta else dur, dur)
     n = max(1, int((hasta - a.desde) / a.paso))
@@ -783,8 +787,8 @@ def main():
                 if hb[3] - hb[1] > 4:
                     nuevas.append((nom, hb, mg))
             cajas_cara = nuevas
-        # (a) texto sobre cara
-        for et, tx, bx in cp:
+        # (a) texto sobre cara — (24-10) NO aplica dentro de un desenfoque: la cara no se lee (abajo se imprime «NO APLICA»)
+        for et, tx, bx in ([] if _en_desenf(vent_desenf, t) else cp):
             # 13-10 (Leandro): el CARTEL/titular puede pisar el PELO; ojos/cejas/boca (caja YuNet «cara») y cuello no
             es_cart = et == "cartel" or (et == "texto" and any(d_ - tol_ <= t <= h_ + tol_ for d_, h_, _y, tol_, _f in vent_cartel))
             for nom, hb, mg in cajas_cara:
@@ -898,6 +902,8 @@ def main():
           f"{'con base' if base else 'sin base'} · {time.time() - t_ini:.0f} s")
     for m_ in visto_msgs:
         print("   " + m_)
+    for l_ in _av_desenf(vent_desenf, a.desde, hasta):
+        print(l_)
     for _, l in sorted(salida):
         print(l)
     if a.hoja and salida:

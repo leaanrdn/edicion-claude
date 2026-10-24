@@ -15,3 +15,6 @@
 - **Regla/gate que toca:** legibilidad (clave 100 %, detrás ≥44 %); luz: permitida sólo hook→cuerpo/réplica (acá réplica, declarado); `cartel_hook_una_altura` ✔; ≤1 acento coral ✔.
 - **Costo:** 61 s CPU, 0 GPU.
 - **Difiere de la ref:** misma toma (la ref corta a otra más cerrada); sin whoosh; script no caligráfico; cartel con «OÍDO?» en vez de una frase de 3 renglones por la regla de 8 caracteres.
+
+## G12 (23-10) · fin de ORACIÓN + revisión del coordinador
+- 3.er renglón «EN EL OÍDO?» del MISMO tamaño que «POR EL PITIDO» (Anton 107 px, 43 % del ancho) y la cabeza (pelo y=279) cubre sólo el tercio de abajo; la pila se achicó a escala 0,80 para que el tope entre (>= 24 px). Legibilidad blanca mín 0,70 / media 0,89. Ref nueva termina en 5,64. Script `g12_v13a.py`.

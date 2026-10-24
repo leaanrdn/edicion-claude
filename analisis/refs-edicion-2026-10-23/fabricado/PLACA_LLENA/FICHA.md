@@ -13,3 +13,10 @@
 - **Regla/gate**: réplica: sub arriba (no pegado al cuello); datos sólo los dichos.
 - **Costo**: 12 s CPU.
 - **Diferencia con la ref**: tabla plana en vez de pegada a una laptop en perspectiva; 3×3 en vez de 4×4.
+
+## G12 (23-10) · fin de ORACIÓN + revisión del coordinador
+- Tabla SÓLO con las celdas usadas: 3 col x (encabezado + 1 fila), caja 806 x 288 px (<= 810 = 75 %), Poppins Medium 54 px («l» 40 px = piso de la casa), 2 renglones por celda, nada se sale; fondo blanco, texto neutro, 1 acento (celeste del sub). Celdas resumidas para que entren: «2 semanas / 1 mes / 3 meses» · «mejor descanso / menos molestia / menos zumbido». Sin «.» final en el sub. Llenado al ritmo de la voz igual. Script `g12_placas.py`.
+
+## G13 (23-10) · revisión del coordinador
+- Sub: ya no va a y≈160-310 sobre la lámpara. Lámpara medida en nuestro.mp4 (fija): bulbo x606-671 y155-242, soporte hasta x≈735 y≈300. Sub fijo en y=366 (texto y≈336-396): ≥ 36 px bajo el soporte y pegado al pelo (pelo mediana y=412). Sombreado oscuro suave bajo el sub (halo 0,9). Contraste medido sobre el render (blanco/celeste vs el fondo con su sombreado, p90 del fondo): peor cuadro 6,5 (mediana 10); antes ≈ 1,1-1,6.
+- Tabla: las 6 celdas con 2 renglones («2/semanas», «1/mes», «3/meses», «mejor/descanso», «menos/molestia», «menos/zumbido»), centradas horizontal y vertical en su celda; aire interno: ≥ 14 px a los lados (la palabra más ancha de cada columna) y ≥ 25 px arriba/abajo; ambas filas con el texto alineado igual. Columnas 282/254/255 = caja 791 × 336 px (≤ 810 = 75 %). Poppins Medium 54 («l» = 40 px), interletra −1,5 px para que entre. Fondo blanco, 1 acento, llenado al ritmo de la voz igual. Script `g13_placas.py`.

@@ -15,3 +15,9 @@
 
 ## G10 (23-10) · termina cuando termina de hablar
 - Duración: 3,00 s -> **3,28 s**; termina con «noche,» (coma + silencio 11,18-11,52). Script `_scripts/g10_x2.py` (copia del anterior, sin tocar el resto).
+
+## G12 (23-10) · fin de ORACIÓN + revisión del coordinador
+- Fin en ORACIÓN (Whisper medium sobre nuestro.mp4): termina en «...y 15 gotas a la noche debajo de la lengua» (12,88 de D). Antes en «a la noche». 3,28 -> 4,95 s; sub +«debajo / de la / lengua». Script `g12_x2.py`.
+
+## G13 (23-10) · revisión del coordinador
+- 1.er «15» movido a la derecha, de cx=830 a cx=895 (y=250 igual). Medido en el render: tinta de la cifra x821-970; bulbo de la lámpara hasta x≈671 (brillo > 235) y soporte hasta x≈735 → separación ≥ 86 px del soporte y ≈ 150 px del bulbo (antes 17 px); 110 px al borde derecho (≥ 30). El 2.º «15» y todo lo demás sin cambios. Script `g13_x2.py`.

@@ -1,5 +1,5 @@
 al analizar uso de subtitulos/texto de un video:
-curvas y tipos de apertura, todo tipo de tempos, uso del espacio, tipografías(análisis minucioso, sacar screenshot cerrado) y muy importante relación con el audio/guión.
+curvas y tipos de apertura, todo tipo de tempos, uso del espacio(tamaño, relación con el talking-head/persona), tipografías(análisis minucioso, sacar screenshot cerrado) y muy importante contexto con el audio/guión.
 
 quiero un artifact que me informe todo sobre lo que está sucediendo en Claude Code y el dispositivo.
 un dashboard en el que se debe el estado de cada uno de los videos las renovadas y los pasos que van por video, lo que les falta hacer. lo que yo tengo pendiente por GENERAR, lo que tengo pendiente por RESPONDER/ACLARAR/DECIDIR.
@@ -17,9 +17,9 @@ siempre pero siempre que te digo que hagas algo de una manera o cambies esta for
 
 los subtitulos nunca permanecen en un cambio de plano(se van con el plano. exacto debe ser o justo antes; nunca se pasa), excepto entre a-roll fullscreen y b-roll full-screen.
 
-en h50 h53 te olvidaste que en PIP, los subtitulos van JUSTO ENCIMA a la altura de la cabeza del a-roll(centrado en X, obvio).
+en h50 h53 te olvidaste que en PIP(no los corrijas), los subtitulos van JUSTO ENCIMA a la altura de la cabeza del a-roll(centrado en X, obvio).
 
-dame el pdf que habias hecho que explicaba el sistema completo. guárdalo en una carpeta de 'Edición Claude' junto con el pdf de hacer ugc ia fácil y el pdf de recursos.
+dame el pdf que habias hecho que explicaba el sistema completo. guárdalo en una carpeta de 'Edición Claude' junto con el pdf de hacer ugc ia fácil y el pdf de recursos. sino haz uno explicandolo cono a un nene de manera completa y detallada.
 
 -cuantos controles o protocolos haces al editar por video?
 En término de procesos/pasos, cuales tardan más en un video? dime uno a uno
@@ -31,4 +31,63 @@ En término de procesos/pasos, cuales tardan más en un video? dime uno a uno
 -antes que nada quisiera que este muy arraigado que cada vez que se necesite percepción de tiempo, verifiques el tiempo en relación al fecha, hora, minutos y segundos del dispositivo. también que se tenga percepción cuando un proceso tarda más de lo que debería. no sirve controles constantes porque relentizan todo el resto. estaría bueno, auditar los tiempos de los procesos, siempre teniendo en cuenta que algunas cosas pueden cambiar entonces esos tiempos no tienen que quedar inútiles o equivocados; pero recuerda que a veces esos tiempos están condicionados por otras cosas así que también tenlas en cuenta.
 
 INTERPRETA TODAS LAS NECESIDADES QUE DEBE CUMPLIR EL SISTEMA DE EDICIÓN AL EDITAR UN VIDEO. MIRA LOS CONTROLES, MIRA LAS ANOTACIONES, MIRA LOS ERRORES, MIRA LOS IMPREVISTOS, CONSULTAS QUE TE HE DADO, VIDEOS FINALES; y con todo eso debes MODIFICAR EL SISTEMA PARA QUE SEA ONESHOT(no errores, casi sin protocolos/verificaciones, no fricciones) Y VERSÁTIL SIN ERROR, que mate la mayor cantidad de pájaros de 1 un tiro por script/proceso. un 85% del tiempo que se tarda es por los controles/protocolos(me parece ABSURDO y un sistema descuidado). hazme las preguntas que quieras, la idea es crear este sistema oneshot. "C:\Users\user\Pictures\Screenshots\Captura de pantalla 2026-09-23 043606.png" esto es lo que me imagino que quiero pero probablemente hay tantos controles, imprevistos, etc, que si creo que se pueden hacer procesos más óptimos. todo esto en el PLAYGROUND(copia exacta de sistema actual). también, uno de los puntos de vista que te puede servir es ver desde el scope más broad.  el del resultado esperado, lo que no debe pasar, y optimizar esos sistemas. podemos descargar/instalar herramientas mientras que sean gratuitas sin limite, o sea local.
-Todavía no entiendo porque un clip recortado del a-roll se puede buguear si simplemente debe ser concatenar todos los clips recortados; o el problema es en el recorte.
+Todavía no entiendo porque un clip recortado del a-roll se puede vaguear si simplemente debe ser concatenar todos los clips recortados; o el problema es en el recorte.
+
+
+el b-roll que pusiste fue para ese tramo "en el oído en 30 dias", luego esta un tramo "con Mentra Labs" y otro "Quedate que te cuento más" (o son dos, no lo sé). la cuestión acá es que "Quedate que te cuento más" lo ideal es que se vea el a-roll por una o muchas reglas que tenemos de que es bueno que se vea la persona decirlo. pero te puedo ofrecer que además pongas un b-roll para el tramo "con MentraLabs" consecutivo del otro, y la aparición de la persona y su frase pega más fuerte.
+
+
+en cuerpo de H59 y los demás, 0:32 dijiste 'eso no' corte de tramo 'existe?'. este tipo de corte de tramo, no se ni como llamar a este tipo de palabra, pero solo aplica para textos eventuales. imagina que quieres clavar un texto eventual, que mejor que esa frase viene en subtitulo y luego presentas 'EXISTE' como texto eventual. no lo estoy diciendo que lo hagas ya, porque ya hiciste varias cosas en la misma oración y se iba a saturar muchísimo. sobre saturación o ritmo o recurrencia de recursos y demás, que reglas existen?
+mi pregunta es, los subtitulos si cambiaron de tramo, pero PIP no, ¿porqué?
+
+en la edición de renovadas te dije que máximo 2 cambios de formato por hook. bueno, este no incluye el pase de a-roll full screen a b-roll ful screen y viceversa; y para futuro que sea 1 solo cambio. el resto de la misma regla mantenlo si no hace fricción.
+
+BANCO B-ROLL : guardar también de acuerdo a prompt/bloque.
+
+
+HAY QUE ACLARAR INCONGRUENCIAS O CONFUSIONES  DE LOS RECURSOS DE EDICIÓN:
+CARTEL O TEXTO EN PANTALLA LE LLAMO YO A LO QUE ES ESE TEXTO QUE ES ESTÁTICO Y NO ES EXACTO AL AUDIO.
+TEXTO EVENTUAL SON LOS QUE CAMBIAN Y CAUSAN RUPTURAS EVENTUALES(es decir, por momentos) DEL ESTILO DE SUBTITULO(tipografía, apertura, tamaño, posición. no hablo de que se cumple cambio en todos).
+
+
+si CARTEL/TEXTO EN PANTALLA INICIAL pero no subtitulo aún, el texto debe tener una salida o esperar un tramo para que el subtitulo se incorpore.
+
+que indicaciones sobre textos tienes? alguna fricción?
+
+control de contraste en a-roll para subtitulos.
+
+
+me encantó C:\Users\user\Downloads\_PREVIEW\FOUNDER-H46-TRES-RAZONES-ad6.mp4
+
+
+
+
+quiero que hagas muestras imagen de los distintos formatos visuales en 9:16 , pero no con videos que hicimos sino como maquetas ejemplo, algo tipo maniquí/dibujado, también por ejemplo en pantalla dividida
+
+
+
+
+porque le erraste a cuando pusiste el cartel y terminó pisando el pelo asi que tuviste que rehacerlo?
+que diferencias hubo en el calculo a ponerlo, con la verificación? lo hiciste sobre el mismo frame o no?
+
+
+ANALIZA minuciosamente ESTOS VIDEOS y revisa: uso de subtitulos, TEXTOS EVENTUALES e INSERTS(incluye la relación con los espacios). también cual es el criterio de uso de edición
+
+analiza hyperframes exactamente como se relaciona con el espacio del encuadre, que interpreta, como, que ideas surgen a pos de cada info.
+
+porque decidiste poner el texto eventual de la placa difuminada negra en el piso(abajo)?
+
+
+
+Es tiempo de hacer todas las mediciones y registros (tiempos, pasos, cuando algo falla, lo que toca CLAUDE, lo que toca EL SISTEMA, que se puede FIXEAR, que se puede OPTIMIZAR, PROPUESTAS DE REDISEÑO DEL PROCESO DE EDITAR, QUE SE PUEDE DELEGAR A CLAUDE Y QUE NO, QUE MÁS EL SISTEMA PUEDE HACER) necesarios y que tuvimos alguna vez pendientes. adelante con h61 y si necesitas más algun otro. que no se escape NADA para poder auditar correctamente todo. hacer de todo los pasos GRAFOS https://github.com/Graphify-Labs/graphify. SUPER COMPLETO TIENE QUE SER.
+
+Objetivos: 1. ENTENDER EL SISTEMA COMPLETO Y CADA UNA DE SUS PARTES. 2. ENTENDER LOS PROCESOS ACTUALES VS LOS QUE NECESITAMOS. 3. MÁXIMA AUDITORÍA de TIEMPOS, ERRORES CONSTANTES, QUE SE PUEDE HACER MEJOR, QUE SE HACE MAL, QUE NO SE PUEDE HACER MEJOR DE LO QUE YA SE HACE, QUE NO NECESITAMOS, QUE SI NECESITAMOS, CALIDAD, CAPACIDAD RESOLUTIVA, SI ESTO YA FUNCIONA Y SE HACE PERFECTO ¿SE PUEDE HACER MÁS RAPIDO?, QUE PROCESOS SE PUEDEN COMPARTIR SIN RELENTIZAR NI EMPEORAR EL RESULTADO, Y TODO LO QUE SE DEBERÍA TENER EN CUENTA PARA LA REDUCCIÓN DE TIEMPOS, ESCALABILIDAD CREATIVA(RECURSOS DE EDICIÓN, FORMATOS VISUALES, ETC ETC ETC), REDUCCIÓN DE ERRORES, Y SUPER IMPORTANTE LA FACILIDAD RESOLUTIVA MÁXIMA. 4. TENER MUY EN CUENTA Y COMPRENDER EL DISPOSITIVO Y SU CAPACIDAD, PARA CUMPLIR LAS NECESIDADES QUE SE NECESITAN. 
+todo esto incluye lo que es analisis de videos también.
+
+algo más agregarías? tu dime como sería lo ideal planearlo.
+EL OBJETIVO DEL SISTEMA ES: VOLUMEN DE EDICIÓN DE PIEZAS DE CONTENIDO CREATIVAS, DIFERENTES, DE CALIDAD; maximizando VELOCIDAD e ir tanteando AHORRO DE TOKENS sin perder nada de lo mencionado antes.
+
+PUEDES USAR TODO EL CLAUDE QUE NECESITES PARA TENER UN ANCLA/REFERENCIA DE CALIDAD; AL IGUAL QUE LOS VIDEOS DE AQUI "C:\Users\user\Downloads\ASK CLAUDE"
+
+
+

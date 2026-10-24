@@ -10571,5 +10571,100 @@
   "tension": false,
   "ninguno": true,
   "elegidos": []
+ },
+ "2f85313430980c1cd209e787fe69f74e3639fe83": {
+  "tension": false,
+  "ninguno": false,
+  "elegidos": [
+   {
+    "id": 6,
+    "por_que": "Muestra directamente la acción de incomodidad/dolor en el oído, lo cual es la causa del problema que impide concentrarse. El efecto gráfico de brillo rojo refuerza la idea de una molestia o zumbido."
+   },
+   {
+    "id": 8,
+    "por_que": "Representa el problema (pitido/zumbido) de forma muy clara, con el hombre tocándose los oídos y rodeado de anillos de sonido, lo que ilustra la dificultad para concentrarse."
+   },
+   {
+    "id": 2,
+    "por_que": "Aunque es más abstracto, la superposición del cerebro con un gráfico en la cabeza sugiere la interferencia mental o la dificultad para enfocar la concentración, ligándolo al tema del oído/nervio."
+   }
+  ]
+ },
+ "fe90dc36764c364a6dc13feb4215f237f36ae30d": {
+  "tension": false,
+  "ninguno": false,
+  "elegidos": [
+   {
+    "id": 4,
+    "por_que": "Muestra claramente el síntoma (dolor de cabeza intenso, cerebro rojo, onda de sonido) en un estado de malestar, lo que representa el 'vivir así' antes del alivio."
+   },
+   {
+    "id": 10,
+    "por_que": "Representa el síntoma (dolor intenso, brillo rojo en el oído) en un contexto de tensión/malestar, cumpliendo con la necesidad de mostrar el problema sin resolver."
+   },
+   {
+    "id": 6,
+    "por_que": "Aunque es 3D, muestra la transformación de una onda roja (síntoma/tensión) a destellos blancos y flores (alivio/progreso), capturando la esencia del cambio."
+   }
+  ]
+ },
+ "8c52db24c2bfc89be1c58e80ffd959a9fb0f1fbf": {
+  "tension": false,
+  "ninguno": false,
+  "elegidos": [
+   {
+    "id": 6,
+    "por_que": "La frase \"relief calm sound waves fading ear golden\" sugiere una sensación de alivio y calma asociada a ondas sonoras que se desvanecen, con un toque dorado. El clip 6, con \"Ondas de energía doradas y rojas emanan de un oído estilizado en un fondo abstracto\", captura perfectamente la naturaleza de las ondas sonoras y el elemento 'golden' (dorado) en un contexto de alivio/calma, sin mostrar personas."
+   },
+   {
+    "id": 4,
+    "por_que": "Este clip muestra una representación visual de ondas sonoras pulsando y expandiéndose en un fondo oscuro. Esto se alinea directamente con la parte \"sound waves fading\" de la frase, representando la acción de las ondas sonoras de manera abstracta y limpia."
+   },
+   {
+    "id": 1,
+    "por_que": "Muestra una onda sonora brillante viajando a través del oído. Esto es muy literal con \"sound waves fading ear\", representando el proceso auditivo de forma clara y esquemática."
+   }
+  ]
+ },
+ "009ebbfa3a34a0f6c01abc66224a6af914526db1": {
+  "tension": false,
+  "ninguno": false,
+  "elegidos": [
+   {
+    "id": 1,
+    "por_que": "Muestra a una persona concentrada trabajando en una laptop en un ambiente de oficina, lo cual es la acción principal de la frase. Aunque no muestra el 'zumbido', captura la acción de 'trabajando concentrada en laptop en escritorio de oficina'."
+   },
+   {
+    "id": 3,
+    "por_que": "Muestra a un hombre trabajando en su laptop en un ambiente que puede interpretarse como de oficina o trabajo (aunque sea doméstico). Captura la acción central de concentración en la laptop."
+   },
+   {
+    "id": 8,
+    "por_que": "Muestra a un adulto mayor concentrado usando una laptop en un escritorio, cumpliendo con la acción de 'persona trabajando concentrada en laptop en escritorio de oficina'."
+   }
+  ]
+ },
+ "831d496e6af06c8ee1fffaa06f3533907d367fd4": {
+  "tension": true,
+  "ninguno": false,
+  "elegidos": [
+   {
+    "id": 2,
+    "por_que": "Aunque no muestra el amanecer o la luz, la acción de una mano tocando la oreja en una cama evoca inmediatamente la sensación de insomnio, preocupación o algo que está 'apagado' o ausente, alineándose con la atmósfera melancólica de 'cama vacía sin persona' y la quietud del amanecer."
+   },
+   {
+    "id": 5,
+    "por_que": "Muestra a una mujer mayor en un dormitorio, sentada en el borde de la cama, y la acción de presionarse el oído sugiere incomodidad, preocupación o quizás el intento de escuchar algo en la quietud de la mañana, capturando el tono introspectivo de la frase."
+   },
+   {
+    "id": 7,
+    "por_que": "Muestra a un hombre buscando desesperadamente algo en un cajón de una cómoda en un dormitorio. Esto captura la sensación de búsqueda o vacío ('cama vacía') y la atmósfera de la mañana, aunque la acción es de búsqueda activa en lugar de quietud."
+   }
+  ]
+ },
+ "e532570768bd01b79c68952c9addc3e3093c916a": {
+  "tension": false,
+  "ninguno": true,
+  "elegidos": []
  }
 }

@@ -16,3 +16,10 @@
 ## G10 (23-10) · termina cuando termina de hablar
 - Duración: 3,00 s -> **3,40 s**; termina con «mirando» (silencio 4,20-4,32). Script `_scripts/g10_v08b.py` (copia del anterior, sin tocar el resto).
 - CIFRAS rehechas: cap 27,5 % del alto (521 px, ref 340/1280 = 26,6 %), APRETADAS (huecos 93/61 px = 0,18/0,12 cap, ref 60/40 px de 340), centros a 0,59 cap, DETRÁS de la cabeza (visible «1» 100 %, «2» 47 %, «3» 92 %; ref «2» ≈60-65 %: nuestra cabeza es más alta y ancha). Se quita el tope «hueco sobre el pelo». Eventual «LA TELE PRENDIDA» pasa delante de la persona sobre el torso (y 1250).
+
+## G12 (23-10) · fin de ORACIÓN + revisión del coordinador
+- Fin en ORACIÓN (Whisper medium sobre nuestro.mp4): termina en «...el pitido en el oído». 3,40 -> 7,20 s; las cifras + el eventual viven ~3 s y salen SECOS en 4,40; sub karaoke extendido. Script `g12_v08b.py`.
+
+## G13 (23-10) · revisión del coordinador
+- Cifras enteras: cuerpo achicado de 528 a 377 px de cap (19,6 % del alto) para cumplir las dos reglas a la vez (≥ 24 px al techo y cabeza tapando ≤ 1/3 de abajo): base = pelo (285) + cap/3 (125) = 410; tope de la cifra = 33 px al techo. Cabeza tapa 125 px de 377 = 33 % de la altura (visible medio por cifra 0,99 / 0,57 / 0,87: el «2» pierde más área porque su base es ancha y el pelo ocupa el centro). Tinta 1: x256-377, 2: x445-632, 3: x675-842.
+- Contraste: verde (31,64,50) → (8,26,17) «casi negro». WCAG medido sobre el fondo real (madera, píxel a píxel bajo la tinta visible): p10 ≥ 4,88, mediana ≥ 5,91 (antes 3,1 / 4,1). Sólo el 1 % más brillante (el foco de la lámpara bajo el «1») baja a 1,9. Script `g13_v08b.py`.

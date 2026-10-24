@@ -17,3 +17,6 @@
 ## G10 (23-10) · termina cuando termina de hablar
 - Duración: 3,60 s -> **4,48 s**; termina con «prendida» (silencio 5,46-5,60). Script `_scripts/g10_v01d.py` (copia del anterior, sin tocar el resto).
 - CAPA NUEVA círculo rojo a mano alzada: ref v01 empieza 3,40 (trazo corto arriba a la derecha), se DIBUJA en 0,60 s por escalones de 0,1 s (la ref actualiza a 10 fps), sentido ANTIHORARIO (arriba hacia la izquierda, baja por la izquierda, cierra por abajo hacia la derecha), solape final de ≈37 px (óvalo abierto, espiral hacia afuera), se queda 0,57 s y sale SECO en 4,60. Bbox 172x53 px (720) = óvalo 3,2:1, color RGB(220,14,19), trazo ≈4 px (≈6 a 1080). Nuestro: alrededor de «la estás mirando» (placa fila 1), empieza 3,35 (con «la»), 0,60 s, sale 4,58; rojo (220,14,19), 5-7 px, DETRÁS de las manos (va sobre la placa).
+
+## G12 (23-10) · fin de ORACIÓN + revisión del coordinador
+- Fin en ORACIÓN (Whisper medium sobre nuestro.mp4): termina en «...el pitido en el oído». 4,48 -> 7,00 s; la placa sale SECA a los 2,9 s de vida (como la ref: 2,10-5,0), el sub sigue. Script `g12_v01d.py`.

@@ -14,3 +14,6 @@
 - **Regla/gate**: réplica, no casa: íconos a color (varios acentos) y sub sin la posición estándar. Sólo «oído» sale del guión; gota y luna son ilustrativos.
 - **Costo**: 7 s CPU.
 - **Diferencia con la ref**: íconos propios en vez de emojis; sin viñeta oscura ni zoom del a-roll.
+
+## G12 (23-10) · fin de ORACIÓN + revisión del coordinador
+- Sub «oído» sin coma. Script `g12_g3.py CHIPS`.
