@@ -144,6 +144,10 @@ class Bloque:
         return res
 
     def es_rojo(self):
+        # 24-10 (X12): «NO APLICA» (p. ej. cortes_al_compas sin música) y el AVISO de cortes_al_compas (decisión 27-09) no son rojo:
+        # antes un «!!» de ese log hacía culpable a un gate que el cierre da por verde/aceptado.
+        if "Traceback" not in self.texto and (self.label == "cortes_al_compas" or re.search(r"\bNO APLICA\b", self.texto)):
+            return False
         return bool(FALLA.search(self.texto))
 
 

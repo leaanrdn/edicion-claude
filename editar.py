@@ -239,6 +239,19 @@ def volcar_gates(tanda, pieza, etapa, rc, dry):
         pass
 
 
+AVISO_RC = {"cortes_al_compas.py": 3}   # 24-10 (X12): rc de AVISO (no falla) por script; todo otro rc ≠ 0 sigue siendo rojo
+
+
+def correr_gate(argv, dry, cwd=None):
+    """`correr` para los pasos de varios controles: un rc de AVISO propio del script (cortes_al_compas «rojo» = decisión 27-09,
+    nunca cuenta) se imprime y vale 0; cualquier otro rc ≠ 0 sigue siendo rojo."""
+    rc = correr(argv, dry, cwd)
+    if rc and any(AVISO_RC.get(Path(str(a)).name) == rc for a in argv[:3]):
+        print(f"   ~~ AVISO (rc={rc}, no es falla): {Path(str(argv[1])).name}")
+        return 0
+    return rc
+
+
 def correr(argv, dry, cwd=None):
     """Devuelve el exit code. Imprime SIEMPRE el comando: nada corre a escondidas."""
     print(f"   $ {linea(argv)}")
@@ -1499,7 +1512,7 @@ def main(argv):
             rc = 0
             t_paso = time.time()
             for c in cs:
-                rc = correr(c, dry) or rc
+                rc = correr_gate(c, dry) or rc
                 if rc and p == "subs":   # (28-09) el gate ugc-dinámico va ANTES de subs.py: en rojo no se quema
                     break
             if rc == 0:
