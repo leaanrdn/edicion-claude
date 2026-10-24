@@ -1,0 +1,75 @@
+{
+ "_fuente": {
+  "regla": "Leandro 24-10 (aprobó «(1) SÍ: B1 + B2 + B3 mínima + B5» y «(2) a = MARGEN»); pedido 24-10 14:10: las decisiones sobre recursos visuales NO quedan cerradas en el código. Origen: analisis/MAPA-PASOS-FUERA-DE-RUTA-2026-10-24.md § B. Lo que está acá es la última decisión de Leandro y es el default.",
+  "asentado_en": "reglas/SUBS-CARTELES-OVERLAYS.md § Cartel vs texto eventual (margen); orden recuadros → oído → tono: el tono va último porque su sello `salida` en _sonido_broll.json depende del mp4 final (hook_mas_cuerpo.sfx_propios)",
+  "fecha": "2026-10-24",
+  "lee": ["scripts/componer/post_fx.py", "scripts/verificar/presencia_capas.py", "editar.py (MARGEN_OCULTAR_SUB)"],
+  "nota_gates": "los gates NO declarables no se saltean por pieza: este archivo fija umbrales globales, no excepciones"
+ },
+ "ocultar_sub_margen": {"antes_s": 0.07, "despues_s": 0.05, "_regla": "ventana de ocultar_sub de un cartel = [desde - antes, hasta + despues] (24-10, H63-V2 ad1)"},
+ "post_fx": {
+  "clave_edicion_json": "post_fx",
+  "base": "_pre_post.mp4",
+  "sidecar": "_post_fx.json",
+  "orden": ["insert_recuadro", "insert_oido", "tinnitus"],
+  "pasos": {
+   "insert_recuadro": {
+    "modo": "cmd",
+    "script": "scripts/componer/insert_recuadro.py",
+    "args": [
+     {"param": "imagen", "tipo": "imagen", "requerido": true, "posicional": true},
+     {"flag": "--video", "valor": "@src"},
+     {"flag": "--out-video", "valor": "@dst"},
+     {"flag": "--desde", "param": "desde", "tipo": "num", "requerido": true},
+     {"flag": "--hasta", "param": "hasta", "tipo": "num", "requerido": true},
+     {"flag": "--ancho-pct", "param": "ancho_pct", "tipo": "num", "default": 38},
+     {"param": "y", "tipo": "y", "default": "auto", "si_numero": "--y", "si_texto": "--pegado"},
+     {"flag": "--fade", "param": "fade", "tipo": "num", "default": 0.0},
+     {"flag": "--in", "param": "in", "tipo": "num", "opcional": true},
+     {"flag": "--con-borde", "param": "borde", "tipo": "bool"},
+     {"flag": "--out-png", "valor": "@edit/_post_fx_ins{k}.png"},
+     {"flag": "--info-json", "valor": "@edit/_post_fx_ins{k}.json"}
+    ],
+    "ventana": ["desde", "hasta"],
+    "identidad": ["desde", "hasta"],
+    "presencia": {"tipo": "video"},
+    "etiqueta": "recuadro"
+   },
+   "insert_oido": {
+    "modo": "json_pisado",
+    "script": "scripts/componer/insert_oido.py",
+    "json_base": "edit/_insert_oido.json",
+    "pisa": ["imagen", "desde", "hasta", "ancho_pct", "y", "borde", "fade", "pegado"],
+    "args": ["@tanda", "@folder", "--video", "@src", "--out", "@dst", "--json", "@json"],
+    "requiere_json_o": ["imagen", "desde", "hasta"],
+    "ventana": ["desde", "hasta"],
+    "ventana_fallback_json": "edit/_insert_oido.json",
+    "identidad": [],
+    "presencia": {"tipo": "video"},
+    "etiqueta": "insert del oído"
+   },
+   "tinnitus": {
+    "modo": "inplace",
+    "script": "scripts/componer/tinnitus_en_clip.py",
+    "args": ["@pieza_dir", "@dst", {"param": "t0", "tipo": "num", "requerido": true}, {"param": "t1", "tipo": "num", "requerido": true},
+             {"flag": "--db", "param": "db", "tipo": "num", "default": 18}],
+    "sello_sonido": "edit/_sonido_broll.json",
+    "ventana": ["t0", "t1"],
+    "identidad": ["t0", "t1"],
+    "presencia": {"tipo": "audio_linea"},
+    "etiqueta": "tono"
+   }
+  }
+ },
+ "presencia_capas": {
+  "umbral_px_gris": 30,
+  "frac_insert_min": 0.010,
+  "cuadros_por_ventana": [0.25, 0.5, 0.75],
+  "db_tono_min": 8.0,
+  "banda_linea_hz": [3900, 4100],
+  "banda_ref_hz": [3500, 4500],
+  "zoom_delta_min": 1.0,
+  "zoom_veces_ruido": 2.5,
+  "_medido_H63V2": "recuadros/insert reales 2,2-7,1 % (control 0,0 %); tono real +13..+28 dB (control +0,0 dB); zoom real |Δ| 23-33 (ruido 0,2-0,4)"
+ }
+}

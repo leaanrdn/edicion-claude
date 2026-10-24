@@ -12,6 +12,30 @@ from pathlib import Path
 DL = Path("C:/Users/user/Downloads")
 
 
+def ya_hablo(transcript, prompt):
+    """19-10 y 24-10 (×3: «H63-V2 · chat 2» → «REFORMAS · chat 1», «H63-V2 · chat 1» → «chat 4», «chat 3» → «chat 5»): cada
+    mensaje que citaba la cola RE-nombraba la sesión. Sólo se nombra en el 1.er mensaje: si la transcripción ya tiene un
+    mensaje de Leandro distinto de éste, no se toca. (Bloques que empiezan con «<» = del sistema, no cuentan.)"""
+    if not transcript:
+        return False
+    actual = prompt.strip()
+    try:
+        with open(transcript, encoding="utf-8", errors="replace") as fh:
+            for linea in fh:
+                if '"user"' not in linea:
+                    continue
+                d = json.loads(linea)
+                if d.get("type") != "user" or d.get("isMeta"):
+                    continue
+                c = (d.get("message") or {}).get("content")
+                textos = [c] if isinstance(c, str) else [b.get("text") or "" for b in (c or []) if isinstance(b, dict) and b.get("type") == "text"]
+                if any(t.strip() and not t.lstrip().startswith("<") and t.strip() != actual for t in textos):
+                    return True
+    except Exception:
+        return False
+    return False
+
+
 def main():
     try:
         datos = json.loads(sys.stdin.buffer.read().decode("utf-8", "replace") or "{}")
@@ -19,7 +43,7 @@ def main():
         return
     prompt = datos.get("prompt") or ""
     m = re.search(r"([^\s`\"'«»]*_SIGUIENTE-SESION\.md)", prompt)
-    if not m:
+    if not m or ya_hablo(datos.get("transcript_path"), prompt):
         return
     rel = m.group(1).replace("\\", "/")
     cands = [Path(rel)]

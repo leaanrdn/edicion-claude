@@ -456,7 +456,7 @@ def sec_probe(P, rel, lufs=False):
     if f is None:
         return [f"!! no encuentro «{rel}» en {P.p}/, {P.p}/edit/, la tanda ni FINAL CLAUDE"]
     try:
-        r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration,size,bit_rate:stream=codec_type,codec_name,width,height,r_frame_rate,nb_frames,sample_rate,channels",
+        r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration,size,bit_rate:stream=codec_type,codec_name,width,height,r_frame_rate,nb_frames,sample_rate,channels:stream_tags=encoder",
                             "-of", "json", str(f)], capture_output=True, text=True, timeout=30)
         d = json.loads(r.stdout)
     except Exception as e:  # noqa: BLE001
@@ -470,7 +470,10 @@ def sec_probe(P, rel, lufs=False):
                 fps = round(int(a) / max(int(b), 1), 3)
             except Exception:  # noqa: BLE001
                 fps = "?"
-            o.append(f"video {s.get('codec_name')} {s.get('width')}x{s.get('height')} {fps} fps · {s.get('nb_frames', '?')} cuadros")
+            # 24-10 (E): qué codificador lo escribió (h264_nvenc / libx264): la cola y el código decían cosas distintas
+            enc = (s.get("tags") or {}).get("encoder", "")
+            o.append(f"video {s.get('codec_name')} {s.get('width')}x{s.get('height')} {fps} fps · {s.get('nb_frames', '?')} cuadros"
+                     + (f" · codificador {enc}" if enc else ""))
         elif s.get("codec_type") == "audio":
             o.append(f"audio {s.get('codec_name')} {s.get('sample_rate')} Hz · {s.get('channels')} canales")
     if lufs:

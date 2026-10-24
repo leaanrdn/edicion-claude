@@ -474,14 +474,9 @@ def main():
             proy = tn.dl_dir(a.args[0]).resolve()
         ad = a.args[1]
         # (07-10) el entregable se llama por "pieza" de _edicion.json si está (p. ej. "ad3-single"), como en editar.py
-        _ent = None
-        try:
-            _c = json.loads((proy / "_edicion.json").read_text(encoding="utf-8")).get(ad, {})
-            _pz = _c.get("pieza") or ad
-            _ent = _c.get("entrega")      # 23-10: carpeta «entrega» propia de la pieza
-        except Exception:
-            _pz = ad
-        video = (Path(_ent) if _ent else DL / "FINAL CLAUDE") / f"{proy.name}-{_pz}.mp4"
+        # 24-10 (X10): un solo resolvedor — `_ruta.entregable_proy` -> `editar.entregable` (sabe de «entrega» y del PROVISORIO de réplica)
+        from _ruta import entregable_proy as _entregable_proy
+        video = _entregable_proy(proy, ad)
         e = proy / ad / "edit"
         if a.base is None and (e / "av_nosubs.mp4").exists():
             a.base = str(e / "av_nosubs.mp4")

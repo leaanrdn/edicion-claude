@@ -11,7 +11,7 @@ REGLAS QUE MIDE (vigentes 22-10; SUBTÍTULO = lo que se dice · CARTEL = fijo, e
      Con espacios y signos; la tilde no suma una letra.
   2. ≤ 3 renglones.
   3. SIN fondo: el renglón más largo mide el 75 % del ancho (810 px de 1080) ± 2 % (788-832 px). CON fondo: la CAJA entera
-     al 75 % ± 2 %. En TINTA REAL: diferencia de cuadros `edit/final_txt.mp4` − `edit/final.mp4`. Excepción «tope»: si la
+     al 75 % ± 2 %. (24-10, §15c: con UN SOLO renglón se acepta hasta 94 %; 2-3 renglones, 75 %.) En TINTA REAL: diferencia de cuadros `edit/final_txt.mp4` − `edit/final.mp4`. Excepción «tope»: si la
      mayúscula ya está en el tope de 140 px (palabra corta) puede quedar más angosto → no es rojo. Mayúscula > 140 px = rojo.
   5. Cards (T8): letra ≥ 45 px sólo si cards.json trae el tamaño; las capturas reales se avisan «sin medir».
   4. Tamaño ≥ mínimo por tipografía (`scripts/comun/minimo_tipografia.py`, nivel «piso»: alto de «l» ≥ minimo_px).
@@ -54,7 +54,19 @@ sys.path.insert(0, str(EDIC / "scripts" / "comun"))
 DL = Path.home() / "Downloads"
 W, H = 1080, 1920
 MAX_CAR, MAX_ORA, MAX_REN = 15, 22, 3     # T2 22-10 noche: renglón todo MAYÚSCULA <= 15 · renglón en oración <= 22 · <= 3 renglones
-PCT, TOL_PCT = 75.0, 2.0
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from comun import decisiones as _D  # noqa: E402  (scripts/comun/decisiones/cartel_ancho.json; 24-10 §15c)
+PCT, TOL_PCT = _D.valor("cartel_ancho", "pct_default"), _D.valor("cartel_ancho", "tolerancia_pct")
+PCT_1R_MAX = _D.valor("cartel_ancho", "pct_max_un_renglon")   # UN solo renglón puede llegar hasta acá (2-3 renglones: PCT ± TOL)
+
+
+def rango_ancho(renglones):
+    """-> (lo, hi) del % de ancho permitido. 1 renglón: de 75-TOL hasta 94 %; 2-3 renglones (o sin medir): 75 % ± TOL."""
+    lo, hi = PCT - TOL_PCT, PCT + TOL_PCT
+    if renglones == _D.valor("cartel_ancho", "renglones_un_renglon"):
+        hi = PCT_1R_MAX
+    return lo, hi
+
 PCT_COMPACTA, TOL_COMPACTA = 56.0, 3.0      # CON FONDO, variante «compacta» (H59 ad5): % de la LETRA, no de la caja
 CAP_TOPE = 140                             # T2: tope de alto de mayúscula (era 200); más angosto que 75 % POR el tope = OK
 LETRA_CARD_MIN = 45                        # T8: letra de una card >= 45 px (sólo si cards.json la trae)
@@ -475,7 +487,7 @@ def medir_pieza(tdir, pieza, video=True, cuadros=4):
                     quien = "la CAJA"
                 r["ancho_px"], r["ancho_pct"] = w, round(100.0 * w / W, 1)
                 tope = bool(r["cap_px"] and r["cap_px"] >= CAP_TOPE * 0.97)
-                lo, hi = PCT - TOL_PCT, PCT + TOL_PCT
+                lo, hi = rango_ancho(r.get("renglones"))
                 # (22-10 noche, Leandro, punto 10) CON FONDO hay 2 variantes, sin fija: la CAJA al 75 % o la «COMPACTA» de
                 # H59 ad5 (letra del renglón más largo ≈56 % del ancho, mayúscula ≈58 px); se elige por el espacio.
                 letra_pct = None
@@ -485,7 +497,8 @@ def medir_pieza(tdir, pieza, video=True, cuadros=4):
                     r["info"].append(f"variante COMPACTA (letra {letra_pct} % del ancho, caja {r['ancho_pct']} %)")
                     r["compacta"] = True
                 elif r["ancho_pct"] > hi:
-                    r["rojos"].append(f"{quien} mide {r['ancho_pct']} % del ancho: la regla es {PCT:g} % (±{TOL_PCT:g})")
+                    r["rojos"].append(f"{quien} mide {r['ancho_pct']} % del ancho: la regla es {PCT:g} % (±{TOL_PCT:g})"
+                                      + (f"; con 1 solo renglón hasta {PCT_1R_MAX:g} %" if r.get("renglones") == 1 else f" (hasta {PCT_1R_MAX:g} % sólo con 1 renglón)"))
                 elif r["ancho_pct"] < lo:
                     if tope:
                         r["info"].append(f"tope: la mayúscula ya está en el tope de {CAP_TOPE} px (palabra corta), puede quedar más angosto")

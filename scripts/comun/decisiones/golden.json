@@ -1,0 +1,16 @@
+{
+  "_fuente": "Auditoría 24-10 (BACKLOG N13); CALIBRADO 24-10 con pares reales (AUDITORIA…/datos/D2/_INFORME-D2.md § Calibración): re-encode libx264 crf 18 y h264_nvenc cq 19 dan SSIM mín. ≥0,9966 y audio −30,6 dB; audio roto −11,7 dB; otro video SSIM 0,16; G2: completo re-encodeado 0,994; E: NVENC vs libx264 0,993. Cortes: umbrales 10-40 detectan los mismos cortes en todos los pares",
+  "_fecha": "2026-10-24",
+  "_decide": "Leandro/coordinador: son DATOS, se cambian aquí, no en golden_comparar.py",
+  "_falta": "un par con un cambio local CHICO (p. ej. un cartel) para confirmar que 0,98 lo detecta",
+  "t1_corte_tolerancia_cuadros": 1,
+  "t1_corte_umbral_dif": 20.0,
+  "t1_corte_umbral_nota": "dif media absoluta de luma (0-255) entre cuadros consecutivos reducidos a 54x96 para contar un corte",
+  "t2_ssim_min": 0.98,
+  "t2_tramo_s": 1.0,
+  "t2_ssim_nota": "SSIM de luma 270x480 por tramo; un re-encode limpio da ≥0.993 (medido 24-10), un tramo cambiado cae a <0.6",
+  "t2_audio_dif_db_max": -25.0,
+  "t2_audio_nota": "20*log10(RMS(a-b)/RMS(a)) por tramo de t2_tramo_s; menor = más parecido; el peor tramo se informa",
+  "t2_largo_audio_tol_ms": 40,
+  "t2_largo_video_tol_cuadros": 0
+}

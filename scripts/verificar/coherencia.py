@@ -48,7 +48,7 @@ for _p in (str(AQUI), str(EDIC)):
         sys.path.insert(0, _p)
 
 import subs_vs_guion as SVG  # noqa: E402  (pelar, palabras, bloques_md, guion_de_pieza, spec_rellenos)
-from _ruta import edit as _edit, entregable as _entregable, tanda as _tanda  # noqa: E402
+from _ruta import edit as _edit, entregable as _entregable, tanda as _tanda, entregable_proy as _entregable_proy  # noqa: E402
 
 sys.stdout.reconfigure(encoding="utf-8")
 
@@ -290,14 +290,42 @@ def soltar_gpu():
     gpu_lock.soltar_whisper()
 
 
+CACHE_VER = "o2-1"      # sube si cambia cómo se transcribe (modelo, 2.º pase): invalida la caché por audio
+_HASH = {}              # ruta → hash del audio (una vez por corrida)
+
+
+def hash_audio(src):
+    """24-10 (O2): sha256 de los PAQUETES de la 1.ª pista de audio, sin decodificar (≈0,1-0,3 s). Un re-quemado de subs/cartel/fx
+    o un re-build que no toca la voz deja los paquetes idénticos (el AAC de ffmpeg es determinista, medido) → misma transcripción.
+    La caché vieja (ruta + tamaño + fecha) re-transcribía: 172 de 275 transcripciones del 22 al 24-10 eran repetidas. None si falla."""
+    try:
+        r = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", str(src), "-map", "0:a:0", "-c", "copy", "-f", "hash",
+                            "-hash", "sha256", "-"], capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=120)
+        h = r.stdout.strip().rsplit("=", 1)[-1]
+        return h if r.returncode == 0 and re.fullmatch(r"[0-9a-f]{64}", h) else None
+    except Exception:
+        return None
+
+
+def _hash(src):
+    k = str(src)
+    if k not in _HASH:
+        _HASH[k] = hash_audio(src)
+    return _HASH[k]
+
+
 def transcribir_entregable(src):
-    st = Path(src).stat()
-    clave = hashlib.md5(f"{Path(src).resolve()}|{st.st_size}|{st.st_mtime:.0f}".encode()).hexdigest()[:16]
     CACHE.mkdir(exist_ok=True)
-    cf = CACHE / f"{Path(src).stem[:40]}-{clave}.json"
+    ha = _hash(src)
+    if ha:
+        cf = CACHE / f"audio-{hashlib.md5(f'{ha}|{CACHE_VER}'.encode()).hexdigest()[:20]}.json"
+    else:
+        st = Path(src).stat()
+        clave = hashlib.md5(f"{Path(src).resolve()}|{st.st_size}|{st.st_mtime:.0f}".encode()).hexdigest()[:16]
+        cf = CACHE / f"{Path(src).stem[:40]}-{clave}.json"
     if cf.exists():
         d = json.loads(cf.read_text(encoding="utf-8"))
-        return d["words"], d["dur"], "caché"
+        return d["words"], d["dur"], "caché" + (" (mismo audio)" if ha else "")
     import transcribir as TR
     m, dev = modelo()
     wav = a_wav(src)
@@ -316,7 +344,12 @@ def transcribir_entregable(src):
     finally:
         os.unlink(wav)
     words = [{"text": w["text"], "start": w["start"], "end": w["end"]} for w in words]
-    cf.write_text(json.dumps({"src": str(src), "dur": dur, "words": words}, ensure_ascii=False), encoding="utf-8")
+    _tmp = cf.with_suffix(f".{os.getpid()}.tmp")       # dos cierres con el mismo audio: escritura atómica
+    try:
+        _tmp.write_text(json.dumps({"src": str(src), "dur": dur, "words": words, "audio": ha}, ensure_ascii=False), encoding="utf-8")
+        os.replace(_tmp, cf)
+    except OSError:       # Windows: un lector con el archivo abierto hace fallar el replace; la caché es optativa
+        _tmp.unlink(missing_ok=True)
     return words, dur, how
 
 
@@ -399,18 +432,31 @@ def dicho_aislado(src, ini, fin, buscadas):
     """Re-transcribe [ini-0,25, fin+0,25] AISLADO; ¿aparecen ≥ 70 % de las palabras buscadas?"""
     if fin - ini < 0.12:
         return False                                          # no hay lugar en el audio para esas palabras
-    m, dev = modelo()
-    wav = a_wav(src, ini - 0.25, fin + 0.25)
-    try:
+    # 24-10 (O2): la misma ventana del mismo audio se re-transcribía en cada re-cierre (cargando Whisper y pidiendo el turno)
+    ha = _hash(src)
+    cf = CACHE / f"ventana-{hashlib.md5(f'{ha}|{ini:.3f}|{fin:.3f}|{CACHE_VER}'.encode()).hexdigest()[:20]}.json" if ha else None
+    if cf and cf.exists():
+        texto = json.loads(cf.read_text(encoding="utf-8"))["text"]
+    else:
+        m, dev = modelo()
+        wav = a_wav(src, ini - 0.25, fin + 0.25)
         try:
-            r = m.transcribe(wav, language="es", fp16=False, condition_on_previous_text=False)
-        except RuntimeError:
-            if dev != "cuda":
-                raise
-            r = a_cpu().transcribe(wav, language="es", fp16=False, condition_on_previous_text=False)
-    finally:
-        os.unlink(wav)
-    oidas = norm_tokens(r.get("text", ""))
+            try:
+                r = m.transcribe(wav, language="es", fp16=False, condition_on_previous_text=False)
+            except RuntimeError:
+                if dev != "cuda":
+                    raise
+                r = a_cpu().transcribe(wav, language="es", fp16=False, condition_on_previous_text=False)
+        finally:
+            os.unlink(wav)
+        texto = r.get("text", "")
+        if cf:
+            try:
+                CACHE.mkdir(exist_ok=True)
+                cf.write_text(json.dumps({"text": texto}, ensure_ascii=False), encoding="utf-8")
+            except OSError:
+                pass
+    oidas = norm_tokens(texto)
     if not buscadas:
         return True
     hit = sum(1 for b in buscadas if any(parecido(b, o) >= PAREJA for o in oidas))
@@ -429,9 +475,12 @@ def revisar(T, p, video=None):
         return 2, [f"coherencia NO APLICA {T} {p}: pieza `sin_voz`"], {}
     # (07-10) el nombre del entregable sale de "pieza" (lo que usa editar.py, p. ej. "ad3-single"); "nombre" = alias viejo
     nom = c.get("pieza") or c.get("nombre")
-    src = Path(video) if video else _entregable(Path(T).name, p, nom and f"{Path(T).name}-{nom}")
-    if not video and c.get("entrega"):      # 23-10: carpeta «entrega» propia de la pieza (como editar.entregable)
-        src = Path(c["entrega"]) / f"{Path(T).name}-{nom or p}.mp4"
+    # 24-10 (X10): un solo resolvedor, `editar.entregable` (vía _ruta.entregable_proy; sabe de «entrega» y del PROVISORIO de réplica).
+    # Si ése no existe y el alias viejo «nombre» sí, se usa el viejo.
+    src = Path(video) if video else _entregable_proy(Tdir, p)
+    if not video and not src.exists() and nom and not c.get("pieza"):
+        _viejo = _entregable(Path(T).name, p, f"{Path(T).name}-{nom}")
+        src = _viejo if _viejo.exists() else src
     if not src.exists():
         return 1, [f"⚠ no existe el entregable {src}"], {}
     cands = []

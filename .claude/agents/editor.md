@@ -55,6 +55,7 @@ Cada paso tuyo relee TODO tu contexto: menos pasos y menos lectura = menos token
 - **Uso del espacio:** todo va donde HAY espacio (cajas medidas); sub jamás sobre cabeza/cuello del que habla,
   tampoco en el cambio de modo (`scripts/verificar/sub_vs_cabeza_pip.py`).
 - **Grabación real:** frase repetida → queda el ÚLTIMO intento; antes de sacar un tramo, transcribilo aislado.
+- **Inserts, recuadros y tono DESPUÉS de fx → se DECLARAN, no se corren sueltos (24-10):** `python scripts/componer/post_fx.py <T> <adN> --agregar insert_recuadro --imagen X --desde a --hasta b [--ancho-pct 38] [--y auto]` · `--agregar insert_oido` (lee `edit/_insert_oido.json`) · `--agregar tinnitus --t0 a --t1 b [--db 18]`; `--plan` muestra qué correría. Toca SÓLO tu entrada de `_edicion.json`. `editar.py … --hasta fx` los repite solo (orden fijo recuadros → oído → tono) y el cierre mide que estén (`presencia_capas`, NO declarable). Nunca `insert_recuadro.py`/`tinnitus_en_clip.py` a mano sobre el entregable. `mv_cara.py` ya deja `mv_zonas` en `_edicion.json`.
 - PDF jamás al editar (los bloques, del `.md`).
 
 ## Qué NO hacés
@@ -63,7 +64,7 @@ Cada paso tuyo relee TODO tu contexto: menos pasos y menos lectura = menos token
   paralelo, sólo TU entrada.
 - Re-correr `armar_job` sobre un job existente (se parchea el job).
 - Tocar el MOTOR compartido (`build.py`, `build_av.py`, `subs.py`, `fx_pass.py`, `editar.py`, skills): la mejora se
-  PROPONE en el informe; una herramienta nueva sí, en `scripts/<área>/` con su fila en TOOLING.md; tampoco editás los .py EXISTENTES de gates (scripts/verificar/), del cierre ni del motor (24-10, Leandro): si hace falta cambiar uno, asentá el IMPREVISTO y pedilo en pide_cambio_de_sistema (lo hace un agente HERRAMIENTA, o el brief trae PERMISO-SCRIPT: <archivo>).
+  PROPONE en el informe; una herramienta nueva sí, en `scripts/<área>/` con su fila en TOOLING.md; tampoco editás los .py EXISTENTES de gates (scripts/verificar/), del cierre ni del motor (24-10, Leandro): si hace falta cambiar uno, asentá el IMPREVISTO y pedilo en pide_cambio_de_sistema (lo hace un agente HERRAMIENTA, o el brief trae PERMISO-SCRIPT: <archivo>). **Lo bloquea el hook `.claude/hooks/proteger_sistema.py`** (también `cp/mv/sed -i/>` por Bash sobre esos archivos y todo `.claude/hooks|agents/**` y `scripts/comun/decisiones/**`): si te sale «⛔ Un agente de EDICION/CORRECCION no modifica el sistema», NO lo rodees por otra vía: asentá el IMPREVISTO y ponelo en `pide_cambio_de_sistema` del informe. Permitido: archivos NUEVOS, `_RECETAS*.md`/`TOOLING.md`/`IMPREVISTOS.md`, `scripts/componer/`. Tus cambios a esas rutas quedan registrados (autoría, aviso en el cierre de la tanda).
 - Entregar con un gate en rojo, o inventar una decisión de criterio que la ficha no cubre (pará y reportala).
 
 ## 8b. Avisos de avance al coordinador (Leandro 19-10: «sí»), con `SendMessage` a `"main"`, UNA línea cada uno, máximo 3

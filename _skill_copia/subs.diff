@@ -1,0 +1,26 @@
+--- /c/Users/user/.claude/skills/edicion-aroll/subs.py	2026-10-24 12:58:49.162303700 -0300
++++ _skill_copia/edicion-aroll/subs.py	2026-10-24 14:37:27.116087100 -0300
+@@ -909,6 +909,7 @@
+         if _f is None: return t
+         t=_f[0]-1/60 if _f[0]>0.1 else _f[1]+1/60   # b-roll full al arrancar la pieza: el plano que sigue
+     return t
++_AVISO_MVZ_FIN=[]
+ def _mv_en(t):
+     """(MarginV, x|None) del subtítulo en t SIN la regla de b-roll full. MarginV None = ninguna altura medida para ese tramo."""
+     # (29-09) `"mv_zonas": [[t0, t1, mv], …]` — el MarginV por TRAMO de salida (modo de cuadro: full → abajo del
+@@ -918,6 +919,15 @@
+     if t<_BODY0:            mvv=MV_HOOKONLY or MV_HOOK or MV   # hook
+     elif t>=_BODY1:         mvv=MV_HOOK or MV                  # CTA
+     else:                   mvv=MV                            # cuerpo
++    if mvv is None and _MVZ:
++        # (24-10, auditoría X2) el ÚLTIMO subtítulo cae DESPUÉS del fin de la última zona de `mv_zonas` (repro: ad1 t=8,97 / ad4 t=6,53):
++        # hereda la última altura medida y queda AVISADO (una vez). Un hueco ENTRE zonas, o antes de la primera, sigue siendo ROJO.
++        _ult=max(_MVZ,key=lambda z:z[1])
++        if t>=_ult[1]:
++            if not _AVISO_MVZ_FIN:
++                _AVISO_MVZ_FIN.append(1)
++                print(f"  ⚠ subs.py: subtítulo en t={t:.2f}s después del fin de mv_zonas ({_ult[1]:.2f}s): hereda la última altura medida (mv={_ult[2]})")
++            return _ult[2],_ult[3]
+     return mvv,None
+ def postag(t):
+     mvv,_zx=_mv_en(_t_antes_full(t))

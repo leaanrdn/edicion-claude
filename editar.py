@@ -119,6 +119,7 @@ _SV = _ksv()
 # 20-10: default del `fx` (nueva = sin luces · ya editada = como vino) — ÚNICA fuente, la comparten cierre_pieza/bordes_broll/parche_ventana
 sys.path.insert(0, str(Path(__file__).resolve().parent / "scripts"))
 from comun import fx_default as _fxd  # noqa: E402
+from comun import apertura_fx as _apf  # noqa: E402
 
 # Sin esto el padre bufferea y el log sale DESORDENADO: la salida del subproceso aparece
 # antes del encabezado que la anuncia, y un rojo parece pertenecer al paso equivocado.
@@ -237,6 +238,19 @@ def volcar_gates(tanda, pieza, etapa, rc, dry):
                 fh.write(json.dumps(f, ensure_ascii=False) + "\n")
     except Exception:
         pass
+
+
+AVISO_RC = {"cortes_al_compas.py": 3}   # 24-10 (X12): rc de AVISO (no falla) por script; todo otro rc ≠ 0 sigue siendo rojo
+
+
+def correr_gate(argv, dry, cwd=None):
+    """`correr` para los pasos de varios controles: un rc de AVISO propio del script (cortes_al_compas «rojo» = decisión 27-09,
+    nunca cuenta) se imprime y vale 0; cualquier otro rc ≠ 0 sigue siendo rojo."""
+    rc = correr(argv, dry, cwd)
+    if rc and any(AVISO_RC.get(Path(str(a)).name) == rc for a in argv[:3]):
+        print(f"   ~~ AVISO (rc={rc}, no es falla): {Path(str(argv[1])).name}")
+        return 0
+    return rc
 
 
 def correr(argv, dry, cwd=None):
@@ -999,6 +1013,11 @@ def cmds_pieza(paso, tanda, folder, cfg, o, rehacer_job, dry=False):
         extra = str(cfg.get(folder, "fx", None) or _fxd.fx_por_defecto(edit, out)).split()
         if tl and _fxd.saltos_activos(edit, out):
             extra.append("--saltos-luz")      # excepción (a): luz en cada salto de plano dentro de la voz, aunque el fx diga --every 0
+        # 24-10 (§26): la APERTURA por pieza (`_edicion.json[<p>].apertura` / `arranque_formato`) -> flags; sin la clave, nada cambia.
+        _ap, _ap_av = _apf.flags_apertura(cfg.get(folder, "apertura", None), cfg.get(folder, "arranque_formato", None))
+        if _ap_av:
+            print(f"   ⚠ {_ap_av}")
+        extra = extra + _ap          # argparse: el último --apertura gana
         cs = [py(SKILL / "scripts" / "fx_pass.py", str(src), str(out)) + tl + extra + o.get("fx", [])]
         # 15-10 (H35 ad2: el re-render por fx borró la card del comentario REAL y ningún gate lo vio): si la pieza declara
         # `<pieza>/cards/cards.json`, las cards se aplican SIEMPRE acá, sobre el entregable recién hecho (antes del audio de
@@ -1019,6 +1038,11 @@ def cmds_pieza(paso, tanda, folder, cfg, o, rehacer_job, dry=False):
             arg += [] if sb.get("tinnitus") is True else ["--sin-tinnitus"]
             arg += ["--sin-ambiente"] if sb.get("ambiente") is False else []
             cs.append(py(EDIC / "scripts" / "componer" / "sonido_broll.py", str(edit.parent), str(out)) + arg)
+        # 24-10 (§ G, MAPA-PASOS-FUERA-DE-RUTA): los pasos que los editores corrían a mano DESPUÉS de fx (insert_recuadro, insert_oido,
+        # tono de tinnitus) se declaran en `_edicion.json[<pieza>].post_fx` (scripts/componer/post_fx.py --agregar …) y se repiten
+        # acá, siempre al final: un `--desde subs|cartel|fx` ya no los borra. Sin la clave NO se agrega nada (neutro). Gate: `presencia_capas`.
+        if cfg.get(folder, "post_fx"):
+            cs.append(py(EDIC / "scripts" / "componer" / "post_fx.py", str(tanda), folder, "--aplicar", "--out", str(out)))
         return cs
 
     if paso == "qa_final":
@@ -1046,15 +1070,17 @@ def cmds_pieza(paso, tanda, folder, cfg, o, rehacer_job, dry=False):
         if not out.exists():
             print(f"   !! no existe el entregable {out} — corré `fx` antes de `cierre`")
             return None
-        cs = [py(EDIC / "scripts" / "verificar" / "cierre_pieza.py", str(tanda), folder) + o.get("cierre", [])]
+        # 24-10 (G fase 2): final_sinmusica ANTES del cierre. `presencia_capas` (c) exige que esté al día; si corría DESPUÉS, el 1.er
+        # cierre tras cada `fx` daba ROJO («final_sinmusica MÁS VIEJO») y la cadena se paraba antes de regenerarlo (círculo cerrado).
+        cs = [py(EDIC / "scripts" / "componer" / "final_sinmusica.py", str(tanda), folder, "--out", str(out))]
+        cs.append(py(EDIC / "scripts" / "verificar" / "cierre_pieza.py", str(tanda), folder) + o.get("cierre", []))
         # ⛔ RÉPLICA (03-10): la edición contra SU referencia — cortes/luces, tramos b-roll vs persona sola, largo de
         # b-roll, primer plano, carteles (OCR), altura del subtítulo. ~1-2 min CPU. Rojo = no se entrega; diferencias a
         # propósito → <pieza>/edit/diferencias_declaradas.json.
         if ref:
             cs.append(py(EDIC / "scripts" / "verificar" / "edicion_vs_referencia.py", str(out), str(tanda), ref,
                          "--pieza", folder))
-        # 11-10: FOUNDER (hay edit/spine_fv4.wav) → final_sinmusica.mp4 solo (remux, idempotente; antes a mano en cada editor)
-        cs.append(py(EDIC / "scripts" / "componer" / "final_sinmusica.py", str(tanda), folder, "--out", str(out)))
+        # 11-10: FOUNDER (hay edit/spine_fv4.wav) → final_sinmusica.mp4 solo (remux, idempotente): corre PRIMERO (arriba, 24-10)
         return cs
     return []
 
@@ -1198,6 +1224,18 @@ def reaplicar_mv_zonas(job, cfg, folder):
     return True
 
 
+def _margen_ocultar_sub():
+    """24-10: (antes del `desde`, después del `hasta`) de la ventana de `ocultar_sub` que agrega un cartel. DECISIÓN de Leandro, no
+    código: `scripts/comun/decisiones/post_fx.json` § ocultar_sub_margen (con fuente y fecha). Sin el archivo = ventana exacta (lo viejo)."""
+    try:
+        m = json.loads((EDIC / "scripts" / "comun" / "decisiones" / "post_fx.json").read_text(encoding="utf-8"))["ocultar_sub_margen"]
+        return float(m["antes_s"]), float(m["despues_s"])
+    except Exception as ex:  # noqa: BLE001
+        print(f"   ⚠ decisiones/post_fx.json no se pudo leer ({type(ex).__name__}): ocultar_sub con ventana exacta")
+        return 0.0, 0.0
+
+
+MARGEN_OCULTAR_SUB = _margen_ocultar_sub()
 CARTEL_CON_FONDO = {"blanca", "invertida", "tintada", "amarillo", "roja", "verde", "negra", "amarilla"}   # = sub_vs_texto.CON_FONDO
 
 
@@ -1219,7 +1257,9 @@ def ocultar_sub_carteles(job, cfg, folder):
         if c.get("con_sub") and not split:
             continue
         if d and h and (split or estilo not in CARTEL_CON_FONDO) and estilo != "renglon":
-            vent.append([round(float(d.group(1)), 3), round(float(h.group(1)), 3)])
+            # 24-10 (Leandro «(2) a = MARGEN», H63-V2 ad1): ventana [desde − 0,07, hasta + 0,05], no la exacta. Con la exacta un sub que
+            # arranca JUSTO en `hasta` contaba como sub del tramo y `texto_pantalla` subía el eventual a la cara (texto_vs_cara_final ROJO).
+            vent.append([round(max(0.0, float(d.group(1)) - MARGEN_OCULTAR_SUB[0]), 3), round(float(h.group(1)) + MARGEN_OCULTAR_SUB[1], 3)])
     if not vent or not Path(job).exists():
         return False
     jj = json.loads(Path(job).read_text(encoding="utf-8"))
@@ -1242,11 +1282,9 @@ def guardar_mv_zonas(tanda, folder):
         print(f"!! {folder}: falta job.json o _edicion.json")
         return 2
     zonas = json.loads(job.read_text(encoding="utf-8")).get("mv_zonas") or []
-    E = json.loads(ed.read_text(encoding="utf-8"))
-    if not isinstance(E.get(folder), dict):
-        E[folder] = {}
-    E[folder]["mv_zonas"] = zonas
-    ed.write_text(json.dumps(E, ensure_ascii=False, indent=1), encoding="utf-8")
+    # 24-10 (B5): escritura atómica y con candado de SÓLO esta entrada (varios editores escriben el mismo _edicion.json)
+    from comun import edicion_json as _ej
+    _ej.poner(tanda, folder, "mv_zonas", zonas)
     print(f"   {folder}: {len(zonas)} mv_zonas guardadas en _edicion.json (se re-aplican en cada build/subs)")
     return 0
 
@@ -1499,7 +1537,7 @@ def main(argv):
             rc = 0
             t_paso = time.time()
             for c in cs:
-                rc = correr(c, dry) or rc
+                rc = correr_gate(c, dry) or rc
                 if rc and p == "subs":   # (28-09) el gate ugc-dinámico va ANTES de subs.py: en rojo no se quema
                     break
             if rc == 0:

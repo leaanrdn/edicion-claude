@@ -835,6 +835,15 @@ que dice exactamente lo mismo esté donde esté el cartel.
 
 ## PASO 6 · FX + ENTREGA
 
+⛔ **PASO 6.post · lo que va DESPUÉS de fx se DECLARA (24-10, § G).** Los recuadros (`insert_recuadro`), el insert del oído y el tono de
+tinnitus NO se corren a mano sobre el entregable: un `--desde subs|cartel|fx` los borraba en silencio. Se declaran en
+`_edicion.json[adN].post_fx` con `python scripts/componer/post_fx.py <T> <adN> --agregar insert_recuadro|insert_oido|tinnitus …`
+(`--plan` = qué correría; `--quitar N`; `--limpiar`). `editar.py` los corre dentro de `fx`, tras `sonido_broll`, desde UNA base
+(`edit/_pre_post.mp4`), en orden fijo recuadros → oído → tono, y reemplaza el entregable de una vez (si un paso falla no lo toca).
+Sin `post_fx` no cambia nada. Cierre: gate `presencia_capas` (NO declarable) mide que cada paso esté en el mp4, que `zooms.json`
+esté aplicado y que `final_sinmusica.mp4` no sea más viejo que el entregable. Los pasos válidos, su orden y los umbrales:
+`scripts/comun/decisiones/post_fx.json`.
+
 ⚠ **Si la pieza lleva cartel, el `fx_pass` parte de `final_txt.mp4`, no de `final.mp4`** — el
 cartel se compone entre subs y fx (PASO 5.bis). Partir del archivo equivocado entrega la pieza
 **sin el cartel** y nada avisa: el video existe y dura lo mismo.

@@ -1,0 +1,7 @@
+{
+  "_fuente": "reglas/SUBS-CARTELES-OVERLAYS.md (Leandro 22-10 noche: 75 % del ancho; 24-10 §15c: hasta 94 % SÓLO con 1 renglón). Gate cartel_caracteres: NO declarable por pieza.",
+  "pct_default": 75.0,
+  "tolerancia_pct": 2.0,
+  "pct_max_un_renglon": 94.0,
+  "renglones_un_renglon": 1
+}

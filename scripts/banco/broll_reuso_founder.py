@@ -89,8 +89,27 @@ def clips_de_md(texto):
 def pitidos():
     """21-10 (Leandro, reglas/BROLL.md § Origen del b-roll): clips de PITIDO EN EL OIDO (banco `pitido/`, `pitido/first pitido/`)
     se pueden usar SIEMPRE aunque ya salieran en otro FOUNDER; dentro de un mismo video siguen sin repetirse."""
-    b = BANCO / "pitido"
+    return exentos()
+
+
+def _stems_de(carpeta):
+    b = BANCO / carpeta
     return {stem(f.name) for f in b.rglob("*") if f.is_file() and f.suffix.lower() in EXT} if b.is_dir() else set()
+
+
+def exentos():
+    """Clips de las carpetas EXENTAS del gate: la lista vive en scripts/comun/decisiones/exenciones_reuso.json (pitido/ 21-10;
+    sublingual 3D 24-10, §33): se pueden usar aunque ya salieran en otra renovada FOUNDER; dentro del mismo video no se repiten."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from comun import decisiones
+    out = set()
+    for c in decisiones.valor("exenciones_reuso", "carpetas_exentas"):
+        out |= _stems_de(c)
+    return out
+
+
+def sublinguales():
+    return _stems_de("sublingual")
 
 
 def nombre_proyecto(p):
@@ -250,7 +269,7 @@ def main(argv):
                             and not (pr == proy and p == "?")})
             if st in pit:
                 if (proy, pz, st) in REP:
-                    rojas.append((st, [(proy, pz + " (pitido repetido dentro del video)")]))
+                    rojas.append((st, [(proy, pz + " (exento repetido dentro del video)")]))
             elif otros:
                 rojas.append((st, otros))
         if rojas:

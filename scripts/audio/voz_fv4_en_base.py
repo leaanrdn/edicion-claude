@@ -35,6 +35,50 @@ def dur(f):
     return float(run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f]).stdout)
 
 
+def recortar_al_spine():
+    """X1 (auditoría 24-10): ¿la rama SIN música lleva `-t <largo del spine>` como la rama con música? CAMBIA la salida (quita 33-67 ms de
+    silencio del final de los entregables): la decisión vive en scripts/comun/decisiones/fv4_audio.json (campo
+    `recortar_audio_al_spine_sin_musica`; env FV4_AUDIO_AL_SPINE=0|1 la pisa). Sin el archivo: apagado (salida de siempre)."""
+    import os
+    v = os.environ.get("FV4_AUDIO_AL_SPINE")
+    if v is not None:
+        return v.strip() not in ("", "0", "false", "no")
+    try:
+        d = json.loads((E / "scripts" / "comun" / "decisiones" / "fv4_audio.json").read_text(encoding="utf-8"))
+        return bool(d.get("recortar_audio_al_spine_sin_musica", False))
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def cmd_sin_musica(fv4, vox, adur, nuevo, recortar=None):
+    """ffmpeg de la rama SIN música. Con `recortar` lleva `-t {adur:.3f}` (loudnorm rellena hasta el siguiente múltiplo de 100 ms)."""
+    recortar = recortar_al_spine() if recortar is None else recortar
+    cmd = ["ffmpeg", "-y", "-i", fv4, "-af", vox, "-c:a", "aac", "-b:a", "192k"]
+    if recortar:
+        cmd += ["-t", f"{adur:.3f}"]
+    return cmd + [nuevo]
+
+
+def dur_stream(f, sel="a:0"):
+    r = run(["ffprobe", "-v", "error", "-select_streams", sel, "-show_entries", "stream=duration", "-of", "csv=p=0", f]).stdout.split()
+    return float(r[0]) if r else 0.0
+
+
+def fps_video(f):
+    try:
+        a, b = run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=r_frame_rate",
+                    "-of", "csv=p=0", f]).stdout.strip().split("/")
+        return float(a) / float(b)
+    except Exception:  # noqa: BLE001
+        return 30.0
+
+
+def audio_vs_video_ok(f):
+    """(ok, dif_s): el stream a:0 mide lo del v:0 con ≤ ½ cuadro de diferencia."""
+    dif = dur_stream(f, "a:0") - dur_stream(f, "v:0")
+    return abs(dif) <= 0.5 / fps_video(f), dif
+
+
 def env(f):
     x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(f), "-vn", "-ac", "1", "-ar", "16000",
                                       "-f", "f32le", "-"], capture_output=True).stdout, dtype=np.float32)
@@ -84,7 +128,7 @@ def main():
         run(["ffmpeg", "-y", "-i", fv4, "-i", MUSDIR / J["music"], "-filter_complex", fc,
              "-map", "[a]", "-t", f"{adur:.3f}", "-c:a", "aac", "-b:a", "192k", nuevo])
     else:
-        run(["ffmpeg", "-y", "-i", fv4, "-af", vox, "-c:a", "aac", "-b:a", "192k", nuevo])
+        run(cmd_sin_musica(fv4, vox, adur, nuevo))   # X1: con el flag, `-t {adur}` igual que la rama con música
 
     ea, eb = env(base), env(nuevo)
     m = min(len(ea), len(eb))
@@ -112,6 +156,11 @@ def main():
     if abs(vdur - adur) > 0.02:   # video vs voz (no el contenedor: un audio viejo más largo lo estiraba, GON ad4)
         tmp.unlink()
         sys.exit(f"!! video {vdur:.3f} s ≠ voz {adur:.3f} s — ¿el spine es de otra composición? no se toca")
+    if recortar_al_spine():   # X1: el audio también mide lo que el video (antes sólo se comparaba el video contra el spine)
+        ok_av, dif_av = audio_vs_video_ok(tmp)
+        if not ok_av:
+            tmp.unlink()
+            sys.exit(f"!! audio a:0 {dif_av * 1000:+.0f} ms respecto del video (tope ½ cuadro) — no se toca")
     tmp.replace(base)
     nuevo.unlink()
     print(f"OK av_nosubs con voz FV4 · video {dur(base):.3f} s · backup {bk / 'av_nosubs.mp4'}")

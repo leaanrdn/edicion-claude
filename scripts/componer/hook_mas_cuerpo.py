@@ -25,6 +25,7 @@ GAP = 0.185
 FPS = 30
 FADE_HOOK = 0.2         # --musica-cuerpo: fundido de salida del hook / de entrada de la música del cuerpo (s)
 SIN_INSERT = False      # 19-10: --sin-insert = no re-pegar adN/edit/_insert_oido.json sobre el completo
+IGNORAR_SINMUSICA_VIEJO = False   # 24-10 (B3): --ignorar-sinmusica-viejo
 RELLENO_CRUDO = False   # 12-10 Leandro: costura sin relleno de crudo (ver armar); --relleno-crudo lo vuelve a prender
 
 
@@ -397,10 +398,38 @@ def aire_final_hook(proy, ad):
     return float(v) if v else None
 
 
+def post_fx_declarado(proy, ad):
+    """24-10 (B3): ¿`_edicion.json[adN].post_fx` declara pasos? Si sí, el entregable (y su remux `final_sinmusica`) YA los trae."""
+    try:
+        v = json.loads((proy / "_edicion.json").read_text(encoding="utf8")).get(ad, {}).get("post_fx")
+    except (OSError, ValueError, AttributeError):
+        return False
+    return bool(v)
+
+
+def frenar_si_sinmusica_viejo(proy, ad, hook):
+    """24-10 (B3, § G): el hook sale de `edit/final_sinmusica.mp4` (remux del entregable). Si el entregable es MÁS NUEVO el hook
+    saldría con el video viejo (ad1 H63-V2: final_sinmusica 13:09 vs entregable 13:17) y nada avisaba. Frena con el comando."""
+    if IGNORAR_SINMUSICA_VIEJO:
+        return
+    try:
+        sys.path.insert(0, str(RAIZ))
+        import editar
+        ent = editar.entregable(proy, ad, editar.Cfg(proy))[0]
+    except Exception as ex:  # noqa: BLE001
+        print(f"  (no pude resolver el entregable de {ad} para chequear final_sinmusica: {type(ex).__name__}); se sigue)")
+        return
+    if ent.exists() and hook.stat().st_mtime < ent.stat().st_mtime:
+        sys.exit(f"{ad}: ⛔ {hook.name} es MÁS VIEJO que el entregable ({ent.name}): el hook saldría con el video anterior.\n"
+                 f"   Regeneralo: python scripts/componer/final_sinmusica.py {proy.name} {ad} --out \"{ent}\"   (o editar.py {proy.name} {ad} --solo cierre)\n"
+                 f"   (si de verdad querés el viejo: --ignorar-sinmusica-viejo)")
+
+
 def armar(proy, ad, cuerpo, out_dir, forzar_luz=False, musica_cuerpo=None):
     hook = proy / ad / "edit" / "final_sinmusica.mp4"
     if not hook.exists():
         sys.exit(f"{ad}: falta {hook} (receta _RECETAS-MANUAL.md § Render SIN MÚSICA)")
+    frenar_si_sinmusica_viejo(proy, ad, hook)
     # 13-10 (H31): --musica-cuerpo = el hook trae SU música; se toma tal cual (entregado de FINAL CLAUDE: video + mezcla) y la
     # música nueva va sólo bajo el cuerpo. Los límites de voz se miden en final_sinmusica (sin música no hay silencios medibles).
     hook_lim = hook
@@ -623,7 +652,11 @@ def armar(proy, ad, cuerpo, out_dir, forzar_luz=False, musica_cuerpo=None):
          "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", str(out)])
     # 19-10 (H39 completos v2-v5): final_sinmusica NO trae el insert del oído (se pegaba a mano sobre el entregado) → si existe
     # adN/edit/_insert_oido.json se RE-PEGA solo sobre el completo (insert_oido.py; mismos cuadros, audio intacto). --sin-insert lo apaga.
-    if not SIN_INSERT and (proy / ad / "edit" / "_insert_oido.json").exists():
+    # 24-10 (B3): con `post_fx` declarado el entregable ya lleva el oído/recuadros/tono y final_sinmusica es su remux (medido: mismos
+    # píxeles) → NO se re-pega (así un _insert_oido.json viejo no se pega sobre un hook que ya no lo tiene, IMPREVISTOS 2226).
+    if not SIN_INSERT and post_fx_declarado(proy, ad):
+        print(f"  insert del oído: NO se re-pega ({ad} declara post_fx: ya viene en final_sinmusica)")
+    elif not SIN_INSERT and (proy / ad / "edit" / "_insert_oido.json").exists():
         try:
             sys.path.insert(0, str(RAIZ / "scripts" / "componer"))
             import insert_oido as IO
@@ -691,12 +724,15 @@ def main():
     # 13-10 (H31): el hook ya trae SU música → se toma el entregado tal cual y esta canción va sólo bajo el cuerpo (-32 LUFS,
     # fundido corto en la costura). `--musica-cuerpo ad3=ruta.WAV` (repetible, una por ad) o `--musica-cuerpo ruta` (todos los ads dados)
     ap.add_argument("--musica-cuerpo", action="append", default=[])
+    ap.add_argument("--ignorar-sinmusica-viejo", action="store_true", help="24-10: no frenar si final_sinmusica.mp4 es más viejo que el entregable")
     ap.add_argument("--sin-insert", action="store_true", help="19-10: NO re-pegar el insert del oído (_insert_oido.json) sobre el completo")
     # 23-10 (H61): hook editado SIN música (music "" en job y _edicion) → la pista de punta a punta se da acá (relativa a MUSIC/)
     ap.add_argument("--musica", default=None)
     a = ap.parse_args()
     global SIN_INSERT, MUSICA_DADA
+    global IGNORAR_SINMUSICA_VIEJO
     SIN_INSERT = a.sin_insert
+    IGNORAR_SINMUSICA_VIEJO = a.ignorar_sinmusica_viejo
     MUSICA_DADA = a.musica
     mc = {}
     for x in a.musica_cuerpo:
