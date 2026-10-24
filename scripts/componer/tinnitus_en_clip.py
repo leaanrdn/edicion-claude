@@ -25,6 +25,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import sonido_broll as SB  # noqa: E402
 
+TONO_MIN_S = 1.2  # Leandro 24-10: el tinnitus nunca dura menos de 1,2 s
+
 
 def main():
     ap = argparse.ArgumentParser()
@@ -35,6 +37,10 @@ def main():
     ap.add_argument("--db", type=float, default=12.0)
     ap.add_argument("--dry", action="store_true")
     a = ap.parse_args()
+    # 24-10 (Leandro): «el sonido de tinnitus NO debe durar menos de 1.2segs» (H63-V2 ad2/ad4/ad5 salieron con 0,70-0,84 s).
+    if a.t1 - a.t0 < TONO_MIN_S - 1e-6:
+        sys.exit(f"⛔ tono de {a.t1 - a.t0:.2f} s: el tinnitus dura como MÍNIMO {TONO_MIN_S} s (Leandro 24-10). "
+                 f"Ventana ≥ {TONO_MIN_S} s (reglas/TRANSICIONES-RITMO-SONIDO.md § Sonido sobre el b-roll).")
     pieza, ent = Path(a.pieza), Path(a.entregable)
     edit = pieza / "edit"
     base, info_p = edit / "_sonido_broll_base.mp4", edit / "_sonido_broll.json"

@@ -413,3 +413,5 @@
 - (24-10) 24-10 ERRORES-EDICION: «qué falta» = «decisión A o B (rec.)», nunca «miralo/escuchalo». Lo que pide mirar a mano → default o gate.
 - (24-10) 24-10 PLAZO: pregunta a Leandro sin respuesta en 5 días → rige su recomendación («decidida por plazo»), SALVO las que cambian cómo se edita o chocan con lo vigente (esas esperan siempre).
 - (24-10) 24-10 UNA tanda por sesión (piezas en paralelo); NON-STOP sólo auditorías o noche.
+- (24-10) 24-10 CARDS DE COMENTARIO: Claude NO las arma (pisa 19-10). Real de Downloads/comments/; si no hay → texto verbatim limpio + NOMBRE a Leandro, las hace él.
+- (24-10) 24-10 TONO de tinnitus ≥ 1,2 s, siempre (tinnitus_en_clip.py se niega con menos). B-roll más corto: elegir o alargar el clip (≤ 2,2 s) hasta que Leandro diga otra cosa.

@@ -54,5 +54,13 @@ if __name__ == "__main__":
     ap.add_argument("--nombre", default="Lucía")
     ap.add_argument("--fs", type=int, default=62)
     ap.add_argument("--ancho", type=int, default=864)
+    ap.add_argument("--pedido-por-leandro", action="store_true",
+                    help="sólo si Leandro pidió ESTA card armada (24-10: las cards las hace él)")
     a = ap.parse_args()
+    if not a.pedido_por_leandro:
+        # 24-10 (Leandro): «los comentarios NO QUIERO QUE LOS CREES TU. dame los comentarios en textual
+        # limpios (y tambien si se menciona el nombre) para que los haga yo». Pisa el «la arma Claude» del 19-10.
+        sys.exit("⛔ 24-10 Leandro: las cards de comentario NO las arma Claude. Real de Downloads/comments/ "
+                 "o, si no hay, pasale el TEXTO verbatim + el NOMBRE y las hace él "
+                 "(reglas/FOUNDER-GRABACION-REAL.md § Interactivos).")
     card(a.out, a.msg, a.nombre, a.fs, a.ancho)

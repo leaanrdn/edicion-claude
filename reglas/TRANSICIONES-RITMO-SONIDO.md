@@ -202,6 +202,8 @@ Si una memoria o doc viejo nombra una skill vieja, resolvé con esta tabla.
 
 ⛔⛔ (24-10, Leandro — ZANJA las 4 versiones del tono del pitido) (1) El «ningún video lleva tinnitus» del 12-10 queda PISADO SÓLO en los hooks FOUNDER (18-10); en REF y en el cuerpo sigue SIN tinnitus, salvo que Leandro lo pida. (2) Sobre A-ROLL va el insert del oído SIN tono. (3) El tono va en el b-roll o en la PAUSA que entra justo DESPUÉS de decir la palabra (22-10, `tinnitus_en_clip.py`), nunca antes ni sobre a-roll; con ruido blanco/ambiente rige el «nunca a la vez» del 20-10. Un gate de tono es AVISO (declarable). (Leandro 24-10: «§31: acepto lo recomendado. 12-10 «ningún video lleva SFX de tinnitus» queda pisado SÓLO en hooks FOUNDER; REF y cuerpo siguen sin tinnitus salvo pedido; sobre a-roll va el insert del oído SIN tono; el tono va en el b-roll o la pausa que entra justo DESPUÉS de la palabra (22-10).»)
 
+⛔⛔ **El TONO de tinnitus dura como MÍNIMO 1,2 s (Leandro 24-10 19:4x: «el sonido de tinnitus NO debe durar menos de 1.2segs»).** Vale para `sonido_broll.py` (tono en el b-roll de la mención) y `tinnitus_en_clip.py` (ventana a mano; se niega con menos de 1,2 s). H63-V2 ad2/ad4/ad5 salieron con 0,70-0,84 s. ❓ Pendiente de Leandro: si el b-roll o la pausa que lleva el tono dura menos de 1,2 s, ¿se elige o alarga el clip a ≥ 1,2 s, o el tono sigue sobre el a-roll hasta llegar a 1,2 s? Mientras no conteste: se elige o alarga el clip (tope 2,2 s). (Leandro 24-10: «el sonido de tinnitus NO debe durar menos de 1.2segs»)
+
 ## Zoom — vocabulario (Leandro 06-10)
 
 Cita: «cuando siempre me refiero a zooms, siempre me refiero a zooms progresivos, esos que van del encuadre normal a uno más cerrado a la persona. y zoom-out/unzoom sería al revés.»
