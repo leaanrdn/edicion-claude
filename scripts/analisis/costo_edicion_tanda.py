@@ -212,7 +212,9 @@ def cierre_extras(info, tanda, seco):
     """Al cerrar: tiempos por paso de la tanda + piloto del plan de tokens. NUNCA rompen el cierre (si fallan, avisan)."""
     nombre_t = info["clave"] or tanda
     cmds = [("tiempos por paso", [sys.executable, str(RAIZ / "scripts/estado/tiempos_procesos.py"), nombre_t, "--md"]),
-            ("piloto plan de tokens", [sys.executable, str(Path(__file__).with_name("piloto_tokens.py")), tanda])]
+            ("piloto plan de tokens", [sys.executable, str(Path(__file__).with_name("piloto_tokens.py")), tanda]),
+            # 24-10 (§28): AVISO de autoría — quién tocó gates/cierre/motor + git diff --stat de esas rutas (nunca rojo)
+            ("autoría del sistema", [sys.executable, str(RAIZ / "scripts/sistema/autoria_sistema.py")])]
     for rotulo, cmd in cmds:
         print(f"\n--- {rotulo} ---")
         if seco:
@@ -222,7 +224,7 @@ def cierre_extras(info, tanda, seco):
             pr = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120,
                                 cwd=str(RAIZ), creationflags=SIN_VENTANA)
             out = (pr.stdout or pr.stderr or "sin salida").strip().split("\n")
-            print("\n".join(out[:5] if "piloto" in rotulo else out[-3:]) + (f"\n(rc {pr.returncode})" if pr.returncode else ""))
+            print("\n".join(out[:5] if "piloto" in rotulo else (out[:30] if "autoría" in rotulo else out[-3:])) + (f"\n(rc {pr.returncode})" if pr.returncode else ""))
         except Exception as e:  # noqa: BLE001
             print(f"(aviso: {rotulo} no corrió: {e}; el cierre quedó bien)")
 
