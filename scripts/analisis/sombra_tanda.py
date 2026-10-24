@@ -9,7 +9,9 @@ ahí con reintentos; acá se corre una sola vez sobre el estado final congelado)
   2. zoom_tramos.py <edit> <edit>/zooms.json --aplicar          (si la pieza tiene zooms)
   3. editar.py <sombra> adN --desde subs --seguir                 (subs → cartel → fx → qa_final → cierre)
   4. hook_mas_cuerpo.py … --out-dir golden/<corrida>/COMPLETOS     (con --completos)
---paralelo N = N piezas a la vez (1 = en serie). Usa el `editar.py` del VIVO (lo que corre en producción).
+--paralelo N = N piezas a la vez (1 = en serie). Usa el `editar.py` del VIVO (lo que corre en producción);
+`--repo <worktree>` corre los scripts de ESE repo (control vivo contra tratamiento rama, 24-10 D2). La guardia sigue
+mirando los registros del VIVO. Además de timeline/master.ass/job.json guarda `av_nosubs.mp4` por pieza (X1 vive ahí).
 
 Mide: `golden/<corrida>/_sombra.jsonl` (pieza, paso, ini, fin, seg, rc), los logs de cada paso, `maquina.jsonl`
 (muestreo_maquina.py cada 1 s con etiqueta) y `_cierre_<corrida>.tsv` (CIERRE_TIEMPOS).
@@ -30,6 +32,7 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8")
 DL = Path.home() / "Downloads"
 EDIC = DL / "EdicionClaude"
+REPO = EDIC  # de dónde salen editar.py y los scripts (--repo); la guardia mira siempre el VIVO
 AUD = DL / "AUDITORIA-SISTEMA-2026-10-24"
 SOMBRA = DL / "FOUNDER" / "_SOMBRA-AUDITORIA-2410"
 REAL = DL / "FOUNDER" / "FOUNDER-H61-RENOVADA-5"
@@ -61,7 +64,7 @@ def correr(cmd, log, env, fila, out):
     with open(log, "w", encoding="utf-8", errors="ignore") as fh:
         fh.write("$ " + " ".join(f'"{c}"' if " " in c else c for c in cmd) + "\n")
         fh.flush()
-        rc = subprocess.run(cmd, cwd=str(EDIC), env=env, stdout=fh, stderr=subprocess.STDOUT,
+        rc = subprocess.run(cmd, cwd=str(REPO), env=env, stdout=fh, stderr=subprocess.STDOUT,
                             creationflags=CREATE_NO_WINDOW).returncode
     t1 = time.time()
     fila.update(ini=time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(t0)),
@@ -86,17 +89,17 @@ def cadena(p, corrida, out, env, completos):
     logs = out / "_logs_sombra"
     logs.mkdir(exist_ok=True)
     base = {"corrida": corrida, "pieza": p}
-    ed = [PY, str(EDIC / "editar.py"), str(SOMBRA), p]
+    ed = [PY, str(REPO / "editar.py"), str(SOMBRA), p]
     if SOLO_CIERRE:
         return p, {"cierre": correr(ed + ["--solo", "cierre"], logs / f"{p}_cierre.log", env, {**base, "paso": "cierre"}, out)}
     pasos = [("build..qa_build", ed + ["--desde", "build", "--hasta", "qa_build", "--seguir"])]
     if tiene_zooms(p):
         e = SOMBRA / p / "edit"
-        pasos.append(("zoom_tramos", [PY, str(EDIC / "scripts" / "componer" / "zoom_tramos.py"), str(e),
+        pasos.append(("zoom_tramos", [PY, str(REPO / "scripts" / "componer" / "zoom_tramos.py"), str(e),
                                       str(e / "zooms.json"), "--aplicar"]))
     pasos.append(("subs..cierre", ed + ["--desde", "subs", "--seguir"]))
     if completos:
-        pasos.append(("completo", [PY, str(EDIC / "scripts" / "componer" / "hook_mas_cuerpo.py"), str(SOMBRA), p,
+        pasos.append(("completo", [PY, str(REPO / "scripts" / "componer" / "hook_mas_cuerpo.py"), str(SOMBRA), p,
                                    "--cuerpo", str(CUERPO), "--out-dir", str(out / "COMPLETOS"), "--sin-luz",
                                    "--sin-insert"]))
     rcs = {}
@@ -136,7 +139,7 @@ def receta_v1_split(p, logs, env, base, out):
     if rc:
         return rc
     os.replace(tmp, av)
-    return correr([PY, str(EDIC / "scripts" / "componer" / "split_aroll.py"), str(e), "--job"],
+    return correr([PY, str(REPO / "scripts" / "componer" / "split_aroll.py"), str(e), "--job"],
                   logs / f"{p}_receta_v1_split.log", env, {**base, "paso": "receta_v1_split", "retrabajo": True}, out)
 
 
@@ -147,10 +150,12 @@ def main():
     ap.add_argument("--piezas", default="ad1,ad2,ad3,ad4,ad5,ad6")
     ap.add_argument("--completos", action="store_true")
     ap.add_argument("--sin-preparar", action="store_true")
+    ap.add_argument("--repo", default=str(EDIC), help="repo cuyos editar.py/scripts se corren (default: el VIVO)")
     ap.add_argument("--v2-cierre", action="store_true",
                     help="sombra de lo ENTREGADO (V2, `preparar_sombra --desde-real`) y SÓLO el cierre: codo de paralelismo")
     a = ap.parse_args()
-    global SOMBRA, SOLO_CIERRE
+    global SOMBRA, SOLO_CIERRE, REPO
+    REPO = Path(a.repo).resolve()
     SOLO_CIERRE = a.v2_cierre
     if a.v2_cierre:
         SOMBRA = SOMBRA.with_name(SOMBRA.name + "-V2")
@@ -169,11 +174,11 @@ def main():
     antes = foto()
     parar = out / "_parar_muestreo.txt"
     parar.unlink(missing_ok=True)
-    mues = subprocess.Popen([PY, str(EDIC / "scripts" / "estado" / "muestreo_maquina.py"), "--segundos", "0",
+    mues = subprocess.Popen([PY, str(REPO / "scripts" / "estado" / "muestreo_maquina.py"), "--segundos", "0",
                              "--parar", str(parar), "--etiqueta", f"sombra-{a.corrida}", "--out", str(out / "maquina.jsonl")],
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=CREATE_NO_WINDOW)
     t0 = time.time()
-    print(f"sombra {a.corrida}: {len(piezas)} piezas · de a {a.paralelo} · {time.strftime('%H:%M:%S')}", flush=True)
+    print(f"sombra {a.corrida}: {len(piezas)} piezas · de a {a.paralelo} · repo {REPO.name} · {time.strftime('%H:%M:%S')}", flush=True)
     try:
         with ThreadPoolExecutor(max_workers=max(1, a.paralelo)) as ex:
             res = list(ex.map(lambda p: cadena(p, a.corrida, out, env, a.completos), piezas))
@@ -187,7 +192,7 @@ def main():
     if (SOMBRA / "_logs").exists():
         shutil.copytree(SOMBRA / "_logs", out / "_logs_editar", dirs_exist_ok=True)
     for p in piezas:
-        for f in ("timeline.json", "master.ass", "job.json"):
+        for f in ("timeline.json", "master.ass", "job.json", "av_nosubs.mp4"):
             src = SOMBRA / p / "edit" / f
             if src.exists():
                 (out / p).mkdir(exist_ok=True)
@@ -196,7 +201,7 @@ def main():
             shutil.copy2(SOMBRA / p / "_INFORME.json", out / p / "_INFORME.json")
     despues = foto()
     cambios = sorted(k for k in set(antes) | set(despues) if antes.get(k) != despues.get(k))
-    resumen = {"corrida": a.corrida, "paralelo": a.paralelo, "piezas": piezas, "reloj_s": round(reloj, 1),
+    resumen = {"corrida": a.corrida, "repo": str(REPO), "paralelo": a.paralelo, "piezas": piezas, "reloj_s": round(reloj, 1),
                "rcs": {p: r for p, r in res}, "fuera_de_sombra_cambiados": cambios[:50]}
     (out / "_resumen.json").write_text(json.dumps(resumen, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"reloj {reloj / 60:.1f} min · rc por pieza {resumen['rcs']}")
