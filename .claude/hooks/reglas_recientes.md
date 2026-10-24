@@ -405,3 +405,4 @@
 - (24-10) (24-10) Tandas cerradas: borrar sólo MEDIOS (mp4/mov/wav/npy/png), queda el texto; control broll_reuso_founder igual antes/después; Leandro marca feedback y da OK por tanda → reglas/SISTEMA-Y-PROTOCOLO.md § Dónde vive cada renovación.
 - (24-10) (24-10) Texto eventual: el sub se oculta con MARGEN [desde−0,07, hasta+0,05], nunca la ventana exacta (H63 ad1: el eventual subió a la cara) → reglas/SUBS-CARTELES-OVERLAYS.md § Cartel vs texto eventual.
 - (24-10) Recursos con ENTENDIMIENTO TOTAL (24-10): cada recurso lleva su POR QUÉ (guión·audio·tono·intención) en la ficha y se chequea en la LECTURA DE COHERENCIA → FILOSOFIA §7.
+- (24-10) 24-10 § G: insert del oído / recuadro / tono post-fx → `post_fx.py <T> <adN> --agregar …` (DECLARADO); nunca correrlos sueltos (un --desde subs|cartel|fx los borra). `presencia_capas` rojo = falta uno declarado.

@@ -86,5 +86,7 @@
 - Antes de lanzar: chequear a ojo la tabla (sin repetir receta dentro de la renovada, ni contra las que comparten cuerpo;
   (PISADO 24-10 → hasta 2 acentos si uno domina) un solo color de acento por fila; karaoke/k-bold sin eventuales).
 
+**Gate de variedad de la tanda (24-10, N1):** `python scripts/plan/variedad_tanda.py <T>` (lo imprime `ficha_pieza`; `--despues` mide el fx REAL). Mide que las piezas de la tanda no repitan apertura, letra de sub, animación, cartel ni acento. Las reglas duras de modo, FOUNDER y caja NO se declaran; el cartel SIN y el «sin acento» no cuentan como repetición. Una repetición querida → `VARIEDAD DECLARADA: <eje> — motivo`. Umbrales en `scripts/comun/decisiones/variedad.json`. Pendiente de Leandro: misma letra de sub en todas (como H62) ¿aviso o rojo? (rec. aviso). (Leandro (auditoría 24-10, N1) 24-10)
+
 ## 9. Al cerrar la renovada
 - Lista numerada a Leandro: ¿qué fue PERMANENTE y qué sólo de esta tanda? (`consultas_tanda.py <T>`). → SISTEMA-Y-PROTOCOLO (20-10).

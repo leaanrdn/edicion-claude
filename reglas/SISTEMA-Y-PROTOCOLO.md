@@ -156,6 +156,8 @@ dosis, packs, reglas de copy. NO inventar datos; salen de acá.
 `TOOLING.md`** para bajar CLAUDE.md del límite. **Leer `TOOLING.md` antes de usar un script que no
 recordás de memoria.** El gate único sigue siendo `python qa_reno.py guiones/R<NN>-<DIA>/`.
 
+**DECISIONES COMO DATOS (24-10, pendiente de la confirmación de Leandro).** Las listas y umbrales que salen de una decisión de Leandro viven en `scripts/comun/decisiones/<tema>.json` (aperturas, exenciones_reuso, cartel_ancho, sub_chico, aroll_escala, proteccion_sistema, post_fx, variedad, golden, gpu_lock, fv4_audio), cada uno con su fuente y fecha, y se leen con `scripts/comun/decisiones.py`. La última decisión es el default; se pisa por pieza sólo donde la regla lo permite. Las cambia SÓLO el coordinador con OK de Leandro; el hook §28 (`proteger_sistema.py`) las protege de los `editor`. Comparador de corridas (misma calidad): `scripts/verificar/golden_comparar.py` (T0/T1/T2, umbrales calibrados 24-10 en `golden.json`). (Leandro (pedido 24-10 ≈14:10; falta su confirmación) 24-10)
+
 ## Dónde vive cada renovación
 **Cómo NOMBRA Leandro las tandas y cómo habla (05-10).**
 - Numera por el orden de los zips que sube al Drive («RENOVADA 5/6», «r70 y r71»), no por nuestra R siguiente libre. El 05-10 «editá R70 y R71» eran los REHOOKS, que viven en R72/R73.

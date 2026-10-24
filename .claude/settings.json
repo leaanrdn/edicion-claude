@@ -118,6 +118,16 @@
             "timeout": 10
           }
         ]
+      },
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"C:/Users/user/Downloads/EdicionClaude/.claude/hooks/proteger_sistema.py\"",
+            "timeout": 10
+          }
+        ]
       }
     ],
     "Stop": [
