@@ -290,14 +290,34 @@ def soltar_gpu():
     gpu_lock.soltar_whisper()
 
 
+CACHE_VER = "o2-1"      # sube si cambia cómo se transcribe (modelo, 2.º pase): invalida la caché por audio
+
+
+def hash_audio(src):
+    """24-10 (O2): sha256 de los PAQUETES de la 1.ª pista de audio, sin decodificar (≈0,1-0,3 s). Un re-quemado de subs/cartel/fx
+    o un re-build que no toca la voz deja los paquetes idénticos (el AAC de ffmpeg es determinista, medido) → misma transcripción.
+    La caché vieja (ruta + tamaño + fecha) re-transcribía: 172 de 275 transcripciones del 22 al 24-10 eran repetidas. None si falla."""
+    try:
+        r = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", str(src), "-map", "0:a:0", "-c", "copy", "-f", "hash",
+                            "-hash", "sha256", "-"], capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=120)
+        h = r.stdout.strip().rsplit("=", 1)[-1]
+        return h if r.returncode == 0 and re.fullmatch(r"[0-9a-f]{64}", h) else None
+    except Exception:
+        return None
+
+
 def transcribir_entregable(src):
-    st = Path(src).stat()
-    clave = hashlib.md5(f"{Path(src).resolve()}|{st.st_size}|{st.st_mtime:.0f}".encode()).hexdigest()[:16]
     CACHE.mkdir(exist_ok=True)
-    cf = CACHE / f"{Path(src).stem[:40]}-{clave}.json"
+    ha = hash_audio(src)
+    if ha:
+        cf = CACHE / f"audio-{hashlib.md5(f'{ha}|{CACHE_VER}'.encode()).hexdigest()[:20]}.json"
+    else:
+        st = Path(src).stat()
+        clave = hashlib.md5(f"{Path(src).resolve()}|{st.st_size}|{st.st_mtime:.0f}".encode()).hexdigest()[:16]
+        cf = CACHE / f"{Path(src).stem[:40]}-{clave}.json"
     if cf.exists():
         d = json.loads(cf.read_text(encoding="utf-8"))
-        return d["words"], d["dur"], "caché"
+        return d["words"], d["dur"], "caché" + (" (mismo audio)" if ha else "")
     import transcribir as TR
     m, dev = modelo()
     wav = a_wav(src)
@@ -316,7 +336,12 @@ def transcribir_entregable(src):
     finally:
         os.unlink(wav)
     words = [{"text": w["text"], "start": w["start"], "end": w["end"]} for w in words]
-    cf.write_text(json.dumps({"src": str(src), "dur": dur, "words": words}, ensure_ascii=False), encoding="utf-8")
+    _tmp = cf.with_suffix(f".{os.getpid()}.tmp")       # dos cierres con el mismo audio: escritura atómica
+    try:
+        _tmp.write_text(json.dumps({"src": str(src), "dur": dur, "words": words, "audio": ha}, ensure_ascii=False), encoding="utf-8")
+        os.replace(_tmp, cf)
+    except OSError:       # Windows: un lector con el archivo abierto hace fallar el replace; la caché es optativa
+        _tmp.unlink(missing_ok=True)
     return words, dur, how
 
 
