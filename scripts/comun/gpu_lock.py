@@ -36,6 +36,25 @@ VRAM_MIN_GB = 2.5        # Whisper medium necesita ~2,1 GB; con menos libre (pro
 
 _ENV = {LOCK: "EDICION_GPU_LOCK_PID", WLOCK: "EDICION_WHISPER_LOCK_PID"}
 
+# 24-10 (auditoría): cada espera real de turno/GPU queda en `analisis/_tiempos/gpu_esperas.jsonl` (antes sólo un print
+# a stderr que se perdía). Un fallo al escribir NUNCA toca el candado.
+GPU_ESPERAS = Path(__file__).resolve().parents[2] / "analisis" / "_tiempos" / "gpu_esperas.jsonl"
+
+
+def _registrar_espera(quien, dev, espera_s, motivo):
+    try:
+        import json
+        a = sys.argv[1:]
+        fila = {"ts": time.strftime("%Y-%m-%d %H:%M:%S"), "quien": f"{quien or 'whisper'} [{Path(sys.argv[0]).name} pid {os.getpid()}]",
+                "dev": dev, "espera_s": round(espera_s, 1), "motivo": motivo,
+                "tanda": os.environ.get("EDICION_TANDA") or (a[0] if a and not a[0].startswith("-") else None),
+                "pieza": os.environ.get("EDICION_PIEZA") or (a[1] if len(a) > 1 and not a[1].startswith("-") else None)}
+        GPU_ESPERAS.parent.mkdir(parents=True, exist_ok=True)
+        with open(GPU_ESPERAS, "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(fila, ensure_ascii=False) + "\n")
+    except Exception:  # noqa: BLE001
+        pass
+
 
 def _pid_vivo(pid):
     """06-10 (FOUNDER R4): un `leer_frames --local` muerto dejó el candado 16 min y todo trabajo de GPU esperaba los
@@ -156,6 +175,8 @@ def gpu(quien="", espera=0.5):
         yield 0.0
         return
     _tomar(LOCK, quien, MAX_S, espera)
+    if time.time() - t0 > 2:
+        _registrar_espera(quien, "cuda", time.time() - t0, "gpu")
     try:
         yield time.time() - t0
     finally:
@@ -203,6 +224,7 @@ def whisper_dispositivo(quien="whisper"):
                              f"{quien_lo_tiene(WLOCK)}. Esperar a que termine ese proceso y re-correr (o "
                              f"`python scripts/comun/gpu_lock.py --estado`); no matarlo si es de otro agente.")
         _W["w_propio"] = True
+    t_turno = time.time() - t0
     try:
         import torch
         cuda = torch.cuda.is_available()
@@ -230,6 +252,10 @@ def whisper_dispositivo(quien="whisper"):
     dt = time.time() - t0
     if dt > 2:
         print(f"[whisper] esperé {dt:.0f} s el turno → {dev}", file=sys.stderr, flush=True)
+        if t_turno > 2:
+            _registrar_espera(quien, dev, t_turno, "turno")
+        if dt - t_turno > 2:
+            _registrar_espera(quien, dev, dt - t_turno, "gpu")
     _W["dev"] = dev
     return dev
 

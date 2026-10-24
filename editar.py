@@ -209,6 +209,36 @@ def tiempo_paso(tanda, pieza, paso, t0, rc, dry):
         pass
 
 
+def volcar_gates(tanda, pieza, etapa, rc, dry):
+    """24-10 (auditoría): historial de gates SIN pisar en `<tanda>/_logs/_gates.jsonl` (una fila por control evaluado).
+    El veredicto por control sólo existe en el `_estado.json` que deja `cierre_pieza.py --etapa`; se vuelca ese json
+    (sin motivo: el texto vive en el log de la etapa). Sin json → una fila de la etapa entera. Nunca frena la edición."""
+    if dry:
+        return
+    try:
+        ts = time.strftime("%Y-%m-%d %H:%M:%S")
+        filas = []
+        est = tanda / "_logs" / f"{pieza}_etapa_{etapa}" / "_estado.json"
+        d = {}
+        if est.exists() and time.time() - est.stat().st_mtime < 3600:
+            d = json.loads(est.read_text(encoding="utf-8"))
+        for gate, e in d.items():
+            ver = {"OK": "verde", "ROJO": "rojo", "ACEPTADO": "declarado"}.get(e)
+            if ver:                                    # SIN DATOS = no aplicó: no es un veredicto
+                filas.append({"ts": ts, "pieza": pieza, "gate": gate, "rc": rc, "veredicto": ver,
+                              "declarado": e == "ACEPTADO", "motivo": f"etapa {etapa}"})
+        if not filas:
+            filas.append({"ts": ts, "pieza": pieza, "gate": f"etapa_{etapa}", "rc": rc,
+                          "veredicto": "verde" if rc == 0 else "rojo", "declarado": False,
+                          "motivo": f"etapa {etapa} (sin _estado.json)"})
+        (tanda / "_logs").mkdir(exist_ok=True)
+        with open(tanda / "_logs" / "_gates.jsonl", "a", encoding="utf-8") as fh:
+            for f in filas:
+                fh.write(json.dumps(f, ensure_ascii=False) + "\n")
+    except Exception:
+        pass
+
+
 def correr(argv, dry, cwd=None):
     """Devuelve el exit code. Imprime SIEMPRE el comando: nada corre a escondidas."""
     print(f"   $ {linea(argv)}")
@@ -217,6 +247,7 @@ def correr(argv, dry, cwd=None):
     if VERBOSE or LOGDIR is None:
         r = subprocess.run([str(a) for a in argv], env=ENV, cwd=str(cwd or EDIC), **_SV)
         return r.returncode
+    t_ini = time.time()
     r = subprocess.run([str(a) for a in argv], env=ENV, cwd=str(cwd or EDIC),
                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                        text=True, encoding="utf-8", errors="replace", **_SV)
@@ -224,7 +255,9 @@ def correr(argv, dry, cwd=None):
     nombre = re.sub(r"[^\w.-]+", "_", Path(str(argv[1] if len(argv) > 1 else argv[0])).stem)
     log = LOGDIR / f"{nombre}.log"
     with open(log, "a", encoding="utf-8") as fh:
-        fh.write(f"\n$ {linea(argv)}\n{r.stdout}")
+        # 24-10 (auditoría): fecha de inicio, rc y duración en el renglón del comando (lo demás, igual)
+        fh.write(f"\n$ [{time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(t_ini))} rc={r.returncode} "
+                 f"dur={time.time() - t_ini:.1f}] {linea(argv)}\n{r.stdout}")
     lineas = r.stdout.splitlines()
     clave = [l for l in lineas if IMPORTA.search(l)]
     for l in clave[-15:]:
@@ -313,6 +346,7 @@ def diagnostico_rojo(tanda, pieza, paso):
     """⛔ 04-10 (R68: los `editor` gastaron ~22 M tokens leyendo `_logs/` + grep de IMPREVISTOS.md para entender un
     rojo). Un paso en rojo → `diagnostico_rojo.py` escribe `<pieza>/edit/_ROJO.md` (gate · qué dijo · filas de
     IMPREVISTOS · comando) y acá se muestran ≤ 15 líneas. Un fallo del diagnóstico NUNCA frena la edición."""
+    t_dg = time.time()
     try:
         r = subprocess.run([sys.executable, str(EDIC / "scripts" / "verificar" / "diagnostico_rojo.py"),
                             str(tanda), pieza, "--paso", paso], env=ENV, cwd=str(EDIC), capture_output=True,
@@ -324,6 +358,7 @@ def diagnostico_rojo(tanda, pieza, paso):
                 print(f"     {l}")
     except Exception as e:  # noqa: BLE001
         print(f"   ⚠ diagnostico_rojo no corrió ({type(e).__name__}) — se sigue")
+    tiempo_paso(tanda, pieza, f"diagnostico_rojo({paso})", t_dg, 0, False)
 
 
 def _autocorregir_activo(cfg, pieza):
@@ -1069,16 +1104,23 @@ def registro_costo(tanda):
     """REGISTRO del costo de edición (Leandro 04-10: «agenda un registro para la próxima renovada a editar»): la primera
     corrida real de `editar.py` sobre una tanda R<NN> anota el comienzo en `analisis/_costos/registro-edicion.json`;
     al entregar la última pieza, `scripts/analisis/costo_edicion_tanda.py <T> --cerrar` mide agentes + coordinador."""
-    if not re.fullmatch(r"R\d{2}", tanda.name.upper()):
+    # 24-10 (auditoría): antes sólo R<NN> → las H<NN> y FOUNDER-H<NN>-… nunca se registraban. Clave = nombre completo.
+    try:
+        sys.path.insert(0, str(EDIC / "scripts" / "comun"))
+        from tanda_nombre import es_tanda as _es_tanda
+    except Exception:  # noqa: BLE001
+        _es_tanda = lambda x: bool(re.match(r"^(FOUNDER-)?([RH]\d{2}|R\d{2}-H\d{2})\b", Path(str(x)).name, re.I))  # noqa: E731
+    if not _es_tanda(tanda.name):
         return
     reg_p = EDIC / "analisis/_costos/registro-edicion.json"
+    clave = re.sub(r"-(CRUDOS|10S)$", "", tanda.name, flags=re.I).upper()  # la carpeta -CRUDOS es la misma tanda
     try:
         reg = json.loads(reg_p.read_text(encoding="utf-8")) if reg_p.exists() else {}
-        if reg.get(tanda.name.upper(), {}).get("inicio"):
+        if reg.get(clave, {}).get("inicio"):
             return
         import datetime
         ahora = datetime.datetime.now().replace(microsecond=0).isoformat(sep=" ")
-        reg.setdefault(tanda.name.upper(), {})["inicio"] = ahora
+        reg.setdefault(clave, {})["inicio"] = ahora
         reg_p.parent.mkdir(parents=True, exist_ok=True)
         reg_p.write_text(json.dumps(reg, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"   ⏱ registro de costo: {tanda.name} edición desde {ahora} → al entregar la última pieza: "
@@ -1409,7 +1451,10 @@ def main(argv):
     # cambios el resultado sería el mismo y no se paga de nuevo; con cambios son ~25 s, y en rojo
     # NO se edita — el motor roto corta mal en silencio. `--sin-test-cortes` lo saltea.
     if "build" in sel and not dry and "--sin-test-cortes" not in flags:
-        if not test_cortes_al_dia():
+        t_tc = time.time()
+        ok_tc = test_cortes_al_dia()
+        tiempo_paso(tanda, "-", "test_cortes", t_tc, 0 if ok_tc else 1, dry)
+        if not ok_tc:
             print("!! test_cortes en ROJO — el motor de corte está roto; no se edita. "
                   "`python scripts/verificar/test_cortes.py --verbose`")
             return 1
@@ -1428,7 +1473,11 @@ def main(argv):
             et = ETAPA_ANTES.get(p)
             if et and not sin_etapas:
                 print(f"\n-- {pieza} · etapa {et} · controles del cierre sobre lo que `{p}` va a usar")
-                if correr(py(EDIC / "scripts" / "verificar" / "etapa_pieza.py", str(tanda), pieza, et), dry) != 0:
+                t_et = time.time()
+                rc_et = correr(py(EDIC / "scripts" / "verificar" / "etapa_pieza.py", str(tanda), pieza, et), dry)
+                tiempo_paso(tanda, pieza, f"etapa_{et}", t_et, rc_et, dry)     # 24-10: también en rojo
+                volcar_gates(tanda, pieza, et, rc_et, dry)
+                if rc_et != 0:
                     fallos.append(f"{pieza}/etapa_{et}")
                     diagnostico_rojo(tanda, pieza, "etapa")
                     print(f"   !! {pieza}: etapa {et} en ROJO — `{p}` NO se renderiza: arreglá ahí y re-corré "

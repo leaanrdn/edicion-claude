@@ -50,6 +50,13 @@ def icono(nombre, S):
         c.rectangle(P(71, 8, 76, 24), fill=WHITE); c.rounded_rectangle(P(52, 8, 90, 24), radius=8 * u, outline=NAVY, width=int(1.5 * u))
         cap = cap.rotate(-28, center=(71 * u, 16 * u), resample=Image.BICUBIC)
         im = Image.alpha_composite(im, cap)
+    elif nombre == "gotas":   # frasquito/cuentagotas de gotas óticas (24-10, H61 V2 ad6)
+        d.ellipse(P(38, 4, 62, 30), fill=ORANGE)                       # pera de goma
+        d.rounded_rectangle(P(34, 26, 66, 38), radius=3 * u, fill=NAVY)  # collar
+        d.polygon(P(41, 38, 59, 38, 54, 70, 46, 70), fill=BLUE)         # tubo
+        d.polygon(P(46, 70, 54, 70, 50, 78), fill=NAVY)                 # punta
+        d.polygon(P(50, 80, 44, 90, 56, 90), fill=BLUE)                 # gota
+        d.ellipse(P(44, 85, 56, 97), fill=BLUE)
     elif nombre == "consulta":   # carpeta/portapapeles de consulta médica con cruz (20-10, H59 ad2)
         d.rounded_rectangle(P(18, 14, 82, 90), radius=6 * u, fill=NAVY)
         d.rounded_rectangle(P(24, 24, 76, 84), radius=3 * u, fill=WHITE)

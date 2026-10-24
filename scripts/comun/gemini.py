@@ -68,7 +68,11 @@ def _dia_cuota():
 
 
 def _tanda():
-    txt = " ".join(sys.argv) + " " + os.environ.get("MENTRA_TANDA", "")
+    # (24-10) MENTRA_TANDA manda tal cual: `leer_frames`/`elegir_broll` la deducen de sus rutas (o «SIN-TANDA») y el
+    # regex de abajo no entiende FOUNDER-H61-RENOVADA-5; el 100 % de los pedidos del 20 al 23-10 quedó con tanda=null
+    if os.environ.get("MENTRA_TANDA", "").strip():
+        return os.environ["MENTRA_TANDA"].strip()
+    txt = " ".join(sys.argv)
     # (16-10) R<NN> viejo y H<NN> nuevo: un H pegado a «R<NN>-» (R75-H19) es etiqueta, no tanda
     m = re.search(r"(?<![A-Za-z0-9])(?:R\d{2,3}|(?<!R\d\d-)(?<!R\d\d\d-)(?<!FOUNDER-)H\d{2,3})(?![0-9])", txt)
     return m.group(0).upper() if m else None
@@ -119,9 +123,49 @@ def registrar(modelo, clave, resultado, r=None, seg=None, tipo=None):
                 "tarea": _tarea(), "tanda": _tanda(), "modelo": modelo, "clave": clave, "res": resultado, "tipo": tipo,
                 "tok_in": getattr(um, "prompt_token_count", None), "tok_out": getattr(um, "candidates_token_count", None),
                 "tok": getattr(um, "total_token_count", None), "seg": None if seg is None else round(seg, 1)}
-        USO_DIR.mkdir(exist_ok=True)
-        with open(USO_DIR / f"{fila['dia']}.jsonl", "a", encoding="utf-8") as f:
+        d = Path(os.environ.get("GEMINI_USO_DIR") or USO_DIR)      # (24-10) GEMINI_USO_DIR = pruebas, sin tocar el real
+        d.mkdir(parents=True, exist_ok=True)
+        with open(d / f"{fila['dia']}.jsonl", "a", encoding="utf-8") as f:
             f.write(json.dumps(fila, ensure_ascii=False) + "\n")
+    except Exception:  # noqa: BLE001
+        pass
+
+
+# ---- CLAVES MUERTAS DEL DÍA (24-10): el 20-23/10 el 77 % de los pedidos (621 de 812) fue «cuota_dia»: cada proceso
+# redescubría, pagando una vuelta, lo que otro ya sabía. Una clave que devolvió cuota diaria (402 / 429 PerDay) para un
+# modelo queda en ~/.gemini_uso/claves_muertas_<día de cuota>.json hasta que cambia el día (medianoche del Pacífico) y
+# todos los que usan `gemini` la saltean de entrada. Se guarda un hash corto, nunca la clave.
+def _hash_clave(k):
+    import hashlib
+    return hashlib.sha1(str(k).encode("utf-8")).hexdigest()[:8]
+
+
+def _archivo_muertas():
+    return Path(os.environ.get("GEMINI_USO_DIR") or USO_DIR) / f"claves_muertas_{_dia_cuota()}.json"
+
+
+def claves_muertas():
+    """{hash de clave: [modelos]} de hoy; {} si no hay archivo o está roto (nunca falla)."""
+    try:
+        return json.loads(_archivo_muertas().read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def clave_muerta(k, modelo):
+    return modelo in claves_muertas().get(_hash_clave(k), [])
+
+
+def marcar_muerta(k, modelo):
+    """Anota que la clave `k` (valor, no se guarda) no da más hoy para `modelo`. Nunca rompe al que llama."""
+    try:
+        d = claves_muertas()
+        ms = d.setdefault(_hash_clave(k), [])
+        if modelo not in ms:
+            ms.append(modelo)
+            f = _archivo_muertas()
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
     except Exception:  # noqa: BLE001
         pass
 
@@ -153,7 +197,10 @@ def instrumentar():
         try:
             r = orig(self, *a, **kw)
         except Exception as e:  # noqa: BLE001
-            registrar(m, idx, clasificar(e), None, time.time() - t0, tipo)
+            c = clasificar(e)
+            registrar(m, idx, c, None, time.time() - t0, tipo)
+            if c == "cuota_dia" and k:
+                marcar_muerta(k, m)      # los demás procesos la saltean hasta mañana
             raise
         registrar(m, idx, "ok", r, time.time() - t0, tipo)
         return r
@@ -300,7 +347,7 @@ def preguntar(partes, esquema=None, modelos=None, timeout=600, modelo=None, clav
             while True:
                 presupuesto_ok()
                 vivas = [i for i in range(len(ks)) if i not in malas and (m, i) not in muertos
-                         and (claves_ok is None or i in claves_ok)]
+                         and (claves_ok is None or i in claves_ok) and not clave_muerta(ks[i], m)]
                 if not vivas or m in muertos or sobre >= MAX_SOBRECARGAS:
                     break                                   # este modelo no da más: el siguiente (si el que llama lo midió)
                 ahora = time.time()

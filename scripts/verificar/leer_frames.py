@@ -47,19 +47,19 @@ elif __name__ == "__main__" and "--local" in sys.argv and not any(x in ("-h", "-
     from interprete import asegurar  # noqa: E402
     asegurar("torch", motor=True)
 
-genai = types = None   # la API se importa sólo si se usa (con `--local` no hace falta ni google-genai ni red)
+genai = types = gemini = None   # la API se importa sólo si se usa (con `--local` no hace falta ni google-genai ni red)
 
 
 def _api():
-    global genai, types
+    global genai, types, gemini
     if genai is None:
         import truststore
         truststore.inject_into_ssl()
         from google import genai as _g
         from google.genai import types as _t
         sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "comun"))
-        import gemini  # noqa: F401  (registra el uso diario de cada pedido: ~/.gemini_uso, `uso_gemini.py`)
-        genai, types = _g, _t
+        import gemini as _gm  # (registra el uso diario de cada pedido: ~/.gemini_uso, `uso_gemini.py`; + claves muertas del día)
+        genai, types, gemini = _g, _t, _gm
 
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -118,9 +118,18 @@ def leer(cli, img, modelo, pregunta=None):
     # también por todas las claves. 03-10: con las claves 0 y 1 en «402 prepayment credits are depleted» el
     # respaldo a Gemma usaba sólo la clave 0 y el script moría teniendo la 2 sana (G11/G12 de R71).
     ultimo = None
+    ks = _claves()
     for m in dict.fromkeys((modelo, RESPALDO)):
+        # 24-10: las claves con cuota DIARIA agotada hoy para este modelo (las anota `gemini`, compartido entre procesos)
+        # se saltean de entrada: el 77 % de los pedidos del 20-23/10 era «cuota_dia» redescubierta una y otra vez
+        if not any(not gemini.clave_muerta(c, m) for c in ks):
+            print(f"   ⚠ {m}: todas las claves con cuota diaria agotada hoy → se salta", file=sys.stderr)
+            ultimo = ultimo or RuntimeError(f"todas las claves de Gemini con cuota diaria agotada hoy ({m})")
+            continue
         for intento in range(3):
-            for k in range(len(_claves())):
+            for k in range(len(ks)):
+                if gemini.clave_muerta(ks[k], m):
+                    continue
                 try:
                     r = (cli if k == 0 else _cliente(k)).models.generate_content(
                         model=m,
@@ -130,6 +139,8 @@ def leer(cli, img, modelo, pregunta=None):
                     ultimo = e
                     if not any(c in str(e) for c in ("503", "429", "402", "UNAVAILABLE", "RESOURCE_EXHAUSTED")):
                         break   # otro error (p. ej. 404: el modelo no existe en esa clave) → la clave siguiente
+            if all(gemini.clave_muerta(c, m) for c in ks):
+                break           # se murieron todas durante este pedido: no esperar en vano
             time.sleep(5 * 2 ** intento)
         if m != RESPALDO:
             print(f"   ⚠ {m} sin respuesta en ninguna clave ({str(ultimo)[:40]}…) → respaldo {RESPALDO}", file=sys.stderr)
@@ -212,7 +223,8 @@ def main():
     a = sys.argv[1:]
     if not a or a[0] in ("-h", "--help"):
         print(__doc__ + '\n    --pregunta "…"   una pregunta puntual en vez del cuestionario completo'
-              '\n    --local          Gemma-4-E4B en la GPU local (sin API); si no está o no entra, sale 2')
+              '\n    --local          Gemma-4-E4B en la GPU local (sin API); si no está o no entra, sale 2'
+              '\n    --tanda <T>      (opcional) tanda a la que se anota el pedido; sin él se deduce de las rutas')
         return {}
     local = "--local" in a
     a = [x for x in a if x != "--local"]
@@ -226,6 +238,14 @@ def main():
         i = a.index("--pregunta")
         pregunta = a[i + 1] + '\nRespondé SOLO un JSON: {"respuesta": "...", "por_que": "..."}'
         del a[i:i + 2]
+    # `--tanda <H29|FOUNDER-H61-RENOVADA-5>` (24-10, OPCIONAL): a qué tanda se anota el pedido en ~/.gemini_uso; sin el flag
+    # se deduce de las rutas de los cuadros (o queda «SIN-TANDA»). Nunca corta por no tenerlo.
+    tanda = None
+    if "--tanda" in a:
+        i = a.index("--tanda"); tanda = a[i + 1] if i + 1 < len(a) else None; del a[i:i + 2]
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "comun"))
+    from tanda_nombre import fijar_tanda_pedido  # noqa: E402
+    fijar_tanda_pedido(tanda, a)
     imgs = []
     # 12-10 (R74): un posicional que no existe y sin --pregunta = casi seguro la pregunta suelta → mensaje claro
     for x in a:

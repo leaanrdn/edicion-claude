@@ -48,7 +48,7 @@ def textos(content):
     return [b.get("text", "") for b in content or [] if isinstance(b, dict) and b.get("type") == "text"]
 
 
-def leer_sesion(f, pat):
+def leer_sesion(f, pat, pat_viejo=None, corte=None):
     msgs, tools, con_tanda = [], 0, 0
     for line in f.open(encoding="utf-8", errors="replace"):
         try:
@@ -58,10 +58,13 @@ def leer_sesion(f, pat):
         if e.get("isSidechain"):
             continue
         if e.get("type") == "assistant":
+            p = pat
+            if corte and pat_viejo is not None and e.get("timestamp"):   # antes del renombrado del 22-10 la H era otra
+                p = pat_viejo if datetime.fromisoformat(e["timestamp"].replace("Z", "+00:00")) < corte else pat
             for b in (e.get("message") or {}).get("content") or []:
                 if isinstance(b, dict) and b.get("type") == "tool_use":
                     tools += 1
-                    con_tanda += bool(pat.search(json.dumps(b.get("input"), ensure_ascii=False)))
+                    con_tanda += bool(p.search(json.dumps(b.get("input"), ensure_ascii=False)))
         elif e.get("type") == "user" and e.get("promptId") and not e.get("isMeta") and not e.get("isCompactSummary"):
             t = limpiar("\n".join(textos((e.get("message") or {}).get("content"))))
             if t:
@@ -80,6 +83,7 @@ def main():
     ap.add_argument("tanda")
     ap.add_argument("--desde", default="")
     ap.add_argument("--umbral", type=float, default=0.15)
+    ap.add_argument("--rehacer", action="store_true", help="re-deriva lo anotado de sesiones que siguen en disco")
     a = ap.parse_args()
     T = a.tanda
     tn = TN.resolver(T)
@@ -90,17 +94,47 @@ def main():
     else:
         base = re.escape(re.match(r"(R\d+|H\d+|[A-Z]+-?[A-Z0-9]*)", T).group(1))
     pat = re.compile(rf"(?<![A-Za-z0-9])(?:{base})(?![0-9])", re.I)
+    pat_viejo = pat
     tdir = TN.dl_dir(T)                            # Downloads/H29 · Downloads/R75-H19 · Downloads/FOUNDER/FOUNDER-H39
+    # 24-10 (auditoría): canon() recorta «-RENOVADA-N» → FOUNDER-H60-RENOVADA-4 (=H59) y -7 juntaban las MISMAS sesiones.
+    # Con carpeta exacta: rótulo/ruta literal + alias + la H que usaba Leandro ANTES del renombrado del 22-10.
+    corte = None
+    if tn and tn.founder and TN.clave_exacta(T):
+        try:
+            sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "analisis"))
+            import costo_edicion as CE  # noqa: E402
+            info = CE.info_tanda(T)
+            if info.get("clave"):
+                pat_tools, pat, pat_viejo, corte = info["rx_agente"], info["rx_mencion"], info["rx_mencion_viejo"], \
+                    CE.CORTE_RENOMBRE.astimezone()
+                tdir = TN.DL / "FOUNDER" / info["clave"]
+        except Exception as e:  # noqa: BLE001
+            print(f"   (aviso: sin nombre exacto, uso el prefijo: {e})", file=sys.stderr)
+    excluidas = set()                              # sesiones que no son de la tanda (p. ej. la auditoría que la nombra)
+    ex_p = Path(__file__).resolve().parents[2] / "analisis" / "_costos" / "sesiones_excluidas.txt"
+    if ex_p.exists():
+        excluidas = {l.split()[0] for l in ex_p.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")}
     if not tdir.exists():
         sys.exit(f"!! no existe {tdir}")
     out_j = tdir / "_CONSULTAS.json"
     viejas = json.loads(out_j.read_text(encoding="utf-8")) if out_j.exists() else []
     viejas = [c for c in viejas if limpiar(c["texto"])]          # un filtro nuevo también limpia lo ya anotado
+    if a.rehacer:   # 24-10: re-deriva lo que todavía tiene transcript; conserva sólo lo de sesiones ya borradas por Claude Code
+        vivas = {f.stem[:8] for f in PROY.glob("*.jsonl")}
+        viejas = [c for c in viejas if c["sesion"] not in vivas]
     vistas = {hashlib.md5((c["ts"] + c["texto"]).encode("utf-8")).hexdigest() for c in viejas}
     nuevas, ses_ok = [], 0
+    def la_nombra(m):
+        p = pat
+        if corte and m["ts"]:
+            p = pat_viejo if datetime.fromisoformat(m["ts"].replace("Z", "+00:00")) < corte else pat
+        return bool(p.search(m["texto"]))
+
     for f in sorted(PROY.glob("*.jsonl")):
-        msgs, frac = leer_sesion(f, pat)
-        nombra = [m for m in msgs if pat.search(m["texto"])]
+        if f.stem in excluidas:
+            continue
+        msgs, frac = leer_sesion(f, pat_tools, pat_viejo, corte) if corte else leer_sesion(f, pat)
+        nombra = [m for m in msgs if la_nombra(m)]
         if frac < a.umbral and not nombra:
             continue
         ses_ok += 1
@@ -113,7 +147,7 @@ def main():
             vistas.add(h)
             loc = datetime.fromisoformat(m["ts"].replace("Z", "+00:00")).astimezone()
             nuevas.append({"ts": m["ts"], "hora_local": loc.strftime("%d-%m %H:%M"), "sesion": f.stem[:8],
-                           "texto": m["texto"], "nombra_tanda": bool(pat.search(m["texto"])),
+                           "texto": m["texto"], "nombra_tanda": la_nombra(m),
                            "a_mitad_de_turno": m["a_mitad_de_turno"]})
     todas = sorted(viejas + nuevas, key=lambda c: c["ts"])
     out_j.write_text(json.dumps(todas, ensure_ascii=False, indent=1), encoding="utf-8")

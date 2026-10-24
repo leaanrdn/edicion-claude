@@ -32,6 +32,8 @@ from collections import defaultdict
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / "scripts" / "comun"))
+import transcripts_claude as TC      # 24-10: una sola lectura de transcripts (ve también los agentes de workflow)
 HOOK = REPO / ".claude" / "hooks" / "control_contexto.py"
 PROYECTO_CC = Path(os.path.expanduser("~/.claude/projects/c--Users-user-Downloads-EdicionClaude"))
 JSONL = Path(os.path.expanduser("~/.claude/control_contexto/mediciones.jsonl"))
@@ -146,23 +148,17 @@ def leer_transcripts(desde, hasta):
     out, vistos, pasos = [], set(), set()
     if not PROYECTO_CC.exists():
         return out
-    archivos = list(PROYECTO_CC.glob("*.jsonl")) + list(PROYECTO_CC.glob("*/subagents/*.jsonl"))
-    for p in archivos:
+    # 24-10: iter_transcripts ve los 3 layouts (coordinador, agente y agente de workflow); el glob viejo se perdía los wf_*
+    for tr in TC.iter_transcripts(PROYECTO_CC):
+        p = tr["path"]
         try:
             if desde and dt.date.fromtimestamp(p.stat().st_mtime) < desde:
                 continue
         except OSError:
             continue
-        es_ag = p.parent.name == "subagents"
-        sesion = p.parent.parent.name if es_ag else p.stem
-        tipo = "coordinador"
-        if es_ag:
-            tipo = "agente"
-            try:
-                meta = json.loads(p.with_suffix(".meta.json").read_text(encoding="utf-8"))
-                tipo = meta.get("agentType") or "agente"
-            except Exception:
-                pass
+        es_ag = TC.es_agente(p)
+        sesion = tr["sesion"]
+        tipo = (tr["meta"].get("agentType") or "agente") if es_ag else "coordinador"
         try:
             with open(p, encoding="utf-8", errors="replace") as f:
                 for raw in f:

@@ -229,7 +229,14 @@ def _salida_contexto(evento, texto):
 
 def transcript_de_agente(transcript, agent_id):
     base = transcript[:-6] if transcript.lower().endswith(".jsonl") else transcript
-    return os.path.join(base, "subagents", f"agent-{agent_id}.jsonl")
+    directo = os.path.join(base, "subagents", f"agent-{agent_id}.jsonl")
+    if os.path.exists(directo):
+        return directo
+    # 24-10: los agentes de workflow viven en subagents/workflows/wf_*/agent-<id>.jsonl
+    import glob
+    hallados = glob.glob(os.path.join(glob.escape(base), "subagents", "**", f"agent-{glob.escape(str(agent_id))}.jsonl"),
+                         recursive=True)
+    return hallados[0] if hallados else directo
 
 
 # ── checkpoint ──────────────────────────────────────────────────────────────────────────────────

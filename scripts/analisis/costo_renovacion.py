@@ -23,17 +23,20 @@ CÓMO MIDE (misma cuenta que `costo_edicion.py`: pasos por `message.id`, tokens 
   parte de los pasos nombró su etapa (el resto es heredado). Una tanda con «directo» bajo se mira con cuidado.
 ⚠ Un agente con `[TAREA: EDICION|CORRECCION …]` o de tipo `editor` va entero a EDICION (fuera de los docs).
 """
-import argparse, datetime as dt, json, re, statistics, sys
+import argparse, datetime as dt, json, os, re, statistics, sys
 from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "comun"))
-from costo_edicion import BASE, etiqueta_de, ts  # noqa: E402
+from costo_edicion import (BASE, etiqueta_de, ts, TC, info_tanda, entregables, parse_dt, fmt_u, fmt_modelos,  # noqa: E402
+                           CORTE_RENOMBRE)
 import tanda_nombre as TN  # noqa: E402  (16-10) R<NN> viejo y H<NN> nuevo; R76 = H29
 
 RAIZ = Path(__file__).resolve().parents[2]
-BASE_JSON = RAIZ / "analisis/_costos/renovaciones.json"
+COSTOS = Path(os.environ.get("EDICION_COSTOS_DIR") or RAIZ / "analisis/_costos")   # el env es para probar sin tocar el árbol
+BASE_JSON = COSTOS / "renovaciones.json"
+EXTRA = []   # (clave de salida, info_tanda) de las tandas FOUNDER pedidas por nombre exacto: sus menciones no son «R<NN>/H<NN>»
 
 # (clave, qué se hace, con qué) — en el ORDEN en que se hace. Es lo que imprime `--plan`.
 ETAPAS = [
@@ -107,8 +110,14 @@ def etapa_de_paso(tools):
     return etapa_de(s), s
 
 
-def tandas_de(s):
-    return sorted({TN.canon(("R" + r) if r else ("H" + h)) for r, h in TANDA.findall(s)})
+def tandas_de(s, t=None):
+    """Tandas nombradas en un texto. `t` = hora del texto: las H de Leandro se corrieron el 22-10 (CORTE_RENOMBRE),
+    una «H59» anterior es otra carpeta que la «H59» de hoy (ver costo_edicion.info_tanda)."""
+    out = {TN.canon(("R" + r) if r else ("H" + h)) for r, h in TANDA.findall(s)}
+    if EXTRA:
+        viejo = bool(t and ts(t) and ts(t) < CORTE_RENOMBRE)
+        out |= {k for k, i in EXTRA if i["rx_mencion_viejo" if viejo else "rx_mencion"].search(s)}
+    return sorted(out)
 
 
 def leer(p):
@@ -119,7 +128,7 @@ def leer(p):
             lineas.append(json.loads(l))
         except Exception:
             pass                                   # línea truncada de la sesión en curso
-    sub = p.parent.name == "subagents"
+    sub = TC.es_agente(p)          # también los de workflow (subagents/workflows/wf_*)
     grupos, eventos = {}, []
     for d in lineas:
         m, t = d.get("message") or {}, d.get("timestamp")
@@ -127,7 +136,7 @@ def leer(p):
             continue
         if d.get("type") == "assistant" and m.get("usage"):
             mid = m.get("id") or d.get("uuid")
-            g = grupos.setdefault(mid, {"u": m["usage"], "tools": [], "t": t, "seg": 0.0})
+            g = grupos.setdefault(mid, {"u": m["usage"], "tools": [], "t": t, "seg": 0.0, "modelo": m.get("model") or ""})
             g["tools"] += [c for c in (m.get("content") or []) if isinstance(c, dict) and c.get("type") == "tool_use"]
             eventos.append(("a", t, mid))
         elif d.get("type") == "user":
@@ -142,10 +151,9 @@ def leer(p):
     # estado inicial: en un agente, la tanda y la etapa salen de SU pedido y la tanda queda fija
     tandas, etapa, fija, forzada = [], None, False, None
     if sub:
-        pedido = next((x[2] for x in eventos if x[0] == "u"), "")
-        meta = p.with_suffix("").with_suffix(".meta.json")
-        tipo = json.loads(meta.read_text(encoding="utf-8")).get("agentType", "") if meta.exists() else ""
-        tandas, fija = tandas_de(pedido[:3000]), True
+        pedido = TC.pedido_inicial(p) or next((x[2] for x in eventos if x[0] == "u"), "")   # sin el preámbulo de workflow
+        tipo = TC._meta(p).get("agentType", "")
+        tandas, fija = tandas_de(pedido[:3000], eventos[0][1] if eventos else None), True
         if etiqueta_de(pedido)[0] in ("EDICION", "CORRECCION") or tipo == "editor":
             forzada = "EDICION"
         etapa = forzada or etapa_de(pedido[:1500])
@@ -174,7 +182,7 @@ def leer(p):
                 if not sub:
                     etapa = None                   # la etapa NO cruza un pedido de Leandro: turno sin comando → OTRO
                 if not fija:
-                    tm = tandas_de((dato or "")[:800])
+                    tm = tandas_de((dato or "")[:800], t)
                     if tm:
                         tandas = tm
                     elif OTRA_COSA.search((dato or "")[:800]):
@@ -193,7 +201,7 @@ def leer(p):
             etapa = None
             continue
         if not fija:
-            tm = tandas_de(s)
+            tm = tandas_de(s, g["t"])
             if tm:
                 tandas = tm
         e = forzada or e
@@ -202,7 +210,9 @@ def leer(p):
         u = g["u"]
         raw = u.get("input_tokens", 0) + u.get("cache_creation_input_tokens", 0) + u.get("cache_read_input_tokens", 0) + u.get("output_tokens", 0)
         eq = u.get("input_tokens", 0) + 1.25 * u.get("cache_creation_input_tokens", 0) + 0.1 * u.get("cache_read_input_tokens", 0) + 5 * u.get("output_tokens", 0)
-        paso = dict(tandas=list(tandas), etapa=etapa or "OTRO", directo=bool(e), tokens=raw, eq=eq, g=g, t=g["t"], agente=sub)
+        eqm = TC.unidades([{"usage": u, "modelo": g["modelo"]}])["eq_modelo"]
+        paso = dict(tandas=list(tandas), etapa=etapa or "OTRO", directo=bool(e), tokens=raw, eq=eq, eq_modelo=eqm,
+                    modelo=g["modelo"] or "?", g=g, t=g["t"], agente=sub)
         pasos.append(paso); turno.append(paso)
     cerrar_turno()
     for x in pasos:
@@ -210,24 +220,39 @@ def leer(p):
     return pasos
 
 
-def medir(objetivo, desde):
-    """→ {tanda: {etapa: {hilo|agentes: {pasos, tokens, eq, min, directo}}, _t0, _t1}}"""
+def medir(objetivo, desde, hasta=None, ventana=False):
+    """→ {tanda: {etapa: {hilo|agentes: {pasos, tokens, eq, eq_modelo, min, directo}}, _t0, _t1, _totales}}
+    `ventana`: --desde/--hasta explícitos → cuenta sólo los PASOS dentro de [desde, hasta) (agentes y hilo);
+    si no, `desde` sólo descarta transcripciones viejas (como siempre)."""
     out = {t: defaultdict(lambda: {"hilo": defaultdict(float), "agentes": defaultdict(float)}) for t in objetivo}
+    tot = {t: {"hilo": defaultdict(float), "agentes": defaultdict(float)} for t in objetivo}
+    modelos = {t: defaultdict(lambda: defaultdict(float)) for t in objetivo}
     rango = {t: [None, None] for t in objetivo}
-    rx = re.compile("|".join(re.escape(t) for t in objetivo), re.I)
-    for p in BASE.rglob("*.jsonl"):
+    extra = {k: i for k, i in EXTRA}
+    pats = [i["rx_mencion"].pattern + "|" + i["rx_mencion_viejo"].pattern if t in extra else re.escape(t)
+            for t in objetivo for i in [extra.get(t)]]
+    rx = re.compile("|".join(pats), re.I)
+    for tr in TC.iter_transcripts():               # coordinador + agentes + agentes de workflow (wf_*)
+        p = tr["path"]
         if dt.datetime.fromtimestamp(p.stat().st_mtime) < desde:
             continue
         if not rx.search(p.read_text(encoding="utf-8", errors="replace")):
             continue                               # la transcripción no nombra ninguna de las tandas pedidas
         for x in leer(p):
+            if ventana and not (desde <= ts(x["t"]) < (hasta or dt.datetime.now())):
+                continue
             for t in x["tandas"]:
                 if t not in out:
                     continue
                 k = 1 / len(x["tandas"])
-                c = out[t][x["etapa"]]["agentes" if x["agente"] else "hilo"]
-                c["pasos"] += k; c["tokens"] += k * x["tokens"]; c["eq"] += k * x["eq"]
+                quien = "agentes" if x["agente"] else "hilo"
+                c = out[t][x["etapa"]][quien]
+                c["pasos"] += k; c["tokens"] += k * x["tokens"]; c["eq"] += k * x["eq"]; c["eq_modelo"] += k * x["eq_modelo"]
                 c["min"] += k * x["seg"] / 60; c["directo"] += k * x["directo"]
+                T = tot[t][quien]
+                T["pasos"] += k; T["crudo"] += k * x["tokens"]; T["eq"] += k * x["eq"]; T["eq_modelo"] += k * x["eq_modelo"]
+                M_ = modelos[t][x["modelo"]]
+                M_["pasos"] += k; M_["crudo"] += k * x["tokens"]; M_["eq"] += k * x["eq"]; M_["eq_modelo"] += k * x["eq_modelo"]
                 r = rango[t]
                 r[0] = min(r[0] or x["t"], x["t"]); r[1] = max(r[1] or x["t"], x["t"])
     res = {}
@@ -236,6 +261,9 @@ def medir(objetivo, desde):
             continue
         res[t] = {e: {q: {k: round(v, 1) for k, v in c.items()} for q, c in d.items() if c} for e, d in out[t].items()}
         res[t]["_t0"], res[t]["_t1"] = (ts(rango[t][0]).isoformat(timespec="minutes"), ts(rango[t][1]).isoformat(timespec="minutes"))
+        # campos NUEVOS (24-10): las 3 unidades de TODAS las etapas + reparto por modelo (los de arriba no cambian)
+        res[t]["_totales"] = {q: {k: round(v) for k, v in c.items()} for q, c in tot[t].items()}
+        res[t]["_por_modelo"] = {m: {k: round(v) for k, v in c.items()} for m, c in modelos[t].items()}
     return res
 
 
@@ -278,7 +306,13 @@ def informe(t, d, b):
     for e, nombre in FUERA:
         if e in d:
             L.append(fila(nombre, [e]))
-    L += ["", "tokens = reales (input + caché + output) · min de hilo = reloj activo, sin la espera a Leandro · los min de "
+    tt = d.get("_totales")
+    if tt:     # (24-10) las 3 unidades de TODAS las etapas, hilo y agentes, y el reparto por modelo
+        U = lambda q: dict(crudo=tt[q].get("crudo", 0), eq=tt[q].get("eq", 0), eq_modelo=tt[q].get("eq_modelo", 0), pasos=tt[q].get("pasos", 0))
+        L += ["", f"**Unidades (todas las etapas)** — hilo: {fmt_u(U('hilo'))} · agentes: {fmt_u(U('agentes'))}",
+              "por modelo: " + fmt_modelos({"por_modelo": d.get("_por_modelo", {})})]
+    L += ["", "tokens = reales (input + caché + output) = CRUDO · EQ = in+1,25·cw+0,1·cr+5·out · EQ_MODELO = EQ con caché 1 h ×2 y precio del "
+          "modelo (estimado) · min de hilo = reloj activo, sin la espera a Leandro · los min de "
           "agentes corren en paralelo, no se suman · «directo» = pasos que nombraron su etapa (el resto, heredado).",
           "Atribución por mención (`costo_renovacion.py`, cabecera): MEDIDO con ese margen, no exacto."]
     return "\n".join(L)
@@ -323,32 +357,56 @@ def pendiente(medidas=()):
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
-    ap.add_argument("tandas", nargs="*", help="R70 [R71 …]")
+    ap.add_argument("tandas", nargs="*", help="R70 [R71 …] · H61 · FOUNDER-H61-RENOVADA-5 (nombre EXACTO de la carpeta)")
     ap.add_argument("--plan", action="store_true", help="las etapas + la base medida (se lee ANTES de empezar)")
-    ap.add_argument("--desde", help="sólo transcripciones modificadas desde esta fecha (default: 60 días)")
+    ap.add_argument("--desde", help="«AAAA-MM-DD HH:MM» hora local: con --desde/--hasta SÓLO cuentan los pasos de esa ventana "
+                                    "(agentes e hilo); sin ellos, descarta transcripciones anteriores a la fecha (default: 60 días)")
+    ap.add_argument("--hasta", help="«AAAA-MM-DD HH:MM» hora local (default: ahora)")
     ap.add_argument("--no-fijar", action="store_true", help="medir sin tocar la base")
     a = ap.parse_args()
     if a.plan or not a.tandas:
         plan()
         return pendiente(None)
-    objetivo = [TN.canon(t.upper()) for t in a.tandas]
-    desde = dt.datetime.fromisoformat(a.desde) if a.desde else dt.datetime.now() - dt.timedelta(days=60)
-    res, b = medir(objetivo, desde), base()
+    infos = [info_tanda(t) for t in a.tandas]
+    amb = [t for t, i in zip(a.tandas, infos) if i["ambiguo"]]
+    if amb and not (a.desde or a.hasta):
+        sys.exit(f"{', '.join(amb)}: nombre AMBIGUO (matchea varias carpetas). Pedí el nombre exacto de la carpeta "
+                 f"(p. ej. FOUNDER-H60-RENOVADA-7) o una ventana: --desde \"AAAA-MM-DD HH:MM\" --hasta \"AAAA-MM-DD HH:MM\"")
+    EXTRA[:] = [(i["arch"], i) for i in infos if i["clave"] or i["ambiguo"]]   # FOUNDER: se atribuye por nombre exacto
+    objetivo = [i["arch"] if (i["clave"] or i["ambiguo"]) else TN.canon(t.upper()) for t, i in zip(a.tandas, infos)]
+    ventana = bool(a.desde or a.hasta)
+    desde = parse_dt(a.desde) if a.desde else dt.datetime.now() - dt.timedelta(days=60)
+    hasta = parse_dt(a.hasta) if a.hasta else None
+    res, b = medir(objetivo, desde, hasta, ventana), base()
     nuevas = [t for t in res if t not in b]
-    for t in objetivo:
+    cero = []
+    for t, i in zip(objetivo, infos):
         if t not in res:
             print(f"{t}: ninguna transcripción la nombra desde {desde:%Y-%m-%d} (los registros duran 90 días)")
+            ent = entregables(i)
+            if ent:   # ⚠ una tanda con entregables no puede medir 0 (así H61 daba «0,0 M»): no se escribe nada
+                print(f"⚠ CERO SOSPECHOSO: {t} tiene entregables ({'; '.join(ent)}) pero el medidor da 0 pasos / 0 tokens"
+                      f"{' en la ventana ' + str(desde) + ' → ' + str(hasta or 'ahora') if ventana else ''}. NO se guarda nada.")
+                cero.append(t)
             continue
         txt = informe(t, res[t], b)
         print(txt + "\n")
-        if not a.no_fijar:
+        if not a.no_fijar and not ventana:
             b[t] = res[t]
+            BASE_JSON.parent.mkdir(parents=True, exist_ok=True)
             (BASE_JSON.parent / f"{t}-costo-renovacion.md").write_text(txt + "\n", encoding="utf-8")
-    if not a.no_fijar and res:
+    if ventana and res and not a.no_fijar:
+        print("(ventana explícita --desde/--hasta: medición PARCIAL, no se toca la base)")
+    elif not a.no_fijar and res:
         BASE_JSON.parent.mkdir(parents=True, exist_ok=True)
         BASE_JSON.write_text(json.dumps(b, ensure_ascii=False, indent=1), encoding="utf-8")
-        print(f"-> base actualizada: {BASE_JSON.relative_to(RAIZ)}")
+        try:
+            print(f"-> base actualizada: {BASE_JSON.relative_to(RAIZ)}")
+        except ValueError:
+            print(f"-> base actualizada: {BASE_JSON}")
     pendiente(nuevas)
+    if cero:
+        sys.exit(2)
 
 
 if __name__ == "__main__":

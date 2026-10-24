@@ -17,15 +17,15 @@ Downloads/R<NN>/<pieza>/_INFORME.json (veredicto_cierre).
 BASE medida (R70 16,2 M/pieza, R71 23,9 M/pieza); objetivo <= 13 M/pieza. Sin pasos: el parseo es del .md.
 Correcciones de Leandro: no hay forma confiable de contarlas desde el disco -> campo «sin medir».
 """
-import argparse, json, re, sys
+import argparse, json, os, re, sys
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ / "scripts" / "comun"))
 import tanda_nombre as tn  # noqa: E402  (16-10: H<NN> y R<NN>; R76 == H29)
-COSTOS = RAIZ / "analisis/_costos"
-LEDGER = RAIZ / "analisis/OPTIMIZACIONES-LEDGER.md"
+COSTOS = Path(os.environ.get("EDICION_COSTOS_DIR") or RAIZ / "analisis/_costos")   # el env es para probar sin tocar el árbol
+LEDGER = COSTOS.parent / "OPTIMIZACIONES-LEDGER.md"
 REG = COSTOS / "registro-edicion.json"
 DOWNLOADS = Path.home() / "Downloads"
 BASES = ("R70", "R71")          # tandas ANTERIORES al plan: son la base, no el piloto
@@ -45,7 +45,7 @@ ACCION = {
 
 def leer_costo(t):
     r = tn.resolver(t)
-    f = next((COSTOS / f"{n}-costo-edicion.md" for n in (r.nombres if r else [t])
+    f = next((COSTOS / f"{n}-costo-edicion.md" for n in [t] + (r.nombres if r else [])     # el nombre exacto primero (24-10)
               if (COSTOS / f"{n}-costo-edicion.md").exists()), COSTOS / f"{t}-costo-edicion.md")
     if not f.exists():
         return None
@@ -171,7 +171,12 @@ def main():
     ap.add_argument("tanda")
     ap.add_argument("--seco", action="store_true", help="no escribe el .md ni el ledger")
     a = ap.parse_args()
-    t = tn.canon(a.tanda).upper() if tn.resolver(a.tanda) else a.tanda.upper()
+    # (24-10) NOMBRE EXACTO primero: «FOUNDER-H61-RENOVADA-5» tiene su propio -costo-edicion.md; canon() lo recortaba a
+    # FOUNDER-H61 y el piloto no encontraba el informe (o medía otra tanda: -RENOVADA-4 y -7 compartían prefijo)
+    if (COSTOS / f"{a.tanda.upper()}-costo-edicion.md").exists():
+        t = a.tanda.upper()
+    else:
+        t = tn.canon(a.tanda).upper() if tn.resolver(a.tanda) else a.tanda.upper()
     r = reporte(t)
     if r[0] is None:
         print(r[1]); sys.exit(1)

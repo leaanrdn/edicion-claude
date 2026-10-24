@@ -69,21 +69,87 @@ OTROS = "Otros"
 
 # la fila DICE que su arreglo ya es automático (motor, default o gate)
 #   «ARREGLADO»/«RESUELTO» sólo en MAYÚSCULAS (la marca de la casa): «resuelto como…» en minúscula NO es un arreglo
+#   24-10 (auditoría): contra las 1.822 filas reales sólo 12 calzaban. La casa escribe el arreglo como COLUMNA que ARRANCA con
+#   «✅ arreglado 04-10: …» / «Arreglado 09-10: …» / «Ya resuelto (09-10) …» / «corregido …» (minúscula, sin ser la marca en mayúsculas)
 RESUELTO = re.compile(r"(?-i:ARREGLADO|RESUELTO)|ya es (el )?default|ya es (un )?gate|(gate|control) nuevo"
                       r"|nuevo (gate|control)|✅[^|]{0,40}(gate|default|motor)"
-                      r"|(arreglado|resuelto) en el (motor|gate|script)|ya lo (corta|frena|mide|hace) (el|solo)", re.I)
-FECHA = re.compile(r"\((\d{1,2})-(\d{1,2})")
+                      r"|(arreglado|resuelto) en el (motor|gate|script)|ya lo (corta|frena|mide|hace) (el|solo)"
+                      r"|(?:^|\|)\s*(?:✅\s*)?(?:ya\s+)?(?:arreglad|resuelt|corregid|incorporad)[oa]\b(?=\s*(?:\(?\d{1,2}[-/]\d{1,2}|[:;.,(]|\||$))", re.I)
+# ✅ pelado en la ÚLTIMA columna = «asentado» (la fila ya se llevó a regla/runbook): cuenta como resuelta para el ranking
+# (`resuelto()`), pero NO para la poda: eso no dice que haya un arreglo en motor/gate.
+PENDIENTE = re.compile(r"^(?:⏳|⏭|⚠|❌|🔥)|pendiente|falta\b|sin resolver", re.I)
+FECHA = re.compile(r"\(\s*(\d{1,2})[-/](\d{1,2})(?!\d)")                       # (24-10, COORDINADOR) · (24/10 H61 ad2, editor)
+FECHA_ISO = re.compile(r"\b(20\d\d)-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])\b")  # 2026-10-24
+# sin paréntesis («ARREGLADO 21-10 tarde», «el 30-09»): 2 dígitos + 2 dígitos y no una medida («10-12 s», «20-30 %»)
+FECHA_SUELTA = re.compile(r"(?<![\d.,/:\-])(0[1-9]|[12]\d|3[01])[-/](0[1-9]|1[0-2])(?![\d.,:/\-]?\d)(?!\s*(?:s\b|seg|%|px|fps|k\b|min|cuadros|frames|palabras|clips|bloques))")
 VISTO_LEANDRO = re.compile(r"leandro", re.I)
+# quién lo anotó: va en el paréntesis del arranque «(24-10, COORDINADOR)», «(12-10 H25 ad9, editor)», «(13-10, EDITOR H32 ad7)»
+CABECERA = re.compile(r"^[\s|*_`>✅⚠\-]*\(([^)]{0,120})\)")
+ROLES = [("editor", re.compile(r"\beditor\b", re.I)), ("coordinador", re.compile(r"\bcoordinador\b", re.I)),
+         ("herramienta", re.compile(r"\bherramienta\b", re.I)), ("parche", re.compile(r"\bparche\b", re.I)),
+         ("agente", re.compile(r"\bagente\b", re.I)), ("leandro", re.compile(r"\bleandro\b", re.I))]
+
+
+def _dia(d, m):
+    """dd/mm de ESTE año; si cae en el futuro es del año pasado (las filas no tienen año)."""
+    try:
+        f = dt.date(ANIO, int(m), int(d))
+    except ValueError:
+        return None
+    return f.replace(year=ANIO - 1) if f > HOY + dt.timedelta(days=1) else f
 
 
 def fecha_de(texto):
-    m = FECHA.search(texto[:80])
+    """Fecha de la fila: «(dd-mm …)» / «(dd/mm …)» al arrancar; si no, ISO; si no, un dd-mm suelto en los primeros 400 car."""
+    for m in FECHA.finditer(texto[:120]):
+        f = _dia(m.group(1), m.group(2))
+        if f:
+            return f
+    m = FECHA_ISO.search(texto[:400])
+    if m:
+        try:
+            return dt.date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+        except ValueError:
+            pass
+    for m in FECHA_SUELTA.finditer(texto[:400]):
+        f = _dia(m.group(1), m.group(2))
+        if f:
+            return f
+    return None
+
+
+def autoria(texto):
+    """(rol, pieza/tema) de la cabecera «(24-10 H61 ad2, editor)»: rol = el 1.º de editor/coordinador/herramienta/parche/agente/
+    leandro que aparece en ella (None si no hay cabecera o no nombra uno)."""
+    m = CABECERA.match(texto.strip())
     if not m:
         return None
-    try:
-        return dt.date(ANIO, int(m.group(2)), int(m.group(1)))
-    except ValueError:
-        return None
+    cab = m.group(1)
+    hall = [(r.search(cab).start(), nom) for nom, r in ROLES if r.search(cab)]
+    return min(hall)[1] if hall else None
+
+
+def ultima_col(l):
+    cols = [x.strip() for x in l.strip().strip("|").split("|")]
+    return cols[-1] if cols else ""
+
+
+def asentada(l):
+    """✅ pelado (o «✅ …» sin marca de pendiente) en la última columna de una fila de tabla."""
+    ult = ultima_col(l) if l.lstrip().startswith("|") else ""
+    return ult.startswith("✅") and not PENDIENTE.search(ult[1:40])
+
+
+def resuelto_motor(l):
+    """La fila DICE que su arreglo ya es automático (RESUELTO). Una última columna que arranca con ⏳/⏭/⚠ NO lo es, aunque el
+    resto de la fila hable de un arreglo. Es lo que mira la PODA."""
+    ult = ultima_col(l) if l.lstrip().startswith("|") else ""
+    return bool(RESUELTO.search(l)) and not re.match(r"^(?:⏳|⏭|⚠|❌)", ult)
+
+
+def resuelto(l):
+    """Resuelta en motor/gate o asentada con ✅ en la última columna (para el ranking y el conteo)."""
+    return resuelto_motor(l) or asentada(l)
 
 
 def tema_de(texto):
@@ -159,7 +225,14 @@ def corto(s, n=150):
     return s if len(s) <= n else s[:n - 1] + "…"
 
 
-def informe(dias):
+def f_reciente(sint, l, desde):
+    f = fecha_de(sint) or fecha_de(l)
+    return bool(f and f >= desde)
+
+
+def informe(dias, salida=None):
+    salida = Path(salida) if salida else SALIDA
+    autores = Counter()
     desde = HOY - dt.timedelta(days=dias)
     filas = leer_imprevistos()
     errores = leer_errores()
@@ -170,8 +243,13 @@ def informe(dias):
         f = fecha_de(sint) or fecha_de(l)
         c = st[t]
         c["total"] += 1
-        if RESUELTO.search(l):
+        if resuelto_motor(l):
             c["resuelto"] += 1
+        elif asentada(l):
+            c["asentado"] += 1
+        rol = autoria(sint)
+        if rol and f_reciente(sint, l, desde):
+            autores[rol] += 1
         if f and f >= desde:
             c["recientes"] += 1
             c["dias:" + f.isoformat()] += 1
@@ -235,8 +313,14 @@ def informe(dias):
           "|---|---|---|---|"]
     for n, pieza, paso, falta in espera:
         L.append(f"| {n} | {pieza} | {corto(paso, 160)} | {corto(falta, 160)} |")
-    SALIDA.write_text("\n".join(L) + "\n", encoding="utf-8")
-    print(f"informe → {SALIDA}")
+    if autores:
+        L += ["", f"_Quién anotó las filas de los últimos {dias} días: " +
+              " · ".join(f"{k} {v}" for k, v in autores.most_common()) + "._"]
+    salida.write_text("\n".join(L) + "\n", encoding="utf-8")
+    print(f"informe → {salida}")
+    n_fecha = sum(1 for _, _, l, s in filas if fecha_de(s) or fecha_de(l))
+    print(f"filas: {len(filas)} · con fecha: {n_fecha} · resueltas en motor/gate: {sum(c['resuelto'] for c in st.values())} · "
+          f"asentadas ✅: {sum(c['asentado'] for c in st.values())}")
     print(f"temas: {len(orden)} · pendientes de sistema: {len(pend)} · esperan a Leandro: {len(espera)}")
     for i, t in enumerate(orden[:5], 1):
         print(f"  {i}. {t}: puntaje {puntaje[t]} ({st[t]['recientes']} recientes, {st[t]['leandro_rec']} vistos por Leandro)")
@@ -253,7 +337,7 @@ def podar(aplicar):
         if l.startswith("## "):
             sec = l[3:].strip()
             continue
-        if not sec or not es_entrada(l) or not RESUELTO.search(l):
+        if not sec or not es_entrada(l) or not resuelto_motor(l):
             continue   # sin sección «§N» no se mueve (el ranking de diagnostico_rojo.py la usa)
         sig = lineas[i + 1] if i + 1 < len(lineas) else ""
         if not l.startswith("|") and sig.startswith((" ", "\t")) and sig.strip():
@@ -310,11 +394,12 @@ def main():
     ap.add_argument("--dias", type=int, default=14)
     ap.add_argument("--podar", action="store_true")
     ap.add_argument("--aplicar", action="store_true")
+    ap.add_argument("--salida", help="escribir el informe acá en vez de Downloads/PENDIENTES-SISTEMA.md")
     a = ap.parse_args()
     if a.podar:
         podar(a.aplicar)
     else:
-        informe(a.dias)
+        informe(a.dias, a.salida)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,9 @@
+{
+  "fecha": "24-10",
+  "quien": "COORDINADOR auditoría F1",
+  "imprevisto": {
+    "sintoma": "Medidor da «0,0 M» (H61, ≈64 M reales) o mezcla tandas (FOUNDER-H60-R4 y -R7 con las mismas consultas); Gemini tanda=null; comandos FALLIDOS sin fila",
+    "causa": "filtro parent=='subagents' no ve subagents/workflows/wf_*; canon() recorta -RENOVADA-N; hook ignoraba PostToolUseFailure",
+    "accion": "ARREGLADO 24-10: transcripts_claude.py + clave_exacta/ALIAS_CARPETA; FOUNDER con nombre EXACTO, co-editadas con --con; test_medidores.py"
+  }
+}

@@ -90,14 +90,28 @@ def sfx_propios(proy, ad, tmp, gain_voz_nueva):
         return None
     # 18-10 (H39 ad7-v2): el tono puede vivir en una VERSIÓN nueva (lo entregado no se pisa) → el mp4 que sonido_broll
     # mezcló es el que coincide con «salida» [tamaño, mtime_ns] de su informe, no siempre el espejo de la raíz
-    for q in [ent, *sorted((DL / "FINAL CLAUDE" / proy.name).rglob(f"*-{ad}*.mp4"))]:
+    cands = [ent, *sorted((DL / "FINAL CLAUDE" / proy.name).rglob(f"*-{ad}*.mp4"))]
+    # 24-10 (H61-v2): la versión nueva vive en una carpeta HERMANA (`_edicion.json[adN].entrega` = …-V2/); sin esto el
+    # completo salía SIN el tono (medido: 4 kHz −23,8 dB en el hook → −39,5 en el completo) y avisaba «ninguno».
+    try:
+        e_dir = (json.loads((proy / "_edicion.json").read_text(encoding="utf8")).get(ad) or {}).get("entrega")
+        if e_dir:
+            cands += sorted(Path(e_dir).glob(f"*-{ad}*.mp4"))
+    except Exception:
+        pass
+    hallado = False
+    for q in cands:
         try:
             st = q.stat()
         except OSError:
             continue
         if [st.st_size, st.st_mtime_ns] == inf.get("salida"):
-            ent = q
+            ent, hallado = q, True
             break
+    if inf.get("salida") and not hallado:
+        print(f"   !! {ad}: SFX propios ({', '.join(x['tipo'] for x in sonidos)}) en _sonido_broll.json pero NO encuentro el "
+              f"entregable que mezcló sonido_broll (salida {inf.get('salida')}) → el completo sale SIN esos sonidos")
+        return None
     if not ent.exists():
         return None
     print(f"   sfx propios del hook desde {ent.name}")

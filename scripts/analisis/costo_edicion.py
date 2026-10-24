@@ -20,9 +20,12 @@ from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "comun"))
 from costo_agentes import analizar  # noqa: E402  (misma cuenta por message.id y mismas categorías)
+import transcripts_claude as TC  # noqa: E402  (24-10: UNA lectura de transcripciones; ve también subagents/workflows/wf_*)
+import tanda_nombre as TN  # noqa: E402
 
-BASE = Path.home() / ".claude/projects/C--Users-user-Downloads-EdicionClaude"
+BASE = TC.BASE   # los otros medidores lo importan de acá
 PIEZA = re.compile(r"\b(R\d{2})\b[\s/\-·,]*(?:pieza\s*)?\b((?:c|ad)[A-Z]*\d+[a-z]?)\b|\b(FOUNDER)\b.*?\b(lejo\d|adh\d)\b|\b(lejo\d|adh\d)\b", re.I | re.S)
 
 
@@ -72,6 +75,9 @@ def ts(s):
 
 
 def prompt_de(p):
+    t = TC.pedido_inicial(p)       # sin el preámbulo «[Workflow harness…]» de los agentes de workflow
+    if t:
+        return t
     for l in p.read_text(encoding="utf-8", errors="replace").splitlines()[:6]:
         try:
             d = json.loads(l)
@@ -95,6 +101,173 @@ def pieza_de(txt):
     return " ".join(g[:2]).upper() if len(g) > 1 else g[0].upper()
 
 
+# ---- 24-10 (auditoría de medidores): ventana, tanda por NOMBRE EXACTO y las 3 unidades --------------------------------
+# Compartido con costo_edicion_tanda.py y costo_renovacion.py (importan de acá). Antes la tanda se atribuía recortando el
+# nombre (FOUNDER-H60-RENOVADA-7 → FOUNDER-H60 = otra tanda) y los agentes de workflow no se veían: H61 dio «0,0 M».
+_BARE = re.compile(r"^([RH]\d{1,3})$", re.I)    # nombre CORTO de Leandro; «FOUNDER-H60» (con prefijo) es el de la carpeta, literal
+_FOUNDER_CLAVE = re.compile(r"^FOUNDER-(H\d+)-RENOVADA-(\d+)$", re.I)
+
+
+def parse_dt(s):
+    """«AAAA-MM-DD HH:MM» (hora local de la máquina) → datetime naive; None si no viene."""
+    return dt.datetime.fromisoformat(str(s).strip().replace("T", " ")) if s else None
+
+
+def _candidatas(prefijo):
+    """Carpetas «<prefijo>-*» (sin -CRUDOS/-10S) en Downloads/ y Downloads/FOUNDER/."""
+    out = set()
+    for b in (TN.DL, TN.DL / "FOUNDER"):
+        if b.is_dir():
+            out |= {d.name for d in b.iterdir() if d.is_dir() and re.match(rf"^{re.escape(prefijo)}-", d.name, re.I)
+                    and not re.search(r"-(CRUDOS|10S)$", d.name, re.I)}
+    return sorted(out)
+
+
+def info_tanda(x):
+    """Resuelve el nombre pedido a la tanda REAL. → dict:
+      clave   nombre literal de la carpeta («FOUNDER-H60-RENOVADA-7»); None si es ambigua o es una tanda vieja sin carpeta
+      h       el nombre que usa Leandro (H54 para la carpeta FOUNDER-H59-RENOVADA-3: ALIAS_CARPETA)
+      ambiguo True si el nombre matchea varias carpetas («FOUNDER-H60», «H60») → el medidor exige --desde/--hasta
+      arch    nombre para los archivos de salida · rx_agente / rx_mencion regex para atribuir agentes / pedidos."""
+    X = str(x).strip().upper()
+    info = dict(pedido=str(x), clave=None, h=None, ambiguo=False, prefijo=None, nombres=[])
+    m = _BARE.match(X)
+    if m:
+        hh = TN.canon(m.group(1))                          # R76 → H29
+        inv = [c for c, v in TN.ALIAS_CARPETA.items() if v == hh]
+        clave = inv[0] if inv else (TN.clave_exacta("FOUNDER-" + hh) if hh.startswith("H") else None)
+        pref = "FOUNDER-" + hh
+        info["h"] = hh
+    else:
+        clave = TN.clave_exacta(X)
+        pref = X
+    if clave is None:
+        cand = _candidatas(pref) if pref.startswith("FOUNDER-") else []
+        if m:       # nombre CORTO (así habla Leandro): «H60» es la carpeta sin alias (-7); FOUNDER-H60-RENOVADA-4 es H59
+            cand = [c for c in cand if not TN.alias_carpeta(c)]
+        if len(cand) > 1:
+            info["ambiguo"], info["prefijo"] = True, pref
+        elif len(cand) == 1:
+            clave = cand[0]
+    if clave:
+        mm = _FOUNDER_CLAVE.match(clave)
+        info["clave"] = clave
+        info["h"] = TN.alias_carpeta(clave) or (mm.group(1).upper() if mm else info["h"])
+    elif not info["ambiguo"]:
+        t = TN.resolver(X)
+        info["nombres"] = list(t.nombres) if t else [X]
+        info["h"] = info["h"] or (t.canon if t else X)
+    info["arch"] = info["clave"] or (TN.canon(X) if _BARE.match(X) else X)
+    info["rx_agente"], info["rx_mencion"], info["rx_mencion_viejo"] = _regex_tanda(info)
+    return info
+
+
+# Las H de Leandro se corrieron el 22-10 00:01 (FINAL CLAUDE renombrado; RENOVADAS-REGISTRO: «FOUNDER-H59-RENOVADA-3 = H54»,
+# «FOUNDER-H60-RENOVADA-4 = H59»). Antes de esa hora «H59» en sus pedidos es la carpeta FOUNDER-H59-RENOVADA-3 (hoy H54).
+CORTE_RENOMBRE = dt.datetime(2026, 10, 22, 0, 0)
+
+
+def _regex_tanda(info):
+    NB, NA = r"(?<![A-Z0-9])", r"(?![A-Z0-9])"
+    bare = lambda h: r"(?<![A-Z0-9-])" + re.escape(h) + NA
+    A, M, V = [], [], []   # A = rótulo de agente · M = además, formas con que Leandro nombra la tanda · V = su H de ANTES del 22-10
+    if info["clave"]:
+        c, h = info["clave"], info["h"]
+        A.append(NB + re.escape(c) + NA)
+        mm = _FOUNDER_CLAVE.match(c)
+        if mm and h:
+            A.append(NB + re.escape(f"FOUNDER-{h}-RENOVADA-{mm.group(2)}") + NA)          # así se llama en FINAL CLAUDE
+            M.append(NB + re.escape(h) + rf"[\s\-_/·]*R(?:ENOVADA)?[\s\-_]*{mm.group(2)}(?!\d)")   # «H60 R7» / «H60-R7»
+        pf = re.match(r"(FOUNDER-H\d+)-", c, re.I)
+        if pf:
+            todas = _candidatas(pf.group(1))
+            propias = [x for x in todas if not TN.alias_carpeta(x)]
+            # la H pelada («h61») sólo si es de ESA tanda: alias explícito, o la única carpeta sin alias con ese prefijo
+            if h and (TN.alias_carpeta(c) or len(propias) == 1):
+                A.append(bare(h))
+            # antes del renombrado «H59» era el prefijo literal de la carpeta; sólo si ese prefijo no es de dos carpetas
+            if TN.alias_carpeta(c) or len(todas) == 1:
+                V.append(bare(pf.group(1)[len("FOUNDER-"):]))
+    elif info["ambiguo"]:
+        A.append(NB + re.escape(info["prefijo"].upper()) + "-")
+        M.append(bare(info["prefijo"].upper().replace("FOUNDER-", "")))      # «h60» pelada: las carpetas del prefijo, juntas
+    else:
+        A.append(NB + "(?:" + "|".join(re.escape(x.upper()) for x in info["nombres"]) + ")" + NA)
+    base = [a for a in A if not a.startswith("(?<![A-Z0-9-])")]            # sin la H pelada (cambia con el renombrado)
+    cmp = lambda l: re.compile("|".join(l), re.I)
+    return cmp(A), cmp(A + M), cmp(base + M + V)
+
+
+def entregables(info):
+    """Evidencia de que la tanda YA se entregó (si el medidor da 0 con esto, el 0 es mentira): lista de textos.
+    FINAL CLAUDE/<tanda>/ con mp4 · ENTREGA/ en la carpeta de trabajo · carpeta con alias (ALIAS_CARPETA)."""
+    out, FC = [], TN.DL / "FINAL CLAUDE"
+    nombres = set()
+    if info["clave"]:
+        nombres.add(info["clave"].upper())
+        mm = _FOUNDER_CLAVE.match(info["clave"])
+        if mm and info["h"]:
+            nombres.add(f"FOUNDER-{info['h']}-RENOVADA-{mm.group(2)}".upper())
+    elif info["nombres"]:
+        nombres |= {n.upper() for n in info["nombres"]}
+    if FC.is_dir() and nombres:
+        for d in FC.iterdir():
+            n = d.name.upper()
+            if d.is_dir() and any(n == x or (not info["clave"] and re.match(rf"^{re.escape(x)}-", n)) for x in nombres):
+                if any(d.rglob("*.mp4")):
+                    out.append(f"FINAL CLAUDE/{d.name}/ con mp4")
+            elif d.is_file() and d.suffix.lower() == ".mp4" and any(n.startswith(x + "-") for x in nombres):
+                out.append(f"FINAL CLAUDE/{d.name}")
+    if info["clave"]:
+        try:
+            ent = TN.dl_dir(info["clave"]) / "ENTREGA"
+            if ent.is_dir() and any(ent.iterdir()):
+                out.append(f"{ent.parent.name}/ENTREGA/")
+        except Exception:
+            pass
+        if TN.alias_carpeta(info["clave"]):
+            out.append(f"alias {info['clave']} = {info['h']}")
+    return out[:6]
+
+
+def tarea_pieza(p):
+    """(TIPO, rótulo de pieza, pedido) del agente: [TAREA: TIPO · pieza] del pedido SIN el preámbulo de workflow."""
+    t, pz = TC.tarea(p)
+    ped = TC.pedido_inicial(p)
+    if t is None:                                            # agentes viejos sin rótulo
+        t, pz = tarea_de(ped), (pieza_de(ped) if ped else None)
+    return t, (pz or "").strip(), ped
+
+
+def piezas_de(rotulo, pedido):
+    """adN/cN DISTINTOS de un agente (las continuaciones/correcciones de la misma pieza no suman)."""
+    return TC.piezas([rotulo]) or TC.piezas([pedido[:300]])
+
+
+def agente_es_de(info, rotulo, pedido):
+    """¿El agente es de esta tanda? Con rótulo manda el rótulo (el brief nombra otras tandas para comparar)."""
+    return bool(info["rx_agente"].search((rotulo or pedido[:300]).upper()))
+
+
+def fmt_u(u):
+    """Las 3 unidades + pasos en una línea."""
+    return (f"CRUDO {u['crudo'] / 1e6:.1f} M · EQ {u['eq'] / 1e6:.1f} M · EQ_MODELO {u['eq_modelo'] / 1e6:.1f} M · "
+            f"{u['pasos']} pasos")
+
+
+def fmt_modelos(u):
+    pm = u.get("por_modelo") or {}
+    return " · ".join(f"{k.replace('claude-', '')} {v['pasos']}p {v['crudo'] / 1e6:.1f} M (eq_modelo {v['eq_modelo'] / 1e6:.1f} M)"
+                      for k, v in sorted(pm.items(), key=lambda kv: -kv[1]["crudo"])) or "—"
+
+
+def u_json(u):
+    """`unidades()` redondeada para guardar (campos NUEVOS; los viejos de cada json no se tocan)."""
+    return {"crudo": u["crudo"], "eq": round(u["eq"]), "eq_modelo": round(u["eq_modelo"]), "pasos": u["pasos"],
+            "in": u["in"], "cw": u["cw"], "cr": u["cr"], "out": u["out"],
+            "por_modelo": {k: {q: round(w) for q, w in v.items()} for k, v in u["por_modelo"].items()}}
+
+
 def corridas_editar(p):
     n = 0
     for l in p.read_text(encoding="utf-8", errors="replace").splitlines():
@@ -110,15 +283,13 @@ def corridas_editar(p):
 
 def medir(desde, hasta):
     filas = []
-    for p in BASE.rglob("*.jsonl"):
+    for tr in TC.iter_transcripts():               # coordinador + agentes + agentes de workflow (wf_*)
+        p = tr["path"]
         mt = dt.datetime.fromtimestamp(p.stat().st_mtime)
         if mt < desde:
             continue
-        sub = p.parent.name == "subagents"
-        tipo = "principal"
-        if sub:
-            meta = p.with_suffix("").with_suffix(".meta.json")
-            tipo = json.loads(meta.read_text(encoding="utf-8")).get("agentType", "?") if meta.exists() else "?"
+        sub = TC.es_agente(p)
+        tipo = (tr["meta"].get("agentType") or "?") if sub else "principal"
         pasos, docs = analizar(p)
         if not pasos:
             continue
@@ -130,10 +301,13 @@ def medir(desde, hasta):
             for c in cats:
                 cat[c] += raw / len(cats)
         pr = prompt_de(p) if sub else ""
+        u = TC.unidades(TC.mensajes(p))           # las 3 unidades: tokens = CRUDO · eq · eq_modelo (precio por modelo)
         filas.append(dict(tipo=tipo, archivo=p.stem, pieza=pieza_de(pr) if sub else "-",
                           tarea=tarea_de(pr) if sub else "SESION",
+                          wf=tr["wf_id"], sesion=tr["sesion"][:8],
                           t0=t0.isoformat(timespec="minutes"), pasos=len(pasos),
                           tokens=sum(x[0] for x in pasos), eq=sum(x[1] for x in pasos),
+                          eq_modelo=round(u["eq_modelo"]), por_modelo=u_json(u)["por_modelo"],
                           minutos=round((t1 - t0).total_seconds() / 60, 1),
                           editar=corridas_editar(p) if sub else 0,
                           cat={k: round(v) for k, v in cat.items()}))
@@ -158,7 +332,8 @@ def resumen(filas, titulo, tarea=None):
         def q(k, pct):
             v = sorted(f[k] for f in grupo); return v[min(len(v) - 1, int(pct * len(v)))]
         print(f"  {nombre}: n={len(grupo)}")
-        for k, u, esc in (("pasos", "", 1), ("tokens", " M", 1e6), ("eq", " M eq", 1e6), ("minutos", " min", 1), ("editar", " corridas", 1)):
+        for k, u, esc in (("pasos", "", 1), ("tokens", " M", 1e6), ("eq", " M eq", 1e6), ("eq_modelo", " M eq_mod", 1e6),
+                          ("minutos", " min", 1), ("editar", " corridas", 1)):
             if k == "editar" and nombre.startswith("sesión"):
                 continue
             print(f"    {k:8} mediana {q(k, .5)/esc:8.1f}{u} · p75 {q(k, .75)/esc:8.1f}{u} · total {sum(f[k] for f in grupo)/esc:9.1f}{u}")
@@ -169,6 +344,12 @@ def resumen(filas, titulo, tarea=None):
                 tot[c] += v
         T = sum(tot.values()) or 1
         print("  reparto del gasto del editor por categoría: " + " · ".join(f"{c} {100*v/T:.0f}%" for c, v in sorted(tot.items(), key=lambda x: -x[1])))
+        pm = defaultdict(lambda: [0, 0.0, 0.0])
+        for f in ed:
+            for mod, v in (f.get("por_modelo") or {}).items():
+                pm[mod][0] += v["pasos"]; pm[mod][1] += v["crudo"]; pm[mod][2] += v["eq_modelo"]
+        print("  reparto por modelo: " + " · ".join(f"{m.replace('claude-', '')} {a}p {b/1e6:.1f} M (eq_mod {c/1e6:.1f} M)"
+                                                    for m, (a, b, c) in sorted(pm.items(), key=lambda kv: -kv[1][1])))
 
 
 def main():
@@ -177,7 +358,9 @@ def main():
     ap.add_argument("--piezas", action="store_true", help="lista cada agente con su pieza y tipo de tarea")
     ap.add_argument("--tarea", help="EDICION · CORRECCION · HERRAMIENTA · ANALISIS · PDF · TRANSCRIBIR · OTRA")
     a = ap.parse_args()
-    hasta = dt.datetime.fromisoformat(a.hasta) + dt.timedelta(days=1) if a.hasta else dt.datetime.now()
+    # --hasta «2026-10-23» = hasta el FIN de ese día (como siempre); con hora «2026-10-23 02:30» = esa hora exacta
+    hasta = (dt.datetime.fromisoformat(a.hasta) + (dt.timedelta(days=1) if ":" not in a.hasta else dt.timedelta(0))
+             if a.hasta else dt.datetime.now())
     desde = dt.datetime.fromisoformat(a.desde) if a.desde else hasta - dt.timedelta(days=7)
     filas = medir(desde, hasta)
     t = a.tarea.upper() if a.tarea else None
@@ -188,9 +371,9 @@ def main():
     else:
         resumen(filas, f"{desde:%Y-%m-%d} → {hasta:%Y-%m-%d}", t)
     if a.piezas:
-        print("\n  inicio            tarea        pieza        pasos   tokens   eq      min  editar.py")
+        print("\n  inicio            tarea        pieza        pasos   tokens   eq      eq_mod   min  editar.py")
         for f in sorted((f for f in filas if f["tipo"] != "principal" and (t is None or f["tarea"] == t)), key=lambda f: f["t0"]):
-            print(f"  {f['t0']}  {f['tarea']:12} {f['pieza']:11} {f['pasos']:5} {f['tokens']/1e6:6.1f}M {f['eq']/1e6:5.2f}M {f['minutos']:6.0f}  {f['editar']:3}")
+            print(f"  {f['t0']}  {f['tarea']:12} {f['pieza']:11} {f['pasos']:5} {f['tokens']/1e6:6.1f}M {f['eq']/1e6:5.2f}M {f['eq_modelo']/1e6:5.2f}M {f['minutos']:6.0f}  {f['editar']:3}")
     if a.json:
         Path(a.json).parent.mkdir(parents=True, exist_ok=True)
         Path(a.json).write_text(json.dumps(filas, ensure_ascii=False, indent=1), encoding="utf-8")

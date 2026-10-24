@@ -185,6 +185,87 @@ def mismos(a, b):
     return bool(ta and tb and ta.canon == tb.canon)
 
 
+def _cargar_alias_carpeta():
+    """{carpeta: H que usa Leandro}: las notas de RENOVADAS-REGISTRO.json «proyecto en disco = FOUNDER-H59-RENOVADA-3*»
+    (FOUNDER-H59-RENOVADA-3 es la H54). Si el json falta o cambia, queda el respaldo escrito a mano (nunca falla)."""
+    out = {"FOUNDER-H59-RENOVADA-3": "H54", "FOUNDER-H60-RENOVADA-4": "H59"}
+    try:
+        import json
+        reg = json.loads((EDIC / "RENOVADAS-REGISTRO.json").read_text(encoding="utf-8")).get("renovadas", {})
+        for h, v in reg.items():
+            m = re.search(r"en disco\s*=\s*(FOUNDER-[A-Z0-9-]*?)\*?(?:\s|$|[·.,;)])", str(v.get("nota", "")))
+            if m:
+                out[m.group(1).rstrip("-")] = h
+    except Exception:
+        pass
+    return out
+
+
+ALIAS_CARPETA = _cargar_alias_carpeta()
+
+
+def alias_carpeta(x):
+    """H que usa Leandro para una carpeta con alias (FOUNDER-H60-RENOVADA-4 -> H59); None si no tiene."""
+    n = Path(str(x).replace("\\", "/")).name
+    return ALIAS_CARPETA.get(re.sub(r"-(CRUDOS|10S)$", "", n, flags=re.I))
+
+
+def clave_exacta(x):
+    """Nombre LITERAL de la carpeta de la tanda (sin recortar «-RENOVADA-N»). `x` = nombre de carpeta o ruta existente.
+    Nombre corto que matchea varias carpetas («FOUNDER-H60», «H60») o ninguna -> None (el medidor pide --desde/--hasta)."""
+    p = Path(str(x))
+    if p.is_absolute() and p.is_dir():
+        return p.name
+    n = p.name
+    bases = [DL, DL / "FOUNDER"]
+    for b in bases:
+        if (b / n).is_dir():
+            return n
+    hall = set()
+    for b in bases:
+        if b.is_dir():
+            hall |= {d.name for d in b.iterdir()
+                     if d.is_dir() and re.match(rf"^{re.escape(n)}-", d.name, re.I) and not re.search(r"-(CRUDOS|10S)$", d.name, re.I)}
+    return hall.pop() if len(hall) == 1 else None
+
+
+_COMP_TANDA = re.compile(r"^(FOUNDER-)?[RH]\d{1,3}(?:-|$)", re.I)
+
+
+def tanda_de_rutas(rutas):
+    """(24-10) Tanda a la que pertenecen las rutas/textos de los argumentos de un script, o None. Sólo cuenta un
+    COMPONENTE de ruta que ARRANCA como tanda (`H19`, `R75-H19`, `FOUNDER-H61-RENOVADA-5`): un `h12` suelto en un
+    nombre de temporal no es una tanda. FOUNDER devuelve el nombre literal de la carpeta (sin `-CRUDOS`/`-10S`) para no
+    juntar RENOVADA-4 con RENOVADA-7; el resto, el canon (`R76` -> `H29`). Sin disco: sólo mira el texto."""
+    for x in rutas:
+        for c in [c for c in str(x).replace("\\", "/").split("/") if c]:
+            if _COMP_TANDA.match(c):
+                t = resolver(c)
+                if t:
+                    return re.sub(r"-(CRUDOS|10S)$", "", c, flags=re.I).upper() if t.founder else t.canon
+    return None
+
+
+def fijar_tanda_pedido(valor, rutas):
+    """(24-10) Deja en MENTRA_TANDA la tanda de un pedido a Gemini (la lee `gemini.registrar`): `--tanda` explícita
+    > la que ya traía el entorno (un script padre) > deducida de `rutas` > «SIN-TANDA» (avisa por stderr UNA vez y el
+    hijo ya hereda el valor). Nunca falla ni corta: la tanda es sólo contabilidad. -> el valor fijado."""
+    import os
+    import sys
+    if valor and str(valor).strip():
+        os.environ["MENTRA_TANDA"] = str(valor).strip()
+    elif not os.environ.get("MENTRA_TANDA", "").strip():
+        try:
+            t = tanda_de_rutas([Path(r).resolve() for r in rutas])
+        except Exception:
+            t = None
+        if not t:
+            print("   (sin tanda: no se pudo deducir de las rutas → se registra «SIN-TANDA»; "
+                  "pasala con --tanda <H29|FOUNDER-H61-RENOVADA-5>)", file=sys.stderr)
+        os.environ["MENTRA_TANDA"] = t or "SIN-TANDA"
+    return os.environ["MENTRA_TANDA"]
+
+
 if __name__ == "__main__":
     import sys
     for a in sys.argv[1:] or ["R76", "H29", "R76-H29", "R75", "guiones/H29/", "FOUNDER-H35"]:

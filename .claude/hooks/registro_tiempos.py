@@ -24,12 +24,14 @@ DIR = os.path.join(RAIZ, "analisis", "_tiempos")
 ESTADO = os.path.join(DIR, "_en_curso")
 LOG = os.path.join(DIR, "procesos.jsonl")
 
-RE_TANDA = re.compile(r"\b((?:FOUNDER-)?[HR]\d{2,3}(?:-[\w]+)*)", re.I)
-RE_PIEZA = re.compile(r"\b(ad\d+|c\d+)\b", re.I)
+RE_TANDA = re.compile(r"\b((?:FOUNDER-)?[HR]\d{2,3}(?:-(?!CRUDOS\b)[\w]+)*)", re.I)   # 24-10: sin el sufijo -CRUDOS
+RE_PIEZA = re.compile(r"(?<![-\w])(ad\d+|c\d+)\b", re.I)   # 24-10: «cut -c1-80» ya no es la pieza c1
+# 24-10: comandos de lectura: si el comando EMPIEZA con uno, el .py que menciona es un argumento, no una corrida
+RE_LECTURA = re.compile(r"^\s*(?:cd\s+\S+\s*(?:&&|;)\s*)?(?:\w+=\S*\s+)*(?:grep|sed|cat|head|tail|ls|rg|wc|find|echo)\b")
 
 
 def proceso_de(cmd):
-    m = re.search(r"([\w-]+)\.py\b", cmd)
+    m = None if RE_LECTURA.match(cmd) else re.search(r"([\w-]+)\.py\b", cmd)
     if m:
         nombre = m.group(1)
         if nombre == "editar":
@@ -106,8 +108,9 @@ def main():
         with open(marca, "w", encoding="utf-8") as f:
             f.write(str(time.time()))
         return
-    if nombre != "PostToolUse":
+    if nombre not in ("PostToolUse", "PostToolUseFailure"):
         return
+    fallo = nombre == "PostToolUseFailure"
     try:
         with open(marca, encoding="utf-8") as f:
             t0 = float(f.read())
@@ -115,16 +118,30 @@ def main():
     except Exception:
         return
     seg = time.time() - t0
+    dur = ev.get("duration_ms")
+    if fallo and isinstance(dur, (int, float)):
+        seg = dur / 1000.0
     cmd = (ev.get("tool_input") or {}).get("command", "")
     t, p = tanda_pieza(cmd)
-    escribir({"tipo": "comando", "tanda": t, "pieza": p, "proceso": proceso_de(cmd),
-              "ini": dt.datetime.fromtimestamp(t0).strftime("%Y-%m-%d %H:%M:%S"), "fin": ahora(),
-              "seg": round(seg, 1), "agente": ev.get("agent_id"),
-              "sesion": (ev.get("session_id") or "")[:8], "cmd": cmd[:240]})
+    fila = {"tipo": "comando", "tanda": t, "pieza": p, "proceso": proceso_de(cmd),
+            "ini": dt.datetime.fromtimestamp(t0).strftime("%Y-%m-%d %H:%M:%S"), "fin": ahora(),
+            "seg": round(seg, 1), "agente": ev.get("agent_id"), "tool_use_id": uid,
+            "sesion": (ev.get("session_id") or "")[:8], "cmd": cmd[:240]}
+    if fallo:
+        # 1.ª línea de «error» = «Exit code N»; sin número -> rc null (campos del payload todos opcionales)
+        err = ev.get("error")
+        primera = (err if isinstance(err, str) else "").lstrip().split("\n", 1)[0]
+        m = re.match(r"Exit code\s+(-?\d+)", primera, re.I)
+        fila["rc"] = int(m.group(1)) if m else None
+        fila["fallo"] = True
+        if ev.get("is_interrupt"):
+            fila["interrumpido"] = True
+    escribir(fila)
 
 
 if __name__ == "__main__":
     try:
         main()
-    except Exception:
+    except BaseException:       # corre en TODAS las sesiones: jamás bloquea, rc 0 y sin salida
         pass
+    sys.exit(0)

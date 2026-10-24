@@ -37,6 +37,8 @@ import statistics
 import sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(RAIZ, "scripts", "comun"))
+import transcripts_claude as TC
 TRANSCRIPTS = os.path.expanduser("~/.claude/projects/c--Users-user-Downloads-EdicionClaude")
 ESTADO = os.path.join(RAIZ, "analisis", "_costos", "piso-contexto.json")
 CLAUDE_MD = os.path.join(RAIZ, "CLAUDE.md")
@@ -129,16 +131,12 @@ def leer_sesion(ruta, tipo):
 def listar_archivos():
     """(ruta, tipo) de todos los transcripts."""
     out = []
-    for f in glob.glob(os.path.join(TRANSCRIPTS, "*.jsonl")):
-        out.append((f, "main"))
-    for f in glob.glob(os.path.join(TRANSCRIPTS, "**", "subagents", "*.jsonl"), recursive=True):
-        tipo = "otros"
-        try:
-            with open(f[:-6] + ".meta.json", encoding="utf-8") as fh:
-                tipo = json.load(fh).get("agentType") or "otros"
-        except Exception:
-            pass
-        out.append((f, tipo))
+    # 24-10: iter_transcripts ve también <sesion>/subagents/workflows/wf_*/ (el glob viejo no bajaba a esa carpeta)
+    for tr in TC.iter_transcripts(TRANSCRIPTS):
+        if tr["tipo"] == "coordinador":
+            out.append((str(tr["path"]), "main"))
+        else:
+            out.append((str(tr["path"]), tr["meta"].get("agentType") or "otros"))
     return out
 
 

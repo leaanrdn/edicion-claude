@@ -797,6 +797,9 @@ def rerank_api(pr, h):
             return None, "sin claves de Gemini"
         ultimo = ""
         for ki, k in enumerate(ks):
+            if gemini.clave_muerta(k, GEMMA):      # 24-10: cuota diaria agotada hoy (estado compartido en ~/.gemini_uso)
+                ultimo = "cuota_dia: clave muerta hoy"
+                continue
             try:
                 # referencia viva (sin ella el GC cierra el cliente a mitad del pedido) y tope de 100 s por intento
                 cli = genai.Client(api_key=k, http_options=types.HttpOptions(timeout=100_000))
@@ -922,9 +925,13 @@ def main():
                     "deben contar algo distinto; no dos «persona sentada con bienestar» ni dos «persona con el frasco»)")
     ap.add_argument("--tramo-s", type=float, default=0.0, help="duración en pantalla que pide el tramo: > 3,0 s (tope global, "
                     "Leandro 07-10) → se eligen 2+ clips CONSECUTIVOS y distintos (-n al menos ceil(tramo/3)); ~2,5 s sobre a-roll")
+    ap.add_argument("--tanda", default=None, help="24-10 (opcional): tanda a la que se anotan los pedidos a Gemini (rerank --api, "
+                    "--verificar) en ~/.gemini_uso; sin el flag se deduce de --ledger, o queda «SIN-TANDA»")
     a = ap.parse_args()
     if a.modelo:
         os.environ["LLAMA_LOCAL_MODELO"] = a.modelo
+    from tanda_nombre import fijar_tanda_pedido      # los hijos (leer_frames --verificar) heredan MENTRA_TANDA
+    fijar_tanda_pedido(a.tanda, [a.ledger] if a.ledger else [])
     sys.stdout.reconfigure(encoding="utf-8")
     if a.tramo_s > 3.0:
         k = -(-int(a.tramo_s * 100) // 300)

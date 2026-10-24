@@ -1,0 +1,9 @@
+{
+  "fecha": "24-10",
+  "quien": "COORDINADOR H61-v2",
+  "imprevisto": {
+    "sintoma": "Completo SIN el tono tinnitus del hook (4 kHz −23,8 → −39,5 dB), «SFX propios ninguno»; ad2 entregado sin el tono pedido y ningún gate lo vio",
+    "causa": "sfx_propios() no buscaba el entregable en _edicion.json[adN].entrega (versión en carpeta -V2); el tono es regla en prosa, sin gate",
+    "accion": "ARREGLADO 24-10: busca en .entrega y avisa «!!» (backup _backup-motor/2026-10-24-h61v2). Falta gate de TONO (bandpass 4 kHz)"
+  }
+}

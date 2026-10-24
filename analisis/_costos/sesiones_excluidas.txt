@@ -1,0 +1,3 @@
+# Sesiones que NOMBRAN tandas sin trabajarlas (no son consultas ni costo de esa tanda). Una por línea: <id> <motivo>.
+# Las lee scripts/estado/consultas_tanda.py (24-10).
+7a1e748b-0d9b-4a09-b8dd-5c22163e6a4b auditoría total del sistema 24-10 (nombra H61, H63, H60-R7, H54, H59 como casos)

@@ -1,0 +1,2 @@
+{"ts": "2026-10-24 05:55:17", "quien": "qa_final_video [qa_final_video.py pid 31624]", "dev": "cuda", "espera_s": 6.0, "motivo": "turno", "tanda": "C:\\Users\\user\\Downloads\\FINAL CLAUDE\\FOUNDER-H61-RENOVADA-5-V2\\FOUNDER-H61-RENOVADA-5-ad4.mp4", "pieza": null}
+{"ts": "2026-10-24 05:55:22", "quien": "voz_pedacitos [voz_escondida.py pid 16876]", "dev": "cuda", "espera_s": 2.0, "motivo": "turno", "tanda": "C:\\Users\\user\\Downloads\\FOUNDER\\FOUNDER-H61-RENOVADA-5", "pieza": "ad1"}
