@@ -2,6 +2,7 @@
 """test_x1_fv4_largo.py — X1 (auditoría 24-10): la rama SIN música de voz_fv4_en_base lleva -t; el control a:0 vs v:0.
 Sintético: voz de 6,533 s (largo de ad4), la cadena real `vox` (loudnorm...) con y sin el flag.
 Uso: PYTHONIOENCODING=utf-8 "C:/Program Files/Python312/python.exe" scripts/verificar/test_x1_fv4_largo.py"""
+import json
 import os
 import shutil
 import subprocess
@@ -56,7 +57,9 @@ chk("env FV4_AUDIO_AL_SPINE=0 apaga", v.recortar_al_spine() is False)
 os.environ["FV4_AUDIO_AL_SPINE"] = "1"
 chk("env FV4_AUDIO_AL_SPINE=1 enciende", v.recortar_al_spine() is True)
 del os.environ["FV4_AUDIO_AL_SPINE"]
-chk("decisiones/fv4_audio.json enciende en la rama", v.recortar_al_spine() is True)
+_dec = json.loads((Path(v.__file__).resolve().parents[1] / "comun" / "decisiones" / "fv4_audio.json").read_text(encoding="utf-8"))
+chk("sin env manda decisiones/fv4_audio.json (apagado hasta el OK de Leandro)",
+    v.recortar_al_spine() is bool(_dec["recortar_audio_al_spine_sin_musica"]))
 
 for n, e, x in RES:
     print(f"{e:6} {n}" + (f"  [{x}]" if e == "FALLA" else ""))
