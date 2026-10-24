@@ -443,6 +443,17 @@ def main():
     auto = decisiones_auto(T, P, tdir, cr, ecfg) if a.decisiones_auto else viejo_auto
     if auto and not coord:
         coord = "- CRITERIO (Opus): …"
+    # 24-10 (N1): gate de VARIEDAD de la tanda sobre `_PLAN-EDICION.md`, ANTES del editor (va arriba de DECISIONES: lo de abajo se conserva tal cual)
+    try:
+        sys.path.insert(0, str(EDIC / "scripts" / "plan"))
+        import variedad_tanda as _vt
+        _v = _vt.resumen_para_ficha(T)
+    except Exception:  # noqa: BLE001
+        _v = None
+    if _v:
+        out += [f"## Variedad de la tanda (gate N1): {_v[0]}"] + [f"- {x}" for x in _v[1]] + (
+            ["- ⛔ ROJO: corregir el plan (o `VARIEDAD DECLARADA: <dimensión> — <motivo>`) ANTES de lanzar editores; `python scripts/plan/variedad_tanda.py " + str(T) + "`"]
+            if _v[0] == "ROJO" else []) + [""]
     out += [cab] + auto + ([""] if auto else []) + [coord or PLACEHOLDER, ""]
     txt = "\n".join(out)
     if a.stdout:

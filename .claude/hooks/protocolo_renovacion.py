@@ -32,7 +32,7 @@ MAX_RECIENTE = 260     # caracteres por corrección mostrada
 PROTOCOLO = """RECORDATORIO — renovación/tanda/guión/pieza. Abrí SÓLO el `reglas/<TAREA>.md` de lo que vas a hacer (tabla de CLAUDE.md).
 0) Cabecera del guión: ¿`TEXTO DEL CLIENTE:`? → está bien como viene, verbatim, NO se señala ni corrige (`reglas/GUION-Y-COPY.md`).
 1) Renovación nueva → `/renovacion` + `costo_renovacion.py --plan` ANTES (decírselo a Leandro); réplica = PLANO A PLANO (`reglas/PROMPTS-E-IMAGENES.md`).
-2) Editar → ficha (`ficha_pieza.py <T> <p> --decisiones-auto`, mirar «Material en disco») → agente `editor` Sonnet con `[TAREA: …]`, ≤4 a la vez (3 con MatAnyone/rembg/Whisper). Réplica: cortes, b-roll y música MEDIDOS de su referencia antes de lanzar.
+2) Editar → ficha (`ficha_pieza.py <T> <p> --decisiones-auto`, mirar «Material en disco») → agente `editor` Sonnet con `[TAREA: …]`, ≤4 a la vez (3 con MatAnyone/rembg/Whisper). Réplica: cortes, b-roll y música MEDIDOS de su referencia antes de lanzar. Antes del 1.er editor: `variedad_tanda.py <T> --aviso` (piezas DIFERENTES; réplica no aplica).
 3) Coordinador = criterio: agente terminado → `estado_reno.py <T>` en una línea; `_INFORME.json` sólo si rojo; NO re-medir a mano lo que midió el cierre.
 4) Gates en local (`qa_reno.py`, `editar.py --solo cierre`); nada se entrega en rojo; rojo → `edit/_ROJO.md`.
 5) Corrección de Leandro → `scripts/sistema/asentar_regla.py` (recordatorio + skill + reglas/ + IMPREVISTOS; CLAUDE.md sólo con "indice": true).
