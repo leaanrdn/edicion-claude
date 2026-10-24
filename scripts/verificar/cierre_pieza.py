@@ -57,6 +57,7 @@ import os
 import re
 import subprocess
 import sys
+import time as _time
 from pathlib import Path
 
 EDIC = Path(__file__).resolve().parents[2]
@@ -400,22 +401,113 @@ def _ejecutar(argv, label, cwd=None):
     _tope = float(os.environ.get("CIERRE_TIMEOUT_S", "1500"))
     # (20-10, velocidad) Popen + taskkill /T: `subprocess.run(timeout=)` mata sólo el launcher del venv y deja al python hijo
     # vivo reteniendo VRAM (exp4). Misma salida (stdout+stderr, rc) que antes.
-    p = subprocess.Popen([str(a) for a in argv], env=ENV, cwd=str(cwd or EDIC), stdout=subprocess.PIPE,
-                         stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace")
+    # 24-10 (REFORMAS chat 3, réplica en sombra: `texto_vs_cara_final` 17 min con TODO el árbol a 0 % de CPU y un ffmpeg
+    # `-f rawvideo -` quieto; misma firma que 04-10 cartel_auto, 06-10 cuadro_intruso, 19-10 y 21-10): VIGÍA. Si el árbol del
+    # control no gasta CPU en CIERRE_VIGIA_S (default 300) y nadie de AFUERA tiene el turno de GPU/Whisper (esperar el turno
+    # también es 0 % de CPU), se anota qué hacía cada proceso, se mata y se re-corre UNA vez; 2.º cuelgue = rc 124.
+    # stdin=DEVNULL: un ffmpeg sin `-nostdin` que hereda un stdin-pipe con otra lectura pendiente se traba para siempre (medido).
+    _vigia = float(os.environ.get("CIERRE_VIGIA_S", "300"))
+    _t0 = _time.time()
+    for _intento in (1, 2):
+        p = subprocess.Popen([str(a) for a in argv], env=ENV, cwd=str(cwd or EDIC), stdout=subprocess.PIPE,
+                             stderr=subprocess.PIPE, stdin=subprocess.DEVNULL, text=True, encoding="utf-8", errors="replace")
+        _cpu, _quieto_desde = -1.0, _time.time()
+        while True:
+            _resta = _tope - (_time.time() - _t0)
+            try:
+                _out, _err = p.communicate(timeout=max(1.0, min(30.0, _vigia / 4, _resta)))
+                _pre = "" if _intento == 1 else "(vigía: 1.er intento COLGADO y cancelado; éste es el reintento)\n"
+                return p.returncode, _pre + (_out or "") + (_err or "")
+            except subprocess.TimeoutExpired:
+                pass
+            if _resta <= min(30.0, _vigia / 4):
+                _matar_arbol(p)
+                return 124, f"!! COLGADO: {label} superó {_tope:.0f} s y se canceló (rc 124). Re-correr `--solo cierre`; si se repite, medir a mano."
+            _c = _cpu_arbol(p.pid)
+            if _c is None or _c > _cpu + 0.05 or _turno_ajeno(p.pid):
+                _cpu, _quieto_desde = (_c if _c is not None else _cpu), _time.time()
+            elif _time.time() - _quieto_desde >= _vigia:
+                _anotar_colgado(label, argv, p.pid, _intento)
+                _matar_arbol(p)
+                print(f"   !! vigía: {label} {_vigia:.0f} s sin CPU (intento {_intento}) → cancelado"
+                      + (" y re-corrido" if _intento == 1 else ""), flush=True)
+                break
+    return 124, (f"!! COLGADO (vigía): {label} se trabó 2 veces ({_vigia:.0f} s sin CPU cada una); qué hacía cada proceso: "
+                 f"analisis/_tiempos/cierre_colgados.jsonl. Buscar la firma en IMPREVISTOS antes de re-correr.")
+
+
+def _arbol(pid):
     try:
-        _out, _err = p.communicate(timeout=_tope)
-        return p.returncode, (_out or "") + (_err or "")
-    except subprocess.TimeoutExpired:
+        import psutil
+        r = psutil.Process(pid)
+        return [r] + r.children(recursive=True)
+    except Exception:
+        return []
+
+
+def _cpu_arbol(pid):
+    """CPU (user+system, s) sumada de todo el árbol; None si no se puede medir (sin psutil → el vigía no actúa)."""
+    t = 0.0
+    ps = _arbol(pid)
+    if not ps:
+        return None
+    for q in ps:
         try:
-            subprocess.run(["taskkill", "/F", "/T", "/PID", str(p.pid)], capture_output=True,
-                           creationflags=0x08000000, timeout=60)
+            c = q.cpu_times()
+            t += c.user + c.system
         except Exception:
-            p.kill()
-        try:
-            _o, _ = p.communicate(timeout=30)
-        except Exception:
-            _o = ""
-        return 124, f"!! COLGADO: {label} superó {_tope:.0f} s y se canceló (rc 124). Re-correr `--solo cierre`; si se repite, medir a mano.\n{_o}"
+            pass
+    return t
+
+
+def _turno_ajeno(pid):
+    """¿El candado de GPU o el turno de Whisper lo tiene un proceso VIVO que no es de este árbol? (entonces esperar es legítimo)"""
+    try:
+        from scripts.comun import gpu_lock as _gl
+        import psutil
+        mios = {str(q.pid) for q in _arbol(pid)} | {str(os.getpid())} | {str(a.pid) for a in psutil.Process().parents()}
+        for lk in (_gl.LOCK, _gl.WLOCK):
+            d, _ = _gl._dueno(lk)
+            if d and d not in mios and _gl._pid_vivo(d):
+                return True
+    except Exception:
+        return True          # sin poder mirarlo, no se mata nada
+    return False
+
+
+def _anotar_colgado(label, argv, pid, intento):
+    """Qué hacía cada proceso del árbol al trabarse (para cazar la causa: 6 casos desde el 04-10 sin causa probada)."""
+    try:
+        procs = []
+        for q in _arbol(pid):
+            try:
+                io = q.io_counters()
+                procs.append({"pid": q.pid, "cmd": " ".join(q.cmdline())[:300], "cpu_s": round(sum(q.cpu_times()[:2]), 1),
+                              "rss_mb": q.memory_info().rss >> 20, "lee_mb": io.read_bytes >> 20, "escribe_mb": io.write_bytes >> 20,
+                              "hilos": q.num_threads(), "estado": q.status()})
+            except Exception:
+                pass
+        import psutil
+        fila = {"cuando": _time.strftime("%Y-%m-%d %H:%M:%S"), "control": label, "intento": intento,
+                "commit_pct": round(_commit_pct(), 1), "ram_libre_gb": round(psutil.virtual_memory().available / 2**30, 1),
+                "argv": [str(a) for a in argv][:6], "procesos": procs}
+        f = Path(os.environ.get("CIERRE_COLGADOS") or EDIC / "analisis" / "_tiempos" / "cierre_colgados.jsonl")
+        f.parent.mkdir(parents=True, exist_ok=True)
+        with open(f, "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(fila, ensure_ascii=False) + "\n")
+    except Exception:
+        pass
+
+
+def _matar_arbol(p):
+    try:
+        subprocess.run(["taskkill", "/F", "/T", "/PID", str(p.pid)], capture_output=True, creationflags=0x08000000, timeout=60)
+    except Exception:
+        p.kill()
+    try:
+        p.communicate(timeout=30)
+    except Exception:
+        pass
 
 
 # ⭐ 20-10 (PLAYGROUND velocidad): los controles son independientes → se lanzan EN PARALELO sin tocar la salida.
