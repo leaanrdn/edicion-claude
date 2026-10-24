@@ -1,0 +1,15 @@
+{
+  "_fuente": "Auditoría 24-10 (BACKLOG N13); valores iniciales del coordinador, a CALIBRAR con las corridas golden (seco/repro/E1/F3b) en la fase 2",
+  "_fecha": "2026-10-24",
+  "_decide": "Leandro/coordinador: son DATOS, se cambian aquí, no en golden_comparar.py",
+  "t1_corte_tolerancia_cuadros": 1,
+  "t1_corte_umbral_dif": 28.0,
+  "t1_corte_umbral_nota": "dif media absoluta de luma (0-255) entre cuadros consecutivos reducidos a 54x96 para contar un corte",
+  "t2_ssim_min": 0.95,
+  "t2_tramo_s": 1.0,
+  "t2_ssim_nota": "SSIM de luma 270x480 por tramo; un re-encode limpio da >0.97, un tramo cambiado cae a <0.6",
+  "t2_audio_dif_db_max": -25.0,
+  "t2_audio_nota": "20*log10(RMS(a-b)/RMS(a)) por tramo de t2_tramo_s; menor = más parecido; el peor tramo se informa",
+  "t2_largo_audio_tol_ms": 40,
+  "t2_largo_video_tol_cuadros": 0
+}
