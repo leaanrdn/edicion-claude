@@ -291,6 +291,7 @@ def soltar_gpu():
 
 
 CACHE_VER = "o2-1"      # sube si cambia cómo se transcribe (modelo, 2.º pase): invalida la caché por audio
+_HASH = {}              # ruta → hash del audio (una vez por corrida)
 
 
 def hash_audio(src):
@@ -306,9 +307,16 @@ def hash_audio(src):
         return None
 
 
+def _hash(src):
+    k = str(src)
+    if k not in _HASH:
+        _HASH[k] = hash_audio(src)
+    return _HASH[k]
+
+
 def transcribir_entregable(src):
     CACHE.mkdir(exist_ok=True)
-    ha = hash_audio(src)
+    ha = _hash(src)
     if ha:
         cf = CACHE / f"audio-{hashlib.md5(f'{ha}|{CACHE_VER}'.encode()).hexdigest()[:20]}.json"
     else:
@@ -424,18 +432,31 @@ def dicho_aislado(src, ini, fin, buscadas):
     """Re-transcribe [ini-0,25, fin+0,25] AISLADO; ¿aparecen ≥ 70 % de las palabras buscadas?"""
     if fin - ini < 0.12:
         return False                                          # no hay lugar en el audio para esas palabras
-    m, dev = modelo()
-    wav = a_wav(src, ini - 0.25, fin + 0.25)
-    try:
+    # 24-10 (O2): la misma ventana del mismo audio se re-transcribía en cada re-cierre (cargando Whisper y pidiendo el turno)
+    ha = _hash(src)
+    cf = CACHE / f"ventana-{hashlib.md5(f'{ha}|{ini:.3f}|{fin:.3f}|{CACHE_VER}'.encode()).hexdigest()[:20]}.json" if ha else None
+    if cf and cf.exists():
+        texto = json.loads(cf.read_text(encoding="utf-8"))["text"]
+    else:
+        m, dev = modelo()
+        wav = a_wav(src, ini - 0.25, fin + 0.25)
         try:
-            r = m.transcribe(wav, language="es", fp16=False, condition_on_previous_text=False)
-        except RuntimeError:
-            if dev != "cuda":
-                raise
-            r = a_cpu().transcribe(wav, language="es", fp16=False, condition_on_previous_text=False)
-    finally:
-        os.unlink(wav)
-    oidas = norm_tokens(r.get("text", ""))
+            try:
+                r = m.transcribe(wav, language="es", fp16=False, condition_on_previous_text=False)
+            except RuntimeError:
+                if dev != "cuda":
+                    raise
+                r = a_cpu().transcribe(wav, language="es", fp16=False, condition_on_previous_text=False)
+        finally:
+            os.unlink(wav)
+        texto = r.get("text", "")
+        if cf:
+            try:
+                CACHE.mkdir(exist_ok=True)
+                cf.write_text(json.dumps({"text": texto}, ensure_ascii=False), encoding="utf-8")
+            except OSError:
+                pass
+    oidas = norm_tokens(texto)
     if not buscadas:
         return True
     hit = sum(1 for b in buscadas if any(parecido(b, o) >= PAREJA for o in oidas))

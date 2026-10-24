@@ -53,6 +53,23 @@ chk("D (otra voz) vuelve a transcribir", len(llamadas) == 2)
 chk("los archivos de caché por audio se llaman audio-*.json", len(list(C.CACHE.glob("audio-*.json"))) == 2)
 chk("sin temporales sueltos", not list(C.CACHE.glob("*.tmp")))
 
+# dicho_aislado: la misma ventana del mismo audio no vuelve a cargar Whisper
+cargas = []
+
+
+class _M:
+    def transcribe(self, wav, **k):
+        cargas.append(wav)
+        return {"text": "hola"}
+
+
+C.modelo = lambda: (_M(), "cpu")
+r1 = C.dicho_aislado(T / "A.mp4", 1.0, 2.0, ["hola"])
+r2 = C.dicho_aislado(T / "B.mp4", 1.0, 2.0, ["hola"])
+r3 = C.dicho_aislado(T / "A.mp4", 2.0, 3.0, ["hola"])
+chk("dicho_aislado: misma ventana y mismo audio (otro mp4) = 1 sola transcripción", r1 and r2 and len(cargas) == 2 and r3,
+    f"{r1} {r2} {r3} cargas={len(cargas)}")
+
 for n, e, x in RES:
     print(f"{e:6} {n}" + (f"  [{x}]" if e == "FALLA" else ""))
 shutil.rmtree(T, ignore_errors=True)
