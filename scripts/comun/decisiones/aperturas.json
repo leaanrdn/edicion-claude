@@ -5,7 +5,7 @@
     "zoom_out_borroso": {"flags": ["--apertura", "agresiva"], "whoosh": true, "nota": "ZOOM-OUT agresivo (el default de hoy): arranca cerrado 2,85x y borroso, 300 ms"},
     "zoom_in_borroso":  {"flags": ["--apertura", "zoom_in_borroso", "--zoom-in", "1.13", "--zoom-in-frames", "6"], "whoosh": true,
                          "nota": "ZOOM-IN: del encuadre normal a ≈1,13x hacia la cara con desenfoque que se va; asienta de vuelta a 1 en otros 6 cuadros (requiere fx_pass con zoom_in_borroso)"},
-    "corte_seco":       {"flags": ["--apertura", "off"], "whoosh": true, "nota": "sin movimiento; queda el whoosh como golpe [CONFIRMAR con Leandro]"},
+    "corte_seco":       {"flags": ["--apertura", "off"], "whoosh": true, "nota": "sin movimiento; queda el whoosh como golpe (CONFIRMADO Leandro 24-10 18:4x: «con whoosh», vista la muestra)"},
     "whip":             {"flags": ["--apertura", "whip"], "whoosh": true, "nota": "barrido horizontal borroso de 6 cuadros (requiere fx_pass con whip)"},
     "sin":              {"flags": ["--apertura", "off", "--sin-whoosh"], "whoosh": false, "nota": "ni movimiento ni sonido (requiere fx_pass con --sin-whoosh)"}
   },

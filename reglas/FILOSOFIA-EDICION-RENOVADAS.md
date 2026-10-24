@@ -88,5 +88,7 @@
 
 **Gate de variedad de la tanda (24-10, N1):** `python scripts/plan/variedad_tanda.py <T>` (lo imprime `ficha_pieza`; `--despues` mide el fx REAL). Mide que las piezas de la tanda no repitan apertura, letra de sub, animación, cartel ni acento. Las reglas duras de modo, FOUNDER y caja NO se declaran; el cartel SIN y el «sin acento» no cuentan como repetición. Una repetición querida → `VARIEDAD DECLARADA: <eje> — motivo`. Umbrales en `scripts/comun/decisiones/variedad.json`. Pendiente de Leandro: misma letra de sub en todas (como H62) ¿aviso o rojo? (rec. aviso). (Leandro (auditoría 24-10, N1) 24-10)
 
+**La VARIEDAD se piensa ANTES de editar (Leandro 24-10 18:4x: «es preferible meditarlo primero antes de empezar a editarlos»).** `variedad_tanda.py <T>` corre sobre el `_PLAN-EDICION.md` ANTES de lanzar el 1.er editor, y cada aviso (letra, apertura, acento, tamaño, arranque repetidos) se RESUELVE en el plan: se cambia o se declara con motivo. No se descubre después en el entregable. La letra repetida sigue siendo AVISO (H62 «perfecta» usa Montserrat en 6/6), pero un aviso sin resolver en el plan no lanza editores. (Leandro 24-10: «es preferible meditarlo primero antes de empezar a editarlos»)
+
 ## 9. Al cerrar la renovada
 - Lista numerada a Leandro: ¿qué fue PERMANENTE y qué sólo de esta tanda? (`consultas_tanda.py <T>`). → SISTEMA-Y-PROTOCOLO (20-10).
