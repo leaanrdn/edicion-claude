@@ -1135,6 +1135,9 @@
 7. Subir a Drive → `scripts/drive/servir_cors.py` + Chrome (receta abajo).
 - ⚠ (05-10) En un zip de REHOOKS los `rehook N.mp4` NO son material del rehook: son referencias de otra marca que se REPLICAN (flujo del doc de producción, arriba).
 
+### variedad_tanda.py  (24-10, N1: piezas DIFERENTES, antes y después de editar)
+`python scripts/plan/variedad_tanda.py <T> [--aviso] [--plan F] [--contra T0] [--json]` ANTES del 1.er editor (plan vigente `Downloads/<T>/_PLAN-EDICION.md`; sale 1 en ROJO, 0 con `--aviso`, 2 sin plan) · `... <T> --despues [--dir D]` DESPUÉS (job/_edicion.json vs plan). Columnas que lee: video · ARRANQUE (título en **negrita**) · sub («letra · N renglón(es)|palabra por encuadre · animación · GRANDE|CHICO») · cartel · apertura (opcional) · acento (hex o color). Declarar lo que fija el guion: `VARIEDAD DECLARADA: apertura — motivo` (formato · apertura · acento · tamano · letra · animacion · estilo_sub · cartel · recurso). Reglas duras de modo/FOUNDER/caja NO se declaran. Réplica → «NO APLICA». Opción nueva (formato, animación, recurso) = una entrada en `scripts/plan/catalogo_plan.json`; umbral = `scripts/comun/decisiones/variedad.json`. Tests: `scripts/verificar/test_variedad_tanda.py [--reales]`.
+
 ### palabras_inicio.py · validar_plan.py  (05-10, rehook)
 `scripts/rehook/palabras_inicio.py <T>… [--hasta 10] [--max 2.5]` · `scripts/rehook/validar_plan.py [plan] [--origenes r67 r68 r69]` (sale 1 en rojo: >2 b-rolls, no arranca en 0, hueco entre b-rolls, b-roll > 2,5 s, clip inexistente u origen fuera de lista, dos del mismo origen en una pieza, clip repetido entre piezas; `"clip": "IMPACTO"` sin generar = aviso).
 

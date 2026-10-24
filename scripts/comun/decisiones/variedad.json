@@ -1,0 +1,30 @@
+{
+  "_leeme": "UMBRALES del gate de VARIEDAD de tanda (scripts/plan/variedad_tanda.py). DATOS: cambiar un umbral = editar este archivo, la ultima decision es el default. 'rojo_desde'/'aviso_desde' = cuantas piezas de la tanda comparten el valor. 'declarable' = se puede cubrir con `VARIEDAD DECLARADA: <dimension> — <motivo>` en el _PLAN-EDICION.md.",
+  "fecha": "2026-10-24",
+  "min_piezas": 4,
+  "fuentes_generales": "BACKLOG N1 (corregido por escepticos); CHOQUES §26, §29, §30 (Leandro 24-10); FILOSOFIA-EDICION-RENOVADAS §2/§4/§8; SUBS-CARTELES-OVERLAYS l.781 (modos) y l.807 (acentos).",
+  "dimensiones": {
+    "formato_arranque": {"rojo_desde": 2, "declarable": true,
+      "fuente": "FILOSOFIA §2 (Leandro 24-10): un formato de arranque UNA vez por renovada; H61-V1 4/6 'a-roll + cartel arriba'"},
+    "apertura": {"rojo_desde": 3, "declarable": true,
+      "fuente": "CHOQUES §26 (Leandro 24-10, 'las dos'): la misma apertura en 3 o mas piezas = ROJO. 'sin' no es una apertura y los arranques con formato propio (split, texto detras, inserts, b-roll full) no la llevan"},
+    "acento": {"aviso_desde": 3, "rojo_desde": 5, "declarable": true,
+      "fuente": "SUBS l.807 (hasta 2 por video si uno domina; 'sin acento' vale). Calibrado: H61-V1 = rojo en 6/6 (rechazada) -> ROJO; H62 (Leandro: 'perfecta') repite rojo en 4/6 -> sólo AVISO. DERIVADO"},
+    "tamano": {"aviso_minoria_menor_a": 0.25, "rojo_si_falta_un_tamano": true, "declarable": true,
+      "fuente": "FILOSOFIA §2 (GRANDE y CHICO mezclados); H61-V1 todo GRANDE segun el pedido de la auditoria"},
+    "letra": {"aviso_desde": 3, "rojo_desde": null, "declarable": true,
+      "fuente": "SUBS 21-10 (la letra VARIA por video). Sin rojo: H61-V1 ya traia 6 letras distintas y H62 (perfecta) usa Montserrat en 6/6, asi que la letra sola no explica el rechazo (CHOQUE a avisar)"},
+    "animacion": {"rojo_si_una_sola": true, "aviso_si_dos_en_5_o_mas": true, "declarable": true,
+      "fuente": "SUBS l.781: FOUNDER tiene 5 animaciones validas y 1-2 renglones sólo 2 (REVELA/REVELA SECO), asi que repetir es inevitable; se exige variar, no no-repetir"},
+    "estilo_sub": {"rojo_desde": 2, "declarable": true,
+      "fuente": "SUBS 22-10: estilo = LETRA x ANIMACION x TAMAÑO; dos piezas con los tres iguales son el mismo estilo"},
+    "cartel": {"aviso_desde": 3, "declarable": true,
+      "fuente": "el cartel SIN puede repetirse (no cuenta); un mismo estilo de cartel en 3+ piezas es aviso"},
+    "recurso": {"rojo_si_mismo_como": 2, "aviso_desde_usos": 3, "declarable": true,
+      "fuente": "FILOSOFIA 23-10 noche: recursos especiales de vez en cuando y cada uso de OTRA manera; el 'como' = momento (arranque|resto)"}
+  },
+  "contra_anterior": {"nivel": "AVISO", "solo_si_comparten_cuerpo": true,
+    "fuente": "CHOQUES §30 (Leandro 24-10): contra la renovada anterior sólo si comparten cuerpo; dentro de la renovada nunca se repite"},
+  "despues": {"tolerancia_fs": 2,
+    "fuente": "el job guarda `sub` explicito (fs ASS) en vez de sub_tamano; se clasifica por el fs_sub de ESA tipografia (+-2)"}
+}

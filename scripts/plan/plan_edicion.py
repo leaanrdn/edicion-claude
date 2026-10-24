@@ -5,6 +5,8 @@
     python scripts/plan/plan_edicion.py --validar <T>
     python scripts/plan/plan_edicion.py --aplicar <T> [pieza] [--dry]
 
+⚠ 24-10: este módulo es el PLAN VIEJO (guiones/<T>/PLAN-EDICION.md) y su --validar no lo llama nadie. El plan VIGENTE es
+Downloads/<T>/_PLAN-EDICION.md y se valida con `scripts/plan/variedad_tanda.py <T>` (gate de variedad, N1).
 El plan es UN archivo: guiones/<T>/PLAN-EDICION.md (tablas). Fila «TODA LA RENOVADA» + una fila por video
 (celda vacia = hereda la renovada). Cambiar algo = cambiar UNA palabra de una celda y correr --aplicar.
 Los nombres salen de scripts/plan/catalogo_plan.json (DATOS; una entrada nueva = una receta/recurso nuevo).
