@@ -222,7 +222,10 @@ def main():
            "si algo sale raro, buscá el síntoma en `IMPREVISTOS.md` (grep, no entero; si no está, en "
            "`IMPREVISTOS-ARCHIVO.md`).", ""]
     # Path(T).name: con un proyecto dado por ruta absoluta (FOUNDER) el join daba `…\FOUNDER-R1-GON-ad6.mp4` (29-09)
-    out += ["## Rutas", f"- Pieza: `{tdir / P}`", f"- Entregable: `{DL / 'FINAL CLAUDE' / f'{Path(T).name}-{P}.mp4'}`",
+    # 24-10 (H63-V2): `_edicion.json[P].entrega` (carpeta) manda; si no, la ficha mostraba la ruta de la V1 en una re-edición
+    ent = (ecfg.get(P, {}) or {}).get("entrega")
+    ent = Path(ent) / f"{Path(T).name}-{P}.mp4" if ent else DL / 'FINAL CLAUDE' / f'{Path(T).name}-{P}.mp4'
+    out += ["## Rutas", f"- Pieza: `{tdir / P}`", f"- Entregable: `{ent}`",
             f"- Guión: `{EDIC / gpath}`" if gpath else "- Guión: — no está en `_edicion.json`", ""]
     # guión
     if gpath and (EDIC / gpath).exists():

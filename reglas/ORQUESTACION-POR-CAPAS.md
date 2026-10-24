@@ -17,7 +17,7 @@ del coordinador (ver «Sesión de coordinación» en `SISTEMA-Y-PROTOCOLO.md`).
 ## Riesgos de bajar a Haiku (por qué no todo)
 
 - **Reglas densas:** el proyecto tiene decenas de reglas medibles (fonemas, banlists, orden de capas, cortes, subs). Un
-  modelo más chico las cumple peor y el error se ve en un video publicado. Prioridad del proyecto: NO FALLAR > tokens > tiempo.
+  modelo más chico las cumple peor y el error se ve en un video publicado. Prioridad del proyecto (24-10, Leandro): NO FALLAR (calidad y piezas DIFERENTES) > velocidad/volumen > tokens.
 - **Reintentos:** Haiku es 20× más barato por token. Si necesita 2-3 intentos por tarea, el ahorro se achica mucho.
   Por eso el criterio del piloto es **costo por tarea aprobada por el gate**, no costo por llamada.
 - **Juicio:** copy, guión, elección de b-roll por criterio, lectura de coherencia, decisiones de ritmo o transición

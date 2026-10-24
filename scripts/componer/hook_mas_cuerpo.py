@@ -643,6 +643,15 @@ def armar(proy, ad, cuerpo, out_dir, forzar_luz=False, musica_cuerpo=None):
     print(f"{ad}: {out}  {dur(out):.2f} s | hook {h_fin:.2f} s (fin voz {h1:.2f}) + cuerpo {b_fin-b_ini:.2f} s | "
           f"costura {aire_h + aire_b + max(extra,0):.3f} s, opción {opcion} | SFX propios {sp[1] if sp else 'ninguno'} | voz hook {lufs(vh)+gh:.1f} cuerpo {lufs(vb)+gb:.1f} LUFS | "
           f"música {lufs(mus):.1f} LUFS ({musica.name}) | mezcla {lufs(out):.1f} LUFS")
+    # 24-10 (H63-V2): la pista de cada completo no quedaba en disco (hook sin música → `music` «») y para repetirla en
+    # una V2 hubo que buscarla en un transcript → registro al lado de los completos
+    try:
+        reg = out_dir / "_musica.json"
+        d = json.loads(reg.read_text(encoding="utf8")) if reg.exists() else {}
+        d[ad] = str(musica).replace("\\", "/").split("/MUSIC/")[-1]
+        reg.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf8")
+    except Exception as ex:  # noqa: BLE001
+        print(f"  (no pude anotar la música en _musica.json: {ex})")
     if PIP_AUSENTE and "pip compuesto" in opcion:
         print(f"  !! PIP AUSENTE en la costura de {ad}-completo: alfa del pip {PIP_AUSENTE} (hook→cola); NO entregar")
     # 10-10 (H22 ad6 «corte bug»): scene-detect alrededor de la costura (hook_fin ±1,5 s): dos cortes a < 0,3 s = micro-plano

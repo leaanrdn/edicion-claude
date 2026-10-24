@@ -113,7 +113,7 @@
 - (11-10) Texto en pantalla: estilo nuevo `mayuscula` (Montserrat Apretada ExtraBold, mayúsculas blancas, borde fino + sombra) en `texto_pantalla.py --estilo mayuscula` (11-10).
 - (11-10) Subtítulo = UN renglón siempre: lo que no entra se parte en carteles de un renglón que salen uno a la vez (subs.py _parte_un_renglon; gate sub_un_renglon). Nunca achicar la letra.
 - (11-10) Doc OMNI = sólo las piezas que Leandro manda a Omni (`_omni/_piezas.json`; R74: c4 c6 c7 — c1 c2 c3 c5 van con bloques normales de 8 s). Pieza A-ROLL (persona a cámara, ej. c7) = bloque Veo 3.1 de 10 s tal cual (prompt avatar) + b-roll Omni por plano, «como el c1». VO sobre b-roll y pizarra (c4, c6) = UN prompt imagen + video por bloque de 10 s, los planos de la ref = escenas («SHOT n … HARD CUT») + voz verbatim (`_omni/cN-bloques.json`). Con frames y prompt de imagen → omni_desde_bloques.py
-- (11-10) (11-10) Agentes `editor`: hasta 4 a la vez (3 con MatAnyone/rembg/Whisper); RAM commit < 85 % antes de cada uno → reglas/SISTEMA-Y-PROTOCOLO.md
+- (11-10) (11-10) Agentes `editor`: (AJUSTADO 24-10: máximo 3 a la vez) hasta 4 a la vez (3 con MatAnyone/rembg/Whisper); RAM commit < 85 % antes de cada uno → reglas/SISTEMA-Y-PROTOCOLO.md
 - (11-10) prompt-imagen = prompt-avatar (la imagen MADRE de la que parten los bloques: persona o pizarra). Pizarra faceless = a-roll → Omni: imagen madre + bloques sólo video
 - (11-10) Pizarra: rótulos TAL CUAL entre comillas, explícito con lo que se ve; zoom/movimiento SÓLO si la ref lo tiene (mirar tN_PLANOS.json)
 - (11-10) A-roll con encuadre fijo en la ref ≠ selfie: `no handheld camera, no selfie shot. encuadre fijo.` (sin «SELFIE SHOT» ni «cámara en mano») → reglas/PROMPTS-E-IMAGENES.md
@@ -135,7 +135,7 @@
 - (12-10) Comentario recortado = DE ANCHO A ANCHO (1080 px): foto+usuario, texto, ♡, «Responder»; nunca chico con aire a los lados (12-10).
 - (12-10) Card de comentario: DETRÁS del sub, en el espacio libre más grande (arriba si hay pared vacía), recorte completo de ancho a ancho (12-10).
 - (12-10) Cartel: cuerpo por LARGO del texto — ≥77 car. fs 52 · ≤41 car. fs 74 · entre medio lineal (provisorio) (12-10).
-- (12-10) NINGÚN video con sonido de tinnitus (apagado por defecto en editar.py → sonido_broll) (12-10).
+- (PISADO 24-10 sólo para hooks FOUNDER → reglas/TRANSICIONES-RITMO-SONIDO.md § Sonido sobre el b-roll; REF y cuerpo siguen sin tinnitus salvo pedido) (12-10) NINGÚN video con sonido de tinnitus (apagado por defecto en editar.py → sonido_broll) (12-10).
 - (12-10) Recorte de comentario = SÓLO quitar el BLANCO de alrededor; nunca sacar foto/usuario/tiempo/♡/Responder/Ocultar (12-10).
 - (12-10) Gemini colgado en `leer_frames` → seguir con GEMMA (`--modelo gemma-4-26b-a4b-it`), nunca saltear la verificación (12-10).
 - (12-10) Bloque SELFIE SHOT: «Expresiones: tono tranquilo.» + «siempre handheld camera.»; sin gesticula/mano izquierda/misma imagen exacta (armar_bloques.py) (12-10).
@@ -194,7 +194,7 @@
 - (15-10) (15-10) Réplica: de la ref se copia el PAPEL y el estilo de cada plano, no el mundo del producto de la otra marca (Humedex → obra/pintura NO va en Mentra); el lugar sale de la comunicación (reglas/PROMPTS-E-IMAGENES.md § Réplica: el LUGAR).
 - (15-10) (15-10) Editar renovada = 3 agentes `editor` A LA VEZ; lo que espera a Leandro se adelanta con lo provisorio sin entregar (reglas/SISTEMA-Y-PROTOCOLO.md § Tope de agentes).
 - (16-10) (16-10) Cartel del hook = UNA altura fija en todo su tramo, entre tomas; nunca partido ni declarado; falsa cabeza → `--visto` (reglas/SUBS-CARTELES-OVERLAYS.md § Cartel del hook: posición fija).
-- (16-10) (16-10) Siempre empujar el tiempo: si un 4.º agente acelera la tanda, se lanza (≤4, commit RAM < 85 %; RAM alta → decirle a Leandro qué cerrar) (reglas/SISTEMA-Y-PROTOCOLO.md § Tope de agentes).
+- (PISADO 24-10 → máximo 3 editores a la vez, reglas/SISTEMA-Y-PROTOCOLO.md § Agentes) (16-10) (16-10) Siempre empujar el tiempo: si un 4.º agente acelera la tanda, se lanza (≤4, commit RAM < 85 %; RAM alta → decirle a Leandro qué cerrar) (reglas/SISTEMA-Y-PROTOCOLO.md § Tope de agentes).
 - (16-10) (16-10) Problema en 1 o pocos tramos → cambiar y renderizar SÓLO esos (`parche_ventana`), si es más rápido; rojo/NO SOPORTADO/corre tiempos → ruta completa (reglas/EDICION-CORTES-Y-MOTOR.md § Corrección por ventana).
 - (16-10) (16-10) FOUNDER (Gonza/Alejo): los primeros segundos de cada video difieren en FORMATO y en lo que COMUNICA (clips distintos que dicen lo mismo = repetido); tabla ARRANQUE + «QUÉ COMUNICA» antes de los editores (reglas/FOUNDER-GRABACION-REAL.md § Arranque rotativo).
 - (16-10) (16-10) Info nueva que CHOCA con lo vigente → preguntar a Leandro SIEMPRE antes de aplicar/asentar: lista numerada «nuevo vs vigente» + recomendación (reglas/SISTEMA-Y-PROTOCOLO.md § Choques).
@@ -227,7 +227,7 @@
 - (18-10) (18-10) LETRA: la del ad6 de URGENTE MEDIDA = Poppins ExtraBold (pisa el «NO Poppins ExtraBold»). H39: titular = cartel rojo en Poppins ExtraBold (`--fuente fonts/Poppins/Poppins-ExtraBold.ttf`, opción B). Estándar sin --fuente = Poppins Bold; otra tanda → preguntar.
 - (18-10) SPLIT (Leandro 18-10): sólo se mueve el ENCUADRE VERTICAL del clip b-roll para que se vea su tema (no cielo/techo); nunca invertir arriba/abajo ni tocar persona/titular/sub. Verificar con leer_frames.
 - ~~(18-10)~~ PISADO 22-10 noche (era indicación de ese momento, no regla; manda 75 %): CARTEL (Leandro 18-10): titular con UNA `--fs` fija igual en toda la tanda; NUNCA `--ancho-pct` (busca la letra que llena el ancho → H39 salió fs 32-62) ni `--alto-max`; si choca con la cabeza, sólo `--y` o consultar.
-- (18-10) Hooks FOUNDER (18-10): donde se DICE «pitido/zumbido en el oído» → b-roll = tono tinnitus «que pasa» sólo en ese b-roll · a-roll = INSERT claro del oído (generado por Leandro), el sub NO se mueve. reglas/FOUNDER-GRABACION-REAL.md
+- (AJUSTADO 24-10: el tono va en el b-roll o pausa justo DESPUÉS de la palabra; a-roll = insert SIN tono) (18-10) Hooks FOUNDER (18-10): donde se DICE «pitido/zumbido en el oído» → b-roll = tono tinnitus «que pasa» sólo en ese b-roll · a-roll = INSERT claro del oído (generado por Leandro), el sub NO se mueve. reglas/FOUNDER-GRABACION-REAL.md
 - (18-10) ⛔⛔⛔ (18-10) CLIPS METÁFORA PROHIBIDOS: todo clip muestra LITERAL lo que se dice (nunca sobres = años, vela = apagar, textura = pitido). reglas/PROMPTS-E-IMAGENES.md
 - (18-10) ⛔⛔⛔ (18-10) METÁFORAS PROHIBIDAS también en PIZARRA (nada de diana/canilla/planta…): se dibuja literal. Revisar H40 (hooks+LOTAPA) y H39 (hooks+FINDEANO).
 - (19-10) Insert del oído sin lugar arriba: recuadro; 1 tramo de sub → encima del sub; más → ABAJO del sub; nunca pantalla completa corta; onda roja = excepción (Leandro 19-10).
@@ -276,7 +276,7 @@
 - (20-10) Vocabulario (20-10): TEXTO EN PANTALLA = fijo (cartel) · TEXTO EVENTUAL = presets ligados a lo que se dice; eventual de 2 renglones del mismo lado que el sub comparte altura y contraste del 1.er renglón → reglas/SUBS-CARTELES-OVERLAYS.md.
 - (20-10) Primer fragmento (20-10): el texto arriba del doc madre NO obliga a cartel; decide la RECETA (varía por video); la mayoría NO arranca en a-roll → reglas/SUBS-CARTELES-OVERLAYS.md § Cartel del hook.
 - (20-10) FOUNDER primer fragmento (20-10): recetas propias (a-roll 1.er plano + HOOK grande Montserrat · cartel MAYÚSCULA sin sub → luego sub · subs + destacados) → reglas/FOUNDER-GRABACION-REAL.md § Arranque.
-- (20-10) Primer fragmento (20-10): RECETA distinta por video y contra la renovada anterior (catálogo A-E + FOUNDER); réplica NO lleva receta; PIP/croma ≤2 cambios en 8 s → reglas/EDICION-CORTES-Y-MOTOR.md § Recetas.
+- (20-10) Primer fragmento (20-10): RECETA distinta por video y (PISADO 24-10: contra la renovada anterior SÓLO si comparten cuerpo) contra la renovada anterior (catálogo A-E + FOUNDER); réplica NO lleva receta; PIP/croma ≤2 cambios en 8 s → reglas/EDICION-CORTES-Y-MOTOR.md § Recetas.
 - (20-10) Lectura (20-10): UNA sola por tramo — el texto eventual REEMPLAZA al sub en ese momento; karaoke/k-bold sólo subtítulos (HOOK → sub con apertura); tipografía del cartel también varía → reglas/SUBS-CARTELES-OVERLAYS.md.
 - (20-10) Color (20-10): subs y textos eventuales preferiblemente BLANCOS; si hay acento, UNO solo por video; k-bold → eventual sin acento → reglas/SUBS-CARTELES-OVERLAYS.md.
 - (20-10) Color (20-10): «ENVÍO GRATIS» sólo blanco/dorado/amarillo (si es color, es el único acento del video); el cartel no cuenta → reglas/SUBS-CARTELES-OVERLAYS.md.
@@ -297,10 +297,10 @@
 - (20-10) (20-10) Prompts de b-roll: motivo ya visto (oreja dorada, vaso sanguíneo, cóclea) → otro motivo o INNOVAR la posición de cámara → reglas/PROMPTS-E-IMAGENES.md.
 - (20-10) CORTE BUG (20-10): si `salto_plano` (timeline) cae en el aire de una costura, PRIORIDAD = RECORTAR (la toma termina 1 cuadro ANTES del salto); sólo si no se puede, LUZ (nunca b-roll; luz a < 2 s de otra → recortar igual); b-roll a < 0,5 s de una costura se ALEJA (≥ 0,5 s) → reglas/EDICION-CORTES-Y-MOTOR.md § Corte bug.
 - (20-10) (20-10) «≤2 b-rolls FULL por hook» = SÓLO REHOOKS; FOUNDER/réplica/UGC IA llevan los que pida cada formato · estilos visuales por hook ≤3 (antes 2) → reglas/FOUNDER-GRABACION-REAL.md.
-- (20-10) LUZ (20-10): NUNCA luz en los videos salvo (a) salto de plano que no se puede recortar, (b) hook → cuerpo compartido, (c) réplica donde la referencia la tiene · default fx `--every 0 --solo-apertura` · apertura y whip quedan · lo ya editado queda como vino → reglas/TRANSICIONES-RITMO-SONIDO.md § Luz: dónde va.
+- (20-10) LUZ (20-10): NUNCA luz en los videos salvo (a) salto de plano que no se puede recortar, (b) hook → cuerpo compartido, (c) réplica donde la referencia la tiene · default fx `--every 0 --solo-apertura` · (AJUSTADO 24-10: apertura varía por video, la réplica copia la de su ref; whip queda) · lo ya editado queda como vino → reglas/TRANSICIONES-RITMO-SONIDO.md § Luz: dónde va.
 - (20-10) (20-10) Ruido blanco = 18 dB bajo la voz (6 más bajo que el tono, que sigue en 12) · default `sonido_broll.py` → reglas/TRANSICIONES-RITMO-SONIDO.md.
 - (20-10) (20-10) Gráfico de 2+ casillas (iconos_tachados…) = hasta 4/5 del ancho (~864 px), casillas más grandes → reglas/SUBS-CARTELES-OVERLAYS.md.
-- (20-10) (20-10 tarde) UN color de acento por video, CARTEL INCLUIDO (pisa «el cartel no cuenta») · k-bold = tamaño del sub estándar, siempre → reglas/SUBS-CARTELES-OVERLAYS.md.
+- (PISADO 24-10 → hasta 2 acentos si uno domina, ver reglas/SUBS-CARTELES-OVERLAYS.md § PALETA) (20-10) (20-10 tarde) UN color de acento por video, CARTEL INCLUIDO (pisa «el cartel no cuenta») · k-bold = tamaño del sub estándar, siempre → reglas/SUBS-CARTELES-OVERLAYS.md.
 - (20-10) (20-10) Cartel del hook = `--fs 70` FIJO (tolerancia 65-75; nunca achicar por una cabeza: sólo `--y`) → reglas/SUBS-CARTELES-OVERLAYS.md.
 - (20-10) (20-10) Cartel del hook SIEMPRE centrado en x; nunca `--x-manual` (si choca: sólo `--y`) → reglas/SUBS-CARTELES-OVERLAYS.md.
 - (20-10) 20-10 Leandro: card de comentario ≥ tiempo de lectura (letras/17 s); nada la corta antes; si no entra con un insert, sale el insert. Cumplida (≈ letras/17-20 s), SALE justo antes de la frase siguiente (H60 ad3: 3,7 s, sale antes de «te cuento cómo»).
@@ -363,9 +363,9 @@
 - (22-10) ⛔⛔⛔ Sub: 2 renglones → SÓLO revela/revela seco · 1 renglón → karaoke/k-bold/revela/revela seco · palabra por encuadre → POP/seco/apertura que SUBE; Instrument Serif sólo GRANDE (Leandro 22-10 noche, REGLA DURA).
 - (22-10) Cartel con fondo: caja al 75 % o COMPACTA (letra ≈56 %, H59 ad5), se varía según el espacio; roja en MAYÚSCULA (Leandro 22-10 noche).
 - (22-10) Cartel inicial: ni chico (75 % del ancho) ni con poco contraste: medir con contraste_capa.py (≥ 4,5) sobre el fondo real; si no llega → sombreado fuerte o caja; en split, las dos mitades (22-10 noche).
-- (22-10) (22-10) Sub de UNA palabra por encuadre (estilo palabra) = SÓLO GRANDE, nunca CHICO, FOUNDER y cualquier otro (ROJO en subs.py y armar_job.py) (Leandro 22-10 noche).
+- (PISADO 24-10 → CHICO sólo con capa gráfica densa y declarado, reglas/SUBS-CARTELES-OVERLAYS.md § Subtítulo) (22-10) (22-10) Sub de UNA palabra por encuadre (estilo palabra) = SÓLO GRANDE, nunca CHICO, FOUNDER y cualquier otro (ROJO en subs.py y armar_job.py) (Leandro 22-10 noche).
 - (22-10) (22-10) Split al arranque: cartel al CENTRO sobre la costura; sombreado o CAJA según el contraste medido en las 2 mitades; gate NO declarable cartel_contraste (WCAG ≥ 4,5) en el cierre (Leandro 22-10 noche).
-- (22-10) (22-10) Rehacer cartel: queda de su lado salvo que NO ENTRE (abajo = prioridad, rige diferenciación creativa); sub durante el cartel OK · palabra por encuadre NUNCA chico, también robles (Leandro 22-10 noche).
+- (22-10) (22-10) Rehacer cartel: queda de su lado salvo que NO ENTRE (abajo = prioridad, rige diferenciación creativa); sub durante el cartel OK · palabra por encuadre NUNCA chico (AJUSTADO 24-10: CHICO sólo con capa gráfica densa, declarado), también robles (Leandro 22-10 noche).
 - (22-10) (22-10) Número suelto (3, 1/2/3) = TEXTO EVENTUAL GRANDE (fs ≥ 268; el del hook ×2), JAMÁS cartel, sin caja ni BORDE · «sombreado/contorno/nube» = sombra difusa DETRÁS, «borde» = trazo (Leandro 22-10 noche).
 - (23-10) (23-10) Arranque 0-3 s VARÍA por video (pool): SIN CARTEL en algunos (aunque el doc madre traiga texto) · TEXTO EVENTUAL en los 3 s en otros (karaoke/k-bold → cambiar sub) · nunca el mismo recurso en toda la tanda (Leandro 23-10).
 - (23-10) (23-10) REGLA DURA: TEXTO EVENTUAL/preset SIN BORDE, con SOMBREADO NUBE detrás — C `--sombra nube` o D `--sombra nube-suave` (72 %), mezclables; B afuera; contorno/mayuscula/cajas sólo carteles (texto_pantalla ROJO) (Leandro 23-10).
@@ -379,7 +379,7 @@
 - (23-10) Análisis/muestras: desarmar cada tramo en RECURSOS INDEPENDIENTES (formato visual ≠ conjunto de textos eventuales ≠ placa…); el texto eventual se describe como CONJUNTO por encuadre (Leandro 23-10, LETTERBOX).
 - (23-10) FOUNDER con LETTERBOX (cita a refutar + bordes negros difuminados) = TODO el video, sin cambiar de formato; variedad con inserts y textos eventuales (Leandro 23-10).
 - (23-10) LETTERBOX sólo con GUIÓN que refuta UNA frase (va textual de cita fija), TONO de refutación y CONTEXTO reconocible; si no, otro formato (Leandro 23-10).
-- (23-10) PALETA por video en `_PLAN-EDICION.md`: tipografía del sub + UNA de los eventuales (todos iguales) + blanco y UN acento; nada de muchas tipografías/colores en un mismo video (Leandro 23-10).
+- (23-10) PALETA por video en `_PLAN-EDICION.md`: tipografía del sub + UNA de los eventuales (todos iguales) + blanco y UN acento (AJUSTADO 24-10: hasta 2 si uno domina, § PALETA); nada de muchas tipografías/colores en un mismo video (Leandro 23-10).
 - (23-10) Toda coordenada medida: PRIMERO respecto del encuadre (px al techo, piso y laterales, o % del cuadro); pelo/mentón/hombros de complemento (Leandro 23-10).
 - (23-10) ≤ 3 b-rolls seguidos = sólo FULL sin la persona; b-roll en SPLIT con la persona NO cuenta (Leandro 23-10).
 - (23-10) Muestras/recursos copiados de una referencia: sub con NUESTROS tamaños (GRANDE 85 / CHICO 63 px), nunca el de la ref; inserts en fila = grupo centrado en X (Leandro 23-10 noche, v08a).
@@ -388,3 +388,19 @@
 - (24-10) (24-10) Subtítulo: ANTON no se usa (hasta el fix con Leandro) · espaciado entre letras 0 (editar.py lo fuerza; `\fsp-` en master.ass = error) (Leandro 24-10).
 - (24-10) (24-10) Renovada: cada video OTRO formato de arranque (a-roll+eventual · a-roll+cartel · split · b-roll full · insert comentario · insert imágenes · croma/PIP · texto hook), acento distinto y GRANDE/CHICO mezclado — H61 salió mal por repetir (Leandro 24-10). Tamaño del sub = `texto_estandar.fs_sub(grande|chico, fuente)`, nunca a ojo.
 - (24-10) (24-10) Sobre un DESENFOQUE el texto eventual va en el CENTRO-CENTRO del cuadro (x 540 · y 960, centro del bloque), no en la banda del sub (Leandro 24-10).
+- (24-10) (24-10) Prioridad: NO FALLAR (calidad y piezas DIFERENTES) > velocidad/volumen > tokens (reglas/SISTEMA-Y-PROTOCOLO.md § Reglas traídas del índice).
+- (24-10) (24-10) editor: no edita .py existentes de gates/cierre/motor; herramienta nueva sí; cambio de gate → IMPREVISTO + pide_cambio_de_sistema (agente HERRAMIENTA o PERMISO-SCRIPT en el brief).
+- (24-10) (24-10) Réplicas FUERA del gate de variedad; manda el plano a plano (reglas/FILOSOFIA-EDICION-RENOVADAS.md § 2).
+- (24-10) (24-10) Receta del hook: distinta contra la renovada anterior SÓLO si comparten cuerpo; dentro de la renovada siempre (reglas/FILOSOFIA-EDICION-RENOVADAS.md § 2).
+- (24-10) (24-10) Apertura del cuadro 0 VARÍA por video (zoom-in borroso/zoom-out/corte seco/whip/sin) y no va si el arranque trae su formato; whoosh sólo donde hay apertura; «apertura distinta entre piezas» entra al gate de variedad → reglas/TRANSICIONES-RITMO-SONIDO.md § Apertura.
+- (24-10) (24-10) Tono del pitido: sólo hooks FOUNDER (pisa el 12-10 allí); REF y cuerpo sin tinnitus salvo pedido; sobre a-roll insert del oído SIN tono; el tono va en el b-roll o la pausa justo DESPUÉS de la palabra (22-10) → reglas/TRANSICIONES-RITMO-SONIDO.md § Sonido sobre el b-roll.
+- (24-10) (24-10) Ráfaga de arranque (3-4 planos ≥0,33 s en 0-2 s) = recurso DECLARADO del pool de arranque, ≤1 por tanda; micro_plano (<0,3 s) sigue rojo → reglas/BROLL.md § Tope de 3 s por clip.
+- (24-10) (24-10) a-roll ENTERO a ventana/PIP = cambio de formato DECLARADO (aroll_escala no salta; con titular sigue rojo). Consultado y se mantiene: eventual sin caja, nunca luz, sub todo el video, una zona de lectura → reglas/SUBS-CARTELES-OVERLAYS.md § Arranque.
+- (24-10) (24-10) Color de acento: hasta 2 por video si UNO domina (cartel incluido), blanco de base; pisa el «≤1 acento» del 20-10 → reglas/SUBS-CARTELES-OVERLAYS.md § PALETA.
+- (24-10) (24-10) Palabra por encuadre: GRANDE; CHICO sólo con capa gráfica densa y declarado (pisa el «nunca chico» del 22-10) → reglas/SUBS-CARTELES-OVERLAYS.md § Subtítulo.
+- (24-10) (24-10) Cartel: default 75 % del ancho; hasta 94 % sólo con 1 renglón → reglas/SUBS-CARTELES-OVERLAYS.md § CARTEL por caracteres.
+- (24-10) (24-10) Cards: NO tapan la boca (se mantiene la regla, H62 no la afloja) → reglas/SUBS-CARTELES-OVERLAYS.md § Cards de comentario.
+- (24-10) (24-10) B-roll de 2,4 s cabe en la tolerancia de 2,6 s, 1 por video; el resto tope 2,2 s → reglas/BROLL.md § Tope.
+- (24-10) (24-10) Sublingual 3D EXENTO de broll_reuso_founder (como pitido/); NO se genera en Flow; §12 y §16 cerrados → reglas/BROLL.md § Sublingual.
+- (24-10) (24-10) Tandas cerradas: borrar sólo MEDIOS (mp4/mov/wav/npy/png), queda el texto; control broll_reuso_founder igual antes/después; Leandro marca feedback y da OK por tanda → reglas/SISTEMA-Y-PROTOCOLO.md § Dónde vive cada renovación.
+- (24-10) (24-10) Texto eventual: el sub se oculta con MARGEN [desde−0,07, hasta+0,05], nunca la ventana exacta (H63 ad1: el eventual subió a la cara) → reglas/SUBS-CARTELES-OVERLAYS.md § Cartel vs texto eventual.
