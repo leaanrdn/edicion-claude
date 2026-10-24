@@ -82,7 +82,7 @@ job = {"proy": r"C:\Users\user\Downloads\R99\ad1", "otro": "C:/Users/user/Downlo
 dest, ent = T / "_SOMBRA-X", T / "_SOMBRA-X" / "_ENTREGA"
 cmd = [sys.executable, str(EDIC / "scripts" / "analisis" / "preparar_sombra.py"), "--origen", str(orig), "--piezas", "ad1",
        "--destino", str(dest), "--entrega", str(ent), "--refs", "t8"]
-r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8")
+r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
 chk("--origen: rc 0", r.returncode == 0, (r.stdout + r.stderr)[-300:])
 j = json.loads((dest / "ad1" / "edit" / "job.json").read_text(encoding="utf-8")) if (dest / "ad1" / "edit" / "job.json").exists() else {}
 d_posix = dest.as_posix()
@@ -98,14 +98,14 @@ chk("la referencia t8.mp4 se copió", (dest / "_referencias" / "t8.mp4").exists(
 chk("el destino no se resuelve como tanda", PS.nombre_sin_token(dest) == [], str(PS.nombre_sin_token(dest)))
 chk("el destino real `_SOMBRA-REPLICA-2410` no se resuelve como tanda", PS.nombre_sin_token(Path("C:/Users/user/Downloads/_SOMBRA-REPLICA-2410")) == [],
     str(PS.nombre_sin_token(Path("C:/Users/user/Downloads/_SOMBRA-REPLICA-2410"))))
-r2 = subprocess.run(cmd[:cmd.index("--destino") + 1] + [str(T / "H88-sombra")] + cmd[cmd.index("--destino") + 2:], capture_output=True, text=True, encoding="utf-8")
+r2 = subprocess.run(cmd[:cmd.index("--destino") + 1] + [str(T / "H88-sombra")] + cmd[cmd.index("--destino") + 2:], capture_output=True, text=True, encoding="utf-8", errors="replace")
 chk("destino con token H88 → aborta (no es rc 0)", r2.returncode != 0 and "tanda" in (r2.stdout + r2.stderr), (r2.stdout + r2.stderr)[-120:])
 # ---- 3. modo H61 igual que antes ------------------------------------------------------------------------------
 s = PS.reescribir(r"C:\Users\user\Downloads\FOUNDER\FOUNDER-H61-RENOVADA-5\ad1\01.mp4", Path("C:/g/corr"))
 chk("modo H61: carpeta real → sombra", s.startswith(PS.SOMBRA.as_posix()), s)
 s2 = PS.reescribir(r"C:\Users\user\Downloads\FINAL CLAUDE\FOUNDER-H61-RENOVADA-5-ad1.mp4", Path("C:/g/corr"))
 chk("modo H61: FINAL CLAUDE → carpeta golden", s2 == "C:/g/corr", s2)
-sc = subprocess.run([sys.executable, str(EDIC / "scripts" / "analisis" / "preparar_sombra.py")], capture_output=True, text=True, encoding="utf-8")
+sc = subprocess.run([sys.executable, str(EDIC / "scripts" / "analisis" / "preparar_sombra.py")], capture_output=True, text=True, encoding="utf-8", errors="replace")
 chk("modo H61 sin --corrida sale con aviso", sc.returncode != 0, (sc.stdout + sc.stderr)[-100:])
 
 w = max(len(x[0]) for x in RES)
