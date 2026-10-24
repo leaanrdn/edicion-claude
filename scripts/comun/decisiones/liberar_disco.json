@@ -1,0 +1,8 @@
+{
+  "_fuente": "Leandro 24-10, §32 (_POST-AUDITORIA.md punto 4): de las tandas CERRADAS se borran sólo los MEDIOS y queda el texto; corre por tanda con OK explícito; frena si broll_reuso_founder no da los mismos números antes y después. Leandro marca qué tandas tienen feedback.",
+  "extensiones_medios": [".mp4", ".mov", ".wav", ".npy", ".png"],
+  "carpetas_nunca": ["FINAL CLAUDE", "_PREVIEW", "BANCO CLIPS MENTRA LABS"],
+  "protegidos_extra": ["R68/ad7/animar_endcard_*.mp4", "R68/ad4/Placa_publicitaria_*.mp4"],
+  "_protegidos_extra_nota": "globs relativos a Downloads (valores fijos editables); además se protege solo todo medio citado en scripts/**/*.py, reglas/*.md, RECURSOS-EDICION.md, agents, skills y en los _edicion/cards/job/compose.json de OTRAS tandas",
+  "patron_tanda": "^(FOUNDER-)?[RH]\\d"
+}

@@ -1,0 +1,16 @@
+{
+  "_fuente": "reglas/TRANSICIONES-RITMO-SONIDO.md § Apertura (Leandro 24-10, §26: «las dos») + VOCABULARIO 06-10 (:207-224): ZOOM = progresivo del encuadre normal a uno MÁS CERRADO sobre la persona; ZOOM-OUT = de cerrado a normal. Varía por video; la réplica copia la de su referencia. Sin la clave `apertura` en _edicion.json NO se agrega ningún flag (queda el comportamiento de hoy).",
+  "tipos": {
+    "zoom_out":         {"flags": ["--apertura", "estandar"], "whoosh": true, "nota": "ZOOM-OUT de siempre: 1,20x -> 1 en 4 cuadros"},
+    "zoom_out_borroso": {"flags": ["--apertura", "agresiva"], "whoosh": true, "nota": "ZOOM-OUT agresivo (el default de hoy): arranca cerrado 2,85x y borroso, 300 ms"},
+    "zoom_in_borroso":  {"flags": ["--apertura", "zoom_in_borroso", "--zoom-in", "1.13", "--zoom-in-frames", "6"], "whoosh": true,
+                         "nota": "ZOOM-IN: del encuadre normal a ≈1,13x hacia la cara con desenfoque que se va; asienta de vuelta a 1 en otros 6 cuadros (requiere fx_pass con zoom_in_borroso)"},
+    "corte_seco":       {"flags": ["--apertura", "off"], "whoosh": true, "nota": "sin movimiento; queda el whoosh como golpe [CONFIRMAR con Leandro]"},
+    "whip":             {"flags": ["--apertura", "whip"], "whoosh": true, "nota": "barrido horizontal borroso de 6 cuadros (requiere fx_pass con whip)"},
+    "sin":              {"flags": ["--apertura", "off", "--sin-whoosh"], "whoosh": false, "nota": "ni movimiento ni sonido (requiere fx_pass con --sin-whoosh)"}
+  },
+  "alias": {"zoom-in": "zoom_in_borroso", "zoom-out": "zoom_out", "estandar": "zoom_out", "agresiva": "zoom_out_borroso",
+            "seco": "corte_seco", "corte-seco": "corte_seco", "ninguna": "sin", "off": "sin", "none": "sin"},
+  "arranques_propios": ["split", "texto_detras", "inserts", "broll_full"],
+  "tipo_para_arranque_propio": "sin"
+}

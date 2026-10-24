@@ -1,0 +1,112 @@
+--- /c/Users/user/.claude/skills/edicion-aroll/scripts/fx_pass.py	2026-10-20 18:58:52.273933300 -0300
++++ _skill_copia/edicion-aroll/scripts/fx_pass.py	2026-10-24 14:11:49.394632100 -0300
+@@ -86,6 +86,37 @@
+             "crop=1080:1920:x='(in_w-1080)/2':y='(in_h-1920)/2'")
+ 
+ 
++ZIN = [1.13, 6]      # apertura zoom_in_borroso: zoom máximo y cuadros de subida (valores en scripts/comun/decisiones/aperturas.json)
++
++
++def zoom_in_chain(z=None, nf=None):
++    """24-10 (§26, vocabulario 06-10: ZOOM = del encuadre normal a uno MÁS CERRADO sobre la persona). Apertura zoom_in_borroso:
++    escala 1 -> z en `nf` cuadros con desenfoque que se va (primeros nf cuadros) y asienta de vuelta a 1 en otros nf (sin corte).
++    scale eval=frame + crop (NUNCA zoompan), centrado un poco hacia arriba (la cara)."""
++    z = z or ZIN[0]
++    nf = int(nf or ZIN[1])
++    tri = f"if(lt(n,{nf}),n/{nf},if(lt(n,{2*nf}),({2*nf}-n)/{nf},0))"
++    e = f"(1+({z:g}-1)*{tri})"
++    w = (f"[w0]scale=w='trunc(1080*{e}/2)*2':h='trunc(1920*{e}/2)*2':eval=frame,"
++         f"crop=1080:1920:x='(in_w-1080)/2':y='(in_h-1920)*0.35',"
++         f"gblur=sigma=22:enable='lt(n,{nf})'[w]")
++    return (f"[0:v]setsar=1,split[a][b];[a]trim=end_frame={2*nf},setpts=PTS-STARTPTS[w0];{w};"
++            f"[b]trim=start_frame={2*nf},setpts=PTS-STARTPTS[r];[w][r]concat=n=2:v=1:a=0,setsar=1[v]")
++
++
++def whip_chain(nf=6, amp=1.25):
++    """24-10 (§26) apertura WHIP en el cuadro 0: barrido horizontal borroso de `nf` cuadros (0,2 s a 30 fps) que cae en el encuadre.
++    Cuadro 0: escala `amp`, corrido todo a la derecha y con blur horizontal; cuadro nf: escala 1, centrado, nítido (sin salto).
++    scale eval=frame + crop (NUNCA zoompan). Devuelve el filtro de video COMPLETO (con split/trim/concat)."""
++    e = f"({amp:g}-({amp:g}-1)*n/{nf})"
++    ease = f"(1-n/{nf})*(1-n/{nf})"      # el desplazamiento frena al llegar
++    w = (f"[w0]scale=w='trunc(1080*{e}/2)*2':h='trunc(1920*{e}/2)*2':eval=frame,"
++         f"crop=1080:1920:x='(in_w-1080)*(0.5+0.5*{ease})':y='(in_h-1920)/2',"
++         f"gblur=sigma=26:sigmaV=0:enable='lt(n,{nf})'[w]")
++    return (f"[0:v]setsar=1,split[a][b];[a]trim=end_frame={nf},setpts=PTS-STARTPTS[w0];{w};"
++            f"[b]trim=start_frame={nf},setpts=PTS-STARTPTS[r];[w][r]concat=n=2:v=1:a=0,setsar=1[v]")
++
++
+ def _mp4_sano(p, D):
+     """⛔ 11-10: el mp4 existe, pesa algo y su STREAM de video dura ≈ D (un segfault de NVENC dejaba 48 bytes)."""
+     p = Path(p)
+@@ -195,8 +226,21 @@
+ 
+ def fx(src, out, cuts, every=1, audio=True, zoom=1.20, zoom_frames=4, sfx_vol=0.75, CRF=18,
+        apertura="agresiva", salvo=None, solo_apertura=False, leak_speed=SPEED,
+-       min_sep=MIN_SEP, apertura_sfx=None, apertura_ataque=None, luz_ms=None, saltos=None):
++       min_sep=MIN_SEP, apertura_sfx=None, apertura_ataque=None, luz_ms=None, saltos=None, sin_whoosh=False):
+     src, out = Path(src), Path(out)
++    # 24-10 (§26) apertura WHIP: pre-paso ffmpeg (barrido borroso en los primeros 6 cuadros), el audio pasa SIN tocar;
++    # la cadena de luces corre sobre ese intermedio sin zoom. Si falla, sigue sin apertura (no con otra).
++    if apertura in ("whip", "zoom_in_borroso"):
++        inter = out.parent / ("_ap_" + out.name)
++        r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-filter_complex",
++                            whip_chain() if apertura == "whip" else zoom_in_chain(),
++                            "-map", "[v]", "-map", "0:a?", "-r", "30", *venc(CRF), "-pix_fmt", "yuv420p",
++                            "-c:a", "copy", str(inter)], capture_output=True, text=True)
++        if r.returncode == 0 and inter.exists():
++            src, zoom = inter, 1.0
++        else:
++            print("apertura whip falló, sigo sin apertura:", (r.stderr or "")[-200:])
++            zoom = 1.0
+     # APERTURA AGRESIVA (default del estudio desde 2026-08-07, pedido de Leandro: "en todos"):
+     # zoom-out 2,85x -> 1x en 300 ms con blur radial keyframeado (medido de x10.mp4). No sale de
+     # ffmpeg puro (promedia 14 escalas por frame) -> pre-paso con apertura_agresiva.py y la cadena
+@@ -279,6 +323,9 @@
+     if solo_apertura:
+         bell = False
+ 
++    # §26: --sin-whoosh = el frame 0 va SIN whoosh (apertura «sin»); las luces conservan el suyo
++    if audio and sin_whoosh and solo_apertura and not bell:
++        audio = False
+     if audio:
+         n_leaks = 0 if solo_apertura else len(leaks)
+         # ⛔ APERTURA CON OTRO ASSET (`--apertura-sfx`, opt-in): reemplaza el Whoosh SÓLO en el
+@@ -300,10 +347,10 @@
+             # asset; ms enteros). Sin el flag, todo igual que antes.
+             open_delay = max(0.0, float(apertura_ataque) - onset_s(open_sfx))
+             print(f"   apertura: ataque pedido en {float(apertura_ataque)*1000:.0f} ms -> delay {int(open_delay*1000)} ms")
+-        whoosh_paths = [str(open_sfx)] + [str(WHOOSH)] * n_leaks
++        whoosh_paths = ([] if sin_whoosh else [str(open_sfx)]) + [str(WHOOSH)] * n_leaks
+         ins += sum([["-i", p] for p in whoosh_paths], []) + (["-i", str(BELL)] if bell else [])
+         b0 = 1 + len(leaks)
+-        delays = [open_delay] + ([] if solo_apertura else [t - 0.06 for t in leaks])
++        delays = ([] if sin_whoosh else [open_delay]) + ([] if solo_apertura else [t - 0.06 for t in leaks])
+         ai = ""
+         # el nivel de los SFX es RELATIVO a la voz: si el VO viene bajo, un whoosh a 0.75 se come
+         # la pieza. Con la voz a -14 LUFS el default está bien; --sfx-vol lo baja si hace falta.
+@@ -378,8 +425,12 @@
+     ap.add_argument("--crf", type=int, default=18, help="16 en piezas con zoom lento: el centelleo de bordes baja")
+     ap.add_argument("--zoom", type=float, default=1.20, help="zoom-out de apertura (MimoPet: 1.5)")
+     ap.add_argument("--zoom-frames", type=int, default=4, help="frames del zoom (MimoPet: 6 = 0.2s)")
+-    ap.add_argument("--apertura", choices=["agresiva", "estandar", "off"], default="agresiva",
++    ap.add_argument("--apertura", choices=["agresiva", "estandar", "off", "whip", "zoom_in_borroso"], default="agresiva",
+                     help="apertura: agresiva (default, 2,85x+blur) / estandar (zoom 1,20x) / off")
++    ap.add_argument("--zoom-in", type=float, default=ZIN[0], help="apertura zoom_in_borroso: zoom máximo (≈1,12-1,15)")
++    ap.add_argument("--zoom-in-frames", type=int, default=ZIN[1], help="apertura zoom_in_borroso: cuadros de subida (y otros tantos de vuelta)")
++    ap.add_argument("--sin-whoosh", action="store_true",
++                    help="§26 (24-10): sin el whoosh del frame 0 (apertura «sin»); no toca el de las luces")
+     ap.add_argument("--leak-speed", type=float, default=SPEED,
+                     help=f"velocidad de la luz (default {SPEED}); más alto = luz más rápida/corta (2x = {SPEED*2})")
+     ap.add_argument("--apertura-sfx", default=None,
+@@ -407,9 +458,10 @@
+         cuts = []          # sin cortes y sin luces: sólo la apertura (antes salía «Faltan los cortes»)
+     elif not cuts:
+         sys.exit("Faltan los cortes: --cuts 6.37 11.03 ... o --cuts-from-timeline edit/timeline.json")
++    ZIN[0], ZIN[1] = a.zoom_in, a.zoom_in_frames
+     if a.apertura == "off":
+         a.zoom = 1.0
+     fx(a.src, a.out, cuts, every=a.every, audio=not a.no_audio, zoom=a.zoom,
+        zoom_frames=a.zoom_frames, sfx_vol=a.sfx_vol, CRF=a.crf, apertura=a.apertura,
+        salvo=a.salvo, solo_apertura=a.solo_apertura, leak_speed=a.leak_speed,
+-       min_sep=a.min_sep, apertura_sfx=a.apertura_sfx, apertura_ataque=a.apertura_ataque, luz_ms=luz_ms or None, saltos=saltos)
++       min_sep=a.min_sep, apertura_sfx=a.apertura_sfx, apertura_ataque=a.apertura_ataque, luz_ms=luz_ms or None, saltos=saltos, sin_whoosh=a.sin_whoosh)

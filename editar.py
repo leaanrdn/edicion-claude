@@ -119,6 +119,7 @@ _SV = _ksv()
 # 20-10: default del `fx` (nueva = sin luces · ya editada = como vino) — ÚNICA fuente, la comparten cierre_pieza/bordes_broll/parche_ventana
 sys.path.insert(0, str(Path(__file__).resolve().parent / "scripts"))
 from comun import fx_default as _fxd  # noqa: E402
+from comun import apertura_fx as _apf  # noqa: E402
 
 # Sin esto el padre bufferea y el log sale DESORDENADO: la salida del subproceso aparece
 # antes del encabezado que la anuncia, y un rojo parece pertenecer al paso equivocado.
@@ -999,6 +1000,11 @@ def cmds_pieza(paso, tanda, folder, cfg, o, rehacer_job, dry=False):
         extra = str(cfg.get(folder, "fx", None) or _fxd.fx_por_defecto(edit, out)).split()
         if tl and _fxd.saltos_activos(edit, out):
             extra.append("--saltos-luz")      # excepción (a): luz en cada salto de plano dentro de la voz, aunque el fx diga --every 0
+        # 24-10 (§26): la APERTURA por pieza (`_edicion.json[<p>].apertura` / `arranque_formato`) -> flags; sin la clave, nada cambia.
+        _ap, _ap_av = _apf.flags_apertura(cfg.get(folder, "apertura", None), cfg.get(folder, "arranque_formato", None))
+        if _ap_av:
+            print(f"   ⚠ {_ap_av}")
+        extra = extra + _ap          # argparse: el último --apertura gana
         cs = [py(SKILL / "scripts" / "fx_pass.py", str(src), str(out)) + tl + extra + o.get("fx", [])]
         # 15-10 (H35 ad2: el re-render por fx borró la card del comentario REAL y ningún gate lo vio): si la pieza declara
         # `<pieza>/cards/cards.json`, las cards se aplican SIEMPRE acá, sobre el entregable recién hecho (antes del audio de

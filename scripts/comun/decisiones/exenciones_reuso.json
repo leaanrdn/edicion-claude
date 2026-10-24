@@ -1,0 +1,4 @@
+{
+  "_fuente": "reglas/BROLL.md § Origen del b-roll: pitido/ (Leandro 21-10) y sublingual 3D (Leandro 24-10, §33). Exento de broll_reuso_founder (gate NO declarable por pieza); dentro de un mismo video no se repite.",
+  "carpetas_exentas": ["pitido", "sublingual"]
+}
