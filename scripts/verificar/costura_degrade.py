@@ -68,7 +68,9 @@ def revisar(proy, ad, video=None):
     if not vs:
         print(f"== {ad}: sin pantalla dividida"); return 0
     if not video.exists():
-        print(f"== {ad}: falta el entregable {video}"); return 0
+        # 24-10 (X10): con pantalla dividida y sin entregable NO se midió nada: NO VERIFICADO = rojo (rc 1), como `bordes_broll` (07-10);
+        # antes `return 0` = verde sin haber mirado.
+        print(f"== {ad}: !! NO VERIFICADO — falta el entregable {video} (hay {len(vs)} tramo(s) de split sin medir)"); return 1
     rojos = []
     for a, b, cy in vs:
         ts = np.linspace(a + 0.1, b - 0.1, num=max(1, min(4, int((b - a) / 0.8))))

@@ -36,6 +36,26 @@ def entregable(nom_tanda, pieza, pieza_nom=None):
 
 
 def entregable_proy(proy, ad):
+    """⛔ 24-10 (auditoría X10): UN solo resolvedor — delega en `editar.entregable` (el de `fx`/`qa_final`/`cierre`), que además sabe del
+    entregable PROVISORIO de una réplica con planos sin material. Antes había 3 copias (esta, coherencia.py, texto_vs_cara_final.py) y
+    ninguna lo sabía (55 filas «falta el entregable» en 14 corridas de 3 tandas REF). Si `editar` no carga, cae a la lógica de siempre."""
+    proy = Path(proy)
+    try:
+        import sys
+        e = str(Path(__file__).resolve().parents[2])
+        if e not in sys.path:
+            sys.path.insert(0, e)
+        import editar
+        video, _faltan, _ref = editar.entregable(proy, ad, editar.Cfg(proy))
+        if not video.exists() and (video.parent / proy.name / video.name).exists():
+            video = video.parent / proy.name / video.name      # ya entregado en FINAL CLAUDE/<T>/ (como cards_presentes)
+        return video
+    except Exception as ex:  # noqa: BLE001
+        print(f"   ⚠ entregable_proy: editar.entregable no cargó ({type(ex).__name__}: {ex}): ruta de siempre")
+        return _entregable_proy_legacy(proy, ad)
+
+
+def _entregable_proy_legacy(proy, ad):
     """(07-10) `FINAL CLAUDE/<proy>-<pieza>.mp4` con `<pieza>` = `"pieza"` de `<proy>/_edicion.json` (p. ej. «ad3-single»),
     como `editar.entregable`; sin esa clave, `adN`. Antes 5 gates armaban `<proy>-adN.mp4` fijo y con una pieza
     renombrada no encontraban el video (bordes_broll daba VERDE)."""
