@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """bench_codificador.py — E (auditoría 24-10): el paso `fx` (el que escribe el ENTREGABLE) con cada codificador, sobre el
-comando EXACTO que arma `fx_pass.py` para una pieza. Mide reloj, CPU, peso, SSIM y VMAF contra una referencia casi sin pérdida,
-y cuánto del render son FILTROS (salida nula) y cuánto CODIFICAR.
+comando EXACTO que arma `fx_pass.py` para una pieza. Mide reloj, CPU, peso, SSIM y VMAF contra `x264_actual` (lo que se
+entrega hoy sin GPU), y cuánto del render son FILTROS (salida nula) y cuánto CODIFICAR.
+Leandro 24-10: SIN referencia casi sin pérdida (crf 10) ni libx264 con prioridad baja.
 
     python scripts/analisis/bench_codificador.py <tanda> <pieza> [--salida DIR] [--solo x264,nvenc_actual,...] [--sin-vmaf]
 
@@ -25,9 +26,7 @@ BELOW_NORMAL = 0x00004000
 
 # config → argumentos de video que reemplazan los de venc() en el comando de fx (el resto del comando no cambia)
 CONFIGS = {
-    "ref_x264_crf10": ["-c:v", "libx264", "-crf", "10", "-preset", "medium"],                  # referencia casi sin pérdida
-    "x264_actual": None,                      # = venc() sin GPU: libx264 -crf <CRF> medium (lo que salió en la sombra)
-    "x264_actual_baja": None,                 # lo mismo con prioridad BELOW_NORMAL
+    "x264_actual": None,                      # = venc() sin GPU: libx264 -crf <CRF> medium (lo que salió en la sombra); vara de calidad
     "nvenc_actual": None,                     # = venc() con GPU: p5 vbr -cq CRF+4
     "nvenc_capcut_p7": ["-c:v", "h264_nvenc", "-preset", "p7", "-tune", "hq", "-profile:v", "high", "-rc", "vbr",
                         "-b:v", "19M", "-maxrate", "22M", "-bufsize", "44M"],
@@ -78,7 +77,7 @@ def variante(cmd, nombre, salida, crf):
     actual = cmd[i:j]
     if nombre == "solo_filtros":
         return cmd[:i] + ["-t", cmd[cmd.index("-t") + 1], "-f", "null", "-"] if "-t" in cmd else cmd[:i] + ["-f", "null", "-"]
-    if nombre in ("x264_actual", "x264_actual_baja"):
+    if nombre == "x264_actual":
         v = ["-c:v", "libx264", "-crf", str(crf), "-preset", "medium"]
     elif nombre == "nvenc_actual":
         v = ["-c:v", "h264_nvenc", "-preset", "p5", "-tune", "hq", "-profile:v", "high", "-rc", "vbr", "-cq", str(crf + 4), "-b:v", "0"]
@@ -89,7 +88,7 @@ def variante(cmd, nombre, salida, crf):
     return out
 
 
-def medir(cmd, baja=False):
+def medir(cmd):
     import psutil
     muestras, fin = [], threading.Event()
 
@@ -101,7 +100,7 @@ def medir(cmd, baja=False):
     th.start()
     t0 = time.time()
     p = subprocess.Popen(["ffmpeg", "-nostdin", *cmd[1:]], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
-                         stderr=subprocess.PIPE, creationflags=(BELOW_NORMAL if baja else 0))
+                         stderr=subprocess.PIPE)
     pp, cpu = psutil.Process(p.pid), 0.0
     while p.poll() is None:
         try:
@@ -155,21 +154,21 @@ def main():
     res = {"pieza": f"{tanda.name}/{a.pieza}", "cuando": time.strftime("%Y-%m-%d %H:%M"), "crf_fx": crf,
            "codec_capturado": cap_codec, "captura_s": round(t_cap, 1), "variantes": {}}
     pedidas = [n for n in a.solo.split(",") if n in CONFIGS]
-    if "ref_x264_crf10" not in pedidas:
-        pedidas.insert(0, "ref_x264_crf10")
+    if "x264_actual" not in pedidas:
+        pedidas.insert(0, "x264_actual")                    # la vara de calidad: siempre se renderiza
     for n in pedidas:
         c = variante(cmd, n, sal, crf)
         print(f"▶ {n} …", flush=True)
-        m = medir(c, baja=(n == "x264_actual_baja"))
+        m = medir(c)
         f = sal / f"{n}.mp4"
         if f.exists():
             m["mb"] = round(f.stat().st_size / 2**20, 1)
         res["variantes"][n] = m
         print(f"   {m['reloj_s']} s · CPU ffmpeg {m['cpu_ffmpeg_s']} s · máquina {m['cpu_maquina_pct']} % · {m.get('mb', '-')} MB · rc {m['rc']}", flush=True)
-    ref = sal / "ref_x264_crf10.mp4"
+    ref = sal / "x264_actual.mp4"
     for n, m in res["variantes"].items():
         f = sal / f"{n}.mp4"
-        if n != "ref_x264_crf10" and f.exists() and ref.exists() and m["rc"] == 0:
+        if n != "x264_actual" and f.exists() and ref.exists() and m["rc"] == 0:
             m.update(calidad(f, ref, vmaf=not a.sin_vmaf))
             print(f"   {n}: SSIM {m.get('ssim')} · VMAF {m.get('vmaf')}", flush=True)
     (sal / "bench.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
