@@ -51,7 +51,7 @@ def rx_dir(nombres):
     Git Bash); termina donde sigue una barra, comilla o el fin: `R75` NO matchea `R75-H19` ni `R750`."""
     alt = "|".join(re.escape(n) for n in sorted(set(nombres), key=len, reverse=True))
     fin = r"(?=[\\/\"'\s,;)\]]|$)"
-    return re.compile(f"(?:{_DL_RX}|{_DL_RX_POSIX})(?:{alt}){fin}", re.I)
+    return re.compile(f"(?:{_DL_RX}|{_DL_RX_POSIX})(?:FOUNDER[\\\\/]+)?(?:{alt}){fin}", re.I)   # FOUNDER/ = la subcarpeta de tandas FOUNDER
 
 
 # --- modo H61 (conservado tal cual) ----------------------------------------------------------------------------------

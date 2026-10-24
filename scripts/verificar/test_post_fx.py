@@ -289,6 +289,12 @@ chk("B2(a): sin post_fx declarado o sin _pre_post.mp4 → «no aplica» (VERDE)"
 cp = (EDIC / "scripts/verificar/cierre_pieza.py").read_text(encoding="utf-8")
 chk("cierre_pieza: presencia_capas registrado y en NO_DECLARABLES", 'nuevos.append(("presencia_capas", pcp_))' in cp and '"presencia_capas"' in cp.split("NO_DECLARABLES")[1][:900])
 
+
+# ── 11. (G fase 2) en el paso `cierre`, final_sinmusica corre ANTES de cierre_pieza (si no, presencia_capas (c) da ROJO tras cada fx) ──
+_ed = (EDIC / "editar.py").read_text(encoding="utf-8")
+_blk = _ed.split('if paso == "cierre":')[1].split("return cs")[0]
+chk("editar cierre: final_sinmusica ANTES que cierre_pieza", 0 <= _blk.find('"final_sinmusica.py"') < _blk.find('"cierre_pieza.py"'))
+
 shutil.rmtree(tmp, ignore_errors=True)
 for n, e, d in RES:
     print(f"[{e:5}] {n}" + (f"  — {d[:300]}" if e != "PASA" and d else ""))

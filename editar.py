@@ -1070,15 +1070,17 @@ def cmds_pieza(paso, tanda, folder, cfg, o, rehacer_job, dry=False):
         if not out.exists():
             print(f"   !! no existe el entregable {out} — corré `fx` antes de `cierre`")
             return None
-        cs = [py(EDIC / "scripts" / "verificar" / "cierre_pieza.py", str(tanda), folder) + o.get("cierre", [])]
+        # 24-10 (G fase 2): final_sinmusica ANTES del cierre. `presencia_capas` (c) exige que esté al día; si corría DESPUÉS, el 1.er
+        # cierre tras cada `fx` daba ROJO («final_sinmusica MÁS VIEJO») y la cadena se paraba antes de regenerarlo (círculo cerrado).
+        cs = [py(EDIC / "scripts" / "componer" / "final_sinmusica.py", str(tanda), folder, "--out", str(out))]
+        cs.append(py(EDIC / "scripts" / "verificar" / "cierre_pieza.py", str(tanda), folder) + o.get("cierre", []))
         # ⛔ RÉPLICA (03-10): la edición contra SU referencia — cortes/luces, tramos b-roll vs persona sola, largo de
         # b-roll, primer plano, carteles (OCR), altura del subtítulo. ~1-2 min CPU. Rojo = no se entrega; diferencias a
         # propósito → <pieza>/edit/diferencias_declaradas.json.
         if ref:
             cs.append(py(EDIC / "scripts" / "verificar" / "edicion_vs_referencia.py", str(out), str(tanda), ref,
                          "--pieza", folder))
-        # 11-10: FOUNDER (hay edit/spine_fv4.wav) → final_sinmusica.mp4 solo (remux, idempotente; antes a mano en cada editor)
-        cs.append(py(EDIC / "scripts" / "componer" / "final_sinmusica.py", str(tanda), folder, "--out", str(out)))
+        # 11-10: FOUNDER (hay edit/spine_fv4.wav) → final_sinmusica.mp4 solo (remux, idempotente): corre PRIMERO (arriba, 24-10)
         return cs
     return []
 
