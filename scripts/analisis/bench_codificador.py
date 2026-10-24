@@ -22,7 +22,6 @@ from pathlib import Path
 EDIC = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(EDIC))
 DEF_SALIDA = Path("C:/Users/user/Downloads/AUDITORIA-SISTEMA-2026-10-24/datos/E-nvenc")
-BELOW_NORMAL = 0x00004000
 
 # config → argumentos de video que reemplazan los de venc() en el comando de fx (el resto del comando no cambia)
 CONFIGS = {
