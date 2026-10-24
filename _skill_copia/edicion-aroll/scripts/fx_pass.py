@@ -117,6 +117,118 @@ def whip_chain(nf=6, amp=1.25):
             f"[b]trim=start_frame={nf},setpts=PTS-STARTPTS[r];[w][r]concat=n=2:v=1:a=0,setsar=1[v]")
 
 
+RAIZ_E = Path(__import__("os").environ.get("EDICION_RAIZ", r"C:\Users\user\Downloads\EdicionClaude"))
+KFN = [None]       # apertura zoom_kf: nombre del tipo en aperturas.json -> zoom_kf
+
+
+def cabeza_cuadro0(src):
+    """Caja de la cabeza (0-1) en el cuadro 0 de `src`, con el MISMO detector que mide las referencias
+    (scripts/analisis/medir_zoom_apertura.py --solo-cabeza: YOLOv8n-pose). None si no se ve a nadie."""
+    py = r"C:\Program Files\Python312\python.exe"
+    py = py if Path(py).exists() else sys.executable
+    r = subprocess.run([py, str(RAIZ_E / "scripts" / "analisis" / "medir_zoom_apertura.py"), str(src), "--solo-cabeza"],
+                       capture_output=True, text=True, encoding="utf-8", errors="replace")
+    try:
+        c = json.loads(r.stdout.strip().splitlines()[-1])
+    except Exception:
+        return None
+    return c if c and "x0" in c else None
+
+
+def _interp(pts, x):
+    """Interpolación lineal en pts=[(x, y)...] ordenados; fuera del rango, el extremo."""
+    if x <= pts[0][0]:
+        return pts[0][1]
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        if x <= x1:
+            return y0 + (y1 - y0) * (x - x0) / (x1 - x0) if x1 > x0 else y1
+    return pts[-1][1]
+
+
+def _pieces(vals, tol=0.0006):
+    """Valores por cuadro -> puntos (m, v) de una poligonal que los sigue a +-tol (greedy)."""
+    if len(vals) < 3:
+        return list(enumerate(vals))
+    out, i = [(0, vals[0])], 0
+    while i < len(vals) - 1:
+        j = i + 1
+        while j + 1 < len(vals):
+            k = j + 1
+            if all(abs(vals[q] - (vals[i] + (vals[k] - vals[i]) * (q - i) / (k - i))) <= tol for q in range(i, k + 1)):
+                j = k
+            else:
+                break
+        out.append((j, vals[j])); i = j
+    return out
+
+
+def zoom_kf_chain(nombre, src, cuts=None, fps=30):
+    """24-10 (Leandro: «seguir el flow EXACTO» de la referencia): apertura copiada de KEYFRAMES medidos
+    (scripts/comun/decisiones/aperturas.json -> zoom_kf[nombre]: [t_rel_s, Z, sigma_frac] por cuadro de la ref).
+    El punto fijo del zoom se pone donde la ref lo pone RESPECTO DE LA CABEZA (caja del cuadro 0 de ESTA pieza, mismo detector):
+    crop x=(in_w-1080)*px, y=(in_h-1920)*py -> el punto (px,py) no se mueve mientras escala. NUNCA el centro del cuadro por defecto.
+    scale eval=frame + crop (NUNCA zoompan). Z>=1 siempre (no deja bordes). `queda`: se mantiene hasta el 1.er corte de la pieza.
+    -> (filtro de video COMPLETO con [v], info) o (None, motivo) si no hay cabeza."""
+    ap = json.loads((RAIZ_E / "scripts" / "comun" / "decisiones" / "aperturas.json").read_text(encoding="utf-8"))
+    ent = ap["zoom_kf"][nombre]
+    cab = cabeza_cuadro0(src)
+    if not cab:
+        return None, "no se ve ninguna cabeza en el cuadro 0: sin apertura (no se centra en el medio)"
+    dx, dy = ent["punto_fijo_en_cabezas"]
+    hw, hh = (cab["x1"] - cab["x0"]) / 2, (cab["y1"] - cab["y0"]) / 2
+    px = min(max(cab["cx"] + dx * hw, 0.02), 0.98)
+    py = min(max(cab["cy"] + dy * hh, 0.02), 0.98)
+    kf = ent["keyframes"]
+    zp = [(t, z) for t, z, _ in kf]
+    sp = [(t, s) for t, _, s in kf]
+    n0 = int(round(ent["arranca_s"] * fps))
+    nf = int(round(kf[-1][0] * fps)) + 1
+    E = n0 + nf
+    if ent.get("queda"):
+        # «se queda hasta el 1.er corte»: el primero que llegue de (a) los cortes del timeline, (b) el primer CAMBIO DE PLANO visible
+        # del propio video (b-roll/insert/split que el timeline no lista como corte de toma)
+        cand = [c for c in (cuts or [])] + ([cab["primer_corte_s"]] if cab.get("primer_corte_s") else [])
+        cut_f = next((int(round(c * fps)) for c in sorted(cand) if c * fps > E - 1), None)
+        E = cut_f if cut_f else E + int(1.5 * fps)
+    m_tot = E - n0
+    zl = [_interp(zp, m / fps) for m in range(m_tot)]
+    sl = [_interp(sp, m / fps) * 1080 if m < nf else 0.0 for m in range(m_tot)]
+    pz = _pieces(zl)
+    def _expr(v):
+        e_ = f"{zl[-1]:.4f}"
+        for (m0, z0), (m1, z1) in reversed(list(zip(pz, pz[1:]))):
+            e_ = f"if(lt({v},{m1}),{z0:.4f}+({z1 - z0:.4f})*({v}-{m0})/{m1 - m0},{e_})"
+        return e_
+    e = _expr("n")                                    # para el crop
+    # ⛔ 24-10: el `n` de `scale eval=frame` va ADELANTADO 1 cuadro respecto del de `crop` (medido: con Z=if(lt(n,3),1,1.2) el
+    # cuadro 2 sale ya escalado 1,2 pero con el offset de Z=1 -> un cuadro anclado en la esquina). El scale usa max(n-1,0).
+    es = _expr("max(n-1,0)")
+    bl, i = [], 0
+    while i < m_tot:                                  # gblur por tramos de sigma igual (cuantizado a 0,25 px)
+        q = round(sl[i] * 4) / 4
+        j = i
+        while j + 1 < m_tot and round(sl[j + 1] * 4) / 4 == q:
+            j += 1
+        if q >= 0.25:
+            bl.append(f"gblur=sigma={q:g}:enable='between(n,{i},{j})'")
+        i = j + 1
+    # ⛔ 24-10 (HERRAMIENTA zoom): NUNCA `in_w`/`in_h` en el crop de un scale eval=frame: crop los fija en la CONFIGURACIÓN (cuadro 0,
+    # escala 1 -> in_w=1080) y el desplazamiento queda en 0 = el zoom ancla en la ESQUINA SUPERIOR IZQUIERDA (medido: punto fijo (0,0)).
+    # Por eso el offset se calcula con la MISMA expresión de la escala (n está disponible en crop).
+    ws, hs = f"(trunc(1080*({e})/2)*2)", f"(trunc(1920*({e})/2)*2)"
+    wss, hss = f"(trunc(1080*({es})/2)*2)", f"(trunc(1920*({es})/2)*2)"
+    w = (f"[w0]scale=w='{wss}':h='{hss}':eval=frame,"
+         f"crop=1080:1920:x='({ws}-1080)*{px:.4f}':y='({hs}-1920)*{py:.4f}'" + ("," + ",".join(bl) if bl else "") + "[w]")
+    pre = f"[a]trim=end_frame={n0},setpts=PTS-STARTPTS[p];" if n0 > 0 else ""
+    union = "[p][w][r]concat=n=3:v=1:a=0" if n0 > 0 else "[w][r]concat=n=2:v=1:a=0"
+    ns = 3 if n0 > 0 else 2
+    ch = (f"[0:v]setsar=1,split={ns}{'[a]' if n0 > 0 else ''}[b][c];{pre}"
+          f"[b]trim=start_frame={n0}:end_frame={E},setpts=PTS-STARTPTS[w0];{w};"
+          f"[c]trim=start_frame={E},setpts=PTS-STARTPTS[r];{union},setsar=1[v]")
+    info = dict(n0=n0, E=E, px=round(px, 4), py=round(py, 4), cabeza=cab, z_max=round(max(zl), 4), cuadros_efecto=nf)
+    return ch, info
+
+
 def _mp4_sano(p, D):
     """⛔ 11-10: el mp4 existe, pesa algo y su STREAM de video dura ≈ D (un segfault de NVENC dejaba 48 bytes)."""
     p = Path(p)
@@ -230,9 +342,17 @@ def fx(src, out, cuts, every=1, audio=True, zoom=1.20, zoom_frames=4, sfx_vol=0.
     src, out = Path(src), Path(out)
     # 24-10 (§26) apertura WHIP: pre-paso ffmpeg (barrido borroso en los primeros 6 cuadros), el audio pasa SIN tocar;
     # la cadena de luces corre sobre ese intermedio sin zoom. Si falla, sigue sin apertura (no con otra).
-    if apertura in ("whip", "zoom_in_borroso"):
+    if apertura in ("whip", "zoom_in_borroso", "zoom_kf"):
         inter = out.parent / ("_ap_" + out.name)
+        if apertura == "zoom_kf":
+            cadena, info = zoom_kf_chain(KFN[0], src, cuts)
+            if cadena is None:
+                print("apertura", KFN[0], "no se aplica:", info)
+                cadena = "null"
+            else:
+                print("apertura", KFN[0], info)
         r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-filter_complex",
+                            (cadena if apertura == "zoom_kf" and cadena != "null" else "[0:v]null[v]") if apertura == "zoom_kf" else
                             whip_chain() if apertura == "whip" else zoom_in_chain(),
                             "-map", "[v]", "-map", "0:a?", "-r", "30", *venc(CRF), "-pix_fmt", "yuv420p",
                             "-c:a", "copy", str(inter)], capture_output=True, text=True)
@@ -425,7 +545,8 @@ if __name__ == "__main__":
     ap.add_argument("--crf", type=int, default=18, help="16 en piezas con zoom lento: el centelleo de bordes baja")
     ap.add_argument("--zoom", type=float, default=1.20, help="zoom-out de apertura (MimoPet: 1.5)")
     ap.add_argument("--zoom-frames", type=int, default=4, help="frames del zoom (MimoPet: 6 = 0.2s)")
-    ap.add_argument("--apertura", choices=["agresiva", "estandar", "off", "whip", "zoom_in_borroso"], default="agresiva",
+    ap.add_argument("--zoom-kf", default=None, help="apertura zoom_kf: nombre del tipo en aperturas.json -> zoom_kf (copia EXACTA de una referencia, centrada en la cabeza)")
+    ap.add_argument("--apertura", choices=["agresiva", "estandar", "off", "whip", "zoom_in_borroso", "zoom_kf"], default="agresiva",
                     help="apertura: agresiva (default, 2,85x+blur) / estandar (zoom 1,20x) / off")
     ap.add_argument("--zoom-in", type=float, default=ZIN[0], help="apertura zoom_in_borroso: zoom máximo (≈1,12-1,15)")
     ap.add_argument("--zoom-in-frames", type=int, default=ZIN[1], help="apertura zoom_in_borroso: cuadros de subida (y otros tantos de vuelta)")
@@ -459,6 +580,9 @@ if __name__ == "__main__":
     elif not cuts:
         sys.exit("Faltan los cortes: --cuts 6.37 11.03 ... o --cuts-from-timeline edit/timeline.json")
     ZIN[0], ZIN[1] = a.zoom_in, a.zoom_in_frames
+    KFN[0] = a.zoom_kf
+    if a.apertura == "zoom_kf" and not a.zoom_kf:
+        sys.exit("--apertura zoom_kf pide --zoom-kf <nombre>")
     if a.apertura == "off":
         a.zoom = 1.0
     fx(a.src, a.out, cuts, every=a.every, audio=not a.no_audio, zoom=a.zoom,

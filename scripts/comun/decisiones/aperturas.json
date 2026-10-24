@@ -1,16 +1,200 @@
 {
   "_fuente": "reglas/TRANSICIONES-RITMO-SONIDO.md § Apertura (Leandro 24-10, §26: «las dos») + VOCABULARIO 06-10 (:207-224): ZOOM = progresivo del encuadre normal a uno MÁS CERRADO sobre la persona; ZOOM-OUT = de cerrado a normal. Varía por video; la réplica copia la de su referencia. Sin la clave `apertura` en _edicion.json NO se agrega ningún flag (queda el comportamiento de hoy).",
   "tipos": {
-    "zoom_out":         {"flags": ["--apertura", "estandar"], "whoosh": true, "nota": "ZOOM-OUT de siempre: 1,20x -> 1 en 4 cuadros"},
-    "zoom_out_borroso": {"flags": ["--apertura", "agresiva"], "whoosh": true, "nota": "ZOOM-OUT agresivo (el default de hoy): arranca cerrado 2,85x y borroso, 300 ms"},
-    "zoom_in_borroso":  {"flags": ["--apertura", "zoom_in_borroso", "--zoom-in", "1.13", "--zoom-in-frames", "6"], "whoosh": true,
-                         "nota": "ZOOM-IN: del encuadre normal a ≈1,13x hacia la cara con desenfoque que se va; asienta de vuelta a 1 en otros 6 cuadros (requiere fx_pass con zoom_in_borroso)"},
-    "corte_seco":       {"flags": ["--apertura", "off"], "whoosh": true, "nota": "sin movimiento; queda el whoosh como golpe (CONFIRMADO Leandro 24-10 18:4x: «con whoosh», vista la muestra)"},
-    "whip":             {"flags": ["--apertura", "whip"], "whoosh": true, "nota": "barrido horizontal borroso de 6 cuadros (requiere fx_pass con whip)"},
-    "sin":              {"flags": ["--apertura", "off", "--sin-whoosh"], "whoosh": false, "nota": "ni movimiento ni sonido (requiere fx_pass con --sin-whoosh)"}
+    "zoom_out": {
+      "flags": ["--apertura", "estandar"],
+      "whoosh": true,
+      "nota": "ZOOM-OUT de siempre: 1,20x -> 1 en 4 cuadros"
+    },
+    "zoom_out_borroso": {
+      "flags": ["--apertura", "agresiva"],
+      "whoosh": true,
+      "nota": "ZOOM-OUT agresivo (el default de hoy): arranca cerrado 2,85x y borroso, 300 ms"
+    },
+    "zoom_in_borroso": {
+      "flags": ["--apertura", "zoom_in_borroso", "--zoom-in", "1.13", "--zoom-in-frames", "6"],
+      "whoosh": true,
+      "nota": "RECHAZADO por Leandro 24-10 (no se parece a ninguna referencia: inventado sin medir, y la cadena anclaba el zoom en la ESQUINA superior izquierda por usar in_w tras scale eval=frame). NO usar; las aperturas de zoom van por los tipos zoom_in_*/zoom_out_* de zoom_kf (copia exacta de una referencia, centrada en la cabeza). Antes: ZOOM-IN: del encuadre normal a ≈1,13x hacia la cara con desenfoque que se va; asienta de vuelta a 1 en otros 6 cuadros (requiere fx_pass con zoom_in_borroso)"
+    },
+    "corte_seco": {
+      "flags": ["--apertura", "off"],
+      "whoosh": true,
+      "nota": "sin movimiento; queda el whoosh como golpe (CONFIRMADO Leandro 24-10 18:4x: «con whoosh», vista la muestra)"
+    },
+    "whip": {
+      "flags": ["--apertura", "whip"],
+      "whoosh": true,
+      "nota": "barrido horizontal borroso de 6 cuadros (requiere fx_pass con whip)"
+    },
+    "sin": {
+      "flags": ["--apertura", "off", "--sin-whoosh"],
+      "whoosh": false,
+      "nota": "ni movimiento ni sonido (requiere fx_pass con --sin-whoosh)"
+    },
+    "zoom_in_v03": {
+      "flags": ["--apertura", "zoom_kf", "--zoom-kf", "zoom_in_v03"],
+      "whoosh": true,
+      "nota": "COPIA EXACTA de la referencia (24-10): vuelve, Z max 1.1172, centrado en la CABEZA de la pieza. Keyframes en zoom_kf[zoom_in_v03]"
+    },
+    "zoom_in_h62hook3": {
+      "flags": ["--apertura", "zoom_kf", "--zoom-kf", "zoom_in_h62hook3", "--sin-whoosh"],
+      "whoosh": false,
+      "nota": "COPIA EXACTA de la referencia (24-10): se queda hasta el 1.er corte, Z max 1.0686, centrado en la CABEZA de la pieza. Keyframes en zoom_kf[zoom_in_h62hook3]"
+    },
+    "zoom_out_v01": {
+      "flags": ["--apertura", "zoom_kf", "--zoom-kf", "zoom_out_v01"],
+      "whoosh": true,
+      "nota": "COPIA EXACTA de la referencia (24-10): vuelve, Z max 1.1884, centrado en la CABEZA de la pieza. Keyframes en zoom_kf[zoom_out_v01]"
+    },
+    "zoom_out_v11": {
+      "flags": ["--apertura", "zoom_kf", "--zoom-kf", "zoom_out_v11", "--sin-whoosh"],
+      "whoosh": false,
+      "nota": "COPIA EXACTA de la referencia (24-10): vuelve, Z max 1.2112, centrado en la CABEZA de la pieza. Keyframes en zoom_kf[zoom_out_v11]"
+    }
   },
-  "alias": {"zoom-in": "zoom_in_borroso", "zoom-out": "zoom_out", "estandar": "zoom_out", "agresiva": "zoom_out_borroso",
-            "seco": "corte_seco", "corte-seco": "corte_seco", "ninguna": "sin", "off": "sin", "none": "sin"},
+  "alias": {
+    "zoom-in": "zoom_in_borroso",
+    "zoom-out": "zoom_out",
+    "estandar": "zoom_out",
+    "agresiva": "zoom_out_borroso",
+    "seco": "corte_seco",
+    "corte-seco": "corte_seco",
+    "ninguna": "sin",
+    "off": "sin",
+    "none": "sin"
+  },
   "arranques_propios": ["split", "texto_detras", "inserts", "broll_full"],
-  "tipo_para_arranque_propio": "sin"
+  "tipo_para_arranque_propio": "sin",
+  "zoom_kf": {
+    "zoom_in_v03": {
+      "_fuente": "El tema no es el problema, es cómo lo haces tuyo. 👀“Acompáñame un día en mi vida” es aburrido.“.mp4 (medido con scripts/analisis/medir_zoom_apertura.py, cuadros 29-70 @ 30.0 fps)",
+      "fps_ref": 30.0,
+      "arranca_s": 0.9667,
+      "queda": false,
+      "keyframes": [
+        [0.0, 1.0, 0.0],
+        [0.0333, 1.0897, 0.0],
+        [0.0667, 1.0881, 0.0],
+        [0.1, 1.0875, 0.0],
+        [0.1333, 1.0883, 0.0],
+        [0.1667, 1.0901, 0.0],
+        [0.2, 1.0927, 0.0],
+        [0.2333, 1.0953, 0.0],
+        [0.2667, 1.0978, 0.0],
+        [0.3, 1.0987, 0.0],
+        [0.3333, 1.1013, 0.0],
+        [0.3667, 1.1031, 0.0],
+        [0.4, 1.1044, 0.0],
+        [0.4333, 1.1056, 0.0],
+        [0.4667, 1.1065, 0.0],
+        [0.5, 1.1067, 0.0],
+        [0.5333, 1.1068, 0.0],
+        [0.5667, 1.107, 0.0],
+        [0.6, 1.1073, 0.0],
+        [0.6333, 1.1076, 0.0],
+        [0.6667, 1.1082, 0.0],
+        [0.7, 1.1081, 0.0],
+        [0.7333, 1.1075, 0.0],
+        [0.7667, 1.1062, 0.0],
+        [0.8, 1.1052, 0.0],
+        [0.8333, 1.105, 0.0],
+        [0.8667, 1.1054, 0.0],
+        [0.9, 1.1065, 0.0],
+        [0.9333, 1.1077, 0.0],
+        [0.9667, 1.1095, 0.0],
+        [1.0, 1.1114, 0.0],
+        [1.0333, 1.112, 0.0],
+        [1.0667, 1.1159, 0.0],
+        [1.1, 1.1172, 0.0],
+        [1.1333, 1.1169, 0.0],
+        [1.1667, 1.1156, 0.0],
+        [1.2, 1.1139, 0.0],
+        [1.2333, 1.1121, 0.0],
+        [1.2667, 1.1107, 0.0],
+        [1.3, 1.1096, 0.0],
+        [1.3333, 1.0163, 0.0],
+        [1.3667, 1.0, 0.0]
+      ],
+      "z_max": 1.1172,
+      "duracion_s": 1.3667,
+      "punto_fijo_ref": [0.511, 0.5],
+      "punto_fijo_en_cabezas": [0.1, 0.45],
+      "punto_fijo_dispersion": 0.0,
+      "escala_persona_ref": 1.092
+    },
+    "zoom_in_h62hook3": {
+      "_fuente": "H62-HOOK3.mp4 (medido con scripts/analisis/medir_zoom_apertura.py, cuadros 54-63 @ 60.0 fps)",
+      "fps_ref": 60.0,
+      "arranca_s": 0.9,
+      "queda": true,
+      "keyframes": [
+        [0.0, 1.0, 0.00171],
+        [0.0167, 1.0184, 0.00163],
+        [0.0333, 1.0299, 0.00137],
+        [0.05, 1.0385, 0.00134],
+        [0.0667, 1.0463, 0.0013],
+        [0.0833, 1.0535, 0.00127],
+        [0.1, 1.0563, 0.00125],
+        [0.1167, 1.0609, 0.00122],
+        [0.1333, 1.0639, 0.00118],
+        [0.15, 1.0686, 0.00116]
+      ],
+      "z_max": 1.0686,
+      "duracion_s": 0.15,
+      "punto_fijo_ref": [0.481, 0.535],
+      "punto_fijo_en_cabezas": [-0.16, -0.04],
+      "punto_fijo_dispersion": 0.0003,
+      "escala_persona_ref": 1.004
+    },
+    "zoom_out_v01": {
+      "_fuente": "La estructura de una marca que factura 142 millones a un Roas de 40.mp4 (medido con scripts/analisis/medir_zoom_apertura.py, cuadros 0-4 @ 30.0 fps)",
+      "fps_ref": 30.0,
+      "arranca_s": 0.0,
+      "queda": false,
+      "keyframes": [
+        [0.0, 1.1884, 0.00158],
+        [0.0333, 1.1308, 0.00158],
+        [0.0667, 1.0727, 0.0015],
+        [0.1, 1.0143, 0.00143],
+        [0.1333, 1.0, 0.0]
+      ],
+      "z_max": 1.1884,
+      "duracion_s": 0.1333,
+      "punto_fijo_ref": [0.514, 0.504],
+      "punto_fijo_en_cabezas": [0.21, 1.59],
+      "punto_fijo_dispersion": 0.0002,
+      "escala_persona_ref": 0.859
+    },
+    "zoom_out_v11": {
+      "_fuente": "Comenta “Páginas” y te llegan al privado !.mp4 (medido con scripts/analisis/medir_zoom_apertura.py, cuadros 0-15 @ 30.0 fps)",
+      "fps_ref": 30.0,
+      "arranca_s": 0.0,
+      "queda": false,
+      "keyframes": [
+        [0.0, 1.2112, 0.00152],
+        [0.0333, 1.1911, 0.00156],
+        [0.0667, 1.1772, 0.0016],
+        [0.1, 1.1595, 0.00169],
+        [0.1333, 1.1418, 0.00164],
+        [0.1667, 1.1244, 0.00164],
+        [0.2, 1.1073, 0.0016],
+        [0.2333, 1.0913, 0.0016],
+        [0.2667, 1.0755, 0.00156],
+        [0.3, 1.0606, 0.00158],
+        [0.3333, 1.0474, 0.00154],
+        [0.3667, 1.0355, 0.00154],
+        [0.4, 1.0237, 0.00169],
+        [0.4333, 1.0139, 0.00181],
+        [0.4667, 1.0063, 0.00176],
+        [0.5, 1.0, 0.00181]
+      ],
+      "z_max": 1.2112,
+      "duracion_s": 0.5,
+      "punto_fijo_ref": [0.202, 0.644],
+      "punto_fijo_en_cabezas": [-0.68, 1.48],
+      "punto_fijo_dispersion": 0.0037,
+      "escala_persona_ref": 0.807
+    }
+  },
+  "_zoom_kf": "24-10 (HERRAMIENTA zoom): `zoom_kf[<nombre>]` = keyframes [t_rel_s, Z, sigma_frac] copiados por cuadro de una referencia medida con scripts/analisis/medir_zoom_apertura.py (Z >= 1 sobre el encuadre base; sigma_frac = gblur como fracción del ancho). `punto_fijo_en_cabezas` = donde la ref ancla el zoom, en medias-cajas de cabeza desde el centro de la cabeza; fx_pass lo aplica sobre la cabeza del cuadro 0 de LA PIEZA. `queda`: se mantiene hasta el 1.er corte/cambio de plano. Alta de un tipo: scripts/analisis/zoom_a_aperturas.py."
 }
