@@ -1,0 +1,9 @@
+# ESPEC CONSTELACION · ref v02 56,2-62,9 s (720x1280 ×1,5)
+| capa | REF v02 | NUESTRO | copia / adapta |
+|---|---|---|---|
+| a-roll | talking head, sin zoom, cortes invisibles bajo las cards | founder clip C (02.mp4 20,3-27,0 s) | igual |
+| SUB | REVELA, color CREMA #FFF1B8, Montserrat Bold minúscula, ≈ 135 px de ancho para «hacer» (≈36 px de letra), palabra por palabra con fundido 0,25 s, 1-2 renglones («bailar, escribir, / dibujar,»), **sobre la FRENTE** (≈ 78 px bajo el pelo), sin caja, sombra tenue; bloque nuevo por frase | idem: crema, Montserrat 700, mismo tamaño medido, palabra por palabra 0,25 s, sobre la frente (pelo+80 px), bloques «con 7 activos:» · «melisa, ginkgo biloba,» · «B6, B9, B12,» · «vitamina C / y selenio» | copia |
+| CARDS | **FOTOS sin marco, esquinas vivas**, verticales ≈ 260-345×400-510 px, en el hueco de arriba y costados, otras sobre torso/brazo, nunca en la cara; entran SECAS +0,23 s tras la palabra; nadie sale; se limpian con el corte | 7 cards: ginkgo (foto real del banco), B6, B9 (cápsulas, imagen genérica de vitaminas), B12 (3D «12»), vitamina C (naranja) = FOTOS de `BANCO CLIPS MENTRA LABS/ingredientes`; **melisa y selenio = card de TEXTO** (no hay imagen real en disco; declarado) ; secas +0,20 s tras la palabra; se limpian juntas a 6,52 s | copia; foto genérica donde no hay la exacta |
+| acento | crema; amarillo en frase-bisagra | sólo crema (la ref usa 2 bisagras de 69 s; este tramo no) | adapta |
+## Checklist
+✔ fotos sin marco, esquinas vivas · ✔ acumulación sin salidas + limpieza con corte · ✔ cara libre (0 px²) · ✔ sub crema palabra por palabra sobre la frente, sin caja · ✔ entrada seca +0,2 s · ✘→declarado: 2 de 7 cards son de texto; B6/B9 usan cápsulas genéricas · ✘→declarado: nuestras cards usan los costados y el hueco superior porque la cabeza ocupa más cuadro que en la ref (menos hueco encima).

@@ -1,0 +1,27 @@
+{
+ "solape_cabeza_px2": 0.0,
+ "solape_sub_px2": 0.0,
+ "cuadros": 94,
+ "cola_congelada_s": 0.0,
+ "segundos_cpu": 6.8,
+ "duracion_s": 3.133,
+ "cabeza_mediana": [
+  98,
+  345,
+  791,
+  1034
+ ],
+ "px_l1": 70,
+ "px_l2": 81,
+ "pastilla_px": [
+  548,
+  150
+ ],
+ "t_pastilla_s": 2.62,
+ "t_Mentra_s": 2.52,
+ "vida_pastilla_s": 0.4666666666666667,
+ "zoom_pico": [
+  1.185,
+  1.16
+ ]
+}

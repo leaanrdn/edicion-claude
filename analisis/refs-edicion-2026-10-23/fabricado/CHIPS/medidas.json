@@ -1,0 +1,26 @@
+{
+ "solape_cabeza_px2": 0.0,
+ "solape_sub_px2": 0.0,
+ "cuadros": 86,
+ "cortes_s": [],
+ "segundos_cpu": 8.0,
+ "duracion_s": 2.867,
+ "cabeza_mediana": [
+  230,
+  297,
+  834,
+  959
+ ],
+ "px_sub": 68,
+ "chip_px": 192,
+ "gap": 36,
+ "centro_y": 1327,
+ "entradas_s": [
+  0.52,
+  0.89,
+  1.29
+ ],
+ "t_tres": 0.66,
+ "zoom_pico": 1.085,
+ "vineta_amax": 0.72
+}

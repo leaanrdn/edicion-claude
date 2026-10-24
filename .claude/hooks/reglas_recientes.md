@@ -369,3 +369,14 @@
 - (22-10) (22-10) Número suelto (3, 1/2/3) = TEXTO EVENTUAL GRANDE (fs ≥ 268; el del hook ×2), JAMÁS cartel, sin caja ni BORDE · «sombreado/contorno/nube» = sombra difusa DETRÁS, «borde» = trazo (Leandro 22-10 noche).
 - (23-10) (23-10) Arranque 0-3 s VARÍA por video (pool): SIN CARTEL en algunos (aunque el doc madre traiga texto) · TEXTO EVENTUAL en los 3 s en otros (karaoke/k-bold → cambiar sub) · nunca el mismo recurso en toda la tanda (Leandro 23-10).
 - (23-10) (23-10) REGLA DURA: TEXTO EVENTUAL/preset SIN BORDE, con SOMBREADO NUBE detrás — C `--sombra nube` o D `--sombra nube-suave` (72 %), mezclables; B afuera; contorno/mayuscula/cajas sólo carteles (texto_pantalla ROJO) (Leandro 23-10).
+- (23-10) Muestra de un recurso de una referencia = réplica de TODAS las capas del tramo (sub con su peso/renglones/posición/apertura, cartel y su rol, eventuales, inserto), nunca «adaptada a la casa» (Leandro 23-10). Espec capa por capa antes de fabricar.
+- (23-10) Réplica de un recurso de referencia: incluir el zoom/reencuadre del a-roll, TODOS los textos del tramo y la apertura del sub vecino; correr capas_tramo.py antes de la espec (Leandro 23-10, 2.ª vez).
+- (23-10) Texto eventual repetido: sólo con ×3-×4 repeticiones (no ×2); tamaño por ancho, 2 caracteres → ≈×3 (Leandro 23-10).
+- (23-10) Cada texto/subtítulo que se analiza o verifica: escribir SIEMPRE su apertura/animación (tipo, unidad letra/palabra/renglón/bloque, cuadros, dirección, opacidad, escala, desenfoque, salida), medida a 30 fps (Leandro 23-10).
+- (23-10) Muestra/tramo (ref y nuestro): termina cuando el que habla TERMINA LA FRASE, en el silencio, nunca a mitad (Leandro 23-10, DETRAS). `muestra_par` ajusta la ref; «⚠⚠ NUESTRO termina con VOZ» = re-render antes de pasarla.
+- (23-10) Texto DETRÁS de la cabeza: ≤ 8 car./renglón (con espacios), ideal 1 renglón, máx. 2; sólo palabras dichas que cumplan (Leandro 23-10).
+- (23-10) Nunca freeze al final (muestra, réplica, video): ni cola congelada ni tpad clone; si no alcanza el material real, se acorta la vida del elemento (Leandro 23-10, STICKER).
+- (23-10) Análisis/muestras: desarmar cada tramo en RECURSOS INDEPENDIENTES (formato visual ≠ conjunto de textos eventuales ≠ placa…); el texto eventual se describe como CONJUNTO por encuadre (Leandro 23-10, LETTERBOX).
+- (23-10) FOUNDER con LETTERBOX (cita a refutar + bordes negros difuminados) = TODO el video, sin cambiar de formato; variedad con inserts y textos eventuales (Leandro 23-10).
+- (23-10) LETTERBOX sólo con GUIÓN que refuta UNA frase (va textual de cita fija), TONO de refutación y CONTEXTO reconocible; si no, otro formato (Leandro 23-10).
+- (23-10) PALETA por video en `_PLAN-EDICION.md`: tipografía del sub + UNA de los eventuales (todos iguales) + blanco y UN acento; nada de muchas tipografías/colores en un mismo video (Leandro 23-10).

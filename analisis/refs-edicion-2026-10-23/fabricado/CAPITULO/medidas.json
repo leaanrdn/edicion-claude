@@ -1,0 +1,24 @@
+{
+ "solape_cabeza_px2": 0.0,
+ "solape_sub_px2": 0.0,
+ "cuadros": 105,
+ "cortes_s": [],
+ "segundos_cpu": 15.8,
+ "duracion_s": 3.5,
+ "cabeza_mediana": [
+  280,
+  436,
+  787,
+  967
+ ],
+ "px_sub": 68,
+ "px_placa_final": 95,
+ "ancho_placa_final_pct": 60,
+ "fundido_cuadros": 3,
+ "placa_t": [
+  0.7,
+  1.667
+ ],
+ "panel_px": 740,
+ "vineta_amax": 0.72
+}

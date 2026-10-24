@@ -1,0 +1,82 @@
+{
+ "solape_cabeza_px2": 0.0,
+ "solape_sub_px2": 0.0,
+ "cuadros": 184,
+ "cortes_s": [
+  [
+   1.067,
+   1.167
+  ],
+  [
+   1.833,
+   1.933
+  ],
+  [
+   2.8,
+   2.867
+  ],
+  [
+   3.533,
+   3.6
+  ],
+  [
+   4.167,
+   4.233
+  ],
+  [
+   4.9,
+   4.967
+  ],
+  [
+   5.633,
+   5.733
+  ]
+ ],
+ "segundos_cpu": 18.5,
+ "duracion_s": 6.133,
+ "cabeza_mediana": [
+  303,
+  409,
+  835,
+  960
+ ],
+ "px_sub": 50,
+ "cards": [
+  [
+   "melisa",
+   1.1,
+   "TEXTO (sin imagen real)"
+  ],
+  [
+   "ginkgo biloba",
+   1.767,
+   "FOTO"
+  ],
+  [
+   "B6",
+   2.633,
+   "FOTO"
+  ],
+  [
+   "B9",
+   3.3,
+   "FOTO"
+  ],
+  [
+   "B12",
+   3.867,
+   "FOTO"
+  ],
+  [
+   "vitamina C",
+   4.533,
+   "FOTO"
+  ],
+  [
+   "selenio",
+   5.383,
+   "TEXTO (sin imagen real)"
+  ]
+ ],
+ "zoom_1er_corte": 1.0228
+}
