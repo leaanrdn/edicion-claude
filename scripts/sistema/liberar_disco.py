@@ -70,7 +70,10 @@ def hf_sin_uso():
 
 def main():
     a = sys.argv[1:]
-    libre = shutil.disk_usage("C:\\").free
+    if "--aplicar" in a and a[a.index("--aplicar") + 1:a.index("--aplicar") + 2] == ["tandas"]:
+        import liberar_tandas      # §32 (24-10): medios de UNA tanda cerrada, con OK y control de broll_reuso_founder
+        return liberar_tandas.aplicar(a)
+    libre =shutil.disk_usage("C:\\").free
     print(f"C: libre {libre / GB:.1f} GB")
     r = subprocess.run(["powershell", "-NoProfile", "-Command",
                         "Get-CimInstance Win32_PageFileUsage | % { \"$($_.Name) asignado $($_.AllocatedBaseSize) MB - "

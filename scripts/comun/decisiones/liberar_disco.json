@@ -1,0 +1,6 @@
+{
+  "_fuente": "Leandro 24-10, §32 (_POST-AUDITORIA.md punto 4): de las tandas CERRADAS se borran sólo los MEDIOS y queda el texto; corre por tanda con OK explícito; frena si broll_reuso_founder no da los mismos números antes y después. Leandro marca qué tandas tienen feedback.",
+  "extensiones_medios": [".mp4", ".mov", ".wav", ".npy", ".png"],
+  "carpetas_nunca": ["FINAL CLAUDE", "_PREVIEW", "BANCO CLIPS MENTRA LABS"],
+  "patron_tanda": "^(FOUNDER-)?[RH]\\d"
+}
