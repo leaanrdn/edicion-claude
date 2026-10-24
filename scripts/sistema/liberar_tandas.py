@@ -44,6 +44,90 @@ def medios(carpeta):
     return out
 
 
+RE_MEDIO = re.compile(r"""[A-Za-z0-9_\-\.\(\) :\\/\*]+?\.(?:mp4|mov|wav|npy|png)""", re.I)
+_PROT = {}
+
+
+def _resolver_ref(ref, base=None):
+    """Ruta citada en un texto -> archivos reales (acepta `*`). Prueba relativa a Downloads (tras «Downloads/»), a `base` y a Downloads/FOUNDER."""
+    import glob
+    r = ref.replace("\\", "/").strip(" :`'\"")
+    i = r.lower().find("downloads/")
+    if i >= 0:
+        r = r[i + len("downloads/"):]
+    cands = [r] if re.match(r"^[A-Za-z]:/", r) else [str(DL / r), str(DL / "FOUNDER" / r)] + ([str(Path(base) / r)] if base else [])
+    out = set()
+    for c in cands:
+        if "/" in r or Path(c).exists() or "*" in c:
+            out |= {str(Path(x).resolve()) for x in glob.glob(c) if os.path.isfile(x)}
+    return out
+
+
+def _refs_de(texto):
+    return {m.strip() for m in RE_MEDIO.findall(texto) if "/" in m or "\\" in m}
+
+
+def _citas_de_tanda(t):
+    """Medios que cita la config de la tanda `t` (_edicion.json, cards.json, job.json, compose.json). Con caché por corrida."""
+    k = ("tanda", str(t))
+    if k in _PROT:
+        return _PROT[k]
+    out = {}
+    for js in list(t.glob("_edicion.json")) + list(t.glob("*/cards/cards.json")) + list(t.glob("*/edit/job.json")) + list(t.glob("*/edit/compose.json")):
+        try:
+            tx = js.read_text(encoding="utf-8", errors="ignore")
+        except OSError:
+            continue
+        for ref in _refs_de(tx.replace("\\\\", "/")):
+            for p in _resolver_ref(ref, base=t):
+                out.setdefault(p, f"citado por la tanda {t.name} ({js.name})")
+    _PROT[k] = out
+    return out
+
+
+def _fuentes_fijas():
+    """Citas en código/reglas/skills + protegidos_extra (iguales para toda tanda; caché por corrida)."""
+    if "fijas" in _PROT:
+        return _PROT["fijas"]
+    out = {}
+    _fuentes_fijas_llenar(out)
+    _PROT["fijas"] = out
+    return out
+
+
+def protegidos(excluir=None):
+    """Medios que NO se borran: (1) citados en scripts/**/*.py, reglas/*.md, RECURSOS-EDICION.md, agents y skills (p. ej. las endcards
+    recicladas `R68/ad7/animar_endcard_*.mp4`); (2) citados por los _edicion/cards/job/compose.json de OTRAS tandas (una abierta sigue
+    usando música/endcard/insert de una cerrada); (3) `protegidos_extra` de liberar_disco.json. El índice del banco (_INDICE_*.json)
+    sólo referencia rutas del banco (el banco COPIA los b-roll de las tandas: armar_publicar_banco.py), no apunta a tandas.
+    Se calcula en CADA corrida. -> {ruta: motivo}"""
+    out = dict(_fuentes_fijas())
+    for t in tandas_cerradas():
+        if excluir is not None and t.resolve() == Path(excluir).resolve():
+            continue
+        for p, why in _citas_de_tanda(t).items():
+            out.setdefault(p, why)
+    return out
+
+
+def _fuentes_fijas_llenar(out):
+    fuentes = list((RAIZ / "scripts").rglob("*.py")) + list((RAIZ / "reglas").glob("*.md")) + list((RAIZ / ".claude" / "agents").glob("*.md"))
+    fuentes += [DL / "RECURSOS-EDICION.md"] + list((Path.home() / ".claude" / "skills").rglob("*.md")) + list((Path.home() / ".claude" / "skills").rglob("*.py"))
+    for f in fuentes:
+        if f.name.startswith("test_") or f.name in ("liberar_tandas.py", "liberar_disco.py"):
+            continue          # ejemplos de prueba y este mismo módulo no cuentan como fuentes
+        try:
+            t = f.read_text(encoding="utf-8", errors="ignore")
+        except OSError:
+            continue
+        for ref in _refs_de(t):
+            for p in _resolver_ref(ref):
+                out.setdefault(p, "citado en " + f.name)
+    for g in decisiones.valor("liberar_disco", "protegidos_extra"):
+        for p in _resolver_ref(g):
+            out.setdefault(p, "protegidos_extra (liberar_disco.json)")
+
+
 def huella():
     """Huella de broll_reuso_founder: hash de (clip -> usos) + conteos. Si cambia, algo que el gate lee cambió."""
     import broll_reuso_founder as B
@@ -82,14 +166,28 @@ def resolver_tanda(x):
     return c
 
 
+def partir(c):
+    """-> (a_borrar, protegidos[(ruta, bytes, motivo)]) de los medios de la tanda."""
+    P = protegidos(excluir=c)
+    borrar, prot = [], []
+    for p, s in medios(c):
+        k = str(Path(p).resolve())
+        (prot.append((p, s, P[k])) if k in P else borrar.append((p, s)))
+    return borrar, prot
+
+
 def seco(carpetas):
-    tot = 0
+    tot = tp = 0
+    nprot = 0
     for c in carpetas:
-        m = medios(c)
-        s = sum(x for _, x in m)
+        b, pr = partir(c)
+        s, sp = sum(x for _, x in b), sum(x for _, x, _ in pr)
         tot += s
-        print(f"  {c.name:42} {len(m):5} medios  {s / GB:7.2f} GB")
+        tp += sp
+        nprot += len(pr)
+        print(f"  {c.name:42} {len(b):5} medios  {s / GB:7.2f} GB" + (f"   | PROTEGIDOS {len(pr)} ({sp / GB:.2f} GB)" if pr else ""))
     print(f"TOTAL que liberaría: {tot / GB:.2f} GB en {len(carpetas)} tandas (no se borró nada)")
+    print(f"PROTEGIDOS (no se tocan): {nprot} archivos, {tp / GB:.2f} GB")
     return tot
 
 
@@ -105,8 +203,10 @@ def aplicar(a):
     if "--tanda" not in a:
         sys.exit("!! falta --tanda <carpeta> (una tanda por corrida)")
     c = resolver_tanda(a[a.index("--tanda") + 1])
-    m = medios(c)
-    print(f"tanda {c.name}: {len(m)} medios, {sum(s for _, s in m) / GB:.2f} GB")
+    m, pr = partir(c)
+    print(f"tanda {c.name}: {len(m)} medios a borrar, {sum(s for _, s in m) / GB:.2f} GB · PROTEGIDOS (se quedan): {len(pr)}")
+    for p, s, why in pr[:15]:
+        print(f"   protegido: {Path(p).name} — {why}")
     if "--ok-leandro" not in a:
         print("sin --ok-leandro: NO se borra (es el OK explícito de Leandro por tanda). Fue un ensayo.")
         return 0
