@@ -16,7 +16,7 @@ CLASES (d = corte − beat más cercano; el beat sale de `analizar_musica.ficha`
   libre    más lejos                fuera del beat: ni regla ni jugada
 ESTRUCTURALES = fin del hook (fin del take 0) · las luces declaradas (`fx --cuts` en _edicion.json) ·
   la entrada del ÚLTIMO insert (el cierre). Van SIEMPRE sobre, idealmente en el 1 del compás.
-EL CONTROL sobre los NO estructurales (sale con código 1 si hay rojo):
+EL CONTROL sobre los NO estructurales (24-10: rc 3 = AVISO si hay «rojo»; sin música = NO APLICA, rc 0; rc 1 = falla real):
   ⛔ fuera del beat   menos del 60 % «sobre» (el beat dejó de ser la referencia)
   ⛔ jugada de más    «antes»+«después» por encima del 25 % («algunas pocas veces»)
   ⚠ jugadas pegadas  dos jugadas seguidas (una jugada se lee contra cortes EN beat alrededor)
@@ -40,7 +40,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 from analizar_musica import ficha  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parents[2]
-SOBRE, CERCA, MOVE = 0.04, 0.16, 0.10
+RC_AVISO = 3   # rc propio del «rojo» de este control (aviso aceptado, 27-09): editar.py lo trata como aviso, no como falla
+SOBRE,CERCA, MOVE = 0.04, 0.16, 0.10
 
 
 def clase(t, beats, comp):
@@ -83,8 +84,10 @@ def main():
                 J["music"] = json.load(open(sbp, encoding="utf-8")).get("music")
                 break
     if not J.get("music"):
-        print(f"!! {tanda.name}-{pieza}: sin `music` en el job ni en el storyboard — no hay beat contra qué medir")
-        sys.exit(1)
+        # 24-10 (auditoría X12): sin música NO HAY beat — no aplica (verde), no es un rojo. Antes: «!!» + rc 1 en el 11/14 de las
+        # corridas de qa_final de F3b (jobs con `music: ""` desde el 22-10) y tapaba los rojos reales.
+        print(f"{tanda.name}-{pieza}: NO APLICA — sin `music` en el job ni en el storyboard (sin música no hay beat contra qué medir)")
+        sys.exit(0)
     mus = Path(J["music"])
     if not mus.is_absolute():   # rel. al pool `MUSIC/` (lo de siempre) o, como en build_av, a la carpeta de la pieza
         mus = next((p for p in (RAIZ / "MUSIC" / mus, tanda / pieza / mus) if p.exists()), RAIZ / "MUSIC" / mus)
@@ -144,7 +147,7 @@ def main():
 
     rojo = informe(cuts)
     if "--ajustar" not in sys.argv:
-        sys.exit(1 if rojo else 0)
+        sys.exit(RC_AVISO if rojo else 0)   # 24-10 (X12): «rojo» de este control = AVISO (decisión 27-09: nunca cuenta como falla); rc propio
     if not C:
         sys.exit("!! --ajustar sólo sobre piezas con compose.json (marco_pip.py)")
 

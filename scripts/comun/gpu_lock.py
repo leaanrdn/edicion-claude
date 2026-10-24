@@ -31,7 +31,19 @@ MAX_S = 1800  # un trabajo de GPU no dura más que esto sin renovar; pasado, el 
 WLOCK = Path(tempfile.gettempdir()) / "edicionclaude_whisper.lock"
 WMAX_S = 3 * 3600        # el turno de Whisper sólo se roba por dueño muerto o > 3 h sin renovar
 ESPERA_GPU_WHISPER = int(os.environ.get("WHISPER_ESPERA_GPU", "600"))  # s: pasado, Whisper va a CPU (con el turno tomado)
-ESPERA_TURNO_MAX = int(os.environ.get("WHISPER_ESPERA_TURNO", "900"))  # s: pasado, ROJO con el dueño (08-10)
+def _decision(clave, defecto):
+    """24-10: las decisiones viven como DATOS en scripts/comun/decisiones/gpu_lock.json (json directo, sin loader común)."""
+    try:
+        import json
+        return json.loads((Path(__file__).resolve().parent / "decisiones" / "gpu_lock.json").read_text(encoding="utf-8")).get(clave, defecto)
+    except Exception:  # noqa: BLE001
+        return defecto
+
+
+# 24-10 (auditoría X7): 900 s era MÁS que el tope de 600 s del Bash → el comando moría ESPERANDO el turno (H61 V1: 3 comandos a los
+# 600 s, ≈30 min de reloj). Ahora 540 s (decisiones/gpu_lock.json) + rc propio RC_TURNO_OCUPADO y un mensaje de «reintentar».
+ESPERA_TURNO_MAX = int(os.environ.get("WHISPER_ESPERA_TURNO") or _decision("whisper_espera_turno_s", 540))  # s: pasado, rc 75 con el dueño
+RC_TURNO_OCUPADO = int(_decision("rc_turno_ocupado", 75))   # EX_TEMPFAIL: no es un fallo del video, es reintentar
 VRAM_MIN_GB = 2.5        # Whisper medium necesita ~2,1 GB; con menos libre (proceso fuera del candado) espera y luego CPU
 
 _ENV = {LOCK: "EDICION_GPU_LOCK_PID", WLOCK: "EDICION_WHISPER_LOCK_PID"}
@@ -220,9 +232,12 @@ def whisper_dispositivo(quien="whisper"):
     if not _es_mio(WLOCK):
         if not _tomar(WLOCK, quien, WMAX_S, aviso="whisper", limite=ESPERA_TURNO_MAX):
             # 08-10 (R4-ANG ad7: `qa_final_video` 1 h colgado): ROJO con el dueño, en vez de esperar para siempre
-            raise SystemExit(f"!! ROJO turno de Whisper: esperé {_dur(ESPERA_TURNO_MAX)} ({quien}) — "
-                             f"{quien_lo_tiene(WLOCK)}. Esperar a que termine ese proceso y re-correr (o "
-                             f"`python scripts/comun/gpu_lock.py --estado`); no matarlo si es de otro agente.")
+            # 24-10 (X7): rc propio (75) y mensaje «turno ocupado: reintentar» — no es un fallo del video ni se toca nada
+            print(f"!! turno ocupado: reintentar. Esperé {_dur(ESPERA_TURNO_MAX)} el turno de Whisper ({quien}) — "
+                  f"{quien_lo_tiene(WLOCK)}. Re-correr el MISMO comando cuando ese proceso termine (o ver "
+                  f"`python scripts/comun/gpu_lock.py --estado`); no matarlo si es de otro agente. "
+                  f"Pasos largos: Bash con run_in_background (el tope de 600 s mata el comando).", file=sys.stderr, flush=True)
+            raise SystemExit(RC_TURNO_OCUPADO)
         _W["w_propio"] = True
     t_turno = time.time() - t0
     try:

@@ -1,0 +1,6 @@
+{
+  "_fuente": "Auditoría 24-10, BACKLOG X1 (escéptico 2 lentes): rama sin música de voz_fv4_en_base.py sin -t deja 33-67 ms de silencio de más",
+  "_fecha": "2026-10-24",
+  "_estado": "APAGADO hasta el OK de Leandro (24-10): CAMBIA la salida (saca 33-67 ms de silencio del final del audio). Para probar: env FV4_AUDIO_AL_SPINE=1",
+  "recortar_audio_al_spine_sin_musica": false
+}

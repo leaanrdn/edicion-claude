@@ -1,0 +1,7 @@
+{
+  "_fuente": "Auditoría 24-10, BACKLOG X7: WHISPER_ESPERA_TURNO=900 s > tope de 600 s del Bash; H61-V1: 3 comandos de editores murieron a 601-603 s esperando el turno",
+  "_fecha": "2026-10-24",
+  "_nota": "540 s deja 60 s para que el comando termine su mensaje antes del tope; env WHISPER_ESPERA_TURNO pisa este valor",
+  "whisper_espera_turno_s": 540,
+  "rc_turno_ocupado": 75
+}

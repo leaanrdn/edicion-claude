@@ -48,7 +48,7 @@ for _p in (str(AQUI), str(EDIC)):
         sys.path.insert(0, _p)
 
 import subs_vs_guion as SVG  # noqa: E402  (pelar, palabras, bloques_md, guion_de_pieza, spec_rellenos)
-from _ruta import edit as _edit, entregable as _entregable, tanda as _tanda  # noqa: E402
+from _ruta import edit as _edit, entregable as _entregable, tanda as _tanda, entregable_proy as _entregable_proy  # noqa: E402
 
 sys.stdout.reconfigure(encoding="utf-8")
 
@@ -429,9 +429,12 @@ def revisar(T, p, video=None):
         return 2, [f"coherencia NO APLICA {T} {p}: pieza `sin_voz`"], {}
     # (07-10) el nombre del entregable sale de "pieza" (lo que usa editar.py, p. ej. "ad3-single"); "nombre" = alias viejo
     nom = c.get("pieza") or c.get("nombre")
-    src = Path(video) if video else _entregable(Path(T).name, p, nom and f"{Path(T).name}-{nom}")
-    if not video and c.get("entrega"):      # 23-10: carpeta «entrega» propia de la pieza (como editar.entregable)
-        src = Path(c["entrega"]) / f"{Path(T).name}-{nom or p}.mp4"
+    # 24-10 (X10): un solo resolvedor, `editar.entregable` (vía _ruta.entregable_proy; sabe de «entrega» y del PROVISORIO de réplica).
+    # Si ése no existe y el alias viejo «nombre» sí, se usa el viejo.
+    src = Path(video) if video else _entregable_proy(Tdir, p)
+    if not video and not src.exists() and nom and not c.get("pieza"):
+        _viejo = _entregable(Path(T).name, p, f"{Path(T).name}-{nom}")
+        src = _viejo if _viejo.exists() else src
     if not src.exists():
         return 1, [f"⚠ no existe el entregable {src}"], {}
     cands = []
