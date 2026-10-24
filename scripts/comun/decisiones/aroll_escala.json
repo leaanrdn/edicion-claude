@@ -1,0 +1,8 @@
+{
+  "_fuente": "reglas/SUBS-CARTELES-OVERLAYS.md (Leandro 24-10, §35-C): a-roll ENTERO a ventana/PIP como cambio de formato DECLARADO (`aroll_ventana` en _edicion.json); para un titular sigue ROJO. Gate aroll_escala: NO declarable salvo esta excepción.",
+  "formatos_validos": ["ventana", "pip"],
+  "escala_min": 0.2,
+  "margen_tramo_s": 0.05,
+  "claves_escala": ["escala", "scale", "zoom_aroll", "aroll_escala"],
+  "claves_que_invalidan": ["crop", "borde_blur", "borde_espejo", "titular_bajo"]
+}

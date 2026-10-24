@@ -1,0 +1,6 @@
+{
+  "_fuente": "reglas/SUBS-CARTELES-OVERLAYS.md § palabra por encuadre (Leandro 24-10, §15b): GRANDE por default; CHICO sólo con capa gráfica DENSA declarada (`sub_chico_capa_densa` en _edicion.json). Interpretación de «a la vez»: al menos `minimo_capas` capas distintas.",
+  "capas_densas": ["cartel", "card", "placa", "inserts"],
+  "minimo_capas": 2,
+  "corroborar": {"cartel": "la pieza lleva cartel", "card": "existe <pieza>/cards/cards.json"}
+}

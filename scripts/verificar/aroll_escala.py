@@ -17,7 +17,9 @@ from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
 DL = Path.home() / "Downloads"
-CLAVES_ESCALA = ("escala", "scale", "zoom_aroll", "aroll_escala")
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from comun import decisiones as _D  # noqa: E402  (umbrales y listas: scripts/comun/decisiones/aroll_escala.json)
+CLAVES_ESCALA = tuple(_D.valor("aroll_escala", "claves_escala"))
 
 
 def _num(v):
@@ -31,12 +33,12 @@ def escala_uniforme(p):
     """True si el plano escala el a-roll ENTERO de forma uniforme: todas las claves de escala presentes valen lo mismo, sin
     escala por eje distinta (escala_x/escala_y/sx/sy), sin recorte (crop) ni borde blureado/espejado, entre 0,2 y 1."""
     vals = [_num(p[k]) for k in CLAVES_ESCALA if k in p]
-    if not vals or any(v is None for v in vals) or max(vals) - min(vals) > 1e-6 or not (0.2 <= vals[0] < 0.999):
+    if not vals or any(v is None for v in vals) or max(vals) - min(vals) > 1e-6 or not (_D.valor("aroll_escala", "escala_min") <= vals[0] < 0.999):
         return False
     for kx, ky in (("escala_x", "escala_y"), ("sx", "sy"), ("scale_x", "scale_y")):
         if (kx in p or ky in p) and (_num(p.get(kx)) is None or _num(p.get(ky)) is None or abs(_num(p[kx]) - _num(p[ky])) > 1e-6):
             return False
-    if p.get("crop") or p.get("borde_blur") or p.get("borde_espejo") or p.get("titular_bajo"):
+    if any(p.get(k) for k in _D.valor("aroll_escala", "claves_que_invalidan")):
         return False
     return True
 
@@ -51,20 +53,21 @@ def tramos_declarados(tdir, pieza):
     out = []
     for d in (ed.get(pieza, {}) or {}).get("aroll_ventana", []) or []:
         if (isinstance(d, dict) and _num(d.get("t0")) is not None and _num(d.get("t1")) is not None
-                and str(d.get("formato", "")).lower() in ("ventana", "pip") and str(d.get("motivo", "")).strip()):
+                and str(d.get("formato", "")).lower() in _D.valor("aroll_escala", "formatos_validos") and str(d.get("motivo", "")).strip()):
             out.append((_num(d["t0"]), _num(d["t1"])))
     return out
 
 
 def rojos_de(split, declarados=()):
     out = []
+    _M = _D.valor("aroll_escala", "margen_tramo_s")
     for i, p in enumerate(split.get("planos", []) if isinstance(split, dict) else []):
         if not isinstance(p, dict):
             continue
         t = f"plano {i} ({p.get('t0')}-{p.get('t1')}s)"
         a, b = _num(p.get("t0")), _num(p.get("t1"))
         if (a is not None and b is not None and escala_uniforme(p) and "titular_bajo" not in str(p.get("clip", "")).lower()
-                and any(a >= d0 - 0.05 and b <= d1 + 0.05 for d0, d1 in declarados)):
+                and any(a >= d0 - _M and b <= d1 + _M for d0, d1 in declarados)):
             continue          # §35-C: a-roll entero en ventana/PIP, cambio de formato DECLARADO y escala uniforme
         if p.get("titular_bajo"):
             out.append(f"{t}: titular_bajo (a-roll achicado con borde blureado)")

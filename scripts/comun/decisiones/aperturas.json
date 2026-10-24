@@ -1,0 +1,14 @@
+{
+  "_fuente": "reglas/TRANSICIONES-RITMO-SONIDO.md § Apertura (Leandro 24-10, §26: «las dos»). Varía por video; la réplica copia la de su referencia. Sin la clave `apertura` en _edicion.json NO se agrega ningún flag (queda el comportamiento de hoy).",
+  "tipos": {
+    "zoom_in_borroso": {"flags": ["--apertura", "agresiva"], "whoosh": true, "nota": "el actual: arranca cerrado y borroso, 300 ms"},
+    "zoom_out":        {"flags": ["--apertura", "estandar"], "whoosh": true, "nota": "zoom-out 1,20x en 4 cuadros"},
+    "corte_seco":      {"flags": ["--apertura", "off"], "whoosh": true, "nota": "sin movimiento; queda el whoosh como golpe [CONFIRMAR con Leandro]"},
+    "whip":            {"flags": ["--apertura", "whip"], "whoosh": true, "nota": "barrido horizontal borroso de 6 cuadros (requiere fx_pass con whip)"},
+    "sin":             {"flags": ["--apertura", "off", "--sin-whoosh"], "whoosh": false, "nota": "ni movimiento ni sonido (requiere fx_pass con --sin-whoosh)"}
+  },
+  "alias": {"zoom-in": "zoom_in_borroso", "agresiva": "zoom_in_borroso", "zoom-out": "zoom_out", "estandar": "zoom_out", "seco": "corte_seco",
+            "corte-seco": "corte_seco", "ninguna": "sin", "off": "sin", "none": "sin"},
+  "arranques_propios": ["split", "texto_detras", "inserts", "broll_full"],
+  "tipo_para_arranque_propio": "sin"
+}

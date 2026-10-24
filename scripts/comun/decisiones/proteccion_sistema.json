@@ -1,0 +1,10 @@
+{
+  "_fuente": "reglas/SISTEMA-Y-PROTOCOLO.md 747 (Leandro 24-10, §28): un editor (TAREA EDICION/CORRECCION) no edita .py EXISTENTES de gates, cierre ni motor; herramientas nuevas y docs sí. + 24-10 tarde: scripts/comun/decisiones/** sólo lo cambia el coordinador con OK de Leandro.",
+  "tareas_bloqueadas": ["EDICION", "CORRECCION"],
+  "nombres_py": ["cierre_pieza.py", "etapa_pieza.py", "coherencia.py", "_ruta.py", "editar.py", "subs.py", "fx_pass.py"],
+  "prefijos_py": ["qa_", "build"],
+  "carpetas_py": ["scripts/verificar/", "skills/*/scripts/"],
+  "carpetas_cualquier_archivo": [".claude/hooks/", ".claude/agents/", "scripts/comun/decisiones/"],
+  "exentas": ["scripts/componer/"],
+  "escape": "PERMISO-SCRIPT: <archivo>"
+}

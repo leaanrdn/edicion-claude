@@ -54,14 +54,16 @@ sys.path.insert(0, str(EDIC / "scripts" / "comun"))
 DL = Path.home() / "Downloads"
 W, H = 1080, 1920
 MAX_CAR, MAX_ORA, MAX_REN = 15, 22, 3     # T2 22-10 noche: renglón todo MAYÚSCULA <= 15 · renglón en oración <= 22 · <= 3 renglones
-PCT, TOL_PCT = 75.0, 2.0
-PCT_1R_MAX = 94.0                           # §15c (24-10): UN solo renglón puede llegar hasta 94 % (2-3 renglones: 75 % ± TOL)
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from comun import decisiones as _D  # noqa: E402  (scripts/comun/decisiones/cartel_ancho.json; 24-10 §15c)
+PCT, TOL_PCT = _D.valor("cartel_ancho", "pct_default"), _D.valor("cartel_ancho", "tolerancia_pct")
+PCT_1R_MAX = _D.valor("cartel_ancho", "pct_max_un_renglon")   # UN solo renglón puede llegar hasta acá (2-3 renglones: PCT ± TOL)
 
 
 def rango_ancho(renglones):
     """-> (lo, hi) del % de ancho permitido. 1 renglón: de 75-TOL hasta 94 %; 2-3 renglones (o sin medir): 75 % ± TOL."""
     lo, hi = PCT - TOL_PCT, PCT + TOL_PCT
-    if renglones == 1:
+    if renglones == _D.valor("cartel_ancho", "renglones_un_renglon"):
         hi = PCT_1R_MAX
     return lo, hi
 
@@ -496,7 +498,7 @@ def medir_pieza(tdir, pieza, video=True, cuadros=4):
                     r["compacta"] = True
                 elif r["ancho_pct"] > hi:
                     r["rojos"].append(f"{quien} mide {r['ancho_pct']} % del ancho: la regla es {PCT:g} % (±{TOL_PCT:g})"
-                                      + (f"; con 1 solo renglón hasta {PCT_1R_MAX:g} %" if r.get("renglones") == 1 else " (hasta 94 % sólo con 1 renglón)"))
+                                      + (f"; con 1 solo renglón hasta {PCT_1R_MAX:g} %" if r.get("renglones") == 1 else f" (hasta {PCT_1R_MAX:g} % sólo con 1 renglón)"))
                 elif r["ancho_pct"] < lo:
                     if tope:
                         r["info"].append(f"tope: la mayúscula ya está en el tope de {CAP_TOPE} px (palabra corta), puede quedar más angosto")

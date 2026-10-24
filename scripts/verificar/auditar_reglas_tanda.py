@@ -92,7 +92,9 @@ def _cfg(tdir, pieza):
     return {**(ed.get("_default") or {}), **(ed.get(pieza) or {})}
 
 
-CAPAS_DENSAS = ("cartel", "card", "placa", "inserts")
+sys.path.insert(0, str(EDIC / "scripts"))
+from comun import decisiones as _D  # noqa: E402  (capas y mínimo: scripts/comun/decisiones/sub_chico.json; ancho: cartel_ancho.json)
+CAPAS_DENSAS = tuple(_D.valor("sub_chico", "capas_densas"))
 
 
 def chico_declarado(c, tdir, pieza):
@@ -105,8 +107,9 @@ def chico_declarado(c, tdir, pieza):
         return False, "sin `sub_chico_capa_densa` declarada"
     capas = [str(x).lower() for x in (d.get("capas") or [])]
     capas = [x for x in capas if x in CAPAS_DENSAS]
-    if len(set(capas)) < 2:
-        return False, "capa densa = al menos 2 capas a la vez entre " + "/".join(CAPAS_DENSAS)
+    minimo = _D.valor("sub_chico", "minimo_capas")
+    if len(set(capas)) < minimo:
+        return False, f"capa densa = al menos {minimo} capas a la vez entre " + "/".join(CAPAS_DENSAS)
     if not str(d.get("motivo", "")).strip():
         return False, "falta el motivo"
     if "cartel" in capas and not _carteles(c):
@@ -153,8 +156,9 @@ def config(tdir, pieza, cc_json=None):
         # §15c (24-10): hasta 94 % SÓLO con 1 renglón (texto sin salto y ≤22 car.); si no, 75 % ± 2
         _txt = str(ca.get("texto") or "")
         _un_renglon = bool(_txt) and "\n" not in _txt and "|" not in _txt and len(_txt) <= 22
-        if ap is not None and ((_un_renglon and ap > 94) or (not _un_renglon and abs(ap - 75) > 2)):
-            p.append(f"{tag}: ancho a mano {ap:g} %" + ("" if _un_renglon else " (hasta 94 % sólo con 1 renglón)"))
+        _pd, _tol, _mx = (_D.valor("cartel_ancho", k) for k in ("pct_default", "tolerancia_pct", "pct_max_un_renglon"))
+        if ap is not None and ((_un_renglon and ap > _mx) or (not _un_renglon and abs(ap - _pd) > _tol)):
+            p.append(f"{tag}: ancho a mano {ap:g} %" + ("" if _un_renglon else f" (hasta {_mx:g} % sólo con 1 renglón)"))
         for col in re.findall(r'"color"\s*:\s*"([^"]+)"', o) + re.findall(r"--color\s+(\S+)", o):
             if col.upper() not in BLANCOS:
                 acentos.add(col.upper())

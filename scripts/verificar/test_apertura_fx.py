@@ -38,6 +38,10 @@ try:
     chk("tipo inválido avisa", False)
 except ValueError:
     chk("tipo inválido avisa", True)
+from comun import decisiones as D  # noqa: E402
+D.leer("aperturas")["tipos"]["rebote"] = {"flags": ["--apertura", "rebote"], "whoosh": True}    # tipo NUEVO = una entrada, sin tocar código
+chk("tipo agregado al json se acepta sin tocar código", A.flags_apertura("rebote")[0] == ["--apertura", "rebote"])
+del D.leer("aperturas")["tipos"]["rebote"]
 r = subprocess.run([sys.executable, "-m", "py_compile", str(EDIC / "editar.py")], capture_output=True, text=True)
 chk("editar.py compila", r.returncode == 0, r.stderr[-200:])
 
@@ -60,7 +64,7 @@ else:
         return v[-1] if v else -99.0
 
     base = None
-    for t in A.TIPOS:
+    for t in A.tipos():
         out = tmp / (t + ".mp4")
         fl, _ = A.flags_apertura(t)
         r = subprocess.run([sys.executable, str(FX), str(src), str(out), "--every", "0", "--solo-apertura"] + fl,
