@@ -92,10 +92,25 @@ def hay_persona(q):
     return bool((q["pers_frac"] >= 0.5 and (q["pers_area"] or 0) >= PERS_MIN) or q["cara_frac"] >= 0.5)
 
 
+BOT_ESCRITORIO = 0.7   # 24-10 (R75 t8): persona sentada TRAS un escritorio/laptop: YOLO le da la caja hasta ~0,78 (el cuerpo de
+                       # abajo está tapado), no hasta 1,0. Con la regla vieja (>= 0,9) el doctor de 10 planos no era a-roll «limpio»
+                       # y el único limpio era una mujer de b-roll → todo el doctor «cambia 0,67: otro plano entero» → b-roll.
+AREA_ESCRITORIO = 0.5  # ... pero sólo si ocupa el cuadro (>= 0,5 del alto) y la cara se ve en TODO el plano (una costura/split no).
+CARA_ESCRITORIO = 0.9
+
+
+def caja_hasta_abajo(q):
+    """La caja de la persona llega hasta abajo del cuadro (no la corta una costura): >= 0,9; o, persona grande de cara siempre
+    visible (sentada tras un escritorio), >= BOT_ESCRITORIO."""
+    bot = q["pers_bot"] or 0
+    return bool(bot >= 0.9 or (bot >= BOT_ESCRITORIO and (q["pers_area"] or 0) >= AREA_ESCRITORIO
+                               and (q.get("cara_frac") or 0) >= CARA_ESCRITORIO))
+
+
 def es_aroll_limpio(q):
     """Una sola persona que HABLA (>= 1 s: en menos la boca no se puede juzgar), de cuerpo grande y con la caja hasta
     abajo (no la corta una costura)."""
-    return bool(q["hablando"] and q["t1"] - q["t0"] >= 1.0 and (q["pers_n"] or 0) <= 1.0 and (q["pers_bot"] or 0) >= 0.9
+    return bool(q["hablando"] and q["t1"] - q["t0"] >= 1.0 and (q["pers_n"] or 0) <= 1.0 and caja_hasta_abajo(q)
                 and (q["pers_area"] or 0) >= 0.2)
 
 
@@ -141,7 +156,7 @@ def clasificar_plano(pm, gris, i):
     g = cambio_vs_aroll(gris, FPS_G, q["t0"], q["t1"], refs) if refs else None
     if g is None:
         # no hay OTRO a-roll limpio con que comparar: ¿es a-roll por si mismo?
-        if q["hablando"] and q["t1"] - q["t0"] >= 1.0 and (q["pers_n"] or 0) <= 1.0 and (q["pers_area"] or 0) >= 0.2 and q["pers_bot"] >= 0.9:
+        if q["hablando"] and q["t1"] - q["t0"] >= 1.0 and (q["pers_n"] or 0) <= 1.0 and (q["pers_area"] or 0) >= 0.2 and caja_hasta_abajo(q):
             r.update(quien="aroll", razon="persona unica hablando (sin otro a-roll con que comparar)")
             return r, None, None
         s = mejor_seam(gris, q)
