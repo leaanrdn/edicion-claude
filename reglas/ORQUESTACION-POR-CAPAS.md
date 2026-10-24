@@ -1,5 +1,6 @@
 # Orquestación por capas (PLAN, 07-10)
 
+> **🗄 ARCHIVADO 24-10 (Leandro, CHOQUES §21: «rec aceptado»): congelado, sin borrar, hasta tener 1 semana de costo bien medido.**
 > **Estado: PLAN, no vigente.** La regla vigente sigue siendo «AGENTES = SONNET» (Leandro 04-10, CLAUDE.md § Modelos).
 > Nada de esto cambia el `model` de un agente hasta: (1) correr el piloto de abajo, (2) que los números den a favor,
 > (3) OK explícito de Leandro. Hasta entonces, un `Agent(...)` sigue con `model: "sonnet"`.

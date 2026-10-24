@@ -19,7 +19,7 @@
 | subtítulos, carteles, cards, overlays, presets ugc-dinámico, texto estándar | `reglas/SUBS-CARTELES-OVERLAYS.md` |
 | grabación REAL de founder (tomas, último intento, pantalla verde, cards de comentario) | `reglas/FOUNDER-GRABACION-REAL.md` |
 | protocolo de sesión, agentes, costos, entregas, vocabulario de Leandro, dónde vive cada cosa | `reglas/SISTEMA-Y-PROTOCOLO.md` |
-| modelos por capas (Haiku/Sonnet/Opus) — PLAN, piloto pendiente | `reglas/ORQUESTACION-POR-CAPAS.md` |
+| modelos por capas (Haiku/Sonnet/Opus) — 🗄 ARCHIVADO 24-10 hasta tener 1 semana de costo bien medido | `reglas/ORQUESTACION-POR-CAPAS.md` |
 | algo salió raro | `IMPREVISTOS.md` (buscar el síntoma con grep, nunca leerlo entero; si no está, `IMPREVISTOS-ARCHIVO.md`) |
 
 ## 🔥 En curso
