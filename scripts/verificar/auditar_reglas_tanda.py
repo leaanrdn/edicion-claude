@@ -150,8 +150,11 @@ def config(tdir, pieza, cc_json=None):
             if v is not None:
                 p.append(f"{tag}: {txt} ({fl} {v:g})")
         ap = _num(o, "--ancho-pct")
-        if ap is not None and abs(ap - 75) > 2:
-            p.append(f"{tag}: ancho a mano {ap:g} %")
+        # §15c (24-10): hasta 94 % SÓLO con 1 renglón (texto sin salto y ≤22 car.); si no, 75 % ± 2
+        _txt = str(ca.get("texto") or "")
+        _un_renglon = bool(_txt) and "\n" not in _txt and "|" not in _txt and len(_txt) <= 22
+        if ap is not None and ((_un_renglon and ap > 94) or (not _un_renglon and abs(ap - 75) > 2)):
+            p.append(f"{tag}: ancho a mano {ap:g} %" + ("" if _un_renglon else " (hasta 94 % sólo con 1 renglón)"))
         for col in re.findall(r'"color"\s*:\s*"([^"]+)"', o) + re.findall(r"--color\s+(\S+)", o):
             if col.upper() not in BLANCOS:
                 acentos.add(col.upper())
