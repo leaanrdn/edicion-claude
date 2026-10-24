@@ -415,3 +415,4 @@
 - (24-10) 24-10 UNA tanda por sesión (piezas en paralelo); NON-STOP sólo auditorías o noche.
 - (24-10) 24-10 CARDS DE COMENTARIO: Claude NO las arma (pisa 19-10). Real de Downloads/comments/; si no hay → texto verbatim limpio + NOMBRE a Leandro, las hace él.
 - (24-10) 24-10 TONO de tinnitus ≥ 1,2 s, siempre (tinnitus_en_clip.py se niega con menos). B-roll más corto: elegir o alargar el clip (≤ 2,2 s) hasta que Leandro diga otra cosa.
+- (24-10) 24-10 ⛔⛔⛔ JAMÁS `git worktree remove --force` / `rm -rf` sobre una carpeta con JUNCTIONS: vacía el destino REAL (así se borraron MUSIC, SONIDOS, insert, MENTRALABS B-ROLL, modelos, .venv-voz, video-use). Primero `rmdir` de cada junction.
