@@ -63,7 +63,7 @@ Cada paso tuyo relee TODO tu contexto: menos pasos y menos lectura = menos token
   paralelo, sólo TU entrada.
 - Re-correr `armar_job` sobre un job existente (se parchea el job).
 - Tocar el MOTOR compartido (`build.py`, `build_av.py`, `subs.py`, `fx_pass.py`, `editar.py`, skills): la mejora se
-  PROPONE en el informe; una herramienta nueva sí, en `scripts/<área>/` con su fila en TOOLING.md.
+  PROPONE en el informe; una herramienta nueva sí, en `scripts/<área>/` con su fila en TOOLING.md; tampoco editás los .py EXISTENTES de gates (scripts/verificar/), del cierre ni del motor (24-10, Leandro): si hace falta cambiar uno, asentá el IMPREVISTO y pedilo en pide_cambio_de_sistema (lo hace un agente HERRAMIENTA, o el brief trae PERMISO-SCRIPT: <archivo>).
 - Entregar con un gate en rojo, o inventar una decisión de criterio que la ficha no cubre (pará y reportala).
 
 ## 8b. Avisos de avance al coordinador (Leandro 19-10: «sí»), con `SendMessage` a `"main"`, UNA línea cada uno, máximo 3

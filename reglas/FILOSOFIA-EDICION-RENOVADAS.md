@@ -34,6 +34,10 @@
 
 ⛔⛔ (24-10, Leandro: «el h61 esta mal porque hiciste el mismo formato todos los videos») H61 = ejemplo de lo que NO: 4/6 arranques a-roll + cartel arriba, ROJO de acento en los 6, misma receta a-roll + cutaways full, y el tamaño/animación del plan no llegó al job (todos GRANDE). Cada video de la renovada lleva OTRO FORMATO de arranque, del menú (Leandro 24-10): a-roll + texto eventual · a-roll + cartel · pantalla dividida · b-roll full · insert de comentario · insert de imágenes · croma/PIP · texto estilo hook… — un formato UNA vez por renovada; además ACENTO distinto por video y tamaño de sub GRANDE/CHICO mezclado. Antes de lanzar editores, la tabla del plan se lee en columna: si dos filas comparten formato de arranque, acento o la misma receta del resto, se cambia. (Leandro 24-10: «el h61 esta mal porque hiciste el mismo formato todos los videos · recuerda que el arranque podes variar ya sea con a-roll y texto eventual, a-roll con cartel, pantalla dividida, b-roll fullscreen, insert comment, insert imagenes, etc»)
 
+⛔ (24-10, Leandro) Las RÉPLICAS quedan FUERA del gate de variedad: manda el plano a plano de la referencia. La variedad de una tanda de réplicas sale de elegir referencias distintas; dentro de la réplica, variar sólo lo que la referencia no fija (letra del sub, acento). Aclara el G32 de Gonza («réplicas incluidas»). (Leandro 24-10: «§29: las réplicas quedan fuera del gate de variedad.»)
+
+⛔ (24-10, Leandro) La receta del primer fragmento NO se compara con la renovada anterior salvo que COMPARTAN CUERPO (el gate de variedad aplica ese criterio). Dentro de la renovada nunca se repite. PISA «distinta de la renovada anterior» siempre de reglas/EDICION-CORTES-Y-MOTOR.md (20-10). (Leandro 24-10: «§30: contra la renovada anterior, sólo si comparten cuerpo; EDICION:285 queda pisada.»)
+
 ## 3. Lo dictado VARÍA · lo no dictado va con el ESTÁNDAR (21-10)
 - Tipografías y recursos que Leandro dictó como variables (tipografía + animación del SUBTÍTULO, tipografía del CARTEL)
   se VARÍAN por video y por renovada. Lo que NO dictó (tamaños, posiciones, cajas, colores, transiciones, zooms) va con el
@@ -42,14 +46,14 @@
 ## 4. Texto: tres clases, una lectura por tramo
 - **SUBTÍTULO** = lo que se dice, todo el video, UN estilo = LETRA × UNA animación × UN tamaño (22-10). Animaciones:
   apertura · karaoke · k-bold · REVELA · REVELA SECO · PALABRA · POP (FOUNDER: sin karaoke ni k-bold). Tamaños: GRANDE
-  ≈85 px / CHICO ≈63 px de letra, lo elige la receta (palabra por encuadre = SÓLO GRANDE, 22-10 noche). Karaoke y k-bold: sólo subtítulos, nunca los dos juntos, y con
+  ≈85 px / CHICO ≈63 px de letra, lo elige la receta (palabra por encuadre = SÓLO GRANDE, 22-10 noche; PISADO 24-10 → CHICO sólo con capa gráfica densa y declarado). Karaoke y k-bold: sólo subtítulos, nunca los dos juntos, y con
   ellos no hay textos eventuales. Pegado a cabeza+cuello del lado con más aire. Catálogo: `Downloads/RECURSOS-EDICION.md`.
 - **CARTEL: tamaño por el renglón más largo = 75 % del ancho** (≤15 car./renglón, ≤3 renglones; no entra → reescribir) (22-10).
 - **Cercanía (22-10):** cartel → cabeza → sub → insert APILADOS, nunca un hueco grande en el medio (insert pegado ≈35 px).
 - **CARTEL** (= texto en pantalla) = estático, no sigue la voz; el del doc madre. **TEXTO EVENTUAL** = énfasis puntual de lo
   que se dice, rompe el estilo del sub y lo REEMPLAZA ese instante; JAMÁS con caja/fondo.
 - UNA sola lectura por tramo. Todo 2.º renglón dice algo («EN EL OÍDO», nunca «EN EL»).
-- Color: preferible BLANCO; UN solo color de acento por video, CARTEL incluido. Letra negra con fondo blanco: como sub
+- Color: preferible BLANCO; (PISADO 24-10 → reglas/SUBS-CARTELES-OVERLAYS.md § PALETA: hasta 2 acentos si uno domina) UN solo color de acento por video, CARTEL incluido. Letra negra con fondo blanco: como sub
   sólo en RÉPLICA, como eventual jamás.
 - → SUBS-CARTELES-OVERLAYS § DEFINICIÓN RAÍZ · § Subtítulo SIN estándar · § Color de acento.
 
@@ -69,6 +73,8 @@
 - Antes de lanzar cada `editor`: qué clip cuenta cada frase, qué se ve en los primeros 3 s, si el b-roll es lindo y creíble
   → en DECISIONES de la ficha. Al volver: «¿esto lo frena alguien scrolleando?».
 
+- ⛔⛔ RECURSOS CON ENTENDIMIENTO TOTAL (24-10, Leandro: «recursos de edición utilizados CORRECTAMENTE, ENTENDIMIENTO TOTAL DEL CONTEXTO, GUIÓN, AUDIO, TONO, INTENCIÓN»): cada recurso (zoom, b-roll, insert, texto eventual, cartel, acento, tono/SFX, música, ráfaga, split, BYN, card) entra porque el GUIÓN, lo que se OYE, el TONO y la INTENCIÓN de ese instante lo piden. En el plan y en DECISIONES de la ficha cada recurso lleva su POR QUÉ en una línea (qué frase/palabra lo pide · qué emoción · qué intención); recurso sin por qué no entra. Al volver, en la LECTURA DE COHERENCIA el coordinador chequea recurso por recurso contra lo que se dice y se oye en ese momento (¿el zoom cae en la palabra que pesa? ¿el eventual dice la palabra clave? ¿el b-roll cuenta esa frase y no otra? ¿el color/tono del recurso choca con la emoción de la voz?). (Leandro 24-10: «quiero que los recursos de edición sean utilizados CORRECTAMENTE, ENTENDIMIENTO TOTAL DEL CONTEXTO, GUIÓN, AUDIO, TONO, INTENCIÓN, ETC ETC.»)
+
 ## 8. El PLAN DE EDICIÓN de la renovada: liviano y en un solo lugar
 - Antes de la primera ficha, el coordinador escribe `Downloads/<TANDA>/_PLAN-EDICION.md` con UNA fila por video; cambiar
   algo de un video o de la renovada entera = editar esa tabla (Leandro 20-10: «liviana y lo más rápida posible la
@@ -78,7 +84,7 @@
 |---|---|---|---|---|---|---|
 
 - Antes de lanzar: chequear a ojo la tabla (sin repetir receta dentro de la renovada, ni contra las que comparten cuerpo;
-  un solo color de acento por fila; karaoke/k-bold sin eventuales).
+  (PISADO 24-10 → hasta 2 acentos si uno domina) un solo color de acento por fila; karaoke/k-bold sin eventuales).
 
 ## 9. Al cerrar la renovada
 - Lista numerada a Leandro: ¿qué fue PERMANENTE y qué sólo de esta tanda? (`consultas_tanda.py <T>`). → SISTEMA-Y-PROTOCOLO (20-10).

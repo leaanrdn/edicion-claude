@@ -169,10 +169,64 @@
   "total_pasos": 452
  },
  "FOUNDER-H63-RENOVADA-8": {
-  "cierre": "2026-10-24 01:20:44",
-  "total_M": 82.1,
-  "agentes_M": 82.1,
-  "coordinador_M": 0.0
+  "cierre": "2026-10-24 13:25:46",
+  "total_M": 112.4,
+  "agentes_M": 48.8,
+  "coordinador_M": 63.7,
+  "inicio": "2026-10-24 11:55:29",
+  "ventana": [
+   "2026-10-24 11:36",
+   "2026-10-24 13:25"
+  ],
+  "agentes_u": {
+   "crudo": 48751080,
+   "eq": 7355222,
+   "eq_modelo": 7355222,
+   "pasos": 493,
+   "in": 988,
+   "cw": 1140836,
+   "cr": 47371039,
+   "out": 238217,
+   "por_modelo": {
+    "claude-sonnet-5-5": {
+     "pasos": 493,
+     "crudo": 48751080,
+     "eq": 7355222,
+     "eq_modelo": 7355222
+    }
+   }
+  },
+  "coordinador_u": {
+   "crudo": 63691655,
+   "eq": 8753010,
+   "eq_modelo": 15738869,
+   "pasos": 271,
+   "in": 576,
+   "cw": 920416,
+   "cr": 62500286,
+   "out": 270377,
+   "por_modelo": {
+    "claude-opus-5-5": {
+     "pasos": 271,
+     "crudo": 63691655,
+     "eq": 8753010,
+     "eq_modelo": 15738869
+    }
+   }
+  },
+  "piezas_n": 6,
+  "piezas": [
+   "ad1",
+   "ad2",
+   "ad3",
+   "ad4",
+   "ad5",
+   "ad6"
+  ],
+  "total_crudo": 112442735,
+  "total_eq": 16108231,
+  "total_eq_modelo": 23094091,
+  "total_pasos": 764
  },
  "FOUNDER-H60-RENOVADA-7": {
   "cierre": "2026-10-24 02:41:36",

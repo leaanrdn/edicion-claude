@@ -119,7 +119,8 @@ def reunir():
         uso.setdefault(st, set()).add((proy, pieza, fuente))
 
     # ledgers
-    mds = list(FOUNDER.glob("*/_BROLL-USADOS.md")) + list(FOUNDER.glob("GON/*/_BROLL-USADOS.md"))
+    # 24-10: también `_BROLL-USADOS-H60.md` / `-H63.md` (con sufijo); antes no se leían y lo entregado de una V1 quedaba libre
+    mds = list(FOUNDER.glob("*/_BROLL-USADOS*.md")) + list(FOUNDER.glob("GON/*/_BROLL-USADOS*.md"))
     for md in mds:
         proy = nombre_proyecto(md.parent)
         for ln in md.read_text(encoding="utf8", errors="ignore").splitlines():
