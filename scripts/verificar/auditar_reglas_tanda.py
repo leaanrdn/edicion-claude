@@ -92,6 +92,30 @@ def _cfg(tdir, pieza):
     return {**(ed.get("_default") or {}), **(ed.get(pieza) or {})}
 
 
+CAPAS_DENSAS = ("cartel", "card", "placa", "inserts")
+
+
+def chico_declarado(c, tdir, pieza):
+    """§15b (Leandro 24-10): el sub CHICO en PALABRA POR ENCUADRE se permite SÓLO con una capa gráfica DENSA declarada:
+    `_edicion.json[<pieza>].sub_chico_capa_densa = {"capas": ["cartel","card","placa","inserts"] (≥2 a la vez), "motivo": "…"}`.
+    Lo verificable se corrobora (cartel -> la pieza lleva `cartel`; card -> existe `<pieza>/cards/cards.json`).
+    -> (True, "") si vale, (False, motivo del rechazo) si no."""
+    d = c.get("sub_chico_capa_densa")
+    if not isinstance(d, dict):
+        return False, "sin `sub_chico_capa_densa` declarada"
+    capas = [str(x).lower() for x in (d.get("capas") or [])]
+    capas = [x for x in capas if x in CAPAS_DENSAS]
+    if len(set(capas)) < 2:
+        return False, "capa densa = al menos 2 capas a la vez entre " + "/".join(CAPAS_DENSAS)
+    if not str(d.get("motivo", "")).strip():
+        return False, "falta el motivo"
+    if "cartel" in capas and not _carteles(c):
+        return False, "declara cartel pero la pieza no lleva"
+    if "card" in capas and not (Path(tdir) / pieza / "cards" / "cards.json").exists():
+        return False, "declara card pero no hay cards/cards.json"
+    return True, ""
+
+
 def _carteles(c):
     v = c.get("cartel")
     if isinstance(v, str):
@@ -163,7 +187,9 @@ def config(tdir, pieza, cc_json=None):
     fuente = str(job.get("font", "")) + str(job.get("fuente", ""))
     chico = str(job.get("sub_tamano", "")).lower() == "chico" or (isinstance(job.get("sub"), (int, float)) and job["sub"] < 117)
     if pal and chico:
-        p.append("sub: palabra por encuadre en CHICO (va GRANDE)")
+        ok_c, why_c = chico_declarado(c, tdir, pieza)
+        if not ok_c:
+            p.append(f"sub: palabra por encuadre en CHICO (va GRANDE; CHICO sólo con capa gráfica densa declarada: {why_c})")
     if "instrument" in fuente.lower() and chico:
         p.append("sub: Instrument Serif en CHICO (va GRANDE)")
     if job.get("mv") is not None and not job.get("mv_zonas"):
