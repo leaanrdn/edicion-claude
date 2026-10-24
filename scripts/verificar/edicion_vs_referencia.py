@@ -357,7 +357,10 @@ def main():
         print("debug overlays OCR:", [(round(o["t0"], 1), round(o["t1"], 1), [round(c, 2) for c in o.get("caja") or []], o.get("texto", "")[:40],
                                        o in ovs) for o in crudos], "endcard desde", round(ec0, 2))
     hook_ref = any(o["t0"] < 1.5 for o in s["carteles"])
-    esperado = len(s["carteles"]) + (1 if hook and not hook_ref else 0)
+    # 24-10 (Leandro, REFORMAS chat 6): «en una réplica se replica el video, nada más». El TEXTO HOOK del doc va como cartel
+    # SÓLO si la referencia tiene cartel al arranque; sin cartel en la ref no se suma a los esperados ni se exige
+    # (antes: +1 esperado y `cartel_hook` ROJO aunque la ref arrancara sin texto; sombra R75-H19 ad1, parecido 0,35).
+    esperado = len(s["carteles"])
     # un cartel de 2-3 renglones sale como overlays separados que empiezan juntos: se agrupan por inicio (±0,6 s)
     grupos = []
     for o in sorted(ovs, key=lambda o: o["t0"]):
@@ -367,9 +370,11 @@ def main():
             grupos.append([o])
     txt_g = [" ".join(o.get("texto", "") for o in g) for g in grupos]
     linea("carteles", abs(len(grupos) - esperado) <= 1,
-          f"carteles: {len(grupos)} en el entregable contra {esperado} esperados ({len(s['carteles'])} de la ref"
-          + (" + el TEXTO HOOK" if hook and not hook_ref else "") + ")" + (": " + " · ".join(f"{_f(g[0]['t0'])} s «{t[:50]}»" for g, t in zip(grupos, txt_g)) if grupos else ""))
-    if hook:
+          f"carteles: {len(grupos)} en el entregable contra {esperado} esperados (los de la ref)"
+          + (": " + " · ".join(f"{_f(g[0]['t0'])} s «{t[:50]}»" for g, t in zip(grupos, txt_g)) if grupos else ""))
+    if hook and not hook_ref:
+        linea("cartel_hook", True, "cartel del hook: la ref arranca SIN cartel → no se exige el TEXTO HOOK (réplica = el video, nada más)")
+    elif hook:
         ini = " ".join(t for g, t in zip(grupos, txt_g) if g[0]["t0"] < 3.0)
         ini = ini or " ".join(l["txt"] for l in lineas if l["t"] < 3.0)
         r = difflib.SequenceMatcher(None, er._norm(hook), er._norm(ini)).ratio() if ini else 0.0

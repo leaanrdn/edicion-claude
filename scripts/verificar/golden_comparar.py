@@ -8,12 +8,17 @@ Niveles (umbrales en scripts/comun/decisiones/golden.json, con fuente y fecha):
   T2  parecido: SSIM por tramo >= t2_ssim_min, audio con diferencia <= t2_audio_dif_db_max por tramo, y largos iguales.
 Se calculan los tres; el rc depende de --nivel (default T2). «Nivel alcanzado» = el más estricto que pasa.
 rc 0 = pasa el nivel pedido · 1 = no pasa · 2 = error de uso/entrada.
-Uso: golden_comparar.py A B [--ass-a X.ass --ass-b Y.ass] [--nivel T0|T1|T2] [--json]
+Uso: golden_comparar.py A B [--ass-a X.ass --ass-b Y.ass] [--nivel T0|T1|T2] [--json] [--reencodar-a [CRF]]
+--reencodar-a (Leandro 24-10, G2 pregunta 11): B pasó UNA codificación más que A (p. ej. el COMPLETO contra su entregable:
+  SSIM 0,994 sólo por el re-encode). A se re-codifica una vez con el codificador del MOTOR (`venc(CRF)` de la skill,
+  default 18; audio copiado) y se compara ESO contra B: el umbral no se afloja, la vara queda pareja.
 """
 import argparse
 import hashlib
 import json
+import os
 import subprocess
+import tempfile
 import sys
 from pathlib import Path
 
@@ -180,6 +185,24 @@ def t2(a, b, U):
     return r
 
 
+def venc_motor(crf):
+    skill = Path(os.environ.get("EDICION_AROLL") or Path.home() / ".claude" / "skills" / "edicion-aroll")
+    sys.path.insert(0, str(skill))
+    from venc import venc
+    return [str(x) for x in venc(crf)]
+
+
+def reencodar(a, crf):
+    """A codificado UNA vez más con el codificador del motor (audio copiado: el PCM no cambia)."""
+    v = venc_motor(crf)
+    out = Path(tempfile.gettempdir()) / f"golden_reenc_{hashlib.md5(str(Path(a).resolve()).encode()).hexdigest()[:10]}.mp4"
+    r = _run(["ffmpeg", "-v", "error", "-y", "-i", str(a), "-map", "0:v:0", "-map", "0:a?", *v, "-pix_fmt", "yuv420p",
+              "-c:a", "copy", str(out)])
+    if r.returncode or not out.is_file():
+        raise RuntimeError(f"no se pudo re-codificar A: {r.stderr.decode(errors='replace')[-300:]}")
+    return out, v
+
+
 def comparar(a, b, ass_a=None, ass_b=None, nivel="T2"):
     U = umbrales()
     res = {"a": str(a), "b": str(b), "nivel_pedido": nivel, "umbrales": {k: v for k, v in U.items() if not k.startswith("_")}}
@@ -220,16 +243,25 @@ def main():
     ap.add_argument("--ass-b")
     ap.add_argument("--nivel", default="T2", choices=["T0", "T1", "T2"])
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--reencodar-a", nargs="?", const=18, type=int, metavar="CRF",
+                    help="re-codificar A una vez con venc(CRF) del motor antes de comparar (B pasó una codificación más)")
     x = ap.parse_args()
     for p in (x.a, x.b):
         if not Path(p).is_file():
             print(f"no existe: {p}", file=sys.stderr)
             return 2
     try:
-        r = comparar(x.a, x.b, x.ass_a, x.ass_b, x.nivel)
+        a, reenc = x.a, None
+        if x.reencodar_a is not None:
+            a, reenc = reencodar(x.a, x.reencodar_a)
+        r = comparar(a, x.b, x.ass_a, x.ass_b, x.nivel)
+        if reenc:
+            r["a_original"], r["a_reencodado_con"] = str(x.a), " ".join(reenc)
     except Exception as e:
         print(f"error: {e}", file=sys.stderr)
         return 2
+    if reenc and not x.json:
+        print(f"A re-codificado una vez ({' '.join(reenc)}) antes de comparar")
     print(json.dumps(r, ensure_ascii=False, indent=1, default=str) if x.json else texto(r))
     return 0 if r["pasa"] else 1
 
