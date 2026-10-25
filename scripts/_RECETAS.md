@@ -189,6 +189,17 @@
 - flags: --umbral --video
 - ⚠ (15-10) H35 ad2 v3 entregado SIN la card del comentario que la persona lee (Leandro lo vio) → cards persistentes en el motor + gate `cards_…
 
+### ventana_gira.py
+`scripts/componer/ventana_gira.py` · python 3.12 (cv2) · FONDO del croma SIN persona (H65 ad5)
+- uso: `python scripts/componer/ventana_gira.py --fondo F1.mp4 [--fondo2 F2.mp4 --corte 1.95] --entra 0.19 --giro 1.2 --hasta 3.55 --linea1 "+5.000" --color1 "#C8941E" --linea2 "EN ARGENTINA" --color2 "#FFFFFF" --lado der|izq --y-centro 380 --alto-ventana 420 --dur 5.35 --out fondo.mp4` → mp4 1080x1920 30 fps; el croma pone a Gonza delante. Tarjeta oscura redondeada que gira ~70° a 0°, línea dorada que se dibuja bajo la línea 1, se va SECA en `--hasta`.
+- flags: --fondo · --fondo2 · --corte · --entra · --giro · --hasta · --lado · --linea1/2 · --color1/2 · --ancho-ventana 880 · --alto-ventana 420 · --y-centro 380 · --x-centro 540 · --opacidad 0.88 · --dur · --out
+- ⚠ Imprime el contraste WCAG peor caso (sobre el píxel más claro del fondo bajo la tarjeta) y sale 2 si < 4,5 (dorado sobre tarjeta 0,88 ≈ 5,1; con fondos muy claros subir `--opacidad`). Medidas de Gonza raw (escala 1): pelo y≈505, orejas x310-745, mentón y≈1215: la ventana (y170-590) queda arriba y su borde de abajo se mete detrás del pelo. Giro y línea dorada no se ven en cuadros fijos: mirar con 3 tiempos. Sin chips/emoji/zoom del prototipo g6_v11a.
+
+### cascada_fotos.py
+`scripts/componer/cascada_fotos.py` · python 3.12 (cv2) · panel de ARRIBA del split (H65 ad6)
+- uso: `python scripts/componer/cascada_fotos.py --fotos a.png b.png c.png d.png --tiempos 0.06 0.74 1.78 2.16 [--foco "0.42,0.5 ..."] [--fondo "#0E1016"|clip.mp4] --ancho 1080 --alto 960 --dur 2.8 --out cascada.mp4`. Cada foto-card CAE (`--caida 0.10`, 0 = seco, máx 0,15) en su tiempo y queda apilada tapando en parte a la anterior; esquinas redondeadas, sombra nube, sin borde. Los tiempos son RELATIVOS al panel (restar el inicio del tramo en el video).
+- ⚠ `cards_escalonadas.py` NO sirve (pega capturas sobre un entregable ya hecho, sin fondo, sin caída, no genera clip). Las fotos = cuadros (`ffmpeg -ss T -i clip -frames:v 1 f.png`). Con 4 cards la 1.ª queda muy tapada: ajustar `--pos "x,y ..."`, `--card-ancho` o `--foco`. El stock no trae TAPONES reales (stock_video devuelve espuma/esponja): se usó un auricular inalámbrico; ruido blanco = celular con pantalla apagada/blanca (sin texto).
+
 ### cartel_auto.py
 `scripts/componer/cartel_auto.py` · [ruta]
 - uso: cartel_auto.py — el CARTEL del hook al TAMAÑO de su referencia, en el ESPACIO libre, sin iterar flags a mano. python scripts/componer/cartel_auto.py …
