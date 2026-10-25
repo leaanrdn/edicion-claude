@@ -205,6 +205,8 @@ def zoom_fondo_txt(zf, a, b):
     si el fondo no tiene puntos, la CABEZA (y lo que la cabeza marca sin que crezcan los hombros = la persona se mueve)."""
     if zf["metodo"] == "—":
         return f"zoom ? (sin fondo ni cabeza medibles: {zf['puntos']} puntos)"
+    if "neto" not in zf:      # 25-10: plano de 1-2 cuadros (p. ej. la luz de la unión hook→cuerpo): no hay escala
+        return f"zoom ? (plano de {zf['t1'] - zf['t0']:.3f} s, sin medida; método {zf['metodo']})"
     n = zf["neto"]
     ex = max(zf["max"] - 1, 1 - zf["min"])
     zt = (f"zoom [{zf['metodo']}{', respaldo: fondo con ' + str(zf['puntos']) + ' puntos' if zf['metodo'] == 'cabeza' else ''}] "
@@ -249,6 +251,13 @@ def main():
         L = [f"# {vid} — {info['archivo']}", f"{dur:.1f} s · {info['w']}x{info['h']} · {info['fps']} fps · idioma {info['lang']}",
              "Coordenadas en LIENZO 1080x1920, PRIMERO respecto del ENCUADRE: techo y=0 · piso y=1920 · laterales x=0 y x=1080 "
              "(Leandro 23-10); la zona respecto de la cabeza/cuerpo también vale, de complemento. Mecánico: interpretar, no creer a ciegas.", ""]
+        # 25-10 (Leandro): todo recurso de edición se mide CADA 2 CUADROS; si no, este TIMELINE no sirve para un estilo
+        falta = ([f"textos/zoom {cada}"] if round(dt * info["fps"]) > 2 else []) + \
+                ([] if os.path.exists(os.path.join(d, "eventos.json")) else ["sin eventos.json (inserts)"])
+        if falta:
+            L[1:1] = [f"⛔ NO MEDIDO CADA 2 CUADROS ({' · '.join(falta)}): NO usar para un estilo ni para replicar → "
+                      "`prep_refs.py <OUT> <id> frames,eventos --paso 2` con .venv-voz"]
+            print(vid, "NO CADA 2 CUADROS:", " | ".join(falta).encode("ascii", "replace").decode())
         L.append("## Habla (Whisper medium; tramos por pausa ≥0,35 s)")
         L += habla(words) if words else ["(sin habla detectada)"]
         L.append("")

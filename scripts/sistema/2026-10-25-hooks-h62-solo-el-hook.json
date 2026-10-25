@@ -1,0 +1,11 @@
+{
+ "fecha": "25-10",
+ "quien": "Leandro",
+ "cita": "recuerda que los H62 son solo los hooks, lo anterior al cuerpo compartido",
+ "reglas_archivo": "reglas/PROMPTS-E-IMAGENES.md",
+ "reglas_seccion": "## Análisis de la referencia → lo que tiene que llegar a CADA prompt (Leandro 01-10)",
+ "reglas_texto": "⛔ (25-10, Leandro) Videos que comparten el CUERPO (los 6 hooks de H62 y cualquier renovada «hook + cuerpo compartido»): se analiza SÓLO EL HOOK, lo anterior al cuerpo (+0,5 s para ver la unión); el cuerpo se mide UNA vez (H62 → HOOK2). Para medir sólo el hook: cortar el video con `ffmpeg -t <fin del hook + 0,5> -c copy` en una carpeta aparte (`refs_hooks/`) y correr ahí `prep_refs.py … cuts,frames,eventos --paso 2` (≈ 4 min por hook de 8 s, contra ≈ 19 min el video entero). Su estilo dice el corrimiento del cuerpo contra el medido.",
+ "skills": ["analizar-anuncio"],
+ "skill_texto": "(25-10) Hook + cuerpo compartido (H62 HOOK1-6): se analiza SÓLO el hook (+0,5 s de unión); el cuerpo se mide una vez (HOOK2). Cortar con `ffmpeg -t … -c copy` y medir el corte.",
+ "recordatorio": "25-10: hooks con cuerpo compartido (H62) = se mide SÓLO el hook (+0,5 s); el cuerpo una vez (HOOK2)."
+}

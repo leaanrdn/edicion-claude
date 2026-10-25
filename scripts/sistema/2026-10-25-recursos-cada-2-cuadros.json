@@ -1,0 +1,16 @@
+{
+ "fecha": "25-10",
+ "quien": "Leandro",
+ "cita": "textos, inserts, cada elemento que se agrega de edición (recurso de edición) se DEBE medir cada 2 frames",
+ "reglas_archivo": "reglas/PROMPTS-E-IMAGENES.md",
+ "reglas_seccion": "## Análisis de la referencia → lo que tiene que llegar a CADA prompt (Leandro 01-10)",
+ "reglas_texto": "⛔⛔ (25-10, Leandro; endurece el 24-10) TODO RECURSO DE EDICIÓN que se agrega encima del video (subtítulo, texto eventual, cartel, insert/placa/ícono, pip, zoom, transición) se MIDE CADA 2 CUADROS del video, en TODO video que se analiza (referencia, H62 a mano, ASK CLAUDE). Sin excepción por apuro ni por «ya estaba medido»: un TIMELINE con OCR/zoom a 0,33 s o sin `eventos.json` NO sirve para un estilo ni para replicar → se re-mide antes (`prep_refs.py <OUT> <ids> frames,eventos --paso 2` con `.venv-voz/Scripts/python.exe`; lo viejo a `_paso10/`). Antes de escribir un estilo, mirar el renglón «OCR cada N cuadros» del TIMELINE: N tiene que ser 2. Lo que NO es recurso (cabeza/pose para ubicar a la persona) sigue a 3 por s.",
+ "skills": ["analizar-anuncio"],
+ "skill_texto": "(25-10) Todo recurso de edición (textos, inserts, cada elemento agregado, zoom, transición) se mide CADA 2 CUADROS en todo video analizado; un TIMELINE con «OCR cada 10/20 cuadros» o sin eventos.json NO vale para un estilo → re-medir con `prep_refs.py … frames,eventos --paso 2` (`.venv-voz`).",
+ "recordatorio": "25-10: todo recurso de edición (textos, inserts, cada elemento agregado) se mide CADA 2 CUADROS; TIMELINE con «OCR cada 10/20» o sin eventos.json = re-medir antes de escribir un estilo.",
+ "imprevisto": {
+  "sintoma": "21 estilos (v01-v16, H62-HOOK1/3-6) armados con textos medidos cada 0,33 s y sin inserts (eventos.json); sólo HOOK2 estaba cada 2 cuadros",
+  "causa": "la cola decía «con lo ya medido» y nadie miró el renglón «OCR cada N cuadros» del TIMELINE; además `python` del shell no tiene cv2 (prep_refs corre con .venv-voz)",
+  "accion": "re-medir frames,eventos --paso 2 con .venv-voz; build_timeline avisa ⛔ si el OCR no es cada 2 o falta eventos.json"
+ }
+}

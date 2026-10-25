@@ -425,3 +425,5 @@
 - (25-10) 25-10: sub PALABRA (una palabra a la vez) = SÓLO SECO o POP; la apertura que SUBE NO se usa (pisa 22-10).
 - (25-10) 25-10: música del completo hasta 3 s más corta que el video = OK si termina con fade, sin corte abrupto; > 3 s → otra pista.
 - (25-10) 25-10: todo video analizado → su ESTILO en Downloads/ESTILOS/<video>.md + línea en _INDICE.md (un video = un estilo; formato ESTILOS/H62-HOOK2.md).
+- (25-10) 25-10: todo recurso de edición (textos, inserts, cada elemento agregado) se mide CADA 2 CUADROS; TIMELINE con «OCR cada 10/20» o sin eventos.json = re-medir antes de escribir un estilo.
+- (25-10) 25-10: hooks con cuerpo compartido (H62) = se mide SÓLO el hook (+0,5 s); el cuerpo una vez (HOOK2).
