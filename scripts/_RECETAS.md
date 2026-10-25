@@ -1176,7 +1176,7 @@
 - ⚠ (17-10) Abrir la carpeta en `drive.google.com/drive/u/0/folders/<id>` (leannnroldan): `u/1` = leaaroldan está LLENA (30/30 GB) y la subida cuenta al que sube. Permiso de red: `navigator.permissions.query({name:'local-network-access'})` = «prompt» → el fetch queda en 0 bytes sin error hasta que Leandro toca «Permitir». Carpeta de la tanda = «H<NN> <TIPO>» (la crea el conector con `create_file` mimeType folder), archivos sueltos adentro.
 - En `javascript_tool`, bajar cada archivo con `(await fetch(url)).body.getReader()` → chunks → `new File(parts, nombre, {type:'video/mp4'})` y guardarlo en `window` (lanzarlo sin `await` y consultar después). ⚠ `fetch().blob()` falla en 27 ms («Failed to fetch»).
 - **UN solo** `dragenter/dragover/drop` sintético con el `DataTransfer` sobre `document.elementFromPoint(centro)`. ⚠ Un 2.º drop SUBE TODO OTRA VEZ aunque se cancele el diálogo «Opciones de carga».
-- Verificar con el conector Drive (`search_files parentId=…`, `fileSize` = disco; el listado viene paginado). Las copias se mandan a la papelera DESDE CHROME (ctrl+click en cada card, ubicada por `data-id` con `elementFromPoint`, y luego el ícono papelera): el conector no puede, porque es otra cuenta.
+- Verificar con el conector Drive (`search_files parentId=…`, `fileSize` = disco; el listado viene paginado). Las copias duplicadas se mandan a la papelera con el conector (`trash_file`): desde el 25-10 entra como leannnroldan, la misma cuenta que sube.
 - Mientras sube, la pestaña no responde a screenshots: verificar por el conector.
 
 ### Elegir el b-roll de una frase (07-10)
