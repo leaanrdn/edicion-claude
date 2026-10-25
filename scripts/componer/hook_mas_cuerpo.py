@@ -630,6 +630,12 @@ def armar(proy, ad, cuerpo, out_dir, forzar_luz=False, musica_cuerpo=None):
              f"[0:a][w]{'[p]' if sp else ''}amix=inputs={3 if sp else 2}:normalize=0:duration=first,alimiter=limit=0.95:level=false[o]",
              "-map", "[o]", str(vw)])
     # --- música única: -32 LUFS, de 0 a fin, fade-out ---
+    # 24-10 (RECUPERACIÓN): la música rearmada tras el borrado es más corta que el original (Comfortable Tune 50,7 s) y un
+    # completo FOUNDER dura ~53-56 s: el `-t` no alarga, el final quedaba SIN música y sin fade, sin aviso → frena
+    necesita = D - (max(h_fin + max(extra, 0) - FADE_HOOK / 2, 0.0) if musica_cuerpo else 0.0)
+    if dur(musica) < necesita - 0.05:
+        sys.exit(f"{ad}: la música {musica.name} dura {dur(musica):.2f} s y el completo necesita {necesita:.2f} s "
+                 f"(el final quedaría sin música): elegir otra pista con --musica")
     mraw = tmp / "m_raw.wav"
     if musica_cuerpo:      # sólo bajo el cuerpo: arranca FADE_HOOK/2 antes de la costura (crossfade con la música del hook)
         m0 = max(h_fin + max(extra, 0) - FADE_HOOK / 2, 0.0)

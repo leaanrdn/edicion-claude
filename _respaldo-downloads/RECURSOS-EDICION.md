@@ -19,7 +19,7 @@ Se elige UNO de cada columna por video, y vale para todo el video.
 |---|---|
 | **2 RENGLONES** | REVELA · REVELA SECO — nada más |
 | **1 RENGLÓN** | KARAOKE · K-BOLD · REVELA · REVELA SECO |
-| **PALABRA POR ENCUADRE** (una a la vez) | POP (exclusivo de este modo) · SECO (sin animación) · APERTURA que SUBE |
+| **PALABRA POR ENCUADRE** (una a la vez) | POP (exclusivo de este modo) · SECO (sin animación) — nada más (25-10, Leandro: la APERTURA que SUBE salió) |
 
 | nombre | qué hace | id (job) | modo | FOUNDER |
 |---|---|---|---|---|
@@ -29,7 +29,7 @@ Se elige UNO de cada columna por video, y vale para todo el video.
 | K-BOLD | caja de color detrás de la palabra dicha | estilo `4` rojo · `5` naranja · `karaoke_caja` | SÓLO 1 renglón | **no** |
 | SECO (PALABRA) | UNA palabra a la vez, exacta, sin animación (nunca se saltea una corta) | estilo `palabra` | palabra por encuadre | sí |
 | POP | una palabra a la vez que entra con pop | estilo `palabra` + `sub_entrada: {tipo: pop}` | SÓLO palabra por encuadre | sí |
-| APERTURA (sube) | una palabra a la vez que entra subiendo (movimiento) | estilo `palabra` + `sub_entrada: {tipo: sube}` | SÓLO palabra por encuadre | sí |
+| ~~APERTURA (sube)~~ | ⛔ NO SE USA (25-10, Leandro: «en PALABRA solo SECO o POP») | ~~`sub_entrada: {tipo: sube}`~~ | — | no |
 
 - ⛔ La APERTURA sobre frases (1-2 renglones) y las aperturas baja/fundido/derecha/izquierda del sub quedan FUERA (22-10 noche).
 

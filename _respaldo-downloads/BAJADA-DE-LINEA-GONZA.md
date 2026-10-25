@@ -30,7 +30,7 @@
 11. **Léxico: «el pitido» / «el zumbido en el oído»**, no «tinnitus» en hook y dolor. «Dormir enseguida», no «de un tirón». (Gonza, 08-01)
 12. **Hook que dice el RESULTADO ideal** («reduje el zumbido»), nunca promesa de cura: se dice «reduje / bajó / pasó a segundo plano». (Tommy vía Gonza, 08-01) Y hook de ACTIVO («¿Vos sabías que el Ginkgo y la L-Teanina…?»). (Gonza, 08-09)
 13. **Hook causal nombra CAUSA + SÍNTOMA** («me agarró COVID y me quedó el pitido»). (Gonza, 08-01)
-14. **Dosis: 30 gotas por día (15 mañana + 15 noche)**, salvo texto del cliente verbatim. (Gonza, 08-01)
+14. ~~**Dosis: 30 gotas por día (15 mañana + 15 noche)**, salvo texto del cliente verbatim. (Gonza, 08-01)~~ **SUPERADA 13-08** (Leandro: «siempre en los guiones, eliminar la cantidad de gotas»): ningún guión dice cantidad de gotas; lo frena `qa_tanda.py` (regex de «N gotas»). Sigue valiendo la VÍA («abajo de la lengua», «sublingual») y el TEXTO DEL CLIENTE verbatim. (Marcada 24-10, CHOQUES §9.)
 15. **Claims:** el «50 %» sólo en boca de quien lo vivió y con su escala; «Oír sin ruidos» sólo en CARTEL, nunca en la boca del avatar; nada de fabricar evidencia (fábrica ajena). (Gonza 08-09, traducido por el sistema)
 
 **Ángulos y públicos**
@@ -93,7 +93,7 @@ Fuente: `feedback/2026-08-16-llamada-gonza-angulos.md`, `MENTRA_RENOVADA_ANGULOS
 Fuente: memoria `hook-fondo-rotativo-del-dolor` («Feedback de Joaco (09-09)»). Canal no registrado (llegó vía Leandro/Gonza).
 - **Dijo:** un hook con **una sola imagen estática** en pantalla verde aburre; hay que rotar el fondo mostrando el contexto del dolor, cambiando cada ~2 s / en cada pausa del habla, y **cada cambio a un TIPO distinto**.
 - **Cambió en el sistema:** scripts `rothook.py` / `build_rot.py` (fondo rotativo, nunca dos del mismo tipo seguidos, imágenes sin repetir); Leandro agregó el orden fijo y balance de audio.
-- **ESTADO:** PARCIAL. Es el antecedente directo de la regla de diversificación del 16-10; los FOUNDER actuales usan pip croma, split y b-roll en vez del rotativo del hook.
+- **ESTADO:** **SUPERADA** (marcada 24-10, CHOQUES §9; antes «PARCIAL»): el fondo rotativo del hook ya no se usa; lo reemplazó la tabla de arranques (`reglas/FOUNDER-GRABACION-REAL.md` § Arranque de cada hook) y el control de variedad de tanda (`variedad_tanda.py`). Es el antecedente directo de la regla de diversificación del 16-10; los FOUNDER actuales usan pip croma, split y b-roll en vez del rotativo del hook.
 
 ### ≈2026-09-17/18 · Piezas «URGENTE» (objeciones del carrito) · Gonza
 Fuente: memoria `objeciones-founder-es-urgente`.

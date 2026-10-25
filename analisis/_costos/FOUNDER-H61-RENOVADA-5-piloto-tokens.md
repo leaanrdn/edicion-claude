@@ -1,12 +1,12 @@
 # FOUNDER-H61-RENOVADA-5 — piloto del plan de tokens (09-10)
 
-**VEREDICTO: ✅ adoptar**
+**VEREDICTO: ⚠ parcial (baja pero 15.7 M > 13 M por pieza)**
 
-**QUE HACER:** Nada que hacer: el plan queda. Seguir midiendo en la serie; si 2 tandas seguidas se mantienen, cerrar el piloto en el ledger.
+**QUE HACER:** Coordinador domina OTRO: comandos sueltos (ffmpeg/ffprobe/python -c): mirar analisis/_costos/mediciones-a-mano.md y convertir los repetidos en flags de scripts/estado/pieza_info.py. Agentes dominan OTRO: comandos sueltos (ffmpeg/ffprobe/python -c): mirar analisis/_costos/mediciones-a-mano.md y convertir los repetidos en flags de scripts/estado/pieza_info.py.
 
 | tanda | M/pieza | piezas | % coordinador | pasos/pieza | OTRO coord. | OTRO agentes |
 |---|---|---|---|---|---|---|
-| FOUNDER-H61-RENOVADA-5 | 9.3 | 6 | 45 % | 75 | 45 % | 25 % |
+| FOUNDER-H61-RENOVADA-5 | 15.7 | 4 | 59 % | 108 | 43 % | 33 % |
 | R70 (base) | 16.2 | 6 | 36 % | 75 | 31 % | 20 % |
 | R71 (base) | 23.9 | 6 | 74 % | 91 | 39 % | 23 % |
 

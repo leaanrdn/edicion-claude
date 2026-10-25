@@ -1,0 +1,16 @@
+{
+ "fecha": "25-10",
+ "quien": "Leandro",
+ "cita": "para los inserts puedes recortar del frame de un clip b-roll · 4- sacalos de los b-rolls del banco. ya sea video, y si es imagen saca un frame de alguno de los clips.",
+ "reglas_archivo": "reglas/FOUNDER-GRABACION-REAL.md",
+ "reglas_seccion": "## Hooks FOUNDER: el PITIDO EN EL OÍDO se tiene que entender (18-10)",
+ "reglas_texto": "⛔⛔ (25-10, Leandro — PISA «Origen del clip: lo GENERA Leandro (prompt H-OIDO-*)» del 18-10) LOS INSERTS SALEN DEL BANCO DE B-ROLL (`BANCO CLIPS MENTRA LABS/`): insert de VIDEO = el clip del banco en recuadro; insert de IMAGEN = un CUADRO (el más nítido, recortado al formato del insert) de un clip del banco, con el mismo zoom lento de `insert_oido.py`. Vale para todo insert (el del oído y cualquier otro). El clip de origen sigue las reglas del banco: `broll_reuso_founder` (no usado en otro FOUNDER; `pitido/` exento), no repetido como b-roll en el mismo video, y `leer_frames` «¿se ve claro (oído + molestia), sin texto, logos ni efectos?» antes de usarlo. Ya no se espera una imagen generada; si Leandro trae una, también vale. Script que saca y recorta el cuadro: PENDIENTE (HERRAMIENTA); hasta entonces ffmpeg `-ss <t> -frames:v 1` y `insert_oido.py` con esa imagen.",
+ "skills": ["edicion-aroll", "renovacion", "croma-pip"],
+ "skill_texto": "(25-10) Inserts = del BANCO de b-roll: video → el clip en recuadro; imagen → un cuadro de un clip del banco (zoom lento de insert_oido.py). Mismas reglas del banco (broll_reuso_founder, sin repetir en el video, leer_frames sin texto). Ya no se espera imagen generada.",
+ "recordatorio": "25-10: INSERTS = del BANCO de b-roll (video → el clip en recuadro; imagen → un CUADRO de un clip del banco). Reglas del banco: reuso FOUNDER, sin repetir en el video, leer_frames sin texto. Pisa «lo genera Leandro» (18-10).",
+ "imprevisto": {
+  "sintoma": "pieza que necesita el insert del oído (u otro insert de imagen) y la imagen no está (`insert/` vacía desde el borrado del 24-10)",
+  "causa": "la regla 18-10 hacía depender el insert de una imagen generada por Leandro (prompts H-OIDO-*)",
+  "accion": "insert de video = clip del banco en recuadro; de imagen = cuadro de un clip del banco (ffmpeg -ss … -frames:v 1 → insert_oido.py); script dedicado PENDIENTE"
+ }
+}

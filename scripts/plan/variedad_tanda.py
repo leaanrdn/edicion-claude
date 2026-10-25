@@ -363,10 +363,11 @@ def pieza_del_plan(fila, tipo, glob):
     arr = c.get("arranque", "")
     tit = titulo_arranque(arr)
     fid = clasificar_formato(tit) or clasificar_formato(arr[:200])
-    grupo, propio = (None, False)
+    grupo, propio, base = (None, False, None)
     if fid:
         grupo = CAT["formatos_arranque"][fid]["grupo"]
         propio = bool(CAT["formatos_arranque"][fid]["propio"]) and grupo in APERT["propios"] | {"inserts"}
+        base = CAT["formatos_arranque"][fid].get("base")
     else:
         fid = "otro:" + nospace(tit)[:24]
     sub = parse_sub(c["sub"]) if c.get("sub") else parse_sub("")
@@ -384,7 +385,7 @@ def pieza_del_plan(fila, tipo, glob):
         ap, fuente = glob[0], "declarada: " + glob[1]
     elif ap is None:
         ap, fuente = APERT["default"], "IMPLÍCITA (el motor aplica su default)"
-    return {"id": fila["id"], "formato": fid, "grupo": grupo, "propio": propio, "sub": sub, "acento": ac, "cartel": ca,
+    return {"id": fila["id"], "formato": fid, "grupo": grupo, "propio": propio, "base": base, "sub": sub, "acento": ac, "cartel": ca,
             "recursos": recursos_en(c), "apertura": ap, "apertura_fuente": fuente, "letra": sub["letra"], "modo": sub["modo"],
             "anim": sub["anim"], "tamano": sub["tamano"], "origen": "plan", "tipo": tipo,
             "formato_grueso": False}
@@ -471,6 +472,15 @@ def chequear(piezas, tipo, declaradas, despues=False):
     for fid, k in cnt.items():
         if k >= t["rojo_desde"]:
             H.add(ROJO, "formato_arranque", f"formato de arranque «{fid}» en {k} de {N} piezas ({_ids([p for p in piezas if p['formato'] == fid])}): UNA vez por renovada")
+    # 24-10 noche (Leandro, H61-V2 «HICISTE TODO A-ROLL»): el FORMATO de BASE es el diferenciador; zoom, cifra, desenfoque,
+    # inserts, íconos, cartel y textos van ENCIMA del a-roll → cuentan como a-roll. Como mucho UNA pieza arranca en a-roll.
+    t = DIMS.get("arranque_aroll")
+    if t:
+        ar = [p for p in piezas if p.get("base") == "aroll" and not p.get("formato_grueso")]
+        if len(ar) >= t["rojo_desde"]:
+            H.add(ROJO, "arranque_aroll", f"{len(ar)} de {N} piezas arrancan en A-ROLL con un recurso encima ({_ids(ar)}: "
+                  f"{', '.join(p['formato'] for p in ar)}): el FORMATO visual es el diferenciador, como mucho 1 en a-roll "
+                  f"(split · PIP esquina · PIP centro · croma · b-roll full/ráfaga)")
     if despues:
         gr = [p["id"] for p in piezas if p.get("formato_grueso")]
         if gr:

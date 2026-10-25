@@ -2,6 +2,15 @@
 
 Una sección por día/tanda, la más nueva arriba. Cada error: **qué pasó → por qué → qué se hizo → qué falta**.
 
+## 24/25-10 · H61 FOUNDER — V3 (formatos de arranque)
+
+| # | pieza | qué pasó | por qué | qué se hizo | qué falta |
+|---|---|---|---|---|---|
+| 60 | H61-V2, 5 de 6 hooks | Todos arrancaban en a-roll (zoom, cifra, desenfoque, inserts, íconos encima): no había diferencia de FORMATO entre videos | El plan contaba el recurso de encima como si fuera el formato, y el control de variedad comparaba nombres, no el formato de debajo | V3: cada hook arranca con otro formato (PIP esquina · cifra detrás · croma · ráfaga b-roll · split · PIP centro). Regla asentada y control nuevo `arranque_aroll` (rojo con 2+ arranques en a-roll) | Correrlo en H63-V2 (da rojo: 3 de 6) → ¿V3 de H63? |
+| 61 | H61-V3 ad1 | La palabra «ELIMINAR» se leía dos veces: en el sub y en el texto eventual | Gonza la dice dos veces seguidas y ningún control comparaba el eventual con los subs de al lado | Regla nueva de Leandro asentada; en ad1 se ocultó ese renglón del sub (0,8 s sin sub) | El control automático `eventual_repite_sub` (próxima sesión) y pasarlo por ad2/ad4/ad5 |
+| 62 | H61-V3 ad1 y ad6 | Fondos de clínica con carteles legibles («NASAL CLINIC», «…HEALTH») | Clips del banco con pósteres de fondo; quedan detrás del founder pero se leen | Se dejaron (el reemplazo no comunicaba lo mismo) | ❓ Leandro: ¿se dejan o se cambian? |
+| 63 | H61-V3 completo ad1 | La música recuperada (Comfortable Tune) dura 50,7 s y el completo ~54 s: el final quedaba mudo | La copia rescatada después del borrado del 24-10 es más corta que el original | `hook_mas_cuerpo` ahora FRENA si la música no alcanza (antes salía el final sin música en silencio) | ❓ Leandro: traer el original o usar Lounge Sax Groove |
+
 ## 19-10 · H39 FOUNDER — cierre (chat 12)
 
 | # | pieza | qué pasó | por qué | qué se hizo | qué falta |

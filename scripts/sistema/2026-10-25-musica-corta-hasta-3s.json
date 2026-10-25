@@ -1,0 +1,16 @@
+{
+ "fecha": "25-10",
+ "quien": "Leandro",
+ "cita": "si faltan hasta 3 segundos se puede dejar de reproducir mientras no se note el corte de musica abrupto",
+ "reglas_archivo": "reglas/TRANSICIONES-RITMO-SONIDO.md",
+ "reglas_seccion": "## Música del completo: pista más corta que el video (25-10)",
+ "reglas_texto": "⛔ (25-10, Leandro) Si la pista de música no alcanza el largo del completo por HASTA 3 s, vale: la música TERMINA antes que el video (el final queda con voz sola), siempre que el corte NO se note abrupto → fade-out que termina donde termina la pista. Faltan MÁS de 3 s → otra pista. Caso: H64 ad6, Comfortable Tune rescatada 50,7 s contra un completo de 53,4 s (se usó Funky Day original, 115 s, que trajo Leandro). `hook_mas_cuerpo.py` todavía FRENA con cualquier faltante (HERRAMIENTA pendiente: tolerar ≤ 3 s con fade al final de la pista).",
+ "skills": ["edicion-aroll", "renovacion"],
+ "skill_texto": "(25-10) Completo: música hasta 3 s más corta que el video vale si termina con fade (no abrupta); más de 3 s → otra pista.",
+ "recordatorio": "25-10: música del completo hasta 3 s más corta que el video = OK si termina con fade, sin corte abrupto; > 3 s → otra pista.",
+ "imprevisto": {
+  "sintoma": "hook_mas_cuerpo frena «la música dura X s y el completo necesita Y s» con un faltante de ≤ 3 s",
+  "causa": "el freno del 24-10 no tolera faltante; Leandro 25-10: hasta 3 s vale si la música termina con fade",
+  "accion": "HERRAMIENTA pendiente (tolerar ≤ 3 s con fade); mientras, otra pista o recortar la pista con fade a mano"
+ }
+}

@@ -45,6 +45,8 @@ GH, GW = H // BL, W // BL
 VENT = 8                   # cuadros de cada ventana del escalon (~0,27 s a 30 fps)
 GAP = 2                    # cuadros entre las dos ventanas
 VENT_L, GAP_L, DEC_L = 8, 2, 3   # escala larga (fundidos de hasta ~2 s): ventanas de 8 muestras tomadas cada 3 cuadros (~0,8 s)
+DEC_ISLAS = 3              # semillas de overlay de `islas_quietas`: 1 de cada N cuadros. 24-10 (Leandro): el análisis de RECURSOS DE
+                           # EDICIÓN (analisis/refs-edicion-*/prep_refs.py) pasa `--dec-islas 2`; la réplica sigue con 3
 
 
 def decodificar(video):
@@ -888,9 +890,9 @@ def calma_bloques(M, S, fps):
 def islas_quietas(calm, fps, bandas):
     """Regiones compactas que SE CALMAN (estaban en movimiento 0,5 s antes y ahora quietas) con el entorno en movimiento: el cartel que
     aparece sobre un fondo que se mueve. Mirar solo lo recien calmado separa el cartel de una region plana de la escena que esta quieta desde
-    siempre y puede tocarlo. Semillas de overlay; se muestrea 1 de cada 3 cuadros. -> eventos (seguir) con su caja."""
+    siempre y puede tocarlo. Semillas de overlay; se muestrea 1 de cada DEC_ISLAS cuadros. -> eventos (seguir) con su caja."""
     n = len(calm)
-    dec = 3
+    dec = DEC_ISLAS
     d = max(int(0.5 * fps), 3)
     grupos = []
     est = ndi.generate_binary_structure(2, 1)
@@ -2099,6 +2101,7 @@ def _json_np(o):
 
 
 def main(argv):
+    global DEC_ISLAS
     import argparse
     ap = argparse.ArgumentParser(description="Linea de tiempo de eventos de un video de referencia")
     ap.add_argument("video")
@@ -2106,7 +2109,9 @@ def main(argv):
     ap.add_argument("--planos", help="JSON con 'planos' (esquema de verdad-referencias): mide movimiento/apertura sobre ellos")
     ap.add_argument("--sin-ocr", action="store_true")
     ap.add_argument("--cache-dir")
+    ap.add_argument("--dec-islas", type=int, default=DEC_ISLAS, help="semillas de overlay: 1 de cada N cuadros (default 3)")
     a = ap.parse_args(argv)
+    DEC_ISLAS = max(1, a.dec_islas)
     planos = None
     if a.planos:
         d = json.loads(Path(a.planos).read_text(encoding="utf-8"))

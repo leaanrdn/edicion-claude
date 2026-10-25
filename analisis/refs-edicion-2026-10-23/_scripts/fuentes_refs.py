@@ -13,10 +13,10 @@ PYV = os.path.join(REPO, ".venv-voz", "Scripts", "python.exe")
 K = 1.5
 
 
-def grab(src, t):
+def grab(src, t, W=720, H=1280):
     p = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.3f}", "-i", src, "-frames:v", "1", "-f", "rawvideo",
                         "-pix_fmt", "bgr24", "-"], capture_output=True)
-    return np.frombuffer(p.stdout, np.uint8).reshape(1280, 720, 3) if len(p.stdout) == 720 * 1280 * 3 else None
+    return np.frombuffer(p.stdout, np.uint8).reshape(H, W, 3) if len(p.stdout) == W * H * 3 else None
 
 
 def palabra_mas_ancha(x0, y0, x1, y1, txt):
@@ -43,13 +43,17 @@ def main():
         if not os.path.exists(os.path.join(d, "ocr.json")):
             continue
         O = json.load(open(os.path.join(d, "ocr.json"), encoding="utf-8"))
+        # 25-10: tamaño REAL del video (H62 viene en 1080x1920; con 720x1280 fijo `grab` no devolvía ningún cuadro)
+        W, H = idx[vid].get("w", 720), idx[vid].get("h", 1280)
+        f = W / 720
+        kk = 1080 / W
         buckets = {}
         for t, lines in O:
             for x0, y0, x1, y1, txt, sc in lines:
                 core = re.sub(r"[^\w]", "", txt)
-                if sc < 0.93 or y1 - y0 < 22 or len(core) < 4:
+                if sc < 0.93 or y1 - y0 < 22 * f or len(core) < 4:
                     continue
-                key = (round((y1 - y0) / 8), round(((y0 + y1) / 2) / 100))
+                key = (round((y1 - y0) / (8 * f)), round(((y0 + y1) / 2) / (100 * f)))
                 buckets.setdefault(key, []).append((t, x0, y0, x1, y1, txt))
         if not buckets:
             continue
@@ -70,17 +74,17 @@ def main():
                 if len(picks) == 2:
                     break
             for t, x0, y0, x1, y1, txt in picks:
-                fr = grab(src, t)
+                fr = grab(src, t, W, H)
                 if fr is None:
                     continue
                 a, b, w = palabra_mas_ancha(x0, y0, x1, y1, txt)
                 m = max(4, int((y1 - y0) * 0.15))
-                cr = fr[max(0, y0 - m):min(1280, y1 + m), max(0, a - m):min(720, b + m)]
+                cr = fr[max(0, y0 - m):min(H, y1 + m), max(0, a - m):min(W, b + m)]
                 if cr.size == 0:
                     continue
                 p = os.path.join(fd, f"e{key[0]}_{key[1]}_{t:.2f}.png")
                 cv2.imwrite(p, cr)
-                crops.append((vid, key, p, w, t, (y1 - y0) * K, (y0 + y1) / 2 * K, len(items)))
+                crops.append((vid, key, p, w, t, (y1 - y0) * kk, (y0 + y1) / 2 * kk, len(items)))
     if not crops:
         print("sin recortes"); return
     args = [PYV, os.path.join(REPO, "scripts", "verificar", "fuente_texto.py")]

@@ -1,0 +1,16 @@
+{
+ "fecha": "25-10",
+ "quien": "Leandro",
+ "cita": "de donde sacaste la apertura/animacion de los subtitulos de acá (H64 ad3)? ... si lo añadiste vos, quiero decirte que en PALABRA (una palabra a la vez) solo puedes usar animación SECO o POP.",
+ "reglas_archivo": "reglas/SUBS-CARTELES-OVERLAYS.md",
+ "reglas_seccion": "## ⛔⛔⛔ ANIMACIÓN DEL SUBTÍTULO según el MODO (2 renglones · 1 renglón · palabra por encuadre) — REGLA DURA (22-10 noche)",
+ "reglas_texto": "⛔⛔⛔ (25-10, Leandro — PISA el punto (C) del 22-10 noche en su «APERTURA DE ABAJO HACIA ARRIBA») PALABRA POR ENCUADRE (una palabra a la vez) → SÓLO SECO (estilo `palabra`, sin animación) o POP (`sub_entrada: {tipo: pop}`). La APERTURA que SUBE (`sub_entrada: {tipo: sube}`) queda FUERA de la lista cerrada: no se usa en ningún modo del subtítulo. Caso: H64 ad3 salió con «sube» (el coordinador la tomó del catálogo RECURSOS-EDICION § A1) → re-quemada en SECO. Catálogo (`Downloads/RECURSOS-EDICION.md` § A1) y `scripts/plan/catalogo_plan.json` (SUBE fuera de las rotaciones) actualizados el mismo día.",
+ "skills": ["edicion-aroll", "renovacion", "subtitulos-lumina"],
+ "skill_texto": "(25-10) Sub PALABRA POR ENCUADRE = SÓLO SECO o POP. La apertura que SUBE ya no se usa (pisa 22-10).",
+ "recordatorio": "25-10: sub PALABRA (una palabra a la vez) = SÓLO SECO o POP; la apertura que SUBE NO se usa (pisa 22-10).",
+ "imprevisto": {
+  "sintoma": "sub de palabra por encuadre que entra subiendo (`sub_entrada: {tipo: sube}`)",
+  "causa": "el catálogo del 22-10 listaba «APERTURA que SUBE» para palabra por encuadre; Leandro 25-10 la saca: sólo SECO o POP",
+  "accion": "`sub_entrada` pop o sin `sub_entrada` (SECO) y re-quemar `--desde subs --hasta fx`"
+ }
+}

@@ -131,6 +131,10 @@ def main():
         W = json.load(open(os.path.join(d, "words.json"), encoding="utf-8")) if os.path.exists(os.path.join(d, "words.json")) else {"words": [], "text": "(sin transcribir)"}
         words = W["words"]
         dur = info["dur"]
+        # 24-10: el paso del OCR/zoom sale de los DATOS (cada 2 cuadros = 0,067 s; el 23-10 era 1/3 s fijo)
+        dt = st.median([b[0] - a[0] for a, b in zip(O, O[1:])]) if len(O) > 1 else 1 / 3
+        denso = dt <= 0.1
+        cada = f"cada {round(dt * info['fps'])} cuadros ({dt:.3f} s)"
         L = [f"# {vid} — {info['archivo']}", f"{dur:.1f} s · {info['w']}x{info['h']} · {info['fps']} fps · idioma {info['lang']}",
              "Coordenadas en LIENZO 1080x1920, PRIMERO respecto del ENCUADRE: techo y=0 · piso y=1920 · laterales x=0 y x=1080 "
              "(Leandro 23-10); la zona respecto de la cabeza/cuerpo también vale, de complemento. Mecánico: interpretar, no creer a ciegas.", ""]
@@ -149,7 +153,8 @@ def main():
         # tramos entre cortes seguros
         bounds = [0.0] + [c[0] for c in hard] + [dur]
         L.append("## Por tramo entre cortes: persona (YOLO pose) + zoom (escala ORB acumulada)")
-        L.append("persona: techo→pelo / ojos / mentón≈ / hombros = y en px desde el techo · mentón→piso px · lateral→cuerpo px (izq y der) · ancho caja persona % · n = personas · zoom: escala acumulada en el tramo; salto = ≥4 % entre 2 cuadros seguidos (1/3 s)")
+        L.append("persona: techo→pelo / ojos / mentón≈ / hombros = y en px desde el techo · mentón→piso px · lateral→cuerpo px (izq y der) · ancho caja persona % · n = personas · zoom: escala acumulada en el tramo (medida " + cada + "); salto = ≥4 % en un paso"
+                 + (f" o en 2 pasos seguidos del mismo lado (≤ {2 * dt:.2f} s: zoom SECO; más lento = progresivo)" if denso else f" ({dt:.2f} s)"))
         for a, b in zip(bounds[:-1], bounds[1:]):
             if b - a < 0.05:
                 continue
@@ -170,29 +175,41 @@ def main():
             else:
                 per = f"SIN PERSONA en {100 - frac * 100:.0f} % de los cuadros (b-roll / placa / pantalla / mano?)"
             zs = [z for z in Z if a + 0.2 < z[0] < b - 0.01 and z[1] is not None and z[4] >= 30]
-            acc, saltos = 1.0, []
-            for z in zs:
+            acc, saltos, k = 1.0, [], 0
+            while k < len(zs):
+                z = zs[k]
                 acc *= z[1]
                 if abs(z[1] - 1) >= 0.04:
                     saltos.append(f"{z[0]:.2f}×{z[1]:.2f}")
+                elif denso and k + 1 < len(zs):
+                    # cada 2 cuadros, un zoom seco con 1-2 cuadros de rampa se reparte en 2 pasos: se cuentan juntos
+                    z2 = zs[k + 1]
+                    s2 = z[1] * z2[1]
+                    if (abs(s2 - 1) >= 0.04 and min(abs(z[1] - 1), abs(z2[1] - 1)) >= 0.015
+                            and (z[1] - 1) * (z2[1] - 1) > 0 and z2[0] - z[0] <= 2.5 * dt):
+                        acc *= z2[1]
+                        saltos.append(f"{z[0]:.2f}×{s2:.2f}")
+                        k += 2
+                        continue
+                k += 1
             zt = f"zoom {acc:.2f}" + (f" ({(acc - 1) * 100 / max(b - a, 0.1):+.1f} %/s)" if abs(acc - 1) >= 0.02 else " (quieto)")
             if saltos:
                 zt += " · SALTOS " + " ".join(saltos)
             L.append(f"[{a:.2f}–{b:.2f}] {per} · {zt}")
         L.append("")
         ev = eventos_texto(O)
-        L.append(f"## Textos en pantalla (OCR 3 cuadros/s; {len(ev)} eventos) — t0–t1 | texto | px de la caja al techo · piso · lateral izq · lateral der | centro y % del alto | alto renglón (caja OCR) | ancho % | zona vs cabeza | ¿lo dice la voz?")
+        L.append(f"## Textos en pantalla (OCR {cada}; {len(ev)} eventos) — t0–t1 | texto | px de la caja al techo · piso · lateral izq · lateral der | centro y % del alto | alto renglón (caja OCR) | ancho % | zona vs cabeza | ¿lo dice la voz?")
         L.append("(alto caja OCR ≈ 1,3-1,4 × altura de MAYÚSCULA; texto de pantallas/UI/afiches también aparece acá)")
         rows = []
         for e in sorted(ev, key=lambda e: (e["t0"], e["cy"])):
             hh = st.median(e["h"]) * K; ww = st.median(e["w"]) * K
             ps = pose_at(P, (e["t0"] + e["t1"]) / 2)
             z = zona(e["cy"], e["cx"], ps)
-            dd = dicho(e["txt"], e["t0"], e["t1"] + 1 / 3, words)
+            dd = dicho(e["txt"], e["t0"], e["t1"] + dt, words)
             rows.append((e, hh, ww, z, dd))
             cx, cy = e["cx"] * K, e["cy"] * K
             bordes = (f"techo {cy - hh / 2:.0f} · piso {1920 - cy - hh / 2:.0f} · izq {cx - ww / 2:.0f} · der {1080 - cx - ww / 2:.0f}")
-            L.append(f"{e['t0']:.2f}–{e['t1'] + 1/3:.2f} | {e['txt']} | {bordes} | y {cy / 19.2:.0f} % | {hh:.0f} | {ww / 1080 * 100:.0f} % | {z} | {dd}")
+            L.append(f"{e['t0']:.2f}–{e['t1'] + dt:.2f} | {e['txt']} | {bordes} | y {cy / 19.2:.0f} % | {hh:.0f} | {ww / 1080 * 100:.0f} % | {z} | {dd}")
         L.append("")
         # resumen de la zona de subtítulo probable
         dichos = [r for r in rows if r[4] == "DICHO" and r[1] >= 25]
@@ -202,7 +219,7 @@ def main():
                 buck.setdefault(round(e["cy"] * K / 80), []).append((e, hh, ww, z))
             L.append("## Zonas donde aparece texto DICHO (candidato a subtítulo / eventual), por franja de 80 px")
             for b_, it in sorted(buck.items(), key=lambda x: -len(x[1]))[:6]:
-                durs = [e["t1"] + 1 / 3 - e["t0"] for e, *_ in it]
+                durs = [e["t1"] + dt - e["t0"] for e, *_ in it]
                 nw = [len(e["txt"].split()) for e, *_ in it]
                 zs = {}
                 for *_, z in it:
@@ -210,6 +227,20 @@ def main():
                 L.append(f"y≈{b_ * 80} px desde el techo ({b_ * 80 / 19.2:.0f} %; {1920 - b_ * 80} px al piso): {len(it)} eventos · alto mediano {st.median([h for _, h, _, _ in it]):.0f} px · "
                          f"palabras/evento mediana {st.median(nw):.0f} (max {max(nw)}) · dura mediana {st.median(durs):.2f} s · "
                          f"zonas {', '.join(f'{k} {v}' for k, v in sorted(zs.items(), key=lambda x: -x[1]))}")
+        # 24-10 (Leandro): INSERTS / pip / carteles de `eventos_video.py` (prep_refs paso «eventos»)
+        fe = os.path.join(d, "eventos.json")
+        if os.path.exists(fe):
+            E = json.load(open(fe, encoding="utf-8"))
+            els = sorted(E.get("elementos") or [], key=lambda e: e["t0"])
+            L.append("")
+            L.append(f"## Inserts / pip / carteles (eventos_video: lee TODOS los cuadros en chico; {len(els)} elementos) — "
+                     "tipo | t0–t1 | dura | caja px (izq, techo, der, piso) | cómo entra | cómo sale")
+            for e in els:
+                c = e.get("caja") or []
+                cj = f"{c[0] * 1080:.0f}, {c[1] * 1920:.0f}, {c[2] * 1080:.0f}, {c[3] * 1920:.0f}" if len(c) == 4 else "?"
+                ap, sa = e.get("apertura") or {}, e.get("salida") or {}
+                L.append(f"{e['tipo']} | {e['t0']:.2f}–{e['t1']:.2f} | {e['t1'] - e['t0']:.2f} s | {cj} | "
+                         f"{ap.get('tipo') or ap.get('motivo') or 'con el corte'} | {sa.get('tipo') or sa.get('motivo') or 'con el corte'}")
         fu = os.path.join(d, "FUENTES.md")
         if os.path.exists(fu):
             L += ["", open(fu, encoding="utf-8").read().rstrip()]

@@ -10997,5 +10997,390 @@
     "por_que": "Este clip muestra una animación médica de la cóclea con una onda de energía roja recorriendo la espiral, representando la función auditiva y la mejora que se espera en la audición (menos pendiente)."
    }
   ]
+ },
+ "5e22d079da40b9318fa07746b07cc50287df26b5": {
+  "tension": false,
+  "ninguno": false,
+  "elegidos": [
+   {
+    "id": 10,
+    "por_que": "Muestra ondas rojas pulsantes emanando del oído, lo cual visualmente representa una señal de problema o algo que no está bien, alineándose con la negación de la frase (\"el médico niega con la cabeza, no se puede\")."
+   },
+   {
+    "id": 9,
+    "por_que": "Muestra un resplandor intenso y pulsante en el cerebro y el oído interno, sugiriendo una condición o problema subyacente que no se puede resolver o que es difícil de diagnosticar, lo que encaja con la negación."
+   },
+   {
+    "id": 5,
+    "por_que": "Muestra partículas fluyendo hacia el oído interno y dispersándose en el cerebro, representando un proceso médico complejo o una condición que está ocurriendo, lo que puede ser el motivo de la negación médica."
+   }
+  ]
+ },
+ "5f81ae613354fcd265c7891d84239db922a3a4ed": {
+  "tension": false,
+  "ninguno": false,
+  "elegidos": [
+   {
+    "id": 1,
+    "por_que": "El reloj de arena es la metáfora visual más directa y universal del paso del tiempo, lo cual coincide perfectamente con la frase \"hace años y años, el paso del tiempo\"."
+   },
+   {
+    "id": 3,
+    "por_que": "Muestra una acción (tocarse la oreja) en un contexto de reflexión o preocupación (sentada en un sofá), sugiriendo que el paso del tiempo ha traído consigo alguna inquietud o problema no resuelto, alineándose con la idea de ocultar el problema."
+   },
+   {
+    "id": 6,
+    "por_que": "Similar al anterior, muestra una acción de incomodidad o preocupación (presionarse el oído) en una escena íntima, sugiriendo un problema persistente a lo largo del tiempo."
+   }
+  ]
+ },
+ "2995c4f0e0a2df27b3de3f00e7aa5c63b49a6ead": {
+  "tension": false,
+  "ninguno": false,
+  "elegidos": [
+   {
+    "id": 1,
+    "por_que": "El reloj de arena es una metáfora visual directa y potente del paso del tiempo, lo cual coincide perfectamente con la frase \"paso del tiempo reloj calendario\". La acción de la arena fluyendo representa el transcurrir constante e irreversible del tiempo."
+   }
+  ]
+ },
+ "0551a7b77dbd1055a4147295040e61e1285b8f9f": {
+  "tension": false,
+  "ninguno": false,
+  "elegidos": [
+   {
+    "id": 2,
+    "por_que": "El reloj de arena es la metáfora visual más directa y universal para representar el paso inexorable del tiempo ('años pasando, tiempo que corre') sin necesidad de personas o acciones específicas del producto."
+   },
+   {
+    "id": 1,
+    "por_que": "Muestra un documento (dossier) sobre tinnitus junto a un producto, lo que conecta el paso del tiempo con la persistencia de un problema crónico, sugiriendo que el tiempo ha pasado con esa condición."
+   },
+   {
+    "id": 9,
+    "por_que": "Aunque es más sobre el estado emocional que sobre el tiempo en sí, la mujer frente a la ventana con el cerebro pulsando sugiere una larga lucha o un estado continuo (el paso del tiempo con el problema) que se visualiza en su mente."
+   }
+  ]
+ },
+ "5f97072fa3db4af5c4e79c52c9fdec6529a85259": {
+  "tension": false,
+  "ninguno": false,
+  "elegidos": [
+   {
+    "id": 7,
+    "por_que": "Muestra directamente un gesto de cansancio o suspiro en la cama, lo cual se alinea con la sensación de insomnio y despertar temprano."
+   },
+   {
+    "id": 8,
+    "por_que": "El acto de estirarse en la cama en un dormitorio iluminado puede interpretarse como el esfuerzo de levantarse o despertar, capturando la acción de 'despertar de madrugada'."
+   },
+   {
+    "id": 1,
+    "por_que": "El bostezo profundo en la cama es una manifestación física clara de cansancio extremo o falta de sueño, conectando con el insomnio."
+   }
+  ]
+ },
+ "5f5c1108b8b2c6b401f13c33382ee3b022acb8c0": {
+  "tension": false,
+  "ninguno": false,
+  "elegidos": [
+   {
+    "id": 5,
+    "por_que": "El reloj de arena es una metáfora visual directa del paso del tiempo, lo cual se relaciona con la idea de 'noche' y el ciclo del sueño/vigilia asociado a un 'reloj despertador de noche'."
+   },
+   {
+    "id": 1,
+    "por_que": "El acto de estirarse en la cama en un dormitorio iluminado sugiere el despertar o el insomnio, capturando la atmósfera de la noche y el despertar asociado a un despertador."
+   },
+   {
+    "id": 9,
+    "por_que": "El gesto de cansancio o suspiro de un hombre en la cama evoca la dificultad para dormir o el despertar temprano/agotado, conectando con la función de un 'reloj despertador de noche'."
+   }
+  ]
+ },
+ "0bce0c0a4ded8dc69d61d03a2a28683ade66938a": {
+  "tension": false,
+  "ninguno": false,
+  "elegidos": [
+   {
+    "id": 6,
+    "por_que": "Este clip es el más directo porque muestra explícitamente una parte del cuerpo relacionada con el oído (la cabeza) y visualiza la molestia o el 'pitido' a través de un nervio auditivo brillando en rojo con chispas eléctricas. Esto traduce visualmente la sensación de tener un 'pitido' en el oído."
+   },
+   {
+    "id": 1,
+    "por_que": "Muestra representaciones estilizadas de oídos con ondas de energía vibrantes que se intensifican. Esto captura la idea de una vibración o sonido interno (el 'pitido') de manera abstracta pero enfocada en el órgano afectado."
+   },
+   {
+    "id": 4,
+    "por_que": "Las ondas de energía vibrantes y luminosas que crecen e intensifican en un espacio oscuro representan bien la naturaleza persistente y creciente de un sonido molesto o un síntoma, alineándose con la idea de un 'pitido' constante."
+   }
+  ]
+ },
+ "8b92a596762fd075e79c0dad117ec042acb754ac": {
+  "tension": false,
+  "ninguno": false,
+  "elegidos": [
+   {
+    "id": 3,
+    "por_que": "Muestra una acción íntima y personal dentro de un espacio doméstico (su casa), lo que se alinea con el contexto de 'en tu casa te dicen eso'. La acción de revisar ropa en un cajón sugiere una introspección o un momento privado donde podrían surgir comentarios."
+   },
+   {
+    "id": 7,
+    "por_que": "Muestra a un hombre en un ambiente doméstico (sala de estar) interactuando con la televisión/entorno, lo que establece el escenario de 'en tu casa'. Aunque la acción es cambiar de canal, el ambiente es el correcto para el contexto."
+   },
+   {
+    "id": 10,
+    "por_que": "Muestra una reacción física de malestar (dolor en oído/mandíbula) en un entorno que podría ser doméstico. Esto representa la manifestación de un problema que podría estar siendo comentado o ignorado en casa."
+   }
+  ]
+ },
+ "2b8c7cadfd1d4961ea866fab41946e9df7d6fb09": {
+  "tension": false,
+  "ninguno": false,
+  "elegidos": [
+   {
+    "id": 6,
+    "por_que": "Muestra directamente la acción de un 'zumbido' o sonido (onda sonora) viajando a través del oído, lo cual es el problema mencionado en el contexto."
+   },
+   {
+    "id": 8,
+    "por_que": "Representa vibraciones o flujo de energía en estructuras biomédicas, lo que puede simbolizar la sensación de zumbido o la alteración auditiva."
+   },
+   {
+    "id": 5,
+    "por_que": "Muestra el flujo sanguíneo en el oído, relacionándose con problemas circulatorios o auditivos, aunque es más general que el clip 6."
+   }
+  ]
+ },
+ "277183a378b09c507dfc4f039ef77c1e072d7a0f": {
+  "tension": false,
+  "ninguno": false,
+  "elegidos": [
+   {
+    "id": 1,
+    "por_que": "Muestra una interacción entre varias personas (tres), lo cual se alinea con 'los tres'. Aunque el clip es de risas y no de confrontación, la dinámica de grupo es el elemento más cercano a la idea de que 'tres' personas están involucradas en una comunicación o situación compartida, sugiriendo un punto de convergencia o acuerdo (o desacuerdo) entre ellas."
+   }
+  ]
+ },
+ "bd42b4099c6b6c7c7a7aa6c83af39e84e3e5d7a0": {
+  "tension": false,
+  "ninguno": false,
+  "elegidos": [
+   {
+    "id": 4,
+    "por_que": "Muestra directamente la cabeza y el nervio auditivo con chispas eléctricas intensificándose, lo cual es la representación más directa y visualmente impactante del 'pitido' en el oído/cabeza, cumpliendo con el criterio de impacto."
+   },
+   {
+    "id": 9,
+    "por_que": "Es un primer plano de un oído con un anillo de luz brillante que se intensifica. Esto visualiza la sensación o la presencia del 'pitido' de manera muy enfocada y estética, aunque es menos explícito que el 4."
+   },
+   {
+    "id": 5,
+    "por_que": "Muestra esquemáticamente el oído con el flujo sanguíneo intensificándose. Aunque es más abstracto, la intensificación del flujo en la estructura del oído comunica la alteración o el problema que implica el 'pitido'."
+   }
+  ]
+ },
+ "99e3a5d5c652fee4df1bc2e3cdd21ca1bf581275": {
+  "tension": false,
+  "ninguno": false,
+  "elegidos": [
+   {
+    "id": 5,
+    "por_que": "Muestra directamente el síntoma de malestar físico intenso (dolor de cabeza con gráfico cerebral), lo cual se alinea con la idea de que algo es una fuente de estrés."
+   },
+   {
+    "id": 8,
+    "por_que": "Representa el dolor de cabeza intenso y la angustia (cerebro rojo y onda de sonido), capturando la sensación de que algo es estresante o doloroso."
+   },
+   {
+    "id": 10,
+    "por_que": "Muestra la angustia y el dolor físico (llevarse la mano a la frente con gesto de dolor o desesperación), reflejando el impacto emocional del estrés."
+   }
+  ]
+ },
+ "240ea17b42db9636f32b85cc9910d55669844f23": {
+  "tension": true,
+  "ninguno": false,
+  "elegidos": [
+   {
+    "id": 1,
+    "por_que": "Representa directamente la idea de 'zumbido' (ondas sonoras) y el concepto de 'Internet' (visualización abstracta/científica) al mostrar ondas sonoras intensificándose, sugiriendo una molestia o un fenómeno que se ha investigado."
+   },
+   {
+    "id": 8,
+    "por_que": "Muestra el flujo sanguíneo en una estructura de oído, conectando el tema del 'zumbido' (que a menudo está relacionado con problemas circulatorios o nerviosos) con la idea de haber 'leído de todo' sobre la fisiología del problema."
+   },
+   {
+    "id": 3,
+    "por_que": "Al mostrar el flujo sanguíneo en el oído interno, aborda la causa física del 'zumbido' de manera científica, alineándose con la idea de haber investigado a fondo el tema en Internet."
+   }
+  ]
+ },
+ "89ea980c6d57a2f513fa69c1452661a50cbce054": {
+  "tension": false,
+  "ninguno": false,
+  "elegidos": [
+   {
+    "id": 3,
+    "por_que": "La acción de jugar al ajedrez mientras piensa concentrada en su próximo movimiento refleja la idea de 'pensar en otra cosa' (distracción mental) para superar un bloqueo o dificultad, lo cual se alinea con el contexto de la frase."
+   },
+   {
+    "id": 2,
+    "por_que": "El hombre mayor concentrado en la computadora portátil sugiere un esfuerzo mental o un intento de enfocar la mente en una tarea, lo que puede interpretarse como 'pensar en otra cosa' para aliviar una molestia."
+   },
+   {
+    "id": 4,
+    "por_que": "La expresión pensativa del hombre mayor mirando hacia un lado captura el estado mental de estar absorto en un pensamiento, lo que es el precursor de 'pensar en otra cosa'."
+   }
+  ]
+ },
+ "99c890037af9779315413b1a0f136ccb19cc1307": {
+  "tension": false,
+  "ninguno": false,
+  "elegidos": [
+   {
+    "id": 1,
+    "por_que": "Muestra una reacción física de malestar (dolor en oído/mandíbula), lo cual se alinea con la idea de que algo está afectando al cuerpo debido a la edad."
+   },
+   {
+    "id": 9,
+    "por_que": "Representa dolor de cabeza intenso y malestar físico asociado a la edad, con elementos visuales (cerebro rojo, onda de sonido) que sugieren un problema interno."
+   },
+   {
+    "id": 2,
+    "por_que": "La expresión pensativa y la mirada perdida pueden interpretarse como síntomas de deterioro cognitivo o fatiga asociados al envejecimiento, capturando la idea de 'es la edad' en un sentido más sutil."
+   }
+  ]
+ },
+ "dd696cd950d3b8c17a25dfa2711cc109b1b5bbd3": {
+  "tension": false,
+  "ninguno": false,
+  "elegidos": [
+   {
+    "id": 110,
+    "por_que": "Muestra explícitamente la estructura del oído y la intensificación del flujo rojo, lo cual se alinea con la idea de un problema físico (zumbido) en el oído."
+   },
+   {
+    "id": 2,
+    "por_que": "Representa el perfil de la cabeza con el nervio auditivo brillando en rojo y con chispas eléctricas, lo que es una metáfora visual muy fuerte y directa del 'zumbido' o pitido."
+   },
+   {
+    "id": 1,
+    "por_que": "Muestra estructuras en espiral con flujo rojo brillante intensificándose, lo que puede interpretarse como la vibración o el ruido constante asociado al zumbido, aunque es más abstracto que los anteriores."
+   }
+  ]
+ },
+ "36505cc124ee161fbce5d2461e10f9624ba88627": {
+  "tension": true,
+  "ninguno": false,
+  "elegidos": [
+   {
+    "id": 10,
+    "por_que": "Muestra ondas rojas pulsantes emanando del oído, lo cual captura directamente la idea de 'onda roja que se expande' y el impacto del 'pitido' en el oído."
+   },
+   {
+    "id": 4,
+    "por_que": "Representa esquemáticamente el oído con flujo sanguíneo rojo intensificándose, conectando visualmente la 'onda roja' con la estructura del oído afectado por el 'pitido'."
+   },
+   {
+    "id": 1,
+    "por_que": "Muestra ondas de energía vibrantes y luminosas expandiéndose en la oscuridad, capturando la expansión de la 'onda roja' de manera abstracta y potente."
+   }
+  ]
+ },
+ "42aa12889a895539b03d184a99deaf23dcbfac63": {
+  "tension": false,
+  "ninguno": false,
+  "elegidos": [
+   {
+    "id": 1,
+    "por_que": "Muestra directamente la acción de una 'doctora conversa con una paciente en consultorio', con un profesional de la salud interactuando con una paciente en un entorno clínico."
+   },
+   {
+    "id": 4,
+    "por_que": "Aunque es más un enfoque en el producto, la acción de un profesional (hombre con bata) interactuando con un producto en un consultorio médico se acerca al ambiente y la interacción profesional requerida."
+   },
+   {
+    "id": 3,
+    "por_que": "Muestra un profesional de la salud (hombre con bata blanca) en un consultorio médico, cumpliendo con el ambiente y el rol profesional, aunque la acción específica no es una conversación."
+   }
+  ]
+ },
+ "534ef534635d038e57c94b3847cee0e411f7321a": {
+  "tension": false,
+  "ninguno": false,
+  "elegidos": [
+   {
+    "id": 1,
+    "por_que": "Este clip muestra directamente la acción de un 'médico especialista' interactuando con un 'paciente' y explicando algo con las manos, lo cual es la representación más literal de la frase."
+   },
+   {
+    "id": 2,
+    "por_que": "Muestra un profesional (médico) manipulando un producto en un entorno clínico con un paciente, capturando la esencia de la interacción profesional y el cuidado."
+   },
+   {
+    "id": 8,
+    "por_que": "Aunque es un poco más amplio, muestra a un hombre con bata blanca (médico) interactuando con un producto en un consultorio, sugiriendo la explicación profesional."
+   }
+  ]
+ },
+ "a64eeb1e4dc95d2f14ee9d96d6074853b52c795d": {
+  "tension": false,
+  "ninguno": true,
+  "elegidos": []
+ },
+ "76b471c66a470f23385f95480f305b664c8662be": {
+  "tension": false,
+  "ninguno": false,
+  "elegidos": [
+   {
+    "id": 4,
+    "por_que": "El clip muestra a un médico señalando su oído, lo cual es una representación visual directa y clara de la acción de 'escuchar' en un contexto médico, alineándose con la frase 'médico escucha y habla con el paciente en el consultorio'."
+   },
+   {
+    "id": 1,
+    "por_que": "Muestra una interacción directa entre un profesional de la salud y un paciente en un consultorio, cumpliendo con el ambiente y la acción de 'hablar con el paciente'. Aunque se centra en mostrar un producto, la interacción es el elemento clave."
+   },
+   {
+    "id": 2,
+    "por_que": "Muestra un profesional de la salud interactuando con un paciente en un entorno clínico, lo que implica la acción de 'escuchar y hablar', aunque el enfoque sea más en el producto."
+   }
+  ]
+ },
+ "7c5b3b0566c82396e16463bfb6662ece482ef84c": {
+  "tension": false,
+  "ninguno": false,
+  "elegidos": [
+   {
+    "id": 2,
+    "por_que": "Muestra un proceso biológico específico (gota sublingual ascendiendo a vasos sanguíneos hacia el oído), lo cual es una representación directa de la acción implícita en la frase ('otorrino/lingólogo examina el oído')."
+   },
+   {
+    "id": 6,
+    "por_que": "Similar al 2, representa la acción de partículas (simulando el proceso que se examina) moviéndose hacia el oído interno, capturando la esencia del examen/proceso."
+   },
+   {
+    "id": 10,
+    "por_que": "Muestra el flujo sanguíneo (vasos sanguíneos y glóbulos rojos) en un contexto relacionado con el oído, lo que es relevante para un examen otorrinolaringológico, aunque es más general que los anteriores."
+   }
+  ]
+ },
+ "f9e4ada699e926c99660733c89d305fbd2f6ab93": {
+  "tension": false,
+  "ninguno": false,
+  "elegidos": [
+   {
+    "id": 3,
+    "por_que": "Muestra la acción de tejido presionando contra una superficie ósea, lo cual es una representación visual abstracta de lo que ocurre en el oído o estructuras relacionadas, alineándose con la idea de un examen o estudio de la anatomía."
+   },
+   {
+    "id": 7,
+    "por_que": "Muestra filamentos brillantes recorriendo una estructura orgánica, lo que puede interpretarse como la exploración o el examen de estructuras internas del oído o sistema nervioso."
+   },
+   {
+    "id": 8,
+    "por_que": "Muestra estructuras biomédicas estilizadas con flujo de energía, lo que representa el proceso de examen o la actividad dentro de un órgano como el oído."
+   }
+  ]
  }
 }

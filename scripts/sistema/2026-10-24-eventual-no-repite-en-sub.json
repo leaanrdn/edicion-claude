@@ -1,0 +1,16 @@
+{
+ "fecha": "24-10",
+ "quien": "Leandro",
+ "cita": "si vas a usar una palabra(incluyendo numero) en un texto eventual, fijate que el subtitulo antes y despues de ese texto eventual NO se escriba/repita. INGRESALO AL PROCESO DE EDICIÓN",
+ "reglas_archivo": "reglas/SUBS-CARTELES-OVERLAYS.md",
+ "reglas_seccion": "## Cartel vs texto eventual (21-10 noche)",
+ "reglas_texto": "⛔⛔ (24-10 noche, Leandro) TEXTO EVENTUAL ↔ SUB: NINGUNA PALABRA SE LEE DOS VECES. Toda palabra (NÚMERO incluido, en cifra o en letras: «3» = «tres») que va en un texto eventual NO puede estar escrita en el renglón de subtítulo de ANTES ni en el de DESPUÉS de ese eventual (los que lo tocan). Cuentan las palabras con contenido y los números; no artículos/preposiciones/conjunciones. Arreglo por default: se corta el renglón del sub en el borde del eventual para que esa palabra caiga DENTRO de la ventana oculta (la lee el eventual), nunca se borra una palabra del sub fuera de esa ventana. Caso típico: el renglón del sub cruza el eventual y vuelve a aparecer después con la palabra ya leída. Completa «UNA SOLA LECTURA por tramo» (20-10). Gate `eventual_repite_sub` + corte por default en el armado de subs: PENDIENTE (HERRAMIENTA); hasta entonces el editor lo revisa con `pieza_info.py`/el .ass en cada eventual antes de entregar.",
+ "skills": ["edicion-aroll", "renovacion"],
+ "skill_texto": "(24-10 noche) Palabra (o número) de un TEXTO EVENTUAL → NO aparece en el renglón de sub de antes ni en el de después: el sub se corta en el borde del eventual para que la palabra caiga dentro de la ventana oculta.",
+ "recordatorio": "24-10 noche: palabra/número de un TEXTO EVENTUAL → NO escrito en el sub de ANTES ni de DESPUÉS (se corta el renglón en el borde del eventual; «3» = «tres»). Gate eventual_repite_sub PENDIENTE: revisar a mano cada eventual.",
+ "imprevisto": {
+  "sintoma": "la palabra del texto eventual se lee también en el sub justo antes o justo después (p. ej. el renglón del sub cruza el eventual y reaparece con la palabra ya leída)",
+  "causa": "ocultar_sub esconde sólo la ventana del eventual; el renglón del sub que la cruza o la toca conserva sus palabras y ningún gate compara las palabras del eventual con los renglones vecinos",
+  "accion": "cortar el renglón del sub en el borde del eventual (la palabra adentro de la ventana oculta); gate eventual_repite_sub PENDIENTE (HERRAMIENTA)"
+ }
+}

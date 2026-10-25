@@ -1,0 +1,16 @@
+{
+ "fecha": "25-10",
+ "quien": "Leandro",
+ "cita": "recuerda que no se deben repetir los b-rolls usados con los videos de otras renovadas (en el hook, claramente porque el cuerpo es compartido) · [¿incluye pitido/ y sublingual/?] en las ultimas 6 editadas",
+ "reglas_archivo": "reglas/BROLL.md",
+ "reglas_seccion": "## FOUNDER: ningún b-roll ya usado en OTRA renovada; si no sabés qué poner → 3D (11-10)",
+ "reglas_texto": "⛔⛔ (25-10, Leandro — AJUSTA la exención del 21-10 (pitido/) y del 24-10 (sublingual/)) En el HOOK de una renovada FOUNDER (el cuerpo es compartido) ningún b-roll se repite de otras renovadas: el banco en general NUNCA (gate `broll_reuso_founder`, sin cambios), y las carpetas EXENTAS (`pitido/`, `pitido/first pitido/`, `sublingual/`) no se repiten de las ÚLTIMAS 6 renovadas FOUNDER EDITADAS (por fecha de edición; más viejas sí se pueden reusar). Dentro del mismo video, nada se repite. En H64 se tomó la unión de las 6 más recientes por fecha (H61, H63, H60-7, H60-4, H46, H36) y de las 6 «RENOVADA-N» (suma H59, H53). Gate: PENDIENTE (HERRAMIENTA) — `broll_reuso_founder` todavía exime `pitido/` y `sublingual/` sin ventana; hasta entonces el coordinador cruza a mano la ventana en el plan de b-roll y en la ficha.",
+ "skills": ["edicion-aroll", "renovacion"],
+ "skill_texto": "(25-10) FOUNDER: pitido/ y sublingual/ ya no son exentos libres: no se repiten de las ÚLTIMAS 6 renovadas FOUNDER editadas (el resto del banco, nunca). Gate con ventana PENDIENTE: cruzar a mano.",
+ "recordatorio": "25-10: b-roll del HOOK FOUNDER: pitido/ y sublingual/ NO se repiten de las ÚLTIMAS 6 renovadas FOUNDER editadas (resto del banco: nunca). Gate con ventana PENDIENTE: cruzar a mano.",
+ "imprevisto": {
+  "sintoma": "hook FOUNDER con un clip de pitido/ o sublingual/ que ya salió en una renovada reciente y `broll_reuso_founder` da verde",
+  "causa": "el gate exime esas carpetas sin ventana (21-10 / 24-10); Leandro 25-10 las limita a no repetir de las últimas 6 editadas",
+  "accion": "cruzar a mano contra los ad*/edit/{split,compose,job}.json de las últimas 6 FOUNDER editadas; gate con ventana PENDIENTE (HERRAMIENTA)"
+ }
+}

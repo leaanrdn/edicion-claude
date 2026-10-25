@@ -1,18 +1,18 @@
-# FOUNDER-H61-RENOVADA-5 — costo de EDICIÓN en tokens de Claude (24-10 05:47 → 24-10 06:20)
+# FOUNDER-H61-RENOVADA-5 — costo de EDICIÓN en tokens de Claude (24-10 22:24 → 25-10 00:07)
 
-**TOTAL 55.7 M tokens** (eq 8.1 M · eq_modelo 10.8 M) · 6 piezas → **9.3 M por pieza**
+**TOTAL 62.9 M tokens** (eq 10.2 M · eq_modelo 13.8 M) · 4 piezas → **15.7 M por pieza**
 
-- AGENTES: 30.4 M (eq 4.5 M · eq_modelo 4.5 M) · 6 agentes · 352 pasos
-  - unidades: CRUDO 30.4 M · EQ 4.5 M · EQ_MODELO 4.5 M · 352 pasos
-  - por modelo: sonnet-5-5 352p 30.4 M (eq_modelo 4.5 M)
-  - piezas (6 distintas: ad1, ad2, ad3, ad4, ad5, ad6) · tokens por pieza: AD1 8.5 · AD2 4.3 · AD3 4.5 · AD4 4.6 · AD5 4.1 · AD6 4.3
-  - en qué: LEER_DOC 9.2 M (30 %) · PIPELINE 8.1 M (27 %) · OTRO 7.5 M (25 %) · CONFIG 4.1 M (14 %) · CONTROL 0.7 M (2 %) · LEER_OTRO 0.3 M (1 %) · DOC_OUT 0.3 M (1 %)
-- COORDINADOR: 25.3 M (eq 3.5 M · eq_modelo 6.3 M) · 1 sesiones · 100 pasos
-  - unidades: CRUDO 25.3 M · EQ 3.5 M · EQ_MODELO 6.3 M · 100 pasos
-  - por modelo: opus-5-5 100p 25.3 M (eq_modelo 6.3 M)
-  - sesiones: 7a1e748b · ventana 2026-10-24 05:47 → 2026-10-24 06:20
-  - por pedido: COSTO 25.3 M (100 %)
-  - en qué: OTRO 11.4 M (45 %) · LEER_DOC 5.3 M (21 %) · PIPELINE 3.5 M (14 %) · CONFIG 2.1 M (8 %) · DOC_OUT 1.7 M (7 %) · TEXTO 0.7 M (3 %) · LEER_OTRO 0.6 M (2 %)
+- AGENTES: 25.8 M (eq 5.5 M · eq_modelo 5.5 M) · 4 agentes · 273 pasos
+  - unidades: CRUDO 25.8 M · EQ 5.5 M · EQ_MODELO 5.5 M · 273 pasos
+  - por modelo: sonnet-5-5 273p 25.8 M (eq_modelo 5.5 M)
+  - piezas (4 distintas: ad1, ad3, ad4, ad6) · tokens por pieza: AD1 10.0 · AD3 5.5 · AD4 4.8 · AD6 5.4
+  - en qué: OTRO 8.5 M (33 %) · PIPELINE 7.3 M (28 %) · LEER_DOC 5.8 M (23 %) · CONFIG 1.8 M (7 %) · CONTROL 1.2 M (5 %) · TEXTO 0.6 M (2 %) · DOC_OUT 0.4 M (1 %) · LEER_OTRO 0.2 M (1 %)
+- COORDINADOR: 37.1 M (eq 4.8 M · eq_modelo 8.4 M) · 1 sesiones · 160 pasos
+  - unidades: CRUDO 37.1 M · EQ 4.8 M · EQ_MODELO 8.4 M · 160 pasos
+  - por modelo: opus-5-5 160p 37.1 M (eq_modelo 8.4 M)
+  - sesiones: 9a62c266 · ventana 2026-10-24 22:24 → 2026-10-25 00:07
+  - por pedido: EDICION 29.6 M (80 %) · ENTREGA 4.3 M (12 %) · ESTADO 2.8 M (8 %) · COSTO 0.4 M (1 %)
+  - en qué: OTRO 15.8 M (43 %) · LEER_DOC 8.5 M (23 %) · TEXTO 3.9 M (10 %) · DOC_OUT 3.7 M (10 %) · CONFIG 2.7 M (7 %) · LEER_OTRO 1.4 M (4 %) · PIPELINE 1.0 M (3 %)
 
 Unidades: CRUDO = input+cache_write+cache_read+output · EQ = in+1,25·cw+0,1·cr+5·out · EQ_MODELO = EQ con el caché de 1 h a ×2 y el precio del modelo (opus ×5/3, haiku ×1/3; estimado).
 Categorías: OTRO = comandos sueltos (ffmpeg/ffprobe/python -c, medir y diagnosticar a mano) · PIPELINE = editar.py y render · CONTROL = gates · LEER_DOC = reglas/cola/ficha · CONFIG = editar json/py · TEXTO = respuestas sin herramientas.

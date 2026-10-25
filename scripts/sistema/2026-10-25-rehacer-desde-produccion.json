@@ -1,0 +1,16 @@
+{
+ "fecha": "25-10",
+ "quien": "Leandro",
+ "cita": "cuando te digo que los rehagas, te digo que busques las carpetas con los crudos y todo lo previo. en este caso, la carpeta PRODUCCIÓN es la habitual donde se encuentre cada renovada/video",
+ "reglas_archivo": "reglas/SISTEMA-Y-PROTOCOLO.md",
+ "reglas_seccion": "## Dónde vive cada renovación",
+ "reglas_texto": "⛔⛔ (25-10, Leandro, H61-V3) «REHACÉ» = se arranca de los CRUDOS y de TODO lo previo, nunca de un entregable. Primer lugar donde buscar: `Downloads/PRODUCCIÓN/<H<NN> … Renovada N>/` (la carpeta habitual de cada renovada/video: los hooks crudos «RENOVADA N - HOOK 0X - ….mp4», los cuerpos, el doc de producción .md/.pdf y sus `_img/`); después `Downloads/FOUNDER/<T>-CRUDOS/` (copia de trabajo: H61 F1-F6 = los mismos bytes que PRODUCCIÓN) y la carpeta del proyecto (`adN/`, `_tomas.json`, `edit_v2/`). Antes de decir que algo falta o de pedírselo a Leandro (crudo, clip, imagen, música), mirar PRODUCCIÓN. Al rehacer, decir de qué carpeta salió cada crudo.",
+ "skills": ["renovacion", "edicion-aroll"],
+ "skill_texto": "(25-10) «Rehacé» = desde los CRUDOS y todo lo previo: primero `Downloads/PRODUCCIÓN/<H<NN> … Renovada N>/` (hooks crudos, cuerpos, doc), después `FOUNDER/<T>-CRUDOS/` y el proyecto. Antes de pedirle algo a Leandro, mirar PRODUCCIÓN.",
+ "recordatorio": "25-10: «rehacé» = desde los CRUDOS y todo lo previo; carpeta habitual de cada renovada/video = `Downloads/PRODUCCIÓN/<H<NN> … Renovada N>/` (hooks crudos, cuerpos, doc). Mirarla antes de decir que algo falta.",
+ "imprevisto": {
+  "sintoma": "Leandro pide rehacer una renovada y el coordinador no dice de dónde salen los crudos (o pide material que ya está en disco)",
+  "causa": "ninguna regla nombraba Downloads/PRODUCCIÓN/ como la carpeta habitual de crudos y material previo de cada renovada",
+  "accion": "rehacer = crudos + todo lo previo; buscar primero en Downloads/PRODUCCIÓN/<renovada>/, después <T>-CRUDOS y el proyecto"
+ }
+}

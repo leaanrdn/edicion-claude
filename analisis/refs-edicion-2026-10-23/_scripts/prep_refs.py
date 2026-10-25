@@ -1,18 +1,27 @@
 # -*- coding: utf-8 -*-
 """Preparación MECÁNICA (0 tokens) de las 16 referencias de edición (23-10).
-    python prep_refs.py <OUT> [v01,v02] [copy,cuts,frames,whisper]
-Por video: cuts.json (escena ffmpeg) · ocr.json (RapidOCR 3 fps) · pose.json (YOLO pose, persona principal)
-· zoom.json (escala ORB entre cuadros consecutivos) · sheets/sNN.jpg (1 cuadro/s, 6x2, con tiempo) · words.json.
+    python prep_refs.py <OUT> [v01,v02] [copy,cuts,frames,eventos,whisper] [--paso N]
+Por video: cuts.json (escena ffmpeg) · ocr.json (RapidOCR) · pose.json (YOLO pose, persona principal, 3 por s)
+· zoom.json (escala ORB entre cuadros analizados seguidos) · eventos.json (INSERTS / pip / carteles: `eventos_video.py`)
+· sheets/sNN.jpg (1 cuadro/s, 6x2, con tiempo) · words.json · _tiempos.json (segundos por parte).
+24-10 (Leandro): textos en pantalla (OCR) y zoom (ORB) CADA 2 CUADROS del video (`PASO`); la cabeza (YOLO) sigue a 3 por s.
+`--paso 10` = como el 23-10 (3 por s a 30 fps), para comparar. Sólo para el análisis de RECURSOS DE EDICIÓN.
 Cachea: lo que ya existe no se rehace."""
 import sys, os, json, glob, shutil, subprocess, re, time
 import numpy as np, cv2
 
 REPO = r"C:\Users\user\Downloads\EdicionClaude"
 DL = r"C:\Users\user\Downloads"
-OUT = sys.argv[1]
-ONLY = sys.argv[2].split(",") if len(sys.argv) > 2 and sys.argv[2] else None
-STEPS = sys.argv[3].split(",") if len(sys.argv) > 3 else ["copy", "cuts", "frames", "whisper"]
-FPS = 3
+FUENTES = [DL, os.path.join(DL, "ASK CLAUDE")]   # 24-10: las 16 referencias se movieron a Downloads/ASK CLAUDE
+VENV_VOZ = os.path.join(REPO, ".venv-voz", "Scripts", "python.exe")
+FPS = 3            # YOLO (cabeza/mentón/hombros) por segundo, como el 23-10
+PASO = 2           # textos (OCR) y zoom (ORB): 1 de cada PASO cuadros del video
+ARGS = sys.argv[1:]
+if "--paso" in ARGS:
+    _i = ARGS.index("--paso"); PASO = max(1, int(ARGS[_i + 1])); del ARGS[_i:_i + 2]
+OUT = ARGS[0]
+ONLY = ARGS[1].split(",") if len(ARGS) > 1 and ARGS[1] else None
+STEPS = ARGS[2].split(",") if len(ARGS) > 2 else ["copy", "cuts", "frames", "eventos", "whisper"]
 
 VIDS = [
     ("v01", "La estructura de una marca que factura 142", "es"),
@@ -58,7 +67,9 @@ def probe(f):
 
 def step_copy(vid, pref):
     dst = os.path.join(OUT, f"{vid}.mp4")
-    m = glob.glob(os.path.join(DL, pref + "*.mp4"))
+    # 25-10: los hooks de H62 ya no están en su subcarpeta: también se busca el nombre suelto (ASK CLAUDE/H62-HOOK2.mp4)
+    m = next((x for x in (glob.glob(os.path.join(f, p + "*.mp4")) for f in FUENTES
+                          for p in dict.fromkeys((pref, os.path.basename(pref)))) if x), [])
     assert len(m) == 1, (vid, m)
     if not os.path.exists(dst):
         shutil.copy2(m[0], dst)
@@ -93,10 +104,14 @@ def step_frames(vid, src, d, info):
     pose = YOLO(os.path.join(REPO, "yolov8n-pose.pt"))
     orb = cv2.ORB_create(nfeatures=800)
     bf = cv2.BFMatcher(cv2.NORM_HAMMING, crossCheck=True)
-    W, H = info["w"], info["h"]
+    W, H, fps_v = info["w"], info["h"], info["fps"]
+    cada_pose = max(1, round(fps_v / FPS))      # 30 fps -> 1 de cada 10 cuadros
+    cada_hoja = max(1, round(fps_v))            # 1 por segundo
     os.makedirs(os.path.join(d, "sheets"), exist_ok=True)
-    proc = subprocess.Popen(["ffmpeg", "-v", "error", "-i", src, "-vf", f"fps={FPS}", "-f", "rawvideo",
+    # 24-10: se leen TODOS los cuadros y cada parte toma los suyos (OCR/zoom cada PASO, YOLO cada `cada_pose`)
+    proc = subprocess.Popen(["ffmpeg", "-v", "error", "-i", src, "-f", "rawvideo",
                              "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE)
+    seg = {"ocr": 0.0, "pose": 0.0, "zoom": 0.0}
     O, P, Z = [], [], []
     prev = None
     tiles = []
@@ -120,49 +135,57 @@ def step_frames(vid, src, d, info):
         if len(buf) < W * H * 3:
             break
         fr = np.frombuffer(buf, np.uint8).reshape(H, W, 3)
-        t = round(i / FPS, 3)
-        res, _ = ocr(fr)
-        lines = []
-        for box, txt, sc in (res or []):
-            if float(sc) < 0.6 or not txt.strip():
-                continue
-            xs = [p[0] for p in box]; ys = [p[1] for p in box]
-            lines.append([int(min(xs)), int(min(ys)), int(max(xs)), int(max(ys)), txt.strip(), round(float(sc), 2)])
-        O.append([t, lines])
-        r = pose(fr, verbose=False, device="cpu", imgsz=640)[0]
-        best = None
-        if r.boxes is not None and len(r.boxes):
-            bx = r.boxes.xyxy.cpu().numpy(); cf = r.boxes.conf.cpu().numpy()
-            kp = r.keypoints.xy.cpu().numpy() if r.keypoints is not None else None
-            kc = r.keypoints.conf.cpu().numpy() if (r.keypoints is not None and r.keypoints.conf is not None) else None
-            areas = [(b[2] - b[0]) * (b[3] - b[1]) if c > 0.4 else 0 for b, c in zip(bx, cf)]
-            j = int(np.argmax(areas))
-            if areas[j] > 0:
-                k = {}
-                if kp is not None:
-                    for name, idx in (("nariz", 0), ("ojoI", 1), ("ojoD", 2), ("orejaI", 3), ("orejaD", 4),
-                                      ("hombroI", 5), ("hombroD", 6)):
-                        if kc is None or kc[j][idx] > 0.5:
-                            k[name] = [int(kp[j][idx][0]), int(kp[j][idx][1])]
-                best = {"box": [int(v) for v in bx[j]], "n": int(sum(1 for a in areas if a > 0)), "kp": k}
-        P.append([t, best])
-        g = cv2.cvtColor(cv2.resize(fr, (W // 2, H // 2)), cv2.COLOR_BGR2GRAY)
-        kpp, des = orb.detectAndCompute(g, None)
-        if prev is not None and des is not None and prev[1] is not None:
-            ms = bf.match(prev[1], des)
-            if len(ms) >= 25:
-                a = np.float32([prev[0][m.queryIdx].pt for m in ms]); b = np.float32([kpp[m.trainIdx].pt for m in ms])
-                M, inl = cv2.estimateAffinePartial2D(a, b, method=cv2.RANSAC, ransacReprojThreshold=3)
-                if M is not None:
-                    s = float(np.sqrt(M[0, 0] ** 2 + M[1, 0] ** 2))
-                    Z.append([t, round(s, 4), round(float(M[0, 2]) * 2, 1), round(float(M[1, 2]) * 2, 1),
-                              int(inl.sum()), len(ms)])
+        t = round(i / fps_v, 3)
+        if i % PASO == 0:
+            t0 = time.time()
+            res, _ = ocr(fr)
+            lines = []
+            for box, txt, sc in (res or []):
+                if float(sc) < 0.6 or not txt.strip():
+                    continue
+                xs = [p[0] for p in box]; ys = [p[1] for p in box]
+                lines.append([int(min(xs)), int(min(ys)), int(max(xs)), int(max(ys)), txt.strip(), round(float(sc), 2)])
+            O.append([t, lines])
+            seg["ocr"] += time.time() - t0
+            t0 = time.time()
+            g = cv2.cvtColor(cv2.resize(fr, (W // 2, H // 2)), cv2.COLOR_BGR2GRAY)
+            kpp, des = orb.detectAndCompute(g, None)
+            if prev is not None and des is not None and prev[1] is not None:
+                ms = bf.match(prev[1], des)
+                if len(ms) >= 25:
+                    a = np.float32([prev[0][m.queryIdx].pt for m in ms]); b = np.float32([kpp[m.trainIdx].pt for m in ms])
+                    M, inl = cv2.estimateAffinePartial2D(a, b, method=cv2.RANSAC, ransacReprojThreshold=3)
+                    if M is not None:
+                        s = float(np.sqrt(M[0, 0] ** 2 + M[1, 0] ** 2))
+                        Z.append([t, round(s, 4), round(float(M[0, 2]) * 2, 1), round(float(M[1, 2]) * 2, 1),
+                                  int(inl.sum()), len(ms)])
+                    else:
+                        Z.append([t, None])
                 else:
                     Z.append([t, None])
-            else:
-                Z.append([t, None])
-        prev = (kpp, des)
-        if i % FPS == 0:
+            prev = (kpp, des)
+            seg["zoom"] += time.time() - t0
+        if i % cada_pose == 0:
+            t0 = time.time()
+            r = pose(fr, verbose=False, device="cpu", imgsz=640)[0]
+            best = None
+            if r.boxes is not None and len(r.boxes):
+                bx = r.boxes.xyxy.cpu().numpy(); cf = r.boxes.conf.cpu().numpy()
+                kp = r.keypoints.xy.cpu().numpy() if r.keypoints is not None else None
+                kc = r.keypoints.conf.cpu().numpy() if (r.keypoints is not None and r.keypoints.conf is not None) else None
+                areas = [(b[2] - b[0]) * (b[3] - b[1]) if c > 0.4 else 0 for b, c in zip(bx, cf)]
+                j = int(np.argmax(areas))
+                if areas[j] > 0:
+                    k = {}
+                    if kp is not None:
+                        for name, idx in (("nariz", 0), ("ojoI", 1), ("ojoD", 2), ("orejaI", 3), ("orejaD", 4),
+                                          ("hombroI", 5), ("hombroD", 6)):
+                            if kc is None or kc[j][idx] > 0.5:
+                                k[name] = [int(kp[j][idx][0]), int(kp[j][idx][1])]
+                    best = {"box": [int(v) for v in bx[j]], "n": int(sum(1 for a in areas if a > 0)), "kp": k}
+            P.append([t, best])
+            seg["pose"] += time.time() - t0
+        if i % cada_hoja == 0:
             tiles.append((t, cv2.resize(fr, (TW, TH), interpolation=cv2.INTER_AREA)))
             if len(tiles) == 12:
                 flush(tiles, sheet_i); sheet_i += 1; tiles = []
@@ -173,6 +196,24 @@ def step_frames(vid, src, d, info):
     json.dump(O, open(os.path.join(d, "ocr.json"), "w", encoding="utf-8"), ensure_ascii=False)
     json.dump(P, open(os.path.join(d, "pose.json"), "w"))
     json.dump(Z, open(os.path.join(d, "zoom.json"), "w"))
+    json.dump({"paso": PASO, "fps_video": fps_v, "cuadros_video": i, "cuadros_ocr": len(O), "cuadros_pose": len(P),
+               "seg": {k: round(v, 1) for k, v in seg.items()}},
+              open(os.path.join(d, "_tiempos.json"), "w"), indent=1)
+
+
+def step_eventos(vid, src, d):
+    """24-10 (Leandro): INSERTS, pip y carteles con `scripts/verificar/eventos_video.py` (lee TODOS los cuadros en chico;
+    las semillas de cartel, cada `min(PASO, 3)` cuadros). Corre con `.venv-voz`, sin ventana."""
+    out = os.path.join(d, "eventos.json")
+    if os.path.exists(out):
+        return
+    t0 = time.time()
+    r = subprocess.run([VENV_VOZ, os.path.join(REPO, "scripts", "verificar", "eventos_video.py"), src, "--out", out,
+                        "--dec-islas", str(min(PASO, 3)), "--cache-dir", os.path.join(d, "_eventos")],
+                       capture_output=True, text=True, encoding="utf-8", errors="replace",
+                       env={**os.environ, "PYTHONUTF8": "1"}, creationflags=0x08000000)
+    ult = ((r.stdout or "") + (r.stderr or "")).strip().splitlines()
+    log(vid, "eventos", round(time.time() - t0), "s ·", ult[-1][:220] if ult else f"rc {r.returncode}")
 
 
 def step_whisper(todo):
@@ -214,7 +255,9 @@ def main():
         if "frames" in STEPS:
             t0 = time.time()
             step_frames(vid, src, d, info)
-            log(vid, "frames", round(time.time() - t0), "s")
+            log(vid, "frames", round(time.time() - t0), "s", f"(paso {PASO})")
+        if "eventos" in STEPS:
+            step_eventos(vid, src, d)
     if "whisper" in STEPS:
         step_whisper(todo)
     log("FIN")

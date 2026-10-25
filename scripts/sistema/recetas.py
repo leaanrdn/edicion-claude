@@ -26,6 +26,9 @@ SK = Path.home() / ".claude" / "skills"
 OUT = E / "scripts" / "_RECETAS.md"
 PY312 = r"C:\Program Files\Python312\python.exe"
 VOZ = E / ".venv-voz" / "Scripts" / "python.exe"
+# 24-10: matte_matanyone (recorte RVM+SAM) corre en `.venv-matanyone/env` (lo dice su docstring); antes salía «.venv-voz ·
+# falta módulo con Python312» y en la recuperación del 24-10 parecía que faltaba reinstalar algo
+MAT = E / ".venv-matanyone" / "env" / "Scripts" / "python.exe"
 TOPE = 40_000
 LOCALES = set()   # nombres de módulos propios (cualquier .py del proyecto o de las skills)
 
@@ -158,6 +161,8 @@ def modulos_ausentes(src, carpeta):
 def interprete(info, textos_guia):
     """venv-voz si una guía lo INVOCA con ese intérprete o si a Python312 le falta un módulo que importa."""
     n = re.escape(info["path"].name)
+    if re.search(r"\.venv-matanyone[/\\]env[/\\]Scripts[/\\]python(?:\.exe)?`?\s+[^\s`]*" + n, info["src"]):
+        return "venv-matanyone", ""
     pat = re.compile(r"\.venv-voz[/\\]Scripts[/\\]python(?:\.exe)?`?\s+[^\s`]*" + n)
     if any(pat.search(t) for t in [info["src"]] + textos_guia):
         return "venv-voz", ""
@@ -173,6 +178,8 @@ def correr_help(info):
     env = {**os.environ, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"}
     cwd = tempfile.gettempdir()
     order = [VOZ, PY312] if info["interp"] == "venv-voz" and VOZ.exists() else [PY312, VOZ]
+    if info["interp"] == "venv-matanyone":
+        order = [MAT]
     for exe in order:
         if not Path(exe).exists():
             continue
@@ -184,11 +191,11 @@ def correr_help(info):
             return info
         txt = (r.stdout or "") + (r.stderr or "")
         if "ModuleNotFoundError" in txt or "No module named" in txt:
-            info["err"] = "falta módulo con " + ("venv-voz" if exe == VOZ else "Python312")
+            info["err"] = "falta módulo con " + ("venv-voz" if exe == VOZ else "venv-matanyone" if exe == MAT else "Python312")
             continue
         if r.returncode == 0 and ("usage" in txt.lower() or "options" in txt.lower()):
             info["help"] = r.stdout or txt
-            info["interp"] = "venv-voz" if exe == VOZ else "py312"
+            info["interp"] = "venv-voz" if exe == VOZ else "venv-matanyone" if exe == MAT else "py312"
             info.pop("err", None)
             return info
         info["err"] = f"--help salió {r.returncode}"
@@ -321,7 +328,8 @@ def armar(sel, filas, cap):
             fl = flags_de_argv(i["src"])
         if len(fl) > c["flags"]:
             fl = fl[:c["flags"] - 1] + "…"
-        cab = f"### {n}\n`{i['rel']}`" + (" · **.venv-voz**" if i["interp"] == "venv-voz" else "") \
+        cab = f"### {n}\n`{i['rel']}`" + (" · **.venv-voz**" if i["interp"] == "venv-voz" else
+                                            " · **.venv-matanyone/env**" if i["interp"] == "venv-matanyone" else "") \
             + (" · [ruta]" if i["llamado"] else "")
         if i.get("err"):
             cab += f" · ⚠ {i['err']}"
