@@ -113,6 +113,115 @@ def eventos_texto(O):
     return ev
 
 
+def _vsolapa(a, b):
+    """fracción de solape vertical de las cajas (sobre la más baja)."""
+    a0, a1 = a["cy"] - st.median(a["h"]) / 2, a["cy"] + st.median(a["h"]) / 2
+    b0, b1 = b["cy"] - st.median(b["h"]) / 2, b["cy"] + st.median(b["h"]) / 2
+    return max(0, min(a1, b1) - max(a0, b0)) / max(1, min(a1 - a0, b1 - b0))
+
+
+def juntar_aperturas(ev, words, dt):
+    """25-10 (Leandro: «es claramente como DESPUÉS»): cada 2 cuadros el OCR lee un texto ANIMADO a medio armar
+    (B · BB · BRO · BROI · BRONC · BRANCA · BRONCA) y salía un renglón por lectura. Se junta en UN evento con su apertura:
+    lectura corta (≤ 0,25 s) en el mismo lugar que termina justo cuando arranca uno más largo cuyo comienzo se le parece,
+    o una variante del mismo texto en el mismo lugar y al mismo tiempo. No se junta lo que es una palabra dicha entera
+    (el subtítulo palabra por palabra: «a» → «a las»)."""
+    from difflib import SequenceMatcher as SM
+
+    def palabra_dicha(e):
+        return any(norm(w["text"]) == e["n"] for w in words if w["end"] >= e["t0"] - 0.3 and w["start"] <= e["t1"] + 0.3)
+
+    ev = sorted(ev, key=lambda e: e["t0"])
+    for e in ev:
+        e.setdefault("partes", [])      # lecturas a medio armar ANTES de que aparezca entero (= la apertura)
+        e.setdefault("variantes", 0)    # lecturas distintas del mismo texto al mismo tiempo (ruido del OCR: no es animación)
+        e.setdefault("t0o", e["t0"])
+    vivos = list(ev)
+    cambio = True
+    while cambio:
+        cambio = False
+        for p in vivos:
+            for e in vivos:
+                if e is p or _vsolapa(p, e) < 0.5:
+                    continue
+                corto = p["t1"] - p["t0"] <= 0.25 + 1e-6
+                pegado = -dt * 0.5 <= e["t0"] - p["t1"] <= 2.5 * dt
+                # misma 1.ª letra: «B» → «BRONCA» sí; «que es» → «el que» (dos subtítulos seguidos) no
+                prefijo = (len(p["n"]) <= len(e["n"]) and p["n"][:1] == e["n"][:1] and
+                           SM(None, p["n"], e["n"][:len(p["n"])]).ratio() >= 0.5)
+                variante = (min(p["t1"], e["t1"]) - max(p["t0"], e["t0"]) >= 0.5 * (p["t1"] - p["t0"])
+                            and SM(None, p["n"], e["n"]).ratio() >= 0.7 and len(e["h"]) >= len(p["h"]))
+                apertura = corto and pegado and prefijo and p["t0o"] < e["t0o"]
+                if (apertura or variante) and not (corto and palabra_dicha(p)):
+                    if apertura:
+                        e["partes"] += [(p["t0o"], p["txt"])] + p["partes"]
+                    else:
+                        e["variantes"] += 1 + p["variantes"]
+                        e["partes"] += p["partes"]
+                        e["t0o"] = min(e["t0o"], p["t0o"])     # la variante que apareció antes marca cuándo está entero
+                    e["t0"] = min(e["t0"], p["t0"])
+                    vivos.remove(p)
+                    cambio = True
+                    break
+            if cambio:
+                break
+    for e in vivos:
+        ps = sorted(set(x for x in e["partes"] if x[0] < e["t0o"]))
+        # 1 sola lectura parcial = el OCR agarró un cuadro de transición (ruido), y la letra chica (< 40 px en 1080,
+        # p. ej. la caja del producto en el b-roll) no es texto de edición: se juntan igual, pero sin «apertura»
+        if len(ps) >= 2 and st.median(e["h"]) * K >= 40:
+            arma = [x for x in ps if len(norm(x[1])) < len(e["n"])]
+            e["apertura"] = (f"entra {'armándose (letra por letra / por partes)' if arma else 'animado'} en "
+                             f"{e['t0o'] - e['t0']:.2f} s (entero desde {e['t0o']:.2f}) · lecturas a medio armar: "
+                             + " · ".join(x for _, x in ps))
+    return vivos
+
+
+def rampas_zoom(serie, secos=(), minimo=0.06, dura=0.25):
+    """25-10: tramos PROGRESIVOS (la escala va siempre para el mismo lado ≥ `minimo` en más de `dura` s). v16 hace rampas
+    ×1,00→×1,20 en ~0,8 s y vuelve de golpe: el neto del plano da ×1,00 y sin esto no se veían. El salto SECO que cae
+    dentro de una rampa se le descuenta (H62 7,92 ×1,11 salía también como «progresivo 7,98→8,92 ×1,12»)."""
+    if len(serie) < 5:
+        return []
+    v = [st.median([x[1] for x in serie[max(0, k - 2):k + 3]]) for k in range(len(serie))]
+    out, i = [], 0
+    while i < len(v) - 1:
+        sg = 1 if v[i + 1] > v[i] else -1
+        j = i
+        while j + 1 < len(v) and (v[j + 1] - v[j]) * sg > -0.002 * v[j]:
+            j += 1
+        r = v[j] / v[i]
+        for e in secos:
+            if e["hasta"] >= serie[i][0] - 0.1 and e["t"] <= serie[j][0] + 0.1 and (e["escala"] - 1) * (r - 1) > 0:
+                r /= e["escala"]
+        if abs(r - 1) >= minimo and serie[j][0] - serie[i][0] > dura:
+            out.append((serie[i][0], serie[j][0], r))
+        i = max(j, i + 1)
+    return out
+
+
+def zoom_fondo_txt(zf, a, b):
+    """25-10: el zoom del tramo sale de `zoom_fondo.json` (prep_refs paso «zoomfondo»): FONDO sin persona ni textos;
+    si el fondo no tiene puntos, la CABEZA (y lo que la cabeza marca sin que crezcan los hombros = la persona se mueve)."""
+    if zf["metodo"] == "—":
+        return f"zoom ? (sin fondo ni cabeza medibles: {zf['puntos']} puntos)"
+    n = zf["neto"]
+    ex = max(zf["max"] - 1, 1 - zf["min"])
+    zt = (f"zoom [{zf['metodo']}{', respaldo: fondo con ' + str(zf['puntos']) + ' puntos' if zf['metodo'] == 'cabeza' else ''}] "
+          f"neto ×{n:.2f}" + (f" ({(n - 1) * 100 / max(b - a, 0.1):+.1f} %/s)" if abs(n - 1) >= 0.02 else " (quieto)")
+          + (f" · min ×{zf['min']:.2f} máx ×{zf['max']:.2f}" if ex >= 0.03 else ""))
+    if zf.get("eventos"):
+        zt += " · SALTOS " + " ".join(f"{e['t']:.2f}→{e['hasta']:.2f} ×{e['escala']:.2f} {e['tipo']}" for e in zf["eventos"])
+    rampas = rampas_zoom(zf.get("serie") or [], zf.get("eventos") or [])
+    if rampas:
+        zt += " · PROGRESIVO " + " ".join(f"{t0:.2f}→{t1:.2f} ×{r:.2f} ({(r - 1) * 100 / (t1 - t0):+.0f} %/s)"
+                                          for t0, t1, r in rampas)
+    if zf.get("se_mueve"):
+        zt += " · NO zoom (la cabeza cambia y los hombros no: la persona se mueve) " + " ".join(
+            f"{e['t']:.2f} ×{e['escala']:.2f}" for e in zf["se_mueve"])
+    return zt
+
+
 def main():
     global K
     idx = json.load(open(os.path.join(OUT, "index.json"), encoding="utf-8"))
@@ -128,6 +237,8 @@ def main():
         P = json.load(open(os.path.join(d, "pose.json")))
         Z = json.load(open(os.path.join(d, "zoom.json")))
         C = json.load(open(os.path.join(d, "cuts.json")))
+        fz = os.path.join(d, "zoom_fondo.json")
+        ZF = json.load(open(fz))["planos"] if os.path.exists(fz) else []
         W = json.load(open(os.path.join(d, "words.json"), encoding="utf-8")) if os.path.exists(os.path.join(d, "words.json")) else {"words": [], "text": "(sin transcribir)"}
         words = W["words"]
         dur = info["dur"]
@@ -154,7 +265,9 @@ def main():
         bounds = [0.0] + [c[0] for c in hard] + [dur]
         L.append("## Por tramo entre cortes: persona (YOLO pose) + zoom (escala ORB acumulada)")
         L.append("persona: techo→pelo / ojos / mentón≈ / hombros = y en px desde el techo · mentón→piso px · lateral→cuerpo px (izq y der) · ancho caja persona % · n = personas · zoom: escala acumulada en el tramo (medida " + cada + "); salto = ≥4 % en un paso"
-                 + (f" o en 2 pasos seguidos del mismo lado (≤ {2 * dt:.2f} s: zoom SECO; más lento = progresivo)" if denso else f" ({dt:.2f} s)"))
+                 + (f" o en 2 pasos seguidos del mismo lado (≤ {2 * dt:.2f} s: zoom SECO; más lento = progresivo)" if denso else f" ({dt:.2f} s)")
+                 + (" · 25-10: ZOOM medido en el FONDO (persona y textos tapados) contra el 1.er cuadro del plano; salto = ≥6 % en"
+                    " ~0,1 s (SECO ≤ 0,2 s)" if ZF else ""))
         for a, b in zip(bounds[:-1], bounds[1:]):
             if b - a < 0.05:
                 continue
@@ -195,9 +308,12 @@ def main():
             zt = f"zoom {acc:.2f}" + (f" ({(acc - 1) * 100 / max(b - a, 0.1):+.1f} %/s)" if abs(acc - 1) >= 0.02 else " (quieto)")
             if saltos:
                 zt += " · SALTOS " + " ".join(saltos)
+            zf = next((p for p in ZF if abs(p["t0"] - a) < 0.02), None)
+            if zf:
+                zt = zoom_fondo_txt(zf, a, b)
             L.append(f"[{a:.2f}–{b:.2f}] {per} · {zt}")
         L.append("")
-        ev = eventos_texto(O)
+        ev = juntar_aperturas(eventos_texto(O), words, dt)
         L.append(f"## Textos en pantalla (OCR {cada}; {len(ev)} eventos) — t0–t1 | texto | px de la caja al techo · piso · lateral izq · lateral der | centro y % del alto | alto renglón (caja OCR) | ancho % | zona vs cabeza | ¿lo dice la voz?")
         L.append("(alto caja OCR ≈ 1,3-1,4 × altura de MAYÚSCULA; texto de pantallas/UI/afiches también aparece acá)")
         rows = []
@@ -209,7 +325,8 @@ def main():
             rows.append((e, hh, ww, z, dd))
             cx, cy = e["cx"] * K, e["cy"] * K
             bordes = (f"techo {cy - hh / 2:.0f} · piso {1920 - cy - hh / 2:.0f} · izq {cx - ww / 2:.0f} · der {1080 - cx - ww / 2:.0f}")
-            L.append(f"{e['t0']:.2f}–{e['t1'] + dt:.2f} | {e['txt']} | {bordes} | y {cy / 19.2:.0f} % | {hh:.0f} | {ww / 1080 * 100:.0f} % | {z} | {dd}")
+            L.append(f"{e['t0']:.2f}–{e['t1'] + dt:.2f} | {e['txt']} | {bordes} | y {cy / 19.2:.0f} % | {hh:.0f} | {ww / 1080 * 100:.0f} % | {z} | {dd}"
+                     + (f" | {e['apertura']}" if e.get("apertura") else ""))
         L.append("")
         # resumen de la zona de subtítulo probable
         dichos = [r for r in rows if r[4] == "DICHO" and r[1] >= 25]

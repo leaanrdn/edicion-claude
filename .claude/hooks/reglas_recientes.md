@@ -424,3 +424,4 @@
 - (25-10) 25-10: b-roll del HOOK FOUNDER: pitido/ y sublingual/ NO se repiten de las ÚLTIMAS 6 renovadas FOUNDER editadas (resto del banco: nunca). Gate con ventana PENDIENTE: cruzar a mano.
 - (25-10) 25-10: sub PALABRA (una palabra a la vez) = SÓLO SECO o POP; la apertura que SUBE NO se usa (pisa 22-10).
 - (25-10) 25-10: música del completo hasta 3 s más corta que el video = OK si termina con fade, sin corte abrupto; > 3 s → otra pista.
+- (25-10) 25-10: todo video analizado → su ESTILO en Downloads/ESTILOS/<video>.md + línea en _INDICE.md (un video = un estilo; formato ESTILOS/H62-HOOK2.md).

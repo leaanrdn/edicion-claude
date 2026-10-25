@@ -1,0 +1,11 @@
+{
+ "fecha": "25-10",
+ "quien": "Leandro",
+ "cita": "quiero que las cosas que traigas de cada video, tambien las colecciónes como un estilo. lo de otro video otro estilo y así.",
+ "reglas_archivo": "reglas/PROMPTS-E-IMAGENES.md",
+ "reglas_seccion": "## Análisis de la referencia → lo que tiene que llegar a CADA prompt (Leandro 01-10)",
+ "reglas_texto": "⛔ (25-10, Leandro) CADA VIDEO ANALIZADO = UN ESTILO COLECCIONADO. Todo lo que se mide de un video (referencia, recursos de edición, H62 a mano, ASK CLAUDE) se guarda además como su ESTILO propio, uno por video, en la colección `Downloads/ESTILOS/<nombre-del-video>.md` + una línea en `Downloads/ESTILOS/_INDICE.md` (nombre · de dónde · fecha · 1 renglón de qué lo distingue). Formato = el de `ESTILOS/H62-HOOK2.md` (valores concretos, nunca adjetivos; [SUPOSICIÓN] lo no medido): ritmo de cortes · subtítulos (fuente, tamaño, posición vs ENCUADRE, palabras por bloque, apertura, palabra destacada, color) · textos eventuales · carteles · inserts · b-roll/formato plano a plano · transiciones · zooms (por FONDO) · color · sonido · a qué se ancla cada decisión. Otro video = otro estilo; nunca se mezclan dos videos en un estilo. Video ya coleccionado → se actualiza su archivo, no se duplica.",
+ "skills": ["analizar-anuncio"],
+ "skill_texto": "(25-10) Cada video analizado se guarda TAMBIÉN como su ESTILO: `Downloads/ESTILOS/<video>.md` (formato de ESTILOS/H62-HOOK2.md, valores concretos + [SUPOSICIÓN]) y una línea en `Downloads/ESTILOS/_INDICE.md`. Un video = un estilo.",
+ "recordatorio": "25-10: todo video analizado → su ESTILO en Downloads/ESTILOS/<video>.md + línea en _INDICE.md (un video = un estilo; formato ESTILOS/H62-HOOK2.md)."
+}

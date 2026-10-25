@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 """Preparación MECÁNICA (0 tokens) de las 16 referencias de edición (23-10).
-    python prep_refs.py <OUT> [v01,v02] [copy,cuts,frames,eventos,whisper] [--paso N]
+    python prep_refs.py <OUT> [v01,v02] [copy,cuts,frames,eventos,zoomfondo,whisper] [--paso N]
 Por video: cuts.json (escena ffmpeg) · ocr.json (RapidOCR) · pose.json (YOLO pose, persona principal, 3 por s)
 · zoom.json (escala ORB entre cuadros analizados seguidos) · eventos.json (INSERTS / pip / carteles: `eventos_video.py`)
+· zoom_fondo.json (25-10: zoom por plano medido en el FONDO sin persona ni textos; cabeza de respaldo — manda sobre zoom.json)
 · sheets/sNN.jpg (1 cuadro/s, 6x2, con tiempo) · words.json · _tiempos.json (segundos por parte).
 24-10 (Leandro): textos en pantalla (OCR) y zoom (ORB) CADA 2 CUADROS del video (`PASO`); la cabeza (YOLO) sigue a 3 por s.
 `--paso 10` = como el 23-10 (3 por s a 30 fps), para comparar. Sólo para el análisis de RECURSOS DE EDICIÓN.
@@ -21,7 +22,7 @@ if "--paso" in ARGS:
     _i = ARGS.index("--paso"); PASO = max(1, int(ARGS[_i + 1])); del ARGS[_i:_i + 2]
 OUT = ARGS[0]
 ONLY = ARGS[1].split(",") if len(ARGS) > 1 and ARGS[1] else None
-STEPS = ARGS[2].split(",") if len(ARGS) > 2 else ["copy", "cuts", "frames", "eventos", "whisper"]
+STEPS = ARGS[2].split(",") if len(ARGS) > 2 else ["copy", "cuts", "frames", "eventos", "zoomfondo", "whisper"]
 
 VIDS = [
     ("v01", "La estructura de una marca que factura 142", "es"),
@@ -216,6 +217,160 @@ def step_eventos(vid, src, d):
     log(vid, "eventos", round(time.time() - t0), "s ·", ult[-1][:220] if ult else f"rc {r.returncode}")
 
 
+FONDO_MIN = 50     # puntos del fondo (inliers medianos) para creerle; menos -> la cabeza (distancia entre ojos) de respaldo
+
+
+def _eventos_zoom(serie, dt):
+    """cambio ≥ 6 % en ~0,1 s (sigue mientras siga del mismo lado ≥ 2 % por paso) -> SECO (≤ 0,2 s) / rápido."""
+    if len(serie) < 4:
+        return []
+    v = [st_median([x[1] for x in serie[max(0, k - 2):k + 3]]) for k in range(len(serie))]   # mediana de 5: saca el ruido
+    n = max(1, round(0.1 / dt))
+    ev, k = [], 0
+    while k + n < len(v):
+        r = v[k + n] / v[k]
+        if abs(r - 1) >= 0.06:
+            j = k + n
+            while j + 1 < len(v) and abs(v[j + 1] / v[j] - 1) >= 0.02 and (v[j + 1] / v[j] - 1) * (r - 1) > 0:
+                j += 1
+            ev.append({"t": serie[k][0], "hasta": serie[j][0], "escala": round(v[j] / v[k], 3),
+                       "tipo": "SECO" if serie[j][0] - serie[k][0] <= 0.2 else "rápido"})
+            k = j
+        else:
+            k += 1
+    return ev
+
+
+def st_median(x):
+    return float(np.median(x))
+
+
+def _iou(a, b):
+    ix = max(0, min(a[2], b[2]) - max(a[0], b[0])); iy = max(0, min(a[3], b[3]) - max(a[1], b[1]))
+    u = (a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - ix * iy
+    return ix * iy / u if u > 0 else 0.0
+
+
+def step_zoomfondo(vid, src, d, info):
+    """25-10 (Leandro: «por la cabeza, aunque preferiría el fondo»): ZOOM por plano medido en el FONDO = puntos ORB del cuadro
+    SIN la persona (caja YOLO +8 %) y SIN los textos (cajas OCR +20 px), contra el 1.er cuadro del plano (se re-ancla si se
+    pierden puntos), cada PASO cuadros. En H62-HOOK2 la cabeza mintió en «BRONCA» y el ORB de cuadro entero lo dejó en 1,00.
+    Si el fondo tiene < FONDO_MIN puntos (pantalla lisa, croma, persona que llena el cuadro) va la CABEZA de respaldo.
+    -> zoom_fondo.json: por plano {t0, t1, metodo fondo|cabeza|—, puntos, neto, min, max, eventos, serie}."""
+    import bisect
+    out = os.path.join(d, "zoom_fondo.json")
+    if os.path.exists(out):
+        return
+    from ultralytics import YOLO
+    yolo = YOLO(os.path.join(REPO, "yolov8n-pose.pt"))
+    orb = cv2.ORB_create(3000)
+    bf = cv2.BFMatcher(cv2.NORM_HAMMING, crossCheck=True)
+    ocr = json.load(open(os.path.join(d, "ocr.json"), encoding="utf-8"))
+    ot = [o[0] for o in ocr]
+    W, H, fps_v = info["w"], info["h"], info["fps"]
+    cortes = [c[0] for c in json.load(open(os.path.join(d, "cuts.json"))) if c[1] >= 0.35]   # = HARD de build_timeline
+    bordes = [0.0] + cortes + [info["dur"]]
+    dt = PASO / fps_v
+    proc = subprocess.Popen(["ffmpeg", "-v", "error", "-i", src, "-f", "rawvideo", "-pix_fmt", "bgr24", "-"],
+                            stdout=subprocess.PIPE)
+    planos = [{"t0": round(a, 3), "t1": round(b, 3), "fondo": [], "cabeza": [], "puntos": []}
+              for a, b in zip(bordes[:-1], bordes[1:])]
+    p, ref, i = 0, None, 0
+    while True:
+        buf = proc.stdout.read(W * H * 3)
+        if len(buf) < W * H * 3:
+            break
+        t = i / fps_v
+        i += 1
+        while p < len(planos) and t >= planos[p]["t1"] - 0.03:
+            p += 1; ref = None
+        if p >= len(planos):
+            continue
+        pl = planos[p]
+        if t < pl["t0"] + 0.05 or (i - 1 - round((pl["t0"] + 0.05) * fps_v)) % PASO:
+            continue
+        fr = np.frombuffer(buf, np.uint8).reshape(H, W, 3)
+        m = np.full((H, W), 255, np.uint8)
+        r = yolo(fr, verbose=False, device="cpu", imgsz=640)[0]
+        ojos, hombros, mejor = None, None, None
+        if r.boxes is not None and len(r.boxes):
+            bx = r.boxes.xyxy.cpu().numpy(); cf = r.boxes.conf.cpu().numpy()
+            kp = r.keypoints.xy.cpu().numpy() if r.keypoints is not None else None
+            kc = r.keypoints.conf.cpu().numpy() if (r.keypoints is not None and r.keypoints.conf is not None) else None
+            cand = []
+            for q, ((x0, y0, x1, y1), c) in enumerate(zip(bx, cf)):
+                if c > 0.3:
+                    ex, ey = (x1 - x0) * 0.08, (y1 - y0) * 0.08
+                    m[int(max(0, y0 - ey)):int(min(H, y1 + ey)), int(max(0, x0 - ex)):int(min(W, x1 + ex))] = 0
+                    # conf ≥ 0,7: con 0,59-0,63 los ojos bailan ±13 % (H62 12,50) y salía un zoom SECO falso
+                    if c >= 0.7 and kp is not None and kc is not None and kc[q][1] > 0.5 and kc[q][2] > 0.5:
+                        o_ = float(np.hypot(*(kp[q][1] - kp[q][2])))
+                        if o_ < 0.5 * (x1 - x0):       # ojos más separados que media caja = puntos basura (H62 37,37: 871 px)
+                            cand.append((q, o_, (x0, y0, x1, y1)))
+            # la MISMA persona en todo el plano (con 2 personas la más grande se alterna y la cabeza «salta», H62 12,40)
+            if cand:
+                mejor = max(cand, key=lambda c_: _iou(c_[2], pl.get("caja")) if pl.get("caja") is not None
+                            else (c_[2][2] - c_[2][0]) * (c_[2][3] - c_[2][1]))
+                if pl.get("caja") is not None and _iou(mejor[2], pl["caja"]) < 0.3:
+                    mejor = None
+            if mejor:
+                q, ojos, pl["caja"] = mejor
+                hombros = float(np.hypot(*(kp[q][5] - kp[q][6]))) if kc[q][5] > 0.5 and kc[q][6] > 0.5 else None
+        k = min(bisect.bisect_left(ot, t), len(ot) - 1)
+        for j in (k - 1, k, k + 1):
+            if 0 <= j < len(ocr):
+                for x0, y0, x1, y1, *_ in ocr[j][1]:
+                    m[max(0, int(y0) - 20):int(y1) + 20, max(0, int(x0) - 20):int(x1) + 20] = 0
+        if ojos:
+            pl["cabeza"].append((round(t, 3), ojos, hombros))
+        kpo, de = orb.detectAndCompute(cv2.cvtColor(fr, cv2.COLOR_BGR2GRAY), m)
+        if ref is None:
+            if de is not None and len(kpo) > 20:
+                ref = (kpo, de, 1.0)
+                pl["fondo"].append((round(t, 3), 1.0)); pl["puntos"].append(len(kpo))
+            continue
+        s_, inl = None, 0
+        if de is not None and len(kpo) > 20:
+            ms = bf.match(ref[1], de)
+            if len(ms) >= 12:
+                p0 = np.float32([ref[0][x.queryIdx].pt for x in ms]); p1 = np.float32([kpo[x.trainIdx].pt for x in ms])
+                M, il = cv2.estimateAffinePartial2D(p0, p1, method=cv2.RANSAC, ransacReprojThreshold=3)
+                if M is not None and il.sum() >= 10:
+                    s_, inl = ref[2] * float(np.hypot(M[0, 0], M[1, 0])), int(il.sum())
+        pl["puntos"].append(inl)
+        if s_ is not None:
+            pl["fondo"].append((round(t, 3), round(s_, 4)))
+            if inl < 40:                 # se van perdiendo puntos (zoom grande / paneo): se re-ancla en este cuadro
+                ref = (kpo, de, s_)
+    proc.wait()
+    res = []
+    for pl in planos:
+        pts = int(np.median(pl["puntos"])) if pl["puntos"] else 0
+        if pts >= FONDO_MIN and len(pl["fondo"]) >= 4:
+            met, serie = "fondo", pl["fondo"]
+        elif len(pl["cabeza"]) >= 6:
+            b0 = st_median([x[1] for x in pl["cabeza"][:4]])
+            met, serie = "cabeza", [(t, round(v / b0, 4)) for t, v, _ in pl["cabeza"]]
+        else:
+            res.append({"t0": pl["t0"], "t1": pl["t1"], "metodo": "—", "puntos": pts}); continue
+        v = [x[1] for x in serie]
+        ev, mueve = _eventos_zoom(serie, dt), []
+        if met == "cabeza":
+            # un zoom agranda IGUAL cabeza y hombros; si la cabeza crece y los hombros no (se inclina) o es la persona del
+            # b-roll que se acerca/aleja, no es zoom (H62-HOOK2: «bronca» +14 % cabeza, +4,7 % hombros; 12,40 · 37,27 = b-roll)
+            hs = {t: h for t, _, h in pl["cabeza"] if h}
+            for e in list(ev):
+                h0 = [hs[t] for t in hs if abs(t - e["t"]) <= 0.07]; h1 = [hs[t] for t in hs if abs(t - e["hasta"]) <= 0.07]
+                rh = st_median(h1) / st_median(h0) if h0 and h1 else None
+                if rh is None or abs(rh - 1) < 0.5 * abs(e["escala"] - 1):
+                    e["hombros"] = round(rh, 3) if rh else None
+                    ev.remove(e); mueve.append(e)
+        res.append({"t0": pl["t0"], "t1": pl["t1"], "metodo": met, "puntos": pts, "neto": round(v[-1] / v[0], 3),
+                    "min": round(min(v) / v[0], 3), "max": round(max(v) / v[0], 3),
+                    "eventos": ev, "se_mueve": mueve, "serie": serie})
+    json.dump({"paso": PASO, "fondo_min": FONDO_MIN, "planos": res}, open(out, "w"), indent=0)
+
+
 def step_whisper(todo):
     sys.path.insert(0, REPO)
     os.chdir(REPO)
@@ -258,6 +413,10 @@ def main():
             log(vid, "frames", round(time.time() - t0), "s", f"(paso {PASO})")
         if "eventos" in STEPS:
             step_eventos(vid, src, d)
+        if "zoomfondo" in STEPS:
+            t0 = time.time()
+            step_zoomfondo(vid, src, d, info)
+            log(vid, "zoomfondo", round(time.time() - t0), "s", f"(paso {PASO})")
     if "whisper" in STEPS:
         step_whisper(todo)
     log("FIN")
