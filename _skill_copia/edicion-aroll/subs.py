@@ -804,6 +804,7 @@ SSTYLE=cfg("shadow_style","silueta")   # "silueta" (ESTÁNDAR) | "nube"=C | "med
 # Por eso TODAS las capas usan bord chico = 4 (igual que el Outline del texto) para que aniden alineadas;
 # la "nube" se logra apilando capas negras opacas con distinto blur (blur NO desplaza).
 TEXT_BORD=SBORD                                                                # contorno del texto (Style Outline)
+SH_DX=SH_DY=0.0     # (25-10) corrimiento de las capas de sombra (sólo la nube de la ref lo usa)
 if SSTYLE in (None,"off","none") or SBLUR==0: SHADOW_LAYERS=[]
 elif SSTYLE=="silueta":
     # v4 (2026-08-12, MEDIDA — las 3 anteriores fueron a ojo y las 3 se rebotaron).
@@ -837,6 +838,17 @@ elif SSTYLE=="preset":
     # bord/blur = round(6·f), opacidad = f — la MISMA fórmula que presets_texto.sombra().
     SHADOW_LAYERS=[(6,6,"00")]
     TEXT_BORD=0
+elif SSTYLE=="nube":
+    # (25-10, Leandro) NUBE = la de la REFERENCIA (analisis/sombreado-nube-2026-10-25; calibrada con scripts/analisis/calibrar_nube_ass.py):
+    # 2 capas negras, texto SIN contorno, todo en fracciones de H (alto d..g de la letra) y corrida abajo-derecha (SH_DX/SH_DY vía \pos en
+    # las capas de sombra): ancha (dilat. 0,145 H · blur 0,105 H · opaca 0,72) + angosta (0,030 · 0,040 · 0,42) → pico 0,84-0,86, alcance
+    # 0,35 H, dif. media ≤ 0,008 / máx ≤ 0,03 de alfa contra la ref (Montserrat; el \blur de libass no es un gauss exacto).
+    # Copia previa del motor: _backup-motor/2026-10-25-nube-ref/subs.py. (La C vieja era blur 26/55/95, pico ~1,0, alcance 0,6 H.)
+    try:    _hb=ImageFont.truetype(_MF,1000).getbbox("dg"); _HK=(_hb[3]-_hb[1])/1000.0
+    except Exception: _HK=0.96
+    _HEF=_HK*_RB*GFS                                   # H en px de pantalla (libass dibuja la letra _RB veces el tamaño PIL)
+    SHADOW_LAYERS=[(round(.145*_HEF,1),round(.105*_HEF,1),"%02X"%round(255*(1-.72))),(round(.030*_HEF,1),round(.040*_HEF,1),"%02X"%round(255*(1-.42)))]
+    TEXT_BORD=0; SH_DX=round(.047*_HEF,1); SH_DY=round(.046*_HEF,1)
 elif SSTYLE=="suave": SHADOW_LAYERS=[(4,45,"00")]                              # A: una capa suave
 elif SSTYLE=="media": SHADOW_LAYERS=[(4,34,"00"),(4,75,"40")]                 # B: nucleo opaco + halo ANCHO traslucido (a40)
 else:                 SHADOW_LAYERS=[(4,26,"00"),(4,55,"00"),(4,95,"10")]     # C (nube): nucleo + medio + halo ancho, apilados opacos
@@ -1001,13 +1013,30 @@ def _ent(t,dmax_ms):
     if not z or z[0] not in ("sube","baja","pop","derecha","izquierda"): return None   # V11a: + lados · V21: + «baja» (entra bajando desde arriba)
     ms=z[1] or (_ENT_G or {}).get("ms") or (90 if z[0]=="pop" else 150)   # V11: Pop = 90 ms por defecto (default del MOTOR, no sólo de la página)
     return (z[0],max(30,min(int(ms),int(dmax_ms))))
+POP_PCT=94; POP_T0=32; POP_T1=33   # (25-10) POP de la ref: 94 % → 100 % en 1 cuadro (33 ms a 30 fps)
+def _shp(pt):
+    """(25-10) corre las capas de SOMBRA (SH_DX, SH_DY) respecto de la letra: \\pos y \\move. Sin corrimiento (todos los estilos menos la nube de la ref): idéntico."""
+    if not (SH_DX or SH_DY): return pt
+    import re as _rs
+    pt=_rs.sub(r"\\pos\((-?[\d.]+),(-?[\d.]+)\)",lambda m:f"\\pos({float(m.group(1))+SH_DX:.1f},{float(m.group(2))+SH_DY:.1f})",pt)
+    return _rs.sub(r"\\move\((-?[\d.]+),(-?[\d.]+),(-?[\d.]+),(-?[\d.]+)",
+                   lambda m:f"\\move({float(m.group(1))+SH_DX:.1f},{float(m.group(2))+SH_DY:.1f},{float(m.group(3))+SH_DX:.1f},{float(m.group(4))+SH_DY:.1f}",pt)
 def _con_ent(pt,ent):
     """`pt` (postag) + los tags de la entrada `ent`."""
     if not ent: return pt
     k,ms=ent
-    if k=="pop": return pt+f"\\fscx65\\fscy65\\t(0,{ms},0.5,\\fscx100\\fscy100)"
     import re as _r2
     m=_r2.search(r"\\pos\((-?\d+),(-?\d+)\)",pt)
+    if k=="pop":
+        # (25-10, Leandro) POP = el de la REFERENCIA: la palabra ENTERA (letra + sombra, mismas tags en todas las capas) aparece al 94 % UN cuadro y al
+        # siguiente al 100 %, desde su centro, SIN fundido ni rebote. En CUADROS (no ms): a 30 fps = 33 ms → el salto va en t=32-33 ms (el 1.er
+        # cuadro del evento cae en [0,33) → 94 %, el 2.º ya ≥ 33 → 100 %). \an2 escala desde la base: se compensa subiendo el \pos 3 % del alto
+        # de la celda durante ese cuadro (el centro de la letra no se mueve, ref ±0,6 px). Antes: 65 % → 100 % en `ms`.
+        tg=f"\\fscx{POP_PCT}\\fscy{POP_PCT}\\t({POP_T0},{POP_T1},\\fscx100\\fscy100)"
+        if m:
+            x,y=int(m.group(1)),int(m.group(2)); d=int(round((100-POP_PCT)/200.0*1.2*GFS))
+            return pt.replace(m.group(0),f"\\move({x},{y-d},{x},{y},{POP_T0},{POP_T1})")+tg
+        return pt+tg
     if not m: return pt          # (22-10 noche, T4) sin \pos no hay movimiento posible: seco, nunca \fad
     x,y=int(m.group(1)),int(m.group(2))
     if k in ("derecha","izquierda"):   # V11a: entra deslizándose desde ese lado (160 px); T4: SIN \fad
@@ -1103,7 +1132,7 @@ for ci,c in enumerate(chunks):
         for k_,(w_,ws_) in enumerate(dw))) if REVELA and not KAR else None
     for _b,_bl,_al in SHADOW_LAYERS:   # capas de sombra nube (negro difuso, de atras hacia el nucleo)
         _txt=_rev(_al,lambda k_,w_: _psh(_dj[k_],w_)) if _rev else fulls
-        lines.append(f"Dialogue: 0,{cs(st)},{cs(en)},Sub,,0,0,,{{{sz}{PTE}\\bord{_b}\\shad0\\blur{_bl}\\1c&H000000&\\3c&H000000&\\1a&H{_al}&\\3a&H{_al}&}}{_txt}")
+        lines.append(f"Dialogue: 0,{cs(st)},{cs(en)},Sub,,0,0,,{{{sz}{_shp(PTE)}\\bord{_b}\\shad0\\blur{_bl}\\1c&H000000&\\3c&H000000&\\1a&H{_al}&\\3a&H{_al}&}}{_txt}")
     if KAR:   # layer 1 = crisp text, active word soft yellow, one event per word
         for m,(wm,wsm) in enumerate(dw):
             ws=wsm if m>0 else st
@@ -1160,7 +1189,7 @@ if _RX:
         _ptx=_con_ent(_pt,_ent(_t0,(_t1-_t0)*1000))
         _n0=len(lines)
         for _b,_bl,_al in SHADOW_LAYERS:
-            lines.append(f"Dialogue: 0,{cs(_t0)},{cs(_t1)},Sub,renglon_extra,0,0,,{{{_szx}{_ptx}\\bord{_b}\\shad0\\blur{_bl}\\1c&H000000&\\3c&H000000&\\1a&H{_al}&\\3a&H{_al}&}}{_txt}")
+            lines.append(f"Dialogue: 0,{cs(_t0)},{cs(_t1)},Sub,renglon_extra,0,0,,{{{_szx}{_shp(_ptx)}\\bord{_b}\\shad0\\blur{_bl}\\1c&H000000&\\3c&H000000&\\1a&H{_al}&\\3a&H{_al}&}}{_txt}")
         lines.append(f"Dialogue: 1,{cs(_t0)},{cs(_t1)},Sub,renglon_extra,0,0,,{{{_szx}{_ptx}{TB}\\shad0}}{_txt}")
         if _SAL_G or _SAL_Z: _sal_chunk(_n0,_t0,_t1,_pt,_ptx)
         print(f"  renglón extra ({_lado}, {_t0:.2f}-{_t1:.2f} s): «{_txt}» fs{_fx}")

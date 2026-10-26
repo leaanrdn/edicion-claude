@@ -154,26 +154,32 @@ def _fuente(fs, peso="Bold", estilo=None):
 
 NUBE = False            # (17-10) `--sombra nube` (estilo sombra): halo negro difuso en 4 capas; agranda el lienzo (NUBE_MARGEN px por lado)
 NUBE_MARGEN = 0
-NUBE_CAPAS = ((0.025, 0.02, 2.6), (0.06, 0.035, 2.6), (0.14, 0.05, 2.2), (0.30, 0.04, 1.8))   # (radio, dy, ganancia) × fs
-NUBE_OPACIDAD = 0.92
+# (25-10, Leandro) NUBE = la de la REFERENCIA (analisis/sombreado-nube-2026-10-25, receta (e)): alfa = A × gauss(σ)(máscara DILATADA r, corrida
+# (dx, dy)), negro puro, SIN contorno. Todo en fracciones de fs. 2 capas (ancha + angosta, 1-(1-a)(1-b)) para llegar al pico 0,84-0,855.
+# Sustituye las 4 capas viejas (pico 0,996, alcance 0,62 fs; la ref llega a 0,34 H). Copia previa: _backup-motor/2026-10-25-nube-ref/.
+NUBE_REF = ((0.150, 0.105, 0.74), (0.027, 0.040, 0.45))   # (dilatación, σ, A) × fs
+NUBE_DX, NUBE_DY = 0.047, 0.046                           # offset abajo-derecha × fs
+NUBE_MARGEN_FS = 0.65
 
 
 def _nube(im, fs):
-    """Nube (17-10): las 4 capas de `rg_capa` sobre el alfa del cartel, en un lienzo agrandado M px por lado (la letra no se mueve:
+    """Nube de la referencia (25-10) sobre el alfa del cartel, en un lienzo agrandado M px por lado (la letra no se mueve:
     el overlay compensa x/y). Devuelve la imagen agrandada."""
     global NUBE_MARGEN
     import numpy as np
-    from PIL import ImageFilter
-    m = round(fs * 0.8)
+    from scipy.ndimage import distance_transform_edt, gaussian_filter, shift as _shift
+    m = round(fs * NUBE_MARGEN_FS)
     NUBE_MARGEN = m
     big = Image.new("RGBA", (im.size[0] + 2 * m, im.size[1] + 2 * m), (0, 0, 0, 0))
     big.paste(im, (m, m))
-    Mk = big.split()[3]
-    sh = np.zeros((big.size[1], big.size[0]), np.float32)
-    for r, dy, g in NUBE_CAPAS:
-        o = Mk.transform(big.size, Image.AFFINE, (1, 0, 0, 0, 1, -dy * fs)).filter(ImageFilter.GaussianBlur(r * fs))
-        a = np.clip(np.asarray(o, np.float32) / 255 * g, 0, 1)
-        sh = 1 - (1 - sh) * (1 - a * NUBE_OPACIDAD)
+    al = np.asarray(big.split()[3], np.float32) / 255.0
+    dist = distance_transform_edt(al < 0.5)           # distancia euclídea al glifo (disco, sin esquinas)
+    sh = np.zeros_like(al)
+    for dil, sig, A in NUBE_REF:
+        mk = np.clip(dil * fs + 0.5 - dist, 0, 1)
+        mk = _shift(mk, (NUBE_DY * fs, NUBE_DX * fs), order=1, mode="constant")
+        a = np.clip(gaussian_filter(mk, sig * fs) * A, 0, 1)
+        sh = 1 - (1 - sh) * (1 - a)
     sh = np.clip(sh * SOMBRA_GANANCIA, 0, 1)     # 23-10: `--sombra-ganancia` < 1 = nube menos negra (opción D)
     lay = Image.new("RGBA", big.size, (0, 0, 0, 0))
     lay.putalpha(Image.fromarray(np.clip(sh * 255, 0, 255).astype(np.uint8)))
@@ -740,6 +746,8 @@ def planear_fases(texto, estilo, fs, max_w, max_reng=RENG_FASE):
 # ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════
 STAG_MS = 120                      # desfase entre renglones
 ANIM_FPS = 30
+POP_NUBE = False                   # (25-10) `--entrada pop` con `--sombra nube` (POP de la referencia, ver `_anim_nube`)
+POP_ESCALA = 0.94                  # escala del 1.er cuadro; el siguiente va a 1,00 (sin rebote ni fundido)
 DIRS_ANIM = ("sube", "baja", "derecha", "izquierda")
 MODO_ANIM = "recorte"              # `--entrada-modo` (recorte | solo)
 ESTILO_ANIM = None                 # estilo del cartel actual (para separar la caja de la letra)
@@ -755,6 +763,8 @@ def _norm_anim(valor, que):
         d = "sube" if que == "entrada" else None
         print(f"   ⚠ --{que} fundido ELIMINADO (22-10 T4: nada de fundido de alfa): se usa el default «{d or 'corte (seco)'}»")
         return d
+    if valor == "pop" and que == "entrada" and POP_NUBE:
+        return "pop"
     return valor if valor in DIRS_ANIM else None
 
 
@@ -943,6 +953,8 @@ def _anim_nube(png, ent, ms_in, sal, ms_out, dur_ventana, tag):
     din = max(0.03, min(1.5, float(ms_in) / 1000.0))
     dout = max(0.03, min(1.5, float(ms_out) / 1000.0))
     Te = din if ent else 0.0
+    if ent == "pop":                   # (25-10) POP de la ref: UN cuadro a 94 %, el siguiente a 100 % (en cuadros, no en ms)
+        din = Te = 1.0 / ANIM_FPS
     Tx = dout if (sal and dur_ventana) else 0.0
     if dur_ventana is not None and Te + Tx > dur_ventana:
         k = dur_ventana / (Te + Tx)
@@ -953,7 +965,10 @@ def _anim_nube(png, ent, ms_in, sal, ms_out, dur_ventana, tag):
     def cuadro(tau):
         dx = dy = 0.0
         al = 1.0
-        if ent:
+        esc = 1.0
+        if ent == "pop":
+            esc = POP_ESCALA if tau < din - 1e-9 else 1.0
+        elif ent:
             p = eo(tau / din)
             vx, vy = vec[ent]
             dx += vx * L * (1 - p)
@@ -967,8 +982,13 @@ def _anim_nube(png, ent, ms_in, sal, ms_out, dur_ventana, tag):
             dy -= vy * L * p
         lienzo = Image.new("RGBA", (w + 2 * padx, h + 2 * pady), (0, 0, 0, 0))
         src = im
+        if esc < 0.999:                # PNG ENTERO (letra + nube) escalado desde su centro
+            nw, nh = round(w * esc), round(h * esc)
+            src = im.resize((nw, nh), Image.LANCZOS)
+            dx += (w - nw) / 2.0
+            dy += (h - nh) / 2.0
         if al < 0.999:
-            src = im.copy()
+            src = src.copy()
             src.putalpha(src.getchannel("A").point(lambda v: int(round(v * al))))
         lienzo.paste(src, (padx + int(round(dx)), pady + int(round(dy))), src)
         return lienzo
@@ -1527,8 +1547,10 @@ if __name__ == "__main__":
         if RENGLON_CLAVE:
             sys.exit("!! --clave no aplica a --estilo renglon (cuadro-exacto, un solo renglón por capa)")
         sys.exit(main_renglon(a))
-    if a.entrada == "pop":
-        sys.exit("--entrada pop sólo vale con --estilo renglon (cuadro-exacto)")
+    if a.entrada == "pop" and a.sombra == "nube" and a.estilo == "sombra":
+        POP_NUBE = True          # (25-10) POP de la ref: PNG entero (letra+nube) a 94 % un cuadro, luego 100 %
+    elif a.entrada == "pop":
+        sys.exit("--entrada pop sólo vale con --estilo renglon (cuadro-exacto) o con --estilo sombra --sombra nube")
     if a.out is None:
         a.out = str(Path(a.out_video or "con_cartel.mp4").with_suffix(".png")) if a.video else "cartel.png"
     estandar = a.fs is None and not a.ancho_pct
