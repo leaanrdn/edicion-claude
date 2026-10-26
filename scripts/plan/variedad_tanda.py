@@ -256,8 +256,9 @@ def leer_plan(texto):
     for m in re.finditer(r"VARIEDAD DECLARADA\s*:\s*([^\n—–\-]+?)\s*[—–\-]+\s*([^\n]+)", texto, re.I):
         for dim in re.split(r"[,/+]", m.group(1)):
             d = nospace(dim)
-            d = {"formato": "formato_arranque", "arranque": "formato_arranque", "tamano": "tamano", "tamaño": "tamano",
-                 "estilosub": "estilo_sub"}.get(d, d)
+            # el nombre que imprime el gate (formato_arranque, arranque_aroll…) también vale: nospace le saca el «_»
+            d = {**{nospace(k): k for k in DIMS}, "formato": "formato_arranque", "arranque": "formato_arranque",
+                 "tamano": "tamano", "tamaño": "tamano", "estilosub": "estilo_sub"}.get(d, d)
             if d:
                 decl[d] = m.group(2).strip()
     cuerpo = None

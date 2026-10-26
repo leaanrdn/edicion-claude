@@ -31,10 +31,10 @@ EDIC = Path(__file__).resolve().parents[2]
 DL = EDIC.parent
 
 REGLAS = """- **Costura:** cabeza JUSTO antes de la 1ª palabra (nunca la muerde); hueco fin audible→ataque: punto y aparte **0,185 s ±0,03** · coma/seguido **0,080 s ±0,03**. Silencios SIEMPRE recortados. Nunca freeze (sin material → cuadros del crudo + luz tapando).
-- **Subtítulo:** jamás sobre cabeza ni cuello del que HABLA (pegado a cabeza+cuello del lado con más aire, casi siempre abajo; SIN zona segura, el borde es y=1920; sin cara medida = ROJO, no hay altura por defecto; sobre b-roll FULLSCREEN = la altura del plano anterior; PIP → centrado); sobre una persona de B-ROLL no importa. ⛔ Estilo = SIEMPRE el ESTÁNDAR de la casa, también en RÉPLICA (montserrat2 con b-roll abundante · kbold/karaoke con ≤4 b-rolls · karaoke sin b-roll), NO el de la referencia (Leandro 03-10 noche; pisa el 02-10). Par a par contra el guión: casi-homófono → gana el GUIÓN (`fix`/`fix_seq` del job).
+- **Subtítulo:** jamás sobre cabeza ni cuello del que HABLA (pegado a cabeza+cuello del lado con más aire, casi siempre abajo; SIN zona segura, el borde es y=1920; sin cara medida = ROJO, no hay altura por defecto; sobre b-roll FULLSCREEN = la altura del plano anterior; PIP → centrado); sobre una persona de B-ROLL no importa. ⛔ Estilo SIN estándar (20-10): VARÍA por video = el del `_PLAN-EDICION.md` de la tanda (tipografía + UNA animación según el modo: 2 renglones → REVELA/REVELA SECO · 1 renglón → karaoke/k-bold/REVELA/REVELA SECO · palabra por encuadre → POP/SECO; tamaño GRANDE/CHICO); FOUNDER sin karaoke ni k-bold; colores = paleta Mentra. Par a par contra el guión: casi-homófono → gana el GUIÓN (`fix`/`fix_seq` del job).
 - **Cartel del hook:** texto del cliente VERBATIM si el guión lo trae (si no, ≤5 palabras con el ángulo); desde 0 s, UNA posición, centrado en X, SIN zona segura (22-10: bordes y=0 / y=1920), renglón más largo al 75 % del ancho (≤15 car. en MAYÚSCULA / ≤22 en oración, ≤3 renglones), lado con MÁS aire (centro del hueco); no tapa cabeza/cuello de NINGUNA persona ni subs ni inserts → medir con `capa_vs_persona.py` (margen **≥30 px**).
 - **Inserts/placas:** nunca tapan cabeza ni cuello (≥30 px, `capa_vs_persona.py`); insert flotante arriba de la cabeza y centrado salvo que la referencia lo ubique en otro lado; si en la referencia es VIDEO → video (nunca foto congelada); lo del competidor (Tinicalm: parche/caja/bolsa) no va.
-- **B-roll:** a pantalla completa `cover`, mudo, sin placa ni borde; cuenta lo que la voz nombra; ≤3 s si es b-roll puro; pocos b-rolls → más ruedo; la pipeta nunca entra a la boca en UGC (corte al 3D sublingual).
+- **B-roll:** a pantalla completa `cover`, mudo, sin placa ni borde; cuenta lo que la voz nombra; promedio ~1,9 s, tope 2,2 s por clip (≤2,0 s persona caminando; gate `broll_vs_reglas`); ≤3 seguidos y ≤5 s sin la persona; pocos b-rolls → más ruedo; la pipeta nunca entra a la boca en UGC (corte al 3D sublingual).
 - **Transiciones:** NUNCA luz (20-10) salvo salto de plano dentro de la voz (la pone el motor sola), hook→cuerpo compartido y réplica con luz en su ref; whip donde ya se usa; nunca dos luces a <2 s; el sonido de apertura jamás se quita. ⛔ **Si la pieza es RÉPLICA (línea `REFERENCIA:` arriba): los cortes se hacen como los hace la referencia** — medir sus cortes (`reglas/TRANSICIONES-RITMO-SONIDO.md` § Réplica) y, si son secos, `fx --every 0 --solo-apertura` con cada unión de tomas TAPADA por un b-roll; el largo de cada b-roll también sale de la referencia, no del techo de 3 s.
 - **Música:** una de `MUSIC/monton/` por video, sin repetir en la tanda (`elegir_musica.py`); voz −14 LUFS, música −32.
 - **Frames:** NO se miran; todo se verifica en texto (gates). JAMÁS pdf viewer.
@@ -135,20 +135,11 @@ def decisiones_auto(T, P, tdir, cr, ecfg):
             L.append(f"- ⛔ estructura de la ref no se pudo medir ({type(ex).__name__}: {ex})")
     else:
         L.append("- Sin referencia (`winner`) en el spec: cortes SECOS (20-10: nunca luz; default `fx` `--every 0 --solo-apertura`, la luz sólo en saltos de plano dentro de la voz)")
-    # 4) subtítulo por regla
-    try:
-        import prellenar_edicion as pe
-        sj, todos = pe.spec_de(T)
-        vo = pe.es_vo(tdir, P, cr or {})
-        nb, fuente = pe.n_broll(tdir, P, n, todos)
-        regla = ("`montserrat2`", "VO sobre b-roll" if vo else f"{nb} b-rolls ({fuente})") if (vo or nb > 4) else \
-                (("kbold `\"estilo\": \"5\"` + `\"karaoke_caja\"` (naranja·azul·amarillo·rosa·verde, alternar)", f"{nb} b-rolls ≤ 4")
-                 if nb else ("karaoke `\"estilo\": \"2\"`/`\"1\"` + `\"karaoke\": true` (alternar)", "sin b-roll"))
-        est = e.get("estilo", d.get("estilo"))
-        L.append(f"- **Subtítulo (regla de la casa, también en réplica):** {regla[0]} — {regla[1]}"
-                 + (f" · `_edicion.json` dice `{est}`" if est else "") + "; sin tapar cabeza ni cuello del que habla")
-    except Exception as ex:  # noqa: BLE001
-        L.append(f"- Subtítulo: — no se pudo derivar ({type(ex).__name__}: {ex})")
+    # 4) subtítulo: sin estándar desde 20-10 (la vieja regla montserrat2/kbold/karaoke por cantidad de b-roll quedó derogada)
+    est = e.get("estilo", d.get("estilo"))
+    L.append("- **Subtítulo (sin estándar, 20-10):** el de la fila del `_PLAN-EDICION.md` (letra · modo · animación · tamaño); "
+             "FOUNDER sin karaoke ni k-bold" + (f" · `_edicion.json` dice `{est}`" if est else "")
+             + "; sin tapar cabeza ni cuello del que habla")
     # 5) material: planos sin clip
     try:
         if (tdir / P / "storyboard.json").exists() or (EDIC / "guiones" / Path(T).name / "_raw" / f"c{n}-planos.md").exists():

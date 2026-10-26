@@ -1023,7 +1023,9 @@ def main():
     gate = RAIZ / "scripts" / "verificar" / "alfa_parpadeo.py"
     r = subprocess.run([sys.executable, str(gate), str(src), f"{base}_alfa.mp4", "--desde", str(a.desde)],
                        capture_output=True, text=True, encoding="utf-8")
-    print(r.stdout.strip())
+    print((r.stdout or "").strip())
+    if r.returncode and not (r.stdout or "").strip():   # el gate se cayó (26-10 H49 ad8: sin memoria) → decirlo, no romper
+        print(f"  !! alfa_parpadeo NO corrió (rc={r.returncode}): {(r.stderr or '').strip()[-300:]} → correrlo aparte")
     t_ = _et("gate alfa_parpadeo", t_)
     malos = [] if a.mascara else control_final(f"{base}_alfa.mp4", pw, ph, control)
     t_ = _et("control_final", t_)
