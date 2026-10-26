@@ -926,6 +926,87 @@ def _anim_secuencia(png, ent, ms_in, sal, ms_out, dur_ventana, modo, estilo, tag
     return lst, padx, pady
 
 
+LADO_NUBE_PX = 160                 # (25-10) recorrido de la apertura con nube (receta V11a)
+ENTRADA_OPACIDAD = False           # `--entrada-opacidad` (opt-in): el alfa sube 0->1 durante la entrada
+
+
+def _anim_nube(png, ent, ms_in, sal, ms_out, dur_ventana, tag):
+    """(25-10) Apertura de un cartel con `--sombra nube`: se mueve el PNG ENTERO (letra + nube juntas, sin recorte) LADO_NUBE_PX px,
+    ease-out; con ENTRADA_OPACIDAD el alfa sube 0->1. -> (lista.txt, padx, pady) o None si no hay nada que animar."""
+    if not ent and not sal:
+        return None
+    im = Image.open(png).convert("RGBA")
+    w, h = im.size
+    L = LADO_NUBE_PX
+    padx = L if (ent in ("derecha", "izquierda") or sal in ("derecha", "izquierda")) else 0
+    pady = L if (ent in ("sube", "baja") or sal in ("sube", "baja")) else 0
+    din = max(0.03, min(1.5, float(ms_in) / 1000.0))
+    dout = max(0.03, min(1.5, float(ms_out) / 1000.0))
+    Te = din if ent else 0.0
+    Tx = dout if (sal and dur_ventana) else 0.0
+    if dur_ventana is not None and Te + Tx > dur_ventana:
+        k = dur_ventana / (Te + Tx)
+        din, dout, Te, Tx = din * k, dout * k, Te * k, Tx * k
+    eo = lambda p: 1 - (1 - min(max(p, 0.0), 1.0)) ** 3
+    vec = {"sube": (0, 1), "baja": (0, -1), "derecha": (1, 0), "izquierda": (-1, 0)}
+
+    def cuadro(tau):
+        dx = dy = 0.0
+        al = 1.0
+        if ent:
+            p = eo(tau / din)
+            vx, vy = vec[ent]
+            dx += vx * L * (1 - p)
+            dy += vy * L * (1 - p)
+            if ENTRADA_OPACIDAD:
+                al = p
+        if sal and dur_ventana:
+            p = min(max((tau - (dur_ventana - dout)) / dout, 0.0), 1.0) ** 2
+            vx, vy = vec[sal]
+            dx -= vx * L * p
+            dy -= vy * L * p
+        lienzo = Image.new("RGBA", (w + 2 * padx, h + 2 * pady), (0, 0, 0, 0))
+        src = im
+        if al < 0.999:
+            src = im.copy()
+            src.putalpha(src.getchannel("A").point(lambda v: int(round(v * al))))
+        lienzo.paste(src, (padx + int(round(dx)), pady + int(round(dy))), src)
+        return lienzo
+
+    d_ = Path(png).resolve().parent / "_anim"
+    d_.mkdir(exist_ok=True)
+    pref = d_ / f"{Path(png).stem}_{tag}_nube"
+    fr = 1.0 / ANIM_FPS
+    lineas = []
+    t, k = 0.0, 0
+    while ent and t < Te - 1e-9:
+        f = f"{pref}_e{k:03d}.png"
+        cuadro(t).save(f)
+        lineas.append((f, fr))
+        t += fr
+        k += 1
+    hold = ((dur_ventana - Te - Tx) if dur_ventana is not None else 3600.0)
+    if hold > 1e-6:
+        f = f"{pref}_est.png"
+        cuadro(Te + 1.0 if not sal else Te + 1e-6).save(f)
+        lineas.append((f, max(hold, fr)))
+    if sal and Tx > 0:
+        t = dur_ventana - Tx
+        k = 0
+        while t < dur_ventana - 1e-9:
+            f = f"{pref}_s{k:03d}.png"
+            cuadro(t).save(f)
+            lineas.append((f, fr))
+            t += fr
+            k += 1
+    if not lineas:
+        return None
+    lst = Path(f"{pref}_lista.txt")
+    lst.write_text("".join(f"file '{Path(f).as_posix()}'\nduration {dd:.5f}\n" for f, dd in lineas)
+                   + f"file '{Path(lineas[-1][0]).as_posix()}'\n", encoding="utf-8")
+    return lst, padx, pady
+
+
 def _entrada_overlay(png, desde, hasta, entrada, ms, salida, ms_salida, tag, mg=0, claves=None):
     """-> dict(args_ffmpeg, padx, pady, anim) para una capa de cartel. Sin entrada ni salida: el PNG estático de siempre.
     `claves` = RENGLON_CLAVE (sólo el cartel de una fase: `sobre_video`)."""
@@ -936,8 +1017,13 @@ def _entrada_overlay(png, desde, hasta, entrada, ms, salida, ms_salida, tag, mg=
     if mg:
         if claves:
             sys.exit("!! ROJO --clave: con --sombra nube no hay apertura por renglón (el renglón clave no podría entrar a su tiempo)")
-        print("   ~ --sombra nube: la apertura por renglón no aplica con nube (queda seco)")
-        return {"args": ["-i", str(png)], "padx": 0, "pady": 0, "anim": False}
+        r = _anim_nube(png, ent, ms, sal, ms_salida, (float(hasta) - float(desde or 0.0)) if hasta is not None else None, tag)
+        if not r:
+            sys.exit("!! ROJO --sombra nube: se pidió entrada/salida y no se pudo animar el PNG entero (un pedido de apertura no se descarta en silencio)")
+        lst, padx, pady = r
+        print(f"   apertura con nube (25-10): PNG entero (letra+nube) · entrada {ent or 'seca'} · salida {sal or 'seca'} · "
+              f"{LADO_NUBE_PX} px · {'CON opacidad 0->1 (--entrada-opacidad)' if ENTRADA_OPACIDAD else 'sin fundido'}")
+        return {"args": ["-f", "concat", "-safe", "0", "-i", str(lst)], "padx": padx, "pady": pady, "anim": True}
     dur = (float(hasta) - float(desde or 0.0)) if hasta is not None else None
     r = _anim_secuencia(png, ent, ms, sal, ms_salida, dur, MODO_ANIM, ESTILO_ANIM, tag, retardos=claves)
     if not r:
@@ -1364,6 +1450,8 @@ if __name__ == "__main__":
     ap.add_argument("--entrada-modo", choices=("recorte", "solo"), default="recorte",
                     help="(22-10 T4) cómo se abre cada renglón: recorte (DEFAULT) = se desliza desde detrás de un borde invisible, opaco · "
                          "solo = se mueve entero sin recorte. SIEMPRE por renglón con %d ms de desfase; NUNCA fundido de alfa" % STAG_MS)
+    ap.add_argument("--entrada-opacidad", action="store_true",
+                    help="(25-10, opt-in) la entrada sube tambien el alfa 0->1 (movimiento + opacidad). Hoy solo con --sombra nube (PNG entero, 160 px, ease-out)")
     ap.add_argument("--desfase-ms", type=int, default=STAG_MS, help="(22-10 T4) desfase entre renglón y renglón de la apertura (default 120)")
     ap.add_argument("--split", nargs="?", const=H // 2, type=int, default=None, metavar="Y",
                     help="(22-10 T3) PANTALLA DIVIDIDA: el cartel va al centro de la INTERSECCIÓN de las dos mitades (x=540, y=Y; default %d, el "
@@ -1382,6 +1470,7 @@ if __name__ == "__main__":
         if a.sombra_ganancia == 1.0:
             a.sombra_ganancia = NUBE_SUAVE_GANANCIA
     MODO_ANIM, STAG_MS, ESTILO_ANIM = a.entrada_modo, a.desfase_ms, a.estilo
+    ENTRADA_OPACIDAD = a.entrada_opacidad
     if a.clave:
         _ent0 = _norm_anim(a.entrada, "entrada")
         _d0 = float(a.desde or 0.0)
