@@ -249,3 +249,8 @@ Cita: «cuando siempre me refiero a zooms, siempre me refiero a zooms progresivo
 ## Música del completo: pista más corta que el video (25-10)
 
 ⛔ (25-10, Leandro) Si la pista de música no alcanza el largo del completo por HASTA 3 s, vale: la música TERMINA antes que el video (el final queda con voz sola), siempre que el corte NO se note abrupto → fade-out que termina donde termina la pista. Faltan MÁS de 3 s → otra pista. Caso: H64 ad6, Comfortable Tune rescatada 50,7 s contra un completo de 53,4 s (se usó Funky Day original, 115 s, que trajo Leandro). `hook_mas_cuerpo.py` todavía FRENA con cualquier faltante (HERRAMIENTA pendiente: tolerar ≤ 3 s con fade al final de la pista). (Leandro 25-10: «si faltan hasta 3 segundos se puede dejar de reproducir mientras no se note el corte de musica abrupto»)
+
+## Música por marca y pool corto (26-10)
+
+- **`MUSIC/SweetMoments.WAV` = SÓLO ternura / niños** (MimoPet saco-cama para gatos, ebooks de aprender a leer). **Nunca en Mentra** (Leandro 26-10). No se descarta: queda en `MUSIC/` para esas marcas.
+- **Pool corto (26-10, H49):** `MUSIC/monton/` tiene 7 pistas; tanda con más piezas → las que faltan salen de `MUSIC/` raíz, las MENOS usadas (contar en los `_edicion.json`), con OK de Leandro y sin SweetMoments en Mentra. La música la fija el COORDINADOR antes de lanzar editores (`elegir_musica.py --escribir` pisa toda la tanda). (Leandro 26-10: «sweet moments es para videos de tipo niños o de mucha ternura. yo lo usaba para ebooks de aprender a leer o sacocama para gatitos»)

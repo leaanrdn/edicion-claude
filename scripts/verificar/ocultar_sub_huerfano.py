@@ -106,7 +106,13 @@ def ventanas(tanda, ad):
             v.append((float(j["desde"]), float(j["hasta"]), "insert oído"))
         except Exception:  # noqa: BLE001
             pass
-    for ok in pieza.get("ocultar_sub_ok") or []:
+    _oks = pieza.get("ocultar_sub_ok") or []
+    if not (isinstance(_oks, list) and all(isinstance(o_, (list, tuple)) and len(o_) == 2 and _num(o_[0]) is not None
+                                           and _num(o_[1]) is not None for o_ in _oks)):
+        print(f"ocultar_sub_huerfano {ad}: ROJO - `ocultar_sub_ok` en _edicion.json[{ad!r}] debe ser una lista [[t0, t1], …] "
+              f"de segundos, p. ej. [[3.0, 4.2]] (hay {_oks!r})")
+        sys.exit(1)
+    for ok in _oks:
         v.append((float(ok[0]), float(ok[1]), "ocultar_sub_ok (declarado)"))
     return v
 

@@ -160,6 +160,18 @@ def insert_plano(p, a, b, n, k, o):
 
 def _delta_abajo(p, a, b, cy, f2):
     """delta (px que se BAJA la persona) para `orden: clip_arriba`: mide la caja cabeza+cuello (`_cabeza_cuello.json`) en [a,b) cuadros."""
+    if not (EDIT / "_cabeza_cuello.json").exists():
+        # 26-10: se mide sola (la misma medición de `ugc_dinamico.cabezas`), sobre la BASE sin b-roll, no sobre el compuesto.
+        import os, tempfile
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "presets"))
+        import ugc_dinamico as UD
+        with tempfile.TemporaryDirectory(dir=str(EDIT)) as td:
+            td = Path(td)
+            try: os.link(BASE, td / "av_nosubs.mp4")
+            except OSError: shutil.copy2(BASE, td / "av_nosubs.mp4")
+            UD.cabezas(td, True)
+            shutil.copy2(td / "_cabeza_cuello.json", EDIT / "_cabeza_cuello.json")
+        print("  _cabeza_cuello.json no existía: medido solo sobre la base sin b-roll")
     cc = json.load(open(EDIT / "_cabeza_cuello.json", encoding="utf-8")); paso = cc.get("paso_s", 0.5)
     cajas = []
     for i, lst in enumerate(cc["cajas"]):

@@ -490,6 +490,37 @@ def aviso_musica_referencias(tanda, cfg, piezas):
                   "parchear \"music\" en el job (NO --rehacer-job) y rehacer desde la capa de música")
 
 
+def sincronizar_musica(tanda, pieza, cfg, sel, dry):
+    """26-10 (H49: ad1/ad3/ad4 salieron con la música de ad7): `_edicion.json[pieza].music` MANDA sobre `edit/job.json`
+    (armado en el prep con otra). Si difieren, se parcha el job (sólo `music`) y se avisa; si el paso `build` no está en la
+    corrida, el av_nosubs ya mezclado conserva la otra música → el gate `musica` del cierre lo marcará hasta re-mezclar."""
+    if dry or not (tanda / pieza / "edit" / "job.json").exists():
+        return
+    try:
+        sys.path.insert(0, str(EDIC / "scripts" / "componer"))
+        import musica_registro as _mr
+        r = _mr.sincronizar_job(tanda, pieza, cfg.ed)
+    except Exception as e:
+        print(f"   (música: no pude sincronizar el job con _edicion.json: {e})")
+        return
+    if r:
+        print(f"   ♪ MÚSICA {pieza}: job.json tenía {r[0]!r} → ahora {r[1]!r} (manda _edicion.json)")
+        if "build" not in sel:
+            print(f"   !! el av_nosubs ya mezclado conserva la anterior: `python scripts/componer/musica_cambiar.py "
+                  f"{tanda.name} {pieza}` o `--desde build`")
+
+
+def registrar_musica_mezclada(tanda, pieza):
+    """26-10: tras un `build` verde queda anotada la música con que se mezcló (`edit/_musica_mezclada.json`, la lee el cierre)."""
+    try:
+        sys.path.insert(0, str(EDIC / "scripts" / "componer"))
+        import musica_registro as _mr
+        job = json.loads((tanda / pieza / "edit" / "job.json").read_text(encoding="utf-8"))
+        _mr.escribir(tanda / pieza / "edit", job.get("music"), job.get("music_lufs"), "build")
+    except Exception:
+        pass
+
+
 def piezas_de(tanda):
     """Carpetas de pieza: `ad*` o `c<N>`, sin `_FINAL` ni auxiliares.
 
@@ -650,6 +681,21 @@ def propagar_silueta(job, cfg, folder):
 
 
 def cmds_pieza(paso, tanda, folder, cfg, o, rehacer_job, dry=False):
+    """26-10 (H49): envoltorio que RE-APLICA solo lo declarado que se perdía a mano. Sin config → no agrega nada.
+    · build → `reaplicar_tras_build.py` (caches viejos + cards_detras si hay cards/cards.json + zoom_tramos si hay edit/zooms.json)
+    · cartel → `iconos_aplicar.py` (si hay edit/iconos_tachados.json; después del cartel, antes de fx)"""
+    cs = _cmds_pieza(paso, tanda, folder, cfg, o, rehacer_job, dry)
+    if cs is None:
+        return cs
+    d = tanda / folder
+    if paso == "build" and ((d / "cards" / "cards.json").exists() or (d / "edit" / "zooms.json").exists()):
+        cs = list(cs) + [py(EDIC / "scripts" / "componer" / "reaplicar_tras_build.py", str(tanda), folder)]
+    if paso == "cartel" and (d / "edit" / "iconos_tachados.json").exists():
+        cs = list(cs) + [py(EDIC / "scripts" / "componer" / "iconos_aplicar.py", str(tanda), folder)]
+    return cs
+
+
+def _cmds_pieza(paso, tanda, folder, cfg, o, rehacer_job, dry=False):
     d = tanda / folder
     edit = d / "edit"
     job = edit / "job.json"
@@ -923,6 +969,9 @@ def cmds_pieza(paso, tanda, folder, cfg, o, rehacer_job, dry=False):
         # endcard con textos, un tramo en split) — `subs_zona.py` re-quema; va SIEMPRE después de subs.py.
         for z in (cfg.get(folder, "sub_zonas") or []):
             cs.append(py(EDIC / "scripts" / "componer" / "subs_zona.py", str(edit), *[str(x) for x in z]))
+        # 26-10: `"leyenda_legal": {desde, hasta, texto?, x?, y?, sombra?}` → se quema en av_nosubs ANTES de subs (idempotente).
+        if cfg.get(folder, "leyenda_legal"):
+            cs.insert(0, py(EDIC / "scripts" / "componer" / "leyenda_legal_aplicar.py", str(tanda), folder))
         return cs
 
     if paso == "cartel":
@@ -1503,6 +1552,7 @@ def main(argv):
         if not pasos_pieza:
             break
         print(f"\n===== {pieza}")
+        sincronizar_musica(tanda, pieza, cfg, sel, dry)
         for p in pasos_pieza:
             # ⭐ 11-10 (Leandro: «en el mientras haces cada tarea, lo identifiques y lo hagas bien al tiro»; 86/93 piezas
             # con rojo en el 1.er cierre): ANTES de cada render que consume lo anterior, los controles del cierre que ya
@@ -1542,7 +1592,10 @@ def main(argv):
                     break
             if rc == 0:
                 rc = verificar_mp4_paso(p, tanda, pieza, cfg, cs, t_paso, dry)   # 11-10: mp4 sano o rojo claro
+            if rc == 0 and p in ("job", "anclar") and not dry:
+                sincronizar_musica(tanda, pieza, cfg, sel, dry)     # el job recién armado/rehecho trae la música del prep
             if rc == 0 and p == "build" and not dry:
+                registrar_musica_mezclada(tanda, pieza)
                 reaplicar_mv_zonas(tanda / pieza / "edit" / "job.json", cfg, pieza)   # 12-10: no se pierden en --desde build
 
             # ⛔ El bucle build→qa_build: el gate que las sesiones se saltean.

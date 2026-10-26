@@ -102,7 +102,7 @@ KEYWORDS = {
     "coherencia": ["coherencia", "lectura"],
 }
 # ⛔⛔ gates NO declarables (CLAUDE.md «Gates NO declarables del cierre»): rojo = no se entrega, ninguna línea «aceptado» vale
-NO_DECLARABLES = {"costura_degrade", "texto_vs_cara_final", "bordes_broll", "parche_integridad", "broll_vs_reglas",
+NO_DECLARABLES = {"musica", "costura_degrade", "texto_vs_cara_final", "bordes_broll", "parche_integridad", "broll_vs_reglas",
                   "subs_vs_guion", "cuadro_intruso", "micro_plano", "sub_vs_cabeza_pip", "broll_reuso_founder",
                   "karaoke_vs_kbold", "sub_vs_texto", "cards_presentes", "presencia_capas", "ocultar_sub_huerfano",
                   "huecos_broll",                # 21-10 (Leandro, FOUNDER): cada 3 s de a-roll full pasa algo (huecos_broll.py)
@@ -262,6 +262,11 @@ def _igual_aceptada(linea, acept, tol=0.034):
     return all(abs(x - y) <= tol for x, y in zip(a, b))
 
 
+def _es_conteo(linea):
+    """26-10: la línea-resumen de un gate («!! X.mp4: 1 intruso(s)») no es un hallazgo: sólo cuenta el detalle."""
+    return bool(re.match(r"^!!\s+\S+\.\w{2,4}:\s*\d+\s+\w+\(s\)\s*$", linea.strip()))
+
+
 def rojo_aceptado_en_entrega(edir, label, texto):
     """11-10: `edit/rojos_entrega.json` = {gate: {"lineas": ["!! MICRO-PLANO 17.692-17.700 = …", …], "nota": …}} lo que se
     ACEPTÓ en la entrega de ESTA pieza (Leandro). Sólo lo usan las ETAPAS. Devuelve la cantidad aceptada si TODAS las
@@ -271,10 +276,23 @@ def rojo_aceptado_en_entrega(edir, label, texto):
     except Exception:
         return None
     acep = [l.strip().lstrip("!").strip() for l in (reg.get("lineas") or [])]
-    act = [l.strip().lstrip("!").strip() for l in texto.splitlines() if l.strip().startswith("!!")]
-    if not act or not acep:
+    act = [l.strip().lstrip("!").strip() for l in texto.splitlines() if l.strip().startswith("!!") and not _es_conteo(l)]
+    if not act or not acep or not str(reg.get("nota") or "").strip():   # 26-10: sin nota («Leandro DD-MM vio MUESTRA-…») no vale
         return None
     return len(act) if all(any(_igual_aceptada(l, a) for a in acep) for l in act) else None
+
+
+def lineas_sin_aceptar(edir, label, texto):
+    """26-10: líneas «!!» actuales del gate que NO están en `rojos_entrega.json` (vacío si el archivo no registra el gate)."""
+    try:
+        reg = json.loads((edir / "rojos_entrega.json").read_text(encoding="utf-8")).get(label) or {}
+    except Exception:
+        return []
+    acep = [l.strip().lstrip("!").strip() for l in (reg.get("lineas") or [])]
+    if not acep:
+        return []
+    act = [l.strip() for l in texto.splitlines() if l.strip().startswith("!!") and not _es_conteo(l)]
+    return [l for l in act if not any(_igual_aceptada(l.lstrip("!").strip(), a) for a in acep)]
 
 
 class R:
@@ -636,9 +654,20 @@ def evaluar(tanda_dir, folder, pieza_nombre, label, rc, texto, logdir, fijo_acep
         return R(label, "OK", resumen_de(texto, rc))
     if fijo_aceptado and fijo_aceptado(texto):
         return R(label, "ACEPTADO", f"{motivo_fijo} · {resumen_de(texto, rc)}")
+    # 26-10 (Leandro): un rojo NO declarable que Leandro ya vio en su MUESTRA vive en `edit/rojos_entrega.json`; el cierre lo
+    # acepta (igual que las etapas) SÓLO si TODAS las líneas «!!» actuales están registradas; si no, sigue ROJO y dice cuáles.
+    _sin_acep = []
+    if label.split("(")[0] in NO_DECLARABLES:
+        _ed = Path(tanda_dir) / folder / "edit"
+        _n = rojo_aceptado_en_entrega(_ed, label, texto)
+        if _n:
+            return R(label, "ACEPTADO", f"rojo aceptado en la entrega (igual): {label} ×{_n}")
+        _sin_acep = lineas_sin_aceptar(_ed, label, texto)
     dec = buscar_declarado(tanda_dir, folder, pieza_nombre, label)
     rojas = rojas_de(texto)
     resumen = resumen_de(texto, rc)
+    if _sin_acep:
+        rojas = [f"(NO está en rojos_entrega.json) {l}" for l in _sin_acep] + rojas
     if dec:
         fn, linea = dec
         return R(label, "ACEPTADO", f"declarado en {fn}: «{linea[:140]}» · {resumen}")
@@ -1140,7 +1169,7 @@ def _main(argv):
         if rc == 0:
             resultados.append(R(label, "OK", resumen_de(texto, rc)))
         else:
-            n_ac = rojo_aceptado_en_entrega(edir, label, texto) if etapa else None
+            n_ac = rojo_aceptado_en_entrega(edir, label, texto)
             if n_ac:
                 print(f"   ~~ rojo aceptado en la entrega (igual): {label} ×{n_ac}")
                 resultados.append(R(label, "ACEPTADO", f"rojo aceptado en la entrega (igual): {label} ×{n_ac}"))
@@ -1173,7 +1202,7 @@ def _main(argv):
         if rc == 0:
             resultados.append(R("broll_3s", "OK", resumen_de(texto, rc)))
         else:
-            n_ac = rojo_aceptado_en_entrega(edir, "broll_3s", texto) if etapa else None
+            n_ac = rojo_aceptado_en_entrega(edir, "broll_3s", texto)
             if n_ac:
                 print(f"   ~~ rojo aceptado en la entrega (igual): broll_3s ×{n_ac}")
                 resultados.append(R("broll_3s", "ACEPTADO", f"rojo aceptado en la entrega (igual): broll_3s ×{n_ac}"))
@@ -1233,6 +1262,38 @@ def _main(argv):
     # (etapa) un rojo «NO declarable» que la cola/_edicion.json DECLARA (Leandro pidió dejarlo, p. ej. H21 ad5
     # broll_reuso_founder) no frena el render: `estado_reno` —la verdad que ve el coordinador y `entregar.py`— ya lo
     # cuenta aceptado con esta MISMA función. El cierre completo no cambia (lo sigue mostrando ROJO).
+    # ── 14 (26-10, H49: ad1/ad3/ad4 salieron con la música de ad7 y ningún gate lo vio): la música MEZCLADA en el entregable
+    #    (`edit/_musica_mezclada.json`, la deja `editar.py` tras el build / `musica_cambiar.py`) tiene que ser la de
+    #    `_edicion.json[pieza].music`. NO declarable. Sin registro (pieza anterior al 26-10) → AVISO, salvo que el job.json
+    #    ya difiera de `_edicion.json` (la próxima mezcla saldría mal) → ROJO. ──────────────────────────────────────────────
+    if quiere("musica"):
+        try:
+            sys.path.insert(0, str(EDIC / "scripts" / "componer"))
+            import musica_registro as _mr
+            _ed =cfg.ed.get(folder) or {}
+            _quiere = _mr.norm(_ed.get("music"))
+            if _quiere:
+                _reg = _mr.leer(edir)
+                try:
+                    _job = _mr.norm(json.loads((edir / "job.json").read_text(encoding="utf-8")).get("music"))
+                except Exception:
+                    _job = ""
+                if _reg and _mr.norm(_reg.get("archivo")) != _quiere:
+                    resultados.append(R("musica", "ROJO", f"la mezcla del entregable usa {_mr.norm(_reg.get('archivo'))!r} y "
+                                        f"_edicion.json pide {_quiere!r}  (NO declarable: musica_cambiar.py <T> <pieza> o --desde build)",
+                                        [f"!! MÚSICA mezclada {_mr.norm(_reg.get('archivo'))} ≠ _edicion.json {_quiere}"]))
+                elif not _reg and _job and _job != _quiere:
+                    resultados.append(R("musica", "ROJO", f"sin registro de mezcla y job.json trae {_job!r} ≠ _edicion.json {_quiere!r}  "
+                                        "(NO declarable: musica_cambiar.py <T> <pieza>)",
+                                        [f"!! MÚSICA job {_job} ≠ _edicion.json {_quiere}"]))
+                elif not _reg:
+                    resultados.append(R("musica", "OK", f"AVISO: sin edit/_musica_mezclada.json (pieza anterior al 26-10); "
+                                        f"job.json = _edicion.json = {_quiere!r}"))
+                else:
+                    resultados.append(R("musica", "OK", f"música mezclada = _edicion.json ({_quiere})"))
+        except Exception as e:
+            print(f"   ⚠ gate musica no corrió: {e}")
+
     if etapa:
         for r in resultados:
             if r.estado == "ROJO":

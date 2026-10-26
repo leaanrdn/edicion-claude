@@ -45,8 +45,10 @@ import time
 # 20-10 (Leandro): corte 380 k → 350 k (auto compact del arnés sigue en 400 k); aviso al 80 % = 280 k.
 # 20-10 tarde (Leandro, con 232 k/85 pasos: «es demasiado temprano, avisa siempre cuando vayas 350k»): el coordinador
 # avisa y corta SÓLO a 350 k; los pasos ya no disparan nada (tope de pasos = sin límite práctico).
-COORD_AVISO_K, COORD_AVISO_PASOS = 350_000, 10**9
-COORD_ORDEN_K, COORD_ORDEN_PASOS = 350_000, 10**9
+# 26-10 (Leandro, plan de poda D2): avisa a 200 k y corta a 250 k (el 72 % de los pasos pasaba 150 k y con tanto
+# contexto se pierden las reglas del medio). Aviso y orden ya no coinciden: antes el aviso nunca salía antes de la orden.
+COORD_AVISO_K, COORD_AVISO_PASOS = 200_000, 10**9
+COORD_ORDEN_K, COORD_ORDEN_PASOS = 250_000, 10**9
 COORD_REPETIR = 15            # nivel 2: recordar cada N pasos (PostToolUse)
 # Subagentes (Sonnet). Medido 08-10 sobre 214 agentes de 6 días: 16 pasan 150 pasos/380 k y gastan
 # 275 M de 2.564 M DESPUÉS de ese punto (ctx mediano en el paso 150: 345 k).

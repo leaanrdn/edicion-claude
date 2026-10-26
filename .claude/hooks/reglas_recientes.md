@@ -435,3 +435,6 @@
 - (25-10) 25-10: letterbox = ningún texto en el piso de la barra · textos nunca se tapan entre sí (≥30 px) (PISADO 25-10 noche: en letterbox va el sub APILADO, no sub de una línea).
 - (25-10) 25-10: eventual de 2 renglones a destempo = renglón 2 UN RENGLÓN ABAJO (apilados), nunca lado a lado; medir el cruce durante la entrada; tapar la CARA ~1 s se acepta.
 - (25-10) 25-10 noche: LETTERBOX = sub APILADO de 4 roles (ref v14) al COSTADO, dorado+blanco, nube, seco, se vacía en cada corte; reemplaza sub y eventuales; cabeza ARRIBA cerca de la barra superior.
+- (26-10) Música: SweetMoments sólo ternura/niños (MimoPet, ebooks), nunca Mentra · monton (7) corto → MUSIC/ raíz menos usadas con OK (26-10).
+- (26-10) ROJO → MUESTRA a Leandro APENAS aparece (cuadros en Downloads/MUESTRA-*.png · no visual = clip con sonido); NO declarable sólo se entrega con su OK sobre la muestra → edit/rojos_entrega.json (26-10).
+- (26-10) 26-10 Flow: EXCEPCIÓN PILOTO a la regla 08-10 — sólo Claude in Chrome en el Chrome real de Leandro, programa dentro de la pestaña, con Leandro mirando; Playwright/camoufox/copiar sesión siguen prohibidos → reglas/BLOQUES-Y-GENERACION.md.

@@ -50,16 +50,109 @@ def caja_cartel(con, sin, d0, d1, paso, margen=0.4):
     return tuple(int(np.median(arr[:, k])) for k in range(4))
 
 
-def evaluar(edit, d0, d1, caja, ratio=RATIO, min_px=MIN_PX, mc=None):
-    """-> dict(aire_arriba, aire_abajo, lado, mejor, rojo:bool) o None si no hay cara medible."""
-    ph = PA.pelo_tramo(edit, d0, d1)
-    if not ph:
+def subtramos(comp, d0, d1, splits=(), min_s=0.25):
+    """Como `_sub_pips`, pero los planos de `split.json` (modo split) que tocan el cartel son sub-tramos 'split' con su plano."""
+    sp = sorted(((max(d0, float(p["t0"])), min(d1, float(p["t1"])), p) for p in splits
+                 if p.get("modo", "split") == "split" and float(p["t0"]) < d1 - 1e-3 and float(p["t1"]) > d0 + 1e-3),
+                key=lambda z: z[0])
+    out, cur = [], d0
+    for a0, a1, p in sp:
+        if a0 > cur + 1e-3:
+            out += [s for s in _sub_pips(comp, cur, a0, min_s) if s[1] - s[0] >= min_s]
+        if a1 - a0 >= min_s:
+            ordn = p.get("orden")
+            if ordn in ("clip_arriba", "clip_abajo"):
+                out.append((a0, a1, "split", ordn))
+            else:
+                out.append((a0, a1, "noap", f"split con orden «{ordn}» no reconocido (no se sabe qué mitad es el a-roll)"))
+        cur = max(cur, a1)
+    if cur < d1 - 1e-3:
+        out += _sub_pips(comp, cur, d1, min_s)
+    return out or [(d0, d1, "full", None)]
+
+
+def _sub_pips(comp, d0, d1, min_s=0.25):
+    """26-10: parte [d0,d1] en sub-tramos por geometría -> [(s0, s1, estado, pip|motivo)]. 'full' = a-roll entero (sin pip) ·
+    'pip' = ese PIP · 'noap' = PIP sin crop/alto/y (no se puede escalar). Pips contiguos de igual geometría se funden.
+    Sub-tramos < min_s se descartan (no hay cara medible en 0,25 s). Manda el PEOR de los sub-tramos (lo decide main)."""
+    def geo(q):
+        return (tuple(q.get("crop") or ()), q.get("alto"), q.get("ancho"), q.get("x"), q.get("y"))
+    ps = sorted((q for q in (comp.get("pips") or []) if float(q["t0"]) < d1 - 1e-3 and float(q["t1"]) > d0 + 1e-3),
+                key=lambda q: float(q["t0"]))
+    segs = []
+    cur = d0
+    for q in ps:
+        a0, a1 = max(d0, float(q["t0"])), min(d1, float(q["t1"]))
+        if a0 > cur + 1e-3:
+            segs.append([cur, a0, None])
+        if segs and segs[-1][2] is not None and geo(segs[-1][2]) == geo(q) and abs(segs[-1][1] - a0) < 0.06:
+            segs[-1][1] = a1
+        else:
+            segs.append([max(cur, a0), a1, q])
+        cur = max(cur, a1)
+    if cur < d1 - 1e-3:
+        segs.append([cur, d1, None])
+    if not segs:
+        segs = [[d0, d1, None]]
+    out = []
+    for s0, s1, q in segs:
+        if s1 - s0 < min_s:
+            continue
+        if q is None:
+            out.append((s0, s1, "full", None))
+        elif not q.get("crop") or len(q["crop"]) != 4 or q.get("y") is None or not (q.get("alto") or q.get("ancho")):
+            out.append((s0, s1, "noap", "PIP sin crop/alto/y en compose.json (no se puede escalar la cabeza)"))
+        else:
+            out.append((s0, s1, "pip", q))
+    return out or [(d0, d1, "full", None)]
+
+
+def a_salida_pip(q, y):
+    """y (px de 1920 del a-roll entero) -> y en el cuadro de salida, según crop/alto|ancho/y del pip."""
+    cx0, cy0, cx1, cy1 = [float(v) for v in q["crop"]]
+    esc = (float(q["alto"]) * H / (cy1 - cy0)) if q.get("alto") else (float(q["ancho"]) / (cx1 - cx0))
+    return int(round(float(q["y"]) + (y - cy0) * esc))
+
+
+def medir_split(edit, s0, s1, costura, persona_abajo, paso=0.25):
+    """26-10: pelo/mentón (px de SALIDA) de la persona en la mitad con a-roll de un SPLIT, YuNet sobre final.mp4 (sin cartel),
+    sólo caras cuyo centro cae en esa mitad (la cara del clip de la otra mitad no cuenta). -> (pelo, mentón) o None."""
+    import cv2
+    src = Path(edit) / "final.mp4"
+    if not src.exists() or not PA.MODELO.exists():
         return None
-    pelo = ph["pelo"]
-    m = CC.menton_tramo(edit, d0, d1)
-    if m is None:
-        return None
-    if mc is not None:
+    yn = cv2.FaceDetectorYN.create(str(PA.MODELO), "", (W, H), 0.7, 0.3, 5000)
+    n = max(1, int(round((s1 - s0) / paso)) + 1)
+    pe, me = [], []
+    for fr in PA._cuadros(src, max(0.0, s0), paso, n):
+        _, caras = yn.detect(fr)
+        if caras is None:
+            continue
+        for r in caras:
+            x, y, w, h = [float(v) for v in r[:4]]
+            cy = (y + h / 2) * 2
+            if w >= 0.08 * W and ((cy > costura) if persona_abajo else (cy < costura)):
+                pe.append((y - 0.10 * h) * 2); me.append((y + h) * 2)
+    return (int(round(min(pe))), int(round(max(me)))) if pe else None
+
+
+def evaluar(edit, d0, d1, caja, ratio=RATIO, min_px=MIN_PX, mc=None, pip=None, medido=None):
+    """-> dict(aire_arriba, aire_abajo, lado, mejor, rojo:bool) o None si no hay cara medible. `medido`=(pelo, mentón) ya en salida."""
+    if medido is not None:
+        pelo, m = medido
+    else:
+        ph = PA.pelo_tramo(edit, d0, d1)
+        if not ph:
+            return None
+        pelo = ph["pelo"]
+        m = CC.menton_tramo(edit, d0, d1)
+        if m is None:
+            return None
+    if medido is not None:
+        pass
+    elif pip is not None:          # 26-10: la persona en cuadro es la del PIP -> pelo/mentón en coordenadas de SALIDA
+        pelo, m = a_salida_pip(pip, pelo), a_salida_pip(pip, m)
+    elif mc is not None:
         m = max(m, mc)
     arr_, aba_ = max(0, pelo), max(0, CC.LIMITE_INF - m)
     cy = (caja[1] + caja[3]) / 2
@@ -92,6 +185,11 @@ def main():
         print(f"{nom}: ROJO - no encuentro la carpeta de la tanda ({tdir})")
         return 1
     edit = tdir / a.pieza / "edit"
+    try:     # 26-10: split.json (normal/invertido) -> sub-tramos 'split' con la cabeza medida en la mitad del a-roll
+        spj = json.loads((edit / "split.json").read_text(encoding="utf-8")) if (edit / "split.json").exists() else {}
+    except Exception:
+        spj = {}
+    splits = spj.get("planos") or []
     try:
         ed = json.loads((tdir / "_edicion.json").read_text(encoding="utf-8"))
     except Exception:
@@ -113,6 +211,7 @@ def main():
     if mc is not None:
         print(f"   mentón COMÚN de las tandas del cartel (el más bajo): {mc} px")
     rojos, res, nomedible = [], [], []
+    exp = []     # 26-10: cada cartel se parte en sub-tramos por geometría (full / cada PIP); manda el PEOR
     for c in cs:
         d0, d1 = c["desde"], c["hasta"]
         caja = caja_cartel(con, sin, d0, d1, min(a.paso, max(0.1, (d1 - d0) / 4)))
@@ -120,7 +219,25 @@ def main():
             nomedible.append(f"{d0:g}-{d1:g} s: sin caja medible")
             print(f"   cartel {d0:g}-{d1:g} s «{c['texto']}»: NO APLICA - sin caja medible en final_txt−final")
             continue
-        r = evaluar(edit, d0, d1, caja, a.ratio, a.min_px, mc)
+        for s0, s1, est_, pq_ in subtramos(comp, d0, d1, splits):
+            exp.append(dict(c, desde=s0, hasta=s1, _caja=caja, _est=est_, _pq=pq_))
+    for c in exp:
+        d0, d1, caja, est, pq = c["desde"], c["hasta"], c["_caja"], c["_est"], c["_pq"]
+        if est == "noap":
+            nomedible.append(f"{d0:g}-{d1:g} s: {pq}")
+            print(f"   cartel {d0:g}-{d1:g} s «{c['texto']}»: NO APLICA - {pq}")
+            continue
+        if est == "split":
+            cos = int(spj.get("costura_y", 1056))
+            md = medir_split(edit, d0, d1, cos, pq == "clip_arriba")
+            r = evaluar(edit, d0, d1, caja, a.ratio, a.min_px, mc, medido=md) if md else None
+            if r is not None:
+                print(f"   (SPLIT {pq}: a-roll en la mitad {'abajo' if pq == 'clip_arriba' else 'arriba'}, costura {cos}; "
+                      f"cabeza medida en salida, pelo {r['pelo']} · mentón {r['menton']})")
+        else:
+            r = evaluar(edit, d0, d1, caja, a.ratio, a.min_px, mc, pq if est == "pip" else None)
+        if r is not None and est == "pip":
+            print(f"   (a-roll en PIP: cabeza en coordenadas de salida, pelo {r['pelo']} · mentón {r['menton']})")
         if r is None:
             nomedible.append(f"{d0:g}-{d1:g} s: sin cara medible en el a-roll")
             print(f"   cartel {d0:g}-{d1:g} s «{c['texto']}»: NO APLICA - sin cara medible en el a-roll (b-roll/split)")

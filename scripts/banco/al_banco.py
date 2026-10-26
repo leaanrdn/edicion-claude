@@ -18,8 +18,12 @@ import subprocess
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "comun"))
+from interprete import asegurar  # noqa: E402  (26-10: indexar_local necesita numpy; el Python del PATH no lo tiene)
+asegurar("numpy")
+
 DL = Path.home() / "Downloads"
-B = DL / "BANCO CLIPS MENTRA LABS"
+B =DL / "BANCO CLIPS MENTRA LABS"
 EC = Path(__file__).resolve().parents[2]
 PY = sys.executable
 
@@ -61,7 +65,10 @@ def anotar_origen(pares, md):
 
 def main():
     args = sys.argv[1:]
-    md = args[args.index("--prompts") + 1] if "--prompts" in args else None
+    if not args or args[0] in ("-h", "--help"):
+        print(__doc__)
+        return
+    md =args[args.index("--prompts") + 1] if "--prompts" in args else None
     solo_origen = "--solo-origen" in args
     lista = [a for i, a in enumerate(args) if not a.startswith("--") and (i == 0 or args[i - 1] != "--prompts")][0]
     claves, pares = [], []

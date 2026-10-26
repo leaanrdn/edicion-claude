@@ -89,10 +89,14 @@ def final_de(tdir, p):
     nombre = ed.get("pieza") if isinstance(ed, dict) else None
     mapa = leer(tdir / "_mapa.json").get(p)
     nombre = nombre or (mapa[0] if isinstance(mapa, list) and mapa else p)
-    for f in (FINAL / f"{tdir.name}-{nombre}.mp4", tdir / p / f"{tdir.name}-{nombre}-PROVISORIO.mp4"):
+    # 26-10 (H49): `editar.py` deja el final en FINAL CLAUDE/<T>/<T>-<nombre>.mp4 (subcarpeta por tanda); «final» sólo miraba
+    # FINAL CLAUDE/ plano y decía «no encuentro el archivo». Ahora: plano · subcarpeta de la tanda · cualquier subcarpeta.
+    n = f"{tdir.name}-{nombre}.mp4"
+    for f in (FINAL / n, FINAL / tdir.name / n, tdir / p / f"{tdir.name}-{nombre}-PROVISORIO.mp4"):
         if f.exists():
             return f
-    return None
+    hall = sorted(FINAL.glob(f"*/{n}"), key=lambda f: f.stat().st_mtime, reverse=True) if FINAL.is_dir() else []
+    return hall[0] if hall else None
 
 
 def cierre_de(tdir, p):

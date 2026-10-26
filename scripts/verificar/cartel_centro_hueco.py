@@ -168,6 +168,46 @@ def delta_centro(edit, f0, f1, z_top, z_bot, caja_y0, caja_y1, arriba, abajo):
     return abs(arriba - abajo), "centro de la TINTA" + (" (sidecar distinto de lo quemado)" if s else " (sidecar sin centro_cap)")
 
 
+def _pelo_menton_aroll(edit, t0, t1):
+    import pelo_aroll as PA
+    ph = PA.pelo_tramo(edit, t0, t1)
+    m = menton_tramo(edit, t0, t1) if ph else None
+    return (ph["pelo"], m) if ph and m is not None else None
+
+
+def geometria_visible(edit, comp, spj, d0, d1):
+    """26-10: pelo/mentón (px de SALIDA, 1920) de la persona que SE VE en [d0, d1] cuando hay PIP o split encima (misma geometría que
+    cartel_lado_aire: PIP -> a_salida_pip del pelo/mentón del a-roll; split -> medir_split sobre final.mp4). Sub-tramos a-roll
+    completo ('full') usan el pelo/mentón del a-roll. Manda el PEOR sub-tramo (pelo más alto, mentón más bajo).
+    -> None si el cartel no cae en PIP ni split (flujo de siempre) · dict(pelo, menton, etq) · dict(noap=motivo)."""
+    import cartel_lado_aire as LA
+    # SPLIT (decisión 26-10, para no romper ad6 entregada): el cartel de un tramo split vive en la mitad del clip, centrado contra el
+    # pelo del a-roll como siempre; el gate lado_aire ya mide la cabeza del split. Sólo el PIP cambia de geometría.
+    subs = LA.subtramos(comp, d0, d1, [])
+    if all(e == "full" for _, _, e, _ in subs):
+        return None
+    pelos, mentos, etqs = [], [], set()
+    for s0, s1, est, pq in subs:
+        if est == "noap":
+            return {"noap": pq}
+        if est == "split":
+            md = LA.medir_split(edit, s0, s1, int((spj or {}).get("costura_y", 1056)), pq == "clip_arriba")
+            if md is None:
+                return {"noap": "split sin cara medible en la mitad del a-roll"}
+            pe, me = md
+            etqs.add("split")
+        else:
+            pm = _pelo_menton_aroll(edit, s0, s1)
+            if pm is None:
+                return {"noap": "sin cara medible en el a-roll"}
+            pe, me = pm
+            if est == "pip":
+                pe, me = LA.a_salida_pip(pq, pe), LA.a_salida_pip(pq, me)
+                etqs.add("PIP")
+        pelos.append(pe); mentos.append(me)
+    return {"pelo": int(min(pelos)), "menton": int(max(mentos)), "etq": "+".join(sorted(etqs)) or "full"}
+
+
 def cv2_bgr(rgb):
     import cv2
     return cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR)
@@ -206,6 +246,10 @@ def main():
     for c in todos:
         if c.get("renglon"):
             print(f"   cartel {c['desde']:g}-{c['hasta']:g} s «{c['texto']}»: no aplica (estilo renglon = titular apilado, cada renglón con su y)")
+    try:
+        spj = json.loads((edit / "split.json").read_text(encoding="utf-8")) if (edit / "split.json").exists() else {}
+    except Exception:
+        spj = {}
     con, sin = edit / "final_txt.mp4", edit / "final.mp4"
     if not cs:
         print(f"{nom}: OK - sin cartel (no aplica)")
@@ -239,7 +283,17 @@ def main():
             print(f"   cartel {d0:g}-{d1:g} s «{c['texto']}»: NO APLICA - {motivo}")
             sin_medir.append(f"{d0:g}-{d1:g} s «{c['texto'][:20]}»: {motivo}")
             continue
-        ph = PA.pelo_tramo(edit, d0, d1)
+        gv = geometria_visible(edit, comp, spj, d0, d1)       # 26-10: PIP/split encima -> la persona que SE VE
+        if gv is not None and "noap" in gv:
+            print(f"   cartel {d0:g}-{d1:g} s: NO APLICA - {gv['noap']}")
+            sin_medir.append(f"{d0:g}-{d1:g} s «{c['texto'][:20]}»: {gv['noap']}")
+            continue
+        if gv is not None:
+            ph = {"pelo": gv["pelo"], "fuente": f"cabeza visible en {gv['etq']}, coords de salida", "n": 1}
+            mento_vis = gv["menton"]
+        else:
+            ph = PA.pelo_tramo(edit, d0, d1)
+            mento_vis = None
         pelo = ph["pelo"] if ph else None
         ventanas = [(f_["t0"], f_["t1"], f"fase «{' / '.join(f_.get('renglones') or [f_.get('texto', '')])}»", 0.15)
                     for f_ in fases_sc if f_["t0"] >= d0 - 0.05 and f_["t1"] <= d1 + 0.05]
@@ -262,7 +316,7 @@ def main():
             # 22-10 CARTEL ABAJO: si la tinta (sidecar) queda DEBAJO del mentón, se mide contra el ESPACIO LIBRE INFERIOR
             # (mentón ↔ LIMITE_INF), mismo umbral de aire; el hueco hasta el pelo no aplica.
             cs_ = caja_sidecar(edit, f0, f1)
-            mento = menton_tramo(edit, f0, f1) if cs_ else None
+            mento = (mento_vis if mento_vis is not None else menton_tramo(edit, f0, f1)) if cs_ else None
             if cs_ and mento is not None and cs_[0] > mento:
                 hubo = True
                 if _mc is not None:
@@ -283,7 +337,7 @@ def main():
             try:
                 import cartel_lado_aire as _LA
                 _caj = _LA.caja_cartel(con, sin, f0, f1, min(a.paso, max(0.1, (f1 - f0) / 4)), mg)
-                _mn = menton_tramo(edit, f0, f1) if _caj else None
+                _mn = (mento_vis if mento_vis is not None else menton_tramo(edit, f0, f1)) if _caj else None
                 if _mn is not None and _mc is not None:
                     _mn = max(_mn, _mc)
             except Exception:

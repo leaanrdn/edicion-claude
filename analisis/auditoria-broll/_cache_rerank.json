@@ -11482,5 +11482,23 @@
   "tension": false,
   "ninguno": true,
   "elegidos": []
+ },
+ "fe9aed9339924ccd9aec53f7aed67ae83aa51a3c": {
+  "tension": false,
+  "ninguno": false,
+  "elegidos": [
+   {
+    "id": 1,
+    "por_que": "Muestra un primer plano del oído con un anillo de luz brillante intensificándose, lo cual es una representación visual directa y estilizada del 'pitido' o la sensación auditiva alterada, cumpliendo con el criterio de mostrar el síntoma de forma impactante."
+   },
+   {
+    "id": 5,
+    "por_que": "Muestra dos representaciones de oído estilizados con ondas de energía vibrantes que se intensifican, representando visualmente la sensación del pitido o la alteración auditiva."
+   },
+   {
+    "id": 8,
+    "por_que": "Representa un oído humano con flujo sanguíneo intensificándose, lo que puede interpretarse como una representación de la tensión o la alteración física asociada al síntoma del pitido."
+   }
+  ]
  }
 }

@@ -128,6 +128,9 @@ def main():
             return 1
         tmp.replace(q)
         print(f"   re-mezclado {q.name}")
+    if objetivos:     # 26-10: el cierre (gate `musica`) compara esto con _edicion.json[pieza].music
+        import musica_registro
+        musica_registro.escribir(e, musica, lufs, "musica_cambiar")
     return 0
 
 

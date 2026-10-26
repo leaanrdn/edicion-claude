@@ -1,5 +1,7 @@
 # Tooling propio (scripts Python)
 
+- `scripts/componer/musica_registro.py` (26-10, HERRAMIENTA H49): módulo `escribir/leer/norm/sincronizar_job`; `edit/_musica_mezclada.json` = música mezclada (lo escribe `editar.py` tras build y `musica_cambiar.py`; lo lee el gate `musica` del cierre). Ver `_RECETAS.md` § «cierre_pieza / editar: música y rojos aceptados».
+
 > Extraído de `CLAUDE.md` el 2026-09-12 para mantenerlo bajo el límite de 150k chars.
 > Es la continuación directa de CLAUDE.md; las reglas duras y el protocolo siguen allá.
 
@@ -1449,4 +1451,9 @@
 
 ## 24-10 · Corridas repetidas (rama `rf-corridas`, auditoría D) — recetas en `scripts/_RECETAS-MANUAL.md` § «Corridas repetidas»
 - **N13 `scripts/verificar/golden_comparar.py`** (T0 idéntico · T1 cortes ±1 y `.ass` · T2 SSIM y dB por tramo; umbrales en `scripts/comun/decisiones/golden.json`). **X12** `cortes_al_compas` sin música = NO APLICA y su aviso rc 3 (`editar.correr_gate`, `AVISO_RC`). **X1** `voz_fv4_en_base` `-t` sin música (`decisiones/fv4_audio.json`; CAMBIA la salida, espera OK). **X10** `_ruta.entregable_proy` → `editar.entregable` (+ `costura_degrade` NO VERIFICADO). **X7** `gpu_lock` 540 s + rc 75 (`decisiones/gpu_lock.json`). **X2** diff de `subs.py` en `_skill_copia/subs.diff` (la skill no se tocó). Tests: `scripts/verificar/test_{golden_comparar,x12_qa_final,x1_fv4_largo,x2_subs_mvzonas,x10_entregable,x7_gpu_lock}.py`.
+- `scripts/componer/leyenda_legal.py` (26-10, H49 ad7+ad1, UNIFICADO; ex `leyenda_legal_x.py` borrado): `<in> <out> --desde T0 --hasta T1 [--fs 34 --y 1725 --ancho 860 --x 540 --sombra]` quema la leyenda legal del cliente (ffmpeg drawtext, parte de `<in>`); `--x 810 --sombra` = columna al lado de un PIP. **Solo:** `_edicion.json[adN].leyenda_legal = {desde, hasta, texto?, x?, y?, fs?, ancho?, sombra?}` → `editar.py` corre `leyenda_legal_aplicar.py` antes de subs (idempotente: base `av_nosubs_preley.mp4` + marca `_leyenda_legal.json`). No va como cartel.
+- `scripts/componer/checklist_placa.py` (26-10, H49 ad5): `--out V.mp4 --dur S --items "texto@t_aparece@t_tilde,..." [--w --h --fs --fuente --fps]` placa CHECKLIST como video (fondo #1A1A1A, filas ☐ que se tildan en verde #43A047), mitad de arriba de un split (`clip` en split.json).
+- `split_aroll.py` (26-10): con `delta: auto` y sin `edit/_cabeza_cuello.json`, lo mide solo (`ugc_dinamico.cabezas` sobre `av_nosubs_prebroll.mp4`; verificado idéntico al de ad1 H49).
+- `scripts/componer/placa_png.py` (26-10, H49 ad6): `--tipo T --datos JSON --caja x0,y0,x1,y1 [--t S --diseno w,h --tema X] [--estilo robles|videomm] --out placa.png` renderiza una placa de `Placas.tsx` como PNG RGBA (remotion still) para usar de placa en `split.json`; `--estilo videomm` evita el azul de robles (fuera de paleta).
+- `scripts/componer/reaplicar_tras_build.py` + `scripts/componer/iconos_aplicar.py` (26-10, HERRAMIENTA H49): `editar.py` re-aplica solo cards_detras/zoom_tramos tras build (si hay cards.json/zooms.json) e iconos_tachados tras cartel (si hay `edit/iconos_tachados.json`). `cartel_centro_hueco` mide la cabeza del PIP. `ocultar_sub_huerfano` avisa el formato de `ocultar_sub_ok`. Receta en `_RECETAS.md`; copia previa `_backup-motor/2026-10-26-reaplicar-y-pip-cartel/`.
 

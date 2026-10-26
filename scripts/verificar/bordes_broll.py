@@ -73,7 +73,10 @@ def zona_t(modo, cost, e, a, b):
         c = json.loads((e / "compose.json").read_text(encoding="utf-8"))
         p = next(x for x in c.get("pips", []) if x.get("ancho", 0) >= 1040 and x["t0"] <= a + 1e-3 and x["t1"] >= b - 1e-3)
         A = leer(e / p["mask"])
-        fa, fb = round((a + p.get("src_t0", 0)) * FPS), min(round((b + p.get("src_t0", 0)) * FPS), len(A))
+        # 26-10 (H31 ad5, H49 ad5): la máscara es del tiempo de la FUENTE: cuadro = src_t0 + (t − t0 del pip), como `mv_cara`.
+        # Antes `a + src_t0` (sólo valía con t0 = 0): con t0 = src_t0 = 23,47 daba el cuadro 1408 de 845 → zona falsa.
+        _o = p.get("src_t0", 0) - p.get("t0", 0)
+        fa, fb = round((a + _o) * FPS), min(round((b + _o) * FPS), len(A))
         vis = (A[fa:fb].max(axis=0) < 40)
         return vis if vis.sum() >= 20 else z
     except Exception:
