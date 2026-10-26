@@ -65,17 +65,20 @@ def md5(p):
 
 
 def main():
+    sys.stdout.reconfigure(encoding="utf-8")  # consola cp1252 rompía el print de «→» (26-10)
     ap = argparse.ArgumentParser()
     ap.add_argument("--carpeta", default=os.path.expanduser(r"~\Downloads\comments"))
     ap.add_argument("--aplicar", action="store_true")
     ap.add_argument("--nombres", help="json {archivo: texto} que pisa al OCR")
+    ap.add_argument("--solo", action="append", help="sólo este archivo (repetible); el resto queda como está")
     a = ap.parse_args()
     d = a.carpeta
     hechos = ya_renombrados(d)
     fix = json.load(open(a.nombres, encoding="utf-8")) if a.nombres else {}
     pend = sorted(f for f in os.listdir(d)
                   if f.lower().endswith((".png", ".jpg", ".jpeg", ".webp")) and f not in hechos
-                  and (f.startswith("postfully-") or re.match(r"^ad\w*\.png$", f, re.I) or f in fix))
+                  and (f.startswith("postfully-") or re.match(r"^ad\w*\.png$", f, re.I) or f in fix)
+                  and (not a.solo or f in a.solo))
     if not pend:
         print("nada nuevo para nombrar"); return
     ocr = None

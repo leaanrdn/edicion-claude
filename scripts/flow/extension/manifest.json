@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Cola Flow",
+  "description": "Corre la cola de generación de una tanda dentro de la pestaña de Google Flow.",
+  "version": "0.2.0",
+  "minimum_chrome_version": "116",
+  "permissions": ["debugger", "downloads", "storage", "sidePanel"],
+  "host_permissions": ["https://flow.google.com/*", "https://flow-content.google/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://flow.google.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "side_panel": { "default_path": "panel.html" },
+  "action": { "default_title": "Cola Flow" }
+}

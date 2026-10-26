@@ -16,6 +16,32 @@
 - flags: argv[1..2] posicionales · --audio --guion --n --segs --vo
 - ⚠ `aire_bloques` marca «ruido del clip colgando NNN ms · LARGO» en una costura SEGUIDO, aunque `build.log` diga que esa misma costura se reco…
 
+### elegir.py
+`scripts/flow/elegir.py` · ⚠ con **Python312** (`"C:/Program Files/Python312/python.exe"`): el Python por defecto no trae whisper (26-10)
+- uso: `elegir.py <T> [--id X|X,Y|"c4-*"] [--seco] [-v]` · lee `<T>/_flow/cola.json` + `_flow/estado.json` (`{id: {estado: "bajado", variantes: ["Downloads/<T>/adN/_variantes/<id>__vK.mp4", …], intentos}}`) · copia el ganador a `destino`. `--seco` = sólo puntúa. Log sugerido: `<T>/_logs/` (crear la carpeta antes). Patrón en `--id` = sólo ítems con variantes bajadas; sin `--seco` NUNCA pisa un ítem `elegido_por: Leandro…` (lo saltea).
+- ✅ (26-10, Opus) b-roll = FILTRO, no juez: descarta sólo si no está el SUJETO (`nucleo()`: «Mujer», «Frasco de gotero Mentra») ni lo pedido (`resumir()`: prompt_imagen sin formato/edad/nacionalidad/pelo/luz/emoción) en ≥2 de 3 cuadros, + pipeta/texto/congelado como antes; la escena ordena (`match`) y si no coincide sale «⚠ escena distinta — mirar». H29 c4: ❤ pasa 1/5 → **5/5**, 1.º o empatado 5/5; 0 de 15 descartadas (antes 10). Negativos medidos (48 cuadros ajenos × 5 preguntas): la pregunta de escena da 3 «sí» falsos de 245; la del sujeto acepta cualquier mujer/frasco Mentra (es su trabajo). `--seco` cuenta el ❤ (`favorito_leandro`). Costo: +3 consultas Gemma por variante (~3 s).
+- ⚠ el gusto de Leandro entre variantes que pasan NO se mide (P05/P11 empatan 3/3; a-roll c4-OFERTA: ❤ v2 0,947 vs v3 0,951 = «click/clic»). Imágenes: mismo criterio, SIN medir todavía.
+
+### puente_flow.py
+`scripts/flow/puente_flow.py` · cualquier Python (sólo stdlib) · 0 tokens · puente LOCAL Claude ↔ extensión «Cola Flow v2» (`scripts/flow/extension-v2/README.md`; 127.0.0.1:8790, clave en `~/.cola-flow/clave.txt`; la extensión consulta, el puente nunca llama)
+- prender/ver: `python -I scripts/flow/puente_flow.py prender` (sin ventana; avisa si `extension-v2/selectores.json` ≠ el vivo) · `… estado [--json]` (fase, ítems, variantes, puntos, «NECESITA LA MANO», quién espera elección) · `… apagar` · `… clave` (si no se empareja sola → Avanzado › Clave)
+- cargar: `… broll bloques.txt [--carpeta H29/ad2] [--producto auto|siempre|nunca] [--modelo-imagen "Nano Banana Pro"]` · `… ugc bloques.txt --imagen <nombre en Flow> | --subir foto.png [--modo Fotogramas]` (si hay una lista pegada sin terminar, SE SUMA) · `… cola H29 --pieza c6 [--estado]` (`Downloads/H29/_flow/cola.json` + `estado.json`)
+- mando: `… empezar | pausa | seguir | frenar` · `… elegir <id> <n>` · `… reintentar <id>… | --fallados [--todo]` · `… ajustes --a-la-vez 3 [--pausa-envio 8-25] [--avisos no]` · `… tarea <task_id>` · `--esperar N` (default 30 s; salida 0 ok · 1 la extensión dijo que no · 3 todavía sin respuesta)
+- minutos por clip: `… tiempos H29 --pieza c6` (manifiestos `<T>/_flow/extension/<id>.json`) · `… tiempos COLA-FLOW/<fecha>` (`_cola-flow-*.json` de una lista pegada) · `… tiempos` (en vivo, de `/estado`) → por ítem img→lista, elección, envío→listo, listo→bajado, total + «Reloj: X min · N clips → Y min por clip» y la suma en serie
+- pruebas: `python -I -X utf8 scripts/flow/_pruebas/prueba_puente.py` · `node scripts/flow/_pruebas/maqueta_flow_v2.js todos`
+
+### registrar_bajadas.py
+`scripts/flow/registrar_bajadas.py` · cualquier Python (sólo stdlib) · 0 tokens · después de la extensión «Cola Flow» (`scripts/flow/extension/README.md`) y ANTES de `elegir.py`
+- uso: `python -I scripts/flow/registrar_bajadas.py <T|ruta> [--seco] [--elegir-favoritos]` · recorre `Downloads/<T>/*/_variantes/<id>__vK.*` + manifiestos `<T>/_flow/extension/<id>.json` → `_flow/estado.json`: video = `bajado` + `variantes` (si hay manifiesto, sólo las de esa corrida) + `intentos` (+1 si venía de `fallo`) + `favorito_leandro` (❤) · imagen = `elegido` + copia a `destino` si está libre · `--elegir-favoritos` = videos con ❤ → `elegido` (criterio piloto c4). Nunca toca un `elegido` ni pisa un `destino`; deja `estado.antes-registrar.json`. Salida 0 ok · 1 avisos ⚠ (`__v1 (1)` de Chrome, faltantes, selectores de la extensión desactualizados) · 2 uso.
+
+### identificar_flow.py
+`scripts/flow/identificar_flow.py` · se relanza solo con Python312 (numpy+whisper)
+- uso: `python scripts/flow/identificar_flow.py <carpeta> --tanda H29 [--tandas-ajenas H6,R74,R75] [--seco] [--aplicar] [--simular <_IDENTIFICACION.json>] [--umbral 0.8] [--salida <prefijo>]`. Sin `--aplicar` no mueve nada (informe `<T>/_IDENTIFICACION-seco.md/.json`). Método: título de Flow vs `prompt_video` (0 tokens) → Gemma sí/no sólo si no es claro → Whisper+similitud para a-roll (8 s) → hash vs `adN/` y banco → ajenos al banco (`<origen>_<slug>`, indexado). Detalle en el docstring.
+- ⚠ (26-10 chat 5) RE-MEDIDO `--seco --simular` sobre H29: **95,1 % (117/123)**, 49 consultas Gemma, 346 s → pasa el umbral; `--aplicar` recién en la próxima carpeta real. De las 6 diferencias, 5 = clip IDÉNTICO (mismo tamaño) a uno del banco `r75-h19-ad5_*` (15-10) que Leandro re-bajó el 25-10 y calza con un prompt de H29: el script dice «duplicado», a mano se asignó a la tanda (c2-P09 ×2 y c1-P17 con id correcto; `Breeze_moves_melisa_leaves` y `Hands_turning_dropper_bottle` sin id); 1 real (`Red_blood_cells_moving_slowly` → AJENO por «gemma no»).
+- ✅ (26-10) ARREGLADO el dup-del-banco (l.321: si calza con la tanda gana el calce, nota «también en el banco: …», el banco no se toca): re-medido **97,6 % (120/123)**, 321 s. El 1.er `--aplicar` real va con Leandro avisado.
+- ✅ (26-10, Opus) revisado: las 3 diferencias que quedan son errores de la MANO, no del script → **123/123 defendibles**, 333 s, 49 consultas. `Breeze_moves_melisa` y `Hands_turning_dropper` = clips de R75 (hash = banco del 15-10; título 0,9/0,87 contra R75 y 0,25/0,65 contra H29; c7 tiene 0 de 31 generados y c7-P29 deriva de c7-P05, que no existe); `Red_blood_cells_moving_slowly` = R74 (Gemma «no» también contra c2-P09). El nombre del banco NO sirve de pista de calce (es el mismo título + la tanda de origen). Nuevo en el .md: un clip VIEJO del banco que calza figura «(VIEJO, <ruta banco>)» y el ítem sigue en FALTA («sirve uno viejo: …») — decide Leandro si lo usa.
+- ⚠ la `_IDENTIFICACION.json` de H29 hecha «a mano» no es verdad absoluta (fue título+Gemma con criterio laxo): una diferencia con ella se revisa antes de «arreglar» el script.
+
 ### al_banco.py
 `scripts/banco/al_banco.py`
 - uso: `python scripts/banco/al_banco.py <lista.tsv> [--prompts <doc.md>] [--solo-origen]` (sin `--help`: se cae con IndexError). Cada renglón del TSV: `<nombre sin .mp4><TAB><carpeta del banco>[<TAB>NN]`; busca `Downloads/<nombre>.mp4`, lo COPIA con su nombre original a `BANCO CLIPS MENTRA LABS/<carpeta>/` e indexa (indexar_local → consolidar → indexar_gemma_local --solo).
@@ -870,7 +896,8 @@
 ### renombrar_comentarios.py
 `scripts/componer/renombrar_comentarios.py` · **.venv-voz**
 - uso: renombrar_comentarios.py — nombra cada captura de comentario con el TEXTO que muestra (OC…
-- flags: --carpeta V · --aplicar · --nombres V
+- flags: --carpeta V · --aplicar · --nombres V · --solo V
+- ⚠ (26-10, COORDINADOR H49 ad9) Card nueva que hizo Leandro: `--aplicar` sin `--solo` renombra TODAS las `postfully-*` pendientes (las de TikTok con OCR roto) → `--solo <archivo> --nombres fix.json --aplicar` y después `limpiar_comentarios.py --solo "<nombre nuevo>"`. El OCR pierde acentos y lee «¿» como «i»: el nombre va con acentos y sin «?» (Windows). Ya fuerza UTF-8 (antes cp1252 rompía en el «→»).
 
 ### renombrar_tanda.py
 `scripts/sistema/renombrar_tanda.py`

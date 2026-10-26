@@ -12,10 +12,15 @@ en estado `bajado` (con `--id X`, ése aunque ya esté `elegido`: re-elige). Por
                 acento (regex NEUTRO de `qa_clips_generados`) · cadencia fon/s (misma cuenta que `cadencia_clip.py`,
                 con las palabras ya transcriptas: no se carga un 2.º Whisper). Gana el que dice el bloque completo;
                 ninguno → fallo «audio cortado» / «no dice el bloque» / «acento».
-  video_broll   `freezedetect` (cuadro congelado > 0,5 s descarta) + Gemma local (`leer_frames --local`) sobre 3
-                cuadros: ¿se ve <sujeto del prompt, ≤12 palabras>? · ¿texto/subtítulos superpuestos? (≥2 de 3
-                descarta, 1 penaliza) · ¿pipeta/gotero en la boca? (sólo si el prompt habla de gotero/boca; ≥1 descarta).
-  imagen / imagen_fija   Gemma: ¿coincide con el prompt? y, si el prompt nombra Mentra, ¿se ve la etiqueta del frasco?
+  video_broll   FILTRO, no juez (26-10): `freezedetect` (cuadro congelado > 0,5 s descarta) + Gemma local
+                (`leer_frames --local`) sobre 3 cuadros: ¿se ve <lo pedido: prompt_imagen sin formato/edad/nacionalidad/
+                pelo/luz/emoción, ≤30 palabras por cláusula>? (ORDENA) · ¿se ve <el sujeto: «Mujer», «Frasco de gotero
+                Mentra»…>? (descarta sólo si no está NI el sujeto NI lo pedido en ≥2 de 3; escena distinta = ⚠ aviso) ·
+                ¿texto/subtítulos superpuestos? (≥2 de 3 descarta, 1 penaliza) · ¿pipeta/gotero en la boca? (sólo si el
+                prompt habla de gotero/boca; ≥1 descarta). El gusto de Leandro entre variantes que pasan NO se mide.
+  imagen / imagen_fija   Gemma: ¿coincide con el prompt? (si no, ¿está el sujeto? → pasa con aviso) y, si el prompt
+                nombra Mentra, ¿se ve la etiqueta del frasco?
+  --seco con `favorito_leandro` (❤ en Flow) en estado.json: marca el ❤ y cuenta si pasa / si queda 1.º.
 
 El ganador se COPIA a `destino` (estado `elegido` + `puntajes`). Sin ganador: estado `fallo` + `motivo`, y
 `"regenerar": true` si `intentos` < 3. `--seco`: puntúa e imprime, no copia ni toca estado.json.
@@ -221,20 +226,78 @@ def puntuar_aroll(f, item, modelo_w):
 
 
 # ─────────────────────────────────────────────── VISUAL (Gemma local)
-def resumir(item, n=12):
-    """Sujeto y acción del prompt, ≤n palabras, sin muletillas de formato. Override: item['sujeto']."""
+# 26-10: la pregunta salía de las 12 primeras palabras del prompt_imagen («selfie mirror shot», «Mujer argentina 60 años de
+# pelo castaño…», «…mesa de madera junto») → Gemma decía «no» a 10 de 15 variantes buenas (4 ❤ de Leandro). Ahora se saca lo
+# que un cuadro no puede confirmar (formato/cámara, nacionalidad, edad, pelo, encuadre, luz suelta, emoción) y se corta por
+# cláusula, nunca a mitad de frase.
+_FUERA = [
+    r"^\s*sobre\s*«[^»]*»\s*:?",
+    r"\bugc\b,?", r"\biphone( selfie)?( shot)?\b", r"\bselfie( mirror)?( shot)?\b:?", r"\bmirror shot\b",
+    r"\bpov( en primera persona)?( de)?\b:?", r"\bvista cenital\b:?", r"\bcámara cenital( cercana)?\b", r"\ben plano cenital\b",
+    r"\b(primer plano|plano detalle|plano medio|plano cercano|plano general|plano abierto|close-up)( corto| cercano| cenital| frontal)?"
+    r"( del| de la| de los| de las| de)?\b:?",
+    r"\brender 3d\b(( médico| pictórico| publicitario| ultrarrealista| realista| microscópico| macro| vertical| 9:16)\b)*( de tono \w+)?"
+    r"( del| de la| de los| de las| de)?\b:?",
+    r"\bover the shoulder( shot)?\b", r"\bmacro( shot)?( de| del)?\b:?", r"\b3d pixar\b", r"\b(vertical )?9:16\b", r"\bultrarrealista\b",
+    r"\b(no text|sin texto|no dialogue)\b", r"\bnadie( más)? en cuadro( salvo [^.;]*)?", r"\bsin personas\b",
+    r"(?<!de )\b(argentin[oa]s?|latin[oa]s?)\b", r"\b\d{1,2} años\b", r"\bcon canas\b",
+    r"\b(de )?pelo (castaño|oscuro|negro|rubio|blanco|gris|canoso|corto|largo|lacio|liso|ondulado|enrulado|rizado|recogido|"
+    r"suelto|teñido|rojo|colorado|morocho|entrecano|despeinado)[^,.;]*",          # el color/corte; «se acomoda el pelo» queda
+    r"\b(no )?mira a cámara\b", r"\bvista de frente\b", r"\bde frente\b",
+    r"\b((el|los|la|las) \w+ )?(llenan?|llenando) (medio|todo el) cuadro\b",
+    r"\bs[oó]lo (las|la) manos?( en cuadro)?\b", r"\bfondo desenfocado\b", r"\bvista cercana\b",
+]
+_CLAUSULA_FUERA = re.compile(
+    r"^((con )?luz\b|tono\b|mism[oa]s?\b|(vista )?(frontal|lateral)$|(de )?perfil$|"
+    r"(cansad|angustiad|seren|aliviad|tranquil|preocupad|resignad|desanimad|frustrad|content|sonrient|expresiv|"
+    r"relajad|feliz|triste|en calma|atent|concentrad|pensativ|molest|segur|seri)\w*$)", re.I)
+_CORTE_NUCLEO = re.compile(r"\s(sobre|en|frente|junto|al lado|dentro|detrás|delante|debajo|bajo|encima|de pie|con|mientras|que|"
+                           r"sentad\w*|acostad\w*|apoyad\w*|recostad\w*|parad\w*)\b", re.I)
+_SOLO_MANOS = re.compile(r"^(las |unas |una |la )?manos?( de (una |un )?(mujer|hombre|persona))?$", re.I)
+_GERUNDIO = re.compile(r"\b\w+(ando|iendo)\b[^,;]*", re.I)
+
+
+def resumir(item, n=30):
+    """Lo que se PIDIÓ ver (prompt_imagen sin lo que un cuadro no confirma), ≤n palabras cortando por cláusula.
+    Override: item['sujeto']."""
     if item.get("sujeto"):
         return " ".join(item["sujeto"].split()[:n])
-    t = item.get("prompt_imagen") or item.get("prompt_video") or ""
-    for pat in (r"\bugc,?\s*iphone shot\.?", r"\b3d pixar\.?", r"\brender 3d( m[eé]dico)?( ultrarrealista| realista)?( vertical)?( 9:16)?",
-                r"\bvertical 9:16\b", r"\b9:16\b", r"\bsin texto\.?", r"\bno text\.?", r"\bno dialogue\.?",
-                r"\bnadie( m[aá]s)? en cuadro( salvo [^.]*)?\.?", r"\bplano medio\.?", r"\bclose-up de\b",
-                r"\bprimer plano de\b"):
+    t = (item.get("prompt_imagen") or item.get("prompt_video") or "").split("`")[0]   # colas viejas: «`Veo 3.1:`…»
+    for pat in _FUERA:
         t = re.sub(pat, " ", t, flags=re.I)
-    t = re.sub(r",?\s*(con )?fondo [^,.]*", " ", t, flags=re.I)
-    t = re.sub(r"\s+", " ", t).strip(" .,;")
-    t = re.split(r"(?<=[a-záéíóú])\.\s", t)[0]
-    return " ".join(t.split()[:n]) or (item.get("id") or "")
+    claus = []
+    for frase in re.split(r"[.;:](?:\s|$)", t + " "):
+        for c in frase.split(","):
+            c = re.sub(r"\s+", " ", c).strip(" .,;:")
+            if len(c) > 2 and not _CLAUSULA_FUERA.match(c):
+                claus.append(c)
+    out, nw = [], 0
+    for c in claus:
+        if out and nw + len(c.split()) > n:
+            break
+        out.append(c)
+        nw += len(c.split())
+    s = ", ".join(out)
+    return s[:1].upper() + s[1:] if s else (item.get("id") or "")
+
+
+def nucleo(item):
+    """El sujeto/objeto principal (1.ª cláusula del resumen, sin dónde ni cómo): «Mujer», «Frasco de gotero Mentra»,
+    «Manos de mujer sosteniendo la caja…». Es lo que tiene que estar sí o sí; lo demás (escena) sólo ordena."""
+    if item.get("sujeto"):
+        return item["sujeto"]
+    r = resumir(item)
+    # una cláusula que arranca con «desde/sobre/junto…» dice DÓNDE, no QUÉ («POV desde la cama»): se saltea
+    claus = [x for x in r.split(", ") if not re.match(r"(desde|sobre|junto|frente|detrás|delante)\b", x, re.I)] or [r]
+    s = re.sub(r"^(se ven? |en |de (?=una?\b))", "", claus[0].split("(")[0], flags=re.I).strip()
+    c = _CORTE_NUCLEO.split(s, maxsplit=1)[0].strip(" ,.") or s
+    if re.search(r"\s(un|una|el|la|los|las|de|del|y)$", c, re.I):
+        c = s
+    if _SOLO_MANOS.match(c):      # «Manos de mujer»: importa qué sostienen/hacen → el 1.er gerundio
+        m = _GERUNDIO.search(r)
+        if m:
+            c += " " + _CORTE_NUCLEO.split(m.group(0), maxsplit=1)[0].strip(" ,.")
+    return c[:1].upper() + c[1:]
 
 
 def cuadros(f, n=3):
@@ -316,12 +379,13 @@ def puntuar_broll(f, item, gemma):
     fz = freeze_max(f)
     if fz > FREEZE_MAX:
         return {"ok": False, "score": 0.0, "freeze": fz, "motivo": f"cuadro congelado {fz:.1f} s"}
-    suj = resumir(item)
+    suj, nuc = resumir(item), nucleo(item)
     d, fr = cuadros(f)
     try:
         if not fr:
             return {"ok": False, "score": 0.0, "freeze": fz, "motivo": "no se pudieron sacar cuadros"}
-        ve = [gemma.si(x, f"¿Se ve en la imagen: {suj}?") for x in fr]
+        ve = [gemma.si(x, f"¿Se ve en la imagen: {suj}?") for x in fr]          # parecido al pedido entero: ORDENA
+        vn = [gemma.si(x, f"¿Se ve en la imagen: {nuc}?") for x in fr] if nuc != suj else ve   # el sujeto: FILTRA
         ctx = " ".join(str(item.get(k) or "") for k in ("prompt_imagen", "prompt_video", "id"))
         # un frasco Mentra / cartel trae texto legítimo y Gemma no distingue etiqueta de subtítulo: ahí no se pregunta
         tx = [] if re.search(r"mentra|frasco|etiqueta|label|cartel|sign", ctx, re.I) else \
@@ -330,24 +394,28 @@ def puntuar_broll(f, item, gemma):
             if GOTERO.search(ctx) else []
     finally:
         shutil.rmtree(d, ignore_errors=True)
-    match = sum(ve) / len(fr)
-    r = {"freeze": fz, "match": round(match, 2), "cuadros_con_texto": sum(tx), "cuadros_con_pipeta": sum(pip),
-         "sujeto": suj, "ok": False}
-    score = match - (0.34 if sum(tx) == 1 else 0.0)
+    match, pres = sum(ve) / len(fr), sum(vn) / len(fr)
+    r = {"freeze": fz, "match": round(match, 2), "sujeto_visto": round(pres, 2), "cuadros_con_texto": sum(tx),
+         "cuadros_con_pipeta": sum(pip), "sujeto": suj, "ok": False}
+    # 26-10: FILTRO, no juez. Se descarta lo ROTO (no está el sujeto ni nada de lo pedido, pipeta, texto, congelado);
+    # una escena distinta (otra mesa, otro fondo) no descarta: ordena y avisa (Leandro eligió así en H29 c4-P07).
+    score = match + 0.1 * pres - (0.34 if sum(tx) == 1 else 0.0)
     r["score"] = round(score, 3)
     if sum(pip) >= 1:
         r["motivo"] = "pipeta/gotero dentro de la boca"
-    elif match < MATCH_MIN:
-        r["motivo"] = f"no coincide con el prompt (se ve en {sum(ve)}/{len(fr)} cuadros: «{suj}»)"
+    elif max(match, pres) < MATCH_MIN:
+        r["motivo"] = f"no se ve el sujeto («{nuc}»: {sum(vn)}/{len(fr)}) ni lo pedido ({sum(ve)}/{len(fr)})"
     elif sum(tx) >= 2:
         r["motivo"] = "texto/subtítulos quemados"
     else:
         r["ok"], r["motivo"] = True, None
+        if match < MATCH_MIN:
+            r["aviso"] = f"escena distinta a la pedida ({sum(ve)}/{len(fr)}); está «{nuc}»"
     return r
 
 
 def puntuar_imagen(f, item, gemma):
-    suj = resumir(item, 14)
+    suj, nuc = resumir(item), nucleo(item)
     from PIL import Image
     with Image.open(f) as im:                       # chica: Gemma no necesita 2K
         im = im.convert("RGB")
@@ -357,19 +425,23 @@ def puntuar_imagen(f, item, gemma):
         im.save(p)
     try:
         coincide = gemma.si(p, f"¿La imagen coincide con esta descripción: {suj}?")
+        # mismo criterio que el b-roll (26-10, sin medir en imágenes): si no coincide entera, ¿está al menos el sujeto?
+        sujeto = coincide or (nuc != suj and gemma.si(p, f"¿Se ve en la imagen: {nuc}?"))
         ctx = (item.get("prompt_imagen") or "")
         mentra = bool(re.search(r"mentra", ctx, re.I))
         etiqueta = gemma.si(p, "¿Se ve el frasco con su etiqueta de texto legible?") if mentra else None
     finally:
         shutil.rmtree(d, ignore_errors=True)
-    r = {"coincide": coincide, "etiqueta": etiqueta, "sujeto": suj, "ok": False,
-         "score": round(float(coincide) + (0.5 if etiqueta else 0.0), 2)}
-    if not coincide:
-        r["motivo"] = f"no coincide con el prompt («{suj}»)"
+    r = {"coincide": coincide, "sujeto_visto": bool(sujeto), "etiqueta": etiqueta, "sujeto": suj, "ok": False,
+         "score": round(float(coincide) + 0.1 * bool(sujeto) + (0.5 if etiqueta else 0.0), 2)}
+    if not sujeto:
+        r["motivo"] = f"no se ve el sujeto («{nuc}») ni coincide con el prompt"
     elif etiqueta is False:
         r["motivo"] = "etiqueta del frasco Mentra no visible"
     else:
         r["ok"], r["motivo"] = True, None
+        if not coincide:
+            r["aviso"] = f"escena distinta a la pedida; está «{nuc}»"
     return r
 
 
@@ -381,7 +453,8 @@ def main(argv):
     tanda_arg = argv[0]
     seco = "--seco" in argv
     verbose = "-v" in argv or "--verbose" in argv
-    solo = argv[argv.index("--id") + 1] if "--id" in argv else None
+    # --id X · --id X,Y · --id "c4-*" (26-10: varios o un patrón; re-elige aunque ya estén `elegido`)
+    solo = [s for s in argv[argv.index("--id") + 1].split(",") if s] if "--id" in argv else None
 
     tdir = _tanda_dir(tanda_arg)
     cola_p, est_p = tdir / "_flow" / "cola.json", tdir / "_flow" / "estado.json"
@@ -391,10 +464,20 @@ def main(argv):
     estado = Estado(est_p, seco)
     est = estado.leer()
 
+    from fnmatch import fnmatchcase
+    def pedido(i):   # id exacto → siempre (como antes); patrón → sólo lo que ya tiene variantes bajadas
+        return any(i["id"] == s or (fnmatchcase(i["id"], s) and est.get(i["id"], {}).get("variantes")) for s in solo)
     pend = [i for i in items.values()
-            if (est.get(i["id"], {}).get("estado") == "bajado" and solo is None) or i["id"] == solo]
-    if solo and solo not in items:
-        sys.exit(f"!! el id {solo} no está en la cola")
+            if (est.get(i["id"], {}).get("estado") == "bajado" and solo is None) or (solo and pedido(i))]
+    for s in solo or []:
+        if not any(fnmatchcase(k, s) for k in items):
+            sys.exit(f"!! el id {s} no está en la cola")
+    if not seco:   # lo que eligió Leandro (❤ en Flow) no se pisa; para medir contra su ❤: --seco
+        lean = [i["id"] for i in pend if est.get(i["id"], {}).get("estado") == "elegido"
+                and str(est[i["id"]].get("elegido_por", "")).startswith("Leandro")]
+        for k in lean:
+            print(f"SALTO {k}: lo eligió Leandro ({est[k].get('elegido')}), no se pisa — medir con --seco")
+        pend = [i for i in pend if i["id"] not in lean]
     if not pend:
         print("nada para elegir (ningún ítem en estado `bajado`)")
         return 0
@@ -404,7 +487,7 @@ def main(argv):
           f"{sum(i.get('tipo') == 'video_broll' for i in visual)} b-roll · "
           f"{sum(i.get('tipo', '').startswith('imagen') for i in visual)} imagen" + ("  [--seco]" if seco else ""))
     logp = tdir / "_logs" / "flow.log"
-    res = {"elegido": 0, "fallo": 0}
+    res = {"elegido": 0, "fallo": 0, "con_fav": 0, "fav_ok": 0, "fav_1ro": 0}
 
     def cerrar(item, filas, tipo_pun):
         """filas = [(var_path, resultado)] -> elige, copia, anota estado."""
@@ -420,7 +503,8 @@ def main(argv):
                 shutil.copy2(gan, dst)
             estado.poner(id_, estado="elegido", elegido=Path(gan).name, puntajes=puntajes, motivo=None, regenerar=None)
             res["elegido"] += 1
-            linea = f"OK   {id_:34.34} {Path(gan).stem.split('__')[-1]} de {len(filas)} · score {rg['score']}"
+            linea = f"OK   {id_:34.34} {Path(gan).stem.split('__')[-1]} de {len(filas)} · score {rg['score']}" \
+                + (f"  ⚠ {rg['aviso']} — mirar" if rg.get("aviso") else "")
         else:
             mejor = max(filas, key=lambda x: x[1]["score"])[1] if filas else {"motivo": "sin variantes"}
             motivo = mejor.get("motivo") or "ninguna variante pasa"
@@ -428,11 +512,21 @@ def main(argv):
             estado.poner(id_, estado="fallo", motivo=motivo, puntajes=puntajes, regenerar=regen)
             res["fallo"] += 1
             linea = f"FALLO {id_:33.33} {motivo}" + ("  → regenerar" if regen else f"  (intentos {e.get('intentos')})")
+        # el ❤ de Leandro en Flow (registrar_bajadas) = la verdad para medir: ¿pasa el filtro? ¿queda 1.º?
+        fav = e.get("favorito_leandro")
+        rf = puntajes.get(fav) if fav else None
+        if rf is not None:
+            res["con_fav"] += 1
+            res["fav_ok"] += bool(rf["ok"])
+            res["fav_1ro"] += bool(rf["ok"]) and rf["score"] >= max(r["score"] for _, r in buenas)
+            linea += "  ❤ " + ("pasa" if rf["ok"] else "DESCARTADO")
         print(linea)
         if verbose or seco:
+            if filas and filas[0][1].get("sujeto"):
+                print(f"       pregunta: «{filas[0][1]['sujeto']}»")
             for p, r in filas:
                 extra = {k: v for k, v in r.items() if k not in ("texto", "sujeto", "motivo", "ok")}
-                print(f"       {Path(p).name:34.34} {'ok ' if r['ok'] else 'NO '} {extra}"
+                print(f"     {'❤' if Path(p).name == fav else ' '} {Path(p).name:34.34} {'ok ' if r['ok'] else 'NO '} {extra}"
                       + (f"  — {r['motivo']}" if r.get("motivo") else ""))
                 if r.get("texto") and (verbose or seco):
                     print(f"         dice: «{r['texto'][:110]}»")
@@ -479,7 +573,9 @@ def main(argv):
         finally:
             g.cerrar()
 
-    print(f"-- {res['elegido']} elegido(s) · {res['fallo']} fallo(s)")
+    print(f"-- {res['elegido']} elegido(s) · {res['fallo']} fallo(s)"
+          + (f" · ❤ de Leandro: pasa {res['fav_ok']}/{res['con_fav']}, queda 1.º (o empatado) {res['fav_1ro']}/{res['con_fav']}"
+             if res["con_fav"] else ""))
     return 0
 
 
