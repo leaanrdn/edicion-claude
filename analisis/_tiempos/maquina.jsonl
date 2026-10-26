@@ -1679,3 +1679,5 @@
 {"ts": "2026-10-26 00:14:42", "commit_pct": 83.6, "ram_pct": 89.7, "cpu_pct": null, "gpu_mem_mb": 2200, "gpu_util": 16, "disco_libre_gb": 4.9}
 {"ts": "2026-10-26 00:14:43", "commit_pct": 83.7, "ram_pct": 90.3, "cpu_pct": null, "gpu_mem_mb": 2200, "gpu_util": 16, "disco_libre_gb": 4.9}
 {"ts": "2026-10-26 00:14:44", "commit_pct": 82.4, "ram_pct": 90.0, "cpu_pct": null, "gpu_mem_mb": 2198, "gpu_util": 9, "disco_libre_gb": 4.9, "top": null}
+{"ts": "2026-10-26 00:14:45", "commit_pct": 82.0, "ram_pct": 90.3, "cpu_pct": null, "gpu_mem_mb": 2181, "gpu_util": 7, "disco_libre_gb": 5.0}
+{"ts": "2026-10-26 00:14:46", "commit_pct": 82.2, "ram_pct": 90.2, "cpu_pct": null, "gpu_mem_mb": 2179, "gpu_util": 20, "disco_libre_gb": 5.3}
