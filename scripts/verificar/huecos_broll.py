@@ -192,6 +192,14 @@ def eventos(E):
     for r in ed.get("rotulos") or []:
         if "desde" in r and "hasta" in r:
             ev += [(float(r["desde"]), "rótulo"), (float(r["hasta"]), "rótulo fin")]
+    # LETTERBOX (25-10): zooms de la ventana y sub apilado cuentan como evento
+    for z in (lee(E / "_letterbox.json").get("zooms") or []):
+        ev.append((float(z[0]), "zoom letterbox"))
+        if len(z) < 4 or z[3] != "mantener":
+            ev.append((float(z[1]), "zoom letterbox fin"))
+    for b in (lee(E / "_sub_apilado.json").get("bloques") or []):
+        ev += [(b["t0"], "sub apilado"), (b["t1"], "sub apilado fin")]
+        ev += [(f["t"], "sub apilado renglon") for f in b.get("filas", [])]
     return ev, anim
 
 

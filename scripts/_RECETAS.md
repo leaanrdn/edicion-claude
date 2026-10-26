@@ -477,6 +477,7 @@
 `scripts/verificar/huecos_broll.py` · [ruta]
 - uso: huecos_broll.py — ¿dónde corre el talking-head SOLO más de N s? (Leandro 29-09, FOUNDER GON: «no pasar más de 5 segundos sin b-roll… cuando deja de s…
 - flags: edit · pieza · --max V · --video V · --legacy
+- ⚠ (25-10, LETTERBOX) Cuenta como evento los `zooms` de `edit/_letterbox.json` y los bloques/filas de `edit/_sub_apilado.json` (sólo si existen). Sin esos json, el hueco real sigue en ROJO (probado en copia sintética de H65 ad1). Copia previa: `_backup-motor/2026-10-25-huecos-letterbox/`.
 - ⚠ (07-10 R4-SUSC ad5, atajo) Pieza de 16 s con verde + 2 cutaways + zoom + card sin `marco_pip`/`split_aroll` → Matte sólo de la ventana (97 …
 
 ### iconos_tachados.py
