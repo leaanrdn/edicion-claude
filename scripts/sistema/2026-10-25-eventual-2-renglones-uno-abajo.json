@@ -1,0 +1,12 @@
+{
+ "fecha": "25-10",
+ "quien": "Leandro",
+ "cita": "el texto eventual \"LO QUE\" \"NO HACE\" está mal. minimo ponlo un renglón abajo, no importa que tape aunque sea 1seg",
+ "reglas_archivo": "reglas/SUBS-CARTELES-OVERLAYS.md",
+ "reglas_seccion": "## Subtítulo: 7 animaciones y 2 tamaños (22-10)",
+ "reglas_texto": "⛔⛔ (25-10, Leandro, H65 ad1 V2) TEXTO EVENTUAL de 2 renglones a destempo (renglón 1 entra desde la IZQUIERDA, renglón 2 desde la DERECHA): el renglón 2 va UN RENGLÓN MÁS ABAJO que el 1 (apilados en y), NUNCA lado a lado en la misma altura: al entrar con movimiento se cruzan y se leen mezclados («LO QUNO HACE»). Separarlos sólo en x no alcanza: la prueba de solapamiento se hace EN TODO EL RECORRIDO de la entrada, no sólo en la posición final. Si por falta de aire el renglón de abajo tapa la CARA, se acepta hasta ~1 s (Leandro: «no importa que tape la cara aunque sea 1 seg»): primero que se lea. Excepción puntual a `texto_vs_cara_final` para ese tramo → declararla. (Leandro 25-10: «el texto eventual LO QUE / NO HACE está mal. minimo ponlo un renglón abajo, no importa que tape aunque sea 1seg» · «no importa que tape la cara aunque sea 1 seg la cara decia»)",
+ "skills": ["edicion-aroll", "composicion", "ritmo"],
+ "skill_texto": "(25-10, Leandro) Eventual de 2 renglones a destempo = APILADOS (renglón 2 un renglón más abajo), nunca lado a lado: en la entrada se cruzan («LO QUNO HACE»); el solapamiento se mide en todo el recorrido; tapar la CARA ~1 s se acepta (declarado).",
+ "recordatorio": "25-10: eventual de 2 renglones a destempo = renglón 2 UN RENGLÓN ABAJO (apilados), nunca lado a lado; medir el cruce durante la entrada; tapar la CARA ~1 s se acepta.",
+ "imprevisto": {"sintoma": "(25-10, COORDINADOR H65 ad1 V2) «LO QUE» (desde izq) y «NO HACE» (desde der) en la misma altura, separados en x: durante la entrada se cruzan y se lee «LO QUNO HACE»; Gemini dijo «no se tapan» mirando cuadros con los textos ya quietos", "causa": "la separación se midió sólo en la posición final; ningún gate mide eventual contra eventual cuadro a cuadro durante la animación", "accion": "apilar en y; verificar con cuadros DENTRO de la entrada (cada 1-2 cuadros) y no sólo al final"}
+}

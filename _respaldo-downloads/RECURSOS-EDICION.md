@@ -28,7 +28,7 @@ Se elige UNO de cada columna por video, y vale para todo el video.
 | KARAOKE | la frase entera; la palabra dicha se pinta de color | estilo `1` (LIMÓN) · `2` (MANDARINA) | SÓLO 1 renglón | **no** |
 | K-BOLD | caja de color detrás de la palabra dicha | estilo `4` rojo · `5` naranja · `karaoke_caja` | SÓLO 1 renglón | **no** |
 | SECO (PALABRA) | UNA palabra a la vez, exacta, sin animación (nunca se saltea una corta) | estilo `palabra` | palabra por encuadre | sí |
-| POP | una palabra a la vez que entra con pop | estilo `palabra` + `sub_entrada: {tipo: pop}` | SÓLO palabra por encuadre | sí |
+| POP | una palabra a la vez; (25-10, = la de la REFERENCIA) la palabra ENTERA (letra + nube juntas) aparece al 94 % UN cuadro y al siguiente al 100 %, desde su centro; sin fundido, sin traslado, sin rebote; salida SECA. En cuadros, no en ms (a 30 fps = 33 ms) | estilo `palabra` + `sub_entrada: {tipo: pop}` (el `ms` ya no cuenta) · en cartel/eventual: `texto_pantalla.py --estilo sombra --sombra nube --entrada pop` | SÓLO palabra por encuadre (sub) | sí |
 | ~~APERTURA (sube)~~ | ⛔ NO SE USA (25-10, Leandro: «en PALABRA solo SECO o POP») | ~~`sub_entrada: {tipo: sube}`~~ | — | no |
 
 - ⛔ La APERTURA sobre frases (1-2 renglones) y las aperturas baja/fundido/derecha/izquierda del sub quedan FUERA (22-10 noche).
@@ -110,7 +110,7 @@ Retoques del sub (se suman a cualquier estilo): DORADO `palabras_estilo` · SOMB
 | nombre | look | id |
 |---|---|---|
 | SOMBRA | blanca con sombra negra difusa — ⛔ SÓLO CARTEL (en eventual pasa a NUBE) | `sombra` |
-| NUBE (C) | blanca con halo negro difuso en capas | `sombra --sombra nube` |
+| NUBE (C) | (25-10, = la de la REFERENCIA) halo negro puro, 1 gauss de la letra dilatada, corrido abajo-derecha: dilat. 0,145 · σ 0,105 · +0,047/+0,046 (× alto de letra), 2 capas → pico 0,84-0,86 y alcance 0,35 del alto; sin contorno. Vale en cartel, texto eventual y subtítulo (`shadow_style: "nube"`; el ESTÁNDAR del sub sigue siendo `silueta`) | `sombra --sombra nube` |
 | NUBE SUAVE (D) | la misma nube al 72 % de negro | `sombra --sombra nube-suave` |
 | CONTORNO | blanca con contorno negro — ⛔ SÓLO CARTEL (borde) | `contorno` |
 | MAYÚSCULA | MAYÚS blanca, APRETADA, borde fino y sombra — ⛔ SÓLO CARTEL (borde) | `mayuscula` |
@@ -192,6 +192,9 @@ Los tres: de vez en cuando; **nunca dos veces de la misma manera en la tanda**. 
 - **BYN** `byn_tramo.py <edit/> --tramo T0 T1` — el tramo exacto en blanco y negro (saturación 0 al cuadro, sin rampas, contraste ×1,06); el color vuelve SECO. Dos maneras (la herramienta no asume ninguna): **(a) CITA de lo malo** («te dijeron que no tiene arreglo») en B/N y el color vuelve con la refutación · **(b) ACLARACIÓN rápida** («pero antes tenés que saber algo»), con o sin texto eventual. No abusar.
 - **DESENFOQUE** `desenfoque_tramo.py <edit/> --tramo T0 T1 [--sigma 7 --oscuro 0.66 --rampa 4]` — el a-roll se desenfoca y oscurece en 4 cuadros y se suelta seco; encima textos eventuales (cartel sin fondo `--desde/--hasta`; el sub se oculta solo en esa ventana, una sola lectura).
 
+- **VENTANA QUE GIRA** (25-10, H65 ad5) `scripts/componer/ventana_gira.py` — FONDO del croma: tarjeta oscura que sale girando de detrás de la cabeza con dato en dorado + línea dorada; muestra `MUESTRAS-RECURSOS/MUESTRA-H65-VENTANA-GIRA.mp4`. Una vez por tanda.
+- **CASCADA DE FOTOS** (25-10, H65 ad6) `scripts/componer/cascada_fotos.py` — 4 fotos-card caen escalonadas en el panel de arriba del split; muestra `MUESTRAS-RECURSOS/MUESTRA-H65-CASCADA-FOTOS.mp4`. Distinta de la cascada de comentarios.
+
 ## I · Cuadro: apertura, transición, zoom
 - **Apertura** (`fx_pass.py --apertura`): AGRESIVA (default) · SUAVE `estandar` · SIN `off`.
 - **Transición:** CORTE (default) · WHIP `whip_espejo.py` · GOLPE `apertura_agresiva.py --en t`. La LUZ (`--every 1`) NO se usa salvo excepción (`reglas/TRANSICIONES-RITMO-SONIDO.md`).
@@ -202,6 +205,9 @@ TALKING · DUALCAST · COMENTARIO · AUTORIDAD · DOCTOR (`/croma-pip`) · ANIMA
 
 ## (no visual) Sonido
 WHOOSH · DING · CLICK (`sfx_presets.py`) · AMBIENTE (`sonido_broll`) · PAUSA `pausa_sfx.py` · CAMA `sfx_cama.py` · MÚSICA `MUSIC/_CATALOGO.md`.
+
+- **LETTERBOX** (25-10, H65 ad1) `letterbox.py <edit/> --ventana-y 430 --ventana-alto 1100 --cita "TEXTO" --fuente <ttf> [--zoom ...]` — ventana 1080x1100 con difuminado, barras negras, CITA fija en la barra de arriba, zoom sólo dentro de la ventana. Muestra: FOUNDER-H65-RENOVADA-10 ad1. Receta en _RECETAS.
+- **SUB APILADO (LETTERBOX)** (25-10 noche) `sub_apilado.py <video_in> <video_out> --json spec.json` — 3-4 renglones por rol (A conector blanco · B verbo dorado · C matiz serif itálica blanca · D remate MAYÚS dorado), secos, nube, al costado, se vacía en cada corte de plano; reemplaza al sub y a los eventuales dentro del letterbox. Receta en _RECETAS.
 
 ## K · No existe todavía
 GLITCH · KENBURNS · SLIDE (b-roll) · RISER · CHIP. Se pide como «armar X».

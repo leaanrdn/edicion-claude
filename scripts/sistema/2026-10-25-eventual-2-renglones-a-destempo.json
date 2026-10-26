@@ -1,0 +1,12 @@
+{
+ "fecha": "25-10",
+ "quien": "Leandro",
+ "cita": "los renglones del texto eventual \"MUY SIMPLE\" deben entrar a destempo y con apertura. \"MUY\" de izquierda a derecha, y \"SIMPLE\" de derecha a izquierda; ambas en movimiento+opacidad.",
+ "reglas_archivo": "reglas/SUBS-CARTELES-OVERLAYS.md",
+ "reglas_seccion": "## Cartel del hook: alternancia y posición fija (10-10)",
+ "reglas_texto": "⛔⛔ (25-10, Leandro, H65 ad3 «MUY / SIMPLE» — 2.ª vez de la regla 15-10 «renglones jamás comparten tempo ni apertura») TEXTO EVENTUAL de 2 renglones = SIEMPRE dos carteles eventuales separados, A DESTEMPO (cada renglón en el ataque de SU palabra −2 cuadros) y con APERTURA de movimiento + opacidad, en direcciones OPUESTAS: renglón 1 entra desde la IZQUIERDA (va de izquierda a derecha), renglón 2 desde la DERECHA (va de derecha a izquierda) — `--entrada izquierda` / `--entrada derecha` (receta V11a: desliza 160 px + fundido). Salen juntos en corte. Error del coordinador H65: el plan puso «LO QUE / NO HACE», «NO TAPA / EL RUIDO», «MUY / SIMPLE» como UN cartel de 2 renglones que entraba junto en corte. La ficha escribe cada renglón con su tiempo y su lado.",
+ "skills": ["edicion-aroll", "composicion", "ritmo"],
+ "skill_texto": "(25-10, Leandro) Eventual de 2 renglones = 2 carteles a DESTEMPO: renglón 1 entra desde la IZQUIERDA, renglón 2 desde la DERECHA, con movimiento + opacidad (`--entrada izquierda|derecha`); salen juntos en corte. Nunca los dos renglones juntos.",
+ "recordatorio": "25-10: eventual de 2 renglones = 2 carteles a destempo, renglón 1 desde la IZQUIERDA y renglón 2 desde la DERECHA (movimiento+opacidad); nunca juntos.",
+ "imprevisto": {"sintoma": "(25-10, COORDINADOR H65) Eventuales de 2 renglones («MUY / SIMPLE», «NO TAPA / EL RUIDO») entregados entrando JUNTOS en corte; Leandro: «deben entrar a destempo y con apertura»", "causa": "el plan/ficha los escribió como UN cartel `MUY\\nSIMPLE`; la regla dura 15-10 (renglones jamás comparten tempo ni apertura) no tiene gate", "accion": "ficha = un cartel POR renglón con su tiempo y su lado (izquierda/derecha); gate pendiente: rojo si un cartel eventual tiene \\n y una sola entrada"}
+}

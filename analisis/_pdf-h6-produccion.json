@@ -1,0 +1,1556 @@
+{
+ "out": "C:/Users/user/Downloads/MENTRA-H6-PRODUCCION.pdf",
+ "pie": "EdicionClaude · Mentra Labs · H6 REF · doc de producción",
+ "titulo": "MENTRA — H6 REF · doc de producción",
+ "subtitulo": "Las <b>6 piezas</b> de H6 RENOVADA 4 («REFERENCIAS 4», f1-f6), UGC con IA, con su referencia: el frame del video original, el prompt adaptado a Mentra y <b>todos los bloques de producción</b>. Texto <b>verbatim</b> del docx del cliente, en bloques de <b>8 s</b>. Rehecho el 25-10 sobre el doc de R69 (04-10) con las reglas de hoy.",
+ "resumen": [
+  [
+   "De dónde salen estos bloques",
+   "Generados con <code>armar_bloques.py</code> desde el guión —nunca a mano— y parseados de ahí para este PDF. Cortados con <code>scripts/guion/partir_10s.py --clip 8</code>: <b>cada bloque termina en punto</b> y junta todas las oraciones enteras que entren. Excepción: las oraciones del cliente que solas no entran en 8 s (c5, c6), partidas en su pausa natural (raya, dos puntos, punto y coma)."
+  ],
+  [
+   "Bloques de 8 s",
+   "Clip de <b>8 s</b> con el cierre actual (<code>audio sin microfono, voz no aislada.</code>), sin «Corte.». El bloque que no llega a <b>112 fonemas</b> lleva un relleno <b>corto, sólo hasta el mínimo</b> (en rojo), pegado al final; se corta en edición."
+  ],
+  [
+   "Las referencias son de la COMPETENCIA",
+   "Los 6 videos son anuncios de <b>Tinicalm</b> (parche detrás de la oreja). Dan formato, encuadre y ritmo; <b>el parche, la caja y el gesto de pegarlo no pasan</b>: el producto es siempre el frasco de gotero Mentra. Fuera también el activo inventado «bimposetina» (f1, f3, f6) y la lámina en inglés de f4."
+  ],
+  [
+   "Qué cambió contra el doc de R69 (04-10)",
+   "Prompts de b-roll sin «vertical 9:16» (19-10) · las <b>5 endcards se RECICLAN</b>, no se generan (05-10): placa Mentra de R68/ad7 o R68/ad4 · c4: el bloque [PRODUCTO] vuelve a ir <b>verbatim entero</b> (en R69 se recortó en edición porque el clip salió largo) · todos los controles de hoy en verde."
+  ],
+  [
+   "Réplica declarada",
+   "Variedad, pares parecidos, largo, dosis, «riego», la lista de activos y las frases repetidas vienen del texto del cliente: van <b>declarados</b> (<code>EXCEPCIÓN DECLARADA</code> + <code>TEXTO DEL CLIENTE</code> + <code>LÉXICO DECLARADO</code>). «No promete eliminarlo: ayuda a reducirlo» va <b>verbatim</b>. c1 y c2 van <b>VO sobre b-roll</b> como sus referencias."
+  ]
+ ],
+ "tablero": {
+  "titulo": "LAS 6 PIEZAS",
+  "cols": [
+   "pieza",
+   "referencia",
+   "formato",
+   "a generar"
+  ],
+  "widths": [
+   55,
+   60,
+   295,
+   60
+  ],
+  "rows": [
+   [
+    "H6 · c1",
+    "f1",
+    "VO sobre b-roll plano a plano (los 28 planos de f1): manos con plantas, personas con el cerebro resaltado, 3D del nervio y de la vía; cierra la endcard reciclada",
+    "VO + 29 clips"
+   ],
+   [
+    "H6 · c2",
+    "f2",
+    "VO sobre b-roll plano a plano (los 39 planos de f2): personas con el cerebro resaltado, 3D, selfies con el frasco; carteles tipo chat (caja blanca + emoji) en edición",
+    "VO + 39 clips"
+   ],
+   [
+    "H6 · c3",
+    "f3",
+    "PIP: médica real bata blanca recortada abajo (sobre VERDE, croma; el frasco en la mano desde que nombra Mentra) + fondos 3D y manos con plantas que cambian; placas SEMANA 1 / 4 / 8",
+    "9 bloques + 23 clips"
+   ],
+   [
+    "H6 · c4",
+    "f4",
+    "Testimonio: doctor de bata (b-roll) → mujer 65 pelo gris, cárdigan azul, SELFIE con luz de ventana; el frasco en la mano desde que nombra Mentra; endcard reciclada",
+    "5 bloques + 2 clips"
+   ],
+   [
+    "H6 · c5",
+    "f5",
+    "AUTORIDAD ANIMADA EN LA ESQUINA: doctor 3D Pixar 35 con ambo azul en PIP abajo-izquierda (sobre VERDE) + radiografía mandíbula-oído, 3D del nervio, acting y selfies",
+    "9 bloques + 22 clips"
+   ],
+   [
+    "H6 · c6",
+    "f6",
+    "PIP chico: doctor 3D Pixar de bata blanca (sobre VERDE) abajo-izquierda sobre b-roll casi todo 3D",
+    "10 bloques + 26 clips"
+   ]
+  ]
+ },
+ "lectura": [
+  [
+   "Qué es un bloque",
+   "Un bloque = <b>un clip de Veo de 8 s</b> con la voz. El relleno (en rojo) va pegado al final del audioline y se corta en edición."
+  ],
+  [
+   "Qué es un clip",
+   "Un clip = un plano de la referencia: prompt de imagen (Nanobanana) + prompt de Veo, MUDO. «DEL BANCO» y «ENDCARD RECICLADA» no se generan."
+  ]
+ ],
+ "videos": [
+  {
+   "n": "H6 · c1",
+   "archivo": "1 · de f1 — \"Tenés los calmantes más potentes y no te llegan\"",
+   "meta": "Referencia <b>f1</b> · faceless.",
+   "veredicto_badge": "29 CLIPS + VO",
+   "secciones": [
+    {
+     "t": "REFERENCIA",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h6/f1.jpg",
+     "img_w": 44,
+     "img_cap": "f1 @ 5 s · VO sobre b-roll (planos de personas, plantas y 3D)."
+    },
+    {
+     "t": "CLIPS SUPERIMPORTANTES · primeros 7 s, cargan el hook solos",
+     "texto": "Estos clips abren el video <b>solos</b> (la pieza no tiene a-roll que hable: el hook lo cargan ellos): todo el impacto de los primeros 7 s depende de ellos. Frame de la referencia de cada uno.",
+     "imgs": [
+      {
+       "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h6/f1-01.jpg",
+       "cap": "<b>01 · manos moliendo plantas</b> · f1 @ 0,95 s (0-1,9 s)"
+      },
+      {
+       "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h6/f1-01b.jpg",
+       "cap": "<b>01b · insert: cabeza 3D con la espiral naranja</b> · f1 @ 2,13 s (0,97-3,3 s)"
+      },
+      {
+       "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h6/f1-02.jpg",
+       "cap": "<b>02 · se frota detrás de la oreja</b> · f1 @ 3,3 s (1,9-4,7 s)"
+      },
+      {
+       "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h6/f1-04.jpg",
+       "cap": "<b>04 · una ramita de melisa</b> · f1 @ 7 s (6,5-7,5 s)"
+      }
+     ]
+    },
+    {
+     "t": "ENDCARD · frame de la referencia",
+     "texto": "La placa final como queda en la referencia (estilo y textos; la oferta es la del cliente).",
+     "imgs": [
+      {
+       "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h6/f1-endcard.jpg",
+       "cap": "<b>25 · placa final con el producto (endcard)</b> · f1 @ 64,9 s (60,2-65,9 s)"
+      }
+     ]
+    },
+    {
+     "t": "CLIPS MUDOS A GENERAR · 23 (Nanobanana → Veo, 3-4 s) + 6 DEL BANCO (no se generan)",
+     "tabla": {
+      "cols": [
+       "clip",
+       "prompts"
+      ],
+      "widths": [
+       110,
+       384
+      ],
+      "rows": [
+       [
+        "<b>01 · manos moliendo plantas</b><br/><font size=6 color='#888888'>[HOOK] — <b>VIDEO</b> · ref 0,0-1,9 s · estilo ref: close-up manos moliendo en un mortero de piedra, vista cenital, mesa de madera (en la ref hay un frasco de ungüento: acá NO, el frasco entra recién en el plano 18). Cartel del hook encima (texto del cliente) y, desde 0,97 s, el insert 01b.</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Primer plano de una mano que muele hojas de ginkgo y melisa en un mortero de piedra, vista cenital, sobre una mesa de madera, luz de día de ventana. Nadie más en cuadro. no text.<br/><b>Veo:</b> Static camera. The hand grinds the green leaves slowly in the mortar. No dialogue."
+       ],
+       [
+        "<b>01b · insert: cabeza 3D con la espiral naranja</b><br/><font size=6 color='#888888'>[HOOK] — <b>IMAGEN fija (INSERT)</b> · ref 0,97-3,3 s · estilo ref: render 3d, cabeza con una espiral naranja en una forma circular con brillo. Va ENCIMA de los clips 01 y 02 (cruza el corte): recuadro SIN borde, x 27-78 %, y 62-92 % del cuadro; entra girando y desenfocado (apertura, en edición). Se genera (en la ref va sin borde sobre dos planos que cambian; si <code>inserts_referencia.py</code> la saca limpia, vale la misma).</font>",
+        "<b>Nanobanana:</b> Render 3D de una cabeza humana de perfil con una espiral naranja luminosa en la zona del oído, dentro de una forma circular con brillo, fondo oscuro liso. Nadie más en cuadro. Sin texto.<br/><b>Veo:</b> — <b>IMAGEN fija</b>, no se anima"
+       ],
+       [
+        "<b>02 · se frota detrás de la oreja</b><br/><font size=6 color='#888888'>[HOOK] — <b>VIDEO</b> · ref 1,9-4,7 s · estilo ref: filmado por otro, hombre mayor DE PERFIL con la mano en la oreja, luz dorada, exterior (en la ref tiene ungüento en la mejilla: acá NO se aplica nada)</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Hombre argentino 60 años, canoso, pulóver bordó, sentado junto a la ventana del living de día con luz cálida, se frota cerca de la oreja, molesto. Plano medio de perfil. No mira a cámara. no text.<br/><b>Veo:</b> Static camera. He rubs the spot near his ear with two fingers and frowns. No dialogue."
+       ],
+       [
+        "<b>03 · hojas de ginkgo en la mano</b><br/><font size=6 color='#888888'>[HOOK] — <b>VIDEO</b> · ref 4,7-6,5 s · estilo ref: close-up manos con hojas de ginkgo, campo verde (acá: mesada de cocina con luz de ventana)</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Primer plano de una mano de hombre mayor que sostiene hojas frescas de ginkgo, mesada de cocina de día con luz de ventana, plantas desenfocadas atrás. Nadie en cuadro salvo la mano. no text.<br/><b>Veo:</b> Static camera. The hand turns the ginkgo leaves slowly in the light. No dialogue."
+       ],
+       [
+        "<b>04 · una ramita de melisa</b><br/><font size=6 color='#888888'>[HOOK] — <b>VIDEO</b> · ref 6,5-7,5 s · estilo ref: close-up manos con una ramita de vinca de flor violeta (la vinca NO es un activo nuestro → ramita de melisa)</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Primer plano de una mano que sostiene una ramita de melisa con hojas verdes y florcitas blancas, mesada de cocina de día con luz de ventana. Nadie en cuadro salvo la mano. no text.<br/><b>Veo:</b> Static camera. The hand shows the lemon balm sprig and turns it slightly. No dialogue."
+       ],
+       [
+        "<b>04b · nueces de Brasil en la mano</b><br/><font size=6 color='#888888'>[HOOK] — <b>VIDEO</b> · ref 7,5-8,2 s · estilo ref: close-up manos de persona abierta con semillas, campo (las semillas NO son un activo nuestro → nueces de Brasil, la fuente del selenio; el campo pasa a mesada de cocina)</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Primer plano de una mano abierta con un puñado de nueces de Brasil, mesada de cocina de día con luz de ventana, plantas desenfocadas atrás. Nadie en cuadro salvo la mano. no text.<br/><b>Veo:</b> Static camera. The open hand tilts slightly and the nuts shift in the palm. No dialogue."
+       ],
+       [
+        "<b>05 · un puñado de hojas frescas</b><br/><font size=6 color='#888888'>[HOOK] — <b>VIDEO</b> · ref 8,2-9,0 s · estilo ref: close-up manos con un manojo de espinaca con raíces y tierra, campo (la espinaca NO es un activo nuestro → hojas de ginkgo y melisa)</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Primer plano de una mano que sostiene un puñado de hojas verdes frescas de ginkgo y melisa, luz de día de ventana, mesada de cocina desenfocada atrás. Nadie en cuadro salvo la mano. no text.<br/><b>Veo:</b> Static camera. The hand lifts the fresh leaves slightly. No dialogue."
+       ],
+       [
+        "<b>06 · el mortero con plantas</b><br/><font size=6 color='#888888'>[DOLOR 1/2] — <b>VIDEO · ES EL MISMO CLIP QUE EL 01 (no se genera de nuevo)</b> · ref 9,0-11,2 s · estilo ref: close-up manos moliendo en el mortero, sin cartel ni insert. En la referencia es la MISMA toma del plano 1, repetida (medido 01-10 con <code>diferencia_planos.py</code>, confirmado por la auditoría 02-10): un clip, dos usos.</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Primer plano de una mano que muele hojas de ginkgo y melisa en un mortero de piedra, vista cenital, sobre una mesa de madera, luz de día de ventana. Nadie más en cuadro. no text.<br/><b>Veo:</b> Static camera. The hand grinds the green leaves slowly in the mortar. No dialogue."
+       ],
+       [
+        "<b>07 · enciende la tele</b><br/><font size=6 color='#888888'>[DOLOR 1/2] — <b>VIDEO</b> · ref 11,2-13,4 s · estilo ref: close-up manos con el control remoto, tele encendida al fondo, ambiente oscuro casi monocromo azul-gris (acá: living de día con las cortinas a medio cerrar)</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Primer plano de una mano que apunta un control remoto hacia la tele encendida en un living de día con las cortinas a medio cerrar, luz tenue y fría. Nadie en cuadro salvo la mano. no text.<br/><b>Veo:</b> Static camera. The thumb presses the remote and the TV glows. No dialogue."
+       ],
+       [
+        "<b>08 · asiente sin entender en la mesa</b><br/><font size=6 color='#888888'>[DOLOR 1/2] — <b>VIDEO</b> · ref 13,4-16,6 s · estilo ref: filmado por otro, hombre ~50 con camisa a cuadros en la mesa de la cocina con un plato de sopa, serio; una mujer ríe a un lado; tono desaturado</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Hombre argentino 50 años, camisa a cuadros, sentado a la mesa de la cocina con sopa, luz de día apagada, mientras una joven ríe; asiente serio, perdido. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Static camera. The woman laughs; he nods with a serious, lost look. No dialogue."
+       ],
+       [
+        "<b>09 · el pitido aparece en el silencio (cerebro resaltado)</b><br/><font size=6 color='#888888'>[DOLOR 2/2] — <b>VIDEO</b> · ref 16,6-19,8 s · estilo ref: filmado por otro (persona, no render), hombre ~50 sentado en la cama con las manos en la cabeza, cerebro 3D translúcido con ondas dentro de la imagen, tono sepia desaturado (dormitorio de noche → de día). Sale con DISOLVENCIA al 10.</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Hombre argentino 50 años, sentado en la cama de día, con las manos en la cabeza, agobiado; cerebro 3D translúcido con ondas. Tono sepia desaturado. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Static camera. He presses his head while the translucent brain pulses with waves. No dialogue."
+       ],
+       [
+        "<b>10 · el nervio auditivo (3D)</b><br/><font size=6 color='#888888'>[SEMILLA DE CONSECUENCIA 1/2] — <b>BANCO, no se genera</b> · ref 19,8-22,5 s · estilo ref: 3D médico, nervio auditivo naranja translúcido con fibras y anillos concéntricos, fondo naranja. Entra y sale con DISOLVENCIA. 3D DIGITAL REPRESENTATION del banco (buscar por contenido en el índice local, <code>[sin usar]</code>).</font>",
+        "<b>DEL BANCO (no se genera):</b> — <b>BANCO, no se genera</b> · ref 19,8-22,5 s · estilo ref: 3D médico, nervio auditivo naranja translúcido con fibras y anillos concéntricos, fondo naranja. Entra y sale con DISOLVENCIA. 3D DIGITAL REPRESENTATION del banco (buscar por contenido en el índice local, <code>[sin usar]</code>)."
+       ],
+       [
+        "<b>10b · el nervio inflamado (3D)</b><br/><font size=6 color='#888888'>[SEMILLA DE CONSECUENCIA 1/2] — <b>BANCO, no se genera</b> · ref 22,5-24,2 s · estilo ref: 3D médico, el nervio auditivo con una zona roja inflamada que lo aprieta, fondo azul verdoso. Sale con LUZ (destello) al 11. 3D DIGITAL REPRESENTATION del banco (índice local, <code>[sin usar]</code>).</font>",
+        "<b>DEL BANCO (no se genera):</b> — <b>BANCO, no se genera</b> · ref 22,5-24,2 s · estilo ref: 3D médico, el nervio auditivo con una zona roja inflamada que lo aprieta, fondo azul verdoso. Sale con LUZ (destello) al 11. 3D DIGITAL REPRESENTATION del banco (índice local, <code>[sin usar]</code>)."
+       ],
+       [
+        "<b>11 · el ramo de plantas</b><br/><font size=6 color='#888888'>[SEMILLA DE CONSECUENCIA 1/2] — <b>VIDEO</b> · ref 24,2-27,4 s · estilo ref: close-up manos con ginkgo, vinca y espinaca; abajo, manos moliendo en el mortero y una licuadora con jugo verde, mesa de cocina. Entra con LUZ y sale con DISOLVENCIA.</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Primer plano de manos que sostienen un ramo de ginkgo y melisa sobre un mortero, mesa de cocina de día, licuadora desenfocada atrás. Nadie en cuadro salvo las manos. no text.<br/><b>Veo:</b> Static camera. The hands lower the bouquet toward the mortar. No dialogue."
+       ],
+       [
+        "<b>12 · la circulación hacia la cabeza (3D)</b><br/><font size=6 color='#888888'>[SEMILLA DE CONSECUENCIA 1/2] — <b>BANCO, no se genera</b> · ref 27,4-30,1 s · estilo ref: 3D médico, cabeza humana de perfil con el cerebro y el cuello, nervio amarillo luminoso, fondo azul. Entra con DISOLVENCIA. 3D DIGITAL REPRESENTATION del banco (la sangre llegando al cerebro y al oído).</font>",
+        "<b>DEL BANCO (no se genera):</b> — <b>BANCO, no se genera</b> · ref 27,4-30,1 s · estilo ref: 3D médico, cabeza humana de perfil con el cerebro y el cuello, nervio amarillo luminoso, fondo azul. Entra con DISOLVENCIA. 3D DIGITAL REPRESENTATION del banco (la sangre llegando al cerebro y al oído)."
+       ],
+       [
+        "<b>13 · nervio dañado contra sano (3D, pantalla dividida)</b><br/><font size=6 color='#888888'>[SEMILLA DE CONSECUENCIA 1/2] — <b>VIDEO</b> · ref 30,1-32,1 s · estilo ref: 3D médico, dividido en vertical (costura x ≈ 50 %, línea blanca fina), células ciliadas dañadas (izq.) contra sanas (der.), fondo oscuro (la célula ciliada no se usa → nervio auditivo)</font>",
+        "<b>Nanobanana:</b> Render 3D médico, primer plano, pantalla dividida sobre fondo oscuro: a la izquierda un nervio auditivo inflamado en rojo, a la derecha el mismo nervio sano en verde. Nadie en cuadro. Sin texto.<br/><b>Veo:</b> Slow push-in while the red nerve throbs on the left and the green nerve glows steady on the right. No text, no dialogue."
+       ],
+       [
+        "<b>14 · el insomnio (cerebro resaltado)</b><br/><font size=6 color='#888888'>[SEMILLA DE CONSECUENCIA 2/2] — <b>VIDEO</b> · ref 32,1-34,8 s · estilo ref: filmado por otro (persona, no render), mujer ~60 en la cama con la mano en la oreja, cerebro rojo 3D con ondas dentro de la imagen, luz azul de ventana (noche → de día)</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Mujer argentina 60 años, acostada en la cama de día con luz fría de ventana, la mano en la oreja, desvelada; cerebro 3D rojo con ondas. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Static camera. She shifts restlessly, hand on her ear, while the red brain pulses. No dialogue."
+       ],
+       [
+        "<b>15 · no se concentra en la oficina (cerebro resaltado)</b><br/><font size=6 color='#888888'>[SEMILLA DE CONSECUENCIA 2/2] — <b>VIDEO</b> · ref 34,8-37,9 s · estilo ref: filmado por otro (persona, no render), hombre ~45 con camisa azul en la oficina, se pellizca el puente de la nariz, cerebro rojo 3D con ondas sobre la cabeza</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Hombre argentino 45 años, camisa azul, sentado frente al escritorio de su oficina de día, se pellizca el puente de la nariz, agotado; cerebro 3D rojo con ondas. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Static camera. He pinches the bridge of his nose and sighs while the red brain pulses. No dialogue."
+       ],
+       [
+        "<b>16 · se toca detrás de la oreja</b><br/><font size=6 color='#888888'>[SEMILLA DE CONSECUENCIA 2/2] — <b>VIDEO</b> · ref 37,9-40,4 s · estilo ref: filmado por otro, hombre ~55 con remera beige en el sillón, lámpara cálida (en la ref lleva el parche detrás de la oreja y el sobre en la mesa: acá NO)</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Hombre argentino 55 años, pelo castaño, remera beige, sentado en el sillón del living de día con luz cálida, se toca detrás de la oreja con gesto de cansancio. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Static camera. He touches behind his ear and sighs. No dialogue."
+       ],
+       [
+        "<b>17 · la pareja duerme (siesta)</b><br/><font size=6 color='#888888'>[SEMILLA DE CONSECUENCIA 2/2] — <b>VIDEO</b> · ref 40,4-42,7 s · estilo ref: filmado por otro, pareja mayor durmiendo en la cama, luz cálida de cabecera (acá: siesta de día)</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Pareja argentina de 60 años, dormidos en una siesta plácida en la cama de su dormitorio de día, sábanas claras, luz cálida suave. Plano medio cenital. Ninguno mira a cámara. no text.<br/><b>Veo:</b> Static camera. The couple sleeps peacefully, a gentle breath moving the sheets. No dialogue."
+       ],
+       [
+        "<b>18 · el frasco en la mano (POV)</b><br/><font size=6 color='#888888'>[PRODUCTO 1/3] — <b>VIDEO</b> · ref 42,7-44,3 s · estilo ref: close-up manos con el sobre Tinicalm frente a un parque (acá: frasco de gotero Mentra, mesada de cocina de día)</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Primer plano de una mano que sostiene un frasco de gotero Mentra cerrado, mesada de cocina de día con luz de ventana, plantas desenfocadas atrás. Nadie en cuadro salvo la mano.<br/><b>Veo:</b> Static camera. The hand turns the Mentra dropper bottle slightly toward the lens. No dialogue."
+       ],
+       [
+        "<b>19 · el médico muestra el frasco</b><br/><font size=6 color='#888888'>[PRODUCTO 1/3] — <b>VIDEO</b> · ref 44,3-45,6 s · estilo ref: filmado por otro, médico ~50 con bata blanca en el consultorio (diplomas y láminas del oído), sostiene un parche y el sobre (acá el frasco); el cuadro se acerca (en edición, zoom lento)</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Médico argentino 50 años, bata blanca, sentado ante el escritorio de su consultorio, luz clara de día, sonríe confiado, sostiene un frasco de gotero Mentra cerrado junto al pecho. Primer plano. Mira a cámara, boca cerrada.<br/><b>Veo:</b> Static camera. He holds up the Mentra dropper bottle toward the lens. Mouth closed. No dialogue."
+       ],
+       [
+        "<b>20 · escribe tranquilo con el cerebro en verde</b><br/><font size=6 color='#888888'>[PRODUCTO 1/3] — <b>VIDEO</b> · ref 45,6-47,1 s · estilo ref: filmado por otro (persona), hombre ~45 con camisa azul marino escribiendo en una mesa de oficina, DE PERFIL, cerebro verde luminoso 3D con un trazo hasta el cuello. A pantalla COMPLETA (antes iba como pantalla dividida con la mujer: en la ref son dos planos completos, 20 y 20b).</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Hombre argentino 45 años, camisa azul marino, sentado a la mesa de su oficina de día, escribe tranquilo, de perfil; cerebro verde con un trazo al cuello. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Static camera. He writes calmly while the green brain glows steadily. No dialogue."
+       ],
+       [
+        "<b>20b · serena con el cerebro en verde</b><br/><font size=6 color='#888888'>[PRODUCTO 1/3] — <b>VIDEO</b> · ref 47,1-48,2 s · estilo ref: filmado por otro (persona), mujer ~50 DE PERFIL en una playa al atardecer, cerebro verde luminoso 3D en la cabeza (acá: junto a la ventana del living con luz cálida de tarde, sin playa)</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Mujer argentina 50 años, de pie junto a la ventana del living de día con luz cálida de tarde, de perfil, serena; cerebro verde luminoso. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Static camera. She breathes in calmly while the green brain glows. No dialogue."
+       ],
+       [
+        "<b>21 · la vía de las gotas (3D médico, pantalla dividida)</b><br/><font size=6 color='#888888'>[PRODUCTO 2/3] — <b>VIDEO</b> · ref 48,2-50,0 s · estilo ref: 3D médico, dividido en vertical (x ≈ 50 %): izq. una pastilla en el jugo gástrico, der. el parche con haces dorados (acá: las gotas pasan directo a la sangre, sin gesto de aplicar nada). Sale con DISOLVENCIA al 22 (la mitad izquierda se disuelve primero).</font>",
+        "<b>Nanobanana:</b> Render 3D médico, primer plano, pantalla dividida sobre fondo azul: a la izquierda estómago con una cápsula que se disuelve, a la derecha gotas bajo la lengua que pasan directo a un vaso del cuello. Nadie en cuadro. Sin texto.<br/><b>Veo:</b> Slow push-in while the capsule dissolves on the left and the drops flow smoothly into the vessel on the right. No text, no dialogue."
+       ],
+       [
+        "<b>22 · absorción directo a los vasos (3D)</b><br/><font size=6 color='#888888'>[PRODUCTO 2/3] — <b>BANCO, no se genera</b> · ref 50,0-53,7 s (3,7 s) · estilo ref: 3D médico, viaje de la piel a un vaso sanguíneo y al oído interno con la cóclea, cuatro esferas de color (en la ref nace en el parche: acá en la sangre). Entra con DISOLVENCIA. 3D DIGITAL REPRESENTATION del banco (vasos con glóbulos rojos hacia el oído).</font>",
+        "<b>DEL BANCO (no se genera):</b> — <b>BANCO, no se genera</b> · ref 50,0-53,7 s (3,7 s) · estilo ref: 3D médico, viaje de la piel a un vaso sanguíneo y al oído interno con la cóclea, cuatro esferas de color (en la ref nace en el parche: acá en la sangre). Entra con DISOLVENCIA. 3D DIGITAL REPRESENTATION del banco (vasos con glóbulos rojos hacia el oído)."
+       ],
+       [
+        "<b>23 · debajo de la lengua (3D sublingual)</b><br/><font size=6 color='#888888'>[PRODUCTO 2/3] — <b>BANCO, no se genera</b> · ref 53,7-57,1 s · estilo ref: macro de la oreja de un hombre con el parche detrás, sus dedos lo ajustan → corte al 3D sublingual del banco <code>sublingual/</code> (p. ej. <code>the_drops_absorb_und_1783638239184.mp4</code>; la pipeta NUNCA entra a la boca en UGC).</font>",
+        "<b>DEL BANCO (no se genera):</b> — <b>BANCO, no se genera</b> · ref 53,7-57,1 s · estilo ref: macro de la oreja de un hombre con el parche detrás, sus dedos lo ajustan → corte al 3D sublingual del banco <code>sublingual/</code> (p. ej. <code>the_drops_absorb_und_1783638239184.mp4</code>; la pipeta NUNCA entra a la boca en UGC)."
+       ],
+       [
+        "<b>24 · selfie con el frasco</b><br/><font size=6 color='#888888'>[PRUEBA SOCIAL] — <b>VIDEO</b> · ref 57,1-60,2 s · estilo ref: selfie, hombre ~55 canoso con remera oscura, sonríe a cámara, sala cálida con biblioteca, plano muy cercano, el sobre abajo (acá el frasco)</font>",
+        "<b>Nanobanana:</b> ugc, iphone selfie shot. Hombre argentino 55 años, canoso, remera negra, de pie y sonriente en el living de día con luz cálida, muestra un frasco de gotero Mentra cerrado junto al pecho. Primer plano. Mira a cámara, boca cerrada.<br/><b>Veo:</b> Static camera. He smiles and lifts the Mentra dropper bottle toward the lens. Mouth closed. No dialogue."
+       ],
+       [
+        "<b>25 · placa final con el producto (endcard)</b><br/><font size=6 color='#888888'>[OFERTA] — <b>ENDCARD RECICLADA · DEL BANCO, no se genera</b> · ref 60,2-65,9 s (5,7 s) · estilo ref: endcard ANIMADA — placa de diseño gráfico sobre bosque. Se recicla la placa Mentra ya hecha (regla 05-10: la endcard se recicla siempre): <code>R68/ad7/animar_endcard_20261004005542.mp4</code> (60 días · 2x1 · envío gratis); alternativa <code>R68/ad4/Placa_publicitaria_de_gotero_Mentra_20261003232528.mp4</code>.</font>",
+        "<b>DEL BANCO (no se genera):</b> — <b>ENDCARD RECICLADA · DEL BANCO, no se genera</b> · ref 60,2-65,9 s (5,7 s) · estilo ref: endcard ANIMADA — placa de diseño gráfico sobre bosque. Se recicla la placa Mentra ya hecha (regla 05-10: la endcard se recicla siempre): <code>R68/ad7/animar_endcard_20261004005542.mp4</code> (60 días · 2x1 · envío gratis); alternativa <code>R68/ad4/Placa_publicitaria_de_gotero_Mentra_20261003232528.mp4</code>."
+       ]
+      ]
+     }
+    },
+    {
+     "t": "EL VO — guión del DOC MADRE, verbatim · una sola lectura, corrida (sin «Corte.») · 189 palabras · ≈ 59-73 s · termina en «Link abajo.»",
+     "cita": "Los calmantes más potentes de la naturaleza para el zumbido en el oído existen en un puñado de plantas… pero seguramente no te están llegando al oído.<br/><br/>Vos lo conocés: la tele encendida para poder dormirte, las charlas donde asentís sin haber entendido nada, ese pitido que aparece justo cuando todo se queda en silencio.<br/><br/>No es la edad: son los primeros síntomas de un nervio auditivo que se inflama por falta de riego. Y si no le llega lo que necesita, te sigue robando el sueño, la concentración y las conversaciones.<br/><br/>Por eso Mentra combina esos calmantes —ginkgo, melisa y vitaminas, 7 activos— en un gotero sublingual: van debajo de la lengua, directo a la sangre, para devolverle riego a la zona y ayudar a que el zumbido se calme. No promete eliminarlo: ayuda a reducirlo.<br/><br/>Son los mismos activos que miles ya usan para calmar su zumbido: más de 5.000 personas ya lo usan para bajarlo.<br/><br/>15 gotas a la mañana y 15 a la noche. Hoy 2x1 con envío gratis y 60 días de garantía. Conseguí el tuyo antes de que se agote. Link abajo.",
+     "texto": "<font color='#C0392B'><b>Al bajar el audio:</b> tiene que durar ≈ 59-73 s y terminar en «Link abajo.». Si dura bastante menos, ElevenLabs lo cortó: regenerar.</font>"
+    }
+   ]
+  },
+  {
+   "n": "H6 · c2",
+   "archivo": "2 · de f2 — \"Confesión: te mentí\" (giro de oferta)",
+   "meta": "Referencia <b>f2</b> · faceless.",
+   "veredicto_badge": "39 CLIPS + VO",
+   "secciones": [
+    {
+     "t": "REFERENCIA",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h6/f2.jpg",
+     "img_w": 44,
+     "img_cap": "f2 @ 5 s · VO sobre b-roll con carteles tipo chat (caja blanca + emoji)."
+    },
+    {
+     "t": "CLIPS SUPERIMPORTANTES · primeros 7 s, cargan el hook solos",
+     "texto": "Estos clips abren el video <b>solos</b> (la pieza no tiene a-roll que hable: el hook lo cargan ellos): todo el impacto de los primeros 7 s depende de ellos. Frame de la referencia de cada uno.",
+     "imgs": [
+      {
+       "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h6/f2-02.jpg",
+       "cap": "<b>02 · el dolor de cabeza en la oficina</b> · f2 @ 6,1 s (5,1-7,1 s)"
+      }
+     ]
+    },
+    {
+     "t": "ENDCARD · frame de la referencia",
+     "texto": "La placa final como queda en la referencia (estilo y textos; la oferta es la del cliente).",
+     "imgs": [
+      {
+       "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h6/f2-endcard.jpg",
+       "cap": "<b>39 · placa final con el producto (endcard)</b> · f2 @ 94,9 s (89,5-95,9 s)"
+      }
+     ]
+    },
+    {
+     "t": "CLIPS MUDOS A GENERAR · 36 (Nanobanana → Veo, 3-4 s) + 3 DEL BANCO (no se generan)",
+     "tabla": {
+      "cols": [
+       "clip",
+       "prompts"
+      ],
+      "widths": [
+       110,
+       384
+      ],
+      "rows": [
+       [
+        "<b>01 · el frasco sobre la mesa (POV)</b><br/><font size=6 color='#888888'>[HOOK] — <b>VIDEO</b> · ref 0,0-5,1 s · estilo ref: close-up manos con el sobre de Tinicalm abierto sobre una mesa de madera, lo gira. Cartel del hook encima (texto del cliente).</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Primer plano de una mano que sostiene y muestra un frasco de gotero Mentra cerrado sobre una mesa de madera, luz de día de ventana. Nadie más en cuadro.<br/><b>Veo:</b> Static camera. The hand turns the Mentra dropper bottle slowly toward the lens. No dialogue."
+       ],
+       [
+        "<b>02 · el dolor de cabeza en la oficina</b><br/><font size=6 color='#888888'>[HOOK + DOLOR] — <b>VIDEO</b> · ref 5,1-7,1 s · estilo ref: filmado por otro, hombre ~55 con polo azul oscuro en el escritorio con la computadora, manos en las sienes, cerebro rojo brillante y una onda roja en el oído, interior cálido</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Hombre argentino 55 años, polo azul oscuro, sentado frente a la computadora de día, luz cálida, manos en las sienes, dolorido; cerebro rojo y onda roja en el oído. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Static camera. He presses his temples and winces while the red brain glows. No dialogue."
+       ],
+       [
+        "<b>03 · despierta alegre</b><br/><font size=6 color='#888888'>[HOOK + DOLOR] — <b>VIDEO</b> · ref 7,1-9,0 s · estilo ref: filmado por otro, el mismo hombre ~55 con remera beige se estira sentado en la cama, cerebro verde brillante, luz de mañana. Entra con BARRA DE LUZ (✅ Apagan el Pitido en edición).</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. El mismo hombre argentino 55 años, remera beige, sentado en su cama con luz de mañana, se estira con los brazos arriba, alegre; cerebro verde brillante sobre su cabeza. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Static camera. He stretches his arms up and smiles, rested. No dialogue."
+       ],
+       [
+        "<b>04 · el canal de la señal mientras duerme (3D médico)</b><br/><font size=6 color='#888888'>[HOOK + DOLOR] — <b>VIDEO</b> · ref 9,0-11,9 s · estilo ref: 3D, una cabeza transparente azul con el cerebro y un nervio dorado sobre un hombre que duerme abajo, fondo azul de noche (acá sin parche, dormitorio con luz suave de tarde)</font>",
+        "<b>Nanobanana:</b> Render 3D realista, plano medio: una cabeza humana transparente azul con el cerebro y un nervio dorado, sobre un hombre de 50 años dormido de perfil en un dormitorio con luz suave de tarde. Sin texto.<br/><b>Veo:</b> Slow push-in while the golden nerve glows inside the transparent head. No text, no dialogue."
+       ],
+       [
+        "<b>05 · la niebla mental (3D)</b><br/><font size=6 color='#888888'>[DOLOR 1/2] — <b>VIDEO</b> · ref 11,9-14,0 s · estilo ref: 3D, cabeza humana de perfil hecha de niebla gris y marrón (niebla mental), fondo beige difuminado</font>",
+        "<b>Nanobanana:</b> Render 3D realista, primer plano de una cabeza humana de perfil hecha de niebla gris y marrón, fondo beige difuminado. Sin texto.<br/><b>Veo:</b> Slow push-in while the gray and brown mist swirls inside the head. No text, no dialogue."
+       ],
+       [
+        "<b>06 · se toca la oreja para escuchar</b><br/><font size=6 color='#888888'>[DOLOR 1/2] — <b>VIDEO</b> · ref 14,0-16,5 s · estilo ref: filmado por otro, hombre ~65 canoso con barba y suéter negro, mano en la oreja (no oye), mesa de madera, biblioteca detrás</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Hombre argentino 65 años, canoso, barba, suéter negro, sentado a una mesa de madera de día con luz cálida, biblioteca detrás, preocupado, se lleva la mano a la oreja. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Static camera. He cups his hand behind his ear, leaning in. Mouth closed. No dialogue."
+       ],
+       [
+        "<b>07 · ausente en la mesa familiar</b><br/><font size=6 color='#888888'>[DOLOR 1/2] — <b>VIDEO</b> · ref 16,5-19,5 s · estilo ref: filmado por otro, el mismo hombre mayor canoso DE PERFIL en una cena familiar, copa de vino en la mano, parche en la oreja (acá sin parche). Entra con BARRA DE LUZ (✅ Dejar de estar Ausente en edición).</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. El mismo hombre argentino 65 años, suéter negro, sentado a la mesa familiar de día con luz cálida, de perfil, brinda con una copa de vino, sonriente y presente. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Static camera. He clinks glasses with the family and laughs. No dialogue."
+       ],
+       [
+        "<b>08 · la oreja con presión</b><br/><font size=6 color='#888888'>[DOLOR 2/2] — <b>VIDEO</b> · ref 19,5-21,9 s · estilo ref: filmado por otro, hombre ~40 en la oficina, imagen virada a azul turquesa, mano en la sien, el oído brillante en naranja y rojo</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Hombre argentino 40 años, camisa azul marino, sentado en su oficina de día, luz fría turquesa, la mano en la sien, dolorido; el oído brilla en naranja y rojo. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Static camera. He presses his temple and grimaces. No dialogue."
+       ],
+       [
+        "<b>09 · el final del día sin tensión</b><br/><font size=6 color='#888888'>[DOLOR 2/2] — <b>VIDEO</b> · ref 21,9-23,7 s · estilo ref: filmado por otro, el mismo hombre ~40 DE PERFIL con camisa azul marino, cerebro y nervio verdes brillantes, oficina luminosa. Entra con BARRA DE LUZ (✅ Menos Agotado en edición).</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. El mismo hombre argentino 40 años, camisa azul marino, recostado en la silla de su oficina de día con luz clara, de perfil, relajado; cerebro y nervio verdes brillantes. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Static camera. He leans back, closes his eyes and exhales, relaxed. No dialogue."
+       ],
+       [
+        "<b>10 · el que ya se había rendido</b><br/><font size=6 color='#888888'>[SEMILLA DE CONSECUENCIA] — <b>VIDEO</b> · ref 23,7-25,7 s · estilo ref: filmado por otro, hombre ~70 canoso con camisa de jean en el sillón, mira el fútbol en la tele, mano en la mejilla y la oreja</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Hombre argentino 70 años, canoso, camisa de jean, sentado en el sillón del living de día, mira la tele con la mano junto a la oreja, resignado. Plano medio de perfil. No mira a cámara. no text.<br/><b>Veo:</b> Static camera. He touches his ear and gazes thoughtfully. Mouth closed. No dialogue."
+       ],
+       [
+        "<b>11 · la zona detrás de la oreja</b><br/><font size=6 color='#888888'>[SEMILLA DE CONSECUENCIA] — <b>VIDEO</b> · ref 25,7-27,4 s · estilo ref: filmado por otro, primer plano de la oreja y el cuello de un hombre canoso, un dedo toca el parche detrás de la oreja, luz de ventana (acá NO se aplica nada: sólo se toca la zona)</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Primer plano centrado de la oreja de un hombre argentino 70 años, canoso, junto a una ventana con luz suave de día; un dedo toca la zona detrás de la oreja. No mira a cámara. no text.<br/><b>Veo:</b> Static camera. A finger touches gently behind the ear and rests there. No dialogue."
+       ],
+       [
+        "<b>12 · toca la guitarra relajado</b><br/><font size=6 color='#888888'>[SEMILLA DE CONSECUENCIA] — <b>VIDEO</b> · ref 27,4-29,6 s · estilo ref: filmado por otro, hombre mayor tocando una guitarra acústica en el sofá, cerebro verde 3D brillante con su nervio, sala luminosa</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. El mismo hombre argentino 70 años, camisa de jean, toca una guitarra sentado en el sofá del living de día con luz cálida, sereno; cerebro verde con su nervio. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Static camera. He strums the guitar calmly, smiling. No dialogue."
+       ],
+       [
+        "<b>13 · el frasco entre las plantas (3D)</b><br/><font size=6 color='#888888'>[PRODUCTO 1/2] — <b>VIDEO</b> · ref 29,6-31,6 s · estilo ref: render 3d, un anillo de hojas de ginkgo, lavanda y minerales sobre fondo crema y turquesa que gira y deja ver el producto en el centro (✅ Ingredientes Naturales en edición)</font>",
+        "<b>Nanobanana:</b> Render 3D realista, primer plano de un anillo de hojas de ginkgo, flores de melisa y minerales sobre fondo crema y turquesa; en el centro, un frasco de gotero Mentra cerrado. Nadie en cuadro.<br/><b>Veo:</b> Slow push-in while the ring of leaves turns around the Mentra bottle. No text, no dialogue."
+       ],
+       [
+        "<b>14 · la cabeza translúcida con el oído en rojo (3D)</b><br/><font size=6 color='#888888'>[PRODUCTO 1/2] — <b>BANCO, no se genera</b> · ref 31,6-33,6 s · estilo ref: 3D médico, cabeza humana translúcida azul con el cerebro, una zona roja en el oído y un nervio cian hacia el cuello (en la ref, hacia un parche: acá sin parche), fondo azul oscuro con partículas. 3D DIGITAL REPRESENTATION del banco (buscar por contenido, <code>[sin usar]</code>).</font>",
+        "<b>DEL BANCO (no se genera):</b> — <b>BANCO, no se genera</b> · ref 31,6-33,6 s · estilo ref: 3D médico, cabeza humana translúcida azul con el cerebro, una zona roja en el oído y un nervio cian hacia el cuello (en la ref, hacia un parche: acá sin parche), fondo azul oscuro con partículas. 3D DIGITAL REPRESENTATION del banco (buscar por contenido, <code>[sin usar]</code>)."
+       ],
+       [
+        "<b>15 · «sin pastillas»: la mano llena de pastillas (POV)</b><br/><font size=6 color='#888888'>[PRODUCTO 2/2] — <b>VIDEO</b> · ref 33,6-35,3 s · estilo ref: close-up manos abierta llena de cápsulas y pastillas de colores sobre una mesa de madera, frascos atrás. Cartel «Sin Pastillas» en edición.</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Primer plano de una mano abierta llena de pastillas y cápsulas de varios colores sobre una mesa de madera de día, frascos de remedios desenfocados atrás. Nadie en cuadro salvo la mano. no text.<br/><b>Veo:</b> Static camera. The hand tilts slightly so the pills roll in the palm. No dialogue."
+       ],
+       [
+        "<b>16 · la pastilla se destruye en el estómago (3D)</b><br/><font size=6 color='#888888'>[PRODUCTO 2/2] — <b>VIDEO</b> · ref 35,3-37,1 s · estilo ref: 3D médico, el estómago y los intestinos en naranja con un líquido amarillo brillante, fondo anaranjado</font>",
+        "<b>Nanobanana:</b> Render 3D médico, primer plano del estómago y los intestinos en naranja, con un líquido amarillo brillante que disuelve una cápsula. Fondo anaranjado. Nadie en cuadro. Sin texto.<br/><b>Veo:</b> Slow push-in while the capsule dissolves in the glowing yellow liquid. No text, no dialogue."
+       ],
+       [
+        "<b>17 · «sin terapias de sonido»: el teléfono (POV)</b><br/><font size=6 color='#888888'>[PRODUCTO 2/2] — <b>VIDEO</b> · ref 37,1-39,3 s · estilo ref: close-up manos de un hombre acostado en la cama con el celular que muestra una onda de sonido y el botón de play, auricular blanco, luz azul de noche (acá: de día). Entra con DESENFOQUE DE MOVIMIENTO (whip).</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Primer plano de las manos de alguien acostado en la cama de día con un celular que muestra una onda de sonido y el botón de play, auricular blanco. Nadie en cuadro salvo las manos. no text.<br/><b>Veo:</b> Static camera. A thumb taps play on the sound app. No dialogue."
+       ],
+       [
+        "<b>18 · «sin audífonos»: toma desde el hombro, el audífono</b><br/><font size=6 color='#888888'>[PRODUCTO 2/2] — <b>VIDEO</b> · ref 39,3-42,5 s · estilo ref: hombre ~60 sin remera frente al espejo del baño, se toca un audífono en la oreja, mira a cámara, tonos beige y grises</font>",
+        "<b>Nanobanana:</b> ugc, iphone over the shoulder shot. Hombre argentino 60 años, sin remera, de pie frente al espejo del baño, tonos beige, frustrado, se coloca un audífono. Cámara detrás de su hombro. Plano medio. Mira a cámara, boca cerrada.<br/><b>Veo:</b> Static camera. He fits the hearing aid into his ear while looking at the lens. Mouth closed. No dialogue."
+       ],
+       [
+        "<b>19 · debajo de la lengua (3D sublingual)</b><br/><font size=6 color='#888888'>[PRODUCTO + PRUEBA SOCIAL] — <b>BANCO, no se genera</b> · ref 42,5-45,4 s · estilo ref: 3D médico, corte de la piel con el parche y partículas de colores que bajan a los capilares → corte al 3D sublingual del banco <code>sublingual/</code> (p. ej. <code>the_drops_absorb_und_1783638239184.mp4</code>; la pipeta NUNCA a la boca).</font>",
+        "<b>DEL BANCO (no se genera):</b> — <b>BANCO, no se genera</b> · ref 42,5-45,4 s · estilo ref: 3D médico, corte de la piel con el parche y partículas de colores que bajan a los capilares → corte al 3D sublingual del banco <code>sublingual/</code> (p. ej. <code>the_drops_absorb_und_1783638239184.mp4</code>; la pipeta NUNCA a la boca)."
+       ],
+       [
+        "<b>20 · el frasco sobre la mesa de madera (POV)</b><br/><font size=6 color='#888888'>[PRODUCTO + PRUEBA SOCIAL] — <b>VIDEO · ES EL MISMO CLIP QUE EL 01 (no se genera de nuevo)</b> · ref 45,4-50,4 s (5 s) · estilo ref: close-up manos mostrando el sobre sobre la mesa de madera. En la referencia es la MISMA toma del plano 1, sin el cartel (medido 01-10 con <code>diferencia_planos.py</code>): un clip, dos usos.</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Primer plano de una mano que sostiene y muestra un frasco de gotero Mentra cerrado sobre una mesa de madera, luz de día de ventana. Nadie más en cuadro.<br/><b>Veo:</b> Static camera. The hand turns the Mentra dropper bottle slowly toward the lens. No dialogue."
+       ],
+       [
+        "<b>21 · celebra con su equipo</b><br/><font size=6 color='#888888'>[PRODUCTO + PRUEBA SOCIAL] — <b>VIDEO</b> · ref 50,4-52,9 s · estilo ref: filmado por otro, hombre mayor con saco en un almacén, caja abierta adelante, el personal aplaude; levanta los brazos con un sobre</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Hombre argentino 60 años con traje, de pie en un depósito de día con luz clara, sonriente, celebra rodeado de su equipo con un frasco de gotero Mentra cerrado. Primer plano. Mira a cámara, boca cerrada.<br/><b>Veo:</b> Static camera. He raises the Mentra bottle while the team applauds. Mouth closed. No dialogue."
+       ],
+       [
+        "<b>22 · entrega un frasco a su equipo</b><br/><font size=6 color='#888888'>[PRODUCTO + PRUEBA SOCIAL] — <b>VIDEO</b> · ref 52,9-55,6 s · estilo ref: filmado por otro, el mismo hombre en el almacén entrega sobres a los empleados que aplauden, caja de cartón</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. El mismo hombre argentino 60 años con traje, de pie en el depósito de día con luz clara, entrega un frasco de gotero Mentra cerrado a una empleada joven que sonríe. Primer plano. Ninguno mira a cámara.<br/><b>Veo:</b> Static camera. He hands the Mentra bottle to her and she smiles. No dialogue."
+       ],
+       [
+        "<b>23 · reparte frascos entre los que celebran</b><br/><font size=6 color='#888888'>[PRODUCTO + PRUEBA SOCIAL] — <b>VIDEO</b> · ref 55,6-58,3 s · estilo ref: filmado por otro, el mismo almacén, plano más cerrado: abre la caja y entrega sobres a los empleados que sonríen</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. El mismo hombre argentino 60 años con traje, de pie en el depósito de día con luz clara, sonriente, reparte frascos de gotero Mentra cerrados a los trabajadores que celebran. Primer plano. Ninguno mira a cámara.<br/><b>Veo:</b> Static camera. He hands out the Mentra bottles and the workers cheer. No dialogue."
+       ],
+       [
+        "<b>24 · selfie del camionero</b><br/><font size=6 color='#888888'>[PRUEBA SOCIAL + OFERTA] — <b>VIDEO</b> · ref 58,3-59,3 s · estilo ref: selfie, camionero ~45 sonriente en la cabina, chaleco reflectivo amarillo, sostiene un parche, mira a cámara (acá el frasco)</font>",
+        "<b>Nanobanana:</b> ugc, iphone selfie shot. Hombre argentino 45 años, barba corta, chaleco reflectante amarillo, sentado en la cabina luminosa de un camión de día, sonríe y muestra un frasco de gotero Mentra cerrado. Primer plano. Mira a cámara, boca cerrada.<br/><b>Veo:</b> Static camera. He smiles and lifts the Mentra bottle toward the lens. Mouth closed. No dialogue."
+       ],
+       [
+        "<b>25 · el médico muestra el frasco al paciente</b><br/><font size=6 color='#888888'>[PRUEBA SOCIAL + OFERTA] — <b>VIDEO</b> · ref 59,3-60,7 s · estilo ref: filmado por otro, doctor de bata blanca y anteojos en el consultorio muestra un parche y el sobre a un paciente de espaldas</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Médico argentino 40 años con bata blanca y anteojos, sentado ante su escritorio, luz fría de día, serio, muestra un frasco de gotero Mentra cerrado a un paciente de espaldas. Primer plano. Ninguno mira a cámara.<br/><b>Veo:</b> Static camera. He shows the Mentra bottle to the patient, who nods. No dialogue."
+       ],
+       [
+        "<b>26 · selfie de la mujer en casa</b><br/><font size=6 color='#888888'>[PRUEBA SOCIAL + OFERTA] — <b>VIDEO</b> · ref 60,7-62,1 s · estilo ref: selfie, mujer ~50 castaña en la sala, sonríe a cámara, parche en una mano y el sobre abajo</font>",
+        "<b>Nanobanana:</b> ugc, iphone selfie shot. Mujer argentina 50 años, pelo castaño suelto, remera blanca, de pie y sonriente en el living de día con luz cálida, muestra un frasco de gotero Mentra cerrado. Primer plano. Mira a cámara, boca cerrada.<br/><b>Veo:</b> Static camera. She smiles and shows the Mentra bottle to the lens. Mouth closed. No dialogue."
+       ],
+       [
+        "<b>27 · selfie en el auto</b><br/><font size=6 color='#888888'>[PRUEBA SOCIAL + OFERTA] — <b>VIDEO</b> · ref 62,1-63,3 s · estilo ref: selfie, mujer ~55 rubia con remera coral dentro de un auto, muestra el parche a cámara (acá el frasco, auto estacionado en un garage)</font>",
+        "<b>Nanobanana:</b> ugc, iphone selfie shot. Mujer argentina 55 años, pelo rubio, remera coral, sentada en un auto estacionado en un garage de día, luz clara, sonríe y muestra un frasco de gotero Mentra cerrado. Primer plano. Mira a cámara, boca cerrada.<br/><b>Veo:</b> Static camera. She smiles and lifts the Mentra bottle toward the lens. Mouth closed. No dialogue."
+       ],
+       [
+        "<b>28 · señala la zona detrás de la oreja</b><br/><font size=6 color='#888888'>[PRUEBA SOCIAL + OFERTA] — <b>VIDEO</b> · ref 63,3-65,0 s · estilo ref: filmado por otro (no selfie), mujer ~40 morena de coleta y remera roja, DE PERFIL, dedo en la oreja con el parche, cocina blanca (acá se señala la zona vacía)</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Mujer argentina 40 años, pelo oscuro con coleta, remera roja, de pie en su cocina blanca de día, luz clara, de perfil, se señala detrás de la oreja, serena. Primer plano. No mira a cámara. no text.<br/><b>Veo:</b> Static camera. She taps the spot behind her ear and nods. No dialogue."
+       ],
+       [
+        "<b>29 · el frasco en la ventana del living (POV)</b><br/><font size=6 color='#888888'>[PRUEBA SOCIAL + OFERTA] — <b>VIDEO</b> · ref 65,0-67,0 s · estilo ref: close-up manos con el sobre al aire libre, parque (acá: junto a la ventana, plantas en maceta)</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Primer plano de una mano que sostiene un frasco de gotero Mentra cerrado junto a una ventana luminosa de living, plantas en maceta desenfocadas atrás. Nadie en cuadro salvo la mano.<br/><b>Veo:</b> Static camera. The hand holds the Mentra bottle steady in the window light. No dialogue."
+       ],
+       [
+        "<b>30 · concentrada con el cerebro en verde</b><br/><font size=6 color='#888888'>[PRUEBA SOCIAL + OFERTA] — <b>VIDEO</b> · ref 67,0-69,1 s · estilo ref: filmado por otro, mujer ~45 DE PERFIL con blusa celeste escribe en una laptop, cerebro verde brillante con su nervio y ondas, oficina luminosa</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Mujer argentina 45 años, pelo castaño, blusa celeste, sentada, escribe concentrada en una laptop en una oficina luminosa de día, de perfil; cerebro verde brillante con su nervio. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Static camera. She types, focused and calm. No dialogue."
+       ],
+       [
+        "<b>31 · al volante, en calma</b><br/><font size=6 color='#888888'>[PRUEBA SOCIAL + OFERTA] — <b>VIDEO</b> · ref 69,1-71,5 s · estilo ref: filmado por otro, hombre ~50 manejando DE PERFIL, cerebro verde brillante y una onda verde en el oído, luz de atardecer (acá: auto estacionado en un garage, sin calle)</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Hombre argentino 50 años, sentado al volante de un auto estacionado en un garage de día, de perfil, sonríe tranquilo; cerebro verde y onda verde en el oído. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Static camera. He rests his hands on the wheel and smiles, calm. No dialogue."
+       ],
+       [
+        "<b>32 · feliz con la ventana abierta</b><br/><font size=6 color='#888888'>[OFERTA] — <b>VIDEO</b> · ref 71,5-72,9 s · estilo ref: filmado por otro, mujer ~50 DE PERFIL con camisa beige en la playa al atardecer, cerebro verde con su nervio (acá: living luminoso, sin playa)</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Mujer argentina 50 años, camisa beige, de pie en su living luminoso de día con luz cálida, de perfil, abre las cortinas feliz; cerebro verde brillante con su nervio. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Static camera. She opens the curtains and breathes in, smiling. No dialogue."
+       ],
+       [
+        "<b>33 · el cirujano muestra el frasco</b><br/><font size=6 color='#888888'>[OFERTA] — <b>VIDEO</b> · ref 72,9-74,7 s · estilo ref: filmado por otro, otorrino ~50 con gorro y ropa celeste en un quirófano, sostiene un parche y el sobre, mira a cámara</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Hombre argentino 50 años con cofia y ambo celeste, de pie en una sala de operaciones con luz fría, sonriente, muestra un frasco de gotero Mentra cerrado. Primer plano. Mira a cámara, boca cerrada.<br/><b>Veo:</b> Static camera. He shows the Mentra bottle to the lens. Mouth closed. No dialogue."
+       ],
+       [
+        "<b>34 · selfie entre plantas de interior</b><br/><font size=6 color='#888888'>[OFERTA] — <b>VIDEO</b> · ref 74,7-76,4 s · estilo ref: selfie, mujer ~40 en un jardín con flores, sonríe a cámara con el sobre junto a la cara, que se agranda hacia el lente (acá: living con plantas en maceta)</font>",
+        "<b>Nanobanana:</b> ugc, iphone selfie shot. Mujer argentina 40 años, pelo castaño, camisa blanca, de pie y sonriente en un living luminoso de día entre plantas en maceta, sostiene un frasco de gotero Mentra cerrado. Primer plano. Mira a cámara, boca cerrada.<br/><b>Veo:</b> Static camera. She smiles and lifts the Mentra bottle toward the lens. Mouth closed. No dialogue."
+       ],
+       [
+        "<b>35 · tres frascos entre hojas (3D)</b><br/><font size=6 color='#888888'>[OFERTA] — <b>VIDEO</b> · ref 76,4-81,5 s (5 s) · estilo ref: producto, tres sobres inclinados sobre musgo en un bosque, luz dorada (acá: tres frascos sobre una mesa de madera con hojas de ginkgo y melisa)</font>",
+        "<b>Nanobanana:</b> Render 3D realista, primer plano de tres frascos de gotero Mentra cerrados sobre una mesa de madera con hojas de ginkgo, melisa y piedras lisas, luz cálida de ventana. Nadie en cuadro.<br/><b>Veo:</b> Slow push-in while soft light slides across the three bottles. No text, no dialogue."
+       ],
+       [
+        "<b>36 · el frasco junto al oído brillante (3D)</b><br/><font size=6 color='#888888'>[OFERTA] — <b>VIDEO</b> · ref 81,5-84,5 s · estilo ref: producto 3D, el sobre con un parche grande flotando sobre la silueta de una cabeza y un cuello con el oído brillante en naranja, fondo crema y naranja (acá: el frasco, sin parche)</font>",
+        "<b>Nanobanana:</b> Render 3D, primer plano de un frasco de gotero Mentra cerrado flotando junto a la silueta de una cabeza y un cuello humanos con el oído brillante en naranja, fondo crema y naranja.<br/><b>Veo:</b> Slow push-in while the Mentra bottle floats and the ear glows orange. No dialogue."
+       ],
+       [
+        "<b>37 · la abuela con sus nietos</b><br/><font size=6 color='#888888'>[OFERTA] — <b>VIDEO</b> · ref 84,5-86,4 s · estilo ref: filmado por otro, abuela de pelo gris con blusa naranja habla gesticulando a dos chicos en el sofá, luz cálida</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Mujer argentina 60 años, canosa, blusa naranja, sentada y sonriente en el sofá del living de día con luz cálida, conversa con sus dos nietos y gesticula. Plano medio. Ninguno mira a cámara. no text.<br/><b>Veo:</b> Static camera. She chats with her grandchildren, laughing warmly. No dialogue."
+       ],
+       [
+        "<b>38 · juega con su perro</b><br/><font size=6 color='#888888'>[OFERTA] — <b>VIDEO</b> · ref 86,4-89,5 s · estilo ref: filmado por otro, hombre ~45 con remera gris juega con un perro en un parque, se ríe, parche detrás de la oreja (acá: living amplio, sin parche)</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Hombre argentino 45 años, remera gris, de pie en el living de día con luz cálida, alegre, se ríe y lanza una pelota de tenis a su perro labrador. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Static camera. He throws the ball and the dog runs after it, happy. No dialogue."
+       ],
+       [
+        "<b>39 · placa final con el producto (endcard)</b><br/><font size=6 color='#888888'>[OFERTA] — <b>ENDCARD RECICLADA · DEL BANCO, no se genera</b> · ref 89,5-95,9 s (6,4 s) · estilo ref: endcard ANIMADA — placa de diseño gráfico sobre bosque; sin subtítulo encima. Se recicla la placa Mentra ya hecha (regla 05-10: la endcard se recicla siempre): <code>R68/ad4/Placa_publicitaria_de_gotero_Mentra_20261003232528.mp4</code>; alternativa <code>R68/ad7/animar_endcard_20261004005542.mp4</code> (60 días · 2x1 · envío gratis).</font>",
+        "<b>DEL BANCO (no se genera):</b> — <b>ENDCARD RECICLADA · DEL BANCO, no se genera</b> · ref 89,5-95,9 s (6,4 s) · estilo ref: endcard ANIMADA — placa de diseño gráfico sobre bosque; sin subtítulo encima. Se recicla la placa Mentra ya hecha (regla 05-10: la endcard se recicla siempre): <code>R68/ad4/Placa_publicitaria_de_gotero_Mentra_20261003232528.mp4</code>; alternativa <code>R68/ad7/animar_endcard_20261004005542.mp4</code> (60 días · 2x1 · envío gratis)."
+       ]
+      ]
+     }
+    },
+    {
+     "t": "EL VO — guión del DOC MADRE, verbatim · una sola lectura, corrida (sin «Corte.») · 204 palabras · ≈ 64-78 s · termina en «Link abajo.»",
+     "cita": "Le debo una disculpa a cada persona que probó Mentra para el zumbido en el oído. ¿Por qué? Porque les mentí en una cosa. Ya te la cuento.<br/><br/>Es verdad que ayuda a calmar ese pitido para que vuelvas a escuchar tus noches en silencio. Es verdad que despeja la niebla mental para que dejes de perder el hilo de las charlas. Es verdad que baja esa presión en el oído para llegar al final del día sin esa tensión que agota.<br/><br/>Y es verdad que funciona en gente que creía que era 'solo la edad' y ya se había rendido. Todo eso es cierto.<br/><br/>Porque son 7 activos naturales que van directo por debajo de la lengua a la sangre —no pastillas que se destruyen en el estómago, ni terapias que solo tapan el ruido, ni audífonos carísimos que lo disimulan. No promete eliminarlo: ayuda a reducirlo.<br/><br/>Pero acá está mi mentira: te dije que no ibas a encontrar mejor oferta… y no era verdad. Más de 5.000 personas ya lo usan para bajarlo.<br/><br/>Porque hoy va 2x1 con envío gratis y 60 días de garantía. Si llevabas tiempo pensándolo, no esperes: conseguí el tuyo antes de que se agote. Link abajo.",
+     "texto": "<font color='#C0392B'><b>Al bajar el audio:</b> tiene que durar ≈ 64-78 s y terminar en «Link abajo.». Si dura bastante menos, ElevenLabs lo cortó: regenerar.</font>"
+    }
+   ]
+  },
+  {
+   "n": "H6 · c3",
+   "archivo": "3 · de f3 — Timeline 8 semanas (plantas circulatorias · PIP + placas)",
+   "meta": "Referencia <b>f3</b> · talking-head.",
+   "veredicto_badge": "9 CLIPS",
+   "secciones": [
+    {
+     "t": "REFERENCIA",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h6/f3.jpg",
+     "img_w": 44,
+     "img_cap": "f3 @ 10 s · médica en PIP abajo sobre fondos que cambian."
+    },
+    {
+     "t": "CLIPS SUPERIMPORTANTES · primeros 7 s, cargan el hook solos",
+     "texto": "Estos clips abren el video <b>solos</b> (la pieza no tiene a-roll que hable: el hook lo cargan ellos): todo el impacto de los primeros 7 s depende de ellos. Frame de la referencia de cada uno.",
+     "imgs": [
+      {
+       "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h6/f3-P01-OIDO-ONDAS.jpg",
+       "cap": "<b>c3-P01-OIDO-ONDAS</b> · oído interno con ondas sonoras en rojo (3D) · f3 @ 1,15 s (0-2,3 s)"
+      },
+      {
+       "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h6/f3-P01b-VASO-NERVIO.jpg",
+       "cap": "<b>c3-P01b-VASO-NERVIO</b> · vaso con grasa junto al nervio que se enciende (3D) · f3 @ 4,2 s (2,3-6,1 s)"
+      },
+      {
+       "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h6/f3-P02-PERFIL-OIDO-CEREBRO.jpg",
+       "cap": "<b>c3-P02-PERFIL-OIDO-CEREBRO</b> · perfil transparente: oído y cerebro con ondas (3D) · f3 @ 7,75 s (6,1-9,4 s)"
+      }
+     ]
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — MEDICAPIP",
+     "cita": "ugc, iphone shot. Médica argentina 45 años, pelo castaño oscuro recogido, bata blanca, de pie sobre fondo verde liso. Plano medio a la altura de los ojos. Mira a cámara, cálida. no text."
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — MEDICAPIPFRASCO · derivada",
+     "cita": "Sobre «MedicaPip»: frasco de gotero Mentra cerrado en mano, a la altura del pecho."
+    },
+    {
+     "t": "ÍNDICE DE BLOQUES DE GUIÓN · 9 clips",
+     "tabla": {
+      "cols": [
+       "#",
+       "lo dice",
+       "etiqueta",
+       "duración"
+      ],
+      "widths": [
+       22,
+       100,
+       220,
+       80
+      ],
+      "rows": [
+       [
+        "1",
+        "MedicaPip",
+        "HOOK",
+        "<b>≈8,6 s</b> habla<br/><font size=6 color='#888888'>115 fonemas</font>"
+       ],
+       [
+        "2",
+        "MedicaPip",
+        "DOLOR 1/2",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "3",
+        "MedicaPip",
+        "DOLOR 2/2",
+        "<b>≈9,2 s</b> habla<br/><font size=6 color='#888888'>123 fonemas</font>"
+       ],
+       [
+        "4",
+        "MedicaPip",
+        "SEMILLA DE CONSECUENCIA 1/2",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "5",
+        "MedicaPip",
+        "SEMILLA DE CONSECUENCIA 2/2",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "6",
+        "MedicaPip",
+        "PRODUCTO 1/2",
+        "<b>≈8,6 s</b> habla<br/><font size=6 color='#888888'>115 fonemas</font>"
+       ],
+       [
+        "7",
+        "MedicaPip",
+        "PRODUCTO 2/2",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "8",
+        "MedicaPip",
+        "PRUEBA SOCIAL",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "9",
+        "MedicaPip",
+        "OFERTA",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "BLOQUES DE PRODUCCIÓN (= bloque Veo 3.1) · listos para copiar",
+     "tabla": {
+      "cols": [
+       "#",
+       "bloque completo"
+      ],
+      "widths": [
+       34,
+       460
+      ],
+      "rows": [
+       [
+        "1<br/><b>≈8,6 s</b><br/><font size=6 color='#888888'>HOOK</font>",
+        "[UGC, FEMALE, 45, ARGENTINIAN.]<br/>Audioline: \"Esto le pasa a tu zumbido en el oído cuando le das, cada día, las plantas que trabajan la circulación. <font color='#D32F2F'><b>Esto lo tendría que saber todo el mundo. Así es.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "2<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>DOLOR 1/2</font>",
+        "[UGC, FEMALE, 45, ARGENTINIAN.]<br/>Audioline: \"Semana uno: nada visible todavía, el pitido sigue de noche. <font color='#D32F2F'><b>Es una de esas cosas que conviene saber. Y te lo digo con conocimiento de causa. Posta.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "3<br/><b>≈9,2 s</b><br/><font size=6 color='#888888'>DOLOR 2/2</font>",
+        "[UGC, FEMALE, 45, ARGENTINIAN.]<br/>Audioline: \"Pero por dentro algo cambia: el ginkgo empieza a mover años de mala circulación en la zona del nervio, y el oído recibe su primer riego real en mucho tiempo.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "4<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>SEMILLA DE CONSECUENCIA 1/2</font>",
+        "[UGC, FEMALE, 45, ARGENTINIAN.]<br/>Audioline: \"Semana cuatro: ahí lo notás. Te das cuenta de que llevás un rato sin pensar en el pitido. <font color='#D32F2F'><b>Es algo que casi nadie te explica. Te lo cuento tal cual es.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "5<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>SEMILLA DE CONSECUENCIA 2/2</font>",
+        "[UGC, FEMALE, 45, ARGENTINIAN.]<br/>Audioline: \"Más calma, menos presión, esa sensación pesada en la cabeza más liviana, y la tensión del final del día bajando. <font color='#D32F2F'><b>Mirá lo que te estoy diciendo.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "6<br/><b>≈8,6 s</b><br/><font size=6 color='#888888'>PRODUCTO 1/2</font>",
+        "[UGC, FEMALE, 45, ARGENTINIAN.]<br/>Audioline: \"Todo eso lo trabaja Mentra: un gotero sublingual con 7 activos que ayudan al riego y a calmar el nervio, entrando directo a la sangre. <font color='#D32F2F'><b>Es así.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "7<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>PRODUCTO 2/2</font>",
+        "[UGC, FEMALE, 45, ARGENTINIAN.]<br/>Audioline: \"Semana ocho: noches enteras sin pelear con el pitido; apagás la tele y te dormís sin ruido de fondo. <font color='#D32F2F'><b>Eso es lo que quiero que entiendas. Ojo con esto.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "8<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>PRUEBA SOCIAL</font>",
+        "[UGC, FEMALE, 45, ARGENTINIAN.]<br/>Audioline: \"Y esa cabeza liviana todo el día vuelve por primera vez en años. Más de 5.000 personas ya lo usan para bajarlo. <font color='#D32F2F'><b>Es importante que lo sepas.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "9<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>OFERTA</font>",
+        "[UGC, FEMALE, 45, ARGENTINIAN.]<br/>Audioline: \"Tomalo cada día: 15 gotas a la mañana y 15 a la noche. 60 días de garantía y hoy 2x1 con envío gratis. Link abajo. <font color='#D32F2F'><b>Así de simple.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ]
+      ]
+     }
+    },
+    {
+     "t": "RELLENO",
+     "texto": "Lo que va en <font color='#D32F2F'><b>rojo</b></font> es <b>relleno</b>: el motor lo dice para no estirar la voz y <b>se corta en edición</b>. No es guión: no se sube a subtítulos ni queda en el video."
+    },
+    {
+     "t": "B-ROLL A GENERAR · 21",
+     "tabla": {
+      "cols": [
+       "plano",
+       "prompts"
+      ],
+      "widths": [
+       110,
+       384
+      ],
+      "rows": [
+       [
+        "<b>c3-P01-OIDO-ONDAS</b><br/>oído interno con ondas sonoras en rojo (3D)<br/><font size=6 color='#888888'>3D DIGITAL · entra en [HOOK]</font>",
+        "<b>Nanobanana:</b> Render 3D realista del oído interno visto en corte, con la cadena de huesecillos, ondas sonoras rojas concéntricas y fibras naranjas hacia el nervio, fondo azul oscuro. Nadie en cuadro. Sin texto.<br/><b>Veo:</b> Slow push-in while the red sound waves ripple and the orange fibers glow toward the nerve. No text, no dialogue.<br/><i>f3 plano 1: ref 0,0-2,3 s · pantalla completa detrás del PIP · VIDEO (3D médico). Sale con DISOLVENCIA (~1,9-2,7 s). En la ref la presentadora sostiene el paquete: acá la médica del PIP, con el frasco recién desde que la voz nombra Mentra.</i>"
+       ],
+       [
+        "<b>c3-P01b-VASO-NERVIO</b><br/>vaso con grasa junto al nervio que se enciende (3D)<br/><font size=6 color='#888888'>3D DIGITAL · entra en [HOOK]</font>",
+        "<b>Nanobanana:</b> Render 3D médico realista de un vaso sanguíneo con grasa amarilla y glóbulos rojos junto al nervio auditivo gris, fondo azul oscuro. Nadie en cuadro. Sin texto.<br/><b>Veo:</b> Slow push-in while red blood cells squeeze past the yellow fat and the grey auditory nerve slowly lights up orange. No text, no dialogue.<br/><i>f3 plano 2: ref 2,3-6,1 s · pantalla completa detrás del PIP · SE GENERA (arranca en el HOOK (&lt; 7 s) y ningún clip libre del banco lo cubre; 04-10). Entra con DISOLVENCIA. La ref muestra células ciliadas que pasan de grises a naranja: no se usan, vale el nervio auditivo.</i>"
+       ],
+       [
+        "<b>c3-P02-PERFIL-OIDO-CEREBRO</b><br/>perfil transparente: oído y cerebro con ondas (3D)<br/><font size=6 color='#888888'>3D DIGITAL · entra en [HOOK]</font>",
+        "<b>Nanobanana:</b> Render 3D de una cabeza humana transparente de perfil con el oído interno y el cerebro resaltados en amarillo y naranja, ondas luminosas, fondo amarillo y marrón. Sin texto.<br/><b>Veo:</b> Slow push-in while the yellow and orange waves travel from the ear to the brain. No text, no dialogue.<br/><i>f3 plano 3: ref 6,1-9,4 s · pantalla completa detrás del PIP · VIDEO. Placa «SEMANA 1» (caja NARANJA, texto blanco) en edición (no va al prompt).</i>"
+       ],
+       [
+        "<b>c3-P03-CAMA-OIDO</b><br/>semana uno: el pitido sigue en la cama (3D)<br/><font size=6 color='#888888'>3D DIGITAL · entra en [DOLOR 1/2]</font>",
+        "<b>Nanobanana:</b> Render 3D realista de un hombre de 50 años acostado en la cama de día con luz tenue, junto a una lámpara; la cabeza transparente, con ondas rojas en el oído. Plano medio. Sin texto.<br/><b>Veo:</b> Slow push-in while the red waves pulse in his ear. No text, no dialogue.<br/><i>f3 plano 4: ref 9,4-13,9 s · pantalla completa detrás del PIP · VIDEO (3D, cabeza transparente). Reemplaza al acting c3-ACT0 (auditoría 02-10: en la ref es un render 3D, no una persona filmada). La noche de la ref pasa a día (la noche se cuenta). Sobre «el pitido sigue de noche».</i>"
+       ],
+       [
+        "<b>c3-P04-GINKGO-MANO</b><br/>mano con hojas de ginkgo (POV)<br/><font size=6 color='#888888'>ACTING · entra en [DOLOR 1/2]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Primer plano de una mano que sostiene hojas frescas de ginkgo junto a una ventana luminosa de living de día, plantas desenfocadas atrás. Nadie en cuadro salvo la mano. no text.<br/><b>Veo:</b> Static camera. The hand turns the ginkgo leaves slowly in the light. No dialogue.<br/><i>f3 plano 5: ref 13,9-17,2 s · pantalla completa detrás del PIP · VIDEO (close-up manos, fotorrealista). El pasto pasa a interior con ventana.</i>"
+       ],
+       [
+        "<b>c3-P05-ARTERIA</b><br/>arteria que se descongestiona (3D)<br/><font size=6 color='#888888'>3D DIGITAL · entra en [DOLOR 2/2]</font>",
+        "<b>Nanobanana:</b> Render 3D médico realista del interior de una arteria con placas de grasa amarilla pegadas a las paredes y glóbulos rojos que pasan apretados, fondo rojo oscuro. Nadie en cuadro. Sin texto.<br/><b>Veo:</b> Slow push-in through the artery while the yellow fat plaques break away and the red blood flows freely. No text, no dialogue.<br/><i>f3 plano 6: ref 17,2-21,2 s (4 s) · pantalla completa detrás del PIP · SE GENERA (ningún clip LIBRE del banco lo cubre; 04-10). Sale con DISOLVENCIA (~20,9-21,5 s). Sobre «el ginkgo empieza a mover años de mala circulación».</i>"
+       ],
+       [
+        "<b>c3-P05b-GLOBULOS-DORADOS</b><br/>glóbulos rojos y gotitas doradas en el vaso (3D)<br/><font size=6 color='#888888'>3D DIGITAL · entra en [DOLOR 2/2]</font>",
+        "<b>Nanobanana:</b> Render 3D médico realista del interior de un vaso sanguíneo con glóbulos rojos y gotitas doradas brillantes que fluyen juntas, fondo rojo. Nadie en cuadro. Sin texto.<br/><b>Veo:</b> Slow push-in following the red blood cells and the bright golden droplets flowing together through the vessel. No text, no dialogue.<br/><i>f3 plano 7: ref 21,2-23,5 s · pantalla completa detrás del PIP · SE GENERA (ningún clip LIBRE del banco lo cubre; 04-10). Entra con DISOLVENCIA.</i>"
+       ],
+       [
+        "<b>c3-P06-MELISA-MANO</b><br/>mano con una ramita de melisa (POV)<br/><font size=6 color='#888888'>ACTING · entra en [DOLOR 2/2]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Primer plano de una mano que sostiene una ramita de melisa con florcitas blancas junto a una ventana de living de día, plantas desenfocadas atrás. Nadie en cuadro salvo la mano. no text.<br/><b>Veo:</b> Static camera. The hand holds the lemon balm sprig and turns it slightly. No dialogue.<br/><i>f3 plano 8: ref 23,5-25,0 s · pantalla completa detrás del PIP · VIDEO (close-up manos, fotorrealista). La vinca de flor violeta sobre el pasto pasa a melisa (activo de Mentra), en interior.</i>"
+       ],
+       [
+        "<b>c3-P07-RAMIFICACION</b><br/>ramificación vascular que reactiva el flujo (3D)<br/><font size=6 color='#888888'>3D DIGITAL · entra en [SEMILLA DE CONSECUENCIA 1/2]</font>",
+        "<b>Nanobanana:</b> Render 3D médico realista de un vaso sanguíneo que se abre en Y, estrecho y tapado de grasa amarilla, con sangre oscura y lenta, fondo oscuro. Nadie en cuadro. Sin texto.<br/><b>Veo:</b> Slow push-in while the yellow blockage clears, the vessel widens and bright red blood with green particles flows through both branches. No text, no dialogue.<br/><i>f3 plano 9: ref 25,0-29,3 s · pantalla completa detrás del PIP · SE GENERA (ningún clip LIBRE del banco lo cubre; 04-10).</i>"
+       ],
+       [
+        "<b>c3-P08-VASO-CILIADAS</b><br/>el vaso lleva sangre oxigenada al nervio auditivo (3D)<br/><font size=6 color='#888888'>3D DIGITAL · entra en [SEMILLA DE CONSECUENCIA 1/2]</font>",
+        "<b>Nanobanana:</b> Render 3D médico realista de un vaso sanguíneo transparente que lleva sangre roja brillante hasta el nervio auditivo, el flujo resaltado con luz, fondo azul oscuro. Nadie en cuadro. Sin texto.<br/><b>Veo:</b> Slow push-in following the bright red blood along the transparent vessel until it reaches the auditory nerve. No text, no dialogue.<br/><i>f3 plano 10: ref 29,3-34,3 s (5 s) · pantalla completa detrás del PIP · SE GENERA (ningún clip LIBRE del banco lo cubre; 04-10). La ref muestra células ciliadas: no se usan, vale el nervio auditivo.</i>"
+       ],
+       [
+        "<b>c3-P10-PIXAR-SILLON</b><br/>hombre mayor sereno, cerebro naranja y nervio verde (3D pixar)<br/><font size=6 color='#888888'>3D DIGITAL · entra en [SEMILLA DE CONSECUENCIA 2/2]</font>",
+        "<b>Nanobanana:</b> 3D pixar. Hombre animado de 60 años, anteojos y barba canosa, sentado y sonriendo tranquilo en un sillón de living de día con una biblioteca detrás; el cerebro en naranja y el nervio en verde. Plano medio. Sin texto.<br/><b>Veo:</b> Slow push-in while the orange brain and the green nerve glow softly and he smiles. No text, no dialogue.<br/><i>f3 plano 12: ref 37,8-40,3 s · pantalla completa detrás del PIP · VIDEO (3D pixar con el cerebro resaltado; la máquina leyó «3D pixar», Leandro confirma el estilo).</i>"
+       ],
+       [
+        "<b>c3-P11-PIXAR-AUTO</b><br/>hombre con barba al volante, cerebro en verde (3D pixar)<br/><font size=6 color='#888888'>3D DIGITAL · entra en [SEMILLA DE CONSECUENCIA 2/2]</font>",
+        "<b>Nanobanana:</b> 3D pixar. Hombre animado de 40 años con barba, sonriente al volante de una camioneta estacionada dentro de un depósito de día; el cerebro iluminado en verde y naranja. Plano medio. Sin texto.<br/><b>Veo:</b> Slow push-in while the green glow pulses calmly over his brain. No text, no dialogue.<br/><i>f3 plano 13: ref 40,3-43,1 s · pantalla completa detrás del PIP · VIDEO (3D pixar). Camioneta estacionada en el depósito, sin calle ni parche en el cuello.</i>"
+       ],
+       [
+        "<b>c3-P12-CEREBRO-COLUMNA</b><br/>cerebro y columna con ondas de luz celeste (3D)<br/><font size=6 color='#888888'>3D DIGITAL · entra en [SEMILLA DE CONSECUENCIA 2/2]</font>",
+        "<b>Nanobanana:</b> Render 3D médico realista de un cerebro en primer plano con una columna de luz celeste que baja y anillos de luz alrededor, una neurona abajo, fondo oscuro. Nadie en cuadro. Sin texto.<br/><b>Veo:</b> Slow push-in while rings of light blue light expand from the brain along the glowing column. No text, no dialogue.<br/><i>f3 plano 14: ref 43,1-46,0 s · pantalla completa detrás del PIP · SE GENERA (ningún clip LIBRE del banco lo cubre; 04-10).</i>"
+       ],
+       [
+        "<b>c3-P13-SUENO-CABEZA</b><br/>semana ocho: duerme sereno, cerebro celeste (3D)<br/><font size=6 color='#888888'>3D DIGITAL · entra en [PRODUCTO 2/2]</font>",
+        "<b>Nanobanana:</b> Render 3D realista de un hombre de 55 años durmiendo de lado en la cama de día con luz suave; arriba, una cabeza transparente grande con el cerebro celeste e hilos dorados. Plano medio. Sin texto.<br/><b>Veo:</b> Slow push-in while the light blue brain and the golden threads glow calmly. No text, no dialogue.<br/><i>f3 plano 15: ref 46,0-51,1 s (5 s) · pantalla completa detrás del PIP · VIDEO (3D). Reemplaza al acting c3-ACT2 (auditoría 02-10: en la ref es un render 3D). La noche pasa a día (la noche se cuenta). Sobre «noches enteras sin pelear con el pitido».</i>"
+       ],
+       [
+        "<b>c3-P14-OIDO-VERDE</b><br/>el oído recibe ondas verdes (3D)<br/><font size=6 color='#888888'>3D DIGITAL · entra en [PRODUCTO 1/2]</font>",
+        "<b>Nanobanana:</b> Render 3D médico realista de una oreja en primer plano, con el canal auditivo y el tímpano a la vista y ondas verdes suaves que entran, fondo verde oscuro. Nadie en cuadro. Sin texto.<br/><b>Veo:</b> Slow push-in while soft green waves flow into the ear canal toward the eardrum. No text, no dialogue.<br/><i>f3 plano 16: ref 51,1-54,3 s · pantalla completa detrás del PIP · SE GENERA (ningún clip LIBRE del banco lo cubre; 04-10). Placa «SEMANA 8» (caja VERDE, texto blanco) en edición.</i>"
+       ],
+       [
+        "<b>c3-P15-PIXAR-JARDIN</b><br/>mujer mayor serena al sol, nervio en verde (3D pixar)<br/><font size=6 color='#888888'>3D DIGITAL · entra en [PRODUCTO 2/2]</font>",
+        "<b>Nanobanana:</b> 3D pixar. Mujer animada de 60 años, pelo canoso, sentada de perfil junto a la ventana soleada de su living, ojos cerrados, serena; el nervio del cuello iluminado en verde. Plano medio. Sin texto.<br/><b>Veo:</b> Slow push-in while the green nerve glows softly and she rests with her eyes closed. No text, no dialogue.<br/><i>f3 plano 17: ref 54,3-57,7 s · pantalla completa detrás del PIP · VIDEO (3D pixar). El banco al sol pasa a living con ventana; sin parche en el cuello.</i>"
+       ],
+       [
+        "<b>c3-P16-HEMISFERIOS</b><br/>dos hemisferios: inflamado en rojo, sano en verde (3D)<br/><font size=6 color='#888888'>3D DIGITAL · entra en [PRODUCTO 2/2]</font>",
+        "<b>Nanobanana:</b> Render 3D médico, pantalla dividida sobre fondo oscuro: a la izquierda un hemisferio cerebral inflamado en rojo, a la derecha el hemisferio sano en verde. Nadie en cuadro. Sin texto.<br/><b>Veo:</b> Slow push-in while the red hemisphere throbs and the green one glows steady. No text, no dialogue.<br/><i>f3 plano 18: ref 57,7-61,9 s (4,2 s) · pantalla completa detrás del PIP · VIDEO (3D médico: el cerebro visto desde arriba, la línea oscura al 50 % es parte de la imagen, no un split de edición).</i>"
+       ],
+       [
+        "<b>c3-P17-PIXAR-COCINA</b><br/>mujer en la cocina, cerebro naranja y nervio verde (3D pixar)<br/><font size=6 color='#888888'>3D DIGITAL · entra en [PRUEBA SOCIAL]</font>",
+        "<b>Nanobanana:</b> 3D pixar. Mujer animada de 50 años con rodete, de perfil y sonriente en su cocina luminosa de día; el cerebro en naranja y el nervio en verde. Plano medio. Sin texto.<br/><b>Veo:</b> Slow push-in while the orange brain and the green nerve glow and she smiles. No text, no dialogue.<br/><i>f3 plano 19: ref 61,9-64,4 s · pantalla completa detrás del PIP · VIDEO (3D pixar). Sin parche en el cuello.</i>"
+       ],
+       [
+        "<b>c3-P19-PIXAR-AZUL</b><br/>hombre sin remera se toca el cuello, la luz sube al cerebro (3D pixar)<br/><font size=6 color='#888888'>3D DIGITAL · entra en [PRUEBA SOCIAL]</font>",
+        "<b>Nanobanana:</b> 3D pixar. Hombre animado de 45 años, sin remera, sobre fondo azul liso, se toca el cuello mientras una línea de luz sube hasta su cerebro, visible por transparencia. Plano medio. Sin texto.<br/><b>Veo:</b> Slow push-in while he touches his neck and the light travels up to his brain. No text, no dialogue.<br/><i>f3 plano 21: ref 67,6-73,7 s (6,1 s) · pantalla completa detrás del PIP · VIDEO (3D pixar; la cámara se acerca dentro del mismo clip). En la ref se toca el parche del cuello: acá NO hay parche.</i>"
+       ],
+       [
+        "<b>c3-P20-FRASCO-MESA</b><br/>manos con el frasco sobre la mesa de madera<br/><font size=6 color='#888888'>PRODUCT · entra en [OFERTA]</font><br/><font size=7 color='#2E7D32'><b>■ PRODUCTO MENTRA</b></font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Primer plano de manos que manipulan un frasco de gotero Mentra cerrado sobre una mesa de madera, luz de día de ventana. Nadie más en cuadro.<br/><b>Veo:</b> Static camera. The hands turn the Mentra dropper bottle on the wooden table. No dialogue.<br/><i>f3 plano 22: ref 73,7-76,8 s · pantalla completa detrás del PIP · VIDEO (close-up manos, lo gira).</i>"
+       ],
+       [
+        "<b>c3-P21-TRES-FRASCOS</b><br/>tres frascos sobre la mesa con hojas (producto)<br/><font size=6 color='#888888'>PRODUCT · entra en [OFERTA]</font><br/><font size=7 color='#2E7D32'><b>■ PRODUCTO MENTRA</b></font>",
+        "<b>Nanobanana:</b> Close-up de tres frascos de gotero Mentra cerrados sobre una mesa de madera con hojas de ginkgo, melisa y piedras lisas, luz cálida de ventana, living de día.<br/><b>Veo:</b> Static camera. Soft light slides across the three bottles. No dialogue.<br/><i>f3 plano 23: ref 76,8-79,8 s · pantalla completa detrás del PIP · VIDEO (producto, último plano; zoom lento hacia adelante en edición). La ref NO tiene placa de endcard: cierra acá. La roca con helechos pasa a mesa de madera.</i>"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "B-ROLL DEL BANCO (no se genera) · 2",
+     "tabla": {
+      "cols": [
+       "plano",
+       "clip del banco"
+      ],
+      "widths": [
+       110,
+       384
+      ],
+      "rows": [
+       [
+        "<b>c3-P09-PERFIL-VERDE</b><br/>semana cuatro: el cerebro pasa de naranja a verde (3D)<br/><font size=6 color='#888888'>3D DIGITAL · entra en [SEMILLA DE CONSECUENCIA 1/2]</font>",
+        "<b>DEL BANCO (no se genera):</b> <code>alivio/3d/r68-ad3_man-glowing-ear-turning-green.mp4</code> (6.0 s) — Un hombre de perfil transiciona de una expresión de dolor con un diagrama cerebral y de oído en naranja a una expresión de enfoque con el diagrama en verde.<br/><i>f3 plano 11: ref 34,3-37,8 s · pantalla completa detrás del PIP · VIDEO (3D). Reemplaza al acting c3-ACT1 (auditoría 02-10: en la ref es un render 3D). Placa «SEMANA 4» (caja AMARILLA, texto negro) en edición. Sobre «Semana cuatro: ahí lo notás».</i>"
+       ],
+       [
+        "<b>c3-P18-FRASCO-MANO</b><br/>mano con el frasco de gotero Mentra (POV)<br/><font size=6 color='#888888'>PRODUCT · entra en [PRUEBA SOCIAL]</font><br/><font size=7 color='#2E7D32'><b>■ PRODUCTO MENTRA</b></font>",
+        "<b>DEL BANCO (no se genera):</b> <code>frasco/real/r69-ad1_hand-turning-dropper-bottle.mp4</code> (6.0 s) — una mano sostiene un frasco ámbar de suplemento Mentra Labs frente a un fondo de plantas en una cocina<br/><i>f3 plano 20: ref 64,4-67,6 s · pantalla completa detrás del PIP · VIDEO (close-up manos). El paquete Tinicalm frente al parque pasa a frasco Mentra en interior.</i>"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": "H6 · c4",
+   "archivo": "4 · de f4 — Testimonio corto emotivo (avatar 1ª persona)",
+   "meta": "Referencia <b>f4</b> · talking-head.",
+   "veredicto_badge": "5 CLIPS",
+   "secciones": [
+    {
+     "t": "REFERENCIA",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h6/f4.jpg",
+     "img_w": 44,
+     "img_cap": "f4 @ 8 s · la mujer en selfie (4,3-13,7 s), nuestro a-roll; el doctor del arranque es b-roll."
+    },
+    {
+     "t": "CLIPS SUPERIMPORTANTES · primeros 7 s, cargan el hook solos",
+     "texto": "Estos clips abren el video <b>solos</b> (la pieza no tiene a-roll que hable: el hook lo cargan ellos): todo el impacto de los primeros 7 s depende de ellos. Frame de la referencia de cada uno.",
+     "imgs": [
+      {
+       "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h6/f4-P01-DOCTOR-BANDEJA.jpg",
+       "cap": "<b>c4-P01-DOCTOR-BANDEJA</b> · el doctor destapa la bandeja metálica · f4 @ 2,15 s (0-4,3 s)"
+      }
+     ]
+    },
+    {
+     "t": "ENDCARD · frame de la referencia",
+     "texto": "La placa final como queda en la referencia (estilo y textos; la oferta es la del cliente).",
+     "imgs": [
+      {
+       "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h6/f4-endcard.jpg",
+       "cap": "<b>c4-P03-ENDCARD</b> · placa final con el frasco (endcard) · f4 @ 24,9 s (13,7-25,9 s)"
+      }
+     ]
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — VENTANA",
+     "cita": "ugc, iphone selfie shot. Mujer argentina 65 años, pelo gris corto, cárdigan azul, blusa blanca, sentada junto a la ventana de día, jardín con geranios detrás. Plano medio a la altura de los ojos. Mira a cámara, emocionada. no text."
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — VENTANAFRASCO · derivada",
+     "cita": "Sobre «Ventana»: frasco de gotero Mentra cerrado en mano, junto a la cara."
+    },
+    {
+     "t": "ÍNDICE DE BLOQUES DE GUIÓN · 5 clips",
+     "tabla": {
+      "cols": [
+       "#",
+       "lo dice",
+       "etiqueta",
+       "duración"
+      ],
+      "widths": [
+       22,
+       100,
+       220,
+       80
+      ],
+      "rows": [
+       [
+        "1",
+        "Ventana",
+        "HOOK + DOLOR",
+        "<b>≈8,5 s</b> habla<br/><font size=6 color='#888888'>113 fonemas</font>"
+       ],
+       [
+        "2",
+        "Ventana",
+        "DOLOR + SEMILLA DE CONSECUENCIA",
+        "<b>≈8,5 s</b> habla<br/><font size=6 color='#888888'>113 fonemas</font>"
+       ],
+       [
+        "3",
+        "Ventana",
+        "PRODUCTO",
+        "<b>≈9,0 s</b> habla<br/><font size=6 color='#888888'>120 fonemas</font>"
+       ],
+       [
+        "4",
+        "Ventana",
+        "PRODUCTO + PRUEBA SOCIAL",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "5",
+        "Ventana",
+        "OFERTA",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "BLOQUES DE PRODUCCIÓN (= bloque Veo 3.1) · listos para copiar",
+     "tabla": {
+      "cols": [
+       "#",
+       "bloque completo"
+      ],
+      "widths": [
+       34,
+       460
+      ],
+      "rows": [
+       [
+        "1<br/><b>≈8,5 s</b><br/><font size=6 color='#888888'>HOOK + DOLOR</font>",
+        "[UGC SELFIE SHOT, FEMALE, 65, ARGENTINIAN.]<br/>Audioline: \"No pierdas la esperanza. Mi pitido en el oído parecía no tener fin. Me sentía frustrada y triste. <font color='#D32F2F'><b>Esto lo tendría que saber todo el mundo. Así es.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "2<br/><b>≈8,5 s</b><br/><font size=6 color='#888888'>DOLOR + SEMILLA DE CONSECUENCIA</font>",
+        "[UGC SELFIE SHOT, FEMALE, 65, ARGENTINIAN.]<br/>Audioline: \"Convivía con ese ruido todo el día y ya no sabía qué hacer. Estaba a punto de resignarme, como cuando te dicen que te acostumbres. <font color='#D32F2F'><b>Es así, de verdad.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "3<br/><b>≈9,0 s</b><br/><font size=6 color='#888888'>PRODUCTO</font>",
+        "[UGC SELFIE SHOT, FEMALE, 65, ARGENTINIAN.]<br/>Audioline: \"Hasta que empecé con Mentra: unas gotas debajo de la lengua, 15 a la mañana y 15 a la noche, que van directo a la sangre para trabajar el riego del oído.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "4<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>PRODUCTO + PRUEBA SOCIAL</font>",
+        "[UGC SELFIE SHOT, FEMALE, 65, ARGENTINIAN.]<br/>Audioline: \"De a poco ese zumbido me empezó a pesar menos. Y no soy la única: más de 5.000 personas ya lo usan para bajarlo. <font color='#D32F2F'><b>Mirá lo que te estoy diciendo.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "5<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>OFERTA</font>",
+        "[UGC SELFIE SHOT, FEMALE, 65, ARGENTINIAN.]<br/>Audioline: \"Si estás como estaba yo, no te resignes: hoy va 2x1 con envío gratis y 60 días de garantía. Probalo. <font color='#D32F2F'><b>Eso es lo que quiero que entiendas.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ]
+      ]
+     }
+    },
+    {
+     "t": "RELLENO",
+     "texto": "Lo que va en <font color='#D32F2F'><b>rojo</b></font> es <b>relleno</b>: el motor lo dice para no estirar la voz y <b>se corta en edición</b>. No es guión: no se sube a subtítulos ni queda en el video."
+    },
+    {
+     "t": "B-ROLL A GENERAR · 2",
+     "tabla": {
+      "cols": [
+       "plano",
+       "prompts"
+      ],
+      "widths": [
+       110,
+       384
+      ],
+      "rows": [
+       [
+        "<b>c4-P01-DOCTOR-BANDEJA</b><br/>el doctor destapa la bandeja metálica<br/><font size=6 color='#888888'>ACTING · entra en [HOOK + DOLOR]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Doctor argentino 55 años, bata blanca y corbata azul, de pie, sonríe en su consultorio de día frente a una bandeja metálica cubierta con una tela, la mano lista para destaparla. Plano medio. Mira a cámara.<br/><b>Veo:</b> Static camera. He smiles, lifts the cloth off the tray and reveals a Mentra dropper bottle. Mouth closed. No dialogue.<br/><i>f4 plano 1: ref 0,0-4,3 s · pantalla completa · VIDEO (mira a cámara; si habla no está determinado: va mudo). En nuestra versión destapa y aparece el frasco de gotero Mentra (el paquete y los parches del competidor no pasan). Cartel del hook encima, en edición (texto del cliente verbatim, no va al prompt; en la ref al medio del cuadro, y 49-57 %). Antes del selfie de c4; la lámina «EAR ANATOMY» sigue afuera.</i>"
+       ],
+       [
+        "<b>c4-P03-ENDCARD</b><br/>placa final con el frasco (endcard)<br/><font size=6 color='#888888'>PRODUCT · entra en [OFERTA]</font><br/><font size=7 color='#2E7D32'><b>■ PRODUCTO MENTRA</b></font>",
+        "<b>Nanobanana:</b> ENDCARD RECICLADA (no se genera)<br/><b>Veo:</b> — <b>IMAGEN fija</b>, no se anima<br/><i>f4 plano 3: ref 13,7-25,9 s (12,2 s) · pantalla completa · endcard ANIMADA de la ref. Se recicla, no se genera (regla 05-10): placa Mentra ya hecha R68/ad7 animar_endcard_20261004005542.mp4 (60 días · 2x1 · envío gratis); alternativa R68/ad4 Placa_publicitaria_de_gotero_Mentra_20261003232528.mp4. El botón «Pídelo en Floravance.com» de la ref (web del competidor) no pasa.</i>"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": "H6 · c5",
+   "archivo": "5 · de f5 — Bruxismo / mandíbula (autoridad animada en la esquina)",
+   "meta": "Referencia <b>f5</b> · animado.",
+   "veredicto_badge": "9 CLIPS",
+   "secciones": [
+    {
+     "t": "REFERENCIA",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h6/f5.jpg",
+     "img_w": 44,
+     "img_cap": "f5 @ 20 s · doctor 3D Pixar en PIP abajo-izquierda."
+    },
+    {
+     "t": "CLIPS SUPERIMPORTANTES · primeros 7 s, cargan el hook solos",
+     "texto": "Estos clips abren el video <b>solos</b> (la pieza no tiene a-roll que hable: el hook lo cargan ellos): todo el impacto de los primeros 7 s depende de ellos. Frame de la referencia de cada uno.",
+     "imgs": [
+      {
+       "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h6/f5-P01-CRANEO-ONDAS.jpg",
+       "cap": "<b>c5-P01-CRANEO-ONDAS</b> · cabeza transparente con ondas naranjas saliendo del oído (3D) · f5 @ 0,75 s (0-1,5 s)"
+      },
+      {
+       "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h6/f5-P02-PIXAR-CUELLO.jpg",
+       "cap": "<b>c5-P02-PIXAR-CUELLO</b> · hombre 3D sin remera se toca el cuello (3D pixar) · f5 @ 2,25 s (1,5-3 s)"
+      },
+      {
+       "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h6/f5-P03-OIDO-ONDAS-ROJAS.jpg",
+       "cap": "<b>c5-P03-OIDO-ONDAS-ROJAS</b> · el oído interno recibe ondas rojas (3D) · f5 @ 4,1 s (3-5,2 s)"
+      },
+      {
+       "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h6/f5-P04-PASTILLAS-BASURA.jpg",
+       "cap": "<b>c5-P04-PASTILLAS-BASURA</b> · mano tira frascos de pastillas al tacho (POV) · f5 @ 6,3 s (5,2-7,4 s)"
+      }
+     ]
+    },
+    {
+     "t": "ENDCARD · frame de la referencia",
+     "texto": "La placa final como queda en la referencia (estilo y textos; la oferta es la del cliente).",
+     "imgs": [
+      {
+       "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h6/f5-endcard.jpg",
+       "cap": "<b>c5-P20-ENDCARD</b> · placa final con el frasco (endcard) · f5 @ 58,8 s (56,8-59,8 s)"
+      }
+     ]
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — DOCTORPIXAR",
+     "cita": "3D pixar. Doctor animado de 35 años, pelo corto, ambo quirúrgico azul, estetoscopio al cuello, de pie sobre fondo verde liso. Plano medio a la altura del pecho. Mira a cámara. no text."
+    },
+    {
+     "t": "ÍNDICE DE BLOQUES DE GUIÓN · 9 clips",
+     "tabla": {
+      "cols": [
+       "#",
+       "lo dice",
+       "etiqueta",
+       "duración"
+      ],
+      "widths": [
+       22,
+       100,
+       220,
+       80
+      ],
+      "rows": [
+       [
+        "1",
+        "DoctorPixar",
+        "HOOK",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "2",
+        "DoctorPixar",
+        "DOLOR 1/2",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "3",
+        "DoctorPixar",
+        "DOLOR 2/2",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "4",
+        "DoctorPixar",
+        "SEMILLA DE CONSECUENCIA",
+        "<b>≈8,7 s</b> habla<br/><font size=6 color='#888888'>116 fonemas</font>"
+       ],
+       [
+        "5",
+        "DoctorPixar",
+        "PRODUCTO 1/2",
+        "<b>≈8,5 s</b> habla<br/><font size=6 color='#888888'>113 fonemas</font>"
+       ],
+       [
+        "6",
+        "DoctorPixar",
+        "PRODUCTO 2/2",
+        "<b>≈8,6 s</b> habla<br/><font size=6 color='#888888'>114 fonemas</font>"
+       ],
+       [
+        "7",
+        "DoctorPixar",
+        "PRUEBA SOCIAL",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "8",
+        "DoctorPixar",
+        "OFERTA 1/2",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "9",
+        "DoctorPixar",
+        "OFERTA 2/2",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "BLOQUES DE PRODUCCIÓN (= bloque Veo 3.1) · listos para copiar",
+     "tabla": {
+      "cols": [
+       "#",
+       "bloque completo"
+      ],
+      "widths": [
+       34,
+       460
+      ],
+      "rows": [
+       [
+        "1<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>HOOK</font>",
+        "[UGC, MALE, 35, ARGENTINIAN.]<br/>Audioline: \"El zumbido constante en el oído muchas veces no empieza en el oído: empieza en tu mandíbula. <font color='#D32F2F'><b>Esto lo tendría que saber todo el mundo. De verdad.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "2<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>DOLOR 1/2</font>",
+        "[UGC, MALE, 35, ARGENTINIAN.]<br/>Audioline: \"La mayoría culpa a los oídos y toma pastillas esperando un milagro. Pero si te pasás el día apretando los dientes por el estrés <font color='#D32F2F'><b>Ojo con esto.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "3<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>DOLOR 2/2</font>",
+        "[UGC, MALE, 35, ARGENTINIAN.]<br/>Audioline: \"bruxismo, esa tensión termina afectando la zona del nervio auditivo, que pasa justo al lado de la mandíbula. <font color='#D32F2F'><b>Eso es lo que quiero que entiendas.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "4<br/><b>≈8,7 s</b><br/><font size=6 color='#888888'>SEMILLA DE CONSECUENCIA</font>",
+        "[UGC, MALE, 35, ARGENTINIAN.]<br/>Audioline: \"Esa tensión y la falta de oxígeno en la zona es lo que alimenta el pitido. Y tapar el ruido de fondo no relaja ese nervio: por eso seguís igual. <font color='#D32F2F'><b>Así es.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "5<br/><b>≈8,5 s</b><br/><font size=6 color='#888888'>PRODUCTO 1/2</font>",
+        "[UGC, MALE, 35, ARGENTINIAN.]<br/>Audioline: \"Por eso Mentra va a la zona por otra vía: un gotero sublingual con 7 activos, a diferencia de las cápsulas que se destruyen en el estómago,\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "6<br/><b>≈8,6 s</b><br/><font size=6 color='#888888'>PRODUCTO 2/2</font>",
+        "[UGC, MALE, 35, ARGENTINIAN.]<br/>Audioline: \"que ayudan a relajar esa tensión y a mejorar el riego del oído. No promete eliminarlo: ayuda a reducirlo. <font color='#D32F2F'><b>Es una de esas cosas que conviene saber.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "7<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>PRUEBA SOCIAL</font>",
+        "[UGC, MALE, 35, ARGENTINIAN.]<br/>Audioline: \"Imaginate despertar a la mañana con el ruido mucho más bajo. Más de 5.000 personas ya lo usan para bajarlo. <font color='#D32F2F'><b>Lo repito porque importa mucho.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "8<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>OFERTA 1/2</font>",
+        "[UGC, MALE, 35, ARGENTINIAN.]<br/>Audioline: \"15 gotas a la mañana y 15 a la noche. Con 60 días de garantía: si el zumbido no baja, te devolvemos cada peso. <font color='#D32F2F'><b>Te lo cuento tal cual es.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "9<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>OFERTA 2/2</font>",
+        "[UGC, MALE, 35, ARGENTINIAN.]<br/>Audioline: \"Y hoy va 2x1 con envío gratis. Tocá el botón de abajo. <font color='#D32F2F'><b>Y te lo digo con conocimiento de causa. Es algo que casi nadie te explica. Así nomás.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ]
+      ]
+     }
+    },
+    {
+     "t": "RELLENO",
+     "texto": "Lo que va en <font color='#D32F2F'><b>rojo</b></font> es <b>relleno</b>: el motor lo dice para no estirar la voz y <b>se corta en edición</b>. No es guión: no se sube a subtítulos ni queda en el video."
+    },
+    {
+     "t": "B-ROLL A GENERAR · 19",
+     "tabla": {
+      "cols": [
+       "plano",
+       "prompts"
+      ],
+      "widths": [
+       110,
+       384
+      ],
+      "rows": [
+       [
+        "<b>c5-P01-CRANEO-ONDAS</b><br/>cabeza transparente con ondas naranjas saliendo del oído (3D)<br/><font size=6 color='#888888'>3D DIGITAL · entra en [HOOK]</font>",
+        "<b>Nanobanana:</b> Render 3D médico de una cabeza humana transparente de perfil con ondas sonoras concéntricas naranjas que salen del oído, fondo rojo liso. Nadie en cuadro. Sin texto.<br/><b>Veo:</b> Slow push-in while the orange sound waves radiate out of the ear. No text, no dialogue.<br/><i>f5 plano 1: ref 0,0-1,5 s · pantalla completa SIN el PIP (el doctor entra recién a los 3,0 s) · VIDEO (3D médico, fondo rojo).</i>"
+       ],
+       [
+        "<b>c5-P02-PIXAR-CUELLO</b><br/>hombre 3D sin remera se toca el cuello (3D pixar)<br/><font size=6 color='#888888'>3D DIGITAL · entra en [HOOK]</font>",
+        "<b>Nanobanana:</b> 3D pixar. Hombre animado de 45 años, sin remera, sobre fondo azul liso, se toca el costado del cuello debajo de la oreja con gesto de molestia. Plano medio. Sin texto.<br/><b>Veo:</b> Slow push-in while he presses the side of his neck, wincing. No text, no dialogue.<br/><i>f5 plano 2: ref 1,5-3,0 s · pantalla completa SIN el PIP · VIDEO (3D pixar). No es el doctor del PIP (auditoría 02-10: es otro personaje). En la ref se toca el parche del cuello y sostiene la caja del competidor: acá sin parche ni caja (Mentra todavía no se nombró).</i>"
+       ],
+       [
+        "<b>c5-P03-OIDO-ONDAS-ROJAS</b><br/>el oído interno recibe ondas rojas (3D)<br/><font size=6 color='#888888'>3D DIGITAL · entra en [HOOK]</font>",
+        "<b>Nanobanana:</b> Render 3D médico realista del oído interno en corte, con el caracol y los canales, que recibe ondas de sonido rojas, fondo azul marino. Nadie en cuadro. Sin texto.<br/><b>Veo:</b> Slow push-in while red sound waves hit the inner ear and ripple through the cochlea. No text, no dialogue.<br/><i>f5 plano 3: ref 3,0-5,2 s · pantalla completa detrás del PIP (el doctor entra acá, abajo a la izquierda) · SE GENERA (arranca en el HOOK (&lt; 7 s) y ningún clip libre del banco lo cubre; 04-10).</i>"
+       ],
+       [
+        "<b>c5-P04-PASTILLAS-BASURA</b><br/>mano tira frascos de pastillas al tacho (POV)<br/><font size=6 color='#888888'>ACTING · entra en [DOLOR 1/2]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Primer plano de una mano que tira frascos de pastillas naranjas a un tacho blanco, vista cenital, cocina de día con luz de ventana. Nadie más en cuadro. no text.<br/><b>Veo:</b> Static camera. The hand drops the pill bottles into the trash bin. No dialogue.<br/><i>f5 plano 4: ref 5,2-7,4 s · pantalla completa detrás del PIP · VIDEO (close-up manos, vista cenital). Sobre «toma pastillas esperando un milagro».</i>"
+       ],
+       [
+        "<b>c5-ACT0</b><br/>se toma la mandíbula y bosteza<br/><font size=6 color='#888888'>ACTING · entra en [DOLOR 1/2]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Mujer argentina 55 años, pelo canoso, camisa blanca, sentada en el living de día con luz cálida, biblioteca detrás, se toma la mandíbula con dolor y bosteza, cansada. Primer plano. No mira a cámara. no text.<br/><b>Veo:</b> Cámara fija. Ella se toma la mandíbula, bosteza y se la frota con dos dedos, cansada. No habla. Sin voz.<br/><i>f5 plano 5: ref 7,4-9,8 s · pantalla completa detrás del PIP · VIDEO (fotorrealista). Sobre «apretando los dientes por el estrés».</i>"
+       ],
+       [
+        "<b>c5-RX</b><br/>radiografía mandíbula-oído<br/><font size=6 color='#888888'>3D DIGITAL · entra en [DOLOR 2/2]</font>",
+        "<b>Nanobanana:</b> Primer plano. Render 3D médico de un cráneo de perfil tipo radiografía celeste, con la articulación de la mandíbula y el oído resaltados en rojo, unidos por un nervio brillante. Fondo oscuro liso. Nadie en cuadro. Sin texto.<br/><b>Veo:</b> Slow push-in while the red jaw joint pulses and the glow travels along the nerve to the ear. No text, no dialogue.<br/><i>f5 plano 6: ref 9,8-13,0 s · pantalla completa detrás del PIP · VIDEO (3D, cráneo en rayos X con ondas). Entra con APERTURA (desenfoque de movimiento/zoom, ~9,8 s). Sobre «la zona del nervio auditivo, que pasa justo al lado de la mandíbula».</i>"
+       ],
+       [
+        "<b>c5-P07-NERVIO-MANDIBULA</b><br/>el nervio auditivo une mandíbula y cóclea (3D)<br/><font size=6 color='#888888'>3D DIGITAL · entra en [DOLOR 2/2]</font>",
+        "<b>Nanobanana:</b> Render 3D médico realista del oído interno con los canales y el caracol, y un rayo de luz naranja que va de la mandíbula al nervio auditivo, fondo azul oscuro. Nadie en cuadro. Sin texto.<br/><b>Veo:</b> Slow push-in while an orange beam of light travels from the jaw up to the auditory nerve. No text, no dialogue.<br/><i>f5 plano 7: ref 13,0-17,4 s (4,4 s) · pantalla completa detrás del PIP · SE GENERA (ningún clip LIBRE del banco lo cubre; 04-10). El plano 6 de la ref (cráneo con la mandíbula en rojo) es c5-RX.</i>"
+       ],
+       [
+        "<b>c5-P07b-RX-COLUMNA</b><br/>radiografía de perfil: la mandíbula en naranja y la columna<br/><font size=6 color='#888888'>3D DIGITAL · entra en [SEMILLA DE CONSECUENCIA]</font><br/><font size=7 color='#7B1FA2'><b>■ DERIVADA de «c5-RX»</b></font>",
+        "<b>Nanobanana:</b> Sobre «c5-RX»: el mismo cráneo de perfil en rayos X celeste, plano más abierto que muestra la columna; la mandíbula brilla en naranja. Nadie en cuadro. Sin texto.<br/><b>Veo:</b> Slow push-in while the orange glow pulses on the jaw. No text, no dialogue.<br/><i>f5 plano 8: ref 17,4-19,1 s · pantalla completa detrás del PIP · VIDEO (3D, cráneo en rayos X).</i>"
+       ],
+       [
+        "<b>c5-P08-NERVIO-INFLAMADO</b><br/>el nervio auditivo inflamado en rojo (3D)<br/><font size=6 color='#888888'>3D DIGITAL · entra en [SEMILLA DE CONSECUENCIA]</font>",
+        "<b>Nanobanana:</b> Render 3D médico realista, primer plano del nervio auditivo inflamado en rojo intenso junto a la cóclea azul, fondo azul oscuro. Nadie en cuadro. Sin texto.<br/><b>Veo:</b> Slow push-in toward the intensely red inflamed nerve as it pulses next to the blue cochlea. No text, no dialogue.<br/><i>f5 plano 9: ref 19,1-22,4 s (3,3 s) · pantalla completa detrás del PIP · SE GENERA (ningún clip LIBRE del banco lo cubre; 04-10).</i>"
+       ],
+       [
+        "<b>c5-P09-HOMBRE-CELULAR</b><br/>hombre desvelado mirando el celular<br/><font size=6 color='#888888'>ACTING · entra en [SEMILLA DE CONSECUENCIA]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Hombre argentino 55 años, pelo corto, remera gris, acostado en la cama de día, luz tenue con las cortinas a medio cerrar, mira el celular cansado. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Static camera. He scrolls on his phone in bed and rubs his eyes, tired. No dialogue.<br/><i>f5 plano 10: ref 22,4-24,8 s · pantalla completa detrás del PIP · VIDEO (fotorrealista). La noche desvelado (despertador a las 3:00) pasa a día: la noche se cuenta.</i>"
+       ],
+       [
+        "<b>c5-P10-SELFIE-MUJER-ESPIA</b><br/>selfie de mujer con el frasco<br/><font size=6 color='#888888'>SELFIE · entra en [PRODUCTO 1/2]</font><br/><font size=7 color='#2E7D32'><b>■ PRODUCTO MENTRA</b></font>",
+        "<b>Nanobanana:</b> ugc, iphone selfie shot. Mujer argentina 45 años, pelo castaño, camisa celeste, de pie y sonriente en su habitación de día con luz cálida, muestra un frasco de gotero Mentra cerrado. Primer plano. Mira a cámara, boca cerrada.<br/><b>Veo:</b> Static camera. She smiles and lifts the Mentra bottle toward the lens. Mouth closed. No dialogue.<br/><i>f5 plano 11: ref 24,8-26,3 s · pantalla completa SIN el PIP · VIDEO (selfie). Sale con LUZ (destello cálido, ~26,0-26,5 s) al plano siguiente. En la ref muestra el parche y el sobre: acá sólo el frasco, desde que la voz nombra Mentra.</i>"
+       ],
+       [
+        "<b>c5-P11-SELFIE-MUJER-SALA</b><br/>la misma mujer con el frasco en el living<br/><font size=6 color='#888888'>SELFIE · entra en [PRODUCTO 1/2]</font><br/><font size=7 color='#7B1FA2'><b>■ DERIVADA de «c5-P10-SELFIE-MUJER-ESPIA»</b></font><br/><font size=7 color='#2E7D32'><b>■ PRODUCTO MENTRA</b></font>",
+        "<b>Nanobanana:</b> Sobre «c5-P10-SELFIE-MUJER-ESPIA»: misma mujer, ahora con musculosa verde, de pie en el living de su casa de día con luz clara junto a hortensias en maceta, frasco de gotero Mentra cerrado junto a la cara. Mira a cámara, boca cerrada.<br/><b>Veo:</b> Static camera. She holds the Mentra bottle up and smiles. Mouth closed. No dialogue.<br/><i>f5 plano 12: ref 26,3-29,2 s · pantalla completa SIN el PIP · VIDEO (selfie). Entra con LUZ. El jardín con hortensias pasa a living con hortensias en maceta.</i>"
+       ],
+       [
+        "<b>c5-P14-ABSORCION-CABEZA</b><br/>absorción continua de nutrientes en la cabeza (3D)<br/><font size=6 color='#888888'>3D DIGITAL · entra en [PRODUCTO 2/2]</font>",
+        "<b>Nanobanana:</b> Render 3D médico realista de una cabeza translúcida vista desde atrás, con esferitas de colores que flotan y entran a los vasos de la nuca, fondo marrón. Nadie más en cuadro. Sin texto.<br/><b>Veo:</b> Slow push-in while small colored spheres drift in and enter the blood vessels of the neck toward the head. No text, no dialogue.<br/><i>f5 plano 15: ref 36,2-40,3 s (4,1 s) · pantalla completa detrás del PIP · SE GENERA (ningún clip LIBRE del banco lo cubre; 04-10). La ref lo origina en un parche en el cuello: acá, en la sangre.</i>"
+       ],
+       [
+        "<b>c5-P15-NERVIO-VERDE</b><br/>cerebro rosado y nervio celeste que se ilumina (3D)<br/><font size=6 color='#888888'>3D DIGITAL · entra en [PRODUCTO 2/2]</font>",
+        "<b>Nanobanana:</b> Render 3D médico de una cabeza transparente de perfil con el cerebro rosado atravesado por una línea verde y el nervio auditivo celeste que se ilumina, fondo claro. Nadie más en cuadro. Sin texto.<br/><b>Veo:</b> Slow push-in while the light blue nerve lights up and the green line glows calmly. No text, no dialogue.<br/><i>f5 plano 17: ref 43,0-47,3 s (4,3 s) · pantalla completa detrás del PIP · VIDEO (3D médico).</i>"
+       ],
+       [
+        "<b>c5-P16-HOMBRE-DESPIERTA</b><br/>hombre despierta y se estira feliz<br/><font size=6 color='#888888'>ACTING · entra en [PRUEBA SOCIAL]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Hombre argentino 45 años, pelo corto, pijama gris, acostado en su cama a la mañana con luz de sol por la ventana, se estira feliz con los brazos arriba. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Static camera. He stretches his arms up and smiles, rested. No dialogue.<br/><i>f5 plano 18: ref 47,3-49,9 s · pantalla completa detrás del PIP · VIDEO (fotorrealista). Sobre «Imaginate despertar a la mañana con el ruido mucho más bajo». La ref es un HOMBRE ~45 (auditoría 02-10): sale c5-ACT1, la mujer que despertaba.</i>"
+       ],
+       [
+        "<b>c5-P17-SELFIE-HOMBRE</b><br/>selfie de hombre con el frasco en la sala<br/><font size=6 color='#888888'>SELFIE · entra en [PRUEBA SOCIAL]</font><br/><font size=7 color='#2E7D32'><b>■ PRODUCTO MENTRA</b></font>",
+        "<b>Nanobanana:</b> ugc, iphone selfie shot. Hombre argentino 60 años, canoso, camisa blanca, sentado y sonriente en su sala de estar de día con luz cálida, muestra un frasco de gotero Mentra cerrado. Primer plano. Mira a cámara, boca cerrada.<br/><b>Veo:</b> Static camera. He smiles and lifts the Mentra bottle toward the lens. Mouth closed. No dialogue.<br/><i>f5 plano 19: ref 49,9-52,6 s · pantalla completa detrás del PIP · VIDEO (selfie). Entra con APERTURA: desenfoque con acercamiento a la cara (~49,8-50,0 s). En la ref muestra el sobre de Tinicalm.</i>"
+       ],
+       [
+        "<b>c5-P18-MUJER-CAFE</b><br/>mujer disfruta un café tranquila<br/><font size=6 color='#888888'>ACTING · entra en [PRUEBA SOCIAL]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Mujer argentina 50 años, pelo ondulado, cárdigan claro, sentada, toma un café tranquila en la mesa de madera de su living de día, luz suave de ventana. Plano medio. No mira a cámara. no text.<br/><b>Veo:</b> Static camera. She sips her coffee and sighs contentedly. No dialogue.<br/><i>f5 plano 20: ref 52,6-54,8 s · pantalla completa detrás del PIP · VIDEO (fotorrealista). El jardín con flores pasa a living con ventana.</i>"
+       ],
+       [
+        "<b>c5-P19-FRASCO-GARANTIA</b><br/>el frasco flotando sobre fondo durazno<br/><font size=6 color='#888888'>PRODUCT · entra en [OFERTA 1/2]</font><br/><font size=7 color='#2E7D32'><b>■ PRODUCTO MENTRA</b></font>",
+        "<b>Nanobanana:</b> Render 3D de un frasco de gotero Mentra cerrado flotando sobre un fondo durazno liso, con espacio libre alrededor. Nadie en cuadro.<br/><b>Veo:</b> Slow push-in while the Mentra bottle floats and turns from front to edge. No dialogue.<br/><i>f5 plano 21: ref 54,8-56,8 s · pantalla completa detrás del PIP · VIDEO (producto animado: gira de frente a canto justo antes de la placa). El sello «garantía de 30 días» de la ref va en edición como «60 días de garantía» del cliente; NO al prompt.</i>"
+       ],
+       [
+        "<b>c5-P20-ENDCARD</b><br/>placa final con el frasco (endcard)<br/><font size=6 color='#888888'>PRODUCT · entra en [OFERTA 2/2]</font><br/><font size=7 color='#2E7D32'><b>■ PRODUCTO MENTRA</b></font>",
+        "<b>Nanobanana:</b> ENDCARD RECICLADA (no se genera)<br/><b>Veo:</b> — <b>IMAGEN fija</b>, no se anima<br/><i>f5 plano 22: ref 56,8-59,8 s (2,9 s) · pantalla completa SIN el PIP ni subtítulo · endcard ANIMADA de la ref. Se recicla, no se genera (regla 05-10): placa Mentra ya hecha R68/ad4 Placa_publicitaria_de_gotero_Mentra_20261003232528.mp4; alternativa R68/ad7 animar_endcard_20261004005542.mp4. La píldora «Pídelo en Floravance.com» de la ref (web del competidor) no pasa.</i>"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "B-ROLL DEL BANCO (no se genera) · 3",
+     "tabla": {
+      "cols": [
+       "plano",
+       "clip del banco"
+      ],
+      "widths": [
+       110,
+       384
+      ],
+      "rows": [
+       [
+        "<b>c5-P12-ESTOMAGO-CAPSULAS</b><br/>las cápsulas se destruyen en el estómago (3D)<br/><font size=6 color='#888888'>3D DIGITAL · entra en [PRODUCTO 1/2]</font>",
+        "<b>DEL BANCO (no se genera):</b> <code>pastillas/genericas/r68-ad1_pill-dissolves-in-stomach.mp4</code> (4.0 s) — un modelo anatómico 3D del sistema digestivo muestra la expansión de partículas doradas brillantes y la presencia de cápsulas a través de los órganos abdominales<br/><i>f5 plano 13: ref 29,2-31,8 s · pantalla completa detrás del PIP · VIDEO (3D médico). Sobre «a diferencia de las cápsulas que se destruyen en el estómago».</i>"
+       ],
+       [
+        "<b>c5-P13-SUBLINGUAL</b><br/>gotas bajo la lengua (3D sublingual)<br/><font size=6 color='#888888'>3D DIGITAL · entra en [PRODUCTO 2/2]</font>",
+        "<b>DEL BANCO (no se genera):</b> <code>sublingual/3d/r64-c4_viaje-lengua-vaso-coclea.mp4</code> (5.0 s)<br/><i>f5 plano 14: ref 31,8-36,2 s (4,4 s) · pantalla completa SIN el PIP · DEL BANCO (04-10). En la ref una mujer ~35 de cola alta y remera roja, de perfil en una cocina blanca, se toca detrás de la oreja (el parche): acá corte al 3D sublingual.</i>"
+       ],
+       [
+        "<b>c5-P14b-HEBRAS-NERVIO</b><br/>hebras de colores entran por el cuello al nervio (3D)<br/><font size=6 color='#888888'>3D DIGITAL · entra en [PRODUCTO 2/2]</font>",
+        "<b>DEL BANCO (no se genera):</b> <code>oido/cerebro-nervio/r68-ad7_rainbow-trail-rises-to-brain.mp4</code> (6.0 s) — Una animación 3D de un perfil humano transparente donde una energía brillante recorre el cerebro y la médula espinal, culminando en una explosión de partículas luminosas <br/><i>f5 plano 16: ref 40,3-43,0 s · pantalla completa detrás del PIP · VIDEO (3D médico). Entra con APERTURA (desenfoque de movimiento, ~40,2-40,4 s). En la ref las hebras salen de un parche en el cuello: acá sin parche.</i>"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": "H6 · c6",
+   "archivo": "6 · de f6 — Timeline 30 días, activo por activo (presentador 2D en PIP + placas)",
+   "meta": "Referencia <b>f6</b> · animado.",
+   "veredicto_badge": "10 CLIPS",
+   "secciones": [
+    {
+     "t": "REFERENCIA",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h6/f6.jpg",
+     "img_w": 44,
+     "img_cap": "f6 @ 15 s · presentador en PIP chico abajo-izquierda sobre 3D."
+    },
+    {
+     "t": "CLIPS SUPERIMPORTANTES · primeros 7 s, cargan el hook solos",
+     "texto": "Estos clips abren el video <b>solos</b> (la pieza no tiene a-roll que hable: el hook lo cargan ellos): todo el impacto de los primeros 7 s depende de ellos. Frame de la referencia de cada uno.",
+     "imgs": [
+      {
+       "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h6/f6-P01-FABRICA.jpg",
+       "cap": "<b>c6-P01-FABRICA</b> · obrero con el pitido en la fábrica (3D) · f6 @ 1 s (0-2 s)"
+      },
+      {
+       "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h6/f6-P02-CAMA-DOLOR.jpg",
+       "cap": "<b>c6-P02-CAMA-DOLOR</b> · hombre en la cama, el oído en rojo (3D) · f6 @ 2,88 s (2-3,75 s)"
+      },
+      {
+       "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h6/f6-P03-PIXAR-OREJA.jpg",
+       "cap": "<b>c6-P03-PIXAR-OREJA</b> · hombre 3D sin remera se toca detrás de la oreja (3D pixar) · f6 @ 5,78 s (3,75-7,8 s)"
+      }
+     ]
+    },
+    {
+     "t": "ENDCARD · frame de la referencia",
+     "texto": "La placa final como queda en la referencia (estilo y textos; la oferta es la del cliente).",
+     "imgs": [
+      {
+       "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h6/f6-endcard.jpg",
+       "cap": "<b>c6-P24-ENDCARD</b> · placa final con el frasco (endcard) · f6 @ 72,5 s (68,5-73,5 s)"
+      }
+     ]
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — DOCTORBATA",
+     "cita": "3D pixar. Doctor animado de 50 años, pelo castaño corto, bata blanca, de pie sobre fondo verde liso. Plano medio a la altura del pecho. Mira a cámara, sonriente, gesticula con las manos. no text."
+    },
+    {
+     "t": "ÍNDICE DE BLOQUES DE GUIÓN · 10 clips",
+     "tabla": {
+      "cols": [
+       "#",
+       "lo dice",
+       "etiqueta",
+       "duración"
+      ],
+      "widths": [
+       22,
+       100,
+       220,
+       80
+      ],
+      "rows": [
+       [
+        "1",
+        "DoctorBata",
+        "HOOK",
+        "<b>≈8,5 s</b> habla<br/><font size=6 color='#888888'>113 fonemas</font>"
+       ],
+       [
+        "2",
+        "DoctorBata",
+        "DOLOR 1/2",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "3",
+        "DoctorBata",
+        "DOLOR 2/2",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "4",
+        "DoctorBata",
+        "SEMILLA DE CONSECUENCIA 1/2",
+        "<b>≈8,5 s</b> habla<br/><font size=6 color='#888888'>113 fonemas</font>"
+       ],
+       [
+        "5",
+        "DoctorBata",
+        "SEMILLA DE CONSECUENCIA 2/2",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "6",
+        "DoctorBata",
+        "PRODUCTO 1/2",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "7",
+        "DoctorBata",
+        "PRODUCTO 2/2",
+        "<b>≈8,7 s</b> habla<br/><font size=6 color='#888888'>116 fonemas</font>"
+       ],
+       [
+        "8",
+        "DoctorBata",
+        "PRODUCTO + PRUEBA SOCIAL",
+        "<b>≈8,6 s</b> habla<br/><font size=6 color='#888888'>114 fonemas</font>"
+       ],
+       [
+        "9",
+        "DoctorBata",
+        "PRUEBA SOCIAL",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "10",
+        "DoctorBata",
+        "OFERTA",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "BLOQUES DE PRODUCCIÓN (= bloque Veo 3.1) · listos para copiar",
+     "tabla": {
+      "cols": [
+       "#",
+       "bloque completo"
+      ],
+      "widths": [
+       34,
+       460
+      ],
+      "rows": [
+       [
+        "1<br/><b>≈8,5 s</b><br/><font size=6 color='#888888'>HOOK</font>",
+        "[UGC, MALE, 50, ARGENTINIAN.]<br/>Audioline: \"Esto es lo que le pasa al zumbido en el oído de una persona que lo trabaja todos los días durante 30 días. <font color='#D32F2F'><b>Es algo que casi nadie te explica.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "2<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>DOLOR 1/2</font>",
+        "[UGC, MALE, 50, ARGENTINIAN.]<br/>Audioline: \"Desde el primer día, el oído empieza a recibir el descanso que le faltaba: <font color='#D32F2F'><b>Esto lo tendría que saber todo el mundo. Mirá lo que te estoy diciendo.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "3<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>DOLOR 2/2</font>",
+        "[UGC, MALE, 50, ARGENTINIAN.]<br/>Audioline: \"el ginkgo reactiva la circulación de la zona y baja la tensión, y se levanta con más energía. <font color='#D32F2F'><b>Es una de esas cosas que conviene saber. Tal cual.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "4<br/><b>≈8,5 s</b><br/><font size=6 color='#888888'>SEMILLA DE CONSECUENCIA 1/2</font>",
+        "[UGC, MALE, 50, ARGENTINIAN.]<br/>Audioline: \"A la semana, el pitido molesta menos durante el día y se concentra mejor. <font color='#D32F2F'><b>Y te lo digo con conocimiento de causa. Lo repito porque importa mucho.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "5<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>SEMILLA DE CONSECUENCIA 2/2</font>",
+        "[UGC, MALE, 50, ARGENTINIAN.]<br/>Audioline: \"A las dos semanas, la melisa ayuda a calmar el nervio que llevaba años sobreexcitado: duerme antes y se despierta menos veces. <font color='#D32F2F'><b>Así de simple.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "6<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>PRODUCTO 1/2</font>",
+        "[UGC, MALE, 50, ARGENTINIAN.]<br/>Audioline: \"Todo eso lo hace Mentra: un gotero sublingual con 7 activos que van directo a la sangre. <font color='#D32F2F'><b>Eso es lo que quiero que entiendas. Te lo digo en serio.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "7<br/><b>≈8,7 s</b><br/><font size=6 color='#888888'>PRODUCTO 2/2</font>",
+        "[UGC, MALE, 50, ARGENTINIAN.]<br/>Audioline: \"A las tres semanas, las vitaminas y el selenio ayudan a proteger la zona para que el pitido no vuelva a subir; <font color='#D32F2F'><b>Y esto le pasa a muchísima gente. Así es.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "8<br/><b>≈8,6 s</b><br/><font size=6 color='#888888'>PRODUCTO + PRUEBA SOCIAL</font>",
+        "[UGC, MALE, 50, ARGENTINIAN.]<br/>Audioline: \"la cabeza se siente liviana y el ruido, cada vez más lejos. Al día 30, duerme de corrido y ya no piensa en el pitido a toda hora. <font color='#D32F2F'><b>Es así, de verdad.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "9<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>PRUEBA SOCIAL</font>",
+        "[UGC, MALE, 50, ARGENTINIAN.]<br/>Audioline: \"No cambió nada de su vida: solo calmó el nervio. Más de 5.000 personas ya lo usan para bajarlo. <font color='#D32F2F'><b>Lo digo con total tranquilidad. Ojo con esto.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "10<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>OFERTA</font>",
+        "[UGC, MALE, 50, ARGENTINIAN.]<br/>Audioline: \"15 gotas a la mañana y 15 a la noche. Probalo sin riesgo: 60 días de garantía y hoy 2x1 con envío gratis. Link abajo. <font color='#D32F2F'><b>De verdad.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ]
+      ]
+     }
+    },
+    {
+     "t": "RELLENO",
+     "texto": "Lo que va en <font color='#D32F2F'><b>rojo</b></font> es <b>relleno</b>: el motor lo dice para no estirar la voz y <b>se corta en edición</b>. No es guión: no se sube a subtítulos ni queda en el video."
+    },
+    {
+     "t": "B-ROLL A GENERAR · 24",
+     "tabla": {
+      "cols": [
+       "plano",
+       "prompts"
+      ],
+      "widths": [
+       110,
+       384
+      ],
+      "rows": [
+       [
+        "<b>c6-P01-FABRICA</b><br/>obrero con el pitido en la fábrica (3D)<br/><font size=6 color='#888888'>3D DIGITAL · entra en [HOOK]</font>",
+        "<b>Nanobanana:</b> Render 3D realista de un hombre de 40 años con casco y chaleco amarillo en una fábrica de día, la mano en la oreja, dolorido; cabeza transparente, cerebro rojo y anillos en el oído. Plano medio. Sin texto.<br/><b>Veo:</b> Slow push-in while the red rings pulse around his ear. No text, no dialogue.<br/><i>f6 plano 1: ref 0,0-2,0 s · pantalla completa detrás del PIP · VIDEO (3D). Cartel de la ref «Cuando los pitidos te están robando el silencio ‼️» NO: el cartel es el texto del cliente, en edición.</i>"
+       ],
+       [
+        "<b>c6-P02-CAMA-DOLOR</b><br/>hombre en la cama, el oído en rojo (3D)<br/><font size=6 color='#888888'>3D DIGITAL · entra en [HOOK]</font>",
+        "<b>Nanobanana:</b> Render 3D realista de un hombre de 40 años acostado en la cama de día con luz tenue de ventana, junto a una lámpara; la cabeza transparente, con el oído en rojo y anillos. Plano medio. Sin texto.<br/><b>Veo:</b> Slow push-in while the red rings pulse in his ear. No text, no dialogue.<br/><i>f6 plano 2: ref 2,0-3,75 s · pantalla completa detrás del PIP · VIDEO (3D). Sale con LUZ (destello cálido, ~3,6-3,95 s). El dormitorio de noche pasa a día.</i>"
+       ],
+       [
+        "<b>c6-P03-PIXAR-OREJA</b><br/>hombre 3D sin remera se toca detrás de la oreja (3D pixar)<br/><font size=6 color='#888888'>3D DIGITAL · entra en [DOLOR 1/2]</font>",
+        "<b>Nanobanana:</b> 3D pixar. Hombre animado de 40 años, sin remera, sobre fondo azul liso, se toca detrás de la oreja con un dedo; su cerebro se vuelve translúcido. Plano medio. Sin texto.<br/><b>Veo:</b> Slow push-in while he touches behind his ear and his brain turns translucent. No text, no dialogue.<br/><i>f6 plano 3: ref 3,75-7,8 s (4 s) · pantalla completa detrás del PIP · VIDEO (3D pixar). Entra con LUZ. En la ref sostiene la caja del competidor y se toca el parche: acá sin caja ni parche (Mentra todavía no se nombró). Antes era el 3D sublingual del banco: la voz acá no habla de la vía (auditoría 02-10).</i>"
+       ],
+       [
+        "<b>c6-P04-NERVIO-ALIVIO</b><br/>perfil: el cerebro pasa de naranja a cian (3D)<br/><font size=6 color='#888888'>3D DIGITAL · entra en [DOLOR 1/2]</font>",
+        "<b>Nanobanana:</b> Render 3D realista de un hombre de 40 años de perfil, close-up; el cerebro pasa de naranja a cian y un nervio dorado baja hasta detrás de la oreja. Fondo azul liso. Sin texto.<br/><b>Veo:</b> Slow push-in while the brain shifts from orange to cyan and the golden nerve glows. No text, no dialogue.<br/><i>f6 plano 4: ref 7,8-10,4 s · pantalla completa detrás del PIP · VIDEO (3D realista). Sale con DISOLVENCIA (~9,9-10,9 s). En la ref el nervio llega a un parche: acá sin parche.</i>"
+       ],
+       [
+        "<b>c6-P04b-OIDO-CORTE</b><br/>corte del oído con el nervio rojo-naranja (3D)<br/><font size=6 color='#888888'>3D DIGITAL · entra en [DOLOR 1/2]</font>",
+        "<b>Nanobanana:</b> Render 3D médico realista de un corte anatómico del oído con el nervio auditivo rojo anaranjado y partículas de colores alrededor, fondo marrón. Nadie en cuadro. Sin texto.<br/><b>Veo:</b> Slow push-in while colored particles drift around the red-orange auditory nerve. No text, no dialogue.<br/><i>f6 plano 5: ref 10,4-12,1 s · pantalla completa detrás del PIP · SE GENERA (arranca antes de 7 s y ningún clip libre del banco lo cubre; 04-10). Entra con DISOLVENCIA.</i>"
+       ],
+       [
+        "<b>c6-P05-GINKGO</b><br/>mano con hojas de ginkgo (POV)<br/><font size=6 color='#888888'>ACTING · entra en [DOLOR 2/2]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Primer plano de una mano de hombre que sostiene hojas frescas de ginkgo junto a una ventana luminosa de cocina de día, plantas desenfocadas atrás. Nadie en cuadro salvo la mano. no text.<br/><b>Veo:</b> Static camera. The hand holds the ginkgo leaves and turns them slowly. No dialogue.<br/><i>f6 plano 6: ref 12,1-13,2 s · pantalla completa detrás del PIP · VIDEO (close-up manos, imagen realista). Sobre «el ginkgo reactiva la circulación».</i>"
+       ],
+       [
+        "<b>c6-P06-VASO-CIRCULACION</b><br/>el vaso reactiva la circulación (3D)<br/><font size=6 color='#888888'>3D DIGITAL · entra en [DOLOR 2/2]</font>",
+        "<b>Nanobanana:</b> Render 3D médico realista, primer plano del interior de una arteria con una placa de grasa amarilla que estrecha el paso de la sangre roja, fondo oscuro. Nadie en cuadro. Sin texto.<br/><b>Veo:</b> Slow push-in while the yellow plaque clears away and the red blood flows freely through the artery. No text, no dialogue.<br/><i>f6 plano 7: ref 13,2-16,1 s · pantalla completa detrás del PIP · SE GENERA (ningún clip LIBRE del banco lo cubre; 04-10).</i>"
+       ],
+       [
+        "<b>c6-P07-OJOS-CERRADOS</b><br/>hombre con los ojos cerrados siente alivio (3D médico)<br/><font size=6 color='#888888'>3D DIGITAL · entra en [DOLOR 2/2]</font>",
+        "<b>Nanobanana:</b> Render 3D médico de un hombre de 40 años de perfil con los ojos cerrados, sonriente, sobre fondo azul liso; el cerebro cian translúcido. Plano medio. Sin texto.<br/><b>Veo:</b> Slow push-in while the cyan glow spreads calmly over his brain. No text, no dialogue.<br/><i>f6 plano 8: ref 16,1-18,7 s · pantalla completa detrás del PIP · VIDEO (3D médico). En la ref lleva el parche en el cuello: acá NO.</i>"
+       ],
+       [
+        "<b>c6-P08-SIESTA</b><br/>hombre duerme, arriba la cabeza transparente con el cerebro cian (3D)<br/><font size=6 color='#888888'>3D DIGITAL · entra en [SEMILLA DE CONSECUENCIA 1/2]</font>",
+        "<b>Nanobanana:</b> Render 3D médico de un hombre de 40 años durmiendo una siesta en la cama con luz suave de tarde; arriba, una cabeza transparente con el cerebro cian y un nervio dorado. Plano medio. Sin texto.<br/><b>Veo:</b> Slow push-in while the cyan brain and the golden nerve glow calmly. No text, no dialogue.<br/><i>f6 plano 9: ref 18,7-21,2 s · pantalla completa detrás del PIP · VIDEO (3D médico). El dormitorio de noche pasa a siesta de día. Se REPITE en el plano 19 (c6-P18).</i>"
+       ],
+       [
+        "<b>c6-P09-MELISA</b><br/>mano con una ramita de melisa (POV)<br/><font size=6 color='#888888'>ACTING · entra en [SEMILLA DE CONSECUENCIA 2/2]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Primer plano de una mano que sostiene una ramita de melisa con florcitas blancas junto a una ventana de cocina de día, plantas desenfocadas atrás. Nadie en cuadro salvo la mano. no text.<br/><b>Veo:</b> Static camera. The hand holds the lemon balm sprig and turns it slightly. No dialogue.<br/><i>f6 plano 10: ref 21,2-23,3 s · pantalla completa detrás del PIP · VIDEO (close-up manos, imagen realista). La vinca del pasto pasa a melisa (activo de Mentra, y es la que nombra el guión en esa frase), en interior.</i>"
+       ],
+       [
+        "<b>c6-P10-HAZ-VERDE</b><br/>el remolino naranja se vuelve el oído interno (3D)<br/><font size=6 color='#888888'>3D DIGITAL · entra en [SEMILLA DE CONSECUENCIA 2/2]</font>",
+        "<b>Nanobanana:</b> Render 3D médico realista, primer plano de un remolino de luz naranja con la forma del oído interno y la cóclea, partículas verdes alrededor, fondo oscuro. Nadie en cuadro. Sin texto.<br/><b>Veo:</b> Slow push-in while the orange swirl settles into the inner ear and green particles glow around the cochlea. No text, no dialogue.<br/><i>f6 plano 11: ref 23,3-28,1 s (4,8 s) · pantalla completa detrás del PIP · SE GENERA (ningún clip LIBRE del banco lo cubre; 04-10).</i>"
+       ],
+       [
+        "<b>c6-P11-AUTO-VERDE</b><br/>hombre con barba al volante, cerebro en verde (3D)<br/><font size=6 color='#888888'>3D DIGITAL · entra en [SEMILLA DE CONSECUENCIA 2/2]</font>",
+        "<b>Nanobanana:</b> Render 3D realista de un hombre de 40 años con barba, de perfil, sonriente al volante de una camioneta estacionada en un garage de día; la cabeza transparente con el cerebro verde. Plano medio. Sin texto.<br/><b>Veo:</b> Slow push-in while the green glow pulses calmly over his brain. No text, no dialogue.<br/><i>f6 plano 12: ref 28,1-30,1 s · pantalla completa detrás del PIP · VIDEO (3D). La ruta pasa a camioneta estacionada en un garage; sin parche en el cuello.</i>"
+       ],
+       [
+        "<b>c6-P12-VITAMINAS-MANO</b><br/>mano con cápsulas de vitaminas (POV)<br/><font size=6 color='#888888'>ACTING · entra en [PRODUCTO 1/2]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Primer plano de una mano de hombre que sostiene cápsulas amarillas translúcidas de vitaminas, mesada de cocina de día con luz de ventana. Nadie más en cuadro. no text.<br/><b>Veo:</b> Static camera. The hand tilts so the capsules glint in the light. No dialogue.<br/><i>f6 plano 13: ref 30,1-31,8 s · pantalla completa detrás del PIP · VIDEO (close-up manos, imagen realista). La espinaca NO es un activo nuestro → vitaminas (B6, B12, D3).</i>"
+       ],
+       [
+        "<b>c6-P13-NERVIO-DIVIDIDO</b><br/>nervio sobreexcitado en rojo contra nervio calmo en verde (3D)<br/><font size=6 color='#888888'>3D DIGITAL · entra en [PRODUCTO 1/2]</font>",
+        "<b>Nanobanana:</b> Render 3D médico, pantalla dividida sobre fondo abstracto: a la izquierda un nervio sobreexcitado en rojo, a la derecha el nervio calmándose en verde. Nadie en cuadro. Sin texto.<br/><b>Veo:</b> Slow push-in while the red nerve flickers and the green one glows steadily. No text, no dialogue.<br/><i>f6 plano 14: ref 31,8-33,9 s · pantalla completa detrás del PIP · VIDEO (3D médico; la línea al 50 % es parte de la imagen, no un split de edición).</i>"
+       ],
+       [
+        "<b>c6-P14-ESCANEO-OIDO</b><br/>cabeza azul translúcida con ondas hacia el oído (3D)<br/><font size=6 color='#888888'>3D DIGITAL · entra en [PRODUCTO 2/2]</font>",
+        "<b>Nanobanana:</b> Render 3D transparente de una cabeza azul translúcida de perfil, con ondas de luz que van hacia el oído, fondo azul médico. Nadie en cuadro. Sin texto.<br/><b>Veo:</b> Slow push-in while waves of light travel toward the ear. No text, no dialogue.<br/><i>f6 plano 15: ref 33,9-36,1 s · pantalla completa detrás del PIP · VIDEO (3D, cráneo translúcido). En la ref las ondas salen de un parche: acá NO hay parche.</i>"
+       ],
+       [
+        "<b>c6-P15-SELENIO-MANO</b><br/>mano con nueces de Brasil, fuente de selenio (POV)<br/><font size=6 color='#888888'>ACTING · entra en [PRODUCTO 2/2]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Primer plano de una mano de hombre que sostiene un puñado de nueces de Brasil, mesada de cocina de día con luz de ventana. Nadie más en cuadro. no text.<br/><b>Veo:</b> Static camera. The hand turns the Brazil nuts slowly in the light. No dialogue.<br/><i>f6 plano 16: ref 36,1-37,8 s · pantalla completa detrás del PIP · VIDEO (close-up manos, imagen realista). Las semillas de zapallo NO son un activo nuestro → el selenio (el guión lo nombra en esa frase) se muestra con su fuente natural.</i>"
+       ],
+       [
+        "<b>c6-P16-PARTICULAS-VERDES</b><br/>el nervio rojo se vuelve verde (3D)<br/><font size=6 color='#888888'>3D DIGITAL · entra en [PRODUCTO 2/2]</font>",
+        "<b>Nanobanana:</b> Render 3D médico realista del nervio auditivo en rojo con chispas y humo naranja junto a la espiral del oído interno, fondo oscuro. Nadie en cuadro. Sin texto.<br/><b>Veo:</b> Slow push-in while the red nerve calms down to a soft green glow and the sparks fade. No text, no dialogue.<br/><i>f6 plano 17: ref 37,8-41,2 s (3,4 s) · pantalla completa detrás del PIP · SE GENERA (ningún clip LIBRE del banco lo cubre; 04-10). NO se promete reparación: es calma y protección.</i>"
+       ],
+       [
+        "<b>c6-P17-CEREBRO-DIVIDIDO</b><br/>cerebro con estrés a la izquierda, aliviado en verde a la derecha (3D)<br/><font size=6 color='#888888'>3D DIGITAL · entra en [PRODUCTO 2/2]</font>",
+        "<b>Nanobanana:</b> Render 3D médico, pantalla dividida sobre espacio oscuro: a la izquierda un cerebro rojo con rayos de estrés, a la derecha el cerebro aliviado en verde. Nadie en cuadro. Sin texto.<br/><b>Veo:</b> Slow push-in while the red lightning flickers on the left and the green glow stays calm on the right. No text, no dialogue.<br/><i>f6 plano 18: ref 41,2-44,0 s · pantalla completa detrás del PIP · VIDEO (3D médico: corte axial; la línea al 50 % es parte de la imagen).</i>"
+       ],
+       [
+        "<b>c6-P18-SIESTA-REPITE</b><br/>hombre duerme, cabeza transparente con el cerebro cian — ES EL MISMO CLIP QUE c6-P08 (no se genera de nuevo)<br/><font size=6 color='#888888'>3D DIGITAL · entra en [PRODUCTO + PRUEBA SOCIAL]</font>",
+        "<b>Nanobanana:</b> Render 3D médico de un hombre de 40 años durmiendo una siesta en la cama con luz suave de tarde; arriba, una cabeza transparente con el cerebro cian y un nervio dorado. Plano medio. Sin texto.<br/><b>Veo:</b> Slow push-in while the cyan brain and the golden nerve glow calmly. No text, no dialogue.<br/><i>f6 plano 19: ref 44,0-49,1 s (5,1 s) · pantalla completa detrás del PIP · la MISMA imagen del plano 9 repetida (auditoría 02-10): un clip, dos usos — no se genera de nuevo.</i>"
+       ],
+       [
+        "<b>c6-P19-ANTEOJOS-VERDE</b><br/>hombre mayor con anteojos, cerebro naranja y nervio verde (3D)<br/><font size=6 color='#888888'>3D DIGITAL · entra en [PRODUCTO + PRUEBA SOCIAL]</font>",
+        "<b>Nanobanana:</b> Render 3D médico de un hombre de 60 años con anteojos y barba canosa, de perfil, descansando feliz en su living de día con libros; cerebro naranja y nervio verde. Plano medio. Sin texto.<br/><b>Veo:</b> Slow push-in while the orange brain and the green nerve glow calmly. No text, no dialogue.<br/><i>f6 plano 20: ref 49,1-54,1 s (5 s) · pantalla completa detrás del PIP · VIDEO (3D). Sin parche en el cuello.</i>"
+       ],
+       [
+        "<b>c6-P20-ESCANEO-NUCA</b><br/>cabeza violeta translúcida, partículas de colores por el nervio (3D)<br/><font size=6 color='#888888'>3D DIGITAL · entra en [PRUEBA SOCIAL]</font>",
+        "<b>Nanobanana:</b> Escaneo 3D transparente de una cabeza violeta translúcida vista desde atrás, con el nervio en rojo y partículas de colores que lo recorren hasta el oído. Nadie más en cuadro. Sin texto.<br/><b>Veo:</b> Slow push-in while the rainbow particles run along the red nerve. No text, no dialogue.<br/><i>f6 plano 21: ref 54,1-57,4 s (3,3 s) · pantalla completa detrás del PIP · VIDEO (3D). Sale con DISOLVENCIA (~57,0-57,8 s). En la ref un parche beige origina la energía: acá NO hay parche.</i>"
+       ],
+       [
+        "<b>c6-P20b-CEREBRO-CIAN</b><br/>cerebro y nervio cian brillante (3D)<br/><font size=6 color='#888888'>3D DIGITAL · entra en [PRUEBA SOCIAL]</font>",
+        "<b>Nanobanana:</b> Render 3D médico realista de un cerebro y un nervio en cian brillante, con una neurona abajo, fondo oscuro. Nadie en cuadro. Sin texto.<br/><b>Veo:</b> Slow push-in while the brain and the nerve glow bright cyan. No text, no dialogue.<br/><i>f6 plano 22: ref 57,4-59,4 s · pantalla completa detrás del PIP · SE GENERA (ningún clip LIBRE del banco lo cubre; 04-10). Entra con DISOLVENCIA.</i>"
+       ],
+       [
+        "<b>c6-P23-TRES-FRASCOS</b><br/>tres frascos flotando sobre fondo crema y naranja (producto)<br/><font size=6 color='#888888'>PRODUCT · entra en [OFERTA]</font><br/><font size=7 color='#2E7D32'><b>■ PRODUCTO MENTRA</b></font>",
+        "<b>Nanobanana:</b> Render 3D de tres frascos de gotero Mentra cerrados flotando sobre un fondo crema y naranja liso, con espacio libre alrededor. Nadie en cuadro.<br/><b>Veo:</b> Slow push-in while the three Mentra bottles float and rotate gently. No dialogue.<br/><i>f6 plano 25: ref 64,5-68,5 s (4 s) · pantalla completa detrás del PIP · VIDEO (producto animado, rotan). Tres sobres → tres frascos.</i>"
+       ],
+       [
+        "<b>c6-P24-ENDCARD</b><br/>placa final con el frasco (endcard)<br/><font size=6 color='#888888'>PRODUCT · entra en [OFERTA]</font><br/><font size=7 color='#2E7D32'><b>■ PRODUCTO MENTRA</b></font>",
+        "<b>Nanobanana:</b> ENDCARD RECICLADA (no se genera)<br/><b>Veo:</b> — <b>IMAGEN fija</b>, no se anima<br/><i>f6 plano 26: ref 68,5-73,5 s (5 s) · pantalla completa · endcard ANIMADA casi fija de la ref. Se recicla, no se genera (regla 05-10): placa Mentra ya hecha R68/ad7 animar_endcard_20261004005542.mp4 (60 días · 2x1 · envío gratis); alternativa R68/ad4 Placa_publicitaria_de_gotero_Mentra_20261003232528.mp4. El PIP del doctor y el subtítulo siguen los primeros ~1,9 s de la placa y salen.</i>"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "B-ROLL DEL BANCO (no se genera) · 2",
+     "tabla": {
+      "cols": [
+       "plano",
+       "clip del banco"
+      ],
+      "widths": [
+       110,
+       384
+      ],
+      "rows": [
+       [
+        "<b>c6-P21-FRASCO-POV</b><br/>mano con el frasco junto a la ventana (POV)<br/><font size=6 color='#888888'>PRODUCT · entra en [PRUEBA SOCIAL]</font>",
+        "<b>DEL BANCO (no se genera):</b> <code>frasco/real/r69-ad1_hand-turning-dropper-bottle.mp4</code> (6.0 s) — una mano sostiene un frasco ámbar de suplemento Mentra Labs frente a un fondo de plantas en una cocina<br/><i>f6 plano 23: ref 59,4-61,9 s · pantalla completa detrás del PIP · VIDEO (close-up manos; el producto crece hacia cámara). El parque pasa a interior; el sobre de Tinicalm, a frasco Mentra.</i>"
+       ],
+       [
+        "<b>c6-P22-HOMBRE-FRASCO</b><br/>selfie del hombre con el frasco en el living<br/><font size=6 color='#888888'>SELFIE · entra en [OFERTA]</font>",
+        "<b>DEL BANCO (no se genera):</b> <code>frasco/real/r69-ad1_man-lifts-dropper-bottle.mp4</code> (6.0 s) — un hombre mayor con anteojos sonríe a la cámara mientras acerca un frasco de Mentra Labs hacia el lente en un interior.<br/><i>f6 plano 24: ref 61,9-64,5 s · pantalla completa detrás del PIP · VIDEO (selfie, mira a cámara, sin hablar).</i>"
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "cierre": [
+  {
+   "t": "ESTADO DE LOS CONTROLES",
+   "secciones": [
+    {
+     "t": "qa_reno.py guiones/H6/ · 25-10",
+     "bullets": [
+      "<b>H6</b> — verde en los 8 controles: qa_tanda 8/8 · qa_cruzado sin repetidas · sync_bloques 33/33 · qa_prompts_imagen 128/128 · consistencia_reglas · guion_vs_cliente verbatim · planos_vs_prompts (todo plano con prompt) · qa_coherencia 6/6.",
+      "Amarillo (no corta): 14 bloques CORTOS (llevan relleno hasta el mínimo) · c3~c6 pareja casi gemela y frases repetidas del cliente: declaradas (réplica pedida por el cliente)."
+     ]
+    }
+   ]
+  }
+ ]
+}

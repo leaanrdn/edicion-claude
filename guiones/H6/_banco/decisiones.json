@@ -1,0 +1,54 @@
+{
+ "_que_es": "Criterio de banco_para_doc.py (04-10, Leandro: b-roll del banco en los docs · sin repetir · nunca en los primeros 7 s · ≤24 % del video). Clave = id del plano; valor = ruta del banco (sale del banco) o {generar} (se genera). R69 c3-c6: NINGÚN clip LIBRE del banco cubre un plano (89 libres, 31 con descripción; los 3D que estos planos describían ya los usaron r64-c4, r66-c3, r67-c6 y r68-ad1). Los 17 «BANCO (sin prompt)» genéricos pasan a generarse con su prompt, escrito desde la misma descripción del plano de la referencia.",
+ "c3-P01b-VASO-NERVIO": {"motivo": "arranca en el HOOK (< 7 s) y ningún clip libre del banco lo cubre", "generar": {
+  "nanobanana": "Render 3D médico realista vertical 9:16 de un vaso sanguíneo con grasa amarilla y glóbulos rojos junto al nervio auditivo gris, fondo azul oscuro. Nadie en cuadro. Sin texto.",
+  "veo": "Slow push-in while red blood cells squeeze past the yellow fat and the grey auditory nerve slowly lights up orange. No text, no dialogue."}},
+ "c3-P05-ARTERIA": {"motivo": "ningún clip LIBRE del banco lo cubre", "generar": {
+  "nanobanana": "Render 3D médico realista vertical 9:16 del interior de una arteria con placas de grasa amarilla pegadas a las paredes y glóbulos rojos que pasan apretados, fondo rojo oscuro. Nadie en cuadro. Sin texto.",
+  "veo": "Slow push-in through the artery while the yellow fat plaques break away and the red blood flows freely. No text, no dialogue."}},
+ "c3-P05b-GLOBULOS-DORADOS": {"motivo": "ningún clip LIBRE del banco lo cubre", "generar": {
+  "nanobanana": "Render 3D médico realista vertical 9:16 del interior de un vaso sanguíneo con glóbulos rojos y gotitas doradas brillantes que fluyen juntas, fondo rojo. Nadie en cuadro. Sin texto.",
+  "veo": "Slow push-in following the red blood cells and the bright golden droplets flowing together through the vessel. No text, no dialogue."}},
+ "c3-P07-RAMIFICACION": {"motivo": "ningún clip LIBRE del banco lo cubre", "generar": {
+  "nanobanana": "Render 3D médico realista vertical 9:16 de un vaso sanguíneo que se abre en Y, estrecho y tapado de grasa amarilla, con sangre oscura y lenta, fondo oscuro. Nadie en cuadro. Sin texto.",
+  "veo": "Slow push-in while the yellow blockage clears, the vessel widens and bright red blood with green particles flows through both branches. No text, no dialogue."}},
+ "c3-P08-VASO-CILIADAS": {"motivo": "ningún clip LIBRE del banco lo cubre", "generar": {
+  "nanobanana": "Render 3D médico realista vertical 9:16 de un vaso sanguíneo transparente que lleva sangre roja brillante hasta el nervio auditivo, el flujo resaltado con luz, fondo azul oscuro. Nadie en cuadro. Sin texto.",
+  "veo": "Slow push-in following the bright red blood along the transparent vessel until it reaches the auditory nerve. No text, no dialogue."}},
+ "c3-P12-CEREBRO-COLUMNA": {"motivo": "ningún clip LIBRE del banco lo cubre", "generar": {
+  "nanobanana": "Render 3D médico realista vertical 9:16 de un cerebro en primer plano con una columna de luz celeste que baja y anillos de luz alrededor, una neurona abajo, fondo oscuro. Nadie en cuadro. Sin texto.",
+  "veo": "Slow push-in while rings of light blue light expand from the brain along the glowing column. No text, no dialogue."}},
+ "c3-P14-OIDO-VERDE": {"motivo": "ningún clip LIBRE del banco lo cubre", "generar": {
+  "nanobanana": "Render 3D médico realista vertical 9:16 de una oreja en primer plano, con el canal auditivo y el tímpano a la vista y ondas verdes suaves que entran, fondo verde oscuro. Nadie en cuadro. Sin texto.",
+  "veo": "Slow push-in while soft green waves flow into the ear canal toward the eardrum. No text, no dialogue."}},
+ "c5-P03-OIDO-ONDAS-ROJAS": {"motivo": "arranca en el HOOK (< 7 s) y ningún clip libre del banco lo cubre", "generar": {
+  "nanobanana": "Render 3D médico realista vertical 9:16 del oído interno en corte, con el caracol y los canales, que recibe ondas de sonido rojas, fondo azul marino. Nadie en cuadro. Sin texto.",
+  "veo": "Slow push-in while red sound waves hit the inner ear and ripple through the cochlea. No text, no dialogue."}},
+ "c5-P07-NERVIO-MANDIBULA": {"motivo": "ningún clip LIBRE del banco lo cubre", "generar": {
+  "nanobanana": "Render 3D médico realista vertical 9:16 del oído interno con los canales y el caracol, y un rayo de luz naranja que va de la mandíbula al nervio auditivo, fondo azul oscuro. Nadie en cuadro. Sin texto.",
+  "veo": "Slow push-in while an orange beam of light travels from the jaw up to the auditory nerve. No text, no dialogue."}},
+ "c5-P08-NERVIO-INFLAMADO": {"motivo": "ningún clip LIBRE del banco lo cubre", "generar": {
+  "nanobanana": "Render 3D médico realista vertical 9:16, primer plano del nervio auditivo inflamado en rojo intenso junto a la cóclea azul, fondo azul oscuro. Nadie en cuadro. Sin texto.",
+  "veo": "Slow push-in toward the intensely red inflamed nerve as it pulses next to the blue cochlea. No text, no dialogue."}},
+ "c5-P13-SUBLINGUAL": {"motivo": "los 3D sublinguales del banco ya están usados (no se repite)", "generar": {
+  "nanobanana": "Render 3D médico realista vertical 9:16, corte de perfil de una boca: gotas de líquido rosa debajo de la lengua que atraviesan la mucosa hacia los vasos sanguíneos, fondo oscuro. Nadie más en cuadro. Sin texto.",
+  "veo": "Slow push-in as the pink drops soak in under the tongue and glowing particles flow into the blood vessels. No text, no dialogue."}},
+ "c5-P14-ABSORCION-CABEZA": {"motivo": "ningún clip LIBRE del banco lo cubre", "generar": {
+  "nanobanana": "Render 3D médico realista vertical 9:16 de una cabeza translúcida vista desde atrás, con esferitas de colores que flotan y entran a los vasos de la nuca, fondo marrón. Nadie más en cuadro. Sin texto.",
+  "veo": "Slow push-in while small colored spheres drift in and enter the blood vessels of the neck toward the head. No text, no dialogue."}},
+ "c6-P04b-OIDO-CORTE": {"motivo": "arranca antes de 7 s y ningún clip libre del banco lo cubre", "generar": {
+  "nanobanana": "Render 3D médico realista vertical 9:16 de un corte anatómico del oído con el nervio auditivo rojo anaranjado y partículas de colores alrededor, fondo marrón. Nadie en cuadro. Sin texto.",
+  "veo": "Slow push-in while colored particles drift around the red-orange auditory nerve. No text, no dialogue."}},
+ "c6-P06-VASO-CIRCULACION": {"motivo": "ningún clip LIBRE del banco lo cubre", "generar": {
+  "nanobanana": "Render 3D médico realista vertical 9:16, primer plano del interior de una arteria con una placa de grasa amarilla que estrecha el paso de la sangre roja, fondo oscuro. Nadie en cuadro. Sin texto.",
+  "veo": "Slow push-in while the yellow plaque clears away and the red blood flows freely through the artery. No text, no dialogue."}},
+ "c6-P10-HAZ-VERDE": {"motivo": "ningún clip LIBRE del banco lo cubre", "generar": {
+  "nanobanana": "Render 3D médico realista vertical 9:16, primer plano de un remolino de luz naranja con la forma del oído interno y la cóclea, partículas verdes alrededor, fondo oscuro. Nadie en cuadro. Sin texto.",
+  "veo": "Slow push-in while the orange swirl settles into the inner ear and green particles glow around the cochlea. No text, no dialogue."}},
+ "c6-P16-PARTICULAS-VERDES": {"motivo": "ningún clip LIBRE del banco lo cubre", "generar": {
+  "nanobanana": "Render 3D médico realista vertical 9:16 del nervio auditivo en rojo con chispas y humo naranja junto a la espiral del oído interno, fondo oscuro. Nadie en cuadro. Sin texto.",
+  "veo": "Slow push-in while the red nerve calms down to a soft green glow and the sparks fade. No text, no dialogue."}},
+ "c6-P20b-CEREBRO-CIAN": {"motivo": "ningún clip LIBRE del banco lo cubre", "generar": {
+  "nanobanana": "Render 3D médico realista vertical 9:16 de un cerebro y un nervio en cian brillante, con una neurona abajo, fondo oscuro. Nadie en cuadro. Sin texto.",
+  "veo": "Slow push-in while the brain and the nerve glow bright cyan. No text, no dialogue."}}
+}

@@ -427,3 +427,11 @@
 - (25-10) 25-10: todo video analizado → su ESTILO en Downloads/ESTILOS/<video>.md + línea en _INDICE.md (un video = un estilo; formato ESTILOS/H62-HOOK2.md).
 - (25-10) 25-10: todo recurso de edición (textos, inserts, cada elemento agregado) se mide CADA 2 CUADROS; TIMELINE con «OCR cada 10/20» o sin eventos.json = re-medir antes de escribir un estilo.
 - (25-10) 25-10: hooks con cuerpo compartido (H62) = se mide SÓLO el hook (+0,5 s); el cuerpo una vez (HOOK2).
+- (25-10) 25-10: eventual de 2 renglones = 2 carteles a destempo, renglón 1 desde la IZQUIERDA y renglón 2 desde la DERECHA (movimiento+opacidad); nunca juntos.
+- (25-10) 25-10: todo INSERT con sonido de entrada (pop / click / shutter, `sfx_retoques.py` vol −10) · SFX de SONIDOS/ normalizados a −22 LUFS en el archivo (`normalizar_sonidos.py`).
+- (25-10) 25-10: nube = la de la referencia (más suave, corta, corrida abajo-derecha) en todo texto · POP = 94 %→100 % en 1 cuadro · salida del sub seca.
+- (25-10) 25-10: letterbox de punta a punta; en renovada con cuerpo compartido → sólo el hook.
+- (25-10) 25-10: letterbox = `--crop-y` medido, nunca fijo; ninguna barra ahoga a la persona (AJUSTADO 25-10 noche: cabeza ARRIBA cerca de la barra superior, ver «sub APILADO»).
+- (25-10) 25-10: letterbox = ningún texto en el piso de la barra · textos nunca se tapan entre sí (≥30 px) (PISADO 25-10 noche: en letterbox va el sub APILADO, no sub de una línea).
+- (25-10) 25-10: eventual de 2 renglones a destempo = renglón 2 UN RENGLÓN ABAJO (apilados), nunca lado a lado; medir el cruce durante la entrada; tapar la CARA ~1 s se acepta.
+- (25-10) 25-10 noche: LETTERBOX = sub APILADO de 4 roles (ref v14) al COSTADO, dorado+blanco, nube, seco, se vacía en cada corte; reemplaza sub y eventuales; cabeza ARRIBA cerca de la barra superior.

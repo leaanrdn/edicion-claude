@@ -115,6 +115,41 @@ def badge(txt, color):
     return t
 
 
+# 25-10 (Leandro 19-10 y 20-10): bajo cada prompt/bloque del doc de producción, 4 copias del MISMO texto, cada una
+# en UN renglón (letra mínima), para copiarlo con triple clic · naranja = Nanobanana Pro · morado = Veo 3.1
+NARANJA = colors.HexColor("#FF6A00"); MORADO = colors.HexColor("#8B00FF")
+
+
+def _plano(t):
+    return re.sub(r"\s+", " ", _md(t).replace("**", "").replace("`", "")).strip()
+
+
+def copias(txt, ancho, color):
+    t = _plano(txt)
+    if not t or t.upper().startswith(("ENDCARD RECICLADA", "DEL BANCO")):
+        return []
+    fs = min(7.0, 0.97 * ancho / max(pdfmetrics.stringWidth(t, "Pop", 1), 1))
+    st = ParagraphStyle("una", fontName="Pop", fontSize=fs, leading=fs * 1.2 + 0.6, textColor=color)
+    esc = t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    return [Spacer(1, 1.2)] + [Paragraph(esc, st) for _ in range(4)]
+
+
+def _celda(x, ancho):
+    """Casilla de una tabla: si trae prompts (b-roll Nanobanana + Veo) o un bloque (Audioline), suma sus 4 copias."""
+    s = str(x)
+    if "<b>Nanobanana:</b>" in s or "<b>Veo:</b>" in s:
+        out = []
+        for trozo in re.split(r"(?:<br/>)+(?=<b>(?:Nanobanana|Veo):</b>)", s):
+            out.append(C(trozo))
+            m = re.match(r"<b>(Nanobanana|Veo):</b>(?:<br/>)?\s*(.*)$", trozo, re.S)
+            if m:
+                out += copias(m.group(2), ancho, NARANJA if m.group(1) == "Nanobanana" else MORADO)
+        return out
+    if "Audioline" in s:
+        return [C(s)] + copias(s, ancho, MORADO)
+    return C(x)
+
+
 def normalizar_cierre(cierre):
     """12-10 (R74): `cierre` puede venir como lista [{t, secciones}] (formato canónico), como un dict
     ({t, secciones} o {t, texto}) o como un string (= un bloque «Cierre» con ese texto)."""
@@ -192,7 +227,10 @@ def build(cfg):
         for sec in v["secciones"]:
             s = [P(sec["t"], st_h2w if sec.get("warn") else st_h2)]
             if sec.get("cita"):
-                s += [quote(sec["cita"]), Spacer(1, 2 * mm)]
+                s += [quote(sec["cita"])]
+                if sec["t"].startswith("PROMPT DE IMAGEN"):
+                    s += copias(sec["cita"], W - 16, NARANJA)
+                s += [Spacer(1, 2 * mm)]
             if sec.get("texto"):
                 s += [P(sec["texto"], st_b)]
             if sec.get("bullets"):
@@ -210,7 +248,8 @@ def build(cfg):
                 s += [Spacer(1, 2 * mm), t]
             if sec.get("tabla"):
                 tb = sec["tabla"]
-                rr = [[CH(h) for h in tb["cols"]]] + [[C(x) for x in r] for r in tb["rows"]]
+                rr = [[CH(h) for h in tb["cols"]]] + [[_celda(x, tb["widths"][j] - 8) for j, x in enumerate(r)]
+                                                      for r in tb["rows"]]
                 s += [Spacer(1, 2 * mm), tbl(rr, tb["widths"], WARN if sec.get("warn") else ACC)]
             F += [KeepTogether(s)] if len(s) < 6 else s
         F += [Spacer(1, 4 * mm), rule(), PageBreak()]

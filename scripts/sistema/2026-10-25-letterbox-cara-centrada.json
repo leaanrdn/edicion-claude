@@ -1,0 +1,12 @@
+{
+ "fecha": "25-10",
+ "quien": "Leandro",
+ "cita": "en el hook ad1-completo, ALEJO no está centrado, lo ahoga la barra negra.",
+ "reglas_archivo": "reglas/FOUNDER-GRABACION-REAL.md",
+ "reglas_seccion": "## Formato LETTERBOX (cita a refutar) en FOUNDER (23-10)",
+ "reglas_texto": "⛔⛔ (25-10, Leandro, H65 ad1) En el LETTERBOX la CARA del founder va CENTRADA en la ventana (centro de cabeza+mentón ≈ centro de la ventana, ±40 px), con aire arriba del pelo y el MENTÓN fuera del difuminado de la barra de abajo: la barra nunca «ahoga» a la persona. El encuadre se mueve con `--crop-y` de `scripts/componer/letterbox.py` medido sobre la cabeza real (nunca un número fijo; en H65 ad1 `--crop-y 60` dejó techo arriba y el mentón en la barra). Jamás se achica el a-roll para lograrlo (`aroll_escala`). (Leandro 25-10: «ALEJO no está centrado, lo ahoga la barra negra.»)",
+ "skills": ["edicion-aroll", "composicion"],
+ "skill_texto": "(25-10, Leandro) LETTERBOX: cara centrada en la ventana (±40 px) y mentón fuera del difuminado de abajo; `--crop-y` medido sobre la cabeza, nunca fijo; sin achicar el a-roll.",
+ "recordatorio": "25-10: letterbox = la cara CENTRADA en la ventana y el mentón fuera del difuminado (`--crop-y` medido, nunca fijo).",
+ "imprevisto": {"sintoma": "(25-10, COORDINADOR H65 ad1) Letterbox con la cara abajo: pelo y≈880, mentón y≈1480 dentro del difuminado (ventana 430-1530); arriba sólo techo", "causa": "`letterbox.py --crop-y 60` elegido a mano sin medir la cabeza; ningún gate mide la cara contra la ventana del letterbox", "accion": "V2 con `--crop-y` medido (cara al centro de la ventana); pendiente: que `letterbox.py` calcule `--crop-y` solo desde la caja de cabeza si no se pasa"}
+}

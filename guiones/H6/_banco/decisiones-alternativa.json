@@ -1,0 +1,10 @@
+{
+ "_que_es": "Criterio ALTERNATIVA (Leandro 04-10) de banco_para_doc.py --alternativa: >9 s todo puede ser banco, ≤25 % de (video-9 s) por origen, CASI IDÉNTICO al prompt. Revisado 04-10 con PROMPT NUESTRO vs PROMPT DE ORIGEN (_PROMPT_ORIGEN.json): R69 c3-c6: 7 planos cumplen contenido+estilo+encuadre (se suman c6-P22 selfie hombre canoso de remera negra en el living y c5-P14b cabeza de perfil con estela multicolor, fondo violeta); el resto se genera (ante la duda, se genera). Descartados con motivo: c6-P09 melisa (r69-ad1_hand-shows-lemon-balm-sprig entró a 6,5 s en su video: regla b) · c6-P15 nueces (clip rompe nueces, sin tiempo de origen) · selfies de mujer/hombre (pelo, ropa, anteojos o lugar distintos) · 3D de oído/cabeza (color o forma distinta).",
+ "c3-P09-PERFIL-VERDE": "alivio/3d/r68-ad3_man-glowing-ear-turning-green.mp4",
+ "c3-P18-FRASCO-MANO": "frasco/real/r69-ad1_hand-turning-dropper-bottle.mp4",
+ "c5-P12-ESTOMAGO-CAPSULAS": "pastillas/genericas/r68-ad1_pill-dissolves-in-stomach.mp4",
+ "c5-P13-SUBLINGUAL": "sublingual/3d/r64-c4_viaje-lengua-vaso-coclea.mp4",
+ "c6-P21-FRASCO-POV": "frasco/real/r69-ad1_hand-turning-dropper-bottle.mp4",
+ "c6-P22-HOMBRE-FRASCO": "frasco/real/r69-ad1_man-lifts-dropper-bottle.mp4",
+ "c5-P14b-HEBRAS-NERVIO": "oido/cerebro-nervio/r68-ad7_rainbow-trail-rises-to-brain.mp4"
+}

@@ -1,0 +1,12 @@
+{
+ "fecha": "25-10",
+ "quien": "Leandro",
+ "cita": "en los inserts poner un sonido (ten en cuenta un LUFS apropiado siempre en los sonidos, asi eso directamente en los archivos asi no los corriges regularmente)",
+ "reglas_archivo": "reglas/TRANSICIONES-RITMO-SONIDO.md",
+ "reglas_seccion": "## Sonido sobre el b-roll: tinnitus y ambiente (Leandro 08-10)",
+ "reglas_texto": "⛔⛔ (25-10, Leandro, H65) (1) Todo INSERT lleva un SONIDO en su entrada (el insert sigue entrando EN SECO a la vista; el sonido marca el corte): insert del oído / imagen / video en recuadro → `pop!.WAV` · card de comentario → `Computer Mouse Click.WAV` · foto de una cascada → `camera shutter.WAV` (variar dentro de la tanda si se repite mucho). Se pone con `sfx_retoques.py` (`edit/sfx_retoques.json` `agregar[]`, `t` = ataque del insert, `vol_db` −10 respecto de la voz), dentro del paso fx. Respeta el umbral de /ritmo (≤ 2 estímulos ALTOS en 0,5 s). (2) Los SFX de `SONIDOS/` están NORMALIZADOS EN EL ARCHIVO a sonoridad momentánea máxima −22 LUFS (8 LU bajo la voz −14), pico ≤ −1 dBTP: `scripts/audio/normalizar_sonidos.py` (originales en `SONIDOS/_originales/`, registro `SONIDOS/_niveles.json`). Todo sonido NUEVO que entre a `SONIDOS/` se normaliza con ese script antes de usarlo; no se corrige el nivel pieza por pieza. Quedan fuera `sonido tinnitus/` y `ruido blanco/` (se mezclan relativos a la voz). Efecto: el whoosh de apertura (`Fast Whoosh 10`) quedó +9,7 dB más fuerte que antes del 25-10.",
+ "skills": ["edicion-aroll", "ritmo"],
+ "skill_texto": "(25-10, Leandro) Todo INSERT lleva sonido de entrada (insert/recuadro → pop!.WAV · card → Computer Mouse Click.WAV · foto de cascada → camera shutter.WAV) vía `sfx_retoques.py` (vol_db −10). Los SFX de `SONIDOS/` están normalizados EN EL ARCHIVO a −22 LUFS (M máx) con `normalizar_sonidos.py`; sonido nuevo → normalizar antes de usar.",
+ "recordatorio": "25-10: todo INSERT con sonido de entrada (pop / click / shutter, `sfx_retoques.py` vol −10) · SFX de SONIDOS/ normalizados a −22 LUFS en el archivo (`normalizar_sonidos.py`).",
+ "imprevisto": {"sintoma": "(25-10, COORDINADOR H65) Los 10 SFX de SONIDOS/ medían de −18 a −46 LUFS (sonoridad momentánea máx.); la integrada daba −70 en los de < 0,4 s", "causa": "archivos de origen distinto, nunca nivelados; fx_pass aplica --sfx-vol al archivo tal cual", "accion": "`scripts/audio/normalizar_sonidos.py` (M máx −22 LUFS, TP ≤ −1; originales en SONIDOS/_originales/); medir SFX cortos con M máx, nunca con la integrada"}
+}

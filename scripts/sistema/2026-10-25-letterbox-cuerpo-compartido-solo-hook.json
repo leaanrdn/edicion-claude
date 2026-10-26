@@ -1,0 +1,12 @@
+{
+ "fecha": "25-10",
+ "quien": "Leandro",
+ "cita": "A, cuando hay una renovada con cuerpo compartido, es valido para el hook.",
+ "reglas_archivo": "reglas/FOUNDER-GRABACION-REAL.md",
+ "reglas_seccion": "## Formato LETTERBOX (cita a refutar) en FOUNDER (23-10)",
+ "reglas_texto": "⛔⛔ (25-10, Leandro, H65 ad1) EXCEPCIÓN a «letterbox de punta a punta» (23-10): en una renovada con CUERPO COMPARTIDO (hook propio + `FOUNDER-CUERPO-RENOVADAS` común), el LETTERBOX va SÓLO en el HOOK y el cuerpo queda como está. En todo video con cuerpo propio, sigue de punta a punta. Herramienta: `scripts/componer/letterbox.py`.",
+ "skills": ["edicion-aroll"],
+ "skill_texto": "(25-10, Leandro) Letterbox: de punta a punta, salvo renovada con CUERPO COMPARTIDO → sólo en el hook (`letterbox.py`).",
+ "recordatorio": "25-10: letterbox de punta a punta; en renovada con cuerpo compartido → sólo el hook.",
+ "imprevisto": {"sintoma": "(25-10, COORDINADOR H65) Plan con letterbox en un hook de renovada con cuerpo compartido chocaba con la regla 23-10 «de punta a punta»", "causa": "la regla 23-10 no contemplaba el cuerpo compartido (que no se re-edita por hook)", "accion": "excepción asentada: cuerpo compartido → letterbox sólo en el hook"}
+}

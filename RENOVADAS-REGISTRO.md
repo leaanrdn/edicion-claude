@@ -6,7 +6,7 @@
 > Estados del artifact: **entregó** = Lean entregó · **EDITAR** = Gonza subió la carpeta y falta Lean · **falta Gonza** = no subió nada.
 
 <!-- CUENTA-FOUNDER (la escribe registro_renovadas.py) -->
-## Cuenta FOUNDER · 2026-10-24 02:48 · falta editar: H45, H49
+## Cuenta FOUNDER · 2026-10-25 22:27 · falta editar: H45, H49
 > Fuente: artifact REAL Qk4SbzTVBqrtSktt17iBSQ leído por Chrome, semanas 1-5 (no hay semana 6). Datos en `RENOVADAS-REGISTRO.json`; comparar una lectura nueva con `python scripts/estado/registro_renovadas.py --comparar "H60=editar …"`.
 
 | H | semana · día | estado | nota |
@@ -38,6 +38,7 @@
 | H61 | 5 · miercoles | entregó | «Renovada 5» · FOUNDER/FOUNDER-H61-RENOVADA-5 (día rotulado «UGC con IA» en el artifact) |
 | H62 | 5 · miercoles | entregó | «Renovada 6» · hecha A MANO por Leandro (día rotulado «UGC con IA») |
 | H63 | 5 · jueves | entregó | «Renovada 8» · crudos bajados en Downloads/PRODUCCIÓN/H63 FOUNDER Renovada 8 (6 videos, 22-10) · sin preparar |
+| H65 | ? · ? | entregó | nueva (completar) |
 | H11 | 1 · sabado | falta Gonza |  |
 | H12 | 1 · sabado | falta Gonza |  |
 | H64 | 5 · jueves | falta Gonza |  |

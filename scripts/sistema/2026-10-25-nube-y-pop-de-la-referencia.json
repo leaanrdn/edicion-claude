@@ -1,0 +1,12 @@
+{
+ "fecha": "25-10",
+ "quien": "Leandro",
+ "cita": "1- recomendacion aceptada (nube = la de la referencia en todo el sistema). 2- la referencia debe suplir la animacion/apertura POP. 3- no, no rehacer videos. · no hay salida animacion de subtitulo",
+ "reglas_archivo": "reglas/SUBS-CARTELES-OVERLAYS.md",
+ "reglas_seccion": "## Subtítulo: 7 animaciones y 2 tamaños (22-10)",
+ "reglas_texto": "⛔⛔ (25-10, Leandro, H65 — análisis píxel por píxel `Downloads/ANALISIS-SOMBREADO-NUBE-2026-10-25.md` sobre `Downloads/subs.mp4` y `H62-HOOK1.mp4`) (1) SOMBREADO NUBE = el de la referencia, en TODO el sistema (subtítulo, cartel, texto eventual): negro, sin contorno, alfa máx ≈ 0,84-0,85 (antes ≈ 1,0), alcance ≈ 0,34 × alto de letra (antes ≈ 0,6), corrido abajo-derecha ≈ 0,046 × alto de letra; letra y nube son UNA capa (se mueven/escalan juntas). (2) Animación POP = la de la referencia: el renglón/palabra entero (letra + nube) aparece al 94 % de escala UN cuadro y al cuadro siguiente al 100 %; sin fundido, sin traslado, sin rebote. (3) SALIDA del subtítulo: SECA, sin animación. (4) Los textos eventuales de 2 renglones siguen con movimiento + opacidad a destempo (regla 25-10). (5) Se aplica de acá en adelante: lo ya entregado NO se rehace. Parámetros exactos y flags: `scripts/_RECETAS-MANUAL.md` (texto_pantalla nube / POP).",
+ "skills": ["edicion-aroll", "composicion", "ritmo"],
+ "skill_texto": "(25-10, Leandro) Nube = la de la referencia H62/subs.mp4 (alfa ≈ 0,85, alcance ≈ 0,34 × alto de letra, corrida abajo-derecha, una capa con la letra) en subs, carteles y eventuales · POP = 94 % un cuadro → 100 %, sin fundido ni traslado · salida del sub SECA · no se rehace lo entregado.",
+ "recordatorio": "25-10: nube = la de la referencia (más suave, corta, corrida abajo-derecha) en todo texto · POP = 94 %→100 % en 1 cuadro · salida del sub seca.",
+ "imprevisto": {"sintoma": "(25-10, COORDINADOR H65) Nuestra nube medía alfa 0,996 y alcance 0,6 × alto de letra contra 0,85 y 0,34 de la referencia aprobada (H62 a mano); el POP del catálogo era 120 ms", "causa": "la nube se calibró a ojo, nunca contra una referencia medida píxel por píxel", "accion": "nube y POP recalibrados al mapa alfa de la ref (`analisis/sombreado-nube-2026-10-25/`); todo estilo de texto nuevo se mide así contra su referencia antes de usarlo"}
+}

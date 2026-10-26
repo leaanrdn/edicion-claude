@@ -65,6 +65,7 @@
     "APRETADA":   {"familia": null, "texto": "fonts/Montserrat/MontserratApretada-ExtraBold.ttf", "alias": ["montserratapretada", "apretada"]},
     "REDHAT":     {"familia": "RedHatDisplay", "texto": "fonts/RedHatDisplay/RedHatDisplay-ExtraBold.ttf", "alias": ["redhat", "redhatdisplay"]},
     "GOTHAM":     {"familia": "Gotham",        "texto": "fonts/Gotham/static/Gotham-Bold.ttf", "alias": ["gotham"]},
+    "HELVETICA":  {"familia": "Helvetica",     "texto": "fonts/helvetica-255/Helvetica-Bold.ttf", "alias": ["helvetica"]},
     "FJALLA":     {"familia": "Fjalla_One",    "texto": "fonts/Fjalla_One/FjallaOne-Regular.ttf", "alias": ["fjalla", "fjallaone"]},
     "PASSION":    {"familia": "PassionOne",    "texto": "fonts/PassionOne/PassionOne-Bold.ttf", "alias": ["passion", "passionone"]},
     "ESTANDAR":   {"familia": null, "texto": null, "alias": ["estandar"], "_nota": "ESTANDAR = lo que hoy hace el motor (sub montserrat2; cartel texto_estandar.py sin --fuente)"}

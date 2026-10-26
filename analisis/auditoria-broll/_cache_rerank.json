@@ -11382,5 +11382,105 @@
     "por_que": "Muestra estructuras biomédicas estilizadas con flujo de energía, lo que representa el proceso de examen o la actividad dentro de un órgano como el oído."
    }
   ]
+ },
+ "b826eae16cc774824cad06d29f365acc4329a44e": {
+  "tension": false,
+  "ninguno": true,
+  "elegidos": []
+ },
+ "b6d0ff21ece51d1094078932299f34759b2e2a7e": {
+  "tension": false,
+  "ninguno": false,
+  "elegidos": [
+   {
+    "id": 9,
+    "por_que": "Muestra directamente 'oídos estilizados' con 'ondas de energía vibrantes', lo cual es la representación más directa de '3D oído con ondas de zumbido'."
+   },
+   {
+    "id": 1,
+    "por_que": "Representa 'cerebros con actividad eléctrica azulada y ondas de sonido en un fondo oscuro', capturando la esencia de la vibración/sonido en un contexto cerebral/auditivo."
+   },
+   {
+    "id": 3,
+    "por_que": "Muestra 'estructuras anatómicas del oído', cumpliendo con el tema del oído, aunque la acción de las ondas no es tan explícita como en el 9."
+   }
+  ]
+ },
+ "108378d0069bb792388be25d35a0ed42c0936afc": {
+  "tension": false,
+  "ninguno": false,
+  "elegidos": [
+   {
+    "id": 8,
+    "por_que": "Este clip muestra directamente 'ondas de energía doradas' emanando de un 'oído estilizado' en un 'fondo abstracto', capturando la esencia de la frase de manera muy literal y visualmente impactante."
+   },
+   {
+    "id": 10,
+    "por_que": "Aunque menciona azul y rojo en lugar de solo dorado oscuro, muestra un 'patrón de luz y color' moviéndose en un 'fondo oscuro', y la acción de intensificarse en espiral se acerca a la idea de 'partículas' y abstracción."
+   },
+   {
+    "id": 1,
+    "por_que": "Muestra 'estructuras luminosas y partículas flotando en un fondo oscuro' con movimiento y agrupación abstracta, cumpliendo con los elementos clave (3D, dorado, partículas, abstracto), aunque no menciona el oído."
+   }
+  ]
+ },
+ "c4d48b186df459c8db30663b625b4e3099ea672e": {
+  "tension": false,
+  "ninguno": false,
+  "elegidos": [
+   {
+    "id": 2,
+    "por_que": "Muestra la acción directa de ponerse o ajustar un audífono en un contexto realista (hombre mayor frente al espejo), lo cual es la acción central de la frase."
+   },
+   {
+    "id": 1,
+    "por_que": "Similar al anterior, muestra la acción de colocarse el audífono en un entorno real, capturando el acto de usar el aparato."
+   },
+   {
+    "id": 4,
+    "por_que": "Aunque no muestra la colocación, muestra a una persona usando audífonos mientras realiza una actividad (trabajar en laptop), lo que implica el uso del aparato en la vida diaria."
+   }
+  ]
+ },
+ "8e5a2533a51f7839aa65cdb8bfc15f1989de71d7": {
+  "tension": false,
+  "ninguno": false,
+  "elegidos": [
+   {
+    "id": 9,
+    "por_que": "El patrón de ondas y fluidos en tonos azules y blancos en un fondo oscuro representa visualmente la idea de 'ruido blanco' o un sonido constante y envolvente, sin necesidad de una persona o acción específica, lo cual es ideal para un concepto abstracto como el ruido blanco."
+   },
+   {
+    "id": 4,
+    "por_que": "El viaje a través de un vaso sanguíneo con glóbulos rojos y partículas doradas brillantes puede interpretarse como una representación visual de procesos internos o la actividad biológica que se ve afectada por el 'ruido blanco' o la necesidad de un 'parlante pequeño de noche' (relacionado con el sueño/descanso)."
+   },
+   {
+    "id": 1,
+    "por_que": "Muestra un producto (el frasco) en un ambiente nocturno (mesa de noche), lo que conecta con la idea de 'noche'. Aunque no muestra el ruido blanco directamente, establece el contexto de uso nocturno del producto."
+   }
+  ]
+ },
+ "a9bca9d76c66b4033bdd4f5d5d08da5ea9e14603": {
+  "tension": false,
+  "ninguno": false,
+  "elegidos": [
+   {
+    "id": 1,
+    "por_que": "Muestra directamente el objeto mencionado ('pastillas' en un frasco) en un contexto de producto real, alineándose con la acción de tenerlos en la mano."
+   },
+   {
+    "id": 6,
+    "por_que": "Muestra una mano sosteniendo un frasco de producto, cumpliendo con la parte 'pastillas en la mano' en un estilo producto-real."
+   },
+   {
+    "id": 7,
+    "por_que": "Muestra la acción de manipular y ver el contenido del frasco ('pastillas en la mano') mientras se prepara algo, lo cual es una acción más dinámica que solo sostenerlo."
+   }
+  ]
+ },
+ "33fbceaa96bfe14574f38874d7a3cb26d65a6f0b": {
+  "tension": false,
+  "ninguno": true,
+  "elegidos": []
  }
 }
