@@ -421,8 +421,20 @@ const panel = (tipo, extra) => new Promise((res) => bgMsg.ls[0]({ type: 'orden',
       if (ops.length && !eligio) {
         eligio = true;
         if (MODO === 'paralelo') {
-          const r = await cli('elegir', ops[0].id, '3', '--esperar', '20');
-          chequeo(r.code === 0, 'CLI elegir: ' + r.out.trim().slice(0, 200));
+          // «Claude elige» APAGADO (estándar): el CLI no elige y el puente no lo puede prender; lo prende Leandro (panel)
+          let r = await cli('elegir', ops[0].id, '3', '--esperar', '20');
+          chequeo(r.code === 1 && r.out.includes('Claude elige: apagado en el panel'), 'CLI elegir con el botón apagado: ' + r.out.trim().slice(0, 200));
+          const st = await new Promise((res) => {
+            const q = http.request({ host: '127.0.0.1', port: PUERTO, path: '/api/claude_elige', method: 'POST', headers: { 'Content-Type': 'application/json', 'X-API-Key': fs.readFileSync(path.join(CASA, 'clave.txt'), 'utf8').trim() } }, (rs) => { rs.resume(); res(rs.statusCode); });
+            q.on('error', () => res(0));
+            q.end('{"si":true}');
+          });
+          chequeo(st === 409 && !store.claudeElige, 'el puente prendió «Claude elige» (HTTP ' + st + ')');
+          const rp = await panel('claude_elige', { si: true });
+          chequeo(rp && rp.ok && store.claudeElige === true, 'el panel no prendió «Claude elige»: ' + JSON.stringify(rp));
+          for (let i = 0; i < 30; i++) { try { if (JSON.parse((await cli('estado', '--json')).out).claude_elige) break; } catch (e) { /* sin foto */ } await esperar(300); }
+          r = await cli('elegir', ops[0].id, '3', '--esperar', '20');
+          chequeo(r.code === 0, 'CLI elegir (botón prendido): ' + r.out.trim().slice(0, 200));
         } else {
           const r = await panel('elegir', { item: ops[0].id, n: 3 });
           chequeo(r && r.ok, 'elegir por el panel: ' + JSON.stringify(r));

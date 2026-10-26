@@ -294,7 +294,8 @@ async function pestana() {
 }
 async function aTab(tab, cmd) {
   try {
-    const r = await chrome.tabs.sendMessage(tab, { type: 'cmd', ...cmd });
+    // 26-10 v2c: «type» al FINAL — la orden del panel trae type:'orden' y pisaba 'cmd' (Reintentar en pausa no llegaba)
+    const r = await chrome.tabs.sendMessage(tab, { ...cmd, type: 'cmd' });
     return r || { ok: false, error: 'Flow no contestó' };
   } catch (e) {
     return { ok: false, error: 'Recargá la pestaña de Flow (la extensión no está adentro)' };
@@ -317,9 +318,16 @@ async function ejecutar(t) {
       return tab ? aTab(tab, { tipo: 'reintentar', ...d }) : CF.reintentar(S, d);
     }
     case 'alternar': {
-      const { run } = await S.get('run');
+      const { run, prog = {} } = await S.get(['run', 'prog']);
+      if (t.origen !== 'panel' && (prog[d.item] || {}).estado === 'dudoso') return { ok: false, error: 'un dudoso lo resuelve Leandro desde el panel (mirá Flow)' };
       const tab = CF.corriendo(run) ? await pestana() : null;
       return tab ? aTab(tab, { tipo: 'alternar', item: d.item }) : CF.alternar(S, d.item);
+    }
+    // «Claude elige» (Leandro 26-10): APAGADO por defecto; lo prende o apaga SÓLO Leandro, desde el panel
+    case 'claude_elige': {
+      if (t.origen !== 'panel') return { ok: false, error: 'Claude elige: sólo se cambia desde el panel (Leandro)' };
+      await S.set({ claudeElige: !!d.si });
+      return { ok: true, claude_elige: !!d.si };
     }
     case 'empezar': case 'seguir': case 'pausa': case 'frenar': case 'elegir': {
       const origen = t.origen === 'panel' ? 'panel' : 'puente';
@@ -327,6 +335,8 @@ async function ejecutar(t) {
         const { frenoCuenta, run = {} } = await S.get(['frenoCuenta', 'run']);
         if (frenoCuenta || run.soloPanel) return { ok: false, error: 'Frenó por: ' + (frenoCuenta ? frenoCuenta.motivo + ' — «' + String(frenoCuenta.texto || '').slice(0, 120) + '»' : run.soloPanel) + '. Sólo Leandro puede seguir, desde el panel' };
       }
+      // elegir por el puente (Claude) sólo con «Claude elige» prendido; el número del panel y el ❤ en Flow, siempre
+      if (t.accion === 'elegir' && origen !== 'panel' && !(await S.get('claudeElige')).claudeElige) return { ok: false, error: 'Claude elige: apagado en el panel' };
       const tab = await pestana();
       if (!tab) {
         if (t.accion === 'frenar') { const { run = {} } = await S.get('run'); await S.set({ run: { ...run, estado: 'frenado', msg: '' } }); return { ok: true }; }
@@ -342,8 +352,14 @@ const horasDe = (p) => ({
   elegida: p.t_elegida || null, envio_video: p.t_vid_enviada || null, videos_listos: p.t_vid_listos || null,
   bajadas: p.t_bajadas || [], bajado: p.t_bajado || null, fin: p.t_fin || null,
 });
+// un dudoso (26-10 v2c): qué tipo bloquea, desde cuándo (el clic) y si ya avisó que venció su espera
+function dudosoDe(p) {
+  const c = p.g_vid && p.g_vid.clic && !p.g_vid.llegada ? 'g_vid' : p.g_img && p.g_img.clic && !p.g_img.llegada ? 'g_img' : p.g_vid ? 'g_vid' : p.g_img ? 'g_img' : null;
+  const g = c ? p[c] : {};
+  return { tipo: c ? (c === 'g_img' ? 'imagen' : 'video') : null, desde: g.clic || null, motivo: p.error || null, avisado: g.avisado || null };
+}
 async function foto() {
-  const { cola, prog = {}, run = {}, log = [], cfg = {}, opciones, resumen, puente, frenoCuenta } = await S.get(['cola', 'prog', 'run', 'log', 'cfg', 'opciones', 'resumen', 'puente', 'frenoCuenta']);
+  const { cola, prog = {}, run = {}, log = [], cfg = {}, opciones, resumen, puente, frenoCuenta, claudeElige } = await S.get(['cola', 'prog', 'run', 'log', 'cfg', 'opciones', 'resumen', 'puente', 'frenoCuenta', 'claudeElige']);
   const items = (cola ? cola.items : []).filter((it) => !cfg.filtroPieza || it.pieza === cfg.filtroPieza).map((it) => {
     const p = prog[it.id] || {};
     return {
@@ -353,6 +369,7 @@ async function foto() {
       elegida: p.elegida ? { titulo: p.elegida.titulo || null, como: p.elegida.como || null } : null,
       horas: horasDe(p), puntos: { imagen: p.puntos_imagen ?? null, video: p.puntos_video ?? null },
       atribucion: { imagen: (p.g_img || {}).atrib || null, video: (p.g_vid || {}).atrib || null }, ambiguo: !!p.ambiguo,
+      rechazo: !!p.rechazo, dudoso: p.estado === 'dudoso' ? dudosoDe(p) : null,
     };
   });
   return {
@@ -362,7 +379,7 @@ async function foto() {
     cfg: { aLaVez: cfg.aLaVez || null, pausaEnvio: cfg.pausaEnvio || null, pausaAccion: cfg.pausaAccion || null, modeloImagen: cfg.modeloImagen || null, modeloVideo: cfg.modeloVideo || null, producto: cfg.producto || 'auto', avisos: cfg.avisos !== false },
     items, opciones: opciones || null,
     necesita_mano: run.estado === 'espera' && run.mano ? run.msg : null,
-    freno_cuenta: frenoCuenta || null, solo_panel: run.soloPanel || null,
+    freno_cuenta: frenoCuenta || null, solo_panel: run.soloPanel || null, claude_elige: !!claudeElige,
     resumen: resumen || null, log: log.slice(-30), puente: puente || null,
   };
 }

@@ -32,6 +32,7 @@
   let corriendo = false;
   let parar = null;
   let pausa = null;           // PAUSA SUAVE {motivo, auto, soloPanel}: no manda nada nuevo; lo que ya vuela termina y se baja
+  let levantadas = 0;         // cuántas pausas se levantaron (26-10 v2c: el bucle lo cuenta; mirar «pausa» entre dos vueltas perdía un Seguir rápido)
   let alarma = null;          // FRENO DE CUENTA {motivo, texto}: ni un clic ni una descarga más; sigue SÓLO Leandro (panel)
   let enEnvio = false;        // preparando un envío (antes del clic): una pausa lo deja para después, sin mandar nada
   let ventana = [];           // los últimos envíos [{seq, id, rechazo}]: 3 rechazos en 5 → pausa (sigue sólo Leandro)
@@ -181,41 +182,81 @@
   const SEN_FALLO = () => listaAv('fallo', X.senales_error);
   const conocida = (t, lista) => lista.find((s) => t.includes(s)) || null;
   function nuestrasRaices() { const out = []; for (const m of MEM.values()) for (const A of m.anclas) if (A.isConnected) out.push(A); return out; }
-  function textosAviso() {   // [{el, t, crudo}] de toasts, alertas, diálogos y banners A LA VISTA
+  const editores = () => (SEL ? qsa(SEL.sel.prompt.css) : []);
+  const deNosotros = (el, eds) => !!el.closest('[data-cola-flow]') || eds.some((ed) => ed.contains(el));
+  const seVe = (el) => { const r = el.getBoundingClientRect(); return r.width > 4 && r.height > 4 && vis(el); };   // un «visually-hidden» de 1 px no
+  // el texto de un aviso SIN lo nuestro (la caja del prompt, las insignias): un aviso puede envolver al composer
+  function textoSinNuestro(e, eds) {
+    if (!eds.some((ed) => e.contains(ed)) && !e.querySelector('[data-cola-flow]')) return txt(e);
+    const partes = [];
+    const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+    for (let n = w.nextNode(); n; n = w.nextNode()) if (n.parentElement && !deNosotros(n.parentElement, eds)) partes.push(n.nodeValue);
+    return partes.join(' ').replace(/\s+/g, ' ').trim();
+  }
+  // [{el, t, crudo}] de toasts, alertas, diálogos y banners A LA VISTA. conComposer (sólo CUENTA, 26-10 v2c): también
+  // los que Flow pone junto a la caja del prompt («alcanzaste el límite» en el composer); la caja misma nunca cuenta
+  function textosAviso(conComposer) {
     const css = AV().donde_css || '[role=alert],[role=alertdialog],[role=dialog],[role=status],[aria-live=assertive],[aria-live=polite]';
+    const eds = editores();
     const out = [];
     for (const e of qsa(css)) {
-      if (e.closest('[data-cola-flow]') || enComposer(e)) continue;
+      if (conComposer ? deNosotros(e, eds) : e.closest('[data-cola-flow]') || enComposer(e)) continue;
       // un panel de controles (ajustes, menús, la lista de recursos) no es un aviso
       if (e.querySelector('[role=radio],[role=menuitem],[role=option]') || e.closest('[role=menu],[role=listbox]')) continue;
-      const r = e.getBoundingClientRect();
-      if (!(r.width > 4 && r.height > 4) || !vis(e)) continue;   // los «visually-hidden» de 1 px no se ven
-      const crudo = txt(e).slice(0, 300);
+      if (!seVe(e)) continue;
+      const crudo = (conComposer ? textoSinNuestro(e, eds) : txt(e)).slice(0, 300);
       if (crudo) out.push({ el: e, t: norm(crudo), crudo });
     }
     return out;
   }
-  function textoVigilado() {   // el texto de la página SIN lo nuestro
+  // una frase FUERTE de cuenta en el texto de la página (sin la caja del prompt, las insignias ni los prompts de la
+  // lista), SÓLO si se ve: un aria-live «visually-hidden» que guarda un aviso viejo no frena para siempre. → {s, crudo}
+  // con el texto TAL CUAL del elemento más chico que dice la frase entera (lo que se guarda en frenoCuenta)
+  function enPaginaVisible(lista) {
+    if (!lista.length) return null;
+    const eds = editores();
     const partes = [];
+    const nodos = [];
+    let len = 0;
     const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (let n = w.nextNode(); n; n = w.nextNode()) {
       const el = n.parentElement;
-      if (!el || !n.nodeValue.trim() || enComposer(el) || el.closest('[data-cola-flow]')) continue;
-      partes.push(n.nodeValue);
+      if (!el || !n.nodeValue.trim() || deNosotros(el, eds)) continue;
+      const s = norm(n.nodeValue);
+      if (!s) continue;
+      nodos.push({ el, ini: len });
+      partes.push(s);
+      len += s.length + 1;
     }
-    let t = norm(partes.join(' '));
-    for (const it of ITEMS) for (const p of [it.prompt_imagen, it.prompt_video]) if (p) t = t.split(norm(p)).join(' ');
-    return t;
+    let t = partes.join(' ');
+    for (const it of ITEMS) for (const p of [it.prompt_imagen, it.prompt_video]) { const np = p && norm(p); if (np) t = t.split(np).join(' '.repeat(np.length)); }
+    for (const s of lista) {
+      for (let i = t.indexOf(s); i >= 0; i = t.indexOf(s, i + 1)) {
+        let lo = 0;
+        let hi = nodos.length - 1;
+        while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (nodos[mid].ini <= i) lo = mid; else hi = mid - 1; }
+        const el0 = nodos[lo] && nodos[lo].el;
+        if (!el0 || !seVe(el0)) continue;
+        let el = el0;
+        for (let k = 0; k < 6 && !norm(txt(el)).includes(s) && el.parentElement && el.parentElement !== document.body; k++) el = el.parentElement;
+        // el texto EXACTO: si la frase está en un pedazo EN LÍNEA (<b>, <span>…), se toma el párrafo/caja que lo contiene
+        for (let k = 0; k < 4 && el.parentElement && el.parentElement !== document.body && /^(inline|contents)/.test(getComputedStyle(el).display || '') && txt(el.parentElement).length <= 400; k++) el = el.parentElement;
+        return { s, crudo: txt(el).slice(0, 300) };
+      }
+    }
+    return null;
   }
-  const extracto = (t, s) => { const i = t.indexOf(s); return i < 0 ? s : t.slice(Math.max(0, i - 60), i + s.length + 80).trim(); };
-  function señalCuenta(extra) {   // → {motivo, texto} o null · extra: textos de tarjetas nuestras
+  function señalCuenta(extra) {   // → {motivo, texto} o null · extra: tarjetas nuestras ({t: normalizado, crudo} o texto)
     if (hayDesafio()) return { motivo: 'desafío de Google (reCAPTCHA) a la vista', texto: 'reCAPTCHA' };
     const sc = SEN_CUENTA();
-    for (const a of textosAviso()) { const s = conocida(a.t, sc); if (s) return { motivo: 'Flow avisa «' + s + '»', texto: a.crudo }; }
-    for (const x of extra || []) { const s = conocida(norm(x), sc); if (s) return { motivo: 'una tarjeta dice «' + s + '»', texto: String(x).slice(0, 300) }; }
-    const t = textoVigilado();
-    const s = conocida(t, SEN_CUENTA_PAGINA());
-    return s ? { motivo: 'Flow dice «' + s + '»', texto: extracto(t, s) } : null;
+    for (const a of textosAviso(true)) { const s = conocida(a.t, sc); if (s) return { motivo: 'Flow avisa «' + s + '»', texto: a.crudo }; }
+    for (const x of extra || []) {
+      const o = typeof x === 'string' ? { t: norm(x), crudo: x } : x;
+      const s = conocida(o.t, sc);
+      if (s) return { motivo: 'una tarjeta dice «' + s + '»', texto: String(o.crudo || o.t).slice(0, 300) };
+    }
+    const v = enPaginaVisible(SEN_CUENTA_PAGINA());
+    return v ? { motivo: 'Flow dice «' + v.s + '»', texto: v.crudo } : null;
   }
   function dispararCuenta(sc, id) {   // FRENO DE CUENTA: se anota todo ANTES de cualquier otra cosa
     if (alarma) return alarma;
@@ -275,10 +316,13 @@
       const mias = nuestrasRaices();
       const reP = rx(V.progreso_regex || '^\\s*\\d{1,3}\\s?%\\s*$');
       for (const a of textosAviso()) {
-        if (avisosVistos.has(a.t) || mias.some((R) => R.contains(a.el)) || reP.test(a.crudo)) continue;
+        // (una región aria-live que ENVUELVE nuestras tarjetas es la grilla, no un aviso)
+        if (avisosVistos.has(a.t) || mias.some((R) => R.contains(a.el) || a.el.contains(R)) || reP.test(a.crudo)) continue;
         avisosVistos.add(a.t);
         if (avisosVistos.size < 60) log('· aviso de Flow: «' + a.crudo.slice(0, 200) + '»');   // TEXTUAL: así se aprenden
-        const s = conocida(a.t, SEN_FALLO());
+        // 26-10 v2c: un error DESCONOCIDO igual frena (pausa suave): suena a error (error_debil) o es una ventana MODAL
+        const s = conocida(a.t, SEN_FALLO()) || conocida(a.t, listaAv('error_debil'))
+          || (a.el.closest('[role=alertdialog],[aria-modal=true]') ? 'ventana de Flow' : null);
         if (s && !errorVisto) errorVisto = { s, texto: a.crudo.slice(0, 200) };
       }
     } catch (e) { /* el vigía nunca rompe nada */ }
@@ -318,8 +362,14 @@
     else avisar(clave || 'pausa', 'Cola Flow se pausó', motivo);
   }
   // todo clic «a mano» del script pasa por acá: con un freno de cuenta encima no sale NINGUNO
-  function pulsar(el) {
+  // 26-10 v2c: la página se mira JUSTO ANTES de cada clic (el vigía tarda 120-400 ms: en ese hueco salía un clic)
+  function cuentaYa() {
     if (alarma) throw new Stop(alarma.motivo);
+    const sc = señalCuenta();
+    if (sc) throw new Stop(dispararCuenta(sc).motivo);
+  }
+  function pulsar(el) {
+    cuentaYa();
     if (parar) throw new Stop(parar);
     el.click();
   }
@@ -330,6 +380,7 @@
   const centro = (el) => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
   const contiene = (el, h) => !!h && (h === el || el.contains(h));
   async function moverA(x, y) {
+    if (alarma) throw new Stop(alarma.motivo);
     let r = await bg({ type: 'mover', x: Math.max(0, x - 4) * escala, y: Math.max(0, y - 4) * escala });
     if (!r.ok) throw new Error('Clic real: ' + r.error);
     await raw(40);
@@ -366,10 +417,10 @@
         continue;
       }
       if (!contiene(el, ev.t)) { await raw(400); continue; }
-      if (alarma) throw new Stop(alarma.motivo);
+      cuentaYa();
       if (o && o.antes) await o.antes();
       try {
-        if (alarma) throw new Stop(alarma.motivo);
+        cuentaYa();
         if (parar) throw new Stop(parar);
         if (o && o.ultimo) o.ultimo();
       } catch (e) {
@@ -558,7 +609,8 @@
     }
     const reP = rx(V.progreso_regex || '^\\s*\\d{1,3}\\s?%\\s*$');
     const enc = (X.senales_en_curso || []).map(norm);
-    const err = (X.senales_error || []).map(norm);
+    // 26-10 v2c: + las frases FUERTES de rechazo (una tarjeta que dice sólo «infringe nuestras políticas» es rechazo)
+    const err = (X.senales_error || []).concat(AV().fallo_tarjeta || []).map(norm).filter(Boolean);
     const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (let n = w.nextNode(); n; n = w.nextNode()) {
       const s = n.nodeValue;
@@ -868,9 +920,23 @@
     if (pausar) pausarSuave(CF.etiqueta(item) + ' quedó dudoso (' + motivo.slice(0, 120) + '): mirá Flow y tocá Seguir; ese ítem no se reenvía solo', 'mano');
   }
   const rechazosCfg = () => (Array.isArray(V.rechazos_freno) && V.rechazos_freno.length === 2 ? V.rechazos_freno : [3, 5]);
-  async function sumarVentana(item, g) {   // cada envío confirmado entra a la ventana de «3 rechazos en 5 envíos»
-    if (!ventana.some((x) => x.seq === g.seq)) ventana.push({ seq: g.seq, id: item.id, rechazo: false });
-    ventana = ventana.sort((a, b) => a.seq - b.seq).slice(-rechazosCfg()[1]);
+  // «3 rechazos en los últimos 5 envíos» = los últimos 5 CON RESULTADO (listo o rechazado). 26-10 v2c: los que vuelan
+  // no cuentan (antes contaban como «no rechazados» y con 3 a la vez 1R·2ok·3R·4R no frenaba)
+  const resueltos = () => ventana.filter((x) => x.listo || x.rechazo);
+  function podarVentana() {
+    const res = resueltos().sort((a, b) => a.seq - b.seq).slice(-rechazosCfg()[1]);
+    ventana = ventana.filter((x) => !x.listo && !x.rechazo).concat(res).sort((a, b) => a.seq - b.seq);
+  }
+  async function sumarVentana(item, g) {   // cada envío confirmado entra a la ventana
+    if (!ventana.some((x) => x.seq === g.seq)) ventana.push({ seq: g.seq, id: item.id, rechazo: false, listo: false });
+    podarVentana();
+    await setRun({ ventana });
+  }
+  async function resolverVentana(item, g, rechazo) {
+    const e = ventana.find((x) => x.seq === g.seq);
+    if (e) Object.assign(e, rechazo ? { rechazo: true } : { listo: true });
+    else ventana.push({ seq: g.seq, id: item.id, rechazo: !!rechazo, listo: !rechazo });
+    podarVentana();
     await setRun({ ventana });
   }
   async function enviar(item, tipo, fase, esp) {
@@ -982,7 +1048,7 @@
       const ts = tiles();
       const r = evaluarLlegada(item, g, m, ts, st);
       // un error en una tarjeta que está llegando es de este envío (rechazo), no un «error nuevo» de la página
-      frenos(r.nuevos.map((t) => t.root), r.nuevos.map((t) => textoTarjeta(t.root)));
+      frenos(r.nuevos.map((t) => t.root), r.nuevos.map((t) => ({ t: textoTarjeta(t.root), crudo: textoSuelto(t.root) || txt(t.root) })));
       if (r.ambiguo) throw ambiguo([item.id], r.ambiguo);
       if (r.lista) {
         if (r.como === 'identidad-parcial') await log('⚠ ' + item.id + ': aparecieron ' + r.lista.length + ' marcadores de ' + g.n + ' (sigo con esos)');
@@ -1011,7 +1077,7 @@
       if (CF.SALTEAR.includes(p.estado) || p.ambiguo) continue;
       for (const campo of ['g_img', 'g_vid']) {
         const g = p[campo];
-        if (!g || g.fallo || g.expirado) continue;   // rechazado por Flow / dudoso que ya no se espera
+        if (!g || g.fallo) continue;   // rechazado por Flow (un dudoso NO sale de acá por tiempo: 26-10 v2c)
         const necesita = campo === 'g_img' ? !p.elegida || (it.tipo === 'imagen' && !Object.keys(p.bajados || {}).length) : !p.vid_bajado;
         if (necesita) out.push({ item: it, p, g, campo, m: memDe(it.id, g.tipo) });
       }
@@ -1039,14 +1105,18 @@
           continue;
         }
       }
-      if (Date.now() - (a.g.clicMs || 0) > limiteDe(a.g.tipo)) {
-        a.g.expirado = hora();
+      // 26-10 v2c (coordinador): un dudoso BLOQUEA su tipo (v2d/H2: una IMAGEN dudosa, también los videos) hasta que Leandro lo resuelve en el panel o sus tarjetas
+      // llegan y se identifican sin ambigüedad. NUNCA se desbloquea por tiempo: al vencer timeout_*_s sólo AVISA
+      if (!a.g.avisado && Date.now() - (a.g.clicMs || 0) > limiteDe(a.g.tipo)) {
+        a.g.avisado = hora();
         await setProg(a.item.id, { [a.campo]: a.g });
-        await log('⚠ ' + a.item.id + ': no aparecieron sus tarjetas: queda DUDOSO para que lo mires (no lo reenvío)');
-        avisar('mano', 'Cola Flow: ' + CF.etiqueta(a.item) + ' sigue dudoso', 'No aparecieron sus tarjetas. Si no salió nada, tocalo en el panel (1 toque = saltear, 2 = reenviar)');
+        const min = Math.round((Date.now() - (a.g.clicMs || 0)) / 60000);
+        const tipos = a.g.tipo === 'imagen' ? 'imágenes ni videos nuevos' : 'videos nuevos';   // imagen dudosa: frena los dos (H2)
+        await log('⚠ ' + a.item.id + ': dudoso hace ' + min + ' min (no aparecieron sus tarjetas): no mando ' + tipos + ' hasta que lo resuelvas en el panel');
+        avisar('dudoso', 'Cola Flow: ' + CF.etiqueta(a.item) + ' dudoso hace ' + min + ' min', 'Resolvelo en el panel: mirá Flow; si no salió nada, tocá la fila (1 toque = saltear, 2 = reenviar). Mientras, no mando ' + tipos + '.');
       }
     }
-    const tardeSinFoto = (a) => !a.g.llegada && a.g.clic && !a.g.expirado && !a.m.snapOk;   // dudoso tras recargar
+    const tardeSinFoto = (a) => !a.g.llegada && a.g.clic && !a.m.snapOk;   // dudoso tras recargar
     const dueño = new Map();
     for (const a of grupos) {
       a.ligadas = [];
@@ -1118,7 +1188,7 @@
       if (!a.g.llegada) continue;
       const errs = a.ligadas.filter((t) => t.clase === 'error');
       if (errs.length) {   // CUENTA escrita en una tarjeta nuestra («límite alcanzado» en la celda) → freno total
-        const sc = señalCuenta(errs.map((t) => textoTarjeta(t.root)));
+        const sc = señalCuenta(errs.map((t) => ({ t: textoTarjeta(t.root), crudo: textoSuelto(t.root) || txt(t.root) })));
         if (sc) throw new Stop(dispararCuenta(sc, a.item.id).motivo);
       }
       // RECHAZO: Flow dijo que no (políticas, «no se pudo generar»…) y ya no queda nada en curso
@@ -1161,6 +1231,7 @@
         a.g.t_listo = hora();
         const tc = a.g.tipo === 'imagen' ? 't_img_listas' : 't_vid_listos';
         await setProg(a.item.id, { [a.campo]: a.g, [tc]: hora(), fase: a.g.tipo === 'imagen' ? 'img_lista' : 'vid_lista' });
+        await resolverVentana(a.item, a.g, false);
         await log((a.g.tipo === 'imagen' ? 'Imágenes listas · ' : 'Videos listos · ') + a.item.id + ' (' + a.g.atrib + ')');
       } else if (!a.g.completo) {
         await setProg(a.item.id, { [a.campo]: a.g });
@@ -1178,6 +1249,8 @@
   const limiteDe = (tipo) => (tipo === 'imagen' ? T.timeout_imagen_s || 300 : T.timeout_video_s || 900) * 1000;
   async function recuperado(a, como) {   // un dudoso cuyas tarjetas aparecieron: vuelve a ser un envío normal
     a.g.dudoso = null;
+    a.g.reloj = Date.now();   // su tiempo de generación corre desde que aparecieron (si no, llega «vencido» y pausa)
+    a.g.p0 = msPausa;
     await setProg(a.item.id, { [a.campo]: a.g, estado: 'en curso', error: null });
     await sumarVentana(a.item, a.g);
     await log('· ' + a.item.id + ': ' + como + ': sigue');
@@ -1188,12 +1261,9 @@
     a.g.t_listo = hora();
     await setProg(a.item.id, { [a.campo]: a.g, estado: 'error', rechazo: true, error: 'Flow lo rechazó: «' + texto + '»', fase: a.g.tipo === 'imagen' ? 'img_rechazada' : 'vid_rechazado' });
     await log('✗ RECHAZO de Flow · ' + a.item.id + ': «' + texto + '» (no lo reenvío)');
-    const e = ventana.find((x) => x.seq === a.g.seq);
-    if (e) e.rechazo = true;
-    else ventana = ventana.concat([{ seq: a.g.seq, id: a.item.id, rechazo: true }]).sort((x, y) => x.seq - y.seq).slice(-rechazosCfg()[1]);
-    await setRun({ ventana });
+    await resolverVentana(a.item, a.g, true);
     const [k, n] = rechazosCfg();
-    const malos = ventana.filter((x) => x.rechazo).length;
+    const malos = resueltos().filter((x) => x.rechazo).length;
     if ((V.fallo_item || 'sigue') === 'frena') pausarSuave(CF.etiqueta(a.item) + ': Flow lo rechazó («' + texto + '»). Frené lo nuevo (fallo_item = frena): mirá y seguí desde el panel', 'rechazo', true);
     else if (malos >= k) pausarSuave(malos + ' rechazos de Flow en los últimos ' + n + ' envíos (el último: ' + CF.etiqueta(a.item) + ' «' + texto + '»): frené lo nuevo; seguí vos desde el panel', 'rechazo', true);
     else avisar('rechazo', 'Cola Flow: Flow rechazó ' + CF.etiqueta(a.item), '«' + texto + '» — sigo con el resto (no lo reenvío)');
@@ -1265,7 +1335,7 @@
   }
 
   // ------------------------------------------------------------------ BAJAR con el id — v1
-  async function bajar(o, nombre, esImagen) {
+  async function bajar(o, nombre, esImagen, anotar) {
     const r0 = await bg({ type: 'nombre', name: nombre, tipo: esImagen ? 'imagen' : 'video' });
     if (!r0.ok) throw new Error('No pude preparar el nombre: ' + r0.error);
     const estado = async () => ((await leer('bajadas')) || {})[nombre];
@@ -1284,6 +1354,7 @@
       const fin = await esperar(async () => { const b = await estado(); return b && b.estado === 'listo' ? b : null; },
         X.timeout_descarga_s || 120, 'la descarga (¿Chrome pregunta dónde guardar?)', 500);
       if (!fin.ok) throw new Error('La descarga de ' + corto(nombre) + ' falló: ' + fin.error);
+      if (anotar) await anotar(fin.archivo);   // anotado ANTES de olvidar el nombre (una recarga en el medio no la duplica)
       await log('Bajado ' + corto(fin.archivo));
       await dormir(azar(T.pausa_entre_descargas_s) * 1000);
       return fin.archivo;
@@ -1291,6 +1362,26 @@
       if (qsa(X.menu_items_css || '[role=menuitem]').some(vis)) escape();
       await bg({ type: 'olvidar', name: nombre });
     }
+  }
+  // 26-10 v2c: una RECARGA (o la pestaña muerta) en plena bajada dejaba el archivo en disco sin anotar y la instancia
+  // nueva bajaba la MISMA tarjeta otra vez como __v<k+1> (duplicado). Antes de pulsar se anota qué nombre lleva cada
+  // tarjeta (prog.bajando) y el archivo se anota (anotar) ANTES de olvidar el nombre en el SW; al volver, si el SW la
+  // tiene bajada (o bajando), se adopta ese archivo.
+  async function bajarUna(item, k0, o, ext, esImagen, anotar) {
+    const pend = k0 !== 'x' && ((await prog(item.id)).bajando || {})[k0];
+    if (pend) {
+      const b = await esperar(async () => { const x = ((await leer('bajadas')) || {})[pend]; return !x ? 'no' : x.estado === 'listo' ? x : null; },
+        X.timeout_descarga_s || 120, 'la descarga de ' + corto(pend) + ' (empezada antes de recargar)', 500);
+      if (b !== 'no' && b.ok) {
+        await anotar(b.archivo);
+        await bg({ type: 'olvidar', name: pend });
+        await log('Bajado ' + corto(b.archivo) + ' (empezado antes de recargar)');
+        return b.archivo;
+      }
+    }
+    const nombre = `${item.ruta}__v${await siguienteK(item)}${ext}`;
+    if (k0 !== 'x') await setProg(item.id, { bajando: { ...((await prog(item.id)).bajando || {}), [k0]: nombre } });
+    return bajar(o, nombre, esImagen, anotar);
   }
   async function siguienteK(item) {
     const p = await prog(item.id);
@@ -1432,10 +1523,11 @@
     for (const o of lista) {
       const k0 = o.key || 'x';
       if (bajados[k0]) continue;
-      const k = await siguienteK(item);
-      bajados[k0] = await bajar(o, `${item.ruta}__v${k}.mp4`, false);
-      tb.push(hora());
-      await setProg(item.id, { bajados, t_bajadas: tb, t_bajado: hora() });
+      await bajarUna(item, k0, o, '.mp4', false, async (arch) => {
+        bajados[k0] = arch;
+        tb.push(hora());
+        await setProg(item.id, { bajados, t_bajadas: tb, t_bajado: hora() });
+      });
     }
     const fav = lista.find(esFavorito);
     const favorito = fav ? corto(bajados[fav.key || 'x']) : null;
@@ -1452,8 +1544,10 @@
     if (!bajados[ref.key]) {
       const o = buscarTarjeta(ref);
       if (!o) throw new Error('No veo la imagen elegida de ' + item.id + ' para bajarla');
-      const k = await siguienteK(item);
-      bajados[ref.key] = await bajar(o, `${item.ruta}__v${k}.png`, true);
+      await bajarUna(item, ref.key || 'x', o, '.png', true, async (arch) => {
+        bajados[ref.key] = arch;
+        await setProg(item.id, { bajados, t_bajadas: [hora()], t_bajado: hora(), favorito: corto(arch), estado: 'hecho', fase: 'hecho', t_fin: hora() });
+      });
     }
     await setProg(item.id, { bajados, t_bajadas: [hora()], t_bajado: hora(), favorito: corto(bajados[ref.key]), estado: 'hecho', fase: 'hecho', t_fin: hora() });
     if (COLA.origen === 'cola') await manifiestoItem(item, { variantes: [bajados[ref.key]], favorito_leandro: corto(bajados[ref.key]) });
@@ -1553,28 +1647,48 @@
     const K = Math.max(1, Math.min(3, CFG.aLaVez || V.a_la_vez || 3));
     if (vuelo.length >= K) return null;
     // (hallazgo 3) un envío de ese tipo con el clic hecho y sin llegada (dudoso) BLOQUEA el tipo: sus tarjetas pueden
-    // llegar tarde y otro envío se las quedaría. Se libera si llegan, si Leandro lo saltea o al vencer su espera.
-    const sinLlegada = (tipo) => gruposActivos().some((a) => a.g.tipo === tipo && a.g.clic && !a.g.llegada && !a.g.expirado);
+    // llegar tarde y otro envío se las quedaría. Se libera si llegan o si Leandro lo resuelve en el panel.
+    const sinLlegada = (tipo) => gruposActivos().some((a) => a.g.tipo === tipo && a.g.clic && !a.g.llegada);
     const libre = (tipo) => !sinLlegada(tipo) && (!grillaInestable || !vuelo.some((a) => a.g.tipo === tipo));
-    if (libre('video')) {
-      const b = ITEMS.find((it) => { const p = PROG[it.id] || {}; return it.tipo === 'video_broll' && p.elegida && !p.g_vid && !CF.SALTEAR.includes(p.estado) && !parado(p) && !p.ambiguo; });
-      if (b) return { que: 'video', item: b, fn: () => enviarVideo(b) };
-    }
+    const corre = (p) => !CF.SALTEAR.includes(p.estado) && !parado(p) && !p.ambiguo;
+    const invalido = (it, dep) => ({ que: 'invalido', item: it, fn: async () => { throw new Salteo(dep); } });
+    // ORDEN (Leandro 26-10, v2d): PRIMERO las imágenes de TODOS los ítems (b-roll + el IMG del que dependen los a-roll),
+    // DESPUÉS los videos de lo ya elegido. Nunca «imagen → esperar la elección → video → siguiente» (proceso tardío).
+    // 3a) imágenes: la que más dependientes tiene primero (el IMG de una tanda), después en orden de cola
     const dependientes = (id) => ITEMS.filter((i) => (i.depende_de || []).includes(id) || i.derivada_de === id).length;
-    const pend = ITEMS.filter((it) => {
-      const p = PROG[it.id] || {};
-      return !p.g_img && !p.g_vid && !p.elegida && !CF.SALTEAR.includes(p.estado) && !parado(p) && !p.ambiguo && ['video_broll', 'imagen', 'video_aroll'].includes(it.tipo);
-    }).map((it, i) => ({ it, i, d: dependientes(it.id) })).sort((x, y) => y.d - x.d || x.i - y.i);
+    const imgs = ITEMS.filter((it) => { const p = PROG[it.id] || {}; return ['video_broll', 'imagen'].includes(it.tipo) && !p.g_img && !p.g_vid && !p.elegida && corre(p); })
+      .map((it, i) => ({ it, i, d: dependientes(it.id) })).sort((x, y) => y.d - x.d || x.i - y.i);
+    let faltaImagen = false;
+    for (const { it } of imgs) {
+      const dep = dependencia(it);
+      if (dep === false) continue;   // espera la elección de su madre: eso no frena los videos
+      if (typeof dep === 'string') return invalido(it, dep);
+      if (sinLlegada('imagen')) break;   // una imagen DUDOSA frena las imágenes (y los videos: abajo)
+      faltaImagen = true;
+      if (libre('imagen')) return { que: 'imagen', item: it, fn: () => enviarImagen(it) };
+      break;
+    }
+    // 3b) videos: recién sin imágenes por mandar, generándose NI DUDOSAS (lista, rechazada o con error = terminada).
+    // (revisor H2, coordinador 26-10) una imagen dudosa se podía quedar con las tarjetas de un video enviado después
+    // (los marcadores «NN %» no dicen su tipo): los videos esperan a que Leandro la resuelva en su fila o a que sus
+    // tarjetas lleguen y se identifiquen sin ambigüedad
+    if (faltaImagen || sinLlegada('imagen') || vuelo.some((a) => a.g.tipo === 'imagen' && !parado(a.p)) || !libre('video')) return null;
+    // en ORDEN DE COLA; lo que espera una elección no frena a los demás (al elegirla, su video entra a la cola)
     const subidaHecha = !!(PROG._subida && PROG._subida.ref && PROG._subida.t === SUBIDA_T);
-    for (const { it } of pend) {
-      const tipo = it.tipo === 'video_aroll' ? 'video' : 'imagen';
-      if (!libre(tipo)) continue;
+    for (const it of ITEMS) {
+      const p = PROG[it.id] || {};
+      if (p.g_vid || !corre(p)) continue;
+      if (it.tipo === 'video_broll') {   // NUNCA de una imagen sin elegir
+        if (p.elegida) return { que: 'video', item: it, fn: () => enviarVideo(it) };
+        continue;
+      }
+      if (it.tipo !== 'video_aroll' || p.g_img || p.elegida) continue;
       // subir la foto del sujeto: sólo sin imágenes nuestras en vuelo (si no, no se sabe cuál tarjeta nueva es la subida)
       if (it.origen === 'ugc' && it.imagen && it.imagen.subida && !subidaHecha && vuelo.some((a) => a.g.tipo === 'imagen')) continue;
       const dep = dependencia(it);
-      if (dep === false) continue;
-      if (typeof dep === 'string') return { que: 'invalido', item: it, fn: async () => { throw new Salteo(dep); } };
-      return { que: tipo, item: it, fn: () => (tipo === 'video' ? enviarVideo(it) : enviarImagen(it)) };
+      if (dep === false) continue;   // su IMG espera la elección de Leandro
+      if (typeof dep === 'string') return invalido(it, dep);
+      return { que: 'video', item: it, fn: () => enviarVideo(it) };
     }
     return null;
   }
@@ -1644,7 +1758,10 @@
       aplicarCfg(await leer('cfg'));
       ITEMS = COLA.items.filter((it) => !CFG.filtroPieza || it.pieza === CFG.filtroPieza);
       SUBIDA_T = ITEMS.some((i) => i.imagen && i.imagen.subida) ? ((await leer('ugcImagen')) || {}).t || null : null;
-      ventana = (((await leer('run')) || {}).ventana || []).slice(-rechazosCfg()[1]);
+      const P0 = (await leer('prog')) || {};
+      const vuela0 = (x) => ['g_img', 'g_vid'].some((c) => { const g = (P0[x.id] || {})[c]; return g && g.seq === x.seq && g.clic && !g.completo; });
+      ventana = (((await leer('run')) || {}).ventana || []).filter((x) => x.listo || x.rechazo || vuela0(x));
+      podarVentana();
       alarma = null;   // (orden() ya chequeó que no haya un freno de cuenta sin levantar desde el panel)
       fallos = { clave: '', n: 0, que: '' };
       await setRun({ estado: 'corriendo', msg: 'Arrancando…', tabId: TAB, vivo: Date.now(), activos: [], mano: false, soloPanel: null, proyecto: location.origin + location.pathname });
@@ -1674,13 +1791,13 @@
       await setRun({ msg: '' });
       await log('Empieza · ' + (COLA.origen === 'cola' ? COLA.tanda : COLA.corrida) + (CFG.filtroPieza ? ' · ' + CFG.filtroPieza : '') + ' · a la vez ' + CFG.aLaVez);
       let errObs = 0;
-      let pausaAntes = null;
+      let levVistas = levantadas;
       for (;;) {
         await gate();
         await aplicarPedidos();
         await refrescar();
-        if (pausaAntes && !pausa) await reanudarRelojes(false);   // se levantó la pausa: lo vencido tiene otra ventana
-        pausaAntes = pausa;
+        // se levantó una pausa (aunque haya sido entre dos vueltas): lo vencido tiene otra ventana (y g.visto)
+        if (levantadas !== levVistas && !pausa) { levVistas = levantadas; await reanudarRelojes(false); }
         let grupos;
         let quedan;
         try {   // que NO se rompa: mirar la grilla puede fallar una vez; 3 seguidas → freno
@@ -1738,7 +1855,7 @@
           continue;
         }
         const vuelo = enVuelo();
-        const dudosos = gruposActivos().filter((a) => a.g.clic && !a.g.llegada && !a.g.expirado);
+        const dudosos = gruposActivos().filter((a) => a.g.clic && !a.g.llegada);
         const pendientes = ITEMS.some((x) => { const p = PROG[x.id] || {}; return !CF.SALTEAR.includes(p.estado) && !parado(p) && !p.ambiguo && x.tipo !== 'imagen_fija'; });
         if (pausa && ultimoEstado !== 'pausa:' + pausa.motivo) {
           ultimoEstado = 'pausa:' + pausa.motivo;
@@ -1748,7 +1865,16 @@
         // terminó: nada en vuelo, nada que elegir, ningún dudoso por llegar y (si está en pausa) nada pendiente
         if (!vuelo.length && !quedan.length && !dudosos.length && !(pausa && pendientes)) break;
         if (pausa) { await dormir(1000 * Math.max(1, Math.min(5, T.poll_s || 5))); continue; }
-        if (quedan.length && !vuelo.length) {
+        if (dudosos.length && !vuelo.length) {   // un dudoso frena más que una elección: va primero (lo resuelve Leandro)
+          const img = dudosos.some((a) => a.g.tipo === 'imagen');   // imagen dudosa: tampoco salen videos (H2)
+          const msg = 'Dudoso: ' + dudosos.map((a) => CF.etiqueta(a.item)).join(', ') + (img ? ' — resolvelo para seguir con los videos' : ' — no mando videos nuevos hasta que lo resuelvas')
+            + ' (mirá Flow; si no salió nada, tocá su fila en el panel)';
+          if (ultimoEstado !== msg) {
+            ultimoEstado = msg;
+            await setRun({ estado: 'espera', msg, activos, mano: false });
+            await resumen(false);
+          }
+        } else if (quedan.length && !vuelo.length) {
           const msg = 'Esperan tu elección: ' + quedan.map((q) => CF.etiqueta(q.item)).join(', ');
           if (ultimoEstado !== msg) {
             ultimoEstado = msg;
@@ -1828,7 +1954,7 @@
         if (traba && c.origen !== 'panel') return { ok: false, error: 'Frenó por: ' + traba + '. Sólo Leandro puede seguir, desde el panel (después de mirar Flow)' };
         if (traba) {
           await S.remove('frenoCuenta');
-          ventana = ventana.map((x) => ({ ...x, rechazo: false }));
+          ventana = ventana.filter((x) => !x.listo && !x.rechazo);   // Leandro miró: la cuenta de rechazos arranca de cero
           await setRun({ soloPanel: null, ventana });
           await log('Seguir desde el panel tras: ' + traba);
           alarma = null;
@@ -1840,8 +1966,8 @@
           principal();
           return { ok: true };
         }
-        if (mano) { pausa = null; mano.res(); return { ok: true }; }
-        if (pausa) { pausa = null; setRun({ estado: msgEspera ? 'espera' : 'corriendo', msg: msgEspera, soloPanel: null }); log('Sigue (pausa levantada)'); }
+        if (mano) { pausa = null; levantadas++; mano.res(); return { ok: true }; }
+        if (pausa) { pausa = null; levantadas++; setRun({ estado: msgEspera ? 'espera' : 'corriendo', msg: msgEspera, soloPanel: null }); log('Sigue (pausa levantada)'); }
         return { ok: true };
       }
       case 'pausa':   // PAUSA SUAVE: no manda nada nuevo; lo que ya genera termina y se baja

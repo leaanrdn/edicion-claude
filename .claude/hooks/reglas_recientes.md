@@ -444,3 +444,4 @@
 - (26-10) 26-10 Flow: tras 2-3 corridas limpias, Cola Flow genera SIN Leandro mirando (frenos iguales: costo ≠ 0, desafío, actividad inusual → frena) → reglas/BLOQUES-Y-GENERACION.md.
 - (26-10) 26-10 MODELOS: agentes de HERRAMIENTA (scripts, extensiones, apps) = Opus 5.5 `effort: "xhigh"`; edición, correcciones, PDF y análisis siguen en Sonnet → reglas/SISTEMA-Y-PROTOCOLO.md § Agente trabado.
 - (26-10) 26-10 Cola Flow: aviso de CUENTA (inusual/verificación/límite/cuota/costo) → freno total, Seguir sólo Leandro; rechazo de 1 clip → sigue, 3 de 5 → frena; imagen = Nano Banana 2.1 → reglas/BLOQUES-Y-GENERACION.md.
+- (26-10) 26-10 Cola Flow: B-ROLL = imagen ×3 → Leandro elige (botón «Claude elige» apagado por defecto) → video de esa; primero TODAS las imágenes, después los videos · UGC = UN avatar (prompt-avatar ×3, foto de persona adjunta opcional) → Leandro elige → todos los bloques con él → reglas/BLOQUES-Y-GENERACION.md.

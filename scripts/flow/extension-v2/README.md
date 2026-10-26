@@ -5,10 +5,11 @@ Hace lo mismo que la v1 (clic real, frenos, nombres con id) y suma tres cosas: d
 ⚠ Al 26-10 sólo se probó contra una maqueta. Lo que falta probar está en `scripts/flow/FLOW-MAPA.md` § Extensión v2.
 
 ## Cargarla (una vez)
-1. Andá a `chrome://extensions` y **apagá «Cola Flow» (la v1)**. Si quedan las dos prendidas, se pisan las descargas.
+1. Andá a `chrome://extensions` y **apagá «Cola Flow» (la v1)** con su interruptor. Si quedan las dos prendidas, se pisan las descargas.
 2. Prendé el Modo desarrollador → «Cargar descomprimida» → elegí `scripts/flow/extension-v2/`. El id queda fijo: `jpmmkaogfmegeifahdeihbokinndjcjl`.
 3. En la configuración de descargas de Chrome, dejá **apagado** «Preguntar dónde guardar».
-4. Abrí el proyecto de Flow y tocá el ícono de la extensión: el panel se abre al costado.
+4. Prendé el puente: `python scripts/flow/puente_flow.py prender` (ver abajo).
+5. Abrí el proyecto de Flow y tocá el ícono de la extensión: el panel se abre al costado.
 
 ## B-ROLL
 1. Pegá un bloque por párrafo: `Nanobanana Pro: <imagen>` y abajo `Veo 3.1: <video>`.
@@ -16,12 +17,13 @@ Hace lo mismo que la v1 (clic real, frenos, nombres con id) y suma tres cosas: d
    - Opcional: un renglón suelto arriba del bloque funciona como título.
 2. Elegí:
    - **Producto**: Auto pone el frasco cuando el prompt dice Mentra, frasco o gotero.
-   - **Imagen**: el modelo de imagen.
+   - **Imagen**: el modelo de imagen (por defecto Nano Banana 2.1; el «Nanobanana Pro:» del texto es sólo la etiqueta).
    - **Carpeta** (opcional), por ejemplo `H29/ad2`.
 
    Después tocá **Cargar**.
-3. Tocá **Empezar**. Manda hasta 3 a la vez.
-4. Cuando salen las 3 imágenes, elegí una: con ❤ en Flow o con el número en el panel (`B01 · 1 2 3`). Mientras tanto los demás siguen.
+3. Tocá **Empezar**. Manda hasta 3 a la vez: **primero las imágenes de todos los bloques, después los videos** (nunca espera tu elección para seguir).
+4. Cuando salen las 3 imágenes, elegí una: con ❤ en Flow o con el número en el panel (`B01 · 1 2 3`). Si elegís tarde, su video entra a la cola sin frenar a los demás. Nunca sale un video de una imagen sin elegir.
+   - **Claude elige** (botón, apagado por defecto): prendido, Claude también puede elegir desde la terminal. Sólo se prende acá.
 5. Baja los 3 videos de cada bloque como `<carpeta>/bf-01-<palabras>__v1..3.mp4`.
 
 ## UGC IA
@@ -37,32 +39,28 @@ Si no ponés carpeta, todo va a `Downloads/COLA-FLOW/<AAAA-MM-DD_HHMM>/`. En la 
 `_cola-flow-<fecha>.json`, que tiene para cada archivo su prompt COMPLETO, las horas (envío, listo, bajada) y los puntos.
 
 ## Mientras corre
-- Botones **Pausa**, **Seguir** y **Frenar**.
+- **Pausa**: no manda nada nuevo; lo que ya genera termina y se baja. **Seguir**: retoma, también después de recargar Flow o reiniciar Chrome (nunca reenvía algo que pudo haber salido). **Frenar**: corta.
 - Clic en una fila:
   - si está pendiente, la saltea (y otro clic la devuelve);
-  - si está lista, parada o con error, la vuelve a pendiente (antes te pide OK).
-- Frena SOLA y nunca reintenta cuando:
-  - el costo no es 0, o no aparece el texto del costo;
-  - aparece un desafío de Google o el aviso de «actividad inusual»;
-  - Flow muestra un error nuevo;
-  - algo tarda de más;
-  - aparecen tarjetas que no sabe de qué envío son (nunca adivina).
-
-  Cuando frena, te avisa con una notificación de Chrome.
+  - si está lista, parada o con error, la vuelve a pendiente (antes te pide OK);
+  - si está **dudosa**, la saltea (te pide OK; un 2.º clic la reenvía).
+- Carteles arriba (los resolvés vos, Claude no puede):
+  - **ROJO**: Flow avisó algo de la CUENTA (actividad inusual, verificación, límite o cuota, costo distinto de 0). No toca nada más. Mirá Flow y tocá **Seguir** en el cartel.
+  - **ÁMBAR «3 rechazos de 5»**: Flow rechazó 3 de los últimos 5 envíos. Mirá Flow y tocá **Seguir**.
+  - **ÁMBAR «Dudoso»**: un envío pudo salir y no se vio llegar. Mirá Flow; si no salió nada, tocá su fila. Hasta entonces: si es una imagen, no salen imágenes ni videos; si es un video, no salen videos.
+- Un clip que Flow rechaza queda «rechazado» y la cola sigue.
+- Se pausa sola si 2 envíos fallan igual o aparece un error que no conoce: mirá Flow y tocá **Seguir**.
+- Frena y nunca adivina si aparecen tarjetas que no sabe de qué envío son.
+- Te avisa con una notificación de Chrome y con el ícono: STOP (cuenta) · ! (frenó) · ? (tu mano o elección) · II (pausa).
 - «Falta tu mano»: hacé en Flow lo que dice el mensaje y tocá **Seguir**.
 - Al terminar muestra un resumen: listos, con error, esperando elección y minutos.
-- En **Avanzado** están:
-  - la cola.json de una tanda (+ estado.json y la pieza);
-  - el ritmo;
-  - el modelo de video;
-  - los avisos;
-  - reintentar los fallados y vaciar la lista;
-  - la clave del puente.
+- En **Avanzado**: el ritmo, el modelo de video, los avisos, reintentar los fallados, vaciar la lista y la clave del puente.
 
 ## Puente (Claude la maneja desde la terminal)
 1. Prendelo con `python scripts/flow/puente_flow.py prender`: corre sin ventana en 127.0.0.1:8790.
 2. La extensión se empareja sola. La clave queda en `~/.cola-flow/clave.txt`, fuera de git.
 3. Si el chip del panel dice «puente apagado» con el puente prendido: corré `puente_flow.py clave` y pegá la clave en Avanzado › Clave.
+4. La cola.json de una tanda entra SÓLO por acá: `puente_flow.py cola H29 --pieza c6`. `puente_flow.py estado` muestra arriba los frenos, pausas, dudosos y rechazados; con un cartel rojo o «3 rechazos de 5», el «seguir» del puente se rechaza.
 
 Con el puente apagado, el panel funciona igual. Los comandos están en `scripts/_RECETAS.md` § puente_flow.py. La
 extensión es la que le pregunta al puente (el puente nunca le habla a Chrome). Al service worker lo mantienen
@@ -89,3 +87,5 @@ despierto tres cosas: un aviso de la pestaña de Flow cada 3 s, el panel abierto
 Pruebas, en `scripts/flow/_pruebas/`:
 - `node maqueta_flow_v2.js todos`
 - `python -I -X utf8 prueba_puente.py`
+- `node prueba_panel.js` (los carteles del panel, en jsdom)
+- `node muestras_panel.js` (capturas del panel → `Downloads/MUESTRA-COLA-FLOW-*.png`)

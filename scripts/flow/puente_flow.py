@@ -10,17 +10,21 @@ extensión anda igual desde su panel.
 
 Uso:
   python scripts/flow/puente_flow.py prender                       # en segundo plano, sin ventana (log ~/.cola-flow/puente.log)
-  python scripts/flow/puente_flow.py estado [--json]               # fase, ítems, variantes, puntos, «necesita la mano»
+  python scripts/flow/puente_flow.py estado [--json]               # arriba: FRENO DE CUENTA · PAUSA (sólo panel) · DUDOSOS · RECHAZADOS; después fase, ítems, variantes, «necesita la mano»
   python scripts/flow/puente_flow.py broll bloques.txt [--carpeta H29/ad2] [--producto auto|siempre|nunca] [--modelo-imagen "Nano Banana Pro"]
   python scripts/flow/puente_flow.py ugc bloques.txt (--imagen NOMBRE_EN_FLOW | --subir foto.png) [--modo Ingredientes|Fotogramas] [--carpeta ...]
   python scripts/flow/puente_flow.py cola H29 [--pieza c6] [--estado]   # Downloads/H29/_flow/cola.json (+ estado.json)
   python scripts/flow/puente_flow.py empezar | pausa | seguir | frenar
-  python scripts/flow/puente_flow.py elegir bf-01-mujer-cocina 2
+  python scripts/flow/puente_flow.py elegir bf-01-mujer-cocina 2   # SÓLO con «Claude elige» prendido en el panel (estándar: no)
   python scripts/flow/puente_flow.py reintentar ID [ID…] | --fallados  [--todo = también la imagen]
   python scripts/flow/puente_flow.py ajustes --a-la-vez 3 [--pausa-envio 8-25] [--pausa-accion 1.2-3.5] [--avisos si|no]
   python scripts/flow/puente_flow.py tiempos [H29 | COLA-FLOW/2026-10-26_1330 | manifiesto.json] [--pieza c6]
   python scripts/flow/puente_flow.py tarea <task_id> · clave · apagar · servidor (primer plano)
   --esperar N: segundos que espera el resultado (default 30; 0 = no espera).
+Con FRENO DE CUENTA o PAUSA SÓLO PANEL en la última foto, `empezar`/`seguir` se rechazan (409; sólo Leandro sigue,
+desde el panel), igual que `alternar` de un ítem DUDOSO (lo resuelve Leandro en el panel) y `elegir` con «Claude
+elige» apagado (el botón del panel, APAGADO por defecto; el puente nunca lo prende). La extensión también los
+rechaza: el puente es la 2.ª llave.
 """
 from __future__ import annotations
 
@@ -55,7 +59,7 @@ CLAVE_P = CASA / "clave.txt"
 LOG_P = CASA / "puente.log"
 VENCE_S = float(os.environ.get("COLA_FLOW_VENCE_S", "120"))   # tarea que nadie tomó / nadie contestó
 ACCIONES = {"cargar_cola", "cargar_broll", "cargar_ugc", "ajustes", "reintentar", "alternar",
-            "empezar", "seguir", "pausa", "frenar", "elegir"}
+            "empezar", "seguir", "pausa", "frenar", "elegir", "claude_elige"}   # claude_elige: siempre 409 (sólo panel)
 MAX_CUERPO = 30 * 1024 * 1024
 RUIDO = ("/api/pendientes", "/api/estado", "/api/status/", "/api/result/", "/api/health")
 
@@ -115,6 +119,30 @@ class Estado:
 
     def hace(self, t: float | None) -> float | None:
         return None if t is None else round(time.time() - t, 1)
+
+
+def traba_puente(foto: dict | None, accion: str, d: dict) -> str | None:
+    """Lo que el puente NO deja pedir según la última foto (la extensión también lo rechaza: ésta es la 2.ª llave).
+    Freno de cuenta / pausa sólo-panel → nadie más que Leandro, desde el panel, la levanta. Un dudoso → Leandro.
+    «Claude elige» (APAGADO por defecto) lo cambia SÓLO Leandro en el panel; apagado, `elegir` del puente no va."""
+    if accion == "claude_elige":
+        return "Claude elige: sólo se cambia desde el panel (Leandro)"
+    if not foto:
+        return None
+    if accion == "elegir" and not foto.get("claude_elige"):
+        return "Claude elige: apagado en el panel"
+    if accion in ("empezar", "seguir"):
+        fc = foto.get("freno_cuenta")
+        if fc:
+            return (f"FRENO DE CUENTA ({fc.get('t') or '?'}): {fc.get('motivo') or 'aviso de Flow'} — Flow dijo "
+                    f"«{str(fc.get('texto') or '')[:200]}». Sólo Leandro sigue, desde el panel, después de mirar Flow")
+        if foto.get("solo_panel"):
+            return f"PAUSA SÓLO PANEL: {foto['solo_panel']}. Sólo Leandro sigue, desde el panel"
+    if accion == "alternar":
+        it = next((i for i in foto.get("items") or [] if isinstance(i, dict) and i.get("id") == d.get("item")), None)
+        if it and it.get("estado") == "dudoso":
+            return f"{d.get('item')} está DUDOSO: lo resuelve Leandro desde el panel (mirá Flow)"
+    return None
 
 
 def publico(t: dict) -> dict:
@@ -307,6 +335,12 @@ class Manejador(BaseHTTPRequestHandler):
         if accion not in ACCIONES:
             return self._json(404, {"error": "acción desconocida: " + accion})
         with E.lock:
+            traba = traba_puente(E.foto, accion, d)
+            edad = E.hace(E.t_foto)
+        if traba:
+            escribir_log(f"rechazada {accion}: {traba[:160]}")
+            return self._json(409, {"error": traba + (f" (foto de hace {edad:.0f} s)" if edad is not None else "")})
+        with E.lock:
             tid = uuid.uuid4().hex[:12]
             E.tareas[tid] = {"task_id": tid, "accion": accion, "datos": d, "estado": "en_cola", "creada": time.time(),
                              "entregada": None, "terminada": None, "error": None, "resultado": None}
@@ -363,6 +397,9 @@ def encargar(accion: str, datos: dict, esperar_s: float) -> dict | None:
     st, r = llamar("POST", "/api/" + accion, datos, timeout=30)
     if st is None:
         apagado()
+    if st == 409:   # freno de cuenta / pausa sólo-panel / dudoso: no se encarga (sólo Leandro, desde el panel)
+        print(f"✗ {accion}: {r.get('error')}")
+        sys.exit(1)
     if st != 202:
         sys.exit(f"El puente contestó {st}: {r.get('error')}")
     v = r.get("extension_vista_s")
@@ -441,6 +478,74 @@ def hhmm(s: str | None) -> str:
     return s[11:16] if s else "  -  "
 
 
+def hace_min(s: str | None) -> str:
+    t = _t(s)
+    return f"hace {max(0.0, (datetime.now() - t).total_seconds() / 60):.0f} min" if t else "hace ? min"
+
+
+def dudosos_de(f: dict) -> list[dict]:
+    """Ítems DUDOSOS (su clic pudo salir y no se vieron sus tarjetas). Tipo y hora: el campo `dudoso` de la foto; si
+    una extensión vieja no lo trae, se deducen de la fase (img_*/vid_*) y de la hora de envío."""
+    out = []
+    for it in f.get("items") or []:
+        if it.get("estado") != "dudoso":
+            continue
+        d = it.get("dudoso") or {}
+        fase = str(it.get("fase") or "")
+        tipo = d.get("tipo") or ("video" if fase.startswith("vid") else "imagen" if fase.startswith("img") else
+                                 "video" if it.get("tipo") == "video_aroll" or (it.get("tipo") == "video_broll" and it.get("elegida"))
+                                 else "imagen")
+        out.append({"etiqueta": it.get("etiqueta") or "", "id": it.get("id") or "?", "tipo": tipo,
+                    "desde": d.get("desde") or (it.get("horas") or {}).get("envio_" + tipo),
+                    "motivo": d.get("motivo") or it.get("error") or "", "avisado": d.get("avisado")})
+    return out
+
+
+def rechazados_de(f: dict) -> list[dict]:
+    """Ítems que Flow rechazó (su tarjeta dice políticas / «no se pudo generar»): la cola siguió sin ellos."""
+    out = []
+    for it in f.get("items") or []:
+        if "rechazo" in it:
+            si = bool(it["rechazo"])
+        else:   # extensión sin el campo: por la fase o el texto del error
+            si = it.get("estado") == "error" and (str(it.get("fase") or "").endswith(("rechazada", "rechazado"))
+                                                  or str(it.get("error") or "").startswith("Flow lo rechazó"))
+        if si:
+            out.append(it)
+    return out
+
+
+def alertas(f: dict) -> list[str]:
+    """Lo que FRENA o espera a Leandro, para imprimir ARRIBA de todo. Vacío = nada que avisar."""
+    out = []
+    run = f.get("run") or {}
+    fc = f.get("freno_cuenta")
+    if fc:
+        t = fc.get("t")
+        out.append(f"⛔ FRENO DE CUENTA ({t[11:19] if t else '?'}, {hace_min(t)}): {fc.get('motivo') or 'aviso de Flow'}")
+        out.append(f"   Texto exacto de Flow: «{fc.get('texto') or '(sin texto)'}»" + (f" · ítem {fc['item']}" if fc.get("item") else ""))
+        out.append("   Seguir SÓLO desde el panel (Leandro, después de mirar Flow): `empezar`/`seguir` del puente se rechazan.")
+    if f.get("solo_panel"):
+        out.append(f"⏸ PAUSA SÓLO PANEL: {f['solo_panel']}")
+        out.append("   Seguir SÓLO desde el panel (Leandro): `empezar`/`seguir` del puente se rechazan.")
+    elif run.get("estado") == "pausa" and not run.get("cortado") and not fc:
+        out.append(f"⏸ PAUSA: {run.get('msg') or '(sin motivo)'}")
+        out.append("   La levanta Leandro en el panel, o `seguir` si él ya miró Flow.")
+    du = dudosos_de(f)
+    if du:
+        out.append(f"❓ DUDOSOS ({len(du)}): una imagen dudosa frena imágenes Y videos; un video dudoso, los videos. Hasta que "
+                   "Leandro los resuelve en el panel o sus tarjetas llegan solas; nunca por tiempo.")
+        for d in du:
+            out.append(f"   {d['etiqueta']:<5} {d['id'][:34]:<34} {d['tipo']:<6} {hace_min(d['desde'])} · {d['motivo'][:120]}"
+                       + (f" · venció su espera, avisado {hhmm(d['avisado'])}" if d.get("avisado") else ""))
+    re_ = rechazados_de(f)
+    if re_:
+        out.append(f"✗ RECHAZADOS por Flow ({len(re_)}): la cola siguió; no se reenvían solos.")
+        for it in re_:
+            out.append(f"   {it.get('etiqueta') or '':<5} {str(it.get('id') or '?')[:34]:<34} {str(it.get('error') or '')[:140]}")
+    return out
+
+
 def cmd_estado(a) -> None:
     st, f = llamar("GET", "/api/estado")
     if st is None:
@@ -450,6 +555,8 @@ def cmd_estado(a) -> None:
     if a.json:
         print(json.dumps(f, ensure_ascii=False, indent=1))
         return
+    for linea in ([] if f.get("sin_foto") else alertas(f)):   # ARRIBA de todo: frenos, pausas, dudosos, rechazados
+        print(linea)
     pu = f.get("puente", {})
     v = pu.get("extension_vista_s")
     print(f"Puente ✓ · extensión {'nunca vista' if v is None else f'vista hace {v:.0f} s'} · tareas en cola {pu.get('tareas_en_cola', 0)}")
@@ -464,10 +571,12 @@ def cmd_estado(a) -> None:
           + (f" — {run['msg']}" if run.get("msg") else ""))
     if f.get("necesita_mano"):
         print("⚠ NECESITA LA MANO:", f["necesita_mano"])
+    ce = bool(f.get("claude_elige"))
+    print(f"Claude elige: {'sí' if ce else 'no'}")
     ops = (f.get("opciones") or {}).get("items") or []
     if ops:
         print("Esperan elección: " + ", ".join(f"{o['etiqueta']} ({o['id']}, 1-{o['n']})" for o in ops)
-              + " → puente_flow.py elegir <id> <n>")
+              + (" → puente_flow.py elegir <id> <n>" if ce else " → elige Leandro (❤ en Flow o el número en el panel)"))
     for it in f.get("items") or []:
         h = it.get("horas") or {}
         env = h.get("envio_video") or h.get("envio_imagen")

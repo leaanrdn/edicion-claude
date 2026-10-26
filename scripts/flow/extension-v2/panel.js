@@ -10,8 +10,9 @@
   let X = {};
   const ESTADOS = {
     pendiente: 'pendiente', 'en curso': 'generando', espera: 'elegí', hecho: 'listo', error: 'error', parado: 'parado',
-    'inválido': 'no sirve', saltear: 'saltear', salteado: 'salteado', 'en disco': 'en disco',
+    'inválido': 'no sirve', saltear: 'saltear', salteado: 'salteado', 'en disco': 'en disco', dudoso: 'dudoso',
   };
+  const AYUDA_DUDOSO = 'Mirá Flow. Si no salió nada, tocá su fila (1 toque = saltear, 2 = reenviar). Si sus tarjetas llegan solas, las toma la extensión. Mientras tanto: si es una imagen, no salen imágenes ni videos; si es un video, no salen videos.';
 
   function aviso(msg, malo) {
     const e = $('msg');
@@ -89,13 +90,19 @@
   }
   $('cargar').addEventListener('click', () => cargar(false));
 
-  // ---------------------------------------------------------------- mando
-  for (const t of ['empezar', 'pausa', 'seguir', 'frenar']) {
-    $(t).addEventListener('click', async () => {
-      const r = await orden(t);
-      aviso(r.ok ? '' : r.error, !r.ok);
-    });
-  }
+  // ---------------------------------------------------------------- mando (el Seguir del cartel es el mismo Seguir)
+  const mandar = async (t) => {
+    const r = await orden(t);
+    aviso(r.ok ? '' : r.error, !r.ok);
+  };
+  for (const t of ['empezar', 'pausa', 'seguir', 'frenar']) $(t).addEventListener('click', () => mandar(t));
+  $('cartelSeguir').addEventListener('click', () => mandar('seguir'));
+  // «Claude elige» (Leandro 26-10): APAGADO por defecto; se prende o apaga SÓLO acá (el puente nunca)
+  $('claudeElige').addEventListener('click', async () => {
+    const { claudeElige } = await S.get('claudeElige');
+    const r = await orden('claude_elige', { si: !claudeElige });
+    aviso(r.ok ? '' : r.error, !r.ok);
+  });
   $('aLaVez').addEventListener('change', () => CF.ajustarCfg(S, { a_la_vez: +$('aLaVez').value }));
   $('avisos').addEventListener('change', () => CF.ajustarCfg(S, { avisos: $('avisos').checked }));
   $('guardarRitmo').addEventListener('click', async () => {
@@ -147,11 +154,53 @@
     const l = p.t_vid_listos || p.t_img_listas;
     return [e && 'envío ' + hhmm(e), l && 'listo ' + hhmm(l), p.t_bajado && 'bajado ' + hhmm(p.t_bajado)].filter(Boolean).join(' · ');
   }
+  // cartel fijo arriba, con pocas palabras: ROJO = freno de cuenta (texto EXACTO de Flow + hora + Seguir) · ÁMBAR =
+  // pausa sólo-panel (Seguir) y/o dudosos (se resuelven tocando su fila). El detalle largo queda en el «title».
+  function pintarCartel(frenoCuenta, run, dudosos) {
+    const filas = [];
+    if (frenoCuenta) {
+      filas.push({ tit: '⛔ Frenó' + (frenoCuenta.t ? ' · ' + hhmm(frenoCuenta.t) : ''), flow: frenoCuenta.texto || '',
+        acc: 'Mirá Flow antes de seguir', boton: true, ayuda: frenoCuenta.motivo || '' });
+    } else {
+      if (run.soloPanel) {
+        const m = /(\d+)\s+rechazos?\b.*?(\d+)\s+envíos/i.exec(run.soloPanel);
+        filas.push({ tit: '⏸ ' + (m ? m[1] + ' rechazos de ' + m[2] : 'Pausa'), acc: 'Mirá Flow y tocá Seguir', boton: true, ayuda: run.soloPanel });
+      }
+      if (dudosos.length) {
+        filas.push({ tit: '❓ ' + (dudosos.length === 1 ? 'Dudoso: ' : dudosos.length + ' dudosos: ') + dudosos.join(' · '),
+          acc: 'Mirá Flow · tocá su fila', ayuda: AYUDA_DUDOSO });
+      }
+    }
+    const caja = $('cartelFilas');
+    caja.textContent = '';
+    for (const f of filas) {
+      const d = document.createElement('div');
+      d.title = f.ayuda || '';
+      const b = document.createElement('b');
+      b.className = 'tit';
+      b.textContent = f.tit;
+      d.appendChild(b);
+      if (f.flow) { const q = document.createElement('div'); q.className = 'flow'; q.textContent = '«' + f.flow + '»'; d.appendChild(q); }
+      if (!f.boton) { const a = document.createElement('div'); a.className = 'acc'; a.textContent = f.acc; d.appendChild(a); }
+      caja.appendChild(d);
+    }
+    const fb = filas.find((f) => f.boton);
+    $('cartelAccion').textContent = fb ? fb.acc : '';
+    $('cartelSeguir').hidden = !fb;
+    $('cartelAccion').parentElement.hidden = !fb;
+    const c = $('cartel');
+    c.hidden = !filas.length;
+    c.className = 'cartel' + (frenoCuenta ? ' rojo' : filas.length ? ' ambar' : '');
+  }
+
   let pintando = null;
   const pintarPronto = () => { if (!pintando) pintando = setTimeout(() => { pintando = null; pintar(); }, 150); };
   async function pintar() {
-    const { cola, prog = {}, run = {}, log = [], cfg = {}, opciones, resumen, puente } =
-      await S.get(['cola', 'prog', 'run', 'log', 'cfg', 'opciones', 'resumen', 'puente']);
+    const { cola, prog = {}, run = {}, log = [], cfg = {}, opciones, resumen, puente, frenoCuenta, claudeElige } =
+      await S.get(['cola', 'prog', 'run', 'log', 'cfg', 'opciones', 'resumen', 'puente', 'frenoCuenta', 'claudeElige']);
+    const ce = $('claudeElige');
+    ce.textContent = 'Claude elige: ' + (claudeElige ? 'sí' : 'no');
+    ce.setAttribute('aria-pressed', String(!!claudeElige));
     const pu = $('puente');
     pu.textContent = puente && puente.ok ? 'puente ✓' : 'puente apagado';
     pu.className = 'chip' + (puente && puente.ok ? ' on' : '');
@@ -168,7 +217,7 @@
       cortado: 'Se cortó: recargá la pestaña de Flow y Seguir',
     }[est] || est;
     const e = $('estado');
-    e.textContent = nombre + (run.msg ? ': ' + run.msg : '');
+    e.textContent = nombre + (run.msg && !frenoCuenta ? ': ' + run.msg : '');   // con freno de cuenta, el detalle está en el cartel
     e.className = 'estado' + (est === 'espera' ? ' espera' : est === 'frenado' && run.msg ? ' frenado' : '');
     $('empezar').disabled = vivo || !cola;
     $('pausa').disabled = !vivo || run.estado === 'pausa';
@@ -206,6 +255,7 @@
     const ul = $('lista');
     ul.textContent = '';
     const items = cola ? cola.items.filter((it) => !cfg.filtroPieza || it.pieza === cfg.filtroPieza) : [];
+    pintarCartel(frenoCuenta, run, items.filter((it) => (prog[it.id] || {}).estado === 'dudoso').map((it) => CF.etiqueta(it)));
     for (const it of items) {
       const p = prog[it.id] || {};
       const es = p.estado || (it.tipo === 'imagen_fija' ? 'salteado' : 'pendiente');
@@ -215,11 +265,13 @@
       const parte = (c, t) => { const s = document.createElement('span'); s.className = c; s.textContent = t; li.appendChild(s); return s; };
       parte('et', CF.etiqueta(it));
       parte('tx', it.titulo || it.id).title = [it.prompt_imagen && 'Imagen: ' + it.prompt_imagen, it.prompt_video && 'Video: ' + it.prompt_video].filter(Boolean).join('\n');
-      parte('es', (ESTADOS[es] || es) + (n ? ' ' + n : ''));
+      parte('es', (p.rechazo && es === 'error' ? 'rechazado' : ESTADOS[es] || es) + (n ? ' ' + n : ''));
       parte('hs', [p.error && '⚠ ' + p.error, horas(p)].filter(Boolean).join(' · '));
-      li.title = es === 'pendiente' ? 'Clic: saltear' : 'Clic: volver a pendiente';
+      li.title = es === 'pendiente' ? 'Clic: saltear' : es === 'dudoso' ? AYUDA_DUDOSO : 'Clic: volver a pendiente';
       li.addEventListener('click', async () => {
-        if (!['pendiente', 'saltear'].includes(es) && !confirm(CF.etiqueta(it) + ' vuelve a pendiente y se genera de nuevo. ¿Sí?')) return;
+        // un DUDOSO: 1.er toque = saltear (no se reenvía; destraba su tipo) · los demás vuelven a pendiente (se generan)
+        if (es === 'dudoso' && !confirm(CF.etiqueta(it) + ': ¿saltear? No se reenvía.')) return;
+        if (!['pendiente', 'saltear', 'dudoso'].includes(es) && !confirm(CF.etiqueta(it) + ' vuelve a pendiente y se genera de nuevo. ¿Sí?')) return;
         const r = await orden('alternar', { item: it.id });
         if (!r.ok) aviso(r.error, true);
       });
