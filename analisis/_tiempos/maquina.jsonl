@@ -1538,3 +1538,144 @@
 {"ts": "2026-10-26 00:12:21", "commit_pct": 79.7, "ram_pct": 65.5, "cpu_pct": null, "gpu_mem_mb": 2106, "gpu_util": 29, "disco_libre_gb": 4.5}
 {"ts": "2026-10-26 00:12:22", "commit_pct": 79.7, "ram_pct": 65.5, "cpu_pct": null, "gpu_mem_mb": 2106, "gpu_util": 32, "disco_libre_gb": 4.5}
 {"ts": "2026-10-26 00:12:23", "commit_pct": 79.7, "ram_pct": 65.7, "cpu_pct": null, "gpu_mem_mb": 2106, "gpu_util": 31, "disco_libre_gb": 4.5}
+{"ts": "2026-10-26 00:12:24", "commit_pct": 79.7, "ram_pct": 65.9, "cpu_pct": null, "gpu_mem_mb": 2106, "gpu_util": 30, "disco_libre_gb": 4.5, "top": null}
+{"ts": "2026-10-26 00:12:25", "commit_pct": 79.7, "ram_pct": 65.7, "cpu_pct": null, "gpu_mem_mb": 2121, "gpu_util": 28, "disco_libre_gb": 4.5}
+{"ts": "2026-10-26 00:12:26", "commit_pct": 79.6, "ram_pct": 65.7, "cpu_pct": null, "gpu_mem_mb": 2121, "gpu_util": 29, "disco_libre_gb": 4.5}
+{"ts": "2026-10-26 00:12:27", "commit_pct": 79.7, "ram_pct": 65.8, "cpu_pct": null, "gpu_mem_mb": 2117, "gpu_util": 30, "disco_libre_gb": 4.5}
+{"ts": "2026-10-26 00:12:28", "commit_pct": 79.6, "ram_pct": 65.9, "cpu_pct": null, "gpu_mem_mb": 2112, "gpu_util": 30, "disco_libre_gb": 4.5}
+{"ts": "2026-10-26 00:12:29", "commit_pct": 79.6, "ram_pct": 66.0, "cpu_pct": null, "gpu_mem_mb": 2107, "gpu_util": 33, "disco_libre_gb": 4.5, "top": null}
+{"ts": "2026-10-26 00:12:30", "commit_pct": 79.6, "ram_pct": 66.1, "cpu_pct": null, "gpu_mem_mb": 2115, "gpu_util": 30, "disco_libre_gb": 4.5}
+{"ts": "2026-10-26 00:12:31", "commit_pct": 79.6, "ram_pct": 66.1, "cpu_pct": null, "gpu_mem_mb": 2106, "gpu_util": 30, "disco_libre_gb": 4.5}
+{"ts": "2026-10-26 00:12:32", "commit_pct": 79.6, "ram_pct": 66.2, "cpu_pct": null, "gpu_mem_mb": 2106, "gpu_util": 30, "disco_libre_gb": 4.5}
+{"ts": "2026-10-26 00:12:33", "commit_pct": 79.6, "ram_pct": 66.3, "cpu_pct": null, "gpu_mem_mb": 2106, "gpu_util": 27, "disco_libre_gb": 4.5}
+{"ts": "2026-10-26 00:12:34", "commit_pct": 79.7, "ram_pct": 66.6, "cpu_pct": null, "gpu_mem_mb": 2117, "gpu_util": 34, "disco_libre_gb": 4.5, "top": null}
+{"ts": "2026-10-26 00:12:35", "commit_pct": 79.7, "ram_pct": 66.7, "cpu_pct": null, "gpu_mem_mb": 2131, "gpu_util": 32, "disco_libre_gb": 4.5}
+{"ts": "2026-10-26 00:12:36", "commit_pct": 79.7, "ram_pct": 66.8, "cpu_pct": null, "gpu_mem_mb": 2123, "gpu_util": 28, "disco_libre_gb": 4.5}
+{"ts": "2026-10-26 00:12:37", "commit_pct": 79.6, "ram_pct": 66.7, "cpu_pct": null, "gpu_mem_mb": 2125, "gpu_util": 33, "disco_libre_gb": 4.5}
+{"ts": "2026-10-26 00:12:38", "commit_pct": 79.6, "ram_pct": 66.7, "cpu_pct": null, "gpu_mem_mb": 2111, "gpu_util": 30, "disco_libre_gb": 4.5}
+{"ts": "2026-10-26 00:12:39", "commit_pct": 79.6, "ram_pct": 66.7, "cpu_pct": null, "gpu_mem_mb": 2100, "gpu_util": 32, "disco_libre_gb": 4.5, "top": null}
+{"ts": "2026-10-26 00:12:40", "commit_pct": 79.6, "ram_pct": 66.7, "cpu_pct": null, "gpu_mem_mb": 2100, "gpu_util": 31, "disco_libre_gb": 4.5}
+{"ts": "2026-10-26 00:12:41", "commit_pct": 79.5, "ram_pct": 66.7, "cpu_pct": null, "gpu_mem_mb": 2099, "gpu_util": 34, "disco_libre_gb": 4.5}
+{"ts": "2026-10-26 00:12:42", "commit_pct": 79.5, "ram_pct": 66.7, "cpu_pct": null, "gpu_mem_mb": 2108, "gpu_util": 30, "disco_libre_gb": 4.5}
+{"ts": "2026-10-26 00:12:43", "commit_pct": 79.4, "ram_pct": 66.7, "cpu_pct": null, "gpu_mem_mb": 2099, "gpu_util": 30, "disco_libre_gb": 4.5}
+{"ts": "2026-10-26 00:12:44", "commit_pct": 79.4, "ram_pct": 66.9, "cpu_pct": null, "gpu_mem_mb": 2108, "gpu_util": 31, "disco_libre_gb": 4.5, "top": null}
+{"ts": "2026-10-26 00:12:45", "commit_pct": 79.4, "ram_pct": 66.8, "cpu_pct": null, "gpu_mem_mb": 2108, "gpu_util": 30, "disco_libre_gb": 4.5}
+{"ts": "2026-10-26 00:12:46", "commit_pct": 79.5, "ram_pct": 66.9, "cpu_pct": null, "gpu_mem_mb": 2131, "gpu_util": 36, "disco_libre_gb": 4.5}
+{"ts": "2026-10-26 00:12:47", "commit_pct": 79.5, "ram_pct": 67.0, "cpu_pct": null, "gpu_mem_mb": 2135, "gpu_util": 39, "disco_libre_gb": 4.5}
+{"ts": "2026-10-26 00:12:48", "commit_pct": 79.6, "ram_pct": 67.5, "cpu_pct": null, "gpu_mem_mb": 2137, "gpu_util": 18, "disco_libre_gb": 4.5}
+{"ts": "2026-10-26 00:12:49", "commit_pct": 79.0, "ram_pct": 70.1, "cpu_pct": null, "gpu_mem_mb": 2189, "gpu_util": 15, "disco_libre_gb": 4.5, "top": null}
+{"ts": "2026-10-26 00:12:50", "commit_pct": 79.4, "ram_pct": 69.9, "cpu_pct": null, "gpu_mem_mb": 2232, "gpu_util": 38, "disco_libre_gb": 4.5}
+{"ts": "2026-10-26 00:12:51", "commit_pct": 79.6, "ram_pct": 70.4, "cpu_pct": null, "gpu_mem_mb": 2173, "gpu_util": 21, "disco_libre_gb": 4.6}
+{"ts": "2026-10-26 00:12:52", "commit_pct": 79.9, "ram_pct": 71.0, "cpu_pct": null, "gpu_mem_mb": 2187, "gpu_util": 21, "disco_libre_gb": 4.6}
+{"ts": "2026-10-26 00:12:53", "commit_pct": 79.8, "ram_pct": 71.0, "cpu_pct": null, "gpu_mem_mb": 2186, "gpu_util": 0, "disco_libre_gb": 4.6}
+{"ts": "2026-10-26 00:12:54", "commit_pct": 79.8, "ram_pct": 70.8, "cpu_pct": null, "gpu_mem_mb": 2185, "gpu_util": 0, "disco_libre_gb": 4.6, "top": null}
+{"ts": "2026-10-26 00:12:55", "commit_pct": 79.7, "ram_pct": 70.8, "cpu_pct": null, "gpu_mem_mb": 2184, "gpu_util": 0, "disco_libre_gb": 4.6}
+{"ts": "2026-10-26 00:12:56", "commit_pct": 79.7, "ram_pct": 71.0, "cpu_pct": null, "gpu_mem_mb": 2184, "gpu_util": 2, "disco_libre_gb": 4.6}
+{"ts": "2026-10-26 00:12:57", "commit_pct": 79.2, "ram_pct": 70.4, "cpu_pct": null, "gpu_mem_mb": 2184, "gpu_util": 4, "disco_libre_gb": 4.6}
+{"ts": "2026-10-26 00:12:58", "commit_pct": 79.1, "ram_pct": 70.3, "cpu_pct": null, "gpu_mem_mb": 2184, "gpu_util": 5, "disco_libre_gb": 4.6}
+{"ts": "2026-10-26 00:12:59", "commit_pct": 79.1, "ram_pct": 70.3, "cpu_pct": null, "gpu_mem_mb": 2184, "gpu_util": 6, "disco_libre_gb": 4.6, "top": null}
+{"ts": "2026-10-26 00:13:00", "commit_pct": 79.1, "ram_pct": 70.3, "cpu_pct": null, "gpu_mem_mb": 2184, "gpu_util": 6, "disco_libre_gb": 4.6}
+{"ts": "2026-10-26 00:13:01", "commit_pct": 79.0, "ram_pct": 70.3, "cpu_pct": null, "gpu_mem_mb": 2184, "gpu_util": 6, "disco_libre_gb": 4.6}
+{"ts": "2026-10-26 00:13:02", "commit_pct": 79.1, "ram_pct": 70.4, "cpu_pct": null, "gpu_mem_mb": 2184, "gpu_util": 6, "disco_libre_gb": 4.6}
+{"ts": "2026-10-26 00:13:03", "commit_pct": 79.1, "ram_pct": 70.4, "cpu_pct": null, "gpu_mem_mb": 2174, "gpu_util": 6, "disco_libre_gb": 4.6}
+{"ts": "2026-10-26 00:13:04", "commit_pct": 79.1, "ram_pct": 70.4, "cpu_pct": null, "gpu_mem_mb": 2174, "gpu_util": 6, "disco_libre_gb": 4.6, "top": null}
+{"ts": "2026-10-26 00:13:05", "commit_pct": 79.1, "ram_pct": 70.4, "cpu_pct": null, "gpu_mem_mb": 2174, "gpu_util": 6, "disco_libre_gb": 4.6}
+{"ts": "2026-10-26 00:13:06", "commit_pct": 79.1, "ram_pct": 70.5, "cpu_pct": null, "gpu_mem_mb": 2174, "gpu_util": 6, "disco_libre_gb": 4.6}
+{"ts": "2026-10-26 00:13:07", "commit_pct": 78.9, "ram_pct": 70.6, "cpu_pct": null, "gpu_mem_mb": 2174, "gpu_util": 6, "disco_libre_gb": 4.6}
+{"ts": "2026-10-26 00:13:08", "commit_pct": 78.9, "ram_pct": 70.7, "cpu_pct": null, "gpu_mem_mb": 2111, "gpu_util": 5, "disco_libre_gb": 4.6}
+{"ts": "2026-10-26 00:13:09", "commit_pct": 78.9, "ram_pct": 70.7, "cpu_pct": null, "gpu_mem_mb": 2111, "gpu_util": 6, "disco_libre_gb": 4.6, "top": null}
+{"ts": "2026-10-26 00:13:10", "commit_pct": 78.9, "ram_pct": 70.6, "cpu_pct": null, "gpu_mem_mb": 2111, "gpu_util": 6, "disco_libre_gb": 4.6}
+{"ts": "2026-10-26 00:13:11", "commit_pct": 78.8, "ram_pct": 70.6, "cpu_pct": null, "gpu_mem_mb": 2111, "gpu_util": 6, "disco_libre_gb": 4.6}
+{"ts": "2026-10-26 00:13:12", "commit_pct": 78.9, "ram_pct": 70.6, "cpu_pct": null, "gpu_mem_mb": 2111, "gpu_util": 5, "disco_libre_gb": 4.6}
+{"ts": "2026-10-26 00:13:13", "commit_pct": 78.9, "ram_pct": 71.0, "cpu_pct": null, "gpu_mem_mb": 2111, "gpu_util": 6, "disco_libre_gb": 4.6}
+{"ts": "2026-10-26 00:13:14", "commit_pct": 79.0, "ram_pct": 71.5, "cpu_pct": null, "gpu_mem_mb": 2085, "gpu_util": 23, "disco_libre_gb": 4.6, "top": null}
+{"ts": "2026-10-26 00:13:15", "commit_pct": 79.0, "ram_pct": 71.8, "cpu_pct": null, "gpu_mem_mb": 2068, "gpu_util": 11, "disco_libre_gb": 4.6}
+{"ts": "2026-10-26 00:13:16", "commit_pct": 79.0, "ram_pct": 71.8, "cpu_pct": null, "gpu_mem_mb": 2091, "gpu_util": 9, "disco_libre_gb": 4.6}
+{"ts": "2026-10-26 00:13:17", "commit_pct": 79.0, "ram_pct": 71.9, "cpu_pct": null, "gpu_mem_mb": 2080, "gpu_util": 9, "disco_libre_gb": 4.6}
+{"ts": "2026-10-26 00:13:18", "commit_pct": 79.2, "ram_pct": 71.9, "cpu_pct": null, "gpu_mem_mb": 2073, "gpu_util": 9, "disco_libre_gb": 4.6}
+{"ts": "2026-10-26 00:13:19", "commit_pct": 79.6, "ram_pct": 71.8, "cpu_pct": null, "gpu_mem_mb": 2072, "gpu_util": 8, "disco_libre_gb": 4.9, "top": null}
+{"ts": "2026-10-26 00:13:20", "commit_pct": 79.6, "ram_pct": 71.9, "cpu_pct": null, "gpu_mem_mb": 2071, "gpu_util": 8, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:13:21", "commit_pct": 79.6, "ram_pct": 72.1, "cpu_pct": null, "gpu_mem_mb": 2059, "gpu_util": 14, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:13:22", "commit_pct": 79.6, "ram_pct": 72.0, "cpu_pct": null, "gpu_mem_mb": 2059, "gpu_util": 6, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:13:23", "commit_pct": 79.7, "ram_pct": 72.3, "cpu_pct": null, "gpu_mem_mb": 2063, "gpu_util": 6, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:13:24", "commit_pct": 79.6, "ram_pct": 72.6, "cpu_pct": null, "gpu_mem_mb": 2062, "gpu_util": 37, "disco_libre_gb": 4.9, "top": null}
+{"ts": "2026-10-26 00:13:25", "commit_pct": 79.6, "ram_pct": 72.6, "cpu_pct": null, "gpu_mem_mb": 2056, "gpu_util": 5, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:13:26", "commit_pct": 79.7, "ram_pct": 73.0, "cpu_pct": null, "gpu_mem_mb": 2055, "gpu_util": 6, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:13:27", "commit_pct": 79.7, "ram_pct": 73.0, "cpu_pct": null, "gpu_mem_mb": 2055, "gpu_util": 9, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:13:28", "commit_pct": 79.7, "ram_pct": 73.2, "cpu_pct": null, "gpu_mem_mb": 2064, "gpu_util": 1, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:13:29", "commit_pct": 79.7, "ram_pct": 73.3, "cpu_pct": null, "gpu_mem_mb": 2052, "gpu_util": 2, "disco_libre_gb": 4.9, "top": null}
+{"ts": "2026-10-26 00:13:30", "commit_pct": 79.7, "ram_pct": 73.3, "cpu_pct": null, "gpu_mem_mb": 2047, "gpu_util": 3, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:13:31", "commit_pct": 79.7, "ram_pct": 73.3, "cpu_pct": null, "gpu_mem_mb": 2047, "gpu_util": 1, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:13:32", "commit_pct": 79.7, "ram_pct": 73.4, "cpu_pct": null, "gpu_mem_mb": 2048, "gpu_util": 4, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:13:33", "commit_pct": 79.7, "ram_pct": 73.4, "cpu_pct": null, "gpu_mem_mb": 2049, "gpu_util": 5, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:13:34", "commit_pct": 79.8, "ram_pct": 73.6, "cpu_pct": null, "gpu_mem_mb": 2049, "gpu_util": 6, "disco_libre_gb": 4.9, "top": null}
+{"ts": "2026-10-26 00:13:35", "commit_pct": 79.7, "ram_pct": 73.5, "cpu_pct": null, "gpu_mem_mb": 2049, "gpu_util": 14, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:13:36", "commit_pct": 79.7, "ram_pct": 73.6, "cpu_pct": null, "gpu_mem_mb": 2049, "gpu_util": 6, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:13:37", "commit_pct": 79.7, "ram_pct": 73.6, "cpu_pct": null, "gpu_mem_mb": 2049, "gpu_util": 5, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:13:38", "commit_pct": 79.7, "ram_pct": 73.6, "cpu_pct": null, "gpu_mem_mb": 2048, "gpu_util": 6, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:13:39", "commit_pct": 79.7, "ram_pct": 73.6, "cpu_pct": null, "gpu_mem_mb": 2048, "gpu_util": 5, "disco_libre_gb": 4.9, "top": null}
+{"ts": "2026-10-26 00:13:40", "commit_pct": 79.7, "ram_pct": 73.6, "cpu_pct": null, "gpu_mem_mb": 2048, "gpu_util": 6, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:13:41", "commit_pct": 79.9, "ram_pct": 74.0, "cpu_pct": null, "gpu_mem_mb": 2048, "gpu_util": 5, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:13:42", "commit_pct": 80.0, "ram_pct": 74.2, "cpu_pct": null, "gpu_mem_mb": 2063, "gpu_util": 59, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:13:43", "commit_pct": 80.4, "ram_pct": 74.8, "cpu_pct": null, "gpu_mem_mb": 2100, "gpu_util": 33, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:13:44", "commit_pct": 80.4, "ram_pct": 74.8, "cpu_pct": null, "gpu_mem_mb": 2193, "gpu_util": 3, "disco_libre_gb": 4.9, "top": null}
+{"ts": "2026-10-26 00:13:45", "commit_pct": 80.4, "ram_pct": 75.0, "cpu_pct": null, "gpu_mem_mb": 2180, "gpu_util": 1, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:13:46", "commit_pct": 80.2, "ram_pct": 74.7, "cpu_pct": null, "gpu_mem_mb": 2185, "gpu_util": 2, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:13:47", "commit_pct": 80.2, "ram_pct": 74.8, "cpu_pct": null, "gpu_mem_mb": 2122, "gpu_util": 6, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:13:48", "commit_pct": 80.3, "ram_pct": 74.8, "cpu_pct": null, "gpu_mem_mb": 2107, "gpu_util": 5, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:13:49", "commit_pct": 80.3, "ram_pct": 74.8, "cpu_pct": null, "gpu_mem_mb": 2098, "gpu_util": 10, "disco_libre_gb": 4.9, "top": null}
+{"ts": "2026-10-26 00:13:50", "commit_pct": 80.2, "ram_pct": 74.8, "cpu_pct": null, "gpu_mem_mb": 2093, "gpu_util": 13, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:13:51", "commit_pct": 80.2, "ram_pct": 75.1, "cpu_pct": null, "gpu_mem_mb": 2092, "gpu_util": 10, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:13:52", "commit_pct": 80.2, "ram_pct": 75.2, "cpu_pct": null, "gpu_mem_mb": 2114, "gpu_util": 25, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:13:53", "commit_pct": 80.2, "ram_pct": 75.2, "cpu_pct": null, "gpu_mem_mb": 2116, "gpu_util": 9, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:13:54", "commit_pct": 80.2, "ram_pct": 75.4, "cpu_pct": null, "gpu_mem_mb": 2116, "gpu_util": 12, "disco_libre_gb": 4.9, "top": null}
+{"ts": "2026-10-26 00:13:55", "commit_pct": 80.2, "ram_pct": 75.5, "cpu_pct": null, "gpu_mem_mb": 2099, "gpu_util": 18, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:13:56", "commit_pct": 80.2, "ram_pct": 75.5, "cpu_pct": null, "gpu_mem_mb": 2096, "gpu_util": 23, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:13:57", "commit_pct": 80.2, "ram_pct": 75.4, "cpu_pct": null, "gpu_mem_mb": 2080, "gpu_util": 18, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:13:58", "commit_pct": 80.1, "ram_pct": 75.5, "cpu_pct": null, "gpu_mem_mb": 2070, "gpu_util": 34, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:13:59", "commit_pct": 80.1, "ram_pct": 75.6, "cpu_pct": null, "gpu_mem_mb": 2069, "gpu_util": 8, "disco_libre_gb": 4.9, "top": null}
+{"ts": "2026-10-26 00:14:00", "commit_pct": 80.0, "ram_pct": 75.5, "cpu_pct": null, "gpu_mem_mb": 2053, "gpu_util": 8, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:14:01", "commit_pct": 80.0, "ram_pct": 75.5, "cpu_pct": null, "gpu_mem_mb": 2037, "gpu_util": 8, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:14:02", "commit_pct": 80.2, "ram_pct": 75.6, "cpu_pct": null, "gpu_mem_mb": 2104, "gpu_util": 14, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:14:03", "commit_pct": 80.5, "ram_pct": 76.2, "cpu_pct": null, "gpu_mem_mb": 2093, "gpu_util": 25, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:14:04", "commit_pct": 80.6, "ram_pct": 76.3, "cpu_pct": null, "gpu_mem_mb": 2136, "gpu_util": 14, "disco_libre_gb": 4.9, "top": null}
+{"ts": "2026-10-26 00:14:05", "commit_pct": 80.5, "ram_pct": 76.2, "cpu_pct": null, "gpu_mem_mb": 2145, "gpu_util": 20, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:14:06", "commit_pct": 80.6, "ram_pct": 76.3, "cpu_pct": null, "gpu_mem_mb": 2148, "gpu_util": 25, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:14:07", "commit_pct": 80.5, "ram_pct": 76.4, "cpu_pct": null, "gpu_mem_mb": 2137, "gpu_util": 11, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:14:08", "commit_pct": 80.6, "ram_pct": 76.4, "cpu_pct": null, "gpu_mem_mb": 2139, "gpu_util": 25, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:14:09", "commit_pct": 80.7, "ram_pct": 76.6, "cpu_pct": null, "gpu_mem_mb": 2149, "gpu_util": 1, "disco_libre_gb": 4.9, "top": null}
+{"ts": "2026-10-26 00:14:10", "commit_pct": 80.8, "ram_pct": 77.0, "cpu_pct": null, "gpu_mem_mb": 2172, "gpu_util": 3, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:14:11", "commit_pct": 81.0, "ram_pct": 77.7, "cpu_pct": null, "gpu_mem_mb": 2198, "gpu_util": 1, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:14:12", "commit_pct": 81.1, "ram_pct": 77.2, "cpu_pct": null, "gpu_mem_mb": 2218, "gpu_util": 12, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:14:13", "commit_pct": 81.1, "ram_pct": 77.2, "cpu_pct": null, "gpu_mem_mb": 2212, "gpu_util": 14, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:14:14", "commit_pct": 81.1, "ram_pct": 77.1, "cpu_pct": null, "gpu_mem_mb": 2213, "gpu_util": 24, "disco_libre_gb": 4.9, "top": null}
+{"ts": "2026-10-26 00:14:15", "commit_pct": 81.1, "ram_pct": 77.2, "cpu_pct": null, "gpu_mem_mb": 2187, "gpu_util": 7, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:14:16", "commit_pct": 81.1, "ram_pct": 77.3, "cpu_pct": null, "gpu_mem_mb": 2186, "gpu_util": 7, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:14:17", "commit_pct": 81.0, "ram_pct": 77.3, "cpu_pct": null, "gpu_mem_mb": 2173, "gpu_util": 14, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:14:18", "commit_pct": 81.1, "ram_pct": 77.4, "cpu_pct": null, "gpu_mem_mb": 2165, "gpu_util": 12, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:14:19", "commit_pct": 81.2, "ram_pct": 77.7, "cpu_pct": null, "gpu_mem_mb": 2183, "gpu_util": 16, "disco_libre_gb": 4.9, "top": null}
+{"ts": "2026-10-26 00:14:20", "commit_pct": 81.2, "ram_pct": 77.7, "cpu_pct": null, "gpu_mem_mb": 2182, "gpu_util": 9, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:14:21", "commit_pct": 81.3, "ram_pct": 77.8, "cpu_pct": null, "gpu_mem_mb": 2198, "gpu_util": 30, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:14:22", "commit_pct": 81.0, "ram_pct": 77.9, "cpu_pct": null, "gpu_mem_mb": 2190, "gpu_util": 8, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:14:23", "commit_pct": 81.1, "ram_pct": 78.0, "cpu_pct": null, "gpu_mem_mb": 2111, "gpu_util": 23, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:14:24", "commit_pct": 81.0, "ram_pct": 78.0, "cpu_pct": null, "gpu_mem_mb": 2107, "gpu_util": 14, "disco_libre_gb": 4.9, "top": null}
+{"ts": "2026-10-26 00:14:25", "commit_pct": 81.0, "ram_pct": 78.0, "cpu_pct": null, "gpu_mem_mb": 2101, "gpu_util": 11, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:14:26", "commit_pct": 81.0, "ram_pct": 77.9, "cpu_pct": null, "gpu_mem_mb": 2094, "gpu_util": 8, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:14:27", "commit_pct": 81.1, "ram_pct": 78.3, "cpu_pct": null, "gpu_mem_mb": 2085, "gpu_util": 28, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:14:28", "commit_pct": 81.3, "ram_pct": 78.3, "cpu_pct": null, "gpu_mem_mb": 2104, "gpu_util": 20, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:14:29", "commit_pct": 81.2, "ram_pct": 78.3, "cpu_pct": null, "gpu_mem_mb": 2202, "gpu_util": 48, "disco_libre_gb": 4.9, "top": null}
+{"ts": "2026-10-26 00:14:30", "commit_pct": 81.2, "ram_pct": 78.4, "cpu_pct": null, "gpu_mem_mb": 2186, "gpu_util": 47, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:14:31", "commit_pct": 81.1, "ram_pct": 78.6, "cpu_pct": null, "gpu_mem_mb": 2219, "gpu_util": 5, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:14:32", "commit_pct": 81.3, "ram_pct": 79.2, "cpu_pct": null, "gpu_mem_mb": 2220, "gpu_util": 22, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:14:33", "commit_pct": 81.4, "ram_pct": 79.5, "cpu_pct": null, "gpu_mem_mb": 2217, "gpu_util": 6, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:14:34", "commit_pct": 81.3, "ram_pct": 82.0, "cpu_pct": null, "gpu_mem_mb": 2218, "gpu_util": 8, "disco_libre_gb": 4.9, "top": null}
+{"ts": "2026-10-26 00:14:35", "commit_pct": 81.2, "ram_pct": 82.3, "cpu_pct": null, "gpu_mem_mb": 2226, "gpu_util": 10, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:14:36", "commit_pct": 81.2, "ram_pct": 82.2, "cpu_pct": null, "gpu_mem_mb": 2218, "gpu_util": 8, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:14:37", "commit_pct": 81.3, "ram_pct": 82.3, "cpu_pct": null, "gpu_mem_mb": 2226, "gpu_util": 5, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:14:38", "commit_pct": 83.1, "ram_pct": 85.8, "cpu_pct": null, "gpu_mem_mb": 2204, "gpu_util": 38, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:14:39", "commit_pct": 83.8, "ram_pct": 86.4, "cpu_pct": null, "gpu_mem_mb": 2208, "gpu_util": 13, "disco_libre_gb": 4.9, "top": null}
+{"ts": "2026-10-26 00:14:40", "commit_pct": 84.3, "ram_pct": 87.4, "cpu_pct": null, "gpu_mem_mb": 2202, "gpu_util": 22, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:14:41", "commit_pct": 84.3, "ram_pct": 88.0, "cpu_pct": null, "gpu_mem_mb": 2209, "gpu_util": 24, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:14:42", "commit_pct": 83.6, "ram_pct": 89.7, "cpu_pct": null, "gpu_mem_mb": 2200, "gpu_util": 16, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:14:43", "commit_pct": 83.7, "ram_pct": 90.3, "cpu_pct": null, "gpu_mem_mb": 2200, "gpu_util": 16, "disco_libre_gb": 4.9}
+{"ts": "2026-10-26 00:14:44", "commit_pct": 82.4, "ram_pct": 90.0, "cpu_pct": null, "gpu_mem_mb": 2198, "gpu_util": 9, "disco_libre_gb": 4.9, "top": null}
