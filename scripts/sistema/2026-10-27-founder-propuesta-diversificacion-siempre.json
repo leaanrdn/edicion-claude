@@ -1,0 +1,12 @@
+{
+ "fecha": "27-10",
+ "quien": "Leandro",
+ "cita": "al editar FOUNDERS (videos completos, hooks, o cuerpos) siempre planear propuesta de diversificación creativa(hooks(video previo al cuerpo), arranque(inicio/primeros 3segs aprox)) como las anteriores renovadas.",
+ "reglas_archivo": "reglas/FOUNDER-GRABACION-REAL.md",
+ "reglas_seccion": "## Arranque de cada hook (21-10 noche)",
+ "reglas_texto": "⛔⛔ (27-10, Leandro, H66-H69) SIEMPRE que se edite un FOUNDER —videos COMPLETOS, sólo HOOKS o sólo CUERPOS— el coordinador arma ANTES del 1.er editor una PROPUESTA DE DIVERSIFICACIÓN CREATIVA como la de H65 (`FOUNDER/FOUNDER-H65-RENOVADA-10/_PROPUESTA-ARRANQUES.md` + `_PLAN-EDICION.md`): (1) HOOKS = todo lo previo al cuerpo: formato(s) de cada hook, recursos de 2.ª línea con su CÓMO (motivo + combinación), sub (letra · animación · tamaño), acento y apertura; (2) ARRANQUE = los primeros ~3 s: FORMATO de base distinto por video (≤ 1 a-roll por renovada), QUÉ COMUNICA y ENCUADRE abierto/cerrado sin repetir. Aunque la tarea sea SÓLO un cuerpo, la propuesta dice cómo van a diversificarse los hooks/arranques que se le pegan. Se le muestra a Leandro (texto entero en el chat) y se espera su OK por cuerpo antes de lanzar editores (H66-H69: «OK por cuerpo»). `variedad_tanda.py <T> --aviso` (+ `--contra` entre renovadas que comparten cuerpo) en verde antes de mostrarla.",
+ "skills": ["edicion-aroll"],
+ "skill_texto": "(27-10, Leandro) FOUNDER (completos, hooks o cuerpos): SIEMPRE propuesta de diversificación de hooks + arranques (como H65 `_PROPUESTA-ARRANQUES.md` + `_PLAN-EDICION.md`) antes del 1.er editor, con OK de Leandro.",
+ "recordatorio": "27-10: FOUNDER (completos/hooks/cuerpos) → SIEMPRE propuesta de diversificación de hooks + arranques (como H65) antes del 1.er editor, OK de Leandro.",
+ "imprevisto": {"sintoma": "(27-10, COORDINADOR H66-H69) Tanda FOUNDER que trae CUERPOS nuevos + hooks: no estaba escrito que la propuesta de arranques también aplica cuando se edita sólo el cuerpo", "causa": "la tabla de arranques sólo se pedía para renovadas de hooks (H65)", "accion": "regla 27-10: propuesta de diversificación SIEMPRE en FOUNDER, sea completo, hook o cuerpo"}
+}

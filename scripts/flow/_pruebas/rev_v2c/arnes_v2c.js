@@ -79,11 +79,20 @@ function storageDe(C) {
 }
 const CH = nuevoCtx('maqueta', { setTimeout, setInterval, clearTimeout, clearInterval });
 const S = storageDe(CH).local;
-function fetchFalso(url) {
+// (27-10 v2h) respuesta HTTP falsa (para FLOW.alFetch: el escenario hace de puente, p. ej. /api/archivo)
+const respuesta = (status, obj) => ({ ok: status < 400, status, json: async () => clone(obj), text: async () => JSON.stringify(obj) });
+function fetchFalso(url, opts) {
   if (String(url).startsWith('ext://')) {
     const f = String(url).slice(6);
     const data = f === 'selectores.json' ? SELJ : f === 'selectores-v2.json' ? V2J : null;
     return Promise.resolve({ ok: !!data, status: data ? 200 : 404, json: async () => clone(data), text: async () => JSON.stringify(data) });
+  }
+  // (27-10 v2h) gancho: FLOW.alFetch(url, opts) → respuesta(…) para fingir el puente; null/undefined = apagado, como siempre
+  if (typeof FLOW !== 'undefined' && FLOW.alFetch) {
+    let body = null;
+    try { body = opts && opts.body ? JSON.parse(opts.body) : null; } catch (e) { /* sin JSON */ }
+    const r = FLOW.alFetch(String(url).replace(/^https?:\/\/[^/]+/, ''), body, opts || {});
+    if (r) return Promise.resolve(r);
   }
   return Promise.reject(new Error('puente apagado (a propósito)'));
 }
@@ -125,8 +134,12 @@ function arrancarSW() {
   Object.assign(C, { det: [], dl: [], detach: [], alarm: [], notif: [] });
   const chrome = {
     storage: storageDe(C),
-    runtime: { id: EXT_ID, lastError: undefined, getManifest: () => ({ version: MANIF.version }), getURL: (p) => 'ext://' + p, onInstalled: lst([]), onStartup: lst([]), onMessage: lst(C.onMsg) },
-    tabs: { sendMessage: (tab, msg) => (C.muerta ? nunca() : aContenido(msg)), get: async (id) => ({ id, windowId: 1, active: true }), query: async () => [{ id: 7, windowId: 1, active: true, url: 'https://flow.google.com/project/x' }], update: async () => {} },
+    runtime: { id: EXT_ID, lastError: undefined, getManifest: () => ({ version: MANIF.version }), getURL: (p) => 'ext://' + p, onInstalled: lst([]), onStartup: lst([]), onMessage: lst(C.onMsg),
+      // (27-10 v2h) chrome.runtime.reload(): muere ESTE SW, el content script queda huérfano y arranca un SW nuevo (recargarExtension)
+      reload: () => { if (C.muerta) return; RECARGAS.ext.push(seg()); setTimeout(recargarExtension, 0); } },
+    tabs: { sendMessage: (tab, msg) => (C.muerta ? nunca() : aContenido(msg)), get: async (id) => ({ id, windowId: 1, active: true }), query: async () => [{ id: 7, windowId: 1, active: true, url: 'https://flow.google.com/project/x' }], update: async () => {},
+      // (27-10 v2h) F5 de la pestaña = la recarga de siempre del arnés (página redibujada + content script nuevo)
+      reload: async (id) => { if (C.muerta) return nunca(); RECARGAS.f5.push({ id, t: seg() }); setTimeout(() => { recargar(); }, 0); } },
     windows: { update: async () => {} },
     action: { setBadgeText: async (o) => { if (!C.muerta && BADGE[BADGE.length - 1] !== o.text) BADGE.push(o.text); }, setBadgeBackgroundColor: async () => {}, setTitle: async () => {} },
     sidePanel: { setPanelBehavior: async () => {} },
@@ -154,6 +167,21 @@ function reiniciarSW() {
   CTXS.delete(C);
   for (const p of [...C.pend]) p.fin(undefined, MSG_PERDIDO);
   NOTAS.push(seg() + ' REINICIO del service worker');
+  arrancarSW();
+}
+// (27-10 v2h) chrome.runtime.reload() de verdad: el SW muere, el content script de cada pestaña queda HUÉRFANO (sin chrome.*:
+// acá, muerto) hasta un F5 (chrome.tabs.reload → recargar()), y arranca un SW nuevo con los archivos del disco
+// (FLOW.versionNueva = la versión que «trae el disco»). El storage queda.
+const RECARGAS = { ext: [], f5: [] };
+function recargarExtension() {
+  const C = SW.actual;
+  C.muerta = true;
+  CTXS.delete(C);
+  for (const p of [...C.pend]) p.fin(undefined, MSG_PERDIDO);
+  const I = INST.actual;
+  if (I && !I.muerta) { I.muerta = true; CTXS.delete(I); }
+  if (typeof FLOW !== 'undefined' && FLOW.versionNueva) MANIF.version = FLOW.versionNueva;
+  NOTAS.push(seg() + ' RECARGA de la EXTENSIÓN (v' + MANIF.version + ')');
   arrancarSW();
 }
 

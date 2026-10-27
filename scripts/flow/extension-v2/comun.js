@@ -167,6 +167,37 @@
     && Object.values(prog || {}).some((p) => p && (p.rechazo || p.estado === 'dudoso' || (!terminal(p) && CF.sinCompletar(p))));
   const ERR_RESUELTOS = { ok: false, error: 'hay rechazados/dudosos: los resuelve Leandro desde el panel' };
 
+  // (27-10 v2g) ¿hay ALGO en vuelo? Recargar la extensión o subir una imagen va SÓLO sin nada: ni corrida viva corriendo
+  // o esperando (tu mano, una elección, un dudoso), ni un envío generándose o dudoso, ni una subida, ni una descarga
+  // pedida o en curso, ni un freno de cuenta. Lee lo que hay en chrome.storage → lista de motivos (vacía = se puede).
+  CF.VIDA_NOMBRE_MS = 5 * 60e3;
+  CF.ocupado = (o) => {
+    const { run = {}, prog = {}, bajadas = {}, nombres = [], frenoCuenta = null, recarga = null, productoSubido = null } = o || {};
+    const m = [];
+    const ahora = Date.now();
+    const corto = (s, n) => String(s || '').replace(/\s+/g, ' ').slice(0, n || 90);
+    if (frenoCuenta) m.push('freno de cuenta puesto («' + corto(frenoCuenta.texto || frenoCuenta.motivo, 80) + '»): lo levanta Leandro, desde el panel');
+    if (recarga && recarga.estado === 'pedida' && ahora - (recarga.t || 0) < 120e3) m.push('ya se está recargando la extensión');
+    const vivo = CF.vivo(run || {});
+    if (vivo && run.estado === 'corriendo') m.push('la corrida está corriendo (pausala y esperá a que termine lo que genera)');
+    if (vivo && run.estado === 'espera') m.push((run.mano ? 'espera tu mano: ' : 'espera tu elección o un dudoso: ') + corto(run.msg));
+    const porBajar = (p) => !!(p.g_vid && p.g_vid.completo && !p.g_vid.fallo && !p.vid_bajado);
+    for (const [id, p] of Object.entries(prog || {})) {
+      if (!p || typeof p !== 'object') continue;
+      if (p.subiendo) { m.push(id + ': subiendo una imagen a Flow'); continue; }
+      if (CF.SALTEAR.includes(p.estado)) continue;
+      const sc = CF.sinCompletar(p);
+      if (sc) { m.push(id + ': ' + sc); continue; }
+      if (p.estado === 'dudoso') { m.push(id + ': dudoso (lo resuelve Leandro, desde el panel)'); continue; }
+      if (vivo && run.estado === 'pausa' && !['error'].includes(p.estado) && porBajar(p)) m.push(id + ': listo para bajar (la pausa lo baja)');
+    }
+    for (const [proy, x] of Object.entries(productoSubido || {})) if (x && x.subiendo && ahora - (x.subiendo.t || 0) < 5 * 60e3) m.push('subiendo el producto (…' + String(proy).slice(-8) + ')');
+    for (const [n, b] of Object.entries(bajadas || {})) if (b && b.estado === 'en curso' && ahora - (b.t || 0) < 30 * 60e3) m.push('descarga en curso: ' + String(n).split('/').pop());
+    for (const n of nombres || []) if (n && ahora - (n.t || 0) < CF.VIDA_NOMBRE_MS) m.push('descarga pedida: ' + String(n.name).split('/').pop());
+    return [...new Set(m)];
+  };
+  CF.CLAVES_OCUPADO = ['run', 'prog', 'bajadas', 'nombres', 'frenoCuenta', 'recarga', 'productoSubido'];
+
   CF.cargarCola = async (S, o) => {
     const { run, cola: previa, prog = {}, cfg = {} } = await leer(S, ['run', 'cola', 'prog', 'cfg']);
     if (CF.corriendo(run)) return { ok: false, error: 'Frená antes de cargar otra lista' };

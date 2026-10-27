@@ -25,7 +25,8 @@ AQUI = Path(__file__).resolve().parent
 PUENTE = AQUI.parent / "puente_flow.py"
 PUERTO = int(os.environ.get("COLA_FLOW_PRUEBA_PUERTO", "8798"))  # copias corriendo a la vez: otro puerto por copia
 CASA = tempfile.mkdtemp(prefix="colaflow-puente-")
-ENV = {**os.environ, "COLA_FLOW_PUERTO": str(PUERTO), "COLA_FLOW_HOME": CASA, "COLA_FLOW_VENCE_S": "2"}
+DL = Path(tempfile.mkdtemp(prefix="colaflow-dl-"))   # (27-10 v2h) un «Downloads» falso para /api/archivo y `subir`
+ENV = {**os.environ, "COLA_FLOW_PUERTO": str(PUERTO), "COLA_FLOW_HOME": CASA, "COLA_FLOW_VENCE_S": "2", "COLA_FLOW_DOWNLOADS": str(DL)}
 sys.path.insert(0, str(AQUI.parents[1] / "sistema"))
 from sin_ventana import kwargs_sin_ventana  # noqa: E402
 
@@ -230,6 +231,159 @@ try:
     ok(pedir("POST", "/api/claude_elige", {"si": False}, K)[0] == 409, "el puente tampoco lo apaga (sólo el panel) → 409")
     ok(poner(foto) == 200 and pedir("POST", "/api/elegir", {"item": "bf-01-x", "n": 2}, K)[0] == 409, "apagado de nuevo → elegir 409")
 
+    # (27-10 v2h) /api/archivo: la imagen que la extensión sube a Flow. Lista blanca Downloads/AVATARS/ + Downloads/<tanda
+    # de la cola cargada>/; sólo imágenes ≤ 15 MB; `..`, enlaces y junctions no salen de la lista; siempre con clave
+    PNG = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==")
+    (DL / "AVATARS").mkdir()
+    (DL / "AVATARS" / "productoMentra.png").write_bytes(PNG)
+    (DL / "AVATARS" / "nota.txt").write_text("no soy imagen", encoding="utf-8")
+    (DL / "AVATARS" / "grande.png").write_bytes(b"\x89PNG" + b"\0" * (15 * 1000 * 1000 + 10))
+    (DL / "secreto.png").write_bytes(PNG)
+    (DL / "H29" / "ad2").mkdir(parents=True)
+    (DL / "H29" / "ad2" / "foto.png").write_bytes(PNG + b"tanda")
+    (DL / "fuera").mkdir()
+    (DL / "fuera" / "x.png").write_bytes(PNG)
+    junction = DL / "AVATARS" / "enlace"
+    try:
+        import _winapi
+        _winapi.CreateJunction(str(DL / "fuera"), str(junction))
+    except Exception:
+        junction = None
+    KO = {**K, "Origin": ORIGEN}
+
+    def archivo(ruta, cab=None):
+        return pedir("POST", "/api/archivo", {"ruta": ruta}, KO if cab is None else cab)
+
+    quieta = {**foto, "run": {"estado": "inactivo", "msg": ""}, "necesita_mano": None, "opciones": None, "freno_cuenta": None,
+              "solo_panel": None, "ocupado": [], "items": [{**foto["items"][0], "rechazo": False, "dudoso": None}]}
+    ok(poner(quieta) == 200, "foto quieta (lista pegada, sin nada en vuelo)")
+    ok(archivo("AVATARS/productoMentra.png", {"Origin": ORIGEN})[0] == 401, "/api/archivo sin clave → 401")
+    st, d, _ = archivo("AVATARS/productoMentra.png")
+    ok(st == 200 and d.get("nombre") == "productoMentra.png" and d.get("mime") == "image/png" and d.get("bytes") == len(PNG)
+       and base64.b64decode(d.get("b64") or "") == PNG, f"/api/archivo de AVATARS → 200 con los bytes exactos: {st} {str(d)[:200]}")
+    ok(archivo(str(DL / "AVATARS" / "productoMentra.png"))[0] == 200, "/api/archivo con ruta absoluta dentro → 200")
+    ok(archivo("secreto.png")[0] == 403, "/api/archivo fuera de la lista → 403")
+    ok(archivo("AVATARS/../secreto.png")[0] == 403, "/api/archivo con «..» → 403")
+    ok(archivo("AVATARS\\..\\secreto.png")[0] == 403, "/api/archivo con «..» y barras de Windows → 403")
+    ok(archivo(str(DL / "secreto.png"))[0] == 403, "/api/archivo absoluta fuera → 403")
+    ok(archivo("C:/Windows/win.ini")[0] == 403, "/api/archivo de Windows → 403")
+    ok(archivo("AVATARS/nota.txt")[0] == 415, "/api/archivo de algo que no es imagen → 415")
+    ok(archivo("AVATARS/grande.png")[0] == 413, "/api/archivo de más de 15 MB → 413")
+    ok(archivo("AVATARS/no-existe.png")[0] == 404, "/api/archivo que no existe → 404")
+    ok(archivo("")[0] == 400, "/api/archivo sin ruta → 400")
+    if junction:
+        ok(archivo("AVATARS/enlace/x.png")[0] == 403, "/api/archivo por una junction que sale de la lista → 403")
+    ok(archivo("H29/ad2/foto.png")[0] == 403, "/api/archivo de la tanda SIN cola cargada → 403")
+    ok(poner({**quieta, "lista": {"origen": "cola", "tanda": "H29", "corrida": "x", "items": 1}}) == 200, "foto con la cola de H29")
+    st, d, _ = archivo("H29/ad2/foto.png")
+    ok(st == 200 and base64.b64decode(d.get("b64") or "") == PNG + b"tanda", f"/api/archivo de la tanda con su cola → 200: {st}")
+    ok(archivo("H30/ad2/foto.png")[0] == 403, "/api/archivo de OTRA tanda → 403")
+    ok(poner({**quieta, "lista": {"origen": "cola", "tanda": "../fuera", "items": 1}}) == 200
+       and archivo("fuera/x.png")[0] == 403, "una «tanda» con barras/puntos no abre nada → 403")
+
+    # 409 de `recargar` / `subir`: con algo en vuelo o con freno de cuenta; quieta → 202
+    ok(poner(quieta) == 200, "foto quieta de nuevo")
+    ok(pedir("POST", "/api/recargar", {}, K)[0] == 202, "recargar quieta → 202")
+    ok(pedir("POST", "/api/subir", {"ruta": "AVATARS/productoMentra.png"}, K)[0] == 202, "subir quieta → 202")
+    st, d, _ = pedir("POST", "/api/subir", {"ruta": "secreto.png"}, K)
+    ok(st == 409 and "lista blanca" in d.get("error", ""), f"subir fuera de la lista → 409: {st} {d}")
+    corriendo = {**quieta, "run": {"estado": "corriendo", "msg": ""}, "ocupado": ["la corrida está corriendo (pausala y esperá a que termine lo que genera)"]}
+    ok(poner(corriendo) == 200, "foto corriendo")
+    for acc, cuerpo in (("recargar", {}), ("subir", {"ruta": "AVATARS/productoMentra.png"})):
+        st, d, _ = pedir("POST", "/api/" + acc, cuerpo, K)
+        ok(st == 409 and "en vuelo" in d.get("error", "") and "corriendo" in d.get("error", ""), f"{acc} corriendo → 409: {st} {d}")
+    ok(poner({**quieta, "run": {"estado": "corriendo", "msg": ""}}) == 200
+       and pedir("POST", "/api/recargar", {}, K)[0] == 409, "recargar corriendo con una extensión sin «ocupado» → 409 igual")
+    ok(poner({**quieta, "run": {"estado": "pausa", "msg": ""}, "ocupado": ["bf-01-x: está generando"]}) == 200
+       and pedir("POST", "/api/recargar", {}, K)[0] == 409, "recargar en pausa con un envío generándose → 409")
+    ok(poner({**freno, "ocupado": []}) == 200, "foto con freno de cuenta (ocupado vacío)")
+    for acc, cuerpo in (("recargar", {}), ("subir", {"ruta": "AVATARS/productoMentra.png"})):
+        st, d, _ = pedir("POST", "/api/" + acc, cuerpo, K)
+        ok(st == 409 and "FRENO DE CUENTA" in d.get("error", "") and "panel" in d.get("error", ""), f"{acc} con freno de cuenta → 409: {st} {d}")
+    r = cli("recargar", "--sin-chequeo", "--esperar", "1")
+    ok(r.returncode == 1 and "✗ recargar" in r.stdout and "FRENO DE CUENTA" in r.stdout, "CLI recargar con freno → ✗ y código 1: " + r.stdout[-300:] + r.stderr[-200:])
+    ok(poner(quieta) == 200, "foto quieta otra vez")
+    r = cli("subir", str(DL / "secreto.png"), "--esperar", "0")
+    ok(r.returncode == 1 and "lista blanca" in r.stdout, "CLI subir de un archivo fuera de la lista → código 1: " + r.stdout[-300:] + r.stderr[-200:])
+    r = cli("subir", str(DL / "AVATARS" / "nota.txt"), "--esperar", "0")
+    ok(r.returncode == 1 and "sólo imágenes" in r.stdout, "CLI subir de algo que no es imagen → código 1: " + r.stdout[-300:] + r.stderr[-200:])
+    time.sleep(2.6)   # las tareas de arriba vencen (nadie las tomó)
+
+    # la CLI `subir` contra una extensión falsa: encarga {ruta relativa a Downloads, nombre}; el resultado vuelve
+    hilo = subprocess.Popen([sys.executable, "-I", "-X", "utf8", str(PUENTE), "subir", str(DL / "AVATARS" / "productoMentra.png"), "--esperar", "20"],
+                            env=ENV, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8", **kwargs_sin_ventana())
+
+    def tomar(accion, s=20):
+        fin = time.time() + s
+        while time.time() < fin:
+            for t in pedir("GET", "/api/pendientes", cab=KO)[1].get("tareas", []):
+                if t.get("accion") == accion:
+                    return t
+            time.sleep(0.3)
+        return None
+
+    t = tomar("subir")
+    ok(t and t.get("datos", {}).get("ruta") == "AVATARS/productoMentra.png" and t["datos"].get("nombre") == "productoMentra.png",
+       "CLI subir encarga la ruta relativa a Downloads + el nombre: " + json.dumps(t)[:200])
+    if t:
+        pedir("POST", "/api/resultado", {"task_id": t["task_id"], "ok": True, "datos": {"ok": True, "titulo": "productoMentra", "por_nombre": True, "segundos": 11}}, KO)
+    try:
+        so, se = hilo.communicate(timeout=40)
+    except subprocess.TimeoutExpired:
+        hilo.kill()
+        so, se = hilo.communicate()
+    ok(hilo.returncode == 0 and "✓ subir" in so and "productoMentra" in so, f"CLI subir con la extensión → ✓ (código {hilo.returncode}): " + so[-300:] + se[-200:])
+
+    # la CLI `recargar` contra una extensión falsa: chequea los archivos, encarga, espera a que vuelva y lo cuenta
+    ver = manif["version"]
+    ok(poner({**quieta, "version": "0.3.9"}) == 200, "foto quieta con la versión vieja")
+    r = cli("estado")
+    ok(f"⚠ la extensión en Chrome es v0.3.9 y en el disco v{ver}" in r.stdout, "estado avisa versión de Chrome ≠ disco: " + r.stdout[-400:])
+    hilo = subprocess.Popen([sys.executable, "-I", "-X", "utf8", str(PUENTE), "recargar", "--esperar", "25"],
+                            env=ENV, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8", **kwargs_sin_ventana())
+    t = tomar("recargar", 40)
+    ok(t is not None, "CLI recargar: la tarea llegó a la extensión")
+    if t:
+        pedir("POST", "/api/resultado", {"task_id": t["task_id"], "ok": True, "datos": {"ok": True, "recargando": True, "de": "0.3.9", "pestanas": 1}}, KO)
+        time.sleep(1.5)
+        poner({**quieta, "version": ver, "recarga": {"estado": "hecha", "hora": "2026-10-27 03:00:00", "de": "0.3.9", "task": t["task_id"],
+                                                     "hecha": {"hora": "2026-10-27 03:00:02", "version": ver, "pestanas": 1}}})
+    try:
+        so, se = hilo.communicate(timeout=60)
+    except subprocess.TimeoutExpired:
+        hilo.kill()
+        so, se = hilo.communicate()
+    ok(hilo.returncode == 0 and f"✓ recargada: v0.3.9 → v{ver}" in so and "F5 en 1 pestaña" in so and "vista hace" in so and "SÓLO Leandro" in so,
+       f"CLI recargar con la extensión → ✓ (código {hilo.returncode}): " + so[-400:] + se[-300:])
+    r = cli("estado")
+    ok("Última recarga: 03:00:02 (v0.3.9 → v" + ver + ")" in r.stdout and "⚠ la extensión en Chrome" not in r.stdout, "estado: la última recarga: " + r.stdout[-400:])
+    # la extensión no vuelve → código 1 (sin mentir «recargada»)
+    hilo = subprocess.Popen([sys.executable, "-I", "-X", "utf8", str(PUENTE), "recargar", "--sin-chequeo", "--esperar", "3"],
+                            env=ENV, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8", **kwargs_sin_ventana())
+    t = tomar("recargar", 20)
+    if t:
+        pedir("POST", "/api/resultado", {"task_id": t["task_id"], "ok": True, "datos": {"ok": True, "recargando": True, "de": ver, "pestanas": 1}}, KO)
+    try:
+        so, se = hilo.communicate(timeout=40)
+    except subprocess.TimeoutExpired:
+        hilo.kill()
+        so, se = hilo.communicate()
+    ok(t is not None and hilo.returncode == 1 and "no volvió" in so, f"CLI recargar sin vuelta → código 1: {hilo.returncode} " + so[-300:] + se[-200:])
+    # lo del disco no carga (un .js roto) → código 2, sin encargar nada
+    otra = Path(tempfile.mkdtemp(prefix="colaflow-roto-"))
+    try:
+        shutil.copy2(PUENTE, otra / "puente_flow.py")
+        shutil.copy2(AQUI.parent / "selectores.json", otra / "selectores.json")
+        shutil.copytree(AQUI.parent / "extension-v2", otra / "extension-v2")
+        (otra / "extension-v2" / "content.js").write_text("function roto( {\n", encoding="utf-8")
+        r = subprocess.run([sys.executable, "-I", "-X", "utf8", str(otra / "puente_flow.py"), "recargar"], env=ENV, capture_output=True, text=True,
+                           encoding="utf-8", timeout=120, **kwargs_sin_ventana())
+        ok(r.returncode == 2 and "content.js" in r.stdout and "no recargo" in r.stdout, f"CLI recargar con un .js roto → código 2: {r.returncode} " + r.stdout[-300:] + r.stderr[-200:])
+        time.sleep(0.3)
+        ok(not [x for x in pedir("GET", "/api/pendientes", cab=KO)[1].get("tareas", []) if x.get("accion") == "recargar"], "con el .js roto no se encargó nada")
+    finally:
+        shutil.rmtree(otra, ignore_errors=True)
+
     r = cli("apagar")
     ok("apagado" in r.stdout.lower(), "CLI apagar: " + r.stdout)
     try:
@@ -243,6 +397,13 @@ finally:
     if srv.poll() is None:
         srv.kill()
     shutil.rmtree(CASA, ignore_errors=True)
+    j = DL / "AVATARS" / "enlace"
+    if os.path.lexists(j) or j.exists():   # la junction se saca SOLA (os.rmdir no entra a su destino) antes de borrar la carpeta
+        try:
+            os.rmdir(j)
+        except OSError:
+            pass
+    shutil.rmtree(DL, ignore_errors=True)
 
 print("VEREDICTO puente", "FALLA\n  - " + "\n  - ".join(fallas) if fallas else "OK (%d chequeos)" % chequeos[0])
 sys.exit(1 if fallas else 0)
