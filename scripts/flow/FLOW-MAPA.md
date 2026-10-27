@@ -24,7 +24,8 @@
 | costo del envío | texto «La generación consumirá N puntos» | ✅ leer |
 | ingrediente | `button[aria-label="Añadir ingredientes a ventana para peticiones"]` → `[role=listbox]` «Lista de recursos» → `[role=option]` | ❌ opción = clic real; en Vídeo además «Añadir a petición» |
 | fotograma inicial (Fotogramas) | botón «Inicio» → mismo selector «Selecciona una imagen de encuadre» → «Añadir a petición» | clic real |
-| quitar chip | img «cancel» dentro del chip «Ingrediente de imagen» | clic real |
+| quitar chip | ✅ 27-10 (DOM real): `flow-image-ingredient-chip > button.chip-container[aria-label=Ingrediente]` › `.hover-icon-overlay` › `mat-icon.hover-icon` con texto «cancel» (16×16 en el centro, **opacity 0 hasta el hover** pero clickeable; NO es `img[alt=cancel]`: read_page lo mostraba «img» por `role=img`) · la imagen = `img.chip-image[alt="Imagen del ingrediente"]` · selector `mat-icon.hover-icon, img[alt=cancel]` | clic real |
+| chequeo 27-10 (proyecto vacío, ajustes cerrados) | existen: prompt, «Iniciar generación», «Activador de ajustes», «Añadir ingredientes…», chip, `img[data-media-id]`, «Marcar como favorito», «Más opciones» · el botón casita tiene `aria-label="Inicio"` pero innerText «home» → `inicio_regex` (lee innerText) NO lo toma; si un día se lee aria-label, choca con el «Inicio» de Fotogramas · banner «Cerrar banner sobre puntos» = el de «pocos puntos» | ✅ leer |
 | lista larga | virtual (no están todas en el DOM) → textbox «Buscar recursos» | escribir |
 | tarjeta | `img[data-media-id]` (768×1376 imagen) + botones «Marcar como favorito» / «Eliminar favorito» (= ❤ de Leandro), «Reutilizar petición», «Más opciones», título corto en inglés | ✅ leer |
 | progreso | texto «NN %» por tarjeta en curso | ✅ leer |

@@ -53,7 +53,7 @@ Si no ponés carpeta, todo va a `Downloads/COLA-FLOW/<AAAA-MM-DD_HHMM>/`. En la 
 - Durante una corrida no descargues ni generes nada a mano en esa pestaña (se lleva el nombre de la cola), dejá el panel abierto y la pestaña de Flow al frente.
 - Frena y nunca adivina si aparecen tarjetas que no sabe de qué envío son.
 - Te avisa con una notificación de Chrome y con el ícono: STOP (cuenta) · ! (frenó) · ? (tu mano o elección) · II (pausa).
-- «Falta tu mano»: hacé en Flow lo que dice el mensaje y tocá **Seguir**.
+- «Falta tu mano»: hacé en Flow lo que dice el mensaje y tocá **Seguir** (no Frenar: si frenás, al volver a Empezar la extensión saca lo que pusiste). En un proyecto NUEVO el frasco no está: «Poné el producto» = arrastrá `Downloads/AVATARS/productoMentra.png` a la caja del prompt y **Seguir** (27-10, H29 c6).
 - Al terminar muestra un resumen: listos, con error, esperando elección y minutos.
 - En **Avanzado**: el ritmo, el modelo de video, los avisos, reintentar los fallados, vaciar la lista y la clave del puente.
 

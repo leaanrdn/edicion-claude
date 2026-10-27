@@ -283,8 +283,9 @@ class Manejador(BaseHTTPRequestHandler):
                 E.vencer()
                 pu = {"version": VERSION, "extension_vista_s": E.hace(E.t_ext), "foto_hace_s": E.hace(E.t_foto),
                       "tareas_en_cola": sum(t["estado"] in ("en_cola", "entregada") for t in E.tareas.values())}
-                foto = E.foto
-            return self._json(200, {"puente": pu, **(foto or {"sin_foto": True})})
+                foto = dict(E.foto or {"sin_foto": True})
+            foto["puente_ext"] = foto.pop("puente", None)   # 27-10: la foto trae su «puente» y pisaba éste («nunca vista»)
+            return self._json(200, {"puente": pu, **foto})
         if ruta.startswith("/api/status/") or ruta.startswith("/api/result/"):
             with E.lock:
                 E.vencer()
@@ -736,6 +737,12 @@ def cmd_ajustes(a) -> None:
 
 
 def main() -> None:
+    # 27-10: consola cp1252 + «⚠/✗» = UnicodeEncodeError (la tarea ya quedó encargada y el «✗ … sólo el panel» no se ve)
+    for s in (sys.stdout, sys.stderr):
+        try:
+            s.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:
+            pass
     ap = argparse.ArgumentParser(description="Puente local Claude ↔ extensión Cola Flow v2 (127.0.0.1:%d)" % PUERTO)
     sub = ap.add_subparsers(dest="cmd", required=True)
 

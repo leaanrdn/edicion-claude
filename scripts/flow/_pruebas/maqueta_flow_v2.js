@@ -242,8 +242,9 @@ $('[aria-label="Seleccionar familia de modelos"]').addEventListener('click', () 
 d.addEventListener('keydown', (e) => { if (e.key === 'Escape') { $('#mm').hidden = true; $('#mt').hidden = true; } });
 function chip(src) {
   const c = d.createElement('flow-image-ingredient-chip');
-  c.innerHTML = `<img src="${src}"><img alt="cancel">`;
-  c.querySelector('[alt=cancel]').addEventListener('click', (e) => { if (e.__cdp) { c.remove(); $('#inicio').innerHTML = 'Inicio'; } });
+  // 27-10: como la Flow real (la «×» es un mat-icon «cancel» transparente hasta el hover, no un img[alt=cancel])
+  c.innerHTML = `<button class="chip-container" aria-label="Ingrediente"><div class="chip-image-wrapper"><img alt="Imagen del ingrediente" class="chip-image" src="${src}"></div><div class="hover-icon-overlay" style="opacity:0"><mat-icon role="img" class="mat-icon hover-icon google-symbols" aria-hidden="true">cancel</mat-icon></div></button>`;
+  c.querySelector('mat-icon.hover-icon').addEventListener('click', (e) => { if (e.__cdp) { c.remove(); $('#inicio').innerHTML = 'Inicio'; } });
   $('#chips').appendChild(c);
 }
 function abrirLista(e) {
