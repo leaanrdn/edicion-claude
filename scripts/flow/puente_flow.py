@@ -16,7 +16,7 @@ Uso:
   python scripts/flow/puente_flow.py cola H29 [--pieza c6] [--estado]   # Downloads/H29/_flow/cola.json (+ estado.json)
   python scripts/flow/puente_flow.py empezar | pausa | seguir | frenar
   python scripts/flow/puente_flow.py elegir bf-01-mujer-cocina 2   # SÓLO con «Claude elige» prendido en el panel (estándar: no)
-  python scripts/flow/puente_flow.py reintentar ID [ID…] | --fallados  [--todo = también la imagen]
+  python scripts/flow/puente_flow.py reintentar ID [ID…] | --fallados  [--todo = también la imagen]   # un RECHAZADO por Flow, no: lo reintenta Leandro en el panel
   python scripts/flow/puente_flow.py ajustes --a-la-vez 3 [--pausa-envio 8-25] [--pausa-accion 1.2-3.5] [--avisos si|no]
   python scripts/flow/puente_flow.py tiempos [H29 | COLA-FLOW/2026-10-26_1330 | manifiesto.json] [--pieza c6]
   python scripts/flow/puente_flow.py tarea <task_id> · clave · apagar · servidor (primer plano)
@@ -124,6 +124,7 @@ class Estado:
 def traba_puente(foto: dict | None, accion: str, d: dict) -> str | None:
     """Lo que el puente NO deja pedir según la última foto (la extensión también lo rechaza: ésta es la 2.ª llave).
     Freno de cuenta / pausa sólo-panel → nadie más que Leandro, desde el panel, la levanta. Un dudoso → Leandro.
+    Un clip RECHAZADO por Flow: `alternar` y `reintentar` con ids → Leandro (con --fallados lo filtra la extensión).
     «Claude elige» (APAGADO por defecto) lo cambia SÓLO Leandro en el panel; apagado, `elegir` del puente no va."""
     if accion == "claude_elige":
         return "Claude elige: sólo se cambia desde el panel (Leandro)"
@@ -142,6 +143,14 @@ def traba_puente(foto: dict | None, accion: str, d: dict) -> str | None:
         it = next((i for i in foto.get("items") or [] if isinstance(i, dict) and i.get("id") == d.get("item")), None)
         if it and it.get("estado") == "dudoso":
             return f"{d.get('item')} está DUDOSO: lo resuelve Leandro desde el panel (mirá Flow)"
+    if accion in ("alternar", "reintentar"):
+        # un clip RECHAZADO por Flow (políticas) lo reintenta o saltea SÓLO Leandro, desde el panel. `reintentar --fallados`
+        # pasa (la extensión deja afuera los rechazados y los devuelve en `no`); con ids explícitos se rechaza el pedido
+        rech = {str(i.get("id")) for i in rechazados_de({"items": [x for x in foto.get("items") or [] if isinstance(x, dict)]})}
+        pedidos = [d.get("item")] if accion == "alternar" else d.get("items") if isinstance(d.get("items"), list) else []
+        malos = [x for x in pedidos if isinstance(x, str) and x in rech]
+        if malos:
+            return f"{', '.join(malos)}: lo RECHAZÓ Flow (políticas). Lo reintenta o saltea Leandro desde el panel (mirá Flow)"
     return None
 
 
@@ -533,14 +542,14 @@ def alertas(f: dict) -> list[str]:
         out.append("   La levanta Leandro en el panel, o `seguir` si él ya miró Flow.")
     du = dudosos_de(f)
     if du:
-        out.append(f"❓ DUDOSOS ({len(du)}): una imagen dudosa frena imágenes Y videos; un video dudoso, los videos. Hasta que "
+        out.append(f"❓ DUDOSOS ({len(du)}): un dudoso (de imagen o de video) frena todo envío nuevo: imágenes y videos. Hasta que "
                    "Leandro los resuelve en el panel o sus tarjetas llegan solas; nunca por tiempo.")
         for d in du:
             out.append(f"   {d['etiqueta']:<5} {d['id'][:34]:<34} {d['tipo']:<6} {hace_min(d['desde'])} · {d['motivo'][:120]}"
                        + (f" · venció su espera, avisado {hhmm(d['avisado'])}" if d.get("avisado") else ""))
     re_ = rechazados_de(f)
     if re_:
-        out.append(f"✗ RECHAZADOS por Flow ({len(re_)}): la cola siguió; no se reenvían solos.")
+        out.append(f"✗ RECHAZADOS por Flow ({len(re_)}): la cola siguió; no se reenvían solos. Reintentar o saltear: SÓLO Leandro, desde el panel.")
         for it in re_:
             out.append(f"   {it.get('etiqueta') or '':<5} {str(it.get('id') or '?')[:34]:<34} {str(it.get('error') or '')[:140]}")
     return out
@@ -767,7 +776,7 @@ def main() -> None:
     p.add_argument("item")
     p = con_espera(sub.add_parser("reintentar"))
     p.add_argument("items", nargs="*")
-    p.add_argument("--fallados", action="store_true", help="todos los con error / parados / inválidos")
+    p.add_argument("--fallados", action="store_true", help="todos los con error / parados / inválidos (los RECHAZADOS por Flow no: los reintenta Leandro)")
     p.add_argument("--todo", action="store_true", help="b-roll: también la imagen (si no, sólo el video)")
     p = con_espera(sub.add_parser("ajustes"))
     p.add_argument("--a-la-vez", dest="a_la_vez", type=int, choices=[1, 2, 3])

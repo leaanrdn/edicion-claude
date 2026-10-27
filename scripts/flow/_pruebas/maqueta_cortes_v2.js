@@ -442,10 +442,15 @@ function verdadOk() {   // cada archivo bajado es de SU ítem y cada prompt sali
   ENVIOS.forEach((e) => vistos.set(e.prompt, (vistos.get(e.prompt) || 0) + 1));
   for (const [p, n] of vistos) chequeo(n === 1, `REENVÍO: «${p.slice(0, 40)}» salió ${n} veces`);
 }
-const quietoTras = (a, que) => {   // 0 clics, 0 envíos y 0 bajadas desde que apareció el aviso
+// 0 clics, 0 envíos y 0 descargas NUEVAS desde que apareció el aviso. Una descarga YA pedida (clic de calidad hecho antes
+// del aviso) puede terminar después, 0,1 s o 1 s: Chrome ya la tiene y no se cancela (26-10, revisor H1: antes esto
+// contaba archivos TERMINADOS y fallaba por carrera en cuenta-vuelo3). Cada descarga sale de un clic de calidad, así que
+// «archivos bajados ≤ clics de calidad anteriores al aviso» + «0 clics nuevos» = ninguna descarga nueva.
+const calidades = (hasta) => CLICS.slice(0, hasta).filter((c) => /Tamaño original/.test(c.que)).length;
+const quietoTras = (a, que) => {
   chequeo(CLICS.length === a.nClic, que + ': ' + (CLICS.length - a.nClic) + ' clic(s) DESPUÉS del aviso: ' + CLICS.slice(a.nClic).map((c) => c.que).join(','));
   chequeo(ENVIOS.length === a.nEnvio, que + ': ' + (ENVIOS.length - a.nEnvio) + ' envío(s) después del aviso');
-  chequeo(BAJADO.length === a.nBajado, que + ': ' + (BAJADO.length - a.nBajado) + ' bajada(s) después del aviso');
+  chequeo(BAJADO.length <= calidades(a.nClic), que + ': ' + BAJADO.length + ' archivo(s) bajados con sólo ' + calidades(a.nClic) + ' descarga(s) pedidas antes del aviso');
 };
 async function frenoDeCuenta(a, que) {   // lo que TIENE que pasar con una señal de cuenta
   await hasta(() => estado() === 'frenado' && store.frenoCuenta, 15e3, que + ': freno de cuenta');
@@ -582,15 +587,29 @@ const E = {
     const n = CF.norm;
     const A = V2_REAL.avisos_flow;
     const cuenta = A.cuenta.map(n);
+    const pag = A.cuenta_pagina.map(n);   // (v2c H5) lo que se busca en TODO el texto de la página (aviso sin role)
     const fallo = [...SELJ.ext.senales_error, ...(A.fallo_tarjeta || [])].map(n);
-    const si = ['Detectamos actividad inusual en tu cuenta', 'Actividad sospechosa detectada', 'Demasiadas solicitudes. Intenta de nuevo en unos minutos.', 'Has alcanzado el límite de uso diario',
+    const si = ['Verify it’s you', 'You’ve hit your limit', 'Verifica que no eres un robot', 'Verifica tu identidad', 'Verify your identity', 'Superaste el límite de generaciones de hoy',   // (v2c H8: apóstrofo tipográfico y frases compuestas)
+      'Se ha superado el límite de solicitudes', 'Se ha alcanzado el límite de peticiones', 'Tu cuenta ha sido suspendida', 'Your account has been suspended', 'Tu cuenta está restringida temporalmente',
+      'Tu cuenta fue suspendida', 'Superaste el límite de cuota', 'Confirma tu identidad', 'Confirm it’s you',
+      'Detectamos actividad inusual en tu cuenta', 'Actividad sospechosa detectada', 'Demasiadas solicitudes. Intenta de nuevo en unos minutos.', 'Has alcanzado el límite de uso diario',
       'Alcanzaste tu límite diario de generaciones', 'Llegaste al límite de generaciones de hoy', 'Límite alcanzado', 'Superaste la cuota', 'Too many requests', "You've reached your daily limit",
       'Usage limit reached', "Verify it's you", 'Confirma que eres tú', 'No tienes suficientes créditos', 'Inténtalo de nuevo más tarde', 'Vuelve a intentarlo más tarde', 'Volvé a intentarlo más tarde',
       'Try again later', 'Rate limit exceeded', 'Vuelve a intentarlo mañana'];
     const no = ['La generación consumirá 0 puntos', '12 %', 'Generando…', 'Imagen generada', 'Generated image', 'Veo 3.1 - Lite [Lower Priority]', 'Nano Banana 2.1', 'Descarga iniciada',
-      'Se añadió a la petición', 'No se pudo generar: infringe nuestras políticas', 'Algo salió mal', 'Reutilizar petición', 'Añadir a la petición', 'Política de privacidad', 'Inténtalo de nuevo.'];
+      'Se añadió a la petición', 'No se pudo generar: infringe nuestras políticas', 'Algo salió mal', 'Reutilizar petición', 'Añadir a la petición', 'Política de privacidad', 'Inténtalo de nuevo.',
+      // (v2c H8) contadores y textos de cuenta que NO son un aviso: una raíz suelta (credit, limit, quota, robot…) los frenaría para siempre
+      'Créditos: 120', 'Créditos de IA restantes: 1.200', 'Puntos disponibles: 80', 'Unlimited generations', 'Generaciones ilimitadas', 'Límite de 500 caracteres', 'Character limit: 1,000', 'Tu cuenta de Google',
+      'Gestionar tu cuenta', 'Manage your Google Account', 'Account settings', 'Tu plan: Google AI Pro', 'Tu suscripción incluye 12.500 créditos', 'Ver planes', 'Contenido restringido', 'Verifica tu correo',
+      'Signed in as leandro', 'Quitar de la petición', 'Imagen de referencia',
+      // (v2c H8, repar. 2) límites del PROMPT: no son de la cuenta (un freno total por esto para toda la corrida)
+      'Se ha superado el límite de caracteres del prompt', 'Superaste el límite de caracteres', 'Límite de generaciones simultáneas: 3', 'Character limit exceeded', 'Se ha alcanzado el límite de 4 imágenes de referencia'];
     for (const s of si) chequeo(cuenta.some((x) => n(s).includes(x)), 'CUENTA no detecta «' + s + '»');
     for (const s of no) chequeo(!cuenta.some((x) => n(s).includes(x)), 'CUENTA salta con «' + s + '» (falso)');
+    for (const s of no) chequeo(!pag.some((x) => n(s).includes(x)), 'PÁGINA (cuenta_pagina) salta con «' + s + '» (falso)');
+    // (v2c H8) CF.norm pliega apóstrofos y comillas tipográficos: «Verify it’s you» == «verify it's you»
+    chequeo(n('Verify it’s you') === "verify it's you" && n('It‘s ʼx´ `y`') === "it's 'x' 'y'" && n('“Hola”') === '"hola"', 'CF.norm no pliega los apóstrofos/comillas tipográficos: ' + JSON.stringify([n('Verify it’s you'), n('It‘s ʼx´ `y`'), n('“Hola”')]));
+    chequeo(['Couldn’t generate this video'].every((s) => fallo.some((x) => n(s).includes(x))), 'tarjeta: «Couldn’t generate» (apóstrofo tipográfico) no es rechazo');
     for (const s of ['No se pudo generar', 'Esta solicitud infringe nuestras políticas de uso', 'Something went wrong', 'Generation failed']) chequeo(fallo.some((x) => n(s).includes(x)), 'tarjeta: no es rechazo «' + s + '»');
     for (const s of ['Política de privacidad', 'Condiciones del servicio', 'Generated image', '57 %']) chequeo(!fallo.some((x) => n(s).includes(x)), 'tarjeta: «' + s + '» parece rechazo (falso)');
     const debil = [...A.fallo, ...(A.error_debil || [])].map(n);   // un aviso DESCONOCIDO que suena a error → pausa suave
@@ -648,8 +667,11 @@ const E = {
     await recargar();
     await hasta(() => estado() === 'pausa' && /recarg/i.test(run().msg || ''), 8e3, 'en pausa tras recargar');
     const a = aviso('', '', { html: '<b>Detectamos actividad inusual.</b> Para continuar, verificá que sos vos.' });
-    const r = await puente('seguir');
-    chequeo(r && r.ok, 'el puente (sin freno anotado) debería poder pedir Seguir: ' + JSON.stringify(r));
+    // (26-10 v2d, H3) tras una recarga la pausa es SÓLO PANEL: el puente se rechaza y sigue Leandro, desde el panel
+    const rp = await puente('seguir');
+    chequeo(rp && !rp.ok && /Leandro/.test(rp.error || ''), 'el puente pudo seguir tras la recarga: ' + JSON.stringify(rp));
+    const r = await panel('seguir');
+    chequeo(r && r.ok, 'el panel debería poder pedir Seguir tras la recarga: ' + JSON.stringify(r));
     a.exacto = 'Detectamos actividad inusual. Para continuar, verificá que sos vos.';
     await frenoDeCuenta(a, 'tras recargar');
     await seguirPanelHastaFin(a, 'tras recargar', 150e3);
@@ -725,26 +747,33 @@ const E = {
     chequeo(f.items.filter((i) => i.rechazo).length === 2, '/estado: rechazo en ' + f.items.filter((i) => i.rechazo).length + ' ítems');
     return 'envíos ' + ENVIOS.length + ' · rechazados 2';
   },
-  async 'error-fuera'() {   // FUERA de una tarjeta: error de la lista, error DESCONOCIDO y ventana modal → pausa suave
-    await cargar({ ugc: 5 });   // (el puente puede seguir); un aviso desconocido que no suena a error → sólo el registro
+  async 'error-fuera'() {   // FUERA de una tarjeta: error de la lista → pausa suave (el puente sigue) · DESCONOCIDO y ventana modal → pausa SÓLO PANEL (H4)
+    await cargar({ ugc: 5 });   // un aviso desconocido que no suena a error → sólo el registro
     await panel('empezar');
     await hasta(() => ENVIOS.length === 1, 30e3, '1 envío');
     aviso('status', 'Tu video se guardó en la galería');
     await hasta(() => ENVIOS.length === 2, 30e3, '2 envíos');
     chequeo(estado() !== 'pausa', 'un aviso que no suena a error pausó: ' + run().msg);
-    const casos = [['status', 'Se produjo un error. Inténtalo de nuevo.', ''], ['status', 'Uy, hubo un problema al procesar tu solicitud.', ''],
-      ['dialog', '', '<h2>Novedades de Flow</h2><p>Ahora podés organizar tus proyectos en carpetas.</p><button>Entendido</button>']];
-    for (const [rol, texto, html] of casos) {
+    const casos = [['status', 'Se produjo un error. Inténtalo de nuevo.', '', false], ['status', 'Uy, hubo un problema al procesar tu solicitud.', '', true],
+      ['dialog', '', '<h2>Novedades de Flow</h2><p>Ahora podés organizar tus proyectos en carpetas.</p><button>Entendido</button>', true]];
+    for (const [rol, texto, html, solo] of casos) {
       await esperar(300);
       const a = aviso(rol, texto, html ? { html, attrs: { 'aria-modal': 'true' } } : {});
       await hasta(() => estado() === 'pausa', 15e3, 'pausa por «' + a.exacto.slice(0, 30) + '»');
       chequeo((run().msg || '').includes(a.exacto.slice(0, 40)) && !store.frenoCuenta, 'pausa sin el texto exacto: ' + run().msg);
+      chequeo(!!run().soloPanel === solo, 'pausa por «' + a.exacto.slice(0, 30) + '»: soloPanel ' + JSON.stringify(run().soloPanel) + ' (esperaba ' + (solo ? 'sí' : 'no') + ')');
       const n0 = ENVIOS.length;
       await esperar(4000);
       chequeo(ENVIOS.length === n0, 'mandó en la pausa por «' + a.exacto.slice(0, 30) + '»');
       a.el.remove();
-      const r = await puente('seguir');
-      chequeo(r && r.ok, 'el puente no pudo seguir una pausa por error: ' + JSON.stringify(r));
+      if (solo) {   // H4 (26-10 v2d): el puente NO levanta una pausa por error desconocido ni por ventana modal; el panel sí
+        const rp = await puente('seguir');
+        chequeo(rp && !rp.ok && /Leandro/.test(rp.error || ''), 'el puente pudo seguir una pausa por error DESCONOCIDO «' + a.exacto.slice(0, 30) + '»: ' + JSON.stringify(rp));
+        await esperar(1500);
+        chequeo(estado() === 'pausa' && ENVIOS.length === n0, 'tras el rechazo del puente: ' + estado() + ' · envíos +' + (ENVIOS.length - n0));
+      }
+      const r = await (solo ? panel('seguir') : puente('seguir'));
+      chequeo(r && r.ok, (solo ? 'el panel' : 'el puente') + ' no pudo seguir una pausa por error: ' + JSON.stringify(r));
       await hasta(() => estado() !== 'pausa' && (ENVIOS.length > n0 || estado() === 'terminado'), 30e3, 'sigue tras «' + a.exacto.slice(0, 30) + '»');
     }
     await hasta(() => estado() === 'terminado', 90e3, 'terminado');
@@ -894,14 +923,18 @@ const E = {
     verdadOk();
     return 'envíos ' + ENVIOS.length;
   },
-  async 'error-desconocido'() {   // una tarjeta NUESTRA muestra un texto que no está en ninguna lista → pausa con el texto
+  async 'error-desconocido'() {   // una tarjeta NUESTRA muestra un texto que no está en ninguna lista → pausa SÓLO PANEL con el texto (H4)
     await cargar({ ugc: 3 });
     FLOW.alEnviar = (g) => (g === 1 ? { texto: 'Procesando en cola prioritaria', dura: 30000 } : null);   // dura: que el texto viva > tarjeta_rara_s entre dos miradas
     await panel('empezar');
     await hasta(() => estado() === 'pausa' && /Procesando en cola prioritaria/.test(run().msg || ''), 30e3, 'pausa con el texto');
     chequeo(AVISOS.some((x) => x.id === 'colaflow-error'), 'sin aviso');
+    chequeo(!!run().soloPanel, 'la tarjeta rara pausó SIN soloPanel (el puente podría seguir): ' + JSON.stringify(run().soloPanel));
     await esperar(8000);
-    await puente('seguir');
+    const rp = await puente('seguir');   // H4 (26-10 v2d): una tarjeta rara es SÓLO PANEL
+    chequeo(rp && !rp.ok && /Leandro/.test(rp.error || ''), 'el puente pudo seguir una pausa por tarjeta rara: ' + JSON.stringify(rp));
+    const rl = await panel('seguir');
+    chequeo(rl && rl.ok, 'seguir del panel: ' + JSON.stringify(rl));
     await hasta(() => estado() === 'terminado', 90e3, 'terminado');
     chequeo(ENVIOS.length === 3 && BAJADO.length === 9, 'envíos ' + ENVIOS.length + ' bajados ' + BAJADO.length);
     verdadOk();

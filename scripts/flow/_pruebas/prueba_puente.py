@@ -5,7 +5,7 @@ DNS rebinding, Origin ajeno), emparejado sólo para la v2, CORS/preflight, tarea
 resultado → status/result), /api/stop, vencimiento, cuerpo «chunked», la foto del estado, la CLI (estado, tiempos
 en vivo y de un manifiesto, «sigue» sin colgarse), los frenos que levanta SÓLO Leandro (26-10: `estado` pone ARRIBA
 freno de cuenta / pausa sólo-panel / dudosos / rechazados; `empezar`/`seguir` → 409 con freno o sólo-panel;
-`alternar` de un dudoso → 409; pausa y frenar siguen) y el apagado. La prueba de punta a punta con la extensión es
+`alternar` de un dudoso o de un RECHAZADO por Flow → 409, `reintentar` con ids rechazados → 409; pausa y frenar siguen) y el apagado. La prueba de punta a punta con la extensión es
 la maqueta: node scripts/flow/_pruebas/maqueta_flow_v2.js todos
   python -I -X utf8 scripts/flow/_pruebas/prueba_puente.py
 """
@@ -23,7 +23,7 @@ from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
 PUENTE = AQUI.parent / "puente_flow.py"
-PUERTO = 8798
+PUERTO = int(os.environ.get("COLA_FLOW_PRUEBA_PUERTO", "8798"))  # copias corriendo a la vez: otro puerto por copia
 CASA = tempfile.mkdtemp(prefix="colaflow-puente-")
 ENV = {**os.environ, "COLA_FLOW_PUERTO": str(PUERTO), "COLA_FLOW_HOME": CASA, "COLA_FLOW_VENCE_S": "2"}
 sys.path.insert(0, str(AQUI.parents[1] / "sistema"))
@@ -161,6 +161,7 @@ try:
        "estado: DUDOSOS con id, tipo y minutos: " + r.stdout[:600])
     i_rech = next((i for i, l in enumerate(ln) if l.startswith("✗ RECHAZADOS por Flow (1)")), -1)
     ok(i_rech > i_dud and "B03" in ln[i_rech + 1] and "infringe" in ln[i_rech + 1], "estado: RECHAZADOS: " + r.stdout[:700])
+    ok("Reintentar o saltear: SÓLO Leandro" in ln[i_rech], "estado: los RECHAZADOS dicen que reintentar es sólo de Leandro: " + ln[i_rech])
     i_pu = next((i for i, l in enumerate(ln) if l.startswith("Puente ✓")), -1)
     ok(i_pu > i_rech and any(l.startswith("Estado: frenado") for l in ln), "estado: el resto del formato sigue igual, debajo de los avisos")
     st, d, _ = pedir("POST", "/api/seguir", {}, K)
@@ -173,6 +174,20 @@ try:
     st, d, _ = pedir("POST", "/api/alternar", {"item": "bf-02-y"}, K)
     ok(st == 409 and "DUDOSO" in d.get("error", ""), f"alternar de un dudoso → 409 (lo resuelve Leandro en el panel): {st} {d}")
     ok(pedir("POST", "/api/alternar", {"item": "bf-01-x"}, K)[0] == 202, "alternar de un ítem que no es dudoso → 202")
+    # (26-10 H6) un clip RECHAZADO por Flow (bf-03-z): alternar y reintentar con ids → 409 (lo reintenta/saltea Leandro en el panel);
+    # un id sano y --fallados pasan (con --fallados la extensión deja afuera a los rechazados y los devuelve en `no`)
+    st, d, _ = pedir("POST", "/api/alternar", {"item": "bf-03-z"}, K)
+    ok(st == 409 and "RECHAZ" in d.get("error", "") and "panel" in d.get("error", ""), f"alternar de un rechazado → 409 (lo reintenta Leandro en el panel): {st} {d}")
+    st, d, _ = pedir("POST", "/api/reintentar", {"items": ["bf-03-z"]}, K)
+    ok(st == 409 and "RECHAZ" in d.get("error", "") and "bf-03-z" in d.get("error", ""), f"reintentar de un id rechazado → 409: {st} {d}")
+    st, d, _ = pedir("POST", "/api/reintentar", {"items": ["bf-01-x", "bf-03-z"]}, K)
+    ok(st == 409 and "bf-03-z" in d.get("error", "") and "bf-01-x" not in d.get("error", ""), f"reintentar sano + rechazado → 409 por el rechazado: {st} {d}")
+    ok(pedir("POST", "/api/reintentar", {"items": ["bf-01-x"]}, K)[0] == 202, "reintentar de un id sano → 202")
+    ok(pedir("POST", "/api/reintentar", {"fallados": True, "todo": False}, K)[0] == 202, "reintentar --fallados → 202 (la extensión filtra los rechazados)")
+    r = cli("reintentar", "bf-03-z", "--esperar", "0")
+    ok(r.returncode == 1 and "✗ reintentar" in r.stdout and "RECHAZ" in r.stdout, "CLI reintentar de un rechazado → ✗ y código 1: " + r.stdout[-300:] + r.stderr[-200:])
+    r = cli("alternar", "bf-03-z", "--esperar", "0")
+    ok(r.returncode == 1 and "✗ alternar" in r.stdout and "RECHAZ" in r.stdout, "CLI alternar de un rechazado → ✗ y código 1: " + r.stdout[-300:] + r.stderr[-200:])
     # pausa sólo-panel (3 rechazos de 5), sin freno de cuenta
     motivo = "3 rechazos de Flow en los últimos 5 envíos (el último: B03 «infringe»): frené lo nuevo; seguí vos desde el panel"
     ok(poner({**freno, "freno_cuenta": None, "solo_panel": motivo, "run": {"estado": "pausa", "msg": motivo, "soloPanel": motivo}}) == 200, "foto sólo-panel")
@@ -193,6 +208,8 @@ try:
     ok(poner(vieja) == 200, "foto de una extensión vieja")
     r = cli("estado")
     ok("❓ DUDOSOS (1)" in r.stdout and " video " in r.stdout and "✗ RECHAZADOS por Flow (1)" in r.stdout, "extensión vieja: dudoso y rechazado deducidos: " + r.stdout[:500])
+    st, d, _ = pedir("POST", "/api/alternar", {"item": "bf-03-z"}, K)
+    ok(st == 409 and "RECHAZ" in d.get("error", ""), f"extensión vieja: alternar del rechazado (deducido por fase/error) → 409: {st} {d}")
     # sin frenos: nada arriba (el formato de siempre) y `seguir` se encarga
     ok(poner(foto) == 200 and pedir("POST", "/api/seguir", {}, K)[0] == 202, "sin frenos → seguir 202")
     r = cli("estado")

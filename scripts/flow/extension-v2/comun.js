@@ -15,7 +15,8 @@
 
   // ---------------------------------------------------------------- texto
   CF.sinTildes = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-  CF.norm = (s) => CF.sinTildes(s).replace(/[\u2010-\u2015\u2212]/g, '-').toLowerCase().replace(/\s+/g, ' ').trim();
+  // (26-10 v2c H8) tambien pliega apostrofos y comillas tipograficas (U+2018 U+2019 U+201B U+02BC U+00B4, la comilla inversa y U+201C U+201D): Verify it's you == verify it's you
+  CF.norm = (s) => CF.sinTildes(s).replace(/[\u2010-\u2015\u2212]/g, '-').replace(/[\u2018\u2019\u201b\u02bc\u00b4`]/g, "'").replace(/[\u201c\u201d]/g, '"').toLowerCase().replace(/\s+/g, ' ').trim();
   const VACIAS = new Set(('ugc iphone shot close up closeup close-up macro cinematic static camera slow push in de la el ' +
     'los las un una unos unas y con sin del al en por para que se su sus a the an and of to with on at by is are it ' +
     'in no text dialogue plano medio corte render 3d estilo style shot. luz dia day light mujer hombre woman man ' +
@@ -145,6 +146,7 @@
     let m;
     if ((m = /^(bf|ugc)-(\d+)/.exec(id))) return (m[1] === 'bf' ? 'B' : 'U') + m[2];
     const s = id.replace(/^c\d+-/, '');
+    if (/^IMG-./.test(s)) return s.slice(0, 8);   // (lente nombres) c6-IMG-Cocina / c6-IMG-Patio: «IMG» a secas era igual para todas las imágenes de la tanda
     return (s.split('-')[0] || s).slice(0, 8);
   };
 
@@ -158,6 +160,13 @@
     : sinLlegada((p || {}).g_img) || sinLlegada((p || {}).g_vid) ? 'su envío pudo haber salido (dudoso)' : null);
 
   // cola.json de una tanda (+ estado.json opcional) — lo que la v1 cargaba desde el panel; en la v2 lo carga el puente
+  // (H6) reemplazar la lista descartaría `prog`: un RECHAZADO (o DUDOSO) volvería a pendiente y el puente lo reenviaría.
+  // Desde el puente (origen distinto de «panel») eso no pasa; la llamada directa del panel no trae origen.
+  // (lente pausa) también un envío que SALIÓ y no se vio llegar (la recarga lo deja «en curso» hasta el próximo Seguir): borrarlo lo reenviaría
+  const sueltaResueltos = (o, prog) => o.origen != null && o.origen !== 'panel'
+    && Object.values(prog || {}).some((p) => p && (p.rechazo || p.estado === 'dudoso' || (!terminal(p) && CF.sinCompletar(p))));
+  const ERR_RESUELTOS = { ok: false, error: 'hay rechazados/dudosos: los resuelve Leandro desde el panel' };
+
   CF.cargarCola = async (S, o) => {
     const { run, cola: previa, prog = {}, cfg = {} } = await leer(S, ['run', 'cola', 'prog', 'cfg']);
     if (CF.corriendo(run)) return { ok: false, error: 'Frená antes de cargar otra lista' };
@@ -177,8 +186,10 @@
       };
       set.cola = base;
       if (!previa || previa.origen !== 'cola' || previa.tanda !== c.tanda || o.reemplazar) {
+        if (sueltaResueltos(o, prog)) return ERR_RESUELTOS;
         p = {};
-        Object.assign(set, { prog: p, log: [], run: { estado: 'inactivo', msg: '' }, resumen: null, opciones: null });
+        // (H14) la pausa «sólo panel» sobrevive a cargar otra lista (si no, con la pestaña muerta el puente podía Empezar)
+        Object.assign(set, { prog: p, log: [], run: { estado: 'inactivo', msg: '', ...(run && run.soloPanel ? { soloPanel: run.soloPanel } : {}) }, resumen: null, opciones: null });
       }
     }
     if (!base || base.origen !== 'cola') return { ok: false, error: 'Cargá también la cola.json' };
@@ -217,6 +228,7 @@
       return { ok: false, error: 'Hay una cola de tanda (' + previa.tanda + ') cargada', pedirReemplazo: true };
     }
     const sigue = previa && previa.origen === 'pegado' && previa.items.some((i) => !terminal(prog[i.id]));
+    if (!sigue && sueltaResueltos(o, prog)) return ERR_RESUELTOS;
     const cola = sigue ? { ...previa, items: previa.items.slice() } : { origen: 'pegado', tanda: '', corrida: CF.sello(), cargada: CF.hora(), piezas: {}, items: [] };
     const base = lc.carpeta || `COLA-FLOW/${cola.corrida}`;
     const pref = tipo === 'ugc' ? 'ugc' : 'bf';
@@ -249,13 +261,15 @@
     }
     if (!ids.length) return { ok: false, error: 'Esos bloques ya estaban en la lista', duplicados };
     const set = { cola };
-    if (!sigue) Object.assign(set, { prog: {}, log: [], run: { estado: 'inactivo', msg: '' }, resumen: null, opciones: null, cfg: { ...((await leer(S, 'cfg')).cfg || {}), filtroPieza: '' } });
+    // (H14) igual que en cargarCola: la pausa «sólo panel» no se pierde al empezar una lista nueva
+    if (!sigue) Object.assign(set, { prog: {}, log: [], run: { estado: 'inactivo', msg: '', ...(run && run.soloPanel ? { soloPanel: run.soloPanel } : {}) }, resumen: null, opciones: null, cfg: { ...((await leer(S, 'cfg')).cfg || {}), filtroPieza: '' } });
     await S.set(set);
     return { ok: true, lista: sigue ? 'sumada' : 'nueva', corrida: cola.corrida, carpeta: base, nuevos: ids.length, ids, duplicados, invalidos: leido.invalidos, items: cola.items.length };
   };
 
   // «reintentar sólo estas filas»: deja pendientes esos ítems (la numeración __vK sigue). Si ya tenía la imagen
   // elegida (b-roll), reintenta desde el VIDEO salvo «todo».
+  // (H6) o.origen: un clip RECHAZADO por Flow (prog.rechazo) lo reintenta SÓLO Leandro, desde el panel; si no, va a `no`
   CF.reintentar = async (S, o) => {
     const { cola, prog = {} } = await leer(S, ['cola', 'prog']);
     if (!cola) return { ok: false, error: 'No hay lista' };
@@ -267,13 +281,14 @@
       const it = cola.items.find((i) => i.id === id);
       if (!it) { no.push(id + ' (no está)'); continue; }
       const p = prog[id] || {};
+      if (p.rechazo && o.origen !== 'panel') { no.push(id + ' (rechazado por Flow: lo reintenta Leandro desde el panel)'); continue; }
       const sc = CF.sinCompletar(p);
       if (sc) { no.push(id + ' (' + sc + ')'); continue; }
       const k0 = Math.max(p.k0 || 0, ...Object.values(p.bajados || {}).map((a) => +((/__v(\d+)/.exec(a) || [0, 0])[1])));
       const q = { k0 };
       if (!o.todo && it.tipo === 'video_broll' && p.elegida) Object.assign(q, { elegida: p.elegida, fase: 'elegida', t_inicio: p.t_inicio, t_img_enviada: p.t_img_enviada, t_img_listas: p.t_img_listas, t_elegida: p.t_elegida, puntos_imagen: p.puntos_imagen });
       // lo YA GENERADO y sin bajar se conserva (se baja o se elige, no se vuelve a generar), salvo «todo» o rechazo
-      if (!o.todo && p.g_vid && p.g_vid.completo && !p.g_vid.fallo && !p.vid_bajado && (p.elegida || it.tipo !== 'video_broll')) Object.assign(q, { g_vid: p.g_vid, fase: 'vid_lista', bajados: p.bajados, t_vid_enviada: p.t_vid_enviada, t_vid_listos: p.t_vid_listos, puntos_video: p.puntos_video, ...(p.elegida ? { elegida: p.elegida } : {}) });
+      if (!o.todo && p.g_vid && p.g_vid.completo && !p.g_vid.fallo && !p.vid_bajado && (p.elegida || it.tipo !== 'video_broll')) Object.assign(q, { g_vid: p.g_vid, fase: 'vid_lista', bajados: p.bajados, bajando: p.bajando, t_vid_enviada: p.t_vid_enviada, t_vid_listos: p.t_vid_listos, puntos_video: p.puntos_video, ...(p.elegida ? { elegida: p.elegida } : {}) });
       if (!o.todo && p.g_img && p.g_img.completo && !p.g_img.fallo && !p.elegida) Object.assign(q, { g_img: p.g_img, fase: 'img_lista', t_inicio: p.t_inicio, t_img_enviada: p.t_img_enviada, t_img_listas: p.t_img_listas, puntos_imagen: p.puntos_imagen });
       if (p.ref_aprendida) q.ref_aprendida = p.ref_aprendida;
       prog[id] = q;
@@ -284,10 +299,12 @@
   };
 
   // clic en una fila: pendiente ↔ saltear · espera/parado/error/hecho → pendiente de nuevo (K sigue: no pisa nada)
-  CF.alternar = async (S, id) => {
+  // (H6) origen: un clip RECHAZADO por Flow lo toca SÓLO Leandro, desde el panel
+  CF.alternar = async (S, id, origen) => {
     const { cola, prog = {} } = await leer(S, ['cola', 'prog']);
     if (!cola || !cola.items.some((i) => i.id === id)) return { ok: false, error: (id || '?') + ' no está en la lista' };
     const p = prog[id] || {};
+    if (p.rechazo && origen !== 'panel') return { ok: false, error: id + ': Flow lo rechazó; lo reintenta o saltea Leandro desde el panel (mirá Flow)' };
     const sc = CF.sinCompletar(p);
     if (sc === 'está generando') return { ok: false, error: 'Ese ítem está generando: esperá a que termine' };
     const k0 = Math.max(p.k0 || 0, ...Object.values(p.bajados || {}).map((a) => +((/__v(\d+)/.exec(a) || [0, 0])[1])));

@@ -12,7 +12,7 @@
     pendiente: 'pendiente', 'en curso': 'generando', espera: 'elegí', hecho: 'listo', error: 'error', parado: 'parado',
     'inválido': 'no sirve', saltear: 'saltear', salteado: 'salteado', 'en disco': 'en disco', dudoso: 'dudoso',
   };
-  const AYUDA_DUDOSO = 'Mirá Flow. Si no salió nada, tocá su fila (1 toque = saltear, 2 = reenviar). Si sus tarjetas llegan solas, las toma la extensión. Mientras tanto: si es una imagen, no salen imágenes ni videos; si es un video, no salen videos.';
+  const AYUDA_DUDOSO = 'Mirá Flow. Si no salió nada, tocá su fila (1 toque = saltear, 2 = reenviar). Si sus tarjetas llegan solas, las toma la extensión. Mientras tanto, un dudoso (de imagen o de video) frena todo envío nuevo: imágenes y videos.';
 
   function aviso(msg, malo) {
     const e = $('msg');

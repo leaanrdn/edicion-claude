@@ -35,6 +35,7 @@
   let levantadas = 0;         // cuántas pausas se levantaron (26-10 v2c: el bucle lo cuenta; mirar «pausa» entre dos vueltas perdía un Seguir rápido)
   let alarma = null;          // FRENO DE CUENTA {motivo, texto}: ni un clic ni una descarga más; sigue SÓLO Leandro (panel)
   let enEnvio = false;        // preparando un envío (antes del clic): una pausa lo deja para después, sin mandar nada
+  let listo = false;          // iniciar() terminó de revisar la corrida anterior: antes no se acepta Empezar/Seguir (26-10 v2d, H3)
   let ventana = [];           // los últimos envíos [{seq, id, rechazo}]: 3 rechazos en 5 → pausa (sigue sólo Leandro)
   let fallos = { clave: '', n: 0, que: '' };   // fallas de PÁGINA seguidas por el MISMO motivo: 2 → pausa sola
   let mano = null;
@@ -47,6 +48,7 @@
   let SEQ = 0;
   let SUBIDA_T = null;        // sello de la foto del sujeto subida en el panel (UGC IA), leída al arrancar
   const MEM = new Map();      // `${id}:${tipo}` → {anclas: [Element], snap: WeakSet} (sólo esta carga de la página)
+  const rechazadas = [];      // raíces de las tarjetas de error de un clip RECHAZADO: siguen siendo «nuestras» aunque se reenvíe (H6)
   const ELECCION = new Map(); // id → n pedido desde el panel / el puente
   const PEDIDOS = [];         // reintentar / alternar pedidos mientras corre (se aplican en serie)
   const insignias = [];
@@ -68,6 +70,13 @@
   const norm = CF.norm;
   const txt = (el) => String((el && (el.innerText != null ? el.innerText : el.textContent)) || '').replace(/\s+/g, ' ').trim();
   const qsa = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+  // (lente cuenta) shadow roots ABIERTOS: el toast de un web component no se ve con querySelectorAll/TreeWalker del documento
+  function sombras() {
+    const out = [];
+    const mirar = (raiz) => { for (const e of raiz.querySelectorAll('*')) if (e.shadowRoot && out.length < 40) { out.push(e.shadowRoot); mirar(e.shadowRoot); } };
+    mirar(document);
+    return out;
+  }
   const rx = (s, f) => new RegExp(s, f || '');
   const corto = (s) => String(s || '').split('/').pop();
   const hora = () => CF.hora();
@@ -141,7 +150,11 @@
   async function gate() {
     if (alarma) throw new Stop(alarma.motivo);
     if (parar) throw new Stop(parar);
-    if (urlInicio && location.href.split(/[?#]/)[0] !== urlInicio) throw new Stop('Cambió la página de Flow: frené');
+    if (urlInicio && location.href.split(/[?#]/)[0] !== urlInicio) {
+      // 26-10 v2d (H3): un cambio de página no lo levanta el puente: queda SÓLO PANEL (Empezar/Seguir del puente se rechazan)
+      await setRun({ soloPanel: 'Cambió la página de Flow: mirá y seguí desde el panel' });
+      throw new Stop('Cambió la página de Flow: frené');
+    }
     if (pausa && enEnvio) throw new Aplazar('pausa');
     return 0;
   }
@@ -181,7 +194,15 @@
   const SEN_CUENTA_PAGINA = () => listaAv('cuenta_pagina', X.senales_desafio);
   const SEN_FALLO = () => listaAv('fallo', X.senales_error);
   const conocida = (t, lista) => lista.find((s) => t.includes(s)) || null;
-  function nuestrasRaices() { const out = []; for (const m of MEM.values()) for (const A of m.anclas) if (A.isConnected) out.push(A); return out; }
+  // (lente cuenta) raíces de cuenta/cuota/sesión en un aviso NUEVO que no es un contador ni un límite del prompt
+  // (un contador —«Créditos: 120», «120 créditos»— cambia en cada generación: no es un aviso)
+  const sospechaCuenta = (t) => !!conocida(t, listaAv('cuenta_sospecha')) && !conocida(t, listaAv('cuenta_benigno')) && !/:\s*\d/.test(t) && !/^\D{0,24}\d[\d.,]*\s*\D{0,14}$/.test(t);
+  function nuestrasRaices() {
+    const out = [];
+    for (const m of MEM.values()) for (const A of m.anclas) if (A.isConnected) out.push(A);
+    for (const R of rechazadas) if (R.isConnected) out.push(R);   // (H6) las de error de un rechazo, aunque su ítem se reenvíe y suelte sus anclas
+    return out;
+  }
   const editores = () => (SEL ? qsa(SEL.sel.prompt.css) : []);
   const deNosotros = (el, eds) => !!el.closest('[data-cola-flow]') || eds.some((ed) => ed.contains(el));
   const seVe = (el) => { const r = el.getBoundingClientRect(); return r.width > 4 && r.height > 4 && vis(el); };   // un «visually-hidden» de 1 px no
@@ -199,7 +220,7 @@
     const css = AV().donde_css || '[role=alert],[role=alertdialog],[role=dialog],[role=status],[aria-live=assertive],[aria-live=polite]';
     const eds = editores();
     const out = [];
-    for (const e of qsa(css)) {
+    for (const e of qsa(css).concat(...sombras().map((r) => qsa(css, r)))) {
       if (conComposer ? deNosotros(e, eds) : e.closest('[data-cola-flow]') || enComposer(e)) continue;
       // un panel de controles (ajustes, menús, la lista de recursos) no es un aviso
       if (e.querySelector('[role=radio],[role=menuitem],[role=option]') || e.closest('[role=menu],[role=listbox]')) continue;
@@ -218,15 +239,17 @@
     const partes = [];
     const nodos = [];
     let len = 0;
-    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    for (let n = w.nextNode(); n; n = w.nextNode()) {
-      const el = n.parentElement;
-      if (!el || !n.nodeValue.trim() || deNosotros(el, eds)) continue;
-      const s = norm(n.nodeValue);
-      if (!s) continue;
-      nodos.push({ el, ini: len });
-      partes.push(s);
-      len += s.length + 1;
+    for (const raiz of [document.body, ...sombras()]) {   // (lente cuenta) también el texto dentro de shadow roots abiertos
+      const w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT);
+      for (let n = w.nextNode(); n; n = w.nextNode()) {
+        const el = n.parentElement;
+        if (!el || !n.nodeValue.trim() || deNosotros(el, eds)) continue;
+        const s = norm(n.nodeValue);
+        if (!s) continue;
+        nodos.push({ el, ini: len });
+        partes.push(s);
+        len += s.length + 1;
+      }
     }
     let t = partes.join(' ');
     for (const it of ITEMS) for (const p of [it.prompt_imagen, it.prompt_video]) { const np = p && norm(p); if (np) t = t.split(np).join(' '.repeat(np.length)); }
@@ -322,8 +345,10 @@
         if (avisosVistos.size < 60) log('· aviso de Flow: «' + a.crudo.slice(0, 200) + '»');   // TEXTUAL: así se aprenden
         // 26-10 v2c: un error DESCONOCIDO igual frena (pausa suave): suena a error (error_debil) o es una ventana MODAL
         const s = conocida(a.t, SEN_FALLO()) || conocida(a.t, listaAv('error_debil'))
-          || (a.el.closest('[role=alertdialog],[aria-modal=true]') ? 'ventana de Flow' : null);
-        if (s && !errorVisto) errorVisto = { s, texto: a.crudo.slice(0, 200) };
+          || (a.el.closest('[role=alertdialog],[aria-modal=true]') ? 'ventana de Flow' : null)
+          || (sospechaCuenta(a.t) ? 'aviso que suena a cuenta' : null);   // (lente cuenta) palabras de cuenta que ninguna lista sabe: pausa SÓLO PANEL
+        // (si en el mismo vistazo hay uno de la lista y uno desconocido, queda el DESCONOCIDO: es el que sólo levanta el panel, H4)
+        if (s && (!errorVisto || (SEN_FALLO().includes(errorVisto.s) && !SEN_FALLO().includes(s)))) errorVisto = { s, texto: a.crudo.slice(0, 200) };
       }
     } catch (e) { /* el vigía nunca rompe nada */ }
   }
@@ -332,7 +357,8 @@
     vigiaProg = setTimeout(mirarAhora, Math.max(120, 400 - (Date.now() - vigiaT)));
   });
   function hayDesafio() {
-    return qsa(X.recaptcha_css || "iframe[src*='recaptcha'][src*='bframe']").some((f) => {
+    // reCAPTCHA + (26-10 v2c H9) iframes de Cuentas de Google / «/sorry/» a la vista: la misma prueba para todos
+    return qsa([X.recaptcha_css || "iframe[src*='recaptcha'][src*='bframe']", V.iframe_cuenta_css].filter(Boolean).join(', ')).some((f) => {
       if (!vis(f) || !enPantalla(f)) return false;
       if (X.recaptcha_ignorar_css && f.closest(X.recaptcha_ignorar_css)) return false;
       const r = f.getBoundingClientRect();
@@ -348,12 +374,15 @@
     const en = errorNuevo(propias);
     if (en) {
       log('⚠ ERROR NUEVO de Flow (fuera de una tarjeta nuestra): «' + en.texto + '»');
-      pausarSuave('Flow dice «' + en.texto + '» fuera de una tarjeta nuestra: no mando nada nuevo (mirá Flow y tocá Seguir)', 'error');
+      // 26-10 v2d (H4): un error de la lista sigue siendo pausa suave (el puente puede Seguir); uno DESCONOCIDO (suena a error o es una ventana modal) → sólo panel
+      pausarSuave('Flow dice «' + en.texto + '» fuera de una tarjeta nuestra: no mando nada nuevo (mirá Flow y tocá Seguir)', 'error', !SEN_FALLO().includes(en.s));
       if (enEnvio) throw new Aplazar('error nuevo');
     }
   }
   // PAUSA SUAVE automática (con aviso). soloPanel: el «Seguir» del puente se rechaza; sólo Leandro, desde el panel.
+  // Sin soloPanel (undefined): 'error' (aviso desconocido o tarjeta rara, H4) = sólo panel; las demás pausas, no.
   function pausarSuave(motivo, clave, soloPanel) {
+    if (soloPanel === undefined) soloPanel = clave === 'error';
     if (pausa && pausa.motivo === motivo && (!soloPanel || pausa.soloPanel)) return;
     pausa = { auto: true, motivo, soloPanel: !!(soloPanel || (pausa && pausa.soloPanel)) };
     setRun({ estado: 'pausa', msg: motivo, ...(soloPanel ? { soloPanel: motivo } : {}) });
@@ -428,6 +457,10 @@
         throw e;
       }
       const r = await bg({ type: 'clic', x: x * escala, y: y * escala });
+      if (r.freno) {   // (lente cuenta) el SW miró la página justo antes de apretar y había un aviso de cuenta: el clic NO salió
+        if (o && o.desmarcar) await o.desmarcar();
+        cuentaYa();
+      }
       if (!r.ok) throw new Error('Clic real: ' + r.error);
       await raw(250);
       return;
@@ -435,6 +468,9 @@
     throw new Error('No pude hacer clic real en ' + que);
   }
   function escape() {
+    if (alarma) return;   // 26-10 (revisor H7): con el freno de cuenta puesto ni una tecla: un Escape cierra el diálogo de cuenta de Flow
+    const sc = señalCuenta();   // aviso ya a la vista pero el vigía todavía sin alarma (120-400 ms): se frena acá, sin throw (se llama desde finally)
+    if (sc) { dispararCuenta(sc); return; }
     const t = document.activeElement || document.body;
     for (const type of ['keydown', 'keyup']) {
       t.dispatchEvent(new KeyboardEvent(type, { key: 'Escape', code: 'Escape', keyCode: 27, bubbles: true, cancelable: true }));
@@ -723,8 +759,12 @@
     }
     if (!ref.titulo) return null;
     const t = norm(ref.titulo);
-    let m = ops.filter((o) => norm(txt(o) + ' ' + (o.getAttribute('aria-label') || '') + ' ' +
-      qsa('img[alt]', o).map((i) => i.getAttribute('alt')).join(' ')).includes(t));
+    const cat = (o) => norm(txt(o) + ' ' + (o.getAttribute('aria-label') || '') + ' ' + qsa('img[alt]', o).map((i) => i.getAttribute('alt')).join(' '));
+    let m = ops.filter((o) => cat(o).includes(t));
+    if (m.length > 1) {   // (lente nombres) «sujeto» también calza con «sujeto2»: el nombre ENTERO gana antes que el ❤
+      const ex = m.filter((o) => (' ' + cat(o) + ' ').includes(' ' + t + ' '));
+      if (ex.length) m = ex;
+    }
     if (m.length > 1) {
       const f = m.filter((o) => /(^| )favorite( |$)/.test(norm(txt(o))));
       if (f.length) m = f;
@@ -736,6 +776,7 @@
     return !!b && !b.querySelector('img');
   };
   async function escribirEn(el, texto) {
+    cuentaYa();   // 26-10 (revisor H7): con un aviso de cuenta (puesto o recién aparecido) no se escribe nada
     el.focus();
     if (el.select) el.select(); else document.execCommand('selectAll', false, null);
     document.execCommand('insertText', false, texto);
@@ -822,6 +863,7 @@
   const cajaPrompt = () => qsa(SEL.sel.prompt.css).find(vis);
   async function escribirPrompt(texto) {
     const ed = await esperar(cajaPrompt, T.timeout_selector_s || 15, 'la caja del prompt');
+    cuentaYa();   // (H7) ídem: ni texto con el freno de cuenta
     ed.focus();
     document.execCommand('selectAll', false, null);
     document.execCommand('insertText', false, texto);
@@ -980,6 +1022,12 @@
           if (pausa) throw new Aplazar('pausa');
           const d3 = esp ? difRapida(esp) : [];
           if (d3.length) throw new Repreparar(d3.join(', '));
+          // 26-10 v2d (H17): el costo se relee en el ÚLTIMO vistazo (la lectura de arriba es de antes de verificar()); sin lectura no frena
+          const cobra = costos().filter((x) => x !== 0);
+          if (cobra.length) {
+            const n = Math.max(...cobra);
+            throw new Stop(dispararCuenta({ motivo: 'esta generación cuesta ' + n + ' puntos', texto: n + ' puntos' }, item.id).motivo);
+          }
         },
         desmarcar: async () => { g.clic = null; g.clicMs = null; await setProg(item.id, { [campo]: g }); },
       });
@@ -1019,10 +1067,15 @@
     const redibujadas = Math.max(0, seFueron - nuevosFin);
     const vc = V.vueltas_confirmar || 3;
     const r = { nuevos, redibujadas };
-    if (!redibujadas && nuevos.length === g.n && st.estable >= 1) return { ...r, lista: nuevos, como: 'identidad' };
-    if (nuevos.length >= g.n && (nuevos.length > g.n || redibujadas) && st.estable >= vc) {
+    // (lente nombres) otro envío llegó PARCIAL (le falta un marcador que puede aparecer ahora): si las nuevas de ÉSTE fueron creciendo
+    // hasta las que pidió (2 → 3), la de más puede ser de aquél → no se toma por identidad (prompt o ambiguo: nunca adivina)
+    if (nuevos.length && st.primero == null) st.primero = nuevos.length;
+    const reserva = st.primero < g.n && gruposActivos().some((a) => a.item.id !== item.id && a.g.atrib === 'identidad-parcial' && !a.g.completo && (a.g.nAnclas || 0) < a.g.n);
+    if (!redibujadas && !reserva && nuevos.length === g.n && st.estable >= 1) return { ...r, lista: nuevos, como: 'identidad' };
+    if (nuevos.length >= g.n && (nuevos.length > g.n || redibujadas || reserva) && st.estable >= vc) {
       const pp = nuevos.filter((t) => dueñoPorPrompt(t.root, [{ id: item.id, prompt: promptDe(item, g.tipo) }, ...otrosPrompts(item.id)]) === item.id);
       if (pp.length === g.n) return { ...r, lista: pp, como: 'prompt' };
+      if (reserva && !redibujadas) return { ...r, ambiguo: 'Mientras llegaban las de ' + item.id + ', a otro envío que llegó parcial le faltaba un marcador: no sé cuáles son suyas' };
       return { ...r, ambiguo: redibujadas ? 'Mientras llegaban las de ' + item.id + ', Flow volvió a dibujar ' + redibujadas + ' tarjeta(s) en curso de otro envío: no sé cuáles son suyas'
         : 'Tras enviar ' + item.id + ' aparecieron ' + nuevos.length + ' tarjetas nuevas y pedí ' + g.n };
     }
@@ -1105,13 +1158,13 @@
           continue;
         }
       }
-      // 26-10 v2c (coordinador): un dudoso BLOQUEA su tipo (v2d/H2: una IMAGEN dudosa, también los videos) hasta que Leandro lo resuelve en el panel o sus tarjetas
+      // 26-10 v2c (coordinador): un dudoso BLOQUEA todo envío nuevo (v2d/H2: de imagen o de video) hasta que Leandro lo resuelve en el panel o sus tarjetas
       // llegan y se identifican sin ambigüedad. NUNCA se desbloquea por tiempo: al vencer timeout_*_s sólo AVISA
       if (!a.g.avisado && Date.now() - (a.g.clicMs || 0) > limiteDe(a.g.tipo)) {
         a.g.avisado = hora();
         await setProg(a.item.id, { [a.campo]: a.g });
         const min = Math.round((Date.now() - (a.g.clicMs || 0)) / 60000);
-        const tipos = a.g.tipo === 'imagen' ? 'imágenes ni videos nuevos' : 'videos nuevos';   // imagen dudosa: frena los dos (H2)
+        const tipos = 'imágenes ni videos nuevos';   // un dudoso (de imagen o de video) frena los dos (H2)
         await log('⚠ ' + a.item.id + ': dudoso hace ' + min + ' min (no aparecieron sus tarjetas): no mando ' + tipos + ' hasta que lo resuelvas en el panel');
         avisar('dudoso', 'Cola Flow: ' + CF.etiqueta(a.item) + ' dudoso hace ' + min + ' min', 'Resolvelo en el panel: mirá Flow; si no salió nada, tocá la fila (1 toque = saltear, 2 = reenviar). Mientras, no mando ' + tipos + '.');
       }
@@ -1259,6 +1312,11 @@
     a.g.completo = true;
     a.g.fallo = texto;
     a.g.t_listo = hora();
+    // (H6) sus tarjetas de error siguen siendo NUESTRAS: si Leandro lo reintenta desde el panel, enviar() suelta las anclas
+    // y esas tarjetas viejas saltarían como «error nuevo» de la página (pausa falsa)
+    for (let i = rechazadas.length - 1; i >= 0; i--) if (!rechazadas[i].isConnected) rechazadas.splice(i, 1);
+    const eran = (a.m.anclas || []).concat((a.ligadas || []).filter((t) => t.clase === 'error').map((t) => t.root));
+    for (const R of eran) if (R.isConnected && !rechazadas.includes(R)) rechazadas.push(R);
     await setProg(a.item.id, { [a.campo]: a.g, estado: 'error', rechazo: true, error: 'Flow lo rechazó: «' + texto + '»', fase: a.g.tipo === 'imagen' ? 'img_rechazada' : 'vid_rechazado' });
     await log('✗ RECHAZO de Flow · ' + a.item.id + ': «' + texto + '» (no lo reenvío)');
     await resolverVentana(a.item, a.g, true);
@@ -1335,10 +1393,35 @@
   }
 
   // ------------------------------------------------------------------ BAJAR con el id — v1
+  // 26-10 (verificador H1): el SW reparte los nombres por FIFO (la 1.ª entrada sin descarga). Si quedó un nombre CONSERVADO
+  // de otro ítem sin dlId (su descarga todavía no arrancó, o nunca arranca), la descarga de ESTE se lo llevaría: archivos
+  // cruzados. Nunca hay dos pendientes a la vez: uno joven se espera a que Chrome lo tome (tope 60 s), uno de > 60 s se olvida.
+  // (lente nombres) antes se olvidaba a los 20 s: Chrome lo tomaba después (28 s) y se llevaba el nombre de la descarga siguiente.
+  async function despejarPendientes(nombre) {
+    const t0 = Date.now();
+    for (;;) {
+      await gate();
+      const otros = (((await S.get(['nombres'])).nombres) || []).filter((n) => n.name !== nombre && n.dlId == null);
+      if (!otros.length) return;
+      const viejo = Date.now() - t0 > 60e3;
+      let quedan = false;
+      for (const n of otros) {
+        if (viejo || Date.now() - n.t > 60e3) { await bg({ type: 'olvidar', name: n.name }); await raw(3000); }   // (unos segundos de aire tras olvidar: si Chrome lo toma justo ahora, que no sea con el nombre siguiente)
+        else quedan = true;
+      }
+      await raw(quedan ? 500 : 100);   // (si se olvidó alguno, se vuelve a mirar)
+    }
+  }
   async function bajar(o, nombre, esImagen, anotar) {
+    await despejarPendientes(nombre);
     const r0 = await bg({ type: 'nombre', name: nombre, tipo: esImagen ? 'imagen' : 'video' });
     if (!r0.ok) throw new Error('No pude preparar el nombre: ' + r0.error);
     const estado = async () => ((await leer('bajadas')) || {})[nombre];
+    // 26-10 (revisor H1): con la calidad ya pulsada la descarga está PEDIDA y Chrome la baja aunque frenemos (cuenta,
+    // Frenar, otra página). Si el freno (Corte) llega ahí, el nombre se CONSERVA en el SW (bajarUna adopta el archivo al
+    // seguir); olvidarlo dejaba el archivo sin nombre de la cola y la misma tarjeta se bajaba otra vez.
+    let pedida = false;   // pedida y todavía sin anotar
+    let guardar = false;
     try {
       const mb = await botonMenu(o);
       if (!mb) throw new Error('La tarjeta no tiene «Más opciones»');
@@ -1351,16 +1434,25 @@
         return qsa(X.menu_items_css || '[role=menuitem]').find((e) => vis(e) && rq.test(norm(txt(e))) && !/punto/.test(norm(txt(e))));
       }, T.timeout_selector_s || 15, 'la calidad de descarga');
       if (q !== 'directa') pulsar(q);
+      pedida = true;
       const fin = await esperar(async () => { const b = await estado(); return b && b.estado === 'listo' ? b : null; },
         X.timeout_descarga_s || 120, 'la descarga (¿Chrome pregunta dónde guardar?)', 500);
       if (!fin.ok) throw new Error('La descarga de ' + corto(nombre) + ' falló: ' + fin.error);
       if (anotar) await anotar(fin.archivo);   // anotado ANTES de olvidar el nombre (una recarga en el medio no la duplica)
+      pedida = false;
       await log('Bajado ' + corto(fin.archivo));
       await dormir(azar(T.pausa_entre_descargas_s) * 1000);
       return fin.archivo;
+    } catch (e) {
+      if (pedida && e instanceof Corte) guardar = true;
+      else if (pedida) {   // (lente nombres) se rindió por tiempo con la descarga YA tomada por Chrome (dlId): el archivo llega solo → el nombre se CONSERVA (bajarUna lo adopta al reintentar)
+        const n = ((await blando(S.get(['nombres']), {})).nombres || []).find((x) => x.name === nombre);
+        if (n && n.dlId != null) guardar = true;
+      }
+      throw e;
     } finally {
-      if (qsa(X.menu_items_css || '[role=menuitem]').some(vis)) escape();
-      await bg({ type: 'olvidar', name: nombre });
+      if (qsa(X.menu_items_css || '[role=menuitem]').some(vis)) escape();   // (con el freno de cuenta, escape() no hace nada)
+      if (!guardar) await bg({ type: 'olvidar', name: nombre });
     }
   }
   // 26-10 v2c: una RECARGA (o la pestaña muerta) en plena bajada dejaba el archivo en disco sin anotar y la instancia
@@ -1370,8 +1462,17 @@
   async function bajarUna(item, k0, o, ext, esImagen, anotar) {
     const pend = k0 !== 'x' && ((await prog(item.id)).bajando || {})[k0];
     if (pend) {
-      const b = await esperar(async () => { const x = ((await leer('bajadas')) || {})[pend]; return !x ? 'no' : x.estado === 'listo' ? x : null; },
-        X.timeout_descarga_s || 120, 'la descarga de ' + corto(pend) + ' (empezada antes de recargar)', 500);
+      // lo que el SW sabe de ese nombre: bajada en curso / lista, o entrada PENDIENTE (Chrome todavía no empezó: pasa con un
+      // freno justo tras pulsar la calidad, 26-10 H1) · nada = 'no' · un pendiente de > 60 s no arrancó: se olvida y se baja de nuevo
+      const b = await esperar(async () => {
+        const v = await S.get(['bajadas', 'nombres']);
+        const x = (v.bajadas || {})[pend];
+        if (x) return x.estado === 'listo' ? x : null;
+        const n = (v.nombres || []).find((e) => e.name === pend);
+        if (!n) return 'no';
+        if (n.dlId == null && Date.now() - n.t > 60e3) { await bg({ type: 'olvidar', name: pend }); return 'no'; }
+        return null;
+      }, X.timeout_descarga_s || 120, 'la descarga de ' + corto(pend) + ' (empezada antes de recargar)', 500);
       if (b !== 'no' && b.ok) {
         await anotar(b.archivo);
         await bg({ type: 'olvidar', name: pend });
@@ -1398,6 +1499,7 @@
   });
   const modelosDe = (it) => ({ imagen: it.modelo_imagen || CFG.modeloImagen || X.modelo_imagen, video: CFG.modeloVideo || X.modelo_video });
   async function manifiestoItem(item, d) {   // cola de tanda: el mismo contrato de la v1 (registrar_bajadas.py)
+    if (alarma) return;   // (lente cuenta) ídem manifiestosCorrida
     const p = await prog(item.id);
     const m = {
       id: item.id, tipo: item.tipo, pieza: item.pieza, carpeta: item.carpeta, tanda: COLA.tanda, destino: item.destino,
@@ -1414,7 +1516,7 @@
   }
   let ultimoManifiesto = 0;
   async function manifiestosCorrida(forzar) {   // lista pegada: UNO por carpeta, con el prompt COMPLETO de cada archivo
-    if (!COLA || (!forzar && Date.now() - ultimoManifiesto < 60e3)) return;
+    if (!COLA || alarma || (!forzar && Date.now() - ultimoManifiesto < 60e3)) return;   // (lente cuenta) con el freno de cuenta puesto, ni una descarga: el manifiesto baja cuando Leandro sigue
     ultimoManifiesto = Date.now();
     const P = (await leer('prog')) || {};
     const resumen = (await leer('resumen')) || null;
@@ -1560,6 +1662,7 @@
     const ed = cajaPrompt();
     if (!b || !ed) { s.sinBoton = true; return; }
     const enCursoAntes = tiles().filter((t) => t.clase === 'curso').length;
+    cuentaYa();   // (H7) ídem: con el freno de cuenta no se toca la caja del prompt
     // la caja se VACÍA antes: si no, la 2.ª tarjeta del mismo envío trae el mismo prompt y «no cambia nada»
     ed.focus();
     document.execCommand('selectAll', false, null);
@@ -1587,9 +1690,12 @@
     if (!up || !up.data) throw new Salteo('UGC: no hay imagen subida en el panel');
     const pr = await prog('_subida');
     if (pr.ref && pr.t === up.t) return pr.ref;
+    // (26-10 v2c H12, repar.) la foto YA se soltó y una pausa/freno cortó la espera: al seguir NO se vuelve a soltar,
+    // se espera la tarjeta nueva contra las keys guardadas antes del drop
+    const ya = !!(pr.subiendo && pr.t === up.t);
     const ts = tiles();
-    const snap = new WeakSet(ts.map((t) => t.root));
-    const keys = new Set(ts.map((t) => t.key).filter(Boolean));
+    const snap = new WeakSet(ya ? [] : ts.map((t) => t.root));
+    const keys = new Set(ya ? pr.keys || [] : ts.map((t) => t.key).filter(Boolean));
     const [cab, b64] = up.data.split(',');
     const bin = atob(b64);
     const bytes = new Uint8Array(bin.length);
@@ -1598,22 +1704,30 @@
     const dt = new DataTransfer();
     dt.items.add(file);
     const dest = document.elementFromPoint(innerWidth / 2, innerHeight / 2) || document.body;
-    for (const type of ['dragenter', 'dragover', 'drop']) dest.dispatchEvent(new DragEvent(type, { bubbles: true, cancelable: true, dataTransfer: dt }));
-    await log('Subiendo ' + up.nombre + ' (aparece a los ~10 s)…');
+    if (!ya) {
+      await gate();   // (26-10 v2c H12) pausa / freno / cambio de página ANTES de soltar la foto…
+      await setProg('_subida', { subiendo: true, ref: null, t: up.t, keys: [...keys] });   // marca: ya se soltó
+      try { cuentaYa(); } catch (e) { await setProg('_subida', { subiendo: false }); throw e; }   // …y la cuenta mirada SINCRÓNICO justo antes del drop (como cada clic)
+      for (const type of ['dragenter', 'dragover', 'drop']) dest.dispatchEvent(new DragEvent(type, { bubbles: true, cancelable: true, dataTransfer: dt }));
+      await log('Subiendo ' + up.nombre + ' (aparece a los ~10 s)…');
+    } else await log('Subiendo ' + up.nombre + ': ya estaba soltada, espero la tarjeta…');
     // plan() sólo sube con NINGUNA imagen nuestra en vuelo; igual se descartan las tarjetas de otros envíos
     const ajena = (x) => [...MEM.values()].some((m) => m.anclas.some((A) => A.isConnected && ligado(A, x.root)));
     const conocidas = new Set(ITEMS.flatMap((it) => ['g_img', 'g_vid'].flatMap((c) => ((PROG[it.id] || {})[c] || {}).keys || [])));
     const base = norm(up.nombre.replace(/\.[^.]+$/, ''));
     const t = await esperar(() => {
-      const c = tiles().filter((x) => x.clase === 'imagen' && !keys.has(x.key) && !snap.has(x.root) && !conocidas.has(x.key) && !ajena(x));
+      const c = tiles().filter((x) => x.clase === 'imagen' && (!ya || x.key) && !keys.has(x.key) && !snap.has(x.root) && !conocidas.has(x.key) && !ajena(x));
       if (!c.length) return null;
       const porNombre = c.filter((x) => norm(tituloTarjeta(x.tile) + ' ' + (x.el.getAttribute('alt') || '')).includes(base));
       if (porNombre.length === 1) return porNombre[0];
       if (c.length === 1) return c[0];
       throw new Stop('Tras subir ' + up.nombre + ' aparecieron ' + c.length + ' imágenes nuevas: no sé cuál es la tuya (ponela a mano)');
-    }, 90, 'la imagen subida en el proyecto', 1000);
+    }, 90, 'la imagen subida en el proyecto', 1000).catch(async (e) => {
+      if (!(e instanceof Corte)) await setProg('_subida', { subiendo: false });   // nunca apareció: el próximo intento la suelta de nuevo
+      throw e;
+    });
     const ref = { key: t.key, srcH: t.srcH, titulo: tituloTarjeta(t.tile) || up.nombre.replace(/\.[^.]+$/, '') };
-    await setProg('_subida', { ref, t: up.t });
+    await setProg('_subida', { ref, t: up.t, subiendo: false });
     await log('· imagen del sujeto subida (' + ref.titulo + ')');
     return ref;
   }
@@ -1646,10 +1760,12 @@
     const vuelo = enVuelo();
     const K = Math.max(1, Math.min(3, CFG.aLaVez || V.a_la_vez || 3));
     if (vuelo.length >= K) return null;
-    // (hallazgo 3) un envío de ese tipo con el clic hecho y sin llegada (dudoso) BLOQUEA el tipo: sus tarjetas pueden
+    // (hallazgo 3) un envío con el clic hecho y sin llegada (dudoso) BLOQUEA todo envío nuevo: sus tarjetas pueden
     // llegar tarde y otro envío se las quedaría. Se libera si llegan o si Leandro lo resuelve en el panel.
-    const sinLlegada = (tipo) => gruposActivos().some((a) => a.g.tipo === tipo && a.g.clic && !a.g.llegada);
-    const libre = (tipo) => !sinLlegada(tipo) && (!grillaInestable || !vuelo.some((a) => a.g.tipo === tipo));
+    // (revisor H2, v2d) de CUALQUIER tipo: los marcadores «NN %» no dicen su tipo (un video dudoso y una imagen derivada
+    // mandada después se cruzaban las tarjetas). Los envíos van en serie: bloqueado el plan, el cruce es imposible.
+    const hayDudoso = gruposActivos().some((a) => a.g.clic && !a.g.llegada);
+    const libre = (tipo) => !hayDudoso && (!grillaInestable || !vuelo.some((a) => a.g.tipo === tipo));
     const corre = (p) => !CF.SALTEAR.includes(p.estado) && !parado(p) && !p.ambiguo;
     const invalido = (it, dep) => ({ que: 'invalido', item: it, fn: async () => { throw new Salteo(dep); } });
     // ORDEN (Leandro 26-10, v2d): PRIMERO las imágenes de TODOS los ítems (b-roll + el IMG del que dependen los a-roll),
@@ -1663,7 +1779,7 @@
       const dep = dependencia(it);
       if (dep === false) continue;   // espera la elección de su madre: eso no frena los videos
       if (typeof dep === 'string') return invalido(it, dep);
-      if (sinLlegada('imagen')) break;   // una imagen DUDOSA frena las imágenes (y los videos: abajo)
+      if (hayDudoso) break;   // un DUDOSO (de imagen o de video) frena las imágenes y los videos (abajo)
       faltaImagen = true;
       if (libre('imagen')) return { que: 'imagen', item: it, fn: () => enviarImagen(it) };
       break;
@@ -1671,8 +1787,8 @@
     // 3b) videos: recién sin imágenes por mandar, generándose NI DUDOSAS (lista, rechazada o con error = terminada).
     // (revisor H2, coordinador 26-10) una imagen dudosa se podía quedar con las tarjetas de un video enviado después
     // (los marcadores «NN %» no dicen su tipo): los videos esperan a que Leandro la resuelva en su fila o a que sus
-    // tarjetas lleguen y se identifiquen sin ambigüedad
-    if (faltaImagen || sinLlegada('imagen') || vuelo.some((a) => a.g.tipo === 'imagen' && !parado(a.p)) || !libre('video')) return null;
+    // tarjetas lleguen y se identifiquen sin ambigüedad (y un video dudoso frena igual, v2d)
+    if (faltaImagen || hayDudoso || vuelo.some((a) => a.g.tipo === 'imagen' && !parado(a.p)) || !libre('video')) return null;
     // en ORDEN DE COLA; lo que espera una elección no frena a los demás (al elegirla, su video entra a la cola)
     const subidaHecha = !!(PROG._subida && PROG._subida.ref && PROG._subida.t === SUBIDA_T);
     for (const it of ITEMS) {
@@ -1700,6 +1816,7 @@
       const p = PROG[it.id] || {};
       for (const campo of ['g_img', 'g_vid']) if (p[campo]) SEQ = Math.max(SEQ, p[campo].seq || 0);
     }
+    for (const x of ventana) SEQ = Math.max(SEQ, x.seq || 0);   // (revisor H16) un ítem reintentado ya no tiene su seq en prog: no repetir el de la ventana
   }
   async function aplicarPedidos() {
     while (PEDIDOS.length) {
@@ -1782,12 +1899,18 @@
           const g = p[campo];
           if (g && g.clic && !g.llegada && !CF.SALTEAR.includes(p.estado) && p.estado !== 'dudoso') {
             await setProg(it.id, { estado: 'dudoso', error: 'su envío salió y no se vio llegar (¿se recargó la pestaña?): no lo reenvío' });
+          } else if (g && !g.clic && !g.llegada && !g.completo && p.estado === 'en curso' && !p.ambiguo) {
+            // (revisor H13) recarga ENTRE «g sin clic» y el clic: no salió nada → vuelve a la cola (si no, queda «en curso» y la lista termina sin él)
+            await setProg(it.id, { [campo]: null, estado: 'pendiente', fase: campo === 'g_vid' && p.elegida ? 'elegida' : null });
+            await log('· ' + it.id + ': se cortó antes del clic (no salió nada): vuelve a la cola');
           }
         }
       }
       await refrescar();
       await reanudarRelojes(true);   // lo que vuela: ventana de tiempo nueva (no lo estuvimos mirando)
-      vigia.observe(document.body, { childList: true, subtree: true, characterData: true });
+      // (revisor H10) también ATRIBUTOS, TODOS (sin lista: un aviso puede mostrarse con hidden, class, style, data-state, aria-…): el
+      // debounce de 400 ms deja mirarAhora en ≤ 2,5 por segundo; si en Flow real molesta el CPU, subir ese debounce (no recortar atributos)
+      vigia.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true });
       await setRun({ msg: '' });
       await log('Empieza · ' + (COLA.origen === 'cola' ? COLA.tanda : COLA.corrida) + (CFG.filtroPieza ? ' · ' + CFG.filtroPieza : '') + ' · a la vez ' + CFG.aLaVez);
       let errObs = 0;
@@ -1867,7 +1990,7 @@
         if (pausa) { await dormir(1000 * Math.max(1, Math.min(5, T.poll_s || 5))); continue; }
         if (dudosos.length && !vuelo.length) {   // un dudoso frena más que una elección: va primero (lo resuelve Leandro)
           const img = dudosos.some((a) => a.g.tipo === 'imagen');   // imagen dudosa: tampoco salen videos (H2)
-          const msg = 'Dudoso: ' + dudosos.map((a) => CF.etiqueta(a.item)).join(', ') + (img ? ' — resolvelo para seguir con los videos' : ' — no mando videos nuevos hasta que lo resuelvas')
+          const msg = 'Dudoso: ' + dudosos.map((a) => CF.etiqueta(a.item)).join(', ') + (img ? ' — resolvelo para seguir con los videos' : ' — no mando envíos nuevos hasta que lo resuelvas')
             + ' (mirá Flow; si no salió nada, tocá su fila en el panel)';
           if (ultimoEstado !== msg) {
             ultimoEstado = msg;
@@ -1936,6 +2059,7 @@
   }
   // un freno que levanta SÓLO Leandro (freno de cuenta, o una pausa por rechazos): el Seguir del puente se rechaza
   async function trabaSoloPanel() {
+    if (alarma) return alarma.motivo;   // H15: el freno en memoria vale aunque el storage no lo tenga (el S.set de dispararCuenta no se espera)
     const { frenoCuenta, run = {} } = await S.get(['frenoCuenta', 'run']);
     if (frenoCuenta) return frenoCuenta.motivo + (frenoCuenta.texto ? ' — «' + String(frenoCuenta.texto).slice(0, 120) + '»' : '');
     if (run.soloPanel) return run.soloPanel;
@@ -1944,25 +2068,43 @@
   }
   const enCola = (fn) => new Promise((res) => PEDIDOS.push({ fn, res }));
   // clic en un ítem (CF.alternar). Sus tarjetas viejas siguen en MEM como «ajenas»: así nadie las toma por nuevas.
-  const alternar = (id) => CF.alternar(S, id);
+  const alternar = (id, origen) => CF.alternar(S, id, origen);
   async function orden(c) {
     if (!SEL) return { ok: false, error: 'La extensión no cargó: recargá la pestaña' };
     switch (c.tipo) {
       case 'empezar':
       case 'seguir': {
+        if (!listo) return { ok: false, error: 'Cola Flow está revisando la corrida anterior: probá de nuevo en un momento' };
         const traba = await trabaSoloPanel();
         if (traba && c.origen !== 'panel') return { ok: false, error: 'Frenó por: ' + traba + '. Sólo Leandro puede seguir, desde el panel (después de mirar Flow)' };
+        // (lente pausa) la corrida cortada (recarga, Chrome reiniciado, pestaña nueva) la levanta SÓLO Leandro, aunque el corte haya sido < 90 s y no haya dejado soloPanel
+        if (!corriendo && c.origen !== 'panel') {
+          const r0 = (await leer('run')) || {};
+          if (CF.ACTIVOS.includes(r0.estado)) return { ok: false, error: 'Se cortó la corrida (pestaña recargada o Chrome reiniciado). Sólo Leandro puede seguir, desde el panel (después de mirar Flow)' };
+        }
+        // (lente pausa) un freno que está terminando de desmontarse (Frenar / freno de cuenta) no se «sigue» a mitad de camino: borraría el freno y la corrida igual terminaría frenada
+        // → se ESPERA a que termine de frenar (unos cientos de ms) y recién entonces se sigue como una corrida parada
+        if (corriendo && (alarma || parar)) {
+          for (let i = 0; i < 100 && corriendo; i++) await raw(50);
+          if (corriendo) return { ok: false, error: 'Está terminando de frenar: probá de nuevo en un momento' };
+        }
+        // (lente pausa) si no puede arrancar (otro proyecto, otra pestaña, sin lista) el Seguir FALLA sin tocar nada: el freno de cuenta sigue puesto
+        if (!corriendo) {
+          const no = await puedoArrancar();
+          if (no) return { ok: false, error: no };
+        }
         if (traba) {
           await S.remove('frenoCuenta');
-          ventana = ventana.filter((x) => !x.listo && !x.rechazo);   // Leandro miró: la cuenta de rechazos arranca de cero
-          await setRun({ soloPanel: null, ventana });
+          // Leandro miró: la cuenta de rechazos arranca de cero. (lente pausa) también tras una recarga: la ventana vive en el storage y la traba ya no dice «rechazos»
+          const vSt = ((await leer('run')) || {}).ventana || [];
+          const porRechazos = /rechazos/.test(traba) || vSt.filter((x) => x.rechazo).length >= rechazosCfg()[0];
+          if (porRechazos) ventana = (corriendo ? ventana : vSt).filter((x) => !x.listo && !x.rechazo);
+          await setRun(porRechazos ? { soloPanel: null, ventana } : { soloPanel: null });
           await log('Seguir desde el panel tras: ' + traba);
           alarma = null;
           if (pausa) pausa.soloPanel = false;
         }
         if (!corriendo) {
-          const no = await puedoArrancar();
-          if (no) return { ok: false, error: no };
           principal();
           return { ok: true };
         }
@@ -1972,9 +2114,11 @@
       }
       case 'pausa':   // PAUSA SUAVE: no manda nada nuevo; lo que ya genera termina y se baja
         if (corriendo) {
-          pausa = { auto: false, motivo: 'En pausa (pedida): no mando nada nuevo; lo que ya genera termina y se baja', soloPanel: !!(pausa && pausa.soloPanel) };
+          // (lente pausa) la pausa que pide Leandro desde el panel la levanta SÓLO él; la que pide el puente, el puente
+          const delPanel = c.origen === 'panel';
+          pausa = { auto: false, motivo: 'En pausa (pedida): no mando nada nuevo; lo que ya genera termina y se baja', soloPanel: !!(delPanel || (pausa && pausa.soloPanel)) };
           if (mano) mano.rej(new Aplazar('pausa'));
-          setRun({ estado: 'pausa', msg: pausa.motivo });
+          setRun({ estado: 'pausa', msg: pausa.motivo, ...(delPanel ? { soloPanel: 'Pausaste vos desde el panel: seguí vos (tocá Seguir)' } : {}) });
           log('Pausa pedida');
         }
         return { ok: true };
@@ -1991,10 +2135,15 @@
         ELECCION.set(it.id, n);
         return { ok: true, item: it.id, n };
       }
-      case 'reintentar':
-        return corriendo ? enCola(() => CF.reintentar(S, c)) : CF.reintentar(S, c);
+      // (lente nombres) rehacer/alternar borra la elección pendiente del ítem (al recibir la orden Y al aplicarla): un número elegido con la lista VIEJA no se aplica a las imágenes nuevas
+      case 'reintentar': {
+        const sinEl = () => { for (const id of c.fallados ? [...ELECCION.keys()] : c.items || []) ELECCION.delete(id); };
+        sinEl();
+        return corriendo ? enCola(() => { sinEl(); return CF.reintentar(S, c); }) : CF.reintentar(S, c);
+      }
       case 'alternar':
-        return corriendo ? enCola(() => alternar(c.item)) : alternar(c.item);
+        ELECCION.delete(c.item);
+        return corriendo ? enCola(() => { ELECCION.delete(c.item); return alternar(c.item, c.origen); }) : alternar(c.item, c.origen);
       case 'ping':
         return { ok: true, corriendo, url: location.href };
       default:
@@ -2004,7 +2153,14 @@
   chrome.runtime.onMessage.addListener((msg, sender, responder) => {
     if (!msg) return false;
     if (msg.type === 'depuracion_cancelada') {
-      if (corriendo) frenar('Cancelaste la depuración: frené');
+      if (corriendo) {
+        frenar('Cancelaste la depuración: frené');
+        setRun({ soloPanel: 'Cancelaste la depuración de Chrome: seguí vos desde el panel' });   // (lente pausa) lo cancelaste vos: el puente no lo re-arranca
+      }
+      return false;
+    }
+    if (msg.type === 'cuenta_ya') {   // (lente cuenta) el SW está por apretar un clic real: ¿entró un aviso de cuenta mientras esperaba?
+      try { cuentaYa(); responder({ ok: true }); } catch (e) { responder({ ok: true, freno: true }); }
       return false;
     }
     if (msg.type !== 'cmd') return false;
@@ -2027,6 +2183,15 @@
     };
   }
 
+  async function frenoSiVuelveDeGoogle(como) {
+    const ref = document.referrer || '';
+    const nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || null;
+    if ((!nav || nav.type === 'navigate') && /^https?:\/\/(accounts\.google\.[a-z.]+\/|(www\.)?google\.[a-z.]+\/sorry)/i.test(ref)) {
+      const quien = ref.split(/[?#]/)[0].slice(0, 120);
+      await S.set({ frenoCuenta: { motivo: 'la pestaña volvió de una página de Google (¿pide verificar tu cuenta?)', texto: como + ' viniendo de ' + quien, t: hora(), item: null } });
+      await log('⛔ ' + como + ' viniendo de ' + quien + ' · freno de cuenta hasta que sigas vos desde el panel');
+    }
+  }
   async function iniciar() {
     const r = await bg({ type: 'selectores' });
     if (!r.ok) { console.warn('Cola Flow: sin selectores', r.error); return; }
@@ -2041,16 +2206,22 @@
     const run = await leer('run');
     // SEGUIR tras recargar la pestaña o cerrar Chrome/la PC: la corrida queda EN PAUSA (no arranca sola) y «Seguir»
     // retoma donde quedó; lo que tenía el clic hecho y no se vio llegar queda dudoso (nunca se reenvía)
-    const aqui = location.origin + location.pathname;
-    if (run && CF.ACTIVOS.includes(run.estado) && (run.tabId === TAB || !CF.vivo(run)) && (!run.proyecto || run.proyecto === aqui)) {
+    // (26-10 v2d, H3: también si la pestaña volvió en OTRA ruta de Flow —la home tras un login—: al entrar después al proyecto no debe seguir sola)
+    if (run && CF.ACTIVOS.includes(run.estado) && (run.tabId === TAB || !CF.vivo(run))) {
       const como = run.tabId === TAB ? 'Se recargó la pestaña' : 'Se cortó (¿se cerró Chrome?)';
-      await setRun({ estado: 'pausa', tabId: TAB, mano: false, msg: como + ': tocá Seguir y retomo donde quedó (no reenvío nada)' });
+      // 26-10 v2d (H3): la pestaña pudo irse a «Verificá que sos vos» de Google y volver: no sé qué pasó → sigue SÓLO Leandro, desde el panel
+      await setRun({ estado: 'pausa', tabId: TAB, mano: false, msg: como + ': tocá Seguir y retomo donde quedó (no reenvío nada)', soloPanel: como + ': mirá Flow y tocá Seguir (sólo desde el panel)' });
       await log(como + ' · en pausa hasta Seguir');
+      // corrida viva cortada Y la pestaña llega de una página de Google (accounts / «sorry») → freno de CUENTA (rojo, con el motivo)
+      // (un F5 conserva el referrer de la 1.ª carga: sólo cuenta una navegación nueva, no 'reload' ni 'back_forward')
+      await frenoSiVuelveDeGoogle(como);
+    } else if (run && run.estado === 'frenado') {   // (lente cuenta) también la corrida FRENADA (Frenar, error): si la pestaña vuelve de Google, el puente no la arranca
+      await frenoSiVuelveDeGoogle('Corrida frenada: pestaña nueva');
     }
     // el puente: la pestaña despierta al service worker cada pocos segundos (así consulta al puente)
     const tick = setInterval(() => {
       try { chrome.runtime.sendMessage({ type: 'tick' }, () => void chrome.runtime.lastError); } catch (e) { clearInterval(tick); }
     }, 1000 * ((V.puente && V.puente.tick_s) || 3));
   }
-  iniciar();
+  iniciar().finally(() => { listo = true; });
 })();

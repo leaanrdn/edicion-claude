@@ -37,7 +37,7 @@ if (MODO === 'todos') {
 
 const REHACE = MODO.startsWith('rehace');
 const REUT = MODO === 'rehace' || MODO === 'paralelo';
-const PUERTO = 8799;
+const PUERTO = +process.env.COLA_FLOW_MAQUETA_PUERTO || 8799;   // copias corriendo a la vez: otro puerto por copia
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'colaflow-maq-'));
 const DESCARGAS = path.join(TMP, 'Downloads');
 const CASA = path.join(TMP, 'casa');

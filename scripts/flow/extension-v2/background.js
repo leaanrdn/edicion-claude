@@ -182,6 +182,10 @@ async function manejar(msg, sender) {
     case 'mover': await raton(tabId, 'mouseMoved', msg.x, msg.y); return { ok: true };
     case 'clic':
       await raton(tabId, 'mouseMoved', msg.x, msg.y);
+      {   // (lente cuenta) el SW pudo tardar (arranque en frío, depurador que se re-adjunta): el content mira la página DE NUEVO antes de apretar
+        const c = await Promise.race([chrome.tabs.sendMessage(tabId, { type: 'cuenta_ya' }).catch(() => null), new Promise((ok) => setTimeout(() => ok(null), 2000))]);
+        if (c && c.freno) return { ok: false, freno: true, error: 'freno de cuenta' };
+      }
       await raton(tabId, 'mousePressed', msg.x, msg.y);
       await raton(tabId, 'mouseReleased', msg.x, msg.y);
       return { ok: true };
@@ -304,24 +308,43 @@ async function aTab(tab, cmd) {
 async function ejecutar(t) {
   const d = t.datos || {};
   switch (t.accion) {
-    case 'cargar_cola': return CF.cargarCola(S, d);
-    case 'cargar_broll': return CF.cargarPegado(S, { ...d, tipo: 'broll' });
+    // (H6) `origen` forzado y al final: cargar «reemplazar» no puede soltar un RECHAZADO/DUDOSO sin pasar por el panel
+    case 'cargar_cola': return CF.cargarCola(S, { ...d, origen: t.origen === 'panel' ? 'panel' : 'puente' });
+    case 'cargar_broll': return CF.cargarPegado(S, { ...d, tipo: 'broll', origen: t.origen === 'panel' ? 'panel' : 'puente' });
     case 'cargar_ugc': {
       const sub = d.subida && d.subida.b64 ? d.subida : null;
       if (sub) await S.set({ ugcImagen: { nombre: sub.nombre || 'sujeto.png', mime: sub.mime || 'image/png', data: `data:${sub.mime || 'image/png'};base64,${sub.b64}`, t: Date.now() } });
-      return CF.cargarPegado(S, { ...d, tipo: 'ugc', subida: !!sub });
+      return CF.cargarPegado(S, { ...d, tipo: 'ugc', subida: !!sub, origen: t.origen === 'panel' ? 'panel' : 'puente' });
     }
-    case 'ajustes': return CF.ajustarCfg(S, d);
+    case 'ajustes': {
+      // (lente cuenta) con la corrida viva el PUENTE no toca el ritmo (a la vez, pausas) ni el modelo: acelerar la cuenta lo decide Leandro, en el panel
+      if (t.origen !== 'panel') {
+        const toca = ['a_la_vez', 'pausa_envio', 'pausa_accion', 'modelo_imagen', 'modelo_video', 'producto'].filter((k) => d[k] !== undefined);
+        const { run } = await S.get('run');
+        if (toca.length && CF.corriendo(run)) return { ok: false, error: 'Con la corrida en marcha ' + toca.join(', ') + ' lo cambia sólo Leandro, desde el panel' };
+        // piso a las pausas que pone el PUENTE (antes de Empezar): 0 s entre envíos/acciones apura la cuenta; bajar de ahí lo hace Leandro, en el panel
+        const piso = (r, min) => (Array.isArray(r) && r.length === 2 ? r.map((x) => (Number.isFinite(+x) ? Math.max(+x, min) : x)) : r);
+        return CF.ajustarCfg(S, { ...d, ...(d.pausa_envio !== undefined ? { pausa_envio: piso(d.pausa_envio, 4) } : {}), ...(d.pausa_accion !== undefined ? { pausa_accion: piso(d.pausa_accion, 0.8) } : {}) });
+      }
+      return CF.ajustarCfg(S, d);
+    }
+    // (H6) `origen` va al FINAL y forzado (lo que diga el cuerpo del puente no cuenta): un clip RECHAZADO por Flow se
+    // reintenta o se salta SÓLO desde el panel (aquí, en el content y en CF.* — 3 llaves)
     case 'reintentar': {
       const { run } = await S.get('run');
+      const origen = t.origen === 'panel' ? 'panel' : 'puente';
       const tab = CF.corriendo(run) ? await pestana() : null;
-      return tab ? aTab(tab, { tipo: 'reintentar', ...d }) : CF.reintentar(S, d);
+      return tab ? aTab(tab, { ...d, tipo: 'reintentar', origen }) : CF.reintentar(S, { ...d, origen });
     }
     case 'alternar': {
       const { run, prog = {} } = await S.get(['run', 'prog']);
-      if (t.origen !== 'panel' && (prog[d.item] || {}).estado === 'dudoso') return { ok: false, error: 'un dudoso lo resuelve Leandro desde el panel (mirá Flow)' };
+      const origen = t.origen === 'panel' ? 'panel' : 'puente';
+      const p = prog[d.item] || {};
+      // (lente pausa) también el «dudoso en potencia»: salió, no se vio llegar y la recarga todavía no lo marcó (2 toques = pendiente = REENVÍO)
+      if (origen !== 'panel' && (p.estado === 'dudoso' || (!CF.SALTEAR.includes(p.estado) && CF.sinCompletar(p)))) return { ok: false, error: 'un dudoso lo resuelve Leandro desde el panel (mirá Flow)' };
+      if (origen !== 'panel' && p.rechazo) return { ok: false, error: 'Flow lo rechazó: lo reintenta o saltea Leandro desde el panel (mirá Flow)' };
       const tab = CF.corriendo(run) ? await pestana() : null;
-      return tab ? aTab(tab, { tipo: 'alternar', item: d.item }) : CF.alternar(S, d.item);
+      return tab ? aTab(tab, { tipo: 'alternar', item: d.item, origen }) : CF.alternar(S, d.item, origen);
     }
     // «Claude elige» (Leandro 26-10): APAGADO por defecto; lo prende o apaga SÓLO Leandro, desde el panel
     case 'claude_elige': {
@@ -334,6 +357,8 @@ async function ejecutar(t) {
       if (['empezar', 'seguir'].includes(t.accion) && origen !== 'panel') {   // freno de cuenta / pausa de Leandro
         const { frenoCuenta, run = {} } = await S.get(['frenoCuenta', 'run']);
         if (frenoCuenta || run.soloPanel) return { ok: false, error: 'Frenó por: ' + (frenoCuenta ? frenoCuenta.motivo + ' — «' + String(frenoCuenta.texto || '').slice(0, 120) + '»' : run.soloPanel) + '. Sólo Leandro puede seguir, desde el panel' };
+        // (lente pausa) corrida viva que dejó de latir (Chrome reiniciado, pestaña cerrada): se cortó; sigue SÓLO Leandro (el content también lo mira, para el corte < 90 s)
+        if (CF.ACTIVOS.includes(run.estado) && !CF.vivo(run)) return { ok: false, error: 'Se cortó la corrida (' + (run.msg || run.estado) + '). Sólo Leandro puede seguir, desde el panel (después de mirar Flow)' };
       }
       // elegir por el puente (Claude) sólo con «Claude elige» prendido; el número del panel y el ❤ en Flow, siempre
       if (t.accion === 'elegir' && origen !== 'panel' && !(await S.get('claudeElige')).claudeElige) return { ok: false, error: 'Claude elige: apagado en el panel' };

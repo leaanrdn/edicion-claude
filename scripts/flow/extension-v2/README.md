@@ -39,17 +39,18 @@ Si no ponés carpeta, todo va a `Downloads/COLA-FLOW/<AAAA-MM-DD_HHMM>/`. En la 
 `_cola-flow-<fecha>.json`, que tiene para cada archivo su prompt COMPLETO, las horas (envío, listo, bajada) y los puntos.
 
 ## Mientras corre
-- **Pausa**: no manda nada nuevo; lo que ya genera termina y se baja. **Seguir**: retoma, también después de recargar Flow o reiniciar Chrome (nunca reenvía algo que pudo haber salido). **Frenar**: corta.
+- **Pausa**: no manda nada nuevo; lo que ya genera termina y se baja. **Seguir**: retoma (nunca reenvía algo que pudo haber salido). Si recargaste Flow, reiniciaste Chrome o Flow cambió de página, la corrida queda en pausa y **Seguir lo tocás vos, en el panel** (mirá Flow antes; Claude no puede). **Frenar**: corta; con una descarga en curso usá **Pausa**, no Frenar.
 - Clic en una fila:
   - si está pendiente, la saltea (y otro clic la devuelve);
   - si está lista, parada o con error, la vuelve a pendiente (antes te pide OK);
   - si está **dudosa**, la saltea (te pide OK; un 2.º clic la reenvía).
 - Carteles arriba (los resolvés vos, Claude no puede):
-  - **ROJO**: Flow avisó algo de la CUENTA (actividad inusual, verificación, límite o cuota, costo distinto de 0). No toca nada más. Mirá Flow y tocá **Seguir** en el cartel.
+  - **ROJO**: Flow avisó algo de la CUENTA (actividad inusual, verificación, límite o cuota, créditos, cuenta suspendida, un iframe de Google a la vista, la pestaña que vuelve de una página de Google, costo distinto de 0). No toca nada más: ni clics, ni teclas (tampoco Escape), ni texto, ni descargas. Mirá Flow y tocá **Seguir** en el cartel.
   - **ÁMBAR «3 rechazos de 5»**: Flow rechazó 3 de los últimos 5 envíos. Mirá Flow y tocá **Seguir**.
-  - **ÁMBAR «Dudoso»**: un envío pudo salir y no se vio llegar. Mirá Flow; si no salió nada, tocá su fila. Hasta entonces: si es una imagen, no salen imágenes ni videos; si es un video, no salen videos.
-- Un clip que Flow rechaza queda «rechazado» y la cola sigue.
-- Se pausa sola si 2 envíos fallan igual o aparece un error que no conoce: mirá Flow y tocá **Seguir**.
+  - **ÁMBAR «Dudoso»**: un envío pudo salir y no se vio llegar. Mirá Flow; si no salió nada, tocá su fila. Hasta entonces, un dudoso (de imagen o de video) frena todo envío nuevo: imágenes y videos.
+- Un clip que Flow rechaza queda «rechazado» y la cola sigue. Reintentarlo o saltearlo (clic en su fila, **Reintentar fallados**) lo hacés vos en el panel; Claude no puede.
+- Se pausa sola si 2 envíos fallan igual (Claude puede seguir) o si aparece un error que no conoce, una ventana de Flow o un aviso que suena a cuenta pero ninguna lista conoce (**sólo vos, desde el panel**): mirá Flow y tocá **Seguir**. Copiá el texto «aviso de Flow: …» del registro a `selectores-v2.json`.
+- Durante una corrida no descargues ni generes nada a mano en esa pestaña (se lleva el nombre de la cola), dejá el panel abierto y la pestaña de Flow al frente.
 - Frena y nunca adivina si aparecen tarjetas que no sabe de qué envío son.
 - Te avisa con una notificación de Chrome y con el ícono: STOP (cuenta) · ! (frenó) · ? (tu mano o elección) · II (pausa).
 - «Falta tu mano»: hacé en Flow lo que dice el mensaje y tocá **Seguir**.
@@ -60,7 +61,7 @@ Si no ponés carpeta, todo va a `Downloads/COLA-FLOW/<AAAA-MM-DD_HHMM>/`. En la 
 1. Prendelo con `python scripts/flow/puente_flow.py prender`: corre sin ventana en 127.0.0.1:8790.
 2. La extensión se empareja sola. La clave queda en `~/.cola-flow/clave.txt`, fuera de git.
 3. Si el chip del panel dice «puente apagado» con el puente prendido: corré `puente_flow.py clave` y pegá la clave en Avanzado › Clave.
-4. La cola.json de una tanda entra SÓLO por acá: `puente_flow.py cola H29 --pieza c6`. `puente_flow.py estado` muestra arriba los frenos, pausas, dudosos y rechazados; con un cartel rojo o «3 rechazos de 5», el «seguir» del puente se rechaza.
+4. La cola.json de una tanda entra SÓLO por acá: `puente_flow.py cola H29 --pieza c6`. `puente_flow.py estado` muestra arriba los frenos, pausas, dudosos y rechazados; con un cartel rojo, «3 rechazos de 5» o una pausa «sólo panel» (recarga, cambio de página, error desconocido), el «seguir» y el «empezar» del puente se rechazan. Con la corrida en marcha, `ajustes` del puente no cambia «a la vez», pausas, modelos ni producto (eso lo cambiás vos en el panel).
 
 Con el puente apagado, el panel funciona igual. Los comandos están en `scripts/_RECETAS.md` § puente_flow.py. La
 extensión es la que le pregunta al puente (el puente nunca le habla a Chrome). Al service worker lo mantienen
@@ -85,6 +86,7 @@ despierto tres cosas: un aviso de la pestaña de Flow cada 3 s, el panel abierto
 - `selectores-v2.json`: lo que usa sólo la v2.
 
 Pruebas, en `scripts/flow/_pruebas/`:
+- **todo en un comando** (≈ 37 min): `python -I -X utf8 correr_suites.py --j 2` (cortes, flow, rev_maqueta, puente, panel y el revisor v2c de `rev_v2c/`)
 - `node maqueta_flow_v2.js todos`
 - `python -I -X utf8 prueba_puente.py`
 - `node prueba_panel.js` (los carteles del panel, en jsdom)
