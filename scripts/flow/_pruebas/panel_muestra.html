@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cola Flow v2 — muestra</title>
+<!-- Envoltorio de PRUEBA (26-10): abre el panel REAL (../extension-v2/panel.html + panel.css + comun.js + panel.js) con
+     un chrome.* y un estado FALSOS (panel_falso.js; el estado va en el #hash: broll · ugc · freno · pausa3 · dudoso ·
+     terminado). Sólo file://, sin la extensión, sin Flow, sin internet. Lo abre muestras_panel.js en Chrome headless
+     con --allow-file-access-from-files (para leer panel.html por XHR). -->
+<link rel="stylesheet" href="../extension-v2/panel.css">
+<script src="panel_falso.js"></script>
+</head>
+<body>
+<script>
+(function () {
+  var x = new XMLHttpRequest();
+  x.open('GET', '../extension-v2/panel.html', false);
+  x.send();
+  var doc = new DOMParser().parseFromString(x.responseText, 'text/html');
+  doc.querySelectorAll('script').forEach(function (s) { s.remove(); });
+  document.body.innerHTML = doc.body.innerHTML;
+  ['../extension-v2/comun.js', '../extension-v2/panel.js'].forEach(function (src) {
+    var s = document.createElement('script');
+    s.src = src;
+    s.async = false;   // en orden: comun.js antes que panel.js
+    document.body.appendChild(s);
+  });
+})();
+</script>
+</body>
+</html>

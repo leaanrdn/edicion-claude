@@ -12,7 +12,9 @@ Método (el que se hizo a mano en H29, 26-10; antes ~60 min, ahora Gemma sólo p
      puntaje medio (≥0,3), empate de ids con el mismo prompt, o una tanda ajena que lo iguala. <0,3 → ajeno sin Gemma.
   3. a-roll: mp4 de ≥7,5 s con título Woman_/Man_/Audioline_ o ≥7,5 s sin calce claro → Whisper medium contra el
      `audioline` (similitud ≥0,85, FINAL CORTADO, acento; motor de elegir.py). Alucinación «gracias por ver» = b-roll mudo.
-  4. Hash contra lo ya puesto en `<T>/adN/` y contra TODO el banco → duplicados (quedan donde están).
+  4. Hash contra lo ya puesto en `<T>/adN/` y contra TODO el banco → duplicados (quedan donde están). Si calza con un
+     ítem de la tanda (texto/Gemma) gana el calce: va a `adN/` y el banco no se toca; en el .md figura «VIEJO» y el
+     ítem sigue en FALTA (es un clip de otra tanda que sirve, no uno generado para éste; decide Leandro).
   5. Ajeno → banco `<categoría>/<origen>_<slug>.mp4` (origen = tanda+video si una cola ajena calza ≥0,6; si no
      `ajeno-<T>`), imágenes → `BANCO…/_IMAGENES-AJENAS-<T>/`, indexado local+Gemma; a-roll ajeno → `<T>/_AJENOS/`;
      dudoso → `<T>/_DUDOSOS/`. Sin --aplicar NO mueve nada (escribe sólo el informe, con sufijo -seco).
@@ -179,12 +181,14 @@ def main():
     ajenas = {x: cargar_cola(x) for x in a.tandas_ajenas.split(",") if x}
     # ---- inventario
     arch = []
+    nombres = {}
     if a.simular:
         for r in json.load(open(a.simular, encoding="utf8"))["archivos"]:
             if "B-ROLLS" in r["origen"]:
                 p = Path(r["destino"]) if r.get("movido") and r.get("destino") else Path(r["origen"])
                 if p.exists():
                     arch.append(p)
+                    nombres[str(p).replace("\\", "/")] = r["nombre"]   # el nombre ORIGINAL (en el banco se renombró)
     else:
         arch = sorted(p for p in Path(a.carpeta).iterdir() if p.is_file() and p.suffix.lower() in (".mp4", ".jpg", ".jpeg", ".png"))
     propios = {str(p).replace("\\", "/") for p in arch}
@@ -194,7 +198,7 @@ def main():
             prev[sha(p)] = p
     recs = []
     for p in arch:
-        recs.append({"origen": str(p).replace("\\", "/"), "nombre": p.name, "ext": p.suffix.lower(), "sha1": sha(p), "dur": probe(p) if p.suffix.lower() == ".mp4" else 0.04})
+        recs.append({"origen": str(p).replace("\\", "/"), "nombre": nombres.get(str(p).replace("\\", "/"), p.name), "ext": p.suffix.lower(), "sha1": sha(p), "dur": probe(p) if p.suffix.lower() == ".mp4" else 0.04})
     # banco por hash (prefiltro por tamaño)
     tams = {Path(r["origen"]).stat().st_size for r in recs}
     hs = {r["sha1"] for r in recs}
@@ -202,7 +206,7 @@ def main():
     for p in BANCO.rglob("*"):
         if p.is_file() and p.suffix.lower() in (".mp4", ".jpg", ".png") and p.stat().st_size in tams:
             h = sha(p)
-            if h in hs:
+            if h in hs and str(p).replace("\\", "/") not in propios:
                 banco.setdefault(h, str(p.relative_to(BANCO)).replace("\\", "/"))
     # ---- a-roll por voz
     items_aroll = {x: [i for i in c if i["tipo"] == "video_aroll"] for x, c in {T: cola, **ajenas}.items()}
@@ -316,9 +320,11 @@ def main():
             r["dup"] = True
         elif h in vistos and r["clase"] != "AJENO-AROLL":
             r["nota"] = f"idéntico a {vistos[h]} (misma carpeta)"; r["dup"] = True
-        elif h in banco and r["tipo"] != "a-roll":
+        elif h in banco and r["tipo"] != "a-roll" and r["clase"] != "H29":
             r["nota"] = f"ya estaba en el banco como {banco[h]}"; r["dup"] = True
         else:
+            if h in banco and r["clase"] == "H29":  # 26-10: el calce con la tanda gana al hash del banco (el banco no se toca)
+                r["nota"] = f"también en el banco: {banco[h]}"
             vistos[h] = r["nombre"]
     for r in recs:
         if r.get("dup"):
@@ -367,9 +373,13 @@ def main():
                "nota": "deshacer: mover cada destino de vuelta a su origen", "archivos": recs},
               open(TD / (pref + ".json"), "w", encoding="utf8"), ensure_ascii=False, indent=1)
     have = defaultdict(list)
+    viejo = defaultdict(list)  # 26-10: calza con el ítem pero es un clip VIEJO (hash = banco): sirve, pero no cuenta como generado
     for r in recs:
         if r.get("id") and r["clase_final"] in ("H29", "duplicado"):
-            have[r["id"]].append(r["nombre"])
+            if (r.get("nota") or "").startswith("también en el banco"):
+                viejo[r["id"]].append(f"{r['nombre']} (VIEJO, {r['nota'].split(': ', 1)[-1]})")
+            else:
+                have[r["id"]].append(r["nombre"])
     previos = {}  # ya puestos en adN: por título contra lo asignado
     tit_id = {titulo(r["nombre"]): r["id"] for r in recs if r.get("id") and r["clase"] == "H29"}
     for h, p in prev.items():
@@ -384,7 +394,7 @@ def main():
         its = [i for i in cola if i["pieza"] == n and i["tipo"] != "imagen_fija"]
         falta = [i["id"].split("-", 1)[1] for i in its if i["id"] not in have]
         md += [f"## {n}", "", "| id | archivos |", "|---|---|"]
-        md += [f"| {i['id'].split('-', 1)[1]} | {' · '.join(have[i['id']]) or '**FALTA**'} |" for i in its]
+        md += [f"| {i['id'].split('-', 1)[1]} | {' · '.join(have[i['id']] + viejo[i['id']]) if have[i['id']] else ('**FALTA** (sirve uno viejo: ' + ' · '.join(viejo[i['id']]) + ')' if viejo[i['id']] else '**FALTA**')} |" for i in its]
         md += ["", f"Tiene {len(its) - len(falta)} de {len(its)} · falta: {', '.join(falta) or 'nada'}", ""]
     md += ["## Fuera de la tanda / dudosos / duplicados", ""]
     for r in recs:

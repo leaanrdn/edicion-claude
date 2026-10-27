@@ -118,3 +118,67 @@ Selectores/textos/tiempos: `selectores.json` § `ext` (COPIA en `extension/selec
   → se arregla `selectores.json` · pestaña en segundo plano = temporizadores lentos (dejarla al frente) · «Preguntar
   dónde guardar» prendido traba las descargas · otra herramienta depurando la misma pestaña (DevTools, Claude in Chrome)
   puede chocar con el clic real.
+
+## Extensión v2 (26-10)
+Pedido de Leandro 26-10 (por el coordinador): usarla como las tools «B-Roll Factory» y «UGC» de Flow, pero con Lite
+[Lower Priority] (0 puntos). La 1.ª corrida real es H29 c6. Código en `scripts/flow/extension-v2/` (el README explica
+cómo cargarla; antes hay que APAGAR la v1). Puente: `scripts/flow/puente_flow.py` (receta en `_RECETAS.md`). La v1
+queda como estaba.
+- **Qué cambia respecto de la v1:**
+  - Panel con dos apartados, **B-ROLL** y **UGC IA**, donde se pegan bloques.
+  - B-ROLL: imagen ×3 → ❤ o número → video Fotogramas «Inicio» · Lite LP · 9:16 · 4 s ×3 (o lo que diga `[6s]`/`[8s]`) → baja las 3. **Imagen por defecto = Nano Banana 2.1** (el «Nanobanana Pro:» del texto pegado es SÓLO la etiqueta del formato, no elige modelo); se cambia en el panel. Producto Auto, Siempre o Nunca.
+  - UGC IA: bloques listos + una imagen del sujeto (un nombre en Flow o una foto subida por drop) → video Ingredientes (o Fotogramas) · 8 s ×3.
+  - **`cola.json` de una tanda entra SÓLO por el puente** (`puente_flow.py cola H29 --pieza c6`); el panel ya no la carga.
+  - **ORDEN (Leandro 26-10, v2d): primero las imágenes de TODOS los ítems** (b-roll + el IMG del que dependen los a-roll; el de más dependientes primero), **después los videos** de lo ya elegido, en orden de cola. Un video sale recién sin imágenes por mandar, generándose ni DUDOSAS (lista, rechazada o con error = terminada). Un DUDOSO (de imagen o de video) frena todo envío nuevo, imágenes y videos, hasta que Leandro lo resuelve en su fila o sus tarjetas se identifican sin ambigüedad (revisor H2: los marcadores «NN %» no dicen su tipo y un dudoso se quedaba con las tarjetas del envío siguiente; los envíos van en serie: con el plan bloqueado el cruce no puede pasar). Una elección tardía entra a la cola de videos sin frenar a nadie; nunca un video de una imagen sin elegir. Vale para la cola de tanda y para B-ROLL/UGC IA del panel.
+  - **«Claude elige» (botón del panel, APAGADO por defecto):** apagado, `puente_flow.py elegir` se rechaza («Claude elige: apagado en el panel», en la extensión y 409 en el puente); lo prende o apaga SÓLO Leandro en el panel (el puente nunca, 409). El ❤ en Flow y el número del panel andan siempre. `estado` dice «Claude elige: sí/no».
+  - **«A la vez» de 1 a 3 (por defecto 3):** generaciones en vuelo. Las elecciones pendientes no ocupan lugar. 1.ª corrida real: los primeros 2-3 ítems con 1, después subir.
+  - Avisos de Chrome: falta la mano, frenó, esperan elección, terminó.
+  - Resumen al final.
+  - Horas por ítem (envío, listo, elegida, cada bajada, fin) en el manifiesto y en `/estado`. Los minutos por clip salen de `puente_flow.py tiempos`.
+- **Frenos, pausas y dudosos** (regla: `reglas/BLOQUES-Y-GENERACION.md` § fallos y avisos de Flow, 26-10; textos detectados: `extension-v2/selectores-v2.json` § `avisos_flow` → `cuenta`, `cuenta_pagina`, `cuenta_sospecha`, `cuenta_benigno`, `fallo`, `error_debil`, `donde_css` · `iframe_cuenta_css`):
+  - **Aviso de CUENTA** (actividad inusual/sospechosa, verificación/«eres humano», límite de uso o cuota, demasiadas solicitudes/peticiones, créditos insuficientes, cuenta suspendida/restringida… en castellano e inglés; SIEMPRE frases compuestas, nunca raíces sueltas: un contador «Créditos: 120» no frena; con role = `cuenta`, sin role = sólo `cuenta_pagina` en TODO el texto; también shadow roots abiertos, un iframe de Cuentas de Google o `/sorry/` a la vista y la pestaña que vuelve de una página de Google) o costo ≠ 0 (releído en el último vistazo antes del clic) / sin texto de costo → **FRENO DE CUENTA**: ni un clic (el SW vuelve a mirar la página justo antes de apretar) ni una tecla (tampoco Escape) ni texto ni descarga ni manifiesto más; guarda el texto EXACTO de Flow + la hora (`frenoCuenta`), avisa, ícono STOP. Nunca sigue sola, aunque diga «en X horas». **Seguir SÓLO desde el panel**: el `empezar`/`seguir` del puente lo rechazan la extensión y el puente (409). Panel: cartel ROJO fijo arriba (texto de Flow + «Mirá Flow antes de seguir» + Seguir). Un aviso NUEVO con role que suena a cuenta pero ninguna lista conoce (`cuenta_sospecha`, sin `cuenta_benigno` ni contador) = pausa SÓLO PANEL con su texto, no freno total.
+  - **Rechazo de UN clip** (su tarjeta dice políticas / «no se pudo generar») → ese ítem queda «rechazado» y la cola SIGUE (`fallo_item: "sigue"`); nunca se reenvía solo. **`rechazos_freno: [3, 5]`** = 3 rechazos dentro de los últimos 5 envíos, **aunque NO sean seguidos** (Leandro chat 7: «a») → pausa SÓLO PANEL (cartel ÁMBAR «3 rechazos de 5»). **Reintentar o saltear un rechazado: SÓLO Leandro, desde el panel** (3 llaves: SW, content/`CF.*` y puente 409; `cargar_*` con reemplazar desde el puente tampoco suelta rechazados ni dudosos).
+  - **Falla de página** (un paso que no anda) → error de ESE ítem y la cola sigue; **2 fallos iguales seguidos → pausa suave** (¿cambió Flow?). Error desconocido fuera de una tarjeta (toast/alerta que suena a error = `error_debil`, o ventana modal `[role=alertdialog]`/`aria-modal`), o tarjeta con texto desconocido ≥ `tarjeta_rara_s` → pausa SÓLO PANEL (H4; un error de la lista `fallo` sigue siendo pausa suave que el puente levanta); un aviso que no suena a error sólo va al registro.
+  - **Pausa suave** (botón, `puente_flow.py pausa` o automática): no manda nada nuevo; lo que ya genera se sigue mirando, eligiendo y bajando. **Seguir** retoma. **Tras recargar la pestaña, reiniciar Chrome o cambiar de página de Flow con la corrida viva** queda en pausa SÓLO PANEL (H3; aunque el corte sea < 90 s o vuelva en otra ruta; el puente no puede Empezar ni Seguir, ni mientras `iniciar()` revisa la corrida): sigue Leandro en el panel, igual que tras la pausa que él pidió o una depuración cancelada. Seguir **nunca reenvía** un envío cuyo clic pudo haber salido (y una bajada a medias no se duplica); si no sabe → **dudoso**.
+  - **Dudoso** (el clic salió o pudo salir y no se vieron sus tarjetas: «no arrancó», timeout de generación, recarga en pleno envío) → no se reenvía y **bloquea todo envío nuevo, imágenes y videos** (revisor H2) **hasta que Leandro lo resuelve en el panel** (clic en su fila: 1.º = saltear · 2.º = pendiente → se reenvía, sólo si vio en Flow que no salió nada) **o sus tarjetas llegan y se identifican solas. Nunca por tiempo** (al vencer `timeout_*_s` sólo avisa). Cartel ÁMBAR «Dudoso: B03 · Mirá Flow · tocá su fila»; el puente no lo resuelve (`alternar` de un dudoso → 409).
+  - `puente_flow.py estado` los pone ARRIBA de todo: ⛔ FRENO DE CUENTA (texto + hora) · ⏸ PAUSA [SÓLO PANEL] y su motivo · ❓ DUDOSOS (id, tipo, hace N min) · ✗ RECHAZADOS.
+- **Atribución tarjeta ↔ envío (el riesgo central):**
+  - Antes de cada envío saca una foto de la grilla. Son del envío las tarjetas *en curso* que aparecen después, no estaban en la foto y no cuelgan de otro envío. Una tarjeta ya terminada que aparece no cuenta: es de otro envío que Flow volvió a dibujar.
+  - Las sigue por el mismo elemento y al terminar anota su `data-media-id` o la huella del `src`.
+  - Si Flow vuelve a dibujar las tarjetas, prueba en este orden:
+    1. si hay un único envío de ese tipo sin resolver, se queda con las tarjetas que le faltan;
+    2. busca el prompt en la tarjeta (n-gramas propios de ese prompt);
+    3. usa «Reutilizar petición» (lee el prompt de la caja; si eso manda algo → frena).
+  - Si nada alcanza: **FRENA**, marca los ítems «parado» (atribución dudosa: bajar a mano o tocar para reenviar), avisa y desde ahí sigue de a 1 por tipo.
+  - La foto de la imagen subida se manda sólo cuando no hay ninguna imagen en vuelo.
+- **Archivos:**
+  - **Cola de tanda:** igual que la v1, `<T>/<carpeta>/_variantes/<id>__vK.ext` + `<T>/_flow/extension/<id>.json` con horas, a_la_vez y atribución (`registrar_bajadas.py` lo lee igual), más `<T>/_flow/extension/_corrida-<fecha>.json`.
+  - **Lista pegada:** `<carpeta o COLA-FLOW/<fecha>>/<bf|ugc>-NN-<slug>__vK.ext` + `_cola-flow-<fecha>.json`. Su `archivos[]` trae id, tipo y los dos prompts COMPLETOS: con eso se puede mapear cada archivo sin Gemma.
+- **Puente** (patrón G-Labs, pero la extensión es la que consulta):
+  - 127.0.0.1:8790, sólo stdlib.
+  - Clave `X-API-Key` en `~/.cola-flow/clave.txt`, que `/api/emparejar` le da sólo al Origin `chrome-extension://jpmmkaogfmegeifahdeihbokinndjcjl`.
+  - Rechaza un Host o un Origin ajenos (contra DNS rebinding).
+  - Contrato: POST → 202 `task_id` → `status`/`result`. Una tarea que nadie toma vence a los 120 s. Con freno de cuenta o pausa sólo-panel en la última foto, `empezar`/`seguir` → 409; `alternar` de un dudoso o de un RECHAZADO y `reintentar` con ids rechazados → 409 (2.ª llave: la extensión también los rechaza); con la corrida viva `ajustes` del puente no cambia a_la_vez, pausas, modelos ni producto (piso a las pausas que pone: envío ≥ 4 s, acción ≥ 0,8 s).
+  - Al service worker lo despiertan el tick de la pestaña (3 s), el del panel y una alarma cada 30 s.
+- **Probado (26-10, sin navegador):**
+  - `node --check` de los 4 .js · **`correr_suites.py` = todo en un comando** (cortes 28 · flow 8 · rev_maqueta 8 · puente · panel · revisor v2c 118 en `_pruebas/rev_v2c/`: un escenario por hallazgo H1-H17 de la revisión v2c y de las 3 lentes; ≈ 37 min; receta en `_RECETAS.md`).
+  - `prueba_puente.py`: guardias, emparejado, CORS, tareas, vencimiento, chunked, CLI, frenos (estado con freno/sólo-panel/dudoso/rechazado arriba, 409) y apagado.
+  - `prueba_panel.js` (jsdom): qué cartel sale en normal / freno de cuenta / pausa sólo-panel / dudoso, que Seguir y Pausa manden su orden y el botón «Claude elige» (apagado por defecto). Capturas: `muestras_panel.js` → `Downloads/MUESTRA-COLA-FLOW-*.png`.
+  - `maqueta_flow_v2.js todos`: los casos con la VERDAD de cada archivo (modos en el encabezado del archivo).
+- **SIN PROBAR (se confirma en la 1.ª corrida, H29 c6, con Leandro mirando):**
+  1. Las 10 dudas de la v1 (arriba) siguen en pie.
+  2. Si Flow acepta un 2.º y un 3.er «Iniciar generación» con otras generaciones en vuelo: si el botón queda habilitado, y si Lower Priority los encola (marcador «en cola») o los rechaza.
+  3. Si las 3 tarjetas de un envío aparecen JUNTAS como marcadores «NN %» con un nodo de texto propio, y si conservan el MISMO elemento hasta terminar. Si no lo conservan, la atribución baja a las salidas 1-3 de arriba y después a 1 por tipo.
+  4. Si «Reutilizar petición» existe con ese `aria-label`, si sólo llena la caja (¿cambia también los ajustes?) y si NUNCA envía.
+  5. Si la tarjeta trae el prompt en `alt`/`aria-label`/`title`, para la atribución por prompt.
+  6. Subir la foto por drop sintético en el centro de la página: qué elemento lo acepta, cuánto tarda y con qué nombre o `alt` aparece la tarjeta.
+  7. Qué tan rápido es Lite LP con 3 en vuelo: si de verdad corren en paralelo o el «Lower Priority» los pone en fila (esto define la ganancia real).
+  8. Las combinaciones de Lite LP: 6 s/8 s en Fotogramas e Ingredientes con 9:16 ×3.
+  9. Los nombres del menú de modelos de imagen («Nano Banana Pro», «Nano Banana 2 Lite»), que pueden traer un costo distinto de 0: si no es 0, frena.
+  10. Las notificaciones de Chrome en Windows (el «No molestar» las oculta) y el clic que lleva a la pestaña.
+  11. Una pestaña de Flow en segundo plano: Chrome frena los temporizadores, la corrida va más lenta y el puente se entera cada ~30 s.
+  12. Que el id fijo por «key» salga igual al cargarla descomprimida, y que Chrome deje al service worker hacer `fetch` a 127.0.0.1:8790 (permiso de host; reglas de red privada).
+  13. La v1 y la v2 prendidas juntas: no está soportado (las dos nombran las descargas).
+  14. **Avisos de Flow:** los textos REALES (la lista `avisos_flow` es supuesta: el vigía loguea TEXTUAL cada aviso → anotarlo acá) · si salen como toasts o en `aria-live` (`donde_css`) · si un rechazo trae 1 tarjeta de error o 3 · «cuota» puede salir en un diálogo sólo informativo (freno de más: Leandro mira y sigue) · HTTP 429/403 por red NO está implementado (H11: sólo frena si Flow lo muestra en la página; un 429 mudo deja el envío «dudoso»; con «a la vez» 1 el daño se acota) · un aviso en shadow DOM CERRADO o en un iframe ajeno no se ve.
+  15. CPU del vigía con `attributes:true` (H10; si molesta, subir el debounce de 400 ms) · `document.referrer` de accounts.google.com / `/sorry/` (Chrome lo recorta entre sitios; el sólo-panel de H3 no depende de eso).
+  16. `cuenta_sospecha`/`cuenta_benigno`: qué toast benigno de Flow dispara una pausa sólo-panel de más («más tarde», «sesión», «acceso»…) → copiar los «· aviso de Flow: …» del registro a `avisos_flow.cuenta` (freno total) o a `cuenta_benigno`. Frases cortas heredadas de la base («cuota», «alcanzaste el límite») frenan también ante «límite de caracteres» del prompt (freno de más, del lado seguro; ¿acotarlas? pregunta abierta a Leandro).

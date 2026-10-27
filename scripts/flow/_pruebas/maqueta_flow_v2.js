@@ -1,0 +1,550 @@
+// Maqueta v2 (26-10): Flow FALSO (DOM medido) + chrome.* falso + el PUENTE real (python) → corre comun.js,
+// background.js y content.js de la v2 de punta a punta con VARIOS envíos a la vez, y verifica con la VERDAD de la
+// maqueta que cada archivo bajado sea de SU envío. NO abre Flow ni ningún navegador.
+//   node scripts/flow/_pruebas/maqueta_flow_v2.js todos | <modo>
+// modos: paralelo (puente + CLI: B-ROLL + UGC con foto subida, a la vez 3) · cola (cola de tanda: madre → a-roll) ·
+//   abajo (tarjetas nuevas al FINAL de la grilla) · rehace (Flow rehace cada celda al terminar; hay «Reutilizar
+//   petición») · rehace-prompt (el prompt está en la tarjeta) · rehace-sin (sin nada: tiene que FRENAR, nunca
+//   adivinar) · costo (Lite LP cobra 10: frena) · error (Flow falla una imagen: frena)
+'use strict';
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const vm = require('vm');
+const http = require('http');
+const crypto = require('crypto');
+const { execFile, spawn } = require('child_process');
+const { JSDOM } = require('C:/Users/user/Downloads/EdicionClaude/hyperframes/node_modules/.bun/jsdom@29.1.1/node_modules/jsdom');
+const EXT = path.join(__dirname, '..', 'extension-v2') + path.sep;
+const PUENTE = path.join(__dirname, '..', 'puente_flow.py');
+const MODO = process.argv[2] || 'paralelo';
+const MODOS = ['paralelo', 'cola', 'abajo', 'rehace', 'rehace-prompt', 'rehace-sin', 'costo', 'error'];
+
+if (MODO === 'todos') {
+  (async () => {
+    let malos = 0;
+    for (const m of MODOS) {
+      const t0 = Date.now();
+      const out = await new Promise((res) => execFile(process.execPath, [__filename, m], { windowsHide: true, timeout: 240e3, maxBuffer: 20e6 }, (e, so, se) => res(String(so) + String(se))));
+      const v = (out.match(/^VEREDICTO .*$/m) || ['VEREDICTO ' + m + ' FALLA (sin veredicto)\n' + out.slice(-1500)])[0];
+      if (!/ OK/.test(v)) malos++;
+      console.log(v + ` (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
+    }
+    process.exit(malos ? 1 : 0);
+  })();
+  return;
+}
+
+const REHACE = MODO.startsWith('rehace');
+const REUT = MODO === 'rehace' || MODO === 'paralelo';
+const PUERTO = +process.env.COLA_FLOW_MAQUETA_PUERTO || 8799;   // copias corriendo a la vez: otro puerto por copia
+const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'colaflow-maq-'));
+const DESCARGAS = path.join(TMP, 'Downloads');
+const CASA = path.join(TMP, 'casa');
+const clone = (v) => (v === undefined ? undefined : JSON.parse(JSON.stringify(v)));
+const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
+let semilla = 7;
+const azar = () => { semilla = (semilla * 1103515245 + 12345) % 2147483648; return semilla / 2147483648; };
+
+// ---------------- configuración de prueba (rápida)
+const SELJ = JSON.parse(fs.readFileSync(EXT + 'selectores.json', 'utf8'));
+Object.assign(SELJ.tiempos, { poll_s: 1, pausa_entre_descargas_s: [0, 0], pausa_accion_s: [0, 0], pausa_entre_envios_s: [0, 0], timeout_imagen_s: 60, timeout_video_s: 60 });
+SELJ.ext.espera_arranque_s = 10;
+const V2J = JSON.parse(fs.readFileSync(EXT + 'selectores-v2.json', 'utf8'));
+Object.assign(V2J, { llegada_estable_ms: 150, llegada_parcial_s: 3, eleccion_aviso_s: 1, puente: { url: 'http://127.0.0.1:' + PUERTO, reintento_s: 1, tick_s: 1, empuje_s: 0.3 } });
+const MANIF = JSON.parse(fs.readFileSync(EXT + 'manifest.json', 'utf8'));
+const EXT_ID = crypto.createHash('sha256').update(Buffer.from(MANIF.key, 'base64')).digest('hex').slice(0, 32).replace(/./g, (c) => String.fromCharCode(97 + parseInt(c, 16)));
+
+// ---------------- chrome falso
+const store = {};
+const chLs = [];
+const storage = { local: {
+  async get(k) { const ks = k == null ? Object.keys(store) : [].concat(k); const o = {}; ks.forEach((x) => { if (x in store) o[x] = clone(store[x]); }); return o; },
+  async set(o) { const ch = {}; for (const [k, v] of Object.entries(o)) { ch[k] = { oldValue: store[k], newValue: clone(v) }; store[k] = clone(v); } chLs.forEach((f) => setTimeout(() => f(ch, 'local'), 0)); },
+  async remove(k) { const ch = {}; for (const x of [].concat(k)) { ch[x] = { oldValue: store[x] }; delete store[x]; } chLs.forEach((f) => setTimeout(() => f(ch, 'local'), 0)); },
+} };
+const ev = () => { const ls = []; return { addListener: (f) => ls.push(f), ls }; };
+const bgMsg = ev(), ctMsg = ev(), detEv = ev(), detNombre = ev(), dlCambio = ev(), alarmas = ev(), notifClic = ev();
+const descargas = [];
+const BAJADO = [];        // {final, verdad}
+const AVISOS = [];        // notificaciones
+const BADGE = [];         // textos del ícono (en orden, sin repetir seguidos)
+const TITULO = { v: '' };
+let dlId = 0;
+function bajar(item) {
+  item.id = ++dlId;
+  descargas.push(item);
+  const fin = (s) => {
+    const rel = ((s && s.filename) || item.filename).replace(/\\/g, '/');
+    item.filename = 'C:\\Users\\user\\Downloads\\' + rel.replace(/\//g, '\\');
+    if (item.url && item.url.startsWith('data:')) {
+      const dst = path.join(DESCARGAS, rel);
+      fs.mkdirSync(path.dirname(dst), { recursive: true });
+      fs.writeFileSync(dst, decodeURIComponent(item.url.slice(item.url.indexOf(',') + 1)));
+    } else BAJADO.push({ final: rel, verdad: item.__verdad });
+    setTimeout(() => dlCambio.ls.forEach((f) => f({ id: item.id, state: { current: 'complete' } })), 30);
+  };
+  if (!detNombre.ls.length) { fin(); return item.id; }
+  let r = false;
+  const sug = (s) => { if (!r) { r = true; fin(s); } };
+  const ret = detNombre.ls[0](item, sug);
+  if (ret !== true && !r) sug();
+  return item.id;
+}
+function fetchFalso(url, o = {}) {
+  if (String(url).startsWith('ext://')) {
+    const f = String(url).slice(6);
+    const data = f === 'selectores.json' ? SELJ : f === 'selectores-v2.json' ? V2J : null;
+    return Promise.resolve({ ok: !!data, status: data ? 200 : 404, json: async () => clone(data), text: async () => JSON.stringify(data) });
+  }
+  return new Promise((res, rej) => {   // la extensión → el puente real (con el Origin que pone Chrome)
+    const u = new URL(url);
+    const req = http.request({ host: u.hostname, port: u.port, path: u.pathname, method: o.method || 'GET', headers: { ...(o.headers || {}), Origin: 'chrome-extension://' + EXT_ID } }, (r) => {
+      let b = '';
+      r.setEncoding('utf8');
+      r.on('data', (c) => (b += c));
+      r.on('end', () => res({ ok: r.statusCode < 300, status: r.statusCode, text: async () => b, json: async () => JSON.parse(b) }));
+    });
+    req.on('error', rej);
+    if (o.signal) o.signal.addEventListener('abort', () => req.destroy(new Error('abort')));
+    if (o.body) req.setHeader('Content-Length', Buffer.byteLength(o.body));   // como Chrome con un cuerpo de texto
+    if (o.body) req.write(o.body);
+    req.end();
+  });
+}
+let win;
+function chromeDe(ctx) {
+  return {
+    storage: { local: storage.local, onChanged: { addListener: (f) => chLs.push(f) } },
+    runtime: {
+      id: EXT_ID, lastError: undefined, getManifest: () => ({ version: MANIF.version }), getURL: (p) => 'ext://' + p,
+      onInstalled: ev(), onStartup: ev(), onMessage: ctx === 'bg' ? bgMsg : ctMsg,
+      sendMessage(msg, cb) {   // content (o panel) → service worker
+        let done = false;
+        const resp = (r) => { if (!done) { done = true; setTimeout(() => cb && cb(r), 0); } };
+        const ret = bgMsg.ls[0](msg, ctx === 'panel' ? {} : { tab: { id: 7 } }, resp);
+        if (ret !== true && !done) resp(undefined);
+      },
+    },
+    tabs: {
+      async sendMessage(tab, msg) { return new Promise((res) => { const ret = ctMsg.ls[0](msg, {}, res); if (ret !== true) res(undefined); }); },
+      async get(id) { return { id, windowId: 1, active: true }; },
+      async query() { return [{ id: 7, windowId: 1, active: true, url: 'https://flow.google.com/project/x' }]; },
+      async update() {},
+    },
+    windows: { async update() {} },
+    action: { async setBadgeText(o) { if (BADGE[BADGE.length - 1] !== o.text) BADGE.push(o.text); }, async setBadgeBackgroundColor() {}, async setTitle(o) { TITULO.v = o.title; } },
+    sidePanel: { setPanelBehavior: async () => {} },
+    alarms: { get: async () => null, create: () => {}, onAlarm: alarmas },
+    notifications: { create: async (id, o) => { AVISOS.push({ id, ...o }); return id; }, clear: async () => true, onClicked: notifClic },
+    debugger: {
+      onDetach: detEv, async attach() {}, async detach() {},
+      async sendCommand(t, m, p) {
+        const d = win.document;
+        const el = d.elementFromPoint(p.x, p.y) || d.body;
+        const mk = (type) => { const e = new win.MouseEvent(type, { bubbles: true, cancelable: true, clientX: p.x, clientY: p.y }); e.__cdp = true; el.dispatchEvent(e); };
+        if (p.type === 'mouseMoved') mk('mousemove');
+        if (p.type === 'mousePressed') mk('mousedown');
+        if (p.type === 'mouseReleased') { mk('mouseup'); mk('click'); }
+      },
+    },
+    downloads: {
+      onDeterminingFilename: detNombre, onChanged: dlCambio,
+      async search(q) { if (q.id) return descargas.filter((d) => d.id === q.id); const re = new RegExp(q.filenameRegex); return descargas.filter((d) => re.test(d.filename)); },
+      async download(o) { return bajar({ url: o.url, filename: o.filename, byExtensionId: EXT_ID, mime: 'application/json' }); },
+    },
+  };
+}
+
+// ---------------- service worker
+const bgCtx = { chrome: chromeDe('bg'), console, setTimeout, clearTimeout, setInterval, clearInterval, URL, AbortController, fetch: fetchFalso };
+bgCtx.self = bgCtx;
+bgCtx.importScripts = (f) => vm.runInContext(fs.readFileSync(EXT + f, 'utf8'), bgCtx);
+vm.createContext(bgCtx);
+vm.runInContext(fs.readFileSync(EXT + 'background.js', 'utf8'), bgCtx);
+
+// ---------------- la página de Flow
+const dom = new JSDOM(`<!doctype html><html><body>
+<button aria-label="Activador de ajustes">tune</button>
+<div id="aj" hidden>
+ <div role="radio" g="m" aria-checked="true">image Imagen</div><div role="radio" g="m" aria-checked="false">videocam Vídeo</div>
+ <div role="radio" g="f" aria-checked="false">crop_free Fotogramas</div><div role="radio" g="f" aria-checked="true">chrome_extension Ingredientes</div>
+ <div role="radio" g="r" aria-checked="false">crop_16_9 16:9</div><div role="radio" g="r" aria-checked="false">crop_9_16 9:16</div>
+ <div role="radio" g="d" aria-checked="false">4 s</div><div role="radio" g="d" aria-checked="false">6 s</div><div role="radio" g="d" aria-checked="true">8 s</div>
+ <div role="radio" g="x" aria-checked="false">x1</div><div role="radio" g="x" aria-checked="false">x3</div>
+ <button aria-label="Seleccionar familia de modelos">Nano Banana Pro</button>
+</div>
+<div id="mm" role="menu" hidden></div>
+<div id="mt" role="menu" hidden></div>
+<main id="grilla">
+ <div class="tile"><img data-media-id="prod1" src="https://flow.google.com/asb/prod1=s512" alt="productoMentra"><button aria-label="Marcar como favorito">favorite_border</button><button aria-label="Más opciones">more</button></div>
+ <div class="tile"><img data-media-id="suj0" src="https://flow.google.com/asb/suj0=s512" alt="sujeto"><button aria-label="Marcar como favorito">favorite_border</button><button aria-label="Más opciones">more</button></div>
+ <div class="tile"><flow-video-tile><video src="https://flow.google.com/asb/viejo=s512"></video></flow-video-tile><button aria-label="Marcar como favorito">favorite_border</button><button aria-label="Más opciones">more</button></div>
+</main>
+<div id="composer">
+ <div id="chips"></div>
+ <button id="inicio">Inicio</button>
+ <button aria-label="Añadir ingredientes a ventana para peticiones">add</button>
+ <div class="ProseMirror" contenteditable="true"></div>
+ <div id="costo">La generación consumirá 0 puntos</div>
+ <button aria-label="Iniciar generación">arrow_forward</button>
+</div></body></html>`, { pretendToBeVisual: true, runScripts: 'outside-only', url: 'https://flow.google.com/project/25c52755-2314-493b-8349-f910aa55fc9d' });
+win = dom.window;
+const W = win;
+const d = W.document;
+const $ = (s) => d.querySelector(s);
+const pos = new W.WeakMap();
+const porCentro = new Map();
+let celda = 0;
+const oculto = (el) => { for (let e = el; e && e.nodeType === 1; e = e.parentElement) if (e.hasAttribute('hidden') || e.style.display === 'none') return true; return false; };
+W.Element.prototype.getBoundingClientRect = function () {
+  if (!this.isConnected || oculto(this)) return { left: 0, top: 0, right: 0, bottom: 0, width: 0, height: 0, x: 0, y: 0 };
+  if (!pos.has(this)) { const i = celda++; const r = { left: (i % 40) * 25 + 2, top: Math.floor(i / 40) * 25 + 2, width: 20, height: 20 }; pos.set(this, r); porCentro.set((r.left + 10) + ',' + (r.top + 10), new W.WeakRef(this)); }
+  const r = pos.get(this);
+  return { ...r, right: r.left + r.width, bottom: r.top + r.height, x: r.left, y: r.top };
+};
+d.elementFromPoint = (x, y) => { const w = porCentro.get(Math.round(x) + ',' + Math.round(y)); const el = w && w.deref(); return el && el.isConnected && !oculto(el) ? el : null; };
+W.Element.prototype.scrollIntoView = function () {};
+Object.defineProperty(W.HTMLElement.prototype, 'innerText', { get() { return oculto(this) ? '' : this.textContent; } });
+d.execCommand = (cmd, ui, val) => { const a = d.activeElement; if (cmd !== 'insertText' || !a) return true; if ('value' in a) a.value = val; else a.textContent = val; return true; };
+W.DataTransfer = class { constructor() { const files = []; this.files = files; this.items = { add: (f) => files.push(f) }; } };
+W.DragEvent = class extends W.Event { constructor(t, o = {}) { super(t, o); this.dataTransfer = o.dataTransfer; } };
+const add = W.EventTarget.prototype.addEventListener;
+W.EventTarget.prototype.addEventListener = function (t, f, o) {   // los eventos del CDP falso llegan con isTrusted
+  const g = typeof f === 'function' ? (e) => f(e.__cdp ? new Proxy(e, { get: (x, p) => (p === 'isTrusted' ? true : (typeof x[p] === 'function' ? x[p].bind(x) : x[p])) }) : e) : f;
+  return add.call(this, t, g, o);
+};
+
+// ---------------- comportamiento de la maqueta + VERDAD
+const radioDe = (l) => [...d.querySelectorAll('[role=radio]')].find((r) => r.textContent.trim().endsWith(l));
+const marcado = (l) => radioDe(l).getAttribute('aria-checked') === 'true';
+let modelo = 'Nano Banana Pro';
+const costo = () => { $('#costo').textContent = 'La generación consumirá ' + (modelo === 'Veo 3.1 - Lite' || (MODO === 'costo' && modelo.includes('Lower')) ? 10 : 0) + ' puntos'; };
+const NOTAS = [];
+const nota = (s) => NOTAS.push(s);
+const VERDAD = new Map();   // clave del medio → {prompt, g, i, video}
+const ENVIOS = [];          // {g, video, prompt, modo, dur, modelo, chips: [clave], x3, r916}
+const GENS = new Map();     // g → {tiles: [el], prompt, video}
+let vuelo = 0, maxVuelo = 0, gen = 0;
+const FAV = new Set();      // prompts de imagen a los que «Leandro» les pone ❤ (a la 2.ª)
+const ELEGIDA = new Map();  // prompt de imagen → clave elegida con ❤
+const claveDeSrc = (s) => (/asb\/([\w-]+)=/.exec(s || '') || [0, ''])[1];
+$('[aria-label="Activador de ajustes"]').addEventListener('click', () => { $('#aj').toggleAttribute('hidden'); });
+d.querySelectorAll('[role=radio]').forEach((r) => r.addEventListener('click', () => {
+  d.querySelectorAll(`[role=radio][g=${r.getAttribute('g')}]`).forEach((o) => o.setAttribute('aria-checked', String(o === r)));
+}));
+$('[aria-label="Seleccionar familia de modelos"]').addEventListener('click', () => {
+  const ops = marcado('Imagen') ? ['Nano Banana Pro', 'Nano Banana 2 Lite', 'Nano Banana 2.1'] : ['Veo 3.1 - Fast', 'Veo 3.1 - Lite', 'Veo 3.1 - Lite [Lower Priority]'];
+  $('#mm').innerHTML = ops.map((o) => `<div role="menuitem">${o}</div>`).join('');
+  $('#mm').querySelectorAll('[role=menuitem]').forEach((m) => m.addEventListener('click', () => { modelo = m.textContent; $('[aria-label="Seleccionar familia de modelos"]').textContent = modelo; $('#mm').hidden = true; costo(); }));
+  $('#mm').hidden = false;
+});
+d.addEventListener('keydown', (e) => { if (e.key === 'Escape') { $('#mm').hidden = true; $('#mt').hidden = true; } });
+function chip(src) {
+  const c = d.createElement('flow-image-ingredient-chip');
+  c.innerHTML = `<img src="${src}"><img alt="cancel">`;
+  c.querySelector('[alt=cancel]').addEventListener('click', (e) => { if (e.__cdp) { c.remove(); $('#inicio').innerHTML = 'Inicio'; } });
+  $('#chips').appendChild(c);
+}
+function abrirLista(e) {
+  if (!e.__cdp) return nota('lista: CLIC NO REAL');
+  const recursos = [...d.querySelectorAll('#grilla img[data-media-id]')].map((i) => ({ src: i.src, t: i.alt, fav: !!i.closest('.tile').querySelector('[aria-label="Eliminar favorito"]') }));
+  let lb = $('#lb');
+  if (lb) lb.remove();
+  lb = d.createElement('div');
+  lb.id = 'lb';
+  lb.setAttribute('role', 'listbox');
+  lb.innerHTML = '<input placeholder="Buscar recursos">' + recursos.map((r) => `<div role="option"><img src="${r.src.replace('=s512', '=s128')}"><span>${r.t}</span>${r.fav ? '<i>favorite</i>' : ''}</div>`).join('');
+  d.body.appendChild(lb);
+  lb.querySelectorAll('[role=option]').forEach((o) => o.addEventListener('click', (ev2) => {
+    if (!ev2.__cdp) return nota('opción: CLIC NO REAL');
+    const b = d.createElement('button');
+    b.textContent = 'Añadir a petición';
+    d.body.appendChild(b);
+    b.addEventListener('click', (ev3) => {
+      if (!ev3.__cdp) return;
+      const src = o.querySelector('img').src;
+      chip(src);
+      if (marcado('Fotogramas') && marcado('Vídeo')) $('#inicio').innerHTML = `<img src="${src}">Inicio`;
+      b.remove();
+      lb.remove();
+    });
+  }));
+}
+$('#inicio').addEventListener('click', abrirLista);
+$('[aria-label="Añadir ingredientes a ventana para peticiones"]').addEventListener('click', abrirLista);
+function menuTarjeta(tile) {
+  const img = tile.querySelector('img[data-media-id]');
+  const vid = tile.querySelector('video');
+  $('#mt').innerHTML = (img ? '<div role="menuitem" id="an">add Añadir a la petición</div>' : '') + '<div role="menuitem" id="de">download Descargar</div>';
+  $('#mt').hidden = false;
+  if (img) $('#an').addEventListener('click', () => {
+    chip(img.src);
+    if (marcado('Fotogramas') && marcado('Vídeo')) $('#inicio').innerHTML = `<img src="${img.src}">Inicio`;
+    $('#mt').hidden = true;
+  });
+  $('#de').addEventListener('click', () => {
+    $('#mt').innerHTML = img ? '<div role="menuitem">1K Tamaño original</div><div role="menuitem">4K 50 puntos</div>' : '<div role="menuitem">270p GIF animado</div><div role="menuitem">720p Tamaño original</div><div role="menuitem">4K 50 puntos</div>';
+    $('#mt').querySelectorAll('[role=menuitem]').forEach((q) => q.addEventListener('click', () => {
+      $('#mt').hidden = true;
+      const k = claveDeSrc(img ? img.src : vid && vid.getAttribute('src'));
+      setTimeout(() => bajar({ url: 'blob:https://flow.google.com/abc', mime: img ? 'image/png' : 'video/mp4', filename: img ? 'Woman.png' : 'Woman_20261026.mp4', __verdad: { clave: k, ...(VERDAD.get(k) || {}) } }), 120);
+    }));
+  });
+}
+d.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[aria-label="Más opciones"]'); if (b) menuTarjeta(b.closest('.tile')); });
+d.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[aria-label="Marcar como favorito"]'); if (b) { b.setAttribute('aria-label', 'Eliminar favorito'); b.textContent = 'favorite'; } });
+d.addEventListener('click', (e) => {   // «Reutilizar petición»: pone el prompt de ESA tarjeta en la caja (no envía)
+  const b = e.target.closest && e.target.closest('[aria-label="Reutilizar petición"]');
+  if (b) { $('.ProseMirror').textContent = b.closest('.tile').__prompt || ''; nota('reutilizar'); }
+});
+d.addEventListener('drop', (e) => {   // subir por arrastre: aparece una imagen nueva con el nombre del archivo
+  const f = e.dataTransfer && e.dataTransfer.files[0];
+  if (!f) return;
+  nota('drop ' + f.name);
+  setTimeout(() => { const t = d.createElement('div'); t.className = 'tile'; t.innerHTML = `<img data-media-id="up1" src="https://flow.google.com/asb/up1=s512" alt="${f.name.replace(/\.[^.]+$/, '')}"><button aria-label="Marcar como favorito">favorite_border</button><button aria-label="Más opciones">more</button>`; $('#grilla').prepend(t); }, 900);
+});
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const botones = () => '<button aria-label="Marcar como favorito">favorite_border</button><button aria-label="Más opciones">more</button>' + (REUT ? '<button aria-label="Reutilizar petición">reuse</button>' : '');
+$('[aria-label="Iniciar generación"]').addEventListener('click', (e) => {
+  if (!e.__cdp) return nota('CLIC NO REAL ignorado');
+  const video = marcado('Vídeo');
+  const prompt = $('.ProseMirror').textContent;
+  const g = ++gen;
+  ENVIOS.push({ g, video, prompt, modo: marcado('Fotogramas') ? 'Fotogramas' : 'Ingredientes', dur: ['4 s', '6 s', '8 s'].find(marcado), modelo, x3: marcado('x3'), r916: marcado('9:16'), chips: [...d.querySelectorAll('#chips img:not([alt=cancel])')].map((i) => claveDeSrc(i.src)), inicio: claveDeSrc(($('#inicio img') || {}).src) });
+  vuelo++;
+  maxVuelo = Math.max(maxVuelo, vuelo);
+  const tiles = [0, 1, 2].map(() => { const t = d.createElement('div'); t.className = 'tile'; t.innerHTML = '<span>12 %</span><button aria-label="Más opciones">more</button>'; if (MODO === 'abajo') $('#grilla').append(t); else $('#grilla').prepend(t); return t; });
+  GENS.set(g, { tiles, prompt, video });
+  // más largo que un envío (≈2-3 s con las pausas en 0): así hay varios en vuelo, como en Flow (img ≈1 min, video ≈5)
+  const dura = (video ? 9000 + azar() * 4000 : 6000 + azar() * 3000);
+  setTimeout(() => tiles.forEach((t) => { const s = t.querySelector('span'); if (s) s.textContent = '57 %'; }), dura / 2);
+  setTimeout(() => {
+    vuelo--;
+    GENS.get(g).tiles = tiles.map((t, i) => {
+      const k = (video ? 'v' : 'g') + g + '_' + i;
+      VERDAD.set(k, { prompt, g, i, video });
+      const tit = MODO === 'rehace-prompt' ? esc(prompt) : 'Generated image';
+      const falla = MODO === 'error' && g === 1;   // Flow RECHAZA el envío 1 entero (las 3)
+      const html = falla ? '<span>No se pudo generar: infringe nuestras políticas</span><button aria-label="Más opciones">more</button>'
+        : video ? `<flow-video-tile><video src="https://flow.google.com/asb/${k}=s512" title="${MODO === 'rehace-prompt' ? tit : ''}"></video></flow-video-tile>${botones()}`
+          : `<img data-media-id="${k}" src="https://flow.google.com/asb/${k}=s512" alt="${tit}">${botones()}`;
+      let el = t;
+      if (REHACE) { el = d.createElement('div'); el.className = 'tile'; el.innerHTML = html; t.replaceWith(el); } else t.innerHTML = html;
+      el.__prompt = prompt;
+      return el;
+    });
+    if (!video && FAV.has(prompt)) setTimeout(() => { const b = GENS.get(g).tiles[1].querySelector('[aria-label="Marcar como favorito"]'); if (b) { b.click(); ELEGIDA.set(prompt, 'g' + g + '_1'); } }, 1200);
+  }, dura);
+});
+
+// ---------------- listas de prueba
+const BROLL = `Nanobanana Pro: Primer plano de una oreja con luz cálida, fondo desenfocado de living.
+Veo 3.1: Static camera. Slow push-in on the ear. Warm light flickers.
+
+Frasco gotero
+Nanobanana Pro: Frasco gotero Mentra sobre una mesa de madera, luz de ventana.
+Veo 3.1: Slow orbit around the bottle. Dust particles float.
+
+Nanobanana Pro: Hombre mayor caminando por una plaza al atardecer.
+Veo 3.1: Tracking shot, the man walks toward the camera. [6s]`;
+const UGC = `[UGC, FEMALE, 45, ARGENTINIAN.] Mujer en su cocina mirando a cámara. Audioline: "Hace meses que escucho un pitido."
+
+[UGC, FEMALE, 45, ARGENTINIAN.] La misma mujer sonríe. Audioline: "Probé el gotero de Mentra y cambió todo."`;
+const COLA = { tanda: 'H99', piezas: { c9: 'ad9' }, items: [
+  { id: 'c9-P00-IMG-MADRE', pieza: 'c9', carpeta: 'ad9', tipo: 'imagen', prompt_imagen: 'Mujer argentina de 45 años en su cocina, luz natural de la mañana.', depende_de: [], derivada_de: null, destino: 'x' },
+  { id: 'c9-HOOK', pieza: 'c9', carpeta: 'ad9', tipo: 'video_aroll', prompt_imagen: null, prompt_video: '[UGC, FEMALE, 45, ARGENTINIAN.] Audioline: "¿Escuchás ese pitido?"', depende_de: ['c9-P00-IMG-MADRE'], derivada_de: null, destino: 'x' },
+  { id: 'c9-P01-OREJA', pieza: 'c9', carpeta: 'ad9', tipo: 'video_broll', prompt_imagen: 'Oreja en primer plano con luz cálida de atardecer.', prompt_video: 'Static camera, slow push-in on the ear.', depende_de: [], derivada_de: null, destino: 'x' },
+  { id: 'c9-P02-FRASCO', pieza: 'c9', carpeta: 'ad9', tipo: 'video_broll', prompt_imagen: 'Frasco gotero Mentra sobre la mesa de la cocina.', prompt_video: 'Slow orbit around the bottle on the table.', depende_de: [], derivada_de: null, destino: 'x' },
+  { id: 'c9-P25-ENDCARD', pieza: 'c9', carpeta: 'ad9', tipo: 'imagen_fija', destino: 'x' },
+] };
+const CF = require(EXT + 'comun.js');
+const ENV = { ...process.env, COLA_FLOW_PUERTO: String(PUERTO), COLA_FLOW_HOME: CASA };
+const cli = (...args) => new Promise((res) => execFile('python', ['-I', '-X', 'utf8', PUENTE, ...args], { env: ENV, windowsHide: true, timeout: 90e3, maxBuffer: 10e6 }, (e, so, se) => res({ code: e ? e.code || 1 : 0, out: String(so) + String(se) })));
+const panel = (tipo, extra) => new Promise((res) => bgMsg.ls[0]({ type: 'orden', tipo, ...(extra || {}) }, {}, res));
+
+// ---------------- corrida
+(async () => {
+  let srv = null;
+  const fallas = [];
+  const chequeo = (ok, que) => { if (!ok) fallas.push(que); };
+  try {
+    if (MODO === 'paralelo') {
+      srv = spawn('python', ['-I', '-X', 'utf8', PUENTE, 'servidor'], { env: ENV, windowsHide: true, stdio: 'ignore' });
+      for (let i = 0; i < 40 && !(await cli('estado')).out.includes('Puente'); i++) await esperar(250);
+    }
+    store.cfg = { pausaAccion: [0, 0], pausaEnvio: [0, 0] };
+    W.chrome = chromeDe('ct');
+    W.eval(fs.readFileSync(EXT + 'comun.js', 'utf8'));
+    W.eval(fs.readFileSync(EXT + 'content.js', 'utf8'));
+    await esperar(400);
+    const S = storage.local;
+    const promptsImg = () => (store.cola ? store.cola.items : []).filter((i) => i.prompt_imagen).map((i) => i.prompt_imagen);
+    let carpeta = '';
+    if (MODO === 'paralelo') {
+      for (let i = 0; i < 40 && !store.puenteClave; i++) await esperar(250);
+      chequeo(store.puenteClave && store.puenteClave === fs.readFileSync(path.join(CASA, 'clave.txt'), 'utf8').trim(), 'emparejar: la clave no llegó a la extensión');
+      fs.writeFileSync(path.join(TMP, 'broll.txt'), BROLL);
+      fs.writeFileSync(path.join(TMP, 'ugc.txt'), UGC);
+      fs.writeFileSync(path.join(TMP, 'sujeto.png'), Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64'));
+      let r = await cli('broll', path.join(TMP, 'broll.txt'), '--esperar', '20');
+      chequeo(r.code === 0 && r.out.includes('✓ cargar_broll'), 'CLI broll: ' + r.out.trim().slice(0, 200));
+      r = await cli('ugc', path.join(TMP, 'ugc.txt'), '--subir', path.join(TMP, 'sujeto.png'), '--esperar', '20');
+      chequeo(r.code === 0 && r.out.includes('sumada'), 'CLI ugc (sumada): ' + r.out.trim().slice(0, 200));
+      r = await cli('ajustes', '--a-la-vez', '3', '--esperar', '20');
+      chequeo(r.code === 0, 'CLI ajustes: ' + r.out.trim().slice(0, 200));
+      const items = store.cola.items;
+      [items[0], items[2]].forEach((i) => FAV.add(i.prompt_imagen));
+      r = await cli('empezar', '--esperar', '20');
+      chequeo(r.code === 0, 'CLI empezar: ' + r.out.trim().slice(0, 200));
+    } else {
+      if (MODO === 'cola') {
+        await CF.cargarCola(S, { cola: COLA });
+      } else {
+        await CF.cargarPegado(S, { tipo: 'broll', texto: MODO === 'error' || MODO === 'costo' ? BROLL.split('\n\n')[0] : BROLL, carpeta: MODO === 'abajo' ? 'H29/ad2' : '' });
+        await CF.cargarPegado(S, { tipo: 'ugc', texto: UGC.split('\n\n')[0], imagen: 'sujeto', carpeta: MODO === 'abajo' ? 'H29/ad2' : '' });
+      }
+      promptsImg().forEach((p, i) => { if (MODO !== 'abajo' || i !== 1) FAV.add(p); });
+      await CF.ajustarCfg(S, { a_la_vez: 3 });
+      const r = await panel('empezar');
+      chequeo(r && r.ok, 'empezar: ' + JSON.stringify(r));
+    }
+    carpeta = store.cola.items[0].base || '';
+    // esperar el final; la elección que no es ❤ va por el puente (paralelo) o por el panel (abajo)
+    const t0 = Date.now();
+    let eligio = false;
+    let insignia = false;
+    while (!['terminado', 'frenado'].includes((store.run || {}).estado) && Date.now() - t0 < 170e3) {
+      await esperar(400);
+      if ([...d.documentElement.querySelectorAll('[data-cola-flow]')].some((b) => /·\d/.test(b.textContent) && b.style.display !== 'none')) insignia = true;
+      const ops = ((store.opciones || {}).items || []).filter((o) => !FAV.has((store.cola.items.find((i) => i.id === o.id) || {}).prompt_imagen));
+      if (ops.length && !eligio) {
+        eligio = true;
+        if (MODO === 'paralelo') {
+          // «Claude elige» APAGADO (estándar): el CLI no elige y el puente no lo puede prender; lo prende Leandro (panel)
+          let r = await cli('elegir', ops[0].id, '3', '--esperar', '20');
+          chequeo(r.code === 1 && r.out.includes('Claude elige: apagado en el panel'), 'CLI elegir con el botón apagado: ' + r.out.trim().slice(0, 200));
+          const st = await new Promise((res) => {
+            const q = http.request({ host: '127.0.0.1', port: PUERTO, path: '/api/claude_elige', method: 'POST', headers: { 'Content-Type': 'application/json', 'X-API-Key': fs.readFileSync(path.join(CASA, 'clave.txt'), 'utf8').trim() } }, (rs) => { rs.resume(); res(rs.statusCode); });
+            q.on('error', () => res(0));
+            q.end('{"si":true}');
+          });
+          chequeo(st === 409 && !store.claudeElige, 'el puente prendió «Claude elige» (HTTP ' + st + ')');
+          const rp = await panel('claude_elige', { si: true });
+          chequeo(rp && rp.ok && store.claudeElige === true, 'el panel no prendió «Claude elige»: ' + JSON.stringify(rp));
+          for (let i = 0; i < 30; i++) { try { if (JSON.parse((await cli('estado', '--json')).out).claude_elige) break; } catch (e) { /* sin foto */ } await esperar(300); }
+          r = await cli('elegir', ops[0].id, '3', '--esperar', '20');
+          chequeo(r.code === 0, 'CLI elegir (botón prendido): ' + r.out.trim().slice(0, 200));
+        } else {
+          const r = await panel('elegir', { item: ops[0].id, n: 3 });
+          chequeo(r && r.ok, 'elegir por el panel: ' + JSON.stringify(r));
+        }
+      }
+    }
+    const run = store.run || {};
+    const prog = store.prog || {};
+    const items = store.cola.items.filter((i) => i.tipo !== 'imagen_fija');
+    // ---- VERDAD: cada archivo es de SU envío; cada video salió de SU imagen elegida
+    const porPromptV = new Map(items.map((i) => [i.prompt_video, i.id]));
+    const porPromptI = new Map(items.map((i) => [i.prompt_imagen, i.id]));
+    let malos = 0;
+    for (const b of BAJADO) {
+      const id = (/([^/]+?)__v\d+\.\w+$/.exec(b.final) || [0, '?'])[1];
+      const deVerdad = b.verdad && (b.verdad.video ? porPromptV.get(b.verdad.prompt) : porPromptI.get(b.verdad.prompt));
+      if (deVerdad !== id) { malos++; fallas.push(`ARCHIVO EQUIVOCADO ${b.final} es de ${deVerdad}`); }
+    }
+    for (const e of ENVIOS.filter((x) => x.video)) {
+      const it = items.find((i) => i.prompt_video === e.prompt);
+      if (!it) { fallas.push('video enviado con un prompt desconocido: ' + e.prompt.slice(0, 40)); continue; }
+      chequeo(e.modelo === 'Veo 3.1 - Lite [Lower Priority]' && e.x3 && e.r916, `${it.id}: video ${e.modelo} x3=${e.x3} 9:16=${e.r916}`);
+      if (it.tipo === 'video_broll') {
+        const v = VERDAD.get(e.inicio) || {};
+        chequeo(e.modo === 'Fotogramas' && v.prompt === it.prompt_imagen, `${it.id}: «Inicio» = ${e.inicio} (${(v.prompt || '?').slice(0, 30)}), modo ${e.modo}`);
+        if (ELEGIDA.has(it.prompt_imagen)) chequeo(e.inicio === ELEGIDA.get(it.prompt_imagen), `${it.id}: «Inicio» no es la del ❤`);
+        chequeo(e.dur === (it.dur || '4 s'), `${it.id}: duración ${e.dur} (pedí ${it.dur || '4 s'})`);
+      } else {
+        chequeo(e.modo === 'Ingredientes' && e.dur === '8 s', `${it.id}: a-roll ${e.modo} ${e.dur}`);
+        const suj = it.origen === 'ugc' ? (it.imagen && it.imagen.subida ? 'up1' : 'suj0') : ELEGIDA.get((COLA.items[0] || {}).prompt_imagen);
+        chequeo(e.chips[0] === suj, `${it.id}: imagen del sujeto ${e.chips[0]} (esperaba ${suj})`);
+        chequeo(e.chips.length === (/mentra|gotero/i.test(it.prompt_video) ? 2 : 1), `${it.id}: ${e.chips.length} ingredientes`);
+      }
+    }
+    const nEnvios = (v) => ENVIOS.filter((e) => e.video === v).length;
+    const resumenLinea = `envíos img ${nEnvios(false)} vid ${nEnvios(true)} · a la vez máx ${maxVuelo} · ${BAJADO.length} archivos · ${malos} equivocados`;
+    if (['paralelo', 'cola', 'abajo', 'rehace', 'rehace-prompt'].includes(MODO)) {
+      chequeo(run.estado === 'terminado', 'no terminó: ' + run.estado + ' ' + (run.msg || ''));
+      for (const it of items) chequeo((prog[it.id] || {}).estado === 'hecho', `${it.id}: ${(prog[it.id] || {}).estado} ${(prog[it.id] || {}).error || ''}`);
+      const esperados = items.reduce((n, i) => n + (i.tipo === 'imagen' ? 1 : 3), 0);
+      chequeo(BAJADO.length === esperados, `bajó ${BAJADO.length} de ${esperados}`);
+      chequeo(nEnvios(true) === items.filter((i) => i.tipo !== 'imagen').length, 'videos enviados de más o de menos');
+      chequeo(nEnvios(false) === items.filter((i) => i.prompt_imagen).length, 'imágenes enviadas de más o de menos');
+      if (!REHACE) chequeo(maxVuelo >= 3, 'nunca hubo 3 a la vez (máx ' + maxVuelo + ')');
+      chequeo(AVISOS.some((a) => a.id === 'colaflow-terminado'), 'sin aviso de «terminó»');
+      for (const it of items) { const p = prog[it.id] || {}; chequeo(p.t_inicio && p.t_fin && (p.t_vid_enviada || p.t_img_enviada) && p.t_bajado, it.id + ': faltan horas'); }
+    }
+    if (MODO === 'paralelo') {
+      chequeo(insignia, 'no vi las insignias «B0N·k»');
+      chequeo(AVISOS.some((a) => a.id === 'colaflow-eleccion'), 'sin aviso de «elegí»');
+      chequeo(NOTAS.includes('drop sujeto.png'), 'no subió la foto del sujeto');
+      await esperar(2500);   // la última foto llega al puente en el próximo tick
+      const st = await cli('estado', '--json');
+      let f = {};
+      try { f = JSON.parse(st.out); } catch (e) { fallas.push('estado --json no es JSON: ' + st.out.slice(0, 200)); }
+      chequeo((f.items || []).length === 5 && (f.items || []).every((i) => i.horas && i.horas.envio_video && i.horas.videos_listos && i.horas.bajado && i.variantes.length === 3), '/estado: faltan horas o variantes');
+      const man = fs.readdirSync(path.join(DESCARGAS, carpeta)).filter((x) => x.startsWith('_cola-flow-'));
+      chequeo(man.length === 1, 'manifiesto de la corrida: ' + man.join(','));
+      if (man.length) {
+        const m = JSON.parse(fs.readFileSync(path.join(DESCARGAS, carpeta, man[0]), 'utf8'));
+        chequeo(m.archivos.length === 15 && m.archivos.every((a) => a.prompt_video && (a.tipo === 'video_aroll' || a.prompt_imagen)), 'manifiesto sin los 15 archivos con su prompt completo');
+      }
+      const ti = await cli('tiempos', carpeta, '--raiz', DESCARGAS);
+      chequeo(/min por clip/.test(ti.out), 'tiempos: ' + ti.out.slice(-300));
+      console.log(ti.out.trim().split('\n').slice(-2).join('\n'));
+    }
+    if (MODO === 'cola') {
+      chequeo(BAJADO.every((b) => /^H99\/ad9\/_variantes\/c9-[\w-]+__v\d\.(mp4|png)$/.test(b.final)), 'nombres de cola: ' + BAJADO.map((b) => b.final).join(' '));
+      const dir = path.join(DESCARGAS, 'H99', '_flow', 'extension');
+      const ms = fs.existsSync(dir) ? fs.readdirSync(dir) : [];
+      chequeo(items.every((i) => ms.includes(i.id + '.json')) && ms.some((x) => x.startsWith('_corrida-')), 'manifiestos de cola: ' + ms.join(','));
+      if (ms.includes('c9-HOOK.json')) {
+        const m = JSON.parse(fs.readFileSync(path.join(dir, 'c9-HOOK.json'), 'utf8'));
+        chequeo(m.variantes.length === 3 && m.horas.envio_video && m.horas.videos_listos && m.a_la_vez === 3, 'manifiesto c9-HOOK sin horas/variantes');
+      }
+    }
+    if (MODO === 'abajo') chequeo(BAJADO.every((b) => b.final.startsWith('H29/ad2/')), 'carpeta del panel: ' + BAJADO.map((b) => b.final).join(' '));
+    if (MODO === 'rehace-sin') {
+      chequeo(malos === 0, 'adivinó mal');
+      chequeo(run.estado === 'terminado' || /no adivino|no sé/i.test(run.msg || ''), 'rehace-sin: ' + run.estado + ' ' + run.msg);
+      chequeo(run.estado === 'terminado' || AVISOS.some((a) => a.id === 'colaflow-frenado'), 'sin aviso de «frenó»');
+    }
+    if (MODO === 'costo') {
+      chequeo(run.estado === 'frenado' && /cuesta 10 puntos/.test(run.msg || ''), 'costo: ' + run.estado + ' ' + run.msg);
+      chequeo(nEnvios(true) === 0, 'mandó un video que cobra');
+      chequeo(AVISOS.some((a) => a.id === 'colaflow-frenado'), 'sin aviso de «frenó»');
+    }
+    if (MODO === 'error') {   // 26-10 (Leandro): un rechazo de Flow marca ESE clip y la cola sigue; nunca se reenvía
+      const b1 = items.find((i) => i.origen === 'broll');
+      const u1 = items.find((i) => i.origen === 'ugc');
+      const p1 = prog[b1.id] || {};
+      chequeo(run.estado === 'terminado', 'error: no terminó: ' + run.estado + ' ' + run.msg);
+      chequeo(p1.estado === 'error' && p1.rechazo && /no se pudo generar/i.test(p1.error || ''), 'error: el rechazado quedó ' + p1.estado + ' ' + p1.error);
+      chequeo(ENVIOS.filter((e) => e.prompt === b1.prompt_imagen).length === 1 && nEnvios(true) === 1, 'error: reenvió el rechazado o mandó su video');
+      chequeo((prog[u1.id] || {}).estado === 'hecho' && BAJADO.length === 3, 'error: el resto no siguió (' + (prog[u1.id] || {}).estado + ', ' + BAJADO.length + ' archivos)');
+      chequeo(AVISOS.some((a) => a.id === 'colaflow-rechazo'), 'error: sin aviso de rechazo');
+      chequeo(BADGE.some((b) => b === 'OK'), 'error: el ícono no dijo OK al terminar (' + BADGE.join(',') + ')');
+    }
+    chequeo(!NOTAS.some((n) => /NO REAL/.test(n)), 'clic no real: ' + NOTAS.filter((n) => /NO REAL/.test(n)).join(','));
+    chequeo(malos === 0, malos + ' archivos equivocados');
+    if (fallas.length) console.log('DEPURAR descargas', descargas.length, 'bajado', BAJADO.length, '\n  ' + items.map((i) => i.id + ' ' + JSON.stringify(Object.fromEntries(Object.entries(prog[i.id] || {}).filter(([k]) => /^t_|estado|fase|bajados|error/.test(k))))).join('\n  ').slice(0, 2500));
+    console.log('RUN', run.estado, (run.msg || '').slice(0, 160));
+    console.log('LOG\n  ' + (store.log || []).slice(fallas.length ? -45 : -14).join('\n  '));
+    if (fallas.length) console.log('NOTAS', NOTAS.join(' | ').slice(0, 800), '\nOPCIONES', JSON.stringify(store.opciones), '\nFAVS', [...d.querySelectorAll('[aria-label="Eliminar favorito"]')].map((b) => claveDeSrc((b.closest('.tile').querySelector('img') || {}).src)).join(','), 'ELEGIDA', JSON.stringify([...ELEGIDA]));
+    console.log(`VEREDICTO ${MODO} ${fallas.length ? 'FALLA' : 'OK'} · ${resumenLinea}` + (fallas.length ? '\n  - ' + [...new Set(fallas)].slice(0, 12).join('\n  - ') : ''));
+  } catch (e) {
+    console.log('VEREDICTO ' + MODO + ' FALLA (excepción) ' + (e && e.stack));
+  } finally {
+    if (srv) { await cli('apagar'); srv.kill(); }
+    try { fs.rmSync(TMP, { recursive: true, force: true }); } catch (e) { /* windows */ }
+    process.exit(0);
+  }
+})();
