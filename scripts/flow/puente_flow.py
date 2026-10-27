@@ -20,7 +20,14 @@ Uso:
   python scripts/flow/puente_flow.py ajustes --a-la-vez 3 [--pausa-envio 8-25] [--pausa-accion 1.2-3.5] [--avisos si|no]
   python scripts/flow/puente_flow.py tiempos [H29 | COLA-FLOW/2026-10-26_1330 | manifiesto.json] [--pieza c6]
   python scripts/flow/puente_flow.py tarea <task_id> · clave · apagar · servidor (primer plano)
+  python scripts/flow/puente_flow.py recargar [--esperar 60]   # 27-10: la extensión relee sus archivos del disco + F5 de Flow
+  python scripts/flow/puente_flow.py subir Downloads/AVATARS/foto.png [--nombre X]   # 27-10: sube una imagen al proyecto abierto
   --esperar N: segundos que espera el resultado (default 30; 0 = no espera).
+`recargar` y `subir` van SÓLO sin nada en vuelo (corriendo, tu mano, una elección, un envío generándose o dudoso, una
+descarga, un freno de cuenta → 409 / código 1 con el motivo). Antes de recargar se chequean los archivos (JSON y
+`node --check`). Tras recargar, Empezar/Seguir los toca SÓLO Leandro, desde el panel. `subir` sólo lee de la lista blanca:
+Downloads/AVATARS/ y Downloads/<tanda de la cola cargada>/ (.png .jpg .webp, ≤ 15 MB); el archivo lo sirve el puente
+(POST /api/archivo, con clave) y nunca una ruta fuera de esa lista.
 Con FRENO DE CUENTA o PAUSA SÓLO PANEL en la última foto, `empezar`/`seguir` se rechazan (409; sólo Leandro sigue,
 desde el panel), igual que `alternar` de un ítem DUDOSO (lo resuelve Leandro en el panel) y `elegir` con «Claude
 elige» apagado (el botón del panel, APAGADO por defecto; el puente nunca lo prende). La extensión también los
@@ -35,7 +42,9 @@ import hmac
 import json
 import mimetypes
 import os
+import re
 import secrets
+import shutil
 import subprocess
 import sys
 import threading
@@ -50,17 +59,64 @@ from urllib import request as urlreq
 
 AQUI = Path(__file__).resolve().parent              # scripts/flow
 RAIZ = AQUI.parents[1]                               # EdicionClaude
-DOWNLOADS = RAIZ.parent                              # C:\Users\user\Downloads
+DOWNLOADS = Path(os.environ.get("COLA_FLOW_DOWNLOADS") or RAIZ.parent)   # C:\Users\user\Downloads (la variable: sólo pruebas)
 EXT2 = AQUI / "extension-v2"
-VERSION = "0.3.0"
+VERSION = "0.4.0"
 PUERTO = int(os.environ.get("COLA_FLOW_PUERTO", "8790"))
 CASA = Path(os.environ.get("COLA_FLOW_HOME") or (Path.home() / ".cola-flow"))
 CLAVE_P = CASA / "clave.txt"
 LOG_P = CASA / "puente.log"
 VENCE_S = float(os.environ.get("COLA_FLOW_VENCE_S", "120"))   # tarea que nadie tomó / nadie contestó
 ACCIONES = {"cargar_cola", "cargar_broll", "cargar_ugc", "ajustes", "reintentar", "alternar",
-            "empezar", "seguir", "pausa", "frenar", "elegir", "claude_elige"}   # claude_elige: siempre 409 (sólo panel)
+            "empezar", "seguir", "pausa", "frenar", "elegir", "claude_elige",   # claude_elige: siempre 409 (sólo panel)
+            "recargar", "subir"}                                                 # 27-10 v2g: sólo sin nada en vuelo
 MAX_CUERPO = 30 * 1024 * 1024
+# 27-10 v2g: imágenes que el puente puede dar a la extensión (POST /api/archivo) — LISTA BLANCA chica, nunca otra ruta
+IMAGENES = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp"}
+MAX_IMAGEN = 15 * 1000 * 1000
+TANDA_RX = re.compile(r"^[^\W_][\w\- ]{0,40}$")   # «H29», «R71-LUNES»: sin barras ni puntos (ni «..»)
+
+
+def raices_subir(foto: dict | None) -> list[Path]:
+    """Downloads/AVATARS/ siempre + Downloads/<tanda> de la cola de tanda cargada (según la última foto)."""
+    r = [DOWNLOADS / "AVATARS"]
+    li = (foto or {}).get("lista") or {}
+    t = str(li.get("tanda") or "") if li.get("origen") == "cola" else ""
+    if t and TANDA_RX.match(t):
+        r.append(DOWNLOADS / t)
+    return r
+
+
+def _dentro(p: Path, raiz: Path) -> bool:
+    a, b = os.path.normcase(os.path.abspath(p)), os.path.normcase(os.path.abspath(raiz)).rstrip("\\/")
+    return a.startswith(b + os.sep)
+
+
+def ruta_subible(ruta: str, foto: dict | None) -> tuple[Path | None, str | None, int]:
+    """(archivo, None, 200) o (None, motivo, código HTTP). Primero la lista blanca por TEXTO (`..` incluido), después
+    la ruta REAL (un enlace/junction que sale de la lista no pasa), y recién ahí si existe, si es imagen y si pesa ≤ 15 MB."""
+    ruta = str(ruta or "").strip().strip('"')
+    if not ruta or "\x00" in ruta:
+        return None, "falta la ruta", 400
+    p = Path(ruta)
+    p = p if p.is_absolute() else DOWNLOADS / p
+    raices = raices_subir(foto)
+    fuera = "fuera de la lista blanca (sólo Downloads/AVATARS/ y Downloads/<tanda de la cola cargada>/): " + ruta
+    if not any(_dentro(p, r) for r in raices):
+        return None, fuera, 403
+    try:
+        real = p.resolve(strict=True)
+    except (OSError, RuntimeError):
+        return None, "no existe: " + ruta, 404
+    if not any(_dentro(real, r.resolve()) for r in raices if r.exists()):
+        return None, fuera, 403
+    if not real.is_file():
+        return None, "no es un archivo: " + ruta, 404
+    if real.suffix.lower() not in IMAGENES:
+        return None, "sólo imágenes .png .jpg .jpeg .webp: " + real.name, 415
+    if real.stat().st_size > MAX_IMAGEN:
+        return None, "pesa más de 15 MB: " + real.name, 413
+    return real, None, 200
 RUIDO = ("/api/pendientes", "/api/estado", "/api/status/", "/api/result/", "/api/health")
 
 
@@ -128,6 +184,20 @@ def traba_puente(foto: dict | None, accion: str, d: dict) -> str | None:
     «Claude elige» (APAGADO por defecto) lo cambia SÓLO Leandro en el panel; apagado, `elegir` del puente no va."""
     if accion == "claude_elige":
         return "Claude elige: sólo se cambia desde el panel (Leandro)"
+    if accion == "subir":   # 27-10 v2g: la ruta se mira acá (y otra vez en /api/archivo, cuando la pide la extensión)
+        _, err, _ = ruta_subible(str(d.get("ruta") or ""), foto)
+        if err:
+            return "No subo: " + err
+    if accion in ("recargar", "subir") and foto:
+        fc = foto.get("freno_cuenta")
+        if fc:
+            return f"FRENO DE CUENTA puesto («{str(fc.get('texto') or fc.get('motivo') or '')[:120]}»): ni recargo ni subo nada. Lo levanta Leandro, desde el panel"
+        run = foto.get("run") or {}
+        oc = [str(x) for x in foto.get("ocupado") or []]
+        if not oc and run.get("estado") in ("corriendo", "espera") and not run.get("cortado"):
+            oc = [f"la corrida está {run.get('estado')}" + (f": {run.get('msg')}" if run.get("msg") else "")]
+        if oc:
+            return f"No {'recargo' if accion == 'recargar' else 'subo'}: hay algo en vuelo — " + " · ".join(oc)[:600]
     if not foto:
         return None
     if accion == "elegir" and not foto.get("claude_elige"):
@@ -324,6 +394,17 @@ class Manejador(BaseHTTPRequestHandler):
             d = self._cuerpo()
         except Exception as e:
             return self._json(400, {"error": f"JSON inválido: {e}"})
+        if ruta == "/api/archivo":   # 27-10 v2g: una imagen de la LISTA BLANCA para la extensión (con clave); nunca otra ruta
+            with E.lock:
+                foto = E.foto
+            p, err, cod = ruta_subible(str(d.get("ruta") or ""), foto)
+            if err:
+                escribir_log(f"archivo rechazado ({cod}): {err[:160]}")
+                return self._json(cod, {"error": err})
+            b = p.read_bytes()
+            escribir_log(f"archivo {p.name} ({len(b)} bytes)")
+            return self._json(200, {"nombre": p.name, "mime": IMAGENES[p.suffix.lower()], "bytes": len(b),
+                                    "b64": base64.b64encode(b).decode("ascii")})
         if ruta == "/api/resultado":
             with E.lock:
                 t = E.tareas.get(str(d.get("task_id") or ""))
@@ -573,6 +654,12 @@ def cmd_estado(a) -> None:
     if f.get("sin_foto"):
         print("Sin foto todavía: la extensión no mandó su estado (¿Chrome abierto con la v2?)")
         return
+    disco, ver = version_disco(), f.get("version")
+    if disco and ver and disco != ver:   # 27-10 v2g: el código del disco cambió y Chrome sigue con el viejo
+        print(f"⚠ la extensión en Chrome es v{ver} y en el disco v{disco}: puente_flow.py recargar")
+    rc = f.get("recarga") or {}
+    if rc.get("estado") == "hecha" and rc.get("hecha"):
+        print(f"Última recarga: {str(rc['hecha'].get('hora') or '')[11:19]} (v{rc.get('de')} → v{rc['hecha'].get('version')})")
     li, run, cfg = f.get("lista") or {}, f.get("run") or {}, f.get("cfg") or {}
     if li:
         print(f"Lista: {li.get('origen')} {li.get('tanda') or li.get('corrida') or ''} · {li.get('items')} ítems"
@@ -736,6 +823,91 @@ def cmd_ajustes(a) -> None:
     mostrar(encargar("ajustes", d, a.esperar))
 
 
+def version_disco() -> str | None:
+    try:
+        return json.loads((EXT2 / "manifest.json").read_text(encoding="utf-8")).get("version")
+    except Exception:
+        return None
+
+
+def chequear_extension() -> list[str]:
+    """27-10 v2g: antes de recargar, que lo del disco CARGUE (un error deja la extensión muerta en chrome://extensions)."""
+    malos = []
+    for n in ("manifest.json", "selectores.json", "selectores-v2.json"):
+        try:
+            json.loads((EXT2 / n).read_text(encoding="utf-8"))
+        except Exception as e:
+            malos.append(f"{n}: {e}")
+    node = shutil.which("node")
+    for js in sorted(EXT2.glob("*.js")):
+        if not node:
+            malos.append("sin node para `node --check` (instalalo o usá --sin-chequeo)")
+            break
+        p = subprocess.run([node, "--check", str(js)], capture_output=True, text=True, encoding="utf-8", errors="replace",
+                           timeout=60, creationflags=0x08000000 if os.name == "nt" else 0)
+        if p.returncode:
+            err = [x for x in (p.stderr or p.stdout or "").strip().splitlines() if x.strip()]
+            malos.append(f"{js.name}: {err[-1] if err else 'node --check falló'}")
+    try:
+        if json.loads((AQUI / "selectores.json").read_text(encoding="utf-8")) != json.loads((EXT2 / "selectores.json").read_text(encoding="utf-8")):
+            print("⚠ extension-v2/selectores.json difiere del vivo (scripts/flow/selectores.json): se recarga igual")
+    except Exception:
+        pass
+    return malos
+
+
+def cmd_recargar(a) -> None:
+    if not a.sin_chequeo:
+        malos = chequear_extension()
+        if malos:
+            print("✗ recargar: lo del disco no cargaría (no recargo):\n  " + "\n  ".join(malos))
+            sys.exit(2)
+    disco = version_disco()
+    t = encargar("recargar", {}, 30)
+    res = (t or {}).get("resultado") or {}
+    if not t or t.get("estado") != "hecha" or not res.get("ok", True):
+        return mostrar(t)
+    tid, de = t.get("task_id"), res.get("de")
+    print(f"… recargando la extensión (v{de}); F5 en {res.get('pestanas', 0)} pestaña(s) de Flow")
+    fin = time.time() + max(5.0, a.esperar)
+    while time.time() < fin:
+        time.sleep(1)
+        st, f = llamar("GET", "/api/estado")
+        if st is None:
+            sys.exit("El puente se apagó")
+        rc = (f or {}).get("recarga") or {}
+        if rc.get("task") == tid and rc.get("estado") == "hecha" and rc.get("hecha"):
+            h = rc["hecha"]
+            v = (f.get("puente") or {}).get("extension_vista_s")
+            print(f"✓ recargada: v{de} → v{h.get('version')} · F5 en {h.get('pestanas', 0)} pestaña(s) de Flow · "
+                  f"extensión vista hace {0 if v is None else v:.0f} s")
+            if disco and h.get("version") != disco:
+                print(f"⚠ cargó v{h.get('version')} pero el disco dice v{disco}: ¿otra carpeta cargada en chrome://extensions?")
+            print("  Empezar / Seguir: SÓLO Leandro, desde el panel (la recarga cierra el panel: se abre con el ícono).")
+            return
+    print(f"✗ recargar: la extensión no volvió en {a.esperar:.0f} s. Mirá chrome://extensions (¿un error en el código?) "
+          f"y `puente_flow.py estado`.")
+    sys.exit(1)
+
+
+def cmd_subir(a) -> None:
+    p = Path(a.archivo)
+    if not p.is_absolute():
+        p = (Path.cwd() / p) if (Path.cwd() / p).exists() else DOWNLOADS / p
+    try:
+        rel = p.resolve().relative_to(DOWNLOADS.resolve()).as_posix()
+    except ValueError:
+        rel = str(p)
+    _, err, _ = ruta_subible(rel, llamar("GET", "/api/estado")[1])
+    if err and "lista blanca" not in err:   # la lista blanca la decide el puente (409), con la cola que tiene cargada
+        print(f"✗ subir: {err}")
+        sys.exit(1)
+    nombre = a.nombre or p.name
+    if not Path(nombre).suffix:
+        nombre += p.suffix
+    mostrar(encargar("subir", {"ruta": rel, "nombre": nombre}, a.esperar))
+
+
 def main() -> None:
     # 27-10: consola cp1252 + «⚠/✗» = UnicodeEncodeError (la tarea ya quedó encargada y el «✗ … sólo el panel» no se ve)
     for s in (sys.stdout, sys.stderr):
@@ -800,6 +972,13 @@ def main() -> None:
     p.add_argument("--raiz", help="carpeta base (default: Downloads)")
     p = sub.add_parser("tarea")
     p.add_argument("task_id")
+    p = sub.add_parser("recargar", help="la extensión relee sus archivos del disco + F5 de Flow (sólo sin nada en vuelo)")
+    p.add_argument("--esperar", type=float, default=60, help="segundos que espera a que vuelva (default 60)")
+    p.add_argument("--sin-chequeo", dest="sin_chequeo", action="store_true", help="no correr JSON + node --check antes")
+    p = sub.add_parser("subir", help="sube una imagen (Downloads/AVATARS/ o la carpeta de la tanda) al proyecto abierto")
+    p.add_argument("archivo")
+    p.add_argument("--nombre", help="nombre con el que se sube (default: el del archivo)")
+    p.add_argument("--esperar", type=float, default=120, help="segundos de espera del resultado (default 120)")
     a = ap.parse_args()
 
     if a.cmd == "servidor":
@@ -831,6 +1010,10 @@ def main() -> None:
         return cmd_ugc(a)
     if a.cmd == "ajustes":
         return cmd_ajustes(a)
+    if a.cmd == "recargar":
+        return cmd_recargar(a)
+    if a.cmd == "subir":
+        return cmd_subir(a)
     if a.cmd == "elegir":
         return mostrar(encargar("elegir", {"item": a.item, "n": a.n}, a.esperar))
     if a.cmd == "alternar":

@@ -3,6 +3,7 @@
 Hace lo mismo que la v1 (clic real, frenos, nombres con id) y suma tres cosas: dos apartados donde **pegás bloques**,
 **varios envíos a la vez** (de 1 a 3, por defecto 3) y un **puente local** para que Claude la maneje desde la terminal.
 ⚠ Al 26-10 sólo se probó contra una maqueta. Lo que falta probar está en `scripts/flow/FLOW-MAPA.md` § Extensión v2.
+(27-10, v0.4.0) Lo nuevo —`recargar`, `subir` y la subida automática del producto— también se probó sólo contra la maqueta.
 
 ## Cargarla (una vez)
 1. Andá a `chrome://extensions` y **apagá «Cola Flow» (la v1)** con su interruptor. Si quedan las dos prendidas, se pisan las descargas.
@@ -53,7 +54,8 @@ Si no ponés carpeta, todo va a `Downloads/COLA-FLOW/<AAAA-MM-DD_HHMM>/`. En la 
 - Durante una corrida no descargues ni generes nada a mano en esa pestaña (se lleva el nombre de la cola), dejá el panel abierto y la pestaña de Flow al frente.
 - Frena y nunca adivina si aparecen tarjetas que no sabe de qué envío son.
 - Te avisa con una notificación de Chrome y con el ícono: STOP (cuenta) · ! (frenó) · ? (tu mano o elección) · II (pausa).
-- «Falta tu mano»: hacé en Flow lo que dice el mensaje y tocá **Seguir** (no Frenar: si frenás, al volver a Empezar la extensión saca lo que pusiste). En un proyecto NUEVO el frasco no está: «Poné el producto» = arrastrá `Downloads/AVATARS/productoMentra.png` a la caja del prompt y **Seguir** (27-10, H29 c6).
+- «Falta tu mano»: hacé en Flow lo que dice el mensaje y tocá **Seguir** (no Frenar: si frenás, al volver a Empezar la extensión saca lo que pusiste).
+- **El producto en un proyecto NUEVO (27-10, v0.4.0):** si el frasco no está en el proyecto, la extensión lo **sube sola** desde `Downloads/AVATARS/productoMentra.png` (el archivo lo da el puente: tiene que estar prendido; se arrastra como «Subir» del UGC), espera la tarjeta nueva, la pone en la petición y verifica que el ingrediente sea esa imagen. Si una imagen de la lista se está generando, espera a que termine (así no confunde las tarjetas). Si algo falla (el archivo no está, la tarjeta no aparece en 90 s, aparecen dos tarjetas nuevas, el ingrediente no calza) te pide la mano como antes: «Poné el producto» = arrastrá ese archivo a la caja del prompt y **Seguir**; «…revisalo» = mirá que el ingrediente sea el frasco y **Seguir**. En la misma corrida no lo vuelve a intentar.
 - Al terminar muestra un resumen: listos, con error, esperando elección y minutos.
 - En **Avanzado**: el ritmo, el modelo de video, los avisos, reintentar los fallados, vaciar la lista y la clave del puente.
 
@@ -62,6 +64,11 @@ Si no ponés carpeta, todo va a `Downloads/COLA-FLOW/<AAAA-MM-DD_HHMM>/`. En la 
 2. La extensión se empareja sola. La clave queda en `~/.cola-flow/clave.txt`, fuera de git.
 3. Si el chip del panel dice «puente apagado» con el puente prendido: corré `puente_flow.py clave` y pegá la clave en Avanzado › Clave.
 4. La cola.json de una tanda entra SÓLO por acá: `puente_flow.py cola H29 --pieza c6`. `puente_flow.py estado` muestra arriba los frenos, pausas, dudosos y rechazados; con un cartel rojo, «3 rechazos de 5» o una pausa «sólo panel» (recarga, cambio de página, error desconocido), el «seguir» y el «empezar» del puente se rechazan. Con la corrida en marcha, `ajustes` del puente no cambia «a la vez», pausas, modelos ni producto (eso lo cambiás vos en el panel).
+
+5. **Recargar y subir (27-10, v0.4.0; Leandro lo aprobó en el chat 10).** Los dos van SÓLO sin nada en vuelo: ni la corrida corriendo o esperando (tu mano, una elección, un dudoso), ni un envío generándose, ni una subida, ni una descarga pedida o en curso, ni un freno de cuenta. Si hay algo, el puente contesta 409 con el motivo y no hace nada. Una **pausa** sin nada en vuelo sí se puede.
+   - `puente_flow.py recargar`: primero chequea que lo del disco cargue (JSON + `node --check`; si no, no recarga). Después la extensión relee sus archivos (`chrome.runtime.reload`) y hace F5 en las pestañas de proyectos de Flow (con freno de cuenta, ninguno). La lista y el avance quedan (viven en el storage). Al volver, **Empezar y Seguir los tocás vos, en el panel**, siempre (el puente se rechaza). La recarga cierra el panel: abrilo con el ícono.
+   - `puente_flow.py subir <archivo> [--nombre X]`: sube una imagen al proyecto abierto. Sólo de `Downloads/AVATARS/` o de la carpeta de la tanda de la cola cargada; sólo .png .jpg .webp de hasta 15 MB. Si subís `productoMentra.png`, la próxima corrida lo usa sin subirlo de nuevo.
+   - Lo que sigue siendo **sólo tuyo, desde el panel**: Empezar y Seguir tras una recarga, levantar un freno de cuenta, Reintentar y saltear rechazados, resolver un dudoso y prender «Claude elige».
 
 Con el puente apagado, el panel funciona igual. Los comandos están en `scripts/_RECETAS.md` § puente_flow.py. La
 extensión es la que le pregunta al puente (el puente nunca le habla a Chrome). Al service worker lo mantienen

@@ -199,6 +199,7 @@ async function manejar(msg, sender) {
       return { ok: true, id };
     }
     case 'selectores': return { ok: true, data: await selectores() };
+    case 'archivo': return traerArchivo(msg.ruta);   // (27-10 v2g) una imagen del disco, por el puente (lista blanca + clave)
     case 'avisar': await avisar(msg); empujarPronto(); return { ok: true };
     default: return { ok: false, error: 'mensaje desconocido: ' + msg.type };
   }
@@ -233,12 +234,12 @@ async function configPuente() {
   puLeido = true;
   return PU;
 }
-async function pedir(path, body) {
+async function pedir(path, body, ms) {
   const { puenteClave } = await S.get('puenteClave');
   const h = { 'Content-Type': 'application/json' };
   if (puenteClave) h['X-API-Key'] = puenteClave;
   const ctl = new AbortController();
-  const to = setTimeout(() => ctl.abort(), 8000);
+  const to = setTimeout(() => ctl.abort(), ms || 8000);
   try {
     const r = await fetch(PU.url + path, { method: body ? 'POST' : 'GET', headers: h, body: body ? JSON.stringify(body) : undefined, signal: ctl.signal, cache: 'no-store' });
     let d = null;
@@ -273,11 +274,12 @@ async function tickPuente() {
     for (const t of tareas) {
       let res;
       // origen FORZADO: lo que manda el puente nunca pasa por «panel» (aunque la tarea lo diga)
-      try { res = await ejecutar({ accion: t.accion, datos: t.datos, origen: 'puente' }); } catch (e) { res = { ok: false, error: String((e && e.message) || e) }; }
+      try { res = await ejecutar({ accion: t.accion, datos: t.datos, origen: 'puente', task: t.task_id }); } catch (e) { res = { ok: false, error: String((e && e.message) || e) }; }
       res = res || { ok: false, error: 'sin respuesta' };
       await pedir('/api/resultado', { task_id: t.task_id, ok: !!res.ok, error: res.ok ? null : res.error || 'falló', datos: res });
     }
     if (tareas.length || sucio || Date.now() - ultimoEmpuje > 10e3) await empujar();
+    if (recargaProg) recargarYa();   // (27-10 v2g) el resultado y la foto ya salieron: ahora sí se recarga
   } catch (e) {
     await marcarPuente(false, 'apagado');
     proximo = Date.now() + PU.reintento_s * 1000;
@@ -352,8 +354,35 @@ async function ejecutar(t) {
       await S.set({ claudeElige: !!d.si });
       return { ok: true, claude_elige: !!d.si };
     }
+    // (27-10 v2g) Claude recarga la extensión (relee los archivos del disco) + F5 de la pestaña de Flow, SÓLO sin nada en
+    // vuelo (CF.ocupado + lo que la pestaña tiene en memoria). El estado vive en chrome.storage: no se pierde. Al volver,
+    // Empezar / Seguir quedan SÓLO del panel (trasRecarga).
+    case 'recargar': {
+      const motivos = await ocupadoAhora();
+      if (motivos.length) return { ok: false, error: 'No recargo: hay algo en vuelo — ' + motivos.join(' · '), en_vuelo: motivos };
+      if (typeof chrome.runtime.reload !== 'function') return { ok: false, error: 'chrome.runtime.reload no está' };
+      const de = chrome.runtime.getManifest().version;
+      const tabs = await pestanasFlow();
+      await S.set({ recarga: { estado: 'pedida', t: Date.now(), hora: CF.hora(), de, sw: SWID, task: t.task || null, tabs: tabs.map((x) => x.id), origen: t.origen || 'puente' } });
+      if (!recargaProg) recargaProg = setTimeout(recargarYa, 1500);   // el puente: tickPuente recarga apenas sale el resultado
+      return { ok: true, recargando: true, de, pestanas: tabs.length };
+    }
+    // (27-10 v2g) subir una imagen del disco al proyecto abierto (el archivo lo da el puente: lista blanca + clave)
+    case 'subir': {
+      const motivos = await ocupadoAhora();
+      if (motivos.length) return { ok: false, error: 'No subo: hay algo en vuelo — ' + motivos.join(' · '), en_vuelo: motivos };
+      const tab = await pestana();
+      if (!tab) return { ok: false, error: 'No hay una pestaña de Flow abierta (abrí el proyecto y dejala al frente)' };
+      const a = await traerArchivo(d.ruta);
+      if (!a.ok) return a;
+      return aTab(tab, { tipo: 'subir', nombre: d.nombre || a.nombre, mime: a.mime, b64: a.b64, origen: t.origen === 'panel' ? 'panel' : 'puente' });
+    }
     case 'empezar': case 'seguir': case 'pausa': case 'frenar': case 'elegir': {
       const origen = t.origen === 'panel' ? 'panel' : 'puente';
+      if (['empezar', 'seguir'].includes(t.accion)) {   // (27-10 v2g) con una recarga pedida (≤ 1,5 s) no arranca nada: se recarga primero
+        const { recarga } = await S.get('recarga');
+        if (recarga && recarga.estado === 'pedida' && Date.now() - (recarga.t || 0) < 120e3) return { ok: false, error: 'Claude está recargando la extensión: esperá unos segundos y tocá de nuevo' };
+      }
       if (['empezar', 'seguir'].includes(t.accion) && origen !== 'panel') {   // freno de cuenta / pausa de Leandro
         const { frenoCuenta, run = {} } = await S.get(['frenoCuenta', 'run']);
         if (frenoCuenta || run.soloPanel) return { ok: false, error: 'Frenó por: ' + (frenoCuenta ? frenoCuenta.motivo + ' — «' + String(frenoCuenta.texto || '').slice(0, 120) + '»' : run.soloPanel) + '. Sólo Leandro puede seguir, desde el panel' };
@@ -384,7 +413,8 @@ function dudosoDe(p) {
   return { tipo: c ? (c === 'g_img' ? 'imagen' : 'video') : null, desde: g.clic || null, motivo: p.error || null, avisado: g.avisado || null };
 }
 async function foto() {
-  const { cola, prog = {}, run = {}, log = [], cfg = {}, opciones, resumen, puente, frenoCuenta, claudeElige } = await S.get(['cola', 'prog', 'run', 'log', 'cfg', 'opciones', 'resumen', 'puente', 'frenoCuenta', 'claudeElige']);
+  const todo = await S.get(['cola', 'prog', 'run', 'log', 'cfg', 'opciones', 'resumen', 'puente', 'frenoCuenta', 'claudeElige', ...CF.CLAVES_OCUPADO]);
+  const { cola, prog = {}, run = {}, log = [], cfg = {}, opciones, resumen, puente, frenoCuenta, claudeElige, recarga } = todo;
   const items = (cola ? cola.items : []).filter((it) => !cfg.filtroPieza || it.pieza === cfg.filtroPieza).map((it) => {
     const p = prog[it.id] || {};
     return {
@@ -406,6 +436,9 @@ async function foto() {
     necesita_mano: run.estado === 'espera' && run.mano ? run.msg : null,
     freno_cuenta: frenoCuenta || null, solo_panel: run.soloPanel || null, claude_elige: !!claudeElige,
     resumen: resumen || null, log: log.slice(-30), puente: puente || null,
+    // (27-10 v2g) lo que el puente mira antes de encargar `recargar` / `subir` (2.ª llave) y cómo volvió la última recarga
+    ocupado: CF.ocupado(todo),
+    recarga: recarga ? { estado: recarga.estado, hora: recarga.hora || null, de: recarga.de || null, task: recarga.task || null, hecha: recarga.hecha || null } : null,
   };
 }
 async function empujar() {
@@ -442,9 +475,68 @@ async function insignia() {
   } catch (e) { /* sin ícono no se rompe nada */ }
 }
 insignia();
-const INTERNAS = new Set(['puente', 'puenteClave', 'nombres', 'bajadas', 'ugcImagen', 'borrador']);
+const INTERNAS = new Set(['puente', 'puenteClave', 'nombres', 'bajadas', 'ugcImagen', 'borrador', 'productoSubido']);
 chrome.storage.onChanged.addListener((ch, area) => {
   if (area === 'local' && (ch.run || ch.frenoCuenta)) insignia();
   if (area === 'local' && Object.keys(ch).some((k) => !INTERNAS.has(k))) { sucio = true; empujarPronto(); }
 });
 chrome.alarms.onAlarm.addListener((a) => { if (a.name === 'puente') tickPuente(); });
+
+// ---------------------------------------------------------------- (27-10 v2g) RECARGAR la extensión y SUBIR archivos
+const SWID = Math.random().toString(36).slice(2, 10);   // este arranque del service worker (la recarga lo cambia)
+let recargaProg = null;
+function recargarYa() {
+  clearTimeout(recargaProg);
+  recargaProg = null;
+  try { chrome.runtime.reload(); } catch (e) { /* sin reload: queda «pedida» y vence sola a los 120 s */ }
+}
+// las pestañas de Flow con el content script viejo (huérfano tras la recarga): las de un proyecto + la de la corrida
+async function pestanasFlow() {
+  const out = new Map();
+  for (const t of await chrome.tabs.query({ url: 'https://flow.google.com/project/*' }).catch(() => [])) out.set(t.id, t);
+  const { run } = await S.get('run');
+  if (run && run.tabId && !out.has(run.tabId)) {
+    const t = await chrome.tabs.get(run.tabId).catch(() => null);
+    if (t && /^https:\/\/flow\.google\.com\//.test(t.url || '')) out.set(t.id, t);
+  }
+  return [...out.values()];
+}
+// en vuelo = lo del storage (CF.ocupado) + lo que la pestaña tiene en memoria (preparando un envío, tu mano, bajando, subiendo)
+async function ocupadoAhora() {
+  const m = CF.ocupado(await S.get(CF.CLAVES_OCUPADO));
+  for (const t of await pestanasFlow()) {
+    const r = await Promise.race([aTab(t.id, { tipo: 'ocupado' }), new Promise((ok) => setTimeout(() => ok(null), 3000))]);
+    if (r && r.ok && Array.isArray(r.motivos)) m.push(...r.motivos);
+  }
+  return [...new Set(m)];
+}
+async function traerArchivo(ruta) {
+  await configPuente();
+  try {
+    const r = await pedir('/api/archivo', { ruta: String(ruta || '') }, 30000);
+    if (r.status !== 200 || !r.d.b64) return { ok: false, error: 'el puente no lo dio (' + r.status + '): ' + (r.d.error || 'sin archivo') };
+    return { ok: true, nombre: r.d.nombre, mime: r.d.mime || 'image/png', b64: r.d.b64, bytes: r.d.bytes || null };
+  } catch (e) {
+    return { ok: false, error: 'puente apagado (python scripts/flow/puente_flow.py prender)' };
+  }
+}
+// al arrancar DESPUÉS de una recarga pedida: Empezar/Seguir SÓLO del panel, F5 de las pestañas de Flow, «hecha» para el puente
+async function trasRecarga() {
+  const hizo = await enSerie(async () => {
+    const { recarga, run, cola, frenoCuenta } = await S.get(['recarga', 'run', 'cola', 'frenoCuenta']);
+    if (!recarga || recarga.estado !== 'pedida' || recarga.sw === SWID) return false;
+    if (Date.now() - (recarga.t || 0) > 120e3) { await S.set({ recarga: { ...recarga, estado: 'vencida' } }); return false; }
+    const version = chrome.runtime.getManifest().version;
+    if (cola) {
+      const msg = 'Claude recargó la extensión (v' + version + '): mirá Flow y tocá Seguir o Empezar en el panel';
+      await S.set({ run: { ...(run || { estado: 'inactivo', msg: '' }), soloPanel: (run && run.soloPanel) || msg } });
+    }
+    await S.set({ recarga: { ...recarga, estado: 'recargando', sw: SWID } });
+    let n = 0;
+    if (!frenoCuenta) for (const t of await pestanasFlow()) { await chrome.tabs.reload(t.id).then(() => n++, () => {}); }   // con freno de cuenta, ni un F5
+    await S.set({ recarga: { ...recarga, estado: 'hecha', sw: SWID, hecha: { hora: CF.hora(), version, pestanas: n } } });
+    return true;
+  }).catch(() => false);
+  if (hizo) { proximo = 0; tickPuente(); }
+}
+trasRecarga();

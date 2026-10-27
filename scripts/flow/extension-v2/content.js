@@ -829,11 +829,18 @@
   async function ponerImagen(ref, modo, que, idRef) {
     const antes = chips().length;
     let como = null;
+    // (27-10 v2g) el PRODUCTO: si ya lo subí a este proyecto, lo busco por su tarjeta (clave/huella), no sólo por el nombre
+    const esProducto = !ref.key && !!X.producto_nombre && norm(ref.titulo || '') === norm(X.producto_nombre);
+    if (esProducto) ref = (await productoConocido()) || ref;
     const t = buscarTarjeta(ref);
+    let sub = null;
     if (t && (await blando(porMenu(t, antes, modo), false))) como = 'el menú de la tarjeta';
     else if (await blando(porLista(ref, antes, modo), false)) como = 'la lista';
+    else if (esProducto && (sub = await subirProducto(modo, antes)).ok) como = 'la subida automática (' + V.producto_archivo + ')';
     else {
-      await pedirMano('Poné ' + que + (ref.titulo ? ' («' + ref.titulo + '»)' : '') + ' y tocá Seguir');
+      if (sub && !sub.ok) await log('· ' + que + ': no lo subí solo (' + sub.motivo + '): te pido la mano');
+      await pedirMano(sub && sub.chipPuesto ? 'Subí ' + X.producto_nombre + ' y lo puse, pero no pude confirmar que el ingrediente sea ése: revisalo en la petición y tocá Seguir'
+        : 'Poné ' + que + (ref.titulo ? ' («' + ref.titulo + '»)' : '') + ' y tocá Seguir');
       if (chips().length <= antes) throw new Error('No quedó ' + que + ' en la petición');
       como = 'tu mano';
     }
@@ -849,6 +856,111 @@
   async function refDe(id) {
     const p = await prog(id);
     return p.elegida || p.ref_aprendida || { titulo: id };
+  }
+
+  // ------------------------------------------------------------------ (27-10 v2g) SUBIR una imagen del disco (la da el puente)
+  // Mismo drop sintético que subirSujeto (FLOW-MAPA «subir archivo»: DragEvent drop con File en el centro, aparece a los
+  // ~10 s). La subida = una tarjeta de IMAGEN nueva (no estaba antes del drop, no es de un envío nuestro): por su NOMBRE
+  // primero; si no, la ÚNICA nueva. Dos o más sin nombre → no adivina. Nunca con un aviso de cuenta (cuentaYa antes del drop).
+  let ocupadoEn = '';                               // subiendo ahora (lo mira «recargar» / «subir» del puente)
+  let PRODUCTO = { falta: false, fallo: null };     // falta = no está en el proyecto y espera a que no haya imágenes generándose
+  const proyecto = () => location.origin + location.pathname;
+  async function productoConocido() {
+    const p = ((await leer('productoSubido')) || {})[proyecto()];
+    return p && p.ref && p.ref.key ? { ...p.ref } : null;
+  }
+  const imagenEnVuelo = () => gruposActivos().some((a) => a.g.tipo === 'imagen' && a.g.clic && !a.g.completo);
+  async function soltarYEsperar(a, o) {   // a = {nombre, mime, b64} (null = ya se soltó: sólo espera) · → {t, porNombre} | {error}
+    const vigilar = async () => {
+      if (alarma) throw new Stop(alarma.motivo);
+      if (parar) throw new Stop(parar);
+      if (o.corrida && urlInicio && location.href.split(/[?#]/)[0] !== urlInicio) await gate();   // cambio de página: gate() frena (sólo panel)
+      cuentaYa();
+    };
+    const ts = tiles();
+    const keys = new Set(o.keys || ts.map((t) => t.key).filter(Boolean));
+    const snap = new WeakSet(o.keys ? [] : ts.map((t) => t.root));
+    const base = norm(String(o.nombre || (a && a.nombre) || '').replace(/\.[^.]+$/, ''));
+    if (a) {
+      const bin = atob(a.b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const file = new File([bytes], a.nombre, { type: a.mime || 'image/png' });
+      const dt = new DataTransfer();
+      dt.items.add(file);
+      const dest = document.elementFromPoint(innerWidth / 2, innerHeight / 2) || document.body;
+      await vigilar();
+      if (o.antes) await o.antes([...keys]);   // marca «ya se soltó» ANTES del drop (un corte en la espera no la suelta 2 veces)
+      cuentaYa();
+      for (const type of ['dragenter', 'dragover', 'drop']) dest.dispatchEvent(new DragEvent(type, { bubbles: true, cancelable: true, dataTransfer: dt }));
+      await log('Subiendo ' + a.nombre + ' (aparece a los ~10 s)…');
+    }
+    const ajena = (x) => [...MEM.values()].some((m) => m.anclas.some((A) => A.isConnected && ligado(A, x.root)));
+    const conocidas = new Set(ITEMS.flatMap((it) => ['g_img', 'g_vid'].flatMap((c) => ((PROG[it.id] || {})[c] || {}).keys || [])));
+    const t0 = Date.now();
+    let varias = 0;
+    for (;;) {
+      await vigilar();
+      const c = tiles().filter((x) => x.clase === 'imagen' && x.key && !keys.has(x.key) && !snap.has(x.root) && !conocidas.has(x.key) && !ajena(x));
+      const porNombre = base ? c.filter((x) => norm(tituloTarjeta(x.tile) + ' ' + (x.el.getAttribute('alt') || '')).includes(base)) : [];
+      if (porNombre.length === 1) return { t: porNombre[0], porNombre: true };
+      if (c.length === 1) return { t: c[0], porNombre: false };
+      if (c.length > 1 && ++varias >= 3) return { error: 'tras subir aparecieron ' + c.length + ' imágenes nuevas y ninguna (o más de una) dice «' + base + '»: no sé cuál es' };
+      if (Date.now() - t0 > (V.subida_espera_s || 90) * 1000) return { error: 'la imagen subida no apareció en ' + (V.subida_espera_s || 90) + ' s' };
+      await raw(1000);
+    }
+  }
+  // el producto no está en el proyecto (ni por la tarjeta ni por la lista): lo sube solo desde el disco (V.producto_archivo),
+  // lo pone como ingrediente y verifica el chip por la HUELLA de la imagen. Algo falla → {ok:false} y ponerImagen pide la mano.
+  async function subirProducto(modo, antes) {
+    if (V.producto_subir === false || !V.producto_archivo) return { ok: false, motivo: 'subida automática apagada' };
+    if (PRODUCTO.fallo) return { ok: false, motivo: PRODUCTO.fallo };
+    // una imagen NUESTRA generándose: su tarjeta podría confundirse con la subida → el ítem vuelve a la cola sin mandar
+    // nada (Aplazar) y plan() no manda lo que pide el producto hasta que no quede ninguna generándose
+    if (imagenEnVuelo()) {
+      if (!PRODUCTO.falta) await log('· ' + X.producto_nombre + ' no está en el proyecto: lo subo cuando terminen las imágenes que se generan');
+      PRODUCTO.falta = true;
+      throw new Aplazar('producto');
+    }
+    PRODUCTO.falta = true;
+    const proy = proyecto();
+    const todo = (await leer('productoSubido')) || {};
+    const prev = todo[proy] || {};
+    const reanuda = !!(prev.subiendo && Date.now() - (prev.subiendo.t || 0) < 5 * 60e3);   // se soltó y un corte cortó la espera
+    let a = null;
+    if (!reanuda) {
+      a = await bg({ type: 'archivo', ruta: V.producto_archivo });
+      if (!a.ok) { PRODUCTO.fallo = 'no pude traer ' + V.producto_archivo + ': ' + a.error; return { ok: false, motivo: PRODUCTO.fallo }; }
+      a.nombre = X.producto_nombre + (/\.[a-z0-9]+$/i.exec(a.nombre || '') || ['.png'])[0];
+    }
+    const guardar = async (x) => { const m = (await leer('productoSubido')) || {}; m[proy] = x; await S.set({ productoSubido: m }); };
+    ocupadoEn = 'subiendo ' + X.producto_nombre;
+    let r;
+    try {
+      r = await soltarYEsperar(a, { corrida: true, nombre: X.producto_nombre, keys: reanuda ? prev.subiendo.keys : null,
+        antes: (keys) => guardar({ ...prev, subiendo: { t: Date.now(), keys } }) });
+    } finally { ocupadoEn = ''; }
+    if (r.error) { await guardar({ ...prev, subiendo: null }); PRODUCTO.fallo = r.error; return { ok: false, motivo: r.error }; }
+    const ref = { key: r.t.key, srcH: r.t.srcH, titulo: tituloTarjeta(r.t.tile) || X.producto_nombre, porNombre: r.porNombre };
+    await guardar({ ref, t: Date.now(), subiendo: null });
+    await log('· ' + X.producto_nombre + ' subido al proyecto (' + (r.porNombre ? 'por su nombre' : 'la única imagen nueva') + ')');
+    await raw(1500);
+    let puesto = chips().length > antes;   // ¿el drop ya lo puso en la petición? (SIN PROBAR en Flow real)
+    if (!puesto) {
+      const tt = tiles().find((x) => x.clase === 'imagen' && x.key === ref.key);
+      puesto = (tt && (await blando(porMenu(tt, antes, modo), false))) || (await blando(porLista(ref, antes, modo), false));
+    }
+    if (!puesto) { PRODUCTO.fallo = 'lo subí pero no lo pude poner en la petición'; return { ok: false, motivo: PRODUCTO.fallo }; }
+    const ch = chips()[chips().length - 1];
+    const im = ch && ch.querySelector('img:not([alt=cancel])');
+    const h = im ? huella(im.currentSrc || im.src) : '';
+    if (chips().length !== antes + 1 || !h || h !== ref.srcH) {
+      await log('⚠ el ingrediente no calza con la imagen subida (chips ' + antes + '→' + chips().length + ', huella ' + (h || '-') + ' ≠ ' + (ref.srcH || '-') + ')');
+      PRODUCTO.fallo = 'el chip no calza con la imagen subida';
+      return { ok: false, motivo: PRODUCTO.fallo, chipPuesto: true };
+    }
+    PRODUCTO.falta = false;
+    return { ok: true };
   }
 
   // ------------------------------------------------------------------ prompt y costo — v1
@@ -1781,6 +1893,8 @@
       if (typeof dep === 'string') return invalido(it, dep);
       if (hayDudoso) break;   // un DUDOSO (de imagen o de video) frena las imágenes y los videos (abajo)
       faltaImagen = true;
+      // (27-10 v2g) falta el producto en el proyecto: lo que lo pide espera a que no haya imágenes nuestras generándose (así la subida no se confunde)
+      if (PRODUCTO.falta && producto(it, it.prompt_imagen) && imagenEnVuelo()) continue;
       if (libre('imagen')) return { que: 'imagen', item: it, fn: () => enviarImagen(it) };
       break;
     }
@@ -1868,6 +1982,7 @@
     parar = null;
     pausa = null;
     urlInicio = '';
+    PRODUCTO = { falta: false, fallo: null };   // (27-10 v2g) cada corrida vuelve a probar la subida automática del producto
     latido = setInterval(() => { setRun({ vivo: Date.now() }); }, 5000);
     let ultimoEstado = '';
     try {
@@ -1956,7 +2071,7 @@
             }
             if (e instanceof Aplazar) {   // pausa (o error nuevo) ANTES del clic: no salió nada; vuelve al seguir
               await limpiar();
-              await log('· ' + (id || paso.que) + ' queda para cuando sigas (no salió nada)');
+              await log('· ' + (id || paso.que) + (e.message === 'producto' ? ' espera la subida de ' + X.producto_nombre + ' (no salió nada)' : ' queda para cuando sigas (no salió nada)'));
               continue;
             }
             if (e instanceof Dudoso) continue;   // ya quedó anotado: dudoso + pausa + aviso
@@ -2146,6 +2261,48 @@
         return corriendo ? enCola(() => { ELECCION.delete(c.item); return alternar(c.item, c.origen); }) : alternar(c.item, c.origen);
       case 'ping':
         return { ok: true, corriendo, url: location.href };
+      // (27-10 v2g) lo que sólo esta pestaña sabe (en memoria): ¿se puede recargar / subir ahora?
+      case 'ocupado': {
+        const m = [];
+        if (alarma) m.push('freno de cuenta puesto: lo levanta Leandro, desde el panel');
+        if (ocupadoEn) m.push(ocupadoEn);
+        if (corriendo) {
+          if (!pausa) m.push('la corrida está corriendo (pausala y esperá a que termine lo que genera)');
+          if (enEnvio) m.push('preparando un envío');
+          if (mano) m.push('espera tu mano: ' + String(msgEspera || '').slice(0, 80));
+          const v = gruposActivos().filter((a) => a.g.clic && !a.g.completo);
+          if (v.length) m.push('generándose o dudoso: ' + v.map((a) => CF.etiqueta(a.item)).join(', '));
+          if (gruposActivos().some((a) => a.campo === 'g_vid' && a.g.completo && !a.p.vid_bajado && !parado(a.p))) m.push('hay videos listos para bajar');
+        }
+        return { ok: true, corriendo, motivos: m };
+      }
+      // (27-10 v2g) subir una imagen del disco al proyecto (puente_flow.py subir): SÓLO sin nada en vuelo y en un proyecto
+      case 'subir': {
+        if (alarma || (await leer('frenoCuenta'))) return { ok: false, error: 'Freno de cuenta puesto: no subo nada (sigue Leandro, desde el panel)' };
+        if (corriendo && (!pausa || enEnvio || mano || ocupadoEn || gruposActivos().some((a) => a.g.clic && !a.g.completo))) return { ok: false, error: 'La corrida tiene algo en vuelo: pausala y esperá a que termine lo que genera' };
+        if (ocupadoEn) return { ok: false, error: 'Ya estoy ' + ocupadoEn };
+        if (!rx(X.url_proyecto_regex || SEL.url_proyecto_regex).test(proyecto())) return { ok: false, error: 'Abrí un proyecto de Flow en esta pestaña' };
+        if (!c.b64) return { ok: false, error: 'sin archivo' };
+        // (27-10 v2h) sin corrida, `parar` es el resto de un Frenar viejo («Poné el producto» → Frenar → `subir` fallaba con
+        // «Frenada»): se limpia como al empezar una corrida; un Frenar DURANTE esta subida la sigue cortando
+        if (!corriendo) parar = null;
+        const t0 = Date.now();
+        ocupadoEn = 'subiendo ' + (c.nombre || 'una imagen');
+        try {
+          const r = await soltarYEsperar({ nombre: c.nombre || 'imagen.png', mime: c.mime, b64: c.b64 }, { corrida: false, nombre: c.nombre });
+          if (r.error) { await log('✗ subir ' + c.nombre + ': ' + r.error); return { ok: false, error: r.error }; }
+          const ref = { key: r.t.key, srcH: r.t.srcH, titulo: tituloTarjeta(r.t.tile) || String(c.nombre || '').replace(/\.[^.]+$/, ''), porNombre: r.porNombre };
+          if (X.producto_nombre && norm(String(c.nombre || '').replace(/\.[^.]+$/, '')) === norm(X.producto_nombre)) {
+            const m = (await leer('productoSubido')) || {};
+            m[proyecto()] = { ref, t: Date.now(), subiendo: null };
+            await S.set({ productoSubido: m });
+          }
+          await log('· subida ' + c.nombre + ' (' + (r.porNombre ? 'por su nombre' : 'la única imagen nueva') + ')');
+          return { ok: true, titulo: ref.titulo, por_nombre: r.porNombre, segundos: Math.round((Date.now() - t0) / 1000) };
+        } catch (e) {
+          return { ok: false, error: String((e && e.message) || e) };
+        } finally { ocupadoEn = ''; }
+      }
       default:
         return { ok: false, error: 'orden desconocida' };
     }
