@@ -452,3 +452,6 @@
 - (27-10) 27-10 14:45 Cola Flow: por defecto los videos NO los baja la extensión, los baja Leandro (bajar = opción apagada) → reglas/BLOQUES-Y-GENERACION.md.
 - (27-10) 27-10 tiempos: «cuánto tardó» = por PROCESO, nunca de punta a punta (aparte esperas de Leandro y lo quieto) · Flow: `scripts/estado/tiempos_flow.py` → reglas/SISTEMA-Y-PROTOCOLO.md § Tiempos de cada proceso.
 - (27-10) 27-10: FOUNDER (completos/hooks/cuerpos) → SIEMPRE propuesta de diversificación de hooks + arranques (como H65) antes del 1.er editor, OK de Leandro.
+- (27-10) (PISADO 20:5x por la de abajo: sin acceso a Flow) 27-10 (SÓLO H66-H69): HOOKS FOUNDER → b-roll IA NUEVO en Flow, real → stock nuevo; NADA del banco ni ya entregado → reglas/BROLL.md
+- (27-10) 27-10 20:5x FOUNDER desde H66 (sin acceso a Flow): HOOKS = cada b-roll UNA sola vez en la vida (banco NUNCA usado o stock nuevo) · CUERPO+CTA PUEDEN repetir CUALQUIER b-roll usado antes en otras renovadas (hooks o cuerpos) · JAMÁS un b-roll repetido en un mismo video (cuerpo ≠ clips de sus hooks) → reglas/BROLL.md
+- (27-10) 27-10: LETTERBOX = barras BLANCAS + cita de arriba en letra NEGRA (pisa las barras negras) → reglas/FOUNDER-GRABACION-REAL.md

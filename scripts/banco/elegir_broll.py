@@ -428,7 +428,13 @@ def es_metafora(g):
     return bool(re.search(RX_METAFORA, t))
 
 
+HOOK_USADOS = set()    # 27-10: hook H66 «banco_nunca_usado» → stems (clave de broll_reuso_founder.stem) con algún uso
+HOOK_STEM = [None]
+
+
 def clave_usada(k, texto_ledger, excl):
+    if HOOK_USADOS and HOOK_STEM[0] and HOOK_STEM[0](k) in HOOK_USADOS:
+        return True
     nm = re.sub(r"\s*-\s*copia(\s*\(\d+\))?$", "", Path(k).stem.lower())   # «x - copia» (first pitido) = «x»
     if FOUNDER_USADOS and (Path(k).stem.lower() in FOUNDER_USADOS or nm in FOUNDER_USADOS):
         return True
@@ -1024,6 +1030,19 @@ def main():
     G, L = cargar(BANCO / "_INDICE_GEMINI.json"), cargar(BANCO / "_INDICE_LOCAL.json")
     motivos = cuarentena_efectiva(cargar(BANCO / "_RESUMEN_BANCO.json"), G, L)
     excl = [x.strip().lower() for x in a.excluir.split(",") if x.strip()]
+    if a.ledger:   # 27-10 (Leandro): HOOK FOUNDER H67-H69 → del banco NO se propone nada (FLOW nuevo o STOCK NUEVO);
+        try:       # H66 («banco_nunca_usado»): sólo clips con 0 usos en TODO Downloads (HOOK_USADOS, ver clave_usada)
+            import broll_reuso_founder as BRF
+            _h, _mot, _us = BRF.prohibidos_hook(a.ledger, a.pieza)
+        except SystemExit:
+            _h = None
+        if _h == "banco_nunca_usado":
+            HOOK_USADOS.update(_us); HOOK_USADOS.add("\0")   # no vacío aunque el índice lo esté
+            HOOK_STEM[0] = BRF.stem
+        elif _h:
+            return salir({"frase": a.frase, "sin_broll": True, "clips": [], "nota": _mot,
+                          "motivo": "HOOK FOUNDER H66-H69: ningún clip del banco vale (regla 27-10) → FLOW nuevo (prompts "
+                                    "R74/R75) o STOCK NUEVO (scripts/banco/stock_video.py), nunca usado en otro entregado"})
     tl = usados_ledger(a.ledger, a.pieza) if a.ledger else ""
     if a.ledger:
         cargar_founder_usados(a.ledger, a.pieza)

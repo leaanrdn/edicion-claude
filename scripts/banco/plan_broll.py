@@ -71,6 +71,9 @@ MICRO = 0.3               # ningún plano < 0,3 s (gate micro_plano del cierre)
 GONZA_MAX = 3.0           # 21-10 (Leandro): cada 3 s de a-roll full pasa algo (huecos_broll); antes 5,0 (derogada)
 SIN_PERSONA_MIN = 0.70
 CODIGOS = {  # código → (declarable, texto)
+    # 27-10 (Leandro, «solo para h66-h69»): HOOK FOUNDER H66-H69 → ni banco ni nada ya entregado (broll_reuso_founder.main_hook)
+    "BANCO_HOOK": (False, "clip del BANCO en un hook H66-H69: FLOW nuevo o STOCK NUEVO"),
+    "USADO_ENTREGADO": (False, "clip ya usado en otro entregado (cualquier proyecto de Downloads)"),
     "TOPE_3S": (False, f"dura más de {TB.TOPE_BROLL_S:.1f} s"),     # (el código conserva el nombre viejo)
     "TOPE_CAMINANDO": (False, "persona caminando más de 2,0 s (Leandro 08-10: monótono)"),
     "ENDCARD": (False, "endcard / texto de oferta como b-roll"),
@@ -190,6 +193,12 @@ def libres(proy, pieza, carpeta):
     """Clips de `carpeta` (relativa al banco, recursiva) que NO usó ninguna otra pieza ni proyecto cruzado y no son
     endcard: «SIN/CON persona · duración · descripción». 07-10: `clip_info --solo-elegibles` no mira el ledger y 8 de 12
     clips de un plan salieron ya usados en R1-GON/R2-GON/R4-MADRE."""
+    import broll_reuso_founder as BRF
+    hk, mot, hk_usados = BRF.prohibidos_hook(str(_dl(proy)), pieza)
+    if hk == "sin_banco":   # 27-10 (Leandro): en un HOOK H67-H69 el banco no vale → no se ofrece nada
+        sys.exit(f"!! {proy}: {mot} → --libres no ofrece nada del banco; FLOW nuevo o STOCK NUEVO (stock_video.py)")
+    if hk:   # "banco_nunca_usado" (H66): sólo clips con 0 usos en TODO Downloads (copias/IDs incluidos)
+        print(f"({mot}: se ofrecen sólo los clips del banco NUNCA usados en ningún video)")
     G = EB.cargar(EB.BANCO / "_INDICE_GEMINI.json")
     L = EB.cargar(EB.BANCO / "_INDICE_LOCAL.json")
     ed = EB.cargar(_dl(proy) / "_edicion.json")
@@ -201,6 +210,8 @@ def libres(proy, pieza, carpeta):
     for f in sorted(base.rglob("*.mp4")):
         k = str(f.relative_to(EB.BANCO)).replace("\\", "/")
         if "_DESCARTADOS" in k or "_DUPLICADOS" in k or _usado(k, led) or not f.exists() or EB.clave_usada(k, "", []):
+            continue
+        if hk and BRF.stem(k) in hk_usados:
             continue
         g, loc = G.get(k) or {}, L.get(k) or {}
         if BPD.es_oferta(k, g, loc):
@@ -252,6 +263,8 @@ def armar(proy, pieza, plan):
     ed = EB.cargar(_dl(proy) / "_edicion.json")
     tag = ((ed.get(pieza) or {}) if isinstance(ed, dict) else {}).get("pieza") or pieza
     led = _ledger(proy, pieza, tag)
+    import broll_reuso_founder as BRF
+    hk, hk_mot, hk_usados = BRF.prohibidos_hook(str(_dl(proy)), pieza)   # 27-10: HOOK H66-H69 → ni banco ni ya entregado
     cut = plan.get("cutaways") or []
     prob, avis, planos, filas, docs, switches = [], [], [], [], {}, []
     desde = 0
@@ -319,6 +332,12 @@ def armar(proy, pieza, plan):
         except ValueError:
             pass
         planos.append({"t0": t0, "t1": t1, "modo": "full", "in": float(c.get("in", 0) or 0), "clip": str(ruta).replace("\\", "/")})
+        if hk:
+            _rb = BRF.es_del_banco(str(ruta)) if hk == "sin_banco" else None   # H66 «banco_nunca_usado»: el banco vale
+            if _rb and not BRF.stock_nuevo_adoptado(_rb, BRF.regla_hooks().get("stock_adoptado_desde", "9999")):
+                prob.append(("BANCO_HOOK", f"#{n} {k} — {hk_mot}"))
+            if BRF.stem(str(ruta)) in hk_usados:
+                prob.append(("USADO_ENTREGADO", f"#{n} {k} (`broll_reuso_founder.py --donde {Path(k).stem[:40]}`)"))
         d = round(t1 - t0, 3)
         texto = " ".join(w["text"] for w in W[i0:i1 + 1])
         g, loc = G.get(k) or {}, L.get(k) or {}

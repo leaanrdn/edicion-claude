@@ -10,6 +10,20 @@ Clave = nombre de archivo (stem, minusculas). Fuentes del uso:
   <proy>/ad*/edit/{compose,split,job}.json (claves src/clip, tambien en pips[]/fondos/inserts), `_BROLL-USADOS.md` de cada
   proyecto (Downloads/FOUNDER/*, FOUNDER/GON/*), `ALEJO-EDIT/_HISTORIAL.md`, y los compose.json de ALEJO-EDIT/adh*/edit.
 Excluye capturas (comments/), cuerpo compartido (CUERPO+CTANOCHE), endcard y todo lo que no sea del banco.
+
+⛔⛔ HOOKS FOUNDER H66-H69 (27-10, Leandro: «solo para h66-h69»; reglas/BROLL.md § FOUNDER, último párrafo) — regla APARTE
+para las piezas de HOOK de esas renovadas (sus R1…R4): (a) NINGÚN clip del banco (ninguna carpeta, tampoco pitido/ ni
+sublingual/) → ROJO; (b) NINGÚN clip ya usado en NINGÚN entregado de Downloads (FOUNDER o no: `ad*/edit/{compose,split,
+job,storyboard}.json` + `_BROLL-USADOS*.md` de cualquier proyecto; `FINAL CLAUDE/` sólo tiene los mp4 finales: sus
+proyectos se leen por sus json) → ROJO, misma clave de nombre (una COPIA es el mismo clip, stock por ID).
+No son b-roll (no cuentan): lo de `edit/` de la pieza (`_compose/`, `_anim/`, cascada, buscador), pizarra/checklist/cifra/
+placa, endcard, comments, a-roll (`01.mp4`), finales. Excepción: stock NUEVO adoptado al banco (`stock/<x>.json` con
+«adoptado» ≥ `stock_adoptado_desde`) vale si nadie más lo usó.
+Quién es HOOK H66-H69: `es_hook_sin_banco()` — proyecto FOUNDER cuyo nombre trae H66…H69 y NO empieza con
+`FOUNDER-CUERPO-` (los cuerpos siguen con la regla vieja). Rango y prefijo en `scripts/comun/decisiones/exenciones_reuso.json`
+§ hooks_sin_banco; un proyecto se pisa con `_edicion.json` → "regla_broll_hook": "sin_banco" | "vieja". H65 y anteriores
+y H70 en adelante: regla vieja, salida idéntica. Índice de todo Downloads con caché por mtime
+(`analisis/_cache/broll_entregados.json`). `BRF_RAIZ=<carpeta>` cambia la raíz (sólo para `test_hooks_sin_banco.py`).
 """
 import json
 import os
@@ -18,7 +32,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-DL = Path(r"C:\Users\user\Downloads")
+DL = Path(os.environ.get("BRF_RAIZ") or r"C:\Users\user\Downloads")
 FOUNDER = DL / "FOUNDER"
 BANCO = DL / "BANCO CLIPS MENTRA LABS"
 EXT = (".mp4", ".mov", ".webm", ".mkv", ".m4v")
@@ -190,7 +204,11 @@ def usados_por_otros(proy_arg, pieza=None):
     """-> set de stems que el gate marcaria como reuso para (proy, pieza): usados en otro proyecto FOUNDER (incl. GON/*)
     o en otra pieza del mismo proyecto. Misma fuente (`reunir`) y misma regla que el gate. pieza=None: se excluye lo de
     toda pieza con nombre del propio proyecto (conservador). Fila de ledger sin pieza ('?') del propio proyecto no cuenta."""
-    proy = nombre_proyecto(dir_proyecto(proy_arg))
+    pd_ = dir_proyecto(proy_arg)
+    if es_cuerpo(pd_):   # 27-10 20:5x: un CUERPO reutiliza; sólo se excluye lo de los hooks que se le pegan (misma H)
+        hk = {proy_rel(d) for d in hooks_de_cuerpo(pd_)}
+        return {st for st, v in reunir_entregados().items() if any(pr in hk for (pr, _, _, _) in v)}
+    proy = nombre_proyecto(pd_)
     pieza = pieza.lower() if pieza else None
     out = set()
     pit = pitidos()
@@ -200,6 +218,316 @@ def usados_por_otros(proy_arg, pieza=None):
         if any(not (pr == proy and (p == "?" or p == pieza)) for (pr, p, _) in v):
             out.add(st)
     return out
+
+
+# ═══════════════ 27-10 (Leandro) HOOKS FOUNDER H66-H69: sin banco y sin nada ya entregado (ver docstring) ═══════════════
+CACHE = (Path(__file__).resolve().parents[2] / "analisis" / "_cache" / "broll_entregados.json"
+         if not os.environ.get("BRF_RAIZ") else DL / "_cache_broll_entregados.json")
+JSONS_ED = ("compose.json", "split.json", "job.json", "storyboard.json")
+RE_PIEZA_LED = re.compile(r"^\s*(?:\|\s*|[-*]\s+)(adh?\d+)\s*[:|]", re.I)
+RE_CLIP_MD = re.compile(r"(?:[A-Za-z]:[\\/])?[^|`\n()\[\]<>\"]*?\.(?:mp4|mov|webm|mkv|m4v)\b", re.I)
+NO_BROLL_RUTA = ("/edit/", "_compose/", "_anim/", "comments/", "cuerpo+ctanoche", "endcard", "final claude/", "-crudos/",
+                 "/_preview/", "_split_aroll")
+NO_BROLL_NOMBRE = re.compile(r"pizarra|checklist|cifra|placa|endcard|card_comentario|negro_ondas|^final($|[_ -])|"
+                             r"^av_nosubs|^video_concat|^spine|^\d{1,3}$|^toma_?\d+$", re.I)
+NO_ENTRAR = {"banco clips mentra labs", "edicionclaude", "final claude", "node_modules", ".git", "__pycache__", "segs",
+             "transcripts", "fonts", "pip", "_preview", "$recycle.bin"}
+
+
+def regla_hooks():
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from comun import decisiones
+    return decisiones.valor("exenciones_reuso", "hooks_sin_banco")
+
+
+def numero_h(nombre):
+    m = re.search(r"(?:^|[-_ /])H(\d{2,3})(?=$|[-_ /])", str(nombre), re.I)
+    return int(m.group(1)) if m else None
+
+
+MODOS_HOOK = ("sin_banco", "banco_nunca_usado")
+
+
+def modo_hook(proy):
+    """-> (modo, motivo). modo None = regla vieja · "sin_banco" = HOOK H66-H69: ni banco ni nada ya entregado ·
+    "banco_nunca_usado" (27-10 20:4x, Leandro, H en `hooks_sin_banco.banco_nunca_usado`, hoy [66]): el banco vale SÓLO
+    si el clip nunca salió en ningún video (índice de todo Downloads = 0 usos); lo ya usado sigue ROJO."""
+    try:
+        pd = proy if isinstance(proy, Path) and proy.is_dir() else dir_proyecto(str(proy))
+    except SystemExit:
+        return None, "proyecto no encontrado"
+    try:
+        ed = json.loads((pd / "_edicion.json").read_text(encoding="utf8"))
+        marca = ed.get("regla_broll_hook") if isinstance(ed, dict) else None
+    except Exception:
+        marca = None
+    if marca in MODOS_HOOK + ("vieja",):
+        return (marca if marca != "vieja" else None), f'_edicion.json "regla_broll_hook": "{marca}"'
+    r = regla_hooks()
+    nom = pd.name.upper()
+    if not nom.startswith("FOUNDER"):
+        return None, "no es FOUNDER"
+    if nom.startswith(r["prefijo_cuerpo"].upper()):
+        return None, "CUERPO (regla vieja)"
+    h = numero_h(pd.name)
+    if h is None:
+        return None, "sin número H en el nombre (regla vieja)"
+    if r["h_desde"] <= h <= r["h_hasta"]:
+        if r.get("modo") == "banco_nunca_usado" or h in (r.get("banco_nunca_usado") or []):
+            return "banco_nunca_usado", f"HOOK H{h} (banco SÓLO lo nunca usado en ningún video; nada ya entregado)"
+        return "sin_banco", f"HOOK H{h} (H{r['h_desde']}-H{r['h_hasta']}: sin banco ni nada ya entregado)"
+    return None, f"H{h} fuera de H{r['h_desde']}-H{r['h_hasta']} (regla vieja)"
+
+
+def es_hook_sin_banco(proy):
+    """-> (bool, motivo). True = pieza de HOOK FOUNDER de H66-H69 (cualquiera de los dos modos). `proy` = carpeta o nombre."""
+    m, mot = modo_hook(proy)
+    return m is not None, mot
+
+
+def es_broll(ref):
+    """¿la ruta es un b-roll? (no: lo generado por código en edit/, placas, endcard, comments, a-roll, finales)"""
+    s = ref.replace("\\", "/").strip()
+    low = s.lower()
+    if not low.endswith(EXT) or low.startswith("edit/") or any(x in low for x in NO_BROLL_RUTA):
+        return False
+    nm = s.rsplit("/", 1)[-1].rsplit(".", 1)[0].strip()
+    return bool(nm) and not NO_BROLL_NOMBRE.search(nm)
+
+
+def es_del_banco(ref):
+    """-> ruta relativa al banco si la ruta apunta al banco (absoluta, o relativa con una carpeta del banco), si no None."""
+    s = ref.replace("\\", "/").strip()
+    low = s.lower()
+    i = low.find("banco clips mentra labs/")
+    if i >= 0:
+        return s[i + len("banco clips mentra labs/"):]
+    return s if s.split("/")[0].lower() in CARPETAS else None
+
+
+def stock_nuevo_adoptado(rel, desde):
+    """stock/<x>.mp4 del banco con su <x>.json «adoptado» ≥ desde (stock_video.py --adoptar de ESTA tanda) = stock nuevo."""
+    if not rel.lower().startswith("stock/"):
+        return False
+    try:
+        d = json.loads((BANCO / rel).with_suffix(".json").read_text(encoding="utf8"))
+        return str(d.get("adoptado", "")) >= desde
+    except Exception:
+        return False
+
+
+def refs_json(o, out):
+    if isinstance(o, dict):
+        for v in o.values():
+            refs_json(v, out)
+    elif isinstance(o, list):
+        for v in o:
+            refs_json(v, out)
+    elif isinstance(o, str) and len(o) < 500 and o.strip().lower().endswith(EXT):
+        out.append(o.strip())
+
+
+def refs_md(texto):
+    """-> [(pieza|'?', ref)] de un `_BROLL-USADOS*.md` (filas «| adN |» o «- adN: …»)"""
+    out = []
+    for ln in texto.splitlines():
+        if "_BROLL-USADOS" in ln:
+            continue
+        m = RE_PIEZA_LED.match(ln)
+        pz = m.group(1).lower() if m else "?"
+        cuerpo = re.sub(r"(?i)first pitido/", "first_pitido/", RE_PIEZA_LED.sub("", ln, count=1))
+        for r in RE_CLIP_MD.findall(cuerpo):
+            r = re.sub(r"^[\s\-–—·,;:>*|]+", "", r).replace("first_pitido/", "first pitido/")
+            if r:
+                out.append((pz, r))
+    return out
+
+
+def _fuentes_entregados():
+    """-> ([(pieza_dir, json)], [md]) de TODO Downloads: piezas `ad*`/`adh*` hasta 4 niveles, sin banco/repo/finales/
+    carpetas `_`/`.`/CRUDOS/bak/old (shadow, pruebas y respaldos no son entregados)."""
+    jsons, mds, pila = [], [], [(DL, 0)]
+    while pila:
+        d, prof = pila.pop()
+        try:
+            it = list(os.scandir(d))
+        except OSError:
+            continue
+        for e in it:
+            n = e.name.lower()
+            if e.is_file():
+                if prof >= 1 and n.startswith("_broll-usados") and n.endswith(".md"):
+                    mds.append(Path(e.path))
+                continue
+            if not e.is_dir() or n in NO_ENTRAR or n.startswith(("_", ".")) or n.endswith("crudos") or "bak" in n \
+                    or n.startswith("old"):
+                continue
+            if PIEZA_RE.match(e.name):
+                for fn in JSONS_ED:
+                    f = Path(e.path) / "edit" / fn
+                    if f.is_file():
+                        jsons.append((Path(e.path), f))
+            elif prof < 3:
+                pila.append((Path(e.path), prof + 1))
+    return jsons, mds
+
+
+def proy_rel(p):
+    try:
+        return Path(p).resolve().relative_to(DL.resolve()).as_posix()
+    except ValueError:
+        return Path(p).as_posix()
+
+
+def reunir_entregados():
+    """-> {stem: {(proyecto_rel, pieza, fuente, ref)}} de todo b-roll (banco o no) de TODO Downloads. Caché por mtime."""
+    jsons, mds = _fuentes_entregados()
+    try:
+        cache = json.loads(CACHE.read_text(encoding="utf8"))
+    except Exception:
+        cache = {}
+    nuevo, cambio = {}, False
+
+    def leer(f, parse):
+        nonlocal cambio
+        st = f.stat()
+        k = str(f)
+        c = cache.get(k)
+        if c and c[0] == st.st_mtime_ns and c[1] == st.st_size:
+            nuevo[k] = c
+            return c[2]
+        try:
+            refs = parse(f.read_text(encoding="utf8", errors="ignore"))
+        except Exception:
+            refs = []
+        nuevo[k] = [st.st_mtime_ns, st.st_size, refs]
+        cambio = True
+        return refs
+
+    def pj(txt):
+        out = []
+        refs_json(json.loads(txt), out)
+        return out
+
+    uso = {}
+    for pdir, f in jsons:
+        proy, pz = proy_rel(pdir.parent), pdir.name.lower()
+        for r in leer(f, pj):
+            if es_broll(r):
+                uso.setdefault(stem(r), set()).add((proy, pz, f.name, r))
+    for md in mds:
+        proy = proy_rel(md.parent)
+        for pz, r in leer(md, refs_md):
+            if es_broll(r):
+                uso.setdefault(stem(r), set()).add((proy, pz, md.name, r))
+    if cambio or len(nuevo) != len(cache):
+        try:
+            CACHE.parent.mkdir(parents=True, exist_ok=True)
+            CACHE.write_text(json.dumps(nuevo, ensure_ascii=False), encoding="utf8")
+        except OSError:
+            pass
+    return uso
+
+
+def prohibidos_hook(proy_arg, pieza=None):
+    """Para los que ELIGEN (plan_broll / elegir_broll): -> (es_hook, motivo, stems ya usados en otro entregado).
+    Si es_hook, ningún clip del banco vale y tampoco ninguno de esos stems."""
+    pd = dir_proyecto(proy_arg)
+    modo, motivo = modo_hook(pd)
+    if not modo:
+        return None, motivo, set()
+    proy, pieza = proy_rel(pd), (pieza or "").lower() or None
+    usados = {st for st, v in reunir_entregados().items()
+              if any(not (pr == proy and (p == "?" or p == pieza)) for (pr, p, _, _) in v)}
+    return modo, motivo, usados   # modo (truthy) = "sin_banco" | "banco_nunca_usado"
+
+
+def main_hook(proy_dir, solo, motivo, modo="sin_banco"):
+    """Gate de la regla H66-H69 sobre las piezas de un proyecto de HOOK: rc 1 si hay algo ya entregado, o banco en modo
+    "sin_banco" (en "banco_nunca_usado" el banco vale si el clip tiene 0 usos fuera de esta pieza)."""
+    proy = proy_rel(proy_dir)
+    desde = regla_hooks().get("stock_adoptado_desde", "9999")
+    uso = reunir_entregados()
+    piezas = sorted({p for v in uso.values() for (pr, p, _, _) in v if pr == proy and p != "?"}
+                    | {d.name.lower() for d in proy_dir.iterdir() if d.is_dir() and PIEZA_RE.match(d.name)})
+    if solo:
+        piezas = [solo]
+    rc = 0
+    print(f"(regla {motivo})")
+    for pz in piezas:
+        propios = {st: {r for (pr, p, _, r) in v if pr == proy and p == pz} for st, v in uso.items()
+                   if any(pr == proy and p == pz for (pr, p, _, _) in v)}
+        rojas, nb = [], 0
+        for st in sorted(propios):
+            bancos = [es_del_banco(r) for r in propios[st] if es_del_banco(r)]
+            bancos_no = [b for b in bancos if not stock_nuevo_adoptado(b, desde)] if modo == "sin_banco" else []
+            otros = sorted({(pr, p) for (pr, p, _, _) in uso[st] if not (pr == proy and p in (pz, "?"))})
+            if bancos_no:
+                rojas.append(f"   - BANCO  {bancos_no[0]}  (del banco: en un hook H66-H69 va FLOW nuevo o STOCK NUEVO)")
+            elif bancos:
+                nb += 1
+            if otros:
+                rojas.append(f"   - USADO  {st}  ->  " + " · ".join(f"{pr} {p}" for pr, p in otros[:6])
+                             + (f" (+{len(otros) - 6})" if len(otros) > 6 else ""))
+        if rojas:
+            rc = 1
+            print(f"!! {proy_dir.name} {pz}: {len(rojas)} b-roll(s) prohibidos en HOOK H66-H69 (NO declarable: FLOW nuevo "
+                  f"o STOCK NUEVO nunca usado)")
+            print("\n".join(rojas))
+        else:
+            print(f"OK {proy_dir.name} {pz}: {len(propios)} clips, ninguno "
+                  + ("ya entregado" if modo == "banco_nunca_usado" else "del banco ni ya entregado")
+                  + (f" ({nb} del banco NUNCA usado)" if nb and modo == "banco_nunca_usado"
+                     else f" ({nb} stock nuevo adoptado al banco)" if nb else ""))
+    return rc
+
+
+def es_cuerpo(proy_dir):
+    return Path(proy_dir).name.upper().startswith(regla_hooks()["prefijo_cuerpo"].upper())
+
+
+def hooks_de_cuerpo(proy_dir):
+    """Proyectos de HOOK FOUNDER que se pegan a este cuerpo = misma H (FOUNDER-CUERPO-H66-FR ↔ FOUNDER-H66-R1..R4)."""
+    h = numero_h(Path(proy_dir).name)
+    if h is None or not FOUNDER.is_dir():
+        return []
+    return [d for d in FOUNDER.iterdir() if d.is_dir() and d.name.upper().startswith("FOUNDER") and numero_h(d.name) == h
+            and not es_cuerpo(d) and not d.name.upper().endswith("CRUDOS")
+            and any(PIEZA_RE.match(x.name) for x in d.iterdir() if x.is_dir())]   # sin piezas (FOUNDER-H66-H69 = plan) no
+
+
+def main_cuerpo(proy_dir, solo):
+    """27-10 20:5x (Leandro): un CUERPO + CTA PUEDE reutilizar b-roll de otras renovadas (el cruce entre proyectos ya no
+    frena); ROJO sólo si (a) el clip se repite dentro de la misma pieza o (b) lo usa alguno de los HOOKS que se le pegan
+    (misma H): en el completo quedaría el mismo b-roll dos veces en un video."""
+    proy, nom = proy_rel(proy_dir), nombre_proyecto(proy_dir)
+    uso = reunir_entregados()
+    reunir()   # llena REP (mismo clip 2+ veces en un json de la pieza)
+    hooks = {proy_rel(d): d.name for d in hooks_de_cuerpo(proy_dir)}
+    piezas = sorted({p for v in uso.values() for (pr, p, _, _) in v if pr == proy and p != "?"}
+                    | {d.name.lower() for d in proy_dir.iterdir() if d.is_dir() and PIEZA_RE.match(d.name)})
+    if solo:
+        piezas = [solo]
+    rc = 0
+    print(f"(regla CUERPO: reutiliza entre renovadas; nunca un clip de sus hooks {', '.join(sorted(hooks.values())) or '(ninguno)'})")
+    for pz in piezas:
+        propios = sorted({st for st, v in uso.items() if any(pr == proy and p == pz for (pr, p, _, _) in v)}
+                         | {st for (pr, p, st) in REP if pr == nom and p == pz})
+        rojas = []
+        for st in propios:
+            if (nom, pz, st) in REP:
+                rojas.append(f"   - {st}  ->  {nom} {pz} (REPETIDO dentro del video)")
+            con = sorted({(hooks[pr], p) for (pr, p, _, _) in uso.get(st, ()) if pr in hooks})
+            if con:
+                rojas.append(f"   - {st}  ->  " + " · ".join(f"{h} {p}" for h, p in con)
+                             + " (REPETIDO en el completo: hook que se pega a este cuerpo)")
+        if rojas:
+            rc = 1
+            print(f"!! {proy_dir.name} {pz}: {len(rojas)} b-roll(s) repetidos en el mismo video (NO declarable)")
+            print("\n".join(rojas))
+        else:
+            print(f"OK {proy_dir.name} {pz}: {len(propios)} clips, ninguno reusado")
+    return rc
 
 
 def indice_gemini():
@@ -212,10 +540,12 @@ def indice_gemini():
     return {k.replace("\\", "/"): v for k, v in items if isinstance(k, str)}
 
 
-def libres(carpeta, n):
+def libres(carpeta, n, nunca_usados=False):
     uso = reunir()
     for st in pitidos():
         uso.pop(st, None)
+    if nunca_usados:   # 27-10 modo «banco_nunca_usado»: 0 usos en TODO Downloads (sin exentos)
+        uso = reunir_entregados()
     idx = indice_gemini()
     base = BANCO / carpeta
     if not base.is_dir():
@@ -247,13 +577,37 @@ def main(argv):
     if not argv or argv[0] in ("-h", "--help"):
         print(__doc__)
         return 2
+    if argv[0] == "--donde":   # 27-10: ¿dónde se usó este clip? (índice de TODO Downloads, la fuente de la regla H66-H69)
+        uso = reunir_entregados()
+        if len(argv) < 2:
+            pr = {p for v in uso.values() for (p, _, _, _) in v}
+            print(f"índice de entregados: {len(uso)} clips distintos · {len(pr)} proyectos · caché {CACHE}")
+            return 0
+        q = stem(argv[1])
+        hits = {st: v for st, v in uso.items() if q in st}
+        for st, v in sorted(hits.items())[:30]:
+            print(f"{st}:\n" + "\n".join(f"   {pr} {p} ({f})" for pr, p, f, _ in sorted(v)))
+        print(f"{len(hits)} clip(s) con «{q}»")
+        return 1 if hits else 0
     if "--libres" in argv:
         i = argv.index("--libres")
         n = int(argv[argv.index("--n") + 1]) if "--n" in argv else 40
+        if i > 0:   # 27-10: `<proy> --libres …` con un HOOK H66-H69
+            m, mot = modo_hook(argv[0])
+            if m == "sin_banco":
+                print(f"!! {argv[0]}: {mot} → el banco NO vale en este hook; FLOW nuevo o STOCK NUEVO (stock_video.py)")
+                return 2
+            if m == "banco_nunca_usado":   # sólo lo que NUNCA salió en ningún video (índice de todo Downloads)
+                return libres(argv[i + 1], n, nunca_usados=True)
         return libres(argv[i + 1], n)
     proy_dir = dir_proyecto(argv[0])
+    solo = argv[1].lower() if len(argv) > 1 and not argv[1].startswith("--") else None
+    modo, motivo = modo_hook(proy_dir)
+    if modo:
+        return main_hook(proy_dir, solo, motivo, modo)
+    if es_cuerpo(proy_dir):   # 27-10 20:5x: cuerpos reutilizan; rojo sólo repetido en el video (pieza o hooks pegados)
+        return main_cuerpo(proy_dir, solo)
     proy = nombre_proyecto(proy_dir)
-    solo = argv[1].lower() if len(argv) > 1 else None
     uso = reunir()
     pit = pitidos()
     piezas = sorted({p for st in uso for (pr, p, _) in uso[st] if pr == proy and p != "?"}

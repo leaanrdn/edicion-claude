@@ -1,0 +1,11 @@
+{
+ "fecha": "27-10",
+ "quien": "Leandro",
+ "cita": "si vas a hacer un formato LETTERBOX, que sean las barras blancas y cita de arriba en letra negra",
+ "reglas_archivo": "reglas/FOUNDER-GRABACION-REAL.md",
+ "reglas_seccion": "## Formato LETTERBOX (cita a refutar) en FOUNDER (23-10)",
+ "reglas_texto": "⛔⛔ (27-10, Leandro — PISA el «bordes negros» del 23-10) LETTERBOX = BARRAS BLANCAS (ya no negras) y la CITA de arriba en LETRA NEGRA #1A1A1A (sin caja; negro = letra, paleta Mentra). Lo demás del formato sigue igual (requisitos de guión/tono/contexto, sólo en el hook con cuerpo compartido, sub apilado, nada en el piso de la barra). Todo texto que caiga SOBRE una barra blanca va en negro (contraste: `cartel_contraste` ≥ 4,5).",
+ "skills": ["edicion-aroll"],
+ "skill_texto": "(27-10, Leandro) LETTERBOX: barras BLANCAS y la cita de arriba en letra NEGRA.",
+ "recordatorio": "27-10: LETTERBOX = barras BLANCAS + cita de arriba en letra NEGRA (pisa las barras negras) → reglas/FOUNDER-GRABACION-REAL.md"
+}

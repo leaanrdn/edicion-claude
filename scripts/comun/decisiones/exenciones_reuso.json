@@ -1,4 +1,15 @@
 {
   "_fuente": "reglas/BROLL.md § Origen del b-roll: pitido/ (Leandro 21-10) y sublingual 3D (Leandro 24-10, §33). Exento de broll_reuso_founder (gate NO declarable por pieza); dentro de un mismo video no se repite.",
-  "carpetas_exentas": ["pitido", "sublingual"]
+  "carpetas_exentas": ["pitido", "sublingual"],
+  "hooks_sin_banco": {
+    "_fuente": "reglas/BROLL.md § FOUNDER (27-10, Leandro: «los b-rolls de los hooks deben ser todos distintos… los de IA con Flow» · «solo para h66-h69»). HOOKS FOUNDER de H66 a H69 (sus R1…R4): NINGÚN clip del banco (ninguna carpeta, tampoco las exentas) ni ninguno ya usado en NINGÚN entregado (todo Downloads). CUERPOS (FOUNDER-CUERPO-*), H65 y anteriores y H70 en adelante: regla vieja. Pisar por proyecto con `_edicion.json` → \"regla_broll_hook\": \"sin_banco\" | \"vieja\".",
+    "_v3": "27-10 20:5x, Leandro (sin Flow): TODOS los hooks FOUNDER desde H66 = modo banco_nunca_usado (cada b-roll UNA vez en la vida); CUERPOS reutilizan entre renovadas pero nunca un clip de los hooks que se les pegan (misma H). sin_banco queda sólo por pisado de _edicion.json.",
+    "modo": "banco_nunca_usado",
+    "h_desde": 66,
+    "h_hasta": 9999,
+    "prefijo_cuerpo": "FOUNDER-CUERPO-",
+    "stock_adoptado_desde": "2026-10-27",
+    "_banco_nunca_usado": "27-10 20:4x, Leandro (sin acceso a Flow): en estas H los hooks SÍ pueden usar clips del banco que NUNCA salieron en ningún video (índice de todo Downloads = 0 usos, copias/IDs incluidos, el cuerpo de la misma H cuenta); lo ya usado sigue ROJO. Pisado por proyecto: \"regla_broll_hook\": \"banco_nunca_usado\".",
+    "banco_nunca_usado": [66]
+  }
 }

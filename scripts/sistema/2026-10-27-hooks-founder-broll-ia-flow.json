@@ -1,0 +1,12 @@
+{
+ "fecha": "27-10",
+ "quien": "Leandro",
+ "cita": "los b-rolls de los hooks deben ser todos distintos a los que usaste previamente; los de IA (lo que no es stock) los generamos con Flow · (¿cuerpos también?) cuerpos no · (¿usados en FOUNDER o en cualquier entregado?) en ninguno · (¿los 3D exentos pitido/sublingual también?) sí, nuevos en Flow · cada b-roll con ia de los hooks (empecemos con los de h66 primero) debe ser generado con flow, no sacado del banco",
+ "reglas_archivo": "reglas/BROLL.md",
+ "reglas_seccion": "## FOUNDER: ningún b-roll ya usado en OTRA renovada; si no sabés qué poner → 3D (11-10)",
+ "reglas_texto": "⛔⛔ (27-10, Leandro, desde H66 — PISA para los HOOKS FOUNDER el «banco libre + 3D exentos» del 25-10 y la decisión H66-H69 «nada de Flow») En los HOOKS FOUNDER (todo lo previo al cuerpo) NINGÚN b-roll sale del banco ni repite un clip ya usado en NINGÚN video entregado (FOUNDER o no): lo que es IA (3D de oído/pitido, gota sublingual 3D, dramatización, persona generada, producto) se GENERA NUEVO en Flow con prompts R74/R75 (Leandro elige/genera; video Veo 3.1 Lite); lo real/filmable va con stock NUEVO (`stock_video.py`, nunca bajado antes). Placas y gráficos hechos por código (pizarra, checklist, cifra, onda) no son b-roll y siguen igual. Los CUERPOS NO cambian: banco libre + stock + 3D exentos como antes. La propuesta de diversificación marca cada b-roll de hook como «FLOW: …» o «STOCK NUEVO: …»; los hooks sin b-roll de Flow se editan primero y los de Flow cuando llegan los clips. Medido 27-10 (H59-H65, 100 b-rolls de hooks): banco 53 % · Flow 23 % · stock nuevo 24 %; desde H61, 0 de Flow. ¿PERMANENTE o sólo H66-H69? lo confirma Leandro al cerrar la tanda.",
+ "skills": ["edicion-aroll"],
+ "skill_texto": "(27-10, Leandro) HOOKS FOUNDER: ningún b-roll del banco ni ya entregado; IA → nuevo en Flow (prompts R74/R75), real → stock nuevo. Cuerpos sin cambio (banco + stock).",
+ "recordatorio": "27-10: HOOKS FOUNDER → b-roll IA NUEVO en Flow, real → stock nuevo; NADA del banco ni ya entregado (cuerpos sin cambio) → reglas/BROLL.md",
+ "imprevisto": {"sintoma": "(27-10, COORDINADOR H66-H69) Hooks FOUNDER H61-H65 con 53 % de b-roll del banco y 0 de Flow: el mismo oído/pitido 3D y las mismas personas tocándose el oído en muchos anuncios", "causa": "H66-H69 arrancó con «banco libre + stock + 3D exentos, nada de Flow» (como H65) y el gate sólo cruzaba proyectos FOUNDER", "accion": "regla 27-10: hooks FOUNDER = IA nueva en Flow + stock nuevo, nada del banco; ampliar broll_reuso_founder a todo lo entregado (HERRAMIENTA)"}
+}

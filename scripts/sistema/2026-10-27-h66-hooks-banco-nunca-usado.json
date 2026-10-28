@@ -1,0 +1,11 @@
+{
+ "fecha": "27-10",
+ "quien": "Leandro",
+ "cita": "la primera renovada usa los no usados · edita h66 con b-rolls no usados del banco · (¿hooks también?) banco libre y Flow lo que falte · y stock",
+ "reglas_archivo": "reglas/BROLL.md",
+ "reglas_seccion": "## FOUNDER: ningún b-roll ya usado en OTRA renovada; si no sabés qué poner → 3D (11-10)",
+ "reglas_texto": "⛔⛔ (27-10 20:4x, Leandro, H66 — AJUSTA la regla «hooks H66-H69 sin banco, IA en Flow» de arriba SÓLO para H66) H66 (cuerpo FR + hooks R1-R4) usa los clips del banco NUNCA USADOS en ningún video (`broll_reuso_founder.py --donde <clip>` = 0 proyectos; 27-10 quedaban 234 de 1216). Orden por cada b-roll de hook: 1) banco nunca usado que cuente lo que se dice → 2) STOCK NUEVO → 3) Flow sólo lo que falte (H66 ad5 frasco = Flow, elegido por Leandro). Cuerpo: banco nunca usado primero, stock nuevo donde no haya. Hook y cuerpo de un mismo completo nunca comparten clip. H67-H69 siguen con la regla de arriba salvo que Leandro diga otra cosa (el banco queda casi vacío tras H66). Gate: `exenciones_reuso.json` § hooks_sin_banco con el modo «banco nunca usado» para H66.",
+ "skills": ["edicion-aroll"],
+ "skill_texto": "(27-10, Leandro) H66: hooks y cuerpo con banco NUNCA USADO → stock nuevo → Flow sólo lo que falte. H67-H69: hooks sin banco (Flow + stock).",
+ "recordatorio": "27-10 20:4x H66: b-roll = banco NUNCA USADO (ningún video) → stock nuevo → Flow lo que falte, hooks y cuerpo; H67-H69 hooks siguen sin banco → reglas/BROLL.md"
+}
