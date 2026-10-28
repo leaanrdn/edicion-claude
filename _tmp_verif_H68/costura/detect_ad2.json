@@ -1,0 +1,77 @@
+{
+ "ad": 2,
+ "black": [],
+ "freeze": [],
+ "scdet": [
+  [
+   "14.496",
+   "5.1"
+  ],
+  [
+   "19.165",
+   "5.4"
+  ],
+  [
+   "23.665",
+   "7.366667"
+  ],
+  [
+   "16.169",
+   "8.966667"
+  ],
+  [
+   "24.161",
+   "16.3"
+  ],
+  [
+   "21.406",
+   "21.933333"
+  ],
+  [
+   "21.032",
+   "23.233333"
+  ],
+  [
+   "19.911",
+   "24.866667"
+  ],
+  [
+   "17.213",
+   "30.7"
+  ],
+  [
+   "18.444",
+   "32.433333"
+  ],
+  [
+   "19.846",
+   "33.3"
+  ],
+  [
+   "20.890",
+   "36.666667"
+  ],
+  [
+   "19.198",
+   "38.4"
+  ],
+  [
+   "21.655",
+   "47.533333"
+  ],
+  [
+   "23.165",
+   "49.666667"
+  ],
+  [
+   "20.636",
+   "53.733333"
+  ],
+  [
+   "28.439",
+   "56"
+  ]
+ ],
+ "silencio": [],
+ "ebur": "Summary:\n\n  Integrated loudness:\n    I:         -14.2 LUFS\n    Threshold: -24.6 LUFS\n\n  Loudness range:\n    LRA:         2.5 LU\n    Threshold: -34.5 LUFS\n    LRA low:   -15.8 LUFS\n    LRA high:  -13.3 LUFS\n\n  True peak:\n    Peak:       -0.2 dBFS\n[out#0/null @ 000001193d368940] video:0KiB audio:5812KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:01:01.99 bitrate=N/A speed= 498x elapsed=0:00:00.12    \n"
+}

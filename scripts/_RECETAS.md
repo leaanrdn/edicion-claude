@@ -2,7 +2,7 @@
 
 > `python scripts/sistema/recetas.py --escribir` lo regenera. Antes de leer el CÓDIGO de un script para saber sus flags, buscar acá (`grep -A6 '### nombre.py' scripts/_RECETAS.md`). Ruta `SK/` = `~/.claude/skills/`. Intérprete: `"/c/Program Files/Python312/python.exe"` salvo **.venv-voz** (`.venv-voz/Scripts/python.exe`); siempre con `PYTHONUTF8=1`. [ruta] = lo corre `editar.py` o `cierre_pieza.py` (no hace falta llamarlo a mano). «⚠» = fila de IMPREVISTOS.md que lo nombra (síntoma → acción). En flags, `V` = un valor, `V…` = varios; `(…)` = comienzo de su `--help`. Config/timeline/texto de una pieza: `scripts/estado/pieza_info.py <T> <p>`.
 
-**Índice (192):** actividad_proyecto · aire_bloques · aislar_voz · alfa_parpadeo · alinear_modos_a_subs · analizar_musica · anclar_bloques · aplicar_cards_reales · aplicar_zonas_pip · armar_job · aroll_escala · auditoria_broll · autocorregir · bajar_aroll_titular · boca_cuadros · bordes_broll · broll_map · broll_reuso_founder · broll_vs_reglas · build · build_av · byn_tramo · cadencia_clip · caja_sobre_aroll · caja_sub_y · capa_vs_persona · card_comentario · card_comentario_grande · cards_detras · cards_escalonadas · cards_presentes · cartel_auto · cartel_caracteres · cartel_centro_hueco · cartel_chat · cartel_contraste · cartel_hook_una_altura · cartel_lado_aire · checklist_placa · cierre_pieza · coherencia · cola_actualizar · comparar_rvm_matanyone · congelar_hook · contraste_capa · cortes_al_compas · costo_edicion_tanda · costura_degrade · cuadro_intruso · delta_split · desenfoque_tramo · desenfoque_ventanas · diagnostico_rojo · dif_tramo · dudosos_a_cuadros · edicion_vs_referencia · editar · elegir_musica · energia_ventana · entregar · espacio_libre · estado_reno · estado_tanda · estilo_texto_referencia · estructura_referencia · etapa_pieza · eval_elegir_broll · extender_caja_cabeza · fin_de_toma · final_sinmusica · flecha_circulo · frase_por_plano · fuentes_estilo · fx_default · fx_pass · golden_comparar · hoja_broll · hook_mas_cuerpo · hook_pip_founder · huecos_broll · iconos_aplicar · iconos_tachados · identificar_musica · inicio_de_toma · insert_cerca · insert_oido · insert_pantalla_completa · insert_recuadro · intentos_repetidos · interlineado_cartel · karaoke_vs_kbold · leer_entregable · leer_frames · leyenda_legal · leyenda_legal_aplicar · limpiar_comentarios · linea_de_tiempo · lista_carteles · mapear_pieza · marco_pip · matte_matanyone · matte_pip · matte_remap · medir_altura_letra · medir_piso · medir_zoom · micro_plano · musica_cambiar · musica_referencias · musica_registro · musica_sin_aroll_ref · mv_cara · ocultar_sub_huerfano · orientacion_toma · pagina_auditoria_broll · parchar_job · parche_fv4_ventana · parche_integridad · parche_ventana · parche_vs_completo · pausa_sfx · pausas_audio · pegar_comentario · pegar_hook_solovoz · pelo_aroll · pieza_info · ping_gemini · placa_png · placas_color · planos_a_cuadros · post_fx · prefijo_sufijo · presencia_capas · preset_abajo_mayus · qa_caption_face · qa_clips_generados · qa_contraste_render · qa_cortes · qa_final_video · qa_orden_bloques · qa_subs_guion · quitar_tramo · reaplicar_tras_build · rearmar_hook_founder · recomponer_verdes · recortar_cabeza · recortar_tramos_vo · remap_compose · remap_cuadros · remap_tiempos · render_ugc · renombrar_comentarios · renombrar_tanda · rotulo_dia · ruido_ventana · sfx_retoques · slideshow_sin_voz · snap_broll_cortes · sonido_broll · split_aroll · split_founder · sub_un_renglon · sub_vs_cabeza_pip · sub_vs_texto · subs · subs_vs_guion · subs_zona · suggest_broll · tamano_texto · test_cortes · texto_detras · texto_min_vs_sub · texto_pantalla · texto_vs_cara_final · tiempos_founder · tinnitus_en_clip · tipografia_referencia · tomas_founder · tono_planos · tono_seco · tramos_minipausa · transcribir · transcribir_vo · ugc_dinamico · ver_freeze · verdes_tras_build · verificar_render · vistos_pendientes · voz_escondida · voz_fv4_en_base · voz_recortada · zoom_tramos
+**Índice (204):** actividad_proyecto · aire_bloques · aislar_voz · alfa_parpadeo · alinear_modos_a_subs · analizar_musica · anclar_bloques · aplicar_cards_reales · aplicar_zonas_pip · armar_job · aroll_escala · auditoria_broll · autocorregir · bajar_aroll_titular · boca_cuadros · bordes_broll · bordes_crudo_a_armado · broll_map · broll_reuso_founder · broll_vs_reglas · build · build_av · byn_tramo · cadencia_clip · caja_sobre_aroll · caja_sub_y · capa_vs_persona · card_comentario · card_comentario_grande · card_redonda · cards_detras · cards_escalonadas · cards_presentes · cartel_auto · cartel_caracteres · cartel_centro_hueco · cartel_chat · cartel_contraste · cartel_hook_una_altura · cartel_lado_aire · checklist_placa · cierre_pieza · coherencia · cola_actualizar · comparar_rvm_matanyone · congelar_hook · contador_placa · contraste_capa · contraste_zonas · cortes_al_compas · costo_edicion_tanda · costura_degrade · cuadro_intruso · delta_split · desenfoque_tramo · desenfoque_ventanas · diagnostico_rojo · dif_tramo · dudosos_a_cuadros · edicion_vs_referencia · editar · elegir_musica · energia_ventana · entregar · espacio_libre · estado_reno · estado_tanda · estilo_texto_referencia · estructura_referencia · etapa_pieza · eval_elegir_broll · extender_caja_cabeza · fin_de_toma · final_sinmusica · flecha_circulo · flecha_dorada · frase_por_plano · fuentes_estilo · fx_default · fx_pass · golden_comparar · hoja_broll · hook_mas_cuerpo · hook_mas_cuerpo_sufijo · hook_pip_founder · huecos_broll · iconos_aplicar · iconos_blancos · iconos_tachados · identificar_musica · inicio_de_toma · insert_cerca · insert_oido · insert_pantalla_completa · insert_recuadro · intentos_repetidos · interlineado_cartel · karaoke_vs_kbold · leer_entregable · leer_frames · leyenda_legal · leyenda_legal_aplicar · liberar_disco · limpiar_comentarios · linea_de_tiempo · lista_carteles · mapear_pieza · marco_pip · matte_matanyone · matte_pip · matte_remap · medir_altura_letra · medir_piso · medir_zoom · micro_plano · musica_cambiar · musica_referencias · musica_registro · musica_sin_aroll_ref · mv_cara · ocultar_sub_huerfano · onda_placa · orientacion_toma · overlay_alfa · pagina_auditoria_broll · palabras_timeline · parchar_job · parche_fv4_ventana · parche_integridad · parche_ventana · parche_vs_completo · pausa_sfx · pausas_audio · pegar_comentario · pegar_hook_solovoz · pelo_aroll · pieza_info · ping_gemini · placa_png · placas_color · planos_a_cuadros · post_fx · prefijo_sufijo · presencia_capas · preset_abajo_mayus · qa_caption_face · qa_clips_generados · qa_contraste_render · qa_cortes · qa_final_video · qa_orden_bloques · qa_subs_guion · quitar_tramo · reaplicar_tras_build · rearmar_hook_founder · recomponer_verdes · recortar_cabeza · recortar_tramos_vo · remap_compose · remap_cuadros · remap_tiempos · render_ugc · renombrar_comentarios · renombrar_tanda · rotulo_dia · ruido_ventana · sfx_retoques · slideshow_sin_voz · snap_broll_cortes · sonido_broll · split_aroll · split_founder · sub_un_renglon · sub_vs_cabeza_pip · sub_vs_texto · subs · subs_vs_guion · subs_zona · suggest_broll · tamano_texto · test_cortes · texto_detras · texto_min_vs_sub · texto_pantalla · texto_vs_cara_final · tiempos_founder · tinnitus_en_clip · tipo_pieza · tipografia_referencia · tomas_founder · tono_planos · tono_seco · tramos_minipausa · transcribir · transcribir_vo · ugc_dinamico · ver_freeze · verdes_tras_build · verificar_render · vistos_pendientes · voz_escondida · voz_fv4_en_base · voz_recortada · zoom_tramos
 
 ### actividad_proyecto.py
 `scripts/estado/actividad_proyecto.py` · [ruta]
@@ -99,7 +99,11 @@
 - uso: bordes_broll.py — GATE: ¿cada b-roll entra y sale EXACTO en su corte, sin que se cuele el a-roll (ni el b-roll) un cuadro? python scripts/verificar/b…
 - flags: --apertura --base --cuts --every --min-sep --salvo --video
 - ⚠ (12-10, COORDINADOR por H26 ad5) `bajar_aroll_titular.py` falla: falta `av_nosubs_prebroll.mp4` → copiar `av_nosubs.mp4` → `av_nosubs_prebr…
-- ✅ (28-10) croma CENTRO: la zona del alfa se elige por el ancho REAL del pip (`pips_ancho`: `alto: 1.0` sin `ancho` ya vale; no hace falta `"ancho": 1080` a mano). Si no puede usar el alfa imprime «⚠ tramo … mido los costados 12 %» (antes mudo).
+
+### bordes_crudo_a_armado.py
+`scripts/estado/bordes_crudo_a_armado.py`
+- uso: bordes_crudo_a_armado.py — pasa tiempos del plan (CRUDO de cada clip) al ARMADO de la pie…
+- flags: argv[1..2] posicionales
 
 ### broll_map.py
 `SK/edicion-aroll/scripts/broll_map.py`
@@ -110,14 +114,13 @@
 `scripts/banco/broll_reuso_founder.py` · [ruta]
 - uso: Gate: ningun b-roll ya usado en OTRO proyecto FOUNDER (ni en otra pieza de la misma renovada). NO declarable (11-10). Uso: python scripts/banco/broll…
 - flags: --donde --help --libres --n
-- ⚠ (27-10) (27-10, COORDINADOR H66-H69) Hooks FOUNDER H61-H65 con 53 % de b-roll del banco y 0 de Flow: el mismo oído/pitido 3D y las mismas p…
+- ⚠ (28-10) (28-10, COORDINADOR) la regla de b-roll de hooks estaba «SÓLO H66-H69» y sólo FOUNDER; Leandro la hizo PERMANENTE y para UGC IA → o…
 
 ### broll_vs_reglas.py
 `scripts/verificar/broll_vs_reglas.py` · [ruta]
 - uso: broll_vs_reglas.py — mide el b-roll ENTREGADO de piezas a-roll contra las reglas B1-B5 del cerebro. python scripts/verificar/broll_vs_reglas.py <TAND…
 - flags: --json --solo-duracion
 - ⚠ (07-10, HERRAMIENTA) Gate de 3,0 s contaba 5-6 s en piezas con pantallas verdes → `broll_vs_reglas.broll_pantalla` descarta el tramo extra …
-- (27-10, HERRAMIENTA, Leandro H66 ad2) **PIZARRA ANIMADA en split = EXENTA** del tope 2,2 s (`--solo-duracion`), de B3/B6 y de las cuentas (n.º de b-roll, promedio, cortos, tolerancia de estirado): sale `~ adN 0.00-7.07 … exento: pizarra animada en split (Leandro 27-10)`. Se reconoce SÓLO por la marca de `pizarra_placa.py` (sidecar `<mp4>.json`, `tope_broll.exento_tope`), nunca por el nombre; el clip se busca en `split.json` (ruta abs. o relativa a la pieza) o `<pieza>/broll|.|edit/`. A pantalla completa, sin marca o con marca vieja (el mp4 cambió: bytes/sha1) → rojo como siempre. `broll_pantalla` la sigue listando (con `exento`) para bordes/sonido. Test: `scripts/verificar/test_pizarra_exenta.py`.
 
 ### build.py
 `SK/edicion-aroll/build.py` · [ruta]
@@ -158,7 +161,7 @@
 ### capa_vs_persona.py
 `scripts/verificar/capa_vs_persona.py` · [ruta]
 - uso: capa_vs_persona.py — GATE: una CAPA de edición (cartel, insert, placa, card) contra la CABEZA+CUELLO de TODAS las personas en cuadro (a-roll, PIP, b-…
-- flags: con · sin · --desde V · --hasta V · --paso V · --margen V · --min-area V · --sin-caja V · --pisa-pelo · --edit V
+- flags: con · sin · --desde V · --hasta V · --paso V · --margen V · --min-area V · --sin-caja V · --cortar-caja V · --pisa-pelo · --edit V
 - ⚠ (15-10, H35 ad7-9 textos v2, editor) 1) `--estilo sombra` se pasa en UN cartel `"conector\nCLAVE"` + `--palabras-estilo [{i:0,escala:0.45}……
 
 ### card_comentario.py
@@ -173,12 +176,17 @@
 - flags: out · msg · --nombre V · --fs V · --ancho V · --pedido-por-leandro
 - ⚠ (24-10) Leandro: «los comentarios NO QUIERO QUE LOS CREES TU» (H63-V2 ad1 y ad4 salieron con cards inventadas: «Ya duermo de corrido» Marta…
 
+### card_redonda.py
+`scripts/componer/card_redonda.py`
+- uso: card_redonda.py — una CAPTURA (PNG/JPG) -> CARD con esquinas redondeadas, nítida a un anc…
+- flags: captura · --out V · --ancho V · --radio V · --unsharp V · --sombra-sigma V · --sombra-alfa V · --sombra-dy V · --pad V · --pop V · --pop-desde V · --fps V · --mantener V · --sin-pop · --forzar · --entra V · --sale V · --nota V
+- ⚠ (28-10, HERRAMIENTA H67 cuerpo ad1 V1) card de captura con esquinas redondeadas: `insert_recuadro.py` hace `.convert("RGB")` y las esquinas…
+
 ### cards_detras.py
 `scripts/componer/cards_detras.py`
 - uso: cards_detras.py — cards de chat REALES sobre el a-roll que, en `t_detras`, pasan DETRÁS d…
 - flags: argv[1..2] posicionales
-- ⚠ (13-10 H32 ad10 CORRECCION, editor) 1) Corte que se come la 1.ª palabra: el clip empezaba en `ini` 0,05 y el «Si» está en 0,00-0,08 del cru…
-- ✅ (28-10) la salida lleva EXACTAMENTE los cuadros de la base (`-frames:v`); si no da → «!! ROJO cards_detras» y av_nosubs no se toca. Ya no hace falta recortar con `ffmpeg -t` tras cada build.
+- ⚠ (27-10, EDITOR H66-CUERPO ad1) 1) b-roll del plan verificado sólo por nombre: `stock/audifonos-cuarto-vinilos` traía una mano y un libro → …
 
 ### cards_escalonadas.py
 `scripts/componer/cards_escalonadas.py` · [ruta]
@@ -197,7 +205,6 @@
 - uso: cartel_auto.py — el CARTEL del hook al TAMAÑO de su referencia, en el ESPACIO libre, sin iterar flags a mano. python scripts/componer/cartel_auto.py …
 - flags: tanda · pieza · --aplicar · --ref V · --texto V · --base V · --paso V · --margen V · --ref-hasta V · --fps V · --tolerancia V
 - ⚠ (16-10) Cartel del hook partido en 2 alturas (R75-H19 ad5) y `cartel_auto` «chocaba consigo mismo» (ad6) → gate `cartel_hook_una_altura` (N…
-- ✅ (28-10) modo texto_pantalla: tamaño y renglones = TAMAÑO POR RENGLÓN (`info_cartel`, lo mismo que hará texto_pantalla); `--aplicar` escribe `--estilo --desde --hasta --tapar-cabeza --y` SIN `--ancho-pct 0 --fs`. `--fs` sólo con emoji o si `--tolerancia` achicó la letra.
 
 ### cartel_caracteres.py
 `scripts/verificar/cartel_caracteres.py` · [ruta]
@@ -219,9 +226,12 @@
 ### cartel_contraste.py
 `scripts/verificar/cartel_contraste.py` · [ruta]
 - uso: cartel_contraste.py — GATE (22-10 noche, Leandro: «los textos iniciales o los hiciste demasiados chicos o con poco contraste con el fondo»): el CARTE…
-- flags: tanda · pieza · --minimo V · --json
+- flags: tanda · pieza · --minimo V · --json · --video V (mide OTRO mp4 contra el `final.mp4` de la pieza, p. ej. un entregable de FINAL CLAUDE; no exige que sea más nuevo) · --no-guardar (no escribe `edit/contraste_zonas.json`)
+- ⚠ (28-10) (28-10, COORDINADOR H66) `cartel_contraste` exige 4,5 a todo: blanco sobre caja verde #43A047 (3,3) sale ROJO y la salida «correcta…
 - ⚠ (22-10) Cartel inicial con poco contraste con el fondo (H36 ad1 4,2:1, H46 ad1 3,4:1) y ningún gate lo vio → gate NO declarable cartel_cont…
-- ✅ (28-10) texto EVENTUAL (`--eventual`, o `--desde` > 0 sin `--cartel`) en rojo → «→ salida: subí `--sombra-ganancia` (p. ej. 1.5) o pasá la letra a blanco» (caja prohibida); el `--json` trae `eventual` y `salida` por texto.
+- ✅ (28-10 tarde) texto EVENTUAL en rojo → «→ salida:» con NÚMEROS de la tabla de `contraste_zonas.py`: el estándar de su tercio (`--sombra nube`) · moverlo al tercio donde lee (el del sub primero) · letra blanca / dorada #C8941E · si nada lee: MUESTRA a Leandro. Nunca `--sombra-ganancia` > 1 ni caja (la salida vieja «subí `--sombra-ganancia`» terminó en 3,5 copiado = CAJA, ERRORES-EDICION #93).
+- ✅ (28-10 tarde) también mide los `"eventual": true` de la lista `cartel` (antes sólo 1 texto por pieza) · mide en el tramo QUIETO (sin la entrada/salida animada ni otro texto entrando) · header «tercio X · color».
+- ✅ (28-10 tarde) aviso (NO rojo) «~ SOMBRA DE MÁS (config) _edicion.json:<línea>» si un `*opts` trae `--sombra-ganancia` > 1, y «(medido)» si a 6-15 px de la letra queda < 25 % del fondo (la nube estándar deja ~50 %) → «→ sin la sombra de más: …». rc sólo por rojo.
 - ✅ (28-10) falso rojo H66 (dorado #C8941E + nube sobre pared clara = 1,4:1, era 4,8): en estilos SIN caja, si la letra no aclara el cuadro, se ubica por su COLOR (estilo + `--palabras-estilo`, el dominante) y se mide contra el anillo 1-6 px con WCAG por canal → fila «(letra: núcleo · anillo)». Con caja o letra que aclara: igual que antes. Test `test_cartel_contraste_real.py`.
 
 ### cartel_hook_una_altura.py
@@ -236,50 +246,16 @@
 - flags: tanda · pieza · --ratio V · --min-px V · --paso V · --json
 - ⚠ (22-10) cartel_lado_aire en rojo en 15 de 19 carteles de H36/H46 por ir arriba → al rehacer: el cartel queda de su lado salvo que no entre;…
 
-### muestra_rojo.py
-`scripts/verificar/muestra_rojo.py` (28-10, errores-h66)
-- `muestra_rojo.py <T> <pieza> <gate> [--video V] [--max 6]` → `Downloads/MUESTRA-<T>-<p>-<gate>.png`: cuadros del ENTREGABLE en los tiempos de las líneas «!!» de `_logs/<p>_cierre/<gate>.log`, rótulo «cuadro N · t s». Nunca pisa una MUESTRA existente (`-auto`, `-auto2`…). rc 2 sin log/«!!»/video.
-### hoja_contacto.py
-`scripts/comun/hoja_contacto.py` (28-10) — `hoja_contacto(video, [(t, rótulo)], png, ancho=270, alto=480)`; antes vivía en `texto_vs_cara_final.py` (que la importa: `--hoja` igual).
-### liberar_disco.py --intermedios
-`scripts/sistema/liberar_disco.py --intermedios [<T> …]` (28-10, #73) = SECO (lista + GB por categoría + 5 más grandes; sin <T>: todas) · `--intermedios <T> --aplicar` borra (OK de Leandro). Categorías: `av_nosubs_*` (no las bases `_pre*`/`_sin*`/`_ORIGINAL`/`_detras`/`_marco`/`_parch*`), `final_txt_<N>.mp4`, medios de `edit/_old/**` (no `pre-quitar-*` ni `final*`), `_stock/**/<pexels|mixkit>_<id>.mp4` no adoptados/usados/citados. Nunca junctions, FINAL CLAUDE, protegidos de liberar_tandas. Huella de broll_reuso_founder antes/después (rc 3).
-### stock_video.py --adoptar / --indexar
-`scripts/banco/stock_video.py` (28-10, #69): `--adoptar` además DESCRIBE 3 cuadros a tamaño real con Gemma API → `_INDICE_GEMINI.json["stock/<nombre>.mp4"]` (manos/personas/objetos/texto; ~100 s); `--sin-describir` lo saltea; `--indexar <banco>/stock/<x>.mp4` lo re-hace. `plan_broll` avisa `#n SIN_INDICE` si el clip no está en ningún índice.
-### marco_pip.py · desplazar_x
-`compose.json` › `inserts[]` › `"desplazar_x": N` (28-10, #70): corre el fondo N px (+ der · − izq) y estira el borde vacío (fillborders smear); reemplaza el ffmpeg a mano de H66 ad5.
 ### checklist_placa.py
 `scripts/componer/checklist_placa.py`
-- (28-10, #70) `--cx N` = centro x del bloque · `--cx auto --base <video con la persona> [--desde --hasta]` = lado con más aire (persona medida en las filas del bloque); no entra → rc 2. Sin `--cx`: centrado como antes.
 - uso: checklist_placa.py — PLACA CHECKLIST como VIDEO (la mitad de arriba de un SPLIT; H49 ad5,…
-- flags: --out V · --dur V · --items V · --w V · --h V · --fs V · --fps V · --fuente V · --color V · --color-caja V
-- (27-10, H66 ad6) `--color C8941E` = tilde DORADO (default 43A047 verde, salida idéntica bit a bit a la de antes) · `--color-caja C8941E` = borde del casillero vacío dorado · fila sin texto (`--items "@2.38@2.95"`) = casillero solo, centrado · `--h 1920` = placa de pantalla completa (fondo de croma).
-
-### pizarra_placa.py — notas a mano (27-10, H66 ad2; PIZARRA ANIMADA, sin IA)
-`scripts/componer/pizarra_placa.py --out <pieza>/broll/<x>-pizarra.mp4 --dibujos "oreja@0@2.4,canilla+chorro@3.6@5.9,gotas@5.7@7.3" --zoom 6.0@1.12 --dur 7.8 --hasta 7.53 [--tira Downloads/MUESTRA-<T>-<p>-pizarra.png --tira-t 1.2,2.6,4.6,5.9,6.4,7.45] [--cuadros <dir>]` · papel claro, trazo negro que se dibuja solo, sin texto · ~35 s.
-- Tiempos = segundos de la PIEZA (el plano arranca en 0 con `in: 0`): el editor los re-mide contra la voz y los pasa. `canilla+chorro` = canilla 60 % + chorro 40 % de la ventana · `gotas` arranca en max(t_gotas, fin del chorro) (el chorro siempre toca la oreja antes de cortarse): el arco se acorta hacia el pico y quedan 3 gotas que no llegan · `--zoom t@factor[@cx/cy]` zoom SECO mantenido · `--encuadre sigue` (default: la oreja sola centrada ×1,3 y se abre en 0,6 s al entrar la canilla) | `fijo` · `--espejo` · `--grosor 18` · `--costura 960 --fundido 100` (los MISMOS del split.json).
-- Sale 1080×1920 (NO a la mitad: `split_aroll` hace cover a 1080×1920 y recorta `costura+fundido/2` filas desde `franja_y`) y el dibujo centrado en lo visible (0 → costura−fundido/2−40). Imprime el plano para `split.json`.
-- **Meterla en el split (ad2):** `edit/split.json` → `"costura_y": 960, "fundido": 100` + plano `{"t0": 0.0, "t1": <fin del hook>, "modo": "split", "orden": "clip_arriba", "clip": "<ruta absoluta del mp4>", "in": 0, "franja_y": 455, "delta": "auto"}` (`delta auto` = cabeza de Gonza centrada en la mitad de abajo, sin achicar) → `editar.py <T> ad2 --desde build`. ⚠ `plan_broll.py --aplicar` CONSERVA el plano (clip fuera del banco = fijo). Si cambia la voz: re-render con los tiempos nuevos (mismo `--out`) y `--desde build`.
-- Otros dibujos: una escena nueva = función con `{elemento: [trazos]}` + `ESCENAS[nombre]` (docstring); esqueletos de la skill `formato-pizarra-dibujos`.
-- **Escena `perfil_conducto` (27-10, H66 ad2 v2 — la canilla la DESCARTÓ Leandro: «un cuerpo de perfil, y un conducto de sangre yendo al oído»):** `--dibujos "perfil@0@2.4,conducto@3.6@4.6,flujo@4.6@5.9,seco@5.9@7.3" --zoom 6.0@1.12 --dur 7.8 --hasta 7.53 --color-flujo E53935` (la escena se elige sola por los nombres; trazo default 13). Busto de perfil + OREJA grande al final (0→2,4) · las 2 paredes del conducto crecen juntas del pecho al lóbulo · el flujo llega a la oreja a los 5,38 s · `seco`: los que iban llegan, 3 más frenan y quedan en 55/32/12 % → tramo SECO antes de la oreja · zoom con punto fijo en la punta del conducto (se corre solo para no salirse de la franja; imprime el encuadre con/sin zoom). ~35 s. Gemma (`leer_frames --local`) lee «persona de perfil», «oreja», «tubo del cuello hacia la oreja» y en 7,4 s «los puntos rojos no llegan a la oreja». ⚠ `--dibujos "perfil…"` ya trae la oreja: no sumar `oreja` (se dibujaría dos veces); `silueta` + `oreja` = por separado.
-- ⛔ COLOR del flujo: default NEGRO (regla de pizarra: el color sólo remarca y nunca pinta lo anatómico). **EXCEPCIÓN aprobada por Leandro 27-10 para H66 ad2: el FLUJO de sangre en ROJO #E53935** (`--color-flujo E53935`); perfil, oreja y paredes del conducto siguen en trazo negro. Otra pizarra con flujo rojo = preguntarle (no es default).
-- Meterla en el split (ad2 v2): igual que la v1 — mismo `--out` (`ad2/broll/h66-ad2-pizarra.mp4`), misma costura 960/fundido 100, `franja_y` 455, plano `t0 0 → t1 7.53`; nada cambia en `split.json`. La v1 quedó en `ad2/broll/h66-ad2-pizarra_v1-canilla.mp4`.
-- ⛔ **MARCA (27-10, Leandro):** cada render escribe SOLO `<out>.json` (`"origen": "pizarra_placa"` + bytes/sha1 del mp4 + dibujos/zoom/costura) → `broll_vs_reglas` la deja EXENTA del tope 2,2 s si va en un plano `split` (a pantalla completa NO). No borrar ni copiar el sidecar a mano; si el mp4 cambia por otra vía la marca deja de valer (rojo). Un mp4 ya renderizado sin marca: `pizarra_placa.py --out <mp4> --solo-marca` (no toca el mp4; así se marcó `ad2/broll/h66-ad2-pizarra.mp4` el 27-10).
-
-### onda_placa.py (27-10, H67-R1 ad2; PLACA DE ONDA para la mitad de arriba del split, sin IA)
-`scripts/componer/onda_placa.py --out <pieza>/broll/<x>-onda.mp4 --estados "ondula@0@1.88,plana@1.88@3.34,agitada@3.34@4.37,plana@4.37@6.02" --zoom 5.68@1.35 [--transcript <pieza>/edit/transcripts/01.json] [--split-json <pieza>/edit/split.json [--pisar] [--delta auto|N]] [--cola 0.25] [--costura 960 --fundido 100] [--fondo 1A1A1A] [--grosor 9] [--nota "…"] [--tira PNG --tira-t …] [--cuadros dir]` · ~4 s por estado.
-- Estados: `ondula` onda BLANCA que ondula · `plana` LÍNEA PLANA DORADA C8941E · `agitada` onda ROJA E53935 alta y nerviosa; color propio con `nombre:RRGGBB@t0@t1`. `--zoom t@factor` = zoom seco mantenido desde t, en el mp4 del estado que contiene t. Sale 1080×1920 #1A1A1A con la onda centrada en lo que `split_aroll` deja ver con `clip_arriba` (filas 455-1365 con costura 960/fundido 100), como la pizarra.
-- ⛔ **SIN exención del tope**: UN mp4 por estado (`<x>-onda-o1.mp4`, `-o2`…), cada uno ≤ 2,2 s (+`--cola` de margen, tope incluido); un estado > 2,2 s corta con error. Sidecar `<mp4>.json` «origen: onda_placa» (tiempos de pieza, palabras, nota, sha1) que NO es la marca de la pizarra. Nombres `-onda-oN` = placa generada para `broll_reuso_founder` (no pide origen).
-- `--split-json` escribe el split.json de EJEMPLO (un plano por estado, `clip_arriba`, `franja_y` 455, `delta` auto); no pisa uno existente sin `--pisar`. ⚠ `delta: auto` se mide POR PLANO → con 4 planos seguidos Gonza puede saltar unos px en cada corte: poner el MISMO número en todos (el del 1.er build). Si cambian los tiempos: re-render con el mismo `--out`. Test: `scripts/verificar/test_onda_placa.py`.
-
-### contador_placa.py (27-10, H67-R1 ad4; FONDO CONTADOR de $ para PIP croma, sin Remotion)
-`scripts/componer/contador_placa.py --out <pieza>/broll/<x>-contador.mp4 --tramos "0@1.38,1.38@3.06" --pregunta 2.30 [--hasta-cifra 999999] [--curva 1.2] [--escalas 1,1.15] [--y 280] [--ancho 0.75] [--fuente fonts/Anton/Anton-Regular.ttf] [--color FFFFFF --color-pregunta C8941E --fondo 1A1A1A] [--cola 0.25] [--transcript …/01.json] [--nota "…"] [--tira PNG --tira-t …] [--cuadros dir]` · ~3 s por tramo.
-- 1080×1920 #1A1A1A: «$ N» BLANCO que sube rápido (curva exponencial hasta `--hasta-cifra`, sin precio real, es-AR con puntos, cifras en celdas iguales) y en `--pregunta` queda SECO «$ ¿?» DORADO. Letra: el texto más ancho a la escala mayor = `--ancho` (75 %); alto de cifra centrado en `--y` (280 = aire sobre la cabeza del pip ~0,88). Contraste WCAG < 4,5 → corta (blanco 17,4 · dorado 6,39 sobre 1A1A1A).
-- ⛔ **SIN exención del tope**: UN mp4 por tramo (`<x>-contador-k1.mp4`, `-k2`…) ≤ 2,2 s; la cifra sigue la MISMA curva en el corte y cada tramo tiene su escala (`--escalas`: punch-in seco ×1,15 en k2, para que no sea el mismo clip partido). Sidecar «origen: contador_placa» (tramo, cifras, caja del texto, contraste). Test: `scripts/verificar/test_contador_placa.py`.
+- flags: --out V · --dur V · --items V · --w V · --h V · --fs V · --fps V · --fuente V · --color V · --color-caja V · --cx V · --base V · --desde V · --hasta V
+- ⚠ (27-10, EDITOR H66-R1 ad6, croma escala 1 + checklist) 1) `checklist_placa` centra el casillero en x=540: queda DETRÁS del cuerpo (persona …
 
 ### cierre_pieza.py
 `scripts/verificar/cierre_pieza.py` · [ruta] · ⚠ --help salió 2
 - uso: cierre_pieza.py — UN comando, TODOS los controles de cierre de una pieza ya editada. python scripts/verificar/cierre_pieza.py <TANDA> <pieza> python …
-- flags: --ass --base --cambio --cuts --desde --edit --en --etapa --every --hasta --ignorar --legacy --luz --max --min-sep --musica-offset --nuevo --pisa-pelo --salvo --sin-caja --sin-estandar --solo-apertura --solo-duracion --ventana --video --viejo --vo
+- flags: --ass --base --cambio --cortar-caja --cuts --desde --edit --en --etapa --every --hasta --ignorar --legacy --luz --max --min-sep --musica-offset --nuevo --pisa-pelo --salvo --sin-caja --sin-estandar --solo-apertura --solo-duracion --ventana --video --viejo --vo
 - ⚠ (22-10) Leandro: los carteles iniciales salen chicos o con poco contraste con el fondo → tamaño por `cartel_caracteres` (75 %); contraste c…
 
 ### coherencia.py
@@ -305,11 +281,23 @@
 - flags: base · nosubs · cartel · salida · --cartel-xy CARTEL_XY CARTEL_XY · --corte A_FIN B_INI DUR MODO · --cuadro-t IDX T · --solo-cartel-hasta V
 - ⚠ (20-10, EDITOR H60 ad4 v2, congelados 1,5 s con barra + tono EN SECO) `tono_planos.py` tiene fades fijos (0,06/0,25 s) y mide la voz DENTRO…
 
+### contador_placa.py
+`scripts/componer/contador_placa.py`
+- uso: contador_placa.py — FONDO CONTADOR de $ (video mudo, pantalla completa 1080×1920): una ci…
+- flags: --out V · --tramos V · --pregunta V · --hasta-cifra V · --curva V · --escalas V · --y V · --ancho V · --fuente V · --color V · --color-pregunta V · --fondo V · --cola V · --transcript V · --nota V · --tira V · --tira-t V · --cuadros V
+- ⚠ (27-10, HERRAMIENTA) `numpy MemoryError` pidiendo 12,5 MiB con la RAM al 74 % dejó un mp4 a medias (13/18 cuadros) SIN sidecar → ✅
+
 ### contraste_capa.py
 `scripts/verificar/contraste_capa.py`
 - uso: contraste_capa.py — contraste WCAG del TEXTO quemado, con la misma medida de `qa_contrast…
 - flags: con · sin · --tiempos V · --timeline V · --minimo V
 - ⚠ (22-10) Leandro: los carteles iniciales salen chicos o con poco contraste con el fondo → tamaño por `cartel_caracteres` (75 %); contraste c…
+
+### contraste_zonas.py
+`scripts/verificar/contraste_zonas.py` · lo usa `cartel_contraste` (no hace falta llamarlo para el gate)
+- uso: contraste_zonas.py — CONTRASTE ESTÁNDAR del texto EVENTUAL por VIDEO y por TERCIO (28-10, Leandro: «estandarizar qué contraste es ideal en ese video»). `python scripts/verificar/contraste_zonas.py <proy> <adN>` → por tercio (superior 0-640 · medio · inferior 1280-1920, «SUB» = el del subtítulo) y color de la PALETA (blanco · dorado · rojo · verde): `C` (`--sombra nube`) / `C/D` (también `--sombra nube-suave`) / `NO (k)`. UNA medición por pieza → `edit/contraste_zonas.json` (se rehace sólo si cambia `av_nosubs.mp4`/`final.mp4`).
+- flags: tanda · pieza · --forzar (medir aunque el json esté al día) · --no-guardar (no escribe el json; pieza de otra sesión) · --json
+- EDITOR, antes de poner un eventual: tercio + color de la tabla con `--sombra nube` (sin probar a ciegas). `NO` = ese color no va en ese tercio → otro tercio (el del sub primero) o letra blanca/dorada. ⛔ JAMÁS `--sombra-ganancia` > 1 (la nube se ve CAJA, ERRORES-EDICION #93) ni caja. Rojo #E53935 casi nunca llega (máx. 4,97:1 sobre negro puro).
 
 ### cortes_al_compas.py
 `scripts/musica/cortes_al_compas.py` · [ruta]
@@ -320,7 +308,7 @@
 ### costo_edicion_tanda.py
 `scripts/analisis/costo_edicion_tanda.py` · [ruta]
 - uso: costo_edicion_tanda.py — cuántos tokens de CLAUDE gasta EDITAR una tanda (agentes + coordinador), y en qué. python scripts/analisis/costo_edicion_tan…
-- flags: tanda · --inicio · --cerrar · --desde V · --hasta V · --piezas V · --con TANDA · --seco-cierre
+- flags: tanda · --inicio · --cerrar · --desde V · --hasta V · --piezas V · --con TANDA · --seco-cierre · --sin-cuerpo
 - ⚠ (18-10, COORDINADOR H35) `costo_edicion_tanda.py <T> --desde X --cerrar` en una 2.ª ronda de la MISMA tanda PISÓ `analisis/_costos/<T>-cost…
 
 ### costura_degrade.py
@@ -344,8 +332,7 @@
 ### desenfoque_tramo.py
 `scripts/componer/desenfoque_tramo.py`
 - uso: desenfoque_tramo.py — DESENFOQUE + OSCURECIDO del a-roll en una ventana (23-10, de fabric…
-- flags: edit · --tramo T0 T1 · --sigma V · --oscuro V · --rampa V · --salida N
-- (27-10, H67-R1 ad3) **SÓLO OSCURECER (de noche) = `--sigma 0`** (no desenfoca; el json queda con `"solo_oscurece": true` y `desenfoque_ventanas` NO exime el texto sobre la cara: la cara se lee). **`--salida N`** = vuelve en rampa lineal a la luz en los N cuadros antes de T1 (default 0 = suelta seco, cuadros idénticos a antes). `--rampa`/`--salida` en CUADROS (30 fps: 5,0 s = 150). Ej. 100 % → 30 % de 0 a 5,0 s, quieto hasta 6,90, vuelve 6,90 → 7,30: `desenfoque_tramo.py <pieza>/edit --tramo 0 7.30 --sigma 0 --oscuro 0.30 --rampa 150 --salida 12` (tiempos del timeline de SALIDA, antes de `zoom_tramos --aplicar`). Test: `scripts/verificar/test_desenfoque_salida.py`.
+- flags: edit · --tramo T0 T1 · --sigma V · --oscuro V · --rampa V · --salida V
 - ⚠ (24-10, EDITOR H63 ad4, eventuales al centro) 1) Eventual centro-centro (y 774/913, bloque apilado en 822-1098) sobre el DESENFOQUE 3,42-5,…
 
 ### desenfoque_ventanas.py
@@ -464,6 +451,12 @@
 - flags: entrada · salida · --desde V · --dur V · --caja V · --caja1000 V · --desde-flecha V · --verde V · --rojo V · --grosor V
 - ⚠ (04-10) `leer_frames.py --pregunta "…caja en PÍXELES 1080x1920…"` devuelve cajas que no cuadran → ×1,08 en x, ×1,92 en y (`flecha_circulo.p…
 
+### flecha_dorada.py
+`scripts/componer/flecha_dorada.py`
+- uso: flecha_dorada.py — FLECHA DORADA hacia abajo, SUELTA y animada: pop de entrada + rebotes …
+- flags: --out V · --cx V · --base V · --ancho V · --alto V · --dur V · --cola V · --pop V · --rebotes V · --amp V · --decae V · --reposo V · --baja V · --color V · --sin-nube · --fps V · --png V · --sobre V · --t V · --sobre-out V · --tira V · --tira-out V · --tira-t V · --entra V · --sale V · --nota V · -…
+- ⚠ (28-10, HERRAMIENTA H67 cuerpo ad1 V2) overlay con alfa ProRes 4444 sobre piezas bt709: el dorado #C8941E sale 2 niveles corrido (198,147,2…
+
 ### frase_por_plano.py
 `scripts/verificar/frase_por_plano.py`
 - uso: Qué DICE la referencia en cada plano — para mapear sus planos a NUESTRO guión por conteni…
@@ -501,10 +494,13 @@
 `scripts/componer/hook_mas_cuerpo.py`
 - uso: Hook (final_sinmusica) + CUERPO sin música, con UNA sola pista de música de punta a punta…
 - flags: proyecto · ads · --cuerpo V · --out-dir V · --luz · --sin-luz · --relleno-crudo · --musica-cuerpo V · --ignorar-sinmusica-viejo · --sin-insert · --musica V · --cuerpo-pieza V
-- (27-10) Al final imprime `!! B-ROLL REPETIDO <clip> (hook adN: … · cuerpo <proy> adN: …)` si el completo repite un b-roll (json de edición compose/split/job/storyboard de las dos piezas; `broll_reuso_founder.reunir_entregados()` + `stem()`: copia «(1)» o mismo stock por ID = el mismo clip; pizarra/placas no cuentan) o «ninguno repetido · OK». La pieza del cuerpo sale de la ruta (`<proy>/adN/edit/…mp4`) o del nombre en FINAL CLAUDE (`<proy>-adN….mp4`); si no, `--cuerpo-pieza <proy>/adN`. ~1 s.
-- (28-10, H66-R1) **`--musica` GANA** sobre `_edicion.json[adN].music` / `adN/edit/job.json` (aviso `⚠ adN: --musica (…) PISA la de …`); el json del hook NO se toca (hooks sin música). Una sola canción para todos los ads de la llamada → un completo por llamada si cada uno lleva otra. Sólo el nombre (`"Funky Day.WAV"`) ahora toma primero `monton/` (antes la homónima de `MUSIC/`: 46 s recuperada vs 115 s); mejor igual `monton/<pista>.WAV`.
-- (28-10, H66-R1) **Micro-plano de la costura sin la luz:** con luz (default), `!! MICRO-PLANO` se mide sobre la MISMA composición SIN el leak (render chico 270×480 sólo de hook_fin ±1,5 s, `cortes_costura()`); la luz (2,4×, 0,42 s) daba 2 «cortes» falsos (subida + apagado a +0,13/+0,27/+0,33 s). OK imprime `(la luz de la costura suma N destello(s)…)`. Un plano real corto (cola de crudo) sigue saliendo. `micro_plano.py --video <completo>` (scene-detect solo) sigue contando la luz. Test: `python scripts/verificar/test_hook_mas_cuerpo_costura.py` (12 casos, ~10 s).
-- ⚠ (24-10, COORDINADOR) completo de `hook_mas_cuerpo` con los últimos s SIN música y sin fade → ✅ `hook_mas_cuerpo` FRENA si la pista es más c…
+- ⚠ (28-10) (28-10, COORDINADOR H66) Cuerpo `FOUNDER-CUERPO-H66-FR` (en Drive) y hooks R1 ad1/ad3 entregados CON música (resta contra `final_si…
+
+### hook_mas_cuerpo_sufijo.py
+`scripts/componer/hook_mas_cuerpo_sufijo.py`
+- uso: hook_mas_cuerpo_sufijo.py -- hook_mas_cuerpo.py CONSERVANDO el SUFIJO del cuerpo (la endc…
+- flags: --cuerpo --sin-whoosh
+- ⚠ (28-10, EDITOR completos H67-R1) `hook_mas_cuerpo` arma el completo SIN la endcard del cuerpo (44,49 s; sólo 0,21 s de ella = destello al f…
 
 ### hook_pip_founder.py
 `scripts/componer/hook_pip_founder.py`
@@ -517,13 +513,18 @@
 - uso: huecos_broll.py — ¿dónde corre el talking-head SOLO más de N s? (Leandro 29-09, FOUNDER GON: «no pasar más de 5 segundos sin b-roll… cuando deja de s…
 - flags: edit · pieza · --max V · --video V · --legacy
 - ⚠ (07-10 R4-SUSC ad5, atajo) Pieza de 16 s con verde + 2 cutaways + zoom + card sin `marco_pip`/`split_aroll` → Matte sólo de la ventana (97 …
-- ✅ (28-10) modelo 3 s: los `insert_*` de `_edicion.json[adN].post_fx` (insert_recuadro, insert_oido) cuentan como evento (ventana del registro de post_fx.py; el de producto del CTA no). `--legacy` (4 s) SIN cambio.
 
 ### iconos_aplicar.py
 `scripts/componer/iconos_aplicar.py` · [ruta]
 - uso: iconos_aplicar.py — aplica `<adN>/edit/iconos_tachados.json` sobre final_txt.mp4 (26-10, H49 ad4). IDEMPOTENTE. python scripts/componer/iconos_aplica…
 - flags: --dry --items --out-video --video
 - ⚠ (26-10, EDITOR H49 ad1/ad3/ad4, cambio de música) 1) `editar.py --desde subs` YA deja el mp4 nuevo en FINAL CLAUDE (pisa el viejo): el back…
+
+### iconos_blancos.py
+`scripts/componer/iconos_blancos.py`
+- uso: iconos_blancos.py — ÍCONOS BLANCOS (glifo blanco + nube negra, SIN tarjeta) con un TACHÓN…
+- flags: --size V · --x0 V · --y V · --p V · --png V · --fondo V · --t0 V · --tacha DESDE HASTA · --hasta V · --pop V · --salida V · --fps V · --cruz-color V · --overlay V
+- ⚠ (28-10, HERRAMIENTA H67-R1 ad5, ícono de cama tachado) `iconos_tachados.py` no traía cama ni estilo blanco (tarjeta blanca + navy/azul/nara…
 
 ### iconos_tachados.py
 `scripts/componer/iconos_tachados.py`
@@ -600,19 +601,20 @@
 ### leyenda_legal.py
 `scripts/componer/leyenda_legal.py`
 - uso: leyenda_legal.py — quema la LEYENDA LEGAL (texto del cliente, docx) ANTES de subs (26-10,…
-- flags: video_in · video_out · --desde V · --hasta V · --fs V · --y V · --ancho V · --x V · --sombra · --fuente V · --texto V
+- flags: video_in · video_out · --desde V · --hasta V · --fs V · --y V · --ancho V · --x V · --sombra · --fuente V · --texto V · --color {auto,blanco,negro}
 - ⚠ (26-10, EDITOR H49 ad7) Leyenda legal (115 car., 34 px, docx) como cartel: `cartel_caracteres` (≤22 car./renglón, letra ≥40 px) e `interlin…
-
-### LETTERBOX con barras BLANCAS (27-10, Leandro — reglas/FOUNDER-GRABACION-REAL.md § Formato LETTERBOX)
-- `letterbox.py` default `--barras blancas`: barras BLANCAS, difuminado a blanco, cita en letra NEGRA #1A1A1A sin caja ni nube (17,4:1); `_letterbox.json` guarda `barras`/`cita_color`. `--barras negras` = lo de antes, cuadro a cuadro (medido: framemd5 idéntico al script viejo, 146 paquetes video+audio).
-- `sub_apilado.py --barras auto` (default): lee `_letterbox.json` (junto al video de entrada o una carpeta arriba); con barras blancas, el renglón cuyo centro de tinta cae sobre ≥ 50 % de blanco (barra o mitad de afuera del difuminado) va NEGRO #1A1A1A sin nube y avisa «`bottom` ≤ ventana_y+alto−difuminado (1400) lo deja con su color» (la regla pide el sub POR ENCIMA del difuminado; el default `bottom` 1500 cae adentro). `--barras negras` = idéntico al viejo.
-- `leyenda_legal.py --color auto` (default): NEGRO #1A1A1A si no hay `--sombra` y `_letterbox.json` dice blancas; si no, blanco como antes (idéntico al viejo sobre barras negras). Sin esto la leyenda salía blanca sobre blanco (invisible).
 
 ### leyenda_legal_aplicar.py
 `scripts/componer/leyenda_legal_aplicar.py` · [ruta]
 - uso: leyenda_legal_aplicar.py — quema la leyenda legal declarada en `_edicion.json[adN].leyenda_legal` sobre `edit/av_nosubs.mp4`, IDEMPOTENTE (26-10). Lo…
 - flags: --ancho --desde --dry --fs --hasta --sombra --texto --x --y
 - ⚠ (26-10, HERRAMIENTA H49) Dos scripts casi iguales de leyenda legal (`leyenda_legal.py` ad7 y `_x` ad1) y quemarla era a mano sobre av_nosub…
+
+### liberar_disco.py
+`scripts/sistema/liberar_disco.py` · [ruta]
+- uso: liberar_disco.py — cuánto espacio hay en C:, QUÉ lo ocupa y qué se puede liberar sin riesgo. Borra SÓLO con --aplicar y sólo las categorías que se le…
+- flags: --aplicar --intermedios --necesito
+- ⚠ (07-10, PARCHE) Disco C: con 226 MB libres al empezar → Las pruebas trabajan SIN copias grandes: los mp4 del proyecto se leen en sitio y se…
 
 ### limpiar_comentarios.py
 `scripts/componer/limpiar_comentarios.py`
@@ -643,9 +645,9 @@
 - ⚠ (04-10) muestra de un cartel de hook compuesto (`marco_pip`) para comparar → copia de `edit/` (recortar `video_concat`/`spine` a 6,5 s es o…
 
 ### matte_matanyone.py
-`scripts/componer/matte_matanyone.py` · **.venv-matanyone/env** · ⚠ timeout 20 s
+`scripts/componer/matte_matanyone.py` · **.venv-matanyone/env**
 - uso: matte_matanyone.py — quitar el fondo de un video dejando la PERSONA y lo que tenga EN LA …
-- flags: --desde --detector --mascara --max --motor-objeto --out --rapido --rgba --sam-todos-los-tramos --sin-descontaminar --sin-gate --sin-placa --sin-rvm --sin-verde --sistema-viejo --solo-mascara --solo-persona
+- flags: video · --mascara V · --solo-persona · --desde V · --max V · --out V · --rgba · --sin-placa · --sin-verde · --sin-rvm · --sin-descontaminar · --sin-gate · --solo-mascara · --rapido · --sistema-viejo · --motor-objeto {sam,matanyone} · --detector {yolo,isnet} · --sam-todos-los-tramos
 - ⚠ Dos corridas de `matte_matanyone` a la vez → `_ArrayMemoryError` (3 MiB) (30-09) → De a UNA por vez — ⭐ desde 06-10 lo hace el MOTOR: `matt…
 
 ### matte_pip.py
@@ -696,7 +698,6 @@
 
 ### musica_registro.py
 `scripts/componer/musica_registro.py`
-- ⭐ 28-10 (errores-h66): `cancion_mezclada(edit)` → (canción, «job.json»|registro) o ("",""); registro más viejo que `spine.wav` = ignorado · `escribir` anota `archivo: ""` · `sincronizar_job(..., quiere="")`. CUERPO/HOOK FOUNDER suelto (`python scripts/comun/tipo_pieza.py <proy>` → cuerpo|hook|None) = `Cfg.get(music)` «» + gate `musica` NO declarable (etapa av). `hook_mas_cuerpo --cuerpo <ENTREGABLE del cuerpo sin música> --musica <pista>` (frena final_sinmusica / cuerpo con canción). `editar.py` frena (rc 2) con < 15 GB libres si renderiza (`EDITAR_DISCO_MIN_GB`). `capa_vs_persona --cortar-caja x0,y0,x1,y1@t0-t1` (pip esquina de `pips[]`, lo pasa cierre_pieza).
 - uso: musica_registro.py — qué música tiene MEZCLADA el entregable de una pieza (26-10, FOUNDER…
 - flags: (sin flags detectables)
 
@@ -710,10 +711,6 @@
 `scripts/componer/mv_cara.py`
 - uso: mv_cara.py — altura del SUBTÍTULO pegada a cabeza+cuello, MEDIDA, como `mv_zonas` (22-10 …
 - flags: proy · pieza · --edit V · --paso V · --gap V · --lado {auto,abajo,arriba} · --ass V · --sin-escribir · --sin-afinar
-- NECESITA `edit/master.ass` (renglones/estilo del sub) y `av_nosubs.mp4`; sin master.ass → correr subs una vez con un `mv` provisorio. Idempotente: correrlo sobre el master ya re-quemado da las mismas zonas. Las zonas se GUARDAN solas en `_edicion.json[<pieza>].mv_zonas` (B5, 24-10).
-- Planos: split.json (`mv_costura`, 790 si falta) · compose.json pips (alto<0,95 = pip → matte; ≥0,95 = persona «fondo» → mismo formato que a-roll) · b-roll (compose inserts, timeline `ins`, split `full`) HEREDA el formato del plano anterior · resto = a-roll (rembg sobre av_nosubs). UNA altura por formato (full / pip): cuello MÁS BAJO / pelo MÁS ALTO de todos sus planos; lado con más aire.
-- Cómo convierte a `mv` (= `\pos(540,1920-mv)`): renderiza la caja VISIBLE del sub (criterio de `caja_sub_y`) con las mismas capas/fuente/renglones de master.ass y la afina sobre ~30 cuadros REALES de av_nosubs. Medido: hueco real al cuello/pelo = `--gap` ± ~12 px.
-- ⚠ Con presets/textos eventuales en master.ass sólo cuenta el estilo `Sub`. Estilo `caja` (BorderStyle 3) y texto eventual NO se miden.
 - ⚠ (22-10 noche, HERRAMIENTA mv_cara) Poner el sub «a 32 px del cuello» con el `mv` calculado a ojo/por tinta daba 12-72 px reales; y el gate …
 
 ### ocultar_sub_huerfano.py
@@ -722,16 +719,34 @@
 - flags: (sin flags detectables)
 - ⚠ (26-10, EDITOR H49 ad6) 1) `ocultar_sub_ok` como TEXTO en `_edicion.json` hace reventar `ocultar_sub_huerfano.py` (`ValueError … 'a'`, líne…
 
+### onda_placa.py
+`scripts/componer/onda_placa.py`
+- uso: onda_placa.py — PLACA DE ONDA (video mudo, SIN texto): un TRAZO DE AUDIO sobre fondo oscu…
+- flags: --out V · --estados V · --zoom V · --cola V · --costura V · --fundido V · --franja-y V · --fondo V · --grosor V · --seed V · --transcript V · --split-json V · --pisar · --delta V · --nota V · --tira V · --tira-t V · --cuadros V
+- ⚠ (27-10, HERRAMIENTA) `numpy MemoryError` pidiendo 12,5 MiB con la RAM al 74 % dejó un mp4 a medias (13/18 cuadros) SIN sidecar → ✅
+
 ### orientacion_toma.py
 `scripts/verificar/orientacion_toma.py`
 - uso: orientacion_toma.py — ¿la toma / el entregable está AL DERECHO o ESPEJADO? Se MIDE con OC…
 - flags: --paso
 - ⚠ (13-10 R4-MADRE ad7 CORRECCION, editor) «Uno repetido + a-roll espejado» denunciado sobre el cuerpo: MEDIDO el cuerpo entregado está AL DER…
 
+### overlay_alfa.py
+`scripts/componer/overlay_alfa.py`
+- uso: overlay_alfa.py — pega un overlay CON ALFA (video ProRes 4444 .mov/.webm, o PNG RGBA) sob…
+- flags: overlay · --video V · --out-video V · --t0 V · --hasta V · --x V · --y V · --mantener · --crf V · --forzar
+- ⚠ (28-10, HERRAMIENTA H67 cuerpo ad1 V1) card de captura con esquinas redondeadas: `insert_recuadro.py` hace `.convert("RGB")` y las esquinas…
+
 ### pagina_auditoria_broll.py
 `scripts/verificar/pagina_auditoria_broll.py`
 - uso: pagina_auditoria_broll.py — arma la PÁGINA de feedback (Artifact con base de datos) desde…
 - flags: argv[1..1] posicionales
+
+### palabras_timeline.py
+`scripts/estado/palabras_timeline.py`
+- uso: palabras_timeline.py - las PALABRAS de edit/timeline.json con su tiempo EN LA PIEZA (s/e)…
+- flags: tanda · pieza · --desde V · --hasta V · --buscar V · --crudo
+- ⚠ (28-10, EDITOR FOUNDER-CUERPO-H67-SI ad1, split+croma+pip+card+2 eventuales, plan hecho sobre el CRUDO) 1) `bordes_broll` ROJO (entradas DE…
 
 ### parchar_job.py
 `scripts/verificar/parchar_job.py`
@@ -829,7 +844,7 @@
 ### prefijo_sufijo.py
 `scripts/componer/prefijo_sufijo.py`
 - uso: prefijo_sufijo.py -- ANTEPONE un plano mudo (b-roll con SFX) y POSPONE una placa (endcard…
-- flags: --fuentes --musica
+- flags: --fuentes --musica --sin-fuentes
 - ⚠ (05-10) Réplica con la música sonando bajo un a-roll que en la referencia habla SIN música (R70-ad4) → medir dónde entra la música en la re…
 
 ### presencia_capas.py
@@ -966,6 +981,12 @@
 - uso: ruido_ventana.py — RUIDO BLANCO ROSA bajo la voz en una ventana del entregable, SIN músic…
 - flags: proy · pieza · --desde V · --hasta V · --db V · --lufs V · --entrada V
 
+### sello_garantia.py
+`scripts/componer/sello_garantia.py`
+- uso: sello_garantia.py — SELLO redondo «60 DÍAS / GARANTÍA» con alfa (ProRes 4444 bt709, 2,4 s): disco #1A1A1A, festón dorado que gira, «60» dorado, cinta negra con bordes dorados; pop 5 cuadros con giro −6°→0°, brillo en el oro. Mide la «l» en el .mov decodificado y deja un sidecar `.json` con `x_pegar`/`y_pegar` y el comando de `overlay_alfa` (después de fx; sale seco con `--hasta`)
+- flags: --out V · --numero V · --linea1 V · --linea2 V · --dur V · --fps V · --radio V · --alto-l V · --min-numero V · --fuente V · --peso V · --track V · --festones V · --vel-feston V · --pop-cuadros V · --giro V · --brillo-t V · --brillo-dur V · --brillo-fuerza V · --sin-brillo · --sin-estrellas · --sin-sombra · --cuello V · --aire-cuello V · --tira V · --cuadros V · --sobre V · --sobre-t0 V · --ts V · --forzar
+- ⚠ (28-10, HERRAMIENTA H68 cuerpo V2) `--cuello` = el MÁXIMO que mide `capa_vs_persona` en la ventana, no el de `_mv_cara` (10 px más arriba: con 1190 el pico del pop quedó a 28 px, ROJO). El lienzo sale ≈668×530 por la cinta: pegar con `--x` = (1080 − ancho)/2.
+
 ### sfx_retoques.py
 `scripts/componer/sfx_retoques.py`
 - uso: sfx_retoques.py — sonidos sueltos del EDITOR DE RETOQUES (V19c): «+ Sonido» del banco de …
@@ -995,7 +1016,6 @@
 - uso: split_aroll.py — b-roll en PANTALLA DIVIDIDA (a-roll arriba, b-roll abajo) o a PANTALLA COMPLETA, más PLACAS, sobre el `av_nosubs.mp4` de un a-roll G…
 - flags: argv[1..1] posicionales · --job --salida --ventana
 - ⚠ (12-10, COORDINADOR por H26 ad5) `bajar_aroll_titular.py` falla: falta `av_nosubs_prebroll.mp4` → copiar `av_nosubs.mp4` → `av_nosubs_prebr…
-- ✅ (28-10) fuera de `--ventana`: plano con `t1` > fin del a-roll → «⚠ plano k … RECORTADO a <fin>» (corregir `t1` en split.json); plano que empieza en/después del fin → «SALTEADO». Antes: ROJO «la unión dio N cuadros».
 
 ### split_founder.py
 `scripts/componer/split_founder.py` · [ruta]
@@ -1074,12 +1094,11 @@
 - uso: TEXTO EN PANTALLA — el cartel de la casa, como herramienta (2026-08-14). Renderiza el cartel de headline según la ficha de `TEXTO-EN-PANTALLA.md`: ca…
 - flags: texto · --estilo {blanca,invertida,tintada,amarillo,roja,verde,negra,amarilla,contorno,mayuscula,sombra,renglon} · --fs V · --bajada V · --out V · --video V · --out-video V · --y V · --y-manual V · --x-manual V · --desde V · --hasta V · --banda {auto,arriba,menton} · --tapar-cabeza · --ancho-pct V · --alto-max V · --fuente V · --palabras-estilo V · --fs-min-sub V · --fases {auto,si,no} · --reng-fase V · --rojas {auto,no} · --sin-hueco · --lado {auto,arriba,abajo} · --pelo V · --fases-texto V · --extender · --solo-plan · --fs-px V · --fs-ref V · --sombra {normal,fuerte,nube,nube-suave} · --sombra-ganancia V · --eventual · --cartel · --base-y V · --entrada-cuadros V · --entrada {corte,fundido…
 - ⚠ (17-10) H30 rehook: tapar el cartel QUEMADO de un winner (rehook_broll.py no lo hace); cajas del brief por OCR no coinciden con el píxel (h…
-- ✅ (28-10) cartel estándar = SIN `--fs` ni `--ancho-pct` (tamaño por renglón, default). `--ancho-pct` = LEGADO. Avisa «⚠ --fs N IGNORADO» (con `--ancho-pct`) y «⚠ --cap-max / --ancho-pct-renglon IGNORADO … lo apaga <flag>» cuando el tamaño por renglón está apagado.
 
 ### texto_vs_cara_final.py
-`scripts/verificar/texto_vs_cara_final.py` · **.venv-voz** · [ruta] · ⚠ --help salió 1
+`scripts/verificar/texto_vs_cara_final.py` · **.venv-voz** · [ruta]
 - uso: texto_vs_cara_final.py — GATE sobre el ENTREGABLE: ¿algún texto en pantalla TAPA una cara (cabeza+cuello) o se SUPERPONE a otro texto (cartel/rótulo …
-- flags: --alto-min --ass --base --cara-max --cara-min --cuello-alto --desde --doble --doble-corr --doble-std --edit --hasta --hoja --margen-cara --margen-cuello --margen-texto --paso --pelo-yunet --rembg-cada --seguidas --sin-split --sin-vistos --tipo --umbral-aroll --verbose-split --visto
+- flags: args · --base V · --ass V · --paso V · --desde V · --hasta V · --margen-cara V · --margen-texto V · --seguidas V · --cara-min V · --alto-min V · --rembg-cada V · --umbral-cache V · --verbose-cache · --margen-cuello V · --sin-split · --doble-corr V · --cuello-alto V · --pelo-yunet · --doble · --doble-std V · --verbose-split · --hoja V · --edit V · --cara-max V · --visto T0-T1 MOTIVO · --sin-vistos · --tipo V · --umbral-aroll V
 - ⚠ (16-10) R75-H19 ad3: «los subtítulos ponen guiones» (no hay «-» en el .ass) y ad5 cartel único con falsas cabezas → `fix_seq` {"hace ___ añ…
 
 ### tiempos_founder.py
@@ -1093,6 +1112,12 @@
 - uso: tinnitus_en_clip.py — pone el TONO de tinnitus (SONIDOS/tinnitus-4000hz.mp3) sobre UN b-r…
 - flags: pieza · entregable · t0 · t1 · --db V · --dry
 - ⚠ (24-10) Leandro: «el sonido de tinnitus NO debe durar menos de 1.2segs» (H63-V2: ad2 2,30-3,00 · ad4 1,00-1,72 · ad5 2,36-3,20 = 0,70-0,84 …
+
+### tipo_pieza.py
+`scripts/comun/tipo_pieza.py` · [ruta]
+- uso: tipo_pieza.py — ¿el proyecto FOUNDER es un CUERPO suelto, un HOOK suelto o una pieza entera? (28-10, H66 errores A1) sys.path.insert(0, "<EdicionClau…
+- flags: (sin flags detectables)
+- ⚠ (28-10, HERRAMIENTA) H66 #64/#71/#75/#73/#66: job con «Corporate Inspirational»; karaoke/font/maxw a mano; completos sin SFX del cuerpo; di…
 
 ### tipografia_referencia.py
 `scripts/verificar/tipografia_referencia.py`
@@ -1366,10 +1391,6 @@ Todo con `PYTHONUTF8=1`. Se registra SOLO; esto es para leerlo y actuar. Tabla c
 Cuando arriba del pelo quedan < ~230 px (espacio_libre: «y 230-3xx») y el titular debe ir arriba. 1) `editar.py <T> <p> --hasta build`; plan de b-roll (`plan_broll --aplicar`). 2) `python scripts/componer/bajar_aroll_titular.py <T> <p> --desde 0 --hasta <fin del 1.er tramo = borde del 1.er cutaway/minipausa>` (mide el pelo, escala auto ≈0,93; imprime el `--y` del cartel). 3) `_edicion.json[pieza].cartel_opts`: `--banda arriba --y 240 --desde 0 --hasta <mismo t1> --tapar-cabeza`. 4) `editar.py <T> <p> --desde build --seguir` → `--solo cierre`. Entrada/salida secas; `--quitar` deshace. Si el plano `_titular_bajo` tocara otro b-roll, SOLAPA: t1 = t0 del cutaway.
 
 ### broll_reuso_founder.py — notas a mano (11-10, gate del cierre FOUNDER, NO declarable)
-- ⛔⛔ (27-10, Leandro «solo para h66-h69») **HOOKS FOUNDER H66, H67, H68 y H69 (sus R1…R4) = regla APARTE**: ningún clip del BANCO (ninguna carpeta, tampoco pitido/ ni sublingual/) y ninguno ya usado en NINGÚN entregado de Downloads (FOUNDER o no; jsons `ad*/edit/{compose,split,job,storyboard}.json` + todo `_BROLL-USADOS*.md`; una copia o el mismo ID de stock = el mismo clip) → ROJO no declarable («- BANCO …» / «- USADO … -> proyecto pieza»). Quién: nombre con H66…H69 y que NO empiece con `FOUNDER-CUERPO-` (cuerpos, **H65 y anteriores y H70 en adelante = regla vieja**: banco libre + exentos, salida idéntica). Rango en `scripts/comun/decisiones/exenciones_reuso.json` § hooks_sin_banco; pisar un proyecto: `_edicion.json` → `"regla_broll_hook": "sin_banco"|"vieja"`. No cuentan: `edit/` (`_compose/`, `_anim/`), pizarra/checklist/cifra/placa, endcard, comments, a-roll `01.mp4`. Stock adoptado al banco (`stock/<x>.json` «adoptado» ≥ 2026-10-27) vale si nadie más lo usó. `plan_broll` (códigos BANCO_HOOK / USADO_ENTREGADO, `--libres` se niega) y `elegir_broll --ledger <hook>` (SIN B-ROLL) siguen la misma regla. `--donde <nombre>` = dónde se usó un clip (índice de todo Downloads, caché `analisis/_cache/broll_entregados.json`, ~0,3 s). Test: `python scripts/verificar/test_hooks_sin_banco.py` (16 casos, hermético).
-- ⛔ (27-10 20:4x, Leandro, sin acceso a Flow) **SÓLO H66 = modo «banco_nunca_usado»** (`exenciones_reuso.json` § hooks_sin_banco `"banco_nunca_usado": [66]`; pisado `_edicion.json` → `"regla_broll_hook": "banco_nunca_usado"`): el hook PUEDE usar clips del banco con 0 usos en todo Downloads (copias/IDs incluidos; el cuerpo `FOUNDER-CUERPO-H66-FR` cuenta como usado y viceversa); lo ya usado sigue ROJO («- USADO»). `plan_broll --libres` y `broll_reuso_founder <proy> --libres` OFRECEN sólo esos; `elegir_broll --ledger <H66> --pieza adN` los excluye. H67-H69 siguen «sin_banco».
-- ⛔⛔ (27-10 20:5x, Leandro, PISA lo anterior) **TODOS los hooks FOUNDER desde H66 = «banco_nunca_usado»** (`"modo": "banco_nunca_usado"`, `h_hasta` 9999; cada b-roll UNA vez en la vida: banco nunca usado o stock nuevo; un clip de otro hook o de cualquier video = ROJO). «sin_banco» sólo por pisado `_edicion.json`. **CUERPOS (`FOUNDER-CUERPO-*`) reutilizan entre renovadas** (el cruce entre proyectos ya no frena); ROJO sólo si el clip se repite dentro de la pieza o lo usa un HOOK que se le pega (misma H: CUERPO-H66-FR ↔ H66-R1..R4) → «REPETIDO en el completo». El hook ve el cuerpo por el índice (USADO). `usados_por_otros()` de un cuerpo = sólo lo de sus hooks. PENDIENTE: `hook_mas_cuerpo.py` sobre el completo (`!! B-ROLL REPETIDO`) — llamar `broll_reuso_founder.reunir_entregados()` y cruzar los stems de (hook, pieza) con los del cuerpo. Test 19 casos.
-- ⛔ (27-10 22:xx, HERRAMIENTA, H66 ad4/ad5: 6 clips en el video y `--donde` = 0) **El índice de entregados ahora lee TODO lo que entra en el video**: `adN/edit/_insert_oido.json` (imagen = clip, o `"origen"`), `adN/edit/_post_fx.json` («imagen=X.mp4» dentro del paso), `<proy>/_edicion.json` (post_fx `insert_recuadro` por pieza; `_default` = «?») y en `_BROLL-USADOS*.md` rutas **sin extensión** (`_stock/…/pexels_123`, `frasco/real/x`). Caché versionada (`CACHE_VER`): un parser nuevo re-lee todo solo. **Copia/derivado** (blur, crop, espejo, cuadro PNG) → anotar su ORIGEN: `python scripts/banco/registrar_broll.py <proy> <adN> <origen> --copia <ruta>` (ya hecha) · `--hacer <copia.mp4> --vf "boxblur=7:2"` (la hace y anota) · `--cuadro <x.png> --t S` (saca el cuadro y anota) · `--nuevo <clip>` (Flow/grabado). Nombre de copia = `h<NN>-adN-<qué>` (la clave es el NOMBRE: `f1.mp4` en otro proyecto daría USADO). Sin anotar → el gate del hook imprime `~ AVISO adN: COPIA SIN ORIGEN «x»` (rc 0). **Insert del oído desde un clip**: `"imagen": <clip.mp4>, "t_clip": S` en `_insert_oido.json` (saca el cuadro solo; el json conserva el clip). **pitido/ en hooks**: el modo `banco_nunca_usado` NO lo exime (índice completo, sin `exentos()`): una vez en la vida como cualquier clip; la exención sigue sólo en la regla vieja (cuerpos ≤H65). Test 30 casos.
 `scripts/banco/broll_reuso_founder.py <FOUNDER/FOUNDER-H22> [adN]` · rc 1 = hay clips ya usados en OTRO proyecto FOUNDER u otra pieza de la misma renovada (imprime clip → proyecto pieza). Cruza `ad*/edit/{compose,split,job}.json` (src/clip) + TODOS los `_BROLL-USADOS.md` (FOUNDER/*, GON/*) + ALEJO-EDIT; clave = nombre de archivo.
 - `--libres <carpeta del banco> [--n 40]` (p. ej. `pitido/3d`, `oido/circulacion`): clips que NINGÚN proyecto FOUNDER usó y con descripción en `_INDICE_GEMINI.json`, para elegir el reemplazo. Se suma solo al `cierre` de FOUNDER (`cierre_pieza.py`).
 - (11-10) **`plan_broll.py <proy> <pieza> --libres <carpeta>` y `elegir_broll.py "<frase>" --ledger <proy> [--pieza adN]`** con un proyecto FOUNDER (o `GON/*`) YA excluyen lo que frena `broll_reuso_founder.py` (misma función: `usados_por_otros()`, todos los ledgers `FOUNDER/*` + `GON/*` + compose/split/job de otros proyectos y piezas). Con `--ledger` FOUNDER pasar `--pieza adN` para que los clips de la propia pieza no cuenten como reuso. Ya no hace falta cruzar a mano.
@@ -1394,7 +1415,6 @@ Cuando arriba del pelo quedan < ~230 px (espacio_libre: «y 230-3xx») y el titu
 ### hook_mas_cuerpo: medición de la costura · silencio pedido tras el hook (18-10, H39)
 - «fin voz» y el aire salen de RMS 10 ms > −40 dB (antes silencedetect: con ffmpeg 8.1 daba fin = largo del hook y «costura 0,000 s»). Si el cuerpo trae < 0,0925 s de aire, el hook pone su cola real hasta 0,185 s.
 - Hook con silencio pedido por el docx tras la frase: `"aire_final_hook": 1.0` en `_edicion.json[adN]` (el `final_sinmusica.mp4` tiene que DURAR eso: si `-shortest` lo cortó, video del entregado + `apad`). Imprime `aire_final_hook X s … (EXCEPCIÓN DECLARADA)`.
-- ✅ 28-10: ya NO hace falta verificar a mano — con luz, `hook_mas_cuerpo` mide la costura sin la luz (§ hook_mas_cuerpo.py). Lo de abajo queda para `micro_plano.py --video <completo>`, que sigue contando la luz.
 - `!! MICRO-PLANO en la costura` con la luz de la costura: los destellos cuentan como cortes → verificar con `leer_frames.py` sobre una tira de cuadros (hook_fin −0,15 … +0,5 s); mismo plano = falso.
   Tira: `ffmpeg -ss <hook_fin−0,15> -i X -t 0.667 -vf "fps=30,scale=162:288,tile=10x2" -frames:v 1 tira.png`, una por completo, todas en UNA carpeta → `"C:/Program Files/Python312/python.exe" -u scripts/verificar/leer_frames.py <carpeta> --local --pregunta "…¿plano distinto de 1-8 cuadros o sólo el destello?…"` DIRECTO (~12 s/tira; la API Flash/gemma-26b se colgó 16-10 y 18-10). H35 v3 18-10: 8/8 falso; el mismo cuerpo con ad2 da OK = el cuerpo no abre con un micro-plano.
 

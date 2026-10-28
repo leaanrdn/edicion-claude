@@ -1,0 +1,11 @@
+{
+ "fecha": "28-10",
+ "quien": "Leandro",
+ "cita": "¿por qué lo hacés así? está mal, el de los subtítulos está bien porque es en el mismo lugar aprox o sitio con las mismas características · si el texto eventual decides ponerlo en un lugar simil al de los subtitulos, lo pones con el mismo sombreado. NO TE DIJE OBLIGATORIAMENTE PONER TEXTO EVENTUAL EN DONDE SUBTITULO",
+ "reglas_archivo": "reglas/SUBS-CARTELES-OVERLAYS.md",
+ "reglas_seccion": "## ⛔⛔ TEXTO EVENTUAL SIN BORDE, con SOMBREADO detrás (23-10, REGLA DURA)",
+ "reglas_texto": "⛔⛔ (28-10, Leandro, PERMANENTE) La POSICIÓN del texto eventual es LIBRE (no tiene que ir donde va el sub). Si se lo pone en un lugar SÍMIL al del subtítulo (más o menos el mismo sitio o un fondo con las mismas características) → lleva el MISMO sombreado que el sub, sin oscurecerlo. `--sombra-ganancia` > 1 NO es un default ni se copia de una pieza a otra: el 3,5 de H66-R1 ad3 (un eventual ROJO sobre fondo claro) copiado a H67 y a todo eventual de H68 hizo que la nube se viera como CAJA (`ERRORES-EDICION.md` #93). Sin pedido, el eventual va con la nube calibrada (ganancia 1,0, looks C/D).",
+ "skills": ["composicion"],
+ "skill_texto": "(28-10, Leandro) Texto eventual: posición libre; si va en un lugar símil al del sub, MISMO sombreado que el sub. `--sombra-ganancia` > 1 nunca como default ni copiado entre piezas (3,5 = nube que se ve caja).",
+ "recordatorio": "28-10: texto eventual = posición libre; en lugar símil al sub → MISMO sombreado que el sub; `--sombra-ganancia` > 1 nunca default ni copiado (3,5 = caja)."
+}

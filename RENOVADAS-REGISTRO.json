@@ -1,6 +1,6 @@
 {
   "_que_es": "Cuenta de renovadas FOUNDER (Leandro 23-10 noche: «lleva una cuenta de lo que se editó/entregó y de lo que falta editar; si más tarde se añade algo, comparás con este registro» + «que sean FOUNDER»). FOUNDER = por el CONTENIDO (carpeta de Gonza «FOUNDER»), no por la etiqueta del día del artifact (H61/H62 están en un día «UGC con IA» y son FOUNDER). Estados = los del artifact: entrego · editar · falta (falta Gonza). Se actualiza con scripts/estado/registro_renovadas.py.",
-  "actualizado": "2026-10-27 17:56",
+  "actualizado": "2026-10-28 15:21",
   "fuente": "artifact REAL Qk4SbzTVBqrtSktt17iBSQ leído por Chrome, semanas 1-5 (no hay semana 6)",
   "renovadas": {
     "H3": {
@@ -187,13 +187,13 @@
     "H67": {
       "semana": 5,
       "dia": "sabado",
-      "estado": "editar",
+      "estado": "entrego",
       "nota": ""
     },
     "H68": {
       "semana": 5,
       "dia": "sabado",
-      "estado": "editar",
+      "estado": "entrego",
       "nota": ""
     },
     "H65": {
