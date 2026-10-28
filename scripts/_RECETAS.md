@@ -710,6 +710,10 @@
 `scripts/componer/mv_cara.py`
 - uso: mv_cara.py — altura del SUBTÍTULO pegada a cabeza+cuello, MEDIDA, como `mv_zonas` (22-10 …
 - flags: proy · pieza · --edit V · --paso V · --gap V · --lado {auto,abajo,arriba} · --ass V · --sin-escribir · --sin-afinar
+- NECESITA `edit/master.ass` (renglones/estilo del sub) y `av_nosubs.mp4`; sin master.ass → correr subs una vez con un `mv` provisorio. Idempotente: correrlo sobre el master ya re-quemado da las mismas zonas. Las zonas se GUARDAN solas en `_edicion.json[<pieza>].mv_zonas` (B5, 24-10).
+- Planos: split.json (`mv_costura`, 790 si falta) · compose.json pips (alto<0,95 = pip → matte; ≥0,95 = persona «fondo» → mismo formato que a-roll) · b-roll (compose inserts, timeline `ins`, split `full`) HEREDA el formato del plano anterior · resto = a-roll (rembg sobre av_nosubs). UNA altura por formato (full / pip): cuello MÁS BAJO / pelo MÁS ALTO de todos sus planos; lado con más aire.
+- Cómo convierte a `mv` (= `\pos(540,1920-mv)`): renderiza la caja VISIBLE del sub (criterio de `caja_sub_y`) con las mismas capas/fuente/renglones de master.ass y la afina sobre ~30 cuadros REALES de av_nosubs. Medido: hueco real al cuello/pelo = `--gap` ± ~12 px.
+- ⚠ Con presets/textos eventuales en master.ass sólo cuenta el estilo `Sub`. Estilo `caja` (BorderStyle 3) y texto eventual NO se miden.
 - ⚠ (22-10 noche, HERRAMIENTA mv_cara) Poner el sub «a 32 px del cuello» con el `mv` calculado a ojo/por tinta daba 12-72 px reales; y el gate …
 
 ### ocultar_sub_huerfano.py
