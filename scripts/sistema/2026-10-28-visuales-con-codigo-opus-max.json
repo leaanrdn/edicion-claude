@@ -1,0 +1,12 @@
+{
+ "fecha": "28-10",
+ "quien": "Leandro",
+ "cita": "si vas a crear animaciones/visuales con código, hazlo con agentes opus 5.5 MAX, ya que sonnet es pésimo para ese laburo",
+ "reglas_archivo": "reglas/SISTEMA-Y-PROTOCOLO.md",
+ "reglas_seccion": "## Agente trabado → Opus 5.5 high (13-10)",
+ "reglas_texto": "⛔⛔ (28-10, Leandro, PERMANENTE) ANIMACIONES / VISUALES HECHOS CON CÓDIGO = agente OPUS 5.5 MAX (`herramienta-max`; en un Workflow `agentType: 'herramienta-max'`; con Agent `model: \"opus\"` + `effort: \"max\"`), NUNCA Sonnet («Sonnet es pésimo para ese laburo»). Entra: placas (onda, contador, mapa, gráficos), íconos animados/tachados (`iconos_tachados.py`), flechas, cards animadas, Remotion/HyperFrames, todo asset visual que se genera o re-renderiza con un script. El agente `editor` (Sonnet) sólo ARMA con `editar.py` el asset ya hecho (ruta + tiempos en su brief). Pedido: `[TAREA: HERRAMIENTA · <pieza> visual]`. Pisa el `xhigh` del 26-10 sólo para lo visual.",
+ "skills": ["composicion"],
+ "skill_texto": "(28-10, Leandro) Toda animación o visual hecho con CÓDIGO (placa, ícono, flecha, card animada, Remotion) lo hace un agente Opus 5.5 MAX (`herramienta-max`), nunca Sonnet; el `editor` sólo lo arma.",
+ "recordatorio": "28-10: animaciones/visuales con CÓDIGO (placas, íconos, flechas, Remotion) = agente Opus 5.5 MAX (`herramienta-max`), nunca Sonnet; el editor sólo los arma.",
+ "imprevisto": {"sintoma": "(28-10, COORDINADOR H67) placas/íconos/animaciones hechos por el `editor` Sonnet salen flojos (Leandro: «sonnet es pésimo para ese laburo»)", "causa": "la creación de visuales con código quedaba dentro del agente de EDICIÓN (Sonnet)", "accion": "regla 28-10: visual con código = agente `herramienta-max` (Opus 5.5 MAX) ANTES del editor; el editor arma el asset con su ruta y tiempos"}
+}

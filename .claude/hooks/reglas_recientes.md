@@ -458,3 +458,5 @@
 - (27-10) 27-10: PIZARRA animada (pizarra_placa) en SPLIT = exenta del tope 2,2 s (sólo esa; el resto del b-roll en split sigue con tope) → reglas/BROLL.md
 - (28-10) 28-10: CUERPO suelto (cuerpo+CTA) o HOOK suelto = SIN MÚSICA (`music: ""`); música sólo en el COMPLETO (`hook_mas_cuerpo --musica`).
 - (28-10) 28-10 PERMANENTE: HOOKS FOUNDER y UGC IA = b-roll una vez en la vida: Flow nuevo → (sin Flow) banco NUNCA usado → stock nuevo; cuerpos sin cambio (renovar si hay tiempo) → reglas/BROLL.md
+- (28-10) 28-10: caja VERDE = letra BLANCA (negro sobre verde NUNCA); cartel de letra grande ≥ 3:1, sub/texto chico/eventual ≥ 4,5.
+- (28-10) 28-10: animaciones/visuales con CÓDIGO (placas, íconos, flechas, Remotion) = agente Opus 5.5 MAX (`herramienta-max`), nunca Sonnet; el editor sólo los arma.

@@ -1,0 +1,12 @@
+{
+ "fecha": "28-10",
+ "quien": "Leandro",
+ "cita": "se puede usar 1 y 3, ese verde con negro no pega/no van bien (sobre MUESTRA-CARTEL-VERDE-A-vs-B.png: 1 = blanco sobre caja verde 3,3:1 · 2 = negro sobre caja verde 5,3:1 · 3 = blanco sin caja, sombreado)",
+ "reglas_archivo": "reglas/SUBS-CARTELES-OVERLAYS.md",
+ "reglas_seccion": "## PALETA del video: tipografías y color de los textos (23-10)",
+ "reglas_texto": "⛔⛔ (28-10, Leandro, PERMANENTE) CAJA VERDE #43A047 = SIEMPRE con letra BLANCA (3,3:1 medido); letra NEGRA sobre caja verde NUNCA («no pega»), aunque mida 5,3. Para el CARTEL de letra GRANDE (texto en pantalla, mayúscula ≥ 50 px) el mínimo de contraste es 3:1 (WCAG «texto grande»); subtítulo, texto chico y texto eventual siguen en 4,5. Opciones válidas con verde: blanco sobre caja verde · blanco sin caja con sombreado. Muestra: `Downloads/MUESTRA-CARTEL-VERDE-A-vs-B.png`.",
+ "skills": ["composicion"],
+ "skill_texto": "(28-10, Leandro) Caja VERDE = letra BLANCA siempre (negro sobre verde NUNCA); cartel de letra GRANDE pide contraste ≥ 3:1, el resto 4,5.",
+ "recordatorio": "28-10: caja VERDE = letra BLANCA (negro sobre verde NUNCA); cartel de letra grande ≥ 3:1, sub/texto chico/eventual ≥ 4,5.",
+ "imprevisto": {"sintoma": "(28-10, COORDINADOR H66) `cartel_contraste` exige 4,5 a todo: blanco sobre caja verde #43A047 (3,3) sale ROJO y la salida «correcta» sería letra negra sobre verde, que Leandro no quiere", "causa": "el gate usa un solo mínimo (4,5, texto chico) también para el cartel de letra grande", "accion": "regla 28-10: verde = letra blanca; cartel grande ≥ 3:1. Falta HERRAMIENTA: `cartel_contraste --minimo` 3 para cartel grande + rojo a negro sobre caja verde"}
+}
