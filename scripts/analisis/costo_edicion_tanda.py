@@ -20,6 +20,13 @@ TRES UNIDADES, siempre juntas (auditoría 24-10; antes cada medidor decía una y
 - COORDINADOR: cada paso de una sesión principal se atribuye al TEMA del último pedido de Leandro en esa sesión
   (un pedido que nombra la tanda lo fija; uno que nombra otra lo cambia; «sigue» hereda) y se cuenta SÓLO dentro de la
   ventana --desde/--hasta. Cada pedido se clasifica además en EDICION / ESTADO / REGLAS / ENTREGA / COSTO.
+  Un RESUMEN DE COMPACTACIÓN y las líneas del arnés (isMeta, task-notification, peer, «[Request interrupted») NO son
+  pedidos: heredan tema y clase (28-10: los resúmenes se llevaban la clase COSTO); sólo una sesión que ARRANCA con el
+  resumen toma el tema de su «Current Work». «al finalizar…, h68» no cambia el tema; «H66-H69» (rango) no nombra tanda.
+- VERIFICACIÓN (28-10): agentes [TAREA: ANALISIS · <tanda> …] → línea propia, SUMA al TOTAL (no a «por pieza»).
+  FUERA: otros tipos que nombran la tanda (HERRAMIENTA, OTRA…) → se informan con sus tokens y rótulos, NO suman.
+- CUERPO (28-10): FOUNDER-H<NN>-R<n>-* suma solo su FOUNDER-CUERPO-H<NN>-* (agentes por rótulo; el coordinador UNA vez,
+  en la misma pasada). El registro guarda `cuerpo.hasta`: otra R de la misma H lo cuenta sólo desde ahí. `--sin-cuerpo` lo saca.
 - piezas = adN/cN DISTINTOS (las correcciones de una pieza no suman pieza).
 - ⚠ CERO SOSPECHOSO: si la tanda tiene entregables (FINAL CLAUDE con mp4, ENTREGA/, alias) y el total da 0 → rc 2 y NO se guarda.
 Ventana: el registro (`analisis/_costos/registro-edicion.json`) separa la edición de la etapa de docs, que ocurre antes.
@@ -32,16 +39,28 @@ sys.stdout.reconfigure(encoding="utf-8")
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from costo_agentes import analizar, categoria  # noqa: E402
 from costo_edicion import (BASE, ts, prompt_de, tarea_de, pieza_de, TC, TN, info_tanda, entregables,  # noqa: E402,F401
-                           tarea_pieza, piezas_de, agente_es_de, fmt_u, fmt_modelos, u_json, parse_dt, CORTE_RENOMBRE)
+                           tarea_pieza, piezas_de, agente_es_de, fmt_u, fmt_modelos, u_json, parse_dt, CORTE_RENOMBRE,
+                           _candidatas)
 
 RAIZ = Path(__file__).resolve().parents[2]
 COSTOS = Path(os.environ.get("EDICION_COSTOS_DIR") or RAIZ / "analisis/_costos")   # el env es para probar sin tocar el árbol
 REG = COSTOS / "registro-edicion.json"
 TANDA = re.compile(r"\b([RH]\d{2})\b", re.I)    # (16-10) R<NN> viejo y H<NN> nuevo: «hay otra tanda nombrada»
 AVISO = re.compile(r"task-notification|SYSTEM NOTIFICATION|Subagent hand-back|agent-message|^\s*<", re.I)
+# 28-10: bloques que el arnés/extensión pega DELANTE del texto de Leandro (se sacan; lo que queda es el pedido)
+ETIQUETA_PEGADA = re.compile(r"^(?:\s*<(browser_instruction|ide_opened_file|ide_selection|ide_diagnostics|system-reminder)\b[^>]*>"
+                             r".*?</\1>)+", re.S | re.I)
+INTERRUMPIDO = re.compile(r"^\[Request interrupted", re.I)
+RESUMEN = re.compile(r"^\s*(?:<[\w\-]+\s*/>.*?)?This session is being continued from a previous conversation", re.S | re.I)
+COLA_RESUMEN = re.compile(r"^[ \t]*(?:#+[ \t]*)?(?:\d+\.[ \t]*)?\**Current Work\b", re.I | re.M)
+# 28-10: «al finalizar todo, haz lo mismo con h68» NO cambia el tema: la otra tanda va DESPUÉS (H67 perdía 43 M así)
+LUEGO = re.compile(r"al (finalizar|terminar|acabar)|cuando (termin|acab|finalic)|despu[eé]s de (eso|esto|todo|terminar|finalizar)"
+                   r"|una vez (que )?(termin|finalic)", re.I)
+PARAGUAS_TXT = re.compile(r"(?:FOUNDER-)?H\d+-H\d+", re.I)    # «H66-H69 · chat 3», FOUNDER-H66-H69/: un RANGO, no una tanda
 CLASE = [  # primera que matchea
     ("COSTO",   r"token|cu[aá]nto (cuesta|gast)|costo|ahorro"),
-    ("REGLAS",  r"a[ñn]ad|al sistema|regla|asent|protocolo|imprevist"),
+    # 28-10: \bregla — «lo ARREGLAS tú, sin preguntar» se clasificaba REGLAS (40 M de edición de H67 como «reglas»)
+    ("REGLAS",  r"a[ñn]ad|al sistema|\breglas?\b|asent|protocolo|imprevist"),
     ("ESTADO",  r"estado|qu[eé] falta|\bahora\?|est[aá]n? bien|ya est[aá]n|c[oó]mo va"),
     ("ENTREGA", r"descargas|p[aá]same|dame (el|la)|archivo"),
 ]
@@ -62,41 +81,94 @@ def clase_de(txt):
     return "EDICION"
 
 
-def texto_pedido(d):
-    """Texto de un pedido REAL de Leandro (línea user con bloques de texto, sin tool_result); None si no lo es."""
+def _texto_user(d):
+    """Texto de una línea user sin tool_result (None si no es eso)."""
     if d.get("type") != "user":
         return None
     c = (d.get("message") or {}).get("content")
     if isinstance(c, str):
-        t = c
-    elif isinstance(c, list):
+        return c.strip()
+    if isinstance(c, list):
         if any(isinstance(x, dict) and x.get("type") == "tool_result" for x in c):
             return None
-        t = " ".join(x.get("text", "") for x in c if isinstance(x, dict) and x.get("type") == "text")
-    else:
+        return " ".join(x.get("text", "") for x in c if isinstance(x, dict) and x.get("type") == "text").strip()
+    return None
+
+
+def es_resumen(d, t=None):
+    """¿Es un RESUMEN DE COMPACTACIÓN? (bandera del arnés, o el texto de siempre en transcripciones viejas)."""
+    t = _texto_user(d) if t is None else t
+    return bool(t) and (bool(d.get("isCompactSummary")) or bool(RESUMEN.match(t[:3000])))
+
+
+def texto_pedido(d):
+    """Texto de un pedido REAL de Leandro (línea user con bloques de texto, sin tool_result); None si no lo es.
+    28-10: NO son pedidos (heredan el tema y la clase del anterior): el resumen de compactación, las líneas del arnés
+    (`isMeta`: «Stop hook feedback», skills, imágenes, mensajes de otra sesión), las de `origin.kind` ≠ human
+    (task-notification, peer) y «[Request interrupted…]». El bloque <browser_instruction>/<ide_…> que la extensión
+    PEGA delante del pedido se saca (antes tiraba el pedido entero: «editar h67…» no existía para el medidor)."""
+    t = _texto_user(d)
+    if not t or d.get("isMeta") or es_resumen(d, t):
         return None
-    t = t.strip()
-    return None if not t or AVISO.search(t[:200]) else t
+    kind = (d.get("origin") or {}).get("kind")
+    if kind and kind != "human":
+        return None
+    t = ETIQUETA_PEGADA.sub("", t).strip()
+    return None if not t or AVISO.search(t[:200]) or INTERRUMPIDO.match(t) else t
 
 
-def coordinador(p, info, desde, hasta):
+def cola_resumen(t):
+    """Del resumen de compactación, lo que se ESTABA HACIENDO y lo que SIGUE («Current Work» + «Optional Next Step»).
+    El resto (pedido original, todos los mensajes, pendientes) repite la historia y nombra todas las tandas.
+    None si el resumen no trae esa sección (formato distinto) → hereda el tema."""
+    m = COLA_RESUMEN.search(t)
+    if not m:
+        return None
+    return t[m.start():].split("\nIf you need specific details from before compaction", 1)[0]
+
+
+def _tema(t, t_ped, infos, on):
+    """Nuevo valor del tema tras un texto: nombra la tanda (o una de `infos` desde su propio inicio) → True; nombra OTRA → False
+    (salvo «al finalizar…, h68»: la otra va DESPUÉS → hereda); no nombra ninguna → hereda. `infos` = [(info, desde_propio | None)].
+    Un rango («H66-H69», la carpeta paraguas) no nombra ninguna tanda."""
+    t = PARAGUAS_TXT.sub(" ", t)
+    for i, d0 in infos:
+        rx = i["rx_mencion_viejo"] if (t_ped and t_ped < CORTE_RENOMBRE) else i["rx_mencion"]
+        if rx.search(t) and (d0 is None or not t_ped or t_ped >= d0):
+            return True
+    otras = [m for m in (TANDA.search(t), re.search(r"FOUNDER-H\d+", t, re.I)) if m]
+    if otras:
+        if on and LUEGO.search(t[:min(m.start() for m in otras)]):
+            return on                                       # «al finalizar todo, haz lo mismo con h68»
+        return False                                        # habla de OTRA tanda: cambia el tema
+    return on
+
+
+def coordinador(p, info, desde, hasta, extra=()):
     """Pasos de una sesión principal atribuidos a la tanda (por tema del último pedido), DENTRO de la ventana.
+    `extra` = [(info, desde_propio)]: otras tandas que entran en la cuenta (el CUERPO de un FOUNDER) — una sola pasada,
+    el coordinador se cuenta UNA vez. Un RESUMEN DE COMPACTACIÓN no es un pedido: HEREDA tema y clase del último pedido.
+    Sólo si la sesión ARRANCA con el resumen (continuación en otro archivo: no hay pedido previo) el tema sale de su
+    «Current Work / Optional Next Step». (Medido 28-10: tomar el tema de ESA cola en mitad de sesión se equivocaba — nombra
+    los agentes de fondo: 17 M de H66 iban a H67.)
     → (por_clase, por_cat, msgs) con msgs en el formato de transcripts_claude.unidades()."""
-    on, clase = False, "EDICION"
+    infos = [(info, None)] + list(extra)
+    on, clase, hubo_pedido = False, "EDICION", False
     grupos, orden = {}, []
     for l in p.read_text(encoding="utf-8", errors="replace").splitlines():
         try:
             d = json.loads(l)
         except Exception:
             continue
+        if d.get("type") == "user" and es_resumen(d):
+            cola = None if hubo_pedido else cola_resumen(_texto_user(d) or "")
+            if cola is not None:
+                on = _tema(cola, ts(d.get("timestamp")), infos, on)
+            continue
         t = texto_pedido(d)
         if t is not None:
-            t_ped = ts(d.get("timestamp"))
-            rx = info["rx_mencion_viejo"] if (t_ped and t_ped < CORTE_RENOMBRE) else info["rx_mencion"]
-            if rx.search(t):
-                on = True
-            elif TANDA.search(t) or re.search(r"FOUNDER-H\d+", t, re.I):
-                on = False                                  # habla de OTRA tanda: cambia el tema
+            hubo_pedido = True
+            on = _tema(t, ts(d.get("timestamp")), infos, on)
             clase = clase_de(t)
             continue
         m = d.get("message") or {}
@@ -130,39 +202,106 @@ def info_junta(infos):
                 rx_mencion_viejo=re.compile("|".join(i["rx_mencion_viejo"].pattern for i in infos), re.I))
 
 
+_R_FOUNDER = re.compile(r"^FOUNDER-(H\d+)-R\d+-", re.I)
+
+
+def cuerpos_de(info):
+    """FOUNDER (27-10): una renovada = tanda de HOOKS (FOUNDER-H67-R1-SILENCIO) + su CUERPO (FOUNDER-CUERPO-H67-SI).
+    → carpetas FOUNDER-CUERPO-<H>-* de una tanda FOUNDER-<H>-R<n>-*; [] para cualquier otra."""
+    m = _R_FOUNDER.match(info.get("clave") or "")
+    return _candidatas(f"FOUNDER-CUERPO-{m.group(1).upper()}") if m else []
+
+
+def ya_contado(reg, nombre, salvo=None):
+    """Hasta cuándo `nombre` ya está contado en OTRA fila cerrada del registro (como tanda propia o como su `cuerpo`).
+    Varias R de una misma H comparten el cuerpo: el 2.º cierre lo cuenta sólo DESPUÉS de lo que ya contó el 1.º."""
+    out = []
+    for k, r in reg.items():
+        if k == salvo or not isinstance(r, dict):
+            continue
+        if k == nombre and r.get("cierre") and len(r.get("ventana") or []) == 2:
+            out.append(r["ventana"][1])
+        c = r.get("cuerpo") or {}
+        if c.get("tanda") == nombre and c.get("hasta"):
+            out.append(c["hasta"])
+    return max(parse_dt(x) for x in out) if out else None
+
+
+def rotulo_agente(p, hermanos):
+    """(TIPO, rótulo, pedido) del agente. 28-10: un agente de workflow REANUDADO (SendMessage) sigue en OTRO archivo con el
+    mismo agent_id (`<sesion>/subagents/agent-<id>.jsonl`), sin [TAREA] (su 1.er user es la notificación o el mensaje):
+    hereda el rótulo del archivo que lo tiene. Los pasos no se repiten entre archivos (medido: 0-1 message.id en común)."""
+    t, pz = TC.tarea(p)
+    if t is None:
+        for q in hermanos:
+            if q != p:
+                tq, pzq = TC.tarea(q)
+                if tq:
+                    return tq, (pzq or "").strip(), TC.pedido_inicial(q)
+    return tarea_pieza(p)
+
+
 def medir(info, desde, hasta, con=()):
+    """→ (ag, co). ag = agentes de EDICION/CORRECCION; además trae ag["verif"] (ANALISIS que nombran la tanda: suman al
+    TOTAL en su propia línea) y ag["fuera"] (otros tipos que nombran la tanda —HERRAMIENTA…—: NO suman, se informan).
+    Un `con` puede traer "desde" propio (el CUERPO de un FOUNDER: desde donde no está contado ya en otro cierre)."""
     infos = [info] + list(con)
     junto = info_junta(infos) if con else info
+    extra = [(i, i.get("desde")) for i in con]
     ag = dict(n=0, piezas=defaultdict(float), piezas_set=set(), cat=defaultdict(float), msgs=[])
     co = dict(sesiones=0, clase=defaultdict(float), cat=defaultdict(float), msgs=[], ids=[])
-    for tr in TC.iter_transcripts():               # coordinador + agentes + agentes de workflow (subagents/workflows/wf_*)
+    verif = dict(n=0, msgs=[], rotulos=[])
+    fuera = defaultdict(lambda: dict(n=0, tok=0, rotulos=[]))
+    vistos = set()                                 # message.id ya contados (un agente reanudado vive en 2 archivos)
+    trs = list(TC.iter_transcripts())              # coordinador + agentes + agentes de workflow (subagents/workflows/wf_*)
+    por_id = defaultdict(list)
+    for tr in trs:
+        if tr["agent_id"]:
+            por_id[tr["agent_id"]].append(tr["path"])
+    for tr in trs:
         p = tr["path"]
         if dt.datetime.fromtimestamp(p.stat().st_mtime) < desde:
             continue
         if tr["tipo"] != "coordinador":
-            tipo, rotulo, pr = tarea_pieza(p)
-            dueno = next((i for i in infos if agente_es_de(i, rotulo, pr)), None) if tipo in ("EDICION", "CORRECCION") else None
+            tipo, rotulo, pr = rotulo_agente(p, por_id.get(tr["agent_id"], ()))
+            dueno = next((i for i in infos if agente_es_de(i, rotulo, pr)), None)
             if not dueno:
                 continue
-            ms = TC.mensajes(p, desde, hasta)
+            ms = [m for m in TC.mensajes(p, max(desde, dueno.get("desde") or desde), hasta) if m["id"] not in vistos]
             if not ms:
+                continue
+            vistos |= {m["id"] for m in ms}
+            tok = TC.unidades(ms)["crudo"]
+            etq = f"{rotulo or '?'} ({tr['wf_id'] or tr['sesion'][:8]})"
+            if tipo == "ANALISIS":                 # verificación de la tanda: suma al TOTAL, en su línea (no «por pieza»)
+                verif["n"] += 1
+                verif["msgs"] += ms
+                verif["rotulos"].append(etq)
+                continue
+            if tipo not in ("EDICION", "CORRECCION"):
+                f = fuera[tipo or "OTRA"]
+                f["n"] += 1
+                f["tok"] += tok
+                f["rotulos"].append(etq)
                 continue
             ag["n"] += 1
             ag["msgs"] += ms
-            tok = TC.unidades(ms)["crudo"]
-            pz = {(f"{dueno['h']}:" if con else "") + x for x in piezas_de(rotulo, pr)}
+            pref = dueno.get("etq", f"{dueno['h']}:" if con else "")
+            pz = {pref + x for x in piezas_de(rotulo, pr)}
             ag["piezas_set"] |= pz
-            ag["piezas"]["/".join(sorted(x.upper() for x in pz)) or "?"] += tok
+            resto = dueno["rx_agente"].sub("", rotulo or "").strip(" ·-:") or "sin rótulo"   # «completos», «c2»…
+            ag["piezas"]["/".join(sorted(x.upper() for x in pz)) or f"?({resto[:24]})"] += tok
             pasos, _ = analizar(p)
+            d0 = max(desde, dueno.get("desde") or desde)
             for x in pasos:
-                if ts(x[3]) and desde <= ts(x[3]) < hasta:
+                if ts(x[3]) and d0 <= ts(x[3]) < hasta:
                     for c in x[2]:
                         ag["cat"][c] += x[0] / len(x[2])
         else:
             raw = p.read_text(encoding="utf-8", errors="replace")
             if not (junto["rx_mencion"].search(raw) or junto["rx_mencion_viejo"].search(raw)):
                 continue                            # la sesión nunca nombra la tanda
-            pc, pcat, msgs = coordinador(p, junto, desde, hasta)
+            pc, pcat, msgs = coordinador(p, info, desde, hasta, extra)
             if not msgs:
                 continue
             co["sesiones"] += 1
@@ -172,30 +311,58 @@ def medir(info, desde, hasta, con=()):
                 co["clase"][k] += v
             for k, v in pcat.items():
                 co["cat"][k] += v
-    ag["u"], co["u"] = TC.unidades(ag["msgs"]), TC.unidades(co["msgs"])
+    ag["u"], co["u"], verif["u"] = TC.unidades(ag["msgs"]), TC.unidades(co["msgs"]), TC.unidades(verif["msgs"])
     # campos de siempre (los lee piloto_tokens y el registro): tok = CRUDO, eq, pasos
     ag.update(tok=ag["u"]["crudo"], eq=ag["u"]["eq"], pasos=ag["u"]["pasos"])
     co.update(tok=co["u"]["crudo"], eq=co["u"]["eq"], n=co["u"]["pasos"])
+    verif.update(tok=verif["u"]["crudo"], pasos=verif["u"]["pasos"])
+    ag["verif"], ag["fuera"] = verif, dict(fuera)
     return ag, co
+
+
+POR_QUE_FUERA = {"HERRAMIENTA": "scripts, extensiones y visuales con código (Opus): se cuentan como SISTEMA aunque nombren una pieza",
+                 "OTRA": "plan de b-roll, Drive, entregas: producción fuera de editar",
+                 "PDF": "documento", "TRANSCRIBIR": "transcripción previa"}
+
+
+def _v(ag):
+    """La verificación de `ag` (vacía si `ag` viene de un medir viejo/falso)."""
+    return ag.get("verif") or dict(n=0, tok=0, pasos=0, rotulos=[], u=dict(crudo=0, eq=0, eq_modelo=0))
 
 
 def pct(d, tot):
     return " · ".join(f"{k} {v / 1e6:.1f} M ({100 * v / tot:.0f} %)" for k, v in sorted(d.items(), key=lambda kv: -kv[1])) if tot else "—"
 
 
-def informe(nombre, desde, hasta, ag, co, piezas_n=None):
-    tot = ag["tok"] + co["tok"]
-    eq, eqm = ag["u"]["eq"] + co["u"]["eq"], ag["u"]["eq_modelo"] + co["u"]["eq_modelo"]
+def informe(nombre, desde, hasta, ag, co, piezas_n=None, cuerpo=None):
+    v = _v(ag)
+    tot = ag["tok"] + co["tok"] + v["tok"]
+    eq = ag["u"]["eq"] + co["u"]["eq"] + v["u"]["eq"]
+    eqm = ag["u"]["eq_modelo"] + co["u"]["eq_modelo"] + v["u"]["eq_modelo"]
     n = piezas_n or len(ag["piezas_set"]) or len([k for k in ag["piezas"] if k != "?"]) or 1
     L = [f"# {nombre} — costo de EDICIÓN en tokens de Claude ({desde:%d-%m %H:%M} → {hasta:%d-%m %H:%M})", "",
-         f"**TOTAL {tot / 1e6:.1f} M tokens** (eq {eq / 1e6:.1f} M · eq_modelo {eqm / 1e6:.1f} M) · {n} piezas → **{tot / n / 1e6:.1f} M por pieza**", "",
-         f"- AGENTES: {ag['tok'] / 1e6:.1f} M (eq {ag['eq'] / 1e6:.1f} M · eq_modelo {ag['u']['eq_modelo'] / 1e6:.1f} M) · {ag['n']} agentes · {ag['pasos']} pasos",
+         f"**TOTAL {tot / 1e6:.1f} M tokens** (eq {eq / 1e6:.1f} M · eq_modelo {eqm / 1e6:.1f} M) · {n} piezas → **{tot / n / 1e6:.1f} M por pieza**"
+         + (f" · TOTAL = agentes + coordinador + verificación {v['tok'] / 1e6:.1f} M" if v["tok"] else ""), ""]
+    if cuerpo:
+        L += [f"- CUERPO incluido: {cuerpo['tanda']} desde {cuerpo['desde']} (sus agentes suman en AGENTES/VERIFICACIÓN con «cuerpo:»; "
+              "el coordinador se cuenta UNA vez)"]
+    L += [f"- AGENTES: {ag['tok'] / 1e6:.1f} M (eq {ag['eq'] / 1e6:.1f} M · eq_modelo {ag['u']['eq_modelo'] / 1e6:.1f} M) · {ag['n']} agentes · {ag['pasos']} pasos",
          f"  - unidades: {fmt_u(ag['u'])}",
          f"  - por modelo: {fmt_modelos(ag['u'])}",
          f"  - piezas ({len(ag['piezas_set'])} distintas: {', '.join(sorted(ag['piezas_set'])) or '—'}) · tokens por pieza: "
-         + " · ".join(f"{k} {v / 1e6:.1f}" for k, v in sorted(ag["piezas"].items())),
-         f"  - en qué: {pct(ag['cat'], ag['tok'])}",
-         f"- COORDINADOR: {co['tok'] / 1e6:.1f} M (eq {co['eq'] / 1e6:.1f} M · eq_modelo {co['u']['eq_modelo'] / 1e6:.1f} M) · {co['sesiones']} sesiones · {co['n']} pasos",
+         + " · ".join(f"{k} {v_ / 1e6:.1f}" for k, v_ in sorted(ag["piezas"].items())),
+         f"  - en qué: {pct(ag['cat'], ag['tok'])}"]
+    if v["n"]:
+        L += [f"- VERIFICACIÓN (agentes ANALISIS que nombran la tanda; suma al TOTAL, no a «por pieza»): {v['tok'] / 1e6:.1f} M "
+              f"(eq {v['u']['eq'] / 1e6:.1f} M · eq_modelo {v['u']['eq_modelo'] / 1e6:.1f} M) · {v['n']} agentes · {v['pasos']} pasos"]
+    fuera = ag.get("fuera") or {}
+    if fuera:
+        L += [f"- FUERA del total: {sum(f['tok'] for f in fuera.values()) / 1e6:.1f} M que nombran la tanda pero NO son "
+              "editar/corregir/verificar (se informan, no suman)"]
+        for k, f in sorted(fuera.items(), key=lambda kv: -kv[1]["tok"]):
+            rot = "; ".join(f["rotulos"][:4]) + (f" (+{len(f['rotulos']) - 4})" if len(f["rotulos"]) > 4 else "")
+            L += [f"  - {k} {f['tok'] / 1e6:.1f} M · {f['n']} agentes ({POR_QUE_FUERA.get(k, 'tipo no es de edición')}): {rot}"]
+    L += [f"- COORDINADOR: {co['tok'] / 1e6:.1f} M (eq {co['eq'] / 1e6:.1f} M · eq_modelo {co['u']['eq_modelo'] / 1e6:.1f} M) · {co['sesiones']} sesiones · {co['n']} pasos",
          f"  - unidades: {fmt_u(co['u'])}",
          f"  - por modelo: {fmt_modelos(co['u'])}",
          f"  - sesiones: {', '.join(co['ids']) or '—'} · ventana {desde:%Y-%m-%d %H:%M} → {hasta:%Y-%m-%d %H:%M}",
@@ -240,6 +407,8 @@ def main():
     ap.add_argument("--con", action="append", default=[], metavar="TANDA",
                     help="medir JUNTAS tandas editadas en la misma sesión (el coordinador se cuenta una vez); sólo informa, no con --cerrar")
     ap.add_argument("--seco-cierre", action="store_true", help="con --cerrar: muestra qué correría (tiempos, piloto) sin ejecutarlo")
+    ap.add_argument("--sin-cuerpo", action="store_true",
+                    help="FOUNDER-H<NN>-R<n>-*: NO sumar su FOUNDER-CUERPO-H<NN>-* (por defecto entra, una sola vez en el registro)")
     a = ap.parse_args()
     info = info_tanda(a.tanda)
     con = [info_tanda(x) for x in a.con]
@@ -284,8 +453,28 @@ def main():
     if not desde:
         sys.exit(f"{tanda}: sin inicio registrado — `--inicio` al empezar a editar, o `--desde \"AAAA-MM-DD HH:MM\"`")
     hasta = parse_dt(a.hasta) if a.hasta else ahora
+    previo = ya_contado(reg, tanda, salvo=tanda)
+    if previo and previo > desde:                # esta tanda ya entró como CUERPO en el cierre de otra: no se cuenta dos veces
+        print(f"({tanda} ya está contada hasta {previo:%d-%m %H:%M} en otro cierre del registro → desde {previo:%d-%m %H:%M})")
+        desde = previo
+    cuerpo = None
+    if not con and not a.sin_cuerpo:
+        cands = cuerpos_de(info)
+        if len(cands) > 1:
+            print(f"(aviso: {tanda} tiene {len(cands)} carpetas de cuerpo ({', '.join(cands)}): ninguna entra sola — "
+                  f"medilas con --con, sin --cerrar)")
+        elif cands:
+            ic = info_tanda(cands[0])
+            d_c = max(desde, ya_contado(reg, ic["arch"], salvo=tanda) or desde)
+            if d_c < hasta:
+                ic.update(desde=d_c, etq="cuerpo:")
+                info["etq"] = ""                     # las piezas de los hooks van sin prefijo (ad1…); las del cuerpo, «cuerpo:ad1»
+                con = [ic]
+                cuerpo = dict(tanda=ic["arch"], desde=f"{d_c:%Y-%m-%d %H:%M}", hasta=f"{hasta:%Y-%m-%d %H:%M}")
+            else:
+                print(f"(cuerpo {ic['arch']} ya contado hasta {d_c:%d-%m %H:%M} en otro cierre: no entra)")
     ag, co = medir(info, desde, hasta, con)
-    txt = informe(tanda, desde, hasta, ag, co, a.piezas)
+    txt = informe(tanda, desde, hasta, ag, co, a.piezas, cuerpo)
     print(txt)
     # ⚠ ALARMA DE CERO: una tanda con entregables NO puede costar 0 (H61 dio «0,0 M» por no ver los agentes de workflow)
     ent = [e for i in [info] + con for e in entregables(i)]
@@ -304,15 +493,27 @@ def main():
             return
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(txt + "\n", encoding="utf-8")
-        r.update(cierre=ahora.isoformat(sep=" "), total_M=round((ag["tok"] + co["tok"]) / 1e6, 1),
+        v = _v(ag)
+        r.update(cierre=ahora.isoformat(sep=" "), total_M=round((ag["tok"] + co["tok"] + v["tok"]) / 1e6, 1),
                  agentes_M=round(ag["tok"] / 1e6, 1), coordinador_M=round(co["tok"] / 1e6, 1),
                  # campos NUEVOS (24-10): las 3 unidades, pasos, piezas y ventana; los de arriba no cambian de nombre
                  ventana=[f"{desde:%Y-%m-%d %H:%M}", f"{hasta:%Y-%m-%d %H:%M}"],
                  agentes_u=u_json(ag["u"]), coordinador_u=u_json(co["u"]),
                  piezas_n=a.piezas or len(ag["piezas_set"]), piezas=sorted(ag["piezas_set"]),
-                 total_crudo=ag["u"]["crudo"] + co["u"]["crudo"], total_eq=round(ag["u"]["eq"] + co["u"]["eq"]),
-                 total_eq_modelo=round(ag["u"]["eq_modelo"] + co["u"]["eq_modelo"]),
-                 total_pasos=ag["pasos"] + co["n"])
+                 total_crudo=ag["u"]["crudo"] + co["u"]["crudo"] + v["u"]["crudo"],
+                 total_eq=round(ag["u"]["eq"] + co["u"]["eq"] + v["u"]["eq"]),
+                 total_eq_modelo=round(ag["u"]["eq_modelo"] + co["u"]["eq_modelo"] + v["u"]["eq_modelo"]),
+                 total_pasos=ag["pasos"] + co["n"] + v["pasos"],
+                 # 28-10: total_M INCLUYE la verificación (ANALISIS de la tanda); antes del 28-10 no existía esta línea
+                 verificacion_M=round(v["tok"] / 1e6, 1), verificacion_n=v["n"],
+                 fuera_M=round(sum(f["tok"] for f in (ag.get("fuera") or {}).values()) / 1e6, 1),
+                 fuera={k: dict(M=round(f["tok"] / 1e6, 1), n=f["n"]) for k, f in (ag.get("fuera") or {}).items()})
+        if v["n"]:
+            r["verificacion_u"] = u_json(v["u"])
+        if cuerpo:
+            r["cuerpo"] = cuerpo                     # el próximo cierre de otra R de la misma H cuenta el cuerpo DESDE cuerpo.hasta
+        else:
+            r.pop("cuerpo", None)
         reg[tanda] = r
         REG.write_text(json.dumps(reg, ensure_ascii=False, indent=1), encoding="utf-8")
         try:

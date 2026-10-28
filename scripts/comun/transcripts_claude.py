@@ -12,7 +12,8 @@ Tres layouts bajo BASE:
 API (sin side effects al importar):
     iter_transcripts(base=None) -> dict {path, tipo, sesion, agent_id, wf_id, meta}
     es_agente(p)                -> bool
-    pedido_inicial(p) / tarea(p)-> texto del 1.er user sin el preámbulo de workflow / (TIPO, pieza) del [TAREA: TIPO · pieza]
+    pedido_inicial(p) / tarea(p)-> texto del 1.er user sin el preámbulo de workflow (salteando el relevo «user request»)
+                                   / (TIPO, pieza) del [TAREA: TIPO · pieza]
     mensajes(p, desde, hasta)   -> assistant DEDUPLICADOS por message.id (el mismo id viene repetido, una línea por bloque)
     unidades(msgs)              -> {crudo, eq, eq_modelo, pasos, in, cw, cw_1h, cw_5m, cr, out, por_modelo}
     piezas(textos)              -> set de adN/cN distintos (las continuaciones no cuentan como piezas)
@@ -82,19 +83,33 @@ def _texto(content):
     return "\n".join(c.get("text", "") for c in (content or []) if isinstance(c, dict) and c.get("type") == "text")
 
 
+_RELEVO = re.compile(r"^\[Workflow harness\W+user request\]", re.I)
+
+
+def _desindentar(t):
+    return "\n".join(l[2:] if l.startswith("  ") else l for l in t.split("\n"))
+
+
 def pedido_inicial(p):
     """Texto del 1.er mensaje user SIN el preámbulo «[Workflow harness — computed task]…» (llega hasta la línea
-    «The computed task text follows:»; el resto viene indentado 2 espacios, se des-indenta)."""
+    «The computed task text follows:»; el resto viene indentado 2 espacios, se des-indenta).
+    28-10: los workflows nuevos mandan ANTES otro mensaje, «[Workflow harness — user request]» (el pedido de Leandro
+    retransmitido, sin [TAREA]); la tarea computada llega en el 2.º. Se saltea el relevo (si no hay 2.º, queda el relevo)."""
+    relevo = None
     for d in _lineas(p):
         if d.get("type") != "user":
             continue
         t = _texto((d.get("message") or {}).get("content"))
         if t.startswith("[Workflow harness"):
             m = re.search(r"computed task text follows:[ \t]*\n", t)
+            if not m and _RELEVO.match(t):
+                if relevo is None:
+                    relevo = _desindentar(t.split("\n", 1)[-1]).strip()
+                continue
             t = t[m.end():] if m else t.split("\n", 1)[-1]
-            t = "\n".join(l[2:] if l.startswith("  ") else l for l in t.split("\n"))
+            t = _desindentar(t)
         return t.strip()
-    return ""
+    return relevo or ""
 
 
 def tarea(p):
