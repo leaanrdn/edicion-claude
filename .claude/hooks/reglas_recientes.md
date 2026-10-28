@@ -470,3 +470,4 @@
 - (28-10) 28-10 · FOUNDER = mismo trabajo → MISMO proceso (H65/H66) y vara 15,6 M EQ; capas nuevas de agentes sólo con OK de Leandro; 2× vara → frenar → reglas/FOUNDER-GRABACION-REAL.md § 1.
 - (28-10) 28-10: cartel GRANDE (mayúscula ≥ 50 px) pasa `cartel_contraste` con ≥ 3:1; el resto de los carteles, el eventual y el sub siguen en 4,5.
 - (28-10) 28-10: `ocultar_sub` = el sub hasta el CUADRO ANTERIOR al texto eventual (pisa el margen −0,07 s del 24-10).
+- (28-10) 28-10 noche: TECHO de tokens por TIPO de renovada, TODO incluido (M EQ): A sólo hooks 33 · B hooks + cuerpo nuevo 55 · C REF 55 (55 = duro); aviso al normal (22/42/51), al techo ningún agente NUEVO sin OK → SISTEMA-Y-PROTOCOLO § Costo (pisa el 2× vara).
