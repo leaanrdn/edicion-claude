@@ -1135,7 +1135,7 @@ def sobre_video(png, video, out_video, y, desde=None, hasta=None, x_centro=None,
     print(f"OK -> {out_video}")
 
 
-def subs_reales(video, out_video=None, desde=None, hasta=None):
+def subs_reales(video, out_video=None, desde=None, hasta=None, estilo=None):
     """(top, bottom) en px de 1920 de la banda REAL del subtítulo, leída de `edit/master.ass` (junto al video o al
     out-video); None si no hay ASS o el subtítulo no está en la mitad de abajo.
 
@@ -1167,7 +1167,16 @@ def subs_reales(video, out_video=None, desde=None, hasta=None):
             if len(p) < 9 or "Caja" in p[3]:
                 continue
             t0, t1 = seg(p[1]), seg(p[2])
-            if (desde is not None and t1 < desde) or (hasta is not None and t0 > hasta):
+            # 28-10: el lado `desde` se compara por CUADRO. El texto entra en ⌈desde·30⌉; un sub cuyo último cuadro es el
+            # anterior (⌈t1·30⌉ ≤ ⌈desde·30⌉) no convive con él aunque su t1 caiga unas centésimas después de `desde`
+            # (pasa con la ventana de `ocultar_sub` «por cuadro», editar._inicio_oculto: p. ej. desde 25,901 → sub hasta 25,91).
+            # `renglon` entra cuadro-exacto en round(desde·30). Se suma a la condición vieja (t1 < desde): sólo excluye MÁS.
+            import math
+            if desde is not None:
+                k0 = round(desde * 30) if estilo == "renglon" else math.ceil(desde * 30 - 1e-6)
+                if t1 < desde or math.ceil(t1 * 30 - 1e-6) <= k0:
+                    continue
+            if hasta is not None and t0 > hasta:
                 continue
             txt = p[8]
             limpio = re.sub(r"\{[^}]*\}", "", txt).strip()
@@ -1615,7 +1624,7 @@ if __name__ == "__main__":
               f"Cartel estándar = sin --fs ni --ancho-pct.")
     fs, y = a.fs, a.y
     if a.video:
-        _sr = subs_reales(a.video, a.out_video, a.desde, a.hasta)
+        _sr = subs_reales(a.video, a.out_video, a.desde, a.hasta, a.estilo)
         if _sr:
             SUBS_TOP, SUBS_BOT = _sr
             print(f"   subtítulo real (master.ass): y {SUBS_TOP}-{SUBS_BOT} (antes fijo 1180)")

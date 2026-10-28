@@ -26,7 +26,12 @@ CÓMO MIDE (la misma vara que `qa_contraste_render.medir` / `contraste_capa.py`)
     sigue «caja» como siempre; estilos CON caja y letras que aclaran: sin cambios.
 Salida del rojo (SUBS-CARTELES-OVERLAYS § CARTEL INICIAL): sombreado más fuerte (`--sombra fuerte`) o CARTEL CON FONDO.
   · 28-10 (H66 cuerpo): si el texto es EVENTUAL (misma vara que texto_pantalla: `--eventual`, o `--desde` > 0 sin `--cartel`) la
-    caja está PROHIBIDA → la salida que se sugiere es «subí `--sombra-ganancia` (p. ej. 1.5) o pasá la letra a blanco».
+    caja está PROHIBIDA → la salida que se sugiere es «mové el texto a la zona del sub o usá la sombra MEDIDA de su tercio»
+    (`contraste_tercios.py`; antes decía «subí `--sombra-ganancia`», y eso terminó en la sombra de todo el video, #93).
+  · 28-10 (regla PERMANENTE de Leandro, H66 caja verde 3,3:1): MÍNIMO POR TEXTO. CARTEL (no eventual, con su línea en
+    `_edicion.json`) con MAYÚSCULA ≥ 50 px → 3:1 (WCAG «texto grande»); todo lo demás 4,5. Tamaño = `cap_px` del sidecar de
+    texto_pantalla, si no `fs` × alto de la «H» de la fuente; sin tamaño medible → 4,5. Valores en
+    `scripts/comun/decisiones/cartel_contraste.json`. El encabezado de cada texto dice qué mínimo usó y por qué.
 NO CUBRE: subtítulos (los mide `qa_contraste_render.py`), textos eventuales de ugc-dinámico/remotion.
 """
 import argparse
@@ -183,30 +188,86 @@ def es_eventual(opts):
 
 
 SALIDA_CARTEL = "sombreado fuerte o cartel con fondo"
-SALIDA_EVENTUAL = "texto EVENTUAL (caja prohibida): subí `--sombra-ganancia` (p. ej. 1.5) o pasá la letra a blanco"
+# 28-10 (auditoría de tokens, #93): subir `--sombra-ganancia` a ciegas terminaba en la sombra de TODO el video más fuerte.
+# La sombra se elige por TERCIO con lo medido (`contraste_tercios.py`); si el tercio no da, el texto se muda.
+SALIDA_EVENTUAL = ("texto EVENTUAL (caja prohibida): mové el texto a la zona del sub o usá la sombra MEDIDA de su tercio "
+                   "(`scripts/verificar/contraste_tercios.py <T> <adN>` → `edit/_contraste_tercios.json`); nunca la sombra de todo el video")
 
 
-def ventanas(tdir, pieza):
-    """[(nombre, texto, t0, t1, de_config, eventual, colores_letra)]; sin t0/t1 en la config, los tramos donde final_txt
-    difiere de final."""
+def _decision():
+    """28-10: mínimos de `scripts/comun/decisiones/cartel_contraste.json` (regla 28-10: cartel grande 3:1, el resto 4,5)."""
+    try:
+        d = json.loads((AQUI.parents[1] / "scripts" / "comun" / "decisiones" / "cartel_contraste.json").read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        d = {}
+    return float(d.get("minimo_grande", 3.0)), float(d.get("cap_grande_px", 50))
+
+
+MINIMO_GRANDE, CAP_GRANDE = _decision()
+
+
+def tamano_cap(edit, it):
+    """28-10: (alto de MAYÚSCULA en px de 1920, de dónde) o (None, por qué no). Primero el `cap_px` que texto_pantalla escribió en
+    el sidecar del cartel; si no está, `fs` × alto de la «H» de la fuente del estilo."""
+    sc = edit / f"{it.get('nombre')}.json"
+    if sc.exists():
+        try:
+            cap = json.loads(sc.read_text(encoding="utf-8")).get("cap_px")
+            if cap:
+                return float(cap), f"sidecar {sc.name}"
+        except Exception:  # noqa: BLE001
+            pass
+    if it.get("estilo") == "renglon":
+        return None, "estilo renglon: cada renglón con su tamaño"
+    fs = it.get("fs") or CC._num(it.get("opts") or "", "--fs")
+    fuente = CC._resolver_fuente(it.get("opts") or "", it.get("estilo"))
+    if fs and fuente:
+        try:
+            import texto_estandar as TE   # scripts/comun (ya en sys.path)
+            return float(fs) * TE.cap_ratio(fuente), f"fs {float(fs):.0f} × {fuente.name}"
+        except Exception as ex:  # noqa: BLE001
+            return None, f"no pude medir la fuente ({type(ex).__name__})"
+    return None, "sin sidecar con cap_px ni fs"
+
+
+def umbral(edit, it, ev, minimo=4.5):
+    """28-10 (regla PERMANENTE de Leandro): (mínimo, motivo) de UN texto. 3:1 sólo para el CARTEL (no eventual, con su línea en
+    `_edicion.json`) con mayúscula ≥ CAP_GRANDE px; todo lo demás, y todo lo que no se puede medir, queda en `minimo` (4,5)."""
+    if ev:
+        return minimo, "texto eventual"
+    if not (it.get("opts") or "").strip():
+        return minimo, "sidecar sin cartel en _edicion.json"
+    cap, de = tamano_cap(edit, it)
+    if cap is None:
+        return minimo, f"tamaño sin medir ({de})"
+    if cap >= CAP_GRANDE:
+        return min(minimo, MINIMO_GRANDE), f"cartel grande: mayúscula {cap:.0f} px ≥ {CAP_GRANDE:.0f} ({de})"
+    return minimo, f"cartel chico: mayúscula {cap:.0f} px < {CAP_GRANDE:.0f} ({de})"
+
+
+def ventanas(tdir, pieza, minimo=4.5):
+    """[(nombre, texto, t0, t1, de_config, eventual, colores_letra, (mínimo, motivo))]; sin t0/t1 en la config, los tramos donde
+    final_txt difiere de final."""
     items, avisos = CC.armar_items(tdir, pieza)
+    edit = Path(tdir) / pieza / "edit"
     out, sin_v = [], []
     for it in items:
         ev = es_eventual(it.get("opts"))
         cols = colores_letra(it.get("estilo"), it.get("opts"))
+        um = umbral(edit, it, ev, minimo)
         for k, f in enumerate(it["fases"]):
             nom = it["nombre"] + (f" fase {k + 1}" if len(it["fases"]) > 1 else "")
             if f.get("t0") is not None and f.get("t1") is not None and f["t1"] > f["t0"]:
-                out.append((nom, f.get("texto") or it["texto"], float(f["t0"]), float(f["t1"]), True, ev, cols))
+                out.append((nom, f.get("texto") or it["texto"], float(f["t0"]), float(f["t1"]), True, ev, cols, um))
             else:
-                sin_v.append((nom, f.get("texto") or it["texto"], ev, cols))
+                sin_v.append((nom, f.get("texto") or it["texto"], ev, cols, um))
     if sin_v and items:
         segs = CC.detectar_segmentos(items[0]["previo"], items[0]["video"])
         usados = {(round(v[2], 1), round(v[3], 1)) for v in out}
         libres = [s for s in segs if not any(abs(s[0] - u[0]) < 0.5 for u in usados)]
-        for i, (nom, tx, ev, cols) in enumerate(sin_v):
+        for i, (nom, tx, ev, cols, um) in enumerate(sin_v):
             if i < len(libres):
-                out.append((nom, tx, libres[i][0], libres[i][1], False, ev, cols))
+                out.append((nom, tx, libres[i][0], libres[i][1], False, ev, cols, um))
             else:
                 avisos.append(f"{nom}: sin ventana (ni en la config ni en el video)")
     return out, avisos
@@ -225,9 +286,9 @@ def medir_pieza(tdir, pieza, minimo=4.5):
         res["avisos"].append("sin medir: final.mp4 más nuevo que final_txt.mp4 (la diferencia ya no es el cartel)")
         return res
     cy, tramos_split = _split(edit)
-    vs, av = ventanas(tdir, pieza)
+    vs, av = ventanas(tdir, pieza, minimo)
     res["avisos"] += av
-    for nom, tx, t0, t1, de_cfg, ev, cols in vs:
+    for nom, tx, t0, t1, de_cfg, ev, cols, (um, um_por) in vs:
         filas, malos = [], 0
         for fr in (0.15, 0.5, 0.85):
             t = t0 + fr * (t1 - t0)
@@ -268,10 +329,12 @@ def medir_pieza(tdir, pieza, minimo=4.5):
                         filas.append(f"   {t:6.2f}s{etq}  sin tinta medible (ventana deducida)")
                     continue
                 k, ln, la, modo = m
-                mal = k < minimo
+                mal = k < um        # 28-10: el mínimo de ESTE texto (3:1 cartel grande · 4,5 el resto)
                 malos += mal
+                # ⛔ formato de la fila «!!» SIN CAMBIOS: `rojos_entrega.json` las compara textual (±1 cuadro)
                 filas.append(f"{'!!' if mal else '  '} {t:6.2f}s{etq}  {k:5.1f}:1  ({modo}: núcleo {ln:.0f} · anillo {la:.0f})")
         res["textos"].append({"nombre": nom, "texto": tx, "t0": t0, "t1": t1, "filas": filas, "rojo": malos > 0, "eventual": ev,
+                              "minimo": um, "minimo_por": um_por,
                               "salida": (SALIDA_EVENTUAL if ev else SALIDA_CARTEL) if malos else None})
         res["rojo"] |= malos > 0
     return res
@@ -305,7 +368,8 @@ def main():
         return 0
     for r in res["textos"]:
         print(f"{'ROJO' if r['rojo'] else 'ok  '} {r['nombre']} {r['t0']:.2f}-{r['t1']:.2f}s «{r['texto'][:40]}»"
-              + (" [eventual]" if r.get("eventual") else ""))
+              + (" [eventual]" if r.get("eventual") else "")
+              + (f" · mínimo {r['minimo']:g}:1 ({r.get('minimo_por')})" if r.get("minimo") is not None else ""))
         for f in r["filas"]:
             print(f"     {f}")
         if r.get("salida"):
@@ -318,7 +382,7 @@ def main():
               SALIDA_CARTEL if not any(r.get("eventual") for r in rojos) else
               f"cartel: {SALIDA_CARTEL} · {SALIDA_EVENTUAL}") if rojos else SALIDA_CARTEL
     print(f"cartel_contraste {tdir.name} {a.pieza}: {'ROJO' if n_r else 'OK'} ({len(res['textos'])} texto(s), {n_r} en rojo; "
-          f"mínimo {a.minimo}:1; salida: {salida})")
+          f"mínimo {a.minimo:g}:1, cartel grande (mayúscula ≥ {CAP_GRANDE:.0f} px) {min(a.minimo, MINIMO_GRANDE):g}:1; salida: {salida})")
     return 1 if n_r else 0
 
 

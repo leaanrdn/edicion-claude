@@ -1306,13 +1306,27 @@ def _margen_ocultar_sub():
     código: `scripts/comun/decisiones/post_fx.json` § ocultar_sub_margen (con fuente y fecha). Sin el archivo = ventana exacta (lo viejo)."""
     try:
         m = json.loads((EDIC / "scripts" / "comun" / "decisiones" / "post_fx.json").read_text(encoding="utf-8"))["ocultar_sub_margen"]
-        return float(m["antes_s"]), float(m["despues_s"])
+        return float(m["antes_s"]), float(m["despues_s"]), str(m.get("antes_modo") or "segundos")
     except Exception as ex:  # noqa: BLE001
         print(f"   ⚠ decisiones/post_fx.json no se pudo leer ({type(ex).__name__}): ocultar_sub con ventana exacta")
-        return 0.0, 0.0
+        return 0.0, 0.0, "segundos"
 
 
 MARGEN_OCULTAR_SUB = _margen_ocultar_sub()
+
+
+def _inicio_oculto(desde, fps=30):
+    """28-10 (H66 cuerpo ad1 t=25,867, `cuadro_intruso` ROJO aceptado por Leandro con «el arreglo va al sistema»): dónde se APAGA
+    el sub antes de un eventual. El eventual (`texto_pantalla`, `between(t,desde,…)`) aparece en el cuadro k0 = ⌈desde·fps⌉; el sub
+    (libass: visible si inicio ≤ t < fin, fin en centésimas) tiene que verse hasta el cuadro k0−1 y no en k0. Fin = la 1.ª
+    centésima DESPUÉS del cuadro k0−1 (siempre < k0/fps). Con `desde − 0,07` quedaban 2 cuadros sin ningún texto (parpadeo)."""
+    import math
+    desde = float(desde)
+    # = sub_vs_texto.primer_cuadro: el overlay por fases usa `gte(t,{desde:.3f})` (puede entrar un cuadro antes) → el menor
+    k0 = min(math.ceil(desde * fps - 1e-6), math.ceil(round(desde, 3) * fps - 1e-6))
+    if k0 <= 0:
+        return 0.0
+    return math.ceil((k0 - 1) / fps * 100 + 1e-6) / 100
 CARTEL_CON_FONDO = {"blanca", "invertida", "tintada", "amarillo", "roja", "verde", "negra", "amarilla"}   # = sub_vs_texto.CON_FONDO
 
 
@@ -1322,7 +1336,7 @@ def ocultar_sub_carteles(job, cfg, folder):
     Los carteles CON fondo fuera de split siguen yendo con el sub (18-10). No quita ventanas que el job ya trae."""
     cv = cfg.get(folder, "cartel")
     lista = cv if isinstance(cv, list) else ([{"texto": cv, "opts": cfg.get(folder, "cartel_opts") or ""}] if cv else [])
-    vent = []
+    vent, viejas = [], []
     for c in lista:
         o = str((c or {}).get("opts", "")) if isinstance(c, dict) else ""
         d, h = re.search(r"--desde\s+([\d.]+)", o), re.search(r"--hasta\s+([\d.]+)", o)
@@ -1336,13 +1350,20 @@ def ocultar_sub_carteles(job, cfg, folder):
         if d and h and (split or estilo not in CARTEL_CON_FONDO) and estilo != "renglon":
             # 24-10 (Leandro «(2) a = MARGEN», H63-V2 ad1): ventana [desde − 0,07, hasta + 0,05], no la exacta. Con la exacta un sub que
             # arranca JUSTO en `hasta` contaba como sub del tramo y `texto_pantalla` subía el eventual a la cara (texto_vs_cara_final ROJO).
-            vent.append([round(max(0.0, float(d.group(1)) - MARGEN_OCULTAR_SUB[0]), 3), round(float(h.group(1)) + MARGEN_OCULTAR_SUB[1], 3)])
+            # 28-10: el INICIO va al cuadro (`_inicio_oculto`, decisiones antes_modo «cuadro»); la ventana vieja de esta misma fórmula
+            # se reemplaza (si no, «ya cubre» la dejaba y el parpadeo de 2 cuadros seguía en toda pieza re-editada).
+            desde_, hasta_ = float(d.group(1)), float(h.group(1))
+            ini = _inicio_oculto(desde_) if MARGEN_OCULTAR_SUB[2] == "cuadro" else round(max(0.0, desde_ - MARGEN_OCULTAR_SUB[0]), 3)
+            vent.append([ini, round(hasta_ + MARGEN_OCULTAR_SUB[1], 3)])
+            if MARGEN_OCULTAR_SUB[2] == "cuadro":
+                viejas.append([round(max(0.0, desde_ - MARGEN_OCULTAR_SUB[0]), 3), round(hasta_ + MARGEN_OCULTAR_SUB[1], 3)])
     if not vent or not Path(job).exists():
         return False
     jj = json.loads(Path(job).read_text(encoding="utf-8"))
-    ya = [[float(a_), float(b_)] for a_, b_ in (jj.get("ocultar_sub") or [])]
+    ya0 = [[float(a_), float(b_)] for a_, b_ in (jj.get("ocultar_sub") or [])]
+    ya = [w for w in ya0 if not any(abs(w[0] - v[0]) <= 0.002 and abs(w[1] - v[1]) <= 0.002 for v in viejas)]
     faltan = [v for v in vent if not any(a_ <= v[0] + 0.01 and b_ >= v[1] - 0.01 for a_, b_ in ya)]
-    if not faltan:
+    if not faltan and ya == ya0:
         return False
     jj["ocultar_sub"] = sorted(ya + faltan)
     print(f"   ocultar_sub: {len(faltan)} cartel(es) sin fondo / en split sin subtítulo mientras están: "

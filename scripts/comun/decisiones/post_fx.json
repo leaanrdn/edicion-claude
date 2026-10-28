@@ -6,7 +6,7 @@
   "lee": ["scripts/componer/post_fx.py", "scripts/verificar/presencia_capas.py", "editar.py (MARGEN_OCULTAR_SUB)"],
   "nota_gates": "los gates NO declarables no se saltean por pieza: este archivo fija umbrales globales, no excepciones"
  },
- "ocultar_sub_margen": {"antes_s": 0.07, "despues_s": 0.05, "_regla": "ventana de ocultar_sub de un cartel = [desde - antes, hasta + despues] (24-10, H63-V2 ad1)"},
+ "ocultar_sub_margen": {"antes_s": 0.07, "despues_s": 0.05, "antes_modo": "cuadro", "_regla": "ventana de ocultar_sub de un cartel = [desde - antes, hasta + despues] (24-10, H63-V2 ad1)", "_regla_antes_modo": "28-10 (H66 cuerpo ad1, Leandro: «el arreglo va al sistema»): con antes_modo «cuadro» el sub se apaga en el PRIMER cuadro del eventual (la ventana empieza en la 1.ª centésima después del cuadro anterior), no 0,07 s antes: con 0,07 quedaban 2 cuadros SIN texto entre el sub y el eventual (cuadro_intruso ROJO). antes_s queda sólo si antes_modo = «segundos»"},
  "post_fx": {
   "clave_edicion_json": "post_fx",
   "base": "_pre_post.mp4",

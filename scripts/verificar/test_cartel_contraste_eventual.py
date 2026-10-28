@@ -40,6 +40,7 @@ K.CC.armar_items = lambda tdir, pieza: ([
 vs, _ = K.ventanas(Path("."), "ad1")
 K.CC.armar_items = _orig
 chk("ventanas: eventual marcado", [v[5] for v in vs] == [True, False], str(vs))
+chk("ventanas: el eventual lleva mínimo 4,5", vs[0][7][0] == 4.5 and "eventual" in vs[0][7][1], str(vs[0][7]))
 
 
 # (3) la salida que imprime main()
@@ -62,12 +63,14 @@ def t(nom, rojo, ev):
 
 rc, txt = correr([t("ev", True, True)])
 chk("eventual en rojo: rc 1 (el rojo no cambia)", rc == 1)
-chk("eventual en rojo: sugiere --sombra-ganancia / blanco", "--sombra-ganancia" in txt and "blanco" in txt, txt)
+# 28-10 (#93): ya no sugiere «subí --sombra-ganancia» (terminó en la sombra de todo el video): zona del sub o sombra del tercio
+chk("eventual en rojo: sugiere mover a la zona del sub / sombra medida del tercio",
+    "zona del sub" in txt and "tercio" in txt and "--sombra-ganancia" not in txt, txt)
 chk("eventual en rojo: NO sugiere caja", "cartel con fondo" not in txt, txt)
 rc, txt = correr([t("cartel", True, False)])
-chk("cartel en rojo: sombreado fuerte o cartel con fondo", rc == 1 and "cartel con fondo" in txt and "--sombra-ganancia" not in txt, txt)
+chk("cartel en rojo: sombreado fuerte o cartel con fondo", rc == 1 and "cartel con fondo" in txt and "zona del sub" not in txt, txt)
 rc, txt = correr([t("ev", True, True), t("cartel", True, False)])
-chk("mezcla: dice las dos salidas", "cartel con fondo" in txt and "--sombra-ganancia" in txt, txt)
+chk("mezcla: dice las dos salidas", "cartel con fondo" in txt and "zona del sub" in txt, txt)
 rc, txt = correr([t("ev", False, True)])
 chk("eventual en verde: rc 0, sin «→ salida»", rc == 0 and "→ salida" not in txt, txt)
 

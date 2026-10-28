@@ -1,0 +1,12 @@
+{
+ "_fuente": {
+  "regla": "reglas/SUBS-CARTELES-OVERLAYS.md (28-10, Leandro, PERMANENTE): «Para el CARTEL de letra GRANDE (texto en pantalla, mayúscula ≥ 50 px) el mínimo de contraste es 3:1 (WCAG «texto grande»); subtítulo, texto chico y texto eventual siguen en 4,5». Origen: H66 cuerpo, blanco sobre caja verde #43A047 = 3,3:1 que Leandro aprobó (MUESTRA-CARTEL-VERDE-A-vs-B.png).",
+  "fecha": "2026-10-28",
+  "lee": ["scripts/verificar/cartel_contraste.py"],
+  "choque_abierto": "el pedido HERRAMIENTA 28-10 (auditoría de tokens, informe 3) decía «cuerpo ≥ 60 px»; la regla vigente dice MAYÚSCULA ≥ 50 px y sólo CARTEL. Se aplica la vigente hasta que Leandro diga otra cosa."
+ },
+ "minimo": 4.5,
+ "minimo_grande": 3.0,
+ "cap_grande_px": 50,
+ "_como_se_mide": "alto de MAYÚSCULA en px de 1920 = `cap_px` del sidecar `final_txt*.json` que escribe texto_pantalla; si falta, `fs` × alto de la «H» de la fuente (texto_estandar.cap_ratio). Sin tamaño medible, estilo `renglon`, texto EVENTUAL o sidecar sin cartel en _edicion.json → 4,5."
+}

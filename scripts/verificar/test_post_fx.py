@@ -216,10 +216,18 @@ escribir_ed({"_default": {}, "ad1": {"pieza": "ad1", "cartel": [{"texto": "HOLA"
 cfg = editar.Cfg(T)
 editar.ocultar_sub_carteles(job, cfg, "ad1")
 ov = json.loads(job.read_text(encoding="utf-8"))["ocultar_sub"]
-chk("ocultar_sub: ventana del cartel = [desde − 0,07, hasta + 0,05]", ov == [[1.43, 2.35]], str(ov))
+# 28-10 (antes_modo «cuadro»): el eventual de desde 1,5 aparece en el cuadro 45; el sub se ve hasta el 44 (1,4667) → se apaga en 1,47
+chk("ocultar_sub: ventana del cartel = [1.ª centésima tras el cuadro previo al eventual, hasta + 0,05]", ov == [[1.47, 2.35]], str(ov))
 chk("ocultar_sub: 2.ª vez no cambia nada (idempotente)", editar.ocultar_sub_carteles(job, cfg, "ad1") is False)
 job.write_text(json.dumps({"ocultar_sub": [[1.0, 3.0]]}), encoding="utf-8")
 chk("ocultar_sub: una ventana más ancha del job que ya cubre se respeta", editar.ocultar_sub_carteles(job, cfg, "ad1") is False)
+job.write_text(json.dumps({"ocultar_sub": [[1.43, 2.35]]}), encoding="utf-8")
+editar.ocultar_sub_carteles(job, cfg, "ad1")
+ov = json.loads(job.read_text(encoding="utf-8"))["ocultar_sub"]
+chk("ocultar_sub: la ventana VIEJA (desde − 0,07) del mismo cartel se reemplaza por la del cuadro", ov == [[1.47, 2.35]], str(ov))
+chk("_inicio_oculto: 25,933 (H66) → 25,91 · 26,0 → 25,97 · 25,95 → 25,94 · 0 → 0",
+    [editar._inicio_oculto(x) for x in (25.933, 26.0, 25.95, 0.0)] == [25.91, 25.97, 25.94, 0.0],
+    str([editar._inicio_oculto(x) for x in (25.933, 26.0, 25.95, 0.0)]))
 
 # ── 7. B5: guardar_mv_zonas atómico (editar --guardar-mv comparte la escritura con mv_cara) ───────────────────────────────────
 job.write_text(json.dumps({"mv_zonas": [[0, 2, 790]]}), encoding="utf-8")
