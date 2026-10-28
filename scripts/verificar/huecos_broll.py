@@ -22,6 +22,13 @@ tapando). Esos bordes CORTAN la cuenta. Dentro de cada tramo de a-roll full, EVE
 Rojo (rc 1) si algún intervalo entre eventos (o borde de tramo) supera --max (default 3.0). Imprime además, informativo,
 los inserts con ANIMACIÓN de entrada/salida (regla «inserts EN SECO»: fade/pop/golpe) con archivo y flag.
 Sin timeline/compose: usa lo que haya. `--legacy` = el modelo viejo (talking-head sin b-roll, default 5 s).
+⛔ 28-10 (H67-SI ad1): el PREFIJO/SUFIJO de `prefijo_sufijo.py` (`edit/prefijo_sufijo.json`; plano mudo antes, endcard/placa
+después) NO es a-roll: cuenta como cobertura («algo distinto») en los DOS modos (`prefijo_sufijo_cub`). Se mira sólo si
+`--aplicar` corrió (`prefijo_s`/`sufijo_s` en timeline.json) y según el largo medido: av_nosubs compuesto con `--fuentes`
+(prefijo+a-roll+sufijo) · sin `--fuentes` (sólo a-roll) · sin av_nosubs (out_end = prefijo+a-roll). Con prefijo, los datos de
+edit/ (compose, split, zooms, cards, presets, timeline `ins`/words) están en tiempo del A-ROLL y se corren +prefijo_s; los de
+`_edicion.json` (cartel/rótulos/post_fx) y `_insert_oido.json` van DESPUÉS de `--aplicar` (cartel → fx) y no se corren.
+`cobertura(E)` (la de zoom_tramos.py) NO cambia: los zooms van en tiempo del a-roll, antes de que exista el sufijo.
 """
 import argparse
 import json
@@ -70,6 +77,47 @@ def cobertura(E):
     return sorted(cub)
 
 
+TOL_LARGO = 0.2      # s: av_nosubs (video) vs los largos de timeline.json (audio) difieren en 1-2 cuadros
+
+
+def prefijo_sufijo_cub(E, dur):
+    """28-10 (H67-SI ad1: la endcard-SUFIJO contaba como a-roll full → 2 rojos NO declarables). ([(t0, t1, qué)], off):
+    cobertura del prefijo/sufijo de prefijo_sufijo.py en el tiempo de `dur` (el largo medido) y el corrimiento `off` de los
+    datos de edit/ (en tiempo del a-roll). Sin prefijo_sufijo aplicado → ([], 0.0): la pieza mide igual que antes."""
+    cfg, tl = lee(E / "prefijo_sufijo.json"), lee(E / "timeline.json")
+    if not cfg and "prefijo_s" not in tl:
+        return [], 0.0
+    if "prefijo_s" not in tl:                   # json sin `--aplicar` (o un rebuild lo borró): el video no lo trae
+        print("   ~ prefijo_sufijo.json sin aplicar (timeline.json sin `prefijo_s`): no cuenta")
+        return [], 0.0
+    D, S = float(tl.get("prefijo_s") or 0.0), float(tl.get("sufijo_s") or 0.0)
+    for k, v in (("pre", D), ("post", S)):
+        dj = float((cfg.get(k) or {}).get("dur") or 0.0)
+        if cfg and abs(dj - v) > 1e-3:
+            print(f"   ⚠ prefijo_sufijo.json «{k}.dur» {dj} ≠ timeline {v}: uso el de timeline.json (el que se aplicó)")
+    if dur <= 0:
+        print("   ~ prefijo_sufijo: sin av_nosubs.mp4 (largo 0): no se descuentan")
+        return [], 0.0
+    aroll = float(tl.get("out_end") or 0.0) - D            # out_end ya viene corrido +D por --aplicar
+    casos = [(D + aroll + S, D, D > 0, S > 0, "compuesto (--fuentes)"),
+             (aroll, 0.0, False, False, "sólo a-roll (sin --fuentes)"),
+             (D + aroll, D, D > 0, False, "out_end (sin av_nosubs)")]
+    largo, off, con_pre, con_post, como = min(casos, key=lambda c: abs(c[0] - dur))
+    if abs(largo - dur) > TOL_LARGO:
+        print(f"   ⚠ prefijo_sufijo: largo medido {dur:.2f} s no coincide con prefijo {D} + a-roll {aroll:.2f} + sufijo {S} "
+              f"(ni sus partes): NO se descuentan (revisar `prefijo_sufijo.py --fuentes`)")
+        return [], 0.0
+    clip = lambda k: Path(str((cfg.get(k) or {}).get("clip", ""))).name.lower()  # noqa: E731
+    cub = []
+    if con_pre:
+        cub.append((0.0, D, f"prefijo ({'endcard' if 'endcard' in clip('pre') else 'plano mudo'})"))
+    if con_post:
+        cub.append((max(D + aroll, dur - S), dur, f"sufijo ({'endcard' if 'endcard' in clip('post') else 'placa'})"))
+    for a0, b0, q in cub:
+        print(f"   ~ {q} {a0:.2f}-{b0:.2f} s: no es a-roll → cuenta como «algo distinto» ({como})")
+    return cub, (off if con_pre else 0.0)
+
+
 def main_legacy(a):
     E = Path(a.edit)
     if E.name != "edit" and (E / "edit").exists(): E = E / "edit"
@@ -77,6 +125,9 @@ def main_legacy(a):
     av = E / "av_nosubs.mp4"
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(av)],
                                capture_output=True, text=True).stdout.strip() or 0)
+    ps, off = prefijo_sufijo_cub(E, dur)          # 28-10: prefijo/sufijo de prefijo_sufijo.py = no es talking-head
+    if ps or off:
+        cub = sorted([(a0 + off, b0 + off, q) for a0, b0, q in cub] + ps)
     huecos, t = [], 0.0
     for a0, b0, _ in cub:
         if a0 > t: huecos.append((t, a0))
@@ -113,9 +164,11 @@ def _opts_t(txt, flag):
     return float(m.group(1)) if m else None
 
 
-def eventos(E):
-    """([(t, qué)], [(t0, t1, qué) inserts con animación]) — los datos de edit/ (job, compose, zooms, presets, cards)."""
-    ev, anim = [], []
+def eventos(E, off=0.0):
+    """([(t, qué)], [(t0, t1, qué) inserts con animación]) — los datos de edit/ (job, compose, zooms, presets, cards).
+    `off` (28-10) = prefijo_s de prefijo_sufijo.py: lo que está en tiempo del a-roll (`ev`/`anim`) se corre +off; lo que va
+    después de `--aplicar` (`_edicion.json` cartel/rótulos/post_fx · `_insert_oido.json`) ya está en tiempo del entregable."""
+    ev, anim, ev_s, anim_s = [], [], [], []
     zj = lee(E / "zooms.json")
     for z in (zj if isinstance(zj, list) else zj.get("zooms") or []):
         ev += [(float(z["t0"]), f"zoom {z.get('tipo', '')}"), (float(z["t1"]), "zoom fin")]
@@ -133,8 +186,8 @@ def eventos(E):
                 anim.append((i["t0"], i["t1"], f"compose.json inserts[{k}={i[k]}]"))
     io = lee(E / "_insert_oido.json")
     if io.get("desde") is not None:
-        ev += [(float(io["desde"]), "insert oído"), (float(io["hasta"]), "insert oído fin")]
-        anim.append((io["desde"], io["hasta"], "insert_oido.py -> insert_recuadro.py sobre_video(fade=0.15) in+out; sin flag para quitarlo"))
+        ev_s += [(float(io["desde"]), "insert oído"), (float(io["hasta"]), "insert oído fin")]
+        anim_s.append((io["desde"], io["hasta"], "insert_oido.py -> insert_recuadro.py sobre_video(fade=0.15) in+out; sin flag para quitarlo"))
     cj = lee(E.parent / "cards" / "cards.json")
     for c in cj.get("cards") or []:
         if "t0" in c and "t1" in c:
@@ -184,15 +237,15 @@ def eventos(E):
     ed = lee(E.parent.parent / "_edicion.json").get(E.parent.name) or {}
     d_, h_ = _opts_t(ed.get("cartel_opts"), "--desde"), _opts_t(ed.get("cartel_opts"), "--hasta")
     if d_ is not None and h_ is not None:
-        ev += [(d_, "cartel"), (h_, "cartel fin")]
+        ev_s += [(d_, "cartel"), (h_, "cartel fin")]
     if isinstance(ed.get("cartel"), list):          # formato nuevo: [{texto, opts}]
         for c in ed["cartel"]:
             d_, h_ = _opts_t(c.get("opts"), "--desde"), _opts_t(c.get("opts"), "--hasta")
             if d_ is not None and h_ is not None:
-                ev += [(d_, "cartel"), (h_, "cartel fin")]
+                ev_s += [(d_, "cartel"), (h_, "cartel fin")]
     for r in ed.get("rotulos") or []:
         if "desde" in r and "hasta" in r:
-            ev += [(float(r["desde"]), "rótulo"), (float(r["hasta"]), "rótulo fin")]
+            ev_s += [(float(r["desde"]), "rótulo"), (float(r["hasta"]), "rótulo fin")]
     # 28-10 (H66 cuerpo): los `insert_*` declarados en `_edicion.json[adN].post_fx` (insert_recuadro, insert_oido…) son inserts
     # como los de compose.json; la ventana sale del MISMO registro que usa post_fx.py (`ventana_de`). Misma excepción del CTA.
     pfx = [p for p in (ed.get("post_fx") or []) if isinstance(p, dict) and str(p.get("paso", "")).startswith("insert_")]
@@ -211,7 +264,7 @@ def eventos(E):
             v = _PF.ventana_de(p, spec, E) if _PF else (
                 (float(p["desde"]), float(p["hasta"])) if "desde" in p and "hasta" in p else None)
             if v:
-                ev += [(v[0], f"post_fx {p['paso']}"), (v[1], f"post_fx {p['paso']} fin")]
+                ev_s += [(v[0], f"post_fx {p['paso']}"), (v[1], f"post_fx {p['paso']} fin")]
             else:
                 print(f"   ⚠ post_fx «{p['paso']}»: sin ventana (no cuenta como evento)")
     # LETTERBOX (25-10): zooms de la ventana y sub apilado cuentan como evento
@@ -222,7 +275,10 @@ def eventos(E):
     for b in (lee(E / "_sub_apilado.json").get("bloques") or []):
         ev += [(b["t0"], "sub apilado"), (b["t1"], "sub apilado fin")]
         ev += [(f["t"], "sub apilado renglon") for f in b.get("filas", [])]
-    return ev, anim
+    if off:
+        ev = [(float(t) + off, q) for t, q in ev]
+        anim = [(float(t0) + off, float(t1) + off, q) for t0, t1, q in anim]
+    return ev + ev_s, anim + anim_s
 
 
 def tramos_aroll_full(cub, dur):
@@ -252,8 +308,11 @@ def main():
     E = Path(a.edit)
     if E.name != "edit" and (E / "edit").exists(): E = E / "edit"
     dur = _dur(E)
-    cub = cobertura(E)
-    ev, anim = eventos(E)
+    cub = cobertura(E)                         # (1.º: su import de bordes_broll pone stdout en utf-8)
+    ps, off = prefijo_sufijo_cub(E, dur)       # 28-10: prefijo/sufijo de prefijo_sufijo.py = cobertura (no es a-roll)
+    if ps or off:
+        cub = sorted([(a0 + off, b0 + off, q) for a0, b0, q in cub] + ps)
+    ev, anim = eventos(E, off)
     seg = tramos_aroll_full(cub, dur)
     malos, n_ev = [], 0
     for s0, s1 in seg:
