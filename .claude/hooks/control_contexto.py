@@ -17,6 +17,16 @@ Eventos (registrados en `.claude/settings.json`; el mismo script los despacha po
   · PreCompact        → escribe `<proyecto>/_CHECKPOINT-AUTO-<dd-mm-HHMM>.md` desde el disco.
   · SessionStart(compact) → le dice al modelo dónde quedó el checkpoint.
 
+28-10 (Leandro, «1 sí» y «2 b»; tarea control de gasto):
+  · El umbral del COORDINADOR sale de la ventana de compactación de los settings (`umbrales_coord`): aviso = V − 65 k,
+    corte = V − 45 k. Al CRUZAR el corte, el checkpoint se escribe solo (antes de que el arnés compacte).
+  · PreCompact/SessionStart de un SUBAGENTE llegan con la transcripción del PADRE: ya no escriben ni anuncian el
+    checkpoint del coordinador (guardia por `agent_id`, por contexto y por marca de PreCompact de un solo uso).
+  · Punto seguro = sin agentes vivos, sin workflows ni Bash pesados en segundo plano (`punto_seguro`).
+  · NON-STOP con relevo (`scripts/sistema/nonstop.py on --relevo probar|on`): en el corte + punto seguro →
+    `scripts/sistema/relevo_chat.py` (chat nuevo con `claude -p`, sin ventana). Apagado por defecto.
+  · Medidor de uso (`scripts/comun/medidor_uso.py`): una línea al cruzar 2× la vara o el 8/12 % del día.
+
 Contexto de un paso = input + cache_creation + cache_read del último mensaje assistant (un paso =
 un message.id; el mismo id se repite por bloque de contenido). Los pasos se cuentan desde la última
 compactación (`"subtype":"compact_boundary"` en el mismo .jsonl). La lectura es INCREMENTAL (estado en
@@ -68,32 +78,115 @@ MEDICION_AVISOS = (3, 8, 15)
 RANKING_MD = "analisis/_costos/mediciones-a-mano.md"
 
 PROYECTO_CC = os.path.expanduser(r"~/.claude/projects/c--Users-user-Downloads-EdicionClaude")
-DIR_ESTADO = os.path.expanduser(r"~/.claude/control_contexto")
-DOWNLOADS = r"C:\Users\user\Downloads"
-REPO = os.path.join(DOWNLOADS, "EdicionClaude")
+DIR_ESTADO = os.environ.get("CONTROL_CONTEXTO_DIR") or os.path.expanduser(r"~/.claude/control_contexto")
+REPO = os.path.join(r"C:\Users\user\Downloads", "EdicionClaude")
+DOWNLOADS = os.environ.get("CONTROL_CONTEXTO_DOWNLOADS") or r"C:\Users\user\Downloads"   # env = pruebas
+RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # repo de ESTE archivo
 ESTE = ".claude/hooks/control_contexto.py"
+
+# 28-10 (Leandro, «1 sí»): el arnés compacta según `autoCompactWindow` (por modelo en `modelSettings`, gana sobre el
+# global). Con 240 k compacta a ~205 k y el corte fijo de 250 k NUNCA se disparaba (un chat compactó 17 veces sin
+# cortar). El umbral del coordinador SIGUE a esa ventana: aviso = V − 65 k · corte = V − 45 k (240 k → 175/195 k).
+# Sin ventana en los settings quedan los fijos de arriba. CONTROL_CONTEXTO_SETTINGS (rutas con «;») = pruebas.
+COORD_AVISO_MARGEN, COORD_ORDEN_MARGEN = 65_000, 45_000
+SETTINGS = [os.path.expanduser("~/.claude/settings.json"), os.path.join(REPO, ".claude", "settings.json"),
+            os.path.join(REPO, ".claude", "settings.local.json")]
+# Un PreCompact «auto» con el coordinador MUY por debajo de su ventana es de un SUBAGENTE (llega con la transcripción
+# del padre; 28-10 escribió el checkpoint del coordinador en Downloads/R55 al compactar un agente HERRAMIENTA).
+PRECOMPACT_SUBAGENTE_MARGEN = 80_000
+# Punto seguro: Bash/PowerShell en segundo plano que cuentan como «algo corriendo» (los demás, p. ej. un vigilante, no).
+RE_PESADO = re.compile(r"editar\.py|render|--aplicar|\bffmpeg\b|build\.py|parche_ventana|entregar\.py|etapa_pieza",
+                       re.I)
+BG_VENCE_S = 4 * 3600          # un segundo plano sin aviso de fin en 4 h se da por muerto
+AGENTE_MUDO_S = 3600           # un agente sin aviso de fin cuyo transcript no se toca hace 1 h se da por muerto
 
 RE_AGENTE = re.compile(r"agentId: (a[0-9a-f]{16})")
 RE_STATUS = re.compile(r"<status>(\w+)</status>")
 RE_TASK = re.compile(r"<task-id>(a[0-9a-f]{16})</task-id>")
+RE_TASK_ANY = re.compile(r"<task-id>([A-Za-z0-9_-]{4,40})</task-id>")
+RE_BG_ID = re.compile(r"(?:running in background with ID|Workflow launched in background\. Task ID): ([A-Za-z0-9_-]{4,40})")
+RE_REANUDADO = re.compile(r"resumedAgentId\W+(a[0-9a-f]{16})")
 
 
-def _fines(txt):
+def _fines(txt, rx=RE_TASK):
     """[(agent_id, status)] de los <task-notification>. Llegan como líneas `queue-operation`/`attachment`
     (no `user`), y un mismo aviso puede traer VARIOS task-id antes de un solo <status> (08-10, b2bdab36:
-    «2 background agents didn't finish…» → stopped)."""
+    «2 background agents didn't finish…» → stopped). `rx=RE_TASK_ANY` = también Bash/Workflow en segundo plano."""
     out = []
     partes = RE_STATUS.split(txt)
     for seg, st in zip(partes[0::2], partes[1::2]):
         if st in ("completed", "failed", "killed", "stopped"):
-            out += [(a, st) for a in RE_TASK.findall(seg[-2000:])]
+            out += [(a, st) for a in rx.findall(seg[-2000:])]
     return out
+
+
+def _epoch(ts):
+    try:
+        return _dt.datetime.fromisoformat(str(ts).replace("Z", "+00:00")).timestamp()
+    except ValueError:
+        return time.time()
+
+
+# ── ventana de compactación → umbrales del coordinador (28-10) ──────────────────────────────────
+def _settings():
+    rutas = os.environ.get("CONTROL_CONTEXTO_SETTINGS")
+    out = []
+    for p in (rutas.split(";") if rutas else SETTINGS):
+        try:
+            with open(p, encoding="utf-8") as f:
+                d = json.load(f)
+            if isinstance(d, dict):
+                out.append(d)
+        except (OSError, ValueError):
+            continue
+    return out
+
+
+def ventana_compactacion(modelo=None):
+    """`autoCompactWindow` que aplica al modelo: `modelSettings.<modelo>` gana sobre el global; cada archivo pisa al
+    anterior (usuario → proyecto → local). Modelo desconocido → la MENOR de todas (cortar antes es seguro; después de
+    la compactación, no). None si los settings no traen ninguna."""
+    glob_v, por_modelo = None, {}
+    for d in _settings():
+        v = d.get("autoCompactWindow")
+        if isinstance(v, (int, float)) and v > 0:
+            glob_v = int(v)
+        ms = d.get("modelSettings")
+        if isinstance(ms, dict):
+            for k, cfg in ms.items():
+                w = cfg.get("autoCompactWindow") if isinstance(cfg, dict) else None
+                if isinstance(w, (int, float)) and w > 0:
+                    por_modelo[str(k).lower()] = int(w)
+    if modelo:
+        m = str(modelo).lower()
+        if m in por_modelo:
+            return por_modelo[m]
+        for k in sorted(por_modelo, key=len, reverse=True):
+            if m.startswith(k) or k in m:
+                return por_modelo[k]
+        return glob_v
+    vals = list(por_modelo.values()) + ([glob_v] if glob_v else [])
+    return min(vals) if vals else None
+
+
+def umbrales_coord(modelo=None):
+    """(aviso, corte) del coordinador en tokens de contexto."""
+    v = ventana_compactacion(modelo)
+    if not v:
+        return COORD_AVISO_K, COORD_ORDEN_K
+    return max(v - COORD_AVISO_MARGEN, v // 2), max(v - COORD_ORDEN_MARGEN, v * 3 // 5)
 
 
 # ── lectura incremental del transcript ──────────────────────────────────────────────────────────
 def _estado_vacio():
     return {"offset": 0, "pasos": 0, "ctx": 0, "ultimo_id": None, "lanzados": [], "terminados": [],
-            "nivel_avisado": 0, "pasos_aviso": 0}
+            "nivel_avisado": 0, "pasos_aviso": 0, "modelo": None, "pend": {}, "bg": {}}
+
+
+def _asegurar(est):
+    for k, v in (("modelo", None), ("pend", {}), ("bg", {})):
+        est.setdefault(k, v)
+    return est
 
 
 def _ruta_estado(transcript):
@@ -125,6 +218,9 @@ def _uso(msg):
 
 def _procesar_linea(raw, est, al_paso=None):
     """Actualiza `est` con una línea del .jsonl. `al_paso(pasos, ctx)` se llama en cada paso nuevo."""
+    # 28-10: una línea que sólo MENCIONA «compact_boundary» o «"type":"assistant"» (p. ej. la salida de un grep sobre
+    # transcripciones) ya no corta el procesamiento: sigue a los chequeos de agentes y segundo plano.
+    x = None
     if b'"compact_boundary"' in raw:
         try:
             x = json.loads(raw)
@@ -132,26 +228,56 @@ def _procesar_linea(raw, est, al_paso=None):
             return
         if x.get("type") == "system" and x.get("subtype") == "compact_boundary":
             est.update(pasos=0, ultimo_id=None, nivel_avisado=0, pasos_aviso=0)
-        return
-    if b'"type":"assistant"' in raw:
+            return
+    if x is None and b'"type":"assistant"' in raw:
         try:
             x = json.loads(raw)
         except ValueError:
             return
-        if x.get("type") != "assistant":
-            return
+    if x is not None and x.get("type") == "assistant":
         m = x.get("message") or {}
         mid = m.get("id")
         ctx = _uso(m)
         if ctx:
             est["ctx"] = ctx
+        if m.get("model") and not str(m["model"]).startswith("<"):       # «<synthetic>» no es un modelo
+            est["modelo"] = m["model"]
+        if b'"tool_use"' in raw:                                           # 28-10: lo que queda corriendo
+            for b in m.get("content") or []:
+                if not (isinstance(b, dict) and b.get("type") == "tool_use"):
+                    continue
+                i = b.get("input") or {}
+                if b.get("name") == "Workflow" or (
+                        b.get("name") in ("Bash", "PowerShell") and i.get("run_in_background")
+                        and RE_PESADO.search(str(i.get("command", "")))):
+                    est["pend"][b.get("id")] = b.get("name")
+                    if len(est["pend"]) > 40:
+                        est["pend"].pop(next(iter(est["pend"])))
         if mid and mid != est["ultimo_id"]:
             est["ultimo_id"] = mid
             est["pasos"] += 1
             if al_paso:
                 al_paso(est["pasos"], est["ctx"])
         return
-    if b"agentId: a" in raw or b"<task-id>a" in raw:
+    if est["pend"] and (b"background with ID: " in raw or b"Task ID: " in raw) and b'"tool_result"' in raw:
+        try:
+            x = x if x is not None else json.loads(raw)
+        except ValueError:
+            x = {}
+        c = (x.get("message") or {}).get("content")
+        for b in (c if isinstance(c, list) else []):
+            if isinstance(b, dict) and b.get("type") == "tool_result" and b.get("tool_use_id") in est["pend"]:
+                est["pend"].pop(b["tool_use_id"])
+                mm = RE_BG_ID.search(json.dumps(b.get("content"), ensure_ascii=False))
+                if mm:
+                    est["bg"][mm.group(1)] = _epoch(x.get("timestamp"))
+    if b"resumedAgentId" in raw:                     # SendMessage a un agente terminado lo vuelve a poner en curso
+        for a in RE_REANUDADO.findall(raw.decode("utf-8", "replace")):
+            if a in est["terminados"]:
+                est["terminados"].remove(a)
+            if a not in est["lanzados"]:
+                est["lanzados"].append(a)
+    if b"agentId: a" in raw or b"<task-id>" in raw:
         txt = raw.decode("utf-8", "replace").replace("\\n", "\n")
         for a in RE_AGENTE.findall(txt):
             if a not in est["lanzados"]:
@@ -159,10 +285,13 @@ def _procesar_linea(raw, est, al_paso=None):
         for a, _st in _fines(txt):
             if a not in est["terminados"]:
                 est["terminados"].append(a)
+        if est["bg"]:
+            for t, _st in _fines(txt, RE_TASK_ANY):
+                est["bg"].pop(t, None)
 
 
 def actualizar(transcript, al_paso=None, est=None):
-    est = est or _leer_estado(transcript)
+    est = _asegurar(est or _leer_estado(transcript))
     try:
         tam = os.path.getsize(transcript)
     except OSError:
@@ -183,30 +312,60 @@ def actualizar(transcript, al_paso=None, est=None):
 
 
 # ── niveles y mensajes ──────────────────────────────────────────────────────────────────────────
-def nivel(ctx, pasos, agente):
+def nivel(ctx, pasos, agente, modelo=None):
     if agente:
         if ctx >= AGENTE_ORDEN_K or pasos >= AGENTE_ORDEN_PASOS:
             return 2
         return 1 if (ctx >= AGENTE_AVISO_K or pasos >= AGENTE_AVISO_PASOS) else 0
-    if ctx >= COORD_ORDEN_K or pasos >= COORD_ORDEN_PASOS:
+    aviso_k, orden_k = umbrales_coord(modelo)
+    if ctx >= orden_k or pasos >= COORD_ORDEN_PASOS:
         return 2
-    return 1 if (ctx >= COORD_AVISO_K or pasos >= COORD_AVISO_PASOS) else 0
+    return 1 if (ctx >= aviso_k or pasos >= COORD_AVISO_PASOS) else 0
 
 
 def _k(ctx):
     return f"{round(ctx / 1000)} k"
 
 
-def mensaje_coordinador(n, est, session_id):
+def _vivos(est, transcript=None, ahora=None):
+    """Agentes en curso: lanzados sin aviso de fin. Con `transcript`, uno cuyo .jsonl no se toca hace AGENTE_MUDO_S
+    se da por muerto (aviso perdido)."""
+    ahora = ahora or time.time()
+    out = []
+    for a in est["lanzados"]:
+        if a in est["terminados"]:
+            continue
+        if transcript:
+            p = transcript_de_agente(transcript, a)
+            try:
+                if ahora - os.path.getmtime(p) > AGENTE_MUDO_S:
+                    continue
+            except OSError:
+                pass
+        out.append(a)
+    return out
+
+
+def punto_seguro(est, transcript=None, ahora=None):
+    """(seguro, agentes vivos, segundo plano vivo). Seguro = nada corriendo que avise a ESTE chat."""
+    ahora = ahora or time.time()
+    vivos = _vivos(est, transcript, ahora)
+    bg = [k for k, t in (est.get("bg") or {}).items() if ahora - t < BG_VENCE_S]
+    return (not vivos and not bg), vivos, bg
+
+
+def mensaje_coordinador(n, est, session_id, cp=None):
     vivos = [a for a in est["lanzados"] if a not in est["terminados"]]
     corte = (f"hay {len(vivos)} agente(s) en curso → pedile a Leandro `/compact` (los agentes siguen y avisan)"
              if vivos else "sin agentes en curso → checkpoint y SESIÓN NUEVA (cola `_SIGUIENTE-SESION.md` + `estado_reno.py`)")
     base = f"CONTEXTO {_k(est['ctx'])} · {est['pasos']} pasos"
+    _aviso, orden_k = umbrales_coord(est.get("modelo"))
     if n == 1:
-        return (f"⏱ {base}: planificá el corte en el próximo PUNTO SEGURO (nunca con editar.py/render/--aplicar "
-                f"corriendo); {corte}.")
-    return (f"⛔ {base} (tope {_k(COORD_ORDEN_K)}/{COORD_ORDEN_PASOS}): en el PRÓXIMO PUNTO SEGURO, checkpoint "
-            f"(`python {ESTE} --checkpoint {session_id}` + completá la fila de cada agente) y corte; {corte}. "
+        return (f"⏱ {base} (corte {_k(orden_k)}, antes de que el arnés compacte): planificá el corte en el próximo "
+                f"PUNTO SEGURO (nunca con editar.py/render/--aplicar corriendo); {corte}.")
+    cp_txt = (f"checkpoint YA escrito: {cp} (completá la fila de cada agente)" if cp else
+              f"checkpoint (`python {ESTE} --checkpoint {session_id}` + completá la fila de cada agente)")
+    return (f"⛔ {base} (tope {_k(orden_k)}): en el PRÓXIMO PUNTO SEGURO, {cp_txt} y corte; {corte}. "
             f"Decíselo a Leandro en UNA línea. No arranques un tema nuevo en esta sesión.")
 
 
@@ -317,8 +476,30 @@ def _ultima_accion(transcript, agent_id):
     return ult.replace("\n", " ")[:140]
 
 
-def _proyecto(pedidos):
-    """La tanda/proyecto nombrado más recientemente en los pedidos que existe en Downloads."""
+def _modulo(nombre, ruta):
+    import importlib.util as _iu
+    sp = _iu.spec_from_file_location(nombre, ruta)
+    m = _iu.module_from_spec(sp)
+    sp.loader.exec_module(m)
+    return m
+
+
+def _cola_de(transcript):
+    """La última `_SIGUIENTE-SESION.md` nombrada en la sesión (28-10: así un FOUNDER-H66-H69 no cae en Downloads/R55)."""
+    try:
+        rc = _modulo("relevo_chat_cc", os.path.join(RAIZ, "scripts", "sistema", "relevo_chat.py"))
+        return rc.ultima_cola(transcript, tope_mb=16)
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _proyecto(pedidos, transcript=None):
+    """La tanda/proyecto de la sesión: 1.º la carpeta de la última cola nombrada; si no, la tanda nombrada más
+    recientemente en los pedidos que existe en Downloads (R<NN> o H<NN>, también dentro de «FOUNDER-H66-H69»)."""
+    if transcript:
+        cola = _cola_de(transcript)
+        if cola:
+            return cola.parent.name, str(cola.parent)
     cands = {}
     for raiz in (DOWNLOADS, os.path.join(DOWNLOADS, "FOUNDER")):
         try:
@@ -328,17 +509,24 @@ def _proyecto(pedidos):
         except OSError:
             pass
     for txt in reversed(pedidos):
-        for tok in re.findall(r"\b(?:FOUNDER-)?R\d{1,3}(?:-[A-Z]+)?\b", txt, re.I):
-            for clave in (tok.lower(), "founder-" + tok.lower()):
+        for tok in re.findall(r"\b(?:FOUNDER-)?[RH]\d{1,3}(?:-[A-Z0-9]+)?\b", txt, re.I):
+            t = tok.lower()
+            for clave in (t, "founder-" + t):
                 if clave in cands:
+                    return os.path.basename(cands[clave]), cands[clave]
+            suelto = re.sub(r"^founder-", "", t).split("-")[0]
+            for clave in sorted(cands):
+                if re.search(rf"(?<![a-z0-9]){re.escape(suelto)}(?![0-9])", clave):
                     return os.path.basename(cands[clave]), cands[clave]
     return None, os.path.join(DOWNLOADS, "_CHECKPOINTS")
 
 
-def escribir_checkpoint(transcript, session_id, trigger="manual", custom=""):
+def escribir_checkpoint(transcript, session_id, trigger="manual", custom="", con_estado=True):
+    """`con_estado=False` (28-10): sin `estado_reno.py` (tarda hasta 45 s) → apto para hooks de 10 s."""
+    t0 = time.time()
     est = actualizar(transcript)
     pedidos, agentes, terminados = _leer_sesion(transcript)
-    nombre, carpeta = _proyecto(pedidos)
+    nombre, carpeta = _proyecto(pedidos, transcript)
     os.makedirs(carpeta, exist_ok=True)
     ahora = _dt.datetime.now()
     ruta = os.path.join(carpeta, f"_CHECKPOINT-AUTO-{ahora:%d-%m-%H%M}.md")
@@ -356,7 +544,10 @@ def escribir_checkpoint(transcript, session_id, trigger="manual", custom=""):
         L.append("| — | | ninguno | | | |")
     for a, d in agentes.items():
         st = terminados.get(a)
-        ult = _ultima_accion(transcript, a) if st != "completed" else ""
+        if st == "completed" or (not con_estado and time.time() - t0 > 5):     # hook de 10 s: no se pasa
+            ult = "" if st == "completed" else "(sin leer: tiempo)"
+        else:
+            ult = _ultima_accion(transcript, a)
         if st == "completed" or ult.startswith("SubagentHandback"):
             estado, ult = "terminado", ""
         elif st == "stopped":
@@ -369,7 +560,9 @@ def escribir_checkpoint(transcript, session_id, trigger="manual", custom=""):
     L += ["", "## Últimos pedidos de Leandro (más nuevo al final)", ""]
     for p in [p for p in pedidos if not p.startswith("— (")][-6:]:
         L.append("- " + p.replace("\n", " ")[:400])
-    if nombre:
+    if nombre and not con_estado:
+        L += ["", f"## Estado en disco: correr `python scripts/estado/estado_reno.py \"{carpeta}\"` (no se corrió acá)"]
+    if nombre and con_estado:
         L += ["", f"## Estado en disco (`estado_reno.py {nombre}`)", "", "```"]
         try:
             r = subprocess.run([sys.executable, os.path.join(REPO, "scripts", "estado", "estado_reno.py"), carpeta],
@@ -418,6 +611,52 @@ def _que_hacer(cmd):
         return ""
 
 
+# ── 28-10: compactación, relevo NON-STOP y medidor ──────────────────────────────────────────────
+def _log_compact(d):
+    """Qué claves trae un PreCompact/SessionStart (para saber si el de un subagente trae `agent_id`). Sin contenido."""
+    try:
+        os.makedirs(DIR_ESTADO, exist_ok=True)
+        fila = {"t": _dt.datetime.now().isoformat(timespec="seconds"), "ev": d.get("hook_event_name"),
+                "sid": d.get("session_id", "")[:8], "claves": sorted(d), "agent_id": d.get("agent_id"),
+                "agent_type": d.get("agent_type"), "trigger": d.get("trigger"), "source": d.get("source")}
+        with open(os.path.join(DIR_ESTADO, "compactaciones.jsonl"), "a", encoding="utf-8") as f:
+            f.write(json.dumps(fila, ensure_ascii=False) + "\n")
+    except Exception:  # noqa: BLE001
+        pass
+
+
+def _relevo_nonstop(tr, sid, est):
+    """NON-STOP con relevo (`nonstop.py on --relevo probar|on`) + corte + PUNTO SEGURO → chat nuevo (o su simulación).
+    Una sola vez por sesión. Apagado por defecto (relevo off)."""
+    try:
+        ns = _modulo("nonstop_cc", os.path.join(RAIZ, "scripts", "sistema", "nonstop.py"))
+        if not ns.activo():
+            return None
+        modo = ns.modo_relevo()
+        if modo not in ("probar", "on"):
+            return None
+        seguro, _vivos_, _bg = punto_seguro(est, tr)
+        if not seguro:
+            return None
+        rc = _modulo("relevo_chat_cc", os.path.join(RAIZ, "scripts", "sistema", "relevo_chat.py"))
+        _ok, txt = rc.lanzar_relevo(tr, sid, modo)
+        est["relevo"] = modo
+        return txt
+    except Exception:  # noqa: BLE001 — el relevo jamás rompe el hook
+        return None
+
+
+def _medidor(sid, agente):
+    """Avisos del medidor de uso (una línea al cruzar 2× la vara o el 8/12 % del día; nunca en cada herramienta)."""
+    if os.environ.get("MEDIDOR_OFF"):
+        return ""
+    try:
+        mu = _modulo("medidor_uso_cc", os.path.join(RAIZ, "scripts", "comun", "medidor_uso.py"))
+        return mu.evaluar(sid, agente) or ""
+    except Exception:  # noqa: BLE001
+        return ""
+
+
 # ── despacho del evento ─────────────────────────────────────────────────────────────────────────
 def hook():
     try:
@@ -429,17 +668,36 @@ def hook():
     sid = d.get("session_id", "")
     if not tr or not os.path.exists(tr):
         return
+    marca_pc = os.path.join(DIR_ESTADO, f"_precompact-{sid}.txt")
     if ev == "PreCompact":
+        _log_compact(d)
+        if d.get("agent_id"):
+            return
+        if d.get("trigger") == "auto":
+            est = actualizar(tr)
+            v = ventana_compactacion(est.get("modelo"))
+            if v and est["ctx"] < v - PRECOMPACT_SUBAGENTE_MARGEN:
+                return       # compacta un SUBAGENTE (trae la transcripción del padre): no es del coordinador
         ruta = escribir_checkpoint(tr, sid, d.get("trigger", ""), d.get("custom_instructions", ""))
+        with open(marca_pc, "w", encoding="utf-8") as f:
+            f.write(ruta)
+        # 28-10: esta línea entra al RESUMEN de la compactación (la lee el modelo que resume): se deja en UNA.
         print(f"Checkpoint automático escrito: {ruta} — después de compactar, completá sus filas «COMPLETAR».")
         return
     if ev == "SessionStart":
+        _log_compact(d)
+        if d.get("agent_id"):
+            return
+        # 28-10: sólo tras un PreCompact DEL COORDINADOR (marca de un solo uso, ≤ 15 min). Antes, la compactación de
+        # un subagente le anunciaba al agente el checkpoint del coordinador.
         try:
-            with open(os.path.join(DIR_ESTADO, f"_checkpoint-{sid}.txt"), encoding="utf-8") as f:
+            with open(marca_pc, encoding="utf-8") as f:
                 ruta = f.read().strip()
+            vieja = time.time() - os.path.getmtime(marca_pc) > 15 * 60
+            os.remove(marca_pc)
         except OSError:
             return
-        if os.path.exists(ruta) and time.time() - os.path.getmtime(ruta) < 3 * 3600:
+        if not vieja and os.path.exists(ruta):
             print(f"Se compactó la sesión. Checkpoint: {ruta} — leelo, completá «COMPLETAR» (agentes, pendientes) "
                   f"y seguí desde ahí; agentes en curso se reanudan con SendMessage, no se relanzan.")
         return
@@ -449,7 +707,7 @@ def hook():
         if not os.path.exists(tr):
             return
     est = actualizar(tr)
-    n = nivel(est["ctx"], est["pasos"], bool(agente))
+    n = nivel(est["ctx"], est["pasos"], bool(agente), est.get("modelo"))
     texto = None
     if ev == "UserPromptSubmit" and not agente:
         if n:
@@ -457,8 +715,22 @@ def hook():
     elif ev == "PostToolUse":
         repetir = AGENTE_REPETIR if agente else COORD_REPETIR
         if n > est["nivel_avisado"] or (n == 2 and est["pasos"] - est["pasos_aviso"] >= repetir):
-            texto = mensaje_agente(n, est, d.get("agent_type", "")) if agente else mensaje_coordinador(n, est, sid)
+            cp = None
+            if not agente and n == 2 and est["nivel_avisado"] < 2:
+                try:     # 28-10: al CRUZAR el corte, checkpoint YA (antes de que el arnés compacte)
+                    cp = escribir_checkpoint(tr, sid, "corte", con_estado=False)
+                except Exception:  # noqa: BLE001
+                    cp = None
+            texto = mensaje_agente(n, est, d.get("agent_type", "")) if agente else mensaje_coordinador(n, est, sid, cp)
             est["nivel_avisado"], est["pasos_aviso"] = n, est["pasos"]
+        if not agente and n == 2 and not est.get("relevo"):
+            r = _relevo_nonstop(tr, sid, est)
+            if r:
+                texto = f"{texto}\n{r}" if texto else r
+    if ev in ("PostToolUse", "UserPromptSubmit"):
+        med = _medidor(sid, agente)
+        if med:
+            texto = f"{texto}\n{med}" if texto else med
     if ev == "PostToolUse" and d.get("tool_name") in ("Bash", "PowerShell"):
         cmd = str((d.get("tool_input") or {}).get("command", ""))
         if RE_MEDICION.search(cmd) or RE_LEER.search(cmd):
@@ -514,9 +786,14 @@ if __name__ == "__main__":
     elif a[0] == "--probar" and len(a) >= 2:
         probar(a[1], "--agente" in a)
     elif a[0] == "--estado" and len(a) >= 2:
-        e = actualizar(_transcript_de_sesion(a[1]))
-        print(f"contexto {_k(e['ctx'])} · {e['pasos']} pasos · nivel {nivel(e['ctx'], e['pasos'], False)} · "
-              f"agentes en curso {len([x for x in e['lanzados'] if x not in e['terminados']])}")
+        trs = _transcript_de_sesion(a[1])
+        e = actualizar(trs)
+        av, co = umbrales_coord(e.get("modelo"))
+        seguro, vv, bg = punto_seguro(e, trs)
+        print(f"contexto {_k(e['ctx'])} · {e['pasos']} pasos · nivel {nivel(e['ctx'], e['pasos'], False, e.get('modelo'))}"
+              f" · umbrales {_k(av)}/{_k(co)} (modelo {e.get('modelo') or '?'}, ventana "
+              f"{ventana_compactacion(e.get('modelo')) or '—'}) · agentes en curso {len(vv)} · segundo plano {len(bg)}"
+              f" · punto seguro {'sí' if seguro else 'no'}")
     elif a[0] == "--checkpoint" and len(a) >= 2:
         print(escribir_checkpoint(_transcript_de_sesion(a[1]), a[1]))
     else:
