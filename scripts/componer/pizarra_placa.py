@@ -6,8 +6,8 @@ una OREJA · una CANILLA con chorro grueso hacia la oreja · el chorro que se co
 
   python scripts/componer/pizarra_placa.py --out <pieza>/broll/h66-ad2-pizarra.mp4 \
       --dibujos "oreja@0@2.4,canilla+chorro@3.6@5.9,gotas@5.7@7.3" --zoom 6.0@1.12 \
-      [--escena canilla_oreja] [--espejo] [--dur S] [--costura 960 --fundido 100] [--grosor 16] [--relleno 0.84] \
-      [--tinta 161616] [--agua 161616] [--papel F4F1EA] \
+      [--escena canilla_oreja|perfil_conducto] [--espejo] [--dur S] [--costura 960 --fundido 100] [--grosor 16] \
+      [--relleno 0.84] [--tinta 161616] [--agua 161616] [--color-flujo 161616] [--papel F4F1EA] \
       [--tira Downloads/MUESTRA-x.png --tira-t 1.2,2.6,4.6,5.85,6.3,7.4] [--cuadros <carpeta>]
 
 --dibujos  nombre@t_empieza@t_termina (segundos DESDE EL INICIO DEL CLIP = de la pieza si el plano arranca en 0 con
@@ -20,8 +20,20 @@ una OREJA · una CANILLA con chorro grueso hacia la oreja · el chorro que se co
              gotas           el caudal se CORTA: el arco se acorta hacia el pico y se afina (la oreja queda seca desde
                              el 1.er cuadro) y quedan 4 GOTAS que se achican y NO llegan. Arranca en max(t_gotas,
                              fin del chorro): el chorro siempre se ve tocar la oreja antes de cortarse
+           Elementos de la escena `perfil_conducto` (27-10, H66 ad2 v2: Leandro descartó la canilla → «un cuerpo de
+           perfil, y un conducto de sangre yendo al oído»; se elige sola por los nombres):
+             perfil          busto de PERFIL (mira a la izquierda; --espejo a la derecha): frente, nariz, labios, mentón,
+                             nuca, cuello y hombros en un trazo + la OREJA grande al final (`silueta` / `oreja` por separado)
+             conducto        dos paredes paralelas que suben del pecho por el cuello hasta debajo del lóbulo (las 2 a la vez)
+             flujo           trazos cortos que corren por adentro hacia la oreja (el 1.º llega al 60 % de la ventana) y
+                             entran en ella; color `--color-flujo` (default negro; Leandro 27-10 aprobó ROJO E53935 en H66)
+             seco            el flujo se ESPACIA y se corta: los que iban llegan, salen 3 más cada vez más separados y lentos
+                             que frenan y QUEDAN en el 55/32/12 % del conducto achicados a punto → tramo SECO antes de la oreja
+           p. ej. `--dibujos "perfil@0@2.4,conducto@3.6@4.6,flujo@4.6@5.9,seco@5.9@7.3" --zoom 6.0@1.12`
 --zoom     t@factor[@cx/cy] (lista con coma): ZOOM SECO del dibujo desde t (mantenido; `t@1` vuelve). cx/cy = punto fijo
-           en fracción de la franja VISIBLE (default: el centro del dibujo).
+           en fracción de la franja VISIBLE (default: el `_foco` de la escena —perfil_conducto: la punta del conducto bajo
+           la oreja— o el centro del dibujo). Con cx/cy o foco el punto se corre lo mínimo para que el dibujo agrandado no
+           se salga de la franja (≥ 24 px; abajo además los 40 px antes del fundido). Imprime el encuadre con y sin zoom.
 --costura/--fundido  los MISMOS `costura_y`/`fundido` del split.json (default 960/100 = mitad, como H46 ad5). El dibujo
            se centra en lo que queda VISIBLE arriba (0 → costura − fundido/2 − 40 px de aire para el sub en la costura)
            y con el zoom máximo ocupa `--relleno` (0,84) de esa franja.
@@ -33,10 +45,16 @@ VISIBLE con `orden: clip_arriba` (escala cover a 1080×1920 + crop de `costura +
 por eso NO se renderiza al alto de la mitad (un clip de 1080×1010 se agrandaría ×1,9 y se cortaría a los costados).
 Imprime el plano listo para `edit/split.json` con `franja_y` explícito — pegarlo con la MISMA costura/fundido.
 
+MARCA (27-10, Leandro): cada render deja al lado el sidecar `<out>.json` («origen: pizarra_placa» + bytes/sha1 del mp4,
+`tope_broll.escribir_marca_pizarra`). Con ella `broll_vs_reglas` deja la pizarra EXENTA del tope 2,2 s cuando va en un
+plano `split` (a pantalla completa no). Un mp4 ya renderizado sin marca: `--out <mp4> --solo-marca` (no toca el mp4).
+
 PUERTA ABIERTA (otros esqueletos de la skill `formato-pizarra-dibujos`: la planta con 3 flechas, la diana, el banquito,
 las dos líneas): una escena = función que devuelve {elemento: [trazos]} en unidades libres (se encuadra sola) +
 `ESCENAS[nombre] = función`. Un trazo = np.array (N, 2) que se recorre en orden; los primitivos (`linea`, `arco`, `bez`,
-`rect_red`, `unir`) están abajo. Elementos «agua» (chorro/gotas) tienen render propio; el resto es trazo genérico.
+`rect_red`, `unir`, `offset`) están abajo. Elementos «agua» (chorro/gotas) y «flujo» (flujo/seco) tienen render propio; el
+resto es trazo genérico. Claves `_` de una escena: `_camino_agua`/`_camino_flujo` (eje por donde corre), `_paralelo` (elementos
+cuyos trazos crecen juntos), `_foco` (punto fijo del zoom), `_grosor` (trazo default).
 """
 import argparse
 import json
@@ -50,6 +68,8 @@ import numpy as np
 
 W, H, FPS, SS = 1080, 1920, 30, 2
 NO_WINDOW = 0x08000000 if sys.platform == "win32" else 0
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "comun"))
+import tope_broll as TB  # noqa: E402  (27-10: la MARCA de pizarra → exenta del tope en split)
 
 
 # ───────────────────────── primitivos (unidades libres, y hacia abajo) ─────────────────────────
@@ -148,7 +168,66 @@ def escena_canilla_oreja():
     return {"canilla": canilla, "oreja": [afuera, adentro], "chorro": [chorro], "_camino_agua": chorro}
 
 
-ESCENAS = {"canilla_oreja": escena_canilla_oreja}
+def offset(p, d):
+    """el trazo `p` corrido `d` unidades a lo largo de su normal (izquierda del sentido de avance = d > 0)"""
+    t = np.gradient(p, axis=0); t = t / np.linalg.norm(t, axis=1, keepdims=True).clip(1e-9)
+    return p + d * np.c_[t[:, 1], -t[:, 0]]
+
+
+def escena_perfil_conducto():
+    """27-10 (H66-R1 ad2 v2, Leandro: «un cuerpo de perfil, y un conducto de sangre yendo al oído»). Busto de perfil
+    mirando a la IZQUIERDA (frente, nariz, labios, mentón, nuca, cuello y hombros en UN trazo que arranca abajo
+    adelante y termina abajo atrás; abierto abajo, como un busto) + OREJA grande (hélice, antihélice y trago; es la
+    protagonista) + CONDUCTO = dos paredes paralelas que suben del pecho por el cuello y terminan justo debajo del
+    lóbulo (se dibujan las DOS a la vez) + `_camino_flujo` (eje del conducto, abajo → oreja) por donde corre el flujo."""
+    perfil = unir(
+        bez((100, 400), (100, 372), (126, 356), (158, 345)),      # pecho → base del cuello
+        bez((158, 345), (166, 330), (166, 300), (160, 278)),      # cuello adelante
+        bez((160, 278), (140, 268), (115, 264), (98, 260)),       # garganta → debajo del mentón
+        bez((98, 260), (80, 257), (72, 249), (73, 237)),          # mentón
+        bez((73, 237), (74, 228), (80, 221), (78, 214)),          # surco del mentón
+        bez((78, 214), (71, 212), (67, 206), (71, 200)),          # labio de abajo
+        linea((71, 200), (76, 197), 4),                           # comisura
+        bez((76, 197), (69, 193), (65, 186), (69, 180)),          # labio de arriba
+        bez((69, 180), (72, 176), (76, 172), (74, 168)),          # surco → base de la nariz
+        bez((74, 168), (62, 168), (46, 165), (42, 156)),          # nariz por debajo → punta
+        bez((42, 156), (44, 146), (66, 124), (76, 110)),          # dorso de la nariz
+        bez((76, 110), (78, 104), (70, 100), (68, 92)),           # entrecejo → ceja
+        bez((68, 92), (66, 68), (76, 40), (95, 22)),              # frente
+        bez((95, 22), (120, 0), (180, -6), (220, 4)),             # coronilla
+        bez((220, 4), (275, 18), (305, 70), (304, 120)),          # atrás de la cabeza
+        bez((304, 120), (303, 170), (285, 205), (270, 230)),      # nuca
+        bez((270, 230), (262, 250), (262, 290), (268, 320)),      # cuello atrás
+        bez((268, 320), (285, 345), (340, 350), (375, 365)),      # trapecio → espalda
+        bez((375, 365), (395, 374), (405, 388), (406, 400)))      # hombro / espalda abajo
+    # oreja (mira a la izquierda, misma grilla que la de `canilla_oreja`): k = 5 → 65 × 100 unidades
+    k = 5.0
+    O = np.array([159.5, 78.0])
+    U = lambda x, y: O + k * np.array([x, y])
+    helice = unir(arco(U(12.5, 8.5), 6.5 * k, math.pi, 2 * math.pi),
+                  bez(U(19, 8.5), U(19, 14.5), U(13, 14.5), U(13, 18.5)),
+                  arco(U(9.5, 18.5), 3.5 * k, 0, math.pi))
+    antihelice = arco(U(12.5, 9.6), 3.4 * k, math.radians(200), math.radians(425))
+    trago = arco(U(6.6, 12.6), 1.9 * k, -math.pi / 2, math.pi / 2)
+    # conducto: eje del pecho (abajo) al lóbulo (arriba); ancho CONDUCTO_W; termina 8 u debajo del lóbulo
+    eje = unir(bez((194, 400), (194, 362), (213, 330), (211, 280)),      # sale VERTICAL: paredes al ras del busto
+               bez((211, 280), (208, 245), (207, 222), (207, 196)))
+    eje = np.stack([np.interp(np.linspace(0, largo(eje)[-1], 160), largo(eje), eje[:, i]) for i in (0, 1)], 1)
+    paredes = [offset(eje, CONDUCTO_W / 2), offset(eje, -CONDUCTO_W / 2)]
+    oreja = [helice, antihelice, trago]
+    return {"perfil": [perfil] + oreja, "silueta": [perfil], "oreja": oreja, "conducto": paredes,
+            "_camino_flujo": eje, "_paralelo": {"conducto"}, "_foco": eje[-1], "_grosor": 13.0}
+
+
+ESCENAS = {"canilla_oreja": escena_canilla_oreja, "perfil_conducto": escena_perfil_conducto}
+CONDUCTO_W = 34.0              # perfil_conducto: separación de las dos paredes (unidades de escena)
+FLUJO = {"flujo", "seco"}      # perfil_conducto: render propio (trazos que corren por el eje del conducto)
+FLUJO_PASO = 0.115             # separación entre trazos del flujo lleno (fracción del largo del conducto; ~40 px)
+FLUJO_LARGO = 0.035            # largo de cada trazo (fracción, sin las puntas redondas); grueso = FLUJO_GROSOR × grosor
+FLUJO_GROSOR = 1.25
+FLUJO_LLEGA = 0.60             # el frente del flujo llega a la oreja al 60 % de la ventana `flujo`
+SECO_PARAN = [0.55, 0.32, 0.12]         # `seco`: dónde QUEDAN los últimos trazos (no llegan: tramo SECO 0,55 → oreja)
+SECO_HUECOS = [1.8, 2.8]                # cada vez sale menos: hueco entre los últimos trazos × el del flujo lleno
 AGUA = {"chorro", "gotas"}
 GOTAS_R = [1.00, 0.80, 0.62]   # 3 gotas que se ACHICAN (cada vez llega menos); radio = R × grosor × GOTA_K px
 GOTA_K = 1.10                  # la gota más grande ≈ 20 px de radio con grosor 18 (largo con la punta ≈ 3,3 r)
@@ -171,35 +250,56 @@ def clamp01(x): return min(1.0, max(0.0, x))
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--out", required=True)
-    ap.add_argument("--dibujos", required=True)
-    ap.add_argument("--escena", default="canilla_oreja", choices=sorted(ESCENAS))
+    ap.add_argument("--dibujos", required="--solo-marca" not in sys.argv)
+    ap.add_argument("--solo-marca", action="store_true",
+                    help="sólo escribe la MARCA (<out>.json) de un mp4 YA renderizado por este script; no lo toca")
+    ap.add_argument("--escena", choices=sorted(ESCENAS),
+                    help="default: la escena que tiene los elementos de --dibujos (si no, canilla_oreja)")
     ap.add_argument("--zoom", default="")
     ap.add_argument("--dur", type=float, help="largo del clip (default: último dibujo + 0,5 s)")
     ap.add_argument("--hasta", type=float, help="fin del PLANO en la pieza para el split.json impreso (default: --dur)")
     ap.add_argument("--costura", type=int, default=960); ap.add_argument("--fundido", type=int, default=100)
     ap.add_argument("--franja-y", type=int, help="fila del clip donde arranca lo visible (default: la de split_aroll)")
-    ap.add_argument("--grosor", type=float, default=18, help="trazo en px de salida (el chorro ×3)")
+    ap.add_argument("--grosor", type=float, help="trazo en px de salida (el chorro ×3) · default: 18 (canilla_oreja), "
+                                                 "13 (perfil_conducto)")
     ap.add_argument("--encuadre", default="sigue", choices=("sigue", "fijo"),
                     help="sigue = encuadra lo ya dibujado y se abre al entrar algo nuevo · fijo = encuadre final siempre")
     ap.add_argument("--relleno", type=float, default=0.84, help="fracción de la franja visible que ocupa con el zoom máximo")
     ap.add_argument("--espejo", action="store_true", help="canilla a la derecha, oreja mirando a la derecha")
     ap.add_argument("--tinta", default="161616"); ap.add_argument("--agua", default="161616")
     ap.add_argument("--papel", default="F4F1EA")
+    ap.add_argument("--color-flujo", default="161616",
+                    help="perfil_conducto: color del FLUJO (default negro, regla de pizarra; rojo = E53935)")
     ap.add_argument("--tira"); ap.add_argument("--tira-t"); ap.add_argument("--cuadros")
     a = ap.parse_args()
+    try: sys.stdout.reconfigure(encoding="utf-8", errors="replace")   # «→» en la consola cp1252 rompía el print final
+    except Exception: pass
+    if a.solo_marca:
+        if not Path(a.out).is_file(): sys.exit(f"!! --solo-marca: no existe {a.out}")
+        s = TB.escribir_marca_pizarra(a.out, marcado_despues=True)
+        print(f"OK marca → {s} (el mp4 no se tocó)")
+        return 0
 
+    extra = {"canilla_oreja": {"gotas", "canilla+chorro"}, "perfil_conducto": FLUJO}
+    noms = [it.strip().rsplit("@", 2)[0] for it in a.dibujos.split(",")]
+    if a.escena is None:
+        a.escena = next((e for e, f in ESCENAS.items() if all(n in f() or n in extra.get(e, ()) for n in noms)),
+                        "canilla_oreja")
     esc = ESCENAS[a.escena]()
+    if a.grosor is None: a.grosor = esc.get("_grosor", 18.0)
     items = []
     for it in a.dibujos.split(","):
         nom, t0, t1 = it.strip().rsplit("@", 2); t0, t1 = float(t0), float(t1)
         if t1 <= t0: sys.exit(f"!! {nom}: t_termina ({t1}) <= t_empieza ({t0})")
         if nom == "canilla+chorro":
             m = t0 + 0.6 * (t1 - t0); items += [("canilla", t0, m), ("chorro", m, t1)]
-        elif nom in esc or nom == "gotas":
+        elif (nom in esc and not nom.startswith("_")) or nom in extra.get(a.escena, ()):
             items.append((nom, t0, t1))
         else:
-            sys.exit(f"!! elemento «{nom}» no existe en la escena {a.escena}: {sorted(k for k in esc if not k.startswith('_'))} + gotas + canilla+chorro")
+            sys.exit(f"!! elemento «{nom}» no existe en la escena {a.escena}: "
+                     f"{sorted(k for k in esc if not k.startswith('_'))} + {sorted(extra.get(a.escena, ()))}")
     ven = {n: (t0, t1) for n, t0, t1 in items}
+    if "seco" in ven and "flujo" not in ven: sys.exit("!! «seco» necesita «flujo» (el corte es del flujo que ya corre)")
     dur = a.dur or max(t1 for _, _, t1 in items) + 0.5
     zooms = []
     for z in filter(None, a.zoom.split(",")):
@@ -214,7 +314,8 @@ def main():
     # CAMARA_S s (ease) al encuadre del conjunto; nunca más de CAMARA_MAX × la escala final. `fijo` = encuadre final.
     sx = -1.0 if a.espejo else 1.0
     trz = {n: [p * [sx, 1] for p in v] for n, v in esc.items() if not n.startswith("_")}
-    camino = esc["_camino_agua"] * [sx, 1]
+    camino = esc.get("_camino_agua", esc.get("_camino_flujo")) * [sx, 1]
+    paralelo = esc.get("_paralelo", set())       # elementos cuyos trazos se dibujan A LA VEZ (las 2 paredes)
     F2 = a.fundido // 2
     fy = a.franja_y if a.franja_y is not None else max(0, (H - (a.costura + F2)) // 2)
     banda_h = a.costura - F2 - 40
@@ -222,7 +323,7 @@ def main():
 
     def caja(nombres):
         us = [p for n in nombres if n not in AGUA for p in trz.get(n, [])]
-        if "chorro" in nombres or "gotas" in nombres: us.append(camino)
+        if "chorro" in nombres or "gotas" in nombres or "flujo" in nombres or "seco" in nombres: us.append(camino)
         pp = np.concatenate(us); b0, b1 = pp.min(0), pp.max(0)
         s = a.relleno * min(W / (b1[0] - b0[0]), banda_h / (b1[1] - b0[1])) / zmax
         return s, (b0 + b1) / 2, b1 - b0
@@ -264,14 +365,71 @@ def main():
         q = zc + z * (q - zc)
         return q + [0, fy]
 
+    # punto fijo del zoom: cx/cy dado, o el `_foco` de la escena (perfil_conducto: la punta del conducto bajo la oreja),
+    # o el centro. Con cx/cy o foco se CORRE lo mínimo para que el dibujo agrandado no se salga de la franja
+    # (≥ ZOOM_AIRE px de cada borde; abajo, banda_h ya deja 40 px antes del fundido de la costura).
+    ZOOM_AIRE = 24
+    q_fin = np.concatenate([Co + s_fin * (p - C_fin) for n in ven if n in trz for p in trz[n]] +
+                           [Co + s_fin * (camino - C_fin)] * bool(set(ven) & (AGUA | FLUJO)))
+    b0f, b1f = q_fin.min(0), q_fin.max(0)
+    foco = esc.get("_foco")
+
+    def centro_zoom(z, c):
+        if c is None and foco is None: return Co
+        zc = np.array([c[0] * W, c[1] * banda_h]) if c is not None else Co + s_fin * (np.asarray(foco) * [sx, 1] - C_fin)
+        if z <= 1.0 + 1e-6: return zc
+        lim = np.array([W, banda_h], float)
+        lo = (z * b1f - lim + ZOOM_AIRE) / (z - 1)        # zc ≥ lo: el borde de abajo/derecha no se sale
+        hi = (z * b0f - ZOOM_AIRE) / (z - 1)              # zc ≤ hi: el borde de arriba/izquierda no se sale
+        return np.where(lo <= hi, np.clip(zc, lo, hi), (lo + hi) / 2)
+
+    centros = {i: centro_zoom(f, cc) for i, (_, f, cc) in enumerate(zooms)}
+
     def zoom_en(t):
-        z, c = 1.0, None
-        for tz, f, cc in zooms:
-            if t >= tz - 1e-6: z, c = f, cc
-        zc = Co if c is None else np.array([c[0] * W, c[1] * banda_h])
+        z, c, i_z = 1.0, None, None
+        for i, (tz, f, cc) in enumerate(zooms):
+            if t >= tz - 1e-6: z, c, i_z = f, cc, i
+        zc = Co if i_z is None else centros[i_z]
         return z, zc
 
-    tinta, agua, papel = hexrgb(a.tinta), hexrgb(a.agua), hexrgb(a.papel)
+    tinta, agua, papel, col_flujo = hexrgb(a.tinta), hexrgb(a.agua), hexrgb(a.papel), hexrgb(a.color_flujo)
+
+    # FLUJO (perfil_conducto): trazos cortos que suben por el eje del conducto. `flujo`: salen de abajo cada
+    # FLUJO_PASO a velocidad v0 (el 1.º llega a la oreja al FLUJO_LLEGA de la ventana) y entran en la oreja.
+    # `seco`: desde su t0 ya no sale el chorro parejo: los que estaban adentro SIGUEN y llegan (el tramo de arriba se
+    # vacía), y salen unos pocos más, cada vez más espaciados (SECO_HUECOS) y más lentos, que frenan (ease-out) y
+    # QUEDAN quietos en SECO_PARAN, achicándose a punto: el último tramo antes de la oreja queda SECO.
+    trazos_flujo = []                 # (t_sale, None) = parejo · (t_sale, s_para) = de los últimos
+    if "flujo" in ven:
+        f0, f1 = ven["flujo"]
+        v0 = 1.0 / (FLUJO_LLEGA * (f1 - f0)); paso_t = FLUJO_PASO / v0
+        corte = ven["seco"][0] if "seco" in ven else dur + 1.0
+        e = f0
+        while e < corte - 1e-9 and e <= dur:
+            trazos_flujo.append((e, None)); e += paso_t
+        if "seco" in ven:
+            huecos = [0.0] + [h * paso_t for h in SECO_HUECOS]
+            for s_para, hu in zip(SECO_PARAN, huecos):
+                e += hu
+                if e >= ven["seco"][1] - 0.15: break
+                trazos_flujo.append((e, s_para))
+
+    def flujo_en(t):
+        """[(s_frente, largo)] de cada trazo visible en t (fracciones del eje)"""
+        out = []
+        if "flujo" not in ven: return out
+        s1 = ven["seco"][1] if "seco" in ven else None
+        for e, s_para in trazos_flujo:
+            if t < e: continue
+            if s_para is None:
+                fr, lg = v0 * (t - e), FLUJO_LARGO
+                if fr - lg >= 1.0: continue
+            else:
+                u = clamp01((t - e) / (s1 - e))
+                fr = s_para * (1 - (1 - u) ** 3)
+                lg = FLUJO_LARGO * (0.45 + 0.55 * (1 - u) ** 2)    # frena → se achica a un punto
+            out.append((fr, lg))
+        return out
     # papel: color + grano FIJO (semilla) + viñeta suave — estático, no titila
     rng = np.random.RandomState(7)
     grano = cv2.GaussianBlur(rng.normal(0, 3.0, (H, W)).astype(np.float32), (0, 0), 0.8)
@@ -285,11 +443,16 @@ def main():
 
     def cuadro(t):
         z, zc = zoom_en(t)
-        mt = np.zeros((H * SS, W * SS), np.uint8); ma = np.zeros_like(mt)
+        mt = np.zeros((H * SS, W * SS), np.uint8); ma = np.zeros_like(mt); mf = np.zeros_like(mt)
         g = a.grosor * z
         for n, t0, t1 in items:
-            if n in AGUA or t < t0: continue
+            if n in AGUA or n in FLUJO or t < t0: continue
             p = ease((t - t0) / (t1 - t0))
+            if n in paralelo:                        # todos los trazos del elemento crecen juntos (las 2 paredes)
+                for s in trz[n]:
+                    sub = s if p >= 1 else tramo(s, 0, p)
+                    if sub is not None and len(sub) > 1: poli(mt, xf(sub, z, zc, t), g)
+                continue
             ls = [largo(s)[-1] for s in trz[n]]; tot = sum(ls); hecho = p * tot
             for s, L in zip(trz[n], ls):
                 if hecho <= 0: break
@@ -323,8 +486,14 @@ def main():
             else:
                 sub = tramo(cont, 0, ease(pr))
                 if sub is not None and len(sub) > 1: poli(ma, xf(sub, z, zc, t), g * 0.6)
+        for fr, lg in flujo_en(t):                   # flujo: cada trazo = el tramo [frente − largo, frente] del eje
+            a0, a1 = max(0.0, fr - lg), min(1.0, fr)
+            if a1 - a0 < 0.004: continue
+            sub = tramo(camino, a0, a1)
+            if sub is not None and len(sub) > 1: poli(mf, xf(sub, z, zc, t), g * FLUJO_GROSOR)
         out = base.copy()
-        for m, col in ((mt, tinta), (ma, agua)):
+        for m, col in ((mt, tinta), (ma, agua), (mf, col_flujo)):
+            if m is mf and not mf.any(): continue    # sin flujo: el cuadro queda idéntico al de antes
             mm = cv2.resize(m, (W, H), interpolation=cv2.INTER_AREA).astype(np.float32)[..., None] / 255.0
             out = out * (1 - mm) + col[None, None, :] * mm
         return out.clip(0, 255).astype(np.uint8)
@@ -339,10 +508,27 @@ def main():
         ff.stdin.write(cuadro(f / FPS).tobytes())
     ff.stdin.close(); rc = ff.wait()
     if rc: sys.exit(f"!! ffmpeg salió {rc}")
+    # 27-10 (Leandro): la MARCA sale SOLA en cada render (pisa la vieja: bytes/sha1 del mp4 nuevo) → exenta del tope en split
+    marca = TB.escribir_marca_pizarra(outp, escena=a.escena, dibujos=a.dibujos, zoom=a.zoom, dur=round(dur, 3), cuadros=nf,
+                                      costura=a.costura, fundido=a.fundido, franja_y=fy)
     vis = (fy, fy + a.costura - F2)
     print(f"OK {outp} · {nf} cuadros {W}x{H} {FPS} fps · {dur:.2f}s · escena {a.escena}{' (espejo)' if a.espejo else ''}")
+    print(f"   marca → {marca.name} (en split: exenta del tope 2,2 s, Leandro 27-10)")
     for n, t0, t1 in items: print(f"   {n:8s} {t0:5.2f} → {t1:5.2f}")
-    for tz, f, c in zooms: print(f"   zoom seco ×{f:.2f} desde {tz:.2f}" + (f" centro {c}" if c else ""))
+    for i, (tz, f, c) in enumerate(zooms):
+        zc_ = centros[i]; bb0, bb1 = zc_ + f * (b0f - zc_), zc_ + f * (b1f - zc_)
+        print(f"   zoom seco ×{f:.2f} desde {tz:.2f}" + (f" centro {c}" if c else "") +
+              (f" · punto fijo ({zc_[0]:.0f}, {zc_[1]:.0f}) px de la franja" if (c or foco is not None) else "") +
+              f" · dibujo con zoom: x {bb0[0]:.0f}-{bb1[0]:.0f}, y {bb0[1]:.0f}-{bb1[1]:.0f} (franja 0-{banda_h}, "
+              f"fundido de la costura desde {a.costura - F2})")
+    print(f"   dibujo sin zoom: x {b0f[0]:.0f}-{b1f[0]:.0f}, y {b0f[1]:.0f}-{b1f[1]:.0f} (aire arriba {b0f[1]:.0f} · "
+          f"abajo {banda_h - b1f[1]:.0f} hasta {banda_h})")
+    if "flujo" in ven:
+        quedan = [sp for _, sp in trazos_flujo if sp is not None]
+        print(f"   flujo: {sum(sp is None for _, sp in trazos_flujo)} trazos parejos (llegan a la oreja en "
+              f"{ven['flujo'][0] + FLUJO_LLEGA * (ven['flujo'][1] - ven['flujo'][0]):.2f}s) · color #{a.color_flujo.lstrip('#')}" +
+              (f" · seco: {len(quedan)} últimos quedan en {', '.join(f'{x:.0%}' for x in quedan)} del conducto "
+               f"(tramo SECO {max(quedan, default=0):.0%} → oreja)" if "seco" in ven else ""))
     print(f"   franja visible del clip: filas {vis[0]}-{vis[1]} (costura {a.costura}, fundido {a.fundido}) · dibujo "
           f"{s_fin * wh_fin[0]:.0f}×{s_fin * wh_fin[1]:.0f} px sin zoom · {len(gotas_s) if 'gotas' in ven else 0} gotas · "
           f"encuadre {a.encuadre}: " + " → ".join(f"{t0:.2f}s ×{s / s_fin:.2f}" for t0, s, _ in estados))

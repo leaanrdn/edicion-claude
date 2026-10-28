@@ -13,6 +13,10 @@ Hace en UN comando los 3 pasos que se hacían a mano (19-10, H39/H40; IMPREVISTO
   3) la salida queda con los MISMOS cuadros que la base (insert_recuadro ya no alarga: 19-10).
 JSON (`<proyecto>/adN/edit/_insert_oido.json`): imagen (ruta absoluta, relativa a Downloads/ o a EdicionClaude/), desde, hasta,
 ancho_pct (38), y ("auto" = pegado; o un N fijo), borde (false). Las claves extra (zoom, version, fecha, mp4) se ignoran/actualizan.
+27-10 22:xx (H66 ad5: el editor sacó a mano un PNG de un clip del banco y el gate `broll_reuso_founder` no vio el clip):
+"imagen" puede ser un CLIP (.mp4/.mov…) + "t_clip" (s, default 0): saca ese cuadro a `edit/_insert_oido_cuadro.png` y lo usa;
+el json queda con la ruta del clip → el índice de entregados lo cuenta como usado. PNG hecho a mano → poner "origen": <clip>
+en el json (o `scripts/banco/registrar_broll.py … --cuadro`); si la imagen vive en el proyecto y no hay "origen", AVISA.
 Nunca escribe sobre `--video`; `--out` debe ser otro archivo. El `hook_mas_cuerpo.py` lo llama solo sobre el completo.
 Exit: 0 ok · 2 falta json/imagen/base · 1 ffmpeg falló.
 """
@@ -36,6 +40,7 @@ except Exception:  # noqa: BLE001
         return {}
 
 PY = "C:/Program Files/Python312/python.exe"   # el del PATH no siempre tiene PIL/cv2 (IMPREVISTOS 19-10)
+VIDEO_EXT = (".mp4", ".mov", ".webm", ".mkv", ".m4v")
 LADO = 820
 FPS = 30
 
@@ -88,6 +93,20 @@ def pegar(proy, ad, base, out, json_path=None, seco=False, fade=None):
     if base.resolve() == out.resolve():
         print("!! --out no puede ser el mismo archivo que --video (lo entregado no se pisa)")
         return 2
+    if img.suffix.lower() in VIDEO_EXT:   # 27-10 22:xx: imagen = CLIP → se saca el cuadro acá (el json conserva el clip)
+        cuadro = jp.with_name("_insert_oido_cuadro.png")
+        t = float(cfg.get("t_clip", 0) or 0)
+        print(f"{ad}: imagen = clip {img.name} → cuadro t={t:.2f} s → {cuadro.name}")
+        if not seco:
+            r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{t}", "-i", str(img), "-frames:v", "1", str(cuadro)],
+                               capture_output=True, text=True, **kwargs_sin_ventana())
+            if r.returncode or not cuadro.exists():
+                print(r.stderr[-1500:])
+                return 1
+        img = cuadro
+    elif not cfg.get("origen") and "/founder/" in img.as_posix().lower():
+        print(f"   ~ AVISO {ad}: la imagen {img.name} vive en el proyecto y el json no dice de qué clip salió: si es un cuadro de un "
+              f"b-roll, poné \"imagen\": <clip> + \"t_clip\" (o \"origen\": <clip>) — si no, broll_reuso_founder no lo cuenta")
     desde, hasta = float(cfg["desde"]), float(cfg["hasta"])
     ancho = cfg.get("ancho_pct", 38)
     # (HF 22-10) default nuevo: "auto" = pegado a la cabeza (abajo del cuello/sub o arriba del pelo, el lado con más aire). "y": N = fijo (viejo).

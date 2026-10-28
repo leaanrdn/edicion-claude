@@ -393,6 +393,8 @@ Leandro 07-10: «UN CLIP B-ROLL NO DEBE DURAR MÁS DE 3 SEGS EN PANTALLA. REGLA 
 
 ⛔⛔ (24-10, Leandro, §15e H62) Un b-roll de 2,4 s ENTRA en la tolerancia de 2,6 s (1 solo por video, nunca más de 2,6 s, sin cruzar un punto); no es rojo ni se pide excusa más que anotarlo en el informe. El tope sigue en 2,2 s (persona caminando 2,0 s) para todos los demás. (Leandro 24-10: «(e) b-roll de 2,4 s dentro de la tolerancia de 2,6 s una vez por video») (Leandro 24-10: «§15 H62: sí — (e) b-roll de 2,4 s dentro de la tolerancia de 2,6 s una vez por video (documentarlo)»)
 
+⛔ (27-10, Leandro, H66-R1 ad2) EXCEPCIÓN: la PIZARRA ANIMADA hecha con `scripts/componer/pizarra_placa.py` en PANTALLA DIVIDIDA (Gonza en cuadro todo el tiempo) NO tiene el tope de 2,2 s: es un dibujo que cambia cada 1-1,5 s (trazo nuevo, flujo, zoom), no un clip quieto; puede durar todo el hook. Sólo esa: todo OTRO b-roll en split sigue con el tope de 2,2 s, y la pizarra a PANTALLA COMPLETA también. El gate `broll_vs_reglas` la reconoce por la marca que deja `pizarra_placa.py`, nunca por el nombre del archivo. (Leandro 27-10: «(AskUserQuestion H66 ad2, pizarra de 7 s en pantalla dividida) «Eximir la pizarra (Recomendado)»»)
+
 ## Plan de b-roll del COORDINADOR (FOUNDER con cutaways; Leandro 07-10, mejora 1 aprobada)
 
 Medido 07-10 (R4-ÁNGULOS «single»): ~90 min por pieza cuando el agente `editor` elegía los b-rolls (buscar, leer descripciones, re-chequear reglas, rehacer); los bordes salieron en plena voz (A1 9 · A3 10 · A4 7, `tramos_minipausa`). Desde ahora **el plan lo arma Opus ANTES de lanzar al agente** y el agente no elige clips: aplica, arma y verifica; si un gate rechaza un clip, cambia ESE y lo dice en su informe.

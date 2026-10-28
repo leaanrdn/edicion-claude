@@ -13,6 +13,13 @@ De vez en cuando; nunca dos veces de la misma manera en la tanda.
 24-10: escribe `edit/_desenfoque.json` ({"tramos", "sigma", "oscuro", "rampa"}): los gates `texto_vs_cara_final` y `capa_vs_persona` NO cuentan como
 «texto sobre la cara» las muestras dentro de esos tramos (la cara está desenfocada; el texto eventual va al CENTRO encima) y escriben «NO APLICA».
 Sólo si el av_nosubs actual está de verdad desenfocado ahí (`scripts/verificar/desenfoque_ventanas.py`); no se acumula entre corridas.
+
+27-10 (H67-R1 ad3, «oscurecido como de noche»): SÓLO OSCURECER = `--sigma 0` (ya andaba: sin blur, sólo brillo; la cara
+se sigue leyendo → `_desenfoque.json` lo anota con sigma 0 y `desenfoque_ventanas` NO lo cuenta como cara ilegible: el
+texto sobre la cara sigue en rojo). RAMPA DE SALIDA `--salida N` (cuadros, default 0 = suelta SECO en T1 como siempre,
+salida idéntica): en los últimos N cuadros antes de T1 vuelve lineal a la luz normal; T1 ya sale normal. `--rampa` y
+`--salida` son CUADROS (30 fps: 5,0 s = 150). Ej. 100 % → 30 % de 0 a 5,0 s, quieto hasta 6,90 y vuelve 6,90 → 7,30:
+    desenfoque_tramo.py <edit/> --tramo 0 7.30 --sigma 0 --oscuro 0.30 --rampa 150 --salida 12
 """
 import argparse
 import json
@@ -43,7 +50,11 @@ def main():
     ap.add_argument("--sigma", type=float, default=7)
     ap.add_argument("--oscuro", type=float, default=0.66)
     ap.add_argument("--rampa", type=int, default=4)
+    ap.add_argument("--salida", type=int, default=0,
+                    help="27-10: cuadros de rampa de VUELTA antes de T1 (0 = suelta seco, como siempre)")
     a = ap.parse_args()
+    if a.salida < 0 or a.rampa < 1:
+        sys.exit("ERROR: --rampa >= 1 y --salida >= 0 (cuadros)")
     edit = Path(a.edit).resolve()
     av, pre = edit / "av_nosubs.mp4", edit / "av_nosubs_predesenfoque.mp4"
     if (edit / "av_nosubs_sin_zoom.mp4").exists() and not pre.exists():
@@ -54,7 +65,10 @@ def main():
     w, h, fps = info(pre)
     ven = [(round(t0 * fps), round(t1 * fps)) for t0, t1 in a.tramo]
     for (f0, f1), (t0, t1) in zip(ven, a.tramo):
-        print(f"DESENFOQUE cuadros {f0}-{f1 - 1} ({t0:.2f}-{t1:.2f} s) sigma {a.sigma} oscuro x{a.oscuro} rampa {a.rampa}")
+        print(f"{'OSCURECIDO (sin blur)' if a.sigma <= 0.3 else 'DESENFOQUE'} cuadros {f0}-{f1 - 1} ({t0:.2f}-{t1:.2f} s) "
+              f"sigma {a.sigma} oscuro x{a.oscuro} rampa {a.rampa}" + (f" salida {a.salida}" if a.salida else ""))
+        if a.salida and a.rampa + a.salida > f1 - f0:
+            print(f"  ⚠ rampa {a.rampa} + salida {a.salida} > {f1 - f0} cuadros del tramo: nunca llega a x{a.oscuro}")
     tmp = av.with_suffix(".tmp_desenfoque.mp4")
     dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", str(pre), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
     enc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", f"{fps}", "-i", "-",
@@ -69,6 +83,8 @@ def main():
         for f0, f1 in ven:
             if f0 <= n < f1:
                 k = min(1.0, (n - f0 + 1) / a.rampa)
+                if a.salida:            # 27-10: vuelve lineal en los últimos `salida` cuadros (T1 ya sale normal)
+                    k = min(k, (f1 - n) / (a.salida + 1))
                 s = a.sigma * k
                 y = cv2.GaussianBlur(x, (0, 0), s) if s > 0.3 else x
                 x = np.clip(y.astype(np.float32) * (1 - (1 - a.oscuro) * k), 0, 255).astype(np.uint8)
@@ -85,8 +101,12 @@ def main():
     # placa (cara ilegible) como «texto sobre la cara». Cada corrida parte de la copia previa (no apila): el json es EXACTAMENTE el
     # conjunto de esta corrida. Si después un rebuild pisa av_nosubs, el json queda colgado y los gates lo ignoran (miden el video).
     js = edit / "_desenfoque.json"
-    js.write_text(json.dumps({"tramos": [[t0, t1] for t0, t1 in a.tramo], "sigma": a.sigma, "oscuro": a.oscuro, "rampa": a.rampa},
-                             ensure_ascii=False, indent=1), encoding="utf-8")
+    d = {"tramos": [[t0, t1] for t0, t1 in a.tramo], "sigma": a.sigma, "oscuro": a.oscuro, "rampa": a.rampa}
+    if a.salida:
+        d["salida"] = a.salida
+    if a.sigma <= 0.3:           # 27-10: sólo oscurece → la cara se LEE; desenfoque_ventanas no lo cuenta como cara ilegible
+        d["solo_oscurece"] = True
+    js.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
     print("OK ->", av, "· anotado", js.name)
 
 

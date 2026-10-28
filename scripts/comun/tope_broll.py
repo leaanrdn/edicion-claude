@@ -8,9 +8,17 @@ Los topes más estrictos siguen: ~2,5 s sobre a-roll (`broll_vs_reglas.py` B3), 
 ⛔ CLIP DE PERSONA CAMINANDO → máx. 2,0 s (Leandro 08-10, R70-ad1 0:15 `Man_walking_toward_camera_smiling`, 4 s:
 «muy monótono, no pasa mucho»). Se detecta por el NOMBRE del clip («walk», «camin») o por la DESCRIPCIÓN del índice del
 banco («camina…»); vale para todo tipo de video (a-roll, VO, slideshow). Si el tramo pide más, otro clip.
+
+⛔ EXCEPCIÓN (Leandro 27-10, H66-R1 ad2; reglas/BROLL.md § Tope de 3 s por clip): la PIZARRA ANIMADA de
+`scripts/componer/pizarra_placa.py` en PANTALLA DIVIDIDA no tiene tope (dibujo que cambia cada 1-1,5 s, Gonza en cuadro
+todo el tiempo) y no es b-roll para las cuentas. Se reconoce por la MARCA que deja el script — sidecar `<mp4>.json` con
+`"origen": "pizarra_placa"` + `bytes`/`sha1` del mp4 (si el mp4 cambió, la marca no vale) —, NUNCA por el nombre. Sólo en
+split: a pantalla completa sigue con tope, y todo OTRO b-roll en split también → `exento_tope(formato, mp4)`.
 """
+import hashlib
 import json
 import re
+import time
 from pathlib import Path
 
 TOPE_BROLL_S = 2.2          # Leandro 10-10: promedio ~1,9 s, tope 2,2 s (pisa 3,0)
@@ -92,3 +100,56 @@ def es_captura_fondo(nombre):
     """12-10 (FOUNDER H25): `fondo_captura*.mp4` = la CAPTURA de una reseña (PNG) a pantalla completa con el resaltado,
     generada por `captura_resaltada.py`; es el fondo de todo el hook, NO un clip de b-roll → fuera del tope."""
     return Path(str(nombre or "").replace("\\", "/")).name.lower().startswith("fondo_captura")
+
+
+# ── 27-10 (Leandro, H66-R1 ad2): PIZARRA ANIMADA en SPLIT = exenta del tope (ver el docstring) ─────────────────────────────
+ORIGEN_PIZARRA = "pizarra_placa"
+EXENTO_PIZARRA = "exento: pizarra animada en split (Leandro 27-10)"
+
+
+def marca_path(mp4):
+    """sidecar de la marca: `<clip>.mp4.json` al lado del mp4."""
+    return Path(str(mp4) + ".json")
+
+
+def _sha1(p):
+    h = hashlib.sha1()
+    with open(p, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def escribir_marca_pizarra(mp4, **datos):
+    """La escribe `pizarra_placa.py` después de CADA render (y `--solo-marca` para un mp4 ya hecho, sin tocarlo).
+    `datos` = escena, dibujos, zoom, costura… (informativos). → ruta del sidecar."""
+    mp4 = Path(mp4)
+    d = {"origen": ORIGEN_PIZARRA, "bytes": mp4.stat().st_size, "sha1": _sha1(mp4),
+         "fecha": time.strftime("%Y-%m-%d %H:%M:%S"), **datos,
+         "regla": "en SPLIT exenta del tope 2,2 s y de las cuentas de b-roll (Leandro 27-10, reglas/BROLL.md § Tope de 3 s por "
+                  "clip); a pantalla completa NO"}
+    s = marca_path(mp4)
+    s.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+    return s
+
+
+def marca_pizarra(mp4):
+    """dict de la marca si `mp4` salió de `pizarra_placa.py` y la marca es de ESTE archivo (bytes + sha1); si no, None."""
+    try:
+        mp4 = Path(mp4)
+        d = json.loads(marca_path(mp4).read_text(encoding="utf-8"))
+        if d.get("origen") != ORIGEN_PIZARRA or int(d.get("bytes", -1)) != mp4.stat().st_size:
+            return None
+        if d.get("sha1") != _sha1(mp4):
+            return None
+        return d
+    except (OSError, ValueError, TypeError, AttributeError):
+        return None
+
+
+def exento_tope(formato, mp4):
+    """motivo (str) si el plano queda FUERA del tope y de las cuentas de b-roll: SÓLO la pizarra animada marcada en `split`.
+    Si no, None (a pantalla completa / insert / pip / verde, o sin marca válida → sigue con tope)."""
+    if formato != "split" or not mp4:
+        return None
+    return EXENTO_PIZARRA if marca_pizarra(mp4) else None

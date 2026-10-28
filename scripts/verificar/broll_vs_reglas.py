@@ -20,6 +20,10 @@ Por b-roll:
   --solo-duracion (07-10, Leandro; tope 2,2 s desde el 10-10): GATE NO DECLARABLE «ningún b-roll > 2,2 s en pantalla» sobre TODO b-roll (full, cutaway, split,
   fondo/esquina de pantalla verde; endcard afuera) — `scripts/comun/tope_broll.py`; lo corre `cierre_pieza.py`.
 Los b-roll de formato `pip`/`split`/`insert` se miden igual y se marcan en su formato. VO/slideshow: «fuera».
+EXENTA (27-10, Leandro, H66-R1 ad2): la PIZARRA ANIMADA de `pizarra_placa.py` en un plano `split` (marca = sidecar
+`<mp4>.json` «origen: pizarra_placa» con bytes/sha1 del mp4, `tope_broll.exento_tope`): fuera del tope 2,2 s, de B3/B6 y de
+las cuentas (n.º de b-roll, promedio, cortos, tolerancia de estirado); se informa «~ … exento: pizarra animada en split
+(Leandro 27-10)». A pantalla completa, o sin marca válida, sigue con tope.
 """
 import json
 import sys
@@ -27,7 +31,9 @@ from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")   # (11-10) «→» rompía en la consola cp1252 sin PYTHONUTF8
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "cerebro"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "comun"))
 import linea_tiempo as LT  # noqa: E402
+import tope_broll as TB  # noqa: E402
 
 DL = Path.home() / "Downloads"
 TOL_ENTRA_ANT, TOL_ENTRA_POST, TOL_FINAL = 0.05, 0.15, 0.15
@@ -41,6 +47,33 @@ def _dlx(n, estricto=False):
         sys.path.append(str(_c))
     import tanda_nombre as _TN
     return _TN.dl_o(n, estricto)
+
+
+def _rutas_clip(r, nombre):
+    """rutas candidatas del clip de un plano (split_modos/linea_tiempo dan sólo el NOMBRE): las de `edit/split.json` con ese
+    nombre (relativas a la pieza, como `split_aroll.src`); si no figura ahí, <pieza>/broll · <pieza> · <pieza>/edit."""
+    sj = LT._j(r / "edit" / "split.json") or {}
+    rs = []
+    for x in sj.get("planos", []) if isinstance(sj, dict) else []:
+        c = Path(str(x.get("clip", "")))
+        if c.name == nombre:
+            q = c if c.is_absolute() else r / c
+            if q not in rs:
+                rs.append(q)
+    return rs or [q for q in (r / "broll" / nombre, r / nombre, r / "edit" / nombre) if q.exists()]
+
+
+def marcar_exentos(r, bs):
+    """27-10 (Leandro): pone `exento` (motivo) en los planos `split` cuyo clip es una PIZARRA ANIMADA marcada por
+    `pizarra_placa.py` (`tope_broll.exento_tope`). Si el nombre resuelve a varias rutas, TODAS deben estar marcadas."""
+    for b in bs:
+        if b.get("formato") != "split":
+            continue
+        rs = _rutas_clip(r, b.get("clip", ""))
+        mot = [TB.exento_tope(b["formato"], q) for q in rs]
+        if rs and all(mot):
+            b["exento"] = mot[0]
+    return bs
 
 
 def oraciones(w):
@@ -63,7 +96,7 @@ def _palabra_borde(w, b):
 
 def medir(T, p):
     w = LT.palabras(T, p)
-    bs = LT.broll_entregado(T, p)
+    bs = marcar_exentos(LT.raiz(T, p), LT.broll_entregado(T, p))
     ors = oraciones(w)
     lect = LT._j(_dlx(T, True) / p / "edit" / "_lectura.json") or {}
     lor = lect.get("oraciones", [])
@@ -92,10 +125,13 @@ def medir(T, p):
             if pw:
                 rojos.append(f"B2 {nom_} a mitad de «{pw['text']}» ({ms} ms)")
         d = t1 - t0
-        if d > 2.6:
+        ex = b.get("exento")          # 27-10: pizarra animada en split → sin tope (B3) ni B6 (puede durar todo el hook)
+        if ex:
+            avisos.append(ex)
+        if d > 2.6 and not ex:
             rojos.append(f"B3 dura {d:.2f} s")
         # (11-10) B6 «nunca cruza un punto» (reglas/BROLL.md): un fin de oración ADENTRO del b-roll. AVISO hasta probarlo.
-        for a0_, a1_ in ors[:-1]:
+        for a0_, a1_ in ors[:-1] if not ex else []:
             fin_ = (w[a1_]["e"] + w[a1_ + 1]["s"]) / 2
             if t0 + 0.05 < fin_ < t1 - 0.05:
                 avisos.append(f"B6 cruza el punto tras «{w[a1_]['text']}»")
@@ -120,7 +156,7 @@ def medir(T, p):
                 rojos.append("B4 FINAL en remate con cara")
         res.append({"n": k, "t0": t0, "t1": t1, "dur": round(d, 2), "formato": b["formato"], "clip": b["clip"],
                     "oracion": oi, "texto": " ".join(x["text"] for x in w[o0:min(o1, o0 + 7) + 1]), "pos": pos,
-                    "rojos": rojos, "avisos": avisos})
+                    "rojos": rojos, "avisos": avisos, **({"exento": ex} if ex else {})})
     return res
 
 
@@ -140,24 +176,29 @@ def broll_pantalla(T, p):
         n = src.split("(")[0].count(" + ") + 1      # varios clips en un tramo: «clipA + clipB (nota)»
         res.append({"t0": round(a, 3), "t1": round(b, 3), "clip": Path(src.split(" + ")[0]).name, "n": n,
                     "fuente": "_broll_extra", "formato": {"fondo": "verde", "esquina": "verde-esq", "cutaway": "full"}.get(x.get("tipo"), "full")})
-    return sorted(res, key=lambda x: (x["t0"], x["t1"]))
+    # 27-10: la pizarra animada en split queda en la lista (bordes, sonido) pero con `exento` → fuera del tope y de las cuentas
+    return sorted(marcar_exentos(LT.raiz(T, p), res), key=lambda x: (x["t0"], x["t1"]))
 
 
 def solo_duracion(args, js=False):
-    """GATE NO DECLARABLE (Leandro 07-10): ningún b-roll > 3,0 s en pantalla (endcard afuera). exit 1 si hay alguno."""
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "comun"))
-    import tope_broll as TB  # noqa: E402
+    """GATE NO DECLARABLE (Leandro 07-10): ningún b-roll > 2,2 s en pantalla (endcard afuera). exit 1 si hay alguno.
+    27-10: la pizarra animada marcada en `split` queda EXENTA (no cuenta, no gasta la tolerancia de estirado) y se informa."""
     T, piezas = args[0], args[1:]
     _dlx(T, True)                                  # 16-10: sin carpeta de tanda NO pasa en verde (corta rc 1)
     if not piezas:
         piezas = sorted(d.name for d in (_dlx(T, True)).glob("ad*") if (d / "edit" / "timeline.json").exists())
-    malos, n_tot, salida = 0, 0, {}
+    malos, n_tot, n_ex, salida = 0, 0, 0, {}
     for p in piezas:
         try:
             bs = broll_pantalla(T, p)
         except LT.NoAplica as e:
             print(f"{p}: fuera ({e})")
             continue
+        exs = [b for b in bs if b.get("exento")]
+        bs = [b for b in bs if not b.get("exento")]
+        for b in exs:
+            print(f"  ~ {p} {b['t0']:.2f}-{b['t1']:.2f} dura {b['t1'] - b['t0']:.2f} s · {b['exento']} ({b['formato']} · {b['clip'][:40]})")
+        n_ex += len(exs)
         n_tot += len(bs)
         # tramo de `_broll_extra` con N clips: se mide el largo medio por clip (los cortes internos no están anotados)
         # 20-10 (Leandro): UN b-roll por video puede estirarse hasta 2,6 s si no hay otra (tope_broll.evaluar_estirado); el resto sigue en 2,2 s
@@ -170,10 +211,11 @@ def solo_duracion(args, js=False):
         salida[p] = viol
         for b in viol:
             print(f"  !! {p} {b['t0']:.2f}-{b['t1']:.2f} dura {b['t1'] - b['t0']:.2f} s > {TB.tope_para(b['clip'])} ({b['formato']} · {b['clip'][:40]}) → agregar 2.º clip")
-        print(f"{p}: {len(bs)} b-roll · {len(viol)} > {TB.TOPE_BROLL_S} s")
+        print(f"{p}: {len(bs)} b-roll · {len(viol)} > {TB.TOPE_BROLL_S} s" + (f" · {len(exs)} exento(s): pizarra animada en split" if exs else ""))
     if js:
         print(json.dumps(salida, ensure_ascii=False))
-    print(f"b-roll_3s: {n_tot} b-roll · {malos} violan el tope de {TB.TOPE_BROLL_S} s / {TB.TOPE_CAMINANDO_S} s persona caminando (NO declarable)")
+    print(f"b-roll_3s: {n_tot} b-roll · {malos} violan el tope de {TB.TOPE_BROLL_S} s / {TB.TOPE_CAMINANDO_S} s persona caminando (NO declarable)"
+          + (f" · {n_ex} exento(s): pizarra animada en split (Leandro 27-10)" if n_ex else ""))
     return 1 if malos else 0
 
 
@@ -201,20 +243,25 @@ def main():
     if js:
         print(json.dumps({"pieza": todo, "fuera": fuera}, ensure_ascii=False, indent=1))
         return 1 if any(x["rojos"] for v in todo.values() for x in v) else 0
-    tot = {"INICIO": 0, "DELAY": 0, "FINAL": 0, "MEDIO": 0, "n": 0, "mitad": 0, "gt25": 0, "rojo": 0}
-    for p, v in todo.items():
+    tot = {"INICIO": 0, "DELAY": 0, "FINAL": 0, "MEDIO": 0, "n": 0, "mitad": 0, "gt25": 0, "rojo": 0, "ex": 0}
+    for p, todos_ in todo.items():
         c = {"INICIO": 0, "DELAY": 0, "FINAL": 0, "MEDIO": 0}
         print(f"== {T}/{p}")
-        for x in v:
-            c[x["pos"]] += 1
+        for x in todos_:
             marca = ("ROJO " + "; ".join(x["rojos"])) if x["rojos"] else ""
             av = (" aviso " + "; ".join(x["avisos"])) if x["avisos"] else ""
             print(f" {x['t0']:6.2f}-{x['t1']:6.2f} {x['dur']:4.1f}s {x['formato']:6} {x['pos']:6} o{x['oracion']:<2} «{x['texto'][:34]}» {marca}{av}")
-        mitad = sum(1 for x in v for r in x["rojos"] if r.startswith("B2"))
+        mitad = sum(1 for x in todos_ for r in x["rojos"] if r.startswith("B2"))
+        rj = sum(1 for x in todos_ if x["rojos"])
+        # 27-10: la pizarra animada en split NO es b-roll para las cuentas (n.º, posiciones, >2,5, promedio, cortos)
+        v = [x for x in todos_ if not x.get("exento")]
+        nex = len(todos_) - len(v)
+        for x in v:
+            c[x["pos"]] += 1
         gt = sum(1 for x in v if x["dur"] > 2.5)
-        rj = sum(1 for x in v if x["rojos"])
         print(f"   {len(v)} b-roll · INICIO {c['INICIO']} DELAY {c['DELAY']} FINAL {c['FINAL']} MEDIO {c['MEDIO']} · "
-              f"bordes a mitad de palabra {mitad} · >2,5 s {gt} · con rojo {rj}")
+              f"bordes a mitad de palabra {mitad} · >2,5 s {gt} · con rojo {rj}"
+              + (f" · {nex} exento(s): pizarra animada en split" if nex else ""))
         # (11-10, Leandro 10-10) promedio ~1,9 s · cortos (< 1,5 s) sólo en enumeraciones o clips sin narrativa — AVISO
         if v:
             prom = sum(x["dur"] for x in v) / len(v)
@@ -228,11 +275,12 @@ def main():
         tot["mitad"] += mitad
         tot["gt25"] += gt
         tot["rojo"] += rj
+        tot["ex"] += nex
     for f in fuera:
         print(f)
     print(f"== TANDA {T}: {len(todo)} piezas · {tot['n']} b-roll · INICIO {tot['INICIO']} DELAY {tot['DELAY']} "
           f"FINAL {tot['FINAL']} MEDIO {tot['MEDIO']} · a mitad de palabra {tot['mitad']} · >2,5 s {tot['gt25']} · "
-          f"con rojo {tot['rojo']}")
+          f"con rojo {tot['rojo']}" + (f" · {tot['ex']} exento(s): pizarra animada en split (Leandro 27-10)" if tot["ex"] else ""))
     return 1 if tot["rojo"] else 0
 
 

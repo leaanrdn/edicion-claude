@@ -7,6 +7,8 @@ Pasos: hook = adN/edit/final_sinmusica.mp4 (voz FV4, sin música) + cuerpo (sin 
   (se recortan los silencios de las dos puntas); voz de cada tramo a -14 LUFS; whoosh de apertura (Fast Whoosh 10 @0,05 s,
   vol 0,75: la apertura jamás se quita y final_sinmusica lo perdió); música de _edicion.json[adN].music a -32 LUFS,
   de 0 a fin, fade-out 1,2 s. Salida FINAL CLAUDE/<carpeta proyecto>-adN-completo.mp4. Imprime LUFS de voz/música/mezcla.
+27-10: imprime `!! B-ROLL REPETIDO <clip>` si el completo repite un b-roll entre el hook y el cuerpo (json de edición de las
+  dos piezas, clave de `broll_reuso_founder.py`); la pieza del cuerpo sale de la ruta/nombre del mp4 o de `--cuerpo-pieza <proy>/adN`.
 """
 import argparse
 import json
@@ -27,6 +29,7 @@ FADE_HOOK = 0.2         # --musica-cuerpo: fundido de salida del hook / de entra
 SIN_INSERT = False      # 19-10: --sin-insert = no re-pegar adN/edit/_insert_oido.json sobre el completo
 IGNORAR_SINMUSICA_VIEJO = False   # 24-10 (B3): --ignorar-sinmusica-viejo
 RELLENO_CRUDO = False   # 12-10 Leandro: costura sin relleno de crudo (ver armar); --relleno-crudo lo vuelve a prender
+CUERPO_PIEZA = None     # 27-10: --cuerpo-pieza <proyecto>/adN (chequeo de B-ROLL REPETIDO hook + cuerpo)
 
 
 def run(cmd):
@@ -425,6 +428,81 @@ def frenar_si_sinmusica_viejo(proy, ad, hook):
                  f"   (si de verdad querés el viejo: --ignorar-sinmusica-viejo)")
 
 
+def pieza_del_cuerpo(cuerpo, dada=None):
+    """-> (carpeta del proyecto, 'adN') de la pieza que hizo el mp4 del cuerpo, o None. `dada` = «<proyecto>/adN» o «<ruta>/adN»
+    (`--cuerpo-pieza`). Si no: el adN de la ruta (`<proy>/adN/edit/…mp4`) o el nombre del entregado de FINAL CLAUDE
+    (`<proy>-adN[…].mp4` → Downloads/FOUNDER/<proy>, Downloads/<proy> o tanda_nombre)."""
+    pz_re = re.compile(r"^adh?\d+$", re.I)
+    if dada:
+        p = Path(dada)
+        p = p if p.is_absolute() else DL / p
+        return (p.parent, p.name.lower()) if pz_re.match(p.name) and p.is_dir() else None
+    c = Path(cuerpo).resolve()
+    for par in c.parents:
+        if pz_re.match(par.name) and (par / "edit").is_dir():
+            return par.parent, par.name.lower()
+    m = re.match(r"^(.+?)-(adh?\d+)(?:[-_ .].*)?$", c.stem, re.I)
+    if not m:
+        return None
+    nom, pz = m.group(1), m.group(2).lower()
+    cands = [DL / "FOUNDER" / nom, DL / nom]
+    try:
+        sys.path.insert(0, str(RAIZ / "scripts" / "comun"))
+        import tanda_nombre as _TN
+        cands.append(Path(_TN.dl_dir(nom)))
+    except Exception:  # noqa: BLE001
+        pass
+    for d in cands:
+        if (d / pz / "edit").is_dir():
+            return d, pz
+    return None
+
+
+def broll_repetido(proy, ad, cuerpo, cuerpo_pieza=None):
+    """27-10 (Leandro, reglas/BROLL.md: jamás el mismo b-roll dos veces en un video): ¿el COMPLETO (hook + cuerpo) repite un
+    clip? Clips = los de los json de edición (compose/split/job/storyboard) de la pieza del hook y de la del cuerpo, con el
+    índice y la clave de `broll_reuso_founder.py` (`reunir_entregados()` + `stem()`: una copia o el mismo stock por ID = el
+    mismo clip; pizarra/placas/endcard/a-roll no cuentan). Imprime `!! B-ROLL REPETIDO <clip>` por cada uno.
+    -> lista de stems repetidos, o None si no se pudo ubicar la pieza del cuerpo."""
+    sys.path.insert(0, str(RAIZ / "scripts" / "banco"))
+    import broll_reuso_founder as BRF
+    pc = pieza_del_cuerpo(cuerpo, cuerpo_pieza)
+    if not pc:
+        print(f"  ⚠ {ad}: no ubiqué la pieza (adN) del cuerpo {Path(cuerpo).name} → el chequeo de B-ROLL REPETIDO no corrió "
+              f"(pasá --cuerpo-pieza <proyecto>/adN)")
+        return None
+    uso = BRF.reunir_entregados()
+
+    def clips(pdir, pz):
+        pr, out = BRF.proy_rel(pdir), {}
+        for st, v in uso.items():
+            for (p_, z, f, r) in v:
+                if p_ == pr and z == pz and f in BRF.JSONS_ED:
+                    out.setdefault(st, set()).add(r)
+        if not out:      # pieza fuera del índice (carpeta que reunir_entregados no recorre): los mismos json, leídos directo
+            for fn in BRF.JSONS_ED:
+                j = Path(pdir) / pz / "edit" / fn
+                if j.is_file():
+                    refs = []
+                    try:
+                        BRF.refs_json(json.loads(j.read_text(encoding="utf8")), refs)
+                    except Exception:  # noqa: BLE001
+                        continue
+                    for r in refs:
+                        if BRF.es_broll(r):
+                            out.setdefault(BRF.stem(r), set()).add(r)
+        return out
+
+    ch, cc = clips(proy, ad.lower()), clips(pc[0], pc[1])
+    rep = sorted(set(ch) & set(cc))
+    for st in rep:
+        print(f"  !! B-ROLL REPETIDO {st}  (hook {ad}: {sorted(ch[st])[0]} · cuerpo {pc[0].name} {pc[1]}: "
+              f"{sorted(cc[st])[0]}) — el completo muestra el mismo clip dos veces; NO entregar (cambiar el del hook)")
+    if not rep:
+        print(f"  b-roll del completo {ad}: hook {len(ch)} + cuerpo {len(cc)} ({pc[0].name} {pc[1]}) clips, ninguno repetido · OK")
+    return rep
+
+
 def armar(proy, ad, cuerpo, out_dir, forzar_luz=False, musica_cuerpo=None):
     hook = proy / ad / "edit" / "final_sinmusica.mp4"
     if not hook.exists():
@@ -693,6 +771,11 @@ def armar(proy, ad, cuerpo, out_dir, forzar_luz=False, musica_cuerpo=None):
         print(f"  (no pude anotar la música en _musica.json: {ex})")
     if PIP_AUSENTE and "pip compuesto" in opcion:
         print(f"  !! PIP AUSENTE en la costura de {ad}-completo: alfa del pip {PIP_AUSENTE} (hook→cola); NO entregar")
+    # 27-10 (Leandro): el completo no repite un b-roll entre hook y cuerpo
+    try:
+        broll_repetido(proy, ad, cuerpo, CUERPO_PIEZA)
+    except Exception as ex:  # noqa: BLE001
+        print(f"  ⚠ chequeo de B-ROLL REPETIDO no corrió ({type(ex).__name__}: {ex})")
     # 10-10 (H22 ad6 «corte bug»): scene-detect alrededor de la costura (hook_fin ±1,5 s): dos cortes a < 0,3 s = micro-plano
     try:
         sys.path.insert(0, str(RAIZ / "scripts" / "verificar"))
@@ -734,8 +817,11 @@ def main():
     ap.add_argument("--sin-insert", action="store_true", help="19-10: NO re-pegar el insert del oído (_insert_oido.json) sobre el completo")
     # 23-10 (H61): hook editado SIN música (music "" en job y _edicion) → la pista de punta a punta se da acá (relativa a MUSIC/)
     ap.add_argument("--musica", default=None)
+    # 27-10: pieza del cuerpo para el chequeo de B-ROLL REPETIDO cuando no sale de la ruta/nombre del mp4 (`<proyecto>/adN`)
+    ap.add_argument("--cuerpo-pieza", default=None)
     a = ap.parse_args()
-    global SIN_INSERT, MUSICA_DADA
+    global SIN_INSERT, MUSICA_DADA, CUERPO_PIEZA
+    CUERPO_PIEZA = a.cuerpo_pieza
     global IGNORAR_SINMUSICA_VIEJO
     SIN_INSERT = a.sin_insert
     IGNORAR_SINMUSICA_VIEJO = a.ignorar_sinmusica_viejo

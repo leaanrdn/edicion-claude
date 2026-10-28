@@ -455,3 +455,4 @@
 - (27-10) (PISADO 20:5x por la de abajo: sin acceso a Flow) 27-10 (SÓLO H66-H69): HOOKS FOUNDER → b-roll IA NUEVO en Flow, real → stock nuevo; NADA del banco ni ya entregado → reglas/BROLL.md
 - (27-10) 27-10 20:5x FOUNDER desde H66 (sin acceso a Flow): HOOKS = cada b-roll UNA sola vez en la vida (banco NUNCA usado o stock nuevo) · CUERPO+CTA PUEDEN repetir CUALQUIER b-roll usado antes en otras renovadas (hooks o cuerpos) · JAMÁS un b-roll repetido en un mismo video (cuerpo ≠ clips de sus hooks) → reglas/BROLL.md
 - (27-10) 27-10: LETTERBOX = barras BLANCAS + cita de arriba en letra NEGRA (pisa las barras negras) → reglas/FOUNDER-GRABACION-REAL.md
+- (27-10) 27-10: PIZARRA animada (pizarra_placa) en SPLIT = exenta del tope 2,2 s (sólo esa; el resto del b-roll en split sigue con tope) → reglas/BROLL.md

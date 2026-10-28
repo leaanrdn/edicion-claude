@@ -24,6 +24,12 @@ Quién es HOOK H66-H69: `es_hook_sin_banco()` — proyecto FOUNDER cuyo nombre t
 § hooks_sin_banco; un proyecto se pisa con `_edicion.json` → "regla_broll_hook": "sin_banco" | "vieja". H65 y anteriores
 y H70 en adelante: regla vieja, salida idéntica. Índice de todo Downloads con caché por mtime
 (`analisis/_cache/broll_entregados.json`). `BRF_RAIZ=<carpeta>` cambia la raíz (sólo para `test_hooks_sin_banco.py`).
+27-10 22:xx (HERRAMIENTA, H66 ad4/ad5: 6 clips que salían en el video y `--donde` daba 0) — el índice de entregados lee
+TAMBIÉN: `adN/edit/_insert_oido.json` (imagen = clip, o "origen"), `adN/edit/_post_fx.json` («imagen=X.mp4» en los pasos),
+`<proy>/_edicion.json` (post_fx / insert_recuadro por pieza; `_default` = pieza «?») y en los `_BROLL-USADOS*.md` las rutas
+SIN extensión (`_stock/…/pexels_123`, `frasco/real/x`). Copia local (blur, crop, espejo, PNG sacado de un clip) = se registra
+su ORIGEN con `scripts/banco/registrar_broll.py` (fila en `_BROLL-USADOS.md`); el gate de un hook avisa «COPIA SIN ORIGEN»
+si una copia local no figura en ningún ledger del proyecto. Caché versionada (`CACHE_VER`): un cambio de parser re-lee todo.
 """
 import json
 import os
@@ -223,13 +229,20 @@ def usados_por_otros(proy_arg, pieza=None):
 # ═══════════════ 27-10 (Leandro) HOOKS FOUNDER H66-H69: sin banco y sin nada ya entregado (ver docstring) ═══════════════
 CACHE = (Path(__file__).resolve().parents[2] / "analisis" / "_cache" / "broll_entregados.json"
          if not os.environ.get("BRF_RAIZ") else DL / "_cache_broll_entregados.json")
-JSONS_ED = ("compose.json", "split.json", "job.json", "storyboard.json")
+CACHE_VER = 2   # 27-10 22:xx: sube si cambia CÓMO se parsea una fuente (la caché por mtime no se entera sola)
+# 27-10 22:xx: + `_insert_oido.json` (imagen = clip / "origen") y `_post_fx.json` (pasos «imagen=X.mp4»): antes no se leían
+JSONS_PIEZA = ("compose.json", "split.json", "job.json", "storyboard.json", "_insert_oido.json", "_post_fx.json")
+JSONS_ED = JSONS_PIEZA + ("_edicion.json",)   # fuentes «del video» (hook_mas_cuerpo.broll_repetido filtra por estos nombres)
 RE_PIEZA_LED = re.compile(r"^\s*(?:\|\s*|[-*]\s+)(adh?\d+)\s*[:|]", re.I)
 RE_CLIP_MD = re.compile(r"(?:[A-Za-z]:[\\/])?[^|`\n()\[\]<>\"]*?\.(?:mp4|mov|webm|mkv|m4v)\b", re.I)
+RE_EMBEBIDO = re.compile(r"(?:imagen|video|clip|src|origen)\s*=\s*([^,;=]+?\.(?:mp4|mov|webm|mkv|m4v))\b", re.I)
 NO_BROLL_RUTA = ("/edit/", "_compose/", "_anim/", "comments/", "cuerpo+ctanoche", "endcard", "final claude/", "-crudos/",
                  "/_preview/", "_split_aroll")
 NO_BROLL_NOMBRE = re.compile(r"pizarra|checklist|cifra|placa|endcard|card_comentario|negro_ondas|^final($|[_ -])|"
-                             r"^av_nosubs|^video_concat|^spine|^\d{1,3}$|^toma_?\d+$", re.I)
+                             r"^av_nosubs|^video_concat|^spine|^\d{1,3}$|^toma_?\d+$|^_insert_oido|^_pre_post|"
+                             # 27-10 (H67-R1 ad2/ad4): placas generadas por `onda_placa.py` (<x>-onda-oN) y
+                             # `contador_placa.py` (<x>-contador-kN): no son clips del banco ni copias (siguen con tope)
+                             r"(^|[-_ ])onda-o\d+$|(^|[-_ ])contador-k\d+$", re.I)
 NO_ENTRAR = {"banco clips mentra labs", "edicionclaude", "final claude", "node_modules", ".git", "__pycache__", "segs",
              "transcripts", "fonts", "pip", "_preview", "$recycle.bin"}
 
@@ -340,13 +353,66 @@ def refs_md(texto):
             r = re.sub(r"^[\s\-–—·,;:>*|]+", "", r).replace("first_pitido/", "first pitido/")
             if r:
                 out.append((pz, r))
+        for r in refs_sin_ext(RE_CLIP_MD.sub(" ", cuerpo)):   # 27-10 22:xx: «_stock/h66-ad4-farmacia/pexels_7754395» (sin .mp4)
+            out.append((pz, r))
+    return out
+
+
+def refs_sin_ext(texto):
+    """27-10 22:xx (H66 ad4/ad5): rutas del banco o de `_stock/` escritas SIN extensión en un ledger (el coordinador anotó
+    `frasco/real/x` y `_stock/…/pexels_123`; RE_CLIP_MD exige «.mp4» y las salteaba). Token = desde la 1.ª carpeta del banco
+    (o `_stock`) hasta el nombre; se le suma «.mp4» para que `es_broll`/`stem` lo traten como clip (la clave es el nombre).
+    No mira el disco: una tanda cerrada borra los medios y el ledger tiene que seguir valiendo."""
+    out = []
+    for tok in re.split(r"[\s|`,;()\[\]<>\"]+", texto):
+        if not tok or tok.endswith(("/", "\\")):
+            continue
+        segs = [s for s in tok.replace("\\", "/").split("/") if s]
+        i = next((j for j, s in enumerate(segs) if s.lower() in CARPETAS or s.lower() == "_stock"), None)
+        if i is None or i == len(segs) - 1:
+            continue
+        nm = segs[-1].rstrip(".:")
+        if len(nm) < 4 or nm.lower() in CARPETAS or re.search(r"\.\w{2,4}$", nm):
+            continue
+        out.append("/".join(segs[i:-1] + [nm]).replace("first_pitido/", "first pitido/") + ".mp4")
+    return out
+
+
+def refs_post_fx(txt):
+    """`adN/edit/_post_fx.json`: rutas sueltas + las metidas en el texto de los pasos («insert_recuadro … imagen=X.mp4»)."""
+    out = []
+    d = json.loads(txt)
+    refs_json(d, out)
+    pila = [d]
+    while pila:
+        o = pila.pop()
+        if isinstance(o, dict):
+            pila += list(o.values())
+        elif isinstance(o, list):
+            pila += o
+        elif isinstance(o, str) and not o.strip().lower().endswith(EXT):
+            out += [m.strip() for m in RE_EMBEBIDO.findall(o)]
+    return out
+
+
+def refs_edicion(txt):
+    """`<proy>/_edicion.json` → [(pieza|'?', ref)]: post_fx (insert_recuadro «imagen»), y cualquier clip por pieza; las claves
+    que no son una pieza (`_default`, …) → «?» (no cuentan contra el propio proyecto)."""
+    d = json.loads(txt)
+    out = []
+    for k, v in (d.items() if isinstance(d, dict) else []):
+        refs = []
+        refs_json(v, refs)
+        pz = k.lower() if PIEZA_RE.match(k) else "?"
+        out += [(pz, r) for r in refs]
     return out
 
 
 def _fuentes_entregados():
     """-> ([(pieza_dir, json)], [md]) de TODO Downloads: piezas `ad*`/`adh*` hasta 4 niveles, sin banco/repo/finales/
-    carpetas `_`/`.`/CRUDOS/bak/old (shadow, pruebas y respaldos no son entregados)."""
-    jsons, mds, pila = [], [], [(DL, 0)]
+    carpetas `_`/`.`/CRUDOS/bak/old (shadow, pruebas y respaldos no son entregados). 27-10 22:xx: el `_edicion.json` del
+    proyecto que tiene piezas entra como (carpeta_proyecto, _edicion.json)."""
+    jsons, mds, pila, eds = [], [], [(DL, 0)], set()
     while pila:
         d, prof = pila.pop()
         try:
@@ -363,10 +429,15 @@ def _fuentes_entregados():
                     or n.startswith("old"):
                 continue
             if PIEZA_RE.match(e.name):
-                for fn in JSONS_ED:
+                for fn in JSONS_PIEZA:
                     f = Path(e.path) / "edit" / fn
                     if f.is_file():
                         jsons.append((Path(e.path), f))
+                if d not in eds:
+                    eds.add(d)
+                    f = Path(d) / "_edicion.json"
+                    if f.is_file():
+                        jsons.append((Path(d), f))
             elif prof < 3:
                 pila.append((Path(e.path), prof + 1))
     return jsons, mds
@@ -386,6 +457,9 @@ def reunir_entregados():
         cache = json.loads(CACHE.read_text(encoding="utf8"))
     except Exception:
         cache = {}
+    if cache.get("_v") != CACHE_VER:   # 27-10 22:xx: parser nuevo → nada de lo cacheado vale (antes un md ya leído quedaba con [])
+        cache = {}
+    cache.pop("_v", None)
     nuevo, cambio = {}, False
 
     def leer(f, parse):
@@ -411,8 +485,14 @@ def reunir_entregados():
 
     uso = {}
     for pdir, f in jsons:
+        if f.name == "_edicion.json":   # 27-10 22:xx: del proyecto, por pieza (post_fx insert_recuadro «imagen»)
+            proy = proy_rel(pdir)
+            for pz, r in leer(f, refs_edicion):
+                if es_broll(r):
+                    uso.setdefault(stem(r), set()).add((proy, pz, f.name, r))
+            continue
         proy, pz = proy_rel(pdir.parent), pdir.name.lower()
-        for r in leer(f, pj):
+        for r in leer(f, refs_post_fx if f.name == "_post_fx.json" else pj):
             if es_broll(r):
                 uso.setdefault(stem(r), set()).add((proy, pz, f.name, r))
     for md in mds:
@@ -423,7 +503,7 @@ def reunir_entregados():
     if cambio or len(nuevo) != len(cache):
         try:
             CACHE.parent.mkdir(parents=True, exist_ok=True)
-            CACHE.write_text(json.dumps(nuevo, ensure_ascii=False), encoding="utf8")
+            CACHE.write_text(json.dumps({"_v": CACHE_VER, **nuevo}, ensure_ascii=False), encoding="utf8")
         except OSError:
             pass
     return uso
@@ -442,6 +522,27 @@ def prohibidos_hook(proy_arg, pieza=None):
     return modo, motivo, usados   # modo (truthy) = "sin_banco" | "banco_nunca_usado"
 
 
+def copias_sin_origen(propios, proy_dir, ledger_txt):
+    """27-10 22:xx (H66 ad4 `ad4/broll/h66-ad4-c1-blur.mp4`, ad5 `ad5/broll/f1.mp4`): b-roll que vive DENTRO del proyecto (no
+    banco, no `_stock/`, no stock por ID) y cuyo nombre no figura en ningún `_BROLL-USADOS*.md` del proyecto = copia de la que
+    el gate no conoce el clip de origen. -> {nombre}."""
+    raiz = proy_dir.resolve().as_posix().lower() + "/"
+    out = set()
+    for st, refs in propios.items():
+        rs = [r.replace("\\", "/") for r in refs]
+        # el clip ya se conoce por su ruta del banco / `_stock/` (p. ej. el nombre suelto de `_post_fx.json` «imagen=X.mp4»)
+        if st.startswith("stock:") or any(es_del_banco(s) or "/_stock/" in s.lower() or s.lower().startswith("_stock/")
+                                          for s in rs):
+            continue
+        for s in rs:
+            absr = (Path(s) if Path(s).is_absolute() else proy_dir / s).as_posix().lower()
+            nm = s.rsplit("/", 1)[-1]
+            if (absr.startswith(raiz) or not Path(s).is_absolute()) and nm.lower() not in ledger_txt:   # con extensión («f1» solo
+                # aparecería en «fondo F1»): registrar_broll.py anota la copia con su nombre entero
+                out.add(nm)
+    return out
+
+
 def main_hook(proy_dir, solo, motivo, modo="sin_banco"):
     """Gate de la regla H66-H69 sobre las piezas de un proyecto de HOOK: rc 1 si hay algo ya entregado, o banco en modo
     "sin_banco" (en "banco_nunca_usado" el banco vale si el clip tiene 0 usos fuera de esta pieza)."""
@@ -454,9 +555,14 @@ def main_hook(proy_dir, solo, motivo, modo="sin_banco"):
         piezas = [solo]
     rc = 0
     print(f"(regla {motivo})")
+    led = " ".join(m.read_text(encoding="utf8", errors="ignore") for m in proy_dir.glob("_BROLL-USADOS*.md")).lower()
     for pz in piezas:
         propios = {st: {r for (pr, p, _, r) in v if pr == proy and p == pz} for st, v in uso.items()
                    if any(pr == proy and p == pz for (pr, p, _, _) in v)}
+        for c in sorted(copias_sin_origen(propios, proy_dir, led)):   # 27-10 22:xx: aviso, no rojo (FLOW nuevo también es local)
+            print(f"   ~ AVISO {pz}: COPIA SIN ORIGEN «{c}» (blur/crop/espejo/PNG de un clip: el gate no sabe de qué clip salió) "
+                  f"→ `python scripts/banco/registrar_broll.py {proy_dir.name} {pz} <clip de origen> --copia <ruta>` "
+                  f"(FLOW/clip nuevo: `--nuevo <ruta>`)")
         rojas, nb = [], 0
         for st in sorted(propios):
             bancos = [es_del_banco(r) for r in propios[st] if es_del_banco(r)]

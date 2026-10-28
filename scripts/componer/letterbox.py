@@ -3,14 +3,18 @@
 
     python scripts/componer/letterbox.py <edit/> [--tramo T0 T1] [--ventana-y 430] [--ventana-alto 1100] [--crop-y N]
         [--difuminado 130] --cita "TEXTO" --fuente <ttf> [--cita-renglones auto|1|2|3] [--cita-pct 75]
-        [--zoom T0 T1 F [seco|mantener]] ... [--ancla-y 0.70]
+        [--zoom T0 T1 F [seco|mantener]] ... [--ancla-y 0.70] [--barras blancas|negras]
 
 El cuadro YA COMPUESTO de `edit/av_nosubs.mp4` (a-roll + b-roll puestos) se recorta/encuadra en una VENTANA 1080×<alto> al centro
 (`--ventana-y` = su borde de arriba en el video 1080x1920; `--crop-y` = de qué y del cuadro original sale la ventana, default 330:
-cabeza con aire arriba; a escala 1,0, nunca se achica a la persona → `aroll_escala`), barras NEGRAS arriba y abajo y el borde de la
-ventana DIFUMINADO a negro (`--difuminado` px, rampa^1,5). La CITA queda FIJA en la barra de ARRIBA durante todo el tramo (centro del
-hueco y=0↔ventana; el renglón más largo al `--cita-pct` % del ancho; sombreado nube; contraste blanco/negro medido y pintado en la
-salida). `--cita-renglones auto` elige 1-3 renglones para que el bloque entre en 60 % de la barra.
+cabeza con aire arriba; a escala 1,0, nunca se achica a la persona → `aroll_escala`), BARRAS arriba y abajo y el borde de la
+ventana DIFUMINADO al color de la barra (`--difuminado` px, rampa^1,5). La CITA queda FIJA en la barra de ARRIBA durante todo el tramo
+(centro del hueco y=0↔ventana; el renglón más largo al `--cita-pct` % del ancho). `--cita-renglones auto` elige 1-3 renglones para que
+el bloque entre en 60 % de la barra.
+BARRAS (27-10, Leandro, reglas/FOUNDER-GRABACION-REAL.md § Formato LETTERBOX — PISA el «bordes negros» del 23-10): default
+`--barras blancas` = barras BLANCAS + cita en letra NEGRA #1A1A1A, sin caja ni nube (contraste 17,4:1). `--barras negras` = lo de
+antes, cuadro a cuadro: barras negras + cita blanca con sombreado nube (21:1). `_letterbox.json` guarda `barras` (lo leen
+`sub_apilado.py` y `leyenda_legal.py` para poner en negro el texto que cae sobre una barra blanca).
 ZOOM DENTRO DE LA VENTANA (`--zoom`, repetible): progresivo (ease coseno 1,00→F, vuelve SECO al final salvo `mantener`) o `seco`;
 ancla = `--ancla-y` (fracción de la altura de la ventana, default 0,70: la cabeza crece hacia arriba) → las barras y la cita NO se
 agrandan. Por eso el zoom del letterbox va AQUÍ y NO en `zoom_tramos.py` (que agrandaría el cuadro entero).
@@ -42,8 +46,12 @@ def sonda(v):
     return float(a) / float(b)
 
 
-def cita_capa(texto, fuente, pct, barra_h, renglones):
-    """Devuelve RGBA con la cita (sombra nube) y la altura de tinta. Renglones: 'auto' o N."""
+TINTA_NEGRA = (26, 26, 26, 255)   # #1A1A1A (paleta Mentra: negro = letra)
+
+
+def cita_capa(texto, fuente, pct, barra_h, renglones, negra=False):
+    """Devuelve RGBA con la cita y la altura de tinta. Renglones: 'auto' o N. `negra` = letra #1A1A1A sin nube (barra
+    blanca); si no, letra blanca con sombreado nube (barra negra, lo de antes)."""
     objetivo = W * pct / 100.0
     pal = texto.split()
 
@@ -100,11 +108,15 @@ def cita_capa(texto, fuente, pct, barra_h, renglones):
         bb = f.getbbox(x, anchor="ls")
         y_base = pad + i * inter + int(tam * 0.8)
         xx = (ancho - f.getlength(x)) / 2
-        ds.text((xx, y_base + 3), x, font=f, fill=(0, 0, 0, 230), anchor="ls", stroke_width=3, stroke_fill=(0, 0, 0, 230))
-        db.text((xx, y_base), x, font=f, fill=(255, 255, 255, 255), anchor="ls")
+        if not negra:
+            ds.text((xx, y_base + 3), x, font=f, fill=(0, 0, 0, 230), anchor="ls", stroke_width=3, stroke_fill=(0, 0, 0, 230))
+        db.text((xx, y_base), x, font=f, fill=TINTA_NEGRA if negra else (255, 255, 255, 255), anchor="ls")
         centros.append(y_base + (bb[1] + bb[3]) / 2)
-    nube = sh.filter(ImageFilter.GaussianBlur(max(3, tam // 14)))
-    out = Image.alpha_composite(nube, base)
+    if negra:
+        out = base
+    else:
+        nube = sh.filter(ImageFilter.GaussianBlur(max(3, tam // 14)))
+        out = Image.alpha_composite(nube, base)
     # centro de la tinta (entre el tope del primer renglón y la base del último)
     tope = min(c for c in centros) - tam * 0.35
     fondo = max(c for c in centros) + tam * 0.35
@@ -153,7 +165,11 @@ def main():
     ap.add_argument("--cita-pct", type=float, default=75.0)
     ap.add_argument("--zoom", nargs="+", action="append", metavar="T0 T1 F [seco|mantener]")
     ap.add_argument("--ancla-y", type=float, default=0.70)
+    ap.add_argument("--barras", choices=("blancas", "negras"), default="blancas",
+                    help="blancas (default, 27-10) = barras blancas + cita negra #1A1A1A sin caja · negras = lo de antes")
     a = ap.parse_args()
+    blancas = a.barras == "blancas"
+    fondo = 255.0 if blancas else 0.0
     edit = Path(a.edit).resolve()
     av, pre = edit / "av_nosubs.mp4", edit / "av_nosubs_preletterbox.mp4"
     if (edit / "av_nosubs_sin_zoom.mp4").exists() and not pre.exists():
@@ -183,7 +199,7 @@ def main():
     n_tot = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
     t0, t1 = (a.tramo if a.tramo else (0.0, 1e9))
     # cita
-    capa, cen_tinta, tam, lineas = cita_capa(a.cita, a.fuente, a.cita_pct, WY, a.cita_renglones)
+    capa, cen_tinta, tam, lineas = cita_capa(a.cita, a.fuente, a.cita_pct, WY, a.cita_renglones, negra=blancas)
     cx = (W - capa.shape[1]) // 2
     cy = int(round(WY / 2.0 - cen_tinta))  # centro de la tinta = centro del hueco 0 <-> ventana
     # degradé de la ventana
@@ -206,8 +222,13 @@ def main():
             s = escala_en(t, zooms)
             M = np.float32([[s, 0, W / 2 - s * W / 2], [0, s, ay - s * (a.crop_y + ay)]])
             win = cv2.warpAffine(fr, M, (W, WH), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-            out = np.zeros((H, W, 3), np.uint8)
-            out[WY:WY + WH] = (win.astype(np.float32) * grad[:, :, None]).astype(np.uint8)
+            if blancas:      # barra blanca y el borde de la ventana difuminado a BLANCO
+                out = np.full((H, W, 3), 255, np.uint8)
+                g3 = grad[:, :, None]
+                out[WY:WY + WH] = (win.astype(np.float32) * g3 + fondo * (1 - g3)).astype(np.uint8)
+            else:            # lo de antes, cuadro a cuadro
+                out = np.zeros((H, W, 3), np.uint8)
+                out[WY:WY + WH] = (win.astype(np.float32) * grad[:, :, None]).astype(np.uint8)
             pegar(out, capa, cx, cy)
         else:
             out = fr
@@ -221,9 +242,12 @@ def main():
     info = {"av_mtime_ns": av.stat().st_mtime_ns,"tramo": [t0, min(t1, i / fps)], "ventana_y": WY, "ventana_alto": WH, "crop_y": a.crop_y, "difuminado": G,
             "barra_arriba": [0, WY], "barra_abajo": [WY + WH, H], "centro_barra_abajo": (WY + WH + H) / 2,
             "cita": a.cita, "cita_lineas": lineas, "cita_px": tam, "cita_y_centro": WY / 2, "cita_ancho_pct": round(100 * max(
-                ImageFont.truetype(a.fuente, tam).getlength(x) for x in lineas) / W, 1), "zooms": zooms, "contraste": "21:1 (blanco/negro)"}
+                ImageFont.truetype(a.fuente, tam).getlength(x) for x in lineas) / W, 1), "zooms": zooms,
+            "barras": a.barras, "cita_color": "#1A1A1A" if blancas else "#FFFFFF",
+            "contraste": "17,4:1 (#1A1A1A/blanco)" if blancas else "21:1 (blanco/negro)"}
     (edit / "_letterbox.json").write_text(json.dumps(info, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"OK -> {av} · {i} cuadros · cita {tam}px {len(lineas)} renglón(es) al {info['cita_ancho_pct']} % · centro barra abajo y={info['centro_barra_abajo']}")
+    print(f"OK -> {av} · {i} cuadros · barras {a.barras} · cita {tam}px {info['cita_color']} {len(lineas)} renglón(es) al "
+          f"{info['cita_ancho_pct']} % · centro barra abajo y={info['centro_barra_abajo']}")
 
 
 if __name__ == "__main__":

@@ -17,6 +17,11 @@ spec.json:
    "bloques":[{"t0":3.97,"t1":6.52,"filas":[{"rol":"A","texto":"te entiendo.","t":3.97}, …], "y_top":null,"bottom":null,"min_top":null}]}
 Escribe <video_out dir>/_sub_apilado.json con las cajas (x0,y0,x1,y1 de la tinta) de cada renglón y avisa si un bloque queda con el tope
 por encima de `min_top` (tapa mentón/cuello). Nunca más de 4 renglones por bloque.
+BARRAS BLANCAS (27-10, Leandro, reglas/FOUNDER-GRABACION-REAL.md § Formato LETTERBOX: «todo texto que caiga SOBRE una barra blanca va en
+negro»): `--barras auto` (default) lee `_letterbox.json` (junto a <video_in> o en la carpeta de arriba): si dice `"barras": "blancas"`,
+el renglón cuyo centro de tinta cae sobre ≥ 50 % de blanco (la barra o la mitad de afuera del difuminado) va en letra NEGRA #1A1A1A,
+sin nube; el resto sigue con su color de rol. Sin json o con barras negras = lo de antes. `--barras blancas` lo fuerza (geometría del
+json o 430/1100/130) · `--barras negras` = lo de antes siempre, cuadro a cuadro.
 """
 import argparse
 import json
@@ -47,7 +52,10 @@ NUBE_REF = ((0.150, 0.105, 0.74), (0.027, 0.040, 0.45))
 NUBE_DX, NUBE_DY, NUBE_MARGEN_FS = 0.047, 0.046, 0.65
 
 
-def capa_nube(texto, rol, escala):
+NEGRA = (26, 26, 26)   # #1A1A1A: letra sobre barra blanca (paleta Mentra: negro = letra)
+
+
+def capa_nube(texto, rol, escala, negra=False):
     ruta, tam, col, dx, mayus = ROLES[rol]
     fs = max(8, round(tam * escala))
     f = ImageFont.truetype(str(ruta), fs)
@@ -56,7 +64,9 @@ def capa_nube(texto, rol, escala):
     m = round(fs * NUBE_MARGEN_FS)
     w, h = bb[2] - bb[0], bb[3] - bb[1]
     im = Image.new("RGBA", (w + 2 * m, h + 2 * m), (0, 0, 0, 0))
-    ImageDraw.Draw(im).text((m - bb[0], m - bb[1]), txt, font=f, fill=col + (255,), anchor="ls")
+    ImageDraw.Draw(im).text((m - bb[0], m - bb[1]), txt, font=f, fill=(NEGRA if negra else col) + (255,), anchor="ls")
+    if negra:                                            # sobre barra blanca: letra negra sola, sin nube
+        return np.asarray(im, np.float32), m, w, h, dx
     al = np.asarray(im.split()[3], np.float32) / 255.0
     dist = distance_transform_edt(al < 0.5)
     sh = np.zeros_like(al)
@@ -70,8 +80,27 @@ def capa_nube(texto, rol, escala):
     return out, m, w, h, dx
 
 
-def planear(spec, escala):
-    """-> bloques con filas ya colocadas: cada fila trae capa, x, y (esquina de la capa) y caja de tinta."""
+def peso_barra(y, geo):
+    """fracción de BARRA (0 = video, 1 = barra) del fondo en la fila y del letterbox (ventana_y, ventana_alto, difuminado)"""
+    wy, wh, g = geo
+    if y < wy or y >= wy + wh: return 1.0
+    d = min(y - wy, wy + wh - y)
+    return 1.0 - min(1.0, d / g) ** 1.5 if g > 0 else 0.0
+
+
+def geometria_barras(entrada, modo):
+    """-> (ventana_y, ventana_alto, difuminado) si hay que poner en negro lo que cae sobre barra BLANCA; si no, None"""
+    if modo == "negras": return None
+    lb = next((p for p in (Path(entrada).parent / "_letterbox.json", Path(entrada).parent.parent / "_letterbox.json")
+               if p.exists()), None)
+    d = json.loads(lb.read_text(encoding="utf-8")) if lb else {}
+    if modo == "auto" and d.get("barras") != "blancas": return None
+    return (d.get("ventana_y", 430), d.get("ventana_alto", 1100), d.get("difuminado", 130))
+
+
+def planear(spec, escala, geo=None):
+    """-> bloques con filas ya colocadas: cada fila trae capa, x, y (esquina de la capa) y caja de tinta. Con `geo` (barras
+    BLANCAS), la fila cuyo centro de tinta cae sobre ≥ 50 % de barra se re-pinta en negro #1A1A1A sin nube."""
     lado, margen = spec.get("lado", "derecha"), spec.get("margen", 70)
     gap = spec.get("gap", 14)
     avisos, bloques = [], []
@@ -93,8 +122,12 @@ def planear(spec, escala):
             x_tinta = (W - margen - off - w) if lado == "derecha" else (margen + off)
             if lado == "derecha":
                 x_tinta = max(margen, x_tinta)
+            negra = geo is not None and peso_barra(y + h / 2, geo) >= 0.5
+            if negra:
+                img = capa_nube(f["texto"], f["rol"], escala, negra=True)[0]
             filas.append({"rol": f["rol"], "texto": f["texto"], "t": f["t"], "img": img, "cx": int(round(x_tinta - m)), "cy": int(round(y - m)),
-                          "caja": [int(x_tinta), int(round(y)), int(x_tinta + w), int(round(y + h))]})
+                          "caja": [int(x_tinta), int(round(y)), int(x_tinta + w), int(round(y + h))],
+                          "color": "#1A1A1A (sobre barra blanca)" if negra else "rol"})
             y += h + gap
         bloques.append({"t0": b["t0"], "t1": b["t1"], "filas": filas, "top": round(top), "bottom": round(y - gap)})
     return bloques, avisos
@@ -105,10 +138,18 @@ def main():
     ap.add_argument("entrada")
     ap.add_argument("salida")
     ap.add_argument("--json", required=True)
+    ap.add_argument("--barras", choices=("auto", "blancas", "negras"), default="auto",
+                    help="auto (default) = lo que diga _letterbox.json · negras = lo de antes siempre")
     a = ap.parse_args()
     spec = json.loads(Path(a.json).read_text(encoding="utf-8"))
     escala = spec.get("escala", 1.0)
-    bloques, avisos = planear(spec, escala)
+    geo = geometria_barras(a.entrada, a.barras)
+    bloques, avisos = planear(spec, escala, geo)
+    n_neg = sum(f["color"] != "rol" for b in bloques for f in b["filas"])
+    if geo:
+        print(f"  barras BLANCAS (ventana {geo[0]}-{geo[0] + geo[1]}, difuminado {geo[2]}): {n_neg} renglón(es) en negro #1A1A1A"
+              + (f" — caen sobre el difuminado blanco; la regla pide el sub POR ENCIMA del difuminado: `bottom` ≤ "
+                 f"{geo[0] + geo[1] - geo[2]} los deja con su color de rol" if n_neg else ""))
     for v in avisos:
         print("  !!", v)
     src = Path(a.entrada)
@@ -140,7 +181,7 @@ def main():
     dst.parent.mkdir(parents=True, exist_ok=True)
     Path(tmp).replace(dst)
     info = [{"t0": b["t0"], "t1": b["t1"], "top": b["top"], "bottom": b["bottom"],
-             "filas": [{k: f[k] for k in ("rol", "texto", "t", "caja")} for f in b["filas"]]} for b in bloques]
+             "filas": [{k: f[k] for k in ("rol", "texto", "t", "caja", "color")} for f in b["filas"]]} for b in bloques]
     (dst.parent / "_sub_apilado.json").write_text(json.dumps({"lado": spec.get("lado", "derecha"), "bloques": info, "avisos": avisos},
                                                              ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"OK -> {dst} · {i} cuadros · {len(bloques)} bloques · avisos {len(avisos)}")

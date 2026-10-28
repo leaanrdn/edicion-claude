@@ -11,6 +11,7 @@ regla de Leandro (24-10) es que el texto eventual va en el CENTRO encima de esa 
 Un tramo cuenta SÓLO si (a) `edit/_desenfoque.json` lo lista, (b) existe `edit/av_nosubs_predesenfoque.mp4` (la copia previa que deja
 `desenfoque_tramo.py`) y (c) el av_nosubs actual está de verdad borroso/oscuro en el medio del tramo frente a esa copia (nitidez Laplaciana
 < 35 % o brillo < 85 %). Un rebuild que pisó av_nosubs, o una copia previa restaurada, deja el json colgado: (c) lo detecta y el tramo NO cuenta.
+27-10: un json de SÓLO OSCURECIDO (`--sigma 0`, «solo_oscurece») no cuenta nunca: la cara se lee, el texto encima sigue en rojo.
 
     python scripts/verificar/desenfoque_ventanas.py <edit/>      # imprime los tramos verificados (o por qué no)
 """
@@ -61,8 +62,15 @@ def tramos_aplicados(edit, verbose=True):
             print(f"   (desenfoque: {JSON} existe pero falta {PRE if not pre.exists() else AV}: NO se confía en el json)")
         return []
     try:
-        tr = [(float(a), float(b)) for a, b in json.loads(jf.read_text(encoding="utf-8")).get("tramos", [])]
+        js = json.loads(jf.read_text(encoding="utf-8"))
+        tr = [(float(a), float(b)) for a, b in js.get("tramos", [])]
     except Exception:  # noqa: BLE001
+        return []
+    # 27-10 (H67-R1 ad3): `--sigma 0` = SÓLO OSCURECIDO, sin blur → la cara se LEE: el texto encima SÍ es «texto sobre la cara»
+    # (antes `_borroso` lo daba por desenfocado por el brillo < 85 % y los gates lo eximían en silencio).
+    if js.get("solo_oscurece") or float(js.get("sigma", 7) or 0) <= 0.3:
+        if verbose and tr:
+            print(f"   (desenfoque: {JSON} es SÓLO OSCURECIDO (sigma {js.get('sigma')}): la cara se lee → no exime nada)")
         return []
     out = []
     for t0, t1 in tr:

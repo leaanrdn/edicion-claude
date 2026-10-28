@@ -1,0 +1,11 @@
+{
+ "fecha": "27-10",
+ "quien": "Leandro",
+ "cita": "(AskUserQuestion H66 ad2, pizarra de 7 s en pantalla dividida) «Eximir la pizarra (Recomendado)»",
+ "reglas_archivo": "reglas/BROLL.md",
+ "reglas_seccion": "## Tope de 3 s por clip (Leandro 07-10, regla fundamental)",
+ "reglas_texto": "⛔ (27-10, Leandro, H66-R1 ad2) EXCEPCIÓN: la PIZARRA ANIMADA hecha con `scripts/componer/pizarra_placa.py` en PANTALLA DIVIDIDA (Gonza en cuadro todo el tiempo) NO tiene el tope de 2,2 s: es un dibujo que cambia cada 1-1,5 s (trazo nuevo, flujo, zoom), no un clip quieto; puede durar todo el hook. Sólo esa: todo OTRO b-roll en split sigue con el tope de 2,2 s, y la pizarra a PANTALLA COMPLETA también. El gate `broll_vs_reglas` la reconoce por la marca que deja `pizarra_placa.py`, nunca por el nombre del archivo.",
+ "skills": ["edicion-aroll"],
+ "skill_texto": "(27-10, Leandro) Pizarra animada (`pizarra_placa.py`) en pantalla dividida = exenta del tope de 2,2 s; el resto del b-roll en split, no.",
+ "recordatorio": "27-10: PIZARRA animada (pizarra_placa) en SPLIT = exenta del tope 2,2 s (sólo esa; el resto del b-roll en split sigue con tope) → reglas/BROLL.md"
+}
