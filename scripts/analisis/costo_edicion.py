@@ -106,6 +106,9 @@ def pieza_de(txt):
 # nombre (FOUNDER-H60-RENOVADA-7 → FOUNDER-H60 = otra tanda) y los agentes de workflow no se veían: H61 dio «0,0 M».
 _BARE = re.compile(r"^([RH]\d{1,3})$", re.I)    # nombre CORTO de Leandro; «FOUNDER-H60» (con prefijo) es el de la carpeta, literal
 _FOUNDER_CLAVE = re.compile(r"^FOUNDER-(H\d+)-RENOVADA-(\d+)$", re.I)
+# 28-10: nombres nuevos de FOUNDER (FOUNDER-H67-R1-SILENCIO = hooks; su cuerpo vive en FOUNDER-CUERPO-H67-SI). Sin esto
+# h quedaba None y el «editar h67» de Leandro se leía como «habla de OTRA tanda» (apagaba el tema del coordinador).
+_FOUNDER_R = re.compile(r"^FOUNDER-(H\d+)-R\d+-", re.I)
 
 
 def parse_dt(s):
@@ -113,13 +116,17 @@ def parse_dt(s):
     return dt.datetime.fromisoformat(str(s).strip().replace("T", " ")) if s else None
 
 
+PARAGUAS = re.compile(r"^FOUNDER-H\d+-H\d+$", re.I)   # 28-10: FOUNDER-H66-H69 = la cola COMPARTIDA de 4 renovadas, no una tanda
+
+
 def _candidatas(prefijo):
-    """Carpetas «<prefijo>-*» (sin -CRUDOS/-10S) en Downloads/ y Downloads/FOUNDER/."""
+    """Carpetas «<prefijo>-*» (sin -CRUDOS/-10S ni la carpeta paraguas FOUNDER-H66-H69) en Downloads/ y Downloads/FOUNDER/.
+    28-10: el paraguas contaba como 2.ª carpeta de H66 → «h66» pelado dejaba de ser de FOUNDER-H66-R1-SUPLEMENTO."""
     out = set()
     for b in (TN.DL, TN.DL / "FOUNDER"):
         if b.is_dir():
             out |= {d.name for d in b.iterdir() if d.is_dir() and re.match(rf"^{re.escape(prefijo)}-", d.name, re.I)
-                    and not re.search(r"-(CRUDOS|10S)$", d.name, re.I)}
+                    and not re.search(r"-(CRUDOS|10S)$", d.name, re.I) and not PARAGUAS.match(d.name)}
     return sorted(out)
 
 
@@ -150,7 +157,7 @@ def info_tanda(x):
         elif len(cand) == 1:
             clave = cand[0]
     if clave:
-        mm = _FOUNDER_CLAVE.match(clave)
+        mm = _FOUNDER_CLAVE.match(clave) or _FOUNDER_R.match(clave)
         info["clave"] = clave
         info["h"] = TN.alias_carpeta(clave) or (mm.group(1).upper() if mm else info["h"])
     elif not info["ambiguo"]:
