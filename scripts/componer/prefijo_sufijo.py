@@ -18,14 +18,29 @@ Config: `<pieza>/edit/prefijo_sufijo.json`
 Uso (orden):
   1. python scripts/componer/prefijo_sufijo.py <T> <p> --musica   # crea musica_post = musica[dur_pre:]  -> ponerla en job.json "music"
   2. python editar.py <T> <p> --desde build --hasta qa_subs       # (con la musica nueva)
-  3. python scripts/componer/prefijo_sufijo.py <T> <p> --aplicar   # compone final.mp4 + corre timeline/ass dur_pre s
+  3. python scripts/componer/prefijo_sufijo.py <T> <p> --aplicar   # compone final.mp4 + corre timeline/ass dur_pre s + FUENTES
   4. python editar.py <T> <p> --desde cartel                       # cartel sobre el plano de apertura, fx, cierre
-Idempotente: si `timeline.json` ya trae `prefijo_s`, --aplicar no hace nada (un rebuild lo borra y se vuelve a aplicar).
+Idempotente: si `timeline.json` ya trae `prefijo_s`, --aplicar no toca final/timeline/ass (un rebuild lo borra y se vuelve a
+aplicar) y sólo completa las fuentes que falten.
+FUENTES (28-10, H67-SI cuerpo: falso «texto sobre cara» a 34,8 s): los gates comparan el entregable contra otras capas DEL MISMO
+LARGO — `av_nosubs.mp4` (qa_caption_face), `video_concat.mp4`, `spine.wav` (aire_bloques) y las BASES a-roll puro
+(`av_nosubs_prebroll.mp4`, `av_nosubs_prebroll_enc.mp4`, `_compose/av_nosubs_ORIGINAL.mp4`: texto_vs_cara_final y
+bordes_broll; también pelo_aroll/cartel miden ahí en tiempo de SALIDA). `--aplicar` las compone con el MISMO prefijo/sufijo
+POR DEFECTO (`--sin-fuentes` = no; `--fuentes` = sólo este paso). Idempotente POR DURACIÓN: la versión sin prefijo/sufijo
+queda en `edit/_pre_prefijo/<nombre>` y se recompone sólo si la fuente NO dura ya respaldo + pre + post (antes el respaldo se
+copiaba sólo si faltaba: tras un rebuild se componía desde el respaldo VIEJO). Una BASE que no dura lo del a-roll o es más
+vieja que el `video_concat` del build NO se compone (sería una base de otro build: el gate la tomaría como buena y una cara
+real se descartaría) — se avisa. Se conserva el orden de fechas entre fuentes y bases (split_aroll y base_pura lo leen).
+Con PREFIJO las bases quedan en tiempo de SALIDA: re-correr split_aroll / recomponer_verdes / zoom_tramos sin rebuild parte de
+ellas (como ya pasaba con av_nosubs) — la ruta es `editar.py --desde build` y volver a aplicar.
 """
-import json, re, subprocess, sys, shutil
+import json, os, re, subprocess, sys, shutil, time
 from pathlib import Path
 
 DL = Path.home() / "Downloads"
+TOL = 0.1   # s: «dura lo mismo» (un par de cuadros + el redondeo del contenedor)
+FUENTES = ("av_nosubs.mp4", "video_concat.mp4")      # siempre (como antes del 28-10)
+BASES = ("av_nosubs_prebroll.mp4", "av_nosubs_prebroll_enc.mp4", "_compose/av_nosubs_ORIGINAL.mp4")   # 28-10: si existen
 
 
 def _dlx(n, estricto=False):
@@ -125,6 +140,83 @@ def compose(main_in, dst, pre, post, cfg, D, E, g_pre, g_post, g_sfx):
         "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(dst)])
 
 
+def dur(p):
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p)],
+                       capture_output=True, text=True)
+    try:
+        return float(r.stdout.strip())
+    except ValueError:
+        return None
+
+
+def _compuesta(src, b, D, E):
+    """¿`src` ya es su respaldo `b` + prefijo + sufijo? (por duración)"""
+    if not b.exists():
+        return False
+    ds, db = dur(src), dur(b)
+    return ds is not None and db is not None and abs(ds - (db + D + E)) <= TOL
+
+
+def componer_fuentes(edit, cfg, pre, post, D, E):
+    """28-10: compone con el MISMO prefijo/sufijo las fuentes y las bases a-roll puro que los gates comparan contra el
+    entregable (ver la docstring, FUENTES). Devuelve 0, o 1 si falta algo imprescindible."""
+    bak = edit / "_pre_prefijo"
+    bak.mkdir(exist_ok=True)
+    L0 = dur(bak / "final.mp4")
+    if L0 is None:
+        print("!! falta _pre_prefijo/final.mp4: primero --aplicar")
+        return 1
+    items = []      # [rel, src, respaldo, compuesta, mtime y duración de la versión SIN prefijo/sufijo]
+    for rel in FUENTES + BASES:
+        src = edit / rel
+        if not src.exists():
+            if rel in FUENTES:
+                print(f"!! falta {rel}")
+                return 1
+            continue
+        b = bak / Path(rel).name
+        hecha = _compuesta(src, b, D, E)
+        orig = b if hecha else src
+        items.append([rel, src, b, hecha, orig.stat().st_mtime, dur(orig)])
+    m_build = next(it[4] for it in items if it[0] == "video_concat.mp4")
+    g, toc = None, []
+    for it in sorted(items, key=lambda x: x[4]):
+        rel, src, b, hecha, m0, d0 = it
+        if hecha:
+            print(f"= {rel}: ya compuesta ({dur(src):.3f} s)"
+                  + (f"  ⚠ su respaldo dura {d0:.3f} s y el a-roll {L0:.3f} s: de OTRO build" if abs(d0 - L0) > TOL else ""))
+            toc.append(it)
+            continue
+        if rel in BASES and (abs(d0 - L0) > TOL or m0 < m_build - 2):
+            print(f"⚠ {rel}: NO se compone — " + (f"dura {d0:.3f} s y el a-roll {L0:.3f} s" if abs(d0 - L0) > TOL else
+                  "es más vieja que el video_concat del build") + " (base de otro build: re-generarla del build actual)")
+            continue
+        if abs(d0 - L0) > TOL:
+            print(f"⚠ {rel}: dura {d0:.3f} s y el a-roll {L0:.3f} s (se compone igual, como siempre)")
+        if g is None:
+            g = ganancias(cfg, pre, post)
+        shutil.copy2(src, b)
+        tmp = src.with_name(src.stem + ".tmp.mp4")
+        compose(b, tmp, pre, post, cfg, D, E, *g)
+        tmp.replace(src)
+        print(f"OK {rel}: {d0:.3f} -> {dur(src):.3f} s")
+        toc.append(it)
+    # el MISMO orden de fechas que tenían (split_aroll: base más nueva que av_nosubs = no la pisa; base_pura: _enc vs prebroll)
+    ahora = time.time()
+    for k, it in enumerate(sorted(toc, key=lambda x: x[4])):
+        os.utime(it[1], (ahora + k, ahora + k))
+    sp, bs = edit / "spine.wav", bak / "spine.wav"
+    if _compuesta(sp, bs, D, E):
+        print(f"= spine.wav: ya compuesta ({dur(sp):.3f} s)")
+    else:
+        shutil.copy2(sp, bs)
+        sh(["ffmpeg", "-y", "-v", "error", "-i", str(bs),
+            "-af", f"adelay={int(D * 1000)}:all=1,apad=pad_dur={E}", "-c:a", "pcm_s16le", str(sp)])
+        print(f"OK spine.wav: {dur(bs):.3f} -> {dur(sp):.3f} s")
+    print(f"fuentes con prefijo {D:g} s + sufijo {E:g} s (en silencio salvo la música del cfg) · a-roll {L0:.3f} s")
+    return 0
+
+
 def main():
     a =[x for x in sys.argv[1:] if not x.startswith("--")]
     flags = [x for x in sys.argv[1:] if x.startswith("--")]
@@ -145,29 +237,16 @@ def main():
     tl = json.load(open(tl_p, encoding="utf-8"))
 
     if "--fuentes" in flags:
-        # los gates comparan el entregable contra av_nosubs.mp4 (qa_caption_face) y spine.wav (aire_bloques):
-        # se componen igual (mismo prefijo/sufijo) para que sigan alineados. Se corre DESPUES de --aplicar.
-        bak = edit / "_pre_prefijo"
+        # sólo las fuentes/bases (ver la docstring, FUENTES); --aplicar ya lo hace solo
         if "prefijo_s" not in tl:
             print("!! primero --aplicar")
             sys.exit(1)
-        g_pre, g_post, g_sfx = ganancias(cfg, pre, post)
-        for nombre in ("av_nosubs.mp4", "video_concat.mp4"):
-            src = edit / nombre
-            if not (bak / nombre).exists():
-                shutil.copy2(src, bak / nombre)
-            base = bak / nombre
-            compose(base, src.with_suffix(".tmp.mp4"), pre, post, cfg, D, E, g_pre, g_post, g_sfx)
-            src.with_suffix(".tmp.mp4").replace(src)
-        if not (bak / "spine.wav").exists():
-            shutil.copy2(edit / "spine.wav", bak / "spine.wav")
-        sh(["ffmpeg", "-y", "-v", "error", "-i", str(bak / "spine.wav"),
-            "-af", f"adelay={int(D * 1000)}:all=1,apad=pad_dur={E}", "-c:a", "pcm_s16le", str(edit / "spine.wav")])
-        print("OK fuentes compuestas: av_nosubs.mp4 · video_concat.mp4 · spine.wav (+prefijo, +sufijo en silencio)")
-        return
+        sys.exit(componer_fuentes(edit, cfg, pre, post, D, E))
 
     if "prefijo_s" in tl:  # (con pre ausente prefijo_s = 0: se mira la clave, no el valor)
-        print(f"ya aplicado (prefijo_s={tl['prefijo_s']}): nada que hacer")
+        print(f"ya aplicado (prefijo_s={tl['prefijo_s']}): final/timeline/ass sin tocar")
+        if "--sin-fuentes" not in flags:
+            sys.exit(componer_fuentes(edit, cfg, pre, post, D, E))
         return
     final = edit / "final.mp4"
     bak = edit / "_pre_prefijo"
@@ -206,6 +285,8 @@ def main():
     print(f"OK prefijo {D}s + a-roll {tl['out_end'] - D:.2f}s + sufijo {E}s = {tl['out_total']:.2f}s  "
           f"(musica pre {g_pre:+.1f} dB · post {g_post:+.1f} dB{'' if post and post.get('musica') else ' (sufijo en silencio)'}"
           f" · sfx {g_sfx:+.1f} dB)")
+    if "--sin-fuentes" not in flags:      # 28-10: las fuentes/bases de los gates, del MISMO largo (antes: paso aparte, olvidable)
+        sys.exit(componer_fuentes(edit, cfg, pre, post, D, E))
 
 
 if __name__ == "__main__":
