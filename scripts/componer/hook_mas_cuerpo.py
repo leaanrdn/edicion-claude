@@ -9,6 +9,8 @@ Pasos: hook = adN/edit/final_sinmusica.mp4 (voz FV4, sin música) + cuerpo (sin 
   de 0 a fin, fade-out 1,2 s. Salida FINAL CLAUDE/<carpeta proyecto>-adN-completo.mp4. Imprime LUFS de voz/música/mezcla.
 27-10: imprime `!! B-ROLL REPETIDO <clip>` si el completo repite un b-roll entre el hook y el cuerpo (json de edición de las
   dos piezas, clave de `broll_reuso_founder.py`); la pieza del cuerpo sale de la ruta/nombre del mp4 o de `--cuerpo-pieza <proy>/adN`.
+28-10: `--musica` GANA sobre la música de _edicion.json / edit/job.json (aviso de una línea). El chequeo `!! MICRO-PLANO` de la
+  costura, con luz, mide los cortes sobre la composición SIN la luz (la luz daba 2 «cortes» falsos: subida + apagado).
 """
 import argparse
 import json
@@ -368,24 +370,34 @@ def shutil_copy(a, b):
     shutil.copy2(a, b)
 
 
-MUSICA_DADA = None      # --musica: sólo si ni _edicion.json ni edit/job.json la traen
+MUSICA_DADA = None      # --musica: 28-10 GANA sobre _edicion.json / edit/job.json (antes sólo si ninguno la traía)
 
 
 def musica_de(proy, ad):
     m = (json.loads((proy / "_edicion.json").read_text(encoding="utf8")).get(ad) or {}).get("music")
+    de = "_edicion.json"
     if not m:      # 23-10 (H36, H46, H61): la música a veces sólo está en adN/edit/job.json → se toma de ahí
         job = proy / ad / "edit" / "job.json"
         m = json.loads(job.read_text(encoding="utf8")).get("music") if job.exists() else None
-        if m:
-            print(f"  {ad}: musica de edit/job.json ({m})")
-    if not m and MUSICA_DADA:
+        de = "edit/job.json"
+    # 28-10 (H66-R1 ad1 salió con la canción del ad3): lo EXPLÍCITO gana. El json del hook no se toca (los hooks van SIN
+    # música; escribirla ahí haría que un re-render del hook la gane): --musica pisa lo que traiga, con un aviso de una línea.
+    if MUSICA_DADA:
+        if m and Path(m).name != Path(MUSICA_DADA).name:
+            print(f"  ⚠ {ad}: --musica ({MUSICA_DADA}) PISA la de {de} ({m})")
+        else:
+            print(f"  {ad}: musica de --musica ({MUSICA_DADA})")
         m = MUSICA_DADA
-        print(f"  {ad}: musica de --musica ({m})")
+    elif m and de == "edit/job.json":
+        print(f"  {ad}: musica de edit/job.json ({m})")
     if not m:
         sys.exit(f"{ad}: sin 'music' en _edicion.json ni en edit/job.json")
     p = MUSICA / m
+    # 28-10: sólo el nombre → primero la de monton/ (el pool): `MUSIC/Funky Day.WAV` = 46 s recuperada, `monton/` = 115 s
+    if Path(m).parent == Path(".") and (MUSICA / "monton" / m).exists():
+        p = MUSICA / "monton" / m
     if not p.exists():
-        c = list(MUSICA.rglob(Path(m).name))
+        c = sorted(MUSICA.rglob(Path(m).name), key=lambda q: (q.parent.name != "monton", len(q.parts), str(q)))
         if not c:
             sys.exit(f"{ad}: música no encontrada: {m}")
         p = c[0]
@@ -678,6 +690,7 @@ def armar(proy, ad, cuerpo, out_dir, forzar_luz=False, musica_cuerpo=None):
     if forzar_luz and not luz:
         luz = True
         opcion += " + luz forzada"
+    ins_v0, fc_v0 = list(ins), fc      # 28-10: la composición SIN la luz (para medir el micro-plano de la costura)
     if luz:
         sk = Path.home() / ".claude" / "skills" / "edicion-aroll" / "assets" / "lightleak-calido.mp4"
         lkd, vel = 1.001 / 2.4, 2.4
@@ -777,22 +790,48 @@ def armar(proy, ad, cuerpo, out_dir, forzar_luz=False, musica_cuerpo=None):
     except Exception as ex:  # noqa: BLE001
         print(f"  ⚠ chequeo de B-ROLL REPETIDO no corrió ({type(ex).__name__}: {ex})")
     # 10-10 (H22 ad6 «corte bug»): scene-detect alrededor de la costura (hook_fin ±1,5 s): dos cortes a < 0,3 s = micro-plano
+    # 28-10 (H66-R1, 6/6 falsos; H35 8/8): la LUZ de la costura (leak 2,4×, 0,42 s, PERMITIDA hook → cuerpo compartido) da dos
+    # ráfagas de scene-detect — la subida y su apagado ~0,27 s después — y se contaban como cortes. Con luz, los cortes se
+    # miden sobre la MISMA composición SIN la luz (sólo la ventana): un plano real corto (cola de crudo, a-roll de pocos
+    # cuadros) sigue saliendo; los destellos de la luz se informan aparte.
     try:
         sys.path.insert(0, str(RAIZ / "scripts" / "verificar"))
         import micro_plano as MP
-        d0 = max(0.0, h_fin - 1.5)
-        cs = MP.scene_cortes(out, desde=d0, hasta=h_fin + 1.5)
-        mic = [(a_, b_) for a_, b_ in zip(cs, cs[1:]) if b_ - a_ < MP.PISO - MP.TOL]
+        d0, d1 = max(0.0, h_fin - 1.5), h_fin + 1.5
+        cs_out = MP.scene_cortes(out, desde=d0, hasta=d1)
+        cs = cortes_costura(ins_v0, fc_v0, d0, d1, tmp) if luz else cs_out
+        mic = micros_costura(cs, MP.PISO - MP.TOL)
+        destellos = len(cs_out) - len(cs)
+        nota = (f" (la luz de la costura suma {destellos} destello(s) al scene-detect: no son planos, medido sin la luz)"
+                if luz and destellos > 0 else "")
         if mic:
             for a_, b_ in mic:
                 print(f"  !! MICRO-PLANO en la costura de {ad}-completo: cortes en {a_:.3f} y {b_:.3f} = {b_ - a_:.3f} s "
-                      f"({round((b_ - a_) * FPS)} cuadros, < {MP.PISO} s): el hook termina con un a-roll de pocos cuadros; "
-                      f"estirar el último cutaway del hook (plan_broll) y recomponer")
+                      f"({round((b_ - a_) * FPS)} cuadros, < {MP.PISO} s){' sin contar la luz' if luz else ''}: el hook termina "
+                      f"con un a-roll de pocos cuadros; estirar el último cutaway del hook (plan_broll) y recomponer")
         else:
-            print(f"  micro_plano costura {ad}: {len(cs)} corte(s) en {d0:.2f}-{h_fin + 1.5:.2f} s, ninguno a < {MP.PISO} s · OK")
+            print(f"  micro_plano costura {ad}: {len(cs)} corte(s) en {d0:.2f}-{d1:.2f} s, ninguno a < {MP.PISO} s · OK{nota}")
     except Exception as ex:  # noqa: BLE001
         print(f"  ⚠ micro_plano de la costura no corrió ({type(ex).__name__}: {ex})")
     return out
+
+
+def micros_costura(cs, piso):
+    """[(a, b)] de cortes consecutivos a menos de `piso` s."""
+    return [(a_, b_) for a_, b_ in zip(cs, cs[1:]) if b_ - a_ < piso]
+
+
+def cortes_costura(ins, fc_v0, d0, d1, tmp):
+    """28-10: cortes de escena (s, tiempo del completo) en [d0, d1] de la composición del completo SIN la luz de la costura:
+    `ins`/`fc_v0` = las entradas y el filter_complex del video hasta `[v0]` (antes del blend del leak). Render chico (270×480,
+    ultrafast) sólo de la ventana; mismo detector que micro_plano.scene_cortes."""
+    sys.path.insert(0, str(RAIZ / "scripts" / "verificar"))
+    import micro_plano as MP
+    det = Path(tmp) / "costura_sinluz.mp4"
+    run(["ffmpeg", "-y", "-v", "error"] + list(ins) + ["-filter_complex",
+         fc_v0 + f";[v0]trim=start={d0:.4f}:end={d1:.4f},setpts=PTS-STARTPTS,scale=270:480[v]", "-map", "[v]",
+         "-r", str(FPS), "-c:v", "libx264", "-crf", "18", "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-an", str(det)])
+    return [round(t + d0, 3) for t in MP.scene_cortes(det)]
 
 
 def main():
@@ -816,6 +855,7 @@ def main():
     ap.add_argument("--ignorar-sinmusica-viejo", action="store_true", help="24-10: no frenar si final_sinmusica.mp4 es más viejo que el entregable")
     ap.add_argument("--sin-insert", action="store_true", help="19-10: NO re-pegar el insert del oído (_insert_oido.json) sobre el completo")
     # 23-10 (H61): hook editado SIN música (music "" en job y _edicion) → la pista de punta a punta se da acá (relativa a MUSIC/)
+    # 28-10: GANA sobre la de _edicion.json / edit/job.json (aviso «⚠ adN: --musica (…) PISA la de …»); una sola para los ads dados
     ap.add_argument("--musica", default=None)
     # 27-10: pieza del cuerpo para el chequeo de B-ROLL REPETIDO cuando no sale de la ruta/nombre del mp4 (`<proyecto>/adN`)
     ap.add_argument("--cuerpo-pieza", default=None)

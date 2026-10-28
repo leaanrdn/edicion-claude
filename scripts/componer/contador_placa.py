@@ -201,18 +201,26 @@ def main():
                                "-pix_fmt", "yuv420p", "-r", str(FPS), str(outp)], stdin=subprocess.PIPE,
                               creationflags=NO_WINDOW)
         cajas, primero, ultimo_plano, pregunta_en = [], None, None, None
-        for f in range(nf):
-            im, s, caja = cuadro(k, f)
-            ff.stdin.write(im.tobytes())
-            if caja:
-                cajas.append(caja)
-            primero = primero or s
-            if f / FPS < plano_s - 1e-6:
-                ultimo_plano = s
-            if s == PREG and pregunta_en is None:
-                pregunta_en = round(f / FPS, 3)
+        Path(str(outp) + ".json").unlink(missing_ok=True)      # el sidecar viejo nunca describe un mp4 nuevo
+        try:
+            for f in range(nf):
+                im, s, caja = cuadro(k, f)
+                ff.stdin.write(im.tobytes())
+                if caja:
+                    cajas.append(caja)
+                primero = primero or s
+                if f / FPS < plano_s - 1e-6:
+                    ultimo_plano = s
+                if s == PREG and pregunta_en is None:
+                    pregunta_en = round(f / FPS, 3)
+        except BaseException:   # 27-10: disco lleno → MemoryError dejaría un mp4 a medias sin sidecar → se borra
+            ff.kill()
+            ff.wait()
+            outp.unlink(missing_ok=True)
+            raise
         ff.stdin.close()
         if ff.wait():
+            outp.unlink(missing_ok=True)
             sys.exit(f"!! ffmpeg salió con error en {outp}")
         cj = [min(c[0] for c in cajas), min(c[1] for c in cajas), max(c[2] for c in cajas), max(c[3] for c in cajas)]
         pal = palabras(words, t0, t1) if words else ""

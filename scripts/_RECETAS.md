@@ -248,6 +248,17 @@
 - Meterla en el split (ad2 v2): igual que la v1 — mismo `--out` (`ad2/broll/h66-ad2-pizarra.mp4`), misma costura 960/fundido 100, `franja_y` 455, plano `t0 0 → t1 7.53`; nada cambia en `split.json`. La v1 quedó en `ad2/broll/h66-ad2-pizarra_v1-canilla.mp4`.
 - ⛔ **MARCA (27-10, Leandro):** cada render escribe SOLO `<out>.json` (`"origen": "pizarra_placa"` + bytes/sha1 del mp4 + dibujos/zoom/costura) → `broll_vs_reglas` la deja EXENTA del tope 2,2 s si va en un plano `split` (a pantalla completa NO). No borrar ni copiar el sidecar a mano; si el mp4 cambia por otra vía la marca deja de valer (rojo). Un mp4 ya renderizado sin marca: `pizarra_placa.py --out <mp4> --solo-marca` (no toca el mp4; así se marcó `ad2/broll/h66-ad2-pizarra.mp4` el 27-10).
 
+### onda_placa.py (27-10, H67-R1 ad2; PLACA DE ONDA para la mitad de arriba del split, sin IA)
+`scripts/componer/onda_placa.py --out <pieza>/broll/<x>-onda.mp4 --estados "ondula@0@1.88,plana@1.88@3.34,agitada@3.34@4.37,plana@4.37@6.02" --zoom 5.68@1.35 [--transcript <pieza>/edit/transcripts/01.json] [--split-json <pieza>/edit/split.json [--pisar] [--delta auto|N]] [--cola 0.25] [--costura 960 --fundido 100] [--fondo 1A1A1A] [--grosor 9] [--nota "…"] [--tira PNG --tira-t …] [--cuadros dir]` · ~4 s por estado.
+- Estados: `ondula` onda BLANCA que ondula · `plana` LÍNEA PLANA DORADA C8941E · `agitada` onda ROJA E53935 alta y nerviosa; color propio con `nombre:RRGGBB@t0@t1`. `--zoom t@factor` = zoom seco mantenido desde t, en el mp4 del estado que contiene t. Sale 1080×1920 #1A1A1A con la onda centrada en lo que `split_aroll` deja ver con `clip_arriba` (filas 455-1365 con costura 960/fundido 100), como la pizarra.
+- ⛔ **SIN exención del tope**: UN mp4 por estado (`<x>-onda-o1.mp4`, `-o2`…), cada uno ≤ 2,2 s (+`--cola` de margen, tope incluido); un estado > 2,2 s corta con error. Sidecar `<mp4>.json` «origen: onda_placa» (tiempos de pieza, palabras, nota, sha1) que NO es la marca de la pizarra. Nombres `-onda-oN` = placa generada para `broll_reuso_founder` (no pide origen).
+- `--split-json` escribe el split.json de EJEMPLO (un plano por estado, `clip_arriba`, `franja_y` 455, `delta` auto); no pisa uno existente sin `--pisar`. ⚠ `delta: auto` se mide POR PLANO → con 4 planos seguidos Gonza puede saltar unos px en cada corte: poner el MISMO número en todos (el del 1.er build). Si cambian los tiempos: re-render con el mismo `--out`. Test: `scripts/verificar/test_onda_placa.py`.
+
+### contador_placa.py (27-10, H67-R1 ad4; FONDO CONTADOR de $ para PIP croma, sin Remotion)
+`scripts/componer/contador_placa.py --out <pieza>/broll/<x>-contador.mp4 --tramos "0@1.38,1.38@3.06" --pregunta 2.30 [--hasta-cifra 999999] [--curva 1.2] [--escalas 1,1.15] [--y 280] [--ancho 0.75] [--fuente fonts/Anton/Anton-Regular.ttf] [--color FFFFFF --color-pregunta C8941E --fondo 1A1A1A] [--cola 0.25] [--transcript …/01.json] [--nota "…"] [--tira PNG --tira-t …] [--cuadros dir]` · ~3 s por tramo.
+- 1080×1920 #1A1A1A: «$ N» BLANCO que sube rápido (curva exponencial hasta `--hasta-cifra`, sin precio real, es-AR con puntos, cifras en celdas iguales) y en `--pregunta` queda SECO «$ ¿?» DORADO. Letra: el texto más ancho a la escala mayor = `--ancho` (75 %); alto de cifra centrado en `--y` (280 = aire sobre la cabeza del pip ~0,88). Contraste WCAG < 4,5 → corta (blanco 17,4 · dorado 6,39 sobre 1A1A1A).
+- ⛔ **SIN exención del tope**: UN mp4 por tramo (`<x>-contador-k1.mp4`, `-k2`…) ≤ 2,2 s; la cifra sigue la MISMA curva en el corte y cada tramo tiene su escala (`--escalas`: punch-in seco ×1,15 en k2, para que no sea el mismo clip partido). Sidecar «origen: contador_placa» (tramo, cifras, caja del texto, contraste). Test: `scripts/verificar/test_contador_placa.py`.
+
 ### cierre_pieza.py
 `scripts/verificar/cierre_pieza.py` · [ruta] · ⚠ --help salió 2
 - uso: cierre_pieza.py — UN comando, TODOS los controles de cierre de una pieza ya editada. python scripts/verificar/cierre_pieza.py <TANDA> <pieza> python …
@@ -316,7 +327,8 @@
 ### desenfoque_tramo.py
 `scripts/componer/desenfoque_tramo.py`
 - uso: desenfoque_tramo.py — DESENFOQUE + OSCURECIDO del a-roll en una ventana (23-10, de fabric…
-- flags: edit · --tramo T0 T1 · --sigma V · --oscuro V · --rampa V
+- flags: edit · --tramo T0 T1 · --sigma V · --oscuro V · --rampa V · --salida N
+- (27-10, H67-R1 ad3) **SÓLO OSCURECER (de noche) = `--sigma 0`** (no desenfoca; el json queda con `"solo_oscurece": true` y `desenfoque_ventanas` NO exime el texto sobre la cara: la cara se lee). **`--salida N`** = vuelve en rampa lineal a la luz en los N cuadros antes de T1 (default 0 = suelta seco, cuadros idénticos a antes). `--rampa`/`--salida` en CUADROS (30 fps: 5,0 s = 150). Ej. 100 % → 30 % de 0 a 5,0 s, quieto hasta 6,90, vuelve 6,90 → 7,30: `desenfoque_tramo.py <pieza>/edit --tramo 0 7.30 --sigma 0 --oscuro 0.30 --rampa 150 --salida 12` (tiempos del timeline de SALIDA, antes de `zoom_tramos --aplicar`). Test: `scripts/verificar/test_desenfoque_salida.py`.
 - ⚠ (24-10, EDITOR H63 ad4, eventuales al centro) 1) Eventual centro-centro (y 774/913, bloque apilado en 822-1098) sobre el DESENFOQUE 3,42-5,…
 
 ### desenfoque_ventanas.py
@@ -473,6 +485,8 @@
 - uso: Hook (final_sinmusica) + CUERPO sin música, con UNA sola pista de música de punta a punta…
 - flags: proyecto · ads · --cuerpo V · --out-dir V · --luz · --sin-luz · --relleno-crudo · --musica-cuerpo V · --ignorar-sinmusica-viejo · --sin-insert · --musica V · --cuerpo-pieza V
 - (27-10) Al final imprime `!! B-ROLL REPETIDO <clip> (hook adN: … · cuerpo <proy> adN: …)` si el completo repite un b-roll (json de edición compose/split/job/storyboard de las dos piezas; `broll_reuso_founder.reunir_entregados()` + `stem()`: copia «(1)» o mismo stock por ID = el mismo clip; pizarra/placas no cuentan) o «ninguno repetido · OK». La pieza del cuerpo sale de la ruta (`<proy>/adN/edit/…mp4`) o del nombre en FINAL CLAUDE (`<proy>-adN….mp4`); si no, `--cuerpo-pieza <proy>/adN`. ~1 s.
+- (28-10, H66-R1) **`--musica` GANA** sobre `_edicion.json[adN].music` / `adN/edit/job.json` (aviso `⚠ adN: --musica (…) PISA la de …`); el json del hook NO se toca (hooks sin música). Una sola canción para todos los ads de la llamada → un completo por llamada si cada uno lleva otra. Sólo el nombre (`"Funky Day.WAV"`) ahora toma primero `monton/` (antes la homónima de `MUSIC/`: 46 s recuperada vs 115 s); mejor igual `monton/<pista>.WAV`.
+- (28-10, H66-R1) **Micro-plano de la costura sin la luz:** con luz (default), `!! MICRO-PLANO` se mide sobre la MISMA composición SIN el leak (render chico 270×480 sólo de hook_fin ±1,5 s, `cortes_costura()`); la luz (2,4×, 0,42 s) daba 2 «cortes» falsos (subida + apagado a +0,13/+0,27/+0,33 s). OK imprime `(la luz de la costura suma N destello(s)…)`. Un plano real corto (cola de crudo) sigue saliendo. `micro_plano.py --video <completo>` (scene-detect solo) sigue contando la luz. Test: `python scripts/verificar/test_hook_mas_cuerpo_costura.py` (12 casos, ~10 s).
 - ⚠ (24-10, COORDINADOR) completo de `hook_mas_cuerpo` con los últimos s SIN música y sin fade → ✅ `hook_mas_cuerpo` FRENA si la pista es más c…
 
 ### hook_pip_founder.py
@@ -1355,6 +1369,7 @@ Cuando arriba del pelo quedan < ~230 px (espacio_libre: «y 230-3xx») y el titu
 ### hook_mas_cuerpo: medición de la costura · silencio pedido tras el hook (18-10, H39)
 - «fin voz» y el aire salen de RMS 10 ms > −40 dB (antes silencedetect: con ffmpeg 8.1 daba fin = largo del hook y «costura 0,000 s»). Si el cuerpo trae < 0,0925 s de aire, el hook pone su cola real hasta 0,185 s.
 - Hook con silencio pedido por el docx tras la frase: `"aire_final_hook": 1.0` en `_edicion.json[adN]` (el `final_sinmusica.mp4` tiene que DURAR eso: si `-shortest` lo cortó, video del entregado + `apad`). Imprime `aire_final_hook X s … (EXCEPCIÓN DECLARADA)`.
+- ✅ 28-10: ya NO hace falta verificar a mano — con luz, `hook_mas_cuerpo` mide la costura sin la luz (§ hook_mas_cuerpo.py). Lo de abajo queda para `micro_plano.py --video <completo>`, que sigue contando la luz.
 - `!! MICRO-PLANO en la costura` con la luz de la costura: los destellos cuentan como cortes → verificar con `leer_frames.py` sobre una tira de cuadros (hook_fin −0,15 … +0,5 s); mismo plano = falso.
   Tira: `ffmpeg -ss <hook_fin−0,15> -i X -t 0.667 -vf "fps=30,scale=162:288,tile=10x2" -frames:v 1 tira.png`, una por completo, todas en UNA carpeta → `"C:/Program Files/Python312/python.exe" -u scripts/verificar/leer_frames.py <carpeta> --local --pregunta "…¿plano distinto de 1-8 cuadros o sólo el destello?…"` DIRECTO (~12 s/tira; la API Flash/gemma-26b se colgó 16-10 y 18-10). H35 v3 18-10: 8/8 falso; el mismo cuerpo con ad2 da OK = el cuerpo no abre con un micro-plano.
 

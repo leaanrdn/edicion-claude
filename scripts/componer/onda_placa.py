@@ -205,7 +205,7 @@ def main():
         try:
             for f in range(nf):
                 ff.stdin.write(cuadro(e, f).tobytes())
-        except BaseException:   # 27-10: RAM al 100 % (MemoryError) dejaba un mp4 a medias sin sidecar → se borra
+        except BaseException:   # 27-10: disco lleno → MemoryError dejó un mp4 a medias (13/18 cuadros) sin sidecar → se borra
             ff.kill()
             ff.wait()
             outp.unlink(missing_ok=True)
