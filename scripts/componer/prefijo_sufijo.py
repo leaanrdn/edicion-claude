@@ -218,6 +218,8 @@ def componer_fuentes(edit, cfg, pre, post, D, E):
 
 
 def main():
+    if hasattr(sys.stdout, "reconfigure"):   # 28-10: los avisos «⚠» revientan en cp1252 sin PYTHONUTF8 (revisión wf_49b1cd47)
+        sys.stdout.reconfigure(encoding="utf-8")
     a =[x for x in sys.argv[1:] if not x.startswith("--")]
     flags = [x for x in sys.argv[1:] if x.startswith("--")]
     T, p = a[0], a[1]

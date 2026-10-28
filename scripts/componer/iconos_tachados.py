@@ -8,9 +8,19 @@ que se dibuja; quedan hasta el final del video. Video -> video (audio copiado). 
 Íconos: audifono (retroauricular, para sordera) · parlante (ruido blanco) · pastillas (caja de pastillas).
 Zona: fila centrada en X, arriba (y 230-460 suele estar libre sobre la cabeza: medir con espacio_libre.py).
 Se usa como paso manual entre `--hasta subs` y `--desde fx` (editar.py toma final_txt.mp4 si existe). H40 ad10 (17-10).
+
+28-10 (H67 ad5, retrocompatible): ítem con tiempos propios `nombre@ENTRA[:TACHA_DESDE[:TACHA_HASTA]]` y los íconos BLANCOS de
+`iconos_blancos.py` (hoy `cama`: glifo blanco + nube negra, sin tarjeta, UN tachón `\\` blanco que se dibuja con hueco oscuro;
+sale con fundido en `--hasta`), p. ej. `--items cama@3.16:3.46:3.90 --y 12 --size 400 --hasta 4.08 --cruz-color #FFFFFF`.
+En los íconos de tarjeta (audifono…) `TACHA_DESDE` mueve el arranque de la X (default ENTRA + `--cruz-delay`) y TACHA_HASTA no cuenta.
 """
 import argparse, json, subprocess, sys, math
 from PIL import Image, ImageDraw, ImageFilter
+try:   # 28-10 (H67 ad5): íconos BLANCOS (módulo hermano `iconos_blancos.py`); sin él todo sigue como antes
+    import iconos_blancos as _bl
+    BLANCOS = _bl.BLANCOS
+except Exception:   # noqa: BLE001
+    _bl, BLANCOS = None, ()
 
 NAVY = (30, 41, 59, 255); BLUE = (59, 130, 246, 255); ORANGE = (249, 115, 22, 255)
 RED = (225, 29, 29, 255); WHITE = (255, 255, 255, 255)
@@ -119,7 +129,7 @@ def sonda(video):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--video", required=True); ap.add_argument("--out-video", required=True)
-    ap.add_argument("--items", required=True, help="nombre@t,nombre@t,…")
+    ap.add_argument("--items", required=True, help="nombre@t,nombre@t,…  (o nombre@ENTRA:TACHA_DESDE:TACHA_HASTA, 28-10)")
     ap.add_argument("--y", type=int, default=250); ap.add_argument("--size", type=int, default=180)
     ap.add_argument("--gap", type=int, default=40); ap.add_argument("--x0", type=int, default=None)
     ap.add_argument("--cruz-delay", type=float, default=0.3); ap.add_argument("--pop", type=float, default=0.2)
@@ -127,11 +137,14 @@ def main():
     ap.add_argument("--hasta", type=float, default=None, help="s en que los íconos se van (default: quedan hasta el final)")
     a = ap.parse_args()
     W, H, fps, dur = sonda(a.video)
-    items = [(n.split("@")[0], float(n.split("@")[1])) for n in a.items.split(",")]
+    items = []   # (nombre, entra, tacha_desde | None, tacha_hasta | None)
+    for n in a.items.split(","):
+        v = [float(x) for x in n.split("@")[1].split(":")]
+        items.append((n.split("@")[0], v[0], v[1] if len(v) > 1 else None, v[2] if len(v) > 2 else None))
     S, gap = a.size, a.gap
     ccol = (tuple(int(a.cruz_color.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)) + (255,)) if a.cruz_color else None
-    tiles = {n: tile(n, S) for n, _ in items}
-    pad = tiles[items[0][0]][1]
+    tiles = {n: (tile(n, S) if n not in BLANCOS else (None, _bl.pad(S))) for n, *_ in items}
+    pad = max(v[1] for v in tiles.values())   # sólo tarjetas: todas el mismo pad (= el del 1.º, como antes)
     tot = len(items) * S + (len(items) - 1) * gap
     x0 = a.x0 if a.x0 is not None else (W - tot) // 2
     rx, ry = x0 - pad - 20, a.y - pad - 20          # región recortada (margen para el rebote)
@@ -151,19 +164,27 @@ def main():
     for f in range(nf):
         t = f / fps
         fr = Image.new("RGBA", (rw, rh), (0, 0, 0, 0))
-        for i, (n, t0) in enumerate(items):
+        for i, (n, t0, tc0, tc1) in enumerate(items):
             if a.hasta is not None and t >= a.hasta: break
             if t < t0: continue
-            T, _ = tiles[n]
+            T, tpad = tiles[n]
+            ex = x0 + i * (S + gap) - tpad - rx
+            ey = a.y - tpad - ry
+            if n in BLANCOS:      # 28-10: glifo blanco + nube + tachón (iconos_blancos.py); pop, tachón y salida los calcula él
+                d0 = t0 + a.cruz_delay if tc0 is None else tc0
+                Tb = _bl.cuadro(n, S, t, t0, d0, d0 + 0.30 if tc1 is None else tc1, a.hasta, a.pop, color=ccol[:3] if ccol else None)
+                if Tb is not None:
+                    tw = S + 2 * tpad
+                    fr.alpha_composite(Tb, (ex + (tw - Tb.width) // 2, ey + (tw - Tb.height) // 2))
+                continue
             sc = ease_pop((t - t0) / a.pop)
             if sc <= 0.02: continue
-            ex = x0 + i * (S + gap) - pad - rx
-            ey = a.y - pad - ry
             Ts = T if abs(sc - 1) < 1e-3 else T.resize((max(2, int(T.width * sc)), max(2, int(T.height * sc))), Image.BICUBIC)
             fr.alpha_composite(Ts, (ex + (T.width - Ts.width) // 2, ey + (T.height - Ts.height) // 2))
-            p1 = min(1, max(0, (t - t0 - a.cruz_delay) / 0.12)); p2 = min(1, max(0, (t - t0 - a.cruz_delay - 0.1) / 0.12))
+            d0 = a.cruz_delay if tc0 is None else tc0 - t0
+            p1 = min(1, max(0, (t - t0 - d0) / 0.12)); p2 = min(1, max(0, (t - t0 - d0 - 0.1) / 0.12))
             if p1 > 0:
-                fr.alpha_composite(cruz_c(p1, p2), (ex + pad, ey + pad))
+                fr.alpha_composite(cruz_c(p1, p2), (ex + tpad, ey + tpad))
         pr.stdin.write(fr.tobytes())
     pr.stdin.close()
     sys.exit(pr.wait())

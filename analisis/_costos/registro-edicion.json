@@ -425,6 +425,197 @@
   "total_pasos": 460
  },
  "FOUNDER-H67-R1-SILENCIO": {
-  "inicio": "2026-10-27 23:01:09"
+  "inicio": "2026-10-27 23:01:09",
+  "cierre": "2026-10-28 08:45:59",
+  "total_M": 251.3,
+  "agentes_M": 147.8,
+  "coordinador_M": 66.0,
+  "ventana": [
+   "2026-10-27 20:01",
+   "2026-10-28 08:08"
+  ],
+  "agentes_u": {
+   "crudo": 147781376,
+   "eq": 24599303,
+   "eq_modelo": 24599303,
+   "pasos": 1072,
+   "in": 2154,
+   "cw": 3362695,
+   "cr": 143201807,
+   "out": 1214720,
+   "por_modelo": {
+    "claude-sonnet-5-5": {
+     "pasos": 1072,
+     "crudo": 147781376,
+     "eq": 24599303,
+     "eq_modelo": 24599303
+    }
+   }
+  },
+  "coordinador_u": {
+   "crudo": 65993062,
+   "eq": 11863239,
+   "eq_modelo": 22132338,
+   "pasos": 430,
+   "in": 930,
+   "cw": 1888218,
+   "cr": 63472966,
+   "out": 630948,
+   "por_modelo": {
+    "claude-opus-5-5": {
+     "pasos": 430,
+     "crudo": 65993062,
+     "eq": 11863239,
+     "eq_modelo": 22132338
+    }
+   }
+  },
+  "piezas_n": 7,
+  "piezas": [
+   "ad1",
+   "ad2",
+   "ad3",
+   "ad4",
+   "ad5",
+   "ad6",
+   "cuerpo:ad1"
+  ],
+  "total_crudo": 251339542,
+  "total_eq": 44353973,
+  "total_eq_modelo": 54623072,
+  "total_pasos": 1866,
+  "verificacion_M": 37.6,
+  "verificacion_n": 14,
+  "fuera_M": 81.1,
+  "fuera": {
+   "OTRA": {
+    "M": 20.0,
+    "n": 3
+   },
+   "HERRAMIENTA": {
+    "M": 61.1,
+    "n": 4
+   }
+  },
+  "verificacion_u": {
+   "crudo": 37565104,
+   "eq": 7891431,
+   "eq_modelo": 7891431,
+   "pasos": 364,
+   "in": 728,
+   "cw": 1642947,
+   "cr": 35463291,
+   "out": 458138,
+   "por_modelo": {
+    "claude-sonnet-5-5": {
+     "pasos": 364,
+     "crudo": 37565104,
+     "eq": 7891431,
+     "eq_modelo": 7891431
+    }
+   }
+  },
+  "cuerpo": {
+   "tanda": "FOUNDER-CUERPO-H67-SI",
+   "desde": "2026-10-27 20:01",
+   "hasta": "2026-10-28 08:08"
+  }
+ },
+ "FOUNDER-H68-R1-REVERTIR": {
+  "inicio": "2026-10-28 10:17:16",
+  "cierre": "2026-10-28 15:23:14",
+  "total_M": 313.8,
+  "agentes_M": 146.9,
+  "coordinador_M": 66.2,
+  "ventana": [
+   "2026-10-28 07:17",
+   "2026-10-28 15:23"
+  ],
+  "agentes_u": {
+   "crudo": 146891846,
+   "eq": 23507504,
+   "eq_modelo": 23507504,
+   "pasos": 989,
+   "in": 1982,
+   "cw": 2689840,
+   "cr": 143032020,
+   "out": 1168004,
+   "por_modelo": {
+    "claude-sonnet-5-5": {
+     "pasos": 989,
+     "crudo": 146891846,
+     "eq": 23507504,
+     "eq_modelo": 23507504
+    }
+   }
+  },
+  "coordinador_u": {
+   "crudo": 66233500,
+   "eq": 11693698,
+   "eq_modelo": 21849175,
+   "pasos": 433,
+   "in": 926,
+   "cw": 1887743,
+   "cr": 63753278,
+   "out": 591553,
+   "por_modelo": {
+    "claude-opus-5-5": {
+     "pasos": 433,
+     "crudo": 66233500,
+     "eq": 11693698,
+     "eq_modelo": 21849175
+    }
+   }
+  },
+  "piezas_n": 7,
+  "piezas": [
+   "ad1",
+   "ad2",
+   "ad3",
+   "ad4",
+   "ad5",
+   "ad6",
+   "cuerpo:ad1"
+  ],
+  "total_crudo": 313774696,
+  "total_eq": 54484689,
+  "total_eq_modelo": 64640166,
+  "total_pasos": 2094,
+  "verificacion_M": 100.6,
+  "verificacion_n": 20,
+  "fuera_M": 146.8,
+  "fuera": {
+   "HERRAMIENTA": {
+    "M": 39.8,
+    "n": 2
+   },
+   "OTRA": {
+    "M": 107.0,
+    "n": 11
+   }
+  },
+  "verificacion_u": {
+   "crudo": 100649350,
+   "eq": 19283487,
+   "eq_modelo": 19283487,
+   "pasos": 672,
+   "in": 1344,
+   "cw": 3483424,
+   "cr": 96101030,
+   "out": 1063552,
+   "por_modelo": {
+    "claude-sonnet-5-5": {
+     "pasos": 672,
+     "crudo": 100649350,
+     "eq": 19283487,
+     "eq_modelo": 19283487
+    }
+   }
+  },
+  "cuerpo": {
+   "tanda": "FOUNDER-CUERPO-H68-DD",
+   "desde": "2026-10-28 07:17",
+   "hasta": "2026-10-28 15:23"
+  }
  }
 }

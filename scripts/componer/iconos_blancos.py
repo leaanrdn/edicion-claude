@@ -31,16 +31,16 @@ BLANCOS = ("cama",)
 BLANCO = (255, 255, 255)
 NEGRO = (26, 26, 26)             # #1A1A1A (paleta Mentra): la nube
 PAD_FRAC = 0.17                  # margen del cuadro (nube + rebote del pop) como fracción del lado
-W_TACHON, GAP_TACHON = 74, 30    # grosor del tachón y hueco oscuro a cada lado (en 1/1000 del lado)
+W_TACHON, GAP_TACHON = 68, 26    # grosor del tachón y hueco oscuro a cada lado (en 1/1000 del lado)
 SALIDA = 0.10                    # s de fundido/encogido antes de `--hasta`
-# Formas del glifo en 1/1000 del lado del cuadrado (x0, y0, x1, y1, radio). Hueco uniforme entre piezas = 36 (32 la almohada).
+# Formas del glifo en 1/1000 del lado del cuadrado (x0, y0, x1, y1, radio). Hueco uniforme entre piezas = 36 (36 la almohada).
 FORMAS = {
     "cama": [
         (80, 190, 168, 810, 44),     # cabecera (poste alto)
         (832, 440, 920, 810, 44),    # pie (poste bajo)
         (80, 646, 920, 724, 39),     # larguero (une los dos postes)
-        (204, 468, 796, 610, 44),    # colchón
-        (242, 306, 458, 436, 62),    # almohada
+        (204, 478, 796, 610, 44),    # colchón
+        (236, 300, 486, 442, 70),    # almohada (grande: el tachón no la deja en astillas)
     ],
 }
 # Diagonal `\` del tachón por ícono (x0, y0, x1, y1): pasa por el centro del glifo y sobresale ~5 % de cada lado.
@@ -137,8 +137,8 @@ def cuadro(nombre, S, t, t0, tacha0, tacha1, hasta=None, pop=0.2, salida=SALIDA,
     al = 1.0
     if hasta is not None and salida > 0 and t > hasta - salida:
         f = min(1.0, (t - (hasta - salida)) / salida)
-        sc *= 1.0 - 0.10 * f * f
-        al = 1.0 - f
+        sc *= 1.0 - 0.22 * f * f          # se encoge y se funde «hacia adentro» (ease-in: no queda un fantasma translúcido)
+        al = 1.0 - f * f
     pq = int(round(progreso_tachon(t, tacha0, tacha1) * PQ))
     T = pieza(nombre, S, pq, tuple(color) if color else None)
     if abs(sc - 1) > 1e-3:
@@ -192,6 +192,11 @@ def _rgb(hexa):
 
 
 def main():
+    for s in (sys.stdout, sys.stderr):      # el `--help` con tildes/flechas reventaba con cp1252 (Git Bash)
+        try:
+            s.reconfigure(encoding="utf-8")
+        except Exception:   # noqa: BLE001
+            pass
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("nombre", choices=BLANCOS)
     ap.add_argument("--size", type=int, default=380, help="lado del cuadrado del ícono en px (default 380)")

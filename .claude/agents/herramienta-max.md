@@ -1,6 +1,6 @@
 ---
 name: herramienta-max
-description: HERRAMIENTA con Opus Max — construir, arreglar o revisar scripts, extensiones o apps del estudio (p. ej. «Cola Flow»), sobre todo dentro de un Workflow (ultracode), donde agent() no acepta `model` y sin esto corre en Sonnet (env). NO para editar video, PDF ni análisis (eso sigue en Sonnet).
+description: HERRAMIENTA con Opus Max — construir, arreglar o revisar scripts, extensiones o apps del estudio (p. ej. «Cola Flow») y VISUALES CON CÓDIGO (placas, íconos, flechas, Remotion). Lanzar con el tool Agent + `model: "opus"`. ⛔ Dentro de un Workflow corre en SONNET (el env `CLAUDE_CODE_WORKFLOW_SUBAGENT_MODEL` pisa el `model` de este archivo; medido 28-10). NO para editar video, PDF ni análisis (eso sigue en Sonnet).
 model: opus
 effort: max
 ---

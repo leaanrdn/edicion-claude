@@ -1,0 +1,81 @@
+{
+ "ad": 1,
+ "black": [],
+ "freeze": [],
+ "scdet": [
+  [
+   "18.646",
+   "1.4"
+  ],
+  [
+   "23.153",
+   "2.466667"
+  ],
+  [
+   "31.560",
+   "8.6"
+  ],
+  [
+   "23.667",
+   "10.533333"
+  ],
+  [
+   "16.168",
+   "12.133333"
+  ],
+  [
+   "24.161",
+   "19.466667"
+  ],
+  [
+   "21.406",
+   "25.1"
+  ],
+  [
+   "21.032",
+   "26.4"
+  ],
+  [
+   "19.911",
+   "28.033333"
+  ],
+  [
+   "17.213",
+   "33.866667"
+  ],
+  [
+   "18.444",
+   "35.6"
+  ],
+  [
+   "19.846",
+   "36.466667"
+  ],
+  [
+   "20.890",
+   "39.833333"
+  ],
+  [
+   "19.198",
+   "41.566667"
+  ],
+  [
+   "21.655",
+   "50.7"
+  ],
+  [
+   "23.165",
+   "52.833333"
+  ],
+  [
+   "20.636",
+   "56.9"
+  ],
+  [
+   "28.439",
+   "59.166667"
+  ]
+ ],
+ "silencio": [],
+ "ebur": "Summary:\n\n  Integrated loudness:\n    I:         -14.2 LUFS\n    Threshold: -24.6 LUFS\n\n  Loudness range:\n    LRA:         2.0 LU\n    Threshold: -34.5 LUFS\n    LRA low:   -15.3 LUFS\n    LRA high:  -13.3 LUFS\n\n  True peak:\n    Peak:       -0.2 dBFS\n[out#0/null @ 000001a0b7dfb980] video:0KiB audio:6108KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:01:05.15 bitrate=N/A speed= 414x elapsed=0:00:00.15    \n"
+}

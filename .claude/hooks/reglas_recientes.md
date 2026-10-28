@@ -459,4 +459,12 @@
 - (28-10) 28-10: CUERPO suelto (cuerpo+CTA) o HOOK suelto = SIN MÚSICA (`music: ""`); música sólo en el COMPLETO (`hook_mas_cuerpo --musica`).
 - (28-10) 28-10 PERMANENTE: HOOKS FOUNDER y UGC IA = b-roll una vez en la vida: Flow nuevo → (sin Flow) banco NUNCA usado → stock nuevo; cuerpos sin cambio (renovar si hay tiempo) → reglas/BROLL.md
 - (28-10) 28-10: caja VERDE = letra BLANCA (negro sobre verde NUNCA); cartel de letra grande ≥ 3:1, sub/texto chico/eventual ≥ 4,5.
-- (28-10) 28-10: animaciones/visuales con CÓDIGO (placas, íconos, flechas, Remotion) = agente Opus 5.5 MAX (`herramienta-max`), nunca Sonnet; el editor sólo los arma.
+- (28-10) 28-10: animaciones/visuales con CÓDIGO (placas, íconos, flechas, Remotion) = agente Opus 5.5 MAX (`herramienta-max`), nunca Sonnet; el editor sólo los arma. ⛔ Opus = tool Agent con `model: "opus"`; DENTRO de un Workflow corre en Sonnet (env).
+- (28-10) 28-10 · Orden en una renovada: visuales con código PRIMERO · correcciones de una revisión apenas vuelve · hooks EN PARALELO con el cuerpo (sólo los completos lo esperan) → reglas/SISTEMA-Y-PROTOCOLO.md § Orden dentro de una renovada.
+- (28-10) 28-10 · Una renovada a la vez, TAMBIÉN para preparar (Leandro revocó «preparar la siguiente en paralelo»: «deja de preparar y ve a editar»): preparación corta y directo a editar → reglas/SISTEMA-Y-PROTOCOLO.md § Una renovada a la vez.
+- (28-10) 28-10 · Vara de tiempo (Leandro): hook ≈ 25 min (3 a la vez) · completo ≈ 1 h · réplica UGC IA ≈ 45 min → cada proceso se compara contra ella al reportar → reglas/SISTEMA-Y-PROTOCOLO.md § Orden dentro de una renovada.
+- (28-10) 28-10 · Rojos sin preguntar SÓLO con NON-STOP de Leandro; sin NON-STOP, rojo → MUESTRA y su OK → reglas/SISTEMA-Y-PROTOCOLO.md § Rojos.
+- (28-10) 28-10: texto eventual = posición libre; en lugar símil al sub → MISMO sombreado que el sub; `--sombra-ganancia` > 1 nunca default ni copiado (3,5 = caja).
+- (28-10) 28-10 · NON-STOP: ultracode NUNCA · Opus de código sólo si frena una entrega · ninguna otra sesión con agentes → reglas/SISTEMA-Y-PROTOCOLO.md § Agentes.
+- (28-10) 28-10 · FOUNDER: preparar = `reglas/FOUNDER-PREPARACION.md` (tope 2 h / 10 M → frena y avisa; 1 agente 1 pasada; fichas --decisiones-auto; contraste 1 vez por zona + por b-roll).
+- (28-10) 28-10 · FOUNDER = mismo trabajo → MISMO proceso (H65/H66) y vara 15,6 M EQ; capas nuevas de agentes sólo con OK de Leandro; 2× vara → frenar → reglas/FOUNDER-GRABACION-REAL.md § 1.
