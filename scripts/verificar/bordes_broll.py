@@ -308,11 +308,24 @@ def revisar(proy, ad, video=None, base=None):
                 if fa <= f < fb and float(np.median(D[f][z])) <= UMBRAL and not any(m[0] == f / FPS and m[1] == k for m in malos):
                     malos.append((f / FPS, k, modo, f"CORTE DESFASADO: a-roll asoma en el cuadro {f} junto al corte {r['corte']:.3f} ({tipo})"))
     print(f"== {ad} · {len(T)} tramos de b-roll · base {base.name}")
+    # 28-10 (H66 cuerpo ad1, etapa av 02:30): `split_aroll` se cayó (KeyError «cajas») y el av_nosubs medido NO tenía los 14
+    # b-rolls de split/full → 76 líneas; la MUESTRA mostró las 4 primeras («A-ROLL ASOMA» en los bordes) y se le echó la
+    # culpa al zoom. Las «B-ROLL AUSENTE» (la causa) quedaban al FINAL, tapadas por «… 51 líneas más». Ahora van PRIMERO y,
+    # si faltan en muchos tramos, una línea de diagnóstico (sin «!!»: no cambia el veredicto ni las líneas aceptadas).
+    malos.sort(key=lambda m: 0 if "AUSENTE" in m[3] else 1)
     for t, k, modo, que in malos:
         a, b, _ = T[k]
         print(f"   !! t={t:6.3f}s (cuadro {round(t * FPS)})  tramo #{k + 1} {a:.3f}-{b:.3f} [{modo}]  {que}")
     if not malos:
         print("   verde — todos los bordes caen en su cuadro")
+    aus = {m[1] for m in malos if "AUSENTE" in m[3]}
+    if len(aus) >= max(3, len(T) / 2):
+        sl = e / "_split_aroll.log"
+        caida = sl.exists() and "Traceback" in sl.read_text(encoding="utf-8", errors="replace")
+        print(f"   ROJO de ARMADO, no de bordes: {len(aus)}/{len(T)} tramos SIN b-roll compuesto en el video medido "
+              f"({video.name}) — ¿falló build / split_aroll / recomponer_verdes?"
+              + (" `edit/_split_aroll.log` trae un Traceback." if caida else "")
+              + " No es el zoom ni el borde: arreglá el armado y volvé a medir.")
     # «B-ROLL de más fuera» (sin zoom ni luz cerca) también es rojo desde 07-10: el b-roll se ve donde no va
     return len(malos)
 

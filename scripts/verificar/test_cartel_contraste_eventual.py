@@ -41,6 +41,9 @@ K.CC.armar_items = lambda tdir, pieza: ([
 vs, _ = K.ventanas(Path("."), "ad1")
 K.CC.armar_items = _orig
 chk("ventanas: eventual marcado", [v[5] for v in vs] == [True, False], str(vs))
+# 28-10 (merge falsos rojos + contraste_zonas): v[7] = opts (lo usa tramos_quietos), v[8] = (mínimo, motivo) de `umbral`
+chk("ventanas: v[7] sigue siendo opts", vs[0][7] == "--estilo sombra --desde 40.33 --hasta 41.6", str(vs[0]))
+chk("ventanas: el eventual lleva mínimo 4,5", vs[0][8][0] == 4.5 and "eventual" in vs[0][8][1], str(vs[0][8]))
 
 
 # (3) la salida que imprime main()
@@ -74,7 +77,7 @@ chk("eventual en rojo: NO sugiere caja", "cartel con fondo" not in txt, txt)
 rc, txt = correr([t("cartel", True, False)])
 chk("cartel en rojo: sombreado fuerte o cartel con fondo", rc == 1 and "cartel con fondo" in txt and "--sombra-ganancia" not in txt, txt)
 rc, txt = correr([t("ev", True, True), t("cartel", True, False)])
-chk("mezcla: dice las dos salidas", "cartel con fondo" in txt and "--sombra-ganancia" in txt, txt)
+chk("mezcla: dice las dos salidas", "cartel con fondo" in txt and "contraste_zonas.py" in txt, txt)
 rc, txt = correr([t("ev", False, True)])
 chk("eventual en verde: rc 0, sin «→ salida»", rc == 0 and "→ salida" not in txt, txt)
 chk("eventual en verde: el resumen NO sugiere caja", "cartel con fondo" not in txt and "sin caja" in txt, txt)

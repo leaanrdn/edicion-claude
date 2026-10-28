@@ -160,8 +160,17 @@ def insert_plano(p, a, b, n, k, o):
 
 def _delta_abajo(p, a, b, cy, f2):
     """delta (px que se BAJA la persona) para `orden: clip_arriba`: mide la caja cabeza+cuello (`_cabeza_cuello.json`) en [a,b) cuadros."""
-    if not (EDIT / "_cabeza_cuello.json").exists():
+    cc_p = EDIT / "_cabeza_cuello.json"
+    previo = {}
+    if cc_p.exists():
+        try: previo = json.load(open(cc_p, encoding="utf-8"))
+        except Exception: previo = {}
+    if "cajas" not in previo:
         # 26-10: se mide sola (la misma medición de `ugc_dinamico.cabezas`), sobre la BASE sin b-roll, no sobre el compuesto.
+        # 28-10 (H66 cuerpo ad1, 02:29): `espacio_insert.py` escribe el MISMO archivo con OTRO esquema ({"tramos": …}, sin
+        # «cajas») → acá `cc["cajas"]` = KeyError, split_aroll se caía, recomponer_verdes en rojo y la etapa av midió un
+        # av_nosubs SIN el split compuesto (76 «A-ROLL ASOMA» que se atribuyeron al zoom). Sin «cajas» = se mide igual y se
+        # FUSIONA (las «tramos» de espacio_insert se conservan).
         import os, tempfile
         sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "presets"))
         import ugc_dinamico as UD
@@ -170,9 +179,13 @@ def _delta_abajo(p, a, b, cy, f2):
             try: os.link(BASE, td / "av_nosubs.mp4")
             except OSError: shutil.copy2(BASE, td / "av_nosubs.mp4")
             UD.cabezas(td, True)
-            shutil.copy2(td / "_cabeza_cuello.json", EDIT / "_cabeza_cuello.json")
-        print("  _cabeza_cuello.json no existía: medido solo sobre la base sin b-roll")
-    cc = json.load(open(EDIT / "_cabeza_cuello.json", encoding="utf-8")); paso = cc.get("paso_s", 0.5)
+            nuevo = json.load(open(td / "_cabeza_cuello.json", encoding="utf-8"))
+        for k, v in previo.items():
+            nuevo.setdefault(k, v)
+        cc_p.write_text(json.dumps(nuevo, ensure_ascii=False), encoding="utf-8")
+        print(f"  _cabeza_cuello.json {'sin «cajas» (esquema de espacio_insert)' if previo else 'no existía'}: "
+              f"medido solo sobre la base sin b-roll")
+    cc = json.load(open(cc_p, encoding="utf-8")); paso = cc.get("paso_s", 0.5)
     cajas = []
     for i, lst in enumerate(cc["cajas"]):
         if a / FPS - 1e-6 <= i * paso < b / FPS and lst:

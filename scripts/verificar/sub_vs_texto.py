@@ -28,6 +28,20 @@ FPS = 30
 ESTILOS_SUB = {"Sub", "KCaja", "Caja"}
 # estilos de texto_pantalla.ESTILOS con CAJA (fondo) → cartel que va con el sub (18-10)
 CON_FONDO = {"blanca", "invertida", "tintada", "amarillo", "roja", "verde", "negra", "amarilla"}
+
+
+def primer_cuadro(desde, estilo=None):
+    """28-10: el 1.er cuadro en que el cartel ESTÁ en pantalla. `texto_pantalla` lo superpone con `between(t,desde,…)` → cuadro
+    ⌈desde·30⌉; sólo el estilo `renglon` entra «cuadro-exacto» en round(desde·30). Antes se usaba round() para todos: con
+    desde 25,95 el gate miraba el cuadro 778 aunque el texto entra en el 779, y el sub que (bien) sigue hasta el 778 daba ROJO.
+    ⌈⌉ ≥ round → la ventana sólo se achica en el cuadro en que el texto todavía NO está: no esconde ninguna superposición real."""
+    import math
+    if estilo == "renglon":
+        return round(desde * FPS)
+    # el overlay por fases escribe `gte(t,{desde:.3f})`: con 3 decimales puede entrar un cuadro antes → el menor de los dos.
+    # Y nunca ANTES del round() viejo: la ventana jamás crece (no nace un rojo nuevo).
+    k = min(math.ceil(desde * FPS - 1e-6), math.ceil(round(desde, 3) * FPS - 1e-6))
+    return max(round(desde * FPS), k)
 EXENTOS = []          # carteles con fondo que no abren ventana (se listan en la salida)
 
 
@@ -82,7 +96,7 @@ def ventanas_texto(tanda, ad, edit, ev):
         if d and h and (estilo in CON_FONDO or c.get("con_sub")) and not split:
             EXENTOS.append(f"cartel {estilo} «{c.get('texto')}» {float(d.group(1)):.2f}-{float(h.group(1)):.2f} s")
         elif d and h:
-            v.append((round(float(d.group(1)) * FPS), round(float(h.group(1)) * FPS),
+            v.append((primer_cuadro(float(d.group(1)), estilo), round(float(h.group(1)) * FPS),
                       f"cartel{' en SPLIT' if split else ''} «{c.get('texto')}»"))
     for js in sorted(Path(edit).glob("final_txt*.json")):     # 22-10 noche: sidecar de texto_pantalla con `split: true`
         try:
@@ -90,7 +104,8 @@ def ventanas_texto(tanda, ad, edit, ev):
         except Exception:  # noqa: BLE001
             continue
         if sc.get("split") and sc.get("desde") is not None and sc.get("hasta") is not None:
-            v.append((round(float(sc["desde"]) * FPS), round(float(sc["hasta"]) * FPS), f"cartel en SPLIT «{sc.get('texto')}» ({js.name})"))
+            v.append((primer_cuadro(float(sc["desde"]), sc.get("estilo")), round(float(sc["hasta"]) * FPS),
+                      f"cartel en SPLIT «{sc.get('texto')}» ({js.name})"))
     for r in pieza.get("rotulos") or []:
         if "desde" in r and "hasta" in r:
             v.append((round(float(r["desde"]) * FPS), round(float(r["hasta"]) * FPS), f"rótulo «{r.get('texto')}»"))
