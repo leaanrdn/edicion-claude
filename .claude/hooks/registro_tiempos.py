@@ -60,6 +60,32 @@ def ahora():
     return dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
 
+def eqm_agente(ruta, tope_s=6):
+    """28-10 (control de gasto): EQ_MODELO del agente entero, en M (la cuenta de `transcripts_claude.unidades`, un
+    mensaje por message.id). Así `procesos.jsonl` lleva tiempo Y tokens y `vara_actualizar.py` recalcula la vara.
+    None si tarda más de `tope_s` o algo falla (el hook tiene 10 s)."""
+    try:
+        if os.path.join(RAIZ, "scripts") not in sys.path:
+            sys.path.insert(0, os.path.join(RAIZ, "scripts"))
+        from comun import transcripts_claude as TC
+        t0, vistos, msgs = time.time(), set(), []
+        with open(ruta, "rb") as f:
+            for raw in f:
+                if b'"usage"' not in raw or b'"assistant"' not in raw:
+                    continue
+                m = (json.loads(raw).get("message") or {})
+                mid = m.get("id")
+                if not mid or mid in vistos or not m.get("usage"):
+                    continue
+                vistos.add(mid)
+                msgs.append({"usage": m["usage"], "modelo": m.get("model")})
+                if time.time() - t0 > tope_s:
+                    return None
+        return round(TC.unidades(msgs)["eq_modelo"] / 1e6, 3)
+    except Exception:
+        return None
+
+
 def subagente(ev):
     ruta = ev.get("agent_transcript_path") or ""
     tarea, ini = "", None
@@ -81,11 +107,17 @@ def subagente(ev):
         pass
     fin = dt.datetime.now().astimezone()
     t, p = tanda_pieza(tarea)
-    escribir({"tipo": "agente", "tanda": t, "pieza": p, "proceso": tarea[:160],
-              "agente": ev.get("agent_id"), "agent_type": ev.get("agent_type"),
-              "ini": ini.strftime("%Y-%m-%d %H:%M:%S") if ini else None, "fin": ahora(),
-              "seg": round((fin - ini).total_seconds(), 1) if ini else None,
-              "sesion": (ev.get("session_id") or "")[:8]})
+    fila = {"tipo": "agente", "tanda": t, "pieza": p, "proceso": tarea[:160],
+            "agente": ev.get("agent_id"), "agent_type": ev.get("agent_type"),
+            "ini": ini.strftime("%Y-%m-%d %H:%M:%S") if ini else None, "fin": ahora(),
+            "seg": round((fin - ini).total_seconds(), 1) if ini else None,
+            "sesion": (ev.get("session_id") or "")[:8]}
+    eqm = eqm_agente(ruta) if ruta else None          # 28-10: tokens del agente (M de EQ_MODELO)
+    if eqm is not None:
+        fila["eqm"] = eqm
+    if "/workflows/" in ruta.replace("\\", "/"):
+        fila["wf"] = True
+    escribir(fila)
 
 
 def main():
