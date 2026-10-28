@@ -468,3 +468,5 @@
 - (28-10) 28-10 · NON-STOP: ultracode NUNCA · Opus de código sólo si frena una entrega · ninguna otra sesión con agentes → reglas/SISTEMA-Y-PROTOCOLO.md § Agentes.
 - (28-10) 28-10 · FOUNDER: preparar = `reglas/FOUNDER-PREPARACION.md` (tope 2 h / 10 M → frena y avisa; 1 agente 1 pasada; fichas --decisiones-auto; contraste 1 vez por zona + por b-roll).
 - (28-10) 28-10 · FOUNDER = mismo trabajo → MISMO proceso (H65/H66) y vara 15,6 M EQ; capas nuevas de agentes sólo con OK de Leandro; 2× vara → frenar → reglas/FOUNDER-GRABACION-REAL.md § 1.
+- (28-10) 28-10: cartel GRANDE (mayúscula ≥ 50 px) pasa `cartel_contraste` con ≥ 3:1; el resto de los carteles, el eventual y el sub siguen en 4,5.
+- (28-10) 28-10: `ocultar_sub` = el sub hasta el CUADRO ANTERIOR al texto eventual (pisa el margen −0,07 s del 24-10).
