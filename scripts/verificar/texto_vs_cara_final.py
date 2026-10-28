@@ -41,6 +41,17 @@ v4 (07-10): en `verde` una cara cuenta como del que HABLA sólo si en su caja el
 (`_compose/av_nosubs_ORIGINAL.mp4` o `av_nosubs_prebroll.mp4` del mismo largo; mediana |ent−base| < `--umbral-aroll` 14 a
 54×96); `--cara-max` 0,50 (falsos de YuNet en las luces de la apertura); en `split` las cajas de cara se recortan en
 costura−100 (lo de abajo es b-roll).
+v6 (28-10) CACHÉ DE CABEZAS (rembg, lo caro) sin falsos: la caja de cabeza de rembg se reusa entre muestras (`--rembg-cada`
+5) SÓLO mientras el cuadro sea el mismo. Se recalcula (a) en la 1.ª muestra con texto después de cada BORDE DE COMPOSICIÓN
+(`bordes_composicion`: tramos split/verde/full, pips e inserts de compose.json, cambios de toma e `ins` de timeline.json,
+zooms.json, desenfoque, prefijo/sufijo) — en paralelo, planificado — y (b) si la muestra no trae rembg propio y la caché
+VENCIÓ (`_vencida`: otro modo, una cara del que habla nueva/movida > 15 % o que ya no está —YuNet corre en TODAS las
+muestras—, o la luma (gris 108×192) de la zona del que habla o de una cabeza cacheada SIN cara cambió > `--umbral-cache`).
+Mientras vale, la cabeza que salió de una cara YuNet SIGUE a esa cara (se recalcula con la cara de la muestra; de rembg sólo
+queda la altura del pelo). Antes la caja de la cabeza del split cruzaba al croma/a-roll y marcaba «sub sobre cabeza» (≥ 6
+falsos: H39 ad10/ad4, LOTAPA, FAMILIA, H46 ad5, H67-SI 6,4 s). El resumen dice cuántos rembg corrió y por qué
+(`--verbose-cache`: cada uno con su motivo). Prefijo/sufijo de `prefijo_sufijo.py` (planos MUDOS) = tramo «full»: nadie habla;
+sin base a-roll del mismo largo se usa la del a-roll corrida `prefijo_s` (y se AVISA si no hay ninguna).
 VISTO POR EL COORDINADOR (SÓLO él, después de MIRAR el choque; un agente `editor` no lo usa):
     ... texto_vs_cara_final.py <proy> adN --visto 35.6-36.6 "abuela del b-roll, no habla" [--tipo "TEXTO SOBRE TEXTO"]
 escribe `<pieza>/edit/_texto_cara_vistos.json` [{t0, t1, tipo, motivo, firma}] (firma = hash de 3 cuadros del ENTREGABLE a
@@ -138,13 +149,90 @@ def holgura(a, b):
     return max(b[1] - a[3], a[1] - b[3], b[0] - a[2], a[0] - b[2])
 
 
+def _json_de(e, nombre):
+    try:
+        return json.loads((e / nombre).read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def prefijo_sufijo_de(e):
+    """(D, E, out_end, out_total) de `timeline.json` si `prefijo_sufijo.py --aplicar` antepuso/pospuso planos mudos; si no, None."""
+    tl = _json_de(e, "timeline.json") or {}
+    if "prefijo_s" not in tl:
+        return None
+    try:
+        D, E = float(tl.get("prefijo_s") or 0.0), float(tl.get("sufijo_s") or 0.0)
+        return D, E, float(tl.get("out_end") or 0.0), float(tl.get("out_total") or 0.0)
+    except (TypeError, ValueError):
+        return None
+
+
 def tramos_comp(e):
-    """[(t0, t1, modo)] con modo full|split|verde|verde-esq (lectura de bordes_broll.tramos) + costura."""
+    """[(t0, t1, modo)] con modo full|split|verde|verde-esq (lectura de bordes_broll.tramos) + costura.
+    28-10: el PREFIJO y el SUFIJO de `prefijo_sufijo.py` son planos MUDOS (b-roll, endcard reciclada): nadie habla → «full»
+    (antes eran «aroll» y la persona de un sufijo/prefijo —R70-ad5 «hombre sonriendo», R69-ad4 doctor— contaba como el que habla)."""
     try:
         from bordes_broll import tramos
-        return tramos(e)
+        tr, cost = tramos(e)
     except Exception:  # noqa: BLE001
         return [], 1056
+    ps = prefijo_sufijo_de(e)
+    if ps:
+        D, E, fin, tot = ps
+        if D > 0.05:
+            tr = list(tr) + [(0.0, D, "full")]
+        if E > 0.05 and tot > fin:
+            tr = list(tr) + [(fin, tot, "full")]
+    return sorted(tr), cost
+
+
+def bordes_composicion(e, tr):
+    """28-10: instantes (s del entregable) donde CAMBIA lo que hay en cuadro — ahí la caja de cabeza de rembg de la muestra
+    anterior ya no vale. Bordes de los tramos (split/verde/full, también los planos de un mismo split), pips e inserts de
+    compose.json (incluidas las cards), cambios de toma e `ins` de timeline.json, zooms.json, desenfoque y prefijo/sufijo."""
+    bs = set()
+    for a_, b_, _m in tr:
+        bs.update((float(a_), float(b_)))
+    c = _json_de(e, "compose.json") or {}
+    for x in list(c.get("pips") or []) + list(c.get("inserts") or []):
+        for k in ("t0", "t1"):
+            try:
+                bs.add(float(x[k]))
+            except (KeyError, TypeError, ValueError):
+                pass
+    tl = _json_de(e, "timeline.json") or {}
+    for tk in tl.get("takes") or []:
+        for k in ("out0", "out1"):
+            try:
+                bs.add(float(tk[k]))
+            except (KeyError, TypeError, ValueError):
+                pass
+        for x in tk.get("ins") or []:
+            try:
+                bs.update((float(x[0]), float(x[1])))
+            except (IndexError, TypeError, ValueError):
+                pass
+    for k in ("prefijo_s", "out_end"):
+        try:
+            if k in tl:
+                bs.add(float(tl[k]))
+        except (TypeError, ValueError):
+            pass
+    zj = _json_de(e, "zooms.json")
+    for z in (zj if isinstance(zj, list) else []):
+        for k in ("t0", "t1"):
+            try:
+                bs.add(float(z[k]))
+            except (KeyError, TypeError, ValueError):
+                pass
+    dj = _json_de(e, "_desenfoque.json") or {}
+    for x in dj.get("tramos") or []:
+        try:
+            bs.update((float(x[0]), float(x[1])))
+        except (IndexError, TypeError, ValueError):
+            pass
+    return sorted(b for b in bs if b > 0.0)
 
 
 def modo_en(tr, t):
@@ -171,6 +259,8 @@ def del_hablante(modo, cx, cy, costura):
 
 UMBRAL_AROLL = 14.0     # mediana |entregable − base a-roll puro| (gris 54×96) bajo la cual una cara es la del que habla
 FPS_B = 30
+UMBRAL_CACHE = 12.0     # 28-10: mediana |cuadro − cuadro de la caché| (gris 108×192) en una cabeza cacheada → la caché vence
+MOV_CARA = 0.15         # 28-10: una cara del que habla movida > 15 % de su tamaño (o de otro tamaño) → la caché vence
 
 
 def base_pura(e, V):
@@ -180,11 +270,26 @@ def base_pura(e, V):
     enc_ = e / "av_nosubs_prebroll_enc.mp4"     # (V7 11-10) base con el MISMO encuadre que dejó zoom_tramos.py (si es más nueva que el prebroll)
     if enc_.exists() and cands[1].exists() and enc_.stat().st_mtime >= cands[1].stat().st_mtime:
         cands.insert(0, enc_)
+    leidas = []
     for p in cands:
         if p.exists():
             B = leer(p)
             if abs(len(B) - len(V)) <= 2:
                 return B, p.name
+            leidas.append((p, B))
+    # 28-10 (H67-SI cuerpo, 34,8 s): `prefijo_sufijo.py` alarga el entregable con planos mudos; si la base a-roll puro quedó
+    # del largo del a-roll (pieza armada antes del arreglo, o sin `--fuentes`), se usa CORRIDA `prefijo_s` cuadros. Fuera del
+    # a-roll (prefijo/sufijo = tramo «full», nadie habla) la «base» es el propio entregable.
+    ps = prefijo_sufijo_de(e)
+    if ps:
+        D, E = ps[0], ps[1]
+        o, extra = int(round(D * FPS_B)), int(round((D + E) * FPS_B))
+        for p, B in leidas:
+            if extra > 2 and abs(len(B) + extra - len(V)) <= 2:
+                Bx = V.copy()
+                n_ = max(0, min(len(B), len(V) - o))
+                Bx[o:o + n_] = B[:n_]
+                return Bx, f"{p.name} (corrida {D:g} s de prefijo, + {E:g} s de sufijo)"
     return None, None
 
 
@@ -412,7 +517,12 @@ def main():
     ap.add_argument("--seguidas", type=int, default=2, help="muestras consecutivas para ROJO")
     ap.add_argument("--cara-min", type=float, default=0.08, help="ancho mínimo de una cara «grande» (fracción)")
     ap.add_argument("--alto-min", type=int, default=50, help="alto mínimo de letra (px de 1920) para contar como capa")
-    ap.add_argument("--rembg-cada", type=int, default=5, help="rembg cada N muestras con texto (caro); en medio se reusa")
+    ap.add_argument("--rembg-cada", type=int, default=5, help="rembg cada N muestras con texto (caro); en medio se reusa "
+                    "SÓLO si el cuadro no cambió (28-10: borde de composición o caché vencida → se recalcula)")
+    ap.add_argument("--umbral-cache", type=float, default=UMBRAL_CACHE, help="mediana |cuadro − cuadro de la caché| (gris "
+                    "108×192) en la zona del que habla o en una cabeza cacheada sin cara sobre la cual la caché de rembg VENCE")
+    ap.add_argument("--verbose-cache", action="store_true", help="imprime cada rembg fuera del «cada N» (borde o caché "
+                    "vencida) y su motivo")
     ap.add_argument("--margen-cuello", type=int, default=5, help="px al CUELLO (cara×1,15 y cabeza+cuello rembg)")
     ap.add_argument("--sin-split", action="store_true", help="no correr el control de split (cara entera / split doble)")
     ap.add_argument("--doble-corr", type=float, default=0.8, help="correlación mínima para «SPLIT DOBLE»")
@@ -429,7 +539,7 @@ def main():
     ap.add_argument("--hoja", default=None, help="png de contacto con un cuadro del entregable por choque")
     ap.add_argument("--edit", default=None, help="carpeta edit/ (composición) si el entregable se pasa por ruta")
     ap.add_argument("--cara-max", type=float, default=0.50, help="ancho máximo de una cara (fracción): YuNet da «caras» "
-                    "de 60 % del cuadro en las luces de la apertura (SUSC ad2 0,0-0,4 s) que no existen en la base")
+                    "de 60 %% del cuadro en las luces de la apertura (SUSC ad2 0,0-0,4 s) que no existen en la base")
     ap.add_argument("--visto", nargs=2, metavar=("T0-T1", "MOTIVO"), default=None,
                     help="SÓLO EL COORDINADOR: anota en <pieza>/edit/_texto_cara_vistos.json un choque que MIRÓ y es falso "
                          "(con la firma de los cuadros del entregable) y sale; no corre el gate")
@@ -498,6 +608,13 @@ def main():
     if vistos_f and vistos_f.exists() and not a.sin_vistos:
         vistos = json.loads(vistos_f.read_text(encoding="utf-8"))
     Bg, Bnom = base_pura(e, Vg) if (e and e.exists()) else (None, None)
+    if Bg is None and any(m_ == "verde" for _a, _b, m_ in tr):
+        # 28-10: antes MUDO — sin base a-roll puro TODA cara de un b-roll detrás del croma/pip cuenta como la del que habla
+        print("   ⚠ sin base a-roll puro del largo del entregable (`_compose/av_nosubs_ORIGINAL.mp4` / `av_nosubs_prebroll.mp4`): en los "
+              "tramos «verde» toda cara cuenta como la del que habla (falsos posibles) — re-generarla del build actual "
+              "(con prefijo/sufijo: `prefijo_sufijo.py <T> <p> --fuentes`)")
+    elif Bnom and "corrida" in Bnom:
+        print(f"   (base a-roll puro {Bnom}: `prefijo_sufijo.py <T> <p> --fuentes` la deja del mismo largo)")
     # 24-10 (Leandro): sobre un DESENFOQUE (`desenfoque_tramo.py`, placa desenfocada y oscurecida) el texto eventual va al CENTRO encima de la
     # cara ilegible: esas muestras no cuentan como «texto sobre la cara» (sólo si el av_nosubs está de verdad desenfocado ahí)
     from desenfoque_ventanas import avisos as _av_desenf, cubierto as _en_desenf, tramos_aplicados as _tr_desenf  # noqa: E402
@@ -652,20 +769,44 @@ def main():
     # (20-10, PLAYGROUND velocidad) YuNet y rembg (lo caro de esta fase) de cada muestra con texto se calculan en hilos, en
     # orden y con ventana acotada; la lógica de choques sigue en serie sobre sus resultados (mismos cuadros, mismos umbrales).
     cps = [capas(prep[i][1], prep[i][0])[0] for i in range(len(prep))]
-    plan, _nc = [], 0
-    for _cp in cps:
-        plan.append((bool(_cp), bool(_cp) and _nc % a.rembg_cada == 0))
-        _nc += 1 if _cp else 0
+    # 28-10 (v6): rembg PLANIFICADO (en hilos) en la 1.ª muestra con texto, en la 1.ª después de cada BORDE de composición
+    # (±1 cuadro) o de un cambio de modo, y cada `--rembg-cada` muestras con texto desde el último. Antes era sólo «cada 5»
+    # contadas desde el arranque: la cabeza del split cruzaba al croma (H67-SI 6,4 s) y marcaba un sub sobre una cara que
+    # ya no estaba ahí. Entre medio la caché se reusa SÓLO si no venció (`_vencida`, abajo, con YuNet de ESA muestra).
+    import bisect
+    import math
+    bordes = bordes_composicion(e, tr) if (e and e.exists()) else []
+    plan, n_cada, n_borde, n_vencida = [], 0, 0, 0
+    _ult, _desde, _modo_r = None, 0, None
+    for i_, _cp in enumerate(cps):
+        if not _cp:
+            plan.append((False, False))
+            continue
+        t_ = prep[i_][0]
+        m_ = modo_en(tr, t_)
+        if _ult is None or _desde >= a.rembg_cada:
+            rem_ = True
+            n_cada += 1
+        else:
+            j_ = bisect.bisect_right(bordes, _ult - 1 / FPS_B)
+            rem_ = m_ != _modo_r or (j_ < len(bordes) and bordes[j_] <= t_ + 1 / FPS_B)
+            n_borde += 1 if rem_ else 0
+            if rem_ and a.verbose_cache:
+                print(f"   rembg t={t_:.2f} por BORDE ({_modo_r}→{m_}, bordes {[b for b in bordes if _ult - 1 / FPS_B < b <= t_ + 1 / FPS_B]})")
+        if rem_:
+            _ult, _desde, _modo_r = t_, 0, m_
+        _desde += 1
+        plan.append((True, rem_))
+
+    def _rembg(src_):
+        alfa_ = np.array(remove(Image.fromarray(src_), session=ses, only_mask=True))
+        return cv2.connectedComponentsWithStats((alfa_ > 128).astype(np.uint8))
 
     def _det(src_, rem_):
         if not hasattr(_loc, "y"):
             _loc.y = cv2.FaceDetectorYN.create(str(MODELO), "", (W, H), 0.7, 0.3, 5000)
         _, caras_ = _loc.y.detect(cv2.cvtColor(src_, cv2.COLOR_RGB2BGR))
-        lab_ = None
-        if rem_:
-            alfa_ = np.array(remove(Image.fromarray(src_), session=ses, only_mask=True))
-            lab_ = cv2.connectedComponentsWithStats((alfa_ > 128).astype(np.uint8))
-        return caras_, lab_
+        return caras_, (_rembg(src_) if rem_ else None)
 
     def _fase2_gen():
         pend = deque()
@@ -674,16 +815,76 @@ def main():
                 fb_ = next(gen_b, (None, None))[1] if gen_b else None
                 if i_ >= len(prep):
                     break
-                fut = ex.submit(_det, fb_ if fb_ is not None else fr_, plan[i_][1]) if plan[i_][0] else None
-                pend.append((i_, t_, fut))
+                src_ = fb_ if fb_ is not None else fr_
+                fut = ex.submit(_det, src_, plan[i_][1]) if plan[i_][0] else None
+                pend.append((i_, t_, fut, src_ if fut else None))
                 while len(pend) > 2 * n_hilos:
-                    j_, tj_, f_ = pend.popleft()
-                    yield j_, tj_, (f_.result() if f_ else None)
+                    j_, tj_, f_, s_ = pend.popleft()
+                    yield j_, tj_, (f_.result() if f_ else None), s_
             while pend:
-                j_, tj_, f_ = pend.popleft()
-                yield j_, tj_, (f_.result() if f_ else None)
+                j_, tj_, f_, s_ = pend.popleft()
+                yield j_, tj_, (f_.result() if f_ else None), s_
 
-    for i, t, res in _fase2_gen():
+    # 28-10 (v6) CACHÉ: {modo, mini (gris 108×192 del cuadro fuente), caras del que habla, cabezas [(caja, cara YuNet o None)]}
+    cache = None
+
+    def _mini(src_):
+        return cv2.resize(cv2.cvtColor(src_, cv2.COLOR_RGB2GRAY), (108, 192), interpolation=cv2.INTER_AREA).astype(np.int16)
+
+    def _dif(m1, m2, caja):
+        """mediana |m1 − m2| (minis 108×192) dentro de `caja` (1080×1920)."""
+        x0, y0, x1, y1 = [int(round(v / 10)) for v in caja]
+        x0, y0 = max(0, x0), max(0, y0)
+        x1, y1 = min(108, max(x1, x0 + 2)), min(192, max(y1, y0 + 2))
+        if x1 <= x0 or y1 <= y0:
+            return 0.0
+        return float(np.median(np.abs(m1[y0:y1, x0:x1] - m2[y0:y1, x0:x1])))
+
+    def _zona(modo_):
+        """dónde puede estar el que habla en este modo (1080×1920; misma lectura que `del_hablante`)."""
+        return {"split": (0, 0, 1080, costura), "split-inv": (0, costura, 1080, 1920), "verde-esq": (0, 1152, 540, 1920),
+                "verde": (162, 0, 918, 1920)}.get(modo_, (0, 0, 1080, 1920))
+
+    def _par(f, fs):
+        """la cara de `fs` que es la MISMA que f (centro a ≤ 0,5×ancho, ancho ×0,7-1,43), la más cercana; o None."""
+        cx, cy, w = (f[0] + f[2]) / 2, (f[1] + f[3]) / 2, max(1.0, f[2] - f[0])
+        mejor, dm = None, None
+        for g in fs:
+            d = math.hypot((g[0] + g[2]) / 2 - cx, (g[1] + g[3]) / 2 - cy)
+            if d <= 0.5 * w and 0.7 <= (g[2] - g[0]) / w <= 1.43 and (dm is None or d < dm):
+                mejor, dm = g, d
+        return mejor
+
+    def _vencida(modo_, caras_, mini_):
+        """motivo por el que la caché de cabezas ya NO vale para esta muestra, o None (se reusa)."""
+        if cache is None:
+            return "sin caché"
+        if modo_ == "full":
+            return None             # nadie habla: ninguna cabeza se usa
+        if modo_ != cache["modo"]:
+            return f"modo {cache['modo']}→{modo_}"
+        for f in cache["caras"]:
+            g = _par(f, caras_)
+            if g is None:
+                return "una cara de la caché ya no está"
+            w = max(1.0, f[2] - f[0])
+            if math.hypot((g[0] + g[2] - f[0] - f[2]) / 2, (g[1] + g[3] - f[1] - f[3]) / 2) > MOV_CARA * w \
+                    or not (1 / (1 + MOV_CARA) <= (g[2] - g[0]) / w <= 1 + MOV_CARA):
+                return "cara movida"
+        for g in caras_:
+            if _par(g, cache["caras"]) is None:
+                return "cara nueva"
+        d = _dif(mini_, cache["mini"], _zona(modo_))
+        if d > a.umbral_cache:
+            return f"cuadro cambió ({d:.0f})"
+        for cab, f in cache["cabezas"]:
+            if f is None and del_hablante(modo_, (cab[0] + cab[2]) / 2, (cab[1] + cab[3]) / 2, costura):
+                d = _dif(mini_, cache["mini"], cab)
+                if d > a.umbral_cache:
+                    return f"cabeza sin cara cambió ({d:.0f})"
+        return None
+
+    for i, t, res, src in _fase2_gen():
         muestras += 1
         cp = cps[i]
         if not cp:
@@ -705,8 +906,17 @@ def main():
                 cx_, cw_ = (x + w / 2) * 2, w * 2
                 cajas_cara.append(("cuello", (cx_ - 0.35 * cw_, (y + h * 0.85) * 2, cx_ + 0.35 * cw_, (y + h * (1 + a.cuello_alto)) * 2),
                                    a.margen_cuello))
-        if (con_texto - 1) % a.rembg_cada == 0:
-            heads_cache = []
+        mini = None
+        if lab_res is None:
+            mini = _mini(src)
+            motivo = _vencida(modo, caras_g, mini)
+            if motivo:
+                lab_res = _rembg(src)
+                n_vencida += 1
+                if a.verbose_cache:
+                    print(f"   rembg t={t:.2f} por CACHÉ VENCIDA: {motivo}")
+        if lab_res is not None:
+            heads_cache, cab_caras = [], []
             nlab, lab, st, _ = lab_res
             for c in range(1, nlab):
                 if st[c, cv2.CC_STAT_AREA] < 15000:
@@ -728,13 +938,29 @@ def main():
                         # la pared/cámara: SUSC ad3 0,2-1,0 s, cartel a 100 px del pelo marcado «sobre la cabeza»)
                         cab = (f[0] - 0.15 * (f[2] - f[0]), (f[1] - 0.1 * (f[3] - f[1]) if a.pelo_yunet else tope_pelo(lab == c, (f[2] - f[0]) / 2, hb[1])), f[2] + 0.15 * (f[2] - f[0]), f[1] + 0.75 * (f[3] - f[1]))
                     else:
+                        f = None
                         fil = np.where((lab == c).any(1))[0]
                         anc = (lab[fil[0]:fil[0] + max(2, int((fil[-1] - fil[0]) * 0.15))] == c).sum(1)
                         ac = float(np.median(anc[anc > 0])) * 2 if (anc > 0).any() else (hb[2] - hb[0]) * 0.5
                         cab = (hb[0], hb[1], hb[2], min(hb[3], hb[1] + 1.25 * ac))
                     heads_cache.append(("cabeza", cab, a.margen_cuello))
+                    cab_caras.append(f)
+            cache = {"modo": modo, "mini": mini if mini is not None else _mini(src), "caras": list(caras_g),
+                     "cabezas": [(h[1], f_) for h, f_ in zip(heads_cache, cab_caras)]}
+            cabezas_t = heads_cache
+        else:
+            # 28-10 (v6): caché vigente — la cabeza que salió de una cara YuNet SIGUE a esa cara en esta muestra (mismo
+            # cálculo que arriba con la cara de ahora; del rembg sólo queda la altura del pelo sobre la frente, escalada)
+            cabezas_t = []
+            for cab, f in cache["cabezas"]:
+                g = _par(f, caras_g) if f is not None else None
+                if g is not None:
+                    w1, h1 = g[2] - g[0], g[3] - g[1]
+                    off = (f[1] - cab[1]) * h1 / max(1.0, f[3] - f[1])
+                    cab = (g[0] - 0.15 * w1, g[1] - off, g[2] + 0.15 * w1, g[1] + 0.75 * h1)
+                cabezas_t.append(("cabeza", cab, a.margen_cuello))
         # la cache de rembg se reusa entre muestras: el filtro de hablante se aplica por muestra (el modo cambia)
-        cajas_cara += [h for h in heads_cache
+        cajas_cara += [h for h in cabezas_t
                        if del_hablante(modo, (h[1][0] + h[1][2]) / 2, (h[1][1] + h[1][3]) / 2, costura)
                        and (modo != "verde" or es_aroll_puro(Vg, Bg, t, h[1]))]
         if modo == "split":
@@ -871,7 +1097,8 @@ def main():
                                    f"a otro alto (corr > {a.doble_corr}) en {doble}/{tot} muestras"))
     print(f"===== {video.name} · {a.desde:.1f}-{hasta:.1f} s · paso {a.paso} · {muestras} cuadros "
           f"({con_texto} con texto) · {'ASS ' + str(len(ass)) + ' ev' if ass else 'sin ASS'} · "
-          f"{'con base' if base else 'sin base'} · {time.time() - t_ini:.0f} s")
+          f"{'con base' if base else 'sin base'} · rembg {n_cada + n_borde + n_vencida} (cada {a.rembg_cada}: {n_cada} · "
+          f"bordes: {n_borde} · caché vencida: {n_vencida}) · {time.time() - t_ini:.0f} s")
     for m_ in visto_msgs:
         print("   " + m_)
     for l_ in _av_desenf(vent_desenf, a.desde, hasta):
