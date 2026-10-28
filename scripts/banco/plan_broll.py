@@ -366,6 +366,10 @@ def armar(proy, pieza, plan):
             avis.append(f"#{n} el índice ve TEXTO en el cuadro («{tv.strip()[:40]}»): texto_vs_cara_final lo marca (R4-ANG ad3 «LOUD»)")
         if _usado(k, led):
             prob.append(("USADO", f"#{n} {Path(k).stem}"))
+        if ruta.exists() and not (g or loc):
+            # 28-10 (H66 cuerpo #69): un stock sin índice se elegía por el NOMBRE (traía mano + libro) → aviso
+            avis.append(f"#{n} SIN_INDICE {k}: nadie lo miró (manos/personas/objetos/texto) → "
+                        f"`stock_video.py --indexar <clip>` (stock) o mirarlo con leer_frames antes de elegirlo")
         sinp_idx, _ = EB.tipo_persona(g, loc) if (g or loc) else (None, [])
         pers = bool(c.get("persona"))
         if sinp_idx is not None and sinp_idx == pers:

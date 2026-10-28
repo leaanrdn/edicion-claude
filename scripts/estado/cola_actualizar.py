@@ -74,6 +74,24 @@ def _carpeta_cola(T):
     return cands[0] if cands else DL / T
 
 
+def _cola_compartida(T, td):
+    """`Downloads/FOUNDER/*/_SIGUIENTE-SESION.md` (no la de la propia tanda) cuyo texto nombra la tanda; None si no hay."""
+    fo = DL / "FOUNDER"
+    nombres = {str(td.name).lower(), Path(str(T)).name.lower()} - {""}
+    if not fo.is_dir():
+        return None
+    for d in sorted(fo.iterdir()):
+        q = d / "_SIGUIENTE-SESION.md"
+        if d.is_dir() and d.resolve() != Path(td).resolve() and q.is_file():
+            try:
+                txt = q.read_text(encoding="utf-8", errors="ignore").lower()
+            except OSError:
+                continue
+            if any(re.search(rf"(?<![\w-]){re.escape(n)}(?![\w-])", txt) for n in nombres):
+                return q
+    return None
+
+
 def num(s):
     """68.4 -> «68,4» · 37.17 -> «37,17» (no inventa decimales que la medida no trae)."""
     if not isinstance(s, (int, float)):
@@ -165,6 +183,17 @@ def main(argv):
     if otra and not seco:
         print("!! --cola sólo con --seco (no pisa otra cola)")
         return 2
+    compartida = False
+    if not cola.exists() and not otra:
+        # 28-10 (H66): los proyectos FOUNDER de una renovada comparten UNA cola (`FOUNDER/FOUNDER-H66-H69/`) → rc 2 en cada
+        # pieza. Se busca la cola que NOMBRA a la tanda; ahí sólo se tocan las filas cuya TAREA nombra la tanda (las piezas
+        # adN se repiten entre proyectos) y no se agregan filas. Sin ninguna cola → rc 0.
+        comp = _cola_compartida(T, td)
+        if not comp:
+            print(f"{td.name}: sin cola propia (ni una cola compartida de Downloads/FOUNDER/ que la nombre) — nada que actualizar")
+            return 0
+        cola, hist, compartida = comp, comp.parent / "_HISTORIAL.md", True
+        print(f"(cola compartida: {comp.parent.name}/_SIGUIENTE-SESION.md nombra a {td.name}; sólo filas que nombran la tanda)")
     if not cola.exists():
         print(f"!! no existe {cola}")
         return 2
@@ -182,7 +211,7 @@ def main(argv):
         if not c:
             en_tabla = False if ln.strip() == "" or ln.startswith("#") else en_tabla
             nuevas.append(ln); continue
-        if not en_tabla or set(c[0]) <= {"-", ":"}:
+        if not en_tabla or set(c[0]) <= {"-", ":"} or (compartida and td.name.lower() not in c[1].lower()):
             nuevas.append(ln); continue
         p = pieza_de_tarea(c[1], list(por_pieza))
         if not p or p in vistas:
@@ -206,6 +235,10 @@ def main(argv):
     # fila `<k>-adN` de la tabla; antes sólo se avisaba y el coordinador las escribía a mano.
     agregadas = []
     pendientes = sorted((p for p in sin_fila if linea_estado(T, por_pieza[p])[1]), key=lambda p: (int(re.sub(r"\D", "", p) or 0), p))
+    if compartida:   # en la cola compartida no se agregan filas: se muestra la línea de estado de cada pieza
+        for p in sorted(por_pieza):
+            print(f"   {td.name} {p}: {linea_estado(T, por_pieza[p])[0]}")
+        pendientes = []
     if pendientes:
         pos, pref = None, None
         for i, ln in enumerate(nuevas):

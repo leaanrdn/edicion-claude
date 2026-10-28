@@ -359,7 +359,70 @@
   "inicio": "2026-10-26 05:53:03"
  },
  "FOUNDER-H66-R1-SUPLEMENTO": {
-  "inicio": "2026-10-27 19:44:58"
+  "inicio": "2026-10-27 19:44:58",
+  "cierre": "2026-10-28 00:46:10",
+  "total_M": 42.3,
+  "agentes_M": 25.6,
+  "coordinador_M": 16.7,
+  "ventana": [
+   "2026-10-27 16:44",
+   "2026-10-28 00:46"
+  ],
+  "agentes_u": {
+   "crudo": 25620781,
+   "eq": 4011865,
+   "eq_modelo": 4011865,
+   "pasos": 325,
+   "in": 656,
+   "cw": 723749,
+   "cr": 24770481,
+   "out": 125895,
+   "por_modelo": {
+    "claude-sonnet-5-5": {
+     "pasos": 325,
+     "crudo": 25620781,
+     "eq": 4011865,
+     "eq_modelo": 4011865
+    }
+   }
+  },
+  "coordinador_u": {
+   "crudo": 16670451,
+   "eq": 2559852,
+   "eq_modelo": 4731966,
+   "pasos": 135,
+   "in": 322,
+   "cw": 372436,
+   "cr": 16202955,
+   "out": 94738,
+   "por_modelo": {
+    "claude-opus-5-5": {
+     "pasos": 134,
+     "crudo": 16670451,
+     "eq": 2559852,
+     "eq_modelo": 4731966
+    },
+    "<synthetic>": {
+     "pasos": 1,
+     "crudo": 0,
+     "eq": 0,
+     "eq_modelo": 0
+    }
+   }
+  },
+  "piezas_n": 6,
+  "piezas": [
+   "ad1",
+   "ad2",
+   "ad3",
+   "ad4",
+   "ad5",
+   "ad6"
+  ],
+  "total_crudo": 42291232,
+  "total_eq": 6571718,
+  "total_eq_modelo": 8743831,
+  "total_pasos": 460
  },
  "FOUNDER-H67-R1-SILENCIO": {
   "inicio": "2026-10-27 23:01:09"

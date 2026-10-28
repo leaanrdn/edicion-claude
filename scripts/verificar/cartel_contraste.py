@@ -16,7 +16,17 @@ CÓMO MIDE (la misma vara que `qa_contraste_render.medir` / `contraste_capa.py`)
   · PANTALLA DIVIDIDA (instante dentro de un plano `split` de `edit/split.json`): cada mitad (arriba/abajo de
     `costura_y`) se mide por SEPARADO; las dos tienen que llegar (Leandro 22-10 noche: «en split, las dos mitades»).
   · Un instante sin tinta medible con la ventana sacada de la config = «NO SE VE» (el texto no se separa del fondo) → rojo.
+  · 28-10 (H66 cuerpo «60 días de garantía», FALSO ROJO 1,4:1 que Leandro leyó perfecto): en los estilos SIN caja
+    (sombra · contorno · mayuscula · renglon), cuando la letra NO aclara el cuadro (no hay «texto»), se ubica por su
+    COLOR (el del estilo + los de `--palabras-estilo`; el DOMINANTE): píxel que cambió, cerca de ese color y que NO es el
+    fondo oscurecido por la sombra. Núcleo = esa letra erosionada; anillo = 1-6 px alrededor en `final_txt` (la sombra/nube
+    que tiene REALMENTE atrás) → WCAG con la luminancia de R,G,B (la letra es de color; el atajo gris subestima el dorado:
+    4,4 vs 4,8). Modo «letra». Antes, una letra que OSCURECE el cuadro (dorado #C8941E sobre pared clara) caía en «caja»:
+    tomaba la PARED entre letras (184) como letra y la letra dorada + sombra (153) como fondo. Si el color no aparece,
+    sigue «caja» como siempre; estilos CON caja y letras que aclaran: sin cambios.
 Salida del rojo (SUBS-CARTELES-OVERLAYS § CARTEL INICIAL): sombreado más fuerte (`--sombra fuerte`) o CARTEL CON FONDO.
+  · 28-10 (H66 cuerpo): si el texto es EVENTUAL (misma vara que texto_pantalla: `--eventual`, o `--desde` > 0 sin `--cartel`) la
+    caja está PROHIBIDA → la salida que se sugiere es «subí `--sombra-ganancia` (p. ej. 1.5) o pasá la letra a blanco».
 NO CUBRE: subtítulos (los mide `qa_contraste_render.py`), textos eventuales de ugc-dinámico/remotion.
 """
 import argparse
@@ -38,6 +48,14 @@ from qa_contraste_render import contraste  # noqa: E402
 DL = AQUI.parents[2]
 UMBRAL = 25          # luma que el texto tiene que sumarle al cuadro para contar como tinta
 MIN_PX = 400
+# 28-10 (H66): color de la LETRA por estilo SIN caja (espejo de texto_pantalla.ESTILOS[estilo][2]) y nombres de
+# `--palabras-estilo` (espejo de texto_pantalla._COL_NOM). Estilos CON caja → [] = modo «letra» apagado (sigue «caja»).
+LETRA_SIN_CAJA = {"sombra": (255, 255, 255), "contorno": (255, 255, 255), "mayuscula": (255, 255, 255),
+                  "renglon": (255, 255, 255)}
+COL_NOM = {"amarillo": (255, 216, 0), "dorado": (224, 156, 36), "blanco": (255, 255, 255), "rojo": (230, 32, 40),
+           "negro": (16, 16, 16)}
+TOL_COLOR = 40       # distancia máx. por canal entre el píxel quemado y el color de la letra (compresión)
+TOL_SOMBRA = 14      # residuo RGB bajo el cual un píxel es «el fondo oscurecido» (sombra negra), no letra
 
 
 def _f(mask, k, maxf=True):
@@ -45,8 +63,83 @@ def _f(mask, k, maxf=True):
     return np.asarray(m.filter(ImageFilter.MaxFilter(k) if maxf else ImageFilter.MinFilter(k)), dtype=bool)
 
 
-def medir(a0, a1):
-    """(contraste, luma núcleo, luma anillo, modo) o None, sobre dos cuadros gris float del MISMO recorte."""
+def colores_letra(estilo, opts):
+    """28-10: colores RGB con que se pintó la letra (estilo SIN caja + `--palabras-estilo`); [] si el estilo lleva caja."""
+    import re
+    base = LETRA_SIN_CAJA.get((estilo or "").strip())
+    if base is None:
+        return []
+    cols = [base]
+    o = opts or ""
+    i = o.find("--palabras-estilo")
+    for c in (re.findall(r"color\W+([0-9A-Fa-f]{6}\b|[A-Za-z]+)", o[i:]) if i >= 0 else []):
+        rgb = COL_NOM.get(c.lower())
+        if rgb is None and re.fullmatch(r"[0-9A-Fa-f]{6}", c):
+            rgb = (int(c[0:2], 16), int(c[2:4], 16), int(c[4:6], 16))
+        if rgb and rgb not in cols:
+            cols.append(rgb)
+    return cols
+
+
+def _lum(rgb):
+    """Luminancia relativa WCAG de un color sRGB 0-255 (por canal, no del gris)."""
+    c = np.asarray(rgb, dtype=float) / 255.0
+    c = np.where(c <= 0.03928, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+    return float(0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2])
+
+
+def _gris(rgb):
+    return float(0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2])
+
+
+def medir_letra(c0, c1, colores):
+    """28-10: (contraste, gris núcleo, gris anillo, "letra") o None, sobre dos cuadros RGB float del MISMO recorte.
+    Letra = píxel que cambió, a ≤ TOL_COLOR de un color de la letra y que NO es el fondo oscurecido (c1 ≈ s·c0, s ≤ 1:
+    eso es la sombra negra). Anillo = 1-6 px alrededor de la letra en el cuadro quemado (lo que tiene atrás de verdad)."""
+    dif = np.abs(c1 - c0).max(axis=2) > UMBRAL
+    if dif.sum() < MIN_PX:
+        return None
+    n0 = (c0 * c0).sum(axis=2)
+    s = (c1 * c0).sum(axis=2) / np.maximum(n0, 1.0)
+    resid = np.sqrt(((c1 - s[..., None] * c0) ** 2).sum(axis=2))
+    sombra = (n0 > 900) & (s <= 1.0) & (resid < TOL_SOMBRA)
+    capas = []
+    for col in colores:
+        cerca = np.abs(c1 - np.asarray(col, dtype=float)).max(axis=2) <= TOL_COLOR
+        g = cerca & dif & (~sombra if _gris(col) > 60 else True)  # letra negra = color de sombra: no se descarta
+        capas.append(_f(_f(g, 3, maxf=False), 3))                 # apertura: fuera píxeles sueltos
+    todas = np.logical_or.reduce(capas)
+    letra = max(capas, key=lambda g: int(g.sum()))                # el color DOMINANTE (no el promedio blanco+acento)
+    if letra.sum() < MIN_PX:
+        return None
+    nuc = _f(letra, 5, maxf=False)
+    anillo = _f(letra, 13) & ~_f(todas, 3)
+    if nuc.sum() < 200 or anillo.sum() < 200:
+        return None
+    cn, ca = c1[nuc].mean(axis=0), c1[anillo].mean(axis=0)
+    ln, la = _lum(cn), _lum(ca)
+    return (max(ln, la) + 0.05) / (min(ln, la) + 0.05), _gris(cn), _gris(ca), "letra"
+
+
+_RGB = {}
+
+
+def _cuadro_rgb(ruta, t):
+    """Cuadro RGB (H×W×3 uint8) o None; mismo ffmpeg que cartel_caracteres._cuadro pero rgb24."""
+    import subprocess
+    k = (str(ruta), round(t, 3))
+    if k not in _RGB:
+        cmd = ["ffmpeg", "-v", "error", "-ss", f"{max(0.0, t):.3f}", "-i", str(ruta), "-frames:v", "1",
+               "-vf", f"scale={CC.W}:{CC.H}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]
+        raw = subprocess.run(cmd, capture_output=True, creationflags=getattr(CC, "NO_WINDOW", 0)).stdout
+        _RGB[k] = np.frombuffer(raw, np.uint8).reshape(CC.H, CC.W, 3) if len(raw) == CC.W * CC.H * 3 else None
+    return _RGB[k]
+
+
+def medir(a0, a1, c0=None, c1=None, colores=None):
+    """(contraste, luma núcleo, luma anillo, modo) o None, sobre dos cuadros gris float del MISMO recorte.
+    Orden: «texto» (la letra ACLARA el cuadro) → 28-10 «letra» (estilo sin caja: `colores` + cuadros RGB `c0`/`c1`; la
+    letra NO aclara, p. ej. dorado sobre pared clara) → «caja»."""
     sube = (a1 - a0) > UMBRAL
     if sube.sum() >= MIN_PX:
         nuc = _f(sube, 5, maxf=False)
@@ -54,6 +147,10 @@ def medir(a0, a1):
         if nuc.sum() >= 200 and anillo.sum() >= 200:
             ln, la = float(a1[nuc].mean()), float(a1[anillo].mean())
             return contraste(ln, la), ln, la, "texto"
+    if colores and c0 is not None and c1 is not None:
+        m = medir_letra(c0, c1, colores)
+        if m is not None:
+            return m
     baja = (a0 - a1) > UMBRAL                       # caja (o sombra) que oscurece: el texto vive adentro
     if baja.sum() >= 5000:
         zona = _f(baja, 9)
@@ -75,24 +172,41 @@ def _split(edit):
         return None, []
 
 
+def es_eventual(opts):
+    """28-10: la MISMA vara que texto_pantalla.py (`eventual = --eventual o (--desde > 0 y sin --cartel)`): ahí la caja está prohibida."""
+    import re
+    o = opts or ""
+    if re.search(r"--eventual\b", o):
+        return True
+    m = re.search(r"--desde\s+(-?[\d.]+)", o)
+    return bool(m) and float(m.group(1)) > 0 and not re.search(r"--cartel\b", o)
+
+
+SALIDA_CARTEL = "sombreado fuerte o cartel con fondo"
+SALIDA_EVENTUAL = "texto EVENTUAL (caja prohibida): subí `--sombra-ganancia` (p. ej. 1.5) o pasá la letra a blanco"
+
+
 def ventanas(tdir, pieza):
-    """[(nombre, texto, t0, t1, de_config)]; sin t0/t1 en la config, los tramos donde final_txt difiere de final."""
+    """[(nombre, texto, t0, t1, de_config, eventual, colores_letra)]; sin t0/t1 en la config, los tramos donde final_txt
+    difiere de final."""
     items, avisos = CC.armar_items(tdir, pieza)
     out, sin_v = [], []
     for it in items:
+        ev = es_eventual(it.get("opts"))
+        cols = colores_letra(it.get("estilo"), it.get("opts"))
         for k, f in enumerate(it["fases"]):
             nom = it["nombre"] + (f" fase {k + 1}" if len(it["fases"]) > 1 else "")
             if f.get("t0") is not None and f.get("t1") is not None and f["t1"] > f["t0"]:
-                out.append((nom, f.get("texto") or it["texto"], float(f["t0"]), float(f["t1"]), True))
+                out.append((nom, f.get("texto") or it["texto"], float(f["t0"]), float(f["t1"]), True, ev, cols))
             else:
-                sin_v.append((nom, f.get("texto") or it["texto"]))
+                sin_v.append((nom, f.get("texto") or it["texto"], ev, cols))
     if sin_v and items:
         segs = CC.detectar_segmentos(items[0]["previo"], items[0]["video"])
-        usados = {(round(a, 1), round(b, 1)) for _, _, a, b, _ in out}
+        usados = {(round(v[2], 1), round(v[3], 1)) for v in out}
         libres = [s for s in segs if not any(abs(s[0] - u[0]) < 0.5 for u in usados)]
-        for i, (nom, tx) in enumerate(sin_v):
+        for i, (nom, tx, ev, cols) in enumerate(sin_v):
             if i < len(libres):
-                out.append((nom, tx, libres[i][0], libres[i][1], False))
+                out.append((nom, tx, libres[i][0], libres[i][1], False, ev, cols))
             else:
                 avisos.append(f"{nom}: sin ventana (ni en la config ni en el video)")
     return out, avisos
@@ -113,7 +227,7 @@ def medir_pieza(tdir, pieza, minimo=4.5):
     cy, tramos_split = _split(edit)
     vs, av = ventanas(tdir, pieza)
     res["avisos"] += av
-    for nom, tx, t0, t1, de_cfg in vs:
+    for nom, tx, t0, t1, de_cfg, ev, cols in vs:
         filas, malos = [], 0
         for fr in (0.15, 0.5, 0.85):
             t = t0 + fr * (t1 - t0)
@@ -122,6 +236,13 @@ def medir_pieza(tdir, pieza, minimo=4.5):
                 filas.append(f"{t:6.2f}s  sin cuadro")
                 continue
             a0, a1 = a0.astype(float), a1.astype(float)
+            rgb = []                                  # 28-10: cuadros RGB sólo si hacen falta (modo «letra»)
+
+            def _rgb():
+                if not rgb:
+                    r0, r1 = _cuadro_rgb(base, t), _cuadro_rgb(video, t)
+                    rgb.extend([r0.astype(float), r1.astype(float)] if r0 is not None and r1 is not None else [None, None])
+                return rgb
             en_split = cy is not None and any(a <= t < b for a, b in tramos_split)
             partes = [("arriba", slice(0, cy)), ("abajo", slice(cy, CC.H))] if en_split else [("", slice(0, CC.H))]
             medidas = []
@@ -130,6 +251,10 @@ def medir_pieza(tdir, pieza, minimo=4.5):
                 if en_split and d.sum() < MIN_PX:
                     continue                      # el cartel no toca esta mitad
                 m = medir(a0[sl], a1[sl])
+                if cols and (m is None or m[3] != "texto"):   # 28-10: la letra no aclara → se ubica por su color
+                    c0, c1 = _rgb()
+                    if c0 is not None:
+                        m = medir(a0[sl], a1[sl], c0[sl], c1[sl], cols)
                 medidas.append((lado, m))
             if not medidas:
                 medidas = [("", None)]
@@ -146,7 +271,8 @@ def medir_pieza(tdir, pieza, minimo=4.5):
                 mal = k < minimo
                 malos += mal
                 filas.append(f"{'!!' if mal else '  '} {t:6.2f}s{etq}  {k:5.1f}:1  ({modo}: núcleo {ln:.0f} · anillo {la:.0f})")
-        res["textos"].append({"nombre": nom, "texto": tx, "t0": t0, "t1": t1, "filas": filas, "rojo": malos > 0})
+        res["textos"].append({"nombre": nom, "texto": tx, "t0": t0, "t1": t1, "filas": filas, "rojo": malos > 0, "eventual": ev,
+                              "salida": (SALIDA_EVENTUAL if ev else SALIDA_CARTEL) if malos else None})
         res["rojo"] |= malos > 0
     return res
 
@@ -178,14 +304,21 @@ def main():
         print(f"cartel_contraste {tdir.name} {a.pieza}: OK - {msg}")
         return 0
     for r in res["textos"]:
-        print(f"{'ROJO' if r['rojo'] else 'ok  '} {r['nombre']} {r['t0']:.2f}-{r['t1']:.2f}s «{r['texto'][:40]}»")
+        print(f"{'ROJO' if r['rojo'] else 'ok  '} {r['nombre']} {r['t0']:.2f}-{r['t1']:.2f}s «{r['texto'][:40]}»"
+              + (" [eventual]" if r.get("eventual") else ""))
         for f in r["filas"]:
             print(f"     {f}")
+        if r.get("salida"):
+            print(f"     → salida: {r['salida']}")
     for av in res["avisos"]:
         print(f"   ~ {av}")
     n_r = sum(r["rojo"] for r in res["textos"])
+    rojos = [r for r in res["textos"] if r["rojo"]]
+    salida = (SALIDA_EVENTUAL if all(r.get("eventual") for r in rojos) else
+              SALIDA_CARTEL if not any(r.get("eventual") for r in rojos) else
+              f"cartel: {SALIDA_CARTEL} · {SALIDA_EVENTUAL}") if rojos else SALIDA_CARTEL
     print(f"cartel_contraste {tdir.name} {a.pieza}: {'ROJO' if n_r else 'OK'} ({len(res['textos'])} texto(s), {n_r} en rojo; "
-          f"mínimo {a.minimo}:1; salida: sombreado fuerte o cartel con fondo)")
+          f"mínimo {a.minimo}:1; salida: {salida})")
     return 1 if n_r else 0
 
 

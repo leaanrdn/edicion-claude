@@ -31,6 +31,26 @@ sys.stdout.reconfigure(encoding="utf-8")
 W, H = 1080, 1920
 
 
+def leer_corte(s):
+    """«x0,y0,x1,y1[@t0-t1]» (1080×1920) -> (x0, y0, x1, y1 a media resolución, t0, t1)."""
+    caja, _, tt = str(s).partition("@")
+    x0, y0, x1, y1 = (int(float(v)) // 2 for v in caja.split(","))
+    t0, t1 = (float(v) for v in tt.split("-", 1)) if tt else (float("-inf"), float("inf"))
+    return x0, y0, x1, y1, t0, t1
+
+
+def cortar_cajas(alfa, cortes, t, ancho=2):
+    """Pone en 0 el BORDE (ancho px) de cada caja activa en `t`: separa en componentes distintos lo de adentro y lo de afuera."""
+    h, w = alfa.shape[:2]
+    for x0, y0, x1, y1, t0, t1 in cortes:
+        if not (t0 <= t <= t1):
+            continue
+        for ya, yb, xa, xb in ((y0 - ancho, y0 + ancho, x0, x1), (y1 - ancho, y1 + ancho, x0, x1),
+                               (y0, y1, x0 - ancho, x0 + ancho), (y0, y1, x1 - ancho, x1 + ancho)):
+            alfa[max(0, ya):min(h, yb), max(0, xa):min(w, xb)] = 0
+    return alfa
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("con")
@@ -44,6 +64,10 @@ def main():
                     help="x0,y0,x1,y1 (1080×1920) que se BORRA del alfa antes de separar personas — p. ej. "
                          "el PIP de croma, que queda pegado a la persona de fondo y el componente conexo las "
                          "fundía en una sola con «hombros» falsos (R67-c4, 27-09). El PIP se mide aparte.")
+    ap.add_argument("--cortar-caja", action="append", default=[],
+                    help="28-10: x0,y0,x1,y1[@t0-t1] (1080×1920): CORTA el alfa en el BORDE de la caja (no la borra), sólo en "
+                         "ese tramo — el PIP de esquina (`compose.json` pips[]) y la persona del fondo se miden como DOS "
+                         "personas (fundidas daban «hombros» falsos: H66 cuerpo 22,3 s). Lo pasa cierre_pieza.")
     ap.add_argument("--pisa-pelo", action="store_true",
                     help="13-10 (Leandro, H32 ad7): el CARTEL/titular PUEDE pisar el pelo; la «cabeza» pasa a ser la "
                          "caja de la CARA (YuNet, de las cejas para abajo) + cuello. Sin cara detectada rige la "
@@ -65,6 +89,9 @@ def main():
     A = leer_video(a.con, W, H, a.desde, a.paso, n).astype(np.int16)
     B = leer_video(a.sin, W, H, a.desde, a.paso, n)
     k = min(len(A), len(B))
+    cortes = [leer_corte(s) for s in a.cortar_caja]
+    if cortes:
+        print(f"   (pip de esquina separado del fondo: {len(cortes)} caja(s) cortada(s) en su tramo)")
     choques, peor = 0, None
     print(f"===== {Path(a.con).parent.parent.name}/{Path(a.con).name}  {a.desde:.2f}-{a.hasta:.2f}s · {k} cuadros")
     for i in range(k):
@@ -86,6 +113,7 @@ def main():
         for cj in a.sin_caja:
             x0, y0, x1, y1 = (int(v) // 2 for v in cj.split(","))
             alfa[y0:y1, x0:x1] = 0
+        cortar_cajas(alfa, cortes, t)
         nlab, lab, st, _ = cv2.connectedComponentsWithStats((alfa > 128).astype(np.uint8))
         for c in range(1, nlab):
             if st[c, cv2.CC_STAT_AREA] < a.min_area:

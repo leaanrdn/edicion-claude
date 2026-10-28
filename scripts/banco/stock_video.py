@@ -21,10 +21,14 @@ Cuesta 1 crédito de Firecrawl por fuente.
 
 ADOPTAR — normaliza el elegido al formato del banco (720x1280, 24 fps, mudo, cover-crop al centro; Mixkit/Pexels
 horizontales se recortan a 9:16), lo copia a `BANCO CLIPS MENTRA LABS/stock/<nombre>.mp4` y deja `<nombre>.json`
-(origen, URL, licencia). Origen para el ledger: «stock-pexels» / «stock-mixkit». No reindexa (el índice local usa
-Gemma sobre 4 cuadros por clip: `scripts/banco/indexar_gemma_local.py` cuando se decida).
+(origen, URL, licencia). Origen para el ledger: «stock-pexels» / «stock-mixkit».
+28-10 (H66 cuerpo #69: «audífonos, cuarto con vinilos» traía una MANO y un LIBRO que el mosaico 2×2 del índice no vio y el
+plan lo eligió por el nombre): al adoptar se DESCRIBE con Gemma (API, `leer_frames.leer`) 3 cuadros a TAMAÑO REAL (20/50/80 %,
+sin mosaico) preguntando manos · personas · objetos · texto, y se anota en `_INDICE_GEMINI.json["stock/<nombre>.mp4"]`
+(manos → hay_persona/solo_manos: plan_broll avisa «declarado SIN persona; el índice dice CON»). Sin API → avisa y queda
+SIN_INDICE (plan_broll lo dice); se re-hace con `--indexar <banco>/stock/<nombre>.mp4`. `--sin-describir` lo saltea.
 """
-import argparse, json, re, subprocess, sys, urllib.parse, urllib.request, datetime, shutil
+import argparse, json, os, re, subprocess, sys, tempfile, urllib.parse, urllib.request, datetime, shutil
 from pathlib import Path
 
 BANCO = Path(r"C:\Users\user\Downloads\BANCO CLIPS MENTRA LABS")
@@ -146,7 +150,77 @@ def tabla(carpeta):
     print("\n".join(filas))
 
 
-def adoptar(mp4, nombre, sin_recorte):
+PREGUNTA_ADOPTAR = """Sos asistente de edición de anuncios verticales. Esta imagen es UN cuadro de un clip de b-roll de
+stock. Mirá TODO el cuadro, también los bordes y el fondo. Respondé SOLO un JSON válido, en español:
+{"descripcion": "una oración: qué se ve (sujeto, qué hace, dónde)",
+ "manos": false, "hay_persona": false, "personas": [{"genero": "mujer|hombre", "edad_aprox": 0}],
+ "objetos": ["cada objeto visible, también los chicos o los del fondo"],
+ "texto_visible": "todo texto o marca legible, o \\"\\"", "mira_a_camara": false, "producto_en_mano": false}
+manos = true si se ve una mano o un brazo, aunque sea en un borde; hay_persona = true si se ve cualquier parte de una persona."""
+CUADROS_ADOPTAR = (0.2, 0.5, 0.8)
+INDICE = BANCO / "_INDICE_GEMINI.json"
+
+
+def _guardar_indice(indice, k, e):
+    """releer + merge + escribir atómico (mismo patrón que indexar_gemma_local._guardar: otra sesión puede haber escrito)."""
+    indice = Path(indice)
+    idx = json.loads(indice.read_text(encoding="utf-8")) if indice.exists() else {}
+    idx[k] = {**(idx.get(k) or {}), **e}
+    tmp = indice.with_suffix(".stock.tmp")
+    with tmp.open("w", encoding="utf-8") as f:
+        f.write(json.dumps(idx, ensure_ascii=False, indent=1)); f.flush(); os.fsync(f.fileno())
+    os.replace(tmp, indice)
+
+
+def describir_adoptado(mp4, k=None, indice=INDICE, modelo="gemma-4-26b-a4b-it", lector=None):
+    """3 cuadros a tamaño real → Gemma → entrada del índice. `lector(jpg, pregunta) -> dict` (para tests). -> entrada | None."""
+    mp4 = Path(mp4)
+    k = k or f"stock/{mp4.name}"
+    d = sonda(mp4)[2] or 3.0
+    tmp = Path(tempfile.mkdtemp(prefix="stock_desc_"))
+    resp = []
+    try:
+        if lector is None:
+            sys.path.insert(0, str(ROOT / "scripts" / "verificar"))
+            import leer_frames as LF
+            cli = LF._cliente()
+            lector = lambda img, preg: LF.leer(cli, img, modelo, preg)   # noqa: E731
+        for i, fr in enumerate(CUADROS_ADOPTAR):
+            jpg = tmp / f"c{i}.jpg"
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{d * fr:.2f}", "-i", str(mp4), "-frames:v", "1",
+                            "-q:v", "3", str(jpg)], capture_output=True, creationflags=0x08000000 if os.name == "nt" else 0)
+            if jpg.exists():
+                resp.append(lector(jpg, PREGUNTA_ADOPTAR))
+    except Exception as e:  # noqa: BLE001
+        resp = [{"_error": str(e)[:160]}]
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    ok = [r for r in resp if isinstance(r, dict) and "_crudo" not in r and "_error" not in r and r.get("descripcion")]
+    if not ok:
+        print(f"  ⚠ {k}: descripción Gemma NO disponible ({(resp or [{}])[0].get('_error', 'sin respuesta')[:100]}) → queda "
+              f"SIN_INDICE; re-hacer con `stock_video.py --indexar {mp4}`")
+        return None
+    manos = any(r.get("manos") is True for r in ok)
+    personas = max((r.get("personas") or [] for r in ok), key=len)
+    personas = [p for p in personas if isinstance(p, dict) and p.get("genero")]
+    hay = manos or bool(personas) or any(r.get("hay_persona") is True for r in ok)
+    objetos = list(dict.fromkeys(str(o).strip() for r in ok for o in (r.get("objetos") or []) if str(o).strip()))
+    texto = " · ".join(dict.fromkeys(str(r.get("texto_visible") or "").strip() for r in ok if str(r.get("texto_visible") or "").strip()))
+    extra = (["se ve una mano"] if manos else []) + ([f"objetos: {', '.join(objetos[:8])}"] if objetos else [])
+    st = mp4.stat()
+    e = {"descripcion": ok[len(ok) // 2]["descripcion"] + (f" ({'; '.join(extra)})" if extra else ""),
+         "hay_persona": hay, "personas": personas, "solo_manos": manos and not personas, "manos": manos,
+         "objetos": objetos, "texto_visible": texto, "real_o_3d": "real",
+         "mira_a_camara": any(r.get("mira_a_camara") is True for r in ok),
+         "producto_en_mano": any(r.get("producto_en_mano") is True for r in ok),
+         "_modelo": ok[0].get("_modelo") or modelo, "_firma": f"{st.st_size}-{int(st.st_mtime)}",
+         "_fuente": f"stock_video --adoptar: {len(ok)} cuadros a tamaño real, sin mosaico"}
+    _guardar_indice(indice, k, e)
+    print(f"  índice {k}: {e['descripcion'][:140]} · persona={hay} manos={manos}" + (f" · texto «{texto[:40]}»" if texto else ""))
+    return e
+
+
+def adoptar(mp4, nombre, sin_recorte, describir_=True):
     mp4 = Path(mp4)
     meta = json.loads(mp4.with_suffix(".json").read_text(encoding="utf-8"))
     nombre = nombre or f"stock-{meta['fuente']}_{meta['id']}"
@@ -161,6 +235,8 @@ def adoptar(mp4, nombre, sin_recorte):
     meta.update({"origen_ledger": f"stock-{meta['fuente']}", "banco": str(out), "adoptado": datetime.date.today().isoformat()})
     out.with_suffix(".json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"OK {out}  (origen {meta['origen_ledger']} · {meta['url_pagina']})")
+    if describir_:
+        describir_adoptado(out)
 
 
 def main():
@@ -175,9 +251,12 @@ def main():
     ap.add_argument("--adoptar", metavar="MP4")
     ap.add_argument("--nombre")
     ap.add_argument("--sin-recorte", action="store_true")
+    ap.add_argument("--indexar", metavar="MP4", help="(re)describir un clip YA adoptado (banco/stock/<x>.mp4) en el índice")
     a = ap.parse_args()
+    if a.indexar:
+        return 0 if describir_adoptado(a.indexar) else 2
     if a.adoptar:
-        return adoptar(a.adoptar, a.nombre, a.sin_recorte)
+        return adoptar(a.adoptar, a.nombre, a.sin_recorte, not a.sin_describir)
     if a.describir:
         describir(Path(a.describir)); return tabla(Path(a.describir))
     if not a.query or not a.salida:

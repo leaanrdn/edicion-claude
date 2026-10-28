@@ -1373,6 +1373,11 @@ def main_renglon(a):
     return 0
 
 
+def _flag_dado(flag, argv=None):
+    """28-10: ¿el flag vino EXPLÍCITO en la línea de comandos? (`--fs` no confunde con `--fs-px`/`--fs-min-sub`)."""
+    return any(x == flag or x.startswith(flag + "=") for x in (sys.argv[1:] if argv is None else argv))
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("texto")
@@ -1600,6 +1605,14 @@ if __name__ == "__main__":
             print(f"⚠ REESCRIBIR MÁS CORTO (T2): el texto no entra en ≤3 renglones (MAYÚS ≤15 / oración ≤22 car.) al 75 % con el mínimo de la tipografía. No se achica.")
         if a.fases == "auto" and not a.fases_texto:
             a.fases = "no"
+    # 28-10 (H66 cuerpo, #71): `--cap-max` / `--ancho-pct-renglon` sólo actúan con el TAMAÑO POR RENGLÓN; antes se ignoraban EN SILENCIO
+    # cuando lo apagaba otro flag (el editor pasaba `--ancho-pct 91 --cap-max 140` y el tope no existía).
+    _ign = [f for f in ("--cap-max", "--ancho-pct-renglon") if _flag_dado(f)] if ancho_renglon_px is None else []
+    if _ign:
+        _por = ("--fs" if _flag_dado("--fs") else "--ancho-pct (LEGADO)" if a.ancho_pct else "--palabra-hook" if a.palabra_hook
+                else "--no-tamano-por-renglon" if not a.tamano_por_renglon else "un emoji en el texto")
+        print(f"⚠ {' / '.join(_ign)} IGNORADO: sólo actúa con el TAMAÑO POR RENGLÓN (default), y acá lo apaga {_por}. "
+              f"Cartel estándar = sin --fs ni --ancho-pct.")
     fs, y = a.fs, a.y
     if a.video:
         _sr = subs_reales(a.video, a.out_video, a.desde, a.hasta)
@@ -1630,6 +1643,9 @@ if __name__ == "__main__":
             else:
                 break
         if mejor:
+            if _flag_dado("--fs") and mejor != a.fs:     # 28-10 (H66 cuerpo, #71): antes se ignoraba EN SILENCIO
+                print(f"⚠ --fs {a.fs} IGNORADO: con --ancho-pct (LEGADO) el cuerpo se BUSCA para llenar el ancho (fs {mejor}). "
+                      f"Letra fija = sin --ancho-pct · cartel estándar = sin --fs ni --ancho-pct (tamaño por renglón).")
             fs = mejor
             print(f"   ancho objetivo {objetivo} px ({a.ancho_pct:.0f} %) -> cuerpo fs {fs}")
 

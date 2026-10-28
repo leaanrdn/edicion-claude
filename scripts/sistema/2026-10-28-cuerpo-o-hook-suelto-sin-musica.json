@@ -1,0 +1,12 @@
+{
+ "fecha": "28-10",
+ "quien": "Leandro",
+ "cita": "siempre que edites solo un cuerpo(cuerpo+cta pero se entiende) o solo un hook(anterior al cuerpo) es SIN MUSICA, ya que para concatenarlos se mezclan las musicas.",
+ "reglas_archivo": "reglas/TRANSICIONES-RITMO-SONIDO.md",
+ "reglas_seccion": "## Reglas traídas del índice (2026-10-09)",
+ "reglas_texto": "⛔⛔ (28-10, Leandro, PERMANENTE) Una pieza que es SÓLO un CUERPO (cuerpo + CTA) o SÓLO un HOOK (todo lo previo al cuerpo) se edita y se ENTREGA SIN MÚSICA: `_edicion.json[adN].music = \"\"` (nada heredado de `_default`, del `edit/job.json` ni de una referencia). La música va SÓLO en el COMPLETO (hook + cuerpo: `hook_mas_cuerpo.py --musica`, una canción de punta a punta), porque al concatenar las partes se mezclan las músicas. Para esas piezas PISA «una canción de `monton/` por video». Medido 28-10 en H66: el cuerpo (subido al Drive) y los hooks R1 ad1/ad3 salieron CON música (`Corporate Inspirational` en su `job.json`); ad2/ad4/ad5/ad6 sin.",
+ "skills": ["edicion-aroll"],
+ "skill_texto": "(28-10, Leandro) CUERPO suelto (cuerpo+CTA) o HOOK suelto = SIN MÚSICA (`music: \"\"`); la música sólo en el COMPLETO (`hook_mas_cuerpo --musica`, una canción), porque al concatenar se mezclan.",
+ "recordatorio": "28-10: CUERPO suelto (cuerpo+CTA) o HOOK suelto = SIN MÚSICA (`music: \"\"`); música sólo en el COMPLETO (`hook_mas_cuerpo --musica`).",
+ "imprevisto": {"sintoma": "(28-10, COORDINADOR H66) Cuerpo `FOUNDER-CUERPO-H66-FR` (en Drive) y hooks R1 ad1/ad3 entregados CON música (resta contra `final_sinmusica` −12 dB vs −33 los sin música; `identificar_musica` = hay canción); ad2/ad4/ad5/ad6 sin", "causa": "la config de cuerpos y hooks sueltos traía `music` (prellenado / `edit/job.json`) y ningún gate mide música en una pieza que después se concatena", "accion": "regla 28-10: cuerpo/hook suelto = `music: \"\"`; música sólo en el completo. Falta HERRAMIENTA: default en el prellenado + gate del cierre"}
+}

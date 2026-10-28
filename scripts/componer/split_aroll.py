@@ -204,6 +204,16 @@ if VENT:
 for k, p in enumerate(planos):
     a, b = fr(p["t0"]), fr(p["t1"]); n = b - a
     if VENT and (b <= VENT[0] or a >= VENT[1]): continue
+    if not VENT and b > total:
+        # 28-10 (H66-SUPL ad2, pizarra con t1 7,53 y voz hasta 7,067): un plano que pasa el FIN del a-roll daba más cuadros que la
+        # base y la unión salía ROJO («226 cuadros, deben ser 212»). Se recorta al fin (el resto no existe) y se avisa.
+        if a >= total:
+            print(f"  ⚠ plano {k} ({p['t0']}-{p['t1']} s) empieza en/después del fin del a-roll ({total / FPS:.3f} s): SALTEADO "
+                  f"— sacarlo de split.json")
+            continue
+        print(f"  ⚠ plano {k}: t1 {p['t1']} s pasa el fin del a-roll ({total / FPS:.3f} s) → RECORTADO a {total / FPS:.3f} s "
+              f"(corregir `t1` en split.json)")
+        b = total; n = b - a
     if a < cur: sys.exit(f"plano {k} se pisa con el anterior ({p['t0']} < {cur / FPS})")
     if n < 0.8 * FPS - 1: print(f"  ⚠ plano {k} dura {n / FPS:.2f}s (< 0,8 s)")
     if n > 3 * FPS + 1 and not p.get("push"): print(f"  ⚠ plano {k} dura {n / FPS:.2f}s (> 3 s)")

@@ -37,7 +37,7 @@ REGLAS = """- **Costura:** cabeza JUSTO antes de la 1ª palabra (nunca la muerde
 - **B-roll:** a pantalla completa `cover`, mudo, sin placa ni borde; cuenta lo que la voz nombra; promedio ~1,9 s, tope 2,2 s por clip (≤2,0 s persona caminando; gate `broll_vs_reglas`); ≤3 seguidos y ≤5 s sin la persona; pocos b-rolls → más ruedo; la pipeta nunca entra a la boca en UGC (corte al 3D sublingual).
 - **Transiciones:** NUNCA luz (20-10) salvo salto de plano dentro de la voz (la pone el motor sola), hook→cuerpo compartido y réplica con luz en su ref; whip donde ya se usa; nunca dos luces a <2 s; el sonido de apertura jamás se quita. ⛔ **Si la pieza es RÉPLICA (línea `REFERENCIA:` arriba): los cortes se hacen como los hace la referencia** — medir sus cortes (`reglas/TRANSICIONES-RITMO-SONIDO.md` § Réplica) y, si son secos, `fx --every 0 --solo-apertura` con cada unión de tomas TAPADA por un b-roll; el largo de cada b-roll también sale de la referencia, no del techo de 3 s.
 - **Música:** una de `MUSIC/monton/` por video, sin repetir en la tanda (`elegir_musica.py`); voz −14 LUFS, música −32.
-- **Frames:** NO se miran; todo se verifica en texto (gates). JAMÁS pdf viewer.
+- **Frames:** NO se miran; todo se verifica en texto (gates). JAMÁS pdf viewer. Toda verificación VISUAL de un b-roll (Gemma, `leer_frames.py`) usa los tiempos del ARMADO (`python scripts/estado/pieza_info.py <T> <p> timeline`), nunca los del plan, y su resultado va al `_INFORME.json` (28-10, #67: «sin audífonos» a los 9,1 s fue un falso aviso por tiempos del plan).
 - **Nada de bucles de espera:** comandos largos en primer plano con timeout ≤600000 ms."""
 
 
@@ -48,6 +48,26 @@ def _dlx(n, estricto=False):
         sys.path.append(str(_c))
     import tanda_nombre as _TN
     return _TN.dl_o(n, estricto)
+
+
+def _tipo_founder(tdir):
+    """28-10: "cuerpo" | "hook" | None (scripts/comun/tipo_pieza.py)."""
+    try:
+        sys.path.insert(0, str(EDIC / "scripts"))
+        from comun.tipo_pieza import tipo_founder
+        return tipo_founder(tdir)
+    except Exception as ex:  # noqa: BLE001
+        print(f"  ⚠ tipo_pieza no cargó ({type(ex).__name__}: {ex})")
+        return None
+
+
+MUSICA_REGLA = "- **Música:** una de `MUSIC/monton/` por video, sin repetir en la tanda (`elegir_musica.py`); voz −14 LUFS, música −32."
+MUSICA_SUELTO = ("- **Música:** ⛔ {tf} FOUNDER suelto = SIN música (Leandro 28-10, PERMANENTE): `music: \"\"` (lo fuerza `editar.py`); "
+                 "la canción va SÓLO en el completo (`hook_mas_cuerpo.py --musica`), porque al concatenar se mezclan.")
+HUECO_CUERPO = ("- **Hueco de a-roll (CUERPO FOUNDER, gate `huecos_broll_4s`, NO declarable):** Gonza en a-roll a pantalla completa "
+                "nunca > ~4 s seguidos; la cuenta la corta SÓLO un cambio de formato (b-roll full/cutaway, pip, croma sobre b-roll, "
+                "split, insert a pantalla completa). Zoom, texto eventual e insert flotante NO la cortan. Convive con «cada 3 s pasa "
+                "algo» (`huecos_broll`, ése sí cuenta zoom/texto/insert): son DOS reglas, no se mezclan en el plan.")
 
 
 def bloques(md_txt, n):
@@ -171,7 +191,12 @@ def decisiones_auto(T, P, tdir, cr, ecfg):
     mj = EDIC.parent / Path(T).name / "_referencias" / "_musica.json"
     if mj.exists():
         mref = (json.loads(mj.read_text(encoding="utf-8")).get("piezas") or {}).get(P)
-    if mus:
+    tf = _tipo_founder(tdir)
+    if tf:
+        L.append(f"- **Música:** SIN música ({tf} FOUNDER suelto, regla Leandro 28-10): `editar.py` fuerza `music: \"\"` y el "
+                 "gate `musica` (NO declarable) frena si aparece una canción; la canción va SÓLO en el completo "
+                 "(`hook_mas_cuerpo.py --cuerpo <entregable del cuerpo> --musica <pista>`). NO correr `elegir_musica.py`.")
+    elif mus:
         L.append(f"- **Música:** `{mus}` (de `_edicion.json`)" + (f"; la de su ref sería `{mref}`" if mref and mref != mus else "")
                  + (f" · {e['music_pedido']}" if e.get("music_pedido") else ""))
     elif mref:
@@ -347,7 +372,12 @@ def main():
         ls = [l.strip() for l in cola.read_text(encoding="utf-8").splitlines()
               if re.search(rf"\b{P}\b|\bc{n}\b", l) and len(l.strip()) > 3]
         out += ["## Cola: líneas que nombran a la pieza"] + [f"- {l[:600]}" for l in ls[:12]] + [""]
-    out += ["## Reglas con números (vigentes)", REGLAS, ""]
+    # 28-10 (H66 errores A7/B5): cuerpo/hook FOUNDER suelto = SIN música; el cuerpo trae además la regla de 4 s
+    _tf = _tipo_founder(tdir)
+    reglas = REGLAS.replace(MUSICA_REGLA, MUSICA_SUELTO.format(tf=_tf)) if _tf else REGLAS
+    if _tf == "cuerpo":
+        reglas += "\n" + HUECO_CUERPO
+    out += ["## Reglas con números (vigentes)", reglas, ""]
     # ⛔ Pieza ya COMPUESTA (split/PIP): `editar.py` entero re-corre job+build y pisa la composición (29-09, FOUNDER).
     comp = tdir / P / "edit" / "_compose" / "compuesto_sin_texto.mp4"
     if comp.exists():

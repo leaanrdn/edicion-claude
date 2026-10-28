@@ -14,7 +14,7 @@ QUÉ MIRA
     cartel_lado_aire · cartel_hook_una_altura · interlineado_cartel · texto_min_vs_sub · sub_vs_texto · sub_un_renglon ·
     karaoke_vs_kbold.
   · config (`_edicion.json` + `edit/job.json` + `edit/split.json`): cartel en FASES · FUNDIDO (cartel o sub) · posición/tamaño A MANO
-    (--pelo, --base-y, --ancho-pct ≠ 75, --fs) · color de acento > 1 (cartel incluido) · zona segura (1460/230) · animación del
+    (--pelo, --base-y, --ancho-pct = LEGADO desde 28-10, --fs) · color de acento > 1 (cartel incluido) · zona segura (1460/230) · animación del
     sub según el MODO (apertura sube/pop sólo en palabra por encuadre; FOUNDER sin karaoke/k-bold) · palabra por encuadre o
     Instrument Serif en CHICO · sub a altura FIJA (`mv` sin `mv_zonas`: no pegado a cabeza+cuello) · split al arranque: cartel
     sobre la costura · texto eventual (preset) con caja.
@@ -153,12 +153,13 @@ def config(tdir, pieza, cc_json=None):
             if v is not None:
                 p.append(f"{tag}: {txt} ({fl} {v:g})")
         ap = _num(o, "--ancho-pct")
-        # §15c (24-10): hasta 94 % SÓLO con 1 renglón (texto sin salto y ≤22 car.); si no, 75 % ± 2
-        _txt = str(ca.get("texto") or "")
-        _un_renglon = bool(_txt) and "\n" not in _txt and "|" not in _txt and len(_txt) <= 22
-        _pd, _tol, _mx = (_D.valor("cartel_ancho", k) for k in ("pct_default", "tolerancia_pct", "pct_max_un_renglon"))
-        if ap is not None and ((_un_renglon and ap > _mx) or (not _un_renglon and abs(ap - _pd) > _tol)):
-            p.append(f"{tag}: ancho a mano {ap:g} %" + ("" if _un_renglon else f" (hasta {_mx:g} % sólo con 1 renglón)"))
+        # 28-10 (H66 #71): `--ancho-pct` = camino LEGADO de texto_pantalla (apaga el tamaño por renglón y deja `--fs`/`--cap-max` sin
+        # efecto: de ahí salía el rojo de cartel_caracteres). Cualquier valor > 0 se marca; 0 = el default (lo escribía cartel_auto).
+        # El ancho distinto (§15c: hasta 94 % SÓLO con 1 renglón; variante COMPACTA 56 %) va por `--ancho-pct-renglon`.
+        _mx = _D.valor("cartel_ancho", "pct_max_un_renglon")
+        if ap:
+            p.append(f"{tag}: --ancho-pct {ap:g} LEGADO (apaga el tamaño por renglón; estándar = sin él · otro ancho → "
+                     f"--ancho-pct-renglon, hasta {_mx:g} % sólo con 1 renglón)")
         for col in re.findall(r'"color"\s*:\s*"([^"]+)"', o) + re.findall(r"--color\s+(\S+)", o):
             if col.upper() not in BLANCOS:
                 acentos.add(col.upper())

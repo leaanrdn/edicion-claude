@@ -37,11 +37,15 @@ def cfg(texto, opts):
     t = Path(tempfile.mkdtemp(prefix="test_cartel_"))
     (t / "ad1" / "edit").mkdir(parents=True)
     (t / "_edicion.json").write_text(json.dumps({"ad1": {"cartel": [{"texto": texto, "opts": opts}]}}), encoding="utf-8")
-    return [x for x in A.config(t, "ad1") if "ancho a mano" in x]
+    return [x for x in A.config(t, "ad1") if "--ancho-pct" in x and "LEGADO" in x]
 
 
-chk("auditoría: 1 renglón --ancho-pct 90 ok", cfg("ENVÍO GRATIS", "--ancho-pct 90") == [])
-chk("auditoría: 1 renglón --ancho-pct 96 rojo", len(cfg("ENVÍO GRATIS", "--ancho-pct 96")) == 1)
-chk("auditoría: 2 renglones --ancho-pct 90 rojo", len(cfg("ENVÍO\nGRATIS", "--ancho-pct 90")) == 1)
-chk("auditoría: 75 sin cambio", cfg("ENVÍO\nGRATIS", "--ancho-pct 75") == [])
+# 28-10 (H66 #71): `--ancho-pct` = camino LEGADO (apaga el tamaño por renglón): cualquier valor > 0 se marca UNA vez; 0 = default
+chk("auditoría: 1 renglón --ancho-pct 90 → LEGADO", len(cfg("ENVÍO GRATIS", "--ancho-pct 90")) == 1)
+chk("auditoría: 1 renglón --ancho-pct 96 → LEGADO", len(cfg("ENVÍO GRATIS", "--ancho-pct 96")) == 1)
+chk("auditoría: 2 renglones --ancho-pct 90 → LEGADO", len(cfg("ENVÍO\nGRATIS", "--ancho-pct 90")) == 1)
+chk("auditoría: --ancho-pct 75 también LEGADO", len(cfg("ENVÍO\nGRATIS", "--ancho-pct 75")) == 1)
+chk("auditoría: --ancho-pct 0 (default) no se marca", cfg("ENVÍO\nGRATIS", "--ancho-pct 0 --fs 70") == [])
+chk("auditoría: sin --ancho-pct no se marca", cfg("ENVÍO GRATIS", "--estilo negra") == [])
+chk("auditoría: --ancho-pct-renglon NO es legado", cfg("ENVÍO GRATIS", "--ancho-pct-renglon 94") == [])
 sys.exit(1 if fallas else 0)

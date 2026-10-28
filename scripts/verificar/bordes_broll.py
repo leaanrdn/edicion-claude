@@ -63,23 +63,49 @@ def zona(modo, costura=1056):
     return m
 
 
+_AVISOS = set()
+
+
+def _aviso(msg):
+    """un aviso por tramo (zona_t se llama 3 veces por tramo)."""
+    if msg not in _AVISOS:
+        _AVISOS.add(msg)
+        print(msg)
+
+
+def _ancho_pip(x):
+    """28-10 (H66 cuerpo, 3.ª vez): ancho REAL del pip como lo compone marco_pip (`pips_ancho`: `ancho` o, si falta, el que sale
+    de `alto` × crop). Antes se leía sólo `ancho`: un croma al centro con `alto: 1.0` (sin `ancho`) medía los costados 12 %."""
+    from pip_estandar import pips_ancho   # scripts/comun (en sys.path arriba)
+    cw, ch = (x.get("crop") or [0, 0, 1080, 1920])[2:4]
+    return pips_ancho(x, cw, ch)
+
+
 def zona_t(modo, cost, e, a, b):
-    """(13-10) PIP croma a pantalla completa (compose pips[].ancho >= 1040, escala 1,0): los costados 12 % los ocupa el
+    """(13-10) PIP croma a pantalla completa (ancho del pip >= 1040 px, escala 1,0): los costados 12 % los ocupa el
     cuerpo y la mediana nunca ve el fondo. Zona = donde el ALFA del pip es transparente (fondo visible) en TODO el tramo."""
     z = zona(modo, cost)
     if modo != "verde":
         return z
+    if not (e / "compose.json").exists():
+        return z
     try:
         c = json.loads((e / "compose.json").read_text(encoding="utf-8"))
-        p = next(x for x in c.get("pips", []) if x.get("ancho", 0) >= 1040 and x["t0"] <= a + 1e-3 and x["t1"] >= b - 1e-3)
+        p = next((x for x in c.get("pips", []) if _ancho_pip(x) >= 1040 and x["t0"] <= a + 1e-3 and x["t1"] >= b - 1e-3), None)
+        if p is None:
+            return z      # sin pip a pantalla completa en el tramo: los costados de siempre
         A = leer(e / p["mask"])
         # 26-10 (H31 ad5, H49 ad5): la máscara es del tiempo de la FUENTE: cuadro = src_t0 + (t − t0 del pip), como `mv_cara`.
         # Antes `a + src_t0` (sólo valía con t0 = 0): con t0 = src_t0 = 23,47 daba el cuadro 1408 de 845 → zona falsa.
         _o = p.get("src_t0", 0) - p.get("t0", 0)
         fa, fb = round((a + _o) * FPS), min(round((b + _o) * FPS), len(A))
         vis = (A[fa:fb].max(axis=0) < 40)
-        return vis if vis.sum() >= 20 else z
-    except Exception:
+        if vis.sum() < 20:
+            _aviso(f"   ⚠ tramo {a:.3f}-{b:.3f} [verde]: el alfa del pip {p['mask']} deja < 20 px de fondo visible → mido los costados 12 %")
+            return z
+        return vis
+    except Exception as ex:  # noqa: BLE001  — 28-10: antes MUDO (el falso rojo del croma centro no decía por qué)
+        _aviso(f"   ⚠ tramo {a:.3f}-{b:.3f} [verde]: zona del alfa del pip NO calculada ({type(ex).__name__}: {ex}) → mido los costados 12 %")
         return z
 
 

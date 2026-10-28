@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """test_hook_mas_cuerpo_costura.py — 28-10 (H66-R1 completos): `hook_mas_cuerpo.py`
-(1) `--musica` GANA sobre la música de `_edicion.json` / `edit/job.json` (aviso «PISA» de una línea) y no toca los json;
-    sin `--musica` todo como antes;
+(1) `--musica` GANA sobre la música de `_edicion.json` (aviso «PISA» de una línea) y no toca los json; sin `--musica`, la de
+    `_edicion.json`; el `edit/job.json` del hook ya NO cuenta (28-10 tarde, A6: sin las dos → frena pidiendo --musica);
 (2) el chequeo `!! MICRO-PLANO` de la costura con LUZ mide los cortes sobre la composición SIN la luz: la luz (leak 2,4×)
     da 2 «cortes» falsos al scene-detect (subida + apagado ~0,27 s después), pero un plano real corto sigue saliendo.
 Uso: python scripts/verificar/test_hook_mas_cuerpo_costura.py   (exit 0 = pasa; videos sintéticos 270×480 en tmp, ~10 s)
@@ -54,14 +54,18 @@ def main():
     (proy / "ad2" / "edit" / "job.json").write_text(json.dumps({"music": ""}), encoding="utf8")
     antes = {q: q.read_bytes() for q in proy.rglob("*.json")}
     p, o = musica(proy, "ad1", "monton/Chill Coffee Groove.WAV")
-    chk("--musica pisa la de edit/job.json", p.name == "Chill Coffee Groove.WAV", p.name)
-    chk("aviso de UNA línea con «PISA» y de dónde venía", o.count("\n") == 1 and "PISA" in o and "edit/job.json" in o, o)
+    chk("--musica gana (el job.json del hook ya no cuenta, 28-10)", p.name == "Chill Coffee Groove.WAV", p.name)
+    chk("una línea, sin «PISA» por el job.json del hook (28-10)", o.count("\n") == 1 and "PISA" not in o, o)
     p, o = musica(proy, "ad2", "monton/Lounge Sax Groove.WAV")
     chk("--musica pisa la de _edicion.json", p.name == "Lounge Sax Groove.WAV" and "PISA" in o and "_edicion.json" in o, o)
     p, o = musica(proy, "ad1", "monton/Corporate Inspirational.WAV")
     chk("misma canción que el json: sin aviso PISA", p.name == "Corporate Inspirational.WAV" and "PISA" not in o, o)
-    p, o = musica(proy, "ad1", None)
-    chk("sin --musica: la del job.json (como antes)", p.name == "Corporate Inspirational.WAV" and "edit/job.json" in o, o)
+    try:
+        p, o = musica(proy, "ad1", None)
+        chk("sin --musica y sin _edicion.json: FRENA (ya no cae al job.json del hook, 28-10)", False, p)
+    except SystemExit as ex:
+        chk("sin --musica y sin _edicion.json: FRENA (ya no cae al job.json del hook, 28-10)",
+            "--musica" in str(ex.code) and "job.json" in str(ex.code), ex.code)
     p, o = musica(proy, "ad2", None)
     chk("sin --musica: la de _edicion.json (como antes)", p.name == "HappyUpbeat.WAV", p.name)
     chk("los json del hook NO se tocan", all(q.read_bytes() == b for q, b in antes.items()))

@@ -126,7 +126,8 @@ VENV_VOZ = EDIC / ".venv-voz" / "Scripts" / "python.exe"
 ETAPAS = {
     "av": {"freezedetect", "cuadro_intruso", "capa_vs_persona(inserts)", "pausas_audio(pip)", "qa_final_video",
            "coherencia", "costura_degrade", "bordes_broll", "micro_plano", "voz_escondida", "broll_reuso_founder",
-           "broll_3s", "tramos_minipausa", "aroll_escala", "huecos_broll", "huecos_broll_4s"},
+           "broll_3s", "tramos_minipausa", "aroll_escala", "huecos_broll", "huecos_broll_4s",
+           "musica"},                     # 28-10: cuerpo/hook suelto con canción frena ANTES de subs (H66)
     "texto": {"karaoke_vs_kbold", "capa_vs_persona(cartel)", "sub_vs_cabeza_pip", "qa_caption_face", "tamano_texto",
               "texto_vs_cara_final", "preset_abajo_mayus", "sub_un_renglon", "sub_vs_texto",
               "cartel_hook_una_altura", "ocultar_sub_huerfano", "texto_min_vs_sub", "cartel_caracteres",
@@ -173,7 +174,8 @@ def firma_etapa(tanda, folder, etapa, vid):
     fs = [vid, e / "av_nosubs.mp4", e / "final.mp4", e / "final_txt.mp4", e / "timeline.json", e / "split.json",
           e / "compose.json", e / "job.json", e / "master.ass", e / "_remotion" / "props.json",
           e / "storyboard.json", tanda / folder / "storyboard.json", tanda / "_SIGUIENTE-SESION.md",
-          e / "_texto_cara_vistos.json", e / "_voz_escondida_vistos.json", e / "rojos_entrega.json"]
+          e / "_texto_cara_vistos.json", e / "_voz_escondida_vistos.json", e / "rojos_entrega.json",
+          e / "_musica_mezclada.json"]
     partes = [etapa]
     for f in fs:
         try:
@@ -745,21 +747,51 @@ def luces_reales(cfg, folder, tl_path):
         return []
 
 
+def gate_sin_musica(edir, tipo, T="<T>", p="<pieza>"):
+    """28-10 (Leandro, PERMANENTE; H66: cuerpo + hooks ad1/ad3 entregados CON música): CUERPO o HOOK FOUNDER suelto = SIN
+    música (la canción va sólo en el completo). ROJO NO declarable si el job.json o la mezcla del último build traen canción
+    (`musica_registro.cancion_mezclada`). -> R."""
+    sys.path.insert(0, str(EDIC / "scripts" / "componer"))
+    import musica_registro as _mr
+    can, de = _mr.cancion_mezclada(edir)
+    if can:
+        return R("musica", "ROJO", f"{tipo} suelto con canción ({can!r} en {de})  (NO declarable: va SIN música — "
+                 f"`python editar.py {T} {p} --desde build`; la música sólo en el completo)",
+                 [f"!! MÚSICA en un {tipo} suelto: {can} ({de}) — regla 28-10: cuerpo/hook suelto = SIN música"])
+    return R("musica", "OK", f"SIN música ({tipo} suelto, regla 28-10)")
+
+
 def pip_box_de_compose(compose_path):
-    """La caja del PIP de croma en 1080×1920, con la MISMA fórmula que `sub_vs_cabeza_pip.py::main`.
-    Sólo para excluirla de `capa_vs_persona` cuando la pieza es AUTORIDAD ANIMADA / croma-pip."""
+    """-> argumentos para `capa_vs_persona` por el PIP de croma ([] si no hay), con la MISMA geometría que
+    `sub_vs_cabeza_pip.py::main`. Formato VIEJO (`matte` + `pip`, AUTORIDAD ANIMADA / croma-pip): `--sin-caja <caja>` (se
+    BORRA del alfa, como siempre). Formato NUEVO (`pips[]`, 28-10 H66 cuerpo «6 ACTIVOS MÁS»: el pip de esquina se fundía con
+    la persona del fondo y la «cabeza» saltaba a y 164-1002 → falso rojo): por cada pip ACHICADO (alto < 70 % del cuadro)
+    `--cortar-caja <caja>@<t0>-<t1>` = el alfa se CORTA en el borde de la caja sólo en su tramo (pip y fondo se miden como
+    dos personas; el pip no se borra). Un pip al centro (≈ cuadro entero) no se toca: ES la persona."""
+    W, H = 1080, 1920
     try:
         C = json.loads(Path(compose_path).read_text(encoding="utf-8"))
-        M, P = C["matte"], C.get("pip", {})
-        cx, cy, cw, ch = M["crop"]
-        W, H = 1080, 1920
         sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "comun"))
-        from pip_estandar import hook_pip_tam
-        pw, ph = hook_pip_tam(P, cw, ch, W, H)
-        px, py = P.get("x", 0), H - ph - P.get("abajo", 0)
-        return f"{px},{py},{px + pw},{py + ph}"
+        from pip_estandar import hook_pip_tam, pips_ancho
+        if "matte" in C:
+            M, P = C["matte"], C.get("pip", {})
+            cx, cy, cw, ch = M["crop"]
+            pw, ph = hook_pip_tam(P, cw, ch, W, H)
+            px, py = P.get("x", 0), H - ph - P.get("abajo", 0)
+            return ["--sin-caja", f"{px},{py},{px + pw},{py + ph}"]
+        out = []
+        for q in C.get("pips") or []:
+            cx, cy, cw, ch = q.get("crop") or [0, 0, W, H]
+            pw = pips_ancho(q, cw, ch, H)
+            ph = int(pw * ch / max(1, cw))
+            px, py = int(q.get("x", 0)), int(q.get("y", H - ph))
+            if ph >= 0.7 * H:
+                continue
+            x0, y0, x1, y1 = max(0, px), max(0, py), min(W, px + pw), min(H, py + ph)
+            out += ["--cortar-caja", f"{x0},{y0},{x1},{y1}@{float(q.get('t0', 0)):.3f}-{float(q.get('t1', 1e6)):.3f}"]
+        return out
     except Exception:
-        return None
+        return []
 
 
 def main(argv):
@@ -933,7 +965,7 @@ def _main(argv):
 
     # ── 7: capa_vs_persona — el CARTEL (final_txt.mp4 vs final.mp4, ventana de `cartel_opts`) ────
     compose_json = edit / "compose.json"
-    sin_caja = pip_box_de_compose(compose_json) if compose_json.exists() else None
+    sin_caja = pip_box_de_compose(compose_json) if compose_json.exists() else []   # lista de args (28-10: + pips[])
     if cfg.get(folder, "cartel") and quiere("capa_vs_persona(cartel)"):
         label = "capa_vs_persona(cartel)"
         con, sin = edit / "final_txt.mp4", edit / "final.mp4"
@@ -959,8 +991,7 @@ def _main(argv):
             print(f"\n-- {label}  (ventana {desde:.1f}-{hasta:.1f}s de {origen})")
             c = [sys.executable, str(EDIC / "scripts" / "verificar" / "capa_vs_persona.py"),
                 str(con), str(sin), "--desde", str(desde), "--hasta", str(hasta), "--pisa-pelo"]
-            if sin_caja:
-                c += ["--sin-caja", sin_caja]
+            c += sin_caja
             rc, texto = correr(c, label.replace("(", "_").replace(")", ""), logdir=logdir)
             resultados.append(evaluar(tanda, folder, pieza_nombre, label, rc, texto, logdir))
         else:
@@ -979,8 +1010,7 @@ def _main(argv):
         print(f"\n-- {label}  (0-{D:.1f}s, toda la pieza)")
         c = [sys.executable, str(EDIC / "scripts" / "verificar" / "capa_vs_persona.py"),
             str(con), str(pre), "--desde", "0", "--hasta", f"{D:.2f}"]
-        if sin_caja:
-            c += ["--sin-caja", sin_caja]
+        c += sin_caja
         rc, texto = correr(c, label.replace("(", "_").replace(")", ""), logdir=logdir)
         resultados.append(evaluar(tanda, folder, pieza_nombre, label, rc, texto, logdir))
 
@@ -1137,7 +1167,7 @@ def _main(argv):
         if hb_.exists() and (edir / "timeline.json").exists():
             nuevos.append(("huecos_broll", hb_))
             # 21-10 (Leandro): en el CUERPO FOUNDER, a-roll full (sin b-roll/pip/croma/split) nunca > ~4 s; zoom y texto NO cortan la cuenta
-            if any(str(p).upper().startswith("FOUNDER-CUERPO-") for p in Path(str(tanda)).parts):
+            if cfg.tipo_founder == "cuerpo":     # 28-10: misma fuente que editar/BRF (scripts/comun/tipo_pieza.py)
                 nuevos.append(("huecos_broll_4s", hb_))
     # 15-10 (H35 ad2: la card del comentario REAL desapareció en un re-render y ningún gate lo vio): cada card de
     # `<pieza>/cards/cards.json` debe estar en el entregable, en su caja y ventana. NO declarable. Sólo cierre completo.
@@ -1272,7 +1302,9 @@ def _main(argv):
             import musica_registro as _mr
             _ed =cfg.ed.get(folder) or {}
             _quiere = _mr.norm(_ed.get("music"))
-            if _quiere:
+            if getattr(cfg, "tipo_founder", None):
+                resultados.append(gate_sin_musica(edir, cfg.tipo_founder, tanda.name, folder))
+            elif _quiere:
                 _reg = _mr.leer(edir)
                 try:
                     _job = _mr.norm(json.loads((edir / "job.json").read_text(encoding="utf-8")).get("music"))

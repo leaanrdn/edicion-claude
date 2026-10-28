@@ -8,6 +8,7 @@ cards.json: {"t_detras": 5.5, "t_fin": 6.64, "alfa": "_compose/video_concat_alfa
 Hace ANTES del zoom y de los subs, sobre `edit/av_nosubs.mp4`: copia previa `edit/av_nosubs_precards.mp4` (re-correr no apila),
 overlay de cada card (corte seco, esquinas redondeadas, sombra; de t0 a t_fin) y, desde t_detras, la PERSONA (frente+alfa
 del recorte, mismo largo/cuadros que el video_concat) encima de las cards. Audio copiado. Después: zoom_tramos --aplicar.
+La salida tiene EXACTAMENTE los cuadros de la base (`-frames:v`, 28-10); si no da, sale rojo y av_nosubs no se toca.
 Un rebuild pisa av_nosubs.mp4: volver a correrlo.
 """
 import json
@@ -58,6 +59,13 @@ def frames_golpe(png, pos, W, H, fps, d, dur=0.18, s0=1.6, k=2.5, muestras=10):
     return n
 
 
+def cuadros(video):
+    """cuadros EXACTOS del video (ffprobe -count_packets, como split_aroll)."""
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries",
+                        "stream=nb_read_packets", "-of", "csv=p=0", str(video)], capture_output=True, text=True)
+    return int(r.stdout.strip().rstrip(",") or 0)
+
+
 def main():
     edit, spec = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve()
     S = json.loads(spec.read_text(encoding="utf-8"))
@@ -103,11 +111,19 @@ def main():
         print(f"card {i + 1}: x{c['x']}-{c['x'] + c['ancho']} y{c['y']}-{c['y'] + H} t{c['t0']}-{t_fin}")
     fc.append(f"[{lab}][per]overlay=0:0:enable='between(t,{t_det},{t_fin})'[vout]")
     tmp = av.with_suffix(".tmp_cards.mp4")
-    cmd += ["-filter_complex", ";".join(fc), "-map", "[vout]", "-map", "0:a", "-c:v", "libx264", "-crf", "14",
-            "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "copy", str(tmp)]
+    # 28-10 (H66 cuerpo): el frente/alfa del recorte (largo del video_concat) puede durar MÁS que la base y el overlay seguía hasta
+    # su fin (+0,1 s en H66 → `aire_bloques` «spine NO mapea»). La salida lleva EXACTAMENTE los cuadros de la base (no -shortest,
+    # que come cuadros: split_aroll.py:299).
+    n_base = cuadros(pre)
+    cmd += ["-filter_complex", ";".join(fc), "-map", "[vout]", "-map", "0:a", "-frames:v", str(n_base), "-c:v", "libx264",
+            "-crf", "14", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "copy", str(tmp)]
     subprocess.run(cmd, check=True)
+    n_out = cuadros(tmp)
+    if n_out != n_base:
+        tmp.unlink(missing_ok=True)
+        sys.exit(f"!! ROJO cards_detras: salieron {n_out} cuadros y la base tiene {n_base} — av_nosubs.mp4 NO se tocó")
     shutil.move(str(tmp), str(av))
-    print("OK ->", av)
+    print(f"OK -> {av} · {n_out} cuadros (= base)")
 
 
 if __name__ == "__main__":

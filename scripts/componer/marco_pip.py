@@ -183,6 +183,14 @@ if m:   # a-roll ENMARCADO sobre la textura (tinn4)
 else:   # sin marco (tinn5): el a-roll a pantalla completa; los inserts van todos a pantalla completa
     fc.append(f"[{AR}]scale={W}:{H},setsar=1,format=rgba[b1]")
     for it in C.get("inserts", []): it["marco"] = False
+def desplazar(it, w, h):
+    """28-10 (H66 ad5/ad6 #70): `"desplazar_x": N` en un insert = corre el fondo N px (+ derecha, − izquierda) y estira el
+    borde que queda vacío (fillborders smear; mirror duplica el objeto). Era ffmpeg a mano (pad+fillborders+crop)."""
+    d = int(round(float(it.get("desplazar_x") or 0) / 2)) * 2      # par: yuv420p
+    if not d:
+        return ""
+    lado = "left" if d > 0 else "right"
+    return f",pad={w + abs(d)}:{h}:{max(d, 0)}:0,fillborders={lado}={abs(d)}:mode=smear,crop={w}:{h}:{max(-d, 0)}:0"
 cur = "b1"
 for k, it in enumerate([it for it in C.get("inserts", []) if not it.get("marco", True)]):   # pantalla completa (placa)
     ins += ["-i", str(P(it["src"]))]; cad, en = grilla(it["t0"], it["t1"], it.get("src_t0", 0))
@@ -194,11 +202,11 @@ for k, it in enumerate([it for it in C.get("inserts", []) if not it.get("marco",
         # (como split_aroll.py). Antes: overlay recto. `"fundido": 0` = recto (sólo a pedido).
         f2 = fund // 2
         hz = zh + f2
-        fc.append(f"[{n}:v]{cad},scale={zw}:{hz}:force_original_aspect_ratio=increase,crop={zw}:{hz},setsar=1,format=rgba,"
+        fc.append(f"[{n}:v]{cad},scale={zw}:{hz}:force_original_aspect_ratio=increase,crop={zw}:{hz}{desplazar(it, zw, hz)},setsar=1,format=rgba,"
                   f"geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='if(lt(Y,{fund}),255*(Y+0.5)/{fund},255)'[in{k}]")
         fc.append(f"[{cur}][in{k}]overlay={zx}:{zy - f2}:eof_action=pass:enable='{en}'[bi{k}]"); cur = f"bi{k}"; n += 1
         continue
-    fc.append(f"[{n}:v]{cad},scale={zw}:{zh}:force_original_aspect_ratio=increase,crop={zw}:{zh},setsar=1[in{k}]")
+    fc.append(f"[{n}:v]{cad},scale={zw}:{zh}:force_original_aspect_ratio=increase,crop={zw}:{zh}{desplazar(it, zw, zh)},setsar=1[in{k}]")
     fc.append(f"[{cur}][in{k}]overlay={zx}:{zy}:eof_action=pass:enable='{en}'[bi{k}]"); cur = f"bi{k}"; n += 1
 for k, p in enumerate(C.get("pips", [])):
     src = P(p["src"]); d_ = p["t1"] - p["t0"]

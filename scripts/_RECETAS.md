@@ -99,6 +99,7 @@
 - uso: bordes_broll.py — GATE: ¿cada b-roll entra y sale EXACTO en su corte, sin que se cuele el a-roll (ni el b-roll) un cuadro? python scripts/verificar/b…
 - flags: --apertura --base --cuts --every --min-sep --salvo --video
 - ⚠ (12-10, COORDINADOR por H26 ad5) `bajar_aroll_titular.py` falla: falta `av_nosubs_prebroll.mp4` → copiar `av_nosubs.mp4` → `av_nosubs_prebr…
+- ✅ (28-10) croma CENTRO: la zona del alfa se elige por el ancho REAL del pip (`pips_ancho`: `alto: 1.0` sin `ancho` ya vale; no hace falta `"ancho": 1080` a mano). Si no puede usar el alfa imprime «⚠ tramo … mido los costados 12 %» (antes mudo).
 
 ### broll_map.py
 `SK/edicion-aroll/scripts/broll_map.py`
@@ -177,6 +178,7 @@
 - uso: cards_detras.py — cards de chat REALES sobre el a-roll que, en `t_detras`, pasan DETRÁS d…
 - flags: argv[1..2] posicionales
 - ⚠ (13-10 H32 ad10 CORRECCION, editor) 1) Corte que se come la 1.ª palabra: el clip empezaba en `ini` 0,05 y el «Si» está en 0,00-0,08 del cru…
+- ✅ (28-10) la salida lleva EXACTAMENTE los cuadros de la base (`-frames:v`); si no da → «!! ROJO cards_detras» y av_nosubs no se toca. Ya no hace falta recortar con `ffmpeg -t` tras cada build.
 
 ### cards_escalonadas.py
 `scripts/componer/cards_escalonadas.py` · [ruta]
@@ -195,6 +197,7 @@
 - uso: cartel_auto.py — el CARTEL del hook al TAMAÑO de su referencia, en el ESPACIO libre, sin iterar flags a mano. python scripts/componer/cartel_auto.py …
 - flags: tanda · pieza · --aplicar · --ref V · --texto V · --base V · --paso V · --margen V · --ref-hasta V · --fps V · --tolerancia V
 - ⚠ (16-10) Cartel del hook partido en 2 alturas (R75-H19 ad5) y `cartel_auto` «chocaba consigo mismo» (ad6) → gate `cartel_hook_una_altura` (N…
+- ✅ (28-10) modo texto_pantalla: tamaño y renglones = TAMAÑO POR RENGLÓN (`info_cartel`, lo mismo que hará texto_pantalla); `--aplicar` escribe `--estilo --desde --hasta --tapar-cabeza --y` SIN `--ancho-pct 0 --fs`. `--fs` sólo con emoji o si `--tolerancia` achicó la letra.
 
 ### cartel_caracteres.py
 `scripts/verificar/cartel_caracteres.py` · [ruta]
@@ -218,6 +221,8 @@
 - uso: cartel_contraste.py — GATE (22-10 noche, Leandro: «los textos iniciales o los hiciste demasiados chicos o con poco contraste con el fondo»): el CARTE…
 - flags: tanda · pieza · --minimo V · --json
 - ⚠ (22-10) Cartel inicial con poco contraste con el fondo (H36 ad1 4,2:1, H46 ad1 3,4:1) y ningún gate lo vio → gate NO declarable cartel_cont…
+- ✅ (28-10) texto EVENTUAL (`--eventual`, o `--desde` > 0 sin `--cartel`) en rojo → «→ salida: subí `--sombra-ganancia` (p. ej. 1.5) o pasá la letra a blanco» (caja prohibida); el `--json` trae `eventual` y `salida` por texto.
+- ✅ (28-10) falso rojo H66 (dorado #C8941E + nube sobre pared clara = 1,4:1, era 4,8): en estilos SIN caja, si la letra no aclara el cuadro, se ubica por su COLOR (estilo + `--palabras-estilo`, el dominante) y se mide contra el anillo 1-6 px con WCAG por canal → fila «(letra: núcleo · anillo)». Con caja o letra que aclara: igual que antes. Test `test_cartel_contraste_real.py`.
 
 ### cartel_hook_una_altura.py
 `scripts/verificar/cartel_hook_una_altura.py` · [ruta]
@@ -231,8 +236,20 @@
 - flags: tanda · pieza · --ratio V · --min-px V · --paso V · --json
 - ⚠ (22-10) cartel_lado_aire en rojo en 15 de 19 carteles de H36/H46 por ir arriba → al rehacer: el cartel queda de su lado salvo que no entre;…
 
+### muestra_rojo.py
+`scripts/verificar/muestra_rojo.py` (28-10, errores-h66)
+- `muestra_rojo.py <T> <pieza> <gate> [--video V] [--max 6]` → `Downloads/MUESTRA-<T>-<p>-<gate>.png`: cuadros del ENTREGABLE en los tiempos de las líneas «!!» de `_logs/<p>_cierre/<gate>.log`, rótulo «cuadro N · t s». Nunca pisa una MUESTRA existente (`-auto`, `-auto2`…). rc 2 sin log/«!!»/video.
+### hoja_contacto.py
+`scripts/comun/hoja_contacto.py` (28-10) — `hoja_contacto(video, [(t, rótulo)], png, ancho=270, alto=480)`; antes vivía en `texto_vs_cara_final.py` (que la importa: `--hoja` igual).
+### liberar_disco.py --intermedios
+`scripts/sistema/liberar_disco.py --intermedios [<T> …]` (28-10, #73) = SECO (lista + GB por categoría + 5 más grandes; sin <T>: todas) · `--intermedios <T> --aplicar` borra (OK de Leandro). Categorías: `av_nosubs_*` (no las bases `_pre*`/`_sin*`/`_ORIGINAL`/`_detras`/`_marco`/`_parch*`), `final_txt_<N>.mp4`, medios de `edit/_old/**` (no `pre-quitar-*` ni `final*`), `_stock/**/<pexels|mixkit>_<id>.mp4` no adoptados/usados/citados. Nunca junctions, FINAL CLAUDE, protegidos de liberar_tandas. Huella de broll_reuso_founder antes/después (rc 3).
+### stock_video.py --adoptar / --indexar
+`scripts/banco/stock_video.py` (28-10, #69): `--adoptar` además DESCRIBE 3 cuadros a tamaño real con Gemma API → `_INDICE_GEMINI.json["stock/<nombre>.mp4"]` (manos/personas/objetos/texto; ~100 s); `--sin-describir` lo saltea; `--indexar <banco>/stock/<x>.mp4` lo re-hace. `plan_broll` avisa `#n SIN_INDICE` si el clip no está en ningún índice.
+### marco_pip.py · desplazar_x
+`compose.json` › `inserts[]` › `"desplazar_x": N` (28-10, #70): corre el fondo N px (+ der · − izq) y estira el borde vacío (fillborders smear); reemplaza el ffmpeg a mano de H66 ad5.
 ### checklist_placa.py
 `scripts/componer/checklist_placa.py`
+- (28-10, #70) `--cx N` = centro x del bloque · `--cx auto --base <video con la persona> [--desde --hasta]` = lado con más aire (persona medida en las filas del bloque); no entra → rc 2. Sin `--cx`: centrado como antes.
 - uso: checklist_placa.py — PLACA CHECKLIST como VIDEO (la mitad de arriba de un SPLIT; H49 ad5,…
 - flags: --out V · --dur V · --items V · --w V · --h V · --fs V · --fps V · --fuente V · --color V · --color-caja V
 - (27-10, H66 ad6) `--color C8941E` = tilde DORADO (default 43A047 verde, salida idéntica bit a bit a la de antes) · `--color-caja C8941E` = borde del casillero vacío dorado · fila sin texto (`--items "@2.38@2.95"`) = casillero solo, centrado · `--h 1920` = placa de pantalla completa (fondo de croma).
@@ -500,6 +517,7 @@
 - uso: huecos_broll.py — ¿dónde corre el talking-head SOLO más de N s? (Leandro 29-09, FOUNDER GON: «no pasar más de 5 segundos sin b-roll… cuando deja de s…
 - flags: edit · pieza · --max V · --video V · --legacy
 - ⚠ (07-10 R4-SUSC ad5, atajo) Pieza de 16 s con verde + 2 cutaways + zoom + card sin `marco_pip`/`split_aroll` → Matte sólo de la ventana (97 …
+- ✅ (28-10) modelo 3 s: los `insert_*` de `_edicion.json[adN].post_fx` (insert_recuadro, insert_oido) cuentan como evento (ventana del registro de post_fx.py; el de producto del CTA no). `--legacy` (4 s) SIN cambio.
 
 ### iconos_aplicar.py
 `scripts/componer/iconos_aplicar.py` · [ruta]
@@ -678,6 +696,7 @@
 
 ### musica_registro.py
 `scripts/componer/musica_registro.py`
+- ⭐ 28-10 (errores-h66): `cancion_mezclada(edit)` → (canción, «job.json»|registro) o ("",""); registro más viejo que `spine.wav` = ignorado · `escribir` anota `archivo: ""` · `sincronizar_job(..., quiere="")`. CUERPO/HOOK FOUNDER suelto (`python scripts/comun/tipo_pieza.py <proy>` → cuerpo|hook|None) = `Cfg.get(music)` «» + gate `musica` NO declarable (etapa av). `hook_mas_cuerpo --cuerpo <ENTREGABLE del cuerpo sin música> --musica <pista>` (frena final_sinmusica / cuerpo con canción). `editar.py` frena (rc 2) con < 15 GB libres si renderiza (`EDITAR_DISCO_MIN_GB`). `capa_vs_persona --cortar-caja x0,y0,x1,y1@t0-t1` (pip esquina de `pips[]`, lo pasa cierre_pieza).
 - uso: musica_registro.py — qué música tiene MEZCLADA el entregable de una pieza (26-10, FOUNDER…
 - flags: (sin flags detectables)
 
@@ -972,6 +991,7 @@
 - uso: split_aroll.py — b-roll en PANTALLA DIVIDIDA (a-roll arriba, b-roll abajo) o a PANTALLA COMPLETA, más PLACAS, sobre el `av_nosubs.mp4` de un a-roll G…
 - flags: argv[1..1] posicionales · --job --salida --ventana
 - ⚠ (12-10, COORDINADOR por H26 ad5) `bajar_aroll_titular.py` falla: falta `av_nosubs_prebroll.mp4` → copiar `av_nosubs.mp4` → `av_nosubs_prebr…
+- ✅ (28-10) fuera de `--ventana`: plano con `t1` > fin del a-roll → «⚠ plano k … RECORTADO a <fin>» (corregir `t1` en split.json); plano que empieza en/después del fin → «SALTEADO». Antes: ROJO «la unión dio N cuadros».
 
 ### split_founder.py
 `scripts/componer/split_founder.py` · [ruta]
@@ -1050,6 +1070,7 @@
 - uso: TEXTO EN PANTALLA — el cartel de la casa, como herramienta (2026-08-14). Renderiza el cartel de headline según la ficha de `TEXTO-EN-PANTALLA.md`: ca…
 - flags: texto · --estilo {blanca,invertida,tintada,amarillo,roja,verde,negra,amarilla,contorno,mayuscula,sombra,renglon} · --fs V · --bajada V · --out V · --video V · --out-video V · --y V · --y-manual V · --x-manual V · --desde V · --hasta V · --banda {auto,arriba,menton} · --tapar-cabeza · --ancho-pct V · --alto-max V · --fuente V · --palabras-estilo V · --fs-min-sub V · --fases {auto,si,no} · --reng-fase V · --rojas {auto,no} · --sin-hueco · --lado {auto,arriba,abajo} · --pelo V · --fases-texto V · --extender · --solo-plan · --fs-px V · --fs-ref V · --sombra {normal,fuerte,nube,nube-suave} · --sombra-ganancia V · --eventual · --cartel · --base-y V · --entrada-cuadros V · --entrada {corte,fundido…
 - ⚠ (17-10) H30 rehook: tapar el cartel QUEMADO de un winner (rehook_broll.py no lo hace); cajas del brief por OCR no coinciden con el píxel (h…
+- ✅ (28-10) cartel estándar = SIN `--fs` ni `--ancho-pct` (tamaño por renglón, default). `--ancho-pct` = LEGADO. Avisa «⚠ --fs N IGNORADO» (con `--ancho-pct`) y «⚠ --cap-max / --ancho-pct-renglon IGNORADO … lo apaga <flag>» cuando el tamaño por renglón está apagado.
 
 ### texto_vs_cara_final.py
 `scripts/verificar/texto_vs_cara_final.py` · **.venv-voz** · [ruta] · ⚠ --help salió 1

@@ -425,6 +425,14 @@ class Cfg:
         self.musica_ref = self._leer(tanda / "_referencias" / "_musica.json").get("piezas", {})
         # carpetas cN (R66/R67/R69 c2) = adN del mapa de música (IMPREVISTOS: «c2 sin la música de su ref»)
         self.musica_ref.update({re.sub(r"^ad", "c", k): v for k, v in list(self.musica_ref.items()) if k.startswith("ad")})
+        # 28-10 (Leandro, PERMANENTE; H66: cuerpo + hooks ad1/ad3 salieron con «Corporate Inspirational» del armar_job):
+        # CUERPO o HOOK FOUNDER suelto (`scripts/comun/tipo_pieza.py`) = SIN música; la canción va sólo en el completo.
+        try:
+            from comun import tipo_pieza as _tp
+            self.tipo_founder = _tp.tipo_founder(tanda)
+        except Exception as e:  # noqa: BLE001
+            print(f"!! tipo de pieza FOUNDER no se pudo leer ({e}) — se sigue como pieza entera (la música NO se fuerza a «»)")
+            self.tipo_founder = None
 
     @staticmethod
     def _leer(p):
@@ -437,6 +445,8 @@ class Cfg:
             return {}
 
     def get(self, pieza, clave, default=None):
+        if clave == "music" and getattr(self, "tipo_founder", None):
+            return ""                       # 28-10: cuerpo/hook suelto → gana a pieza, _default y referencia
         if clave == "music" and "music" not in self.ed.get(pieza, {}) and pieza in self.musica_ref:
             return self.musica_ref[pieza]   # la de su referencia le gana al _default (Leandro 30-09)
         for d in (self.ed.get(pieza, {}), self.ed.get("_default", {})):
@@ -499,15 +509,18 @@ def sincronizar_musica(tanda, pieza, cfg, sel, dry):
     try:
         sys.path.insert(0, str(EDIC / "scripts" / "componer"))
         import musica_registro as _mr
-        r = _mr.sincronizar_job(tanda, pieza, cfg.ed)
+        # 28-10: cuerpo/hook FOUNDER suelto → "" (saca la canción del job aunque _edicion.json no diga nada)
+        r = _mr.sincronizar_job(tanda, pieza, cfg.ed, quiere=("" if getattr(cfg, "tipo_founder", None) else None))
     except Exception as e:
         print(f"   (música: no pude sincronizar el job con _edicion.json: {e})")
         return
     if r:
-        print(f"   ♪ MÚSICA {pieza}: job.json tenía {r[0]!r} → ahora {r[1]!r} (manda _edicion.json)")
+        quien = f"{cfg.tipo_founder} FOUNDER suelto = SIN música" if getattr(cfg, "tipo_founder", None) else "manda _edicion.json"
+        print(f"   ♪ MÚSICA {pieza}: job.json tenía {r[0]!r} → ahora {r[1]!r} ({quien})")
         if "build" not in sel:
-            print(f"   !! el av_nosubs ya mezclado conserva la anterior: `python scripts/componer/musica_cambiar.py "
-                  f"{tanda.name} {pieza}` o `--desde build`")
+            print(f"   !! el av_nosubs ya mezclado conserva la anterior: " + (
+                f"`python editar.py {tanda.name} {pieza} --desde build`" if not r[1] else
+                f"`python scripts/componer/musica_cambiar.py {tanda.name} {pieza}` o `--desde build`"))
 
 
 def registrar_musica_mezclada(tanda, pieza):
@@ -917,6 +930,11 @@ def _cmds_pieza(paso, tanda, folder, cfg, o, rehacer_job, dry=False):
                     jj["karaoke"] = False
                     jj.pop("karaoke_color", None)
                     job.write_text(json.dumps(jj, ensure_ascii=False, indent=1), encoding="utf-8")
+                elif "karaoke" not in jj and cfg.get(folder, "karaoke") is False:
+                    # 28-10 (H66/H67, #71): sin la clave en el job, subs.py toma el karaoke del PRESET del estilo (1/2/3 = sí)
+                    print(f"   karaoke: false de _edicion.json escrito en el job (el estilo {jj.get('estilo')} lo traería prendido)")
+                    jj["karaoke"] = False
+                    job.write_text(json.dumps(jj, ensure_ascii=False, indent=1), encoding="utf-8")
             # (24-10, H61 ad1/ad2/ad4/ad6 y H63 ad3 salieron con `\fsp-`) los estilos palabra/montserrat2 traen
             # tracking −12 % y la regla 21-10 («sin espaciado negativo») dependía de poner `tracking_pct: 0` a mano.
             # Ahora el default es 0; sólo un `tracking_pct` explícito en `_edicion.json` de la pieza lo cambia.
@@ -927,13 +945,23 @@ def _cmds_pieza(paso, tanda, folder, cfg, o, rehacer_job, dry=False):
                 jj = json.loads(job.read_text(encoding="utf-8"))
                 antes = dict(jj)
                 jj["tracking_pct"] = cfg.get(folder, "tracking_pct", 0)
-                for k in ("sub", "revela", "revela_seco", "una_palabra", "mayus", "sub_entrada", "sub_entrada_zonas"):
+                # 28-10 (#71): + `maxw` (palabras por renglón; antes nunca llegaba y se cargaba a mano en el job)
+                for k in ("sub", "revela", "revela_seco", "una_palabra", "mayus", "sub_entrada", "sub_entrada_zonas", "maxw"):
                     v = cfg.get(folder, k)
                     if v is not None:
                         jj[k] = v
+                # 28-10 (#71: letra cargada dos veces a mano): `font`/`peso` de la PIEZA pisan al job; los del `_default`
+                # sólo si el job no trae. Mismo nombre escrito distinto («Fjalla One» = «Fjalla_One») no se toca.
+                _pz = cfg.ed.get(folder, {}) or {}
+                _nf = lambda s: re.sub(r"[\s_-]", "", str(s or "")).lower()   # noqa: E731
                 for k in ("font", "peso"):
                     v = cfg.get(folder, k)
-                    if v is not None and not jj.get(k):
+                    if v is None:
+                        continue
+                    if k in _pz:
+                        if _nf(jj.get(k)) != _nf(v):
+                            jj[k] = v
+                    elif not jj.get(k):
                         jj[k] = v
                 # (24-10, H60 ad5) `ocultar_sub` de `_edicion.json` (eventual / palabra delante) no llegaba: el sub se quemó
                 # debajo de «¿TE DIO BIEN?». Se suma a lo que ya trae el job.
@@ -1374,6 +1402,35 @@ def soltar_candados(tomados):
             pass
 
 
+DISCO_MIN_GB = 15.0                       # 28-10 (H67 ad1/ad5 cortadas a la mitad por disco lleno, #73)
+PASOS_QUE_RENDERIZAN = {"build", "subs", "cartel", "fx"}
+
+
+def libre_gb(p):
+    import shutil
+    return shutil.disk_usage(str(p)).free / 1e9
+
+
+def frenar_por_disco(tanda, sel):
+    """28-10 (#73): con < DISCO_MIN_GB libres en el disco del proyecto NO se arranca un paso que renderiza (un render cortado
+    a la mitad deja la pieza a medias). -> 2 (y la línea `!!` con el comando para liberar) o 0. `EDITAR_DISCO_MIN_GB` cambia
+    el piso; sólo-gates (`--solo cierre`, qa_*) no frenan."""
+    if not PASOS_QUE_RENDERIZAN & set(sel):
+        return 0
+    try:
+        piso = float(os.environ.get("EDITAR_DISCO_MIN_GB") or DISCO_MIN_GB)
+        libre = libre_gb(tanda)
+    except (OSError, ValueError) as e:
+        print(f"   ⚠ no pude medir el disco libre ({e}) — se sigue")
+        return 0
+    if libre < piso:
+        print(f"!! DISCO: {libre:.1f} GB libres en {Path(tanda).anchor or tanda} (< {piso:g} GB) — no se renderiza "
+              f"({', '.join(p for p in sel if p in PASOS_QUE_RENDERIZAN)}): un render cortado deja la pieza a medias.\n"
+              f"   Liberar (en seco, dice qué y cuántos GB): python scripts/sistema/liberar_disco.py --intermedios {Path(tanda).name}")
+        return 2
+    return 0
+
+
 def resolver_tanda(tanda_arg):
     """Carpeta de la tanda para `editar.py <T>`: ruta absoluta · cwd/EDIC/Downloads (como siempre) · y, si no, el
     resolvedor único (16-10): `H29` (nueva), `R76` (alias → H29), `R75` (→ R75-H19), `FOUNDER-H35` (→ Downloads/FOUNDER/)."""
@@ -1503,6 +1560,11 @@ def main(argv):
             print(f"  {p:12} ({amb})  {DESC[p]}")
         print()
         return 0
+
+    if not dry:
+        rc_d = frenar_por_disco(tanda, sel)
+        if rc_d:
+            return rc_d
 
     fallos = []
     if not dry:

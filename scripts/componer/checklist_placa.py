@@ -14,9 +14,53 @@ items = texto@t_aparece@t_tilde (segundos desde el inicio del clip). Verde = pal
   Una fila de texto vacío («@t@t» sin texto) dibuja sólo el casillero, centrado: `--items "@2.38@2.95" --color C8941E`.
   --color-caja HEX: borde del casillero VACÍO (default 5A5A5A gris, igual que antes; «fila dorada» → C8941E).
 --h 1920 = placa de pantalla completa (fondo de croma); --h 1056 = mitad de un split (default).
+--cx N|auto (28-10, H66 ad6 #70: el casillero centrado en x=540 quedaba DETRÁS del cuerpo y se corrió con ffmpeg a mano):
+  N = centro x del bloque (casillero + texto). Sin --cx: centrado (540, igual que antes).
+  auto = centro del LADO CON MÁS AIRE: mide la persona (rembg isnet, como espacio_insert/espacio_libre) en `--base <video
+  con la persona donde va a quedar>` (croma escala 1: `edit/video_concat.mp4`; si no, el av_nosubs de una 1.ª pasada)
+  entre --desde/--hasta (default 0-dur), en las FILAS del bloque (no la cabeza: la placa queda a la altura del pecho), y
+  toma la banda libre más ancha con `espacio_libre.libres()` en x. Si el bloque no entra al costado → sale 2 (bajá --fs).
 """
 import argparse, subprocess, sys
+from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
+
+MARGEN_X = 30   # px de aire entre la persona y el bloque (el de espacio_libre)
+
+
+def persona_x(base, desde, hasta, y0, y1, paso=0.25, W=1080, H=1920):
+    """(x0, x1) de la persona más grande en las filas y0-y1 (px del cuadro), unión del tramo; None si no se ve."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "verificar"))
+    import cv2
+    import numpy as np
+    from rembg import new_session, remove
+    from sub_vs_cabeza_pip import leer_video
+    ses = new_session("isnet-general-use")
+    n = max(1, int(round((hasta - desde) / paso)))
+    xs0, xs1 = [], []
+    for fr in leer_video(str(base), W, H, desde, paso, n):
+        alfa = np.array(remove(Image.fromarray(fr).resize((W // 2, H // 2)), session=ses, only_mask=True))
+        nlab, lab, st, _ = cv2.connectedComponentsWithStats((alfa > 128).astype(np.uint8))
+        if nlab < 2:
+            continue
+        c = 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA]))
+        if st[c, cv2.CC_STAT_AREA] < 15000:
+            continue
+        cols = np.where((lab[max(0, y0 // 2):max(1, y1 // 2)] == c).any(0))[0]
+        if len(cols):
+            xs0.append(int(cols.min()) * 2); xs1.append(int(cols.max()) * 2 + 1)
+    return (min(xs0), max(xs1)) if xs0 else None
+
+
+def cx_auto(ocupado, bloque, W=1080, margen=MARGEN_X):
+    """centro x del bloque en la banda libre más ancha al costado de `ocupado` (x0, x1); None si no entra."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "verificar"))
+    from espacio_libre import libres
+    bandas = libres([(ocupado[0] - margen, ocupado[1] + margen)], 0, W) if ocupado else [(0, W)]
+    a, b = max(bandas, key=lambda ab: ab[1] - ab[0])
+    if b - a < bloque + 2 * 10:          # 10 px al borde del cuadro como mínimo
+        return None, (a, b)
+    return (a + b) / 2, (a, b)
 
 BG = (26, 26, 26); VERDE = (67, 160, 71); BLANCO = (255, 255, 255); GRIS = (90, 90, 90)
 SS = 2
@@ -37,6 +81,9 @@ def main():
     ap.add_argument("--fuente", default="C:/Users/user/Downloads/EdicionClaude/fonts/Roboto/static/Roboto-ExtraBold.ttf")
     ap.add_argument("--color", default="43A047", help="círculo del tilde, HEX (default verde 43A047; dorado C8941E)")
     ap.add_argument("--color-caja", default="5A5A5A", help="borde del casillero vacío, HEX (default gris 5A5A5A)")
+    ap.add_argument("--cx", default=None, help="centro x del bloque: N px o «auto» (lado con más aire; pide --base)")
+    ap.add_argument("--base", help="con --cx auto: video con la persona donde va a quedar")
+    ap.add_argument("--desde", type=float, default=0.0); ap.add_argument("--hasta", type=float, default=None)
     a = ap.parse_args()
 
     def _hex(v, flag):
@@ -58,6 +105,20 @@ def main():
     anchos = [font.getlength(t) for t, _, _ in items]
     bloque = box + (40 + max(anchos) if max(anchos) > 0 else 0)   # fila vacía: el casillero solo, centrado
     x0 = (W - bloque) / 2
+    if a.cx is not None and str(a.cx).lower() == "auto":
+        if not a.base:
+            sys.exit("!! --cx auto necesita --base <video con la persona donde va a quedar>")
+        fy0, fy1 = int(y0 - box / 2 - 20), int(y0 + paso * (n - 1) + box / 2 + 20)
+        per = persona_x(a.base, a.desde, a.hasta if a.hasta is not None else a.desde + a.dur, fy0, fy1, W=W, H=H)
+        cx, banda = cx_auto(per, bloque, W)
+        if cx is None:
+            print(f"!! --cx auto: el bloque ({bloque:.0f} px) no entra al costado de la persona x{per} "
+                  f"(banda libre más ancha x{banda[0]}-{banda[1]}): bajá --fs o pasá --cx N")
+            return 2
+        x0 = cx - bloque / 2
+        print(f"--cx auto: persona x{per} en y{fy0}-{fy1} → banda libre x{banda[0]}-{banda[1]} → centro x={cx:.0f}")
+    elif a.cx is not None:
+        x0 = float(a.cx) - bloque / 2
     nf = int(round(a.dur * a.fps))
     ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
                            "-r", str(a.fps), "-i", "-", "-an", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "16",

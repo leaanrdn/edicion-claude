@@ -893,6 +893,13 @@ etiqueta igual — «DA/BOLE EOKRAOO REACHNEATO» durante los 47 s de la pieza. 
 descarte posible**: sacarlo obliga a regenerar todos los clips, así que el hallazgo es una
 decisión de Leandro, no un arreglo. Mirarlo **temprano**, al recibir los clips.
 
+⛔ **Toda verificación visual de un B-ROLL usa los tiempos del ARMADO** (28-10, H66 cuerpo #67: Gemma dijo «sin
+audífonos puestos» a los 9,1 s porque la pregunta usó los tiempos del PLAN; en el video armado ahí ya estaba el
+ventilador = falso aviso). Los tiempos salen de `python scripts/estado/pieza_info.py <T> <pieza> timeline` (t_in–t_out ·
+clip), nunca de `_BROLL-PLAN.md`/`plan_broll`; la pregunta (`leer_frames.py`) va sobre ESE tramo del entregable, y lo que
+contesta queda en `<pieza>/_INFORME.json` → `"verificacion_broll": [{"t": "9.10-10.90", "clip": "…", "pregunta": "…",
+"respuesta": "…"}]` (no sólo en el chat).
+
 ⚠ **La escena no puede ser NOCTURNA** (18-08). Se ve en el contact sheet: lámpara encendida, fondo
 oscuro, ventana negra. Si la pieza no está filmada todavía, se corrige el prompt; si ya está, se
 declara en §Estado de edición. ([[prohibido-escenas-de-noche]])

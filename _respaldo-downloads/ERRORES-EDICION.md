@@ -2,6 +2,23 @@
 
 Una sección por día/tanda, la más nueva arriba. Cada error: **qué pasó → por qué → qué se hizo → qué falta**.
 
+## 27/28-10 · H66 FOUNDER — R1 SUPLEMENTO (6 hooks) + cuerpo FR + 6 completos
+
+| # | pieza | qué pasó | por qué | qué se hizo | qué falta |
+|---|---|---|---|---|---|
+| 64 | Cuerpo FR (en Drive) + hooks ad1 y ad3 | Salieron CON música: al pegarlos con otro hook/cuerpo se mezclan dos canciones | El archivo de armado de cada pieza (`job.json`) nace con una canción por defecto y no vuelve a leer la config; ningún control lo medía. En H39 (18-10) el cuerpo ya se había hecho sin música, pero nunca quedó escrito | Regla de Leandro asentada (permanente, 28-10). Medido cuáles tienen música | Plan aprobado 28-10 (`~/.claude/plans/necesito-que-arregles-integramente-piped-shore.md`, bloque A): default + control; re-render desde `build` sin música (el `final_sinmusica` NO sirve: es sólo voz) |
+| 65 | Cuerpo FR 40,3-41,6 s | Cartel «60 días de garantía» con poco contraste (1,4:1; el mínimo es 4,5) | Fondo claro detrás del cartel | Leandro lo aceptó sobre la MUESTRA (28-10) | nada |
+| 66 | Cuerpo FR 22,3-23,3 s | El control dijo «cartel encima de la persona» («6 ACTIVOS MÁS») | Mira la zona de la cabeza, pero ahí la persona está en un PIP en la esquina: casi seguro falso rojo | Leandro lo aceptó sobre la MUESTRA (27-10) | Que el control entienda el PIP en esquina |
+| 67 | Cuerpo FR 9,1 s | Gemma dijo «sin audífonos puestos» | FALSO AVISO: la pregunta usó los tiempos del plan, no los del video armado (a los 9,1 s ya está el ventilador) | — | Toda verificación de b-roll con los tiempos del armado (plan, C7) |
+| 75 | 6 completos H66 | No tienen los efectos de sonido del CUERPO (sonido de b-roll / tinnitus); la voz y la música están bien | Para no duplicar la música, el completo usa el cuerpo «sin música», que es sólo la voz | Encontrado al planear (28-10) | Con el cuerpo editado sin música, el completo usa el cuerpo entero: completos v2 (plan, bloque A6) |
+| 68 | Hook ad4 | Quedó en 4,83 s (los hooks son de 6-8 s) | Al recortar los silencios se achicó | Queda (Leandro «1») | ❓ escribir hooks de 7-8 s |
+| 69 | Cuerpo FR | Un b-roll de stock («audífonos, cuarto con vinilos») traía una mano y un libro | El plan lo eligió sólo por el nombre | Recortado | Mirar el clip (Gemma) antes de elegirlo |
+| 70 | Hooks ad5 y ad6 | El frasco quedaba detrás de la cabeza y el casillero del checklist detrás del cuerpo | Las placas se centran en el medio de la pantalla, justo donde está la persona | Corridos a mano | Default: al lado libre |
+| 71 | Las 7 piezas | 23 corridas de edición frenaron (14 min) y letra/karaoke/música se cargaron dos veces a mano | La config no llega al `job.json` (ver #64); controles que se contradicen (cartel: 75 % del ancho y ≤140 px de alto no se cumplen juntos con ≤12 letras) o dan falso rojo (`bordes_broll` en croma al centro, 3.ª vez) | Los editores los resolvieron uno por uno | HERRAMIENTA: que el job lea la config + arreglar esos controles |
+| 72 | 6 completos | (a) salió la canción del ad3 en vez de la pedida (b) el control dijo «plano demasiado corto» en la costura | (a) la música del hook le ganaba a la pedida (b) la luz de la costura contaba como 2 cortes | Arreglados en el script (28-10); Leandro vio la MUESTRA | nada |
+| 73 | H67 ad1 y ad5 | La edición se cortó a la mitad | Disco lleno | Guardadas para retomar | ❓ Leandro: liberar espacio |
+| 74 | Cierre de costos (coordinador) | El modo «ver sin escribir» escribió igual | El script sólo saltea los pasos de después | Asentado en IMPREVISTOS | Arreglar el script (chico) |
+
 ## 24/25-10 · H61 FOUNDER — V3 (formatos de arranque)
 
 | # | pieza | qué pasó | por qué | qué se hizo | qué falta |

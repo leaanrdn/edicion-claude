@@ -247,15 +247,10 @@ NO_ENTRAR = {"banco clips mentra labs", "edicionclaude", "final claude", "node_m
              "transcripts", "fonts", "pip", "_preview", "$recycle.bin"}
 
 
-def regla_hooks():
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-    from comun import decisiones
-    return decisiones.valor("exenciones_reuso", "hooks_sin_banco")
-
-
-def numero_h(nombre):
-    m = re.search(r"(?:^|[-_ /])H(\d{2,3})(?=$|[-_ /])", str(nombre), re.I)
-    return int(m.group(1)) if m else None
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+# 28-10 (H66 errores A1): regla_hooks / numero_h / es_cuerpo viven en `scripts/comun/tipo_pieza.py` (una sola fuente;
+# la usan también editar.py, cierre_pieza.py, hook_mas_cuerpo.py y ficha_pieza.py)
+from comun.tipo_pieza import regla_hooks, numero_h, es_cuerpo  # noqa: E402,F401
 
 
 MODOS_HOOK = ("sin_banco", "banco_nunca_usado")
@@ -586,10 +581,6 @@ def main_hook(proy_dir, solo, motivo, modo="sin_banco"):
                   + (f" ({nb} del banco NUNCA usado)" if nb and modo == "banco_nunca_usado"
                      else f" ({nb} stock nuevo adoptado al banco)" if nb else ""))
     return rc
-
-
-def es_cuerpo(proy_dir):
-    return Path(proy_dir).name.upper().startswith(regla_hooks()["prefijo_cuerpo"].upper())
 
 
 def hooks_de_cuerpo(proy_dir):

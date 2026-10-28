@@ -298,6 +298,10 @@ def main():
             print(f"(aviso: {quien} en 0 pasos en esta ventana{' — ¿ventana corta?' if quien == 'agentes' else ': ninguna sesión principal nombra la tanda ahí'})")
     if a.cerrar:
         out = COSTOS / f"{tanda}-costo-edicion.md"
+        if a.seco_cierre:   # 28-10 (#74): el modo «ver sin escribir» escribía el informe y el registro igual
+            print(f"\n(--seco-cierre) NO se escribe {out.name} ni se cierra el registro de {tanda}")
+            cierre_extras(info, tanda, True)
+            return
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(txt + "\n", encoding="utf-8")
         r.update(cierre=ahora.isoformat(sep=" "), total_M=round((ag["tok"] + co["tok"]) / 1e6, 1),

@@ -1,7 +1,11 @@
 """Hook (final_sinmusica) + CUERPO sin música, con UNA sola pista de música de punta a punta (H21, 10-10).
 
-Uso:  python scripts/componer/hook_mas_cuerpo.py <PROYECTO> [adN ...] --cuerpo <mp4> [--out-dir DIR] [--sin-medir]
+Uso:  python scripts/componer/hook_mas_cuerpo.py <PROYECTO> [adN ...] --cuerpo <mp4> --musica <pista> [--out-dir DIR]
   <PROYECTO> = ruta (FOUNDER/FOUNDER-H21 o absoluta). Sin adN = todos los que tengan edit/final_sinmusica.mp4.
+28-10 (H66 #75, A6): `--cuerpo` = el ENTREGABLE del cuerpo editado SIN música (voz + SFX de b-roll/tinnitus); FRENA con un
+  `final_sinmusica` (sólo voz: el completo perdía los SFX) o si la pieza del cuerpo trae canción (job.json / mezcla del último
+  build). Los límites de voz del cuerpo se miden en su `final_sinmusica`. La canción del completo: `--musica` (en un HOOK
+  FOUNDER es obligatoria; ya no se toma del `edit/job.json` del hook).
 Pasos: hook = adN/edit/final_sinmusica.mp4 (voz FV4, sin música) + cuerpo (sin música: medir antes con aislar_voz --resto);
   ambos 1080x1920, 30 fps, setsar=1; costura = 0,185 s entre el fin audible del hook y la 1.ª palabra del cuerpo
   (se recortan los silencios de las dos puntas); voz de cada tramo a -14 LUFS; whoosh de apertura (Fast Whoosh 10 @0,05 s,
@@ -32,6 +36,7 @@ SIN_INSERT = False      # 19-10: --sin-insert = no re-pegar adN/edit/_insert_oid
 IGNORAR_SINMUSICA_VIEJO = False   # 24-10 (B3): --ignorar-sinmusica-viejo
 RELLENO_CRUDO = False   # 12-10 Leandro: costura sin relleno de crudo (ver armar); --relleno-crudo lo vuelve a prender
 CUERPO_PIEZA = None     # 27-10: --cuerpo-pieza <proyecto>/adN (chequeo de B-ROLL REPETIDO hook + cuerpo)
+CUERPO_VOZ = None       # 28-10: mp4 donde se miden los límites de voz del cuerpo (voz_del_cuerpo)
 
 
 def run(cmd):
@@ -373,13 +378,19 @@ def shutil_copy(a, b):
 MUSICA_DADA = None      # --musica: 28-10 GANA sobre _edicion.json / edit/job.json (antes sólo si ninguno la traía)
 
 
+def _tipo_founder(proy):
+    sys.path.insert(0, str(RAIZ / "scripts"))
+    from comun.tipo_pieza import tipo_founder
+    return tipo_founder(proy)
+
+
 def musica_de(proy, ad):
-    m = (json.loads((proy / "_edicion.json").read_text(encoding="utf8")).get(ad) or {}).get("music")
+    # 28-10 (H66 errores A6): ya NO se cae al `edit/job.json` del hook (un hook suelto va SIN música: lo que traiga su job es
+    # el default del armado, no la canción del completo) y en un HOOK FOUNDER (`tipo_pieza`) tampoco vale `_edicion.json`
+    # (Cfg lo fuerza a «»): la canción del completo se da con --musica.
+    tipo = _tipo_founder(proy)
+    m = None if tipo else (json.loads((proy / "_edicion.json").read_text(encoding="utf8")).get(ad) or {}).get("music")
     de = "_edicion.json"
-    if not m:      # 23-10 (H36, H46, H61): la música a veces sólo está en adN/edit/job.json → se toma de ahí
-        job = proy / ad / "edit" / "job.json"
-        m = json.loads(job.read_text(encoding="utf8")).get("music") if job.exists() else None
-        de = "edit/job.json"
     # 28-10 (H66-R1 ad1 salió con la canción del ad3): lo EXPLÍCITO gana. El json del hook no se toca (los hooks van SIN
     # música; escribirla ahí haría que un re-render del hook la gane): --musica pisa lo que traiga, con un aviso de una línea.
     if MUSICA_DADA:
@@ -388,10 +399,16 @@ def musica_de(proy, ad):
         else:
             print(f"  {ad}: musica de --musica ({MUSICA_DADA})")
         m = MUSICA_DADA
-    elif m and de == "edit/job.json":
-        print(f"  {ad}: musica de edit/job.json ({m})")
     if not m:
-        sys.exit(f"{ad}: sin 'music' en _edicion.json ni en edit/job.json")
+        job = proy / ad / "edit" / "job.json"
+        try:
+            jm = json.loads(job.read_text(encoding="utf8")).get("music") if job.exists() else None
+        except Exception:  # noqa: BLE001
+            jm = None
+        sys.exit(f"{ad}: falta la canción del completo → --musica <pista relativa a MUSIC/>"
+                 + (" (HOOK FOUNDER suelto: va SIN música; la del completo sólo con --musica)" if tipo
+                    else " (sin 'music' en _edicion.json)")
+                 + (f" · su edit/job.json trae {jm!r}: desde el 28-10 ya NO se toma de ahí" if jm else ""))
     p = MUSICA / m
     # 28-10: sólo el nombre → primero la de monton/ (el pool): `MUSIC/Funky Day.WAV` = 46 s recuperada, `monton/` = 115 s
     if Path(m).parent == Path(".") and (MUSICA / "monton" / m).exists():
@@ -470,6 +487,40 @@ def pieza_del_cuerpo(cuerpo, dada=None):
     return None
 
 
+def cuerpo_no_apto(cuerpo, cuerpo_pieza=None):
+    """28-10 (H66 #75 / A6): `--cuerpo` = el ENTREGABLE del cuerpo (voz + SFX de b-roll/tinnitus, SIN música). -> None si
+    sirve; si no, el motivo con el comando. Frena (a) un «sin música» (`final_sinmusica` = sólo la VOZ: los 6 completos H66
+    salieron sin los SFX del cuerpo) y (b) un cuerpo con canción mezclada (`musica_registro.cancion_mezclada` de su pieza):
+    se sumaría a la del completo (dos canciones)."""
+    c = Path(cuerpo)
+    if "sinmusica" in re.sub(r"[\s_-]", "", c.stem.lower()):
+        return (f"--cuerpo {c.name} es un «sin música» (sólo la VOZ): el completo saldría SIN los SFX del cuerpo (#75). "
+                f"Pasá el ENTREGABLE del cuerpo editado SIN música (FINAL CLAUDE/…/<cuerpo>-adN.mp4).")
+    pc = pieza_del_cuerpo(c, cuerpo_pieza)
+    if not pc:
+        return (f"no ubiqué la pieza (adN) del cuerpo {c.name}: no puedo comprobar que venga SIN música → "
+                f"--cuerpo-pieza <proyecto>/adN")
+    sys.path.insert(0, str(RAIZ / "scripts" / "componer"))
+    import musica_registro as MR
+    can, de = MR.cancion_mezclada(pc[0] / pc[1] / "edit")
+    if can:
+        return (f"el cuerpo {pc[0].name} {pc[1]} trae canción ({can} en {de}): con la del completo serían DOS. "
+                f"Re-renderizalo SIN música: python editar.py {pc[0].name} {pc[1]} --desde build (cuerpo suelto = sin música, 28-10)")
+    return None
+
+
+def voz_del_cuerpo(cuerpo, cuerpo_pieza=None):
+    """28-10: el mp4 donde se MIDEN los límites de voz del cuerpo = su `edit/final_sinmusica.mp4` (misma voz, sin SFX) si dura
+    lo mismo y no es más viejo; con el entregable (voz + SFX) un whoosh/ambiente en una punta correría la costura."""
+    pc = pieza_del_cuerpo(cuerpo, cuerpo_pieza)
+    f = pc[0] / pc[1] / "edit" / "final_sinmusica.mp4" if pc else None
+    if f and f.exists() and f.stat().st_mtime >= Path(cuerpo).stat().st_mtime - 1 and abs(dur(f) - dur(cuerpo)) <= 0.05:
+        return f
+    print(f"  ⚠ límites de voz del cuerpo medidos en el entregable (sin final_sinmusica al día de {Path(cuerpo).name}): "
+          f"un SFX en las puntas puede correr la costura")
+    return Path(cuerpo)
+
+
 def broll_repetido(proy, ad, cuerpo, cuerpo_pieza=None):
     """27-10 (Leandro, reglas/BROLL.md: jamás el mismo b-roll dos veces en un video): ¿el COMPLETO (hook + cuerpo) repite un
     clip? Clips = los de los json de edición (compose/split/job/storyboard) de la pieza del hook y de la del cuerpo, con el
@@ -538,7 +589,7 @@ def armar(proy, ad, cuerpo, out_dir, forzar_luz=False, musica_cuerpo=None):
     TMPS.append(tmp)
     dh, db = dur(hook), dur(cuerpo)
     h0, h1 = voz_limites(hook_lim, dur(hook_lim))
-    b0, b1 = voz_limites(cuerpo, db)
+    b0, b1 = voz_limites(CUERPO_VOZ or cuerpo, db)        # 28-10: la voz del cuerpo sin SFX (voz_del_cuerpo)
     cola = max(GAP / 2, GAP - b0)          # 18-10: si el cuerpo trae menos de la mitad del aire, el hook pone su cola real
     # 18-10 (H39 ad3, docx «Dejá 1 s de silencio después de la frase»): `aire_final_hook` en _edicion.json[adN] = segundos de
     # silencio que el hook CONSERVA tras su última palabra (el hook tiene que traerlos: final_sinmusica de esa duración); el
@@ -884,6 +935,12 @@ def main():
             proy = _TN.dl_dir(a.proyecto)
     ads = a.ads or sorted(p.parent.parent.name for p in proy.glob("ad*/edit/final_sinmusica.mp4"))
     out_dir = Path(a.out_dir) if a.out_dir else DL / "FINAL CLAUDE" / proy.name
+    # 28-10 (H66 #75): --cuerpo = el ENTREGABLE del cuerpo SIN música; un «sin música» o un cuerpo con canción FRENAN acá
+    no = cuerpo_no_apto(a.cuerpo, CUERPO_PIEZA)
+    if no:
+        sys.exit(f"!! {no}")
+    global CUERPO_VOZ
+    CUERPO_VOZ = voz_del_cuerpo(a.cuerpo, CUERPO_PIEZA)
     fallos = []
     for ad in ads:
         try:

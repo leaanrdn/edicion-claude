@@ -16,7 +16,8 @@ NO cuenta: el insert chico en recuadro (producto del CTA).
 Modelo nuevo (`main`): a-roll full = todo el video MENOS lo que no es a-roll full (split · pip · fondo/croma · b-roll full
 tapando). Esos bordes CORTAN la cuenta. Dentro de cada tramo de a-roll full, EVENTOS (puntos en t0 y t1):
   zooms (`edit/zooms.json`) · presets/texto eventual (`_remotion/presets_meta.json`, `cartel_opts`/`rotulos` de _edicion.json)
-  · inserts (compose.json `inserts` aun chicos, `_insert_oido.json`, `cards/cards.json`).
+  · inserts (compose.json `inserts` aun chicos, `_insert_oido.json`, `cards/cards.json`, y desde 28-10 los `insert_*` de
+    `_edicion.json[adN].post_fx`, con la ventana del registro de post_fx.py).
   NO cuenta: el insert chico de producto del CTA (src/clave con cta · producto · endcard · frasco).
 Rojo (rc 1) si algún intervalo entre eventos (o borde de tramo) supera --max (default 3.0). Imprime además, informativo,
 los inserts con ANIMACIÓN de entrada/salida (regla «inserts EN SECO»: fade/pop/golpe) con archivo y flag.
@@ -192,6 +193,27 @@ def eventos(E):
     for r in ed.get("rotulos") or []:
         if "desde" in r and "hasta" in r:
             ev += [(float(r["desde"]), "rótulo"), (float(r["hasta"]), "rótulo fin")]
+    # 28-10 (H66 cuerpo): los `insert_*` declarados en `_edicion.json[adN].post_fx` (insert_recuadro, insert_oido…) son inserts
+    # como los de compose.json; la ventana sale del MISMO registro que usa post_fx.py (`ventana_de`). Misma excepción del CTA.
+    pfx = [p for p in (ed.get("post_fx") or []) if isinstance(p, dict) and str(p.get("paso", "")).startswith("insert_")]
+    if pfx:
+        try:
+            sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "componer"))
+            import post_fx as _PF
+            _reg = _PF.fase("post_fx")["pasos"]
+        except Exception as ex:  # noqa: BLE001
+            _PF, _reg = None, {}
+            print(f"   ⚠ post_fx: registro no cargado ({type(ex).__name__}: {ex}) → uso desde/hasta del paso")
+        for p in pfx:
+            if any(c in str(p.get("imagen", "")).lower() for c in CTA_CLAVES):
+                continue                               # insert chico de producto del CTA: no cuenta
+            spec = _reg.get(p["paso"]) or {"ventana": ["desde", "hasta"]}
+            v = _PF.ventana_de(p, spec, E) if _PF else (
+                (float(p["desde"]), float(p["hasta"])) if "desde" in p and "hasta" in p else None)
+            if v:
+                ev += [(v[0], f"post_fx {p['paso']}"), (v[1], f"post_fx {p['paso']} fin")]
+            else:
+                print(f"   ⚠ post_fx «{p['paso']}»: sin ventana (no cuenta como evento)")
     # LETTERBOX (25-10): zooms de la ventana y sub apilado cuentan como evento
     for z in (lee(E / "_letterbox.json").get("zooms") or []):
         ev.append((float(z[0]), "zoom letterbox"))

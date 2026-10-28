@@ -170,6 +170,7 @@ class Render:
         # tp: el render final envuelve a 864 sí o sí. compose (marco_pip no envuelve): hasta 90 % = 972, lo que
         # Leandro aprobó en R68-ad5 «opción B» (caja blanca 4 renglones, ~960 px).
         self.ancho_max = ANCHO_MAX if modo == "tp" else 972
+        self.max_w_render = None    # 28-10: con TAMAÑO POR RENGLÓN, el wrap del render final de texto_pantalla (75 % + padding)
 
     def fuente(self, fs):
         if fs not in self._f:
@@ -232,17 +233,19 @@ class Render:
     def caja(self, lineas, fs):
         """(ancho, alto) de la caja visible."""
         if self.modo == "tp":
-            im, _ = self.tp.render("\n".join(lineas), self.estilo, fs, None)
+            im, _ = self.tp.render("\n".join(lineas), self.estilo, fs, None, max_w=self.max_w_render)
             return im.size
         lh, padx, pady = int(fs * 1.25), int(fs * 0.45), int(fs * 0.28)
         f = self.fuente(fs)
         return int(max(f.getlength(l) for l in lineas)) + 2 * padx, lh * len(lineas) + 2 * pady
 
-    def png(self, lineas, fs, path, texto_motor):
-        """el PNG que se quemaría (para el OCR). tp: por el CLI de texto_pantalla, como lo correrá editar.py."""
+    def png(self, lineas, fs, path, texto_motor, fs_fijo=True):
+        """el PNG que se quemaría (para el OCR). tp: por el CLI de texto_pantalla, como lo correrá editar.py.
+        28-10: `fs_fijo=False` = SIN `--fs` (el tamaño por renglón de texto_pantalla, lo que se va a quemar); `--fs` queda sólo
+        para la CALIBRACIÓN fs → alto OCR y para el tamaño aceptado con `--tolerancia`. Ya no se pasa `--ancho-pct 0` (default)."""
         if self.modo == "tp":
             r = subprocess.run([sys.executable, str(EDIC / "texto_pantalla.py"), texto_motor, "--estilo", self.estilo,
-                                "--ancho-pct", "0", "--fs", str(fs), "--tapar-cabeza", "--out", str(path)],
+                                *(["--fs", str(fs)] if fs_fijo else []), "--tapar-cabeza", "--out", str(path)],
                                capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=str(CACHE))
             if r.returncode or not Path(path).exists():
                 sys.exit(f"!! texto_pantalla falló:\n{r.stderr[-800:]}")
@@ -581,13 +584,32 @@ def main(argv):
         # (sin el padding de la caja) ≤ 784 px: más renglones si no entra, nunca letra más chica.
         fs = fs_para(R.fuente(60).path, 1080)
         R.ancho_max = ANCHO_STD + 2 * (round(fs * 0.55) if modo == "tp" else int(fs * 0.45))
+        # ⛔ 28-10 (H66 #71): en tp el cartel sale por el TAMAÑO POR RENGLÓN de texto_pantalla (default): letra y renglones los fija
+        # `info_cartel` (el MISMO cálculo); acá sólo se busca la POSICIÓN y ya no se escribe `--ancho-pct 0 --fs` (ese camino viejo
+        # apagaba el tamaño por renglón y `cartel_caracteres` daba rojo). Emoji / estilo renglon: el camino de antes.
+        fijas = None
+        _tp = getattr(R, "tp", None)
+        if modo == "tp" and estilo != "renglon" and not any(_tp._es_emoji(ch) for ch in c["texto"]):
+            _ttf = _tp.FONTS / _tp.FUENTE_ESTILO[estilo] if estilo in _tp.FUENTE_ESTILO else _tp.FONTS / "Poppins" / "Poppins-Bold.ttf"
+            _caja = _tp.ESTILOS[estilo][0] is not None
+            _inf = _tp.info_cartel(_tp._rojas_mayuscula(c["texto"]), _ttf, mayusculas=estilo in _tp.MAYUSCULAS, con_fondo=_caja,
+                                   ancho_pct=_tp.ANCHO_PCT_CARTEL, cap_max=_tp.CAP_MAX_CARTEL)
+            fs, fijas = _inf["fs"], _inf["renglones"]
+            R.max_w_render = R.ancho_max = round(W * _tp.ANCHO_PCT_CARTEL / 100) + (0 if _caja else 2 * round(fs * 0.55)) + 6
+            if _inf["aviso"]:
+                out_lines.append(f"⚠ «{c['texto'][:40]}»: REESCRIBIR MÁS CORTO (≤3 renglones · MAYÚS ≤15 / oración ≤22 car.); no se achica")
 
         def probar(fs, choque=False):
-            """mejor (pref, extra, renglones, w, h, ubicación) a este cuerpo, o None: más renglones antes que menos letra."""
-            nat = R.natural(palabras, fs)
+            """mejor (pref, extra, renglones, w, h, ubicación) a este cuerpo, o None: más renglones antes que menos letra.
+            28-10: con tamaño por renglón (`fijas`) los renglones son los de texto_pantalla y sólo se busca dónde entran."""
+            if fijas:
+                opciones = [(fijas, 0)]
+            else:
+                nat = R.natural(palabras, fs)
+                opciones = [(nat if n == len(nat) else R.balanceado(palabras, n, fs), n - len(nat))
+                            for n in range(len(nat), min(len(palabras), len(nat) + 3) + 1)]
             cands = []
-            for n in range(len(nat), min(len(palabras), len(nat) + 3) + 1):
-                lin = nat if n == len(nat) else R.balanceado(palabras, n, fs)
+            for lin, extra in opciones:
                 w, h = R.caja(lin, fs)
                 if w > R.ancho_max + 2:
                     continue
@@ -596,7 +618,7 @@ def main(argv):
                     u = ubicar_choque(w, h, pers, pips, capas, a.margen)
                 if u:
                     pref = 0 if u[1].startswith("arriba") and "150" not in u[1] else (1 if "150" not in u[1] else 2)
-                    cands.append((pref, n - len(nat), lin, w, h, u))
+                    cands.append((pref, extra, lin, w, h, u))
             return min(cands, key=lambda x: (x[0], x[1])) if cands else None
 
         nota_tol = ""
@@ -628,8 +650,11 @@ def main(argv):
                 break
             _, extra, lin, w, h, u = mejor
             texto_motor = " ".join(palabras) if (modo == "tp" and extra == 0) else "\n".join(lin)
+            fs_fijo = not fijas or bool(nota_tol)      # 28-10: con tamaño por renglón, `--fs` sólo si --tolerancia lo achicó
+            if fijas:
+                texto_motor = c["texto"] if not nota_tol else "\n".join(lin)   # el MISMO texto que recibirá texto_pantalla
             png = CACHE / f"fin_{os.getpid()}.png"
-            R.png(lin, fs, png, texto_motor)
+            R.png(lin, fs, png, texto_motor, fs_fijo=fs_fijo)
             from PIL import Image
             pw, ph = Image.open(png).size
             res = ocr({"pngs": [{"path": str(png), "y": u[0]}]})["pngs"][0]
@@ -643,7 +668,7 @@ def main(argv):
                 if not u2:
                     break
                 w, h, u = pw, ph, u2
-            elegido = (fs, lin, w, h, u, texto_motor, extra)
+            elegido = (fs, lin, w, h, u, texto_motor, extra if not (fijas and nota_tol) else 1)   # achicado: se escriben los renglones
             break      # 07-10: tamaño estándar fijo, sin subir el cuerpo hasta alcanzar un objetivo de la ref
         if not elegido:
             out_lines.append(f"!! «{c['texto'][:40]}…» {d0:.2f}-{d1:.2f} s: NO ENTRA en una sola posición a fs {fs} "
@@ -671,7 +696,10 @@ def main(argv):
                          f"{('—' if mcap is None else str(mcap) + ' px')}"
                          + (f" · {len(pips)} PIP por geometría" if pips else "") + (f" · {aviso_sub}" if aviso_sub else ""))
         if modo == "tp":
-            nuevo = (f"--estilo {estilo} --desde {d0:g} --hasta {d1:g} --ancho-pct 0 --fs {fs} --tapar-cabeza --y {y}")
+            # 28-10 (H66 #71): sin `--ancho-pct 0 --fs` → texto_pantalla usa el TAMAÑO POR RENGLÓN (default); `--fs` sólo si no
+            # aplica (emoji) o si `--tolerancia` lo achicó (decisión del coordinador: la auditoría lo marca «tamaño a mano»)
+            nuevo = (f"--estilo {estilo} --desde {d0:g} --hasta {d1:g}" + (f" --fs {fs}" if (not fijas or nota_tol) else "")
+                     + f" --tapar-cabeza --y {y}")
             antes = c["opts"]
             out_lines.append(f"    opts: {nuevo}" + (f"  (antes: {antes})" if antes else ""))
             cambios.append((c, nuevo, texto_motor if extra else None))

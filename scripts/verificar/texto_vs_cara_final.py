@@ -212,30 +212,7 @@ def firma_ventana(V, t0, t1):
     return h.hexdigest()[:16]
 
 
-def hoja_contacto(video, items, salida):
-    """items [(t, rotulo)] → png con cuadros del entregable (ancho 270)."""
-    from PIL import Image, ImageDraw
-    tiles = []
-    for t, rot in items:
-        raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.3f}", "-i", str(video), "-frames:v", "1", "-vf",
-                              "scale=270:480", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
-        if len(raw) < 270 * 480 * 3:
-            continue
-        im = Image.frombytes("RGB", (270, 480), raw[:270 * 480 * 3])
-        canvas = Image.new("RGB", (270, 510), (20, 20, 20))
-        canvas.paste(im, (0, 30))
-        ImageDraw.Draw(canvas).text((4, 4), rot[:48], fill=(255, 255, 0))
-        tiles.append(canvas)
-    if not tiles:
-        return
-    cols = min(6, len(tiles))
-    filas = (len(tiles) + cols - 1) // cols
-    hoja = Image.new("RGB", (cols * 270, filas * 510), (0, 0, 0))
-    for i, c in enumerate(tiles):
-        hoja.paste(c, ((i % cols) * 270, (i // cols) * 510))
-    Path(salida).parent.mkdir(parents=True, exist_ok=True)
-    hoja.save(salida)
-    print(f"hoja de contacto: {salida} ({len(tiles)} cuadros)")
+from hoja_contacto import hoja_contacto  # noqa: E402,F401  (28-10: movida a scripts/comun; la usa también muestra_rojo.py)
 
 
 def norm(s):

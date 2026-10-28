@@ -376,7 +376,8 @@ El INSERT de comentario también va cuando la voz sólo NOMBRA a una clienta/un 
 
 ## B-roll FOUNDER: GENERADO y sin personas (16-10)
 
-⛔⛔ (27-10, Leandro, SÓLO H66-H69) HOOKS: ningún b-roll del banco ni ya usado en NINGÚN entregado; lo IA (incl. 3D de oído/pitido y sublingual) se genera NUEVO en Flow, lo real va con stock nuevo; los CUERPOS siguen con banco + stock → detalle en `reglas/BROLL.md` § FOUNDER: ningún b-roll ya usado en OTRA renovada.
+⛔⛔ (28-10, Leandro, PERMANENTE — PISA la de abajo) HOOKS de FOUNDER y de UGC IA: cada b-roll UNA vez en la vida → 1) Flow NUEVO (ideal) · 2) sin Flow: banco NUNCA usado · 3) stock NUEVO; CUERPOS sin cambio (renovar si hay tiempo, sin tomar el banco nunca usado) → `reglas/BROLL.md` (misma sección).
+(PISADA 28-10) ⛔⛔ (27-10, Leandro, SÓLO H66-H69) HOOKS: ningún b-roll del banco ni ya usado en NINGÚN entregado; lo IA (incl. 3D de oído/pitido y sublingual) se genera NUEVO en Flow, lo real va con stock nuevo; los CUERPOS siguen con banco + stock → detalle en `reglas/BROLL.md` § FOUNDER: ningún b-roll ya usado en OTRA renovada.
 
 (16-10, Leandro) FOUNDER: el b-roll (hook y cuerpo) es GENERADO, nuevo para la tanda: lo genera Leandro a mano con los prompts que armamos nosotros (doc de producción). NO stock de internet (`stock_video.py`, Pexels/Mixkit) ni banco, aunque el docx pida «stock real, nunca IA» (pisa el «no restringe el banco» del 10-10 para FOUNDER). Lo que se muestra NO son personas: objetos, lugares, manos con el objeto, 3D; sin cabezas ni caras. Permitido: 1 clip con persona por video. El stock bajado el 16-10 para H39/H40 se borró. (Leandro 16-10: «(origen del b-roll FOUNDER) GENERADO · (personas) No las cabezas, se debe enseñar otra cosa que no sea a las personas (tienes un permitido de 1 clip por video) · los b-rolls los GENERO YO · (borrar el stock bajado) sí»)
 
