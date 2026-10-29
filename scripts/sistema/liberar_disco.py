@@ -13,6 +13,7 @@ script del repo nombra) — el pagefile sólo se informa (lo achica un reinicio)
 
     python scripts/sistema/liberar_disco.py --intermedios [<T> …]            # SECO: lista + GB (sin <T>: todas las tandas)
     python scripts/sistema/liberar_disco.py --intermedios <T> [<T2>] --aplicar  # borra (con OK de Leandro; pide <T>)
+    … --solo _stock,_old,av_nosubs   # sólo esas categorías (28-10: Leandro eligió sin final_txt_N)
 INTERMEDIOS (28-10, #73: H67 ad1/ad5 cortadas por DISCO LLENO): lo regenerable de una tanda ABIERTA, sin tocar lo entregado:
   av_nosubs     `av_nosubs_*.mp4` de `edit/` y `edit/_compose/` MENOS las BASES que el motor relee (av_nosubs.mp4,
                 `_pre*` prebroll/precards/predetras/preinsert…, `_sin*` sin_zoom/sinwhip, `_detras`, `_marco`, `_ORIGINAL`,
@@ -197,6 +198,13 @@ def intermedios_de(c, P=None, usados=None, adoptados=None):
 
 def intermedios(a):
     import liberar_tandas as LT
+    solo = set(CATS_INTER)
+    if "--solo" in a:
+        j = a.index("--solo")
+        solo = set(a[j + 1].split(","))
+        if solo - set(CATS_INTER):
+            sys.exit(f"!! --solo: categorías válidas {', '.join(CATS_INTER)}")
+        a = a[:j] + a[j + 2:]
     i = a.index("--intermedios")
     ts = [x for x in a[i + 1:] if not x.startswith("--")]
     aplicar = "--aplicar" in a
@@ -210,6 +218,7 @@ def intermedios(a):
     planes = []
     for c in carpetas:
         b, pr = intermedios_de(c, P, usados)
+        b = {k: (v if k in solo else []) for k, v in b.items()}
         planes.append((c, b))
         fila = " · ".join(f"{k} {sum(s for _, s in v) / GB:.2f} GB ({len(v)})" for k, v in b.items() if v)
         print(f"  {c.name:42} {fila or 'nada'}" + (f"   | protegidos {len(pr)}" if pr else ""))

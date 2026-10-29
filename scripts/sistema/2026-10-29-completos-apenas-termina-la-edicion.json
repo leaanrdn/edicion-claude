@@ -1,0 +1,12 @@
+{
+ "fecha": "29-10",
+ "quien": "Leandro",
+ "cita": "tenes que hacer los completos de una una vez terminado de editar",
+ "reglas_archivo": "reglas/FOUNDER-GRABACION-REAL.md",
+ "reglas_seccion": "## Reglas traídas del índice (2026-10-09)",
+ "reglas_texto": "⛔⛔ (29-10, Leandro, PERMANENTE) FOUNDER: apenas el ÚLTIMO hook de una renovada queda «entregada», el coordinador arma los 6 COMPLETOS DE UNA (`hook_mas_cuerpo.py … --musica`), sin esperar respuestas pendientes ni pedir OK. La música sale por cadena: la de la tabla del `_PLAN-EDICION.md` → que no repita la de su adN en las renovadas anteriores del mismo cuerpo → que cubra hook+cuerpo (si la pista es más corta, otra). Pool agotado = se permuta, no se pregunta. Lo que quede abierto (pop, estilo, etc.) se corrige DESPUÉS en archivo nuevo. (H67 R2 29-10: los 6 hooks terminados y los completos esperando la respuesta de música.)",
+ "skills": ["renovacion"],
+ "skill_texto": "(29-10, Leandro) FOUNDER: terminado el último hook → los COMPLETOS DE UNA (`hook_mas_cuerpo --musica`), sin esperar preguntas abiertas; música por cadena (plan → no repetir adN de renovadas previas → que cubra); pool agotado = permutar.",
+ "recordatorio": "29-10: FOUNDER — último hook entregado → COMPLETOS DE UNA, sin esperar preguntas abiertas (música por cadena, pool agotado = permutar).",
+ "imprevisto": {"sintoma": "(29-10, COORDINADOR H67 R2) los 6 hooks entregados y los completos frenados esperando la pregunta de música de Leandro", "causa": "el coordinador trató «pool de música agotado» como choque a preguntar en vez de resolverlo por cadena", "accion": "regla 29-10: completos de una al terminar; música por cadena, permutar si el pool se agotó"}
+}

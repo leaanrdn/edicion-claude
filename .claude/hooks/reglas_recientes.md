@@ -471,3 +471,9 @@
 - (28-10) 28-10: cartel GRANDE (mayúscula ≥ 50 px) pasa `cartel_contraste` con ≥ 3:1; el resto de los carteles, el eventual y el sub siguen en 4,5.
 - (28-10) 28-10: `ocultar_sub` = el sub hasta el CUADRO ANTERIOR al texto eventual (pisa el margen −0,07 s del 24-10).
 - (28-10) 28-10 noche: TECHO de tokens por TIPO de renovada, TODO incluido (M EQ): A sólo hooks 33 · B hooks + cuerpo nuevo 55 · C REF 55 (55 = duro); aviso al normal (22/42/51), al techo ningún agente NUEVO sin OK → SISTEMA-Y-PROTOCOLO § Costo (pisa el 2× vara).
+- (28-10) FOUNDER (28-10): hook con el mismo FORMATO DE BASE que uno de otra renovada → b-roll de OTRO TIPO + arranque con texto eventual/cartel distinto + hook muy distinto (reglas/FOUNDER-GRABACION-REAL.md § Arranque de cada hook).
+- (28-10) Hooks FOUNDER (28-10): los dibujos hechos con CÓDIGO también son «una vez en la vida» (ni en espejo ni recoloreados) → visual nuevo con herramienta-max opus (reglas/BROLL.md § FOUNDER: ningún b-roll ya usado).
+- (28-10) Hooks FOUNDER (28-10): placa de herramienta re-renderizada con otro texto/color = MISMO recurso, una vez en la vida → script nuevo con herramienta-max opus (reglas/BROLL.md § FOUNDER).
+- (28-10) 28-10 Leandro: rojo ya aprobado que se mueve tras re-render con la MISMA causa → NO se pregunta de nuevo, se suman las líneas a rojos_entrega.json. Nada de aprobaciones de más.
+- (29-10) 29-10 Leandro: prompt de video (Veo/Flow) → «Push in.», NUNCA «Slow push-in» (ya no funciona). Docs entregados no se corrigen → reglas/PROMPTS-E-IMAGENES.md.
+- (29-10) 29-10: FOUNDER — último hook entregado → COMPLETOS DE UNA, sin esperar preguntas abiertas (música por cadena, pool agotado = permutar).

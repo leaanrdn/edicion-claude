@@ -6,14 +6,13 @@
 > Estados del artifact: **entregó** = Lean entregó · **EDITAR** = Gonza subió la carpeta y falta Lean · **falta Gonza** = no subió nada.
 
 <!-- CUENTA-FOUNDER (la escribe registro_renovadas.py) -->
-## Cuenta FOUNDER · 2026-10-28 20:54 · falta editar: H45, H49, H69
+## Cuenta FOUNDER · 2026-10-28 23:43 · falta editar: H45, H49
 > Fuente: artifact REAL Qk4SbzTVBqrtSktt17iBSQ leído por Chrome, semanas 1-5 (no hay semana 6). Datos en `RENOVADAS-REGISTRO.json`; comparar una lectura nueva con `python scripts/estado/registro_renovadas.py --comparar "H60=editar …"`.
 
 | H | semana · día | estado | nota |
 |---|---|---|---|
 | H45 | 4 · martes | **FALTA EDITAR** | LAS DUDAS · FOUNDER/FOUNDER-H45-LAS-DUDAS · en disco 3 de 8 entregadas (ad1, ad6, ad8), ad2-5 y ad7 a medio editar |
 | H49 | 4 · jueves | **FALTA EDITAR** | CARRITO + OBJECIÓN · FOUNDER/FOUNDER-H49-CARRITO-OBJECION · 0 de 10 entregadas; preparada 21-10, espera clips de Flow |
-| H69 | ? · ? | **FALTA EDITAR** | nueva (completar) |
 | H4 | 1 · martes | hecha (artifact: editar) | HECHA (Leandro 21-10: «olvidate de ellas»); el artifact sigue en «Lean editar» |
 | H3 | 1 · martes | entregó | R64-R69 |
 | H7 | 1 · jueves | entregó | R64-R69 |
@@ -43,6 +42,7 @@
 | H66 | ? · ? | entregó | nueva (completar) |
 | H67 | 5 · sabado | entregó |  |
 | H68 | 5 · sabado | entregó |  |
+| H69 | ? · ? | entregó | nueva (completar) |
 | H11 | 1 · sabado | falta Gonza |  |
 | H12 | 1 · sabado | falta Gonza |  |
 | H64 | 5 · jueves | falta Gonza |  |

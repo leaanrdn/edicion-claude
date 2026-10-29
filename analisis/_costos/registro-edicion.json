@@ -617,5 +617,76 @@
    "desde": "2026-10-28 07:17",
    "hasta": "2026-10-28 15:23"
   }
+ },
+ "FOUNDER-H69-R1-UN-MES": {
+  "inicio": "2026-10-28 21:37:22",
+  "cierre": "2026-10-28 23:43:43",
+  "total_M": 48.6,
+  "agentes_M": 48.6,
+  "coordinador_M": 0.0,
+  "ventana": [
+   "2026-10-28 18:37",
+   "2026-10-28 23:43"
+  ],
+  "agentes_u": {
+   "crudo": 48622596,
+   "eq": 7153581,
+   "eq_modelo": 7153581,
+   "pasos": 518,
+   "in": 1046,
+   "cw": 1001319,
+   "cr": 47387810,
+   "out": 232421,
+   "por_modelo": {
+    "claude-sonnet-5-5": {
+     "pasos": 518,
+     "crudo": 48622596,
+     "eq": 7153581,
+     "eq_modelo": 7153581
+    }
+   }
+  },
+  "coordinador_u": {
+   "crudo": 0,
+   "eq": 0,
+   "eq_modelo": 0,
+   "pasos": 0,
+   "in": 0,
+   "cw": 0,
+   "cr": 0,
+   "out": 0,
+   "por_modelo": {}
+  },
+  "piezas_n": 7,
+  "piezas": [
+   "ad1",
+   "ad2",
+   "ad3",
+   "ad4",
+   "ad5",
+   "ad6",
+   "cuerpo:ad1"
+  ],
+  "total_crudo": 48622596,
+  "total_eq": 7153581,
+  "total_eq_modelo": 7153581,
+  "total_pasos": 518,
+  "verificacion_M": 0.0,
+  "verificacion_n": 0,
+  "fuera_M": 20.0,
+  "fuera": {
+   "HERRAMIENTA": {
+    "M": 20.0,
+    "n": 3
+   }
+  },
+  "cuerpo": {
+   "tanda": "FOUNDER-CUERPO-H69-UM",
+   "desde": "2026-10-28 18:37",
+   "hasta": "2026-10-28 23:43"
+  }
+ },
+ "FOUNDER-H67-R2-AUDIO-SILENCIO": {
+  "inicio": "2026-10-29 00:38:51"
  }
 }
