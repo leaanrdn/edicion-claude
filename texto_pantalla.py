@@ -186,9 +186,16 @@ def _nube(im, fs):
     return Image.alpha_composite(lay, big)
 
 
+SIN_SOMBRA = False      # (29-10) True = render SÓLO de la letra (sin sombra ni nube): capa base de la apertura por renglón con nube
+NUBE_LETRAS = None      # (29-10) PNG de la letra sola del cartel con nube en curso (lo arma el main si hay `--clave` / `--aperturas`)
+NUBE_FS = None          # (29-10) fs de ese cartel (la nube se recalcula cuadro a cuadro con el mismo fs)
+INTERL_PAL = None       # (29-10) interlínea de `_render_pal` (× fs). None = la de siempre (sombra 0,42 conector+clave; resto 0,22).
+                        # `--fuente-renglon/--fuente-palabra` la ponen en 0,22 = la del cartel normal (`render`)
+
+
 def _con_sombra(im, estilo, fs):
     """Sombra suave abajo-derecha (estilos de SOMBRA), hecha con el alfa del cartel. Entra en el padding del lienzo."""
-    if estilo not in SOMBRA:
+    if SIN_SOMBRA or estilo not in SOMBRA:
         return im
     if NUBE and estilo == "sombra":
         return _nube(im, fs)
@@ -229,6 +236,27 @@ def _color_pal(c):
     return None
 
 
+# (29-10, menú de TIPOS de cartel) PALETA MENTRA EXACTA (reglas/SUBS-CARTELES-OVERLAYS § PALETA, 25-10) para los flags opt-in
+# `--caja-color` / `--letra-color` / `--acento-color`. Los ESTILOS de siempre NO cambian (negra 16,16,16 · roja 214,22,30 · acento
+# 230,32,40 · _COL_NOM: quedan FUERA de paleta por compatibilidad; IMPREVISTOS 29-10).
+PALETA_MENTRA = {"blanco": (255, 255, 255, 255), "negro": (26, 26, 26, 255), "rojo": (229, 57, 53, 255),
+                 "dorado": (200, 148, 30, 255), "verde": (67, 160, 71, 255)}
+
+
+def _color_paleta(c):
+    """Nombre de la PALETA MENTRA (blanco · negro #1A1A1A · rojo #E53935 · dorado #C8941E · verde #43A047) o #RRGGBB -> RGBA.
+    None si no se entiende. Un hex fuera de paleta se acepta con aviso (réplica)."""
+    if not c:
+        return None
+    k = str(c).strip().lower()
+    if k in PALETA_MENTRA:
+        return PALETA_MENTRA[k]
+    rgba = _color_pal("#" + k.lstrip("#"))
+    if rgba and rgba not in PALETA_MENTRA.values():
+        print(f"   ⚠ color {c} FUERA de la PALETA MENTRA (blanco · negro · rojo · dorado · verde): sólo réplica / pedido de Leandro")
+    return rgba
+
+
 def _fuente_pal(nombre, fs):
     """`nombre` = archivo .ttf (p. ej. «Anton-Regular.ttf») que se busca en fonts/**; sin él, la fuente del cartel."""
     if nombre:
@@ -253,7 +281,8 @@ def _render_pal(texto, estilo, fs, bajada, max_w):
     sf = CONTORNO[estilo][0] if estilo in CONTORNO else None
     pad_x, pad_y = round(fs * 0.55), round(fs * 0.34)
     max_w = max_w or (ANCHO_STD + 2 * pad_x)
-    interl = round(fs * (0.42 if estilo == "sombra" else 0.22))   # sombra (15-10): aire entre conector y clave (gate texto_vs_cara ≥20 px)
+    interl = round(fs * (INTERL_PAL if INTERL_PAL is not None else
+                         (0.42 if estilo == "sombra" else 0.22)))   # sombra (15-10): aire entre conector y clave (gate texto_vs_cara ≥20 px)
     fb = _fuente(max(28, round(fs * 0.55)), estilo=estilo)
     acento = ACENTO.get(estilo)
     base = _fuente(fs, estilo=estilo)
@@ -427,6 +456,75 @@ def render(texto, estilo="blanca", fs=140, bajada=None, max_w=None, out=None):
     if out:
         im.save(out)
     return im, out
+
+
+# ═══ 29-10 (menú de TIPOS de cartel, tipos i/j): FUENTE POR RENGLÓN / POR PALABRA CLAVE, con tamaño por el RENDER REAL ═══
+# `info_cartel` mide el 75 % con UNA fuente (la base); con otra fuente en un renglón o en una palabra el renglón más largo real
+# puede pasarse o quedar corto. `--fuente-renglon` / `--fuente-palabra` (opt-in) arman `PALABRAS` y buscan el fs midiendo el
+# render de verdad (sin caja: la TINTA; con caja: la caja entera), con el tope de mayúscula de la fuente base.
+def _palabras_por_fuente(texto, por_renglon=None, por_palabra=None):
+    """-> {i: {"i", "font", ["escala"]}} para `PALABRAS`. `por_renglon` = {renglón 0-based: (font, escala|None)} sobre los «\\n»
+    del texto; `por_palabra` = {palabra normalizada: (font, escala|None)} (todas sus apariciones). i = n.º de palabra del texto."""
+    norm = lambda w: w.replace("*", "").strip(".,;:¿?¡!\"«»()…").casefold()
+    out, k = {}, 0
+    for r, ln in enumerate(texto.split("\n")):
+        for w in ln.split():
+            hit = (por_renglon or {}).get(r) or (por_palabra or {}).get(norm(w))
+            if hit:
+                e = {"i": k, "font": hit[0]}
+                if hit[1]:
+                    e["escala"] = hit[1]
+                out[k] = e
+            k += 1
+    return out
+
+
+def _ancho_mixto(texto, estilo, fs):
+    """(29-10) Ancho del renglón más largo del render REAL con `PALABRAS` (sin caja: tinta; con caja: la caja), sin partir renglones."""
+    global SIN_SOMBRA
+    _prev, SIN_SOMBRA = SIN_SOMBRA, True
+    try:
+        im = _render_pal(texto, estilo, fs, None, 10 ** 5)
+    finally:
+        SIN_SOMBRA = _prev
+    if ESTILOS[estilo][0] is not None:
+        return im.size[0]
+    x0, x1 = tinta_x(im)
+    return x1 - x0
+
+
+def _avance_mixto(texto, estilo, fs):
+    """(29-10) Ancho de AVANCE máximo de los renglones «\\n» con `PALABRAS` (la cuenta con que `_render_pal` decide partir)."""
+    global _ESTILO_PAL
+    _ESTILO_PAL = estilo
+    base = _fuente(fs, estilo=estilo)
+    gap = base.getlength(" ")
+    mx, k = 0.0, 0
+    for parr in (texto.upper() if estilo in MAYUSCULAS else texto).split("\n"):
+        aw = 0.0
+        for j, (w_, _m) in enumerate(_marcar(parr, estilo)):
+            st = (PALABRAS or {}).get(k) or {}
+            esc = min(2.5, max(0.4, float(st.get("escala") or 1)))
+            f = _fuente_pal(st.get("font"), max(10, round(fs * esc))) if (st.get("font") or abs(esc - 1) > 1e-6) else base
+            aw += (gap if j else 0.0) + f.getlength(w_)
+            k += 1
+        mx = max(mx, aw)
+    return mx
+
+
+def fs_mixto(texto, estilo, objetivo_px, cap_max, ttf_base):
+    """(29-10) fs con que el renglón más largo del render REAL (fuentes por palabra) mide ≤ `objetivo_px`, tope de mayúscula
+    `cap_max` px con la fuente base. Bisección sobre `_ancho_mixto`. -> (fs, ancho_px)."""
+    from texto_estandar import cap_ratio
+    lo, hi = 8, 400
+    while lo < hi:
+        mid = (lo + hi + 1) // 2
+        if _ancho_mixto(texto, estilo, mid) <= objetivo_px:
+            lo = mid
+        else:
+            hi = mid - 1
+    fs = min(lo, int(cap_max / cap_ratio(ttf_base)))
+    return fs, _ancho_mixto(texto, estilo, fs)
 
 
 def banda_cabeza(video, desde=0.0, hasta=3.0):
@@ -869,9 +967,11 @@ def _frame_anim(base, capas, w, h, tau, dur_in, ent, dur_out, sal, T, modo, padx
     return Image.fromarray(out)
 
 
-def _anim_secuencia(png, ent, ms_in, sal, ms_out, dur_ventana, modo, estilo, tag, stag_ms=None, retardos=None):
+def _anim_secuencia(png, ent, ms_in, sal, ms_out, dur_ventana, modo, estilo, tag, stag_ms=None, retardos=None, post=None):
     """Arma los cuadros PNG y la lista del demuxer concat. -> (lista.txt, padx, pady) o None si no hay animación.
-    `dur_ventana` = segundos que está el cartel (None = hasta el final del video: sin salida)."""
+    `dur_ventana` = segundos que está el cartel (None = hasta el final del video: sin salida).
+    `post` (29-10, opt-in) = función Image -> Image aplicada a cada cuadro antes de guardarlo (la NUBE recalculada sobre la letra
+    que se ve en ese cuadro: `png` es entonces la letra SOLA y el cuadro quieto final = el PNG con nube de siempre)."""
     stag = (STAG_MS if stag_ms is None else stag_ms) / 1000.0
     base, capas, w, h = _preparar_renglones(png, estilo)
     n = len(capas)
@@ -907,7 +1007,8 @@ def _anim_secuencia(png, ent, ms_in, sal, ms_out, dur_ventana, modo, estilo, tag
     lineas = []
 
     def guardar(tau, nombre):
-        _frame_anim(base, capas, w, h, tau, din, ent, dout, sal, dur_ventana, modo, padx, pady, stag, claves).save(nombre)
+        cu = _frame_anim(base, capas, w, h, tau, din, ent, dout, sal, dur_ventana, modo, padx, pady, stag, claves)
+        (post(cu) if post else cu).save(nombre)
         return nombre
     t = 0.0
     k = 0
@@ -1036,7 +1137,23 @@ def _entrada_overlay(png, desde, hasta, entrada, ms, salida, ms_salida, tag, mg=
         return {"args": ["-i", str(png)], "padx": 0, "pady": 0, "anim": False}
     if mg:
         if claves:
-            sys.exit("!! ROJO --clave: con --sombra nube no hay apertura por renglón (el renglón clave no podría entrar a su tiempo)")
+            # 29-10 (menú de tipos, tipo h): apertura POR RENGLÓN con nube = la letra sola animada por renglón (`_frame_anim`) y la
+            # NUBE recalculada en cada cuadro sobre lo que se ve (`_nube`, mismo fs): el halo acompaña a cada renglón y el cuadro
+            # quieto final es idéntico al PNG con nube. Sin la letra sola (llamada desde otro lado) sigue el ROJO de antes.
+            if not (NUBE_LETRAS and NUBE_FS and Path(NUBE_LETRAS).exists()):
+                sys.exit("!! ROJO --clave: con --sombra nube no hay apertura por renglón (el renglón clave no podría entrar a su tiempo)")
+            dur = (float(hasta) - float(desde or 0.0)) if hasta is not None else None
+            r = _anim_secuencia(NUBE_LETRAS, ent, ms, sal, ms_salida, dur, MODO_ANIM, "sombra", tag + "_nube",
+                                retardos=claves, post=lambda cu: _nube(cu, NUBE_FS))
+            if not r:
+                sys.exit("!! ROJO --sombra nube: apertura por renglón pedida y no se pudo animar (no se descarta en silencio)")
+            lst, padx, pady = r
+            if NUBE_MARGEN != mg:
+                sys.exit(f"!! ROJO apertura con nube: el margen de la nube animada ({NUBE_MARGEN}) ≠ el del PNG ({mg}) — la letra se correría")
+            print(f"   apertura por renglón CON NUBE (29-10): nube recalculada cuadro a cuadro · modo {MODO_ANIM} · SIN fundido")
+            for i, (rt, d) in sorted(claves.items()):
+                print(f"   renglón {i + 1}: entra «{d}» a {rt:.2f}s del cartel ({float(desde or 0) + rt:.2f}s del video)")
+            return {"args": ["-f", "concat", "-safe", "0", "-i", str(lst)], "padx": padx, "pady": pady, "anim": True}
         r = _anim_nube(png, ent, ms, sal, ms_salida, (float(hasta) - float(desde or 0.0)) if hasta is not None else None, tag)
         if not r:
             sys.exit("!! ROJO --sombra nube: se pidió entrada/salida y no se pudo animar el PNG entero (un pedido de apertura no se descarta en silencio)")
@@ -1444,7 +1561,9 @@ if __name__ == "__main__":
     ap.add_argument("--reng-fase", type=int, default=RENG_FASE, help="(21-10) renglones máximos por fase (default 2; 1 fuerza fases de un renglón)")
     ap.add_argument("--rojas", choices=("auto", "no"), default="auto",
                     help="(21-10) con fases y estilo negra/blanca: las rojas se reparten solas con palabras_rojas.py sobre el texto ENTERO "
-                         "(≤1 por renglón, ≤3 en total). `--palabras-estilo` explícito manda. no = ninguna roja automática")
+                         "(≤1 por renglón, ≤3 en total). `--palabras-estilo` explícito manda. no = ninguna roja automática "
+                         "(29-10: también en el cartel de UNA fase; con *marca* en un solo renglón, sin «no» el otro renglón suma "
+                         "su roja automática)")
     ap.add_argument("--sin-hueco", action="store_true",
                     help="(21-10) apaga la posición CENTRO-CENTRO del hueco (y=0 → pelo del a-roll): vuelve a la ubicación de antes (--y / guarda de cabeza)")
     ap.add_argument("--lado", choices=("auto", "arriba", "abajo"), default="auto",
@@ -1498,6 +1617,26 @@ if __name__ == "__main__":
                          "queda invisible hasta CUANDO y entra con OTRA apertura. CUANDO = segundo del VIDEO (p. ej. 2.35) o la PALABRA "
                          "(se busca en edit/timeline.json, la 1.ª dentro de [--desde, --hasta]). DIRECCION = sube|baja|derecha|izquierda "
                          "(default: una distinta de --entrada). Repetible. Sólo cartel de una fase (texto inicial sin fases)")
+    # ── 29-10 (menú de TIPOS de cartel, regla «CARTEL DEL DOC = SIEMPRE»): todos opt-in; sin ellos la salida es idéntica ──
+    ap.add_argument("--caja-color", default=None, metavar="COLOR",
+                    help="(29-10) color de la CAJA (estilos con fondo) de la PALETA MENTRA: negro (#1A1A1A) · rojo (#E53935) · blanco · "
+                         "dorado · verde, o #RRGGBB. Sin el flag = el del estilo (negra 16,16,16 · roja 214,22,30: fuera de paleta)")
+    ap.add_argument("--letra-color", default=None, metavar="COLOR",
+                    help="(29-10) color de la LETRA (mismos nombres / #RRGGBB). Ej. --estilo blanca --letra-color negro = #1A1A1A")
+    ap.add_argument("--acento-color", default=None, metavar="COLOR",
+                    help="(29-10) color de las *palabras marcadas* (rojo = #E53935); también habilita el acento en estilos sin acento "
+                         "(blanca, roja…): marcar con *asteriscos* (sin marcas: ~20 %% automático, salvo --rojas no)")
+    ap.add_argument("--aperturas", default=None, metavar="D1,D2[,D3]",
+                    help="(29-10) apertura DISTINTA por renglón y A DESTIEMPO: el renglón i (0 = el de arriba) entra con Di a i × --desfase-ms "
+                         "(sube|baja|derecha|izquierda; nunca fundido) y después queda fijo. Vale con --sombra nube (la nube se recalcula "
+                         "cuadro a cuadro). Una fase sola. Ej.: --aperturas sube,derecha --desfase-ms 400 --entrada-ms 300")
+    ap.add_argument("--fuente-renglon", action="append", default=[], metavar="N:FUENTE.ttf[:ESCALA]",
+                    help="(29-10) el renglón N (1 = el de arriba) en OTRA tipografía (archivo bajo fonts/**, p. ej. "
+                         "2:InstrumentSerif-Italic.ttf). Repetible. El tamaño se busca midiendo el render REAL (renglón más largo al "
+                         "75 %%, tope de mayúscula --cap-max con la fuente base)")
+    ap.add_argument("--fuente-palabra", action="append", default=[], metavar="PALABRA:FUENTE.ttf[:ESCALA]",
+                    help="(29-10) la palabra clave en OTRA tipografía (todas sus apariciones; p. ej. PITIDO:InstrumentSerif-Italic.ttf:1.1). "
+                         "Repetible. Tamaño por el render REAL, como --fuente-renglon")
     a = ap.parse_args()
     if a.sombra == "nube-suave":     # 23-10: opción D = la nube (C) al 72 % de negro
         a.sombra = "nube"
@@ -1539,6 +1678,35 @@ if __name__ == "__main__":
             if _t < _d0:
                 sys.exit(f"!! ROJO --clave «{_c}»: {_t:.2f}s es antes de que aparezca el cartel (--desde {_d0:.2f})")
             RENGLON_CLAVE[_r] = (_t - _d0, _dir)
+    # ── 29-10 (menú de TIPOS de cartel): colores de PALETA, rojas automáticas apagadas, aperturas por renglón ──
+    _extra_sc = {}                       # claves EXTRA del sidecar (sólo si se usó un flag nuevo: sin ellos el JSON es idéntico)
+    if a.caja_color or a.letra_color or a.acento_color:
+        _caja0, _borde0, _letra0 = ESTILOS[a.estilo]
+        _cc_ = _color_paleta(a.caja_color) if a.caja_color else _caja0
+        _lc_ = _color_paleta(a.letra_color) if a.letra_color else _letra0
+        if (a.caja_color and not _cc_) or (a.letra_color and not _lc_) or (a.acento_color and not _color_paleta(a.acento_color)):
+            sys.exit("!! color no entendido: --caja-color / --letra-color / --acento-color = negro · rojo · blanco · dorado · verde o #RRGGBB")
+        if a.caja_color and _caja0 is None:
+            sys.exit(f"!! --caja-color con --estilo {a.estilo} (sin caja): elegí un estilo con fondo (negra · blanca · roja · verde…)")
+        ESTILOS[a.estilo] = (_cc_, _borde0, _lc_)
+        if a.acento_color:
+            ACENTO[a.estilo] = _color_paleta(a.acento_color)
+        _extra_sc["colores"] = {"caja": list(_cc_[:3]) if _cc_ else None, "letra": list(_lc_[:3]),
+                                "acento": list(ACENTO[a.estilo][:3]) if a.estilo in ACENTO else None}
+        print(f"   COLORES (29-10): caja {_cc_[:3] if _cc_ else '—'} · letra {_lc_[:3]}"
+              + (f" · acento {ACENTO[a.estilo][:3]}" if a.estilo in ACENTO else ""))
+    if a.rojas == "no":
+        SIN_ACENTO_AUTO = True           # 29-10: también en el cartel de UNA fase (antes sólo con fases): ninguna roja automática
+    if a.aperturas:
+        _dirs = [d.strip() for d in a.aperturas.split(",") if d.strip()]
+        _malas = [d for d in _dirs if d not in DIRS_ANIM]
+        if _malas or not _dirs:
+            sys.exit(f"!! --aperturas «{a.aperturas}»: cada una = {' | '.join(DIRS_ANIM)} (nunca fundido), separadas por coma")
+        RENGLON_CLAVE = dict(RENGLON_CLAVE or {})
+        for _i, _d in enumerate(_dirs):
+            RENGLON_CLAVE.setdefault(_i, (_i * a.desfase_ms / 1000.0, _d))     # --clave explícita manda sobre su renglón
+        _extra_sc["aperturas"] = {"direcciones": _dirs, "desfase_ms": a.desfase_ms, "entrada_ms": a.entrada_ms}
+        print(f"   APERTURAS (29-10): {' / '.join(f'renglón {i + 1} «{d}» a {i * a.desfase_ms} ms' for i, d in enumerate(_dirs))}")
     if a.sombra == "nube" and a.estilo not in SOMBRA:
         sys.exit("--sombra nube sólo vale con --estilo sombra")
     if a.palabras_estilo:
@@ -1622,6 +1790,71 @@ if __name__ == "__main__":
                 else "--no-tamano-por-renglon" if not a.tamano_por_renglon else "un emoji en el texto")
         print(f"⚠ {' / '.join(_ign)} IGNORADO: sólo actúa con el TAMAÑO POR RENGLÓN (default), y acá lo apaga {_por}. "
               f"Cartel estándar = sin --fs ni --ancho-pct.")
+    # ── 29-10 (menú de TIPOS, i/j): otra tipografía en un RENGLÓN o en la PALABRA CLAVE → PALABRAS + tamaño por el render real ──
+    _mixto = False
+    if a.fuente_renglon or a.fuente_palabra:
+        def _fte_esc(resto, flag):
+            _f, _e = resto, None
+            if ":" in resto:
+                _pre, _ult = resto.rsplit(":", 1)
+                try:
+                    _e = float(_ult.replace(",", "."))
+                    _f = _pre
+                except ValueError:
+                    pass
+            if not next(iter(FONTS.rglob(Path(_f).name)), None):
+                sys.exit(f"!! {flag}: no encuentro «{Path(_f).name}» bajo fonts/ (nombre del .ttf, p. ej. InstrumentSerif-Italic.ttf)")
+            return Path(_f).name, _e
+        _por_r, _por_p = {}, {}
+        for _x in a.fuente_renglon:
+            _n, _, _resto = _x.partition(":")
+            if not _n.strip().isdigit() or not _resto:
+                sys.exit(f"!! --fuente-renglon «{_x}»: el formato es N:FUENTE.ttf[:ESCALA] (N = 1 el renglón de arriba)")
+            _por_r[int(_n) - 1] = _fte_esc(_resto, "--fuente-renglon")
+        for _x in a.fuente_palabra:
+            _w, _, _resto = _x.partition(":")
+            if not _w.strip() or not _resto:
+                sys.exit(f"!! --fuente-palabra «{_x}»: el formato es PALABRA:FUENTE.ttf[:ESCALA]")
+            _por_p[_w.strip().replace("*", "").strip(".,;:¿?¡!\"«»()…").casefold()] = _fte_esc(_resto, "--fuente-palabra")
+        if "\n" not in a.texto.strip() and _por_r:
+            from texto_estandar import partir_renglones as _partir
+            _lns0, _ = _partir(a.texto, a.estilo in MAYUSCULAS)
+            a.texto = "\n".join(_lns0)
+        _nreng = len([l for l in a.texto.split("\n") if l.strip()])
+        _fuera = [r + 1 for r in _por_r if r >= _nreng]
+        if _fuera:
+            sys.exit(f"!! --fuente-renglon: el cartel tiene {_nreng} renglón(es) ({' / '.join(a.texto.split(chr(10)))}) y se pidió el {_fuera}")
+        _norm_w = {w.replace("*", "").strip(".,;:¿?¡!\"«»()…").casefold() for w in a.texto.split()}
+        _sin = [p for p in _por_p if p not in _norm_w]
+        if _sin:
+            sys.exit(f"!! --fuente-palabra: «{', '.join(_sin)}» no está en el texto del cartel")
+        _nuevas = _palabras_por_fuente(a.texto, _por_r, _por_p)
+        PALABRAS = dict(PALABRAS or {})
+        for _k, _e in _nuevas.items():                      # `--palabras-estilo` explícito manda en lo que define
+            PALABRAS[_k] = {**_e, **PALABRAS.get(_k, {})}
+        _mixto = True
+        INTERL_PAL = 0.22          # el interlineado del cartel normal (sin esto, sombra salía a 0,42 = el doble de aire, medido 29-10)
+        _extra_sc["fuentes_mixtas"] = {"base": Path(str(_ttf_p)).name, "interlinea_fs": INTERL_PAL,
+                                       "por_renglon": {str(r + 1): list(v) for r, v in _por_r.items()},
+                                       "por_palabra": {p: list(v) for p, v in _por_p.items()}}
+        if ancho_renglon_px:                                # tamaño por renglón activo → el fs se mide con el render real
+            _con_caja = ESTILOS[a.estilo][0] is not None
+            _fs0 = a.fs
+            a.fs, _wreal = fs_mixto(a.texto, a.estilo, ancho_renglon_px, a.cap_max, _ttf_p)
+            _mn = None
+            try:
+                from texto_estandar import fs_minimo_tipografia as _fsmin
+                _mn = _fsmin(_ttf_p)
+            except Exception:
+                pass
+            print(f"   FUENTES MIXTAS (29-10): fs {_fs0}->{a.fs} medido con el render REAL · renglón más largo {_wreal} px "
+                  f"({100 * _wreal / W:.1f} % del ancho; {'caja' if _con_caja else 'tinta'})")
+            if _mn and a.fs < _mn:
+                print(f"⚠ REESCRIBIR MÁS CORTO (29-10): con las fuentes mixtas el fs ({a.fs}) queda bajo el mínimo de la tipografía ({_mn})")
+            _extra_sc["fuentes_mixtas"]["ancho_real_px"] = _wreal
+    elif PALABRAS and any((e.get("font") or abs(float(e.get("escala") or 1) - 1) > 1e-6) for e in PALABRAS.values()) and ancho_renglon_px:
+        print("   ~ --palabras-estilo con fuente/escala: el 75 % se midió con la fuente BASE (el renglón real puede pasarse o quedar corto). "
+              "Para medir el render real: --fuente-palabra / --fuente-renglon (29-10)")
     fs, y = a.fs, a.y
     if a.video:
         _sr = subs_reales(a.video, a.out_video, a.desde, a.hasta, a.estilo)
@@ -1639,6 +1872,9 @@ if __name__ == "__main__":
     max_w_final = round(W * a.ancho_pct / 100) if a.ancho_pct else ANCHO_STD + 2 * round(fs * 0.55)
     if ancho_renglon_px:       # 22-10 T2: sin fondo el 75 % es de la TINTA (el padding transparente va afuera); CON FONDO la caja entera = 75 %
         max_w_final = ancho_renglon_px + (0 if ESTILOS[a.estilo][0] is not None else 2 * round(fs * 0.55)) + 6
+    if _mixto:                 # 29-10: los renglones ya vienen partidos y medidos con el render real → el wrap NO los vuelve a partir
+        _sw_m = round(fs * CONTORNO[a.estilo][1]) if a.estilo in CONTORNO else 0
+        max_w_final = max(max_w_final, round(_avance_mixto(a.texto, a.estilo, fs)) + 2 * round(fs * 0.55) + 2 * _sw_m + 4)
 
     # el cuerpo se BUSCA para que la caja mida el ancho pedido (no al revés). Se prueba de a 2 px
     # y se toma el mayor que no se pase; el wrap por palabra ya está adentro de `render`.
@@ -1936,6 +2172,12 @@ if __name__ == "__main__":
         render(a.texto, a.estilo, fs, a.bajada, max_w=max_w_final, out=a.out)        # PNG final con nube (lienzo +2·mg)
         NUBE = False
         mg = NUBE_MARGEN
+        if RENGLON_CLAVE:      # 29-10: apertura por renglón CON nube → capa de LETRA SOLA; la nube se recalcula cuadro a cuadro
+            SIN_SOMBRA = True
+            NUBE_LETRAS = str(Path(a.out).with_name(Path(a.out).stem + "_letras.png"))
+            render(a.texto, a.estilo, fs, a.bajada, max_w=max_w_final, out=NUBE_LETRAS)
+            SIN_SOMBRA = False
+            NUBE_FS = fs
     # ⛔ 07-10: el cartel NUNCA pisa el subtítulo, también con --tapar-cabeza (esa bandera saltea sólo la cabeza).
     # Si la caja [y, y+alto] cruza la banda del subtítulo se SUBE hasta quedar 20 px arriba; si no entra (< 0) se avisa.
     if a.video and a.split is None and not (hueco and hueco.get("lado") == "abajo") and y < SUBS_BOT and y + im.size[1] > SUBS_TOP - 20 and SUBS_TOP < H:
@@ -1962,7 +2204,7 @@ if __name__ == "__main__":
              "ancho_pct": round(100 * (im.size[0] if ESTILOS[a.estilo][0] is not None else (tinta_x(im)[1] - tinta_x(im)[0])) / W, 1),
              "cap_px": round(cap_px(fs, a.estilo), 1),
              # 22-10 noche: fila del PNG = centro de MAYÚSCULA / del interlineado (lo que miden cartel_centro_hueco y lado_aire)
-             "centro_cap": round(centro_cap(im, fs, a.estilo), 1)}, ensure_ascii=False), encoding="utf-8")
+             "centro_cap": round(centro_cap(im, fs, a.estilo), 1), **_extra_sc}, ensure_ascii=False), encoding="utf-8")
     except Exception as _ex:
         print(f"   ~ sidecar del cartel no escrito: {_ex}")
     if a.video and not a.solo_plan:

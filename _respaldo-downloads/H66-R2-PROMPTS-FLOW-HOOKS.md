@@ -118,7 +118,7 @@ Render 3d: oído interno humano completo en penumbra, siete puntos chicos de luz
 Veo 3.1 Lite
 
 ```
-Slow push-in. The seven red points light up one after another. No dialogue.
+Push in. The seven red points light up one after another. No dialogue.
 ```
 
 ## 8 · ad3 · 3D DIGITAL · arteria que no llega al oído → `h66-r2-ad3-arteria.mp4`
@@ -132,7 +132,7 @@ Render 3d: arteria fina y roja que corre hacia el oído interno, el flujo de san
 Veo 3.1 Lite
 
 ```
-Slow push-in. The glowing blood flow thins out and stops before reaching the ear. No dialogue.
+Push in. The glowing blood flow thins out and stops before reaching the ear. No dialogue.
 ```
 
 ## 9 · ad3 · ACTING · mujer que apaga la radio y el ruido sigue → `h66-r2-ad3-radio.mp4`
@@ -160,7 +160,7 @@ Render 3d: caracol del oído interno flotando en el centro, brillante y rosado, 
 Veo 3.1 Lite
 
 ```
-Slow push-in. The cochlea slowly fades from pink to dull gray. No dialogue.
+Push in. The cochlea slowly fades from pink to dull gray. No dialogue.
 ```
 
 ## 11 · ad5 · ACTING · hombre que apaga la lámpara y se acuesta → `h66-r2-ad5-se-acuesta.mp4`

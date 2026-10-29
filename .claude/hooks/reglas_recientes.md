@@ -367,7 +367,7 @@
 - (22-10) (22-10) Split al arranque: cartel al CENTRO sobre la costura; sombreado o CAJA según el contraste medido en las 2 mitades; gate NO declarable cartel_contraste (WCAG ≥ 4,5) en el cierre (Leandro 22-10 noche).
 - (22-10) (22-10) Rehacer cartel: queda de su lado salvo que NO ENTRE (abajo = prioridad, rige diferenciación creativa); sub durante el cartel OK · palabra por encuadre NUNCA chico (AJUSTADO 24-10: CHICO sólo con capa gráfica densa, declarado), también robles (Leandro 22-10 noche).
 - (22-10) (22-10) Número suelto (3, 1/2/3) = TEXTO EVENTUAL GRANDE (fs ≥ 268; el del hook ×2), JAMÁS cartel, sin caja ni BORDE · «sombreado/contorno/nube» = sombra difusa DETRÁS, «borde» = trazo (Leandro 22-10 noche).
-- (23-10) (23-10) Arranque 0-3 s VARÍA por video (pool): SIN CARTEL en algunos (aunque el doc madre traiga texto) · TEXTO EVENTUAL en los 3 s en otros (karaoke/k-bold → cambiar sub) · nunca el mismo recurso en toda la tanda (Leandro 23-10).
+- (23-10) (23-10) Arranque 0-3 s VARÍA por video (pool): [«sin cartel aunque el doc lo traiga» PISADO 29-10: el cartel del doc va SIEMPRE] · TEXTO EVENTUAL en los 3 s en otros (karaoke/k-bold → cambiar sub) · nunca el mismo recurso en toda la tanda (Leandro 23-10).
 - (23-10) (23-10) REGLA DURA: TEXTO EVENTUAL/preset SIN BORDE, con SOMBREADO NUBE detrás — C `--sombra nube` o D `--sombra nube-suave` (72 %), mezclables; B afuera; contorno/mayuscula/cajas sólo carteles (texto_pantalla ROJO) (Leandro 23-10).
 - (23-10) Muestra de un recurso de una referencia = réplica de TODAS las capas del tramo (sub con su peso/renglones/posición/apertura, cartel y su rol, eventuales, inserto), nunca «adaptada a la casa» (Leandro 23-10). Espec capa por capa antes de fabricar.
 - (23-10) Réplica de un recurso de referencia: incluir el zoom/reencuadre del a-roll, TODOS los textos del tramo y la apertura del sub vecino; correr capas_tramo.py antes de la espec (Leandro 23-10, 2.ª vez).
@@ -477,3 +477,4 @@
 - (28-10) 28-10 Leandro: rojo ya aprobado que se mueve tras re-render con la MISMA causa → NO se pregunta de nuevo, se suman las líneas a rojos_entrega.json. Nada de aprobaciones de más.
 - (29-10) 29-10 Leandro: prompt de video (Veo/Flow) → «Push in.», NUNCA «Slow push-in» (ya no funciona). Docs entregados no se corrigen → reglas/PROMPTS-E-IMAGENES.md.
 - (29-10) 29-10: FOUNDER — último hook entregado → COMPLETOS DE UNA, sin esperar preguntas abiertas (música por cadena, pool agotado = permutar).
+- (29-10) 29-10: cartel del doc = SIEMPRE si el doc trae texto (sin doc, sin cartel); variar TIPO de cartel y POSICIÓN por video (menú en SUBS-CARTELES-OVERLAYS § Arranque).

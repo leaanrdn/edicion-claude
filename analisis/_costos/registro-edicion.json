@@ -687,6 +687,65 @@
   }
  },
  "FOUNDER-H67-R2-AUDIO-SILENCIO": {
-  "inicio": "2026-10-29 00:38:51"
+  "inicio": "2026-10-29 00:38:51",
+  "cierre": "2026-10-29 02:29:44",
+  "total_M": 27.0,
+  "agentes_M": 27.0,
+  "coordinador_M": 0.0,
+  "ventana": [
+   "2026-10-28 21:38",
+   "2026-10-29 02:29"
+  ],
+  "agentes_u": {
+   "crudo": 26956068,
+   "eq": 3990390,
+   "eq_modelo": 3990390,
+   "pasos": 339,
+   "in": 678,
+   "cw": 601264,
+   "cr": 26231122,
+   "out": 123004,
+   "por_modelo": {
+    "claude-sonnet-5-5": {
+     "pasos": 339,
+     "crudo": 26956068,
+     "eq": 3990390,
+     "eq_modelo": 3990390
+    }
+   }
+  },
+  "coordinador_u": {
+   "crudo": 0,
+   "eq": 0,
+   "eq_modelo": 0,
+   "pasos": 0,
+   "in": 0,
+   "cw": 0,
+   "cr": 0,
+   "out": 0,
+   "por_modelo": {}
+  },
+  "piezas_n": 6,
+  "piezas": [
+   "ad1",
+   "ad2",
+   "ad3",
+   "ad4",
+   "ad5",
+   "ad6"
+  ],
+  "total_crudo": 26956068,
+  "total_eq": 3990390,
+  "total_eq_modelo": 3990390,
+  "total_pasos": 339,
+  "verificacion_M": 0.0,
+  "verificacion_n": 0,
+  "fuera_M": 0.0,
+  "fuera": {},
+  "cuerpo": {
+   "tanda": "FOUNDER-CUERPO-H67-SI",
+   "desde": "2026-10-28 21:38",
+   "hasta": "2026-10-29 02:29"
+  }
  }
 }

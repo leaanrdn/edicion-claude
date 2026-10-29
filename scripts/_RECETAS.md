@@ -2,7 +2,7 @@
 
 > `python scripts/sistema/recetas.py --escribir` lo regenera. Antes de leer el CÓDIGO de un script para saber sus flags, buscar acá (`grep -A6 '### nombre.py' scripts/_RECETAS.md`). Ruta `SK/` = `~/.claude/skills/`. Intérprete: `"/c/Program Files/Python312/python.exe"` salvo **.venv-voz** (`.venv-voz/Scripts/python.exe`); siempre con `PYTHONUTF8=1`. [ruta] = lo corre `editar.py` o `cierre_pieza.py` (no hace falta llamarlo a mano). «⚠» = fila de IMPREVISTOS.md que lo nombra (síntoma → acción). En flags, `V` = un valor, `V…` = varios; `(…)` = comienzo de su `--help`. Config/timeline/texto de una pieza: `scripts/estado/pieza_info.py <T> <p>`.
 
-**Índice (212):** actividad_proyecto · aire_bloques · aislar_voz · alfa_parpadeo · alinear_modos_a_subs · analizar_musica · anclar_bloques · aplicar_cards_reales · aplicar_zonas_pip · armar_job · aroll_escala · audio_agregado · auditoria_broll · autocorregir · bajar_aroll_titular · boca_cuadros · bordes_broll · bordes_crudo_a_armado · broll_map · broll_reuso_founder · broll_vs_reglas · build · build_av · byn_tramo · cadencia_clip · caja_sobre_aroll · caja_sub_y · capa_vs_persona · card_comentario · card_comentario_grande · card_redonda · cards_detras · cards_escalonadas · cards_presentes · cartel_auto · cartel_caracteres · cartel_centro_hueco · cartel_chat · cartel_contraste · cartel_hook_una_altura · cartel_lado_aire · checklist_placa · cierre_pieza · coherencia · cola_actualizar · comparar_rvm_matanyone · congelar_hook · contador_placa · contraste_capa · contraste_zonas · cortes_al_compas · costo_edicion_tanda · costura_degrade · cuadro_intruso · delta_split · desenfoque_tramo · desenfoque_ventanas · diagnostico_rojo · dibujo_campana · dibujo_oido · dif_tramo · dudosos_a_cuadros · edicion_vs_referencia · editar · elegir_musica · energia_ventana · entregar · espacio_libre · estado_reno · estado_tanda · estilo_texto_referencia · estructura_referencia · etapa_pieza · eval_elegir_broll · extender_caja_cabeza · fin_de_toma · final_sinmusica · flecha_circulo · flecha_dorada · frase_por_plano · fuentes_estilo · fx_default · fx_pass · golden_comparar · hoja_broll · hook_mas_cuerpo · hook_mas_cuerpo_sufijo · hook_pip_founder · huecos_broll · iconos_aplicar · iconos_blancos · iconos_tachados · identificar_musica · inicio_de_toma · insert_cerca · insert_oido · insert_pantalla_completa · insert_recuadro · intentos_repetidos · interlineado_cartel · karaoke_vs_kbold · lamina_oido · leer_entregable · leer_frames · leyenda_legal · leyenda_legal_aplicar · liberar_disco · limpiar_comentarios · linea_de_tiempo · linea_tiempo_placa · lista_carteles · mapear_pieza · marco_pip · matte_matanyone · matte_pip · matte_remap · medir_altura_letra · medir_piso · medir_zoom · micro_plano · musica_cambiar · musica_referencias · musica_registro · musica_sin_aroll_ref · mv_cara · ocultar_sub_huerfano · onda_placa · orientacion_toma · overlay_alfa · overlay_ventana · pagina_auditoria_broll · palabras_timeline · parchar_job · parche_fv4_ventana · parche_integridad · parche_ventana · parche_vs_completo · pausa_sfx · pausas_audio · pegar_comentario · pegar_hook_solovoz · pelo_aroll · pieza_info · ping_gemini · placa_png · placas_color · planos_a_cuadros · post_fx · prefijo_sufijo · presencia_capas · preset_abajo_mayus · qa_caption_face · qa_clips_generados · qa_contraste_render · qa_cortes · qa_final_video · qa_orden_bloques · qa_subs_guion · quitar_tramo · reaplicar_tras_build · rearmar_hook_founder · rebobinar_overlay · recomponer_verdes · recortar_cabeza · recortar_tramos_vo · remap_compose · remap_cuadros · remap_tiempos · render_ugc · renombrar_comentarios · renombrar_tanda · rotulo_dia · ruido_ventana · sello_garantia · sfx_retoques · slideshow_sin_voz · snap_broll_cortes · sonido_broll · split_aroll · split_founder · sub_un_renglon · sub_vs_cabeza_pip · sub_vs_texto · subs · subs_vs_guion · subs_zona · suggest_broll · tamano_texto · test_cortes · texto_detras · texto_min_vs_sub · texto_pantalla · texto_vs_cara_final · tiempos_founder · tinnitus_en_clip · tipo_pieza · tipografia_referencia · tomas_founder · tono_planos · tono_seco · tramos_minipausa · transcribir · transcribir_vo · ugc_dinamico · ver_freeze · verdes_tras_build · verificar_render · vistos_pendientes · voz_escondida · voz_fv4_en_base · voz_recortada · zoom_tramos
+**Índice (217):** actividad_proyecto · aire_bloques · aislar_voz · alfa_parpadeo · alinear_modos_a_subs · analizar_musica · anclar_bloques · aplicar_cards_reales · aplicar_zonas_pip · armar_job · aroll_escala · audio_agregado · auditoria_broll · autocorregir · bajar_aroll_titular · boca_cuadros · bordes_broll · bordes_crudo_a_armado · broll_map · broll_reuso_founder · broll_vs_reglas · build · build_av · byn_tramo · cadencia_clip · caja_sobre_aroll · caja_sub_y · calendario_placa · capa_vs_persona · card_comentario · card_comentario_grande · card_redonda · cards_detras · cards_escalonadas · cards_presentes · cartel_auto · cartel_caracteres · cartel_centro_hueco · cartel_chat · cartel_contraste · cartel_hook_una_altura · cartel_lado_aire · checklist_placa · cierre_pieza · coherencia · cola_actualizar · comparar_rvm_matanyone · congelar_hook · contador_placa · contraste_capa · contraste_zonas · cortes_al_compas · costo_edicion_tanda · costura_degrade · cuadro_intruso · delta_split · desenfoque_tramo · desenfoque_ventanas · diagnostico_rojo · dibujo_campana · dibujo_oido · dif_tramo · dudosos_a_cuadros · edicion_vs_referencia · editar · elegir_musica · energia_ventana · entregar · espacio_libre · estado_reno · estado_tanda · estilo_texto_referencia · estructura_referencia · etapa_pieza · eval_elegir_broll · eventual_barra · extender_caja_cabeza · fin_de_toma · final_sinmusica · flecha_circulo · flecha_dorada · frase_por_plano · fuentes_estilo · fx_default · fx_pass · golden_comparar · hoja_broll · hook_mas_cuerpo · hook_mas_cuerpo_sufijo · hook_pip_founder · huecos_broll · iconos_aplicar · iconos_blancos · iconos_tachados · identificar_musica · inicio_de_toma · insert_cerca · insert_oido · insert_pantalla_completa · insert_recuadro · intentos_repetidos · interlineado_cartel · karaoke_vs_kbold · lamina_oido · leer_entregable · leer_frames · letterbox · letterbox_sin_cita · leyenda_legal · leyenda_legal_aplicar · liberar_disco · limpiar_comentarios · linea_de_tiempo · linea_tiempo_placa · lista_carteles · mapear_pieza · marco_pip · matte_matanyone · matte_pip · matte_remap · medir_altura_letra · medir_piso · medir_zoom · micro_plano · musica_cambiar · musica_referencias · musica_registro · musica_sin_aroll_ref · mv_cara · ocultar_sub_huerfano · onda_placa · orientacion_toma · overlay_alfa · overlay_ventana · pagina_auditoria_broll · palabras_timeline · parchar_job · parche_fv4_ventana · parche_integridad · parche_ventana · parche_vs_completo · pausa_sfx · pausas_audio · pegar_comentario · pegar_hook_solovoz · pelo_aroll · pieza_info · ping_gemini · placa_png · placas_color · planos_a_cuadros · post_fx · prefijo_sufijo · presencia_capas · preset_abajo_mayus · qa_caption_face · qa_clips_generados · qa_contraste_render · qa_cortes · qa_final_video · qa_orden_bloques · qa_subs_guion · quitar_tramo · reaplicar_tras_build · rearmar_hook_founder · rebobinar_overlay · recomponer_verdes · recortar_cabeza · recortar_tramos_vo · remap_compose · remap_cuadros · remap_tiempos · render_ugc · renombrar_comentarios · renombrar_tanda · rotulo_dia · ruido_ventana · sello_garantia · sfx_retoques · slideshow_sin_voz · snap_broll_cortes · sonido_broll · split_aroll · split_founder · sub_un_renglon · sub_vs_cabeza_pip · sub_vs_texto · subs · subs_vs_guion · subs_zona · suggest_broll · taco_calendario · tamano_texto · test_cortes · texto_detras · texto_min_vs_sub · texto_pantalla · texto_vs_cara_final · tiempos_founder · tinnitus_en_clip · tipo_pieza · tipografia_referencia · tomas_founder · tono_planos · tono_seco · tramos_minipausa · transcribir · transcribir_vo · ugc_dinamico · ver_freeze · verdes_tras_build · verificar_render · vistos_pendientes · voz_escondida · voz_fv4_en_base · voz_recortada · zoom_tramos
 
 ### actividad_proyecto.py
 `scripts/estado/actividad_proyecto.py` · [ruta]
@@ -163,6 +163,12 @@
 - uso: caja_sub_y.py — mide (por diferencia de píxeles, sin mirar cuadros) la caja del subtítulo…
 - flags: (sin flags detectables)
 - ⚠ (22-10 noche, HERRAMIENTA mv_cara) Poner el sub «a 32 px del cuello» con el `mv` calculado a ojo/por tinta daba 12-72 px reales; y el gate …
+
+### calendario_placa.py
+`scripts/componer/calendario_placa.py`
+- uso: calendario_placa.py — CALENDARIO de días (90 por default) que se llena en DORADO por ETAP…
+- flags: --out V · --etapa V · --rango V · --todas · --out-dir V · --nombre V · --split-de V · --etapas V · --total V · --cols V · --dur V · --fps V · --t-marca V · --fin-marca V · --pop-celda V · --pop-cuadros V · --orden {auto,lectura,ola} · --ancho V · --zona V · --ancho-split V · --sin-cabecera · --fuen…
+- ⚠ (28-10, HERRAMIENTA H69 calendario) `leer_frames --local` (Gemma-4-E4B) no CUENTA casilleros: dijo «90 dorados, 1-90» en cuadros con 7/14/3…
 
 ### capa_vs_persona.py
 `scripts/verificar/capa_vs_persona.py` · [ruta]
@@ -442,6 +448,11 @@
 - uso: eval_elegir_broll.py — mide `elegir_broll.py` contra el feedback MANUAL de Leandro de una…
 - flags: --api --correr --modelo --out --propuestas --sin-ledger
 
+### eventual_barra.py
+`scripts/componer/eventual_barra.py` · **.venv-voz**
+- uso: eventual_barra.py — TEXTO EVENTUAL en la barra blanca de ARRIBA del LETTERBOX, como overl…
+- flags: --out V · --texto V · --dur V · --tachar · --fuente V · --pct V · --barra-alto V · --centro-y V · --fps V · --tacha-delay V · --tacha-dur V · --color V · --forzar
+
 ### extender_caja_cabeza.py
 `scripts/componer/extender_caja_cabeza.py`
 - uso: extender_caja_cabeza.py — baja el borde de abajo de la caja cabeza+cuello (`edit/_cabeza_…
@@ -618,6 +629,17 @@
 - flags: --help --local --modelo --pregunta --tanda
 - ⚠ (24-10) Ref con PIP al CENTRO + 4 imágenes de b-roll de arranque (H62-HOOK5, Leandro 24-10) analizada como «n=4 personas, ancho 49 %» y el …
 
+### letterbox.py
+`scripts/componer/letterbox.py`
+- uso: letterbox.py — formato LETTERBOX por tramo (25-10, de analisis/refs-edicion-2026-10-23/fa…
+- flags: edit · --tramo T0 T1 · --ventana-y V · --ventana-alto V · --crop-y V · --difuminado V · --cita V · --fuente V · --cita-renglones V · --cita-pct V · --zoom T0 T1 F [seco|mantener] [T0 T1 F [seco|mantener]…] · --ancla-y V · --barras {blancas,negras}
+- ⚠ (25-10) (25-10, COORDINADOR H65 ad1) El letterbox se entregó con sub de una línea + eventuales sueltos; Leandro: «usaste el formato letterb…
+
+### letterbox_sin_cita.py
+`scripts/componer/letterbox_sin_cita.py`
+- uso: letterbox.py — formato LETTERBOX por tramo (25-10, de analisis/refs-edicion-2026-10-23/fa…
+- flags: edit · --tramo T0 T1 · --ventana-y V · --ventana-alto V · --crop-y V · --difuminado V · --cita V · --fuente V · --cita-renglones V · --cita-pct V · --zoom T0 T1 F [seco|mantener] [T0 T1 F [seco|mantener]…] · --ancla-y V · --barras {blancas,negras}
+
 ### leyenda_legal.py
 `scripts/componer/leyenda_legal.py`
 - uso: leyenda_legal.py — quema la LEYENDA LEGAL (texto del cliente, docx) ANTES de subs (26-10,…
@@ -634,7 +656,6 @@
 `scripts/sistema/liberar_disco.py` · [ruta]
 - uso: liberar_disco.py — cuánto espacio hay en C:, QUÉ lo ocupa y qué se puede liberar sin riesgo. Borra SÓLO con --aplicar y sólo las categorías que se le…
 - flags: --aplicar --intermedios --necesito --solo
-- (28-10, COORDINADOR) `--intermedios <T…> --solo _stock,_old,av_nosubs --aplicar` = sólo esas categorías (sin `--solo` borra las 4, incluida final_txt_N). Todas las tandas menos la abierta: `mapfile -t TS < <(… --intermedios | grep -E "^  \S" | grep -v "nada$" | grep -v <H abierta> | cut -c3-44 | sed 's/ *$//')`. 28-10: 32 tandas → 29,5 GB, huella igual.
 - ⚠ (07-10, PARCHE) Disco C: con 226 MB libres al empezar → Las pruebas trabajan SIN copias grandes: los mp4 del proyecto se leen en sitio y se…
 
 ### limpiar_comentarios.py
@@ -1103,6 +1124,12 @@
 - uso: suggest_broll.py — propone DONDE va cada b-roll y de que tipo, desde un transcript por pa…
 - flags: transcript · --style {aroll,broll} · --product V · --lex V · --target V · --sin-jerarquia
 - ⚠ (07-10 R4-MADRE, «los b-rolls no pegan») Una ENDCARD con «2x1 / 60 días de garantía» (`r69-c2_frascos-sobre-musgo-en-bosque`) entró como b-…
+
+### taco_calendario.py
+`scripts/componer/taco_calendario.py`
+- uso: taco_calendario.py — TACO DE CALENDARIO al que se le ARRANCAN las hojas («DÍA 1 → 30»), h…
+- flags: --out V · --secuencia V · --dur V · --t-primera V · --t-final V · --acelera V · --k-dur V · --dmin V · --dmax V · --peel V · --lado {der,izq,alterna} · --semilla V · --y V · --alto V · --escala V · --ancho V · --x V · --proporcion V · --anillos V · --sin-de · --final-negro · --hoja V · --cabecera V…
+- ⚠ (28-10, HERRAMIENTA H69 ad2) taco que arranca hojas: las últimas hojas (≈150 px por cuadro) salían en 3-5 COPIAS nítidas en vez de una este…
 
 ### tamano_texto.py
 `scripts/verificar/tamano_texto.py` · **.venv-voz** · [ruta]
@@ -1574,3 +1601,13 @@ V19d (11-10): DURACIÓN POR LUZ — `fx_pass.py --luz-ms T=MS …` (150-900 ms; 
 - **Corte alineado con la compactación** (`control_contexto.py`): ventana = `autoCompactWindow` del modelo en los settings (si no, la global); aviso = ventana−65 k, corte = ventana−45 k (hoy 175/195 k). Ver: `python .claude/hooks/control_contexto.py --estado <sid>` (umbrales, agentes en curso, 2.º plano, punto seguro). Log de compactaciones: `~/.claude/control_contexto/compactaciones.jsonl`.
 - **Relevo NON-STOP** (`scripts/sistema/relevo_chat.py`; APAGADO por defecto): con `nonstop.py on --relevo probar|on`, al corte y en PUNTO SEGURO (sin agentes vivos, workflows ni `editar.py`/render/`--aplicar` en 2.º plano) → checkpoint + «▶ continúa en sesión <id>, chat <N>» en la cola + `claude -p … --output-format json --session-id <uuid> -n "<H> · chat <N>"` sin ventana. Tope 6 por noche. `--probar <sid>` (qué lanzaría) · `--lanzar <sid>` (REAL: piloto con Leandro mirando) · `--log`. Log: `~/.claude/control_contexto/relevos.jsonl`.
 - Tests: `python scripts/verificar/test_control_gasto.py` (todo en tmp; no lanza ni abre nada).
+
+## Menú de TIPOS de cartel: flags opt-in de `texto_pantalla.py` (29-10, HERRAMIENTA muestras carteles; defaults intactos; copia previa `_backup-motor/2026-10-29-cartel-tipos/`)
+- Muestras (texto «ESE PITIDO / TIENE NOMBRE», a-j arriba y abajo): `Downloads/MUESTRA-CARTELES-TIPOS-ARRIBA.png` · `-ABAJO.png` · `MUESTRA-CARTEL-DESTEMPO.mp4` · `MUESTRA-CARTELES-TIPOS.mp4`.
+- **Colores de la PALETA** (los estilos con caja salen FUERA de paleta por default): `--caja-color` · `--letra-color` · `--acento-color` = `negro` (#1A1A1A) · `blanco` · `rojo` (#E53935) · `dorado` · `verde` o `#RRGGBB` (avisa si sale de la paleta; `--caja-color` en un estilo sin caja = error; `--acento-color` habilita las `*marcadas*` también en `blanca`/`roja`). Sidecar: `colores`.
+  - (b) `"ESE *PITIDO*\nTIENE NOMBRE" --estilo negra --caja-color negro --acento-color rojo --rojas no` · (c) `--estilo blanca --caja-color blanco --letra-color negro --acento-color rojo --rojas no` · (d) `--estilo negra --caja-color negro --rojas no` · (e) `--estilo blanca --caja-color blanco --letra-color negro` · (f) `--estilo roja --caja-color rojo`. Rojo #E53935 sobre negro 4,1 / sobre blanco 4,2 / blanco sobre rojo 4,2 → SÓLO cartel GRANDE (mayúscula ≥ 50 px).
+- ⛔ `--rojas no` vale ahora también en UNA fase. Con `*marca*` en un solo renglón, el OTRO renglón suma su roja automática (el 20 % se decide por renglón) → sumar `--rojas no` para que queden sólo las marcadas.
+- **Apertura a destiempo con nube** (h): `--estilo sombra --sombra nube --aperturas sube,derecha --desfase-ms 400 --entrada-ms 300` (renglón i entra con Di a i × desfase; sube|baja|derecha|izquierda; después fijo). `--clave` también vale con nube. La nube se recalcula cuadro a cuadro (cuadro quieto = el PNG). Sidecar: `aperturas`.
+- **Otra tipografía en un renglón o en la palabra clave** (i, j): base `--fuente fonts/Montserrat/static/Montserrat-ExtraBold.ttf` + `--fuente-renglon 2:InstrumentSerif-Italic.ttf[:ESCALA]` (1 = arriba; un texto de 1 renglón se parte con `texto_estandar.partir_renglones`) o `--fuente-palabra PITIDO:InstrumentSerif-Italic.ttf:1.1` (la palabra tiene que estar en el texto). El fs se busca con el render REAL (renglón más largo al 75 %, tope `--cap-max`), interlínea 0,22·fs como el cartel normal. `--palabras-estilo` explícito manda sobre lo que define. Sidecar: `fuentes_mixtas`.
+- Otra letra entera (g): `--estilo sombra --sombra nube --fuente fonts/Fjalla_One/FjallaOne-Regular.ttf`.
+- ⛔ `cartel_contraste` mide mal los carteles CON CAJA (caja vs fondo; la palabra roja se promedia con la blanca; IMPREVISTOS 29-10): hasta el arreglo, medir letra y acento contra la caja con WCAG sobre el cuadro.

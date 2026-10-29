@@ -32,7 +32,7 @@ Render 3d: oreja humana de perfil envuelta en una niebla gris espesa que no deja
 Veo 3.1 Lite
 
 ```
-Slow push-in. The gray fog slowly opens around the ear. No dialogue.
+Push in. The gray fog slowly opens around the ear. No dialogue.
 ```
 
 ## 2 · ad1 · 3D DIGITAL · células rosadas con vasos → `h68-r2-ad1-celulas-rosadas.mp4`
@@ -46,7 +46,7 @@ Render 3d: oído interno por dentro, filas de células redondas y rosadas, entre
 Veo 3.1 Lite
 
 ```
-Slow push-in. Blood flows gently through the tiny vessels between the pink cells. No dialogue.
+Push in. Blood flows gently through the tiny vessels between the pink cells. No dialogue.
 ```
 
 ## 3 · ad1 · 3D DIGITAL · las células se ponen pálidas (misma imagen del n.º 2) → `h68-r2-ad1-celulas-palidas.mp4`
@@ -178,7 +178,7 @@ Render 3d: oído interno humano visto en corte, dentro del caracol una nube de p
 Veo 3.1 Lite
 
 ```
-Slow push-in. The gray static inside the cochlea flickers harder. No dialogue.
+Push in. The gray static inside the cochlea flickers harder. No dialogue.
 ```
 
 ## STOCK nuevo (sin prompt: se baja con `stock_video.py --adoptar`, ID que no esté en ningún `_stock/`)

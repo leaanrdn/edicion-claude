@@ -86,7 +86,7 @@ Render 3d: células ciliadas del oído interno, finas como pelitos en hilera, vi
 Veo 3.1 Lite
 
 ```
-Slow push-in. The tiny hair cells shake faster and glow a deeper red. No dialogue.
+Push in. The tiny hair cells shake faster and glow a deeper red. No dialogue.
 ```
 
 ## 6 · ad4 · PRODUCT · el 3.er frasco junto a otros dos → `h69-r2-ad4-tres-frascos.mp4`
@@ -128,7 +128,7 @@ Render 3d: cabeza humana translúcida de perfil, adentro del oído interno se en
 Veo 3.1 Lite
 
 ```
-Slow push-in. The golden glow inside the inner ear grows and spreads softly. No dialogue.
+Push in. The golden glow inside the inner ear grows and spreads softly. No dialogue.
 ```
 
 ## 9 · ad5 · SELFIE · mujer que se graba y se señala el oído → `h69-r2-ad5-selfie-oido.mp4`
@@ -156,7 +156,7 @@ Render 3d: cerebro humano de perfil en penumbra, la zona auditiva del costado se
 Veo 3.1 Lite
 
 ```
-Slow push-in. The red spot on the side of the brain pulses harder and brighter. No dialogue.
+Push in. The red spot on the side of the brain pulses harder and brighter. No dialogue.
 ```
 
 ## STOCK nuevo (sin prompt: se baja con `stock_video.py --adoptar`, ID que no esté en ningún `_stock/`)
