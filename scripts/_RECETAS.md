@@ -2,7 +2,7 @@
 
 > `python scripts/sistema/recetas.py --escribir` lo regenera. Antes de leer el CÓDIGO de un script para saber sus flags, buscar acá (`grep -A6 '### nombre.py' scripts/_RECETAS.md`). Ruta `SK/` = `~/.claude/skills/`. Intérprete: `"/c/Program Files/Python312/python.exe"` salvo **.venv-voz** (`.venv-voz/Scripts/python.exe`); siempre con `PYTHONUTF8=1`. [ruta] = lo corre `editar.py` o `cierre_pieza.py` (no hace falta llamarlo a mano). «⚠» = fila de IMPREVISTOS.md que lo nombra (síntoma → acción). En flags, `V` = un valor, `V…` = varios; `(…)` = comienzo de su `--help`. Config/timeline/texto de una pieza: `scripts/estado/pieza_info.py <T> <p>`.
 
-**Índice (204):** actividad_proyecto · aire_bloques · aislar_voz · alfa_parpadeo · alinear_modos_a_subs · analizar_musica · anclar_bloques · aplicar_cards_reales · aplicar_zonas_pip · armar_job · aroll_escala · auditoria_broll · autocorregir · bajar_aroll_titular · boca_cuadros · bordes_broll · bordes_crudo_a_armado · broll_map · broll_reuso_founder · broll_vs_reglas · build · build_av · byn_tramo · cadencia_clip · caja_sobre_aroll · caja_sub_y · capa_vs_persona · card_comentario · card_comentario_grande · card_redonda · cards_detras · cards_escalonadas · cards_presentes · cartel_auto · cartel_caracteres · cartel_centro_hueco · cartel_chat · cartel_contraste · cartel_hook_una_altura · cartel_lado_aire · checklist_placa · cierre_pieza · coherencia · cola_actualizar · comparar_rvm_matanyone · congelar_hook · contador_placa · contraste_capa · contraste_zonas · cortes_al_compas · costo_edicion_tanda · costura_degrade · cuadro_intruso · delta_split · desenfoque_tramo · desenfoque_ventanas · diagnostico_rojo · dif_tramo · dudosos_a_cuadros · edicion_vs_referencia · editar · elegir_musica · energia_ventana · entregar · espacio_libre · estado_reno · estado_tanda · estilo_texto_referencia · estructura_referencia · etapa_pieza · eval_elegir_broll · extender_caja_cabeza · fin_de_toma · final_sinmusica · flecha_circulo · flecha_dorada · frase_por_plano · fuentes_estilo · fx_default · fx_pass · golden_comparar · hoja_broll · hook_mas_cuerpo · hook_mas_cuerpo_sufijo · hook_pip_founder · huecos_broll · iconos_aplicar · iconos_blancos · iconos_tachados · identificar_musica · inicio_de_toma · insert_cerca · insert_oido · insert_pantalla_completa · insert_recuadro · intentos_repetidos · interlineado_cartel · karaoke_vs_kbold · leer_entregable · leer_frames · leyenda_legal · leyenda_legal_aplicar · liberar_disco · limpiar_comentarios · linea_de_tiempo · lista_carteles · mapear_pieza · marco_pip · matte_matanyone · matte_pip · matte_remap · medir_altura_letra · medir_piso · medir_zoom · micro_plano · musica_cambiar · musica_referencias · musica_registro · musica_sin_aroll_ref · mv_cara · ocultar_sub_huerfano · onda_placa · orientacion_toma · overlay_alfa · pagina_auditoria_broll · palabras_timeline · parchar_job · parche_fv4_ventana · parche_integridad · parche_ventana · parche_vs_completo · pausa_sfx · pausas_audio · pegar_comentario · pegar_hook_solovoz · pelo_aroll · pieza_info · ping_gemini · placa_png · placas_color · planos_a_cuadros · post_fx · prefijo_sufijo · presencia_capas · preset_abajo_mayus · qa_caption_face · qa_clips_generados · qa_contraste_render · qa_cortes · qa_final_video · qa_orden_bloques · qa_subs_guion · quitar_tramo · reaplicar_tras_build · rearmar_hook_founder · recomponer_verdes · recortar_cabeza · recortar_tramos_vo · remap_compose · remap_cuadros · remap_tiempos · render_ugc · renombrar_comentarios · renombrar_tanda · rotulo_dia · ruido_ventana · sfx_retoques · slideshow_sin_voz · snap_broll_cortes · sonido_broll · split_aroll · split_founder · sub_un_renglon · sub_vs_cabeza_pip · sub_vs_texto · subs · subs_vs_guion · subs_zona · suggest_broll · tamano_texto · test_cortes · texto_detras · texto_min_vs_sub · texto_pantalla · texto_vs_cara_final · tiempos_founder · tinnitus_en_clip · tipo_pieza · tipografia_referencia · tomas_founder · tono_planos · tono_seco · tramos_minipausa · transcribir · transcribir_vo · ugc_dinamico · ver_freeze · verdes_tras_build · verificar_render · vistos_pendientes · voz_escondida · voz_fv4_en_base · voz_recortada · zoom_tramos
+**Índice (211):** actividad_proyecto · aire_bloques · aislar_voz · alfa_parpadeo · alinear_modos_a_subs · analizar_musica · anclar_bloques · aplicar_cards_reales · aplicar_zonas_pip · armar_job · aroll_escala · audio_agregado · auditoria_broll · autocorregir · bajar_aroll_titular · boca_cuadros · bordes_broll · bordes_crudo_a_armado · broll_map · broll_reuso_founder · broll_vs_reglas · build · build_av · byn_tramo · cadencia_clip · caja_sobre_aroll · caja_sub_y · capa_vs_persona · card_comentario · card_comentario_grande · card_redonda · cards_detras · cards_escalonadas · cards_presentes · cartel_auto · cartel_caracteres · cartel_centro_hueco · cartel_chat · cartel_contraste · cartel_hook_una_altura · cartel_lado_aire · checklist_placa · cierre_pieza · coherencia · cola_actualizar · comparar_rvm_matanyone · congelar_hook · contador_placa · contraste_capa · contraste_zonas · cortes_al_compas · costo_edicion_tanda · costura_degrade · cuadro_intruso · delta_split · desenfoque_tramo · desenfoque_ventanas · diagnostico_rojo · dibujo_oido · dif_tramo · dudosos_a_cuadros · edicion_vs_referencia · editar · elegir_musica · energia_ventana · entregar · espacio_libre · estado_reno · estado_tanda · estilo_texto_referencia · estructura_referencia · etapa_pieza · eval_elegir_broll · extender_caja_cabeza · fin_de_toma · final_sinmusica · flecha_circulo · flecha_dorada · frase_por_plano · fuentes_estilo · fx_default · fx_pass · golden_comparar · hoja_broll · hook_mas_cuerpo · hook_mas_cuerpo_sufijo · hook_pip_founder · huecos_broll · iconos_aplicar · iconos_blancos · iconos_tachados · identificar_musica · inicio_de_toma · insert_cerca · insert_oido · insert_pantalla_completa · insert_recuadro · intentos_repetidos · interlineado_cartel · karaoke_vs_kbold · lamina_oido · leer_entregable · leer_frames · leyenda_legal · leyenda_legal_aplicar · liberar_disco · limpiar_comentarios · linea_de_tiempo · linea_tiempo_placa · lista_carteles · mapear_pieza · marco_pip · matte_matanyone · matte_pip · matte_remap · medir_altura_letra · medir_piso · medir_zoom · micro_plano · musica_cambiar · musica_referencias · musica_registro · musica_sin_aroll_ref · mv_cara · ocultar_sub_huerfano · onda_placa · orientacion_toma · overlay_alfa · overlay_ventana · pagina_auditoria_broll · palabras_timeline · parchar_job · parche_fv4_ventana · parche_integridad · parche_ventana · parche_vs_completo · pausa_sfx · pausas_audio · pegar_comentario · pegar_hook_solovoz · pelo_aroll · pieza_info · ping_gemini · placa_png · placas_color · planos_a_cuadros · post_fx · prefijo_sufijo · presencia_capas · preset_abajo_mayus · qa_caption_face · qa_clips_generados · qa_contraste_render · qa_cortes · qa_final_video · qa_orden_bloques · qa_subs_guion · quitar_tramo · reaplicar_tras_build · rearmar_hook_founder · rebobinar_overlay · recomponer_verdes · recortar_cabeza · recortar_tramos_vo · remap_compose · remap_cuadros · remap_tiempos · render_ugc · renombrar_comentarios · renombrar_tanda · rotulo_dia · ruido_ventana · sello_garantia · sfx_retoques · slideshow_sin_voz · snap_broll_cortes · sonido_broll · split_aroll · split_founder · sub_un_renglon · sub_vs_cabeza_pip · sub_vs_texto · subs · subs_vs_guion · subs_zona · suggest_broll · tamano_texto · test_cortes · texto_detras · texto_min_vs_sub · texto_pantalla · texto_vs_cara_final · tiempos_founder · tinnitus_en_clip · tipo_pieza · tipografia_referencia · tomas_founder · tono_planos · tono_seco · tramos_minipausa · transcribir · transcribir_vo · ugc_dinamico · ver_freeze · verdes_tras_build · verificar_render · vistos_pendientes · voz_escondida · voz_fv4_en_base · voz_recortada · zoom_tramos
 
 ### actividad_proyecto.py
 `scripts/estado/actividad_proyecto.py` · [ruta]
@@ -38,7 +38,7 @@
 `scripts/musica/analizar_musica.py`
 - uso: analizar_musica.py — la ficha de cada canción del pool: compás, secciones y ÁNIMO medido.…
 - flags: --rehacer
-- ⚠ (04-10 R69-ad6) `_edicion.json` `"mv": 870` no cambia el sub (queda y 0,721 = mv 470 del job, `edicion_vs_referencia` ROJO «subtítulo y 0,7…
+- ⚠ (28-10, OTRA, música) Sumar una pista a `MUSIC/monton/`: `preview_con_sonido.py` sólo acepta .mp4 (con WAV dice «no existe o no es .mp4»); …
 
 ### anclar_bloques.py
 `SK/edicion-aroll/scripts/anclar_bloques.py` · [ruta]
@@ -70,6 +70,11 @@
 - flags: tanda · pieza · --split V
 - ⚠ (21-10, COORDINADOR+HERRAMIENTA) Founder ACHICADO (0,88) con borde blureado/espejado alrededor: H36 ad1, ad7, H45 ad8 (`split.json` `"titul…
 
+### audio_agregado.py
+`scripts/verificar/audio_agregado.py`
+- uso: audio_agregado.py — ¿el entregable lleva audio que NO es la voz ni lo declarado (un tono,…
+- flags: --db-residuo --umbral-tono
+
 ### auditoria_broll.py
 `scripts/verificar/auditoria_broll.py`
 - uso: auditoria_broll.py — arma el SET DE AUDITORÍA de los b-roll de una o más tandas FOUNDER (…
@@ -98,12 +103,13 @@
 `scripts/verificar/bordes_broll.py` · [ruta]
 - uso: bordes_broll.py — GATE: ¿cada b-roll entra y sale EXACTO en su corte, sin que se cuele el a-roll (ni el b-roll) un cuadro? python scripts/verificar/b…
 - flags: --apertura --base --cuts --every --min-sep --salvo --video
-- ⚠ (12-10, COORDINADOR por H26 ad5) `bajar_aroll_titular.py` falla: falta `av_nosubs_prebroll.mp4` → copiar `av_nosubs.mp4` → `av_nosubs_prebr…
+- ⚠ (28-10, HERRAMIENTA) `bordes_broll` ROJO en split «con zoom» (H66 #71): casi todos los b-rolls del split salen AUSENTE → `split_aroll` mide…
 
 ### bordes_crudo_a_armado.py
 `scripts/estado/bordes_crudo_a_armado.py`
 - uso: bordes_crudo_a_armado.py — pasa tiempos del plan (CRUDO de cada clip) al ARMADO de la pie…
 - flags: argv[1..2] posicionales
+- ⚠ (28-10, EDITOR H68 ad5, split+eventual+insert) Cabeza muda del hook: la ficha/plan asumía que el motor sacaba 0,34 s y sacaba 0,10 s («El» …
 
 ### broll_map.py
 `SK/edicion-aroll/scripts/broll_map.py`
@@ -226,13 +232,8 @@
 ### cartel_contraste.py
 `scripts/verificar/cartel_contraste.py` · [ruta]
 - uso: cartel_contraste.py — GATE (22-10 noche, Leandro: «los textos iniciales o los hiciste demasiados chicos o con poco contraste con el fondo»): el CARTE…
-- flags: tanda · pieza · --minimo V · --json · --video V (mide OTRO mp4 contra el `final.mp4` de la pieza, p. ej. un entregable de FINAL CLAUDE; no exige que sea más nuevo) · --no-guardar (no escribe `edit/contraste_zonas.json`)
-- ⚠ (28-10) (28-10, COORDINADOR H66) `cartel_contraste` exige 4,5 a todo: blanco sobre caja verde #43A047 (3,3) sale ROJO y la salida «correcta…
-- ⚠ (22-10) Cartel inicial con poco contraste con el fondo (H36 ad1 4,2:1, H46 ad1 3,4:1) y ningún gate lo vio → gate NO declarable cartel_cont…
-- ✅ (28-10 tarde) texto EVENTUAL en rojo → «→ salida:» con NÚMEROS de la tabla de `contraste_zonas.py`: el estándar de su tercio (`--sombra nube`) · moverlo al tercio donde lee (el del sub primero) · letra blanca / dorada #C8941E · si nada lee: MUESTRA a Leandro. Nunca `--sombra-ganancia` > 1 ni caja (la salida vieja «subí `--sombra-ganancia`» terminó en 3,5 copiado = CAJA, ERRORES-EDICION #93).
-- ✅ (28-10 tarde) también mide los `"eventual": true` de la lista `cartel` (antes sólo 1 texto por pieza) · mide en el tramo QUIETO (sin la entrada/salida animada ni otro texto entrando) · header «tercio X · color».
-- ✅ (28-10 tarde) aviso (NO rojo) «~ SOMBRA DE MÁS (config) _edicion.json:<línea>» si un `*opts` trae `--sombra-ganancia` > 1, y «(medido)» si a 6-15 px de la letra queda < 25 % del fondo (la nube estándar deja ~50 %) → «→ sin la sombra de más: …». rc sólo por rojo.
-- ✅ (28-10) falso rojo H66 (dorado #C8941E + nube sobre pared clara = 1,4:1, era 4,8): en estilos SIN caja, si la letra no aclara el cuadro, se ubica por su COLOR (estilo + `--palabras-estilo`, el dominante) y se mide contra el anillo 1-6 px con WCAG por canal → fila «(letra: núcleo · anillo)». Con caja o letra que aclara: igual que antes. Test `test_cartel_contraste_real.py`.
+- flags: tanda · pieza · --minimo V · --json · --video V · --no-guardar
+- ⚠ (28-10, HERRAMIENTA merge) tests corridos en una WORKTREE (`.claude/worktrees/…`) dan «TODO PASA» sin haber medido lo real: `test_cartel_co…
 
 ### cartel_hook_una_altura.py
 `scripts/verificar/cartel_hook_una_altura.py` · [ruta]
@@ -294,10 +295,10 @@
 - ⚠ (22-10) Leandro: los carteles iniciales salen chicos o con poco contraste con el fondo → tamaño por `cartel_caracteres` (75 %); contraste c…
 
 ### contraste_zonas.py
-`scripts/verificar/contraste_zonas.py` · lo usa `cartel_contraste` (no hace falta llamarlo para el gate)
-- uso: contraste_zonas.py — CONTRASTE ESTÁNDAR del texto EVENTUAL por VIDEO y por TERCIO (28-10, Leandro: «estandarizar qué contraste es ideal en ese video»). `python scripts/verificar/contraste_zonas.py <proy> <adN>` → por tercio (superior 0-640 · medio · inferior 1280-1920, «SUB» = el del subtítulo) y color de la PALETA (blanco · dorado · rojo · verde): `C` (`--sombra nube`) / `C/D` (también `--sombra nube-suave`) / `NO (k)`. UNA medición por pieza → `edit/contraste_zonas.json` (se rehace sólo si cambia `av_nosubs.mp4`/`final.mp4`).
-- flags: tanda · pieza · --forzar (medir aunque el json esté al día) · --no-guardar (no escribe el json; pieza de otra sesión) · --json
-- EDITOR, antes de poner un eventual: tercio + color de la tabla con `--sombra nube` (sin probar a ciegas). `NO` = ese color no va en ese tercio → otro tercio (el del sub primero) o letra blanca/dorada. ⛔ JAMÁS `--sombra-ganancia` > 1 (la nube se ve CAJA, ERRORES-EDICION #93) ni caja. Rojo #E53935 casi nunca llega (máx. 4,97:1 sobre negro puro).
+`scripts/verificar/contraste_zonas.py`
+- uso: contraste_zonas.py — CONTRASTE ESTÁNDAR del texto eventual por VIDEO y por TERCIO (28-10,…
+- flags: tanda · pieza · --forzar · --no-guardar · --json
+- ⚠ (28-10, HERRAMIENTA) eventual con `--sombra-ganancia 3.5` (H66 ad3, copiado a H67/H68) = nube CAJA y ningún gate lo vio; la salida de `cart…
 
 ### cortes_al_compas.py
 `scripts/musica/cortes_al_compas.py` · [ruta]
@@ -345,6 +346,13 @@
 `scripts/verificar/diagnostico_rojo.py` · [ruta]
 - uso: diagnostico_rojo.py — el ÚLTIMO rojo de una pieza + las filas de IMPREVISTOS.md que lo explican, sin tokens. python scripts/verificar/diagnostico_roj…
 - flags: --paso
+- ⚠ (28-10, EDITOR H68 ad5) `qa_contraste_render` ROJO «piden más sombra … silueta_fuerza SIN MEDIR» frenaba qa_subs con 3 instantes ≥ 9,2:1 y …
+
+### dibujo_oido.py
+`scripts/componer/dibujo_oido.py`
+- uso: dibujo_oido.py — DIBUJO de una OREJA ENTERA en trazo BLANCO con un ZIGZAG ROJO (el zumbid…
+- flags: --out V · --lado V · --dur V · --fps V · --escala-pantalla V · --sin-pop · --tira V · --cuadros V · --forzar
+- ⚠ (28-10, HERRAMIENTA Opus H68 visuales) 1) pop con sobrepaso (escala > 1) sobre una placa OPACA reventaba el cuadro 2) un error de ffmpeg ap…
 
 ### dif_tramo.py
 `scripts/verificar/dif_tramo.py`
@@ -398,7 +406,7 @@
 `scripts/estado/estado_reno.py`
 - uso: estado_reno.py — «¿estado de ediciones?» en UN comando, leído del DISCO (sin tokens de lectura a mano). python scripts/estado/estado_reno.py R68 tabl…
 - flags: --help --json --produccion
-- ⚠ (15-10, COORDINADOR) `estado_reno.py FOUNDER/FOUNDER-H35` marca «editando» piezas YA entregadas (ad3/5/6/7/9 en `FINAL CLAUDE/FOUNDER-H35/F…
+- ⚠ (28-10, COORDINADOR) Le dije a Leandro «H68 ad6 ✅» y era PARCIAL (qa_subs rojo por un sub oculto) → el estado que se le da a Leandro sale S…
 
 ### estado_tanda.py
 `scripts/watcher/estado_tanda.py` · [ruta]
@@ -477,7 +485,7 @@
 `SK/edicion-aroll/scripts/fx_pass.py` · [ruta]
 - uso: FX PASS estándar del estudio — la última capa de todo creativo a-roll. Aplica, en una sola pasada de ffmpeg y sobre el render ya subtitulado: 1. aper…
 - flags: src · out · --cuts V… · --cuts-from-timeline V · --every V · --salvo V… · --min-sep V · --saltos-luz · --no-audio · --solo-apertura · --sfx-vol V · --crf V · --zoom V · --zoom-frames V · --apertura {agresiva,estandar,off,whip,zoom_in_borroso} · --zoom-in V · --zoom-in-frames V · --sin-whoosh · --leak-speed V · --apertura-sfx V · --apertura-ataque V · --luz-ms [T=MS…]
-- ⚠ (20-10, HERRAMIENTA) «Nunca luz» al código: una pieza ya editada re-renderizada por una corrección habría cambiado (default `fx` nuevo, `sa…
+- ⚠ (28-10, HERRAMIENTA merge) `test_apertura_fx.py` cae con UnicodeEncodeError (cp1252, «≈») y con `PYTHONIOENCODING=utf-8` da 1 FALLA «fx_pas…
 
 ### golden_comparar.py
 `scripts/verificar/golden_comparar.py`
@@ -500,7 +508,7 @@
 `scripts/componer/hook_mas_cuerpo_sufijo.py`
 - uso: hook_mas_cuerpo_sufijo.py -- hook_mas_cuerpo.py CONSERVANDO el SUFIJO del cuerpo (la endc…
 - flags: --cuerpo --sin-whoosh
-- ⚠ (28-10, EDITOR completos H67-R1) `hook_mas_cuerpo` arma el completo SIN la endcard del cuerpo (44,49 s; sólo 0,21 s de ella = destello al f…
+- ⚠ (12-10, COORDINADOR, R75) `identificar_musica.py --completo` y `elegir_broll.py --help` llamados a mano revientan `UnicodeEncodeError cp125…
 
 ### hook_pip_founder.py
 `scripts/componer/hook_pip_founder.py`
@@ -586,6 +594,12 @@
 - flags: (sin flags detectables)
 - ⚠ (21-10, EDITOR) H36 ad10 rojo `broll_reuso_founder` por un pitido (3D_ear_with_blood_flow) ya usado en otro FOUNDER; k-bold+karaoke heredad…
 
+### lamina_oido.py
+`scripts/componer/lamina_oido.py`
+- uso: lamina_oido.py — LÁMINA ANATÓMICA del oído (póster de consultorio) con ondas ROJAS que sa…
+- flags: --out V · --lado V · --variantes V… · --dur V · --fps V · --sin-pop · --tira V · --cuadros V · --forzar
+- ⚠ (28-10, HERRAMIENTA Opus H68 visuales) 1) pop con sobrepaso (escala > 1) sobre una placa OPACA reventaba el cuadro 2) un error de ffmpeg ap…
+
 ### leer_entregable.py
 `scripts/verificar/leer_entregable.py`
 - uso: LECTURA DE COHERENCIA (reglas/FOUNDER-GRABACION-REAL.md §6): transcribe el ENTREGABLE con…
@@ -626,6 +640,12 @@
 `scripts/verificar/linea_de_tiempo.py`
 - uso: LINEA DE TIEMPO de una referencia: en que PALABRA / frase / parte del guion entra y sale …
 - flags: carpeta · --ref V · --json V · --transcript V · --out V
+
+### linea_tiempo_placa.py
+`scripts/componer/linea_tiempo_placa.py`
+- uso: linea_tiempo_placa.py — LÍNEA DE TIEMPO animada con código, partida en PLANOS (mitad de A…
+- flags: --out-dir V · --nombre V · --cortes V… · --dur V · --hitos HITOS [HITOS…] · --etiquetas ETIQUETAS [ETIQUETAS…] · --encuadres ENCUADRES [ENCUADRES…] · --cola V · --espera V · --zona ZONA ZONA · --ventana VENTANA VENTANA · --cerrado-ancho V · --medio V · --travelling V · --sin-latido · --alto-l V · -…
+- ⚠ (28-10, HERRAMIENTA Opus H68 visuales) Red Hat Display 800 «no está» (no hay ExtraBold.ttf) → ✅
 
 ### lista_carteles.py
 `scripts/verificar/lista_carteles.py`
@@ -737,6 +757,12 @@
 - flags: overlay · --video V · --out-video V · --t0 V · --hasta V · --x V · --y V · --mantener · --crf V · --forzar
 - ⚠ (28-10, HERRAMIENTA H67 cuerpo ad1 V1) card de captura con esquinas redondeadas: `insert_recuadro.py` hace `.convert("RGB")` y las esquinas…
 
+### overlay_ventana.py
+`scripts/verificar/overlay_ventana.py`
+- uso: overlay_ventana.py - ¿el overlay pegado con overlay_alfa.py está EXACTAMENTE en su ventan…
+- flags: con · sin · --caja V · --t0 V · --hasta V · --umbral V · --margen V
+- ⚠ (28-10, EDITOR H68-DD ad1 F4) Sello pegado con `overlay_alfa.py --t0 42.8667 --hasta 44.5667` (tiempos del armado redondeados a 4 decimales…
+
 ### pagina_auditoria_broll.py
 `scripts/verificar/pagina_auditoria_broll.py`
 - uso: pagina_auditoria_broll.py — arma la PÁGINA de feedback (Artifact con base de datos) desde…
@@ -839,7 +865,7 @@
 `scripts/componer/post_fx.py` · [ruta]
 - uso: post_fx.py — los pasos que se hacían A MANO después de `fx` (insert_recuadro, insert_oido, tono de tinnitus) pasan a ser una DECLARACIÓN en `_edicion…
 - flags: tanda · pieza · --fase V · --plan · --aplicar · --agregar PASO · --quitar V · --limpiar · --out V · --imagen V · --desde V · --hasta V · --ancho-pct V · --y V · --fade V · --in IN_ · --con-borde · --t0 V · --t1 V · --db V · --set clave=valor
-- ⚠ (24-10, § G) Los pasos post-fx (recuadros, oído, tono) se corrían a mano y un `--desde subs\ → ✅ se declaran con `post_fx.py --agregar`; `e…
+- ⚠ (28-10, HERRAMIENTA) `cuadro_intruso` ROJO justo antes de un cartel o eventual: 2-3 cuadros sin sub ni texto (H66, cuadros 776-777) → `post…
 
 ### prefijo_sufijo.py
 `scripts/componer/prefijo_sufijo.py`
@@ -919,6 +945,12 @@
 - flags: adh · --salida V · --entregar
 - ⚠ ⛔ La fila de arriba («NO poner `-shortest`») no es pareja entre piezas — al armar `rearmar_hook_founder.py` (27-09) se midió que lejo1 y le…
 
+### rebobinar_overlay.py
+`scripts/componer/rebobinar_overlay.py`
+- uso: rebobinar_overlay.py — overlay «REBOBINAR» con alfa (ProRes 4444): ⏪ blanco + barra dorad…
+- flags: --out V · --dur V · --cola V · --x V · --y V · --ancho-icono V · --barra-fin V · --p-desde V · --p-hasta V · --lineas V · --alfa-lineas V · --sub-banda SUB_BANDA SUB_BANDA · --semilla V · --fps V · --sobre V · --sobre-vel V · --tira V · --cuadros V · --forzar
+- ⚠ (28-10, HERRAMIENTA Opus H68 visuales) 1) un «Sí» de `leer_frames` a «¿parece un animal?» sin el porqué (era la cóclea = «caracol») 2) este…
+
 ### recomponer_verdes.py
 `scripts/componer/recomponer_verdes.py` · [ruta]
 - uso: recomponer_verdes.py — tras un (re)build, vuelve a componer SOLO las PANTALLAS VERDES (Gonza recortado con MatAnyone sobre un fondo de b-roll: `edit/…
@@ -983,9 +1015,9 @@
 
 ### sello_garantia.py
 `scripts/componer/sello_garantia.py`
-- uso: sello_garantia.py — SELLO redondo «60 DÍAS / GARANTÍA» con alfa (ProRes 4444 bt709, 2,4 s): disco #1A1A1A, festón dorado que gira, «60» dorado, cinta negra con bordes dorados; pop 5 cuadros con giro −6°→0°, brillo en el oro. Mide la «l» en el .mov decodificado y deja un sidecar `.json` con `x_pegar`/`y_pegar` y el comando de `overlay_alfa` (después de fx; sale seco con `--hasta`)
-- flags: --out V · --numero V · --linea1 V · --linea2 V · --dur V · --fps V · --radio V · --alto-l V · --min-numero V · --fuente V · --peso V · --track V · --festones V · --vel-feston V · --pop-cuadros V · --giro V · --brillo-t V · --brillo-dur V · --brillo-fuerza V · --sin-brillo · --sin-estrellas · --sin-sombra · --cuello V · --aire-cuello V · --tira V · --cuadros V · --sobre V · --sobre-t0 V · --ts V · --forzar
-- ⚠ (28-10, HERRAMIENTA H68 cuerpo V2) `--cuello` = el MÁXIMO que mide `capa_vs_persona` en la ventana, no el de `_mv_cara` (10 px más arriba: con 1190 el pico del pop quedó a 28 px, ROJO). El lienzo sale ≈668×530 por la cinta: pegar con `--x` = (1080 − ancho)/2.
+- uso: sello_garantia.py — SELLO DE GARANTÍA animado («60 / DÍAS / GARANTÍA») como overlay ProRe…
+- flags: --out V · --numero V · --linea1 V · --linea2 V · --dur V · --fps V · --radio V · --alto-l V · --min-numero V · --fuente V · --peso V · --track V · --festones V · --vel-feston V · --pop-cuadros V · --giro V · --brillo-t V · --brillo-dur V · --brillo-fuerza V · --sin-brillo · --sin-estrellas · --sin-…
+- ⚠ (28-10, HERRAMIENTA Opus H68) re-etiquetar con `-c copy -bsf:v prores_metadata=…` (fila 2597) arregla el CUADRO y el STREAM sigue «unknown»…
 
 ### sfx_retoques.py
 `scripts/componer/sfx_retoques.py`
@@ -1015,7 +1047,7 @@
 `scripts/componer/split_aroll.py` · [ruta]
 - uso: split_aroll.py — b-roll en PANTALLA DIVIDIDA (a-roll arriba, b-roll abajo) o a PANTALLA COMPLETA, más PLACAS, sobre el `av_nosubs.mp4` de un a-roll G…
 - flags: argv[1..1] posicionales · --job --salida --ventana
-- ⚠ (12-10, COORDINADOR por H26 ad5) `bajar_aroll_titular.py` falla: falta `av_nosubs_prebroll.mp4` → copiar `av_nosubs.mp4` → `av_nosubs_prebr…
+- ⚠ (28-10, HERRAMIENTA) `bordes_broll` ROJO en split «con zoom» (H66 #71): casi todos los b-rolls del split salen AUSENTE → `split_aroll` mide…
 
 ### split_founder.py
 `scripts/componer/split_founder.py` · [ruta]
@@ -1039,7 +1071,7 @@
 `scripts/verificar/sub_vs_texto.py` · [ruta]
 - uso: sub_vs_texto.py — GATE del cierre, NO declarable (Leandro 15-10, H35, 2.ª vez: «cuando aparecen los textos, no deben haber los subtítulos»): CERO cua…
 - flags: --contraste --entrada-cuadros
-- ⚠ (18-10) Leandro: «el cartel sí se pone a la vez que los subtítulos» (hooks H40 con la pregunta/titular y el sub oculto) → cartel con fondo …
+- ⚠ (28-10, HERRAMIENTA) `cuadro_intruso` ROJO justo antes de un cartel o eventual: 2-3 cuadros sin sub ni texto (H66, cuadros 776-777) → `post…
 
 ### subs.py
 `SK/edicion-aroll/subs.py` · [ruta]
@@ -1463,6 +1495,10 @@ V19d (11-10): DURACIÓN POR LUZ — `fx_pass.py --luz-ms T=MS …` (150-900 ms; 
 - `python scripts/componer/captura_resaltada.py --png <captura.png> --dur S --out fondo.mp4 --resaltar "x,y,w,h@t0-t1" [--resaltar …] [--caja-json f.json] [--margen-arriba 140] [--y-off N] [--alfa 0.8] [--zoom 0.06] [--geom-json g.json]` → fondo 1080x1920 30 fps sin audio: captura SIN deformar a todo el ancho, centrada (+margen/2 abajo para el titular), resto con el color de borde de la captura; marcador #FFE14D en MULTIPLY (el texto queda encima), barrido izq→der 0,35 s. Cajas en px de la PNG ORIGINAL (la tabla de `_DECISIONES.md` H25 trae «caja en 1080 dentro de la captura» → multiplicar por ancho_png/1080). Imprime escala, offset y cada caja en 1080x1920 (para `mv_zonas`/pip/sub). CPU (libx264); 4 s ≈ 2 s.
 - `python scripts/componer/sticker_pregunta_ig.py --texto "…" --ancho 900 --out sticker.png [--cabecera Preguntas] [--fs N]` → PNG RGBA (ancho+80): caja blanca redondeada, sombra, franja degradé violeta→rosa→naranja con rótulo, pregunta en negro Montserrat Bold (wrap; la caja crece en alto). Overlay: `overlay=x:y:enable='between(t,a,b)'`. Verificar con `leer_frames.py --local` sobre la PNG pegada a un fondo gris (la transparencia se lee mal).
 
+### calendario_placa.py  (28-10, HERRAMIENTA H69 cuerpo ad1; fuera del índice generado hasta que `TOOLING.md` lo nombre)
+- `python scripts/componer/calendario_placa.py --todas --out-dir <proy>/adN/broll --nombre <id> [--etapas 7,14,30,90] [--cuadros DIR] [--registrar <PROY> adN]` → `<id>-e1..eN.mov` (ProRes 4444 con alfa, bt709, 2 s, 30 fps: placa blanca + grilla 10×9 crema; los días de la etapa se pintan DORADO #C8941E en ≤ 0,8 s con las anteriores ya doradas; número #1A1A1A, WCAG 6,4 sobre dorado) + `<id>-eN-split.mp4` (1080×1920 sin alfa, placa en y 500-1260 = plano de ARRIBA de `split_aroll`, `orden: clip_arriba`, sin `franja_y`) + sidecar `.json` por clip (WCAG medido, dorados contados, cómo pegar). Un clip: `--out X.mov|X.mp4 --etapa N` o `--rango A-B`. Tamaño: `--ancho` (placa, default 600) · `--cols` (15 = 6 filas, apaisado) · `--sin-cabecera`. Nunca pisa (`--forzar`). Sale 1 si un control falla. ~3 s por clip, CPU.
+- Pegar: `overlay_alfa.py <x>.mov --video … --t0 … --hasta … --x <x_centrado> --y <borde buscado − arriba_visible>` (los dos números en el sidecar, clave `pegar`). Contar dorados = sidecar (`dorados_*`), NO Gemma (IMPREVISTOS 28-10).
+
 ## Motor R74 (12-10, `_backup-motor/2026-10-12-motor-r74/`)
 - `python scripts/componer/recortar_cabeza.py <T> <p> "<clip>" --ss S [--cola S] [--dry]` → `<clip>-rc.mp4` + respaldo `<T>/_backup-<p>-crudos/` + original a `<p>/_orig/` + job apuntado + transcript borrado; luego `editar.py <T> <p> --solo transcribir` y `--desde build`. Nunca pisa.
 - `python editar.py <T> <p> --guardar-mv` copia las `mv_zonas` del job a `_edicion.json[<p>].mv_zonas`; `editar.py` las re-aplica tras cada build y en subs. `"bloques_omitidos": [5]` en la entrada de la pieza = bloque que no lleva (lo respeta `qa_orden_bloques`); `_cierre_orden`/`_cierre_clips` aceptados saltean ese paso en `qa_build`/`qa_clips`.
@@ -1510,3 +1546,23 @@ V19d (11-10): DURACIÓN POR LUZ — `fx_pass.py --luz-ms T=MS …` (150-900 ms; 
 - ⛔ ffmpeg: tras `scale eval=frame` NUNCA `crop … x='(in_w-1080)/2'` (in_w queda en el valor de la configuración → ancla en la ESQUINA SUPERIOR IZQUIERDA), y el `n` de scale va 1 cuadro adelantado al de crop (en scale usar `max(n-1,0)`). Test `scripts/verificar/test_zoom_kf.py`.
 - `texto_pantalla.py` + `--sombra nube` + `--entrada sube|baja|derecha|izquierda` (25-10): mueve el PNG ENTERO (letra+nube, sin recorte) 160 px, ease-out, `--entrada-ms` (default 250). `--entrada-opacidad` (opt-in, sólo orden explícita de Leandro; el estándar T4 es «sin fundido") suma alfa 0→1 en la entrada. Antes la nube descartaba la entrada en silencio («queda seco»): ahora anima o sale ROJO.
 - ⭐ **NUBE y POP de la REFERENCIA (25-10, Leandro; análisis `Downloads/ANALISIS-SOMBREADO-NUBE-2026-10-25.md`; copia previa `_backup-motor/2026-10-25-nube-ref/`).** NUBE = 1 halo negro: máscara de la letra DILATADA (disco euclídeo 0,15·fs) → corrida +0,047·fs x / +0,046·fs y (abajo-derecha) → gauss σ 0,105·fs → ×0,74, + capa angosta (0,027 · σ 0,04 · ×0,45) con `1-(1-a)(1-b)`; lienzo 0,65·fs. Sustituye las 4 capas viejas de `texto_pantalla._nube` (`NUBE_REF`/`NUBE_DX`/`NUBE_DY`/`NUBE_MARGEN_FS`); `--sombra nube-suave` sigue = ×0,72. En el SUB (ASS, `subs.py`, `shadow_style: "nube"`; el estándar sigue siendo `silueta`): 2 capas negras bord 0,145 H · blur 0,105 H · alfa .72 y bord 0,030 H · blur 0,040 H · alfa .42, texto sin contorno, capas de sombra corridas con `\pos` (`SH_DX/SH_DY` = 0,047/0,046 H, `_shp()`), H = alto d..g de la letra en pantalla (`bbox("dg")·ratio_fuente·fs`). POP = la palabra ENTERA (letra + sombra, mismas tags) al 94 % un cuadro y al siguiente 100 %, centrada, sin fundido ni rebote, salida seca: sub ASS `\fscx94\fscy94\t(32,33,…100)` + `\move` que compensa el ancla `\an2` (aplica a TODO `sub_entrada: pop`; el `ms` ya no cuenta); cartel/eventual `texto_pantalla.py --estilo sombra --sombra nube --entrada pop` (2 cuadros a 30 fps). El `pop` de `--estilo renglon` (muestra H35) NO se tocó. Medir: `python scripts/analisis/medir_nube_ref.py [--json]` (texto_pantalla contra el mapa alfa de la ref, píxel a píxel con el glifo de la ref + perfil Poppins) · `python scripts/analisis/calibrar_nube_ass.py "dil,blur,alfa;dil,blur,alfa"` (ASS/libass, fracciones de H) · `python scripts/analisis/muestra_nube_ref.py` (→ `Downloads/MUESTRAS-RECURSOS/MUESTRA-NUBE-REF.mp4`). Resultados: `analisis/sombreado-nube-2026-10-25/medicion_nube_*.json`.
+
+## Visuales con código H68 (28-10, HERRAMIENTA Opus MAX a7a6) — todo desde `C:\Users\user\Downloads\EdicionClaude`
+- ⛔ Un visual con código lo hace un agente Opus directo (`herramienta-max`, `model: "opus"`), nunca dentro de un Workflow. Registro de lo pegado: `FOUNDER/<tanda>/_VISUALES-<H>.json` (estado `ok` = listo para pegar).
+- **`linea_tiempo_placa.py`** (b-roll del cuerpo): `python scripts/componer/linea_tiempo_placa.py --out-dir <proy>/adN/broll --nombre <id> --dur <s> --cortes … --hitos … --etiquetas … --encuadres general cerrado:i travelling:i-j medio:i … --alto-l 47 [--tira x.jpg --cuadros dir] --forzar`. Tiempos relativos al inicio del tramo; sale un mp4 por plano y el k se pega en inicio + corte k-1. Plano > 2,24 s = error (`--tolerancia` hasta 2,6); etiquetas que no entran en una fila en el general = frena. Verificar con `medir_altura_letra --tinta clara` + `tamano_texto.py`. Re-render exacto de H68: `python scripts/componer/linea_tiempo_placa.py --out-dir "C:/Users/user/Downloads/FOUNDER/FOUNDER-CUERPO-H68-DD/ad1/broll" --nombre h68-cuerpo-linea-tiempo --cortes 1.0667 2.3 3.3 5.1667 5.9667 7.3333 --dur 9.1333 --hitos 0.556 3.376 5.316 --etiquetas "2 SEMANAS" "1 MES" "3 MESES" --encuadres general cerrado:1 travelling:1-2 medio:2 medio:3 general cerrado:3 --alto-l 47 --forzar`.
+- **`rebobinar_overlay.py`**: `--out <proy>/adN/broll/<id>.mov --dur <largo del b-roll> --forzar [--sobre <b-roll> --sobre-vel 2 --tira --cuadros]` → 1080×1920 con alfa, largo = `--dur` + 0,30 s de cola; la banda y 900-1600 queda vacía (sub). Se pega DESPUÉS de fx: `overlay_alfa.py … --x 0 --y 0`; todo `--desde`/`--hasta fx` posterior lo borra → re-pegar.
+- **`lamina_oido.py`** (`.venv-voz/Scripts/python.exe`): `--out … --variantes 360 320 --forzar` (1,8 s; lado 400 + variantes). Pegar: `overlay_alfa … --t0 <«zumbido»> --hasta <pausa> --x 40 --y <1400 − lado>`; si no entra, la de 360, después la de 320; se registra la que se pegó. ⛔ Nada de anatomía chica: a 320-400 px se lee como un insecto.
+- **`dibujo_oido.py`** (`.venv-voz`): `--out … --forzar [--dur 2.2 --escala-pantalla 0.45 --tira --cuadros]` (`--escala-pantalla` = `--ancho-pct`/100). Pegar: `insert_recuadro.py <mov> --video <in> --out-video <out> --desde <a> --hasta <b> --ancho-pct 45 --pegado abajo` (respeta el alfa). `hasta − desde` ≤ 2,2 s o el clip se repite y el pop sale doble. El rojo sale apenas desaturado: no afinar el trazo.
+- **Color de los `.mov` ProRes**: si ffprobe dice color «unknown», etiquetar bt709 (`setparams` / `prores_metadata`) o el dorado/rojo se corre unos niveles sobre piezas bt709 (IMPREVISTOS 28-10). `flecha_dorada.py` y `contador_placa.py` todavía no etiquetan → pendiente HERRAMIENTA.
+- **`scripts/verificar/audio_agregado.py`** (Sonnet editor F3, ⏳ sin auditar por Opus, NO está en el cierre): `python scripts/verificar/audio_agregado.py <TANDA> <pieza> [--umbral-tono 15] [--db-residuo -30]` → rc 1 si el entregable lleva audio que no es la voz ni lo declarado en `edit/_sonido_broll.json` (tono de tinnitus, pitido, audio de un b-roll). Base: `edit/_sonido_broll_base.mp4`; voz sola: `edit/spine.wav`. Sirve para confirmar «cuerpo SIN tono» antes de entregar un CUERPO FOUNDER.
+- **`scripts/verificar/overlay_ventana.py`** (Sonnet editor H68-DD ad1 F4, ⏳ sin auditar por Opus, NO está en el cierre): `python scripts/verificar/overlay_ventana.py <video_CON_overlay> <video_SIN_overlay> --caja X,Y,W,H --t0 T0 --hasta T1 [--umbral 40] [--margen 0.5]` → rc 0 si el overlay de `overlay_alfa.py` (flecha, sello, card) está en TODOS los cuadros round(T0·fps)…round(T1·fps)−1 y en ninguno fuera. `--caja` = x,y de overlay_alfa + ancho/alto del lienzo (sello 668×530 en 206,1213; flecha 1080×1920 en 0,0 o su `region_con_nube` 264×382 en 408,1469). `<video_SIN>` = el que no lo tiene (con flecha + sello: pasá el que sólo tiene la flecha para medir el sello). ⛔ Pegar con `--t0/--hasta` UN POCO MENOS que k/fps (42,8666 / 44,5666), no redondeados hacia arriba (42,8667 corre el overlay un cuadro y lo deja en el 1.er cuadro del corte siguiente).
+
+## CONTROL DE GASTO: candados · medidor en vivo · chat inactivo · corte alineado · relevo NON-STOP (28-10, HERRAMIENTA; copia previa `_backup-motor/2026-10-28-control-gasto/`)
+- **Candados** (`.claude/hooks/candados.py`, PreToolUse `Agent|Workflow|SendMessage`): niega Workflow con `model: 'opus'`/`agentType: 'herramienta-max'` (adentro corre en Sonnet), SendMessage a un agente de WORKFLOW, workflows de revisión/refutación/verificación con NON-STOP prendido, y Agent/Workflow/SendMessage desde un chat RELEVADO. Probar un script: `python .claude/hooks/candados.py --probar <archivo.js>`. Rechazos: `~/.claude/control_contexto/candados.jsonl`. Apagar: `CANDADOS_OFF=1` o sacar la entrada de `settings.json`.
+- **NON-STOP** (bandera): `python scripts/sistema/nonstop.py on [--horas 14] [--relevo off|probar|on]` (relevo `off` por defecto) · `off` · `estado`. Vive en `~/.claude/control_contexto/nonstop.json` (vence sola; lee también el viejo `analisis/_tiempos/nonstop.on`).
+- **Medidor en vivo** (`scripts/comun/medidor_uso.py`; unidad EQ_MODELO; 1 % del plan ≈ 14 M ESTIMADO en `analisis/_costos/vara-procesos.json` → `plan_1pct_eq`): statusLine `.claude/hooks/medidor_status.py` (hoy · este chat · proceso contra su vara; 0 tokens) y 1 línea de aviso desde `control_contexto.py` sólo al cruzar un umbral (proceso a 2× su vara; día al 8 % y al 12 %). A mano: `python scripts/comun/medidor_uso.py [--sesion <sid>] [--json]`. Apagar: `MEDIDOR_OFF=1` o sacar `statusLine` de `settings.json`.
+- **Vara por proceso:** `python scripts/analisis/vara_actualizar.py` (muestra) · `--escribir` · `--sumar-base H69` (renovada sana a la base). Lo de `_fijo` no se toca (25 min del hook).
+- **Chat inactivo** (`.claude/hooks/chat_inactivo.py`, UserPromptSubmit): > 90 min sin actividad (último paso del modelo o de un subagente, NO el mtime) → checkpoint + pestaña nueva con el prompt precargado (`vscode://anthropic.claude-code/open?prompt=…`, `os.startfile`, sin consola) + bloquea. Escribir igual: empezar el mensaje con `#seguir`. Apagar: `CHAT_INACTIVO_OFF=1` (o `CHAT_INACTIVO_MIN=<min>`) o sacar la entrada.
+- **Corte alineado con la compactación** (`control_contexto.py`): ventana = `autoCompactWindow` del modelo en los settings (si no, la global); aviso = ventana−65 k, corte = ventana−45 k (hoy 175/195 k). Ver: `python .claude/hooks/control_contexto.py --estado <sid>` (umbrales, agentes en curso, 2.º plano, punto seguro). Log de compactaciones: `~/.claude/control_contexto/compactaciones.jsonl`.
+- **Relevo NON-STOP** (`scripts/sistema/relevo_chat.py`; APAGADO por defecto): con `nonstop.py on --relevo probar|on`, al corte y en PUNTO SEGURO (sin agentes vivos, workflows ni `editar.py`/render/`--aplicar` en 2.º plano) → checkpoint + «▶ continúa en sesión <id>, chat <N>» en la cola + `claude -p … --output-format json --session-id <uuid> -n "<H> · chat <N>"` sin ventana. Tope 6 por noche. `--probar <sid>` (qué lanzaría) · `--lanzar <sid>` (REAL: piloto con Leandro mirando) · `--log`. Log: `~/.claude/control_contexto/relevos.jsonl`.
+- Tests: `python scripts/verificar/test_control_gasto.py` (todo en tmp; no lanza ni abre nada).
