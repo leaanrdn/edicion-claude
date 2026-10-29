@@ -41200,3 +41200,88 @@
 {"ts": "2026-10-29 02:26:33", "commit_pct": 79.9, "ram_pct": 66.7, "cpu_pct": 11.6, "gpu_mem_mb": 930, "gpu_util": 30, "disco_libre_gb": 42.3}
 {"ts": "2026-10-29 02:26:34", "commit_pct": 79.8, "ram_pct": 67.3, "cpu_pct": 18.3, "gpu_mem_mb": 928, "gpu_util": 30, "disco_libre_gb": 42.2, "top": [["brave.exe", 21612, 0.73], ["brave.exe", 23128, 0.62], ["brave.exe", 4752, 0.49], ["Code.exe", 29004, 0.48], ["brave.exe", 20808, 0.36]]}
 {"ts": "2026-10-29 02:26:35", "commit_pct": 79.9, "ram_pct": 68.1, "cpu_pct": 22.1, "gpu_mem_mb": 918, "gpu_util": 29, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:26:36", "commit_pct": 79.9, "ram_pct": 68.1, "cpu_pct": 17.2, "gpu_mem_mb": 919, "gpu_util": 30, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:26:37", "commit_pct": 79.8, "ram_pct": 68.1, "cpu_pct": 7.0, "gpu_mem_mb": 920, "gpu_util": 30, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:26:38", "commit_pct": 79.8, "ram_pct": 68.0, "cpu_pct": 5.2, "gpu_mem_mb": 918, "gpu_util": 30, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:26:39", "commit_pct": 79.9, "ram_pct": 68.0, "cpu_pct": 4.6, "gpu_mem_mb": 918, "gpu_util": 29, "disco_libre_gb": 42.1, "top": [["brave.exe", 21612, 0.73], ["brave.exe", 23128, 0.66], ["brave.exe", 4752, 0.49], ["Code.exe", 29004, 0.48], ["brave.exe", 20808, 0.36]]}
+{"ts": "2026-10-29 02:26:40", "commit_pct": 79.8, "ram_pct": 67.9, "cpu_pct": 9.6, "gpu_mem_mb": 918, "gpu_util": 30, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:26:41", "commit_pct": 79.8, "ram_pct": 67.9, "cpu_pct": 7.6, "gpu_mem_mb": 918, "gpu_util": 31, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:26:42", "commit_pct": 79.8, "ram_pct": 67.7, "cpu_pct": 8.8, "gpu_mem_mb": 927, "gpu_util": 29, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:26:43", "commit_pct": 79.7, "ram_pct": 67.7, "cpu_pct": 8.8, "gpu_mem_mb": 918, "gpu_util": 55, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:26:44", "commit_pct": 79.7, "ram_pct": 67.6, "cpu_pct": 5.5, "gpu_mem_mb": 917, "gpu_util": 29, "disco_libre_gb": 42.1, "top": [["brave.exe", 21612, 0.73], ["brave.exe", 23128, 0.65], ["brave.exe", 4752, 0.49], ["Code.exe", 29004, 0.48], ["brave.exe", 20808, 0.36]]}
+{"ts": "2026-10-29 02:26:45", "commit_pct": 79.7, "ram_pct": 67.6, "cpu_pct": 9.0, "gpu_mem_mb": 913, "gpu_util": 61, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:26:46", "commit_pct": 80.1, "ram_pct": 68.2, "cpu_pct": 23.1, "gpu_mem_mb": 933, "gpu_util": 33, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:26:47", "commit_pct": 80.1, "ram_pct": 68.1, "cpu_pct": 10.9, "gpu_mem_mb": 924, "gpu_util": 59, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:26:48", "commit_pct": 80.0, "ram_pct": 67.9, "cpu_pct": 7.6, "gpu_mem_mb": 921, "gpu_util": 29, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:26:49", "commit_pct": 79.9, "ram_pct": 67.7, "cpu_pct": 5.2, "gpu_mem_mb": 921, "gpu_util": 29, "disco_libre_gb": 42.1, "top": [["brave.exe", 21612, 0.73], ["brave.exe", 23128, 0.66], ["Code.exe", 29004, 0.52], ["brave.exe", 4752, 0.49], ["brave.exe", 20808, 0.38]]}
+{"ts": "2026-10-29 02:26:50", "commit_pct": 79.9, "ram_pct": 67.6, "cpu_pct": 5.7, "gpu_mem_mb": 921, "gpu_util": 56, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:26:51", "commit_pct": 79.9, "ram_pct": 67.5, "cpu_pct": 6.5, "gpu_mem_mb": 921, "gpu_util": 30, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:26:52", "commit_pct": 79.8, "ram_pct": 67.4, "cpu_pct": 4.9, "gpu_mem_mb": 921, "gpu_util": 60, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:26:53", "commit_pct": 79.7, "ram_pct": 67.3, "cpu_pct": 5.1, "gpu_mem_mb": 921, "gpu_util": 30, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:26:54", "commit_pct": 79.6, "ram_pct": 67.1, "cpu_pct": 7.1, "gpu_mem_mb": 921, "gpu_util": 30, "disco_libre_gb": 42.1, "top": [["brave.exe", 21612, 0.73], ["brave.exe", 23128, 0.64], ["Code.exe", 29004, 0.52], ["brave.exe", 4752, 0.49], ["brave.exe", 20808, 0.38]]}
+{"ts": "2026-10-29 02:26:55", "commit_pct": 79.6, "ram_pct": 67.1, "cpu_pct": 8.1, "gpu_mem_mb": 921, "gpu_util": 58, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:26:56", "commit_pct": 79.6, "ram_pct": 67.1, "cpu_pct": 6.8, "gpu_mem_mb": 921, "gpu_util": 58, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:26:57", "commit_pct": 79.6, "ram_pct": 67.1, "cpu_pct": 3.6, "gpu_mem_mb": 921, "gpu_util": 31, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:26:58", "commit_pct": 79.6, "ram_pct": 67.0, "cpu_pct": 4.7, "gpu_mem_mb": 921, "gpu_util": 30, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:26:59", "commit_pct": 79.6, "ram_pct": 67.0, "cpu_pct": 5.6, "gpu_mem_mb": 921, "gpu_util": 56, "disco_libre_gb": 42.1, "top": [["brave.exe", 21612, 0.73], ["brave.exe", 23128, 0.64], ["Code.exe", 29004, 0.52], ["brave.exe", 4752, 0.49], ["brave.exe", 20808, 0.38]]}
+{"ts": "2026-10-29 02:27:00", "commit_pct": 79.7, "ram_pct": 67.0, "cpu_pct": 9.7, "gpu_mem_mb": 921, "gpu_util": 31, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:27:01", "commit_pct": 79.7, "ram_pct": 67.0, "cpu_pct": 4.4, "gpu_mem_mb": 921, "gpu_util": 60, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:27:02", "commit_pct": 79.9, "ram_pct": 67.4, "cpu_pct": 9.8, "gpu_mem_mb": 921, "gpu_util": 9, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:27:03", "commit_pct": 79.9, "ram_pct": 67.4, "cpu_pct": 5.5, "gpu_mem_mb": 921, "gpu_util": 32, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:27:04", "commit_pct": 79.8, "ram_pct": 67.3, "cpu_pct": 4.7, "gpu_mem_mb": 921, "gpu_util": 56, "disco_libre_gb": 42.1, "top": [["brave.exe", 21612, 0.73], ["brave.exe", 23128, 0.68], ["Code.exe", 29004, 0.52], ["brave.exe", 4752, 0.49], ["brave.exe", 20808, 0.38]]}
+{"ts": "2026-10-29 02:27:05", "commit_pct": 79.8, "ram_pct": 67.3, "cpu_pct": 8.5, "gpu_mem_mb": 921, "gpu_util": 30, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:27:06", "commit_pct": 79.8, "ram_pct": 67.2, "cpu_pct": 8.1, "gpu_mem_mb": 921, "gpu_util": 29, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:27:07", "commit_pct": 79.7, "ram_pct": 67.1, "cpu_pct": 5.5, "gpu_mem_mb": 921, "gpu_util": 32, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:27:08", "commit_pct": 79.7, "ram_pct": 67.0, "cpu_pct": 7.2, "gpu_mem_mb": 921, "gpu_util": 31, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:27:09", "commit_pct": 79.7, "ram_pct": 67.0, "cpu_pct": 7.5, "gpu_mem_mb": 921, "gpu_util": 32, "disco_libre_gb": 42.1, "top": [["brave.exe", 21612, 0.73], ["brave.exe", 23128, 0.68], ["Code.exe", 29004, 0.52], ["brave.exe", 4752, 0.49], ["brave.exe", 20808, 0.38]]}
+{"ts": "2026-10-29 02:27:10", "commit_pct": 79.7, "ram_pct": 67.0, "cpu_pct": 6.8, "gpu_mem_mb": 921, "gpu_util": 57, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:27:11", "commit_pct": 79.7, "ram_pct": 67.0, "cpu_pct": 5.5, "gpu_mem_mb": 921, "gpu_util": 10, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:27:12", "commit_pct": 79.7, "ram_pct": 67.0, "cpu_pct": 7.7, "gpu_mem_mb": 921, "gpu_util": 54, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:27:13", "commit_pct": 79.7, "ram_pct": 67.0, "cpu_pct": 3.9, "gpu_mem_mb": 921, "gpu_util": 30, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:27:14", "commit_pct": 79.7, "ram_pct": 67.0, "cpu_pct": 6.1, "gpu_mem_mb": 921, "gpu_util": 30, "disco_libre_gb": 42.1, "top": [["brave.exe", 21612, 0.73], ["brave.exe", 23128, 0.69], ["Code.exe", 29004, 0.52], ["brave.exe", 4752, 0.49], ["brave.exe", 20808, 0.38]]}
+{"ts": "2026-10-29 02:27:15", "commit_pct": 79.7, "ram_pct": 67.0, "cpu_pct": 6.8, "gpu_mem_mb": 921, "gpu_util": 32, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:27:16", "commit_pct": 79.8, "ram_pct": 67.1, "cpu_pct": 5.5, "gpu_mem_mb": 921, "gpu_util": 17, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:27:17", "commit_pct": 79.8, "ram_pct": 67.1, "cpu_pct": 5.5, "gpu_mem_mb": 921, "gpu_util": 57, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:27:18", "commit_pct": 79.8, "ram_pct": 67.1, "cpu_pct": 5.4, "gpu_mem_mb": 921, "gpu_util": 32, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:27:19", "commit_pct": 80.2, "ram_pct": 67.7, "cpu_pct": 9.6, "gpu_mem_mb": 921, "gpu_util": 59, "disco_libre_gb": 42.1, "top": [["brave.exe", 21612, 0.73], ["brave.exe", 23128, 0.71], ["Code.exe", 29004, 0.52], ["brave.exe", 4752, 0.49], ["brave.exe", 20808, 0.38]]}
+{"ts": "2026-10-29 02:27:20", "commit_pct": 80.1, "ram_pct": 67.5, "cpu_pct": 8.0, "gpu_mem_mb": 921, "gpu_util": 32, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:27:21", "commit_pct": 80.0, "ram_pct": 67.4, "cpu_pct": 4.3, "gpu_mem_mb": 921, "gpu_util": 32, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:27:22", "commit_pct": 79.9, "ram_pct": 67.3, "cpu_pct": 4.6, "gpu_mem_mb": 921, "gpu_util": 54, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:27:23", "commit_pct": 79.9, "ram_pct": 67.3, "cpu_pct": 7.2, "gpu_mem_mb": 921, "gpu_util": 32, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:27:24", "commit_pct": 79.9, "ram_pct": 67.2, "cpu_pct": 5.0, "gpu_mem_mb": 921, "gpu_util": 31, "disco_libre_gb": 42.1, "top": [["brave.exe", 21612, 0.73], ["brave.exe", 23128, 0.68], ["Code.exe", 29004, 0.52], ["brave.exe", 4752, 0.5], ["brave.exe", 20808, 0.38]]}
+{"ts": "2026-10-29 02:27:25", "commit_pct": 79.9, "ram_pct": 67.1, "cpu_pct": 6.9, "gpu_mem_mb": 921, "gpu_util": 29, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:27:26", "commit_pct": 79.9, "ram_pct": 67.1, "cpu_pct": 4.3, "gpu_mem_mb": 921, "gpu_util": 30, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:27:27", "commit_pct": 79.8, "ram_pct": 67.1, "cpu_pct": 5.9, "gpu_mem_mb": 921, "gpu_util": 55, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:27:28", "commit_pct": 79.8, "ram_pct": 67.0, "cpu_pct": 4.4, "gpu_mem_mb": 921, "gpu_util": 30, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:27:29", "commit_pct": 79.8, "ram_pct": 67.0, "cpu_pct": 4.4, "gpu_mem_mb": 921, "gpu_util": 30, "disco_libre_gb": 42.1, "top": [["brave.exe", 21612, 0.73], ["brave.exe", 23128, 0.67], ["Code.exe", 29004, 0.52], ["brave.exe", 4752, 0.5], ["brave.exe", 20808, 0.38]]}
+{"ts": "2026-10-29 02:27:30", "commit_pct": 79.8, "ram_pct": 67.0, "cpu_pct": 6.0, "gpu_mem_mb": 921, "gpu_util": 55, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:27:31", "commit_pct": 79.8, "ram_pct": 66.8, "cpu_pct": 3.5, "gpu_mem_mb": 921, "gpu_util": 31, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:27:32", "commit_pct": 79.6, "ram_pct": 66.6, "cpu_pct": 3.6, "gpu_mem_mb": 921, "gpu_util": 10, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:27:33", "commit_pct": 79.6, "ram_pct": 66.6, "cpu_pct": 4.8, "gpu_mem_mb": 921, "gpu_util": 57, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:27:34", "commit_pct": 79.6, "ram_pct": 66.6, "cpu_pct": 3.9, "gpu_mem_mb": 921, "gpu_util": 30, "disco_libre_gb": 42.1, "top": [["brave.exe", 21612, 0.73], ["brave.exe", 23128, 0.67], ["Code.exe", 29004, 0.52], ["brave.exe", 4752, 0.5], ["brave.exe", 20808, 0.38]]}
+{"ts": "2026-10-29 02:27:35", "commit_pct": 79.6, "ram_pct": 66.6, "cpu_pct": 5.9, "gpu_mem_mb": 921, "gpu_util": 31, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:27:36", "commit_pct": 79.6, "ram_pct": 66.6, "cpu_pct": 5.7, "gpu_mem_mb": 921, "gpu_util": 31, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:27:37", "commit_pct": 80.0, "ram_pct": 67.2, "cpu_pct": 12.4, "gpu_mem_mb": 921, "gpu_util": 29, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:27:38", "commit_pct": 80.0, "ram_pct": 67.2, "cpu_pct": 5.8, "gpu_mem_mb": 922, "gpu_util": 31, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:27:39", "commit_pct": 79.9, "ram_pct": 67.1, "cpu_pct": 3.6, "gpu_mem_mb": 918, "gpu_util": 30, "disco_libre_gb": 42.1, "top": [["brave.exe", 21612, 0.73], ["brave.exe", 23128, 0.7], ["Code.exe", 29004, 0.52], ["brave.exe", 4752, 0.49], ["brave.exe", 20808, 0.38]]}
+{"ts": "2026-10-29 02:27:40", "commit_pct": 79.9, "ram_pct": 67.2, "cpu_pct": 4.9, "gpu_mem_mb": 918, "gpu_util": 57, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:27:41", "commit_pct": 79.9, "ram_pct": 67.3, "cpu_pct": 9.7, "gpu_mem_mb": 918, "gpu_util": 31, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:27:42", "commit_pct": 79.9, "ram_pct": 67.3, "cpu_pct": 3.3, "gpu_mem_mb": 918, "gpu_util": 56, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:27:43", "commit_pct": 79.9, "ram_pct": 67.3, "cpu_pct": 7.7, "gpu_mem_mb": 918, "gpu_util": 31, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:27:44", "commit_pct": 79.9, "ram_pct": 67.3, "cpu_pct": 1.9, "gpu_mem_mb": 918, "gpu_util": 30, "disco_libre_gb": 42.1, "top": [["brave.exe", 21612, 0.73], ["brave.exe", 23128, 0.69], ["Code.exe", 29004, 0.52], ["brave.exe", 4752, 0.49], ["brave.exe", 20808, 0.38]]}
+{"ts": "2026-10-29 02:27:45", "commit_pct": 79.8, "ram_pct": 67.1, "cpu_pct": 3.0, "gpu_mem_mb": 918, "gpu_util": 57, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:27:46", "commit_pct": 79.7, "ram_pct": 67.0, "cpu_pct": 6.4, "gpu_mem_mb": 918, "gpu_util": 31, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:27:47", "commit_pct": 79.9, "ram_pct": 67.1, "cpu_pct": 14.7, "gpu_mem_mb": 956, "gpu_util": 32, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:27:48", "commit_pct": 79.8, "ram_pct": 67.0, "cpu_pct": 5.5, "gpu_mem_mb": 930, "gpu_util": 1, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:27:49", "commit_pct": 79.7, "ram_pct": 66.9, "cpu_pct": 4.2, "gpu_mem_mb": 939, "gpu_util": 3, "disco_libre_gb": 42.1, "top": [["brave.exe", 21612, 0.73], ["brave.exe", 23128, 0.67], ["Code.exe", 29004, 0.52], ["brave.exe", 4752, 0.49], ["brave.exe", 20808, 0.38]]}
+{"ts": "2026-10-29 02:27:50", "commit_pct": 79.7, "ram_pct": 66.9, "cpu_pct": 6.2, "gpu_mem_mb": 930, "gpu_util": 0, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:27:51", "commit_pct": 79.7, "ram_pct": 66.8, "cpu_pct": 7.1, "gpu_mem_mb": 939, "gpu_util": 0, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:27:52", "commit_pct": 81.7, "ram_pct": 70.6, "cpu_pct": 31.9, "gpu_mem_mb": 939, "gpu_util": 1, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:27:53", "commit_pct": 83.3, "ram_pct": 71.3, "cpu_pct": 27.6, "gpu_mem_mb": 933, "gpu_util": 20, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:27:54", "commit_pct": 83.0, "ram_pct": 70.3, "cpu_pct": 37.7, "gpu_mem_mb": 944, "gpu_util": 12, "disco_libre_gb": 42.1, "top": [["brave.exe", 21612, 0.73], ["Code.exe", 29004, 0.58], ["brave.exe", 4752, 0.49], ["Code.exe", 28668, 0.48], ["brave.exe", 23128, 0.47]]}
+{"ts": "2026-10-29 02:27:55", "commit_pct": 82.6, "ram_pct": 71.4, "cpu_pct": 16.3, "gpu_mem_mb": 934, "gpu_util": 22, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:27:56", "commit_pct": 82.6, "ram_pct": 72.9, "cpu_pct": 13.5, "gpu_mem_mb": 935, "gpu_util": 14, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:27:57", "commit_pct": 82.6, "ram_pct": 73.0, "cpu_pct": 5.0, "gpu_mem_mb": 924, "gpu_util": 7, "disco_libre_gb": 42.1}
+{"ts": "2026-10-29 02:27:58", "commit_pct": 82.9, "ram_pct": 74.1, "cpu_pct": 30.1, "gpu_mem_mb": 924, "gpu_util": 5, "disco_libre_gb": 43.5}
+{"ts": "2026-10-29 02:27:59", "commit_pct": 79.5, "ram_pct": 71.6, "cpu_pct": 18.3, "gpu_mem_mb": 941, "gpu_util": 67, "disco_libre_gb": 43.9, "top": [["brave.exe", 21612, 0.73], ["claude.exe", 24728, 0.63], ["Code.exe", 29004, 0.56], ["Code.exe", 28668, 0.49], ["brave.exe", 4752, 0.49]]}
+{"ts": "2026-10-29 02:28:00", "commit_pct": 79.4, "ram_pct": 71.6, "cpu_pct": 20.7, "gpu_mem_mb": 924, "gpu_util": 30, "disco_libre_gb": 43.9}
