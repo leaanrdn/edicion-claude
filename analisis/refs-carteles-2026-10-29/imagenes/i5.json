@@ -1,0 +1,353 @@
+{
+ "imagen": "i5.png",
+ "tam_px": [
+  464,
+  466
+ ],
+ "ocr": [
+  "Retencion",
+  "SEGUN EL HOOK",
+  "75%",
+  "Exclusividad+identificacion",
+  "0:00",
+  "Retencion"
+ ],
+ "busqueda_en_videos": [
+  {
+   "video": "v23",
+   "t": 36.167,
+   "score": 0.33,
+   "palabras": 2
+  },
+  {
+   "video": "v19",
+   "t": 19.467,
+   "score": 0.17,
+   "palabras": 1
+  },
+  {
+   "video": "v22",
+   "t": 43.933,
+   "score": 0.17,
+   "palabras": 1
+  }
+ ],
+ "medido_en": "el recorte (px del recorte; usar las proporciones relativas)",
+ "renglones": [
+  {
+   "texto": "Retencion",
+   "caja_ocr": [
+    193,
+    13,
+    274,
+    36
+   ],
+   "tinta": [
+    194,
+    16,
+    269,
+    32
+   ],
+   "base_y": 32.0,
+   "alto_x": 11.0,
+   "alto_asc": 11.0,
+   "ancho_tinta": 75,
+   "palabras": 2,
+   "color_letra": "#F9F3ED",
+   "color_palabras": [
+    "#F9F2EA",
+    "#FBF7F3"
+   ],
+   "fondo_local": "#1B120D",
+   "fondo_movido": true,
+   "fondo_sd": 88.7,
+   "contorno_interior": null,
+   "halo": null,
+   "rel_alto_x": 0.41,
+   "rel_alto_asc": 0.39,
+   "rel_ancho": 0.26,
+   "recorte": "recortes/i5_r1.png",
+   "tipografia_modelo": {
+    "tal_cual": "ZillaSlabHighlight-Regular 0.34, Ranga-Regular 0.29, Redacted-Regular 0.06",
+    "tinta": "SyneTactile-Regular 0.62, ComforterBrush-Regular 0.16, Splash-Regular 0.06"
+   }
+  },
+  {
+   "texto": "SEGUN EL HOOK",
+   "caja_ocr": [
+    88,
+    35,
+    379,
+    67
+   ],
+   "tinta": [
+    88,
+    29,
+    378,
+    65
+   ],
+   "base_y": 65.0,
+   "alto_x": 27.0,
+   "alto_asc": 28.0,
+   "ancho_tinta": 290,
+   "palabras": 3,
+   "color_letra": "#FFFEFD",
+   "color_palabras": [
+    "#FEFEFD",
+    "#FFFFFD",
+    "#FFFEFD"
+   ],
+   "fondo_local": "#1A110B",
+   "fondo_movido": true,
+   "fondo_sd": 27.4,
+   "contorno_interior": null,
+   "halo": null,
+   "rel_alto_x": 1.0,
+   "rel_alto_asc": 1.0,
+   "rel_ancho": 1.0,
+   "arriba": "Retencion",
+   "interlineado_px": 33.0,
+   "interlineado_sobre_alto": 1.18,
+   "hueco_tinta_px": -3,
+   "hueco_sobre_alto": -0.11,
+   "recorte": "recortes/i5_r2.png",
+   "tipografia_modelo": {
+    "tal_cual": "ZillaSlabHighlight-Bold 0.65, ZillaSlabHighlight-Regular 0.30, MontserratSubrayada-Bold 0.03",
+    "tinta": "Archivo[wdth,wght] 0.64, Poppins-SemiBold 0.13, LondrinaSolid-Light 0.08"
+   }
+  },
+  {
+   "texto": "75%",
+   "caja_ocr": [
+    337,
+    94,
+    410,
+    122
+   ],
+   "tinta": [
+    341,
+    98,
+    407,
+    118
+   ],
+   "base_y": 118.0,
+   "alto_x": 20.0,
+   "alto_asc": 20.0,
+   "ancho_tinta": 66,
+   "palabras": 1,
+   "color_letra": "#4FAFEF",
+   "color_palabras": [
+    "#4FAFEF"
+   ],
+   "fondo_local": "#221913",
+   "fondo_movido": true,
+   "fondo_sd": 33.3,
+   "contorno_interior": null,
+   "halo": null,
+   "rel_alto_x": 0.74,
+   "rel_alto_asc": 0.71,
+   "rel_ancho": 0.23,
+   "arriba": "SEGUN EL HOOK",
+   "interlineado_px": 53.0,
+   "interlineado_sobre_alto": 1.89,
+   "hueco_tinta_px": 33,
+   "hueco_sobre_alto": 1.18,
+   "recorte": "recortes/i5_r3.png",
+   "tipografia_modelo": {
+    "tal_cual": "Redacted-Regular 0.30, ZillaSlabHighlight-Regular 0.27, OpenSansHebrew-ExtraBoldItalic 0.05",
+    "tinta": "Redacted-Regular 0.46, ZillaSlabHighlight-Regular 0.22, FlowBlock-Regular 0.03"
+   }
+  },
+  {
+   "texto": "Exclusividad+identificacion",
+   "caja_ocr": [
+    58,
+    99,
+    287,
+    118
+   ],
+   "tinta": [
+    59,
+    101,
+    285,
+    115
+   ],
+   "base_y": 114.0,
+   "alto_x": 9.0,
+   "alto_asc": 12.0,
+   "ancho_tinta": 226,
+   "palabras": 7,
+   "color_letra": "#FDF9F4",
+   "color_palabras": [
+    "#FDFAF2",
+    "#FDF8F0",
+    "#FDF9F5",
+    "#FEF8F4",
+    "#FDF9F6",
+    "#FEF9F4",
+    "#FDF8F5"
+   ],
+   "fondo_local": "#281F16",
+   "fondo_movido": false,
+   "fondo_sd": 10.2,
+   "contorno_interior": null,
+   "halo": null,
+   "rel_alto_x": 0.33,
+   "rel_alto_asc": 0.43,
+   "rel_ancho": 0.78,
+   "arriba": "SEGUN EL HOOK",
+   "interlineado_px": 49.0,
+   "interlineado_sobre_alto": 1.75,
+   "hueco_tinta_px": 36,
+   "hueco_sobre_alto": 1.29,
+   "recorte": "recortes/i5_r4.png",
+   "tipografia_modelo": {
+    "tal_cual": "ZillaSlabHighlight-Regular 0.74, ZillaSlabHighlight-Bold 0.26, MontserratSubrayada-Bold 0.00",
+    "tinta": "Blinker-SemiBold 0.75, Sarabun-Bold 0.08, Archivo[wdth,wght] 0.07"
+   }
+  },
+  {
+   "texto": "0:00",
+   "caja_ocr": [
+    55,
+    286,
+    80,
+    298
+   ],
+   "tinta": [
+    58,
+    288,
+    77,
+    295
+   ],
+   "base_y": 295.0,
+   "alto_x": 7.0,
+   "alto_asc": 7.0,
+   "ancho_tinta": 19,
+   "palabras": 2,
+   "color_letra": "#8A8878",
+   "color_palabras": [
+    "#918E7E",
+    "#898676"
+   ],
+   "fondo_local": "#2F3018",
+   "fondo_movido": false,
+   "fondo_sd": 20.5,
+   "contorno_interior": null,
+   "halo": null,
+   "rel_alto_x": 0.26,
+   "rel_alto_asc": 0.25,
+   "rel_ancho": 0.07,
+   "recorte": "recortes/i5_r5.png",
+   "tipografia_modelo": {
+    "tal_cual": "Redacted-Regular 0.73, ZillaSlabHighlight-Regular 0.23, ZillaSlabHighlight-Bold 0.03",
+    "tinta": "Redacted-Regular 0.99, ZillaSlabHighlight-Regular 0.00, ZillaSlabHighlight-Bold 0.00"
+   }
+  },
+  {
+   "texto": "Retencion",
+   "caja_ocr": [
+    365,
+    286,
+    409,
+    298
+   ],
+   "tinta": [
+    354,
+    292,
+    397,
+    304
+   ],
+   "base_y": 304.0,
+   "alto_x": 12.0,
+   "alto_asc": 12.0,
+   "ancho_tinta": 43,
+   "palabras": 1,
+   "color_letra": "#483825",
+   "color_palabras": [
+    "#483825"
+   ],
+   "fondo_local": "#8A7350",
+   "fondo_movido": true,
+   "fondo_sd": 45.6,
+   "contorno_interior": null,
+   "halo": null,
+   "rel_alto_x": 0.44,
+   "rel_alto_asc": 0.43,
+   "rel_ancho": 0.15,
+   "recorte": "recortes/i5_r6.png",
+   "tipografia_modelo": {
+    "tal_cual": "Redacted-Regular 0.79, ZillaSlabHighlight-Regular 0.19, ZillaSlabHighlight-Bold 0.02",
+    "tinta": "Redacted-Regular 0.85, ZillaSlabHighlight-Regular 0.07, ZillaSlabHighlight-Bold 0.04"
+   }
+  }
+ ],
+ "bloques": [
+  {
+   "renglones": [
+    "Retencion",
+    "SEGUN EL HOOK",
+    "Exclusividad+identificacion",
+    "75%"
+   ],
+   "alineacion": "libre"
+  }
+ ],
+ "cajas": [
+  {
+   "color": "#2D2317",
+   "sd_interior": 5.4,
+   "caja_px": [
+    44,
+    79,
+    408,
+    186
+   ],
+   "toca_borde_del_recorte": [],
+   "radio_aprox_px": 41.0,
+   "renglones": [
+    "75%",
+    "Exclusividad+identificacion"
+   ],
+   "padding_px": {
+    "izq": 15,
+    "der": 1,
+    "arr": 19,
+    "aba": 68
+   },
+   "padding_sobre_alto": {
+    "izq": 0.75,
+    "der": 0.05,
+    "arr": 0.95,
+    "aba": 3.4
+   }
+  },
+  {
+   "color": "#2C2B15",
+   "sd_interior": 9.1,
+   "caja_px": [
+    44,
+    234,
+    173,
+    303
+   ],
+   "toca_borde_del_recorte": [],
+   "radio_aprox_px": 39.3,
+   "renglones": [
+    "0:00"
+   ],
+   "padding_px": {
+    "izq": 14,
+    "der": 96,
+    "arr": 54,
+    "aba": 8
+   },
+   "padding_sobre_alto": {
+    "izq": 2.0,
+    "der": 13.71,
+    "arr": 7.71,
+    "aba": 1.14
+   }
+  }
+ ]
+}

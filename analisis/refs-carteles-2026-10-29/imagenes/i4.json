@@ -1,0 +1,146 @@
+{
+ "imagen": "i4.png",
+ "tam_px": [
+  457,
+  146
+ ],
+ "ocr": [
+  "iLa comida rapida es",
+  "comida chatara?"
+ ],
+ "busqueda_en_videos": [
+  {
+   "video": "v17",
+   "t": 5.24,
+   "score": 0.4,
+   "palabras": 2
+  },
+  {
+   "video": "v22",
+   "t": 25.2,
+   "score": 0.2,
+   "palabras": 1
+  }
+ ],
+ "medido_en": "el recorte (px del recorte; usar las proporciones relativas)",
+ "renglones": [
+  {
+   "texto": "iLa comida rapida es",
+   "caja_ocr": [
+    17,
+    21,
+    426,
+    82
+   ],
+   "tinta": [
+    25,
+    31,
+    416,
+    75
+   ],
+   "base_y": 67.0,
+   "alto_x": 27.0,
+   "alto_asc": 36.0,
+   "ancho_tinta": 391,
+   "palabras": 1,
+   "color_letra": "#FDFBFD",
+   "color_palabras": [
+    "#FDFBFD"
+   ],
+   "fondo_local": "#100D10",
+   "fondo_movido": true,
+   "fondo_sd": 61.2,
+   "contorno_interior": null,
+   "halo": null,
+   "rel_alto_x": 1.0,
+   "rel_alto_asc": 1.0,
+   "rel_ancho": 1.0,
+   "recorte": "recortes/i4_r1.png",
+   "tipografia_modelo": {
+    "tal_cual": "ZillaSlabHighlight-Regular 0.99, ZillaSlabHighlight-Bold 0.01, K2D-Medium 0.00",
+    "tinta": "InterTight[wght] 0.52, LondrinaSolid-Light 0.20, Kosugi-Regular 0.08"
+   }
+  },
+  {
+   "texto": "comida chatara?",
+   "caja_ocr": [
+    52,
+    69,
+    389,
+    117
+   ],
+   "tinta": [
+    58,
+    74,
+    382,
+    110
+   ],
+   "base_y": 110.0,
+   "alto_x": 27.0,
+   "alto_asc": 36.0,
+   "ancho_tinta": 324,
+   "palabras": 1,
+   "color_letra": "#FCE60E",
+   "color_palabras": [
+    "#FCE60E"
+   ],
+   "fondo_local": "#110D10",
+   "fondo_movido": true,
+   "fondo_sd": 80.9,
+   "contorno_interior": null,
+   "halo": null,
+   "rel_alto_x": 1.0,
+   "rel_alto_asc": 1.0,
+   "rel_ancho": 0.83,
+   "arriba": "iLa comida rapida es",
+   "interlineado_px": 43.0,
+   "interlineado_sobre_alto": 1.19,
+   "hueco_tinta_px": -1,
+   "hueco_sobre_alto": -0.03,
+   "recorte": "recortes/i4_r2.png",
+   "tipografia_modelo": {
+    "tal_cual": "K2D-Medium 0.44, ZillaSlabHighlight-Bold 0.18, K2D-SemiBold 0.13",
+    "tinta": "K2D-Medium 0.49, LondrinaSolid-Light 0.14, ZillaSlabHighlight-Regular 0.14"
+   }
+  }
+ ],
+ "bloques": [
+  {
+   "renglones": [
+    "iLa comida rapida es",
+    "comida chatara?"
+   ],
+   "alineacion": "centrada"
+  }
+ ],
+ "cajas": [
+  {
+   "color": "#110E11",
+   "sd_interior": 4.9,
+   "caja_px": [
+    11,
+    14,
+    427,
+    123
+   ],
+   "toca_borde_del_recorte": [],
+   "radio_aprox_px": 20.5,
+   "renglones": [
+    "iLa comida rapida es",
+    "comida chatara?"
+   ],
+   "padding_px": {
+    "izq": 14,
+    "der": 11,
+    "arr": 17,
+    "aba": 13
+   },
+   "padding_sobre_alto": {
+    "izq": 0.39,
+    "der": 0.31,
+    "arr": 0.47,
+    "aba": 0.36
+   }
+  }
+ ]
+}

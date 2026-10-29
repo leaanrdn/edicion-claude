@@ -1,0 +1,12 @@
+{
+ "fecha": "29-10",
+ "quien": "Leandro",
+ "cita": "(18:2x, pregunta 3 del análisis de refs de carteles: ¿sumamos una receta DENSA de textos eventuales, ≈ 1 cada 3 s, para algunos videos?) 3- si.",
+ "reglas_archivo": "reglas/FOUNDER-GRABACION-REAL.md",
+ "reglas_seccion": "## 5 · Composición (split / PIP), SIN texto",
+ "reglas_texto": "⛔⛔ (29-10, Leandro — AFLOJA el TEXTO CURADO «~2 cada 10-12 s» como única densidad; vale para FOUNDER y para el resto de las renovadas) RECETA DENSA de textos eventuales: ≈ 1 cada 3 s (las refs v17-v19 de `analisis/refs-carteles-2026-10-29/` van a 16-24 por minuto), en 1-2 videos por tanda, nunca en todos; el resto sigue CURADO. Cada eventual cae sobre una PALABRA CLAVE real de lo que se dice; si no la hay, no se inventa: baja la densidad. Nunca con karaoke ni k-bold (no llevan eventuales). Siguen todas las reglas del eventual: rompe el estilo del sub, una lectura por tramo (APILADO con el sub: pendiente de la muestra 29-10), sin caja, contraste medido, no cruza un corte. En el plan: «destacados: DENSO» (hoy `plan_edicion.py` sólo conoce CURADO/NINGUNO → va con ADQUIRIR refs de carteles; mientras, se declara).",
+ "skills": ["renovacion", "ritmo"],
+ "skill_texto": "(29-10, Leandro) RECETA DENSA de textos eventuales (≈ 1 cada 3 s, cada uno sobre una palabra clave real) en 1-2 videos por tanda; el resto CURADO (~2 cada 10-12 s); nunca con karaoke/k-bold → reglas/FOUNDER-GRABACION-REAL § 5 (TEXTO CURADO).",
+ "recordatorio": "29-10: textos eventuales DENSOS (≈ 1 cada 3 s, palabra clave real) en 1-2 videos por tanda; el resto CURADO; nunca con karaoke/k-bold → FOUNDER-GRABACION-REAL § 5.",
+ "imprevisto": null
+}

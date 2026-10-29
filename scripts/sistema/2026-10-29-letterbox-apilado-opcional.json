@@ -1,0 +1,12 @@
+{
+ "fecha": "29-10",
+ "quien": "Leandro",
+ "cita": "(15:5x, sobre H68 R2 ad2 letterbox con el sub apilado repetido) 1- reco aceptada. tambien puede ser solo subtitulo y no texto eventual(sub apilado con sus 4 tipografias fijas).",
+ "reglas_archivo": "reglas/FOUNDER-GRABACION-REAL.md",
+ "reglas_seccion": "## Formato LETTERBOX (cita a refutar) en FOUNDER (23-10)",
+ "reglas_texto": "⛔⛔ (29-10, Leandro — AFLOJA el «SIEMPRE su SUB APILADO» del 25-10 noche) El LETTERBOX puede ir de DOS maneras: (a) con su SUB APILADO de 4 tipografías fijas (A Montserrat · B Poppins · C serif · D Anton, que no se cambian) o (b) SÓLO con el SUBTÍTULO del video, sin sub apilado ni texto eventual. Cuando el letterbox se REPITE entre renovadas, la variedad va por: elegir (a) o (b), el LADO del apilado, la cita, el insert, el zoom y el COLOR de resalte (colores libres 29-10; p. ej. el amarillo de la referencia en vez de dorado). Lo demás del formato sigue igual (barras blancas 27-10, cita en letra negra, encuadre subido).",
+ "skills": ["renovacion"],
+ "skill_texto": "(29-10, Leandro) LETTERBOX: con su SUB APILADO (4 tipografías fijas) o SÓLO con el subtítulo, sin apilado ni eventual; si se repite, variar eso + lado, cita, insert, zoom y color → reglas/FOUNDER-GRABACION-REAL § Formato LETTERBOX.",
+ "recordatorio": "29-10: LETTERBOX = sub apilado (4 tipografías fijas) O sólo el subtítulo; si se repite entre renovadas, variar eso + lado, cita, insert, zoom y color → FOUNDER-GRABACION-REAL § LETTERBOX.",
+ "imprevisto": {"sintoma": "(29-10, COORDINADOR H68 R2 ad2) letterbox repetido: el sub apilado de tipografías fijas choca con FORMATO REPETIDO", "causa": "la regla 25-10 lo hacía obligatorio en todo letterbox", "accion": "regla 29-10: apilado O sólo subtítulo; variar lado, cita, insert, zoom y color"}
+}

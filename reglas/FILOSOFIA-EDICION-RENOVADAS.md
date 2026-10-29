@@ -61,7 +61,7 @@
 
 ## 5. B-roll
 - REINAN LOS FORMATOS: cada formato pide sus clips (N según lo que dura); el tope de 1-2 clips es sólo de REHOOKS.
-- Nunca un solo estilo de b-roll por video. Lista cerrada: 3D DIGITAL · 3D GOLDEN · PRODUCT · SELFIE · ACTING · **IMPACTO**
+- Un solo estilo de b-roll por video: vale, pero nunca en TODOS los videos de la renovada; estilos e ideas distintos entre videos (29-10, pisa el «nunca» del 20-10 → BROLL § Estilos por video). Lista cerrada: 3D DIGITAL · 3D GOLDEN · PRODUCT · SELFIE · ACTING · **IMPACTO**
   (frecuente). CÁMARA DE SEGURIDAD: no (valió sólo para H59/H60).
 - Motivos ya vistos (oreja dorada, interior de vaso sanguíneo) → otro motivo o INNOVAR la posición de cámara.
 - Tope 2,2 s; un único b-roll por video puede llegar a 2,6 s si no queda otra. → BROLL § Estilos por video · PROMPTS-E-IMAGENES.

@@ -6,7 +6,7 @@ Cómo guardar: cada clip se guarda con el nombre indicado en `Downloads/FOUNDER/
 
 | n.º | hook | estilo | tramo en el hook | se usa del clip | se guarda como |
 |---|---|---|---|---|---|
-| 1 | ad1 | 3D DIGITAL | 0 → 2,94 «Lo que nadie te explica del zumbido en el oído» (fondo del pip centro) | 2,2 s | `ad1/broll/h68-r2-ad1-oreja-niebla.mp4` |
+| 1b | ad1 | 3D DIGITAL | 0 → 2,94 «Lo que nadie te explica del zumbido en el oído» (fondo del pip centro) | 2,2 s | `ad1/broll/h68-r2-ad1-vidrio-empanado.mp4` |
 | 2 | ad1 | 3D DIGITAL | 3,03 → 4,46 «es que adentro hay unas células» (fondo del pip centro) | 1,45 s | `ad1/broll/h68-r2-ad1-celulas-rosadas.mp4` |
 | 3 | ad1 | 3D DIGITAL | 4,53 → 6,13 «que se están quedando sin sangre.» (fondo del pip centro) | 1,6 s | `ad1/broll/h68-r2-ad1-celulas-palidas.mp4` |
 | 4 | ad2 | ACTING | 2,01 → 4,00 «pitido en el oído y un acostumbrate.» (insert en el letterbox) | 2,0 s | `ad2/broll/h68-r2-ad2-vuelve-casa.mp4` |
@@ -19,20 +19,22 @@ Cómo guardar: cada clip se guarda con el nombre indicado en `Downloads/FOUNDER/
 | 11 | ad6 | ACTING | 3,54 → 4,91 «con zumbido en el oído le digo» (fondo del pip esquina) | 1,35 s | `ad6/broll/h68-r2-ad6-tapon.mp4` |
 | 12 | ad4 | 3D DIGITAL | 3,29 → 4,57 «zumbido en el oído,» (insert) | 1,3 s | `ad4/broll/h68-r2-ad4-estatica.mp4` |
 
-Qué se ve, sin repetir: oreja envuelta en niebla que se abre (1) · filas de células rosadas con vasos (2) · las mismas células que se ponen pálidas (3) · hombre que llega a casa y se toca la oreja (4) · otoscopio en la oreja (5) · caracol de vidrio con pocas gotas rojas (6) · mujer que riega en el balcón y se toca la oreja (7) · hombre que sopla las velas (8) · el mismo hombre que se queda quieto y se toca el oído (9) · pareja que camina por la rambla (10) · hombre que se pone un tapón de espuma (11) · estática gris en el oído interno (12).
+Qué se ve, sin repetir: cubo de vidrio empañado que se aclara y deja ver vasos rojos (1b) · filas de células rosadas con vasos (2) · las mismas células que se ponen pálidas (3) · hombre que llega a casa, cuelga la campera y baja la cabeza (4) · otoscopio en la oreja (5) · caracol de vidrio con pocas gotas rojas (6) · mujer que riega en el balcón y se toca la oreja (7) · hombre que sopla las velas (8) · el mismo hombre que deja de sonreír y se queda mirando a la nada (9) · pareja que camina por la rambla (10) · hombre que se pone un tapón de espuma (11) · estática gris en el oído interno (12).
 
-## 1 · ad1 · 3D DIGITAL · oreja envuelta en niebla → `h68-r2-ad1-oreja-niebla.mp4`
+## 1b · ad1 · 3D DIGITAL · cubo de vidrio empañado → `h68-r2-ad1-vidrio-empanado.mp4`
+
+(29-10: reemplaza al n.º 1 «oreja en niebla», que repetía la oreja 3D de H67 R2. Si el n.º 1 ya se generó, no se usa.)
 
 Nanobanana Pro
 
 ```
-Render 3d: oreja humana de perfil envuelta en una niebla gris espesa que no deja ver adentro, una luz fría la atraviesa de costado, fondo oscuro. no text.
+Render 3d: cubo de vidrio empañado por dentro con niebla gris, adentro se adivina una red de vasos rojos finos, una luz fría lo atraviesa de costado, fondo oscuro. no text.
 ```
 
 Veo 3.1 Lite
 
 ```
-Push in. The gray fog slowly opens around the ear. No dialogue.
+Push in. The fog inside the glass slowly clears and the red vessels appear. No dialogue.
 ```
 
 ## 2 · ad1 · 3D DIGITAL · células rosadas con vasos → `h68-r2-ad1-celulas-rosadas.mp4`
@@ -59,7 +61,9 @@ Veo 3.1 Lite
 Static camera. The vessels run dry and the pink cells slowly turn pale gray. No dialogue.
 ```
 
-## 4 · ad2 · ACTING · hombre que llega a casa y se toca la oreja → `h68-r2-ad2-vuelve-casa.mp4`
+## 4 · ad2 · ACTING · hombre que llega a casa y baja la cabeza → `h68-r2-ad2-vuelve-casa.mp4`
+
+(29-10: ya no se toca la oreja: en el letterbox, H68 R1 ad6 ya mostró una oreja. La imagen es la misma; cambia sólo el video.)
 
 Nanobanana Pro
 
@@ -70,7 +74,7 @@ ugc, iphone shot. Hombre argentino de 62 años, campera azul, entrando a su casa
 Veo 3.1 Lite
 
 ```
-Static camera. The man hangs his jacket, sighs and touches his ear. No dialogue.
+Static camera. The man hangs his jacket, sighs and lowers his head, resigned. No dialogue.
 ```
 
 ## 5 · ad3 · ACTING · otoscopio en la oreja → `h68-r2-ad3-otoscopio.mp4`
@@ -129,14 +133,16 @@ Veo 3.1 Lite
 Static camera. The man blows out the candles and the family claps. No dialogue.
 ```
 
-## 9 · ad5 · ACTING · el mismo hombre se queda quieto y se toca el oído (misma imagen del n.º 8) → `h68-r2-ad5-cumple-oido.mp4`
+## 9 · ad5 · ACTING · el mismo hombre deja de sonreír (misma imagen del n.º 8) → `h68-r2-ad5-cumple-oido.mp4`
+
+(29-10: ya no se toca el oído: a pantalla entera, H67 R2 ad2 ya mostró una oreja. El pitido lo cuenta el tono.)
 
 Nanobanana Pro: NO hace falta, se usa la imagen del n.º 8.
 
 Veo 3.1 Lite
 
 ```
-Static camera. The man suddenly freezes and touches his ear while everyone claps. No dialogue.
+Static camera. The man suddenly stops smiling and stares blankly while everyone keeps clapping. No dialogue.
 ```
 
 ## 10 · ad6 · ACTING · pareja que camina por la rambla → `h68-r2-ad6-rambla.mp4`

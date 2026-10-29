@@ -1,6 +1,8 @@
-# H66 R2 · b-rolls de los HOOKS para generar en Flow (14 clips)
+# H66 R2 · b-rolls de los HOOKS para generar en Flow (15 clips)
 
-Doc interno (28-10). Regla de Leandro: en los hooks FOUNDER ningún b-roll sale del banco ni de algo ya entregado; lo IA se genera nuevo en Flow. Son 14 clips, todos distintos entre sí y distintos de los de H66-H69 R1, de H69 R2 y del cuerpo H66. El otro b-roll de los hooks (la ciudad de noche que apaga sus luces) es real y filmable → sale de STOCK nuevo (lista al final). Cada prompt va dos veces: arriba para leerlo, abajo en un solo renglón chico para copiarlo con triple clic. **Naranja = Nanobanana Pro (imagen) · morado = Veo 3.1 Lite (video).** Video SIEMPRE Veo 3.1 - Lite [Lower Priority].
+Doc interno (28-10; corregido 29-10). Regla de Leandro: en los hooks FOUNDER ningún b-roll sale del banco ni de algo ya entregado; lo IA se genera nuevo en Flow. Son 15 clips, todos distintos entre sí y distintos de los de H66-H69 R1, de H69 R2 y del cuerpo H66. Ningún clip es una analogía: cada uno muestra literal lo que se dice (29-10). Cada prompt va dos veces: arriba para leerlo, abajo en un solo renglón chico para copiarlo con triple clic. **Naranja = Nanobanana Pro (imagen) · morado = Veo 3.1 Lite (video).** Video SIEMPRE Veo 3.1 - Lite [Lower Priority].
+
+**29-10:** 7b · 8b · 10b reemplazan a los n.º 7, 8 y 10 (regla «una oreja es una oreja»: si un hook repite el formato de otro de una renovada anterior, su b-roll no repite el TIPO de visual. ad3 repite el formato de H67 R2 ad6 (oídos dorados en 3D), ad4 el de H67 R2 ad5 (oreja de porcelana) y ad1 el de H67 R2 ad4 (insert del oído); por eso no muestran un oído) → **los n.º 7, 8 y 10 NO se generan**. **29-10 20:0x: 7b · 8b · 10b · 15 ANULADOS (eran ANALOGÍAS: luces de alarma, cable, panal, ciudad) → los reemplazan 7c · 8c · 10c · 15b, LITERALES (cerebro, vaso sanguíneo, células ciliadas, cabeza acostada); no se genera ninguno de los anulados. Sin stock de respaldo.** Los n.º 1 y 9 siguen con la MISMA imagen y cambia sólo el video (ya nadie se toca la oreja); el nombre del archivo no cambia. El n.º 15 es NUEVO: la ciudad de noche de ad4 va detrás del pip centro y esa regla (08-10) pide fondo sólo 3D → reemplaza al stock, que queda de respaldo (lista al final).
 
 Cómo guardar: cada clip se guarda con el nombre indicado en `Downloads/FOUNDER/FOUNDER-H66-R2-DOS-COSAS/adN/broll/` (la carpeta `broll/` se crea si no existe). El n.º 14 NO lleva imagen nueva: es un 2.º video de la imagen del n.º 13. El n.º 12 lleva ADJUNTA la imagen del n.º 11 (mismo hombre, mismo cuarto). Ningún clip tiene el producto en cuadro.
 
@@ -12,18 +14,21 @@ Cómo guardar: cada clip se guarda con el nombre indicado en `Downloads/FOUNDER/
 | 4 | ad2 | ACTING | 0 → 1,77 «Pitido en el oído,» (pantalla entera) | 1,0 s | `ad2/broll/h66-r2-ad2-colectivo.mp4` |
 | 5 | ad2 | ACTING | 1,77 → 2,61 «dormir mal,» (pantalla entera) | 0,85 s | `ad2/broll/h66-r2-ad2-sillon-noche.mp4` |
 | 6 | ad2 | ACTING | 2,61 → 4,11 «no poder seguir una charla.» (pantalla entera) | 1,5 s | `ad2/broll/h66-r2-ad2-cafe.mp4` |
-| 7 | ad3 | 3D DIGITAL | 0 → 2,88 «Siete señales de que a tu oído» (fondo del croma) | 1,95 s | `ad3/broll/h66-r2-ad3-siete-puntos.mp4` |
-| 8 | ad3 | 3D DIGITAL | 2,88 → 4,49 «no le está llegando lo que necesita» (fondo del croma) | 1,6 s | `ad3/broll/h66-r2-ad3-arteria.mp4` |
+| 7c | ad3 | 3D DIGITAL | 0 → 2,88 «Siete señales de que a tu oído» (fondo del croma) | 1,95 s | `ad3/broll/h66-r2-ad3-cerebro-senales.mp4` |
+| 8c | ad3 | 3D DIGITAL | 2,88 → 4,49 «no le está llegando lo que necesita» (fondo del croma) | 1,6 s | `ad3/broll/h66-r2-ad3-capilar-sangre.mp4` |
 | 9 | ad3 | ACTING | 7,36 → 8,19 «zumbido en el oído.» (insert) | 0,85 s | `ad3/broll/h66-r2-ad3-radio.mp4` |
-| 10 | ad4 | 3D DIGITAL | 0 → 3,16 «Si después de los 50 el zumbido en el oído» (fondo del pip centro) | 2,45 s | `ad4/broll/h66-r2-ad4-caracol-gris.mp4` |
+| 10c | ad4 | 3D DIGITAL | 0 → 3,16 «Si después de los 50 el zumbido en el oído» (fondo del pip centro) | 2,45 s | `ad4/broll/h66-r2-ad4-celulas-ciliadas.mp4` |
 | 11 | ad5 | ACTING | 0 → 2,74 «Si tenés más de 45 y» (fondo del pip esquina) | 1,95 s | `ad5/broll/h66-r2-ad5-se-acuesta.mp4` |
 | 12 | ad5 | ACTING | 2,74 → 4,27 «el pitido en el oído te despierta» (fondo del pip esquina, con TONO) | 1,55 s | `ad5/broll/h66-r2-ad5-se-despierta.mp4` |
 | 13 | ad6 | ACTING | 0 → 3,19 «Si tenés más de 50 y el zumbido en el oído» (abajo del split) | 2,5 s | `ad6/broll/h66-r2-ad6-mesa-sien.mp4` |
 | 14 | ad6 | ACTING | 3,19 → 5,24 «no te deja seguir una charla en la mesa.» (abajo del split) | 2,05 s | `ad6/broll/h66-r2-ad6-mesa-perdido.mp4` |
+| 15b | ad4 | 3D DIGITAL | 3,16 → 4,60 «se pone peor de noche,» (fondo del pip centro) | 1,45 s | `ad4/broll/h66-r2-ad4-cabeza-almohada.mp4` |
 
-Qué se ve, sin repetir: mujer que se graba de noche en la cocina a oscuras (1) · hombre ojeroso que se graba en el espejo del baño (2) · mujer que se graba en un asado ruidoso y niega (3) · hombre en el colectivo que aprieta los dientes (4) · mujer en el sillón de noche que mira el techo (5) · hombre en un café que asiente perdido (6) · 7 puntos rojos que se encienden en el oído interno (7) · arteria cuyo flujo se corta antes del oído (8) · mujer que apaga la radio y el ruido sigue (9) · caracol del oído que se vuelve gris (10) · hombre que apaga la lámpara y se acuesta (11) · el mismo hombre que se despierta de golpe (12) · hombre en la mesa familiar que se masajea la sien (13) · el mismo hombre que mira perdido mientras la familia ríe (14).
+Qué se ve, sin repetir: mujer que se graba de noche en la cocina a oscuras, se queda quieta, la mirada al costado como si oyera algo, y mira cansada (1) · hombre ojeroso que se graba en el espejo del baño (2) · mujer que se graba en un asado ruidoso y niega (3) · hombre en el colectivo que aprieta los dientes (4) · mujer en el sillón de noche que mira el techo (5) · hombre en un café que asiente perdido (6) · cerebro en 3D cuya zona auditiva se enciende en siete puntos rojos (7c) · vaso sanguíneo fino en 3D donde la sangre se frena antes de llegar (8c) · mujer que apaga la radio y se queda helada, como si el ruido siguiera (9) · células ciliadas del oído interno en 3D, dobladas, que tiemblan sin parar (10c) · hombre que apaga la lámpara y se acuesta (11) · el mismo hombre que se despierta de golpe (12) · hombre en la mesa familiar que se masajea la sien (13) · el mismo hombre que mira perdido mientras la familia ríe (14) · cabeza translúcida en 3D acostada en la almohada de noche, con ondas rojas que crecen desde adentro del oído (15b).
 
 ## 1 · ad1 · SELFIE · mujer que se graba de noche en la cocina → `h66-r2-ad1-selfie-cocina.mp4`
+
+(29-10: ya no se toca la oreja: en este formato H67 R2 ad4 ya tiene un insert del oído. La imagen es la misma; cambia sólo el video. Si el video viejo ya se generó, no se usa.)
 
 Nanobanana Pro
 
@@ -34,7 +39,7 @@ ugc, iphone selfie shot. Mujer argentina de 60 años, bata de toalla, se graba c
 Veo 3.1 Lite
 
 ```
-Handheld selfie. The woman touches her ear and stares at the lens, exhausted. No dialogue.
+Handheld selfie. The woman goes still, her eyes drifting to the side as if hearing a faint sound, then stares at the lens, exhausted. No dialogue.
 ```
 
 ## 2 · ad1 · SELFIE · hombre ojeroso en el espejo del baño → `h66-r2-ad1-selfie-espejo.mp4`
@@ -107,35 +112,41 @@ Veo 3.1 Lite
 Static camera. The man nods politely, clearly not following the conversation. No dialogue.
 ```
 
-## 7 · ad3 · 3D DIGITAL · 7 puntos rojos en el oído interno → `h66-r2-ad3-siete-puntos.mp4`
+## 7c · ad3 · 3D DIGITAL · cerebro cuya zona auditiva se enciende en siete puntos → `h66-r2-ad3-cerebro-senales.mp4`
+
+(29-10 20:0x: reemplaza al 7b «luces de alarma», que era una ANALOGÍA. No muestra un oído: en este formato H67 R2 ad6 ya mostró oídos.)
 
 Nanobanana Pro
 
 ```
-Render 3d: oído interno humano completo en penumbra, siete puntos chicos de luz roja repartidos por el caracol y los conductos, apagados todavía, fondo oscuro, luz fría tenue. no text.
+Render 3d: cerebro humano translúcido de perfil, la zona auditiva del costado marcada con siete puntos apagados, fondo oscuro. no text.
 ```
 
 Veo 3.1 Lite
 
 ```
-Push in. The seven red points light up one after another. No dialogue.
+Push in. The seven points on the auditory area light up red one after another. No dialogue.
 ```
 
-## 8 · ad3 · 3D DIGITAL · arteria que no llega al oído → `h66-r2-ad3-arteria.mp4`
+## 8c · ad3 · 3D DIGITAL · vaso sanguíneo fino donde la sangre no llega → `h66-r2-ad3-capilar-sangre.mp4`
+
+(29-10 20:0x: reemplaza al 8b «pulso en un cable», que era una ANALOGÍA.)
 
 Nanobanana Pro
 
 ```
-Render 3d: arteria fina y roja que corre hacia el oído interno, el flujo de sangre brillante se adelgaza y se corta antes de llegar al caracol, fondo oscuro, luz roja tenue. no text.
+Render 3d: vaso sanguíneo fino de cerca, sangre roja que avanza por adentro y se angosta hacia la punta, fondo oscuro. no text.
 ```
 
 Veo 3.1 Lite
 
 ```
-Push in. The glowing blood flow thins out and stops before reaching the ear. No dialogue.
+Push in. The blood flow slows down and stops before reaching the end of the vessel. No dialogue.
 ```
 
-## 9 · ad3 · ACTING · mujer que apaga la radio y el ruido sigue → `h66-r2-ad3-radio.mp4`
+## 9 · ad3 · ACTING · mujer que apaga la radio y se queda helada → `h66-r2-ad3-radio.mp4`
+
+(29-10: ya no se toca la oreja: en este formato H67 R2 ad6 ya mostró oídos. La imagen es la misma; cambia sólo el video. Si el video viejo ya se generó, no se usa.)
 
 Nanobanana Pro
 
@@ -146,21 +157,23 @@ ugc, iphone shot. Mujer argentina de 50 años, delantal, con la mano en la peril
 Veo 3.1 Lite
 
 ```
-Static camera. The woman turns off the radio and freezes, hand on her ear. No dialogue.
+Static camera. The woman turns off the radio and freezes, eyes wide, as if the noise is still there. No dialogue.
 ```
 
-## 10 · ad4 · 3D DIGITAL · caracol del oído que se vuelve gris → `h66-r2-ad4-caracol-gris.mp4`
+## 10c · ad4 · 3D DIGITAL · células ciliadas del oído interno que tiemblan → `h66-r2-ad4-celulas-ciliadas.mp4`
+
+(29-10 20:0x: reemplaza al 10b «panal», que era una ANALOGÍA. Se ven sólo las células por dentro, no una oreja: H67 R2 ad5 ya mostró una oreja de porcelana.)
 
 Nanobanana Pro
 
 ```
-Render 3d: caracol del oído interno flotando en el centro, brillante y rosado, empieza a perder el color desde la punta, fondo azul noche oscuro, luz fría de borde. no text.
+Render 3d: primer plano de las células ciliadas del oído interno, finos pelitos en fila, algunos doblados con brillo rojo, fondo oscuro. no text.
 ```
 
 Veo 3.1 Lite
 
 ```
-Push in. The cochlea slowly fades from pink to dull gray. No dialogue.
+Push in. The bent hair cells tremble nonstop with a red glow. No dialogue.
 ```
 
 ## 11 · ad5 · ACTING · hombre que apaga la lámpara y se acuesta → `h66-r2-ad5-se-acuesta.mp4`
@@ -215,8 +228,18 @@ Veo 3.1 Lite
 Static camera. The family laughs and the man looks from face to face, lost. No dialogue.
 ```
 
-## STOCK nuevo (sin prompt: se baja con `stock_video.py --adoptar`, ID que no esté en ningún `_stock/`)
+## 15b · ad4 · 3D DIGITAL · cabeza acostada de noche con el zumbido que crece → `h66-r2-ad4-cabeza-almohada.mp4`
 
-| hook | tramo en el hook | se usa del clip | búsqueda (inglés) | se guarda en |
-|---|---|---|---|---|
-| ad4 | 3,16 → 4,60 «se pone peor de noche,» (fondo del pip centro, sin gente) | 1,45 s | `city skyline night lights turning off timelapse` (sin carteles legibles) | `FOUNDER-H66-R2-DOS-COSAS/_stock/h66-r2-ad4-ciudad-noche/` |
+(29-10 20:0x: reemplaza al 15 «ciudad de noche», que era una ANALOGÍA. Va detrás del pip centro, por eso es 3D (regla 08-10). La ciudad en stock ya NO es respaldo: tampoco es literal.)
+
+Nanobanana Pro
+
+```
+Render 3d: cabeza translúcida de una persona acostada de perfil sobre una almohada, de noche, ondas rojas suaves dentro del oído, penumbra azul oscura. no text.
+```
+
+Veo 3.1 Lite
+
+```
+Push in. The red waves inside the ear grow bigger and pulse faster. No dialogue.
+```

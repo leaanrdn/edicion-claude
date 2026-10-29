@@ -1,0 +1,12 @@
+{
+ "fecha": "29-10",
+ "quien": "Leandro",
+ "cita": "(15:5x, sobre el tono cuando el b-roll de «zumbido» dura < 1,2 s) 3- si las siguientes frases continuan sobre el zumbido y no cambia un poco de foco a otro objeto(por ejemplo Mentra), si. · 16:0x: si cambia a la compra de Mentra sin seguir abordando el dolor/molestia del zumbido, por ejemplo. debe seguir ahí el tema del zumbido y no es algo que se menciona y \"pasapalabra\".",
+ "reglas_archivo": "reglas/TRANSICIONES-RITMO-SONIDO.md",
+ "reglas_seccion": "## Sonido sobre el b-roll: tinnitus y ambiente (Leandro 08-10)",
+ "reglas_texto": "⛔⛔ (29-10, Leandro, H66 R2 choque 5 · H68 R2 choque 3; aclarada 16:0x) TONO QUE CRUZA AL B-ROLL SIGUIENTE: si el b-roll de «pitido/zumbido» dura menos de lo que pide el tono (1,2 s), el tono PUEDE seguir sobre el b-roll SIGUIENTE (UNA capa, siempre con b-roll en pantalla, también la mitad de b-roll de un split) SÓLO si el TEMA del zumbido SIGUE: las frases que siguen continúan con su dolor/molestia. Vara = el TEMA, no la palabra: si el zumbido sólo se MENCIONA y el guión pasa a otra cosa («pasapalabra»; p. ej. a la compra de Mentra sin seguir con la molestia del zumbido), el tono se corta en el corte de ese b-roll (o se saca el tono de ese hook si queda < 1,2 s). Se decide frase por frase en el `_PLAN-EDICION.md` con el texto que se oye.",
+ "skills": ["edicion-aroll"],
+ "skill_texto": "(29-10, Leandro) Tono tinnitus: puede cruzar al b-roll siguiente sólo si el TEMA del zumbido sigue (las frases siguientes siguen con su dolor/molestia); si sólo se lo menciona y se pasa a otra cosa (p. ej. la compra de Mentra), se corta → reglas/TRANSICIONES-RITMO-SONIDO § Sonido sobre el b-roll.",
+ "recordatorio": "29-10: tono tinnitus cruza al b-roll siguiente SÓLO si el TEMA del zumbido sigue (las frases siguientes siguen con su dolor/molestia; mencionarlo y pasar a otra cosa, p. ej. la compra de Mentra, = se corta) → TRANSICIONES-RITMO-SONIDO § Sonido sobre el b-roll.",
+ "imprevisto": {"sintoma": "(29-10, COORDINADOR H66/H68 R2) b-roll de «zumbido» < 1,2 s: ¿el tono cruza al siguiente?", "causa": "el tono pide ≥ 1,2 s y el clip de la palabra termina antes", "accion": "regla 29-10 (aclarada 16:0x): cruza sólo si el TEMA del zumbido sigue (su dolor/molestia); si se lo menciona y se pasa a otra cosa (p. ej. la compra de Mentra), se corta"}
+}

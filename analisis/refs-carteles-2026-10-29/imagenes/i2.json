@@ -1,0 +1,305 @@
+{
+ "imagen": "i2.png",
+ "tam_px": [
+  455,
+  155
+ ],
+ "ocr": [
+  "1.6M",
+  "2.6M",
+  "1.5M",
+  "4 Meta Ads that convert",
+  "(steal t these)"
+ ],
+ "busqueda_en_videos": [
+  {
+   "video": "v23",
+   "t": 22.733,
+   "score": 0.11,
+   "palabras": 1
+  }
+ ],
+ "medido_en": "el recorte (px del recorte; usar las proporciones relativas)",
+ "renglones": [
+  {
+   "texto": "1.6M",
+   "caja_ocr": [
+    80,
+    16,
+    119,
+    31
+   ],
+   "tinta": [
+    81,
+    17,
+    118,
+    31
+   ],
+   "base_y": 31.0,
+   "alto_x": 14.0,
+   "alto_asc": 14.0,
+   "ancho_tinta": 37,
+   "palabras": 1,
+   "color_letra": "#EFF0E8",
+   "color_palabras": [
+    "#EFF0E8"
+   ],
+   "fondo_local": "#344127",
+   "fondo_movido": true,
+   "fondo_sd": 65.1,
+   "contorno_interior": null,
+   "halo": null,
+   "rel_alto_x": 0.62,
+   "rel_alto_asc": 0.52,
+   "rel_ancho": 0.1,
+   "recorte": "recortes/i2_r1.png",
+   "tipografia_modelo": {
+    "tal_cual": "Redacted-Regular 0.88, ZillaSlabHighlight-Regular 0.08, ZillaSlabHighlight-Bold 0.03",
+    "tinta": "RubikStorm-Regular 0.14, Handjet[ELGR,ELSH,wght] 0.14, CabinSketch-Regular 0.08"
+   }
+  },
+  {
+   "texto": "2.6M",
+   "caja_ocr": [
+    208,
+    16,
+    251,
+    31
+   ],
+   "tinta": [
+    210,
+    17,
+    249,
+    30
+   ],
+   "base_y": 30.0,
+   "alto_x": 13.0,
+   "alto_asc": 13.0,
+   "ancho_tinta": 39,
+   "palabras": 2,
+   "color_letra": "#F0F0F3",
+   "color_palabras": [
+    "#F0EEF4",
+    "#F1F0F4"
+   ],
+   "fondo_local": "#7B7A83",
+   "fondo_movido": true,
+   "fondo_sd": 35.8,
+   "contorno_interior": null,
+   "halo": null,
+   "rel_alto_x": 0.58,
+   "rel_alto_asc": 0.49,
+   "rel_ancho": 0.1,
+   "recorte": "recortes/i2_r2.png",
+   "tipografia_modelo": {
+    "tal_cual": "Redacted-Regular 0.71, ZillaSlabHighlight-Regular 0.19, ZillaSlabHighlight-Bold 0.10",
+    "tinta": "CaesarDressing-Regular 0.15, MiriamLibre-Bold 0.14, CoveredByYourGrace 0.14"
+   }
+  },
+  {
+   "texto": "1.5M",
+   "caja_ocr": [
+    327,
+    18,
+    367,
+    33
+   ],
+   "tinta": [
+    328,
+    20,
+    364,
+    32
+   ],
+   "base_y": 31.0,
+   "alto_x": 8.5,
+   "alto_asc": 10.7,
+   "ancho_tinta": 36,
+   "palabras": 3,
+   "color_letra": "#BFC0B4",
+   "color_palabras": [
+    "#A5C0E2",
+    "#C8BAA6",
+    "#96ACB8"
+   ],
+   "fondo_local": "#957A67",
+   "fondo_movido": true,
+   "fondo_sd": 60.8,
+   "contorno_interior": null,
+   "halo": null,
+   "rel_alto_x": 0.38,
+   "rel_alto_asc": 0.4,
+   "rel_ancho": 0.09,
+   "recorte": "recortes/i2_r3.png",
+   "tipografia_modelo": {
+    "tal_cual": "Redacted-Regular 0.90, ZillaSlabHighlight-Regular 0.05, ZillaSlabHighlight-Bold 0.04",
+    "tinta": "RubikStorm-Regular 0.28, VT323-Regular 0.17, NewRocker-Regular 0.11"
+   }
+  },
+  {
+   "texto": "4 Meta Ads that convert",
+   "caja_ocr": [
+    17,
+    60,
+    407,
+    98
+   ],
+   "tinta": [
+    21,
+    66,
+    405,
+    92
+   ],
+   "base_y": 92.0,
+   "alto_x": 22.5,
+   "alto_asc": 26.0,
+   "ancho_tinta": 384,
+   "palabras": 5,
+   "color_letra": "#FFFFFF",
+   "color_palabras": [
+    "#FFFFFF",
+    "#FFFFFF",
+    "#FFFFFF",
+    "#FFFFFF",
+    "#FEFEFE"
+   ],
+   "fondo_local": "#101216",
+   "fondo_movido": true,
+   "fondo_sd": 76.1,
+   "contorno_interior": null,
+   "halo": {
+    "tipo": "sombra desplazada",
+    "alcance_px": 5,
+    "corrimiento_px": [
+     0,
+     4
+    ],
+    "calce": 0.82,
+    "intensidad": 31,
+    "color": "#020203",
+    "borde": "suave"
+   },
+   "rel_alto_x": 1.0,
+   "rel_alto_asc": 0.97,
+   "rel_ancho": 1.0,
+   "arriba": "1.6M",
+   "interlineado_px": 61.0,
+   "interlineado_sobre_alto": 2.35,
+   "hueco_tinta_px": 35,
+   "hueco_sobre_alto": 1.35,
+   "recorte": "recortes/i2_r4.png",
+   "tipografia_modelo": {
+    "tal_cual": "NewsCycle-Bold 0.21, Archivo[wdth,wght] 0.16, Viga-Regular 0.15",
+    "tinta": "Archivo[wdth,wght] 0.72, Almarai-Bold 0.23, GothicA1-ExtraBold 0.01"
+   }
+  },
+  {
+   "texto": "(steal t these)",
+   "caja_ocr": [
+    110,
+    103,
+    312,
+    147
+   ],
+   "tinta": [
+    115,
+    109,
+    310,
+    149
+   ],
+   "base_y": 136.0,
+   "alto_x": 19.0,
+   "alto_asc": 26.8,
+   "ancho_tinta": 195,
+   "palabras": 2,
+   "color_letra": "#FFFFFE",
+   "color_palabras": [
+    "#FFFFFE",
+    "#FFFEFF"
+   ],
+   "fondo_local": "#08080A",
+   "fondo_movido": true,
+   "fondo_sd": 94.1,
+   "contorno_interior": null,
+   "halo": null,
+   "rel_alto_x": 0.84,
+   "rel_alto_asc": 1.0,
+   "rel_ancho": 0.51,
+   "arriba": "4 Meta Ads that convert",
+   "interlineado_px": 44.0,
+   "interlineado_sobre_alto": 1.64,
+   "hueco_tinta_px": 17,
+   "hueco_sobre_alto": 0.63,
+   "recorte": "recortes/i2_r5.png",
+   "tipografia_modelo": {
+    "tal_cual": "ZillaSlabHighlight-Regular 0.26, ZillaSlabHighlight-Bold 0.13, BaiJamjuree-SemiBold 0.11",
+    "tinta": "Archivo[wdth,wght] 0.85, PostNoBillsJaffna-Bold 0.07, Ramabhadra-Regular 0.03"
+   }
+  }
+ ],
+ "bloques": [
+  {
+   "renglones": [
+    "1.6M",
+    "4 Meta Ads that convert",
+    "(steal t these)"
+   ],
+   "alineacion": "libre"
+  }
+ ],
+ "cajas": [
+  {
+   "color": "#344127",
+   "sd_interior": 3.5,
+   "caja_px": [
+    39,
+    8,
+    145,
+    41
+   ],
+   "toca_borde_del_recorte": [],
+   "radio_aprox_px": 1.7,
+   "renglones": [
+    "1.6M"
+   ],
+   "padding_px": {
+    "izq": 42,
+    "der": 27,
+    "arr": 9,
+    "aba": 10
+   },
+   "padding_sobre_alto": {
+    "izq": 3.0,
+    "der": 1.93,
+    "arr": 0.64,
+    "aba": 0.71
+   }
+  },
+  {
+   "color": "#828189",
+   "sd_interior": 10.0,
+   "caja_px": [
+    169,
+    7,
+    268,
+    41
+   ],
+   "toca_borde_del_recorte": [],
+   "radio_aprox_px": 13.7,
+   "renglones": [
+    "2.6M"
+   ],
+   "padding_px": {
+    "izq": 41,
+    "der": 19,
+    "arr": 10,
+    "aba": 11
+   },
+   "padding_sobre_alto": {
+    "izq": 3.15,
+    "der": 1.46,
+    "arr": 0.77,
+    "aba": 0.85
+   }
+  }
+ ]
+}

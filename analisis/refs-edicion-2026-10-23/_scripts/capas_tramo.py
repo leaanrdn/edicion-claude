@@ -5,6 +5,7 @@ Leandro 23-10 (2.ª vez): las muestras se comieron capas que la ref tiene en el 
 (`scratchpad/refs/vNN/{words,cuts,pose,ocr,zoom}.json`), así la ESPEC arranca de números y no de memoria.
 
 Uso: python capas_tramo.py v10 9.2 12.8
+     python capas_tramo.py v17 3.0 6.0 --base <OUT>   (29-10: carpeta de prep_refs; K = 1080 / ancho del index.json)
 Sale: palabras · cortes · tamaño de la cara por muestra (ZOOM continuo o REENCUADRE en corte) · textos en pantalla.
 Coordenadas en lienzo 1080x1920 (los json están en 720x1280: ×1,5).
 """
@@ -15,6 +16,12 @@ from pathlib import Path
 REFS = Path("C:/Users/user/AppData/Local/Temp/claude/c--Users-user-Downloads-EdicionClaude/"
             "0e53d610-dc9a-49f9-95d9-cc99186653d0/scratchpad/refs")
 K = 1.5
+if "--base" in sys.argv:            # 29-10
+    _i = sys.argv.index("--base"); REFS = Path(sys.argv[_i + 1]); del sys.argv[_i:_i + 2]
+    _idx = REFS / "index.json"
+    if _idx.exists() and len(sys.argv) > 1:
+        _w = json.loads(_idx.read_text(encoding="utf-8")).get(sys.argv[1], {}).get("w")
+        K = 1080 / _w if _w else K
 
 
 def cargar(v, n):

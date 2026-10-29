@@ -1,0 +1,12 @@
+{
+ "fecha": "29-10",
+ "quien": "Leandro",
+ "cita": "(18:2x, pregunta 1 del análisis de refs de carteles: ¿el sub puede bajar al PECHO, ≈ 180 px bajo el mentón, en algunos videos, en vez de pegado a 30-35 px?) 1- si.",
+ "reglas_archivo": "reglas/SUBS-CARTELES-OVERLAYS.md",
+ "reglas_seccion": "## ⛔⛔⛔ Uso del espacio — la regla de la que salen las demás (Leandro 01-10, «esto es fundamental»)",
+ "reglas_texto": "⛔⛔ (29-10, Leandro — AFLOJA el PEGADO 30-35 px como única posición del sub) VARIANTE «SUB EN EL PECHO»: el subtítulo va a ≈ 180 px bajo el mentón (rango medido en las refs 165-230 px: v17, v19 y v20 de `analisis/refs-carteles-2026-10-29/`), FIJO todo el video, como zona de lectura de abajo; arriba queda el hueco para los inserts. En 1-2 videos por tanda, nunca en todos (es una variable más para que las piezas salgan DIFERENTES); el resto sigue PEGADO a cabeza + cuello. Siguen: contraste medido, no tapa cara ni producto, no cruza un cambio de plano, una zona de lectura por tramo. 330-430 px (v21-v23) sólo con el TÍTULO CINÉTICO, si se adopta. ⚠ `auditar_reglas_tanda.py` hoy marca «sub: altura FIJA (no pegado)»: declarar «SUB PECHO» en el plan hasta que la herramienta lo acepte (va con ADQUIRIR refs de carteles).",
+ "skills": ["renovacion", "composicion"],
+ "skill_texto": "(29-10, Leandro) SUB EN EL PECHO (≈ 180 px bajo el mentón, fijo todo el video) = VARIANTE aprobada para 1-2 videos por tanda; el resto PEGADO 30-35 px → reglas/SUBS-CARTELES-OVERLAYS § Uso del espacio.",
+ "recordatorio": "29-10: SUB EN EL PECHO (≈ 180 px bajo el mentón, fijo) = variante aprobada en 1-2 videos por tanda; el resto pegado → SUBS § Uso del espacio.",
+ "imprevisto": null
+}

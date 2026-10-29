@@ -1,0 +1,935 @@
+{
+"language": "es",
+"text": "¿Crees que estás comiendo proteína hasta que la empanas? Y ahí cambia completamente el impacto de esa comida. Porque el pollo, la carne siguen estando, pero ahora vienen acompañados de una carga importante de pan rallado. Y eso significa más glucosa, más insulina y más dificultad para que tu cuerpo utilice grasa como combustible. Por eso muchas personas sienten que comen saludable, pero siguen estancadas. No revisan los pequeños detalles. Y muchas veces son esos detalles los que explican por qué no bajan grasa. La proteína sigue siendo una excelente elección. El problema aparece cuando la disfrazas de carbohidrato. Si querés aprender cuáles son las mejores formas de cocinar proteínas para favorecer la pérdida de grasa, comentá acá abajo la palabra proteína y voy a estar mandando una clase completa sobre esto.",
+"words": [
+{
+"type": "word",
+"text": "¿Crees",
+"start": 0.0,
+"end": 0.24,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "que",
+"start": 0.24,
+"end": 0.38,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "estás",
+"start": 0.38,
+"end": 0.56,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "comiendo",
+"start": 0.56,
+"end": 0.96,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "proteína",
+"start": 0.96,
+"end": 1.52,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "hasta",
+"start": 1.52,
+"end": 1.82,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "que",
+"start": 1.82,
+"end": 2.0,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "la",
+"start": 2.0,
+"end": 2.26,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "empanas?",
+"start": 2.26,
+"end": 2.8,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "Y",
+"start": 2.98,
+"end": 3.1,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "ahí",
+"start": 3.1,
+"end": 3.26,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "cambia",
+"start": 3.26,
+"end": 3.6,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "completamente",
+"start": 3.6,
+"end": 4.44,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "el",
+"start": 4.44,
+"end": 4.78,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "impacto",
+"start": 4.78,
+"end": 5.18,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "de",
+"start": 5.18,
+"end": 5.46,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "esa",
+"start": 5.46,
+"end": 5.62,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "comida.",
+"start": 5.62,
+"end": 5.88,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "Porque",
+"start": 6.1,
+"end": 6.2,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "el",
+"start": 6.2,
+"end": 6.46,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "pollo,",
+"start": 6.46,
+"end": 6.74,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "la",
+"start": 6.8,
+"end": 6.96,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "carne",
+"start": 6.96,
+"end": 7.24,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "siguen",
+"start": 7.24,
+"end": 7.72,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "estando,",
+"start": 7.72,
+"end": 8.14,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "pero",
+"start": 8.24,
+"end": 8.36,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "ahora",
+"start": 8.36,
+"end": 8.58,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "vienen",
+"start": 8.58,
+"end": 8.8,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "acompañados",
+"start": 8.8,
+"end": 9.36,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "de",
+"start": 9.36,
+"end": 9.52,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "una",
+"start": 9.52,
+"end": 9.64,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "carga",
+"start": 9.64,
+"end": 9.9,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "importante",
+"start": 9.9,
+"end": 10.82,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "de",
+"start": 10.82,
+"end": 11.24,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "pan",
+"start": 11.24,
+"end": 11.56,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "rallado.",
+"start": 11.56,
+"end": 12.14,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "Y",
+"start": 12.2,
+"end": 12.3,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "eso",
+"start": 12.3,
+"end": 12.44,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "significa",
+"start": 12.44,
+"end": 12.92,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "más",
+"start": 12.92,
+"end": 13.24,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "glucosa,",
+"start": 13.24,
+"end": 13.82,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "más",
+"start": 14.0,
+"end": 14.18,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "insulina",
+"start": 14.18,
+"end": 14.64,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "y",
+"start": 14.64,
+"end": 14.88,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "más",
+"start": 14.88,
+"end": 15.12,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "dificultad",
+"start": 15.12,
+"end": 15.78,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "para",
+"start": 15.78,
+"end": 16.0,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "que",
+"start": 16.0,
+"end": 16.12,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "tu",
+"start": 16.12,
+"end": 16.28,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "cuerpo",
+"start": 16.28,
+"end": 16.54,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "utilice",
+"start": 16.54,
+"end": 17.08,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "grasa",
+"start": 17.08,
+"end": 17.66,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "como",
+"start": 17.66,
+"end": 18.02,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "combustible.",
+"start": 18.02,
+"end": 18.58,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "Por",
+"start": 18.66,
+"end": 18.76,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "eso",
+"start": 18.76,
+"end": 18.94,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "muchas",
+"start": 18.94,
+"end": 19.2,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "personas",
+"start": 19.2,
+"end": 19.56,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "sienten",
+"start": 19.56,
+"end": 19.98,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "que",
+"start": 19.98,
+"end": 20.18,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "comen",
+"start": 20.18,
+"end": 20.36,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "saludable,",
+"start": 20.36,
+"end": 21.2,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "pero",
+"start": 21.22,
+"end": 21.4,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "siguen",
+"start": 21.4,
+"end": 21.78,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "estancadas.",
+"start": 21.78,
+"end": 22.36,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "No",
+"start": 22.54,
+"end": 22.76,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "revisan",
+"start": 22.76,
+"end": 23.38,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "los",
+"start": 23.38,
+"end": 23.74,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "pequeños",
+"start": 23.74,
+"end": 24.32,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "detalles.",
+"start": 24.32,
+"end": 24.74,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "Y",
+"start": 24.86,
+"end": 25.06,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "muchas",
+"start": 25.06,
+"end": 25.2,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "veces",
+"start": 25.2,
+"end": 25.42,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "son",
+"start": 25.42,
+"end": 25.6,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "esos",
+"start": 25.6,
+"end": 25.86,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "detalles",
+"start": 25.86,
+"end": 26.28,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "los",
+"start": 26.28,
+"end": 26.5,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "que",
+"start": 26.5,
+"end": 26.8,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "explican",
+"start": 26.8,
+"end": 27.08,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "por",
+"start": 27.08,
+"end": 27.36,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "qué",
+"start": 27.36,
+"end": 27.44,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "no",
+"start": 27.44,
+"end": 27.64,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "bajan",
+"start": 27.64,
+"end": 27.94,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "grasa.",
+"start": 27.94,
+"end": 28.22,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "La",
+"start": 28.22,
+"end": 28.5,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "proteína",
+"start": 28.5,
+"end": 28.8,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "sigue",
+"start": 28.8,
+"end": 28.98,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "siendo",
+"start": 28.98,
+"end": 29.22,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "una",
+"start": 29.22,
+"end": 29.46,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "excelente",
+"start": 29.46,
+"end": 29.76,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "elección.",
+"start": 29.76,
+"end": 30.22,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "El",
+"start": 30.38,
+"end": 30.48,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "problema",
+"start": 30.48,
+"end": 30.72,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "aparece",
+"start": 30.72,
+"end": 31.08,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "cuando",
+"start": 31.08,
+"end": 31.4,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "la",
+"start": 31.4,
+"end": 31.6,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "disfrazas",
+"start": 31.6,
+"end": 32.08,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "de",
+"start": 32.08,
+"end": 32.44,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "carbohidrato.",
+"start": 32.44,
+"end": 33.06,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "Si",
+"start": 33.22,
+"end": 33.28,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "querés",
+"start": 33.28,
+"end": 33.48,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "aprender",
+"start": 33.48,
+"end": 33.88,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "cuáles",
+"start": 33.88,
+"end": 34.16,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "son",
+"start": 34.16,
+"end": 34.32,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "las",
+"start": 34.32,
+"end": 34.62,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "mejores",
+"start": 34.62,
+"end": 34.9,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "formas",
+"start": 34.9,
+"end": 35.22,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "de",
+"start": 35.22,
+"end": 35.42,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "cocinar",
+"start": 35.42,
+"end": 35.84,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "proteínas",
+"start": 35.84,
+"end": 36.46,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "para",
+"start": 36.46,
+"end": 36.72,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "favorecer",
+"start": 36.72,
+"end": 37.4,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "la",
+"start": 37.4,
+"end": 37.6,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "pérdida",
+"start": 37.6,
+"end": 37.88,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "de",
+"start": 37.88,
+"end": 38.04,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "grasa,",
+"start": 38.04,
+"end": 38.22,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "comentá",
+"start": 38.48,
+"end": 38.58,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "acá",
+"start": 38.58,
+"end": 38.74,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "abajo",
+"start": 38.74,
+"end": 38.94,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "la",
+"start": 38.94,
+"end": 39.08,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "palabra",
+"start": 39.08,
+"end": 39.5,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "proteína",
+"start": 39.5,
+"end": 40.06,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "y",
+"start": 40.06,
+"end": 40.24,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "voy",
+"start": 40.24,
+"end": 40.32,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "a",
+"start": 40.32,
+"end": 40.32,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "estar",
+"start": 40.32,
+"end": 40.48,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "mandando",
+"start": 40.48,
+"end": 40.72,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "una",
+"start": 40.72,
+"end": 40.9,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "clase",
+"start": 40.9,
+"end": 41.12,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "completa",
+"start": 41.12,
+"end": 41.64,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "sobre",
+"start": 41.64,
+"end": 41.94,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "esto.",
+"start": 41.94,
+"end": 42.12,
+"speaker_id": null
+}
+],
+"aviso": "",
+"idioma_detectado": [
+"es",
+0.998
+]
+}

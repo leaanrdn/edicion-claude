@@ -1,12 +1,33 @@
 # -*- coding: utf-8 -*-
 """Línea de tiempo en TEXTO por referencia (sale de prep_refs.py). Todo en lienzo 1080x1920.
-    python build_timeline.py <OUT> [v01,v02]   -> <OUT>/vNN/TIMELINE.md"""
+    python build_timeline.py <OUT> [v01,v02]   -> <OUT>/vNN/TIMELINE.md
+    python build_timeline.py <OUT> --refs <refs.json> [--cuadros]
+29-10: `--refs` = sólo los ids de esa lista · con OCR CADA cuadro (prep_refs --paso 1) o `--cuadros`, textos, inserts y cortes
+llevan su N.º DE CUADRO exacto (c<n>) · si existe vNN/aperturas.json (aperturas.py) se resume al final. Importable (los
+argumentos se leen en `_args`, no al importar)."""
 import sys, os, json, re, unicodedata, statistics as st
 
-OUT = sys.argv[1]
-ONLY = sys.argv[2].split(",") if len(sys.argv) > 2 and sys.argv[2] else None
+OUT = None
+ONLY = None
+CUADROS = False    # 29-10: forzar n.º de cuadro aunque el OCR no sea cada cuadro
+RAPIDO = False     # 29-10: juntar_aperturas sin reiniciar tras cada unión (OCR cada cuadro); lo prende --refs / --cuadros
 K = 1.5            # ancho real -> 1080; main() lo recalcula POR VIDEO (H62 ya viene en 1080: con 1,5 fijo todo salía ×1,5, 23-10)
 HARD = 0.35        # escena >= esto = corte seguro
+
+
+def _args(argv):
+    global OUT, ONLY, CUADROS, RAPIDO
+    argv = list(argv)
+    if "--cuadros" in argv:
+        CUADROS = RAPIDO = True; argv.remove("--cuadros")
+    refs = None
+    if "--refs" in argv:
+        i = argv.index("--refs"); refs = argv[i + 1]; del argv[i:i + 2]
+        RAPIDO = True
+    OUT = argv[0]
+    ONLY = argv[1].split(",") if len(argv) > 1 and argv[1] else None
+    if refs and not ONLY:
+        ONLY = [r["id"] for r in json.load(open(refs, encoding="utf-8"))]
 
 
 def norm(s):
@@ -136,30 +157,58 @@ def juntar_aperturas(ev, words, dt):
         e.setdefault("partes", [])      # lecturas a medio armar ANTES de que aparezca entero (= la apertura)
         e.setdefault("variantes", 0)    # lecturas distintas del mismo texto al mismo tiempo (ruido del OCR: no es animación)
         e.setdefault("t0o", e["t0"])
+    def junta(p, e):
+        """¿p se junta en e? (y lo junta). Igual que siempre; sólo se sacó del bucle para la ruta RAPIDO."""
+        if _vsolapa(p, e) < 0.5:
+            return False
+        corto = p["t1"] - p["t0"] <= 0.25 + 1e-6
+        pegado = -dt * 0.5 <= e["t0"] - p["t1"] <= 2.5 * dt
+        # misma 1.ª letra: «B» → «BRONCA» sí; «que es» → «el que» (dos subtítulos seguidos) no
+        prefijo = (len(p["n"]) <= len(e["n"]) and p["n"][:1] == e["n"][:1] and
+                   SM(None, p["n"], e["n"][:len(p["n"])]).ratio() >= 0.5)
+        variante = (min(p["t1"], e["t1"]) - max(p["t0"], e["t0"]) >= 0.5 * (p["t1"] - p["t0"])
+                    and SM(None, p["n"], e["n"]).ratio() >= 0.7 and len(e["h"]) >= len(p["h"]))
+        apertura = corto and pegado and prefijo and p["t0o"] < e["t0o"]
+        if (apertura or variante) and not (corto and palabra_dicha(p)):
+            if apertura:
+                e["partes"] += [(p["t0o"], p["txt"])] + p["partes"]
+            else:
+                e["variantes"] += 1 + p["variantes"]
+                e["partes"] += p["partes"]
+                e["t0o"] = min(e["t0o"], p["t0o"])     # la variante que apareció antes marca cuándo está entero
+            e["t0"] = min(e["t0"], p["t0"])
+            return True
+        return False
+
     vivos = list(ev)
     cambio = True
-    while cambio:
+    if RAPIDO:
+        # 29-10: con OCR CADA cuadro (v20: 1059 lecturas, 748 cortas) volver a empezar tras cada unión es O(n³) y no
+        # termina. Acá: pasadas completas sin reiniciar + descarte previo por tiempo (apertura y variante exigen que e
+        # empiece ≤ 2,5 cuadros después del fin de p y no termine antes de que p empiece). Resultado = el mismo criterio
+        # de unión; puede cambiar el ORDEN en que se juntan las cadenas largas.
+        while cambio:
+            cambio = False
+            muertos = set()
+            for p in list(vivos):
+                if id(p) in muertos:
+                    continue
+                for e in vivos:
+                    if (e is p or id(e) in muertos or e["t0"] > p["t1"] + 2.5 * dt + 1e-6
+                            or e["t1"] < p["t0"] - 0.5 * dt - 1e-6):
+                        continue
+                    if junta(p, e):
+                        muertos.add(id(p))
+                        cambio = True
+                        break
+            vivos = [e for e in vivos if id(e) not in muertos]
+    while cambio and not RAPIDO:
         cambio = False
         for p in vivos:
             for e in vivos:
-                if e is p or _vsolapa(p, e) < 0.5:
+                if e is p:
                     continue
-                corto = p["t1"] - p["t0"] <= 0.25 + 1e-6
-                pegado = -dt * 0.5 <= e["t0"] - p["t1"] <= 2.5 * dt
-                # misma 1.ª letra: «B» → «BRONCA» sí; «que es» → «el que» (dos subtítulos seguidos) no
-                prefijo = (len(p["n"]) <= len(e["n"]) and p["n"][:1] == e["n"][:1] and
-                           SM(None, p["n"], e["n"][:len(p["n"])]).ratio() >= 0.5)
-                variante = (min(p["t1"], e["t1"]) - max(p["t0"], e["t0"]) >= 0.5 * (p["t1"] - p["t0"])
-                            and SM(None, p["n"], e["n"]).ratio() >= 0.7 and len(e["h"]) >= len(p["h"]))
-                apertura = corto and pegado and prefijo and p["t0o"] < e["t0o"]
-                if (apertura or variante) and not (corto and palabra_dicha(p)):
-                    if apertura:
-                        e["partes"] += [(p["t0o"], p["txt"])] + p["partes"]
-                    else:
-                        e["variantes"] += 1 + p["variantes"]
-                        e["partes"] += p["partes"]
-                        e["t0o"] = min(e["t0o"], p["t0o"])     # la variante que apareció antes marca cuándo está entero
-                    e["t0"] = min(e["t0"], p["t0"])
+                if junta(p, e):
                     vivos.remove(p)
                     cambio = True
                     break
@@ -224,6 +273,57 @@ def zoom_fondo_txt(zf, a, b):
     return zt
 
 
+def aperturas_txt(A):
+    """29-10: resumen de vNN/aperturas.json (aperturas.py): entrada y salida de cada texto en CUADROS."""
+    T = [o for o in (A.get("textos") or []) if o]
+    L = [f"## Aperturas cuadro a cuadro (aperturas.py; {len(T)} textos con caja OCR ≥ {A.get('alto_min')} px)"
+         + (f" {A['aviso']}" if A.get("aviso") else ""),
+         "c<1.er leído>–c<último leído> | «texto» | centro y · alto caja OCR | ENTRA tipo · cuadros (c→c) · alfa y opac por "
+         "cuadro · 1.er cuadro visible vs la caja estable (alto ×, ancho ×, dy/dx en altos/anchos) | SALE ídem",
+         "(alfa = COBERTURA de los píxeles del texto entero · opac = INTENSIDAD; 1 = entero. Aprox.: «fondo se mueve» ≥ 0,25 o "
+         "«reemplaza» = ensuciado. Cada cuadro con su caja OCR y su caja de tinta: vNN/aperturas.json)"]
+
+    def fmt(x):
+        r = x.get("resumen") or {}
+        s = r.get("tipo", "?")
+        if r.get("cuadros", 0) >= 2:
+            s += (f" · {r['cuadros']} cuadros (c{r['desde_c']}→c{r['hasta_c']}) · alfa "
+                  + "·".join(f"{v:.2f}" for v in r.get("alfa", [])[:12]) + " · opac "
+                  + "·".join(f"{v:.2f}" for v in r.get("opac", [])[:12]))
+        if "escala_alto" in r and r.get("cuadros", 0) >= 2:
+            s += (f" · 1.er visible alto ×{r['escala_alto']:.2f} ancho ×{r['escala_ancho']:.2f}"
+                  f" dy {r['dy_altos']:+.2f} dx {r['dx_anchos']:+.2f}")
+        av = []
+        if r.get("piso"):
+            av.append(f"piso {r['piso']:.2f} sin el texto")
+        if (x.get("fondo_mueve") or 0) >= 0.25:
+            av.append(f"fondo se mueve {x['fondo_mueve']:.2f}")
+        if x.get("reemplaza"):
+            av.append(f"reemplaza a «{x['reemplaza'][:24]}»")
+        if x.get("lo_reemplaza"):
+            av.append(f"lo reemplaza «{x['lo_reemplaza'][:24]}»")
+        return s + (f" [{'; '.join(av)}]" if av else "")
+
+    secos = []
+    for o in T:
+        if o.get("error"):
+            L.append(f"c{o.get('c_in')}–c{o.get('c_out')} | «{o.get('texto')}» | {o['error']}")
+            continue
+        en, sa = o.get("entrada") or {}, o.get("salida") or {}
+        ne, ns = (en.get("resumen") or {}).get("cuadros", 0), (sa.get("resumen") or {}).get("cuadros", 0)
+        if ne <= 1 and ns <= 1:
+            secos.append(f"c{o['c_in']}–c{o['c_out']} «{o['texto'][:22]}» ({(en.get('resumen') or {}).get('tipo', '?')}"
+                         f" / {(sa.get('resumen') or {}).get('tipo', '?')})")
+            continue
+        c = o["caja_ocr"]
+        col = en.get("color_letra") or sa.get("color_letra")
+        L.append(f"c{o['c_in']}–c{o['c_out']} | «{o['texto']}» | y {(c[1] + c[3]) / 2 / 19.2:.0f} % · {o['alto_ocr']} px"
+                 + (f" · letra {col}" if col else "") + f" | ENTRA {fmt(en)} | SALE {fmt(sa)}")
+    if secos:
+        L.append(f"Entran y salen en ≤ 1 cuadro ({len(secos)}): " + " · ".join(secos))
+    return L
+
+
 def main():
     global K
     idx = json.load(open(os.path.join(OUT, "index.json"), encoding="utf-8"))
@@ -248,6 +348,9 @@ def main():
         dt = st.median([b[0] - a[0] for a, b in zip(O, O[1:])]) if len(O) > 1 else 1 / 3
         denso = dt <= 0.1
         cada = f"cada {round(dt * info['fps'])} cuadros ({dt:.3f} s)"
+        fps = info["fps"]
+        cuad = CUADROS or round(dt * fps) <= 1        # 29-10: OCR cada cuadro -> n.º de cuadro exacto
+        fc = (lambda t: f"c{round(t * fps)}") if cuad else (lambda t: "")
         L = [f"# {vid} — {info['archivo']}", f"{dur:.1f} s · {info['w']}x{info['h']} · {info['fps']} fps · idioma {info['lang']}",
              "Coordenadas en LIENZO 1080x1920, PRIMERO respecto del ENCUADRE: techo y=0 · piso y=1920 · laterales x=0 y x=1080 "
              "(Leandro 23-10); la zona respecto de la cabeza/cuerpo también vale, de complemento. Mecánico: interpretar, no creer a ciegas.", ""]
@@ -264,8 +367,13 @@ def main():
         hard = [c for c in C if c[1] >= HARD]
         soft = [c for c in C if c[1] < HARD]
         L.append(f"## Cortes de plano (escena ffmpeg) — {len(hard)} seguros (≥{HARD}) · {len(soft)} dudosos 0,15-0,35 (zoom seco, flash, movimiento o corte suave)")
-        L.append("seguros: " + " · ".join(f"{t:.2f}" for t, s in hard))
-        L.append("dudosos: " + " · ".join(f"{t:.2f}({s:.2f})" for t, s in soft))
+        if cuad:
+            L.append(f"(c<n> = n.º de cuadro del video a {fps:g} fps, desde c0; el corte cae en el 1.er cuadro del plano nuevo)")
+            L.append("seguros: " + " · ".join(f"{t:.2f} {fc(t)}" for t, s in hard))
+            L.append("dudosos: " + " · ".join(f"{t:.2f} {fc(t)}({s:.2f})" for t, s in soft))
+        else:
+            L.append("seguros: " + " · ".join(f"{t:.2f}" for t, s in hard))
+            L.append("dudosos: " + " · ".join(f"{t:.2f}({s:.2f})" for t, s in soft))
         if hard:
             planos = [b - a for a, b in zip([0] + [c[0] for c in hard], [c[0] for c in hard] + [dur])]
             L.append(f"duración de plano: mediana {st.median(planos):.2f} s · min {min(planos):.2f} · max {max(planos):.2f} · {len(planos)} planos")
@@ -325,6 +433,9 @@ def main():
         ev = juntar_aperturas(eventos_texto(O), words, dt)
         L.append(f"## Textos en pantalla (OCR {cada}; {len(ev)} eventos) — t0–t1 | texto | px de la caja al techo · piso · lateral izq · lateral der | centro y % del alto | alto renglón (caja OCR) | ancho % | zona vs cabeza | ¿lo dice la voz?")
         L.append("(alto caja OCR ≈ 1,3-1,4 × altura de MAYÚSCULA; texto de pantallas/UI/afiches también aparece acá)")
+        if cuad:
+            L.append("(29-10: cada renglón arranca con c<1.er cuadro leído>–c<último cuadro leído>; el OCR lee un texto cuando ya es "
+                     "LEGIBLE: un fundido o una escala pueden empezar 1-4 cuadros antes → `aperturas.json` / sección Aperturas)")
         rows = []
         for e in sorted(ev, key=lambda e: (e["t0"], e["cy"])):
             hh = st.median(e["h"]) * K; ww = st.median(e["w"]) * K
@@ -334,7 +445,7 @@ def main():
             rows.append((e, hh, ww, z, dd))
             cx, cy = e["cx"] * K, e["cy"] * K
             bordes = (f"techo {cy - hh / 2:.0f} · piso {1920 - cy - hh / 2:.0f} · izq {cx - ww / 2:.0f} · der {1080 - cx - ww / 2:.0f}")
-            L.append(f"{e['t0']:.2f}–{e['t1'] + dt:.2f} | {e['txt']} | {bordes} | y {cy / 19.2:.0f} % | {hh:.0f} | {ww / 1080 * 100:.0f} % | {z} | {dd}"
+            L.append((f"{fc(e['t0'])}–{fc(e['t1'])} " if cuad else "") + f"{e['t0']:.2f}–{e['t1'] + dt:.2f} | {e['txt']} | {bordes} | y {cy / 19.2:.0f} % | {hh:.0f} | {ww / 1080 * 100:.0f} % | {z} | {dd}"
                      + (f" | {e['apertura']}" if e.get("apertura") else ""))
         L.append("")
         # resumen de la zona de subtítulo probable
@@ -365,8 +476,12 @@ def main():
                 c = e.get("caja") or []
                 cj = f"{c[0] * 1080:.0f}, {c[1] * 1920:.0f}, {c[2] * 1080:.0f}, {c[3] * 1920:.0f}" if len(c) == 4 else "?"
                 ap, sa = e.get("apertura") or {}, e.get("salida") or {}
-                L.append(f"{e['tipo']} | {e['t0']:.2f}–{e['t1']:.2f} | {e['t1'] - e['t0']:.2f} s | {cj} | "
+                L.append(f"{e['tipo']} | " + (f"{fc(e['t0'])}–{fc(e['t1'])} " if cuad else "")
+                         + f"{e['t0']:.2f}–{e['t1']:.2f} | {e['t1'] - e['t0']:.2f} s | {cj} | "
                          f"{ap.get('tipo') or ap.get('motivo') or 'con el corte'} | {sa.get('tipo') or sa.get('motivo') or 'con el corte'}")
+        fa = os.path.join(d, "aperturas.json")
+        if os.path.exists(fa):
+            L += [""] + aperturas_txt(json.load(open(fa, encoding="utf-8")))
         fu = os.path.join(d, "FUENTES.md")
         if os.path.exists(fu):
             L += ["", open(fu, encoding="utf-8").read().rstrip()]
@@ -375,4 +490,5 @@ def main():
 
 
 if __name__ == "__main__":
+    _args(sys.argv[1:])
     main()

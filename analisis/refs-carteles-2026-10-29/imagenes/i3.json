@@ -1,0 +1,172 @@
+{
+ "imagen": "i3.png",
+ "tam_px": [
+  423,
+  112
+ ],
+ "ocr": [
+  "NO TEMUESTRESSOLO",
+  "EI cafecito, el cuaderno. la",
+  "computadora, selfie, el auto,"
+ ],
+ "busqueda_en_videos": [
+  {
+   "video": "v19",
+   "t": 3.067,
+   "score": 0.17,
+   "palabras": 1
+  },
+  {
+   "video": "v20",
+   "t": 21.933,
+   "score": 0.17,
+   "palabras": 1
+  }
+ ],
+ "medido_en": "el recorte (px del recorte; usar las proporciones relativas)",
+ "renglones": [
+  {
+   "texto": "NO TEMUESTRESSOLO",
+   "caja_ocr": [
+    42,
+    18,
+    351,
+    41
+   ],
+   "tinta": [
+    44,
+    20,
+    350,
+    39
+   ],
+   "base_y": 39.0,
+   "alto_x": 18.0,
+   "alto_asc": 19.0,
+   "ancho_tinta": 306,
+   "palabras": 4,
+   "color_letra": "#FDFCFB",
+   "color_palabras": [
+    "#FEFCF9",
+    "#FDFDFC",
+    "#FDFCFB",
+    "#FCFCFC"
+   ],
+   "fondo_local": "#23221F",
+   "fondo_movido": true,
+   "fondo_sd": 73.7,
+   "contorno_interior": null,
+   "halo": null,
+   "rel_alto_x": 1.0,
+   "rel_alto_asc": 1.0,
+   "rel_ancho": 0.86,
+   "recorte": "recortes/i3_r1.png",
+   "tipografia_modelo": {
+    "tal_cual": "MontserratSubrayada-Bold 0.61, ZillaSlabHighlight-Bold 0.19, ZillaSlabHighlight-Regular 0.13",
+    "tinta": "Almarai-Bold 0.50, BeVietnamPro-SemiBold 0.17, Archivo[wdth,wght] 0.09"
+   }
+  },
+  {
+   "texto": "EI cafecito, el cuaderno. la",
+   "caja_ocr": [
+    18,
+    47,
+    377,
+    69
+   ],
+   "tinta": [
+    19,
+    48,
+    375,
+    68
+   ],
+   "base_y": 65.0,
+   "alto_x": 12.0,
+   "alto_asc": 17.0,
+   "ancho_tinta": 356,
+   "palabras": 6,
+   "color_letra": "#F9F7EF",
+   "color_palabras": [
+    "#F7F2E9",
+    "#FAF6EC",
+    "#F9F8F5",
+    "#F9F9F7",
+    "#FAF6ED",
+    "#F6F8F9"
+   ],
+   "fondo_local": "#70614C",
+   "fondo_movido": true,
+   "fondo_sd": 79.5,
+   "contorno_interior": null,
+   "halo": null,
+   "rel_alto_x": 0.67,
+   "rel_alto_asc": 0.89,
+   "rel_ancho": 1.0,
+   "arriba": "NO TEMUESTRESSOLO",
+   "interlineado_px": 26.0,
+   "interlineado_sobre_alto": 1.37,
+   "hueco_tinta_px": 9,
+   "hueco_sobre_alto": 0.47,
+   "recorte": "recortes/i3_r2.png",
+   "tipografia_modelo": {
+    "tal_cual": "ZillaSlabHighlight-Regular 1.00, ZillaSlabHighlight-Bold 0.00, Redacted-Regular 0.00",
+    "tinta": "GFSNeohellenic 0.57, NanumMyeongjo-ExtraBold 0.16, NanumMyeongjo-Bold 0.07"
+   }
+  },
+  {
+   "texto": "computadora, selfie, el auto,",
+   "caja_ocr": [
+    16,
+    71,
+    373,
+    94
+   ],
+   "tinta": [
+    18,
+    72,
+    374,
+    94
+   ],
+   "base_y": 89.0,
+   "alto_x": 12.0,
+   "alto_asc": 16.6,
+   "ancho_tinta": 356,
+   "palabras": 4,
+   "color_letra": "#F9F6EF",
+   "color_palabras": [
+    "#FAF7F1",
+    "#F6F3ED",
+    "#FAF3EB",
+    "#FAF5ED"
+   ],
+   "fondo_local": "#857D6B",
+   "fondo_movido": true,
+   "fondo_sd": 66.2,
+   "contorno_interior": null,
+   "halo": null,
+   "rel_alto_x": 0.67,
+   "rel_alto_asc": 0.87,
+   "rel_ancho": 1.0,
+   "arriba": "EI cafecito, el cuaderno. la",
+   "interlineado_px": 24.0,
+   "interlineado_sobre_alto": 1.41,
+   "hueco_tinta_px": 4,
+   "hueco_sobre_alto": 0.24,
+   "recorte": "recortes/i3_r3.png",
+   "tipografia_modelo": {
+    "tal_cual": "ZillaSlabHighlight-Regular 1.00, ZillaSlabHighlight-Bold 0.00, Redacted-Regular 0.00",
+    "tinta": "GFSNeohellenic 0.66, Mali-Regular 0.12, Inconsolata-SemiExpandedRegular 0.10"
+   }
+  }
+ ],
+ "bloques": [
+  {
+   "renglones": [
+    "NO TEMUESTRESSOLO",
+    "EI cafecito, el cuaderno. la",
+    "computadora, selfie, el auto,"
+   ],
+   "alineacion": "centrada"
+  }
+ ],
+ "cajas": []
+}

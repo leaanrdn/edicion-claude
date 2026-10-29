@@ -1,0 +1,12 @@
+{
+ "fecha": "29-10",
+ "quien": "Leandro",
+ "cita": "(19:5x) los que faltan excepto el n1, son malos. son malos porque SON ANALOGÍAS. NADA DE ANALOGÍAS YA TE LO DIJE MIL VECES",
+ "reglas_archivo": "reglas/BROLL.md",
+ "reglas_seccion": "## Estilos por video",
+ "reglas_texto": "⛔⛔⛔ (29-10, Leandro, H66 R2) NADA DE ANALOGÍAS en ningún clip (b-roll, insert, fondo de croma/pip, 3D, Flow, stock): el clip muestra LO QUE SE DICE, literal — la persona con el síntoma, o el mecanismo real en 3D (células ciliadas, zona auditiva del cerebro, vaso sanguíneo, nervio). Un objeto que «se parece» (campana, panal, alarma, cable con pulso, ciudad que se apaga, semáforo, pava, diapasón, vidrio empañado, caño con humedad) = ANALOGÍA = PROHIBIDO, aunque sirva para esquivar «una oreja es una oreja» (FORMATO REPETIDO): ahí se cambia a OTRA parte literal del mecanismo o a la persona en otra situación. Vara antes de escribir el prompt: «¿el clip muestra la cosa que se nombra o algo que se le parece?». Regla madre: `reglas/PROMPTS-E-IMAGENES.md` § CLIPS METÁFORA PROHIBIDOS (18-10).",
+ "skills": ["renovacion"],
+ "skill_texto": "(29-10, Leandro) NADA DE ANALOGÍAS en ningún clip, tampoco para esquivar FORMATO REPETIDO: oreja → otra parte literal del mecanismo en 3D o la persona en otra situación, nunca campana/panal/alarma/cable/ciudad → reglas/BROLL.md + PROMPTS-E-IMAGENES § CLIPS METÁFORA.",
+ "recordatorio": "29-10: NADA DE ANALOGÍAS en clips (ni para esquivar FORMATO REPETIDO): mecanismo literal en 3D o la persona; campana/panal/alarma/cable/ciudad = prohibido.",
+ "imprevisto": {"sintoma": "(29-10, COORDINADOR H66 R2) prompts 7b alarmas · 8b cable · 10b panal · 15 ciudad = analogías; Leandro los rechazó («NADA DE ANALOGÍAS»)", "causa": "el ejemplo de FORMATO REPETIDO (FOUNDER-GRABACION-REAL l. 440) decía «oreja → campana»; la prohibición 18-10 vive sólo en PROMPTS-E-IMAGENES; ningún gate lee los prompts", "accion": "ejemplo corregido a alternativas literales; regla en BROLL + skill + recordatorio; falta gate léxico de prompts (HERRAMIENTA)"}
+}

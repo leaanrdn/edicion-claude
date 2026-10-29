@@ -1,0 +1,5 @@
+{
+  // 29-10 (Leandro «si»): Pylance apagado en este proyecto: ocupaba 1,7 GB y frenaba el gate de RAM (quien_frena.py).
+  // Para volver a prenderlo: borrar este renglón.
+  "python.languageServer": "None"
+}

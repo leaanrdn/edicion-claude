@@ -1,0 +1,12 @@
+{
+ "fecha": "29-10",
+ "quien": "Leandro",
+ "cita": "(15:4x, sobre la pregunta «¿acepto que un hook tenga clips de un solo estilo?») 4 si, pero no en cada video de la renovada. mientras propongas cosas distintas, genial",
+ "reglas_archivo": "reglas/BROLL.md",
+ "reglas_seccion": "## Estilos por video (20-10)",
+ "reglas_texto": "⛔⛔ (29-10, Leandro — AFLOJA el «nunca un solo estilo de b-roll en un video» del 20-10) Un video (en FOUNDER, el HOOK con su escena continua) PUEDE llevar clips de UN solo estilo de la lista cerrada (p. ej. 3 × 3D, o 2 ACTING de la misma escena), pero NO en TODOS los videos de la renovada: al menos uno alterna estilos, y entre videos los estilos y las ideas tienen que ser DISTINTOS («mientras propongas cosas distintas, genial»). El `_PLAN-EDICION.md` anota qué videos van con un solo estilo y cuál. Cierra la pregunta 3 (H67 R2) y los choques H66 R2 n.º 2 y H68 R2 n.º 4 (quedan como están). Lo entregado no se toca.",
+ "skills": ["prompteo", "renovacion"],
+ "skill_texto": "(29-10, Leandro — afloja el 20-10) Un video PUEDE llevar b-roll de UN solo estilo, pero nunca TODOS los de la renovada; entre videos, estilos e ideas distintos → reglas/BROLL.md § Estilos por video.",
+ "recordatorio": "29-10: un video PUEDE ir con b-roll de UN solo estilo, pero nunca TODOS los de la renovada; entre videos, estilos e ideas distintos → BROLL § Estilos por video.",
+ "imprevisto": {"sintoma": "(29-10, COORDINADOR H66-H68 R2) choque «un solo estilo de b-roll» en hooks de escena continua", "causa": "la regla 20-10 lo prohibía en todo video", "accion": "regla 29-10: se permite, pero nunca en todos los videos de la renovada; estilos e ideas distintos entre videos"}
+}

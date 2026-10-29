@@ -7,7 +7,12 @@ Por video: cuts.json (escena ffmpeg) · ocr.json (RapidOCR) · pose.json (YOLO p
 · sheets/sNN.jpg (1 cuadro/s, 6x2, con tiempo) · words.json · _tiempos.json (segundos por parte).
 24-10 (Leandro): textos en pantalla (OCR) y zoom (ORB) CADA 2 CUADROS del video (`PASO`); la cabeza (YOLO) sigue a 3 por s.
 `--paso 10` = como el 23-10 (3 por s a 30 fps), para comparar. Sólo para el análisis de RECURSOS DE EDICIÓN.
-Cachea: lo que ya existe no se rehace."""
+Cachea: lo que ya existe no se rehace.
+29-10 (2.ª vez que se usa → reusable): `--refs <refs.json>` = lista [{id, archivo (ruta ABSOLUTA), lang}] en vez de los 16
+del 23-10 fijos (sin el flag, todo igual). Un video de menos de 720 de ancho (v20 = 360x640) se copia ESCALADO a 720 (lanczos):
+así los umbrales en px de toda la cadena (tarados a 720) valen igual y build_timeline lleva a 1080 con K = 1,5; el index guarda
+`escalado_de`. `--ocr-gpu` = RapidOCR en CUDA en el paso «frames» (0,053 vs 0,15 s/cuadro, 29-10); mirar `nvidia-smi` antes.
+Whisper: con `lang` es se detecta el idioma en los primeros 30 s; si sale otro con p ≥ 0,7, se usa ese (queda en words.json)."""
 import sys, os, json, glob, shutil, subprocess, re, time
 import numpy as np, cv2
 
@@ -20,6 +25,13 @@ PASO = 2           # textos (OCR) y zoom (ORB): 1 de cada PASO cuadros del video
 ARGS = sys.argv[1:]
 if "--paso" in ARGS:
     _i = ARGS.index("--paso"); PASO = max(1, int(ARGS[_i + 1])); del ARGS[_i:_i + 2]
+REFS = None        # 29-10: --refs <refs.json>
+if "--refs" in ARGS:
+    _i = ARGS.index("--refs"); REFS = ARGS[_i + 1]; del ARGS[_i:_i + 2]
+OCR_GPU = "--ocr-gpu" in ARGS
+if OCR_GPU:
+    ARGS.remove("--ocr-gpu")
+ANCHO_MIN = 720    # 29-10: debajo de esto el mp4 se copia escalado a 720 de ancho
 OUT = ARGS[0]
 ONLY = ARGS[1].split(",") if len(ARGS) > 1 and ARGS[1] else None
 STEPS = ARGS[2].split(",") if len(ARGS) > 2 else ["copy", "cuts", "frames", "eventos", "zoomfondo", "whisper"]
@@ -49,6 +61,10 @@ VIDS = [
     ("h5", "H62-HOOK5/H62-HOOK5", "es"),
     ("h6", "H62-HOOK6/H62-HOOK6", "es"),
 ]
+if REFS:
+    # 29-10: la lista viene de afuera; `archivo` es una ruta absoluta (nombres con emojis/comillas: se resuelven con glob al
+    # armar el refs.json, nunca a mano en bash)
+    VIDS = [(r["id"], r["archivo"], r.get("lang", "es")) for r in json.load(open(REFS, encoding="utf-8"))]
 
 
 def log(*a):
@@ -68,13 +84,25 @@ def probe(f):
 
 def step_copy(vid, pref):
     dst = os.path.join(OUT, f"{vid}.mp4")
-    # 25-10: los hooks de H62 ya no están en su subcarpeta: también se busca el nombre suelto (ASK CLAUDE/H62-HOOK2.mp4)
-    m = next((x for x in (glob.glob(os.path.join(f, p + "*.mp4")) for f in FUENTES
-                          for p in dict.fromkeys((pref, os.path.basename(pref)))) if x), [])
+    if os.path.isabs(pref) and os.path.exists(pref):        # 29-10: --refs trae la ruta absoluta
+        m = [pref]
+    else:
+        # 25-10: los hooks de H62 ya no están en su subcarpeta: también se busca el nombre suelto (ASK CLAUDE/H62-HOOK2.mp4)
+        m = next((x for x in (glob.glob(os.path.join(f, p + "*.mp4")) for f in FUENTES
+                              for p in dict.fromkeys((pref, os.path.basename(pref)))) if x), [])
     assert len(m) == 1, (vid, m)
+    escalado = None
     if not os.path.exists(dst):
-        shutil.copy2(m[0], dst)
-    return os.path.basename(m[0]), dst
+        o = probe(m[0])
+        if o["w"] < ANCHO_MIN:
+            # 29-10 (v20 = 360x640): copia ESCALADA a 720 de ancho; el audio va tal cual (Whisper)
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", m[0], "-vf", f"scale={ANCHO_MIN}:-2:flags=lanczos",
+                            "-c:v", "libx264", "-crf", "12", "-preset", "fast", "-pix_fmt", "yuv420p", "-c:a", "copy", dst],
+                           check=True)
+            escalado = f"{o['w']}x{o['h']}"
+        else:
+            shutil.copy2(m[0], dst)
+    return os.path.basename(m[0]), dst, escalado
 
 
 def step_cuts(vid, src, d):
@@ -101,7 +129,11 @@ def step_frames(vid, src, d, info):
         return
     from rapidocr_onnxruntime import RapidOCR
     from ultralytics import YOLO
-    ocr = RapidOCR()
+    if OCR_GPU:
+        import torch  # noqa: F401  (trae las DLL de cuDNN/cuBLAS que onnxruntime-gpu necesita; = eventos_video.py)
+        ocr = RapidOCR(det_use_cuda=True, cls_use_cuda=True, rec_use_cuda=True)
+    else:
+        ocr = RapidOCR()
     pose = YOLO(os.path.join(REPO, "yolov8n-pose.pt"))
     orb = cv2.ORB_create(nfeatures=800)
     bf = cv2.BFMatcher(cv2.NORM_HAMMING, crossCheck=True)
@@ -198,7 +230,7 @@ def step_frames(vid, src, d, info):
     json.dump(P, open(os.path.join(d, "pose.json"), "w"))
     json.dump(Z, open(os.path.join(d, "zoom.json"), "w"))
     json.dump({"paso": PASO, "fps_video": fps_v, "cuadros_video": i, "cuadros_ocr": len(O), "cuadros_pose": len(P),
-               "seg": {k: round(v, 1) for k, v in seg.items()}},
+               "ocr_en": "gpu" if OCR_GPU else "cpu", "seg": {k: round(v, 1) for k, v in seg.items()}},
               open(os.path.join(d, "_tiempos.json"), "w"), indent=1)
 
 
@@ -381,13 +413,29 @@ def step_whisper(todo):
         if os.path.exists(out):
             continue
         model = model or T.cargar_modelo()
+        detectado = None
+        if REFS:
+            # 29-10 (pedido: «lang = es; si Whisper detecta otro, usá ese»): idioma de los primeros 30 s
+            import whisper
+            try:
+                mel = whisper.log_mel_spectrogram(whisper.pad_or_trim(whisper.load_audio(src)),
+                                                  n_mels=model.dims.n_mels).to(model.device)
+                _, probs = model.detect_language(mel)
+                top = max(probs, key=probs.get)
+                detectado = [top, round(float(probs[top]), 3)]
+            except Exception as ex:          # sin detección se sigue con el declarado
+                log(vid, "whisper: no se pudo detectar el idioma", repr(ex)[:120]); top, probs = lang, {lang: 1.0}
+            if top != lang and probs[top] >= 0.7:
+                log(vid, "whisper: declarado", lang, "· detectado", top, round(float(probs[top]), 2), "→ se usa", top)
+                lang = top
         log(vid, "whisper", lang)
         if lang == "es":
             texto, words, aviso = T.transcribir(src, model)
         else:
             r = model.transcribe(src, language=lang, word_timestamps=True, fp16=False)
             texto, words, aviso = r["text"].strip(), T._palabras(r), ""
-        json.dump({"language": lang, "text": texto, "words": words, "aviso": aviso},
+        json.dump({"language": lang, "text": texto, "words": words, "aviso": aviso,
+                   **({"idioma_detectado": detectado} if detectado else {})},
                   open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
 
 
@@ -400,9 +448,10 @@ def main():
         if ONLY and vid not in ONLY:
             continue
         d = os.path.join(OUT, vid); os.makedirs(d, exist_ok=True)
-        name, src = step_copy(vid, pref)
+        name, src, escalado = step_copy(vid, pref)
         info = probe(src)
-        idx[vid] = {"archivo": name, "lang": lang, **info}
+        escalado = escalado or idx.get(vid, {}).get("escalado_de")
+        idx[vid] = {"archivo": name, "lang": lang, **info, **({"escalado_de": escalado} if escalado else {})}
         json.dump(idx, open(idx_f, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         todo.append((vid, src, d, lang))
         if "cuts" in STEPS:

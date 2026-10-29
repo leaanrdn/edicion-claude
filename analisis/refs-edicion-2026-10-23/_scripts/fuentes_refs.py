@@ -6,8 +6,14 @@ palabra más ancha (repartida por caracteres dentro de la caja del renglón)."""
 import sys, os, json, re, subprocess
 import numpy as np, cv2
 
-OUT = sys.argv[1]
-ONLY = sys.argv[2].split(",") if len(sys.argv) > 2 and sys.argv[2] else None
+_A = list(sys.argv[1:])
+_REFS = None
+if "--refs" in _A:            # 29-10: --refs <refs.json> = sólo esos ids (la carpeta OUT ya la arma prep_refs)
+    _i = _A.index("--refs"); _REFS = _A[_i + 1]; del _A[_i:_i + 2]
+OUT = _A[0]
+ONLY = _A[1].split(",") if len(_A) > 1 and _A[1] else None
+if _REFS and not ONLY:
+    ONLY = [r["id"] for r in json.load(open(_REFS, encoding="utf-8"))]
 REPO = r"C:\Users\user\Downloads\EdicionClaude"
 PYV = os.path.join(REPO, ".venv-voz", "Scripts", "python.exe")
 K = 1.5

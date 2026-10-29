@@ -1,0 +1,172 @@
+{
+ "imagen": "i1.png",
+ "tam_px": [
+  600,
+  183
+ ],
+ "ocr": [
+  "TE ENSENO",
+  "EdICIOn De COLOr,",
+  "en capcul"
+ ],
+ "busqueda_en_videos": [
+  {
+   "video": "v18",
+   "t": 8.267,
+   "score": 0.25,
+   "palabras": 1
+  },
+  {
+   "video": "v22",
+   "t": 19.333,
+   "score": 0.25,
+   "palabras": 1
+  },
+  {
+   "video": "v23",
+   "t": 4.167,
+   "score": 0.25,
+   "palabras": 1
+  }
+ ],
+ "aviso_ocr": "el detector juntó renglones en una caja gigante: se partió por franjas y se releyó",
+ "medido_en": "el recorte (px del recorte; usar las proporciones relativas)",
+ "renglones": [
+  {
+   "texto": "TE ENSENO",
+   "caja_ocr": [
+    48,
+    20,
+    517,
+    80
+   ],
+   "tinta": [
+    61,
+    1,
+    519,
+    82
+   ],
+   "base_y": 78.0,
+   "alto_x": 57.0,
+   "alto_asc": 57.5,
+   "ancho_tinta": 458,
+   "palabras": 2,
+   "color_letra": "#FFFFFF",
+   "color_palabras": [
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "fondo_local": "#2F1B1C",
+   "fondo_movido": true,
+   "fondo_sd": 90.2,
+   "contorno_interior": null,
+   "halo": null,
+   "rel_alto_x": 1.0,
+   "rel_alto_asc": 1.0,
+   "rel_ancho": 0.97,
+   "recorte": "recortes/i1_r1.png",
+   "tipografia_modelo": {
+    "tal_cual": "Honk[MORF,SHLN] 0.19, SpectralSC-ExtraBold 0.12, IMFeFCsc28P 0.09",
+    "tinta": "Honk[MORF,SHLN] 0.48, MontserratSubrayada-Bold 0.19, DiplomataSC-Regular 0.08"
+   }
+  },
+  {
+   "texto": "EdICIOn De COLOr,",
+   "caja_ocr": [
+    25,
+    84,
+    562,
+    122
+   ],
+   "tinta": [
+    35,
+    84,
+    509,
+    122
+   ],
+   "base_y": 121.0,
+   "alto_x": 37.0,
+   "alto_asc": 37.0,
+   "ancho_tinta": 474,
+   "palabras": 3,
+   "color_letra": "#FFFFFF",
+   "color_palabras": [
+    "#FFFFFF",
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "fondo_local": "#130C0C",
+   "fondo_movido": true,
+   "fondo_sd": 89.9,
+   "contorno_interior": null,
+   "halo": null,
+   "rel_alto_x": 0.65,
+   "rel_alto_asc": 0.64,
+   "rel_ancho": 1.0,
+   "arriba": "TE ENSENO",
+   "interlineado_px": 43.0,
+   "interlineado_sobre_alto": 0.75,
+   "hueco_tinta_px": 2,
+   "hueco_sobre_alto": 0.03,
+   "recorte": "recortes/i1_r2.png",
+   "tipografia_modelo": {
+    "tal_cual": "ZillaSlabHighlight-Regular 0.51, ZillaSlabHighlight-Bold 0.37, MontserratSubrayada-Bold 0.10",
+    "tinta": "Ranchers-Regular 0.34, LuckiestGuy-Regular 0.31, Poppins-ExtraBold 0.13"
+   }
+  },
+  {
+   "texto": "en capcul",
+   "caja_ocr": [
+    380,
+    123,
+    551,
+    165
+   ],
+   "tinta": [
+    386,
+    129,
+    526,
+    166
+   ],
+   "base_y": 152.0,
+   "alto_x": 23.0,
+   "alto_asc": 23.0,
+   "ancho_tinta": 140,
+   "palabras": 2,
+   "color_letra": "#F4E3BF",
+   "color_palabras": [
+    "#F5E3BF",
+    "#F4E3BF"
+   ],
+   "fondo_local": "#180D0D",
+   "fondo_movido": true,
+   "fondo_sd": 93.4,
+   "contorno_interior": null,
+   "halo": null,
+   "rel_alto_x": 0.4,
+   "rel_alto_asc": 0.4,
+   "rel_ancho": 0.3,
+   "arriba": "EdICIOn De COLOr,",
+   "interlineado_px": 31.0,
+   "interlineado_sobre_alto": 0.84,
+   "hueco_tinta_px": 7,
+   "hueco_sobre_alto": 0.19,
+   "recorte": "recortes/i1_r3.png",
+   "tipografia_modelo": {
+    "tal_cual": "LibreCaslonText-Italic[wght] 0.68, Playball-Regular 0.07, Pushster-Regular 0.04",
+    "tinta": "Codystar-Regular 0.79, Codystar-Light 0.14, RubikPixels-Regular 0.01"
+   }
+  }
+ ],
+ "bloques": [
+  {
+   "renglones": [
+    "TE ENSENO",
+    "EdICIOn De COLOr,",
+    "en capcul"
+   ],
+   "alineacion": "derecha"
+  }
+ ],
+ "cajas": []
+}

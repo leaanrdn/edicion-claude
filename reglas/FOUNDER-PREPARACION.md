@@ -29,7 +29,7 @@ Regla de orden vigente que ya lo respalda: «La preparación es CORTA y va antes
 | B-roll de hooks: Flow, banco o stock | H60, H61, H63, H64, H65, H66, H67, H68 (cambió 3 veces en H65-H68) | La regla del 28-10 ya lo cierra: Flow nuevo si se puede; si no, banco NUNCA usado; si no, stock nuevo. Cuerpos sin cambio. Leandro no tiene acceso a Flow | no queda ni banco nuevo ni stock para cubrir un hook |
 | Mismo cuerpo y `--sin-luz` | H60, H61, H63, H64 | Mismo cuerpo `FOUNDER-CUERPO-RENOVADAS-sinmusica.mp4`, `--sin-luz`; sólo varían hooks. Contestado «sí» siempre | llegó un cuerpo nuevo (H66-H68 lo fueron) |
 | Cartel sí o no por video | H60, H61, H63, H64 | POOL variable (regla 23-10): algunos sin cartel, otros con texto eventual, nunca igual en toda la tanda. El plan lo decide | un cartel del doc madre quedaría largo y no se puede reescribir |
-| Colores de acento | H61, H64 | Paleta Mentra (25-10) | un color fuera de paleta |
+| Colores de texto | H61, H64 | LIBRES (29-10, pisa la paleta Mentra): armonía del video (1 base + ≤2 acentos, uno domina) y contraste medido | — (si no llega al contraste: sombreado, o caja sólo en cartel) |
 | B-roll no repetido | H60, H64 | `broll_reuso_founder.py` más ventana «últimas 6» para `pitido/` y `sublingual/` (gate pendiente, ver 5 abajo) | el gate da rojo y no hay reemplazo |
 | Música de los completos | H61, H63, H64, H65, H66, H67, H68 | Una pista de la pool por completo, no repetida con la tanda anterior, ≤ 3 s más corta con fade OK (25-10), `--musica` con extensión | la pool no alcanza (#85: 7 pistas, H66 usó 6) → avisar ANTES de planear |
 | Frasco del banco | H66, H67, H68 | Frasco 0 salvo que el guión lo nombre | el guión lo exige |

@@ -1,0 +1,12 @@
+{
+ "fecha": "29-10",
+ "quien": "Leandro",
+ "cita": "(19:0x, pregunta 5 del análisis de refs de carteles, tras ver MUESTRA-FAB-CAJA-SELECCION.mp4: la CAJA DE SELECCIÓN —marco fino con manijas, SIN relleno, como en Canva— ¿cuenta como «caja» para el texto eventual? Reco: no cuenta, se permite máx. 1 por video y el contraste se mide sobre el texto) 5- esto debe ir 1 o 2 veces por video.",
+ "reglas_archivo": "reglas/SUBS-CARTELES-OVERLAYS.md",
+ "reglas_seccion": "## Cartel vs texto eventual (21-10 noche)",
+ "reglas_texto": "⛔⛔ (29-10, Leandro — EXCEPCIÓN al «el texto eventual JAMÁS lleva recuadro/caja/fondo»; refs v18/v19 de `analisis/refs-carteles-2026-10-29/`; muestra `Downloads/_PREVIEW/MUESTRA-FAB-CAJA-SELECCION.mp4`) CAJA DE SELECCIÓN = marco FINO con manijas en las esquinas, SIN relleno (como la selección de Canva), alrededor de la palabra clave de un texto eventual. NO cuenta como caja: no tapa el fondo, es un trazo. Va 1 o 2 veces en el video que la usa (pisa la reco «máx. 1»); es un recurso más del pool, no va en todos los videos de la tanda. Condiciones: la palabra se lee SIN el marco (el contraste del eventual se mide sobre el TEXTO, no sobre el marco); el marco no tapa la cara ni cruza un corte; vive lo mismo que su eventual. Sigue AFUERA la caja CON relleno (la píldora de v18): el eventual no lleva fondo. Motor: hoy no está en `presets_texto` → entra con ADQUIRIR (refs de carteles); antes de eso no se planea en una pieza real.",
+ "skills": ["renovacion", "composicion"],
+ "skill_texto": "(29-10, Leandro) CAJA DE SELECCIÓN (marco fino con manijas, sin relleno) en el texto eventual: no cuenta como caja; 1 o 2 por video en el video que la usa; contraste medido sobre el texto; la caja con relleno sigue afuera → reglas/SUBS-CARTELES-OVERLAYS § Cartel vs texto eventual.",
+ "recordatorio": "29-10: texto eventual con CAJA DE SELECCIÓN (marco fino sin relleno) = permitido, 1 o 2 por video en el que la usa; contraste sobre el texto; caja con relleno sigue afuera → SUBS-CARTELES-OVERLAYS § Cartel vs texto eventual.",
+ "imprevisto": null
+}

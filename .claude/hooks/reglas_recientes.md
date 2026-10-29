@@ -478,3 +478,14 @@
 - (29-10) 29-10 Leandro: prompt de video (Veo/Flow) → «Push in.», NUNCA «Slow push-in» (ya no funciona). Docs entregados no se corrigen → reglas/PROMPTS-E-IMAGENES.md.
 - (29-10) 29-10: FOUNDER — último hook entregado → COMPLETOS DE UNA, sin esperar preguntas abiertas (música por cadena, pool agotado = permutar).
 - (29-10) 29-10: cartel del doc = SIEMPRE si el doc trae texto (sin doc, sin cartel); variar TIPO de cartel y POSICIÓN por video (menú en SUBS-CARTELES-OVERLAYS § Arranque).
+- (29-10) 29-10: colores de texto LIBRES (cartel, sub y eventual: estilos estándar de redes; pisa la paleta Mentra 25-10); siguen contraste medido, armonía del video, sub/eventual sin caja y «ENVÍO GRATIS» en mayúsculas → SUBS-CARTELES-OVERLAYS § PALETA.
+- (29-10) 29-10: análisis de refs con Opus = lo confiable de la medición local NO se re-verifica; Opus sólo lo que ningún script mide + lo poco confiable; FRAME POR FRAME (`--paso 1`, aperturas cuadro a cuadro) → PROMPTS-E-IMAGENES § Análisis de la referencia.
+- (29-10) 29-10: un video PUEDE ir con b-roll de UN solo estilo, pero nunca TODOS los de la renovada; entre videos, estilos e ideas distintos → BROLL § Estilos por video.
+- (29-10) 29-10: LETTERBOX = sub apilado (4 tipografías fijas) O sólo el subtítulo; si se repite entre renovadas, variar eso + lado, cita, insert, zoom y color → FOUNDER-GRABACION-REAL § LETTERBOX.
+- (29-10) 29-10: tono tinnitus cruza al b-roll siguiente SÓLO si el TEMA del zumbido sigue (las frases siguientes siguen con su dolor/molestia; mencionarlo y pasar a otra cosa, p. ej. la compra de Mentra, = se corta) → TRANSICIONES-RITMO-SONIDO § Sonido sobre el b-roll.
+- (29-10) 29-10: SUB EN EL PECHO (≈ 180 px bajo el mentón, fijo) = variante aprobada en 1-2 videos por tanda; el resto pegado → SUBS § Uso del espacio.
+- (29-10) 29-10: textos eventuales DENSOS (≈ 1 cada 3 s, palabra clave real) en 1-2 videos por tanda; el resto CURADO; nunca con karaoke/k-bold → FOUNDER-GRABACION-REAL § 5.
+- (29-10) 29-10: sub DOS PESOS / KEYWORD (palabra clave ×1,4-1,8, sin eventuales encima) y DESENFOQUE (sub de 1 renglón); nunca 48-50 px; sólo con el motor ADQUIRIDO → SUBS-CARTELES-OVERLAYS § ANIMACIÓN según el MODO.
+- (29-10) 29-10: texto eventual con CAJA DE SELECCIÓN (marco fino sin relleno) = permitido, 1 o 2 por video en el que la usa; contraste sobre el texto; caja con relleno sigue afuera → SUBS-CARTELES-OVERLAYS § Cartel vs texto eventual.
+- (29-10) 29-10 20:2x: cartel/texto estático en TODOS los videos; sin doc madre lo escribe el coordinador en el plan (literal, sin analogías); variar tipo (a-j) y posición.
+- (29-10) 29-10: NADA DE ANALOGÍAS en clips (ni para esquivar FORMATO REPETIDO): mecanismo literal en 3D o la persona; campana/panal/alarma/cable/ciudad = prohibido.

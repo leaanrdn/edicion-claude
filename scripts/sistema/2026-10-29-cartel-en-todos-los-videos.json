@@ -1,0 +1,12 @@
+{
+ "fecha": "29-10",
+ "quien": "Leandro",
+ "cita": "(20:1x) RECUERDA PONER CARTELES/TEXTO ESTATICO EN TODOS LOS VIDEOS · (20:2x) no tienen docs madre? entonces crealos tu",
+ "reglas_archivo": "reglas/SUBS-CARTELES-OVERLAYS.md",
+ "reglas_seccion": "## Arranque (0-3 s): POOL de recursos que VARÍA por video (23-10)",
+ "reglas_texto": "⛔⛔⛔ (29-10 20:2x, Leandro, TODAS las renovadas, FOUNDER incluido — PISA «sin texto en el doc → sin cartel» de la regla 29-10 03:3x y el «algunos sí, otros no» de 03:0x) CARTEL / TEXTO ESTÁTICO EN TODOS LOS VIDEOS. Si el doc madre trae el texto → ese, verbatim. Si NO hay doc o no trae texto → lo ESCRIBE EL COORDINADOR en el plan de la tanda (columna «cartel» con texto + tipo + posición) antes de lanzar el editor: dice de arranque que el video trata del pitido/zumbido en el oído (el problema, LITERAL, nunca una analogía), ≤15 car. MAYÚSC. / ≤22 en oración, ≤3 renglones, no repite palabra por palabra el sub del mismo instante, distinto en cada video de la tanda. TIPO (menú a-j) y POSICIÓN varían por video; rojo ≤ mitad de la tanda. Arranca en 0 s, fijo, una sola altura, no tapa cabeza/cuello/insert/sub; dura el hook (si un insert full lo taparía, termina antes del insert). RÉPLICA: sigue copiando su referencia. Lo ya entregado: versión nueva sólo si Leandro la pide (H66 R2 ad2 sí, -v2).",
+ "skills": ["renovacion"],
+ "skill_texto": "(29-10 20:2x, Leandro) CARTEL EN TODOS LOS VIDEOS: del doc madre si lo trae; si no, lo escribe el coordinador en el plan (problema literal del pitido/zumbido, sin analogías, ≤15 MAYÚSC./≤22 oración, distinto por video) con TIPO (menú a-j) y POSICIÓN variados → reglas/SUBS-CARTELES-OVERLAYS § Arranque.",
+ "recordatorio": "29-10 20:2x: cartel/texto estático en TODOS los videos; sin doc madre lo escribe el coordinador en el plan (literal, sin analogías); variar tipo (a-j) y posición.",
+ "imprevisto": {"sintoma": "(29-10, COORDINADOR H66 R2) plan con «sin cartel en los 6» porque FOUNDER no trae docx; Leandro: «cartel en TODOS los videos, si no hay doc crealos vos»", "causa": "la regla 03:3x decía «sin doc → sin cartel»", "accion": "regla 29-10 20:2x: cartel siempre; sin doc lo escribe el coordinador en el plan antes del editor"}
+}
