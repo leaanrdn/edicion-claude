@@ -486,6 +486,9 @@
 - (29-10) 29-10: SUB EN EL PECHO (≈ 180 px bajo el mentón, fijo) = variante aprobada en 1-2 videos por tanda; el resto pegado → SUBS § Uso del espacio.
 - (29-10) 29-10: textos eventuales DENSOS (≈ 1 cada 3 s, palabra clave real) en 1-2 videos por tanda; el resto CURADO; nunca con karaoke/k-bold → FOUNDER-GRABACION-REAL § 5.
 - (29-10) 29-10: sub DOS PESOS / KEYWORD (palabra clave ×1,4-1,8, sin eventuales encima) y DESENFOQUE (sub de 1 renglón); nunca 48-50 px; sólo con el motor ADQUIRIDO → SUBS-CARTELES-OVERLAYS § ANIMACIÓN según el MODO.
-- (29-10) 29-10: texto eventual con CAJA DE SELECCIÓN (marco fino sin relleno) = permitido, 1 o 2 por video en el que la usa; contraste sobre el texto; caja con relleno sigue afuera → SUBS-CARTELES-OVERLAYS § Cartel vs texto eventual.
 - (29-10) 29-10 20:2x: cartel/texto estático en TODOS los videos; sin doc madre lo escribe el coordinador en el plan (literal, sin analogías); variar tipo (a-j) y posición.
 - (29-10) 29-10: NADA DE ANALOGÍAS en clips (ni para esquivar FORMATO REPETIDO): mecanismo literal en 3D o la persona; campana/panal/alarma/cable/ciudad = prohibido.
+- (29-10) 29-10 21:0x: CAJA DE SELECCIÓN = UN SOLO video por renovada, sólo en un CARTEL/texto estático SIN FONDO, sobre UNA sola palabra clave (animación); nunca en el eventual ni el sub.
+- (29-10) 29-10 21:1x: lo que MUESTRA cada b-roll no se repite (dos oídos 3D = repetido), PARA TODO (video, renovada, tanda y contra lo ya hecho); partir de los b-rolls que Leandro aprobó.
+- (29-10) 29-10: 3D = receta R74 (otro sistema del cuerpo, otra cosa que se mueve, otro color, ~25 palabras); tabla de la renovada sin repetidos.
+- (29-10) 29-10 22:1x: subestilo 3D «ESTADO ENFERMO» (parte del cuerpo enferma, viva y literal; modelo R68 clip 26) = herramienta de diversificación de b-rolls.

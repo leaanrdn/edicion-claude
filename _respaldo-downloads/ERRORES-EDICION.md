@@ -2,6 +2,14 @@
 
 Una sección por día/tanda, la más nueva arriba. Cada error: **qué pasó → por qué → qué se hizo → qué falta**.
 
+## 29-10 · H66 R2 FOUNDER + arreglos de H68/H69
+
+| # | pieza | qué pasó | por qué | qué se hizo | qué falta |
+|---|---|---|---|---|---|
+| 94 | H69 R1 ad6 (entregada ayer) | Al rehacer el letterbox (para que no baje a Gonza) se re-renderizó y se PISÓ el video entregado en `FINAL CLAUDE/`. Vos dijiste después que lo de ayer quedaba como estaba | El programa de edición guarda siempre con el mismo nombre y no mira si ese video ya se entregó; yo no hice copia antes | Se repuso con la copia interna de ese video y se comparó contra el completo del Drive: es el mismo (99,5 % igual, sólo re-codificado) | Que el programa haga la copia solo antes de pisar algo entregado |
+| 95 | H66 R3 (propuesta, todavía no mostrada) | El b-roll propuesto eran casi todas ANALOGÍAS (semáforo, mancha de humedad, campana, vúmetro, mosquito, álbum de fotos) | Se escribió antes de la regla «nada de analogías» de ayer a la tarde | Se está rehaciendo con b-roll literal antes de mostrártela | — |
+| 96 | H69 R2 n.º 11 (prompt) | La silueta celeste era una ilustración, no «5.000 personas» | Al sacar las cajitas (analogía) se fue a otra figura que tampoco era lo que se dice | Cambiada por una tribuna 3D llena de gente de 45-70 años que gira a mirar a cámara (3D porque Gonza va al centro) | — |
+
 ## 28-10 · H67 FOUNDER (noche, sin parar) — R1 SILENCIO (6 hooks) + cuerpo SI + 6 completos · y H68
 
 | # | pieza | qué pasó | por qué | qué se hizo | qué falta |

@@ -1,0 +1,12 @@
+{
+ "fecha": "29-10",
+ "quien": "Leandro",
+ "cita": "(21:0x, a «¿CAJA DE SELECCIÓN en todos los videos?») 1- no. ademas eso solo es en el cartel/texto estatico; (animacion).",
+ "reglas_archivo": "reglas/SUBS-CARTELES-OVERLAYS.md",
+ "reglas_seccion": "## Cartel vs texto eventual (21-10 noche)",
+ "reglas_texto": "⛔⛔ (29-10 21:0x, Leandro — CORRIGE la de 19:0x de arriba) La CAJA DE SELECCIÓN (marco fino con manijas, sin relleno, como Canva) va SÓLO en el CARTEL / TEXTO ESTÁTICO, como ANIMACIÓN del cartel (aparece la selección sobre el texto fijo). NUNCA en el texto eventual ni en el sub (el eventual sigue JAMÁS con caja ni marco). NO va en todos los videos: es un recurso del pool de animaciones del cartel, 1 o 2 veces en el video que la usa. Siguen: contraste medido sobre el texto · no tapa cara · no cruza un corte · motor = recién con ADQUIRIR (refs de carteles).",
+ "skills": ["renovacion", "composicion"],
+ "skill_texto": "(29-10 21:0x, Leandro, CORRIGE la de 19:0x) CAJA DE SELECCIÓN = sólo en el CARTEL/texto estático, como animación; nunca en el eventual ni en el sub; no en todos los videos (pool, 1-2 en el que la usa) → reglas/SUBS-CARTELES-OVERLAYS § Cartel vs texto eventual.",
+ "recordatorio": "29-10 21:0x: CAJA DE SELECCIÓN sólo en el CARTEL/texto estático (animación), nunca en el eventual; no en todos los videos.",
+ "imprevisto": {"sintoma": "(29-10, COORDINADOR) la regla de 19:0x puso la CAJA DE SELECCIÓN sobre el texto EVENTUAL; Leandro: «eso solo es en el cartel/texto estatico; (animacion)»", "causa": "la pregunta del análisis de refs se formuló sobre el eventual («¿cuenta como caja para el eventual?») y la respuesta «1 o 2 veces por video» se asentó sobre esa premisa sin confirmar a qué clase de texto iba", "accion": "regla corregida (cartel estático, animación); al asentar una respuesta, confirmar la CLASE de texto (sub · cartel · eventual)"}
+}

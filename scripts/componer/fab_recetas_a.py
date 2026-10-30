@@ -135,37 +135,62 @@ SEGUNDO_RENGLON = [  # (entra con la palabra, hasta la frase siguiente, 1.er ren
     (0.90, 1.84, 'HAY MÁS DE', '5000 personas'),
     (4.62, 5.27, 'A ESCUCHAR', 'el silencio'),
 ]
+# 29-10 20:5x (HERRAMIENTA, «ya te dije. dame muestra.»): A = RÉPLICA de v17 CAPA POR CAPA (regla 23-10 «muestra de una
+# ref = réplica de todo el tramo, no adaptada a la casa»: el sub de v17 también) · B = el mismo recurso CON NUESTRO SUB
+# (el 2.º renglón con la letra, el tamaño y la sombra del sub: parte del sub, no un texto aparte). Se quitó la de v19
+# (zoom-blur ×1,4): es la FÓRMULA eventual de v19, otro recurso.
+V17_SUB = ('inter-semi', 67)            # v17: grotesca semibold, mayúscula ≈ 48-50 px (Inter SemiBold 67 → 49)
+V17_BLANCO = hexrgb('#FFFBF8')
+V17_CLAVE = ('dmserif', 120)            # v17: serif display amarilla, mayúscula ≈ 80 px (sub : clave ≈ 0,6 : 1)
+
+
+def _v17(txt):
+    """La frase como la escribe v17: minúscula, mayúscula sólo al empezar la oración (y en nombres propios)."""
+    t = txt.lower()
+    for a, b in (('hay ', 'Hay '), ('argentina', 'Argentina')):
+        t = t.replace(a, b)
+    return t
 
 
 @receta('SUB-2DO-RENGLON', 'SUB CON 2.º RENGLÓN EVENTUAL',
-        'el sub va en 1 renglón y sólo a veces aparece debajo un 2.º renglón con lo que SIGUE de la frase (no repite '
-        'palabras); 1 = como v17: serif amarilla que sube · 2 = como v19: la letra del sub, más grande, con zoom',
-        'nuevo', 'ad6', 0.0, 7.0, parte='P', ref='v17 CLAVE SERIF (continuación del sub) · v19 FÓRMULA',
-        variantes=[('1', 'serif amarilla que sube (v17)'), ('2', 'misma letra, más grande (v19)')])
+        'el sub va en 1 renglón y SÓLO A VECES le aparece debajo un 2.º renglón con lo que SIGUE de la frase (no '
+        'repite palabras del 1.º; siempre dice algo); A = réplica de v17 entera (sub en el pecho + serif amarilla que '
+        'sube) · B = con nuestro sub (el 2.º renglón con la misma letra del sub)',
+        'nuevo', 'ad6', 0.0, 7.0, parte='P', ref='v17 (sub + CLAVE serif = continuación de la frase)',
+        variantes=[('A', 'como la ref v17'), ('B', 'con nuestro sub')])
 def r_sub_2do_renglon(c):
-    base1 = c.B['sub_top'] + alto_mayus(SUB_ALIAS, SUB_PX)
+    if c.var == 'A':                                      # sub de v17: pecho (mayúscula a 180 px del mentón), CORTE
+        al, px = V17_SUB
+        base1 = c.B['menton'] + 180 + alto_mayus(al, px)
+
+        def renglon1(txt):
+            s = texto(_v17(txt), al, px, V17_BLANCO, tracking=-1.5)        # interletra apretada, como v17
+            # 'fuerte': con la «nube» medía 3,79:1 (< 4,5, minúscula) sobre el pecho de ad6 (render 29-10 20:5x)
+            poner_texto(c, s, 540, cy_de_base(s, base1), sombra='fuerte', medir='sub')
+    else:                                                 # nuestro sub: mont-xb 64 MAYÚS, pegado (cuello + 32), CORTE
+        base1 = c.B['sub_top'] + alto_mayus(SUB_ALIAS, SUB_PX)
+
+        def renglon1(txt):
+            sub_casa(c, txt=txt)
     for a, b, r1, r2 in SEGUNDO_RENGLON:
         a0 = a - 1 / FPS                                  # v17: de −5 a 0 c contra la palabra → 1 cuadro antes
         if not (a0 <= c.t < b):
             continue
-        sub_casa(c, txt=r1)                               # el 1.er renglón QUEDA (no pasa a la frase nueva)
-        if c.var == '1':
-            s = texto(r2, 'dmserif', 108, AMARILLO_V17)
+        renglon1(r1)                                      # el 1.er renglón QUEDA (no pasa a la frase nueva)
+        if c.var == 'A':                                  # v17: serif amarilla, ≈ 95 px de centro a centro, sube 63 px
+            s = texto(r2, *V17_CLAVE, AMARILLO_V17)       # easeOutQuad en 7 c + fundido en S de 5 c; sale por CORTE
             u = rampa(c.t, a0, 7 / FPS)
-            cy = base1 + 6 + (s.ink[3] - s.ink[1]) / 2 + 60 * (1 - u) ** 2      # easeOutQuad, como el medido
-            poner_texto(c, s, 540, cy, op=ease_io(rampa(c.t, a0, 5 / FPS)), sombra='fuerte', medir='2do renglon')
-        else:
-            px = 90                                       # ≈ ×1,4 del sub (mont-xb 64); tope 820 px de ancho
-            s = texto(r2.upper(), 'mont-black', px)
-            if ancho_tinta(s) > 820:
-                px = int(px * 820 / ancho_tinta(s))
-                s = texto(r2.upper(), 'mont-black', px)
-            k = rampa(c.t, a0, 7 / FPS)
-            e = ease_out(k)
-            poner_texto(c, s, 540, cy_de_base(s, base1 + 14 + alto_mayus('mont-black', px)), op=clamp01(k * 2),
-                        escala=2 - e, blur=14 * (1 - e), blur_y=4 * (1 - k), sombra='fuerte', medir='2do renglon')
+            by = base1 + 30 + alto_mayus(*V17_CLAVE) + 63 * (1 - u) ** 2
+            poner_texto(c, s, 540, cy_de_base(s, by), op=ease_io(rampa(c.t, a0, 5 / FPS)), sombra='fuerte',
+                        medir='2do renglon')
+        else:                                             # misma letra/tamaño/sombra del sub, SECO, interlineado 0,45
+            s = texto(r2.upper(), SUB_ALIAS, SUB_PX)
+            by = base1 + round(0.45 * alto_mayus(SUB_ALIAS, SUB_PX)) + alto_mayus(SUB_ALIAS, SUB_PX)
+            poner_texto(c, s, 540, cy_de_base(s, by), sombra='nube', medir='2do renglon')
         return
-    sub_casa(c)
+    f = frase_en(c.base_id, c.t)
+    if f:
+        renglon1(f[2])
 
 
 # ═════════════════════════ PARTE A (refs v17-v20, `analisis/refs-carteles-2026-10-29/_PAR-v17-v20.md`) ═════════════
@@ -896,3 +921,34 @@ def r_luz_salida_broll(c):
             luz_calida(c, LUZ_F[k])
             destello(c, 0.25 * LUZ_F[k])
     sub_casa(c)
+
+
+# ═════════════════════ MUESTRA DE CHOQUE DE UNA PIEZA: H66 R3 ad6 LETTERBOX (29-10 20:5x, HERRAMIENTA) ═════════════════════
+# CHOQUE 1 de `Downloads/FOUNDER/FOUNDER-H66-R3-FRENALO/_PROPUESTA-R3.md` (fila ad6): LETTERBOX con barras blancas y la cita
+# negra FIJA «APRENDÉ A CONVIVIR CON ESO.», encuadre subido, variante (b) SÓLO SUBTÍTULO con SUB PECHO.
+# La base = el crudo `ad6/01.mp4` (6,43 s, ya recortado a su tramo) pasado por `letterbox.py` en una carpeta APARTE
+# (nunca en el edit/ de la pieza):
+#   D=Downloads/MUESTRAS-FAB/_bases/h66r3-ad6/edit ; mkdir -p "$D" ; cp ".../FOUNDER-H66-R3-FRENALO/ad6/01.mp4" "$D/av_nosubs.mp4"
+#   python scripts/componer/letterbox.py "$D" --tramo 0 6.43 --ventana-y 290 --ventana-alto 1240 --crop-y 290 \
+#          --cita "APRENDÉ A CONVIVIR CON ESO." --fuente fonts/Helvetica/Helvetica-Bold.ttf --cita-renglones 3 --barras blancas
+# --crop-y = --ventana-y → el a-roll queda en SU altura (ni se baja ni se achica): «subido» = la barra de arriba se acorta
+# (430 → 290) en vez de bajar a la persona (los letterbox de H68/H69 la bajaban ≈ 90-100 px con crop-y 332-340).
+# Medidas (espacio_libre.py 0-6,4 s, paso 0,4): cabeza+cuello y 440-1188 → pelo ≥ 440 (20 px bajo el difuminado 290-420);
+# mentón ≈ 1188 − 45 = 1143 (el peor cuadro, 5,6 s). Frases: pausas reales de `pausas_palabras.py` («45» dura hasta la pausa
+# 4,10-4,24 → «SE PUEDE FRENAR.» entra en 4,24; «Y TE EXPLICO CÓMO.» tras la pausa 5,21-5,41).
+_LB_H66R3 = DL / 'MUESTRAS-FAB' / '_bases' / 'h66r3-ad6' / 'edit'
+BASES['h66r3-ad6'] = dict(
+    video=_LB_H66R3 / 'av_nosubs.mp4', audio=_LB_H66R3 / 'av_nosubs.mp4', alfa=None, top=440, cuello=1188,
+    menton=1188 - 45, x0=116, x1=836, cxc=476, sub_top=1188 + 32, frases=[
+        (0.00, 0.68, 'NO HACE FALTA'), (0.68, 1.44, 'QUE TE ACOSTUMBRES'), (1.44, 1.88, 'AL PITIDO'),
+        (1.88, 2.48, 'EN EL OÍDO.'), (2.48, 4.24, 'SI PASASTE LOS 45,'), (4.24, 5.41, 'SE PUEDE FRENAR.'),
+        (5.41, 6.43, 'Y TE EXPLICO CÓMO.')])
+
+
+@receta('H66-R3-AD6-LETTERBOX', 'H66 R3 ad6 · LETTERBOX (b) SÓLO SUBTÍTULO + SUB PECHO',
+        'letterbox de barras blancas con la cita negra fija; el único texto que corre es el SUBTÍTULO del video, en el '
+        'PECHO (tope de la mayúscula a 180 px del mentón), 1 renglón, por corte; sin sub apilado ni texto eventual',
+        'choque (CHOQUE 1 de H66 R3)', 'h66r3-ad6', 0.0, 6.43, parte='P', ref='_PROPUESTA-R3.md ad6 · letterbox.py')
+def r_h66r3_ad6_letterbox(c):
+    # 'fuerte': con la «nube» medía 3,44:1 en «AL PITIDO» sobre la remera (pasa el 3,0 de mayúscula grande, pero justo)
+    sub_casa(c, top=c.B['menton'] + 180, medir='sub pecho', sombra='fuerte')

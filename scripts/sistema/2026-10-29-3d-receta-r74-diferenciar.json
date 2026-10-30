@@ -1,0 +1,12 @@
+{
+ "fecha": "29-10",
+ "quien": "Leandro",
+ "cita": "(21:2x) los 3d renders que me mostraste fueron muy distintos tambien a lo que sueles hacer, recuerdas que filosofía adaptaste para diferenciarte de otros prompteos sobre lo mismo/parecido? · (21:3x) RESOLVELO VOS",
+ "reglas_archivo": "reglas/BROLL.md",
+ "reglas_seccion": "## Estilos por video",
+ "reglas_texto": "⛔⛔ (29-10, Leandro elogió los 3D de R74-ad5 por DISTINTOS; receta sacada de esos 4 prompts, `broll-style-ref/PROMPTS-APROBADOS-POR-ESTILO.md` § 3D) Cómo se diferencia un 3D de otro sobre lo mismo: (1) cada clip = un SISTEMA DEL CUERPO distinto (canal auditivo · neuronas · vaso sanguíneo · boca/sublingual · células ciliadas · corteza auditiva…), nunca «el oído» otra vez; (2) en cada uno se mueve UNA cosa distinta (ondas · impulsos · esferas · gotas); (3) cada uno con su COLOR dominante (azulado · azul · rojo · rosa); (4) prompt CORTO y literal ~25 palabras: `Render 3d: <cosa del cuerpo>, <lo que le pasa>, <fondo/tono>. no text.` + Veo `Push in. <lo que fluye>. No dialogue.`, sin estilo/composición/adornos. Antes de escribir los prompts de una renovada: tabla n.º · sistema · qué se mueve · color, sin filas repetidas en la renovada.",
+ "skills": ["renovacion", "prompteo"],
+ "skill_texto": "(29-10, Leandro) 3D distintos = receta R74-ad5: cada clip otro SISTEMA del cuerpo + otra cosa que se mueve + otro color + prompt corto literal (~25 palabras); tabla de la renovada sin repetidos → reglas/BROLL.md § Estilos por video.",
+ "recordatorio": "29-10: 3D = receta R74 (otro sistema del cuerpo, otra cosa que se mueve, otro color, ~25 palabras); tabla de la renovada sin repetidos.",
+ "imprevisto": null
+}

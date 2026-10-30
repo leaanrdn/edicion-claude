@@ -1,0 +1,12 @@
+{
+ "fecha": "29-10",
+ "quien": "Leandro",
+ "cita": "(21:1x, al corregir las analogías de H68/H69 R2) no quiero que se repitan lo que se muestra en cada b-roll, cada uno tiene que ser distinto. revisa cuales me gustaron alguna vez, dame muestras para ver si me acuerdo para confirmar",
+ "reglas_archivo": "reglas/BROLL.md",
+ "reglas_seccion": "## Estilos por video",
+ "reglas_texto": "⛔⛔ (29-10 21:1x, Leandro) LO QUE MUESTRA cada b-roll no se repite: cada clip muestra algo DISTINTO (contenido, no sólo archivo). Dos oídos 3D, dos «persona se toca la oreja», dos células ciliadas = REPETIDO aunque sean clips distintos. Al reemplazar analogías por lo literal, cada reemplazo va a OTRA cosa (otra parte del mecanismo, otra situación de la persona, otro momento del día). Antes de escribir prompts: partir de los b-rolls que Leandro APROBÓ alguna vez (lista en `Downloads/MUESTRA-BROLLS-QUE-TE-GUSTARON.md`, en armado 29-10) y confirmar con él. Alcance exacto (video / renovada / tanda): a confirmar con Leandro.",
+ "skills": ["renovacion", "prompteo"],
+ "skill_texto": "(29-10 21:1x, Leandro) lo que MUESTRA cada b-roll no se repite (contenido, no sólo archivo): cada clip muestra algo distinto; partir de los b-rolls que Leandro aprobó → reglas/BROLL.md § Estilos por video.",
+ "recordatorio": "29-10 21:1x: lo que MUESTRA cada b-roll no se repite (dos oídos 3D = repetido); partir de los b-rolls que Leandro aprobó.",
+ "imprevisto": null
+}

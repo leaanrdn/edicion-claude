@@ -1,0 +1,12 @@
+{
+ "fecha": "29-10",
+ "quien": "Leandro",
+ "cita": "(22:1x, H66-H69 chat 20, sobre el clip 26 de R68 «la inflamación en oído y cuello (3D)») «es un subestilo de 3d» · «hablo de 'muestra la parte del cuerpo en su estado enfermo, vivo y literal'» · «es parte de la diversificación de b-rolls, es un poco más distinto»",
+ "reglas_archivo": "reglas/BROLL.md",
+ "reglas_seccion": "## Estilos por video",
+ "reglas_texto": "⭐ (29-10, Leandro, sobre R68 clip 26 «inflamación en oído y cuello») SUBESTILO 3D «ESTADO ENFERMO»: muestra la PARTE DEL CUERPO EN SU ESTADO ENFERMO, VIVO Y LITERAL (en corte anatómico realista, el tejido afectado resaltado en un color, fondo oscuro, nadie en cuadro; Veo: el tejido hace UNA cosa lenta: se hincha, late, dispara). No muestra la cura. Es una herramienta MÁS de la diversificación de b-rolls («un poco más distinto» que el 3D DIGITAL esquemático), no un tope ni una cuota: se elige donde la frase nombra el daño, la causa o el síntoma. Sigue la receta R74 (otro sistema, otra cosa que se mueve, otro color). Modelo: Nanobanana «3D render médico realista de la zona del oído y el cuello en corte, el tejido inflamado resaltado en rojo, fondo oscuro. Plano medio. Nadie en cuadro. Sin texto.» · Veo «Static camera. The red inflamed tissue swells and pulses slowly. No dialogue.» (`Downloads/R68-bloques-pendientes.md` clip 26).",
+ "skills": ["renovacion", "prompteo"],
+ "skill_texto": "(29-10, Leandro) Subestilo 3D «ESTADO ENFERMO» = la parte del cuerpo en su estado enfermo, vivo y literal (corte anatómico, tejido resaltado, una acción lenta); herramienta de diversificación, no cuota → reglas/BROLL.md § Estilos por video.",
+ "recordatorio": "29-10 22:1x: subestilo 3D «ESTADO ENFERMO» (parte del cuerpo enferma, viva y literal; modelo R68 clip 26) = herramienta de diversificación de b-rolls.",
+ "imprevisto": null
+}

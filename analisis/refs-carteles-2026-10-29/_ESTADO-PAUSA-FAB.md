@@ -28,7 +28,7 @@ En seco B1 (ms/cuadro): PLACA-DUO 18,2 · VENTANA-FONDO 25,0 · SPLIT-BANDA 8,6 
 
 ## Falta (en este orden)
 
-1. Render P6 `SUB-2DO-RENGLON` → link a `main` por SendMessage apenas sale.
+1. ✅ (29-10 20:5x, otro agente HERRAMIENTA) P6 `SUB-2DO-RENGLON` REHECHA (A = v17 entera · B = nuestro sub) y renderizada, más la muestra de choque `H66-R3-AD6-LETTERBOX` (base en `Downloads/MUESTRAS-FAB/_bases/h66r3-ad6/`); out-dir `Downloads/MUESTRAS-FAB`.
 2. Render A1-A25 + C1-C5 (30 clips; estimado ≈ 5-6 min de render puro).
 3. Render B1 (9 clips).
 4. Escribir B2 (16) + B3 (5 + C6-C8) → `--probar` → render. TARJETA-ANCLADA con tope de 30 min.
