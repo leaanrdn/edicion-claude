@@ -11622,5 +11622,41 @@
     "por_que": "El clip 1, mostrando estructuras musculares perdiendo luz o energía, también es relevante porque aborda la idea de deterioro o pérdida de energía/salud, lo cual se alinea con la descripción de un problema persistente como el zumbido. Aunque es más abstracto que el clip 2, comunica la idea de un proceso negativo en el cuerpo."
    }
   ]
+ },
+ "9e2e578e0cd0745eb6559c5dce0f9196ab25ee1e": {
+  "tension": true,
+  "ninguno": false,
+  "elegidos": [
+   {
+    "id": 5,
+    "por_que": "Es el más potente porque las chispas eléctricas en el nervio auditivo traducen visualmente la molestia y la naturaleza 'eléctrica' o constante del pitido."
+   },
+   {
+    "id": 1,
+    "por_que": "El anillo de luz que se intensifica en el canal auditivo es una metáfora visual muy clara de un sonido que presiona y rodea el oído."
+   },
+   {
+    "id": 10,
+    "por_que": "Las ondas de energía que crecen en los oídos representan bien la vibración y la persistencia del sonido mencionado."
+   }
+  ]
+ },
+ "b03fa059ab1d7179ffee08d59ed3c5f4f86abc60": {
+  "tension": false,
+  "ninguno": false,
+  "elegidos": [
+   {
+    "id": 10,
+    "por_que": "Es el que mejor traduce la sensación del 'pitido' mediante las chispas eléctricas en el nervio auditivo, funcionando como un render 3D muy descriptivo de la molestia."
+   },
+   {
+    "id": 4,
+    "por_que": "Muestra los oídos y la intensificación de las ondas de energía, lo que representa visualmente la acción de 'vibrar' que pide la frase."
+   },
+   {
+    "id": 2,
+    "por_que": "Captura la idea de la vibración moviéndose a través de un tejido biológico, lo cual es muy fiel a la descripción de la cóclea y el oído interno."
+   }
+  ]
  }
 }

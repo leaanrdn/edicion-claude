@@ -492,3 +492,4 @@
 - (29-10) 29-10 21:1x: lo que MUESTRA cada b-roll no se repite (dos oídos 3D = repetido), PARA TODO (video, renovada, tanda y contra lo ya hecho); partir de los b-rolls que Leandro aprobó.
 - (29-10) 29-10: 3D = receta R74 (otro sistema del cuerpo, otra cosa que se mueve, otro color, ~25 palabras); tabla de la renovada sin repetidos.
 - (29-10) 29-10 22:1x: subestilo 3D «ESTADO ENFERMO» (parte del cuerpo enferma, viva y literal; modelo R68 clip 26) = herramienta de diversificación de b-rolls.
+- (30-10) 30-10: FOUNDER = 2 de 6 hooks por renovada ENTEROS en pip/croma (1 CROMA centro sobre 3D + 1 PIP esquina; pip ≠ croma), sin a-roll full; diversifican b-rolls + esquina; cartel igual → FOUNDER-GRABACION-REAL § 5.
