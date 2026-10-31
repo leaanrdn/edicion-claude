@@ -903,10 +903,13 @@ def _commit_pct():
 # control) fue el mayor costo medido de editar 3 piezas a la vez y no quedaba en ningún registro: el paso de 5-6 min parecía
 # un cuelgue. Ahora cada espera ≥ 3 s deja UNA fila en `analisis/_tiempos/ram_esperas.jsonl` (archivo propio: no cambia lo
 # que suman los lectores de gpu_esperas.jsonl). Sólo registra; un fallo al escribir NUNCA toca el cierre.
+# Campo `modo` (31-10 noche, espera-ram): «control» = la espera vieja (≤ 300 s por control, CIERRE_ESPERA_RAM_POR_CONTROL=1;
+# las filas SIN `modo` son de este tipo) · «pieza» = UNA fila por invocación con la espera compartida (unión de lo que esperaron
+# los controles dentro del presupuesto) · «reintento» = un control que murió por falta de RAM y se re-corrió en serie al final.
 RAM_ESPERAS = EDIC / "analisis" / "_tiempos" / "ram_esperas.jsonl"
 
 
-def _anotar_espera_ram(label, espera_s, c_ini, c_fin, tope):
+def _anotar_espera_ram(label, espera_s, c_ini, c_fin, tope, **extra):
     try:
         import threading
         pos, saltar = [], False
@@ -922,6 +925,7 @@ def _anotar_espera_ram(label, espera_s, c_ini, c_fin, tope):
                 "motivo": "ram", "commit_ini": round(c_ini, 1), "commit_fin": round(c_fin, 1), "tope": tope,
                 "tanda": Path(pos[0]).name if pos else None, "pieza": pos[1] if len(pos) > 1 else None,
                 "etapa": etapa, "pid": os.getpid()}
+        fila.update(extra)          # modo, presupuesto_s, controles… (y `ts` = fin de la espera si se pasa)
         with _RAM_LOCK.setdefault("l", threading.Lock()):
             RAM_ESPERAS.parent.mkdir(parents=True, exist_ok=True)
             with open(RAM_ESPERAS, "a", encoding="utf-8") as fh:
@@ -934,12 +938,33 @@ _RAM_LOCK = {}           # un candado por proceso para que dos hilos no intercal
 
 
 _OOM = []                # claves que murieron por falta de VRAM en el paralelo
+_OOM_RAM = []            # claves que murieron por falta de RAM del sistema en el paralelo (modo pieza: se re-corren)
 _ULT_LOG = [0.0]         # último mtime fijado a un .log (pasada «repetir»)
 
 
 def _es_oom(texto):
     t = (texto or "").lower()
     return "out of memory" in t or "cuda error" in t
+
+
+# Firmas de falta de RAM del SISTEMA (no VRAM) vistas en los logs del cierre 24-30/10: numpy `_ArrayMemoryError: Unable to
+# allocate`, `MemoryError` (también la que voz_escondida atrapa y reporta como ROJO), onnxruntime `bad allocation` /
+# `BFCArena::Allocate`, `WinError 1455` / «El archivo de paginación es demasiado pequeño» (hasta en `import cv2`), malloc.
+_FIRMA_RAM = re.compile(r"MemoryError|Unable to allocate|bad.alloc|BFCArena::Allocat|Failed to allocate|Insufficient memory|"
+                        r"WinError 1455|archivo de paginaci|paging file|malloc failed|memory allocation failed|"
+                        r"cannot allocate memory", re.I)
+
+
+def _es_oom_ram(rc, texto):
+    return rc != 0 and bool(_FIRMA_RAM.search(texto or ""))
+
+
+def _presupuesto_ram():
+    """s que UNA invocación del cierre puede esperar en total a que el commit baje de CIERRE_RAM_MAX (default 30)."""
+    try:
+        return max(0.0, float(os.environ.get("CIERRE_ESPERA_RAM_S", "30") or 30))
+    except ValueError:
+        return 30.0
 
 
 def _es_vision(argv):
@@ -954,31 +979,63 @@ def _es_gpu(argv):
 
 
 def _ejecutar_paralelo(n):
-    """Ejecuta _TRABAJOS: GPU/Whisper/OCR en 1 carril serie (orden original), el resto en un pool de `n` hilos."""
+    """Ejecuta _TRABAJOS: GPU/Whisper/OCR en 1 carril serie (orden original), el resto en un pool de `n` hilos.
+
+    ESPERA POR RAM (31-10 noche, Leandro 18:50 «arreglar la espera por RAM del cierre y re-medir»): antes cada control esperaba
+    ≤ 300 s mientras commit ≥ CIERRE_RAM_MAX y en los carriles serie las esperas se SUMABAN (etapas de 5-6 min parados que
+    después corrían igual). Medido en los logs 24-30/10 (1286 corridas de cierre/etapa, 6,9 h con commit muestreado): esperar
+    NO evita los fallos por memoria — corridas con RAM alta fallan ~6 % aunque la espera haya terminado por una bajada (84
+    corridas) y ~10 % con la espera vencida (10); las bajadas del commit duran 3 s de mediana (74 % ≤ 10 s), así que el control
+    que arranca en la bajada corre igual con la RAM alta. Ahora: UN presupuesto por invocación (CIERRE_ESPERA_RAM_S, default
+    30 s: el 62 % de las veces el commit baja en ≤ 30 s), compartido por TODOS los controles y carriles (fecha tope absoluta: el
+    reloj de la invocación crece ≤ 30 s), y lo que sí protege: un control que muere por falta de RAM (firma `_FIRMA_RAM`) se
+    re-corre UNA vez en serie al final, ya sin los otros controles, con otro presupuesto igual de espera (como el OOM de VRAM).
+    `CIERRE_ESPERA_RAM_POR_CONTROL=1` = exactamente lo viejo (≤ 300 s por control, sin reintento). Copia previa:
+    `_backup-motor/2026-10-31-espera-ram/`."""
     import threading
     import time
     from concurrent.futures import ThreadPoolExecutor
     tope_ram = float(os.environ.get("CIERRE_RAM_MAX", "85"))
+    por_control = os.environ.get("CIERRE_ESPERA_RAM_POR_CONTROL") == "1"
+    presupuesto = _presupuesto_ram()
+    esperas = []                     # modo pieza: (ini, fin, label, commit_ini) de cada control que esperó
+    l_esperas = threading.Lock()
+
+    def _esperar_hasta(hasta):
+        """Espera mientras commit ≥ tope y no se pasó la fecha tope ABSOLUTA `hasta` (nunca la corre más allá)."""
+        while time.time() < hasta and _commit_pct() >= tope_ram:    # mira cada 1 s (leer el commit cuesta µs): la bajada
+            time.sleep(min(1.0, max(0.05, hasta - time.time())))    # dura 3 s de mediana, con 3 s de sondeo se perdía
 
     def uno(k):
         argv, label, cwd = _TRABAJOS[k]
         t0 = time.time()
         _c_ini = _commit_pct()
-        while _commit_pct() >= tope_ram and time.time() - t0 < 300:    # respeta el tope de RAM (espera ≤5 min)
-            time.sleep(3)
+        if por_control:
+            while _commit_pct() >= tope_ram and time.time() - t0 < 300:    # respeta el tope de RAM (espera ≤5 min)
+                time.sleep(3)
+        else:
+            _esperar_hasta(_LIMITE[0])                      # el presupuesto COMPARTIDO de la invocación
         _t1 = time.time()
-        if _t1 - t0 >= 3:                                   # 31-10: la espera queda en ram_esperas.jsonl
-            _anotar_espera_ram(label, _t1 - t0, _c_ini, _commit_pct(), tope_ram)
+        if por_control:
+            if _t1 - t0 >= 3:                               # 31-10: la espera queda en ram_esperas.jsonl
+                _anotar_espera_ram(label, _t1 - t0, _c_ini, _commit_pct(), tope_ram, modo="control")
+        elif _t1 - t0 >= 0.5:
+            with l_esperas:
+                esperas.append((t0, _t1, label, _c_ini))
         _CACHE_RES[k] = _ejecutar(argv, label, cwd)
         _r = _CACHE_RES[k]
         if _r[0] != 0 and _es_oom(_r[1]):     # falso rojo por VRAM compartida: se re-corre en serie al final
             _OOM.append(k)
+        elif not por_control and _es_oom_ram(_r[0], _r[1]):   # falso rojo por RAM del sistema: ídem, en serie al final
+            _OOM_RAM.append(k)
         _tf = os.environ.get("CIERRE_TIEMPOS")      # diagnóstico opcional: archivo donde se anota inicio/duración de cada control
         if _tf:
             with open(_tf, "a", encoding="utf-8") as _f:
                 _f.write(f"{label}\tinicio+{_t1 - _T0[0]:.1f}\tdur {time.time() - _t1:.1f}\n")
 
     _T0 = [time.time()]
+    _LIMITE = [_T0[0] + presupuesto]          # fecha tope ABSOLUTA de espera por RAM para toda la invocación
+    _OOM_RAM.clear()
     claves = list(_TRABAJOS)
     gpu = [k for k in claves if _es_gpu(_TRABAJOS[k][0])]
     resto = [k for k in claves if k not in gpu]
@@ -995,12 +1052,47 @@ def _ejecutar_paralelo(n):
         list(ex.map(uno, resto))
     for th in hilos:
         th.join()
+    # modo pieza: UNA fila con la espera compartida = unión de los tramos en que algún control esperó (no la suma por hilo)
+    if esperas:
+        tramos = sorted((a, b) for a, b, _l, _c in esperas)
+        union, (cur_a, cur_b) = 0.0, tramos[0]
+        for a_, b_ in tramos[1:]:
+            if a_ > cur_b:
+                union += cur_b - cur_a
+                cur_a, cur_b = a_, b_
+            else:
+                cur_b = max(cur_b, b_)
+        union += cur_b - cur_a
+        fin_u = max(b for _a, b in tramos)
+        vencida = fin_u >= _LIMITE[0] - 0.5
+        if union >= 1 or vencida:                   # (lo viejo anotaba ≥ 3 s porque sondeaba cada 3 s)
+            _anotar_espera_ram("(pieza)", union, min(c for _a, _b, _l, c in esperas), _commit_pct(), tope_ram,
+                               modo="pieza", presupuesto_s=presupuesto, n_controles=len(esperas),
+                               controles=sorted({l for _a, _b, l, _c in esperas}),
+                               vencida=vencida, ts=_time.strftime("%Y-%m-%d %H:%M:%S", _time.localtime(fin_u)))
     # OOM de CUDA por competir por la VRAM con el otro carril: ya sin nadie más, UNA repetición en serie (como la base)
     for k in list(_OOM):
         argv, label, cwd = _TRABAJOS[k]
         print(f"   (OOM de VRAM en {label} dentro del paralelo: se re-corre en serie)", file=sys.stderr)
         _CACHE_RES[k] = _ejecutar(argv, label, cwd)
     _OOM.clear()
+    # Falta de RAM del sistema (modo pieza): ya sin los otros controles, UNA repetición en serie, tras esperar a que el commit
+    # baje con UN presupuesto más para todos los reintentos juntos. Si vuelve a morir, queda el ROJO con su MemoryError (como hoy).
+    if _OOM_RAM:
+        hasta = time.time() + presupuesto
+        for k in list(_OOM_RAM):
+            argv, label, cwd = _TRABAJOS[k]
+            rc0 = _CACHE_RES[k][0]
+            t_e, c_e = time.time(), _commit_pct()
+            _esperar_hasta(hasta)
+            f_e = time.time()
+            print(f"   (falta de RAM en {label} dentro del paralelo: se re-corre en serie)", file=sys.stderr)
+            _CACHE_RES[k] = _ejecutar(argv, label, cwd)
+            rc1, tx1 = _CACHE_RES[k]
+            _anotar_espera_ram(label, f_e - t_e, c_e, _commit_pct(), tope_ram, modo="reintento", presupuesto_s=presupuesto,
+                               rc_antes=rc0, rc_despues=rc1, sin_ram_otra_vez=_es_oom_ram(rc1, tx1),
+                               ts=_time.strftime("%Y-%m-%d %H:%M:%S", _time.localtime(f_e)))
+        _OOM_RAM.clear()
 
 
 def evaluar(tanda_dir, folder, pieza_nombre, label, rc, texto, logdir, fijo_aceptado=None, motivo_fijo=""):

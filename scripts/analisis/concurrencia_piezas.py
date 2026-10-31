@@ -13,8 +13,11 @@ Fuentes (sólo lee; corrido desde un worktree lee los datos del VIVO):
   · analisis/_tiempos/gpu_esperas.jsonl ← gpu_lock.py (espera del turno de GPU/Whisper; ts = fin de la espera).
   · analisis/_tiempos/maquina.jsonl ← muestreo_maquina.py (commit de RAM y GPU por segundo; es MANUAL: cubre sólo los
     ratos en que alguien lo lanzó).
-  · analisis/_tiempos/ram_esperas.jsonl ← cierre_pieza.py (desde 31-10): cada espera ≥ 3 s de un control del cierre porque
-    el commit de RAM estaba ≥ CIERRE_RAM_MAX (85 %); ≤ 300 s por control y, en los carriles GPU/visión, en SERIE.
+  · analisis/_tiempos/ram_esperas.jsonl ← cierre_pieza.py (desde 31-10): cada espera ≥ 3 s del cierre porque el commit de
+    RAM estaba ≥ CIERRE_RAM_MAX (85 %). Campo `modo`: «control» (o sin `modo`) = la espera VIEJA, ≤ 300 s por control y, en
+    los carriles GPU/visión, en SERIE · «pieza» = la NUEVA (31-10 noche): UNA fila por invocación con la espera compartida
+    (≤ CIERRE_ESPERA_RAM_S, 30) · «reintento» = control que murió por falta de RAM y se re-corrió en serie.
+    La sección «Antes / después del arreglo» parte en la 1.ª fila «pieza»/«reintento» (o en --arreglo-ram).
   · analisis/_tiempos/cierre_colgados.jsonl ← el vigía de cierre_pieza.py (control sin avance → se mata y reintenta).
   · <tanda>/<pieza>/edit/timeline.json (out_end = largo de la pieza en s, para normalizar: un hook de 6 s no es un cuerpo de 40 s).
 
@@ -268,6 +271,8 @@ def main():
     ap.add_argument("--pausa", type=float, default=15, help="min de pausa que corta una sesión de pieza (15)")
     ap.add_argument("--cuelgue", type=float, default=300, help="s desde los que un paso es cuelgue (300)")
     ap.add_argument("--incluir-pruebas", action="store_true", help="las tandas «_…» (sombras, pruebas) también en las tablas")
+    ap.add_argument("--arreglo-ram", help="«AAAA-MM-DD[ HH:MM]» desde cuándo corre la espera por RAM NUEVA (una por invocación);"
+                                          " default: la 1.ª fila modo pieza/reintento de ram_esperas.jsonl")
     a = ap.parse_args()
 
     filas = leer_pasos()
@@ -371,12 +376,16 @@ def main():
             esp_s[k] += float(d.get("espera_s") or 0)
     # esperas por RAM del cierre (cierre_pieza.py, desde 31-10; ts = fin de la espera)
     hay_ram = (TIEMPOS / "ram_esperas.jsonl").exists()
-    ram_n, ram_s, ram_filas = Counter(), Counter(), []
+    ram_n, ram_s, ram_filas, ram_todas = Counter(), Counter(), [], []
     for d in leer_jsonl(TIEMPOS / "ram_esperas.jsonl"):
         try:
             e = float(d.get("espera_s") or 0)
             t = ts(d["ts"]) - e / 2
         except Exception:  # noqa: BLE001
+            continue
+        d["_t"], d["_modo"] = t, d.get("modo") or "control"
+        ram_todas.append(d)
+        if d["_modo"] == "reintento" and e < 3:      # un reintento sin espera no es una espera (se cuenta aparte)
             continue
         ram_filas.append((t, e, d.get("tanda"), d.get("pieza")))
         if not en_v(t):
@@ -472,10 +481,59 @@ def main():
         print()
         con_m = sum(sum(cz_n[cz].values()) for cz in CAUSAS if not cz.startswith("sin muestreo"))
         ram_c = sum(sum(cz_n[cz].values()) for cz in ("espera RAM (medida)", "espera RAM (inferida)"))
-        print("RAM inferida = paso del cierre (cierre / etapa_*) con commit ≥ 85 % en ≥ 90 % de sus primeros 300 s: el"
-              " cierre espera ≤ 300 s POR CONTROL a que baje la RAM (CIERRE_RAM_MAX) y en los carriles GPU las esperas se"
-              " SUMAN; el vigía no lo ve (no es un subproceso trabado)."
+        print("RAM inferida = paso del cierre (cierre / etapa_*) con commit ≥ 85 % en ≥ 90 % de sus primeros 300 s: hasta el"
+              " arreglo del 31-10 el cierre esperaba ≤ 300 s POR CONTROL a que baje la RAM (CIERRE_RAM_MAX) y en los carriles"
+              " GPU las esperas se SUMABAN; el vigía no lo ve (no es un subproceso trabado). Desde el arreglo: ≤"
+              " CIERRE_ESPERA_RAM_S (30) por invocación — ver «Antes / después»."
               + (f" Con muestreo: {ram_c} de {con_m} cuelgues son espera por RAM." if con_m else ""))
+        print()
+
+    # ── 2c) antes / después del arreglo de la espera por RAM (31-10 noche: una espera por invocación, no por control)
+    corte = None
+    if a.arreglo_ram:
+        corte = ts((a.arreglo_ram + " 00:00:00")[:19] if len(a.arreglo_ram) <= 10 else (a.arreglo_ram + ":00")[:19])
+        origen = f"--arreglo-ram {a.arreglo_ram}"
+    else:
+        nuevas = [d["_t"] for d in ram_todas if d["_modo"] in ("pieza", "reintento")]
+        if nuevas:
+            corte = min(nuevas) - 600          # la 1.ª fila nueva llega después de la 1.ª corrida con el arreglo
+            origen = "1.ª fila modo pieza/reintento de ram_esperas.jsonl (−10 min)"
+    print(("## " if a.md else "") + "Antes / después del arreglo de la espera por RAM (cierre y etapas)")
+    print()
+    if corte is None:
+        print("Todavía no hay corridas con el arreglo (ninguna fila modo «pieza»/«reintento» en ram_esperas.jsonl; o pasar"
+              " --arreglo-ram AAAA-MM-DD HH:MM). El antes/después real se ve con la próxima tanda editada.")
+        print()
+    else:
+        filas_ad = []
+        for paso in ("etapa_av", "etapa_texto", "cierre"):
+            for nombre, cond in (("antes", lambda r: r["a"] < corte), ("después", lambda r: r["a"] >= corte)):
+                g = [r for r in filas if r["paso"] == paso and vale(r) and en_v(r["a"]) and cond(r) and r["seg"] >= MIN_SEG]
+                if not g:
+                    continue
+                cu = [r for r in g if r["seg"] >= a.cuelgue]
+                ok = [r["seg"] for r in g if r["seg"] < a.cuelgue]
+                por_n = {k: [r["seg"] for r in g if r["seg"] < a.cuelgue and min(r["ce"], NIVELES[-1]) == k] for k in (1, 2, 3)}
+                filas_ad.append([paso, nombre, len(g), f"{f1(med(ok))} / {f1(pct(ok, .75))}",
+                                 f"{len(cu)} ({f1(100 * len(cu) / len(g), 0)} %)", f1(sum(r['seg'] for r in cu) / 60, 0)]
+                                + [f"{f1(med(por_n[k]))} (n {len(por_n[k])})" if por_n[k] else "—" for k in (1, 2, 3)])
+        print(f"Corte: {dt.datetime.fromtimestamp(corte):%Y-%m-%d %H:%M} ({origen}).")
+        print()
+        if filas_ad:
+            print(tabla(["paso", "período", "n", "med/p75 s (sin cuelgues)", f"≥ {a.cuelgue:.0f} s n (%)", "min colgado",
+                         "med @1", "med @2", "med @3"], filas_ad, a.md))
+            print()
+        ant = [d for d in ram_todas if d["_modo"] == "control" and d["_t"] < corte]
+        pie = [d for d in ram_todas if d["_modo"] == "pieza" and d["_t"] >= corte]
+        rei = [d for d in ram_todas if d["_modo"] == "reintento" and d["_t"] >= corte]
+        e_ = lambda d: float(d.get("espera_s") or 0)
+        print(f"- Esperas por RAM ANTES (por control): {len(ant)} fila(s) · {f1(sum(map(e_, ant)) / 60)} min sumados"
+              f" (los hilos se pisan: es suma, no reloj).")
+        print(f"- DESPUÉS (una por invocación): {len(pie)} fila(s) · media {f1(sum(map(e_, pie)) / len(pie) if pie else None)} s"
+              f" · {sum(1 for d in pie if d.get('vencida'))} vencida(s) (agotaron el presupuesto con la RAM alta).")
+        salv = sum(1 for d in rei if not d.get("sin_ram_otra_vez"))
+        print(f"- Reintentos por falta de RAM: {len(rei)} · {salv} salieron sin falta de RAM la 2.ª vez"
+              f" · {len(rei) - salv} volvieron a morir por RAM (quedaron ROJO, como antes del arreglo).")
         print()
 
     # ── 3) pieza completa (1.er paso → cierre verde, con build) y RENDIMIENTO por la ley de Little (piezas/h = k ÷ reloj medio)
