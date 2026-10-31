@@ -22,14 +22,53 @@ QUÉ MIDE (todo en números, sin mirar imágenes)
 """
 import argparse
 import json
+import os
 import subprocess
 import sys
+import threading
 from pathlib import Path
 
 import numpy as np
 
 sys.stdout.reconfigure(encoding="utf-8")
 W, H = 1080, 1920
+# 31-10 (GATES-VELOCIDAD chat 3): 2 cuelgues de `capa_vs_persona` (27-10 H66-FR ad1 · 31-10 H69-R2 ad2; lo usan 11 scripts)
+# con la MISMA foto del vigía: el ffmpeg `-f rawvideo -` quieto a 0 % de CPU tras escribir el 83-92 % de los cuadros, y
+# python ya había leído todo lo escrito (se traba ffmpeg, no el lector); RAM al ~80 %; el reintento del cierre pasó.
+# Tope SIN AVANCE: ffmpeg que no entrega un cuadro en este tiempo se mata y se relee UNA vez (env FFMPEG_TOPE_CUADRO_S).
+TOPE_CUADRO_S = float(os.environ.get("FFMPEG_TOPE_CUADRO_S", "120"))
+
+
+def _crudo(cmd, tam, n):
+    """Corre `cmd` (ffmpeg → rawvideo por stdout) y llena un búfer reservado de UNA vez (n × tam): antes, `capture_output`
+    hacía crecer un bytes de a pedazos (pico ~2× los cuadros). Sin teclado (stdin NUL; ffmpeg mira stdin en cada vuelta)
+    y stderr descartado. Devuelve (búfer, cuadros enteros leídos), o (None, 0) si ffmpeg se colgó y se mató."""
+    buf = np.empty(n * tam, np.uint8)
+    mv = memoryview(buf)
+    p = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+    colgado = threading.Event()
+    k = 0
+    try:
+        while k < n:
+            t = threading.Timer(TOPE_CUADRO_S, lambda: (colgado.set(), p.kill()))
+            t.start()
+            try:
+                got = p.stdout.readinto(mv[k * tam:(k + 1) * tam])
+            finally:
+                t.cancel()
+            if colgado.is_set():
+                return None, 0
+            if got < tam:          # fin del video (como antes: un cuadro a medias no cuenta)
+                break
+            k += 1
+    finally:
+        try:
+            p.stdout.close()
+            p.kill()
+        except Exception:  # noqa: BLE001
+            pass
+        p.wait()
+    return buf, k
 
 
 def leer_video(ruta, w, h, t0, paso, n, gris=False):
@@ -38,12 +77,19 @@ def leer_video(ruta, w, h, t0, paso, n, gris=False):
     era el cuadro 38,733 → el gate veía el cutaway que entraba en 38,7 y marcaba «subtítulo toca cabeza» en el fondo).
     `round=up` da el cuadro EXACTO de cada instante (medido cuadro a cuadro en 5 · 20 · 38,5 · 39,5 s)."""
     pix = "gray" if gris else "rgb24"
-    cmd = ["ffmpeg", "-v", "error", "-ss", f"{t0:.3f}", "-i", str(ruta), "-vf",
+    cmd = ["ffmpeg", "-nostdin", "-v", "error", "-ss", f"{t0:.3f}", "-i", str(ruta), "-vf",
            f"fps={1/paso:.4f}:round=up,scale={w}:{h}", "-frames:v", str(n), "-f", "rawvideo", "-pix_fmt", pix, "-"]
-    raw = subprocess.run(cmd, capture_output=True).stdout
-    c = 1 if gris else 3
-    k = len(raw) // (w * h * c)
-    a = np.frombuffer(raw[: k * w * h * c], np.uint8)
+    tam = w * h * (1 if gris else 3)
+    for intento in (1, 2):
+        buf, k = _crudo(cmd, tam, n)
+        if buf is not None:
+            break
+        print(f"   !! ffmpeg colgado: {Path(ruta).name} desde {t0:.2f} s no entregó un cuadro en {TOPE_CUADRO_S:.0f} s "
+              f"→ se mató" + (" y se relee" if intento == 1 else ""), file=sys.stderr, flush=True)
+    else:
+        raise RuntimeError(f"ffmpeg colgado 2 veces leyendo {ruta} (desde {t0:.2f} s, {n} cuadros): re-correr; "
+                           f"si se repite, mirar RAM/GPU con quien_frena.py")
+    a = buf[: k * tam]
     return a.reshape(k, h, w) if gris else a.reshape(k, h, w, 3)
 
 
@@ -52,10 +98,10 @@ def iter_video(ruta, w, h, t0, paso, n, gris=False):
     cadena de filtros: mismos cuadros). Memoria constante: `leer_video` + `.astype(int16)` pedía 8,9 GiB y
     reventaba con ArrayMemoryError con la RAM cargada (FOUNDER, 12-10)."""
     pix = "gray" if gris else "rgb24"
-    cmd = ["ffmpeg", "-v", "error", "-ss", f"{t0:.3f}", "-i", str(ruta), "-vf",
+    cmd = ["ffmpeg", "-nostdin", "-v", "error", "-ss", f"{t0:.3f}", "-i", str(ruta), "-vf",
            f"fps={1/paso:.4f}:round=up,scale={w}:{h}", "-frames:v", str(n), "-f", "rawvideo", "-pix_fmt", pix, "-"]
     tam = w * h * (1 if gris else 3)
-    p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+    p = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
     try:
         while True:
             b = p.stdout.read(tam)
