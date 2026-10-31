@@ -1448,5 +1448,253 @@
   },
   "_t0": "2026-10-14T22:30",
   "_t1": "2026-10-16T17:22"
+ },
+ "FOUNDER-H68": {
+  "SISTEMA": {
+   "hilo": {
+    "pasos": 7.7,
+    "tokens": 970799.0,
+    "eq": 202355.7,
+    "eq_modelo": 376359.2,
+    "min": 2.3,
+    "directo": 2.9
+   },
+   "agentes": {
+    "pasos": 40.3,
+    "tokens": 6104623.2,
+    "eq": 1042547.6,
+    "eq_modelo": 1727865.4,
+    "min": 11.1,
+    "directo": 14.3
+   }
+  },
+  "PDF": {
+   "hilo": {
+    "pasos": 4.5,
+    "tokens": 637101.5,
+    "eq": 150183.2,
+    "eq_modelo": 281910.9,
+    "min": 1.8,
+    "directo": 1.3
+   },
+   "agentes": {
+    "pasos": 10.1,
+    "tokens": 1537331.5,
+    "eq": 328477.1,
+    "eq_modelo": 535006.9,
+    "min": 4.0,
+    "directo": 1.8
+   }
+  },
+  "EDICION": {
+   "hilo": {
+    "pasos": 52.3,
+    "tokens": 6636690.1,
+    "eq": 1091862.5,
+    "eq_modelo": 2006177.9,
+    "min": 10.5,
+    "directo": 27.2
+   },
+   "agentes": {
+    "pasos": 369.7,
+    "tokens": 36548337.4,
+    "eq": 6160305.0,
+    "eq_modelo": 8200509.4,
+    "min": 105.7,
+    "directo": 270.5
+   }
+  },
+  "REFERENCIAS": {
+   "hilo": {
+    "pasos": 1.6,
+    "tokens": 257686.0,
+    "eq": 37702.8,
+    "eq_modelo": 69905.2,
+    "min": 0.2,
+    "directo": 0.2
+   },
+   "agentes": {
+    "pasos": 19.4,
+    "tokens": 2499654.0,
+    "eq": 438072.5,
+    "eq_modelo": 730120.8,
+    "min": 6.0,
+    "directo": 5.2
+   }
+  },
+  "OTRO": {
+   "hilo": {
+    "pasos": 5.4,
+    "tokens": 835275.1,
+    "eq": 114741.9,
+    "eq_modelo": 200651.9,
+    "min": 0.9,
+    "directo": 0.0
+   }
+  },
+  "GATES": {
+   "hilo": {
+    "pasos": 4.0,
+    "tokens": 627096.0,
+    "eq": 70704.1,
+    "eq_modelo": 120906.5,
+    "min": 0.3,
+    "directo": 4.0
+   }
+  },
+  "_t0": "2026-10-28T23:24",
+  "_t1": "2026-10-30T22:34",
+  "_totales": {
+   "hilo": {
+    "pasos": 76,
+    "crudo": 9964648,
+    "eq": 1667550,
+    "eq_modelo": 3055912
+   },
+   "agentes": {
+    "pasos": 440,
+    "crudo": 46689946,
+    "eq": 7969402,
+    "eq_modelo": 11193502
+   }
+  },
+  "_por_modelo": {
+   "claude-opus-5-5": {
+    "pasos": 273,
+    "crudo": 37541041,
+    "eq": 6503701,
+    "eq_modelo": 11116162
+   },
+   "claude-sonnet-5-5": {
+    "pasos": 242,
+    "crudo": 19113553,
+    "eq": 3133252,
+    "eq_modelo": 3133252
+   }
+  }
+ },
+ "FOUNDER-H69-R2-MAS-VENDIDO": {
+  "SISTEMA": {
+   "hilo": {
+    "pasos": 5.9,
+    "tokens": 760551.8,
+    "eq": 143120.1,
+    "eq_modelo": 257446.6,
+    "min": 1.6,
+    "directo": 2.7
+   },
+   "agentes": {
+    "pasos": 19.5,
+    "tokens": 2380995.0,
+    "eq": 463144.2,
+    "eq_modelo": 627032.1,
+    "min": 4.4,
+    "directo": 3.8
+   }
+  },
+  "PDF": {
+   "hilo": {
+    "pasos": 8.4,
+    "tokens": 1148952.3,
+    "eq": 244649.8,
+    "eq_modelo": 462615.3,
+    "min": 2.6,
+    "directo": 2.2
+   },
+   "agentes": {
+    "pasos": 17.8,
+    "tokens": 2500603.8,
+    "eq": 502289.4,
+    "eq_modelo": 769883.7,
+    "min": 5.4,
+    "directo": 5.4
+   }
+  },
+  "EDICION": {
+   "hilo": {
+    "pasos": 78.1,
+    "tokens": 9703936.0,
+    "eq": 1478029.6,
+    "eq_modelo": 2691813.3,
+    "min": 11.3,
+    "directo": 22.3
+   },
+   "agentes": {
+    "pasos": 246.2,
+    "tokens": 25448392.6,
+    "eq": 3854796.9,
+    "eq_modelo": 4248829.4,
+    "min": 117.0,
+    "directo": 224.8
+   }
+  },
+  "OTRO": {
+   "hilo": {
+    "pasos": 8.1,
+    "tokens": 954299.1,
+    "eq": 139964.6,
+    "eq_modelo": 247178.1,
+    "min": 1.2,
+    "directo": 0.0
+   }
+  },
+  "REFERENCIAS": {
+   "hilo": {
+    "pasos": 1.6,
+    "tokens": 257070.0,
+    "eq": 46899.8,
+    "eq_modelo": 85799.2,
+    "min": 0.4,
+    "directo": 0.7
+   },
+   "agentes": {
+    "pasos": 8.6,
+    "tokens": 1030190.8,
+    "eq": 213857.2,
+    "eq_modelo": 356428.6,
+    "min": 2.6,
+    "directo": 1.2
+   }
+  },
+  "GATES": {
+   "hilo": {
+    "pasos": 2.0,
+    "tokens": 313548.0,
+    "eq": 35352.1,
+    "eq_modelo": 60453.2,
+    "min": 0.2,
+    "directo": 2.0
+   }
+  },
+  "_t0": "2026-10-28T23:24",
+  "_t1": "2026-10-31T00:22",
+  "_totales": {
+   "hilo": {
+    "pasos": 104,
+    "crudo": 13138357,
+    "eq": 2088016,
+    "eq_modelo": 3805306
+   },
+   "agentes": {
+    "pasos": 292,
+    "crudo": 31360182,
+    "eq": 5034088,
+    "eq_modelo": 6002174
+   }
+  },
+  "_por_modelo": {
+   "claude-opus-5-5": {
+    "pasos": 165,
+    "crudo": 21038448,
+    "eq": 3540145,
+    "eq_modelo": 6225521
+   },
+   "claude-sonnet-5-5": {
+    "pasos": 232,
+    "crudo": 23460091,
+    "eq": 3581958,
+    "eq_modelo": 3581958
+   }
+  }
  }
 }

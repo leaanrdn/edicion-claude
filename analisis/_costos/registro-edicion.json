@@ -954,5 +954,63 @@
    "desde": "2026-10-30 17:05",
    "hasta": "2026-10-30 22:00"
   }
+ },
+ "FOUNDER-H69-R2-MAS-VENDIDO": {
+  "inicio": "2026-10-30 22:39:09",
+  "cierre": "2026-10-31 00:19:10",
+  "total_M": 19.7,
+  "agentes_M": 19.7,
+  "coordinador_M": 0.0,
+  "ventana": [
+   "2026-10-30 19:39",
+   "2026-10-31 00:19"
+  ],
+  "agentes_u": {
+   "crudo": 19716865,
+   "eq": 2666093,
+   "eq_modelo": 2666093,
+   "pasos": 182,
+   "in": 366,
+   "cw": 291607,
+   "cr": 19351682,
+   "out": 73210,
+   "por_modelo": {
+    "claude-sonnet-5-5": {
+     "pasos": 182,
+     "crudo": 19716865,
+     "eq": 2666093,
+     "eq_modelo": 2666093
+    }
+   }
+  },
+  "coordinador_u": {
+   "crudo": 0,
+   "eq": 0,
+   "eq_modelo": 0,
+   "pasos": 0,
+   "in": 0,
+   "cw": 0,
+   "cr": 0,
+   "out": 0,
+   "por_modelo": {}
+  },
+  "piezas_n": 2,
+  "piezas": [
+   "ad2",
+   "ad6"
+  ],
+  "total_crudo": 19716865,
+  "total_eq": 2666093,
+  "total_eq_modelo": 2666093,
+  "total_pasos": 182,
+  "verificacion_M": 0.0,
+  "verificacion_n": 0,
+  "fuera_M": 0.0,
+  "fuera": {},
+  "cuerpo": {
+   "tanda": "FOUNDER-CUERPO-H69-UM",
+   "desde": "2026-10-30 19:39",
+   "hasta": "2026-10-31 00:19"
+  }
  }
 }

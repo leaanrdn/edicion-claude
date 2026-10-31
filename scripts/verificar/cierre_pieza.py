@@ -275,10 +275,11 @@ def _es_conteo(linea):
 
 def _lineas_rojas(texto):
     """30-10 (H68-R2 ad1/ad3): las líneas-hallazgo de un gate = las «!!»; si el gate no emite «!!» (`cartel_hook_una_altura`,
-    `cartel_centro_hueco`, `cartel_lado_aire` emiten «ROJO: …»), las «ROJO:». Antes sólo «!!» → el registro nunca casaba."""
+    `cartel_centro_hueco`, `cartel_lado_aire` emiten «ROJO: …»), las «ROJO:». Antes sólo «!!» → el registro nunca casaba.
+    30-10 (H69-R2 ad6): `cartel_caracteres` emite «[ROJO] …» → también cuenta."""
     ls = [l.strip() for l in texto.splitlines()]
     act = [l for l in ls if l.startswith("!!") and not _es_conteo(l)]
-    return act or [l for l in ls if l.startswith("ROJO:")]
+    return act or [l for l in ls if l.startswith(("ROJO:", "[ROJO]"))]
 
 
 def rojo_aceptado_en_entrega(edir, label, texto):
