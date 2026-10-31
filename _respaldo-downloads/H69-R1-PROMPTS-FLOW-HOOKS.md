@@ -17,6 +17,8 @@ Qué se ve, sin repetir: hombre con la mano en la oreja (1) · gota que entra ba
 
 ## 1 · ad1 · ACTING · hombre con zumbido → `h69-ad1-persona-zumbido.mp4`
 
+<p class="oracion"><span style='color:#888'>Oración:</span> <b style='color:#B8860B'>Si una persona con zumbido en el oído tomara</b> esto todos los días, esto es exactamente lo que pasaría.</p>
+
 Nanobanana Pro
 
 ```
@@ -30,6 +32,8 @@ Static camera. The man presses his hand against his ear and closes his eyes in d
 ```
 
 ## 2 · ad1 · 3D DIGITAL · gota bajo la lengua → `h69-ad1-gota-lengua.mp4`
+
+<p class="oracion"><span style='color:#888'>Oración:</span> Si una persona con zumbido en el oído tomara <b style='color:#B8860B'>esto todos los días</b>, esto es exactamente lo que pasaría.</p>
 
 Nanobanana Pro
 
@@ -45,6 +49,8 @@ Slow push-in. A golden drop falls under the tongue and soaks in, leaving a soft 
 
 ## 3 · ad3 · 3D GOLDEN · hoja de ginkgo con gota dorada → `h69-ad3-ginkgo-gota.mp4`
 
+<p class="oracion"><span style='color:#888'>Oración:</span> ¿<b style='color:#B8860B'>Qué hace el ginkgo biloba en un mes</b> si tenés zumbido en el oído?</p>
+
 Nanobanana Pro
 
 ```
@@ -58,6 +64,8 @@ Slow push-in. The golden drop slides to the tip of the ginkgo leaf and falls. No
 ```
 
 ## 4 · ad3 · 3D DIGITAL · oreja vista desde atrás → `h69-ad3-oreja-atras.mp4`
+
+<p class="oracion"><span style='color:#888'>Oración:</span> ¿Qué hace el ginkgo biloba en un mes si tenés <b style='color:#B8860B'>zumbido en el oído</b>?</p>
 
 Nanobanana Pro
 
@@ -73,6 +81,8 @@ Slow push-in. Red waves pulse out of the ear canal, faster and brighter each tim
 
 ## 5 · ad4 · ACTING · mujer que aprieta los ojos → `h69-ad4-mujer-pitido.mp4`
 
+<p class="oracion"><span style='color:#888'>Oración:</span> ¿En cuánto tiempo se nota Mentra en el <b style='color:#B8860B'>pitido en el oído</b>?</p>
+
 Nanobanana Pro
 
 ```
@@ -86,6 +96,8 @@ Static camera. The woman squeezes her eyes shut and tilts her head, clearly both
 ```
 
 ## 6 · ad5 · 3D DIGITAL · tímpano desde adentro → `h69-ad5-timpano-rojo.mp4`
+
+<p class="oracion"><span style='color:#888'>Oración:</span> Te muestro <b style='color:#B8860B'>qué pasa con el zumbido en el oído desde el día</b> 1 hasta el día 90 con Mentra.</p>
 
 Nanobanana Pro
 

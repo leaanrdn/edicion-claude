@@ -6,7 +6,14 @@ from pathlib import Path
 import markdown
 
 md = Path(sys.argv[1]).resolve()
-html = markdown.markdown(md.read_text(encoding="utf-8"), extensions=["tables", "fenced_code"])
+# Leandro 30-10: cada clip con la oración del hook donde va, el tramo en dorado (reescribe el .md gemelo)
+if "PROMPTS-FLOW" in md.name.upper():
+    sys.path.insert(0, str(Path(__file__).parent))
+    from oracion_por_clip import aplicar  # noqa: E402
+    _n, _faltan = aplicar(md)
+    sys.stdout.reconfigure(encoding="utf-8")
+    print(f"oraciones: {_n} clips" + "".join(f"\n  ⚠ {f}" for f in _faltan))
+html =markdown.markdown(md.read_text(encoding="utf-8"), extensions=["tables", "fenced_code"])
 # cada prompt = UN párrafo (no <pre>): así el triple clic en el visor de PDF lo selecciona ENTERO
 import re  # noqa: E402
 ANCHO = 735   # px útiles de la página (A4 a 96 dpi menos márgenes)
@@ -33,6 +40,7 @@ css = ("body{font-family:Segoe UI,Arial;font-size:12px;margin:28px;color:#111}"
        "td img{width:150px;display:block}"
        ".prompt{background:#f4f4f4;padding:8px;font-size:11px;font-family:Consolas,monospace;margin-bottom:2px}"
        ".una{white-space:nowrap;overflow:hidden;font-family:Consolas,monospace;margin:0;padding:1px 0;color:#555}"
+       ".oracion{font-size:13px;margin:4px 0 8px;padding:6px 8px;border-left:3px solid #B8860B;background:#fffaf0}"
        "h2{border-top:1px solid #ddd;padding-top:10px;margin-top:18px}")
 out_html = md.with_suffix(".html")
 out_html.write_text(f"<html><head><meta charset='utf-8'><style>{css}</style></head><body>{html}</body></html>",

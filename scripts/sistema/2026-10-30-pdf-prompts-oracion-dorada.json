@@ -1,0 +1,11 @@
+{
+ "fecha": "30-10",
+ "quien": "Leandro",
+ "cita": "cada clip b-roll de los pdf, que tambien pongas la oración en donde se encuentra su colocación(las palabras que se supone en dodne aparece que se coloreen de dorado)",
+ "reglas_archivo": "reglas/PROMPTS-E-IMAGENES.md",
+ "reglas_seccion": "## PDF de producción: prompts COPIABLES (19-10)",
+ "reglas_texto": "⛔ (30-10, Leandro) En el doc/PDF de prompts de Flow (`Downloads/H<NN>-R<n>-PROMPTS-FLOW-HOOKS.md` → `.pdf`), CADA clip de b-roll lleva, debajo de su título, la ORACIÓN ENTERA del hook donde va, con las palabras del tramo donde aparece el clip en DORADO (`#B8860B`, negrita); las filas de STOCK (sin sección propia) llevan la suya debajo de su tabla. Lo hace SOLO `scripts/pdf/prompts_md_a_pdf.py` (llama a `scripts/pdf/oracion_por_clip.py`, idempotente, también reescribe el .md gemelo): el texto sale de `<proyecto>/adN/_tomas.json` y lo dorado = la cita «…» de la columna «tramo en el hook» de la tabla → la tabla tiene que traer la cita LITERAL del guión. Si una cita no se encuentra, el script lo avisa («sin encontrar») y se corrige la cita, no se escribe a mano.",
+ "skills": ["prompteo"],
+ "skill_texto": "(30-10, Leandro) Doc/PDF de prompts de Flow: cada clip con la oración del hook donde va y el tramo en DORADO — lo pone solo `prompts_md_a_pdf.py` (vía `oracion_por_clip.py`) desde la cita «…» de la tabla → reglas/PROMPTS-E-IMAGENES.md § PDF de producción: prompts COPIABLES.",
+ "recordatorio": "30-10: PDF de prompts de Flow = cada clip con su ORACIÓN del hook y el tramo en DORADO (solo, `prompts_md_a_pdf.py` → `oracion_por_clip.py`; la cita «…» de la tabla tiene que ser literal) → PROMPTS-E-IMAGENES § prompts COPIABLES."
+}

@@ -23,6 +23,8 @@ Qué se ve, sin repetir (cada clip muestra la cosa que se nombra, nada que «se 
 
 ## 1b · ad1 · 3D DIGITAL · corte completo del oído con luz verde → `h68-r2-ad1-corte-oido-verde.mp4`
 
+<p class="oracion"><span style='color:#888'>Oración:</span> <b style='color:#B8860B'>Lo que nadie te explica del zumbido en el oído</b> es que adentro hay unas células que se están quedando sin sangre.</p>
+
 (29-10: reemplaza al cubo de vidrio empañado, que era una analogía. Muestra el oído por dentro, entero, con luz VERDE: las ondas azules/doradas del canal ya las hicieron H66 R1 y el banco. Si el vidrio ya se generó, no se usa.)
 
 Nanobanana Pro
@@ -38,6 +40,8 @@ Push in. Emerald green light passes slowly through the ear from the canal to the
 ```
 
 ## 2 · ad1 · 3D DIGITAL · células rosadas del oído interno → `h68-r2-ad1-celulas-rosadas.mp4`
+
+<p class="oracion"><span style='color:#888'>Oración:</span> Lo que nadie te explica del zumbido en el oído <b style='color:#B8860B'>es que adentro hay unas células</b> que se están quedando sin sangre.</p>
 
 (29-10: ya sin los vasos: la sangre la muestra el n.º 3.)
 
@@ -55,6 +59,8 @@ Push in. Soft pink light pulses through the round cells, one after another. No d
 
 ## 3 · ad1 · 3D DIGITAL · glóbulos rojos que se apagan a gris → `h68-r2-ad1-globulos-grises.mp4`
 
+<p class="oracion"><span style='color:#888'>Oración:</span> Lo que nadie te explica del zumbido en el oído es que adentro hay unas células <b style='color:#B8860B'>que se están quedando sin sangre</b>.</p>
+
 (29-10: ya no es la misma imagen del n.º 2 ni «células pálidas», ni un vaso (H66 R2 ya hizo el vaso con sangre). Muestra la sangre misma, pocos glóbulos que pierden el color. Imagen propia.)
 
 Nanobanana Pro
@@ -70,6 +76,8 @@ Static camera. The few red blood cells slowly lose their color and turn gray. No
 ```
 
 ## 4 · ad2 · ACTING · hombre que llega a casa y baja la cabeza → `h68-r2-ad2-vuelve-casa.mp4`
+
+<p class="oracion"><span style='color:#888'>Oración:</span> Te mandaron a casa con el <b style='color:#B8860B'>pitido en el oído y un acostumbrate</b>.</p>
 
 (29-10: ya no se toca la oreja: en el letterbox, H68 R1 ad6 ya mostró una oreja. La imagen es la misma; cambia sólo el video.)
 
@@ -87,6 +95,8 @@ Static camera. The man hangs his jacket, sighs and lowers his head, resigned. No
 
 ## 5 · ad3 · ACTING · otoscopio en la oreja → `h68-r2-ad3-otoscopio.mp4`
 
+<p class="oracion"><span style='color:#888'>Oración:</span> <b style='color:#B8860B'>Te revisaron el oído por fuera</b>, lo que nadie revisó es cuánta sangre le llega adentro.</p>
+
 Nanobanana Pro
 
 ```
@@ -100,6 +110,8 @@ Static camera. The otoscope tip enters the ear and the light shines in. No dialo
 ```
 
 ## 6 · ad3 · 3D DIGITAL · corazón que late y bombea → `h68-r2-ad3-corazon.mp4`
+
+<p class="oracion"><span style='color:#888'>Oración:</span> Te revisaron el oído por fuera, lo que nadie revisó <b style='color:#B8860B'>es cuánta sangre le llega adentro</b>.</p>
 
 (29-10: reemplaza al caracol de vidrio con gotas, que era una analogía de la sangre.)
 
@@ -117,6 +129,8 @@ Push in. The heart beats and pumps red blood out through the arteries. No dialog
 
 ## 7 · ad3 · ACTING · mujer que deja de regar y baja los hombros → `h68-r2-ad3-balcon.mp4`
 
+<p class="oracion"><span style='color:#888'>Oración:</span> Y ahí está el <b style='color:#B8860B'>zumbido en el oído</b>.</p>
+
 (29-10: ya no se toca la oreja (el n.º 11 pone un tapón y el n.º 5 un otoscopio) ni ladea la cabeza (H69 R1 ya tuvo a una mujer que ladea la cabeza en la cocina).)
 
 Nanobanana Pro
@@ -133,6 +147,8 @@ Static camera. The woman stops watering, stands still and her shoulders drop, ti
 
 ## 8 · ad5 · ACTING · hombre que sopla las velas → `h68-r2-ad5-cumple-velas.mp4`
 
+<p class="oracion"><span style='color:#888'>Oración:</span> <b style='color:#B8860B'>Si pasaste los 40 y</b> el pitido en el oído apareció de la nada, no es casualidad.</p>
+
 Nanobanana Pro
 
 ```
@@ -146,6 +162,8 @@ Static camera. The man blows out the candles and the family claps. No dialogue.
 ```
 
 ## 9 · ad5 · ACTING · hombre en la plaza que se queda mirando a la nada → `h68-r2-ad5-plaza-mate.mp4`
+
+<p class="oracion"><span style='color:#888'>Oración:</span> Si pasaste los 40 y <b style='color:#B8860B'>el pitido en el oído apareció de la nada</b>, no es casualidad.</p>
 
 (29-10: ya no es la misma escena del cumpleaños (n.º 8) ni la oficina (H67 R2 ya tuvo un hombre de camisa celeste en su escritorio): lugar y momento distintos, imagen propia. El pitido lo cuenta el tono.)
 
@@ -163,6 +181,8 @@ Static camera. The man lowers the mate and stares blankly at nothing, motionless
 
 ## 10 · ad6 · ACTING · pareja que camina por la rambla → `h68-r2-ad6-rambla.mp4`
 
+<p class="oracion"><span style='color:#888'>Oración:</span> Como bioquímico, <b style='color:#B8860B'>a toda persona de más de 45</b> con zumbido en el oído le digo lo mismo, dejá de taparlo y andá a la causa.</p>
+
 Nanobanana Pro
 
 ```
@@ -177,6 +197,8 @@ Static camera. The couple walks slowly along the seafront, hand in hand. No dial
 
 ## 11 · ad6 · ACTING · hombre que se pone un tapón de espuma → `h68-r2-ad6-tapon.mp4`
 
+<p class="oracion"><span style='color:#888'>Oración:</span> Como bioquímico, a toda persona de más de 45 <b style='color:#B8860B'>con zumbido en el oído le digo</b> lo mismo, dejá de taparlo y andá a la causa.</p>
+
 Nanobanana Pro
 
 ```
@@ -190,6 +212,8 @@ Static camera. The man pushes the foam earplug into his ear, tired. No dialogue.
 ```
 
 ## 12 · ad4 · 3D DIGITAL · huesillos del oído medio que vibran → `h68-r2-ad4-huesillos.mp4`
+
+<p class="oracion"><span style='color:#888'>Oración:</span> Soy bioquímico y si tenés más de 45 y <b style='color:#B8860B'>zumbido en el oído</b>, esto es lo primero que tenés que saber.</p>
 
 (29-10: reemplaza a la estática gris en el oído interno, que era una analogía de TV.)
 
@@ -210,3 +234,6 @@ Push in. The three tiny bones vibrate quickly, one passing the vibration to the 
 | hook | tramo en el hook | se usa del clip | búsqueda (inglés) | se guarda en |
 |---|---|---|---|---|
 | ad6 | 0 → 1,81 «Como bioquímico,» (fondo del pip esquina) | 1,15 s | `blood test tubes rack laboratory close up` (sin etiquetas legibles) | `FOUNDER-H68-R2-NADIE-EXPLICA/_stock/h68-r2-ad6-tubos/` |
+
+<p class="oracion"><span style='color:#888'>Oración (ad6, stock):</span> <b style='color:#B8860B'>Como bioquímico</b>, a toda persona de más de 45 con zumbido en el oído le digo lo mismo, dejá de taparlo y andá a la causa.</p>
+

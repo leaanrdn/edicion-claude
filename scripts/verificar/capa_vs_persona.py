@@ -10,6 +10,8 @@ TODAS las personas en cuadro (a-roll, PIP, b-roll de fondo), cuadro a cuadro, en
 `sin_capa`, separadas por componente conexo; de cada una se mide cabeza+cuello como en
 `sub_vs_cabeza_pip.py` (del tope del alfa hasta la fila de los hombros). Choque = la caja de la capa y
 alguna cabeza+cuello a < `--margen` px. Sale 1 si hay choque.
+`--por-franja 160` (30-10, H68-R2 ad4): capas SEPARADAS (cartel arriba + texto eventual abajo, a >= 160 px) se miden cada
+una sola; sin el flag, una sola caja con todo lo que difiere (como siempre).
 
 ⛔ POR QUÉ (27-09): R67-c4 — el cartel del hook sobre un b-roll de paciente en primer plano. El agente
 midió «40 px al cuello» con una caja de cara Haar y un modelo de visión de respaldo decía «toca la
@@ -51,6 +53,34 @@ def cortar_cajas(alfa, cortes, t, ancho=2):
     return alfa
 
 
+def franjas(d, hueco=160, min_px=150):
+    """30-10 (H68-R2 ad4): la máscara de la capa (bool H×W) partida en FRANJAS de filas separadas por >= `hueco` px vacíos ->
+    [(x0, y0, x1, y1)] una caja por franja. Cartel arriba + eventual abajo = DOS capas, cada una se mide sola contra la persona
+    (la caja unida y 184-1638 tapaba la cabeza que está ENTRE las dos). Las manchas chicas (< min_px, ruido de codificación) se
+    suman a la franja que tienen a < hueco; lejos de todo, se descartan. Sin manchas grandes -> [caja de todo] (como antes)."""
+    n, _, st, _ = cv2.connectedComponentsWithStats(d.astype(np.uint8), connectivity=8)
+    comps = [(int(st[i, cv2.CC_STAT_TOP]), int(st[i, cv2.CC_STAT_TOP] + st[i, cv2.CC_STAT_HEIGHT] - 1),
+              int(st[i, cv2.CC_STAT_LEFT]), int(st[i, cv2.CC_STAT_LEFT] + st[i, cv2.CC_STAT_WIDTH] - 1),
+              int(st[i, cv2.CC_STAT_AREA])) for i in range(1, n)]
+    grandes = sorted((c for c in comps if c[4] >= min_px), key=lambda c: c[0])
+    if not grandes:
+        ys, xs = np.where(d)
+        return [(int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max()))] if len(ys) else []
+    fr = []                                    # [y0, y1, x0, x1]
+    for y0, y1, x0, x1, _a in grandes:
+        if fr and y0 - fr[-1][1] < hueco:
+            f = fr[-1]
+            f[1], f[2], f[3] = max(f[1], y1), min(f[2], x0), max(f[3], x1)
+        else:
+            fr.append([y0, y1, x0, x1])
+    for y0, y1, x0, x1, _a in (c for c in comps if c[4] < min_px):
+        cerca = [f for f in fr if y0 - f[1] < hueco and f[0] - y1 < hueco]
+        if cerca:
+            f = min(cerca, key=lambda f: max(0, y0 - f[1], f[0] - y1))
+            f[0], f[1], f[2], f[3] = min(f[0], y0), max(f[1], y1), min(f[2], x0), max(f[3], x1)
+    return [(f[2], f[0], f[3], f[1]) for f in fr]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("con")
@@ -72,6 +102,10 @@ def main():
                     help="13-10 (Leandro, H32 ad7): el CARTEL/titular PUEDE pisar el pelo; la «cabeza» pasa a ser la "
                          "caja de la CARA (YuNet, de las cejas para abajo) + cuello. Sin cara detectada rige la "
                          "silueta completa. SÓLO para el cartel (cierre_pieza lo pasa); inserts/placas no.")
+    ap.add_argument("--por-franja", type=int, default=0, metavar="PX",
+                    help="30-10 (H68-R2 ad4): capas separadas por >= PX filas vacías (p. ej. 160) se miden CADA UNA SOLA contra la "
+                         "persona, nunca la caja unida (cartel arriba + texto eventual abajo). Lo pasa cierre_pieza cuando la lista "
+                         "`cartel` trae un `\"eventual\": true`. 0 = una sola caja (como siempre).")
     ap.add_argument("--edit", default=None,
                     help="24-10: carpeta edit/ de la pieza (lee `_desenfoque.json`); por defecto la carpeta de `con`. Los cuadros dentro de un "
                          "DESENFOQUE (`desenfoque_tramo.py`, cara ilegible) NO cuentan como capa sobre la persona: «NO APLICA».")
@@ -92,6 +126,8 @@ def main():
     cortes = [leer_corte(s) for s in a.cortar_caja]
     if cortes:
         print(f"   (pip de esquina separado del fondo: {len(cortes)} caja(s) cortada(s) en su tramo)")
+    if a.por_franja:
+        print(f"   (por franja: capas separadas por >= {a.por_franja} px vacíos se miden cada una sola — cartel y eventual aparte)")
     choques, peor = 0, None
     print(f"===== {Path(a.con).parent.parent.name}/{Path(a.con).name}  {a.desde:.2f}-{a.hasta:.2f}s · {k} cuadros")
     for i in range(k):
@@ -106,7 +142,7 @@ def main():
         ys, xs = np.where(d)
         if len(ys) < 300:
             continue
-        cb = (xs.min(), ys.min(), xs.max(), ys.max())
+        cbs = franjas(d, a.por_franja) if a.por_franja else [(xs.min(), ys.min(), xs.max(), ys.max())]
         # personas a media resolución (rembg es caro)
         chico = Image.fromarray(B[i]).resize((540, 960))
         alfa = np.array(remove(chico, session=ses, only_mask=True))
@@ -129,13 +165,14 @@ def main():
                     if hb[0] - 20 <= fx + fw / 2 <= hb[2] + 20 and hb[1] - 20 <= fy + fh / 2 <= hb[3]:
                         hb = (hb[0], max(hb[1], fy), hb[2], hb[3])      # el pelo queda libre: arranca la CARA
                         break
-            hol = max(cb[1] - hb[3], hb[1] - cb[3], cb[0] - hb[2], hb[0] - cb[2])
-            if peor is None or hol < peor[0]:
-                peor = (hol, t, hb, cb)
-            if hol < a.margen:
-                choques += 1
-                print(f"   !! {t:5.2f}s capa y {cb[1]}-{cb[3]} x {cb[0]}-{cb[2]} · cabeza+cuello y {hb[1]}-{hb[3]}"
-                      f" x {hb[0]}-{hb[2]} · holgura {hol:.0f}px")
+            for cb in cbs:            # 30-10: con --por-franja, cada capa (franja) sola; sin él, la caja de todo (una)
+                hol = max(cb[1] - hb[3], hb[1] - cb[3], cb[0] - hb[2], hb[0] - cb[2])
+                if peor is None or hol < peor[0]:
+                    peor = (hol, t, hb, cb)
+                if hol < a.margen:
+                    choques += 1
+                    print(f"   !! {t:5.2f}s capa y {cb[1]}-{cb[3]} x {cb[0]}-{cb[2]} · cabeza+cuello y {hb[1]}-{hb[3]}"
+                          f" x {hb[0]}-{hb[2]} · holgura {hol:.0f}px")
     for l_ in _av_desenf(vent_desenf, a.desde, a.hasta):
         print(l_)
     if peor:

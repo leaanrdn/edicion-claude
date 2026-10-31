@@ -57,7 +57,9 @@ def main():
         texto = cola.read_text(encoding="utf-8", errors="replace")
     except Exception:
         return
-    t = re.search(r"pr[oó]ximo (?:es|chat:?)\s*«([^»]{3,60})»", texto)
+    # el ÚLTIMO «el próximo es…»: la línea «Chats:» acumula los viejos (30-10: tomaba el 1.º → nombre repetido)
+    ts = list(re.finditer(r"pr[oó]ximo (?:es|chat:?)\s*«([^»]{3,60})»", texto))
+    t = ts[-1] if ts else None
     if not t:
         return
     titulo = t.group(1).strip()

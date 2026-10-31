@@ -695,13 +695,15 @@ def propagar_silueta(job, cfg, folder):
 
 def cmds_pieza(paso, tanda, folder, cfg, o, rehacer_job, dry=False):
     """26-10 (H49): envoltorio que RE-APLICA solo lo declarado que se perdía a mano. Sin config → no agrega nada.
-    · build → `reaplicar_tras_build.py` (caches viejos + cards_detras si hay cards/cards.json + zoom_tramos si hay edit/zooms.json)
+    · build → `reaplicar_tras_build.py` (caches viejos + cards_detras si hay cards/cards.json + inserts_detras si hay
+      edit/inserts_detras.json (30-10) + zoom_tramos si hay edit/zooms.json)
     · cartel → `iconos_aplicar.py` (si hay edit/iconos_tachados.json; después del cartel, antes de fx)"""
     cs = _cmds_pieza(paso, tanda, folder, cfg, o, rehacer_job, dry)
     if cs is None:
         return cs
     d = tanda / folder
-    if paso == "build" and ((d / "cards" / "cards.json").exists() or (d / "edit" / "zooms.json").exists()):
+    if paso == "build" and ((d / "cards" / "cards.json").exists() or (d / "edit" / "zooms.json").exists()
+                            or (d / "edit" / "inserts_detras.json").exists()):
         cs = list(cs) + [py(EDIC / "scripts" / "componer" / "reaplicar_tras_build.py", str(tanda), folder)]
     if paso == "cartel" and (d / "edit" / "iconos_tachados.json").exists():
         cs = list(cs) + [py(EDIC / "scripts" / "componer" / "iconos_aplicar.py", str(tanda), folder)]

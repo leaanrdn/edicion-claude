@@ -93,6 +93,8 @@ KEYWORDS = {
     "cuadro_intruso": ["cuadro", "intruso"],
     "capa_vs_persona(cartel)": ["cartel"],
     "capa_vs_persona(inserts)": ["insert"],
+    "detras_visible": ["detrás", "detras"],                  # 30-10: inserts DETRÁS de la persona (inserts_detras.py)
+    "detras_vs_texto": ["detrás", "detras"],
     "sub_vs_cabeza_pip": ["pip", "sub"],
     "qa_final_video": ["corte", "relleno", "duplicad"],
     "qa_caption_face": ["caption"],
@@ -127,11 +129,13 @@ ETAPAS = {
     "av": {"freezedetect", "cuadro_intruso", "capa_vs_persona(inserts)", "pausas_audio(pip)", "qa_final_video",
            "coherencia", "costura_degrade", "bordes_broll", "micro_plano", "voz_escondida", "broll_reuso_founder",
            "broll_3s", "tramos_minipausa", "aroll_escala", "huecos_broll", "huecos_broll_4s",
-           "musica"},                     # 28-10: cuerpo/hook suelto con canción frena ANTES de subs (H66)
+           "musica",                      # 28-10: cuerpo/hook suelto con canción frena ANTES de subs (H66)
+           "detras_visible"},             # 30-10: inserts DETRÁS (tapa 2-20 %, presentes en av_nosubs)
     "texto": {"karaoke_vs_kbold", "capa_vs_persona(cartel)", "sub_vs_cabeza_pip", "qa_caption_face", "tamano_texto",
               "texto_vs_cara_final", "preset_abajo_mayus", "sub_un_renglon", "sub_vs_texto",
               "cartel_hook_una_altura", "ocultar_sub_huerfano", "texto_min_vs_sub", "cartel_caracteres",
-              "interlineado_cartel", "cartel_contraste"},
+              "interlineado_cartel", "cartel_contraste",
+              "detras_vs_texto"},           # 30-10: ningún sub/cartel ENCIMA de un insert detrás
 }
 # controles que aceptan `--video <mp4>` (con `<T> <pieza>`) para medir el intermedio en vez del entregable
 CON_VIDEO = {"costura_degrade", "bordes_broll", "micro_plano", "voz_escondida"}
@@ -269,6 +273,14 @@ def _es_conteo(linea):
     return bool(re.match(r"^!!\s+\S+\.\w{2,4}:\s*\d+\s+\w+\(s\)\s*$", linea.strip()))
 
 
+def _lineas_rojas(texto):
+    """30-10 (H68-R2 ad1/ad3): las líneas-hallazgo de un gate = las «!!»; si el gate no emite «!!» (`cartel_hook_una_altura`,
+    `cartel_centro_hueco`, `cartel_lado_aire` emiten «ROJO: …»), las «ROJO:». Antes sólo «!!» → el registro nunca casaba."""
+    ls = [l.strip() for l in texto.splitlines()]
+    act = [l for l in ls if l.startswith("!!") and not _es_conteo(l)]
+    return act or [l for l in ls if l.startswith("ROJO:")]
+
+
 def rojo_aceptado_en_entrega(edir, label, texto):
     """11-10: `edit/rojos_entrega.json` = {gate: {"lineas": ["!! MICRO-PLANO 17.692-17.700 = …", …], "nota": …}} lo que se
     ACEPTÓ en la entrega de ESTA pieza (Leandro). Sólo lo usan las ETAPAS. Devuelve la cantidad aceptada si TODAS las
@@ -278,7 +290,7 @@ def rojo_aceptado_en_entrega(edir, label, texto):
     except Exception:
         return None
     acep = [l.strip().lstrip("!").strip() for l in (reg.get("lineas") or [])]
-    act = [l.strip().lstrip("!").strip() for l in texto.splitlines() if l.strip().startswith("!!") and not _es_conteo(l)]
+    act = [l.lstrip("!").strip() for l in _lineas_rojas(texto)]
     if not act or not acep or not str(reg.get("nota") or "").strip():   # 26-10: sin nota («Leandro DD-MM vio MUESTRA-…») no vale
         return None
     return len(act) if all(any(_igual_aceptada(l, a) for a in acep) for l in act) else None
@@ -293,7 +305,7 @@ def lineas_sin_aceptar(edir, label, texto):
     acep = [l.strip().lstrip("!").strip() for l in (reg.get("lineas") or [])]
     if not acep:
         return []
-    act = [l.strip() for l in texto.splitlines() if l.strip().startswith("!!") and not _es_conteo(l)]
+    act = _lineas_rojas(texto)
     return [l for l in act if not any(_igual_aceptada(l.lstrip("!").strip(), a) for a in acep)]
 
 
@@ -386,6 +398,17 @@ def buscar_declarado(tanda_dir, folder, pieza_nombre, label):
     # (texto_vs_cara_final sólo cierra con `--visto` firmado en `_texto_cara_vistos.json`, que lo deja en rc 0).
     if label.split("(")[0] in NO_DECLARABLES:
         return None
+    # 30-10 (H68-R2 ad4): la CLAVE `_cierre_<control>` DENTRO del objeto de la pieza en `_edicion.json` (control con «(x)» → «_x»:
+    # `_cierre_capa_vs_persona_cartel`) declara ese control para esa pieza si su texto trae «aceptado»/«falso positivo». Antes
+    # sólo contaba una línea que nombrara la pieza Y el control pegado al disparador: la clave sola (sin «ad4» en el texto) no valía.
+    slug = "_cierre_" + label.replace("(", "_").replace(")", "")
+    try:
+        _ed = json.loads((tanda_dir / "_edicion.json").read_text(encoding="utf-8"))
+        _v = (_ed.get(folder) or {}).get(slug) if isinstance(_ed.get(folder), dict) else None
+        if isinstance(_v, str) and DISPARADOR.search(_v):
+            return "_edicion.json", f"{folder}.{slug}: {_v.strip()}"
+    except Exception:
+        pass
     kws = KEYWORDS.get(label, [])
     objetivos = {folder.lower(), (pieza_nombre or "").lower()}
     for fn in ("_edicion.json", "_SIGUIENTE-SESION.md"):
@@ -658,13 +681,14 @@ def evaluar(tanda_dir, folder, pieza_nombre, label, rc, texto, logdir, fijo_acep
         return R(label, "ACEPTADO", f"{motivo_fijo} · {resumen_de(texto, rc)}")
     # 26-10 (Leandro): un rojo NO declarable que Leandro ya vio en su MUESTRA vive en `edit/rojos_entrega.json`; el cierre lo
     # acepta (igual que las etapas) SÓLO si TODAS las líneas «!!» actuales están registradas; si no, sigue ROJO y dice cuáles.
+    # 30-10 (H68-R2 ad4): también los DECLARABLES (`capa_vs_persona(cartel)`…) — líneas exactas registradas = aceptado, igual que
+    # los no declarables (antes sólo miraba `rojos_entrega.json` para NO_DECLARABLES y la etapa frenaba con el registro hecho).
     _sin_acep = []
-    if label.split("(")[0] in NO_DECLARABLES:
-        _ed = Path(tanda_dir) / folder / "edit"
-        _n = rojo_aceptado_en_entrega(_ed, label, texto)
-        if _n:
-            return R(label, "ACEPTADO", f"rojo aceptado en la entrega (igual): {label} ×{_n}")
-        _sin_acep = lineas_sin_aceptar(_ed, label, texto)
+    _ed = Path(tanda_dir) / folder / "edit"
+    _n = rojo_aceptado_en_entrega(_ed, label, texto)
+    if _n:
+        return R(label, "ACEPTADO", f"rojo aceptado en la entrega (igual): {label} ×{_n}")
+    _sin_acep = lineas_sin_aceptar(_ed, label, texto)
     dec = buscar_declarado(tanda_dir, folder, pieza_nombre, label)
     rojas = rojas_de(texto)
     resumen = resumen_de(texto, rc)
@@ -991,6 +1015,11 @@ def _main(argv):
             print(f"\n-- {label}  (ventana {desde:.1f}-{hasta:.1f}s de {origen})")
             c = [sys.executable, str(EDIC / "scripts" / "verificar" / "capa_vs_persona.py"),
                 str(con), str(sin), "--desde", str(desde), "--hasta", str(hasta), "--pisa-pelo"]
+            # 30-10 (H68-R2 ad4 / H66-R3 ad1, Leandro: cartel + eventual simultáneos = falso positivo obvio): con un TEXTO EVENTUAL
+            # en la lista, cada capa (cartel arriba, eventual abajo) se mide SOLA contra la persona, nunca la caja unida.
+            if isinstance(cart, list) and any(isinstance(it, dict) and (it.get("eventual") or re.search(r"--eventual\b", str(it.get("opts", ""))))
+                                              for it in cart):
+                c += ["--por-franja", "160"]
             c += sin_caja
             rc, texto = correr(c, label.replace("(", "_").replace(")", ""), logdir=logdir)
             resultados.append(evaluar(tanda, folder, pieza_nombre, label, rc, texto, logdir))
@@ -1013,6 +1042,18 @@ def _main(argv):
         c += sin_caja
         rc, texto = correr(c, label.replace("(", "_").replace(")", ""), logdir=logdir)
         resultados.append(evaluar(tanda, folder, pieza_nombre, label, rc, texto, logdir))
+
+    # ── 8b: inserts DETRÁS de la persona (30-10, Leandro: «se debe tapar apenas para percibir que está detrás pero sin
+    #      bloquear visibilidad»). Sólo si `edit/inserts_detras.json` declara inserts. NO es capa_vs_persona: solaparse con
+    #      la cabeza es lo pedido; rojo si la persona tapa > 20 % (≥ 3 cuadros) o < 2 % de mediana, si el insert no está en
+    #      av_nosubs (un build lo pisó) y, en la etapa texto, si un sub/cartel cae ENCIMA. Python con cv2 no hace falta (numpy).
+    if (edit / "inserts_detras.json").exists():
+        _dv = EDIC / "scripts" / "verificar" / "detras_visible.py"
+        for label, modo in (("detras_visible", "visible"), ("detras_vs_texto", "texto")):
+            if quiere(label):
+                print(f"\n-- {label}  (inserts detrás · {modo})")
+                rc, texto = correr([sys.executable, str(_dv), str(edit), "--modo", modo], label, logdir=logdir)
+                resultados.append(evaluar(tanda, folder, pieza_nombre, label, rc, texto, logdir))
 
     # ── 9b: el PIP croma sólo cambia de MODO en una minipausa o recorte (Leandro 27-09: «el pip
     #      croma no lo puedes switchear cuando se te plazca, sino en una minipausa o recorte por lo

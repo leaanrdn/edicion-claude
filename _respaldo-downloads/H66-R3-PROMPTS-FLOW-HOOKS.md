@@ -25,6 +25,8 @@ Lo más parecido que ya salió, y por qué no se repite: el tímpano rojo que vi
 
 ## 1 · ad1 · 3D DIGITAL · la unión célula-nervio que dispara sola, en B/N → `h66-r3-ad1-sinapsis.mp4`
 
+<p class="oracion"><span style='color:#888'>Oración:</span> Si tenés más de 45, <b style='color:#B8860B'>el zumbido en el oído se</b> puede frenar.</p>
+
 (El hook va en blanco y negro hasta «puede frenar»: el clip se genera en grises para que el paso a B/N no lo apague.)
 
 Nanobanana Pro
@@ -41,6 +43,8 @@ Push in. Tiny specks of light keep jumping across the gap on their own. No dialo
 
 ## 2 · ad2 · ACTING · hombre que abre la persiana y se queda duro → `h66-r3-ad2-persiana.mp4`
 
+<p class="oracion"><span style='color:#888'>Oración:</span> <b style='color:#B8860B'>Frená hoy el pitido en el oído</b> de todos los días, sobre todo si ya pasaste los 40.</p>
+
 Nanobanana Pro
 
 ```
@@ -54,6 +58,8 @@ Static camera. The man pulls the blinds open and stands frozen, his face tense. 
 ```
 
 ## 3 · ad2 · SELFIE · mujer que se graba cansada en el ascensor → `h66-r3-ad2-selfie-ascensor.mp4`
+
+<p class="oracion"><span style='color:#888'>Oración:</span> Frená hoy el pitido en el oído <b style='color:#B8860B'>de todos los días</b>, sobre todo si ya pasaste los 40.</p>
 
 Nanobanana Pro
 
@@ -69,6 +75,8 @@ Handheld selfie. The woman looks at the lens, tired, and lets out a long sigh. N
 
 ## 4 · ad3 · 3D DIGITAL · tronco del cerebro con destellos violeta (fondo del croma) → `h66-r3-ad3-tronco-violeta.mp4`
 
+<p class="oracion"><span style='color:#888'>Oración:</span> <b style='color:#B8860B'>Para frenar el tinnitus después de los 45</b> no alcanza con taparlo.</p>
+
 Nanobanana Pro
 
 ```
@@ -82,6 +90,8 @@ Push in. Violet flashes fire on their own in the small nucleus of the brainstem.
 ```
 
 ## 5 · ad3 · 3D ESTADO ENFERMO · suprarrenal hinchada que suelta cortisol → `h66-r3-ad3-suprarrenal.mp4`
+
+<p class="oracion"><span style='color:#888'>Oración:</span> Hay que ir a <b style='color:#B8860B'>lo que provoca ese zumbido en el oído</b>.</p>
 
 («Lo que provoca ese zumbido» = el cortisol alto, causa raíz 2 de `/marcas`. El sistema hormonal no salió nunca.)
 
@@ -99,6 +109,8 @@ Static camera. The swollen orange gland pulses slowly and releases more particle
 
 ## 6 · ad4 · ACTING · hombre que pesca solo en un muelle → `h66-r3-ad4-muelle.mp4`
 
+<p class="oracion"><span style='color:#888'>Oración:</span> ¿<b style='color:#B8860B'>Querés frenar ese zumbido en el oído que tenés</b> hace años y años?</p>
+
 Nanobanana Pro
 
 ```
@@ -112,6 +124,8 @@ Static camera. The man stops reeling, lowers his head and frowns, bothered. No d
 ```
 
 ## 7 · ad4 · 3D ESTADO ENFERMO · el tejido del caracol gastado por los años → `h66-r3-ad4-tejido-gastado.mp4`
+
+<p class="oracion"><span style='color:#888'>Oración:</span> ¿Querés frenar ese zumbido en el oído que tenés <b style='color:#B8860B'>hace años y años</b>?</p>
 
 (Reemplaza a la selfie del mismo hombre en el muelle: Leandro pidió que las personas no sean mayoría en la R3. «Hace años y años» = el desgaste con la edad. Es la pared del caracol (la estría vascular, el tejido que lo alimenta), no el nervio, el vaso ni la espiral, que ya salieron.)
 
@@ -129,6 +143,8 @@ Static camera. The thin pale blue tissue slowly dries out and cracks a little mo
 
 ## 8 · ad5 · 3D ESTADO ENFERMO · neuronas del oído hinchadas que laten sin parar (fondo del pip centro) → `h66-r3-ad5-neuronas-verdes.mp4`
 
+<p class="oracion"><span style='color:#888'>Oración:</span> <b style='color:#B8860B'>Silenciá el tinnitus de todos los días</b>.</p>
+
 (Leandro 22:1x: aunque la frase dice «silenciá», el fondo muestra el problema. Ya no «se apagan»: laten sin parar.)
 
 Nanobanana Pro
@@ -145,6 +161,8 @@ Static camera. The swollen green neurons pulse nonstop, firing without rest. No 
 
 ## 9 · ad5 · ACTING · hombre que deja de lijar en su taller → `h66-r3-ad5-taller.mp4`
 
+<p class="oracion"><span style='color:#888'>Oración:</span> Si tenés más de 45, esto es lo que te falta para frenar <b style='color:#B8860B'>ese pitido en el oído</b>.</p>
+
 Nanobanana Pro
 
 ```
@@ -158,6 +176,8 @@ Static camera. The man stops sanding and stays still, staring at nothing. No dia
 ```
 
 ## 10 · ad6 · 3D DIGITAL · la membrana del caracol desenrollada, con un punto que vibra → `h66-r3-ad6-membrana-basilar.mp4`
+
+<p class="oracion"><span style='color:#888'>Oración:</span> No hace falta que te acostumbres al <b style='color:#B8860B'>pitido en el oído</b>.</p>
 
 (Un pitido fijo = un solo punto de esta membrana que no para de vibrar. No es el tímpano de H69 R1: es la cinta de adentro del caracol, y va en magenta, no en rojo.)
 

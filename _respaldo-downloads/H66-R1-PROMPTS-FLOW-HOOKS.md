@@ -17,6 +17,8 @@ Cómo guardar: cada clip se guarda con el nombre indicado en `Downloads/FOUNDER/
 
 ## 1 · ad1 · 3D digital · ondas que entran al oído → `h66-ad1-oido-ondas.mp4`
 
+<p class="oracion"><span style='color:#888'>Oración:</span> Este es el suplemento más importante <b style='color:#B8860B'>para el tinnitus después de los 45</b>.</p>
+
 Nanobanana Pro
 
 ```
@@ -30,6 +32,8 @@ Slow push-in. Golden sound waves travel along the ear canal and the cochlea star
 ```
 
 ## 2 · ad5 · producto · frasco sobre fondo negro, giro lento → `h66-ad5-frasco-negro.mp4`
+
+<p class="oracion"><span style='color:#888'>Oración:</span> <b style='color:#B8860B'>El suplemento</b> que todo mayor de 45 con zumbido en el oído debería conocer para poder frenarlo.</p>
 
 Nanobanana Pro (adjuntar la foto real del frasco Mentra)
 
@@ -45,6 +49,8 @@ Static camera. The dropper bottle rotates slowly on its axis; a soft golden rim 
 
 ## 3 · ad5 · producto · frasco sobre mesada de granito, planta detrás → `h66-ad5-frasco-mesada.mp4`
 
+<p class="oracion"><span style='color:#888'>Oración:</span> El suplemento <b style='color:#B8860B'>que todo mayor de 45</b> con zumbido en el oído debería conocer para poder frenarlo.</p>
+
 Nanobanana Pro (adjuntar la foto real del frasco Mentra)
 
 ```
@@ -59,6 +65,8 @@ Static camera. The dropper bottle stays still; the green plant behind it sways v
 
 ## 4 · ad5 · 3D digital · oído que late en rojo → `h66-ad5-oido-rojo.mp4`
 
+<p class="oracion"><span style='color:#888'>Oración:</span> El suplemento que todo mayor de 45 <b style='color:#B8860B'>con zumbido en el oído</b> debería conocer para poder frenarlo.</p>
+
 Nanobanana Pro
 
 ```
@@ -72,6 +80,8 @@ Slow push-in. The red cochlea pulses and faint red rings radiate outward through
 ```
 
 ## 6 · ad4 · góndola de farmacia, estante lleno → `h66-ad4-gondola-estante.mp4`
+
+<p class="oracion"><span style='color:#888'>Oración:</span> <b style='color:#B8860B'>Esto es lo que tenés que tomar</b> si tenés más de 50 y un pitido en el oído que no se va.</p>
 
 (No hubo stock de farmacia sin texto legible: pasó a Flow.) Se usa 0 → 1,20 «Esto es lo que tenés que tomar» (fondo del pip esquina).
 
@@ -89,6 +99,8 @@ Slow push-in. The camera drifts slowly toward the full shelf of plain boxes. No 
 
 ## 7 · ad4 · góndola de farmacia, cajas que pasan → `h66-ad4-gondola-cajas.mp4`
 
+<p class="oracion"><span style='color:#888'>Oración:</span> Esto es lo que tenés que tomar <b style='color:#B8860B'>si tenés más de 50</b> y un pitido en el oído que no se va.</p>
+
 Se usa 1,20 → 2,55 «si tenés más de 50» (fondo del pip esquina), 1,35 s.
 
 Nanobanana Pro
@@ -105,6 +117,8 @@ Slow lateral dolly. Plain white boxes and bottles glide past the lens from right
 
 ## 8 · ad4 · insert de persona que se aprieta el oído → `h66-ad4-oido-persona.mp4`
 
+<p class="oracion"><span style='color:#888'>Oración:</span> Esto es lo que tenés que tomar si tenés más de 50 y <b style='color:#B8860B'>un pitido en el oído que no se va</b>.</p>
+
 (No hubo stock de una persona de 45+ tocándose el oído: pasó a Flow. Es el único clip con persona del video.) Se usa 3,50 → 4,64 «un pitido en el oído que no se va.» (insert recuadro, sin tono), 1,14 s.
 
 Nanobanana Pro
@@ -120,6 +134,8 @@ Static camera. The man presses his left ear with two fingers and winces slightly
 ```
 
 ## 5 · ad6 · 3D digital · oído oscuro con filamentos dorados → `h66-ad6-oido-oscuro.mp4`
+
+<p class="oracion"><span style='color:#888'>Oración:</span> <b style='color:#B8860B'>Después de los 45</b>, esto es lo primero que tenés que sumar si querés frenar ese pitido en el oído.</p>
 
 Nanobanana Pro
 

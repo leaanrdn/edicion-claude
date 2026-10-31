@@ -3,11 +3,12 @@
 
     python scripts/componer/reaplicar_tras_build.py <tanda> <adN> [--dry]
 
-Lo llama `editar.py` al final del paso `build` (después de recomponer_verdes/FV4/split). Sin `<adN>/cards/cards.json` ni
-`edit/zooms.json` NO hace nada (piezas viejas intactas). Orden: 1) invalida los caches que se reusaban VIEJOS
-(av_nosubs_precards/_sin_zoom/_zoom/_preley.mp4, _cabeza_cuello.json, _rasgos_cara.json) 2) cards_detras.py (si hay cards.json)
-3) zoom_tramos.py --aplicar (si hay zooms.json) 4) borra _cabeza_cuello/_rasgos_cara (la cabeza cambió). La leyenda legal la rehace
-`subs` (leyenda_legal_aplicar: si el av cambió, su base nueva es ese av), y los verdes ya vienen del build. Una línea por paso.
+Lo llama `editar.py` al final del paso `build` (después de recomponer_verdes/FV4/split). Sin `<adN>/cards/cards.json`,
+`edit/inserts_detras.json` ni `edit/zooms.json` NO hace nada (piezas viejas intactas). Orden: 1) invalida los caches que se
+reusaban VIEJOS (av_nosubs_precards/_preinsdetras/_sin_zoom/_zoom/_preley.mp4, _inserts_detras_sello.json, _cabeza_cuello.json,
+_rasgos_cara.json) 2) cards_detras.py (si hay cards.json) 3) inserts_detras.py (si hay edit/inserts_detras.json; 30-10)
+4) zoom_tramos.py --aplicar (si hay zooms.json) 5) borra _cabeza_cuello/_rasgos_cara (la cabeza cambió). La leyenda legal la
+rehace `subs` (leyenda_legal_aplicar: si el av cambió, su base nueva es ese av), y los verdes ya vienen del build. Una línea por paso.
 """
 import subprocess
 import sys
@@ -16,6 +17,7 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8")
 EDIC = Path(__file__).resolve().parents[2]
 CACHES = ("av_nosubs_precards.mp4", "av_nosubs_sin_zoom.mp4", "av_nosubs_zoom.mp4", "av_nosubs_preley.mp4",
+          "av_nosubs_preinsdetras.mp4", "_inserts_detras_sello.json",          # 30-10: inserts_detras.py
           "_cabeza_cuello.json", "_rasgos_cara.json")
 
 
@@ -34,7 +36,8 @@ def main():
     d = tanda / args[1]
     edit = d / "edit"
     cards, zooms = d / "cards" / "cards.json", edit / "zooms.json"
-    if not (cards.exists() or zooms.exists()):
+    detras = edit / "inserts_detras.json"
+    if not (cards.exists() or zooms.exists() or detras.exists()):
         return 0
     if not (edit / "av_nosubs.mp4").exists():
         print(f"   !! reaplicar_tras_build: falta {edit / 'av_nosubs.mp4'}")
@@ -46,6 +49,9 @@ def main():
     pasos = []
     if cards.exists():
         pasos.append(("cards_detras", [sys.executable, str(EDIC / "scripts" / "componer" / "cards_detras.py"), str(edit), str(cards)]))
+    if detras.exists():     # 30-10: después de las cards (quedan debajo de la persona igual) y ANTES del zoom (recorte sin zoom)
+        pasos.append(("inserts_detras", [sys.executable, str(EDIC / "scripts" / "componer" / "inserts_detras.py"), str(edit),
+                                         str(detras)]))
     if zooms.exists():
         pasos.append(("zoom_tramos --aplicar", [sys.executable, str(EDIC / "scripts" / "componer" / "zoom_tramos.py"),
                                                 str(edit), str(zooms), "--aplicar"]))

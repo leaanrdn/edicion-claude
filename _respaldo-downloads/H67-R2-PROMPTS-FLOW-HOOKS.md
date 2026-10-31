@@ -23,6 +23,8 @@ Qué se ve, sin repetir: hombre que agarra el celular a oscuras (1) · el mismo 
 
 ## 1 · ad1 · ACTING · hombre que agarra el celular a oscuras → `h67-r2-ad1-agarra-celular.mp4`
 
+<p class="oracion"><span style='color:#888'>Oración:</span> <b style='color:#B8860B'>Uno de nuestros clientes con tinnitus</b> nos mandó un audio de 10 segundos.</p>
+
 Nanobanana Pro
 
 ```
@@ -37,6 +39,8 @@ Static camera. The man picks up the phone from the nightstand. No dialogue.
 
 ## 2 · ad1 · ACTING · el mismo hombre graba un audio en silencio (misma imagen del n.º 1) → `h67-r2-ad1-graba-audio.mp4`
 
+<p class="oracion"><span style='color:#888'>Oración:</span> Uno de nuestros clientes con tinnitus <b style='color:#B8860B'>nos mandó un audio de 10 segundos</b>.</p>
+
 Nanobanana Pro: NO hace falta, se usa la imagen del n.º 1.
 
 Veo 3.1 Lite
@@ -46,6 +50,8 @@ Static camera. The man holds the phone up in the dark, silent, recording the roo
 ```
 
 ## 3 · ad1 · ACTING · oreja en la almohada, dormido sereno → `h67-r2-ad1-oreja-almohada.mp4`
+
+<p class="oracion"><span style='color:#888'>Oración:</span> Y nos dijo que por primera vez en años no escuchaba <b style='color:#B8860B'>el pitido en el oído</b>.</p>
 
 Nanobanana Pro
 
@@ -61,6 +67,8 @@ Static camera. The man sleeps peacefully and breathes slowly. No dialogue.
 
 ## 4 · ad2 · ACTING · hombre en el patio con los ojos cerrados → `h67-r2-ad2-patio-paz.mp4`
 
+<p class="oracion"><span style='color:#888'>Oración:</span> <b style='color:#B8860B'>Por primera vez en años</b> escuché el silencio.</p>
+
 Nanobanana Pro
 
 ```
@@ -74,6 +82,8 @@ Static camera. The man closes his eyes and takes a slow, calm breath. No dialogu
 ```
 
 ## 5 · ad2 · ACTING · hombre que se tapa la oreja con la almohada → `h67-r2-ad2-almohada-oreja.mp4`
+
+<p class="oracion"><span style='color:#888'>Oración:</span> Eso nos escribió un señor que vivía <b style='color:#B8860B'>con zumbido en el oído</b> hace muchísimo tiempo.</p>
 
 Nanobanana Pro
 
@@ -89,6 +99,8 @@ Static camera. The man presses the pillow harder against his ear and sighs. No d
 
 ## 6 · ad3 · 3D DIGITAL · oído flotando en una sala blanca vacía → `h67-r2-ad3-sala-blanca.mp4`
 
+<p class="oracion"><span style='color:#888'>Oración:</span> <b style='color:#B8860B'>Si para vos el silencio es</b> lo peor del día, porque ahí es cuando más suena el pitido en el oído.</p>
+
 Nanobanana Pro
 
 ```
@@ -103,6 +115,8 @@ Slow push-in. The ear floats perfectly still in the empty white room. No dialogu
 
 ## 7 · ad3 · 3D DIGITAL · la misma sala que se apaga (misma imagen del n.º 6) → `h67-r2-ad3-sala-apaga.mp4`
 
+<p class="oracion"><span style='color:#888'>Oración:</span> Si para vos el silencio es <b style='color:#B8860B'>lo peor del día</b>, porque ahí es cuando más suena el pitido en el oído.</p>
+
 Nanobanana Pro: NO hace falta, se usa la imagen del n.º 6.
 
 Veo 3.1 Lite
@@ -112,6 +126,8 @@ Static camera. The white room suddenly goes dark around the floating ear. No dia
 ```
 
 ## 8 · ad3 · 3D DIGITAL · hilo de luz roja que vibra en el conducto → `h67-r2-ad3-hilo-rojo.mp4`
+
+<p class="oracion"><span style='color:#888'>Oración:</span> Si para vos el silencio es lo peor del día, <b style='color:#B8860B'>porque ahí es cuando más suena el pitido en el oído</b>.</p>
 
 Nanobanana Pro
 
@@ -127,6 +143,8 @@ Slow push-in. The thin red thread inside the ear canal vibrates faster and faste
 
 ## 9 · ad4 · ACTING · hombre que se golpea para destapar el oído → `h67-r2-ad4-destapar.mp4`
 
+<p class="oracion"><span style='color:#888'>Oración:</span> Si tenés más de 45 y hace años que no escuchás el silencio por <b style='color:#B8860B'>el zumbido en el oído</b>.</p>
+
 Nanobanana Pro
 
 ```
@@ -140,6 +158,8 @@ Static camera. The man tilts his head and taps it, like clearing water from his 
 ```
 
 ## 10 · ad5 · 3D DIGITAL · oreja de porcelana con una línea roja → `h67-r2-ad5-oreja-porcelana.mp4`
+
+<p class="oracion"><span style='color:#888'>Oración:</span> Si sos mayor de 55 y ya ni te acordás cómo <b style='color:#B8860B'>suena el silencio sin ese pitido en el oído</b>.</p>
 
 Nanobanana Pro
 
@@ -155,6 +175,8 @@ Slow push-in. The red line inside the porcelain ear flickers and trembles. No di
 
 ## 11 · ad6 · 3D GOLDEN · cientos de oídos dorados que se encienden → `h67-r2-ad6-oidos-dorados.mp4`
 
+<p class="oracion"><span style='color:#888'>Oración:</span> <b style='color:#B8860B'>Hay más de 5.000 personas</b> en Argentina con tinnitus que están volviendo a escuchar el silencio.</p>
+
 Nanobanana Pro
 
 ```
@@ -168,6 +190,8 @@ Slow push-in. The golden ears light up one after another across the rows. No dia
 ```
 
 ## 12 · ad6 · 3D GOLDEN · anillo rojo que se deshace en polvo dorado → `h67-r2-ad6-anillo-polvo.mp4`
+
+<p class="oracion"><span style='color:#888'>Oración:</span> Hay más de 5.000 personas <b style='color:#B8860B'>en Argentina con tinnitus</b> que están volviendo a escuchar el silencio.</p>
 
 Nanobanana Pro
 
@@ -188,3 +212,10 @@ Slow push-in. The red ring cracks and dissolves into golden dust. No dialogue.
 | ad2 | 2,39 → 3,64 «escuché el silencio.» (pantalla entera, sin gente) | 1,25 s | `still lake morning fog calm water` (sin sol a la vista) | `FOUNDER-H67-R2-AUDIO-SILENCIO/_stock/h67-r2-ad2-lago/` |
 | ad5 | 0 → 2,65 «Si sos mayor de 55 y» (fondo del pip centro, sin gente) | 1,9 s | `vinyl record spinning turntable close up` (sin etiqueta legible) | `FOUNDER-H67-R2-AUDIO-SILENCIO/_stock/h67-r2-ad5-tocadiscos/` |
 | ad5 | 2,65 → 4,27 «ya ni te acordás cómo» (fondo del pip centro, sin gente) | 1,6 s | `snow falling empty street night quiet` (sin carteles legibles) | `FOUNDER-H67-R2-AUDIO-SILENCIO/_stock/h67-r2-ad5-nieve/` |
+
+<p class="oracion"><span style='color:#888'>Oración (ad2, stock):</span> Por primera vez en años <b style='color:#B8860B'>escuché el silencio</b>.</p>
+
+<p class="oracion"><span style='color:#888'>Oración (ad5, stock):</span> <b style='color:#B8860B'>Si sos mayor de 55 y</b> ya ni te acordás cómo suena el silencio sin ese pitido en el oído.</p>
+
+<p class="oracion"><span style='color:#888'>Oración (ad5, stock):</span> Si sos mayor de 55 y <b style='color:#B8860B'>ya ni te acordás cómo</b> suena el silencio sin ese pitido en el oído.</p>
+

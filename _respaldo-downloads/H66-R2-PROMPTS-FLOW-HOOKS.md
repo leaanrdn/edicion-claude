@@ -28,6 +28,8 @@ Qué se ve, sin repetir: mujer que se graba de noche en la cocina a oscuras, se 
 
 ## 1 · ad1 · SELFIE · mujer que se graba de noche en la cocina → `h66-r2-ad1-selfie-cocina.mp4`
 
+<p class="oracion"><span style='color:#888'>Oración:</span> <b style='color:#B8860B'>Pitido de noche</b>.</p>
+
 (29-10: ya no se toca la oreja: en este formato H67 R2 ad4 ya tiene un insert del oído. La imagen es la misma; cambia sólo el video. Si el video viejo ya se generó, no se usa.)
 
 Nanobanana Pro
@@ -44,6 +46,8 @@ Handheld selfie. The woman goes still, her eyes drifting to the side as if heari
 
 ## 2 · ad1 · SELFIE · hombre ojeroso en el espejo del baño → `h66-r2-ad1-selfie-espejo.mp4`
 
+<p class="oracion"><span style='color:#888'>Oración:</span> <b style='color:#B8860B'>Te despertás cansado</b>.</p>
+
 Nanobanana Pro
 
 ```
@@ -57,6 +61,8 @@ Handheld selfie. The man yawns and rubs his tired eyes. No dialogue.
 ```
 
 ## 3 · ad1 · SELFIE · mujer que se graba en un asado y niega → `h66-r2-ad1-selfie-asado.mp4`
+
+<p class="oracion"><span style='color:#888'>Oración:</span> <b style='color:#B8860B'>No seguís una charla en la mesa</b>.</p>
 
 Nanobanana Pro
 
@@ -72,6 +78,8 @@ Handheld selfie. The woman shakes her head slowly, lost in the noise. No dialogu
 
 ## 4 · ad2 · ACTING · hombre en el colectivo que aprieta los dientes → `h66-r2-ad2-colectivo.mp4`
 
+<p class="oracion"><span style='color:#888'>Oración:</span> <b style='color:#B8860B'>Pitido en el oído</b>, dormir mal, no poder seguir una charla.</p>
+
 Nanobanana Pro
 
 ```
@@ -85,6 +93,8 @@ Static camera. The man squeezes his eyes shut and clenches his jaw. No dialogue.
 ```
 
 ## 5 · ad2 · ACTING · mujer en el sillón de noche que mira el techo → `h66-r2-ad2-sillon-noche.mp4`
+
+<p class="oracion"><span style='color:#888'>Oración:</span> Pitido en el oído, <b style='color:#B8860B'>dormir mal</b>, no poder seguir una charla.</p>
 
 Nanobanana Pro
 
@@ -100,6 +110,8 @@ Static camera. The woman sighs and turns her head on the cushion, still awake. N
 
 ## 6 · ad2 · ACTING · hombre en un café que asiente perdido → `h66-r2-ad2-cafe.mp4`
 
+<p class="oracion"><span style='color:#888'>Oración:</span> Pitido en el oído, dormir mal, <b style='color:#B8860B'>no poder seguir una charla</b>.</p>
+
 Nanobanana Pro
 
 ```
@@ -113,6 +125,8 @@ Static camera. The man nods politely, clearly not following the conversation. No
 ```
 
 ## 7c · ad3 · 3D DIGITAL · cerebro cuya zona auditiva se enciende en siete puntos → `h66-r2-ad3-cerebro-senales.mp4`
+
+<p class="oracion"><span style='color:#888'>Oración:</span> <b style='color:#B8860B'>Siete señales de que a tu oído</b> no le está llegando lo que necesita después de los 45.</p>
 
 (29-10 20:0x: reemplaza al 7b «luces de alarma», que era una ANALOGÍA. No muestra un oído: en este formato H67 R2 ad6 ya mostró oídos.)
 
@@ -130,6 +144,8 @@ Push in. The seven points on the auditory area light up red one after another. N
 
 ## 8c · ad3 · 3D DIGITAL · vaso sanguíneo fino donde la sangre no llega → `h66-r2-ad3-capilar-sangre.mp4`
 
+<p class="oracion"><span style='color:#888'>Oración:</span> Siete señales de que a tu oído <b style='color:#B8860B'>no le está llegando lo que necesita</b> después de los 45.</p>
+
 (29-10 20:0x: reemplaza al 8b «pulso en un cable», que era una ANALOGÍA.)
 
 Nanobanana Pro
@@ -145,6 +161,8 @@ Push in. The blood flow slows down and stops before reaching the end of the vess
 ```
 
 ## 9 · ad3 · ACTING · mujer que apaga la radio y se queda helada → `h66-r2-ad3-radio.mp4`
+
+<p class="oracion"><span style='color:#888'>Oración:</span> La primera es ese <b style='color:#B8860B'>zumbido en el oído</b>.</p>
 
 (29-10: ya no se toca la oreja: en este formato H67 R2 ad6 ya mostró oídos. La imagen es la misma; cambia sólo el video. Si el video viejo ya se generó, no se usa.)
 
@@ -162,6 +180,8 @@ Static camera. The woman turns off the radio and freezes, eyes wide, as if the n
 
 ## 10c · ad4 · 3D DIGITAL · células ciliadas del oído interno que tiemblan → `h66-r2-ad4-celulas-ciliadas.mp4`
 
+<p class="oracion"><span style='color:#888'>Oración:</span> <b style='color:#B8860B'>Si después de los 50 el zumbido en el oído</b> se pone peor de noche, hay una razón.</p>
+
 (29-10 20:0x: reemplaza al 10b «panal», que era una ANALOGÍA. Se ven sólo las células por dentro, no una oreja: H67 R2 ad5 ya mostró una oreja de porcelana.)
 
 Nanobanana Pro
@@ -178,6 +198,8 @@ Push in. The bent hair cells tremble nonstop with a red glow. No dialogue.
 
 ## 11 · ad5 · ACTING · hombre que apaga la lámpara y se acuesta → `h66-r2-ad5-se-acuesta.mp4`
 
+<p class="oracion"><span style='color:#888'>Oración:</span> <b style='color:#B8860B'>Si tenés más de 45 y</b> el pitido en el oído te despierta a las 3 de la mañana.</p>
+
 Nanobanana Pro
 
 ```
@@ -191,6 +213,8 @@ Static camera. The man switches off the lamp and lies down in bed. No dialogue.
 ```
 
 ## 12 · ad5 · ACTING · el mismo hombre se despierta de golpe → `h66-r2-ad5-se-despierta.mp4`
+
+<p class="oracion"><span style='color:#888'>Oración:</span> Si tenés más de 45 y <b style='color:#B8860B'>el pitido en el oído te despierta</b> a las 3 de la mañana.</p>
 
 Nanobanana Pro (adjuntar la imagen del n.º 11)
 
@@ -206,6 +230,8 @@ Static camera. The man wakes up suddenly and sits up, hand on his ear. No dialog
 
 ## 13 · ad6 · ACTING · hombre en la mesa familiar que se masajea la sien → `h66-r2-ad6-mesa-sien.mp4`
 
+<p class="oracion"><span style='color:#888'>Oración:</span> <b style='color:#B8860B'>Si tenés más de 50 y el zumbido en el oído</b> no te deja seguir una charla en la mesa.</p>
+
 Nanobanana Pro
 
 ```
@@ -220,6 +246,8 @@ Static camera. The man rubs his temple and frowns while the family talks. No dia
 
 ## 14 · ad6 · ACTING · el mismo hombre mira perdido (misma imagen del n.º 13) → `h66-r2-ad6-mesa-perdido.mp4`
 
+<p class="oracion"><span style='color:#888'>Oración:</span> Si tenés más de 50 y el zumbido en el oído <b style='color:#B8860B'>no te deja seguir una charla en la mesa</b>.</p>
+
 Nanobanana Pro: NO hace falta, se usa la imagen del n.º 13.
 
 Veo 3.1 Lite
@@ -229,6 +257,8 @@ Static camera. The family laughs and the man looks from face to face, lost. No d
 ```
 
 ## 15b · ad4 · 3D DIGITAL · cabeza acostada de noche con el zumbido que crece → `h66-r2-ad4-cabeza-almohada.mp4`
+
+<p class="oracion"><span style='color:#888'>Oración:</span> Si después de los 50 el zumbido en el oído <b style='color:#B8860B'>se pone peor de noche</b>, hay una razón.</p>
 
 (29-10 20:0x: reemplaza al 15 «ciudad de noche», que era una ANALOGÍA. Va detrás del pip centro, por eso es 3D (regla 08-10). La ciudad en stock ya NO es respaldo: tampoco es literal.)
 

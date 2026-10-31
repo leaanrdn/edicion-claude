@@ -173,7 +173,7 @@
 ### capa_vs_persona.py
 `scripts/verificar/capa_vs_persona.py` · [ruta]
 - uso: capa_vs_persona.py — GATE: una CAPA de edición (cartel, insert, placa, card) contra la CABEZA+CUELLO de TODAS las personas en cuadro (a-roll, PIP, b-…
-- flags: con · sin · --desde V · --hasta V · --paso V · --margen V · --min-area V · --sin-caja V · --cortar-caja V · --pisa-pelo · --edit V
+- flags: con · sin · --desde V · --hasta V · --paso V · --margen V · --min-area V · --sin-caja V · --cortar-caja V · --pisa-pelo · --por-franja PX · --edit V
 - ⚠ (15-10, H35 ad7-9 textos v2, editor) 1) `--estilo sombra` se pasa en UN cartel `"conector\nCLAVE"` + `--palabras-estilo [{i:0,escala:0.45}……
 
 ### card_comentario.py
@@ -262,7 +262,7 @@
 ### cierre_pieza.py
 `scripts/verificar/cierre_pieza.py` · [ruta] · ⚠ --help salió 2
 - uso: cierre_pieza.py — UN comando, TODOS los controles de cierre de una pieza ya editada. python scripts/verificar/cierre_pieza.py <TANDA> <pieza> python …
-- flags: --ass --base --cambio --cortar-caja --cuts --desde --edit --en --etapa --every --hasta --ignorar --legacy --luz --max --min-sep --musica-offset --nuevo --pisa-pelo --salvo --sin-caja --sin-estandar --solo-apertura --solo-duracion --ventana --video --viejo --vo
+- flags: --ass --base --cambio --cortar-caja --cuts --desde --edit --en --etapa --every --hasta --ignorar --legacy --luz --max --min-sep --musica-offset --nuevo --pisa-pelo --por-franja --salvo --sin-caja --sin-estandar --solo-apertura --solo-duracion --ventana --video --viejo --vo
 - ⚠ (22-10) Leandro: los carteles iniciales salen chicos o con poco contraste con el fondo → tamaño por `cartel_caracteres` (75 %); contraste c…
 
 ### coherencia.py
@@ -1320,7 +1320,7 @@
 10. (10-10) **Otro largo de clip** para piezas sin generar: `python scripts/guion/reclip.py RNN 1,4,6 --clip 10` → `guiones/RNN-10S/` (guión + spec + b-roll de esas piezas; corta si el guión no es el docx) → `rellenos.py --aplicar` → `armar_bloques.py` → `qa_reno.py guiones/RNN-10S/` → config `analisis/_pdf-rnn-10s-produccion.json` (copia filtrada del de RNN) → `pdf_produccion_desde_bloques.py … RNN` → `frames_clave.py` → `pdf_auditoria.py`. Imagen que queda sin bloque (pizarra con derivadas en cadena): `reclip` la avisa; reasignar a mano en `mapa`.
 11. (10-10) **Google Omni** (un prompt único imagen + video por plano): agentes Sonnet con `guiones/R74-10S/_raw/_BRIEF-OMNI.md` escriben `<carpeta>/_omni/cN.json` (`imagenes_en` + `broll`) → `python scripts/pdf/omni_desde_bloques.py guiones/RNN-10S` (a-roll = imagen en inglés + el bloque de voz TAL CUAL; gate de estilo/cierre; sale `Downloads/MENTRA-RNN-10S-OMNI.pdf` + `-OMNI-COPIAR.md`).
 9. Corrección de Leandro → `scripts/sistema/asentar_regla.py <json>` (la fila de IMPREVISTOS ≤ 550 car. sumando síntoma + causa + acción; si se pasa NO la escribe y avisa; re-correr es idempotente).
-- (29-10) **PDF de prompts de Flow** (`Downloads/H<NN>-R<n>-PROMPTS-FLOW-HOOKS.md` → `.pdf` al lado): `python scripts/pdf/prompts_md_a_pdf.py <md>` (sin flags; Python312). Al extraer el texto del PDF cada prompt aparece ×5 (capas de texto del generador, igual en todos los PDF viejos): NO es un duplicado, no se investiga.
+- (29-10) **PDF de prompts de Flow** (`Downloads/H<NN>-R<n>-PROMPTS-FLOW-HOOKS.md` → `.pdf` al lado): `python scripts/pdf/prompts_md_a_pdf.py <md>` (sin flags; Python312). Al extraer el texto del PDF cada prompt aparece ×5 (capas de texto del generador, igual en todos los PDF viejos): NO es un duplicado, no se investiga. (30-10) Pone SOLO la oración del hook de cada clip con el tramo en dorado (`oracion_por_clip.py <md> [--proyecto <carpeta>]`, idempotente, reescribe el .md; texto de `<proyecto>/adN/_tomas.json`, dorado = la cita «…» de la tabla); «⚠ sin encontrar» = la cita no es literal → corregirla en la tabla.
 
 ### Cómo pasar los gates de prompts y copy a la primera (R72, 05-10)
 - **Imagen ≤ 40 palabras** de descripción (las guardas de rótulo/idioma no cuentan). Persona: POSE (sentada / de pie / acostada) + MIRADA («mira a cámara» / «no mira a cámara») + ÁNIMO si no mira a cámara (raíces: cansad · resignad · molest · angustiad · agobiad · aliviad · content · tranquil · relajad · seren · segur · sonriente · calm · entusiasmad · emocionad). Sólo manos: «Close-up manos de mujer de pie …; no mira a cámara, sólo las manos en cuadro» (pose + mirada; el ánimo no se exige desde 05-10).
