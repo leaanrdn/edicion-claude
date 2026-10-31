@@ -898,6 +898,41 @@ def _commit_pct():
         return 0.0
 
 
+# 31-10 (HERRAMIENTA, concurrencia 2 vs 3 — lo lee `concurrencia_piezas` en scripts/analisis): la espera por RAM de
+# `_ejecutar_paralelo` (≤ 300 s POR CONTROL mientras commit ≥ CIERRE_RAM_MAX; en los carriles GPU se SUMA control tras
+# control) fue el mayor costo medido de editar 3 piezas a la vez y no quedaba en ningún registro: el paso de 5-6 min parecía
+# un cuelgue. Ahora cada espera ≥ 3 s deja UNA fila en `analisis/_tiempos/ram_esperas.jsonl` (archivo propio: no cambia lo
+# que suman los lectores de gpu_esperas.jsonl). Sólo registra; un fallo al escribir NUNCA toca el cierre.
+RAM_ESPERAS = EDIC / "analisis" / "_tiempos" / "ram_esperas.jsonl"
+
+
+def _anotar_espera_ram(label, espera_s, c_ini, c_fin, tope):
+    try:
+        import threading
+        pos, saltar = [], False
+        for x in sys.argv[1:]:
+            if saltar:
+                saltar = False
+            elif x == "--etapa":
+                saltar = True
+            elif not x.startswith("--"):
+                pos.append(x)
+        etapa = sys.argv[sys.argv.index("--etapa") + 1] if "--etapa" in sys.argv[1:-1] else None
+        fila = {"ts": _time.strftime("%Y-%m-%d %H:%M:%S"), "control": label, "espera_s": round(espera_s, 1),
+                "motivo": "ram", "commit_ini": round(c_ini, 1), "commit_fin": round(c_fin, 1), "tope": tope,
+                "tanda": Path(pos[0]).name if pos else None, "pieza": pos[1] if len(pos) > 1 else None,
+                "etapa": etapa, "pid": os.getpid()}
+        with _RAM_LOCK.setdefault("l", threading.Lock()):
+            RAM_ESPERAS.parent.mkdir(parents=True, exist_ok=True)
+            with open(RAM_ESPERAS, "a", encoding="utf-8") as fh:
+                fh.write(json.dumps(fila, ensure_ascii=False) + "\n")
+    except Exception:
+        pass
+
+
+_RAM_LOCK = {}           # un candado por proceso para que dos hilos no intercalen filas
+
+
 _OOM = []                # claves que murieron por falta de VRAM en el paralelo
 _ULT_LOG = [0.0]         # último mtime fijado a un .log (pasada «repetir»)
 
@@ -928,9 +963,12 @@ def _ejecutar_paralelo(n):
     def uno(k):
         argv, label, cwd = _TRABAJOS[k]
         t0 = time.time()
+        _c_ini = _commit_pct()
         while _commit_pct() >= tope_ram and time.time() - t0 < 300:    # respeta el tope de RAM (espera ≤5 min)
             time.sleep(3)
         _t1 = time.time()
+        if _t1 - t0 >= 3:                                   # 31-10: la espera queda en ram_esperas.jsonl
+            _anotar_espera_ram(label, _t1 - t0, _c_ini, _commit_pct(), tope_ram)
         _CACHE_RES[k] = _ejecutar(argv, label, cwd)
         _r = _CACHE_RES[k]
         if _r[0] != 0 and _es_oom(_r[1]):     # falso rojo por VRAM compartida: se re-corre en serie al final

@@ -35,7 +35,7 @@ LOCALES = set()   # nombres de módulos propios (cualquier .py del proyecto o de
 OBLIGATORIOS = ["texto_pantalla.py", "fx_pass.py", "capa_vs_persona.py", "espacio_libre.py", "tamano_texto.py",
                 "aire_bloques.py", "cartel_auto.py", "marco_pip.py", "split_aroll.py", "build_av.py",
                 "subs_vs_guion.py", "qa_contraste_render.py", "entregar.py", "estado_reno.py", "renombrar_tanda.py", "editar.py",
-                "cierre_pieza.py", "build.py", "subs.py"]
+                "cierre_pieza.py", "build.py", "subs.py", "concurrencia_piezas.py"]
 # carpetas «de edición» para los nombres que vienen de TOOLING.md
 CARPETAS = ("scripts/verificar", "scripts/componer", "scripts/musica", "scripts/audio", "scripts/watcher",
             "scripts/estado", "scripts/remotion", "SK/edicion-aroll", "SK/ugc-broll-ad")
