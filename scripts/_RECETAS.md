@@ -285,7 +285,7 @@
 ### concurrencia_piezas.py
 `scripts/analisis/concurrencia_piezas.py`
 - uso: concurrencia_piezas.py — ¿conviene editar 2 piezas a la vez o 3? Con lo YA registrado: cuánto tarda cada paso de editar.py según cuántas piezas corrí…
-- flags: --desde V · --hasta V · --tanda V · --md · --por {paso,edicion} · --pausa V · --cuelgue V · --incluir-pruebas
+- flags: --desde V · --hasta V · --tanda V · --md · --por {paso,edicion} · --pausa V · --cuelgue V · --incluir-pruebas · --arreglo-ram V
 
 ### congelar_hook.py
 `scripts/componer/congelar_hook.py`
@@ -1664,4 +1664,5 @@ Pedido de Leandro 30-10: 2 inserts de video A LA VEZ, uno a cada lado de la cabe
 - ⛔ Cambiar el código de un control de la lista (o lo que importa) lo saca del reuso hasta re-verificarlo: `python scripts/verificar/cache_etapa_verificar.py <T> <pieza> --guardar [--solo a,b]` (traza lo que lee cada control; FALLA si lee algo no declarado, lista una carpeta, lanza otro proceso o nombra una clave no declarada → ese control queda fuera). Agregar un control = entrada en `CACHE_CONTROLES` + correr el verificador.
 - La etapa `av` ya no se saltea entera (`broll_reuso_founder` lee otras tandas, `huecos_broll` lo que dejan subs/cartel); la `texto` sí (`ETAPA_SALTEABLE`), con la huella ampliada.
 - Tests: `test_cierre_vigia.py` (13) · `test_cierre_reuso.py` (23).
+- **Espera por RAM** (31-10 noche, HERRAMIENTA espera-ram; copia previa `_backup-motor/2026-10-31-espera-ram/`): con commit ≥ `CIERRE_RAM_MAX` (85) la invocación (etapa o cierre) espera UN presupuesto compartido por todos los controles y carriles, `CIERRE_ESPERA_RAM_S` (default 30 s; antes ≤ 300 s POR control, sumado en los carriles GPU). Un control que muere por falta de RAM (MemoryError · Unable to allocate · bad allocation · WinError 1455 paginación) se re-corre UNA vez en serie al final; si vuelve a morir queda su ROJO. Volver a lo viejo: `CIERRE_ESPERA_RAM_POR_CONTROL=1`. Registro `analisis/_tiempos/ram_esperas.jsonl`, campo `modo` (control = viejo · pieza = 1 fila por invocación · reintento); antes/después: `concurrencia_piezas.py --arreglo-ram "AAAA-MM-DD HH:MM"`. Test `test_cierre_espera_ram.py` (18).
 - Arreglo de SÓLO un cartel: `python editar.py <T> <p> --desde cartel --hasta fx` saltea la etapa av, subs y qa_subs enteros (lo más rápido).
