@@ -140,6 +140,10 @@ ETAPAS = {
 }
 # controles que aceptan `--video <mp4>` (con `<T> <pieza>`) para medir el intermedio en vez del entregable
 CON_VIDEO = {"costura_degrade", "bordes_broll", "micro_plano", "voz_escondida"}
+# 31-10 (HERRAMIENTA): etapas que se pueden SALTEAR enteras con la huella `firma_etapa`. La `av` NO: `broll_reuso_founder` lee el
+# uso de b-roll de TODAS las otras renovadas FOUNDER (otra tanda que usa el mismo clip la vuelve roja sin tocar esta pieza) y
+# `huecos_broll` lee lo que dejan subs/cartel — no se declaran de antemano. En la `av` se reusa POR CONTROL (`CACHE_CONTROLES`).
+ETAPA_SALTEABLE = {"texto"}
 
 
 def _cartel_caracteres_activo(tanda, folder, edir):
@@ -173,7 +177,7 @@ def video_de_etapa(edit, etapa):
 def firma_etapa(tanda, folder, etapa, vid):
     """Huella de TODO lo que una etapa lee: si no cambió desde la última corrida VERDE, no se repite (ahorro en
     correcciones `--desde subs/fx`). Entradas (tamaño+mtime), la config de la pieza, la cola (declarados) y los
-    scripts de control (un gate nuevo o cambiado invalida la huella)."""
+    scripts de control (un gate nuevo o cambiado invalida la huella). 31-10: sólo saltea las etapas de `ETAPA_SALTEABLE`."""
     import hashlib
     e = tanda / folder / "edit"
     fs = [vid, e / "av_nosubs.mp4", e / "final.mp4", e / "final_txt.mp4", e / "timeline.json", e / "split.json",
@@ -181,6 +185,16 @@ def firma_etapa(tanda, folder, etapa, vid):
           e / "storyboard.json", tanda / folder / "storyboard.json", tanda / "_SIGUIENTE-SESION.md",
           e / "_texto_cara_vistos.json", e / "_voz_escondida_vistos.json", e / "rojos_entrega.json",
           e / "_musica_mezclada.json"]
+    # 31-10 (HERRAMIENTA, auditoría de lo que LEE cada control de la etapa texto): entradas que la huella no tenía — matte y alfa
+    # del pip (sub_vs_cabeza_pip, detras_vs_texto), bases pre-b-roll/insert (texto_vs_cara_final), zooms/desenfoque/encuadres,
+    # inserts del oído y detrás, cards, presets_meta, los .json/.png del cartel, la referencia de tamano_texto.
+    fs += [e / "_compose" / "matte.mp4", e / "_compose" / "video_concat_alfa.mp4", e / "_compose" / "av_nosubs_ORIGINAL.mp4",
+           e / "av_nosubs_prebroll.mp4", e / "av_nosubs_prebroll_enc.mp4", e / "av_nosubs_preinsert.mp4",
+           e / "zooms.json", e / "_desenfoque.json", e / "encuadres.json", e / "_insert_oido.json", e / "inserts_detras.json",
+           e / "_broll_extra.json", e / "_remotion" / "presets_meta.json", tanda / folder / "cards" / "cards.json",
+           tanda / "_referencias" / "_musica.json"]
+    fs += sorted(e.glob("final_txt*.json")) + sorted(e.glob("final_txt*.png")) + sorted((tanda / folder / "pip").glob("*"))
+    fs += sorted((tanda / "_referencias").glob("*.mp4"))
     partes = [etapa]
     for f in fs:
         try:
@@ -193,8 +207,11 @@ def firma_etapa(tanda, folder, etapa, vid):
         partes.append(json.dumps([ed.get(folder), ed.get("_default")], sort_keys=True, ensure_ascii=False))
     except Exception:
         partes.append("ed:-")
-    for d in (EDIC / "scripts" / "verificar", EDIC / "scripts" / "watcher", EDIC / "scripts" / "banco"):
+    for d in (EDIC / "scripts" / "verificar", EDIC / "scripts" / "watcher", EDIC / "scripts" / "banco",
+              EDIC / "scripts" / "comun"):                 # 31-10: + comun (gpu_lock, pip_estandar… los importan los controles)
         partes.append(str(max((p.stat().st_mtime_ns for p in d.glob("*.py")), default=0)))
+    partes.append(str(max((p.stat().st_mtime_ns for p in (EDIC / "scripts" / "comun" / "decisiones").glob("*.json")),
+                          default=0)))                     # 31-10: umbrales como DATOS (cartel_contraste.json…)
     return hashlib.md5("|".join(partes).encode("utf-8")).hexdigest()[:16]
 
 
@@ -448,8 +465,9 @@ def _ejecutar(argv, label, cwd=None):
     # vivo reteniendo VRAM (exp4). Misma salida (stdout+stderr, rc) que antes.
     # 24-10 (REFORMAS chat 3, réplica en sombra: `texto_vs_cara_final` 17 min con TODO el árbol a 0 % de CPU y un ffmpeg
     # `-f rawvideo -` quieto; misma firma que 04-10 cartel_auto, 06-10 cuadro_intruso, 19-10 y 21-10): VIGÍA. Si el árbol del
-    # control no gasta CPU en CIERRE_VIGIA_S (default 300) y nadie de AFUERA tiene el turno de GPU/Whisper (esperar el turno
-    # también es 0 % de CPU), se anota qué hacía cada proceso, se mata y se re-corre UNA vez; 2.º cuelgue = rc 124.
+    # control no gasta CPU en CIERRE_VIGIA_S (default 300) y no está ESPERANDO un turno de GPU/Whisper que tiene otro proceso
+    # (esperar el turno también es 0 % de CPU; 31-10: cuenta la marca de espera de su árbol, no que otro tenga el turno), se
+    # anota qué hacía cada proceso (+ pilas py-spy + lo que imprimió), se mata y se re-corre UNA vez; 2.º cuelgue = rc 124.
     # stdin=DEVNULL: un ffmpeg sin `-nostdin` que hereda un stdin-pipe con otra lectura pendiente se traba para siempre (medido).
     _vigia = float(os.environ.get("CIERRE_VIGIA_S", "300"))
     _t0 = _time.time()
@@ -472,8 +490,8 @@ def _ejecutar(argv, label, cwd=None):
             if _c is None or _c > _cpu + 0.05 or _turno_ajeno(p.pid):
                 _cpu, _quieto_desde = (_c if _c is not None else _cpu), _time.time()
             elif _time.time() - _quieto_desde >= _vigia:
-                _anotar_colgado(label, argv, p.pid, _intento)
-                _matar_arbol(p)
+                _fila = _foto_colgado(label, argv, p.pid, _intento)      # antes de matar: el árbol vivo + sus pilas
+                _anotar_colgado(_fila, _matar_arbol(p))                    # y lo que alcanzó a escribir (31-10)
                 print(f"   !! vigía: {label} {_vigia:.0f} s sin CPU (intento {_intento}) → cancelado"
                       + (" y re-corrido" if _intento == 1 else ""), flush=True)
                 break
@@ -506,8 +524,35 @@ def _cpu_arbol(pid):
 
 
 def _turno_ajeno(pid):
-    """¿El candado de GPU o el turno de Whisper lo tiene un proceso VIVO que no es de este árbol? (entonces esperar es legítimo)"""
+    """¿Algún proceso del ÁRBOL de este control está ESPERANDO un candado (GPU o turno de Whisper) que tiene OTRO proceso
+    vivo? Entonces estar a 0 % de CPU es legítimo y el vigía no lo cuenta.
+    31-10 (HERRAMIENTA, H69-R2 ad2 etapa texto 1405,9 s): antes bastaba con que OTRO proceso tuviera un candado, sin mirar si
+    este control lo esperaba. Con 3 piezas en paralelo casi siempre alguna lo tiene → el vigía quedaba ciego:
+    `capa_vs_persona(cartel)` (no usa GPU) estuvo 23 min a 0 % de CPU hasta el tope de 25 min. Ahora cuenta sólo la marca
+    que deja `gpu_lock._tomar` mientras espera (`gpu_lock.ESPERANDO/<pid>.<gpu|whisper>`) de un pid de ESTE árbol."""
     try:
+        from scripts.comun import gpu_lock as _gl
+        import psutil
+        arbol = {q.pid: q for q in _arbol(pid)}
+        mios = {str(x) for x in arbol} | {str(os.getpid())} | {str(a.pid) for a in psutil.Process().parents()}
+        candado = {"gpu": _gl.LOCK, "whisper": _gl.WLOCK}
+        for m in (_gl.ESPERANDO.glob("*.*") if _gl.ESPERANDO.is_dir() else []):
+            spid, _, nombre = m.name.partition(".")
+            q = arbol.get(int(spid)) if spid.isdigit() else None
+            if q is None or nombre not in candado:
+                continue
+            try:
+                if m.stat().st_mtime + 2 < q.create_time():     # marca huérfana de un pid ya reusado
+                    continue
+            except (OSError, psutil.Error):
+                continue
+            d, _ = _gl._dueno(candado[nombre])
+            if d and d not in mios and _gl._pid_vivo(d):
+                return True
+        return False
+    except Exception:
+        pass
+    try:                     # sin poder mirar las marcas: la regla de antes (dueño vivo de afuera) — nunca matar a ciegas
         from scripts.comun import gpu_lock as _gl
         import psutil
         mios = {str(q.pid) for q in _arbol(pid)} | {str(os.getpid())} | {str(a.pid) for a in psutil.Process().parents()}
@@ -520,22 +565,71 @@ def _turno_ajeno(pid):
     return False
 
 
-def _anotar_colgado(label, argv, pid, intento):
-    """Qué hacía cada proceso del árbol al trabarse (para cazar la causa: 6 casos desde el 04-10 sin causa probada)."""
+def _py_spy():
+    """Ruta de py-spy (gratis, local; `pip install py-spy`) o None. Va en el Scripts del usuario si pip no pudo escribir en
+    Program Files."""
+    import shutil
+    c = shutil.which("py-spy")
+    if c:
+        return c
+    v = f"Python{sys.version_info.major}{sys.version_info.minor}"
+    for d in (Path(sys.executable).parent / "Scripts", Path(os.environ.get("APPDATA", "")) / "Python" / v / "Scripts"):
+        if (d / "py-spy.exe").is_file():
+            return str(d / "py-spy.exe")
+    return None
+
+
+def _pilas(pid):
+    """31-10: las PILAS de todos los hilos de un python trabado (`py-spy dump --native`), para PROBAR la causa del cuelgue
+    (7 casos desde el 04-10 sin causa probada: la sospecha —el hilo lector de `subprocess.run(capture_output=True)` que
+    se cae y deja a ffmpeg bloqueado escribiendo en la tubería llena— no se demuestra sin esto). None si no hay py-spy."""
+    exe = _py_spy()
+    if not exe:
+        return None
+    for extra in (["--native"], []):
+        try:
+            r = subprocess.run([exe, "dump", "--pid", str(pid)] + extra, capture_output=True, text=True, encoding="utf-8",
+                               errors="replace", timeout=25, creationflags=0x08000000, stdin=subprocess.DEVNULL)
+            if r.returncode == 0 and r.stdout.strip():
+                return r.stdout[-4000:]
+        except Exception:
+            pass
+    return None
+
+
+def _foto_colgado(label, argv, pid, intento):
+    """Qué hacía cada proceso del árbol al trabarse (para cazar la causa: 7 casos desde el 04-10 sin causa probada).
+    31-10: + memoria privada (la RSS de Windows es el working set: 14 MB no dice si el proceso tenía 200 MB paginados),
+    + las pilas de cada python del árbol (py-spy). Se saca ANTES de matar."""
+    fila = {"cuando": _time.strftime("%Y-%m-%d %H:%M:%S"), "control": label, "intento": intento, "argv": [str(a) for a in argv][:6]}
     try:
+        import psutil
         procs = []
         for q in _arbol(pid):
             try:
                 io = q.io_counters()
-                procs.append({"pid": q.pid, "cmd": " ".join(q.cmdline())[:300], "cpu_s": round(sum(q.cpu_times()[:2]), 1),
-                              "rss_mb": q.memory_info().rss >> 20, "lee_mb": io.read_bytes >> 20, "escribe_mb": io.write_bytes >> 20,
-                              "hilos": q.num_threads(), "estado": q.status()})
+                mi = q.memory_info()
+                d = {"pid": q.pid, "cmd": " ".join(q.cmdline())[:300], "cpu_s": round(sum(q.cpu_times()[:2]), 1),
+                     "rss_mb": mi.rss >> 20, "privada_mb": getattr(mi, "private", getattr(mi, "vms", 0)) >> 20,
+                     "lee_mb": io.read_bytes >> 20, "escribe_mb": io.write_bytes >> 20,
+                     "hilos": q.num_threads(), "estado": q.status()}
+                if "python" in q.name().lower() and sum(1 for x in procs if "pilas" in x) < 3:
+                    d["pilas"] = _pilas(q.pid)
+                procs.append(d)
             except Exception:
                 pass
-        import psutil
-        fila = {"cuando": _time.strftime("%Y-%m-%d %H:%M:%S"), "control": label, "intento": intento,
-                "commit_pct": round(_commit_pct(), 1), "ram_libre_gb": round(psutil.virtual_memory().available / 2**30, 1),
-                "argv": [str(a) for a in argv][:6], "procesos": procs}
+        fila.update(commit_pct=round(_commit_pct(), 1), ram_libre_gb=round(psutil.virtual_memory().available / 2**30, 1),
+                    procesos=procs)
+    except Exception:
+        pass
+    return fila
+
+
+def _anotar_colgado(fila, salida=""):
+    """Escribe la fila del colgado (+ la cola de lo que el control alcanzó a imprimir antes de matarlo: un «Exception in
+    thread … MemoryError» del hilo lector sale ACÁ; antes se tiraba)."""
+    try:
+        fila = dict(fila, salida_cola=(salida or "")[-2000:])
         f = Path(os.environ.get("CIERRE_COLGADOS") or EDIC / "analisis" / "_tiempos" / "cierre_colgados.jsonl")
         f.parent.mkdir(parents=True, exist_ok=True)
         with open(f, "a", encoding="utf-8") as fh:
@@ -545,14 +639,16 @@ def _anotar_colgado(label, argv, pid, intento):
 
 
 def _matar_arbol(p):
+    """Mata el árbol del control y devuelve lo que alcanzó a escribir (stdout + stderr) o ''."""
     try:
         subprocess.run(["taskkill", "/F", "/T", "/PID", str(p.pid)], capture_output=True, creationflags=0x08000000, timeout=60)
     except Exception:
         p.kill()
     try:
-        p.communicate(timeout=30)
+        _o, _e = p.communicate(timeout=30)
+        return (_o or "") + (_e or "")
     except Exception:
-        pass
+        return ""
 
 
 # ⭐ 20-10 (PLAYGROUND velocidad): los controles son independientes → se lanzan EN PARALELO sin tocar la salida.
@@ -564,6 +660,178 @@ _TRABAJOS = {}           # clave -> (argv, label, cwd)   (en orden de aparición
 _CACHE_RES = {}          # clave -> (rc, texto)
 GPU_SCRIPTS = {"coherencia.py", "qa_final_video.py", "voz_escondida.py", "tamano_texto.py", "texto_vs_cara_final.py"}
 
+# ⭐ 31-10 (HERRAMIENTA, Leandro aprobó «saltear lo que no cambió, exacto, riesgo cero»): REUSO POR CONTROL dentro de una ETAPA.
+# Medido en H69-R2 ad5: ~10 vueltas «etapa av → subs → qa_subs → cartel → etapa texto» por rojos de TEXTO; cada vuelta re-corría
+# la etapa av ENTERA (7-344 s) con av_nosubs.mp4 sin tocar: la huella de etapa mezcla final.mp4/master.ass/la cola. La etapa av
+# entera NO se puede saltear (lee cosas que no se declaran de antemano: `broll_reuso_founder` las OTRAS renovadas, `huecos_broll`
+# lo que dejan subs/cartel) → `ETAPA_SALTEABLE`. Sí cada control de esta lista: en una ETAPA (nunca en el cierre completo), con las
+# MISMAS entradas que su última corrida VERDE (contenido del video y de cada archivo declarado, claves de `_edicion.json`, sha1 de
+# su código, ffmpeg) reusa esa salida. Lo que lee cada uno se declaró leyendo el código y se confirma con un rastreo de lecturas
+# (`cache_etapa_verificar.py <T> <p> --guardar`, que fija el sha1 de su código en `_cache_etapa_verificado.json`): código cambiado
+# y sin re-verificar = ese control corre FRESCO (nunca a ciegas). La evaluación (declarados, rojos_entrega) es siempre fresca y
+# sólo se reusa una salida rc 0. Apagar: CIERRE_SIN_REUSO=1 (WHISPER_SIN_CACHE=1 apaga los de Whisper).
+# SIEMPRE frescos: broll_reuso_founder, bordes_broll (bases, zooms, luces del fx), huecos_broll(_4s), broll_3s, tramos_minipausa,
+# aroll_escala, coherencia, capa_vs_persona, pausas_audio, detras_visible, musica y TODA la etapa texto.
+# archivos: relativos a <tanda>/<pieza>/ · claves: de la vista _default+pieza de _edicion.json · guion: el .md de `guion`
+# sin_si_existe: con eso en la pieza no se reusa (pieza PEGADA: lee el guión del cuerpo de otra carpeta)
+CACHE_CONTROLES = {
+    "freezedetect": {"archivos": [], "claves": [], "modulos": []},          # ffmpeg puro sobre el video
+    "cuadro_intruso": {"archivos": [], "claves": [], "modulos": ["scripts/verificar/cuadro_intruso.py"]},
+    "micro_plano": {"archivos": ["edit/timeline.json", "edit/split.json", "edit/compose.json", "edit/job.json",
+                                 "edit/_broll_extra.json"], "claves": [],
+                    "modulos": ["scripts/verificar/micro_plano.py", "scripts/verificar/bordes_broll.py",
+                                "scripts/comun/cortes_aroll.py", "scripts/verificar/_ruta.py", "scripts/comun/tanda_nombre.py"]},
+    "costura_degrade": {"archivos": ["edit/split.json", "edit/compose.json"], "claves": [],
+                        "modulos": ["scripts/verificar/costura_degrade.py", "scripts/verificar/_ruta.py",
+                                    "scripts/comun/tanda_nombre.py"]},
+    "voz_escondida": {"archivos": ["edit/timeline.json", "edit/_voz_escondida_vistos.json"],
+                      "claves": ["sin_voz", "guion", "n", "cuerpo", "cuerpo_guion"], "guion": True, "sin_si_existe": ["_pegado"],
+                      # de subs_vs_guion sólo llama `bloques_md` (texto del .md): `estilo`/`ocultar_sub`/`sub` viven en `revisar`/main
+                      "claves_no_edicion": ["estilo", "ocultar_sub", "sub"],
+                      "modulos": ["scripts/verificar/voz_escondida.py", "scripts/comun/voz_intentos.py",
+                                  "scripts/comun/voz_pedacitos.py", "scripts/verificar/subs_vs_guion.py", "fonemas.py",
+                                  "scripts/verificar/coherencia.py",     # voz_pedacitos toma coherencia.ALUCINA
+                                  "scripts/verificar/_ruta.py", "scripts/comun/tanda_nombre.py", "scripts/comun/gpu_lock.py"]},
+    "qa_final_video": {"archivos": [], "claves": [], "modulos": ["scripts/watcher/qa_final_video.py", "scripts/comun/gpu_lock.py"]},
+}
+# lecturas que el rastreo ve y NO cambian la salida (con su porqué; `cache_etapa_verificar.py` las acepta sin declarar)
+LECTURAS_SIN_EFECTO = {
+    "scripts/comun/decisiones/gpu_lock.json": "sólo tiempos de espera del turno de Whisper (turno ocupado = rc 75, no se reusa)",
+    "RENOVADAS-REGISTRO.json": "alias de carpetas de tanda_nombre; la tanda llega con ruta absoluta y no se resuelve por alias",
+}
+VERIFICADO = Path(__file__).resolve().parent / "_cache_etapa_verificado.json"
+REUSO_ARCHIVO = "_etapas_controles.json"       # en <pieza>/edit/: {label: {clave, rc, texto, cuando}}
+_REUSO_CTX = [None]      # (tanda, folder) mientras corre una ETAPA; None en el cierre completo (ahí no se reusa NADA)
+_REUSADOS = set()        # labels reusados en esta corrida (marca ↺ en la tabla)
+_AVISOS_REUSO = set()
+_HUELLAS = {}            # (ruta, tamaño, mtime_ns) -> sha1 del contenido
+
+
+def _huella_archivo(p):
+    """sha1 del CONTENIDO (memo por ruta+tamaño+mtime); «-» si no existe; «dir» si es carpeta."""
+    try:
+        st = p.stat()
+    except (OSError, TypeError, ValueError):
+        return "-"
+    if p.is_dir():
+        return "dir"
+    k = (str(p), st.st_size, st.st_mtime_ns)
+    h = _HUELLAS.get(k)
+    if h is None:
+        import hashlib
+        m = hashlib.sha1()
+        with open(p, "rb") as f:
+            for b in iter(lambda: f.read(1 << 20), b""):
+                m.update(b)
+        h = _HUELLAS[k] = m.hexdigest()
+    return h
+
+
+def _verificados():
+    try:
+        return json.loads(VERIFICADO.read_text(encoding="utf-8")).get("controles") or {}
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def _aviso_reuso(msg):
+    if msg not in _AVISOS_REUSO:
+        _AVISOS_REUSO.add(msg)
+        print(msg)
+
+
+def _clave_reuso(argv, label):
+    """Huella de TODO lo que lee `label` en esta etapa, o None = no se reusa (cierre completo, control fuera de la lista, código
+    sin verificar, pieza pegada, algo que no se pudo leer). Cualquier duda → None: el control corre fresco."""
+    ctx, spec = _REUSO_CTX[0], CACHE_CONTROLES.get(label)
+    if ctx is None or spec is None or os.environ.get("CIERRE_SIN_REUSO") == "1":
+        return None
+    if label in ("qa_final_video", "voz_escondida") and os.environ.get("WHISPER_SIN_CACHE"):
+        return None
+    tanda, folder = ctx
+    pz = tanda / folder
+    try:
+        if any((pz / x).exists() for x in spec.get("sin_si_existe", ())):
+            return None
+        partes = [label, json.dumps([str(a) for a in argv], ensure_ascii=False)]
+        fij = _verificados().get(label) if spec["modulos"] else {}
+        if fij is None:
+            _aviso_reuso(f"   ⓘ {label}: sin verificar (`cache_etapa_verificar.py`) → corre fresco")
+            return None
+        for m in spec["modulos"]:
+            h = _huella_archivo(EDIC / m)
+            if fij.get(m) != h:
+                _aviso_reuso(f"   ⓘ {label}: {m} cambió desde su verificación → corre fresco "
+                             f"(re-verificar: scripts/verificar/cache_etapa_verificar.py <T> <p> --guardar)")
+                return None
+            partes.append(f"{m}={h}")
+        for a in argv:                           # el video, el intérprete, el script: por CONTENIDO
+            s = str(a)
+            if (os.sep in s or "/" in s) and len(s) < 400:
+                partes.append(f"{s}={_huella_archivo(Path(s))}")
+        import shutil
+        for exe in ("ffmpeg", "ffprobe"):
+            w = shutil.which(exe)
+            try:
+                st = Path(w).stat()
+                partes.append(f"{exe}={w}:{st.st_size}:{st.st_mtime_ns}")
+            except (OSError, TypeError):
+                partes.append(f"{exe}=-")
+        for x in spec["archivos"]:
+            partes.append(f"{x}={_huella_archivo(pz / x)}")
+        if spec["claves"] or spec.get("guion"):
+            ed = json.loads((tanda / "_edicion.json").read_text(encoding="utf-8"))
+            vista = dict(ed.get("_default") or {})
+            vista.update(ed.get(folder) or {})
+            partes.append(json.dumps({k: vista.get(k) for k in spec["claves"]}, sort_keys=True, ensure_ascii=False))
+            if spec.get("guion"):
+                g = vista.get("guion")
+                gp = (Path(g) if Path(g).is_absolute() else EDIC / g) if g else None
+                partes.append(f"guion={gp}={_huella_archivo(gp) if gp else '-'}")
+        import hashlib
+        return hashlib.sha1("|".join(partes).encode("utf-8")).hexdigest()[:20]
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _reuso_leer(clave, label):
+    if clave is None:
+        return None
+    tanda, folder = _REUSO_CTX[0]
+    try:
+        d = json.loads((tanda / folder / "edit" / REUSO_ARCHIVO).read_text(encoding="utf-8")).get(label) or {}
+    except Exception:  # noqa: BLE001
+        return None
+    if d.get("clave") == clave and d.get("rc") == 0 and isinstance(d.get("texto"), str):
+        return d
+    return None
+
+
+def _verde_crudo(label, rc, texto):
+    """Sólo se guarda lo VERDE: rc 0 (y en freezedetect, ningún congelado en la salida de ffmpeg)."""
+    return rc == 0 and len(texto or "") < 400_000 and not (label == "freezedetect" and "freeze_start" in (texto or ""))
+
+
+def _reuso_guardar(clave, label, rc, texto):
+    if clave is None or not _verde_crudo(label, rc, texto):
+        return
+    tanda, folder = _REUSO_CTX[0]
+    f = tanda / folder / "edit" / REUSO_ARCHIVO
+    try:
+        try:
+            d = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+        except Exception:  # noqa: BLE001
+            d = {}
+        d[label] = {"clave": clave, "rc": rc, "cuando": _time.strftime("%Y-%m-%d %H:%M:%S"), "texto": texto}
+        tmp = f.with_name(f"{f.name}.{os.getpid()}.tmp")
+        tmp.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+        os.replace(tmp, f)
+    except Exception:  # noqa: BLE001  (el reuso nunca rompe un control)
+        pass
+
+
+_CLAVES_PRE = {}         # clave de _TRABAJOS -> huella de reuso tomada ANTES de correr (pasada colectar)
+
 
 def _clave(argv, label, cwd):
     return (label, tuple(str(a) for a in argv), str(cwd or ""))
@@ -572,14 +840,36 @@ def _clave(argv, label, cwd):
 def correr(argv, label, cwd=None, logdir=None):
     k = _clave(argv, label, cwd)
     if _MODO == "colectar":
-        _TRABAJOS.setdefault(k, (argv, label, cwd))
+        cr = _clave_reuso(argv, label)
+        if _reuso_leer(cr, label) is None:        # sin salida verde con estas mismas entradas → se programa
+            _TRABAJOS.setdefault(k, (argv, label, cwd))
+            if cr is not None:
+                _CLAVES_PRE[k] = cr
         return 0, ""
     print(f"   $ {' '.join(str(a) for a in argv)}")
-    rc_, texto = _CACHE_RES.pop(k, None) or _ejecutar(argv, label, cwd)
+    nota = ""
+    hecho = _CACHE_RES.pop(k, None)
+    if hecho is not None:                          # corrió fresco en el paralelo
+        rc_, texto = hecho
+        pre = _CLAVES_PRE.pop(k, None)
+        if pre is not None and _clave_reuso(argv, label) == pre:    # entradas iguales antes y después de correr
+            _reuso_guardar(pre, label, rc_, texto)
+    else:
+        cr = _clave_reuso(argv, label)
+        r = _reuso_leer(cr, label)
+        if r is not None:
+            rc_, texto = 0, r["texto"]
+            _REUSADOS.add(label)
+            nota = f"(↺ reusado: mismas entradas que su corrida VERDE del {r.get('cuando', '?')}, huella {cr})\n"
+            print(f"   ↺ {label}: mismas entradas que su última corrida VERDE ({r.get('cuando', '?')}) — se reusa (huella {cr})")
+        else:
+            rc_, texto = _ejecutar(argv, label, cwd)
+            if cr is not None and _clave_reuso(argv, label) == cr:
+                _reuso_guardar(cr, label, rc_, texto)
     if logdir is not None:
         try:
             logdir.mkdir(parents=True, exist_ok=True)
-            (logdir / f"{label}.log").write_text(f"$ {' '.join(str(a) for a in argv)}\n\n{texto}",
+            (logdir / f"{label}.log").write_text(f"$ {' '.join(str(a) for a in argv)}\n{nota}\n{texto}",
                                                  encoding="utf-8")
             if _MODO == "repetir":
                 # la pasada «repetir» escribe todos los logs en milisegundos: mtime estrictamente creciente en el orden del
@@ -832,6 +1122,7 @@ def main(argv):
     _MODO = "colectar"
     _TRABAJOS.clear()
     _CACHE_RES.clear()
+    _CLAVES_PRE.clear()
     try:
         with contextlib.redirect_stdout(io.StringIO()):
             _main(list(argv))
@@ -854,6 +1145,9 @@ def main(argv):
 def _main(argv):
     argv = list(argv)
     etapa = None
+    _REUSO_CTX[0] = None          # el cierre completo NUNCA reusa (se fija abajo sólo para una etapa)
+    _REUSADOS.clear()
+    _AVISOS_REUSO.clear()
     if "--etapa" in argv:
         i = argv.index("--etapa")
         etapa = argv[i + 1] if i + 1 < len(argv) else ""
@@ -903,9 +1197,10 @@ def _main(argv):
             prev = json.loads(sello.read_text(encoding="utf-8")) if sello.exists() else {}
         except Exception:
             prev = {}
-        if prev.get(etapa) == firma:
+        if etapa in ETAPA_SALTEABLE and prev.get(etapa) == firma:
             print(f"   ✓ etapa {etapa}: nada cambió desde la última corrida VERDE (huella {firma}) — no se repite")
             return 0
+        _REUSO_CTX[0] = (tanda, folder)          # 31-10: reuso POR CONTROL (ver CACHE_CONTROLES)
         print(f"   mide: {ent}")
         if logdir.is_dir():          # sólo los logs de ESTA corrida (diagnostico_rojo los lee como verdad de la etapa)
             for f in logdir.glob("*"):
@@ -1387,7 +1682,11 @@ def _main(argv):
     marca = {"OK": "✓", "ROJO": "!!", "ACEPTADO": "~~", "SIN DATOS": "··"}
     ancho = max((len(r.label) for r in resultados), default=10)
     for r in resultados:
-        print(f"  {marca[r.estado]:3} {r.label:{ancho}}  {r.estado:9}  {r.resumen}")
+        print(f"  {marca[r.estado]:3} {r.label:{ancho}}  {r.estado:9}  {r.resumen}"
+              + ("  (↺ reusado: mismas entradas)" if r.label in _REUSADOS else ""))
+    if _REUSADOS:
+        print(f"\n↺ {len(_REUSADOS)} control(es) reusados de su última corrida VERDE con las mismas entradas "
+              f"({', '.join(sorted(_REUSADOS))}); el cierre completo los vuelve a correr todos. Apagar: CIERRE_SIN_REUSO=1")
     rojos_reales = [r for r in resultados if r.estado == "ROJO"]
     if rojos_reales:
         print(f"\n{'-'*70}\nROJO de verdad ({len(rojos_reales)}):")
