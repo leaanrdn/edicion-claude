@@ -1,0 +1,12 @@
+{
+ "fecha": "31-10",
+ "quien": "Leandro",
+ "cita": "texto eventual de un unico renglón NUNCA CON TIPOGRAFÍA B (cursiva)",
+ "reglas_archivo": "reglas/SUBS-CARTELES-OVERLAYS.md",
+ "reglas_seccion": "## ⛔⛔ TEXTO EVENTUAL SIN BORDE, con SOMBREADO detrás (23-10, REGLA DURA)",
+ "reglas_texto": "⛔⛔ (31-10, Leandro, REGLA DURA, todos los videos) **TEXTO EVENTUAL DE UN SOLO RENGLÓN = NUNCA EN LA TIPOGRAFÍA B** (Instrument Serif cursiva, `InstrumentSerif-Italic.ttf`): ni entero ni en una palabra (`--fuente`, `--palabras-estilo`, `--fuente-renglon`). «Un renglón» = lo que se VE en un solo renglón en pantalla. La B sigue valiendo SÓLO como 2.º renglón de un texto de 2 (DOS LETRAS, LUMINA/RENGLÓN, SUB APILADO), donde el contraste con el 1.º es lo que la justifica. Origen: 5 entregados con eventual de 1 renglón en B (H61 ad4 «PARA VOS.», H66-R2 ad1 «DOS DE ESTAS», H66-R3 ad5 «lo que te falta», H68-R1 ad1 «SE PUEDE FRENAR», H69-R2 ad5 «lo que vas a notar»); lo entregado no se toca sin pedido. (Leandro 31-10: «texto eventual de un unico renglón NUNCA CON TIPOGRAFÍA B (cursiva)»)",
+ "skills": ["renovacion", "edicion-aroll", "subtitulos-lumina"],
+ "skill_texto": "(31-10, Leandro, REGLA DURA) Texto EVENTUAL de UN renglón NUNCA en la tipografía B (Instrument Serif cursiva), ni entero ni en una palabra; la B sólo como 2.º renglón de un texto de 2 → reglas/SUBS-CARTELES-OVERLAYS.md § TEXTO EVENTUAL SIN BORDE.",
+ "recordatorio": "31-10 ⛔⛔: texto EVENTUAL de 1 renglón NUNCA en tipografía B (Instrument Serif cursiva), ni una palabra; la B sólo en el 2.º renglón de un texto de 2 → SUBS § TEXTO EVENTUAL SIN BORDE.",
+ "imprevisto": {"sintoma": "(31-10, COORDINADOR) Leandro: eventual de 1 renglón en Instrument Serif cursiva (H61 ad4, H66-R2 ad1, H66-R3 ad5, H68-R1 ad1, H69-R2 ad5)", "causa": "ninguna regla ni gate limitaba la B a 2 renglones; se elegía como «otra tipografía» del eventual suelto", "accion": "regla 31-10 (eventual 1 renglón nunca en B) + gate en etapa texto (se suma tras gates-velocidad)"}
+}

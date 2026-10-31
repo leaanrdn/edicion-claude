@@ -52,7 +52,7 @@ Se elige UNO de cada columna por video, y vale para todo el video.
 | BEBAS | `BebasNeue/` | condensada (sólo MAYÚS) |
 | FJALLA | `Fjalla_One/` | condensada |
 | PASSION | `PassionOne/` | display redonda |
-| SERIF | `InstrumentSerif/` | serif cursiva (2.º renglón, acento) |
+| SERIF | `InstrumentSerif/` | serif cursiva (2.º renglón, acento) · ⛔ NUNCA en un texto eventual de 1 renglón, ni una palabra (Leandro 31-10) |
 | CRIMSON | `CrimsonPro/` | serif de libro |
 | MONO | `RobotoMono/` · `IBMPlexMono/` | monoespaciada |
 

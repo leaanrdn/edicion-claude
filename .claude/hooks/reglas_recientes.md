@@ -496,3 +496,4 @@
 - (30-10) 30-10: PDF de prompts de Flow = cada clip con su ORACIÓN del hook y el tramo en DORADO (solo, `prompts_md_a_pdf.py` → `oracion_por_clip.py`; la cita «…» de la tabla tiene que ser literal) → PROMPTS-E-IMAGENES § prompts COPIABLES.
 - (30-10) 30-10 ⛔⛔⛔: ANCLAS VARIADAS — b-rolls de la renovada NO anclados una y otra vez a «zumbido/pitido en el oído»; cada clip a lo distintivo del hook (promesa/beneficio/acción/edad/objeto); ≤1 al síntoma por renovada (aviso de `oracion_por_clip.py`) → BROLL § Posición del b-roll.
 - (30-10) 30-10: cada renovada = 1 video con 2 INSERTS DE VIDEO DETRÁS DE LA CABEZA a la vez (a-roll full, uno a cada lado, la cabeza pisa apenas el borde, sin bloquear) → FOUNDER-GRABACION-REAL § 5.
+- (31-10) 31-10 ⛔⛔: texto EVENTUAL de 1 renglón NUNCA en tipografía B (Instrument Serif cursiva), ni una palabra; «1 renglón» = como se VE (gate `eventual_serif_un_renglon`) → SUBS § TEXTO EVENTUAL SIN BORDE.

@@ -116,6 +116,7 @@ NO_DECLARABLES = {"musica", "costura_degrade", "texto_vs_cara_final", "bordes_br
                   "cartel_caracteres",          # 22-10 noche (T2): REEMPLAZA a cartel_max_renglones — MAYÚS ≤15 / oración ≤22 car., ≤3 renglones, 75 % (caja si hay fondo), tope 140 px, mínimo por tipografía. Sólo piezas NUEVAS
                   "interlineado_cartel",        # 22-10 (Leandro, H46 ad9-v3): renglones del cartel JUNTOS (hueco <= 1,1 x letra base)
                   "cartel_contraste",           # 22-10 noche (Leandro: «poco contraste con el fondo»): WCAG ≥ 4,5 sobre el fondo real; en split, las 2 mitades. Sólo piezas NUEVAS (misma marca que cartel_caracteres)
+                  "eventual_serif_un_renglon",  # 31-10 (Leandro): texto EVENTUAL de 1 renglón NUNCA en tipografía B (Instrument Serif cursiva)
                   "cartel_hook_una_altura"}    # 16-10 (Leandro, R75-H19 ad5): el cartel del hook en UNA sola altura      # 15-10 (Leandro, H35, 2.ª vez): CERO cuadros con subtítulo mientras hay texto/preset
 VENV_VOZ = EDIC / ".venv-voz" / "Scripts" / "python.exe"
 
@@ -134,7 +135,7 @@ ETAPAS = {
     "texto": {"karaoke_vs_kbold", "capa_vs_persona(cartel)", "sub_vs_cabeza_pip", "qa_caption_face", "tamano_texto",
               "texto_vs_cara_final", "preset_abajo_mayus", "sub_un_renglon", "sub_vs_texto",
               "cartel_hook_una_altura", "ocultar_sub_huerfano", "texto_min_vs_sub", "cartel_caracteres",
-              "interlineado_cartel", "cartel_contraste",
+              "interlineado_cartel", "cartel_contraste", "eventual_serif_un_renglon",
               "detras_vs_texto"},           # 30-10: ningún sub/cartel ENCIMA de un insert detrás
 }
 # controles que aceptan `--video <mp4>` (con `<T> <pieza>`) para medir el intermedio en vez del entregable
@@ -1199,6 +1200,10 @@ def _main(argv):
     kk_ = EDIC / "scripts" / "verificar" / "karaoke_vs_kbold.py"
     if kk_.exists():
         nuevos.append(("karaoke_vs_kbold", kk_))
+    # 31-10 (Leandro): texto EVENTUAL que se VE en 1 renglón NUNCA en tipografía B (Instrument Serif cursiva). NO declarable.
+    esr_ = EDIC / "scripts" / "verificar" / "eventual_serif_un_renglon.py"
+    if esr_.exists():
+        nuevos.append(("eventual_serif_un_renglon", esr_))
     # 11-10 (H21/H22: 18 b-rolls ya usados en otras renovadas FOUNDER, ningun gate lo medía): NO declarable.
     if "FOUNDER" in Path(str(tanda)).parts:
         brf = EDIC / "scripts" / "banco" / "broll_reuso_founder.py"
