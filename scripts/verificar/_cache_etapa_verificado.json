@@ -1,0 +1,78 @@
+{
+ "_que": "sha1 del código de cada control que la etapa av REUSA (cierre_pieza.CACHE_CONTROLES), verificado con cache_etapa_verificar.py. Si el sha1 actual no coincide, ese control corre fresco.",
+ "controles": {
+  "cuadro_intruso": {
+   "scripts/verificar/cuadro_intruso.py": "c82a8f4f9b012a859cbbd6650bbbb32b15d7db28"
+  },
+  "micro_plano": {
+   "scripts/verificar/micro_plano.py": "81c6691e2da3453898fcfe887484517959a2c335",
+   "scripts/verificar/bordes_broll.py": "1374a99888ca6ded3c46d7aae9ad6d349bf2f7f4",
+   "scripts/comun/cortes_aroll.py": "ff5ab7738434a91fb8c4aeffe1a266e7513d8e95",
+   "scripts/verificar/_ruta.py": "fae721d7642e481f85702f940d2c6e5287dc199f",
+   "scripts/comun/tanda_nombre.py": "3bcbcc3511d744896b5d17cc96163ee43fc7135d"
+  },
+  "costura_degrade": {
+   "scripts/verificar/costura_degrade.py": "d7ec6f1c4f60725a5ab1d07b6c0b3c5c7f328b1e",
+   "scripts/verificar/_ruta.py": "fae721d7642e481f85702f940d2c6e5287dc199f",
+   "scripts/comun/tanda_nombre.py": "3bcbcc3511d744896b5d17cc96163ee43fc7135d"
+  },
+  "voz_escondida": {
+   "scripts/verificar/voz_escondida.py": "d666933e1745c36609456751abe292c51fe09e86",
+   "scripts/comun/voz_intentos.py": "c8f3a30e5375c68ca68630130e2e25fb61c25e15",
+   "scripts/comun/voz_pedacitos.py": "a91afeb08c326280ea264d05367e183734fbef89",
+   "scripts/verificar/subs_vs_guion.py": "0b262a4669683ab8fadb031337e2f802421fa140",
+   "fonemas.py": "1c689a064dc3cd8a8d52bdc546a05aec5876f5e4",
+   "scripts/verificar/coherencia.py": "3ad939917f5e3c5386bd62831c31c10882dc6d66",
+   "scripts/verificar/_ruta.py": "fae721d7642e481f85702f940d2c6e5287dc199f",
+   "scripts/comun/tanda_nombre.py": "3bcbcc3511d744896b5d17cc96163ee43fc7135d",
+   "scripts/comun/gpu_lock.py": "3e9f1b67bfe3a8e7b691d77349e715ed0526d382"
+  },
+  "qa_final_video": {
+   "scripts/watcher/qa_final_video.py": "0a02828451a3936cb4f91ecc68bf1c680181b383",
+   "scripts/comun/gpu_lock.py": "3e9f1b67bfe3a8e7b691d77349e715ed0526d382"
+  }
+ },
+ "_rastreo": {
+  "cuadro_intruso": {
+   "pieza": "FOUNDER-H69-R2-PRUEBAGATES/ad5",
+   "cuando": "2026-10-31 04:01:56",
+   "lee": []
+  },
+  "micro_plano": {
+   "pieza": "FOUNDER-H69-R2-PRUEBAGATES/ad5",
+   "cuando": "2026-10-31 04:01:56",
+   "lee": [
+    "edit/compose.json",
+    "edit/job.json",
+    "edit/split.json",
+    "edit/timeline.json"
+   ]
+  },
+  "costura_degrade": {
+   "pieza": "FOUNDER-H69-R2-PRUEBAGATES/ad5",
+   "cuando": "2026-10-31 04:01:56",
+   "lee": [
+    "edit/compose.json",
+    "EDIC:renovadas-registro.json"
+   ]
+  },
+  "voz_escondida": {
+   "pieza": "FOUNDER-H69-R2-PRUEBAGATES/ad5",
+   "cuando": "2026-10-31 04:10:50",
+   "lee": [
+    "c:\\users\\user\\appdata\\local\\temp\\claude\\c--users-user-downloads-edicionclaude\\58439c6b-4d45-4878-9449-e624fa803311\\scratchpad\\founder\\founder-h69-r2-pruebagates\\_edicion.json",
+    "edit/timeline.json",
+    "EDIC:guiones/founder-h69-r2-mas-vendido/founder-h69-r2-mas-vendido-bloques.md",
+    "EDIC:scripts/comun/decisiones/gpu_lock.json"
+   ]
+  },
+  "qa_final_video": {
+   "pieza": "FOUNDER-H69-R2-PRUEBAGATES/ad5",
+   "cuando": "2026-10-31 04:01:56",
+   "lee": [
+    "edit/av_nosubs.mp4",
+    "EDIC:scripts/comun/decisiones/gpu_lock.json"
+   ]
+  }
+ }
+}

@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 """test_cierre_vigia.py — vigía del cierre (24-10, REFORMAS chat 3): un control cuyo árbol no gasta CPU en CIERRE_VIGIA_S se
-anota, se mata y se re-corre UNA vez; esperar el turno de GPU de OTRO proceso no cuenta; un control ocupado no se toca; stdin nulo.
+anota, se mata y se re-corre UNA vez; ESPERAR el turno de GPU de OTRO proceso no cuenta (31-10: sólo si el árbol del control
+lo espera de verdad —marca de gpu_lock._tomar—; un control quieto sin GPU muere aunque otro tenga el turno); un control
+ocupado no se toca; stdin nulo.
 Aislado: TMP/TEMP propios (los candados de GPU/Whisper viven ahí) y CIERRE_COLGADOS a un archivo propio.
 Uso: PYTHONIOENCODING=utf-8 "C:/Program Files/Python312/python.exe" scripts/verificar/test_cierre_vigia.py"""
 import json
@@ -20,6 +22,9 @@ COLG = T / "colgados.jsonl"
 env = {**os.environ, "TMP": str(T), "TEMP": str(T), "TMPDIR": str(T), "PYTHONIOENCODING": "utf-8", "PYTHONPATH": str(EDIC),
        "CIERRE_VIGIA_S": "4", "CIERRE_COLGADOS": str(COLG)}
 env.pop("CIERRE_TIMEOUT_S", None)
+sys.path.insert(0, str(EDIC / "scripts" / "verificar"))
+import cierre_pieza as _C  # noqa: E402  (sólo para saber si hay py-spy: con py-spy las filas traen las pilas)
+C_PYSPY = _C._py_spy()
 
 
 def ejecutar(codigo_control, extra=None):
@@ -70,12 +75,34 @@ COLG.unlink(missing_ok=True)
 rc, txt, dt = ejecutar("import time\nt = time.time()\nwhile time.time() - t < 9: pass\nprint('listo')")
 chk("control ocupado 9 s (vigía 4 s): no se mata", rc == 0 and txt.strip() == "listo" and not filas(), f"{rc} {txt!r} {dt:.1f}")
 
-# 6) esperando el turno de GPU de OTRO proceso vivo: no se mata aunque esté a 0 % de CPU
+# 6) ESPERANDO de verdad el turno de GPU de OTRO proceso vivo (gpu_lock._tomar deja su marca): no se mata a 0 % de CPU
+#    (el control pide el candado con límite 10 s y se rinde: 10 s quietos > vigía de 4 s)
 dueno = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(120)"])
 try:
     (T / "edicionclaude_gpu.lock").write_text(f"{dueno.pid} {time.time()} dueno falso", encoding="utf-8")
-    rc, txt, dt = ejecutar("import time; time.sleep(10); print('esperé')")
-    chk("turno de GPU ajeno: espera 10 s sin que el vigía lo mate", rc == 0 and txt.strip() == "esperé" and not filas(), f"{rc} {txt!r}")
+    rc, txt, dt = ejecutar("from scripts.comun import gpu_lock as g\n"
+                           "ok = g._tomar(g.LOCK, 'prueba', g.MAX_S, espera=0.5, limite=10)\n"
+                           "print('esperé', ok, sorted(m.name for m in g.ESPERANDO.glob('*.*')))")
+    chk("espera REAL del turno ajeno (marca): 10 s sin que el vigía lo mate", rc == 0 and txt.startswith("esperé False []")
+        and not filas() and dt > 9, f"{rc} {txt!r} {dt:.1f}")
+
+    # 7) 31-10 (H69-R2 ad2: capa_vs_persona sin GPU, 23 min a 0 % con OTRA pieza dueña del turno): control QUIETO que NO
+    #    espera ningún candado, con un dueño ajeno vivo → el vigía lo mata a ≈vigía s igual (antes lo perdonaba)
+    rc, txt, dt = ejecutar("import subprocess, sys; subprocess.run([sys.executable, '-c', 'import time; time.sleep(600)'])")
+    chk("quieto SIN esperar candado + turno ajeno vivo: rc 124 en ≈2×vigía (no lo perdona)",
+        rc == 124 and "COLGADO (vigía)" in txt and 7 < dt < 90, f"{rc} {txt[:160]!r} {dt:.1f} s")
+    fs = filas()
+    chk("quieto sin candado: 2 filas, con la cola de su salida y las pilas del python (py-spy, si está)",
+        [f["intento"] for f in fs] == [1, 2] and all("salida_cola" in f for f in fs)
+        and (C_PYSPY is None or any(p.get("pilas") for f in fs for p in f["procesos"])), json.dumps(fs)[:400])
+    COLG.unlink(missing_ok=True)
+
+    # 8) marca HUÉRFANA de otro pid (proceso muerto que esperaba): no protege a un control quieto
+    (T / "edicionclaude_esperando").mkdir(exist_ok=True)
+    (T / "edicionclaude_esperando" / "999999.gpu").write_text("0 edicionclaude_gpu.lock", encoding="utf-8")
+    rc, txt, dt = ejecutar("import time; time.sleep(600)")
+    chk("marca huérfana (pid ajeno al árbol): no protege → rc 124", rc == 124 and 7 < dt < 90, f"{rc} {dt:.1f} s")
+    COLG.unlink(missing_ok=True)
 finally:
     dueno.kill()
     (T / "edicionclaude_gpu.lock").unlink(missing_ok=True)

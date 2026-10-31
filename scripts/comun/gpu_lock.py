@@ -48,6 +48,28 @@ VRAM_MIN_GB = 2.5        # Whisper medium necesita ~2,1 GB; con menos libre (pro
 
 _ENV = {LOCK: "EDICION_GPU_LOCK_PID", WLOCK: "EDICION_WHISPER_LOCK_PID"}
 
+# 31-10 (HERRAMIENTA, vigía ciego con 3 piezas en paralelo): quien ESPERA un candado lo dice con UNA marca por proceso,
+# `ESPERANDO/<pid>.<gpu|whisper>`, mientras dura la espera (se borra al tomarlo o al rendirse). El vigía del cierre
+# (`cierre_pieza._turno_ajeno`) perdona los 300 s a 0 % de CPU SÓLO a un control cuyo árbol tiene una marca así y el dueño
+# de ese candado es otro proceso vivo. Antes perdonaba a CUALQUIER control quieto si otro proceso tenía el candado: H69-R2
+# ad2 (31-10), `capa_vs_persona(cartel)` —no usa GPU— quedó 23 min a 0 % de CPU porque otra pieza tenía el turno.
+# Un proceso matado mientras esperaba deja su marca: el vigía la ignora si el pid ya no vive o si es más vieja que el proceso.
+ESPERANDO = Path(tempfile.gettempdir()) / "edicionclaude_esperando"
+NOMBRE_LOCK = {LOCK: "gpu", WLOCK: "whisper"}
+
+
+def _marcar_espera(lock, esperando):
+    """Pone (o saca) la marca «este proceso espera `lock`». Un fallo al escribirla NUNCA toca el candado."""
+    try:
+        m = ESPERANDO / f"{os.getpid()}.{NOMBRE_LOCK.get(lock, 'otro')}"
+        if esperando:
+            ESPERANDO.mkdir(exist_ok=True)
+            m.write_text(f"{time.time():.0f} {lock.name}", encoding="utf-8")
+        else:
+            m.unlink(missing_ok=True)
+    except OSError:
+        pass
+
 # 24-10 (auditoría): cada espera real de turno/GPU queda en `analisis/_tiempos/gpu_esperas.jsonl` (antes sólo un print
 # a stderr que se perdía). Un fallo al escribir NUNCA toca el candado.
 GPU_ESPERAS = Path(__file__).resolve().parents[2] / "analisis" / "_tiempos" / "gpu_esperas.jsonl"
@@ -156,16 +178,24 @@ def _tomar(lock, quien, max_s, espera=0.5, limite=None, aviso=None):
     """Espera hasta tomar `lock` (o hasta `limite` s → False). `aviso`: etiqueta para avisar por stderr cada 30 s."""
     t0 = time.time()
     ultimo = 0.0
-    while not _intentar(lock, quien, max_s):
-        dt = time.time() - t0
-        if limite is not None and dt >= limite:
-            return False
-        if (aviso or os.environ.get("GPU_LOCK_VERBOSE")) and dt > 5 and dt - ultimo >= 30:
-            print(f"[{aviso or 'gpu_lock'}] esperando ({quien}) {dt:.0f} s — {quien_lo_tiene(lock)}",
-                  file=sys.stderr, flush=True)
-            ultimo = dt
-        time.sleep(espera)
-    return True
+    marcado = False
+    try:
+        while not _intentar(lock, quien, max_s):
+            if not marcado:                       # 31-10: la marca de espera, sólo si de verdad hay que esperar
+                _marcar_espera(lock, True)
+                marcado = True
+            dt = time.time() - t0
+            if limite is not None and dt >= limite:
+                return False
+            if (aviso or os.environ.get("GPU_LOCK_VERBOSE")) and dt > 5 and dt - ultimo >= 30:
+                print(f"[{aviso or 'gpu_lock'}] esperando ({quien}) {dt:.0f} s — {quien_lo_tiene(lock)}",
+                      file=sys.stderr, flush=True)
+                ultimo = dt
+            time.sleep(espera)
+        return True
+    finally:
+        if marcado:
+            _marcar_espera(lock, False)
 
 
 def _soltar(lock):
@@ -484,6 +514,8 @@ if __name__ == "__main__":
     if a[:1] == ["--estado"]:
         for nombre, lk in (("gpu", LOCK), ("whisper", WLOCK)):
             print(f"{nombre:8s} {quien_lo_tiene(lk)}")
+        _esp = sorted(m.name for m in ESPERANDO.glob("*.*") if _pid_vivo(m.name.split(".")[0])) if ESPERANDO.is_dir() else []
+        print(f"esperan  {', '.join(_esp) if _esp else 'nadie'}")    # 31-10: <pid>.<candado> de quien espera
         sys.exit(0)
     if "--" not in a:
         sys.exit("uso: python scripts/comun/gpu_lock.py <quien> -- <comando …>  |  --estado")
