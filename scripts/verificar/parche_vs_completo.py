@@ -11,6 +11,11 @@ cambio y corre, sobre los mismos cuadros [F0, F1) que tomó el parche (`<parche>
 Después compara, cuadro a cuadro (índice entero), el final parchado contra esa referencia dentro de la ventana (PSNR luma a 1/4 de
 resolución y a resolución completa) y fuera de la ventana (tiene que ser idéntico al entregable anterior, bit a bit por AU).
 No toca el proyecto ni el parche.
+
+01-11 `--referencia <mp4>`: NO arma la referencia; compara contra un render YA HECHO por la ruta completa (p. ej. la V2 que salió de
+`editar.py --desde cartel --hasta fx` con el mismo cambio). Además del PSNR dentro de la ventana, informa el PSNR del entregable
+ANTERIOR contra esa referencia en la misma ventana (= cuánto había que corregir) y, fuera de la ventana, nuevo vs referencia (info:
+dos codificaciones distintas del mismo contenido). Sirve también para piezas sin Remotion (subtítulo ASS), que la ruta de abajo no cubre.
 """
 import argparse
 import json
@@ -55,18 +60,53 @@ def run(cmd, **kw):
     return r
 
 
+def comparar_con_referencia(P, pj, F0, F1, ref):
+    """01-11: parche vs un render YA HECHO por la ruta completa. rc 0 = VERDE."""
+    nuevo = P / "final_parchado.mp4"
+    viejo = Path(pj.get("viejo") or (P / "final_gop30.mp4"))
+    ks = [F0 + k for k in range(0, F1 - F0, 5)]
+    n_ref = len(VA.leer_au(ref)[1])
+    fuera = [k for k in range(0, n_ref, 15) if not (F0 <= k < F1)][:60]
+
+    def ps(a_, b_, kk, w=None, h=None):
+        ca = PI.leer_cuadros(a_, kk, w, h) if w else PI.leer_cuadros(a_, kk)
+        cb = PI.leer_cuadros(b_, kk, w, h) if w else PI.leer_cuadros(b_, kk)
+        return [PI.psnr(ca[k], cb[k]) for k in kk]
+    p4 = ps(nuevo, ref, ks)
+    pf = ps(nuevo, ref, ks, 1080, 1920)
+    pv = ps(viejo, ref, ks)
+    print(f"== referencia YA RENDERIZADA: {ref}")
+    print(f"== DENTRO de la ventana [{F0},{F1}): {len(ks)} cuadros (1 de cada 5)")
+    print(f"   ANTES  (entregable anterior vs referencia), 1/4: mín {min(pv):.1f} · media {np.mean(pv):.1f} dB")
+    print(f"   DESPUÉS (parche vs referencia), 1/4: mín {min(p4):.1f} · media {np.mean(p4):.1f} · máx {max(p4):.1f} dB · "
+          f"completa: mín {min(pf):.1f} · media {np.mean(pf):.1f} dB")
+    if fuera:
+        po = ps(nuevo, ref, fuera)
+        print(f"   FUERA (parche vs referencia, info: dos codificaciones del mismo contenido), 1/4: mín {min(po):.1f} · media {np.mean(po):.1f} dB")
+    d1, a1 = VA.leer_au(viejo); d2, a2 = VA.leer_au(nuevo)
+    malos = [k for k in list(range(0, F0)) + list(range(F1, len(a1))) if d1[a1[k][0]:a1[k][1]] != d2[a2[k][0]:a2[k][1]]]
+    print(f"== FUERA de la ventana vs entregable anterior: {len(a1) - (F1 - F0)} AUs, distintas: {len(malos)} "
+          f"{'(IDÉNTICAS bit a bit)' if not malos else malos[:10]}")
+    ok = min(p4) >= 37 and np.mean(p4) >= 40 and not malos
+    print(f"== {'VERDE' if ok else 'ROJO'}: dentro mín ≥ 37 y media ≥ 40 dB (1/4) y fuera idéntico")
+    return 0 if ok else 1
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("proy"); ap.add_argument("ad"); ap.add_argument("--parche", required=True)
     ap.add_argument("--split-json"); ap.add_argument("--job-merge"); ap.add_argument("--edicion-merge")
     ap.add_argument("--cuadros-fx-desde", type=int, default=30, help="los primeros N cuadros del tramo llevan la apertura agresiva del fx de referencia: no se comparan")
+    ap.add_argument("--referencia", help="(01-11) mp4 ya renderizado por la ruta COMPLETA con el mismo cambio: no se arma la referencia")
     a = ap.parse_args()
-    proy = _dlx(a.proy, True).resolve()
-    ad = a.ad
-    E = proy / ad / "edit"
     P = Path(a.parche).resolve()
     pj = json.loads((P / "_parche.json").read_text(encoding="utf-8"))
     F0, F1 = pj["ventana"]
+    if a.referencia:
+        sys.exit(comparar_con_referencia(P, pj, F0, F1, Path(a.referencia)))
+    proy = _dlx(a.proy, True).resolve()
+    ad = a.ad
+    E = proy / ad / "edit"
     ST = P.parent / (P.name + "_ref")
     if ST.exists():
         shutil.rmtree(ST)
