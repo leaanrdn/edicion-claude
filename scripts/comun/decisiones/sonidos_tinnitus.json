@@ -1,0 +1,32 @@
+{
+  "_fuente": "Leandro 01-11 (H66 R4 ad4): «poné sonido de tinnitus GRILLO desde el tramo que se nombre (si es muy poco tiempo, desde el anterior)». 2.ª vez (la 1.ª, H63 ad1 24-10, a mano) → script. Nombres cortos de `--sonido` del paso `tinnitus` (post_fx / tinnitus_en_clip). Sin `--sonido` = «4000» = el tono de siempre, bit a bit (nada de lo ya declarado cambia). Nivel: el de la regla del tono (reglas/TRANSICIONES-RITMO-SONIDO.md § Sonido sobre el b-roll); `ajuste_db` suma dB AL SONIDO sobre ese nivel (0 = mismo nivel relativo a la voz que el tono). Bandas = las que mide presencia_capas (línea ±100 Hz, referencia ±500 Hz de la línea dominante, MEDIDAS 01-11 sobre el archivo).",
+  "default": "4000",
+  "sonidos": {
+    "4000": {
+      "archivos": ["SONIDOS/tinnitus-4000hz.mp3", "SONIDOS/sonido tinnitus/tinnitus-4000hz.mp3"],
+      "descripcion": "«Tinnitus 4 4000 Hz Tone» de Leandro: seno de 4 kHz (el de sonido_broll.TONO)",
+      "lineas_hz": [4000],
+      "bandas": null,
+      "fades_s": [0.06, 0.25],
+      "loop_xfade_s": 0.1,
+      "ajuste_db": 0,
+      "legado": true
+    },
+    "grillo": {
+      "archivos": ["SONIDOS/sonido tinnitus/Tinnitus grillos.WAV"],
+      "descripcion": "grillo (pulsos de ~4 Hz; líneas 4.600 Hz 83 % y 6.300 Hz 17 % de la energía, medido 01-11); el archivo dura 1,5 s → LOOP con crossfade",
+      "lineas_hz": [4600, 6300],
+      "bandas": {"linea_hz": [4500, 4700], "ref_hz": [4100, 5100]},
+      "fades_s": [0.06, 0.15],
+      "loop_xfade_s": 0.1,
+      "ajuste_db": 0
+    }
+  },
+  "ventana_por_tramo": {
+    "_fuente": "Leandro 01-11: «desde el tramo que se nombre (si es muy poco tiempo, desde el anterior)». t0 = inicio del TRAMO de sub donde se dice la palabra; si ese tramo dura < `tramo_min_s`, t0 = inicio del tramo anterior. t1 = fin del tramo de sub de la última palabra de esa oración (tope: esa palabra + `cola_max_s`, y el final del video). Mínimo 1,2 s (Leandro 24-10): si no llega, se adelanta t0 tramo a tramo y después se estira t1.",
+    "tramo_min_s": 1.0,
+    "cola_max_s": 0.25,
+    "tramo_largo_max_s": 3.0,
+    "minimo_s": 1.2
+  }
+}

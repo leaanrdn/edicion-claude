@@ -6,7 +6,8 @@ DECLARACIÓN en `_edicion.json[adN].post_fx` que `editar.py` repite solo dentro 
     python scripts/componer/post_fx.py <T> <adN> --aplicar [--out <mp4>]     lo corre (lo llama editar.py en `fx`, tras sonido_broll)
     python scripts/componer/post_fx.py <T> <adN> --agregar insert_recuadro --imagen X --desde 0 --hasta 1.4 [--ancho-pct 38] [--y auto|N|arriba|abajo] [--fade S] [--in S] [--con-borde]
     python scripts/componer/post_fx.py <T> <adN> --agregar insert_oido [--imagen X --desde a --hasta b ...]   (sin parámetros = lee edit/_insert_oido.json)
-    python scripts/componer/post_fx.py <T> <adN> --agregar tinnitus --t0 2.36 --t1 3.2 [--db 18]
+    python scripts/componer/post_fx.py <T> <adN> --agregar tinnitus --t0 2.36 --t1 3.2 [--db 18] [--sonido grillo|4000|<ruta>]
+    python scripts/componer/post_fx.py <T> <adN> --agregar tinnitus --desde-tramo-que-dice grillo [--tramo-min 1.0] [--ocurrencia N] [--sonido grillo]
     python scripts/componer/post_fx.py <T> <adN> --agregar <paso> --set clave=valor [--set …]   (cualquier paso del registro)
     python scripts/componer/post_fx.py <T> <adN> --quitar N | --limpiar      (N = número del --plan)
 
@@ -26,6 +27,11 @@ porque su sello `salida` depende del mp4 final), cómo se llama el script de cad
   inplace      script que modifica el mp4 en el sitio (se le pasa una copia); `sello_sonido` = json con el sello del mp4 final
 Fichas de los pasos (parámetros en el dict del paso): ver `pasos` del json. Ej.:
   {"paso":"insert_recuadro","imagen":"ruta","desde":0,"hasta":1.4,"ancho_pct":38,"y":"auto"}  ·  {"paso":"insert_oido"}  ·  {"paso":"tinnitus","t0":2.36,"t1":3.2,"db":18}
+  01-11: `--sonido` (tipo `sonido`: nombre de scripts/comun/decisiones/sonidos_tinnitus.json o ruta; sin él = el tono de 4 kHz de
+  siempre, el comando no cambia) · `--desde-tramo-que-dice PALABRA` = la ventana se calcula AL DECLARAR (sonido_tinnitus.ventana_por_tramo:
+  tramo de sub donde se dice; < 1,0 s → desde el anterior; hasta el fin de la oración; mínimo 1,2 s) y queda escrita como t0/t1 (eso es
+  lo que se aplica y lo que mide presencia_capas) + `tramo_dice`; `--plan`/`--aplicar` avisan si hoy daría otra ventana (la pieza cambió).
+  `base_sonido` del registro: un paso inplace NO pisa la base de sonido_broll si ya había sonidos (antes el completo los perdía).
 
 DISEÑO HACIA `post_build` (R1, NO implementado): una FASE es un bloque del json (`clave_edicion_json`, `base`, `sidecar`, `orden`, `pasos`)
 y `aplicar(..., destino=<mp4 a pisar>)`; byn / zoom_tramos / desenfoque_tramo / texto_detras entrarían como una fase `post_build` con
@@ -151,6 +157,10 @@ def validar(F, pasos, cx=None):
                     raise ValueError(f"no encuentro la imagen/clip {p[k]}")
                 if k in p and a.get("tipo") == "y" and not (isinstance(p[k], (int, float)) or p[k] in ("auto", "arriba", "abajo")):
                     raise ValueError(f"«{k}» = auto|arriba|abajo o un número (vino {p[k]!r})")
+                if k in p and a.get("tipo") == "sonido":
+                    s = _ST().resolver(p[k])              # ValueError si no es un nombre del registro ni un archivo
+                    if not s["ruta"].exists():
+                        raise ValueError(f"falta el archivo del sonido «{s['nombre']}»: {s['ruta']}")
             if spec["modo"] == "json_pisado" and cx is not None:
                 pisa = [k for k in spec.get("requiere_json_o", []) if k in p]
                 if len(pisa) < len(spec.get("requiere_json_o", [])) and not (Path(cx["tanda"]) / cx["folder"] / spec["json_base"]).exists():
@@ -160,6 +170,40 @@ def validar(F, pasos, cx=None):
                 raise ValueError(f"{v[1]} tiene que ser > {v[0]}")
         except ValueError as e:
             raise ValueError(f"paso {i} ({p.get('paso') if isinstance(p, dict) else p!r}): {e}")
+
+
+def _ST():
+    import sonido_tinnitus as ST                          # scripts/comun (01-11): registro de sonidos + ventana por tramo
+    return ST
+
+
+def ventana_por_texto(F, p, pieza_dir):
+    """(t0, t1, info) del paso que trae `tramo_dice` (registro: `ventana_por_tramo` = nombre de ese parámetro)."""
+    vt = F["pasos"][p["paso"]].get("ventana_por_tramo")
+    if not vt:
+        raise ValueError(f"el paso «{p['paso']}» no se ubica por tramo (--desde-tramo-que-dice sólo en: "
+                         f"{', '.join(k for k, s in F['pasos'].items() if s.get('ventana_por_tramo'))})")
+    try:
+        return _ST().ventana_por_tramo(pieza_dir, p[vt], p.get("tramo_min"), int(p.get("ocurrencia") or 1))
+    except OSError as e:
+        raise ValueError(f"--desde-tramo-que-dice necesita edit/timeline.json (y master.ass) de la pieza: {e}")
+
+
+def avisar_ventana_texto(F, pasos, pieza_dir):
+    """Aviso (no frena): un paso declarado por tramo cuya ventana HOY daría otra (la pieza se re-editó después de declararlo)."""
+    for p in pasos:
+        vt = F["pasos"].get(p.get("paso"), {}).get("ventana_por_tramo")
+        if not vt or vt not in p:
+            continue
+        try:
+            t0, t1, _ = ventana_por_texto(F, p, pieza_dir)
+        except (ValueError, OSError, KeyError) as e:
+            print(f"   ⚠ {p['paso']} «{p[vt]}»: no pude recalcular la ventana por tramo ({e}); se aplica la declarada")
+            continue
+        k0, k1 = F["pasos"][p["paso"]]["ventana"]
+        if abs(t0 - float(p[k0])) > 0.05 or abs(t1 - float(p[k1])) > 0.05:
+            print(f"   ⚠ {p['paso']} «{p[vt]}»: declarado {float(p[k0]):g}-{float(p[k1]):g} s pero HOY el tramo da {t0:g}-{t1:g} s "
+                  f"(la pieza cambió) → re-declarar: post_fx.py … --agregar {p['paso']} --desde-tramo-que-dice \"{p[vt]}\" (y --quitar el viejo)")
 
 
 def _ordenar(F, pasos):
@@ -270,6 +314,7 @@ def aplicar(tanda, folder, nombre_fase="post_fx", destino=None, plan=False):
     print(f"   {F['clave_edicion_json']} ({folder}): {len(pasos)} paso(s) sobre {ent.name} · base {'EXISTENTE (ya tenía los pasos)' if ya else 'NUEVA (copia del entregable)'}")
     for i, p in enumerate(pasos, 1):
         print(f"      {i}. {_desc(F, p, edit)}")
+    avisar_ventana_texto(F, pasos, tanda / folder)
     if plan:
         return 0
     if not ent.exists():
@@ -310,7 +355,18 @@ def aplicar(tanda, folder, nombre_fase="post_fx", destino=None, plan=False):
                 info = tanda / folder / spec["sello_sonido"] if spec.get("sello_sonido") else None
                 if info and info.exists():
                     info.unlink()                         # el sello de un paso anterior no vale para este temporal
-                rc = _correr([PY, script, *armar_args(spec, p, cx, cur, dst)], que)
+                # 01-11: el script copia SU entrada a `base_sonido` (= lo de ANTES de él). Si ya había sonidos (de sonido_broll o
+                # de un paso anterior de esta corrida) esa entrada los trae y hook_mas_cuerpo.sfx_propios (entregable − base) los
+                # perdía en el completo → la base limpia de antes se guarda y se repone tras el paso.
+                bs = tanda / folder / spec["base_sonido"] if spec.get("base_sonido") else None
+                keep = bs.with_name(bs.name + ".post_fx_keep") if bs is not None and bs.exists() and (previos or sonidos) else None
+                if keep is not None:
+                    shutil.copy2(bs, keep)
+                try:
+                    rc = _correr([PY, script, *armar_args(spec, p, cx, cur, dst)], que)
+                finally:
+                    if keep is not None:
+                        os.replace(keep, bs)
                 if rc == 0 and info and info.exists():
                     sonidos += json.loads(info.read_text(encoding="utf-8")).get("sonidos", [])
             else:
@@ -392,6 +448,11 @@ def main(argv=None):
     ap.add_argument("--ancho-pct", type=float); ap.add_argument("--y"); ap.add_argument("--fade", type=float)
     ap.add_argument("--in", dest="in_", type=float); ap.add_argument("--con-borde", action="store_true")
     ap.add_argument("--t0", type=float); ap.add_argument("--t1", type=float); ap.add_argument("--db", type=float)
+    ap.add_argument("--sonido", help="tinnitus: grillo | 4000 (default) | <ruta> (scripts/comun/decisiones/sonidos_tinnitus.json)")
+    ap.add_argument("--desde-tramo-que-dice", dest="tramo_dice", metavar="PALABRA",
+                    help="tinnitus: ventana = tramo de sub donde se dice (< --tramo-min → el anterior) hasta el fin de la oración")
+    ap.add_argument("--tramo-min", type=float, help="con --desde-tramo-que-dice (default del registro: 1,0 s)")
+    ap.add_argument("--ocurrencia", type=int, help="con --desde-tramo-que-dice: la N-ésima vez que se dice (default 1)")
     ap.add_argument("--set", action="append", default=[], metavar="clave=valor", help="cualquier parámetro de un paso del registro")
     a = ap.parse_args(argv)
     tanda = _tanda_dir(a.tanda)
@@ -403,7 +464,8 @@ def main(argv=None):
                 return 2
             p = {"paso": a.agregar}
             for k, v in (("imagen", a.imagen), ("desde", a.desde), ("hasta", a.hasta), ("ancho_pct", a.ancho_pct),
-                         ("fade", a.fade), ("in", a.in_), ("t0", a.t0), ("t1", a.t1), ("db", a.db)):
+                         ("fade", a.fade), ("in", a.in_), ("t0", a.t0), ("t1", a.t1), ("db", a.db), ("sonido", a.sonido),
+                         ("tramo_dice", a.tramo_dice), ("tramo_min", a.tramo_min), ("ocurrencia", a.ocurrencia)):
                 if v is not None:
                     p[k] = v
             if a.y is not None:
@@ -413,6 +475,22 @@ def main(argv=None):
             for kv in a.set:
                 k, _, v = kv.partition("=")
                 p[k.strip()] = _val_cli(v)
+            vt = F["pasos"][a.agregar].get("ventana_por_tramo")
+            if vt and p.get(vt):                          # 01-11: ventana MECÁNICA, calculada ahora y escrita como t0/t1
+                k0, k1 = F["pasos"][a.agregar]["ventana"]
+                if k0 in p or k1 in p:
+                    print(f"!! {a.pieza}: o --{k0}/--{k1} o --desde-tramo-que-dice, no los dos")
+                    return 2
+                t0, t1, info = ventana_por_texto(F, p, tanda / a.pieza)
+                p[k0], p[k1] = t0, t1
+                print(f"   ventana por tramo «{p[vt]}»: tramo {info['tramo']} «{info['tramo_texto']}»"
+                      + (f" dura < {p.get('tramo_min') or _ST().registro()['ventana_por_tramo']['tramo_min_s']:g} s → desde el "
+                         f"ANTERIOR {info['tramo_anterior']} «{info['tramo_anterior_texto']}»" if info["anterior"] else "")
+                      + f" · fin de oración «{info['ultima']}» {info['t_ultima_fin']:g} s → {t0:g}-{t1:g} s ({t1 - t0:.2f} s)"
+                      + (f" · estirado al mínimo: {', '.join(info['estirado'])}" if info["estirado"] else ""))
+            elif p.get("tramo_dice"):
+                print(f"!! paso «{a.agregar}»: no se ubica por tramo (--desde-tramo-que-dice)")
+                return 2
             return agregar(tanda, a.pieza, p, a.fase)
         if a.quitar is not None:
             return quitar(tanda, a.pieza, a.quitar, a.fase)

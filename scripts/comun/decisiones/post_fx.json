@@ -52,12 +52,16 @@
     "modo": "inplace",
     "script": "scripts/componer/tinnitus_en_clip.py",
     "args": ["@pieza_dir", "@dst", {"param": "t0", "tipo": "num", "requerido": true}, {"param": "t1", "tipo": "num", "requerido": true},
-             {"flag": "--db", "param": "db", "tipo": "num", "default": 18}],
+             {"flag": "--db", "param": "db", "tipo": "num", "default": 18},
+             {"flag": "--sonido", "param": "sonido", "tipo": "sonido"}],
     "sello_sonido": "edit/_sonido_broll.json",
+    "base_sonido": "edit/_sonido_broll_base.mp4",
     "ventana": ["t0", "t1"],
+    "ventana_por_tramo": "tramo_dice",
     "identidad": ["t0", "t1"],
-    "presencia": {"tipo": "audio_linea"},
-    "etiqueta": "tono"
+    "presencia": {"tipo": "audio_linea", "bandas_de": "sonido"},
+    "etiqueta": "tono",
+    "_sonido_0111": "Leandro 01-11 (H66 R4 ad4, «sonido de tinnitus GRILLO desde el tramo que se nombre»): `sonido` = nombre de scripts/comun/decisiones/sonidos_tinnitus.json o ruta (sin él = el tono de 4 kHz, el comando no cambia); `tramo_dice` = la ventana se calcula al declarar (--desde-tramo-que-dice); presencia_capas mide las bandas de ESE sonido"
    }
   }
  },
