@@ -507,3 +507,7 @@
 - (01-11) (01-11) Entregado hace MÁS de 5 h = CERRADO: ni se arregla ni se pregunta, aunque un gate nuevo le encuentre algo (sólo si Leandro nombra el video); < 5 h → se arregla sin pedir OK → reglas/SISTEMA-Y-PROTOCOLO.md
 - (01-11) (01-11) TOPE 30 min de edición por HOOK (vara 25 min promedio; se pasa → qué traba + causa medida) → reglas/SISTEMA-Y-PROTOCOLO.md
 - (01-11) (01-11) INSERTS (recuadro/detrás/pegado): su tramo + hasta 2 tramos más mientras no cambie el objeto, cruzan el punto, FUERA del tope 2,2 s (sigue para full/split/fondo croma) → reglas/BROLL.md
+- (01-11) Zoom de GOLPE mantenido ×1,07-1,17 = opción más de «cada 3 s» (01-11, prueba en 1 pieza; `zoom_tramos` tipo seco) → reglas/TRANSICIONES-RITMO-SONIDO.md § Zoom
+- (01-11) Música −14/−15 dB bajo la voz (≈ −28 LUFS) = PRUEBA en 1 completo (01-11); default −32 hasta el OK → reglas/TRANSICIONES-RITMO-SONIDO.md § Música: nivel
+- (01-11) Nunca luz sigue; whip y desenfoque valen ENTRE FORMATOS (01-11, refs v13/v23) → reglas/TRANSICIONES-RITMO-SONIDO.md § Luz
+- (01-11) Hooks FOUNDER nuevos: MÍNIMO 2 golpes en 0-3 s (texto cuadro 0 + zoom/insert/sonido; 01-11, pisa «mínimo 1») → reglas/FOUNDER-GRABACION-REAL.md § Arranque
