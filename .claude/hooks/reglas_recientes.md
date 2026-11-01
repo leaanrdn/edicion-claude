@@ -513,3 +513,4 @@
 - (01-11) Hooks FOUNDER nuevos: MÍNIMO 2 golpes en 0-3 s (texto cuadro 0 + zoom/insert/sonido; 01-11, pisa «mínimo 1») → reglas/FOUNDER-GRABACION-REAL.md § Arranque
 - (01-11) Hooks FOUNDER: el PITIDO se MUESTRA en algún momento (sonido+b-roll lo mejor · oreja · ondas rojas · oído en corte); 3D anatómico confuso → con sonido (01-11) → reglas/FOUNDER-GRABACION-REAL.md § PITIDO
 - (01-11) Insert del oído sobre a-roll → CON tono de tinnitus ≥ 1,2 s (01-11, pisa «SIN tono» 24-10) → reglas/TRANSICIONES-RITMO-SONIDO.md § Sonido sobre el b-roll
+- (01-11) HOOK: sin 3D anatómico de detalle (músculo/tensor → al CUERPO); pitido = oreja · ondas rojas · oído en corte · sonido+b-roll (01-11) → reglas/FOUNDER-GRABACION-REAL.md § PITIDO
