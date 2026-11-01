@@ -2,7 +2,13 @@
 
 > `python scripts/sistema/recetas.py --escribir` lo regenera. Antes de leer el CÓDIGO de un script para saber sus flags, buscar acá (`grep -A6 '### nombre.py' scripts/_RECETAS.md`). Ruta `SK/` = `~/.claude/skills/`. Intérprete: `"/c/Program Files/Python312/python.exe"` salvo **.venv-voz** (`.venv-voz/Scripts/python.exe`); siempre con `PYTHONUTF8=1`. [ruta] = lo corre `editar.py` o `cierre_pieza.py` (no hace falta llamarlo a mano). «⚠» = fila de IMPREVISTOS.md que lo nombra (síntoma → acción). En flags, `V` = un valor, `V…` = varios; `(…)` = comienzo de su `--help`. Config/timeline/texto de una pieza: `scripts/estado/pieza_info.py <T> <p>`.
 
-**Índice (221):** actividad_proyecto · aire_bloques · aislar_voz · alfa_parpadeo · alinear_modos_a_subs · analizar_musica · anclar_bloques · aplicar_cards_reales · aplicar_zonas_pip · armar_job · aroll_escala · audio_agregado · auditoria_broll · autocorregir · bajar_aroll_titular · boca_cuadros · bordes_broll · bordes_crudo_a_armado · broll_map · broll_reuso_founder · broll_vs_reglas · build · build_av · byn_tramo · cadencia_clip · caja_sobre_aroll · caja_sub_y · calendario_placa · capa_vs_persona · card_comentario · card_comentario_grande · card_redonda · cards_detras · cards_escalonadas · cards_presentes · cartel_auto · cartel_caracteres · cartel_centro_hueco · cartel_chat · cartel_contraste · cartel_hook_una_altura · cartel_lado_aire · checklist_placa · cierre_pieza · coherencia · cola_actualizar · comparar_rvm_matanyone · concurrencia_piezas · congelar_hook · contador_placa · contraste_capa · contraste_zonas · cortes_al_compas · costo_edicion_tanda · costura_degrade · cuadro_intruso · delta_split · desenfoque_tramo · desenfoque_ventanas · detras_visible · diagnostico_rojo · dibujo_campana · dibujo_oido · dif_tramo · dudosos_a_cuadros · edicion_vs_referencia · editar · elegir_musica · energia_ventana · entregar · espacio_libre · estado_reno · estado_tanda · estilo_texto_referencia · estructura_referencia · etapa_pieza · eval_elegir_broll · eventual_barra · extender_caja_cabeza · fin_de_toma · final_sinmusica · flecha_circulo · flecha_dorada · frase_por_plano · fuentes_estilo · fx_default · fx_pass · golden_comparar · hoja_broll · hook_mas_cuerpo · hook_mas_cuerpo_sufijo · hook_pip_founder · huecos_broll · iconos_aplicar · iconos_blancos · iconos_tachados · identificar_musica · inicio_de_toma · insert_cerca · insert_oido · insert_pantalla_completa · insert_recuadro · inserts_detras · intentos_repetidos · interlineado_cartel · karaoke_vs_kbold · lamina_oido · leer_entregable · leer_frames · letterbox · letterbox_sin_cita · leyenda_legal · leyenda_legal_aplicar · liberar_disco · limpiar_comentarios · linea_de_tiempo · linea_tiempo_placa · lista_carteles · mapear_pieza · marco_pip · matte_matanyone · matte_pip · matte_remap · medir_altura_letra · medir_piso · medir_zoom · micro_plano · musica_cambiar · musica_referencias · musica_registro · musica_sin_aroll_ref · mv_cara · ocultar_sub_huerfano · onda_placa · orientacion_toma · overlay_alfa · overlay_ventana · pagina_auditoria_broll · palabras_timeline · parchar_job · parche_fv4_ventana · parche_integridad · parche_ventana · parche_vs_completo · pausa_sfx · pausas_audio · pausas_palabras · pegar_comentario · pegar_hook_solovoz · pelo_aroll · pieza_info · ping_gemini · placa_png · placas_color · planos_a_cuadros · post_fx · prefijo_sufijo · presencia_capas · preset_abajo_mayus · qa_caption_face · qa_clips_generados · qa_contraste_render · qa_cortes · qa_final_video · qa_orden_bloques · qa_subs_guion · quitar_tramo · reaplicar_tras_build · rearmar_hook_founder · rebobinar_overlay · recomponer_verdes · recortar_cabeza · recortar_tramos_vo · remap_compose · remap_cuadros · remap_tiempos · render_ugc · renombrar_comentarios · renombrar_tanda · rotulo_dia · ruido_ventana · sello_garantia · sfx_retoques · slideshow_sin_voz · snap_broll_cortes · sonido_broll · split_aroll · split_founder · sub_un_renglon · sub_vs_cabeza_pip · sub_vs_texto · subs · subs_vs_guion · subs_zona · suggest_broll · taco_calendario · tamano_texto · test_cortes · texto_detras · texto_min_vs_sub · texto_pantalla · texto_vs_cara_final · tiempos_founder · tinnitus_en_clip · tipo_pieza · tipografia_referencia · tomas_founder · tono_planos · tono_seco · tramos_minipausa · transcribir · transcribir_vo · ugc_dinamico · ver_freeze · verdes_tras_build · verificar_render · vistos_pendientes · voz_escondida · voz_fv4_en_base · voz_recortada · zoom_tramos
+**Índice (231):** _ruta · actividad_proyecto · aire_bloques · aislar_voz · alfa_parpadeo · alinear_modos_a_subs · analizar_musica · anclar_bloques · aplicar_cards_reales · aplicar_zonas_pip · armar_job · aroll_escala · audio_agregado · auditoria_broll · autocorregir · bajar_aroll_titular · boca_cuadros · bordes_broll · bordes_crudo_a_armado · broll_map · broll_reuso_founder · broll_vs_reglas · build · build_av · byn_tramo · cache_etapa_verificar · cadencia_clip · caja_sobre_aroll · caja_sub_y · calendario_placa · capa_vs_persona · card_comentario · card_comentario_grande · card_redonda · cards_detras · cards_escalonadas · cards_presentes · cartel_auto · cartel_caracteres · cartel_centro_hueco · cartel_chat · cartel_contraste · cartel_hook_una_altura · cartel_lado_aire · checklist_placa · cierre_pieza · coherencia · cola_actualizar · comparar_rvm_matanyone · concurrencia_piezas · congelar_hook · contador_placa · contraste_capa · contraste_zonas · cortes_al_compas · cortes_aroll · costo_edicion_tanda · costura_degrade · cuadro_intruso · delta_split · desenfoque_tramo · desenfoque_ventanas · detras_visible · diagnostico_rojo · dibujo_campana · dibujo_oido · dif_tramo · dudosos_a_cuadros · edicion_vs_referencia · editar · elegir_musica · energia_ventana · entregar · espacio_libre · estado_reno · estado_tanda · estilo_texto_referencia · estructura_referencia · etapa_pieza · eval_elegir_broll · eventual_barra · eventual_serif_un_renglon · extender_caja_cabeza · fin_de_toma · final_sinmusica · flecha_circulo · flecha_dorada · fonemas · frase_por_plano · fuentes_estilo · fx_default · fx_pass · golden_comparar · gpu_lock · hoja_broll · hook_mas_cuerpo · hook_mas_cuerpo_sufijo · hook_pip_founder · huecos_broll · iconos_aplicar · iconos_blancos · iconos_tachados · identificar_musica · inicio_de_toma · insert_cerca · insert_oido · insert_pantalla_completa · insert_recuadro · inserts_detras · intentos_repetidos · interlineado_cartel · karaoke_vs_kbold · lamina_oido · leer_entregable · leer_frames · letterbox · letterbox_sin_cita · leyenda_legal · leyenda_legal_aplicar · liberar_disco · limpiar_comentarios · linea_de_tiempo · linea_tiempo_placa · lista_carteles · mapear_pieza · marco_pip · matte_matanyone · matte_pip · matte_remap · medir_altura_letra · medir_piso · medir_zoom · micro_plano · musica_cambiar · musica_referencias · musica_registro · musica_sin_aroll_ref · mv_cara · ocultar_sub_huerfano · onda_placa · orientacion_toma · overlay_alfa · overlay_ventana · pagina_auditoria_broll · palabras_timeline · parchar_job · parche_fv4_ventana · parche_integridad · parche_ventana · parche_vs_completo · pausa_sfx · pausas_audio · pausas_palabras · pegar_comentario · pegar_hook_solovoz · pelo_aroll · pieza_info · ping_gemini · placa_png · placas_color · planos_a_cuadros · post_fx · prefijo_sufijo · presencia_capas · preset_abajo_mayus · qa_caption_face · qa_clips_generados · qa_contraste_render · qa_cortes · qa_final_video · qa_orden_bloques · qa_subs_guion · quitar_tramo · reaplicar_tras_build · rearmar_hook_founder · rebobinar_overlay · recomponer_verdes · recortar_cabeza · recortar_tramos_vo · remap_compose · remap_cuadros · remap_tiempos · render_ugc · renombrar_comentarios · renombrar_tanda · rotulo_dia · ruido_ventana · sello_garantia · sfx_retoques · slideshow_sin_voz · snap_broll_cortes · sonido_broll · split_aroll · split_founder · sub_encima_cartel · sub_un_renglon · sub_vs_cabeza_pip · sub_vs_texto · subs · subs_vs_guion · subs_zona · suggest_broll · taco_calendario · tamano_texto · tanda_nombre · test_cortes · texto_detras · texto_min_vs_sub · texto_pantalla · texto_vs_cara_final · tiempos_founder · tinnitus_en_clip · tipo_pieza · tipografia_referencia · tomas_founder · tono_planos · tono_seco · tramos_minipausa · transcribir · transcribir_vo · ugc_dinamico · ver_freeze · verdes_tras_build · verificar_render · vistos_pendientes · voz_escondida · voz_fv4_en_base · voz_intentos · voz_pedacitos · voz_recortada · zoom_tramos
+
+### _ruta.py
+`scripts/verificar/_ruta.py` · [ruta]
+- uso: Resolución de rutas compartida por los verificadores. ⛔ POR QUÉ EXISTE ESTA CARPETA. Durante meses los verificadores se escribieron en el scratchpad …
+- flags: (sin flags detectables)
+- ⚠ (11-10, COORDINADOR) Medición de tiempos en copia `BENCH-R70` con `FINAL_CLAUDE=<scratch>`: fx entrega al scratch pero el cierre da 4 ROJO …
 
 ### actividad_proyecto.py
 `scripts/estado/actividad_proyecto.py` · [ruta]
@@ -146,6 +152,12 @@
 - flags: edit · --tramo T0 T1 · --contraste V
 - ⚠ (24-10, EDITOR H63-V2 ad5, 3 inserts de imágenes + B/N + Roboto ExtraBold) 1) `palabras_estilo` con color NO pinta con `revela`/`revela_sec…
 
+### cache_etapa_verificar.py
+`scripts/verificar/cache_etapa_verificar.py` · [ruta]
+- uso: cache_etapa_verificar.py — VERIFICA qué LEE cada control que la etapa av reusa (`cierre_pieza.CACHE_CONTROLES`) y FIJA el sha1 de su código en `scrip…
+- flags: argv[1..3] posicionales · --guardar --help --luz --solo --trazar --video
+- ⚠ (31-10, COORDINADOR) `cache_etapa_verificar.py` da FALLA en `voz_escondida`/`qa_final_video` («abre SIN DECLARAR …whisper\assets\…», «lista…
+
 ### cadencia_clip.py
 `scripts/verificar/cadencia_clip.py`
 - uso: cadencia_clip.py — ¿a qué velocidad habla el avatar en un clip generado? (fonemas por seg…
@@ -262,7 +274,7 @@
 ### cierre_pieza.py
 `scripts/verificar/cierre_pieza.py` · [ruta] · ⚠ --help salió 2
 - uso: cierre_pieza.py — UN comando, TODOS los controles de cierre de una pieza ya editada. python scripts/verificar/cierre_pieza.py <TANDA> <pieza> python …
-- flags: --ass --base --cambio --cortar-caja --cuts --desde --edit --en --etapa --every --hasta --ignorar --legacy --luz --max --min-sep --modo --musica-offset --nuevo --pisa-pelo --por-franja --salvo --sin-caja --sin-estandar --solo-apertura --solo-duracion --ventana --video --viejo --vo
+- flags: --ass --base --cambio --cortar-caja --cuts --desde --edit --en --etapa --every --hasta --ignorar --legacy --luz --max --min-sep --modo --musica-offset --native --nuevo --pid --pisa-pelo --por-franja --salvo --sin-caja --sin-estandar --solo-apertura --solo-duracion --ventana --video --viejo --vo
 - ⚠ (22-10) Leandro: los carteles iniciales salen chicos o con poco contraste con el fondo → tamaño por `cartel_caracteres` (75 %); contraste c…
 
 ### coherencia.py
@@ -280,7 +292,7 @@
 ### comparar_rvm_matanyone.py
 `scripts/verificar/comparar_rvm_matanyone.py` · **.venv-matanyone/env**
 - uso: comparar_rvm_matanyone.py — mide RVM SOLO contra nuestro recorte (`matte_matanyone.py`) s…
-- flags: crudo · --desde V · --dur V · --out V · --rapido · --motor-objeto {sam,matanyone} · --reusar
+- flags: --desde --dur --motor-objeto --out --rapido --reusar --sin-verde --sistema-viejo
 
 ### concurrencia_piezas.py
 `scripts/analisis/concurrencia_piezas.py`
@@ -316,6 +328,12 @@
 - uso: cortes_al_compas.py — los cortes van SOBRE EL BEAT; pocas veces, a propósito, se juega con él. Leandro, 2026-09-26 (pisa el criterio del 24-09, que c…
 - flags: --ajustar
 - ⚠ (04-10 R69-ad5) AUTORIDAD ANIMADA (doctor Pixar sobre verde, PIP sólo en ALGUNOS tramos) no tiene ruta en `editar.py` → `editar.py … --hast…
+
+### cortes_aroll.py
+`scripts/comun/cortes_aroll.py` · [ruta]
+- uso: cortes_aroll.py — dónde SALTA el a-roll de una pieza (fin de toma / recorte interno) y qué borde de b-roll es válido ahí. Regla (Leandro 07-10, regla…
+- flags: (sin flags detectables)
+- ⚠ (08-10, R4-ANG ad5, corrección de b-roll con S + F) 1) `editar.py --desde build` NO frena cuando `split_aroll --job` falla por solape («pla…
 
 ### costo_edicion_tanda.py
 `scripts/analisis/costo_edicion_tanda.py` · [ruta]
@@ -464,6 +482,12 @@
 - uso: eventual_barra.py — TEXTO EVENTUAL en la barra blanca de ARRIBA del LETTERBOX, como overl…
 - flags: --out V · --texto V · --dur V · --tachar · --fuente V · --pct V · --barra-alto V · --centro-y V · --fps V · --tacha-delay V · --tacha-dur V · --color V · --forzar
 
+### eventual_serif_un_renglon.py
+`scripts/verificar/eventual_serif_un_renglon.py` · [ruta]
+- uso: Gate NO declarable (31-10, Leandro: «texto eventual de un unico renglón NUNCA CON TIPOGRAFÍA B (cursiva)»). Uso: python scripts/verificar/eventual_se…
+- flags: --eventual
+- ⚠ (31-10) (31-10, COORDINADOR) Leandro: eventual de 1 renglón en Instrument Serif cursiva (H61 ad4, H66-R2 ad1, H66-R3 ad5, H69-R2 ad5) → reg…
+
 ### extender_caja_cabeza.py
 `scripts/componer/extender_caja_cabeza.py`
 - uso: extender_caja_cabeza.py — baja el borde de abajo de la caja cabeza+cuello (`edit/_cabeza_…
@@ -493,6 +517,12 @@
 - flags: --out V · --cx V · --base V · --ancho V · --alto V · --dur V · --cola V · --pop V · --rebotes V · --amp V · --decae V · --reposo V · --baja V · --color V · --sin-nube · --fps V · --png V · --sobre V · --t V · --sobre-out V · --tira V · --tira-out V · --tira-t V · --entra V · --sale V · --nota V · -…
 - ⚠ (28-10, HERRAMIENTA H67 cuerpo ad1 V2) overlay con alfa ProRes 4444 sobre piezas bt709: el dorado #C8941E sale 2 niveles corrido (198,147,2…
 
+### fonemas.py
+`fonemas.py` · [ruta]
+- uso: Contador de fonemas rioplatense + QA de RITMO sobre un .md de renovación. QUÉ MIDE EL RANGO, EN REALIDAD (medido en R32-c7, 2026-08-02): el motor **n…
+- flags: texto · --md V · --min V · --max V · --alt · --min-cta V · --max-cta V · --disp V · --rango-duro
+- ⚠ ⛔⛔ Un bloque «de 112-114 fonemas» (MAL CONTADO: tenía DÍGITOS) en un clip de 8 s (`"clip_s": 8`) puede llegar con el AUDIO CORTADO a los 8,…
+
 ### frase_por_plano.py
 `scripts/verificar/frase_por_plano.py`
 - uso: Qué DICE la referencia en cada plano — para mapear sus planos a NUESTRO guión por conteni…
@@ -520,6 +550,12 @@
 - uso: golden_comparar.py A.mp4 B.mp4 — ¿la salida es «la misma calidad»? (auditoría 24-10, N13)…
 - flags: a · b · --ass-a V · --ass-b V · --nivel {T0,T1,T2} · --json · --reencodar-a [CRF]
 
+### gpu_lock.py
+`scripts/comun/gpu_lock.py` · [ruta]
+- uso: gpu_lock.py - un solo trabajo de GPU a la vez entre procesos (RTX 4060 Ti, 8 GB; hubo MemoryError), y UN solo Whisper cargado en toda la máquina (07-…
+- flags: --estado
+- ⚠ (24-10, COORDINADOR) Un test con GPU (`test_voz_escondida`, Whisper) corrido durante el cierre de otra pieza hizo fallar `espacio_libre` (c…
+
 ### hoja_broll.py
 `scripts/verificar/hoja_broll.py`
 - uso: hoja_broll.py — AUDITORÍA MANUAL de los b-roll de una pieza ya entregada: una hoja con un…
@@ -527,8 +563,8 @@
 - ⚠ (18-10, COORDINADOR) CUERPO LOTAPA (H40, va en los 10 completos): «cura no hay» muestra un frasco de vidrio (C01) y «el ruido blanco lo tap…
 
 ### hook_mas_cuerpo.py
-`scripts/componer/hook_mas_cuerpo.py`
-- uso: Hook (final_sinmusica) + CUERPO sin música, con UNA sola pista de música de punta a punta…
+`scripts/componer/hook_mas_cuerpo.py` · [ruta]
+- uso: Hook (final_sinmusica) + CUERPO sin música, con UNA sola pista de música de punta a punta (H21, 10-10). Uso: python scripts/componer/hook_mas_cuerpo.…
 - flags: proyecto · ads · --cuerpo V · --out-dir V · --luz · --sin-luz · --relleno-crudo · --musica-cuerpo V · --ignorar-sinmusica-viejo · --sin-insert · --musica V · --cuerpo-pieza V
 - ⚠ (28-10) (28-10, COORDINADOR H66) Cuerpo `FOUNDER-CUERPO-H66-FR` (en Drive) y hooks R1 ad1/ad3 entregados CON música (resta contra `final_si…
 
@@ -712,7 +748,7 @@
 ### matte_matanyone.py
 `scripts/componer/matte_matanyone.py` · **.venv-matanyone/env**
 - uso: matte_matanyone.py — quitar el fondo de un video dejando la PERSONA y lo que tenga EN LA …
-- flags: video · --mascara V · --solo-persona · --desde V · --max V · --out V · --rgba · --sin-placa · --sin-verde · --sin-rvm · --sin-descontaminar · --sin-gate · --solo-mascara · --rapido · --sistema-viejo · --motor-objeto {sam,matanyone} · --detector {yolo,isnet} · --sam-todos-los-tramos
+- flags: --desde --detector --mascara --max --motor-objeto --out --rapido --rgba --sam-todos-los-tramos --sin-descontaminar --sin-gate --sin-placa --sin-rvm --sin-verde --sistema-viejo --solo-mascara --solo-persona
 - ⚠ Dos corridas de `matte_matanyone` a la vez → `_ArrayMemoryError` (3 MiB) (30-09) → De a UNA por vez — ⭐ desde 06-10 lo hace el MOTOR: `matt…
 
 ### matte_pip.py
@@ -846,7 +882,7 @@
 ### parche_vs_completo.py
 `scripts/verificar/parche_vs_completo.py`
 - uso: parche_vs_completo.py — PRUEBA del parche por ventana contra un render de REFERENCIA con …
-- flags: proy · ad · --parche V · --split-json V · --job-merge V · --edicion-merge V · --cuadros-fx-desde V
+- flags: proy · ad · --parche V · --split-json V · --job-merge V · --edicion-merge V · --cuadros-fx-desde V · --referencia V
 - ⚠ (07-10, PARCHE) `render_ugc.py --desde-s/--hasta-s` como referencia da subtítulos corridos → Para tramos con ASS: `setpts=(N+F0)/(30*TB)` a…
 
 ### pausa_sfx.py
@@ -916,7 +952,7 @@
 ### post_fx.py
 `scripts/componer/post_fx.py` · [ruta]
 - uso: post_fx.py — los pasos que se hacían A MANO después de `fx` (insert_recuadro, insert_oido, tono de tinnitus) pasan a ser una DECLARACIÓN en `_edicion…
-- flags: tanda · pieza · --fase V · --plan · --aplicar · --agregar PASO · --quitar V · --limpiar · --out V · --imagen V · --desde V · --hasta V · --ancho-pct V · --y V · --fade V · --in IN_ · --con-borde · --t0 V · --t1 V · --db V · --set clave=valor
+- flags: tanda · pieza · --fase V · --plan · --aplicar · --agregar PASO · --quitar V · --limpiar · --out V · --imagen V · --desde V · --hasta V · --ancho-pct V · --y V · --fade V · --in IN_ · --con-borde · --t0 V · --t1 V · --db V · --sonido V · --desde-tramo-que-dice PALABRA · --tramo-min V · --ocurrencia V · --set clave=valor
 - ⚠ (28-10, HERRAMIENTA) `cuadro_intruso` ROJO justo antes de un cartel o eventual: 2-3 cuadros sin sub ni texto (H66, cuadros 776-777) → `post…
 
 ### prefijo_sufijo.py
@@ -1107,6 +1143,11 @@
 - flags: argv[1..1] posicionales
 - ⚠ Se eligió un b-roll del banco, se armó el `broll_t1.mp4` concatenado y se RENDERIZÓ el split ANTES de re-leer `_BROLL-USADOS.md` — resultó …
 
+### sub_encima_cartel.py
+`scripts/componer/sub_encima_cartel.py` · [ruta]
+- uso: sub_encima_cartel.py — SUB ENCIMA DEL CARTEL (01-11, Leandro sobre H66-R4 ad2: «el fondo del cartel tapa el sub, poné el sub ADELANTE nada más»). pyt…
+- flags: --dry --forzar
+
 ### sub_un_renglon.py
 `scripts/verificar/sub_un_renglon.py` · [ruta]
 - uso: sub_un_renglon.py — GATE del cierre (11-10, V11b; Leandro: «los subtítulos NO deben tener 2 renglones; en ese caso se organizan UNO A LA VEZ»): ningú…
@@ -1161,6 +1202,12 @@
 - flags: entregable · referencia · --ref-hasta V · --fps V · --piso V · --cache-dir V · --ass V · --sin-estandar · --ignorar V
 - ⚠ (04-10 R68-ad7) rembg en `.venv-voz` muere con `cudnn64_9.dll … error 2` → `capa_vs_persona`/rembg con `"/c/Program Files/Python312/python.…
 
+### tanda_nombre.py
+`scripts/comun/tanda_nombre.py` · [ruta]
+- uso: tanda_nombre.py — UN solo lugar que resuelve el NOMBRE de una renovada (Leandro 16-10). Desde 16-10 las renovadas se nombran por su H<NN> (el número …
+- flags: (sin flags detectables)
+- ⚠ (16-10, HERRAMIENTA) Tras renombrar la carpeta de una tanda con el TIPO (`H29` → `H29-REF`, `FOUNDER-H39` → `FOUNDER-H39-FIN-DE-ANIO`) `est…
+
 ### test_cortes.py
 `scripts/verificar/test_cortes.py` · [ruta]
 - uso: Batería de tests del CORTE — el motor (`build.py`) y el instrumento (`qa_cortes.py`). python scripts/verificar/test_cortes.py # sintéticos: motor + i…
@@ -1199,8 +1246,8 @@
 
 ### tinnitus_en_clip.py
 `scripts/componer/tinnitus_en_clip.py`
-- uso: tinnitus_en_clip.py — pone el TONO de tinnitus (SONIDOS/tinnitus-4000hz.mp3) sobre UN b-r…
-- flags: pieza · entregable · t0 · t1 · --db V · --dry
+- uso: tinnitus_en_clip.py — pone un sonido de TINNITUS (default: el tono de 4 kHz de siempre) s…
+- flags: pieza · entregable · t0 · t1 · --db V · --sonido V · --desde-tramo-que-dice PALABRA · --tramo-min V · --ocurrencia V · --dry
 - ⚠ (24-10) Leandro: «el sonido de tinnitus NO debe durar menos de 1.2segs» (H63-V2: ad2 2,30-3,00 · ad4 1,00-1,72 · ad5 2,36-3,20 = 0,70-0,84 …
 
 ### tipo_pieza.py
@@ -1293,6 +1340,17 @@
 - flags: argv[1..2] posicionales · --motor --out
 - ⚠ Sacar una frase repetida de un take con `removed` (FOUNDER R2-GON ad6, 01-10): queda el sub «insomnio» solo y `ugc_dinamico` dice «no encue…
 
+### voz_intentos.py
+`scripts/comun/voz_intentos.py` · [ruta]
+- uso: voz_intentos.py — NÚCLEO del detector de INTENTOS REPETIDOS sobre la voz (08-10, v2). python scripts/comun/voz_intentos.py <clip|audio> [--guion guio…
+- flags: --guion --t0 --t1
+
+### voz_pedacitos.py
+`scripts/comun/voz_pedacitos.py` · [ruta]
+- uso: voz_pedacitos.py — la voz partida en PEDACITOS (por energía) y cada pedacito transcripto AISLADO. python scripts/comun/voz_pedacitos.py <video|audio>…
+- flags: --guion --sin-prompt --solo-energia --t0 --t1
+- ⚠ (08-10) `CUDA error: out of memory` a mitad de la batería (otra sesión usa la GPU FUERA del candado) → `voz_pedacitos._transcribir` vacía l…
+
 ### voz_recortada.py
 `scripts/verificar/voz_recortada.py` · [ruta]
 - uso: ¿El motor de VO sobre b-roll RECORTÓ VOZ? (sílabas finales o palabras sueltas bajas tomadas por silencio) python scripts/verificar/voz_recortada.py <…
@@ -1336,7 +1394,6 @@
 8. `python scripts/pdf/bloques_pendientes.py guiones/RNN/<…>-avatar-bloques.md ../RNN/_PENDIENTES-<…>.md` · cola `Downloads/RNN/_SIGUIENTE-SESION.md` · `python scripts/analisis/costo_renovacion.py RNN` (⚠ si la R ya se usó para otra cosa —R72: rehooks—, sus filas DESCARGA y EDICION mezclan esa sesión: decirlo al reportar).
 10. (10-10) **Otro largo de clip** para piezas sin generar: `python scripts/guion/reclip.py RNN 1,4,6 --clip 10` → `guiones/RNN-10S/` (guión + spec + b-roll de esas piezas; corta si el guión no es el docx) → `rellenos.py --aplicar` → `armar_bloques.py` → `qa_reno.py guiones/RNN-10S/` → config `analisis/_pdf-rnn-10s-produccion.json` (copia filtrada del de RNN) → `pdf_produccion_desde_bloques.py … RNN` → `frames_clave.py` → `pdf_auditoria.py`. Imagen que queda sin bloque (pizarra con derivadas en cadena): `reclip` la avisa; reasignar a mano en `mapa`.
 11. (10-10) **Google Omni** (un prompt único imagen + video por plano): agentes Sonnet con `guiones/R74-10S/_raw/_BRIEF-OMNI.md` escriben `<carpeta>/_omni/cN.json` (`imagenes_en` + `broll`) → `python scripts/pdf/omni_desde_bloques.py guiones/RNN-10S` (a-roll = imagen en inglés + el bloque de voz TAL CUAL; gate de estilo/cierre; sale `Downloads/MENTRA-RNN-10S-OMNI.pdf` + `-OMNI-COPIAR.md`).
-12. (31-10) **Doc de prompts de Flow de los hooks FOUNDER** (`Downloads/H<NN>-R<n>-PROMPTS-FLOW-HOOKS.md`, molde H67 R3 / H69 R3): `python scripts/pdf/prompts_md_a_pdf.py <md>` (sin flags; `--help` no existe) → `.pdf` al lado, y corre solo `oracion_por_clip.py` (oración + tramo dorado desde `<proyecto>/adN/_tomas.json`; la cita «…» de la tabla, literal). Suelto: `python scripts/pdf/oracion_por_clip.py --proyecto <carpeta> <md>` → «oraciones puestas: N» o «sin encontrar». Medir el PDF: `.venv-voz/Scripts/python.exe` (fitz; sin `-I`) → renglones naranja = morado = 4 × clips.
 9. Corrección de Leandro → `scripts/sistema/asentar_regla.py <json>` (la fila de IMPREVISTOS ≤ 550 car. sumando síntoma + causa + acción; si se pasa NO la escribe y avisa; re-correr es idempotente).
 
 ### Cómo pasar los gates de prompts y copy a la primera (R72, 05-10)
@@ -1344,7 +1401,7 @@
 - **Producto que NO es Mentra** → «pote» (con «frasco» el gate lo toma por el Mentra y pide no describirlo). Texto en la imagen → «TEXTO SIEMPRE EN ESPAÑOL»; rótulo entre «» → «el rótulo dice EXACTAMENTE eso, sin las comillas; nunca escribir riego, tinnitus, curar ni revertir».
 - **Palabras de mecanismo** (oído interno, nervio auditivo, cóclea, capilares, microcirculación) fuera de un rótulo «…» exigen «render 3d»: en un 2D de la referencia, decir «el oído» o ponerlas dentro del rótulo.
 - **Producto en b-roll con persona** → «Close-up …, el frasco llena medio cuadro» (plano medio = rojo). Mentra en cuadro → sin «no text».
-- **Veo abre con la cámara**: «Static camera.» · «Push in.» · «Tracking shot …» · «Handheld POV.» · «Macro static shot.» (NO: «Slow push-in» —ya no funciona en Flow, 29-10—, «Slow camera push-in», «POV, …», «The camera follows…»).
+- **Veo abre con la cámara**: (⛔ NUNCA «Static camera», 31-10 Leandro → persona «Handheld shot.», 3D «Push in.») · «Push in.» · «Tracking shot …» · «Handheld POV.» · «Macro static shot.» (NO: «Slow push-in» —ya no funciona en Flow, 29-10—, «Slow camera push-in», «POV, …», «The camera follows…»).
 - **Dos prompts casi idénticos** (dos POV con el frasco) → diferenciar lugar, encuadre y acción en CADA uno.
 - **qa_tanda**: «mirá esto» = RETENCIÓN-BAIT · «te quiero contar» = FRASE DE ANUNCIO · 5 palabras iguales entre dos piezas = rojo (variar la vía: «abajo de la lengua la piel es finita» / «la piel de abajo de la lengua es muy fina» / «se toma en gotas, debajo de la lengua»).
 - **qa_cruzado** (contra tandas entregadas): ya usadas y chocan → «les llega poca sangre y el nervio» · «pasan directo a la sangre sin» · «entran directo al torrente sin pasar» · «un pitido en los oídos que» · «el tuyo antes de que se» · «la lengua y el cuerpo lo». Reformular de entrada.
@@ -1431,6 +1488,8 @@ Cuándo: la corrección NO cambia lo que se DICE (cambiar un b-roll de un tramo 
 5. Prueba de que los gates atrapan: `--prueba-negativa corrimiento|musica` (rompe a propósito 1 cuadro / 200 ms de música; debe decir «ROJO (correcto)»).
 - La 1.ª vez el entregable (GOP irregular, hasta 250 cuadros entre IDR) se re-exporta UNA vez con GOP de 30 (`DIR/final_gop30.mp4` = base de comparación); desde que `fx_pass` exporta `-g 30` ya no hace falta.
 - Mide: Remotion pesa ~40-60 s fijos aun para 2 s de ventana (vp8). **Capa guardada (08-10, HECHO):** todo render completo de `render_ugc.py` deja `_remotion/capa_guardada.mkv` (FFV1 sin pérdida, ~77 MB/32 s); el parche la usa sola cuando el props actual tiene el mismo sha (típico: corrección de b-roll con `--capas video`) y se salta Remotion (ad4: 40 s vs 56 s con ventana de 9,5 s; salida bit a bit igual). Texto cambiado o piezas renderizadas antes del 08-10 → renderiza como siempre. Para forzar: `--sin-capa-guardada`. Sirve sólo si el último render completo es el del entregable (tras un parche de TEXTO aplicado la guardada ya no coincide y se renderiza).
+- ⭐ (01-11, HERRAMIENTA pend0111, H66 R4 ad2) **Cartel/sub con `"sub_encima_cartel": true` → por VENTANA** (`--capas texto`): el cartel parte de la base SIN subs (recorte sin pérdida) y la ventana re-quema `master.ass` encima (`etapa_sub_encima`, `setpts=(N+F0)/(30*TB)`, mismo filtro y crf que `subs.py`). También: cartel que mide pelo/mentón en modo ABSOLUTO (tpad + recorte, F0 > 0) · cartel sin `--tapar-cabeza` ya no es NO SOPORTADO · apertura whip por pieza (y `--sin-whoosh`) · ventana que arranca a < 6 cuadros con whip → desde 0 · FOUNDER con `--aplicar` rehace `final_sinmusica` y dice el comando del completo (`hook_mas_cuerpo.py`). Si el cartel ocupa todo el hook (6 s), la ventana es el video ENTERO: a3 mide la alineación por vecinos (el cuadro propio le gana a k±1/k±2). Medido en COPIA de ad2: parche 9 s ×2 VERDE, 99,0 dB contra la V2 de la ruta completa (36/33 s + cierre); negativa ROJA. Contra un entregable ya hecho por la ruta completa: `parche_vs_completo.py <proy> adN --parche <DIR> --referencia <V2.mp4>` (ANTES/DESPUÉS en la ventana, bit a bit fuera).
+- ⚠ Prueba de ruta completa sobre una COPIA: exportar `FINAL_CLAUDE=<scratch>` (desde 01-11 `editar.dir_entrega` re-enraíza ahí una «entrega» absoluta del `_edicion.json`; antes escribía el FINAL CLAUDE REAL).
 
 ## HOOK DE PANTALLA NEGRA + RUIDO BLANCO (08-10; R4-ANG ad10 «single»; `scripts/audio/ruido_ventana.py`)
 1. Clip mudo `edit/_negro_ondas.mp4` (1080×1920, 30 fps, ≥ ventana: ffmpeg `aevalsrc` → `showwaves mode=cline` gris `0xC8C8C8` → `pad` negro → `gblur`). 2. En `edit/split.json` un plano `{"t0":0,"t1":<fin del take 1 de timeline.json>,"modo":"full","in":0,"clip":<ruta absoluta>}` ANTES de los cutaways. ⚠ `plan_broll.py --aplicar` REESCRIBE `split.json`: volver a agregar este plano después de cada `--aplicar`. 3. `_edicion.json[adN]["ruido_blanco"] = {"desde":0,"hasta":<mismo t1>,"lufs":-30,"fade_in":0.2,"fade_out":0.05,"musica_in":0.25}`. 4. DESPUÉS de fx (y de cada `--desde subs`): `python scripts/audio/ruido_ventana.py FOUNDER/<proy> adN` (imprime LUFS del ruido, de la mezcla y de la música dentro/fuera). Sin música antes del corte: la resta de música es de la ventana entera con rampa de `musica_in` s al salir.
@@ -1655,14 +1714,8 @@ Pedido de Leandro 30-10: 2 inserts de video A LA VEZ, uno a cada lado de la cabe
 - Verificar con Gemma: a cuadro ENTERO no ve el solape; mandarle el recorte del BORDE interno (IMPREVISTOS 30-10).
 - ⚠ Hasta el parche: `broll_reuso_founder.py` y `huecos_broll` no ven estos clips (FOUNDER → elegir con `broll_reuso_founder.py --libres`/`--donde`) y `zoom_tramos` puede hacer zoom sobre el tramo.
 
-## VIGÍA del cierre + REUSO POR CONTROL en la etapa av (31-10, HERRAMIENTA; rama `gates-velocidad-3110`; copia previa `_backup-motor/2026-10-31-gates-velocidad/`)
-- **Vigía** (`cierre_pieza._ejecutar`): un control cuyo árbol no gasta CPU en `CIERRE_VIGIA_S` (default 300; en la práctica muere a ~330 s) se fotografía, se mata y se re-corre UNA vez; 2.º cuelgue = rc 124. Sólo se lo excusa si SU árbol está esperando un turno (marca `%TEMP%/edicionclaude_esperando/<pid>.<gpu|whisper>` que deja `gpu_lock` mientras espera), ya no porque otra pieza tenga el turno.
-- Ver quién tiene y quién espera: `python scripts/comun/gpu_lock.py --estado` (línea «esperan <pid>.<candado>»).
-- Cada cuelgue queda en `analisis/_tiempos/cierre_colgados.jsonl` con procesos, lo último que imprimió y las PILAS de cada python (`py-spy dump --native`, si está instalado: `pip install --user py-spy`). Antes de re-correr, buscar la firma en IMPREVISTOS.
-- **Reuso** (sólo dentro de una ETAPA de `editar.py`/`etapa_pieza.py`, NUNCA en el cierre completo, que corre todo): los controles de `CACHE_CONTROLES` (freezedetect, cuadro_intruso, micro_plano, costura_degrade, voz_escondida, qa_final_video) reusan su última salida VERDE si la huella de TODO lo que leen es igual (video, archivos y claves de `_edicion.json` declarados, guion, código fijado, ffmpeg). Un rojo nunca se guarda. Se ve como «↺ … se reusa» en la etapa y «(↺ reusado: mismas entradas)» en la tabla. Guardado: `<pieza>/edit/_etapas_controles.json` (se puede borrar).
-- Apagar: `CIERRE_SIN_REUSO=1` (todo fresco) · `WHISPER_SIN_CACHE=1` también apaga el reuso de voz_escondida y qa_final_video.
-- ⛔ Cambiar el código de un control de la lista (o lo que importa) lo saca del reuso hasta re-verificarlo: `python scripts/verificar/cache_etapa_verificar.py <T> <pieza> --guardar [--solo a,b]` (traza lo que lee cada control; FALLA si lee algo no declarado, lista una carpeta, lanza otro proceso o nombra una clave no declarada → ese control queda fuera). Agregar un control = entrada en `CACHE_CONTROLES` + correr el verificador.
-- La etapa `av` ya no se saltea entera (`broll_reuso_founder` lee otras tandas, `huecos_broll` lo que dejan subs/cartel); la `texto` sí (`ETAPA_SALTEABLE`), con la huella ampliada.
-- Tests: `test_cierre_vigia.py` (13) · `test_cierre_reuso.py` (23).
-- **Espera por RAM** (31-10 noche, HERRAMIENTA espera-ram; copia previa `_backup-motor/2026-10-31-espera-ram/`): con commit ≥ `CIERRE_RAM_MAX` (85) la invocación (etapa o cierre) espera UN presupuesto compartido por todos los controles y carriles, `CIERRE_ESPERA_RAM_S` (default 30 s; antes ≤ 300 s POR control, sumado en los carriles GPU). Un control que muere por falta de RAM (MemoryError · Unable to allocate · bad allocation · WinError 1455 paginación) se re-corre UNA vez en serie al final; si vuelve a morir queda su ROJO. Volver a lo viejo: `CIERRE_ESPERA_RAM_POR_CONTROL=1`. Registro `analisis/_tiempos/ram_esperas.jsonl`, campo `modo` (control = viejo · pieza = 1 fila por invocación · reintento); antes/después: `concurrencia_piezas.py --arreglo-ram "AAAA-MM-DD HH:MM"`. Test `test_cierre_espera_ram.py` (18).
-- Arreglo de SÓLO un cartel: `python editar.py <T> <p> --desde cartel --hasta fx` saltea la etapa av, subs y qa_subs enteros (lo más rápido).
+## SUB ENCIMA DEL CARTEL · TINNITUS ELEGIBLE · final_sinmusica (01-11, HERRAMIENTA pend0111; rama `pendientes-0111`)
+- **Sub encima del cartel, por pieza:** `"sub_encima_cartel": true` en `_edicion.json[<adN>]` (o `_default`) → `editar.py` dibuja rótulos + cartel sobre `av_nosubs[_detras].mp4` y cierra el paso `cartel` con `scripts/componer/sub_encima_cartel.py` (quema `master.ass` encima). Subtítulo de Remotion (robles; ugc-dinámico sin `"motor": "ass"`) → NO SOPORTADO, rojo. Corregir después = `parche_ventana … --capas texto` (sección CORRECCIÓN POR VENTANA).
+- **Tinnitus elegible:** `python scripts/componer/post_fx.py <T> <adN> --agregar tinnitus --sonido grillo|4000|<ruta> --desde-tramo-que-dice <PALABRA> [--ocurrencia N] [--tramo-min 1.0]` → `--aplicar`. Registro `scripts/comun/decisiones/sonidos_tinnitus.json` (`sonido_tinnitus.py`: grillo = loop con crossfade). Ventana: tramo de sub donde se dice; < 1,0 s → el anterior; t1 = fin del tramo de la última palabra de la oración (tope +0,25 s); mínimo 1,2 s. Sin `--sonido` = el 4000 de siempre. El editor de retoques (`exportar_editor.py`) lo nombra «Tinnitus grillo» y lo dibuja con su onda real.
+- **FOUNDER `--hasta fx`:** el paso fx corre `final_sinmusica.py --out <entregable>` al final (hay `edit/spine_fv4.wav`); `hook_mas_cuerpo.py` regenera `final_sinmusica` si falta o está viejo (0,3 s) y frena sólo si sigue viejo.
+- Tests: `scripts/verificar/test_sub_encima_cartel.py` (19) · `test_tinnitus_elegible.py` (25) · `test_parche_ventana_0111.py` (11). En un worktree: `test_hook_mas_cuerpo_costura` necesita `MUSIC/` (junction).

@@ -501,3 +501,5 @@
 - (31-10) Prompts: NUNCA «Static camera» (31-10; persona → «Handheld shot.», 3D → «Push in.») → reglas/PROMPTS-E-IMAGENES.md
 - (31-10) Prompts: la IMAGEN = cuadro 0 → estado ANTES de la acción (cerrar → abierto en la imagen) (31-10) → reglas/PROMPTS-E-IMAGENES.md
 - (01-11) 01-11 Leandro: CARTEL sobre persona del B-ROLL de fondo = vale (pelo, espalda, manos); sólo NO tapa la CARA. El que habla: cabeza+cuello intocables → reglas/SUBS-CARTELES-OVERLAYS.md
+- (01-11) (01-11) Sub tapado por el cartel → `"sub_encima_cartel": true` en la pieza · corregir cartel/sub de una ENTREGADA = `parche_ventana.py … --capas texto` (≈10 s), no la ruta completa → reglas/SUBS-CARTELES-OVERLAYS.md
+- (01-11) (01-11) Tinnitus elegible: `post_fx --agregar tinnitus --sonido grillo|4000|<ruta> --desde-tramo-que-dice <palabra>` (tramo < 1 s → el anterior; mín. 1,2 s) → reglas/TRANSICIONES-RITMO-SONIDO.md
