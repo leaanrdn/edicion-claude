@@ -14,6 +14,13 @@ banco («camina…»); vale para todo tipo de video (a-roll, VO, slideshow). Si 
 todo el tiempo) y no es b-roll para las cuentas. Se reconoce por la MARCA que deja el script — sidecar `<mp4>.json` con
 `"origen": "pizarra_placa"` + `bytes`/`sha1` del mp4 (si el mp4 cambió, la marca no vale) —, NUNCA por el nombre. Sólo en
 split: a pantalla completa sigue con tope, y todo OTRO b-roll en split también → `exento_tope(formato, mp4)`.
+
+⛔ INSERTS FUERA DEL TOPE (Leandro 01-11, reglas/BROLL.md § «INSERTS: su tramo + hasta 2 tramos más»): un INSERT = b-roll CHICO
+sobre el a-roll con la persona en cuadro (plano `insert` de split_aroll · recuadro de compose.json que no ocupa el ancho ·
+post_fx `insert_recuadro`/`insert_oido` · `edit/inserts_detras.json`). No tiene tope de 2,2 s ni «nunca cruza un punto»: dura su
+tramo y hasta 2 tramos más (`TRAMOS_INSERT_MAX` = 3 contando el suyo; tramo = `tramos_sentido`, la unidad del editor de
+retoques) y corta en el cambio de objeto/b-roll/formato. El FONDO de un pip/croma (inserts de compose a pantalla completa o
+franja), los planos `split`/`full` y `_broll_extra` (fondo/esquina/cutaway) SIGUEN con tope → `zona_es_recuadro`.
 """
 import hashlib
 import json
@@ -36,6 +43,26 @@ _DESC = None                 # basename → descripción (índice Gemini del ban
 TOPE_ESTIRADO_S = 2.6
 ESTIRADOS_MAX = 1
 EPS_ESTIRADO_S = 0.005
+
+# Inserts (Leandro 01-11): su tramo + hasta 2 más. El planeador propone +1 por default (máximo +2).
+TRAMOS_INSERT_MAX = 3
+TRAMOS_INSERT_MAS_DEFAULT = 1
+
+
+def zona_es_recuadro(z, ancho=1080):
+    """`zona` [x, y, w, h] de un insert de compose.json (como la lee marco_pip.py) → True si es un RECUADRO que no ocupa el ancho
+    (la persona sigue en cuadro = insert). Pantalla completa [0,0,1080,1920] o franja a todo el ancho (split de R64-c6) → False."""
+    try:
+        return float(z[2]) < ancho - 80
+    except (TypeError, ValueError, IndexError):
+        return False
+
+
+def tramos_de_ventana(tramos, words, t0, t1):
+    """índices de los tramos (`tramos_sentido.tramos(...)["tramos"]`) que abarca la ventana [t0, t1]: un tramo cuenta si el
+    PUNTO MEDIO de alguna de sus palabras cae adentro. Ventana sobre silencio puro → []."""
+    return [k for k, t in enumerate(tramos)
+            if any(t0 < (w["s"] + w["e"]) / 2 < t1 for w in words[t["i0"]:t["i1"] + 1])]
 
 
 def evaluar_estirado(clips, ya_usados=0):

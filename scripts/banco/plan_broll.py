@@ -4,7 +4,13 @@ aprobada por Leandro: «el plan de b-roll lo arma el coordinador; el agente sól
     python scripts/banco/plan_broll.py <proy> <pieza> --tramos     # el habla partida en sus BORDES (minipausa/corte/oración)
     python scripts/banco/plan_broll.py <proy> <pieza>              # valida <pieza>/_PLAN-BROLL.json contra TODAS las reglas
     python scripts/banco/plan_broll.py <proy> <pieza> --aplicar    # + escribe edit/split.json, la ficha y _BROLL-USADOS.md
+    python scripts/banco/plan_broll.py <proy> <pieza> --ventana-insert "texto" [--tramos-mas 0|1|2]   # 01-11: ventana de un INSERT
     (<proy> relativo a Downloads, p. ej. FOUNDER/FOUNDER-R4-ANG)
+
+INSERTS (Leandro 01-11, reglas/BROLL.md § «INSERTS: su tramo + hasta 2 tramos más»): un insert (b-roll CHICO con la persona en
+cuadro) NO tiene el tope de 2,2 s ni «nunca cruza un punto». `--ventana-insert` propone su tramo + 1 por default (máximo + 2) sin
+pisar otro b-roll/insert/plano; si el tramo siguiente está ocupado se queda corto y lo dice. Sólo lectura (no toca el plan ni la
+pieza). El gate (`broll_vs_reglas --solo-duracion`) da rojo si un insert abarca > 3 tramos. Los cutaways de este plan siguen con tope.
 
 `_PLAN-BROLL.json` (lo escribe Opus; cada cutaway se ANCLA AL TEXTO, no a segundos: si el build cambia, `--aplicar` de nuevo):
     {"cutaways": [
@@ -517,11 +523,47 @@ def _usados(raiz, tag, filas):
     f.write_text("\n".join(lns + filas) + "\n", encoding="utf-8")
 
 
+def ventana_insert(proy, pieza, texto, mas):
+    """01-11 (Leandro, reglas/BROLL.md § «INSERTS: su tramo + hasta 2 tramos más»): SÓLO LECTURA. Dónde entra y sale un INSERT que
+    nombra `texto`: su tramo + `mas` tramos siguientes libres (default 1, máximo 2), bordes entre palabras, al cuadro. No escribe
+    nada: imprime la ventana y los comandos para declararlo. El «cambio de objeto» no se mide: lo decide el coordinador."""
+    import broll_vs_reglas as BR
+    try:
+        ts = BR.tramos_pieza(proy, pieza)
+    except LT.NoAplica as ex:
+        print(f"!! {proy}/{pieza}: {ex} → la ventana de un insert se mide sobre el ARMADO (`editar.py {proy} {pieza}` hasta build)")
+        sys.exit(1)
+    W = ts["words"]
+    r = _buscar(W, texto, 0)
+    if not r:
+        print(f"!! «{texto}» no aparece tal cual en el habla de {proy}/{pieza} (`--tramos` muestra el texto partido)")
+        sys.exit(1)
+    v = BR.ventana_insert(proy, pieza, r[0], r[1], mas=mas, ts=ts)
+    o = LT._off(LT._tl(proy, pieza))
+    print(f"{proy}/{pieza} · insert que nombra «{texto}» (palabras {r[0]}-{r[1]})")
+    print(f"  ventana {v['t0']:.3f}-{v['t1']:.3f} ({v['t1'] - v['t0']:.2f} s, tiempo del entregable) · su tramo + "
+          f"{v['mas_dado']} (pedido + {v['mas_pedido']}, máximo + {TB.TRAMOS_INSERT_MAX - 1}) · fuera del tope {TB.TOPE_BROLL_S} s")
+    for k, t in zip(range(v["k0"], v["k1"] + 1), v["tramos"]):
+        print(f"    tramo {k}: «{t}»")
+    for x in v["avisos"]:
+        print(f"  ⚠ {x}")
+    print("  cambio de objeto: NO se mide (lo decide el coordinador); si el objeto cambia antes, cortar ahí, entre palabras")
+    print(f"  recuadro sobre el entregable: python scripts/componer/post_fx.py {proy} {pieza} --agregar insert_recuadro "
+          f"--imagen <ruta> --desde {v['t0']:.3f} --hasta {v['t1']:.3f}")
+    print(f"  detrás de la cabeza (tiempo del a-roll): python scripts/componer/inserts_detras.py {proy}/{pieza}/edit --sugerir "
+          f"--t0 {v['t0'] - o:.3f} --t1 {v['t1'] - o:.3f} --fuentes <clip> --escribir")
+    print(f"VENTANA_INSERT t0={v['t0']:.3f} t1={v['t1']:.3f} tramos={v['k1'] - v['k0'] + 1}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("proy")
     ap.add_argument("pieza")
     ap.add_argument("--tramos", action="store_true")
+    ap.add_argument("--ventana-insert", metavar="TEXTO",
+                    help="01-11: dónde entra/sale un INSERT que nombra TEXTO (su tramo + --tramos-mas libres); sólo lectura")
+    ap.add_argument("--tramos-mas", type=int, default=TB.TRAMOS_INSERT_MAS_DEFAULT, choices=(0, 1, 2),
+                    help=f"tramos siguientes que suma el insert (default {TB.TRAMOS_INSERT_MAS_DEFAULT}, máximo 2)")
     ap.add_argument("--aplicar", action="store_true")
     ap.add_argument("--plan", help="leer el plan de otra ruta (validar en SECO sin tocar la pieza)")
     ap.add_argument("--libres", metavar="CARPETA", help="clips de esa carpeta del banco NO usados (ledger) ni endcard")
@@ -529,6 +571,8 @@ def main():
     proy = TM._tanda(a.proy)
     if a.tramos:
         return tramos(proy, a.pieza)
+    if a.ventana_insert:
+        return ventana_insert(proy, a.pieza, a.ventana_insert, a.tramos_mas)
     if a.libres:
         return libres(proy, a.pieza, a.libres)
     raiz = _dl(proy) / a.pieza

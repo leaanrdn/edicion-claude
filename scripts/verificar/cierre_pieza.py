@@ -1709,7 +1709,8 @@ def _main(argv):
                 print(f"   ~~ rojo aceptado en la entrega (igual): broll_3s ×{n_ac}")
                 resultados.append(R("broll_3s", "ACEPTADO", f"rojo aceptado en la entrega (igual): broll_3s ×{n_ac}"))
             else:
-                resultados.append(R("broll_3s", "ROJO", resumen_de(texto, rc) + "  (NO declarable: ningún b-roll > 3,0 s; agregar un 2.º clip)",
+                resultados.append(R("broll_3s", "ROJO", resumen_de(texto, rc) + "  (NO declarable: ningún b-roll > 2,2 s → agregar un 2.º clip · "
+                                    "01-11: un INSERT no tiene tope pero abarca ≤ 3 tramos → cortarlo en el cambio de objeto)",
                                     [l.strip() for l in texto.splitlines() if "!!" in l][:25] or rojas_de(texto)))
     # props.json = lo QUEMADO (SUSC ad4 07-10 no tenía presets_meta.json y el gate se salteaba)
     if (edir / "job.json").exists() and ((edir / "_remotion" / "props.json").exists()

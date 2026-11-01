@@ -77,7 +77,10 @@ def revisar(proy, ad, aplicar):
                     # 07-10: tope global 3,0 s por b-roll (comun/tope_broll.py): el snap no puede alargar un b-roll por encima
                     n0, n1 = (r["propuesto"], x["t1"]) if k == "t0" else (x["t0"], r["propuesto"])
                     nombre = str(x.get("src") or x.get("clip") or "")
-                    if TB.excede(n1 - n0, nombre) and not TB.excede(x["t1"] - x["t0"], nombre):
+                    # 01-11 (Leandro): un INSERT (plano `insert` de split · recuadro de compose) no tiene tope → el snap lo puede mover
+                    es_insert = not et.startswith("extra") and (
+                        x.get("modo") == "insert" or (not x.get("card") and TB.zona_es_recuadro(x.get("zona"))))
+                    if not es_insert and TB.excede(n1 - n0, nombre) and not TB.excede(x["t1"] - x["t0"], nombre):
                         print(f"   ⚠ {et} {k}: el snap lo alargaría a {n1 - n0:.2f} s > {TB.TOPE_BROLL_S} s → NO se aplica "
                               "(partir en 2 clips o mover el otro borde)")
                         continue
