@@ -1,0 +1,11 @@
+{
+  "fecha": "01-11",
+  "quien": "Leandro",
+  "cita": "(31-10 23:5x) inserts muy poco tiempo… mantenelo 1 o 2 tramos más mientras no cambie el objeto · (01-11 17:1x, a las 2 recomendaciones: cruza el punto hasta 2 tramos · fuera del tope 2,2 s) reco aceptada",
+  "reglas_archivo": "reglas/BROLL.md",
+  "reglas_seccion": "## INSERTS: su tramo + hasta 2 tramos más, cruzan el punto, fuera del tope 2,2 s (01-11)",
+  "reglas_texto": "⛔⛔ (01-11 17:1x, Leandro) Un INSERT (b-roll chico SOBRE el a-roll con la persona en cuadro: recuadro, detrás de la cabeza, pegado al cuello/sub) se mantiene en su tramo y hasta 2 TRAMOS MÁS mientras no cambie el objeto: PUEDE cruzar el punto de la oración. Corta en el cambio de objeto, de b-roll o de formato (nunca a mitad de palabra; borde entre palabras como todo b-roll). Los inserts quedan FUERA del tope 2,2 s. El tope (2,2 s · 2,0 s persona caminando · un estirado a 2,6 s por video) y «nunca cruza un punto» siguen para el b-roll FULL, los planos del SPLIT y el FONDO/esquina de pantalla verde (croma/pip). Siguen valiendo: ningún clip repetido, lo que muestra no se repite, un insert por vez salvo los 2 detrás de la cabeza a la vez (30-10). Hasta que se mergee la rama `inserts-tope` (HERRAMIENTA 01-11), `broll_vs_reglas` todavía mide los inserts con 2,2 s: un insert largo planeado antes del merge da rojo → esperar el merge. (Leandro 31-10 23:5x: «inserts muy poco tiempo… mantenelo 1 o 2 tramos más mientras no cambie el objeto» · 01-11 «reco aceptada»)",
+  "skills": ["edicion-aroll", "ugc-broll-ad"],
+  "skill_texto": "(01-11, Leandro) INSERT (recuadro / detrás de la cabeza / pegado) = su tramo + hasta 2 tramos más mientras no cambie el objeto; cruza el punto; FUERA del tope 2,2 s (el tope y «no cruza punto» quedan para full, split y fondo croma/pip) → reglas/BROLL.md § INSERTS.",
+  "recordatorio": "(01-11) INSERTS (recuadro/detrás/pegado): su tramo + hasta 2 tramos más mientras no cambie el objeto, cruzan el punto, FUERA del tope 2,2 s (sigue para full/split/fondo croma) → reglas/BROLL.md"
+}

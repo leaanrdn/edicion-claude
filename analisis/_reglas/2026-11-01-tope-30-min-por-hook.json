@@ -1,0 +1,11 @@
+{
+  "fecha": "01-11",
+  "quien": "Leandro",
+  "cita": "(17:1x, a «¿máximo 35 min por hook era sólo para la prueba CapCut o es regla?») 30min que sean",
+  "reglas_archivo": "reglas/SISTEMA-Y-PROTOCOLO.md",
+  "reglas_seccion": "## TOPE: 30 min de edición por HOOK (01-11)",
+  "reglas_texto": "⛔ (01-11 17:1x, Leandro) Editar un HOOK lleva como MÁXIMO 30 minutos (tiempo del proceso de edición de esa pieza, medido por proceso como pide § Vara de TIEMPO 28-10; no cuenta la espera de Leandro ni la cola de RAM/GPU). Era «35 min» en la prueba CapCut (31-10) y pasa a regla con 30. La vara de 25 min promedio sigue; 30 es el techo. Un hook que pasa los 30 min → el coordinador mira en ese momento qué lo traba (`scripts/estado/quien_frena.py`, el paso del log) y lo ataca: gate que no converge → PARCIAL y editor nuevo con el estado del disco; cuelgue → `taskkill //T //F` + `--solo cierre` una vez. Al reportar: «adN: 34 min contra 30 → causa medida». Lo que se repite → default de un script. (Leandro 01-11: «30min que sean»)",
+  "skills": ["renovacion"],
+  "skill_texto": "(01-11, Leandro) TOPE 30 min de edición por HOOK (medido por proceso; la vara de 25 min promedio sigue). Se pasa → mirar qué traba y atacarlo; reportar con causa medida → reglas/SISTEMA-Y-PROTOCOLO.md § TOPE: 30 min.",
+  "recordatorio": "(01-11) TOPE 30 min de edición por HOOK (vara 25 min promedio; se pasa → qué traba + causa medida) → reglas/SISTEMA-Y-PROTOCOLO.md"
+}

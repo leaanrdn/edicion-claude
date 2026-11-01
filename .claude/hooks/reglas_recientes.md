@@ -504,3 +504,6 @@
 - (01-11) (01-11) Sub tapado por el cartel → `"sub_encima_cartel": true` en la pieza · corregir cartel/sub de una ENTREGADA = `parche_ventana.py … --capas texto` (≈10 s), no la ruta completa → reglas/SUBS-CARTELES-OVERLAYS.md
 - (01-11) (01-11) Tinnitus elegible: `post_fx --agregar tinnitus --sonido grillo|4000|<ruta> --desde-tramo-que-dice <palabra>` (tramo < 1 s → el anterior; mín. 1,2 s) → reglas/TRANSICIONES-RITMO-SONIDO.md
 - (01-11) ORDEN de capas: primero CARTEL, después SUB (sub ENCIMA del cartel = DEFAULT del motor, no se declara; `false` = orden viejo; entregadas y Remotion conservan el viejo con aviso) → reglas/SUBS-CARTELES-OVERLAYS.md
+- (01-11) (01-11) Entregado hace MÁS de 5 h = CERRADO: ni se arregla ni se pregunta, aunque un gate nuevo le encuentre algo (sólo si Leandro nombra el video); < 5 h → se arregla sin pedir OK → reglas/SISTEMA-Y-PROTOCOLO.md
+- (01-11) (01-11) TOPE 30 min de edición por HOOK (vara 25 min promedio; se pasa → qué traba + causa medida) → reglas/SISTEMA-Y-PROTOCOLO.md
+- (01-11) (01-11) INSERTS (recuadro/detrás/pegado): su tramo + hasta 2 tramos más mientras no cambie el objeto, cruzan el punto, FUERA del tope 2,2 s (sigue para full/split/fondo croma) → reglas/BROLL.md

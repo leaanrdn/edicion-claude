@@ -1,0 +1,11 @@
+{
+  "fecha": "01-11",
+  "quien": "Leandro",
+  "cita": "(16:4x) LO QUE YA SE ENTREGÓ PASADAS 12 horas, no se pregunta de volver a hacer, queda cerrado (a menos que un día me pinta corregir un video en específico, pero por lo general NO) · (17:1x) 5h",
+  "reglas_archivo": "reglas/SISTEMA-Y-PROTOCOLO.md",
+  "reglas_seccion": "## Entregado hace MÁS de 5 h = CERRADO: ni se arregla ni se pregunta (01-11)",
+  "reglas_texto": "⛔⛔ (01-11 17:1x, Leandro) Lo ENTREGADO hace MÁS DE 5 HORAS queda CERRADO: no se le pregunta a Leandro si se rehace ni se arregla solo, aunque un gate nuevo o un barrido le encuentre un error (va a IMPREVISTOS como dato, nada más). Sólo se vuelve a tocar si Leandro nombra ESE video. Entregado hace MENOS de 5 h → sigue § «Error encontrado en algo ya entregado» (11-10): se arregla sin pedir OK y el corte nunca cae sobre una palabra. PISA en parte el 11-10: el barrido de un gate nuevo sobre lo entregado se limita a lo de menos de 5 h. Hora de entrega = la del entregable en `FINAL CLAUDE/` (o la anotada en la cola). Vale también para docs/PDF de prompts ya pasados a Leandro: sin clips generados y < 5 h → se corrigen; si no, quedan. Caso: H67 R2 ad5 (2 analogías, entregada 29-10) → cerrada tal cual. (Leandro 01-11: «lo que ya se entregó pasadas 12 horas no se pregunta de volver a hacer, queda cerrado» · 17:1x «5h»)",
+  "skills": ["renovacion"],
+  "skill_texto": "(01-11, Leandro) Entregado hace MÁS de 5 h = CERRADO: ni se arregla ni se pregunta (sólo si Leandro nombra ese video). Menos de 5 h → se arregla sin pedir OK (11-10) → reglas/SISTEMA-Y-PROTOCOLO.md § Entregado hace MÁS de 5 h.",
+  "recordatorio": "(01-11) Entregado hace MÁS de 5 h = CERRADO: ni se arregla ni se pregunta, aunque un gate nuevo le encuentre algo (sólo si Leandro nombra el video); < 5 h → se arregla sin pedir OK → reglas/SISTEMA-Y-PROTOCOLO.md"
+}

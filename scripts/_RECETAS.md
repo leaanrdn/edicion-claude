@@ -80,6 +80,7 @@
 `scripts/verificar/audio_agregado.py`
 - uso: audio_agregado.py — ¿el entregable lleva audio que NO es la voz ni lo declarado (un tono,…
 - flags: --db-residuo --umbral-tono
+- ⚠ (01-11, HERRAMIENTA pend0111, de HERRAMIENTA sonido) `audio_agregado` ROJO con el tinnitus DECLARADO (grillo) → ✅ en main (5c4c36e)
 
 ### auditoria_broll.py
 `scripts/verificar/auditoria_broll.py`
@@ -292,7 +293,7 @@
 ### comparar_rvm_matanyone.py
 `scripts/verificar/comparar_rvm_matanyone.py` · **.venv-matanyone/env**
 - uso: comparar_rvm_matanyone.py — mide RVM SOLO contra nuestro recorte (`matte_matanyone.py`) s…
-- flags: --desde --dur --motor-objeto --out --rapido --reusar --sin-verde --sistema-viejo
+- flags: crudo · --desde V · --dur V · --out V · --rapido · --motor-objeto {sam,matanyone} · --reusar
 
 ### concurrencia_piezas.py
 `scripts/analisis/concurrencia_piezas.py`
@@ -453,6 +454,7 @@
 `scripts/watcher/estado_tanda.py` · [ruta]
 - uso: Estado de edición GENÉRICO por tanda de reuso. Reemplaza estado_r61.py (que era R61-only). uso: python estado_tanda.py R61 (o R62, R63…) -> regenera …
 - flags: (sin flags detectables)
+- ⚠ (01-11, HERRAMIENTA pend0111) Al final de cada `editar.py` de FOUNDER: «!! no existe Downloads/<T>» y `_ESTADO.md` no se escribía → ✅ rama …
 
 ### estilo_texto_referencia.py
 `scripts/verificar/estilo_texto_referencia.py` · **.venv-voz**
@@ -748,7 +750,7 @@
 ### matte_matanyone.py
 `scripts/componer/matte_matanyone.py` · **.venv-matanyone/env**
 - uso: matte_matanyone.py — quitar el fondo de un video dejando la PERSONA y lo que tenga EN LA …
-- flags: --desde --detector --mascara --max --motor-objeto --out --rapido --rgba --sam-todos-los-tramos --sin-descontaminar --sin-gate --sin-placa --sin-rvm --sin-verde --sistema-viejo --solo-mascara --solo-persona
+- flags: video · --mascara V · --solo-persona · --desde V · --max V · --out V · --rgba · --sin-placa · --sin-verde · --sin-rvm · --sin-descontaminar · --sin-gate · --solo-mascara · --rapido · --sistema-viejo · --motor-objeto {sam,matanyone} · --detector {yolo,isnet} · --sam-todos-los-tramos
 - ⚠ Dos corridas de `matte_matanyone` a la vez → `_ArrayMemoryError` (3 MiB) (30-09) → De a UNA por vez — ⭐ desde 06-10 lo hace el MOTOR: `matt…
 
 ### matte_pip.py
@@ -1147,6 +1149,7 @@
 `scripts/componer/sub_encima_cartel.py` · [ruta]
 - uso: sub_encima_cartel.py — ORDEN DE CAPAS: primero el CARTEL, después el SUB (01-11 15:1x, Leandro: «primero cartel, luego subs»; nació el 01-11 sobre H6…
 - flags: --dry --forzar
+- ⚠ (01-11, EDITOR H66-R4 ad2) Leandro: «el fondo del cartel tapa el sub, poné el sub adelante» → ✅
 
 ### sub_un_renglon.py
 `scripts/verificar/sub_un_renglon.py` · [ruta]
@@ -1402,6 +1405,7 @@
 - **Palabras de mecanismo** (oído interno, nervio auditivo, cóclea, capilares, microcirculación) fuera de un rótulo «…» exigen «render 3d»: en un 2D de la referencia, decir «el oído» o ponerlas dentro del rótulo.
 - **Producto en b-roll con persona** → «Close-up …, el frasco llena medio cuadro» (plano medio = rojo). Mentra en cuadro → sin «no text».
 - **Veo abre con la cámara**: (⛔ NUNCA «Static camera», 31-10 Leandro → persona «Handheld shot.», 3D «Push in.») · «Push in.» · «Tracking shot …» · «Handheld POV.» · «Macro static shot.» (NO: «Slow push-in» —ya no funciona en Flow, 29-10—, «Slow camera push-in», «POV, …», «The camera follows…»).
+- **GATE DE PROMPTS DE FLOW (01-11)**: `python scripts/verificar/gate_prompts_flow.py <doc.md> [--sin-amarillos] [--json] [--debug]` (0 tokens; rc 1 = rojo). Lo corre SOLO `prompts_md_a_pdf.py` antes de renderizar: con rojo NO hay PDF. Frena: «Static camera» / «slow … push-in» · imagen ≠ CUADRO 0 (el Veo cambia un estado —cierra, apaga, se pone, se sienta, llena, se estira…— y la Nanobanana ya HACE la acción o dice el FINAL; escribir el ANTES: «el baúl bien abierto, la mano en la tapa», «la luz todavía prendida», «con los anteojos en la mano, todavía sin ponérselos») · analogía (campana, reloj, bosque, nieve, panal, canilla, tablero, ciudad, cable…) que la oración del hook no nombra. Falso positivo → en la sección del clip `CUADRO 0 DECLARADO: <motivo>` / `EXCEPCIÓN DECLARADA: <motivo>` (la cámara no se declara). AMARILLO (DUDOSO, apertura fuera de lista) no frena: leerlo. Escenografía literal (luz de vela, frente al mar, un sobre) no es analogía; la metáfora sí («la vela que se apaga»). Test: `scripts/verificar/test_gate_prompts_flow.py`.
 - **Dos prompts casi idénticos** (dos POV con el frasco) → diferenciar lugar, encuadre y acción en CADA uno.
 - **qa_tanda**: «mirá esto» = RETENCIÓN-BAIT · «te quiero contar» = FRASE DE ANUNCIO · 5 palabras iguales entre dos piezas = rojo (variar la vía: «abajo de la lengua la piel es finita» / «la piel de abajo de la lengua es muy fina» / «se toma en gotas, debajo de la lengua»).
 - **qa_cruzado** (contra tandas entregadas): ya usadas y chocan → «les llega poca sangre y el nervio» · «pasan directo a la sangre sin» · «entran directo al torrente sin pasar» · «un pitido en los oídos que» · «el tuyo antes de que se» · «la lengua y el cuerpo lo». Reformular de entrada.
