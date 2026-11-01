@@ -1,18 +1,44 @@
-"""md (con imágenes relativas) → HTML → PDF con Edge headless. Uso: md_pdf.py <archivo.md>"""
+"""md (con imágenes relativas) → HTML → PDF con Edge headless. Uso: prompts_md_a_pdf.py <archivo.md>
+
+ANTES de renderizar corre `scripts/verificar/gate_prompts_flow.py` (01-11: cámara «Static camera»/«Slow push-in» ·
+imagen = CUADRO 0 · analogías): con un ROJO sale rc 1 y NO hay PDF (los amarillos se listan y el PDF sale igual).
+"""
+import argparse
 import subprocess
 import sys
 from pathlib import Path
 
-import markdown
-
-md = Path(sys.argv[1]).resolve()
+sys.stdout.reconfigure(encoding="utf-8")
+_ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+_ap.add_argument("md", help="el .md de prompts (gemelo del PDF)")
+md = Path(_ap.parse_args().md).resolve()   # 01-11: «--help» ya no se toma como ruta (IMPREVISTOS 2788)
 # Leandro 30-10: cada clip con la oración del hook donde va, el tramo en dorado (reescribe el .md gemelo)
 if "PROMPTS-FLOW" in md.name.upper():
     sys.path.insert(0, str(Path(__file__).parent))
     from oracion_por_clip import aplicar  # noqa: E402
     _n, _faltan = aplicar(md)
-    sys.stdout.reconfigure(encoding="utf-8")
     print(f"oraciones: {_n} clips" + "".join(f"\n  ⚠ {f}" for f in _faltan))
+
+# 01-11 (HERRAMIENTA gate-prompts): gate determinista ANTES de renderizar; después de `aplicar` (usa la oración)
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "verificar"))
+try:
+    from gate_prompts_flow import revisar, formatear, ROJO  # noqa: E402
+    _hall, _nclips = revisar(md)
+except Exception as _e:  # noqa: BLE001 — un gate que no corre NO deja pasar el PDF en silencio
+    print(f"⛔ gate_prompts_flow no pudo leer {md.name}: {_e} → sin PDF (correr el gate a mano para ver el detalle)")
+    sys.exit(2)
+_rojos = [h for h in _hall if h["nivel"] == ROJO]
+if _hall:
+    print(f"gate_prompts_flow: {_nclips} clips · rojos {len(_rojos)} · amarillos {len(_hall) - len(_rojos)}")
+    for _h in _hall:
+        print("  " + formatear(_h))
+if _rojos:
+    print("⛔ ROJO en el gate de prompts → NO se renderiza el PDF. Corregir el .md (o declarar en la sección del clip "
+          "«EXCEPCIÓN DECLARADA: <motivo>» para analogía / «CUADRO 0 DECLARADO: <motivo>» para cuadro 0) y volver a correr.")
+    sys.exit(1)
+
+import markdown  # noqa: E402 — después del gate: un rojo frena aunque falte el módulo
+
 html =markdown.markdown(md.read_text(encoding="utf-8"), extensions=["tables", "fenced_code"])
 # cada prompt = UN párrafo (no <pre>): así el triple clic en el visor de PDF lo selecciona ENTERO
 import re  # noqa: E402
