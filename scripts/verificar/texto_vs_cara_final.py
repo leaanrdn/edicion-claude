@@ -392,17 +392,51 @@ def es_del_sub(linea, texto, palabras):
     return all(len(x) <= 3 and x not in palabras and not any(c.isdigit() for c in x) for x in resto)
 
 
+def sub_encima_de(e):
+    """¿la pieza declara `"sub_encima_cartel": true` (pieza o `_default`)? Ver scripts/componer/sub_encima_cartel.py."""
+    import json
+    try:
+        todo = json.loads((e.parent.parent / "_edicion.json").read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return False
+    pz = todo.get(e.parent.name, {}) or {}
+    v = pz.get("sub_encima_cartel", (todo.get("_default", {}) or {}).get("sub_encima_cartel"))
+    return v is True
+
+
 def ventanas_cartel(e):
-    """[(desde, hasta, y)] de los carteles del hook de la pieza (`<proy>/_edicion.json` → `<adN>` → `cartel_opts` o
-    `cartel` en lista con `opts`). y = `--y` (tope del cartel en 1920) o None."""
+    """[(desde, hasta, y, tol, flex, sc)] de los carteles del hook de la pieza (`<proy>/_edicion.json` → `<adN>` →
+    `cartel_opts` o `cartel` en lista con `opts`). y = `--y` (tope del cartel en 1920) o None.
+    01-11 (H66 R4 ad2, `--lado abajo` sin `--y`, sub ENCIMA del cartel): `sc` = el rectángulo y los renglones del cartel
+    según el sidecar que escribió `texto_pantalla.py` (`edit/final_txt.json`; en lista, `final_txt_<i+1>.json` y el
+    último `final_txt.json`), o None. Se usa cuando (1) no hay `--y` y el cartel está por DEBAJO de y=480 — ahí la regla
+    vieja «arranca en los 480 px de arriba» no lo encontraba y sus renglones caían como «subtítulo»/«texto» (falso TEXTO
+    SOBRE TEXTO entre los dos renglones del propio cartel) — o (2) la pieza lleva `sub_encima_cartel` (el sub se ve
+    sobre la caja: «arranca cerca de `--y`» tomaba el SUB como 1.er renglón del cartel). Sin eso: igual que antes."""
     import json
     out = []
     try:
         ed = json.loads((e.parent.parent / "_edicion.json").read_text(encoding="utf-8")).get(e.parent.name, {})
     except Exception:  # noqa: BLE001
         return out
+    encima = sub_encima_de(e)
 
-    def uno(o, hay=True):
+    def leer_sidecar(nombre, d, h):
+        try:
+            sc = json.loads((e / nombre).read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            return None
+        ys, alto = sc.get("y"), sc.get("alto")
+        if not isinstance(ys, (int, float)) or not isinstance(alto, (int, float)):
+            return None
+        # sidecar viejo de OTRO cartel: si trae ventana y no coincide con la de las opts, no se usa
+        for k, v in (("desde", d), ("hasta", h)):
+            if isinstance(sc.get(k), (int, float)) and v is not None and abs(sc[k] - v) > 0.05:
+                return None
+        ren = [r for r in (sc.get("renglones_texto") or str(sc.get("texto") or "").split("\n")) if norm(str(r))]
+        return {"y0": float(ys), "y1": float(ys) + float(alto), "renglones": [str(r) for r in ren]} if ren else None
+
+    def uno(o, nombre_sc):
         o = str(o or "")
         d = re.search(r"--desde\s+([\d.]+)", o)
         h = re.search(r"--hasta\s+([\d.]+)", o)
@@ -410,26 +444,49 @@ def ventanas_cartel(e):
         # (15-10, renglones V1) estilo `renglon`: entra/sale CUADRO-EXACTO (tolerancia 0,05 s, no ±0,3) y sus dos renglones
         # (letra 0,6×) son UNA capa «cartel» aunque la altura de línea no sea 0,7-1,4× (4.º elemento = tol, 5.º = flexible)
         rg = "--estilo renglon" in o
-        out.append((float(d.group(1)) if d else 0.0, float(h.group(1)) if h else 3.0, int(y.group(1)) if y else None,
-                    0.05 if rg else 0.3, rg))
+        yv = int(y.group(1)) if y else None
+        sc = None
+        if encima:   # 01-11: SÓLO con `sub_encima_cartel` (el resto de las piezas, sin cambios; caso (1) = pendiente)
+            sc = leer_sidecar(nombre_sc, float(d.group(1)) if d else None, float(h.group(1)) if h else None)
+        out.append((float(d.group(1)) if d else 0.0, float(h.group(1)) if h else 3.0, yv,
+                    0.05 if rg else 0.3, rg, sc))
     cv = ed.get("cartel")
     if isinstance(cv, list):
-        for it in cv:
+        for i, it in enumerate(cv):
             if isinstance(it, dict):
-                uno(it.get("opts"))
+                uno(it.get("opts"), "final_txt.json" if i == len(cv) - 1 else f"final_txt_{i + 1}.json")
     elif cv:
-        uno(ed.get("cartel_opts"))
+        uno(ed.get("cartel_opts"), "final_txt.json")
     return out
 
 
 def sacar_cartel(lineas, t, vent):
     """(cartel|None, resto). Dentro de la ventana de un cartel (±0,3 s de fundido), las líneas de OCR que arrancan cerca
     de su `--y` y las encadenadas debajo (hueco ≤ 70 px, mismo centro ±200 px) son UNA capa «cartel» — nunca el
-    «subtítulo» aunque su texto coincida con lo que dice la voz (MADRE ad4 0,6-1,8: 3.er renglón = «de la madre»)."""
-    for d, h, y, tol, flex in vent:
+    «subtítulo» aunque su texto coincida con lo que dice la voz (MADRE ad4 0,6-1,8: 3.er renglón = «de la madre»).
+    01-11: con el sidecar del cartel (`sc`, ver `ventanas_cartel`), sus renglones son las líneas cuyo centro cae DENTRO
+    del rectángulo del cartel y cuyo texto se parece (≥ 0,6) a uno de sus renglones (o a todos juntos); lo demás que
+    caiga ahí (el sub ENCIMA de la caja) sigue siendo otra capa. Si el OCR no lee ninguno, regla vieja."""
+    for d, h, y, tol, flex, sc in vent:
         if not (d - tol <= t <= h + tol):
             continue
         ls = sorted(lineas, key=lambda l: l["y0"])
+        if sc is not None:
+            refs = [norm(r) for r in sc["renglones"]] + ["".join(norm(r) for r in sc["renglones"])]
+
+            def _parece(tx):
+                # parecido Y largo comparable: el sub «los» NO es el renglón «A LOS 60» (ratio 0,67 pero 3 de 6 letras)
+                a_ = norm(tx)
+                return any(len(a_) >= 0.6 * len(r) and SequenceMatcher(None, a_, r, autojunk=False).ratio() >= 0.6
+                           for r in refs)
+            cad = [l for l in ls if sc["y0"] - 10 <= (l["y0"] + l["y1"]) / 2 * 1920 <= sc["y1"] + 10
+                   and _parece(l["txt"])][:5]
+            if cad:
+                caja = (min(l["x0"] for l in cad) * 1080, min(l["y0"] for l in cad) * 1920,
+                        max(l["x1"] for l in cad) * 1080, max(l["y1"] for l in cad) * 1920)
+                return ("cartel", " ".join(l["txt"] for l in cad), caja), [l for l in lineas if l not in cad]
+            if y is None:
+                y = int(sc["y0"])    # el OCR no leyó sus renglones: la regla vieja, anclada al tope real del cartel
         ini = [l for l in ls if ((y - 50 <= l["y0"] * 1920 <= y + 140) if y is not None else l["y0"] * 1920 <= 480)]
         if not ini:
             continue
@@ -640,6 +697,7 @@ def main():
     muestras, heads_cache, con_texto = 0, [], 0
     cara_min_px = a.cara_min * 1080
     vent_cartel = ventanas_cartel(e) if (e and e.exists()) else []
+    sub_encima = sub_encima_de(e) if (e and e.exists()) else False
     palabras_guion = {sin_acentos(w) for x in ass for w in x[2].split()}
     # 08-10 (R4-ANG ad7 «single», 11,0-11,4 s: sub «apagás», OCR del propio sub «sebede»): con el subtítulo de UNA
     # palabra (≥ 90 % de los eventos del ASS con ≤ 2 palabras) la pieza no lleva carteles ni presets, así que una línea
@@ -988,7 +1046,7 @@ def main():
         # (a) texto sobre cara — (24-10) NO aplica dentro de un desenfoque: la cara no se lee (abajo se imprime «NO APLICA»)
         for et, tx, bx in ([] if _en_desenf(vent_desenf, t) else cp):
             # 13-10 (Leandro): el CARTEL/titular puede pisar el PELO; ojos/cejas/boca (caja YuNet «cara») y cuello no
-            es_cart = et == "cartel" or (et == "texto" and any(d_ - tol_ <= t <= h_ + tol_ for d_, h_, _y, tol_, _f in vent_cartel))
+            es_cart = et == "cartel" or (et == "texto" and any(d_ - tol_ <= t <= h_ + tol_ for d_, h_, _y, tol_, _f, _sc in vent_cartel))
             for nom, hb, mg in cajas_cara:
                 if es_cart and nom == "cabeza":
                     continue
@@ -1008,7 +1066,16 @@ def main():
                 if modo == "full" and "(ASS)" in e1 + e2:
                     continue          # full sin subtítulo leído: la caja ASS es una ESTIMACIÓN, no se marca contra ella
                 hol = holgura(x1, x2)
-                if hol < a.margen_texto:
+                lim = a.margen_texto
+                if sub_encima and {e1, e2} == {"subtítulo(ASS)", "cartel"}:
+                    continue          # 01-11: con el sub ENCIMA, el cartel no puede taparlo; sin OCR del sub la caja ASS es estimación
+                if sub_encima and {e1, e2} == {"subtítulo", "cartel"}:
+                    # 01-11 (`sub_encima_cartel`): el sub va A PROPÓSITO sobre la CAJA del cartel; choque = que su tinta
+                    # toque las LETRAS. La caja de OCR rodea la tinta con ≈ 12 % de su alto por lado (H66 R4 ad2: sub
+                    # «que» OCR y1254-1360 / tinta ≤ 1352; «PITIDO» OCR y1352 / tinta 1362), así que el límite es
+                    # −(colchón de las dos cajas), no +margen_texto.
+                    lim = -0.12 * ((x1[3] - x1[1]) + (x2[3] - x2[1]))
+                if hol < lim:
                     rojos.setdefault("TEXTO SOBRE TEXTO", []).append(
                         (t, f"[{modo}] caja1 {e1} «{t1[:30]}» x{x1[0]:.0f}-{x1[2]:.0f} y{x1[1]:.0f}-{x1[3]:.0f}  "
                             f"caja2 {e2} «{t2[:30]}» x{x2[0]:.0f}-{x2[2]:.0f} y{x2[1]:.0f}-{x2[3]:.0f} (holgura {hol:.0f}px)"))

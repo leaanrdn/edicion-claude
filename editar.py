@@ -78,6 +78,12 @@ el paso `subs` corre antes su `--verificar` y para en rojo si los presets no cub
 última palabra → sólo mide) y deja `<pieza>/edit/_AUTOCORRECCION.md`; lo que pide criterio queda en rojo. `--sin-autocorregir`
 o `EDITAR_SIN_AUTOCORREGIR=1` lo apagan (así lo llama el propio autocorregir, sin recursión).
 
+⭐ 01-11: `"sub_encima_cartel": true` (pieza o `_default`; APAGADO por default) → el SUB va DELANTE de la caja/texto del cartel
+(Leandro, H66-R4 ad2: «el fondo del cartel tapa el sub, poné el sub ADELANTE»). En el paso `cartel` la cadena de rótulos +
+carteles parte de la base SIN subtítulos (`av_nosubs[_detras].mp4`) y cierra con `scripts/componer/sub_encima_cartel.py`
+(quema master.ass encima de final_txt.mp4, mismo filtro/codificador que subs.py, una sola vez). `final.mp4` no cambia.
+Subtítulo de Remotion → el paso queda en rojo (NO SOPORTADO). Lo respetan `--desde subs|cartel`, fx, parche_ventana y el completo.
+
 Si la tanda ya trae `_mapa.json` (folder -> [pieza, avatar, avatar2, karaoke]) se usa
 para el nombre del entregable y el color del karaoke, sin duplicar nada.
 """
@@ -707,7 +713,30 @@ def cmds_pieza(paso, tanda, folder, cfg, o, rehacer_job, dry=False):
         cs = list(cs) + [py(EDIC / "scripts" / "componer" / "reaplicar_tras_build.py", str(tanda), folder)]
     if paso == "cartel" and (d / "edit" / "iconos_tachados.json").exists():
         cs = list(cs) + [py(EDIC / "scripts" / "componer" / "iconos_aplicar.py", str(tanda), folder)]
+    # 01-11 (H66-R4 ad2): `"sub_encima_cartel": true` → el sub se quema AL FINAL del paso, encima de cartel + rótulos + íconos
+    # (la cadena partió de la base sin subs: `_cmds_pieza`). Sin cartel/rótulos el paso no deja final_txt: nada que hacer.
+    if paso == "cartel" and sub_encima(cfg, folder):
+        if cs:
+            cs = list(cs) + [py(EDIC / "scripts" / "componer" / "sub_encima_cartel.py", str(tanda), folder)]
+        else:
+            print(f"   – {folder}: `sub_encima_cartel` sin cartel ni rótulos — el sub queda como está en final.mp4")
     return cs
+
+
+def sub_encima(cfg, folder):
+    """01-11: ¿la pieza declara `"sub_encima_cartel": true` (pieza o `_default`)? Sólo `true` explícito."""
+    return cfg.get(folder, "sub_encima_cartel") is True
+
+
+def base_cartel(cfg, folder, edit):
+    """De qué parte la cadena de rótulos + carteles: `final.mp4` (siempre) o, con `sub_encima_cartel`, la base SIN subtítulos que
+    quema subs.py (el sub se re-quema encima al final del paso). Devuelve (Path, motivo_no_soportado | None)."""
+    if not sub_encima(cfg, folder):
+        return edit / "final.mp4", None
+    sys.path.insert(0, str(EDIC / "scripts" / "componer"))
+    import sub_encima_cartel as _SEC
+    mot = _SEC.motivo_no_soportado({"estilo": cfg.get(folder, "estilo"), "motor": cfg.get(folder, "motor")}, edit)
+    return _SEC.base_sin_subs(edit), mot
 
 
 def _cmds_pieza(paso, tanda, folder, cfg, o, rehacer_job, dry=False):
@@ -1019,12 +1048,21 @@ def _cmds_pieza(paso, tanda, folder, cfg, o, rehacer_job, dry=False):
                     return None
                 cfg.ed = cfg._leer(tanda / "_edicion.json")
         txt = cfg.get(folder, "cartel")
+        # ⭐ 01-11 (Leandro, H66-R4 ad2: «el fondo del cartel tapa el sub, poné el sub ADELANTE nada más»): con
+        # `"sub_encima_cartel": true` la cadena parte de la base SIN subtítulos y `cmds_pieza` cierra el paso con
+        # `sub_encima_cartel.py` (master.ass encima). Sin la clave, `base` = final.mp4 como siempre.
+        base, mot = base_cartel(cfg, folder, edit)
+        if mot and (txt or cfg.get(folder, "rotulos")):
+            print(f"   !! {folder}: `sub_encima_cartel` NO SOPORTADO — {mot}")
+            return None
+        if base.name != "final.mp4" and (txt or cfg.get(folder, "rotulos")):
+            print(f"   sub encima del cartel: el cartel se dibuja sobre {base.name}; el sub se quema encima al final del paso")
         # `"rotulos": [{"texto": "DÍA 0", "desde": 0, "hasta": 1.2, "y": 232, "fs": 72}, …]` (rótulo blanco sin
-        # caja, `rotulo_dia.py`): se encadenan ANTES del cartel, partiendo de final.mp4; el último eslabón
+        # caja, `rotulo_dia.py`): se encadenan ANTES del cartel, partiendo de final.mp4 (o de `base`); el último eslabón
         # escribe final_txt.mp4, que es lo que toma fx. Así `final.mp4` queda sólo con subtítulos.
         rot = cfg.get(folder, "rotulos") or []
         if rot:
-            cmds, cur = [], edit / "final.mp4"
+            cmds, cur = [], base
             for i, r in enumerate(rot):
                 ultimo = (i == len(rot) - 1) and not txt
                 dst = edit / ("final_txt.mp4" if ultimo else f"final_rot_{i + 1}.mp4")
@@ -1043,7 +1081,7 @@ def _cmds_pieza(paso, tanda, folder, cfg, o, rehacer_job, dry=False):
         if not txt:
             print(f"   – {folder}: sin cartel declarado")
             return []
-        src, out = edit / "final.mp4", edit / "final_txt.mp4"
+        src, out = base, edit / "final_txt.mp4"
         if isinstance(txt, list):
             # VARIOS carteles (2026-09-23, R64-c5: hook + CTA como tinn2): lista de
             # {"texto", "opts"} que se encadenan — cada uno parte de la salida del anterior
