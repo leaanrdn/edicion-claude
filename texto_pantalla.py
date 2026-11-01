@@ -11,6 +11,8 @@ va a repetir no puede vivir en el script de una pieza.
         --fs 96 --out cartel.png
     python texto_pantalla.py "EL OÍDO 101" --video in.mp4 --y 300 --desde 0 --hasta 3.2 \\
         --out-video out.mp4
+    python texto_pantalla.py "¿También te pasa?" --video in.mp4 --estilo sombra --sombra nube --lado abajo \\
+        --desde 0 --hasta 3.15 --caja-seleccion pasa --caja-seleccion-desde 1.2 --out-video out.mp4   # (01-11) CAJA DE SELECCIÓN
 
 Estilos (relleno × letra, del catálogo de la ficha):
     blanca     caja BLANCA, letra NEGRA bold          <- default (pedido de Leandro, 14-08)
@@ -27,6 +29,15 @@ Reglas que este tool hace cumplir solo:
   · (21-10) POSICIÓN = centro-centro del HUECO (y=0 → pelo medido en el a-roll) y CARTEL EN FASES de ≤ 2 renglones cuando con la letra
     ≥ sub pasa de 2 o no entra (la letra no se achica; si ni así entra: «NO ENTRA»). Ver el bloque «CARTEL EN FASES» y `--help`
   · la BAJADA va más chica (0,55x), como la ficha de A09
+  · (01-11) CAJA DE SELECCIÓN (`--caja-seleccion PALABRA`): marco fino con manijas, SIN relleno (la muestra CAJA-SELECCION), alrededor
+    de UNA palabra de un CARTEL estático SIN FONDO, medido sobre la TINTA REAL de esa palabra en el render (pad 18, trazo 4, manijas 18,
+    #1FB5FF; `scripts/comun/decisiones/caja_seleccion.json`). Entra con un pop de 2 cuadros y queda FIJA mientras el cartel está quieto
+    (`--caja-seleccion-desde/-hasta` la acotan, p. ej. desde el corte de plano). ROJO si la palabra no está o está 2+ veces, si el
+    cartel es eventual / con caja / renglón / en fases, si el marco sale del cuadro o pisa una letra. Sidecar `final_txt*.json` →
+    `caja_seleccion`; gate NO declarable `scripts/verificar/caja_seleccion.py` (contraste del trazo ≥ 3:1, cuadro, cara, cortes).
+    A la palabra se le abre aire (29 px de tinta a cada vecina; el fs baja lo justo para que el renglón siga al 75 %). Si el gate da
+    el cian sin contraste (fondo de tono medio: ~1,3:1) → `--caja-seleccion-sombra si` (halo negro detrás del marco). Sin el flag,
+    el cartel sale IDÉNTICO al de antes (medido píxel a píxel 01-11).
 """
 import argparse, subprocess, sys
 from pathlib import Path
@@ -117,10 +128,35 @@ def _fuente_emoji(fs):
 
 
 def _largo(f, fe, linea):
-    """Ancho de una línea mezclando texto y emoji."""
+    """Ancho de una línea mezclando texto y emoji. (01-11) Con la CAJA DE SELECCIÓN pedida, suma el AIRE que se le abre a la palabra."""
     if not fe or not any(_es_emoji(c) for c in linea):
-        return f.getbbox(linea)[2]
+        p = _sel_partes(f, linea)
+        return f.getbbox(linea)[2] + (p[5] + p[6] if p else 0.0)
     return sum((fe if e else f).getlength(t) for t, e in _runs(linea))
+
+
+CAJA_SEL_ESP = None   # (01-11) (palabra normalizada, hueco de TINTA en px) — la palabra de la caja se separa de sus vecinas
+
+
+def _sel_partes(f, linea):
+    """(01-11) Si la línea tiene LA palabra de la caja de selección: (pre, palabra, post, x_palabra, x_post, aire_izq, aire_der).
+    El aire lleva el hueco de tinta a cada vecina a `CAJA_SEL_ESP[1]` (= pad + media manija + 2: el de la muestra, 0,27 × px),
+    así el marco y las manijas no pisan la palabra de al lado (italic: el hueco natural es ~0,07 × fs). Sin la caja: None."""
+    if not CAJA_SEL_ESP or not linea:
+        return None
+    obj, hueco = CAJA_SEL_ESP
+    toks = linea.split(" ")
+    idx = [j for j, t in enumerate(toks) if t and _norm_pal(t) == obj]
+    if len(idx) != 1:
+        return None
+    j = idx[0]
+    pre, tk, post = " ".join(toks[:j]), toks[j], " ".join(toks[j + 1:])
+    xw = f.getlength(pre + " ") if pre else 0.0
+    bw = f.getbbox(tk)
+    xp = xw + f.getlength(tk + " ")
+    ai = max(0.0, hueco - ((xw + bw[0]) - f.getbbox(pre)[2])) if pre.strip() else 0.0
+    ad = max(0.0, hueco - ((xp + f.getbbox(post)[0]) - (xw + bw[2]))) if post.strip() else 0.0
+    return pre, tk, post, xw, xp, ai, ad
 SIN_ACENTO_AUTO = False   # 21-10 (cartel en FASES): True = el acento (rojo) SÓLO en las palabras elegidas (palabras_rojas), nunca el ~20 % automático
 _VACIAS = set("a al como con de del el en es la las lo los me mi no para por que se sin su te tu un una y ya".split())
 
@@ -438,13 +474,25 @@ def render(texto, estilo="blanca", fs=140, bajada=None, max_w=None, out=None):
                     dr.text((x, y - bx[1] + sw), t, font=f, fill=letra, stroke_width=sw, stroke_fill=sf)
                 x += (fe if e else f).getlength(t)
         elif not acento:
-            dr.text((x0, y - bx[1] + sw), l, font=f, fill=letra, stroke_width=sw, stroke_fill=sf)
+            _sp = _sel_partes(f, l)
+            if _sp:                          # (01-11) caja de selección: pre · PALABRA · post, con el aire abierto a cada lado
+                _pre, _tk, _post, _xw, _xp, _ai, _ad = _sp
+                if _pre:
+                    dr.text((x0, y - bx[1] + sw), _pre, font=f, fill=letra, stroke_width=sw, stroke_fill=sf)
+                dr.text((x0 + _xw + _ai, y - bx[1] + sw), _tk, font=f, fill=letra, stroke_width=sw, stroke_fill=sf)
+                if _post:
+                    dr.text((x0 + _xp + _ai + _ad, y - bx[1] + sw), _post, font=f, fill=letra, stroke_width=sw, stroke_fill=sf)
+            else:
+                dr.text((x0, y - bx[1] + sw), l, font=f, fill=letra, stroke_width=sw, stroke_fill=sf)
         else:                                # palabra por palabra, en su color
             x = x0
+            _sp = _sel_partes(f, l)
             for w_ in l.split():
                 col = acento if k < len(marcas) and marcas[k] else letra
+                _es_sel = bool(_sp) and w_ == _sp[1]
+                x += _sp[5] if _es_sel else 0.0
                 dr.text((x, y - bx[1]), w_, font=f, fill=col)
-                x += f.getlength(w_ + " ")
+                x += f.getlength(w_ + " ") + (_sp[6] if _es_sel else 0.0)
                 k += 1
         y += h + interl
     if bajada:
@@ -1205,10 +1253,12 @@ def sobre_video_fases(fases, video, out_video, x_centro=None, entrada=None, ms=2
 LADO_PX = 160   # (legado 11-10) ya no se usa: el recorrido lateral es el ancho del cartel
 
 
-def sobre_video(png, video, out_video, y, desde=None, hasta=None, x_centro=None, entrada=None, ms=250, salida=None, ms_salida=250, margen=0):
+def sobre_video(png, video, out_video, y, desde=None, hasta=None, x_centro=None, entrada=None, ms=250, salida=None, ms_salida=250, margen=0,
+                capas=None):
     """Overlay ESTÁTICO, centrado en X (o con el centro en `x_centro` px de 1080, 11-10 V5). Avisa si sale del safe zone.
     `margen` (17-10, `--sombra nube`): el PNG trae `margen` px de nube por lado; `y` y las cuentas son de la caja SIN margen,
-    el overlay se corre `margen` px para que la letra quede en el mismo píxel."""
+    el overlay se corre `margen` px para que la letra quede en el mismo píxel.
+    `capas` (01-11, `--caja-seleccion`): [{png, x, y, enable}] que se pegan ENCIMA del cartel, en la misma pasada de ffmpeg."""
     im = Image.open(png)
     if margen:
         _big = im
@@ -1242,9 +1292,14 @@ def sobre_video(png, video, out_video, y, desde=None, hasta=None, x_centro=None,
     fc = f"[1:v]{cad}[c];[0:v][c]overlay={x}:{png_y}{en}[v]"
     entrada_in = ov["args"][:-2] if ov["anim"] else []     # antes del -i del cartel (concat: -f concat -safe 0)
     png = ov["args"][-1] if ov["anim"] else png
-    r = subprocess.run(["ffmpeg", "-y", "-i", video, *entrada_in, "-i", str(png),
+    capas_in, ult = [], "v"
+    for k, cp in enumerate(capas or []):                    # 01-11: la caja de selección, encima del cartel
+        capas_in += ["-i", str(cp["png"])]
+        fc += f";[{k + 2}:v]format=rgba[k{k}];[{ult}][k{k}]overlay={int(cp['x'])}:{int(cp['y'])}:enable='{cp['enable']}'[w{k}]"
+        ult = f"w{k}"
+    r = subprocess.run(["ffmpeg", "-y", "-i", video, *entrada_in, "-i", str(png), *capas_in,
                         "-filter_complex", fc,
-                        "-map", "[v]", "-map", "0:a?", *venc(18),
+                        "-map", f"[{ult}]", "-map", "0:a?", *venc(18),
                         "-pix_fmt", "yuv420p", "-c:a", "copy", out_video],
                        capture_output=True, text=True)
     if r.returncode:
@@ -1499,6 +1554,172 @@ def main_renglon(a):
     return 0
 
 
+# ═══ 01-11 CAJA DE SELECCIÓN (Leandro 29-10 21:0x: marco fino con manijas, SIN relleno, como Canva, SÓLO en el CARTEL estático
+# SIN fondo y en UNA palabra; OK 01-11 19:0x al choque 4 de H67-R3). Geometría y entrada = la MUESTRA `CAJA-SELECCION`
+# (scripts/componer/fab_recetas_a.py · `marco_seleccion` de fab_motor.py): pad 18 alrededor de la TINTA real (alfa > 0,4), trazo 4
+# hacia adentro, manijas 18×18 blancas con borde 3 del color, centradas en las esquinas; pop de 2 cuadros (op 0,67 escala 1,015 →
+# op 1 escala 1,002) y después FIJA. Valores en scripts/comun/decisiones/caja_seleccion.json (los lee también el gate).
+CAJA_SEL = {"pad": 18, "grosor": 4, "manija": 18, "manija_radio": 3, "manija_borde": 3, "color": "#1FB5FF",
+            "sombra": False, "sombra_alfa": 0.75, "sombra_px": 6}
+_EO = lambda x: 1 - (1 - x) ** 3                                                  # ease_out de fab_motor
+CAJA_SEL_POP = tuple((min(1.0, k * 2), 1.05 - 0.05 * _EO(k)) for k in (1 / 3, 2 / 3))   # (opacidad, escala) de los cuadros 1 y 2
+
+
+def _caja_sel_cfg():
+    d = dict(CAJA_SEL)
+    try:
+        import json as _j
+        x = _j.loads((Path(__file__).parent / "scripts" / "comun" / "decisiones" / "caja_seleccion.json").read_text(encoding="utf-8"))
+        d.update({k: x[k] for k in CAJA_SEL if k in x})
+    except Exception:
+        pass
+    return d
+
+
+def _norm_pal(s):
+    """Palabra comparable: sin asteriscos ni puntuación de borde, sin mayúsculas ni tildes («¿También» = «tambien»)."""
+    import unicodedata as _ud
+    s = str(s).replace("*", "").strip(".,;:¿?¡!\"«»()…'`“”").casefold()
+    return "".join(ch for ch in _ud.normalize("NFD", s) if not _ud.combining(ch))
+
+
+def medir_palabra(texto, estilo, fs, bajada, max_w, palabra):
+    """(01-11) Caja de TINTA REAL de UNA palabra del cartel. Se renderiza el cartel con la letra sola (sin sombra ni nube),
+    grabando cada `ImageDraw.text`; la llamada que tiene la palabra se redibuja con el texto HASTA la palabra incluida y con el
+    texto ANTERIOR: la resta son los píxeles que pone esa palabra (mismo layout, kerning y anclaje que el cartel). La palabra es
+    el TOKEN entero con su puntuación pegada («pasa?»: el marco no cruza el signo). Devuelve dict(token, ink=(x0, y0, x1, y1) en
+    px del PNG SIN nube, mascara (bool) de la palabra, letras (RGBA de la letra sola), size). ROJO (sys.exit) si la palabra no
+    está o está 2+ veces."""
+    import numpy as np
+    global SIN_SOMBRA, NUBE
+    llamadas, _orig = [], ImageDraw.ImageDraw.text
+
+    def _espia(self, xy, text, *args, **kw):
+        llamadas.append((xy, text, args, kw))
+        return _orig(self, xy, text, *args, **kw)
+    _prev = (SIN_SOMBRA, NUBE)
+    SIN_SOMBRA, NUBE = True, False
+    ImageDraw.ImageDraw.text = _espia
+    try:
+        im, _ = render(texto, estilo, fs, bajada, max_w=max_w)
+    finally:
+        ImageDraw.ImageDraw.text = _orig
+        SIN_SOMBRA, NUBE = _prev
+    obj = _norm_pal(palabra)
+    if not obj:
+        sys.exit(f"!! ROJO --caja-seleccion «{palabra}»: no es una palabra")
+    hits = []
+    for xy, text, args, kw in llamadas:
+        toks = str(text).split(" ")
+        for j, tk in enumerate(toks):
+            if tk and _norm_pal(tk) == obj:
+                hits.append((xy, args, kw, " ".join(toks[:j]) + (" " if j else ""), tk))
+    reng = " / ".join(ULTIMAS_LINEAS or [texto])
+    if not hits:
+        sys.exit(f"!! ROJO --caja-seleccion «{palabra}»: no está en el cartel ({reng}) — una palabra tal cual se lee, sin espacios")
+    if len(hits) > 1:
+        sys.exit(f"!! ROJO --caja-seleccion «{palabra}»: está {len(hits)} veces en el cartel ({reng}) — el marco va en UNA sola "
+                 f"palabra (Leandro 29-10 21:1x)")
+    xy, args, kw, pre, tk = hits[0]
+
+    def _alfa(s):
+        lay = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        if s:
+            _orig(ImageDraw.Draw(lay), xy, s, *args, **kw)
+        return np.asarray(lay.split()[3], np.int16)
+    m = (_alfa(pre + tk) - _alfa(pre)) > 102                     # alfa > 0,4 = el umbral de tinta de fab_motor
+    if not m.any():
+        sys.exit(f"!! ROJO --caja-seleccion «{palabra}»: la palabra no deja tinta medible en el render")
+    ys, xs = np.nonzero(m)
+    return {"token": tk, "ink": (int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1), "mascara": m,
+            "letras": im, "size": im.size}
+
+
+def _caja_pil(w, h, r, color, alfa=1.0, borde=0, borde_color=None, sup=3):
+    """Copia PIL de `fab_motor.caja` (caja redondeada antialias por supersample ×3; sin relleno = alfa 0 + borde)."""
+    w2, h2 = max(1, int(w)) * sup, max(1, int(h)) * sup
+    im = Image.new("RGBA", (w2, h2), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    if alfa > 0:
+        d.rounded_rectangle([0, 0, w2 - 1, h2 - 1], radius=int(r * sup), fill=tuple(color[:3]) + (int(255 * alfa),))
+    if borde > 0:
+        bc = tuple((borde_color or color)[:3]) + (255,)
+        if alfa > 0:
+            lay = Image.new("RGBA", (w2, h2), (0, 0, 0, 0))
+            ImageDraw.Draw(lay).rounded_rectangle([0, 0, w2 - 1, h2 - 1], radius=int(r * sup), outline=bc, width=int(borde * sup))
+            im = Image.alpha_composite(im, lay)
+        else:
+            d.rounded_rectangle([0, 0, w2 - 1, h2 - 1], radius=int(r * sup), outline=bc, width=int(borde * sup))
+    return im.resize((max(1, int(w)), max(1, int(h))), Image.LANCZOS)
+
+
+def capas_caja_seleccion(ink, cfg, t0, t1, fps, stem):
+    """(01-11) Las capas PNG de la caja de selección sobre la tinta `ink` = (x0, y0, x1, y1) en px del CUADRO: 2 cuadros de
+    entrada (CAJA_SEL_POP) + la fija hasta `t1`. Cada PNG en un lienzo con origen PAR (el overlay de ffmpeg sobre yuv420 trunca
+    x/y a par: así la capa cae en el píxel exacto). → (capas [{png, x, y, enable}], info para el sidecar)."""
+    import math
+    pad, gro, man = float(cfg["pad"]), float(cfg["grosor"]), float(cfg["manija"])
+    col = _color_pal(cfg["color"])[:3]
+    x0, y0, x1, y1 = ink
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    esc_max = max([1.0] + [e for _, e in CAJA_SEL_POP])
+    wm, hm = (x1 - x0 + 2 * pad) * esc_max, (y1 - y0 + 2 * pad) * esc_max
+    spx = int(cfg.get("sombra_px", 6)) if cfg.get("sombra") else 0
+    ext = man / 2 + 3 + (spx + 6 if spx else 0)
+    ox, oy = int(math.floor(cx - wm / 2 - ext)) & ~1, int(math.floor(cy - hm / 2 - ext)) & ~1
+    cw, ch = int(math.ceil(cx + wm / 2 + ext)) - ox, int(math.ceil(cy + hm / 2 + ext)) - oy
+    cw, ch = cw + (cw & 1), ch + (ch & 1)
+    manija = _caja_pil(man, man, cfg["manija_radio"], (255, 255, 255), alfa=1, borde=cfg["manija_borde"], borde_color=col)
+    n0 = math.ceil(float(t0) * fps - 1e-6)
+    ta = n0 / fps
+    pasos = list(CAJA_SEL_POP) + [(1.0, 1.0)]
+    capas, marco_fijo = [], None
+    for k, (op, esc) in enumerate(pasos):
+        w, h = (x1 - x0 + 2 * pad) * esc, (y1 - y0 + 2 * pad) * esc
+        X0, Y0 = cx - w / 2, cy - h / 2
+        lz = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+        lz.alpha_composite(_caja_pil(w, h, 0, col, alfa=0, borde=gro, borde_color=col), (int(round(X0)) - ox, int(round(Y0)) - oy))
+        for hx, hy in ((X0, Y0), (X0 + w, Y0), (X0, Y0 + h), (X0 + w, Y0 + h)):
+            lz.alpha_composite(manija, (int(round(hx - man / 2)) - ox, int(round(hy - man / 2)) - oy))
+        if spx:     # opcional (APAGADO por default = la muestra): halo negro DEBAJO del trazo y las manijas, `sombra_px` de ancho
+            from PIL import ImageFilter
+            _m = (lz.split()[3].point(lambda v: 255 if v > 32 else 0).filter(ImageFilter.MaxFilter(2 * spx + 1))
+                  .filter(ImageFilter.GaussianBlur(1.5)))
+            _sh = Image.new("RGBA", lz.size, (0, 0, 0, 0))
+            _sh.putalpha(_m.point(lambda v: int(v * float(cfg.get("sombra_alfa", 0.75)))))
+            lz = Image.alpha_composite(_sh, lz)
+        if op < 0.999:
+            lz.putalpha(lz.split()[3].point(lambda v, o=op: int(round(v * o))))
+        png = f"{stem}_{k}.png"
+        lz.save(png)
+        if k < len(pasos) - 1:
+            en = f"gte(t,{ta + (k - 0.5) / fps:.4f})*lt(t,{ta + (k + 0.5) / fps:.4f})"
+        else:
+            en = f"gte(t,{ta + (k - 0.5) / fps:.4f})" + (f"*lte(t,{float(t1):.4f})" if t1 is not None else "")
+            marco_fijo = (X0, Y0, X0 + w, Y0 + h)
+        capas.append({"png": png, "x": ox, "y": oy, "enable": en})
+    X0, Y0, X1, Y1 = marco_fijo
+    info = {"pad": pad, "grosor": gro, "manija": man, "color": "#%02X%02X%02X" % tuple(col), "sombra": bool(cfg.get("sombra")),
+            "tinta": [round(v, 1) for v in ink], "marco": [round(v, 1) for v in marco_fijo],
+            "exterior": [round(X0 - man / 2, 1), round(Y0 - man / 2, 1), round(X1 + man / 2, 1), round(Y1 + man / 2, 1)],
+            "exterior_max": [round(cx - wm / 2 - man / 2, 1), round(cy - hm / 2 - man / 2, 1), round(cx + wm / 2 + man / 2, 1),
+                             round(cy + hm / 2 + man / 2, 1)], "desde": round(ta, 4), "hasta": (round(float(t1), 4) if t1 is not None else None),
+            "fps": fps, "pngs": [c["png"] for c in capas], "png_xy": [ox, oy], "cuadros_pop": len(CAJA_SEL_POP)}
+    return capas, info
+
+
+def _fps_video(video, default=30.0):
+    try:
+        r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=r_frame_rate",
+                            "-of", "csv=p=0", str(video)], capture_output=True, text=True, timeout=30,
+                           creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        n, _, d = r.stdout.strip().partition("/")
+        f = float(n) / float(d or 1)
+        return f if 1 <= f <= 240 else default
+    except Exception:
+        return default
+
+
 def _flag_dado(flag, argv=None):
     """28-10: ¿el flag vino EXPLÍCITO en la línea de comandos? (`--fs` no confunde con `--fs-px`/`--fs-min-sub`)."""
     return any(x == flag or x.startswith(flag + "=") for x in (sys.argv[1:] if argv is None else argv))
@@ -1637,6 +1858,27 @@ if __name__ == "__main__":
     ap.add_argument("--fuente-palabra", action="append", default=[], metavar="PALABRA:FUENTE.ttf[:ESCALA]",
                     help="(29-10) la palabra clave en OTRA tipografía (todas sus apariciones; p. ej. PITIDO:InstrumentSerif-Italic.ttf:1.1). "
                          "Repetible. Tamaño por el render REAL, como --fuente-renglon")
+    # ── 01-11 CAJA DE SELECCIÓN (Leandro 29-10 21:0x; OK 01-11 19:0x): opt-in; sin el flag la salida es idéntica ──
+    ap.add_argument("--caja-seleccion", default=None, metavar="PALABRA",
+                    help="(01-11) CAJA DE SELECCIÓN estilo Canva (marco fino 4 px con manijas en las esquinas, SIN relleno; la muestra "
+                         "CAJA-SELECCION) alrededor de UNA palabra del cartel, medida sobre su tinta REAL + 18 px (con la puntuación "
+                         "pegada: «pasa?»). Sólo CARTEL estático SIN fondo, de una fase, no eventual, sin --clave/--aperturas. Entra con "
+                         "pop de 2 cuadros y queda fija hasta el final del cartel. Ej. (H67-R3 ad4): \"¿También te pasa?\" --estilo sombra "
+                         "--sombra nube … --caja-seleccion pasa. Gate NO declarable: scripts/verificar/caja_seleccion.py (contraste del "
+                         "marco, dentro del cuadro, sin tapar la cara, sin cruzar un corte, una por renovada)")
+    ap.add_argument("--caja-seleccion-desde", type=float, default=None, metavar="SEG",
+                    help="(01-11) segundo del VIDEO en que aparece la caja (default: cuando el cartel queda quieto = --desde + "
+                         "--entrada-ms). Para que no cruce un corte: el segundo del corte")
+    ap.add_argument("--caja-seleccion-hasta", type=float, default=None, metavar="SEG",
+                    help="(01-11) segundo del VIDEO en que se va la caja (default: el --hasta del cartel, o antes de la --salida)")
+    ap.add_argument("--caja-seleccion-color", default=None, metavar="COLOR",
+                    help="(01-11) color del marco y del borde de las manijas (#RRGGBB o nombre; default cian #1FB5FF de la muestra)")
+    ap.add_argument("--caja-seleccion-pad", type=int, default=None, metavar="PX",
+                    help="(01-11) aire entre la tinta de la palabra y el marco (default 18 = la muestra). Sólo si el marco pisa otra palabra")
+    ap.add_argument("--caja-seleccion-sombra", choices=("no", "si"), default=None,
+                    help="(01-11) halo negro difuso (75 %%) DETRÁS del marco y las manijas, para que el cian se lea sobre fondos de "
+                         "tono medio (el gate caja_seleccion mide el contraste contra lo que tiene al lado: sin halo, cian sobre "
+                         "piel/pared clara da ~1,3:1). Default no (la muestra no lo tiene)")
     a = ap.parse_args()
     if a.sombra == "nube-suave":     # 23-10: opción D = la nube (C) al 72 % de negro
         a.sombra = "nube"
@@ -1725,6 +1967,26 @@ if __name__ == "__main__":
     if eventual and a.estilo == "sombra" and a.sombra != "nube":
         a.sombra = "nube"
         print("   eventual: sombreado NUBE (C) — D = --sombra nube-suave")
+    # 01-11: CAJA DE SELECCIÓN — sólo donde la regla la deja (CARTEL estático SIN fondo, UNA palabra); lo demás = ROJO con el motivo
+    CAJA_SEL_PEDIDA = None
+    if a.caja_seleccion is not None or any(_flag_dado(f) for f in ("--caja-seleccion-desde", "--caja-seleccion-hasta",
+                                                                   "--caja-seleccion-color", "--caja-seleccion-pad",
+                                                                   "--caja-seleccion-sombra")):
+        _por = ("falta la palabra (--caja-seleccion PALABRA)" if not (a.caja_seleccion or "").strip() else
+                "falta --video (la caja se mide y se pega en el cuadro)" if not a.video else
+                "es TEXTO EVENTUAL (la caja va SÓLO en el cartel estático; el eventual JAMÁS lleva caja ni marco, Leandro 29-10 21:0x)"
+                if eventual else
+                f"--estilo {a.estilo} tiene FONDO (la caja va sólo en un cartel SIN fondo: sombra · contorno · mayuscula)"
+                if ESTILOS[a.estilo][0] is not None else
+                "--estilo renglon (cuadro-exacto, otro camino)" if a.estilo == "renglon" else
+                "--clave / --aperturas (la caja va sobre el cartel quieto, sin aperturas por renglón)" if RENGLON_CLAVE else
+                "el cartel tiene emoji" if any(_es_emoji(c) for c in a.texto) else
+                "--fases si / --fases-texto (la caja va en un cartel de UNA fase)" if (a.fases == "si" or a.fases_texto) else None)
+        if _por:
+            sys.exit(f"!! ROJO --caja-seleccion NO SOPORTADO: {_por}")
+        if a.caja_seleccion_color and not _color_pal(a.caja_seleccion_color):
+            sys.exit("!! --caja-seleccion-color no entendido (#RRGGBB o amarillo · dorado · blanco · rojo · negro)")
+        CAJA_SEL_PEDIDA = a.caja_seleccion.strip()
     if a.estilo == "renglon":
         if RENGLON_CLAVE:
             sys.exit("!! --clave no aplica a --estilo renglon (cuadro-exacto, un solo renglón por capa)")
@@ -1856,6 +2118,30 @@ if __name__ == "__main__":
         print("   ~ --palabras-estilo con fuente/escala: el 75 % se midió con la fuente BASE (el renglón real puede pasarse o quedar corto). "
               "Para medir el render real: --fuente-palabra / --fuente-renglon (29-10)")
     fs, y = a.fs, a.y
+    if CAJA_SEL_PEDIDA:      # 01-11: AIRE de la caja de selección (la palabra se separa de sus vecinas, como en la muestra)
+        _csc = _caja_sel_cfg()
+        if a.caja_seleccion_pad is not None:
+            _csc["pad"] = int(a.caja_seleccion_pad)
+        if a.caja_seleccion_sombra is not None:
+            _csc["sombra"] = a.caja_seleccion_sombra == "si"
+        _hueco_sel = (float(_csc["pad"]) + float(_csc["manija"]) / 2 + 2
+                      + ((float(_csc["sombra_px"]) + 2) if _csc.get("sombra") else 0))   # el halo tampoco toca a la vecina
+        _lins = [" ".join(w for w, _ in _marcar(p_, a.estilo)) for p_ in a.texto.split("\n")]
+        _lins = [l_.upper() if a.estilo in MAYUSCULAS else l_ for l_ in _lins if l_.strip()]
+        _w_l = lambda _f: max(_largo(_f, None, l_) - _f.getbbox(l_)[0] for l_ in _lins)
+        _wobj = _w_l(_fuente(fs, estilo=a.estilo))                  # el renglón más largo SIN el aire (lo que midió el 75 %)
+        CAJA_SEL_ESP = None if PALABRAS else (_norm_pal(CAJA_SEL_PEDIDA), _hueco_sel)
+        _fs_sel = fs
+        if ancho_renglon_px and not _mixto and not PALABRAS:       # el 75 % se conserva: con el aire, la letra baja lo justo
+            while _fs_sel > 24 and _w_l(_fuente(_fs_sel, estilo=a.estilo)) > _wobj + 0.5:
+                _fs_sel -= 1
+        elif PALABRAS:
+            print("   ~ caja de selección con --palabras-estilo: el aire a las vecinas no se abre en ese camino (si el marco pisa una letra: ROJO)")
+        if _fs_sel != fs:
+            print(f"   CAJA DE SELECCIÓN (01-11): aire de {_hueco_sel:.0f} px de tinta a cada vecina de «{CAJA_SEL_PEDIDA}» → fs {fs}->{_fs_sel} "
+                  f"para que el renglón siga al mismo ancho ({_wobj:.0f} px)")
+            _extra_sc["caja_seleccion_fs"] = {"sin_caja": fs, "con_caja": _fs_sel, "hueco_tinta_px": _hueco_sel}
+            fs = a.fs = _fs_sel
     if a.video:
         _sr = subs_reales(a.video, a.out_video, a.desde, a.hasta, a.estilo)
         if _sr:
@@ -2032,6 +2318,9 @@ if __name__ == "__main__":
                 a.texto = "\n".join(fl[0])
                 print(f"   FASES (21-10): {nreng0} renglones → re-acomodado en {len(fl[0])} (una sola fase)")
         else:
+            if CAJA_SEL_PEDIDA:
+                sys.exit(f"!! ROJO --caja-seleccion NO SOPORTADO: el cartel sale en {len(fl)} FASES (la caja va en un cartel de UNA fase): "
+                         f"reescribir más corto o --fases no")
             todas = [ln for fz in fl for ln in fz]
             rengl_pal, k_ = [], 0
             for ln in todas:
@@ -2188,6 +2477,93 @@ if __name__ == "__main__":
         else:
             print(f"⚠ el cartel (alto {im.size[1]}) no entra arriba del subtítulo (y {SUBS_TOP}): achicá la letra o el texto")
     print(f"cartel {im.size[0]}x{im.size[1]} ({a.estilo}, fs {fs}) en y={y} -> {a.out}")
+    capas_sel = None
+    if CAJA_SEL_PEDIDA:      # ═══ 01-11 CAJA DE SELECCIÓN: tinta REAL de la palabra → marco + manijas en capas aparte ═══
+        import numpy as np
+        from scipy.ndimage import binary_dilation as _dil
+        _cfg = _caja_sel_cfg()
+        if a.caja_seleccion_color:
+            _cfg["color"] = "#%02X%02X%02X" % _color_pal(a.caja_seleccion_color)[:3]
+        if a.caja_seleccion_pad is not None:
+            _cfg["pad"] = int(a.caja_seleccion_pad)
+        if a.caja_seleccion_sombra is not None:
+            _cfg["sombra"] = a.caja_seleccion_sombra == "si"
+        _mp = medir_palabra(a.texto, a.estilo, fs, a.bajada, max_w_final, CAJA_SEL_PEDIDA)
+        if tuple(_mp["size"]) != tuple(im.size):
+            sys.exit(f"!! ROJO --caja-seleccion: el render de la letra sola ({_mp['size']}) no mide como el cartel ({im.size})")
+        _png = Image.open(a.out).convert("RGBA")
+        _wb = _png.size[0] - 2 * mg
+        if a.x_manual is None:
+            _xc = int((W - _png.size[0]) / 2) & ~1                 # = overlay (W-w)/2 de ffmpeg (trunca a par sobre yuv420)
+        else:
+            _xc = (max(0, min(W - _wb, int(a.x_manual) - _wb // 2)) - mg) & ~1
+        _yc = int(y - mg) & ~1
+        # verificación: los píxeles de la palabra en el PNG FINAL (con nube) son los de la letra sola
+        _fin = np.asarray(_png, np.int16)[mg:mg + im.size[1], mg:mg + im.size[0], :3]
+        _let = np.asarray(_mp["letras"].convert("RGBA"), np.int16)
+        _nuc = _mp["mascara"] & (_let[..., 3] > 230)
+        _ok = float((np.abs(_fin - _let[..., :3]).max(axis=2)[_nuc] <= 40).mean()) if _nuc.any() else 0.0
+        if _ok < 0.95:
+            sys.exit(f"!! ROJO --caja-seleccion «{CAJA_SEL_PEDIDA}»: la palabra medida no coincide con el cartel renderizado "
+                     f"({100 * _ok:.0f} % de su tinta; mínimo 95 %) — no se pega un marco a ciegas")
+        ix0, iy0, ix1, iy1 = _mp["ink"]
+        _ink = (_xc + mg + ix0, _yc + mg + iy0, _xc + mg + ix1, _yc + mg + iy1)
+        # ventana: el cartel QUIETO (sin la entrada/salida animada) — la caja no se pega sobre una letra en movimiento
+        _fps = _fps_video(a.video)
+        _nr = max(1, ULTIMOS_RENGLONES or 1)
+        _d0 = float(a.desde or 0.0)
+        _q0 = _d0 + ((a.entrada_ms + (0 if mg else (_nr - 1) * STAG_MS)) / 1000.0 + 1.0 / _fps
+                     if a.entrada not in (None, "corte") else 0.0)
+        _q1 = None if a.hasta is None else float(a.hasta) - ((a.salida_ms + (0 if mg else (_nr - 1) * STAG_MS)) / 1000.0 + 1.0 / _fps
+                                                             if a.salida not in (None, "corte") else 0.0)
+        _t0 = _q0 if a.caja_seleccion_desde is None else float(a.caja_seleccion_desde)
+        _t1 = _q1 if a.caja_seleccion_hasta is None else float(a.caja_seleccion_hasta)
+        if _t0 < _q0 - 1e-6 or (_q1 is not None and (_t1 is None or _t1 > _q1 + 1e-6)):
+            sys.exit(f"!! ROJO --caja-seleccion: la ventana pedida {_t0:.2f}-{_t1 if _t1 is not None else 'fin'} s sale del cartel quieto "
+                     f"({_q0:.2f}-{_q1 if _q1 is not None else 'fin'} s: sin la entrada/salida animada)")
+        if _t1 is not None and (_t1 - _t0) * _fps < len(CAJA_SEL_POP) + 1:
+            sys.exit(f"!! ROJO --caja-seleccion: ventana {_t0:.2f}-{_t1:.2f} s demasiado corta (mínimo {len(CAJA_SEL_POP) + 1} cuadros)")
+        _stem = str(Path(a.out).resolve().with_name("caja_sel_" + Path(a.out).stem))     # NO matchea final_txt*.png (lo cuentan otros gates)
+        capas_sel, _info = capas_caja_seleccion(_ink, _cfg, _t0, _t1, _fps, _stem)
+        # dentro del cuadro (manijas y pop incluidos) y sin pisar ninguna letra del cartel (2 px de aire)
+        ex = _info["exterior_max"]
+        _dentro = ex[0] >= 0 and ex[1] >= 0 and ex[2] <= W and ex[3] <= H
+        _box = np.zeros((H, W), bool)
+        _hu = lambda p_: (lambda r_: ((r_[..., 3] > 32) & (r_[..., :3].max(axis=2) > 40)) | (r_[..., 3] > 96))(
+            np.asarray(Image.open(p_).convert("RGBA")))
+        _bal = _hu(capas_sel[0]["png"])                 # huella del TRAZO, las manijas y el núcleo del halo opcional (no su cola difusa)
+        for _cp in capas_sel[1:]:
+            _bal = _bal | _hu(_cp["png"])
+        _ox, _oy = capas_sel[0]["x"], capas_sel[0]["y"]
+        _ys, _xs = slice(max(0, _oy), min(H, _oy + _bal.shape[0])), slice(max(0, _ox), min(W, _ox + _bal.shape[1]))
+        _box[_ys, _xs] = _bal[_ys.start - _oy:_ys.stop - _oy, _xs.start - _ox:_xs.stop - _ox]
+        _lt = np.zeros((H, W), bool)
+        _la = _dil(_let[..., 3] > 64, iterations=2)
+        _lx, _ly = _xc + mg, _yc + mg
+        _ys, _xs = slice(max(0, _ly), min(H, _ly + _la.shape[0])), slice(max(0, _lx), min(W, _lx + _la.shape[1]))
+        _lt[_ys, _xs] = _la[_ys.start - _ly:_ys.stop - _ly, _xs.start - _lx:_xs.stop - _lx]
+        _pisa = int((_box & _lt).sum())
+        _letras_png = _stem + "_letras.png"              # alfa de la LETRA SOLA del cartel: el gate la saca de los anillos del contraste
+        _mp["letras"].split()[3].save(_letras_png)
+        _extra_sc["caja_seleccion"] = {"palabra": CAJA_SEL_PEDIDA, "token": _mp["token"], **_info, "cartel_xy": [_xc, _yc],
+                                       "nube_margen": mg, "verificada": round(_ok, 4), "dentro_cuadro": _dentro, "pisa_letras_px": _pisa,
+                                       "letras_png": _letras_png, "letras_xy": [_lx, _ly]}
+        print(f"   CAJA DE SELECCIÓN (01-11): «{_mp['token']}» tinta {[round(v) for v in _ink]} · marco {_info['marco']} · "
+              f"{_info['desde']:.2f}-{_info['hasta'] if _info['hasta'] is not None else 'fin'} s · {_cfg['color']} · pad {_cfg['pad']}")
+        if not _dentro:
+            sys.exit(f"!! ROJO --caja-seleccion: el marco (con manijas) sale del cuadro: {ex} (cuadro 0-{W} × 0-{H}; sin zona segura)")
+        if _pisa:
+            sys.exit(f"!! ROJO --caja-seleccion: el marco pisa la letra del cartel ({_pisa} px a < 2 px de una letra) — "
+                     f"--caja-seleccion-pad más chico (hoy {_cfg['pad']}) o reescribir el cartel")
+        try:     # aviso temprano (el gate caja_seleccion decide): ¿la caja cruza un corte (a-roll o borde de b-roll)?
+            sys.path.insert(0, str(Path(__file__).parent / "scripts" / "verificar"))
+            import caja_seleccion as _GCS
+            _cr = _GCS.cortes_dentro(Path(a.video).parent, _info["desde"], _info["hasta"], _fps)
+            if _cr:
+                print(f"⚠ CAJA DE SELECCIÓN cruza {len(_cr)} corte(s) en {', '.join(f'{c:.2f}' for c in _cr)} s (regla 29-10: «no cruza un "
+                      f"corte») → el gate caja_seleccion da ROJO; salida: --caja-seleccion-desde {_cr[-1]:.2f} (aparece en el corte)")
+        except Exception as _ex:
+            print(f"   ~ caja: no pude mirar los cortes acá ({type(_ex).__name__}: {_ex}); los mide el gate caja_seleccion")
     try:   # 21-10: sidecar para el gate `texto_min_vs_sub` (tinta real del cartel vs la del subtítulo)
         import json as _j
         Path(a.out).with_suffix(".json").write_text(_j.dumps(
@@ -2208,4 +2584,5 @@ if __name__ == "__main__":
     except Exception as _ex:
         print(f"   ~ sidecar del cartel no escrito: {_ex}")
     if a.video and not a.solo_plan:
-        sobre_video(a.out, a.video, a.out_video or "con_cartel.mp4", y, a.desde, a.hasta, a.x_manual, a.entrada, a.entrada_ms, a.salida, a.salida_ms, mg)
+        sobre_video(a.out, a.video, a.out_video or "con_cartel.mp4", y, a.desde, a.hasta, a.x_manual, a.entrada, a.entrada_ms, a.salida, a.salida_ms, mg,
+                    capas=capas_sel)

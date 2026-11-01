@@ -1,0 +1,25 @@
+{
+ "_fuente": {
+  "regla": "reglas/SUBS-CARTELES-OVERLAYS.md (29-10 21:0x y 21:1x, Leandro): CAJA DE SELECCIÓN = marco fino con manijas, SIN relleno (como Canva), SÓLO en el CARTEL estático SIN FONDO, alrededor de UNA palabra clave, en UN SOLO VIDEO por renovada; contraste medido sobre el texto · no tapa cara · no cruza un corte. Motor 01-11 (OK de Leandro 01-11 19:0x al choque 4 de FOUNDER-H67-R3 _PLAN-EDICION.md).",
+  "fecha": "2026-11-01",
+  "lee": ["texto_pantalla.py (--caja-seleccion)", "scripts/verificar/caja_seleccion.py"],
+  "geometria": "la de la muestra CAJA-SELECCION (scripts/componer/fab_recetas_a.py · marco_seleccion de fab_motor.py)"
+ },
+ "pad": 18,
+ "grosor": 4,
+ "manija": 18,
+ "manija_radio": 3,
+ "manija_borde": 3,
+ "color": "#1FB5FF",
+ "sombra": false,
+ "sombra_alfa": 0.75,
+ "sombra_px": 6,
+ "_sombra": "halo negro difuso DETRÁS del marco (--caja-seleccion-sombra si). La muestra no lo tiene; sirve cuando el gate da el cian sin contraste sobre un fondo de tono medio (piel, pared clara: ~1,3:1).",
+ "minimo": 3.0,
+ "_minimo": "contraste del TRAZO contra lo que tiene al lado (adentro o afuera, el mejor de los dos; el peor lado y el peor instante mandan). 3:1 = WCAG 1.4.11 (objeto gráfico no textual). CHOQUE ABIERTO: la vara de cartel_contraste es 4,5 (3 en cartel grande); acá se aplica 3,0 hasta que Leandro diga otra cosa.",
+ "cruce_de_corte": "rojo",
+ "_cruce_de_corte": "«rojo» = la regla 29-10 («no cruza un corte»): la caja no vive a través de un corte de a-roll ni de un borde de b-roll/split dentro de su ventana. «aviso» = se dice y no frena. CHOQUE ABIERTO: el pedido del coordinador 01-11 dice «toda la vida del cartel»; en H67-R3 ad4 eso cruza el corte de 1,20 s → salida sin choque: --caja-seleccion-desde 1.2.",
+ "cara_margen_lado": 0.15,
+ "cara_margen_pelo": 0.10,
+ "muestras_por_s": 4
+}
