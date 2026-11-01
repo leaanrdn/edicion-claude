@@ -117,6 +117,7 @@ NO_DECLARABLES = {"musica", "costura_degrade", "texto_vs_cara_final", "bordes_br
                   "interlineado_cartel",        # 22-10 (Leandro, H46 ad9-v3): renglones del cartel JUNTOS (hueco <= 1,1 x letra base)
                   "cartel_contraste",           # 22-10 noche (Leandro: «poco contraste con el fondo»): WCAG ≥ 4,5 sobre el fondo real; en split, las 2 mitades. Sólo piezas NUEVAS (misma marca que cartel_caracteres)
                   "eventual_serif_un_renglon",  # 31-10 (Leandro): texto EVENTUAL de 1 renglón NUNCA en tipografía B (Instrument Serif cursiva)
+                  "caja_seleccion",             # 01-11 (Leandro, H67-R3): caja de selección del cartel — contraste del trazo, cuadro, cara, cortes
                   "cartel_hook_una_altura"}    # 16-10 (Leandro, R75-H19 ad5): el cartel del hook en UNA sola altura      # 15-10 (Leandro, H35, 2.ª vez): CERO cuadros con subtítulo mientras hay texto/preset
 VENV_VOZ = EDIC / ".venv-voz" / "Scripts" / "python.exe"
 
@@ -136,6 +137,7 @@ ETAPAS = {
               "texto_vs_cara_final", "preset_abajo_mayus", "sub_un_renglon", "sub_vs_texto",
               "cartel_hook_una_altura", "ocultar_sub_huerfano", "texto_min_vs_sub", "cartel_caracteres",
               "interlineado_cartel", "cartel_contraste", "eventual_serif_un_renglon",
+              "caja_seleccion",             # 01-11: la caja de selección del cartel, sobre final_txt.mp4 antes de fx
               "detras_vs_texto"},           # 30-10: ningún sub/cartel ENCIMA de un insert detrás
 }
 # controles que aceptan `--video <mp4>` (con `<T> <pieza>`) para medir el intermedio en vez del entregable
@@ -1579,6 +1581,14 @@ def _main(argv):
     cco_ = EDIC / "scripts" / "verificar" / "cartel_contraste.py"
     if cco_.exists() and (list(edir.glob("final_txt*.json")) or cfg.get(folder, "cartel")) and _cartel_caracteres_activo(tanda, folder, edir):
         nuevos.append(("cartel_contraste", cco_))
+    # 01-11 (OK de Leandro 01-11 19:0x, H67-R3 choque 4): CAJA DE SELECCIÓN del cartel (`texto_pantalla.py --caja-seleccion`): pedida =
+    # hecha, una por renovada, dentro del cuadro, sin pisar letras, contraste del trazo ≥ 3:1 sobre el fondo real, no toca la cara, no
+    # cruza un corte. NO declarable. Corre sólo si la config la pide o un sidecar final_txt*.json la trae.
+    csel_ = EDIC / "scripts" / "verificar" / "caja_seleccion.py"
+    if csel_.exists() and ("--caja-seleccion" in (json.dumps(cfg.get(folder, "cartel") or "", ensure_ascii=False)
+                                                  + str(cfg.get(folder, "cartel_opts", "") or ""))
+                           or any("caja_seleccion" in f.read_text(encoding="utf-8", errors="ignore") for f in edir.glob("final_txt*.json"))):
+        nuevos.append(("caja_seleccion", csel_))
     mp_ = EDIC / "scripts" / "verificar" / "micro_plano.py"
     if mp_.exists() and (edir / "timeline.json").exists():
         nuevos.append(("micro_plano", mp_))
