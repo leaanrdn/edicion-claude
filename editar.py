@@ -78,11 +78,14 @@ el paso `subs` corre antes su `--verificar` y para en rojo si los presets no cub
 última palabra → sólo mide) y deja `<pieza>/edit/_AUTOCORRECCION.md`; lo que pide criterio queda en rojo. `--sin-autocorregir`
 o `EDITAR_SIN_AUTOCORREGIR=1` lo apagan (así lo llama el propio autocorregir, sin recursión).
 
-⭐ 01-11: `"sub_encima_cartel": true` (pieza o `_default`; APAGADO por default) → el SUB va DELANTE de la caja/texto del cartel
-(Leandro, H66-R4 ad2: «el fondo del cartel tapa el sub, poné el sub ADELANTE»). En el paso `cartel` la cadena de rótulos +
+⭐ 01-11 15:1x (Leandro: «primero cartel, luego subs»): ORDEN DE CAPAS = el SUB va DELANTE de la caja/texto del cartel, POR
+DEFAULT (`"sub_encima_cartel": false` en la pieza o `_default` = el orden viejo). En el paso `cartel` la cadena de rótulos +
 carteles parte de la base SIN subtítulos (`av_nosubs[_detras].mp4`) y cierra con `scripts/componer/sub_encima_cartel.py`
 (quema master.ass encima de final_txt.mp4, mismo filtro/codificador que subs.py, una sola vez). `final.mp4` no cambia.
-Subtítulo de Remotion → el paso queda en rojo (NO SOPORTADO). Lo respetan `--desde subs|cartel`, fx, parche_ventana y el completo.
+Quién decide = `sub_encima_cartel.decidir` (única fuente) y el paso lo DICE en el log: sin la clave queda el orden VIEJO con
+subtítulo de Remotion, en una pieza YA ENTREGADA en el orden viejo (final_txt.mp4 sin `edit/_sub_encima_marca.json`: toda
+corrección conserva su orden) o si final.mp4 no sale de la base; `true` explícito pasa una entregada al nuevo y, si no se
+puede (Remotion…), el paso queda en ROJO. Lo respetan `--desde subs|cartel`, fx, parche_ventana y el completo.
 
 Si la tanda ya trae `_mapa.json` (folder -> [pieza, avatar, avatar2, karaoke]) se usa
 para el nombre del entregable y el color del karaoke, sin duplicar nada.
@@ -342,6 +345,11 @@ def verificar_mp4_paso(paso, tanda, folder, cfg, cs, t0, dry):
         f.unlink(missing_ok=True)
     antes = ENV.get("EDICION_NO_NVENC")
     ENV["EDICION_NO_NVENC"] = "1"
+    if paso == "cartel" and any("sub_encima_cartel.py" in str(x) for c in cs for x in c):
+        # 01-11: la cadena se repite desde la base sin subs → la marca vuelve a «pendiente» (si no, el sub no se re-quema)
+        sys.path.insert(0, str(EDIC / "scripts" / "componer"))
+        import sub_encima_cartel as _SEC
+        _SEC.fijar_orden(tanda / folder / "edit", _SEC.NUEVO)
     try:
         t1 = time.time()
         rc = 0
@@ -723,6 +731,7 @@ def cmds_pieza(paso, tanda, folder, cfg, o, rehacer_job, dry=False):
     · build → `reaplicar_tras_build.py` (caches viejos + cards_detras si hay cards/cards.json + inserts_detras si hay
       edit/inserts_detras.json (30-10) + zoom_tramos si hay edit/zooms.json)
     · cartel → `iconos_aplicar.py` (si hay edit/iconos_tachados.json; después del cartel, antes de fx)"""
+    _ORDEN_CARTEL.pop(folder, None)        # 01-11: la decisión de orden vale sólo para ESTE armado del paso cartel
     cs = _cmds_pieza(paso, tanda, folder, cfg, o, rehacer_job, dry)
     if cs is None:
         return cs
@@ -732,30 +741,42 @@ def cmds_pieza(paso, tanda, folder, cfg, o, rehacer_job, dry=False):
         cs = list(cs) + [py(EDIC / "scripts" / "componer" / "reaplicar_tras_build.py", str(tanda), folder)]
     if paso == "cartel" and (d / "edit" / "iconos_tachados.json").exists():
         cs = list(cs) + [py(EDIC / "scripts" / "componer" / "iconos_aplicar.py", str(tanda), folder)]
-    # 01-11 (H66-R4 ad2): `"sub_encima_cartel": true` → el sub se quema AL FINAL del paso, encima de cartel + rótulos + íconos
-    # (la cadena partió de la base sin subs: `_cmds_pieza`). Sin cartel/rótulos el paso no deja final_txt: nada que hacer.
-    if paso == "cartel" and sub_encima(cfg, folder):
-        if cs:
-            cs = list(cs) + [py(EDIC / "scripts" / "componer" / "sub_encima_cartel.py", str(tanda), folder)]
-        else:
-            print(f"   – {folder}: `sub_encima_cartel` sin cartel ni rótulos — el sub queda como está en final.mp4")
+    # 01-11 15:1x (DEFAULT: «primero cartel, luego subs»): en el orden NUEVO el sub se quema AL FINAL del paso, encima de cartel +
+    # rótulos + íconos (la cadena partió de la base sin subs: `_cmds_pieza`). Sólo si `_cmds_pieza` decidió el orden nuevo, que
+    # exige cartel o rótulos: los íconos SOLOS parten de final.mp4 (ya con el sub) y re-quemarlo sería un sub doble.
+    dec = _ORDEN_CARTEL.pop(folder, None) if paso == "cartel" else None
+    if dec and dec["orden"] == "nuevo" and cs:
+        cs = list(cs) + [py(EDIC / "scripts" / "componer" / "sub_encima_cartel.py", str(tanda), folder)]
     return cs
 
 
-def sub_encima(cfg, folder):
-    """01-11: ¿la pieza declara `"sub_encima_cartel": true` (pieza o `_default`)? Sólo `true` explícito."""
-    return cfg.get(folder, "sub_encima_cartel") is True
+# 01-11 15:1x: la decisión del orden de capas que tomó `_cmds_pieza("cartel")`, para que `cmds_pieza` cierre el paso con ella
+_ORDEN_CARTEL = {}
+
+
+def sub_encima(cfg, folder, edit=None):
+    """01-11 15:1x: ¿sub ENCIMA del cartel? = `sub_encima_cartel.activo` (DEFAULT encendido; sólo `false` explícito lo apaga). Con
+    `edit`, el orden EFECTIVO (pieza entregada en el orden viejo, Remotion…)."""
+    sys.path.insert(0, str(EDIC / "scripts" / "componer"))
+    import sub_encima_cartel as _SEC
+    return _SEC.activo(cfg_orden(cfg, folder), edit)
+
+
+def cfg_orden(cfg, folder):
+    """Lo que `sub_encima_cartel.decidir` lee de la config resuelta (pieza > `_default`)."""
+    return {k: v for k in ("sub_encima_cartel", "estilo", "motor") if (v := cfg.get(folder, k)) is not None}
 
 
 def base_cartel(cfg, folder, edit):
-    """De qué parte la cadena de rótulos + carteles: `final.mp4` (siempre) o, con `sub_encima_cartel`, la base SIN subtítulos que
-    quema subs.py (el sub se re-quema encima al final del paso). Devuelve (Path, motivo_no_soportado | None)."""
-    if not sub_encima(cfg, folder):
-        return edit / "final.mp4", None
+    """De qué parte la cadena de rótulos + carteles y en qué ORDEN de capas (`sub_encima_cartel.decidir`, única fuente):
+    orden «nuevo» → la base SIN subtítulos que quema subs.py (el sub se re-quema encima al final del paso); «viejo» → `final.mp4`.
+    Devuelve (Path, dec) — dec = {orden, motivo, rojo, explicito, entregada}."""
     sys.path.insert(0, str(EDIC / "scripts" / "componer"))
     import sub_encima_cartel as _SEC
-    mot = _SEC.motivo_no_soportado({"estilo": cfg.get(folder, "estilo"), "motor": cfg.get(folder, "motor")}, edit)
-    return _SEC.base_sin_subs(edit), mot
+    dec = _SEC.decidir(cfg_orden(cfg, folder), edit)
+    if dec["orden"] == _SEC.NUEVO and not dec["rojo"]:
+        return _SEC.base_sin_subs(edit), dec
+    return edit / "final.mp4", dec
 
 
 def _cmds_pieza(paso, tanda, folder, cfg, o, rehacer_job, dry=False):
@@ -1067,15 +1088,24 @@ def _cmds_pieza(paso, tanda, folder, cfg, o, rehacer_job, dry=False):
                     return None
                 cfg.ed = cfg._leer(tanda / "_edicion.json")
         txt = cfg.get(folder, "cartel")
-        # ⭐ 01-11 (Leandro, H66-R4 ad2: «el fondo del cartel tapa el sub, poné el sub ADELANTE nada más»): con
-        # `"sub_encima_cartel": true` la cadena parte de la base SIN subtítulos y `cmds_pieza` cierra el paso con
-        # `sub_encima_cartel.py` (master.ass encima). Sin la clave, `base` = final.mp4 como siempre.
-        base, mot = base_cartel(cfg, folder, edit)
-        if mot and (txt or cfg.get(folder, "rotulos")):
-            print(f"   !! {folder}: `sub_encima_cartel` NO SOPORTADO — {mot}")
-            return None
-        if base.name != "final.mp4" and (txt or cfg.get(folder, "rotulos")):
-            print(f"   sub encima del cartel: el cartel se dibuja sobre {base.name}; el sub se quema encima al final del paso")
+        # ⭐ 01-11 15:1x (Leandro: «primero cartel, luego subs» = DEFAULT; nació en H66-R4 ad2): orden NUEVO → la cadena parte de
+        # la base SIN subtítulos y `cmds_pieza` cierra el paso con `sub_encima_cartel.py` (master.ass encima). Orden VIEJO (`false`
+        # explícito, Remotion, pieza entregada así…) → `base` = final.mp4 como siempre. La decisión SE DICE en el log y queda en la
+        # marca ANTES de la cadena (un corte a mitad no cambia el orden de la pieza).
+        base = edit / "final.mp4"
+        if txt or cfg.get(folder, "rotulos"):
+            base, dec = base_cartel(cfg, folder, edit)
+            if dec["rojo"]:
+                print(f"   !! {folder}: `\"sub_encima_cartel\": true` NO SOPORTADO — {dec['motivo']}")
+                return None
+            sys.path.insert(0, str(EDIC / "scripts" / "componer"))
+            import sub_encima_cartel as _SEC
+            print(f"   {folder}: {_SEC.texto_orden(dec)}")
+            if dec["orden"] == _SEC.NUEVO:
+                print(f"   sub encima del cartel: el cartel se dibuja sobre {base.name}; el sub se quema encima al final del paso")
+            if not dry:
+                _SEC.fijar_orden(edit, dec["orden"])
+            _ORDEN_CARTEL[folder] = dec
         # `"rotulos": [{"texto": "DÍA 0", "desde": 0, "hasta": 1.2, "y": 232, "fs": 72}, …]` (rótulo blanco sin
         # caja, `rotulo_dia.py`): se encadenan ANTES del cartel, partiendo de final.mp4 (o de `base`); el último eslabón
         # escribe final_txt.mp4, que es lo que toma fx. Así `final.mp4` queda sólo con subtítulos.

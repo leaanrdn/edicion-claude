@@ -31,8 +31,11 @@ duplicados, música constante ±1 ms, voz en sincronía, bordes_broll). Rojo = n
 
 ⭐ 01-11 (Leandro, H66-R4 ad2: «necesitás rehacer todo el video para corregir ese simple error del cartel y sub» · «van +28 min cada
 corrección»): un cambio SÓLO de la capa de texto (orden sub/cartel, posición, color del cartel) va por ventana (`--capas texto`):
-  · `"sub_encima_cartel": true` → misma inversión que `editar.py`: base SIN subs [F0,F1) (sin pérdida) → carteles → master.ass
-    ENCIMA (`setpts=(N+F0)`, `venc(job.crf)` = `sub_encima_cartel.quemar`) → apertura → fx.
+  · ORDEN DE CAPAS (01-11 15:1x: el sub ENCIMA del cartel es el DEFAULT; decide `sub_encima_cartel.decidir`): la ventana CONSERVA
+    el orden con que se ENTREGÓ la pieza (marca `edit/_sub_encima_marca.json` → nuevo; `final_txt.mp4` sin marca → viejo) y lo
+    dice; `"sub_encima_cartel": true|false` explícito lo cambia. Orden nuevo = misma inversión que `editar.py`: base SIN subs
+    [F0,F1) (sin pérdida) → carteles → master.ass ENCIMA (`setpts=(N+F0)`, `venc(job.crf)` = `sub_encima_cartel.quemar`) →
+    apertura → fx.
   · cartel SIN `--tapar-cabeza` (mide el pelo/mentón en `av_nosubs_prebroll.mp4`): la ventana va con TIEMPOS ABSOLUTOS (relleno
     negro de F0 cuadros sin pérdida + el a-roll, master.ass, timeline.json y sidecars del proyecto junto al clip) → mide lo MISMO
     que el render completo; al final se quitan los F0 cuadros (sin pérdida). También arregla `--clave R:segundo` (absoluto).
@@ -43,7 +46,7 @@ corrección»): un cambio SÓLO de la capa de texto (orden sub/cartel, posición
 NO SOPORTADO (sale con error, «usar la ruta completa»): ventana que toca los primeros 0,4 s (apertura agresiva) · rótulos en la
 ventana · apertura zoom (estándar / zoom_kf / zoom_in_borroso) · zoom / pantalla verde / insert de compose.json con la capa video ·
 presets con sfx · fx con sonido en las luces · cambio del HABLA (`--habla`: mapeo de todos los json de tiempos, sin hacer) ·
-`sub_encima_cartel` con subtítulo de Remotion · pieza sin `final` previo.
+`"sub_encima_cartel": true` con subtítulo de Remotion (sin la clave: orden viejo, se dice) · pieza sin `final` previo.
 """
 import argparse
 import json
@@ -792,14 +795,21 @@ def main():
                      f"con su propia cadena)")
     ap_agresiva = o_fx["apertura"] == "agresiva"
     ap_whip = o_fx["apertura"] == "whip"
-    # 01-11 (H66-R4 ad2): `"sub_encima_cartel": true` (con cartel o rótulos, como editar.py) → la ventana repite la inversión
+    # 01-11 15:1x: ORDEN DE CAPAS (con cartel o rótulos, como editar.py) = `sub_encima_cartel.decidir` (única fuente): la ventana
+    # CONSERVA el orden con que se entregó (marca → nuevo · final_txt sin marca → viejo · sin final_txt → el default, nuevo);
+    # `true`/`false` explícito (en la pieza o en `--edicion-merge`) lo cambia; `true` imposible (Remotion…) = NO SOPORTADO.
     import sub_encima_cartel as SEC
-    sec = SEC.activo(ed_p) and bool(ed_p.get("cartel") or ed_p.get("rotulos"))
-    if sec:
-        _mot = SEC.motivo_no_soportado(ed_p, E)
-        if _mot:
-            no_soportado(f"`sub_encima_cartel`: {_mot}")
-        print(f"   sub ENCIMA del cartel (`sub_encima_cartel`): base {SEC.base_sin_subs(E).name} → cartel → master.ass encima")
+    sec = False
+    orden_parche = None
+    if ed_p.get("cartel") or ed_p.get("rotulos"):
+        _dec = SEC.decidir(ed_p, E, procedencia=False)
+        if _dec["rojo"]:
+            no_soportado(f"`sub_encima_cartel: true`: {_dec['motivo']}")
+        sec = _dec["orden"] == SEC.NUEVO
+        orden_parche = _dec["orden"]
+        print(f"   {SEC.texto_orden(_dec)}")
+        if sec:
+            print(f"   sub ENCIMA del cartel: base {SEC.base_sin_subs(E).name} → cartel → master.ass encima")
     sfx = rd(E / "presets_sfx.json", {}).get("sfx", [])
     if sfx:
         no_soportado("la pieza trae presets con sfx (pops mezclados al audio): re-mezclar el audio con ellos no está soportado")
@@ -1112,6 +1122,11 @@ def main():
         for f, nom in ((EC / "split.json", "split.json"), (EC / "job.json", "job.json")):
             if f.exists() and (a.split_json if nom == "split.json" else a.job_merge):
                 shutil.copy2(f, E / nom)
+        if orden_parche and SEC.orden_en_disco(E) != orden_parche:
+            # 01-11 15:1x: `true`/`false` explícito CAMBIÓ el orden de capas del entregable → queda escrito en la marca, así las
+            # correcciones que vengan (editar.py, otro parche, el gate) conservan ESTE orden aunque después se borre la clave
+            (E / SEC.MARCA).write_text(json.dumps({"orden": orden_parche, "por": "parche_ventana"}, ensure_ascii=False), encoding="utf-8")
+            print(f"   orden de capas del entregable → {orden_parche} (marca {SEC.MARCA})")
         meta = json.loads((ST / "_parche.json").read_text(encoding="utf-8"))
         meta["viejo"] = str(E / "_parche_prev.mp4")
         (E / "_parche.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")

@@ -393,15 +393,18 @@ def es_del_sub(linea, texto, palabras):
 
 
 def sub_encima_de(e):
-    """¿la pieza declara `"sub_encima_cartel": true` (pieza o `_default`)? Ver scripts/componer/sub_encima_cartel.py."""
+    """¿el video MEDIDO tiene el sub ENCIMA del cartel? (01-11 15:1x: es el DEFAULT del motor, pero una pieza entregada antes
+    conserva el orden viejo) → el orden EN DISCO de `scripts/componer/sub_encima_cartel.py` (`orden_en_disco`: marca
+    `edit/_sub_encima_marca.json`), o `"sub_encima_cartel": true` explícito (ventana de `parche_ventana` sobre una vieja)."""
     import json
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "componer"))
+    import sub_encima_cartel as _SEC
     try:
         todo = json.loads((e.parent.parent / "_edicion.json").read_text(encoding="utf-8"))
     except Exception:  # noqa: BLE001
-        return False
-    pz = todo.get(e.parent.name, {}) or {}
-    v = pz.get("sub_encima_cartel", (todo.get("_default", {}) or {}).get("sub_encima_cartel"))
-    return v is True
+        todo = {}
+    cfg_p = {**(todo.get("_default", {}) or {}), **(todo.get(e.parent.name, {}) or {})}
+    return _SEC.orden_en_disco(e) == _SEC.NUEVO or _SEC.explicito(cfg_p) is True
 
 
 def ventanas_cartel(e):
