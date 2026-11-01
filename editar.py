@@ -565,11 +565,30 @@ def ruta(x, base):
     return p if p.is_absolute() else (base / p).resolve()
 
 
+def dir_entrega(cfg, folder):
+    """Carpeta de entrega de la pieza (`_edicion.json[adN].entrega`, default FINAL CLAUDE).
+    ⛔ 01-11: con `FINAL_CLAUDE` en el entorno (sombra_tanda / prueba sobre una COPIA de la tanda) una `entrega` ABSOLUTA que cae
+    fuera de esa carpeta se RE-ENRAÍZA dentro de ella (misma subcarpeta): antes ganaba la absoluta y la prueba escribía el
+    entregable REAL (H66-R4 ad2 V2 pisado 01-11 14:27; salió idéntico bit a bit)."""
+    d = ruta(cfg.get(folder, "entrega", ENTREGA), EDIC)
+    if os.environ.get("FINAL_CLAUDE"):
+        base = ENTREGA.resolve()
+        real = (Path.home() / "Downloads" / "FINAL CLAUDE").resolve()
+        try:
+            d.resolve().relative_to(base)
+        except ValueError:
+            try:
+                d = base / d.resolve().relative_to(real)
+            except ValueError:
+                d = base / d.name
+    return d
+
+
 def entregable(tanda, folder, cfg):
     """⛔ RÉPLICA (03-10, RETRO 02-10 E3): con planos de la referencia SIN material el entregable es PROVISORIO y no
     va a FINAL CLAUDE. -> (Path, faltan[str], ref|None). La usan `fx`, `qa_final`, `cierre` y `cierre_pieza.py`."""
     pieza = cfg.pieza_nombre(folder)
-    final_dir = ruta(cfg.get(folder, "entrega", ENTREGA), EDIC)
+    final_dir = dir_entrega(cfg, folder)
     try:
         sys.path.insert(0, str(EDIC / "scripts" / "verificar"))
         import estructura_referencia as er
@@ -744,7 +763,7 @@ def _cmds_pieza(paso, tanda, folder, cfg, o, rehacer_job, dry=False):
     edit = d / "edit"
     job = edit / "job.json"
     pieza = cfg.pieza_nombre(folder)
-    final_dir = ruta(cfg.get(folder, "entrega", ENTREGA), EDIC)
+    final_dir = dir_entrega(cfg, folder)
     sb = storyboard_de(d)
 
     # ⭐ VO SOBRE B-ROLL EN LA MISMA RUTA (01-10, OK de Leandro; R68-ad2 costó 6 corridas encadenadas a mano):
@@ -1160,6 +1179,11 @@ def _cmds_pieza(paso, tanda, folder, cfg, o, rehacer_job, dry=False):
         # acá, siempre al final: un `--desde subs|cartel|fx` ya no los borra. Sin la clave NO se agrega nada (neutro). Gate: `presencia_capas`.
         if cfg.get(folder, "post_fx"):
             cs.append(py(EDIC / "scripts" / "componer" / "post_fx.py", str(tanda), folder, "--aplicar", "--out", str(out)))
+        # 01-11 (H66 R4 ad2): FOUNDER (hay edit/spine_fv4.wav) → `final_sinmusica` TAMBIÉN acá, último (remux de segundos,
+        # idempotente; el `cierre` lo vuelve a correr y queda «al día»). Con `--hasta fx` el cierre no corre: el remux quedaba más
+        # viejo que el entregable y `hook_mas_cuerpo.py` frenaba («final_sinmusica MÁS VIEJO»).
+        if (edit / "spine_fv4.wav").exists():
+            cs.append(py(EDIC / "scripts" / "componer" / "final_sinmusica.py", str(tanda), folder, "--out", str(out)))
         return cs
 
     if paso == "qa_final":
@@ -1285,7 +1309,7 @@ def estado(tanda, cfg, piezas):
         # estado decía «listo»). Capa vieja = hay que rehacer desde ahí. El job NO entra en la cadena:
         # un parche de `fix` al job es legítimo sin rebuild (sólo rehace subs; R66-c6 11:09).
         capas = [edit / "job.json", edit / "av_nosubs.mp4", edit / "final.mp4",
-                 ruta(cfg.get(f, "entrega", ENTREGA), EDIC) / f"{tanda.name}-{pieza}.mp4"]
+                 dir_entrega(cfg, f) / f"{tanda.name}-{pieza}.mp4"]
         ok, prev = [], 0.0
         for i, c in enumerate(capas):
             vale = c.exists() and (not ok or ok[-1]) and c.stat().st_mtime >= prev
@@ -1781,7 +1805,9 @@ def main(argv):
         est = EDIC / "scripts" / "verificar" / "estado_tanda.py"
         if est.exists():
             print()
-            subprocess.run(py(est, tanda.name, "--cerro", piezas[0]), check=False, **_SV)
+            # 01-11: la RUTA, no el nombre: `_ruta.tanda(nombre)` arma Downloads/<T> y una FOUNDER vive en Downloads/FOUNDER/<T>
+            # → «!! no existe C:\Users\user\Downloads\FOUNDER-H68-R3-GINKGO» al final de cada corrida y el _ESTADO.md no se escribía
+            subprocess.run(py(est, str(tanda), "--cerro", piezas[0]), check=False, **_SV)
     return 0
 
 
