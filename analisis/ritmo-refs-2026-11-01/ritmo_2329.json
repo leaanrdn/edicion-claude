@@ -1,0 +1,6577 @@
+{
+ "v17": {
+  "dur": 42.3,
+  "oraciones": [
+   {
+    "t0": 0.0,
+    "t1": 2.8,
+    "texto": "¿Crees que estás comiendo proteína hasta que la empanas?",
+    "momento": "hook"
+   },
+   {
+    "t0": 2.98,
+    "t1": 5.88,
+    "texto": "Y ahí cambia completamente el impacto de esa comida.",
+    "momento": "hook"
+   },
+   {
+    "t0": 6.1,
+    "t1": 12.14,
+    "texto": "Porque el pollo, la carne siguen estando, pero ahora vienen acompañados de una carga importante de pan rallado.",
+    "momento": "problema"
+   },
+   {
+    "t0": 12.2,
+    "t1": 18.58,
+    "texto": "Y eso significa más glucosa, más insulina y más dificultad para que tu cuerpo utilice grasa como combustible.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 18.66,
+    "t1": 22.36,
+    "texto": "Por eso muchas personas sienten que comen saludable, pero siguen estancadas.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 22.54,
+    "t1": 24.74,
+    "texto": "No revisan los pequeños detalles.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 24.86,
+    "t1": 28.22,
+    "texto": "Y muchas veces son esos detalles los que explican por qué no bajan grasa.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 28.22,
+    "t1": 30.22,
+    "texto": "La proteína sigue siendo una excelente elección.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 30.38,
+    "t1": 33.06,
+    "texto": "El problema aparece cuando la disfrazas de carbohidrato.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 33.22,
+    "t1": 39.5,
+    "texto": "Si querés aprender cuáles son las mejores formas de cocinar proteínas para favorecer la pérdida de grasa, comentá acá abajo la palabra",
+    "momento": "cta"
+   },
+   {
+    "t0": 39.5,
+    "t1": 42.12,
+    "texto": "proteína y voy a estar mandando una clase completa sobre esto.",
+    "momento": "cta"
+   }
+  ],
+  "eventos": [
+   {
+    "t": 0.0,
+    "t1": 3.56,
+    "rec": "otro",
+    "dice": "«¿Crees que…empanas?»",
+    "nombre": "prop + dedo",
+    "disparo": {
+     "palabra": "¿Crees",
+     "tipo": "inicio de oracion",
+     "pausa_antes": 9
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 1.0,
+    "rec": "zoom_progresivo",
+    "t1": 2.0,
+    "escala": 1.07,
+    "disparo": {
+     "palabra": "comiendo",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 2.88,
+    "rec": "zoom_seco",
+    "escala": 0.708,
+    "disparo": {
+     "palabra": "Y",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.18
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 2.96,
+    "t1": 2.96,
+    "rec": "otro",
+    "dice": "«Y ahí cambia»",
+    "nombre": "JUMP CUT UNZOOM ×0,71",
+    "disparo": {
+     "palabra": "Y",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.18
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 3.56,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "cambia",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 3.56,
+    "t1": 5.92,
+    "rec": "broll",
+    "dice": "«completamente el impacto de esa comida»",
+    "nombre": "b-roll FULL ×2 (corte en 4,40): plato de carne empanada con puré; el tenedor levanta un trozo",
+    "disparo": {
+     "palabra": "cambia",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 4.4,
+    "rec": "corte_suave",
+    "score": 0.21,
+    "disparo": {
+     "palabra": "completamente",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 4.6,
+    "t1": 5.92,
+    "rec": "texto_eventual",
+    "dice": "«el impacto de esa comida»",
+    "nombre": "TRÍO (3 renglones)",
+    "disparo": {
+     "palabra": "el",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 5.88,
+    "rec": "corte_suave",
+    "score": 0.18,
+    "disparo": {
+     "palabra": "comida.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 6.2,
+    "rec": "zoom_progresivo",
+    "t1": 7.52,
+    "escala": 1.11,
+    "disparo": {
+     "palabra": "Porque",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.22
+    },
+    "momento": "problema"
+   },
+   {
+    "t": 9.44,
+    "rec": "zoom_progresivo",
+    "t1": 9.84,
+    "escala": 0.93,
+    "disparo": {
+     "palabra": "de",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "problema"
+   },
+   {
+    "t": 9.84,
+    "rec": "zoom_progresivo",
+    "t1": 10.48,
+    "escala": 1.08,
+    "disparo": {
+     "palabra": "carga",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "problema"
+   },
+   {
+    "t": 10.92,
+    "rec": "zoom_progresivo",
+    "t1": 11.68,
+    "escala": 0.94,
+    "disparo": {
+     "palabra": "de",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "problema"
+   },
+   {
+    "t": 11.68,
+    "rec": "zoom_progresivo",
+    "t1": 12.12,
+    "escala": 1.09,
+    "disparo": {
+     "palabra": "rallado.",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "problema"
+   },
+   {
+    "t": 12.16,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "rallado.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "problema"
+   },
+   {
+    "t": 12.16,
+    "t1": 15.8,
+    "rec": "broll",
+    "dice": "«Y eso significa más glucosa, más insulina…»",
+    "nombre": "b-roll FULL cenital: huevo + pan rallado, manos empanando (1 clip de 3,64 s)",
+    "disparo": {
+     "palabra": "rallado.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "problema"
+   },
+   {
+    "t": 15.8,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "dificultad",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 15.88,
+    "rec": "zoom_progresivo",
+    "t1": 17.0,
+    "escala": 0.92,
+    "disparo": {
+     "palabra": "para",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 17.0,
+    "rec": "zoom_progresivo",
+    "t1": 17.68,
+    "escala": 1.11,
+    "disparo": {
+     "palabra": "utilice",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 18.28,
+    "rec": "zoom_progresivo",
+    "t1": 19.04,
+    "escala": 0.94,
+    "disparo": {
+     "palabra": "combustible.",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 21.16,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "saludable,",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 21.16,
+    "t1": 22.4,
+    "rec": "broll",
+    "dice": "«pero siguen estancadas»",
+    "nombre": "b-roll FULL: panza de mujer (top blanco, jean)",
+    "disparo": {
+     "palabra": "saludable,",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 22.32,
+    "rec": "corte_suave",
+    "score": 0.17,
+    "disparo": {
+     "palabra": "estancadas.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 24.56,
+    "rec": "zoom_progresivo",
+    "t1": 25.28,
+    "escala": 0.91,
+    "disparo": {
+     "palabra": "detalles.",
+     "tipo": "inicio de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 26.28,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "detalles",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 26.28,
+    "t1": 28.28,
+    "rec": "broll",
+    "dice": "«los que explican por qué no bajan grasa»",
+    "nombre": "b-roll FULL: manos empanando pollo",
+    "disparo": {
+     "palabra": "detalles",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 28.24,
+    "rec": "corte_suave",
+    "score": 0.22,
+    "disparo": {
+     "palabra": "grasa.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 30.12,
+    "rec": "zoom_progresivo",
+    "t1": 31.0,
+    "escala": 0.89,
+    "disparo": {
+     "palabra": "elección.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 31.48,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "la",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 31.48,
+    "t1": 33.08,
+    "rec": "broll",
+    "dice": "«cuando la disfrazás de carbohidrato»",
+    "nombre": "b-roll FULL: milanesa cortada en primer plano",
+    "disparo": {
+     "palabra": "la",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 33.08,
+    "rec": "corte_suave",
+    "score": 0.23,
+    "disparo": {
+     "palabra": "carbohidrato.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 36.48,
+    "rec": "zoom_progresivo",
+    "t1": 37.04,
+    "escala": 0.9,
+    "disparo": {
+     "palabra": "proteínas",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "cta"
+   },
+   {
+    "t": 37.04,
+    "rec": "zoom_progresivo",
+    "t1": 37.68,
+    "escala": 1.14,
+    "disparo": {
+     "palabra": "favorecer",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "cta"
+   },
+   {
+    "t": 39.44,
+    "t1": 42.2,
+    "rec": "otro",
+    "dice": "«la palabra proteína y voy a estar mandando…»",
+    "nombre": "CTA ENCIENDE «'PROTEÍNA'»",
+    "disparo": {
+     "palabra": "palabra",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "cta"
+   },
+   {
+    "t": 40.88,
+    "rec": "zoom_progresivo",
+    "t1": 41.52,
+    "escala": 1.06,
+    "disparo": {
+     "palabra": "una",
+     "tipo": "numero",
+     "pausa_antes": 0.0
+    },
+    "momento": "cta"
+   }
+  ],
+  "n_seguros": 6,
+  "n_dudosos": 22,
+  "zoom_secos": [
+   {
+    "t": 2.88,
+    "hasta": 2.96,
+    "escala": 0.708,
+    "efimero": null,
+    "dentro_plano": [
+     0.0,
+     3.56
+    ]
+   }
+  ],
+  "zoom_prog": [
+   {
+    "t0": 1.0,
+    "t1": 2.0,
+    "escala": 1.07,
+    "pct_s": 7
+   },
+   {
+    "t0": 6.2,
+    "t1": 7.52,
+    "escala": 1.11,
+    "pct_s": 9
+   },
+   {
+    "t0": 9.44,
+    "t1": 9.84,
+    "escala": 0.93,
+    "pct_s": -16
+   },
+   {
+    "t0": 9.84,
+    "t1": 10.48,
+    "escala": 1.08,
+    "pct_s": 13
+   },
+   {
+    "t0": 10.92,
+    "t1": 11.68,
+    "escala": 0.94,
+    "pct_s": -8
+   },
+   {
+    "t0": 11.68,
+    "t1": 12.12,
+    "escala": 1.09,
+    "pct_s": 20
+   },
+   {
+    "t0": 15.88,
+    "t1": 17.0,
+    "escala": 0.92,
+    "pct_s": -7
+   },
+   {
+    "t0": 17.0,
+    "t1": 17.68,
+    "escala": 1.11,
+    "pct_s": 17
+   },
+   {
+    "t0": 18.28,
+    "t1": 19.04,
+    "escala": 0.94,
+    "pct_s": -8
+   },
+   {
+    "t0": 24.56,
+    "t1": 25.28,
+    "escala": 0.91,
+    "pct_s": -13
+   },
+   {
+    "t0": 30.12,
+    "t1": 31.0,
+    "escala": 0.89,
+    "pct_s": -13
+   },
+   {
+    "t0": 36.48,
+    "t1": 37.04,
+    "escala": 0.9,
+    "pct_s": -18
+   },
+   {
+    "t0": 37.04,
+    "t1": 37.68,
+    "escala": 1.14,
+    "pct_s": 22
+   },
+   {
+    "t0": 40.88,
+    "t1": 41.52,
+    "escala": 1.06,
+    "pct_s": 10
+   }
+  ],
+  "n_tabla": 9
+ },
+ "v18": {
+  "dur": 30.4,
+  "oraciones": [
+   {
+    "t0": 0.0,
+    "t1": 6.08,
+    "texto": "Si querés aprender a hacer este tipo de títulos pero no tenés mucho tiempo para estar editando, hoy te traigo una fórmula sencilla para",
+    "momento": "hook"
+   },
+   {
+    "t0": 6.08,
+    "t1": 7.34,
+    "texto": "que apliques en todos tus vídeos.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 7.44,
+    "t1": 13.58,
+    "texto": "Es tan fácil como colocar una palabra grande junto con una frase pequeña y a esto añadirle stickers, obteniendo",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 13.58,
+    "t1": 15.1,
+    "texto": "resultados como estos.",
+    "momento": "prueba"
+   },
+   {
+    "t0": 15.96,
+    "t1": 21.72,
+    "texto": "Como tip extra podemos jugar con las combinaciones de fuente para lograr algo mucho más variado, como por ejemplo esto,",
+    "momento": "prueba"
+   },
+   {
+    "t0": 21.98,
+    "t1": 22.84,
+    "texto": "esto o esto.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 23.0,
+    "t1": 28.76,
+    "texto": "Y para que no pierdas tiempo buscando, comenta la palabra fuente y te enviamos un listado con más de 10 combinaciones listas para usar.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 28.76,
+    "t1": 30.14,
+    "texto": "Y seguinos para más consejos.",
+    "momento": "cta"
+   }
+  ],
+  "eventos": [
+   {
+    "t": 0.07,
+    "t1": 2.03,
+    "rec": "texto_eventual",
+    "dice": "«Si querés aprender a hacer este tipo de títulos»",
+    "nombre": "TÍTULO: «cómo hacer / títulos / llamativos» + ✍️",
+    "disparo": {
+     "palabra": "Si",
+     "tipo": "inicio de oracion",
+     "pausa_antes": 9
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 1.97,
+    "rec": "zoom_seco_mantenido",
+    "escala": 1.214,
+    "disparo": {
+     "palabra": "títulos",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 2.83,
+    "t1": 3.17,
+    "rec": "texto_eventual",
+    "dice": "«tenés mucho tiempo»",
+    "nombre": "TÍTULO «pero no tenés mucho / TIEMPO» + ⏰",
+    "disparo": {
+     "palabra": "mucho",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 3.47,
+    "t1": 4.2,
+    "rec": "insert",
+    "dice": "«para estar editando»",
+    "nombre": "INSERT MEME: GIF de un gato tecleando en una laptop, ≈ 580x580 px (54 % del ancho), centrado, TAPA L",
+    "disparo": {
+     "palabra": "para",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 4.2,
+    "rec": "corte_suave",
+    "score": 0.25,
+    "disparo": {
+     "palabra": "editando,",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 5.23,
+    "rec": "zoom_seco_mantenido",
+    "escala": 1.209,
+    "disparo": {
+     "palabra": "fórmula",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 5.33,
+    "t1": 5.83,
+    "rec": "texto_eventual",
+    "dice": "«una fórmula sencilla»",
+    "nombre": "TÍTULO «una fórmula / SENCILLA» (cian)",
+    "disparo": {
+     "palabra": "fórmula",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 6.6,
+    "t1": 7.27,
+    "rec": "texto_eventual",
+    "dice": "«en todos tus videos»",
+    "nombre": "PALABRAS ALREDEDOR: «en» arriba a la izq., «todos» a la der. de la frente, «tus» a la izq. de la car",
+    "disparo": {
+     "palabra": "en",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 7.3,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "vídeos.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 7.3,
+    "t1": 7.3,
+    "rec": "cambio_formato",
+    "dice": "—",
+    "nombre": "cambio de presentador (chica)",
+    "disparo": {
+     "palabra": "vídeos.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 9.17,
+    "t1": 12.93,
+    "rec": "texto_eventual",
+    "dice": "«una palabra grande junto con una frase pequeña»",
+    "nombre": "TÍTULO «GRANDE / frase pequeña» (blanco)",
+    "disparo": {
+     "palabra": "palabra",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 12.27,
+    "t1": 12.27,
+    "rec": "otro",
+    "dice": "«añadirle stickers»",
+    "nombre": "+ sticker hámster con jugo verde que REEMPLAZA la «a» · «frase pequeña» pasa a PÍLDORA cian",
+    "disparo": {
+     "palabra": "añadirle",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 12.83,
+    "rec": "zoom_progresivo",
+    "t1": 13.63,
+    "escala": 1.07,
+    "disparo": {
+     "palabra": "stickers,",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 12.97,
+    "rec": "corte_suave",
+    "score": 0.19,
+    "disparo": {
+     "palabra": "obteniendo",
+     "tipo": "tras pausa 0.30 s",
+     "pausa_antes": 0.3
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 13.63,
+    "rec": "zoom_progresivo",
+    "t1": 14.7,
+    "escala": 0.93,
+    "disparo": {
+     "palabra": "obteniendo",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.3
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 14.63,
+    "t1": 15.87,
+    "rec": "texto_eventual",
+    "dice": "«resultados como estos»",
+    "nombre": "RÁFAGA de 3 ejemplos, 0,40 s cada uno: «outfits / para este verano» (blanco + 👖☀️ + caja AZUL #0076F",
+    "disparo": {
+     "palabra": "estos.",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "prueba"
+   },
+   {
+    "t": 15.9,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "Como",
+     "tipo": "inicio de oracion",
+     "pausa_antes": 0.86
+    },
+    "momento": "prueba"
+   },
+   {
+    "t": 15.9,
+    "t1": 15.9,
+    "rec": "cambio_formato",
+    "dice": "—",
+    "nombre": "cambio de presentador (chico)",
+    "disparo": {
+     "palabra": "Como",
+     "tipo": "inicio de oracion",
+     "pausa_antes": 0.86
+    },
+    "momento": "prueba"
+   },
+   {
+    "t": 18.07,
+    "t1": 19.43,
+    "rec": "texto_eventual",
+    "dice": "«combinaciones de fuente»",
+    "nombre": "TÍTULO «combinaciones de / FUENTES» que CAMBIA DE FUENTE: serif redonda → condensada MAYÚS → cursiva",
+    "disparo": {
+     "palabra": "combinaciones",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "prueba"
+   },
+   {
+    "t": 18.53,
+    "rec": "zoom_seco_mantenido",
+    "escala": 1.231,
+    "disparo": {
+     "palabra": "fuente",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "prueba"
+   },
+   {
+    "t": 19.07,
+    "rec": "zoom_progresivo",
+    "t1": 19.77,
+    "escala": 0.92,
+    "disparo": {
+     "palabra": "lograr",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "prueba"
+   },
+   {
+    "t": 19.47,
+    "t1": 20.4,
+    "rec": "otro",
+    "dice": "«algo mucho más variado»",
+    "nombre": "«mucho más» (script) / «VARIADO» (condensada)",
+    "disparo": {
+     "palabra": "algo",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "prueba"
+   },
+   {
+    "t": 19.77,
+    "rec": "zoom_progresivo",
+    "t1": 20.4,
+    "escala": 1.06,
+    "disparo": {
+     "palabra": "mucho",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "prueba"
+   },
+   {
+    "t": 20.33,
+    "rec": "zoom_seco_mantenido",
+    "escala": 0.784,
+    "disparo": {
+     "palabra": "variado,",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "prueba"
+   },
+   {
+    "t": 21.2,
+    "t1": 22.83,
+    "rec": "texto_eventual",
+    "dice": "«como por ejemplo esto, esto o esto»",
+    "nombre": "RÁFAGA de 3: «esto puede / AHORRARTE / dinero» (rosa + 💸 + caja magenta #ED30AE) · «Cómo / INSTRAGRA",
+    "disparo": {
+     "palabra": "ejemplo",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "prueba"
+   },
+   {
+    "t": 22.87,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "esto.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 22.87,
+    "t1": 22.87,
+    "rec": "cambio_formato",
+    "dice": "—",
+    "nombre": "cambio de presentador (chica)",
+    "disparo": {
+     "palabra": "esto.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 22.97,
+    "rec": "zoom_progresivo",
+    "t1": 23.47,
+    "escala": 1.09,
+    "disparo": {
+     "palabra": "Y",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.16
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 24.5,
+    "rec": "corte_suave",
+    "score": 0.17,
+    "disparo": {
+     "palabra": "comenta",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.1
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 24.6,
+    "rec": "zoom_progresivo",
+    "t1": 25.63,
+    "escala": 0.93,
+    "disparo": {
+     "palabra": "comenta",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.1
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 25.33,
+    "t1": 26.83,
+    "rec": "texto_eventual",
+    "dice": "«comenta la palabra fuente»",
+    "nombre": "TÍTULO TIPEADO «\"fuente\"» (cian, entre comillas) + «y te enviamos» chica abajo",
+    "disparo": {
+     "palabra": "fuente",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 25.7,
+    "rec": "zoom_seco_efimero",
+    "escala": 0.931,
+    "disparo": {
+     "palabra": "fuente",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 25.97,
+    "rec": "zoom_progresivo",
+    "t1": 26.7,
+    "escala": 1.08,
+    "disparo": {
+     "palabra": "y",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 27.3,
+    "t1": 28.03,
+    "rec": "otro",
+    "dice": "«más de 10 combinaciones»",
+    "nombre": "«10» cian grande + «combinaciones» chica abajo",
+    "disparo": {
+     "palabra": "de",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 27.9,
+    "rec": "zoom_progresivo",
+    "t1": 28.97,
+    "escala": 0.65,
+    "disparo": {
+     "palabra": "combinaciones",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 28.07,
+    "t1": 28.7,
+    "rec": "otro",
+    "dice": "«listas para usar»",
+    "nombre": "«LISTAS» blanco + «para usar»",
+    "disparo": {
+     "palabra": "combinaciones",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 28.2,
+    "rec": "zoom_seco_mantenido",
+    "escala": 0.929,
+    "disparo": {
+     "palabra": "listas",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 28.77,
+    "t1": 30.2,
+    "rec": "sub_estilo",
+    "dice": "«Y seguinos para más consejos»",
+    "nombre": "sub más abajo (y 37-39 %); entra el chico, plano abierto ×0,65 progresivo",
+    "disparo": {
+     "palabra": "usar.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 28.97,
+    "rec": "zoom_progresivo",
+    "t1": 29.4,
+    "escala": 1.13,
+    "disparo": {
+     "palabra": "Y",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "cta"
+   }
+  ],
+  "n_seguros": 3,
+  "n_dudosos": 8,
+  "zoom_secos": [
+   {
+    "t": 1.97,
+    "hasta": 2.07,
+    "escala": 1.214,
+    "efimero": false,
+    "dentro_plano": [
+     0.0,
+     7.3
+    ]
+   },
+   {
+    "t": 5.23,
+    "hasta": 5.33,
+    "escala": 1.209,
+    "efimero": false,
+    "dentro_plano": [
+     0.0,
+     7.3
+    ]
+   },
+   {
+    "t": 18.53,
+    "hasta": 18.63,
+    "escala": 1.231,
+    "efimero": false,
+    "dentro_plano": [
+     15.9,
+     22.867
+    ]
+   },
+   {
+    "t": 20.33,
+    "hasta": 20.43,
+    "escala": 0.784,
+    "efimero": false,
+    "dentro_plano": [
+     15.9,
+     22.867
+    ]
+   },
+   {
+    "t": 25.7,
+    "hasta": 25.8,
+    "escala": 0.931,
+    "efimero": true,
+    "dentro_plano": [
+     22.867,
+     30.394
+    ]
+   },
+   {
+    "t": 28.2,
+    "hasta": 28.3,
+    "escala": 0.929,
+    "efimero": false,
+    "dentro_plano": [
+     22.867,
+     30.394
+    ]
+   }
+  ],
+  "zoom_prog": [
+   {
+    "t0": 12.83,
+    "t1": 13.63,
+    "escala": 1.07,
+    "pct_s": 9
+   },
+   {
+    "t0": 13.63,
+    "t1": 14.7,
+    "escala": 0.93,
+    "pct_s": -6
+   },
+   {
+    "t0": 19.07,
+    "t1": 19.77,
+    "escala": 0.92,
+    "pct_s": -11
+   },
+   {
+    "t0": 19.77,
+    "t1": 20.4,
+    "escala": 1.06,
+    "pct_s": 10
+   },
+   {
+    "t0": 22.97,
+    "t1": 23.47,
+    "escala": 1.09,
+    "pct_s": 17
+   },
+   {
+    "t0": 24.6,
+    "t1": 25.63,
+    "escala": 0.93,
+    "pct_s": -7
+   },
+   {
+    "t0": 25.97,
+    "t1": 26.7,
+    "escala": 1.08,
+    "pct_s": 11
+   },
+   {
+    "t0": 27.9,
+    "t1": 28.97,
+    "escala": 0.65,
+    "pct_s": -33
+   },
+   {
+    "t0": 28.97,
+    "t1": 29.4,
+    "escala": 1.13,
+    "pct_s": 30
+   }
+  ],
+  "n_tabla": 19
+ },
+ "v19": {
+  "dur": 47.2,
+  "oraciones": [
+   {
+    "t0": 0.0,
+    "t1": 3.02,
+    "texto": "Tres efectos de sonido que no pueden faltar en tus videos.",
+    "momento": "hook"
+   },
+   {
+    "t0": 3.32,
+    "t1": 3.8,
+    "texto": "Riser.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 3.98,
+    "t1": 7.08,
+    "texto": "Sirve para generar tensión justo antes de destacar algo.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 7.22,
+    "t1": 8.76,
+    "texto": "Pero ojo, no hay que abusar.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 8.86,
+    "t1": 11.36,
+    "texto": "Con usarlo una o dos veces por video, alcanza.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 11.46,
+    "t1": 16.74,
+    "texto": "Lo que yo hago es combinar un riser largo con uno corto y justo en el pico sumo un whoosh.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 18.18,
+    "t1": 20.3,
+    "texto": "Lo que me lleva al segundo sonido.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 20.46,
+    "t1": 20.94,
+    "texto": "Whooshes.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 20.98,
+    "t1": 23.26,
+    "texto": "Pero no el típico que ya escuchaste mil veces.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 24.36,
+    "t1": 26.62,
+    "texto": "Sirven para acompañar el movimiento de una acción.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 26.86,
+    "t1": 28.16,
+    "texto": "Estos son los que más uso.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 30.76,
+    "t1": 31.68,
+    "texto": "Por último,",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 32.06,
+    "t1": 32.3,
+    "texto": "clics.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 32.5,
+    "t1": 34.08,
+    "texto": "Por favor, no uses más este.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 35.12,
+    "t1": 36.72,
+    "texto": "Mejor usa estilo iPhone",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 37.34,
+    "t1": 39.68,
+    "texto": "o estos que tienen más personalidad.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 42.48,
+    "t1": 47.08,
+    "texto": "Y si querés una carpeta con efecto de sonido, comentá la palabra sonido y te lo mando por privado.",
+    "momento": "cta"
+   }
+  ],
+  "eventos": [
+   {
+    "t": 0.0,
+    "t1": 1.3,
+    "rec": "texto_eventual",
+    "dice": "«Tres efectos de sonido»",
+    "nombre": "TÍTULO del hook + ZOOM-OUT",
+    "disparo": {
+     "palabra": "Tres",
+     "tipo": "inicio de oracion + numero",
+     "pausa_antes": 9
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 0.07,
+    "rec": "zoom_progresivo",
+    "t1": 0.7,
+    "escala": 0.85,
+    "disparo": {
+     "palabra": "Tres",
+     "tipo": "inicio de oracion + numero",
+     "pausa_antes": 9
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 0.27,
+    "rec": "zoom_seco_mantenido",
+    "escala": 0.935,
+    "disparo": {
+     "palabra": "Tres",
+     "tipo": "inicio de oracion + numero",
+     "pausa_antes": 9
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 1.33,
+    "t1": 2.97,
+    "rec": "otro",
+    "dice": "«que no pueden faltar en tus videos»",
+    "nombre": "FÓRMULA + TACHADO ROJO",
+    "disparo": {
+     "palabra": "que",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 2.97,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "videos.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 2.97,
+    "t1": 3.83,
+    "rec": "transicion",
+    "dice": "«Riser»",
+    "nombre": "FLASH + RAYAS → PLACA DISCO «Riser»",
+    "disparo": {
+     "palabra": "videos.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 3.17,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "Riser.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.3
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 3.87,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "Sirve",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.18
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 3.93,
+    "rec": "zoom_progresivo",
+    "t1": 4.4,
+    "escala": 1.13,
+    "disparo": {
+     "palabra": "Sirve",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.18
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 4.73,
+    "rec": "zoom_progresivo",
+    "t1": 5.27,
+    "escala": 1.08,
+    "disparo": {
+     "palabra": "generar",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 5.6,
+    "t1": 7.07,
+    "rec": "otro",
+    "dice": "«justo antes de destacar algo»",
+    "nombre": "FÓRMULA «justo / antes / algo»",
+    "disparo": {
+     "palabra": "justo",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 7.0,
+    "rec": "zoom_seco_mantenido",
+    "escala": 0.792,
+    "disparo": {
+     "palabra": "algo.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 7.0,
+    "t1": 7.0,
+    "rec": "otro",
+    "dice": "«Pero ojo»",
+    "nombre": "zoom seco ×0,79 + «PERO OJO» (no confirmado)",
+    "disparo": {
+     "palabra": "algo.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 7.97,
+    "t1": 8.83,
+    "rec": "otro",
+    "dice": "«no hay que abusar»",
+    "nombre": "FÓRMULA «no hay / que abusar»",
+    "disparo": {
+     "palabra": "no",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.06
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 8.73,
+    "rec": "zoom_seco_mantenido",
+    "escala": 1.095,
+    "disparo": {
+     "palabra": "abusar.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 11.27,
+    "rec": "zoom_seco_mantenido",
+    "escala": 0.827,
+    "disparo": {
+     "palabra": "alcanza.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.14
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 12.87,
+    "t1": 16.7,
+    "rec": "otro",
+    "dice": "«combinar un riser largo con uno corto… sumo un whoosh»",
+    "nombre": "3 BLOQUES de línea de tiempo",
+    "disparo": {
+     "palabra": "combinar",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 15.43,
+    "rec": "zoom_progresivo",
+    "t1": 16.03,
+    "escala": 1.09,
+    "disparo": {
+     "palabra": "el",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 16.6,
+    "rec": "zoom_progresivo",
+    "t1": 17.8,
+    "escala": 0.91,
+    "disparo": {
+     "palabra": "whoosh.",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 16.7,
+    "t1": 18.27,
+    "rec": "otro",
+    "dice": "(silencio: suena la receta)",
+    "nombre": "DEMO 1: a-roll desenfocado + cabezal",
+    "disparo": {
+     "palabra": "whoosh.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 18.27,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "Lo",
+     "tipo": "inicio de oracion",
+     "pausa_antes": 1.44
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 18.33,
+    "t1": 20.2,
+    "rec": "otro",
+    "dice": "«Lo que me lleva al segundo sonido»",
+    "nombre": "FÓRMULA «lo que me lleva / al segundo / sonido»",
+    "disparo": {
+     "palabra": "Lo",
+     "tipo": "inicio de oracion",
+     "pausa_antes": 1.44
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 18.47,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "Lo",
+     "tipo": "inicio de oracion",
+     "pausa_antes": 1.44
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 19.07,
+    "rec": "zoom_progresivo",
+    "t1": 19.5,
+    "escala": 0.94,
+    "disparo": {
+     "palabra": "lleva",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 20.23,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "sonido.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 20.23,
+    "t1": 20.87,
+    "rec": "insert",
+    "dice": "«Whooshes»",
+    "nombre": "PLACA DISCO «Wooshes»",
+    "disparo": {
+     "palabra": "sonido.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 20.9,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "Whooshes.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.16
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 20.97,
+    "rec": "zoom_progresivo",
+    "t1": 21.9,
+    "escala": 1.17,
+    "disparo": {
+     "palabra": "Whooshes.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.16
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 21.03,
+    "rec": "zoom_seco_mantenido",
+    "escala": 1.095,
+    "disparo": {
+     "palabra": "Pero",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.04
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 21.4,
+    "t1": 23.2,
+    "rec": "otro",
+    "dice": "«Pero no el típico que ya escuchaste mil veces»",
+    "nombre": "FÓRMULA «el típico / que ya escuchaste / 1000 veces»",
+    "disparo": {
+     "palabra": "no",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 21.9,
+    "rec": "zoom_progresivo",
+    "t1": 22.5,
+    "escala": 0.91,
+    "disparo": {
+     "palabra": "típico",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 23.13,
+    "rec": "zoom_seco_mantenido",
+    "escala": 0.843,
+    "disparo": {
+     "palabra": "veces.",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 23.23,
+    "t1": 24.23,
+    "rec": "otro",
+    "dice": "(suena)",
+    "nombre": "DEMO 2 «Woosh»",
+    "disparo": {
+     "palabra": "veces.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 24.23,
+    "rec": "corte_suave",
+    "score": 0.15,
+    "disparo": {
+     "palabra": "Sirven",
+     "tipo": "inicio de oracion",
+     "pausa_antes": 1.1
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 26.1,
+    "rec": "zoom_progresivo",
+    "t1": 26.57,
+    "escala": 0.94,
+    "disparo": {
+     "palabra": "de",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 26.67,
+    "rec": "corte_suave",
+    "score": 0.2,
+    "disparo": {
+     "palabra": "acción.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 26.67,
+    "t1": 28.2,
+    "rec": "otro",
+    "dice": "«Estos son los que más uso»",
+    "nombre": "jump cut + FÓRMULA «estos / son los que / más uso»",
+    "disparo": {
+     "palabra": "acción.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 28.13,
+    "rec": "zoom_seco",
+    "escala": 0.763,
+    "disparo": {
+     "palabra": "uso.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 28.23,
+    "t1": 30.9,
+    "rec": "otro",
+    "dice": "(suenan)",
+    "nombre": "DEMO 3: 3 whooshes",
+    "disparo": {
+     "palabra": null,
+     "tipo": "en pausa/sin voz"
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 28.63,
+    "rec": "zoom_progresivo",
+    "t1": 30.87,
+    "escala": 1.08,
+    "disparo": {
+     "palabra": null,
+     "tipo": "en pausa/sin voz"
+    },
+    "momento": null
+   },
+   {
+    "t": 30.9,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "Por",
+     "tipo": "inicio de oracion",
+     "pausa_antes": 2.6
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 30.9,
+    "t1": 32.27,
+    "rec": "transicion",
+    "dice": "«Por último, clics»",
+    "nombre": "FLASH + RAYAS → PLACA DISCO «Clicks»",
+    "disparo": {
+     "palabra": "Por",
+     "tipo": "inicio de oracion",
+     "pausa_antes": 2.6
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 31.1,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "Por",
+     "tipo": "tras pausa 2.60 s",
+     "pausa_antes": 2.6
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 32.3,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "clics.",
+     "tipo": "inicio de oracion",
+     "pausa_antes": 0.38
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 32.4,
+    "t1": 34.0,
+    "rec": "otro",
+    "dice": "«Por favor, no uses más este»",
+    "nombre": "FÓRMULA «por favor / no uses más / este»",
+    "disparo": {
+     "palabra": "Por",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.2
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 33.8,
+    "rec": "zoom_progresivo",
+    "t1": 34.6,
+    "escala": 0.88,
+    "disparo": {
+     "palabra": "este.",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 34.03,
+    "rec": "corte_suave",
+    "score": 0.19,
+    "disparo": {
+     "palabra": "este.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 34.03,
+    "t1": 35.03,
+    "rec": "otro",
+    "dice": "(suena)",
+    "nombre": "DEMO 4 «Click_Mouse_Click»",
+    "disparo": {
+     "palabra": "este.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 35.17,
+    "rec": "zoom_progresivo",
+    "t1": 35.73,
+    "escala": 1.07,
+    "disparo": {
+     "palabra": "Mejor",
+     "tipo": "inicio de oracion",
+     "pausa_antes": 1.04
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 35.87,
+    "t1": 36.53,
+    "rec": "otro",
+    "dice": "«Mejor usá estilo iPhone»",
+    "nombre": "FÓRMULA «estilo / iPhone»",
+    "disparo": {
+     "palabra": "estilo",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 36.57,
+    "t1": 37.57,
+    "rec": "otro",
+    "dice": "(suena)",
+    "nombre": "DEMO 5 «recording»",
+    "disparo": {
+     "palabra": "iPhone",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 37.8,
+    "rec": "zoom_progresivo",
+    "t1": 38.9,
+    "escala": 1.11,
+    "disparo": {
+     "palabra": "o",
+     "tipo": "tras pausa 0.62 s",
+     "pausa_antes": 0.62
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 38.43,
+    "t1": 39.5,
+    "rec": "otro",
+    "dice": "«o estos que tienen más personalidad»",
+    "nombre": "FÓRMULA «que tienen más / personalidad»",
+    "disparo": {
+     "palabra": "que",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 39.53,
+    "rec": "corte_suave",
+    "score": 0.25,
+    "disparo": {
+     "palabra": "personalidad.",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 39.53,
+    "t1": 42.23,
+    "rec": "otro",
+    "dice": "(suenan)",
+    "nombre": "DEMO 6 «Click Digital 03» ×3",
+    "disparo": {
+     "palabra": "personalidad.",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 42.23,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "Y",
+     "tipo": "inicio de oracion",
+     "pausa_antes": 2.8
+    },
+    "momento": null
+   },
+   {
+    "t": 42.23,
+    "t1": 42.43,
+    "rec": "transicion",
+    "dice": "«Y si querés»",
+    "nombre": "FLASH + RAYAS",
+    "disparo": {
+     "palabra": "Y",
+     "tipo": "inicio de oracion",
+     "pausa_antes": 2.8
+    },
+    "momento": null
+   },
+   {
+    "t": 42.43,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "Y",
+     "tipo": "inicio de oracion",
+     "pausa_antes": 2.8
+    },
+    "momento": "cta"
+   },
+   {
+    "t": 42.43,
+    "t1": 44.57,
+    "rec": "otro",
+    "dice": "«una carpeta con efecto de sonido»",
+    "nombre": "ÍCONO CARPETA",
+    "disparo": {
+     "palabra": "Y",
+     "tipo": "inicio de oracion",
+     "pausa_antes": 2.8
+    },
+    "momento": "cta"
+   },
+   {
+    "t": 43.47,
+    "rec": "zoom_progresivo",
+    "t1": 44.2,
+    "escala": 1.08,
+    "disparo": {
+     "palabra": "carpeta",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "cta"
+   },
+   {
+    "t": 44.47,
+    "rec": "zoom_progresivo",
+    "t1": 45.13,
+    "escala": 1.06,
+    "disparo": {
+     "palabra": "sonido,",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "cta"
+   },
+   {
+    "t": 44.77,
+    "t1": 45.93,
+    "rec": "otro",
+    "dice": "«comentá la palabra»",
+    "nombre": "FÓRMULA «comentá / la palabra»",
+    "disparo": {
+     "palabra": "comentá",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.18
+    },
+    "momento": "cta"
+   },
+   {
+    "t": 45.13,
+    "rec": "zoom_progresivo",
+    "t1": 45.63,
+    "escala": 0.89,
+    "disparo": {
+     "palabra": "la",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "cta"
+   },
+   {
+    "t": 45.4,
+    "t1": 47.1,
+    "rec": "otro",
+    "dice": "«sonido»",
+    "nombre": "SELECCIÓN ARRASTRADA «SONIDO»",
+    "disparo": {
+     "palabra": "palabra",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "cta"
+   },
+   {
+    "t": 46.2,
+    "t1": 47.07,
+    "rec": "otro",
+    "dice": "«y te lo mando por privado»",
+    "nombre": "FÓRMULA «y te lo mando / por privado»",
+    "disparo": {
+     "palabra": "te",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "cta"
+   }
+  ],
+  "n_seguros": 12,
+  "n_dudosos": 24,
+  "zoom_secos": [
+   {
+    "t": 0.27,
+    "hasta": 0.37,
+    "escala": 0.935,
+    "efimero": false,
+    "dentro_plano": [
+     0.0,
+     2.967
+    ]
+   },
+   {
+    "t": 7.0,
+    "hasta": 7.13,
+    "escala": 0.792,
+    "efimero": false,
+    "dentro_plano": [
+     3.867,
+     18.267
+    ]
+   },
+   {
+    "t": 8.73,
+    "hasta": 8.83,
+    "escala": 1.095,
+    "efimero": false,
+    "dentro_plano": [
+     3.867,
+     18.267
+    ]
+   },
+   {
+    "t": 11.27,
+    "hasta": 11.37,
+    "escala": 0.827,
+    "efimero": false,
+    "dentro_plano": [
+     3.867,
+     18.267
+    ]
+   },
+   {
+    "t": 21.03,
+    "hasta": 21.17,
+    "escala": 1.095,
+    "efimero": false,
+    "dentro_plano": [
+     20.9,
+     30.9
+    ]
+   },
+   {
+    "t": 23.13,
+    "hasta": 23.23,
+    "escala": 0.843,
+    "efimero": false,
+    "dentro_plano": [
+     20.9,
+     30.9
+    ]
+   },
+   {
+    "t": 28.13,
+    "hasta": 28.23,
+    "escala": 0.763,
+    "efimero": null,
+    "dentro_plano": [
+     20.9,
+     30.9
+    ]
+   }
+  ],
+  "zoom_prog": [
+   {
+    "t0": 0.07,
+    "t1": 0.7,
+    "escala": 0.85,
+    "pct_s": -24
+   },
+   {
+    "t0": 3.93,
+    "t1": 4.4,
+    "escala": 1.13,
+    "pct_s": 27
+   },
+   {
+    "t0": 4.73,
+    "t1": 5.27,
+    "escala": 1.08,
+    "pct_s": 15
+   },
+   {
+    "t0": 15.43,
+    "t1": 16.03,
+    "escala": 1.09,
+    "pct_s": 16
+   },
+   {
+    "t0": 16.6,
+    "t1": 17.8,
+    "escala": 0.91,
+    "pct_s": -7
+   },
+   {
+    "t0": 19.07,
+    "t1": 19.5,
+    "escala": 0.94,
+    "pct_s": -14
+   },
+   {
+    "t0": 20.97,
+    "t1": 21.9,
+    "escala": 1.17,
+    "pct_s": 18
+   },
+   {
+    "t0": 21.9,
+    "t1": 22.5,
+    "escala": 0.91,
+    "pct_s": -14
+   },
+   {
+    "t0": 26.1,
+    "t1": 26.57,
+    "escala": 0.94,
+    "pct_s": -13
+   },
+   {
+    "t0": 28.63,
+    "t1": 30.87,
+    "escala": 1.08,
+    "pct_s": 3
+   },
+   {
+    "t0": 33.8,
+    "t1": 34.6,
+    "escala": 0.88,
+    "pct_s": -16
+   },
+   {
+    "t0": 35.17,
+    "t1": 35.73,
+    "escala": 1.07,
+    "pct_s": 12
+   },
+   {
+    "t0": 37.8,
+    "t1": 38.9,
+    "escala": 1.11,
+    "pct_s": 10
+   },
+   {
+    "t0": 43.47,
+    "t1": 44.2,
+    "escala": 1.08,
+    "pct_s": 11
+   },
+   {
+    "t0": 44.47,
+    "t1": 45.13,
+    "escala": 1.06,
+    "pct_s": 10
+   },
+   {
+    "t0": 45.13,
+    "t1": 45.63,
+    "escala": 0.89,
+    "pct_s": -22
+   }
+  ],
+  "n_tabla": 26
+ },
+ "v20": {
+  "dur": 55.7,
+  "oraciones": [
+   {
+    "t0": 0.0,
+    "t1": 3.7,
+    "texto": "Nunca más vuelvas a decirlo de enlace en mi bio porque te juro que nadie le importa.",
+    "momento": "hook"
+   },
+   {
+    "t0": 3.86,
+    "t1": 10.0,
+    "texto": "Si te fijas, los grandes creadores siempre dicen aquello de comenta la palabra curso y te mando una guía gratis o comenta la palabra rutina y te mando mis",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 10.0,
+    "t1": 10.54,
+    "texto": "ejercicios.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 10.64,
+    "t1": 12.68,
+    "texto": "Y tú lo comentas y al momento te llega un mensaje.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 12.8,
+    "t1": 15.58,
+    "texto": "Y evidentemente no es porque el creador esté todo el día mandando mensajes.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 15.7,
+    "t1": 17.78,
+    "texto": "Es porque utiliza una herramienta que tú aún no conoces.",
+    "momento": "producto_solucion"
+   },
+   {
+    "t0": 17.92,
+    "t1": 19.12,
+    "texto": "Primero quiero que abras MENYCHAT.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 19.22,
+    "t1": 21.72,
+    "texto": "Vas a ir a automatización y entonces creas una nueva.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 21.88,
+    "t1": 26.2,
+    "texto": "Le das a comenzar desde cero y ahí puedes especificar el post en específico que quieres automatizar.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 26.2,
+    "t1": 30.16,
+    "texto": "Entonces le das al botón de palabra clave y escribes la palabra que quieres que la gente comente.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 30.4,
+    "t1": 33.12,
+    "texto": "Fíjate que puedes añadir varias versiones por si la gente lo escribe mal.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 33.3,
+    "t1": 38.64,
+    "texto": "Después añades una respuesta al comentario para que la gente vea que estás activo y escribes el mensaje que quieres que reciban con tu link.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 38.84,
+    "t1": 39.86,
+    "texto": "Pero ojo que esto es lo mejor.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 39.9,
+    "t1": 43.28,
+    "texto": "Puedes activar una opción para que tengan que seguirte si quieren recibir tu recurso gratuito.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 43.44,
+    "t1": 45.28,
+    "texto": "Te prometo que esto va a disparar a tus seguidores.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 45.38,
+    "t1": 46.96,
+    "texto": "Luego le das la opción de activar y listo.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 47.08,
+    "t1": 48.0,
+    "texto": "De hecho quiero que lo pruebes.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 48.18,
+    "t1": 52.78,
+    "texto": "Comenta el número 10 y verás cómo te llega acceso a MENYCHAT PRO completamente gratis y durante 30 días.",
+    "momento": "cta"
+   },
+   {
+    "t0": 52.92,
+    "t1": 54.72,
+    "texto": "Quiero que lo pruebes y me cuentes cuánto has crecido.",
+    "momento": "cta"
+   },
+   {
+    "t0": 54.8,
+    "t1": 55.34,
+    "texto": "Nos vemos pronto.",
+    "momento": "cta"
+   }
+  ],
+  "eventos": [
+   {
+    "t": 0.0,
+    "t1": 0.1,
+    "rec": "otro",
+    "dice": "«Nunca»",
+    "nombre": "CORTINA FÍSICA (cuaderno)",
+    "disparo": {
+     "palabra": "Nunca",
+     "tipo": "inicio de oracion",
+     "pausa_antes": 9
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 0.03,
+    "rec": "corte_suave",
+    "score": 0.17,
+    "disparo": {
+     "palabra": "Nunca",
+     "tipo": "inicio de oracion",
+     "pausa_antes": 9
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 0.1,
+    "t1": 3.8,
+    "rec": "cartel",
+    "dice": "«Nunca más vuelvas a decirlo de enlace en mi bio…»",
+    "nombre": "CARTEL hook: «NUNCA DIGAS» rojo + «\"enlace en la bio\"» serif itálica",
+    "disparo": {
+     "palabra": "Nunca",
+     "tipo": "inicio de oracion",
+     "pausa_antes": 9
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 0.27,
+    "rec": "zoom_progresivo",
+    "t1": 0.83,
+    "escala": 1.26,
+    "disparo": {
+     "palabra": "Nunca",
+     "tipo": "inicio de oracion",
+     "pausa_antes": 9
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 1.07,
+    "rec": "zoom_seco_efimero",
+    "escala": 0.938,
+    "disparo": {
+     "palabra": "a",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 3.8,
+    "rec": "corte_suave",
+    "score": 0.2,
+    "disparo": {
+     "palabra": "Si",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.16
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 3.8,
+    "t1": 8.17,
+    "rec": "insert",
+    "dice": "«Si te fijas, los grandes creadores… curso y te mando una guía gratis»",
+    "nombre": "INSERT par de reels de otros creadores",
+    "disparo": {
+     "palabra": "Si",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.16
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 4.33,
+    "rec": "zoom_progresivo",
+    "t1": 5.27,
+    "escala": 0.79,
+    "disparo": {
+     "palabra": "los",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.04
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 5.53,
+    "rec": "zoom_progresivo",
+    "t1": 7.0,
+    "escala": 1.23,
+    "disparo": {
+     "palabra": "dicen",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 7.0,
+    "rec": "zoom_progresivo",
+    "t1": 7.5,
+    "escala": 0.87,
+    "disparo": {
+     "palabra": "curso",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 7.5,
+    "rec": "zoom_progresivo",
+    "t1": 8.23,
+    "escala": 1.16,
+    "disparo": {
+     "palabra": "una",
+     "tipo": "numero",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 8.17,
+    "rec": "corte_suave",
+    "score": 0.28,
+    "disparo": {
+     "palabra": "gratis",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 8.17,
+    "t1": 8.17,
+    "rec": "zoom_seco_tabla",
+    "dice": "«o»",
+    "nombre": "PUNCH-IN (jump cut, la persona crece) [visto]",
+    "disparo": {
+     "palabra": "gratis",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 8.37,
+    "rec": "zoom_progresivo",
+    "t1": 8.77,
+    "escala": 1.14,
+    "disparo": {
+     "palabra": "o",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 8.83,
+    "rec": "zoom_progresivo",
+    "t1": 9.27,
+    "escala": 1.1,
+    "disparo": {
+     "palabra": "la",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 9.07,
+    "t1": 10.6,
+    "rec": "texto_eventual",
+    "dice": "«o comenta la palabra rutina y te mando mis ejercicios»",
+    "nombre": "EVENTUAL «comenta / \"rutina\"»",
+    "disparo": {
+     "palabra": "rutina",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 9.27,
+    "rec": "zoom_progresivo",
+    "t1": 9.8,
+    "escala": 0.89,
+    "disparo": {
+     "palabra": "rutina",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 9.53,
+    "rec": "zoom_seco_efimero",
+    "escala": 0.918,
+    "disparo": {
+     "palabra": "y",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 9.8,
+    "rec": "zoom_progresivo",
+    "t1": 10.57,
+    "escala": 1.19,
+    "disparo": {
+     "palabra": "mando",
+     "tipo": "inicio de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 10.6,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "Y",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.1
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 10.6,
+    "t1": 11.67,
+    "rec": "insert",
+    "dice": "«Y tú lo comentas y al»",
+    "nombre": "INSERT comentarios de IG (GRABACIÓN: el campo se escribe)",
+    "disparo": {
+     "palabra": "Y",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.1
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 11.67,
+    "t1": 12.73,
+    "rec": "insert",
+    "dice": "«momento te llega un mensaje»",
+    "nombre": "INSERT DM («Hey! Thanks so much…» + GET FREEBIE), también grabación",
+    "disparo": {
+     "palabra": "al",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 12.73,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "mensaje.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 12.73,
+    "t1": 16.33,
+    "rec": "otro",
+    "dice": "«Y evidentemente no es porque el creador… Es porque utiliza una»",
+    "nombre": "nada arriba; ZOOM progresivo ×1,36 [medido]",
+    "disparo": {
+     "palabra": "mensaje.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 14.2,
+    "rec": "zoom_seco_mantenido",
+    "escala": 0.904,
+    "disparo": {
+     "palabra": "creador",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 14.37,
+    "rec": "zoom_progresivo",
+    "t1": 15.27,
+    "escala": 1.43,
+    "disparo": {
+     "palabra": "esté",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 15.53,
+    "rec": "zoom_seco_mantenido",
+    "escala": 0.754,
+    "disparo": {
+     "palabra": "mensajes.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 15.87,
+    "rec": "zoom_progresivo",
+    "t1": 16.47,
+    "escala": 1.15,
+    "disparo": {
+     "palabra": "Es",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.12
+    },
+    "momento": "producto_solucion"
+   },
+   {
+    "t": 16.33,
+    "t1": 17.77,
+    "rec": "insert",
+    "dice": "«herramienta que tú aún no conoces»",
+    "nombre": "INSERT LOGO de ManyChat (cuadrado blanco, «m» negra)",
+    "disparo": {
+     "palabra": "una",
+     "tipo": "numero",
+     "pausa_antes": 0.0
+    },
+    "momento": "producto_solucion"
+   },
+   {
+    "t": 17.43,
+    "rec": "zoom_seco",
+    "escala": 1.073,
+    "disparo": {
+     "palabra": "no",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "producto_solucion"
+   },
+   {
+    "t": 17.77,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "conoces.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "producto_solucion"
+   },
+   {
+    "t": 17.77,
+    "t1": 19.13,
+    "rec": "broll",
+    "dice": "«Primero quiero que abras MENYCHAT»",
+    "nombre": "B-ROLL POV: mano que señala el monitor con la web de ManyChat",
+    "disparo": {
+     "palabra": "conoces.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "producto_solucion"
+   },
+   {
+    "t": 17.83,
+    "rec": "zoom_progresivo",
+    "t1": 19.1,
+    "escala": 0.74,
+    "disparo": {
+     "palabra": "conoces.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "producto_solucion"
+   },
+   {
+    "t": 18.5,
+    "rec": "zoom_seco",
+    "escala": 0.938,
+    "disparo": {
+     "palabra": "que",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 18.5,
+    "t1": 19.13,
+    "rec": "texto_eventual",
+    "dice": "«MENYCHAT»",
+    "nombre": "EVENTUAL «Manychat» (serif itálica blanca, sin comillas)",
+    "disparo": {
+     "palabra": "que",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 19.13,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "MENYCHAT.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 19.13,
+    "t1": 45.27,
+    "rec": "otro",
+    "dice": "los pasos",
+    "nombre": "PANTALLA (ver «Carteles · placas · inserts»)",
+    "disparo": {
+     "palabra": "MENYCHAT.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 19.2,
+    "rec": "zoom_progresivo",
+    "t1": 20.03,
+    "escala": 1.09,
+    "disparo": {
+     "palabra": "Vas",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.1
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 20.43,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "y",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 21.73,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "nueva.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 23.1,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "cero",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 23.93,
+    "rec": "zoom_progresivo",
+    "t1": 25.87,
+    "escala": 0.87,
+    "disparo": {
+     "palabra": "especificar",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 26.2,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "automatizar.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 30.23,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "Fíjate",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.24
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 33.17,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "Después",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.18
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 38.67,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "link.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 39.83,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "mejor.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 43.33,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "gratuito.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 45.27,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "seguidores.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 45.27,
+    "t1": 46.93,
+    "rec": "broll",
+    "dice": "«Luego le das la opción de activar y listo»",
+    "nombre": "B-ROLL POV: mano con luz roja sobre una tablet",
+    "disparo": {
+     "palabra": "seguidores.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 45.33,
+    "rec": "zoom_progresivo",
+    "t1": 45.9,
+    "escala": 1.08,
+    "disparo": {
+     "palabra": "seguidores.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 45.9,
+    "rec": "zoom_progresivo",
+    "t1": 46.9,
+    "escala": 0.72,
+    "disparo": {
+     "palabra": "opción",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 46.93,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "listo.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 46.93,
+    "t1": 46.93,
+    "rec": "otro",
+    "dice": "«De hecho»",
+    "nombre": "vuelve el a-roll con VIÑETA",
+    "disparo": {
+     "palabra": "listo.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 47.0,
+    "rec": "zoom_progresivo",
+    "t1": 47.8,
+    "escala": 1.27,
+    "disparo": {
+     "palabra": "listo.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 47.8,
+    "rec": "zoom_progresivo",
+    "t1": 48.4,
+    "escala": 0.88,
+    "disparo": {
+     "palabra": "pruebes.",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 48.43,
+    "t1": 52.8,
+    "rec": "texto_eventual",
+    "dice": "«Comenta el número 10 y verás… durante 30 días»",
+    "nombre": "EVENTUAL «\"10\"», NEGRO",
+    "disparo": {
+     "palabra": "Comenta",
+     "tipo": "inicio de oracion",
+     "pausa_antes": 0.18
+    },
+    "momento": "cta"
+   },
+   {
+    "t": 48.6,
+    "rec": "zoom_progresivo",
+    "t1": 49.03,
+    "escala": 1.08,
+    "disparo": {
+     "palabra": "número",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "cta"
+   },
+   {
+    "t": 49.03,
+    "rec": "zoom_progresivo",
+    "t1": 49.9,
+    "escala": 0.9,
+    "disparo": {
+     "palabra": "y",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "cta"
+   },
+   {
+    "t": 49.9,
+    "rec": "zoom_progresivo",
+    "t1": 50.33,
+    "escala": 1.07,
+    "disparo": {
+     "palabra": "acceso",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "cta"
+   },
+   {
+    "t": 51.5,
+    "rec": "zoom_seco_mantenido",
+    "escala": 0.912,
+    "disparo": {
+     "palabra": "gratis",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "cta"
+   },
+   {
+    "t": 52.03,
+    "rec": "zoom_progresivo",
+    "t1": 52.73,
+    "escala": 1.17,
+    "disparo": {
+     "palabra": "durante",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "cta"
+   },
+   {
+    "t": 52.8,
+    "t1": 55.67,
+    "rec": "otro",
+    "dice": "«Quiero que lo pruebes… Nos vemos pronto»",
+    "nombre": "a-roll con el cuaderno",
+    "disparo": {
+     "palabra": "días.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "cta"
+   },
+   {
+    "t": 53.03,
+    "rec": "zoom_progresivo",
+    "t1": 53.6,
+    "escala": 1.11,
+    "disparo": {
+     "palabra": "Quiero",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.14
+    },
+    "momento": "cta"
+   },
+   {
+    "t": 53.17,
+    "rec": "zoom_seco_mantenido",
+    "escala": 1.072,
+    "disparo": {
+     "palabra": "que",
+     "tipo": "inicio de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "cta"
+   },
+   {
+    "t": 53.6,
+    "rec": "zoom_progresivo",
+    "t1": 54.1,
+    "escala": 0.92,
+    "disparo": {
+     "palabra": "me",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "cta"
+   },
+   {
+    "t": 54.73,
+    "rec": "zoom_progresivo",
+    "t1": 55.57,
+    "escala": 0.8,
+    "disparo": {
+     "palabra": "crecido.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "cta"
+   },
+   {
+    "t": 55.23,
+    "rec": "zoom_seco",
+    "escala": 0.932,
+    "disparo": {
+     "palabra": "pronto.",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "cta"
+   },
+   {
+    "t": 55.53,
+    "rec": "zoom_seco",
+    "escala": 1.103,
+    "disparo": {
+     "palabra": null,
+     "tipo": "en pausa/sin voz"
+    },
+    "momento": "cta"
+   }
+  ],
+  "n_seguros": 15,
+  "n_dudosos": 5,
+  "zoom_secos": [
+   {
+    "t": 1.07,
+    "hasta": 1.17,
+    "escala": 0.938,
+    "efimero": true,
+    "dentro_plano": [
+     0.0,
+     10.6
+    ]
+   },
+   {
+    "t": 9.53,
+    "hasta": 9.67,
+    "escala": 0.918,
+    "efimero": true,
+    "dentro_plano": [
+     0.0,
+     10.6
+    ]
+   },
+   {
+    "t": 14.2,
+    "hasta": 14.3,
+    "escala": 0.904,
+    "efimero": false,
+    "dentro_plano": [
+     12.733,
+     17.767
+    ]
+   },
+   {
+    "t": 15.53,
+    "hasta": 15.63,
+    "escala": 0.754,
+    "efimero": false,
+    "dentro_plano": [
+     12.733,
+     17.767
+    ]
+   },
+   {
+    "t": 17.43,
+    "hasta": 17.53,
+    "escala": 1.073,
+    "efimero": null,
+    "dentro_plano": [
+     12.733,
+     17.767
+    ]
+   },
+   {
+    "t": 18.5,
+    "hasta": 18.6,
+    "escala": 0.938,
+    "efimero": null,
+    "dentro_plano": [
+     17.767,
+     19.133
+    ]
+   },
+   {
+    "t": 51.5,
+    "hasta": 51.63,
+    "escala": 0.912,
+    "efimero": false,
+    "dentro_plano": [
+     46.933,
+     55.667
+    ]
+   },
+   {
+    "t": 53.17,
+    "hasta": 53.27,
+    "escala": 1.072,
+    "efimero": false,
+    "dentro_plano": [
+     46.933,
+     55.667
+    ]
+   },
+   {
+    "t": 55.23,
+    "hasta": 55.33,
+    "escala": 0.932,
+    "efimero": null,
+    "dentro_plano": [
+     46.933,
+     55.667
+    ]
+   },
+   {
+    "t": 55.53,
+    "hasta": 55.63,
+    "escala": 1.103,
+    "efimero": null,
+    "dentro_plano": [
+     46.933,
+     55.667
+    ]
+   }
+  ],
+  "zoom_prog": [
+   {
+    "t0": 0.27,
+    "t1": 0.83,
+    "escala": 1.26,
+    "pct_s": 46
+   },
+   {
+    "t0": 4.33,
+    "t1": 5.27,
+    "escala": 0.79,
+    "pct_s": -23
+   },
+   {
+    "t0": 5.53,
+    "t1": 7.0,
+    "escala": 1.23,
+    "pct_s": 15
+   },
+   {
+    "t0": 7.0,
+    "t1": 7.5,
+    "escala": 0.87,
+    "pct_s": -26
+   },
+   {
+    "t0": 7.5,
+    "t1": 8.23,
+    "escala": 1.16,
+    "pct_s": 21
+   },
+   {
+    "t0": 8.37,
+    "t1": 8.77,
+    "escala": 1.14,
+    "pct_s": 35
+   },
+   {
+    "t0": 8.83,
+    "t1": 9.27,
+    "escala": 1.1,
+    "pct_s": 23
+   },
+   {
+    "t0": 9.27,
+    "t1": 9.8,
+    "escala": 0.89,
+    "pct_s": -20
+   },
+   {
+    "t0": 9.8,
+    "t1": 10.57,
+    "escala": 1.19,
+    "pct_s": 25
+   },
+   {
+    "t0": 14.37,
+    "t1": 15.27,
+    "escala": 1.43,
+    "pct_s": 48
+   },
+   {
+    "t0": 15.87,
+    "t1": 16.47,
+    "escala": 1.15,
+    "pct_s": 26
+   },
+   {
+    "t0": 17.83,
+    "t1": 19.1,
+    "escala": 0.74,
+    "pct_s": -20
+   },
+   {
+    "t0": 19.2,
+    "t1": 20.03,
+    "escala": 1.09,
+    "pct_s": 10
+   },
+   {
+    "t0": 23.93,
+    "t1": 25.87,
+    "escala": 0.87,
+    "pct_s": -7
+   },
+   {
+    "t0": 45.33,
+    "t1": 45.9,
+    "escala": 1.08,
+    "pct_s": 14
+   },
+   {
+    "t0": 45.9,
+    "t1": 46.9,
+    "escala": 0.72,
+    "pct_s": -28
+   },
+   {
+    "t0": 47.0,
+    "t1": 47.8,
+    "escala": 1.27,
+    "pct_s": 33
+   },
+   {
+    "t0": 47.8,
+    "t1": 48.4,
+    "escala": 0.88,
+    "pct_s": -19
+   },
+   {
+    "t0": 48.6,
+    "t1": 49.03,
+    "escala": 1.08,
+    "pct_s": 19
+   },
+   {
+    "t0": 49.03,
+    "t1": 49.9,
+    "escala": 0.9,
+    "pct_s": -12
+   },
+   {
+    "t0": 49.9,
+    "t1": 50.33,
+    "escala": 1.07,
+    "pct_s": 16
+   },
+   {
+    "t0": 52.03,
+    "t1": 52.73,
+    "escala": 1.17,
+    "pct_s": 25
+   },
+   {
+    "t0": 53.03,
+    "t1": 53.6,
+    "escala": 1.11,
+    "pct_s": 20
+   },
+   {
+    "t0": 53.6,
+    "t1": 54.1,
+    "escala": 0.92,
+    "pct_s": -16
+   },
+   {
+    "t0": 54.73,
+    "t1": 55.57,
+    "escala": 0.8,
+    "pct_s": -24
+   }
+  ],
+  "n_tabla": 16
+ },
+ "v21": {
+  "dur": 47.4,
+  "oraciones": [
+   {
+    "t0": 0.0,
+    "t1": 3.0,
+    "texto": "Hablen de la periferia de lo que hacen, no de lo que hacen en sí.",
+    "momento": "hook"
+   },
+   {
+    "t0": 3.48,
+    "t1": 5.46,
+    "texto": "Importante, no des tantas cosas gratis.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 5.58,
+    "t1": 7.2,
+    "texto": "Habla del problema a tus clientes.",
+    "momento": "problema"
+   },
+   {
+    "t0": 7.56,
+    "t1": 11.6,
+    "texto": "Con una cliente, ella se hizo viral haciendo rutinas gratis.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 12.24,
+    "t1": 15.8,
+    "texto": "La peor audiencia, las amo con todas esas mujeres pero ¡Ay!",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 15.8,
+    "t1": 17.54,
+    "texto": "¿Cómo no te compran, boludo?",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 19.14,
+    "t1": 20.1,
+    "texto": "Venen por gratis.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 20.62,
+    "t1": 22.42,
+    "texto": "Literalmente es hablar de lo que está alrededor.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 22.74,
+    "t1": 23.54,
+    "texto": "¿Qué es lo que está alrededor?",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 23.72,
+    "t1": 25.46,
+    "texto": "El estilo de vida que te conlleva y demás.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 25.74,
+    "t1": 26.3,
+    "texto": "Ejemplo, Lu.",
+    "momento": "prueba"
+   },
+   {
+    "t0": 26.64,
+    "t1": 28.36,
+    "texto": "Si vos te pones a hacer.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 28.36,
+    "t1": 31.14,
+    "texto": "¿Cómo vos te peleás con el hijo de puta del plomero?",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 31.54,
+    "t1": 34.44,
+    "texto": "No vas a traer ninguna girlie que quiera administrar propiedades.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 34.5,
+    "t1": 36.26,
+    "texto": "Ahora si le mostrás tu estilo de vida,",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 36.74,
+    "t1": 37.76,
+    "texto": "qué hace con eso, ahí sí.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 37.94,
+    "t1": 40.94,
+    "texto": "A ver, como recomendación, tengan ese espacio creativo.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 41.08,
+    "t1": 41.84,
+    "texto": "No les digo que no.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 42.12,
+    "t1": 42.74,
+    "texto": "Pero también,",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 43.26,
+    "t1": 46.54,
+    "texto": "no se mientan ustedes mismos y digan que eso va a traer clientes.",
+    "momento": "cta"
+   },
+   {
+    "t0": 46.7,
+    "t1": 47.3,
+    "texto": "Porque pasa mucho.",
+    "momento": "cta"
+   }
+  ],
+  "eventos": [
+   {
+    "t": 0.0,
+    "t1": 3.07,
+    "rec": "sub_estilo",
+    "dice": "«Hablen de la periferia de lo que hacen, no de lo que hacen en sí.»",
+    "nombre": "SUB · DOS NIVELES (NUEVO)",
+    "disparo": {
+     "palabra": "Hablen",
+     "tipo": "inicio de oracion",
+     "pausa_antes": 9
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 0.8,
+    "rec": "zoom_seco_mantenido",
+    "escala": 1.061,
+    "disparo": {
+     "palabra": "de",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 1.2,
+    "rec": "zoom_progresivo",
+    "t1": 1.93,
+    "escala": 1.07,
+    "disparo": {
+     "palabra": "periferia",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 1.77,
+    "rec": "zoom_seco_mantenido",
+    "escala": 1.102,
+    "disparo": {
+     "palabra": "que",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 2.2,
+    "rec": "zoom_progresivo",
+    "t1": 2.9,
+    "escala": 1.07,
+    "disparo": {
+     "palabra": "no",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.1
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 3.07,
+    "rec": "corte",
+    "disparo": {
+     "palabra": null,
+     "tipo": "en pausa/sin voz"
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 3.07,
+    "t1": 3.87,
+    "rec": "insert",
+    "dice": "(pausa) «Importante,»",
+    "nombre": "INSERT · PLACA CREMA (NUEVO, pariente de CAPITULO)",
+    "disparo": {
+     "palabra": null,
+     "tipo": "en pausa/sin voz"
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 3.87,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "Importante,",
+     "tipo": "tras pausa 0.48 s",
+     "pausa_antes": 0.48
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 3.87,
+    "t1": 5.47,
+    "rec": "insert",
+    "dice": "«no des tantas cosas gratis»",
+    "nombre": "INSERT · PLACA VERDE (invertida)",
+    "disparo": {
+     "palabra": "Importante,",
+     "tipo": "tras pausa 0.48 s",
+     "pausa_antes": 0.48
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 5.47,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "gratis.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 5.57,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "Habla",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.12
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 5.57,
+    "t1": 8.7,
+    "rec": "cambio_formato",
+    "dice": "«Habla del problema a tus clientes. Con una cliente,»",
+    "nombre": "FORMATO · VENTANA (NUEVO)",
+    "disparo": {
+     "palabra": "Habla",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.12
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 8.7,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "cliente,",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 8.8,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "ella",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.1
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 8.8,
+    "t1": 11.73,
+    "rec": "cambio_formato",
+    "dice": "«ella se hizo viral haciendo rutinas gratis.»",
+    "nombre": "a-roll + SUB",
+    "disparo": {
+     "palabra": "ella",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.1
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 11.1,
+    "rec": "zoom_progresivo",
+    "t1": 11.63,
+    "escala": 0.67,
+    "disparo": {
+     "palabra": "gratis.",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 11.73,
+    "rec": "corte",
+    "disparo": {
+     "palabra": null,
+     "tipo": "en pausa/sin voz"
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 11.73,
+    "t1": 13.33,
+    "rec": "insert",
+    "dice": "«La peor audiencia,»",
+    "nombre": "INSERT · PLACA CREMA",
+    "disparo": {
+     "palabra": null,
+     "tipo": "en pausa/sin voz"
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 13.33,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "las",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.24
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 13.33,
+    "t1": 19.1,
+    "rec": "cambio_formato",
+    "dice": "«las amo con todas esas mujeres pero ¡Ay! ¿Cómo no te compran, boludo?»",
+    "nombre": "a-roll + SUB",
+    "disparo": {
+     "palabra": "las",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.24
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 13.73,
+    "rec": "zoom_progresivo",
+    "t1": 14.7,
+    "escala": 1.09,
+    "disparo": {
+     "palabra": "amo",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 15.7,
+    "rec": "zoom_progresivo",
+    "t1": 16.1,
+    "escala": 1.08,
+    "disparo": {
+     "palabra": "¡Ay!",
+     "tipo": "inicio de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 19.1,
+    "rec": "corte_suave",
+    "score": 0.28,
+    "disparo": {
+     "palabra": "Venen",
+     "tipo": "inicio de oracion",
+     "pausa_antes": 1.6
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 19.1,
+    "t1": 20.0,
+    "rec": "insert",
+    "dice": "«Vienen por gratis.»",
+    "nombre": "INSERT · PLACA VERDE",
+    "disparo": {
+     "palabra": "Venen",
+     "tipo": "inicio de oracion",
+     "pausa_antes": 1.6
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 20.0,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "gratis.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 20.1,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "gratis.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 20.1,
+    "t1": 25.6,
+    "rec": "cambio_formato",
+    "dice": "«Literalmente es hablar de lo que está alrededor. ¿Qué es…? El estilo de vida que te conlleva y demás.»",
+    "nombre": "FORMATO · VENTANA; en c710 el contenido cambia a la diapositiva de la definición (marco fijo)",
+    "disparo": {
+     "palabra": "gratis.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 20.17,
+    "rec": "zoom_progresivo",
+    "t1": 23.63,
+    "escala": 0.91,
+    "disparo": {
+     "palabra": null,
+     "tipo": "en pausa/sin voz"
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 25.6,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "Ejemplo,",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.28
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 25.7,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "Ejemplo,",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.28
+    },
+    "momento": "prueba"
+   },
+   {
+    "t": 25.7,
+    "t1": 34.47,
+    "rec": "cambio_formato",
+    "dice": "«Ejemplo, Lu. … ¿Cómo vos te peleás con el hijo de puta del plomero? No vas a traer ninguna girlie…»",
+    "nombre": "a-roll + SUB; JUMP CUT c852 en «¿Cómo»",
+    "disparo": {
+     "palabra": "Ejemplo,",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.28
+    },
+    "momento": "prueba"
+   },
+   {
+    "t": 26.07,
+    "rec": "zoom_progresivo",
+    "t1": 26.87,
+    "escala": 1.39,
+    "disparo": {
+     "palabra": "Ejemplo,",
+     "tipo": "tras pausa 0.28 s",
+     "pausa_antes": 0.28
+    },
+    "momento": "prueba"
+   },
+   {
+    "t": 28.17,
+    "rec": "zoom_progresivo",
+    "t1": 28.83,
+    "escala": 1.07,
+    "disparo": {
+     "palabra": "a",
+     "tipo": "inicio de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 28.27,
+    "rec": "zoom_seco_mantenido",
+    "escala": 1.239,
+    "disparo": {
+     "palabra": "hacer.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 30.9,
+    "rec": "zoom_progresivo",
+    "t1": 31.53,
+    "escala": 0.9,
+    "disparo": {
+     "palabra": "plomero?",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 31.17,
+    "rec": "zoom_seco_mantenido",
+    "escala": 0.908,
+    "disparo": {
+     "palabra": "plomero?",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 34.47,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "propiedades.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 34.47,
+    "t1": 37.83,
+    "rec": "cambio_formato",
+    "dice": "«Ahora si le mostrás tu estilo de vida, qué hace con eso, ahí sí.»",
+    "nombre": "FORMATO · SPLIT BANDA (NUEVO)",
+    "disparo": {
+     "palabra": "propiedades.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 35.77,
+    "rec": "zoom_progresivo",
+    "t1": 36.3,
+    "escala": 1.07,
+    "disparo": {
+     "palabra": "estilo",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 37.8,
+    "rec": "zoom_seco_mantenido",
+    "escala": 1.075,
+    "disparo": {
+     "palabra": "sí.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 37.83,
+    "t1": 41.87,
+    "rec": "cambio_formato",
+    "dice": "«A ver, como recomendación, tengan ese espacio creativo. No les digo que no.»",
+    "nombre": "a-roll + SUB",
+    "disparo": {
+     "palabra": "A",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.18
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 38.0,
+    "rec": "zoom_progresivo",
+    "t1": 38.8,
+    "escala": 0.86,
+    "disparo": {
+     "palabra": "A",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.18
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 41.87,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "no.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 41.97,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "Pero",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.28
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 41.97,
+    "t1": 47.44,
+    "rec": "cambio_formato",
+    "dice": "«Pero también, no se mientan ustedes mismos… Porque pasa mucho.»",
+    "nombre": "FORMATO · VENTANA (otra diapositiva: el jardín)",
+    "disparo": {
+     "palabra": "Pero",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.28
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 42.03,
+    "rec": "zoom_progresivo",
+    "t1": 44.73,
+    "escala": 0.94,
+    "disparo": {
+     "palabra": "Pero",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.28
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 44.73,
+    "rec": "zoom_progresivo",
+    "t1": 47.3,
+    "escala": 1.1,
+    "disparo": {
+     "palabra": "y",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "cta"
+   }
+  ],
+  "n_seguros": 15,
+  "n_dudosos": 19,
+  "zoom_secos": [
+   {
+    "t": 0.8,
+    "hasta": 0.9,
+    "escala": 1.061,
+    "efimero": false,
+    "dentro_plano": [
+     0.0,
+     3.067
+    ]
+   },
+   {
+    "t": 1.77,
+    "hasta": 1.87,
+    "escala": 1.102,
+    "efimero": false,
+    "dentro_plano": [
+     0.0,
+     3.067
+    ]
+   },
+   {
+    "t": 28.27,
+    "hasta": 28.4,
+    "escala": 1.239,
+    "efimero": false,
+    "dentro_plano": [
+     25.7,
+     34.467
+    ]
+   },
+   {
+    "t": 31.17,
+    "hasta": 31.27,
+    "escala": 0.908,
+    "efimero": false,
+    "dentro_plano": [
+     25.7,
+     34.467
+    ]
+   },
+   {
+    "t": 37.8,
+    "hasta": 37.9,
+    "escala": 1.075,
+    "efimero": false,
+    "dentro_plano": [
+     34.467,
+     41.867
+    ]
+   }
+  ],
+  "zoom_prog": [
+   {
+    "t0": 1.2,
+    "t1": 1.93,
+    "escala": 1.07,
+    "pct_s": 10
+   },
+   {
+    "t0": 2.2,
+    "t1": 2.9,
+    "escala": 1.07,
+    "pct_s": 10
+   },
+   {
+    "t0": 11.1,
+    "t1": 11.63,
+    "escala": 0.67,
+    "pct_s": -63
+   },
+   {
+    "t0": 13.73,
+    "t1": 14.7,
+    "escala": 1.09,
+    "pct_s": 10
+   },
+   {
+    "t0": 15.7,
+    "t1": 16.1,
+    "escala": 1.08,
+    "pct_s": 20
+   },
+   {
+    "t0": 20.17,
+    "t1": 23.63,
+    "escala": 0.91,
+    "pct_s": -3
+   },
+   {
+    "t0": 26.07,
+    "t1": 26.87,
+    "escala": 1.39,
+    "pct_s": 48
+   },
+   {
+    "t0": 28.17,
+    "t1": 28.83,
+    "escala": 1.07,
+    "pct_s": 11
+   },
+   {
+    "t0": 30.9,
+    "t1": 31.53,
+    "escala": 0.9,
+    "pct_s": -16
+   },
+   {
+    "t0": 35.77,
+    "t1": 36.3,
+    "escala": 1.07,
+    "pct_s": 14
+   },
+   {
+    "t0": 38.0,
+    "t1": 38.8,
+    "escala": 0.86,
+    "pct_s": -17
+   },
+   {
+    "t0": 42.03,
+    "t1": 44.73,
+    "escala": 0.94,
+    "pct_s": -2
+   },
+   {
+    "t0": 44.73,
+    "t1": 47.3,
+    "escala": 1.1,
+    "pct_s": 4
+   }
+  ],
+  "n_tabla": 13
+ },
+ "v22": {
+  "dur": 62.1,
+  "oraciones": [
+   {
+    "t0": 0.0,
+    "t1": 6.42,
+    "texto": "Así es como hago vídeos con inteligencia artificial, como este o como este, para vender productos online.",
+    "momento": "hook"
+   },
+   {
+    "t0": 6.6,
+    "t1": 7.86,
+    "texto": "Para acompáñame que te lo muestro.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 8.12,
+    "t1": 9.12,
+    "texto": "Paso número 1.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 9.2,
+    "t1": 12.8,
+    "texto": "Elijo un producto que resuelva un problema o sea muy visual.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 12.88,
+    "t1": 13.62,
+    "texto": "¿Y dónde los busco?",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 13.74,
+    "t1": 15.0,
+    "texto": "El app Barner Account.",
+    "momento": "producto_solucion"
+   },
+   {
+    "t0": 15.28,
+    "t1": 16.88,
+    "texto": "Quédate hasta el final que te explico cómo hacerlo.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 17.02,
+    "t1": 17.32,
+    "texto": "2.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 17.5,
+    "t1": 21.62,
+    "texto": "Busco una variante que nadie esté vendiendo para no ser la copia de la copia.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 21.74,
+    "t1": 27.78,
+    "texto": "Voy a AliExpress, le doy a la lupita para buscar por imagen un producto que se asemeje, que sea similar, que resuelva el",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 27.78,
+    "t1": 34.0,
+    "texto": "mismo problema para atacar al mismo público pero que visualmente no sea el mismo para diferenciarme y poder vender",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 34.0,
+    "t1": 34.62,
+    "texto": "y mucho.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 34.66,
+    "t1": 34.9,
+    "texto": "3.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 35.22,
+    "t1": 36.58,
+    "texto": "Y el más importante.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 36.82,
+    "t1": 42.92,
+    "texto": "Abro mi portátil, conecto Shopify con Cloud y en tan solo 5 minutos por un dólar tengo una",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 42.92,
+    "t1": 45.92,
+    "texto": "tienda como esta que estás viendo sin hacer nada.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 46.14,
+    "t1": 46.56,
+    "texto": "Y 4.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 46.72,
+    "t1": 47.74,
+    "texto": "Pero no menos importante.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 47.9,
+    "t1": 49.76,
+    "texto": "Hago el vídeo con la inteligencia artificial.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 49.9,
+    "t1": 53.88,
+    "texto": "Y sí, algunas son muy caras pero yo lo hago completamente gratis.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 53.88,
+    "t1": 60.04,
+    "texto": "Así que si quieres saber cómo crear una Barner Account, la skill de Cloud y tener la inteligencia artificial gratis comenta la palabra",
+    "momento": "cta"
+   },
+   {
+    "t0": 60.04,
+    "t1": 61.16,
+    "texto": "IA y te lo mando todo.",
+    "momento": "cta"
+   },
+   {
+    "t0": 61.32,
+    "t1": 61.64,
+    "texto": "Nos vemos.",
+    "momento": "cta"
+   }
+  ],
+  "eventos": [
+   {
+    "t": 0.0,
+    "t1": 3.2,
+    "rec": "sub_estilo",
+    "dice": "«Así es como hago vídeos con inteligencia artificial,»",
+    "nombre": "SUB · KEYWORD (NUEVO)",
+    "disparo": {
+     "palabra": "Así",
+     "tipo": "inicio de oracion",
+     "pausa_antes": 9
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 0.13,
+    "rec": "zoom_progresivo",
+    "t1": 0.87,
+    "escala": 1.18,
+    "disparo": {
+     "palabra": "Así",
+     "tipo": "inicio de oracion",
+     "pausa_antes": 9
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 0.87,
+    "rec": "corte_suave",
+    "score": 0.18,
+    "disparo": {
+     "palabra": "es",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 0.97,
+    "rec": "zoom_progresivo",
+    "t1": 1.5,
+    "escala": 1.15,
+    "disparo": {
+     "palabra": "como",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 1.2,
+    "rec": "corte_suave",
+    "score": 0.16,
+    "disparo": {
+     "palabra": "hago",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 1.5,
+    "rec": "zoom_progresivo",
+    "t1": 2.37,
+    "escala": 0.84,
+    "disparo": {
+     "palabra": "vídeos",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 2.87,
+    "rec": "zoom_progresivo",
+    "t1": 3.4,
+    "escala": 1.08,
+    "disparo": {
+     "palabra": "artificial,",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 3.2,
+    "t1": 6.3,
+    "rec": "insert",
+    "dice": "«como este o como este, para vender productos online.»",
+    "nombre": "INSERT · TARJETAS DE VIDEO ×3; el sub chico se muda como RÓTULO («como este» / «o como este»)",
+    "disparo": {
+     "palabra": "como",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.1
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 3.67,
+    "rec": "zoom_seco_mantenido",
+    "escala": 1.064,
+    "disparo": {
+     "palabra": "este",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 3.67,
+    "rec": "zoom_progresivo",
+    "t1": 4.17,
+    "escala": 1.08,
+    "disparo": {
+     "palabra": "este",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 6.3,
+    "t1": 7.97,
+    "rec": "insert",
+    "dice": "fin de «online.» + «Para acompáñame que te lo muestro.»",
+    "nombre": "INSERT · NOTIFICACIÓN de Shopify (NUEVO)",
+    "disparo": {
+     "palabra": "online.",
+     "tipo": "inicio de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 6.63,
+    "rec": "zoom_progresivo",
+    "t1": 7.37,
+    "escala": 1.21,
+    "disparo": {
+     "palabra": "Para",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.18
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 7.5,
+    "rec": "zoom_progresivo",
+    "t1": 8.33,
+    "escala": 0.82,
+    "disparo": {
+     "palabra": "te",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 7.9,
+    "rec": "corte_suave",
+    "score": 0.24,
+    "disparo": {
+     "palabra": "muestro.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 7.9,
+    "t1": 9.1,
+    "rec": "texto_eventual",
+    "dice": "«Paso número 1.»",
+    "nombre": "EVENTUAL · NÚMERO «Paso / 1»",
+    "disparo": {
+     "palabra": "muestro.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 8.83,
+    "t1": 12.83,
+    "rec": "insert",
+    "dice": "«Elijo un producto que resuelva un problema o sea muy visual.»",
+    "nombre": "INSERT · CARRUSEL de productos (NUEVO); el sub sube a 61-68 %",
+    "disparo": {
+     "palabra": "número",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 11.03,
+    "rec": "corte_suave",
+    "score": 0.18,
+    "disparo": {
+     "palabra": "un",
+     "tipo": "numero",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 11.47,
+    "rec": "zoom_progresivo",
+    "t1": 12.03,
+    "escala": 0.92,
+    "disparo": {
+     "palabra": "o",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 12.83,
+    "rec": "corte_suave",
+    "score": 0.29,
+    "disparo": {
+     "palabra": "visual.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 12.9,
+    "t1": 16.97,
+    "rec": "sub_estilo",
+    "dice": "«¿Y dónde los busco? En la Burner Account. Quédate hasta el final que te explico cómo hacerlo.»",
+    "nombre": "SUB KEYWORD («en la **Burner** / **Account**», «cómo / **hacerlo**»)",
+    "disparo": {
+     "palabra": "¿Y",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.08
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 13.07,
+    "rec": "zoom_progresivo",
+    "t1": 14.33,
+    "escala": 1.14,
+    "disparo": {
+     "palabra": "dónde",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 16.9,
+    "rec": "zoom_seco_mantenido",
+    "escala": 0.887,
+    "disparo": {
+     "palabra": "hacerlo.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 17.0,
+    "t1": 17.77,
+    "rec": "texto_eventual",
+    "dice": "«2.»",
+    "nombre": "EVENTUAL · NÚMERO «2» + FUNDIDO BORROSO (NUEVO)",
+    "disparo": {
+     "palabra": "2.",
+     "tipo": "final de oracion + numero",
+     "pausa_antes": 0.14
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 17.77,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "Busco",
+     "tipo": "inicio de oracion",
+     "pausa_antes": 0.18
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 17.77,
+    "t1": 25.53,
+    "rec": "cambio_formato",
+    "dice": "«…una variante que nadie esté vendiendo… Voy a AliExpress, le doy a la lupita para buscar por imagen un producto que se asemeje,»",
+    "nombre": "FORMATO · PANTALLA full: grabación con cursor, zoom-in y paneo hasta el popup «Búsqueda por imagen»",
+    "disparo": {
+     "palabra": "Busco",
+     "tipo": "inicio de oracion",
+     "pausa_antes": 0.18
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 19.43,
+    "rec": "zoom_progresivo",
+    "t1": 21.87,
+    "escala": 0.9,
+    "disparo": {
+     "palabra": "vendiendo",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 21.87,
+    "rec": "zoom_progresivo",
+    "t1": 23.97,
+    "escala": 1.25,
+    "disparo": {
+     "palabra": "Voy",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.12
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 22.43,
+    "rec": "zoom_seco_mantenido",
+    "escala": 1.094,
+    "disparo": {
+     "palabra": "AliExpress,",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 25.53,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "que",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 25.53,
+    "t1": 34.63,
+    "rec": "sub_estilo",
+    "dice": "«que sea similar, que resuelva el mismo problema… para diferenciarme y poder vender y mucho.»",
+    "nombre": "SUB KEYWORD («el mismo / **problema**», «para / **diferenciarme**», «Y / **mucho**»)",
+    "disparo": {
+     "palabra": "que",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 29.9,
+    "rec": "zoom_progresivo",
+    "t1": 30.93,
+    "escala": 1.5,
+    "disparo": {
+     "palabra": "público",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 30.93,
+    "rec": "zoom_progresivo",
+    "t1": 31.4,
+    "escala": 0.92,
+    "disparo": {
+     "palabra": "que",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 31.93,
+    "rec": "zoom_progresivo",
+    "t1": 32.63,
+    "escala": 0.78,
+    "disparo": {
+     "palabra": "no",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 32.1,
+    "rec": "zoom_seco_mantenido",
+    "escala": 0.938,
+    "disparo": {
+     "palabra": "el",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 32.8,
+    "rec": "zoom_progresivo",
+    "t1": 33.57,
+    "escala": 0.92,
+    "disparo": {
+     "palabra": "diferenciarme",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 34.57,
+    "rec": "zoom_seco_mantenido",
+    "escala": 0.561,
+    "disparo": {
+     "palabra": "mucho.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 34.63,
+    "t1": 36.73,
+    "rec": "texto_eventual",
+    "dice": "«3. Y el más importante.»",
+    "nombre": "EVENTUAL · NÚMERO «3» a la izquierda + SUB «Y el más / **importante**» al lado (armado en bloque)",
+    "disparo": {
+     "palabra": "mucho.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 36.4,
+    "rec": "zoom_progresivo",
+    "t1": 36.83,
+    "escala": 1.08,
+    "disparo": {
+     "palabra": "importante.",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 36.73,
+    "t1": 37.47,
+    "rec": "otro",
+    "dice": "«Abro mi portátil,»",
+    "nombre": "a-roll SIN texto",
+    "disparo": {
+     "palabra": "Abro",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.24
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 37.47,
+    "t1": 40.5,
+    "rec": "insert",
+    "dice": "«…conecto Shopify con Claude y en tan solo»",
+    "nombre": "INSERT · ÍCONOS CONECTADOS (NUEVO), SIN sub",
+    "disparo": {
+     "palabra": "portátil,",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 40.2,
+    "rec": "zoom_progresivo",
+    "t1": 41.03,
+    "escala": 1.15,
+    "disparo": {
+     "palabra": "tan",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 40.37,
+    "rec": "zoom_seco_mantenido",
+    "escala": 1.189,
+    "disparo": {
+     "palabra": "solo",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 40.5,
+    "t1": 43.6,
+    "rec": "sub_estilo",
+    "dice": "«5 minutos por un dólar tengo una tienda como»",
+    "nombre": "SUB KEYWORD («**5 minutos** / por un dólar», «tengo una **tienda**»), subido a y≈1200-1297 (62-67 %)",
+    "disparo": {
+     "palabra": "5",
+     "tipo": "numero",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 42.33,
+    "rec": "zoom_progresivo",
+    "t1": 43.07,
+    "escala": 0.91,
+    "disparo": {
+     "palabra": "dólar",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 43.67,
+    "rec": "corte_suave",
+    "score": 0.3,
+    "disparo": {
+     "palabra": "esta",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 43.67,
+    "t1": 46.07,
+    "rec": "cambio_formato",
+    "dice": "«esta que estás viendo sin hacer nada.»",
+    "nombre": "FORMATO · PANTALLA de la tienda «Drevia»",
+    "disparo": {
+     "palabra": "esta",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 46.07,
+    "rec": "corte_suave",
+    "score": 0.31,
+    "disparo": {
+     "palabra": "Y",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.22
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 46.07,
+    "t1": 47.9,
+    "rec": "texto_eventual",
+    "dice": "«Y 4. Pero no menos importante.»",
+    "nombre": "EVENTUAL · NÚMERO «4» a la izquierda → SUB «pero no menos / **importante**»",
+    "disparo": {
+     "palabra": "Y",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.22
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 47.07,
+    "rec": "zoom_progresivo",
+    "t1": 47.67,
+    "escala": 0.93,
+    "disparo": {
+     "palabra": "menos",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 47.9,
+    "t1": 49.9,
+    "rec": "sub_estilo",
+    "dice": "«Hago el vídeo con la inteligencia artificial.»",
+    "nombre": "SUB KEYWORD",
+    "disparo": {
+     "palabra": "Hago",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.16
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 49.13,
+    "rec": "zoom_progresivo",
+    "t1": 49.63,
+    "escala": 1.1,
+    "disparo": {
+     "palabra": "inteligencia",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 49.63,
+    "rec": "zoom_seco_mantenido",
+    "escala": 0.932,
+    "disparo": {
+     "palabra": "artificial.",
+     "tipo": "inicio de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 49.8,
+    "rec": "zoom_seco_mantenido",
+    "escala": 1.178,
+    "disparo": {
+     "palabra": "artificial.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 49.9,
+    "t1": 51.97,
+    "rec": "insert",
+    "dice": "«Y sí, algunas son muy caras,»",
+    "nombre": "INSERT · CHIP DE PRECIO «Higgsfield $79,90» (NUEVO) + FONDO TEÑIDO de ROJO (NUEVO), SIN sub",
+    "disparo": {
+     "palabra": "Y",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.14
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 50.93,
+    "rec": "zoom_progresivo",
+    "t1": 51.63,
+    "escala": 0.93,
+    "disparo": {
+     "palabra": "son",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 51.93,
+    "rec": "zoom_progresivo",
+    "t1": 52.47,
+    "escala": 0.86,
+    "disparo": {
+     "palabra": "lo",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 51.97,
+    "t1": 53.87,
+    "rec": "insert",
+    "dice": "«pero yo lo hago completamente gratis.»",
+    "nombre": "INSERT · CHIP «IA Gratis $00.00» + fondo B/N → VERDE",
+    "disparo": {
+     "palabra": "hago",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 53.83,
+    "rec": "zoom_seco_mantenido",
+    "escala": 0.929,
+    "disparo": {
+     "palabra": "gratis.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 53.87,
+    "t1": 55.07,
+    "rec": "sub_estilo",
+    "dice": "«Así que si quieres saber»",
+    "nombre": "SUB KEYWORD",
+    "disparo": {
+     "palabra": "gratis.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 55.0,
+    "rec": "zoom_progresivo",
+    "t1": 55.5,
+    "escala": 1.08,
+    "disparo": {
+     "palabra": "saber",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "cta"
+   },
+   {
+    "t": 55.07,
+    "t1": 59.57,
+    "rec": "insert",
+    "dice": "«cómo crear una Burner Account, la skill de Claude y tener la inteligencia artificial gratis»",
+    "nombre": "INSERT · LISTA DE VIDRIO (NUEVO), SIN sub",
+    "disparo": {
+     "palabra": "saber",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "cta"
+   },
+   {
+    "t": 56.8,
+    "rec": "zoom_progresivo",
+    "t1": 57.6,
+    "escala": 0.9,
+    "disparo": {
+     "palabra": "skill",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "cta"
+   },
+   {
+    "t": 58.17,
+    "rec": "zoom_seco_efimero",
+    "escala": 0.939,
+    "disparo": {
+     "palabra": "inteligencia",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "cta"
+   },
+   {
+    "t": 59.5,
+    "t1": 62.09,
+    "rec": "insert",
+    "dice": "«comenta la palabra IA y te lo mando todo. Nos vemos.»",
+    "nombre": "INSERT · CAJA DE COMENTARIO (NUEVO) + TIPEO «IA»",
+    "disparo": {
+     "palabra": "comenta",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "cta"
+   },
+   {
+    "t": 59.7,
+    "rec": "zoom_progresivo",
+    "t1": 60.47,
+    "escala": 1.11,
+    "disparo": {
+     "palabra": "comenta",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "cta"
+   },
+   {
+    "t": 60.47,
+    "rec": "zoom_progresivo",
+    "t1": 61.13,
+    "escala": 0.92,
+    "disparo": {
+     "palabra": "y",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "cta"
+   },
+   {
+    "t": 61.13,
+    "rec": "zoom_progresivo",
+    "t1": 61.87,
+    "escala": 1.08,
+    "disparo": {
+     "palabra": "todo.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "cta"
+   },
+   {
+    "t": 61.9,
+    "rec": "corte",
+    "disparo": {
+     "palabra": null,
+     "tipo": "en pausa/sin voz"
+    },
+    "momento": null
+   },
+   {
+    "t": 61.9,
+    "t1": 62.09,
+    "rec": "otro",
+    "dice": "(silencio)",
+    "nombre": "PLANO NEGRO con la caja sola y un brillo azul",
+    "disparo": {
+     "palabra": null,
+     "tipo": "en pausa/sin voz"
+    },
+    "momento": null
+   }
+  ],
+  "n_seguros": 3,
+  "n_dudosos": 15,
+  "zoom_secos": [
+   {
+    "t": 3.67,
+    "hasta": 3.77,
+    "escala": 1.064,
+    "efimero": false,
+    "dentro_plano": [
+     0.0,
+     17.767
+    ]
+   },
+   {
+    "t": 16.9,
+    "hasta": 17.0,
+    "escala": 0.887,
+    "efimero": false,
+    "dentro_plano": [
+     0.0,
+     17.767
+    ]
+   },
+   {
+    "t": 22.43,
+    "hasta": 22.57,
+    "escala": 1.094,
+    "efimero": false,
+    "dentro_plano": [
+     17.767,
+     25.533
+    ]
+   },
+   {
+    "t": 32.1,
+    "hasta": 32.2,
+    "escala": 0.938,
+    "efimero": false,
+    "dentro_plano": [
+     25.533,
+     61.9
+    ]
+   },
+   {
+    "t": 34.57,
+    "hasta": 34.67,
+    "escala": 0.561,
+    "efimero": false,
+    "dentro_plano": [
+     25.533,
+     61.9
+    ]
+   },
+   {
+    "t": 40.37,
+    "hasta": 40.53,
+    "escala": 1.189,
+    "efimero": false,
+    "dentro_plano": [
+     25.533,
+     61.9
+    ]
+   },
+   {
+    "t": 49.63,
+    "hasta": 49.73,
+    "escala": 0.932,
+    "efimero": false,
+    "dentro_plano": [
+     25.533,
+     61.9
+    ]
+   },
+   {
+    "t": 49.8,
+    "hasta": 49.9,
+    "escala": 1.178,
+    "efimero": false,
+    "dentro_plano": [
+     25.533,
+     61.9
+    ]
+   },
+   {
+    "t": 53.83,
+    "hasta": 53.93,
+    "escala": 0.929,
+    "efimero": false,
+    "dentro_plano": [
+     25.533,
+     61.9
+    ]
+   },
+   {
+    "t": 58.17,
+    "hasta": 58.27,
+    "escala": 0.939,
+    "efimero": true,
+    "dentro_plano": [
+     25.533,
+     61.9
+    ]
+   }
+  ],
+  "zoom_prog": [
+   {
+    "t0": 0.13,
+    "t1": 0.87,
+    "escala": 1.18,
+    "pct_s": 25
+   },
+   {
+    "t0": 0.97,
+    "t1": 1.5,
+    "escala": 1.15,
+    "pct_s": 28
+   },
+   {
+    "t0": 1.5,
+    "t1": 2.37,
+    "escala": 0.84,
+    "pct_s": -18
+   },
+   {
+    "t0": 2.87,
+    "t1": 3.4,
+    "escala": 1.08,
+    "pct_s": 15
+   },
+   {
+    "t0": 3.67,
+    "t1": 4.17,
+    "escala": 1.08,
+    "pct_s": 16
+   },
+   {
+    "t0": 6.63,
+    "t1": 7.37,
+    "escala": 1.21,
+    "pct_s": 28
+   },
+   {
+    "t0": 7.5,
+    "t1": 8.33,
+    "escala": 0.82,
+    "pct_s": -21
+   },
+   {
+    "t0": 11.47,
+    "t1": 12.03,
+    "escala": 0.92,
+    "pct_s": -15
+   },
+   {
+    "t0": 13.07,
+    "t1": 14.33,
+    "escala": 1.14,
+    "pct_s": 11
+   },
+   {
+    "t0": 19.43,
+    "t1": 21.87,
+    "escala": 0.9,
+    "pct_s": -4
+   },
+   {
+    "t0": 21.87,
+    "t1": 23.97,
+    "escala": 1.25,
+    "pct_s": 12
+   },
+   {
+    "t0": 29.9,
+    "t1": 30.93,
+    "escala": 1.5,
+    "pct_s": 49
+   },
+   {
+    "t0": 30.93,
+    "t1": 31.4,
+    "escala": 0.92,
+    "pct_s": -18
+   },
+   {
+    "t0": 31.93,
+    "t1": 32.63,
+    "escala": 0.78,
+    "pct_s": -32
+   },
+   {
+    "t0": 32.8,
+    "t1": 33.57,
+    "escala": 0.92,
+    "pct_s": -10
+   },
+   {
+    "t0": 36.4,
+    "t1": 36.83,
+    "escala": 1.08,
+    "pct_s": 19
+   },
+   {
+    "t0": 40.2,
+    "t1": 41.03,
+    "escala": 1.15,
+    "pct_s": 18
+   },
+   {
+    "t0": 42.33,
+    "t1": 43.07,
+    "escala": 0.91,
+    "pct_s": -13
+   },
+   {
+    "t0": 47.07,
+    "t1": 47.67,
+    "escala": 0.93,
+    "pct_s": -11
+   },
+   {
+    "t0": 49.13,
+    "t1": 49.63,
+    "escala": 1.1,
+    "pct_s": 21
+   },
+   {
+    "t0": 50.93,
+    "t1": 51.63,
+    "escala": 0.93,
+    "pct_s": -10
+   },
+   {
+    "t0": 51.93,
+    "t1": 52.47,
+    "escala": 0.86,
+    "pct_s": -27
+   },
+   {
+    "t0": 55.0,
+    "t1": 55.5,
+    "escala": 1.08,
+    "pct_s": 16
+   },
+   {
+    "t0": 56.8,
+    "t1": 57.6,
+    "escala": 0.9,
+    "pct_s": -13
+   },
+   {
+    "t0": 59.7,
+    "t1": 60.47,
+    "escala": 1.11,
+    "pct_s": 14
+   },
+   {
+    "t0": 60.47,
+    "t1": 61.13,
+    "escala": 0.92,
+    "pct_s": -11
+   },
+   {
+    "t0": 61.13,
+    "t1": 61.87,
+    "escala": 1.08,
+    "pct_s": 10
+   }
+  ],
+  "n_tabla": 22
+ },
+ "v23": {
+  "dur": 64.2,
+  "oraciones": [
+   {
+    "t0": 0.0,
+    "t1": 3.46,
+    "texto": "Todo el mundo dice que edita con Cloud, pero nadie te explica cómo se hace.",
+    "momento": "hook"
+   },
+   {
+    "t0": 3.72,
+    "t1": 5.28,
+    "texto": "Así que vamos a ver el paso a paso.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 5.4,
+    "t1": 8.56,
+    "texto": "Te voy a compartir los prompts, las skins que necesitas y todos los recursos.",
+    "momento": "producto_solucion"
+   },
+   {
+    "t0": 8.88,
+    "t1": 11.54,
+    "texto": "Vamos a necesitar Cloud Cowork, que es la opción que tiene que estar en tu escritorio.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 11.6,
+    "t1": 12.74,
+    "texto": "No utilices el navegador.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 12.88,
+    "t1": 14.86,
+    "texto": "Ahora vas a crear una carpeta en tu ordenador.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 14.98,
+    "t1": 18.14,
+    "texto": "Le pones cualquier nombre y aquí dentro vamos a hacer tres carpetas más.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 18.26,
+    "t1": 23.54,
+    "texto": "Una donde vas a montar el material que te has grabado, otro donde vas a poner las referencias y el último para los resultados.",
+    "momento": "prueba"
+   },
+   {
+    "t0": 23.82,
+    "t1": 27.12,
+    "texto": "Abrimos un chat con Cloud Cowork y le vamos a dar acceso a esta carpeta.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 27.12,
+    "t1": 30.56,
+    "texto": "Ahora Cloud necesita unas cuantas skills, que son estas que estás viendo en pantalla.",
+    "momento": "producto_solucion"
+   },
+   {
+    "t0": 30.74,
+    "t1": 32.24,
+    "texto": "Al final del vídeo te voy a regalar todas.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 32.44,
+    "t1": 37.66,
+    "texto": "Y sirve para poner subtítulos, hacer animaciones, poner audios y para ver y analizar vídeos de Instagram y TikTok.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 37.78,
+    "t1": 42.12,
+    "texto": "Y también te voy a dar un prompt para que lo instale la propia app y no tengas que buscar absolutamente nada.",
+    "momento": "producto_solucion"
+   },
+   {
+    "t0": 42.24,
+    "t1": 44.32,
+    "texto": "Ahora solo vamos a definir el estilo que queramos.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 44.4,
+    "t1": 48.66,
+    "texto": "Puedes coger el estilo de otros vídeos o si tú ya tienes tu esencia como yo, puedes cargar los tuyos.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 48.74,
+    "t1": 51.5,
+    "texto": "Lo mejor es que le des cinco vídeos ya editados, ni más ni menos.",
+    "momento": "mecanismo"
+   },
+   {
+    "t0": 51.58,
+    "t1": 56.86,
+    "texto": "Cuando esto ya lo tienes hecho, subes los vídeos que tengas brutos y vas a poner este último prompt y los skills que ya tenías.",
+    "momento": "producto_solucion"
+   },
+   {
+    "t0": 56.86,
+    "t1": 60.42,
+    "texto": "Si comentas la palabra editar, te dejo todo esto listo, en un archivo listo para empezar.",
+    "momento": "cta"
+   },
+   {
+    "t0": 60.58,
+    "t1": 61.56,
+    "texto": "Todo este vídeo que has visto,",
+    "momento": "cta"
+   },
+   {
+    "t0": 61.94,
+    "t1": 63.54,
+    "texto": "está editado con esta herramienta.",
+    "momento": "cta"
+   },
+   {
+    "t0": 63.6,
+    "t1": 63.94,
+    "texto": "De nada.",
+    "momento": "cta"
+   }
+  ],
+  "eventos": [
+   {
+    "t": 0.0,
+    "t1": 0.3,
+    "rec": "otro",
+    "dice": "«Todo»",
+    "nombre": "APERTURA · DESENFOQUE + zoom-out",
+    "disparo": {
+     "palabra": "Todo",
+     "tipo": "inicio de oracion",
+     "pausa_antes": 9
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 0.03,
+    "rec": "corte_suave",
+    "score": 0.15,
+    "disparo": {
+     "palabra": "Todo",
+     "tipo": "inicio de oracion",
+     "pausa_antes": 9
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 0.27,
+    "t1": 2.23,
+    "rec": "texto_eventual",
+    "dice": "«Todo el mundo dice que edita con Claude,»",
+    "nombre": "EVENTUAL · TÍTULO CINÉTICO (NUEVO): «TODO EL MUNDO DICE» blanco · «QUE EDITA» coral con glow · «CON ",
+    "disparo": {
+     "palabra": "Todo",
+     "tipo": "inicio de oracion",
+     "pausa_antes": 9
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 0.3,
+    "rec": "zoom_progresivo",
+    "t1": 1.9,
+    "escala": 0.92,
+    "disparo": {
+     "palabra": "Todo",
+     "tipo": "inicio de oracion",
+     "pausa_antes": 9
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 0.3,
+    "t1": 2.23,
+    "rec": "insert",
+    "dice": "(ídem)",
+    "nombre": "INSERT · TARJETAS ABANICO ×3: miniaturas de SUS reels (logo de Claude / terminal / «1 Mes de Reels c",
+    "disparo": {
+     "palabra": "Todo",
+     "tipo": "inicio de oracion",
+     "pausa_antes": 9
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 1.1,
+    "t1": 2.1,
+    "rec": "insert",
+    "dice": "«edita con Claude»",
+    "nombre": "INSERT · MASCOTA CLAWD: bicho pixel coral con contorno blanco",
+    "disparo": {
+     "palabra": "que",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 1.83,
+    "rec": "zoom_seco",
+    "escala": 1.198,
+    "disparo": {
+     "palabra": "Cloud,",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 1.83,
+    "t1": 1.93,
+    "rec": "otro",
+    "dice": "«Claude»",
+    "nombre": "ZOOM SECO ×1,20",
+    "disparo": {
+     "palabra": "Cloud,",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 2.17,
+    "t1": 2.23,
+    "rec": "transicion",
+    "dice": "«nadie» c62 / «te» c67",
+    "nombre": "TRANSICIÓN · WHIP-OUT de los gráficos (NUEVO)",
+    "disparo": {
+     "palabra": "nadie",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 2.8,
+    "t1": 3.47,
+    "rec": "texto_eventual",
+    "dice": "«cómo se hace.»",
+    "nombre": "EVENTUAL · «¿CÓMO» coral con glow + «SE HACE?» blanco",
+    "disparo": {
+     "palabra": "explica",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 3.47,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "hace.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 3.47,
+    "t1": 5.1,
+    "rec": "insert",
+    "dice": "«Así que vamos a ver el paso a paso.»",
+    "nombre": "INSERT · ÍCONOS EN LA MESA (NUEVO): «1» + Clawd · «2» carpeta coral · «3» reel «COSAS QUE PUEDES HAC",
+    "disparo": {
+     "palabra": "hace.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "hook"
+   },
+   {
+    "t": 4.5,
+    "t1": 5.1,
+    "rec": "texto_eventual",
+    "dice": "«el paso a paso.»",
+    "nombre": "EVENTUAL · «EL PASO» blanco + «A PASO» coral con glow",
+    "disparo": {
+     "palabra": "el",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 5.1,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "paso.",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 5.1,
+    "t1": 5.4,
+    "rec": "transicion",
+    "dice": "—",
+    "nombre": "TRANSICIÓN · LUZ (light-leak naranja-rojo → crema → casi blanco) → APILADO",
+    "disparo": {
+     "palabra": "paso.",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 5.4,
+    "t1": 8.56,
+    "rec": "texto_eventual",
+    "dice": "«Te voy a compartir los prompts, las skills que necesitas y todos los recursos.»",
+    "nombre": "EVENTUAL · TÍTULO DE PANEL «TE VOY A COMPARTIR» negro condensada + INSERT · TILES ACTIVOS ×3 «01 PRO",
+    "disparo": {
+     "palabra": "Te",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.12
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 6.8,
+    "rec": "zoom_progresivo",
+    "t1": 7.77,
+    "escala": 0.92,
+    "disparo": {
+     "palabra": "las",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.2
+    },
+    "momento": "producto_solucion"
+   },
+   {
+    "t": 8.73,
+    "rec": "corte_suave",
+    "score": 0.17,
+    "disparo": {
+     "palabra": "Vamos",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.32
+    },
+    "momento": "producto_solucion"
+   },
+   {
+    "t": 8.87,
+    "t1": 11.7,
+    "rec": "cartel",
+    "dice": "«Vamos a necesitar»",
+    "nombre": "CARTEL · PASO LATERAL «PASO 1» (NUEVO)",
+    "disparo": {
+     "palabra": "Vamos",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.32
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 9.0,
+    "t1": 11.7,
+    "rec": "insert",
+    "dice": "«Claude Cowork, que es la opción que tiene que estar en tu escritorio.»",
+    "nombre": "INSERT · CHIP «CLAUDE COWORK» + CONECTOR + tile del monitor (NUEVO) + EVENTUAL · «escritorio» MANUSC",
+    "disparo": {
+     "palabra": "Vamos",
+     "tipo": "inicio de oracion",
+     "pausa_antes": 0.32
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 10.33,
+    "rec": "zoom_progresivo",
+    "t1": 10.83,
+    "escala": 0.94,
+    "disparo": {
+     "palabra": "la",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 11.7,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "No",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.06
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 11.7,
+    "t1": 12.83,
+    "rec": "otro",
+    "dice": "«No utilices el navegador.»",
+    "nombre": "FULL SIN TEXTO + ZOOM SECO ×1,23 (11,87→12,07)",
+    "disparo": {
+     "palabra": "No",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.06
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 11.77,
+    "rec": "zoom_progresivo",
+    "t1": 12.3,
+    "escala": 1.12,
+    "disparo": {
+     "palabra": "No",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.06
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 11.87,
+    "rec": "zoom_seco_mantenido",
+    "escala": 1.225,
+    "disparo": {
+     "palabra": "utilices",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 12.7,
+    "t1": 13.1,
+    "rec": "transicion",
+    "dice": "«Ahora vas a crear»",
+    "nombre": "TRANSICIÓN · DESENFOQUE full → apilado",
+    "disparo": {
+     "palabra": "navegador.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 12.83,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "Ahora",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.14
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 12.9,
+    "t1": 18.14,
+    "rec": "insert",
+    "dice": "«Ahora vas a crear una carpeta en tu ordenador. Le pones cualquier nombre y aquí dentro vamos a hacer tres carpetas más.»",
+    "nombre": "INSERT · VENTANA APP ACTUADA (Finder recreado en crema) + ÁRBOL DE CARPETAS (NUEVO)",
+    "disparo": {
+     "palabra": "Ahora",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.14
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 18.23,
+    "rec": "corte_suave",
+    "score": 0.2,
+    "disparo": {
+     "palabra": "Una",
+     "tipo": "final de oracion + numero",
+     "pausa_antes": 0.12
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 18.26,
+    "t1": 23.54,
+    "rec": "insert",
+    "dice": "«Una donde vas a montar el material que te has grabado, otro donde vas a poner las referencias y el último para los resultados.»",
+    "nombre": "INSERT · TARJETAS ANCLADAS a objetos reales (NUEVO, con tracking)",
+    "disparo": {
+     "palabra": "Una",
+     "tipo": "final de oracion + numero",
+     "pausa_antes": 0.12
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 20.2,
+    "rec": "zoom_seco_mantenido",
+    "escala": 1.066,
+    "disparo": {
+     "palabra": "grabado,",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "prueba"
+   },
+   {
+    "t": 23.67,
+    "rec": "corte_suave",
+    "score": 0.3,
+    "disparo": {
+     "palabra": "Abrimos",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.28
+    },
+    "momento": "prueba"
+   },
+   {
+    "t": 23.67,
+    "t1": 27.12,
+    "rec": "cartel",
+    "dice": "«Abrimos un chat con Claude Cowork y le vamos a dar acceso a esta carpeta.»",
+    "nombre": "CARTEL · «PASO 2» lateral + INSERT · VENTANA APP ACTUADA (chat «CLAUDE COWORK») + TIPEO + diálogo + ",
+    "disparo": {
+     "palabra": "Abrimos",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.28
+    },
+    "momento": "prueba"
+   },
+   {
+    "t": 27.12,
+    "t1": 30.56,
+    "rec": "texto_eventual",
+    "dice": "«Ahora Claude necesita unas cuantas skills, que son estas que estás viendo en pantalla.»",
+    "nombre": "EVENTUAL · TÍTULO DE PANEL «CLAUDE NECESITA / UNAS CUANTAS / SKILLS» (SKILLS coral con glow) + SUBRA",
+    "disparo": {
+     "palabra": "carpeta.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 30.74,
+    "t1": 32.24,
+    "rec": "zoom_seco_tabla",
+    "dice": "«Al final del vídeo te voy a regalar todas.»",
+    "nombre": "PUNCH-IN (salto de toma más cerrado), mano en la mejilla, gesto de secreto",
+    "disparo": {
+     "palabra": "Al",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.18
+    },
+    "momento": "producto_solucion"
+   },
+   {
+    "t": 32.33,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "Y",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.2
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 32.33,
+    "t1": 32.4,
+    "rec": "transicion",
+    "dice": "—",
+    "nombre": "TRANSICIÓN · FUNDIDO A BLANCO/crema (destello) que cruza el corte",
+    "disparo": {
+     "palabra": "Y",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.2
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 32.44,
+    "t1": 37.66,
+    "rec": "insert",
+    "dice": "«Y sirve para poner subtítulos, hacer animaciones, poner audios y para ver y analizar vídeos de Instagram y TikTok.»",
+    "nombre": "INSERT · TELÉFONO DEMO (iPhone con SU reel) + LISTA ACTIVA (NUEVO) + EVENTUAL · «EDITA TUS VÍDEOS CO",
+    "disparo": {
+     "palabra": "Y",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.2
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 35.7,
+    "rec": "corte_suave",
+    "score": 0.19,
+    "disparo": {
+     "palabra": "y",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 37.7,
+    "rec": "corte_suave",
+    "score": 0.19,
+    "disparo": {
+     "palabra": "TikTok.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 37.78,
+    "t1": 42.12,
+    "rec": "insert",
+    "dice": "«Y también te voy a dar un prompt para que lo instale la propia app y no tengas que buscar absolutamente nada.»",
+    "nombre": "INSERT · card «TU PROMPT» en el teléfono + TIPEO + barra «INSTALANDO» + checks + insignia «✓ INSTALA",
+    "disparo": {
+     "palabra": "Y",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.12
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 42.2,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "Ahora",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.12
+    },
+    "momento": "producto_solucion"
+   },
+   {
+    "t": 42.24,
+    "t1": 44.4,
+    "rec": "cartel",
+    "dice": "«Ahora solo vamos a definir el estilo que queramos.»",
+    "nombre": "CARTEL · «PASO 3» lateral + INSERT · MUESTRAS DE COLOR (NUEVO) + EVENTUAL · «DEFINE TU ESTILO» (ESTI",
+    "disparo": {
+     "palabra": "Ahora",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.12
+    },
+    "momento": "producto_solucion"
+   },
+   {
+    "t": 43.33,
+    "rec": "zoom_progresivo",
+    "t1": 43.93,
+    "escala": 1.07,
+    "disparo": {
+     "palabra": "definir",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 44.4,
+    "t1": 46.17,
+    "rec": "texto_eventual",
+    "dice": "«Puedes coger el estilo de otros vídeos»",
+    "nombre": "EVENTUAL · «VÍDEOS QUE TE INSPIRAN» (INSPIRAN coral) + INSERT · CARDS QUE VUELAN",
+    "disparo": {
+     "palabra": "Puedes",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.08
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 45.03,
+    "rec": "zoom_progresivo",
+    "t1": 45.6,
+    "escala": 0.93,
+    "disparo": {
+     "palabra": "el",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 46.17,
+    "t1": 47.9,
+    "rec": "texto_eventual",
+    "dice": "«o si tú ya tienes tu esencia como yo,»",
+    "nombre": "EVENTUAL · «TU PROPIA ESENCIA» (ESENCIA coral) + 5 miniaturas alineadas",
+    "disparo": {
+     "palabra": "o",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 46.4,
+    "rec": "zoom_progresivo",
+    "t1": 47.17,
+    "escala": 1.09,
+    "disparo": {
+     "palabra": "tú",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 47.53,
+    "rec": "zoom_progresivo",
+    "t1": 48.67,
+    "escala": 0.93,
+    "disparo": {
+     "palabra": "yo,",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 47.8,
+    "t1": 48.7,
+    "rec": "insert",
+    "dice": "«puedes cargar los tuyos.»",
+    "nombre": "INSERT · CARPETA QUE TRAGA «MI ESTILO» (NUEVO)",
+    "disparo": {
+     "palabra": "puedes",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.1
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 48.7,
+    "rec": "corte_suave",
+    "score": 0.16,
+    "disparo": {
+     "palabra": "tuyos.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 48.74,
+    "t1": 51.57,
+    "rec": "insert",
+    "dice": "«Lo mejor es que le des cinco vídeos ya editados, ni más ni menos.»",
+    "nombre": "INSERT · PILA ÍCONO + TEXTO (NUEVO): carpeta grande + «CON SOLO» / «5 IMÁGENES» coral / «DE REFERENC",
+    "disparo": {
+     "palabra": "Lo",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.08
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 51.57,
+    "rec": "corte_suave",
+    "score": 0.17,
+    "disparo": {
+     "palabra": "Cuando",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.08
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 51.57,
+    "t1": 54.2,
+    "rec": "insert",
+    "dice": "«Cuando esto ya lo tienes hecho, subes los vídeos que tengas brutos»",
+    "nombre": "INSERT · VENTANA APP «✦ ¿QUÉ EDITAMOS HOY?» + ARRASTRAR Y SOLTAR + EVENTUAL · «SUBE TUS VÍDEOS / EN ",
+    "disparo": {
+     "palabra": "Cuando",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.08
+    },
+    "momento": "mecanismo"
+   },
+   {
+    "t": 53.4,
+    "rec": "zoom_progresivo",
+    "t1": 54.17,
+    "escala": 0.91,
+    "disparo": {
+     "palabra": "que",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "producto_solucion"
+   },
+   {
+    "t": 54.2,
+    "t1": 56.97,
+    "rec": "texto_eventual",
+    "dice": "«y vas a poner este último prompt y los skills que ya tenías.»",
+    "nombre": "EVENTUAL · «PROMPT» / «PROMPT + TUS SKILLS» (+ TUS SKILLS coral) + INSERT · PROMPT TIPEADO + chips d",
+    "disparo": {
+     "palabra": "y",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "producto_solucion"
+   },
+   {
+    "t": 56.97,
+    "t1": 57.03,
+    "rec": "transicion",
+    "dice": "—",
+    "nombre": "TRANSICIÓN · BARRIDO horizontal hacia el full",
+    "disparo": {
+     "palabra": "Si",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "producto_solucion"
+   },
+   {
+    "t": 57.03,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "Si",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "producto_solucion"
+   },
+   {
+    "t": 57.2,
+    "t1": 60.0,
+    "rec": "insert",
+    "dice": "«Si comentas la palabra editar,»",
+    "nombre": "INSERT · CAJA CTA «COMENTA: / EDITAR»: marco coral redondeado (≈ 10 px), «COMENTA:» chico blanco arr",
+    "disparo": {
+     "palabra": "comentas",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "cta"
+   },
+   {
+    "t": 58.1,
+    "t1": 60.97,
+    "rec": "texto_eventual",
+    "dice": "«te dejo todo esto listo, en un archivo listo para empezar.»",
+    "nombre": "EVENTUAL · TÍTULO CINÉTICO «TE DEJO TODO ESTO» blanco + «LISTO» coral con glow → «LISTO» blanco chic",
+    "disparo": {
+     "palabra": "editar,",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "cta"
+   },
+   {
+    "t": 60.47,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "empezar.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "cta"
+   },
+   {
+    "t": 60.53,
+    "rec": "zoom_progresivo",
+    "t1": 61.2,
+    "escala": 1.18,
+    "disparo": {
+     "palabra": "Todo",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.16
+    },
+    "momento": "cta"
+   },
+   {
+    "t": 61.0,
+    "t1": 61.7,
+    "rec": "otro",
+    "dice": "«Todo este vídeo que has visto,»",
+    "nombre": "SIN TEXTO + ZOOM PROGRESIVO ×1,18 (60,53→61,20)",
+    "disparo": {
+     "palabra": "vídeo",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "cta"
+   },
+   {
+    "t": 61.37,
+    "rec": "zoom_progresivo",
+    "t1": 61.77,
+    "escala": 1.07,
+    "disparo": {
+     "palabra": "visto,",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "cta"
+   },
+   {
+    "t": 61.7,
+    "t1": 63.5,
+    "rec": "texto_eventual",
+    "dice": "«está editado con esta herramienta.»",
+    "nombre": "EVENTUAL · «ESTÁ EDITADO CON ESTA» blanco + «HERRAMIENTA» coral con glow",
+    "disparo": {
+     "palabra": "está",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.38
+    },
+    "momento": "cta"
+   },
+   {
+    "t": 62.2,
+    "rec": "zoom_progresivo",
+    "t1": 62.7,
+    "escala": 0.91,
+    "disparo": {
+     "palabra": "editado",
+     "tipo": "inicio de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "cta"
+   },
+   {
+    "t": 63.17,
+    "rec": "corte",
+    "disparo": {
+     "palabra": "herramienta.",
+     "tipo": "palabra del medio",
+     "pausa_antes": 0.0
+    },
+    "momento": "cta"
+   },
+   {
+    "t": 63.5,
+    "t1": 64.22,
+    "rec": "otro",
+    "dice": "«De nada.»",
+    "nombre": "SIN TEXTO",
+    "disparo": {
+     "palabra": "herramienta.",
+     "tipo": "final de oracion",
+     "pausa_antes": 0.0
+    },
+    "momento": "cta"
+   }
+  ],
+  "n_seguros": 9,
+  "n_dudosos": 14,
+  "zoom_secos": [
+   {
+    "t": 1.83,
+    "hasta": 1.93,
+    "escala": 1.198,
+    "efimero": null,
+    "dentro_plano": [
+     0.0,
+     3.467
+    ]
+   },
+   {
+    "t": 11.87,
+    "hasta": 12.07,
+    "escala": 1.225,
+    "efimero": false,
+    "dentro_plano": [
+     11.7,
+     12.833
+    ]
+   },
+   {
+    "t": 20.2,
+    "hasta": 20.33,
+    "escala": 1.066,
+    "efimero": false,
+    "dentro_plano": [
+     12.833,
+     32.333
+    ]
+   }
+  ],
+  "zoom_prog": [
+   {
+    "t0": 0.3,
+    "t1": 1.9,
+    "escala": 0.92,
+    "pct_s": -5
+   },
+   {
+    "t0": 6.8,
+    "t1": 7.77,
+    "escala": 0.92,
+    "pct_s": -8
+   },
+   {
+    "t0": 10.33,
+    "t1": 10.83,
+    "escala": 0.94,
+    "pct_s": -12
+   },
+   {
+    "t0": 11.77,
+    "t1": 12.3,
+    "escala": 1.12,
+    "pct_s": 22
+   },
+   {
+    "t0": 43.33,
+    "t1": 43.93,
+    "escala": 1.07,
+    "pct_s": 11
+   },
+   {
+    "t0": 45.03,
+    "t1": 45.6,
+    "escala": 0.93,
+    "pct_s": -12
+   },
+   {
+    "t0": 46.4,
+    "t1": 47.17,
+    "escala": 1.09,
+    "pct_s": 11
+   },
+   {
+    "t0": 47.53,
+    "t1": 48.67,
+    "escala": 0.93,
+    "pct_s": -6
+   },
+   {
+    "t0": 53.4,
+    "t1": 54.17,
+    "escala": 0.91,
+    "pct_s": -11
+   },
+   {
+    "t0": 60.53,
+    "t1": 61.2,
+    "escala": 1.18,
+    "pct_s": 26
+   },
+   {
+    "t0": 61.37,
+    "t1": 61.77,
+    "escala": 1.07,
+    "pct_s": 17
+   },
+   {
+    "t0": 62.2,
+    "t1": 62.7,
+    "escala": 0.91,
+    "pct_s": -18
+   }
+  ],
+  "n_tabla": 36
+ }
+}

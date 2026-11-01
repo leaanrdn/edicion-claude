@@ -2,6 +2,8 @@
 
 Doc interno (30-10; OK de Leandro «todo lo recomendado»). Regla de Leandro: en los hooks FOUNDER ningún b-roll sale del banco ni de algo ya entregado; lo IA se genera nuevo en Flow. Son 15 clips, todos distintos entre sí (también en LO QUE MUESTRAN) y distintos de los de H66-H69 R1/R2, de H66 R3, del cuerpo H67 y de R1/R2 de H67. Sin analogías: cada clip muestra lo que se dice (la persona o el lugar, o el mecanismo real en 3D). Los 2 b-rolls reales (desayuno y mesa de domingo) son STOCK → van al final, no se generan. Cada prompt va dos veces: arriba para leerlo, abajo en un solo renglón chico para copiarlo con triple clic. **Naranja = Nanobanana Pro (imagen) · morado = Veo 3.1 Lite (video).** Video SIEMPRE Veo 3.1 - Lite [Lower Priority].
 
+**Corregido 01-11** (reglas de Leandro del 31-10): ningún video abre con «Static camera» (personas → «Handheld shot.», 3D → «Push in.») y cada imagen es el CUADRO 0 del clip: muestra el estado ANTES de la acción (n.º 1, 2, 3, 4, 9, 10, 13 y 15 cambiaron). La versión anterior quedó en `FOUNDER-H67-R3-DIA-A-DIA/_old-prompts-3010/`.
+
 **Anclas variadas (30-10):** el único clip anclado al síntoma es el n.º 14 (ad5, tensor del tímpano). Los demás van a lo propio de su hook: levantarse · acostarse · todos los días · día entero · mañana · noche · llegar a casa · silencio · «justo ahí» · «más fuerte» · mano y servilleta · invierno · apagar la luz · «en vez de silencio».
 
 **Misma imagen madre:** n.º 1 y 3 (el mismo hombre; adjuntar la imagen del n.º 1 en el n.º 3) · n.º 4, 5 y 6 (la misma mujer; adjuntar la imagen del n.º 4 en el 5 y el 6) · n.º 7 a 10 (la misma maqueta; adjuntar la imagen del n.º 7 en el 8, 9 y 10). Ningún clip lleva el frasco Mentra (los guiones no lo nombran) → todos con «no text.».
@@ -35,13 +37,13 @@ Qué se ve, sin repetir (cada clip muestra la cosa que se nombra, nada que «se 
 Nanobanana Pro
 
 ```
-ugc, iphone shot. Hombre argentino de 58 años, remera gris, sentado en el borde de su cama por la mañana, se frota la cara con las dos manos, no mira a cámara. Dormitorio, luz de ventana. no text.
+ugc, iphone shot. Hombre argentino de 58 años, remera gris, sentado en el borde de su cama por la mañana, recién despierto, las manos apoyadas en las rodillas, no mira a cámara. Dormitorio, luz de ventana. no text.
 ```
 
 Veo 3.1 Lite
 
 ```
-Static camera. The man sits on the edge of the bed and rubs his face with both hands. No dialogue.
+Handheld shot. The man lifts his hands from his knees and rubs his face with both hands. No dialogue.
 ```
 
 ## 2 · ad1 · ACTING · pantuflas junto a la cama → `h67-r3-ad1-pantuflas.mp4`
@@ -51,13 +53,13 @@ Static camera. The man sits on the edge of the bed and rubs his face with both h
 Nanobanana Pro
 
 ```
-ugc, iphone shot. Primer plano del piso de un dormitorio de noche: un par de pantuflas grises junto a la cama, con el borde de una colcha, sin personas ni caras. Luz cálida de velador. no text.
+ugc, iphone shot. Primer plano del piso de un dormitorio de noche: un par de pies con pantuflas grises apoyados junto a la cama, con el borde de una colcha, sólo los pies, sin cara. Luz cálida de velador. no text.
 ```
 
 Veo 3.1 Lite
 
 ```
-Static camera. A pair of feet slides out of the slippers and disappears under the blanket. No dialogue.
+Handheld shot. The feet slide out of the slippers and disappears under the blanket. No dialogue.
 ```
 
 ## 3 · ad1 · ACTING · el mismo hombre cierra su puerta con llave → `h67-r3-ad1-puerta-llave.mp4`
@@ -69,13 +71,13 @@ Static camera. A pair of feet slides out of the slippers and disappears under th
 Nanobanana Pro
 
 ```
-ugc, iphone shot. El mismo hombre argentino de 58 años, campera azul y bolso al hombro, de pie en la puerta de su casa por la mañana, cierra con llave, no mira a cámara. Vereda. no text.
+ugc, iphone shot. El mismo hombre argentino de 58 años, campera azul y bolso al hombro, de pie frente a la puerta cerrada de su casa por la mañana, la mano en la llave puesta en la cerradura, no mira a cámara. Vereda. no text.
 ```
 
 Veo 3.1 Lite
 
 ```
-Static camera. The man turns the key to lock the door and adjusts the bag on his shoulder. No dialogue.
+Handheld shot. The man turns the key to lock the door and adjusts the bag on his shoulder. No dialogue.
 ```
 
 ## 4 · ad2 · ACTING · mujer que elige un tomate en la verdulería → `h67-r3-ad2-verduleria.mp4`
@@ -85,13 +87,13 @@ Static camera. The man turns the key to lock the door and adjusts the bag on his
 Nanobanana Pro
 
 ```
-ugc, iphone shot. Mujer argentina de 60 años, chaleco beige, de perfil frente al puesto de una verdulería, elige un tomate con la mano, no mira a cámara. Luz de mediodía. no text.
+ugc, iphone shot. Mujer argentina de 60 años, chaleco beige, de perfil frente al puesto de una verdulería, estira la mano hacia los tomates del cajón, no mira a cámara. Luz de mediodía. no text.
 ```
 
 Veo 3.1 Lite
 
 ```
-Static camera. The woman picks up a tomato, looks at it and puts it back in the crate. No dialogue.
+Handheld shot. The woman picks up a tomato, looks at it and puts it back in the crate. No dialogue.
 ```
 
 ## 5 · ad2 · ACTING · la misma mujer ceba un mate al amanecer → `h67-r3-ad2-mate-amanecer.mp4`
@@ -103,13 +105,13 @@ Static camera. The woman picks up a tomato, looks at it and puts it back in the 
 Nanobanana Pro
 
 ```
-ugc, iphone shot. La misma mujer argentina de 60 años, bata clara, en su cocina al amanecer, ceba un mate junto a la ventana, no mira a cámara. Luz suave de mañana. no text.
+ugc, iphone shot. La misma mujer argentina de 60 años, bata clara, en su cocina al amanecer, junto a la ventana, con el termo en una mano y el mate vacío en la otra, a punto de cebar, no mira a cámara. Luz suave de mañana. no text.
 ```
 
 Veo 3.1 Lite
 
 ```
-Static camera. The woman pours hot water into the mate and stays still, looking out the window. No dialogue.
+Handheld shot. The woman pours hot water into the mate and stays still, looking out the window. No dialogue.
 ```
 
 ## 6 · ad2 · ACTING · la misma mujer apaga el velador → `h67-r3-ad2-velador-noche.mp4`
@@ -127,7 +129,7 @@ ugc, iphone shot. La misma mujer argentina de 60 años, camisón claro, sentada 
 Veo 3.1 Lite
 
 ```
-Static camera. The woman switches off the bedside lamp and lies back on the pillow. No dialogue.
+Handheld shot. The woman switches off the bedside lamp and lies back on the pillow. No dialogue.
 ```
 
 ## 7 · ad3 · 3D DIGITAL · maqueta de una casa con una figurita que llega → `h67-r3-ad3-maqueta-llega.mp4`
@@ -175,7 +177,7 @@ Push in. Nothing moves in the miniature living room; only the warm light stays s
 Nanobanana Pro
 
 ```
-Render 3d: la misma maqueta en miniatura de la casa, la figurita del sillón se lleva las dos manos a la cabeza y de ella nacen finos anillos rojos, ventanas oscuras. no text.
+Render 3d: la misma maqueta en miniatura de la casa, más cerca de la figurita sentada en el sillón, con las manos sobre las rodillas, ventanas oscuras, todavía sin anillos rojos. no text.
 ```
 
 Veo 3.1 Lite
@@ -193,7 +195,7 @@ Push in. The tiny figure lifts both hands to her head and thin red rings spread 
 Nanobanana Pro
 
 ```
-Render 3d: la misma maqueta en miniatura de la casa, la figurita sentada en el sillón y anillos rojos que llenan todo el living hasta las ventanas, fondo oscuro. no text.
+Render 3d: la misma maqueta en miniatura de la casa, la figurita sentada en el sillón con las manos en la cabeza y finos anillos rojos chicos alrededor de su cabeza, que todavía no llegan a las paredes, fondo oscuro. no text.
 ```
 
 Veo 3.1 Lite
@@ -217,7 +219,7 @@ ugc, iphone shot. Primer plano de manos sobre un mantel blanco en una mesa de do
 Veo 3.1 Lite
 
 ```
-Static camera. Several hands gesture while talking; one hand stays still, tightly gripping the napkin. No dialogue.
+Handheld shot. Several hands gesture while talking; one hand stays still, tightly gripping the napkin. No dialogue.
 ```
 
 ## 12 · ad5 · ACTING · hombre con bufanda y gorro en el living en invierno → `h67-r3-ad5-invierno-living.mp4`
@@ -233,7 +235,7 @@ ugc, iphone shot. Hombre argentino de 62 años, bufanda y gorro de lana, sentado
 Veo 3.1 Lite
 
 ```
-Static camera. The man sits still and slowly pulls his scarf a little higher. No dialogue.
+Handheld shot. The man sits still and slowly pulls his scarf a little higher. No dialogue.
 ```
 
 ## 13 · ad6 · ACTING · mano que baja la llave de luz → `h67-r3-ad6-llave-luz.mp4`
@@ -245,13 +247,13 @@ Static camera. The man sits still and slowly pulls his scarf a little higher. No
 Nanobanana Pro
 
 ```
-ugc, iphone shot. Primer plano de una mano que baja la llave de luz de una pared de dormitorio, de noche, con un resplandor cálido alrededor. Sin cara. no text.
+ugc, iphone shot. Primer plano de una mano apoyada sobre la llave de luz de una pared de dormitorio, de noche, la luz todavía prendida, con un resplandor cálido alrededor. Sin cara. no text.
 ```
 
 Veo 3.1 Lite
 
 ```
-Static camera. The hand flips the light switch down and the warm glow around it goes out. No dialogue.
+Handheld shot. The hand flips the light switch down and the warm glow around it goes out. No dialogue.
 ```
 
 ## 14 · ad6 · ACTING · dormitorio a oscuras con una persona de espaldas → `h67-r3-ad6-cuarto-oscuro.mp4`
@@ -269,7 +271,7 @@ ugc, iphone shot. Dormitorio a oscuras, mujer argentina de 50 años acostada de 
 Veo 3.1 Lite
 
 ```
-Static camera. The woman lies still under the blanket and slowly turns her head toward the wall. No dialogue.
+Handheld shot. The woman lies still under the blanket and slowly turns her head toward the wall. No dialogue.
 ```
 
 ## 15 · ad5 · 3D ESTADO ENFERMO · músculo tensor del tímpano que se contrae → `h67-r3-ad5-tensor-timpano.mp4`
@@ -281,7 +283,7 @@ Static camera. The woman lies still under the blanket and slowly turns her head 
 Nanobanana Pro
 
 ```
-Render 3d: corte del oído medio con el martillo, un músculo diminuto pegado a él, tejido resaltado en ámbar, fondo oscuro, luz ámbar tenue. no text.
+Render 3d: corte del oído medio con el martillo, un músculo diminuto pegado a él, en reposo, tejido resaltado en ámbar, fondo oscuro, luz ámbar tenue. no text.
 ```
 
 Veo 3.1 Lite

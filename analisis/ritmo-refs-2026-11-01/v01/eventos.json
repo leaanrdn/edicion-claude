@@ -1,0 +1,10423 @@
+{
+ "fps": 30.0,
+ "dur_s": 60.37,
+ "cortes": [
+  0.25,
+  2.1,
+  7.97,
+  11.43,
+  12.73,
+  16.47,
+  19.17,
+  23.3,
+  26.63,
+  29.07,
+  34.3,
+  37.53,
+  40.07,
+  44.1,
+  49.13,
+  51.57,
+  56.97,
+  59.13
+ ],
+ "transiciones": [],
+ "_n_cuadros": 1811,
+ "_ocr_cuadros": 29,
+ "subtitulo": {
+  "hay": true,
+  "y_centro": 0.621,
+  "altura_fija": false,
+  "frac_en_sitio": 0.75,
+  "n_obs": 13,
+  "fuera_de_banda": [
+   0.531,
+   0.53,
+   0.531
+  ],
+  "h_letra": 0.0219,
+  "mayusculas": false,
+  "y0": 0.586,
+  "y1": 0.665
+ },
+ "bandas_subtitulo": [
+  {
+   "t0": 12.73,
+   "t1": 23.3,
+   "filas": [
+    17,
+    22
+   ],
+   "y0": 0.588,
+   "y1": 0.654,
+   "n_obs": 4,
+   "textos_distintos": 2
+  },
+  {
+   "t0": 16.47,
+   "t1": 26.63,
+   "filas": [
+    15,
+    19
+   ],
+   "y0": 0.517,
+   "y1": 0.544,
+   "n_obs": 2,
+   "textos_distintos": 2
+  },
+  {
+   "t0": 29.07,
+   "t1": 34.3,
+   "filas": [
+    17,
+    22
+   ],
+   "y0": 0.582,
+   "y1": 0.65,
+   "n_obs": 2,
+   "textos_distintos": 2
+  },
+  {
+   "t0": 40.07,
+   "t1": 44.1,
+   "filas": [
+    15,
+    19
+   ],
+   "y0": 0.518,
+   "y1": 0.544,
+   "n_obs": 1,
+   "textos_distintos": 1
+  },
+  {
+   "t0": 44.1,
+   "t1": 59.13,
+   "filas": [
+    18,
+    23
+   ],
+   "y0": 0.594,
+   "y1": 0.665,
+   "n_obs": 4,
+   "textos_distintos": 2
+  }
+ ],
+ "banda_subtitulo_filas": [
+  17,
+  22
+ ],
+ "elementos": [
+  {
+   "tipo": "pip",
+   "t0": 0.0,
+   "t1": 7.97,
+   "caja": [
+    0.056,
+    0.031,
+    0.778,
+    0.812
+   ],
+   "fuente": "corte_parcial",
+   "cortes": [
+    0.25,
+    2.1
+   ],
+   "relleno": 0.62,
+   "textura": 22.4,
+   "_ts": [
+    2.79,
+    5.98
+   ],
+   "textos": [
+    {
+     "t": 1.63,
+     "texto": "No puedo creer los SRESULTADOS de esta marca",
+     "caja": [
+      0.207,
+      0.542,
+      0.806,
+      0.66
+     ],
+     "contraste": 242.0,
+     "h": 0.0375
+    },
+    {
+     "t": 2.5,
+     "texto": "pasado",
+     "caja": [
+      0.406,
+      0.518,
+      0.594,
+      0.546
+     ],
+     "contraste": 233.0,
+     "h": 0.0281
+    },
+    {
+     "t": 2.5,
+     "texto": "EVIDENCIA·META ADS",
+     "caja": [
+      0.315,
+      0.57,
+      0.517,
+      0.582
+     ],
+     "contraste": 77.0,
+     "h": 0.0125
+    },
+    {
+     "t": 2.5,
+     "texto": "Julio 2026",
+     "caja": [
+      0.615,
+      0.57,
+      0.687,
+      0.583
+     ],
+     "contraste": 54.4,
+     "h": 0.0135
+    },
+    {
+     "t": 2.5,
+     "texto": "1jul2026-31jul2026",
+     "caja": [
+      0.543,
+      0.595,
+      0.657,
+      0.604
+     ],
+     "contraste": 69.3,
+     "h": 0.0094
+    },
+    {
+     "t": 2.5,
+     "texto": "ROASde",
+     "caja": [
+      0.443,
+      0.635,
+      0.493,
+      0.646
+     ],
+     "contraste": 104.0,
+     "h": 0.0104
+    },
+    {
+     "t": 2.5,
+     "texto": "Valor de $15.058.999.81",
+     "caja": [
+      0.557,
+      0.635,
+      0.659,
+      0.667
+     ],
+     "contraste": 99.0,
+     "h": 0.0115
+    },
+    {
+     "t": 2.5,
+     "texto": "Fetul",
+     "caja": [
+      0.411,
+      0.792,
+      0.43,
+      0.798
+     ],
+     "contraste": 75.0,
+     "h": 0.0062
+    },
+    {
+     "t": 2.55,
+     "texto": "facturo",
+     "caja": [
+      0.406,
+      0.516,
+      0.591,
+      0.544
+     ],
+     "contraste": 234.0,
+     "h": 0.0281
+    },
+    {
+     "t": 3.76,
+     "texto": "Valor de",
+     "caja": [
+      0.557,
+      0.635,
+      0.602,
+      0.646
+     ],
+     "contraste": 100.0,
+     "h": 0.0104
+    },
+    {
+     "t": 4.7,
+     "texto": "invirtiendo",
+     "caja": [
+      0.365,
+      0.513,
+      0.635,
+      0.544
+     ],
+     "contraste": 223.0,
+     "h": 0.0302
+    },
+    {
+     "t": 5.46,
+     "texto": "solamente",
+     "caja": [
+      0.37,
+      0.517,
+      0.626,
+      0.543
+     ],
+     "contraste": 221.0,
+     "h": 0.026
+    },
+    {
+     "t": 5.68,
+     "texto": "1.945 Total",
+     "caja": [
+      0.4,
+      0.781,
+      0.435,
+      0.8
+     ],
+     "contraste": 99.2,
+     "h": 0.0105
+    }
+   ],
+   "apertura": {
+    "tipo": null,
+    "motivo": "el cambio empieza fuera de la ventana"
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.83,
+     "brillo0": 9.6,
+     "contraste0": 1.02,
+     "mov_ke": 0
+    }
+   },
+   "interior": "video",
+   "medio": "video"
+  },
+  {
+   "tipo": "overlay",
+   "t0": 2.53,
+   "t1": 3.03,
+   "caja": [
+    0.333,
+    0.469,
+    0.611,
+    0.562
+   ],
+   "fuente": "solo_salida",
+   "paso": 46.1,
+   "relleno": 0.6,
+   "anillo_en_movimiento": 0.48,
+   "requiere_texto": true,
+   "plateau": [
+    2.53,
+    3.03
+   ],
+   "_caja_b": [
+    15,
+    18,
+    6,
+    11
+   ],
+   "_ts": [
+    2.78
+   ],
+   "textos": [
+    {
+     "t": 2.5,
+     "texto": "pasado",
+     "caja": [
+      0.406,
+      0.518,
+      0.594,
+      0.546
+     ],
+     "contraste": 233.0,
+     "h": 0.0281
+    },
+    {
+     "t": 2.5,
+     "texto": "EVIDENCIA·META ADS",
+     "caja": [
+      0.315,
+      0.57,
+      0.517,
+      0.582
+     ],
+     "contraste": 77.0,
+     "h": 0.0125
+    },
+    {
+     "t": 2.55,
+     "texto": "facturo",
+     "caja": [
+      0.406,
+      0.516,
+      0.591,
+      0.544
+     ],
+     "contraste": 234.0,
+     "h": 0.0281
+    }
+   ],
+   "apertura": {
+    "duracion_s": 0.7,
+    "antes_s": 0.5,
+    "despues_s": 0.2,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   },
+   "salida": {
+    "duracion_s": 0.83,
+    "antes_s": 0.5,
+    "despues_s": 0.33,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   }
+  },
+  {
+   "tipo": "insert",
+   "t0": 11.43,
+   "t1": 12.73,
+   "caja": [
+    0.25,
+    0.156,
+    0.861,
+    0.719
+   ],
+   "fuente": "corte_parcial",
+   "dist_base": 40.4,
+   "encadenado": false,
+   "_ts": [
+    11.88,
+    12.41
+   ],
+   "textos": [
+    {
+     "t": 11.88,
+     "texto": "prueba",
+     "caja": [
+      0.409,
+      0.512,
+      0.594,
+      0.548
+     ],
+     "contraste": 222.0,
+     "h": 0.0354
+    },
+    {
+     "t": 12.41,
+     "texto": "para",
+     "caja": [
+      0.439,
+      0.516,
+      0.565,
+      0.548
+     ],
+     "contraste": 216.0,
+     "h": 0.0323
+    }
+   ],
+   "apertura": {
+    "duracion_s": 0.53,
+    "antes_s": 0.5,
+    "despues_s": 0.03,
+    "tipo": null,
+    "transicion": "deslizamiento",
+    "motivo": "se mueven los dos planos: transicion"
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 0.62,
+     "huella": {
+      "fill0": 0.36,
+      "area0": 0.83,
+      "ke": 3
+     },
+     "nit0": 0.93,
+     "brillo0": 0.6,
+     "contraste0": 0.99,
+     "mov_ke": 0
+    }
+   },
+   "interior": "video",
+   "medio": "video"
+  },
+  {
+   "tipo": "insert",
+   "t0": 12.73,
+   "t1": 16.47,
+   "caja": [
+    0.25,
+    0.156,
+    0.861,
+    0.719
+   ],
+   "fuente": "corte_parcial",
+   "dist_base": 56.3,
+   "encadenado": true,
+   "_ts": [
+    14.04,
+    15.54
+   ],
+   "textos": [
+    {
+     "t": 14.04,
+     "texto": "SPOILER",
+     "caja": [
+      0.257,
+      0.569,
+      0.354,
+      0.583
+     ],
+     "contraste": 79.3,
+     "h": 0.0146
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 0.56,
+     "huella": {
+      "fill0": 0.36,
+      "area0": 0.86,
+      "ke": 5
+     },
+     "nit0": 1.0,
+     "brillo0": 3.7,
+     "contraste0": 1.02,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 0.95,
+     "nit0": 1.0,
+     "brillo0": 2.1,
+     "contraste0": 1.01,
+     "mov_ke": 0
+    }
+   },
+   "interior": "video",
+   "medio": "video"
+  },
+  {
+   "tipo": "insert",
+   "t0": 23.3,
+   "t1": 26.63,
+   "caja": [
+    0.0,
+    0.188,
+    0.778,
+    0.906
+   ],
+   "fuente": "corte_parcial",
+   "dist_base": 62.1,
+   "encadenado": false,
+   "_ts": [
+    24.47,
+    25.8
+   ],
+   "textos": [
+    {
+     "t": 25.7,
+     "texto": "aproximadamente",
+     "caja": [
+      0.276,
+      0.512,
+      0.724,
+      0.547
+     ],
+     "contraste": 223.0,
+     "h": 0.0344
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 0.94,
+     "nit0": 0.94,
+     "brillo0": 4.7,
+     "contraste0": 0.96,
+     "mov_ke": 2
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 0.83,
+     "nit0": 1.16,
+     "brillo0": 4.8,
+     "contraste0": 0.98,
+     "mov_ke": 0
+    }
+   },
+   "interior": "video",
+   "medio": "video"
+  },
+  {
+   "tipo": "insert",
+   "t0": 34.3,
+   "t1": 37.53,
+   "caja": [
+    0.028,
+    0.329,
+    0.805,
+    0.906
+   ],
+   "fuente": "corte_parcial",
+   "dist_base": 91.6,
+   "encadenado": false,
+   "_ts": [
+    35.43,
+    36.72
+   ],
+   "textos": [
+    {
+     "t": 37.13,
+     "texto": "MUYbuencontenido",
+     "caja": [
+      0.274,
+      0.575,
+      0.781,
+      0.603
+     ],
+     "contraste": 184.0,
+     "h": 0.0281
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 0.73,
+     "huella": {
+      "fill0": 0.47,
+      "area0": 0.93,
+      "ke": 28
+     },
+     "nit0": 1.27,
+     "brillo0": 5.7,
+     "contraste0": 0.96,
+     "mov_ke": 3
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 0.76,
+     "nit0": 1.68,
+     "brillo0": 1.3,
+     "contraste0": 0.92,
+     "mov_ke": 0
+    }
+   },
+   "interior": "video",
+   "medio": "video"
+  },
+  {
+   "tipo": "insert",
+   "t0": 37.53,
+   "t1": 40.07,
+   "caja": [
+    0.028,
+    0.329,
+    0.805,
+    0.906
+   ],
+   "fuente": "corte_parcial",
+   "dist_base": 85.6,
+   "encadenado": true,
+   "_ts": [
+    38.42,
+    39.44
+   ],
+   "textos": [
+    {
+     "t": 38.42,
+     "texto": "contenido",
+     "caja": [
+      0.372,
+      0.513,
+      0.628,
+      0.544
+     ],
+     "contraste": 224.0,
+     "h": 0.0302
+    },
+    {
+     "t": 39.78,
+     "texto": "diferencial",
+     "caja": [
+      0.368,
+      0.513,
+      0.635,
+      0.545
+     ],
+     "contraste": 222.0,
+     "h": 0.0313
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 1.09,
+     "nit0": 0.86,
+     "brillo0": 2.2,
+     "contraste0": 1.02,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 0.74,
+     "huella": {
+      "fill0": 0.3,
+      "area0": 0.97,
+      "ke": 27
+     },
+     "nit0": 0.93,
+     "brillo0": 0.5,
+     "contraste0": 1.01,
+     "mov_ke": 0
+    }
+   },
+   "interior": "video",
+   "medio": "video"
+  },
+  {
+   "tipo": "overlay",
+   "t0": 39.57,
+   "t1": 40.0,
+   "caja": [
+    0.222,
+    0.469,
+    0.667,
+    0.625
+   ],
+   "fuente": "solo_entrada",
+   "paso": 30.1,
+   "relleno": 0.4,
+   "anillo_en_movimiento": 0.37,
+   "requiere_texto": true,
+   "plateau": [
+    39.57,
+    40.0
+   ],
+   "_caja_b": [
+    15,
+    20,
+    4,
+    12
+   ],
+   "_ts": [
+    39.78
+   ],
+   "textos": [
+    {
+     "t": 39.78,
+     "texto": "diferencial",
+     "caja": [
+      0.368,
+      0.513,
+      0.635,
+      0.545
+     ],
+     "contraste": 222.0,
+     "h": 0.0313
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "motivo": "plano corto: no se confirma"
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "motivo": "plano corto: no se confirma"
+   }
+  },
+  {
+   "tipo": "insert",
+   "t0": 40.07,
+   "t1": 44.1,
+   "caja": [
+    0.028,
+    0.329,
+    0.805,
+    0.906
+   ],
+   "fuente": "corte_parcial",
+   "dist_base": 86.8,
+   "encadenado": true,
+   "_ts": [
+    41.48,
+    43.09
+   ],
+   "textos": [
+    {
+     "t": 42.43,
+     "texto": "comprarle",
+     "caja": [
+      0.372,
+      0.515,
+      0.628,
+      0.547
+     ],
+     "contraste": 117.0,
+     "h": 0.0323
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 0.75,
+     "nit0": 0.78,
+     "brillo0": 1.4,
+     "contraste0": 0.97,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 0.91,
+     "nit0": 0.99,
+     "brillo0": 9.5,
+     "contraste0": 1.01,
+     "mov_ke": 0
+    }
+   },
+   "interior": "video",
+   "medio": "video"
+  },
+  {
+   "tipo": "insert",
+   "t0": 44.1,
+   "t1": 49.13,
+   "caja": [
+    0.028,
+    0.329,
+    0.805,
+    0.906
+   ],
+   "fuente": "corte_parcial",
+   "dist_base": 73.0,
+   "encadenado": true,
+   "_ts": [
+    45.86,
+    47.87
+   ],
+   "textos": [
+    {
+     "t": 45.86,
+     "texto": "anuncios buenos",
+     "caja": [
+      0.213,
+      0.621,
+      0.319,
+      0.653
+     ],
+     "contraste": 83.0,
+     "h": 0.0172
+    },
+    {
+     "t": 47.8,
+     "texto": "directamente",
+     "caja": [
+      0.333,
+      0.515,
+      0.668,
+      0.545
+     ],
+     "contraste": 216.0,
+     "h": 0.0302
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 0.66,
+     "huella": {
+      "fill0": 0.32,
+      "area0": 1.0,
+      "ke": 25
+     },
+     "nit0": 0.6,
+     "sigma0": 0.9,
+     "nit_gruesa0": 0.62,
+     "nit_ke": 25,
+     "brillo0": 16.1,
+     "contraste0": 0.95,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 0.94,
+     "nit0": 1.17,
+     "brillo0": 0.6,
+     "contraste0": 1.0,
+     "mov_ke": 3
+    }
+   },
+   "interior": "video",
+   "medio": "video"
+  },
+  {
+   "tipo": "insert",
+   "t0": 51.57,
+   "t1": 56.97,
+   "caja": [
+    0.0,
+    0.438,
+    0.778,
+    0.938
+   ],
+   "fuente": "corte_parcial",
+   "dist_base": 50.1,
+   "encadenado": false,
+   "_ts": [
+    53.46,
+    55.62
+   ],
+   "textos": [
+    {
+     "t": 53.07,
+     "texto": "solamente",
+     "caja": [
+      0.37,
+      0.516,
+      0.63,
+      0.544
+     ],
+     "contraste": 223.0,
+     "h": 0.0281
+    },
+    {
+     "t": 54.47,
+     "texto": "sino",
+     "caja": [
+      0.443,
+      0.512,
+      0.561,
+      0.546
+     ],
+     "contraste": 219.0,
+     "h": 0.0333
+    },
+    {
+     "t": 55.41,
+     "texto": "estrategia",
+     "caja": [
+      0.372,
+      0.513,
+      0.626,
+      0.548
+     ],
+     "contraste": 219.0,
+     "h": 0.0344
+    },
+    {
+     "t": 55.62,
+     "texto": "creativa",
+     "caja": [
+      0.398,
+      0.515,
+      0.6,
+      0.544
+     ],
+     "contraste": 218.0,
+     "h": 0.0291
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 1.02,
+     "nit0": 0.9,
+     "brillo0": 2.6,
+     "contraste0": 0.98,
+     "mov_ke": null
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 0.77,
+     "nit0": 1.0,
+     "brillo0": 13.1,
+     "contraste0": 0.95,
+     "mov_ke": 0
+    }
+   },
+   "interior": "video",
+   "medio": "video"
+  }
+ ],
+ "composiciones_parciales": [
+  {
+   "t0": 0.0,
+   "t1": 11.43,
+   "caja_cambia": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "cortes": [
+    7.97
+   ],
+   "orientacion": "h",
+   "costura": 0.244,
+   "fuente": "corte_parcial"
+  },
+  {
+   "t0": 12.73,
+   "t1": 19.17,
+   "caja_cambia": [
+    0.0,
+    0.156,
+    1.0,
+    0.938
+   ],
+   "cortes": [
+    16.47
+   ],
+   "orientacion": "h",
+   "costura": 0.494,
+   "fuente": "corte_parcial"
+  },
+  {
+   "t0": 51.57,
+   "t1": 60.37,
+   "caja_cambia": [
+    0.0,
+    0.234,
+    1.0,
+    0.969
+   ],
+   "cortes": [
+    56.97,
+    59.13
+   ],
+   "orientacion": "h",
+   "costura": 0.328,
+   "fuente": "corte_parcial"
+  }
+ ],
+ "textos": [
+  {
+   "texto": "No puedo creer los",
+   "t": 0.12,
+   "caja": [
+    0.206,
+    0.542,
+    0.8,
+    0.623
+   ],
+   "h": 0.0432,
+   "contraste": 235.0
+  },
+  {
+   "texto": "SRESULTADOS de esta marca",
+   "t": 0.12,
+   "caja": [
+    0.246,
+    0.59,
+    0.804,
+    0.659
+   ],
+   "h": 0.0349,
+   "contraste": 234.0
+  },
+  {
+   "texto": "No puedo creer loS RESULTADOS",
+   "t": 0.6,
+   "caja": [
+    0.209,
+    0.543,
+    0.809,
+    0.629
+   ],
+   "h": 0.0469,
+   "contraste": 230.0
+  },
+  {
+   "texto": "deesta marca",
+   "t": 0.6,
+   "caja": [
+    0.246,
+    0.623,
+    0.756,
+    0.658
+   ],
+   "h": 0.0354,
+   "contraste": 239.0
+  },
+  {
+   "texto": "No puedo creer los SRESULTADOS de esta marca",
+   "t": 1.63,
+   "caja": [
+    0.207,
+    0.542,
+    0.806,
+    0.66
+   ],
+   "h": 0.0375,
+   "contraste": 242.0
+  },
+  {
+   "texto": "pasado",
+   "t": 2.45,
+   "caja": [
+    0.407,
+    0.518,
+    0.593,
+    0.546
+   ],
+   "h": 0.0281,
+   "contraste": 233.0
+  },
+  {
+   "texto": "EVIDENCIA·META ADS",
+   "t": 2.45,
+   "caja": [
+    0.315,
+    0.57,
+    0.517,
+    0.582
+   ],
+   "h": 0.0125,
+   "contraste": 77.0
+  },
+  {
+   "texto": "Julio 2026",
+   "t": 2.45,
+   "caja": [
+    0.615,
+    0.57,
+    0.687,
+    0.583
+   ],
+   "h": 0.0135,
+   "contraste": 54.4
+  },
+  {
+   "texto": "ROASde",
+   "t": 2.45,
+   "caja": [
+    0.443,
+    0.635,
+    0.493,
+    0.646
+   ],
+   "h": 0.0104,
+   "contraste": 104.0
+  },
+  {
+   "texto": "Valor de $5.056.999.81",
+   "t": 2.45,
+   "caja": [
+    0.557,
+    0.635,
+    0.659,
+    0.667
+   ],
+   "h": 0.0115,
+   "contraste": 100.0
+  },
+  {
+   "texto": "pasado",
+   "t": 2.5,
+   "caja": [
+    0.406,
+    0.518,
+    0.594,
+    0.546
+   ],
+   "h": 0.0281,
+   "contraste": 233.0
+  },
+  {
+   "texto": "EVIDENCIA·META ADS",
+   "t": 2.5,
+   "caja": [
+    0.315,
+    0.57,
+    0.517,
+    0.582
+   ],
+   "h": 0.0125,
+   "contraste": 77.0
+  },
+  {
+   "texto": "Julio 2026",
+   "t": 2.5,
+   "caja": [
+    0.615,
+    0.57,
+    0.687,
+    0.583
+   ],
+   "h": 0.0135,
+   "contraste": 54.4
+  },
+  {
+   "texto": "1jul2026-31jul2026",
+   "t": 2.5,
+   "caja": [
+    0.543,
+    0.595,
+    0.657,
+    0.604
+   ],
+   "h": 0.0094,
+   "contraste": 69.3
+  },
+  {
+   "texto": "ROASde",
+   "t": 2.5,
+   "caja": [
+    0.443,
+    0.635,
+    0.493,
+    0.646
+   ],
+   "h": 0.0104,
+   "contraste": 104.0
+  },
+  {
+   "texto": "Valor de $15.058.999.81",
+   "t": 2.5,
+   "caja": [
+    0.557,
+    0.635,
+    0.659,
+    0.667
+   ],
+   "h": 0.0115,
+   "contraste": 99.0
+  },
+  {
+   "texto": "Fetul",
+   "t": 2.5,
+   "caja": [
+    0.411,
+    0.792,
+    0.43,
+    0.798
+   ],
+   "h": 0.0062,
+   "contraste": 75.0
+  },
+  {
+   "texto": "facturo",
+   "t": 2.55,
+   "caja": [
+    0.406,
+    0.516,
+    0.591,
+    0.544
+   ],
+   "h": 0.0281,
+   "contraste": 234.0
+  },
+  {
+   "texto": "EVIDENCIA-META ADS",
+   "t": 2.55,
+   "caja": [
+    0.313,
+    0.57,
+    0.517,
+    0.582
+   ],
+   "h": 0.0125,
+   "contraste": 77.1
+  },
+  {
+   "texto": "Julio 2026",
+   "t": 2.55,
+   "caja": [
+    0.615,
+    0.57,
+    0.687,
+    0.583
+   ],
+   "h": 0.0135,
+   "contraste": 55.0
+  },
+  {
+   "texto": "ROASde",
+   "t": 2.55,
+   "caja": [
+    0.443,
+    0.635,
+    0.493,
+    0.646
+   ],
+   "h": 0.0104,
+   "contraste": 104.0
+  },
+  {
+   "texto": "Valor de $15.058.999.81",
+   "t": 2.55,
+   "caja": [
+    0.557,
+    0.635,
+    0.659,
+    0.667
+   ],
+   "h": 0.0115,
+   "contraste": 99.1
+  },
+  {
+   "texto": "Fetul",
+   "t": 2.55,
+   "caja": [
+    0.411,
+    0.792,
+    0.43,
+    0.798
+   ],
+   "h": 0.0062,
+   "contraste": 75.0
+  },
+  {
+   "texto": "facturo",
+   "t": 2.78,
+   "caja": [
+    0.404,
+    0.513,
+    0.591,
+    0.546
+   ],
+   "h": 0.0323,
+   "contraste": 233.0
+  },
+  {
+   "texto": "EVIDENCIA-META ADS",
+   "t": 2.78,
+   "caja": [
+    0.313,
+    0.57,
+    0.517,
+    0.582
+   ],
+   "h": 0.0125,
+   "contraste": 77.0
+  },
+  {
+   "texto": "Julio 2026",
+   "t": 2.78,
+   "caja": [
+    0.615,
+    0.57,
+    0.687,
+    0.583
+   ],
+   "h": 0.0135,
+   "contraste": 55.0
+  },
+  {
+   "texto": "1jul2026-31jul2026",
+   "t": 2.78,
+   "caja": [
+    0.543,
+    0.595,
+    0.657,
+    0.604
+   ],
+   "h": 0.0094,
+   "contraste": 69.0
+  },
+  {
+   "texto": "ROASde",
+   "t": 2.78,
+   "caja": [
+    0.443,
+    0.635,
+    0.493,
+    0.646
+   ],
+   "h": 0.0104,
+   "contraste": 104.0
+  },
+  {
+   "texto": "facturo",
+   "t": 2.79,
+   "caja": [
+    0.404,
+    0.513,
+    0.591,
+    0.545
+   ],
+   "h": 0.0313,
+   "contraste": 234.0
+  },
+  {
+   "texto": "EVIDENCIA-META ADS",
+   "t": 2.79,
+   "caja": [
+    0.313,
+    0.57,
+    0.517,
+    0.582
+   ],
+   "h": 0.0125,
+   "contraste": 77.0
+  },
+  {
+   "texto": "Julio 2026",
+   "t": 2.79,
+   "caja": [
+    0.615,
+    0.57,
+    0.687,
+    0.583
+   ],
+   "h": 0.0135,
+   "contraste": 55.0
+  },
+  {
+   "texto": "1jul2026-31jul2026",
+   "t": 2.79,
+   "caja": [
+    0.543,
+    0.595,
+    0.657,
+    0.604
+   ],
+   "h": 0.0094,
+   "contraste": 69.0
+  },
+  {
+   "texto": "ROASde",
+   "t": 2.79,
+   "caja": [
+    0.443,
+    0.635,
+    0.493,
+    0.646
+   ],
+   "h": 0.0104,
+   "contraste": 104.0
+  },
+  {
+   "texto": "Valor de $15.058.999.81",
+   "t": 2.79,
+   "caja": [
+    0.557,
+    0.635,
+    0.659,
+    0.667
+   ],
+   "h": 0.0115,
+   "contraste": 99.1
+  },
+  {
+   "texto": "EVIDENCIA-META ADS",
+   "t": 3.02,
+   "caja": [
+    0.313,
+    0.57,
+    0.517,
+    0.582
+   ],
+   "h": 0.0125,
+   "contraste": 77.0
+  },
+  {
+   "texto": "Jullo 2026",
+   "t": 3.02,
+   "caja": [
+    0.615,
+    0.57,
+    0.687,
+    0.583
+   ],
+   "h": 0.0135,
+   "contraste": 55.4
+  },
+  {
+   "texto": "ROASde",
+   "t": 3.02,
+   "caja": [
+    0.443,
+    0.635,
+    0.493,
+    0.646
+   ],
+   "h": 0.0104,
+   "contraste": 104.0
+  },
+  {
+   "texto": "Valor de",
+   "t": 3.02,
+   "caja": [
+    0.557,
+    0.635,
+    0.602,
+    0.646
+   ],
+   "h": 0.0104,
+   "contraste": 100.0
+  },
+  {
+   "texto": "EVIDENCIA-META ADS",
+   "t": 3.76,
+   "caja": [
+    0.313,
+    0.57,
+    0.517,
+    0.582
+   ],
+   "h": 0.0125,
+   "contraste": 77.0
+  },
+  {
+   "texto": "Jullo 2026",
+   "t": 3.76,
+   "caja": [
+    0.615,
+    0.57,
+    0.687,
+    0.583
+   ],
+   "h": 0.0135,
+   "contraste": 55.4
+  },
+  {
+   "texto": "ROASde",
+   "t": 3.76,
+   "caja": [
+    0.443,
+    0.635,
+    0.493,
+    0.646
+   ],
+   "h": 0.0104,
+   "contraste": 104.0
+  },
+  {
+   "texto": "Valor de",
+   "t": 3.76,
+   "caja": [
+    0.557,
+    0.635,
+    0.602,
+    0.646
+   ],
+   "h": 0.0104,
+   "contraste": 100.0
+  },
+  {
+   "texto": "EVIDENCIA-META ADS",
+   "t": 3.88,
+   "caja": [
+    0.313,
+    0.57,
+    0.517,
+    0.582
+   ],
+   "h": 0.0125,
+   "contraste": 77.0
+  },
+  {
+   "texto": "Jullo 2026",
+   "t": 3.88,
+   "caja": [
+    0.615,
+    0.57,
+    0.687,
+    0.583
+   ],
+   "h": 0.0135,
+   "contraste": 55.4
+  },
+  {
+   "texto": "ROASde",
+   "t": 3.88,
+   "caja": [
+    0.443,
+    0.635,
+    0.493,
+    0.646
+   ],
+   "h": 0.0104,
+   "contraste": 104.0
+  },
+  {
+   "texto": "Valor de",
+   "t": 3.88,
+   "caja": [
+    0.557,
+    0.635,
+    0.602,
+    0.646
+   ],
+   "h": 0.0104,
+   "contraste": 100.0
+  },
+  {
+   "texto": "EVIDENCIA-META ADS",
+   "t": 4.15,
+   "caja": [
+    0.313,
+    0.57,
+    0.517,
+    0.582
+   ],
+   "h": 0.0125,
+   "contraste": 79.0
+  },
+  {
+   "texto": "Jullo 2026",
+   "t": 4.15,
+   "caja": [
+    0.615,
+    0.57,
+    0.687,
+    0.583
+   ],
+   "h": 0.0135,
+   "contraste": 54.8
+  },
+  {
+   "texto": "ROAS de",
+   "t": 4.15,
+   "caja": [
+    0.443,
+    0.635,
+    0.493,
+    0.646
+   ],
+   "h": 0.0104,
+   "contraste": 104.0
+  },
+  {
+   "texto": "Valor de",
+   "t": 4.15,
+   "caja": [
+    0.557,
+    0.635,
+    0.602,
+    0.646
+   ],
+   "h": 0.0104,
+   "contraste": 101.0
+  },
+  {
+   "texto": "invirtiendo",
+   "t": 4.7,
+   "caja": [
+    0.365,
+    0.513,
+    0.635,
+    0.544
+   ],
+   "h": 0.0302,
+   "contraste": 223.0
+  },
+  {
+   "texto": "EVIDENCIA-META ADS",
+   "t": 4.7,
+   "caja": [
+    0.313,
+    0.57,
+    0.517,
+    0.582
+   ],
+   "h": 0.0125,
+   "contraste": 79.0
+  },
+  {
+   "texto": "Julio 2026",
+   "t": 4.7,
+   "caja": [
+    0.615,
+    0.57,
+    0.687,
+    0.583
+   ],
+   "h": 0.0135,
+   "contraste": 56.0
+  },
+  {
+   "texto": "1jul2026-31ju12026",
+   "t": 4.7,
+   "caja": [
+    0.541,
+    0.595,
+    0.657,
+    0.604
+   ],
+   "h": 0.0094,
+   "contraste": 69.0
+  },
+  {
+   "texto": "ROAS de",
+   "t": 4.7,
+   "caja": [
+    0.443,
+    0.635,
+    0.493,
+    0.646
+   ],
+   "h": 0.0104,
+   "contraste": 104.1
+  },
+  {
+   "texto": "invirtiendo",
+   "t": 4.71,
+   "caja": [
+    0.365,
+    0.513,
+    0.635,
+    0.544
+   ],
+   "h": 0.0302,
+   "contraste": 223.0
+  },
+  {
+   "texto": "EVIDENCIA-META ADS",
+   "t": 4.71,
+   "caja": [
+    0.313,
+    0.57,
+    0.517,
+    0.582
+   ],
+   "h": 0.0125,
+   "contraste": 79.0
+  },
+  {
+   "texto": "Julio 2026",
+   "t": 4.71,
+   "caja": [
+    0.615,
+    0.57,
+    0.687,
+    0.583
+   ],
+   "h": 0.0135,
+   "contraste": 56.0
+  },
+  {
+   "texto": "1jul2026-31ju12026",
+   "t": 4.71,
+   "caja": [
+    0.541,
+    0.595,
+    0.657,
+    0.604
+   ],
+   "h": 0.0094,
+   "contraste": 69.0
+  },
+  {
+   "texto": "ROAS de",
+   "t": 4.71,
+   "caja": [
+    0.443,
+    0.635,
+    0.493,
+    0.646
+   ],
+   "h": 0.0104,
+   "contraste": 104.1
+  },
+  {
+   "texto": "solamente",
+   "t": 5.46,
+   "caja": [
+    0.37,
+    0.517,
+    0.626,
+    0.543
+   ],
+   "h": 0.026,
+   "contraste": 221.0
+  },
+  {
+   "texto": "EVIDENCIA- META ADS",
+   "t": 5.46,
+   "caja": [
+    0.313,
+    0.57,
+    0.517,
+    0.582
+   ],
+   "h": 0.0125,
+   "contraste": 80.0
+  },
+  {
+   "texto": "Julio 2026",
+   "t": 5.46,
+   "caja": [
+    0.615,
+    0.57,
+    0.687,
+    0.583
+   ],
+   "h": 0.0135,
+   "contraste": 54.4
+  },
+  {
+   "texto": "1jul 2026 -31jul2026",
+   "t": 5.46,
+   "caja": [
+    0.543,
+    0.595,
+    0.657,
+    0.604
+   ],
+   "h": 0.0094,
+   "contraste": 70.6
+  },
+  {
+   "texto": "ROASde",
+   "t": 5.46,
+   "caja": [
+    0.443,
+    0.635,
+    0.493,
+    0.646
+   ],
+   "h": 0.0104,
+   "contraste": 105.1
+  },
+  {
+   "texto": "solamente",
+   "t": 5.53,
+   "caja": [
+    0.37,
+    0.517,
+    0.626,
+    0.543
+   ],
+   "h": 0.026,
+   "contraste": 221.0
+  },
+  {
+   "texto": "EVIDENCIA- META ADS",
+   "t": 5.53,
+   "caja": [
+    0.313,
+    0.57,
+    0.517,
+    0.582
+   ],
+   "h": 0.0125,
+   "contraste": 80.0
+  },
+  {
+   "texto": "Julio 2026",
+   "t": 5.53,
+   "caja": [
+    0.615,
+    0.57,
+    0.687,
+    0.583
+   ],
+   "h": 0.0135,
+   "contraste": 54.4
+  },
+  {
+   "texto": "1jul2026-31jul2026",
+   "t": 5.53,
+   "caja": [
+    0.543,
+    0.595,
+    0.657,
+    0.604
+   ],
+   "h": 0.0094,
+   "contraste": 70.6
+  },
+  {
+   "texto": "ROASde",
+   "t": 5.53,
+   "caja": [
+    0.443,
+    0.635,
+    0.493,
+    0.646
+   ],
+   "h": 0.0104,
+   "contraste": 105.1
+  },
+  {
+   "texto": "EVIDENCIA- META ADS",
+   "t": 5.68,
+   "caja": [
+    0.313,
+    0.57,
+    0.517,
+    0.582
+   ],
+   "h": 0.0125,
+   "contraste": 80.0
+  },
+  {
+   "texto": "Julio 2026",
+   "t": 5.68,
+   "caja": [
+    0.615,
+    0.57,
+    0.687,
+    0.583
+   ],
+   "h": 0.0135,
+   "contraste": 54.4
+  },
+  {
+   "texto": "jul2026 -31jul2026",
+   "t": 5.68,
+   "caja": [
+    0.548,
+    0.595,
+    0.657,
+    0.604
+   ],
+   "h": 0.0094,
+   "contraste": 71.0
+  },
+  {
+   "texto": "ROASde",
+   "t": 5.68,
+   "caja": [
+    0.443,
+    0.635,
+    0.493,
+    0.646
+   ],
+   "h": 0.0104,
+   "contraste": 105.1
+  },
+  {
+   "texto": "1.945 Total",
+   "t": 5.68,
+   "caja": [
+    0.4,
+    0.781,
+    0.435,
+    0.8
+   ],
+   "h": 0.0105,
+   "contraste": 99.2
+  },
+  {
+   "texto": "EVIDENCIA- META ADS",
+   "t": 5.98,
+   "caja": [
+    0.313,
+    0.57,
+    0.517,
+    0.582
+   ],
+   "h": 0.0125,
+   "contraste": 80.0
+  },
+  {
+   "texto": "Julio 2026",
+   "t": 5.98,
+   "caja": [
+    0.615,
+    0.57,
+    0.687,
+    0.583
+   ],
+   "h": 0.0135,
+   "contraste": 55.0
+  },
+  {
+   "texto": "ROASde",
+   "t": 5.98,
+   "caja": [
+    0.443,
+    0.635,
+    0.493,
+    0.646
+   ],
+   "h": 0.0104,
+   "contraste": 105.1
+  },
+  {
+   "texto": "1.945 Total",
+   "t": 5.98,
+   "caja": [
+    0.4,
+    0.781,
+    0.435,
+    0.8
+   ],
+   "h": 0.0105,
+   "contraste": 99.2
+  },
+  {
+   "texto": "EVIDENCIA-META ADS",
+   "t": 6.26,
+   "caja": [
+    0.313,
+    0.57,
+    0.518,
+    0.582
+   ],
+   "h": 0.0125,
+   "contraste": 80.0
+  },
+  {
+   "texto": "Julio 2026",
+   "t": 6.26,
+   "caja": [
+    0.615,
+    0.57,
+    0.687,
+    0.583
+   ],
+   "h": 0.0135,
+   "contraste": 55.0
+  },
+  {
+   "texto": "jul2026-31jul2026",
+   "t": 6.26,
+   "caja": [
+    0.548,
+    0.595,
+    0.657,
+    0.604
+   ],
+   "h": 0.0094,
+   "contraste": 71.0
+  },
+  {
+   "texto": "ROASde",
+   "t": 6.26,
+   "caja": [
+    0.443,
+    0.635,
+    0.493,
+    0.646
+   ],
+   "h": 0.0104,
+   "contraste": 105.1
+  },
+  {
+   "texto": "1.945 Total",
+   "t": 6.26,
+   "caja": [
+    0.4,
+    0.781,
+    0.435,
+    0.8
+   ],
+   "h": 0.0105,
+   "contraste": 99.2
+  },
+  {
+   "texto": "EVIDENCIA-META ADS",
+   "t": 6.47,
+   "caja": [
+    0.313,
+    0.57,
+    0.518,
+    0.582
+   ],
+   "h": 0.0125,
+   "contraste": 80.0
+  },
+  {
+   "texto": "Julio 2026",
+   "t": 6.47,
+   "caja": [
+    0.615,
+    0.57,
+    0.687,
+    0.583
+   ],
+   "h": 0.0135,
+   "contraste": 54.4
+  },
+  {
+   "texto": "ROASde",
+   "t": 6.47,
+   "caja": [
+    0.443,
+    0.635,
+    0.493,
+    0.646
+   ],
+   "h": 0.0104,
+   "contraste": 105.1
+  },
+  {
+   "texto": "1.945 Total",
+   "t": 6.47,
+   "caja": [
+    0.4,
+    0.781,
+    0.435,
+    0.8
+   ],
+   "h": 0.0105,
+   "contraste": 99.2
+  },
+  {
+   "texto": "EVIDENCIA-META ADS",
+   "t": 7.33,
+   "caja": [
+    0.313,
+    0.57,
+    0.518,
+    0.582
+   ],
+   "h": 0.0125,
+   "contraste": 80.0
+  },
+  {
+   "texto": "Julio 2026",
+   "t": 7.33,
+   "caja": [
+    0.615,
+    0.57,
+    0.687,
+    0.583
+   ],
+   "h": 0.0135,
+   "contraste": 55.0
+  },
+  {
+   "texto": "ROASde",
+   "t": 7.33,
+   "caja": [
+    0.443,
+    0.635,
+    0.493,
+    0.646
+   ],
+   "h": 0.0104,
+   "contraste": 105.1
+  },
+  {
+   "texto": "1.945 Total",
+   "t": 7.33,
+   "caja": [
+    0.4,
+    0.781,
+    0.435,
+    0.8
+   ],
+   "h": 0.0105,
+   "contraste": 99.2
+  },
+  {
+   "texto": "pero",
+   "t": 9.05,
+   "caja": [
+    0.435,
+    0.517,
+    0.565,
+    0.548
+   ],
+   "h": 0.0312,
+   "contraste": 220.0
+  },
+  {
+   "texto": "estructura",
+   "t": 10.23,
+   "caja": [
+    0.372,
+    0.517,
+    0.628,
+    0.543
+   ],
+   "h": 0.026,
+   "contraste": 224.0
+  },
+  {
+   "texto": "simple",
+   "t": 10.93,
+   "caja": [
+    0.415,
+    0.512,
+    0.587,
+    0.548
+   ],
+   "h": 0.0354,
+   "contraste": 220.0
+  },
+  {
+   "texto": "cual",
+   "t": 11.78,
+   "caja": [
+    0.441,
+    0.512,
+    0.561,
+    0.546
+   ],
+   "h": 0.0333,
+   "contraste": 218.0
+  },
+  {
+   "texto": "prueba",
+   "t": 11.88,
+   "caja": [
+    0.409,
+    0.512,
+    0.594,
+    0.548
+   ],
+   "h": 0.0354,
+   "contraste": 222.0
+  },
+  {
+   "texto": "para",
+   "t": 12.41,
+   "caja": [
+    0.439,
+    0.516,
+    0.565,
+    0.548
+   ],
+   "h": 0.0323,
+   "contraste": 216.0
+  },
+  {
+   "texto": "SPOILER",
+   "t": 13.08,
+   "caja": [
+    0.257,
+    0.569,
+    0.354,
+    0.583
+   ],
+   "h": 0.0146,
+   "contraste": 79.0
+  },
+  {
+   "texto": "SPOILER",
+   "t": 14.04,
+   "caja": [
+    0.257,
+    0.569,
+    0.354,
+    0.583
+   ],
+   "h": 0.0146,
+   "contraste": 79.3
+  },
+  {
+   "texto": "SPOILER",
+   "t": 15.09,
+   "caja": [
+    0.257,
+    0.569,
+    0.354,
+    0.583
+   ],
+   "h": 0.0146,
+   "contraste": 80.0
+  },
+  {
+   "texto": "SPOILER",
+   "t": 15.54,
+   "caja": [
+    0.257,
+    0.569,
+    0.354,
+    0.583
+   ],
+   "h": 0.0146,
+   "contraste": 80.0
+  },
+  {
+   "texto": "LA ESTRUCTURA COMPLETA",
+   "t": 17.9,
+   "caja": [
+    0.257,
+    0.575,
+    0.589,
+    0.589
+   ],
+   "h": 0.0135,
+   "contraste": 88.0
+  },
+  {
+   "texto": "BROAD ~10 anuncios",
+   "t": 17.9,
+   "caja": [
+    0.278,
+    0.683,
+    0.407,
+    0.721
+   ],
+   "h": 0.0187,
+   "contraste": 201.1
+  },
+  {
+   "texto": "RMKT ~10 anuncios",
+   "t": 17.9,
+   "caja": [
+    0.526,
+    0.683,
+    0.656,
+    0.721
+   ],
+   "h": 0.0192,
+   "contraste": 196.0
+  },
+  {
+   "texto": "LAESTRUCTURA COMPLETA",
+   "t": 19.52,
+   "caja": [
+    0.259,
+    0.575,
+    0.589,
+    0.588
+   ],
+   "h": 0.0125,
+   "contraste": 93.0
+  },
+  {
+   "texto": "BROAD ~10 anuncios",
+   "t": 19.52,
+   "caja": [
+    0.278,
+    0.683,
+    0.407,
+    0.721
+   ],
+   "h": 0.0187,
+   "contraste": 202.1
+  },
+  {
+   "texto": "RMKT ~10 anuncios",
+   "t": 19.52,
+   "caja": [
+    0.526,
+    0.683,
+    0.656,
+    0.721
+   ],
+   "h": 0.0192,
+   "contraste": 196.8
+  },
+  {
+   "texto": "LA ESTRUCTURA COMPLETA",
+   "t": 21.13,
+   "caja": [
+    0.257,
+    0.575,
+    0.589,
+    0.589
+   ],
+   "h": 0.0135,
+   "contraste": 90.0
+  },
+  {
+   "texto": "BROAD ~10 anuncios",
+   "t": 21.13,
+   "caja": [
+    0.278,
+    0.683,
+    0.407,
+    0.721
+   ],
+   "h": 0.0187,
+   "contraste": 204.0
+  },
+  {
+   "texto": "RMKT ~10 anuncios",
+   "t": 21.13,
+   "caja": [
+    0.526,
+    0.683,
+    0.656,
+    0.721
+   ],
+   "h": 0.0192,
+   "contraste": 197.8
+  },
+  {
+   "texto": "broad",
+   "t": 22.2,
+   "caja": [
+    0.426,
+    0.515,
+    0.576,
+    0.544
+   ],
+   "h": 0.0291,
+   "contraste": 226.0
+  },
+  {
+   "texto": "LA ESTRUCTURA COMPLETA",
+   "t": 22.2,
+   "caja": [
+    0.259,
+    0.575,
+    0.589,
+    0.589
+   ],
+   "h": 0.0135,
+   "contraste": 90.7
+  },
+  {
+   "texto": "BROAD ~10 anuncios",
+   "t": 22.2,
+   "caja": [
+    0.278,
+    0.683,
+    0.407,
+    0.721
+   ],
+   "h": 0.0187,
+   "contraste": 204.1
+  },
+  {
+   "texto": "RMKT ~10 anuncios",
+   "t": 22.2,
+   "caja": [
+    0.526,
+    0.683,
+    0.656,
+    0.721
+   ],
+   "h": 0.0192,
+   "contraste": 197.8
+  },
+  {
+   "texto": "aproximadamente",
+   "t": 25.7,
+   "caja": [
+    0.276,
+    0.512,
+    0.724,
+    0.547
+   ],
+   "h": 0.0344,
+   "contraste": 223.0
+  },
+  {
+   "texto": "aproximadamente",
+   "t": 25.8,
+   "caja": [
+    0.278,
+    0.516,
+    0.724,
+    0.545
+   ],
+   "h": 0.0292,
+   "contraste": 222.0
+  },
+  {
+   "texto": "entonces",
+   "t": 26.98,
+   "caja": [
+    0.376,
+    0.513,
+    0.624,
+    0.544
+   ],
+   "h": 0.0302,
+   "contraste": 216.0
+  },
+  {
+   "texto": "entonces",
+   "t": 27.16,
+   "caja": [
+    0.376,
+    0.515,
+    0.626,
+    0.545
+   ],
+   "h": 0.0302,
+   "contraste": 216.0
+  },
+  {
+   "texto": "Cual es la CLAVE",
+   "t": 27.95,
+   "caja": [
+    0.144,
+    0.506,
+    0.806,
+    0.551
+   ],
+   "h": 0.0448,
+   "contraste": 217.0
+  },
+  {
+   "texto": "Oferta muy competitiva",
+   "t": 30.67,
+   "caja": [
+    0.307,
+    0.574,
+    0.743,
+    0.603
+   ],
+   "h": 0.0291,
+   "contraste": 190.0
+  },
+  {
+   "texto": "MUYbuencontenido",
+   "t": 37.13,
+   "caja": [
+    0.274,
+    0.575,
+    0.781,
+    0.603
+   ],
+   "h": 0.0281,
+   "contraste": 184.0
+  },
+  {
+   "texto": "contenido",
+   "t": 37.88,
+   "caja": [
+    0.374,
+    0.516,
+    0.628,
+    0.544
+   ],
+   "h": 0.0281,
+   "contraste": 218.0
+  },
+  {
+   "texto": "contenido",
+   "t": 38.42,
+   "caja": [
+    0.372,
+    0.513,
+    0.628,
+    0.544
+   ],
+   "h": 0.0302,
+   "contraste": 224.0
+  },
+  {
+   "texto": "mostrar",
+   "t": 39.24,
+   "caja": [
+    0.402,
+    0.516,
+    0.598,
+    0.544
+   ],
+   "h": 0.0281,
+   "contraste": 221.0
+  },
+  {
+   "texto": "diferencial",
+   "t": 39.78,
+   "caja": [
+    0.368,
+    0.513,
+    0.635,
+    0.545
+   ],
+   "h": 0.0313,
+   "contraste": 222.0
+  },
+  {
+   "texto": "comprarle",
+   "t": 42.43,
+   "caja": [
+    0.372,
+    0.515,
+    0.628,
+    0.547
+   ],
+   "h": 0.0323,
+   "contraste": 117.0
+  },
+  {
+   "texto": "mejor",
+   "t": 44.45,
+   "caja": [
+    0.426,
+    0.515,
+    0.569,
+    0.547
+   ],
+   "h": 0.0323,
+   "contraste": 217.0
+  },
+  {
+   "texto": "anuncios buenos",
+   "t": 45.27,
+   "caja": [
+    0.213,
+    0.621,
+    0.319,
+    0.653
+   ],
+   "h": 0.0172,
+   "contraste": 83.0
+  },
+  {
+   "texto": "anuncios buenos",
+   "t": 45.86,
+   "caja": [
+    0.213,
+    0.621,
+    0.319,
+    0.653
+   ],
+   "h": 0.0172,
+   "contraste": 83.0
+  },
+  {
+   "texto": "directamente",
+   "t": 47.8,
+   "caja": [
+    0.333,
+    0.515,
+    0.668,
+    0.545
+   ],
+   "h": 0.0302,
+   "contraste": 216.0
+  },
+  {
+   "texto": "anuncios buenos",
+   "t": 47.8,
+   "caja": [
+    0.213,
+    0.621,
+    0.319,
+    0.653
+   ],
+   "h": 0.0172,
+   "contraste": 83.6
+  },
+  {
+   "texto": "anuncios buenos",
+   "t": 47.87,
+   "caja": [
+    0.213,
+    0.621,
+    0.319,
+    0.653
+   ],
+   "h": 0.0172,
+   "contraste": 84.0
+  },
+  {
+   "texto": "anuncios buenos",
+   "t": 49.48,
+   "caja": [
+    0.211,
+    0.621,
+    0.319,
+    0.653
+   ],
+   "h": 0.0172,
+   "contraste": 83.0
+  },
+  {
+   "texto": "anuncios buenos",
+   "t": 51.31,
+   "caja": [
+    0.213,
+    0.621,
+    0.319,
+    0.653
+   ],
+   "h": 0.0172,
+   "contraste": 86.6
+  },
+  {
+   "texto": "anuncios que no convierten",
+   "t": 51.31,
+   "caja": [
+    0.5,
+    0.621,
+    0.683,
+    0.65
+   ],
+   "h": 0.0141,
+   "contraste": 114.3
+  },
+  {
+   "texto": "queres",
+   "t": 51.92,
+   "caja": [
+    0.413,
+    0.513,
+    0.582,
+    0.548
+   ],
+   "h": 0.0344,
+   "contraste": 225.0
+  },
+  {
+   "texto": "solamente",
+   "t": 53.07,
+   "caja": [
+    0.37,
+    0.516,
+    0.63,
+    0.544
+   ],
+   "h": 0.0281,
+   "contraste": 223.0
+  },
+  {
+   "texto": "sino",
+   "t": 54.47,
+   "caja": [
+    0.443,
+    0.512,
+    0.561,
+    0.546
+   ],
+   "h": 0.0333,
+   "contraste": 219.0
+  },
+  {
+   "texto": "estrategia",
+   "t": 55.41,
+   "caja": [
+    0.372,
+    0.513,
+    0.626,
+    0.548
+   ],
+   "h": 0.0344,
+   "contraste": 219.0
+  },
+  {
+   "texto": "estrategia",
+   "t": 55.43,
+   "caja": [
+    0.37,
+    0.512,
+    0.628,
+    0.549
+   ],
+   "h": 0.0365,
+   "contraste": 218.0
+  },
+  {
+   "texto": "creativa",
+   "t": 55.62,
+   "caja": [
+    0.398,
+    0.515,
+    0.6,
+    0.544
+   ],
+   "h": 0.0291,
+   "contraste": 218.0
+  },
+  {
+   "texto": "ADS +ESTRATEGIA CREATIVA",
+   "t": 57.32,
+   "caja": [
+    0.237,
+    0.574,
+    0.539,
+    0.587
+   ],
+   "h": 0.0125,
+   "contraste": 87.0
+  },
+  {
+   "texto": "ADS +ESTRATEGIA CREATIVA",
+   "t": 57.35,
+   "caja": [
+    0.237,
+    0.574,
+    0.539,
+    0.587
+   ],
+   "h": 0.0125,
+   "contraste": 87.0
+  },
+  {
+   "texto": "ADS + ESTRATEGIA CREATIVA",
+   "t": 58.63,
+   "caja": [
+    0.237,
+    0.575,
+    0.541,
+    0.588
+   ],
+   "h": 0.0125,
+   "contraste": 88.0
+  },
+  {
+   "texto": "ponemos",
+   "t": 59.48,
+   "caja": [
+    0.383,
+    0.515,
+    0.602,
+    0.548
+   ],
+   "h": 0.0333,
+   "contraste": 225.0
+  }
+ ],
+ "_descartados": [
+  {
+   "t0": 2.2,
+   "t1": 3.8,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "solo_salida"
+  },
+  {
+   "t0": 2.23,
+   "t1": 3.27,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "solo_salida"
+  },
+  {
+   "t0": 2.87,
+   "t1": 4.77,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 3.13,
+   "t1": 4.53,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 3.5,
+   "t1": 4.6,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 4.17,
+   "t1": 5.27,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 4.83,
+   "t1": 5.7,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 4.9,
+   "t1": 6.2,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 6.1,
+   "t1": 6.73,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 9.87,
+   "t1": 10.6,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_movil"
+  },
+  {
+   "t0": 27.27,
+   "t1": 28.47,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_movil"
+  },
+  {
+   "t0": 35.07,
+   "t1": 37.13,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 35.27,
+   "t1": 36.77,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 35.57,
+   "t1": 37.03,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 36.73,
+   "t1": 37.43,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "solo_entrada"
+  },
+  {
+   "t0": 55.03,
+   "t1": 56.03,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 56.13,
+   "t1": 56.67,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "solo_entrada"
+  }
+ ],
+ "_lineas_ocr_dirigido": [
+  {
+   "t": 1.63,
+   "txt": "No puedo creer",
+   "sc": 0.984,
+   "x0": 0.2074,
+   "y0": 0.5417,
+   "x1": 0.8,
+   "y1": 0.5865,
+   "con": 228.0
+  },
+  {
+   "t": 1.63,
+   "txt": "los",
+   "sc": 0.759,
+   "x0": 0.2167,
+   "y0": 0.5854,
+   "x1": 0.3352,
+   "y1": 0.6229,
+   "con": 242.0
+  },
+  {
+   "t": 1.63,
+   "txt": "SRESULTADOS",
+   "sc": 0.957,
+   "x0": 0.3019,
+   "y0": 0.5896,
+   "x1": 0.8056,
+   "y1": 0.624,
+   "con": 150.0
+  },
+  {
+   "t": 1.63,
+   "txt": "de esta marca",
+   "sc": 0.978,
+   "x0": 0.2463,
+   "y0": 0.6229,
+   "x1": 0.7556,
+   "y1": 0.6604,
+   "con": 233.0
+  },
+  {
+   "t": 2.5,
+   "txt": "pasado",
+   "sc": 0.997,
+   "x0": 0.4056,
+   "y0": 0.5177,
+   "x1": 0.5944,
+   "y1": 0.5458,
+   "con": 233.0
+  },
+  {
+   "t": 2.5,
+   "txt": "EVIDENCIA·META ADS",
+   "sc": 0.933,
+   "x0": 0.3148,
+   "y0": 0.5698,
+   "x1": 0.5167,
+   "y1": 0.5823,
+   "con": 77.0
+  },
+  {
+   "t": 2.5,
+   "txt": "Julio 2026",
+   "sc": 0.842,
+   "x0": 0.6148,
+   "y0": 0.5698,
+   "x1": 0.687,
+   "y1": 0.5833,
+   "con": 54.4
+  },
+  {
+   "t": 2.5,
+   "txt": "1jul2026-31jul2026",
+   "sc": 0.873,
+   "x0": 0.5426,
+   "y0": 0.5948,
+   "x1": 0.6574,
+   "y1": 0.6042,
+   "con": 69.3
+  },
+  {
+   "t": 2.5,
+   "txt": "ROASde",
+   "sc": 0.877,
+   "x0": 0.4426,
+   "y0": 0.6354,
+   "x1": 0.4926,
+   "y1": 0.6458,
+   "con": 104.0
+  },
+  {
+   "t": 2.5,
+   "txt": "Valor de",
+   "sc": 0.82,
+   "x0": 0.5574,
+   "y0": 0.6354,
+   "x1": 0.6019,
+   "y1": 0.6458,
+   "con": 99.0
+  },
+  {
+   "t": 2.5,
+   "txt": "F89",
+   "sc": 0.518,
+   "x0": 0.513,
+   "y0": 0.6573,
+   "x1": 0.5426,
+   "y1": 0.6667,
+   "con": 83.0
+  },
+  {
+   "t": 2.5,
+   "txt": "$15.058.999.81",
+   "sc": 0.852,
+   "x0": 0.5722,
+   "y0": 0.6542,
+   "x1": 0.6593,
+   "y1": 0.6667,
+   "con": 80.0
+  },
+  {
+   "t": 2.5,
+   "txt": "89",
+   "sc": 0.608,
+   "x0": 0.4037,
+   "y0": 0.6781,
+   "x1": 0.4241,
+   "y1": 0.6844,
+   "con": 57.0
+  },
+  {
+   "t": 2.5,
+   "txt": "52.33",
+   "sc": 0.955,
+   "x0": 0.5093,
+   "y0": 0.676,
+   "x1": 0.5426,
+   "y1": 0.6865,
+   "con": 77.1
+  },
+  {
+   "t": 2.5,
+   "txt": "$126.725.766.85",
+   "sc": 0.93,
+   "x0": 0.5685,
+   "y0": 0.676,
+   "x1": 0.6574,
+   "y1": 0.6865,
+   "con": 77.2
+  },
+  {
+   "t": 2.5,
+   "txt": "$0,00",
+   "sc": 0.968,
+   "x0": 0.6241,
+   "y0": 0.6958,
+   "x1": 0.663,
+   "y1": 0.7073,
+   "con": 77.0
+  },
+  {
+   "t": 2.5,
+   "txt": "0,.01",
+   "sc": 0.734,
+   "x0": 0.5167,
+   "y0": 0.7167,
+   "x1": 0.5426,
+   "y1": 0.7281,
+   "con": 66.7
+  },
+  {
+   "t": 2.5,
+   "txt": "$209,00",
+   "sc": 0.92,
+   "x0": 0.6093,
+   "y0": 0.7167,
+   "x1": 0.6574,
+   "y1": 0.7271,
+   "con": 75.2
+  },
+  {
+   "t": 2.5,
+   "txt": "00'os",
+   "sc": 0.749,
+   "x0": 0.6259,
+   "y0": 0.7375,
+   "x1": 0.6593,
+   "y1": 0.7458,
+   "con": 83.4
+  },
+  {
+   "t": 2.5,
+   "txt": "$0,00",
+   "sc": 0.988,
+   "x0": 0.6259,
+   "y0": 0.7573,
+   "x1": 0.663,
+   "y1": 0.7688,
+   "con": 69.0
+  },
+  {
+   "t": 2.5,
+   "txt": "1.945",
+   "sc": 0.965,
+   "x0": 0.4,
+   "y0": 0.7812,
+   "x1": 0.4352,
+   "y1": 0.7927,
+   "con": 97.0
+  },
+  {
+   "t": 2.5,
+   "txt": "41,93",
+   "sc": 0.957,
+   "x0": 0.513,
+   "y0": 0.7812,
+   "x1": 0.55,
+   "y1": 0.7927,
+   "con": 95.4
+  },
+  {
+   "t": 2.5,
+   "txt": "$142.784.975,66",
+   "sc": 0.979,
+   "x0": 0.5704,
+   "y0": 0.7812,
+   "x1": 0.663,
+   "y1": 0.7917,
+   "con": 106.0
+  },
+  {
+   "t": 2.5,
+   "txt": "Fetul",
+   "sc": 0.647,
+   "x0": 0.4111,
+   "y0": 0.7917,
+   "x1": 0.4296,
+   "y1": 0.7979,
+   "con": 75.0
+  },
+  {
+   "t": 2.55,
+   "txt": "facturo",
+   "sc": 0.993,
+   "x0": 0.4056,
+   "y0": 0.5156,
+   "x1": 0.5907,
+   "y1": 0.5437,
+   "con": 234.0
+  },
+  {
+   "t": 2.55,
+   "txt": "EVIDENCIA-META ADS",
+   "sc": 0.939,
+   "x0": 0.313,
+   "y0": 0.5698,
+   "x1": 0.5167,
+   "y1": 0.5823,
+   "con": 77.1
+  },
+  {
+   "t": 2.55,
+   "txt": "Julio 2026",
+   "sc": 0.851,
+   "x0": 0.6148,
+   "y0": 0.5698,
+   "x1": 0.687,
+   "y1": 0.5833,
+   "con": 55.0
+  },
+  {
+   "t": 2.55,
+   "txt": "ROASde",
+   "sc": 0.874,
+   "x0": 0.4426,
+   "y0": 0.6354,
+   "x1": 0.4926,
+   "y1": 0.6458,
+   "con": 104.0
+  },
+  {
+   "t": 2.55,
+   "txt": "Valor de",
+   "sc": 0.838,
+   "x0": 0.5574,
+   "y0": 0.6354,
+   "x1": 0.6019,
+   "y1": 0.6458,
+   "con": 99.1
+  },
+  {
+   "t": 2.55,
+   "txt": "16.84",
+   "sc": 0.922,
+   "x0": 0.513,
+   "y0": 0.6573,
+   "x1": 0.5426,
+   "y1": 0.6667,
+   "con": 83.4
+  },
+  {
+   "t": 2.55,
+   "txt": "$15.058.999.81",
+   "sc": 0.865,
+   "x0": 0.5722,
+   "y0": 0.6542,
+   "x1": 0.6593,
+   "y1": 0.6667,
+   "con": 80.0
+  },
+  {
+   "t": 2.55,
+   "txt": "89",
+   "sc": 0.595,
+   "x0": 0.4037,
+   "y0": 0.6781,
+   "x1": 0.4241,
+   "y1": 0.6844,
+   "con": 57.0
+  },
+  {
+   "t": 2.55,
+   "txt": "52.33",
+   "sc": 0.958,
+   "x0": 0.5093,
+   "y0": 0.676,
+   "x1": 0.5426,
+   "y1": 0.6865,
+   "con": 78.1
+  },
+  {
+   "t": 2.55,
+   "txt": "$126.725.766.85",
+   "sc": 0.927,
+   "x0": 0.5685,
+   "y0": 0.676,
+   "x1": 0.6574,
+   "y1": 0.6865,
+   "con": 78.1
+  },
+  {
+   "t": 2.55,
+   "txt": "$0,00",
+   "sc": 0.962,
+   "x0": 0.6241,
+   "y0": 0.6958,
+   "x1": 0.663,
+   "y1": 0.7073,
+   "con": 76.0
+  },
+  {
+   "t": 2.55,
+   "txt": "0,01",
+   "sc": 0.818,
+   "x0": 0.5167,
+   "y0": 0.7167,
+   "x1": 0.5426,
+   "y1": 0.7281,
+   "con": 67.0
+  },
+  {
+   "t": 2.55,
+   "txt": "$209.00",
+   "sc": 0.926,
+   "x0": 0.6093,
+   "y0": 0.7167,
+   "x1": 0.6574,
+   "y1": 0.7271,
+   "con": 75.1
+  },
+  {
+   "t": 2.55,
+   "txt": "00'os",
+   "sc": 0.701,
+   "x0": 0.6259,
+   "y0": 0.7375,
+   "x1": 0.6593,
+   "y1": 0.7458,
+   "con": 83.4
+  },
+  {
+   "t": 2.55,
+   "txt": "00'os",
+   "sc": 0.55,
+   "x0": 0.6259,
+   "y0": 0.7573,
+   "x1": 0.6611,
+   "y1": 0.7688,
+   "con": 69.6
+  },
+  {
+   "t": 2.55,
+   "txt": "1.945",
+   "sc": 0.966,
+   "x0": 0.4,
+   "y0": 0.7812,
+   "x1": 0.4352,
+   "y1": 0.7927,
+   "con": 97.0
+  },
+  {
+   "t": 2.55,
+   "txt": "41,93",
+   "sc": 0.966,
+   "x0": 0.513,
+   "y0": 0.7812,
+   "x1": 0.55,
+   "y1": 0.7927,
+   "con": 96.2
+  },
+  {
+   "t": 2.55,
+   "txt": "$142.784.975,66",
+   "sc": 0.988,
+   "x0": 0.5704,
+   "y0": 0.7812,
+   "x1": 0.6611,
+   "y1": 0.7917,
+   "con": 106.0
+  },
+  {
+   "t": 2.55,
+   "txt": "Fetul",
+   "sc": 0.611,
+   "x0": 0.4111,
+   "y0": 0.7917,
+   "x1": 0.4296,
+   "y1": 0.7979,
+   "con": 75.0
+  },
+  {
+   "t": 2.78,
+   "txt": "facturo",
+   "sc": 0.995,
+   "x0": 0.4037,
+   "y0": 0.5135,
+   "x1": 0.5907,
+   "y1": 0.5458,
+   "con": 233.0
+  },
+  {
+   "t": 2.78,
+   "txt": "EVIDENCIA-META ADS",
+   "sc": 0.933,
+   "x0": 0.313,
+   "y0": 0.5698,
+   "x1": 0.5167,
+   "y1": 0.5823,
+   "con": 77.0
+  },
+  {
+   "t": 2.78,
+   "txt": "Julio 2026",
+   "sc": 0.867,
+   "x0": 0.6148,
+   "y0": 0.5698,
+   "x1": 0.687,
+   "y1": 0.5833,
+   "con": 55.0
+  },
+  {
+   "t": 2.78,
+   "txt": "1jul2026-31jul2026",
+   "sc": 0.919,
+   "x0": 0.5426,
+   "y0": 0.5948,
+   "x1": 0.6574,
+   "y1": 0.6042,
+   "con": 69.0
+  },
+  {
+   "t": 2.78,
+   "txt": "ROASde",
+   "sc": 0.937,
+   "x0": 0.4426,
+   "y0": 0.6354,
+   "x1": 0.4926,
+   "y1": 0.6458,
+   "con": 104.0
+  },
+  {
+   "t": 2.78,
+   "txt": "16.84",
+   "sc": 0.922,
+   "x0": 0.513,
+   "y0": 0.6573,
+   "x1": 0.5426,
+   "y1": 0.6667,
+   "con": 83.4
+  },
+  {
+   "t": 2.78,
+   "txt": "$15.058.999.81",
+   "sc": 0.874,
+   "x0": 0.5722,
+   "y0": 0.6552,
+   "x1": 0.6593,
+   "y1": 0.6677,
+   "con": 80.0
+  },
+  {
+   "t": 2.78,
+   "txt": "89",
+   "sc": 0.59,
+   "x0": 0.4037,
+   "y0": 0.6781,
+   "x1": 0.4241,
+   "y1": 0.6844,
+   "con": 57.0
+  },
+  {
+   "t": 2.78,
+   "txt": "52.33",
+   "sc": 0.958,
+   "x0": 0.5093,
+   "y0": 0.676,
+   "x1": 0.5426,
+   "y1": 0.6865,
+   "con": 76.3
+  },
+  {
+   "t": 2.78,
+   "txt": "$126.725.766.85",
+   "sc": 0.931,
+   "x0": 0.5685,
+   "y0": 0.676,
+   "x1": 0.6574,
+   "y1": 0.6865,
+   "con": 77.1
+  },
+  {
+   "t": 2.78,
+   "txt": "$0,00",
+   "sc": 0.963,
+   "x0": 0.6241,
+   "y0": 0.6958,
+   "x1": 0.663,
+   "y1": 0.7073,
+   "con": 76.0
+  },
+  {
+   "t": 2.78,
+   "txt": "0,.01",
+   "sc": 0.717,
+   "x0": 0.5167,
+   "y0": 0.7167,
+   "x1": 0.5426,
+   "y1": 0.7281,
+   "con": 65.7
+  },
+  {
+   "t": 2.78,
+   "txt": "$209,00",
+   "sc": 0.951,
+   "x0": 0.6093,
+   "y0": 0.7167,
+   "x1": 0.6574,
+   "y1": 0.7281,
+   "con": 73.5
+  },
+  {
+   "t": 2.78,
+   "txt": "00'os",
+   "sc": 0.728,
+   "x0": 0.6259,
+   "y0": 0.7375,
+   "x1": 0.6593,
+   "y1": 0.7458,
+   "con": 84.0
+  },
+  {
+   "t": 2.78,
+   "txt": "00'0s",
+   "sc": 0.59,
+   "x0": 0.6259,
+   "y0": 0.7573,
+   "x1": 0.6611,
+   "y1": 0.7688,
+   "con": 71.0
+  },
+  {
+   "t": 2.78,
+   "txt": "1.945",
+   "sc": 0.965,
+   "x0": 0.4,
+   "y0": 0.7812,
+   "x1": 0.4352,
+   "y1": 0.7927,
+   "con": 96.2
+  },
+  {
+   "t": 2.78,
+   "txt": "41,93",
+   "sc": 0.965,
+   "x0": 0.513,
+   "y0": 0.7812,
+   "x1": 0.55,
+   "y1": 0.7927,
+   "con": 96.4
+  },
+  {
+   "t": 2.78,
+   "txt": "$142.784.975,66",
+   "sc": 0.98,
+   "x0": 0.5704,
+   "y0": 0.7812,
+   "x1": 0.6611,
+   "y1": 0.7917,
+   "con": 106.0
+  },
+  {
+   "t": 2.79,
+   "txt": "facturo",
+   "sc": 0.995,
+   "x0": 0.4037,
+   "y0": 0.5135,
+   "x1": 0.5907,
+   "y1": 0.5448,
+   "con": 234.0
+  },
+  {
+   "t": 2.79,
+   "txt": "EVIDENCIA-META ADS",
+   "sc": 0.938,
+   "x0": 0.313,
+   "y0": 0.5698,
+   "x1": 0.5167,
+   "y1": 0.5823,
+   "con": 77.0
+  },
+  {
+   "t": 2.79,
+   "txt": "Julio 2026",
+   "sc": 0.868,
+   "x0": 0.6148,
+   "y0": 0.5698,
+   "x1": 0.687,
+   "y1": 0.5833,
+   "con": 55.0
+  },
+  {
+   "t": 2.79,
+   "txt": "1jul2026-31jul2026",
+   "sc": 0.92,
+   "x0": 0.5426,
+   "y0": 0.5948,
+   "x1": 0.6574,
+   "y1": 0.6042,
+   "con": 69.0
+  },
+  {
+   "t": 2.79,
+   "txt": "ROASde",
+   "sc": 0.944,
+   "x0": 0.4426,
+   "y0": 0.6354,
+   "x1": 0.4926,
+   "y1": 0.6458,
+   "con": 104.0
+  },
+  {
+   "t": 2.79,
+   "txt": "Valor de",
+   "sc": 0.835,
+   "x0": 0.5574,
+   "y0": 0.6354,
+   "x1": 0.6019,
+   "y1": 0.6458,
+   "con": 99.1
+  },
+  {
+   "t": 2.79,
+   "txt": "16.84",
+   "sc": 0.923,
+   "x0": 0.513,
+   "y0": 0.6573,
+   "x1": 0.5426,
+   "y1": 0.6667,
+   "con": 83.4
+  },
+  {
+   "t": 2.79,
+   "txt": "$15.058.999.81",
+   "sc": 0.865,
+   "x0": 0.5722,
+   "y0": 0.6542,
+   "x1": 0.6593,
+   "y1": 0.6667,
+   "con": 80.0
+  },
+  {
+   "t": 2.79,
+   "txt": "89",
+   "sc": 0.589,
+   "x0": 0.4037,
+   "y0": 0.6781,
+   "x1": 0.4241,
+   "y1": 0.6844,
+   "con": 57.0
+  },
+  {
+   "t": 2.79,
+   "txt": "52.33",
+   "sc": 0.958,
+   "x0": 0.5093,
+   "y0": 0.676,
+   "x1": 0.5426,
+   "y1": 0.6865,
+   "con": 76.3
+  },
+  {
+   "t": 2.79,
+   "txt": "$126.725.766.85",
+   "sc": 0.931,
+   "x0": 0.5685,
+   "y0": 0.676,
+   "x1": 0.6574,
+   "y1": 0.6865,
+   "con": 77.1
+  },
+  {
+   "t": 2.79,
+   "txt": "$0,00",
+   "sc": 0.963,
+   "x0": 0.6241,
+   "y0": 0.6958,
+   "x1": 0.663,
+   "y1": 0.7073,
+   "con": 76.0
+  },
+  {
+   "t": 2.79,
+   "txt": "0.01",
+   "sc": 0.8,
+   "x0": 0.5185,
+   "y0": 0.7177,
+   "x1": 0.5426,
+   "y1": 0.726,
+   "con": 71.7
+  },
+  {
+   "t": 2.79,
+   "txt": "$209,00",
+   "sc": 0.949,
+   "x0": 0.6093,
+   "y0": 0.7167,
+   "x1": 0.6574,
+   "y1": 0.7281,
+   "con": 73.5
+  },
+  {
+   "t": 2.79,
+   "txt": "00'os",
+   "sc": 0.728,
+   "x0": 0.6259,
+   "y0": 0.7375,
+   "x1": 0.6593,
+   "y1": 0.7458,
+   "con": 84.0
+  },
+  {
+   "t": 2.79,
+   "txt": "00'0s",
+   "sc": 0.59,
+   "x0": 0.6259,
+   "y0": 0.7573,
+   "x1": 0.6611,
+   "y1": 0.7688,
+   "con": 71.0
+  },
+  {
+   "t": 2.79,
+   "txt": "1.945",
+   "sc": 0.965,
+   "x0": 0.4,
+   "y0": 0.7812,
+   "x1": 0.4352,
+   "y1": 0.7927,
+   "con": 96.2
+  },
+  {
+   "t": 2.79,
+   "txt": "41,93",
+   "sc": 0.965,
+   "x0": 0.513,
+   "y0": 0.7812,
+   "x1": 0.55,
+   "y1": 0.7927,
+   "con": 96.4
+  },
+  {
+   "t": 2.79,
+   "txt": "$142.784.975,66",
+   "sc": 0.98,
+   "x0": 0.5704,
+   "y0": 0.7812,
+   "x1": 0.6611,
+   "y1": 0.7917,
+   "con": 106.0
+  },
+  {
+   "t": 3.76,
+   "txt": "EVIDENCIA-META ADS",
+   "sc": 0.935,
+   "x0": 0.313,
+   "y0": 0.5698,
+   "x1": 0.5167,
+   "y1": 0.5823,
+   "con": 77.0
+  },
+  {
+   "t": 3.76,
+   "txt": "Jullo 2026",
+   "sc": 0.85,
+   "x0": 0.6148,
+   "y0": 0.5698,
+   "x1": 0.687,
+   "y1": 0.5833,
+   "con": 55.4
+  },
+  {
+   "t": 3.76,
+   "txt": "ROASde",
+   "sc": 0.957,
+   "x0": 0.4426,
+   "y0": 0.6354,
+   "x1": 0.4926,
+   "y1": 0.6458,
+   "con": 104.0
+  },
+  {
+   "t": 3.76,
+   "txt": "Valor de",
+   "sc": 0.886,
+   "x0": 0.5574,
+   "y0": 0.6354,
+   "x1": 0.6019,
+   "y1": 0.6458,
+   "con": 100.0
+  },
+  {
+   "t": 3.76,
+   "txt": "16.84",
+   "sc": 0.918,
+   "x0": 0.513,
+   "y0": 0.6573,
+   "x1": 0.5426,
+   "y1": 0.6667,
+   "con": 82.8
+  },
+  {
+   "t": 3.76,
+   "txt": "$16,058.999.81",
+   "sc": 0.936,
+   "x0": 0.5741,
+   "y0": 0.6562,
+   "x1": 0.6593,
+   "y1": 0.6667,
+   "con": 83.0
+  },
+  {
+   "t": 3.76,
+   "txt": "52.33",
+   "sc": 0.97,
+   "x0": 0.5093,
+   "y0": 0.676,
+   "x1": 0.5426,
+   "y1": 0.6865,
+   "con": 78.0
+  },
+  {
+   "t": 3.76,
+   "txt": "$126.725.766.85",
+   "sc": 0.946,
+   "x0": 0.5685,
+   "y0": 0.676,
+   "x1": 0.6574,
+   "y1": 0.6865,
+   "con": 77.1
+  },
+  {
+   "t": 3.76,
+   "txt": "$0,00",
+   "sc": 0.954,
+   "x0": 0.6241,
+   "y0": 0.6958,
+   "x1": 0.663,
+   "y1": 0.7073,
+   "con": 78.0
+  },
+  {
+   "t": 3.76,
+   "txt": "0.01",
+   "sc": 0.939,
+   "x0": 0.5185,
+   "y0": 0.7177,
+   "x1": 0.5426,
+   "y1": 0.726,
+   "con": 71.4
+  },
+  {
+   "t": 3.76,
+   "txt": "$209.00",
+   "sc": 0.988,
+   "x0": 0.6074,
+   "y0": 0.7156,
+   "x1": 0.6611,
+   "y1": 0.7292,
+   "con": 72.0
+  },
+  {
+   "t": 3.76,
+   "txt": "o0'os",
+   "sc": 0.657,
+   "x0": 0.6259,
+   "y0": 0.7375,
+   "x1": 0.6611,
+   "y1": 0.7458,
+   "con": 85.0
+  },
+  {
+   "t": 3.76,
+   "txt": "$0,00",
+   "sc": 0.898,
+   "x0": 0.6259,
+   "y0": 0.7583,
+   "x1": 0.6611,
+   "y1": 0.7667,
+   "con": 75.9
+  },
+  {
+   "t": 3.76,
+   "txt": "1.945",
+   "sc": 0.906,
+   "x0": 0.4,
+   "y0": 0.7812,
+   "x1": 0.4352,
+   "y1": 0.7917,
+   "con": 97.1
+  },
+  {
+   "t": 3.76,
+   "txt": "$142.784.975,66",
+   "sc": 0.997,
+   "x0": 0.5722,
+   "y0": 0.7812,
+   "x1": 0.663,
+   "y1": 0.7917,
+   "con": 107.2
+  },
+  {
+   "t": 3.88,
+   "txt": "EVIDENCIA-META ADS",
+   "sc": 0.935,
+   "x0": 0.313,
+   "y0": 0.5698,
+   "x1": 0.5167,
+   "y1": 0.5823,
+   "con": 77.0
+  },
+  {
+   "t": 3.88,
+   "txt": "Jullo 2026",
+   "sc": 0.909,
+   "x0": 0.6148,
+   "y0": 0.5698,
+   "x1": 0.687,
+   "y1": 0.5833,
+   "con": 55.4
+  },
+  {
+   "t": 3.88,
+   "txt": "ROASde",
+   "sc": 0.955,
+   "x0": 0.4426,
+   "y0": 0.6354,
+   "x1": 0.4926,
+   "y1": 0.6458,
+   "con": 104.0
+  },
+  {
+   "t": 3.88,
+   "txt": "Valor de",
+   "sc": 0.886,
+   "x0": 0.5574,
+   "y0": 0.6354,
+   "x1": 0.6019,
+   "y1": 0.6458,
+   "con": 100.0
+  },
+  {
+   "t": 3.88,
+   "txt": "16.84",
+   "sc": 0.918,
+   "x0": 0.513,
+   "y0": 0.6573,
+   "x1": 0.5426,
+   "y1": 0.6667,
+   "con": 82.8
+  },
+  {
+   "t": 3.88,
+   "txt": "$16,058.999.81",
+   "sc": 0.936,
+   "x0": 0.5741,
+   "y0": 0.6562,
+   "x1": 0.6593,
+   "y1": 0.6667,
+   "con": 83.0
+  },
+  {
+   "t": 3.88,
+   "txt": "52.33",
+   "sc": 0.97,
+   "x0": 0.5093,
+   "y0": 0.676,
+   "x1": 0.5426,
+   "y1": 0.6865,
+   "con": 78.0
+  },
+  {
+   "t": 3.88,
+   "txt": "$126.725.766.85",
+   "sc": 0.946,
+   "x0": 0.5685,
+   "y0": 0.676,
+   "x1": 0.6574,
+   "y1": 0.6865,
+   "con": 77.1
+  },
+  {
+   "t": 3.88,
+   "txt": "$0,00",
+   "sc": 0.952,
+   "x0": 0.6241,
+   "y0": 0.6958,
+   "x1": 0.663,
+   "y1": 0.7073,
+   "con": 77.0
+  },
+  {
+   "t": 3.88,
+   "txt": "0.01",
+   "sc": 0.939,
+   "x0": 0.5185,
+   "y0": 0.7177,
+   "x1": 0.5426,
+   "y1": 0.726,
+   "con": 71.4
+  },
+  {
+   "t": 3.88,
+   "txt": "$209.00",
+   "sc": 0.988,
+   "x0": 0.6074,
+   "y0": 0.7156,
+   "x1": 0.6611,
+   "y1": 0.7292,
+   "con": 72.0
+  },
+  {
+   "t": 3.88,
+   "txt": "00'os",
+   "sc": 0.654,
+   "x0": 0.6259,
+   "y0": 0.7375,
+   "x1": 0.6611,
+   "y1": 0.7458,
+   "con": 85.0
+  },
+  {
+   "t": 3.88,
+   "txt": "$0,00",
+   "sc": 0.907,
+   "x0": 0.6259,
+   "y0": 0.7573,
+   "x1": 0.6611,
+   "y1": 0.7688,
+   "con": 83.2
+  },
+  {
+   "t": 3.88,
+   "txt": "1.945",
+   "sc": 0.906,
+   "x0": 0.4,
+   "y0": 0.7812,
+   "x1": 0.4352,
+   "y1": 0.7917,
+   "con": 97.1
+  },
+  {
+   "t": 3.88,
+   "txt": "$142.784.975,66",
+   "sc": 0.997,
+   "x0": 0.5722,
+   "y0": 0.7812,
+   "x1": 0.663,
+   "y1": 0.7917,
+   "con": 107.2
+  },
+  {
+   "t": 4.15,
+   "txt": "EVIDENCIA-META ADS",
+   "sc": 0.946,
+   "x0": 0.313,
+   "y0": 0.5698,
+   "x1": 0.5167,
+   "y1": 0.5823,
+   "con": 79.0
+  },
+  {
+   "t": 4.15,
+   "txt": "Jullo 2026",
+   "sc": 0.917,
+   "x0": 0.6148,
+   "y0": 0.5698,
+   "x1": 0.687,
+   "y1": 0.5833,
+   "con": 54.8
+  },
+  {
+   "t": 4.15,
+   "txt": "ROAS de",
+   "sc": 0.869,
+   "x0": 0.4426,
+   "y0": 0.6354,
+   "x1": 0.4926,
+   "y1": 0.6458,
+   "con": 104.0
+  },
+  {
+   "t": 4.15,
+   "txt": "Valor de",
+   "sc": 0.835,
+   "x0": 0.5574,
+   "y0": 0.6354,
+   "x1": 0.6019,
+   "y1": 0.6458,
+   "con": 101.0
+  },
+  {
+   "t": 4.15,
+   "txt": "152",
+   "sc": 0.873,
+   "x0": 0.4074,
+   "y0": 0.6583,
+   "x1": 0.4259,
+   "y1": 0.6646,
+   "con": 52.1
+  },
+  {
+   "t": 4.15,
+   "txt": "16.84",
+   "sc": 0.923,
+   "x0": 0.513,
+   "y0": 0.6573,
+   "x1": 0.5426,
+   "y1": 0.6667,
+   "con": 83.4
+  },
+  {
+   "t": 4.15,
+   "txt": "$16.058.999.81",
+   "sc": 0.93,
+   "x0": 0.5741,
+   "y0": 0.6562,
+   "x1": 0.6593,
+   "y1": 0.6667,
+   "con": 82.0
+  },
+  {
+   "t": 4.15,
+   "txt": "52.33",
+   "sc": 0.966,
+   "x0": 0.5093,
+   "y0": 0.676,
+   "x1": 0.5426,
+   "y1": 0.6865,
+   "con": 78.1
+  },
+  {
+   "t": 4.15,
+   "txt": "$126.725.766.85",
+   "sc": 0.938,
+   "x0": 0.5685,
+   "y0": 0.676,
+   "x1": 0.6574,
+   "y1": 0.6865,
+   "con": 78.0
+  },
+  {
+   "t": 4.15,
+   "txt": "$0,00",
+   "sc": 0.933,
+   "x0": 0.6241,
+   "y0": 0.6958,
+   "x1": 0.663,
+   "y1": 0.7073,
+   "con": 78.0
+  },
+  {
+   "t": 4.15,
+   "txt": "0.01",
+   "sc": 0.931,
+   "x0": 0.5185,
+   "y0": 0.7177,
+   "x1": 0.5426,
+   "y1": 0.726,
+   "con": 69.7
+  },
+  {
+   "t": 4.15,
+   "txt": "$209.00",
+   "sc": 0.991,
+   "x0": 0.6074,
+   "y0": 0.7156,
+   "x1": 0.6611,
+   "y1": 0.7292,
+   "con": 73.4
+  },
+  {
+   "t": 4.15,
+   "txt": "o0'os",
+   "sc": 0.654,
+   "x0": 0.6259,
+   "y0": 0.7375,
+   "x1": 0.6611,
+   "y1": 0.7458,
+   "con": 84.0
+  },
+  {
+   "t": 4.15,
+   "txt": "$0,00",
+   "sc": 0.979,
+   "x0": 0.6259,
+   "y0": 0.7573,
+   "x1": 0.6611,
+   "y1": 0.7688,
+   "con": 84.2
+  },
+  {
+   "t": 4.15,
+   "txt": "1.945",
+   "sc": 0.924,
+   "x0": 0.4,
+   "y0": 0.7812,
+   "x1": 0.4352,
+   "y1": 0.7917,
+   "con": 98.1
+  },
+  {
+   "t": 4.15,
+   "txt": "$142.784.975,66",
+   "sc": 0.998,
+   "x0": 0.5722,
+   "y0": 0.7812,
+   "x1": 0.663,
+   "y1": 0.7917,
+   "con": 105.1
+  },
+  {
+   "t": 4.7,
+   "txt": "invirtiendo",
+   "sc": 0.996,
+   "x0": 0.3648,
+   "y0": 0.5135,
+   "x1": 0.6352,
+   "y1": 0.5437,
+   "con": 223.0
+  },
+  {
+   "t": 4.7,
+   "txt": "EVIDENCIA-META ADS",
+   "sc": 0.946,
+   "x0": 0.313,
+   "y0": 0.5698,
+   "x1": 0.5167,
+   "y1": 0.5823,
+   "con": 79.0
+  },
+  {
+   "t": 4.7,
+   "txt": "Julio 2026",
+   "sc": 0.92,
+   "x0": 0.6148,
+   "y0": 0.5698,
+   "x1": 0.687,
+   "y1": 0.5833,
+   "con": 56.0
+  },
+  {
+   "t": 4.7,
+   "txt": "1jul2026-31ju12026",
+   "sc": 0.922,
+   "x0": 0.5407,
+   "y0": 0.5948,
+   "x1": 0.6574,
+   "y1": 0.6042,
+   "con": 69.0
+  },
+  {
+   "t": 4.7,
+   "txt": "ROAS de",
+   "sc": 0.877,
+   "x0": 0.4426,
+   "y0": 0.6354,
+   "x1": 0.4926,
+   "y1": 0.6458,
+   "con": 104.1
+  },
+  {
+   "t": 4.7,
+   "txt": "16.84",
+   "sc": 0.923,
+   "x0": 0.513,
+   "y0": 0.6573,
+   "x1": 0.5426,
+   "y1": 0.6667,
+   "con": 83.4
+  },
+  {
+   "t": 4.7,
+   "txt": "$16.058.999.81",
+   "sc": 0.926,
+   "x0": 0.5741,
+   "y0": 0.6562,
+   "x1": 0.6593,
+   "y1": 0.6667,
+   "con": 82.0
+  },
+  {
+   "t": 4.7,
+   "txt": "109",
+   "sc": 0.609,
+   "x0": 0.4019,
+   "y0": 0.6781,
+   "x1": 0.4241,
+   "y1": 0.6844,
+   "con": 60.6
+  },
+  {
+   "t": 4.7,
+   "txt": "52.33",
+   "sc": 0.965,
+   "x0": 0.5093,
+   "y0": 0.676,
+   "x1": 0.5426,
+   "y1": 0.6865,
+   "con": 78.1
+  },
+  {
+   "t": 4.7,
+   "txt": "$126.725.766.85",
+   "sc": 0.944,
+   "x0": 0.5685,
+   "y0": 0.676,
+   "x1": 0.6574,
+   "y1": 0.6865,
+   "con": 78.0
+  },
+  {
+   "t": 4.7,
+   "txt": "$0,00",
+   "sc": 0.936,
+   "x0": 0.6241,
+   "y0": 0.6958,
+   "x1": 0.663,
+   "y1": 0.7073,
+   "con": 78.0
+  },
+  {
+   "t": 4.7,
+   "txt": "0,.01",
+   "sc": 0.768,
+   "x0": 0.5167,
+   "y0": 0.7167,
+   "x1": 0.5426,
+   "y1": 0.7281,
+   "con": 66.0
+  },
+  {
+   "t": 4.7,
+   "txt": "$209.00",
+   "sc": 0.993,
+   "x0": 0.6093,
+   "y0": 0.7167,
+   "x1": 0.6574,
+   "y1": 0.7281,
+   "con": 75.0
+  },
+  {
+   "t": 4.7,
+   "txt": "0o'os",
+   "sc": 0.63,
+   "x0": 0.6259,
+   "y0": 0.7365,
+   "x1": 0.6611,
+   "y1": 0.7479,
+   "con": 82.2
+  },
+  {
+   "t": 4.7,
+   "txt": "$0,00",
+   "sc": 0.983,
+   "x0": 0.6259,
+   "y0": 0.7573,
+   "x1": 0.663,
+   "y1": 0.7688,
+   "con": 71.0
+  },
+  {
+   "t": 4.7,
+   "txt": "1.945",
+   "sc": 0.983,
+   "x0": 0.4,
+   "y0": 0.7812,
+   "x1": 0.4352,
+   "y1": 0.7927,
+   "con": 97.2
+  },
+  {
+   "t": 4.7,
+   "txt": "41,93",
+   "sc": 0.968,
+   "x0": 0.5111,
+   "y0": 0.7812,
+   "x1": 0.55,
+   "y1": 0.7927,
+   "con": 96.0
+  },
+  {
+   "t": 4.7,
+   "txt": "$142.784.975,66",
+   "sc": 0.988,
+   "x0": 0.5704,
+   "y0": 0.7812,
+   "x1": 0.663,
+   "y1": 0.7917,
+   "con": 108.1
+  },
+  {
+   "t": 4.71,
+   "txt": "invirtiendo",
+   "sc": 0.996,
+   "x0": 0.3648,
+   "y0": 0.5135,
+   "x1": 0.6352,
+   "y1": 0.5437,
+   "con": 223.0
+  },
+  {
+   "t": 4.71,
+   "txt": "EVIDENCIA-META ADS",
+   "sc": 0.946,
+   "x0": 0.313,
+   "y0": 0.5698,
+   "x1": 0.5167,
+   "y1": 0.5823,
+   "con": 79.0
+  },
+  {
+   "t": 4.71,
+   "txt": "Julio 2026",
+   "sc": 0.92,
+   "x0": 0.6148,
+   "y0": 0.5698,
+   "x1": 0.687,
+   "y1": 0.5833,
+   "con": 56.0
+  },
+  {
+   "t": 4.71,
+   "txt": "1jul2026-31ju12026",
+   "sc": 0.922,
+   "x0": 0.5407,
+   "y0": 0.5948,
+   "x1": 0.6574,
+   "y1": 0.6042,
+   "con": 69.0
+  },
+  {
+   "t": 4.71,
+   "txt": "ROAS de",
+   "sc": 0.877,
+   "x0": 0.4426,
+   "y0": 0.6354,
+   "x1": 0.4926,
+   "y1": 0.6458,
+   "con": 104.1
+  },
+  {
+   "t": 4.71,
+   "txt": "16.84",
+   "sc": 0.923,
+   "x0": 0.513,
+   "y0": 0.6573,
+   "x1": 0.5426,
+   "y1": 0.6667,
+   "con": 83.4
+  },
+  {
+   "t": 4.71,
+   "txt": "$16.058.999.81",
+   "sc": 0.926,
+   "x0": 0.5741,
+   "y0": 0.6562,
+   "x1": 0.6593,
+   "y1": 0.6667,
+   "con": 82.0
+  },
+  {
+   "t": 4.71,
+   "txt": "109",
+   "sc": 0.609,
+   "x0": 0.4019,
+   "y0": 0.6781,
+   "x1": 0.4241,
+   "y1": 0.6844,
+   "con": 60.6
+  },
+  {
+   "t": 4.71,
+   "txt": "52.33",
+   "sc": 0.965,
+   "x0": 0.5093,
+   "y0": 0.676,
+   "x1": 0.5426,
+   "y1": 0.6865,
+   "con": 78.1
+  },
+  {
+   "t": 4.71,
+   "txt": "$126.725.766.85",
+   "sc": 0.944,
+   "x0": 0.5685,
+   "y0": 0.676,
+   "x1": 0.6574,
+   "y1": 0.6865,
+   "con": 78.0
+  },
+  {
+   "t": 4.71,
+   "txt": "$0,00",
+   "sc": 0.936,
+   "x0": 0.6241,
+   "y0": 0.6958,
+   "x1": 0.663,
+   "y1": 0.7073,
+   "con": 78.0
+  },
+  {
+   "t": 4.71,
+   "txt": "0,.01",
+   "sc": 0.768,
+   "x0": 0.5167,
+   "y0": 0.7167,
+   "x1": 0.5426,
+   "y1": 0.7281,
+   "con": 66.0
+  },
+  {
+   "t": 4.71,
+   "txt": "$209.00",
+   "sc": 0.993,
+   "x0": 0.6093,
+   "y0": 0.7167,
+   "x1": 0.6574,
+   "y1": 0.7281,
+   "con": 75.0
+  },
+  {
+   "t": 4.71,
+   "txt": "0o'os",
+   "sc": 0.63,
+   "x0": 0.6259,
+   "y0": 0.7365,
+   "x1": 0.6611,
+   "y1": 0.7479,
+   "con": 82.2
+  },
+  {
+   "t": 4.71,
+   "txt": "$0,00",
+   "sc": 0.983,
+   "x0": 0.6259,
+   "y0": 0.7573,
+   "x1": 0.663,
+   "y1": 0.7688,
+   "con": 71.0
+  },
+  {
+   "t": 4.71,
+   "txt": "1.945",
+   "sc": 0.983,
+   "x0": 0.4,
+   "y0": 0.7812,
+   "x1": 0.4352,
+   "y1": 0.7927,
+   "con": 97.2
+  },
+  {
+   "t": 4.71,
+   "txt": "41,93",
+   "sc": 0.968,
+   "x0": 0.5111,
+   "y0": 0.7812,
+   "x1": 0.55,
+   "y1": 0.7927,
+   "con": 96.0
+  },
+  {
+   "t": 4.71,
+   "txt": "$142.784.975,66",
+   "sc": 0.988,
+   "x0": 0.5704,
+   "y0": 0.7812,
+   "x1": 0.663,
+   "y1": 0.7917,
+   "con": 108.1
+  },
+  {
+   "t": 5.46,
+   "txt": "solamente",
+   "sc": 0.995,
+   "x0": 0.3704,
+   "y0": 0.5167,
+   "x1": 0.6259,
+   "y1": 0.5427,
+   "con": 221.0
+  },
+  {
+   "t": 5.46,
+   "txt": "EVIDENCIA- META ADS",
+   "sc": 0.927,
+   "x0": 0.313,
+   "y0": 0.5698,
+   "x1": 0.5167,
+   "y1": 0.5823,
+   "con": 80.0
+  },
+  {
+   "t": 5.46,
+   "txt": "Julio 2026",
+   "sc": 0.958,
+   "x0": 0.6148,
+   "y0": 0.5698,
+   "x1": 0.687,
+   "y1": 0.5833,
+   "con": 54.4
+  },
+  {
+   "t": 5.46,
+   "txt": "1jul 2026 -31jul2026",
+   "sc": 0.889,
+   "x0": 0.5426,
+   "y0": 0.5948,
+   "x1": 0.6574,
+   "y1": 0.6042,
+   "con": 70.6
+  },
+  {
+   "t": 5.46,
+   "txt": "ROASde",
+   "sc": 0.956,
+   "x0": 0.4426,
+   "y0": 0.6354,
+   "x1": 0.4926,
+   "y1": 0.6458,
+   "con": 105.1
+  },
+  {
+   "t": 5.46,
+   "txt": "F99",
+   "sc": 0.776,
+   "x0": 0.513,
+   "y0": 0.6573,
+   "x1": 0.5426,
+   "y1": 0.6667,
+   "con": 83.7
+  },
+  {
+   "t": 5.46,
+   "txt": "$16.058.999.81",
+   "sc": 0.925,
+   "x0": 0.5741,
+   "y0": 0.6562,
+   "x1": 0.6593,
+   "y1": 0.6667,
+   "con": 83.0
+  },
+  {
+   "t": 5.46,
+   "txt": "1.693",
+   "sc": 0.78,
+   "x0": 0.4,
+   "y0": 0.6771,
+   "x1": 0.4259,
+   "y1": 0.6865,
+   "con": 75.0
+  },
+  {
+   "t": 5.46,
+   "txt": "52.33",
+   "sc": 0.963,
+   "x0": 0.5093,
+   "y0": 0.676,
+   "x1": 0.5426,
+   "y1": 0.6865,
+   "con": 75.3
+  },
+  {
+   "t": 5.46,
+   "txt": "$126.725.766.85",
+   "sc": 0.933,
+   "x0": 0.5685,
+   "y0": 0.676,
+   "x1": 0.6574,
+   "y1": 0.6865,
+   "con": 78.1
+  },
+  {
+   "t": 5.46,
+   "txt": "$0,00",
+   "sc": 0.943,
+   "x0": 0.6222,
+   "y0": 0.6948,
+   "x1": 0.6648,
+   "y1": 0.7083,
+   "con": 74.0
+  },
+  {
+   "t": 5.46,
+   "txt": "0,.01",
+   "sc": 0.732,
+   "x0": 0.5167,
+   "y0": 0.7167,
+   "x1": 0.5426,
+   "y1": 0.7281,
+   "con": 65.7
+  },
+  {
+   "t": 5.46,
+   "txt": "$209.00",
+   "sc": 0.985,
+   "x0": 0.6093,
+   "y0": 0.7167,
+   "x1": 0.6574,
+   "y1": 0.7281,
+   "con": 75.5
+  },
+  {
+   "t": 5.46,
+   "txt": "$0,00",
+   "sc": 0.987,
+   "x0": 0.6259,
+   "y0": 0.7375,
+   "x1": 0.6611,
+   "y1": 0.7479,
+   "con": 82.0
+  },
+  {
+   "t": 5.46,
+   "txt": "$0,00",
+   "sc": 0.99,
+   "x0": 0.6241,
+   "y0": 0.7573,
+   "x1": 0.663,
+   "y1": 0.7688,
+   "con": 71.0
+  },
+  {
+   "t": 5.46,
+   "txt": "1.945",
+   "sc": 0.967,
+   "x0": 0.4,
+   "y0": 0.7812,
+   "x1": 0.4352,
+   "y1": 0.7927,
+   "con": 99.2
+  },
+  {
+   "t": 5.46,
+   "txt": "41,93",
+   "sc": 0.982,
+   "x0": 0.513,
+   "y0": 0.7812,
+   "x1": 0.55,
+   "y1": 0.7927,
+   "con": 97.5
+  },
+  {
+   "t": 5.46,
+   "txt": "$142.784.975,66",
+   "sc": 0.961,
+   "x0": 0.5704,
+   "y0": 0.7812,
+   "x1": 0.663,
+   "y1": 0.7917,
+   "con": 108.0
+  },
+  {
+   "t": 5.53,
+   "txt": "solamente",
+   "sc": 0.995,
+   "x0": 0.3704,
+   "y0": 0.5167,
+   "x1": 0.6259,
+   "y1": 0.5427,
+   "con": 221.0
+  },
+  {
+   "t": 5.53,
+   "txt": "EVIDENCIA- META ADS",
+   "sc": 0.928,
+   "x0": 0.313,
+   "y0": 0.5698,
+   "x1": 0.5167,
+   "y1": 0.5823,
+   "con": 80.0
+  },
+  {
+   "t": 5.53,
+   "txt": "Julio 2026",
+   "sc": 0.961,
+   "x0": 0.6148,
+   "y0": 0.5698,
+   "x1": 0.687,
+   "y1": 0.5833,
+   "con": 54.4
+  },
+  {
+   "t": 5.53,
+   "txt": "1jul2026-31jul2026",
+   "sc": 0.922,
+   "x0": 0.5426,
+   "y0": 0.5948,
+   "x1": 0.6574,
+   "y1": 0.6042,
+   "con": 70.6
+  },
+  {
+   "t": 5.53,
+   "txt": "ROASde",
+   "sc": 0.956,
+   "x0": 0.4426,
+   "y0": 0.6354,
+   "x1": 0.4926,
+   "y1": 0.6458,
+   "con": 105.1
+  },
+  {
+   "t": 5.53,
+   "txt": "252",
+   "sc": 0.997,
+   "x0": 0.4056,
+   "y0": 0.6573,
+   "x1": 0.4259,
+   "y1": 0.6667,
+   "con": 81.0
+  },
+  {
+   "t": 5.53,
+   "txt": "F99",
+   "sc": 0.776,
+   "x0": 0.513,
+   "y0": 0.6573,
+   "x1": 0.5426,
+   "y1": 0.6667,
+   "con": 83.7
+  },
+  {
+   "t": 5.53,
+   "txt": "$16.058.999.81",
+   "sc": 0.922,
+   "x0": 0.5741,
+   "y0": 0.6562,
+   "x1": 0.6593,
+   "y1": 0.6667,
+   "con": 83.0
+  },
+  {
+   "t": 5.53,
+   "txt": "1.693",
+   "sc": 0.78,
+   "x0": 0.4,
+   "y0": 0.6771,
+   "x1": 0.4259,
+   "y1": 0.6865,
+   "con": 75.0
+  },
+  {
+   "t": 5.53,
+   "txt": "52.33",
+   "sc": 0.959,
+   "x0": 0.5093,
+   "y0": 0.676,
+   "x1": 0.5426,
+   "y1": 0.6865,
+   "con": 76.2
+  },
+  {
+   "t": 5.53,
+   "txt": "$126.725.766.85",
+   "sc": 0.932,
+   "x0": 0.5685,
+   "y0": 0.676,
+   "x1": 0.6574,
+   "y1": 0.6865,
+   "con": 78.1
+  },
+  {
+   "t": 5.53,
+   "txt": "$0,00",
+   "sc": 0.943,
+   "x0": 0.6222,
+   "y0": 0.6948,
+   "x1": 0.6648,
+   "y1": 0.7083,
+   "con": 74.0
+  },
+  {
+   "t": 5.53,
+   "txt": "0,.01",
+   "sc": 0.732,
+   "x0": 0.5167,
+   "y0": 0.7167,
+   "x1": 0.5426,
+   "y1": 0.7281,
+   "con": 65.7
+  },
+  {
+   "t": 5.53,
+   "txt": "$209.00",
+   "sc": 0.985,
+   "x0": 0.6093,
+   "y0": 0.7167,
+   "x1": 0.6574,
+   "y1": 0.7281,
+   "con": 75.5
+  },
+  {
+   "t": 5.53,
+   "txt": "$0,00",
+   "sc": 0.987,
+   "x0": 0.6259,
+   "y0": 0.7375,
+   "x1": 0.6611,
+   "y1": 0.7479,
+   "con": 82.0
+  },
+  {
+   "t": 5.53,
+   "txt": "$0,00",
+   "sc": 0.99,
+   "x0": 0.6241,
+   "y0": 0.7573,
+   "x1": 0.663,
+   "y1": 0.7688,
+   "con": 71.0
+  },
+  {
+   "t": 5.53,
+   "txt": "1.945",
+   "sc": 0.967,
+   "x0": 0.4,
+   "y0": 0.7812,
+   "x1": 0.4352,
+   "y1": 0.7927,
+   "con": 99.2
+  },
+  {
+   "t": 5.53,
+   "txt": "41,93",
+   "sc": 0.982,
+   "x0": 0.513,
+   "y0": 0.7812,
+   "x1": 0.55,
+   "y1": 0.7927,
+   "con": 97.5
+  },
+  {
+   "t": 5.53,
+   "txt": "$142.784.975,66",
+   "sc": 0.966,
+   "x0": 0.5704,
+   "y0": 0.7812,
+   "x1": 0.663,
+   "y1": 0.7917,
+   "con": 108.0
+  },
+  {
+   "t": 5.68,
+   "txt": "EVIDENCIA- META ADS",
+   "sc": 0.927,
+   "x0": 0.313,
+   "y0": 0.5698,
+   "x1": 0.5167,
+   "y1": 0.5823,
+   "con": 80.0
+  },
+  {
+   "t": 5.68,
+   "txt": "Julio 2026",
+   "sc": 0.96,
+   "x0": 0.6148,
+   "y0": 0.5698,
+   "x1": 0.687,
+   "y1": 0.5833,
+   "con": 54.4
+  },
+  {
+   "t": 5.68,
+   "txt": "jul2026 -31jul2026",
+   "sc": 0.86,
+   "x0": 0.5481,
+   "y0": 0.5948,
+   "x1": 0.6574,
+   "y1": 0.6042,
+   "con": 71.0
+  },
+  {
+   "t": 5.68,
+   "txt": "ROASde",
+   "sc": 0.956,
+   "x0": 0.4426,
+   "y0": 0.6354,
+   "x1": 0.4926,
+   "y1": 0.6458,
+   "con": 105.1
+  },
+  {
+   "t": 5.68,
+   "txt": "F99",
+   "sc": 0.776,
+   "x0": 0.513,
+   "y0": 0.6573,
+   "x1": 0.5426,
+   "y1": 0.6667,
+   "con": 83.7
+  },
+  {
+   "t": 5.68,
+   "txt": "$16.058.999.81",
+   "sc": 0.922,
+   "x0": 0.5741,
+   "y0": 0.6562,
+   "x1": 0.6593,
+   "y1": 0.6667,
+   "con": 83.0
+  },
+  {
+   "t": 5.68,
+   "txt": "1.693",
+   "sc": 0.78,
+   "x0": 0.4,
+   "y0": 0.6771,
+   "x1": 0.4259,
+   "y1": 0.6865,
+   "con": 75.0
+  },
+  {
+   "t": 5.68,
+   "txt": "52.33",
+   "sc": 0.959,
+   "x0": 0.5093,
+   "y0": 0.676,
+   "x1": 0.5426,
+   "y1": 0.6865,
+   "con": 76.2
+  },
+  {
+   "t": 5.68,
+   "txt": "$126.725.766.85",
+   "sc": 0.932,
+   "x0": 0.5685,
+   "y0": 0.676,
+   "x1": 0.6574,
+   "y1": 0.6865,
+   "con": 78.1
+  },
+  {
+   "t": 5.68,
+   "txt": "$0,00",
+   "sc": 0.943,
+   "x0": 0.6222,
+   "y0": 0.6948,
+   "x1": 0.6648,
+   "y1": 0.7083,
+   "con": 74.0
+  },
+  {
+   "t": 5.68,
+   "txt": "0,.01",
+   "sc": 0.732,
+   "x0": 0.5167,
+   "y0": 0.7167,
+   "x1": 0.5426,
+   "y1": 0.7281,
+   "con": 65.7
+  },
+  {
+   "t": 5.68,
+   "txt": "$209.00",
+   "sc": 0.985,
+   "x0": 0.6093,
+   "y0": 0.7167,
+   "x1": 0.6574,
+   "y1": 0.7281,
+   "con": 75.5
+  },
+  {
+   "t": 5.68,
+   "txt": "$0,00",
+   "sc": 0.987,
+   "x0": 0.6259,
+   "y0": 0.7375,
+   "x1": 0.6611,
+   "y1": 0.7479,
+   "con": 82.0
+  },
+  {
+   "t": 5.68,
+   "txt": "$0,00",
+   "sc": 0.99,
+   "x0": 0.6241,
+   "y0": 0.7573,
+   "x1": 0.663,
+   "y1": 0.7688,
+   "con": 71.0
+  },
+  {
+   "t": 5.68,
+   "txt": "1.945",
+   "sc": 0.968,
+   "x0": 0.4,
+   "y0": 0.7812,
+   "x1": 0.4352,
+   "y1": 0.7927,
+   "con": 99.2
+  },
+  {
+   "t": 5.68,
+   "txt": "Total",
+   "sc": 0.821,
+   "x0": 0.4093,
+   "y0": 0.7906,
+   "x1": 0.4315,
+   "y1": 0.8,
+   "con": 71.0
+  },
+  {
+   "t": 5.68,
+   "txt": "41,93",
+   "sc": 0.982,
+   "x0": 0.513,
+   "y0": 0.7812,
+   "x1": 0.55,
+   "y1": 0.7927,
+   "con": 97.5
+  },
+  {
+   "t": 5.68,
+   "txt": "$142.784.975,66",
+   "sc": 0.966,
+   "x0": 0.5704,
+   "y0": 0.7812,
+   "x1": 0.663,
+   "y1": 0.7917,
+   "con": 108.0
+  },
+  {
+   "t": 5.98,
+   "txt": "EVIDENCIA- META ADS",
+   "sc": 0.928,
+   "x0": 0.313,
+   "y0": 0.5698,
+   "x1": 0.5167,
+   "y1": 0.5823,
+   "con": 80.0
+  },
+  {
+   "t": 5.98,
+   "txt": "Julio 2026",
+   "sc": 0.958,
+   "x0": 0.6148,
+   "y0": 0.5698,
+   "x1": 0.687,
+   "y1": 0.5833,
+   "con": 55.0
+  },
+  {
+   "t": 5.98,
+   "txt": "ROASde",
+   "sc": 0.955,
+   "x0": 0.4426,
+   "y0": 0.6354,
+   "x1": 0.4926,
+   "y1": 0.6458,
+   "con": 105.1
+  },
+  {
+   "t": 5.98,
+   "txt": "252",
+   "sc": 0.997,
+   "x0": 0.4056,
+   "y0": 0.6573,
+   "x1": 0.4259,
+   "y1": 0.6667,
+   "con": 81.0
+  },
+  {
+   "t": 5.98,
+   "txt": "F99",
+   "sc": 0.777,
+   "x0": 0.513,
+   "y0": 0.6573,
+   "x1": 0.5426,
+   "y1": 0.6667,
+   "con": 83.7
+  },
+  {
+   "t": 5.98,
+   "txt": "$16.058.999.81",
+   "sc": 0.922,
+   "x0": 0.5741,
+   "y0": 0.6562,
+   "x1": 0.6593,
+   "y1": 0.6667,
+   "con": 83.0
+  },
+  {
+   "t": 5.98,
+   "txt": "1.693",
+   "sc": 0.801,
+   "x0": 0.4,
+   "y0": 0.6771,
+   "x1": 0.4259,
+   "y1": 0.6865,
+   "con": 75.0
+  },
+  {
+   "t": 5.98,
+   "txt": "52.33",
+   "sc": 0.959,
+   "x0": 0.5093,
+   "y0": 0.676,
+   "x1": 0.5426,
+   "y1": 0.6865,
+   "con": 76.2
+  },
+  {
+   "t": 5.98,
+   "txt": "$126.725.766.85",
+   "sc": 0.931,
+   "x0": 0.5685,
+   "y0": 0.676,
+   "x1": 0.6574,
+   "y1": 0.6865,
+   "con": 78.1
+  },
+  {
+   "t": 5.98,
+   "txt": "$0,00",
+   "sc": 0.942,
+   "x0": 0.6222,
+   "y0": 0.6948,
+   "x1": 0.6648,
+   "y1": 0.7083,
+   "con": 74.0
+  },
+  {
+   "t": 5.98,
+   "txt": "9,.01",
+   "sc": 0.713,
+   "x0": 0.5167,
+   "y0": 0.7167,
+   "x1": 0.5426,
+   "y1": 0.7281,
+   "con": 65.7
+  },
+  {
+   "t": 5.98,
+   "txt": "$209.00",
+   "sc": 0.986,
+   "x0": 0.6093,
+   "y0": 0.7167,
+   "x1": 0.6574,
+   "y1": 0.7281,
+   "con": 75.5
+  },
+  {
+   "t": 5.98,
+   "txt": "0o'os",
+   "sc": 0.599,
+   "x0": 0.6259,
+   "y0": 0.7365,
+   "x1": 0.6611,
+   "y1": 0.7479,
+   "con": 83.0
+  },
+  {
+   "t": 5.98,
+   "txt": "$0,00",
+   "sc": 0.99,
+   "x0": 0.6241,
+   "y0": 0.7573,
+   "x1": 0.6611,
+   "y1": 0.7688,
+   "con": 73.0
+  },
+  {
+   "t": 5.98,
+   "txt": "1.945",
+   "sc": 0.967,
+   "x0": 0.4,
+   "y0": 0.7812,
+   "x1": 0.4352,
+   "y1": 0.7927,
+   "con": 99.2
+  },
+  {
+   "t": 5.98,
+   "txt": "Total",
+   "sc": 0.821,
+   "x0": 0.4093,
+   "y0": 0.7906,
+   "x1": 0.4315,
+   "y1": 0.8,
+   "con": 71.0
+  },
+  {
+   "t": 5.98,
+   "txt": "41,93",
+   "sc": 0.982,
+   "x0": 0.513,
+   "y0": 0.7812,
+   "x1": 0.55,
+   "y1": 0.7927,
+   "con": 97.5
+  },
+  {
+   "t": 5.98,
+   "txt": "$142.784.975,66",
+   "sc": 0.966,
+   "x0": 0.5704,
+   "y0": 0.7812,
+   "x1": 0.663,
+   "y1": 0.7917,
+   "con": 108.0
+  },
+  {
+   "t": 6.26,
+   "txt": "EVIDENCIA-META ADS",
+   "sc": 0.95,
+   "x0": 0.313,
+   "y0": 0.5698,
+   "x1": 0.5185,
+   "y1": 0.5823,
+   "con": 80.0
+  },
+  {
+   "t": 6.26,
+   "txt": "Julio 2026",
+   "sc": 0.958,
+   "x0": 0.6148,
+   "y0": 0.5698,
+   "x1": 0.687,
+   "y1": 0.5833,
+   "con": 55.0
+  },
+  {
+   "t": 6.26,
+   "txt": "jul2026-31jul2026",
+   "sc": 0.884,
+   "x0": 0.5481,
+   "y0": 0.5948,
+   "x1": 0.6574,
+   "y1": 0.6042,
+   "con": 71.0
+  },
+  {
+   "t": 6.26,
+   "txt": "ROASde",
+   "sc": 0.956,
+   "x0": 0.4426,
+   "y0": 0.6354,
+   "x1": 0.4926,
+   "y1": 0.6458,
+   "con": 105.1
+  },
+  {
+   "t": 6.26,
+   "txt": "152",
+   "sc": 0.83,
+   "x0": 0.4074,
+   "y0": 0.6583,
+   "x1": 0.4259,
+   "y1": 0.6646,
+   "con": 53.2
+  },
+  {
+   "t": 6.26,
+   "txt": "F99",
+   "sc": 0.776,
+   "x0": 0.513,
+   "y0": 0.6573,
+   "x1": 0.5426,
+   "y1": 0.6667,
+   "con": 83.7
+  },
+  {
+   "t": 6.26,
+   "txt": "$16.058.999.81",
+   "sc": 0.922,
+   "x0": 0.5741,
+   "y0": 0.6562,
+   "x1": 0.6593,
+   "y1": 0.6667,
+   "con": 83.0
+  },
+  {
+   "t": 6.26,
+   "txt": "1.691",
+   "sc": 0.717,
+   "x0": 0.4019,
+   "y0": 0.6771,
+   "x1": 0.4259,
+   "y1": 0.6865,
+   "con": 76.4
+  },
+  {
+   "t": 6.26,
+   "txt": "52.33",
+   "sc": 0.963,
+   "x0": 0.5093,
+   "y0": 0.676,
+   "x1": 0.5426,
+   "y1": 0.6865,
+   "con": 76.2
+  },
+  {
+   "t": 6.26,
+   "txt": "$126.725.766.85",
+   "sc": 0.934,
+   "x0": 0.5685,
+   "y0": 0.676,
+   "x1": 0.6574,
+   "y1": 0.6865,
+   "con": 78.1
+  },
+  {
+   "t": 6.26,
+   "txt": "$0,00",
+   "sc": 0.973,
+   "x0": 0.6241,
+   "y0": 0.6958,
+   "x1": 0.663,
+   "y1": 0.7073,
+   "con": 76.0
+  },
+  {
+   "t": 6.26,
+   "txt": "9,.01",
+   "sc": 0.713,
+   "x0": 0.5167,
+   "y0": 0.7167,
+   "x1": 0.5426,
+   "y1": 0.7281,
+   "con": 65.7
+  },
+  {
+   "t": 6.26,
+   "txt": "$209.00",
+   "sc": 0.986,
+   "x0": 0.6093,
+   "y0": 0.7167,
+   "x1": 0.6574,
+   "y1": 0.7281,
+   "con": 76.0
+  },
+  {
+   "t": 6.26,
+   "txt": "o0'os",
+   "sc": 0.716,
+   "x0": 0.6259,
+   "y0": 0.7375,
+   "x1": 0.6593,
+   "y1": 0.7458,
+   "con": 84.0
+  },
+  {
+   "t": 6.26,
+   "txt": "$0,00",
+   "sc": 0.99,
+   "x0": 0.6241,
+   "y0": 0.7573,
+   "x1": 0.6611,
+   "y1": 0.7688,
+   "con": 73.0
+  },
+  {
+   "t": 6.26,
+   "txt": "1.945",
+   "sc": 0.966,
+   "x0": 0.4,
+   "y0": 0.7812,
+   "x1": 0.4352,
+   "y1": 0.7927,
+   "con": 99.2
+  },
+  {
+   "t": 6.26,
+   "txt": "Total",
+   "sc": 0.821,
+   "x0": 0.4093,
+   "y0": 0.7906,
+   "x1": 0.4315,
+   "y1": 0.8,
+   "con": 71.0
+  },
+  {
+   "t": 6.26,
+   "txt": "41,93",
+   "sc": 0.982,
+   "x0": 0.513,
+   "y0": 0.7812,
+   "x1": 0.55,
+   "y1": 0.7927,
+   "con": 97.5
+  },
+  {
+   "t": 6.26,
+   "txt": "$142.784.975,66",
+   "sc": 0.966,
+   "x0": 0.5704,
+   "y0": 0.7812,
+   "x1": 0.663,
+   "y1": 0.7917,
+   "con": 108.0
+  },
+  {
+   "t": 6.47,
+   "txt": "EVIDENCIA-META ADS",
+   "sc": 0.951,
+   "x0": 0.313,
+   "y0": 0.5698,
+   "x1": 0.5185,
+   "y1": 0.5823,
+   "con": 80.0
+  },
+  {
+   "t": 6.47,
+   "txt": "Julio 2026",
+   "sc": 0.957,
+   "x0": 0.6148,
+   "y0": 0.5698,
+   "x1": 0.687,
+   "y1": 0.5833,
+   "con": 54.4
+  },
+  {
+   "t": 6.47,
+   "txt": "ROASde",
+   "sc": 0.956,
+   "x0": 0.4426,
+   "y0": 0.6354,
+   "x1": 0.4926,
+   "y1": 0.6458,
+   "con": 105.1
+  },
+  {
+   "t": 6.47,
+   "txt": "152",
+   "sc": 0.83,
+   "x0": 0.4074,
+   "y0": 0.6583,
+   "x1": 0.4259,
+   "y1": 0.6646,
+   "con": 53.2
+  },
+  {
+   "t": 6.47,
+   "txt": "F99",
+   "sc": 0.776,
+   "x0": 0.513,
+   "y0": 0.6573,
+   "x1": 0.5426,
+   "y1": 0.6667,
+   "con": 83.7
+  },
+  {
+   "t": 6.47,
+   "txt": "$16.058.999.81",
+   "sc": 0.922,
+   "x0": 0.5741,
+   "y0": 0.6562,
+   "x1": 0.6593,
+   "y1": 0.6667,
+   "con": 83.0
+  },
+  {
+   "t": 6.47,
+   "txt": "1.693",
+   "sc": 0.801,
+   "x0": 0.4,
+   "y0": 0.6771,
+   "x1": 0.4259,
+   "y1": 0.6865,
+   "con": 75.0
+  },
+  {
+   "t": 6.47,
+   "txt": "52.33",
+   "sc": 0.962,
+   "x0": 0.5093,
+   "y0": 0.676,
+   "x1": 0.5426,
+   "y1": 0.6865,
+   "con": 76.2
+  },
+  {
+   "t": 6.47,
+   "txt": "$126.725.766.85",
+   "sc": 0.934,
+   "x0": 0.5685,
+   "y0": 0.676,
+   "x1": 0.6574,
+   "y1": 0.6865,
+   "con": 78.1
+  },
+  {
+   "t": 6.47,
+   "txt": "$0,00",
+   "sc": 0.973,
+   "x0": 0.6241,
+   "y0": 0.6958,
+   "x1": 0.663,
+   "y1": 0.7073,
+   "con": 76.0
+  },
+  {
+   "t": 6.47,
+   "txt": "9,.01",
+   "sc": 0.713,
+   "x0": 0.5167,
+   "y0": 0.7167,
+   "x1": 0.5426,
+   "y1": 0.7281,
+   "con": 65.7
+  },
+  {
+   "t": 6.47,
+   "txt": "$209.00",
+   "sc": 0.986,
+   "x0": 0.6093,
+   "y0": 0.7167,
+   "x1": 0.6574,
+   "y1": 0.7281,
+   "con": 76.0
+  },
+  {
+   "t": 6.47,
+   "txt": "$0,00",
+   "sc": 0.987,
+   "x0": 0.6259,
+   "y0": 0.7375,
+   "x1": 0.6611,
+   "y1": 0.7479,
+   "con": 82.0
+  },
+  {
+   "t": 6.47,
+   "txt": "$0,00",
+   "sc": 0.99,
+   "x0": 0.6241,
+   "y0": 0.7573,
+   "x1": 0.6611,
+   "y1": 0.7688,
+   "con": 73.0
+  },
+  {
+   "t": 6.47,
+   "txt": "1.945",
+   "sc": 0.965,
+   "x0": 0.4,
+   "y0": 0.7812,
+   "x1": 0.4352,
+   "y1": 0.7927,
+   "con": 99.2
+  },
+  {
+   "t": 6.47,
+   "txt": "Total",
+   "sc": 0.821,
+   "x0": 0.4093,
+   "y0": 0.7906,
+   "x1": 0.4315,
+   "y1": 0.8,
+   "con": 71.0
+  },
+  {
+   "t": 6.47,
+   "txt": "41,93",
+   "sc": 0.982,
+   "x0": 0.513,
+   "y0": 0.7812,
+   "x1": 0.55,
+   "y1": 0.7927,
+   "con": 97.5
+  },
+  {
+   "t": 6.47,
+   "txt": "$142.784.975,66",
+   "sc": 0.966,
+   "x0": 0.5704,
+   "y0": 0.7812,
+   "x1": 0.663,
+   "y1": 0.7917,
+   "con": 108.0
+  },
+  {
+   "t": 7.33,
+   "txt": "EVIDENCIA-META ADS",
+   "sc": 0.952,
+   "x0": 0.313,
+   "y0": 0.5698,
+   "x1": 0.5185,
+   "y1": 0.5823,
+   "con": 80.0
+  },
+  {
+   "t": 7.33,
+   "txt": "Julio 2026",
+   "sc": 0.95,
+   "x0": 0.6148,
+   "y0": 0.5698,
+   "x1": 0.687,
+   "y1": 0.5833,
+   "con": 55.0
+  },
+  {
+   "t": 7.33,
+   "txt": "ROASde",
+   "sc": 0.956,
+   "x0": 0.4426,
+   "y0": 0.6354,
+   "x1": 0.4926,
+   "y1": 0.6458,
+   "con": 105.1
+  },
+  {
+   "t": 7.33,
+   "txt": "F99",
+   "sc": 0.776,
+   "x0": 0.513,
+   "y0": 0.6573,
+   "x1": 0.5426,
+   "y1": 0.6667,
+   "con": 83.7
+  },
+  {
+   "t": 7.33,
+   "txt": "$16.058.999.81",
+   "sc": 0.923,
+   "x0": 0.5741,
+   "y0": 0.6562,
+   "x1": 0.6593,
+   "y1": 0.6667,
+   "con": 83.0
+  },
+  {
+   "t": 7.33,
+   "txt": "52.33",
+   "sc": 0.951,
+   "x0": 0.5093,
+   "y0": 0.676,
+   "x1": 0.5426,
+   "y1": 0.6865,
+   "con": 76.2
+  },
+  {
+   "t": 7.33,
+   "txt": "$126.725.766.85",
+   "sc": 0.899,
+   "x0": 0.5685,
+   "y0": 0.676,
+   "x1": 0.6574,
+   "y1": 0.6865,
+   "con": 79.0
+  },
+  {
+   "t": 7.33,
+   "txt": "$0,00",
+   "sc": 0.975,
+   "x0": 0.6241,
+   "y0": 0.6958,
+   "x1": 0.663,
+   "y1": 0.7073,
+   "con": 76.0
+  },
+  {
+   "t": 7.33,
+   "txt": "0,.01",
+   "sc": 0.702,
+   "x0": 0.5167,
+   "y0": 0.7167,
+   "x1": 0.5426,
+   "y1": 0.7281,
+   "con": 66.7
+  },
+  {
+   "t": 7.33,
+   "txt": "$209.00",
+   "sc": 0.984,
+   "x0": 0.6093,
+   "y0": 0.7167,
+   "x1": 0.6574,
+   "y1": 0.7281,
+   "con": 77.0
+  },
+  {
+   "t": 7.33,
+   "txt": "0o'os",
+   "sc": 0.66,
+   "x0": 0.6259,
+   "y0": 0.7365,
+   "x1": 0.6611,
+   "y1": 0.7479,
+   "con": 82.2
+  },
+  {
+   "t": 7.33,
+   "txt": "$0,00",
+   "sc": 0.9,
+   "x0": 0.6259,
+   "y0": 0.7573,
+   "x1": 0.6611,
+   "y1": 0.7688,
+   "con": 72.2
+  },
+  {
+   "t": 7.33,
+   "txt": "1.945",
+   "sc": 0.967,
+   "x0": 0.4,
+   "y0": 0.7812,
+   "x1": 0.4352,
+   "y1": 0.7927,
+   "con": 99.2
+  },
+  {
+   "t": 7.33,
+   "txt": "Total",
+   "sc": 0.82,
+   "x0": 0.4093,
+   "y0": 0.7906,
+   "x1": 0.4315,
+   "y1": 0.8,
+   "con": 71.0
+  },
+  {
+   "t": 7.33,
+   "txt": "41,93",
+   "sc": 0.982,
+   "x0": 0.513,
+   "y0": 0.7812,
+   "x1": 0.55,
+   "y1": 0.7927,
+   "con": 97.5
+  },
+  {
+   "t": 7.33,
+   "txt": "$142.784.975,66",
+   "sc": 0.984,
+   "x0": 0.5704,
+   "y0": 0.7812,
+   "x1": 0.663,
+   "y1": 0.7917,
+   "con": 108.0
+  },
+  {
+   "t": 10.23,
+   "txt": "estructura",
+   "sc": 0.997,
+   "x0": 0.3722,
+   "y0": 0.5167,
+   "x1": 0.6278,
+   "y1": 0.5427,
+   "con": 224.0
+  },
+  {
+   "t": 10.93,
+   "txt": "simple",
+   "sc": 0.985,
+   "x0": 0.4148,
+   "y0": 0.5125,
+   "x1": 0.587,
+   "y1": 0.5479,
+   "con": 220.0
+  },
+  {
+   "t": 11.88,
+   "txt": "prueba",
+   "sc": 0.996,
+   "x0": 0.4093,
+   "y0": 0.5125,
+   "x1": 0.5944,
+   "y1": 0.5479,
+   "con": 222.0
+  },
+  {
+   "t": 12.41,
+   "txt": "para",
+   "sc": 0.996,
+   "x0": 0.4389,
+   "y0": 0.5156,
+   "x1": 0.5648,
+   "y1": 0.5479,
+   "con": 216.0
+  },
+  {
+   "t": 14.04,
+   "txt": "SPOILER",
+   "sc": 0.989,
+   "x0": 0.2574,
+   "y0": 0.5687,
+   "x1": 0.3537,
+   "y1": 0.5833,
+   "con": 79.3
+  },
+  {
+   "t": 14.04,
+   "txt": "Grandesresultadosno",
+   "sc": 0.997,
+   "x0": 0.263,
+   "y0": 0.5875,
+   "x1": 0.6407,
+   "y1": 0.6094,
+   "con": 203.0
+  },
+  {
+   "t": 14.04,
+   "txt": "siemprenecesitan",
+   "sc": 0.982,
+   "x0": 0.263,
+   "y0": 0.6094,
+   "x1": 0.5722,
+   "y1": 0.6333,
+   "con": 174.0
+  },
+  {
+   "t": 14.04,
+   "txt": "estructurascomplejas",
+   "sc": 0.997,
+   "x0": 0.263,
+   "y0": 0.6333,
+   "x1": 0.6315,
+   "y1": 0.6542,
+   "con": 209.0
+  },
+  {
+   "t": 15.54,
+   "txt": "SPOILER",
+   "sc": 0.99,
+   "x0": 0.2574,
+   "y0": 0.5687,
+   "x1": 0.3537,
+   "y1": 0.5833,
+   "con": 80.0
+  },
+  {
+   "t": 15.54,
+   "txt": "Grandesresultadosno",
+   "sc": 0.997,
+   "x0": 0.263,
+   "y0": 0.5875,
+   "x1": 0.6407,
+   "y1": 0.6094,
+   "con": 204.0
+  },
+  {
+   "t": 15.54,
+   "txt": "siemprenecesitan",
+   "sc": 0.99,
+   "x0": 0.263,
+   "y0": 0.6094,
+   "x1": 0.5722,
+   "y1": 0.6333,
+   "con": 177.0
+  },
+  {
+   "t": 15.54,
+   "txt": "estructurascomplejas",
+   "sc": 0.997,
+   "x0": 0.263,
+   "y0": 0.6333,
+   "x1": 0.6315,
+   "y1": 0.6542,
+   "con": 209.1
+  },
+  {
+   "t": 17.9,
+   "txt": "una",
+   "sc": 0.996,
+   "x0": 0.45,
+   "y0": 0.5188,
+   "x1": 0.5481,
+   "y1": 0.5427,
+   "con": 228.0
+  },
+  {
+   "t": 17.9,
+   "txt": "LA ESTRUCTURA COMPLETA",
+   "sc": 0.96,
+   "x0": 0.2574,
+   "y0": 0.575,
+   "x1": 0.5889,
+   "y1": 0.5885,
+   "con": 88.0
+  },
+  {
+   "t": 17.9,
+   "txt": "1campana deventas",
+   "sc": 0.968,
+   "x0": 0.3537,
+   "y0": 0.6062,
+   "x1": 0.65,
+   "y1": 0.6271,
+   "con": 96.0
+  },
+  {
+   "t": 17.9,
+   "txt": "BROAD",
+   "sc": 0.997,
+   "x0": 0.2778,
+   "y0": 0.6833,
+   "x1": 0.3796,
+   "y1": 0.7021,
+   "con": 201.1
+  },
+  {
+   "t": 17.9,
+   "txt": "RMKT",
+   "sc": 0.996,
+   "x0": 0.5259,
+   "y0": 0.6833,
+   "x1": 0.613,
+   "y1": 0.7031,
+   "con": 196.0
+  },
+  {
+   "t": 17.9,
+   "txt": "~10 anuncios",
+   "sc": 0.987,
+   "x0": 0.2778,
+   "y0": 0.7021,
+   "x1": 0.4074,
+   "y1": 0.7208,
+   "con": 63.0
+  },
+  {
+   "t": 17.9,
+   "txt": "~10 anuncios",
+   "sc": 0.976,
+   "x0": 0.5259,
+   "y0": 0.7021,
+   "x1": 0.6556,
+   "y1": 0.7208,
+   "con": 62.0
+  },
+  {
+   "t": 22.2,
+   "txt": "broad",
+   "sc": 0.997,
+   "x0": 0.4259,
+   "y0": 0.5146,
+   "x1": 0.5759,
+   "y1": 0.5437,
+   "con": 226.0
+  },
+  {
+   "t": 22.2,
+   "txt": "LA ESTRUCTURA COMPLETA",
+   "sc": 0.963,
+   "x0": 0.2593,
+   "y0": 0.575,
+   "x1": 0.5889,
+   "y1": 0.5885,
+   "con": 90.7
+  },
+  {
+   "t": 22.2,
+   "txt": "1campanadeventas",
+   "sc": 0.995,
+   "x0": 0.3519,
+   "y0": 0.6083,
+   "x1": 0.6481,
+   "y1": 0.626,
+   "con": 104.1
+  },
+  {
+   "t": 22.2,
+   "txt": "BROAD",
+   "sc": 0.998,
+   "x0": 0.2778,
+   "y0": 0.6833,
+   "x1": 0.3796,
+   "y1": 0.7021,
+   "con": 204.1
+  },
+  {
+   "t": 22.2,
+   "txt": "RMKT",
+   "sc": 0.997,
+   "x0": 0.5259,
+   "y0": 0.6833,
+   "x1": 0.613,
+   "y1": 0.7031,
+   "con": 197.8
+  },
+  {
+   "t": 22.2,
+   "txt": "~10 anuncios",
+   "sc": 0.98,
+   "x0": 0.2778,
+   "y0": 0.7021,
+   "x1": 0.4074,
+   "y1": 0.7208,
+   "con": 65.1
+  },
+  {
+   "t": 22.2,
+   "txt": "~10 anuncios",
+   "sc": 0.984,
+   "x0": 0.5259,
+   "y0": 0.7021,
+   "x1": 0.6556,
+   "y1": 0.7208,
+   "con": 65.0
+  },
+  {
+   "t": 24.77,
+   "txt": "set",
+   "sc": 0.993,
+   "x0": 0.4574,
+   "y0": 0.5146,
+   "x1": 0.5333,
+   "y1": 0.5448,
+   "con": 222.1
+  },
+  {
+   "t": 25.7,
+   "txt": "aproximadamente",
+   "sc": 0.998,
+   "x0": 0.2759,
+   "y0": 0.5125,
+   "x1": 0.7241,
+   "y1": 0.5469,
+   "con": 223.0
+  },
+  {
+   "t": 25.8,
+   "txt": "aproximadamente",
+   "sc": 0.997,
+   "x0": 0.2778,
+   "y0": 0.5156,
+   "x1": 0.7241,
+   "y1": 0.5448,
+   "con": 222.0
+  },
+  {
+   "t": 27.95,
+   "txt": "Cual es la CLAVE",
+   "sc": 0.902,
+   "x0": 0.1444,
+   "y0": 0.5062,
+   "x1": 0.8056,
+   "y1": 0.551,
+   "con": 217.0
+  },
+  {
+   "t": 30.67,
+   "txt": "Oferta muy competitiva",
+   "sc": 0.962,
+   "x0": 0.3074,
+   "y0": 0.574,
+   "x1": 0.7426,
+   "y1": 0.6031,
+   "con": 190.0
+  },
+  {
+   "t": 32.03,
+   "txt": "Ofertamuycompetitiva",
+   "sc": 0.993,
+   "x0": 0.313,
+   "y0": 0.576,
+   "x1": 0.7426,
+   "y1": 0.601,
+   "con": 202.0
+  },
+  {
+   "t": 32.03,
+   "txt": "Masbaratoquelacompetencia",
+   "sc": 0.993,
+   "x0": 0.2389,
+   "y0": 0.6323,
+   "x1": 0.8093,
+   "y1": 0.6552,
+   "con": 129.0
+  },
+  {
+   "t": 35.93,
+   "txt": "MUY",
+   "sc": 0.985,
+   "x0": 0.5222,
+   "y0": 0.099,
+   "x1": 0.9111,
+   "y1": 0.1792,
+   "con": 193.0
+  },
+  {
+   "t": 36.15,
+   "txt": "MUY",
+   "sc": 0.986,
+   "x0": 0.5222,
+   "y0": 0.099,
+   "x1": 0.9111,
+   "y1": 0.1792,
+   "con": 193.0
+  },
+  {
+   "t": 36.15,
+   "txt": "MUY",
+   "sc": 0.988,
+   "x0": 0.0593,
+   "y0": 0.199,
+   "x1": 0.4148,
+   "y1": 0.2687,
+   "con": 160.0
+  },
+  {
+   "t": 36.39,
+   "txt": "MUY",
+   "sc": 0.986,
+   "x0": 0.5222,
+   "y0": 0.099,
+   "x1": 0.9111,
+   "y1": 0.1792,
+   "con": 193.0
+  },
+  {
+   "t": 36.39,
+   "txt": "MUY",
+   "sc": 0.99,
+   "x0": 0.0593,
+   "y0": 0.199,
+   "x1": 0.4148,
+   "y1": 0.2687,
+   "con": 155.0
+  },
+  {
+   "t": 36.57,
+   "txt": "MUY",
+   "sc": 0.986,
+   "x0": 0.5241,
+   "y0": 0.099,
+   "x1": 0.9111,
+   "y1": 0.1792,
+   "con": 193.0
+  },
+  {
+   "t": 36.57,
+   "txt": "MUY",
+   "sc": 0.989,
+   "x0": 0.0593,
+   "y0": 0.1979,
+   "x1": 0.4315,
+   "y1": 0.2687,
+   "con": 158.0
+  },
+  {
+   "t": 36.57,
+   "txt": "MUY",
+   "sc": 0.966,
+   "x0": 0.6333,
+   "y0": 0.3302,
+   "x1": 0.9889,
+   "y1": 0.4385,
+   "con": 189.0
+  },
+  {
+   "t": 36.72,
+   "txt": "MUY",
+   "sc": 0.988,
+   "x0": 0.5241,
+   "y0": 0.1,
+   "x1": 0.9093,
+   "y1": 0.1771,
+   "con": 192.0
+  },
+  {
+   "t": 36.72,
+   "txt": "MUY",
+   "sc": 0.991,
+   "x0": 0.0593,
+   "y0": 0.199,
+   "x1": 0.4185,
+   "y1": 0.2687,
+   "con": 152.3
+  },
+  {
+   "t": 36.72,
+   "txt": "MUY",
+   "sc": 0.952,
+   "x0": 0.6222,
+   "y0": 0.3354,
+   "x1": 0.9852,
+   "y1": 0.4375,
+   "con": 189.0
+  },
+  {
+   "t": 37.13,
+   "txt": "MUYbuencontenido",
+   "sc": 0.985,
+   "x0": 0.2741,
+   "y0": 0.575,
+   "x1": 0.7815,
+   "y1": 0.6031,
+   "con": 184.0
+  },
+  {
+   "t": 38.42,
+   "txt": "contenido",
+   "sc": 0.997,
+   "x0": 0.3722,
+   "y0": 0.5135,
+   "x1": 0.6278,
+   "y1": 0.5437,
+   "con": 224.0
+  },
+  {
+   "t": 39.44,
+   "txt": "ese",
+   "sc": 0.998,
+   "x0": 0.4519,
+   "y0": 0.5177,
+   "x1": 0.5519,
+   "y1": 0.5448,
+   "con": 221.0
+  },
+  {
+   "t": 39.78,
+   "txt": "diferencial",
+   "sc": 0.996,
+   "x0": 0.3685,
+   "y0": 0.5135,
+   "x1": 0.6352,
+   "y1": 0.5448,
+   "con": 222.0
+  },
+  {
+   "t": 41.48,
+   "txt": "por",
+   "sc": 0.994,
+   "x0": 0.4519,
+   "y0": 0.5156,
+   "x1": 0.5481,
+   "y1": 0.5479,
+   "con": 212.0
+  },
+  {
+   "t": 42.43,
+   "txt": "comprarle",
+   "sc": 0.997,
+   "x0": 0.3722,
+   "y0": 0.5146,
+   "x1": 0.6278,
+   "y1": 0.5469,
+   "con": 117.0
+  },
+  {
+   "t": 43.27,
+   "txt": "no",
+   "sc": 0.998,
+   "x0": 0.463,
+   "y0": 0.5188,
+   "x1": 0.5389,
+   "y1": 0.5437,
+   "con": 220.0
+  },
+  {
+   "t": 45.86,
+   "txt": "que",
+   "sc": 0.997,
+   "x0": 0.4463,
+   "y0": 0.5167,
+   "x1": 0.5556,
+   "y1": 0.549,
+   "con": 216.0
+  },
+  {
+   "t": 45.86,
+   "txt": "10",
+   "sc": 0.999,
+   "x0": 0.2167,
+   "y0": 0.574,
+   "x1": 0.3204,
+   "y1": 0.6167,
+   "con": 135.0
+  },
+  {
+   "t": 45.86,
+   "txt": "50",
+   "sc": 1.0,
+   "x0": 0.5,
+   "y0": 0.574,
+   "x1": 0.6056,
+   "y1": 0.6167,
+   "con": 97.0
+  },
+  {
+   "t": 45.86,
+   "txt": "anuncios",
+   "sc": 0.995,
+   "x0": 0.213,
+   "y0": 0.6208,
+   "x1": 0.3185,
+   "y1": 0.6365,
+   "con": 83.0
+  },
+  {
+   "t": 45.86,
+   "txt": "anuncios que no",
+   "sc": 0.974,
+   "x0": 0.5,
+   "y0": 0.6208,
+   "x1": 0.6833,
+   "y1": 0.6365,
+   "con": 99.0
+  },
+  {
+   "t": 45.86,
+   "txt": "buenos",
+   "sc": 0.995,
+   "x0": 0.213,
+   "y0": 0.6344,
+   "x1": 0.3037,
+   "y1": 0.6531,
+   "con": 79.9
+  },
+  {
+   "t": 45.86,
+   "txt": "convierten",
+   "sc": 0.994,
+   "x0": 0.4981,
+   "y0": 0.6344,
+   "x1": 0.6222,
+   "y1": 0.6521,
+   "con": 99.2
+  },
+  {
+   "t": 47.8,
+   "txt": "directamente",
+   "sc": 0.996,
+   "x0": 0.3333,
+   "y0": 0.5146,
+   "x1": 0.6685,
+   "y1": 0.5448,
+   "con": 216.0
+  },
+  {
+   "t": 47.8,
+   "txt": "10",
+   "sc": 0.999,
+   "x0": 0.2167,
+   "y0": 0.574,
+   "x1": 0.3204,
+   "y1": 0.6167,
+   "con": 135.0
+  },
+  {
+   "t": 47.8,
+   "txt": "50",
+   "sc": 1.0,
+   "x0": 0.4981,
+   "y0": 0.5729,
+   "x1": 0.6074,
+   "y1": 0.6177,
+   "con": 96.0
+  },
+  {
+   "t": 47.8,
+   "txt": "anuncios",
+   "sc": 0.994,
+   "x0": 0.213,
+   "y0": 0.6208,
+   "x1": 0.3185,
+   "y1": 0.6365,
+   "con": 83.6
+  },
+  {
+   "t": 47.8,
+   "txt": "anuncios que no",
+   "sc": 0.998,
+   "x0": 0.4981,
+   "y0": 0.6208,
+   "x1": 0.6833,
+   "y1": 0.6365,
+   "con": 100.0
+  },
+  {
+   "t": 47.8,
+   "txt": "buenos",
+   "sc": 0.995,
+   "x0": 0.213,
+   "y0": 0.6344,
+   "x1": 0.3037,
+   "y1": 0.6531,
+   "con": 81.8
+  },
+  {
+   "t": 47.8,
+   "txt": "convierten",
+   "sc": 0.995,
+   "x0": 0.4981,
+   "y0": 0.6344,
+   "x1": 0.6222,
+   "y1": 0.6521,
+   "con": 99.2
+  },
+  {
+   "t": 47.87,
+   "txt": "10",
+   "sc": 0.999,
+   "x0": 0.2167,
+   "y0": 0.574,
+   "x1": 0.3204,
+   "y1": 0.6167,
+   "con": 135.0
+  },
+  {
+   "t": 47.87,
+   "txt": "50",
+   "sc": 1.0,
+   "x0": 0.4981,
+   "y0": 0.5729,
+   "x1": 0.6074,
+   "y1": 0.6177,
+   "con": 96.0
+  },
+  {
+   "t": 47.87,
+   "txt": "anuncios",
+   "sc": 0.995,
+   "x0": 0.2148,
+   "y0": 0.6208,
+   "x1": 0.3185,
+   "y1": 0.6365,
+   "con": 84.0
+  },
+  {
+   "t": 47.87,
+   "txt": "anuncios que no",
+   "sc": 0.972,
+   "x0": 0.5,
+   "y0": 0.6208,
+   "x1": 0.6833,
+   "y1": 0.6365,
+   "con": 100.0
+  },
+  {
+   "t": 47.87,
+   "txt": "buenos",
+   "sc": 0.996,
+   "x0": 0.213,
+   "y0": 0.6344,
+   "x1": 0.3037,
+   "y1": 0.6531,
+   "con": 81.8
+  },
+  {
+   "t": 47.87,
+   "txt": "convierten",
+   "sc": 0.995,
+   "x0": 0.4981,
+   "y0": 0.6344,
+   "x1": 0.6222,
+   "y1": 0.6521,
+   "con": 99.2
+  },
+  {
+   "t": 53.07,
+   "txt": "solamente",
+   "sc": 0.995,
+   "x0": 0.3704,
+   "y0": 0.5156,
+   "x1": 0.6296,
+   "y1": 0.5437,
+   "con": 223.0
+  },
+  {
+   "t": 53.46,
+   "txt": "tu",
+   "sc": 0.992,
+   "x0": 0.4685,
+   "y0": 0.5156,
+   "x1": 0.5333,
+   "y1": 0.5437,
+   "con": 223.0
+  },
+  {
+   "t": 54.47,
+   "txt": "sino",
+   "sc": 0.99,
+   "x0": 0.4426,
+   "y0": 0.5125,
+   "x1": 0.5611,
+   "y1": 0.5458,
+   "con": 219.0
+  },
+  {
+   "t": 55.41,
+   "txt": "estrategia",
+   "sc": 0.995,
+   "x0": 0.3722,
+   "y0": 0.5135,
+   "x1": 0.6259,
+   "y1": 0.5479,
+   "con": 219.0
+  },
+  {
+   "t": 55.43,
+   "txt": "estrategia",
+   "sc": 0.995,
+   "x0": 0.3704,
+   "y0": 0.5125,
+   "x1": 0.6278,
+   "y1": 0.549,
+   "con": 218.0
+  },
+  {
+   "t": 55.62,
+   "txt": "creativa",
+   "sc": 0.985,
+   "x0": 0.3981,
+   "y0": 0.5146,
+   "x1": 0.6,
+   "y1": 0.5437,
+   "con": 218.0
+  },
+  {
+   "t": 56.4,
+   "txt": "tus",
+   "sc": 0.991,
+   "x0": 0.4574,
+   "y0": 0.5156,
+   "x1": 0.5463,
+   "y1": 0.5437,
+   "con": 218.0
+  },
+  {
+   "t": 56.52,
+   "txt": "tus",
+   "sc": 0.99,
+   "x0": 0.4537,
+   "y0": 0.5146,
+   "x1": 0.5463,
+   "y1": 0.5448,
+   "con": 215.0
+  },
+  {
+   "t": 58.63,
+   "txt": "ADS + ESTRATEGIA CREATIVA",
+   "sc": 0.957,
+   "x0": 0.237,
+   "y0": 0.575,
+   "x1": 0.5407,
+   "y1": 0.5875,
+   "con": 88.0
+  },
+  {
+   "t": 58.63,
+   "txt": "Entraalawebycompletael",
+   "sc": 0.993,
+   "x0": 0.2352,
+   "y0": 0.5938,
+   "x1": 0.6315,
+   "y1": 0.6156,
+   "con": 136.0
+  },
+  {
+   "t": 58.63,
+   "txt": "formulario",
+   "sc": 0.996,
+   "x0": 0.237,
+   "y0": 0.6135,
+   "x1": 0.3852,
+   "y1": 0.6333,
+   "con": 143.0
+  },
+  {
+   "t": 58.63,
+   "txt": "techof.com.ar→",
+   "sc": 0.963,
+   "x0": 0.263,
+   "y0": 0.6458,
+   "x1": 0.4815,
+   "y1": 0.6646,
+   "con": 152.0
+  }
+ ],
+ "textos_dirigidos": [
+  {
+   "texto": "No puedo creer los SRESULTADOS de esta marca",
+   "t": 1.63,
+   "caja": [
+    0.207,
+    0.542,
+    0.806,
+    0.66
+   ],
+   "h": 0.0375,
+   "contraste": 242.0
+  },
+  {
+   "texto": "pasado",
+   "t": 2.5,
+   "caja": [
+    0.406,
+    0.518,
+    0.594,
+    0.546
+   ],
+   "h": 0.0281,
+   "contraste": 233.0
+  },
+  {
+   "texto": "EVIDENCIA·META ADS",
+   "t": 2.5,
+   "caja": [
+    0.315,
+    0.57,
+    0.517,
+    0.582
+   ],
+   "h": 0.0125,
+   "contraste": 77.0
+  },
+  {
+   "texto": "Julio 2026",
+   "t": 2.5,
+   "caja": [
+    0.615,
+    0.57,
+    0.687,
+    0.583
+   ],
+   "h": 0.0135,
+   "contraste": 54.4
+  },
+  {
+   "texto": "1jul2026-31jul2026",
+   "t": 2.5,
+   "caja": [
+    0.543,
+    0.595,
+    0.657,
+    0.604
+   ],
+   "h": 0.0094,
+   "contraste": 69.3
+  },
+  {
+   "texto": "ROASde",
+   "t": 2.5,
+   "caja": [
+    0.443,
+    0.635,
+    0.493,
+    0.646
+   ],
+   "h": 0.0104,
+   "contraste": 104.0
+  },
+  {
+   "texto": "Valor de $15.058.999.81",
+   "t": 2.5,
+   "caja": [
+    0.557,
+    0.635,
+    0.659,
+    0.667
+   ],
+   "h": 0.0115,
+   "contraste": 99.0
+  },
+  {
+   "texto": "Fetul",
+   "t": 2.5,
+   "caja": [
+    0.411,
+    0.792,
+    0.43,
+    0.798
+   ],
+   "h": 0.0062,
+   "contraste": 75.0
+  },
+  {
+   "texto": "facturo",
+   "t": 2.55,
+   "caja": [
+    0.406,
+    0.516,
+    0.591,
+    0.544
+   ],
+   "h": 0.0281,
+   "contraste": 234.0
+  },
+  {
+   "texto": "EVIDENCIA-META ADS",
+   "t": 2.55,
+   "caja": [
+    0.313,
+    0.57,
+    0.517,
+    0.582
+   ],
+   "h": 0.0125,
+   "contraste": 77.1
+  },
+  {
+   "texto": "Julio 2026",
+   "t": 2.55,
+   "caja": [
+    0.615,
+    0.57,
+    0.687,
+    0.583
+   ],
+   "h": 0.0135,
+   "contraste": 55.0
+  },
+  {
+   "texto": "ROASde",
+   "t": 2.55,
+   "caja": [
+    0.443,
+    0.635,
+    0.493,
+    0.646
+   ],
+   "h": 0.0104,
+   "contraste": 104.0
+  },
+  {
+   "texto": "Valor de $15.058.999.81",
+   "t": 2.55,
+   "caja": [
+    0.557,
+    0.635,
+    0.659,
+    0.667
+   ],
+   "h": 0.0115,
+   "contraste": 99.1
+  },
+  {
+   "texto": "Fetul",
+   "t": 2.55,
+   "caja": [
+    0.411,
+    0.792,
+    0.43,
+    0.798
+   ],
+   "h": 0.0062,
+   "contraste": 75.0
+  },
+  {
+   "texto": "facturo",
+   "t": 2.78,
+   "caja": [
+    0.404,
+    0.513,
+    0.591,
+    0.546
+   ],
+   "h": 0.0323,
+   "contraste": 233.0
+  },
+  {
+   "texto": "EVIDENCIA-META ADS",
+   "t": 2.78,
+   "caja": [
+    0.313,
+    0.57,
+    0.517,
+    0.582
+   ],
+   "h": 0.0125,
+   "contraste": 77.0
+  },
+  {
+   "texto": "Julio 2026",
+   "t": 2.78,
+   "caja": [
+    0.615,
+    0.57,
+    0.687,
+    0.583
+   ],
+   "h": 0.0135,
+   "contraste": 55.0
+  },
+  {
+   "texto": "1jul2026-31jul2026",
+   "t": 2.78,
+   "caja": [
+    0.543,
+    0.595,
+    0.657,
+    0.604
+   ],
+   "h": 0.0094,
+   "contraste": 69.0
+  },
+  {
+   "texto": "ROASde",
+   "t": 2.78,
+   "caja": [
+    0.443,
+    0.635,
+    0.493,
+    0.646
+   ],
+   "h": 0.0104,
+   "contraste": 104.0
+  },
+  {
+   "texto": "facturo",
+   "t": 2.79,
+   "caja": [
+    0.404,
+    0.513,
+    0.591,
+    0.545
+   ],
+   "h": 0.0313,
+   "contraste": 234.0
+  },
+  {
+   "texto": "EVIDENCIA-META ADS",
+   "t": 2.79,
+   "caja": [
+    0.313,
+    0.57,
+    0.517,
+    0.582
+   ],
+   "h": 0.0125,
+   "contraste": 77.0
+  },
+  {
+   "texto": "Julio 2026",
+   "t": 2.79,
+   "caja": [
+    0.615,
+    0.57,
+    0.687,
+    0.583
+   ],
+   "h": 0.0135,
+   "contraste": 55.0
+  },
+  {
+   "texto": "1jul2026-31jul2026",
+   "t": 2.79,
+   "caja": [
+    0.543,
+    0.595,
+    0.657,
+    0.604
+   ],
+   "h": 0.0094,
+   "contraste": 69.0
+  },
+  {
+   "texto": "ROASde",
+   "t": 2.79,
+   "caja": [
+    0.443,
+    0.635,
+    0.493,
+    0.646
+   ],
+   "h": 0.0104,
+   "contraste": 104.0
+  },
+  {
+   "texto": "Valor de $15.058.999.81",
+   "t": 2.79,
+   "caja": [
+    0.557,
+    0.635,
+    0.659,
+    0.667
+   ],
+   "h": 0.0115,
+   "contraste": 99.1
+  },
+  {
+   "texto": "EVIDENCIA-META ADS",
+   "t": 3.76,
+   "caja": [
+    0.313,
+    0.57,
+    0.517,
+    0.582
+   ],
+   "h": 0.0125,
+   "contraste": 77.0
+  },
+  {
+   "texto": "Jullo 2026",
+   "t": 3.76,
+   "caja": [
+    0.615,
+    0.57,
+    0.687,
+    0.583
+   ],
+   "h": 0.0135,
+   "contraste": 55.4
+  },
+  {
+   "texto": "ROASde",
+   "t": 3.76,
+   "caja": [
+    0.443,
+    0.635,
+    0.493,
+    0.646
+   ],
+   "h": 0.0104,
+   "contraste": 104.0
+  },
+  {
+   "texto": "Valor de",
+   "t": 3.76,
+   "caja": [
+    0.557,
+    0.635,
+    0.602,
+    0.646
+   ],
+   "h": 0.0104,
+   "contraste": 100.0
+  },
+  {
+   "texto": "EVIDENCIA-META ADS",
+   "t": 3.88,
+   "caja": [
+    0.313,
+    0.57,
+    0.517,
+    0.582
+   ],
+   "h": 0.0125,
+   "contraste": 77.0
+  },
+  {
+   "texto": "Jullo 2026",
+   "t": 3.88,
+   "caja": [
+    0.615,
+    0.57,
+    0.687,
+    0.583
+   ],
+   "h": 0.0135,
+   "contraste": 55.4
+  },
+  {
+   "texto": "ROASde",
+   "t": 3.88,
+   "caja": [
+    0.443,
+    0.635,
+    0.493,
+    0.646
+   ],
+   "h": 0.0104,
+   "contraste": 104.0
+  },
+  {
+   "texto": "Valor de",
+   "t": 3.88,
+   "caja": [
+    0.557,
+    0.635,
+    0.602,
+    0.646
+   ],
+   "h": 0.0104,
+   "contraste": 100.0
+  },
+  {
+   "texto": "EVIDENCIA-META ADS",
+   "t": 4.15,
+   "caja": [
+    0.313,
+    0.57,
+    0.517,
+    0.582
+   ],
+   "h": 0.0125,
+   "contraste": 79.0
+  },
+  {
+   "texto": "Jullo 2026",
+   "t": 4.15,
+   "caja": [
+    0.615,
+    0.57,
+    0.687,
+    0.583
+   ],
+   "h": 0.0135,
+   "contraste": 54.8
+  },
+  {
+   "texto": "ROAS de",
+   "t": 4.15,
+   "caja": [
+    0.443,
+    0.635,
+    0.493,
+    0.646
+   ],
+   "h": 0.0104,
+   "contraste": 104.0
+  },
+  {
+   "texto": "Valor de",
+   "t": 4.15,
+   "caja": [
+    0.557,
+    0.635,
+    0.602,
+    0.646
+   ],
+   "h": 0.0104,
+   "contraste": 101.0
+  },
+  {
+   "texto": "invirtiendo",
+   "t": 4.7,
+   "caja": [
+    0.365,
+    0.513,
+    0.635,
+    0.544
+   ],
+   "h": 0.0302,
+   "contraste": 223.0
+  },
+  {
+   "texto": "EVIDENCIA-META ADS",
+   "t": 4.7,
+   "caja": [
+    0.313,
+    0.57,
+    0.517,
+    0.582
+   ],
+   "h": 0.0125,
+   "contraste": 79.0
+  },
+  {
+   "texto": "Julio 2026",
+   "t": 4.7,
+   "caja": [
+    0.615,
+    0.57,
+    0.687,
+    0.583
+   ],
+   "h": 0.0135,
+   "contraste": 56.0
+  },
+  {
+   "texto": "1jul2026-31ju12026",
+   "t": 4.7,
+   "caja": [
+    0.541,
+    0.595,
+    0.657,
+    0.604
+   ],
+   "h": 0.0094,
+   "contraste": 69.0
+  },
+  {
+   "texto": "ROAS de",
+   "t": 4.7,
+   "caja": [
+    0.443,
+    0.635,
+    0.493,
+    0.646
+   ],
+   "h": 0.0104,
+   "contraste": 104.1
+  },
+  {
+   "texto": "invirtiendo",
+   "t": 4.71,
+   "caja": [
+    0.365,
+    0.513,
+    0.635,
+    0.544
+   ],
+   "h": 0.0302,
+   "contraste": 223.0
+  },
+  {
+   "texto": "EVIDENCIA-META ADS",
+   "t": 4.71,
+   "caja": [
+    0.313,
+    0.57,
+    0.517,
+    0.582
+   ],
+   "h": 0.0125,
+   "contraste": 79.0
+  },
+  {
+   "texto": "Julio 2026",
+   "t": 4.71,
+   "caja": [
+    0.615,
+    0.57,
+    0.687,
+    0.583
+   ],
+   "h": 0.0135,
+   "contraste": 56.0
+  },
+  {
+   "texto": "1jul2026-31ju12026",
+   "t": 4.71,
+   "caja": [
+    0.541,
+    0.595,
+    0.657,
+    0.604
+   ],
+   "h": 0.0094,
+   "contraste": 69.0
+  },
+  {
+   "texto": "ROAS de",
+   "t": 4.71,
+   "caja": [
+    0.443,
+    0.635,
+    0.493,
+    0.646
+   ],
+   "h": 0.0104,
+   "contraste": 104.1
+  },
+  {
+   "texto": "solamente",
+   "t": 5.46,
+   "caja": [
+    0.37,
+    0.517,
+    0.626,
+    0.543
+   ],
+   "h": 0.026,
+   "contraste": 221.0
+  },
+  {
+   "texto": "EVIDENCIA- META ADS",
+   "t": 5.46,
+   "caja": [
+    0.313,
+    0.57,
+    0.517,
+    0.582
+   ],
+   "h": 0.0125,
+   "contraste": 80.0
+  },
+  {
+   "texto": "Julio 2026",
+   "t": 5.46,
+   "caja": [
+    0.615,
+    0.57,
+    0.687,
+    0.583
+   ],
+   "h": 0.0135,
+   "contraste": 54.4
+  },
+  {
+   "texto": "1jul 2026 -31jul2026",
+   "t": 5.46,
+   "caja": [
+    0.543,
+    0.595,
+    0.657,
+    0.604
+   ],
+   "h": 0.0094,
+   "contraste": 70.6
+  },
+  {
+   "texto": "ROASde",
+   "t": 5.46,
+   "caja": [
+    0.443,
+    0.635,
+    0.493,
+    0.646
+   ],
+   "h": 0.0104,
+   "contraste": 105.1
+  },
+  {
+   "texto": "solamente",
+   "t": 5.53,
+   "caja": [
+    0.37,
+    0.517,
+    0.626,
+    0.543
+   ],
+   "h": 0.026,
+   "contraste": 221.0
+  },
+  {
+   "texto": "EVIDENCIA- META ADS",
+   "t": 5.53,
+   "caja": [
+    0.313,
+    0.57,
+    0.517,
+    0.582
+   ],
+   "h": 0.0125,
+   "contraste": 80.0
+  },
+  {
+   "texto": "Julio 2026",
+   "t": 5.53,
+   "caja": [
+    0.615,
+    0.57,
+    0.687,
+    0.583
+   ],
+   "h": 0.0135,
+   "contraste": 54.4
+  },
+  {
+   "texto": "1jul2026-31jul2026",
+   "t": 5.53,
+   "caja": [
+    0.543,
+    0.595,
+    0.657,
+    0.604
+   ],
+   "h": 0.0094,
+   "contraste": 70.6
+  },
+  {
+   "texto": "ROASde",
+   "t": 5.53,
+   "caja": [
+    0.443,
+    0.635,
+    0.493,
+    0.646
+   ],
+   "h": 0.0104,
+   "contraste": 105.1
+  },
+  {
+   "texto": "EVIDENCIA- META ADS",
+   "t": 5.68,
+   "caja": [
+    0.313,
+    0.57,
+    0.517,
+    0.582
+   ],
+   "h": 0.0125,
+   "contraste": 80.0
+  },
+  {
+   "texto": "Julio 2026",
+   "t": 5.68,
+   "caja": [
+    0.615,
+    0.57,
+    0.687,
+    0.583
+   ],
+   "h": 0.0135,
+   "contraste": 54.4
+  },
+  {
+   "texto": "jul2026 -31jul2026",
+   "t": 5.68,
+   "caja": [
+    0.548,
+    0.595,
+    0.657,
+    0.604
+   ],
+   "h": 0.0094,
+   "contraste": 71.0
+  },
+  {
+   "texto": "ROASde",
+   "t": 5.68,
+   "caja": [
+    0.443,
+    0.635,
+    0.493,
+    0.646
+   ],
+   "h": 0.0104,
+   "contraste": 105.1
+  },
+  {
+   "texto": "1.945 Total",
+   "t": 5.68,
+   "caja": [
+    0.4,
+    0.781,
+    0.435,
+    0.8
+   ],
+   "h": 0.0105,
+   "contraste": 99.2
+  },
+  {
+   "texto": "EVIDENCIA- META ADS",
+   "t": 5.98,
+   "caja": [
+    0.313,
+    0.57,
+    0.517,
+    0.582
+   ],
+   "h": 0.0125,
+   "contraste": 80.0
+  },
+  {
+   "texto": "Julio 2026",
+   "t": 5.98,
+   "caja": [
+    0.615,
+    0.57,
+    0.687,
+    0.583
+   ],
+   "h": 0.0135,
+   "contraste": 55.0
+  },
+  {
+   "texto": "ROASde",
+   "t": 5.98,
+   "caja": [
+    0.443,
+    0.635,
+    0.493,
+    0.646
+   ],
+   "h": 0.0104,
+   "contraste": 105.1
+  },
+  {
+   "texto": "1.945 Total",
+   "t": 5.98,
+   "caja": [
+    0.4,
+    0.781,
+    0.435,
+    0.8
+   ],
+   "h": 0.0105,
+   "contraste": 99.2
+  },
+  {
+   "texto": "EVIDENCIA-META ADS",
+   "t": 6.26,
+   "caja": [
+    0.313,
+    0.57,
+    0.518,
+    0.582
+   ],
+   "h": 0.0125,
+   "contraste": 80.0
+  },
+  {
+   "texto": "Julio 2026",
+   "t": 6.26,
+   "caja": [
+    0.615,
+    0.57,
+    0.687,
+    0.583
+   ],
+   "h": 0.0135,
+   "contraste": 55.0
+  },
+  {
+   "texto": "jul2026-31jul2026",
+   "t": 6.26,
+   "caja": [
+    0.548,
+    0.595,
+    0.657,
+    0.604
+   ],
+   "h": 0.0094,
+   "contraste": 71.0
+  },
+  {
+   "texto": "ROASde",
+   "t": 6.26,
+   "caja": [
+    0.443,
+    0.635,
+    0.493,
+    0.646
+   ],
+   "h": 0.0104,
+   "contraste": 105.1
+  },
+  {
+   "texto": "1.945 Total",
+   "t": 6.26,
+   "caja": [
+    0.4,
+    0.781,
+    0.435,
+    0.8
+   ],
+   "h": 0.0105,
+   "contraste": 99.2
+  },
+  {
+   "texto": "EVIDENCIA-META ADS",
+   "t": 6.47,
+   "caja": [
+    0.313,
+    0.57,
+    0.518,
+    0.582
+   ],
+   "h": 0.0125,
+   "contraste": 80.0
+  },
+  {
+   "texto": "Julio 2026",
+   "t": 6.47,
+   "caja": [
+    0.615,
+    0.57,
+    0.687,
+    0.583
+   ],
+   "h": 0.0135,
+   "contraste": 54.4
+  },
+  {
+   "texto": "ROASde",
+   "t": 6.47,
+   "caja": [
+    0.443,
+    0.635,
+    0.493,
+    0.646
+   ],
+   "h": 0.0104,
+   "contraste": 105.1
+  },
+  {
+   "texto": "1.945 Total",
+   "t": 6.47,
+   "caja": [
+    0.4,
+    0.781,
+    0.435,
+    0.8
+   ],
+   "h": 0.0105,
+   "contraste": 99.2
+  },
+  {
+   "texto": "EVIDENCIA-META ADS",
+   "t": 7.33,
+   "caja": [
+    0.313,
+    0.57,
+    0.518,
+    0.582
+   ],
+   "h": 0.0125,
+   "contraste": 80.0
+  },
+  {
+   "texto": "Julio 2026",
+   "t": 7.33,
+   "caja": [
+    0.615,
+    0.57,
+    0.687,
+    0.583
+   ],
+   "h": 0.0135,
+   "contraste": 55.0
+  },
+  {
+   "texto": "ROASde",
+   "t": 7.33,
+   "caja": [
+    0.443,
+    0.635,
+    0.493,
+    0.646
+   ],
+   "h": 0.0104,
+   "contraste": 105.1
+  },
+  {
+   "texto": "1.945 Total",
+   "t": 7.33,
+   "caja": [
+    0.4,
+    0.781,
+    0.435,
+    0.8
+   ],
+   "h": 0.0105,
+   "contraste": 99.2
+  },
+  {
+   "texto": "estructura",
+   "t": 10.23,
+   "caja": [
+    0.372,
+    0.517,
+    0.628,
+    0.543
+   ],
+   "h": 0.026,
+   "contraste": 224.0
+  },
+  {
+   "texto": "simple",
+   "t": 10.93,
+   "caja": [
+    0.415,
+    0.512,
+    0.587,
+    0.548
+   ],
+   "h": 0.0354,
+   "contraste": 220.0
+  },
+  {
+   "texto": "prueba",
+   "t": 11.88,
+   "caja": [
+    0.409,
+    0.512,
+    0.594,
+    0.548
+   ],
+   "h": 0.0354,
+   "contraste": 222.0
+  },
+  {
+   "texto": "para",
+   "t": 12.41,
+   "caja": [
+    0.439,
+    0.516,
+    0.565,
+    0.548
+   ],
+   "h": 0.0323,
+   "contraste": 216.0
+  },
+  {
+   "texto": "SPOILER",
+   "t": 14.04,
+   "caja": [
+    0.257,
+    0.569,
+    0.354,
+    0.583
+   ],
+   "h": 0.0146,
+   "contraste": 79.3
+  },
+  {
+   "texto": "SPOILER",
+   "t": 15.54,
+   "caja": [
+    0.257,
+    0.569,
+    0.354,
+    0.583
+   ],
+   "h": 0.0146,
+   "contraste": 80.0
+  },
+  {
+   "texto": "LA ESTRUCTURA COMPLETA",
+   "t": 17.9,
+   "caja": [
+    0.257,
+    0.575,
+    0.589,
+    0.589
+   ],
+   "h": 0.0135,
+   "contraste": 88.0
+  },
+  {
+   "texto": "BROAD ~10 anuncios",
+   "t": 17.9,
+   "caja": [
+    0.278,
+    0.683,
+    0.407,
+    0.721
+   ],
+   "h": 0.0187,
+   "contraste": 201.1
+  },
+  {
+   "texto": "RMKT ~10 anuncios",
+   "t": 17.9,
+   "caja": [
+    0.526,
+    0.683,
+    0.656,
+    0.721
+   ],
+   "h": 0.0192,
+   "contraste": 196.0
+  },
+  {
+   "texto": "broad",
+   "t": 22.2,
+   "caja": [
+    0.426,
+    0.515,
+    0.576,
+    0.544
+   ],
+   "h": 0.0291,
+   "contraste": 226.0
+  },
+  {
+   "texto": "LA ESTRUCTURA COMPLETA",
+   "t": 22.2,
+   "caja": [
+    0.259,
+    0.575,
+    0.589,
+    0.589
+   ],
+   "h": 0.0135,
+   "contraste": 90.7
+  },
+  {
+   "texto": "BROAD ~10 anuncios",
+   "t": 22.2,
+   "caja": [
+    0.278,
+    0.683,
+    0.407,
+    0.721
+   ],
+   "h": 0.0187,
+   "contraste": 204.1
+  },
+  {
+   "texto": "RMKT ~10 anuncios",
+   "t": 22.2,
+   "caja": [
+    0.526,
+    0.683,
+    0.656,
+    0.721
+   ],
+   "h": 0.0192,
+   "contraste": 197.8
+  },
+  {
+   "texto": "aproximadamente",
+   "t": 25.7,
+   "caja": [
+    0.276,
+    0.512,
+    0.724,
+    0.547
+   ],
+   "h": 0.0344,
+   "contraste": 223.0
+  },
+  {
+   "texto": "aproximadamente",
+   "t": 25.8,
+   "caja": [
+    0.278,
+    0.516,
+    0.724,
+    0.545
+   ],
+   "h": 0.0292,
+   "contraste": 222.0
+  },
+  {
+   "texto": "Cual es la CLAVE",
+   "t": 27.95,
+   "caja": [
+    0.144,
+    0.506,
+    0.806,
+    0.551
+   ],
+   "h": 0.0448,
+   "contraste": 217.0
+  },
+  {
+   "texto": "Oferta muy competitiva",
+   "t": 30.67,
+   "caja": [
+    0.307,
+    0.574,
+    0.743,
+    0.603
+   ],
+   "h": 0.0291,
+   "contraste": 190.0
+  },
+  {
+   "texto": "MUYbuencontenido",
+   "t": 37.13,
+   "caja": [
+    0.274,
+    0.575,
+    0.781,
+    0.603
+   ],
+   "h": 0.0281,
+   "contraste": 184.0
+  },
+  {
+   "texto": "contenido",
+   "t": 38.42,
+   "caja": [
+    0.372,
+    0.513,
+    0.628,
+    0.544
+   ],
+   "h": 0.0302,
+   "contraste": 224.0
+  },
+  {
+   "texto": "diferencial",
+   "t": 39.78,
+   "caja": [
+    0.368,
+    0.513,
+    0.635,
+    0.545
+   ],
+   "h": 0.0313,
+   "contraste": 222.0
+  },
+  {
+   "texto": "comprarle",
+   "t": 42.43,
+   "caja": [
+    0.372,
+    0.515,
+    0.628,
+    0.547
+   ],
+   "h": 0.0323,
+   "contraste": 117.0
+  },
+  {
+   "texto": "anuncios buenos",
+   "t": 45.86,
+   "caja": [
+    0.213,
+    0.621,
+    0.319,
+    0.653
+   ],
+   "h": 0.0172,
+   "contraste": 83.0
+  },
+  {
+   "texto": "directamente",
+   "t": 47.8,
+   "caja": [
+    0.333,
+    0.515,
+    0.668,
+    0.545
+   ],
+   "h": 0.0302,
+   "contraste": 216.0
+  },
+  {
+   "texto": "anuncios buenos",
+   "t": 47.8,
+   "caja": [
+    0.213,
+    0.621,
+    0.319,
+    0.653
+   ],
+   "h": 0.0172,
+   "contraste": 83.6
+  },
+  {
+   "texto": "anuncios buenos",
+   "t": 47.87,
+   "caja": [
+    0.213,
+    0.621,
+    0.319,
+    0.653
+   ],
+   "h": 0.0172,
+   "contraste": 84.0
+  },
+  {
+   "texto": "solamente",
+   "t": 53.07,
+   "caja": [
+    0.37,
+    0.516,
+    0.63,
+    0.544
+   ],
+   "h": 0.0281,
+   "contraste": 223.0
+  },
+  {
+   "texto": "sino",
+   "t": 54.47,
+   "caja": [
+    0.443,
+    0.512,
+    0.561,
+    0.546
+   ],
+   "h": 0.0333,
+   "contraste": 219.0
+  },
+  {
+   "texto": "estrategia",
+   "t": 55.41,
+   "caja": [
+    0.372,
+    0.513,
+    0.626,
+    0.548
+   ],
+   "h": 0.0344,
+   "contraste": 219.0
+  },
+  {
+   "texto": "estrategia",
+   "t": 55.43,
+   "caja": [
+    0.37,
+    0.512,
+    0.628,
+    0.549
+   ],
+   "h": 0.0365,
+   "contraste": 218.0
+  },
+  {
+   "texto": "creativa",
+   "t": 55.62,
+   "caja": [
+    0.398,
+    0.515,
+    0.6,
+    0.544
+   ],
+   "h": 0.0291,
+   "contraste": 218.0
+  },
+  {
+   "texto": "ADS + ESTRATEGIA CREATIVA",
+   "t": 58.63,
+   "caja": [
+    0.237,
+    0.575,
+    0.541,
+    0.588
+   ],
+   "h": 0.0125,
+   "contraste": 88.0
+  }
+ ],
+ "_ocr_cuadros_elementos": 59,
+ "_ocr_cuadros_dirigidos": 22,
+ "_ocr_errores": [],
+ "_candidatos_escalon": 20,
+ "_tiempos": {
+  "decodificar_s": 0.55,
+  "pasada1_s": 1.54,
+  "leer_cuadros_s": 0.48,
+  "ocr_subtitulo_s": 6.74,
+  "elementos_s": 0.49,
+  "ocr_elementos_s": 6.46,
+  "pasada2_s": 1.96
+ },
+ "_lineas_ocr": [
+  {
+   "t": 0.12,
+   "txt": "No puedo creer",
+   "sc": 0.997,
+   "x0": 0.2056,
+   "y0": 0.5417,
+   "x1": 0.8,
+   "y1": 0.5906,
+   "con": 235.0
+  },
+  {
+   "t": 0.12,
+   "txt": "los",
+   "sc": 0.904,
+   "x0": 0.2167,
+   "y0": 0.5854,
+   "x1": 0.3352,
+   "y1": 0.6229,
+   "con": 224.0
+  },
+  {
+   "t": 0.12,
+   "txt": "SRESULTADOS",
+   "sc": 0.943,
+   "x0": 0.3037,
+   "y0": 0.5896,
+   "x1": 0.8037,
+   "y1": 0.6229,
+   "con": 150.0
+  },
+  {
+   "t": 0.12,
+   "txt": "de esta marca",
+   "sc": 0.945,
+   "x0": 0.2463,
+   "y0": 0.6229,
+   "x1": 0.7556,
+   "y1": 0.6594,
+   "con": 234.0
+  },
+  {
+   "t": 0.6,
+   "txt": "No puedo creer",
+   "sc": 0.996,
+   "x0": 0.2093,
+   "y0": 0.5427,
+   "x1": 0.8,
+   "y1": 0.5906,
+   "con": 230.0
+  },
+  {
+   "t": 0.6,
+   "txt": "loS RESULTADOS",
+   "sc": 0.9,
+   "x0": 0.2111,
+   "y0": 0.5833,
+   "x1": 0.8093,
+   "y1": 0.6292,
+   "con": 218.0
+  },
+  {
+   "t": 0.6,
+   "txt": "deesta marca",
+   "sc": 0.964,
+   "x0": 0.2463,
+   "y0": 0.6229,
+   "x1": 0.7556,
+   "y1": 0.6583,
+   "con": 239.0
+  },
+  {
+   "t": 2.45,
+   "txt": "pasado",
+   "sc": 0.996,
+   "x0": 0.4074,
+   "y0": 0.5177,
+   "x1": 0.5926,
+   "y1": 0.5458,
+   "con": 233.0
+  },
+  {
+   "t": 2.45,
+   "txt": "EVIDENCIA·META ADS",
+   "sc": 0.935,
+   "x0": 0.3148,
+   "y0": 0.5698,
+   "x1": 0.5167,
+   "y1": 0.5823,
+   "con": 77.0
+  },
+  {
+   "t": 2.45,
+   "txt": "Julio 2026",
+   "sc": 0.83,
+   "x0": 0.6148,
+   "y0": 0.5698,
+   "x1": 0.687,
+   "y1": 0.5833,
+   "con": 54.4
+  },
+  {
+   "t": 2.45,
+   "txt": "ROASde",
+   "sc": 0.881,
+   "x0": 0.4426,
+   "y0": 0.6354,
+   "x1": 0.4926,
+   "y1": 0.6458,
+   "con": 104.0
+  },
+  {
+   "t": 2.45,
+   "txt": "Valor de",
+   "sc": 0.844,
+   "x0": 0.5574,
+   "y0": 0.6354,
+   "x1": 0.6019,
+   "y1": 0.6458,
+   "con": 100.0
+  },
+  {
+   "t": 2.45,
+   "txt": "$5.056.999.81",
+   "sc": 0.874,
+   "x0": 0.5722,
+   "y0": 0.6542,
+   "x1": 0.6593,
+   "y1": 0.6667,
+   "con": 79.0
+  },
+  {
+   "t": 2.45,
+   "txt": "52.33",
+   "sc": 0.94,
+   "x0": 0.5093,
+   "y0": 0.676,
+   "x1": 0.5426,
+   "y1": 0.6865,
+   "con": 77.0
+  },
+  {
+   "t": 2.45,
+   "txt": "$126.725.766.85",
+   "sc": 0.917,
+   "x0": 0.5685,
+   "y0": 0.676,
+   "x1": 0.6574,
+   "y1": 0.6865,
+   "con": 77.2
+  },
+  {
+   "t": 2.45,
+   "txt": "$0,00",
+   "sc": 0.968,
+   "x0": 0.6241,
+   "y0": 0.6958,
+   "x1": 0.663,
+   "y1": 0.7073,
+   "con": 77.0
+  },
+  {
+   "t": 2.45,
+   "txt": "0.01",
+   "sc": 0.868,
+   "x0": 0.5185,
+   "y0": 0.7177,
+   "x1": 0.5426,
+   "y1": 0.726,
+   "con": 71.7
+  },
+  {
+   "t": 2.45,
+   "txt": "$209,00",
+   "sc": 0.928,
+   "x0": 0.6093,
+   "y0": 0.7167,
+   "x1": 0.6574,
+   "y1": 0.7271,
+   "con": 74.4
+  },
+  {
+   "t": 2.45,
+   "txt": "0o'os",
+   "sc": 0.687,
+   "x0": 0.6259,
+   "y0": 0.7375,
+   "x1": 0.6593,
+   "y1": 0.7458,
+   "con": 83.7
+  },
+  {
+   "t": 2.45,
+   "txt": "00'0s",
+   "sc": 0.55,
+   "x0": 0.6259,
+   "y0": 0.7573,
+   "x1": 0.6611,
+   "y1": 0.7688,
+   "con": 69.4
+  },
+  {
+   "t": 2.45,
+   "txt": "1.945",
+   "sc": 0.966,
+   "x0": 0.4,
+   "y0": 0.7812,
+   "x1": 0.4352,
+   "y1": 0.7927,
+   "con": 97.0
+  },
+  {
+   "t": 2.45,
+   "txt": "41,93",
+   "sc": 0.957,
+   "x0": 0.513,
+   "y0": 0.7812,
+   "x1": 0.55,
+   "y1": 0.7927,
+   "con": 95.3
+  },
+  {
+   "t": 2.45,
+   "txt": "$142.784.975,66",
+   "sc": 0.987,
+   "x0": 0.5704,
+   "y0": 0.7812,
+   "x1": 0.6611,
+   "y1": 0.7917,
+   "con": 106.0
+  },
+  {
+   "t": 3.02,
+   "txt": "EVIDENCIA-META ADS",
+   "sc": 0.939,
+   "x0": 0.313,
+   "y0": 0.5698,
+   "x1": 0.5167,
+   "y1": 0.5823,
+   "con": 77.0
+  },
+  {
+   "t": 3.02,
+   "txt": "Jullo 2026",
+   "sc": 0.898,
+   "x0": 0.6148,
+   "y0": 0.5698,
+   "x1": 0.687,
+   "y1": 0.5833,
+   "con": 55.4
+  },
+  {
+   "t": 3.02,
+   "txt": "ROASde",
+   "sc": 0.953,
+   "x0": 0.4426,
+   "y0": 0.6354,
+   "x1": 0.4926,
+   "y1": 0.6458,
+   "con": 104.0
+  },
+  {
+   "t": 3.02,
+   "txt": "Valor de",
+   "sc": 0.864,
+   "x0": 0.5574,
+   "y0": 0.6354,
+   "x1": 0.6019,
+   "y1": 0.6458,
+   "con": 100.0
+  },
+  {
+   "t": 3.02,
+   "txt": "16.84",
+   "sc": 0.939,
+   "x0": 0.513,
+   "y0": 0.6573,
+   "x1": 0.5426,
+   "y1": 0.6667,
+   "con": 83.1
+  },
+  {
+   "t": 3.02,
+   "txt": "$16,058.999.81",
+   "sc": 0.933,
+   "x0": 0.5741,
+   "y0": 0.6562,
+   "x1": 0.6593,
+   "y1": 0.6667,
+   "con": 83.0
+  },
+  {
+   "t": 3.02,
+   "txt": "52.33",
+   "sc": 0.974,
+   "x0": 0.5093,
+   "y0": 0.676,
+   "x1": 0.5426,
+   "y1": 0.6865,
+   "con": 78.0
+  },
+  {
+   "t": 3.02,
+   "txt": "$126.725.766.85",
+   "sc": 0.944,
+   "x0": 0.5685,
+   "y0": 0.676,
+   "x1": 0.6574,
+   "y1": 0.6865,
+   "con": 78.0
+  },
+  {
+   "t": 3.02,
+   "txt": "$0,00",
+   "sc": 0.961,
+   "x0": 0.6241,
+   "y0": 0.6958,
+   "x1": 0.663,
+   "y1": 0.7073,
+   "con": 79.0
+  },
+  {
+   "t": 3.02,
+   "txt": "0,.01",
+   "sc": 0.755,
+   "x0": 0.5167,
+   "y0": 0.7167,
+   "x1": 0.5426,
+   "y1": 0.7281,
+   "con": 65.7
+  },
+  {
+   "t": 3.02,
+   "txt": "$209.00",
+   "sc": 0.985,
+   "x0": 0.6093,
+   "y0": 0.7167,
+   "x1": 0.6574,
+   "y1": 0.7281,
+   "con": 74.5
+  },
+  {
+   "t": 3.02,
+   "txt": "$0,00",
+   "sc": 0.98,
+   "x0": 0.6259,
+   "y0": 0.7365,
+   "x1": 0.6611,
+   "y1": 0.7469,
+   "con": 81.0
+  },
+  {
+   "t": 3.02,
+   "txt": "$0,00",
+   "sc": 0.984,
+   "x0": 0.6241,
+   "y0": 0.7573,
+   "x1": 0.663,
+   "y1": 0.7688,
+   "con": 69.0
+  },
+  {
+   "t": 3.02,
+   "txt": "1.945",
+   "sc": 0.971,
+   "x0": 0.4,
+   "y0": 0.7812,
+   "x1": 0.4352,
+   "y1": 0.7927,
+   "con": 95.2
+  },
+  {
+   "t": 3.02,
+   "txt": "41,93",
+   "sc": 0.982,
+   "x0": 0.513,
+   "y0": 0.7812,
+   "x1": 0.55,
+   "y1": 0.7927,
+   "con": 97.3
+  },
+  {
+   "t": 3.02,
+   "txt": "$142.784.975,66",
+   "sc": 0.984,
+   "x0": 0.5704,
+   "y0": 0.7812,
+   "x1": 0.663,
+   "y1": 0.7917,
+   "con": 106.0
+  },
+  {
+   "t": 8.32,
+   "txt": "no",
+   "sc": 0.996,
+   "x0": 0.463,
+   "y0": 0.5188,
+   "x1": 0.5389,
+   "y1": 0.5437,
+   "con": 225.0
+  },
+  {
+   "t": 9.05,
+   "txt": "pero",
+   "sc": 0.996,
+   "x0": 0.4352,
+   "y0": 0.5167,
+   "x1": 0.5648,
+   "y1": 0.5479,
+   "con": 220.0
+  },
+  {
+   "t": 11.78,
+   "txt": "cual",
+   "sc": 0.986,
+   "x0": 0.4407,
+   "y0": 0.5125,
+   "x1": 0.5611,
+   "y1": 0.5458,
+   "con": 218.0
+  },
+  {
+   "t": 13.08,
+   "txt": "SPOILER",
+   "sc": 0.988,
+   "x0": 0.2574,
+   "y0": 0.5687,
+   "x1": 0.3537,
+   "y1": 0.5833,
+   "con": 79.0
+  },
+  {
+   "t": 13.08,
+   "txt": "Grandesresultadosno",
+   "sc": 0.997,
+   "x0": 0.263,
+   "y0": 0.5875,
+   "x1": 0.6407,
+   "y1": 0.6094,
+   "con": 202.0
+  },
+  {
+   "t": 13.08,
+   "txt": "siemprenecesitan",
+   "sc": 0.995,
+   "x0": 0.263,
+   "y0": 0.6094,
+   "x1": 0.5722,
+   "y1": 0.6323,
+   "con": 176.0
+  },
+  {
+   "t": 13.08,
+   "txt": "estructurascomplejas",
+   "sc": 0.997,
+   "x0": 0.263,
+   "y0": 0.6333,
+   "x1": 0.6315,
+   "y1": 0.6542,
+   "con": 209.0
+  },
+  {
+   "t": 15.09,
+   "txt": "SPOILER",
+   "sc": 0.99,
+   "x0": 0.2574,
+   "y0": 0.5687,
+   "x1": 0.3537,
+   "y1": 0.5833,
+   "con": 80.0
+  },
+  {
+   "t": 15.09,
+   "txt": "Grandesresultadosno",
+   "sc": 0.997,
+   "x0": 0.263,
+   "y0": 0.5875,
+   "x1": 0.6407,
+   "y1": 0.6094,
+   "con": 204.0
+  },
+  {
+   "t": 15.09,
+   "txt": "siemprenecesitan",
+   "sc": 0.99,
+   "x0": 0.263,
+   "y0": 0.6094,
+   "x1": 0.5722,
+   "y1": 0.6333,
+   "con": 177.0
+  },
+  {
+   "t": 15.09,
+   "txt": "estructurascomplejas",
+   "sc": 0.997,
+   "x0": 0.263,
+   "y0": 0.6333,
+   "x1": 0.6315,
+   "y1": 0.6542,
+   "con": 210.0
+  },
+  {
+   "t": 16.82,
+   "txt": "marca",
+   "sc": 0.995,
+   "x0": 0.4204,
+   "y0": 0.5188,
+   "x1": 0.5815,
+   "y1": 0.5437,
+   "con": 224.0
+  },
+  {
+   "t": 19.52,
+   "txt": "esa",
+   "sc": 0.997,
+   "x0": 0.4537,
+   "y0": 0.5188,
+   "x1": 0.5481,
+   "y1": 0.5437,
+   "con": 224.0
+  },
+  {
+   "t": 19.52,
+   "txt": "LAESTRUCTURA COMPLETA",
+   "sc": 0.977,
+   "x0": 0.2593,
+   "y0": 0.575,
+   "x1": 0.5889,
+   "y1": 0.5875,
+   "con": 93.0
+  },
+  {
+   "t": 19.52,
+   "txt": "1campana deventas",
+   "sc": 0.966,
+   "x0": 0.3519,
+   "y0": 0.6062,
+   "x1": 0.65,
+   "y1": 0.6271,
+   "con": 98.0
+  },
+  {
+   "t": 19.52,
+   "txt": "BROAD",
+   "sc": 0.998,
+   "x0": 0.2778,
+   "y0": 0.6833,
+   "x1": 0.3796,
+   "y1": 0.7021,
+   "con": 202.1
+  },
+  {
+   "t": 19.52,
+   "txt": "RMKT",
+   "sc": 0.996,
+   "x0": 0.5259,
+   "y0": 0.6833,
+   "x1": 0.613,
+   "y1": 0.7031,
+   "con": 196.8
+  },
+  {
+   "t": 19.52,
+   "txt": "~10 anuncios",
+   "sc": 0.986,
+   "x0": 0.2778,
+   "y0": 0.7021,
+   "x1": 0.4074,
+   "y1": 0.7208,
+   "con": 64.0
+  },
+  {
+   "t": 19.52,
+   "txt": "~10 anuncios",
+   "sc": 0.974,
+   "x0": 0.5259,
+   "y0": 0.7021,
+   "x1": 0.6556,
+   "y1": 0.7208,
+   "con": 64.0
+  },
+  {
+   "t": 21.13,
+   "txt": "ad",
+   "sc": 0.998,
+   "x0": 0.4611,
+   "y0": 0.5135,
+   "x1": 0.5389,
+   "y1": 0.5437,
+   "con": 228.0
+  },
+  {
+   "t": 21.13,
+   "txt": "LA ESTRUCTURA COMPLETA",
+   "sc": 0.96,
+   "x0": 0.2574,
+   "y0": 0.575,
+   "x1": 0.5889,
+   "y1": 0.5885,
+   "con": 90.0
+  },
+  {
+   "t": 21.13,
+   "txt": "1campanadeventas",
+   "sc": 0.98,
+   "x0": 0.3519,
+   "y0": 0.6083,
+   "x1": 0.6481,
+   "y1": 0.626,
+   "con": 104.1
+  },
+  {
+   "t": 21.13,
+   "txt": "BROAD",
+   "sc": 0.998,
+   "x0": 0.2778,
+   "y0": 0.6833,
+   "x1": 0.3796,
+   "y1": 0.7021,
+   "con": 204.0
+  },
+  {
+   "t": 21.13,
+   "txt": "RMKT",
+   "sc": 0.997,
+   "x0": 0.5259,
+   "y0": 0.6833,
+   "x1": 0.613,
+   "y1": 0.7031,
+   "con": 197.8
+  },
+  {
+   "t": 21.13,
+   "txt": "~10 anuncios",
+   "sc": 0.987,
+   "x0": 0.2778,
+   "y0": 0.7021,
+   "x1": 0.4074,
+   "y1": 0.7208,
+   "con": 65.1
+  },
+  {
+   "t": 21.13,
+   "txt": "~10 anuncios",
+   "sc": 0.984,
+   "x0": 0.5259,
+   "y0": 0.7021,
+   "x1": 0.6556,
+   "y1": 0.7208,
+   "con": 65.0
+  },
+  {
+   "t": 23.65,
+   "txt": "adentro",
+   "sc": 0.994,
+   "x0": 0.4,
+   "y0": 0.5167,
+   "x1": 0.6,
+   "y1": 0.5427,
+   "con": 226.0
+  },
+  {
+   "t": 26.98,
+   "txt": "entonces",
+   "sc": 0.997,
+   "x0": 0.3759,
+   "y0": 0.5135,
+   "x1": 0.6241,
+   "y1": 0.5437,
+   "con": 216.0
+  },
+  {
+   "t": 27.16,
+   "txt": "entonces",
+   "sc": 0.997,
+   "x0": 0.3759,
+   "y0": 0.5146,
+   "x1": 0.6259,
+   "y1": 0.5448,
+   "con": 216.0
+  },
+  {
+   "t": 29.42,
+   "txt": "una",
+   "sc": 0.995,
+   "x0": 0.4519,
+   "y0": 0.5188,
+   "x1": 0.5481,
+   "y1": 0.5437,
+   "con": 215.0
+  },
+  {
+   "t": 33.2,
+   "txt": "Ofertamuycompetitiva",
+   "sc": 0.992,
+   "x0": 0.313,
+   "y0": 0.576,
+   "x1": 0.7426,
+   "y1": 0.601,
+   "con": 202.0
+  },
+  {
+   "t": 33.2,
+   "txt": "Masbaratoquelacompetencia",
+   "sc": 0.991,
+   "x0": 0.2185,
+   "y0": 0.6312,
+   "x1": 0.8093,
+   "y1": 0.6552,
+   "con": 127.0
+  },
+  {
+   "t": 34.65,
+   "txt": "mas",
+   "sc": 0.995,
+   "x0": 0.4463,
+   "y0": 0.5146,
+   "x1": 0.5593,
+   "y1": 0.5448,
+   "con": 220.0
+  },
+  {
+   "t": 37.88,
+   "txt": "contenido",
+   "sc": 0.997,
+   "x0": 0.3741,
+   "y0": 0.5156,
+   "x1": 0.6278,
+   "y1": 0.5437,
+   "con": 218.0
+  },
+  {
+   "t": 39.24,
+   "txt": "mostrar",
+   "sc": 0.998,
+   "x0": 0.4019,
+   "y0": 0.5156,
+   "x1": 0.5981,
+   "y1": 0.5437,
+   "con": 221.0
+  },
+  {
+   "t": 40.42,
+   "txt": "comunicar",
+   "sc": 0.998,
+   "x0": 0.3704,
+   "y0": 0.5177,
+   "x1": 0.6352,
+   "y1": 0.5437,
+   "con": 224.0
+  },
+  {
+   "t": 44.45,
+   "txt": "mejor",
+   "sc": 0.995,
+   "x0": 0.4259,
+   "y0": 0.5146,
+   "x1": 0.5685,
+   "y1": 0.5469,
+   "con": 217.0
+  },
+  {
+   "t": 45.27,
+   "txt": "10",
+   "sc": 0.999,
+   "x0": 0.2167,
+   "y0": 0.574,
+   "x1": 0.3204,
+   "y1": 0.6167,
+   "con": 135.0
+  },
+  {
+   "t": 45.27,
+   "txt": "50",
+   "sc": 1.0,
+   "x0": 0.4981,
+   "y0": 0.5729,
+   "x1": 0.6074,
+   "y1": 0.6177,
+   "con": 97.0
+  },
+  {
+   "t": 45.27,
+   "txt": "anuncios",
+   "sc": 0.994,
+   "x0": 0.213,
+   "y0": 0.6208,
+   "x1": 0.3185,
+   "y1": 0.6365,
+   "con": 83.0
+  },
+  {
+   "t": 45.27,
+   "txt": "anuncios que no",
+   "sc": 0.975,
+   "x0": 0.5,
+   "y0": 0.6208,
+   "x1": 0.6833,
+   "y1": 0.6365,
+   "con": 99.0
+  },
+  {
+   "t": 45.27,
+   "txt": "buenos",
+   "sc": 0.995,
+   "x0": 0.213,
+   "y0": 0.6344,
+   "x1": 0.3037,
+   "y1": 0.6531,
+   "con": 79.0
+  },
+  {
+   "t": 45.27,
+   "txt": "convierten",
+   "sc": 0.993,
+   "x0": 0.4981,
+   "y0": 0.6344,
+   "x1": 0.6222,
+   "y1": 0.6521,
+   "con": 99.2
+  },
+  {
+   "t": 49.48,
+   "txt": "10",
+   "sc": 0.999,
+   "x0": 0.2167,
+   "y0": 0.574,
+   "x1": 0.3204,
+   "y1": 0.6167,
+   "con": 136.0
+  },
+  {
+   "t": 49.48,
+   "txt": "50",
+   "sc": 1.0,
+   "x0": 0.5,
+   "y0": 0.5729,
+   "x1": 0.6074,
+   "y1": 0.6177,
+   "con": 97.0
+  },
+  {
+   "t": 49.48,
+   "txt": "anuncios",
+   "sc": 0.994,
+   "x0": 0.213,
+   "y0": 0.6208,
+   "x1": 0.3185,
+   "y1": 0.6365,
+   "con": 83.0
+  },
+  {
+   "t": 49.48,
+   "txt": "anuncios que no",
+   "sc": 0.975,
+   "x0": 0.5,
+   "y0": 0.6208,
+   "x1": 0.6833,
+   "y1": 0.6365,
+   "con": 100.0
+  },
+  {
+   "t": 49.48,
+   "txt": "buenos",
+   "sc": 0.994,
+   "x0": 0.2111,
+   "y0": 0.6344,
+   "x1": 0.3037,
+   "y1": 0.6531,
+   "con": 79.1
+  },
+  {
+   "t": 49.48,
+   "txt": "convierten",
+   "sc": 0.995,
+   "x0": 0.4981,
+   "y0": 0.6344,
+   "x1": 0.6222,
+   "y1": 0.6521,
+   "con": 100.2
+  },
+  {
+   "t": 51.31,
+   "txt": "10",
+   "sc": 0.999,
+   "x0": 0.2167,
+   "y0": 0.574,
+   "x1": 0.3204,
+   "y1": 0.6167,
+   "con": 136.0
+  },
+  {
+   "t": 51.31,
+   "txt": "50",
+   "sc": 1.0,
+   "x0": 0.5,
+   "y0": 0.574,
+   "x1": 0.6056,
+   "y1": 0.6167,
+   "con": 96.0
+  },
+  {
+   "t": 51.31,
+   "txt": "anuncios",
+   "sc": 0.994,
+   "x0": 0.213,
+   "y0": 0.6208,
+   "x1": 0.3185,
+   "y1": 0.6365,
+   "con": 86.6
+  },
+  {
+   "t": 51.31,
+   "txt": "anuncios que no",
+   "sc": 0.969,
+   "x0": 0.5,
+   "y0": 0.6208,
+   "x1": 0.6833,
+   "y1": 0.6365,
+   "con": 100.6
+  },
+  {
+   "t": 51.31,
+   "txt": "buenos",
+   "sc": 0.996,
+   "x0": 0.213,
+   "y0": 0.6344,
+   "x1": 0.3037,
+   "y1": 0.6531,
+   "con": 82.0
+  },
+  {
+   "t": 51.31,
+   "txt": "convierten",
+   "sc": 0.998,
+   "x0": 0.5019,
+   "y0": 0.6375,
+   "x1": 0.6204,
+   "y1": 0.65,
+   "con": 114.3
+  },
+  {
+   "t": 51.92,
+   "txt": "queres",
+   "sc": 0.995,
+   "x0": 0.413,
+   "y0": 0.5135,
+   "x1": 0.5815,
+   "y1": 0.5479,
+   "con": 225.0
+  },
+  {
+   "t": 57.32,
+   "txt": "ADS +ESTRATEGIA CREATIVA",
+   "sc": 0.962,
+   "x0": 0.237,
+   "y0": 0.574,
+   "x1": 0.5389,
+   "y1": 0.5865,
+   "con": 87.0
+  },
+  {
+   "t": 57.32,
+   "txt": "Entraalawebycompletael",
+   "sc": 0.993,
+   "x0": 0.237,
+   "y0": 0.5938,
+   "x1": 0.6315,
+   "y1": 0.6146,
+   "con": 138.0
+  },
+  {
+   "t": 57.32,
+   "txt": "formulario",
+   "sc": 0.996,
+   "x0": 0.237,
+   "y0": 0.6135,
+   "x1": 0.3852,
+   "y1": 0.6333,
+   "con": 141.0
+  },
+  {
+   "t": 57.32,
+   "txt": "techof.com.ar→",
+   "sc": 0.961,
+   "x0": 0.263,
+   "y0": 0.6458,
+   "x1": 0.4815,
+   "y1": 0.6646,
+   "con": 152.0
+  },
+  {
+   "t": 57.35,
+   "txt": "ADS +ESTRATEGIA CREATIVA",
+   "sc": 0.962,
+   "x0": 0.237,
+   "y0": 0.574,
+   "x1": 0.5389,
+   "y1": 0.5865,
+   "con": 87.0
+  },
+  {
+   "t": 57.35,
+   "txt": "Entraalawebycompletael",
+   "sc": 0.993,
+   "x0": 0.237,
+   "y0": 0.5938,
+   "x1": 0.6315,
+   "y1": 0.6146,
+   "con": 138.0
+  },
+  {
+   "t": 57.35,
+   "txt": "formulario",
+   "sc": 0.996,
+   "x0": 0.237,
+   "y0": 0.6135,
+   "x1": 0.3852,
+   "y1": 0.6333,
+   "con": 141.0
+  },
+  {
+   "t": 57.35,
+   "txt": "techof.com.ar→",
+   "sc": 0.961,
+   "x0": 0.263,
+   "y0": 0.6458,
+   "x1": 0.4815,
+   "y1": 0.6646,
+   "con": 152.0
+  },
+  {
+   "t": 59.48,
+   "txt": "ponemos",
+   "sc": 0.994,
+   "x0": 0.3833,
+   "y0": 0.5146,
+   "x1": 0.6019,
+   "y1": 0.5479,
+   "con": 225.0
+  }
+ ],
+ "overlays": [
+  {
+   "tipo": "overlay",
+   "t0": 2.53,
+   "t1": 3.03,
+   "caja": [
+    0.333,
+    0.469,
+    0.611,
+    0.562
+   ],
+   "fuente": "solo_salida",
+   "paso": 46.1,
+   "relleno": 0.6,
+   "anillo_en_movimiento": 0.48,
+   "requiere_texto": true,
+   "plateau": [
+    2.53,
+    3.03
+   ],
+   "_caja_b": [
+    15,
+    18,
+    6,
+    11
+   ],
+   "_ts": [
+    2.78
+   ],
+   "textos": [
+    {
+     "t": 2.5,
+     "texto": "pasado",
+     "caja": [
+      0.406,
+      0.518,
+      0.594,
+      0.546
+     ],
+     "contraste": 233.0,
+     "h": 0.0281
+    },
+    {
+     "t": 2.5,
+     "texto": "EVIDENCIA·META ADS",
+     "caja": [
+      0.315,
+      0.57,
+      0.517,
+      0.582
+     ],
+     "contraste": 77.0,
+     "h": 0.0125
+    },
+    {
+     "t": 2.55,
+     "texto": "facturo",
+     "caja": [
+      0.406,
+      0.516,
+      0.591,
+      0.544
+     ],
+     "contraste": 234.0,
+     "h": 0.0281
+    }
+   ],
+   "apertura": {
+    "duracion_s": 0.7,
+    "antes_s": 0.5,
+    "despues_s": 0.2,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   },
+   "salida": {
+    "duracion_s": 0.83,
+    "antes_s": 0.5,
+    "despues_s": 0.33,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   }
+  },
+  {
+   "tipo": "overlay",
+   "t0": 39.57,
+   "t1": 40.0,
+   "caja": [
+    0.222,
+    0.469,
+    0.667,
+    0.625
+   ],
+   "fuente": "solo_entrada",
+   "paso": 30.1,
+   "relleno": 0.4,
+   "anillo_en_movimiento": 0.37,
+   "requiere_texto": true,
+   "plateau": [
+    39.57,
+    40.0
+   ],
+   "_caja_b": [
+    15,
+    20,
+    4,
+    12
+   ],
+   "_ts": [
+    39.78
+   ],
+   "textos": [
+    {
+     "t": 39.78,
+     "texto": "diferencial",
+     "caja": [
+      0.368,
+      0.513,
+      0.635,
+      0.545
+     ],
+     "contraste": 222.0,
+     "h": 0.0313
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "motivo": "plano corto: no se confirma"
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "motivo": "plano corto: no se confirma"
+   }
+  }
+ ],
+ "planos_de_cortes": [
+  {
+   "t0": 0.0,
+   "t1": 0.25,
+   "composicion": "pip",
+   "caja": [
+    0.056,
+    0.031,
+    0.778,
+    0.812
+   ]
+  },
+  {
+   "t0": 0.25,
+   "t1": 2.1,
+   "composicion": "pip",
+   "caja": [
+    0.056,
+    0.031,
+    0.778,
+    0.812
+   ]
+  },
+  {
+   "t0": 2.1,
+   "t1": 7.97,
+   "composicion": "pip",
+   "caja": [
+    0.056,
+    0.031,
+    0.778,
+    0.812
+   ]
+  },
+  {
+   "t0": 7.97,
+   "t1": 11.43,
+   "composicion": "split_h",
+   "costura": 0.244
+  },
+  {
+   "t0": 11.43,
+   "t1": 12.73,
+   "composicion": "insert",
+   "caja": [
+    0.25,
+    0.156,
+    0.861,
+    0.719
+   ]
+  },
+  {
+   "t0": 12.73,
+   "t1": 16.47,
+   "composicion": "insert",
+   "caja": [
+    0.25,
+    0.156,
+    0.861,
+    0.719
+   ]
+  },
+  {
+   "t0": 16.47,
+   "t1": 19.17,
+   "composicion": "split_h",
+   "costura": 0.494
+  },
+  {
+   "t0": 19.17,
+   "t1": 23.3
+  },
+  {
+   "t0": 23.3,
+   "t1": 26.63,
+   "composicion": "insert",
+   "caja": [
+    0.0,
+    0.188,
+    0.778,
+    0.906
+   ]
+  },
+  {
+   "t0": 26.63,
+   "t1": 29.07
+  },
+  {
+   "t0": 29.07,
+   "t1": 34.3
+  },
+  {
+   "t0": 34.3,
+   "t1": 37.53,
+   "composicion": "insert",
+   "caja": [
+    0.028,
+    0.329,
+    0.805,
+    0.906
+   ]
+  },
+  {
+   "t0": 37.53,
+   "t1": 40.07,
+   "composicion": "insert",
+   "caja": [
+    0.028,
+    0.329,
+    0.805,
+    0.906
+   ]
+  },
+  {
+   "t0": 40.07,
+   "t1": 44.1,
+   "composicion": "insert",
+   "caja": [
+    0.028,
+    0.329,
+    0.805,
+    0.906
+   ]
+  },
+  {
+   "t0": 44.1,
+   "t1": 49.13,
+   "composicion": "insert",
+   "caja": [
+    0.028,
+    0.329,
+    0.805,
+    0.906
+   ]
+  },
+  {
+   "t0": 49.13,
+   "t1": 51.57
+  },
+  {
+   "t0": 51.57,
+   "t1": 56.97,
+   "composicion": "insert",
+   "caja": [
+    0.0,
+    0.438,
+    0.778,
+    0.938
+   ]
+  },
+  {
+   "t0": 56.97,
+   "t1": 59.13,
+   "composicion": "split_h",
+   "costura": 0.328
+  },
+  {
+   "t0": 59.13,
+   "t1": 60.37,
+   "composicion": "split_h",
+   "costura": 0.328
+  }
+ ],
+ "planos_medidos": [
+  {
+   "movimiento": {
+    "movimiento": "indeterminado",
+    "motivo": "1 cuadros comparables a 100 ms",
+    "n_cuadros": 3,
+    "n_pares": 1
+   },
+   "apertura": {
+    "tipo": null,
+    "motivo": "inicio del video"
+   },
+   "salida": {
+    "tipo": null,
+    "motivo": "el cambio empieza fuera de la ventana"
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 2.06,
+    "dif_principio_fin": 9.56,
+    "n_cuadros": 41,
+    "n_pares": 14,
+    "margen_cuadros": [
+     7,
+     7
+    ],
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 0.5,
+     "t1": 1.4,
+     "zona": "abajo-izq",
+     "energia": 1.02,
+     "activo": true
+    },
+    {
+     "t0": 1.4,
+     "t1": 1.8,
+     "zona": "abajo-izq",
+     "energia": 4.22,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": null,
+    "motivo": "inicio del video"
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.71,
+     "brillo0": 3.5,
+     "contraste0": 0.99,
+     "mov_ke": 26
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 1.02,
+    "dif_principio_fin": 5.12,
+    "n_cuadros": 134,
+    "n_pares": 45,
+    "margen_cuadros": [
+     21,
+     21
+    ],
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 2.8,
+     "t1": 7.2,
+     "zona": "abajo-izq",
+     "energia": 1.29,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.99,
+     "brillo0": 1.6,
+     "contraste0": 1.01,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.83,
+     "brillo0": 9.6,
+     "contraste0": 1.02,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "movimiento": "video",
+    "motivo": "split sin mitad de a-roll identificable: una mitad es video"
+   },
+   "movimiento_mitades": {
+    "mitad_a": {
+     "act_10fps": 0.1,
+     "dif_principio_fin": 1.29,
+     "n_cuadros": 78,
+     "n_pares": 26,
+     "margen_cuadros": [
+      12,
+      12
+     ],
+     "movimiento": "video"
+    },
+    "mitad_b": {
+     "act_10fps": 6.76,
+     "dif_principio_fin": 15.15,
+     "n_cuadros": 78,
+     "n_pares": 26,
+     "margen_cuadros": [
+      12,
+      12
+     ],
+     "residuo": 14.42,
+     "rho1": 0.952,
+     "rho2": 1.077,
+     "transformacion": {
+      "escala": 0.955,
+      "tx": 0.003,
+      "ty": 0.017
+     },
+     "cola": 0.217,
+     "cola2": 0.192,
+     "movimiento": "video"
+    },
+    "persiste": [
+     false,
+     false
+    ]
+   },
+   "actividad_tramos": [],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.89,
+     "brillo0": 2.0,
+     "contraste0": 1.02,
+     "mov_ke": 4
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.97,
+     "brillo0": 0.5,
+     "contraste0": 1.02,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 4.21,
+    "dif_principio_fin": 20.92,
+    "n_cuadros": 28,
+    "n_pares": 10,
+    "margen_cuadros": [
+     5,
+     5
+    ],
+    "residuo": 27.28,
+    "rho1": 1.304,
+    "rho2": 0.846,
+    "transformacion": {
+     "escala": 1.093,
+     "tx": -0.115,
+     "ty": 0.027
+    },
+    "cola": 0.34,
+    "cola2": 0.08,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 11.6,
+     "t1": 12.2,
+     "zona": "centro-der",
+     "energia": 2.98,
+     "activo": true
+    },
+    {
+     "t0": 12.2,
+     "t1": 12.5,
+     "zona": "abajo-izq",
+     "energia": 10.69,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "duracion_s": 0.53,
+    "antes_s": 0.5,
+    "despues_s": 0.03,
+    "tipo": null,
+    "transicion": "deslizamiento",
+    "motivo": "se mueven los dos planos: transicion"
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 0.62,
+     "huella": {
+      "fill0": 0.36,
+      "area0": 0.83,
+      "ke": 3
+     },
+     "nit0": 0.93,
+     "brillo0": 0.6,
+     "contraste0": 0.99,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 7.86,
+    "dif_principio_fin": 23.78,
+    "n_cuadros": 86,
+    "n_pares": 29,
+    "margen_cuadros": [
+     13,
+     13
+    ],
+    "residuo": 47.61,
+    "rho1": 2.002,
+    "rho2": 0.905,
+    "transformacion": {
+     "escala": 0.889,
+     "tx": -0.285,
+     "ty": 0.196
+    },
+    "cola": 0.705,
+    "cola2": 0.381,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 13.17,
+     "t1": 15.97,
+     "zona": "centro-der",
+     "energia": 9.44,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 0.56,
+     "huella": {
+      "fill0": 0.36,
+      "area0": 0.86,
+      "ke": 5
+     },
+     "nit0": 1.0,
+     "brillo0": 3.7,
+     "contraste0": 1.02,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 0.95,
+     "nit0": 1.0,
+     "brillo0": 2.1,
+     "contraste0": 1.01,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "movimiento": "video",
+    "motivo": "split sin mitad de a-roll identificable: una mitad es video"
+   },
+   "movimiento_mitades": {
+    "mitad_a": {
+     "act_10fps": 1.25,
+     "dif_principio_fin": 7.53,
+     "n_cuadros": 60,
+     "n_pares": 20,
+     "margen_cuadros": [
+      10,
+      10
+     ],
+     "residuo": 8.02,
+     "rho1": 1.065,
+     "rho2": 1.086,
+     "transformacion": {
+      "escala": 0.986,
+      "tx": -0.012,
+      "ty": -0.013
+     },
+     "cola": 0.108,
+     "cola2": 0.113,
+     "movimiento": "video"
+    },
+    "mitad_b": {
+     "act_10fps": 1.66,
+     "dif_principio_fin": 18.02,
+     "n_cuadros": 60,
+     "n_pares": 20,
+     "margen_cuadros": [
+      10,
+      10
+     ],
+     "residuo": 13.25,
+     "rho1": 0.735,
+     "rho2": 0.907,
+     "transformacion": {
+      "escala": 0.904,
+      "tx": 0.117,
+      "ty": 0.125
+     },
+     "cola": 0.237,
+     "cola2": 0.224,
+     "movimiento": "video"
+    },
+    "persiste": [
+     false,
+     false
+    ]
+   },
+   "actividad_tramos": [],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.93,
+     "brillo0": 3.9,
+     "contraste0": 1.01,
+     "mov_ke": 36
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.01,
+     "brillo0": 0.6,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 2.5,
+    "dif_principio_fin": 11.1,
+    "n_cuadros": 93,
+    "n_pares": 31,
+    "margen_cuadros": [
+     15,
+     15
+    ],
+    "residuo": 11.16,
+    "rho1": 1.005,
+    "rho2": 0.937,
+    "transformacion": {
+     "escala": 1.002,
+     "tx": -0.014,
+     "ty": -0.007
+    },
+    "cola": 0.191,
+    "cola2": 0.16,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 19.7,
+     "t1": 22.7,
+     "zona": "centro-izq",
+     "energia": 3.16,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.98,
+     "brillo0": 1.3,
+     "contraste0": 1.02,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.01,
+     "brillo0": 0.8,
+     "contraste0": 1.01,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 6.42,
+    "dif_principio_fin": 14.84,
+    "n_cuadros": 75,
+    "n_pares": 25,
+    "margen_cuadros": [
+     12,
+     12
+    ],
+    "residuo": 11.6,
+    "rho1": 0.782,
+    "rho2": 1.621,
+    "transformacion": {
+     "escala": 0.969,
+     "tx": 0.031,
+     "ty": 0.005
+    },
+    "cola": 0.277,
+    "cola2": 0.549,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 23.7,
+     "t1": 26.1,
+     "zona": "abajo-der",
+     "energia": 6.69,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 0.94,
+     "nit0": 0.94,
+     "brillo0": 4.7,
+     "contraste0": 0.96,
+     "mov_ke": 2
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 0.83,
+     "nit0": 1.16,
+     "brillo0": 4.8,
+     "contraste0": 0.98,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 4.99,
+    "dif_principio_fin": 10.73,
+    "n_cuadros": 55,
+    "n_pares": 19,
+    "margen_cuadros": [
+     9,
+     9
+    ],
+    "residuo": 10.52,
+    "rho1": 0.98,
+    "rho2": 1.051,
+    "transformacion": {
+     "escala": 1.005,
+     "tx": -0.006,
+     "ty": -0.007
+    },
+    "cola": 0.121,
+    "cola2": 0.21,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 26.93,
+     "t1": 28.73,
+     "zona": "centro-izq",
+     "energia": 5.08,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.04,
+     "brillo0": 1.3,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.94,
+     "brillo0": 0.2,
+     "contraste0": 0.98,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 2.58,
+    "dif_principio_fin": 10.95,
+    "n_cuadros": 118,
+    "n_pares": 40,
+    "margen_cuadros": [
+     19,
+     19
+    ],
+    "residuo": 12.45,
+    "rho1": 1.137,
+    "rho2": 1.093,
+    "transformacion": {
+     "escala": 1.0,
+     "tx": -0.024,
+     "ty": -0.007
+    },
+    "cola": 0.186,
+    "cola2": 0.071,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 29.73,
+     "t1": 33.63,
+     "zona": "centro-der",
+     "energia": 3.38,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.89,
+     "brillo0": 2.6,
+     "contraste0": 1.0,
+     "mov_ke": null
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.05,
+     "brillo0": 0.3,
+     "contraste0": 1.01,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 9.04,
+    "dif_principio_fin": 24.99,
+    "n_cuadros": 72,
+    "n_pares": 24,
+    "margen_cuadros": [
+     12,
+     12
+    ],
+    "residuo": 26.07,
+    "rho1": 1.043,
+    "rho2": 0.968,
+    "transformacion": {
+     "escala": 0.804,
+     "tx": -0.006,
+     "ty": 0.197
+    },
+    "cola": 0.514,
+    "cola2": 0.485,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 34.7,
+     "t1": 37.0,
+     "zona": "centro-der",
+     "energia": 8.57,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 0.73,
+     "huella": {
+      "fill0": 0.47,
+      "area0": 0.93,
+      "ke": 28
+     },
+     "nit0": 1.27,
+     "brillo0": 5.7,
+     "contraste0": 0.96,
+     "mov_ke": 3
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 0.76,
+     "nit0": 1.68,
+     "brillo0": 1.3,
+     "contraste0": 0.92,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 8.7,
+    "dif_principio_fin": 20.71,
+    "n_cuadros": 58,
+    "n_pares": 20,
+    "margen_cuadros": [
+     9,
+     9
+    ],
+    "residuo": 18.12,
+    "rho1": 0.875,
+    "rho2": 0.854,
+    "transformacion": {
+     "escala": 0.979,
+     "tx": 0.049,
+     "ty": 0.009
+    },
+    "cola": 0.345,
+    "cola2": 0.233,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 37.83,
+     "t1": 39.23,
+     "zona": "centro-izq",
+     "energia": 7.87,
+     "activo": true
+    },
+    {
+     "t0": 39.23,
+     "t1": 39.73,
+     "zona": "centro-izq",
+     "energia": 1.96,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 1.09,
+     "nit0": 0.86,
+     "brillo0": 2.2,
+     "contraste0": 1.02,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 0.74,
+     "huella": {
+      "fill0": 0.3,
+      "area0": 0.97,
+      "ke": 27
+     },
+     "nit0": 0.93,
+     "brillo0": 0.5,
+     "contraste0": 1.01,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 9.76,
+    "dif_principio_fin": 28.25,
+    "n_cuadros": 92,
+    "n_pares": 31,
+    "margen_cuadros": [
+     14,
+     14
+    ],
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 40.57,
+     "t1": 43.57,
+     "zona": "abajo-izq",
+     "energia": 7.66,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 0.75,
+     "nit0": 0.78,
+     "brillo0": 1.4,
+     "contraste0": 0.97,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 0.91,
+     "nit0": 0.99,
+     "brillo0": 9.5,
+     "contraste0": 1.01,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 10.43,
+    "dif_principio_fin": 30.24,
+    "n_cuadros": 114,
+    "n_pares": 38,
+    "margen_cuadros": [
+     18,
+     18
+    ],
+    "residuo": 55.2,
+    "rho1": 1.825,
+    "rho2": 1.031,
+    "transformacion": {
+     "escala": 0.663,
+     "tx": 0.292,
+     "ty": 0.335
+    },
+    "cola": 0.753,
+    "cola2": 0.18,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 44.7,
+     "t1": 48.4,
+     "zona": "abajo-izq",
+     "energia": 6.79,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 0.66,
+     "huella": {
+      "fill0": 0.32,
+      "area0": 1.0,
+      "ke": 25
+     },
+     "nit0": 0.6,
+     "sigma0": 0.9,
+     "nit_gruesa0": 0.62,
+     "nit_ke": 25,
+     "brillo0": 16.1,
+     "contraste0": 0.95,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 0.94,
+     "nit0": 1.17,
+     "brillo0": 0.6,
+     "contraste0": 1.0,
+     "mov_ke": 3
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 3.21,
+    "dif_principio_fin": 10.04,
+    "n_cuadros": 55,
+    "n_pares": 19,
+    "margen_cuadros": [
+     9,
+     9
+    ],
+    "residuo": 10.35,
+    "rho1": 1.03,
+    "rho2": 1.161,
+    "transformacion": {
+     "escala": 1.005,
+     "tx": -0.012,
+     "ty": -0.005
+    },
+    "cola": 0.128,
+    "cola2": 0.104,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 49.43,
+     "t1": 51.23,
+     "zona": "centro-der",
+     "energia": 4.07,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.08,
+     "brillo0": 3.2,
+     "contraste0": 1.0,
+     "mov_ke": 17
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.96,
+     "brillo0": 1.5,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 15.09,
+    "dif_principio_fin": 30.34,
+    "n_cuadros": 123,
+    "n_pares": 41,
+    "margen_cuadros": [
+     19,
+     19
+    ],
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 52.23,
+     "t1": 56.23,
+     "zona": "abajo-izq",
+     "energia": 10.64,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 1.02,
+     "nit0": 0.9,
+     "brillo0": 2.6,
+     "contraste0": 0.98,
+     "mov_ke": null
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 0.77,
+     "nit0": 1.0,
+     "brillo0": 13.1,
+     "contraste0": 0.95,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "movimiento": "video",
+    "motivo": "split sin mitad de a-roll identificable: una mitad es video"
+   },
+   "movimiento_mitades": {
+    "mitad_a": {
+     "act_10fps": 0.57,
+     "dif_principio_fin": 2.58,
+     "n_cuadros": 43,
+     "n_pares": 15,
+     "margen_cuadros": [
+      8,
+      12
+     ],
+     "residuo": 4.17,
+     "movimiento": "video"
+    },
+    "mitad_b": {
+     "act_10fps": 6.24,
+     "dif_principio_fin": 15.93,
+     "n_cuadros": 43,
+     "n_pares": 15,
+     "margen_cuadros": [
+      8,
+      12
+     ],
+     "residuo": 14.07,
+     "rho1": 0.883,
+     "rho2": 1.109,
+     "transformacion": {
+      "escala": 0.976,
+      "tx": -0.01,
+      "ty": 0.005
+     },
+     "cola": 0.162,
+     "cola2": 0.202,
+     "movimiento": "video"
+    },
+    "persiste": [
+     false,
+     false
+    ]
+   },
+   "actividad_tramos": [],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.9,
+     "brillo0": 0.7,
+     "contraste0": 1.03,
+     "mov_ke": 8
+    }
+   },
+   "salida": {
+    "duracion_s": 0.53,
+    "antes_s": 0.27,
+    "despues_s": 0.27,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   }
+  },
+  {
+   "movimiento": {
+    "movimiento": "video",
+    "motivo": "split sin mitad de a-roll identificable: una mitad es video"
+   },
+   "movimiento_mitades": {
+    "mitad_a": {
+     "act_10fps": 3.48,
+     "dif_principio_fin": 8.97,
+     "n_cuadros": 21,
+     "n_pares": 7,
+     "margen_cuadros": [
+      12,
+      4
+     ],
+     "residuo": 10.69,
+     "rho1": 1.193,
+     "rho2": 1.331,
+     "transformacion": {
+      "escala": 0.905,
+      "tx": 0.035,
+      "ty": -0.002
+     },
+     "cola": 0.178,
+     "cola2": 0.148,
+     "movimiento": "video"
+    },
+    "mitad_b": {
+     "act_10fps": 2.08,
+     "dif_principio_fin": 6.82,
+     "n_cuadros": 21,
+     "n_pares": 7,
+     "margen_cuadros": [
+      12,
+      4
+     ],
+     "residuo": 5.81,
+     "rho1": 0.853,
+     "rho2": 0.995,
+     "transformacion": {
+      "escala": 0.988,
+      "tx": 0.031,
+      "ty": -0.006
+     },
+     "cola": 0.054,
+     "cola2": 0.029,
+     "movimiento": "video"
+    },
+    "persiste": [
+     false,
+     false
+    ]
+   },
+   "actividad_tramos": [],
+   "apertura": {
+    "duracion_s": 0.53,
+    "antes_s": 0.27,
+    "despues_s": 0.27,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   },
+   "salida": {
+    "tipo": null,
+    "motivo": "fin del video"
+   }
+  }
+ ],
+ "_tiempo_total_s": 18.24
+}

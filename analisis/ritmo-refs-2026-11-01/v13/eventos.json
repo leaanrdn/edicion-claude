@@ -1,0 +1,5919 @@
+{
+ "fps": 30.0,
+ "dur_s": 33.6,
+ "cortes": [
+  0.35,
+  3.1,
+  5.73,
+  7.8,
+  11.1,
+  13.63,
+  15.3,
+  16.18,
+  16.87,
+  18.83,
+  21.03,
+  23.0,
+  24.1,
+  27.8,
+  29.97
+ ],
+ "transiciones": [
+  {
+   "t": 2.8,
+   "tipo": "luz",
+   "dur": 0.1
+  },
+  {
+   "t": 5.53,
+   "tipo": "luz",
+   "dur": 0.2
+  },
+  {
+   "t": 18.63,
+   "tipo": "luz",
+   "dur": 0.17
+  },
+  {
+   "t": 29.9,
+   "tipo": "luz",
+   "dur": 0.07
+  }
+ ],
+ "_n_cuadros": 1008,
+ "_ocr_cuadros": 26,
+ "subtitulo": {
+  "hay": true,
+  "y_centro": 0.644,
+  "altura_fija": false,
+  "frac_en_sitio": 0.769,
+  "n_obs": 17,
+  "fuera_de_banda": [
+   0.323,
+   0.384,
+   0.18
+  ],
+  "h_letra": 0.0594,
+  "mayusculas": true,
+  "y0": 0.588,
+  "y1": 0.691
+ },
+ "bandas_subtitulo": [
+  {
+   "t0": 0.0,
+   "t1": 3.1,
+   "filas": [
+    2,
+    10
+   ],
+   "y0": 0.108,
+   "y1": 0.26,
+   "n_obs": 2,
+   "textos_distintos": 2
+  },
+  {
+   "t0": 3.1,
+   "t1": 13.63,
+   "filas": [
+    17,
+    24
+   ],
+   "y0": 0.587,
+   "y1": 0.693,
+   "n_obs": 5,
+   "textos_distintos": 4
+  },
+  {
+   "t0": 5.73,
+   "t1": 7.8,
+   "filas": [
+    8,
+    13
+   ],
+   "y0": 0.293,
+   "y1": 0.354,
+   "n_obs": 1,
+   "textos_distintos": 1
+  },
+  {
+   "t0": 13.63,
+   "t1": 15.3,
+   "filas": [
+    10,
+    15
+   ],
+   "y0": 0.353,
+   "y1": 0.415,
+   "n_obs": 1,
+   "textos_distintos": 1
+  },
+  {
+   "t0": 18.83,
+   "t1": 21.03,
+   "filas": [
+    18,
+    23
+   ],
+   "y0": 0.62,
+   "y1": 0.672,
+   "n_obs": 1,
+   "textos_distintos": 1
+  },
+  {
+   "t0": 18.83,
+   "t1": 23.0,
+   "filas": [
+    23,
+    28
+   ],
+   "y0": 0.767,
+   "y1": 0.831,
+   "n_obs": 3,
+   "textos_distintos": 2
+  },
+  {
+   "t0": 24.1,
+   "t1": 27.8,
+   "filas": [
+    8,
+    12
+   ],
+   "y0": 0.282,
+   "y1": 0.342,
+   "n_obs": 1,
+   "textos_distintos": 1
+  },
+  {
+   "t0": 24.1,
+   "t1": 27.8,
+   "filas": [
+    15,
+    19
+   ],
+   "y0": 0.503,
+   "y1": 0.554,
+   "n_obs": 1,
+   "textos_distintos": 1
+  }
+ ],
+ "banda_subtitulo_filas": [
+  17,
+  24
+ ],
+ "elementos": [
+  {
+   "tipo": "pip",
+   "t0": 16.18,
+   "t1": 18.83,
+   "caja": [
+    0.056,
+    0.656,
+    0.944,
+    0.969
+   ],
+   "fuente": "corte_parcial",
+   "cortes": [
+    16.87
+   ],
+   "relleno": 0.71,
+   "textura": 26.9,
+   "_ts": [
+    17.11,
+    18.17
+   ],
+   "textos": [],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.66,
+     "brillo0": 0.0,
+     "contraste0": 0.88,
+     "mov_ke": 26,
+     "geo": {
+      "escala": 0.882,
+      "tx": -0.01,
+      "ty": 0.179,
+      "encadenado": true,
+      "rho": 1.01,
+      "mov_rel": 4.6
+     }
+    }
+   },
+   "salida": {
+    "duracion_s": 0.13,
+    "antes_s": 0.3,
+    "despues_s": 0.0,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   },
+   "interior": "video",
+   "medio": "video"
+  },
+  {
+   "tipo": "overlay",
+   "t0": 16.97,
+   "t1": 17.67,
+   "caja": [
+    0.056,
+    0.094,
+    0.611,
+    0.562
+   ],
+   "fuente": "solo_salida",
+   "paso": 36.1,
+   "relleno": 0.55,
+   "anillo_en_movimiento": 0.33,
+   "requiere_texto": true,
+   "plateau": [
+    16.97,
+    17.47
+   ],
+   "_caja_b": [
+    3,
+    18,
+    1,
+    11
+   ],
+   "_ts": [
+    17.22
+   ],
+   "textos": [
+    {
+     "t": 17.11,
+     "texto": "tumadreanna Sugerencia para ti",
+     "caja": [
+      0.165,
+      0.091,
+      0.304,
+      0.118
+     ],
+     "contraste": 158.0,
+     "h": 0.0135
+    },
+    {
+     "t": 17.11,
+     "texto": "Seguir",
+     "caja": [
+      0.413,
+      0.095,
+      0.478,
+      0.112
+     ],
+     "contraste": 127.3,
+     "h": 0.0167
+    },
+    {
+     "t": 17.11,
+     "texto": "TRANQUILA",
+     "caja": [
+      0.135,
+      0.154,
+      0.494,
+      0.205
+     ],
+     "contraste": 201.0,
+     "h": 0.051
+    },
+    {
+     "t": 17.11,
+     "texto": "sobre..",
+     "caja": [
+      0.378,
+      0.206,
+      0.465,
+      0.222
+     ],
+     "contraste": 55.0,
+     "h": 0.0157
+    },
+    {
+     "t": 17.11,
+     "texto": "Ganchos",
+     "caja": [
+      0.406,
+      0.243,
+      0.502,
+      0.257
+     ],
+     "contraste": 133.0,
+     "h": 0.0146
+    },
+    {
+     "t": 17.11,
+     "texto": "Guiones",
+     "caja": [
+      0.141,
+      0.285,
+      0.23,
+      0.3
+     ],
+     "contraste": 125.0,
+     "h": 0.0146
+    },
+    {
+     "t": 17.11,
+     "texto": "Formatos",
+     "caja": [
+      0.411,
+      0.33,
+      0.513,
+      0.345
+     ],
+     "contraste": 127.1,
+     "h": 0.0146
+    },
+    {
+     "t": 17.11,
+     "texto": "STOP",
+     "caja": [
+      0.354,
+      0.353,
+      0.431,
+      0.368
+     ],
+     "contraste": 101.3,
+     "h": 0.0146
+    },
+    {
+     "t": 17.11,
+     "texto": "De esd",
+     "caja": [
+      0.248,
+      0.417,
+      0.302,
+      0.43
+     ],
+     "contraste": 140.4,
+     "h": 0.0135
+    },
+    {
+     "t": 17.11,
+     "texto": "he encargo yo",
+     "caja": [
+      0.315,
+      0.419,
+      0.433,
+      0.431
+     ],
+     "contraste": 127.6,
+     "h": 0.0125
+    }
+   ],
+   "apertura": {
+    "duracion_s": 1.07,
+    "antes_s": 0.5,
+    "despues_s": 0.57,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   },
+   "salida": {
+    "duracion_s": 0.1,
+    "antes_s": 0.2,
+    "despues_s": 0.0,
+    "tipo": "seco"
+   }
+  },
+  {
+   "tipo": "overlay",
+   "t0": 28.4,
+   "t1": 29.73,
+   "caja": [
+    0.056,
+    0.094,
+    0.944,
+    0.281
+   ],
+   "fuente": "solo_entrada",
+   "paso": 180.5,
+   "relleno": 0.95,
+   "anillo_en_movimiento": 0.23,
+   "requiere_texto": true,
+   "plateau": [
+    28.87,
+    29.73
+   ],
+   "_caja_b": [
+    3,
+    9,
+    1,
+    17
+   ],
+   "_ts": [
+    29.3
+   ],
+   "textos": [
+    {
+     "t": 29.3,
+     "texto": "tristanelsubastero",
+     "caja": [
+      0.359,
+      0.124,
+      0.644,
+      0.144
+     ],
+     "contraste": 229.0,
+     "h": 0.0197
+    },
+    {
+     "t": 29.3,
+     "texto": "Tristan el Subastero 282posts295Kfollowers",
+     "caja": [
+      0.359,
+      0.149,
+      0.62,
+      0.186
+     ],
+     "contraste": 158.0,
+     "h": 0.0146
+    },
+    {
+     "t": 29.3,
+     "texto": "376following Subastero desde hace mas de 30 anios Creador del primer curso de subastasjudiciales en Espana #TOPsubastas Apuntate_more tristanelsubastero linktr.ee/tristanelsubastero",
+     "caja": [
+      0.359,
+      0.17,
+      0.859,
+      0.278
+     ],
+     "contraste": 180.0,
+     "h": 0.0177
+    }
+   ],
+   "apertura": {
+    "duracion_s": 0.3,
+    "antes_s": 0.0,
+    "despues_s": 0.3,
+    "tipo": null,
+    "transicion": "deslizamiento",
+    "motivo": "se mueven los dos planos: transicion"
+   },
+   "salida": {
+    "duracion_s": 0.13,
+    "antes_s": 0.0,
+    "despues_s": 0.17,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   }
+  },
+  {
+   "tipo": "overlay",
+   "t0": 32.67,
+   "t1": 33.3,
+   "caja": [
+    0.111,
+    0.688,
+    0.889,
+    0.812
+   ],
+   "fuente": "solo_entrada_movil",
+   "paso": 99.0,
+   "relleno": 0.84,
+   "anillo_en_movimiento": 0.7,
+   "requiere_texto": true,
+   "plateau": [
+    32.7,
+    33.3
+   ],
+   "_caja_b": [
+    22,
+    26,
+    2,
+    16
+   ],
+   "_ts": [
+    33.0
+   ],
+   "textos": [
+    {
+     "t": 33.0,
+     "texto": "COMENTA:",
+     "caja": [
+      0.133,
+      0.683,
+      0.293,
+      0.713
+     ],
+     "contraste": 108.0,
+     "h": 0.0292
+    }
+   ],
+   "apertura": {
+    "duracion_s": 0.13,
+    "antes_s": 0.23,
+    "despues_s": 0.0,
+    "tipo": null,
+    "motivo": "lo destapa el plano que sale (su salida)"
+   },
+   "salida": {
+    "duracion_s": 0.2,
+    "antes_s": 0.17,
+    "despues_s": 0.03,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   }
+  }
+ ],
+ "composiciones_parciales": [],
+ "textos": [
+  {
+   "texto": "Cudnto hay gue publical",
+   "t": 0.17,
+   "caja": [
+    0.176,
+    0.066,
+    0.85,
+    0.105
+   ],
+   "h": 0.0396,
+   "contraste": 134.0
+  },
+  {
+   "texto": "Cutntohayguepublical",
+   "t": 0.7,
+   "caja": [
+    0.172,
+    0.067,
+    0.848,
+    0.104
+   ],
+   "h": 0.0375,
+   "contraste": 136.0
+  },
+  {
+   "texto": "PARA CRECER EN INSTACRAM?",
+   "t": 0.7,
+   "caja": [
+    0.074,
+    0.1,
+    0.926,
+    0.258
+   ],
+   "h": 0.0791,
+   "contraste": 174.1
+  },
+  {
+   "texto": "Cutntohay guepublicar",
+   "t": 1.61,
+   "caja": [
+    0.178,
+    0.067,
+    0.846,
+    0.104
+   ],
+   "h": 0.0375,
+   "contraste": 136.0
+  },
+  {
+   "texto": "PARA CRECER",
+   "t": 1.61,
+   "caja": [
+    0.074,
+    0.101,
+    0.924,
+    0.189
+   ],
+   "h": 0.0875,
+   "contraste": 24.0
+  },
+  {
+   "texto": "Cutntohay guepublicar",
+   "t": 1.68,
+   "caja": [
+    0.178,
+    0.067,
+    0.846,
+    0.104
+   ],
+   "h": 0.0375,
+   "contraste": 136.0
+  },
+  {
+   "texto": "PARA CRECER",
+   "t": 1.68,
+   "caja": [
+    0.074,
+    0.1,
+    0.924,
+    0.19
+   ],
+   "h": 0.0896,
+   "contraste": 24.0
+  },
+  {
+   "texto": "Cutntohay guepublicar",
+   "t": 1.69,
+   "caja": [
+    0.178,
+    0.067,
+    0.846,
+    0.104
+   ],
+   "h": 0.0375,
+   "contraste": 136.0
+  },
+  {
+   "texto": "PARA CRECER",
+   "t": 1.69,
+   "caja": [
+    0.074,
+    0.1,
+    0.924,
+    0.19
+   ],
+   "h": 0.0896,
+   "contraste": 24.0
+  },
+  {
+   "texto": "Cutntohay guepublicar",
+   "t": 1.85,
+   "caja": [
+    0.178,
+    0.067,
+    0.846,
+    0.104
+   ],
+   "h": 0.0375,
+   "contraste": 136.0
+  },
+  {
+   "texto": "PARA CRECER",
+   "t": 1.85,
+   "caja": [
+    0.074,
+    0.1,
+    0.924,
+    0.19
+   ],
+   "h": 0.0896,
+   "contraste": 24.0
+  },
+  {
+   "texto": "Cutntohay guepublicar",
+   "t": 2.28,
+   "caja": [
+    0.178,
+    0.067,
+    0.846,
+    0.104
+   ],
+   "h": 0.0375,
+   "contraste": 136.0
+  },
+  {
+   "texto": "PARA CRECER",
+   "t": 2.28,
+   "caja": [
+    0.074,
+    0.101,
+    0.924,
+    0.189
+   ],
+   "h": 0.0875,
+   "contraste": 25.0
+  },
+  {
+   "texto": "CRECER",
+   "t": 3.45,
+   "caja": [
+    0.185,
+    0.663,
+    0.826,
+    0.78
+   ],
+   "h": 0.1167,
+   "contraste": 84.0
+  },
+  {
+   "texto": "MXJI",
+   "t": 7.17,
+   "caja": [
+    0.217,
+    0.301,
+    0.619,
+    0.343
+   ],
+   "h": 0.0417,
+   "contraste": 21.0
+  },
+  {
+   "texto": "16:34 Lunes 19 de octubre Sin titulo 39",
+   "t": 8.15,
+   "caja": [
+    0.013,
+    0.035,
+    0.274,
+    0.082
+   ],
+   "h": 0.0177,
+   "contraste": 58.0
+  },
+  {
+   "texto": "ENTRE VIDEOS",
+   "t": 8.15,
+   "caja": [
+    0.269,
+    0.795,
+    0.733,
+    0.844
+   ],
+   "h": 0.049,
+   "contraste": 115.0
+  },
+  {
+   "texto": "16:34 Lunes 19 de octubre Sin titulo 39",
+   "t": 8.4,
+   "caja": [
+    0.022,
+    0.011,
+    0.296,
+    0.061
+   ],
+   "h": 0.0182,
+   "contraste": 72.0
+  },
+  {
+   "texto": "ENTRE VIDEOS",
+   "t": 8.4,
+   "caja": [
+    0.269,
+    0.795,
+    0.737,
+    0.846
+   ],
+   "h": 0.051,
+   "contraste": 136.0
+  },
+  {
+   "texto": "16:34 Lunes 19 de octubre",
+   "t": 9.23,
+   "caja": [
+    0.033,
+    0.004,
+    0.313,
+    0.021
+   ],
+   "h": 0.0166,
+   "contraste": 51.0
+  },
+  {
+   "texto": "Sin titulo39",
+   "t": 9.23,
+   "caja": [
+    0.104,
+    0.035,
+    0.259,
+    0.052
+   ],
+   "h": 0.0167,
+   "contraste": 68.0
+  },
+  {
+   "texto": "ENTRE VIDEOS",
+   "t": 9.23,
+   "caja": [
+    0.269,
+    0.795,
+    0.735,
+    0.844
+   ],
+   "h": 0.049,
+   "contraste": 141.0
+  },
+  {
+   "texto": "16:34 Lunes 19 de octubre Sin titulo39",
+   "t": 10.53,
+   "caja": [
+    0.011,
+    0.009,
+    0.294,
+    0.06
+   ],
+   "h": 0.0198,
+   "contraste": 70.5
+  },
+  {
+   "texto": "MX1JlM",
+   "t": 10.53,
+   "caja": [
+    0.218,
+    0.175,
+    0.928,
+    0.264
+   ],
+   "h": 0.0885,
+   "contraste": 17.0
+  },
+  {
+   "texto": "ENTRE VIDEOS",
+   "t": 10.53,
+   "caja": [
+    0.27,
+    0.797,
+    0.735,
+    0.843
+   ],
+   "h": 0.0458,
+   "contraste": 116.0
+  },
+  {
+   "texto": "MALO BUENO VIRAL 80seg 63s06+",
+   "t": 11.45,
+   "caja": [
+    0.296,
+    0.193,
+    0.689,
+    0.235
+   ],
+   "h": 0.0209,
+   "contraste": 143.0
+  },
+  {
+   "texto": "XV MALO BUENO VIRAL 80seg +90seg",
+   "t": 11.69,
+   "caja": [
+    0.298,
+    0.154,
+    0.689,
+    0.228
+   ],
+   "h": 0.0218,
+   "contraste": 159.0
+  },
+  {
+   "texto": "XV MALO BUENO VIRAL 6as08 +90seg",
+   "t": 11.76,
+   "caja": [
+    0.298,
+    0.154,
+    0.691,
+    0.228
+   ],
+   "h": 0.0224,
+   "contraste": 159.0
+  },
+  {
+   "texto": "TENGA",
+   "t": 11.76,
+   "caja": [
+    0.228,
+    0.587,
+    0.452,
+    0.645
+   ],
+   "h": 0.0583,
+   "contraste": 127.0
+  },
+  {
+   "texto": "MALO BUENO VIRAL 80seg +90seg",
+   "t": 13.1,
+   "caja": [
+    0.298,
+    0.184,
+    0.691,
+    0.228
+   ],
+   "h": 0.0219,
+   "contraste": 153.0
+  },
+  {
+   "texto": "ORGANICO",
+   "t": 13.1,
+   "caja": [
+    0.13,
+    0.637,
+    0.869,
+    0.747
+   ],
+   "h": 0.1094,
+   "contraste": 63.0
+  },
+  {
+   "texto": "16:35 Lunes 19 de octubre Sin titulo39",
+   "t": 13.98,
+   "caja": [
+    0.063,
+    0.232,
+    0.259,
+    0.273
+   ],
+   "h": 0.0192,
+   "contraste": 53.0
+  },
+  {
+   "texto": "XJSD",
+   "t": 15.65,
+   "caja": [
+    0.093,
+    0.325,
+    0.78,
+    0.421
+   ],
+   "h": 0.0958,
+   "contraste": 14.0
+  },
+  {
+   "texto": "Begulr",
+   "t": 16.52,
+   "caja": [
+    0.417,
+    0.128,
+    0.474,
+    0.145
+   ],
+   "h": 0.0167,
+   "contraste": 80.0
+  },
+  {
+   "texto": "TIENESTODO",
+   "t": 16.52,
+   "caja": [
+    0.126,
+    0.186,
+    0.517,
+    0.237
+   ],
+   "h": 0.051,
+   "contraste": 229.0
+  },
+  {
+   "texto": "Borecearsanteniao",
+   "t": 16.52,
+   "caja": [
+    0.207,
+    0.237,
+    0.437,
+    0.255
+   ],
+   "h": 0.0177,
+   "contraste": 104.7
+  },
+  {
+   "texto": "tumadreanna Sugerencia para ti",
+   "t": 17.11,
+   "caja": [
+    0.165,
+    0.091,
+    0.304,
+    0.118
+   ],
+   "h": 0.0135,
+   "contraste": 158.0
+  },
+  {
+   "texto": "Seguir",
+   "t": 17.11,
+   "caja": [
+    0.413,
+    0.095,
+    0.478,
+    0.112
+   ],
+   "h": 0.0167,
+   "contraste": 127.3
+  },
+  {
+   "texto": "TRANQUILA",
+   "t": 17.11,
+   "caja": [
+    0.135,
+    0.154,
+    0.494,
+    0.205
+   ],
+   "h": 0.051,
+   "contraste": 201.0
+  },
+  {
+   "texto": "sobre..",
+   "t": 17.11,
+   "caja": [
+    0.378,
+    0.206,
+    0.465,
+    0.222
+   ],
+   "h": 0.0157,
+   "contraste": 55.0
+  },
+  {
+   "texto": "Ganchos",
+   "t": 17.11,
+   "caja": [
+    0.406,
+    0.243,
+    0.502,
+    0.257
+   ],
+   "h": 0.0146,
+   "contraste": 133.0
+  },
+  {
+   "texto": "Guiones",
+   "t": 17.11,
+   "caja": [
+    0.141,
+    0.285,
+    0.23,
+    0.3
+   ],
+   "h": 0.0146,
+   "contraste": 125.0
+  },
+  {
+   "texto": "Formatos",
+   "t": 17.11,
+   "caja": [
+    0.411,
+    0.33,
+    0.513,
+    0.345
+   ],
+   "h": 0.0146,
+   "contraste": 127.1
+  },
+  {
+   "texto": "STOP",
+   "t": 17.11,
+   "caja": [
+    0.354,
+    0.353,
+    0.431,
+    0.368
+   ],
+   "h": 0.0146,
+   "contraste": 101.3
+  },
+  {
+   "texto": "De esd",
+   "t": 17.11,
+   "caja": [
+    0.248,
+    0.417,
+    0.302,
+    0.43
+   ],
+   "h": 0.0135,
+   "contraste": 140.4
+  },
+  {
+   "texto": "he encargo yo",
+   "t": 17.11,
+   "caja": [
+    0.315,
+    0.419,
+    0.433,
+    0.431
+   ],
+   "h": 0.0125,
+   "contraste": 127.6
+  },
+  {
+   "texto": "tumadreanna Sugerencia para ti",
+   "t": 17.22,
+   "caja": [
+    0.165,
+    0.091,
+    0.304,
+    0.118
+   ],
+   "h": 0.0135,
+   "contraste": 158.0
+  },
+  {
+   "texto": "Seguir",
+   "t": 17.22,
+   "caja": [
+    0.413,
+    0.095,
+    0.478,
+    0.112
+   ],
+   "h": 0.0167,
+   "contraste": 127.3
+  },
+  {
+   "texto": "TRANQUILA",
+   "t": 17.22,
+   "caja": [
+    0.135,
+    0.155,
+    0.494,
+    0.203
+   ],
+   "h": 0.0479,
+   "contraste": 200.0
+  },
+  {
+   "texto": "sobre..",
+   "t": 17.22,
+   "caja": [
+    0.378,
+    0.206,
+    0.465,
+    0.222
+   ],
+   "h": 0.0157,
+   "contraste": 56.0
+  },
+  {
+   "texto": "Ganchos",
+   "t": 17.22,
+   "caja": [
+    0.406,
+    0.243,
+    0.502,
+    0.257
+   ],
+   "h": 0.0146,
+   "contraste": 133.0
+  },
+  {
+   "texto": "Guiones",
+   "t": 17.22,
+   "caja": [
+    0.141,
+    0.285,
+    0.23,
+    0.3
+   ],
+   "h": 0.0146,
+   "contraste": 125.0
+  },
+  {
+   "texto": "Formatos",
+   "t": 17.22,
+   "caja": [
+    0.411,
+    0.33,
+    0.513,
+    0.345
+   ],
+   "h": 0.0146,
+   "contraste": 127.1
+  },
+  {
+   "texto": "STOP",
+   "t": 17.22,
+   "caja": [
+    0.354,
+    0.353,
+    0.431,
+    0.368
+   ],
+   "h": 0.0146,
+   "contraste": 101.3
+  },
+  {
+   "texto": "De esd",
+   "t": 17.22,
+   "caja": [
+    0.246,
+    0.417,
+    0.302,
+    0.43
+   ],
+   "h": 0.0135,
+   "contraste": 131.0
+  },
+  {
+   "texto": "le encargo yo",
+   "t": 17.22,
+   "caja": [
+    0.319,
+    0.419,
+    0.433,
+    0.431
+   ],
+   "h": 0.0125,
+   "contraste": 127.7
+  },
+  {
+   "texto": "tumadreanna Sugerencia para ti",
+   "t": 17.22,
+   "caja": [
+    0.165,
+    0.091,
+    0.304,
+    0.118
+   ],
+   "h": 0.0135,
+   "contraste": 158.0
+  },
+  {
+   "texto": "Seguir",
+   "t": 17.22,
+   "caja": [
+    0.413,
+    0.095,
+    0.478,
+    0.112
+   ],
+   "h": 0.0167,
+   "contraste": 127.3
+  },
+  {
+   "texto": "TRANQUILA",
+   "t": 17.22,
+   "caja": [
+    0.135,
+    0.155,
+    0.494,
+    0.203
+   ],
+   "h": 0.0479,
+   "contraste": 200.0
+  },
+  {
+   "texto": "sobre..",
+   "t": 17.22,
+   "caja": [
+    0.378,
+    0.206,
+    0.465,
+    0.222
+   ],
+   "h": 0.0157,
+   "contraste": 56.0
+  },
+  {
+   "texto": "Ganchos",
+   "t": 17.22,
+   "caja": [
+    0.406,
+    0.243,
+    0.502,
+    0.257
+   ],
+   "h": 0.0146,
+   "contraste": 133.0
+  },
+  {
+   "texto": "Guiones",
+   "t": 17.22,
+   "caja": [
+    0.141,
+    0.285,
+    0.23,
+    0.3
+   ],
+   "h": 0.0146,
+   "contraste": 125.0
+  },
+  {
+   "texto": "Formatos",
+   "t": 17.22,
+   "caja": [
+    0.411,
+    0.33,
+    0.513,
+    0.345
+   ],
+   "h": 0.0146,
+   "contraste": 127.1
+  },
+  {
+   "texto": "STOP",
+   "t": 17.22,
+   "caja": [
+    0.354,
+    0.353,
+    0.431,
+    0.368
+   ],
+   "h": 0.0146,
+   "contraste": 101.3
+  },
+  {
+   "texto": "De esd",
+   "t": 17.22,
+   "caja": [
+    0.246,
+    0.417,
+    0.302,
+    0.43
+   ],
+   "h": 0.0135,
+   "contraste": 131.0
+  },
+  {
+   "texto": "le encargo yo",
+   "t": 17.22,
+   "caja": [
+    0.319,
+    0.419,
+    0.433,
+    0.431
+   ],
+   "h": 0.0125,
+   "contraste": 127.7
+  },
+  {
+   "texto": "tumadreanna Ella Joy Meir Open Up Th",
+   "t": 18.15,
+   "caja": [
+    0.167,
+    0.091,
+    0.385,
+    0.118
+   ],
+   "h": 0.0141,
+   "contraste": 158.0
+  },
+  {
+   "texto": "Seguir",
+   "t": 18.15,
+   "caja": [
+    0.413,
+    0.095,
+    0.478,
+    0.112
+   ],
+   "h": 0.0167,
+   "contraste": 127.3
+  },
+  {
+   "texto": "TUMADRE. CASO REAL",
+   "t": 18.15,
+   "caja": [
+    0.265,
+    0.135,
+    0.376,
+    0.173
+   ],
+   "h": 0.0146,
+   "contraste": 201.1
+  },
+  {
+   "texto": "COMO TRISTAN,QUELLEVABA 3ANOSSINPASARDE5MILVISITAS",
+   "t": 18.15,
+   "caja": [
+    0.124,
+    0.182,
+    0.518,
+    0.227
+   ],
+   "h": 0.0204,
+   "contraste": 224.0
+  },
+  {
+   "texto": "Hoy tiene casi300.000 sejidores y le entran clientes ca a dia.",
+   "t": 18.15,
+   "caja": [
+    0.15,
+    0.391,
+    0.494,
+    0.423
+   ],
+   "h": 0.0151,
+   "contraste": 118.0
+  },
+  {
+   "texto": "tumadreanna Ella Joy Meir - Open Up Th..",
+   "t": 18.17,
+   "caja": [
+    0.167,
+    0.091,
+    0.385,
+    0.118
+   ],
+   "h": 0.0141,
+   "contraste": 158.0
+  },
+  {
+   "texto": "Seguir",
+   "t": 18.17,
+   "caja": [
+    0.413,
+    0.095,
+    0.478,
+    0.112
+   ],
+   "h": 0.0167,
+   "contraste": 127.3
+  },
+  {
+   "texto": "TUMADRE. CASO REAL",
+   "t": 18.17,
+   "caja": [
+    0.135,
+    0.135,
+    0.246,
+    0.173
+   ],
+   "h": 0.0146,
+   "contraste": 207.1
+  },
+  {
+   "texto": "0COMO SIMC",
+   "t": 18.17,
+   "caja": [
+    0.431,
+    0.153,
+    0.552,
+    0.169
+   ],
+   "h": 0.0157,
+   "contraste": 239.6
+  },
+  {
+   "texto": "TRISTAN,QUE LLEVABA INPASARDE5MILVISITAS",
+   "t": 18.17,
+   "caja": [
+    0.096,
+    0.181,
+    0.387,
+    0.227
+   ],
+   "h": 0.0203,
+   "contraste": 226.0
+  },
+  {
+   "texto": "ecasi300.000 seguidores ntran clientes cada dia.",
+   "t": 18.17,
+   "caja": [
+    0.096,
+    0.391,
+    0.365,
+    0.422
+   ],
+   "h": 0.0146,
+   "contraste": 123.0
+  },
+  {
+   "texto": "ysu pr",
+   "t": 18.17,
+   "caja": [
+    0.487,
+    0.417,
+    0.55,
+    0.43
+   ],
+   "h": 0.0135,
+   "contraste": 132.0
+  },
+  {
+   "texto": "tumadreanna Sugerencla para ti",
+   "t": 18.48,
+   "caja": [
+    0.165,
+    0.091,
+    0.304,
+    0.117
+   ],
+   "h": 0.013,
+   "contraste": 159.0
+  },
+  {
+   "texto": "Seguir",
+   "t": 18.48,
+   "caja": [
+    0.413,
+    0.095,
+    0.478,
+    0.112
+   ],
+   "h": 0.0167,
+   "contraste": 127.3
+  },
+  {
+   "texto": "0 COMO SIMONA,QUETENiA 5.0OO SEGUIDORESY EN TRES MESES YA TIENE 62 MIL",
+   "t": 18.48,
+   "caja": [
+    0.113,
+    0.152,
+    0.533,
+    0.186
+   ],
+   "h": 0.0162,
+   "contraste": 243.0
+  },
+  {
+   "texto": "shiaesthetic_ Sia tsheti d 259 ptlcs",
+   "t": 18.48,
+   "caja": [
+    0.243,
+    0.203,
+    0.361,
+    0.234
+   ],
+   "h": 0.0104,
+   "contraste": 168.0
+  },
+  {
+   "texto": "ACNE",
+   "t": 18.48,
+   "caja": [
+    0.428,
+    0.366,
+    0.491,
+    0.379
+   ],
+   "h": 0.0136,
+   "contraste": 163.9
+  },
+  {
+   "texto": "ysu primermillon de vis lizaciones",
+   "t": 18.48,
+   "caja": [
+    0.165,
+    0.413,
+    0.478,
+    0.43
+   ],
+   "h": 0.0167,
+   "contraste": 120.0
+  },
+  {
+   "texto": "4 HISTORIAS",
+   "t": 19.18,
+   "caja": [
+    0.117,
+    0.677,
+    0.88,
+    0.76
+   ],
+   "h": 0.0833,
+   "contraste": 57.0
+  },
+  {
+   "texto": "hicacion",
+   "t": 25.2,
+   "caja": [
+    0.493,
+    0.098,
+    0.75,
+    0.123
+   ],
+   "h": 0.025,
+   "contraste": 175.0
+  },
+  {
+   "texto": "SEMANAL",
+   "t": 25.2,
+   "caja": [
+    0.118,
+    0.121,
+    0.874,
+    0.24
+   ],
+   "h": 0.1188,
+   "contraste": 51.0
+  },
+  {
+   "texto": "MARTESYJUEVES LUNES, MIERCOLES Y VIERNES",
+   "t": 25.2,
+   "caja": [
+    0.246,
+    0.362,
+    0.857,
+    0.439
+   ],
+   "h": 0.0323,
+   "contraste": 214.0
+  },
+  {
+   "texto": "CON 1 AL MES BASTARIA",
+   "t": 25.2,
+   "caja": [
+    0.25,
+    0.576,
+    0.737,
+    0.608
+   ],
+   "h": 0.0323,
+   "contraste": 198.0
+  },
+  {
+   "texto": "4HISTORIASJUNTAS CREA CONEXION REAL CON",
+   "t": 25.2,
+   "caja": [
+    0.2,
+    0.677,
+    0.885,
+    0.79
+   ],
+   "h": 0.0406,
+   "contraste": 212.0
+  },
+  {
+   "texto": "TU AUDIENCIA",
+   "t": 25.2,
+   "caja": [
+    0.252,
+    0.797,
+    0.533,
+    0.828
+   ],
+   "h": 0.0312,
+   "contraste": 173.0
+  },
+  {
+   "texto": "tristanelsubastero Tistan et Subastere 376 fellowing 282 post5295k follewers Sulbastere desde hace mis de 30 anes Creador de primereuso de subastasjudieales en Espana RTOPsubastss ABintatemr tistanelsubastero",
+   "t": 28.56,
+   "caja": [
+    0.357,
+    0.167,
+    0.859,
+    0.317
+   ],
+   "h": 0.0188,
+   "contraste": 175.0
+  },
+  {
+   "texto": "lanetsutastere",
+   "t": 28.56,
+   "caja": [
+    0.493,
+    0.304,
+    0.626,
+    0.317
+   ],
+   "h": 0.0125,
+   "contraste": 74.0
+  },
+  {
+   "texto": "tristanelsubastero",
+   "t": 29.3,
+   "caja": [
+    0.359,
+    0.124,
+    0.644,
+    0.144
+   ],
+   "h": 0.0197,
+   "contraste": 229.0
+  },
+  {
+   "texto": "Tristan el Subastero 282posts295Kfollowers",
+   "t": 29.3,
+   "caja": [
+    0.359,
+    0.149,
+    0.62,
+    0.186
+   ],
+   "h": 0.0146,
+   "contraste": 158.0
+  },
+  {
+   "texto": "376following Subastero desde hace mas de 30 anios Creador del primer curso de subastasjudiciales en Espana #TOPsubastas Apuntate_more tristanelsubastero linktr.ee/tristanelsubastero",
+   "t": 29.3,
+   "caja": [
+    0.359,
+    0.17,
+    0.859,
+    0.278
+   ],
+   "h": 0.0177,
+   "contraste": 180.0
+  },
+  {
+   "texto": "tristanelsubastero",
+   "t": 29.33,
+   "caja": [
+    0.359,
+    0.124,
+    0.646,
+    0.144
+   ],
+   "h": 0.0197,
+   "contraste": 229.0
+  },
+  {
+   "texto": "Tristan el Subastero 282posts295Kfollowers",
+   "t": 29.33,
+   "caja": [
+    0.359,
+    0.149,
+    0.62,
+    0.186
+   ],
+   "h": 0.0146,
+   "contraste": 158.0
+  },
+  {
+   "texto": "376following Subastero desde hace mas de 30 anios Creador del primer curso desubastas judiciales enEspana #TOPsubastas Apuntate_more tristanelsubastero linktr.ee/tristanelsubastero",
+   "t": 29.33,
+   "caja": [
+    0.359,
+    0.17,
+    0.859,
+    0.278
+   ],
+   "h": 0.0177,
+   "contraste": 180.0
+  },
+  {
+   "texto": "CALENDARIO DETALLADO",
+   "t": 31.92,
+   "caja": [
+    0.317,
+    0.529,
+    0.681,
+    0.624
+   ],
+   "h": 0.0448,
+   "contraste": 88.0
+  },
+  {
+   "texto": "COMENTA:",
+   "t": 33.0,
+   "caja": [
+    0.133,
+    0.683,
+    0.293,
+    0.713
+   ],
+   "h": 0.0292,
+   "contraste": 108.0
+  }
+ ],
+ "_descartados": [
+  {
+   "t0": 0.97,
+   "t1": 2.7,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_movil"
+  },
+  {
+   "t0": 1.03,
+   "t1": 2.63,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_movil"
+  },
+  {
+   "t0": 1.03,
+   "t1": 2.77,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_movil"
+  },
+  {
+   "t0": 1.93,
+   "t1": 2.83,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_movil"
+  },
+  {
+   "t0": 3.3,
+   "t1": 5.4,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "solo_salida_movil"
+  },
+  {
+   "t0": 6.27,
+   "t1": 7.4,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "solo_entrada_movil"
+  },
+  {
+   "t0": 6.87,
+   "t1": 7.5,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "solo_entrada_movil"
+  },
+  {
+   "t0": 11.3,
+   "t1": 13.37,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "solo_salida_movil"
+  },
+  {
+   "t0": 17.77,
+   "t1": 18.4,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "solo_entrada_movil"
+  },
+  {
+   "t0": 21.63,
+   "t1": 22.93,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "solo_entrada_movil"
+  },
+  {
+   "t0": 27.87,
+   "t1": 28.87,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "solo_salida"
+  },
+  {
+   "t0": 28.7,
+   "t1": 29.63,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "solo_entrada_movil"
+  }
+ ],
+ "_lineas_ocr_dirigido": [
+  {
+   "t": 1.61,
+   "txt": "Cutntohay guepublicar",
+   "sc": 0.902,
+   "x0": 0.1778,
+   "y0": 0.0667,
+   "x1": 0.8463,
+   "y1": 0.1042,
+   "con": 136.0
+  },
+  {
+   "t": 1.61,
+   "txt": "PARA CRECER",
+   "sc": 0.946,
+   "x0": 0.0741,
+   "y0": 0.101,
+   "x1": 0.9241,
+   "y1": 0.1885,
+   "con": 24.0
+  },
+  {
+   "t": 1.61,
+   "txt": "ENINSTAGRAM?",
+   "sc": 0.965,
+   "x0": 0.1204,
+   "y0": 0.1927,
+   "x1": 0.8796,
+   "y1": 0.2573,
+   "con": 99.0
+  },
+  {
+   "t": 1.69,
+   "txt": "Cutntohay guepublicar",
+   "sc": 0.902,
+   "x0": 0.1778,
+   "y0": 0.0667,
+   "x1": 0.8463,
+   "y1": 0.1042,
+   "con": 136.0
+  },
+  {
+   "t": 1.69,
+   "txt": "PARA CRECER",
+   "sc": 0.945,
+   "x0": 0.0741,
+   "y0": 0.1,
+   "x1": 0.9241,
+   "y1": 0.1896,
+   "con": 24.0
+  },
+  {
+   "t": 1.69,
+   "txt": "ENINSTAGRAM?",
+   "sc": 0.953,
+   "x0": 0.1204,
+   "y0": 0.1927,
+   "x1": 0.8796,
+   "y1": 0.2573,
+   "con": 100.0
+  },
+  {
+   "t": 1.85,
+   "txt": "Cutntohay guepublicar",
+   "sc": 0.902,
+   "x0": 0.1778,
+   "y0": 0.0667,
+   "x1": 0.8463,
+   "y1": 0.1042,
+   "con": 136.0
+  },
+  {
+   "t": 1.85,
+   "txt": "PARA CRECER",
+   "sc": 0.945,
+   "x0": 0.0741,
+   "y0": 0.1,
+   "x1": 0.9241,
+   "y1": 0.1896,
+   "con": 24.0
+  },
+  {
+   "t": 1.85,
+   "txt": "ENINSTAGRAM?",
+   "sc": 0.979,
+   "x0": 0.1204,
+   "y0": 0.1927,
+   "x1": 0.8796,
+   "y1": 0.2573,
+   "con": 99.0
+  },
+  {
+   "t": 2.28,
+   "txt": "Cutntohay guepublicar",
+   "sc": 0.901,
+   "x0": 0.1778,
+   "y0": 0.0667,
+   "x1": 0.8463,
+   "y1": 0.1042,
+   "con": 136.0
+  },
+  {
+   "t": 2.28,
+   "txt": "PARA CRECER",
+   "sc": 0.947,
+   "x0": 0.0741,
+   "y0": 0.101,
+   "x1": 0.9241,
+   "y1": 0.1885,
+   "con": 25.0
+  },
+  {
+   "t": 2.28,
+   "txt": "ENINSTAGRAM?",
+   "sc": 0.978,
+   "x0": 0.1204,
+   "y0": 0.1927,
+   "x1": 0.8796,
+   "y1": 0.2562,
+   "con": 91.0
+  },
+  {
+   "t": 4.13,
+   "txt": "TIENES QUE PUBLICAR",
+   "sc": 0.949,
+   "x0": 0.1019,
+   "y0": 0.6156,
+   "x1": 0.8963,
+   "y1": 0.6667,
+   "con": 230.0
+  },
+  {
+   "t": 4.72,
+   "txt": "2-3REELS",
+   "sc": 0.98,
+   "x0": 0.263,
+   "y0": 0.5938,
+   "x1": 0.7278,
+   "y1": 0.6562,
+   "con": 150.0
+  },
+  {
+   "t": 7.13,
+   "txt": "Ms",
+   "sc": 0.9,
+   "x0": 0.6,
+   "y0": 0.2875,
+   "x1": 0.8556,
+   "y1": 0.3479,
+   "con": 16.0
+  },
+  {
+   "t": 7.13,
+   "txt": "M×|J",
+   "sc": 0.696,
+   "x0": 0.213,
+   "y0": 0.2969,
+   "x1": 0.6333,
+   "y1": 0.3427,
+   "con": 18.0
+  },
+  {
+   "t": 7.17,
+   "txt": "MXJI",
+   "sc": 0.696,
+   "x0": 0.2167,
+   "y0": 0.301,
+   "x1": 0.6185,
+   "y1": 0.3427,
+   "con": 21.0
+  },
+  {
+   "t": 7.17,
+   "txt": "Ms",
+   "sc": 0.877,
+   "x0": 0.6148,
+   "y0": 0.2927,
+   "x1": 0.8426,
+   "y1": 0.3448,
+   "con": 17.0
+  },
+  {
+   "t": 7.25,
+   "txt": "M|X|JIVSD",
+   "sc": 0.611,
+   "x0": 0.2037,
+   "y0": 0.2854,
+   "x1": 0.8722,
+   "y1": 0.3563,
+   "con": 13.0
+  },
+  {
+   "t": 9.23,
+   "txt": "16:34 Lunes 19 de octubre",
+   "sc": 0.938,
+   "x0": 0.0333,
+   "y0": 0.0042,
+   "x1": 0.313,
+   "y1": 0.0208,
+   "con": 51.0
+  },
+  {
+   "t": 9.23,
+   "txt": "Sin titulo39",
+   "sc": 0.968,
+   "x0": 0.1037,
+   "y0": 0.0354,
+   "x1": 0.2593,
+   "y1": 0.0521,
+   "con": 68.0
+  },
+  {
+   "t": 9.23,
+   "txt": "MXJ",
+   "sc": 0.832,
+   "x0": 0.2519,
+   "y0": 0.1802,
+   "x1": 0.7296,
+   "y1": 0.2531,
+   "con": 24.0
+  },
+  {
+   "t": 9.23,
+   "txt": "DEJA MINIMO",
+   "sc": 0.967,
+   "x0": 0.2815,
+   "y0": 0.626,
+   "x1": 0.7148,
+   "y1": 0.6771,
+   "con": 130.0
+  },
+  {
+   "t": 9.23,
+   "txt": "24HRS",
+   "sc": 0.991,
+   "x0": 0.2315,
+   "y0": 0.6771,
+   "x1": 0.7685,
+   "y1": 0.7948,
+   "con": 55.0
+  },
+  {
+   "t": 9.23,
+   "txt": "ENTRE VIDEOS",
+   "sc": 0.929,
+   "x0": 0.2685,
+   "y0": 0.7948,
+   "x1": 0.7352,
+   "y1": 0.8438,
+   "con": 141.0
+  },
+  {
+   "t": 10.53,
+   "txt": "16:34 Lunes 19 de octubre",
+   "sc": 0.948,
+   "x0": 0.0111,
+   "y0": 0.0094,
+   "x1": 0.2944,
+   "y1": 0.0292,
+   "con": 50.0
+  },
+  {
+   "t": 10.53,
+   "txt": "Sin titulo39",
+   "sc": 0.974,
+   "x0": 0.0833,
+   "y0": 0.0406,
+   "x1": 0.2389,
+   "y1": 0.0604,
+   "con": 70.5
+  },
+  {
+   "t": 10.53,
+   "txt": "MX1JlM",
+   "sc": 0.585,
+   "x0": 0.2185,
+   "y0": 0.175,
+   "x1": 0.9278,
+   "y1": 0.2635,
+   "con": 17.0
+  },
+  {
+   "t": 10.53,
+   "txt": "Hh2",
+   "sc": 0.985,
+   "x0": 0.187,
+   "y0": 0.4562,
+   "x1": 0.3111,
+   "y1": 0.4948,
+   "con": 59.0
+  },
+  {
+   "t": 10.53,
+   "txt": "DEJA MINIMO",
+   "sc": 0.982,
+   "x0": 0.2852,
+   "y0": 0.626,
+   "x1": 0.7167,
+   "y1": 0.6771,
+   "con": 93.0
+  },
+  {
+   "t": 10.53,
+   "txt": "24HRS",
+   "sc": 0.993,
+   "x0": 0.2333,
+   "y0": 0.6781,
+   "x1": 0.7685,
+   "y1": 0.7937,
+   "con": 45.0
+  },
+  {
+   "t": 10.53,
+   "txt": "ENTRE VIDEOS",
+   "sc": 0.953,
+   "x0": 0.2704,
+   "y0": 0.7969,
+   "x1": 0.7352,
+   "y1": 0.8427,
+   "con": 116.0
+  },
+  {
+   "t": 11.69,
+   "txt": "XV",
+   "sc": 0.726,
+   "x0": 0.3444,
+   "y0": 0.1542,
+   "x1": 0.5315,
+   "y1": 0.1802,
+   "con": 159.0
+  },
+  {
+   "t": 11.69,
+   "txt": "MALO BUENO VIRAL",
+   "sc": 0.958,
+   "x0": 0.2981,
+   "y0": 0.1844,
+   "x1": 0.6889,
+   "y1": 0.2052,
+   "con": 152.1
+  },
+  {
+   "t": 11.69,
+   "txt": "+90seg",
+   "sc": 0.992,
+   "x0": 0.3019,
+   "y0": 0.2052,
+   "x1": 0.4222,
+   "y1": 0.2281,
+   "con": 109.0
+  },
+  {
+   "t": 11.69,
+   "txt": "80seg",
+   "sc": 0.992,
+   "x0": 0.4519,
+   "y0": 0.2062,
+   "x1": 0.5481,
+   "y1": 0.226,
+   "con": 105.0
+  },
+  {
+   "t": 11.69,
+   "txt": "1.2M",
+   "sc": 0.997,
+   "x0": 0.3185,
+   "y0": 0.5208,
+   "x1": 0.3926,
+   "y1": 0.5417,
+   "con": 198.0
+  },
+  {
+   "t": 13.1,
+   "txt": "MALO BUENO VIRAL",
+   "sc": 0.96,
+   "x0": 0.2981,
+   "y0": 0.1844,
+   "x1": 0.6907,
+   "y1": 0.2052,
+   "con": 153.0
+  },
+  {
+   "t": 13.1,
+   "txt": "+90seg",
+   "sc": 0.994,
+   "x0": 0.3019,
+   "y0": 0.2052,
+   "x1": 0.4222,
+   "y1": 0.2281,
+   "con": 109.0
+  },
+  {
+   "t": 13.1,
+   "txt": "80seg",
+   "sc": 0.991,
+   "x0": 0.45,
+   "y0": 0.2052,
+   "x1": 0.5481,
+   "y1": 0.2271,
+   "con": 103.0
+  },
+  {
+   "t": 13.1,
+   "txt": "1.2M",
+   "sc": 0.998,
+   "x0": 0.3167,
+   "y0": 0.5208,
+   "x1": 0.3926,
+   "y1": 0.5406,
+   "con": 164.2
+  },
+  {
+   "t": 13.1,
+   "txt": "DE GANAR ALCANCE",
+   "sc": 0.949,
+   "x0": 0.15,
+   "y0": 0.5823,
+   "x1": 0.8481,
+   "y1": 0.6323,
+   "con": 129.0
+  },
+  {
+   "t": 13.1,
+   "txt": "ORGANICO",
+   "sc": 0.982,
+   "x0": 0.1296,
+   "y0": 0.6375,
+   "x1": 0.8685,
+   "y1": 0.7469,
+   "con": 63.0
+  },
+  {
+   "t": 17.11,
+   "txt": "tumadreanna",
+   "sc": 0.962,
+   "x0": 0.1667,
+   "y0": 0.0906,
+   "x1": 0.3037,
+   "y1": 0.1042,
+   "con": 158.0
+  },
+  {
+   "t": 17.11,
+   "txt": "Sugerencia para ti",
+   "sc": 0.996,
+   "x0": 0.1648,
+   "y0": 0.1042,
+   "x1": 0.3037,
+   "y1": 0.1177,
+   "con": 133.0
+  },
+  {
+   "t": 17.11,
+   "txt": "Seguir",
+   "sc": 0.943,
+   "x0": 0.413,
+   "y0": 0.0948,
+   "x1": 0.4778,
+   "y1": 0.1115,
+   "con": 127.3
+  },
+  {
+   "t": 17.11,
+   "txt": "2/6",
+   "sc": 0.983,
+   "x0": 0.487,
+   "y0": 0.1333,
+   "x1": 0.5222,
+   "y1": 0.1479,
+   "con": 100.5
+  },
+  {
+   "t": 17.11,
+   "txt": "TRANQUILA",
+   "sc": 0.997,
+   "x0": 0.1352,
+   "y0": 0.1542,
+   "x1": 0.4944,
+   "y1": 0.2052,
+   "con": 201.0
+  },
+  {
+   "t": 17.11,
+   "txt": "sobre..",
+   "sc": 0.915,
+   "x0": 0.3778,
+   "y0": 0.2062,
+   "x1": 0.4648,
+   "y1": 0.2219,
+   "con": 55.0
+  },
+  {
+   "t": 17.11,
+   "txt": "Ganchos",
+   "sc": 0.993,
+   "x0": 0.4056,
+   "y0": 0.2427,
+   "x1": 0.5019,
+   "y1": 0.2573,
+   "con": 133.0
+  },
+  {
+   "t": 17.11,
+   "txt": "Guiones",
+   "sc": 0.99,
+   "x0": 0.1407,
+   "y0": 0.2854,
+   "x1": 0.2296,
+   "y1": 0.3,
+   "con": 125.0
+  },
+  {
+   "t": 17.11,
+   "txt": "Formatos",
+   "sc": 0.994,
+   "x0": 0.4111,
+   "y0": 0.3302,
+   "x1": 0.513,
+   "y1": 0.3448,
+   "con": 127.1
+  },
+  {
+   "t": 17.11,
+   "txt": "STOP",
+   "sc": 0.987,
+   "x0": 0.3537,
+   "y0": 0.3531,
+   "x1": 0.4315,
+   "y1": 0.3677,
+   "con": 101.3
+  },
+  {
+   "t": 17.11,
+   "txt": "De esd",
+   "sc": 0.929,
+   "x0": 0.2481,
+   "y0": 0.4167,
+   "x1": 0.3019,
+   "y1": 0.4302,
+   "con": 140.4
+  },
+  {
+   "t": 17.11,
+   "txt": "he encargo yo",
+   "sc": 0.918,
+   "x0": 0.3148,
+   "y0": 0.4188,
+   "x1": 0.4333,
+   "y1": 0.4313,
+   "con": 127.6
+  },
+  {
+   "t": 17.11,
+   "txt": "Q518",
+   "sc": 0.946,
+   "x0": 0.1593,
+   "y0": 0.4792,
+   "x1": 0.2333,
+   "y1": 0.499,
+   "con": 170.1
+  },
+  {
+   "t": 17.11,
+   "txt": "61",
+   "sc": 0.997,
+   "x0": 0.3426,
+   "y0": 0.4844,
+   "x1": 0.3611,
+   "y1": 0.4938,
+   "con": 196.0
+  },
+  {
+   "t": 17.22,
+   "txt": "tumadreanna",
+   "sc": 0.962,
+   "x0": 0.1667,
+   "y0": 0.0906,
+   "x1": 0.3037,
+   "y1": 0.1042,
+   "con": 158.0
+  },
+  {
+   "t": 17.22,
+   "txt": "Sugerencia para ti",
+   "sc": 0.996,
+   "x0": 0.1648,
+   "y0": 0.1042,
+   "x1": 0.3037,
+   "y1": 0.1177,
+   "con": 134.6
+  },
+  {
+   "t": 17.22,
+   "txt": "Seguir",
+   "sc": 0.942,
+   "x0": 0.413,
+   "y0": 0.0948,
+   "x1": 0.4778,
+   "y1": 0.1115,
+   "con": 127.3
+  },
+  {
+   "t": 17.22,
+   "txt": "2/6",
+   "sc": 0.982,
+   "x0": 0.487,
+   "y0": 0.1333,
+   "x1": 0.5222,
+   "y1": 0.1479,
+   "con": 100.0
+  },
+  {
+   "t": 17.22,
+   "txt": "TRANQUILA",
+   "sc": 0.997,
+   "x0": 0.1352,
+   "y0": 0.1552,
+   "x1": 0.4944,
+   "y1": 0.2031,
+   "con": 200.0
+  },
+  {
+   "t": 17.22,
+   "txt": "sobre..",
+   "sc": 0.915,
+   "x0": 0.3778,
+   "y0": 0.2062,
+   "x1": 0.4648,
+   "y1": 0.2219,
+   "con": 56.0
+  },
+  {
+   "t": 17.22,
+   "txt": "Ganchos",
+   "sc": 0.993,
+   "x0": 0.4056,
+   "y0": 0.2427,
+   "x1": 0.5019,
+   "y1": 0.2573,
+   "con": 133.0
+  },
+  {
+   "t": 17.22,
+   "txt": "Guiones",
+   "sc": 0.99,
+   "x0": 0.1407,
+   "y0": 0.2854,
+   "x1": 0.2296,
+   "y1": 0.3,
+   "con": 125.0
+  },
+  {
+   "t": 17.22,
+   "txt": "Formatos",
+   "sc": 0.994,
+   "x0": 0.4111,
+   "y0": 0.3302,
+   "x1": 0.513,
+   "y1": 0.3448,
+   "con": 127.1
+  },
+  {
+   "t": 17.22,
+   "txt": "STOP",
+   "sc": 0.982,
+   "x0": 0.3537,
+   "y0": 0.3531,
+   "x1": 0.4315,
+   "y1": 0.3677,
+   "con": 101.3
+  },
+  {
+   "t": 17.22,
+   "txt": "De esd",
+   "sc": 0.828,
+   "x0": 0.2463,
+   "y0": 0.4167,
+   "x1": 0.3019,
+   "y1": 0.4302,
+   "con": 131.0
+  },
+  {
+   "t": 17.22,
+   "txt": "le encargo yo",
+   "sc": 0.884,
+   "x0": 0.3185,
+   "y0": 0.4188,
+   "x1": 0.4333,
+   "y1": 0.4313,
+   "con": 127.7
+  },
+  {
+   "t": 17.22,
+   "txt": "Q518",
+   "sc": 0.936,
+   "x0": 0.1574,
+   "y0": 0.4792,
+   "x1": 0.2333,
+   "y1": 0.499,
+   "con": 170.0
+  },
+  {
+   "t": 18.15,
+   "txt": "tumadreanna",
+   "sc": 0.964,
+   "x0": 0.1667,
+   "y0": 0.0906,
+   "x1": 0.3037,
+   "y1": 0.1042,
+   "con": 158.0
+  },
+  {
+   "t": 18.15,
+   "txt": "Ella Joy Meir Open Up Th",
+   "sc": 0.946,
+   "x0": 0.1667,
+   "y0": 0.1031,
+   "x1": 0.3852,
+   "y1": 0.1177,
+   "con": 136.0
+  },
+  {
+   "t": 18.15,
+   "txt": "Seguir",
+   "sc": 0.943,
+   "x0": 0.413,
+   "y0": 0.0948,
+   "x1": 0.4778,
+   "y1": 0.1115,
+   "con": 127.3
+  },
+  {
+   "t": 18.15,
+   "txt": "TUMADRE.",
+   "sc": 0.977,
+   "x0": 0.2648,
+   "y0": 0.1354,
+   "x1": 0.3759,
+   "y1": 0.149,
+   "con": 201.1
+  },
+  {
+   "t": 18.15,
+   "txt": "3/6",
+   "sc": 0.968,
+   "x0": 0.4852,
+   "y0": 0.1333,
+   "x1": 0.5259,
+   "y1": 0.1469,
+   "con": 78.0
+  },
+  {
+   "t": 18.15,
+   "txt": "CASO REAL",
+   "sc": 0.901,
+   "x0": 0.2778,
+   "y0": 0.1573,
+   "x1": 0.3648,
+   "y1": 0.1729,
+   "con": 70.0
+  },
+  {
+   "t": 18.15,
+   "txt": "COMO TRISTAN,QUELLEVABA",
+   "sc": 0.969,
+   "x0": 0.1667,
+   "y0": 0.1823,
+   "x1": 0.4796,
+   "y1": 0.2021,
+   "con": 224.0
+  },
+  {
+   "t": 18.15,
+   "txt": "3ANOSSINPASARDE5MILVISITAS",
+   "sc": 0.99,
+   "x0": 0.1241,
+   "y0": 0.2062,
+   "x1": 0.5185,
+   "y1": 0.2271,
+   "con": 141.0
+  },
+  {
+   "t": 18.15,
+   "txt": "Hoy tiene casi300.000 sejidores",
+   "sc": 0.949,
+   "x0": 0.15,
+   "y0": 0.3906,
+   "x1": 0.4944,
+   "y1": 0.4052,
+   "con": 118.0
+  },
+  {
+   "t": 18.15,
+   "txt": "y le entran clientes ca a dia.",
+   "sc": 0.957,
+   "x0": 0.1759,
+   "y0": 0.4073,
+   "x1": 0.4667,
+   "y1": 0.4229,
+   "con": 97.0
+  },
+  {
+   "t": 18.15,
+   "txt": "Q5182",
+   "sc": 0.758,
+   "x0": 0.1537,
+   "y0": 0.476,
+   "x1": 0.3,
+   "y1": 0.499,
+   "con": 127.0
+  },
+  {
+   "t": 18.17,
+   "txt": "tumadreanna",
+   "sc": 0.958,
+   "x0": 0.1667,
+   "y0": 0.0906,
+   "x1": 0.3037,
+   "y1": 0.1042,
+   "con": 158.0
+  },
+  {
+   "t": 18.17,
+   "txt": "Ella Joy Meir - Open Up Th..",
+   "sc": 0.913,
+   "x0": 0.1667,
+   "y0": 0.1031,
+   "x1": 0.3852,
+   "y1": 0.1177,
+   "con": 136.0
+  },
+  {
+   "t": 18.17,
+   "txt": "Seguir",
+   "sc": 0.943,
+   "x0": 0.413,
+   "y0": 0.0948,
+   "x1": 0.4778,
+   "y1": 0.1115,
+   "con": 127.3
+  },
+  {
+   "t": 18.17,
+   "txt": "TUMADRE.",
+   "sc": 0.982,
+   "x0": 0.1352,
+   "y0": 0.1354,
+   "x1": 0.2463,
+   "y1": 0.149,
+   "con": 207.1
+  },
+  {
+   "t": 18.17,
+   "txt": "3/6",
+   "sc": 0.984,
+   "x0": 0.4889,
+   "y0": 0.1344,
+   "x1": 0.5222,
+   "y1": 0.1458,
+   "con": 92.6
+  },
+  {
+   "t": 18.17,
+   "txt": "CASO REAL",
+   "sc": 0.945,
+   "x0": 0.1463,
+   "y0": 0.1573,
+   "x1": 0.237,
+   "y1": 0.1729,
+   "con": 73.0
+  },
+  {
+   "t": 18.17,
+   "txt": "0COMO SIMC",
+   "sc": 0.883,
+   "x0": 0.4315,
+   "y0": 0.1531,
+   "x1": 0.5519,
+   "y1": 0.1688,
+   "con": 239.6
+  },
+  {
+   "t": 18.17,
+   "txt": "TRISTAN,QUE LLEVABA",
+   "sc": 0.965,
+   "x0": 0.1019,
+   "y0": 0.1812,
+   "x1": 0.35,
+   "y1": 0.2021,
+   "con": 226.0
+  },
+  {
+   "t": 18.17,
+   "txt": "INPASARDE5MILVISITAS",
+   "sc": 0.994,
+   "x0": 0.0963,
+   "y0": 0.2073,
+   "x1": 0.387,
+   "y1": 0.2271,
+   "con": 140.0
+  },
+  {
+   "t": 18.17,
+   "txt": "ecasi300.000 seguidores",
+   "sc": 0.968,
+   "x0": 0.0963,
+   "y0": 0.3906,
+   "x1": 0.3648,
+   "y1": 0.4062,
+   "con": 123.0
+  },
+  {
+   "t": 18.17,
+   "txt": "ntran clientes cada dia.",
+   "sc": 0.966,
+   "x0": 0.0963,
+   "y0": 0.4083,
+   "x1": 0.3352,
+   "y1": 0.4219,
+   "con": 104.0
+  },
+  {
+   "t": 18.17,
+   "txt": "ysu pr",
+   "sc": 0.917,
+   "x0": 0.487,
+   "y0": 0.4167,
+   "x1": 0.55,
+   "y1": 0.4302,
+   "con": 132.0
+  },
+  {
+   "t": 18.17,
+   "txt": "Q518",
+   "sc": 0.749,
+   "x0": 0.1537,
+   "y0": 0.476,
+   "x1": 0.3,
+   "y1": 0.499,
+   "con": 130.0
+  },
+  {
+   "t": 22.31,
+   "txt": "1 DIA",
+   "sc": 0.795,
+   "x0": 0.3389,
+   "y0": 0.6615,
+   "x1": 0.6722,
+   "y1": 0.7771,
+   "con": 79.0
+  },
+  {
+   "t": 22.31,
+   "txt": "SIN HISTORIAS",
+   "sc": 0.977,
+   "x0": 0.2111,
+   "y0": 0.7719,
+   "x1": 0.787,
+   "y1": 0.8313,
+   "con": 128.0
+  },
+  {
+   "t": 29.3,
+   "txt": "tristanelsubastero",
+   "sc": 0.996,
+   "x0": 0.3593,
+   "y0": 0.124,
+   "x1": 0.6444,
+   "y1": 0.1437,
+   "con": 229.0
+  },
+  {
+   "t": 29.3,
+   "txt": "Tristan el Subastero",
+   "sc": 0.988,
+   "x0": 0.3593,
+   "y0": 0.149,
+   "x1": 0.5333,
+   "y1": 0.1635,
+   "con": 155.5
+  },
+  {
+   "t": 29.3,
+   "txt": "282posts295Kfollowers",
+   "sc": 0.987,
+   "x0": 0.3593,
+   "y0": 0.1719,
+   "x1": 0.6204,
+   "y1": 0.1865,
+   "con": 158.0
+  },
+  {
+   "t": 29.3,
+   "txt": "376following",
+   "sc": 0.993,
+   "x0": 0.6074,
+   "y0": 0.1698,
+   "x1": 0.737,
+   "y1": 0.1875,
+   "con": 156.0
+  },
+  {
+   "t": 29.3,
+   "txt": "Subastero desde hace mas de 30 anios",
+   "sc": 0.949,
+   "x0": 0.3593,
+   "y0": 0.201,
+   "x1": 0.6926,
+   "y1": 0.2167,
+   "con": 160.6
+  },
+  {
+   "t": 29.3,
+   "txt": "Creador del primer curso de subastasjudiciales en Espana",
+   "sc": 0.965,
+   "x0": 0.3593,
+   "y0": 0.2135,
+   "x1": 0.8593,
+   "y1": 0.2313,
+   "con": 138.0
+  },
+  {
+   "t": 29.3,
+   "txt": "#TOPsubastas",
+   "sc": 0.977,
+   "x0": 0.3593,
+   "y0": 0.2281,
+   "x1": 0.4889,
+   "y1": 0.2448,
+   "con": 153.0
+  },
+  {
+   "t": 29.3,
+   "txt": "Apuntate_more",
+   "sc": 0.935,
+   "x0": 0.3611,
+   "y0": 0.2417,
+   "x1": 0.5407,
+   "y1": 0.2604,
+   "con": 129.0
+  },
+  {
+   "t": 29.3,
+   "txt": "linktr.ee/tristanelsubastero",
+   "sc": 0.978,
+   "x0": 0.3593,
+   "y0": 0.2562,
+   "x1": 0.6296,
+   "y1": 0.2781,
+   "con": 89.0
+  },
+  {
+   "t": 29.3,
+   "txt": "tristanelsubastero",
+   "sc": 0.987,
+   "x0": 0.6426,
+   "y0": 0.2573,
+   "x1": 0.8315,
+   "y1": 0.274,
+   "con": 180.0
+  },
+  {
+   "t": 29.33,
+   "txt": "tristanelsubastero",
+   "sc": 0.992,
+   "x0": 0.3593,
+   "y0": 0.124,
+   "x1": 0.6463,
+   "y1": 0.1437,
+   "con": 229.0
+  },
+  {
+   "t": 29.33,
+   "txt": "Tristan el Subastero",
+   "sc": 0.988,
+   "x0": 0.3593,
+   "y0": 0.149,
+   "x1": 0.5333,
+   "y1": 0.1635,
+   "con": 155.5
+  },
+  {
+   "t": 29.33,
+   "txt": "282posts295Kfollowers",
+   "sc": 0.987,
+   "x0": 0.3593,
+   "y0": 0.1719,
+   "x1": 0.6204,
+   "y1": 0.1865,
+   "con": 158.0
+  },
+  {
+   "t": 29.33,
+   "txt": "376following",
+   "sc": 0.993,
+   "x0": 0.6074,
+   "y0": 0.1698,
+   "x1": 0.737,
+   "y1": 0.1875,
+   "con": 156.0
+  },
+  {
+   "t": 29.33,
+   "txt": "Subastero desde hace mas de 30 anios",
+   "sc": 0.949,
+   "x0": 0.3593,
+   "y0": 0.201,
+   "x1": 0.6926,
+   "y1": 0.2167,
+   "con": 160.6
+  },
+  {
+   "t": 29.33,
+   "txt": "Creador del primer curso desubastas judiciales enEspana",
+   "sc": 0.942,
+   "x0": 0.3593,
+   "y0": 0.2135,
+   "x1": 0.8593,
+   "y1": 0.2313,
+   "con": 138.0
+  },
+  {
+   "t": 29.33,
+   "txt": "#TOPsubastas",
+   "sc": 0.977,
+   "x0": 0.3593,
+   "y0": 0.2281,
+   "x1": 0.4889,
+   "y1": 0.2448,
+   "con": 153.0
+  },
+  {
+   "t": 29.33,
+   "txt": "Apuntate_more",
+   "sc": 0.935,
+   "x0": 0.3611,
+   "y0": 0.2417,
+   "x1": 0.5407,
+   "y1": 0.2604,
+   "con": 129.0
+  },
+  {
+   "t": 29.33,
+   "txt": "linktr.ee/tristanelsubastero",
+   "sc": 0.954,
+   "x0": 0.3593,
+   "y0": 0.2562,
+   "x1": 0.6296,
+   "y1": 0.2781,
+   "con": 89.0
+  },
+  {
+   "t": 29.33,
+   "txt": "tristanelsubastero",
+   "sc": 0.987,
+   "x0": 0.6426,
+   "y0": 0.2573,
+   "x1": 0.8315,
+   "y1": 0.274,
+   "con": 180.0
+  },
+  {
+   "t": 33.0,
+   "txt": "COMENTA:",
+   "sc": 0.99,
+   "x0": 0.1333,
+   "y0": 0.6833,
+   "x1": 0.2926,
+   "y1": 0.7125,
+   "con": 108.0
+  },
+  {
+   "t": 33.0,
+   "txt": "YO",
+   "sc": 0.953,
+   "x0": 0.4611,
+   "y0": 0.7208,
+   "x1": 0.5352,
+   "y1": 0.7625,
+   "con": 254.0
+  }
+ ],
+ "textos_dirigidos": [
+  {
+   "texto": "Cutntohay guepublicar",
+   "t": 1.61,
+   "caja": [
+    0.178,
+    0.067,
+    0.846,
+    0.104
+   ],
+   "h": 0.0375,
+   "contraste": 136.0
+  },
+  {
+   "texto": "PARA CRECER",
+   "t": 1.61,
+   "caja": [
+    0.074,
+    0.101,
+    0.924,
+    0.189
+   ],
+   "h": 0.0875,
+   "contraste": 24.0
+  },
+  {
+   "texto": "Cutntohay guepublicar",
+   "t": 1.69,
+   "caja": [
+    0.178,
+    0.067,
+    0.846,
+    0.104
+   ],
+   "h": 0.0375,
+   "contraste": 136.0
+  },
+  {
+   "texto": "PARA CRECER",
+   "t": 1.69,
+   "caja": [
+    0.074,
+    0.1,
+    0.924,
+    0.19
+   ],
+   "h": 0.0896,
+   "contraste": 24.0
+  },
+  {
+   "texto": "Cutntohay guepublicar",
+   "t": 1.85,
+   "caja": [
+    0.178,
+    0.067,
+    0.846,
+    0.104
+   ],
+   "h": 0.0375,
+   "contraste": 136.0
+  },
+  {
+   "texto": "PARA CRECER",
+   "t": 1.85,
+   "caja": [
+    0.074,
+    0.1,
+    0.924,
+    0.19
+   ],
+   "h": 0.0896,
+   "contraste": 24.0
+  },
+  {
+   "texto": "Cutntohay guepublicar",
+   "t": 2.28,
+   "caja": [
+    0.178,
+    0.067,
+    0.846,
+    0.104
+   ],
+   "h": 0.0375,
+   "contraste": 136.0
+  },
+  {
+   "texto": "PARA CRECER",
+   "t": 2.28,
+   "caja": [
+    0.074,
+    0.101,
+    0.924,
+    0.189
+   ],
+   "h": 0.0875,
+   "contraste": 25.0
+  },
+  {
+   "texto": "MXJI",
+   "t": 7.17,
+   "caja": [
+    0.217,
+    0.301,
+    0.619,
+    0.343
+   ],
+   "h": 0.0417,
+   "contraste": 21.0
+  },
+  {
+   "texto": "16:34 Lunes 19 de octubre",
+   "t": 9.23,
+   "caja": [
+    0.033,
+    0.004,
+    0.313,
+    0.021
+   ],
+   "h": 0.0166,
+   "contraste": 51.0
+  },
+  {
+   "texto": "Sin titulo39",
+   "t": 9.23,
+   "caja": [
+    0.104,
+    0.035,
+    0.259,
+    0.052
+   ],
+   "h": 0.0167,
+   "contraste": 68.0
+  },
+  {
+   "texto": "ENTRE VIDEOS",
+   "t": 9.23,
+   "caja": [
+    0.269,
+    0.795,
+    0.735,
+    0.844
+   ],
+   "h": 0.049,
+   "contraste": 141.0
+  },
+  {
+   "texto": "16:34 Lunes 19 de octubre Sin titulo39",
+   "t": 10.53,
+   "caja": [
+    0.011,
+    0.009,
+    0.294,
+    0.06
+   ],
+   "h": 0.0198,
+   "contraste": 70.5
+  },
+  {
+   "texto": "MX1JlM",
+   "t": 10.53,
+   "caja": [
+    0.218,
+    0.175,
+    0.928,
+    0.264
+   ],
+   "h": 0.0885,
+   "contraste": 17.0
+  },
+  {
+   "texto": "ENTRE VIDEOS",
+   "t": 10.53,
+   "caja": [
+    0.27,
+    0.797,
+    0.735,
+    0.843
+   ],
+   "h": 0.0458,
+   "contraste": 116.0
+  },
+  {
+   "texto": "XV MALO BUENO VIRAL 80seg +90seg",
+   "t": 11.69,
+   "caja": [
+    0.298,
+    0.154,
+    0.689,
+    0.228
+   ],
+   "h": 0.0218,
+   "contraste": 159.0
+  },
+  {
+   "texto": "MALO BUENO VIRAL 80seg +90seg",
+   "t": 13.1,
+   "caja": [
+    0.298,
+    0.184,
+    0.691,
+    0.228
+   ],
+   "h": 0.0219,
+   "contraste": 153.0
+  },
+  {
+   "texto": "ORGANICO",
+   "t": 13.1,
+   "caja": [
+    0.13,
+    0.637,
+    0.869,
+    0.747
+   ],
+   "h": 0.1094,
+   "contraste": 63.0
+  },
+  {
+   "texto": "tumadreanna Sugerencia para ti",
+   "t": 17.11,
+   "caja": [
+    0.165,
+    0.091,
+    0.304,
+    0.118
+   ],
+   "h": 0.0135,
+   "contraste": 158.0
+  },
+  {
+   "texto": "Seguir",
+   "t": 17.11,
+   "caja": [
+    0.413,
+    0.095,
+    0.478,
+    0.112
+   ],
+   "h": 0.0167,
+   "contraste": 127.3
+  },
+  {
+   "texto": "TRANQUILA",
+   "t": 17.11,
+   "caja": [
+    0.135,
+    0.154,
+    0.494,
+    0.205
+   ],
+   "h": 0.051,
+   "contraste": 201.0
+  },
+  {
+   "texto": "sobre..",
+   "t": 17.11,
+   "caja": [
+    0.378,
+    0.206,
+    0.465,
+    0.222
+   ],
+   "h": 0.0157,
+   "contraste": 55.0
+  },
+  {
+   "texto": "Ganchos",
+   "t": 17.11,
+   "caja": [
+    0.406,
+    0.243,
+    0.502,
+    0.257
+   ],
+   "h": 0.0146,
+   "contraste": 133.0
+  },
+  {
+   "texto": "Guiones",
+   "t": 17.11,
+   "caja": [
+    0.141,
+    0.285,
+    0.23,
+    0.3
+   ],
+   "h": 0.0146,
+   "contraste": 125.0
+  },
+  {
+   "texto": "Formatos",
+   "t": 17.11,
+   "caja": [
+    0.411,
+    0.33,
+    0.513,
+    0.345
+   ],
+   "h": 0.0146,
+   "contraste": 127.1
+  },
+  {
+   "texto": "STOP",
+   "t": 17.11,
+   "caja": [
+    0.354,
+    0.353,
+    0.431,
+    0.368
+   ],
+   "h": 0.0146,
+   "contraste": 101.3
+  },
+  {
+   "texto": "De esd",
+   "t": 17.11,
+   "caja": [
+    0.248,
+    0.417,
+    0.302,
+    0.43
+   ],
+   "h": 0.0135,
+   "contraste": 140.4
+  },
+  {
+   "texto": "he encargo yo",
+   "t": 17.11,
+   "caja": [
+    0.315,
+    0.419,
+    0.433,
+    0.431
+   ],
+   "h": 0.0125,
+   "contraste": 127.6
+  },
+  {
+   "texto": "tumadreanna Sugerencia para ti",
+   "t": 17.22,
+   "caja": [
+    0.165,
+    0.091,
+    0.304,
+    0.118
+   ],
+   "h": 0.0135,
+   "contraste": 158.0
+  },
+  {
+   "texto": "Seguir",
+   "t": 17.22,
+   "caja": [
+    0.413,
+    0.095,
+    0.478,
+    0.112
+   ],
+   "h": 0.0167,
+   "contraste": 127.3
+  },
+  {
+   "texto": "TRANQUILA",
+   "t": 17.22,
+   "caja": [
+    0.135,
+    0.155,
+    0.494,
+    0.203
+   ],
+   "h": 0.0479,
+   "contraste": 200.0
+  },
+  {
+   "texto": "sobre..",
+   "t": 17.22,
+   "caja": [
+    0.378,
+    0.206,
+    0.465,
+    0.222
+   ],
+   "h": 0.0157,
+   "contraste": 56.0
+  },
+  {
+   "texto": "Ganchos",
+   "t": 17.22,
+   "caja": [
+    0.406,
+    0.243,
+    0.502,
+    0.257
+   ],
+   "h": 0.0146,
+   "contraste": 133.0
+  },
+  {
+   "texto": "Guiones",
+   "t": 17.22,
+   "caja": [
+    0.141,
+    0.285,
+    0.23,
+    0.3
+   ],
+   "h": 0.0146,
+   "contraste": 125.0
+  },
+  {
+   "texto": "Formatos",
+   "t": 17.22,
+   "caja": [
+    0.411,
+    0.33,
+    0.513,
+    0.345
+   ],
+   "h": 0.0146,
+   "contraste": 127.1
+  },
+  {
+   "texto": "STOP",
+   "t": 17.22,
+   "caja": [
+    0.354,
+    0.353,
+    0.431,
+    0.368
+   ],
+   "h": 0.0146,
+   "contraste": 101.3
+  },
+  {
+   "texto": "De esd",
+   "t": 17.22,
+   "caja": [
+    0.246,
+    0.417,
+    0.302,
+    0.43
+   ],
+   "h": 0.0135,
+   "contraste": 131.0
+  },
+  {
+   "texto": "le encargo yo",
+   "t": 17.22,
+   "caja": [
+    0.319,
+    0.419,
+    0.433,
+    0.431
+   ],
+   "h": 0.0125,
+   "contraste": 127.7
+  },
+  {
+   "texto": "tumadreanna Ella Joy Meir Open Up Th",
+   "t": 18.15,
+   "caja": [
+    0.167,
+    0.091,
+    0.385,
+    0.118
+   ],
+   "h": 0.0141,
+   "contraste": 158.0
+  },
+  {
+   "texto": "Seguir",
+   "t": 18.15,
+   "caja": [
+    0.413,
+    0.095,
+    0.478,
+    0.112
+   ],
+   "h": 0.0167,
+   "contraste": 127.3
+  },
+  {
+   "texto": "TUMADRE. CASO REAL",
+   "t": 18.15,
+   "caja": [
+    0.265,
+    0.135,
+    0.376,
+    0.173
+   ],
+   "h": 0.0146,
+   "contraste": 201.1
+  },
+  {
+   "texto": "COMO TRISTAN,QUELLEVABA 3ANOSSINPASARDE5MILVISITAS",
+   "t": 18.15,
+   "caja": [
+    0.124,
+    0.182,
+    0.518,
+    0.227
+   ],
+   "h": 0.0204,
+   "contraste": 224.0
+  },
+  {
+   "texto": "Hoy tiene casi300.000 sejidores y le entran clientes ca a dia.",
+   "t": 18.15,
+   "caja": [
+    0.15,
+    0.391,
+    0.494,
+    0.423
+   ],
+   "h": 0.0151,
+   "contraste": 118.0
+  },
+  {
+   "texto": "tumadreanna Ella Joy Meir - Open Up Th..",
+   "t": 18.17,
+   "caja": [
+    0.167,
+    0.091,
+    0.385,
+    0.118
+   ],
+   "h": 0.0141,
+   "contraste": 158.0
+  },
+  {
+   "texto": "Seguir",
+   "t": 18.17,
+   "caja": [
+    0.413,
+    0.095,
+    0.478,
+    0.112
+   ],
+   "h": 0.0167,
+   "contraste": 127.3
+  },
+  {
+   "texto": "TUMADRE. CASO REAL",
+   "t": 18.17,
+   "caja": [
+    0.135,
+    0.135,
+    0.246,
+    0.173
+   ],
+   "h": 0.0146,
+   "contraste": 207.1
+  },
+  {
+   "texto": "0COMO SIMC",
+   "t": 18.17,
+   "caja": [
+    0.431,
+    0.153,
+    0.552,
+    0.169
+   ],
+   "h": 0.0157,
+   "contraste": 239.6
+  },
+  {
+   "texto": "TRISTAN,QUE LLEVABA INPASARDE5MILVISITAS",
+   "t": 18.17,
+   "caja": [
+    0.096,
+    0.181,
+    0.387,
+    0.227
+   ],
+   "h": 0.0203,
+   "contraste": 226.0
+  },
+  {
+   "texto": "ecasi300.000 seguidores ntran clientes cada dia.",
+   "t": 18.17,
+   "caja": [
+    0.096,
+    0.391,
+    0.365,
+    0.422
+   ],
+   "h": 0.0146,
+   "contraste": 123.0
+  },
+  {
+   "texto": "ysu pr",
+   "t": 18.17,
+   "caja": [
+    0.487,
+    0.417,
+    0.55,
+    0.43
+   ],
+   "h": 0.0135,
+   "contraste": 132.0
+  },
+  {
+   "texto": "tristanelsubastero",
+   "t": 29.3,
+   "caja": [
+    0.359,
+    0.124,
+    0.644,
+    0.144
+   ],
+   "h": 0.0197,
+   "contraste": 229.0
+  },
+  {
+   "texto": "Tristan el Subastero 282posts295Kfollowers",
+   "t": 29.3,
+   "caja": [
+    0.359,
+    0.149,
+    0.62,
+    0.186
+   ],
+   "h": 0.0146,
+   "contraste": 158.0
+  },
+  {
+   "texto": "376following Subastero desde hace mas de 30 anios Creador del primer curso de subastasjudiciales en Espana #TOPsubastas Apuntate_more tristanelsubastero linktr.ee/tristanelsubastero",
+   "t": 29.3,
+   "caja": [
+    0.359,
+    0.17,
+    0.859,
+    0.278
+   ],
+   "h": 0.0177,
+   "contraste": 180.0
+  },
+  {
+   "texto": "tristanelsubastero",
+   "t": 29.33,
+   "caja": [
+    0.359,
+    0.124,
+    0.646,
+    0.144
+   ],
+   "h": 0.0197,
+   "contraste": 229.0
+  },
+  {
+   "texto": "Tristan el Subastero 282posts295Kfollowers",
+   "t": 29.33,
+   "caja": [
+    0.359,
+    0.149,
+    0.62,
+    0.186
+   ],
+   "h": 0.0146,
+   "contraste": 158.0
+  },
+  {
+   "texto": "376following Subastero desde hace mas de 30 anios Creador del primer curso desubastas judiciales enEspana #TOPsubastas Apuntate_more tristanelsubastero linktr.ee/tristanelsubastero",
+   "t": 29.33,
+   "caja": [
+    0.359,
+    0.17,
+    0.859,
+    0.278
+   ],
+   "h": 0.0177,
+   "contraste": 180.0
+  },
+  {
+   "texto": "COMENTA:",
+   "t": 33.0,
+   "caja": [
+    0.133,
+    0.683,
+    0.293,
+    0.713
+   ],
+   "h": 0.0292,
+   "contraste": 108.0
+  }
+ ],
+ "_ocr_cuadros_elementos": 22,
+ "_ocr_cuadros_dirigidos": 5,
+ "_ocr_errores": [],
+ "_candidatos_escalon": 24,
+ "_tiempos": {
+  "decodificar_s": 0.32,
+  "pasada1_s": 0.97,
+  "leer_cuadros_s": 0.29,
+  "ocr_subtitulo_s": 4.93,
+  "elementos_s": 0.29,
+  "ocr_elementos_s": 2.73,
+  "pasada2_s": 1.5
+ },
+ "_lineas_ocr": [
+  {
+   "t": 0.17,
+   "txt": "Cudnto hay gue publical",
+   "sc": 0.88,
+   "x0": 0.1759,
+   "y0": 0.0656,
+   "x1": 0.85,
+   "y1": 0.1052,
+   "con": 134.0
+  },
+  {
+   "t": 0.17,
+   "txt": "PARA CRECER",
+   "sc": 0.946,
+   "x0": 0.0704,
+   "y0": 0.099,
+   "x1": 0.9278,
+   "y1": 0.1896,
+   "con": 26.0
+  },
+  {
+   "t": 0.17,
+   "txt": "EN INC",
+   "sc": 0.815,
+   "x0": 0.1148,
+   "y0": 0.1896,
+   "x1": 0.4278,
+   "y1": 0.2604,
+   "con": 202.0
+  },
+  {
+   "t": 0.17,
+   "txt": "AM?",
+   "sc": 0.964,
+   "x0": 0.6722,
+   "y0": 0.1917,
+   "x1": 0.8852,
+   "y1": 0.2604,
+   "con": 98.0
+  },
+  {
+   "t": 0.7,
+   "txt": "Cutntohayguepublical",
+   "sc": 0.886,
+   "x0": 0.1722,
+   "y0": 0.0667,
+   "x1": 0.8481,
+   "y1": 0.1042,
+   "con": 136.0
+  },
+  {
+   "t": 0.7,
+   "txt": "PARA CRECER",
+   "sc": 0.945,
+   "x0": 0.0741,
+   "y0": 0.1,
+   "x1": 0.9259,
+   "y1": 0.1896,
+   "con": 25.0
+  },
+  {
+   "t": 0.7,
+   "txt": "EN INSTACRAM?",
+   "sc": 0.931,
+   "x0": 0.1148,
+   "y0": 0.1896,
+   "x1": 0.8833,
+   "y1": 0.2583,
+   "con": 174.1
+  },
+  {
+   "t": 1.68,
+   "txt": "Cutntohay guepublicar",
+   "sc": 0.902,
+   "x0": 0.1778,
+   "y0": 0.0667,
+   "x1": 0.8463,
+   "y1": 0.1042,
+   "con": 136.0
+  },
+  {
+   "t": 1.68,
+   "txt": "PARA CRECER",
+   "sc": 0.945,
+   "x0": 0.0741,
+   "y0": 0.1,
+   "x1": 0.9241,
+   "y1": 0.1896,
+   "con": 24.0
+  },
+  {
+   "t": 1.68,
+   "txt": "ENINSTAGRAM?",
+   "sc": 0.955,
+   "x0": 0.1204,
+   "y0": 0.1927,
+   "x1": 0.8796,
+   "y1": 0.2573,
+   "con": 99.0
+  },
+  {
+   "t": 3.45,
+   "txt": "SI QUIERES",
+   "sc": 0.973,
+   "x0": 0.2611,
+   "y0": 0.601,
+   "x1": 0.737,
+   "y1": 0.6625,
+   "con": 127.0
+  },
+  {
+   "t": 3.45,
+   "txt": "CRECER",
+   "sc": 0.969,
+   "x0": 0.1852,
+   "y0": 0.6635,
+   "x1": 0.8259,
+   "y1": 0.7802,
+   "con": 84.0
+  },
+  {
+   "t": 5.04,
+   "txt": "2-3REELS",
+   "sc": 0.872,
+   "x0": 0.2852,
+   "y0": 0.5948,
+   "x1": 0.7278,
+   "y1": 0.6542,
+   "con": 82.0
+  },
+  {
+   "t": 6.08,
+   "txt": "M|×|J|VS|D",
+   "sc": 0.623,
+   "x0": 0.2204,
+   "y0": 0.2927,
+   "x1": 0.8963,
+   "y1": 0.3542,
+   "con": 14.0
+  },
+  {
+   "t": 8.15,
+   "txt": "16:34 Lunes 19 de octubre",
+   "sc": 0.951,
+   "x0": 0.013,
+   "y0": 0.0354,
+   "x1": 0.2741,
+   "y1": 0.0531,
+   "con": 40.0
+  },
+  {
+   "t": 8.15,
+   "txt": "Sin titulo 39",
+   "sc": 0.938,
+   "x0": 0.0796,
+   "y0": 0.0646,
+   "x1": 0.2222,
+   "y1": 0.0823,
+   "con": 58.0
+  },
+  {
+   "t": 8.15,
+   "txt": "MXJ",
+   "sc": 0.813,
+   "x0": 0.2185,
+   "y0": 0.199,
+   "x1": 0.6852,
+   "y1": 0.2583,
+   "con": 24.0
+  },
+  {
+   "t": 8.15,
+   "txt": "DEJA MINIMO",
+   "sc": 0.943,
+   "x0": 0.2833,
+   "y0": 0.626,
+   "x1": 0.7167,
+   "y1": 0.6771,
+   "con": 137.0
+  },
+  {
+   "t": 8.15,
+   "txt": "24HRS",
+   "sc": 0.993,
+   "x0": 0.2296,
+   "y0": 0.6771,
+   "x1": 0.7685,
+   "y1": 0.7948,
+   "con": 69.0
+  },
+  {
+   "t": 8.15,
+   "txt": "ENTRE VIDEOS",
+   "sc": 0.93,
+   "x0": 0.2685,
+   "y0": 0.7948,
+   "x1": 0.7333,
+   "y1": 0.8438,
+   "con": 115.0
+  },
+  {
+   "t": 8.4,
+   "txt": "16:34 Lunes 19 de octubre",
+   "sc": 0.942,
+   "x0": 0.0222,
+   "y0": 0.0115,
+   "x1": 0.2963,
+   "y1": 0.0302,
+   "con": 50.0
+  },
+  {
+   "t": 8.4,
+   "txt": "Sin titulo 39",
+   "sc": 0.944,
+   "x0": 0.0926,
+   "y0": 0.0437,
+   "x1": 0.2407,
+   "y1": 0.0615,
+   "con": 72.0
+  },
+  {
+   "t": 8.4,
+   "txt": "MX",
+   "sc": 0.852,
+   "x0": 0.237,
+   "y0": 0.1938,
+   "x1": 0.5296,
+   "y1": 0.2469,
+   "con": 32.0
+  },
+  {
+   "t": 8.4,
+   "txt": "DEJA MINIMO",
+   "sc": 0.963,
+   "x0": 0.2815,
+   "y0": 0.625,
+   "x1": 0.7185,
+   "y1": 0.6781,
+   "con": 136.0
+  },
+  {
+   "t": 8.4,
+   "txt": "24HRS",
+   "sc": 0.989,
+   "x0": 0.2278,
+   "y0": 0.676,
+   "x1": 0.7704,
+   "y1": 0.7969,
+   "con": 62.0
+  },
+  {
+   "t": 8.4,
+   "txt": "ENTRE VIDEOS",
+   "sc": 0.95,
+   "x0": 0.2685,
+   "y0": 0.7948,
+   "x1": 0.737,
+   "y1": 0.8458,
+   "con": 136.0
+  },
+  {
+   "t": 11.45,
+   "txt": "MALO BUENO VIRAL",
+   "sc": 0.951,
+   "x0": 0.2963,
+   "y0": 0.1927,
+   "x1": 0.6889,
+   "y1": 0.2135,
+   "con": 143.0
+  },
+  {
+   "t": 11.45,
+   "txt": "63s06+",
+   "sc": 0.823,
+   "x0": 0.3037,
+   "y0": 0.2135,
+   "x1": 0.4222,
+   "y1": 0.2354,
+   "con": 78.0
+  },
+  {
+   "t": 11.45,
+   "txt": "80seg",
+   "sc": 0.957,
+   "x0": 0.4352,
+   "y0": 0.2135,
+   "x1": 0.5463,
+   "y1": 0.2344,
+   "con": 79.0
+  },
+  {
+   "t": 11.45,
+   "txt": "1.2M",
+   "sc": 0.992,
+   "x0": 0.3204,
+   "y0": 0.5281,
+   "x1": 0.3944,
+   "y1": 0.55,
+   "con": 170.3
+  },
+  {
+   "t": 11.45,
+   "txt": "PARA QUE CADA",
+   "sc": 0.939,
+   "x0": 0.213,
+   "y0": 0.5813,
+   "x1": 0.787,
+   "y1": 0.6354,
+   "con": 241.0
+  },
+  {
+   "t": 11.45,
+   "txt": "PUBLICACION",
+   "sc": 0.993,
+   "x0": 0.2519,
+   "y0": 0.6375,
+   "x1": 0.7444,
+   "y1": 0.7031,
+   "con": 225.0
+  },
+  {
+   "t": 11.76,
+   "txt": "XV",
+   "sc": 0.684,
+   "x0": 0.3444,
+   "y0": 0.1542,
+   "x1": 0.5315,
+   "y1": 0.1802,
+   "con": 159.0
+  },
+  {
+   "t": 11.76,
+   "txt": "MALO BUENO VIRAL",
+   "sc": 0.96,
+   "x0": 0.2981,
+   "y0": 0.1844,
+   "x1": 0.6907,
+   "y1": 0.2052,
+   "con": 153.0
+  },
+  {
+   "t": 11.76,
+   "txt": "+90seg",
+   "sc": 0.992,
+   "x0": 0.3019,
+   "y0": 0.2052,
+   "x1": 0.4222,
+   "y1": 0.2281,
+   "con": 109.0
+  },
+  {
+   "t": 11.76,
+   "txt": "6as08",
+   "sc": 0.834,
+   "x0": 0.45,
+   "y0": 0.2052,
+   "x1": 0.5481,
+   "y1": 0.2271,
+   "con": 103.0
+  },
+  {
+   "t": 11.76,
+   "txt": "1.2M",
+   "sc": 0.997,
+   "x0": 0.3167,
+   "y0": 0.5198,
+   "x1": 0.3944,
+   "y1": 0.5417,
+   "con": 195.9
+  },
+  {
+   "t": 11.76,
+   "txt": "TENGA",
+   "sc": 0.988,
+   "x0": 0.2278,
+   "y0": 0.5865,
+   "x1": 0.4519,
+   "y1": 0.6448,
+   "con": 127.0
+  },
+  {
+   "t": 13.98,
+   "txt": "16:35 Lunes 19 de octubre",
+   "sc": 0.965,
+   "x0": 0.063,
+   "y0": 0.2323,
+   "x1": 0.2593,
+   "y1": 0.2521,
+   "con": 48.0
+  },
+  {
+   "t": 13.98,
+   "txt": "Sin titulo39",
+   "sc": 0.966,
+   "x0": 0.1056,
+   "y0": 0.2542,
+   "x1": 0.2315,
+   "y1": 0.2729,
+   "con": 53.0
+  },
+  {
+   "t": 13.98,
+   "txt": "XI",
+   "sc": 0.732,
+   "x0": 0.3185,
+   "y0": 0.3719,
+   "x1": 0.4056,
+   "y1": 0.3958,
+   "con": 36.0
+  },
+  {
+   "t": 13.98,
+   "txt": "0%",
+   "sc": 0.998,
+   "x0": 0.0,
+   "y0": 0.9062,
+   "x1": 0.0389,
+   "y1": 0.9198,
+   "con": 58.0
+  },
+  {
+   "t": 15.12,
+   "txt": "IJlMSD",
+   "sc": 0.674,
+   "x0": 0.3537,
+   "y0": 0.3531,
+   "x1": 0.8278,
+   "y1": 0.4146,
+   "con": 19.0
+  },
+  {
+   "t": 15.65,
+   "txt": "41%",
+   "sc": 0.991,
+   "x0": 0.7537,
+   "y0": 0.1948,
+   "x1": 0.8093,
+   "y1": 0.2073,
+   "con": 40.0
+  },
+  {
+   "t": 15.65,
+   "txt": "XJSD",
+   "sc": 0.789,
+   "x0": 0.0926,
+   "y0": 0.325,
+   "x1": 0.7796,
+   "y1": 0.4208,
+   "con": 14.0
+  },
+  {
+   "t": 16.52,
+   "txt": "Begulr",
+   "sc": 0.59,
+   "x0": 0.4167,
+   "y0": 0.1281,
+   "x1": 0.4741,
+   "y1": 0.1448,
+   "con": 80.0
+  },
+  {
+   "t": 16.52,
+   "txt": "TIENESTODO",
+   "sc": 0.99,
+   "x0": 0.1259,
+   "y0": 0.1865,
+   "x1": 0.5167,
+   "y1": 0.2375,
+   "con": 229.0
+  },
+  {
+   "t": 16.52,
+   "txt": "Borecearsanteniao",
+   "sc": 0.586,
+   "x0": 0.2074,
+   "y0": 0.2375,
+   "x1": 0.437,
+   "y1": 0.2552,
+   "con": 104.7
+  },
+  {
+   "t": 17.22,
+   "txt": "tumadreanna",
+   "sc": 0.962,
+   "x0": 0.1667,
+   "y0": 0.0906,
+   "x1": 0.3037,
+   "y1": 0.1042,
+   "con": 158.0
+  },
+  {
+   "t": 17.22,
+   "txt": "Sugerencia para ti",
+   "sc": 0.996,
+   "x0": 0.1648,
+   "y0": 0.1042,
+   "x1": 0.3037,
+   "y1": 0.1177,
+   "con": 134.6
+  },
+  {
+   "t": 17.22,
+   "txt": "Seguir",
+   "sc": 0.942,
+   "x0": 0.413,
+   "y0": 0.0948,
+   "x1": 0.4778,
+   "y1": 0.1115,
+   "con": 127.3
+  },
+  {
+   "t": 17.22,
+   "txt": "2/6",
+   "sc": 0.982,
+   "x0": 0.487,
+   "y0": 0.1333,
+   "x1": 0.5222,
+   "y1": 0.1479,
+   "con": 100.0
+  },
+  {
+   "t": 17.22,
+   "txt": "TRANQUILA",
+   "sc": 0.997,
+   "x0": 0.1352,
+   "y0": 0.1552,
+   "x1": 0.4944,
+   "y1": 0.2031,
+   "con": 200.0
+  },
+  {
+   "t": 17.22,
+   "txt": "sobre..",
+   "sc": 0.915,
+   "x0": 0.3778,
+   "y0": 0.2062,
+   "x1": 0.4648,
+   "y1": 0.2219,
+   "con": 56.0
+  },
+  {
+   "t": 17.22,
+   "txt": "Ganchos",
+   "sc": 0.993,
+   "x0": 0.4056,
+   "y0": 0.2427,
+   "x1": 0.5019,
+   "y1": 0.2573,
+   "con": 133.0
+  },
+  {
+   "t": 17.22,
+   "txt": "Guiones",
+   "sc": 0.99,
+   "x0": 0.1407,
+   "y0": 0.2854,
+   "x1": 0.2296,
+   "y1": 0.3,
+   "con": 125.0
+  },
+  {
+   "t": 17.22,
+   "txt": "Formatos",
+   "sc": 0.994,
+   "x0": 0.4111,
+   "y0": 0.3302,
+   "x1": 0.513,
+   "y1": 0.3448,
+   "con": 127.1
+  },
+  {
+   "t": 17.22,
+   "txt": "STOP",
+   "sc": 0.982,
+   "x0": 0.3537,
+   "y0": 0.3531,
+   "x1": 0.4315,
+   "y1": 0.3677,
+   "con": 101.3
+  },
+  {
+   "t": 17.22,
+   "txt": "De esd",
+   "sc": 0.828,
+   "x0": 0.2463,
+   "y0": 0.4167,
+   "x1": 0.3019,
+   "y1": 0.4302,
+   "con": 131.0
+  },
+  {
+   "t": 17.22,
+   "txt": "le encargo yo",
+   "sc": 0.884,
+   "x0": 0.3185,
+   "y0": 0.4188,
+   "x1": 0.4333,
+   "y1": 0.4313,
+   "con": 127.7
+  },
+  {
+   "t": 17.22,
+   "txt": "Q518",
+   "sc": 0.936,
+   "x0": 0.1574,
+   "y0": 0.4792,
+   "x1": 0.2333,
+   "y1": 0.499,
+   "con": 170.0
+  },
+  {
+   "t": 18.48,
+   "txt": "tumadreanna",
+   "sc": 0.992,
+   "x0": 0.1667,
+   "y0": 0.0906,
+   "x1": 0.3037,
+   "y1": 0.1042,
+   "con": 159.0
+  },
+  {
+   "t": 18.48,
+   "txt": "Sugerencla para ti",
+   "sc": 0.968,
+   "x0": 0.1648,
+   "y0": 0.1042,
+   "x1": 0.3037,
+   "y1": 0.1167,
+   "con": 100.0
+  },
+  {
+   "t": 18.48,
+   "txt": "Seguir",
+   "sc": 0.943,
+   "x0": 0.413,
+   "y0": 0.0948,
+   "x1": 0.4778,
+   "y1": 0.1115,
+   "con": 127.3
+  },
+  {
+   "t": 18.48,
+   "txt": "4/6",
+   "sc": 0.979,
+   "x0": 0.4907,
+   "y0": 0.1354,
+   "x1": 0.5222,
+   "y1": 0.1458,
+   "con": 109.2
+  },
+  {
+   "t": 18.48,
+   "txt": "0 COMO SIMONA,QUETENiA 5.0OO SEGUIDORESY",
+   "sc": 0.906,
+   "x0": 0.113,
+   "y0": 0.1521,
+   "x1": 0.5333,
+   "y1": 0.1688,
+   "con": 243.0
+  },
+  {
+   "t": 18.48,
+   "txt": "EN TRES MESES YA TIENE 62 MIL",
+   "sc": 0.97,
+   "x0": 0.1833,
+   "y0": 0.1708,
+   "x1": 0.4574,
+   "y1": 0.1865,
+   "con": 239.0
+  },
+  {
+   "t": 18.48,
+   "txt": "shiaesthetic_",
+   "sc": 0.987,
+   "x0": 0.2426,
+   "y0": 0.2031,
+   "x1": 0.3611,
+   "y1": 0.2135,
+   "con": 168.0
+  },
+  {
+   "t": 18.48,
+   "txt": "Sia tsheti d",
+   "sc": 0.706,
+   "x0": 0.2426,
+   "y0": 0.2135,
+   "x1": 0.313,
+   "y1": 0.2229,
+   "con": 83.0
+  },
+  {
+   "t": 18.48,
+   "txt": "259 ptlcs",
+   "sc": 0.838,
+   "x0": 0.2426,
+   "y0": 0.2229,
+   "x1": 0.2926,
+   "y1": 0.2344,
+   "con": 90.4
+  },
+  {
+   "t": 18.48,
+   "txt": "ACNE",
+   "sc": 0.993,
+   "x0": 0.4278,
+   "y0": 0.3656,
+   "x1": 0.4907,
+   "y1": 0.3792,
+   "con": 163.9
+  },
+  {
+   "t": 18.48,
+   "txt": "ysu primermillon de vis lizaciones",
+   "sc": 0.939,
+   "x0": 0.1648,
+   "y0": 0.4135,
+   "x1": 0.4778,
+   "y1": 0.4302,
+   "con": 120.0
+  },
+  {
+   "t": 18.48,
+   "txt": "Q518",
+   "sc": 0.837,
+   "x0": 0.1556,
+   "y0": 0.476,
+   "x1": 0.3,
+   "y1": 0.499,
+   "con": 127.0
+  },
+  {
+   "t": 19.18,
+   "txt": "AL MENOS",
+   "sc": 0.962,
+   "x0": 0.2963,
+   "y0": 0.6198,
+   "x1": 0.6981,
+   "y1": 0.6719,
+   "con": 101.0
+  },
+  {
+   "t": 19.18,
+   "txt": "4 HISTORIAS",
+   "sc": 0.94,
+   "x0": 0.1167,
+   "y0": 0.6771,
+   "x1": 0.8796,
+   "y1": 0.7604,
+   "con": 57.0
+  },
+  {
+   "t": 19.18,
+   "txt": "X SEMANA",
+   "sc": 0.952,
+   "x0": 0.2926,
+   "y0": 0.7656,
+   "x1": 0.7,
+   "y1": 0.8198,
+   "con": 140.0
+  },
+  {
+   "t": 21.38,
+   "txt": "1DIA",
+   "sc": 0.871,
+   "x0": 0.3333,
+   "y0": 0.6635,
+   "x1": 0.6685,
+   "y1": 0.776,
+   "con": 65.0
+  },
+  {
+   "t": 21.38,
+   "txt": "SIN HISTORIAS",
+   "sc": 0.987,
+   "x0": 0.213,
+   "y0": 0.7729,
+   "x1": 0.787,
+   "y1": 0.8292,
+   "con": 124.0
+  },
+  {
+   "t": 21.84,
+   "txt": "1 DiA",
+   "sc": 0.824,
+   "x0": 0.3389,
+   "y0": 0.6604,
+   "x1": 0.6759,
+   "y1": 0.7781,
+   "con": 80.0
+  },
+  {
+   "t": 21.84,
+   "txt": "SIN HISTORIAS",
+   "sc": 0.968,
+   "x0": 0.2111,
+   "y0": 0.7719,
+   "x1": 0.787,
+   "y1": 0.8313,
+   "con": 127.0
+  },
+  {
+   "t": 25.2,
+   "txt": "hicacion",
+   "sc": 0.948,
+   "x0": 0.4926,
+   "y0": 0.0979,
+   "x1": 0.75,
+   "y1": 0.1229,
+   "con": 175.0
+  },
+  {
+   "t": 25.2,
+   "txt": "SEMANAL",
+   "sc": 0.929,
+   "x0": 0.1185,
+   "y0": 0.1208,
+   "x1": 0.8741,
+   "y1": 0.2396,
+   "con": 51.0
+  },
+  {
+   "t": 25.2,
+   "txt": "2/3 REELS",
+   "sc": 0.958,
+   "x0": 0.1815,
+   "y0": 0.2823,
+   "x1": 0.5907,
+   "y1": 0.3417,
+   "con": 174.0
+  },
+  {
+   "t": 25.2,
+   "txt": "MARTESYJUEVES",
+   "sc": 0.993,
+   "x0": 0.2519,
+   "y0": 0.3625,
+   "x1": 0.6111,
+   "y1": 0.3906,
+   "con": 175.0
+  },
+  {
+   "t": 25.2,
+   "txt": "LUNES, MIERCOLES Y VIERNES",
+   "sc": 0.974,
+   "x0": 0.2463,
+   "y0": 0.4021,
+   "x1": 0.8574,
+   "y1": 0.4385,
+   "con": 214.0
+  },
+  {
+   "t": 25.2,
+   "txt": "1 CARRUSEL",
+   "sc": 0.988,
+   "x0": 0.2019,
+   "y0": 0.5031,
+   "x1": 0.6352,
+   "y1": 0.5542,
+   "con": 224.0
+  },
+  {
+   "t": 25.2,
+   "txt": "CON 1 AL MES BASTARIA",
+   "sc": 0.969,
+   "x0": 0.25,
+   "y0": 0.576,
+   "x1": 0.737,
+   "y1": 0.6083,
+   "con": 198.0
+  },
+  {
+   "t": 25.2,
+   "txt": "4HISTORIASJUNTAS",
+   "sc": 0.983,
+   "x0": 0.2,
+   "y0": 0.6771,
+   "x1": 0.8852,
+   "y1": 0.7229,
+   "con": 196.0
+  },
+  {
+   "t": 25.2,
+   "txt": "CREA CONEXION REAL CON",
+   "sc": 0.984,
+   "x0": 0.25,
+   "y0": 0.7542,
+   "x1": 0.7833,
+   "y1": 0.7896,
+   "con": 212.0
+  },
+  {
+   "t": 25.2,
+   "txt": "TU AUDIENCIA",
+   "sc": 0.983,
+   "x0": 0.2519,
+   "y0": 0.7969,
+   "x1": 0.5333,
+   "y1": 0.8281,
+   "con": 173.0
+  },
+  {
+   "t": 28.56,
+   "txt": "tristanelsubastero",
+   "sc": 0.993,
+   "x0": 0.363,
+   "y0": 0.1667,
+   "x1": 0.6426,
+   "y1": 0.1865,
+   "con": 175.0
+  },
+  {
+   "t": 28.56,
+   "txt": "Tistan et Subastere",
+   "sc": 0.885,
+   "x0": 0.3593,
+   "y0": 0.1885,
+   "x1": 0.5352,
+   "y1": 0.2083,
+   "con": 79.6
+  },
+  {
+   "t": 28.56,
+   "txt": "282 post5295k follewers",
+   "sc": 0.819,
+   "x0": 0.3593,
+   "y0": 0.2135,
+   "x1": 0.6037,
+   "y1": 0.2313,
+   "con": 90.0
+  },
+  {
+   "t": 28.56,
+   "txt": "376 fellowing",
+   "sc": 0.885,
+   "x0": 0.587,
+   "y0": 0.2115,
+   "x1": 0.737,
+   "y1": 0.2323,
+   "con": 81.0
+  },
+  {
+   "t": 28.56,
+   "txt": "Sulbastere desde hace mis de 30 anes",
+   "sc": 0.844,
+   "x0": 0.3593,
+   "y0": 0.2427,
+   "x1": 0.6889,
+   "y1": 0.2594,
+   "con": 84.0
+  },
+  {
+   "t": 28.56,
+   "txt": "Creador de primereuso de subastasjudieales en Espana",
+   "sc": 0.796,
+   "x0": 0.3574,
+   "y0": 0.2552,
+   "x1": 0.8593,
+   "y1": 0.274,
+   "con": 82.0
+  },
+  {
+   "t": 28.56,
+   "txt": "RTOPsubastss",
+   "sc": 0.8,
+   "x0": 0.3593,
+   "y0": 0.2698,
+   "x1": 0.4889,
+   "y1": 0.2896,
+   "con": 90.0
+  },
+  {
+   "t": 28.56,
+   "txt": "ABintatemr",
+   "sc": 0.636,
+   "x0": 0.3815,
+   "y0": 0.2844,
+   "x1": 0.5407,
+   "y1": 0.301,
+   "con": 78.0
+  },
+  {
+   "t": 28.56,
+   "txt": "lanetsutastere",
+   "sc": 0.798,
+   "x0": 0.4926,
+   "y0": 0.3042,
+   "x1": 0.6259,
+   "y1": 0.3167,
+   "con": 74.0
+  },
+  {
+   "t": 28.56,
+   "txt": "tistanelsubastero",
+   "sc": 0.873,
+   "x0": 0.6389,
+   "y0": 0.3,
+   "x1": 0.8296,
+   "y1": 0.3167,
+   "con": 116.0
+  },
+  {
+   "t": 31.92,
+   "txt": "CALENDARIO",
+   "sc": 0.977,
+   "x0": 0.3167,
+   "y0": 0.5292,
+   "x1": 0.6815,
+   "y1": 0.5729,
+   "con": 88.0
+  },
+  {
+   "t": 31.92,
+   "txt": "DETALLADO",
+   "sc": 0.982,
+   "x0": 0.3278,
+   "y0": 0.5781,
+   "x1": 0.6685,
+   "y1": 0.624,
+   "con": 51.0
+  }
+ ],
+ "overlays": [
+  {
+   "tipo": "overlay",
+   "t0": 16.97,
+   "t1": 17.67,
+   "caja": [
+    0.056,
+    0.094,
+    0.611,
+    0.562
+   ],
+   "fuente": "solo_salida",
+   "paso": 36.1,
+   "relleno": 0.55,
+   "anillo_en_movimiento": 0.33,
+   "requiere_texto": true,
+   "plateau": [
+    16.97,
+    17.47
+   ],
+   "_caja_b": [
+    3,
+    18,
+    1,
+    11
+   ],
+   "_ts": [
+    17.22
+   ],
+   "textos": [
+    {
+     "t": 17.11,
+     "texto": "tumadreanna Sugerencia para ti",
+     "caja": [
+      0.165,
+      0.091,
+      0.304,
+      0.118
+     ],
+     "contraste": 158.0,
+     "h": 0.0135
+    },
+    {
+     "t": 17.11,
+     "texto": "Seguir",
+     "caja": [
+      0.413,
+      0.095,
+      0.478,
+      0.112
+     ],
+     "contraste": 127.3,
+     "h": 0.0167
+    },
+    {
+     "t": 17.11,
+     "texto": "TRANQUILA",
+     "caja": [
+      0.135,
+      0.154,
+      0.494,
+      0.205
+     ],
+     "contraste": 201.0,
+     "h": 0.051
+    },
+    {
+     "t": 17.11,
+     "texto": "sobre..",
+     "caja": [
+      0.378,
+      0.206,
+      0.465,
+      0.222
+     ],
+     "contraste": 55.0,
+     "h": 0.0157
+    },
+    {
+     "t": 17.11,
+     "texto": "Ganchos",
+     "caja": [
+      0.406,
+      0.243,
+      0.502,
+      0.257
+     ],
+     "contraste": 133.0,
+     "h": 0.0146
+    },
+    {
+     "t": 17.11,
+     "texto": "Guiones",
+     "caja": [
+      0.141,
+      0.285,
+      0.23,
+      0.3
+     ],
+     "contraste": 125.0,
+     "h": 0.0146
+    },
+    {
+     "t": 17.11,
+     "texto": "Formatos",
+     "caja": [
+      0.411,
+      0.33,
+      0.513,
+      0.345
+     ],
+     "contraste": 127.1,
+     "h": 0.0146
+    },
+    {
+     "t": 17.11,
+     "texto": "STOP",
+     "caja": [
+      0.354,
+      0.353,
+      0.431,
+      0.368
+     ],
+     "contraste": 101.3,
+     "h": 0.0146
+    },
+    {
+     "t": 17.11,
+     "texto": "De esd",
+     "caja": [
+      0.248,
+      0.417,
+      0.302,
+      0.43
+     ],
+     "contraste": 140.4,
+     "h": 0.0135
+    },
+    {
+     "t": 17.11,
+     "texto": "he encargo yo",
+     "caja": [
+      0.315,
+      0.419,
+      0.433,
+      0.431
+     ],
+     "contraste": 127.6,
+     "h": 0.0125
+    }
+   ],
+   "apertura": {
+    "duracion_s": 1.07,
+    "antes_s": 0.5,
+    "despues_s": 0.57,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   },
+   "salida": {
+    "duracion_s": 0.1,
+    "antes_s": 0.2,
+    "despues_s": 0.0,
+    "tipo": "seco"
+   }
+  },
+  {
+   "tipo": "overlay",
+   "t0": 28.4,
+   "t1": 29.73,
+   "caja": [
+    0.056,
+    0.094,
+    0.944,
+    0.281
+   ],
+   "fuente": "solo_entrada",
+   "paso": 180.5,
+   "relleno": 0.95,
+   "anillo_en_movimiento": 0.23,
+   "requiere_texto": true,
+   "plateau": [
+    28.87,
+    29.73
+   ],
+   "_caja_b": [
+    3,
+    9,
+    1,
+    17
+   ],
+   "_ts": [
+    29.3
+   ],
+   "textos": [
+    {
+     "t": 29.3,
+     "texto": "tristanelsubastero",
+     "caja": [
+      0.359,
+      0.124,
+      0.644,
+      0.144
+     ],
+     "contraste": 229.0,
+     "h": 0.0197
+    },
+    {
+     "t": 29.3,
+     "texto": "Tristan el Subastero 282posts295Kfollowers",
+     "caja": [
+      0.359,
+      0.149,
+      0.62,
+      0.186
+     ],
+     "contraste": 158.0,
+     "h": 0.0146
+    },
+    {
+     "t": 29.3,
+     "texto": "376following Subastero desde hace mas de 30 anios Creador del primer curso de subastasjudiciales en Espana #TOPsubastas Apuntate_more tristanelsubastero linktr.ee/tristanelsubastero",
+     "caja": [
+      0.359,
+      0.17,
+      0.859,
+      0.278
+     ],
+     "contraste": 180.0,
+     "h": 0.0177
+    }
+   ],
+   "apertura": {
+    "duracion_s": 0.3,
+    "antes_s": 0.0,
+    "despues_s": 0.3,
+    "tipo": null,
+    "transicion": "deslizamiento",
+    "motivo": "se mueven los dos planos: transicion"
+   },
+   "salida": {
+    "duracion_s": 0.13,
+    "antes_s": 0.0,
+    "despues_s": 0.17,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   }
+  },
+  {
+   "tipo": "overlay",
+   "t0": 32.67,
+   "t1": 33.3,
+   "caja": [
+    0.111,
+    0.688,
+    0.889,
+    0.812
+   ],
+   "fuente": "solo_entrada_movil",
+   "paso": 99.0,
+   "relleno": 0.84,
+   "anillo_en_movimiento": 0.7,
+   "requiere_texto": true,
+   "plateau": [
+    32.7,
+    33.3
+   ],
+   "_caja_b": [
+    22,
+    26,
+    2,
+    16
+   ],
+   "_ts": [
+    33.0
+   ],
+   "textos": [
+    {
+     "t": 33.0,
+     "texto": "COMENTA:",
+     "caja": [
+      0.133,
+      0.683,
+      0.293,
+      0.713
+     ],
+     "contraste": 108.0,
+     "h": 0.0292
+    }
+   ],
+   "apertura": {
+    "duracion_s": 0.13,
+    "antes_s": 0.23,
+    "despues_s": 0.0,
+    "tipo": null,
+    "motivo": "lo destapa el plano que sale (su salida)"
+   },
+   "salida": {
+    "duracion_s": 0.2,
+    "antes_s": 0.17,
+    "despues_s": 0.03,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   }
+  }
+ ],
+ "planos_de_cortes": [
+  {
+   "t0": 0.0,
+   "t1": 0.35
+  },
+  {
+   "t0": 0.35,
+   "t1": 3.1
+  },
+  {
+   "t0": 3.1,
+   "t1": 5.73
+  },
+  {
+   "t0": 5.73,
+   "t1": 7.8
+  },
+  {
+   "t0": 7.8,
+   "t1": 11.1
+  },
+  {
+   "t0": 11.1,
+   "t1": 13.63
+  },
+  {
+   "t0": 13.63,
+   "t1": 15.3
+  },
+  {
+   "t0": 15.3,
+   "t1": 16.18
+  },
+  {
+   "t0": 16.18,
+   "t1": 16.87,
+   "composicion": "pip",
+   "caja": [
+    0.056,
+    0.656,
+    0.944,
+    0.969
+   ]
+  },
+  {
+   "t0": 16.87,
+   "t1": 18.83,
+   "composicion": "pip",
+   "caja": [
+    0.056,
+    0.656,
+    0.944,
+    0.969
+   ]
+  },
+  {
+   "t0": 18.83,
+   "t1": 21.03
+  },
+  {
+   "t0": 21.03,
+   "t1": 23.0
+  },
+  {
+   "t0": 23.0,
+   "t1": 24.1
+  },
+  {
+   "t0": 24.1,
+   "t1": 27.8
+  },
+  {
+   "t0": 27.8,
+   "t1": 29.97
+  },
+  {
+   "t0": 29.97,
+   "t1": 33.6
+  }
+ ],
+ "planos_medidos": [
+  {
+   "movimiento": {
+    "movimiento": "indeterminado",
+    "motivo": "2 cuadros comparables a 100 ms",
+    "n_cuadros": 5,
+    "n_pares": 2
+   },
+   "apertura": {
+    "tipo": null,
+    "motivo": "inicio del video"
+   },
+   "salida": {
+    "duracion_s": 0.83,
+    "antes_s": 0.3,
+    "despues_s": 0.53,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 8.24,
+    "dif_principio_fin": 30.5,
+    "n_cuadros": 38,
+    "n_pares": 13,
+    "margen_cuadros": [
+     23,
+     21
+    ],
+    "residuo": 24.87,
+    "rho1": 0.816,
+    "rho2": 0.849,
+    "transformacion": {
+     "escala": 1.005,
+     "tx": 0.179,
+     "ty": -0.073
+    },
+    "cola": 0.45,
+    "cola2": 0.226,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 1.13,
+     "t1": 2.33,
+     "zona": "abajo-izq",
+     "energia": 6.58,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "duracion_s": 0.83,
+    "antes_s": 0.3,
+    "despues_s": 0.53,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   },
+   "salida": {
+    "duracion_s": 0.23,
+    "antes_s": 0.5,
+    "despues_s": 0.0,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 9.45,
+    "dif_principio_fin": 21.18,
+    "n_cuadros": 55,
+    "n_pares": 19,
+    "margen_cuadros": [
+     9,
+     14
+    ],
+    "residuo": 12.83,
+    "rho1": 0.606,
+    "rho2": 0.478,
+    "transformacion": {
+     "escala": 0.982,
+     "tx": 0.058,
+     "ty": 0.023
+    },
+    "cola": 0.238,
+    "cola2": 0.223,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 3.4,
+     "t1": 5.2,
+     "zona": "abajo-izq",
+     "energia": 9.52,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "duracion_s": 0.23,
+    "antes_s": 0.5,
+    "despues_s": 0.0,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   },
+   "salida": {
+    "duracion_s": 0.13,
+    "antes_s": 0.3,
+    "despues_s": 0.0,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 3.45,
+    "dif_principio_fin": 34.8,
+    "n_cuadros": 44,
+    "n_pares": 15,
+    "margen_cuadros": [
+     7,
+     11
+    ],
+    "residuo": 7.18,
+    "rho1": 0.206,
+    "rho2": 0.47,
+    "transformacion": {
+     "escala": 1.002,
+     "tx": -0.112,
+     "ty": 0.008
+    },
+    "cola": 0.16,
+    "cola2": 0.132,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 5.97,
+     "t1": 7.37,
+     "zona": "abajo-izq",
+     "energia": 4.23,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "duracion_s": 0.13,
+    "antes_s": 0.3,
+    "despues_s": 0.0,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   },
+   "salida": {
+    "tipo": "deslizamiento",
+    "duracion_s": 0.23,
+    "antes_s": 0.23,
+    "despues_s": 0.0,
+    "senal": {
+     "deslizamiento": 3.13
+    },
+    "diag": {
+     "nit0": 0.74,
+     "brillo0": 24.1,
+     "contraste0": 1.04,
+     "mov_ke": 7,
+     "geo": {
+      "escala": 0.992,
+      "tx": -0.188,
+      "ty": 0.003,
+      "rho": 0.48,
+      "mov_rel": 4.7
+     }
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 3.13,
+    "dif_principio_fin": 23.81,
+    "n_cuadros": 71,
+    "n_pares": 24,
+    "margen_cuadros": [
+     12,
+     16
+    ],
+    "residuo": 21.0,
+    "rho1": 0.882,
+    "rho2": 0.645,
+    "transformacion": {
+     "escala": 1.09,
+     "tx": 0.627,
+     "ty": -0.056
+    },
+    "cola": 0.461,
+    "cola2": 0.304,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 8.2,
+     "t1": 10.5,
+     "zona": "abajo-izq",
+     "energia": 5.93,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.06,
+     "brillo0": 33.2,
+     "contraste0": 1.3,
+     "mov_ke": null
+    }
+   },
+   "salida": {
+    "duracion_s": 0.43,
+    "antes_s": 0.37,
+    "despues_s": 0.07,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 2.79,
+    "dif_principio_fin": 20.42,
+    "n_cuadros": 52,
+    "n_pares": 18,
+    "margen_cuadros": [
+     9,
+     14
+    ],
+    "residuo": 18.26,
+    "rho1": 0.894,
+    "rho2": 0.78,
+    "transformacion": {
+     "escala": 1.012,
+     "tx": -0.042,
+     "ty": 0.012
+    },
+    "cola": 0.35,
+    "cola2": 0.122,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 11.4,
+     "t1": 13.1,
+     "zona": "abajo-izq",
+     "energia": 2.9,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "duracion_s": 0.43,
+    "antes_s": 0.37,
+    "despues_s": 0.07,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   },
+   "salida": {
+    "duracion_s": 0.17,
+    "antes_s": 0.3,
+    "despues_s": 0.0,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 4.19,
+    "dif_principio_fin": 8.6,
+    "n_cuadros": 32,
+    "n_pares": 11,
+    "margen_cuadros": [
+     6,
+     12
+    ],
+    "residuo": 6.33,
+    "rho1": 0.736,
+    "rho2": 0.681,
+    "transformacion": {
+     "escala": 1.011,
+     "tx": -0.024,
+     "ty": -0.003
+    },
+    "cola": 0.071,
+    "cola2": 0.066,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 13.83,
+     "t1": 14.83,
+     "zona": "centro-der",
+     "energia": 4.68,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "duracion_s": 0.17,
+    "antes_s": 0.3,
+    "despues_s": 0.0,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   },
+   "salida": {
+    "duracion_s": 0.23,
+    "antes_s": 0.27,
+    "despues_s": 0.0,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 2.37,
+    "dif_principio_fin": 8.61,
+    "n_cuadros": 20,
+    "n_pares": 7,
+    "margen_cuadros": [
+     3,
+     3
+    ],
+    "residuo": 5.74,
+    "rho1": 0.668,
+    "rho2": 0.789,
+    "transformacion": {
+     "escala": 0.935,
+     "tx": 0.051,
+     "ty": 0.013
+    },
+    "cola": 0.117,
+    "cola2": 0.066,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 15.4,
+     "t1": 15.7,
+     "zona": "abajo-der",
+     "energia": 3.35,
+     "activo": true
+    },
+    {
+     "t0": 15.7,
+     "t1": 16.0,
+     "zona": "centro-der",
+     "energia": 1.96,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "duracion_s": 0.23,
+    "antes_s": 0.27,
+    "despues_s": 0.0,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.2,
+     "brillo0": 1.9,
+     "contraste0": 0.96,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 24.24,
+    "dif_principio_fin": 41.17,
+    "n_cuadros": 12,
+    "n_pares": 4,
+    "margen_cuadros": [
+     2,
+     6
+    ],
+    "residuo": 42.81,
+    "rho1": 1.04,
+    "rho2": 1.12,
+    "transformacion": {
+     "escala": 0.758,
+     "tx": 0.072,
+     "ty": 0.352
+    },
+    "cola": 0.531,
+    "cola2": 0.496,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 16.27,
+     "t1": 16.63,
+     "zona": null,
+     "energia": null,
+     "activo": null
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.66,
+     "brillo0": 14.9,
+     "contraste0": 0.86,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "duracion_s": 0.83,
+    "antes_s": 0.5,
+    "despues_s": 0.33,
+    "tipo": null,
+    "transicion": "deslizamiento",
+    "motivo": "se mueven los dos planos: transicion"
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 6.53,
+    "dif_principio_fin": 16.62,
+    "n_cuadros": 28,
+    "n_pares": 10,
+    "margen_cuadros": [
+     15,
+     14
+    ],
+    "residuo": 14.89,
+    "rho1": 0.896,
+    "rho2": 0.941,
+    "transformacion": {
+     "escala": 1.001,
+     "tx": -0.007,
+     "ty": 0.004
+    },
+    "cola": 0.221,
+    "cola2": 0.188,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 17.4,
+     "t1": 18.3,
+     "zona": "centro-izq",
+     "energia": 6.92,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "duracion_s": 0.83,
+    "antes_s": 0.5,
+    "despues_s": 0.33,
+    "tipo": null,
+    "transicion": "deslizamiento",
+    "motivo": "se mueven los dos planos: transicion"
+   },
+   "salida": {
+    "duracion_s": 0.13,
+    "antes_s": 0.3,
+    "despues_s": 0.0,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 3.72,
+    "dif_principio_fin": 18.38,
+    "n_cuadros": 49,
+    "n_pares": 17,
+    "margen_cuadros": [
+     8,
+     8
+    ],
+    "residuo": 14.46,
+    "rho1": 0.787,
+    "rho2": 0.554,
+    "transformacion": {
+     "escala": 0.996,
+     "tx": -0.016,
+     "ty": -0.007
+    },
+    "cola": 0.214,
+    "cola2": 0.278,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 19.1,
+     "t1": 20.7,
+     "zona": "centro-der",
+     "energia": 5.75,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "duracion_s": 0.13,
+    "antes_s": 0.3,
+    "despues_s": 0.0,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.88,
+     "brillo0": 9.9,
+     "contraste0": 0.96,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 17.72,
+    "dif_principio_fin": 72.47,
+    "n_cuadros": 45,
+    "n_pares": 15,
+    "margen_cuadros": [
+     7,
+     7
+    ],
+    "residuo": 35.54,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 21.27,
+     "t1": 21.67,
+     "zona": "centro-izq",
+     "energia": 31.32,
+     "activo": true
+    },
+    {
+     "t0": 21.67,
+     "t1": 22.67,
+     "zona": "centro-izq",
+     "energia": 12.67,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.47,
+     "brillo0": 47.9,
+     "contraste0": 0.92,
+     "mov_ke": null
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.86,
+     "brillo0": 46.0,
+     "contraste0": 0.96,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 8.19,
+    "dif_principio_fin": 20.83,
+    "n_cuadros": 25,
+    "n_pares": 9,
+    "margen_cuadros": [
+     4,
+     4
+    ],
+    "residuo": 20.64,
+    "rho1": 0.991,
+    "rho2": 1.035,
+    "transformacion": {
+     "escala": 1.005,
+     "tx": 0.033,
+     "ty": -0.008
+    },
+    "cola": 0.28,
+    "cola2": 0.208,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 23.13,
+     "t1": 23.93,
+     "zona": "abajo-izq",
+     "energia": 8.04,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.98,
+     "brillo0": 3.5,
+     "contraste0": 1.1,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.44,
+     "sigma0": 1.2,
+     "nit_gruesa0": 0.59,
+     "nit_ke": 2,
+     "brillo0": 10.4,
+     "contraste0": 0.83,
+     "mov_ke": 2
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 2.36,
+    "dif_principio_fin": 4.7,
+    "n_cuadros": 71,
+    "n_pares": 24,
+    "margen_cuadros": [
+     27,
+     13
+    ],
+    "residuo": 5.27,
+    "rho1": 1.12,
+    "rho2": 1.077,
+    "transformacion": {
+     "escala": 0.996,
+     "tx": 0.006,
+     "ty": -0.001
+    },
+    "cola": 0.106,
+    "cola2": 0.153,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 25.0,
+     "t1": 27.3,
+     "zona": "abajo-izq",
+     "energia": 2.0,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "desenfoque",
+    "duracion_s": 0.63,
+    "antes_s": 0.0,
+    "despues_s": 0.63,
+    "senal": {
+     "desenfoque": 2.52
+    },
+    "diag": {
+     "nit0": 0.12,
+     "sigma0": 2.5,
+     "nit_gruesa0": 0.15,
+     "nit_ke": 19,
+     "brillo0": 42.6,
+     "contraste0": 0.8,
+     "mov_ke": 27,
+     "geo": {
+      "escala": 1.188,
+      "tx": 0.011,
+      "ty": -0.059,
+      "encadenado": true,
+      "rho": 1.18,
+      "mov_rel": 15.5
+     }
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.0,
+     "brillo0": 0.2,
+     "contraste0": 1.0,
+     "mov_ke": 7
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 7.1,
+    "dif_principio_fin": 40.79,
+    "n_cuadros": 46,
+    "n_pares": 16,
+    "margen_cuadros": [
+     8,
+     11
+    ],
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 28.07,
+     "t1": 28.77,
+     "zona": "abajo-izq",
+     "energia": 14.51,
+     "activo": true
+    },
+    {
+     "t0": 28.77,
+     "t1": 29.57,
+     "zona": "abajo-der",
+     "energia": 4.31,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.74,
+     "brillo0": 17.6,
+     "contraste0": 0.86,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "duracion_s": 0.2,
+    "antes_s": 0.23,
+    "despues_s": 0.0,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 9.62,
+    "dif_principio_fin": 30.57,
+    "n_cuadros": 82,
+    "n_pares": 28,
+    "margen_cuadros": [
+     13,
+     13
+    ],
+    "residuo": 22.96,
+    "rho1": 0.751,
+    "rho2": 0.663,
+    "transformacion": {
+     "escala": 0.977,
+     "tx": -0.06,
+     "ty": 0.038
+    },
+    "cola": 0.499,
+    "cola2": 0.335,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 30.43,
+     "t1": 33.13,
+     "zona": "abajo-izq",
+     "energia": 11.02,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "duracion_s": 0.2,
+    "antes_s": 0.23,
+    "despues_s": 0.0,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   },
+   "salida": {
+    "tipo": null,
+    "motivo": "fin del video"
+   }
+  }
+ ],
+ "_tiempo_total_s": 11.05
+}

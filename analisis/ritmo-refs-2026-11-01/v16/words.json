@@ -1,0 +1,676 @@
+{
+"language": "es",
+"text": "Usé estos tres videos para mejorar las ediciones de tus páginas. La primera es ClimberNG, que tiene imágenes de alta calidad, sin fondo y lista para descargar. La segunda es Pixabay, en la cual van a encontrar un montón de recursos, b-rolls, efectos sonidos, músicas y demás. Y encima, sin derechos de autor. Y tercero tenés Flatticle, en el cual hay un montón de iconos tanto estáticos como de movimiento, listos para descargar. Así ya sabés, seguinos y escribilos al WhatsApp que está en nuestra descripción si vos también querés aprender a editar vídeos.",
+"words": [
+{
+"type": "word",
+"text": "Usé",
+"start": 0.0,
+"end": 0.34,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "estos",
+"start": 0.34,
+"end": 0.52,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "tres",
+"start": 0.52,
+"end": 0.68,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "videos",
+"start": 0.68,
+"end": 0.96,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "para",
+"start": 0.96,
+"end": 1.2,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "mejorar",
+"start": 1.2,
+"end": 1.52,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "las",
+"start": 1.52,
+"end": 1.7,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "ediciones",
+"start": 1.7,
+"end": 2.02,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "de",
+"start": 2.02,
+"end": 2.16,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "tus",
+"start": 2.16,
+"end": 2.3,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "páginas.",
+"start": 2.3,
+"end": 2.76,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "La",
+"start": 2.88,
+"end": 3.0,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "primera",
+"start": 3.0,
+"end": 3.18,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "es",
+"start": 3.18,
+"end": 3.32,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "ClimberNG,",
+"start": 3.32,
+"end": 3.8,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "que",
+"start": 4.0,
+"end": 4.06,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "tiene",
+"start": 4.06,
+"end": 4.22,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "imágenes",
+"start": 4.22,
+"end": 4.62,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "de",
+"start": 4.62,
+"end": 4.8,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "alta",
+"start": 4.8,
+"end": 4.98,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "calidad,",
+"start": 4.98,
+"end": 5.36,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "sin",
+"start": 5.58,
+"end": 5.78,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "fondo",
+"start": 5.78,
+"end": 6.12,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "y",
+"start": 6.12,
+"end": 6.38,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "lista",
+"start": 6.38,
+"end": 6.62,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "para",
+"start": 6.62,
+"end": 6.86,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "descargar.",
+"start": 6.86,
+"end": 7.2,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "La",
+"start": 7.36,
+"end": 7.58,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "segunda",
+"start": 7.58,
+"end": 7.76,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "es",
+"start": 7.76,
+"end": 7.9,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "Pixabay,",
+"start": 7.9,
+"end": 8.34,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "en",
+"start": 8.46,
+"end": 8.56,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "la",
+"start": 8.56,
+"end": 8.6,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "cual",
+"start": 8.6,
+"end": 8.64,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "van",
+"start": 8.64,
+"end": 8.78,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "a",
+"start": 8.78,
+"end": 8.8,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "encontrar",
+"start": 8.8,
+"end": 9.1,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "un",
+"start": 9.1,
+"end": 9.28,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "montón",
+"start": 9.28,
+"end": 9.48,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "de",
+"start": 9.48,
+"end": 9.76,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "recursos,",
+"start": 9.76,
+"end": 10.2,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "b",
+"start": 10.44,
+"end": 10.58,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "-rolls,",
+"start": 10.58,
+"end": 10.92,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "efectos",
+"start": 11.1,
+"end": 11.34,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "sonidos,",
+"start": 11.34,
+"end": 11.74,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "músicas",
+"start": 12.08,
+"end": 12.32,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "y",
+"start": 12.32,
+"end": 12.54,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "demás.",
+"start": 12.54,
+"end": 12.72,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "Y",
+"start": 12.9,
+"end": 13.0,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "encima,",
+"start": 13.0,
+"end": 13.22,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "sin",
+"start": 13.46,
+"end": 13.52,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "derechos",
+"start": 13.52,
+"end": 13.82,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "de",
+"start": 13.82,
+"end": 14.04,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "autor.",
+"start": 14.04,
+"end": 14.12,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "Y",
+"start": 14.3,
+"end": 14.52,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "tercero",
+"start": 14.52,
+"end": 14.82,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "tenés",
+"start": 14.82,
+"end": 15.12,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "Flatticle,",
+"start": 15.12,
+"end": 15.54,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "en",
+"start": 15.76,
+"end": 15.8,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "el",
+"start": 15.8,
+"end": 15.9,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "cual",
+"start": 15.9,
+"end": 16.02,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "hay",
+"start": 16.02,
+"end": 16.16,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "un",
+"start": 16.16,
+"end": 16.26,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "montón",
+"start": 16.26,
+"end": 16.48,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "de",
+"start": 16.48,
+"end": 16.7,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "iconos",
+"start": 16.7,
+"end": 17.06,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "tanto",
+"start": 17.06,
+"end": 17.28,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "estáticos",
+"start": 17.28,
+"end": 17.84,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "como",
+"start": 17.84,
+"end": 18.1,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "de",
+"start": 18.1,
+"end": 18.22,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "movimiento,",
+"start": 18.22,
+"end": 18.7,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "listos",
+"start": 19.08,
+"end": 19.22,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "para",
+"start": 19.22,
+"end": 19.34,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "descargar.",
+"start": 19.34,
+"end": 19.64,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "Así",
+"start": 19.84,
+"end": 19.98,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "ya",
+"start": 19.98,
+"end": 20.18,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "sabés,",
+"start": 20.18,
+"end": 20.56,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "seguinos",
+"start": 20.74,
+"end": 20.94,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "y",
+"start": 20.94,
+"end": 21.22,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "escribilos",
+"start": 21.22,
+"end": 21.52,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "al",
+"start": 21.52,
+"end": 21.7,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "WhatsApp",
+"start": 21.7,
+"end": 22.04,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "que",
+"start": 22.04,
+"end": 22.26,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "está",
+"start": 22.26,
+"end": 22.38,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "en",
+"start": 22.38,
+"end": 22.4,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "nuestra",
+"start": 22.4,
+"end": 22.6,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "descripción",
+"start": 22.6,
+"end": 23.08,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "si",
+"start": 23.08,
+"end": 23.32,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "vos",
+"start": 23.32,
+"end": 23.46,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "también",
+"start": 23.46,
+"end": 23.74,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "querés",
+"start": 23.74,
+"end": 23.94,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "aprender",
+"start": 23.94,
+"end": 24.22,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "a",
+"start": 24.22,
+"end": 24.36,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "editar",
+"start": 24.36,
+"end": 24.54,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "vídeos.",
+"start": 24.54,
+"end": 24.7,
+"speaker_id": null
+}
+],
+"aviso": "",
+"idioma_detectado": [
+"es",
+0.996
+]
+}

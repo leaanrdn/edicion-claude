@@ -2,6 +2,8 @@
 
 Doc interno (31-10; OK de Leandro «todo lo recomendado»). Regla de Leandro: en los hooks FOUNDER ningún b-roll sale del banco ni de algo ya entregado; lo IA se genera nuevo en Flow. Son 14 clips, todos distintos entre sí (también en LO QUE MUESTRAN) y distintos de los de H66-H69 R1/R2, de H66-H68 R3, del cuerpo H69-UM y de los de dormir de H67 R3. Sin analogías: cada clip muestra lo que se dice (la persona, el producto real o la anatomía real en 3D). Los 2 b-rolls reales (mujer que sale a caminar y mujer en la notebook) son STOCK → van al final, no se generan. Cada prompt va dos veces: arriba para leerlo, abajo en un solo renglón chico para copiarlo con triple clic. **Naranja = Nanobanana Pro (imagen) · morado = Veo 3.1 Lite (video).** Video SIEMPRE Veo 3.1 - Lite [Lower Priority].
 
+**Corregido 01-11** (reglas de Leandro del 31-10): ningún video abre con «Static camera» (personas y producto en mano → «Handheld shot.», 3D → «Push in.») y cada imagen es el CUADRO 0 del clip: muestra el estado ANTES de la acción (n.º 1, 2, 3, 4, 10, 13 y 14 cambiaron). La versión anterior quedó en `FOUNDER-H69-R3-COMO-DORMIS/_old-prompts-3110/`.
+
 **Anclas variadas (30-10):** el único clip anclado al síntoma es el n.º 3 (ad2, la mujer que se aprieta la sien en «con tinnitus»). Los demás van a lo propio de su hook: clientes de +40 · mayores de 40 · más de 60 · querés saber si Mentra · lo primero que cambia · «no es» el pitido · cómo te dormís · por qué · a las dos semanas · nos escriben · vuelven a dormir bien · el primer día · al tercer mes.
 
 **Misma imagen madre:** n.º 2 y 3 (la misma mujer; adjuntar la imagen del n.º 2 en el 3) · n.º 4 y 5 (el mismo fondo azul; adjuntar la imagen del n.º 4 en el 5) · n.º 6 a 9 (la misma cabeza 3D; adjuntar la imagen del n.º 6 en el 7, 8 y 9) · n.º 10 y 11 (el mismo hombre; adjuntar la imagen del n.º 10 en el 11). **Frasco Mentra en cuadro (n.º 5 y 13): adjuntar la FOTO REAL del producto, sin «no text.».** Los demás, con «no text.».
@@ -36,13 +38,13 @@ Qué se ve, sin repetir (cada clip muestra la cosa que se nombra, nada que «se 
 Nanobanana Pro
 
 ```
-ugc, iphone shot. Hombre argentino de 47 años, remera blanca, tiende la cama por la mañana y estira el acolchado con las dos manos, descansado, no mira a cámara. Dormitorio, luz de ventana. no text.
+ugc, iphone shot. Hombre argentino de 47 años, remera blanca, de pie junto a su cama por la mañana, el acolchado todavía arrugado y sus dos manos apoyadas en él, descansado, no mira a cámara. Dormitorio, luz de ventana. no text.
 ```
 
 Veo 3.1 Lite
 
 ```
-Static camera. The man smooths the duvet flat and fluffs the pillow. No dialogue.
+Handheld shot. The man smooths the duvet flat and fluffs the pillow. No dialogue.
 ```
 
 ## 2 · ad2 · ACTING · mujer que se pone anteojos de lectura en un bar → `h69-r3-ad2-anteojos-bar.mp4`
@@ -54,13 +56,13 @@ Static camera. The man smooths the duvet flat and fluffs the pillow. No dialogue
 Nanobanana Pro
 
 ```
-ugc, iphone shot. Mujer argentina de 46 años, blusa verde, sentada sola en la mesa de un bar de barrio, se pone anteojos de lectura para mirar la carta, no mira a cámara. Luz de tarde. no text.
+ugc, iphone shot. Mujer argentina de 46 años, blusa verde, sentada sola en la mesa de un bar de barrio, con los anteojos de lectura en la mano, todavía sin ponérselos, la carta sobre la mesa, no mira a cámara. Luz de tarde. no text.
 ```
 
 Veo 3.1 Lite
 
 ```
-Static camera. The woman puts on her reading glasses and brings the menu closer. No dialogue.
+Handheld shot. The woman puts on her reading glasses and brings the menu closer. No dialogue.
 ```
 
 ## 3 · ad2 · ACTING · la misma mujer cierra los ojos y se aprieta la sien → `h69-r3-ad2-sien-bar.mp4`
@@ -72,13 +74,13 @@ Static camera. The woman puts on her reading glasses and brings the menu closer.
 Nanobanana Pro
 
 ```
-ugc, iphone shot. La misma mujer argentina de 46 años, en la misma mesa del bar, baja la carta, cierra los ojos y se aprieta la sien con dos dedos, molesta, no mira a cámara. no text.
+ugc, iphone shot. La misma mujer argentina de 46 años, en la misma mesa del bar, con los anteojos puestos, sostiene la carta abierta frente a ella, ojos abiertos, no mira a cámara. no text.
 ```
 
 Veo 3.1 Lite
 
 ```
-Static camera. The woman lowers the menu, shuts her eyes and presses her temple. No dialogue.
+Handheld shot. The woman lowers the menu, shuts her eyes and presses her temple with two fingers, annoyed. No dialogue.
 ```
 
 ## 4 · ad3 · 3D DIGITAL · huesecillos del oído medio que vibran → `h69-r3-ad3-huesecillos.mp4`
@@ -90,7 +92,7 @@ Static camera. The woman lowers the menu, shuts her eyes and presses her temple.
 Nanobanana Pro
 
 ```
-Render 3d: cadena de huesecillos del oído medio, martillo, yunque y estribo enteros, color marfil, unidos al tímpano, vibran suave con una onda de sonido, fondo azul oscuro. no text.
+Render 3d: cadena de huesecillos del oído medio, martillo, yunque y estribo enteros, color marfil, unidos al tímpano, en reposo, una onda de sonido suave que se acerca al tímpano, fondo azul oscuro. no text.
 ```
 
 Veo 3.1 Lite
@@ -114,7 +116,7 @@ Render 3d: el frasco gotero Mentra de la foto adjunta, solo y de pie, gira lento
 Veo 3.1 Lite
 
 ```
-Static camera. The dropper bottle slowly rotates in place under a soft rim light. No dialogue.
+Push in. The dropper bottle turns gently in place under a soft rim light. No dialogue.
 ```
 
 ## 6 · ad4 · 3D DIGITAL · cabeza translúcida dormida en la almohada → `h69-r3-ad4-cabeza-almohada.mp4`
@@ -132,7 +134,7 @@ Render 3d: cabeza humana translúcida de perfil apoyada en una almohada, de noch
 Veo 3.1 Lite
 
 ```
-Static camera. The translucent head rests still on the pillow, breathing slowly. No dialogue.
+Push in. The translucent head rests still on the pillow, breathing slowly. No dialogue.
 ```
 
 ## 7 · ad4 · 3D DIGITAL · destellos rojos que titilan en el oído interno → `h69-r3-ad4-destellos-oido.mp4`
@@ -150,7 +152,7 @@ Render 3d: la misma cabeza translúcida en la almohada, en el oído interno titi
 Veo 3.1 Lite
 
 ```
-Static camera. Small red flashes keep flickering inside the inner ear. No dialogue.
+Push in. Small red flashes keep flickering inside the inner ear. No dialogue.
 ```
 
 ## 8 · ad4 · 3D DIGITAL · ondas azules lentas que recorren el cerebro → `h69-r3-ad4-ondas-cerebro.mp4`
@@ -168,7 +170,7 @@ Render 3d: la misma cabeza translúcida en la almohada, ondas azules suaves reco
 Veo 3.1 Lite
 
 ```
-Static camera. Slow blue waves travel through the brain from front to back. No dialogue.
+Push in. Soft blue waves travel through the brain from front to back. No dialogue.
 ```
 
 ## 9 · ad4 · 3D DIGITAL · la cámara entra al cerebro → `h69-r3-ad4-push-cerebro.mp4`
@@ -198,13 +200,13 @@ Push in. The camera moves into the brain as the blue waves keep flowing. No dial
 Nanobanana Pro
 
 ```
-ugc, iphone shot. Hombre argentino de 66 años, cárdigan marrón, se despierta de la siesta en el sillón del living y se despereza, descansado, no mira a cámara. Luz de tarde. no text.
+ugc, iphone shot. Hombre argentino de 66 años, cárdigan marrón, dormido la siesta en el sillón del living, ojos cerrados, la cabeza apoyada en el respaldo, no mira a cámara. Luz de tarde. no text.
 ```
 
 Veo 3.1 Lite
 
 ```
-Static camera. The man opens his eyes, stretches his arms and smiles. No dialogue.
+Handheld shot. The man opens his eyes, stretches his arms and smiles. No dialogue.
 ```
 
 ## 11 · ad5 · ACTING · el mismo hombre escribe en el celular → `h69-r3-ad5-escribe-celular.mp4`
@@ -222,7 +224,7 @@ ugc, iphone shot. El mismo hombre argentino de 66 años, en el mismo sillón, es
 Veo 3.1 Lite
 
 ```
-Static camera. The man types a message on his phone and smiles. No dialogue.
+Handheld shot. The man types a message on his phone and smiles. No dialogue.
 ```
 
 ## 12 · ad5 · ACTING · mujer dormida abrazada a la almohada → `h69-r3-ad5-duerme-almohada.mp4`
@@ -240,7 +242,7 @@ ugc, iphone shot. Primer plano de mujer argentina de 61 años dormida profundame
 Veo 3.1 Lite
 
 ```
-Static camera. The woman sleeps deeply, breathing slowly, hugging the pillow. No dialogue.
+Handheld shot. The woman sleeps deeply, breathing slowly, hugging the pillow. No dialogue.
 ```
 
 ## 13 · ad6 · PRODUCT · mano que apoya el frasco en la mesa de luz → `h69-r3-ad6-frasco-mesa-luz.mp4`
@@ -252,13 +254,13 @@ Static camera. The woman sleeps deeply, breathing slowly, hugging the pillow. No
 Nanobanana Pro
 
 ```
-ugc, iphone shot. Close-up de la mano de una mujer argentina de 60 años que apoya el frasco gotero Mentra de la foto adjunta en su mesa de luz, junto a un vaso de agua, de noche, velador desenfocado.
+ugc, iphone shot. Close-up de la mano de una mujer argentina de 60 años que sostiene el frasco gotero Mentra de la foto adjunta en el aire, a unos centímetros de su mesa de luz, junto a un vaso de agua, de noche, velador desenfocado.
 ```
 
 Veo 3.1 Lite
 
 ```
-Static camera. The hand sets the dropper bottle down next to the glass of water. No dialogue.
+Handheld shot. The hand sets the dropper bottle down next to the glass of water. No dialogue.
 ```
 
 ## 14 · ad6 · ACTING · mujer que se estira al sol en su patio → `h69-r3-ad6-estira-patio.mp4`
@@ -270,13 +272,13 @@ Static camera. The hand sets the dropper bottle down next to the glass of water.
 Nanobanana Pro
 
 ```
-ugc, iphone shot. Mujer argentina de 60 años, ropa cómoda clara, hace estiramientos en el patio de su casa por la mañana, al sol, tranquila, no mira a cámara. Luz de mañana. no text.
+ugc, iphone shot. Mujer argentina de 60 años, ropa cómoda clara, de pie en el patio de su casa por la mañana, al sol, con los brazos abajo, a punto de estirarse, tranquila, no mira a cámara. Luz de mañana. no text.
 ```
 
 Veo 3.1 Lite
 
 ```
-Static camera. The woman stretches her arms up in the sun and breathes out calmly. No dialogue.
+Handheld shot. The woman stretches her arms up in the sun and breathes out calmly. No dialogue.
 ```
 
 ## STOCK (a bajar con `stock_video.py --adoptar`; NO van a Flow)

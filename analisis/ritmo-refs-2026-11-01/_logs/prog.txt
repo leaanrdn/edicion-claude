@@ -1,0 +1,5 @@
+paso 1 rc=0 t=1366s
+paso 2 rc=0 t=1611s
+paso 3 rc=0 t=1717s
+paso 4 rc=0 t=2446s
+paso 5 rc=0 t=2448s

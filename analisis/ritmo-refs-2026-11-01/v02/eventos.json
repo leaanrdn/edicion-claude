@@ -1,0 +1,2335 @@
+{
+ "fps": 30.0,
+ "dur_s": 72.93,
+ "cortes": [
+  2.1,
+  6.63,
+  13.93,
+  27.2,
+  31.1,
+  31.8,
+  32.43,
+  33.83,
+  64.4,
+  69.27
+ ],
+ "transiciones": [],
+ "_n_cuadros": 2188,
+ "_ocr_cuadros": 21,
+ "subtitulo": {
+  "hay": true,
+  "y_centro": 0.406,
+  "altura_fija": false,
+  "frac_en_sitio": 0.923,
+  "n_obs": 14,
+  "fuera_de_banda": [
+   0.217
+  ],
+  "h_letra": 0.0313,
+  "mayusculas": false,
+  "y0": 0.389,
+  "y1": 0.452
+ },
+ "bandas_subtitulo": [
+  {
+   "t0": 0.0,
+   "t1": 2.1,
+   "filas": [
+    4,
+    10
+   ],
+   "y0": 0.18,
+   "y1": 0.253,
+   "n_obs": 1,
+   "textos_distintos": 1
+  },
+  {
+   "t0": 2.1,
+   "t1": 31.1,
+   "filas": [
+    11,
+    16
+   ],
+   "y0": 0.39,
+   "y1": 0.45,
+   "n_obs": 6,
+   "textos_distintos": 6
+  },
+  {
+   "t0": 33.83,
+   "t1": 72.93,
+   "filas": [
+    11,
+    16
+   ],
+   "y0": 0.388,
+   "y1": 0.453,
+   "n_obs": 7,
+   "textos_distintos": 7
+  }
+ ],
+ "banda_subtitulo_filas": [
+  11,
+  16
+ ],
+ "elementos": [
+  {
+   "tipo": "pip",
+   "t0": 31.8,
+   "t1": 33.83,
+   "caja": [
+    0.167,
+    0.719,
+    0.944,
+    0.969
+   ],
+   "fuente": "corte_parcial",
+   "cortes": [
+    32.43
+   ],
+   "relleno": 0.63,
+   "textura": 24.9,
+   "_ts": [
+    32.51,
+    33.32
+   ],
+   "textos": [],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.6,
+     "sigma0": 0.6,
+     "nit_gruesa0": 0.68,
+     "nit_ke": 19,
+     "brillo0": 9.4,
+     "contraste0": 0.98,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.6,
+     "brillo0": 9.6,
+     "contraste0": 1.02,
+     "mov_ke": 2
+    }
+   },
+   "interior": "video",
+   "medio": "video"
+  },
+  {
+   "tipo": "insert",
+   "t0": 69.27,
+   "t1": 72.93,
+   "caja": [
+    0.167,
+    0.188,
+    0.833,
+    0.719
+   ],
+   "fuente": "corte_parcial",
+   "dist_base": 39.2,
+   "encadenado": false,
+   "_ts": [
+    70.55,
+    72.02
+   ],
+   "textos": [],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 0.98,
+     "nit0": 0.86,
+     "brillo0": 2.4,
+     "contraste0": 1.04,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": null,
+    "motivo": "fin del video"
+   },
+   "interior": "video",
+   "medio": "video"
+  }
+ ],
+ "composiciones_parciales": [],
+ "textos": [
+  {
+   "texto": "Eleier dela",
+   "t": 9.1,
+   "caja": [
+    0.683,
+    0.158,
+    0.768,
+    0.199
+   ],
+   "h": 0.0157,
+   "contraste": 38.1
+  },
+  {
+   "texto": "ELDON",
+   "t": 9.1,
+   "caja": [
+    0.7,
+    0.167,
+    0.78,
+    0.191
+   ],
+   "h": 0.0239,
+   "contraste": 29.2
+  },
+  {
+   "texto": "SENSIBILIDAD",
+   "t": 9.1,
+   "caja": [
+    0.678,
+    0.184,
+    0.826,
+    0.219
+   ],
+   "h": 0.0344,
+   "contraste": 35.0
+  },
+  {
+   "texto": "Elaixr",
+   "t": 10.0,
+   "caja": [
+    0.683,
+    0.159,
+    0.735,
+    0.173
+   ],
+   "h": 0.0135,
+   "contraste": 34.0
+  },
+  {
+   "texto": "ELDON dela",
+   "t": 10.0,
+   "caja": [
+    0.698,
+    0.167,
+    0.78,
+    0.2
+   ],
+   "h": 0.0214,
+   "contraste": 35.0
+  },
+  {
+   "texto": "SENSIBILIDAD",
+   "t": 10.0,
+   "caja": [
+    0.678,
+    0.184,
+    0.826,
+    0.22
+   ],
+   "h": 0.0354,
+   "contraste": 35.0
+  },
+  {
+   "texto": "Elaixr",
+   "t": 10.85,
+   "caja": [
+    0.683,
+    0.159,
+    0.735,
+    0.173
+   ],
+   "h": 0.0135,
+   "contraste": 34.0
+  },
+  {
+   "texto": "ELDON",
+   "t": 10.85,
+   "caja": [
+    0.698,
+    0.167,
+    0.78,
+    0.191
+   ],
+   "h": 0.0239,
+   "contraste": 29.0
+  },
+  {
+   "texto": "dela",
+   "t": 10.85,
+   "caja": [
+    0.72,
+    0.182,
+    0.77,
+    0.199
+   ],
+   "h": 0.0167,
+   "contraste": 35.0
+  },
+  {
+   "texto": "SENSIBILIDAD",
+   "t": 10.85,
+   "caja": [
+    0.678,
+    0.184,
+    0.826,
+    0.22
+   ],
+   "h": 0.0354,
+   "contraste": 35.0
+  },
+  {
+   "texto": "Elaiee dela",
+   "t": 10.94,
+   "caja": [
+    0.683,
+    0.159,
+    0.768,
+    0.199
+   ],
+   "h": 0.0151,
+   "contraste": 36.5
+  },
+  {
+   "texto": "ELDON",
+   "t": 10.94,
+   "caja": [
+    0.698,
+    0.167,
+    0.78,
+    0.191
+   ],
+   "h": 0.0239,
+   "contraste": 29.0
+  },
+  {
+   "texto": "SENSIBILIDAD",
+   "t": 10.94,
+   "caja": [
+    0.678,
+    0.184,
+    0.826,
+    0.219
+   ],
+   "h": 0.0344,
+   "contraste": 35.0
+  },
+  {
+   "texto": "Elaike",
+   "t": 12.94,
+   "caja": [
+    0.685,
+    0.159,
+    0.735,
+    0.173
+   ],
+   "h": 0.0135,
+   "contraste": 34.0
+  },
+  {
+   "texto": "ELDON",
+   "t": 12.94,
+   "caja": [
+    0.698,
+    0.167,
+    0.78,
+    0.191
+   ],
+   "h": 0.0239,
+   "contraste": 29.0
+  },
+  {
+   "texto": "dela",
+   "t": 12.94,
+   "caja": [
+    0.72,
+    0.182,
+    0.77,
+    0.199
+   ],
+   "h": 0.0167,
+   "contraste": 35.0
+  },
+  {
+   "texto": "SENSIBILIDAD",
+   "t": 12.94,
+   "caja": [
+    0.678,
+    0.184,
+    0.826,
+    0.22
+   ],
+   "h": 0.0354,
+   "contraste": 35.0
+  }
+ ],
+ "_descartados": [
+  {
+   "t0": 0.37,
+   "t1": 2.03,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "solo_entrada"
+  },
+  {
+   "t0": 6.67,
+   "t1": 7.87,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "solo_salida"
+  },
+  {
+   "t0": 6.67,
+   "t1": 7.87,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "solo_salida"
+  },
+  {
+   "t0": 7.87,
+   "t1": 13.83,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "solo_entrada"
+  },
+  {
+   "t0": 7.87,
+   "t1": 13.83,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "solo_entrada"
+  },
+  {
+   "t0": 13.97,
+   "t1": 16.3,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "solo_salida"
+  },
+  {
+   "t0": 14.9,
+   "t1": 15.53,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 16.3,
+   "t1": 21.0,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 16.3,
+   "t1": 18.93,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 21.0,
+   "t1": 21.97,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 40.23,
+   "t1": 41.1,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 47.13,
+   "t1": 48.83,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 47.97,
+   "t1": 50.2,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 53.5,
+   "t1": 54.5,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 57.13,
+   "t1": 64.33,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "solo_entrada"
+  },
+  {
+   "t0": 57.83,
+   "t1": 64.33,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "solo_entrada"
+  },
+  {
+   "t0": 58.63,
+   "t1": 64.33,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "solo_entrada"
+  },
+  {
+   "t0": 59.2,
+   "t1": 64.33,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "solo_entrada"
+  },
+  {
+   "t0": 61.83,
+   "t1": 64.33,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "solo_entrada"
+  }
+ ],
+ "_lineas_ocr_dirigido": [
+  {
+   "t": 1.2,
+   "txt": "Ideas para personas que",
+   "sc": 0.963,
+   "x0": 0.15,
+   "y0": 0.1802,
+   "x1": 0.8519,
+   "y1": 0.2208,
+   "con": 79.0
+  },
+  {
+   "t": 1.2,
+   "txt": "sienten mucho",
+   "sc": 0.992,
+   "x0": 0.287,
+   "y0": 0.2188,
+   "x1": 0.7111,
+   "y1": 0.2531,
+   "con": 103.0
+  },
+  {
+   "t": 1.78,
+   "txt": "Ideas para personas que",
+   "sc": 0.964,
+   "x0": 0.15,
+   "y0": 0.1802,
+   "x1": 0.8519,
+   "y1": 0.2208,
+   "con": 79.0
+  },
+  {
+   "t": 1.78,
+   "txt": "sienten mucho",
+   "sc": 0.992,
+   "x0": 0.287,
+   "y0": 0.2188,
+   "x1": 0.7111,
+   "y1": 0.2531,
+   "con": 103.0
+  },
+  {
+   "t": 7.27,
+   "txt": "En 1990",
+   "sc": 0.945,
+   "x0": 0.4537,
+   "y0": 0.4062,
+   "x1": 0.6296,
+   "y1": 0.4344,
+   "con": 221.0
+  },
+  {
+   "t": 8.27,
+   "txt": "la",
+   "sc": 0.969,
+   "x0": 0.3259,
+   "y0": 0.3896,
+   "x1": 0.3852,
+   "y1": 0.4219,
+   "con": 113.0
+  },
+  {
+   "t": 9.1,
+   "txt": "Eleier",
+   "sc": 0.631,
+   "x0": 0.6833,
+   "y0": 0.1583,
+   "x1": 0.737,
+   "y1": 0.174,
+   "con": 30.6
+  },
+  {
+   "t": 9.1,
+   "txt": "A19",
+   "sc": 0.567,
+   "x0": 0.737,
+   "y0": 0.1552,
+   "x1": 0.7741,
+   "y1": 0.1635,
+   "con": 48.0
+  },
+  {
+   "t": 9.1,
+   "txt": "ELDON",
+   "sc": 0.983,
+   "x0": 0.7,
+   "y0": 0.1667,
+   "x1": 0.7796,
+   "y1": 0.1906,
+   "con": 29.2
+  },
+  {
+   "t": 9.1,
+   "txt": "dela",
+   "sc": 0.719,
+   "x0": 0.7204,
+   "y0": 0.1833,
+   "x1": 0.7685,
+   "y1": 0.199,
+   "con": 38.1
+  },
+  {
+   "t": 9.1,
+   "txt": "SENSIBILIDAD",
+   "sc": 0.95,
+   "x0": 0.6778,
+   "y0": 0.1844,
+   "x1": 0.8259,
+   "y1": 0.2188,
+   "con": 35.0
+  },
+  {
+   "t": 9.1,
+   "txt": "la psicologa Elaine",
+   "sc": 0.957,
+   "x0": 0.3333,
+   "y0": 0.3906,
+   "x1": 0.7481,
+   "y1": 0.4188,
+   "con": 231.0
+  },
+  {
+   "t": 10.0,
+   "txt": "Elaixr",
+   "sc": 0.738,
+   "x0": 0.6833,
+   "y0": 0.1594,
+   "x1": 0.7352,
+   "y1": 0.1729,
+   "con": 34.0
+  },
+  {
+   "t": 10.0,
+   "txt": "A19",
+   "sc": 0.725,
+   "x0": 0.7389,
+   "y0": 0.1552,
+   "x1": 0.7741,
+   "y1": 0.1635,
+   "con": 46.0
+  },
+  {
+   "t": 10.0,
+   "txt": "ELDON",
+   "sc": 0.981,
+   "x0": 0.6981,
+   "y0": 0.1667,
+   "x1": 0.7796,
+   "y1": 0.1906,
+   "con": 29.0
+  },
+  {
+   "t": 10.0,
+   "txt": "dela",
+   "sc": 0.799,
+   "x0": 0.7185,
+   "y0": 0.1812,
+   "x1": 0.7722,
+   "y1": 0.2,
+   "con": 35.0
+  },
+  {
+   "t": 10.0,
+   "txt": "SENSIBILIDAD",
+   "sc": 0.949,
+   "x0": 0.6778,
+   "y0": 0.1844,
+   "x1": 0.8259,
+   "y1": 0.2198,
+   "con": 35.0
+  },
+  {
+   "t": 10.0,
+   "txt": "Identifico",
+   "sc": 0.968,
+   "x0": 0.3296,
+   "y0": 0.3896,
+   "x1": 0.55,
+   "y1": 0.4188,
+   "con": 226.0
+  },
+  {
+   "t": 10.85,
+   "txt": "Elaixr",
+   "sc": 0.756,
+   "x0": 0.6833,
+   "y0": 0.1594,
+   "x1": 0.7352,
+   "y1": 0.1729,
+   "con": 34.0
+  },
+  {
+   "t": 10.85,
+   "txt": "A19",
+   "sc": 0.701,
+   "x0": 0.7389,
+   "y0": 0.1552,
+   "x1": 0.7741,
+   "y1": 0.1635,
+   "con": 46.0
+  },
+  {
+   "t": 10.85,
+   "txt": "ELDON",
+   "sc": 0.982,
+   "x0": 0.6981,
+   "y0": 0.1667,
+   "x1": 0.7796,
+   "y1": 0.1906,
+   "con": 29.0
+  },
+  {
+   "t": 10.85,
+   "txt": "dela",
+   "sc": 0.847,
+   "x0": 0.7204,
+   "y0": 0.1823,
+   "x1": 0.7704,
+   "y1": 0.199,
+   "con": 35.0
+  },
+  {
+   "t": 10.85,
+   "txt": "SENSIBILIDAD",
+   "sc": 0.949,
+   "x0": 0.6778,
+   "y0": 0.1844,
+   "x1": 0.8259,
+   "y1": 0.2198,
+   "con": 35.0
+  },
+  {
+   "t": 10.85,
+   "txt": "Identifico un rasgo",
+   "sc": 0.941,
+   "x0": 0.3278,
+   "y0": 0.3896,
+   "x1": 0.7537,
+   "y1": 0.4219,
+   "con": 232.0
+  },
+  {
+   "t": 12.94,
+   "txt": "Elaike",
+   "sc": 0.704,
+   "x0": 0.6852,
+   "y0": 0.1594,
+   "x1": 0.7352,
+   "y1": 0.1729,
+   "con": 34.0
+  },
+  {
+   "t": 12.94,
+   "txt": "ELDON",
+   "sc": 0.981,
+   "x0": 0.6981,
+   "y0": 0.1667,
+   "x1": 0.7796,
+   "y1": 0.1906,
+   "con": 29.0
+  },
+  {
+   "t": 12.94,
+   "txt": "dela",
+   "sc": 0.828,
+   "x0": 0.7204,
+   "y0": 0.1823,
+   "x1": 0.7704,
+   "y1": 0.199,
+   "con": 35.0
+  },
+  {
+   "t": 12.94,
+   "txt": "SENSIBILIDAD",
+   "sc": 0.949,
+   "x0": 0.6778,
+   "y0": 0.1844,
+   "x1": 0.8259,
+   "y1": 0.2198,
+   "con": 35.0
+  },
+  {
+   "t": 12.94,
+   "txt": "20%",
+   "sc": 0.999,
+   "x0": 0.487,
+   "y0": 0.3906,
+   "x1": 0.5963,
+   "y1": 0.4177,
+   "con": 229.0
+  },
+  {
+   "t": 12.94,
+   "txt": "de lapoblacion",
+   "sc": 0.958,
+   "x0": 0.3037,
+   "y0": 0.4208,
+   "x1": 0.6407,
+   "y1": 0.451,
+   "con": 214.0
+  },
+  {
+   "t": 15.14,
+   "txt": "lo denomino personas",
+   "sc": 0.953,
+   "x0": 0.2963,
+   "y0": 0.3896,
+   "x1": 0.7926,
+   "y1": 0.4219,
+   "con": 233.0
+  },
+  {
+   "t": 15.18,
+   "txt": "lo denomino personas",
+   "sc": 0.956,
+   "x0": 0.2963,
+   "y0": 0.3896,
+   "x1": 0.7926,
+   "y1": 0.4219,
+   "con": 233.0
+  },
+  {
+   "t": 15.95,
+   "txt": "lo denomino personas",
+   "sc": 0.955,
+   "x0": 0.2963,
+   "y0": 0.3906,
+   "x1": 0.7926,
+   "y1": 0.4208,
+   "con": 233.0
+  },
+  {
+   "t": 15.95,
+   "txt": "altamente sensibles.",
+   "sc": 0.963,
+   "x0": 0.313,
+   "y0": 0.4219,
+   "x1": 0.7722,
+   "y1": 0.45,
+   "con": 224.0
+  },
+  {
+   "t": 16.7,
+   "txt": "personas que",
+   "sc": 0.98,
+   "x0": 0.2778,
+   "y0": 0.3937,
+   "x1": 0.587,
+   "y1": 0.4188,
+   "con": 227.0
+  },
+  {
+   "t": 17.55,
+   "txt": "personas que tienen un",
+   "sc": 0.977,
+   "x0": 0.2759,
+   "y0": 0.3917,
+   "x1": 0.8056,
+   "y1": 0.4198,
+   "con": 231.0
+  },
+  {
+   "t": 17.55,
+   "txt": "sistema nervioso",
+   "sc": 0.988,
+   "x0": 0.2963,
+   "y0": 0.4229,
+   "x1": 0.687,
+   "y1": 0.45,
+   "con": 214.0
+  },
+  {
+   "t": 18.43,
+   "txt": "reactivoa",
+   "sc": 0.994,
+   "x0": 0.2778,
+   "y0": 0.3927,
+   "x1": 0.513,
+   "y1": 0.4177,
+   "con": 216.0
+  },
+  {
+   "t": 18.65,
+   "txt": "reactivo ainformac",
+   "sc": 0.962,
+   "x0": 0.2778,
+   "y0": 0.3906,
+   "x1": 0.7278,
+   "y1": 0.4177,
+   "con": 221.0
+  },
+  {
+   "t": 19.07,
+   "txt": "reactivo a informacion,",
+   "sc": 0.985,
+   "x0": 0.2778,
+   "y0": 0.3896,
+   "x1": 0.8,
+   "y1": 0.4198,
+   "con": 229.0
+  },
+  {
+   "t": 20.3,
+   "txt": "reactivo a informacion,",
+   "sc": 0.961,
+   "x0": 0.2759,
+   "y0": 0.3906,
+   "x1": 0.8019,
+   "y1": 0.4188,
+   "con": 231.0
+  },
+  {
+   "t": 20.3,
+   "txt": "estimulosy",
+   "sc": 0.996,
+   "x0": 0.2833,
+   "y0": 0.4198,
+   "x1": 0.5463,
+   "y1": 0.4531,
+   "con": 206.0
+  },
+  {
+   "t": 21.4,
+   "txt": "son procesados",
+   "sc": 0.981,
+   "x0": 0.2389,
+   "y0": 0.3917,
+   "x1": 0.6,
+   "y1": 0.4208,
+   "con": 224.0
+  },
+  {
+   "t": 21.45,
+   "txt": "son procesados",
+   "sc": 0.98,
+   "x0": 0.2389,
+   "y0": 0.3917,
+   "x1": 0.6,
+   "y1": 0.4208,
+   "con": 224.0
+  },
+  {
+   "t": 23.33,
+   "txt": "Esas personas",
+   "sc": 0.972,
+   "x0": 0.3463,
+   "y0": 0.3917,
+   "x1": 0.6796,
+   "y1": 0.4208,
+   "con": 233.0
+  },
+  {
+   "t": 38.73,
+   "txt": "Necesitas encontrar",
+   "sc": 0.984,
+   "x0": 0.2519,
+   "y0": 0.3906,
+   "x1": 0.7185,
+   "y1": 0.4188,
+   "con": 227.0
+  },
+  {
+   "t": 40.75,
+   "txt": "expanda",
+   "sc": 0.994,
+   "x0": 0.2519,
+   "y0": 0.3896,
+   "x1": 0.4537,
+   "y1": 0.4219,
+   "con": 88.0
+  },
+  {
+   "t": 44.07,
+   "txt": "las",
+   "sc": 0.972,
+   "x0": 0.2833,
+   "y0": 0.3885,
+   "x1": 0.363,
+   "y1": 0.4219,
+   "con": 49.0
+  },
+  {
+   "t": 47.63,
+   "txt": "En tener un lugar",
+   "sc": 0.964,
+   "x0": 0.2704,
+   "y0": 0.3896,
+   "x1": 0.6593,
+   "y1": 0.4208,
+   "con": 221.0
+  },
+  {
+   "t": 48.27,
+   "txt": "En tener un lugar donde",
+   "sc": 0.963,
+   "x0": 0.2685,
+   "y0": 0.3896,
+   "x1": 0.8111,
+   "y1": 0.4219,
+   "con": 226.0
+  },
+  {
+   "t": 48.27,
+   "txt": "poder",
+   "sc": 0.995,
+   "x0": 0.3259,
+   "y0": 0.4198,
+   "x1": 0.4741,
+   "y1": 0.4531,
+   "con": 184.0
+  },
+  {
+   "t": 48.84,
+   "txt": "En tener un lugar donde",
+   "sc": 0.954,
+   "x0": 0.2685,
+   "y0": 0.3896,
+   "x1": 0.8111,
+   "y1": 0.4219,
+   "con": 225.0
+  },
+  {
+   "t": 48.84,
+   "txt": "poderplasmar",
+   "sc": 0.994,
+   "x0": 0.3333,
+   "y0": 0.4229,
+   "x1": 0.6648,
+   "y1": 0.4531,
+   "con": 228.0
+  },
+  {
+   "t": 49.4,
+   "txt": "percepcion",
+   "sc": 0.996,
+   "x0": 0.2519,
+   "y0": 0.3896,
+   "x1": 0.513,
+   "y1": 0.4219,
+   "con": 194.0
+  },
+  {
+   "t": 49.42,
+   "txt": "percepcion",
+   "sc": 0.996,
+   "x0": 0.2519,
+   "y0": 0.3896,
+   "x1": 0.513,
+   "y1": 0.4219,
+   "con": 206.0
+  },
+  {
+   "t": 51.43,
+   "txt": "sutileza",
+   "sc": 0.993,
+   "x0": 0.3204,
+   "y0": 0.3896,
+   "x1": 0.5074,
+   "y1": 0.4198,
+   "con": 166.0
+  },
+  {
+   "t": 53.9,
+   "txt": "esa belleza en",
+   "sc": 0.959,
+   "x0": 0.3556,
+   "y0": 0.3917,
+   "x1": 0.6759,
+   "y1": 0.4188,
+   "con": 185.0
+  },
+  {
+   "t": 54.02,
+   "txt": "esa belleza en",
+   "sc": 0.947,
+   "x0": 0.3556,
+   "y0": 0.3917,
+   "x1": 0.6778,
+   "y1": 0.4188,
+   "con": 187.0
+  },
+  {
+   "t": 57.53,
+   "txt": "bailar,",
+   "sc": 0.996,
+   "x0": 0.363,
+   "y0": 0.3875,
+   "x1": 0.5167,
+   "y1": 0.4219,
+   "con": 221.0
+  },
+  {
+   "t": 58.37,
+   "txt": "bailar, escribir,",
+   "sc": 0.978,
+   "x0": 0.3667,
+   "y0": 0.3906,
+   "x1": 0.7093,
+   "y1": 0.4198,
+   "con": 228.0
+  },
+  {
+   "t": 59.77,
+   "txt": "hacer ceramica,",
+   "sc": 0.966,
+   "x0": 0.3556,
+   "y0": 0.4052,
+   "x1": 0.7222,
+   "y1": 0.4354,
+   "con": 228.0
+  },
+  {
+   "t": 60.67,
+   "txt": "cultivar",
+   "sc": 0.993,
+   "x0": 0.3407,
+   "y0": 0.3896,
+   "x1": 0.5241,
+   "y1": 0.4208,
+   "con": 226.0
+  },
+  {
+   "t": 60.73,
+   "txt": "cultivartu",
+   "sc": 0.994,
+   "x0": 0.3426,
+   "y0": 0.3906,
+   "x1": 0.5852,
+   "y1": 0.4188,
+   "con": 227.0
+  },
+  {
+   "t": 61.08,
+   "txt": "cultivar tu propru",
+   "sc": 0.922,
+   "x0": 0.3426,
+   "y0": 0.3896,
+   "x1": 0.7389,
+   "y1": 0.4229,
+   "con": 229.0
+  },
+  {
+   "t": 61.08,
+   "txt": "jardin,",
+   "sc": 0.993,
+   "x0": 0.4574,
+   "y0": 0.4177,
+   "x1": 0.6222,
+   "y1": 0.4542,
+   "con": 166.0
+  },
+  {
+   "t": 61.48,
+   "txt": "cultivar tu propiu",
+   "sc": 0.96,
+   "x0": 0.3426,
+   "y0": 0.3896,
+   "x1": 0.7389,
+   "y1": 0.4229,
+   "con": 230.0
+  },
+  {
+   "t": 61.48,
+   "txt": "jardin,",
+   "sc": 0.996,
+   "x0": 0.4611,
+   "y0": 0.4219,
+   "x1": 0.6148,
+   "y1": 0.4521,
+   "con": 225.4
+  },
+  {
+   "t": 61.77,
+   "txt": "plantar",
+   "sc": 0.987,
+   "x0": 0.45,
+   "y0": 0.4042,
+   "x1": 0.6278,
+   "y1": 0.4385,
+   "con": 72.0
+  },
+  {
+   "t": 63.48,
+   "txt": "fotografiar",
+   "sc": 0.997,
+   "x0": 0.413,
+   "y0": 0.4042,
+   "x1": 0.6685,
+   "y1": 0.4354,
+   "con": 167.0
+  },
+  {
+   "t": 63.56,
+   "txt": "fotografiar",
+   "sc": 0.997,
+   "x0": 0.4111,
+   "y0": 0.4052,
+   "x1": 0.6704,
+   "y1": 0.4365,
+   "con": 227.0
+  },
+  {
+   "t": 63.95,
+   "txt": "fotografiar",
+   "sc": 0.984,
+   "x0": 0.4111,
+   "y0": 0.4052,
+   "x1": 0.6685,
+   "y1": 0.4365,
+   "con": 228.0
+  },
+  {
+   "t": 67.7,
+   "txt": "no solo un lugar",
+   "sc": 0.961,
+   "x0": 0.287,
+   "y0": 0.3906,
+   "x1": 0.6463,
+   "y1": 0.4208,
+   "con": 182.0
+  },
+  {
+   "t": 70.55,
+   "txt": "Sigueme para mas",
+   "sc": 0.991,
+   "x0": 0.3315,
+   "y0": 0.3896,
+   "x1": 0.7519,
+   "y1": 0.4219,
+   "con": 230.0
+  },
+  {
+   "t": 70.55,
+   "txt": "contenido para",
+   "sc": 0.965,
+   "x0": 0.263,
+   "y0": 0.4229,
+   "x1": 0.6056,
+   "y1": 0.451,
+   "con": 230.0
+  },
+  {
+   "t": 72.02,
+   "txt": "sensibles y almas",
+   "sc": 0.953,
+   "x0": 0.3444,
+   "y0": 0.3906,
+   "x1": 0.7389,
+   "y1": 0.4188,
+   "con": 227.0
+  },
+  {
+   "t": 72.73,
+   "txt": "sensibles y almas",
+   "sc": 0.961,
+   "x0": 0.3444,
+   "y0": 0.3896,
+   "x1": 0.7407,
+   "y1": 0.4198,
+   "con": 228.0
+  },
+  {
+   "t": 72.73,
+   "txt": "profundas",
+   "sc": 0.997,
+   "x0": 0.4204,
+   "y0": 0.4219,
+   "x1": 0.663,
+   "y1": 0.4521,
+   "con": 235.0
+  }
+ ],
+ "textos_dirigidos": [
+  {
+   "texto": "Eleier dela",
+   "t": 9.1,
+   "caja": [
+    0.683,
+    0.158,
+    0.768,
+    0.199
+   ],
+   "h": 0.0157,
+   "contraste": 38.1
+  },
+  {
+   "texto": "ELDON",
+   "t": 9.1,
+   "caja": [
+    0.7,
+    0.167,
+    0.78,
+    0.191
+   ],
+   "h": 0.0239,
+   "contraste": 29.2
+  },
+  {
+   "texto": "SENSIBILIDAD",
+   "t": 9.1,
+   "caja": [
+    0.678,
+    0.184,
+    0.826,
+    0.219
+   ],
+   "h": 0.0344,
+   "contraste": 35.0
+  },
+  {
+   "texto": "Elaixr",
+   "t": 10.0,
+   "caja": [
+    0.683,
+    0.159,
+    0.735,
+    0.173
+   ],
+   "h": 0.0135,
+   "contraste": 34.0
+  },
+  {
+   "texto": "ELDON dela",
+   "t": 10.0,
+   "caja": [
+    0.698,
+    0.167,
+    0.78,
+    0.2
+   ],
+   "h": 0.0214,
+   "contraste": 35.0
+  },
+  {
+   "texto": "SENSIBILIDAD",
+   "t": 10.0,
+   "caja": [
+    0.678,
+    0.184,
+    0.826,
+    0.22
+   ],
+   "h": 0.0354,
+   "contraste": 35.0
+  },
+  {
+   "texto": "Elaixr",
+   "t": 10.85,
+   "caja": [
+    0.683,
+    0.159,
+    0.735,
+    0.173
+   ],
+   "h": 0.0135,
+   "contraste": 34.0
+  },
+  {
+   "texto": "ELDON",
+   "t": 10.85,
+   "caja": [
+    0.698,
+    0.167,
+    0.78,
+    0.191
+   ],
+   "h": 0.0239,
+   "contraste": 29.0
+  },
+  {
+   "texto": "dela",
+   "t": 10.85,
+   "caja": [
+    0.72,
+    0.182,
+    0.77,
+    0.199
+   ],
+   "h": 0.0167,
+   "contraste": 35.0
+  },
+  {
+   "texto": "SENSIBILIDAD",
+   "t": 10.85,
+   "caja": [
+    0.678,
+    0.184,
+    0.826,
+    0.22
+   ],
+   "h": 0.0354,
+   "contraste": 35.0
+  },
+  {
+   "texto": "Elaike",
+   "t": 12.94,
+   "caja": [
+    0.685,
+    0.159,
+    0.735,
+    0.173
+   ],
+   "h": 0.0135,
+   "contraste": 34.0
+  },
+  {
+   "texto": "ELDON",
+   "t": 12.94,
+   "caja": [
+    0.698,
+    0.167,
+    0.78,
+    0.191
+   ],
+   "h": 0.0239,
+   "contraste": 29.0
+  },
+  {
+   "texto": "dela",
+   "t": 12.94,
+   "caja": [
+    0.72,
+    0.182,
+    0.77,
+    0.199
+   ],
+   "h": 0.0167,
+   "contraste": 35.0
+  },
+  {
+   "texto": "SENSIBILIDAD",
+   "t": 12.94,
+   "caja": [
+    0.678,
+    0.184,
+    0.826,
+    0.22
+   ],
+   "h": 0.0354,
+   "contraste": 35.0
+  }
+ ],
+ "_ocr_cuadros_elementos": 51,
+ "_ocr_cuadros_dirigidos": 20,
+ "_ocr_errores": [],
+ "_candidatos_escalon": 35,
+ "_tiempos": {
+  "decodificar_s": 0.62,
+  "pasada1_s": 1.89,
+  "leer_cuadros_s": 0.49,
+  "ocr_subtitulo_s": 4.06,
+  "elementos_s": 1.36,
+  "ocr_elementos_s": 5.09,
+  "pasada2_s": 0.93
+ },
+ "_lineas_ocr": [
+  {
+   "t": 0.35,
+   "txt": "Ideas para personas que",
+   "sc": 0.964,
+   "x0": 0.15,
+   "y0": 0.1802,
+   "x1": 0.8519,
+   "y1": 0.2208,
+   "con": 79.0
+  },
+  {
+   "t": 0.35,
+   "txt": "sienten mucho",
+   "sc": 0.989,
+   "x0": 0.287,
+   "y0": 0.2188,
+   "x1": 0.713,
+   "y1": 0.2531,
+   "con": 104.0
+  },
+  {
+   "t": 2.45,
+   "txt": "Las personas",
+   "sc": 0.987,
+   "x0": 0.337,
+   "y0": 0.3917,
+   "x1": 0.6463,
+   "y1": 0.4208,
+   "con": 189.0
+  },
+  {
+   "t": 3.65,
+   "txt": "Las personas mas",
+   "sc": 0.986,
+   "x0": 0.3352,
+   "y0": 0.3906,
+   "x1": 0.7481,
+   "y1": 0.4198,
+   "con": 193.0
+  },
+  {
+   "t": 3.65,
+   "txt": "sensibles",
+   "sc": 0.995,
+   "x0": 0.4315,
+   "y0": 0.424,
+   "x1": 0.65,
+   "y1": 0.45,
+   "con": 154.0
+  },
+  {
+   "t": 6.98,
+   "txt": "En 1990",
+   "sc": 0.954,
+   "x0": 0.4537,
+   "y0": 0.4062,
+   "x1": 0.6296,
+   "y1": 0.4344,
+   "con": 198.0
+  },
+  {
+   "t": 10.94,
+   "txt": "Elaiee",
+   "sc": 0.804,
+   "x0": 0.6833,
+   "y0": 0.1594,
+   "x1": 0.7352,
+   "y1": 0.1729,
+   "con": 34.0
+  },
+  {
+   "t": 10.94,
+   "txt": "A19",
+   "sc": 0.725,
+   "x0": 0.7389,
+   "y0": 0.1552,
+   "x1": 0.7741,
+   "y1": 0.1635,
+   "con": 46.0
+  },
+  {
+   "t": 10.94,
+   "txt": "ELDON",
+   "sc": 0.981,
+   "x0": 0.6981,
+   "y0": 0.1667,
+   "x1": 0.7796,
+   "y1": 0.1906,
+   "con": 29.0
+  },
+  {
+   "t": 10.94,
+   "txt": "dela",
+   "sc": 0.812,
+   "x0": 0.7204,
+   "y0": 0.1823,
+   "x1": 0.7685,
+   "y1": 0.199,
+   "con": 36.5
+  },
+  {
+   "t": 10.94,
+   "txt": "SENSIBILIDAD",
+   "sc": 0.918,
+   "x0": 0.6778,
+   "y0": 0.1844,
+   "x1": 0.8259,
+   "y1": 0.2188,
+   "con": 35.0
+  },
+  {
+   "t": 10.94,
+   "txt": "Identifico un rasgo",
+   "sc": 0.942,
+   "x0": 0.3278,
+   "y0": 0.3896,
+   "x1": 0.7537,
+   "y1": 0.4219,
+   "con": 232.0
+  },
+  {
+   "t": 10.94,
+   "txt": "rticulal",
+   "sc": 0.869,
+   "x0": 0.3593,
+   "y0": 0.425,
+   "x1": 0.5222,
+   "y1": 0.449,
+   "con": 121.0
+  },
+  {
+   "t": 14.28,
+   "txt": "lo",
+   "sc": 0.898,
+   "x0": 0.2981,
+   "y0": 0.3937,
+   "x1": 0.3389,
+   "y1": 0.4188,
+   "con": 55.0
+  },
+  {
+   "t": 18.23,
+   "txt": "reactivo",
+   "sc": 0.995,
+   "x0": 0.2778,
+   "y0": 0.3917,
+   "x1": 0.4759,
+   "y1": 0.4177,
+   "con": 104.0
+  },
+  {
+   "t": 27.55,
+   "txt": "lo que me",
+   "sc": 0.949,
+   "x0": 0.2963,
+   "y0": 0.3896,
+   "x1": 0.5204,
+   "y1": 0.4229,
+   "con": 212.0
+  },
+  {
+   "t": 34.18,
+   "txt": "este don",
+   "sc": 0.985,
+   "x0": 0.2981,
+   "y0": 0.3917,
+   "x1": 0.4963,
+   "y1": 0.4177,
+   "con": 200.0
+  },
+  {
+   "t": 40.11,
+   "txt": "Necesitas encontrar algo",
+   "sc": 0.989,
+   "x0": 0.25,
+   "y0": 0.3875,
+   "x1": 0.8296,
+   "y1": 0.4229,
+   "con": 225.0
+  },
+  {
+   "t": 40.11,
+   "txt": "que te nutra,que",
+   "sc": 0.919,
+   "x0": 0.3167,
+   "y0": 0.4229,
+   "x1": 0.7111,
+   "y1": 0.4531,
+   "con": 231.0
+  },
+  {
+   "t": 47.41,
+   "txt": "En tener un",
+   "sc": 0.93,
+   "x0": 0.2704,
+   "y0": 0.3896,
+   "x1": 0.537,
+   "y1": 0.4198,
+   "con": 218.0
+  },
+  {
+   "t": 54.7,
+   "txt": "esa belleza en la",
+   "sc": 0.951,
+   "x0": 0.3537,
+   "y0": 0.3896,
+   "x1": 0.7241,
+   "y1": 0.4198,
+   "con": 186.0
+  },
+  {
+   "t": 54.7,
+   "txt": "profundidad",
+   "sc": 0.996,
+   "x0": 0.2741,
+   "y0": 0.4198,
+   "x1": 0.5611,
+   "y1": 0.4521,
+   "con": 193.0
+  },
+  {
+   "t": 61.99,
+   "txt": "flores.",
+   "sc": 0.99,
+   "x0": 0.463,
+   "y0": 0.4031,
+   "x1": 0.6204,
+   "y1": 0.4375,
+   "con": 120.0
+  },
+  {
+   "t": 64.75,
+   "txt": "Haz de",
+   "sc": 0.931,
+   "x0": 0.2907,
+   "y0": 0.3885,
+   "x1": 0.4537,
+   "y1": 0.4198,
+   "con": 62.0
+  },
+  {
+   "t": 69.62,
+   "txt": "Sigueme para",
+   "sc": 0.979,
+   "x0": 0.3315,
+   "y0": 0.3885,
+   "x1": 0.6481,
+   "y1": 0.425,
+   "con": 222.0
+  }
+ ],
+ "overlays": [],
+ "planos_de_cortes": [
+  {
+   "t0": 0.0,
+   "t1": 2.1
+  },
+  {
+   "t0": 2.1,
+   "t1": 6.63
+  },
+  {
+   "t0": 6.63,
+   "t1": 13.93
+  },
+  {
+   "t0": 13.93,
+   "t1": 27.2
+  },
+  {
+   "t0": 27.2,
+   "t1": 31.1
+  },
+  {
+   "t0": 31.1,
+   "t1": 31.8
+  },
+  {
+   "t0": 31.8,
+   "t1": 32.43,
+   "composicion": "pip",
+   "caja": [
+    0.167,
+    0.719,
+    0.944,
+    0.969
+   ]
+  },
+  {
+   "t0": 32.43,
+   "t1": 33.83,
+   "composicion": "pip",
+   "caja": [
+    0.167,
+    0.719,
+    0.944,
+    0.969
+   ]
+  },
+  {
+   "t0": 33.83,
+   "t1": 64.4
+  },
+  {
+   "t0": 64.4,
+   "t1": 69.27
+  },
+  {
+   "t0": 69.27,
+   "t1": 72.93,
+   "composicion": "insert",
+   "caja": [
+    0.167,
+    0.188,
+    0.833,
+    0.719
+   ]
+  }
+ ],
+ "planos_medidos": [
+  {
+   "movimiento": {
+    "act_10fps": 0.71,
+    "dif_principio_fin": 5.26,
+    "n_cuadros": 47,
+    "n_pares": 16,
+    "margen_cuadros": [
+     8,
+     8
+    ],
+    "residuo": 6.35,
+    "rho1": 1.207,
+    "rho2": 1.206,
+    "transformacion": {
+     "escala": 0.998,
+     "tx": -0.001,
+     "ty": 0.002
+    },
+    "cola": 0.065,
+    "cola2": 0.057,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 0.27,
+     "t1": 0.57,
+     "zona": "abajo-der",
+     "energia": 1.83,
+     "activo": true
+    },
+    {
+     "t0": 0.57,
+     "t1": 1.77,
+     "zona": "abajo-der",
+     "energia": 0.52,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": null,
+    "motivo": "inicio del video"
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.0,
+     "brillo0": 0.3,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 0.46,
+    "dif_principio_fin": 4.28,
+    "n_cuadros": 103,
+    "n_pares": 35,
+    "margen_cuadros": [
+     16,
+     16
+    ],
+    "residuo": 4.15,
+    "rho1": 0.969,
+    "rho2": 1.312,
+    "transformacion": {
+     "escala": 1.007,
+     "tx": 0.005,
+     "ty": -0.003
+    },
+    "cola": 0.024,
+    "cola2": 0.039,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 2.63,
+     "t1": 6.03,
+     "zona": "centro-der",
+     "energia": 0.56,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.9,
+     "brillo0": 0.8,
+     "contraste0": 1.01,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.93,
+     "brillo0": 0.7,
+     "contraste0": 1.01,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 0.34,
+    "dif_principio_fin": 15.76,
+    "n_cuadros": 166,
+    "n_pares": 56,
+    "margen_cuadros": [
+     26,
+     26
+    ],
+    "residuo": 16.09,
+    "rho1": 1.021,
+    "rho2": 1.041,
+    "transformacion": {
+     "escala": 1.01,
+     "tx": -0.007,
+     "ty": 0.015
+    },
+    "cola": 0.201,
+    "cola2": 0.2,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 7.5,
+     "t1": 13.0,
+     "zona": "centro-der",
+     "energia": 0.67,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.87,
+     "brillo0": 4.4,
+     "contraste0": 0.97,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.1,
+     "brillo0": 0.4,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 0.43,
+    "dif_principio_fin": 13.7,
+    "n_cuadros": 302,
+    "n_pares": 101,
+    "margen_cuadros": [
+     48,
+     48
+    ],
+    "residuo": 11.75,
+    "rho1": 0.858,
+    "rho2": 0.88,
+    "transformacion": {
+     "escala": 0.964,
+     "tx": 0.039,
+     "ty": 0.031
+    },
+    "cola": 0.371,
+    "cola2": 0.124,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 15.53,
+     "t1": 25.53,
+     "zona": "centro-der",
+     "energia": 0.74,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.85,
+     "brillo0": 1.0,
+     "contraste0": 1.01,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.96,
+     "brillo0": 0.2,
+     "contraste0": 0.99,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 0.56,
+    "dif_principio_fin": 5.32,
+    "n_cuadros": 89,
+    "n_pares": 30,
+    "margen_cuadros": [
+     14,
+     14
+    ],
+    "residuo": 5.27,
+    "rho1": 0.989,
+    "rho2": 0.997,
+    "transformacion": {
+     "escala": 0.99,
+     "tx": 0.008,
+     "ty": 0.013
+    },
+    "cola": 0.042,
+    "cola2": 0.026,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 27.67,
+     "t1": 30.57,
+     "zona": "centro-der",
+     "energia": 0.62,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.85,
+     "brillo0": 0.6,
+     "contraste0": 0.99,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.97,
+     "brillo0": 0.2,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 0.19,
+    "dif_principio_fin": 0.46,
+    "n_cuadros": 15,
+    "n_pares": 5,
+    "margen_cuadros": [
+     3,
+     3
+    ],
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 31.2,
+     "t1": 31.67,
+     "zona": null,
+     "energia": null,
+     "activo": null
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.0,
+     "brillo0": 0.3,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.0,
+     "brillo0": 0.3,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 0.1,
+    "dif_principio_fin": 0.31,
+    "n_cuadros": 14,
+    "n_pares": 5,
+    "margen_cuadros": [
+     2,
+     2
+    ],
+    "movimiento": "indeterminado",
+    "motivo": "quieto en 5 muestras: no se certifica"
+   },
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.0,
+     "brillo0": 0.0,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.0,
+     "brillo0": 0.0,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 0.11,
+    "dif_principio_fin": 0.5,
+    "n_cuadros": 31,
+    "n_pares": 11,
+    "margen_cuadros": [
+     5,
+     5
+    ],
+    "residuo": 0.93,
+    "rho1": 1.853,
+    "rho2": 1.907,
+    "transformacion": {
+     "escala": 1.001,
+     "tx": 0.0,
+     "ty": -0.0
+    },
+    "cola": 0.022,
+    "cola2": 0.014,
+    "movimiento": "zoom_paneo"
+   },
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.0,
+     "brillo0": 0.4,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.97,
+     "brillo0": 0.0,
+     "contraste0": 1.0,
+     "mov_ke": 2
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 0.49,
+    "dif_principio_fin": 30.21,
+    "n_cuadros": 697,
+    "n_pares": 233,
+    "margen_cuadros": [
+     110,
+     110
+    ],
+    "residuo": 33.87,
+    "rho1": 1.121,
+    "rho2": 0.914,
+    "transformacion": {
+     "escala": 1.05,
+     "tx": 0.002,
+     "ty": -0.004
+    },
+    "cola": 0.576,
+    "cola2": 0.381,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 37.5,
+     "t1": 60.7,
+     "zona": "centro-der",
+     "energia": 0.86,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.81,
+     "brillo0": 1.1,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.0,
+     "brillo0": 1.5,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 0.38,
+    "dif_principio_fin": 9.4,
+    "n_cuadros": 111,
+    "n_pares": 37,
+    "margen_cuadros": [
+     17,
+     17
+    ],
+    "residuo": 8.63,
+    "rho1": 0.919,
+    "rho2": 0.869,
+    "transformacion": {
+     "escala": 0.998,
+     "tx": 0.019,
+     "ty": 0.018
+    },
+    "cola": 0.261,
+    "cola2": 0.009,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 65.0,
+     "t1": 68.6,
+     "zona": "centro-der",
+     "energia": 0.65,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.96,
+     "brillo0": 0.8,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.07,
+     "brillo0": 1.1,
+     "contraste0": 0.99,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 0.85,
+    "dif_principio_fin": 7.63,
+    "n_cuadros": 82,
+    "n_pares": 28,
+    "margen_cuadros": [
+     13,
+     13
+    ],
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 69.73,
+     "t1": 70.03,
+     "zona": "abajo-izq",
+     "energia": 2.28,
+     "activo": true
+    },
+    {
+     "t0": 70.03,
+     "t1": 72.43,
+     "zona": "centro-der",
+     "energia": 0.8,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 0.98,
+     "nit0": 0.86,
+     "brillo0": 2.4,
+     "contraste0": 1.04,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": null,
+    "motivo": "fin del video"
+   }
+  }
+ ],
+ "_tiempo_total_s": 14.46
+}

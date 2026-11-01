@@ -1,0 +1,760 @@
+{
+ "v18": {
+  "id": "v18",
+  "dur": 30.3,
+  "tiene_palabras": true,
+  "voz_db_med": 5.0,
+  "cama": [
+   [
+    0.0,
+    null,
+    0
+   ],
+   [
+    2.0,
+    null,
+    0
+   ],
+   [
+    3.99,
+    null,
+    0
+   ],
+   [
+    5.99,
+    null,
+    0
+   ],
+   [
+    7.99,
+    null,
+    0
+   ],
+   [
+    9.98,
+    null,
+    0
+   ],
+   [
+    11.98,
+    -4.7,
+    8
+   ],
+   [
+    13.98,
+    -8.8,
+    33
+   ],
+   [
+    15.98,
+    null,
+    0
+   ],
+   [
+    17.97,
+    null,
+    0
+   ],
+   [
+    19.97,
+    1.7,
+    7
+   ],
+   [
+    21.97,
+    null,
+    2
+   ],
+   [
+    23.96,
+    null,
+    0
+   ],
+   [
+    25.96,
+    null,
+    0
+   ],
+   [
+    27.96,
+    null,
+    0
+   ],
+   [
+    29.95,
+    -42.2,
+    5
+   ]
+  ],
+  "cama_med": -6.8,
+  "pasos_cama": [
+   {
+    "t": 19.97,
+    "de": -8.8,
+    "a": 1.7,
+    "tipo": "sube"
+   },
+   {
+    "t": 29.95,
+    "de": 1.7,
+    "a": -42.2,
+    "tipo": "baja"
+   }
+  ],
+  "sfx": [
+   {
+    "t": 0.35,
+    "dur": 0.0,
+    "sobre_cama_db": null,
+    "subida_db": 6.7,
+    "tipo": "golpe grave (boom/hit)",
+    "en_hueco_de_voz": false
+   },
+   {
+    "t": 7.11,
+    "dur": 0.0,
+    "sobre_cama_db": null,
+    "subida_db": 11.6,
+    "tipo": "golpe grave (boom/hit)",
+    "en_hueco_de_voz": false
+   },
+   {
+    "t": 8.13,
+    "dur": 0.0,
+    "sobre_cama_db": null,
+    "subida_db": 15.4,
+    "tipo": "golpe grave (boom/hit)",
+    "en_hueco_de_voz": false
+   },
+   {
+    "t": 9.89,
+    "dur": 0.0,
+    "sobre_cama_db": null,
+    "subida_db": 11.4,
+    "tipo": "golpe grave (boom/hit)",
+    "en_hueco_de_voz": false
+   },
+   {
+    "t": 11.45,
+    "dur": 0.0,
+    "sobre_cama_db": null,
+    "subida_db": 9.5,
+    "tipo": "golpe grave (boom/hit)",
+    "en_hueco_de_voz": false
+   },
+   {
+    "t": 11.94,
+    "dur": 0.0,
+    "sobre_cama_db": null,
+    "subida_db": 11.2,
+    "tipo": "golpe grave (boom/hit)",
+    "en_hueco_de_voz": false
+   },
+   {
+    "t": 12.35,
+    "dur": 0.0,
+    "sobre_cama_db": null,
+    "subida_db": 16.8,
+    "tipo": "golpe grave (boom/hit)",
+    "en_hueco_de_voz": false
+   },
+   {
+    "t": 13.07,
+    "dur": 0.07,
+    "sobre_cama_db": 21.1,
+    "subida_db": 22.4,
+    "tipo": "golpe medio (pop/click)",
+    "en_hueco_de_voz": true
+   },
+   {
+    "t": 13.63,
+    "dur": 0.0,
+    "sobre_cama_db": null,
+    "subida_db": 20.0,
+    "tipo": "golpe grave (boom/hit)",
+    "en_hueco_de_voz": false
+   },
+   {
+    "t": 14.35,
+    "dur": 0.0,
+    "sobre_cama_db": null,
+    "subida_db": 19.9,
+    "tipo": "golpe grave (boom/hit)",
+    "en_hueco_de_voz": false
+   },
+   {
+    "t": 15.53,
+    "dur": 0.09,
+    "sobre_cama_db": 16.1,
+    "subida_db": 16.1,
+    "tipo": "chasquido/whoosh corto",
+    "en_hueco_de_voz": true
+   },
+   {
+    "t": 16.21,
+    "dur": 0.0,
+    "sobre_cama_db": null,
+    "subida_db": 16.0,
+    "tipo": "golpe grave (boom/hit)",
+    "en_hueco_de_voz": false
+   },
+   {
+    "t": 20.85,
+    "dur": 0.0,
+    "sobre_cama_db": null,
+    "subida_db": 7.2,
+    "tipo": "golpe grave (boom/hit)",
+    "en_hueco_de_voz": false
+   },
+   {
+    "t": 21.36,
+    "dur": 0.0,
+    "sobre_cama_db": null,
+    "subida_db": 5.8,
+    "tipo": "golpe grave (boom/hit)",
+    "en_hueco_de_voz": false
+   },
+   {
+    "t": 21.9,
+    "dur": 0.0,
+    "sobre_cama_db": null,
+    "subida_db": 10.3,
+    "tipo": "golpe grave (boom/hit)",
+    "en_hueco_de_voz": true
+   },
+   {
+    "t": 22.52,
+    "dur": 0.0,
+    "sobre_cama_db": null,
+    "subida_db": 25.4,
+    "tipo": "golpe grave (boom/hit)",
+    "en_hueco_de_voz": false
+   },
+   {
+    "t": 23.03,
+    "dur": 0.0,
+    "sobre_cama_db": null,
+    "subida_db": 19.9,
+    "tipo": "golpe grave (boom/hit)",
+    "en_hueco_de_voz": false
+   },
+   {
+    "t": 24.08,
+    "dur": 0.0,
+    "sobre_cama_db": null,
+    "subida_db": 22.8,
+    "tipo": "golpe grave (boom/hit)",
+    "en_hueco_de_voz": false
+   },
+   {
+    "t": 25.45,
+    "dur": 0.0,
+    "sobre_cama_db": null,
+    "subida_db": 21.4,
+    "tipo": "golpe grave (boom/hit)",
+    "en_hueco_de_voz": false
+   },
+   {
+    "t": 26.28,
+    "dur": 0.0,
+    "sobre_cama_db": null,
+    "subida_db": 7.4,
+    "tipo": "golpe grave (boom/hit)",
+    "en_hueco_de_voz": false
+   },
+   {
+    "t": 27.03,
+    "dur": 0.0,
+    "sobre_cama_db": null,
+    "subida_db": 7.2,
+    "tipo": "golpe grave (boom/hit)",
+    "en_hueco_de_voz": false
+   },
+   {
+    "t": 27.65,
+    "dur": 0.0,
+    "sobre_cama_db": null,
+    "subida_db": 12.7,
+    "tipo": "golpe grave (boom/hit)",
+    "en_hueco_de_voz": false
+   },
+   {
+    "t": 28.84,
+    "dur": 0.0,
+    "sobre_cama_db": null,
+    "subida_db": 15.6,
+    "tipo": "golpe grave (boom/hit)",
+    "en_hueco_de_voz": false
+   },
+   {
+    "t": 29.51,
+    "dur": 0.0,
+    "sobre_cama_db": null,
+    "subida_db": 16.3,
+    "tipo": "golpe grave (boom/hit)",
+    "en_hueco_de_voz": false
+   }
+  ]
+ },
+ "v19": {
+  "id": "v19",
+  "dur": 47.11,
+  "tiene_palabras": true,
+  "voz_db_med": 5.0,
+  "cama": [
+   [
+    0.0,
+    null,
+    0
+   ],
+   [
+    2.0,
+    10.1,
+    11
+   ],
+   [
+    3.99,
+    null,
+    0
+   ],
+   [
+    5.99,
+    null,
+    0
+   ],
+   [
+    7.99,
+    null,
+    0
+   ],
+   [
+    9.98,
+    null,
+    1
+   ],
+   [
+    11.98,
+    null,
+    0
+   ],
+   [
+    13.98,
+    null,
+    0
+   ],
+   [
+    15.98,
+    -5.3,
+    50
+   ],
+   [
+    17.97,
+    0.8,
+    7
+   ],
+   [
+    19.97,
+    null,
+    2
+   ],
+   [
+    21.97,
+    -11.6,
+    27
+   ],
+   [
+    23.96,
+    -5.7,
+    15
+   ],
+   [
+    25.96,
+    6.0,
+    5
+   ],
+   [
+    27.96,
+    -6.9,
+    74
+   ],
+   [
+    29.95,
+    5.3,
+    42
+   ],
+   [
+    31.95,
+    8.9,
+    11
+   ],
+   [
+    33.95,
+    -14.9,
+    40
+   ],
+   [
+    35.94,
+    -19.6,
+    22
+   ],
+   [
+    37.94,
+    -5.4,
+    8
+   ],
+   [
+    39.94,
+    -6.6,
+    86
+   ],
+   [
+    41.94,
+    -3.2,
+    22
+   ],
+   [
+    43.93,
+    null,
+    3
+   ],
+   [
+    45.93,
+    null,
+    0
+   ]
+  ],
+  "cama_med": -5.3,
+  "pasos_cama": [
+   {
+    "t": 15.98,
+    "de": 10.1,
+    "a": -5.3,
+    "tipo": "baja"
+   },
+   {
+    "t": 17.97,
+    "de": -5.3,
+    "a": 0.8,
+    "tipo": "sube"
+   },
+   {
+    "t": 21.97,
+    "de": 0.8,
+    "a": -11.6,
+    "tipo": "baja"
+   },
+   {
+    "t": 25.96,
+    "de": -5.7,
+    "a": 6.0,
+    "tipo": "sube"
+   },
+   {
+    "t": 27.96,
+    "de": 6.0,
+    "a": -6.9,
+    "tipo": "baja"
+   },
+   {
+    "t": 29.95,
+    "de": -6.9,
+    "a": 5.3,
+    "tipo": "sube"
+   },
+   {
+    "t": 33.95,
+    "de": 8.9,
+    "a": -14.9,
+    "tipo": "baja"
+   },
+   {
+    "t": 37.94,
+    "de": -19.6,
+    "a": -5.4,
+    "tipo": "sube"
+   }
+  ],
+  "sfx": [
+   {
+    "t": 0.44,
+    "dur": 0.0,
+    "sobre_cama_db": null,
+    "subida_db": 13.1,
+    "tipo": "golpe grave (boom/hit)",
+    "en_hueco_de_voz": false
+   },
+   {
+    "t": 1.04,
+    "dur": 0.0,
+    "sobre_cama_db": null,
+    "subida_db": 13.6,
+    "tipo": "golpe grave (boom/hit)",
+    "en_hueco_de_voz": false
+   },
+   {
+    "t": 1.72,
+    "dur": 0.0,
+    "sobre_cama_db": null,
+    "subida_db": 15.1,
+    "tipo": "golpe grave (boom/hit)",
+    "en_hueco_de_voz": false
+   },
+   {
+    "t": 4.02,
+    "dur": 0.0,
+    "sobre_cama_db": null,
+    "subida_db": 16.3,
+    "tipo": "golpe grave (boom/hit)",
+    "en_hueco_de_voz": false
+   },
+   {
+    "t": 4.85,
+    "dur": 0.0,
+    "sobre_cama_db": null,
+    "subida_db": 12.8,
+    "tipo": "golpe grave (boom/hit)",
+    "en_hueco_de_voz": false
+   },
+   {
+    "t": 5.27,
+    "dur": 0.0,
+    "sobre_cama_db": null,
+    "subida_db": 14.8,
+    "tipo": "golpe grave (boom/hit)",
+    "en_hueco_de_voz": false
+   },
+   {
+    "t": 5.9,
+    "dur": 0.0,
+    "sobre_cama_db": null,
+    "subida_db": 17.7,
+    "tipo": "golpe grave (boom/hit)",
+    "en_hueco_de_voz": false
+   },
+   {
+    "t": 7.43,
+    "dur": 0.0,
+    "sobre_cama_db": null,
+    "subida_db": 16.5,
+    "tipo": "golpe grave (boom/hit)",
+    "en_hueco_de_voz": false
+   },
+   {
+    "t": 7.96,
+    "dur": 0.0,
+    "sobre_cama_db": null,
+    "subida_db": 15.8,
+    "tipo": "golpe grave (boom/hit)",
+    "en_hueco_de_voz": false
+   },
+   {
+    "t": 10.7,
+    "dur": 0.0,
+    "sobre_cama_db": null,
+    "subida_db": 15.6,
+    "tipo": "golpe grave (boom/hit)",
+    "en_hueco_de_voz": false
+   },
+   {
+    "t": 11.8,
+    "dur": 0.0,
+    "sobre_cama_db": null,
+    "subida_db": 15.9,
+    "tipo": "golpe grave (boom/hit)",
+    "en_hueco_de_voz": false
+   },
+   {
+    "t": 12.96,
+    "dur": 0.0,
+    "sobre_cama_db": null,
+    "subida_db": 18.2,
+    "tipo": "golpe grave (boom/hit)",
+    "en_hueco_de_voz": false
+   },
+   {
+    "t": 14.14,
+    "dur": 0.0,
+    "sobre_cama_db": null,
+    "subida_db": 16.4,
+    "tipo": "golpe grave (boom/hit)",
+    "en_hueco_de_voz": false
+   },
+   {
+    "t": 15.19,
+    "dur": 0.0,
+    "sobre_cama_db": null,
+    "subida_db": 14.0,
+    "tipo": "golpe grave (boom/hit)",
+    "en_hueco_de_voz": false
+   },
+   {
+    "t": 15.65,
+    "dur": 0.0,
+    "sobre_cama_db": null,
+    "subida_db": 14.4,
+    "tipo": "golpe grave (boom/hit)",
+    "en_hueco_de_voz": false
+   },
+   {
+    "t": 17.69,
+    "dur": 0.65,
+    "sobre_cama_db": 11.6,
+    "subida_db": 9.4,
+    "tipo": "golpe grave (boom/hit)",
+    "en_hueco_de_voz": true
+   },
+   {
+    "t": 21.32,
+    "dur": 0.0,
+    "sobre_cama_db": null,
+    "subida_db": 12.4,
+    "tipo": "golpe grave (boom/hit)",
+    "en_hueco_de_voz": false
+   },
+   {
+    "t": 22.76,
+    "dur": 0.0,
+    "sobre_cama_db": null,
+    "subida_db": 9.0,
+    "tipo": "golpe grave (boom/hit)",
+    "en_hueco_de_voz": false
+   },
+   {
+    "t": 23.73,
+    "dur": 0.09,
+    "sobre_cama_db": 26.2,
+    "subida_db": 24.3,
+    "tipo": "golpe medio (pop/click)",
+    "en_hueco_de_voz": true
+   },
+   {
+    "t": 24.45,
+    "dur": 0.0,
+    "sobre_cama_db": null,
+    "subida_db": 22.7,
+    "tipo": "golpe grave (boom/hit)",
+    "en_hueco_de_voz": false
+   },
+   {
+    "t": 26.8,
+    "dur": 0.14,
+    "sobre_cama_db": 8.2,
+    "subida_db": 8.3,
+    "tipo": "golpe medio (pop/click)",
+    "en_hueco_de_voz": true
+   },
+   {
+    "t": 27.93,
+    "dur": 0.0,
+    "sobre_cama_db": null,
+    "subida_db": 11.0,
+    "tipo": "golpe grave (boom/hit)",
+    "en_hueco_de_voz": false
+   },
+   {
+    "t": 29.05,
+    "dur": 0.0,
+    "sobre_cama_db": null,
+    "subida_db": 11.2,
+    "tipo": "golpe grave (boom/hit)",
+    "en_hueco_de_voz": true
+   },
+   {
+    "t": 30.02,
+    "dur": 0.6,
+    "sobre_cama_db": 17.7,
+    "subida_db": 8.6,
+    "tipo": "golpe grave (boom/hit)",
+    "en_hueco_de_voz": true
+   },
+   {
+    "t": 31.25,
+    "dur": 0.0,
+    "sobre_cama_db": null,
+    "subida_db": 17.8,
+    "tipo": "golpe grave (boom/hit)",
+    "en_hueco_de_voz": false
+   },
+   {
+    "t": 32.39,
+    "dur": 0.0,
+    "sobre_cama_db": null,
+    "subida_db": 15.2,
+    "tipo": "golpe grave (boom/hit)",
+    "en_hueco_de_voz": true
+   },
+   {
+    "t": 33.13,
+    "dur": 0.0,
+    "sobre_cama_db": null,
+    "subida_db": 13.9,
+    "tipo": "golpe grave (boom/hit)",
+    "en_hueco_de_voz": false
+   },
+   {
+    "t": 33.69,
+    "dur": 0.0,
+    "sobre_cama_db": null,
+    "subida_db": 6.3,
+    "tipo": "golpe grave (boom/hit)",
+    "en_hueco_de_voz": false
+   },
+   {
+    "t": 34.27,
+    "dur": 0.05,
+    "sobre_cama_db": 23.2,
+    "subida_db": 24.0,
+    "tipo": "chasquido/whoosh corto",
+    "en_hueco_de_voz": true
+   },
+   {
+    "t": 35.32,
+    "dur": 0.0,
+    "sobre_cama_db": null,
+    "subida_db": 18.6,
+    "tipo": "golpe grave (boom/hit)",
+    "en_hueco_de_voz": false
+   },
+   {
+    "t": 36.2,
+    "dur": 0.0,
+    "sobre_cama_db": null,
+    "subida_db": 13.5,
+    "tipo": "golpe grave (boom/hit)",
+    "en_hueco_de_voz": false
+   },
+   {
+    "t": 37.04,
+    "dur": 0.05,
+    "sobre_cama_db": 29.9,
+    "subida_db": 29.9,
+    "tipo": "golpe medio (pop/click)",
+    "en_hueco_de_voz": true
+   },
+   {
+    "t": 37.8,
+    "dur": 0.0,
+    "sobre_cama_db": null,
+    "subida_db": 14.3,
+    "tipo": "golpe grave (boom/hit)",
+    "en_hueco_de_voz": false
+   },
+   {
+    "t": 40.87,
+    "dur": 0.14,
+    "sobre_cama_db": 9.4,
+    "subida_db": 9.4,
+    "tipo": "chasquido/whoosh corto",
+    "en_hueco_de_voz": true
+   },
+   {
+    "t": 42.93,
+    "dur": 0.0,
+    "sobre_cama_db": null,
+    "subida_db": 14.2,
+    "tipo": "golpe grave (boom/hit)",
+    "en_hueco_de_voz": false
+   }
+  ]
+ }
+}

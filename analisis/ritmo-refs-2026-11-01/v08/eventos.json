@@ -1,0 +1,9061 @@
+{
+ "fps": 30.0,
+ "dur_s": 56.3,
+ "cortes": [
+  0.77,
+  2.73,
+  3.83,
+  4.47,
+  9.47,
+  9.97,
+  11.53,
+  12.63,
+  16.7,
+  22.03,
+  26.3,
+  28.03,
+  29.27,
+  33.47,
+  35.27,
+  38.17,
+  40.37,
+  41.03,
+  47.8
+ ],
+ "transiciones": [
+  {
+   "t": 2.73,
+   "tipo": "zoom",
+   "dur": 0.17
+  },
+  {
+   "t": 9.4,
+   "tipo": "apertura",
+   "dur": 0.1
+  },
+  {
+   "t": 16.6,
+   "tipo": "apertura",
+   "dur": 0.23
+  },
+  {
+   "t": 28.03,
+   "tipo": "luz",
+   "dur": 0.17
+  },
+  {
+   "t": 40.93,
+   "tipo": "apertura",
+   "dur": 0.17
+  }
+ ],
+ "_n_cuadros": 1689,
+ "_ocr_cuadros": 30,
+ "subtitulo": {
+  "hay": true,
+  "y_centro": 0.708,
+  "altura_fija": true,
+  "frac_en_sitio": 1.0,
+  "n_obs": 31,
+  "fuera_de_banda": [],
+  "h_letra": 0.0323,
+  "mayusculas": false,
+  "y0": 0.69,
+  "y1": 0.727
+ },
+ "bandas_subtitulo": [
+  {
+   "t0": 0.0,
+   "t1": 35.27,
+   "filas": [
+    21,
+    25
+   ],
+   "y0": 0.69,
+   "y1": 0.727,
+   "n_obs": 19,
+   "textos_distintos": 18
+  },
+  {
+   "t0": 2.73,
+   "t1": 3.83,
+   "filas": [
+    10,
+    15
+   ],
+   "y0": 0.348,
+   "y1": 0.419,
+   "n_obs": 4,
+   "textos_distintos": 2
+  },
+  {
+   "t0": 9.47,
+   "t1": 9.97,
+   "filas": [
+    0,
+    4
+   ],
+   "y0": 0.043,
+   "y1": 0.072,
+   "n_obs": 1,
+   "textos_distintos": 1
+  },
+  {
+   "t0": 33.47,
+   "t1": 35.27,
+   "filas": [
+    6,
+    12
+   ],
+   "y0": 0.243,
+   "y1": 0.325,
+   "n_obs": 1,
+   "textos_distintos": 1
+  },
+  {
+   "t0": 40.37,
+   "t1": 56.3,
+   "filas": [
+    21,
+    25
+   ],
+   "y0": 0.691,
+   "y1": 0.726,
+   "n_obs": 6,
+   "textos_distintos": 4
+  }
+ ],
+ "banda_subtitulo_filas": [
+  21,
+  25
+ ],
+ "elementos": [
+  {
+   "tipo": "overlay",
+   "t0": 13.03,
+   "t1": 13.83,
+   "caja": [
+    0.111,
+    0.125,
+    0.889,
+    0.688
+   ],
+   "fuente": "solo_salida",
+   "paso": 75.6,
+   "relleno": 0.47,
+   "anillo_en_movimiento": 0.26,
+   "requiere_texto": true,
+   "plateau": [
+    13.03,
+    13.63
+   ],
+   "_caja_b": [
+    4,
+    22,
+    2,
+    16
+   ],
+   "_ts": [
+    13.33
+   ],
+   "textos": [
+    {
+     "t": 13.33,
+     "texto": "ZERO",
+     "caja": [
+      0.037,
+      0.137,
+      0.95,
+      0.381
+     ],
+     "contraste": 245.0,
+     "h": 0.2447
+    }
+   ],
+   "apertura": {
+    "duracion_s": 0.5,
+    "antes_s": 0.5,
+    "despues_s": 0.0,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   },
+   "salida": {
+    "duracion_s": 0.3,
+    "antes_s": 0.33,
+    "despues_s": 0.0,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   }
+  },
+  {
+   "tipo": "overlay",
+   "t0": 16.03,
+   "t1": 16.53,
+   "caja": [
+    0.167,
+    0.156,
+    0.833,
+    0.344
+   ],
+   "fuente": "solo_entrada",
+   "paso": 43.5,
+   "relleno": 0.83,
+   "anillo_en_movimiento": 0.47,
+   "requiere_texto": true,
+   "plateau": [
+    16.17,
+    16.53
+   ],
+   "_caja_b": [
+    5,
+    11,
+    3,
+    15
+   ],
+   "_ts": [
+    16.35
+   ],
+   "textos": [
+    {
+     "t": 16.35,
+     "texto": "free",
+     "caja": [
+      0.376,
+      0.196,
+      0.685,
+      0.314
+     ],
+     "contraste": 66.0,
+     "h": 0.1177
+    }
+   ],
+   "apertura": {
+    "duracion_s": 0.67,
+    "antes_s": 0.43,
+    "despues_s": 0.23,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   },
+   "salida": {
+    "duracion_s": 0.23,
+    "antes_s": 0.5,
+    "despues_s": 0.0,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   }
+  },
+  {
+   "tipo": "overlay",
+   "t0": 16.87,
+   "t1": 18.9,
+   "caja": [
+    0.167,
+    0.125,
+    0.833,
+    0.531
+   ],
+   "fuente": "solo_salida",
+   "paso": 62.2,
+   "relleno": 0.74,
+   "anillo_en_movimiento": 0.44,
+   "requiere_texto": true,
+   "plateau": [
+    16.87,
+    17.2
+   ],
+   "_caja_b": [
+    4,
+    17,
+    3,
+    15
+   ],
+   "_ts": [
+    17.04
+   ],
+   "textos": [
+    {
+     "t": 17.35,
+     "texto": "PICK",
+     "caja": [
+      0.228,
+      0.118,
+      0.348,
+      0.144
+     ],
+     "contraste": 149.0,
+     "h": 0.026
+    },
+    {
+     "t": 18.8,
+     "texto": "Model",
+     "caja": [
+      0.196,
+      0.138,
+      0.293,
+      0.157
+     ],
+     "contraste": 133.0,
+     "h": 0.0198
+    },
+    {
+     "t": 18.8,
+     "texto": "Chooseamodel",
+     "caja": [
+      0.228,
+      0.181,
+      0.493,
+      0.202
+     ],
+     "contraste": 92.0,
+     "h": 0.0209
+    },
+    {
+     "t": 18.8,
+     "texto": "CLAUDE",
+     "caja": [
+      0.193,
+      0.266,
+      0.304,
+      0.283
+     ],
+     "contraste": 89.0,
+     "h": 0.0177
+    },
+    {
+     "t": 18.8,
+     "texto": "Opus5.5 Sonnet5.5 Haiku 5.5",
+     "caja": [
+      0.193,
+      0.297,
+      0.38,
+      0.412
+     ],
+     "contraste": 176.0,
+     "h": 0.0229
+    }
+   ],
+   "apertura": {
+    "duracion_s": 0.07,
+    "antes_s": 0.3,
+    "despues_s": 0.0,
+    "tipo": "seco"
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 0.02,
+     "huella": {
+      "fill0": 0.26,
+      "area0": 0.07,
+      "ke": 18
+     },
+     "nit0": 2.39,
+     "brillo0": 118.1,
+     "contraste0": 1.33,
+     "mov_ke": 24
+    }
+   }
+  },
+  {
+   "tipo": "overlay",
+   "t0": 17.03,
+   "t1": 18.4,
+   "caja": [
+    0.167,
+    0.125,
+    0.833,
+    0.25
+   ],
+   "fuente": "solo_salida",
+   "paso": 147.0,
+   "relleno": 0.96,
+   "anillo_en_movimiento": 0.07,
+   "requiere_texto": true,
+   "plateau": [
+    17.03,
+    17.67
+   ],
+   "_caja_b": [
+    4,
+    8,
+    3,
+    15
+   ],
+   "_ts": [
+    17.35
+   ],
+   "textos": [
+    {
+     "t": 17.35,
+     "texto": "PICK",
+     "caja": [
+      0.228,
+      0.118,
+      0.348,
+      0.144
+     ],
+     "contraste": 149.0,
+     "h": 0.026
+    }
+   ],
+   "apertura": {
+    "tipo": null,
+    "motivo": "el cambio empieza fuera de la ventana"
+   },
+   "salida": {
+    "duracion_s": 0.13,
+    "antes_s": 0.13,
+    "despues_s": 0.0,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   }
+  },
+  {
+   "tipo": "overlay",
+   "t0": 17.03,
+   "t1": 17.57,
+   "caja": [
+    0.222,
+    0.094,
+    0.611,
+    0.156
+   ],
+   "fuente": "solo_salida",
+   "paso": 29.0,
+   "relleno": 0.93,
+   "anillo_en_movimiento": 0.22,
+   "requiere_texto": true,
+   "plateau": [
+    17.03,
+    17.33
+   ],
+   "_caja_b": [
+    3,
+    5,
+    4,
+    11
+   ],
+   "_ts": [
+    17.18
+   ],
+   "textos": [
+    {
+     "t": 17.35,
+     "texto": "PICK",
+     "caja": [
+      0.228,
+      0.118,
+      0.348,
+      0.144
+     ],
+     "contraste": 149.0,
+     "h": 0.026
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 0.0,
+     "nit0": 0.35,
+     "sigma0": 0.9,
+     "nit_gruesa0": 0.4,
+     "nit_ke": null,
+     "brillo0": 4.9,
+     "contraste0": 0.37,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "duracion_s": 0.4,
+    "antes_s": 0.5,
+    "despues_s": 0.0,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   }
+  },
+  {
+   "tipo": "overlay",
+   "t0": 19.57,
+   "t1": 21.57,
+   "caja": [
+    0.167,
+    0.094,
+    1.0,
+    0.531
+   ],
+   "fuente": "solo_entrada",
+   "paso": 116.8,
+   "relleno": 0.64,
+   "anillo_en_movimiento": 0.27,
+   "requiere_texto": true,
+   "plateau": [
+    21.1,
+    21.57
+   ],
+   "_caja_b": [
+    3,
+    17,
+    3,
+    18
+   ],
+   "_ts": [
+    21.34
+   ],
+   "textos": [
+    {
+     "t": 20.9,
+     "texto": "HIGH",
+     "caja": [
+      0.461,
+      0.133,
+      0.537,
+      0.15
+     ],
+     "contraste": 90.0,
+     "h": 0.0167
+    },
+    {
+     "t": 20.9,
+     "texto": "MEDIUM",
+     "caja": [
+      0.209,
+      0.202,
+      0.319,
+      0.218
+     ],
+     "contraste": 144.6,
+     "h": 0.0156
+    },
+    {
+     "t": 20.9,
+     "texto": "EFFORT",
+     "caja": [
+      0.42,
+      0.355,
+      0.572,
+      0.373
+     ],
+     "contraste": 157.0,
+     "h": 0.0177
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 0.61,
+     "huella": {
+      "fill0": 0.66,
+      "area0": 0.87,
+      "ke": 14
+     },
+     "nit0": 0.58,
+     "sigma0": 0.9,
+     "nit_gruesa0": 0.62,
+     "nit_ke": 13,
+     "brillo0": 43.9,
+     "contraste0": 1.54,
+     "mov_ke": 9
+    }
+   },
+   "salida": {
+    "duracion_s": 0.73,
+    "antes_s": 0.37,
+    "despues_s": 0.37,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   }
+  },
+  {
+   "tipo": "overlay",
+   "t0": 23.7,
+   "t1": 24.27,
+   "caja": [
+    0.056,
+    0.219,
+    1.0,
+    0.688
+   ],
+   "fuente": "par_quieto",
+   "paso": 47.8,
+   "relleno": 0.41,
+   "anillo_en_movimiento": 0.29,
+   "requiere_texto": true,
+   "plateau": [
+    23.87,
+    24.23
+   ],
+   "_caja_b": [
+    7,
+    22,
+    1,
+    18
+   ],
+   "_ts": [
+    24.05
+   ],
+   "textos": [
+    {
+     "t": 24.05,
+     "texto": "TYPEFACE",
+     "caja": [
+      0.459,
+      0.264,
+      0.543,
+      0.274
+     ],
+     "contraste": 71.1,
+     "h": 0.0105
+    },
+    {
+     "t": 24.05,
+     "texto": "EB Garamond",
+     "caja": [
+      0.439,
+      0.277,
+      0.563,
+      0.295
+     ],
+     "contraste": 100.2,
+     "h": 0.0177
+    },
+    {
+     "t": 24.05,
+     "texto": "HOUSE OREEN #1F4032",
+     "caja": [
+      0.559,
+      0.288,
+      0.683,
+      0.334
+     ],
+     "contraste": 98.0,
+     "h": 0.0276
+    },
+    {
+     "t": 24.05,
+     "texto": "GOLD",
+     "caja": [
+      0.343,
+      0.295,
+      0.396,
+      0.312
+     ],
+     "contraste": 43.2,
+     "h": 0.0177
+    },
+    {
+     "t": 24.05,
+     "texto": "AONn08n8 #6B2827",
+     "caja": [
+      0.204,
+      0.308,
+      0.313,
+      0.36
+     ],
+     "contraste": 84.0,
+     "h": 0.0359
+    },
+    {
+     "t": 24.05,
+     "texto": "DEEP GREEN #143025",
+     "caja": [
+      0.685,
+      0.306,
+      0.802,
+      0.36
+     ],
+     "contraste": 100.0,
+     "h": 0.0385
+    },
+    {
+     "t": 24.05,
+     "texto": "CREAM",
+     "caja": [
+      0.828,
+      0.345,
+      0.894,
+      0.377
+     ],
+     "contraste": 75.4,
+     "h": 0.0323
+    },
+    {
+     "t": 24.05,
+     "texto": "#F3ECE0",
+     "caja": [
+      0.793,
+      0.351,
+      0.894,
+      0.401
+     ],
+     "contraste": 64.1,
+     "h": 0.05
+    },
+    {
+     "t": 24.05,
+     "texto": "Regular Italic",
+     "caja": [
+      0.465,
+      0.408,
+      0.537,
+      0.442
+     ],
+     "contraste": 78.0,
+     "h": 0.0167
+    }
+   ],
+   "apertura": {
+    "tipo": null,
+    "motivo": "el cambio empieza fuera de la ventana"
+   },
+   "salida": {
+    "duracion_s": 0.6,
+    "antes_s": 0.5,
+    "despues_s": 0.1,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   }
+  },
+  {
+   "tipo": "insert",
+   "t0": 35.27,
+   "t1": 38.17,
+   "caja": [
+    0.556,
+    0.156,
+    0.778,
+    0.844
+   ],
+   "fuente": "corte_parcial",
+   "dist_base": 67.3,
+   "encadenado": false,
+   "_ts": [
+    36.29,
+    37.45
+   ],
+   "textos": [],
+   "apertura": {
+    "duracion_s": 0.3,
+    "antes_s": 0.33,
+    "despues_s": 0.0,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 1.0,
+     "nit0": 0.18,
+     "sigma0": 2.5,
+     "nit_gruesa0": 0.31,
+     "nit_ke": 2,
+     "brillo0": 16.6,
+     "contraste0": 0.94,
+     "mov_ke": 13,
+     "geo": {
+      "escala": 1.029,
+      "tx": -0.319,
+      "ty": 0.058,
+      "rho": 0.63,
+      "mov_rel": 3.5
+     }
+    }
+   },
+   "interior": "video",
+   "medio": "video"
+  },
+  {
+   "tipo": "insert",
+   "t0": 41.03,
+   "t1": 47.8,
+   "caja": [
+    0.167,
+    0.094,
+    0.944,
+    0.454
+   ],
+   "fuente": "corte_parcial",
+   "dist_base": 92.9,
+   "encadenado": false,
+   "_ts": [
+    43.4,
+    46.11
+   ],
+   "textos": [
+    {
+     "t": 41.25,
+     "texto": "RELEASE DATE",
+     "caja": [
+      0.181,
+      0.256,
+      0.324,
+      0.269
+     ],
+     "contraste": 71.0,
+     "h": 0.0125
+    },
+    {
+     "t": 41.72,
+     "texto": "MINI COURSE",
+     "caja": [
+      0.181,
+      0.138,
+      0.344,
+      0.152
+     ],
+     "contraste": 123.9,
+     "h": 0.0146
+    },
+    {
+     "t": 41.72,
+     "texto": "JUSTYN.AI",
+     "caja": [
+      0.683,
+      0.138,
+      0.819,
+      0.152
+     ],
+     "contraste": 116.0,
+     "h": 0.0146
+    },
+    {
+     "t": 43.07,
+     "texto": "WAITLIST",
+     "caja": [
+      0.181,
+      0.135,
+      0.3,
+      0.149
+     ],
+     "contraste": 120.9,
+     "h": 0.0136
+    },
+    {
+     "t": 43.07,
+     "texto": "No.1 No.2 No.3",
+     "caja": [
+      0.178,
+      0.168,
+      0.25,
+      0.251
+     ],
+     "contraste": 83.0,
+     "h": 0.0229
+    },
+    {
+     "t": 44.07,
+     "texto": "EDIT",
+     "caja": [
+      0.239,
+      0.117,
+      0.744,
+      0.231
+     ],
+     "contraste": 128.0,
+     "h": 0.1146
+    },
+    {
+     "t": 46.11,
+     "texto": "A comprehensive design systemforJustyn AI.",
+     "caja": [
+      0.148,
+      0.131,
+      0.746,
+      0.154
+     ],
+     "contraste": 143.0,
+     "h": 0.0229
+    },
+    {
+     "t": 46.11,
+     "texto": "Ic: every token, component, ane",
+     "caja": [
+      0.489,
+      0.185,
+      0.635,
+      0.193
+     ],
+     "contraste": 67.0,
+     "h": 0.0073
+    },
+    {
+     "t": 46.11,
+     "texto": "e xep pue sus vaog e wagrd ynole",
+     "caja": [
+      0.152,
+      0.192,
+      0.337,
+      0.202
+     ],
+     "contraste": 64.0,
+     "h": 0.0104
+    },
+    {
+     "t": 46.11,
+     "texto": "producL Hover:",
+     "caja": [
+      0.456,
+      0.201,
+      0.531,
+      0.209
+     ],
+     "contraste": 70.3,
+     "h": 0.0084
+    },
+    {
+     "t": 46.11,
+     "texto": "tz.ldes",
+     "caja": [
+      0.15,
+      0.211,
+      0.183,
+      0.219
+     ],
+     "contraste": 72.5,
+     "h": 0.0073
+    },
+    {
+     "t": 46.11,
+     "texto": "bairl1ne",
+     "caja": [
+      0.696,
+      0.253,
+      0.743,
+      0.26
+     ],
+     "contraste": 44.6,
+     "h": 0.0073
+    },
+    {
+     "t": 46.11,
+     "texto": "Garamond & Inter",
+     "caja": [
+      0.163,
+      0.251,
+      0.304,
+      0.265
+     ],
+     "contraste": 111.3,
+     "h": 0.0136
+    },
+    {
+     "t": 46.57,
+     "texto": "jwnsa/ naslrflux z delhd",
+     "caja": [
+      0.243,
+      0.168,
+      0.365,
+      0.177
+     ],
+     "contraste": 58.0,
+     "h": 0.0094
+    },
+    {
+     "t": 46.57,
+     "texto": "cth CSr,Twi, Nsigi th",
+     "caja": [
+      0.161,
+      0.198,
+      0.635,
+      0.21
+     ],
+     "contraste": 61.0,
+     "h": 0.0125
+    },
+    {
+     "t": 46.57,
+     "texto": "opy iL",
+     "caja": [
+      0.165,
+      0.209,
+      0.196,
+      0.218
+     ],
+     "contraste": 63.5,
+     "h": 0.0083
+    },
+    {
+     "t": 46.57,
+     "texto": "TYFE",
+     "caja": [
+      0.176,
+      0.236,
+      0.204,
+      0.246
+     ],
+     "contraste": 47.4,
+     "h": 0.0093
+    },
+    {
+     "t": 46.57,
+     "texto": "SHAPE",
+     "caja": [
+      0.635,
+      0.237,
+      0.667,
+      0.246
+     ],
+     "contraste": 55.5,
+     "h": 0.0083
+    },
+    {
+     "t": 46.57,
+     "texto": "u - Nn/N -",
+     "caja": [
+      0.68,
+      0.249,
+      0.768,
+      0.258
+     ],
+     "contraste": 33.0,
+     "h": 0.0093
+    },
+    {
+     "t": 46.85,
+     "texto": "his is the cenplete, implen",
+     "caja": [
+      0.165,
+      0.183,
+      0.289,
+      0.192
+     ],
+     "contraste": 66.0,
+     "h": 0.0084
+    },
+    {
+     "t": 46.85,
+     "texto": "t - hatrLine - fuat",
+     "caja": [
+      0.663,
+      0.249,
+      0.768,
+      0.258
+     ],
+     "contraste": 36.0,
+     "h": 0.0093
+    }
+   ],
+   "apertura": {
+    "duracion_s": 0.13,
+    "antes_s": 0.07,
+    "despues_s": 0.07,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   },
+   "salida": {
+    "tipo": "desenfoque",
+    "duracion_s": 0.63,
+    "antes_s": 0.63,
+    "despues_s": 0.0,
+    "senal": {
+     "desenfoque": 2.39
+    },
+    "diag": {
+     "huella0": 0.93,
+     "nit0": 0.16,
+     "sigma0": 1.6,
+     "nit_gruesa0": 0.26,
+     "nit_ke": 19,
+     "brillo0": 44.3,
+     "contraste0": 0.57,
+     "mov_ke": 0
+    }
+   },
+   "interior": "video",
+   "medio": "video"
+  }
+ ],
+ "composiciones_parciales": [
+  {
+   "t0": 16.7,
+   "t1": 26.3,
+   "orientacion": "h",
+   "costura": 0.731,
+   "caja_cambia": [
+    0.0,
+    0.731,
+    1.0,
+    1.0
+   ],
+   "cortes": [
+    22.03
+   ],
+   "fuente": "costura_persistente",
+   "sin_aroll": true
+  },
+  {
+   "t0": 38.17,
+   "t1": 41.03,
+   "orientacion": "v",
+   "costura": 0.933,
+   "caja_cambia": [
+    0.933,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "cortes": [
+    40.37
+   ],
+   "fuente": "costura_persistente",
+   "sin_aroll": true
+  }
+ ],
+ "textos": [
+  {
+   "texto": "CLAUDE EDITED",
+   "t": 0.35,
+   "caja": [
+    0.037,
+    0.155,
+    0.948,
+    0.462
+   ],
+   "h": 0.1594,
+   "contraste": 215.0
+  },
+  {
+   "texto": "CLAUDEEDITED",
+   "t": 1.12,
+   "caja": [
+    0.057,
+    0.126,
+    0.943,
+    0.2
+   ],
+   "h": 0.074,
+   "contraste": 142.0
+  },
+  {
+   "texto": "ASINGLE TT",
+   "t": 1.12,
+   "caja": [
+    0.072,
+    0.255,
+    0.243,
+    0.309
+   ],
+   "h": 0.0266,
+   "contraste": 196.0
+  },
+  {
+   "texto": "CLAUDEEDITED",
+   "t": 1.93,
+   "caja": [
+    0.057,
+    0.128,
+    0.943,
+    0.202
+   ],
+   "h": 0.074,
+   "contraste": 143.0
+  },
+  {
+   "texto": "SETHOND",
+   "t": 1.93,
+   "caja": [
+    0.063,
+    0.251,
+    0.269,
+    0.303
+   ],
+   "h": 0.0521,
+   "contraste": 196.0
+  },
+  {
+   "texto": "1M+views",
+   "t": 1.93,
+   "caja": [
+    0.078,
+    0.412,
+    0.191,
+    0.428
+   ],
+   "h": 0.0156,
+   "contraste": 152.6
+  },
+  {
+   "texto": "CLAUDE EDITED",
+   "t": 2.81,
+   "caja": [
+    0.059,
+    0.217,
+    0.946,
+    0.29
+   ],
+   "h": 0.0729,
+   "contraste": 192.0
+  },
+  {
+   "texto": "Claudedid.",
+   "t": 2.81,
+   "caja": [
+    0.069,
+    0.356,
+    0.263,
+    0.387
+   ],
+   "h": 0.0302,
+   "contraste": 120.0
+  },
+  {
+   "texto": "1M+views",
+   "t": 2.81,
+   "caja": [
+    0.074,
+    0.501,
+    0.189,
+    0.519
+   ],
+   "h": 0.0178,
+   "contraste": 124.0
+  },
+  {
+   "texto": "CLAUDE EDITED",
+   "t": 3.08,
+   "caja": [
+    0.059,
+    0.236,
+    0.943,
+    0.309
+   ],
+   "h": 0.0729,
+   "contraste": 193.0
+  },
+  {
+   "texto": "Claudedid.",
+   "t": 3.08,
+   "caja": [
+    0.069,
+    0.378,
+    0.257,
+    0.408
+   ],
+   "h": 0.0302,
+   "contraste": 121.0
+  },
+  {
+   "texto": "1M+views",
+   "t": 3.08,
+   "caja": [
+    0.074,
+    0.522,
+    0.189,
+    0.537
+   ],
+   "h": 0.0156,
+   "contraste": 152.0
+  },
+  {
+   "texto": "thisvideo",
+   "t": 3.08,
+   "caja": [
+    0.754,
+    0.523,
+    0.857,
+    0.538
+   ],
+   "h": 0.0156,
+   "contraste": 151.0
+  },
+  {
+   "texto": "CLAUDEEDITED",
+   "t": 4.15,
+   "caja": [
+    0.056,
+    0.128,
+    0.943,
+    0.202
+   ],
+   "h": 0.074,
+   "contraste": 142.0
+  },
+  {
+   "texto": "OTION de is writ",
+   "t": 9.72,
+   "caja": [
+    0.902,
+    0.167,
+    0.998,
+    0.222
+   ],
+   "h": 0.0271,
+   "contraste": 93.0
+  },
+  {
+   "texto": "CLAUDE",
+   "t": 9.72,
+   "caja": [
+    0.093,
+    0.167,
+    0.924,
+    0.278
+   ],
+   "h": 0.1114,
+   "contraste": 203.0
+  },
+  {
+   "texto": "Edit",
+   "t": 9.72,
+   "caja": [
+    0.159,
+    0.867,
+    0.22,
+    0.886
+   ],
+   "h": 0.0198,
+   "contraste": 73.0
+  },
+  {
+   "texto": "charliehills Alcontent",
+   "t": 9.72,
+   "caja": [
+    0.15,
+    0.922,
+    0.306,
+    0.96
+   ],
+   "h": 0.0177,
+   "contraste": 92.0
+  },
+  {
+   "texto": "Followback",
+   "t": 9.72,
+   "caja": [
+    0.387,
+    0.933,
+    0.554,
+    0.952
+   ],
+   "h": 0.0188,
+   "contraste": 69.0
+  },
+  {
+   "texto": "Tamniam",
+   "t": 11.88,
+   "caja": [
+    0.83,
+    0.72,
+    0.913,
+    0.732
+   ],
+   "h": 0.0125,
+   "contraste": 97.0
+  },
+  {
+   "texto": "ZERO",
+   "t": 12.98,
+   "caja": [
+    0.015,
+    0.105,
+    0.976,
+    0.392
+   ],
+   "h": 0.2865,
+   "contraste": 238.0
+  },
+  {
+   "texto": "ZERO",
+   "t": 13.33,
+   "caja": [
+    0.037,
+    0.137,
+    0.95,
+    0.381
+   ],
+   "h": 0.2447,
+   "contraste": 245.0
+  },
+  {
+   "texto": "Haomlesn",
+   "t": 13.33,
+   "caja": [
+    0.833,
+    0.721,
+    0.907,
+    0.731
+   ],
+   "h": 0.0104,
+   "contraste": 99.0
+  },
+  {
+   "texto": "Harmlesm",
+   "t": 14.07,
+   "caja": [
+    0.833,
+    0.72,
+    0.911,
+    0.731
+   ],
+   "h": 0.0114,
+   "contraste": 105.0
+  },
+  {
+   "texto": "Hamiesm",
+   "t": 14.4,
+   "caja": [
+    0.833,
+    0.72,
+    0.911,
+    0.731
+   ],
+   "h": 0.0114,
+   "contraste": 105.0
+  },
+  {
+   "texto": "free",
+   "t": 16.35,
+   "caja": [
+    0.376,
+    0.196,
+    0.685,
+    0.314
+   ],
+   "h": 0.1177,
+   "contraste": 66.0
+  },
+  {
+   "texto": "LLVCEI",
+   "t": 17.04,
+   "caja": [
+    0.035,
+    0.869,
+    0.174,
+    0.901
+   ],
+   "h": 0.0322,
+   "contraste": 52.6
+  },
+  {
+   "texto": "ILVCE",
+   "t": 17.05,
+   "caja": [
+    0.035,
+    0.869,
+    0.174,
+    0.901
+   ],
+   "h": 0.0322,
+   "contraste": 53.6
+  },
+  {
+   "texto": "ILVCE",
+   "t": 17.18,
+   "caja": [
+    0.037,
+    0.87,
+    0.178,
+    0.9
+   ],
+   "h": 0.0302,
+   "contraste": 52.0
+  },
+  {
+   "texto": "PICK",
+   "t": 17.35,
+   "caja": [
+    0.228,
+    0.118,
+    0.348,
+    0.144
+   ],
+   "h": 0.026,
+   "contraste": 149.0
+  },
+  {
+   "texto": "ILVCE",
+   "t": 17.35,
+   "caja": [
+    0.041,
+    0.87,
+    0.178,
+    0.9
+   ],
+   "h": 0.0302,
+   "contraste": 51.0
+  },
+  {
+   "texto": "Model",
+   "t": 18.8,
+   "caja": [
+    0.196,
+    0.138,
+    0.293,
+    0.157
+   ],
+   "h": 0.0198,
+   "contraste": 133.0
+  },
+  {
+   "texto": "Chooseamodel",
+   "t": 18.8,
+   "caja": [
+    0.228,
+    0.181,
+    0.493,
+    0.202
+   ],
+   "h": 0.0209,
+   "contraste": 92.0
+  },
+  {
+   "texto": "CLAUDE",
+   "t": 18.8,
+   "caja": [
+    0.193,
+    0.266,
+    0.304,
+    0.283
+   ],
+   "h": 0.0177,
+   "contraste": 89.0
+  },
+  {
+   "texto": "Opus5.5 Sonnet5.5 Haiku 5.5",
+   "t": 18.8,
+   "caja": [
+    0.193,
+    0.297,
+    0.38,
+    0.412
+   ],
+   "h": 0.0229,
+   "contraste": 176.0
+  },
+  {
+   "texto": "Model",
+   "t": 19.7,
+   "caja": [
+    0.196,
+    0.138,
+    0.293,
+    0.157
+   ],
+   "h": 0.0198,
+   "contraste": 133.3
+  },
+  {
+   "texto": "Opus5.5",
+   "t": 19.7,
+   "caja": [
+    0.22,
+    0.177,
+    0.382,
+    0.206
+   ],
+   "h": 0.0291,
+   "contraste": 199.5
+  },
+  {
+   "texto": "LHCE",
+   "t": 19.7,
+   "caja": [
+    0.037,
+    0.871,
+    0.161,
+    0.9
+   ],
+   "h": 0.0292,
+   "contraste": 52.0
+  },
+  {
+   "texto": "HIGH",
+   "t": 20.9,
+   "caja": [
+    0.461,
+    0.133,
+    0.537,
+    0.15
+   ],
+   "h": 0.0167,
+   "contraste": 90.0
+  },
+  {
+   "texto": "MEDIUM",
+   "t": 20.9,
+   "caja": [
+    0.209,
+    0.202,
+    0.319,
+    0.218
+   ],
+   "h": 0.0156,
+   "contraste": 144.6
+  },
+  {
+   "texto": "XHIGH",
+   "t": 20.9,
+   "caja": [
+    0.681,
+    0.202,
+    0.772,
+    0.218
+   ],
+   "h": 0.0156,
+   "contraste": 91.0
+  },
+  {
+   "texto": "EFFORT",
+   "t": 20.9,
+   "caja": [
+    0.42,
+    0.355,
+    0.572,
+    0.373
+   ],
+   "h": 0.0177,
+   "contraste": 157.0
+  },
+  {
+   "texto": "LVCE",
+   "t": 20.9,
+   "caja": [
+    0.039,
+    0.872,
+    0.154,
+    0.9
+   ],
+   "h": 0.0281,
+   "contraste": 55.0
+  },
+  {
+   "texto": "HIGH",
+   "t": 21.34,
+   "caja": [
+    0.461,
+    0.133,
+    0.537,
+    0.15
+   ],
+   "h": 0.0167,
+   "contraste": 91.0
+  },
+  {
+   "texto": "MEDIUM",
+   "t": 21.34,
+   "caja": [
+    0.209,
+    0.202,
+    0.319,
+    0.218
+   ],
+   "h": 0.0156,
+   "contraste": 95.0
+  },
+  {
+   "texto": "XHIGH",
+   "t": 21.34,
+   "caja": [
+    0.68,
+    0.202,
+    0.772,
+    0.218
+   ],
+   "h": 0.0156,
+   "contraste": 145.1
+  },
+  {
+   "texto": "EFFORT",
+   "t": 21.34,
+   "caja": [
+    0.42,
+    0.355,
+    0.572,
+    0.373
+   ],
+   "h": 0.0177,
+   "contraste": 157.0
+  },
+  {
+   "texto": "LVCE",
+   "t": 21.34,
+   "caja": [
+    0.039,
+    0.872,
+    0.163,
+    0.9
+   ],
+   "h": 0.0281,
+   "contraste": 55.0
+  },
+  {
+   "texto": "YOUR STYLE",
+   "t": 23.02,
+   "caja": [
+    0.502,
+    0.098,
+    0.794,
+    0.133
+   ],
+   "h": 0.0354,
+   "contraste": 137.0
+  },
+  {
+   "texto": "GIVECLAUDE",
+   "t": 23.02,
+   "caja": [
+    0.204,
+    0.118,
+    0.506,
+    0.142
+   ],
+   "h": 0.024,
+   "contraste": 186.0
+  },
+  {
+   "texto": "TYPEFACE",
+   "t": 24.05,
+   "caja": [
+    0.459,
+    0.264,
+    0.543,
+    0.274
+   ],
+   "h": 0.0105,
+   "contraste": 71.1
+  },
+  {
+   "texto": "EB Garamond",
+   "t": 24.05,
+   "caja": [
+    0.439,
+    0.277,
+    0.563,
+    0.295
+   ],
+   "h": 0.0177,
+   "contraste": 100.2
+  },
+  {
+   "texto": "HOUSE OREEN #1F4032",
+   "t": 24.05,
+   "caja": [
+    0.559,
+    0.288,
+    0.683,
+    0.334
+   ],
+   "h": 0.0276,
+   "contraste": 98.0
+  },
+  {
+   "texto": "GOLD",
+   "t": 24.05,
+   "caja": [
+    0.343,
+    0.295,
+    0.396,
+    0.312
+   ],
+   "h": 0.0177,
+   "contraste": 43.2
+  },
+  {
+   "texto": "AONn08n8 #6B2827",
+   "t": 24.05,
+   "caja": [
+    0.204,
+    0.308,
+    0.313,
+    0.36
+   ],
+   "h": 0.0359,
+   "contraste": 84.0
+  },
+  {
+   "texto": "DEEP GREEN #143025",
+   "t": 24.05,
+   "caja": [
+    0.685,
+    0.306,
+    0.802,
+    0.36
+   ],
+   "h": 0.0385,
+   "contraste": 100.0
+  },
+  {
+   "texto": "CREAM",
+   "t": 24.05,
+   "caja": [
+    0.828,
+    0.345,
+    0.894,
+    0.377
+   ],
+   "h": 0.0323,
+   "contraste": 75.4
+  },
+  {
+   "texto": "#F3ECE0",
+   "t": 24.05,
+   "caja": [
+    0.793,
+    0.351,
+    0.894,
+    0.401
+   ],
+   "h": 0.05,
+   "contraste": 64.1
+  },
+  {
+   "texto": "Regular Italic",
+   "t": 24.05,
+   "caja": [
+    0.465,
+    0.408,
+    0.537,
+    0.442
+   ],
+   "h": 0.0167,
+   "contraste": 78.0
+  },
+  {
+   "texto": "TYPEFACE",
+   "t": 24.07,
+   "caja": [
+    0.459,
+    0.264,
+    0.543,
+    0.274
+   ],
+   "h": 0.0105,
+   "contraste": 71.1
+  },
+  {
+   "texto": "EB Garamond",
+   "t": 24.07,
+   "caja": [
+    0.439,
+    0.277,
+    0.563,
+    0.295
+   ],
+   "h": 0.0177,
+   "contraste": 100.2
+  },
+  {
+   "texto": "HOUSE OREEN #1F4032",
+   "t": 24.07,
+   "caja": [
+    0.559,
+    0.288,
+    0.683,
+    0.334
+   ],
+   "h": 0.0276,
+   "contraste": 98.0
+  },
+  {
+   "texto": "GOLD",
+   "t": 24.07,
+   "caja": [
+    0.343,
+    0.295,
+    0.396,
+    0.312
+   ],
+   "h": 0.0177,
+   "contraste": 43.2
+  },
+  {
+   "texto": "AONn08n8 #6B2827",
+   "t": 24.07,
+   "caja": [
+    0.204,
+    0.308,
+    0.313,
+    0.36
+   ],
+   "h": 0.0359,
+   "contraste": 84.0
+  },
+  {
+   "texto": "DEEP GREEN #143025",
+   "t": 24.07,
+   "caja": [
+    0.685,
+    0.306,
+    0.802,
+    0.36
+   ],
+   "h": 0.0385,
+   "contraste": 100.0
+  },
+  {
+   "texto": "CREAM",
+   "t": 24.07,
+   "caja": [
+    0.828,
+    0.345,
+    0.894,
+    0.377
+   ],
+   "h": 0.0323,
+   "contraste": 75.4
+  },
+  {
+   "texto": "#F3ECE0",
+   "t": 24.07,
+   "caja": [
+    0.793,
+    0.351,
+    0.894,
+    0.401
+   ],
+   "h": 0.05,
+   "contraste": 64.1
+  },
+  {
+   "texto": "Regular Italic",
+   "t": 24.07,
+   "caja": [
+    0.465,
+    0.408,
+    0.537,
+    0.442
+   ],
+   "h": 0.0167,
+   "contraste": 78.0
+  },
+  {
+   "texto": "venue",
+   "t": 25.34,
+   "caja": [
+    0.141,
+    0.299,
+    0.259,
+    0.325
+   ],
+   "h": 0.026,
+   "contraste": 221.0
+  },
+  {
+   "texto": "BURGUNDY",
+   "t": 28.38,
+   "caja": [
+    0.565,
+    0.142,
+    0.665,
+    0.155
+   ],
+   "h": 0.0135,
+   "contraste": 83.0
+  },
+  {
+   "texto": "Mini course",
+   "t": 30.96,
+   "caja": [
+    0.174,
+    0.358,
+    0.409,
+    0.395
+   ],
+   "h": 0.0365,
+   "contraste": 130.0
+  },
+  {
+   "texto": "Mini course",
+   "t": 32.07,
+   "caja": [
+    0.174,
+    0.355,
+    0.407,
+    0.392
+   ],
+   "h": 0.0365,
+   "contraste": 133.0
+  },
+  {
+   "texto": "Mini course",
+   "t": 33.0,
+   "caja": [
+    0.159,
+    0.36,
+    0.404,
+    0.397
+   ],
+   "h": 0.0365,
+   "contraste": 134.0
+  },
+  {
+   "texto": "Requi ements",
+   "t": 33.82,
+   "caja": [
+    0.319,
+    0.172,
+    0.683,
+    0.218
+   ],
+   "h": 0.0458,
+   "contraste": 157.0
+  },
+  {
+   "texto": "and it's going to be so simple",
+   "t": 35.62,
+   "caja": [
+    0.163,
+    0.283,
+    0.833,
+    0.409
+   ],
+   "h": 0.0563,
+   "contraste": 189.0
+  },
+  {
+   "texto": "and it's going to be so simple",
+   "t": 36.29,
+   "caja": [
+    0.165,
+    0.283,
+    0.835,
+    0.411
+   ],
+   "h": 0.0578,
+   "contraste": 192.0
+  },
+  {
+   "texto": "that even your grandma",
+   "t": 36.59,
+   "caja": [
+    0.178,
+    0.282,
+    0.826,
+    0.409
+   ],
+   "h": 0.0615,
+   "contraste": 191.0
+  },
+  {
+   "texto": "can follow along.",
+   "t": 37.43,
+   "caja": [
+    0.272,
+    0.285,
+    0.741,
+    0.417
+   ],
+   "h": 0.0568,
+   "contraste": 192.0
+  },
+  {
+   "texto": "can follow along.",
+   "t": 37.45,
+   "caja": [
+    0.274,
+    0.287,
+    0.735,
+    0.417
+   ],
+   "h": 0.0553,
+   "contraste": 192.0
+  },
+  {
+   "texto": "can follow along.",
+   "t": 37.87,
+   "caja": [
+    0.272,
+    0.287,
+    0.73,
+    0.415
+   ],
+   "h": 0.0537,
+   "contraste": 193.0
+  },
+  {
+   "texto": "can follow along.",
+   "t": 37.88,
+   "caja": [
+    0.272,
+    0.287,
+    0.73,
+    0.415
+   ],
+   "h": 0.0537,
+   "contraste": 193.0
+  },
+  {
+   "texto": "people test it out",
+   "t": 38.48,
+   "caja": [
+    0.332,
+    0.688,
+    0.672,
+    0.729
+   ],
+   "h": 0.0417,
+   "contraste": 79.0
+  },
+  {
+   "texto": "people test it out",
+   "t": 38.52,
+   "caja": [
+    0.332,
+    0.688,
+    0.672,
+    0.729
+   ],
+   "h": 0.0417,
+   "contraste": 79.0
+  },
+  {
+   "texto": "Luchi Debs-1d",
+   "t": 39.77,
+   "caja": [
+    0.167,
+    0.149,
+    0.337,
+    0.165
+   ],
+   "h": 0.0156,
+   "contraste": 183.1
+  },
+  {
+   "texto": "This is really wild, thank you so much.",
+   "t": 39.77,
+   "caja": [
+    0.165,
+    0.17,
+    0.635,
+    0.192
+   ],
+   "h": 0.0219,
+   "contraste": 127.0
+  },
+  {
+   "texto": "HectorRodriguez·22h FirstvideowithChatGPT Hello!Thankyou somuchJustynfor the skill this wasa first test soIhope tobuild up from here!",
+   "t": 39.77,
+   "caja": [
+    0.163,
+    0.223,
+    0.78,
+    0.308
+   ],
+   "h": 0.0183,
+   "contraste": 215.0
+  },
+  {
+   "texto": "FaithGraceLee·23h This is amazing!l Thank you soooo much for all your effort and thewalkthrough on aholidayweekend.",
+   "t": 39.77,
+   "caja": [
+    0.165,
+    0.34,
+    0.819,
+    0.405
+   ],
+   "h": 0.0198,
+   "contraste": 179.0
+  },
+  {
+   "texto": "early and so far",
+   "t": 39.77,
+   "caja": [
+    0.341,
+    0.692,
+    0.661,
+    0.726
+   ],
+   "h": 0.0343,
+   "contraste": 152.0
+  },
+  {
+   "texto": "NivethiniJ·23h Itested this and honestlyIwas so happy,thatI didn'thave to touch anything thank you",
+   "t": 40.7,
+   "caja": [
+    0.161,
+    0.129,
+    0.752,
+    0.195
+   ],
+   "h": 0.0219,
+   "contraste": 167.1
+  },
+  {
+   "texto": "SarahHarvey·1m This is amazing,l'm completely new toworking with Claude...the endresulti'mreally impressedwith.@",
+   "t": 40.7,
+   "caja": [
+    0.163,
+    0.224,
+    0.82,
+    0.29
+   ],
+   "h": 0.0209,
+   "contraste": 158.0
+  },
+  {
+   "texto": "DebdeRaad·12h",
+   "t": 40.7,
+   "caja": [
+    0.167,
+    0.322,
+    0.368,
+    0.337
+   ],
+   "h": 0.0146,
+   "contraste": 195.5
+  },
+  {
+   "texto": "Videoeditingusedtotakemehours,andnowl've producedasamplevideowithin anhourusingyour GitHubskill.",
+   "t": 40.7,
+   "caja": [
+    0.165,
+    0.343,
+    0.806,
+    0.406
+   ],
+   "h": 0.0198,
+   "contraste": 157.0
+  },
+  {
+   "texto": "RELEASE DATE",
+   "t": 41.25,
+   "caja": [
+    0.181,
+    0.256,
+    0.324,
+    0.269
+   ],
+   "h": 0.0125,
+   "contraste": 71.0
+  },
+  {
+   "texto": "MINI COURSE",
+   "t": 41.38,
+   "caja": [
+    0.181,
+    0.135,
+    0.344,
+    0.15
+   ],
+   "h": 0.0146,
+   "contraste": 125.9
+  },
+  {
+   "texto": "JUSTYN.AI",
+   "t": 41.38,
+   "caja": [
+    0.681,
+    0.135,
+    0.817,
+    0.151
+   ],
+   "h": 0.0156,
+   "contraste": 110.6
+  },
+  {
+   "texto": "RELEASE DATE",
+   "t": 41.38,
+   "caja": [
+    0.181,
+    0.257,
+    0.324,
+    0.27
+   ],
+   "h": 0.0125,
+   "contraste": 69.0
+  },
+  {
+   "texto": "MINI COURSE",
+   "t": 41.72,
+   "caja": [
+    0.181,
+    0.138,
+    0.344,
+    0.152
+   ],
+   "h": 0.0146,
+   "contraste": 123.9
+  },
+  {
+   "texto": "JUSTYN.AI",
+   "t": 41.72,
+   "caja": [
+    0.683,
+    0.138,
+    0.819,
+    0.152
+   ],
+   "h": 0.0146,
+   "contraste": 116.0
+  },
+  {
+   "texto": "RELEASE DATE",
+   "t": 41.72,
+   "caja": [
+    0.181,
+    0.254,
+    0.322,
+    0.267
+   ],
+   "h": 0.0125,
+   "contraste": 73.0
+  },
+  {
+   "texto": "MINI COURSE",
+   "t": 42.23,
+   "caja": [
+    0.654,
+    0.135,
+    0.817,
+    0.148
+   ],
+   "h": 0.0125,
+   "contraste": 131.0
+  },
+  {
+   "texto": "WAITLIST",
+   "t": 42.23,
+   "caja": [
+    0.181,
+    0.135,
+    0.3,
+    0.149
+   ],
+   "h": 0.0136,
+   "contraste": 120.9
+  },
+  {
+   "texto": "No.1 No.2 No.3",
+   "t": 42.23,
+   "caja": [
+    0.176,
+    0.168,
+    0.25,
+    0.251
+   ],
+   "h": 0.0229,
+   "contraste": 83.0
+  },
+  {
+   "texto": "MINI COURSE",
+   "t": 43.07,
+   "caja": [
+    0.654,
+    0.135,
+    0.817,
+    0.148
+   ],
+   "h": 0.0125,
+   "contraste": 131.5
+  },
+  {
+   "texto": "WAITLIST",
+   "t": 43.07,
+   "caja": [
+    0.181,
+    0.135,
+    0.3,
+    0.149
+   ],
+   "h": 0.0136,
+   "contraste": 120.9
+  },
+  {
+   "texto": "No.1 No.2 No.3",
+   "t": 43.07,
+   "caja": [
+    0.178,
+    0.168,
+    0.25,
+    0.251
+   ],
+   "h": 0.0229,
+   "contraste": 83.0
+  },
+  {
+   "texto": "MINI COURSE",
+   "t": 43.4,
+   "caja": [
+    0.654,
+    0.135,
+    0.817,
+    0.148
+   ],
+   "h": 0.0125,
+   "contraste": 131.5
+  },
+  {
+   "texto": "WAITLIST",
+   "t": 43.4,
+   "caja": [
+    0.181,
+    0.135,
+    0.3,
+    0.149
+   ],
+   "h": 0.0136,
+   "contraste": 120.9
+  },
+  {
+   "texto": "No.1 No.2 No.3",
+   "t": 43.4,
+   "caja": [
+    0.178,
+    0.168,
+    0.25,
+    0.251
+   ],
+   "h": 0.0229,
+   "contraste": 83.0
+  },
+  {
+   "texto": "EDIT",
+   "t": 44.07,
+   "caja": [
+    0.239,
+    0.117,
+    0.744,
+    0.231
+   ],
+   "h": 0.1146,
+   "contraste": 128.0
+  },
+  {
+   "texto": "Post",
+   "t": 44.07,
+   "caja": [
+    0.789,
+    0.636,
+    0.857,
+    0.656
+   ],
+   "h": 0.0197,
+   "contraste": 64.8
+  },
+  {
+   "texto": "Add a comment...",
+   "t": 44.07,
+   "caja": [
+    0.159,
+    0.635,
+    0.417,
+    0.658
+   ],
+   "h": 0.0229,
+   "contraste": 77.0
+  },
+  {
+   "texto": "A comprehensive design systemforJustyn AI.",
+   "t": 46.11,
+   "caja": [
+    0.148,
+    0.131,
+    0.746,
+    0.154
+   ],
+   "h": 0.0229,
+   "contraste": 143.0
+  },
+  {
+   "texto": "Ic: every token, component, ane",
+   "t": 46.11,
+   "caja": [
+    0.489,
+    0.185,
+    0.635,
+    0.193
+   ],
+   "h": 0.0073,
+   "contraste": 67.0
+  },
+  {
+   "texto": "e xep pue sus vaog e wagrd ynole",
+   "t": 46.11,
+   "caja": [
+    0.152,
+    0.192,
+    0.337,
+    0.202
+   ],
+   "h": 0.0104,
+   "contraste": 64.0
+  },
+  {
+   "texto": "producL Hover:",
+   "t": 46.11,
+   "caja": [
+    0.456,
+    0.201,
+    0.531,
+    0.209
+   ],
+   "h": 0.0084,
+   "contraste": 70.3
+  },
+  {
+   "texto": "tz.ldes",
+   "t": 46.11,
+   "caja": [
+    0.15,
+    0.211,
+    0.183,
+    0.219
+   ],
+   "h": 0.0073,
+   "contraste": 72.5
+  },
+  {
+   "texto": "bairl1ne",
+   "t": 46.11,
+   "caja": [
+    0.696,
+    0.253,
+    0.743,
+    0.26
+   ],
+   "h": 0.0073,
+   "contraste": 44.6
+  },
+  {
+   "texto": "Garamond & Inter",
+   "t": 46.11,
+   "caja": [
+    0.163,
+    0.251,
+    0.304,
+    0.265
+   ],
+   "h": 0.0136,
+   "contraste": 111.3
+  },
+  {
+   "texto": "A comprehensive designsystemforJustynAI.",
+   "t": 46.57,
+   "caja": [
+    0.159,
+    0.132,
+    0.741,
+    0.155
+   ],
+   "h": 0.0229,
+   "contraste": 139.0
+  },
+  {
+   "texto": "jwnsa/ naslrflux z delhd",
+   "t": 46.57,
+   "caja": [
+    0.243,
+    0.168,
+    0.365,
+    0.177
+   ],
+   "h": 0.0094,
+   "contraste": 58.0
+  },
+  {
+   "texto": "cth CSr,Twi, Nsigi th",
+   "t": 46.57,
+   "caja": [
+    0.161,
+    0.198,
+    0.635,
+    0.21
+   ],
+   "h": 0.0125,
+   "contraste": 61.0
+  },
+  {
+   "texto": "opy iL",
+   "t": 46.57,
+   "caja": [
+    0.165,
+    0.209,
+    0.196,
+    0.218
+   ],
+   "h": 0.0083,
+   "contraste": 63.5
+  },
+  {
+   "texto": "TYFE",
+   "t": 46.57,
+   "caja": [
+    0.176,
+    0.236,
+    0.204,
+    0.246
+   ],
+   "h": 0.0093,
+   "contraste": 47.4
+  },
+  {
+   "texto": "SHAPE",
+   "t": 46.57,
+   "caja": [
+    0.635,
+    0.237,
+    0.667,
+    0.246
+   ],
+   "h": 0.0083,
+   "contraste": 55.5
+  },
+  {
+   "texto": "u - Nn/N -",
+   "t": 46.57,
+   "caja": [
+    0.68,
+    0.249,
+    0.768,
+    0.258
+   ],
+   "h": 0.0093,
+   "contraste": 33.0
+  },
+  {
+   "texto": "Garamond & Inter",
+   "t": 46.57,
+   "caja": [
+    0.174,
+    0.248,
+    0.311,
+    0.263
+   ],
+   "h": 0.0146,
+   "contraste": 107.0
+  },
+  {
+   "texto": "A comprehensive design system for Justyn AI.",
+   "t": 46.85,
+   "caja": [
+    0.157,
+    0.132,
+    0.743,
+    0.157
+   ],
+   "h": 0.025,
+   "contraste": 130.7
+  },
+  {
+   "texto": "his is the cenplete, implen",
+   "t": 46.85,
+   "caja": [
+    0.165,
+    0.183,
+    0.289,
+    0.192
+   ],
+   "h": 0.0084,
+   "contraste": 66.0
+  },
+  {
+   "texto": "opy iL",
+   "t": 46.85,
+   "caja": [
+    0.165,
+    0.209,
+    0.196,
+    0.218
+   ],
+   "h": 0.0083,
+   "contraste": 63.5
+  },
+  {
+   "texto": "HAPE",
+   "t": 46.85,
+   "caja": [
+    0.637,
+    0.237,
+    0.667,
+    0.246
+   ],
+   "h": 0.0083,
+   "contraste": 54.3
+  },
+  {
+   "texto": "t - hatrLine - fuat",
+   "t": 46.85,
+   "caja": [
+    0.663,
+    0.249,
+    0.768,
+    0.258
+   ],
+   "h": 0.0093,
+   "contraste": 36.0
+  },
+  {
+   "texto": "Garamond & Inter",
+   "t": 46.85,
+   "caja": [
+    0.172,
+    0.246,
+    0.311,
+    0.264
+   ],
+   "h": 0.0177,
+   "contraste": 95.0
+  },
+  {
+   "texto": "SHOT BY SHOT",
+   "t": 48.97,
+   "caja": [
+    0.335,
+    0.12,
+    0.661,
+    0.141
+   ],
+   "h": 0.0208,
+   "contraste": 131.0
+  },
+  {
+   "texto": "\"inhunge.",
+   "t": 49.83,
+   "caja": [
+    0.73,
+    0.406,
+    0.798,
+    0.422
+   ],
+   "h": 0.0157,
+   "contraste": 73.0
+  },
+  {
+   "texto": "On*lnge:IRUGE stamp in Jeerly kor betind yarhad, he NEVER.",
+   "t": 49.83,
+   "caja": [
+    0.73,
+    0.426,
+    0.944,
+    0.466
+   ],
+   "h": 0.0245,
+   "contraste": 52.0
+  },
+  {
+   "texto": "0:10.2-0:12.4 “and tbe wbole sene cbanges antomatically",
+   "t": 51.13,
+   "caja": [
+    0.33,
+    0.479,
+    0.663,
+    0.512
+   ],
+   "h": 0.0145,
+   "contraste": 84.0
+  },
+  {
+   "texto": "Justynonp05 make sure this clip is full height ol",
+   "t": 51.13,
+   "caja": [
+    0.222,
+    0.532,
+    0.641,
+    0.583
+   ],
+   "h": 0.0208,
+   "contraste": 151.0
+  },
+  {
+   "texto": "RENDERING VIDEO",
+   "t": 52.4,
+   "caja": [
+    0.13,
+    0.129,
+    0.322,
+    0.143
+   ],
+   "h": 0.0135,
+   "contraste": 113.9
+  },
+  {
+   "texto": "HUGE",
+   "t": 52.4,
+   "caja": [
+    0.698,
+    0.172,
+    0.768,
+    0.192
+   ],
+   "h": 0.0198,
+   "contraste": 62.0
+  },
+  {
+   "texto": "BETTER RESULT.",
+   "t": 56.07,
+   "caja": [
+    0.163,
+    0.113,
+    0.841,
+    0.329
+   ],
+   "h": 0.1109,
+   "contraste": 216.0
+  }
+ ],
+ "_descartados": [
+  {
+   "t0": 4.57,
+   "t1": 5.7,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "solo_salida"
+  },
+  {
+   "t0": 4.57,
+   "t1": 5.2,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "solo_salida"
+  },
+  {
+   "t0": 4.57,
+   "t1": 5.7,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "solo_salida"
+  },
+  {
+   "t0": 4.63,
+   "t1": 5.57,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "solo_salida"
+  },
+  {
+   "t0": 13.23,
+   "t1": 15.6,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_movil"
+  },
+  {
+   "t0": 22.33,
+   "t1": 23.73,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 24.4,
+   "t1": 24.93,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_movil"
+  },
+  {
+   "t0": 27.3,
+   "t1": 27.83,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "solo_entrada_movil"
+  },
+  {
+   "t0": 29.47,
+   "t1": 30.87,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "solo_salida"
+  },
+  {
+   "t0": 36.57,
+   "t1": 38.03,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "solo_entrada"
+  },
+  {
+   "t0": 36.83,
+   "t1": 38.03,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "solo_entrada"
+  },
+  {
+   "t0": 38.27,
+   "t1": 38.8,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "solo_salida"
+  },
+  {
+   "t0": 41.1,
+   "t1": 41.77,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "solo_salida"
+  },
+  {
+   "t0": 41.1,
+   "t1": 43.73,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "solo_salida_movil"
+  },
+  {
+   "t0": 45.3,
+   "t1": 47.0,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_movil"
+  },
+  {
+   "t0": 45.63,
+   "t1": 47.67,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_movil"
+  },
+  {
+   "t0": 47.07,
+   "t1": 47.7,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "solo_entrada"
+  }
+ ],
+ "_lineas_ocr_dirigido": [
+  {
+   "t": 1.93,
+   "txt": "CLAUDEEDITED",
+   "sc": 0.997,
+   "x0": 0.0574,
+   "y0": 0.1281,
+   "x1": 0.9426,
+   "y1": 0.2021,
+   "con": 143.0
+  },
+  {
+   "t": 1.93,
+   "txt": "SETHOND",
+   "sc": 0.953,
+   "x0": 0.063,
+   "y0": 0.251,
+   "x1": 0.2685,
+   "y1": 0.3031,
+   "con": 196.0
+  },
+  {
+   "t": 1.93,
+   "txt": "1M+views",
+   "sc": 0.98,
+   "x0": 0.0778,
+   "y0": 0.4125,
+   "x1": 0.1907,
+   "y1": 0.4281,
+   "con": 152.6
+  },
+  {
+   "t": 1.93,
+   "txt": "this video,",
+   "sc": 0.999,
+   "x0": 0.3926,
+   "y0": 0.6885,
+   "x1": 0.6074,
+   "y1": 0.7271,
+   "con": 143.0
+  },
+  {
+   "t": 4.8,
+   "txt": "And there's three main",
+   "sc": 0.976,
+   "x0": 0.2722,
+   "y0": 0.6917,
+   "x1": 0.7296,
+   "y1": 0.7229,
+   "con": 77.1
+  },
+  {
+   "t": 4.82,
+   "txt": "And there's three main",
+   "sc": 0.975,
+   "x0": 0.2722,
+   "y0": 0.6917,
+   "x1": 0.7296,
+   "y1": 0.7229,
+   "con": 77.1
+  },
+  {
+   "t": 5.05,
+   "txt": "And there's three main",
+   "sc": 0.973,
+   "x0": 0.2704,
+   "y0": 0.6917,
+   "x1": 0.7315,
+   "y1": 0.724,
+   "con": 88.0
+  },
+  {
+   "t": 5.73,
+   "txt": "reasons why my videos",
+   "sc": 0.952,
+   "x0": 0.2667,
+   "y0": 0.6948,
+   "x1": 0.7315,
+   "y1": 0.7229,
+   "con": 81.0
+  },
+  {
+   "t": 6.63,
+   "txt": "are so damn good.",
+   "sc": 0.999,
+   "x0": 0.3093,
+   "y0": 0.6917,
+   "x1": 0.6889,
+   "y1": 0.7271,
+   "con": 70.0
+  },
+  {
+   "t": 13.33,
+   "txt": "ZERO",
+   "sc": 0.996,
+   "x0": 0.037,
+   "y0": 0.1365,
+   "x1": 0.95,
+   "y1": 0.3812,
+   "con": 245.0
+  },
+  {
+   "t": 13.33,
+   "txt": "experience.",
+   "sc": 0.998,
+   "x0": 0.3852,
+   "y0": 0.6958,
+   "x1": 0.6148,
+   "y1": 0.726,
+   "con": 161.0
+  },
+  {
+   "t": 13.33,
+   "txt": "Haomlesn",
+   "sc": 0.544,
+   "x0": 0.8333,
+   "y0": 0.7208,
+   "x1": 0.9074,
+   "y1": 0.7312,
+   "con": 99.0
+  },
+  {
+   "t": 14.4,
+   "txt": "MON",
+   "sc": 0.978,
+   "x0": 0.2426,
+   "y0": 0.1521,
+   "x1": 0.2944,
+   "y1": 0.1667,
+   "con": 149.0
+  },
+  {
+   "t": 14.4,
+   "txt": "TUE",
+   "sc": 0.991,
+   "x0": 0.3704,
+   "y0": 0.1521,
+   "x1": 0.4204,
+   "y1": 0.1667,
+   "con": 142.8
+  },
+  {
+   "t": 14.4,
+   "txt": "WED",
+   "sc": 0.993,
+   "x0": 0.4963,
+   "y0": 0.1521,
+   "x1": 0.5481,
+   "y1": 0.1667,
+   "con": 147.7
+  },
+  {
+   "t": 14.4,
+   "txt": "THU",
+   "sc": 0.994,
+   "x0": 0.6241,
+   "y0": 0.1521,
+   "x1": 0.6741,
+   "y1": 0.1667,
+   "con": 139.0
+  },
+  {
+   "t": 14.4,
+   "txt": "FRI",
+   "sc": 0.989,
+   "x0": 0.7481,
+   "y0": 0.1521,
+   "x1": 0.7981,
+   "y1": 0.1667,
+   "con": 145.6
+  },
+  {
+   "t": 14.4,
+   "txt": "1.0",
+   "sc": 0.874,
+   "x0": 0.1722,
+   "y0": 0.1917,
+   "x1": 0.1944,
+   "y1": 0.201,
+   "con": 71.3
+  },
+  {
+   "t": 14.4,
+   "txt": "11",
+   "sc": 0.986,
+   "x0": 0.1741,
+   "y0": 0.2135,
+   "x1": 0.1944,
+   "y1": 0.2219,
+   "con": 79.3
+  },
+  {
+   "t": 14.4,
+   "txt": "people figure out how",
+   "sc": 0.99,
+   "x0": 0.2759,
+   "y0": 0.6885,
+   "x1": 0.7241,
+   "y1": 0.7292,
+   "con": 71.0
+  },
+  {
+   "t": 14.4,
+   "txt": "Hamiesm",
+   "sc": 0.565,
+   "x0": 0.8333,
+   "y0": 0.7198,
+   "x1": 0.9111,
+   "y1": 0.7312,
+   "con": 105.0
+  },
+  {
+   "t": 15.5,
+   "txt": "MON",
+   "sc": 0.981,
+   "x0": 0.2426,
+   "y0": 0.1521,
+   "x1": 0.2944,
+   "y1": 0.1667,
+   "con": 150.9
+  },
+  {
+   "t": 15.5,
+   "txt": "TUE",
+   "sc": 0.993,
+   "x0": 0.3704,
+   "y0": 0.1521,
+   "x1": 0.4204,
+   "y1": 0.1667,
+   "con": 144.3
+  },
+  {
+   "t": 15.5,
+   "txt": "WED",
+   "sc": 0.993,
+   "x0": 0.4963,
+   "y0": 0.1521,
+   "x1": 0.5481,
+   "y1": 0.1667,
+   "con": 147.9
+  },
+  {
+   "t": 15.5,
+   "txt": "THU",
+   "sc": 0.993,
+   "x0": 0.6241,
+   "y0": 0.1521,
+   "x1": 0.6741,
+   "y1": 0.1667,
+   "con": 144.0
+  },
+  {
+   "t": 15.5,
+   "txt": "FRI",
+   "sc": 0.991,
+   "x0": 0.7481,
+   "y0": 0.1521,
+   "x1": 0.8,
+   "y1": 0.1667,
+   "con": 149.9
+  },
+  {
+   "t": 15.5,
+   "txt": "10",
+   "sc": 0.991,
+   "x0": 0.1704,
+   "y0": 0.1896,
+   "x1": 0.1963,
+   "y1": 0.2021,
+   "con": 64.6
+  },
+  {
+   "t": 15.5,
+   "txt": "11",
+   "sc": 0.984,
+   "x0": 0.1759,
+   "y0": 0.2125,
+   "x1": 0.1926,
+   "y1": 0.2219,
+   "con": 80.0
+  },
+  {
+   "t": 15.5,
+   "txt": "they can use AI",
+   "sc": 0.969,
+   "x0": 0.3463,
+   "y0": 0.6906,
+   "x1": 0.6556,
+   "y1": 0.7281,
+   "con": 121.0
+  },
+  {
+   "t": 16.35,
+   "txt": "MON",
+   "sc": 0.981,
+   "x0": 0.2426,
+   "y0": 0.1521,
+   "x1": 0.2944,
+   "y1": 0.1667,
+   "con": 150.9
+  },
+  {
+   "t": 16.35,
+   "txt": "TUE",
+   "sc": 0.993,
+   "x0": 0.3704,
+   "y0": 0.1521,
+   "x1": 0.4222,
+   "y1": 0.1667,
+   "con": 143.9
+  },
+  {
+   "t": 16.35,
+   "txt": "WED",
+   "sc": 0.993,
+   "x0": 0.4963,
+   "y0": 0.1521,
+   "x1": 0.5481,
+   "y1": 0.1667,
+   "con": 147.9
+  },
+  {
+   "t": 16.35,
+   "txt": "THU",
+   "sc": 0.993,
+   "x0": 0.6241,
+   "y0": 0.1521,
+   "x1": 0.6741,
+   "y1": 0.1667,
+   "con": 144.0
+  },
+  {
+   "t": 16.35,
+   "txt": "FRI",
+   "sc": 0.99,
+   "x0": 0.7481,
+   "y0": 0.1521,
+   "x1": 0.7981,
+   "y1": 0.1667,
+   "con": 152.0
+  },
+  {
+   "t": 16.35,
+   "txt": "10",
+   "sc": 0.937,
+   "x0": 0.1722,
+   "y0": 0.1917,
+   "x1": 0.1944,
+   "y1": 0.201,
+   "con": 72.3
+  },
+  {
+   "t": 16.35,
+   "txt": "free",
+   "sc": 0.91,
+   "x0": 0.3759,
+   "y0": 0.1958,
+   "x1": 0.6852,
+   "y1": 0.3135,
+   "con": 66.0
+  },
+  {
+   "t": 16.35,
+   "txt": "11",
+   "sc": 0.984,
+   "x0": 0.1741,
+   "y0": 0.2135,
+   "x1": 0.1944,
+   "y1": 0.2219,
+   "con": 81.0
+  },
+  {
+   "t": 16.35,
+   "txt": "12",
+   "sc": 0.979,
+   "x0": 0.1759,
+   "y0": 0.2365,
+   "x1": 0.1907,
+   "y1": 0.2427,
+   "con": 80.9
+  },
+  {
+   "t": 16.35,
+   "txt": "to free up their",
+   "sc": 0.973,
+   "x0": 0.3481,
+   "y0": 0.6917,
+   "x1": 0.6519,
+   "y1": 0.726,
+   "con": 152.0
+  },
+  {
+   "t": 17.04,
+   "txt": "Number one is picking",
+   "sc": 0.998,
+   "x0": 0.2704,
+   "y0": 0.6896,
+   "x1": 0.7315,
+   "y1": 0.726,
+   "con": 87.0
+  },
+  {
+   "t": 17.04,
+   "txt": "LLVCEI",
+   "sc": 0.616,
+   "x0": 0.0352,
+   "y0": 0.8688,
+   "x1": 0.1741,
+   "y1": 0.901,
+   "con": 52.6
+  },
+  {
+   "t": 17.18,
+   "txt": "Number one is picking",
+   "sc": 0.996,
+   "x0": 0.2722,
+   "y0": 0.6917,
+   "x1": 0.7296,
+   "y1": 0.725,
+   "con": 119.0
+  },
+  {
+   "t": 17.18,
+   "txt": "ILVCE",
+   "sc": 0.722,
+   "x0": 0.037,
+   "y0": 0.8698,
+   "x1": 0.1778,
+   "y1": 0.9,
+   "con": 52.0
+  },
+  {
+   "t": 17.35,
+   "txt": "PICK",
+   "sc": 0.985,
+   "x0": 0.2278,
+   "y0": 0.1177,
+   "x1": 0.3481,
+   "y1": 0.1437,
+   "con": 149.0
+  },
+  {
+   "t": 17.35,
+   "txt": "Number one is picking",
+   "sc": 0.973,
+   "x0": 0.2685,
+   "y0": 0.6885,
+   "x1": 0.7315,
+   "y1": 0.7281,
+   "con": 143.0
+  },
+  {
+   "t": 17.35,
+   "txt": "ILVCE",
+   "sc": 0.776,
+   "x0": 0.0407,
+   "y0": 0.8698,
+   "x1": 0.1778,
+   "y1": 0.9,
+   "con": 51.0
+  },
+  {
+   "t": 18.8,
+   "txt": "Model",
+   "sc": 0.993,
+   "x0": 0.1963,
+   "y0": 0.1375,
+   "x1": 0.2926,
+   "y1": 0.1573,
+   "con": 133.0
+  },
+  {
+   "t": 18.8,
+   "txt": "Chooseamodel",
+   "sc": 0.996,
+   "x0": 0.2278,
+   "y0": 0.1812,
+   "x1": 0.4926,
+   "y1": 0.2021,
+   "con": 92.0
+  },
+  {
+   "t": 18.8,
+   "txt": "CLAUDE",
+   "sc": 0.992,
+   "x0": 0.1926,
+   "y0": 0.2656,
+   "x1": 0.3037,
+   "y1": 0.2833,
+   "con": 89.0
+  },
+  {
+   "t": 18.8,
+   "txt": "Opus5.5",
+   "sc": 0.997,
+   "x0": 0.1944,
+   "y0": 0.2969,
+   "x1": 0.3519,
+   "y1": 0.326,
+   "con": 176.0
+  },
+  {
+   "t": 18.8,
+   "txt": "Sonnet5.5",
+   "sc": 0.997,
+   "x0": 0.1963,
+   "y0": 0.3448,
+   "x1": 0.3796,
+   "y1": 0.3677,
+   "con": 134.0
+  },
+  {
+   "t": 18.8,
+   "txt": "Haiku 5.5",
+   "sc": 0.948,
+   "x0": 0.1926,
+   "y0": 0.3896,
+   "x1": 0.3556,
+   "y1": 0.4125,
+   "con": 46.0
+  },
+  {
+   "t": 18.8,
+   "txt": "Claude Opus 5.5 and",
+   "sc": 0.96,
+   "x0": 0.2944,
+   "y0": 0.6917,
+   "x1": 0.7074,
+   "y1": 0.725,
+   "con": 81.0
+  },
+  {
+   "t": 20.9,
+   "txt": "HIGH",
+   "sc": 0.993,
+   "x0": 0.4611,
+   "y0": 0.1333,
+   "x1": 0.537,
+   "y1": 0.15,
+   "con": 90.0
+  },
+  {
+   "t": 20.9,
+   "txt": "MEDIUM",
+   "sc": 0.989,
+   "x0": 0.2093,
+   "y0": 0.2021,
+   "x1": 0.3185,
+   "y1": 0.2177,
+   "con": 144.6
+  },
+  {
+   "t": 20.9,
+   "txt": "XHIGH",
+   "sc": 0.993,
+   "x0": 0.6815,
+   "y0": 0.2021,
+   "x1": 0.7722,
+   "y1": 0.2177,
+   "con": 91.0
+  },
+  {
+   "t": 20.9,
+   "txt": "LOW",
+   "sc": 0.963,
+   "x0": 0.3037,
+   "y0": 0.3229,
+   "x1": 0.3611,
+   "y1": 0.3396,
+   "con": 90.0
+  },
+  {
+   "t": 20.9,
+   "txt": "MAX",
+   "sc": 0.989,
+   "x0": 0.6352,
+   "y0": 0.3229,
+   "x1": 0.6944,
+   "y1": 0.3396,
+   "con": 82.9
+  },
+  {
+   "t": 20.9,
+   "txt": "EFFORT",
+   "sc": 0.994,
+   "x0": 0.4204,
+   "y0": 0.3552,
+   "x1": 0.5722,
+   "y1": 0.3729,
+   "con": 157.0
+  },
+  {
+   "t": 20.9,
+   "txt": "turn the effort level",
+   "sc": 0.99,
+   "x0": 0.3037,
+   "y0": 0.6917,
+   "x1": 0.6944,
+   "y1": 0.7229,
+   "con": 159.0
+  },
+  {
+   "t": 20.9,
+   "txt": "LVCE",
+   "sc": 0.765,
+   "x0": 0.0389,
+   "y0": 0.8719,
+   "x1": 0.1537,
+   "y1": 0.9,
+   "con": 55.0
+  },
+  {
+   "t": 21.34,
+   "txt": "HIGH",
+   "sc": 0.994,
+   "x0": 0.4611,
+   "y0": 0.1333,
+   "x1": 0.537,
+   "y1": 0.15,
+   "con": 91.0
+  },
+  {
+   "t": 21.34,
+   "txt": "MEDIUM",
+   "sc": 0.986,
+   "x0": 0.2093,
+   "y0": 0.2021,
+   "x1": 0.3185,
+   "y1": 0.2177,
+   "con": 95.0
+  },
+  {
+   "t": 21.34,
+   "txt": "XHIGH",
+   "sc": 0.993,
+   "x0": 0.6796,
+   "y0": 0.2021,
+   "x1": 0.7722,
+   "y1": 0.2177,
+   "con": 145.1
+  },
+  {
+   "t": 21.34,
+   "txt": "LOW",
+   "sc": 0.968,
+   "x0": 0.3037,
+   "y0": 0.3229,
+   "x1": 0.3611,
+   "y1": 0.3396,
+   "con": 91.0
+  },
+  {
+   "t": 21.34,
+   "txt": "MAX",
+   "sc": 0.989,
+   "x0": 0.6352,
+   "y0": 0.3229,
+   "x1": 0.6926,
+   "y1": 0.3396,
+   "con": 83.1
+  },
+  {
+   "t": 21.34,
+   "txt": "EFFORT",
+   "sc": 0.994,
+   "x0": 0.4204,
+   "y0": 0.3552,
+   "x1": 0.5722,
+   "y1": 0.3729,
+   "con": 157.0
+  },
+  {
+   "t": 21.34,
+   "txt": "up to max.",
+   "sc": 0.999,
+   "x0": 0.387,
+   "y0": 0.6917,
+   "x1": 0.6093,
+   "y1": 0.7292,
+   "con": 79.0
+  },
+  {
+   "t": 21.34,
+   "txt": "Xa",
+   "sc": 0.52,
+   "x0": 0.1037,
+   "y0": 0.849,
+   "x1": 0.1519,
+   "y1": 0.8667,
+   "con": 73.0
+  },
+  {
+   "t": 21.34,
+   "txt": "LVCE",
+   "sc": 0.673,
+   "x0": 0.0389,
+   "y0": 0.8719,
+   "x1": 0.163,
+   "y1": 0.9,
+   "con": 55.0
+  },
+  {
+   "t": 23.02,
+   "txt": "YOUR STYLE",
+   "sc": 0.959,
+   "x0": 0.5019,
+   "y0": 0.0979,
+   "x1": 0.7944,
+   "y1": 0.1333,
+   "con": 137.0
+  },
+  {
+   "t": 23.02,
+   "txt": "GIVECLAUDE",
+   "sc": 0.992,
+   "x0": 0.2037,
+   "y0": 0.1177,
+   "x1": 0.5056,
+   "y1": 0.1417,
+   "con": 186.0
+  },
+  {
+   "t": 23.02,
+   "txt": "Claude your brand style",
+   "sc": 0.985,
+   "x0": 0.2611,
+   "y0": 0.6906,
+   "x1": 0.7426,
+   "y1": 0.726,
+   "con": 77.0
+  },
+  {
+   "t": 24.05,
+   "txt": "TYPEFACE",
+   "sc": 0.995,
+   "x0": 0.4593,
+   "y0": 0.2635,
+   "x1": 0.5426,
+   "y1": 0.274,
+   "con": 71.1
+  },
+  {
+   "t": 24.05,
+   "txt": "EB Garamond",
+   "sc": 0.989,
+   "x0": 0.4389,
+   "y0": 0.2771,
+   "x1": 0.563,
+   "y1": 0.2948,
+   "con": 100.2
+  },
+  {
+   "t": 24.05,
+   "txt": "HOUSE OREEN",
+   "sc": 0.925,
+   "x0": 0.5593,
+   "y0": 0.2885,
+   "x1": 0.6833,
+   "y1": 0.3167,
+   "con": 48.2
+  },
+  {
+   "t": 24.05,
+   "txt": "GOLD",
+   "sc": 0.755,
+   "x0": 0.3426,
+   "y0": 0.2948,
+   "x1": 0.3963,
+   "y1": 0.3125,
+   "con": 43.2
+  },
+  {
+   "t": 24.05,
+   "txt": "#1F4032",
+   "sc": 0.982,
+   "x0": 0.5722,
+   "y0": 0.3073,
+   "x1": 0.6685,
+   "y1": 0.3344,
+   "con": 98.0
+  },
+  {
+   "t": 24.05,
+   "txt": "DEEP GREEN",
+   "sc": 0.957,
+   "x0": 0.6963,
+   "y0": 0.3063,
+   "x1": 0.8019,
+   "y1": 0.3448,
+   "con": 100.0
+  },
+  {
+   "t": 24.05,
+   "txt": "AONn08n8",
+   "sc": 0.596,
+   "x0": 0.2037,
+   "y0": 0.3083,
+   "x1": 0.2926,
+   "y1": 0.3427,
+   "con": 84.0
+  },
+  {
+   "t": 24.05,
+   "txt": "#B08A3E",
+   "sc": 0.979,
+   "x0": 0.3296,
+   "y0": 0.3073,
+   "x1": 0.4259,
+   "y1": 0.3344,
+   "con": 108.9
+  },
+  {
+   "t": 24.05,
+   "txt": "#143025",
+   "sc": 0.968,
+   "x0": 0.6852,
+   "y0": 0.3219,
+   "x1": 0.7889,
+   "y1": 0.3604,
+   "con": 75.0
+  },
+  {
+   "t": 24.05,
+   "txt": "#6B2827",
+   "sc": 0.938,
+   "x0": 0.213,
+   "y0": 0.3229,
+   "x1": 0.313,
+   "y1": 0.3604,
+   "con": 80.0
+  },
+  {
+   "t": 24.05,
+   "txt": "Aa",
+   "sc": 0.999,
+   "x0": 0.4444,
+   "y0": 0.3354,
+   "x1": 0.5611,
+   "y1": 0.3865,
+   "con": 207.0
+  },
+  {
+   "t": 24.05,
+   "txt": "#F3ECE0",
+   "sc": 0.927,
+   "x0": 0.7926,
+   "y0": 0.351,
+   "x1": 0.8944,
+   "y1": 0.401,
+   "con": 64.1
+  },
+  {
+   "t": 24.05,
+   "txt": "CREAM",
+   "sc": 0.996,
+   "x0": 0.8278,
+   "y0": 0.3448,
+   "x1": 0.8944,
+   "y1": 0.3771,
+   "con": 75.4
+  },
+  {
+   "t": 24.05,
+   "txt": "#1A2548",
+   "sc": 0.985,
+   "x0": 0.1056,
+   "y0": 0.35,
+   "x1": 0.2093,
+   "y1": 0.401,
+   "con": 100.0
+  },
+  {
+   "t": 24.05,
+   "txt": "Regular",
+   "sc": 0.999,
+   "x0": 0.4648,
+   "y0": 0.4083,
+   "x1": 0.537,
+   "y1": 0.425,
+   "con": 78.0
+  },
+  {
+   "t": 24.05,
+   "txt": "Italic",
+   "sc": 0.98,
+   "x0": 0.4741,
+   "y0": 0.425,
+   "x1": 0.5278,
+   "y1": 0.4417,
+   "con": 67.7
+  },
+  {
+   "t": 24.05,
+   "txt": "guide or a few",
+   "sc": 0.97,
+   "x0": 0.3519,
+   "y0": 0.6875,
+   "x1": 0.6481,
+   "y1": 0.7281,
+   "con": 77.0
+  },
+  {
+   "t": 24.07,
+   "txt": "TYPEFACE",
+   "sc": 0.995,
+   "x0": 0.4593,
+   "y0": 0.2635,
+   "x1": 0.5426,
+   "y1": 0.274,
+   "con": 71.1
+  },
+  {
+   "t": 24.07,
+   "txt": "EB Garamond",
+   "sc": 0.989,
+   "x0": 0.4389,
+   "y0": 0.2771,
+   "x1": 0.563,
+   "y1": 0.2948,
+   "con": 100.2
+  },
+  {
+   "t": 24.07,
+   "txt": "HOUSE OREEN",
+   "sc": 0.925,
+   "x0": 0.5593,
+   "y0": 0.2885,
+   "x1": 0.6833,
+   "y1": 0.3167,
+   "con": 48.2
+  },
+  {
+   "t": 24.07,
+   "txt": "GOLD",
+   "sc": 0.755,
+   "x0": 0.3426,
+   "y0": 0.2948,
+   "x1": 0.3963,
+   "y1": 0.3125,
+   "con": 43.2
+  },
+  {
+   "t": 24.07,
+   "txt": "#1F4032",
+   "sc": 0.982,
+   "x0": 0.5722,
+   "y0": 0.3073,
+   "x1": 0.6685,
+   "y1": 0.3344,
+   "con": 98.0
+  },
+  {
+   "t": 24.07,
+   "txt": "DEEP GREEN",
+   "sc": 0.957,
+   "x0": 0.6963,
+   "y0": 0.3063,
+   "x1": 0.8019,
+   "y1": 0.3448,
+   "con": 100.0
+  },
+  {
+   "t": 24.07,
+   "txt": "AONn08n8",
+   "sc": 0.596,
+   "x0": 0.2037,
+   "y0": 0.3083,
+   "x1": 0.2926,
+   "y1": 0.3427,
+   "con": 84.0
+  },
+  {
+   "t": 24.07,
+   "txt": "#B08A3E",
+   "sc": 0.979,
+   "x0": 0.3296,
+   "y0": 0.3073,
+   "x1": 0.4259,
+   "y1": 0.3344,
+   "con": 108.9
+  },
+  {
+   "t": 24.07,
+   "txt": "#143025",
+   "sc": 0.968,
+   "x0": 0.6852,
+   "y0": 0.3219,
+   "x1": 0.7889,
+   "y1": 0.3604,
+   "con": 75.0
+  },
+  {
+   "t": 24.07,
+   "txt": "#6B2827",
+   "sc": 0.938,
+   "x0": 0.213,
+   "y0": 0.3229,
+   "x1": 0.313,
+   "y1": 0.3604,
+   "con": 80.0
+  },
+  {
+   "t": 24.07,
+   "txt": "Aa",
+   "sc": 0.999,
+   "x0": 0.4444,
+   "y0": 0.3354,
+   "x1": 0.5611,
+   "y1": 0.3865,
+   "con": 207.0
+  },
+  {
+   "t": 24.07,
+   "txt": "#F3ECE0",
+   "sc": 0.927,
+   "x0": 0.7926,
+   "y0": 0.351,
+   "x1": 0.8944,
+   "y1": 0.401,
+   "con": 64.1
+  },
+  {
+   "t": 24.07,
+   "txt": "CREAM",
+   "sc": 0.996,
+   "x0": 0.8278,
+   "y0": 0.3448,
+   "x1": 0.8944,
+   "y1": 0.3771,
+   "con": 75.4
+  },
+  {
+   "t": 24.07,
+   "txt": "#1A2548",
+   "sc": 0.985,
+   "x0": 0.1056,
+   "y0": 0.35,
+   "x1": 0.2093,
+   "y1": 0.401,
+   "con": 100.0
+  },
+  {
+   "t": 24.07,
+   "txt": "Regular",
+   "sc": 0.999,
+   "x0": 0.4648,
+   "y0": 0.4083,
+   "x1": 0.537,
+   "y1": 0.425,
+   "con": 78.0
+  },
+  {
+   "t": 24.07,
+   "txt": "Italic",
+   "sc": 0.98,
+   "x0": 0.4741,
+   "y0": 0.425,
+   "x1": 0.5278,
+   "y1": 0.4417,
+   "con": 67.7
+  },
+  {
+   "t": 24.07,
+   "txt": "guide or a few",
+   "sc": 0.97,
+   "x0": 0.3519,
+   "y0": 0.6875,
+   "x1": 0.6481,
+   "y1": 0.7281,
+   "con": 77.0
+  },
+  {
+   "t": 24.68,
+   "txt": "guide or a few",
+   "sc": 0.994,
+   "x0": 0.3537,
+   "y0": 0.6875,
+   "x1": 0.6481,
+   "y1": 0.7281,
+   "con": 138.0
+  },
+  {
+   "t": 27.56,
+   "txt": "what the visuals and",
+   "sc": 0.996,
+   "x0": 0.2907,
+   "y0": 0.6917,
+   "x1": 0.7093,
+   "y1": 0.724,
+   "con": 78.0
+  },
+  {
+   "t": 30.04,
+   "txt": "most badass mini course",
+   "sc": 0.975,
+   "x0": 0.2519,
+   "y0": 0.6937,
+   "x1": 0.7537,
+   "y1": 0.7229,
+   "con": 79.0
+  },
+  {
+   "t": 32.07,
+   "txt": "Mini course",
+   "sc": 0.975,
+   "x0": 0.1741,
+   "y0": 0.3552,
+   "x1": 0.4074,
+   "y1": 0.3917,
+   "con": 133.0
+  },
+  {
+   "t": 32.07,
+   "txt": "get results exactly like",
+   "sc": 0.945,
+   "x0": 0.2815,
+   "y0": 0.6906,
+   "x1": 0.7222,
+   "y1": 0.726,
+   "con": 134.9
+  },
+  {
+   "t": 33.0,
+   "txt": "Mini course",
+   "sc": 0.982,
+   "x0": 0.1593,
+   "y0": 0.3604,
+   "x1": 0.4037,
+   "y1": 0.3969,
+   "con": 134.0
+  },
+  {
+   "t": 33.0,
+   "txt": "this.",
+   "sc": 0.999,
+   "x0": 0.4481,
+   "y0": 0.6885,
+   "x1": 0.5519,
+   "y1": 0.726,
+   "con": 138.5
+  },
+  {
+   "t": 36.29,
+   "txt": "and it's going",
+   "sc": 0.995,
+   "x0": 0.1981,
+   "y0": 0.2833,
+   "x1": 0.8,
+   "y1": 0.3438,
+   "con": 191.0
+  },
+  {
+   "t": 36.29,
+   "txt": "to be so simple",
+   "sc": 0.993,
+   "x0": 0.1648,
+   "y0": 0.3563,
+   "x1": 0.8352,
+   "y1": 0.4115,
+   "con": 192.0
+  },
+  {
+   "t": 37.43,
+   "txt": "can follow",
+   "sc": 0.955,
+   "x0": 0.2722,
+   "y0": 0.2854,
+   "x1": 0.7407,
+   "y1": 0.3375,
+   "con": 192.0
+  },
+  {
+   "t": 37.43,
+   "txt": "along.",
+   "sc": 0.988,
+   "x0": 0.363,
+   "y0": 0.3552,
+   "x1": 0.6389,
+   "y1": 0.4167,
+   "con": 60.0
+  },
+  {
+   "t": 37.45,
+   "txt": "can follow",
+   "sc": 0.971,
+   "x0": 0.2741,
+   "y0": 0.2875,
+   "x1": 0.7352,
+   "y1": 0.3365,
+   "con": 192.0
+  },
+  {
+   "t": 37.45,
+   "txt": "along.",
+   "sc": 0.988,
+   "x0": 0.363,
+   "y0": 0.3552,
+   "x1": 0.6389,
+   "y1": 0.4167,
+   "con": 60.0
+  },
+  {
+   "t": 37.87,
+   "txt": "can follow",
+   "sc": 0.994,
+   "x0": 0.2722,
+   "y0": 0.2875,
+   "x1": 0.7296,
+   "y1": 0.3354,
+   "con": 192.0
+  },
+  {
+   "t": 37.87,
+   "txt": "along.",
+   "sc": 0.986,
+   "x0": 0.3611,
+   "y0": 0.3552,
+   "x1": 0.6315,
+   "y1": 0.4146,
+   "con": 193.0
+  },
+  {
+   "t": 37.88,
+   "txt": "can follow",
+   "sc": 0.994,
+   "x0": 0.2722,
+   "y0": 0.2875,
+   "x1": 0.7296,
+   "y1": 0.3354,
+   "con": 192.0
+  },
+  {
+   "t": 37.88,
+   "txt": "along.",
+   "sc": 0.986,
+   "x0": 0.3611,
+   "y0": 0.3552,
+   "x1": 0.6315,
+   "y1": 0.4146,
+   "con": 193.0
+  },
+  {
+   "t": 38.48,
+   "txt": "people test it out",
+   "sc": 0.962,
+   "x0": 0.3315,
+   "y0": 0.6875,
+   "x1": 0.6722,
+   "y1": 0.7292,
+   "con": 79.0
+  },
+  {
+   "t": 39.77,
+   "txt": "Luchi Debs-1d",
+   "sc": 0.908,
+   "x0": 0.1667,
+   "y0": 0.149,
+   "x1": 0.337,
+   "y1": 0.1646,
+   "con": 183.1
+  },
+  {
+   "t": 39.77,
+   "txt": "This is really wild, thank you so much.",
+   "sc": 0.943,
+   "x0": 0.1648,
+   "y0": 0.1698,
+   "x1": 0.6352,
+   "y1": 0.1917,
+   "con": 127.0
+  },
+  {
+   "t": 39.77,
+   "txt": "HectorRodriguez·22h",
+   "sc": 0.971,
+   "x0": 0.1648,
+   "y0": 0.2229,
+   "x1": 0.4296,
+   "y1": 0.2396,
+   "con": 185.0
+  },
+  {
+   "t": 39.77,
+   "txt": "FirstvideowithChatGPT",
+   "sc": 0.996,
+   "x0": 0.1667,
+   "y0": 0.2458,
+   "x1": 0.5019,
+   "y1": 0.2625,
+   "con": 215.0
+  },
+  {
+   "t": 39.77,
+   "txt": "Hello!Thankyou somuchJustynfor the skill this",
+   "sc": 0.958,
+   "x0": 0.163,
+   "y0": 0.2656,
+   "x1": 0.7796,
+   "y1": 0.2865,
+   "con": 134.0
+  },
+  {
+   "t": 39.77,
+   "txt": "wasa first test soIhope tobuild up from here!",
+   "sc": 0.908,
+   "x0": 0.163,
+   "y0": 0.2885,
+   "x1": 0.7463,
+   "y1": 0.3083,
+   "con": 138.0
+  },
+  {
+   "t": 39.77,
+   "txt": "FaithGraceLee·23h",
+   "sc": 0.97,
+   "x0": 0.1648,
+   "y0": 0.3396,
+   "x1": 0.4074,
+   "y1": 0.3573,
+   "con": 179.0
+  },
+  {
+   "t": 39.77,
+   "txt": "This is amazing!l Thank you soooo much for all your",
+   "sc": 0.931,
+   "x0": 0.1648,
+   "y0": 0.3625,
+   "x1": 0.8185,
+   "y1": 0.3833,
+   "con": 133.0
+  },
+  {
+   "t": 39.77,
+   "txt": "effort and thewalkthrough on aholidayweekend.",
+   "sc": 0.963,
+   "x0": 0.1667,
+   "y0": 0.3854,
+   "x1": 0.7833,
+   "y1": 0.4052,
+   "con": 141.0
+  },
+  {
+   "t": 39.77,
+   "txt": "early and so far",
+   "sc": 0.944,
+   "x0": 0.3407,
+   "y0": 0.6917,
+   "x1": 0.6611,
+   "y1": 0.726,
+   "con": 152.0
+  },
+  {
+   "t": 41.25,
+   "txt": "RELEASE DATE",
+   "sc": 0.954,
+   "x0": 0.1815,
+   "y0": 0.2562,
+   "x1": 0.3241,
+   "y1": 0.2687,
+   "con": 71.0
+  },
+  {
+   "t": 41.25,
+   "txt": "I'm releasing it next",
+   "sc": 0.992,
+   "x0": 0.2981,
+   "y0": 0.6917,
+   "x1": 0.7037,
+   "y1": 0.726,
+   "con": 150.0
+  },
+  {
+   "t": 41.72,
+   "txt": "MINI COURSE",
+   "sc": 0.95,
+   "x0": 0.1815,
+   "y0": 0.1375,
+   "x1": 0.3444,
+   "y1": 0.1521,
+   "con": 123.9
+  },
+  {
+   "t": 41.72,
+   "txt": "JUSTYN.AI",
+   "sc": 0.987,
+   "x0": 0.6833,
+   "y0": 0.1375,
+   "x1": 0.8185,
+   "y1": 0.1521,
+   "con": 116.0
+  },
+  {
+   "t": 41.72,
+   "txt": "RELEASE DATE",
+   "sc": 0.955,
+   "x0": 0.1815,
+   "y0": 0.2542,
+   "x1": 0.3222,
+   "y1": 0.2667,
+   "con": 73.0
+  },
+  {
+   "t": 41.72,
+   "txt": "But if you want",
+   "sc": 0.955,
+   "x0": 0.3426,
+   "y0": 0.6896,
+   "x1": 0.6611,
+   "y1": 0.7271,
+   "con": 78.0
+  },
+  {
+   "t": 43.07,
+   "txt": "WAITLIST",
+   "sc": 0.994,
+   "x0": 0.1815,
+   "y0": 0.1354,
+   "x1": 0.3,
+   "y1": 0.149,
+   "con": 120.9
+  },
+  {
+   "t": 43.07,
+   "txt": "MINI COURSE",
+   "sc": 0.956,
+   "x0": 0.6537,
+   "y0": 0.1354,
+   "x1": 0.8167,
+   "y1": 0.1479,
+   "con": 131.5
+  },
+  {
+   "t": 43.07,
+   "txt": "No.1",
+   "sc": 0.991,
+   "x0": 0.1778,
+   "y0": 0.1677,
+   "x1": 0.2481,
+   "y1": 0.1906,
+   "con": 60.0
+  },
+  {
+   "t": 43.07,
+   "txt": "you",
+   "sc": 0.784,
+   "x0": 0.3093,
+   "y0": 0.1708,
+   "x1": 0.3704,
+   "y1": 0.1865,
+   "con": 136.0
+  },
+  {
+   "t": 43.07,
+   "txt": "No.2",
+   "sc": 0.954,
+   "x0": 0.1796,
+   "y0": 0.1979,
+   "x1": 0.25,
+   "y1": 0.2198,
+   "con": 83.0
+  },
+  {
+   "t": 43.07,
+   "txt": "No.3",
+   "sc": 0.927,
+   "x0": 0.1796,
+   "y0": 0.2281,
+   "x1": 0.25,
+   "y1": 0.251,
+   "con": 72.5
+  },
+  {
+   "t": 43.07,
+   "txt": "line and join the",
+   "sc": 0.996,
+   "x0": 0.3333,
+   "y0": 0.6917,
+   "x1": 0.6704,
+   "y1": 0.726,
+   "con": 132.0
+  },
+  {
+   "t": 43.4,
+   "txt": "WAITLIST",
+   "sc": 0.994,
+   "x0": 0.1815,
+   "y0": 0.1354,
+   "x1": 0.3,
+   "y1": 0.149,
+   "con": 120.9
+  },
+  {
+   "t": 43.4,
+   "txt": "MINI COURSE",
+   "sc": 0.956,
+   "x0": 0.6537,
+   "y0": 0.1354,
+   "x1": 0.8167,
+   "y1": 0.1479,
+   "con": 131.5
+  },
+  {
+   "t": 43.4,
+   "txt": "No.1",
+   "sc": 0.991,
+   "x0": 0.1778,
+   "y0": 0.1677,
+   "x1": 0.2481,
+   "y1": 0.1906,
+   "con": 60.0
+  },
+  {
+   "t": 43.4,
+   "txt": "vou",
+   "sc": 0.8,
+   "x0": 0.3093,
+   "y0": 0.1708,
+   "x1": 0.3722,
+   "y1": 0.1875,
+   "con": 134.0
+  },
+  {
+   "t": 43.4,
+   "txt": "No.2",
+   "sc": 0.954,
+   "x0": 0.1796,
+   "y0": 0.1979,
+   "x1": 0.25,
+   "y1": 0.2198,
+   "con": 83.0
+  },
+  {
+   "t": 43.4,
+   "txt": "No.3",
+   "sc": 0.924,
+   "x0": 0.1796,
+   "y0": 0.2281,
+   "x1": 0.25,
+   "y1": 0.251,
+   "con": 72.5
+  },
+  {
+   "t": 43.4,
+   "txt": "wait list,",
+   "sc": 0.959,
+   "x0": 0.4093,
+   "y0": 0.6885,
+   "x1": 0.5889,
+   "y1": 0.726,
+   "con": 87.0
+  },
+  {
+   "t": 44.07,
+   "txt": "EDIT",
+   "sc": 0.983,
+   "x0": 0.2389,
+   "y0": 0.1167,
+   "x1": 0.7444,
+   "y1": 0.2313,
+   "con": 128.0
+  },
+  {
+   "t": 44.07,
+   "txt": "Add a comment...",
+   "sc": 0.961,
+   "x0": 0.1593,
+   "y0": 0.6354,
+   "x1": 0.4167,
+   "y1": 0.6583,
+   "con": 77.0
+  },
+  {
+   "t": 44.07,
+   "txt": "Post",
+   "sc": 0.993,
+   "x0": 0.7889,
+   "y0": 0.6365,
+   "x1": 0.8574,
+   "y1": 0.6562,
+   "con": 64.8
+  },
+  {
+   "t": 44.07,
+   "txt": "drop EDIT in the",
+   "sc": 0.99,
+   "x0": 0.3296,
+   "y0": 0.6885,
+   "x1": 0.6722,
+   "y1": 0.726,
+   "con": 112.0
+  },
+  {
+   "t": 45.6,
+   "txt": "Brand guidewalkthrough",
+   "sc": 0.985,
+   "x0": 0.3685,
+   "y0": 0.6406,
+   "x1": 0.7389,
+   "y1": 0.6677,
+   "con": 134.0
+  },
+  {
+   "t": 45.6,
+   "txt": "even send you a",
+   "sc": 0.968,
+   "x0": 0.3389,
+   "y0": 0.6927,
+   "x1": 0.6611,
+   "y1": 0.726,
+   "con": 140.0
+  },
+  {
+   "t": 45.63,
+   "txt": "Brand guide walkthrough",
+   "sc": 0.99,
+   "x0": 0.3333,
+   "y0": 0.6417,
+   "x1": 0.7037,
+   "y1": 0.6667,
+   "con": 134.1
+  },
+  {
+   "t": 45.63,
+   "txt": "even send you a",
+   "sc": 0.968,
+   "x0": 0.3389,
+   "y0": 0.6927,
+   "x1": 0.6611,
+   "y1": 0.726,
+   "con": 139.0
+  },
+  {
+   "t": 46.11,
+   "txt": "A comprehensive design systemforJustyn AI.",
+   "sc": 0.947,
+   "x0": 0.1481,
+   "y0": 0.1313,
+   "x1": 0.7463,
+   "y1": 0.1542,
+   "con": 143.0
+  },
+  {
+   "t": 46.11,
+   "txt": "mj",
+   "sc": 0.691,
+   "x0": 0.15,
+   "y0": 0.1667,
+   "x1": 0.3852,
+   "y1": 0.1792,
+   "con": 55.7
+  },
+  {
+   "t": 46.11,
+   "txt": "e xep pue sus vaog e wagrd ynole",
+   "sc": 0.707,
+   "x0": 0.1519,
+   "y0": 0.1917,
+   "x1": 0.337,
+   "y1": 0.2021,
+   "con": 64.0
+  },
+  {
+   "t": 46.11,
+   "txt": "Ic: every token, component, ane",
+   "sc": 0.898,
+   "x0": 0.4889,
+   "y0": 0.1854,
+   "x1": 0.6352,
+   "y1": 0.1927,
+   "con": 67.0
+  },
+  {
+   "t": 46.11,
+   "txt": "tz.ldes",
+   "sc": 0.666,
+   "x0": 0.15,
+   "y0": 0.2115,
+   "x1": 0.1833,
+   "y1": 0.2188,
+   "con": 72.5
+  },
+  {
+   "t": 46.11,
+   "txt": "producL Hover:",
+   "sc": 0.863,
+   "x0": 0.4556,
+   "y0": 0.201,
+   "x1": 0.5315,
+   "y1": 0.2094,
+   "con": 70.3
+  },
+  {
+   "t": 46.11,
+   "txt": "14A.1",
+   "sc": 0.669,
+   "x0": 0.1648,
+   "y0": 0.2396,
+   "x1": 0.1926,
+   "y1": 0.249,
+   "con": 50.0
+  },
+  {
+   "t": 46.11,
+   "txt": "XAH",
+   "sc": 0.732,
+   "x0": 0.6407,
+   "y0": 0.2396,
+   "x1": 0.6704,
+   "y1": 0.2479,
+   "con": 56.6
+  },
+  {
+   "t": 46.11,
+   "txt": "Garamond & Inter",
+   "sc": 0.989,
+   "x0": 0.163,
+   "y0": 0.251,
+   "x1": 0.3037,
+   "y1": 0.2646,
+   "con": 111.3
+  },
+  {
+   "t": 46.11,
+   "txt": "bairl1ne",
+   "sc": 0.605,
+   "x0": 0.6963,
+   "y0": 0.2531,
+   "x1": 0.7426,
+   "y1": 0.2604,
+   "con": 44.6
+  },
+  {
+   "t": 46.11,
+   "txt": "Brand guide walkthrough",
+   "sc": 0.986,
+   "x0": 0.313,
+   "y0": 0.6417,
+   "x1": 0.687,
+   "y1": 0.6667,
+   "con": 138.0
+  },
+  {
+   "t": 46.11,
+   "txt": "full walkthrough of how",
+   "sc": 0.992,
+   "x0": 0.2519,
+   "y0": 0.6896,
+   "x1": 0.7481,
+   "y1": 0.726,
+   "con": 130.0
+  },
+  {
+   "t": 46.57,
+   "txt": "A comprehensive designsystemforJustynAI.",
+   "sc": 0.956,
+   "x0": 0.1593,
+   "y0": 0.1323,
+   "x1": 0.7407,
+   "y1": 0.1552,
+   "con": 139.0
+  },
+  {
+   "t": 46.57,
+   "txt": "jwnsa/ naslrflux z delhd",
+   "sc": 0.608,
+   "x0": 0.2426,
+   "y0": 0.1677,
+   "x1": 0.3648,
+   "y1": 0.1771,
+   "con": 58.0
+  },
+  {
+   "t": 46.57,
+   "txt": "cth CSr,Twi, Nsigi th",
+   "sc": 0.707,
+   "x0": 0.1611,
+   "y0": 0.1979,
+   "x1": 0.6352,
+   "y1": 0.2104,
+   "con": 61.0
+  },
+  {
+   "t": 46.57,
+   "txt": "opy iL",
+   "sc": 0.756,
+   "x0": 0.1648,
+   "y0": 0.2094,
+   "x1": 0.1963,
+   "y1": 0.2177,
+   "con": 63.5
+  },
+  {
+   "t": 46.57,
+   "txt": "TYFE",
+   "sc": 0.811,
+   "x0": 0.1759,
+   "y0": 0.2365,
+   "x1": 0.2037,
+   "y1": 0.2458,
+   "con": 47.4
+  },
+  {
+   "t": 46.57,
+   "txt": "SHAPE",
+   "sc": 0.966,
+   "x0": 0.6352,
+   "y0": 0.2375,
+   "x1": 0.6667,
+   "y1": 0.2458,
+   "con": 55.5
+  },
+  {
+   "t": 46.57,
+   "txt": "Garamond & Inter",
+   "sc": 0.99,
+   "x0": 0.1741,
+   "y0": 0.2479,
+   "x1": 0.3111,
+   "y1": 0.2625,
+   "con": 107.0
+  },
+  {
+   "t": 46.57,
+   "txt": "u - Nn/N -",
+   "sc": 0.718,
+   "x0": 0.6796,
+   "y0": 0.249,
+   "x1": 0.7685,
+   "y1": 0.2583,
+   "con": 33.0
+  },
+  {
+   "t": 46.57,
+   "txt": "Brandguidewalkthrough",
+   "sc": 0.994,
+   "x0": 0.313,
+   "y0": 0.6417,
+   "x1": 0.687,
+   "y1": 0.6667,
+   "con": 138.0
+  },
+  {
+   "t": 46.57,
+   "txt": "to set up your",
+   "sc": 0.994,
+   "x0": 0.3574,
+   "y0": 0.6937,
+   "x1": 0.6389,
+   "y1": 0.7281,
+   "con": 65.0
+  },
+  {
+   "t": 46.85,
+   "txt": "A comprehensive design system for Justyn AI.",
+   "sc": 0.96,
+   "x0": 0.1574,
+   "y0": 0.1323,
+   "x1": 0.7426,
+   "y1": 0.1573,
+   "con": 130.7
+  },
+  {
+   "t": 46.85,
+   "txt": "his is the cenplete, implen",
+   "sc": 0.894,
+   "x0": 0.1648,
+   "y0": 0.1833,
+   "x1": 0.2889,
+   "y1": 0.1917,
+   "con": 66.0
+  },
+  {
+   "t": 46.85,
+   "txt": "opy iL",
+   "sc": 0.756,
+   "x0": 0.1648,
+   "y0": 0.2094,
+   "x1": 0.1963,
+   "y1": 0.2177,
+   "con": 63.5
+  },
+  {
+   "t": 46.85,
+   "txt": "Garamond & Inter",
+   "sc": 0.972,
+   "x0": 0.1722,
+   "y0": 0.2458,
+   "x1": 0.3111,
+   "y1": 0.2635,
+   "con": 95.0
+  },
+  {
+   "t": 46.85,
+   "txt": "34A.1",
+   "sc": 0.773,
+   "x0": 0.1759,
+   "y0": 0.2365,
+   "x1": 0.2037,
+   "y1": 0.2458,
+   "con": 46.2
+  },
+  {
+   "t": 46.85,
+   "txt": "HAPE",
+   "sc": 0.94,
+   "x0": 0.637,
+   "y0": 0.2375,
+   "x1": 0.6667,
+   "y1": 0.2458,
+   "con": 54.3
+  },
+  {
+   "t": 46.85,
+   "txt": "t - hatrLine - fuat",
+   "sc": 0.73,
+   "x0": 0.663,
+   "y0": 0.249,
+   "x1": 0.7685,
+   "y1": 0.2583,
+   "con": 36.0
+  },
+  {
+   "t": 46.85,
+   "txt": "Brand guide walkthrough",
+   "sc": 0.971,
+   "x0": 0.313,
+   "y0": 0.6417,
+   "x1": 0.687,
+   "y1": 0.6667,
+   "con": 138.0
+  },
+  {
+   "t": 46.85,
+   "txt": "to set up your",
+   "sc": 0.989,
+   "x0": 0.3593,
+   "y0": 0.6937,
+   "x1": 0.6389,
+   "y1": 0.7281,
+   "con": 138.0
+  },
+  {
+   "t": 47.42,
+   "txt": "Brand guide walkthrough",
+   "sc": 0.981,
+   "x0": 0.313,
+   "y0": 0.6406,
+   "x1": 0.687,
+   "y1": 0.6677,
+   "con": 132.0
+  },
+  {
+   "t": 47.42,
+   "txt": "brand guide when you",
+   "sc": 0.977,
+   "x0": 0.2722,
+   "y0": 0.6906,
+   "x1": 0.7278,
+   "y1": 0.7271,
+   "con": 140.0
+  },
+  {
+   "t": 48.97,
+   "txt": "SHOT BY SHOT",
+   "sc": 0.922,
+   "x0": 0.3352,
+   "y0": 0.1198,
+   "x1": 0.6611,
+   "y1": 0.1406,
+   "con": 131.0
+  },
+  {
+   "t": 48.97,
+   "txt": "telling Claudeto show",
+   "sc": 0.946,
+   "x0": 0.2778,
+   "y0": 0.6937,
+   "x1": 0.7222,
+   "y1": 0.724,
+   "con": 144.0
+  },
+  {
+   "t": 49.83,
+   "txt": "\"inhunge.",
+   "sc": 0.731,
+   "x0": 0.7296,
+   "y0": 0.4062,
+   "x1": 0.7981,
+   "y1": 0.4219,
+   "con": 73.0
+  },
+  {
+   "t": 49.83,
+   "txt": "On*lnge:IRUGE stamp in Jeerly",
+   "sc": 0.668,
+   "x0": 0.7296,
+   "y0": 0.426,
+   "x1": 0.9444,
+   "y1": 0.4521,
+   "con": 48.0
+  },
+  {
+   "t": 49.83,
+   "txt": "kor betind yarhad, he NEVER.",
+   "sc": 0.797,
+   "x0": 0.7333,
+   "y0": 0.4427,
+   "x1": 0.9333,
+   "y1": 0.4656,
+   "con": 52.0
+  },
+  {
+   "t": 49.83,
+   "txt": "you a shot by",
+   "sc": 0.94,
+   "x0": 0.363,
+   "y0": 0.6927,
+   "x1": 0.6352,
+   "y1": 0.726,
+   "con": 149.0
+  },
+  {
+   "t": 51.13,
+   "txt": "p85",
+   "sc": 0.861,
+   "x0": 0.3389,
+   "y0": 0.4813,
+   "x1": 0.3667,
+   "y1": 0.4896,
+   "con": 76.1
+  },
+  {
+   "t": 51.13,
+   "txt": "0:10.2-0:12.4",
+   "sc": 0.919,
+   "x0": 0.5463,
+   "y0": 0.4792,
+   "x1": 0.663,
+   "y1": 0.4927,
+   "con": 84.0
+  },
+  {
+   "t": 51.13,
+   "txt": "“and tbe wbole sene cbanges antomatically",
+   "sc": 0.903,
+   "x0": 0.3296,
+   "y0": 0.4969,
+   "x1": 0.6352,
+   "y1": 0.5125,
+   "con": 81.1
+  },
+  {
+   "t": 51.13,
+   "txt": "Justynonp05",
+   "sc": 0.971,
+   "x0": 0.2907,
+   "y0": 0.5323,
+   "x1": 0.4537,
+   "y1": 0.551,
+   "con": 110.7
+  },
+  {
+   "t": 51.13,
+   "txt": "make sure this clip is full height ol",
+   "sc": 0.971,
+   "x0": 0.2222,
+   "y0": 0.5604,
+   "x1": 0.6407,
+   "y1": 0.5833,
+   "con": 151.0
+  },
+  {
+   "t": 51.13,
+   "txt": "can give it feedback",
+   "sc": 0.945,
+   "x0": 0.3019,
+   "y0": 0.6906,
+   "x1": 0.7,
+   "y1": 0.7281,
+   "con": 78.0
+  },
+  {
+   "t": 52.4,
+   "txt": "RENDERING VIDEO",
+   "sc": 0.968,
+   "x0": 0.1296,
+   "y0": 0.1292,
+   "x1": 0.3222,
+   "y1": 0.1427,
+   "con": 113.9
+  },
+  {
+   "t": 52.4,
+   "txt": "45%",
+   "sc": 0.999,
+   "x0": 0.8148,
+   "y0": 0.126,
+   "x1": 0.8759,
+   "y1": 0.1458,
+   "con": 148.4
+  },
+  {
+   "t": 52.4,
+   "txt": "HUGE",
+   "sc": 0.975,
+   "x0": 0.6981,
+   "y0": 0.1719,
+   "x1": 0.7685,
+   "y1": 0.1917,
+   "con": 62.0
+  },
+  {
+   "t": 52.4,
+   "txt": "before it actually",
+   "sc": 0.986,
+   "x0": 0.3296,
+   "y0": 0.6917,
+   "x1": 0.6667,
+   "y1": 0.725,
+   "con": 157.0
+  },
+  {
+   "t": 55.13,
+   "txt": "you a way better",
+   "sc": 0.955,
+   "x0": 0.3333,
+   "y0": 0.6927,
+   "x1": 0.6667,
+   "y1": 0.726,
+   "con": 98.1
+  },
+  {
+   "t": 56.07,
+   "txt": "BETTER",
+   "sc": 0.996,
+   "x0": 0.1667,
+   "y0": 0.1125,
+   "x1": 0.837,
+   "y1": 0.2219,
+   "con": 144.0
+  },
+  {
+   "t": 56.07,
+   "txt": "RESULT.",
+   "sc": 0.95,
+   "x0": 0.163,
+   "y0": 0.2167,
+   "x1": 0.8407,
+   "y1": 0.3292,
+   "con": 216.0
+  }
+ ],
+ "textos_dirigidos": [
+  {
+   "texto": "CLAUDEEDITED",
+   "t": 1.93,
+   "caja": [
+    0.057,
+    0.128,
+    0.943,
+    0.202
+   ],
+   "h": 0.074,
+   "contraste": 143.0
+  },
+  {
+   "texto": "SETHOND",
+   "t": 1.93,
+   "caja": [
+    0.063,
+    0.251,
+    0.269,
+    0.303
+   ],
+   "h": 0.0521,
+   "contraste": 196.0
+  },
+  {
+   "texto": "1M+views",
+   "t": 1.93,
+   "caja": [
+    0.078,
+    0.412,
+    0.191,
+    0.428
+   ],
+   "h": 0.0156,
+   "contraste": 152.6
+  },
+  {
+   "texto": "ZERO",
+   "t": 13.33,
+   "caja": [
+    0.037,
+    0.137,
+    0.95,
+    0.381
+   ],
+   "h": 0.2447,
+   "contraste": 245.0
+  },
+  {
+   "texto": "Haomlesn",
+   "t": 13.33,
+   "caja": [
+    0.833,
+    0.721,
+    0.907,
+    0.731
+   ],
+   "h": 0.0104,
+   "contraste": 99.0
+  },
+  {
+   "texto": "Hamiesm",
+   "t": 14.4,
+   "caja": [
+    0.833,
+    0.72,
+    0.911,
+    0.731
+   ],
+   "h": 0.0114,
+   "contraste": 105.0
+  },
+  {
+   "texto": "free",
+   "t": 16.35,
+   "caja": [
+    0.376,
+    0.196,
+    0.685,
+    0.314
+   ],
+   "h": 0.1177,
+   "contraste": 66.0
+  },
+  {
+   "texto": "LLVCEI",
+   "t": 17.04,
+   "caja": [
+    0.035,
+    0.869,
+    0.174,
+    0.901
+   ],
+   "h": 0.0322,
+   "contraste": 52.6
+  },
+  {
+   "texto": "ILVCE",
+   "t": 17.18,
+   "caja": [
+    0.037,
+    0.87,
+    0.178,
+    0.9
+   ],
+   "h": 0.0302,
+   "contraste": 52.0
+  },
+  {
+   "texto": "PICK",
+   "t": 17.35,
+   "caja": [
+    0.228,
+    0.118,
+    0.348,
+    0.144
+   ],
+   "h": 0.026,
+   "contraste": 149.0
+  },
+  {
+   "texto": "ILVCE",
+   "t": 17.35,
+   "caja": [
+    0.041,
+    0.87,
+    0.178,
+    0.9
+   ],
+   "h": 0.0302,
+   "contraste": 51.0
+  },
+  {
+   "texto": "Model",
+   "t": 18.8,
+   "caja": [
+    0.196,
+    0.138,
+    0.293,
+    0.157
+   ],
+   "h": 0.0198,
+   "contraste": 133.0
+  },
+  {
+   "texto": "Chooseamodel",
+   "t": 18.8,
+   "caja": [
+    0.228,
+    0.181,
+    0.493,
+    0.202
+   ],
+   "h": 0.0209,
+   "contraste": 92.0
+  },
+  {
+   "texto": "CLAUDE",
+   "t": 18.8,
+   "caja": [
+    0.193,
+    0.266,
+    0.304,
+    0.283
+   ],
+   "h": 0.0177,
+   "contraste": 89.0
+  },
+  {
+   "texto": "Opus5.5 Sonnet5.5 Haiku 5.5",
+   "t": 18.8,
+   "caja": [
+    0.193,
+    0.297,
+    0.38,
+    0.412
+   ],
+   "h": 0.0229,
+   "contraste": 176.0
+  },
+  {
+   "texto": "HIGH",
+   "t": 20.9,
+   "caja": [
+    0.461,
+    0.133,
+    0.537,
+    0.15
+   ],
+   "h": 0.0167,
+   "contraste": 90.0
+  },
+  {
+   "texto": "MEDIUM",
+   "t": 20.9,
+   "caja": [
+    0.209,
+    0.202,
+    0.319,
+    0.218
+   ],
+   "h": 0.0156,
+   "contraste": 144.6
+  },
+  {
+   "texto": "XHIGH",
+   "t": 20.9,
+   "caja": [
+    0.681,
+    0.202,
+    0.772,
+    0.218
+   ],
+   "h": 0.0156,
+   "contraste": 91.0
+  },
+  {
+   "texto": "EFFORT",
+   "t": 20.9,
+   "caja": [
+    0.42,
+    0.355,
+    0.572,
+    0.373
+   ],
+   "h": 0.0177,
+   "contraste": 157.0
+  },
+  {
+   "texto": "LVCE",
+   "t": 20.9,
+   "caja": [
+    0.039,
+    0.872,
+    0.154,
+    0.9
+   ],
+   "h": 0.0281,
+   "contraste": 55.0
+  },
+  {
+   "texto": "HIGH",
+   "t": 21.34,
+   "caja": [
+    0.461,
+    0.133,
+    0.537,
+    0.15
+   ],
+   "h": 0.0167,
+   "contraste": 91.0
+  },
+  {
+   "texto": "MEDIUM",
+   "t": 21.34,
+   "caja": [
+    0.209,
+    0.202,
+    0.319,
+    0.218
+   ],
+   "h": 0.0156,
+   "contraste": 95.0
+  },
+  {
+   "texto": "XHIGH",
+   "t": 21.34,
+   "caja": [
+    0.68,
+    0.202,
+    0.772,
+    0.218
+   ],
+   "h": 0.0156,
+   "contraste": 145.1
+  },
+  {
+   "texto": "EFFORT",
+   "t": 21.34,
+   "caja": [
+    0.42,
+    0.355,
+    0.572,
+    0.373
+   ],
+   "h": 0.0177,
+   "contraste": 157.0
+  },
+  {
+   "texto": "LVCE",
+   "t": 21.34,
+   "caja": [
+    0.039,
+    0.872,
+    0.163,
+    0.9
+   ],
+   "h": 0.0281,
+   "contraste": 55.0
+  },
+  {
+   "texto": "YOUR STYLE",
+   "t": 23.02,
+   "caja": [
+    0.502,
+    0.098,
+    0.794,
+    0.133
+   ],
+   "h": 0.0354,
+   "contraste": 137.0
+  },
+  {
+   "texto": "GIVECLAUDE",
+   "t": 23.02,
+   "caja": [
+    0.204,
+    0.118,
+    0.506,
+    0.142
+   ],
+   "h": 0.024,
+   "contraste": 186.0
+  },
+  {
+   "texto": "TYPEFACE",
+   "t": 24.05,
+   "caja": [
+    0.459,
+    0.264,
+    0.543,
+    0.274
+   ],
+   "h": 0.0105,
+   "contraste": 71.1
+  },
+  {
+   "texto": "EB Garamond",
+   "t": 24.05,
+   "caja": [
+    0.439,
+    0.277,
+    0.563,
+    0.295
+   ],
+   "h": 0.0177,
+   "contraste": 100.2
+  },
+  {
+   "texto": "HOUSE OREEN #1F4032",
+   "t": 24.05,
+   "caja": [
+    0.559,
+    0.288,
+    0.683,
+    0.334
+   ],
+   "h": 0.0276,
+   "contraste": 98.0
+  },
+  {
+   "texto": "GOLD",
+   "t": 24.05,
+   "caja": [
+    0.343,
+    0.295,
+    0.396,
+    0.312
+   ],
+   "h": 0.0177,
+   "contraste": 43.2
+  },
+  {
+   "texto": "AONn08n8 #6B2827",
+   "t": 24.05,
+   "caja": [
+    0.204,
+    0.308,
+    0.313,
+    0.36
+   ],
+   "h": 0.0359,
+   "contraste": 84.0
+  },
+  {
+   "texto": "DEEP GREEN #143025",
+   "t": 24.05,
+   "caja": [
+    0.685,
+    0.306,
+    0.802,
+    0.36
+   ],
+   "h": 0.0385,
+   "contraste": 100.0
+  },
+  {
+   "texto": "CREAM",
+   "t": 24.05,
+   "caja": [
+    0.828,
+    0.345,
+    0.894,
+    0.377
+   ],
+   "h": 0.0323,
+   "contraste": 75.4
+  },
+  {
+   "texto": "#F3ECE0",
+   "t": 24.05,
+   "caja": [
+    0.793,
+    0.351,
+    0.894,
+    0.401
+   ],
+   "h": 0.05,
+   "contraste": 64.1
+  },
+  {
+   "texto": "Regular Italic",
+   "t": 24.05,
+   "caja": [
+    0.465,
+    0.408,
+    0.537,
+    0.442
+   ],
+   "h": 0.0167,
+   "contraste": 78.0
+  },
+  {
+   "texto": "TYPEFACE",
+   "t": 24.07,
+   "caja": [
+    0.459,
+    0.264,
+    0.543,
+    0.274
+   ],
+   "h": 0.0105,
+   "contraste": 71.1
+  },
+  {
+   "texto": "EB Garamond",
+   "t": 24.07,
+   "caja": [
+    0.439,
+    0.277,
+    0.563,
+    0.295
+   ],
+   "h": 0.0177,
+   "contraste": 100.2
+  },
+  {
+   "texto": "HOUSE OREEN #1F4032",
+   "t": 24.07,
+   "caja": [
+    0.559,
+    0.288,
+    0.683,
+    0.334
+   ],
+   "h": 0.0276,
+   "contraste": 98.0
+  },
+  {
+   "texto": "GOLD",
+   "t": 24.07,
+   "caja": [
+    0.343,
+    0.295,
+    0.396,
+    0.312
+   ],
+   "h": 0.0177,
+   "contraste": 43.2
+  },
+  {
+   "texto": "AONn08n8 #6B2827",
+   "t": 24.07,
+   "caja": [
+    0.204,
+    0.308,
+    0.313,
+    0.36
+   ],
+   "h": 0.0359,
+   "contraste": 84.0
+  },
+  {
+   "texto": "DEEP GREEN #143025",
+   "t": 24.07,
+   "caja": [
+    0.685,
+    0.306,
+    0.802,
+    0.36
+   ],
+   "h": 0.0385,
+   "contraste": 100.0
+  },
+  {
+   "texto": "CREAM",
+   "t": 24.07,
+   "caja": [
+    0.828,
+    0.345,
+    0.894,
+    0.377
+   ],
+   "h": 0.0323,
+   "contraste": 75.4
+  },
+  {
+   "texto": "#F3ECE0",
+   "t": 24.07,
+   "caja": [
+    0.793,
+    0.351,
+    0.894,
+    0.401
+   ],
+   "h": 0.05,
+   "contraste": 64.1
+  },
+  {
+   "texto": "Regular Italic",
+   "t": 24.07,
+   "caja": [
+    0.465,
+    0.408,
+    0.537,
+    0.442
+   ],
+   "h": 0.0167,
+   "contraste": 78.0
+  },
+  {
+   "texto": "Mini course",
+   "t": 32.07,
+   "caja": [
+    0.174,
+    0.355,
+    0.407,
+    0.392
+   ],
+   "h": 0.0365,
+   "contraste": 133.0
+  },
+  {
+   "texto": "Mini course",
+   "t": 33.0,
+   "caja": [
+    0.159,
+    0.36,
+    0.404,
+    0.397
+   ],
+   "h": 0.0365,
+   "contraste": 134.0
+  },
+  {
+   "texto": "and it's going to be so simple",
+   "t": 36.29,
+   "caja": [
+    0.165,
+    0.283,
+    0.835,
+    0.411
+   ],
+   "h": 0.0578,
+   "contraste": 192.0
+  },
+  {
+   "texto": "can follow along.",
+   "t": 37.43,
+   "caja": [
+    0.272,
+    0.285,
+    0.741,
+    0.417
+   ],
+   "h": 0.0568,
+   "contraste": 192.0
+  },
+  {
+   "texto": "can follow along.",
+   "t": 37.45,
+   "caja": [
+    0.274,
+    0.287,
+    0.735,
+    0.417
+   ],
+   "h": 0.0553,
+   "contraste": 192.0
+  },
+  {
+   "texto": "can follow along.",
+   "t": 37.87,
+   "caja": [
+    0.272,
+    0.287,
+    0.73,
+    0.415
+   ],
+   "h": 0.0537,
+   "contraste": 193.0
+  },
+  {
+   "texto": "can follow along.",
+   "t": 37.88,
+   "caja": [
+    0.272,
+    0.287,
+    0.73,
+    0.415
+   ],
+   "h": 0.0537,
+   "contraste": 193.0
+  },
+  {
+   "texto": "people test it out",
+   "t": 38.48,
+   "caja": [
+    0.332,
+    0.688,
+    0.672,
+    0.729
+   ],
+   "h": 0.0417,
+   "contraste": 79.0
+  },
+  {
+   "texto": "Luchi Debs-1d",
+   "t": 39.77,
+   "caja": [
+    0.167,
+    0.149,
+    0.337,
+    0.165
+   ],
+   "h": 0.0156,
+   "contraste": 183.1
+  },
+  {
+   "texto": "This is really wild, thank you so much.",
+   "t": 39.77,
+   "caja": [
+    0.165,
+    0.17,
+    0.635,
+    0.192
+   ],
+   "h": 0.0219,
+   "contraste": 127.0
+  },
+  {
+   "texto": "HectorRodriguez·22h FirstvideowithChatGPT Hello!Thankyou somuchJustynfor the skill this wasa first test soIhope tobuild up from here!",
+   "t": 39.77,
+   "caja": [
+    0.163,
+    0.223,
+    0.78,
+    0.308
+   ],
+   "h": 0.0183,
+   "contraste": 215.0
+  },
+  {
+   "texto": "FaithGraceLee·23h This is amazing!l Thank you soooo much for all your effort and thewalkthrough on aholidayweekend.",
+   "t": 39.77,
+   "caja": [
+    0.165,
+    0.34,
+    0.819,
+    0.405
+   ],
+   "h": 0.0198,
+   "contraste": 179.0
+  },
+  {
+   "texto": "early and so far",
+   "t": 39.77,
+   "caja": [
+    0.341,
+    0.692,
+    0.661,
+    0.726
+   ],
+   "h": 0.0343,
+   "contraste": 152.0
+  },
+  {
+   "texto": "RELEASE DATE",
+   "t": 41.25,
+   "caja": [
+    0.181,
+    0.256,
+    0.324,
+    0.269
+   ],
+   "h": 0.0125,
+   "contraste": 71.0
+  },
+  {
+   "texto": "MINI COURSE",
+   "t": 41.72,
+   "caja": [
+    0.181,
+    0.138,
+    0.344,
+    0.152
+   ],
+   "h": 0.0146,
+   "contraste": 123.9
+  },
+  {
+   "texto": "JUSTYN.AI",
+   "t": 41.72,
+   "caja": [
+    0.683,
+    0.138,
+    0.819,
+    0.152
+   ],
+   "h": 0.0146,
+   "contraste": 116.0
+  },
+  {
+   "texto": "RELEASE DATE",
+   "t": 41.72,
+   "caja": [
+    0.181,
+    0.254,
+    0.322,
+    0.267
+   ],
+   "h": 0.0125,
+   "contraste": 73.0
+  },
+  {
+   "texto": "MINI COURSE",
+   "t": 43.07,
+   "caja": [
+    0.654,
+    0.135,
+    0.817,
+    0.148
+   ],
+   "h": 0.0125,
+   "contraste": 131.5
+  },
+  {
+   "texto": "WAITLIST",
+   "t": 43.07,
+   "caja": [
+    0.181,
+    0.135,
+    0.3,
+    0.149
+   ],
+   "h": 0.0136,
+   "contraste": 120.9
+  },
+  {
+   "texto": "No.1 No.2 No.3",
+   "t": 43.07,
+   "caja": [
+    0.178,
+    0.168,
+    0.25,
+    0.251
+   ],
+   "h": 0.0229,
+   "contraste": 83.0
+  },
+  {
+   "texto": "MINI COURSE",
+   "t": 43.4,
+   "caja": [
+    0.654,
+    0.135,
+    0.817,
+    0.148
+   ],
+   "h": 0.0125,
+   "contraste": 131.5
+  },
+  {
+   "texto": "WAITLIST",
+   "t": 43.4,
+   "caja": [
+    0.181,
+    0.135,
+    0.3,
+    0.149
+   ],
+   "h": 0.0136,
+   "contraste": 120.9
+  },
+  {
+   "texto": "No.1 No.2 No.3",
+   "t": 43.4,
+   "caja": [
+    0.178,
+    0.168,
+    0.25,
+    0.251
+   ],
+   "h": 0.0229,
+   "contraste": 83.0
+  },
+  {
+   "texto": "EDIT",
+   "t": 44.07,
+   "caja": [
+    0.239,
+    0.117,
+    0.744,
+    0.231
+   ],
+   "h": 0.1146,
+   "contraste": 128.0
+  },
+  {
+   "texto": "Post",
+   "t": 44.07,
+   "caja": [
+    0.789,
+    0.636,
+    0.857,
+    0.656
+   ],
+   "h": 0.0197,
+   "contraste": 64.8
+  },
+  {
+   "texto": "Add a comment...",
+   "t": 44.07,
+   "caja": [
+    0.159,
+    0.635,
+    0.417,
+    0.658
+   ],
+   "h": 0.0229,
+   "contraste": 77.0
+  },
+  {
+   "texto": "A comprehensive design systemforJustyn AI.",
+   "t": 46.11,
+   "caja": [
+    0.148,
+    0.131,
+    0.746,
+    0.154
+   ],
+   "h": 0.0229,
+   "contraste": 143.0
+  },
+  {
+   "texto": "Ic: every token, component, ane",
+   "t": 46.11,
+   "caja": [
+    0.489,
+    0.185,
+    0.635,
+    0.193
+   ],
+   "h": 0.0073,
+   "contraste": 67.0
+  },
+  {
+   "texto": "e xep pue sus vaog e wagrd ynole",
+   "t": 46.11,
+   "caja": [
+    0.152,
+    0.192,
+    0.337,
+    0.202
+   ],
+   "h": 0.0104,
+   "contraste": 64.0
+  },
+  {
+   "texto": "producL Hover:",
+   "t": 46.11,
+   "caja": [
+    0.456,
+    0.201,
+    0.531,
+    0.209
+   ],
+   "h": 0.0084,
+   "contraste": 70.3
+  },
+  {
+   "texto": "tz.ldes",
+   "t": 46.11,
+   "caja": [
+    0.15,
+    0.211,
+    0.183,
+    0.219
+   ],
+   "h": 0.0073,
+   "contraste": 72.5
+  },
+  {
+   "texto": "bairl1ne",
+   "t": 46.11,
+   "caja": [
+    0.696,
+    0.253,
+    0.743,
+    0.26
+   ],
+   "h": 0.0073,
+   "contraste": 44.6
+  },
+  {
+   "texto": "Garamond & Inter",
+   "t": 46.11,
+   "caja": [
+    0.163,
+    0.251,
+    0.304,
+    0.265
+   ],
+   "h": 0.0136,
+   "contraste": 111.3
+  },
+  {
+   "texto": "A comprehensive designsystemforJustynAI.",
+   "t": 46.57,
+   "caja": [
+    0.159,
+    0.132,
+    0.741,
+    0.155
+   ],
+   "h": 0.0229,
+   "contraste": 139.0
+  },
+  {
+   "texto": "jwnsa/ naslrflux z delhd",
+   "t": 46.57,
+   "caja": [
+    0.243,
+    0.168,
+    0.365,
+    0.177
+   ],
+   "h": 0.0094,
+   "contraste": 58.0
+  },
+  {
+   "texto": "cth CSr,Twi, Nsigi th",
+   "t": 46.57,
+   "caja": [
+    0.161,
+    0.198,
+    0.635,
+    0.21
+   ],
+   "h": 0.0125,
+   "contraste": 61.0
+  },
+  {
+   "texto": "opy iL",
+   "t": 46.57,
+   "caja": [
+    0.165,
+    0.209,
+    0.196,
+    0.218
+   ],
+   "h": 0.0083,
+   "contraste": 63.5
+  },
+  {
+   "texto": "TYFE",
+   "t": 46.57,
+   "caja": [
+    0.176,
+    0.236,
+    0.204,
+    0.246
+   ],
+   "h": 0.0093,
+   "contraste": 47.4
+  },
+  {
+   "texto": "SHAPE",
+   "t": 46.57,
+   "caja": [
+    0.635,
+    0.237,
+    0.667,
+    0.246
+   ],
+   "h": 0.0083,
+   "contraste": 55.5
+  },
+  {
+   "texto": "u - Nn/N -",
+   "t": 46.57,
+   "caja": [
+    0.68,
+    0.249,
+    0.768,
+    0.258
+   ],
+   "h": 0.0093,
+   "contraste": 33.0
+  },
+  {
+   "texto": "Garamond & Inter",
+   "t": 46.57,
+   "caja": [
+    0.174,
+    0.248,
+    0.311,
+    0.263
+   ],
+   "h": 0.0146,
+   "contraste": 107.0
+  },
+  {
+   "texto": "A comprehensive design system for Justyn AI.",
+   "t": 46.85,
+   "caja": [
+    0.157,
+    0.132,
+    0.743,
+    0.157
+   ],
+   "h": 0.025,
+   "contraste": 130.7
+  },
+  {
+   "texto": "his is the cenplete, implen",
+   "t": 46.85,
+   "caja": [
+    0.165,
+    0.183,
+    0.289,
+    0.192
+   ],
+   "h": 0.0084,
+   "contraste": 66.0
+  },
+  {
+   "texto": "opy iL",
+   "t": 46.85,
+   "caja": [
+    0.165,
+    0.209,
+    0.196,
+    0.218
+   ],
+   "h": 0.0083,
+   "contraste": 63.5
+  },
+  {
+   "texto": "HAPE",
+   "t": 46.85,
+   "caja": [
+    0.637,
+    0.237,
+    0.667,
+    0.246
+   ],
+   "h": 0.0083,
+   "contraste": 54.3
+  },
+  {
+   "texto": "t - hatrLine - fuat",
+   "t": 46.85,
+   "caja": [
+    0.663,
+    0.249,
+    0.768,
+    0.258
+   ],
+   "h": 0.0093,
+   "contraste": 36.0
+  },
+  {
+   "texto": "Garamond & Inter",
+   "t": 46.85,
+   "caja": [
+    0.172,
+    0.246,
+    0.311,
+    0.264
+   ],
+   "h": 0.0177,
+   "contraste": 95.0
+  },
+  {
+   "texto": "SHOT BY SHOT",
+   "t": 48.97,
+   "caja": [
+    0.335,
+    0.12,
+    0.661,
+    0.141
+   ],
+   "h": 0.0208,
+   "contraste": 131.0
+  },
+  {
+   "texto": "\"inhunge.",
+   "t": 49.83,
+   "caja": [
+    0.73,
+    0.406,
+    0.798,
+    0.422
+   ],
+   "h": 0.0157,
+   "contraste": 73.0
+  },
+  {
+   "texto": "On*lnge:IRUGE stamp in Jeerly kor betind yarhad, he NEVER.",
+   "t": 49.83,
+   "caja": [
+    0.73,
+    0.426,
+    0.944,
+    0.466
+   ],
+   "h": 0.0245,
+   "contraste": 52.0
+  },
+  {
+   "texto": "0:10.2-0:12.4 “and tbe wbole sene cbanges antomatically",
+   "t": 51.13,
+   "caja": [
+    0.33,
+    0.479,
+    0.663,
+    0.512
+   ],
+   "h": 0.0145,
+   "contraste": 84.0
+  },
+  {
+   "texto": "Justynonp05 make sure this clip is full height ol",
+   "t": 51.13,
+   "caja": [
+    0.222,
+    0.532,
+    0.641,
+    0.583
+   ],
+   "h": 0.0208,
+   "contraste": 151.0
+  },
+  {
+   "texto": "RENDERING VIDEO",
+   "t": 52.4,
+   "caja": [
+    0.13,
+    0.129,
+    0.322,
+    0.143
+   ],
+   "h": 0.0135,
+   "contraste": 113.9
+  },
+  {
+   "texto": "HUGE",
+   "t": 52.4,
+   "caja": [
+    0.698,
+    0.172,
+    0.768,
+    0.192
+   ],
+   "h": 0.0198,
+   "contraste": 62.0
+  },
+  {
+   "texto": "BETTER RESULT.",
+   "t": 56.07,
+   "caja": [
+    0.163,
+    0.113,
+    0.841,
+    0.329
+   ],
+   "h": 0.1109,
+   "contraste": 216.0
+  }
+ ],
+ "_ocr_cuadros_elementos": 48,
+ "_ocr_cuadros_dirigidos": 21,
+ "_ocr_errores": [],
+ "_candidatos_escalon": 46,
+ "_tiempos": {
+  "decodificar_s": 0.7,
+  "pasada1_s": 2.02,
+  "leer_cuadros_s": 0.65,
+  "ocr_subtitulo_s": 7.57,
+  "elementos_s": 1.14,
+  "ocr_elementos_s": 7.38,
+  "pasada2_s": 1.68
+ },
+ "_lineas_ocr": [
+  {
+   "t": 0.35,
+   "txt": "CLAUDE",
+   "sc": 0.999,
+   "x0": 0.063,
+   "y0": 0.1552,
+   "x1": 0.9481,
+   "y1": 0.3073,
+   "con": 204.0
+  },
+  {
+   "t": 0.35,
+   "txt": "EDITED",
+   "sc": 0.997,
+   "x0": 0.037,
+   "y0": 0.2948,
+   "x1": 0.9444,
+   "y1": 0.4615,
+   "con": 215.0
+  },
+  {
+   "t": 0.35,
+   "txt": "Claude edited this",
+   "sc": 0.976,
+   "x0": 0.3204,
+   "y0": 0.6906,
+   "x1": 0.6833,
+   "y1": 0.7229,
+   "con": 83.0
+  },
+  {
+   "t": 1.12,
+   "txt": "CLAUDEEDITED",
+   "sc": 0.996,
+   "x0": 0.0574,
+   "y0": 0.126,
+   "x1": 0.9426,
+   "y1": 0.2,
+   "con": 142.0
+  },
+  {
+   "t": 1.12,
+   "txt": "ASINGLE",
+   "sc": 0.984,
+   "x0": 0.0722,
+   "y0": 0.2552,
+   "x1": 0.2426,
+   "y1": 0.2781,
+   "con": 196.0
+  },
+  {
+   "t": 1.12,
+   "txt": "TT",
+   "sc": 0.767,
+   "x0": 0.1796,
+   "y0": 0.2792,
+   "x1": 0.2278,
+   "y1": 0.3094,
+   "con": 161.0
+  },
+  {
+   "t": 1.12,
+   "txt": "video,",
+   "sc": 0.998,
+   "x0": 0.4296,
+   "y0": 0.6875,
+   "x1": 0.5685,
+   "y1": 0.7281,
+   "con": 126.0
+  },
+  {
+   "t": 2.81,
+   "txt": "CLAUDE EDITED",
+   "sc": 0.984,
+   "x0": 0.0593,
+   "y0": 0.2167,
+   "x1": 0.9463,
+   "y1": 0.2896,
+   "con": 192.0
+  },
+  {
+   "t": 2.81,
+   "txt": "Claudedid.",
+   "sc": 0.974,
+   "x0": 0.0685,
+   "y0": 0.3563,
+   "x1": 0.263,
+   "y1": 0.3865,
+   "con": 120.0
+  },
+  {
+   "t": 2.81,
+   "txt": "EDITED",
+   "sc": 0.998,
+   "x0": 0.3074,
+   "y0": 0.3479,
+   "x1": 0.4722,
+   "y1": 0.3792,
+   "con": 177.0
+  },
+  {
+   "t": 2.81,
+   "txt": "BIGGER",
+   "sc": 0.993,
+   "x0": 0.5352,
+   "y0": 0.3479,
+   "x1": 0.7,
+   "y1": 0.3781,
+   "con": 189.0
+  },
+  {
+   "t": 2.81,
+   "txt": "captions.",
+   "sc": 0.99,
+   "x0": 0.513,
+   "y0": 0.3771,
+   "x1": 0.6981,
+   "y1": 0.4083,
+   "con": 176.0
+  },
+  {
+   "t": 2.81,
+   "txt": "1M+views",
+   "sc": 0.962,
+   "x0": 0.0741,
+   "y0": 0.501,
+   "x1": 0.1889,
+   "y1": 0.5188,
+   "con": 124.0
+  },
+  {
+   "t": 2.81,
+   "txt": "and this video for",
+   "sc": 0.966,
+   "x0": 0.3241,
+   "y0": 0.6937,
+   "x1": 0.6796,
+   "y1": 0.7219,
+   "con": 117.0
+  },
+  {
+   "t": 3.08,
+   "txt": "CLAUDE EDITED",
+   "sc": 0.974,
+   "x0": 0.0593,
+   "y0": 0.2365,
+   "x1": 0.9426,
+   "y1": 0.3094,
+   "con": 193.0
+  },
+  {
+   "t": 3.08,
+   "txt": "Claudedid.",
+   "sc": 0.972,
+   "x0": 0.0685,
+   "y0": 0.3781,
+   "x1": 0.2574,
+   "y1": 0.4083,
+   "con": 121.0
+  },
+  {
+   "t": 3.08,
+   "txt": "EDITED",
+   "sc": 0.997,
+   "x0": 0.3074,
+   "y0": 0.3677,
+   "x1": 0.4685,
+   "y1": 0.4,
+   "con": 173.0
+  },
+  {
+   "t": 3.08,
+   "txt": "BIGGER",
+   "sc": 0.992,
+   "x0": 0.5315,
+   "y0": 0.3698,
+   "x1": 0.7,
+   "y1": 0.3969,
+   "con": 190.0
+  },
+  {
+   "t": 3.08,
+   "txt": "captions.",
+   "sc": 0.991,
+   "x0": 0.5185,
+   "y0": 0.3979,
+   "x1": 0.6889,
+   "y1": 0.4229,
+   "con": 176.0
+  },
+  {
+   "t": 3.08,
+   "txt": "1M+views",
+   "sc": 0.971,
+   "x0": 0.0741,
+   "y0": 0.5219,
+   "x1": 0.1889,
+   "y1": 0.5375,
+   "con": 152.0
+  },
+  {
+   "t": 3.08,
+   "txt": "thisvideo",
+   "sc": 0.991,
+   "x0": 0.7537,
+   "y0": 0.5229,
+   "x1": 0.8574,
+   "y1": 0.5385,
+   "con": 151.0
+  },
+  {
+   "t": 3.08,
+   "txt": "and this video for",
+   "sc": 0.989,
+   "x0": 0.3222,
+   "y0": 0.6917,
+   "x1": 0.6815,
+   "y1": 0.7229,
+   "con": 145.2
+  },
+  {
+   "t": 4.15,
+   "txt": "CLAUDEEDITED",
+   "sc": 0.997,
+   "x0": 0.0556,
+   "y0": 0.1281,
+   "x1": 0.9426,
+   "y1": 0.2021,
+   "con": 142.0
+  },
+  {
+   "t": 4.15,
+   "txt": "me completely.",
+   "sc": 0.957,
+   "x0": 0.3426,
+   "y0": 0.6896,
+   "x1": 0.6519,
+   "y1": 0.7281,
+   "con": 145.0
+  },
+  {
+   "t": 4.82,
+   "txt": "And there's three main",
+   "sc": 0.975,
+   "x0": 0.2722,
+   "y0": 0.6917,
+   "x1": 0.7296,
+   "y1": 0.7229,
+   "con": 77.1
+  },
+  {
+   "t": 8.44,
+   "txt": "If you want to",
+   "sc": 0.981,
+   "x0": 0.3537,
+   "y0": 0.6906,
+   "x1": 0.6463,
+   "y1": 0.7271,
+   "con": 141.0
+  },
+  {
+   "t": 9.72,
+   "txt": "Editthiswholevideo forl",
+   "sc": 0.959,
+   "x0": 0.2111,
+   "y0": 0.0427,
+   "x1": 0.7852,
+   "y1": 0.0719,
+   "con": 146.0
+  },
+  {
+   "t": 9.72,
+   "txt": "Bui",
+   "sc": 0.975,
+   "x0": 0.9481,
+   "y0": 0.0552,
+   "x1": 0.9963,
+   "y1": 0.075,
+   "con": 79.0
+  },
+  {
+   "t": 9.72,
+   "txt": "CLAUDE",
+   "sc": 0.98,
+   "x0": 0.0926,
+   "y0": 0.1667,
+   "x1": 0.9241,
+   "y1": 0.2781,
+   "con": 203.0
+  },
+  {
+   "t": 9.72,
+   "txt": "OTION",
+   "sc": 0.864,
+   "x0": 0.9019,
+   "y0": 0.1667,
+   "x1": 0.9981,
+   "y1": 0.1969,
+   "con": 93.0
+  },
+  {
+   "t": 9.72,
+   "txt": "de is writ",
+   "sc": 0.993,
+   "x0": 0.9074,
+   "y0": 0.1979,
+   "x1": 0.9981,
+   "y1": 0.2219,
+   "con": 42.4
+  },
+  {
+   "t": 9.72,
+   "txt": "186",
+   "sc": 0.998,
+   "x0": 0.9111,
+   "y0": 0.575,
+   "x1": 0.9574,
+   "y1": 0.5896,
+   "con": 106.2
+  },
+  {
+   "t": 9.72,
+   "txt": "768",
+   "sc": 0.999,
+   "x0": 0.9037,
+   "y0": 0.6594,
+   "x1": 0.9593,
+   "y1": 0.6781,
+   "con": 104.2
+  },
+  {
+   "t": 9.72,
+   "txt": "this is actually the",
+   "sc": 0.977,
+   "x0": 0.3185,
+   "y0": 0.6937,
+   "x1": 0.6833,
+   "y1": 0.724,
+   "con": 84.0
+  },
+  {
+   "t": 9.72,
+   "txt": "100",
+   "sc": 0.998,
+   "x0": 0.9111,
+   "y0": 0.8417,
+   "x1": 0.9556,
+   "y1": 0.8562,
+   "con": 61.0
+  },
+  {
+   "t": 9.72,
+   "txt": "Edit",
+   "sc": 0.934,
+   "x0": 0.1593,
+   "y0": 0.8667,
+   "x1": 0.2204,
+   "y1": 0.8865,
+   "con": 73.0
+  },
+  {
+   "t": 9.72,
+   "txt": "charliehills",
+   "sc": 0.955,
+   "x0": 0.15,
+   "y0": 0.9219,
+   "x1": 0.3056,
+   "y1": 0.9417,
+   "con": 92.0
+  },
+  {
+   "t": 9.72,
+   "txt": "Followback",
+   "sc": 0.994,
+   "x0": 0.387,
+   "y0": 0.9333,
+   "x1": 0.5537,
+   "y1": 0.9521,
+   "con": 69.0
+  },
+  {
+   "t": 9.72,
+   "txt": "216",
+   "sc": 0.999,
+   "x0": 0.9111,
+   "y0": 0.9313,
+   "x1": 0.9537,
+   "y1": 0.9448,
+   "con": 72.0
+  },
+  {
+   "t": 9.72,
+   "txt": "Alcontent",
+   "sc": 0.982,
+   "x0": 0.15,
+   "y0": 0.9448,
+   "x1": 0.2722,
+   "y1": 0.9604,
+   "con": 81.0
+  },
+  {
+   "t": 10.32,
+   "txt": "only video you need",
+   "sc": 0.998,
+   "x0": 0.2981,
+   "y0": 0.6917,
+   "x1": 0.7056,
+   "y1": 0.7271,
+   "con": 73.0
+  },
+  {
+   "t": 11.88,
+   "txt": "here,",
+   "sc": 0.997,
+   "x0": 0.4426,
+   "y0": 0.6917,
+   "x1": 0.5556,
+   "y1": 0.726,
+   "con": 144.0
+  },
+  {
+   "t": 11.88,
+   "txt": "Tamniam",
+   "sc": 0.606,
+   "x0": 0.8296,
+   "y0": 0.7198,
+   "x1": 0.913,
+   "y1": 0.7323,
+   "con": 97.0
+  },
+  {
+   "t": 12.98,
+   "txt": "ZERO",
+   "sc": 0.993,
+   "x0": 0.0148,
+   "y0": 0.1052,
+   "x1": 0.9759,
+   "y1": 0.3917,
+   "con": 238.0
+  },
+  {
+   "t": 12.98,
+   "txt": "I have zero editing",
+   "sc": 0.992,
+   "x0": 0.3167,
+   "y0": 0.6896,
+   "x1": 0.6926,
+   "y1": 0.7271,
+   "con": 83.0
+  },
+  {
+   "t": 14.07,
+   "txt": "MON",
+   "sc": 0.979,
+   "x0": 0.2426,
+   "y0": 0.1521,
+   "x1": 0.2944,
+   "y1": 0.1667,
+   "con": 149.0
+  },
+  {
+   "t": 14.07,
+   "txt": "TUE",
+   "sc": 0.992,
+   "x0": 0.3704,
+   "y0": 0.1521,
+   "x1": 0.4222,
+   "y1": 0.1667,
+   "con": 139.9
+  },
+  {
+   "t": 14.07,
+   "txt": "WED",
+   "sc": 0.993,
+   "x0": 0.4963,
+   "y0": 0.1521,
+   "x1": 0.5481,
+   "y1": 0.1667,
+   "con": 146.7
+  },
+  {
+   "t": 14.07,
+   "txt": "THU",
+   "sc": 0.994,
+   "x0": 0.6241,
+   "y0": 0.1521,
+   "x1": 0.6741,
+   "y1": 0.1667,
+   "con": 139.0
+  },
+  {
+   "t": 14.07,
+   "txt": "FRI",
+   "sc": 0.989,
+   "x0": 0.7481,
+   "y0": 0.1521,
+   "x1": 0.7981,
+   "y1": 0.1667,
+   "con": 145.6
+  },
+  {
+   "t": 14.07,
+   "txt": "1.0",
+   "sc": 0.874,
+   "x0": 0.1722,
+   "y0": 0.1917,
+   "x1": 0.1944,
+   "y1": 0.201,
+   "con": 71.3
+  },
+  {
+   "t": 14.07,
+   "txt": "11",
+   "sc": 0.996,
+   "x0": 0.1722,
+   "y0": 0.2125,
+   "x1": 0.1944,
+   "y1": 0.2219,
+   "con": 78.6
+  },
+  {
+   "t": 14.07,
+   "txt": "12",
+   "sc": 0.998,
+   "x0": 0.1741,
+   "y0": 0.2344,
+   "x1": 0.1944,
+   "y1": 0.2437,
+   "con": 75.0
+  },
+  {
+   "t": 14.07,
+   "txt": "I just love helping",
+   "sc": 0.999,
+   "x0": 0.3148,
+   "y0": 0.6896,
+   "x1": 0.6852,
+   "y1": 0.7302,
+   "con": 140.0
+  },
+  {
+   "t": 14.07,
+   "txt": "Harmlesm",
+   "sc": 0.574,
+   "x0": 0.8333,
+   "y0": 0.7198,
+   "x1": 0.9111,
+   "y1": 0.7312,
+   "con": 105.0
+  },
+  {
+   "t": 17.05,
+   "txt": "Number one is picking",
+   "sc": 0.998,
+   "x0": 0.2704,
+   "y0": 0.6896,
+   "x1": 0.7315,
+   "y1": 0.726,
+   "con": 87.0
+  },
+  {
+   "t": 17.05,
+   "txt": "ILVCE",
+   "sc": 0.692,
+   "x0": 0.0352,
+   "y0": 0.8688,
+   "x1": 0.1741,
+   "y1": 0.901,
+   "con": 53.6
+  },
+  {
+   "t": 19.7,
+   "txt": "Model",
+   "sc": 0.993,
+   "x0": 0.1963,
+   "y0": 0.1375,
+   "x1": 0.2926,
+   "y1": 0.1573,
+   "con": 133.3
+  },
+  {
+   "t": 19.7,
+   "txt": "Opus5.5",
+   "sc": 0.997,
+   "x0": 0.2204,
+   "y0": 0.1771,
+   "x1": 0.3815,
+   "y1": 0.2062,
+   "con": 199.5
+  },
+  {
+   "t": 19.7,
+   "txt": "Claude Opus 5.5 and",
+   "sc": 0.963,
+   "x0": 0.2944,
+   "y0": 0.6906,
+   "x1": 0.7093,
+   "y1": 0.726,
+   "con": 132.0
+  },
+  {
+   "t": 19.7,
+   "txt": "EX",
+   "sc": 0.873,
+   "x0": 0.1111,
+   "y0": 0.8521,
+   "x1": 0.1463,
+   "y1": 0.8635,
+   "con": 92.2
+  },
+  {
+   "t": 19.7,
+   "txt": "LHCE",
+   "sc": 0.721,
+   "x0": 0.037,
+   "y0": 0.8708,
+   "x1": 0.1611,
+   "y1": 0.9,
+   "con": 52.0
+  },
+  {
+   "t": 22.38,
+   "txt": "Number two is giving",
+   "sc": 0.996,
+   "x0": 0.2778,
+   "y0": 0.6906,
+   "x1": 0.7204,
+   "y1": 0.7271,
+   "con": 79.0
+  },
+  {
+   "t": 25.34,
+   "txt": "194,000",
+   "sc": 0.991,
+   "x0": 0.1037,
+   "y0": 0.1521,
+   "x1": 0.1519,
+   "y1": 0.1635,
+   "con": 73.0
+  },
+  {
+   "t": 25.34,
+   "txt": "venue",
+   "sc": 0.993,
+   "x0": 0.1407,
+   "y0": 0.299,
+   "x1": 0.2593,
+   "y1": 0.325,
+   "con": 221.0
+  },
+  {
+   "t": 25.34,
+   "txt": "samples of reels that",
+   "sc": 0.98,
+   "x0": 0.2926,
+   "y0": 0.6906,
+   "x1": 0.7093,
+   "y1": 0.7271,
+   "con": 86.6
+  },
+  {
+   "t": 26.65,
+   "txt": "This gives Claude a",
+   "sc": 0.98,
+   "x0": 0.3093,
+   "y0": 0.6917,
+   "x1": 0.6963,
+   "y1": 0.726,
+   "con": 150.0
+  },
+  {
+   "t": 28.38,
+   "txt": "BURGUNDY",
+   "sc": 0.992,
+   "x0": 0.5648,
+   "y0": 0.1417,
+   "x1": 0.6648,
+   "y1": 0.1552,
+   "con": 83.0
+  },
+  {
+   "t": 28.38,
+   "txt": "#6B2027",
+   "sc": 0.992,
+   "x0": 0.5519,
+   "y0": 0.1604,
+   "x1": 0.6815,
+   "y1": 0.1792,
+   "con": 181.1
+  },
+  {
+   "t": 28.38,
+   "txt": "the aesthetic should",
+   "sc": 0.998,
+   "x0": 0.3,
+   "y0": 0.6917,
+   "x1": 0.7037,
+   "y1": 0.7229,
+   "con": 77.0
+  },
+  {
+   "t": 29.62,
+   "txt": "I'm putting together the",
+   "sc": 0.984,
+   "x0": 0.2519,
+   "y0": 0.6917,
+   "x1": 0.7481,
+   "y1": 0.7271,
+   "con": 82.0
+  },
+  {
+   "t": 30.96,
+   "txt": "Mini course",
+   "sc": 0.987,
+   "x0": 0.1741,
+   "y0": 0.3583,
+   "x1": 0.4093,
+   "y1": 0.3948,
+   "con": 130.0
+  },
+  {
+   "t": 30.96,
+   "txt": "on how you can",
+   "sc": 0.933,
+   "x0": 0.337,
+   "y0": 0.6948,
+   "x1": 0.6611,
+   "y1": 0.7229,
+   "con": 75.0
+  },
+  {
+   "t": 33.82,
+   "txt": "Requi ements",
+   "sc": 0.975,
+   "x0": 0.3185,
+   "y0": 0.1719,
+   "x1": 0.6833,
+   "y1": 0.2177,
+   "con": 157.0
+  },
+  {
+   "t": 33.82,
+   "txt": "Video editing experience",
+   "sc": 0.96,
+   "x0": 0.2222,
+   "y0": 0.2427,
+   "x1": 0.7463,
+   "y1": 0.276,
+   "con": 199.0
+  },
+  {
+   "t": 33.82,
+   "txt": "Alexperience",
+   "sc": 0.994,
+   "x0": 0.3667,
+   "y0": 0.2969,
+   "x1": 0.6407,
+   "y1": 0.325,
+   "con": 214.0
+  },
+  {
+   "t": 33.82,
+   "txt": "You don't need video",
+   "sc": 0.953,
+   "x0": 0.2926,
+   "y0": 0.6937,
+   "x1": 0.7111,
+   "y1": 0.7219,
+   "con": 162.0
+  },
+  {
+   "t": 35.62,
+   "txt": "and it's going",
+   "sc": 0.995,
+   "x0": 0.1963,
+   "y0": 0.2833,
+   "x1": 0.8,
+   "y1": 0.3448,
+   "con": 189.0
+  },
+  {
+   "t": 35.62,
+   "txt": "to be so simple",
+   "sc": 0.955,
+   "x0": 0.163,
+   "y0": 0.3583,
+   "x1": 0.8333,
+   "y1": 0.4094,
+   "con": 61.0
+  },
+  {
+   "t": 36.59,
+   "txt": "that even your",
+   "sc": 0.937,
+   "x0": 0.1778,
+   "y0": 0.2823,
+   "x1": 0.8259,
+   "y1": 0.3427,
+   "con": 191.0
+  },
+  {
+   "t": 36.59,
+   "txt": "grandma",
+   "sc": 0.991,
+   "x0": 0.263,
+   "y0": 0.3469,
+   "x1": 0.7407,
+   "y1": 0.4094,
+   "con": 38.0
+  },
+  {
+   "t": 38.52,
+   "txt": "people test it out",
+   "sc": 0.961,
+   "x0": 0.3315,
+   "y0": 0.6875,
+   "x1": 0.6722,
+   "y1": 0.7292,
+   "con": 79.0
+  },
+  {
+   "t": 40.7,
+   "txt": "NivethiniJ·23h",
+   "sc": 0.97,
+   "x0": 0.1648,
+   "y0": 0.1292,
+   "x1": 0.35,
+   "y1": 0.1458,
+   "con": 167.1
+  },
+  {
+   "t": 40.7,
+   "txt": "Itested this and honestlyIwas so happy,thatI",
+   "sc": 0.946,
+   "x0": 0.1611,
+   "y0": 0.151,
+   "x1": 0.7519,
+   "y1": 0.1729,
+   "con": 138.2
+  },
+  {
+   "t": 40.7,
+   "txt": "didn'thave to touch anything thank you",
+   "sc": 0.952,
+   "x0": 0.1648,
+   "y0": 0.1729,
+   "x1": 0.7019,
+   "y1": 0.1948,
+   "con": 136.0
+  },
+  {
+   "t": 40.7,
+   "txt": "SarahHarvey·1m",
+   "sc": 0.949,
+   "x0": 0.163,
+   "y0": 0.224,
+   "x1": 0.3741,
+   "y1": 0.2437,
+   "con": 158.0
+  },
+  {
+   "t": 40.7,
+   "txt": "This is amazing,l'm completely new toworking with",
+   "sc": 0.936,
+   "x0": 0.1648,
+   "y0": 0.2458,
+   "x1": 0.8167,
+   "y1": 0.2677,
+   "con": 141.0
+  },
+  {
+   "t": 40.7,
+   "txt": "Claude...the endresulti'mreally impressedwith.@",
+   "sc": 0.946,
+   "x0": 0.1648,
+   "y0": 0.2687,
+   "x1": 0.8204,
+   "y1": 0.2896,
+   "con": 137.0
+  },
+  {
+   "t": 40.7,
+   "txt": "DebdeRaad·12h",
+   "sc": 0.939,
+   "x0": 0.1667,
+   "y0": 0.3219,
+   "x1": 0.3685,
+   "y1": 0.3365,
+   "con": 195.5
+  },
+  {
+   "t": 40.7,
+   "txt": "Videoeditingusedtotakemehours,andnowl've",
+   "sc": 0.961,
+   "x0": 0.1648,
+   "y0": 0.3427,
+   "x1": 0.7926,
+   "y1": 0.3635,
+   "con": 143.0
+  },
+  {
+   "t": 40.7,
+   "txt": "producedasamplevideowithin anhourusingyour",
+   "sc": 0.983,
+   "x0": 0.1667,
+   "y0": 0.3656,
+   "x1": 0.8056,
+   "y1": 0.3854,
+   "con": 148.0
+  },
+  {
+   "t": 40.7,
+   "txt": "GitHubskill.",
+   "sc": 0.96,
+   "x0": 0.1667,
+   "y0": 0.3875,
+   "x1": 0.3185,
+   "y1": 0.4062,
+   "con": 157.0
+  },
+  {
+   "t": 40.7,
+   "txt": "I'm releasing it next",
+   "sc": 0.973,
+   "x0": 0.2981,
+   "y0": 0.6927,
+   "x1": 0.7019,
+   "y1": 0.725,
+   "con": 74.0
+  },
+  {
+   "t": 41.38,
+   "txt": "MINI COURSE",
+   "sc": 0.967,
+   "x0": 0.1815,
+   "y0": 0.1354,
+   "x1": 0.3444,
+   "y1": 0.15,
+   "con": 125.9
+  },
+  {
+   "t": 41.38,
+   "txt": "JUSTYN.AI",
+   "sc": 0.989,
+   "x0": 0.6815,
+   "y0": 0.1354,
+   "x1": 0.8167,
+   "y1": 0.151,
+   "con": 110.6
+  },
+  {
+   "t": 41.38,
+   "txt": "RELEASE DATE",
+   "sc": 0.991,
+   "x0": 0.1815,
+   "y0": 0.2573,
+   "x1": 0.3241,
+   "y1": 0.2698,
+   "con": 69.0
+  },
+  {
+   "t": 41.38,
+   "txt": "I'm releasing it next",
+   "sc": 0.993,
+   "x0": 0.2981,
+   "y0": 0.6917,
+   "x1": 0.7037,
+   "y1": 0.726,
+   "con": 150.0
+  },
+  {
+   "t": 42.23,
+   "txt": "WAITLIST",
+   "sc": 0.995,
+   "x0": 0.1815,
+   "y0": 0.1354,
+   "x1": 0.3,
+   "y1": 0.149,
+   "con": 120.9
+  },
+  {
+   "t": 42.23,
+   "txt": "MINI COURSE",
+   "sc": 0.956,
+   "x0": 0.6537,
+   "y0": 0.1354,
+   "x1": 0.8167,
+   "y1": 0.1479,
+   "con": 131.0
+  },
+  {
+   "t": 42.23,
+   "txt": "No.1",
+   "sc": 0.994,
+   "x0": 0.1759,
+   "y0": 0.1677,
+   "x1": 0.2463,
+   "y1": 0.1906,
+   "con": 76.0
+  },
+  {
+   "t": 42.23,
+   "txt": "No.2",
+   "sc": 0.994,
+   "x0": 0.1796,
+   "y0": 0.1979,
+   "x1": 0.25,
+   "y1": 0.2198,
+   "con": 83.0
+  },
+  {
+   "t": 42.23,
+   "txt": "No.3",
+   "sc": 0.978,
+   "x0": 0.1796,
+   "y0": 0.2281,
+   "x1": 0.25,
+   "y1": 0.251,
+   "con": 72.5
+  },
+  {
+   "t": 42.23,
+   "txt": "to be first in",
+   "sc": 0.989,
+   "x0": 0.3741,
+   "y0": 0.6906,
+   "x1": 0.6222,
+   "y1": 0.724,
+   "con": 137.0
+  },
+  {
+   "t": 47.85,
+   "txt": "And number three is",
+   "sc": 0.974,
+   "x0": 0.2944,
+   "y0": 0.6906,
+   "x1": 0.7074,
+   "y1": 0.7229,
+   "con": 76.0
+  },
+  {
+   "t": 48.15,
+   "txt": "And number three is",
+   "sc": 0.943,
+   "x0": 0.2926,
+   "y0": 0.6917,
+   "x1": 0.7111,
+   "y1": 0.7229,
+   "con": 125.0
+  },
+  {
+   "t": 53.48,
+   "txt": "This speeds up the",
+   "sc": 0.963,
+   "x0": 0.3148,
+   "y0": 0.6906,
+   "x1": 0.6889,
+   "y1": 0.726,
+   "con": 77.0
+  }
+ ],
+ "overlays": [
+  {
+   "tipo": "overlay",
+   "t0": 13.03,
+   "t1": 13.83,
+   "caja": [
+    0.111,
+    0.125,
+    0.889,
+    0.688
+   ],
+   "fuente": "solo_salida",
+   "paso": 75.6,
+   "relleno": 0.47,
+   "anillo_en_movimiento": 0.26,
+   "requiere_texto": true,
+   "plateau": [
+    13.03,
+    13.63
+   ],
+   "_caja_b": [
+    4,
+    22,
+    2,
+    16
+   ],
+   "_ts": [
+    13.33
+   ],
+   "textos": [
+    {
+     "t": 13.33,
+     "texto": "ZERO",
+     "caja": [
+      0.037,
+      0.137,
+      0.95,
+      0.381
+     ],
+     "contraste": 245.0,
+     "h": 0.2447
+    }
+   ],
+   "apertura": {
+    "duracion_s": 0.5,
+    "antes_s": 0.5,
+    "despues_s": 0.0,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   },
+   "salida": {
+    "duracion_s": 0.3,
+    "antes_s": 0.33,
+    "despues_s": 0.0,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   }
+  },
+  {
+   "tipo": "overlay",
+   "t0": 16.03,
+   "t1": 16.53,
+   "caja": [
+    0.167,
+    0.156,
+    0.833,
+    0.344
+   ],
+   "fuente": "solo_entrada",
+   "paso": 43.5,
+   "relleno": 0.83,
+   "anillo_en_movimiento": 0.47,
+   "requiere_texto": true,
+   "plateau": [
+    16.17,
+    16.53
+   ],
+   "_caja_b": [
+    5,
+    11,
+    3,
+    15
+   ],
+   "_ts": [
+    16.35
+   ],
+   "textos": [
+    {
+     "t": 16.35,
+     "texto": "free",
+     "caja": [
+      0.376,
+      0.196,
+      0.685,
+      0.314
+     ],
+     "contraste": 66.0,
+     "h": 0.1177
+    }
+   ],
+   "apertura": {
+    "duracion_s": 0.67,
+    "antes_s": 0.43,
+    "despues_s": 0.23,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   },
+   "salida": {
+    "duracion_s": 0.23,
+    "antes_s": 0.5,
+    "despues_s": 0.0,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   }
+  },
+  {
+   "tipo": "overlay",
+   "t0": 16.87,
+   "t1": 18.9,
+   "caja": [
+    0.167,
+    0.125,
+    0.833,
+    0.531
+   ],
+   "fuente": "solo_salida",
+   "paso": 62.2,
+   "relleno": 0.74,
+   "anillo_en_movimiento": 0.44,
+   "requiere_texto": true,
+   "plateau": [
+    16.87,
+    17.2
+   ],
+   "_caja_b": [
+    4,
+    17,
+    3,
+    15
+   ],
+   "_ts": [
+    17.04
+   ],
+   "textos": [
+    {
+     "t": 17.35,
+     "texto": "PICK",
+     "caja": [
+      0.228,
+      0.118,
+      0.348,
+      0.144
+     ],
+     "contraste": 149.0,
+     "h": 0.026
+    },
+    {
+     "t": 18.8,
+     "texto": "Model",
+     "caja": [
+      0.196,
+      0.138,
+      0.293,
+      0.157
+     ],
+     "contraste": 133.0,
+     "h": 0.0198
+    },
+    {
+     "t": 18.8,
+     "texto": "Chooseamodel",
+     "caja": [
+      0.228,
+      0.181,
+      0.493,
+      0.202
+     ],
+     "contraste": 92.0,
+     "h": 0.0209
+    },
+    {
+     "t": 18.8,
+     "texto": "CLAUDE",
+     "caja": [
+      0.193,
+      0.266,
+      0.304,
+      0.283
+     ],
+     "contraste": 89.0,
+     "h": 0.0177
+    },
+    {
+     "t": 18.8,
+     "texto": "Opus5.5 Sonnet5.5 Haiku 5.5",
+     "caja": [
+      0.193,
+      0.297,
+      0.38,
+      0.412
+     ],
+     "contraste": 176.0,
+     "h": 0.0229
+    }
+   ],
+   "apertura": {
+    "duracion_s": 0.07,
+    "antes_s": 0.3,
+    "despues_s": 0.0,
+    "tipo": "seco"
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 0.02,
+     "huella": {
+      "fill0": 0.26,
+      "area0": 0.07,
+      "ke": 18
+     },
+     "nit0": 2.39,
+     "brillo0": 118.1,
+     "contraste0": 1.33,
+     "mov_ke": 24
+    }
+   }
+  },
+  {
+   "tipo": "overlay",
+   "t0": 17.03,
+   "t1": 18.4,
+   "caja": [
+    0.167,
+    0.125,
+    0.833,
+    0.25
+   ],
+   "fuente": "solo_salida",
+   "paso": 147.0,
+   "relleno": 0.96,
+   "anillo_en_movimiento": 0.07,
+   "requiere_texto": true,
+   "plateau": [
+    17.03,
+    17.67
+   ],
+   "_caja_b": [
+    4,
+    8,
+    3,
+    15
+   ],
+   "_ts": [
+    17.35
+   ],
+   "textos": [
+    {
+     "t": 17.35,
+     "texto": "PICK",
+     "caja": [
+      0.228,
+      0.118,
+      0.348,
+      0.144
+     ],
+     "contraste": 149.0,
+     "h": 0.026
+    }
+   ],
+   "apertura": {
+    "tipo": null,
+    "motivo": "el cambio empieza fuera de la ventana"
+   },
+   "salida": {
+    "duracion_s": 0.13,
+    "antes_s": 0.13,
+    "despues_s": 0.0,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   }
+  },
+  {
+   "tipo": "overlay",
+   "t0": 17.03,
+   "t1": 17.57,
+   "caja": [
+    0.222,
+    0.094,
+    0.611,
+    0.156
+   ],
+   "fuente": "solo_salida",
+   "paso": 29.0,
+   "relleno": 0.93,
+   "anillo_en_movimiento": 0.22,
+   "requiere_texto": true,
+   "plateau": [
+    17.03,
+    17.33
+   ],
+   "_caja_b": [
+    3,
+    5,
+    4,
+    11
+   ],
+   "_ts": [
+    17.18
+   ],
+   "textos": [
+    {
+     "t": 17.35,
+     "texto": "PICK",
+     "caja": [
+      0.228,
+      0.118,
+      0.348,
+      0.144
+     ],
+     "contraste": 149.0,
+     "h": 0.026
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 0.0,
+     "nit0": 0.35,
+     "sigma0": 0.9,
+     "nit_gruesa0": 0.4,
+     "nit_ke": null,
+     "brillo0": 4.9,
+     "contraste0": 0.37,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "duracion_s": 0.4,
+    "antes_s": 0.5,
+    "despues_s": 0.0,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   }
+  },
+  {
+   "tipo": "overlay",
+   "t0": 19.57,
+   "t1": 21.57,
+   "caja": [
+    0.167,
+    0.094,
+    1.0,
+    0.531
+   ],
+   "fuente": "solo_entrada",
+   "paso": 116.8,
+   "relleno": 0.64,
+   "anillo_en_movimiento": 0.27,
+   "requiere_texto": true,
+   "plateau": [
+    21.1,
+    21.57
+   ],
+   "_caja_b": [
+    3,
+    17,
+    3,
+    18
+   ],
+   "_ts": [
+    21.34
+   ],
+   "textos": [
+    {
+     "t": 20.9,
+     "texto": "HIGH",
+     "caja": [
+      0.461,
+      0.133,
+      0.537,
+      0.15
+     ],
+     "contraste": 90.0,
+     "h": 0.0167
+    },
+    {
+     "t": 20.9,
+     "texto": "MEDIUM",
+     "caja": [
+      0.209,
+      0.202,
+      0.319,
+      0.218
+     ],
+     "contraste": 144.6,
+     "h": 0.0156
+    },
+    {
+     "t": 20.9,
+     "texto": "EFFORT",
+     "caja": [
+      0.42,
+      0.355,
+      0.572,
+      0.373
+     ],
+     "contraste": 157.0,
+     "h": 0.0177
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 0.61,
+     "huella": {
+      "fill0": 0.66,
+      "area0": 0.87,
+      "ke": 14
+     },
+     "nit0": 0.58,
+     "sigma0": 0.9,
+     "nit_gruesa0": 0.62,
+     "nit_ke": 13,
+     "brillo0": 43.9,
+     "contraste0": 1.54,
+     "mov_ke": 9
+    }
+   },
+   "salida": {
+    "duracion_s": 0.73,
+    "antes_s": 0.37,
+    "despues_s": 0.37,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   }
+  },
+  {
+   "tipo": "overlay",
+   "t0": 23.7,
+   "t1": 24.27,
+   "caja": [
+    0.056,
+    0.219,
+    1.0,
+    0.688
+   ],
+   "fuente": "par_quieto",
+   "paso": 47.8,
+   "relleno": 0.41,
+   "anillo_en_movimiento": 0.29,
+   "requiere_texto": true,
+   "plateau": [
+    23.87,
+    24.23
+   ],
+   "_caja_b": [
+    7,
+    22,
+    1,
+    18
+   ],
+   "_ts": [
+    24.05
+   ],
+   "textos": [
+    {
+     "t": 24.05,
+     "texto": "TYPEFACE",
+     "caja": [
+      0.459,
+      0.264,
+      0.543,
+      0.274
+     ],
+     "contraste": 71.1,
+     "h": 0.0105
+    },
+    {
+     "t": 24.05,
+     "texto": "EB Garamond",
+     "caja": [
+      0.439,
+      0.277,
+      0.563,
+      0.295
+     ],
+     "contraste": 100.2,
+     "h": 0.0177
+    },
+    {
+     "t": 24.05,
+     "texto": "HOUSE OREEN #1F4032",
+     "caja": [
+      0.559,
+      0.288,
+      0.683,
+      0.334
+     ],
+     "contraste": 98.0,
+     "h": 0.0276
+    },
+    {
+     "t": 24.05,
+     "texto": "GOLD",
+     "caja": [
+      0.343,
+      0.295,
+      0.396,
+      0.312
+     ],
+     "contraste": 43.2,
+     "h": 0.0177
+    },
+    {
+     "t": 24.05,
+     "texto": "AONn08n8 #6B2827",
+     "caja": [
+      0.204,
+      0.308,
+      0.313,
+      0.36
+     ],
+     "contraste": 84.0,
+     "h": 0.0359
+    },
+    {
+     "t": 24.05,
+     "texto": "DEEP GREEN #143025",
+     "caja": [
+      0.685,
+      0.306,
+      0.802,
+      0.36
+     ],
+     "contraste": 100.0,
+     "h": 0.0385
+    },
+    {
+     "t": 24.05,
+     "texto": "CREAM",
+     "caja": [
+      0.828,
+      0.345,
+      0.894,
+      0.377
+     ],
+     "contraste": 75.4,
+     "h": 0.0323
+    },
+    {
+     "t": 24.05,
+     "texto": "#F3ECE0",
+     "caja": [
+      0.793,
+      0.351,
+      0.894,
+      0.401
+     ],
+     "contraste": 64.1,
+     "h": 0.05
+    },
+    {
+     "t": 24.05,
+     "texto": "Regular Italic",
+     "caja": [
+      0.465,
+      0.408,
+      0.537,
+      0.442
+     ],
+     "contraste": 78.0,
+     "h": 0.0167
+    }
+   ],
+   "apertura": {
+    "tipo": null,
+    "motivo": "el cambio empieza fuera de la ventana"
+   },
+   "salida": {
+    "duracion_s": 0.6,
+    "antes_s": 0.5,
+    "despues_s": 0.1,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   }
+  }
+ ],
+ "planos_de_cortes": [
+  {
+   "t0": 0.0,
+   "t1": 0.77
+  },
+  {
+   "t0": 0.77,
+   "t1": 2.73
+  },
+  {
+   "t0": 2.73,
+   "t1": 3.83
+  },
+  {
+   "t0": 3.83,
+   "t1": 4.47
+  },
+  {
+   "t0": 4.47,
+   "t1": 9.47
+  },
+  {
+   "t0": 9.47,
+   "t1": 9.97
+  },
+  {
+   "t0": 9.97,
+   "t1": 11.53
+  },
+  {
+   "t0": 11.53,
+   "t1": 12.63
+  },
+  {
+   "t0": 12.63,
+   "t1": 16.7
+  },
+  {
+   "t0": 16.7,
+   "t1": 22.03,
+   "composicion": "split_h",
+   "costura": 0.731
+  },
+  {
+   "t0": 22.03,
+   "t1": 26.3,
+   "composicion": "split_h",
+   "costura": 0.731
+  },
+  {
+   "t0": 26.3,
+   "t1": 28.03
+  },
+  {
+   "t0": 28.03,
+   "t1": 29.27
+  },
+  {
+   "t0": 29.27,
+   "t1": 33.47
+  },
+  {
+   "t0": 33.47,
+   "t1": 35.27
+  },
+  {
+   "t0": 35.27,
+   "t1": 38.17,
+   "composicion": "insert",
+   "caja": [
+    0.556,
+    0.156,
+    0.778,
+    0.844
+   ]
+  },
+  {
+   "t0": 38.17,
+   "t1": 40.37,
+   "composicion": "split_v",
+   "costura": 0.933
+  },
+  {
+   "t0": 40.37,
+   "t1": 41.03,
+   "composicion": "split_v",
+   "costura": 0.933
+  },
+  {
+   "t0": 41.03,
+   "t1": 47.8,
+   "composicion": "insert",
+   "caja": [
+    0.167,
+    0.094,
+    0.944,
+    0.454
+   ]
+  },
+  {
+   "t0": 47.8,
+   "t1": 56.3
+  }
+ ],
+ "planos_medidos": [
+  {
+   "movimiento": {
+    "act_10fps": 6.92,
+    "dif_principio_fin": 20.71,
+    "n_cuadros": 13,
+    "n_pares": 5,
+    "margen_cuadros": [
+     3,
+     7
+    ],
+    "residuo": 21.0,
+    "rho1": 1.014,
+    "rho2": 1.009,
+    "transformacion": {
+     "escala": 1.01,
+     "tx": -0.018,
+     "ty": 0.005
+    },
+    "cola": 0.399,
+    "cola2": 0.304,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 0.1,
+     "t1": 0.5,
+     "zona": null,
+     "energia": null,
+     "activo": null
+    }
+   ],
+   "apertura": {
+    "tipo": null,
+    "motivo": "inicio del video"
+   },
+   "salida": {
+    "duracion_s": 0.5,
+    "antes_s": 0.5,
+    "despues_s": 0.0,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 3.61,
+    "dif_principio_fin": 15.94,
+    "n_cuadros": 40,
+    "n_pares": 14,
+    "margen_cuadros": [
+     7,
+     10
+    ],
+    "residuo": 16.87,
+    "rho1": 1.058,
+    "rho2": 1.061,
+    "transformacion": {
+     "escala": 0.999,
+     "tx": 0.002,
+     "ty": -0.001
+    },
+    "cola": 0.217,
+    "cola2": 0.146,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 1.03,
+     "t1": 2.33,
+     "zona": "centro-izq",
+     "energia": 3.32,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "duracion_s": 0.5,
+    "antes_s": 0.5,
+    "despues_s": 0.0,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   },
+   "salida": {
+    "duracion_s": 0.23,
+    "antes_s": 0.2,
+    "despues_s": 0.03,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 0.0,
+    "dif_principio_fin": 0.19,
+    "n_cuadros": 22,
+    "n_pares": 8,
+    "margen_cuadros": [
+     4,
+     6
+    ],
+    "movimiento": "fijo"
+   },
+   "apertura": {
+    "duracion_s": 0.23,
+    "antes_s": 0.2,
+    "despues_s": 0.03,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   },
+   "salida": {
+    "duracion_s": 0.17,
+    "antes_s": 0.1,
+    "despues_s": 0.07,
+    "tipo": null,
+    "transicion": "deslizamiento",
+    "motivo": "se mueven los dos planos: transicion"
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 1.42,
+    "dif_principio_fin": 2.23,
+    "n_cuadros": 8,
+    "n_pares": 3,
+    "margen_cuadros": [
+     5,
+     6
+    ],
+    "residuo": 2.82,
+    "rho1": 1.263,
+    "rho2": 1.246,
+    "transformacion": {
+     "escala": 0.999,
+     "tx": -0.001,
+     "ty": 0.003
+    },
+    "cola": 0.035,
+    "cola2": 0.008,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 4.0,
+     "t1": 4.23,
+     "zona": null,
+     "energia": null,
+     "activo": null
+    }
+   ],
+   "apertura": {
+    "duracion_s": 0.17,
+    "antes_s": 0.1,
+    "despues_s": 0.07,
+    "tipo": null,
+    "transicion": "deslizamiento",
+    "motivo": "se mueven los dos planos: transicion"
+   },
+   "salida": {
+    "duracion_s": 0.23,
+    "antes_s": 0.23,
+    "despues_s": 0.0,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 9.77,
+    "dif_principio_fin": 60.27,
+    "n_cuadros": 113,
+    "n_pares": 38,
+    "margen_cuadros": [
+     18,
+     18
+    ],
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 5.1,
+     "t1": 8.8,
+     "zona": "abajo-izq",
+     "energia": 18.19,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "duracion_s": 0.23,
+    "antes_s": 0.23,
+    "despues_s": 0.0,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   },
+   "salida": {
+    "duracion_s": 0.03,
+    "antes_s": 0.4,
+    "despues_s": 0.0,
+    "tipo": "seco"
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 9.53,
+    "dif_principio_fin": 19.06,
+    "n_cuadros": 8,
+    "n_pares": 3,
+    "margen_cuadros": [
+     2,
+     4
+    ],
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 9.57,
+     "t1": 9.8,
+     "zona": null,
+     "energia": null,
+     "activo": null
+    }
+   ],
+   "apertura": {
+    "duracion_s": 0.03,
+    "antes_s": 0.4,
+    "despues_s": 0.0,
+    "tipo": "seco"
+   },
+   "salida": {
+    "duracion_s": 0.23,
+    "antes_s": 0.2,
+    "despues_s": 0.03,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 0.37,
+    "dif_principio_fin": 9.27,
+    "n_cuadros": 34,
+    "n_pares": 12,
+    "margen_cuadros": [
+     5,
+     6
+    ],
+    "residuo": 3.86,
+    "rho1": 0.417,
+    "rho2": 0.42,
+    "transformacion": {
+     "escala": 1.0,
+     "tx": -0.001,
+     "ty": -0.011
+    },
+    "cola": 0.052,
+    "cola2": 0.051,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 10.17,
+     "t1": 10.47,
+     "zona": "centro-der",
+     "energia": 10.05,
+     "activo": true
+    },
+    {
+     "t0": 10.47,
+     "t1": 11.27,
+     "zona": "centro-der",
+     "energia": 0.66,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "duracion_s": 0.23,
+    "antes_s": 0.2,
+    "despues_s": 0.03,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   },
+   "salida": {
+    "duracion_s": 0.17,
+    "antes_s": 0.1,
+    "despues_s": 0.07,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 7.1,
+    "dif_principio_fin": 24.38,
+    "n_cuadros": 23,
+    "n_pares": 8,
+    "margen_cuadros": [
+     5,
+     4
+    ],
+    "residuo": 31.37,
+    "rho1": 1.287,
+    "rho2": 1.369,
+    "transformacion": {
+     "escala": 1.115,
+     "tx": -0.028,
+     "ty": -0.074
+    },
+    "cola": 0.442,
+    "cola2": 0.427,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 11.7,
+     "t1": 12.4,
+     "zona": "abajo-der",
+     "energia": 8.62,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "duracion_s": 0.17,
+    "antes_s": 0.1,
+    "despues_s": 0.07,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.25,
+     "brillo0": 6.9,
+     "contraste0": 1.17,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 6.0,
+    "dif_principio_fin": 31.26,
+    "n_cuadros": 86,
+    "n_pares": 29,
+    "margen_cuadros": [
+     15,
+     21
+    ],
+    "residuo": 31.61,
+    "rho1": 1.011,
+    "rho2": 1.673,
+    "transformacion": {
+     "escala": 0.998,
+     "tx": 0.009,
+     "ty": 0.013
+    },
+    "cola": 0.493,
+    "cola2": 0.628,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 13.13,
+     "t1": 15.93,
+     "zona": "abajo-der",
+     "energia": 8.22,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.93,
+     "brillo0": 20.6,
+     "contraste0": 0.76,
+     "mov_ke": 34
+    }
+   },
+   "salida": {
+    "duracion_s": 0.53,
+    "antes_s": 0.5,
+    "despues_s": 0.03,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   }
+  },
+  {
+   "movimiento": {
+    "movimiento": "video",
+    "motivo": "split sin mitad de a-roll identificable: una mitad es video"
+   },
+   "movimiento_mitades": {
+    "mitad_a": {
+     "act_10fps": 3.88,
+     "dif_principio_fin": 21.05,
+     "n_cuadros": 121,
+     "n_pares": 41,
+     "margen_cuadros": [
+      19,
+      19
+     ],
+     "residuo": 27.79,
+     "rho1": 1.32,
+     "rho2": 1.72,
+     "transformacion": {
+      "escala": 0.846,
+      "tx": -0.09,
+      "ty": -0.027
+     },
+     "cola": 0.624,
+     "cola2": 0.817,
+     "movimiento": "video"
+    },
+    "mitad_b": {
+     "act_10fps": 13.06,
+     "dif_principio_fin": 25.72,
+     "n_cuadros": 121,
+     "n_pares": 41,
+     "margen_cuadros": [
+      19,
+      19
+     ],
+     "movimiento": "video"
+    },
+    "persiste": [
+     false,
+     false
+    ]
+   },
+   "actividad_tramos": [],
+   "apertura": {
+    "duracion_s": 0.53,
+    "antes_s": 0.5,
+    "despues_s": 0.03,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   },
+   "salida": {
+    "duracion_s": 0.1,
+    "antes_s": 0.2,
+    "despues_s": 0.0,
+    "tipo": "seco"
+   }
+  },
+  {
+   "movimiento": {
+    "movimiento": "video",
+    "motivo": "split sin mitad de a-roll identificable: una mitad es video"
+   },
+   "movimiento_mitades": {
+    "mitad_a": {
+     "act_10fps": 10.95,
+     "dif_principio_fin": 24.0,
+     "n_cuadros": 98,
+     "n_pares": 33,
+     "margen_cuadros": [
+      15,
+      15
+     ],
+     "residuo": 27.26,
+     "rho1": 1.136,
+     "rho2": 1.356,
+     "transformacion": {
+      "escala": 1.002,
+      "tx": 0.143,
+      "ty": -0.194
+     },
+     "cola": 0.557,
+     "cola2": 0.533,
+     "movimiento": "video"
+    },
+    "mitad_b": {
+     "act_10fps": 0.83,
+     "dif_principio_fin": 3.13,
+     "n_cuadros": 98,
+     "n_pares": 33,
+     "margen_cuadros": [
+      15,
+      15
+     ],
+     "residuo": 53.0,
+     "movimiento": "video"
+    },
+    "persiste": [
+     false,
+     false
+    ]
+   },
+   "actividad_tramos": [],
+   "apertura": {
+    "duracion_s": 0.1,
+    "antes_s": 0.2,
+    "despues_s": 0.0,
+    "tipo": "seco"
+   },
+   "salida": {
+    "duracion_s": 0.2,
+    "antes_s": 0.17,
+    "despues_s": 0.03,
+    "tipo": null,
+    "transicion": "deslizamiento",
+    "motivo": "se mueven los dos planos: transicion"
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 23.09,
+    "dif_principio_fin": 22.63,
+    "n_cuadros": 28,
+    "n_pares": 10,
+    "margen_cuadros": [
+     6,
+     17
+    ],
+    "residuo": 21.63,
+    "rho1": 0.956,
+    "rho2": 0.928,
+    "transformacion": {
+     "escala": 0.99,
+     "tx": -0.038,
+     "ty": -0.007
+    },
+    "cola": 0.562,
+    "cola2": 0.776,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 26.5,
+     "t1": 27.4,
+     "zona": "abajo-der",
+     "energia": 23.73,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "duracion_s": 0.2,
+    "antes_s": 0.17,
+    "despues_s": 0.03,
+    "tipo": null,
+    "transicion": "deslizamiento",
+    "motivo": "se mueven los dos planos: transicion"
+   },
+   "salida": {
+    "duracion_s": 0.4,
+    "antes_s": 0.5,
+    "despues_s": 0.0,
+    "tipo": null,
+    "transicion": "deslizamiento",
+    "motivo": "se mueven los dos planos: transicion"
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 23.71,
+    "dif_principio_fin": 30.68,
+    "n_cuadros": 21,
+    "n_pares": 7,
+    "margen_cuadros": [
+     4,
+     12
+    ],
+    "residuo": 26.38,
+    "rho1": 0.86,
+    "rho2": 0.957,
+    "transformacion": {
+     "escala": 0.986,
+     "tx": -0.004,
+     "ty": 0.039
+    },
+    "cola": 0.756,
+    "cola2": 0.903,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 28.17,
+     "t1": 28.47,
+     "zona": "centro-der",
+     "energia": 33.37,
+     "activo": true
+    },
+    {
+     "t0": 28.47,
+     "t1": 28.77,
+     "zona": "abajo-izq",
+     "energia": 14.57,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "duracion_s": 0.4,
+    "antes_s": 0.5,
+    "despues_s": 0.0,
+    "tipo": null,
+    "transicion": "deslizamiento",
+    "motivo": "se mueven los dos planos: transicion"
+   },
+   "salida": {
+    "duracion_s": 0.43,
+    "antes_s": 0.4,
+    "despues_s": 0.03,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 0.74,
+    "dif_principio_fin": 22.76,
+    "n_cuadros": 95,
+    "n_pares": 32,
+    "margen_cuadros": [
+     15,
+     15
+    ],
+    "residuo": 37.39,
+    "rho1": 1.643,
+    "rho2": 1.448,
+    "transformacion": {
+     "escala": 1.195,
+     "tx": 1.217,
+     "ty": 0.77
+    },
+    "cola": 0.626,
+    "cola2": 0.654,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 29.8,
+     "t1": 32.9,
+     "zona": "arriba-izq",
+     "energia": 1.43,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "duracion_s": 0.43,
+    "antes_s": 0.4,
+    "despues_s": 0.03,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.8,
+     "brillo0": 28.8,
+     "contraste0": 1.32,
+     "mov_ke": 10,
+     "geo": {
+      "escala": 0.962,
+      "tx": 0.017,
+      "ty": 0.054,
+      "encadenado": true,
+      "rho": 1.7,
+      "mov_rel": 9.3
+     }
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 0.8,
+    "dif_principio_fin": 2.23,
+    "n_cuadros": 37,
+    "n_pares": 13,
+    "margen_cuadros": [
+     6,
+     10
+    ],
+    "residuo": 3.05,
+    "rho1": 1.37,
+    "rho2": 1.486,
+    "transformacion": {
+     "escala": 1.002,
+     "tx": -0.003,
+     "ty": -0.001
+    },
+    "cola": 0.056,
+    "cola2": 0.041,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 33.7,
+     "t1": 34.6,
+     "zona": "arriba-der",
+     "energia": 0.41,
+     "activo": true
+    },
+    {
+     "t0": 34.6,
+     "t1": 34.9,
+     "zona": "abajo-der",
+     "energia": 1.11,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.02,
+     "brillo0": 0.3,
+     "contraste0": 1.01,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "duracion_s": 0.2,
+    "antes_s": 0.2,
+    "despues_s": 0.0,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 5.5,
+    "dif_principio_fin": 22.15,
+    "n_cuadros": 66,
+    "n_pares": 22,
+    "margen_cuadros": [
+     10,
+     10
+    ],
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 35.63,
+     "t1": 37.73,
+     "zona": "centro-der",
+     "energia": 3.02,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "duracion_s": 0.3,
+    "antes_s": 0.33,
+    "despues_s": 0.0,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.03,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 1.0,
+     "nit0": 0.18,
+     "sigma0": 2.5,
+     "nit_gruesa0": 0.31,
+     "nit_ke": 2,
+     "brillo0": 16.6,
+     "contraste0": 0.94,
+     "mov_ke": 13,
+     "geo": {
+      "escala": 1.029,
+      "tx": -0.319,
+      "ty": 0.058,
+      "rho": 0.63,
+      "mov_rel": 3.5
+     }
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 8.27,
+    "dif_principio_fin": 14.35,
+    "n_cuadros": 23,
+    "n_pares": 8,
+    "margen_cuadros": [
+     21,
+     21
+    ],
+    "residuo": 16.03,
+    "rho1": 1.118,
+    "rho2": 1.106,
+    "transformacion": {
+     "escala": 0.995,
+     "tx": -0.008,
+     "ty": -0.003
+    },
+    "cola": 0.265,
+    "cola2": 0.185,
+    "movimiento": "video",
+    "motivo": "mitad de b-roll (la otra queda igual al vecino: a-roll)"
+   },
+   "movimiento_mitades": {
+    "mitad_a": {
+     "act_10fps": 8.27,
+     "dif_principio_fin": 14.35,
+     "n_cuadros": 23,
+     "n_pares": 8,
+     "margen_cuadros": [
+      21,
+      21
+     ],
+     "residuo": 16.03,
+     "rho1": 1.118,
+     "rho2": 1.106,
+     "transformacion": {
+      "escala": 0.995,
+      "tx": -0.008,
+      "ty": -0.003
+     },
+     "cola": 0.265,
+     "cola2": 0.185,
+     "movimiento": "video"
+    },
+    "mitad_b": {
+     "act_10fps": 0.6,
+     "dif_principio_fin": 1.45,
+     "n_cuadros": 23,
+     "n_pares": 8,
+     "margen_cuadros": [
+      21,
+      21
+     ],
+     "movimiento": "video"
+    },
+    "persiste": [
+     false,
+     true
+    ],
+    "broll": "a"
+   },
+   "actividad_tramos": [],
+   "apertura": {
+    "duracion_s": 0.7,
+    "antes_s": 0.13,
+    "despues_s": 0.57,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   },
+   "salida": {
+    "duracion_s": 1.2,
+    "antes_s": 0.5,
+    "despues_s": 0.7,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   }
+  },
+  {
+   "movimiento": {
+    "movimiento": "indeterminado",
+    "motivo": "mitad de b-roll (la otra queda igual al vecino: a-roll)",
+    "n_cuadros": 6,
+    "n_pares": 2
+   },
+   "movimiento_mitades": {
+    "mitad_a": {
+     "movimiento": "indeterminado",
+     "motivo": "2 cuadros comparables a 100 ms",
+     "n_cuadros": 6,
+     "n_pares": 2
+    },
+    "mitad_b": {
+     "movimiento": "indeterminado",
+     "motivo": "2 cuadros comparables a 100 ms",
+     "n_cuadros": 6,
+     "n_pares": 2
+    },
+    "persiste": [
+     false,
+     true
+    ],
+    "broll": "a"
+   },
+   "apertura": {
+    "duracion_s": 1.2,
+    "antes_s": 0.5,
+    "despues_s": 0.7,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   },
+   "salida": {
+    "duracion_s": 0.13,
+    "antes_s": 0.1,
+    "despues_s": 0.03,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 8.09,
+    "dif_principio_fin": 37.17,
+    "n_cuadros": 152,
+    "n_pares": 51,
+    "margen_cuadros": [
+     24,
+     27
+    ],
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 41.83,
+     "t1": 46.83,
+     "zona": "centro-der",
+     "energia": 6.53,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "duracion_s": 0.13,
+    "antes_s": 0.07,
+    "despues_s": 0.07,
+    "tipo": null,
+    "transicion": "fundido",
+    "motivo": "el plano anterior ya cambia (mezcla de los dos): transicion, no apertura"
+   },
+   "salida": {
+    "tipo": "desenfoque",
+    "duracion_s": 0.63,
+    "antes_s": 0.63,
+    "despues_s": 0.0,
+    "senal": {
+     "desenfoque": 2.39
+    },
+    "diag": {
+     "huella0": 0.93,
+     "nit0": 0.16,
+     "sigma0": 1.6,
+     "nit_gruesa0": 0.26,
+     "nit_ke": 19,
+     "brillo0": 44.3,
+     "contraste0": 0.57,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 13.62,
+    "dif_principio_fin": 25.0,
+    "n_cuadros": 193,
+    "n_pares": 65,
+    "margen_cuadros": [
+     31,
+     31
+    ],
+    "residuo": 18.33,
+    "rho1": 0.733,
+    "rho2": 0.84,
+    "transformacion": {
+     "escala": 1.022,
+     "tx": 0.043,
+     "ty": -0.039
+    },
+    "cola": 0.419,
+    "cola2": 0.637,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 48.83,
+     "t1": 55.23,
+     "zona": "abajo-der",
+     "energia": 16.92,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": null,
+    "transicion": "desenfoque",
+    "duracion_s": 0.74,
+    "antes_s": 0.47,
+    "despues_s": 0.27,
+    "motivo": "el otro plano tambien cambia (desenfoque 0.47 s): transicion, no apertura"
+   },
+   "salida": {
+    "tipo": null,
+    "motivo": "fin del video"
+   }
+  }
+ ],
+ "_tiempo_total_s": 21.18
+}

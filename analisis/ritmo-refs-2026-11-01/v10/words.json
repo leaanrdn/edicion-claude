@@ -1,0 +1,1488 @@
+{
+"language": "es",
+"text": "Así es como produzco más de 50 piezas de contenido al mes en tres cuentas distintas y nunca me quedo sin ideas. Hoy te voy a enseñar el sistema que yo uso, se llama Pillar Theme Topic Format. Esperate, espérate, espérate. Vamos por partes. Número 1, pilares. Para tus pilares vamos a escoger tres o cuatro que estén relacionados a tu nicho. En el paso 2 le vamos a sacar un tema a cada pilar y de cada tema vamos a sacar subtemas. Te voy a dar un ejemplo mejor para que entiendas. Si estos son tus pilares, estos podrían ser los temas de esos pilares y estos vendrían siendo los subtemas. Te lo dejo acá como para que lo entiendas un poquito mejor. Y ahora si el paso 3 son los formatos. Un mismo concepto de contenido se puede envolver en varios videos. Es decir, esto que tú estás viendo ahorita yo lo estoy haciendo hablando a la cámara pero lo podría hacer en voice over, en un carrusel, en un formato de lista o en todos estos otros. Viste de un concepto se pueden hacer muchos formatos. Comenta pilares y te mando una guía para que finalizas los tuyos y no te quedes en blanco frente a la cámara.",
+"words": [
+{
+"type": "word",
+"text": "Así",
+"start": 0.0,
+"end": 0.22,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "es",
+"start": 0.22,
+"end": 0.38,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "como",
+"start": 0.38,
+"end": 0.6,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "produzco",
+"start": 0.6,
+"end": 0.86,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "más",
+"start": 0.86,
+"end": 1.06,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "de",
+"start": 1.06,
+"end": 1.28,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "50",
+"start": 1.28,
+"end": 1.76,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "piezas",
+"start": 1.76,
+"end": 2.06,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "de",
+"start": 2.06,
+"end": 2.24,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "contenido",
+"start": 2.24,
+"end": 2.52,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "al",
+"start": 2.52,
+"end": 2.7,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "mes",
+"start": 2.7,
+"end": 2.86,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "en",
+"start": 2.86,
+"end": 3.24,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "tres",
+"start": 3.24,
+"end": 3.48,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "cuentas",
+"start": 3.48,
+"end": 3.88,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "distintas",
+"start": 3.88,
+"end": 4.36,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "y",
+"start": 4.36,
+"end": 4.6,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "nunca",
+"start": 4.6,
+"end": 5.04,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "me",
+"start": 5.04,
+"end": 5.3,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "quedo",
+"start": 5.3,
+"end": 5.48,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "sin",
+"start": 5.48,
+"end": 5.64,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "ideas.",
+"start": 5.64,
+"end": 6.06,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "Hoy",
+"start": 7.52,
+"end": 7.6,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "te",
+"start": 7.6,
+"end": 7.7,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "voy",
+"start": 7.7,
+"end": 7.78,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "a",
+"start": 7.78,
+"end": 7.78,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "enseñar",
+"start": 7.78,
+"end": 8.04,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "el",
+"start": 8.04,
+"end": 8.16,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "sistema",
+"start": 8.16,
+"end": 8.44,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "que",
+"start": 8.44,
+"end": 8.68,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "yo",
+"start": 8.68,
+"end": 8.94,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "uso,",
+"start": 8.94,
+"end": 9.16,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "se",
+"start": 9.3,
+"end": 9.42,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "llama",
+"start": 9.42,
+"end": 9.72,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "Pillar",
+"start": 9.72,
+"end": 10.24,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "Theme",
+"start": 10.24,
+"end": 10.68,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "Topic",
+"start": 10.68,
+"end": 11.34,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "Format.",
+"start": 11.34,
+"end": 11.82,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "Esperate,",
+"start": 11.98,
+"end": 12.14,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "espérate,",
+"start": 12.3,
+"end": 12.44,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "espérate.",
+"start": 12.44,
+"end": 12.86,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "Vamos",
+"start": 12.98,
+"end": 13.26,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "por",
+"start": 13.26,
+"end": 13.6,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "partes.",
+"start": 13.6,
+"end": 13.86,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "Número",
+"start": 14.04,
+"end": 14.42,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "1,",
+"start": 14.42,
+"end": 14.66,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "pilares.",
+"start": 14.9,
+"end": 15.3,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "Para",
+"start": 15.4,
+"end": 15.52,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "tus",
+"start": 15.52,
+"end": 15.7,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "pilares",
+"start": 15.7,
+"end": 16.04,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "vamos",
+"start": 16.04,
+"end": 16.2,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "a",
+"start": 16.2,
+"end": 16.34,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "escoger",
+"start": 16.34,
+"end": 16.64,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "tres",
+"start": 16.64,
+"end": 16.92,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "o",
+"start": 16.92,
+"end": 17.1,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "cuatro",
+"start": 17.1,
+"end": 17.4,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "que",
+"start": 17.4,
+"end": 17.56,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "estén",
+"start": 17.56,
+"end": 17.98,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "relacionados",
+"start": 17.98,
+"end": 18.86,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "a",
+"start": 18.86,
+"end": 19.08,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "tu",
+"start": 19.08,
+"end": 19.22,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "nicho.",
+"start": 19.22,
+"end": 19.68,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "En",
+"start": 19.76,
+"end": 19.92,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "el",
+"start": 19.92,
+"end": 20.08,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "paso",
+"start": 20.08,
+"end": 20.34,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "2",
+"start": 20.34,
+"end": 20.7,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "le",
+"start": 20.7,
+"end": 20.9,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "vamos",
+"start": 20.9,
+"end": 21.04,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "a",
+"start": 21.04,
+"end": 21.32,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "sacar",
+"start": 21.32,
+"end": 21.54,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "un",
+"start": 21.54,
+"end": 21.94,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "tema",
+"start": 21.94,
+"end": 22.22,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "a",
+"start": 22.22,
+"end": 22.48,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "cada",
+"start": 22.48,
+"end": 22.64,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "pilar",
+"start": 22.64,
+"end": 22.98,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "y",
+"start": 22.98,
+"end": 23.22,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "de",
+"start": 23.22,
+"end": 23.4,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "cada",
+"start": 23.4,
+"end": 23.62,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "tema",
+"start": 23.62,
+"end": 23.82,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "vamos",
+"start": 23.82,
+"end": 24.0,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "a",
+"start": 24.0,
+"end": 24.22,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "sacar",
+"start": 24.22,
+"end": 24.46,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "subtemas.",
+"start": 24.46,
+"end": 25.2,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "Te",
+"start": 25.4,
+"end": 25.46,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "voy",
+"start": 25.46,
+"end": 25.52,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "a",
+"start": 25.52,
+"end": 25.6,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "dar",
+"start": 25.6,
+"end": 25.6,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "un",
+"start": 25.6,
+"end": 25.72,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "ejemplo",
+"start": 25.72,
+"end": 26.02,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "mejor",
+"start": 26.02,
+"end": 26.3,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "para",
+"start": 26.3,
+"end": 26.52,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "que",
+"start": 26.52,
+"end": 26.72,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "entiendas.",
+"start": 26.72,
+"end": 27.16,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "Si",
+"start": 27.16,
+"end": 27.46,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "estos",
+"start": 27.46,
+"end": 27.7,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "son",
+"start": 27.7,
+"end": 27.84,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "tus",
+"start": 27.84,
+"end": 28.1,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "pilares,",
+"start": 28.1,
+"end": 28.6,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "estos",
+"start": 28.86,
+"end": 29.06,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "podrían",
+"start": 29.06,
+"end": 29.46,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "ser",
+"start": 29.46,
+"end": 29.7,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "los",
+"start": 29.7,
+"end": 29.92,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "temas",
+"start": 29.92,
+"end": 30.16,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "de",
+"start": 30.16,
+"end": 30.36,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "esos",
+"start": 30.36,
+"end": 30.5,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "pilares",
+"start": 30.5,
+"end": 31.24,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "y",
+"start": 31.24,
+"end": 31.6,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "estos",
+"start": 31.6,
+"end": 31.92,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "vendrían",
+"start": 31.92,
+"end": 32.34,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "siendo",
+"start": 32.34,
+"end": 32.62,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "los",
+"start": 32.62,
+"end": 32.88,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "subtemas.",
+"start": 32.88,
+"end": 33.58,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "Te",
+"start": 33.82,
+"end": 33.82,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "lo",
+"start": 33.82,
+"end": 33.96,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "dejo",
+"start": 33.96,
+"end": 34.22,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "acá",
+"start": 34.22,
+"end": 34.5,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "como",
+"start": 34.5,
+"end": 34.74,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "para",
+"start": 34.74,
+"end": 35.0,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "que",
+"start": 35.0,
+"end": 35.2,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "lo",
+"start": 35.2,
+"end": 35.42,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "entiendas",
+"start": 35.42,
+"end": 35.64,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "un",
+"start": 35.64,
+"end": 35.76,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "poquito",
+"start": 35.76,
+"end": 35.98,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "mejor.",
+"start": 35.98,
+"end": 36.32,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "Y",
+"start": 36.52,
+"end": 36.6,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "ahora",
+"start": 36.6,
+"end": 36.74,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "si",
+"start": 36.74,
+"end": 36.86,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "el",
+"start": 36.86,
+"end": 37.0,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "paso",
+"start": 37.0,
+"end": 37.22,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "3",
+"start": 37.22,
+"end": 37.56,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "son",
+"start": 37.56,
+"end": 37.92,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "los",
+"start": 37.92,
+"end": 38.2,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "formatos.",
+"start": 38.2,
+"end": 38.9,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "Un",
+"start": 39.18,
+"end": 39.24,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "mismo",
+"start": 39.24,
+"end": 39.54,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "concepto",
+"start": 39.54,
+"end": 40.08,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "de",
+"start": 40.08,
+"end": 40.28,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "contenido",
+"start": 40.28,
+"end": 40.56,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "se",
+"start": 40.56,
+"end": 40.74,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "puede",
+"start": 40.74,
+"end": 40.88,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "envolver",
+"start": 40.88,
+"end": 41.38,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "en",
+"start": 41.38,
+"end": 41.46,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "varios",
+"start": 41.46,
+"end": 41.86,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "videos.",
+"start": 41.86,
+"end": 42.34,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "Es",
+"start": 42.56,
+"end": 42.6,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "decir,",
+"start": 42.6,
+"end": 42.92,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "esto",
+"start": 43.06,
+"end": 43.18,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "que",
+"start": 43.18,
+"end": 43.3,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "tú",
+"start": 43.3,
+"end": 43.4,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "estás",
+"start": 43.4,
+"end": 43.54,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "viendo",
+"start": 43.54,
+"end": 43.68,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "ahorita",
+"start": 43.68,
+"end": 44.04,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "yo",
+"start": 44.04,
+"end": 44.24,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "lo",
+"start": 44.24,
+"end": 44.4,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "estoy",
+"start": 44.4,
+"end": 44.56,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "haciendo",
+"start": 44.56,
+"end": 45.02,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "hablando",
+"start": 45.02,
+"end": 45.5,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "a",
+"start": 45.5,
+"end": 45.66,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "la",
+"start": 45.66,
+"end": 45.94,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "cámara",
+"start": 45.94,
+"end": 46.2,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "pero",
+"start": 46.2,
+"end": 46.56,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "lo",
+"start": 46.56,
+"end": 46.8,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "podría",
+"start": 46.8,
+"end": 47.02,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "hacer",
+"start": 47.02,
+"end": 47.36,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "en",
+"start": 47.36,
+"end": 47.6,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "voice",
+"start": 47.6,
+"end": 47.86,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "over,",
+"start": 47.86,
+"end": 48.12,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "en",
+"start": 48.34,
+"end": 48.4,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "un",
+"start": 48.4,
+"end": 48.56,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "carrusel,",
+"start": 48.56,
+"end": 49.04,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "en",
+"start": 49.22,
+"end": 49.28,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "un",
+"start": 49.28,
+"end": 49.46,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "formato",
+"start": 49.46,
+"end": 49.76,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "de",
+"start": 49.76,
+"end": 49.98,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "lista",
+"start": 49.98,
+"end": 50.28,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "o",
+"start": 50.28,
+"end": 50.48,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "en",
+"start": 50.48,
+"end": 50.74,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "todos",
+"start": 50.74,
+"end": 51.0,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "estos",
+"start": 51.0,
+"end": 51.28,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "otros.",
+"start": 51.28,
+"end": 51.48,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "Viste",
+"start": 51.54,
+"end": 51.84,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "de",
+"start": 51.84,
+"end": 52.04,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "un",
+"start": 52.04,
+"end": 52.26,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "concepto",
+"start": 52.26,
+"end": 52.66,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "se",
+"start": 52.66,
+"end": 52.76,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "pueden",
+"start": 52.76,
+"end": 52.92,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "hacer",
+"start": 52.92,
+"end": 53.24,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "muchos",
+"start": 53.24,
+"end": 53.74,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "formatos.",
+"start": 53.74,
+"end": 54.2,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "Comenta",
+"start": 54.2,
+"end": 54.7,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "pilares",
+"start": 54.7,
+"end": 55.06,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "y",
+"start": 55.06,
+"end": 55.2,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "te",
+"start": 55.2,
+"end": 55.34,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "mando",
+"start": 55.34,
+"end": 55.54,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "una",
+"start": 55.54,
+"end": 55.66,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "guía",
+"start": 55.66,
+"end": 55.82,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "para",
+"start": 55.82,
+"end": 56.06,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "que",
+"start": 56.06,
+"end": 56.22,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "finalizas",
+"start": 56.22,
+"end": 56.5,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "los",
+"start": 56.5,
+"end": 56.66,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "tuyos",
+"start": 56.66,
+"end": 56.92,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "y",
+"start": 56.92,
+"end": 57.04,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "no",
+"start": 57.04,
+"end": 57.18,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "te",
+"start": 57.18,
+"end": 57.3,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "quedes",
+"start": 57.3,
+"end": 57.48,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "en",
+"start": 57.48,
+"end": 57.62,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "blanco",
+"start": 57.62,
+"end": 57.84,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "frente",
+"start": 57.84,
+"end": 58.06,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "a",
+"start": 58.06,
+"end": 58.18,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "la",
+"start": 58.18,
+"end": 58.32,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "cámara.",
+"start": 58.32,
+"end": 58.5,
+"speaker_id": null
+}
+],
+"aviso": "",
+"idioma_detectado": [
+"es",
+0.998
+]
+}

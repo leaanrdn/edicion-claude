@@ -1,0 +1,11310 @@
+{
+ "fps": 25.0,
+ "dur_s": 82.52,
+ "cortes": [
+  3.28,
+  5.44,
+  8.68,
+  10.66,
+  13.96,
+  16.36,
+  19.96,
+  22.12
+ ],
+ "transiciones": [],
+ "_n_cuadros": 2063,
+ "_ocr_cuadros": 19,
+ "subtitulo": {
+  "hay": true,
+  "y_centro": 0.178,
+  "altura_fija": true,
+  "frac_en_sitio": 1.0,
+  "n_obs": 28,
+  "fuera_de_banda": [],
+  "h_letra": 0.0323,
+  "mayusculas": false,
+  "y0": 0.146,
+  "y1": 0.21
+ },
+ "bandas_subtitulo": [
+  {
+   "t0": 10.66,
+   "t1": 13.96,
+   "filas": [
+    22,
+    26
+   ],
+   "y0": 0.738,
+   "y1": 0.772,
+   "n_obs": 1,
+   "textos_distintos": 1
+  },
+  {
+   "t0": 19.96,
+   "t1": 82.52,
+   "filas": [
+    19,
+    27
+   ],
+   "y0": 0.632,
+   "y1": 0.798,
+   "n_obs": 8,
+   "textos_distintos": 6
+  }
+ ],
+ "banda_subtitulo_filas": [
+  19,
+  27
+ ],
+ "elementos": [
+  {
+   "tipo": "pip",
+   "t0": 0.0,
+   "t1": 82.52,
+   "caja": [
+    0.056,
+    0.125,
+    0.944,
+    0.219
+   ],
+   "fuente": "corte_parcial",
+   "cortes": [
+    3.28,
+    5.44,
+    8.68,
+    10.66,
+    13.96,
+    16.36,
+    19.96,
+    22.12
+   ],
+   "relleno": 0.9,
+   "textura": 47.3,
+   "_ts": [
+    28.88,
+    61.89
+   ],
+   "textos": [
+    {
+     "t": 1.02,
+     "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+     "caja": [
+      0.139,
+      0.146,
+      0.861,
+      0.21
+     ],
+     "contraste": 229.0,
+     "h": 0.0323
+    },
+    {
+     "t": 81.04,
+     "texto": "f14.studio F1STUDIO",
+     "caja": [
+      0.363,
+      0.135,
+      0.489,
+      0.165
+     ],
+     "contraste": 193.0,
+     "h": 0.0135
+    },
+    {
+     "t": 81.04,
+     "texto": "90,7 mil seguidores216 seguidos Ecositema de Artitas de Ato Rendimiento Creouadni n30dind sl beaconsai/f4studio",
+     "caja": [
+      0.365,
+      0.166,
+      0.65,
+      0.22
+     ],
+     "contraste": 128.0,
+     "h": 0.012
+    },
+    {
+     "t": 81.04,
+     "texto": "1062 publicaciones",
+     "caja": [
+      0.365,
+      0.167,
+      0.469,
+      0.177
+     ],
+     "contraste": 132.1,
+     "h": 0.0104
+    },
+    {
+     "t": 81.04,
+     "texto": "Ver archivo",
+     "caja": [
+      0.606,
+      0.234,
+      0.667,
+      0.244
+     ],
+     "contraste": 156.0,
+     "h": 0.0093
+    },
+    {
+     "t": 81.04,
+     "texto": "Editar perfl",
+     "caja": [
+      0.326,
+      0.231,
+      0.396,
+      0.247
+     ],
+     "contraste": 120.2,
+     "h": 0.0156
+    },
+    {
+     "t": 82.12,
+     "texto": "90,7 mil seguidores",
+     "caja": [
+      0.461,
+      0.167,
+      0.578,
+      0.177
+     ],
+     "contraste": 131.0,
+     "h": 0.0104
+    },
+    {
+     "t": 82.12,
+     "texto": "sopndas 9",
+     "caja": [
+      0.57,
+      0.167,
+      0.65,
+      0.177
+     ],
+     "contraste": 131.1,
+     "h": 0.0104
+    },
+    {
+     "t": 82.12,
+     "texto": "Crecl tu adlenci en 30 dis,u beaconsai/14stdio Editar perfl",
+     "caja": [
+      0.326,
+      0.198,
+      0.524,
+      0.247
+     ],
+     "contraste": 125.0,
+     "h": 0.0125
+    },
+    {
+     "t": 82.42,
+     "texto": "1062 publicaciones Ecositema deAtitas deAt Rendimento Crece tu audlenci en 30 dis, ziando solo tu celula beaconsai/14stdio",
+     "caja": [
+      0.363,
+      0.167,
+      0.62,
+      0.22
+     ],
+     "contraste": 138.0,
+     "h": 0.0115
+    }
+   ],
+   "apertura": {
+    "tipo": null,
+    "motivo": "sin cambio medible"
+   },
+   "salida": {
+    "tipo": null,
+    "motivo": "fin del video"
+   },
+   "interior": "video",
+   "medio": "video"
+  },
+  {
+   "tipo": "overlay",
+   "t0": 0.08,
+   "t1": 2.08,
+   "caja": [
+    0.056,
+    0.625,
+    0.444,
+    0.719
+   ],
+   "fuente": "solo_salida",
+   "paso": 75.3,
+   "relleno": 0.81,
+   "anillo_en_movimiento": 0.05,
+   "requiere_texto": true,
+   "plateau": [
+    0.08,
+    2.08
+   ],
+   "_caja_b": [
+    20,
+    23,
+    1,
+    8
+   ],
+   "_ts": [
+    1.08,
+    1.78
+   ],
+   "textos": [
+    {
+     "t": 1.02,
+     "texto": "ESTEERA",
+     "caja": [
+      0.089,
+      0.636,
+      0.433,
+      0.686
+     ],
+     "contraste": 198.0,
+     "h": 0.05
+    }
+   ],
+   "apertura": {
+    "tipo": null,
+    "motivo": "sin cambio medible"
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 1.0,
+     "nit0": 1.0,
+     "brillo0": 0.0,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "tipo": "overlay",
+   "t0": 0.44,
+   "t1": 1.6,
+   "caja": [
+    0.444,
+    0.656,
+    0.722,
+    0.719
+   ],
+   "fuente": "par_quieto",
+   "paso": 79.3,
+   "relleno": 1.0,
+   "anillo_en_movimiento": 0.02,
+   "requiere_texto": true,
+   "plateau": [
+    0.44,
+    1.6
+   ],
+   "_caja_b": [
+    21,
+    23,
+    8,
+    13
+   ],
+   "_ts": [
+    1.02
+   ],
+   "textos": [
+    {
+     "t": 1.02,
+     "texto": "MiloJ",
+     "caja": [
+      0.456,
+      0.668,
+      0.73,
+      0.719
+     ],
+     "contraste": 253.0,
+     "h": 0.0511
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 1.0,
+     "nit0": 1.0,
+     "brillo0": 0.1,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.52,
+    "tipo": "seco"
+   }
+  },
+  {
+   "tipo": "overlay",
+   "t0": 1.16,
+   "t1": 2.08,
+   "caja": [
+    0.111,
+    0.719,
+    0.778,
+    0.781
+   ],
+   "fuente": "par_quieto",
+   "paso": 29.9,
+   "relleno": 0.75,
+   "anillo_en_movimiento": 0.07,
+   "requiere_texto": true,
+   "plateau": [
+    1.16,
+    2.08
+   ],
+   "_caja_b": [
+    23,
+    25,
+    2,
+    14
+   ],
+   "_ts": [
+    1.62
+   ],
+   "textos": [
+    {
+     "t": 1.62,
+     "texto": "MiloJ",
+     "caja": [
+      0.456,
+      0.667,
+      0.732,
+      0.72
+     ],
+     "contraste": 253.0,
+     "h": 0.0531
+    },
+    {
+     "t": 1.62,
+     "texto": "antes de",
+     "caja": [
+      0.128,
+      0.731,
+      0.446,
+      0.772
+     ],
+     "contraste": 199.0,
+     "h": 0.0407
+    },
+    {
+     "t": 1.62,
+     "texto": "encontrar",
+     "caja": [
+      0.435,
+      0.739,
+      0.757,
+      0.771
+     ],
+     "contraste": 251.0,
+     "h": 0.0323
+    }
+   ],
+   "apertura": {
+    "tipo": "deslizamiento",
+    "duracion_s": 0.44,
+    "antes_s": 0.0,
+    "despues_s": 0.44,
+    "senal": {
+     "deslizamiento": 1.89
+    },
+    "diag": {
+     "huella0": 0.53,
+     "huella": {
+      "fill0": 0.54,
+      "area0": 0.53,
+      "ke": 11
+     },
+     "nit0": 0.82,
+     "brillo0": 6.9,
+     "contraste0": 0.8,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 1.64,
+     "nit0": 1.22,
+     "brillo0": 6.9,
+     "contraste0": 1.25,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "tipo": "overlay",
+   "t0": 2.08,
+   "t1": 3.2,
+   "caja": [
+    0.056,
+    0.625,
+    0.444,
+    0.719
+   ],
+   "fuente": "solo_entrada",
+   "paso": 75.3,
+   "relleno": 0.81,
+   "anillo_en_movimiento": 0.07,
+   "requiere_texto": true,
+   "plateau": [
+    2.08,
+    3.2
+   ],
+   "_caja_b": [
+    20,
+    23,
+    1,
+    8
+   ],
+   "_ts": [
+    2.64
+   ],
+   "textos": [
+    {
+     "t": 2.52,
+     "texto": "SUIDENTIDAD",
+     "caja": [
+      0.159,
+      0.677,
+      0.693,
+      0.725
+     ],
+     "contraste": 198.0,
+     "h": 0.0479
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 1.0,
+     "nit0": 1.0,
+     "brillo0": 0.0,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 1.0,
+     "nit0": 1.0,
+     "brillo0": 0.0,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "tipo": "overlay",
+   "t0": 3.36,
+   "t1": 4.28,
+   "caja": [
+    0.111,
+    0.719,
+    0.833,
+    0.781
+   ],
+   "fuente": "solo_salida",
+   "paso": 106.1,
+   "relleno": 0.88,
+   "anillo_en_movimiento": 0.11,
+   "requiere_texto": true,
+   "plateau": [
+    3.36,
+    4.28
+   ],
+   "_caja_b": [
+    23,
+    25,
+    2,
+    15
+   ],
+   "_ts": [
+    3.82
+   ],
+   "textos": [
+    {
+     "t": 3.82,
+     "texto": "este es MiloJ",
+     "caja": [
+      0.135,
+      0.667,
+      0.693,
+      0.715
+     ],
+     "contraste": 198.0,
+     "h": 0.0479
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 1.0,
+     "nit0": 1.0,
+     "brillo0": 0.0,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 1.0,
+     "nit0": 1.0,
+     "brillo0": 0.0,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "tipo": "overlay",
+   "t0": 4.28,
+   "t1": 5.36,
+   "caja": [
+    0.111,
+    0.719,
+    0.833,
+    0.781
+   ],
+   "fuente": "solo_entrada",
+   "paso": 106.1,
+   "relleno": 0.88,
+   "anillo_en_movimiento": 0.05,
+   "requiere_texto": true,
+   "plateau": [
+    4.28,
+    5.36
+   ],
+   "_caja_b": [
+    23,
+    25,
+    2,
+    15
+   ],
+   "_ts": [
+    4.82
+   ],
+   "textos": [
+    {
+     "t": 4.82,
+     "texto": "este es MiloJ CUANDOLAENCONTRO",
+     "caja": [
+      0.133,
+      0.667,
+      0.804,
+      0.772
+     ],
+     "contraste": 200.0,
+     "h": 0.0459
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 1.0,
+     "nit0": 1.0,
+     "brillo0": 0.1,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 1.0,
+     "nit0": 1.0,
+     "brillo0": 0.1,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "tipo": "overlay",
+   "t0": 5.52,
+   "t1": 7.24,
+   "caja": [
+    0.111,
+    0.594,
+    0.667,
+    0.719
+   ],
+   "fuente": "solo_salida",
+   "paso": 30.4,
+   "relleno": 0.45,
+   "anillo_en_movimiento": 0.08,
+   "requiere_texto": true,
+   "plateau": [
+    5.52,
+    7.24
+   ],
+   "_caja_b": [
+    19,
+    23,
+    2,
+    12
+   ],
+   "_ts": [
+    6.38,
+    6.98
+   ],
+   "textos": [
+    {
+     "t": 6.38,
+     "texto": "Este era Feid Antes de encontrar",
+     "caja": [
+      0.12,
+      0.654,
+      0.807,
+      0.76
+     ],
+     "contraste": 253.0,
+     "h": 0.0469
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 1.02,
+     "nit0": 0.96,
+     "brillo0": 4.1,
+     "contraste0": 0.96,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 1.17,
+     "nit0": 1.0,
+     "brillo0": 4.1,
+     "contraste0": 1.04,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "tipo": "overlay",
+   "t0": 6.0,
+   "t1": 7.24,
+   "caja": [
+    0.222,
+    0.656,
+    0.833,
+    0.781
+   ],
+   "fuente": "par_quieto",
+   "paso": 58.7,
+   "relleno": 0.52,
+   "anillo_en_movimiento": 0.15,
+   "requiere_texto": true,
+   "plateau": [
+    6.0,
+    7.24
+   ],
+   "_caja_b": [
+    21,
+    25,
+    4,
+    15
+   ],
+   "_ts": [
+    6.62
+   ],
+   "textos": [
+    {
+     "t": 6.38,
+     "texto": "Este era Feid Antes de encontrar",
+     "caja": [
+      0.12,
+      0.654,
+      0.807,
+      0.76
+     ],
+     "contraste": 253.0,
+     "h": 0.0469
+    }
+   ],
+   "apertura": {
+    "tipo": null,
+    "transicion": "zoom",
+    "duracion_s": 0.96,
+    "antes_s": 0.56,
+    "despues_s": 0.4,
+    "motivo": "el otro plano tambien cambia (zoom 0.56 s): transicion, no apertura"
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 1.82,
+     "nit0": 1.6,
+     "brillo0": 5.1,
+     "contraste0": 1.11,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "tipo": "overlay",
+   "t0": 7.24,
+   "t1": 8.6,
+   "caja": [
+    0.111,
+    0.594,
+    0.667,
+    0.719
+   ],
+   "fuente": "solo_entrada",
+   "paso": 30.4,
+   "relleno": 0.45,
+   "anillo_en_movimiento": 0.12,
+   "requiere_texto": true,
+   "plateau": [
+    7.24,
+    8.6
+   ],
+   "_caja_b": [
+    19,
+    23,
+    2,
+    12
+   ],
+   "_ts": [
+    7.92
+   ],
+   "textos": [
+    {
+     "t": 7.68,
+     "texto": "SUIDENTIDAD",
+     "caja": [
+      0.161,
+      0.596,
+      0.693,
+      0.644
+     ],
+     "contraste": 198.0,
+     "h": 0.048
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 0.99,
+     "nit0": 1.0,
+     "brillo0": 0.1,
+     "contraste0": 0.9,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 1.0,
+     "nit0": 1.2,
+     "brillo0": 0.1,
+     "contraste0": 1.11,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "tipo": "overlay",
+   "t0": 9.6,
+   "t1": 10.56,
+   "caja": [
+    0.222,
+    0.625,
+    0.778,
+    0.75
+   ],
+   "fuente": "solo_entrada",
+   "paso": 27.2,
+   "relleno": 0.5,
+   "anillo_en_movimiento": 0.17,
+   "requiere_texto": true,
+   "plateau": [
+    9.6,
+    10.56
+   ],
+   "_caja_b": [
+    20,
+    24,
+    4,
+    14
+   ],
+   "_ts": [
+    10.08
+   ],
+   "textos": [
+    {
+     "t": 10.0,
+     "texto": "Este esFeid CUANDOLA encontro",
+     "caja": [
+      0.15,
+      0.578,
+      0.759,
+      0.731
+     ],
+     "contraste": 248.0,
+     "h": 0.0447
+    }
+   ],
+   "apertura": {
+    "tipo": null,
+    "transicion": "zoom",
+    "duracion_s": 1.36,
+    "antes_s": 0.96,
+    "despues_s": 0.4,
+    "motivo": "el otro plano tambien cambia (zoom 0.96 s): transicion, no apertura"
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 1.06,
+     "nit0": 1.28,
+     "brillo0": 9.4,
+     "contraste0": 1.03,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "tipo": "overlay",
+   "t0": 14.04,
+   "t1": 15.56,
+   "caja": [
+    0.222,
+    0.719,
+    0.722,
+    0.781
+   ],
+   "fuente": "solo_salida",
+   "paso": 58.1,
+   "relleno": 0.61,
+   "anillo_en_movimiento": 0.09,
+   "requiere_texto": true,
+   "plateau": [
+    14.04,
+    15.56
+   ],
+   "_caja_b": [
+    23,
+    25,
+    4,
+    13
+   ],
+   "_ts": [
+    14.8,
+    15.33
+   ],
+   "textos": [
+    {
+     "t": 15.22,
+     "texto": "Cuandola",
+     "caja": [
+      0.215,
+      0.704,
+      0.565,
+      0.743
+     ],
+     "contraste": 248.0,
+     "h": 0.0385
+    }
+   ],
+   "apertura": {
+    "tipo": "desenfoque",
+    "duracion_s": 1.16,
+    "antes_s": 0.0,
+    "despues_s": 1.16,
+    "senal": {
+     "desenfoque": 2.05
+    },
+    "diag": {
+     "huella0": 0.9,
+     "nit0": 0.28,
+     "sigma0": 1.2,
+     "nit_gruesa0": 0.38,
+     "nit_ke": 29,
+     "brillo0": 18.1,
+     "contraste0": 0.34,
+     "br_ke": 29,
+     "br_paso_max": 1.0,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": null,
+    "transicion": "zoom",
+    "duracion_s": 1.0,
+    "antes_s": 0.44,
+    "despues_s": 0.56,
+    "motivo": "el otro plano tambien cambia (zoom 0.56 s): transicion, no apertura"
+   }
+  },
+  {
+   "tipo": "overlay",
+   "t0": 14.32,
+   "t1": 16.12,
+   "caja": [
+    0.167,
+    0.625,
+    0.722,
+    0.75
+   ],
+   "fuente": "solo_entrada",
+   "paso": 34.9,
+   "relleno": 0.95,
+   "anillo_en_movimiento": 0.1,
+   "requiere_texto": true,
+   "plateau": [
+    14.32,
+    16.12
+   ],
+   "_caja_b": [
+    20,
+    24,
+    3,
+    13
+   ],
+   "_ts": [
+    15.22,
+    15.85
+   ],
+   "textos": [
+    {
+     "t": 14.58,
+     "texto": "Esta es NICKINICOLE",
+     "caja": [
+      0.176,
+      0.581,
+      0.687,
+      0.692
+     ],
+     "contraste": 249.0,
+     "h": 0.0521
+    },
+    {
+     "t": 15.22,
+     "texto": "Cuandola",
+     "caja": [
+      0.215,
+      0.704,
+      0.565,
+      0.743
+     ],
+     "contraste": 248.0,
+     "h": 0.0385
+    },
+    {
+     "t": 15.84,
+     "texto": "Cuandola encontro",
+     "caja": [
+      0.217,
+      0.705,
+      0.698,
+      0.785
+     ],
+     "contraste": 249.0,
+     "h": 0.0375
+    }
+   ],
+   "apertura": {
+    "tipo": null,
+    "transicion": "zoom",
+    "duracion_s": 1.16,
+    "antes_s": 0.36,
+    "despues_s": 0.8,
+    "motivo": "el otro plano tambien cambia (zoom 0.36 s): transicion, no apertura"
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 0.98,
+     "nit0": 1.82,
+     "brillo0": 11.2,
+     "contraste0": 1.05,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "tipo": "overlay",
+   "t0": 15.56,
+   "t1": 16.12,
+   "caja": [
+    0.444,
+    0.75,
+    0.722,
+    0.781
+   ],
+   "fuente": "solo_entrada",
+   "paso": 156.9,
+   "relleno": 1.0,
+   "anillo_en_movimiento": 0.21,
+   "requiere_texto": true,
+   "plateau": [
+    15.56,
+    16.12
+   ],
+   "_caja_b": [
+    24,
+    25,
+    8,
+    13
+   ],
+   "_ts": [
+    15.84
+   ],
+   "textos": [
+    {
+     "t": 15.84,
+     "texto": "Cuandola encontro",
+     "caja": [
+      0.217,
+      0.705,
+      0.698,
+      0.785
+     ],
+     "contraste": 249.0,
+     "h": 0.0375
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 1.0,
+     "nit0": 1.0,
+     "brillo0": 0.0,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 1.0,
+     "nit0": 1.0,
+     "brillo0": 0.0,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "tipo": "overlay",
+   "t0": 15.56,
+   "t1": 16.12,
+   "caja": [
+    0.222,
+    0.719,
+    0.722,
+    0.781
+   ],
+   "fuente": "solo_entrada",
+   "paso": 58.1,
+   "relleno": 0.61,
+   "anillo_en_movimiento": 0.18,
+   "requiere_texto": true,
+   "plateau": [
+    15.56,
+    16.12
+   ],
+   "_caja_b": [
+    23,
+    25,
+    4,
+    13
+   ],
+   "_ts": [
+    15.84
+   ],
+   "textos": [
+    {
+     "t": 15.84,
+     "texto": "Cuandola encontro",
+     "caja": [
+      0.217,
+      0.705,
+      0.698,
+      0.785
+     ],
+     "contraste": 249.0,
+     "h": 0.0375
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 1.0,
+     "nit0": 1.0,
+     "brillo0": 0.0,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 1.0,
+     "nit0": 1.0,
+     "brillo0": 0.0,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "tipo": "overlay",
+   "t0": 18.92,
+   "t1": 19.88,
+   "caja": [
+    0.5,
+    0.75,
+    0.778,
+    0.812
+   ],
+   "fuente": "solo_entrada",
+   "paso": 54.8,
+   "relleno": 1.0,
+   "anillo_en_movimiento": 0.09,
+   "requiere_texto": true,
+   "plateau": [
+    18.92,
+    19.88
+   ],
+   "_caja_b": [
+    24,
+    26,
+    9,
+    14
+   ],
+   "_ts": [
+    19.4
+   ],
+   "textos": [
+    {
+     "t": 19.4,
+     "texto": "artistica",
+     "caja": [
+      0.517,
+      0.751,
+      0.78,
+      0.79
+     ],
+     "contraste": 249.0,
+     "h": 0.0386
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 1.0,
+     "nit0": 1.0,
+     "brillo0": 0.0,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 1.0,
+     "nit0": 1.0,
+     "brillo0": 0.1,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "tipo": "overlay",
+   "t0": 80.32,
+   "t1": 82.44,
+   "caja": [
+    0.278,
+    0.125,
+    0.889,
+    0.25
+   ],
+   "fuente": "solo_entrada",
+   "paso": 51.1,
+   "relleno": 0.52,
+   "anillo_en_movimiento": 0.03,
+   "requiere_texto": true,
+   "plateau": [
+    80.44,
+    82.44
+   ],
+   "_caja_b": [
+    4,
+    8,
+    5,
+    16
+   ],
+   "_ts": [
+    81.44,
+    82.14
+   ],
+   "textos": [
+    {
+     "t": 81.04,
+     "texto": "f14.studio F1STUDIO",
+     "caja": [
+      0.363,
+      0.135,
+      0.489,
+      0.165
+     ],
+     "contraste": 193.0,
+     "h": 0.0135
+    },
+    {
+     "t": 81.04,
+     "texto": "90,7 mil seguidores216 seguidos Ecositema de Artitas de Ato Rendimiento Creouadni n30dind sl beaconsai/f4studio",
+     "caja": [
+      0.365,
+      0.166,
+      0.65,
+      0.22
+     ],
+     "contraste": 128.0,
+     "h": 0.012
+    },
+    {
+     "t": 81.04,
+     "texto": "1062 publicaciones",
+     "caja": [
+      0.365,
+      0.167,
+      0.469,
+      0.177
+     ],
+     "contraste": 132.1,
+     "h": 0.0104
+    },
+    {
+     "t": 81.04,
+     "texto": "Ver archivo",
+     "caja": [
+      0.606,
+      0.234,
+      0.667,
+      0.244
+     ],
+     "contraste": 156.0,
+     "h": 0.0093
+    },
+    {
+     "t": 81.04,
+     "texto": "Editar perfl",
+     "caja": [
+      0.326,
+      0.231,
+      0.396,
+      0.247
+     ],
+     "contraste": 120.2,
+     "h": 0.0156
+    },
+    {
+     "t": 82.12,
+     "texto": "90,7 mil seguidores",
+     "caja": [
+      0.461,
+      0.167,
+      0.578,
+      0.177
+     ],
+     "contraste": 131.0,
+     "h": 0.0104
+    },
+    {
+     "t": 82.12,
+     "texto": "sopndas 9",
+     "caja": [
+      0.57,
+      0.167,
+      0.65,
+      0.177
+     ],
+     "contraste": 131.1,
+     "h": 0.0104
+    },
+    {
+     "t": 82.12,
+     "texto": "Crecl tu adlenci en 30 dis,u beaconsai/14stdio Editar perfl",
+     "caja": [
+      0.326,
+      0.198,
+      0.524,
+      0.247
+     ],
+     "contraste": 125.0,
+     "h": 0.0125
+    },
+    {
+     "t": 82.42,
+     "texto": "1062 publicaciones Ecositema deAtitas deAt Rendimento Crece tu audlenci en 30 dis, ziando solo tu celula beaconsai/14stdio",
+     "caja": [
+      0.363,
+      0.167,
+      0.62,
+      0.22
+     ],
+     "contraste": 138.0,
+     "h": 0.0115
+    }
+   ],
+   "apertura": {
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.04,
+    "tipo": "seco"
+   },
+   "salida": {
+    "tipo": null,
+    "motivo": "fin del video"
+   }
+  }
+ ],
+ "composiciones_parciales": [
+  {
+   "t0": 0.0,
+   "t1": 10.66,
+   "orientacion": "h",
+   "costura": 0.188,
+   "caja_cambia": [
+    0.0,
+    0.188,
+    1.0,
+    1.0
+   ],
+   "cortes": [
+    3.28,
+    5.44,
+    8.68
+   ],
+   "fuente": "costura_persistente",
+   "sin_aroll": true
+  },
+  {
+   "t0": 19.96,
+   "t1": 82.52,
+   "orientacion": "h",
+   "costura": 0.188,
+   "caja_cambia": [
+    0.0,
+    0.188,
+    1.0,
+    1.0
+   ],
+   "cortes": [
+    22.12
+   ],
+   "fuente": "costura_persistente",
+   "sin_aroll": true
+  }
+ ],
+ "textos": [
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 0.35,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "ESTEERA",
+   "t": 0.35,
+   "caja": [
+    0.089,
+    0.636,
+    0.431,
+    0.686
+   ],
+   "h": 0.05,
+   "contraste": 198.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 1.02,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "ESTEERA",
+   "t": 1.02,
+   "caja": [
+    0.089,
+    0.636,
+    0.433,
+    0.686
+   ],
+   "h": 0.05,
+   "contraste": 198.0
+  },
+  {
+   "texto": "MiloJ",
+   "t": 1.02,
+   "caja": [
+    0.456,
+    0.668,
+    0.73,
+    0.719
+   ],
+   "h": 0.0511,
+   "contraste": 253.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 1.08,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "ESTEERA",
+   "t": 1.08,
+   "caja": [
+    0.089,
+    0.636,
+    0.433,
+    0.686
+   ],
+   "h": 0.05,
+   "contraste": 198.0
+  },
+  {
+   "texto": "MiloJ",
+   "t": 1.08,
+   "caja": [
+    0.456,
+    0.668,
+    0.73,
+    0.719
+   ],
+   "h": 0.0511,
+   "contraste": 253.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 1.62,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0328,
+   "contraste": 229.0
+  },
+  {
+   "texto": "ESTEERA",
+   "t": 1.62,
+   "caja": [
+    0.089,
+    0.636,
+    0.433,
+    0.686
+   ],
+   "h": 0.05,
+   "contraste": 198.0
+  },
+  {
+   "texto": "MiloJ",
+   "t": 1.62,
+   "caja": [
+    0.456,
+    0.667,
+    0.732,
+    0.72
+   ],
+   "h": 0.0531,
+   "contraste": 253.0
+  },
+  {
+   "texto": "antes de",
+   "t": 1.62,
+   "caja": [
+    0.128,
+    0.731,
+    0.446,
+    0.772
+   ],
+   "h": 0.0407,
+   "contraste": 199.0
+  },
+  {
+   "texto": "encontrar",
+   "t": 1.62,
+   "caja": [
+    0.435,
+    0.739,
+    0.757,
+    0.771
+   ],
+   "h": 0.0323,
+   "contraste": 251.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 1.78,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0328,
+   "contraste": 229.0
+  },
+  {
+   "texto": "ESTEERA",
+   "t": 1.78,
+   "caja": [
+    0.089,
+    0.636,
+    0.433,
+    0.686
+   ],
+   "h": 0.05,
+   "contraste": 198.0
+  },
+  {
+   "texto": "MiloJ",
+   "t": 1.78,
+   "caja": [
+    0.456,
+    0.667,
+    0.732,
+    0.72
+   ],
+   "h": 0.0531,
+   "contraste": 253.0
+  },
+  {
+   "texto": "antes de",
+   "t": 1.78,
+   "caja": [
+    0.128,
+    0.731,
+    0.446,
+    0.772
+   ],
+   "h": 0.0407,
+   "contraste": 199.0
+  },
+  {
+   "texto": "encontrar",
+   "t": 1.78,
+   "caja": [
+    0.435,
+    0.739,
+    0.757,
+    0.771
+   ],
+   "h": 0.0323,
+   "contraste": 251.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 2.52,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0328,
+   "contraste": 229.0
+  },
+  {
+   "texto": "SUIDENTIDAD",
+   "t": 2.52,
+   "caja": [
+    0.159,
+    0.677,
+    0.693,
+    0.725
+   ],
+   "h": 0.0479,
+   "contraste": 198.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 2.64,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0328,
+   "contraste": 229.0
+  },
+  {
+   "texto": "SUIDENTIDAD",
+   "t": 2.64,
+   "caja": [
+    0.159,
+    0.677,
+    0.693,
+    0.725
+   ],
+   "h": 0.0479,
+   "contraste": 198.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 3.63,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "este es MiloJ",
+   "t": 3.63,
+   "caja": [
+    0.135,
+    0.667,
+    0.693,
+    0.715
+   ],
+   "h": 0.0479,
+   "contraste": 198.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 3.82,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "este es MiloJ",
+   "t": 3.82,
+   "caja": [
+    0.135,
+    0.667,
+    0.693,
+    0.715
+   ],
+   "h": 0.0479,
+   "contraste": 198.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 4.13,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "este es MiloJ",
+   "t": 4.13,
+   "caja": [
+    0.135,
+    0.667,
+    0.693,
+    0.715
+   ],
+   "h": 0.0479,
+   "contraste": 198.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacerbuena musicay ya\"",
+   "t": 4.82,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.208
+   ],
+   "h": 0.0307,
+   "contraste": 234.9
+  },
+  {
+   "texto": "este es MiloJ CUANDOLAENCONTRO",
+   "t": 4.82,
+   "caja": [
+    0.133,
+    0.667,
+    0.804,
+    0.772
+   ],
+   "h": 0.0459,
+   "contraste": 200.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 5.79,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "Esteerd",
+   "t": 5.79,
+   "caja": [
+    0.12,
+    0.656,
+    0.513,
+    0.704
+   ],
+   "h": 0.048,
+   "contraste": 253.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 6.38,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0328,
+   "contraste": 229.0
+  },
+  {
+   "texto": "Este era Feid Antes de encontrar",
+   "t": 6.38,
+   "caja": [
+    0.12,
+    0.654,
+    0.807,
+    0.76
+   ],
+   "h": 0.0469,
+   "contraste": 253.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 6.62,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0328,
+   "contraste": 229.0
+  },
+  {
+   "texto": "Este era Feid Antes de encontrar",
+   "t": 6.62,
+   "caja": [
+    0.12,
+    0.654,
+    0.807,
+    0.759
+   ],
+   "h": 0.0464,
+   "contraste": 253.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 6.84,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0328,
+   "contraste": 229.0
+  },
+  {
+   "texto": "Este era Feid Antes de encontrar",
+   "t": 6.84,
+   "caja": [
+    0.12,
+    0.654,
+    0.807,
+    0.759
+   ],
+   "h": 0.0464,
+   "contraste": 253.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 6.98,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0328,
+   "contraste": 229.0
+  },
+  {
+   "texto": "Este era Feid Antes de encontrar",
+   "t": 6.98,
+   "caja": [
+    0.12,
+    0.654,
+    0.807,
+    0.759
+   ],
+   "h": 0.0464,
+   "contraste": 253.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 7.68,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0328,
+   "contraste": 229.0
+  },
+  {
+   "texto": "SUIDENTIDAD",
+   "t": 7.68,
+   "caja": [
+    0.161,
+    0.596,
+    0.693,
+    0.644
+   ],
+   "h": 0.048,
+   "contraste": 198.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 7.92,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0328,
+   "contraste": 229.0
+  },
+  {
+   "texto": "SUIDENTIDAD artistica",
+   "t": 7.92,
+   "caja": [
+    0.161,
+    0.596,
+    0.694,
+    0.689
+   ],
+   "h": 0.0443,
+   "contraste": 250.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes quehacerbuena musicay ya\"",
+   "t": 8.96,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.208
+   ],
+   "h": 0.0307,
+   "contraste": 235.0
+  },
+  {
+   "texto": "Estees",
+   "t": 8.96,
+   "caja": [
+    0.146,
+    0.576,
+    0.422,
+    0.624
+   ],
+   "h": 0.048,
+   "contraste": 199.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes quehacerbuena musicay ya\"",
+   "t": 9.03,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.208
+   ],
+   "h": 0.0307,
+   "contraste": 235.0
+  },
+  {
+   "texto": "Estees",
+   "t": 9.03,
+   "caja": [
+    0.146,
+    0.576,
+    0.422,
+    0.624
+   ],
+   "h": 0.048,
+   "contraste": 199.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenesquehacerbuenamusicayya\"",
+   "t": 10.0,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.208
+   ],
+   "h": 0.0312,
+   "contraste": 234.0
+  },
+  {
+   "texto": "Este esFeid CUANDOLA encontro",
+   "t": 10.0,
+   "caja": [
+    0.15,
+    0.578,
+    0.759,
+    0.731
+   ],
+   "h": 0.0447,
+   "contraste": 248.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenesquehacerbuenamusicayya\"",
+   "t": 10.08,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.208
+   ],
+   "h": 0.0312,
+   "contraste": 234.0
+  },
+  {
+   "texto": "Este esFeid CUANDOLA encontro",
+   "t": 10.08,
+   "caja": [
+    0.15,
+    0.578,
+    0.759,
+    0.731
+   ],
+   "h": 0.0447,
+   "contraste": 248.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacerbuena musicay ya\"",
+   "t": 11.01,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.209
+   ],
+   "h": 0.0318,
+   "contraste": 230.0
+  },
+  {
+   "texto": "Estaera Nicki Nicole",
+   "t": 11.01,
+   "caja": [
+    0.163,
+    0.615,
+    0.7,
+    0.719
+   ],
+   "h": 0.0469,
+   "contraste": 251.0
+  },
+  {
+   "texto": "Adidas",
+   "t": 11.01,
+   "caja": [
+    0.256,
+    0.723,
+    0.713,
+    0.815
+   ],
+   "h": 0.0917,
+   "contraste": 202.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 11.66,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0328,
+   "contraste": 229.0
+  },
+  {
+   "texto": "Estaera Nicki Nicole",
+   "t": 11.66,
+   "caja": [
+    0.163,
+    0.615,
+    0.7,
+    0.719
+   ],
+   "h": 0.0458,
+   "contraste": 251.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 12.32,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0328,
+   "contraste": 229.0
+  },
+  {
+   "texto": "Estaera Nicki Nicole",
+   "t": 12.32,
+   "caja": [
+    0.163,
+    0.615,
+    0.7,
+    0.719
+   ],
+   "h": 0.0458,
+   "contraste": 251.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 12.38,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0328,
+   "contraste": 229.0
+  },
+  {
+   "texto": "Estaera Nicki Nicole",
+   "t": 12.38,
+   "caja": [
+    0.163,
+    0.615,
+    0.7,
+    0.719
+   ],
+   "h": 0.0458,
+   "contraste": 251.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 13.24,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "suidentidad artistica",
+   "t": 13.24,
+   "caja": [
+    0.157,
+    0.663,
+    0.641,
+    0.762
+   ],
+   "h": 0.0438,
+   "contraste": 252.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 14.31,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "Esta es NICKINICOLE",
+   "t": 14.31,
+   "caja": [
+    0.176,
+    0.581,
+    0.687,
+    0.692
+   ],
+   "h": 0.0521,
+   "contraste": 249.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 14.58,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "Esta es NICKINICOLE",
+   "t": 14.58,
+   "caja": [
+    0.176,
+    0.581,
+    0.687,
+    0.692
+   ],
+   "h": 0.0521,
+   "contraste": 249.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 14.8,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "Esta es NICKINICOLE",
+   "t": 14.8,
+   "caja": [
+    0.176,
+    0.581,
+    0.687,
+    0.692
+   ],
+   "h": 0.0521,
+   "contraste": 249.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 15.22,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "Esta es NICKINICOLE",
+   "t": 15.22,
+   "caja": [
+    0.178,
+    0.581,
+    0.687,
+    0.691
+   ],
+   "h": 0.051,
+   "contraste": 250.0
+  },
+  {
+   "texto": "Cuandola",
+   "t": 15.22,
+   "caja": [
+    0.215,
+    0.704,
+    0.565,
+    0.743
+   ],
+   "h": 0.0385,
+   "contraste": 248.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 15.28,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "Esta es NICKINICOLE",
+   "t": 15.28,
+   "caja": [
+    0.178,
+    0.581,
+    0.687,
+    0.691
+   ],
+   "h": 0.051,
+   "contraste": 250.0
+  },
+  {
+   "texto": "Cuandola",
+   "t": 15.28,
+   "caja": [
+    0.215,
+    0.704,
+    0.565,
+    0.743
+   ],
+   "h": 0.0385,
+   "contraste": 248.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 15.33,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "Esta es NICKINICOLE",
+   "t": 15.33,
+   "caja": [
+    0.178,
+    0.581,
+    0.687,
+    0.691
+   ],
+   "h": 0.051,
+   "contraste": 250.0
+  },
+  {
+   "texto": "Cuandola",
+   "t": 15.33,
+   "caja": [
+    0.215,
+    0.704,
+    0.565,
+    0.743
+   ],
+   "h": 0.0385,
+   "contraste": 248.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 15.84,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "Esta es NICKINICOLE",
+   "t": 15.84,
+   "caja": [
+    0.178,
+    0.581,
+    0.687,
+    0.691
+   ],
+   "h": 0.051,
+   "contraste": 250.0
+  },
+  {
+   "texto": "Cuandola encontro",
+   "t": 15.84,
+   "caja": [
+    0.217,
+    0.705,
+    0.698,
+    0.785
+   ],
+   "h": 0.0375,
+   "contraste": 249.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 15.85,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "Esta es NICKINICOLE",
+   "t": 15.85,
+   "caja": [
+    0.178,
+    0.581,
+    0.687,
+    0.691
+   ],
+   "h": 0.051,
+   "contraste": 250.0
+  },
+  {
+   "texto": "Cuandola encontro",
+   "t": 15.85,
+   "caja": [
+    0.217,
+    0.705,
+    0.698,
+    0.785
+   ],
+   "h": 0.0375,
+   "contraste": 249.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 16.71,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "Y este es OMARCOURTZ",
+   "t": 16.71,
+   "caja": [
+    0.102,
+    0.645,
+    0.711,
+    0.74
+   ],
+   "h": 0.0443,
+   "contraste": 244.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 16.9,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "Y este es OMARCOURTZ",
+   "t": 16.9,
+   "caja": [
+    0.102,
+    0.645,
+    0.711,
+    0.74
+   ],
+   "h": 0.0443,
+   "contraste": 244.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacerbuena musicay ya\"",
+   "t": 17.86,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.208
+   ],
+   "h": 0.0312,
+   "contraste": 235.0
+  },
+  {
+   "texto": "Y este es OMARCOURTZ Antesdeencontrar",
+   "t": 17.86,
+   "caja": [
+    0.102,
+    0.645,
+    0.811,
+    0.783
+   ],
+   "h": 0.0417,
+   "contraste": 249.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacerbuena musicay ya\"",
+   "t": 17.92,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.208
+   ],
+   "h": 0.0312,
+   "contraste": 235.0
+  },
+  {
+   "texto": "Y este es OMARCOURTZ Antesdeencontrar",
+   "t": 17.92,
+   "caja": [
+    0.102,
+    0.645,
+    0.811,
+    0.783
+   ],
+   "h": 0.0417,
+   "contraste": 249.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 18.84,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "su identidad",
+   "t": 18.84,
+   "caja": [
+    0.126,
+    0.726,
+    0.502,
+    0.768
+   ],
+   "h": 0.0417,
+   "contraste": 198.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 19.4,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "su identidad",
+   "t": 19.4,
+   "caja": [
+    0.124,
+    0.727,
+    0.504,
+    0.768
+   ],
+   "h": 0.0406,
+   "contraste": 198.0
+  },
+  {
+   "texto": "artistica",
+   "t": 19.4,
+   "caja": [
+    0.517,
+    0.751,
+    0.78,
+    0.79
+   ],
+   "h": 0.0386,
+   "contraste": 249.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes quehacerbuena musicay ya\"",
+   "t": 20.31,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.208
+   ],
+   "h": 0.0312,
+   "contraste": 234.0
+  },
+  {
+   "texto": "ESTEES",
+   "t": 20.31,
+   "caja": [
+    0.141,
+    0.623,
+    0.439,
+    0.677
+   ],
+   "h": 0.0542,
+   "contraste": 197.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes quehacerbuena musicay ya\"",
+   "t": 20.63,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.208
+   ],
+   "h": 0.0312,
+   "contraste": 234.0
+  },
+  {
+   "texto": "ESTEES",
+   "t": 20.63,
+   "caja": [
+    0.141,
+    0.623,
+    0.439,
+    0.677
+   ],
+   "h": 0.0542,
+   "contraste": 197.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 22.47,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "OETRASDCL",
+   "t": 22.47,
+   "caja": [
+    0.733,
+    0.477,
+    0.944,
+    0.504
+   ],
+   "h": 0.0271,
+   "contraste": 88.0
+  },
+  {
+   "texto": "MUCHAGENTE",
+   "t": 22.47,
+   "caja": [
+    0.094,
+    0.629,
+    0.63,
+    0.677
+   ],
+   "h": 0.0479,
+   "contraste": 200.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 25.64,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 228.0
+  },
+  {
+   "texto": "NOSIRVE",
+   "t": 25.64,
+   "caja": [
+    0.17,
+    0.659,
+    0.53,
+    0.712
+   ],
+   "h": 0.0521,
+   "contraste": 198.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 28.88,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 228.0
+  },
+  {
+   "texto": "Si sos",
+   "t": 28.88,
+   "caja": [
+    0.169,
+    0.633,
+    0.37,
+    0.679
+   ],
+   "h": 0.0459,
+   "contraste": 191.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 28.88,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 228.0
+  },
+  {
+   "texto": "Si sos",
+   "t": 28.88,
+   "caja": [
+    0.169,
+    0.633,
+    0.37,
+    0.679
+   ],
+   "h": 0.0459,
+   "contraste": 191.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 30.52,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "Si sos artista NOPUEDO",
+   "t": 30.52,
+   "caja": [
+    0.172,
+    0.635,
+    0.617,
+    0.739
+   ],
+   "h": 0.0469,
+   "contraste": 218.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 34.1,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0328,
+   "contraste": 229.0
+  },
+  {
+   "texto": "DETRASDEL",
+   "t": 34.1,
+   "caja": [
+    0.732,
+    0.477,
+    0.952,
+    0.505
+   ],
+   "h": 0.0281,
+   "contraste": 139.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 35.08,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "DETRASDEL",
+   "t": 35.08,
+   "caja": [
+    0.732,
+    0.477,
+    0.952,
+    0.505
+   ],
+   "h": 0.0281,
+   "contraste": 131.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 37.13,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "significa a hacer",
+   "t": 37.13,
+   "caja": [
+    0.069,
+    0.6,
+    0.382,
+    0.713
+   ],
+   "h": 0.0406,
+   "contraste": 250.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 44.32,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 228.9
+  },
+  {
+   "texto": "DETRASDEL",
+   "t": 44.32,
+   "caja": [
+    0.732,
+    0.476,
+    0.952,
+    0.506
+   ],
+   "h": 0.0302,
+   "contraste": 117.0
+  },
+  {
+   "texto": "visual",
+   "t": 44.32,
+   "caja": [
+    0.183,
+    0.624,
+    0.394,
+    0.66
+   ],
+   "h": 0.0364,
+   "contraste": 250.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 44.46,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 228.9
+  },
+  {
+   "texto": "DETRASDEL",
+   "t": 44.46,
+   "caja": [
+    0.732,
+    0.476,
+    0.952,
+    0.506
+   ],
+   "h": 0.0302,
+   "contraste": 120.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 45.39,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "DETRASDEL",
+   "t": 45.39,
+   "caja": [
+    0.732,
+    0.476,
+    0.952,
+    0.506
+   ],
+   "h": 0.0302,
+   "contraste": 117.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 53.64,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "DETRASDEL",
+   "t": 53.64,
+   "caja": [
+    0.732,
+    0.476,
+    0.95,
+    0.506
+   ],
+   "h": 0.0302,
+   "contraste": 113.9
+  },
+  {
+   "texto": "la gente se disfrace devos",
+   "t": 53.64,
+   "caja": [
+    0.159,
+    0.65,
+    0.75,
+    0.732
+   ],
+   "h": 0.0416,
+   "contraste": 247.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 54.68,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "DETRASDEL",
+   "t": 54.68,
+   "caja": [
+    0.732,
+    0.476,
+    0.95,
+    0.506
+   ],
+   "h": 0.0302,
+   "contraste": 113.9
+  },
+  {
+   "texto": "se le llama",
+   "t": 54.68,
+   "caja": [
+    0.13,
+    0.634,
+    0.487,
+    0.668
+   ],
+   "h": 0.0333,
+   "contraste": 250.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 54.72,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "DETRASDEL",
+   "t": 54.72,
+   "caja": [
+    0.732,
+    0.476,
+    0.95,
+    0.506
+   ],
+   "h": 0.0302,
+   "contraste": 113.9
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 55.12,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "DETRASDEL",
+   "t": 55.12,
+   "caja": [
+    0.732,
+    0.476,
+    0.95,
+    0.506
+   ],
+   "h": 0.0302,
+   "contraste": 113.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 57.0,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 61.89,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "PRINCIPIO",
+   "t": 61.89,
+   "caja": [
+    0.194,
+    0.649,
+    0.589,
+    0.698
+   ],
+   "h": 0.0489,
+   "contraste": 199.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 61.89,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "PRINCIPIO",
+   "t": 61.89,
+   "caja": [
+    0.194,
+    0.649,
+    0.589,
+    0.698
+   ],
+   "h": 0.0489,
+   "contraste": 199.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 65.04,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0328,
+   "contraste": 228.0
+  },
+  {
+   "texto": "UNEXCELENTE branding unas prendas llamativas",
+   "t": 65.04,
+   "caja": [
+    0.12,
+    0.657,
+    0.802,
+    0.792
+   ],
+   "h": 0.0489,
+   "contraste": 250.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 70.14,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0328,
+   "contraste": 229.0
+  },
+  {
+   "texto": "QUEGENERAR",
+   "t": 70.14,
+   "caja": [
+    0.17,
+    0.675,
+    0.689,
+    0.729
+   ],
+   "h": 0.0542,
+   "contraste": 198.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 74.04,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "ENLACARA",
+   "t": 74.04,
+   "caja": [
+    0.217,
+    0.689,
+    0.641,
+    0.738
+   ],
+   "h": 0.049,
+   "contraste": 197.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 75.64,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "YESO",
+   "t": 75.64,
+   "caja": [
+    0.148,
+    0.672,
+    0.37,
+    0.729
+   ],
+   "h": 0.0573,
+   "contraste": 197.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 78.39,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "UNALLAMADA",
+   "t": 78.39,
+   "caja": [
+    0.163,
+    0.676,
+    0.694,
+    0.726
+   ],
+   "h": 0.05,
+   "contraste": 198.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 79.44,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "para que",
+   "t": 79.44,
+   "caja": [
+    0.12,
+    0.668,
+    0.428,
+    0.714
+   ],
+   "h": 0.0458,
+   "contraste": 196.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 79.68,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "para que",
+   "t": 79.68,
+   "caja": [
+    0.12,
+    0.668,
+    0.428,
+    0.714
+   ],
+   "h": 0.0458,
+   "contraste": 196.0
+  },
+  {
+   "texto": "f14.studio F1STUDIO",
+   "t": 81.04,
+   "caja": [
+    0.363,
+    0.135,
+    0.489,
+    0.165
+   ],
+   "h": 0.0135,
+   "contraste": 193.0
+  },
+  {
+   "texto": "90,7 mil seguidores216 seguidos Ecositema de Artitas de Ato Rendimiento Creouadni n30dind sl beaconsai/f4studio",
+   "t": 81.04,
+   "caja": [
+    0.365,
+    0.166,
+    0.65,
+    0.22
+   ],
+   "h": 0.012,
+   "contraste": 128.0
+  },
+  {
+   "texto": "1062 publicaciones",
+   "t": 81.04,
+   "caja": [
+    0.365,
+    0.167,
+    0.469,
+    0.177
+   ],
+   "h": 0.0104,
+   "contraste": 132.1
+  },
+  {
+   "texto": "Ver archivo",
+   "t": 81.04,
+   "caja": [
+    0.606,
+    0.234,
+    0.667,
+    0.244
+   ],
+   "h": 0.0093,
+   "contraste": 156.0
+  },
+  {
+   "texto": "Editar perfl",
+   "t": 81.04,
+   "caja": [
+    0.326,
+    0.231,
+    0.396,
+    0.247
+   ],
+   "h": 0.0156,
+   "contraste": 120.2
+  },
+  {
+   "texto": "en el link",
+   "t": 81.04,
+   "caja": [
+    0.15,
+    0.652,
+    0.469,
+    0.692
+   ],
+   "h": 0.0396,
+   "contraste": 251.0
+  },
+  {
+   "texto": "f14.studio F1STUDIO",
+   "t": 81.38,
+   "caja": [
+    0.363,
+    0.135,
+    0.489,
+    0.165
+   ],
+   "h": 0.0135,
+   "contraste": 193.0
+  },
+  {
+   "texto": "90,7 mil seguidores216 seguidos Ecositema de Artitas de Ato Rendimiento Creouadni n30dind sl beaconsai/f14studio",
+   "t": 81.38,
+   "caja": [
+    0.365,
+    0.166,
+    0.65,
+    0.22
+   ],
+   "h": 0.012,
+   "contraste": 128.0
+  },
+  {
+   "texto": "1062 publicaciones",
+   "t": 81.38,
+   "caja": [
+    0.365,
+    0.167,
+    0.469,
+    0.177
+   ],
+   "h": 0.0104,
+   "contraste": 133.0
+  },
+  {
+   "texto": "Ver archivo",
+   "t": 81.38,
+   "caja": [
+    0.606,
+    0.234,
+    0.667,
+    0.244
+   ],
+   "h": 0.0093,
+   "contraste": 155.4
+  },
+  {
+   "texto": "Editar perfl",
+   "t": 81.38,
+   "caja": [
+    0.326,
+    0.231,
+    0.396,
+    0.247
+   ],
+   "h": 0.0156,
+   "contraste": 119.3
+  },
+  {
+   "texto": "en el link",
+   "t": 81.38,
+   "caja": [
+    0.15,
+    0.652,
+    0.467,
+    0.692
+   ],
+   "h": 0.0396,
+   "contraste": 250.0
+  },
+  {
+   "texto": "f14.studio F1STUDIO",
+   "t": 81.44,
+   "caja": [
+    0.363,
+    0.135,
+    0.489,
+    0.165
+   ],
+   "h": 0.0135,
+   "contraste": 193.0
+  },
+  {
+   "texto": "90,7 mil seguidores216 seguidos Ecositema de Artitas de Ato Rendimiento Creouadni n30dind sl beaconsai/f14studio",
+   "t": 81.44,
+   "caja": [
+    0.365,
+    0.166,
+    0.65,
+    0.22
+   ],
+   "h": 0.012,
+   "contraste": 128.0
+  },
+  {
+   "texto": "1062 publicaciones",
+   "t": 81.44,
+   "caja": [
+    0.365,
+    0.167,
+    0.469,
+    0.177
+   ],
+   "h": 0.0104,
+   "contraste": 133.0
+  },
+  {
+   "texto": "Ver archivo",
+   "t": 81.44,
+   "caja": [
+    0.606,
+    0.234,
+    0.667,
+    0.244
+   ],
+   "h": 0.0093,
+   "contraste": 155.4
+  },
+  {
+   "texto": "Editar perfil",
+   "t": 81.44,
+   "caja": [
+    0.326,
+    0.231,
+    0.396,
+    0.247
+   ],
+   "h": 0.0156,
+   "contraste": 119.3
+  },
+  {
+   "texto": "en el link",
+   "t": 81.44,
+   "caja": [
+    0.15,
+    0.652,
+    0.467,
+    0.692
+   ],
+   "h": 0.0396,
+   "contraste": 251.0
+  },
+  {
+   "texto": "f14.studio F1STUDIO",
+   "t": 82.12,
+   "caja": [
+    0.363,
+    0.135,
+    0.489,
+    0.165
+   ],
+   "h": 0.0135,
+   "contraste": 193.0
+  },
+  {
+   "texto": "1062 publicaciones",
+   "t": 82.12,
+   "caja": [
+    0.365,
+    0.167,
+    0.467,
+    0.177
+   ],
+   "h": 0.0104,
+   "contraste": 133.2
+  },
+  {
+   "texto": "90,7 mil seguidores",
+   "t": 82.12,
+   "caja": [
+    0.461,
+    0.167,
+    0.578,
+    0.177
+   ],
+   "h": 0.0104,
+   "contraste": 131.0
+  },
+  {
+   "texto": "sopndas 9",
+   "t": 82.12,
+   "caja": [
+    0.57,
+    0.167,
+    0.65,
+    0.177
+   ],
+   "h": 0.0104,
+   "contraste": 131.1
+  },
+  {
+   "texto": "Crecl tu adlenci en 30 dis,u beaconsai/14stdio Editar perfl",
+   "t": 82.12,
+   "caja": [
+    0.326,
+    0.198,
+    0.524,
+    0.247
+   ],
+   "h": 0.0125,
+   "contraste": 125.0
+  },
+  {
+   "texto": "Ver archivo",
+   "t": 82.12,
+   "caja": [
+    0.606,
+    0.234,
+    0.667,
+    0.244
+   ],
+   "h": 0.0093,
+   "contraste": 155.4
+  },
+  {
+   "texto": "en el link",
+   "t": 82.12,
+   "caja": [
+    0.148,
+    0.651,
+    0.469,
+    0.693
+   ],
+   "h": 0.0417,
+   "contraste": 250.0
+  },
+  {
+   "texto": "de nuestro TEESPERO",
+   "t": 82.12,
+   "caja": [
+    0.396,
+    0.692,
+    0.794,
+    0.788
+   ],
+   "h": 0.0442,
+   "contraste": 198.0
+  },
+  {
+   "texto": "perfil",
+   "t": 82.12,
+   "caja": [
+    0.196,
+    0.737,
+    0.38,
+    0.778
+   ],
+   "h": 0.0416,
+   "contraste": 250.0
+  },
+  {
+   "texto": "f14.studio F1STUDIO",
+   "t": 82.14,
+   "caja": [
+    0.363,
+    0.135,
+    0.489,
+    0.165
+   ],
+   "h": 0.0135,
+   "contraste": 193.0
+  },
+  {
+   "texto": "1062 publicaciones Ecositema deAtitas deAt Rendiment Crecl tu adlenci en 30 di, u beaconsai/14stdio",
+   "t": 82.14,
+   "caja": [
+    0.365,
+    0.167,
+    0.582,
+    0.22
+   ],
+   "h": 0.012,
+   "contraste": 133.2
+  },
+  {
+   "texto": "90,7 mil seguidores",
+   "t": 82.14,
+   "caja": [
+    0.461,
+    0.167,
+    0.578,
+    0.177
+   ],
+   "h": 0.0104,
+   "contraste": 131.0
+  },
+  {
+   "texto": "sopndas 9",
+   "t": 82.14,
+   "caja": [
+    0.57,
+    0.167,
+    0.65,
+    0.177
+   ],
+   "h": 0.0104,
+   "contraste": 131.1
+  },
+  {
+   "texto": "Ver archivo",
+   "t": 82.14,
+   "caja": [
+    0.606,
+    0.234,
+    0.667,
+    0.244
+   ],
+   "h": 0.0093,
+   "contraste": 155.4
+  },
+  {
+   "texto": "Editar perfl",
+   "t": 82.14,
+   "caja": [
+    0.326,
+    0.231,
+    0.396,
+    0.247
+   ],
+   "h": 0.0156,
+   "contraste": 119.3
+  },
+  {
+   "texto": "en el link",
+   "t": 82.14,
+   "caja": [
+    0.148,
+    0.651,
+    0.469,
+    0.693
+   ],
+   "h": 0.0417,
+   "contraste": 250.0
+  },
+  {
+   "texto": "de nuestro TEESPERO",
+   "t": 82.14,
+   "caja": [
+    0.394,
+    0.692,
+    0.794,
+    0.788
+   ],
+   "h": 0.0442,
+   "contraste": 198.0
+  },
+  {
+   "texto": "perfil",
+   "t": 82.14,
+   "caja": [
+    0.196,
+    0.737,
+    0.38,
+    0.778
+   ],
+   "h": 0.0416,
+   "contraste": 250.0
+  },
+  {
+   "texto": "f14.studio F1STUDIO",
+   "t": 82.42,
+   "caja": [
+    0.363,
+    0.135,
+    0.489,
+    0.165
+   ],
+   "h": 0.0135,
+   "contraste": 193.0
+  },
+  {
+   "texto": "1062 publicaciones Ecositema deAtitas deAt Rendimento Crece tu audlenci en 30 dis, ziando solo tu celula beaconsai/14stdio",
+   "t": 82.42,
+   "caja": [
+    0.363,
+    0.167,
+    0.62,
+    0.22
+   ],
+   "h": 0.0115,
+   "contraste": 138.0
+  },
+  {
+   "texto": "90,7 mil seguidores",
+   "t": 82.42,
+   "caja": [
+    0.461,
+    0.167,
+    0.58,
+    0.177
+   ],
+   "h": 0.0104,
+   "contraste": 130.1
+  },
+  {
+   "texto": "sopndas 9",
+   "t": 82.42,
+   "caja": [
+    0.57,
+    0.167,
+    0.65,
+    0.177
+   ],
+   "h": 0.0104,
+   "contraste": 131.1
+  },
+  {
+   "texto": "Ver archivo",
+   "t": 82.42,
+   "caja": [
+    0.606,
+    0.234,
+    0.667,
+    0.244
+   ],
+   "h": 0.0093,
+   "contraste": 155.4
+  },
+  {
+   "texto": "Editar perfl",
+   "t": 82.42,
+   "caja": [
+    0.326,
+    0.231,
+    0.396,
+    0.247
+   ],
+   "h": 0.0156,
+   "contraste": 119.3
+  },
+  {
+   "texto": "en el link",
+   "t": 82.42,
+   "caja": [
+    0.148,
+    0.651,
+    0.469,
+    0.693
+   ],
+   "h": 0.0417,
+   "contraste": 250.0
+  },
+  {
+   "texto": "de nuestro TE ESPERO",
+   "t": 82.42,
+   "caja": [
+    0.394,
+    0.692,
+    0.794,
+    0.788
+   ],
+   "h": 0.0447,
+   "contraste": 198.0
+  },
+  {
+   "texto": "perfil",
+   "t": 82.42,
+   "caja": [
+    0.196,
+    0.737,
+    0.38,
+    0.778
+   ],
+   "h": 0.0416,
+   "contraste": 251.0
+  }
+ ],
+ "_descartados": [
+  {
+   "t0": 8.76,
+   "t1": 9.16,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "solo_salida"
+  },
+  {
+   "t0": 10.72,
+   "t1": 12.6,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "solo_salida"
+  },
+  {
+   "t0": 12.6,
+   "t1": 13.88,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "solo_entrada"
+  },
+  {
+   "t0": 14.04,
+   "t1": 15.12,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "solo_salida"
+  },
+  {
+   "t0": 16.48,
+   "t1": 17.32,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "solo_salida"
+  },
+  {
+   "t0": 17.32,
+   "t1": 18.4,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 25.24,
+   "t1": 26.12,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 29.24,
+   "t1": 31.0,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 33.32,
+   "t1": 34.68,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 44.0,
+   "t1": 44.72,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 54.4,
+   "t1": 55.76,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 54.52,
+   "t1": 54.96,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 78.88,
+   "t1": 81.08,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "par_quieto"
+  },
+  {
+   "t0": 80.32,
+   "t1": 82.44,
+   "motivo": "overlay que pide texto y no lee ninguno en su caja",
+   "fuente": "solo_entrada"
+  }
+ ],
+ "_lineas_ocr_dirigido": [
+  {
+   "t": 1.02,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.98,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1802,
+   "con": 218.1
+  },
+  {
+   "t": 1.02,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.959,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 229.0
+  },
+  {
+   "t": 1.02,
+   "txt": "ESTEERA",
+   "sc": 0.99,
+   "x0": 0.0889,
+   "y0": 0.6365,
+   "x1": 0.4333,
+   "y1": 0.6865,
+   "con": 198.0
+  },
+  {
+   "t": 1.02,
+   "txt": "MiloJ",
+   "sc": 0.885,
+   "x0": 0.4556,
+   "y0": 0.6677,
+   "x1": 0.7296,
+   "y1": 0.7188,
+   "con": 253.0
+  },
+  {
+   "t": 1.08,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.98,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1802,
+   "con": 218.1
+  },
+  {
+   "t": 1.08,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.959,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 229.0
+  },
+  {
+   "t": 1.08,
+   "txt": "ESTEERA",
+   "sc": 0.99,
+   "x0": 0.0889,
+   "y0": 0.6365,
+   "x1": 0.4333,
+   "y1": 0.6865,
+   "con": 198.0
+  },
+  {
+   "t": 1.08,
+   "txt": "MiloJ",
+   "sc": 0.885,
+   "x0": 0.4556,
+   "y0": 0.6677,
+   "x1": 0.7296,
+   "y1": 0.7188,
+   "con": 253.0
+  },
+  {
+   "t": 1.62,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.981,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1812,
+   "con": 217.0
+  },
+  {
+   "t": 1.62,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.959,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 229.0
+  },
+  {
+   "t": 1.62,
+   "txt": "ESTEERA",
+   "sc": 0.99,
+   "x0": 0.0889,
+   "y0": 0.6365,
+   "x1": 0.4333,
+   "y1": 0.6865,
+   "con": 198.0
+  },
+  {
+   "t": 1.62,
+   "txt": "MiloJ",
+   "sc": 0.961,
+   "x0": 0.4556,
+   "y0": 0.6667,
+   "x1": 0.7315,
+   "y1": 0.7198,
+   "con": 253.0
+  },
+  {
+   "t": 1.62,
+   "txt": "antes de",
+   "sc": 0.998,
+   "x0": 0.1278,
+   "y0": 0.7312,
+   "x1": 0.4463,
+   "y1": 0.7719,
+   "con": 199.0
+  },
+  {
+   "t": 1.62,
+   "txt": "encontrar",
+   "sc": 0.996,
+   "x0": 0.4352,
+   "y0": 0.7385,
+   "x1": 0.7574,
+   "y1": 0.7708,
+   "con": 251.0
+  },
+  {
+   "t": 1.78,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.981,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1812,
+   "con": 217.0
+  },
+  {
+   "t": 1.78,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.959,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 229.0
+  },
+  {
+   "t": 1.78,
+   "txt": "ESTEERA",
+   "sc": 0.99,
+   "x0": 0.0889,
+   "y0": 0.6365,
+   "x1": 0.4333,
+   "y1": 0.6865,
+   "con": 198.0
+  },
+  {
+   "t": 1.78,
+   "txt": "MiloJ",
+   "sc": 0.96,
+   "x0": 0.4556,
+   "y0": 0.6667,
+   "x1": 0.7315,
+   "y1": 0.7198,
+   "con": 253.0
+  },
+  {
+   "t": 1.78,
+   "txt": "antes de",
+   "sc": 0.998,
+   "x0": 0.1278,
+   "y0": 0.7312,
+   "x1": 0.4463,
+   "y1": 0.7719,
+   "con": 199.0
+  },
+  {
+   "t": 1.78,
+   "txt": "encontrar",
+   "sc": 0.996,
+   "x0": 0.4352,
+   "y0": 0.7385,
+   "x1": 0.7574,
+   "y1": 0.7708,
+   "con": 251.0
+  },
+  {
+   "t": 2.52,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.981,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1812,
+   "con": 217.0
+  },
+  {
+   "t": 2.52,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.959,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 229.0
+  },
+  {
+   "t": 2.52,
+   "txt": "SUIDENTIDAD",
+   "sc": 0.99,
+   "x0": 0.1593,
+   "y0": 0.6771,
+   "x1": 0.6926,
+   "y1": 0.725,
+   "con": 198.0
+  },
+  {
+   "t": 2.64,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.981,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1812,
+   "con": 217.0
+  },
+  {
+   "t": 2.64,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.959,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 229.0
+  },
+  {
+   "t": 2.64,
+   "txt": "SUIDENTIDAD",
+   "sc": 0.99,
+   "x0": 0.1593,
+   "y0": 0.6771,
+   "x1": 0.6926,
+   "y1": 0.725,
+   "con": 198.0
+  },
+  {
+   "t": 3.82,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.992,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1802,
+   "con": 218.0
+  },
+  {
+   "t": 3.82,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.962,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 229.0
+  },
+  {
+   "t": 3.82,
+   "txt": "este es MiloJ",
+   "sc": 0.911,
+   "x0": 0.1352,
+   "y0": 0.6667,
+   "x1": 0.6926,
+   "y1": 0.7146,
+   "con": 198.0
+  },
+  {
+   "t": 4.82,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.986,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1802,
+   "con": 218.0
+  },
+  {
+   "t": 4.82,
+   "txt": "tenes que hacerbuena musicay ya\"",
+   "sc": 0.947,
+   "x0": 0.1407,
+   "y0": 0.1812,
+   "x1": 0.8574,
+   "y1": 0.2083,
+   "con": 234.9
+  },
+  {
+   "t": 4.82,
+   "txt": "este es MiloJ",
+   "sc": 0.943,
+   "x0": 0.1333,
+   "y0": 0.6667,
+   "x1": 0.6944,
+   "y1": 0.7146,
+   "con": 198.0
+  },
+  {
+   "t": 4.82,
+   "txt": "CUANDOLAENCONTRO",
+   "sc": 0.983,
+   "x0": 0.1556,
+   "y0": 0.7281,
+   "x1": 0.8037,
+   "y1": 0.7719,
+   "con": 200.0
+  },
+  {
+   "t": 6.38,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.981,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1812,
+   "con": 217.0
+  },
+  {
+   "t": 6.38,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.968,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 229.0
+  },
+  {
+   "t": 6.38,
+   "txt": "Este era Feid",
+   "sc": 0.938,
+   "x0": 0.1204,
+   "y0": 0.6542,
+   "x1": 0.6926,
+   "y1": 0.7052,
+   "con": 253.0
+  },
+  {
+   "t": 6.38,
+   "txt": "Antes de encontrar",
+   "sc": 0.978,
+   "x0": 0.1963,
+   "y0": 0.7177,
+   "x1": 0.8074,
+   "y1": 0.7604,
+   "con": 249.0
+  },
+  {
+   "t": 6.62,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.981,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1812,
+   "con": 217.0
+  },
+  {
+   "t": 6.62,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.968,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 229.0
+  },
+  {
+   "t": 6.62,
+   "txt": "Este era Feid",
+   "sc": 0.939,
+   "x0": 0.1204,
+   "y0": 0.6542,
+   "x1": 0.6926,
+   "y1": 0.7052,
+   "con": 253.0
+  },
+  {
+   "t": 6.62,
+   "txt": "Antes de encontrar",
+   "sc": 0.976,
+   "x0": 0.1963,
+   "y0": 0.7177,
+   "x1": 0.8074,
+   "y1": 0.7594,
+   "con": 249.0
+  },
+  {
+   "t": 6.84,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.981,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1812,
+   "con": 217.0
+  },
+  {
+   "t": 6.84,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.968,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 229.0
+  },
+  {
+   "t": 6.84,
+   "txt": "Este era Feid",
+   "sc": 0.939,
+   "x0": 0.1204,
+   "y0": 0.6542,
+   "x1": 0.6926,
+   "y1": 0.7052,
+   "con": 253.0
+  },
+  {
+   "t": 6.84,
+   "txt": "Antes de encontrar",
+   "sc": 0.975,
+   "x0": 0.1963,
+   "y0": 0.7177,
+   "x1": 0.8074,
+   "y1": 0.7594,
+   "con": 249.0
+  },
+  {
+   "t": 6.98,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.981,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1812,
+   "con": 217.0
+  },
+  {
+   "t": 6.98,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.968,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 229.0
+  },
+  {
+   "t": 6.98,
+   "txt": "Este era Feid",
+   "sc": 0.939,
+   "x0": 0.1204,
+   "y0": 0.6542,
+   "x1": 0.6926,
+   "y1": 0.7052,
+   "con": 253.0
+  },
+  {
+   "t": 6.98,
+   "txt": "Antes de encontrar",
+   "sc": 0.975,
+   "x0": 0.1963,
+   "y0": 0.7177,
+   "x1": 0.8074,
+   "y1": 0.7594,
+   "con": 249.0
+  },
+  {
+   "t": 7.68,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.981,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1812,
+   "con": 217.0
+  },
+  {
+   "t": 7.68,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.967,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 229.0
+  },
+  {
+   "t": 7.68,
+   "txt": "SUIDENTIDAD",
+   "sc": 0.989,
+   "x0": 0.1611,
+   "y0": 0.5958,
+   "x1": 0.6926,
+   "y1": 0.6438,
+   "con": 198.0
+  },
+  {
+   "t": 7.92,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.981,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1812,
+   "con": 217.0
+  },
+  {
+   "t": 7.92,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.968,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 229.0
+  },
+  {
+   "t": 7.92,
+   "txt": "SUIDENTIDAD",
+   "sc": 0.988,
+   "x0": 0.1611,
+   "y0": 0.5958,
+   "x1": 0.6944,
+   "y1": 0.6438,
+   "con": 198.0
+  },
+  {
+   "t": 7.92,
+   "txt": "artistica",
+   "sc": 0.997,
+   "x0": 0.3537,
+   "y0": 0.6479,
+   "x1": 0.65,
+   "y1": 0.6885,
+   "con": 250.0
+  },
+  {
+   "t": 8.96,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.986,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1802,
+   "con": 218.1
+  },
+  {
+   "t": 8.96,
+   "txt": "tenes quehacerbuena musicay ya\"",
+   "sc": 0.956,
+   "x0": 0.1407,
+   "y0": 0.1812,
+   "x1": 0.8556,
+   "y1": 0.2083,
+   "con": 235.0
+  },
+  {
+   "t": 8.96,
+   "txt": "Estees",
+   "sc": 0.997,
+   "x0": 0.1463,
+   "y0": 0.576,
+   "x1": 0.4222,
+   "y1": 0.624,
+   "con": 199.0
+  },
+  {
+   "t": 10.0,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.985,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1812,
+   "con": 216.0
+  },
+  {
+   "t": 10.0,
+   "txt": "tenesquehacerbuenamusicayya\"",
+   "sc": 0.978,
+   "x0": 0.1407,
+   "y0": 0.1812,
+   "x1": 0.8537,
+   "y1": 0.2083,
+   "con": 234.0
+  },
+  {
+   "t": 10.0,
+   "txt": "Este esFeid",
+   "sc": 0.959,
+   "x0": 0.15,
+   "y0": 0.5781,
+   "x1": 0.5833,
+   "y1": 0.6208,
+   "con": 210.0
+  },
+  {
+   "t": 10.0,
+   "txt": "CUANDOLA",
+   "sc": 0.992,
+   "x0": 0.2185,
+   "y0": 0.6302,
+   "x1": 0.6426,
+   "y1": 0.6771,
+   "con": 198.0
+  },
+  {
+   "t": 10.0,
+   "txt": "encontro",
+   "sc": 0.972,
+   "x0": 0.4407,
+   "y0": 0.6865,
+   "x1": 0.7593,
+   "y1": 0.7312,
+   "con": 248.0
+  },
+  {
+   "t": 10.08,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.984,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1812,
+   "con": 216.0
+  },
+  {
+   "t": 10.08,
+   "txt": "tenesquehacerbuenamusicayya\"",
+   "sc": 0.978,
+   "x0": 0.1407,
+   "y0": 0.1812,
+   "x1": 0.8537,
+   "y1": 0.2083,
+   "con": 234.0
+  },
+  {
+   "t": 10.08,
+   "txt": "Este esFeid",
+   "sc": 0.959,
+   "x0": 0.15,
+   "y0": 0.5781,
+   "x1": 0.5833,
+   "y1": 0.6208,
+   "con": 210.0
+  },
+  {
+   "t": 10.08,
+   "txt": "CUANDOLA",
+   "sc": 0.992,
+   "x0": 0.2185,
+   "y0": 0.6302,
+   "x1": 0.6426,
+   "y1": 0.6771,
+   "con": 198.0
+  },
+  {
+   "t": 10.08,
+   "txt": "encontro",
+   "sc": 0.972,
+   "x0": 0.4407,
+   "y0": 0.6865,
+   "x1": 0.7593,
+   "y1": 0.7312,
+   "con": 248.0
+  },
+  {
+   "t": 11.66,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.993,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1812,
+   "con": 216.0
+  },
+  {
+   "t": 11.66,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.967,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 229.0
+  },
+  {
+   "t": 11.66,
+   "txt": "Estaera",
+   "sc": 0.997,
+   "x0": 0.163,
+   "y0": 0.6146,
+   "x1": 0.4722,
+   "y1": 0.6656,
+   "con": 202.0
+  },
+  {
+   "t": 11.66,
+   "txt": "Nicki Nicole",
+   "sc": 0.96,
+   "x0": 0.3093,
+   "y0": 0.6781,
+   "x1": 0.7,
+   "y1": 0.7188,
+   "con": 251.0
+  },
+  {
+   "t": 11.66,
+   "txt": "ANTESDEENCONTRAR",
+   "sc": 0.99,
+   "x0": 0.1833,
+   "y0": 0.7375,
+   "x1": 0.7852,
+   "y1": 0.7719,
+   "con": 199.0
+  },
+  {
+   "t": 12.32,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.993,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1812,
+   "con": 216.0
+  },
+  {
+   "t": 12.32,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.967,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 229.0
+  },
+  {
+   "t": 12.32,
+   "txt": "Estaera",
+   "sc": 0.997,
+   "x0": 0.163,
+   "y0": 0.6146,
+   "x1": 0.4722,
+   "y1": 0.6656,
+   "con": 202.0
+  },
+  {
+   "t": 12.32,
+   "txt": "Nicki Nicole",
+   "sc": 0.96,
+   "x0": 0.3093,
+   "y0": 0.6781,
+   "x1": 0.7,
+   "y1": 0.7188,
+   "con": 251.0
+  },
+  {
+   "t": 12.32,
+   "txt": "ANTESDEENCONTRAR",
+   "sc": 0.99,
+   "x0": 0.1833,
+   "y0": 0.7375,
+   "x1": 0.7852,
+   "y1": 0.7719,
+   "con": 199.0
+  },
+  {
+   "t": 13.24,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.994,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1802,
+   "con": 218.0
+  },
+  {
+   "t": 13.24,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.967,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 229.0
+  },
+  {
+   "t": 13.24,
+   "txt": "suidentidad",
+   "sc": 0.989,
+   "x0": 0.1574,
+   "y0": 0.6635,
+   "x1": 0.6407,
+   "y1": 0.7042,
+   "con": 252.0
+  },
+  {
+   "t": 13.24,
+   "txt": "artistica",
+   "sc": 0.977,
+   "x0": 0.363,
+   "y0": 0.7156,
+   "x1": 0.6407,
+   "y1": 0.7625,
+   "con": 236.0
+  },
+  {
+   "t": 14.58,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.992,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1802,
+   "con": 218.0
+  },
+  {
+   "t": 14.58,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.968,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 229.0
+  },
+  {
+   "t": 14.58,
+   "txt": "Esta es",
+   "sc": 0.97,
+   "x0": 0.1833,
+   "y0": 0.5813,
+   "x1": 0.4611,
+   "y1": 0.6344,
+   "con": 249.0
+  },
+  {
+   "t": 14.58,
+   "txt": "NICKINICOLE",
+   "sc": 0.932,
+   "x0": 0.1759,
+   "y0": 0.6406,
+   "x1": 0.687,
+   "y1": 0.6917,
+   "con": 238.0
+  },
+  {
+   "t": 14.8,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.992,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1802,
+   "con": 218.0
+  },
+  {
+   "t": 14.8,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.968,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 229.0
+  },
+  {
+   "t": 14.8,
+   "txt": "Esta es",
+   "sc": 0.97,
+   "x0": 0.1833,
+   "y0": 0.5813,
+   "x1": 0.4611,
+   "y1": 0.6344,
+   "con": 249.0
+  },
+  {
+   "t": 14.8,
+   "txt": "NICKINICOLE",
+   "sc": 0.975,
+   "x0": 0.1759,
+   "y0": 0.6406,
+   "x1": 0.687,
+   "y1": 0.6917,
+   "con": 238.0
+  },
+  {
+   "t": 15.22,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.981,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1802,
+   "con": 219.0
+  },
+  {
+   "t": 15.22,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.971,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 229.0
+  },
+  {
+   "t": 15.22,
+   "txt": "Esta es",
+   "sc": 0.963,
+   "x0": 0.1833,
+   "y0": 0.5813,
+   "x1": 0.4611,
+   "y1": 0.6344,
+   "con": 250.0
+  },
+  {
+   "t": 15.22,
+   "txt": "NICKINICOLE",
+   "sc": 0.939,
+   "x0": 0.1778,
+   "y0": 0.6417,
+   "x1": 0.687,
+   "y1": 0.6906,
+   "con": 239.0
+  },
+  {
+   "t": 15.22,
+   "txt": "Cuandola",
+   "sc": 0.925,
+   "x0": 0.2148,
+   "y0": 0.7042,
+   "x1": 0.5648,
+   "y1": 0.7427,
+   "con": 248.0
+  },
+  {
+   "t": 15.28,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.981,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1802,
+   "con": 219.0
+  },
+  {
+   "t": 15.28,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.971,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 229.0
+  },
+  {
+   "t": 15.28,
+   "txt": "Esta es",
+   "sc": 0.963,
+   "x0": 0.1833,
+   "y0": 0.5813,
+   "x1": 0.4611,
+   "y1": 0.6344,
+   "con": 250.0
+  },
+  {
+   "t": 15.28,
+   "txt": "NICKINICOLE",
+   "sc": 0.939,
+   "x0": 0.1778,
+   "y0": 0.6417,
+   "x1": 0.687,
+   "y1": 0.6906,
+   "con": 239.0
+  },
+  {
+   "t": 15.28,
+   "txt": "Cuandola",
+   "sc": 0.925,
+   "x0": 0.2148,
+   "y0": 0.7042,
+   "x1": 0.5648,
+   "y1": 0.7427,
+   "con": 248.0
+  },
+  {
+   "t": 15.33,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.981,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1802,
+   "con": 219.0
+  },
+  {
+   "t": 15.33,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.971,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 229.0
+  },
+  {
+   "t": 15.33,
+   "txt": "Esta es",
+   "sc": 0.963,
+   "x0": 0.1833,
+   "y0": 0.5813,
+   "x1": 0.4611,
+   "y1": 0.6344,
+   "con": 250.0
+  },
+  {
+   "t": 15.33,
+   "txt": "NICKINICOLE",
+   "sc": 0.939,
+   "x0": 0.1778,
+   "y0": 0.6417,
+   "x1": 0.687,
+   "y1": 0.6906,
+   "con": 239.0
+  },
+  {
+   "t": 15.33,
+   "txt": "Cuandola",
+   "sc": 0.925,
+   "x0": 0.2148,
+   "y0": 0.7042,
+   "x1": 0.5648,
+   "y1": 0.7427,
+   "con": 248.0
+  },
+  {
+   "t": 15.84,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.981,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1802,
+   "con": 219.0
+  },
+  {
+   "t": 15.84,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.971,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 229.0
+  },
+  {
+   "t": 15.84,
+   "txt": "Esta es",
+   "sc": 0.928,
+   "x0": 0.1852,
+   "y0": 0.5813,
+   "x1": 0.4611,
+   "y1": 0.6344,
+   "con": 250.0
+  },
+  {
+   "t": 15.84,
+   "txt": "NICKINICOLE",
+   "sc": 0.939,
+   "x0": 0.1778,
+   "y0": 0.6417,
+   "x1": 0.687,
+   "y1": 0.6906,
+   "con": 239.0
+  },
+  {
+   "t": 15.84,
+   "txt": "Cuandola",
+   "sc": 0.924,
+   "x0": 0.2167,
+   "y0": 0.7052,
+   "x1": 0.563,
+   "y1": 0.7406,
+   "con": 249.0
+  },
+  {
+   "t": 15.84,
+   "txt": "encontro",
+   "sc": 0.97,
+   "x0": 0.4352,
+   "y0": 0.7458,
+   "x1": 0.6981,
+   "y1": 0.7854,
+   "con": 205.0
+  },
+  {
+   "t": 15.85,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.981,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1802,
+   "con": 219.0
+  },
+  {
+   "t": 15.85,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.971,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 229.0
+  },
+  {
+   "t": 15.85,
+   "txt": "Esta es",
+   "sc": 0.928,
+   "x0": 0.1852,
+   "y0": 0.5813,
+   "x1": 0.4611,
+   "y1": 0.6344,
+   "con": 250.0
+  },
+  {
+   "t": 15.85,
+   "txt": "NICKINICOLE",
+   "sc": 0.939,
+   "x0": 0.1778,
+   "y0": 0.6417,
+   "x1": 0.687,
+   "y1": 0.6906,
+   "con": 239.0
+  },
+  {
+   "t": 15.85,
+   "txt": "Cuandola",
+   "sc": 0.924,
+   "x0": 0.2167,
+   "y0": 0.7052,
+   "x1": 0.563,
+   "y1": 0.7406,
+   "con": 249.0
+  },
+  {
+   "t": 15.85,
+   "txt": "encontro",
+   "sc": 0.97,
+   "x0": 0.4352,
+   "y0": 0.7458,
+   "x1": 0.6981,
+   "y1": 0.7854,
+   "con": 205.0
+  },
+  {
+   "t": 16.9,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.992,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1802,
+   "con": 219.0
+  },
+  {
+   "t": 16.9,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.971,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 229.0
+  },
+  {
+   "t": 16.9,
+   "txt": "Y este es",
+   "sc": 0.95,
+   "x0": 0.1019,
+   "y0": 0.6448,
+   "x1": 0.3815,
+   "y1": 0.6854,
+   "con": 244.0
+  },
+  {
+   "t": 16.9,
+   "txt": "OMARCOURTZ",
+   "sc": 0.988,
+   "x0": 0.1667,
+   "y0": 0.6917,
+   "x1": 0.7111,
+   "y1": 0.7396,
+   "con": 197.0
+  },
+  {
+   "t": 17.86,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.987,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1812,
+   "con": 217.0
+  },
+  {
+   "t": 17.86,
+   "txt": "tenes que hacerbuena musicay ya\"",
+   "sc": 0.941,
+   "x0": 0.1407,
+   "y0": 0.1812,
+   "x1": 0.8574,
+   "y1": 0.2083,
+   "con": 235.0
+  },
+  {
+   "t": 17.86,
+   "txt": "Y este es",
+   "sc": 0.939,
+   "x0": 0.1019,
+   "y0": 0.6448,
+   "x1": 0.3815,
+   "y1": 0.6865,
+   "con": 243.0
+  },
+  {
+   "t": 17.86,
+   "txt": "OMARCOURTZ",
+   "sc": 0.989,
+   "x0": 0.1667,
+   "y0": 0.6917,
+   "x1": 0.7111,
+   "y1": 0.7396,
+   "con": 197.0
+  },
+  {
+   "t": 17.86,
+   "txt": "Antesdeencontrar",
+   "sc": 0.998,
+   "x0": 0.1741,
+   "y0": 0.7479,
+   "x1": 0.8111,
+   "y1": 0.7833,
+   "con": 249.0
+  },
+  {
+   "t": 17.92,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.987,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1812,
+   "con": 217.0
+  },
+  {
+   "t": 17.92,
+   "txt": "tenes que hacerbuena musicay ya\"",
+   "sc": 0.941,
+   "x0": 0.1407,
+   "y0": 0.1812,
+   "x1": 0.8574,
+   "y1": 0.2083,
+   "con": 235.0
+  },
+  {
+   "t": 17.92,
+   "txt": "Y este es",
+   "sc": 0.939,
+   "x0": 0.1019,
+   "y0": 0.6448,
+   "x1": 0.3815,
+   "y1": 0.6865,
+   "con": 243.0
+  },
+  {
+   "t": 17.92,
+   "txt": "OMARCOURTZ",
+   "sc": 0.989,
+   "x0": 0.1667,
+   "y0": 0.6917,
+   "x1": 0.7111,
+   "y1": 0.7396,
+   "con": 197.0
+  },
+  {
+   "t": 17.92,
+   "txt": "Antesdeencontrar",
+   "sc": 0.998,
+   "x0": 0.1741,
+   "y0": 0.7479,
+   "x1": 0.8111,
+   "y1": 0.7833,
+   "con": 249.0
+  },
+  {
+   "t": 18.84,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.992,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1802,
+   "con": 219.0
+  },
+  {
+   "t": 18.84,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.971,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 229.0
+  },
+  {
+   "t": 18.84,
+   "txt": "su identidad",
+   "sc": 0.946,
+   "x0": 0.1259,
+   "y0": 0.726,
+   "x1": 0.5019,
+   "y1": 0.7677,
+   "con": 198.0
+  },
+  {
+   "t": 19.4,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.992,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1802,
+   "con": 219.0
+  },
+  {
+   "t": 19.4,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.971,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 229.0
+  },
+  {
+   "t": 19.4,
+   "txt": "su identidad",
+   "sc": 0.956,
+   "x0": 0.1241,
+   "y0": 0.7271,
+   "x1": 0.5037,
+   "y1": 0.7677,
+   "con": 198.0
+  },
+  {
+   "t": 19.4,
+   "txt": "artistica",
+   "sc": 0.997,
+   "x0": 0.5167,
+   "y0": 0.751,
+   "x1": 0.7796,
+   "y1": 0.7896,
+   "con": 249.0
+  },
+  {
+   "t": 25.64,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.992,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1802,
+   "con": 218.1
+  },
+  {
+   "t": 25.64,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.97,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 228.0
+  },
+  {
+   "t": 25.64,
+   "txt": "NOSIRVE",
+   "sc": 0.992,
+   "x0": 0.1704,
+   "y0": 0.6594,
+   "x1": 0.5296,
+   "y1": 0.7115,
+   "con": 198.0
+  },
+  {
+   "t": 28.88,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.992,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1802,
+   "con": 218.1
+  },
+  {
+   "t": 28.88,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.97,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 228.0
+  },
+  {
+   "t": 28.88,
+   "txt": "Si sos",
+   "sc": 0.98,
+   "x0": 0.1685,
+   "y0": 0.6333,
+   "x1": 0.3704,
+   "y1": 0.6792,
+   "con": 191.0
+  },
+  {
+   "t": 30.52,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.982,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1802,
+   "con": 218.1
+  },
+  {
+   "t": 30.52,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.95,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 229.0
+  },
+  {
+   "t": 30.52,
+   "txt": "Si sos artista",
+   "sc": 0.986,
+   "x0": 0.1722,
+   "y0": 0.6354,
+   "x1": 0.6056,
+   "y1": 0.6771,
+   "con": 218.0
+  },
+  {
+   "t": 30.52,
+   "txt": "NOPUEDO",
+   "sc": 0.991,
+   "x0": 0.237,
+   "y0": 0.6865,
+   "x1": 0.6167,
+   "y1": 0.7385,
+   "con": 198.0
+  },
+  {
+   "t": 34.1,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.994,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1812,
+   "con": 216.1
+  },
+  {
+   "t": 34.1,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.952,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 229.0
+  },
+  {
+   "t": 34.1,
+   "txt": "DETRASDEL",
+   "sc": 0.986,
+   "x0": 0.7315,
+   "y0": 0.4771,
+   "x1": 0.9519,
+   "y1": 0.5052,
+   "con": 139.0
+  },
+  {
+   "t": 34.1,
+   "txt": "con la persona",
+   "sc": 0.999,
+   "x0": 0.1463,
+   "y0": 0.6323,
+   "x1": 0.5667,
+   "y1": 0.6708,
+   "con": 192.0
+  },
+  {
+   "t": 34.1,
+   "txt": "que me encuentro",
+   "sc": 0.998,
+   "x0": 0.2278,
+   "y0": 0.6792,
+   "x1": 0.7759,
+   "y1": 0.7177,
+   "con": 250.0
+  },
+  {
+   "t": 34.1,
+   "txt": "ENELSUPERMERCADO",
+   "sc": 0.989,
+   "x0": 0.1833,
+   "y0": 0.7365,
+   "x1": 0.787,
+   "y1": 0.7708,
+   "con": 199.0
+  },
+  {
+   "t": 35.08,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.978,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1802,
+   "con": 218.1
+  },
+  {
+   "t": 35.08,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.969,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 229.0
+  },
+  {
+   "t": 35.08,
+   "txt": "DETRASDEL",
+   "sc": 0.987,
+   "x0": 0.7315,
+   "y0": 0.4771,
+   "x1": 0.9519,
+   "y1": 0.5052,
+   "con": 131.0
+  },
+  {
+   "t": 35.08,
+   "txt": "comprando",
+   "sc": 0.998,
+   "x0": 0.1019,
+   "y0": 0.6219,
+   "x1": 0.4926,
+   "y1": 0.6615,
+   "con": 251.0
+  },
+  {
+   "t": 35.08,
+   "txt": "en la: calle",
+   "sc": 0.929,
+   "x0": 0.3537,
+   "y0": 0.6635,
+   "x1": 0.6463,
+   "y1": 0.6979,
+   "con": 196.0
+  },
+  {
+   "t": 44.32,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.992,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1802,
+   "con": 219.0
+  },
+  {
+   "t": 44.32,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.969,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 228.9
+  },
+  {
+   "t": 44.32,
+   "txt": "DETRASDEL",
+   "sc": 0.943,
+   "x0": 0.7315,
+   "y0": 0.476,
+   "x1": 0.9519,
+   "y1": 0.5062,
+   "con": 117.0
+  },
+  {
+   "t": 44.32,
+   "txt": "visual",
+   "sc": 0.996,
+   "x0": 0.1833,
+   "y0": 0.624,
+   "x1": 0.3944,
+   "y1": 0.6604,
+   "con": 250.0
+  },
+  {
+   "t": 44.46,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.992,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1802,
+   "con": 219.0
+  },
+  {
+   "t": 44.46,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.969,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 228.9
+  },
+  {
+   "t": 44.46,
+   "txt": "DETRASDEL",
+   "sc": 0.953,
+   "x0": 0.7315,
+   "y0": 0.476,
+   "x1": 0.9519,
+   "y1": 0.5062,
+   "con": 120.0
+  },
+  {
+   "t": 44.46,
+   "txt": "visual",
+   "sc": 0.996,
+   "x0": 0.1815,
+   "y0": 0.624,
+   "x1": 0.3926,
+   "y1": 0.6604,
+   "con": 251.0
+  },
+  {
+   "t": 44.46,
+   "txt": "que generes",
+   "sc": 0.98,
+   "x0": 0.3222,
+   "y0": 0.6719,
+   "x1": 0.6796,
+   "y1": 0.7052,
+   "con": 194.0
+  },
+  {
+   "t": 54.68,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.992,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1802,
+   "con": 218.0
+  },
+  {
+   "t": 54.68,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.97,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 229.0
+  },
+  {
+   "t": 54.68,
+   "txt": "DETRASDEL",
+   "sc": 0.974,
+   "x0": 0.7315,
+   "y0": 0.476,
+   "x1": 0.95,
+   "y1": 0.5062,
+   "con": 113.9
+  },
+  {
+   "t": 54.68,
+   "txt": "se le llama",
+   "sc": 0.888,
+   "x0": 0.1296,
+   "y0": 0.6344,
+   "x1": 0.487,
+   "y1": 0.6677,
+   "con": 250.0
+  },
+  {
+   "t": 54.72,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.992,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1802,
+   "con": 218.0
+  },
+  {
+   "t": 54.72,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.97,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 229.0
+  },
+  {
+   "t": 54.72,
+   "txt": "DETRASDEL",
+   "sc": 0.974,
+   "x0": 0.7315,
+   "y0": 0.476,
+   "x1": 0.95,
+   "y1": 0.5062,
+   "con": 113.9
+  },
+  {
+   "t": 54.72,
+   "txt": "se le Ilama tener",
+   "sc": 0.964,
+   "x0": 0.1278,
+   "y0": 0.6312,
+   "x1": 0.6574,
+   "y1": 0.6708,
+   "con": 248.0
+  },
+  {
+   "t": 55.12,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.991,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1802,
+   "con": 218.1
+  },
+  {
+   "t": 55.12,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.969,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 229.0
+  },
+  {
+   "t": 55.12,
+   "txt": "DETRASDEL",
+   "sc": 0.975,
+   "x0": 0.7315,
+   "y0": 0.476,
+   "x1": 0.95,
+   "y1": 0.5062,
+   "con": 113.0
+  },
+  {
+   "t": 55.12,
+   "txt": "se le llama tener",
+   "sc": 0.939,
+   "x0": 0.1278,
+   "y0": 0.6323,
+   "x1": 0.6593,
+   "y1": 0.6708,
+   "con": 249.0
+  },
+  {
+   "t": 57.0,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.991,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1802,
+   "con": 218.1
+  },
+  {
+   "t": 57.0,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.969,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 229.0
+  },
+  {
+   "t": 57.0,
+   "txt": "Yaunque",
+   "sc": 0.995,
+   "x0": 0.1759,
+   "y0": 0.6458,
+   "x1": 0.4907,
+   "y1": 0.6833,
+   "con": 250.0
+  },
+  {
+   "t": 57.0,
+   "txt": "no es la",
+   "sc": 0.965,
+   "x0": 0.3278,
+   "y0": 0.6885,
+   "x1": 0.5593,
+   "y1": 0.725,
+   "con": 193.6
+  },
+  {
+   "t": 61.89,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.993,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1802,
+   "con": 218.0
+  },
+  {
+   "t": 61.89,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.971,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 229.0
+  },
+  {
+   "t": 61.89,
+   "txt": "PRINCIPIO",
+   "sc": 0.992,
+   "x0": 0.1944,
+   "y0": 0.649,
+   "x1": 0.5889,
+   "y1": 0.6979,
+   "con": 199.0
+  },
+  {
+   "t": 61.89,
+   "txt": "connuestros",
+   "sc": 0.997,
+   "x0": 0.2833,
+   "y0": 0.7146,
+   "x1": 0.713,
+   "y1": 0.7427,
+   "con": 252.0
+  },
+  {
+   "t": 61.89,
+   "txt": "artistas porque",
+   "sc": 0.999,
+   "x0": 0.2852,
+   "y0": 0.7521,
+   "x1": 0.7111,
+   "y1": 0.7917,
+   "con": 201.0
+  },
+  {
+   "t": 65.04,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.98,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1812,
+   "con": 217.0
+  },
+  {
+   "t": 65.04,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.97,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 228.0
+  },
+  {
+   "t": 65.04,
+   "txt": "UNEXCELENTE",
+   "sc": 0.985,
+   "x0": 0.1222,
+   "y0": 0.6573,
+   "x1": 0.6537,
+   "y1": 0.7073,
+   "con": 199.0
+  },
+  {
+   "t": 65.04,
+   "txt": "branding",
+   "sc": 0.997,
+   "x0": 0.3389,
+   "y0": 0.7063,
+   "x1": 0.6574,
+   "y1": 0.7552,
+   "con": 250.0
+  },
+  {
+   "t": 65.04,
+   "txt": "unas prendas llamativas",
+   "sc": 0.987,
+   "x0": 0.1204,
+   "y0": 0.7521,
+   "x1": 0.8019,
+   "y1": 0.7917,
+   "con": 200.0
+  },
+  {
+   "t": 74.04,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.992,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1802,
+   "con": 219.0
+  },
+  {
+   "t": 74.04,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.968,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 229.0
+  },
+  {
+   "t": 74.04,
+   "txt": "ENLACARA",
+   "sc": 0.983,
+   "x0": 0.2167,
+   "y0": 0.6885,
+   "x1": 0.6407,
+   "y1": 0.7375,
+   "con": 197.0
+  },
+  {
+   "t": 74.04,
+   "txt": "de tus fanaticos",
+   "sc": 0.984,
+   "x0": 0.2352,
+   "y0": 0.7469,
+   "x1": 0.7648,
+   "y1": 0.7823,
+   "con": 252.0
+  },
+  {
+   "t": 75.64,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.991,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1802,
+   "con": 218.1
+  },
+  {
+   "t": 75.64,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.991,
+   "x0": 0.1389,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 229.0
+  },
+  {
+   "t": 75.64,
+   "txt": "YESO",
+   "sc": 0.99,
+   "x0": 0.1481,
+   "y0": 0.6719,
+   "x1": 0.3704,
+   "y1": 0.7292,
+   "con": 197.0
+  },
+  {
+   "t": 79.44,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.992,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1802,
+   "con": 218.1
+  },
+  {
+   "t": 79.44,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.969,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 229.0
+  },
+  {
+   "t": 79.44,
+   "txt": "para que",
+   "sc": 0.969,
+   "x0": 0.1204,
+   "y0": 0.6677,
+   "x1": 0.4278,
+   "y1": 0.7135,
+   "con": 196.0
+  },
+  {
+   "t": 79.44,
+   "txt": "evaluemos",
+   "sc": 0.994,
+   "x0": 0.2037,
+   "y0": 0.7156,
+   "x1": 0.5241,
+   "y1": 0.7438,
+   "con": 252.0
+  },
+  {
+   "t": 79.68,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.992,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1802,
+   "con": 218.1
+  },
+  {
+   "t": 79.68,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.969,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 229.0
+  },
+  {
+   "t": 79.68,
+   "txt": "para que",
+   "sc": 0.946,
+   "x0": 0.1204,
+   "y0": 0.6677,
+   "x1": 0.4278,
+   "y1": 0.7135,
+   "con": 196.0
+  },
+  {
+   "t": 79.68,
+   "txt": "evaluemos",
+   "sc": 0.996,
+   "x0": 0.2056,
+   "y0": 0.7156,
+   "x1": 0.5241,
+   "y1": 0.7438,
+   "con": 252.0
+  },
+  {
+   "t": 81.04,
+   "txt": "f14.studio",
+   "sc": 0.991,
+   "x0": 0.3648,
+   "y0": 0.1354,
+   "x1": 0.4889,
+   "y1": 0.15,
+   "con": 193.0
+  },
+  {
+   "t": 81.04,
+   "txt": "F1STUDIO",
+   "sc": 0.923,
+   "x0": 0.363,
+   "y0": 0.1521,
+   "x1": 0.4315,
+   "y1": 0.1646,
+   "con": 112.0
+  },
+  {
+   "t": 81.04,
+   "txt": "1062 publicaciones",
+   "sc": 0.942,
+   "x0": 0.3648,
+   "y0": 0.1667,
+   "x1": 0.4685,
+   "y1": 0.1771,
+   "con": 132.1
+  },
+  {
+   "t": 81.04,
+   "txt": "90,7 mil seguidores216 seguidos",
+   "sc": 0.887,
+   "x0": 0.4593,
+   "y0": 0.1656,
+   "x1": 0.65,
+   "y1": 0.1771,
+   "con": 128.0
+  },
+  {
+   "t": 81.04,
+   "txt": "F0-O",
+   "sc": 0.515,
+   "x0": 0.2556,
+   "y0": 0.1844,
+   "x1": 0.3222,
+   "y1": 0.199,
+   "con": 137.7
+  },
+  {
+   "t": 81.04,
+   "txt": "Ecositema de Artitas de Ato Rendimiento",
+   "sc": 0.903,
+   "x0": 0.3648,
+   "y0": 0.1823,
+   "x1": 0.5852,
+   "y1": 0.1948,
+   "con": 121.3
+  },
+  {
+   "t": 81.04,
+   "txt": "Creouadni n30dind sl",
+   "sc": 0.744,
+   "x0": 0.3648,
+   "y0": 0.1979,
+   "x1": 0.6259,
+   "y1": 0.2104,
+   "con": 125.0
+  },
+  {
+   "t": 81.04,
+   "txt": "beaconsai/f4studio",
+   "sc": 0.831,
+   "x0": 0.3648,
+   "y0": 0.2083,
+   "x1": 0.4907,
+   "y1": 0.2198,
+   "con": 93.6
+  },
+  {
+   "t": 81.04,
+   "txt": "Editar perfl",
+   "sc": 0.828,
+   "x0": 0.3259,
+   "y0": 0.2313,
+   "x1": 0.3963,
+   "y1": 0.2469,
+   "con": 120.2
+  },
+  {
+   "t": 81.04,
+   "txt": "Ver archivo",
+   "sc": 0.953,
+   "x0": 0.6056,
+   "y0": 0.2344,
+   "x1": 0.6667,
+   "y1": 0.2437,
+   "con": 156.0
+  },
+  {
+   "t": 81.04,
+   "txt": "en el link",
+   "sc": 0.922,
+   "x0": 0.15,
+   "y0": 0.6521,
+   "x1": 0.4685,
+   "y1": 0.6917,
+   "con": 251.0
+  },
+  {
+   "t": 81.04,
+   "txt": "de nuestro",
+   "sc": 0.999,
+   "x0": 0.4185,
+   "y0": 0.6937,
+   "x1": 0.7315,
+   "y1": 0.7292,
+   "con": 194.0
+  },
+  {
+   "t": 81.38,
+   "txt": "f14.studio",
+   "sc": 0.991,
+   "x0": 0.3648,
+   "y0": 0.1354,
+   "x1": 0.4889,
+   "y1": 0.15,
+   "con": 193.0
+  },
+  {
+   "t": 81.38,
+   "txt": "F1STUDIO",
+   "sc": 0.923,
+   "x0": 0.363,
+   "y0": 0.1521,
+   "x1": 0.4315,
+   "y1": 0.1646,
+   "con": 112.0
+  },
+  {
+   "t": 81.38,
+   "txt": "1062 publicaciones",
+   "sc": 0.941,
+   "x0": 0.3648,
+   "y0": 0.1667,
+   "x1": 0.4685,
+   "y1": 0.1771,
+   "con": 133.0
+  },
+  {
+   "t": 81.38,
+   "txt": "90,7 mil seguidores216 seguidos",
+   "sc": 0.889,
+   "x0": 0.4593,
+   "y0": 0.1656,
+   "x1": 0.65,
+   "y1": 0.1771,
+   "con": 128.0
+  },
+  {
+   "t": 81.38,
+   "txt": "F0-O",
+   "sc": 0.507,
+   "x0": 0.2556,
+   "y0": 0.1844,
+   "x1": 0.3222,
+   "y1": 0.199,
+   "con": 137.0
+  },
+  {
+   "t": 81.38,
+   "txt": "Ecositema de Artitas de Ato Rendimiento",
+   "sc": 0.903,
+   "x0": 0.3648,
+   "y0": 0.1823,
+   "x1": 0.5852,
+   "y1": 0.1948,
+   "con": 121.3
+  },
+  {
+   "t": 81.38,
+   "txt": "Creouadni n30dind sl",
+   "sc": 0.721,
+   "x0": 0.3648,
+   "y0": 0.1979,
+   "x1": 0.6241,
+   "y1": 0.2104,
+   "con": 126.0
+  },
+  {
+   "t": 81.38,
+   "txt": "beaconsai/f14studio",
+   "sc": 0.799,
+   "x0": 0.3648,
+   "y0": 0.2083,
+   "x1": 0.4889,
+   "y1": 0.2198,
+   "con": 95.4
+  },
+  {
+   "t": 81.38,
+   "txt": "Editar perfl",
+   "sc": 0.831,
+   "x0": 0.3259,
+   "y0": 0.2313,
+   "x1": 0.3963,
+   "y1": 0.2469,
+   "con": 119.3
+  },
+  {
+   "t": 81.38,
+   "txt": "Ver archivo",
+   "sc": 0.953,
+   "x0": 0.6056,
+   "y0": 0.2344,
+   "x1": 0.6667,
+   "y1": 0.2437,
+   "con": 155.4
+  },
+  {
+   "t": 81.38,
+   "txt": "en el link",
+   "sc": 0.932,
+   "x0": 0.15,
+   "y0": 0.6521,
+   "x1": 0.4667,
+   "y1": 0.6917,
+   "con": 250.0
+  },
+  {
+   "t": 81.38,
+   "txt": "de nuestro",
+   "sc": 0.999,
+   "x0": 0.4185,
+   "y0": 0.6937,
+   "x1": 0.7296,
+   "y1": 0.7292,
+   "con": 194.0
+  },
+  {
+   "t": 81.44,
+   "txt": "f14.studio",
+   "sc": 0.991,
+   "x0": 0.3648,
+   "y0": 0.1354,
+   "x1": 0.4889,
+   "y1": 0.15,
+   "con": 193.0
+  },
+  {
+   "t": 81.44,
+   "txt": "F1STUDIO",
+   "sc": 0.923,
+   "x0": 0.363,
+   "y0": 0.1521,
+   "x1": 0.4315,
+   "y1": 0.1646,
+   "con": 112.0
+  },
+  {
+   "t": 81.44,
+   "txt": "1062 publicaciones",
+   "sc": 0.941,
+   "x0": 0.3648,
+   "y0": 0.1667,
+   "x1": 0.4685,
+   "y1": 0.1771,
+   "con": 133.0
+  },
+  {
+   "t": 81.44,
+   "txt": "90,7 mil seguidores216 seguidos",
+   "sc": 0.889,
+   "x0": 0.4593,
+   "y0": 0.1656,
+   "x1": 0.65,
+   "y1": 0.1771,
+   "con": 128.0
+  },
+  {
+   "t": 81.44,
+   "txt": "F0-O",
+   "sc": 0.507,
+   "x0": 0.2556,
+   "y0": 0.1844,
+   "x1": 0.3222,
+   "y1": 0.199,
+   "con": 137.0
+  },
+  {
+   "t": 81.44,
+   "txt": "Ecositema de Artitas de Ato Rendimiento",
+   "sc": 0.903,
+   "x0": 0.3648,
+   "y0": 0.1823,
+   "x1": 0.5852,
+   "y1": 0.1948,
+   "con": 121.3
+  },
+  {
+   "t": 81.44,
+   "txt": "Creouadni n30dind sl",
+   "sc": 0.721,
+   "x0": 0.3648,
+   "y0": 0.1979,
+   "x1": 0.6241,
+   "y1": 0.2104,
+   "con": 126.0
+  },
+  {
+   "t": 81.44,
+   "txt": "beaconsai/f14studio",
+   "sc": 0.799,
+   "x0": 0.3648,
+   "y0": 0.2083,
+   "x1": 0.4889,
+   "y1": 0.2198,
+   "con": 95.4
+  },
+  {
+   "t": 81.44,
+   "txt": "Editar perfil",
+   "sc": 0.922,
+   "x0": 0.3259,
+   "y0": 0.2313,
+   "x1": 0.3963,
+   "y1": 0.2469,
+   "con": 119.3
+  },
+  {
+   "t": 81.44,
+   "txt": "Ver archivo",
+   "sc": 0.953,
+   "x0": 0.6056,
+   "y0": 0.2344,
+   "x1": 0.6667,
+   "y1": 0.2437,
+   "con": 155.4
+  },
+  {
+   "t": 81.44,
+   "txt": "en el link",
+   "sc": 0.923,
+   "x0": 0.15,
+   "y0": 0.6521,
+   "x1": 0.4667,
+   "y1": 0.6917,
+   "con": 251.0
+  },
+  {
+   "t": 81.44,
+   "txt": "de nuestro",
+   "sc": 0.999,
+   "x0": 0.4185,
+   "y0": 0.6937,
+   "x1": 0.7315,
+   "y1": 0.7292,
+   "con": 194.0
+  },
+  {
+   "t": 82.12,
+   "txt": "f14.studio",
+   "sc": 0.991,
+   "x0": 0.3648,
+   "y0": 0.1354,
+   "x1": 0.4889,
+   "y1": 0.15,
+   "con": 193.0
+  },
+  {
+   "t": 82.12,
+   "txt": "F1STUDIO",
+   "sc": 0.923,
+   "x0": 0.363,
+   "y0": 0.1521,
+   "x1": 0.4315,
+   "y1": 0.1646,
+   "con": 112.0
+  },
+  {
+   "t": 82.12,
+   "txt": "1062 publicaciones",
+   "sc": 0.931,
+   "x0": 0.3648,
+   "y0": 0.1667,
+   "x1": 0.4667,
+   "y1": 0.1771,
+   "con": 133.2
+  },
+  {
+   "t": 82.12,
+   "txt": "90,7 mil seguidores",
+   "sc": 0.921,
+   "x0": 0.4611,
+   "y0": 0.1667,
+   "x1": 0.5778,
+   "y1": 0.1771,
+   "con": 131.0
+  },
+  {
+   "t": 82.12,
+   "txt": "sopndas 9",
+   "sc": 0.69,
+   "x0": 0.5704,
+   "y0": 0.1667,
+   "x1": 0.65,
+   "y1": 0.1771,
+   "con": 131.1
+  },
+  {
+   "t": 82.12,
+   "txt": "Crecl tu adlenci en 30 dis,u",
+   "sc": 0.789,
+   "x0": 0.3648,
+   "y0": 0.1979,
+   "x1": 0.5241,
+   "y1": 0.2104,
+   "con": 125.0
+  },
+  {
+   "t": 82.12,
+   "txt": "beaconsai/14stdio",
+   "sc": 0.827,
+   "x0": 0.3648,
+   "y0": 0.2083,
+   "x1": 0.4889,
+   "y1": 0.2198,
+   "con": 95.4
+  },
+  {
+   "t": 82.12,
+   "txt": "Editar perfl",
+   "sc": 0.831,
+   "x0": 0.3259,
+   "y0": 0.2313,
+   "x1": 0.3963,
+   "y1": 0.2469,
+   "con": 119.3
+  },
+  {
+   "t": 82.12,
+   "txt": "Ver archivo",
+   "sc": 0.953,
+   "x0": 0.6056,
+   "y0": 0.2344,
+   "x1": 0.6667,
+   "y1": 0.2437,
+   "con": 155.4
+  },
+  {
+   "t": 82.12,
+   "txt": "en el link",
+   "sc": 0.931,
+   "x0": 0.1481,
+   "y0": 0.651,
+   "x1": 0.4685,
+   "y1": 0.6927,
+   "con": 250.0
+  },
+  {
+   "t": 82.12,
+   "txt": "de nuestro",
+   "sc": 1.0,
+   "x0": 0.4167,
+   "y0": 0.6917,
+   "x1": 0.7352,
+   "y1": 0.7302,
+   "con": 192.0
+  },
+  {
+   "t": 82.12,
+   "txt": "perfil",
+   "sc": 0.999,
+   "x0": 0.1963,
+   "y0": 0.7365,
+   "x1": 0.3796,
+   "y1": 0.7781,
+   "con": 250.0
+  },
+  {
+   "t": 82.12,
+   "txt": "TEESPERO",
+   "sc": 0.994,
+   "x0": 0.3963,
+   "y0": 0.7385,
+   "x1": 0.7944,
+   "y1": 0.7885,
+   "con": 198.0
+  },
+  {
+   "t": 82.14,
+   "txt": "f14.studio",
+   "sc": 0.991,
+   "x0": 0.3648,
+   "y0": 0.1354,
+   "x1": 0.4889,
+   "y1": 0.15,
+   "con": 193.0
+  },
+  {
+   "t": 82.14,
+   "txt": "F1STUDIO",
+   "sc": 0.923,
+   "x0": 0.363,
+   "y0": 0.1521,
+   "x1": 0.4315,
+   "y1": 0.1646,
+   "con": 112.0
+  },
+  {
+   "t": 82.14,
+   "txt": "1062 publicaciones",
+   "sc": 0.931,
+   "x0": 0.3648,
+   "y0": 0.1667,
+   "x1": 0.4667,
+   "y1": 0.1771,
+   "con": 133.2
+  },
+  {
+   "t": 82.14,
+   "txt": "90,7 mil seguidores",
+   "sc": 0.911,
+   "x0": 0.4611,
+   "y0": 0.1667,
+   "x1": 0.5778,
+   "y1": 0.1771,
+   "con": 131.0
+  },
+  {
+   "t": 82.14,
+   "txt": "sopndas 9",
+   "sc": 0.69,
+   "x0": 0.5704,
+   "y0": 0.1667,
+   "x1": 0.65,
+   "y1": 0.1771,
+   "con": 131.1
+  },
+  {
+   "t": 82.14,
+   "txt": "Ecositema deAtitas deAt Rendiment",
+   "sc": 0.871,
+   "x0": 0.3648,
+   "y0": 0.1823,
+   "x1": 0.5815,
+   "y1": 0.1948,
+   "con": 122.7
+  },
+  {
+   "t": 82.14,
+   "txt": "Crecl tu adlenci en 30 di, u",
+   "sc": 0.769,
+   "x0": 0.3648,
+   "y0": 0.1979,
+   "x1": 0.5259,
+   "y1": 0.2104,
+   "con": 125.0
+  },
+  {
+   "t": 82.14,
+   "txt": "beaconsai/14stdio",
+   "sc": 0.827,
+   "x0": 0.3648,
+   "y0": 0.2083,
+   "x1": 0.4889,
+   "y1": 0.2198,
+   "con": 95.4
+  },
+  {
+   "t": 82.14,
+   "txt": "Editar perfl",
+   "sc": 0.831,
+   "x0": 0.3259,
+   "y0": 0.2313,
+   "x1": 0.3963,
+   "y1": 0.2469,
+   "con": 119.3
+  },
+  {
+   "t": 82.14,
+   "txt": "Ver archivo",
+   "sc": 0.953,
+   "x0": 0.6056,
+   "y0": 0.2344,
+   "x1": 0.6667,
+   "y1": 0.2437,
+   "con": 155.4
+  },
+  {
+   "t": 82.14,
+   "txt": "en el link",
+   "sc": 0.938,
+   "x0": 0.1481,
+   "y0": 0.651,
+   "x1": 0.4685,
+   "y1": 0.6927,
+   "con": 250.0
+  },
+  {
+   "t": 82.14,
+   "txt": "de nuestro",
+   "sc": 1.0,
+   "x0": 0.4167,
+   "y0": 0.6917,
+   "x1": 0.7352,
+   "y1": 0.7302,
+   "con": 192.0
+  },
+  {
+   "t": 82.14,
+   "txt": "perfil",
+   "sc": 0.998,
+   "x0": 0.1963,
+   "y0": 0.7365,
+   "x1": 0.3796,
+   "y1": 0.7781,
+   "con": 250.0
+  },
+  {
+   "t": 82.14,
+   "txt": "TEESPERO",
+   "sc": 0.994,
+   "x0": 0.3944,
+   "y0": 0.7385,
+   "x1": 0.7944,
+   "y1": 0.7885,
+   "con": 198.0
+  },
+  {
+   "t": 82.42,
+   "txt": "f14.studio",
+   "sc": 0.991,
+   "x0": 0.3648,
+   "y0": 0.1354,
+   "x1": 0.4889,
+   "y1": 0.15,
+   "con": 193.0
+  },
+  {
+   "t": 82.42,
+   "txt": "F1STUDIO",
+   "sc": 0.923,
+   "x0": 0.363,
+   "y0": 0.1521,
+   "x1": 0.4315,
+   "y1": 0.1646,
+   "con": 112.0
+  },
+  {
+   "t": 82.42,
+   "txt": "1062 publicaciones",
+   "sc": 0.931,
+   "x0": 0.3648,
+   "y0": 0.1667,
+   "x1": 0.4667,
+   "y1": 0.1771,
+   "con": 133.2
+  },
+  {
+   "t": 82.42,
+   "txt": "90,7 mil seguidores",
+   "sc": 0.917,
+   "x0": 0.4611,
+   "y0": 0.1667,
+   "x1": 0.5796,
+   "y1": 0.1771,
+   "con": 130.1
+  },
+  {
+   "t": 82.42,
+   "txt": "sopndas 9",
+   "sc": 0.69,
+   "x0": 0.5704,
+   "y0": 0.1667,
+   "x1": 0.65,
+   "y1": 0.1771,
+   "con": 131.1
+  },
+  {
+   "t": 82.42,
+   "txt": "Ecositema deAtitas deAt Rendimento",
+   "sc": 0.871,
+   "x0": 0.3648,
+   "y0": 0.1823,
+   "x1": 0.5833,
+   "y1": 0.1948,
+   "con": 122.0
+  },
+  {
+   "t": 82.42,
+   "txt": "Crece tu audlenci en 30 dis,",
+   "sc": 0.794,
+   "x0": 0.363,
+   "y0": 0.1979,
+   "x1": 0.5241,
+   "y1": 0.2094,
+   "con": 127.0
+  },
+  {
+   "t": 82.42,
+   "txt": "beaconsai/14stdio",
+   "sc": 0.827,
+   "x0": 0.3648,
+   "y0": 0.2083,
+   "x1": 0.4889,
+   "y1": 0.2198,
+   "con": 95.4
+  },
+  {
+   "t": 82.42,
+   "txt": "ziando solo tu celula",
+   "sc": 0.91,
+   "x0": 0.5185,
+   "y0": 0.2,
+   "x1": 0.6204,
+   "y1": 0.2083,
+   "con": 138.0
+  },
+  {
+   "t": 82.42,
+   "txt": "Editar perfl",
+   "sc": 0.831,
+   "x0": 0.3259,
+   "y0": 0.2313,
+   "x1": 0.3963,
+   "y1": 0.2469,
+   "con": 119.3
+  },
+  {
+   "t": 82.42,
+   "txt": "Ver archivo",
+   "sc": 0.953,
+   "x0": 0.6056,
+   "y0": 0.2344,
+   "x1": 0.6667,
+   "y1": 0.2437,
+   "con": 155.4
+  },
+  {
+   "t": 82.42,
+   "txt": "en el link",
+   "sc": 0.957,
+   "x0": 0.1481,
+   "y0": 0.651,
+   "x1": 0.4685,
+   "y1": 0.6927,
+   "con": 250.0
+  },
+  {
+   "t": 82.42,
+   "txt": "de nuestro",
+   "sc": 1.0,
+   "x0": 0.4167,
+   "y0": 0.6917,
+   "x1": 0.7333,
+   "y1": 0.7302,
+   "con": 192.0
+  },
+  {
+   "t": 82.42,
+   "txt": "perfil",
+   "sc": 0.998,
+   "x0": 0.1963,
+   "y0": 0.7365,
+   "x1": 0.3796,
+   "y1": 0.7781,
+   "con": 251.0
+  },
+  {
+   "t": 82.42,
+   "txt": "TE ESPERO",
+   "sc": 0.941,
+   "x0": 0.3944,
+   "y0": 0.7375,
+   "x1": 0.7944,
+   "y1": 0.7885,
+   "con": 198.0
+  }
+ ],
+ "textos_dirigidos": [
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 1.02,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "ESTEERA",
+   "t": 1.02,
+   "caja": [
+    0.089,
+    0.636,
+    0.433,
+    0.686
+   ],
+   "h": 0.05,
+   "contraste": 198.0
+  },
+  {
+   "texto": "MiloJ",
+   "t": 1.02,
+   "caja": [
+    0.456,
+    0.668,
+    0.73,
+    0.719
+   ],
+   "h": 0.0511,
+   "contraste": 253.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 1.08,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "ESTEERA",
+   "t": 1.08,
+   "caja": [
+    0.089,
+    0.636,
+    0.433,
+    0.686
+   ],
+   "h": 0.05,
+   "contraste": 198.0
+  },
+  {
+   "texto": "MiloJ",
+   "t": 1.08,
+   "caja": [
+    0.456,
+    0.668,
+    0.73,
+    0.719
+   ],
+   "h": 0.0511,
+   "contraste": 253.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 1.62,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0328,
+   "contraste": 229.0
+  },
+  {
+   "texto": "ESTEERA",
+   "t": 1.62,
+   "caja": [
+    0.089,
+    0.636,
+    0.433,
+    0.686
+   ],
+   "h": 0.05,
+   "contraste": 198.0
+  },
+  {
+   "texto": "MiloJ",
+   "t": 1.62,
+   "caja": [
+    0.456,
+    0.667,
+    0.732,
+    0.72
+   ],
+   "h": 0.0531,
+   "contraste": 253.0
+  },
+  {
+   "texto": "antes de",
+   "t": 1.62,
+   "caja": [
+    0.128,
+    0.731,
+    0.446,
+    0.772
+   ],
+   "h": 0.0407,
+   "contraste": 199.0
+  },
+  {
+   "texto": "encontrar",
+   "t": 1.62,
+   "caja": [
+    0.435,
+    0.739,
+    0.757,
+    0.771
+   ],
+   "h": 0.0323,
+   "contraste": 251.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 1.78,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0328,
+   "contraste": 229.0
+  },
+  {
+   "texto": "ESTEERA",
+   "t": 1.78,
+   "caja": [
+    0.089,
+    0.636,
+    0.433,
+    0.686
+   ],
+   "h": 0.05,
+   "contraste": 198.0
+  },
+  {
+   "texto": "MiloJ",
+   "t": 1.78,
+   "caja": [
+    0.456,
+    0.667,
+    0.732,
+    0.72
+   ],
+   "h": 0.0531,
+   "contraste": 253.0
+  },
+  {
+   "texto": "antes de",
+   "t": 1.78,
+   "caja": [
+    0.128,
+    0.731,
+    0.446,
+    0.772
+   ],
+   "h": 0.0407,
+   "contraste": 199.0
+  },
+  {
+   "texto": "encontrar",
+   "t": 1.78,
+   "caja": [
+    0.435,
+    0.739,
+    0.757,
+    0.771
+   ],
+   "h": 0.0323,
+   "contraste": 251.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 2.52,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0328,
+   "contraste": 229.0
+  },
+  {
+   "texto": "SUIDENTIDAD",
+   "t": 2.52,
+   "caja": [
+    0.159,
+    0.677,
+    0.693,
+    0.725
+   ],
+   "h": 0.0479,
+   "contraste": 198.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 2.64,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0328,
+   "contraste": 229.0
+  },
+  {
+   "texto": "SUIDENTIDAD",
+   "t": 2.64,
+   "caja": [
+    0.159,
+    0.677,
+    0.693,
+    0.725
+   ],
+   "h": 0.0479,
+   "contraste": 198.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 3.82,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "este es MiloJ",
+   "t": 3.82,
+   "caja": [
+    0.135,
+    0.667,
+    0.693,
+    0.715
+   ],
+   "h": 0.0479,
+   "contraste": 198.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacerbuena musicay ya\"",
+   "t": 4.82,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.208
+   ],
+   "h": 0.0307,
+   "contraste": 234.9
+  },
+  {
+   "texto": "este es MiloJ CUANDOLAENCONTRO",
+   "t": 4.82,
+   "caja": [
+    0.133,
+    0.667,
+    0.804,
+    0.772
+   ],
+   "h": 0.0459,
+   "contraste": 200.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 6.38,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0328,
+   "contraste": 229.0
+  },
+  {
+   "texto": "Este era Feid Antes de encontrar",
+   "t": 6.38,
+   "caja": [
+    0.12,
+    0.654,
+    0.807,
+    0.76
+   ],
+   "h": 0.0469,
+   "contraste": 253.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 6.62,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0328,
+   "contraste": 229.0
+  },
+  {
+   "texto": "Este era Feid Antes de encontrar",
+   "t": 6.62,
+   "caja": [
+    0.12,
+    0.654,
+    0.807,
+    0.759
+   ],
+   "h": 0.0464,
+   "contraste": 253.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 6.84,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0328,
+   "contraste": 229.0
+  },
+  {
+   "texto": "Este era Feid Antes de encontrar",
+   "t": 6.84,
+   "caja": [
+    0.12,
+    0.654,
+    0.807,
+    0.759
+   ],
+   "h": 0.0464,
+   "contraste": 253.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 6.98,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0328,
+   "contraste": 229.0
+  },
+  {
+   "texto": "Este era Feid Antes de encontrar",
+   "t": 6.98,
+   "caja": [
+    0.12,
+    0.654,
+    0.807,
+    0.759
+   ],
+   "h": 0.0464,
+   "contraste": 253.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 7.68,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0328,
+   "contraste": 229.0
+  },
+  {
+   "texto": "SUIDENTIDAD",
+   "t": 7.68,
+   "caja": [
+    0.161,
+    0.596,
+    0.693,
+    0.644
+   ],
+   "h": 0.048,
+   "contraste": 198.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 7.92,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0328,
+   "contraste": 229.0
+  },
+  {
+   "texto": "SUIDENTIDAD artistica",
+   "t": 7.92,
+   "caja": [
+    0.161,
+    0.596,
+    0.694,
+    0.689
+   ],
+   "h": 0.0443,
+   "contraste": 250.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes quehacerbuena musicay ya\"",
+   "t": 8.96,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.208
+   ],
+   "h": 0.0307,
+   "contraste": 235.0
+  },
+  {
+   "texto": "Estees",
+   "t": 8.96,
+   "caja": [
+    0.146,
+    0.576,
+    0.422,
+    0.624
+   ],
+   "h": 0.048,
+   "contraste": 199.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenesquehacerbuenamusicayya\"",
+   "t": 10.0,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.208
+   ],
+   "h": 0.0312,
+   "contraste": 234.0
+  },
+  {
+   "texto": "Este esFeid CUANDOLA encontro",
+   "t": 10.0,
+   "caja": [
+    0.15,
+    0.578,
+    0.759,
+    0.731
+   ],
+   "h": 0.0447,
+   "contraste": 248.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenesquehacerbuenamusicayya\"",
+   "t": 10.08,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.208
+   ],
+   "h": 0.0312,
+   "contraste": 234.0
+  },
+  {
+   "texto": "Este esFeid CUANDOLA encontro",
+   "t": 10.08,
+   "caja": [
+    0.15,
+    0.578,
+    0.759,
+    0.731
+   ],
+   "h": 0.0447,
+   "contraste": 248.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 11.66,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0328,
+   "contraste": 229.0
+  },
+  {
+   "texto": "Estaera Nicki Nicole",
+   "t": 11.66,
+   "caja": [
+    0.163,
+    0.615,
+    0.7,
+    0.719
+   ],
+   "h": 0.0458,
+   "contraste": 251.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 12.32,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0328,
+   "contraste": 229.0
+  },
+  {
+   "texto": "Estaera Nicki Nicole",
+   "t": 12.32,
+   "caja": [
+    0.163,
+    0.615,
+    0.7,
+    0.719
+   ],
+   "h": 0.0458,
+   "contraste": 251.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 13.24,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "suidentidad artistica",
+   "t": 13.24,
+   "caja": [
+    0.157,
+    0.663,
+    0.641,
+    0.762
+   ],
+   "h": 0.0438,
+   "contraste": 252.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 14.58,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "Esta es NICKINICOLE",
+   "t": 14.58,
+   "caja": [
+    0.176,
+    0.581,
+    0.687,
+    0.692
+   ],
+   "h": 0.0521,
+   "contraste": 249.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 14.8,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "Esta es NICKINICOLE",
+   "t": 14.8,
+   "caja": [
+    0.176,
+    0.581,
+    0.687,
+    0.692
+   ],
+   "h": 0.0521,
+   "contraste": 249.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 15.22,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "Esta es NICKINICOLE",
+   "t": 15.22,
+   "caja": [
+    0.178,
+    0.581,
+    0.687,
+    0.691
+   ],
+   "h": 0.051,
+   "contraste": 250.0
+  },
+  {
+   "texto": "Cuandola",
+   "t": 15.22,
+   "caja": [
+    0.215,
+    0.704,
+    0.565,
+    0.743
+   ],
+   "h": 0.0385,
+   "contraste": 248.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 15.28,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "Esta es NICKINICOLE",
+   "t": 15.28,
+   "caja": [
+    0.178,
+    0.581,
+    0.687,
+    0.691
+   ],
+   "h": 0.051,
+   "contraste": 250.0
+  },
+  {
+   "texto": "Cuandola",
+   "t": 15.28,
+   "caja": [
+    0.215,
+    0.704,
+    0.565,
+    0.743
+   ],
+   "h": 0.0385,
+   "contraste": 248.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 15.33,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "Esta es NICKINICOLE",
+   "t": 15.33,
+   "caja": [
+    0.178,
+    0.581,
+    0.687,
+    0.691
+   ],
+   "h": 0.051,
+   "contraste": 250.0
+  },
+  {
+   "texto": "Cuandola",
+   "t": 15.33,
+   "caja": [
+    0.215,
+    0.704,
+    0.565,
+    0.743
+   ],
+   "h": 0.0385,
+   "contraste": 248.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 15.84,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "Esta es NICKINICOLE",
+   "t": 15.84,
+   "caja": [
+    0.178,
+    0.581,
+    0.687,
+    0.691
+   ],
+   "h": 0.051,
+   "contraste": 250.0
+  },
+  {
+   "texto": "Cuandola encontro",
+   "t": 15.84,
+   "caja": [
+    0.217,
+    0.705,
+    0.698,
+    0.785
+   ],
+   "h": 0.0375,
+   "contraste": 249.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 15.85,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "Esta es NICKINICOLE",
+   "t": 15.85,
+   "caja": [
+    0.178,
+    0.581,
+    0.687,
+    0.691
+   ],
+   "h": 0.051,
+   "contraste": 250.0
+  },
+  {
+   "texto": "Cuandola encontro",
+   "t": 15.85,
+   "caja": [
+    0.217,
+    0.705,
+    0.698,
+    0.785
+   ],
+   "h": 0.0375,
+   "contraste": 249.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 16.9,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "Y este es OMARCOURTZ",
+   "t": 16.9,
+   "caja": [
+    0.102,
+    0.645,
+    0.711,
+    0.74
+   ],
+   "h": 0.0443,
+   "contraste": 244.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacerbuena musicay ya\"",
+   "t": 17.86,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.208
+   ],
+   "h": 0.0312,
+   "contraste": 235.0
+  },
+  {
+   "texto": "Y este es OMARCOURTZ Antesdeencontrar",
+   "t": 17.86,
+   "caja": [
+    0.102,
+    0.645,
+    0.811,
+    0.783
+   ],
+   "h": 0.0417,
+   "contraste": 249.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacerbuena musicay ya\"",
+   "t": 17.92,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.208
+   ],
+   "h": 0.0312,
+   "contraste": 235.0
+  },
+  {
+   "texto": "Y este es OMARCOURTZ Antesdeencontrar",
+   "t": 17.92,
+   "caja": [
+    0.102,
+    0.645,
+    0.811,
+    0.783
+   ],
+   "h": 0.0417,
+   "contraste": 249.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 18.84,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "su identidad",
+   "t": 18.84,
+   "caja": [
+    0.126,
+    0.726,
+    0.502,
+    0.768
+   ],
+   "h": 0.0417,
+   "contraste": 198.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 19.4,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "su identidad",
+   "t": 19.4,
+   "caja": [
+    0.124,
+    0.727,
+    0.504,
+    0.768
+   ],
+   "h": 0.0406,
+   "contraste": 198.0
+  },
+  {
+   "texto": "artistica",
+   "t": 19.4,
+   "caja": [
+    0.517,
+    0.751,
+    0.78,
+    0.79
+   ],
+   "h": 0.0386,
+   "contraste": 249.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 25.64,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 228.0
+  },
+  {
+   "texto": "NOSIRVE",
+   "t": 25.64,
+   "caja": [
+    0.17,
+    0.659,
+    0.53,
+    0.712
+   ],
+   "h": 0.0521,
+   "contraste": 198.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 28.88,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 228.0
+  },
+  {
+   "texto": "Si sos",
+   "t": 28.88,
+   "caja": [
+    0.169,
+    0.633,
+    0.37,
+    0.679
+   ],
+   "h": 0.0459,
+   "contraste": 191.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 30.52,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "Si sos artista NOPUEDO",
+   "t": 30.52,
+   "caja": [
+    0.172,
+    0.635,
+    0.617,
+    0.739
+   ],
+   "h": 0.0469,
+   "contraste": 218.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 34.1,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0328,
+   "contraste": 229.0
+  },
+  {
+   "texto": "DETRASDEL",
+   "t": 34.1,
+   "caja": [
+    0.732,
+    0.477,
+    0.952,
+    0.505
+   ],
+   "h": 0.0281,
+   "contraste": 139.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 35.08,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "DETRASDEL",
+   "t": 35.08,
+   "caja": [
+    0.732,
+    0.477,
+    0.952,
+    0.505
+   ],
+   "h": 0.0281,
+   "contraste": 131.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 44.32,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 228.9
+  },
+  {
+   "texto": "DETRASDEL",
+   "t": 44.32,
+   "caja": [
+    0.732,
+    0.476,
+    0.952,
+    0.506
+   ],
+   "h": 0.0302,
+   "contraste": 117.0
+  },
+  {
+   "texto": "visual",
+   "t": 44.32,
+   "caja": [
+    0.183,
+    0.624,
+    0.394,
+    0.66
+   ],
+   "h": 0.0364,
+   "contraste": 250.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 44.46,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 228.9
+  },
+  {
+   "texto": "DETRASDEL",
+   "t": 44.46,
+   "caja": [
+    0.732,
+    0.476,
+    0.952,
+    0.506
+   ],
+   "h": 0.0302,
+   "contraste": 120.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 54.68,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "DETRASDEL",
+   "t": 54.68,
+   "caja": [
+    0.732,
+    0.476,
+    0.95,
+    0.506
+   ],
+   "h": 0.0302,
+   "contraste": 113.9
+  },
+  {
+   "texto": "se le llama",
+   "t": 54.68,
+   "caja": [
+    0.13,
+    0.634,
+    0.487,
+    0.668
+   ],
+   "h": 0.0333,
+   "contraste": 250.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 54.72,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "DETRASDEL",
+   "t": 54.72,
+   "caja": [
+    0.732,
+    0.476,
+    0.95,
+    0.506
+   ],
+   "h": 0.0302,
+   "contraste": 113.9
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 55.12,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "DETRASDEL",
+   "t": 55.12,
+   "caja": [
+    0.732,
+    0.476,
+    0.95,
+    0.506
+   ],
+   "h": 0.0302,
+   "contraste": 113.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 57.0,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 61.89,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "PRINCIPIO",
+   "t": 61.89,
+   "caja": [
+    0.194,
+    0.649,
+    0.589,
+    0.698
+   ],
+   "h": 0.0489,
+   "contraste": 199.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 65.04,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0328,
+   "contraste": 228.0
+  },
+  {
+   "texto": "UNEXCELENTE branding unas prendas llamativas",
+   "t": 65.04,
+   "caja": [
+    0.12,
+    0.657,
+    0.802,
+    0.792
+   ],
+   "h": 0.0489,
+   "contraste": 250.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 74.04,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "ENLACARA",
+   "t": 74.04,
+   "caja": [
+    0.217,
+    0.689,
+    0.641,
+    0.738
+   ],
+   "h": 0.049,
+   "contraste": 197.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 75.64,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "YESO",
+   "t": 75.64,
+   "caja": [
+    0.148,
+    0.672,
+    0.37,
+    0.729
+   ],
+   "h": 0.0573,
+   "contraste": 197.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 79.44,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "para que",
+   "t": 79.44,
+   "caja": [
+    0.12,
+    0.668,
+    0.428,
+    0.714
+   ],
+   "h": 0.0458,
+   "contraste": 196.0
+  },
+  {
+   "texto": "\"Tener branding visual no sirve, solo tenes que hacer buena musica y ya\"",
+   "t": 79.68,
+   "caja": [
+    0.139,
+    0.146,
+    0.861,
+    0.21
+   ],
+   "h": 0.0323,
+   "contraste": 229.0
+  },
+  {
+   "texto": "para que",
+   "t": 79.68,
+   "caja": [
+    0.12,
+    0.668,
+    0.428,
+    0.714
+   ],
+   "h": 0.0458,
+   "contraste": 196.0
+  },
+  {
+   "texto": "f14.studio F1STUDIO",
+   "t": 81.04,
+   "caja": [
+    0.363,
+    0.135,
+    0.489,
+    0.165
+   ],
+   "h": 0.0135,
+   "contraste": 193.0
+  },
+  {
+   "texto": "90,7 mil seguidores216 seguidos Ecositema de Artitas de Ato Rendimiento Creouadni n30dind sl beaconsai/f4studio",
+   "t": 81.04,
+   "caja": [
+    0.365,
+    0.166,
+    0.65,
+    0.22
+   ],
+   "h": 0.012,
+   "contraste": 128.0
+  },
+  {
+   "texto": "1062 publicaciones",
+   "t": 81.04,
+   "caja": [
+    0.365,
+    0.167,
+    0.469,
+    0.177
+   ],
+   "h": 0.0104,
+   "contraste": 132.1
+  },
+  {
+   "texto": "Ver archivo",
+   "t": 81.04,
+   "caja": [
+    0.606,
+    0.234,
+    0.667,
+    0.244
+   ],
+   "h": 0.0093,
+   "contraste": 156.0
+  },
+  {
+   "texto": "Editar perfl",
+   "t": 81.04,
+   "caja": [
+    0.326,
+    0.231,
+    0.396,
+    0.247
+   ],
+   "h": 0.0156,
+   "contraste": 120.2
+  },
+  {
+   "texto": "en el link",
+   "t": 81.04,
+   "caja": [
+    0.15,
+    0.652,
+    0.469,
+    0.692
+   ],
+   "h": 0.0396,
+   "contraste": 251.0
+  },
+  {
+   "texto": "f14.studio F1STUDIO",
+   "t": 81.38,
+   "caja": [
+    0.363,
+    0.135,
+    0.489,
+    0.165
+   ],
+   "h": 0.0135,
+   "contraste": 193.0
+  },
+  {
+   "texto": "90,7 mil seguidores216 seguidos Ecositema de Artitas de Ato Rendimiento Creouadni n30dind sl beaconsai/f14studio",
+   "t": 81.38,
+   "caja": [
+    0.365,
+    0.166,
+    0.65,
+    0.22
+   ],
+   "h": 0.012,
+   "contraste": 128.0
+  },
+  {
+   "texto": "1062 publicaciones",
+   "t": 81.38,
+   "caja": [
+    0.365,
+    0.167,
+    0.469,
+    0.177
+   ],
+   "h": 0.0104,
+   "contraste": 133.0
+  },
+  {
+   "texto": "Ver archivo",
+   "t": 81.38,
+   "caja": [
+    0.606,
+    0.234,
+    0.667,
+    0.244
+   ],
+   "h": 0.0093,
+   "contraste": 155.4
+  },
+  {
+   "texto": "Editar perfl",
+   "t": 81.38,
+   "caja": [
+    0.326,
+    0.231,
+    0.396,
+    0.247
+   ],
+   "h": 0.0156,
+   "contraste": 119.3
+  },
+  {
+   "texto": "en el link",
+   "t": 81.38,
+   "caja": [
+    0.15,
+    0.652,
+    0.467,
+    0.692
+   ],
+   "h": 0.0396,
+   "contraste": 250.0
+  },
+  {
+   "texto": "f14.studio F1STUDIO",
+   "t": 81.44,
+   "caja": [
+    0.363,
+    0.135,
+    0.489,
+    0.165
+   ],
+   "h": 0.0135,
+   "contraste": 193.0
+  },
+  {
+   "texto": "90,7 mil seguidores216 seguidos Ecositema de Artitas de Ato Rendimiento Creouadni n30dind sl beaconsai/f14studio",
+   "t": 81.44,
+   "caja": [
+    0.365,
+    0.166,
+    0.65,
+    0.22
+   ],
+   "h": 0.012,
+   "contraste": 128.0
+  },
+  {
+   "texto": "1062 publicaciones",
+   "t": 81.44,
+   "caja": [
+    0.365,
+    0.167,
+    0.469,
+    0.177
+   ],
+   "h": 0.0104,
+   "contraste": 133.0
+  },
+  {
+   "texto": "Ver archivo",
+   "t": 81.44,
+   "caja": [
+    0.606,
+    0.234,
+    0.667,
+    0.244
+   ],
+   "h": 0.0093,
+   "contraste": 155.4
+  },
+  {
+   "texto": "Editar perfil",
+   "t": 81.44,
+   "caja": [
+    0.326,
+    0.231,
+    0.396,
+    0.247
+   ],
+   "h": 0.0156,
+   "contraste": 119.3
+  },
+  {
+   "texto": "en el link",
+   "t": 81.44,
+   "caja": [
+    0.15,
+    0.652,
+    0.467,
+    0.692
+   ],
+   "h": 0.0396,
+   "contraste": 251.0
+  },
+  {
+   "texto": "f14.studio F1STUDIO",
+   "t": 82.12,
+   "caja": [
+    0.363,
+    0.135,
+    0.489,
+    0.165
+   ],
+   "h": 0.0135,
+   "contraste": 193.0
+  },
+  {
+   "texto": "1062 publicaciones",
+   "t": 82.12,
+   "caja": [
+    0.365,
+    0.167,
+    0.467,
+    0.177
+   ],
+   "h": 0.0104,
+   "contraste": 133.2
+  },
+  {
+   "texto": "90,7 mil seguidores",
+   "t": 82.12,
+   "caja": [
+    0.461,
+    0.167,
+    0.578,
+    0.177
+   ],
+   "h": 0.0104,
+   "contraste": 131.0
+  },
+  {
+   "texto": "sopndas 9",
+   "t": 82.12,
+   "caja": [
+    0.57,
+    0.167,
+    0.65,
+    0.177
+   ],
+   "h": 0.0104,
+   "contraste": 131.1
+  },
+  {
+   "texto": "Crecl tu adlenci en 30 dis,u beaconsai/14stdio Editar perfl",
+   "t": 82.12,
+   "caja": [
+    0.326,
+    0.198,
+    0.524,
+    0.247
+   ],
+   "h": 0.0125,
+   "contraste": 125.0
+  },
+  {
+   "texto": "Ver archivo",
+   "t": 82.12,
+   "caja": [
+    0.606,
+    0.234,
+    0.667,
+    0.244
+   ],
+   "h": 0.0093,
+   "contraste": 155.4
+  },
+  {
+   "texto": "en el link",
+   "t": 82.12,
+   "caja": [
+    0.148,
+    0.651,
+    0.469,
+    0.693
+   ],
+   "h": 0.0417,
+   "contraste": 250.0
+  },
+  {
+   "texto": "de nuestro TEESPERO",
+   "t": 82.12,
+   "caja": [
+    0.396,
+    0.692,
+    0.794,
+    0.788
+   ],
+   "h": 0.0442,
+   "contraste": 198.0
+  },
+  {
+   "texto": "perfil",
+   "t": 82.12,
+   "caja": [
+    0.196,
+    0.737,
+    0.38,
+    0.778
+   ],
+   "h": 0.0416,
+   "contraste": 250.0
+  },
+  {
+   "texto": "f14.studio F1STUDIO",
+   "t": 82.14,
+   "caja": [
+    0.363,
+    0.135,
+    0.489,
+    0.165
+   ],
+   "h": 0.0135,
+   "contraste": 193.0
+  },
+  {
+   "texto": "1062 publicaciones Ecositema deAtitas deAt Rendiment Crecl tu adlenci en 30 di, u beaconsai/14stdio",
+   "t": 82.14,
+   "caja": [
+    0.365,
+    0.167,
+    0.582,
+    0.22
+   ],
+   "h": 0.012,
+   "contraste": 133.2
+  },
+  {
+   "texto": "90,7 mil seguidores",
+   "t": 82.14,
+   "caja": [
+    0.461,
+    0.167,
+    0.578,
+    0.177
+   ],
+   "h": 0.0104,
+   "contraste": 131.0
+  },
+  {
+   "texto": "sopndas 9",
+   "t": 82.14,
+   "caja": [
+    0.57,
+    0.167,
+    0.65,
+    0.177
+   ],
+   "h": 0.0104,
+   "contraste": 131.1
+  },
+  {
+   "texto": "Ver archivo",
+   "t": 82.14,
+   "caja": [
+    0.606,
+    0.234,
+    0.667,
+    0.244
+   ],
+   "h": 0.0093,
+   "contraste": 155.4
+  },
+  {
+   "texto": "Editar perfl",
+   "t": 82.14,
+   "caja": [
+    0.326,
+    0.231,
+    0.396,
+    0.247
+   ],
+   "h": 0.0156,
+   "contraste": 119.3
+  },
+  {
+   "texto": "en el link",
+   "t": 82.14,
+   "caja": [
+    0.148,
+    0.651,
+    0.469,
+    0.693
+   ],
+   "h": 0.0417,
+   "contraste": 250.0
+  },
+  {
+   "texto": "de nuestro TEESPERO",
+   "t": 82.14,
+   "caja": [
+    0.394,
+    0.692,
+    0.794,
+    0.788
+   ],
+   "h": 0.0442,
+   "contraste": 198.0
+  },
+  {
+   "texto": "perfil",
+   "t": 82.14,
+   "caja": [
+    0.196,
+    0.737,
+    0.38,
+    0.778
+   ],
+   "h": 0.0416,
+   "contraste": 250.0
+  },
+  {
+   "texto": "f14.studio F1STUDIO",
+   "t": 82.42,
+   "caja": [
+    0.363,
+    0.135,
+    0.489,
+    0.165
+   ],
+   "h": 0.0135,
+   "contraste": 193.0
+  },
+  {
+   "texto": "1062 publicaciones Ecositema deAtitas deAt Rendimento Crece tu audlenci en 30 dis, ziando solo tu celula beaconsai/14stdio",
+   "t": 82.42,
+   "caja": [
+    0.363,
+    0.167,
+    0.62,
+    0.22
+   ],
+   "h": 0.0115,
+   "contraste": 138.0
+  },
+  {
+   "texto": "90,7 mil seguidores",
+   "t": 82.42,
+   "caja": [
+    0.461,
+    0.167,
+    0.58,
+    0.177
+   ],
+   "h": 0.0104,
+   "contraste": 130.1
+  },
+  {
+   "texto": "sopndas 9",
+   "t": 82.42,
+   "caja": [
+    0.57,
+    0.167,
+    0.65,
+    0.177
+   ],
+   "h": 0.0104,
+   "contraste": 131.1
+  },
+  {
+   "texto": "Ver archivo",
+   "t": 82.42,
+   "caja": [
+    0.606,
+    0.234,
+    0.667,
+    0.244
+   ],
+   "h": 0.0093,
+   "contraste": 155.4
+  },
+  {
+   "texto": "Editar perfl",
+   "t": 82.42,
+   "caja": [
+    0.326,
+    0.231,
+    0.396,
+    0.247
+   ],
+   "h": 0.0156,
+   "contraste": 119.3
+  },
+  {
+   "texto": "en el link",
+   "t": 82.42,
+   "caja": [
+    0.148,
+    0.651,
+    0.469,
+    0.693
+   ],
+   "h": 0.0417,
+   "contraste": 250.0
+  },
+  {
+   "texto": "de nuestro TE ESPERO",
+   "t": 82.42,
+   "caja": [
+    0.394,
+    0.692,
+    0.794,
+    0.788
+   ],
+   "h": 0.0447,
+   "contraste": 198.0
+  },
+  {
+   "texto": "perfil",
+   "t": 82.42,
+   "caja": [
+    0.196,
+    0.737,
+    0.38,
+    0.778
+   ],
+   "h": 0.0416,
+   "contraste": 251.0
+  }
+ ],
+ "_ocr_cuadros_elementos": 55,
+ "_ocr_cuadros_dirigidos": 17,
+ "_ocr_errores": [],
+ "_candidatos_escalon": 48,
+ "_tiempos": {
+  "decodificar_s": 0.6,
+  "pasada1_s": 1.57,
+  "leer_cuadros_s": 0.42,
+  "ocr_subtitulo_s": 4.04,
+  "elementos_s": 0.79,
+  "ocr_elementos_s": 5.37,
+  "pasada2_s": 0.6
+ },
+ "_lineas_ocr": [
+  {
+   "t": 0.35,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.992,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1802,
+   "con": 218.1
+  },
+  {
+   "t": 0.35,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.959,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 229.0
+  },
+  {
+   "t": 0.35,
+   "txt": "ESTEERA",
+   "sc": 0.99,
+   "x0": 0.0889,
+   "y0": 0.6365,
+   "x1": 0.4315,
+   "y1": 0.6865,
+   "con": 198.0
+  },
+  {
+   "t": 3.63,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.992,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1802,
+   "con": 218.0
+  },
+  {
+   "t": 3.63,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.962,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 229.0
+  },
+  {
+   "t": 3.63,
+   "txt": "este es MiloJ",
+   "sc": 0.913,
+   "x0": 0.1352,
+   "y0": 0.6667,
+   "x1": 0.6926,
+   "y1": 0.7146,
+   "con": 198.0
+  },
+  {
+   "t": 4.13,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.992,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1802,
+   "con": 218.0
+  },
+  {
+   "t": 4.13,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.962,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 229.0
+  },
+  {
+   "t": 4.13,
+   "txt": "este es MiloJ",
+   "sc": 0.913,
+   "x0": 0.1352,
+   "y0": 0.6667,
+   "x1": 0.6926,
+   "y1": 0.7146,
+   "con": 198.0
+  },
+  {
+   "t": 5.79,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.992,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1802,
+   "con": 218.1
+  },
+  {
+   "t": 5.79,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.967,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 229.0
+  },
+  {
+   "t": 5.79,
+   "txt": "Esteerd",
+   "sc": 0.939,
+   "x0": 0.1204,
+   "y0": 0.6562,
+   "x1": 0.513,
+   "y1": 0.7042,
+   "con": 253.0
+  },
+  {
+   "t": 9.03,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.986,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1802,
+   "con": 218.1
+  },
+  {
+   "t": 9.03,
+   "txt": "tenes quehacerbuena musicay ya\"",
+   "sc": 0.956,
+   "x0": 0.1407,
+   "y0": 0.1812,
+   "x1": 0.8556,
+   "y1": 0.2083,
+   "con": 235.0
+  },
+  {
+   "t": 9.03,
+   "txt": "Estees",
+   "sc": 0.998,
+   "x0": 0.1463,
+   "y0": 0.576,
+   "x1": 0.4222,
+   "y1": 0.624,
+   "con": 199.0
+  },
+  {
+   "t": 11.01,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.985,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1802,
+   "con": 218.0
+  },
+  {
+   "t": 11.01,
+   "txt": "tenes que hacerbuena musicay ya\"",
+   "sc": 0.946,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8574,
+   "y1": 0.2094,
+   "con": 230.0
+  },
+  {
+   "t": 11.01,
+   "txt": "Estaera",
+   "sc": 0.996,
+   "x0": 0.163,
+   "y0": 0.6146,
+   "x1": 0.4741,
+   "y1": 0.6677,
+   "con": 203.0
+  },
+  {
+   "t": 11.01,
+   "txt": "Nicki Nicole",
+   "sc": 0.957,
+   "x0": 0.3093,
+   "y0": 0.6781,
+   "x1": 0.7,
+   "y1": 0.7188,
+   "con": 251.0
+  },
+  {
+   "t": 11.01,
+   "txt": "Adidas",
+   "sc": 0.995,
+   "x0": 0.2556,
+   "y0": 0.7229,
+   "x1": 0.713,
+   "y1": 0.8146,
+   "con": 202.0
+  },
+  {
+   "t": 12.38,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.993,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1812,
+   "con": 216.0
+  },
+  {
+   "t": 12.38,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.967,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 229.0
+  },
+  {
+   "t": 12.38,
+   "txt": "Estaera",
+   "sc": 0.997,
+   "x0": 0.163,
+   "y0": 0.6146,
+   "x1": 0.4722,
+   "y1": 0.6656,
+   "con": 202.0
+  },
+  {
+   "t": 12.38,
+   "txt": "Nicki Nicole",
+   "sc": 0.96,
+   "x0": 0.3093,
+   "y0": 0.6781,
+   "x1": 0.7,
+   "y1": 0.7188,
+   "con": 251.0
+  },
+  {
+   "t": 12.38,
+   "txt": "ANTESDEENCONTRAR",
+   "sc": 0.99,
+   "x0": 0.1833,
+   "y0": 0.7375,
+   "x1": 0.7852,
+   "y1": 0.7719,
+   "con": 199.0
+  },
+  {
+   "t": 14.31,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.992,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1802,
+   "con": 218.0
+  },
+  {
+   "t": 14.31,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.968,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 229.0
+  },
+  {
+   "t": 14.31,
+   "txt": "Esta es",
+   "sc": 0.971,
+   "x0": 0.1833,
+   "y0": 0.5813,
+   "x1": 0.4611,
+   "y1": 0.6344,
+   "con": 249.0
+  },
+  {
+   "t": 14.31,
+   "txt": "NICKINICOLE",
+   "sc": 0.934,
+   "x0": 0.1759,
+   "y0": 0.6406,
+   "x1": 0.687,
+   "y1": 0.6917,
+   "con": 238.0
+  },
+  {
+   "t": 16.71,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.992,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1802,
+   "con": 219.0
+  },
+  {
+   "t": 16.71,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.971,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 229.0
+  },
+  {
+   "t": 16.71,
+   "txt": "Y este es",
+   "sc": 0.951,
+   "x0": 0.1019,
+   "y0": 0.6448,
+   "x1": 0.3815,
+   "y1": 0.6854,
+   "con": 244.0
+  },
+  {
+   "t": 16.71,
+   "txt": "OMARCOURTZ",
+   "sc": 0.988,
+   "x0": 0.1667,
+   "y0": 0.6917,
+   "x1": 0.7111,
+   "y1": 0.7396,
+   "con": 197.0
+  },
+  {
+   "t": 20.31,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.987,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1812,
+   "con": 216.0
+  },
+  {
+   "t": 20.31,
+   "txt": "tenes quehacerbuena musicay ya\"",
+   "sc": 0.958,
+   "x0": 0.1407,
+   "y0": 0.1812,
+   "x1": 0.8574,
+   "y1": 0.2083,
+   "con": 234.0
+  },
+  {
+   "t": 20.31,
+   "txt": "ESTEES",
+   "sc": 0.994,
+   "x0": 0.1407,
+   "y0": 0.6229,
+   "x1": 0.4389,
+   "y1": 0.6771,
+   "con": 197.0
+  },
+  {
+   "t": 20.31,
+   "txt": "Omarcourtz",
+   "sc": 0.949,
+   "x0": 0.2907,
+   "y0": 0.6844,
+   "x1": 0.7167,
+   "y1": 0.7177,
+   "con": 213.0
+  },
+  {
+   "t": 20.63,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.987,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1812,
+   "con": 216.0
+  },
+  {
+   "t": 20.63,
+   "txt": "tenes quehacerbuena musicay ya\"",
+   "sc": 0.958,
+   "x0": 0.1407,
+   "y0": 0.1812,
+   "x1": 0.8574,
+   "y1": 0.2083,
+   "con": 234.0
+  },
+  {
+   "t": 20.63,
+   "txt": "ESTEES",
+   "sc": 0.994,
+   "x0": 0.1407,
+   "y0": 0.6229,
+   "x1": 0.4389,
+   "y1": 0.6771,
+   "con": 197.0
+  },
+  {
+   "t": 20.63,
+   "txt": "Omarcourtz",
+   "sc": 0.95,
+   "x0": 0.2907,
+   "y0": 0.6844,
+   "x1": 0.7167,
+   "y1": 0.7177,
+   "con": 213.0
+  },
+  {
+   "t": 22.47,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.992,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1802,
+   "con": 219.0
+  },
+  {
+   "t": 22.47,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.968,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 229.0
+  },
+  {
+   "t": 22.47,
+   "txt": "OETRASDCL",
+   "sc": 0.781,
+   "x0": 0.7333,
+   "y0": 0.4771,
+   "x1": 0.9444,
+   "y1": 0.5042,
+   "con": 88.0
+  },
+  {
+   "t": 22.47,
+   "txt": "MUCHAGENTE",
+   "sc": 0.99,
+   "x0": 0.0944,
+   "y0": 0.6292,
+   "x1": 0.6296,
+   "y1": 0.6771,
+   "con": 200.0
+  },
+  {
+   "t": 28.88,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.992,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1802,
+   "con": 218.1
+  },
+  {
+   "t": 28.88,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.97,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 228.0
+  },
+  {
+   "t": 28.88,
+   "txt": "Si sos",
+   "sc": 0.98,
+   "x0": 0.1685,
+   "y0": 0.6333,
+   "x1": 0.3704,
+   "y1": 0.6792,
+   "con": 191.0
+  },
+  {
+   "t": 37.13,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.978,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1802,
+   "con": 218.1
+  },
+  {
+   "t": 37.13,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.969,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 229.0
+  },
+  {
+   "t": 37.13,
+   "txt": "significa",
+   "sc": 0.995,
+   "x0": 0.0685,
+   "y0": 0.6,
+   "x1": 0.363,
+   "y1": 0.6458,
+   "con": 250.0
+  },
+  {
+   "t": 37.13,
+   "txt": "que te pongas",
+   "sc": 0.978,
+   "x0": 0.2926,
+   "y0": 0.6365,
+   "x1": 0.7074,
+   "y1": 0.6729,
+   "con": 194.0
+  },
+  {
+   "t": 37.13,
+   "txt": "a hacer",
+   "sc": 0.951,
+   "x0": 0.1407,
+   "y0": 0.6771,
+   "x1": 0.3815,
+   "y1": 0.7125,
+   "con": 249.0
+  },
+  {
+   "t": 45.39,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.991,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1802,
+   "con": 218.0
+  },
+  {
+   "t": 45.39,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.97,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 229.0
+  },
+  {
+   "t": 45.39,
+   "txt": "DETRASDEL",
+   "sc": 0.981,
+   "x0": 0.7315,
+   "y0": 0.476,
+   "x1": 0.9519,
+   "y1": 0.5062,
+   "con": 117.0
+  },
+  {
+   "t": 45.39,
+   "txt": "visual",
+   "sc": 0.997,
+   "x0": 0.1815,
+   "y0": 0.6229,
+   "x1": 0.3944,
+   "y1": 0.6604,
+   "con": 251.0
+  },
+  {
+   "t": 45.39,
+   "txt": "que generes",
+   "sc": 0.978,
+   "x0": 0.3222,
+   "y0": 0.6698,
+   "x1": 0.6815,
+   "y1": 0.7063,
+   "con": 195.0
+  },
+  {
+   "t": 45.39,
+   "txt": "Lo que hoy",
+   "sc": 0.999,
+   "x0": 0.1111,
+   "y0": 0.7177,
+   "x1": 0.4167,
+   "y1": 0.7625,
+   "con": 239.0
+  },
+  {
+   "t": 53.64,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.992,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1802,
+   "con": 218.0
+  },
+  {
+   "t": 53.64,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.97,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 229.0
+  },
+  {
+   "t": 53.64,
+   "txt": "DETRASDEL",
+   "sc": 0.972,
+   "x0": 0.7315,
+   "y0": 0.476,
+   "x1": 0.95,
+   "y1": 0.5062,
+   "con": 113.9
+  },
+  {
+   "t": 53.64,
+   "txt": "la gente se disfrace",
+   "sc": 0.987,
+   "x0": 0.1593,
+   "y0": 0.65,
+   "x1": 0.75,
+   "y1": 0.6906,
+   "con": 247.0
+  },
+  {
+   "t": 53.64,
+   "txt": "devos",
+   "sc": 0.986,
+   "x0": 0.2778,
+   "y0": 0.6896,
+   "x1": 0.5074,
+   "y1": 0.7323,
+   "con": 246.0
+  },
+  {
+   "t": 61.89,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.993,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1802,
+   "con": 218.0
+  },
+  {
+   "t": 61.89,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.971,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 229.0
+  },
+  {
+   "t": 61.89,
+   "txt": "PRINCIPIO",
+   "sc": 0.992,
+   "x0": 0.1944,
+   "y0": 0.649,
+   "x1": 0.5889,
+   "y1": 0.6979,
+   "con": 199.0
+  },
+  {
+   "t": 61.89,
+   "txt": "connuestros",
+   "sc": 0.997,
+   "x0": 0.2833,
+   "y0": 0.7146,
+   "x1": 0.713,
+   "y1": 0.7427,
+   "con": 252.0
+  },
+  {
+   "t": 61.89,
+   "txt": "artistas porque",
+   "sc": 0.999,
+   "x0": 0.2852,
+   "y0": 0.7521,
+   "x1": 0.7111,
+   "y1": 0.7917,
+   "con": 201.0
+  },
+  {
+   "t": 70.14,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.981,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1812,
+   "con": 217.0
+  },
+  {
+   "t": 70.14,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.969,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 229.0
+  },
+  {
+   "t": 70.14,
+   "txt": "QUEGENERAR",
+   "sc": 0.981,
+   "x0": 0.1704,
+   "y0": 0.675,
+   "x1": 0.6889,
+   "y1": 0.7292,
+   "con": 198.0
+  },
+  {
+   "t": 70.14,
+   "txt": "tu audiencia",
+   "sc": 0.978,
+   "x0": 0.2815,
+   "y0": 0.7312,
+   "x1": 0.7111,
+   "y1": 0.7656,
+   "con": 251.0
+  },
+  {
+   "t": 70.14,
+   "txt": "Para eso necesitas",
+   "sc": 0.984,
+   "x0": 0.2574,
+   "y0": 0.775,
+   "x1": 0.763,
+   "y1": 0.8135,
+   "con": 201.0
+  },
+  {
+   "t": 78.39,
+   "txt": "\"Tener branding visual no sirve, solo",
+   "sc": 0.992,
+   "x0": 0.1389,
+   "y0": 0.1458,
+   "x1": 0.8611,
+   "y1": 0.1802,
+   "con": 218.1
+  },
+  {
+   "t": 78.39,
+   "txt": "tenes que hacer buena musica y ya\"",
+   "sc": 0.969,
+   "x0": 0.1407,
+   "y0": 0.1802,
+   "x1": 0.8593,
+   "y1": 0.2104,
+   "con": 229.0
+  },
+  {
+   "t": 78.39,
+   "txt": "UNALLAMADA",
+   "sc": 0.964,
+   "x0": 0.163,
+   "y0": 0.676,
+   "x1": 0.6944,
+   "y1": 0.726,
+   "con": 198.0
+  },
+  {
+   "t": 78.39,
+   "txt": "connosotros",
+   "sc": 0.998,
+   "x0": 0.2833,
+   "y0": 0.7344,
+   "x1": 0.713,
+   "y1": 0.7656,
+   "con": 251.0
+  }
+ ],
+ "overlays": [
+  {
+   "tipo": "overlay",
+   "t0": 0.08,
+   "t1": 2.08,
+   "caja": [
+    0.056,
+    0.625,
+    0.444,
+    0.719
+   ],
+   "fuente": "solo_salida",
+   "paso": 75.3,
+   "relleno": 0.81,
+   "anillo_en_movimiento": 0.05,
+   "requiere_texto": true,
+   "plateau": [
+    0.08,
+    2.08
+   ],
+   "_caja_b": [
+    20,
+    23,
+    1,
+    8
+   ],
+   "_ts": [
+    1.08,
+    1.78
+   ],
+   "textos": [
+    {
+     "t": 1.02,
+     "texto": "ESTEERA",
+     "caja": [
+      0.089,
+      0.636,
+      0.433,
+      0.686
+     ],
+     "contraste": 198.0,
+     "h": 0.05
+    }
+   ],
+   "apertura": {
+    "tipo": null,
+    "motivo": "sin cambio medible"
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 1.0,
+     "nit0": 1.0,
+     "brillo0": 0.0,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "tipo": "overlay",
+   "t0": 0.44,
+   "t1": 1.6,
+   "caja": [
+    0.444,
+    0.656,
+    0.722,
+    0.719
+   ],
+   "fuente": "par_quieto",
+   "paso": 79.3,
+   "relleno": 1.0,
+   "anillo_en_movimiento": 0.02,
+   "requiere_texto": true,
+   "plateau": [
+    0.44,
+    1.6
+   ],
+   "_caja_b": [
+    21,
+    23,
+    8,
+    13
+   ],
+   "_ts": [
+    1.02
+   ],
+   "textos": [
+    {
+     "t": 1.02,
+     "texto": "MiloJ",
+     "caja": [
+      0.456,
+      0.668,
+      0.73,
+      0.719
+     ],
+     "contraste": 253.0,
+     "h": 0.0511
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 1.0,
+     "nit0": 1.0,
+     "brillo0": 0.1,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.52,
+    "tipo": "seco"
+   }
+  },
+  {
+   "tipo": "overlay",
+   "t0": 1.16,
+   "t1": 2.08,
+   "caja": [
+    0.111,
+    0.719,
+    0.778,
+    0.781
+   ],
+   "fuente": "par_quieto",
+   "paso": 29.9,
+   "relleno": 0.75,
+   "anillo_en_movimiento": 0.07,
+   "requiere_texto": true,
+   "plateau": [
+    1.16,
+    2.08
+   ],
+   "_caja_b": [
+    23,
+    25,
+    2,
+    14
+   ],
+   "_ts": [
+    1.62
+   ],
+   "textos": [
+    {
+     "t": 1.62,
+     "texto": "MiloJ",
+     "caja": [
+      0.456,
+      0.667,
+      0.732,
+      0.72
+     ],
+     "contraste": 253.0,
+     "h": 0.0531
+    },
+    {
+     "t": 1.62,
+     "texto": "antes de",
+     "caja": [
+      0.128,
+      0.731,
+      0.446,
+      0.772
+     ],
+     "contraste": 199.0,
+     "h": 0.0407
+    },
+    {
+     "t": 1.62,
+     "texto": "encontrar",
+     "caja": [
+      0.435,
+      0.739,
+      0.757,
+      0.771
+     ],
+     "contraste": 251.0,
+     "h": 0.0323
+    }
+   ],
+   "apertura": {
+    "tipo": "deslizamiento",
+    "duracion_s": 0.44,
+    "antes_s": 0.0,
+    "despues_s": 0.44,
+    "senal": {
+     "deslizamiento": 1.89
+    },
+    "diag": {
+     "huella0": 0.53,
+     "huella": {
+      "fill0": 0.54,
+      "area0": 0.53,
+      "ke": 11
+     },
+     "nit0": 0.82,
+     "brillo0": 6.9,
+     "contraste0": 0.8,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 1.64,
+     "nit0": 1.22,
+     "brillo0": 6.9,
+     "contraste0": 1.25,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "tipo": "overlay",
+   "t0": 2.08,
+   "t1": 3.2,
+   "caja": [
+    0.056,
+    0.625,
+    0.444,
+    0.719
+   ],
+   "fuente": "solo_entrada",
+   "paso": 75.3,
+   "relleno": 0.81,
+   "anillo_en_movimiento": 0.07,
+   "requiere_texto": true,
+   "plateau": [
+    2.08,
+    3.2
+   ],
+   "_caja_b": [
+    20,
+    23,
+    1,
+    8
+   ],
+   "_ts": [
+    2.64
+   ],
+   "textos": [
+    {
+     "t": 2.52,
+     "texto": "SUIDENTIDAD",
+     "caja": [
+      0.159,
+      0.677,
+      0.693,
+      0.725
+     ],
+     "contraste": 198.0,
+     "h": 0.0479
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 1.0,
+     "nit0": 1.0,
+     "brillo0": 0.0,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 1.0,
+     "nit0": 1.0,
+     "brillo0": 0.0,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "tipo": "overlay",
+   "t0": 3.36,
+   "t1": 4.28,
+   "caja": [
+    0.111,
+    0.719,
+    0.833,
+    0.781
+   ],
+   "fuente": "solo_salida",
+   "paso": 106.1,
+   "relleno": 0.88,
+   "anillo_en_movimiento": 0.11,
+   "requiere_texto": true,
+   "plateau": [
+    3.36,
+    4.28
+   ],
+   "_caja_b": [
+    23,
+    25,
+    2,
+    15
+   ],
+   "_ts": [
+    3.82
+   ],
+   "textos": [
+    {
+     "t": 3.82,
+     "texto": "este es MiloJ",
+     "caja": [
+      0.135,
+      0.667,
+      0.693,
+      0.715
+     ],
+     "contraste": 198.0,
+     "h": 0.0479
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 1.0,
+     "nit0": 1.0,
+     "brillo0": 0.0,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 1.0,
+     "nit0": 1.0,
+     "brillo0": 0.0,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "tipo": "overlay",
+   "t0": 4.28,
+   "t1": 5.36,
+   "caja": [
+    0.111,
+    0.719,
+    0.833,
+    0.781
+   ],
+   "fuente": "solo_entrada",
+   "paso": 106.1,
+   "relleno": 0.88,
+   "anillo_en_movimiento": 0.05,
+   "requiere_texto": true,
+   "plateau": [
+    4.28,
+    5.36
+   ],
+   "_caja_b": [
+    23,
+    25,
+    2,
+    15
+   ],
+   "_ts": [
+    4.82
+   ],
+   "textos": [
+    {
+     "t": 4.82,
+     "texto": "este es MiloJ CUANDOLAENCONTRO",
+     "caja": [
+      0.133,
+      0.667,
+      0.804,
+      0.772
+     ],
+     "contraste": 200.0,
+     "h": 0.0459
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 1.0,
+     "nit0": 1.0,
+     "brillo0": 0.1,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 1.0,
+     "nit0": 1.0,
+     "brillo0": 0.1,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "tipo": "overlay",
+   "t0": 5.52,
+   "t1": 7.24,
+   "caja": [
+    0.111,
+    0.594,
+    0.667,
+    0.719
+   ],
+   "fuente": "solo_salida",
+   "paso": 30.4,
+   "relleno": 0.45,
+   "anillo_en_movimiento": 0.08,
+   "requiere_texto": true,
+   "plateau": [
+    5.52,
+    7.24
+   ],
+   "_caja_b": [
+    19,
+    23,
+    2,
+    12
+   ],
+   "_ts": [
+    6.38,
+    6.98
+   ],
+   "textos": [
+    {
+     "t": 6.38,
+     "texto": "Este era Feid Antes de encontrar",
+     "caja": [
+      0.12,
+      0.654,
+      0.807,
+      0.76
+     ],
+     "contraste": 253.0,
+     "h": 0.0469
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 1.02,
+     "nit0": 0.96,
+     "brillo0": 4.1,
+     "contraste0": 0.96,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 1.17,
+     "nit0": 1.0,
+     "brillo0": 4.1,
+     "contraste0": 1.04,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "tipo": "overlay",
+   "t0": 6.0,
+   "t1": 7.24,
+   "caja": [
+    0.222,
+    0.656,
+    0.833,
+    0.781
+   ],
+   "fuente": "par_quieto",
+   "paso": 58.7,
+   "relleno": 0.52,
+   "anillo_en_movimiento": 0.15,
+   "requiere_texto": true,
+   "plateau": [
+    6.0,
+    7.24
+   ],
+   "_caja_b": [
+    21,
+    25,
+    4,
+    15
+   ],
+   "_ts": [
+    6.62
+   ],
+   "textos": [
+    {
+     "t": 6.38,
+     "texto": "Este era Feid Antes de encontrar",
+     "caja": [
+      0.12,
+      0.654,
+      0.807,
+      0.76
+     ],
+     "contraste": 253.0,
+     "h": 0.0469
+    }
+   ],
+   "apertura": {
+    "tipo": null,
+    "transicion": "zoom",
+    "duracion_s": 0.96,
+    "antes_s": 0.56,
+    "despues_s": 0.4,
+    "motivo": "el otro plano tambien cambia (zoom 0.56 s): transicion, no apertura"
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 1.82,
+     "nit0": 1.6,
+     "brillo0": 5.1,
+     "contraste0": 1.11,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "tipo": "overlay",
+   "t0": 7.24,
+   "t1": 8.6,
+   "caja": [
+    0.111,
+    0.594,
+    0.667,
+    0.719
+   ],
+   "fuente": "solo_entrada",
+   "paso": 30.4,
+   "relleno": 0.45,
+   "anillo_en_movimiento": 0.12,
+   "requiere_texto": true,
+   "plateau": [
+    7.24,
+    8.6
+   ],
+   "_caja_b": [
+    19,
+    23,
+    2,
+    12
+   ],
+   "_ts": [
+    7.92
+   ],
+   "textos": [
+    {
+     "t": 7.68,
+     "texto": "SUIDENTIDAD",
+     "caja": [
+      0.161,
+      0.596,
+      0.693,
+      0.644
+     ],
+     "contraste": 198.0,
+     "h": 0.048
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 0.99,
+     "nit0": 1.0,
+     "brillo0": 0.1,
+     "contraste0": 0.9,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 1.0,
+     "nit0": 1.2,
+     "brillo0": 0.1,
+     "contraste0": 1.11,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "tipo": "overlay",
+   "t0": 9.6,
+   "t1": 10.56,
+   "caja": [
+    0.222,
+    0.625,
+    0.778,
+    0.75
+   ],
+   "fuente": "solo_entrada",
+   "paso": 27.2,
+   "relleno": 0.5,
+   "anillo_en_movimiento": 0.17,
+   "requiere_texto": true,
+   "plateau": [
+    9.6,
+    10.56
+   ],
+   "_caja_b": [
+    20,
+    24,
+    4,
+    14
+   ],
+   "_ts": [
+    10.08
+   ],
+   "textos": [
+    {
+     "t": 10.0,
+     "texto": "Este esFeid CUANDOLA encontro",
+     "caja": [
+      0.15,
+      0.578,
+      0.759,
+      0.731
+     ],
+     "contraste": 248.0,
+     "h": 0.0447
+    }
+   ],
+   "apertura": {
+    "tipo": null,
+    "transicion": "zoom",
+    "duracion_s": 1.36,
+    "antes_s": 0.96,
+    "despues_s": 0.4,
+    "motivo": "el otro plano tambien cambia (zoom 0.96 s): transicion, no apertura"
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 1.06,
+     "nit0": 1.28,
+     "brillo0": 9.4,
+     "contraste0": 1.03,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "tipo": "overlay",
+   "t0": 14.04,
+   "t1": 15.56,
+   "caja": [
+    0.222,
+    0.719,
+    0.722,
+    0.781
+   ],
+   "fuente": "solo_salida",
+   "paso": 58.1,
+   "relleno": 0.61,
+   "anillo_en_movimiento": 0.09,
+   "requiere_texto": true,
+   "plateau": [
+    14.04,
+    15.56
+   ],
+   "_caja_b": [
+    23,
+    25,
+    4,
+    13
+   ],
+   "_ts": [
+    14.8,
+    15.33
+   ],
+   "textos": [
+    {
+     "t": 15.22,
+     "texto": "Cuandola",
+     "caja": [
+      0.215,
+      0.704,
+      0.565,
+      0.743
+     ],
+     "contraste": 248.0,
+     "h": 0.0385
+    }
+   ],
+   "apertura": {
+    "tipo": "desenfoque",
+    "duracion_s": 1.16,
+    "antes_s": 0.0,
+    "despues_s": 1.16,
+    "senal": {
+     "desenfoque": 2.05
+    },
+    "diag": {
+     "huella0": 0.9,
+     "nit0": 0.28,
+     "sigma0": 1.2,
+     "nit_gruesa0": 0.38,
+     "nit_ke": 29,
+     "brillo0": 18.1,
+     "contraste0": 0.34,
+     "br_ke": 29,
+     "br_paso_max": 1.0,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": null,
+    "transicion": "zoom",
+    "duracion_s": 1.0,
+    "antes_s": 0.44,
+    "despues_s": 0.56,
+    "motivo": "el otro plano tambien cambia (zoom 0.56 s): transicion, no apertura"
+   }
+  },
+  {
+   "tipo": "overlay",
+   "t0": 14.32,
+   "t1": 16.12,
+   "caja": [
+    0.167,
+    0.625,
+    0.722,
+    0.75
+   ],
+   "fuente": "solo_entrada",
+   "paso": 34.9,
+   "relleno": 0.95,
+   "anillo_en_movimiento": 0.1,
+   "requiere_texto": true,
+   "plateau": [
+    14.32,
+    16.12
+   ],
+   "_caja_b": [
+    20,
+    24,
+    3,
+    13
+   ],
+   "_ts": [
+    15.22,
+    15.85
+   ],
+   "textos": [
+    {
+     "t": 14.58,
+     "texto": "Esta es NICKINICOLE",
+     "caja": [
+      0.176,
+      0.581,
+      0.687,
+      0.692
+     ],
+     "contraste": 249.0,
+     "h": 0.0521
+    },
+    {
+     "t": 15.22,
+     "texto": "Cuandola",
+     "caja": [
+      0.215,
+      0.704,
+      0.565,
+      0.743
+     ],
+     "contraste": 248.0,
+     "h": 0.0385
+    },
+    {
+     "t": 15.84,
+     "texto": "Cuandola encontro",
+     "caja": [
+      0.217,
+      0.705,
+      0.698,
+      0.785
+     ],
+     "contraste": 249.0,
+     "h": 0.0375
+    }
+   ],
+   "apertura": {
+    "tipo": null,
+    "transicion": "zoom",
+    "duracion_s": 1.16,
+    "antes_s": 0.36,
+    "despues_s": 0.8,
+    "motivo": "el otro plano tambien cambia (zoom 0.36 s): transicion, no apertura"
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 0.98,
+     "nit0": 1.82,
+     "brillo0": 11.2,
+     "contraste0": 1.05,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "tipo": "overlay",
+   "t0": 15.56,
+   "t1": 16.12,
+   "caja": [
+    0.444,
+    0.75,
+    0.722,
+    0.781
+   ],
+   "fuente": "solo_entrada",
+   "paso": 156.9,
+   "relleno": 1.0,
+   "anillo_en_movimiento": 0.21,
+   "requiere_texto": true,
+   "plateau": [
+    15.56,
+    16.12
+   ],
+   "_caja_b": [
+    24,
+    25,
+    8,
+    13
+   ],
+   "_ts": [
+    15.84
+   ],
+   "textos": [
+    {
+     "t": 15.84,
+     "texto": "Cuandola encontro",
+     "caja": [
+      0.217,
+      0.705,
+      0.698,
+      0.785
+     ],
+     "contraste": 249.0,
+     "h": 0.0375
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 1.0,
+     "nit0": 1.0,
+     "brillo0": 0.0,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 1.0,
+     "nit0": 1.0,
+     "brillo0": 0.0,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "tipo": "overlay",
+   "t0": 15.56,
+   "t1": 16.12,
+   "caja": [
+    0.222,
+    0.719,
+    0.722,
+    0.781
+   ],
+   "fuente": "solo_entrada",
+   "paso": 58.1,
+   "relleno": 0.61,
+   "anillo_en_movimiento": 0.18,
+   "requiere_texto": true,
+   "plateau": [
+    15.56,
+    16.12
+   ],
+   "_caja_b": [
+    23,
+    25,
+    4,
+    13
+   ],
+   "_ts": [
+    15.84
+   ],
+   "textos": [
+    {
+     "t": 15.84,
+     "texto": "Cuandola encontro",
+     "caja": [
+      0.217,
+      0.705,
+      0.698,
+      0.785
+     ],
+     "contraste": 249.0,
+     "h": 0.0375
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 1.0,
+     "nit0": 1.0,
+     "brillo0": 0.0,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 1.0,
+     "nit0": 1.0,
+     "brillo0": 0.0,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "tipo": "overlay",
+   "t0": 18.92,
+   "t1": 19.88,
+   "caja": [
+    0.5,
+    0.75,
+    0.778,
+    0.812
+   ],
+   "fuente": "solo_entrada",
+   "paso": 54.8,
+   "relleno": 1.0,
+   "anillo_en_movimiento": 0.09,
+   "requiere_texto": true,
+   "plateau": [
+    18.92,
+    19.88
+   ],
+   "_caja_b": [
+    24,
+    26,
+    9,
+    14
+   ],
+   "_ts": [
+    19.4
+   ],
+   "textos": [
+    {
+     "t": 19.4,
+     "texto": "artistica",
+     "caja": [
+      0.517,
+      0.751,
+      0.78,
+      0.79
+     ],
+     "contraste": 249.0,
+     "h": 0.0386
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 1.0,
+     "nit0": 1.0,
+     "brillo0": 0.0,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "huella0": 1.0,
+     "nit0": 1.0,
+     "brillo0": 0.1,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "tipo": "overlay",
+   "t0": 80.32,
+   "t1": 82.44,
+   "caja": [
+    0.278,
+    0.125,
+    0.889,
+    0.25
+   ],
+   "fuente": "solo_entrada",
+   "paso": 51.1,
+   "relleno": 0.52,
+   "anillo_en_movimiento": 0.03,
+   "requiere_texto": true,
+   "plateau": [
+    80.44,
+    82.44
+   ],
+   "_caja_b": [
+    4,
+    8,
+    5,
+    16
+   ],
+   "_ts": [
+    81.44,
+    82.14
+   ],
+   "textos": [
+    {
+     "t": 81.04,
+     "texto": "f14.studio F1STUDIO",
+     "caja": [
+      0.363,
+      0.135,
+      0.489,
+      0.165
+     ],
+     "contraste": 193.0,
+     "h": 0.0135
+    },
+    {
+     "t": 81.04,
+     "texto": "90,7 mil seguidores216 seguidos Ecositema de Artitas de Ato Rendimiento Creouadni n30dind sl beaconsai/f4studio",
+     "caja": [
+      0.365,
+      0.166,
+      0.65,
+      0.22
+     ],
+     "contraste": 128.0,
+     "h": 0.012
+    },
+    {
+     "t": 81.04,
+     "texto": "1062 publicaciones",
+     "caja": [
+      0.365,
+      0.167,
+      0.469,
+      0.177
+     ],
+     "contraste": 132.1,
+     "h": 0.0104
+    },
+    {
+     "t": 81.04,
+     "texto": "Ver archivo",
+     "caja": [
+      0.606,
+      0.234,
+      0.667,
+      0.244
+     ],
+     "contraste": 156.0,
+     "h": 0.0093
+    },
+    {
+     "t": 81.04,
+     "texto": "Editar perfl",
+     "caja": [
+      0.326,
+      0.231,
+      0.396,
+      0.247
+     ],
+     "contraste": 120.2,
+     "h": 0.0156
+    },
+    {
+     "t": 82.12,
+     "texto": "90,7 mil seguidores",
+     "caja": [
+      0.461,
+      0.167,
+      0.578,
+      0.177
+     ],
+     "contraste": 131.0,
+     "h": 0.0104
+    },
+    {
+     "t": 82.12,
+     "texto": "sopndas 9",
+     "caja": [
+      0.57,
+      0.167,
+      0.65,
+      0.177
+     ],
+     "contraste": 131.1,
+     "h": 0.0104
+    },
+    {
+     "t": 82.12,
+     "texto": "Crecl tu adlenci en 30 dis,u beaconsai/14stdio Editar perfl",
+     "caja": [
+      0.326,
+      0.198,
+      0.524,
+      0.247
+     ],
+     "contraste": 125.0,
+     "h": 0.0125
+    },
+    {
+     "t": 82.42,
+     "texto": "1062 publicaciones Ecositema deAtitas deAt Rendimento Crece tu audlenci en 30 dis, ziando solo tu celula beaconsai/14stdio",
+     "caja": [
+      0.363,
+      0.167,
+      0.62,
+      0.22
+     ],
+     "contraste": 138.0,
+     "h": 0.0115
+    }
+   ],
+   "apertura": {
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.04,
+    "tipo": "seco"
+   },
+   "salida": {
+    "tipo": null,
+    "motivo": "fin del video"
+   }
+  }
+ ],
+ "planos_de_cortes": [
+  {
+   "t0": 0.0,
+   "t1": 3.28,
+   "composicion": "pip",
+   "caja": [
+    0.056,
+    0.125,
+    0.944,
+    0.219
+   ]
+  },
+  {
+   "t0": 3.28,
+   "t1": 5.44,
+   "composicion": "pip",
+   "caja": [
+    0.056,
+    0.125,
+    0.944,
+    0.219
+   ]
+  },
+  {
+   "t0": 5.44,
+   "t1": 8.68,
+   "composicion": "pip",
+   "caja": [
+    0.056,
+    0.125,
+    0.944,
+    0.219
+   ]
+  },
+  {
+   "t0": 8.68,
+   "t1": 10.66,
+   "composicion": "pip",
+   "caja": [
+    0.056,
+    0.125,
+    0.944,
+    0.219
+   ]
+  },
+  {
+   "t0": 10.66,
+   "t1": 13.96,
+   "composicion": "pip",
+   "caja": [
+    0.056,
+    0.125,
+    0.944,
+    0.219
+   ]
+  },
+  {
+   "t0": 13.96,
+   "t1": 16.36,
+   "composicion": "pip",
+   "caja": [
+    0.056,
+    0.125,
+    0.944,
+    0.219
+   ]
+  },
+  {
+   "t0": 16.36,
+   "t1": 19.96,
+   "composicion": "pip",
+   "caja": [
+    0.056,
+    0.125,
+    0.944,
+    0.219
+   ]
+  },
+  {
+   "t0": 19.96,
+   "t1": 22.12,
+   "composicion": "pip",
+   "caja": [
+    0.056,
+    0.125,
+    0.944,
+    0.219
+   ]
+  },
+  {
+   "t0": 22.12,
+   "t1": 82.52,
+   "composicion": "pip",
+   "caja": [
+    0.056,
+    0.125,
+    0.944,
+    0.219
+   ]
+  }
+ ],
+ "planos_medidos": [
+  {
+   "movimiento": {
+    "act_10fps": 0.0,
+    "dif_principio_fin": 3.03,
+    "n_cuadros": 62,
+    "n_pares": 31,
+    "margen_cuadros": [
+     10,
+     10
+    ],
+    "residuo": 4.11,
+    "rho1": 1.355,
+    "rho2": 1.479,
+    "transformacion": {
+     "escala": 0.988,
+     "tx": 0.001,
+     "ty": 0.003
+    },
+    "cola": 0.04,
+    "cola2": 0.009,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 0.4,
+     "t1": 2.8,
+     "zona": "abajo-izq",
+     "energia": 0.19,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": null,
+    "motivo": "inicio del video"
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.94,
+     "brillo0": 0.5,
+     "contraste0": 1.01,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 0.0,
+    "dif_principio_fin": 2.37,
+    "n_cuadros": 42,
+    "n_pares": 21,
+    "margen_cuadros": [
+     6,
+     6
+    ],
+    "residuo": 2.88,
+    "rho1": 1.214,
+    "rho2": 1.235,
+    "transformacion": {
+     "escala": 0.998,
+     "tx": 0.001,
+     "ty": 0.002
+    },
+    "cola": 0.022,
+    "cola2": 0.022,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 3.52,
+     "t1": 5.12,
+     "zona": "abajo-der",
+     "energia": 0.15,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.82,
+     "brillo0": 2.2,
+     "contraste0": 0.89,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.16,
+     "brillo0": 1.9,
+     "contraste0": 1.11,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 0.0,
+    "dif_principio_fin": 2.71,
+    "n_cuadros": 61,
+    "n_pares": 31,
+    "margen_cuadros": [
+     10,
+     10
+    ],
+    "residuo": 3.18,
+    "rho1": 1.171,
+    "rho2": 1.376,
+    "transformacion": {
+     "escala": 1.0,
+     "tx": 0.0,
+     "ty": 0.0
+    },
+    "cola": 0.043,
+    "cola2": 0.021,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 5.84,
+     "t1": 8.24,
+     "zona": "abajo-der",
+     "energia": 0.2,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.78,
+     "brillo0": 0.9,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.93,
+     "brillo0": 0.6,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 0.0,
+    "dif_principio_fin": 2.69,
+    "n_cuadros": 37,
+    "n_pares": 19,
+    "margen_cuadros": [
+     6,
+     6
+    ],
+    "residuo": 3.6,
+    "rho1": 1.338,
+    "rho2": 1.393,
+    "transformacion": {
+     "escala": 0.999,
+     "tx": 0.007,
+     "ty": 0.0
+    },
+    "cola": 0.037,
+    "cola2": 0.025,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 8.92,
+     "t1": 10.36,
+     "zona": "centro-izq",
+     "energia": 0.17,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.79,
+     "brillo0": 0.7,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.27,
+     "brillo0": 0.7,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 0.0,
+    "dif_principio_fin": 1.95,
+    "n_cuadros": 62,
+    "n_pares": 31,
+    "margen_cuadros": [
+     10,
+     10
+    ],
+    "residuo": 4.6,
+    "rho1": 2.353,
+    "rho2": 1.373,
+    "transformacion": {
+     "escala": 0.998,
+     "tx": 0.0,
+     "ty": 0.003
+    },
+    "cola": 0.053,
+    "cola2": 0.0,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 11.08,
+     "t1": 13.48,
+     "zona": "centro-izq",
+     "energia": 0.08,
+     "activo": false
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.72,
+     "brillo0": 3.7,
+     "contraste0": 1.02,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.88,
+     "brillo0": 2.2,
+     "contraste0": 1.01,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 0.0,
+    "dif_principio_fin": 3.08,
+    "n_cuadros": 46,
+    "n_pares": 23,
+    "margen_cuadros": [
+     7,
+     7
+    ],
+    "residuo": 3.53,
+    "rho1": 1.147,
+    "rho2": 1.212,
+    "transformacion": {
+     "escala": 0.996,
+     "tx": 0.005,
+     "ty": 0.001
+    },
+    "cola": 0.038,
+    "cola2": 0.026,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 14.24,
+     "t1": 16.0,
+     "zona": "abajo-izq",
+     "energia": 0.29,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.62,
+     "sigma0": 0.6,
+     "nit_gruesa0": 0.63,
+     "nit_ke": 29,
+     "brillo0": 4.5,
+     "contraste0": 1.01,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "duracion_s": 0.04,
+    "antes_s": 0.24,
+    "despues_s": 0.0,
+    "tipo": "seco"
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 0.0,
+    "dif_principio_fin": 2.68,
+    "n_cuadros": 68,
+    "n_pares": 34,
+    "margen_cuadros": [
+     11,
+     11
+    ],
+    "residuo": 3.15,
+    "rho1": 1.173,
+    "rho2": 1.374,
+    "transformacion": {
+     "escala": 0.997,
+     "tx": 0.001,
+     "ty": -0.002
+    },
+    "cola": 0.041,
+    "cola2": 0.02,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 16.8,
+     "t1": 19.44,
+     "zona": "abajo-izq",
+     "energia": 0.14,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "duracion_s": 0.04,
+    "antes_s": 0.24,
+    "despues_s": 0.0,
+    "tipo": "seco"
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.81,
+     "brillo0": 0.3,
+     "contraste0": 0.98,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 0.0,
+    "dif_principio_fin": 0.0,
+    "n_cuadros": 42,
+    "n_pares": 21,
+    "margen_cuadros": [
+     6,
+     6
+    ],
+    "movimiento": "fijo"
+   },
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.77,
+     "brillo0": 1.3,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 1.15,
+     "brillo0": 0.9,
+     "contraste0": 1.0,
+     "mov_ke": 0
+    }
+   }
+  },
+  {
+   "movimiento": {
+    "act_10fps": 0.51,
+    "dif_principio_fin": 3.98,
+    "n_cuadros": 1148,
+    "n_pares": 574,
+    "margen_cuadros": [
+     181,
+     181
+    ],
+    "residuo": 4.47,
+    "rho1": 1.122,
+    "rho2": 1.031,
+    "transformacion": {
+     "escala": 1.004,
+     "tx": -0.071,
+     "ty": -0.003
+    },
+    "cola": 0.121,
+    "cola2": 0.104,
+    "movimiento": "video"
+   },
+   "actividad_tramos": [
+    {
+     "t0": 29.36,
+     "t1": 75.2,
+     "zona": "centro-izq",
+     "energia": 0.53,
+     "activo": true
+    }
+   ],
+   "apertura": {
+    "tipo": "seco",
+    "duracion_s": 0.04,
+    "antes_s": 0.0,
+    "despues_s": 0.0,
+    "diag": {
+     "nit0": 0.87,
+     "brillo0": 1.2,
+     "contraste0": 0.95,
+     "mov_ke": 0
+    }
+   },
+   "salida": {
+    "tipo": null,
+    "motivo": "fin del video"
+   }
+  }
+ ],
+ "_tiempo_total_s": 13.41
+}

@@ -1,0 +1,1929 @@
+{
+"language": "en",
+"text": "Claude edited this video, this video, this video, and this video for me completely. And there's three main reasons why my videos are so damn good. So if you want to edit your videos with AI, this is actually the only video you need to watch. And if you're new here, my name's Justin, I have zero editing experience, I just love helping people figure out how they can use AI to free up their time. Number one is picking the right model. You want to use Claude Opus 5.5 and turn the effort level up to max. Number two is giving Claude your brand style guide or a few samples of reels that you really like. This gives Claude a really good idea of what the visuals and the aesthetic should look together. I'm putting together the most badass mini course on how you can get results exactly like this. You don't need video editing or AI experience and it's going to be so simple that even your grandma can follow along. I've let a few people test it out early and so far this is what they're saying. I'm releasing it next week but if you want to be first in line and join the wait list, drop edit in the comments below and I'll even send you a full walkthrough of how to set up your brand guide when you do. And number three is telling Claude to show you a shot by shot artboard so you can give it feedback before it actually renders your video. This speeds up the process and just gives you a way better result.",
+"words": [
+{
+"type": "word",
+"text": "Claude",
+"start": 0.0,
+"end": 0.4,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "edited",
+"start": 0.4,
+"end": 0.7,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "this",
+"start": 0.7,
+"end": 1.0,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "video,",
+"start": 1.0,
+"end": 1.32,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "this",
+"start": 1.42,
+"end": 1.64,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "video,",
+"start": 1.64,
+"end": 1.96,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "this",
+"start": 2.04,
+"end": 2.22,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "video,",
+"start": 2.22,
+"end": 2.52,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "and",
+"start": 2.6,
+"end": 2.7,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "this",
+"start": 2.7,
+"end": 2.92,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "video",
+"start": 2.92,
+"end": 3.2,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "for",
+"start": 3.2,
+"end": 3.44,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "me",
+"start": 3.44,
+"end": 3.66,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "completely.",
+"start": 3.66,
+"end": 4.04,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "And",
+"start": 4.8,
+"end": 4.92,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "there's",
+"start": 4.92,
+"end": 5.12,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "three",
+"start": 5.12,
+"end": 5.36,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "main",
+"start": 5.36,
+"end": 5.56,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "reasons",
+"start": 5.56,
+"end": 5.82,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "why",
+"start": 5.82,
+"end": 6.04,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "my",
+"start": 6.04,
+"end": 6.28,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "videos",
+"start": 6.28,
+"end": 6.5,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "are",
+"start": 6.5,
+"end": 6.74,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "so",
+"start": 6.74,
+"end": 7.04,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "damn",
+"start": 7.04,
+"end": 7.3,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "good.",
+"start": 7.3,
+"end": 7.54,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "So",
+"start": 7.86,
+"end": 7.98,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "if",
+"start": 7.98,
+"end": 8.1,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "you",
+"start": 8.1,
+"end": 8.26,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "want",
+"start": 8.26,
+"end": 8.38,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "to",
+"start": 8.38,
+"end": 8.5,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "edit",
+"start": 8.5,
+"end": 8.6,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "your",
+"start": 8.6,
+"end": 8.78,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "videos",
+"start": 8.78,
+"end": 8.96,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "with",
+"start": 8.96,
+"end": 9.18,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "AI,",
+"start": 9.18,
+"end": 9.34,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "this",
+"start": 9.42,
+"end": 9.56,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "is",
+"start": 9.56,
+"end": 9.74,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "actually",
+"start": 9.74,
+"end": 10.12,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "the",
+"start": 10.12,
+"end": 10.3,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "only",
+"start": 10.3,
+"end": 10.52,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "video",
+"start": 10.52,
+"end": 10.74,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "you",
+"start": 10.74,
+"end": 10.86,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "need",
+"start": 10.86,
+"end": 10.96,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "to",
+"start": 10.96,
+"end": 11.14,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "watch.",
+"start": 11.14,
+"end": 11.32,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "And",
+"start": 11.4,
+"end": 11.54,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "if",
+"start": 11.54,
+"end": 11.64,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "you're",
+"start": 11.64,
+"end": 11.7,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "new",
+"start": 11.7,
+"end": 11.78,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "here,",
+"start": 11.78,
+"end": 11.88,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "my",
+"start": 11.94,
+"end": 12.0,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "name's",
+"start": 12.0,
+"end": 12.14,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "Justin,",
+"start": 12.14,
+"end": 12.42,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "I",
+"start": 12.48,
+"end": 12.54,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "have",
+"start": 12.54,
+"end": 12.74,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "zero",
+"start": 12.74,
+"end": 13.04,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "editing",
+"start": 13.04,
+"end": 13.26,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "experience,",
+"start": 13.26,
+"end": 13.64,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "I",
+"start": 13.68,
+"end": 13.86,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "just",
+"start": 13.86,
+"end": 14.02,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "love",
+"start": 14.02,
+"end": 14.08,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "helping",
+"start": 14.08,
+"end": 14.28,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "people",
+"start": 14.28,
+"end": 14.56,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "figure",
+"start": 14.56,
+"end": 14.8,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "out",
+"start": 14.8,
+"end": 14.96,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "how",
+"start": 14.96,
+"end": 15.08,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "they",
+"start": 15.08,
+"end": 15.22,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "can",
+"start": 15.22,
+"end": 15.38,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "use",
+"start": 15.38,
+"end": 15.54,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "AI",
+"start": 15.54,
+"end": 15.78,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "to",
+"start": 15.78,
+"end": 16.02,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "free",
+"start": 16.02,
+"end": 16.16,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "up",
+"start": 16.16,
+"end": 16.28,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "their",
+"start": 16.28,
+"end": 16.46,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "time.",
+"start": 16.46,
+"end": 16.68,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "Number",
+"start": 16.78,
+"end": 17.02,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "one",
+"start": 17.02,
+"end": 17.18,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "is",
+"start": 17.18,
+"end": 17.34,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "picking",
+"start": 17.34,
+"end": 17.56,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "the",
+"start": 17.56,
+"end": 17.8,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "right",
+"start": 17.8,
+"end": 17.96,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "model.",
+"start": 17.96,
+"end": 18.22,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "You",
+"start": 18.28,
+"end": 18.36,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "want",
+"start": 18.36,
+"end": 18.48,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "to",
+"start": 18.48,
+"end": 18.62,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "use",
+"start": 18.62,
+"end": 18.7,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "Claude",
+"start": 18.7,
+"end": 18.98,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "Opus",
+"start": 18.98,
+"end": 19.3,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "5",
+"start": 19.3,
+"end": 19.58,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": ".5",
+"start": 19.58,
+"end": 20.04,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "and",
+"start": 20.04,
+"end": 20.18,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "turn",
+"start": 20.18,
+"end": 20.36,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "the",
+"start": 20.36,
+"end": 20.68,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "effort",
+"start": 20.68,
+"end": 20.86,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "level",
+"start": 20.86,
+"end": 21.08,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "up",
+"start": 21.08,
+"end": 21.3,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "to",
+"start": 21.3,
+"end": 21.5,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "max.",
+"start": 21.5,
+"end": 21.86,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "Number",
+"start": 22.3,
+"end": 22.58,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "two",
+"start": 22.58,
+"end": 22.7,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "is",
+"start": 22.7,
+"end": 22.86,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "giving",
+"start": 22.86,
+"end": 23.0,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "Claude",
+"start": 23.0,
+"end": 23.22,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "your",
+"start": 23.22,
+"end": 23.42,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "brand",
+"start": 23.42,
+"end": 23.72,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "style",
+"start": 23.72,
+"end": 24.0,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "guide",
+"start": 24.0,
+"end": 24.22,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "or",
+"start": 24.22,
+"end": 24.5,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "a",
+"start": 24.5,
+"end": 24.64,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "few",
+"start": 24.64,
+"end": 24.82,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "samples",
+"start": 24.82,
+"end": 25.14,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "of",
+"start": 25.14,
+"end": 25.38,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "reels",
+"start": 25.38,
+"end": 25.5,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "that",
+"start": 25.5,
+"end": 25.66,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "you",
+"start": 25.66,
+"end": 25.82,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "really",
+"start": 25.82,
+"end": 26.04,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "like.",
+"start": 26.04,
+"end": 26.22,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "This",
+"start": 26.32,
+"end": 26.5,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "gives",
+"start": 26.5,
+"end": 26.64,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "Claude",
+"start": 26.64,
+"end": 26.8,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "a",
+"start": 26.8,
+"end": 26.94,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "really",
+"start": 26.94,
+"end": 27.06,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "good",
+"start": 27.06,
+"end": 27.2,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "idea",
+"start": 27.2,
+"end": 27.44,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "of",
+"start": 27.44,
+"end": 27.56,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "what",
+"start": 27.56,
+"end": 27.7,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "the",
+"start": 27.7,
+"end": 27.92,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "visuals",
+"start": 27.92,
+"end": 28.2,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "and",
+"start": 28.2,
+"end": 28.4,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "the",
+"start": 28.4,
+"end": 28.58,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "aesthetic",
+"start": 28.58,
+"end": 28.8,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "should",
+"start": 28.8,
+"end": 28.98,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "look",
+"start": 28.98,
+"end": 29.16,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "together.",
+"start": 29.16,
+"end": 29.44,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "I'm",
+"start": 29.44,
+"end": 29.6,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "putting",
+"start": 29.6,
+"end": 29.68,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "together",
+"start": 29.68,
+"end": 29.9,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "the",
+"start": 29.9,
+"end": 30.02,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "most",
+"start": 30.02,
+"end": 30.24,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "badass",
+"start": 30.24,
+"end": 30.6,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "mini",
+"start": 30.6,
+"end": 30.84,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "course",
+"start": 30.84,
+"end": 31.02,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "on",
+"start": 31.02,
+"end": 31.18,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "how",
+"start": 31.18,
+"end": 31.32,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "you",
+"start": 31.32,
+"end": 31.42,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "can",
+"start": 31.42,
+"end": 31.6,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "get",
+"start": 31.6,
+"end": 31.74,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "results",
+"start": 31.74,
+"end": 32.02,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "exactly",
+"start": 32.02,
+"end": 32.54,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "like",
+"start": 32.54,
+"end": 32.92,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "this.",
+"start": 32.92,
+"end": 33.18,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "You",
+"start": 33.34,
+"end": 33.4,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "don't",
+"start": 33.4,
+"end": 33.62,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "need",
+"start": 33.62,
+"end": 33.78,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "video",
+"start": 33.78,
+"end": 34.08,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "editing",
+"start": 34.08,
+"end": 34.34,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "or",
+"start": 34.34,
+"end": 34.72,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "AI",
+"start": 34.72,
+"end": 35.02,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "experience",
+"start": 35.02,
+"end": 35.38,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "and",
+"start": 35.38,
+"end": 35.54,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "it's",
+"start": 35.54,
+"end": 35.72,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "going",
+"start": 35.72,
+"end": 35.78,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "to",
+"start": 35.78,
+"end": 35.88,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "be",
+"start": 35.88,
+"end": 36.02,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "so",
+"start": 36.02,
+"end": 36.22,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "simple",
+"start": 36.22,
+"end": 36.44,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "that",
+"start": 36.44,
+"end": 36.6,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "even",
+"start": 36.6,
+"end": 36.78,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "your",
+"start": 36.78,
+"end": 37.0,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "grandma",
+"start": 37.0,
+"end": 37.2,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "can",
+"start": 37.2,
+"end": 37.46,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "follow",
+"start": 37.46,
+"end": 37.68,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "along.",
+"start": 37.68,
+"end": 37.9,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "I've",
+"start": 38.08,
+"end": 38.24,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "let",
+"start": 38.24,
+"end": 38.3,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "a",
+"start": 38.3,
+"end": 38.4,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "few",
+"start": 38.4,
+"end": 38.5,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "people",
+"start": 38.5,
+"end": 38.7,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "test",
+"start": 38.7,
+"end": 38.92,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "it",
+"start": 38.92,
+"end": 39.02,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "out",
+"start": 39.02,
+"end": 39.16,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "early",
+"start": 39.16,
+"end": 39.34,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "and",
+"start": 39.34,
+"end": 39.48,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "so",
+"start": 39.48,
+"end": 39.66,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "far",
+"start": 39.66,
+"end": 39.84,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "this",
+"start": 39.84,
+"end": 40.04,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "is",
+"start": 40.04,
+"end": 40.16,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "what",
+"start": 40.16,
+"end": 40.28,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "they're",
+"start": 40.28,
+"end": 40.44,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "saying.",
+"start": 40.44,
+"end": 40.64,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "I'm",
+"start": 40.78,
+"end": 40.9,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "releasing",
+"start": 40.9,
+"end": 41.14,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "it",
+"start": 41.14,
+"end": 41.3,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "next",
+"start": 41.3,
+"end": 41.48,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "week",
+"start": 41.48,
+"end": 41.6,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "but",
+"start": 41.6,
+"end": 41.74,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "if",
+"start": 41.74,
+"end": 41.84,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "you",
+"start": 41.84,
+"end": 41.98,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "want",
+"start": 41.98,
+"end": 42.04,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "to",
+"start": 42.04,
+"end": 42.14,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "be",
+"start": 42.14,
+"end": 42.28,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "first",
+"start": 42.28,
+"end": 42.54,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "in",
+"start": 42.54,
+"end": 42.74,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "line",
+"start": 42.74,
+"end": 42.88,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "and",
+"start": 42.88,
+"end": 43.08,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "join",
+"start": 43.08,
+"end": 43.2,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "the",
+"start": 43.2,
+"end": 43.4,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "wait",
+"start": 43.4,
+"end": 43.52,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "list,",
+"start": 43.52,
+"end": 43.68,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "drop",
+"start": 43.88,
+"end": 43.98,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "edit",
+"start": 43.98,
+"end": 44.16,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "in",
+"start": 44.16,
+"end": 44.32,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "the",
+"start": 44.32,
+"end": 44.42,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "comments",
+"start": 44.42,
+"end": 44.56,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "below",
+"start": 44.56,
+"end": 44.84,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "and",
+"start": 44.84,
+"end": 45.2,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "I'll",
+"start": 45.2,
+"end": 45.3,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "even",
+"start": 45.3,
+"end": 45.52,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "send",
+"start": 45.52,
+"end": 45.6,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "you",
+"start": 45.6,
+"end": 45.76,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "a",
+"start": 45.76,
+"end": 45.82,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "full",
+"start": 45.82,
+"end": 46.02,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "walkthrough",
+"start": 46.02,
+"end": 46.32,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "of",
+"start": 46.32,
+"end": 46.42,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "how",
+"start": 46.42,
+"end": 46.52,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "to",
+"start": 46.52,
+"end": 46.66,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "set",
+"start": 46.66,
+"end": 46.74,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "up",
+"start": 46.74,
+"end": 46.84,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "your",
+"start": 46.84,
+"end": 47.04,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "brand",
+"start": 47.04,
+"end": 47.22,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "guide",
+"start": 47.22,
+"end": 47.42,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "when",
+"start": 47.42,
+"end": 47.58,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "you",
+"start": 47.58,
+"end": 47.7,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "do.",
+"start": 47.7,
+"end": 47.78,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "And",
+"start": 48.0,
+"end": 48.04,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "number",
+"start": 48.04,
+"end": 48.2,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "three",
+"start": 48.2,
+"end": 48.4,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "is",
+"start": 48.4,
+"end": 48.56,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "telling",
+"start": 48.56,
+"end": 48.66,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "Claude",
+"start": 48.66,
+"end": 48.88,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "to",
+"start": 48.88,
+"end": 49.04,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "show",
+"start": 49.04,
+"end": 49.14,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "you",
+"start": 49.14,
+"end": 49.34,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "a",
+"start": 49.34,
+"end": 49.5,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "shot",
+"start": 49.5,
+"end": 49.64,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "by",
+"start": 49.64,
+"end": 49.9,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "shot",
+"start": 49.9,
+"end": 50.16,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "artboard",
+"start": 50.16,
+"end": 50.6,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "so",
+"start": 50.6,
+"end": 50.78,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "you",
+"start": 50.78,
+"end": 50.96,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "can",
+"start": 50.96,
+"end": 51.14,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "give",
+"start": 51.14,
+"end": 51.26,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "it",
+"start": 51.26,
+"end": 51.42,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "feedback",
+"start": 51.42,
+"end": 51.68,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "before",
+"start": 51.68,
+"end": 52.1,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "it",
+"start": 52.1,
+"end": 52.34,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "actually",
+"start": 52.34,
+"end": 52.56,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "renders",
+"start": 52.56,
+"end": 52.9,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "your",
+"start": 52.9,
+"end": 53.06,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "video.",
+"start": 53.06,
+"end": 53.26,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "This",
+"start": 53.38,
+"end": 53.54,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "speeds",
+"start": 53.54,
+"end": 53.72,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "up",
+"start": 53.72,
+"end": 53.88,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "the",
+"start": 53.88,
+"end": 54.06,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "process",
+"start": 54.06,
+"end": 54.26,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "and",
+"start": 54.26,
+"end": 54.4,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "just",
+"start": 54.4,
+"end": 54.56,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "gives",
+"start": 54.56,
+"end": 54.68,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "you",
+"start": 54.68,
+"end": 54.94,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "a",
+"start": 54.94,
+"end": 55.06,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "way",
+"start": 55.06,
+"end": 55.2,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "better",
+"start": 55.2,
+"end": 55.42,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "result.",
+"start": 55.42,
+"end": 55.74,
+"speaker_id": null
+}
+],
+"aviso": "",
+"idioma_detectado": [
+"en",
+0.999
+]
+}

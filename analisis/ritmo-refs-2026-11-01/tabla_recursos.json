@@ -1,0 +1,3315 @@
+{
+ "v01": [
+  {
+   "t0": 0.0,
+   "t1": 2.0,
+   "dice": "«No puedo creer los resultados de esta marca»",
+   "clase": "TEXTO EVENTUAL",
+   "recurso": "TEXTO EVENTUAL (frase de 3 renglones, «RESULTADOS» en caja lavanda) [visto]",
+   "donde": "y≈1087-1230 (torso, 565-700 px bajo el mentón), ancho 59 %",
+   "entra": "aparece desde el cuadro 0 (apertura sin animación visible) · sale a 2,00 con el sub"
+  },
+  {
+   "t0": 2.1,
+   "t1": 8.0,
+   "dice": "«el mes pasado facturó 142 millones invirtiendo solamente 3»",
+   "clase": "PLACA",
+   "recurso": "PLACA · captura de Meta Ads (tabla, «EVIDENCIA · META ADS», jul 2026), círculo rojo a 4 s sobre 142.784.975",
+   "donde": "y≈1100-1520 (pecho/abdomen), ancho ~30 %, SIN tapar cara",
+   "entra": "entra en 2,10 (escala/fundido, ≈1-2 cuadros; la mano la pasa por delante) [visto]"
+  },
+  {
+   "t0": 12.67,
+   "t1": 16.33,
+   "dice": "«lo cual prueba que…estructura de ads»",
+   "clase": "PLACA",
+   "recurso": "PLACA · tarjeta blanca «SPOILER» + frase («Grandes resultados no siempre necesitan estructuras complejas», «no» en lavanda)",
+   "donde": "y≈1107-1236, ancho 38 %, pecho",
+   "entra": "corte seco/pop [visto]"
+  },
+  {
+   "t0": 17.6,
+   "t1": 23.33,
+   "dice": "«una campaña de ventas…broad…remarketing»",
+   "clase": "PLACA",
+   "recurso": "PLACA · diagrama dark «LA ESTRUCTURA COMPLETA» (campaña → BROAD / RMKT, ~10 anuncios)",
+   "donde": "y≈1118-1366, ancho ~30 %",
+   "entra": "entra en 17,60 (≈3 cuadros antes de «una», que va en 17,9) [visto]"
+  },
+  {
+   "t0": 29.6,
+   "t1": 34.33,
+   "dice": "«una oferta extremadamente competitiva…precio muchísimo menor»",
+   "clase": "PLACA/PÍLDORA blanca",
+   "recurso": "PLACA/PÍLDORA blanca «Oferta muy competitiva» con tilde ✓, 2.ª píldora lavanda «Más barato que la competencia» desde 31,67",
+   "donde": "y≈1130 y ≈1235 (pecho), apilada",
+   "entra": "pop en 29,60 (aparece 1 cuadro tras «una» a 29,33-29,67) [visto]"
+  },
+  {
+   "t0": 35.62,
+   "t1": 36.67,
+   "dice": "«muy muy muy buen contenido»",
+   "clase": "TEXTO EVENTUAL NUEVO",
+   "recurso": "TEXTO EVENTUAL NUEVO: «MUY» repetido 3 veces en bloque (grande, blanco, sans pesada MAYÚS) en 3 posiciones: arriba-derecha (x775,y267), izq. del pelo (x260,y448), 3.ª abajo-derecha",
+   "donde": "ARRIBA del pelo y a los lados de la cabeza; NO tapa la cara",
+   "entra": "cada «MUY» aparece de a uno a 35,62 / 36,09 / 36,56 (cada ≈0,47 s, 1 por «muy» dicho), seco, sin animación [visto tira]"
+  },
+  {
+   "t0": 36.68,
+   "t1": 37.67,
+   "dice": "«muy buen contenido»",
+   "clase": "PÍLDORA azul/índigo ",
+   "recurso": "PÍLDORA azul/índigo «✓ MUY buen contenido»",
+   "donde": "y≈1130, centrada-pecho, ancho 51 %",
+   "entra": "corte (desde 36,80) [visto]"
+  },
+  {
+   "t0": 45.0,
+   "t1": 51.67,
+   "dice": "«es mejor tener 10 buenos anuncios…que 50 anuncios malos»",
+   "clase": "PLACA",
+   "recurso": "PLACA · comparación «10 anuncios buenos > ~~50~~ anuncios que no convierten» (10 sobre lavanda, 50 tachado en gris)",
+   "donde": "y≈1143-1236, ancho ~65 %, pecho",
+   "entra": "corte a 45,00 (justo cuando dice «tener», 1-2 cuadros antes de «10») [visto]"
+  },
+  {
+   "t0": 57.3,
+   "t1": 59.0,
+   "dice": "«entrá a nuestra web, completá el formulario»",
+   "clase": "PLACA CTA índigo «AD",
+   "recurso": "PLACA CTA índigo «ADS + ESTRATEGIA CREATIVA · Entrá a la web y completá el formulario · [techof.com.ar →]»",
+   "donde": "y≈1116-1258, ancho 40 %",
+   "entra": "corte a 57,30 [visto]"
+  }
+ ],
+ "v02": [
+  {
+   "t0": 0.0,
+   "t1": 2.0,
+   "dice": "«Ideas para personas que sienten mucho»",
+   "clase": "CARTEL título (frase",
+   "recurso": "CARTEL título (frase completa, 2 renglones, 78 px caja OCR, crema) · NUEVO: título-hook = lo dicho entero, en cuadro 1",
+   "donde": "centro x 540, y 386 y 453 (ARRIBA del pelo, a ~260 px del pelo 714) [medido]",
+   "entra": "ya está en el cuadro 0 (0 cuadros de entrada); sale con el corte 2,10"
+  },
+  {
+   "t0": 0.11,
+   "t1": 0.55,
+   "dice": "(mismas palabras)",
+   "clase": "4 FLOTANTES de foto ",
+   "recurso": "4 FLOTANTES de foto (tela con mano, bailarina en bosque, silueta con luz, manos con tinta): top-izq 0,11 · top-der 0,11 · abajo-izq 0,22 · abajo-der 0,55 [visto 10 fps]",
+   "donde": "2 arriba (hueco), 2 abajo sobre brazo/mano (≈ y 1400-1700), cara libre",
+   "entra": "corte SECO escalonado, sin escala ni fundido (1 cuadro a 10 fps); salen juntas con el corte 2,10"
+  },
+  {
+   "t0": 7.91,
+   "t1": 7.91,
+   "dice": "«En 1990, la psicóloga Helen Aron» (psicóloga 8,42)",
+   "clase": "FLOTANTE retrato de ",
+   "recurso": "FLOTANTE retrato de E. Aron",
+   "donde": "top-izq, x≈100-450, y≈200-690 (~350×490 px, 32 % ancho)",
+   "entra": "seco; **−0,51 s (15 cuadros) antes de «psicóloga»**, pegado al fin de «1990»"
+  },
+  {
+   "t0": 8.6,
+   "t1": 13.93,
+   "dice": "«…identificó un rasgo… el 20 %»",
+   "clase": "FLOTANTE libro *El d",
+   "recurso": "FLOTANTE libro *El don de la sensibilidad* (inclinado ~−10°)",
+   "donde": "top-der, x≈660-1010, y≈330-660",
+   "entra": "seco; entra con «Elaine» (≈ −0,5 s del nombre 8,96); salen retrato+libro juntos en 13,93 (corte)"
+  },
+  {
+   "t0": 31.15,
+   "t1": 31.15,
+   "dice": "«…los colores,» (31,22)",
+   "clase": "VENTANA foto (mujere",
+   "recurso": "VENTANA foto (mujeres con saris rosa/naranja)",
+   "donde": "x 108-972 (80 % ancho), y 384-1532 (60 % alto): **tapa cara y torso**",
+   "entra": "corte seco, **−0,07 s (−2 cuadros)**"
+  },
+  {
+   "t0": 31.8,
+   "t1": 31.8,
+   "dice": "«olores» (31,80)",
+   "clase": "VENTANA foto (humo s",
+   "recurso": "VENTANA foto (humo sobre tela) mismo recuadro",
+   "donde": "idem",
+   "entra": "corte seco, **0 cuadros**"
+  },
+  {
+   "t0": 32.43,
+   "t1": 33.83,
+   "dice": "«paisajes» (32,48)",
+   "clase": "VENTANA foto (cañón ",
+   "recurso": "VENTANA foto (cañón de arenisca) mismo recuadro",
+   "donde": "idem",
+   "entra": "corte seco, −0,05 s; sale 33,83"
+  },
+  {
+   "t0": 56.51,
+   "t1": 56.51,
+   "dice": "«Pinta,» (56,28)",
+   "clase": "CONSTELACIÓN de card",
+   "recurso": "CONSTELACIÓN de cards (7 en total) card 1 paleta",
+   "donde": "top-izq, hueco",
+   "entra": "seco, +0,23 s"
+  },
+  {
+   "t0": 57.16,
+   "t1": 57.16,
+   "dice": "bailar · escribir · dibujar · cerámica · cultivar/jardín · plantar flores→fotografía",
+   "clase": "cards 2-7: bailarina",
+   "recurso": "cards 2-7: bailarina · mano escribiendo · boceto en cuaderno · torno de cerámica · guantes+pala de jardín · mujer con cámara",
+   "donde": "arriba (hueco), derecha del cuello (≈ 59 s), abajo-izq y abajo-der **sobre el to",
+   "entra": "seco; adelanto sobre su palabra: bailar 0 · escribir ≈ −0,3 · dibujar −0,13 · cerámica −0,35 · jardín −1,0 · cámara **−1"
+  },
+  {
+   "t0": 64.4,
+   "t1": 64.4,
+   "dice": "«fotografía… Haz de tu sensibilidad»",
+   "clase": "corte de toma (dudos",
+   "recurso": "corte de toma (dudoso 0,34) + **se vacían las 7 cards a la vez**",
+   "donde": "—",
+   "entra": "corte seco"
+  }
+ ],
+ "v03": [
+  {
+   "t0": 0.07,
+   "t1": 75.4,
+   "dice": "todo",
+   "clase": "SUBTÍTULO palabra po",
+   "recurso": "SUBTÍTULO palabra por encuadre (1 palabra)",
+   "donde": "ARRIBA del pelo, y≈510",
+   "entra": "corte seco, 0 cuadros de animación (ver abajo)"
+  },
+  {
+   "t0": 1.14,
+   "t1": 3.68,
+   "dice": "«acompáñame un día en mi vida… eso es aburrido»",
+   "clase": "VENTANA meme: Zenday",
+   "recurso": "VENTANA meme: Zendaya mirando de lado, aburrida (reacción)",
+   "donde": "pecho, ≈440x430 px, centro x≈540, y≈1230-1660 (debajo del mentón 1124, sobre hom",
+   "entra": "corte seco en 1 cuadro (1,10→1,14 s), sale en el mismo cuadro del jump cut 3,68→3,72"
+  },
+  {
+   "t0": 12.5,
+   "t1": 14.0,
+   "dice": "«tres recetas ricas, eso es bastante general»",
+   "clase": "VENTANA meme: Michae",
+   "recurso": "VENTANA meme: Michael Scott (The Office) manos en la cara, hastío",
+   "donde": "pecho 440x430",
+   "entra": "corte seco, entra con «eso es»"
+  },
+  {
+   "t0": 15.0,
+   "t1": 18.9,
+   "dice": "«tres recetas fáciles altas en proteína»",
+   "clase": "VENTANA meme: Skinne",
+   "recurso": "VENTANA meme: Skinner de Ratatouille (chef)",
+   "donde": "pecho, ≈620x330",
+   "entra": "corte seco"
+  },
+  {
+   "t0": 20.0,
+   "t1": 22.9,
+   "dice": "«rutina de mi maquillaje diario»",
+   "clase": "VENTANA meme: Kylie ",
+   "recurso": "VENTANA meme: Kylie Jenner en bata mirando abajo",
+   "donde": "pecho 330x… cuadrado ≈440",
+   "entra": "corte seco"
+  },
+  {
+   "t0": 25.0,
+   "t1": 29.9,
+   "dice": "«te enseño mi rutina… trabajo que odio y quiero renunciar»",
+   "clase": "VENTANA meme: Scrat ",
+   "recurso": "VENTANA meme: Scrat (La Era de Hielo) ojos desorbitados",
+   "donde": "pecho ≈620x350",
+   "entra": "corte seco"
+  },
+  {
+   "t0": 32.0,
+   "t1": 34.4,
+   "dice": "«vístete conmigo… probablemente no lo voy a ver»",
+   "clase": "VENTANA meme: chica ",
+   "recurso": "VENTANA meme: chica con la mano en el mentón (desinterés)",
+   "donde": "pecho ≈330x330",
+   "entra": "corte seco"
+  },
+  {
+   "t0": 36.0,
+   "t1": 40.8,
+   "dice": "«vístete conmigo como una madre de dos niños…»",
+   "clase": "VENTANA meme: person",
+   "recurso": "VENTANA meme: personajes LEGO (Lego Batman, no confirmado)",
+   "donde": "pecho ≈620x350",
+   "entra": "corte seco"
+  },
+  {
+   "t0": 47.0,
+   "t1": 48.0,
+   "dice": "«lo transformas en tuyo»",
+   "clase": "VENTANA meme: Kylie ",
+   "recurso": "VENTANA meme: Kylie Jenner señalando a cámara",
+   "donde": "pecho ≈440x440",
+   "entra": "corte seco"
+  },
+  {
+   "t0": 55.3,
+   "t1": 56.3,
+   "dice": "«perfectos… el típico video de la influencer»",
+   "clase": "DOS VENTANAS apilada",
+   "recurso": "DOS VENTANAS apiladas ESCALONADAS: 1.ª rubia llorando con pañuelo (arriba, tapa la cara de la creadora) + 2.ª mujer en verde con manos en la cabeza ante laptop (entra en 55,38 s, más abajo y a la derecha, pisa a la 1.ª)",
+   "donde": "1.ª ≈440x330 en y≈ cara/frente; 2.ª ≈ 440x400 desplazada ≈+120 px X, +200 px Y",
+   "entra": "ambas por corte seco; la 2.ª entra ≈0,38 s después"
+  },
+  {
+   "t0": 62.0,
+   "t1": 63.0,
+   "dice": "«lo contrario»",
+   "clase": "VENTANA meme: rubia ",
+   "recurso": "VENTANA meme: rubia al teléfono (Mean Girls, no confirmado)",
+   "donde": "pecho ≈330x330",
+   "entra": "corte seco"
+  },
+  {
+   "t0": 72.7,
+   "t1": 75.4,
+   "dice": "«I am your girl… bye bye»",
+   "clase": "VENTANA meme: mujer ",
+   "recurso": "VENTANA meme: mujer de pelo rosa con la mano en la boca (risa)",
+   "donde": "pecho ≈330x330, fija toda la despedida",
+   "entra": "corte seco"
+  }
+ ],
+ "v04": [
+  {
+   "t0": 0.0,
+   "t1": 2.86,
+   "dice": "«Si haces estas cuatro cosas es imposible que tu vídeo no se haga viral»",
+   "clase": "SUBTÍTULO modo 1→2 R",
+   "recurso": "SUBTÍTULO modo 1→2 RENGLONES, animación NUEVA «MÁQUINA DE ESCRIBIR con cursor `\\",
+   "donde": "`» (letra por letra)",
+   "entra": "ARRIBA del pelo, centro y≈386-445, ~57 px sobre la frente"
+  },
+  {
+   "t0": 0.0,
+   "t1": 1.0,
+   "dice": "«Si haces estas / 4 cosas»",
+   "clase": "palabra en COLOR ACE",
+   "recurso": "palabra en COLOR ACENTO (celeste claro `#A8E6F0` aprox.) «Si haces estas», «4 cosas,»",
+   "donde": "y≈414-421",
+   "entra": "«4 cosas,» sube de y 131→123 (en tira 0,60-0,93) = leve deriva ascendente [visto]"
+  },
+  {
+   "t0": 2.0,
+   "t1": 3.0,
+   "dice": "«…no se haga viral»",
+   "clase": "2.º renglón en celes",
+   "recurso": "2.º renglón en celeste «no se haga viral» (debajo, y≈446)",
+   "donde": "pegado bajo el 1.er renglón",
+   "entra": "máquina de escribir"
+  },
+  {
+   "t0": 3.0,
+   "t1": 34.3,
+   "dice": "todo el resto",
+   "clase": "SUBTÍTULO 1 RENGLÓN,",
+   "recurso": "SUBTÍTULO 1 RENGLÓN, sin máquina: cambia SECO por bloque de 2-5 palabras",
+   "donde": "y≈406-413 fijo, SIEMPRE arriba del pelo",
+   "entra": "corte seco entre bloques (≤1 cuadro a 7 fps)"
+  },
+  {
+   "t0": 3.87,
+   "t1": 4.02,
+   "dice": "«te cuento»",
+   "clase": "acento CELESTE + com",
+   "recurso": "acento CELESTE + comillas \"te cuento\"",
+   "donde": "idem",
+   "entra": "seco"
+  },
+  {
+   "t0": 5.0,
+   "t1": 5.0,
+   "dice": "«os cuento»",
+   "clase": "acento celeste, comi",
+   "recurso": "acento celeste, comillas",
+   "donde": "idem",
+   "entra": "seco"
+  },
+  {
+   "t0": 10.33,
+   "t1": 13.0,
+   "dice": "«haz esto / podrías hacer esto»",
+   "clase": "acento celeste con c",
+   "recurso": "acento celeste con comillas «\"podrías hacer esto\"»",
+   "donde": "idem",
+   "entra": "seco"
+  },
+  {
+   "t0": 17.67,
+   "t1": 18.67,
+   "dice": "«temas random»",
+   "clase": "acento celeste",
+   "recurso": "acento celeste",
+   "donde": "idem",
+   "entra": "seco"
+  },
+  {
+   "t0": 20.0,
+   "t1": 20.67,
+   "dice": "«a tu audiencia» (+ «ideal» en pantalla)",
+   "clase": "acento celeste",
+   "recurso": "acento celeste",
+   "donde": "idem",
+   "entra": "seco"
+  },
+  {
+   "t0": 25.09,
+   "t1": 26.0,
+   "dice": "«si te grabas / un café»",
+   "clase": "acento: SOLO «grabas",
+   "recurso": "acento: SOLO «grabas» celeste (3.ª palabra) y luego «un café» celeste",
+   "donde": "idem",
+   "entra": "seco"
+  },
+  {
+   "t0": 29.67,
+   "t1": 30.67,
+   "dice": "«su atención»",
+   "clase": "«atención» celeste y",
+   "recurso": "«atención» celeste y MÁS GRANDE que «su» (palabra acento con escala distinta) [visto hoja 30 s]",
+   "donde": "idem",
+   "entra": "seco"
+  },
+  {
+   "t0": 31.0,
+   "t1": 32.0,
+   "dice": "«videos virales»",
+   "clase": "acento celeste",
+   "recurso": "acento celeste",
+   "donde": "idem",
+   "entra": "seco"
+  },
+  {
+   "t0": 32.0,
+   "t1": 32.0,
+   "dice": "«sígueme»",
+   "clase": "sub MÁS GRANDE (alto",
+   "recurso": "sub MÁS GRANDE (alto OCR 96 px vs 54-70) y blanco",
+   "donde": "y≈414",
+   "entra": "seco"
+  },
+  {
+   "t0": 3.0,
+   "t1": 3.0,
+   "dice": "cada regla",
+   "clase": "PLACA «TABLA 4x4 SOB",
+   "recurso": "PLACA «TABLA 4x4 SOBRE LA LAPTOP»: se rellenan 16 celdas con 1-2 palabras de las reglas (hablar · te cuento · os cuento · conecta / guion · haz esto · podrías · confianza / vídeo · 1 tema · temas random · tu audiencia id",
+   "donde": "sobre la pantalla de la laptop, abajo-centro del cuadro (y≈1342-1648 lienzo), le",
+   "entra": "cada celda aparece en la palabra que la nombra (p. ej. «hablar» a 3,0 s; «te cuento» 3,87-4,02; «grabas» 25,3 s) con fun"
+  },
+  {
+   "t0": 32.0,
+   "t1": 34.3,
+   "dice": "«sígueme que te voy a enseñar exactamente cómo hacerlo»",
+   "clase": "CARD DE PERFIL",
+   "recurso": "CARD DE PERFIL (pastilla oscura «claucolomer.content / Clau Colomer \\",
+   "donde": "Estrategia Digital», con avatar)",
+   "entra": "centro-abajo y≈1342-1384, ancho 32-44 %, sobre el pecho (debajo de hombros)"
+  }
+ ],
+ "v05": [
+  {
+   "t0": 0.0,
+   "t1": 5.23,
+   "dice": "«Si querés ser asquerosamente bueno editando, acá te dejo las tres claves…»",
+   "clase": "CARTEL",
+   "recurso": "CARTEL · «Convertite en un 10/10 / como EDITOR DE VIDEO / (Consejos con clientes)» 3 renglones, sin caja, sombra; blanco",
+   "donde": "centro y≈541-692 (lienzo 1920), ARRIBA de la cabeza, 66-74 % del ancho; FIJO los",
+   "entra": "presente desde el cuadro 0 y sale por corte en 5,23 (junto al cambio de plano)"
+  },
+  {
+   "t0": 0.0,
+   "t1": 2.03,
+   "dice": "—",
+   "clase": "FONDO collage 5 imág",
+   "recurso": "FONDO collage 5 imágenes (escalera con «$», manos, ciudad de noche, billetes)",
+   "donde": "PIP centro, cabeza y≈714",
+   "entra": "corte seco"
+  },
+  {
+   "t0": 2.03,
+   "t1": 5.23,
+   "dice": "«acá te dejo las tres claves…»",
+   "clase": "FONDO collage de mar",
+   "recurso": "FONDO collage de marca de café «RAVO KAFE» + tipografías (Safira, Parisienne, Priming, Ovo, Voice…)",
+   "donde": "PIP centro",
+   "entra": "corte seco en 2,03 (sin transición)"
+  },
+  {
+   "t0": 5.23,
+   "t1": 6.67,
+   "dice": "«La primer clave son los hooks»",
+   "clase": "FONDO collage: anzue",
+   "recurso": "FONDO collage: anzuelo (gran hook literal) + multitud con celulares + busto + persona meditando",
+   "donde": "PIP centro, cabeza y≈1210 (abajo)",
+   "entra": "corte seco"
+  },
+  {
+   "t0": 6.67,
+   "t1": 9.0,
+   "dice": "«es fundamental que le prestes mucha atención»",
+   "clase": "FONDO full: hombre e",
+   "recurso": "FONDO full: hombre en traje controlando una red de hilos sobre globo/multitud",
+   "donde": "PIP arriba-izq cabeza y≈331",
+   "entra": "corte seco"
+  },
+  {
+   "t0": 9.0,
+   "t1": 12.57,
+   "dice": "«…algo distinto a diferencia del resto del video»",
+   "clase": "FONDO full: multitud",
+   "recurso": "FONDO full: multitud gris con UNA persona naranja (9-11), luego siluetas negras con siluetas amarillas (11-12,6)",
+   "donde": "PIP abajo-izq cabeza y≈1185",
+   "entra": "corte seco (9,00) y corte (11,03)"
+  },
+  {
+   "t0": 12.57,
+   "t1": 13.73,
+   "dice": "«títulos grandes»",
+   "clase": "FONDO full: «CONDE» ",
+   "recurso": "FONDO full: «CONDE» (tipografía enorme) + mockup de marca",
+   "donde": "PIP centro",
+   "entra": "corte seco"
+  },
+  {
+   "t0": 13.73,
+   "t1": 14.63,
+   "dice": "«efectos de sonido»",
+   "clase": "FONDO full: interfaz",
+   "recurso": "FONDO full: interfaz de audio con ondas",
+   "donde": "PIP centro-der",
+   "entra": "corte seco"
+  },
+  {
+   "t0": 14.63,
+   "t1": 15.83,
+   "dice": "«o alguna canción distinta»",
+   "clase": "FONDO collage de por",
+   "recurso": "FONDO collage de portadas de Spotify",
+   "donde": "PIP centro",
+   "entra": "corte seco"
+  },
+  {
+   "t0": 15.83,
+   "t1": 17.5,
+   "dice": "«en segundo lugar, los subtítulos»",
+   "clase": "FONDO full: cartel «",
+   "recurso": "FONDO full: cartel «BUILT BRICK BY BRICK» (retrato de ladrillos)",
+   "donde": "PIP centro-der",
+   "entra": "corte seco"
+  },
+  {
+   "t0": 17.5,
+   "t1": 20.87,
+   "dice": "«es importante que le prestes mucha atención y pienses bien cómo los vas a usar»",
+   "clase": "FONDO collage de pós",
+   "recurso": "FONDO collage de pósters editoriales (rostros, «PROMPT:», «DO WHAT YOU WANT»)",
+   "donde": "PIP centro-der cabeza y≈972→1252 (se hunde)",
+   "entra": "corte seco"
+  },
+  {
+   "t0": 20.87,
+   "t1": 24.73,
+   "dice": "«podés usar combinaciones de tipografía, de color o de tamaño»",
+   "clase": "4 pósters: JOHN (20,",
+   "recurso": "4 pósters: JOHN (20,87), FIGHT CLUB (22,83), billete/«dólar» con borde verde (23,60), THE PROFESSOR (24,07)",
+   "donde": "PIP arriba-izq, pasa a ser ~98 % de ancho en 23,6-24,7",
+   "entra": "cortes seco cada 0,5-1,9 s; en 23,60 y 24,07 el PIP se AGRANDA (caja 81-99 %) [medido]"
+  },
+  {
+   "t0": 24.73,
+   "t1": 27.73,
+   "dice": "«lo más importante es que estén bien timeados con lo que vas diciendo»",
+   "clase": "FONDO full: «Money t",
+   "recurso": "FONDO full: «Money talk.» + DiCaprio con billete",
+   "donde": "PIP abajo-der, cabeza y≈578",
+   "entra": "corte seco; se queda 3 s"
+  },
+  {
+   "t0": 27.73,
+   "t1": 29.83,
+   "dice": "«y por último y más importante, el branding»",
+   "clase": "FONDO full: «Tony / ",
+   "recurso": "FONDO full: «Tony / Saul / Gus / Heisenberg» (marcas de personaje)",
+   "donde": "PIP centro",
+   "entra": "corte seco"
+  },
+  {
+   "t0": 29.83,
+   "t1": 33.8,
+   "dice": "«branding… mismas tipografías, colores y canciones»",
+   "clase": "FONDO collage Breaki",
+   "recurso": "FONDO collage Breaking Bad / Dexter",
+   "donde": "PIP centro",
+   "entra": "corte seco; plano 4 s"
+  },
+  {
+   "t0": 33.8,
+   "t1": 37.0,
+   "dice": "«créeme que a la larga esa consistencia se nota muchísimo»",
+   "clase": "FONDO full: Spiderma",
+   "recurso": "FONDO full: Spiderman «WITH GREAT POWER COMES GREAT RESPONSIBILITY»",
+   "donde": "PIP arriba-der",
+   "entra": "corte seco"
+  },
+  {
+   "t0": 37.0,
+   "t1": 40.17,
+   "dice": "«Y eso te genera identidad…»",
+   "clase": "FONDO negro + retrat",
+   "recurso": "FONDO negro + retrato B/N (hombre con gafas) ; PIP arriba-der, cabeza y≈753",
+   "donde": "corte seco (dudoso 36,87 en TIMELINE)",
+   "entra": "cierre sobrio, sin música/efecto visible"
+  }
+ ],
+ "v06": [
+  {
+   "t0": 0.0,
+   "t1": 2.33,
+   "dice": "«Cómo cambiar tu identidad absurdamente rápido»",
+   "clase": "SUB-TARJETA en Title",
+   "recurso": "SUB-TARJETA en Title Case con **ABSURDAMENTE** en MAYÚS (única palabra enfatizada de todo el video)",
+   "donde": "centro y≈1218, ancho 69 %, 2 renglones",
+   "entra": "ya presente en cuadro 0 [visto 30 fps]"
+  },
+  {
+   "t0": 2.45,
+   "t1": 2.45,
+   "dice": "«este método es de Psycho-Cybernetics»",
+   "clase": "corte + **punch** (e",
+   "recurso": "corte + **punch** (escala cambia entre 2,42 y 2,45) y cambia el bloque en el MISMO cuadro",
+   "donde": "—",
+   "entra": "corte seco, 0 cuadros de transición"
+  },
+  {
+   "t0": 4.67,
+   "t1": 4.67,
+   "dice": "pausas/respiros del guión",
+   "clase": "11 jump cuts más (12",
+   "recurso": "11 jump cuts más (12 en total, **1 cada ≈4,6 s**; dudosos 0,17-0,27 [medido]) con escala alternada: 10,67 ×1,11 · 19,33 ×0,79 · 39,67 ×0,92",
+   "donde": "—",
+   "entra": "seco; el cambio de escala se ve en el cuadro del corte (10,61→10,72 la cabeza crece; 19,11→19,15 se corre)"
+  },
+  {
+   "t0": 7.67,
+   "t1": 7.67,
+   "dice": "«Uno / Dos / Tres / Y cuatro»",
+   "clase": "numerales **dentro d",
+   "recurso": "numerales **dentro del sub** («1. Tu problema…», «2. Define…», «3. Visualiza…», «y 4. Actúa…»)",
+   "donde": "misma tarjeta",
+   "entra": "entran con su bloque, sin tratamiento especial"
+  }
+ ],
+ "v07": [
+  {
+   "t0": 0.0,
+   "t1": 3.33,
+   "dice": "«así vas a crear guiones virales con Claude sin que suene a IA»",
+   "clase": "CARTEL/TEXTO EN PANT",
+   "recurso": "CARTEL/TEXTO EN PANTALLA de 3 renglones, DOS LETRAS invertido: «guiones virales» serif minúscula · «CON CLAUDE» sans MAYÚS turquesa con brillo · «sin que parezca IA» serif cursiva [visto]. Es el título del video (el 1.er",
+   "donde": "y≈887/962/1048, abajo de hombros (torso); «CON CLAUDE» 69 % del ancho, alto OCR ",
+   "entra": "«guiones virales» entra a 0,11 s (cuadro 3), «CON CLAUDE» a 0,44 s con leve subida (cae unos px, 0,44→0,65 baja ≈15 px y"
+  },
+  {
+   "t0": 0.67,
+   "t1": 3.2,
+   "dice": "—",
+   "clase": "VENTANA/FLOTANTE",
+   "recurso": "VENTANA/FLOTANTE: ícono Claude (naranja) + caja de chat «Es una jam session de medianoche» [visto]",
+   "donde": "ARRIBA del pelo, x 230–900, y 170–270",
+   "entra": "aparece a 0,65 con fundido+escala (borroso a 0,76, nítido a 0,98), fade-out ≈2,0 s [visto]"
+  },
+  {
+   "t0": 3.2,
+   "t1": 8.33,
+   "dice": "«como lo hicimos con mi cliente Marcos… 600.000 visualizaciones»",
+   "clase": "VENTANA doble (captu",
+   "recurso": "VENTANA doble (captura de un reel de Marcos + captura de analytics de IG: 1.698.138 visualizaciones, 95,3 % no seguidores) [visto]",
+   "donde": "ABAJO, y≈1160–1700, 2 paneles juntos x≈50–1030 (≈90 % del ancho); tapa torso y p",
+   "entra": "entra con el corte a 3,20 (sin animación: corte seco junto con el nuevo plano)"
+  },
+  {
+   "t0": 8.33,
+   "t1": 12.0,
+   "dice": "«… yo para tener estas views en mis Reels»",
+   "clase": "VENTANA de 3 miniatu",
+   "recurso": "VENTANA de 3 miniaturas de reels (177 mil · 910 mil · 374 mil) con «INSTAGRAM te regala vistas y no lo sabías» [visto]",
+   "donde": "ABAJO, y≈1330–1550, 3 paneles x 20–980",
+   "entra": "corte seco a 8,33"
+  },
+  {
+   "t0": 11.95,
+   "t1": 15.94,
+   "dice": "«Porque dale… escribime un Reel viral…»",
+   "clase": "REENCUADRE + B/N",
+   "recurso": "REENCUADRE + B/N: otra toma, persona más grande, saturación a cero",
+   "donde": "cabeza pelo≈345; mismo sub y≈965",
+   "entra": "corte seco 11,95 (fin 15,94 vuelve a color)"
+  },
+  {
+   "t0": 18.0,
+   "t1": 21.99,
+   "dice": "«que te dice exactamente cuáles son los videos ganadores»",
+   "clase": "ÍCONO animado (flech",
+   "recurso": "ÍCONO animado (flechas ↑↓ amarillas con sombra dura) [visto]",
+   "donde": "ABAJO, centro x≈535, y≈1250 (alto 210 px); pegado bajo el sub",
+   "entra": "pop; dura ≈4 s"
+  },
+  {
+   "t0": 21.99,
+   "t1": 22.89,
+   "dice": "«Ya te gustó, ¿no?»",
+   "clase": "B/N otra vez, plano ",
+   "recurso": "B/N otra vez, plano más cerrado con persona más grande (zoom ×0,78 acumulado)",
+   "donde": "pelo≈340",
+   "entra": "corte seco + zoom seco 23,00"
+  },
+  {
+   "t0": 25.67,
+   "t1": 28.33,
+   "dice": "«y se lo vas a pasar a nuestro amigo Claudio»",
+   "clase": "ÍCONO Claude (sol co",
+   "recurso": "ÍCONO Claude (sol coral grande en caja redondeada) [visto]",
+   "donde": "ARRIBA-izquierda, x 220–280, y 600–700 (al lado de la cara, 36 % ancho)",
+   "entra": "pop con escala; dura ≈2,7 s"
+  },
+  {
+   "t0": 27.33,
+   "t1": 31.33,
+   "dice": "«pero con este prompt / que si comentás la palabra prompt…»",
+   "clase": "VENTANA flotante: do",
+   "recurso": "VENTANA flotante: documento del prompt (scroll vertical rápido) [visto]",
+   "donde": "ABAJO, y≈1160–1500, ancho ≈ 50 %; borde blando con halo (desenfoque)",
+   "entra": "entra a 27,33 (cuadro nítido ya a 28,00); scroll continuo ≈ 25 px/0,1 s"
+  },
+  {
+   "t0": 29.33,
+   "t1": 31.33,
+   "dice": "«la palabra “prompt” te lo paso»",
+   "clase": "TEXTO EVENTUAL",
+   "recurso": "TEXTO EVENTUAL: «“Prompt”» MAYÚS-minúscula turquesa sans extra negra (alto OCR 160 px) [visto]",
+   "donde": "y≈1069, arriba de la ventana, 56 % ancho, sobre el torso",
+   "entra": "entra seco a 29,33"
+  },
+  {
+   "t0": 38.67,
+   "t1": 40.33,
+   "dice": "«y vender más… seguime»",
+   "clase": "CARD de perfil IG: a",
+   "recurso": "CARD de perfil IG: avatar + «Instagram @nicomartin.mkt» + botón «Seguir» (azul → gris al final)",
+   "donde": "y≈1190, ancho ≈ 33 % + caja blanca (≈ 80 %), bajo el sub",
+   "entra": "aparece vacía a 38,0 (avatar solo), se completa a 39,0; botón cambia de color a 40,0 (simula el toque)"
+  }
+ ],
+ "v08": [
+  {
+   "t0": 0.0,
+   "t1": 1.0,
+   "dice": "«Claude edited this»",
+   "clase": "CARTEL gigante «CLAU",
+   "recurso": "CARTEL gigante «CLAUDE / EDITED» serif crema (alto OCR 303-351 px ≈ 16-18 %), 2.º renglón con dos letras (E, D) en verde que quedan DETRÁS de la cabeza",
+   "donde": "ARRIBA, pelo en y 934; el texto baja hasta tocar el cráneo [medido]",
+   "entra": "sube/«cae» a su sitio en ≈3 cuadros; a 0,76 s se acomoda y se achica y SUBE a y≈316 en UN renglón (140 px) [visto tira]"
+  },
+  {
+   "t0": 1.0,
+   "t1": 2.67,
+   "dice": "«this video, this video»",
+   "clase": "CARTEL «CLAUDE EDITE",
+   "recurso": "CARTEL «CLAUDE EDITED» fijo arriba (1 renglón, 89 % ancho) + 3 TARJETAS-VIDEO escalonadas (ventanas con miniatura de sus propios videos: «I DIDN'T EDIT», «A SINGLE EDIT», «1M+ views», «OF THIS SECOND», «BIGGER captions»)",
+   "donde": "tarjetas izquierda, y≈500-800, debajo del cartel, a la izquierda de la cara",
+   "entra": "entran una por frase («video,» → 1.ª; «this video,» → 2.ª; 3.ª)"
+  },
+  {
+   "t0": 3.0,
+   "t1": 3.67,
+   "dice": "«and this video for»",
+   "clase": "PLACA de fondo verde",
+   "recurso": "PLACA de fondo verde sólido con las 4 miniaturas en fila + subtítulo («and this video for») sin persona",
+   "donde": "pantalla completa",
+   "entra": "corte seco a placa verde (≈0,67 s)"
+  },
+  {
+   "t0": 5.04,
+   "t1": 7.8,
+   "dice": "«three main reasons»",
+   "clase": "NÚMEROS «1 2 3» seri",
+   "recurso": "NÚMEROS «1 2 3» serif gigante crema (alto 404-464 px ≈ 21-24 %), el «2» y el «1» con parte verde que pasa DETRÁS de la cabeza/gorra",
+   "donde": "arriba/derecha, ocupa la banda del pelo hasta y≈650-900; se corta tras el pelo [",
+   "entra": "«1» a 5,04, «2» a 5,33 (cae de arriba a la derecha girando), «3» 5,47; cadencia 0,15 s/número (≈4 cuadros) = «3 razones»"
+  },
+  {
+   "t0": 6.67,
+   "t1": 7.67,
+   "dice": "«so damn good»",
+   "clase": "TEXTO EVENTUAL «SO D",
+   "recurso": "TEXTO EVENTUAL «SO DAMN GOOD» en versalitas chicas (≈44 px)",
+   "donde": "arriba, y≈250, sobre el «123»",
+   "entra": "aparece palabra por palabra (SO · SO DAMN · SO DAMN GOOD) en 0,33 s c/u"
+  },
+  {
+   "t0": 7.8,
+   "t1": 9.37,
+   "dice": "«if you want to edit your videos with AI»",
+   "clase": "B-ROLL tipo CAPTURA ",
+   "recurso": "B-ROLL tipo CAPTURA DE TIKTOK/IG (interfaz de app con corazón/comentarios): «Claude Cooked», «CLAUDE JUST KILLED IT», «CLAUDE EDITED THIS», «CLAUDE CAN EDIT VIDEOS», «Motion Design with Opus 5.5», «video prompts», «Claud",
+   "donde": "pantalla completa (sin persona; sub de la persona SE MANTIENE abajo, y≈1360)",
+   "entra": "8 cortes en 1,6 s (0,2 s/plano: 7,80 · 8,00 · 8,20 · 8,43 · 8,63 · 8,83 · 9,07 · 9,37) + blur/whip entre ellos"
+  },
+  {
+   "t0": 9.9,
+   "t1": 10.3,
+   "dice": "«this is actually the»",
+   "clase": "TRANSICIÓN blur-zoom",
+   "recurso": "TRANSICIÓN blur-zoom/whip (cuadro 9,90 azul/pelo borroso, 10,09 pared) hacia un plano WIDE",
+   "donde": "—",
+   "entra": "≈0,4 s de desenfoque direccional"
+  },
+  {
+   "t0": 10.3,
+   "t1": 11.4,
+   "dice": "«only video you need to watch»",
+   "clase": "PLANO WIDE",
+   "recurso": "PLANO WIDE: él sentado lejos en silla alta, persona chica (pelo 8 % arriba, y≈ 1100-1500)",
+   "donde": "derecha, lado con aire = izquierda vacía",
+   "entra": "corte seco"
+  },
+  {
+   "t0": 11.43,
+   "t1": 11.62,
+   "dice": "«And if you're new here»",
+   "clase": "REDONDO",
+   "recurso": "REDONDO: la CARA en círculo con borde blanco, abajo-izquierda, mientras él sigue wide; a 11,62 cambia a close-up",
+   "donde": "círculo ≈ 120 px a la izquierda (sin tapar la cara de él)",
+   "entra": "pop del círculo, 0,19 s, luego corte al close"
+  },
+  {
+   "t0": 12.0,
+   "t1": 12.67,
+   "dice": "«my name is Justyn»",
+   "clase": "PLACA «HELLO my name",
+   "recurso": "PLACA «HELLO my name is» (etiqueta de nombre, verde/crema) con el nombre escribiéndose en el espacio blanco («Justn»)",
+   "donde": "ARRIBA del pelo, y≈317-520, 26 % ancho",
+   "entra": "entra (pop + la etiqueta cae)"
+  },
+  {
+   "t0": 13.0,
+   "t1": 13.67,
+   "dice": "«zero editing experience»",
+   "clase": "TEXTO EVENTUAL «ZERO",
+   "recurso": "TEXTO EVENTUAL «ZERO» serif crema gigante (470 px alto ≈ 24 %, 91 % ancho), sin caja",
+   "donde": "ARRIBA del pelo, y≈497 (¡encima de la cabeza, pelo ≈ 700!)",
+   "entra": "escala al llegar, 0,67 s"
+  },
+  {
+   "t0": 13.67,
+   "t1": 16.67,
+   "dice": "«I just love helping people… free up their time»",
+   "clase": "PLACA CALENDARIO",
+   "recurso": "PLACA CALENDARIO (semana MON-FRI) que se va llenando de bloques verdes: 1 → 3 → 8 → «todo lleno»",
+   "donde": "ARRIBA del pelo, 80 % ancho, y≈100-400",
+   "entra": "los bloques entran uno a uno durante 3 s; sale a 16,67"
+  },
+  {
+   "t0": 16.33,
+   "t1": 16.67,
+   "dice": "«free time»",
+   "clase": "TEXTO EVENTUAL «free",
+   "recurso": "TEXTO EVENTUAL «free» (222 px alto, 31 % ancho)",
+   "donde": "y≈488",
+   "entra": "pop"
+  },
+  {
+   "t0": 17.0,
+   "t1": 18.3,
+   "dice": "«number one is picking the right model»",
+   "clase": "NÚMERO «1» gigante c",
+   "recurso": "NÚMERO «1» gigante crema tras la cabeza + etiqueta chica «PICK THE RIGHT MODEL» (≈40 px, versalitas espaciadas) arriba",
+   "donde": "«1» a la derecha, gorra lo tapa en parte; etiqueta y≈250",
+   "entra": "etiqueta máquina de escribir/palabra por palabra (THE → PICK → PICK THE RIGHT → …MODEL) 0,33 s/palabra"
+  },
+  {
+   "t0": 18.33,
+   "t1": 20.0,
+   "dice": "«Claude Opus 5.5»",
+   "clase": "PLACA UI",
+   "recurso": "PLACA UI: desplegable «Choose a model» → lista Opus 5.5 / Sonnet 5.5 / Haiku 5.5 con CURSOR que clickea Opus",
+   "donde": "ARRIBA del pelo, 27 % ancho, y≈370-780",
+   "entra": "entra, el cursor baja y selecciona"
+  },
+  {
+   "t0": 20.0,
+   "t1": 22.0,
+   "dice": "«effort level up to max»",
+   "clase": "PLACA PERILLA «EFFOR",
+   "recurso": "PLACA PERILLA «EFFORT» (LOW/MEDIUM/HIGH/XHIGH/MAX) verde oscuro; la aguja gira de LOW a MAX",
+   "donde": "ARRIBA del pelo, 8-15 % alto, y≈260-700, ~26 % ancho",
+   "entra": "la aguja gira ≈1,3 s y se queda"
+  },
+  {
+   "t0": 22.0,
+   "t1": 24.0,
+   "dice": "«Number two… brand style guide»",
+   "clase": "NÚMERO «2» gigante +",
+   "recurso": "NÚMERO «2» gigante + etiqueta «GIVE CLAUDE YOUR STYLE» (≈42 px, 59 % ancho)",
+   "donde": "«2» tras la cabeza",
+   "entra": "igual que el 1"
+  },
+  {
+   "t0": 23.3,
+   "t1": 24.3,
+   "dice": "«guide or a few»",
+   "clase": "PLACA ABANICO de MUE",
+   "recurso": "PLACA ABANICO de MUESTRAS de color/tipografía («TYPEFACE EB Garamond», «Aa», HOUSE GREEN #1F4032, GOLD #B08A3E, BURGUNDY, CREAM, NAVY): tarjetas en abanico desde la mano",
+   "donde": "ARRIBA-izq., sale «de la mano» (el abanico nace donde está la mano)",
+   "entra": "se abre en abanico 0,3 s"
+  },
+  {
+   "t0": 24.67,
+   "t1": 26.3,
+   "dice": "«samples of reels that you really like»",
+   "clase": "COLLAGE de 6-7 TARJE",
+   "recurso": "COLLAGE de 6-7 TARJETAS de reels (miniaturas + un gráfico de barras) desordenadas sobre el hombro/cabeza",
+   "donde": "ARRIBA, ~40 % del ancho, y≈300-750; tapa en parte la cabeza (tarjetas, no person",
+   "entra": "entran escalonadas"
+  },
+  {
+   "t0": 27.0,
+   "t1": 30.0,
+   "dice": "«visuals / aesthetic»",
+   "clase": "PLANO a cámara más c",
+   "recurso": "PLANO a cámara más cercano sin recursos (descanso)",
+   "donde": "—",
+   "entra": "corte seco"
+  },
+  {
+   "t0": 30.0,
+   "t1": 33.3,
+   "dice": "«mini course… get results exactly like this»",
+   "clase": "VENTANA «Mini course",
+   "recurso": "VENTANA «Mini course» (captura de un editor con 2 personas) con rótulo verde «Mini course» debajo",
+   "donde": "ARRIBA, ≈50 % ancho (500 px), y≈270-400; persona más chica en plano wide",
+   "entra": "pop y queda 3,3 s"
+  },
+  {
+   "t0": 33.33,
+   "t1": 35.33,
+   "dice": "«you don't need video editing or AI experience»",
+   "clase": "PLACA «Requirements:",
+   "recurso": "PLACA «Requirements: Video editing experience / AI experience» con TACHADO en rojo (lápiz que tacha cada renglón)",
+   "donde": "ARRIBA, 50 % ancho, y≈366-600",
+   "entra": "primero entra la ficha, a 34,3 se tacha la 1.ª, 34,7 la 2.ª con un lápiz rojo"
+  },
+  {
+   "t0": 35.33,
+   "t1": 38.0,
+   "dice": "«simple that even your grandma can follow along»",
+   "clase": "SUBTÍTULO CAMBIA a 2",
+   "recurso": "SUBTÍTULO CAMBIA a 2 renglones con CAJA verde GRANDE (alto 100-123 px ≈ 6 %): «and it's going / to be so simple» → «that even your / grandma» (palabra «grandma» en SCRIPT DORADA cursiva, 123 px)",
+   "donde": "centro, y≈600-750 (en el medio, NO abajo), entre cabeza y rodillas; él se ve chi",
+   "entra": "frase entera a la vez"
+  },
+  {
+   "t0": 38.0,
+   "t1": 38.5,
+   "dice": "(pausa)",
+   "clase": "TRANSICIÓN blur (cua",
+   "recurso": "TRANSICIÓN blur (cuadro 38 s completamente desenfocado)",
+   "donde": "—",
+   "entra": "desenfoque, ≈0,3 s"
+  },
+  {
+   "t0": 38.67,
+   "t1": 41.0,
+   "dice": "«I've let a few people test it out early and so far this is what they're saying»",
+   "clase": "CARDS DE COMENTARIO",
+   "recurso": "CARDS DE COMENTARIO (3→4 comentarios con avatar, nombre, hora): «This is really wild, thank you so much.», «First video with ChatGPT…», «This is amazing!!…», «I tested this and honestly…», «This is amazing, I'm completel",
+   "donde": "ARRIBA del pelo, 60 % ancho, y 235-830; los comentarios SUBEN (scroll)",
+   "entra": "apilado, cada nueva entra por abajo empujando los anteriores hacia arriba (≈0,33 s)"
+  },
+  {
+   "t0": 41.0,
+   "t1": 41.67,
+   "dice": "«I'm releasing it next week»",
+   "clase": "PLACA «MINI COURSE ·",
+   "recurso": "PLACA «MINI COURSE · JUSTYN.AI · RELEASE DATE» (ficha tipo boarding pass) arriba",
+   "donde": "y≈270-505, 16 % ancho c/u",
+   "entra": "pop"
+  },
+  {
+   "t0": 42.0,
+   "t1": 43.67,
+   "dice": "«join the wait list»",
+   "clase": "PLACA «WAITLIST · MI",
+   "recurso": "PLACA «WAITLIST · MINI COURSE» con 3 filas «No.1 / No.2 / No.3»; en 43,3 «you» se escribe en la fila 1 resaltada en amarillo",
+   "donde": "ARRIBA, ~60 % ancho, y≈272-460",
+   "entra": "la fila se rellena (máquina de escribir)"
+  },
+  {
+   "t0": 43.67,
+   "t1": 45.5,
+   "dice": "«drop EDIT in the comments»",
+   "clase": "(1) TEXTO EVENTUAL «",
+   "recurso": "(1) TEXTO EVENTUAL «EDIT» 408 px alto, sans negrita VERDE; letras vuelan y se ARMAN («ED» → «EDIT») desde la izq. y quedan; (2) a 44,2 las letras «bajan» y se ESCRIBEN en un CAMPO DE COMENTARIO («Add a comment…» → «EDIT",
+   "donde": "» → botón Post verde) → comentario publicado «you · now EDIT» con corazón",
+   "entra": "(1) ARRIBA del pelo (pelo en 900→1000 px por cámara), (2) comentario en y≈1240 (justo encima del sub, ≈100 px por encima"
+  },
+  {
+   "t0": 45.67,
+   "t1": 47.67,
+   "dice": "«full walkthrough… brand guide»",
+   "clase": "PLACA SOBRE",
+   "recurso": "PLACA SOBRE: un sobre verde (envelope) con etiqueta «Brand guide walkthrough» del que sale una hoja crema «A comprehensive design system for Justyn AI» (tipografía Garamond & Inter, paleta)",
+   "donde": "el sobre en y≈1000-1300, tapa la barbilla/cuello de él (tapado; el sub está deba",
+   "entra": "el sobre aparece, la solapa abre y la carta sube"
+  },
+  {
+   "t0": 48.0,
+   "t1": 49.3,
+   "dice": "«number three… shot by shot»",
+   "clase": "NÚMERO «3» gigante v",
+   "recurso": "NÚMERO «3» gigante verde tras la cabeza + etiqueta «SHOT BY SHOT» (45 px, 32 % ancho, versalitas)",
+   "donde": "«3» a y≈217-350, tapado por la gorra",
+   "entra": "etiqueta máquina de escribir por palabra (SHOT → SHOT BY → SHOT BY SHOT)"
+  },
+  {
+   "t0": 49.33,
+   "t1": 52.0,
+   "dice": "«a shot by shot artboard»",
+   "clase": "PLACA ARTBOARD",
+   "recurso": "PLACA ARTBOARD: grilla 4x2 de tarjetas de video (pantallitas de cada plano con texto «HUGE», «Taiko hit, whoosh, tick», «0:10.2-0:12.4 …») sobre el pecho",
+   "donde": "ARRIBA, y≈ 400-900, ≈ 55 % ancho; algo de tarjetas por detrás de la cabeza (pelo",
+   "entra": "entra con pop 0,3 s"
+  },
+  {
+   "t0": 51.0,
+   "t1": 51.67,
+   "dice": "«you can give it feedback»",
+   "clase": "TARJETA ÚNICA amplia",
+   "recurso": "TARJETA ÚNICA ampliada (1 plano con su cuadro de comentario de feedback abajo: «make sure this clip is full height…» tipo chat de Justyn)",
+   "donde": "centro, y≈ 400-1200",
+   "entra": "zoom a una sola tarjeta con campo de texto"
+  },
+  {
+   "t0": 52.0,
+   "t1": 53.33,
+   "dice": "«before it actually renders your video»",
+   "clase": "BARRA DE PROGRESO «R",
+   "recurso": "BARRA DE PROGRESO «RENDERING VIDEO 2 % → 52 % → 76 % → RENDERED 100 %» con fila de miniaturas",
+   "donde": "ARRIBA del pelo, 70 % ancho, y≈262",
+   "entra": "barra avanza 1,3 s"
+  },
+  {
+   "t0": 54.0,
+   "t1": 54.33,
+   "dice": "«speeds up the process»",
+   "clase": "ICONO ▶▶ (avance ráp",
+   "recurso": "ICONO ▶▶ (avance rápido) en caja negra",
+   "donde": "y≈664, 6 % ancho",
+   "entra": "pop"
+  },
+  {
+   "t0": 55.33,
+   "t1": 56.33,
+   "dice": "«way better result»",
+   "clase": "TEXTO EVENTUAL «BETT",
+   "recurso": "TEXTO EVENTUAL «BETTER RESULT.» serif crema en 2 renglones (212 px alto, 67 % ancho), tras el pelo",
+   "donde": "ARRIBA y pisa la cabeza (la gorra delante del texto)",
+   "entra": "aparece en bloque 0,67 s"
+  }
+ ],
+ "v09": [
+  {
+   "t0": 0.0,
+   "t1": 4.47,
+   "dice": "«si estás vendiendo en un mercado saturado, vendé diferenciación, no el producto»",
+   "clase": "PLACA «A → B» (compa",
+   "recurso": "PLACA «A → B» (comparación) en panel superior: título itálica «si le vendes a…», imagen 1 (gente en celulares) + flecha + imagen 2 (afiche Apple «Relax, it’s iPhone»), captions «mercado saturado» / «diferenciación» [vist",
+   "donde": "y 0-960; imágenes ~90x135 px lienzo/…≈ 17 % ancho c/u, columna izquierda",
+   "entra": "imagen 1 desde el cuadro 0; imagen 2 + caption aparece de golpe en ≈2,00 (pop seco, 1 cuadro) [tira 10 fps]; ≈0,5 s ANTE"
+  },
+  {
+   "t0": 4.5,
+   "t1": 6.47,
+   "dice": "«cuando todas las ofertas suenan iguales»",
+   "clase": "PLACA collage: 2 fot",
+   "recurso": "PLACA collage: 2 fotos lado a lado (cajones de cerveza Skol/Brahma vs góndola de enjuagues) + título 2 renglones («cuando todas las ofertas» itálica + «SUENAN IGUALES» MAYÚS)",
+   "donde": "panel 0-960, 2 imágenes 40 % ancho c/u",
+   "entra": "corte seco 1 cuadro (4,47→4,50), 2 cuadros ANTES de «cuando» (Whisper 4,56; sub a 4,60)"
+  },
+  {
+   "t0": 6.5,
+   "t1": 11.27,
+   "dice": "«lo más importante es explicar por qué la tuya no pertenece a esa categoría»",
+   "clase": "PLACA",
+   "recurso": "PLACA: afiche Stella Artois «Masterful» + afiche Heinz «We asked people to draw ketchup. They drew Heinz» + título «esto es lo / MÁS IMPORTANTE»",
+   "donde": "panel 0-960",
+   "entra": "corte seco (6,47)"
+  },
+  {
+   "t0": 11.27,
+   "t1": 15.27,
+   "dice": "«si estás creando una categoría nueva, vende educación, no comparación»",
+   "clase": "PLACA «A → B» (chaqu",
+   "recurso": "PLACA «A → B» (chaqueta pixelada → cerebro de Post-its) + título «si vendes algo innovador» (11,33) + título grande bold «vende educación» (13,10)",
+   "donde": "panel",
+   "entra": "corte seco 11,27; «vende educación» entra de golpe (13,10) coincidiendo con la palabra; el sub se APAGA mientras está (1"
+  },
+  {
+   "t0": 15.27,
+   "t1": 20.87,
+   "dice": "«tu cliente probablemente no está evaluando alternativas porque ni siquiera sabe que esa solución existe»",
+   "clase": "PLACA «A → B» sin tí",
+   "recurso": "PLACA «A → B» sin título (celular con app → hombre con casco de cables y collage mental)",
+   "donde": "panel",
+   "entra": "imagen 1 en 15,3-16,0; imagen 2 a ≈17,0 (pop)"
+  },
+  {
+   "t0": 20.87,
+   "t1": 23.53,
+   "dice": "«primero debes hacer evidente la oportunidad»",
+   "clase": "PLACA 1 imagen grand",
+   "recurso": "PLACA 1 imagen grande (binoculares sobre rojo, manos B/N recortadas con borde blanco) + TEXTO EVENTUAL arriba: «primero» / «debes hacer» / «evidente» / «la oportunidad» (serif bold 105 px, negro)",
+   "donde": "panel, imagen centrada 60 % ancho, texto arriba",
+   "entra": "corte seco 20,87; título cambia palabra a palabra con la voz (21,00; 21,33; 22,00; 22,67)"
+  },
+  {
+   "t0": 23.53,
+   "t1": 25.47,
+   "dice": "«después puedes presentarle la oferta»",
+   "clase": "PLACA 2 imágenes (ch",
+   "recurso": "PLACA 2 imágenes (changuito de compras, semáforo Spotify) + eventual «después puedes / presentarle / la oferta»",
+   "donde": "panel",
+   "entra": "corte 23,53"
+  },
+  {
+   "t0": 25.47,
+   "t1": 30.37,
+   "dice": "«si vendes en una industria de alta confianza, prioriza credibilidad sobre velocidad»",
+   "clase": "PLACA",
+   "recurso": "PLACA: cabecera «si vendes en…» fija + imagen casa/calculadora con caption «industria de alta confianza» (26,7) + flecha → tarjeta Trustpilot con «vende credibilidad» (27,67)",
+   "donde": "panel",
+   "entra": "pop 25,47 (cabecera sin imagen en 25,5-26,0, luego imagen); 2.ª imagen a 27,67"
+  },
+  {
+   "t0": 30.37,
+   "t1": 34.43,
+   "dice": "«industria de poca confianza, utiliza pruebas y especificidad»",
+   "clase": "PLACA",
+   "recurso": "PLACA: «si vendes en…» + tablet Netflix «industria de baja confianza» + afiche Netflix «You have 6 shows in common…» con «pruebas / especificidad»",
+   "donde": "panel",
+   "entra": "corte 30,37; 2.ª imagen a 32,33"
+  },
+  {
+   "t0": 34.43,
+   "t1": 36.63,
+   "dice": "«tu oferta no necesita decir más»",
+   "clase": "PLACA",
+   "recurso": "PLACA: valla KitKat «We’ll finish after the break» + afiche Lego avión + título «tu oferta / NO NECESITA DECIR MÁS»",
+   "donde": "panel",
+   "entra": "corte 34,43"
+  },
+  {
+   "t0": 36.63,
+   "t1": 40.57,
+   "dice": "«necesita ocupar una posición diferente en la mente de tu cliente»",
+   "clase": "PLACA 2 imágenes (va",
+   "recurso": "PLACA 2 imágenes (valla Coca-Cola/Hyundai asiática, cabeza anatómica) SIN título",
+   "donde": "panel",
+   "entra": "corte 36,63"
+  },
+  {
+   "t0": 40.57,
+   "t1": 44.13,
+   "dice": "«y eso es justamente lo que trabajamos en oferta exponencial»",
+   "clase": "TALKER FULL",
+   "recurso": "TALKER FULL (formato) + TEXTO EVENTUAL 2 tamaños: «en oferta» pequeño + «EXPONENCIAL» grande MAYÚS blanco (43,33-44,10)",
+   "donde": "persona a pantalla completa; sub en y≈1216 (187 px bajo mentón 1029); eventual y",
+   "entra": "corte seco 1 cuadro (40,51→40,56) y reencuadre/asiento leve ≈2-3 cuadros (no confirmado); vuelve al split por corte seco"
+  },
+  {
+   "t0": 44.13,
+   "t1": 50.0,
+   "dice": "«cómo diseñar, posicionar y comunicar una oferta de alto valor que se diferencie dentro de su mercado»",
+   "clase": "4 IMÁGENES SOLAS en ",
+   "recurso": "4 IMÁGENES SOLAS en panel, 1 por verbo, sin título: business plan (44,13) → diana/camino (≈45,0) → balanza (≈46-47,9) → multitud con 1 figura azul (47,93-50,0)",
+   "donde": "panel, 1 imagen centrada ≈65 % ancho",
+   "entra": "cortes secos cada ≈1,0-2,0 s"
+  },
+  {
+   "t0": 50.02,
+   "t1": 52.34,
+   "dice": "«comenta exponencial y te envío el acceso»",
+   "clase": "CARTEL CTA en panel ",
+   "recurso": "CARTEL CTA en panel superior sin imagen: «comenta» (y≈402) → «“EXPONENCIAL”» (y≈535, 136 px, 83 % ancho)",
+   "donde": "panel 0-960, negro sobre crema",
+   "entra": "corte 50,02 (≈4 cuadros ANTES de «comenta» 50,16); «EXPONENCIAL» aparece de golpe a 50,56 (la palabra se dice ≈50,7)"
+  }
+ ],
+ "v10": [
+  {
+   "t0": 0.0,
+   "t1": 3.0,
+   "dice": "«Así es como produzco +50 piezas de contenido al mes»",
+   "clase": "CARTEL-TITULAR gigan",
+   "recurso": "CARTEL-TITULAR gigante en 4 capas (NUEVO: **titular por jerarquía tipográfica**: «Así es como» sans chico · «produzco» serif verde lima · «+50» serif blanco ENORME 700+ px de alto · «piezas de contenido» sans chico · «al",
+   "donde": "«+50» y «al mes» DETRÁS/encima de torso; «+50» queda DETRÁS DE LA CABEZA (ver se",
+   "entra": "ya presente en el cuadro 0 (sin entrada), fija 3,00 s"
+  },
+  {
+   "t0": 3.0,
+   "t1": 6.0,
+   "dice": "«en 3 cuentas distintas»",
+   "clase": "TEXTO EVENTUAL 2 ren",
+   "recurso": "TEXTO EVENTUAL 2 renglones («en 3 cuentas» sans blanco · «distintas» serif lima) + 3 celulares 3D que caen/entran (3,12 sin pantalla → 3,23 con pantalla; 3 pantallas visibles en 3,55) [visto]",
+   "donde": "y≈530-680, ARRIBA del pelo (pelo 866)",
+   "entra": "sustituye al titular por corte seco en 3,00; teléfonos pop con rebote ≈ 4-5 cuadros"
+  },
+  {
+   "t0": 4.33,
+   "t1": 6.0,
+   "dice": "«y nunca me quedo sin ideas»",
+   "clase": "FORMATO «REC»: a-rol",
+   "recurso": "FORMATO «REC»: a-roll en B/N + marco de cámara + 4K 60FPS/HD + subtítulo serif cursivo en 2 renglones («y nunca» / «me quedo sin ideas») [visto]",
+   "donde": "sub y≈1168-1214, sobre torso",
+   "entra": "cambio de formato en corte duro"
+  },
+  {
+   "t0": 6.0,
+   "t1": 7.43,
+   "dice": "(b-roll mudo)",
+   "clase": "B-ROLL full: libreta",
+   "recurso": "B-ROLL full: libreta negra «by VALENTINA RAVELO» y luego página con sticker animado «Arreglando tu relación con las redes · Episodio 6: Pilares» [visto]",
+   "donde": "full, sin persona",
+   "entra": "corte seco"
+  },
+  {
+   "t0": 7.43,
+   "t1": 10.23,
+   "dice": "«el sistema que yo uso»",
+   "clase": "TABLA flotante (capt",
+   "recurso": "TABLA flotante (captura de Notion: Pillar/Objective/Themes/Topics) sobre el torso + zoom progresivo 1,27 + TEXTO EVENTUAL «el sistema que yo uso» (sans blanco chico + «sistema» serif lima grande) [visto]",
+   "donde": "tabla en y 1190-1450 (debajo de hombros); texto en y≈500-620",
+   "entra": "zoom +15 %/s"
+  },
+  {
+   "t0": 9.67,
+   "t1": 11.67,
+   "dice": "«Pillar · Theme · Topic · Format»",
+   "clase": "4 TEXTOS EVENTUALES ",
+   "recurso": "4 TEXTOS EVENTUALES de una palabra, serif blanca ENORME (≈350 px de alto de caja), una por palabra dicha: «pillar» 9,67 · «theme» 10,33 · «topic» 10,67 · «format» 11,33 [visto + medido]",
+   "donde": "y≈480-700, ARRIBA del pelo, 64-86 % del ancho",
+   "entra": "corte seco, 1 palabra = 0,33-0,67 s"
+  },
+  {
+   "t0": 12.0,
+   "t1": 14.0,
+   "dice": "«Esperate... vamos por partes»",
+   "clase": "FORMATO REC",
+   "recurso": "FORMATO REC (B/N + marco) + eventuales «pero...», «esperate» (x2, 580,629 y 656,772), «vamos» + cursor-manito animado, «partes» [visto]",
+   "donde": "y≈500-770 sobre el pelo",
+   "entra": "corte; palabra pop"
+  },
+  {
+   "t0": 13.93,
+   "t1": 15.37,
+   "dice": "«Número 1, pilares»",
+   "clase": "PLACA HOJA DE CUADER",
+   "recurso": "PLACA HOJA DE CUADERNO rosa con anillas («#1» azul grisáceo serif + «pilares» serif marrón 400 px); la persona queda en CROMA/PIP abajo-derecha, ancho 61 %, pelo y=1205 [visto + medido]",
+   "donde": "placa ocupa y 100-1500; persona recortada, cara a y≈1331",
+   "entra": "tira a 10 fps: la hoja entra en 13,91 (ya completa, fondo B/N), «#» aparece 14,02, «1» crece y «sube» (14,13 «#1» sobre "
+  },
+  {
+   "t0": 15.37,
+   "t1": 20.37,
+   "dice": "«tres o cuatro relacionados a tu nicho»",
+   "clase": "a-roll normal + TEXT",
+   "recurso": "a-roll normal + TEXTO EVENTUAL «3 o 4» (serif lima gigante, entra en 17,00) y «relacionados a» (caracteres que suben uno a uno, 18,0-18,33) + «a tu nicho» sans blanco + like rojo de IG contador 1→200 + gráfico «ATLETA» c",
+   "donde": "texto y≈440-620 ARRIBA; gráfico sobre torso y 1090-1390",
+   "entra": "letra por letra (≈2 cuadros/letra); gráfico entra pop con flechas dibujadas"
+  },
+  {
+   "t0": 20.37,
+   "t1": 25.3,
+   "dice": "«Paso 2: tema a cada pilar y subtemas»",
+   "clase": "PLACA hoja #2 (idént",
+   "recurso": "PLACA hoja #2 (idéntica) con texto de máquina de escribir en 3-4 renglones serif marrón (entra «Le v…» 21,0 → «Le vamos a sacar un tema a c…» → frase completa, sincronizada) [visto]",
+   "donde": "y≈980-1220 sobre la hoja; persona PIP abajo-dcha",
+   "entra": "texto crece al ritmo de la voz, cuadro a cuadro por palabra"
+  },
+  {
+   "t0": 25.3,
+   "t1": 27.17,
+   "dice": "«te voy a dar un ejemplo mejor para que entiendas»",
+   "clase": "EVENTUALES en SEGUND",
+   "recurso": "EVENTUALES en SEGUNDO PLANO de «escalera»: «te» «voy» «a» «dar» «un» «ejemplo»(lima serif) «mejor» en posiciones distintas del cuadro (y 350-1330) + nube de pensamiento «para que entiendas» (28,0) [visto + medido]",
+   "donde": "las palabras se reparten alrededor de la cabeza (pelo 640), no la tapan",
+   "entra": "cada palabra pop sincronizada"
+  },
+  {
+   "t0": 27.33,
+   "t1": 28.6,
+   "dice": "«si estos son tus pilares»",
+   "clase": "EVENTUAL 2 renglones",
+   "recurso": "EVENTUAL 2 renglones («si estos son tus» sans blanco / «pilares» serif lima) + LISTA de 4 palabras blancas apiladas sans bold bajo 28 px de alto (Entretenimiento · Competencia · Educación · Personal) cayendo desde y 245 ",
+   "donde": "titular y≈380-600 ARRIBA; la lista baja con la cabeza... en 27,5 empieza a la al",
+   "entra": "la lista DESCIENDE del cuello al torso 1 renglón a la vez (≈ cada 0,5 s)"
+  },
+  {
+   "t0": 28.6,
+   "t1": 33.58,
+   "dice": "«temas... subtemas»",
+   "clase": "TABLAS blancas trans",
+   "recurso": "TABLAS blancas translúcidas (ventana) de Temas y luego Subtemas, a la derecha del cuerpo (x 1100-1500), con zoom out 0,82 al entrar; eventual «estos podrían ser los» + «temas» (lima serif) en y 380-560 y luego «y estos v",
+   "donde": "tabla en la mitad derecha (lado con aire) y 1180-1750; texto ARRIBA",
+   "entra": "tabla entra ya en corte; texto de 2 capas"
+  },
+  {
+   "t0": 33.67,
+   "t1": 36.33,
+   "dice": "«te lo dejo acá como para que lo entiendas»",
+   "clase": "TABLA COMPLETA 3 col",
+   "recurso": "TABLA COMPLETA 3 columnas (Pilar · Temas · Subtemas) sobre fondo B/N REC (formato 3), con clip de papel azul; palabras sueltas del sub («del», «la») en blanco debajo [visto]",
+   "donde": "tabla arriba (y 230-850), cara debajo",
+   "entra": "corte"
+  },
+  {
+   "t0": 37.27,
+   "t1": 38.7,
+   "dice": "«Y ahora, el paso 3, formatos»",
+   "clase": "PLACA HOJA #3 «forma",
+   "recurso": "PLACA HOJA #3 «formatos» (idéntica a #1/#2) [visto]",
+   "donde": "igual que #1; persona PIP",
+   "entra": "tira: «#» 37,34, «3» 37,47, «formatos» entra 37,75 pequeño → 37,88 grande (≈4 cuadros de escala)"
+  },
+  {
+   "t0": 39.0,
+   "t1": 40.67,
+   "dice": "«Un mismo concepto de contenido»",
+   "clase": "PLACA NOTA CUADRICUL",
+   "recurso": "PLACA NOTA CUADRICULADA con cinta rosa («un mi» → «un mismo concepto de contenido» máquina de escribir) [visto]",
+   "donde": "y 560-610, ARRIBA del pelo",
+   "entra": "escribe sincronizado"
+  },
+  {
+   "t0": 40.67,
+   "t1": 42.67,
+   "dice": "«se pueden volver varios videos»",
+   "clase": "COLLAGE traslúcido d",
+   "recurso": "COLLAGE traslúcido de pantallas de IG (vlogs, reels, capturas con 8.257 / 15,4 mil likes) fundido sobre el a-roll + sub eventual blanco «se pueden volver / varios videos» (lima en «varios videos») [visto]",
+   "donde": "collage cubre todo el cuadro (opacidad ≈40 %)",
+   "entra": "fundido ≈4 cuadros"
+  },
+  {
+   "t0": 45.0,
+   "t1": 46.33,
+   "dice": "«hablando a la cámara»",
+   "clase": "EVENTUAL 2 renglones",
+   "recurso": "EVENTUAL 2 renglones («hablando» sans marrón / «a la cámara» serif blanco GRANDE) + CÁMARA CANON 3D con la persona dentro de la pantalla (entra chica 45,71, crece a 45,82-45,93 con halo de cristal) [visto]",
+   "donde": "cámara en y≈ 1000-1330 sobre torso; texto sobre hombros",
+   "entra": "cámara crece ≈3 cuadros"
+  },
+  {
+   "t0": 47.33,
+   "t1": 48.33,
+   "dice": "«en voice over»",
+   "clase": "EVENTUAL «en VoiceOv",
+   "recurso": "EVENTUAL «en VoiceOver» (serif lima + onda de audio dibujada animada en sans) + plano distinto (zoom 1,0 ancho 84 %) [visto]",
+   "donde": "y≈600, sobre pelo",
+   "entra": "corte + onda animada"
+  },
+  {
+   "t0": 48.33,
+   "t1": 49.0,
+   "dice": "«en un carrusel»",
+   "clase": "CAPTURAS de carrusel",
+   "recurso": "CAPTURAS de carrusel IG (2/11, 3/11 con texto inglés «Switzerland vs Argentina») apiladas en y 100-860 [visto]",
+   "donde": "ARRIBA, sobre el pelo",
+   "entra": "corte"
+  },
+  {
+   "t0": 49.22,
+   "t1": 51.48,
+   "dice": "«en un formato de lista... en todos estos otros»",
+   "clase": "EVENTUAL «en un form",
+   "recurso": "EVENTUAL «en un formato de lista» (serif lima + «de lista» cursiva blanca) + captura de un video de lista («37 formats to grow your personal brand») con persona al lado [visto]",
+   "donde": "texto y 130-480; captura a la derecha y 400-900",
+   "entra": "pop"
+  },
+  {
+   "t0": 50.33,
+   "t1": 51.93,
+   "dice": "«en todos estos otros»",
+   "clase": "FORMATO REC + 4-5 ta",
+   "recurso": "FORMATO REC + 4-5 tarjetas flotando (yap · problem/solution · clon · ranking · how to yap on camera) con etiquetas de formato [visto]",
+   "donde": "y 350-800, sobre el pelo",
+   "entra": "tarjetas pop en cascada"
+  },
+  {
+   "t0": 52.67,
+   "t1": 54.23,
+   "dice": "«viste, de un concepto se pueden hacer muchos formatos»",
+   "clase": "zoom seco 0,78 → 1,3",
+   "recurso": "zoom seco 0,78 → 1,35 (progresivo) + eventuales «de u(n)» y «ssss» «formatos» en serif blanca (y 1251) [visto]",
+   "donde": "y 1251, torso",
+   "entra": "zoom +22 %/s"
+  },
+  {
+   "t0": 54.33,
+   "t1": 58.6,
+   "dice": "«Comenta pilares y te mando una guía...»",
+   "clase": "EVENTUAL CTA «coment",
+   "recurso": "EVENTUAL CTA «comenta “pilares”» (serif cursiva blanca + «pilares» lima en comillas) y luego sub corriente 1 renglón sans blanco chico («definas», «te», «quedes», «blanco», «a») [visto]",
+   "donde": "CTA y≈552-712 (ARRIBA); sub y≈850, justo sobre la cabeza (pelo 878)",
+   "entra": "pop"
+  }
+ ],
+ "v11": [
+  {
+   "t0": 0.0,
+   "t1": 4.77,
+   "dice": "«Nunca pero nunca vuelves a iniciar un proyecto nuevo en CapCut sin antes conocer estas tres páginas»",
+   "clase": "Hook a cámara talkin",
+   "recurso": "Hook a cámara talking head FULL, ya con sub (arranque SIN cartel, agresivo: palabra 1 a 0,00)",
+   "donde": "cara y≈717, sub en cuello y≈1180",
+   "entra": "corte seco al arranque"
+  },
+  {
+   "t0": 1.4,
+   "t1": 3.25,
+   "dice": "«iniciar un proyecto nuevo en CapCut»",
+   "clase": "**VENTANA flotante e",
+   "recurso": "**VENTANA flotante en perspectiva** (screenshot de CapCut «Crear proyecto») NUEVO: ventana 3D que «entra girando» sobre la pared",
+   "donde": "x≈ 40–500/540 (≈ 80–1000 lienzo), y≈ 190–530 lienzo; **DETRÁS DE LA CABEZA** (el",
+   "entra": "entra 1,40 chica y torcida, se agranda/endereza hasta 1,67-1,76 (≈10 cuadros, curva que frena); sale 3,06–3,23 con desen"
+  },
+  {
+   "t0": 1.81,
+   "t1": 3.2,
+   "dice": "«un proyecto nuevo en»",
+   "clase": "**LÍNEA ROJA** que c",
+   "recurso": "**LÍNEA ROJA** que crece de izquierda a derecha sobre la ventana (playhead/«razor» de editor) NUEVO",
+   "donde": "en la ventana (y≈ 350 lienzo)",
+   "entra": "se dibuja linealmente en ≈1,4 s"
+  },
+  {
+   "t0": 2.89,
+   "t1": 3.23,
+   "dice": "«CapCut» (la palabra no sale en el sub)",
+   "clase": "**TEXTO EVENTUAL** «",
+   "recurso": "**TEXTO EVENTUAL** «Capcut» (script cursiva, dorado, glow)",
+   "donde": "y≈1100-1150 lienzo (sobre torso, junto al sub «nuevo en»), ~60-70 px de x-height",
+   "entra": "pop con escala + desenfoque (≈4 cuadros), vive 0,35 s"
+  },
+  {
+   "t0": 3.35,
+   "t1": 4.85,
+   "dice": "«sin antes conocer estas tres páginas»",
+   "clase": "**CHIPS DE ICONOS (3",
+   "recurso": "**CHIPS DE ICONOS (3)** folder · micrófono · bolsa de dinero NUEVO: «tres ítems» como emojis en cajitas redondeadas blancas",
+   "donde": "centrados, y≈1260-1290 lienzo (justo DEBAJO del sub, sobre el torso), 3×~100 px,",
+   "entra": "cada uno entra por **fundido+leve escala** con 0,3 s de diferencia: folder 3,35 («sin antes»), mic 3,60, dinero 3,95-4,2"
+  },
+  {
+   "t0": 4.77,
+   "t1": 5.0,
+   "dice": "«Framer» (=Frame)",
+   "clase": "Salida del hook: **F",
+   "recurso": "Salida del hook: **FUNDIDO A BLANCO** (la persona se «lava» a blanco en ≈0,35 s, 4,70–5,00) → **PLACA BLANCA**",
+   "donde": "todo el cuadro",
+   "entra": "fundido ≈10 cuadros"
+  },
+  {
+   "t0": 5.0,
+   "t1": 5.83,
+   "dice": "«Framer.»",
+   "clase": "**PLACA TÍTULO** «1.",
+   "recurso": "**PLACA TÍTULO** «1. Frame» (negro, sans geométrica, apretada)",
+   "donde": "centro del cuadro (y≈960), alto de letra ≈104 px (5,4 %), 36 % de ancho",
+   "entra": "aparece ya puesta, tipo «sube» sutil (el 4,9 sale en el medio y se acomoda)"
+  },
+  {
+   "t0": 5.83,
+   "t1": 16.03,
+   "dice": "«Deja de utilizar Google Drive para mandar tus videos…»",
+   "clase": "**SPLIT**: captura d",
+   "recurso": "**SPLIT**: captura de Frame.io arriba (42 %) + persona abajo",
+   "donde": "pantalla y≈0–810; sub en la costura y≈782",
+   "entra": "corte seco (5,83); screen quieta; ¡no hay zoom en la captura!"
+  },
+  {
+   "t0": 8.67,
+   "t1": 16.0,
+   "dice": "(el video grabado de pantalla)",
+   "clase": "dentro de la captura",
+   "recurso": "dentro de la captura corre el video demo de Frame «Editás 200 reels al mes y no pasás de USD 1.000»",
+   "donde": "—",
+   "entra": "—"
+  },
+  {
+   "t0": 16.03,
+   "t1": 16.93,
+   "dice": "«2.» / «Adobe Podcast»",
+   "clase": "fundido a blanco 16,",
+   "recurso": "fundido a blanco 16,0 → PLACA «2. Adobe Podcast»",
+   "donde": "idem, 63 % de ancho (nombre largo), alto ≈80 px",
+   "entra": "idem 5,0"
+  },
+  {
+   "t0": 16.93,
+   "t1": 21.17,
+   "dice": "«sirve para mejorar la voz drásticamente con IA y gratis»",
+   "clase": "SPLIT con captura de",
+   "recurso": "SPLIT con captura de Adobe Podcast (página blanca; 19,0 cambia a la pantalla con sliders «Original/Mejorada»)",
+   "donde": "idem",
+   "entra": "corte seco; en 19,0 la captura cambia (cambio de pantalla = «prueba»)"
+  },
+  {
+   "t0": 21.17,
+   "t1": 23.2,
+   "dice": "«Y por último, aunque no sea una página como tal»",
+   "clase": "talking head FULL má",
+   "recurso": "talking head FULL más cerrado (zoom 1,11 desde 21,17 +5 %/s: PUNCH/ESCALÓN y luego PROGRESIVO)",
+   "donde": "pelo y≈302, ojos 677",
+   "entra": "corte con salto de escala"
+  },
+  {
+   "t0": 23.2,
+   "t1": 24.57,
+   "dice": "«3.»",
+   "clase": "fundido a blanco 23,",
+   "recurso": "fundido a blanco 23,2 → PLACA «3. Binance» (1,37 s, la más larga)",
+   "donde": "centro",
+   "entra": "idem"
+  },
+  {
+   "t0": 24.57,
+   "t1": 30.73,
+   "dice": "«te voy a recomendar Binance. Si necesitás recibir pagos como editor…»",
+   "clase": "SPLIT con captura de",
+   "recurso": "SPLIT con captura de Binance (home oscuro, 24,6; página de «Binance Earn» desde 26,7 con scroll) — 2 capturas distintas",
+   "donde": "idem",
+   "entra": "corte seco; la captura hace SCROLL/zoom a las 30,0 (se recorta)"
+  },
+  {
+   "t0": 30.73,
+   "t1": 34.0,
+   "dice": "«Si querés que te mande las tres por privado, comentá \"PÁGINAS\"»",
+   "clase": "Talking head FULL zo",
+   "recurso": "Talking head FULL zoom 1,04 + **CHIPS DE ICONOS (3)** reaparecen (31,60–32,2) + **TEXTO EVENTUAL «\"PÁGINAS\"»**",
+   "donde": "chips y≈1260-1290, sub «comentá páginas» y≈1177 lienzo (≈63 px de x), eventual y",
+   "entra": "chips: aparecen otra vez en cadena (folder 31,6, mic, dinero 31,73…). «PÁGINAS»: entra de abajo (blur+sube 0,3 s) a las "
+  }
+ ],
+ "v12": [
+  {
+   "t0": 0.0,
+   "t1": 0.64,
+   "dice": "«órbita»",
+   "clase": "**ÓRBITA**: 3-5 tarj",
+   "recurso": "**ÓRBITA**: 3-5 tarjetas-teléfono (reels de ella: playa, laptop, selfie) que ENTRAN en arco, giran alrededor del cuello/pecho; rótulo «ÓRBITA» sans MAYÚS ≈135 px (7 %) arriba (y 316); sub «órbita» abajo",
+   "donde": "tarjetas sobre el pecho/hombros (y≈ 1000-1500), delante de la persona (NO detrás",
+   "entra": "tarjetas aparecen una a una cada 0,13 s en capas que se reacomodan (3 → 4 → 5), sin recorte a la persona"
+  },
+  {
+   "t0": 0.64,
+   "t1": 1.27,
+   "dice": "«pared»",
+   "clase": "**PARED**: fondo = g",
+   "recurso": "**PARED**: fondo = grilla de capturas de su perfil IG (9-12 miniaturas, «Claude edita tus videos», «puede editar tus videos», una curva de vistas), la persona recortada ENFRENTE",
+   "donde": "rótulo «PARED» y≈171 (arriba, parte superior del collage)",
+   "entra": "corte seco + el collage queda 0,64 s; se oye un whoosh implícito, mantenido hasta 1,27"
+  },
+  {
+   "t0": 1.27,
+   "t1": 2.17,
+   "dice": "«interfaz»",
+   "clase": "**INTERFAZ**: ventan",
+   "recurso": "**INTERFAZ**: ventana de la app Claude (chat «Escribe aquí…», «videocrudo», botón enviar) sobre fondo oscuro; persona recortada delante, abajo",
+   "donde": "ventana ARRIBA y≈ 60-640; persona abajo (ojos 915)",
+   "entra": "corte seco a fondo oscuro; la ventana en marco redondeado blanco"
+  },
+  {
+   "t0": 2.17,
+   "t1": 3.53,
+   "dice": "«marco recortado»",
+   "clase": "**MARCO RECORTADO**:",
+   "recurso": "**MARCO RECORTADO**: la persona dentro de un recuadro redondeado (marco con borde crema) sobre fondo oscuro desenfocado; a 3,5 s su cabeza SALE por arriba del marco (efecto «pop-out»: el pelo rompe el borde)",
+   "donde": "rótulo 2 renglones y≈311/450 (≈ 75 % ancho)",
+   "entra": "el marco crece a pantalla llena en ≈0,3 s (3,40 → 3,62)"
+  },
+  {
+   "t0": 3.62,
+   "t1": 4.23,
+   "dice": "«zoom»",
+   "clase": "**ZOOM**: rótulo «ZO",
+   "recurso": "**ZOOM**: rótulo «ZOOM» y≈116 + la cara llena el cuadro (encuadre cerrado, ojos 924); a 3,62 salto de plano, luego micro-zoom",
+   "donde": "sin objeto",
+   "entra": "salto de escala seco (≈ ×1,25) de plano medio a cerrado en 1 cuadro, luego quieto [visto 3,51 → 3,62]"
+  },
+  {
+   "t0": 4.23,
+   "t1": 5.8,
+   "dice": "«checklist»",
+   "clase": "**CHECKLIST**: placa",
+   "recurso": "**CHECKLIST**: placa «Cortes · Subtítulos · Zooms · Gráficos · Sonidos» con tilde naranja, caja crema ARRIBA",
+   "donde": "ARRIBA del pelo (y≈ 150-550, ≈ 58 % ancho); persona abajo, zoom out progresivo 0",
+   "entra": "placa entra de golpe; persona más chica (UNZOOM) para hacer lugar"
+  },
+  {
+   "t0": 5.0,
+   "t1": 5.8,
+   "dice": "«gráficos»",
+   "clase": "**GRÁFICOS**: placa ",
+   "recurso": "**GRÁFICOS**: placa «Vistas 26K → 100K → 102K» con línea naranja creciente (contador animado)",
+   "donde": "ARRIBA del pelo, 55 % ancho, y≈ 230-330",
+   "entra": "cifra sube de 26K a 102K en 0,5 s"
+  },
+  {
+   "t0": 5.8,
+   "t1": 6.73,
+   "dice": "«animaciones»",
+   "clase": "**ANIMACIONES**: fon",
+   "recurso": "**ANIMACIONES**: fondo oscuro, recuadro con «efectos de sonido» (icono onda) que se «tilda» (✓ a 6,65)",
+   "donde": "recuadro ARRIBA (y≈ 130-680), persona chica abajo (ojos 1063)",
+   "entra": "fondo se oscurece, persona se achica"
+  },
+  {
+   "t0": 6.73,
+   "t1": 7.77,
+   "dice": "«pantalla verde»",
+   "clase": "**PANTALLA VERDE**: ",
+   "recurso": "**PANTALLA VERDE**: la persona recortada sobre un documento/chat (texto de Claude «No reintento…», «Alternativas», lista 1-2-3) usado como FONDO; rótulo «PANTALLA VERDE» 162 px (8,5 %) 88 % ancho",
+   "donde": "persona grande (ojos 660, ancho 99 %) pisando el texto",
+   "entra": "corte seco"
+  },
+  {
+   "t0": 7.77,
+   "t1": 8.93,
+   "dice": "«cover de revista»",
+   "clase": "**COVER DE REVISTA**",
+   "recurso": "**COVER DE REVISTA**: fondo crema/marrón con «EDICIÓN ESPECIAL · OCT 2026 · N.° 01 · EDITADO POR CLAUDE», título «MELI MOYANO» (sans condensada 100 px) + «Editado por Claude» en serif cursiva dorada, código de barras aba",
+   "donde": "rótulo a y≈ 387-550, la persona delante (ojos 820)",
+   "entra": "corte seco"
+  },
+  {
+   "t0": 8.93,
+   "t1": 10.23,
+   "dice": "«pantalla dividida»",
+   "clase": "**PANTALLA DIVIDIDA ",
+   "recurso": "**PANTALLA DIVIDIDA (SPLIT)**: ARRIBA 1/3 fondo oscuro con una LÍNEA DE TIEMPO (5 clips dorados con marcadores rojos y cabezal que se mueve), ABAJO 2/3 la persona real; rótulo «PANTALLA DIVIDIDA» 70 px",
+   "donde": "corte horizontal en y≈ 640; la persona en el 2/3 inferior (ojos 991); los clips ",
+   "entra": "la línea de tiempo anima el corte (marcador rojo se desplaza) 1,3 s"
+  },
+  {
+   "t0": 10.23,
+   "t1": 11.73,
+   "dice": "«seguimiento de rostro»",
+   "clase": "**SEGUIMIENTO DE ROS",
+   "recurso": "**SEGUIMIENTO DE ROSTRO**: 4 esquinas blancas (corchetes de enfoque) que siguen la cara, rótulo 2 renglones (98 px)",
+   "donde": "rótulo ARRIBA y≈200/332; corchetes alrededor de la cara; la cara se mueve y los ",
+   "entra": "tracking con ligero retardo (≈ 3 cuadros)"
+  },
+  {
+   "t0": 11.73,
+   "t1": 13.0,
+   "dice": "«títulos detrás de la silueta»",
+   "clase": "**TÍTULOS DETRÁS DE ",
+   "recurso": "**TÍTULOS DETRÁS DE LA SILUETA**: «TÍTULOS / DETRÁS DE / LA SILUETA» en 3 renglones MAYÚS sans bold gris-blanco (alto 144-256, ≈ 14 % c/u), la persona recortada delante tapando el centro de las palabras («TÍT_OS», «DET_ ",
+   "donde": "y≈ 640-1035",
+   "entra": "entra a 11,85 en fade desde gris a blanco ≈ 0,2 s; la persona está más baja (ojos 689)"
+  },
+  {
+   "t0": 13.0,
+   "t1": 16.67,
+   "dice": "«Todos estos efectos son los que puedes crear con Claude»",
+   "clase": "**PANEL-COLLAGE resu",
+   "recurso": "**PANEL-COLLAGE resumen**: 8-9 tarjetas redondeadas (ÓRBITA, PARED, INTERFAZ, MARCO RECORTADO, ZOOM, ANIMACIONES, CHECKLIST…) con miniatura de cada efecto, las ordena en grilla arriba/izq. y ella queda al frente",
+   "donde": "ARRIBA, 80 % ancho, y≈ 300-1230; persona recortada delante, tapa parte de las ta",
+   "entra": "las tarjetas entran una por una (0,17 s c/u) desde la izquierda, con puntos de fondo (partículas)"
+  },
+  {
+   "t0": 17.0,
+   "t1": 18.6,
+   "dice": "«si los querés, comenta editar»",
+   "clase": "CTA",
+   "recurso": "CTA: rótulo «Comenta EDITAR» 45 px y≈412 + sub «editar» serif DORADA cursiva (y 1352)",
+   "donde": "plano limpio, sin fondo creado: pared real",
+   "entra": "texto chico entra suave (fundido)"
+  }
+ ],
+ "v13": [
+  {
+   "t0": 0.0,
+   "t1": 2.67,
+   "dice": "«¿Cuántas veces por semana tienes que publicar para crecer en Instagram?»",
+   "clase": "CARTEL-TITULAR de 3 ",
+   "recurso": "CARTEL-TITULAR de 3 renglones: «¿Cuánto hay que publicar» (serif script cursiva, blanco, ≈62 px de caja, y=166) / «PARA CRECER» (sans condensada ultra bold MAYÚS coral, alto 170, y=278, ancho 85 %) / «EN INSTAGRAM?» (san",
+   "donde": "los 3 renglones ARRIBA y sobre el borde del pelo (pelo y=307 en el cuadro 0 → el",
+   "entra": "ya presente desde el cuadro 0 (sin entrada), sale con crossfade en 2,9-3,1"
+  },
+  {
+   "t0": 3.0,
+   "t1": 4.0,
+   "dice": "«Si quieres crecer»",
+   "clase": "SUBTÍTULO-EVENTUAL 2",
+   "recurso": "SUBTÍTULO-EVENTUAL 2 renglones: «SI QUIERES» blanco bold condensada con halo/glow, «CRECER» coral MÁS GRANDE (alto 224) con halo coral difuso [medido + visto]",
+   "donde": "y 1213-1385, debajo de los hombros (pecho-torso); cabeza pelo y≈307-...",
+   "entra": "tira: entra con fundido ≈5 cuadros (3,01 apenas visible, 3,12 «SI QUIERES», 3,23 «CRECER» tenue → 3,34 pleno); en 3,66 s"
+  },
+  {
+   "t0": 4.0,
+   "t1": 4.33,
+   "dice": "«tienes que publicar»",
+   "clase": "sub 1 renglón «TIENE",
+   "recurso": "sub 1 renglón «TIENES QUE PUBLICAR» blanco, alto 98, y=1231, 80 %",
+   "donde": "torso",
+   "entra": "letra a letra de izquierda a derecha (3,77 «TIENES QUE», 3,88 completa: ≈ 3-4 cuadros)"
+  },
+  {
+   "t0": 4.33,
+   "t1": 5.67,
+   "dice": "«de dos a tres reels por semana»",
+   "clase": "«2 - 3 REELS» blanco",
+   "recurso": "«2 - 3 REELS» blanco (y=1196, 46 %) + «X SEMANA» coral grande (y=1354, 66 %) con resplandor [medido + visto]",
+   "donde": "torso; la cabeza está arriba (ojos 612)",
+   "entra": "«2-3 REELS» fundido ≈4 cuadros (4,30 → 4,52); «X SEMANA» entra en 5,06 (3-4 cuadros)"
+  },
+  {
+   "t0": 5.43,
+   "t1": 5.67,
+   "dice": "transición",
+   "clase": "LUZ naranja (light l",
+   "recurso": "LUZ naranja (light leak) en el corte a b-roll de iPad (5,50) [visto]",
+   "donde": "pantalla completa",
+   "entra": "1-2 cuadros"
+  },
+  {
+   "t0": 5.43,
+   "t1": 7.8,
+   "dice": "«por ejemplo, lunes, miércoles y viernes»",
+   "clase": "B-ROLL FULL",
+   "recurso": "B-ROLL FULL: iPad con calendario «L M X J V S D» escrito a mano, mano con pluma y tatuaje en primer plano (no hay texto superpuesto salvo el calendario, lo que «se lee» es lo escrito) [visto]",
+   "donde": "full, sin cara",
+   "entra": "corte seco tras la luz"
+  },
+  {
+   "t0": 7.67,
+   "t1": 10.67,
+   "dice": "«deja mínimo 24 horas entre vídeo y vídeo»",
+   "clase": "CARTEL 3 renglones s",
+   "recurso": "CARTEL 3 renglones sobre el iPad: «DEJA MÍNIMO» blanco (alto 99, y=1251) / «24HRS» coral GIGANTE (228, y=1414, 54 %) / «ENTRE VÍDEOS» blanco (93, y=1572, 47 %) [medido + visto]",
+   "donde": "zona inferior, full-screen b-roll",
+   "entra": "entra en 7,67 al cortar al b-roll (aparece de golpe)"
+  },
+  {
+   "t0": 10.73,
+   "t1": 13.47,
+   "dice": "«para que cada publicación tenga tiempo de ganar alcance orgánico»",
+   "clase": "FONDO DESENFOCADO + ",
+   "recurso": "FONDO DESENFOCADO + VENTANA flotante (reel 9:16 de IG con etiqueta «MALO · BUENO · VIRAL» y «1,2 M») [visto] sobre a-roll fuera de foco y subtítulos eventuales de 2 renglones («PARA QUE CADA / PUBLICACIÓN» → «TENGA TIEMP",
+   "donde": "ventana al centro y 140-760 (sobre la cabeza difusa), sub en y 1166-1330",
+   "entra": "la ventana entra con ESCALA creciente desde y=1100 → 740 en ≈6 cuadros (10,81 → 11,35; ≈ «pop deslizante»); fondo pasa a"
+  },
+  {
+   "t0": 13.47,
+   "t1": 16.07,
+   "dice": "«además, añade un carrusel en uno de los días libres»",
+   "clase": "B-ROLL FULL del iPad",
+   "recurso": "B-ROLL FULL del iPad (dibujo con paleta de colores, cursor) + zoom +13,8 %/s",
+   "donde": "full",
+   "entra": "corte, zoom progresivo"
+  },
+  {
+   "t0": 16.07,
+   "t1": 18.53,
+   "dice": "«Carrusel son estos posts que tienen muchas fotos seguidas»",
+   "clase": "VENTANA flotante cap",
+   "recurso": "VENTANA flotante captura IG (post de «tumadreanna»; «TRANQUILA…» con 2/6) y luego 3/6 («COMO TRISTÁN, QUE LLEVABA 3 AÑOS SIN PASAR DE 5 MIL VISITAS») y 4/6 («COMO SIMONA…») a la izquierda de la persona [visto]",
+   "donde": "ventana x 40-480, y 140-700 (arriba-izq), persona a la derecha (cara x≈794-847)",
+   "entra": "cambia de slide en cada 0,67 s (como pasar el carrusel)"
+  },
+  {
+   "t0": 18.53,
+   "t1": 21.03,
+   "dice": "«sube por lo menos cuatro historias a la semana»",
+   "clase": "B-ROLL iPad (anotaci",
+   "recurso": "B-ROLL iPad (anotaciones «H» azules) + CARTEL 3 renglones: «AL MENOS» blanco (104, y=1238) / «4 HISTORIAS» coral (159, y=1382, 76 %) / «X SEMANA» blanco (105, y=1522) [medido]",
+   "donde": "zona baja",
+   "entra": "cartel entra al cortar al b-roll"
+  },
+  {
+   "t0": 21.03,
+   "t1": 23.0,
+   "dice": "«sí o sí tienes que dejar un día sin historias»",
+   "clase": "CARTEL",
+   "recurso": "CARTEL: «1 DÍA» coral GIGANTE (alto 220, y=1381) + «SIN HISTORIAS» blanco (110, y=1538) sobre a-roll con ipad a la vista",
+   "donde": "torso-pecho; cabeza (pelo y≈2, persona cercana, mirando abajo)",
+   "entra": "cartel entra en el corte"
+  },
+  {
+   "t0": 23.33,
+   "t1": 24.08,
+   "dice": "«para darle descanso al formato»",
+   "clase": "EVENTUAL 2 renglones",
+   "recurso": "EVENTUAL 2 renglones: «DESCANSO» blanco (114, y=1198) + «AL FORMATO» coral (172, y=1343, 75 %) con resplandor [medido + visto]",
+   "donde": "sobre pecho, entre hombros y mesa",
+   "entra": "fundido ≈4 cuadros"
+  },
+  {
+   "t0": 24.1,
+   "t1": 24.67,
+   "dice": "transición",
+   "clase": "**WHIP / blur direcc",
+   "recurso": "**WHIP / blur direccional** (desenfoque horizontal ≈ 4 cuadros: 24,13 totalmente movido → 24,45 enfoca) + cambio a plano diferente de la persona (otro encuadre, más a la derecha) [visto]",
+   "donde": "pantalla completa",
+   "entra": "blur 3-4 cuadros"
+  },
+  {
+   "t0": 24.67,
+   "t1": 27.8,
+   "dice": "«y esta sería la frecuencia exacta con la que yo he ganado más de 200.000 seguidores»",
+   "clase": "PLACA DE LISTA «Plan",
+   "recurso": "PLACA DE LISTA «Planificación SEMANAL»: título «Planificación» script cursiva blanco + «SEMANAL» coral GIGANTE (alto 230, 76 %) + 3 bloques «} 2/3 REELS (martes y jueves · lunes, miércoles y viernes)» «} 1 CARRUSEL (con ",
+   "donde": "todo el cuadro, y 346-1560; persona detrás (cara x≈704, pelo 626) en gris",
+   "entra": "tira 24,45-25,00: los bloques SUBEN desde abajo con blur de movimiento y se acomodan (≈ 10 cuadros, curva que frena al f"
+  },
+  {
+   "t0": 28.67,
+   "t1": 30.0,
+   "dice": "«clientes como Tristán, más de 300.000»",
+   "clase": "CARD PERFIL de Insta",
+   "recurso": "CARD PERFIL de Instagram (modo oscuro; «tristanelsubastero · 282 posts · 295 K followers…») [visto]",
+   "donde": "arriba y 80-140 (sobre la cabeza; cabeza pelo y=168 en el plano siguiente)",
+   "entra": "entra por fundido/pop ≈ 3 cuadros"
+  },
+  {
+   "t0": 30.67,
+   "t1": 32.0,
+   "dice": "«calendario más específico»",
+   "clase": "CALENDARIO PIXELADO",
+   "recurso": "CALENDARIO PIXELADO (rejilla de puntos de colores borrosos, «difuminada» para que parezca premium) + cartel «CALENDARIO / DETALLADO» blanco+coral [medido + visto]",
+   "donde": "y 1060-1250 (pecho), calendario debajo",
+   "entra": "la rejilla aparece por fundido"
+  },
+  {
+   "t0": 32.67,
+   "t1": 33.67,
+   "dice": "«comenta yo y te lo mando»",
+   "clase": "CARD COMENTARIO UI",
+   "recurso": "CARD COMENTARIO UI: caja coral «COMENTA:» + campo blanco con «YO» (escritura simulada: «Y» → «YO» en 2 cuadros) con borde blanco/resplandor [visto]",
+   "donde": "y 1340-1426, centrada, justo bajo el pecho",
+   "entra": "tira 32,50-32,72: entra desde abajo con blur y se asienta en ≈ 3 cuadros; la «Y» se escribe, luego la «O»"
+  }
+ ],
+ "v14": [
+  {
+   "t0": 0.0,
+   "t1": 80.33,
+   "dice": "(nada: es el comentario)",
+   "clase": "CARTEL estático «“Te",
+   "recurso": "CARTEL estático «“Tener branding visual no sirve, solo tenes que hacer buena musica y ya”» en 2 renglones, blanco, sin caja, sin sombra dura",
+   "donde": "barra negra superior, y≈314 y 374 (caja OCR 66/57 px), ancho 72 %, centrado x≈54",
+   "entra": "presente desde el cuadro 0, sale en 80,33 (corte)"
+  },
+  {
+   "t0": 0.0,
+   "t1": 22.08,
+   "dice": "«Este era Milo J antes de…»",
+   "clase": "FOTO full-ventana (8",
+   "recurso": "FOTO full-ventana (8 fotos/clips)",
+   "donde": "ventana 1080x1100",
+   "entra": "corte seco entre fotos (cortes seguros 5,44/8,64/10,56/16,12/19,92/22,08 y dudosos 3,28 y 13,96)"
+  },
+  {
+   "t0": 22.08,
+   "t1": 22.08,
+   "dice": "«Mucha gente cree…»",
+   "clase": "cambio a TALKING HEA",
+   "recurso": "cambio a TALKING HEAD en la misma ventana",
+   "donde": "idem",
+   "entra": "corte seco"
+  },
+  {
+   "t0": 80.33,
+   "t1": 82.67,
+   "dice": "«en el link de nuestro perfil»",
+   "clase": "CAPTURA de perfil In",
+   "recurso": "CAPTURA de perfil Instagram f14.studio (1062 publicaciones, 90,7 mil seguidores, botones «Editar perfil»/«Ver archivo»)",
+   "donde": "sobre la ventana, x≈200–900, y≈270–460 (el mismo lugar donde estaba el cartel)",
+   "entra": "reemplaza al cartel: cuadros 80,33 (borroso/pequeño) → 80,39 → 80,45 (nítida, asienta): ≈3 cuadros a 25 fps, tipo blur-i"
+  }
+ ],
+ "v15": [
+  {
+   "t0": 0.0,
+   "t1": 8.33,
+   "dice": "todo el comparativo",
+   "clase": "CARTEL fijo «MY VIDE",
+   "recurso": "CARTEL fijo «MY VIDEO vs MY SCRIPT» (lima #C6FF00 aprox, sans extra negra extendida MAYÚS, borde oscuro, «vs» más chico y apagado) [visto]",
+   "donde": "ARRIBA, y≈275, ancho total ≈ 80 % (de x≈110 a 970), centro del cartel sobre el h",
+   "entra": "fijo; sale a ≈8,3"
+  },
+  {
+   "t0": 0.0,
+   "t1": 2.1,
+   "dice": "4 veces «This is my video and this is my script»",
+   "clase": "VENTANA doble: IZQ. ",
+   "recurso": "VENTANA doble: IZQ. portada del reel con contador de views (5,6M «LOVE STORY» / 3,9M «3 THINGS TO DO WHEN YOU TURN 18» / 1,1M «MARRIED» / 2,3M «RICH COUPLE VS POOR COUPLE») · DER. papel con el guion [visto]",
+   "donde": "ARRIBA, y 140–440 (≈ 11 % × 15 % del cuadro cada una), x≈60–270 y 650–830; ambas",
+   "entra": "la izquierda entra con el plano (corte seco a 0, 2,10, 4,17, 6,17); el papel entra ≈1,0 s después (a 1,0 fundido + escal"
+  },
+  {
+   "t0": 1.33,
+   "t1": 2.0,
+   "dice": "«my script»",
+   "clase": "TEXTO EVENTUAL «MY S",
+   "recurso": "TEXTO EVENTUAL «MY SCRIPT» lima grande (alto OCR ≈ 120 px ≈ 6,3 % del cuadro; 72 % del ancho) [medido+visto]",
+   "donde": "y≈1246, sobre el torso/cintura, centro x≈540; tapa el sub chico «this is» que qu",
+   "entra": "entra seco a 1,38 s [visto: 1,25 sin; 1,38 completo] → ataque de la voz de «script» (1,33–2,0 Whisper): ± 1 cuadro; dura"
+  },
+  {
+   "t0": 0.33,
+   "t1": 1.0,
+   "dice": "(sin voz propia en Whisper) «my video»",
+   "clase": "TEXTO EVENTUAL «MY V",
+   "recurso": "TEXTO EVENTUAL «MY VIDEO» mismo estilo [medido; no mirado en cuadro]",
+   "donde": "y≈1245",
+   "entra": "corto (0,33–0,67 s)"
+  },
+  {
+   "t0": 8.18,
+   "t1": 11.74,
+   "dice": "«if you wanna see how I scripted these viral videos»",
+   "clase": "SUBTÍTULO normal: 2–",
+   "recurso": "SUBTÍTULO normal: 2–3 palabras por bloque (if you want / to see how / I scripted these / viral videos)",
+   "donde": "y≈1247, debajo del mentón (mentón 1008; ≈240 px debajo), alto OCR ≈ 50–60 px (≈ ",
+   "entra": "corte seco, ≈0,35 s por bloque"
+  },
+  {
+   "t0": 8.33,
+   "t1": 11.89,
+   "dice": "CTA",
+   "clase": "VENTANA grande: el p",
+   "recurso": "VENTANA grande: el papel del guion a pantalla grande, scrolleando, ≈ 30 % del ancho × 20 % alto, centrada arriba",
+   "donde": "ARRIBA, y 130–650, justo arriba de la cabeza; a 10,0–10,2 el borde inferior del ",
+   "entra": "se agranda y sube desde la ventana derecha (≈ 8,3 s)"
+  },
+  {
+   "t0": 9.71,
+   "t1": 11.67,
+   "dice": "«just comment… SCRIPT»",
+   "clase": "CARD DE COMENTARIO s",
+   "recurso": "CARD DE COMENTARIO simulado (barra blanca con borde amarillo-lima, avatar + «personalbrandlaunch» + letra escribiéndose «S → SC → SCR → SCRI → SCRIP → SCRIPT» + botón rojo de enviar) [visto]",
+   "donde": "y≈1250–1280, x≈90–1010 (≈ 85 % del ancho), debajo del mentón y pegada al sub",
+   "entra": "pop a 9,71 (cuadro blanco), completa a 9,93; la letra tipea a 1 carácter/≈0,11 s (10,0–10,8) en sync con la voz «comment"
+  },
+  {
+   "t0": 9.67,
+   "t1": 11.67,
+   "dice": "«just comment» · «and I will go ahead and send the scripts over»",
+   "clase": "SUB 2 renglones: «ju",
+   "recurso": "SUB 2 renglones: «just comment» ENCIMA de la card (y≈1161) y «and I will go ahead / send the scripts over» DEBAJO (y≈1365)",
+   "donde": "la card al medio; el sub se abre alrededor de ella",
+   "entra": "corte seco"
+  }
+ ],
+ "v16": [
+  {
+   "t0": 0.0,
+   "t1": 2.67,
+   "dice": "«Usá estos 3 videos para mejorar las ediciones de tus páginas»",
+   "clase": "**CARTEL** «3 PAGINA",
+   "recurso": "**CARTEL** «3 PAGINAS / PARA TUS VIDEOS» (2 renglones: naranja degradado MAYÚS + azul con glow), sin caja",
+   "donde": "x centrado, y≈351 y 444, ancho 74 %, alto de renglón 101 y 63 px (OCR) [medido];",
+   "entra": "ya puesto en el cuadro 0 (arranque seco, sin animación); se va con el corte 2,67"
+  },
+  {
+   "t0": 0.15,
+   "t1": 0.15,
+   "dice": "«Usá estos 3 videos…»",
+   "clase": "sub 2 renglones (ver",
+   "recurso": "sub 2 renglones (ver) arrancando a 0,15",
+   "donde": "torso y≈1215/1290",
+   "entra": "blur-in ≈4-5 cuadros"
+  },
+  {
+   "t0": 2.67,
+   "t1": 2.67,
+   "dice": "corte",
+   "clase": "ENCUADRE",
+   "recurso": "ENCUADRE: salto a plano más abierto (zoom 1,16→0,75 desde el hook; se «aleja»)",
+   "donde": "—",
+   "entra": "corte seco"
+  },
+  {
+   "t0": 3.31,
+   "t1": 4.29,
+   "dice": "«la primera es CleanPNG»",
+   "clase": "**TEXTO EVENTUAL** «",
+   "recurso": "**TEXTO EVENTUAL** «CleanPNG» (amarillo) + **LOGO PASTILLA** CleanPNG (rectángulo redondeado blanco con texto negro/verde)",
+   "donde": "eventual y≈1290 lienzo (2.º renglón del sub), pastilla centrada y≈1450-1500, ~33",
+   "entra": "eventual: blur-in 3,31→3,42 (≈3 cuadros) y sube a su sitio; pastilla: aparece 3,42 con fundido y leve escala; sale 4,07–"
+  },
+  {
+   "t0": 7.2,
+   "t1": 7.3,
+   "dice": "«Pixabay»",
+   "clase": "corte + 1 plano sin ",
+   "recurso": "corte + 1 plano sin persona de 0,10 s (flash entre planos)",
+   "donde": "—",
+   "entra": "corte seco"
+  },
+  {
+   "t0": 7.88,
+   "t1": 8.7,
+   "dice": "«la segunda es Pixabay»",
+   "clase": "**EVENTUAL** «PixaBa",
+   "recurso": "**EVENTUAL** «PixaBay» amarillo + **LOGO** «px» círculo verde (≈ 170 px)",
+   "donde": "eventual y≈1290; logo y≈1430-1500, centrado, sobre manos",
+   "entra": "eventual blur-in 7,88→8,05; logo aparece 8,05 con pop/escala, se sostiene hasta 8,45 y sale 8,54–8,70 con fundido (~0,6 "
+  },
+  {
+   "t0": 14.14,
+   "t1": 14.3,
+   "dice": "«sin derechos de autor»",
+   "clase": "**TRANSICIÓN DE LUZ*",
+   "recurso": "**TRANSICIÓN DE LUZ** (flash naranja cálido ≈0,16 s) + **ZOOM SECO** a 14,17 (corte «seguro»)",
+   "donde": "todo el cuadro",
+   "entra": "luz sube en 4 cuadros y baja en 4"
+  },
+  {
+   "t0": 15.16,
+   "t1": 15.9,
+   "dice": "«y tercero tenés Flaticon»",
+   "clase": "**EVENTUAL** «Flatic",
+   "recurso": "**EVENTUAL** «Flaticon» + **LOGO** Flaticon (azul/verde «F», cuadrado redondeado azul oscuro ≈ 110 px)",
+   "donde": "y≈1290 / logo y≈1430",
+   "entra": "eventual blur-in 15,16→15,25; logo aparece 15,25 (fundido ≈ 6 cuadros), sale ≈15,90–16,0"
+  },
+  {
+   "t0": 19.58,
+   "t1": 19.99,
+   "dice": "«listos para descargar. Así que…»",
+   "clase": "**LUZ + UNZOOM** a p",
+   "recurso": "**LUZ + UNZOOM** a plano abierto (la persona se achica, sentada, se ve el sofá): zoom seco hacia atrás en 19,75",
+   "donde": "persona más chica: pelo y≈540→más abajo; sub sigue la persona (≈y 1290)",
+   "entra": "flash naranja 19,58–19,75 (≈5 cuadros) y fundido a neutro 19,99"
+  },
+  {
+   "t0": 21.67,
+   "t1": 22.3,
+   "dice": "«y escribinos al WhatsApp que está…»",
+   "clase": "**EVENTUAL** «al Wha",
+   "recurso": "**EVENTUAL** «al WhatsApp» amarillo + **LOGO** WhatsApp (ícono verde ≈ 130 px)",
+   "donde": "eventual y≈1291, logo y≈1480-1530 (bajo el sub, sobre el abdomen/manos)",
+   "entra": "blur-in 21,67; logo pop 21,67→21,74 y sale 22,16–22,30 fundido"
+  },
+  {
+   "t0": 20.33,
+   "t1": 25.0,
+   "dice": "CTA",
+   "clase": "cierre sin recurso e",
+   "recurso": "cierre sin recurso extra: plano medio, zoom lento",
+   "donde": "—",
+   "entra": "—"
+  }
+ ],
+ "v17": [
+  {
+   "t0": 0.0,
+   "t1": 3.56,
+   "dice": "«¿Crees que…empanas?»",
+   "clase": "prop + dedo",
+   "recurso": "prop + dedo",
+   "donde": "prop abajo a la izq.",
+   "entra": "ya en c0"
+  },
+  {
+   "t0": 2.96,
+   "t1": 2.96,
+   "dice": "«Y ahí cambia»",
+   "clase": "JUMP CUT UNZOOM ×0,7",
+   "recurso": "JUMP CUT UNZOOM ×0,71",
+   "donde": "cuadro entero",
+   "entra": "seco, se mantiene"
+  },
+  {
+   "t0": 3.56,
+   "t1": 5.92,
+   "dice": "«completamente el impacto de esa comida»",
+   "clase": "b-roll FULL ×2 (cort",
+   "recurso": "b-roll FULL ×2 (corte en 4,40): plato de carne empanada con puré; el tenedor levanta un trozo",
+   "donde": "full",
+   "entra": "entra CORTE −1 c · sale con LUZ c147-c151"
+  },
+  {
+   "t0": 4.6,
+   "t1": 5.92,
+   "dice": "«el impacto de esa comida»",
+   "clase": "TRÍO",
+   "recurso": "TRÍO (3 renglones)",
+   "donde": "sobre el b-roll, en la zona del sub",
+   "entra": "«el impacto» sube ≈ 26 px · sale con fundido de 2 c dentro de la luz"
+  },
+  {
+   "t0": 12.16,
+   "t1": 15.8,
+   "dice": "«Y eso significa más glucosa, más insulina…»",
+   "clase": "b-roll FULL cenital:",
+   "recurso": "b-roll FULL cenital: huevo + pan rallado, manos empanando (1 clip de 3,64 s)",
+   "donde": "full",
+   "entra": "entra CORTE −1 c · sale ¿luz? (no confirmado)"
+  },
+  {
+   "t0": 21.16,
+   "t1": 22.4,
+   "dice": "«pero siguen estancadas»",
+   "clase": "b-roll FULL: panza d",
+   "recurso": "b-roll FULL: panza de mujer (top blanco, jean)",
+   "donde": "full",
+   "entra": "entra CORTE −1 c · sale con LUZ c558-c562"
+  },
+  {
+   "t0": 26.28,
+   "t1": 28.28,
+   "dice": "«los que explican por qué no bajan grasa»",
+   "clase": "b-roll FULL: manos e",
+   "recurso": "b-roll FULL: manos empanando pollo",
+   "donde": "full",
+   "entra": "entra CORTE 0 c · sale con «zoom» de 0,16 s (no confirmado)"
+  },
+  {
+   "t0": 31.48,
+   "t1": 33.08,
+   "dice": "«cuando la disfrazás de carbohidrato»",
+   "clase": "b-roll FULL: milanes",
+   "recurso": "b-roll FULL: milanesa cortada en primer plano",
+   "donde": "full",
+   "entra": "entra CORTE +2 c · sale con LUZ [medido]"
+  },
+  {
+   "t0": 39.44,
+   "t1": 42.2,
+   "dice": "«la palabra proteína y voy a estar mandando…»",
+   "clase": "CTA ENCIENDE «'PROTE",
+   "recurso": "CTA ENCIENDE «'PROTEÍNA'»",
+   "donde": "y 77 %, 64 % del ancho",
+   "entra": "se enciende en 5 c, −2 c · queda fijo hasta el final"
+  }
+ ],
+ "v18": [
+  {
+   "t0": 0.07,
+   "t1": 2.03,
+   "dice": "«Si querés aprender a hacer este tipo de títulos»",
+   "clase": "TÍTULO",
+   "recurso": "TÍTULO: «cómo hacer / títulos / llamativos» + ✍️",
+   "donde": "arriba, base apoyada en el pelo, DETRÁS de la cabeza",
+   "entra": "TIPEO 11 c / sale por CORTE con el punch-in"
+  },
+  {
+   "t0": 2.07,
+   "t1": 2.07,
+   "dice": "«pero no»",
+   "clase": "PUNCH-IN ×1,21",
+   "recurso": "PUNCH-IN ×1,21",
+   "donde": "cuadro",
+   "entra": "seco"
+  },
+  {
+   "t0": 2.83,
+   "t1": 3.17,
+   "dice": "«tenés mucho tiempo»",
+   "clase": "TÍTULO «pero no tené",
+   "recurso": "TÍTULO «pero no tenés mucho / TIEMPO» + ⏰",
+   "donde": "arriba; el pelo tapa el pie de «mpo»",
+   "entra": "CORTE −6 c / CORTE"
+  },
+  {
+   "t0": 3.47,
+   "t1": 4.2,
+   "dice": "«para estar editando»",
+   "clase": "INSERT MEME",
+   "recurso": "INSERT MEME: GIF de un gato tecleando en una laptop, ≈ 580x580 px (54 % del ancho), centrado, TAPA LA CARA",
+   "donde": "x 248-828, y ≈ 548-1128",
+   "entra": "CORTE en c104 (+1 c sobre «estar») / CORTE en c126 con jump cut ×0,80"
+  },
+  {
+   "t0": 5.33,
+   "t1": 5.83,
+   "dice": "«una fórmula sencilla»",
+   "clase": "TÍTULO «una fórmula ",
+   "recurso": "TÍTULO «una fórmula / SENCILLA» (cian)",
+   "donde": "arriba",
+   "entra": "CORTE −1 c + PUNCH-IN ×1,21"
+  },
+  {
+   "t0": 6.6,
+   "t1": 7.27,
+   "dice": "«en todos tus videos»",
+   "clase": "PALABRAS ALREDEDOR",
+   "recurso": "PALABRAS ALREDEDOR: «en» arriba a la izq., «todos» a la der. de la frente, «tus» a la izq. de la cara, «videos» a la der. del cuello",
+   "donde": "zigzag alrededor de la cabeza",
+   "entra": "cada una por CORTE con su palabra (+3 / −1 / +1 / −3 c); se acumulan y salen juntas en c219"
+  },
+  {
+   "t0": 7.3,
+   "t1": 7.3,
+   "dice": "—",
+   "clase": "cambio de presentado",
+   "recurso": "cambio de presentador (chica)",
+   "donde": "—",
+   "entra": "CORTE"
+  },
+  {
+   "t0": 9.17,
+   "t1": 12.93,
+   "dice": "«una palabra grande junto con una frase pequeña»",
+   "clase": "TÍTULO «GRANDE / fra",
+   "recurso": "TÍTULO «GRANDE / frase pequeña» (blanco)",
+   "donde": "arriba, la base 18 px sobre el pelo",
+   "entra": "«grande» CORTE 0 c · «frase pequeña» CORTE +1 c (c308)"
+  },
+  {
+   "t0": 12.27,
+   "t1": 12.27,
+   "dice": "«añadirle stickers»",
+   "clase": "+ sticker hámster co",
+   "recurso": "+ sticker hámster con jugo verde que REEMPLAZA la «a» · «frase pequeña» pasa a PÍLDORA cian",
+   "donde": "sobre el título",
+   "entra": "CORTE en c368, −6 c antes de «stickers»"
+  },
+  {
+   "t0": 14.63,
+   "t1": 15.87,
+   "dice": "«resultados como estos»",
+   "clase": "RÁFAGA de 3 ejemplos",
+   "recurso": "RÁFAGA de 3 ejemplos, 0,40 s cada uno: «outfits / para este verano» (blanco + 👖☀️ + caja AZUL #0076FC) · «errores / que dañan tu pelo» (crema + 🪮 + caja de selección rosa) · «cómo / vend🤑r / más con historias» (verde + p",
+   "donde": "arriba",
+   "entra": "CORTE seco entre ejemplos"
+  },
+  {
+   "t0": 15.9,
+   "t1": 15.9,
+   "dice": "—",
+   "clase": "cambio de presentado",
+   "recurso": "cambio de presentador (chico)",
+   "donde": "—",
+   "entra": "CORTE"
+  },
+  {
+   "t0": 18.07,
+   "t1": 19.43,
+   "dice": "«combinaciones de fuente»",
+   "clase": "TÍTULO «combinacione",
+   "recurso": "TÍTULO «combinaciones de / FUENTES» que CAMBIA DE FUENTE: serif redonda → condensada MAYÚS → cursiva → otra",
+   "donde": "arriba, DETRÁS: la cabeza tapa el medio de la palabra",
+   "entra": "CORTE −6 c; cambia cada ≈ 7 c; PUNCH-IN ×1,23 en c559"
+  },
+  {
+   "t0": 19.47,
+   "t1": 20.4,
+   "dice": "«algo mucho más variado»",
+   "clase": "«mucho más» (script)",
+   "recurso": "«mucho más» (script) / «VARIADO» (condensada)",
+   "donde": "arriba, la cabeza roza el pie",
+   "entra": "CORTE / CORTE + UNZOOM ×0,78 en 20,43"
+  },
+  {
+   "t0": 21.2,
+   "t1": 22.83,
+   "dice": "«como por ejemplo esto, esto o esto»",
+   "clase": "RÁFAGA de 3: «esto p",
+   "recurso": "RÁFAGA de 3: «esto puede / AHORRARTE / dinero» (rosa + 💸 + caja magenta #ED30AE) · «Cómo / INSTRAGRAM / crecer» (crema condensada + script + logo IG sobre el pelo) · «cómo conseguir / CLIENTES / con historias» (verde anc",
+   "donde": "arriba",
+   "entra": "CORTE seco, 0,50-0,57 s cada uno"
+  },
+  {
+   "t0": 22.87,
+   "t1": 22.87,
+   "dice": "—",
+   "clase": "cambio de presentado",
+   "recurso": "cambio de presentador (chica)",
+   "donde": "—",
+   "entra": "CORTE"
+  },
+  {
+   "t0": 25.33,
+   "t1": 26.83,
+   "dice": "«comenta la palabra fuente»",
+   "clase": "TÍTULO TIPEADO «\"fue",
+   "recurso": "TÍTULO TIPEADO «\"fuente\"» (cian, entre comillas) + «y te enviamos» chica abajo",
+   "donde": "arriba",
+   "entra": "TIPEO c760-c767 (+2 c) / CORTE"
+  },
+  {
+   "t0": 27.3,
+   "t1": 28.03,
+   "dice": "«más de 10 combinaciones»",
+   "clase": "«10» cian grande + «",
+   "recurso": "«10» cian grande + «combinaciones» chica abajo",
+   "donde": "arriba",
+   "entra": "CORTE −1 c"
+  },
+  {
+   "t0": 28.07,
+   "t1": 28.7,
+   "dice": "«listas para usar»",
+   "clase": "«LISTAS» blanco + «p",
+   "recurso": "«LISTAS» blanco + «para usar»",
+   "donde": "arriba",
+   "entra": "CORTE +1 c"
+  },
+  {
+   "t0": 28.77,
+   "t1": 30.2,
+   "dice": "«Y seguinos para más consejos»",
+   "clase": "sub más abajo (y 37-",
+   "recurso": "sub más abajo (y 37-39 %); entra el chico, plano abierto ×0,65 progresivo",
+   "donde": "—",
+   "entra": "—"
+  }
+ ],
+ "v19": [
+  {
+   "t0": 0.0,
+   "t1": 1.3,
+   "dice": "«Tres efectos de sonido»",
+   "clase": "TÍTULO del hook + ZO",
+   "recurso": "TÍTULO del hook + ZOOM-OUT",
+   "donde": "pecho, y 52 %",
+   "entra": "ya está en c0 · CORTE c39"
+  },
+  {
+   "t0": 1.33,
+   "t1": 2.97,
+   "dice": "«que no pueden faltar en tus videos»",
+   "clase": "FÓRMULA + TACHADO ROJO",
+   "recurso": "FÓRMULA + TACHADO ROJO",
+   "donde": "pecho",
+   "entra": "fundido 4 c · sale con FLASH"
+  },
+  {
+   "t0": 2.97,
+   "t1": 3.83,
+   "dice": "«Riser»",
+   "clase": "FLASH + RAYAS → PLAC",
+   "recurso": "FLASH + RAYAS → PLACA DISCO «Riser»",
+   "donde": "pantalla completa",
+   "entra": "8 c antes de la palabra · sale con DESENFOQUE CRUZADO"
+  },
+  {
+   "t0": 5.6,
+   "t1": 7.07,
+   "dice": "«justo antes de destacar algo»",
+   "clase": "FÓRMULA «justo / ant",
+   "recurso": "FÓRMULA «justo / antes / algo»",
+   "donde": "pecho",
+   "entra": "ZOOM-BLUR renglón por renglón"
+  },
+  {
+   "t0": 7.0,
+   "t1": 7.0,
+   "dice": "«Pero ojo»",
+   "clase": "zoom seco ×0,79 + «P",
+   "recurso": "zoom seco ×0,79 + «PERO OJO» (no confirmado)",
+   "donde": "pecho",
+   "entra": "CORTE"
+  },
+  {
+   "t0": 7.97,
+   "t1": 8.83,
+   "dice": "«no hay que abusar»",
+   "clase": "FÓRMULA «no hay / qu",
+   "recurso": "FÓRMULA «no hay / que abusar»",
+   "donde": "pecho",
+   "entra": "ZOOM-BLUR"
+  },
+  {
+   "t0": 12.87,
+   "t1": 16.7,
+   "dice": "«combinar un riser largo con uno corto… sumo un whoosh»",
+   "clase": "3 BLOQUES de línea d",
+   "recurso": "3 BLOQUES de línea de tiempo",
+   "donde": "pecho, y 53-69 %",
+   "entra": "por CORTE, uno con cada pieza (−6 · −6 · −1 c)"
+  },
+  {
+   "t0": 16.7,
+   "t1": 18.27,
+   "dice": "(silencio: suena la receta)",
+   "clase": "DEMO 1",
+   "recurso": "DEMO 1: a-roll desenfocado + cabezal",
+   "donde": "todo el cuadro",
+   "entra": "CORTE · sale con FLASH + RAYAS"
+  },
+  {
+   "t0": 18.33,
+   "t1": 20.2,
+   "dice": "«Lo que me lleva al segundo sonido»",
+   "clase": "FÓRMULA «lo que me l",
+   "recurso": "FÓRMULA «lo que me lleva / al segundo / sonido»",
+   "donde": "pecho",
+   "entra": "ZOOM-BLUR"
+  },
+  {
+   "t0": 20.23,
+   "t1": 20.87,
+   "dice": "«Whooshes»",
+   "clase": "PLACA DISCO «Wooshes",
+   "recurso": "PLACA DISCO «Wooshes»",
+   "donde": "pantalla completa",
+   "entra": "DESENFOQUE CRUZADO de ida y de vuelta · −7 c"
+  },
+  {
+   "t0": 21.4,
+   "t1": 23.2,
+   "dice": "«Pero no el típico que ya escuchaste mil veces»",
+   "clase": "FÓRMULA «el típico /",
+   "recurso": "FÓRMULA «el típico / que ya escuchaste / 1000 veces»",
+   "donde": "pecho",
+   "entra": "ZOOM-BLUR"
+  },
+  {
+   "t0": 23.23,
+   "t1": 24.23,
+   "dice": "(suena)",
+   "clase": "DEMO 2 «Woosh»",
+   "recurso": "DEMO 2 «Woosh»",
+   "donde": "—",
+   "entra": "CORTE"
+  },
+  {
+   "t0": 26.67,
+   "t1": 28.2,
+   "dice": "«Estos son los que más uso»",
+   "clase": "jump cut + FÓRMULA «",
+   "recurso": "jump cut + FÓRMULA «estos / son los que / más uso»",
+   "donde": "pecho",
+   "entra": "«estos» por CORTE, −6 c"
+  },
+  {
+   "t0": 28.23,
+   "t1": 30.9,
+   "dice": "(suenan)",
+   "clase": "DEMO 3",
+   "recurso": "DEMO 3: 3 whooshes",
+   "donde": "y 51 %",
+   "entra": "CORTE"
+  },
+  {
+   "t0": 30.9,
+   "t1": 32.27,
+   "dice": "«Por último, clics»",
+   "clase": "FLASH + RAYAS → PLAC",
+   "recurso": "FLASH + RAYAS → PLACA DISCO «Clicks»",
+   "donde": "pantalla completa",
+   "entra": "entra con «Por último», 32 c antes de «clics»"
+  },
+  {
+   "t0": 32.4,
+   "t1": 34.0,
+   "dice": "«Por favor, no uses más este»",
+   "clase": "FÓRMULA «por favor /",
+   "recurso": "FÓRMULA «por favor / no uses más / este»",
+   "donde": "pecho",
+   "entra": "ZOOM-BLUR"
+  },
+  {
+   "t0": 34.03,
+   "t1": 35.03,
+   "dice": "(suena)",
+   "clase": "DEMO 4 «Click_Mouse_",
+   "recurso": "DEMO 4 «Click_Mouse_Click»",
+   "donde": "—",
+   "entra": "CORTE"
+  },
+  {
+   "t0": 35.87,
+   "t1": 36.53,
+   "dice": "«Mejor usá estilo iPhone»",
+   "clase": "FÓRMULA «estilo / iP",
+   "recurso": "FÓRMULA «estilo / iPhone»",
+   "donde": "pecho",
+   "entra": "ZOOM-BLUR"
+  },
+  {
+   "t0": 36.57,
+   "t1": 37.57,
+   "dice": "(suena)",
+   "clase": "DEMO 5 «recording»",
+   "recurso": "DEMO 5 «recording»",
+   "donde": "—",
+   "entra": "CORTE"
+  },
+  {
+   "t0": 38.43,
+   "t1": 39.5,
+   "dice": "«o estos que tienen más personalidad»",
+   "clase": "FÓRMULA «que tienen ",
+   "recurso": "FÓRMULA «que tienen más / personalidad»",
+   "donde": "pecho",
+   "entra": "ZOOM-BLUR"
+  },
+  {
+   "t0": 39.53,
+   "t1": 42.23,
+   "dice": "(suenan)",
+   "clase": "DEMO 6 «Click Digita",
+   "recurso": "DEMO 6 «Click Digital 03» ×3",
+   "donde": "—",
+   "entra": "CORTE"
+  },
+  {
+   "t0": 42.23,
+   "t1": 42.43,
+   "dice": "«Y si querés»",
+   "clase": "FLASH + RAYAS",
+   "recurso": "FLASH + RAYAS",
+   "donde": "todo",
+   "entra": "7 c"
+  },
+  {
+   "t0": 42.43,
+   "t1": 44.57,
+   "dice": "«una carpeta con efecto de sonido»",
+   "clase": "ÍCONO CARPETA",
+   "recurso": "ÍCONO CARPETA",
+   "donde": "centro, y 60 %",
+   "entra": "crece con bamboleo · sale con fundido 6 c"
+  },
+  {
+   "t0": 44.77,
+   "t1": 45.93,
+   "dice": "«comentá la palabra»",
+   "clase": "FÓRMULA «comentá / l",
+   "recurso": "FÓRMULA «comentá / la palabra»",
+   "donde": "pecho",
+   "entra": "ZOOM-BLUR ×2,84 / 7 c"
+  },
+  {
+   "t0": 45.4,
+   "t1": 47.1,
+   "dice": "«sonido»",
+   "clase": "SELECCIÓN ARRASTRADA",
+   "recurso": "SELECCIÓN ARRASTRADA «SONIDO»",
+   "donde": "ARRIBA de la cabeza, y 14,5 %",
+   "entra": "cursor → selección que barre · queda"
+  },
+  {
+   "t0": 46.2,
+   "t1": 47.07,
+   "dice": "«y te lo mando por privado»",
+   "clase": "FÓRMULA «y te lo man",
+   "recurso": "FÓRMULA «y te lo mando / por privado»",
+   "donde": "pecho",
+   "entra": "ZOOM-BLUR"
+  }
+ ],
+ "v20": [
+  {
+   "t0": 0.0,
+   "t1": 0.1,
+   "dice": "«Nunca»",
+   "clase": "CORTINA FÍSICA",
+   "recurso": "CORTINA FÍSICA (cuaderno)",
+   "donde": "tapa ≈ 80 %",
+   "entra": "se retira en 3 c"
+  },
+  {
+   "t0": 0.1,
+   "t1": 3.8,
+   "dice": "«Nunca más vuelvas a decirlo de enlace en mi bio…»",
+   "clase": "CARTEL hook: «NUNCA ",
+   "recurso": "CARTEL hook: «NUNCA DIGAS» rojo + «\"enlace en la bio\"» serif itálica",
+   "donde": "ARRIBA, DETRÁS de la cabeza",
+   "entra": "destapado por la cortina / CORTE c114"
+  },
+  {
+   "t0": 3.8,
+   "t1": 8.17,
+   "dice": "«Si te fijas, los grandes creadores… curso y te mando una guía gratis»",
+   "clase": "INSERT par de reels ",
+   "recurso": "INSERT par de reels de otros creadores",
+   "donde": "ARRIBA, ≈ 50 px sobre el pelo",
+   "entra": "CORTE c114 (−2 c antes de «Si»); el contenido cambia por CORTE (≈ 5,10 · 6-7 · 7,60 [hoja]) / CORTE c245 + punch-in"
+  },
+  {
+   "t0": 8.17,
+   "t1": 8.17,
+   "dice": "«o»",
+   "clase": "PUNCH-IN",
+   "recurso": "PUNCH-IN (jump cut, la persona crece) [visto]",
+   "donde": "—",
+   "entra": "CORTE"
+  },
+  {
+   "t0": 9.07,
+   "t1": 10.6,
+   "dice": "«o comenta la palabra rutina y te mando mis ejercicios»",
+   "clase": "EVENTUAL «comenta / ",
+   "recurso": "EVENTUAL «comenta / \"rutina\"»",
+   "donde": "ARRIBA, corrido a la der., ≈ 124 px sobre el pelo",
+   "entra": "SUBE con máscara + fundido, c272-c277 / CORTE c318"
+  },
+  {
+   "t0": 10.6,
+   "t1": 11.67,
+   "dice": "«Y tú lo comentas y al»",
+   "clase": "INSERT comentarios d",
+   "recurso": "INSERT comentarios de IG (GRABACIÓN: el campo se escribe)",
+   "donde": "ARRIBA, x 260-820, y 212-652",
+   "entra": "CORTE c318, con el corte de plano / se reemplaza en c350"
+  },
+  {
+   "t0": 11.67,
+   "t1": 12.73,
+   "dice": "«momento te llega un mensaje»",
+   "clase": "INSERT DM",
+   "recurso": "INSERT DM («Hey! Thanks so much…» + GET FREEBIE), también grabación",
+   "donde": "ARRIBA, x 208-868, y 236-632",
+   "entra": "CORTE c350 en el mismo lugar, SIN corte de plano / CORTE c382, con el corte de plano"
+  },
+  {
+   "t0": 12.73,
+   "t1": 16.33,
+   "dice": "«Y evidentemente no es porque el creador… Es porque utiliza una»",
+   "clase": "nada arriba; ZOOM pr",
+   "recurso": "nada arriba; ZOOM progresivo ×1,36 [medido]",
+   "donde": "—",
+   "entra": "—"
+  },
+  {
+   "t0": 16.33,
+   "t1": 17.77,
+   "dice": "«herramienta que tú aún no conoces»",
+   "clase": "INSERT LOGO de ManyC",
+   "recurso": "INSERT LOGO de ManyChat (cuadrado blanco, «m» negra)",
+   "donde": "ARRIBA, centrado, y 256-528",
+   "entra": "BAJA desde fuera del cuadro, c490-c494 / CORTE c533"
+  },
+  {
+   "t0": 17.77,
+   "t1": 19.13,
+   "dice": "«Primero quiero que abras MENYCHAT»",
+   "clase": "B-ROLL POV",
+   "recurso": "B-ROLL POV: mano que señala el monitor con la web de ManyChat",
+   "donde": "completo",
+   "entra": "CORTE c533 con desenfoque de movimiento de la cámara (c533-c536)"
+  },
+  {
+   "t0": 18.5,
+   "t1": 19.13,
+   "dice": "«MENYCHAT»",
+   "clase": "EVENTUAL «Manychat» ",
+   "recurso": "EVENTUAL «Manychat» (serif itálica blanca, sin comillas)",
+   "donde": "abajo, y 1256-1396 (≈ 69 %)",
+   "entra": "SUBE con máscara + desenfoque, c555-c561 / CORTE c574"
+  },
+  {
+   "t0": 19.13,
+   "t1": 45.27,
+   "dice": "los pasos",
+   "clase": "PANTALLA",
+   "recurso": "PANTALLA (ver «Carteles · placas · inserts»)",
+   "donde": "completo",
+   "entra": "CORTES"
+  },
+  {
+   "t0": 45.27,
+   "t1": 46.93,
+   "dice": "«Luego le das la opción de activar y listo»",
+   "clase": "B-ROLL POV",
+   "recurso": "B-ROLL POV: mano con luz roja sobre una tablet",
+   "donde": "completo",
+   "entra": "CORTE"
+  },
+  {
+   "t0": 46.93,
+   "t1": 46.93,
+   "dice": "«De hecho»",
+   "clase": "vuelve el a-roll con",
+   "recurso": "vuelve el a-roll con VIÑETA",
+   "donde": "—",
+   "entra": "CORTE"
+  },
+  {
+   "t0": 48.43,
+   "t1": 52.8,
+   "dice": "«Comenta el número 10 y verás… durante 30 días»",
+   "clase": "EVENTUAL «\"10\"», NEG",
+   "recurso": "EVENTUAL «\"10\"», NEGRO",
+   "donde": "ARRIBA, ≈ 117 px sobre el pelo",
+   "entra": "SUBE con máscara, c1453-c1460 / CORTE c1584, con el corte de plano"
+  },
+  {
+   "t0": 52.8,
+   "t1": 55.67,
+   "dice": "«Quiero que lo pruebes… Nos vemos pronto»",
+   "clase": "a-roll con el cuader",
+   "recurso": "a-roll con el cuaderno",
+   "donde": "—",
+   "entra": "—"
+  }
+ ],
+ "v21": [
+  {
+   "t0": 0.0,
+   "t1": 3.07,
+   "dice": "«Hablen de la periferia de lo que hacen, no de lo que hacen en sí.»",
+   "clase": "SUB",
+   "recurso": "SUB · DOS NIVELES (NUEVO)",
+   "donde": "pecho, y 1014-1188",
+   "entra": "renglón a renglón, FUNDIDO 3c en su palabra / el bloque sale en CORTE"
+  },
+  {
+   "t0": 3.07,
+   "t1": 3.87,
+   "dice": "(pausa) «Importante,»",
+   "clase": "INSERT",
+   "recurso": "INSERT · PLACA CREMA (NUEVO, pariente de CAPITULO)",
+   "donde": "full; texto al centro, y 938-1004",
+   "entra": "corte seco c92, 12 c ANTES de la palabra (c104) / corte seco a la placa verde"
+  },
+  {
+   "t0": 3.87,
+   "t1": 5.47,
+   "dice": "«no des tantas cosas gratis»",
+   "clase": "INSERT",
+   "recurso": "INSERT · PLACA VERDE (invertida)",
+   "donde": "full; y 891-1040",
+   "entra": "corte seco c116 / LUZ c164-c167"
+  },
+  {
+   "t0": 5.57,
+   "t1": 8.7,
+   "dice": "«Habla del problema a tus clientes. Con una cliente,»",
+   "clase": "FORMATO",
+   "recurso": "FORMATO · VENTANA (NUEVO)",
+   "donde": "ventana x 95-982, y 579-1202; sub arriba",
+   "entra": "LUZ; el corte cae EN «Habla» (c167) / LUZ c261-c264"
+  },
+  {
+   "t0": 8.8,
+   "t1": 11.73,
+   "dice": "«ella se hizo viral haciendo rutinas gratis.»",
+   "clase": "a-roll + SUB",
+   "recurso": "a-roll + SUB",
+   "donde": "pecho",
+   "entra": "—"
+  },
+  {
+   "t0": 11.73,
+   "t1": 13.33,
+   "dice": "«La peor audiencia,»",
+   "clase": "INSERT",
+   "recurso": "INSERT · PLACA CREMA",
+   "donde": "y 47 % / 52 %",
+   "entra": "corte seco c352, 15 c antes de «La» (en la pausa) / corte seco c400"
+  },
+  {
+   "t0": 13.33,
+   "t1": 19.1,
+   "dice": "«las amo con todas esas mujeres pero ¡Ay! ¿Cómo no te compran, boludo?»",
+   "clase": "a-roll + SUB",
+   "recurso": "a-roll + SUB",
+   "donde": "pecho",
+   "entra": "—"
+  },
+  {
+   "t0": 19.1,
+   "t1": 20.0,
+   "dice": "«Vienen por gratis.»",
+   "clase": "INSERT",
+   "recurso": "INSERT · PLACA VERDE",
+   "donde": "y 47 % / 53 %",
+   "entra": "corte seco c573, EN la palabra (c574) / LUZ c600-c603"
+  },
+  {
+   "t0": 20.1,
+   "t1": 25.6,
+   "dice": "«Literalmente es hablar de lo que está alrededor. ¿Qué es…? El estilo de vida que te conlleva y demás.»",
+   "clase": "FORMATO",
+   "recurso": "FORMATO · VENTANA; en c710 el contenido cambia a la diapositiva de la definición (marco fijo)",
+   "donde": "igual que en 5,57",
+   "entra": "LUZ / LUZ c768-c771"
+  },
+  {
+   "t0": 25.7,
+   "t1": 34.47,
+   "dice": "«Ejemplo, Lu. … ¿Cómo vos te peleás con el hijo de puta del plomero? No vas a traer ninguna girlie…»",
+   "clase": "a-roll + SUB; JUMP C",
+   "recurso": "a-roll + SUB; JUMP CUT c852 en «¿Cómo»",
+   "donde": "pecho",
+   "entra": "corte de toma con re-encuadre [visto t_28.23]"
+  },
+  {
+   "t0": 34.47,
+   "t1": 37.83,
+   "dice": "«Ahora si le mostrás tu estilo de vida, qué hace con eso, ahí sí.»",
+   "clase": "FORMATO",
+   "recurso": "FORMATO · SPLIT BANDA (NUEVO)",
+   "donde": "diapositiva y 0-578 · banda negra 579-807 con el sub · a-roll 808-1920",
+   "entra": "corte seco c1034 en «Ahora» (c1035) / corte seco c1135"
+  },
+  {
+   "t0": 37.83,
+   "t1": 41.87,
+   "dice": "«A ver, como recomendación, tengan ese espacio creativo. No les digo que no.»",
+   "clase": "a-roll + SUB",
+   "recurso": "a-roll + SUB",
+   "donde": "pecho",
+   "entra": "—"
+  },
+  {
+   "t0": 41.97,
+   "t1": 47.44,
+   "dice": "«Pero también, no se mientan ustedes mismos… Porque pasa mucho.»",
+   "clase": "FORMATO",
+   "recurso": "FORMATO · VENTANA (otra diapositiva: el jardín)",
+   "donde": "igual",
+   "entra": "LUZ c1256-c1259 / hasta el final"
+  }
+ ],
+ "v22": [
+  {
+   "t0": 0.0,
+   "t1": 3.2,
+   "dice": "«Así es como hago vídeos con inteligencia artificial,»",
+   "clase": "SUB",
+   "recurso": "SUB · KEYWORD (NUEVO)",
+   "donde": "pecho, y≈1360-1440",
+   "entra": "trozos en CORTE, −4/+9 c de su palabra"
+  },
+  {
+   "t0": 3.2,
+   "t1": 6.3,
+   "dice": "«como este o como este, para vender productos online.»",
+   "clase": "INSERT",
+   "recurso": "INSERT · TARJETAS DE VIDEO ×3; el sub chico se muda como RÓTULO («como este» / «o como este»)",
+   "donde": "A: x 60-420, y 599-1079, junto a la cabeza · B: x≈620-972, y≈1180-1800",
+   "entra": "A seco c96 (en «como», −7 c de «este») · B seco c130 (−3 c de «este») · A cambia a C en seco c148 («para») / todas secas"
+  },
+  {
+   "t0": 6.3,
+   "t1": 7.97,
+   "dice": "fin de «online.» + «Para acompáñame que te lo muestro.»",
+   "clase": "INSERT",
+   "recurso": "INSERT · NOTIFICACIÓN de Shopify (NUEVO)",
+   "donde": "x≈100-1000, y≈1281-1420",
+   "entra": "entra c189 desde ≈138 px más abajo y asienta en c192 / FUNDIDO 5c c238→c242, cruzando el corte c237"
+  },
+  {
+   "t0": 7.9,
+   "t1": 9.1,
+   "dice": "«Paso número 1.»",
+   "clase": "EVENTUAL",
+   "recurso": "EVENTUAL · NÚMERO «Paso / 1»",
+   "donde": "sobre el mic, y≈1145-1260",
+   "entra": "CORTE c238 (−6 c de «Paso») / CORTE c273"
+  },
+  {
+   "t0": 8.83,
+   "t1": 12.83,
+   "dice": "«Elijo un producto que resuelva un problema o sea muy visual.»",
+   "clase": "INSERT",
+   "recurso": "INSERT · CARRUSEL de productos (NUEVO); el sub sube a 61-68 %",
+   "donde": "fila en y≈1440-1720",
+   "entra": "las cards entran de derecha a izquierda, de a una / FUNDIDO BORROSO c385-c387"
+  },
+  {
+   "t0": 12.9,
+   "t1": 16.97,
+   "dice": "«¿Y dónde los busco? En la Burner Account. Quédate hasta el final que te explico cómo hacerlo.»",
+   "clase": "SUB KEYWORD",
+   "recurso": "SUB KEYWORD («en la **Burner** / **Account**», «cómo / **hacerlo**»)",
+   "donde": "pecho",
+   "entra": "—"
+  },
+  {
+   "t0": 17.0,
+   "t1": 17.77,
+   "dice": "«2.»",
+   "clase": "EVENTUAL",
+   "recurso": "EVENTUAL · NÚMERO «2» + FUNDIDO BORROSO (NUEVO)",
+   "donde": "centro, sobre la cuchara: x 407-556, y 1179-1360",
+   "entra": "ESCALA ×2,55→1 + FUNDIDO 2c c509→c510 [medido] / CORTE c522"
+  },
+  {
+   "t0": 17.77,
+   "t1": 25.53,
+   "dice": "«…una variante que nadie esté vendiendo… Voy a AliExpress, le doy a la lupita para buscar por imagen un producto que se asemeje,»",
+   "clase": "FORMATO",
+   "recurso": "FORMATO · PANTALLA full: grabación con cursor, zoom-in y paneo hasta el popup «Búsqueda por imagen»",
+   "donde": "full",
+   "entra": "CORTE c533, en «una» / CORTE c766; el sub «que se» entra con el corte"
+  },
+  {
+   "t0": 25.53,
+   "t1": 34.63,
+   "dice": "«que sea similar, que resuelva el mismo problema… para diferenciarme y poder vender y mucho.»",
+   "clase": "SUB KEYWORD",
+   "recurso": "SUB KEYWORD («el mismo / **problema**», «para / **diferenciarme**», «Y / **mucho**»)",
+   "donde": "pecho",
+   "entra": "—"
+  },
+  {
+   "t0": 34.63,
+   "t1": 36.73,
+   "dice": "«3. Y el más importante.»",
+   "clase": "EVENTUAL",
+   "recurso": "EVENTUAL · NÚMERO «3» a la izquierda + SUB «Y el más / **importante**» al lado (armado en bloque)",
+   "donde": "«3» x 136-290, y 1183-1353 · sub x 248-881, y 1200-1350",
+   "entra": "FUNDIDO BORROSO c1039-c1041 (ESCALA ×2,41→1 [medido]) / CORTE c1101"
+  },
+  {
+   "t0": 36.73,
+   "t1": 37.47,
+   "dice": "«Abro mi portátil,»",
+   "clase": "a-roll SIN texto",
+   "recurso": "a-roll SIN texto",
+   "donde": "—",
+   "entra": "—"
+  },
+  {
+   "t0": 37.47,
+   "t1": 40.5,
+   "dice": "«…conecto Shopify con Claude y en tan solo»",
+   "clase": "INSERT",
+   "recurso": "INSERT · ÍCONOS CONECTADOS (NUEVO), SIN sub",
+   "donde": "a los lados de la cuchara, y≈1160-1360",
+   "entra": "Shopify con TILT-POP c1124 (−30 c de «Shopify») · Claude c1134 · la línea se dibuja c1162→c1176 («con Claude») / SECO c1"
+  },
+  {
+   "t0": 40.5,
+   "t1": 43.6,
+   "dice": "«5 minutos por un dólar tengo una tienda como»",
+   "clase": "SUB KEYWORD",
+   "recurso": "SUB KEYWORD («**5 minutos** / por un dólar», «tengo una **tienda**»), subido a y≈1200-1297 (62-67 %)",
+   "donde": "sobre la cuchara",
+   "entra": "CORTE c1215 / se lava con el fundido cruzado c1308-c1309"
+  },
+  {
+   "t0": 43.67,
+   "t1": 46.07,
+   "dice": "«esta que estás viendo sin hacer nada.»",
+   "clase": "FORMATO",
+   "recurso": "FORMATO · PANTALLA de la tienda «Drevia»",
+   "donde": "full",
+   "entra": "FUNDIDO CRUZADO 3c c1308→c1310 (en «esta», +2 c) + bloques en cascada c1311-c1318 / FUNDIDO BORROSO c1381-c1384"
+  },
+  {
+   "t0": 46.07,
+   "t1": 47.9,
+   "dice": "«Y 4. Pero no menos importante.»",
+   "clase": "EVENTUAL",
+   "recurso": "EVENTUAL · NÚMERO «4» a la izquierda → SUB «pero no menos / **importante**»",
+   "donde": "«4» x 157-308, y 1307-1471",
+   "entra": "FUNDIDO 3c c1382→c1384 / CORTE c1397; el sub en CORTE c1398"
+  },
+  {
+   "t0": 47.9,
+   "t1": 49.9,
+   "dice": "«Hago el vídeo con la inteligencia artificial.»",
+   "clase": "SUB KEYWORD",
+   "recurso": "SUB KEYWORD",
+   "donde": "pecho",
+   "entra": "—"
+  },
+  {
+   "t0": 49.9,
+   "t1": 51.97,
+   "dice": "«Y sí, algunas son muy caras,»",
+   "clase": "INSERT",
+   "recurso": "INSERT · CHIP DE PRECIO «Higgsfield $79,90» (NUEVO) + FONDO TEÑIDO de ROJO (NUEVO), SIN sub",
+   "donde": "píldora x≈272-840; centro de y≈1420 → 1330",
+   "entra": "CORTE c1497 (en «Y») + tinte c1498→c1501 / se inclina en c1557"
+  },
+  {
+   "t0": 51.97,
+   "t1": 53.87,
+   "dice": "«pero yo lo hago completamente gratis.»",
+   "clase": "INSERT",
+   "recurso": "INSERT · CHIP «IA Gratis $00.00» + fondo B/N → VERDE",
+   "donde": "igual",
+   "entra": "entra inclinado en c1559 («hago», +2 c) y se endereza en 3 c; verde c1560→c1564 / FUNDIDO 2c c1616→c1617, en el corte"
+  },
+  {
+   "t0": 53.87,
+   "t1": 55.07,
+   "dice": "«Así que si quieres saber»",
+   "clase": "SUB KEYWORD",
+   "recurso": "SUB KEYWORD",
+   "donde": "pecho, y 1364-1434",
+   "entra": "CORTE / CORTE c1652"
+  },
+  {
+   "t0": 55.07,
+   "t1": 59.57,
+   "dice": "«cómo crear una Burner Account, la skill de Claude y tener la inteligencia artificial gratis»",
+   "clase": "INSERT",
+   "recurso": "INSERT · LISTA DE VIDRIO (NUEVO), SIN sub",
+   "donde": "3 cards, x≈112-920, y≈1170-1665",
+   "entra": "c1652 en «cómo» (0 c) · c1709 (+7 c de «skill») · c1742-c1749 (+2/+9 c de «inteligencia»); cada una sube con ease-out / "
+  },
+  {
+   "t0": 59.5,
+   "t1": 62.09,
+   "dice": "«comenta la palabra IA y te lo mando todo. Nos vemos.»",
+   "clase": "INSERT",
+   "recurso": "INSERT · CAJA DE COMENTARIO (NUEVO) + TIPEO «IA»",
+   "donde": "x≈160-940, y≈1310-1450",
+   "entra": "se despliega desde una línea c1785→c1794 (+5 c de «comenta») · tipea c1807→c1818 (+6 c de «IA») / queda hasta el final"
+  },
+  {
+   "t0": 61.9,
+   "t1": 62.09,
+   "dice": "(silencio)",
+   "clase": "PLANO NEGRO con la c",
+   "recurso": "PLANO NEGRO con la caja sola y un brillo azul",
+   "donde": "—",
+   "entra": "CORTE c1857"
+  }
+ ],
+ "v23": [
+  {
+   "t0": 0.0,
+   "t1": 0.3,
+   "dice": "«Todo»",
+   "clase": "APERTURA",
+   "recurso": "APERTURA · DESENFOQUE + zoom-out",
+   "donde": "full",
+   "entra": "c0 borroso y más cerrado → c9 nítido [visto]"
+  },
+  {
+   "t0": 0.27,
+   "t1": 2.23,
+   "dice": "«Todo el mundo dice que edita con Claude,»",
+   "clase": "EVENTUAL",
+   "recurso": "EVENTUAL · TÍTULO CINÉTICO (NUEVO): «TODO EL MUNDO DICE» blanco · «QUE EDITA» coral con glow · «CON CLAUDE» blanco",
+   "donde": "full, centrado; centros en y 51/58/67 %",
+   "entra": "Palabra por palabra con FUNDIDO de ≈ 3 c: TODO c9 · EL c12 · MUNDO c15→c18 · DICE c24→c27 [visto] (json: línea FUNDIDO 1"
+  },
+  {
+   "t0": 0.3,
+   "t1": 2.23,
+   "dice": "(ídem)",
+   "clase": "INSERT",
+   "recurso": "INSERT · TARJETAS ABANICO ×3: miniaturas de SUS reels (logo de Claude / terminal / «1 Mes de Reels con 5 Skills de Claude»)",
+   "donde": "sobre la tabla, y ≈ 74-94 %, x ≈ 190-950",
+   "entra": "c9 una card chica e inclinada abajo a la derecha → c12-c18 se abren en abanico [visto] (json: FUNDIDO 4c c9→c12) / CORTE"
+  },
+  {
+   "t0": 1.1,
+   "t1": 2.1,
+   "dice": "«edita con Claude»",
+   "clase": "INSERT",
+   "recurso": "INSERT · MASCOTA CLAWD: bicho pixel coral con contorno blanco",
+   "donde": "sobre la pila de títulos",
+   "entra": "c33 −20° y translúcida → c36 15° → c39 derecha; da saltitos de c45 a c63 / whip c65 [visto]"
+  },
+  {
+   "t0": 1.83,
+   "t1": 1.93,
+   "dice": "«Claude»",
+   "clase": "ZOOM SECO ×1,20",
+   "recurso": "ZOOM SECO ×1,20",
+   "donde": "full",
+   "entra": "c55→c58. Los textos CRUZAN ese «corte» [medido + visto]"
+  },
+  {
+   "t0": 2.17,
+   "t1": 2.23,
+   "dice": "«nadie» c62 / «te» c67",
+   "clase": "TRANSICIÓN",
+   "recurso": "TRANSICIÓN · WHIP-OUT de los gráficos (NUEVO)",
+   "donde": "—",
+   "entra": "Todo el bloque sale deslizando a la IZQUIERDA con desenfoque direccional, c65-c67. El a-roll no se mueve [visto]"
+  },
+  {
+   "t0": 2.8,
+   "t1": 3.47,
+   "dice": "«cómo se hace.»",
+   "clase": "EVENTUAL",
+   "recurso": "EVENTUAL · «¿CÓMO» coral con glow + «SE HACE?» blanco",
+   "donde": "y ≈ 60 % / 68 %",
+   "entra": "¿CÓMO: c84 ≈ ×2,5, translúcida y borrosa → c87 llena (−1 c de «cómo» c85). SE HACE?: c93 → c96 (json: ESCALA ×1,24 c90→c"
+  },
+  {
+   "t0": 3.47,
+   "t1": 5.1,
+   "dice": "«Así que vamos a ver el paso a paso.»",
+   "clase": "INSERT",
+   "recurso": "INSERT · ÍCONOS EN LA MESA (NUEVO): «1» + Clawd · «2» carpeta coral · «3» reel «COSAS QUE PUEDES HACER EN CAPCUT»; el número va en blanco bold arriba de cada ícono",
+   "donde": "sobre la tabla; el 1, en x 20-280, y 1480-1700",
+   "entra": "«1»: c109 un punto en la tabla → crece y viaja a la izquierda → c113-c114. «2»: c116→c119. «3»: c123→c126 (json: CORTE e"
+  },
+  {
+   "t0": 4.5,
+   "t1": 5.1,
+   "dice": "«el paso a paso.»",
+   "clase": "EVENTUAL",
+   "recurso": "EVENTUAL · «EL PASO» blanco + «A PASO» coral con glow",
+   "donde": "y 46 % (821-929) / 54 % (934-1147)",
+   "entra": "EL c135 · PASO c139-c142 · A PASO c141→c147 (−9 c del 2.º «paso», c150), 40 % del ancho [visto + medido]. json: SE ARMA "
+  },
+  {
+   "t0": 5.1,
+   "t1": 5.4,
+   "dice": "—",
+   "clase": "TRANSICIÓN",
+   "recurso": "TRANSICIÓN · LUZ (light-leak naranja-rojo → crema → casi blanco) → APILADO",
+   "donde": "full → apilado",
+   "entra": "luz c153-c159 · c162 aparece el apilado desde el crema · c165 nítido [visto]"
+  },
+  {
+   "t0": 5.4,
+   "t1": 8.56,
+   "dice": "«Te voy a compartir los prompts, las skills que necesitas y todos los recursos.»",
+   "clase": "EVENTUAL",
+   "recurso": "EVENTUAL · TÍTULO DE PANEL «TE VOY A COMPARTIR» negro condensada + INSERT · TILES ACTIVOS ×3 «01 PROMPTS / 02 SKILLS / 03 RECURSOS» (NUEVO)",
+   "donde": "panel. Título y 12 % (181-279), x 164-917, 70 % del ancho. Tiles ≈ 240×240 en y ",
+   "entra": "Título palabra por palabra: TE c162 · VOY c165 · A c168 · COMPARTIR c171→c177 (OCR: «se arma en 0,20 s»). Los tiles entr"
+  },
+  {
+   "t0": 8.87,
+   "t1": 11.7,
+   "dice": "«Vamos a necesitar»",
+   "clase": "CARTEL",
+   "recurso": "CARTEL · PASO LATERAL «PASO 1» (NUEVO)",
+   "donde": "x 102-303, y 692-782 (38 %): al costado del cuello, del lado libre",
+   "entra": "SUBE ≈ 700 px con desenfoque + fundido en ≈ 10-12 c, con ease-out: c267 y ≈ 1470 → c270 ≈ 1095 → c273 ≈ 885 → c277 ≈ 755"
+  },
+  {
+   "t0": 9.0,
+   "t1": 11.7,
+   "dice": "«Claude Cowork, que es la opción que tiene que estar en tu escritorio.»",
+   "clase": "INSERT",
+   "recurso": "INSERT · CHIP «CLAUDE COWORK» + CONECTOR + tile del monitor (NUEVO) + EVENTUAL · «escritorio» MANUSCRITA coral",
+   "donde": "chip x ≈ 80-480, y ≈ 124-400; blob coral suave en el centro del panel",
+   "entra": "Chip: c270 tenue y chico → c272 el cuadrado coral vacío → c273 «CLAUDE» por máscara desde abajo → c276-c277 «COWORK» cor"
+  },
+  {
+   "t0": 11.7,
+   "t1": 12.83,
+   "dice": "«No utilices el navegador.»",
+   "clase": "FULL SIN TEXTO + ZOO",
+   "recurso": "FULL SIN TEXTO + ZOOM SECO ×1,23 (11,87→12,07)",
+   "donde": "full",
+   "entra": "CORTE c351 / c385 [medido]"
+  },
+  {
+   "t0": 12.7,
+   "t1": 13.1,
+   "dice": "«Ahora vas a crear»",
+   "clase": "TRANSICIÓN",
+   "recurso": "TRANSICIÓN · DESENFOQUE full → apilado",
+   "donde": "—",
+   "entra": "c381-c392: el full se desenfoca → corte c385 → el apilado entra desenfocado → c393 nítido. El «PASO 1» repite su entrada"
+  },
+  {
+   "t0": 12.9,
+   "t1": 18.14,
+   "dice": "«Ahora vas a crear una carpeta en tu ordenador. Le pones cualquier nombre y aquí dentro vamos a hacer tres carpetas más.»",
+   "clase": "INSERT",
+   "recurso": "INSERT · VENTANA APP ACTUADA (Finder recreado en crema) + ÁRBOL DE CARPETAS (NUEVO)",
+   "donde": "ventana x ≈ 100-980, y ≈ 44-624. Barra de menú «FINDER ARCHIVO EDICIÓN…»; barra ",
+   "entra": "Puntero + clic derecho c399 · menú c399→c402 · hover coral sobre NUEVA CARPETA c405-c408 · carpeta coral c414 (−4 c de «"
+  },
+  {
+   "t0": 18.26,
+   "t1": 23.54,
+   "dice": "«Una donde vas a montar el material que te has grabado, otro donde vas a poner las referencias y el último para los resultados.»",
+   "clase": "INSERT",
+   "recurso": "INSERT · TARJETAS ANCLADAS a objetos reales (NUEVO, con tracking)",
+   "donde": "en la mesa: MATERIAL x 360-760, y ≈ 1344-1712 · REFERENCIAS y ≈ 1080-1416",
+   "entra": "MATERIAL GRABADO: c552 (+4 c de «Una», c548), un bolsillo coral con miniaturas de ella asomando, parado sobre la tabla; "
+  },
+  {
+   "t0": 23.67,
+   "t1": 27.12,
+   "dice": "«Abrimos un chat con Claude Cowork y le vamos a dar acceso a esta carpeta.»",
+   "clase": "CARTEL",
+   "recurso": "CARTEL · «PASO 2» lateral + INSERT · VENTANA APP ACTUADA (chat «CLAUDE COWORK») + TIPEO + diálogo + chip",
+   "donde": "panel. PASO 2 x 46-235, y 708-792 (OCR c724-c1265)",
+   "entra": "c714 ventana de chat que se funde (corte c710). c717 «¿QUÉ HACEMOS HOY?» (json: CORTE). PASO 2 SUBE c720-c726. Tipeo: c7"
+  },
+  {
+   "t0": 27.12,
+   "t1": 30.56,
+   "dice": "«Ahora Claude necesita unas cuantas skills, que son estas que estás viendo en pantalla.»",
+   "clase": "EVENTUAL",
+   "recurso": "EVENTUAL · TÍTULO DE PANEL «CLAUDE NECESITA / UNAS CUANTAS / SKILLS» (SKILLS coral con glow) + SUBRAYADO que se dibuja + INSERT · 5 PÍLDORAS + «LAS QUE VES EN PANTALLA →»",
+   "donde": "Columna izquierda alineada a la izquierda: ícono x 80-128, y 116-172 · «CLAUDE N",
+   "entra": "c816-c822 ícono + «CLAUDE» por máscara · c823→c827 «NECESITA» se arma [medido] · c834-c840 SUBRAYADO coral bajo NECESITA"
+  },
+  {
+   "t0": 30.74,
+   "t1": 32.24,
+   "dice": "«Al final del vídeo te voy a regalar todas.»",
+   "clase": "PUNCH-IN",
+   "recurso": "PUNCH-IN (salto de toma más cerrado), mano en la mejilla, gesto de secreto",
+   "donde": "apilado",
+   "entra": "c924 [visto]"
+  },
+  {
+   "t0": 32.33,
+   "t1": 32.4,
+   "dice": "—",
+   "clase": "TRANSICIÓN",
+   "recurso": "TRANSICIÓN · FUNDIDO A BLANCO/crema (destello) que cruza el corte",
+   "donde": "—",
+   "entra": "c970-c972 [visto]"
+  },
+  {
+   "t0": 32.44,
+   "t1": 37.66,
+   "dice": "«Y sirve para poner subtítulos, hacer animaciones, poner audios y para ver y analizar vídeos de Instagram y TikTok.»",
+   "clase": "INSERT",
+   "recurso": "INSERT · TELÉFONO DEMO (iPhone con SU reel) + LISTA ACTIVA (NUEVO) + EVENTUAL · «EDITA TUS VÍDEOS CON CLAUDE» tipeado (CLAUDE coral y subrayado)",
+   "donde": "teléfono x ≈ 152-420, y ≈ 92-652 · título x ≈ 500-820, y ≈ 304 · lista a la dere",
+   "entra": "Título tipeado c984-c990. Cada ítem de la lista se activa (píldora coral con subtexto) y el anterior vuelve a blanco, mi"
+  },
+  {
+   "t0": 37.78,
+   "t1": 42.12,
+   "dice": "«Y también te voy a dar un prompt para que lo instale la propia app y no tengas que buscar absolutamente nada.»",
+   "clase": "INSERT",
+   "recurso": "INSERT · card «TU PROMPT» en el teléfono + TIPEO + barra «INSTALANDO» + checks + insignia «✓ INSTALADO»",
+   "donde": "teléfono + lista",
+   "entra": "c1140-c1164 tipea «INSTALA MIS SKILLS DE VÍDEO» (−20 c de «prompt», c1160) · c1176-c1194 INSTALANDO, una barra y un chec"
+  },
+  {
+   "t0": 42.24,
+   "t1": 44.4,
+   "dice": "«Ahora solo vamos a definir el estilo que queramos.»",
+   "clase": "CARTEL",
+   "recurso": "CARTEL · «PASO 3» lateral + INSERT · MUESTRAS DE COLOR (NUEVO) + EVENTUAL · «DEFINE TU ESTILO» (ESTILO coral)",
+   "donde": "PASO 3 x 20-208, y 706-790 (OCR c1281-c1707). Muestras sobre la cabeza, y ≈ 272-",
+   "entra": "5 muestras tipo Pantone (#FF7268 · #FFE3DF · #181517 · #FF949C? · #E85740) CAEN girando, una tras otra, c1272-c1290 (jso"
+  },
+  {
+   "t0": 44.4,
+   "t1": 46.17,
+   "dice": "«Puedes coger el estilo de otros vídeos»",
+   "clase": "EVENTUAL",
+   "recurso": "EVENTUAL · «VÍDEOS QUE TE INSPIRAN» (INSPIRAN coral) + INSERT · CARDS QUE VUELAN",
+   "donde": "título y 6 % (63-151), 58 % del ancho, centrado",
+   "entra": "El título entra en CORTE c1335 y se arma en 0,23 s [medido]. 4 cards ILUSTRADAS planas entran volando y girando (c1338, "
+  },
+  {
+   "t0": 46.17,
+   "t1": 47.9,
+   "dice": "«o si tú ya tienes tu esencia como yo,»",
+   "clase": "EVENTUAL",
+   "recurso": "EVENTUAL · «TU PROPIA ESENCIA» (ESENCIA coral) + 5 miniaturas alineadas",
+   "donde": "título y 5 % (66-124), 37 % del ancho, centrado",
+   "entra": "c1398-c1404; ESENCIA en su palabra (c1405). Miniaturas c1410-c1428 / sale ESCALA ×1,97 + FUNDIDO c1432→c1435 [medido]"
+  },
+  {
+   "t0": 47.8,
+   "t1": 48.7,
+   "dice": "«puedes cargar los tuyos.»",
+   "clase": "INSERT",
+   "recurso": "INSERT · CARPETA QUE TRAGA «MI ESTILO» (NUEVO)",
+   "donde": "x 380-700, y 384-624",
+   "entra": "c1434 SUBE desde DETRÁS DE LA CABEZA · c1440 «MI ESTILO» · c1446-c1464 las miniaturas CAEN DENTRO [visto]"
+  },
+  {
+   "t0": 48.74,
+   "t1": 51.57,
+   "dice": "«Lo mejor es que le des cinco vídeos ya editados, ni más ni menos.»",
+   "clase": "INSERT",
+   "recurso": "INSERT · PILA ÍCONO + TEXTO (NUEVO): carpeta grande + «CON SOLO» / «5 IMÁGENES» coral / «DE REFERENCIA» / «TIENES DE SOBRA» + insignia negra «5» + píldora coral delineada «NI MÁS NI MENOS 👀»",
+   "donde": "carpeta arriba a la izquierda, x ≈ 140-540. «5 IMÁGENES» x 568-1000, y 224-324. ",
+   "entra": "CON SOLO c1466. 5 IMÁGENES: SUBE + REBOTE c1495→c1497 (+10 c de «cinco», c1485) [medido], y la insignia «5». DE REFERENC"
+  },
+  {
+   "t0": 51.57,
+   "t1": 54.2,
+   "dice": "«Cuando esto ya lo tienes hecho, subes los vídeos que tengas brutos»",
+   "clase": "INSERT",
+   "recurso": "INSERT · VENTANA APP «✦ ¿QUÉ EDITAMOS HOY?» + ARRASTRAR Y SOLTAR + EVENTUAL · «SUBE TUS VÍDEOS / EN BRUTO» (EN BRUTO coral)",
+   "donde": "panel. La cabeza tapa los ≈ 60 px de abajo de la ventana",
+   "entra": "Ventana c1551→c1554 [medido]; la carpeta se achica a un adjunto (check en c1578). «SUBE TUS VÍDEOS» c1584 (+1 c de «sube"
+  },
+  {
+   "t0": 54.2,
+   "t1": 56.97,
+   "dice": "«y vas a poner este último prompt y los skills que ya tenías.»",
+   "clase": "EVENTUAL",
+   "recurso": "EVENTUAL · «PROMPT» / «PROMPT + TUS SKILLS» (+ TUS SKILLS coral) + INSERT · PROMPT TIPEADO + chips de skills",
+   "donde": "título y 6 % (76-138), centrado. Prompt en y ≈ 464-502 (caja OCR de 34-38 px: le",
+   "entra": "c1626 fundido · «PROMPT» c1632 (−29 c de «prompt», c1661; json: REBOTE c1624→c1626) · se tipea «EDITA ESTOS VÍDEOS PASO "
+  },
+  {
+   "t0": 56.97,
+   "t1": 57.03,
+   "dice": "—",
+   "clase": "TRANSICIÓN",
+   "recurso": "TRANSICIÓN · BARRIDO horizontal hacia el full",
+   "donde": "—",
+   "entra": "c1709-c1711 [visto]"
+  },
+  {
+   "t0": 57.2,
+   "t1": 60.0,
+   "dice": "«Si comentas la palabra editar,»",
+   "clase": "INSERT",
+   "recurso": "INSERT · CAJA CTA «COMENTA: / EDITAR»: marco coral redondeado (≈ 10 px), «COMENTA:» chico blanco arriba a la izquierda, campo blanco con «EDITAR» negro condensado TIPEADO, glow blanco",
+   "donde": "x ≈ 120-952 (77 % del ancho), y ≈ 1276-1512 (66-79 %). COMENTA: x 170-332, y 131",
+   "entra": "c1716 asoma una barra coral abajo · c1722 la caja SUBE · tipeo c1722 «ED» → c1728 «EDITA\\"
+  },
+  {
+   "t0": 58.1,
+   "t1": 60.97,
+   "dice": "«te dejo todo esto listo, en un archivo listo para empezar.»",
+   "clase": "EVENTUAL",
+   "recurso": "EVENTUAL · TÍTULO CINÉTICO «TE DEJO TODO ESTO» blanco + «LISTO» coral con glow → «LISTO» blanco chico → «LISTO PARA» blanco + «EMPEZAR» coral con glow",
+   "donde": "«TE DEJO TODO ESTO» y ≈ 960-1000 (50 %) · LISTO coral y 1032-1232, x 280-780 · L",
+   "entra": "Palabra por palabra, cada una con fundido de 2-3 c al ritmo de la voz: TE c1743 · DEJO c1746 · TODO c1752 · ESTO c1758. "
+  },
+  {
+   "t0": 61.0,
+   "t1": 61.7,
+   "dice": "«Todo este vídeo que has visto,»",
+   "clase": "SIN TEXTO + ZOOM PRO",
+   "recurso": "SIN TEXTO + ZOOM PROGRESIVO ×1,18 (60,53→61,20)",
+   "donde": "full",
+   "entra": "c1830-c1851 [medido + visto]"
+  },
+  {
+   "t0": 61.7,
+   "t1": 63.5,
+   "dice": "«está editado con esta herramienta.»",
+   "clase": "EVENTUAL",
+   "recurso": "EVENTUAL · «ESTÁ EDITADO CON ESTA» blanco + «HERRAMIENTA» coral con glow",
+   "donde": "y ≈ 936-1022 (51 %) / 1028-1160 (57 %)",
+   "entra": "Palabra por palabra: ESTÁ c1851 (−7 c de «está», c1858) · EDITADO c1857-c1863 · CON c1863-c1869 · ESTA c1869-c1875. HERR"
+  },
+  {
+   "t0": 63.5,
+   "t1": 64.22,
+   "dice": "«De nada.»",
+   "clase": "SIN TEXTO",
+   "recurso": "SIN TEXTO",
+   "donde": "full",
+   "entra": "c1905-c1926 (fin)"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "paso": 2,
+ "fps_video": 30.0,
+ "cuadros_video": 745,
+ "cuadros_ocr": 373,
+ "cuadros_pose": 75,
+ "ocr_en": "gpu",
+ "seg": {
+  "ocr": 38.7,
+  "pose": 1.6,
+  "zoom": 6.3
+ }
+}

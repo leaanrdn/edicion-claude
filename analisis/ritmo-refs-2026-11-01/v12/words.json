@@ -1,0 +1,326 @@
+{
+"language": "es",
+"text": "órbita, pared, interfaz, marco recortado, zoom, checklist, gráficos, animaciones, pantalla verde, cover de revista, pantalla dividida, seguimiento de rostro, títulos detrás de la silueta. Todos estos efectos son los que puedes crear con Cloud sin tener que editar tu vídeo. Si los querés, comenta editar.",
+"words": [
+{
+"type": "word",
+"text": "órbita,",
+"start": 0.0,
+"end": 0.7,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "pared,",
+"start": 0.92,
+"end": 1.22,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "interfaz,",
+"start": 1.7,
+"end": 2.16,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "marco",
+"start": 2.5,
+"end": 2.74,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "recortado,",
+"start": 2.74,
+"end": 3.54,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "zoom,",
+"start": 3.88,
+"end": 4.08,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "checklist,",
+"start": 4.48,
+"end": 4.92,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "gráficos,",
+"start": 5.32,
+"end": 5.82,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "animaciones,",
+"start": 6.1,
+"end": 6.66,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "pantalla",
+"start": 7.04,
+"end": 7.22,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "verde,",
+"start": 7.22,
+"end": 7.58,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "cover",
+"start": 7.94,
+"end": 8.18,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "de",
+"start": 8.18,
+"end": 8.44,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "revista,",
+"start": 8.44,
+"end": 8.86,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "pantalla",
+"start": 9.28,
+"end": 9.5,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "dividida,",
+"start": 9.5,
+"end": 10.26,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "seguimiento",
+"start": 10.58,
+"end": 10.94,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "de",
+"start": 10.94,
+"end": 11.14,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "rostro,",
+"start": 11.14,
+"end": 11.7,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "títulos",
+"start": 11.94,
+"end": 12.18,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "detrás",
+"start": 12.18,
+"end": 12.46,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "de",
+"start": 12.46,
+"end": 12.58,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "la",
+"start": 12.58,
+"end": 12.72,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "silueta.",
+"start": 12.72,
+"end": 12.98,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "Todos",
+"start": 13.16,
+"end": 13.26,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "estos",
+"start": 13.26,
+"end": 13.48,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "efectos",
+"start": 13.48,
+"end": 13.86,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "son",
+"start": 13.86,
+"end": 13.94,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "los",
+"start": 13.94,
+"end": 14.08,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "que",
+"start": 14.08,
+"end": 14.2,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "puedes",
+"start": 14.2,
+"end": 14.36,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "crear",
+"start": 14.36,
+"end": 14.62,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "con",
+"start": 14.62,
+"end": 14.9,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "Cloud",
+"start": 14.9,
+"end": 15.1,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "sin",
+"start": 15.1,
+"end": 15.48,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "tener",
+"start": 15.48,
+"end": 15.7,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "que",
+"start": 15.7,
+"end": 15.9,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "editar",
+"start": 15.9,
+"end": 16.16,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "tu",
+"start": 16.16,
+"end": 16.3,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "vídeo.",
+"start": 16.3,
+"end": 16.66,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "Si",
+"start": 16.92,
+"end": 17.02,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "los",
+"start": 17.02,
+"end": 17.24,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "querés,",
+"start": 17.24,
+"end": 17.5,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "comenta",
+"start": 17.66,
+"end": 17.8,
+"speaker_id": null
+},
+{
+"type": "word",
+"text": "editar.",
+"start": 17.8,
+"end": 18.18,
+"speaker_id": null
+}
+],
+"aviso": "",
+"idioma_detectado": [
+"es",
+0.994
+]
+}
