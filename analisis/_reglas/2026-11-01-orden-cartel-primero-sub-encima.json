@@ -1,0 +1,11 @@
+{
+  "fecha": "01-11",
+  "quien": "Leandro",
+  "cita": "(15:1x) me habías dicho que primero se hacían los subtítulos, y después el cartel, quiero que sea al revés. primero cartel, luego subs",
+  "reglas_archivo": "reglas/SUBS-CARTELES-OVERLAYS.md",
+  "reglas_seccion": "## ORDEN de capas: primero CARTEL, después SUB (01-11 15:1x, default en TODAS las piezas)",
+  "reglas_texto": "⛔⛔ (01-11 15:1x, Leandro) **Primero el cartel, después los subs: el subtítulo va SIEMPRE ENCIMA del cartel** (caja, texto, rótulos e íconos). Pisa el default anterior («el motor quema subs y después el cartel»), que queda sólo como `\"sub_encima_cartel\": false` explícito. Hasta que se mergee la rama `sub-encima-default` (el motor todavía trae el orden viejo por default): toda pieza nueva lleva `\"sub_encima_cartel\": true` en `_edicion.json[\"_default\"]`. Subtítulo de Remotion (robles; ugc-dinámico sin `\"motor\": \"ass\"`) = no se puede invertir → orden viejo CON aviso en el log, nunca en silencio. Lo ENTREGADO no se re-renderiza por esto; una corrección por ventana de una entregada conserva el orden con que se entregó (si no, la ventana quedaría distinta del resto del video). Sigue valiendo «una zona de lectura por tramo»: sub y cartel no se pisan salvo excepción. (Leandro 01-11: «primero cartel, luego subs»)",
+  "skills": ["edicion-aroll"],
+  "skill_texto": "(01-11 15:1x, Leandro) ORDEN de capas = primero CARTEL, después SUB: el sub va ENCIMA del cartel en TODAS las piezas. Hasta el merge de `sub-encima-default`: `\"sub_encima_cartel\": true` en `_edicion.json[\"_default\"]` de cada tanda nueva. Remotion → orden viejo con aviso. Entregadas no se re-renderizan → `reglas/SUBS-CARTELES-OVERLAYS.md` § ORDEN de capas.",
+  "recordatorio": "(01-11) ORDEN de capas: primero CARTEL, después SUB (sub ENCIMA del cartel en todas las piezas; hasta el merge de `sub-encima-default`, `\"sub_encima_cartel\": true` en `_default`) → reglas/SUBS-CARTELES-OVERLAYS.md"
+}
