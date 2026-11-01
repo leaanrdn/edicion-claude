@@ -516,3 +516,4 @@
 - (01-11) HOOK: sin 3D anatómico de detalle (músculo/tensor → al CUERPO); pitido = oreja · ondas rojas · oído en corte · sonido+b-roll (01-11) → reglas/FOUNDER-GRABACION-REAL.md § PITIDO
 - (01-11) Pitido en hook: `pitido/first pitido/` vale (nunca usado) y es la inspiración de los prompts de Flow (01-11) → reglas/FOUNDER-GRABACION-REAL.md § PITIDO
 - (01-11) Texto EVENTUAL: NUNCA DM Serif Display (ni cursiva Instrument Serif) (01-11) → reglas/SUBS-CARTELES-OVERLAYS.md
+- (01-11) Prompt IMAGEN de b-roll ACTING/SELFIE en lugar PÚBLICO real → al final «plano muy cercano, like snapshot low-angle.» (no avatar) (01-11) → reglas/PROMPTS-E-IMAGENES.md
