@@ -12,6 +12,8 @@ DECLARÓ esté de verdad en el mp4. Un re-quemado (`--desde subs|cartel|fx`) bor
           (270x480) >= mínimo en todos (un re-encode de la misma base da 0,0 %).
         · tipo `audio_linea` (tinnitus): la línea de la banda (4 kHz) sube >= N dB contra la base Y su prominencia sobre la banda de
           referencia sube >= N dB (DIFERENCIAL: el umbral absoluto falla, el prototipo lo mostró: la voz ya tiene 4 kHz).
+          01-11: con `sonido` declarado (grillo…) se miden las bandas de ESE sonido (`presencia.bandas_de` del registro →
+          scripts/comun/decisiones/sonidos_tinnitus.json); sin `sonido`, las de 4 kHz de siempre.
       Sin `post_fx` declarado, o sin `_pre_post.mp4` (pieza anterior a post_fx): «no aplica» (no hay nada que medir).
   (b) `edit/zooms.json` aplicado: en cada ventana de zoom algún cuadro de `av_nosubs.mp4` difiere de `av_nosubs_sin_zoom.mp4`
       (|Δ| medio >= 1,0 y >= 2,5 x el ruido de un cuadro fuera de toda ventana). Sin `av_nosubs_sin_zoom.mp4` o sin zooms: no aplica.
@@ -77,15 +79,28 @@ def audio(v, t0, t1):
     return np.frombuffer(r.stdout, np.float32)
 
 
-def linea_4k(x):
-    """(potencia de la línea 3.900-4.100 Hz, prominencia en dB sobre la mediana de 3,5-4,5 kHz)."""
+def linea_4k(x, linea=None, ref=None):
+    """(potencia de la línea 3.900-4.100 Hz, prominencia en dB sobre la mediana de 3,5-4,5 kHz). 01-11: `linea`/`ref` = las bandas
+    de OTRO sonido (grillo: 4,5-4,7 / 4,1-5,1 kHz, de scripts/comun/decisiones/sonidos_tinnitus.json); sin ellas, las globales."""
+    linea, ref = linea or LINEA_HZ, ref or REF_HZ
     if len(x) < 1024:
         return 0.0, 0.0
     f = np.fft.rfftfreq(len(x), 1 / SR)
     P = np.abs(np.fft.rfft(x * np.hanning(len(x)))) ** 2
-    pico = float(P[(f >= LINEA_HZ[0]) & (f <= LINEA_HZ[1])].max())
-    med = float(np.median(P[(f >= REF_HZ[0]) & (f <= REF_HZ[1])])) + 1e-20
+    pico = float(P[(f >= linea[0]) & (f <= linea[1])].max())
+    med = float(np.median(P[(f >= ref[0]) & (f <= ref[1])])) + 1e-20
     return pico, 10 * np.log10(max(pico, 1e-20) / med)
+
+
+def bandas_paso(p, spec):
+    """(linea_hz, ref_hz) del paso: `presencia.bandas_de` = parámetro con el sonido (sonido_tinnitus.bandas); None/legado → globales."""
+    k = (spec.get("presencia") or {}).get("bandas_de")
+    if not k or not p.get(k):
+        return LINEA_HZ, REF_HZ
+    sys.path.insert(0, str(EDIC / "scripts" / "comun"))
+    import sonido_tinnitus as ST
+    b = ST.bandas(p[k])
+    return (LINEA_HZ, REF_HZ) if b is None else b
 
 
 def frac_distinta(a, b):
@@ -113,10 +128,16 @@ def chequeo_a(edit, ent, base, pasos, v):
             continue
         t0, t1 = w[0], min(w[1], d_ent - 0.05)
         if tipo == "audio_linea":
-            pe, ge = linea_4k(audio(ent, t0, t1))
-            pb, gb = linea_4k(audio(base, t0, t1))
+            try:
+                lin, ref = bandas_paso(p, spec)
+            except ValueError as e:
+                rojo.append(f"!! post_fx «{p.get('paso')}»: {e}")
+                continue
+            pe, ge = linea_4k(audio(ent, t0, t1), lin, ref)
+            pb, gb = linea_4k(audio(base, t0, t1), lin, ref)
             sube, prom = 10 * np.log10(max(pe, 1e-20) / max(pb, 1e-20)), ge - gb
-            msg = f"{etq} {t0:g}-{t1:g} s: línea {LINEA_HZ[0] / 1000:g}-{LINEA_HZ[1] / 1000:g} kHz {sube:+.1f} dB · prominencia {prom:+.1f} dB (piden >= {DB_TONO:g})"
+            son = f" ({p['sonido']})" if p.get("sonido") else ""
+            msg = f"{etq}{son} {t0:g}-{t1:g} s: línea {lin[0] / 1000:g}-{lin[1] / 1000:g} kHz {sube:+.1f} dB · prominencia {prom:+.1f} dB (piden >= {DB_TONO:g})"
             bien = sube >= DB_TONO and prom >= DB_TONO
             (ok if bien else rojo).append(msg if bien else f"!! FALTA el {etq} · " + msg)
         else:

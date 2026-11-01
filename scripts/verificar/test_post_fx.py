@@ -103,12 +103,13 @@ chk("NEUTRO: sin post_fx rc 0, entregable idéntico, sin _pre_post ni sidecar",
 
 # ── 3. declarar / plan / quitar ──────────────────────────────────────────────────────────────────────────────────────────────
 TONO_OK = (EDIC / "SONIDOS" / "sonido tinnitus" / "tinnitus-4000hz.mp3").exists() or (EDIC / "SONIDOS" / "tinnitus-4000hz.mp3").exists()
-r1 = run([EDIC / "scripts/componer/post_fx.py", T, "ad1", "--agregar", "tinnitus", "--t0", "2.0", "--t1", "3.0", "--db", "18"])
+# 01-11: ventanas de 1,3 s (antes 2,0-3,0 = 1,0 s: desde el mínimo de 1,2 s del 24-10 tinnitus_en_clip las rechazaba y el test se caía)
+r1 = run([EDIC / "scripts/componer/post_fx.py", T, "ad1", "--agregar", "tinnitus", "--t0", "2.0", "--t1", "3.3", "--db", "18"])
 r2 = run([EDIC / "scripts/componer/post_fx.py", T, "ad1", "--agregar", "insert_recuadro", "--imagen", IMG, "--desde", "1.0", "--hasta", "2.0",
           "--ancho-pct", "38", "--y", "300"])
 pf = leer_ed()["ad1"].get("post_fx", [])
 chk("agregar: dos pasos declarados (tono primero, recuadro después)", r1.returncode == 0 and r2.returncode == 0 and [p["paso"] for p in pf] == ["tinnitus", "insert_recuadro"], r1.stdout + r1.stderr + r2.stdout + r2.stderr)
-run([EDIC / "scripts/componer/post_fx.py", T, "ad1", "--agregar", "tinnitus", "--t0", "2.0", "--t1", "3.0", "--db", "20"])
+run([EDIC / "scripts/componer/post_fx.py", T, "ad1", "--agregar", "tinnitus", "--t0", "2.0", "--t1", "3.3", "--db", "20"])
 pf = leer_ed()["ad1"]["post_fx"]
 chk("agregar: mismo paso+ventana REEMPLAZA, no duplica", len(pf) == 2 and [p for p in pf if p["paso"] == "tinnitus"][0]["db"] == 20)
 rp = run([EDIC / "scripts/componer/post_fx.py", T, "ad1", "--plan", "--out", ENT])
@@ -121,7 +122,7 @@ rx = run([EDIC / "scripts/componer/post_fx.py", T, "ad1", "--agregar", "paso_que
 chk("agregar: paso fuera del registro → rc 2", rx.returncode == 2, rx.stdout)
 run([EDIC / "scripts/componer/post_fx.py", T, "ad1", "--quitar", "2"])
 chk("quitar N saca el paso del --plan", [p["paso"] for p in leer_ed()["ad1"]["post_fx"]] == ["insert_recuadro"])
-run([EDIC / "scripts/componer/post_fx.py", T, "ad1", "--agregar", "tinnitus", "--t0", "2.0", "--t1", "3.0"])
+run([EDIC / "scripts/componer/post_fx.py", T, "ad1", "--agregar", "tinnitus", "--t0", "2.0", "--t1", "3.3"])
 
 # ── 4. aplicar + presencia + idempotencia ───────────────────────────────────────────────────────────────────────────────────
 if not TONO_OK:
@@ -172,7 +173,7 @@ else:
     MALA.write_text("no soy una imagen", encoding="utf-8")
     escribir_ed({**leer_ed(), "ad1": {**leer_ed()["ad1"], "post_fx": [{"paso": "insert_recuadro", "imagen": str(IMG), "desde": 1, "hasta": 2, "y": 300},
                                                                       {"paso": "insert_recuadro", "imagen": str(MALA), "desde": 2.5, "hasta": 3.5, "y": 300},
-                                                                      {"paso": "tinnitus", "t0": 2.0, "t1": 3.0}]}})
+                                                                      {"paso": "tinnitus", "t0": 2.0, "t1": 3.3}]}})
     rf = run([EDIC / "scripts/componer/post_fx.py", T, "ad1", "--aplicar", "--out", ENT])
     chk("un paso falla a mitad (imagen corrupta) → rc 1, el entregable NO se toca y no quedan temporales",
         rf.returncode == 1 and sha(ENT) == hv and not list((T / "ad1/edit").glob("_post_fx_tmp*")), rf.stdout[-300:])

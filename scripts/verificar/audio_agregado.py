@@ -15,6 +15,8 @@ Cómo mide (todo en mono 16 kHz, hasta `timeline.out_end`):
   2. TONOS: bin espectral ESTABLE ≥ 0,3 s con prominencia > `--umbral-tono` dB (default 15) sobre su entorno, en el entregable y en el
      residuo. Un tono que también está en `edit/spine.wav` (la voz sola: vocal sostenida, armónico) se descarta como voz. Control positivo
      interno: el mismo detector tiene que ver un seno de 4 kHz a −26 dBFS agregado; si no lo ve, el resultado vale «NO VERIFICADO».
+     01-11: un tono que es la LÍNEA de un tinnitus DECLARADO en `_sonido_broll.json` (±60 Hz de sus `lineas_hz`: 4 kHz, o el grillo
+     4,6/6,3 kHz) y cae DENTRO de su ventana (±0,6 s) se acepta (antes era rojo aunque estuviera declarado); fuera de ella sigue rojo.
 Sale 1 si hay residuo fuera de lo declarado o un tono que no es la voz. Sólo lee; no escribe nada.
 """
 import json
@@ -84,6 +86,21 @@ def tonos(x, umbral):
     return out
 
 
+def lineas_de(s):
+    """Hz de las líneas de un tinnitus de _sonido_broll.json: `lineas_hz` (lo escribe tinnitus_en_clip desde el 01-11), si no las
+    del `sonido` en scripts/comun/decisiones/sonidos_tinnitus.json; sin nada = el tono de siempre (4 kHz)."""
+    if s.get("lineas_hz"):
+        return [float(x) for x in s["lineas_hz"]]
+    try:
+        _c = Path(__file__).resolve().parents[1] / "comun"
+        if str(_c) not in sys.path:
+            sys.path.append(str(_c))
+        import sonido_tinnitus as ST
+        return [float(x) for x in ST.lineas(s.get("sonido"))]
+    except Exception:   # noqa: BLE001
+        return [4000.0]
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     def opc(n, d):
@@ -116,10 +133,12 @@ def main():
     k = min(int(12 * SR), n)
     g = float(np.dot(A[:k], B[:k]) / max(1e-9, np.dot(B[:k], B[:k])))
     R = A - g * B
-    decl = []
+    decl, lin_decl = [], []
     try:
         for s in json.loads((e / "_sonido_broll.json").read_text(encoding="utf-8")).get("sonidos", []):
             decl.append((float(s["t0"]) - 0.6, float(s["t1"]) + 0.6, s.get("tipo", "?")))
+            if s.get("tipo") == "tinnitus":           # 01-11: sus líneas (4 kHz, o las del sonido elegido: grillo 4,6/6,3 kHz)
+                lin_decl.append((float(s["t0"]) - 0.6, float(s["t1"]) + 0.6, s.get("sonido") or "4000", lineas_de(s)))
     except Exception:   # noqa: BLE001
         pass
     rojos = []
@@ -132,15 +151,23 @@ def main():
             rojos.append(f"residuo {dr - dv:+.1f} dB de la voz en {t:.1f}-{t + 0.5:.1f} s, fuera de lo declarado en _sonido_broll.json")
     voz = tonos(audio(spine, dur), umbral) if spine.exists() else []
     t_ent = tonos(A, umbral) + [("residuo",) + x for x in tonos(R, umbral)]
+    aceptados = []
     for x in t_ent:
         quien, (a0, a1, hz, p) = ("entregable", x) if x[0] != "residuo" else ("residuo", x[1:])
-        if not any(abs(hz - v[2]) <= 40 and a0 < v[1] and v[0] < a1 for v in voz):
-            rojos.append(f"tono estable de {hz:.0f} Hz ({p:.0f} dB) en {a0:.2f}-{a1:.2f} s en el {quien}, que no está en la voz sola")
+        if any(abs(hz - v[2]) <= 40 and a0 < v[1] and v[0] < a1 for v in voz):
+            continue
+        dl = next((d for d in lin_decl if d[0] <= a0 and a1 <= d[1] and any(abs(hz - L) <= 60 for L in d[3])), None)
+        if dl:                                         # el tinnitus DECLARADO (su línea, dentro de su ventana): no es un rojo
+            aceptados.append(f"{dl[2]} {hz:.0f} Hz {a0:.2f}-{a1:.2f} s ({quien})")
+            continue
+        rojos.append(f"tono estable de {hz:.0f} Hz ({p:.0f} dB) en {a0:.2f}-{a1:.2f} s en el {quien}, que no está en la voz sola")
     # control positivo: un seno de 4 kHz a −26 dBFS agregado se tiene que ver
     ctl = A + 0.05 * np.sin(2 * np.pi * 4000 * np.arange(len(A)) / SR).astype(np.float32)
     ok_ctl = any(abs(hz - 4000) <= 40 for _, _, hz, _ in tonos(ctl[:int(6 * SR)], umbral))
     print(f"== {ad}: entregable vs _sonido_broll_base · retardo {lag / SR * 1000:+.0f} ms · ganancia {20 * np.log10(abs(g) + 1e-9):+.1f} dB · "
           f"declarado: {', '.join(f'{t} {a + 0.6:.1f}-{b - 0.6:.1f}' for a, b, t in decl) or 'nada'}")
+    if aceptados:
+        print(f"   tinnitus declarado (tono aceptado): {len(aceptados)} tramo(s) · " + " · ".join(aceptados[:6]))
     for r in rojos:
         print("   !!", r)
     if not ok_ctl:
