@@ -6,6 +6,7 @@
     python scripts/analisis/costo_edicion_tanda.py R69 --cerrar          # mide, guarda el informe y cierra el registro
     python scripts/analisis/costo_edicion_tanda.py R68 --desde "2026-10-01 22:00" --hasta "2026-10-04 12:00"
     python scripts/analisis/costo_edicion_tanda.py FOUNDER-H61-RENOVADA-5 --desde "2026-10-22 21:00" --hasta "2026-10-23 02:30"
+    python scripts/analisis/costo_edicion_tanda.py "H66 R4" --cerrar      # FOUNDER-H66-R4-*: también «H66-R4» o la ruta FOUNDER/…
 
 Leandro 04-10: «cuántos tokens gasta Claude en la edición de una renovada… estimados correctos, no alejados;
 agenda un registro para la próxima renovada a editar».
@@ -20,6 +21,11 @@ TRES UNIDADES, siempre juntas (auditoría 24-10; antes cada medidor decía una y
 - COORDINADOR: cada paso de una sesión principal se atribuye al TEMA del último pedido de Leandro en esa sesión
   (un pedido que nombra la tanda lo fija; uno que nombra otra lo cambia; «sigue» hereda) y se cuenta SÓLO dentro de la
   ventana --desde/--hasta. Cada pedido se clasifica además en EDICION / ESTADO / REGLAS / ENTREGA / COSTO.
+  ⭐ 01-11 FOUNDER-H<NN>-R<n>-* (las R de una H se editan EN PARALELO en el mismo chat, «H66-H69»): el tema por pedido daba
+  COORDINADOR 0 (ningún pedido nombra la R: «seguí con la cola») → se cuenta POR PASO: el paso cuyo texto (pedido, prompt de
+  agente, comando, ruta) nombra la R (`FOUNDER-H66-R4`, «H66 R4», «H66-R4», …/FOUNDER/FOUNDER-H66-R4-…) y los que lo siguen hasta
+  que otro paso nombre OTRA R. Los agentes de TODAS las sesiones se toman por rótulo (también los de otro chat).
+  Nombre: «H66 R4» / «H66-R4» / la ruta con FOUNDER/ → FOUNDER-H66-R4-<NOMBRE> (`costo_edicion.info_tanda`).
   Un RESUMEN DE COMPACTACIÓN y las líneas del arnés (isMeta, task-notification, peer, «[Request interrupted») NO son
   pedidos: heredan tema y clase (28-10: los resúmenes se llevaban la clase COSTO); sólo una sesión que ARRANCA con el
   resumen toma el tema de su «Current Work». «al finalizar…, h68» no cambia el tema; «H66-H69» (rango) no nombra tanda.
@@ -144,6 +150,36 @@ def _tema(t, t_ped, infos, on):
     return on
 
 
+# 01-11: FOUNDER-H<NN>-R<n>-*: dos renovadas se coordinan en la MISMA sesión, a la par (H66 R4 + H68 R3 el 31-10) y Leandro
+# casi nunca nombra la tanda en sus pedidos («ad3 está hace un rato igual»). El tema se fija además PASO A PASO: un paso del
+# coordinador (texto + inputs de sus herramientas) que nombra ESTA tanda la prende; uno que nombra OTRA renovada la apaga;
+# los que no nombran ninguna heredan. Sólo para FOUNDER-H<NN>-R<n> (las R<NN>/H viejas no cambian de número).
+OTRA_R = re.compile(r"FOUNDER-CUERPO-H\d+|(?<![A-Z0-9])(?:FOUNDER-)?H\d{2,3}[\s\-_/·]*R(?:ENOVADA)?[\s\-_]*\d+(?!\d)", re.I)
+
+
+def _texto_paso(m):
+    """Texto de una línea assistant: bloques de texto + inputs de tool_use (lo que el coordinador ESCRIBE/LANZA)."""
+    out = []
+    for c in m.get("content") or []:
+        if isinstance(c, dict):
+            if c.get("type") == "text":
+                out.append(c.get("text") or "")
+            elif c.get("type") == "tool_use":
+                out.append(json.dumps(c.get("input") or {}, ensure_ascii=False))
+    return "\n".join(out)
+
+
+def _nombra_paso(t, t0, infos):
+    """(nombra ESTA tanda —o su cuerpo, desde su propio inicio—, nombra OTRA renovada) en el texto de un paso."""
+    t = PARAGUAS_TXT.sub(" ", t)
+    esta = False
+    for i, d0 in infos:
+        if i["rx_mencion"].search(t) and (d0 is None or not t0 or t0 >= d0):
+            esta = True
+        t = i["rx_mencion"].sub(" ", t)
+    return esta, bool(OTRA_R.search(t))
+
+
 def coordinador(p, info, desde, hasta, extra=()):
     """Pasos de una sesión principal atribuidos a la tanda (por tema del último pedido), DENTRO de la ventana.
     `extra` = [(info, desde_propio)]: otras tandas que entran en la cuenta (el CUERPO de un FOUNDER) — una sola pasada,
@@ -151,15 +187,49 @@ def coordinador(p, info, desde, hasta, extra=()):
     Sólo si la sesión ARRANCA con el resumen (continuación en otro archivo: no hay pedido previo) el tema sale de su
     «Current Work / Optional Next Step». (Medido 28-10: tomar el tema de ESA cola en mitad de sesión se equivocaba — nombra
     los agentes de fondo: 17 M de H66 iban a H67.)
+    01-11: FOUNDER-H<NN>-R<n>-* además PASO A PASO (OTRA_R, arriba): el paso que nombra esta tanda cuenta y la prende; el
+    que nombra otra renovada no cuenta y la apaga; el resto hereda.
     → (por_clase, por_cat, msgs) con msgs en el formato de transcripts_claude.unidades()."""
     infos = [(info, None)] + list(extra)
     on, clase, hubo_pedido = False, "EDICION", False
     grupos, orden = {}, []
+    por_paso = bool(_R_FOUNDER.match(info.get("clave") or ""))
+    pend = []                                      # por_paso: líneas assistant del paso en curso (mismo message.id)
+
+    def cerrar_paso():
+        nonlocal on
+        if not pend:
+            return
+        d0_, m0_ = pend[0]
+        mid_ = m0_.get("id") or d0_.get("uuid")
+        txt = "\n".join(_texto_paso(m_) for _, m_ in pend)
+        esta, otra = _nombra_paso(txt, ts(d0_.get("timestamp")), infos)
+        cuenta = True if esta else (False if otra else on)
+        if esta and not otra:
+            on = True
+        elif otra and not esta:
+            on = False
+        if cuenta:
+            if mid_ not in grupos:
+                grupos[mid_] = dict(u=m0_["usage"], tools=[], ts=d0_.get("timestamp"), clase=clase, modelo=m0_.get("model") or "")
+                orden.append(mid_)
+            for _, m_ in pend:
+                grupos[mid_]["tools"] += [c for c in (m_.get("content") or []) if isinstance(c, dict) and c.get("type") == "tool_use"]
+        pend.clear()
+
     for l in p.read_text(encoding="utf-8", errors="replace").splitlines():
         try:
             d = json.loads(l)
         except Exception:
             continue
+        if por_paso:
+            m = d.get("message") or {}
+            if d.get("type") == "assistant" and m.get("usage"):
+                if pend and (m.get("id") or d.get("uuid")) != (pend[0][1].get("id") or pend[0][0].get("uuid")):
+                    cerrar_paso()
+                pend.append((d, m))
+                continue
+            cerrar_paso()
         if d.get("type") == "user" and es_resumen(d):
             cola = None if hubo_pedido else cola_resumen(_texto_user(d) or "")
             if cola is not None:
@@ -179,6 +249,7 @@ def coordinador(p, info, desde, hasta, extra=()):
             grupos[mid] = dict(u=m["usage"], tools=[], ts=d.get("timestamp"), clase=clase, modelo=m.get("model") or "")
             orden.append(mid)
         grupos[mid]["tools"] += [c for c in (m.get("content") or []) if isinstance(c, dict) and c.get("type") == "tool_use"]
+    cerrar_paso()
     por_clase, por_cat, msgs = defaultdict(float), defaultdict(float), []
     for mid in orden:
         g = grupos[mid]

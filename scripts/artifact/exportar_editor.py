@@ -465,6 +465,46 @@ MUS_DIR = EDIC / "MUSIC"
 REF_PICO = 0.9      # pico de la mezcla (alimiter 0.9): a esa altura se dibuja la onda de SONIDOS
 
 
+def _tinnitus_pcm(sonido, dur):
+    """(pcm 8 kHz de `dur` s, nombre para el editor) del sonido de tinnitus que registró `_sonido_broll.json` (`sonido`: nombre del
+    registro `decisiones/sonidos_tinnitus.json` o ruta; sin la clave = el tono de 4 kHz de siempre). 01-11: antes decía «Tinnitus
+    4000 Hz» y dibujaba el tono para TODO tinnitus (H66 R4 ad4 lleva grillo). El grillo dura 1,5 s → se arma con el MISMO loop
+    que se mezcló (`sonido_tinnitus.senal`, a 48 kHz) y se dibuja su ENVOLVENTE: a 8 kHz el grillo (4,6 kHz) queda arriba de
+    Nyquist y salía MUDO (medido: rms 0,0000). El 4000 (legado) se dibuja como siempre."""
+    import numpy as np
+    n8 = max(1, int(dur * SR8))
+    try:
+        import sonido_tinnitus as ST
+        spec = ST.resolver(sonido)
+    except Exception:  # noqa: BLE001  registro ilegible / sonido que ya no existe → se dice cuál era, sin onda inventada
+        if sonido:
+            return np.zeros(n8, dtype=np.float32), f"Tinnitus {Path(str(sonido)).stem}"
+        spec = None
+    if spec is None or spec.get("legado"):
+        tono = next((p for p in (SND_DIR / "tinnitus-4000hz.mp3", SND_DIR / "sonido tinnitus" / "tinnitus-4000hz.mp3")
+                     if p.exists()), SND_DIR / "sonido tinnitus" / "tinnitus-4000hz.mp3")    # 18-10: vive en la subcarpeta
+        return _pcm(tono, 0.0, dur), "Tinnitus 4000 Hz"
+    base = Path(spec["nombre"]).stem if spec.get("archivo_suelto") else spec["nombre"]
+    nombre = base if base.lower().startswith("tinnitus") else f"Tinnitus {base}"
+    try:
+        x = ST.senal(spec, n8 * 6, 1, sr=SR8 * 6)[:, 0].astype(np.float64)
+    except Exception:  # noqa: BLE001
+        return np.zeros(n8, dtype=np.float32), nombre
+    # cada ms del sonido real (48 muestras) → 8 muestras: la 1.ª = su PICO y las otras 7 = ±c con la energía que falta, así el pico
+    # de 50 ms (`_picos`, lo que se dibuja) y el RMS de los 50 ms más fuertes (`_rms_loud`, la ganancia de `poner`) son EXACTOS
+    m = len(x) // 48
+    blk = x[:m * 48].reshape(m, 48)
+    pk = np.abs(blk).max(axis=1)
+    c = np.sqrt(np.maximum(0.0, 8.0 * np.square(blk).mean(axis=1) - pk ** 2) / 7.0)
+    a8 = np.empty((m, 8))
+    a8[:, 0] = pk
+    a8[:, 1:] = c[:, None] * np.array([-1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0])
+    a = np.zeros(n8, dtype=np.float32)
+    k = min(n8, m * 8)
+    a[:k] = a8.reshape(-1)[:k]
+    return a, nombre
+
+
 def _pcm(src, ss=0.0, dur=None):
     """float32 mono 8 kHz de un audio/video; None si no hay pista."""
     cmd = ["ffmpeg", "-v", "error"] + (["-ss", f"{ss:.3f}"] if ss else []) + ["-i", str(src)]
@@ -596,9 +636,7 @@ def capas_audio(T, p, r, e, job, fin, tl):
         t0, t1 = float(s["t0"]), float(s["t1"])
         objetivo = 10 ** ((float(s.get("voz_db", -9)) - float(s.get("db_bajo_voz", 12))) / 20)
         if s.get("tipo") == "tinnitus":
-            tono = next((p for p in (SND_DIR / "tinnitus-4000hz.mp3", SND_DIR / "sonido tinnitus" / "tinnitus-4000hz.mp3")
-                         if p.exists()), SND_DIR / "sonido tinnitus" / "tinnitus-4000hz.mp3")    # 18-10: vive en la subcarpeta
-            a, nombre = _pcm(tono, 0.0, t1 - t0), "Tinnitus 4000 Hz"
+            a, nombre = _tinnitus_pcm(s.get("sonido"), t1 - t0)      # 01-11: el sonido USADO (grillo / 4000 / archivo), no siempre 4000 Hz
         else:
             q = _clip_ruta(s.get("clip", ""), r)
             a, nombre = (_pcm(q, 0.0, t1 - t0) if q else None), "Ambiente del b-roll"

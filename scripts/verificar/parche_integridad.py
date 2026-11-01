@@ -16,7 +16,8 @@ a) CORTES (por cuadro)
    a2  FUERA de la ventana: cada AU H.264 idéntica byte a byte (el stream se COPIÓ) y cada cuadro decodificado idéntico
        (54×96 gris, igualdad exacta)
    a3  los 3 cuadros de solape a cada lado del empalme (dentro de la ventana, fuera de `--cambio`): PSNR(nuevo, viejo) ≥ umbral
-       en luma a resolución completa → ni un cuadro corrido
+       en luma a resolución completa → ni un cuadro corrido. 01-11: si la ventana es el VIDEO ENTERO (no hay solape posible: hook
+       con el cartel de punta a punta) → «a3 alineación»: ningún vecino ±1/±2 le gana al cuadro propio (`alineacion_entera`)
    a4  empalme sin cuadro duplicado ni perdido: diferencia consecutiva en F0−3…F0+3 y F1−3…F1+3 ≈ la del viejo, y ningún par
        idéntico donde el viejo no lo era
    a5  `bordes_broll.py` entero (A-ROLL ASOMA / B-ROLL AUSENTE / CORTE DESFASADO)
@@ -63,6 +64,16 @@ def leer_cuadros(video, idx, w=270, h=480):
     cuantización de dos codificaciones independientes, que a resolución completa deja el PSNR en ~35 dB aunque el cuadro sea el
     mismo; un cuadro CORRIDO sigue distinguiéndose por el vecino, ver a3)."""
     idx = sorted(set(int(i) for i in idx))
+    if len(idx) > 40:
+        # 01-11: ffmpeg no arma un `select` con ~100+ términos eq() («Error initializing filters / Cannot allocate memory») →
+        # de a 40 (antes devolvía None = «no pude decodificar» en ventanas largas)
+        out = {}
+        for j in range(0, len(idx), 40):
+            parte = leer_cuadros(video, idx[j:j + 40], w, h)
+            if parte is None:
+                return None
+            out.update(parte)
+        return out
     sel = "+".join(f"eq(n\\,{i})" for i in idx)
     esc = "" if (w, h) == (1080, 1920) else f"scale={w}:{h}:flags=area,"
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(video), "-an", "-vf", f"select='{sel}',{esc}format=gray",
@@ -73,6 +84,38 @@ def leer_cuadros(video, idx, w=270, h=480):
         return None
     a = np.frombuffer(raw[:n * tam], np.uint8).reshape(n, h, w).astype(np.float32)
     return {i: a[k] for k, i in enumerate(idx)}
+
+
+def alineacion_entera(viejo, nuevo, na, R):
+    """01-11 a3 cuando la ventana es el VIDEO ENTERO (hook de ~6 s con el cartel de punta a punta: H66-R4 ad2) y por eso no hay
+    cuadros de solape: el cambio de texto baja el PSNR por igual contra el cuadro propio y contra los vecinos, pero un CORRIMIENTO
+    hace que un vecino gane. Verde = en ningún cuadro muestreado un vecino (±1, ±2) le gana al propio por > 0,3 dB y el propio gana
+    en ≥ 50 % de los cuadros no quietos. Medido ad2: correcto 51/56 gana el propio, máx. margen de un vecino 0,00 dB · corrido 1
+    cuadro: 0/56, el vecino gana por hasta 23,4 dB."""
+    paso = max(3, na // 120)
+    ks = list(range(2, na - 2, paso))
+    vec = sorted({k + d for k in ks for d in (-2, -1, 0, 1, 2) if 0 <= k + d < na})
+    pa, pb = leer_cuadros(viejo, vec), leer_cuadros(nuevo, ks)
+    if pa is None or pb is None or not ks:
+        R("a3 alineación (ventana = video entero)", False, "no pude decodificar los cuadros")
+        return
+    gana, mov, malos = 0, 0, []
+    for k in ks:
+        v0 = psnr(pb[k], pa[k])
+        vd = {d: psnr(pb[k], pa[k + d]) for d in (-2, -1, 1, 2) if k + d in pa}
+        if all(psnr(pa[k], pa[k + d]) > 50 for d in (-1, 1) if k + d in pa):
+            continue                     # cuadro quieto: un corrimiento no se ve
+        mov += 1
+        d_m, v_m = max(vd.items(), key=lambda x: x[1])
+        if v_m > v0 + 0.3:
+            malos.append((k, d_m, round(v_m, 1), round(v0, 1)))
+        elif v0 > v_m + 0.05:
+            gana += 1
+    ok = not malos and (mov == 0 or gana >= 0.5 * mov)
+    R("a3 alineación (ventana = video entero, sin solape): cada cuadro nuevo se parece más a su cuadro viejo que a los vecinos",
+      ok, f"{len(ks)} cuadros muestreados · {mov} con movimiento · el propio gana en {gana}"
+      + (f" · CORRIDOS (k, desfase, psnr vecino, psnr propio): {malos[:8]}" if malos else "")
+      + (" · todo quieto: un corrimiento no se vería" if mov == 0 else ""))
 
 
 def psnr(a, b):
@@ -103,7 +146,9 @@ def gates_video(viejo, nuevo, f0, f1, cambio, delta, psnr_min, R):
     # a3 · solape
     c0, c1 = cambio if cambio else (f0, f1)
     sol = [k for k in list(range(f0, min(f0 + 3, f1))) + list(range(max(f1 - 3, f0), f1)) if not (c0 <= k < c1)]
-    if not sol:
+    if not sol and f0 == 0 and f1 == na and delta == 0:
+        alineacion_entera(viejo, nuevo, na, R)
+    elif not sol:
         R("a3 solape PSNR", False, "los bordes de la ventana caen dentro de lo que se cambió: no hay cuadros de solape comparables")
     else:
         vec = sorted({k + d for k in sol for d in (-2, -1, 0, 1, 2) if 0 <= k + d < na})
@@ -203,9 +248,18 @@ def ventanas_lag(x, y, t_ini, t_fin, paso=2.0, maxlag_ms=150, off_y=0.0):
     return out
 
 
-def gates_audio(viejo, nuevo, edit, musica, mus_off, av, lufs, R, sin_av=False):
+def gates_audio(viejo, nuevo, edit, musica, mus_off, av, lufs, R, sin_av=False, copiado=False):
     dv, da = dur_stream(nuevo, "v:0"), dur_stream(nuevo, "a:0")
-    R("c largo del audio = largo del video (±1 cuadro)", abs(dv - da) <= 1 / FPS + 1e-4, f"video {dv:.4f} s · audio {da:.4f} s")
+    ok_c = abs(dv - da) <= 1 / FPS + 1e-4
+    det_c = f"video {dv:.4f} s · audio {da:.4f} s"
+    if not ok_c and copiado:
+        # 01-11 (H66-R4 ad1): con el audio COPIADO del entregable (b0) la diferencia de largo, si ya la traía el entregable, NO la
+        # puso el parche → verde si los dos largos son los del anterior (se informa; antes: rojo y ruta completa por algo ajeno)
+        dvo, dao = dur_stream(viejo, "v:0"), dur_stream(viejo, "a:0")
+        if abs(dv - dvo) < 1e-3 and abs(da - dao) < 1e-3:
+            ok_c = True
+            det_c += f" · ⓘ ya lo traía el entregable anterior (video {dvo:.4f} · audio {dao:.4f}): el parche copió el audio, no lo cambió"
+    R("c largo del audio = largo del video (±1 cuadro)", ok_c, det_c)
     xn = audio_mono(nuevo)
     xo = audio_mono(viejo)
     # b4 · nuevo vs anterior
@@ -407,7 +461,8 @@ def main():
         ok0, det0 = audio_identico(a.viejo, a.nuevo)
         R("b0 audio del nuevo = el del anterior, paquete por paquete (el parche lo copió; no se re-mezcló)", ok0, det0)
     if not a.sin_audio:
-        gates_audio(a.viejo, a.nuevo, a.edit, musica, mo, av, lufs, R)
+        gates_audio(a.viejo, a.nuevo, a.edit, musica, mo, av, lufs, R,
+                    copiado=bool(a.audio_copiado and res and any(r[0].startswith("b0") and r[1] for r in res)))
     rojos = [r for r in res if not r[1]]
     print(f"== {'ROJO: ' + str(len(rojos)) + ' control(es) — NO se entrega el parche' if rojos else 'VERDE: ' + str(len(res)) + ' controles'}")
     sys.exit(1 if rojos else 0)

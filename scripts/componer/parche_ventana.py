@@ -29,9 +29,21 @@ Capas (misma cadena que `editar.py`, sin los pasos que no hacen falta):
 Gates NO declarables: `scripts/verificar/parche_integridad.py` (cuadros idénticos fuera de la ventana, solape sin corrimiento, sin
 duplicados, música constante ±1 ms, voz en sincronía, bordes_broll). Rojo = no se aplica.
 
-NO SOPORTADO (sale con error, «usar la ruta completa»): ventana que toca los primeros 0,4 s (apertura agresiva) · el cartel/rótulos
-declarados · zoom / pantalla verde / insert de compose.json con la capa video · presets con sfx · fx con sonido en las luces ·
-cambio del HABLA (`--habla`: mapeo de todos los json de tiempos, sin hacer) · pieza sin `final` previo.
+⭐ 01-11 (Leandro, H66-R4 ad2: «necesitás rehacer todo el video para corregir ese simple error del cartel y sub» · «van +28 min cada
+corrección»): un cambio SÓLO de la capa de texto (orden sub/cartel, posición, color del cartel) va por ventana (`--capas texto`):
+  · `"sub_encima_cartel": true` → misma inversión que `editar.py`: base SIN subs [F0,F1) (sin pérdida) → carteles → master.ass
+    ENCIMA (`setpts=(N+F0)`, `venc(job.crf)` = `sub_encima_cartel.quemar`) → apertura → fx.
+  · cartel SIN `--tapar-cabeza` (mide el pelo/mentón en `av_nosubs_prebroll.mp4`): la ventana va con TIEMPOS ABSOLUTOS (relleno
+    negro de F0 cuadros sin pérdida + el a-roll, master.ass, timeline.json y sidecars del proyecto junto al clip) → mide lo MISMO
+    que el render completo; al final se quitan los F0 cuadros (sin pérdida). También arregla `--clave R:segundo` (absoluto).
+  · APERTURA POR PIEZA (§26: `apertura` / `arranque_formato`) se suma al fx como en `editar.py`. whip: F0 = 0 → el MISMO
+    `whip_chain()` sobre la ventana; F0 ≥ 6 → la pasada `venc(crf)` del pre-paso (misma cantidad de generaciones).
+  · FOUNDER (`edit/spine_fv4.wav`): con `--aplicar`, `final_sinmusica.py` se rehace solo; el completo, `hook_mas_cuerpo.py`.
+
+NO SOPORTADO (sale con error, «usar la ruta completa»): ventana que toca los primeros 0,4 s (apertura agresiva) · rótulos en la
+ventana · apertura zoom (estándar / zoom_kf / zoom_in_borroso) · zoom / pantalla verde / insert de compose.json con la capa video ·
+presets con sfx · fx con sonido en las luces · cambio del HABLA (`--habla`: mapeo de todos los json de tiempos, sin hacer) ·
+`sub_encima_cartel` con subtítulo de Remotion · pieza sin `final` previo.
 """
 import argparse
 import json
@@ -242,19 +254,53 @@ def ass_desplazado(src, dst, dt):
     Path(dst).write_text("\n".join(out), encoding="utf-8")
 
 
+def cartel_mide(c):
+    """01-11: ¿el cartel MIDE algo del video/proyecto (pelo y mentón en el a-roll, o `--clave` en segundos ABSOLUTOS)? → la ventana
+    tiene que ir con tiempos absolutos (`etapa_carteles` modo absoluto)."""
+    o = c["opts"]
+    return ("--tapar-cabeza" not in o and "--estilo renglon" not in o and "--sin-hueco" not in o) or "--clave" in o
+
+
+def _sin_perdida(src, dst, vf, frames):
+    """yuv420p SIN PÉRDIDA (libx264 -qp 0): recorte/relleno de la ventana sin sumar una generación de codificación."""
+    run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-vf", vf, "-frames:v", str(frames), "-an", "-c:v", "libx264", "-qp", "0",
+         "-preset", "ultrafast", "-pix_fmt", "yuv420p", str(dst)])
+
+
 def etapa_carteles(EC, v_in, F0, F1, carteles, N_total, WK):
     """Los carteles que caen en la ventana, UNO POR PASADA y en el orden de la pieza (= `editar.py cartel`: cada uno parte de la
     salida del anterior y re-codifica con venc(18)). Corre el MISMO texto_pantalla.py sobre el clip de la ventana con --desde/--hasta
-    corridos y un master.ass corrido. Devuelve (clip, n_pasadas)."""
+    corridos y un master.ass corrido. Devuelve (clip, n_pasadas).
+    01-11 MODO ABSOLUTO (algún cartel de la ventana `cartel_mide`): el clip se rellena ADELANTE con F0 cuadros negros (sin pérdida),
+    junto a él van el a-roll (`av_nosubs_prebroll.mp4`, enlace), master.ass, timeline.json y los sidecars `final_txt*.json` del
+    proyecto SIN correr, y el cartel usa sus `--desde/--hasta/--clave` tal cual → texto_pantalla mide el MISMO pelo/mentón/sub que
+    en el render completo; al final se quitan los F0 cuadros (sin pérdida)."""
     dt = F0 / FPS
     d = WK / "cartel"
     if d.exists():
         shutil.rmtree(d)
     d.mkdir(parents=True)
-    if (EC / "master.ass").exists():
+    en_ven = [c for c in carteles if fr(c["desde"]) < F1 and fr(c["hasta"] if c["hasta"] is not None else N_total / FPS) > F0]
+    absoluto = any(cartel_mide(c) for c in en_ven)
+    if absoluto:
+        for nom in ("av_nosubs_prebroll.mp4", "video_concat.mp4"):      # = pelo_aroll.FUENTES (el primero que exista)
+            if (EC / nom).exists():
+                try:
+                    os.link(EC / nom, d / nom)
+                except OSError:
+                    shutil.copy2(EC / nom, d / nom)
+                break
+        for f in [EC / "master.ass", EC / "timeline.json", *sorted(EC.glob("final_txt*.json"))]:
+            if f.exists():
+                shutil.copy2(f, d / f.name)
+        print(f"   cartel en MODO ABSOLUTO (mide pelo/mentón en el a-roll): relleno de {F0} cuadros + a-roll/master.ass del proyecto")
+    elif (EC / "master.ass").exists():
         ass_desplazado(EC / "master.ass", d / "master.ass", dt)
     cur = d / "c0.mp4"
-    shutil.copy2(v_in, cur)
+    if absoluto and F0 > 0:
+        _sin_perdida(v_in, cur, f"tpad=start={F0}:start_mode=add:color=black,format=yuv420p", F1)
+    else:
+        shutil.copy2(v_in, cur)
     n = 0
     for c in carteles:
         h = c["hasta"] if c["hasta"] is not None else N_total / FPS
@@ -265,9 +311,40 @@ def etapa_carteles(EC, v_in, F0, F1, carteles, N_total, WK):
         n += 1
         dst = d / f"c{n}.mp4"
         run([PY_CV2, str(EDIC / "texto_pantalla.py"), c["texto"], "--video", str(cur), "--out-video", str(dst),
-             *desplazar_opts(c["opts"], dt).split()], cwd=str(EDIC))
+             *(c["opts"] if absoluto else desplazar_opts(c["opts"], dt)).split()], cwd=str(EDIC))
         cur = dst
+    if absoluto and F0 > 0 and n:
+        sal = d / "c_ventana.mp4"
+        _sin_perdida(cur, sal, f"trim=start_frame={F0}:end_frame={F1},setpts=PTS-STARTPTS,format=yuv420p", F1 - F0)
+        cur = sal
+    elif absoluto and F0 > 0:
+        cur = Path(v_in)
     return cur, n
+
+
+def etapa_sub_encima(EC, src, F0, N, crf, out):
+    """01-11 `"sub_encima_cartel": true`: master.ass ENCIMA del cartel = `sub_encima_cartel.quemar` (mismo filtro, `venc(job.crf)`,
+    yuv420p) sobre la ventana; el ASS mira el INSTANTE del video completo (`setpts=(N+F0)/(30·TB)`)."""
+    import venc as VE
+    assp = (EC / "master.ass").as_posix().replace(":", "\\:")
+    fd = (EC / "fonts").as_posix().replace(":", "\\:")
+    vf = f"setpts=(N+{F0})/(30*TB),subtitles='{assp}':fontsdir='{fd}',setpts=N/(30*TB),format=yuv420p{_tv()}"
+    run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-vf", vf, "-frames:v", str(N), *VE.venc(int(crf)), "-pix_fmt", "yuv420p",
+         "-an", str(out)])
+
+
+WHIP_NF = 6       # cuadros del barrido de la apertura whip (fx_pass.whip_chain nf=6)
+
+
+def etapa_whip(src, F0, FP, crf, out):
+    """01-11 apertura whip (§26): réplica del PRE-PASO de fx_pass (`whip_chain()` sobre TODO el archivo, `-r 30 venc(crf)` yuv420p).
+    F0 = 0 → el mismo barrido sobre la ventana · F0 ≥ WHIP_NF → sólo la pasada de codificación (misma cantidad de generaciones)."""
+    import venc as VE
+    if F0 == 0:
+        fc = ["-filter_complex", FP.whip_chain(), "-map", "[v]"]
+    else:
+        fc = ["-vf", f"null{_tv()}"]
+    run(["ffmpeg", "-y", "-v", "error", "-i", str(src), *fc, "-r", "30", *VE.venc(int(crf)), "-pix_fmt", "yuv420p", "-an", str(out)])
 
 
 # ───────────────────────────────────────────────────────── cambio SÓLO de subtítulos (ASS) · 19-10
@@ -335,6 +412,9 @@ def parse_fx(txt):
             o["apertura"] = t[i + 1]; i += 2
         elif a == "--crf":
             o["crf"] = int(t[i + 1]); i += 2
+        elif a == "--sin-whoosh":
+            # 01-11: apertura «sin» (§26) = sólo AUDIO (el frame 0 sin whoosh); el parche COPIA el audio del entregable → no cambia nada
+            o["sin_whoosh"] = True; i += 1
         else:
             o["otros"].append(a); i += 1
     return o
@@ -351,7 +431,15 @@ def luces_de(E, ed_pieza, FX):
             fx_ = _fxd.fx_por_defecto(E)
         except Exception:  # noqa: BLE001
             fx_ = None
-    o = parse_fx(fx_)
+    # 01-11 (H66-R4 ad2): la APERTURA POR PIEZA (§26, `apertura` / `arranque_formato`) se suma al fx IGUAL que en editar.py (el último
+    # `--apertura` gana). Antes se leía sólo `fx` → una pieza con whip se tomaba como agresiva («la ventana toca los primeros 0,4 s»).
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+        from comun import apertura_fx as _apf  # noqa: PLC0415
+        _ap = _apf.flags_apertura(ed_pieza.get("apertura"), ed_pieza.get("arranque_formato"))[0]
+    except ValueError as _ex:
+        no_soportado(f"apertura de la pieza: {_ex}")
+    o = parse_fx(" ".join([*(fx_ or "--every 1 --solo-apertura").split(), *_ap]))
     cuts = o["cuts"] if o["cuts"] else (FP.cuts_from_timeline(E / "timeline.json") if (E / "timeline.json").exists() else [])
     # 20-10 («nunca luz»): con `--every 0` quedan las luces de SALTO DE PLANO dentro de la voz (igual que fx_pass.main)
     try:
@@ -699,9 +787,19 @@ def main():
     # (con sonido) siguen sin soporte.
     if o_fx["otros"] or (not o_fx["solo_apertura"] and leaks):
         no_soportado(f"el fx de la pieza (`{ed_p.get('fx')}`) lleva sonido en las luces u opciones que el parche no reproduce")
-    if o_fx["apertura"] not in ("agresiva", "off"):
-        no_soportado("apertura distinta de la agresiva / off (la estándar hace zoom-out en los primeros cuadros)")
+    if o_fx["apertura"] not in ("agresiva", "off", "whip"):
+        no_soportado(f"apertura «{o_fx['apertura']}» (sólo agresiva / whip / off: la estándar y las de zoom mueven los primeros cuadros "
+                     f"con su propia cadena)")
     ap_agresiva = o_fx["apertura"] == "agresiva"
+    ap_whip = o_fx["apertura"] == "whip"
+    # 01-11 (H66-R4 ad2): `"sub_encima_cartel": true` (con cartel o rótulos, como editar.py) → la ventana repite la inversión
+    import sub_encima_cartel as SEC
+    sec = SEC.activo(ed_p) and bool(ed_p.get("cartel") or ed_p.get("rotulos"))
+    if sec:
+        _mot = SEC.motivo_no_soportado(ed_p, E)
+        if _mot:
+            no_soportado(f"`sub_encima_cartel`: {_mot}")
+        print(f"   sub ENCIMA del cartel (`sub_encima_cartel`): base {SEC.base_sin_subs(E).name} → cartel → master.ass encima")
     sfx = rd(E / "presets_sfx.json", {}).get("sfx", [])
     if sfx:
         no_soportado("la pieza trae presets con sfx (pops mezclados al audio): re-mezclar el audio con ellos no está soportado")
@@ -737,6 +835,8 @@ def main():
     if c1 <= c0:
         sys.exit("!! hasta ≤ desde")
     r0, r1, F0, F1 = extender(E, c0, c1, N, idr_f, a.capas, leaks, FP, ed_p)
+    if ap_whip and 0 < F0 < WHIP_NF:
+        F0 = 0            # 01-11: la ventana no corta el barrido whip a la mitad (el cuadro 0 siempre es IDR)
     c0, c1 = r0, r1       # lo CAMBIADO a propósito (los gates exigen que los bordes de la ventana queden fuera)
     print(f"   cambio pedido → región [{r0}, {r1}) cuadros → ventana segura [{F0}, {F1}) = {(F1 - F0) / FPS:.2f} s de {N / FPS:.2f} s "
           f"({100 * (F1 - F0) / N:.0f} %) · luces {[round(t, 2) for t in leaks]}")
@@ -755,10 +855,10 @@ def main():
             no_soportado(f"la ventana [{F0},{F1}) pisa los rótulos (rotulo_dia.py) de la pieza: no se reproducen en la ventana")
     cart = carteles_de(ed_p)
     car_ven = [c for c in cart if fr(c["desde"]) < F1 and fr(c["hasta"] if c["hasta"] is not None else N / FPS) > F0]
-    for c in car_ven:
-        if "--tapar-cabeza" not in c["opts"] and "--estilo renglon" not in c["opts"]:
-            no_soportado(f"el cartel «{c['texto'][:30]}» de la ventana mide la cabeza sobre el video (sin --tapar-cabeza): "
-                         f"no se reproduce sobre el clip de la ventana sin riesgo (ruta completa)")
+    # (01-11) el cartel que MIDE la cabeza (sin --tapar-cabeza) ya no es NO SOPORTADO: `etapa_carteles` va en MODO ABSOLUTO
+    if any(cartel_mide(c) for c in car_ven) and not any((E / n).exists() for n in ("av_nosubs_prebroll.mp4", "video_concat.mp4")):
+        no_soportado("el cartel de la ventana mide el pelo/mentón en el a-roll y la pieza no tiene edit/av_nosubs_prebroll.mp4 "
+                     "ni video_concat.mp4")
     if a.capas in ("video", "todo") and not a.audio_remix:
         for sb in (rd(E / "_sonido_broll.json", {}).get("sonidos") or []):
             if fr(sb.get("t0", 0)) < F1 and fr(sb.get("t1", 0)) > F0:
@@ -868,7 +968,11 @@ def main():
             base = EC / "av_nosubs.mp4"
         t0 = time.time()
         v_try = WK / f"ventana_texto_{fmt}.mp4"
-        etapa_texto(EC, base, capa, F0, F1, enc, v_try, recorte=(fmt == "guardada"))
+        if sec:
+            # 01-11: base SIN subtítulos [F0,F1) sin pérdida (el sub se quema DESPUÉS del cartel, `etapa_sub_encima`)
+            _sin_perdida(SEC.base_sin_subs(EC), v_try, f"trim=start_frame={F0}:end_frame={F1},setpts=PTS-STARTPTS,format=yuv420p", F1 - F0)
+        else:
+            etapa_texto(EC, base, capa, F0, F1, enc, v_try, recorte=(fmt == "guardada"))
         paso("texto: composición de la ventana", t0)
         if len(formatos) == 1:
             mejor = (0.0, v_try, fmt)
@@ -878,6 +982,8 @@ def main():
         v_try_c = etapa_carteles(EC, v_try, F0, F1, cart, N, WK)[0] if car_ven else v_try
         if ap_agresiva:
             etapa_apertura(v_try_c, v_try_ap)
+        elif ap_whip:
+            etapa_whip(v_try_c, F0, FP, o_fx["crf"], v_try_ap)
         else:
             v_try_ap = v_try_c
         v_try_fx = WK / f"ventana_fx_{fmt}.mp4"
@@ -901,8 +1007,18 @@ def main():
         v_txt, n_car = etapa_carteles(EC, v_txt, F0, F1, cart, N, WK)
         paso(f"cartel: {n_car} pasada(s) sobre la ventana", t0)
         t0 = time.time()
+    if sec:             # 01-11: el sub ENCIMA del cartel (= sub_encima_cartel.py al final del paso cartel)
+        v_sub = WK / "ventana_sub_encima.mp4"
+        etapa_sub_encima(EC, v_txt, F0, F1 - F0, SEC.crf_job(EC), v_sub)
+        v_txt = v_sub
+        paso(f"sub encima del cartel (master.ass, venc({SEC.crf_job(EC)}))", t0)
+        t0 = time.time()
     if ap_agresiva:
         etapa_apertura(v_txt, v_ap)
+    elif ap_whip:
+        etapa_whip(v_txt, F0, FP, o_fx["crf"], v_ap)
+        paso(f"apertura whip ({'barrido' if F0 == 0 else 'sólo la pasada de codificación'})", t0)
+        t0 = time.time()
     else:
         v_ap = v_txt
     n_luces = etapa_fx(v_ap, F0, F1, leaks, FP, enc, v_fx, N)
@@ -1001,6 +1117,14 @@ def main():
         (E / "_parche.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
         print(f"   aplicado → {final_orig}. respaldos en {E} (_parche_original.mp4, _parche_prev.mp4). "
               f"Falta: `python scripts/verificar/cierre_pieza.py` (corre parche_integridad) y la lectura de coherencia del habla si tocaste texto")
+        if (E / "spine_fv4.wav").exists() and "sinmusica" not in final_orig.stem.lower():
+            # 01-11 FOUNDER: el completo (`hook_mas_cuerpo.py`) parte de edit/final_sinmusica.mp4 = remux del entregable + FV4: sin
+            # rehacerlo, el completo saldría con el hook VIEJO (o frenaría por «final_sinmusica MÁS VIEJO»)
+            r2 = subprocess.run([sys.executable, str(EDIC / "scripts" / "componer" / "final_sinmusica.py"), str(proy), ad,
+                                 "--out", str(final_orig), "--forzar"], capture_output=True, text=True, encoding="utf-8", errors="replace")
+            print((r2.stdout or "").strip()[-400:] or f"   final_sinmusica rc {r2.returncode}")
+            print(f"   FOUNDER: falta el completo → python scripts/componer/hook_mas_cuerpo.py {proy.name} {ad} --cuerpo <CUERPO> "
+                  f"(--out-dir NUEVA si lo anterior ya se entregó)")
 
 
 if __name__ == "__main__":

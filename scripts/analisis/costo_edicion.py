@@ -109,6 +109,8 @@ _FOUNDER_CLAVE = re.compile(r"^FOUNDER-(H\d+)-RENOVADA-(\d+)$", re.I)
 # 28-10: nombres nuevos de FOUNDER (FOUNDER-H67-R1-SILENCIO = hooks; su cuerpo vive en FOUNDER-CUERPO-H67-SI). Sin esto
 # h quedaba None y el «editar h67» de Leandro se leía como «habla de OTRA tanda» (apagaba el tema del coordinador).
 _FOUNDER_R = re.compile(r"^FOUNDER-(H\d+)-R\d+-", re.I)
+_FOUNDER_RN = re.compile(r"^FOUNDER-(H\d+)-R(\d+)-", re.I)
+_CORTO_R = re.compile(r"^(?:FOUNDER-)?(H\d+)[\s\-_]*R(\d+)$", re.I)     # 01-11: «H66 R4» · «H66-R4» · «FOUNDER-H66-R4»
 
 
 def parse_dt(s):
@@ -135,8 +137,15 @@ def info_tanda(x):
       clave   nombre literal de la carpeta («FOUNDER-H60-RENOVADA-7»); None si es ambigua o es una tanda vieja sin carpeta
       h       el nombre que usa Leandro (H54 para la carpeta FOUNDER-H59-RENOVADA-3: ALIAS_CARPETA)
       ambiguo True si el nombre matchea varias carpetas («FOUNDER-H60», «H60») → el medidor exige --desde/--hasta
-      arch    nombre para los archivos de salida · rx_agente / rx_mencion regex para atribuir agentes / pedidos."""
-    X = str(x).strip().upper()
+      arch    nombre para los archivos de salida · rx_agente / rx_mencion regex para atribuir agentes / pedidos.
+    01-11: acepta también la RUTA «FOUNDER/FOUNDER-H66-R4-SOLO-LA-EDAD» y el nombre corto «H66 R4» / «H66-R4» /
+    «FOUNDER-H66-R4» → la carpeta FOUNDER-H66-R4-* (si hay una sola)."""
+    X = re.sub(r"^(?:.*[/\\])?(?=FOUNDER-)", "", str(x).strip().rstrip("/\\")).upper()   # «FOUNDER/FOUNDER-H66-R4-…» → la carpeta
+    mr = _CORTO_R.match(X)
+    if mr:                                                  # «H66 R4» → FOUNDER-H66-R4-SOLO-LA-EDAD
+        cr = _candidatas(f"FOUNDER-{mr.group(1)}-R{mr.group(2)}")
+        if len(cr) == 1:
+            X = cr[0].upper()
     info = dict(pedido=str(x), clave=None, h=None, ambiguo=False, prefijo=None, nombres=[])
     m = _BARE.match(X)
     if m:
@@ -185,6 +194,9 @@ def _regex_tanda(info):
         if mm and h:
             A.append(NB + re.escape(f"FOUNDER-{h}-RENOVADA-{mm.group(2)}") + NA)          # así se llama en FINAL CLAUDE
             M.append(NB + re.escape(h) + rf"[\s\-_/·]*R(?:ENOVADA)?[\s\-_]*{mm.group(2)}(?!\d)")   # «H60 R7» / «H60-R7»
+        mr = _FOUNDER_RN.match(c)
+        if mr:      # 01-11: los editores se rotulan «[TAREA: EDICION · H66 R4 ad2]» (no el nombre de la carpeta): H66 R4 daba 0
+            A.append(NB + re.escape(mr.group(1)) + rf"[\s\-_/·]*R[\s\-_]*{mr.group(2)}(?!\d)")
         pf = re.match(r"(FOUNDER-H\d+)-", c, re.I)
         if pf:
             todas = _candidatas(pf.group(1))

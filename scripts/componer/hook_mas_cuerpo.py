@@ -441,7 +441,8 @@ def post_fx_declarado(proy, ad):
 
 def frenar_si_sinmusica_viejo(proy, ad, hook):
     """24-10 (B3, § G): el hook sale de `edit/final_sinmusica.mp4` (remux del entregable). Si el entregable es MÁS NUEVO el hook
-    saldría con el video viejo (ad1 H63-V2: final_sinmusica 13:09 vs entregable 13:17) y nada avisaba. Frena con el comando."""
+    saldría con el video viejo (ad1 H63-V2: final_sinmusica 13:09 vs entregable 13:17) y nada avisaba. 01-11: si falta o está viejo
+    lo REGENERA solo (`final_sinmusica.py --out <entregable>`); frena con el comando sólo si sigue viejo."""
     if IGNORAR_SINMUSICA_VIEJO:
         return
     try:
@@ -451,8 +452,17 @@ def frenar_si_sinmusica_viejo(proy, ad, hook):
     except Exception as ex:  # noqa: BLE001
         print(f"  (no pude resolver el entregable de {ad} para chequear final_sinmusica: {type(ex).__name__}); se sigue)")
         return
-    if ent.exists() and hook.stat().st_mtime < ent.stat().st_mtime:
-        sys.exit(f"{ad}: ⛔ {hook.name} es MÁS VIEJO que el entregable ({ent.name}): el hook saldría con el video anterior.\n"
+    if ent.exists() and (not hook.exists() or hook.stat().st_mtime < ent.stat().st_mtime):
+        # 01-11 (H66 R4 ad2): antes FRENABA y pedía el comando a mano (tras `editar.py --hasta fx`). `final_sinmusica.py` es un remux
+        # de segundos e idempotente → se lo pide SOLO; frena únicamente si después sigue viejo (ffmpeg falló / no es FOUNDER).
+        print(f"  {ad}: {hook.name} más viejo que el entregable ({ent.name}) → se regenera (final_sinmusica.py)")
+        r = subprocess.run([sys.executable, str(RAIZ / "scripts" / "componer" / "final_sinmusica.py"), str(proy), ad, "--out", str(ent)],
+                           capture_output=True, text=True, encoding="utf8", errors="replace")
+        print("   " + ((r.stdout or "") + (r.stderr or "")).strip()[-400:])
+    if ent.exists() and hook.exists() and hook.stat().st_mtime >= ent.stat().st_mtime:
+        return
+    if ent.exists():
+        sys.exit(f"{ad}: ⛔ {hook.name} es MÁS VIEJO que el entregable ({ent.name}) y no se pudo regenerar: el hook saldría con el video anterior.\n"
                  f"   Regeneralo: python scripts/componer/final_sinmusica.py {proy.name} {ad} --out \"{ent}\"   (o editar.py {proy.name} {ad} --solo cierre)\n"
                  f"   (si de verdad querés el viejo: --ignorar-sinmusica-viejo)")
 
@@ -568,9 +578,9 @@ def broll_repetido(proy, ad, cuerpo, cuerpo_pieza=None):
 
 def armar(proy, ad, cuerpo, out_dir, forzar_luz=False, musica_cuerpo=None):
     hook = proy / ad / "edit" / "final_sinmusica.mp4"
+    frenar_si_sinmusica_viejo(proy, ad, hook)      # 01-11: si falta o está viejo, lo regenera (final_sinmusica.py)
     if not hook.exists():
         sys.exit(f"{ad}: falta {hook} (receta _RECETAS-MANUAL.md § Render SIN MÚSICA)")
-    frenar_si_sinmusica_viejo(proy, ad, hook)
     # 13-10 (H31): --musica-cuerpo = el hook trae SU música; se toma tal cual (entregado de FINAL CLAUDE: video + mezcla) y la
     # música nueva va sólo bajo el cuerpo. Los límites de voz se miden en final_sinmusica (sin música no hay silencios medibles).
     hook_lim = hook
