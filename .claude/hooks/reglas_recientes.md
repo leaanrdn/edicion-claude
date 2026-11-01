@@ -500,3 +500,4 @@
 - (31-10) Agentes `editor`: MÁXIMO 2 a la vez (31-10, pisa el «3»; medido: 2 rinde igual que 3 con la mitad de cuelgues) · commit de RAM < 85 % antes de lanzar otro → reglas/SISTEMA-Y-PROTOCOLO.md § Agentes
 - (31-10) Prompts: NUNCA «Static camera» (31-10; persona → «Handheld shot.», 3D → «Push in.») → reglas/PROMPTS-E-IMAGENES.md
 - (31-10) Prompts: la IMAGEN = cuadro 0 → estado ANTES de la acción (cerrar → abierto en la imagen) (31-10) → reglas/PROMPTS-E-IMAGENES.md
+- (01-11) 01-11 Leandro: CARTEL sobre persona del B-ROLL de fondo = vale (pelo, espalda, manos); sólo NO tapa la CARA. El que habla: cabeza+cuello intocables → reglas/SUBS-CARTELES-OVERLAYS.md
