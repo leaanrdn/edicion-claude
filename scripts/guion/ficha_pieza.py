@@ -33,8 +33,8 @@ DL = EDIC.parent
 REGLAS = """- **Costura:** cabeza JUSTO antes de la 1ª palabra (nunca la muerde); hueco fin audible→ataque: punto y aparte **0,185 s ±0,03** · coma/seguido **0,080 s ±0,03**. Silencios SIEMPRE recortados. Nunca freeze (sin material → cuadros del crudo + luz tapando).
 - **Subtítulo:** jamás sobre cabeza ni cuello del que HABLA (pegado a cabeza+cuello del lado con más aire, casi siempre abajo; SIN zona segura, el borde es y=1920; sin cara medida = ROJO, no hay altura por defecto; sobre b-roll FULLSCREEN = la altura del plano anterior; PIP → centrado); sobre una persona de B-ROLL no importa. ⛔ Estilo SIN estándar (20-10): VARÍA por video = el del `_PLAN-EDICION.md` de la tanda (tipografía + UNA animación según el modo: 2 renglones → REVELA/REVELA SECO · 1 renglón → karaoke/k-bold/REVELA/REVELA SECO · palabra por encuadre → POP/SECO; tamaño GRANDE/CHICO); FOUNDER sin karaoke ni k-bold; colores de texto LIBRES (29-10: estilos de redes, contraste medido, 1 base + ≤2 acentos). Par a par contra el guión: casi-homófono → gana el GUIÓN (`fix`/`fix_seq` del job).
 - **Cartel del hook:** texto del cliente VERBATIM si el guión lo trae (si no, ≤5 palabras con el ángulo); desde 0 s, UNA posición, centrado en X, SIN zona segura (22-10: bordes y=0 / y=1920), renglón más largo al 75 % del ancho (≤15 car. en MAYÚSCULA / ≤22 en oración, ≤3 renglones), lado con MÁS aire (centro del hueco); no tapa cabeza/cuello de NINGUNA persona ni subs ni inserts → medir con `capa_vs_persona.py` (margen **≥30 px**).
-- **Inserts/placas:** nunca tapan cabeza ni cuello (≥30 px, `capa_vs_persona.py`); insert flotante arriba de la cabeza y centrado salvo que la referencia lo ubique en otro lado; si en la referencia es VIDEO → video (nunca foto congelada); lo del competidor (Tinicalm: parche/caja/bolsa) no va.
-- **B-roll:** a pantalla completa `cover`, mudo, sin placa ni borde; cuenta lo que la voz nombra; promedio ~1,9 s, tope 2,2 s por clip (≤2,0 s persona caminando; gate `broll_vs_reglas`); ≤3 seguidos y ≤5 s sin la persona; pocos b-rolls → más ruedo; la pipeta nunca entra a la boca en UGC (corte al 3D sublingual).
+- **Inserts/placas:** nunca tapan cabeza ni cuello (≥30 px, `capa_vs_persona.py`); insert flotante arriba de la cabeza y centrado salvo que la referencia lo ubique en otro lado; si en la referencia es VIDEO → video (nunca foto congelada); lo del competidor (Tinicalm: parche/caja/bolsa) no va. ⛔ 01-11: un INSERT (b-roll chico, la persona en cuadro) NO tiene tope de 2,2 s y puede cruzar el punto: su tramo + 1 (máx. + 2 → ≤ 3 tramos, gate `broll_vs_reglas`; ventana: `plan_broll.py <T> <p> --ventana-insert "texto" [--tramos-mas 2]`) y corta en el cambio de objeto, de b-roll o de formato, entre palabras.
+- **B-roll:** a pantalla completa `cover`, mudo, sin placa ni borde; cuenta lo que la voz nombra; promedio ~1,9 s, tope 2,2 s por clip FULL, plano de split y fondo de pip/croma (los inserts no, 01-11; ≤2,0 s persona caminando; gate `broll_vs_reglas`); ≤3 seguidos y ≤5 s sin la persona; pocos b-rolls → más ruedo; la pipeta nunca entra a la boca en UGC (corte al 3D sublingual).
 - **Transiciones:** NUNCA luz (20-10) salvo salto de plano dentro de la voz (la pone el motor sola), hook→cuerpo compartido y réplica con luz en su ref; whip donde ya se usa; nunca dos luces a <2 s; el sonido de apertura jamás se quita. ⛔ **Si la pieza es RÉPLICA (línea `REFERENCIA:` arriba): los cortes se hacen como los hace la referencia** — medir sus cortes (`reglas/TRANSICIONES-RITMO-SONIDO.md` § Réplica) y, si son secos, `fx --every 0 --solo-apertura` con cada unión de tomas TAPADA por un b-roll; el largo de cada b-roll también sale de la referencia, no del techo de 3 s.
 - **Música:** una de `MUSIC/monton/` por video, sin repetir en la tanda (`elegir_musica.py`); voz −14 LUFS, música −32.
 - **Frames:** NO se miran; todo se verifica en texto (gates). JAMÁS pdf viewer. Toda verificación VISUAL de un b-roll (Gemma, `leer_frames.py`) usa los tiempos del ARMADO (`python scripts/estado/pieza_info.py <T> <p> timeline`), nunca los del plan, y su resultado va al `_INFORME.json` (28-10, #67: «sin audífonos» a los 9,1 s fue un falso aviso por tiempos del plan).
@@ -215,6 +215,28 @@ def decisiones_auto(T, P, tdir, cr, ecfg):
         L.append(f"- **Cartel del hook:** «{hook}» VERBATIM · estilo de la ref (ver ESTRUCTURA) · tamaño y lugar: `\"cartel_auto\": true`")
     else:
         L.append("- **Cartel del hook:** el guión no trae TEXTO HOOK → SIN cartel (salvo pedido)")
+    # 8) inserts (Leandro 01-11, reglas/BROLL.md § «INSERTS: su tramo + hasta 2 tramos más»): fuera del tope · ≤ 3 tramos
+    L.append(f"- **Inserts (01-11):** fuera del tope 2,2 s, pueden cruzar el punto; su tramo + 1 por default (máx. + 2) → "
+             f"`python scripts/banco/plan_broll.py {T} {P} --ventana-insert \"<texto>\" [--tramos-mas 2]`; cortan en el cambio de "
+             "objeto/b-roll/formato, entre palabras (el cambio de objeto lo decide el coordinador; el gate mide ≤ 3 tramos)")
+    if (tdir / P / "edit" / "timeline.json").exists():
+        try:
+            import broll_vs_reglas as BR
+            ins = [x for x in BR.inserts_pieza(T, P) if x["t0"] is not None]
+            ts = BR.tramos_pieza(T, P) if ins else None
+            for x in ins[:6]:
+                W = ts["words"]
+                ks = BR.TB.tramos_de_ventana(ts["tramos"], W, x["t0"], x["t1"])
+                i0 = next((i for i, w in enumerate(W) if (w["s"] + w["e"]) / 2 > x["t0"]), None)
+                v = BR.ventana_insert(T, P, i0, ts=ts, ignorar=(x["t0"], x["t1"])) if i0 is not None else None
+                def f2(t):
+                    return f"{t:.2f}".replace(".", ",")
+                L.append(f"  - insert {f2(x['t0'])}-{f2(x['t1'])} s · {len(ks)} tramo(s) ({x['fuente']})"
+                         + (" · ⛔ > 3 tramos: cortarlo en el cambio de objeto" if len(ks) > BR.TB.TRAMOS_INSERT_MAX else "")
+                         + (f" · default (su tramo + {v['mas_dado']}): {f2(v['t0'])}-{f2(v['t1'])} s" if v else "")
+                         + (f" · ⚠ {v['avisos'][0][:90]}" if v and v["avisos"] else ""))
+        except Exception as ex:  # noqa: BLE001
+            L.append(f"  - inserts: — no se pudieron medir ({type(ex).__name__}: {ex})")
     L.append(AUTO_FIN)
     return L
 
