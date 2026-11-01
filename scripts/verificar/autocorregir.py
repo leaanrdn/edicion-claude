@@ -1227,7 +1227,7 @@ def h_fin_de_toma(ctx, rojo_txt):
 NUNCA = {"bordes_broll": "elegir/cambiar b-roll: criterio", "costura_degrade": "pantalla dividida con corte recto: criterio",
          "micro_plano": "plano < 0,3 s: estirar el último cutaway al fin / mover el borde (plan_broll, criterio)",
          "sub_vs_cabeza_pip": "sub sobre cabeza/cuello del pip: mover el sub con mv_zonas (11-10; nunca achicar el pip)",
-         "tamano_texto": "tamaño de texto vs la referencia: criterio", "broll_3s": "tope de 3 s: agregar un 2.º clip (criterio de b-roll)"}
+         "tamano_texto": "tamaño de texto vs la referencia: criterio", "broll_3s": "tope 2,2 s (insert: > 3 tramos): agregar un 2.º clip (criterio de b-roll)"}
 
 
 def despachar(ctx, rojos, extra_tramos):
