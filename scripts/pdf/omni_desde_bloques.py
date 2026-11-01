@@ -30,7 +30,7 @@ def aroll(bloque_prompt, img_en, faceless):
     cab = re.match(r"\s*\[([^\]]+)\]\s*", bloque_prompt)
     voz = bloque_prompt[cab.end():] if cab else bloque_prompt
     if faceless:
-        est = "Whiteboard, vertical 9:16, 10-second clip. Static camera."
+        est = "Whiteboard, vertical 9:16, 10-second clip."    # 31-10 Leandro: nunca «Static camera»
         habla = "Voice-over only: nobody on camera speaks, only the hand points. Spanish voice-over, keep these words exactly:"
     else:
         est = ("ugc, selfie shot, iphone, vertical 9:16, 10-second clip." if cab and "SELFIE" in cab.group(1)

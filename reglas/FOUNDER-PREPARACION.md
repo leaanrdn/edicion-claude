@@ -18,7 +18,7 @@ Preparar H61, H63, H64, H65 y H66 costó 1 a 10 M de tokens y 0,5 a 2 h. Prepara
 | 7 | Mostrar el plan a Leandro UNA vez (pegado entero, con la lista de CHOQUES si hay) y esperar su OK | CRITERIO de Leandro | la espera no cuenta como costo |
 | 8 | Plan de b-roll: `plan_broll.py` + `broll_reuso_founder.py` (ya es script) | SCRIPT (0) | minutos |
 | 9 | Fichas: `ficha_pieza.py <T> <p> --decisiones-auto` ×6 (local). El coordinador completa sólo los NÚMEROS de criterio de cada DECISIONES | SCRIPT + criterio corto | ≈ 5 min; los hooks arrancan apenas su ficha esté lista |
-| 10 | Primer editor Sonnet, 1 por pieza, máx. 3 a la vez | agente | desde acá corre la vara de edición (hook ≈ 25 min, completo ≈ 1 h) |
+| 10 | Primer editor Sonnet, 1 por pieza, máx. 2 a la vez (31-10) | agente | desde acá corre la vara de edición (hook ≈ 25 min, completo ≈ 1 h) |
 
 Regla de orden vigente que ya lo respalda: «La preparación es CORTA y va antes de editar» (`SISTEMA-Y-PROTOCOLO.md` § Orden dentro de una renovada). En H65 el plan se terminó con los editores ya corriendo: es válido si el gate del paso 6 pasó para esas piezas.
 
