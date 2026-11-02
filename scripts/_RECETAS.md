@@ -192,7 +192,8 @@
 ### capa_vs_persona.py
 `scripts/verificar/capa_vs_persona.py` · [ruta]
 - uso: capa_vs_persona.py — GATE: una CAPA de edición (cartel, insert, placa, card) contra la CABEZA+CUELLO de TODAS las personas en cuadro (a-roll, PIP, b-…
-- flags: con · sin · --desde V · --hasta V · --paso V · --margen V · --min-area V · --sin-caja V · --cortar-caja V · --pisa-pelo · --por-franja PX · --edit V
+- flags: con · sin · --desde V · --hasta V · --paso V · --margen V · --min-area V · --sin-caja V · --cortar-caja V · --pisa-pelo · --por-franja PX · --edit V · --fondo V · --sin-fondo
+- 01-11: con `--pisa-pelo` (cartel) las personas del B-ROLL/fondo cuentan sólo por la CARA (YuNet); el que habla, igual. `--sin-fondo` = lo de antes.
 - ⚠ (15-10, H35 ad7-9 textos v2, editor) 1) `--estilo sombra` se pasa en UN cartel `"conector\nCLAVE"` + `--palabras-estilo [{i:0,escala:0.45}……
 
 ### card_comentario.py
@@ -573,13 +574,14 @@
 ### hook_mas_cuerpo.py
 `scripts/componer/hook_mas_cuerpo.py` · [ruta]
 - uso: Hook (final_sinmusica) + CUERPO sin música, con UNA sola pista de música de punta a punta (H21, 10-10). Uso: python scripts/componer/hook_mas_cuerpo.…
-- flags: proyecto · ads · --cuerpo V · --out-dir V · --luz · --sin-luz · --relleno-crudo · --musica-cuerpo V · --ignorar-sinmusica-viejo · --sin-insert · --musica V · --cuerpo-pieza V
+- flags: proyecto · ads · --cuerpo V · --out-dir V · --luz · --sin-luz · --relleno-crudo · --musica-cuerpo V · --ignorar-sinmusica-viejo · --sin-insert · --musica V · --cuerpo-pieza V · --hook V · --sufijo V
+- 01-11: `--hook "FINAL CLAUDE/<T>-adN-V2.mp4"` → `<T>-adN-V2-completo.mp4` (la V1 y su completo no se pisan) → § hook_mas_cuerpo: completo de una corrección -V2
 - ⚠ (28-10) (28-10, COORDINADOR H66) Cuerpo `FOUNDER-CUERPO-H66-FR` (en Drive) y hooks R1 ad1/ad3 entregados CON música (resta contra `final_si…
 
 ### hook_mas_cuerpo_sufijo.py
 `scripts/componer/hook_mas_cuerpo_sufijo.py`
 - uso: hook_mas_cuerpo_sufijo.py -- hook_mas_cuerpo.py CONSERVANDO el SUFIJO del cuerpo (la endc…
-- flags: --cuerpo --sin-whoosh
+- flags: --cuerpo --sin-whoosh · (01-11) `--hook`/`--sufijo` pasan derecho a hook_mas_cuerpo.py
 - ⚠ (12-10, COORDINADOR, R75) `identificar_musica.py --completo` y `elegir_broll.py --help` llamados a mano revientan `UnicodeEncodeError cp125…
 
 ### hook_pip_founder.py
@@ -1590,6 +1592,13 @@ Ya no se hace a mano: `editar.py <T> <p> --solo cierre` corre `scripts/componer/
 
 ### Hook + CUERPO+CTA de Gonza, una sola música (10-10, H21 «completos»)
 `PYTHONUTF8=1 python scripts/componer/hook_mas_cuerpo.py FOUNDER/FOUNDER-H21 ad1 ad2 … --cuerpo "Downloads/FOUNDER/CUERPO+CTANOCHE-SUBTITULOS/CUERPO+CTANOCHE-SUBTITULOS-1(4).mp4"` (sin adN = todos los que tengan `edit/final_sinmusica.mp4`; ese se genera con la receta de arriba). Costura 0,185 s, voz −14 / música −32 LUFS de punta a punta, whoosh de apertura re-puesto; salida `FINAL CLAUDE/<proy>-adN-completo.mp4`. Antes: medir que el cuerpo no trae música (`aislar_voz.py --motor voz --resto`, LUFS del resto). H22: mismo comando.
+
+### hook_mas_cuerpo: completo de una corrección -V2 · `--hook <mp4>` (01-11, H67-R3 ad5/ad6)
+`python scripts/componer/hook_mas_cuerpo.py <T> adN --cuerpo <mp4> --musica "monton/<pista>.WAV" --out-dir "FINAL CLAUDE/<T>" --hook "FINAL CLAUDE/<T>-adN-V2.mp4" [--sufijo V2]` (igual con `hook_mas_cuerpo_sufijo.py` si el cuerpo trae endcard de sufijo, p. ej. H67-SI).
+- El hook = el video de ESE mp4 + `adN/edit/spine_fv4.wav` (remux temporal; `edit/final_sinmusica.mp4` NO se toca). FRENA si la voz del mp4 no correlaciona ≥ 0,6 con `spine_fv4` (el edit/ es de otro render → re-renderizar esa pieza).
+- Salida `<T>-adN-<SUF>-completo.mp4`; SUF = `--sufijo` o lo que sigue a `-adN-` en el nombre del hook. FRENA si ya existe, si el hook no trae sufijo (es la V1) o si se piden 2+ adN. `_musica.json` SUMA `adN-<SUF>` (la fila `adN` queda).
+- SFX propios (tinnitus/ambiente de `_sonido_broll.json`): del mp4 dado; si su [tamaño, mtime] no es la «salida» del informe, vale igual si su audio = `_sonido_broll_base` + los SFX (residuo < 0,1); si no, `!! … SIN esos sonidos`.
+- Cuerpo y música: los del completo V1 → `FINAL CLAUDE/<T>/_musica.json` (o el `_PLAN-EDICION.md` / `_INFORME-completos.json`).
 
 ### EDITOR DE RETOQUES (Artifact por tanda, 11-10) — Leandro retoca él mismo b-roll, textos, colores, zooms y tramos
 Plan: `~/.claude/plans/no-se-si-un-goofy-goblet.md` · progreso: `analisis/EDITOR-RETOQUES-PROGRESO.md`.

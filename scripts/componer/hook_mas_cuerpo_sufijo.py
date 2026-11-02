@@ -18,6 +18,10 @@ Una pista por llamada (--musica es una sola) -> un completo por llamada si cada 
 Extra de este envoltorio: --sin-whoosh = el completo NO re-pone el whoosh de apertura (hook renderizado con fx
 `--apertura off --sin-whoosh`; mirar el comando de fx_pass en <T>/_logs/fx_pass.log: sin esos flags el hook SI lleva whoosh).
 La pista tiene que cubrir hook + cuerpo ENTERO (el sufijo suma ~6 s): hook_mas_cuerpo FRENA si queda corta.
+01-11: `--hook <mp4>` y `--sufijo <SUF>` pasan DERECHO a hook_mas_cuerpo.py (hook de una corrección -V2, completo
+`<T>-adN-<SUF>-completo.mp4`, la V1 y su completo no se pisan; ver su docstring):
+    python scripts/componer/hook_mas_cuerpo_sufijo.py FOUNDER/<hooks> adN --cuerpo <cuerpo CON sufijo>
+        --hook "FINAL CLAUDE/<T>-adN-V2.mp4" --out-dir <carpeta> --musica "monton/<pista>.WAV"
 """
 import sys
 from pathlib import Path

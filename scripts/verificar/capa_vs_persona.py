@@ -17,6 +17,17 @@ una sola; sin el flag, una sola caja con todo lo que difiere (como siempre).
 midió «40 px al cuello» con una caja de cara Haar y un modelo de visión de respaldo decía «toca la
 cabeza» en tres posiciones distintas: nadie lo sabía. Gemini sin cupo, frames prohibidos → hace falta
 una medida en números que no dependa de un detector de caras (Haar no ve perfiles ni caras chicas).
+
+⛔ 01-11 (Leandro, PERMANENTE; H68-R3 ad3 y H69-R3 ad5 — rojo por el PELO de la mujer de la siesta del fondo): con
+`--pisa-pelo` (modo CARTEL) las personas del B-ROLL / FONDO cuentan SÓLO por la CARA (caja YuNet, frente → mentón): el cartel
+puede rozar o tapar su pelo, la cabeza de espaldas, las manos o el cuerpo. El que HABLA (a-roll, pip, croma) sigue igual
+(pelo libre, se mide desde frente/cejas + cuello). Qué es FONDO sale solo de `edit/` (`texto_vs_cara_final.tramos_comp`):
+plano `full` (cutaway, prefijo/sufijo) = todo · `split` = debajo de la costura · `split-inv` = arriba · `verde`/`verde-esq`
+= todo lo que queda FUERA de la caja del pip (`--cortar-caja` / `--sin-caja`); sin caja de pip, croma o a-roll → todo es el
+que habla (como antes). `--fondo x0,y0,x1,y1@t0-t1` suma una zona a mano; `--sin-fondo` apaga la lectura (vuelve a lo viejo).
+Una cara del fondo cuenta con YuNet >= CARA_SCORE y >= CARA_MIN_PX, sobre la silueta de rembg (o >= CARA_SEGURA aunque rembg
+no vea a la persona). La cabeza sin cara del fondo se informa con «~» (permitido) y NO es rojo. Inserts/placas (sin
+`--pisa-pelo`): sin cambios.
 """
 import argparse
 import subprocess
@@ -31,6 +42,98 @@ from sub_vs_cabeza_pip import cabeza_cuello, leer_video  # noqa: E402
 
 sys.stdout.reconfigure(encoding="utf-8")
 W, H = 1080, 1920
+# 01-11: la cara de una persona del FONDO (b-roll) — umbrales medidos en H68-R3 ad3 / H69-R3 ad5 (caras reales 0,62-0,88;
+# falsas sobre el fósil ≤ 0,5 y de 12-18 px)
+CARA_SCORE = 0.6        # YuNet mínimo para una cara del fondo
+CARA_SEGURA = 0.85      # desde acá cuenta aunque rembg no vea la silueta
+CARA_MIN_PX = 40        # lado menor mínimo (1080×1920) de una cara del fondo
+CARA_HABLA = 0.7        # YuNet del que habla (13-10, como siempre)
+_YUNET = "face_detection_yunet_2023mar.onnx"
+MODELOS = (Path(__file__).resolve().parents[2] / "modelos" / _YUNET,          # el repo (o un worktree que lo tenga)
+           Path.home() / "Downloads" / "EdicionClaude" / "modelos" / _YUNET)    # el checkout principal (worktrees sin modelos/)
+
+
+def modelo_yunet():
+    for m in MODELOS:
+        if m.exists():
+            return m
+    sys.exit(f"!! falta el modelo YuNet ({_YUNET}) en: " + " · ".join(str(m) for m in MODELOS))
+
+
+def leer_zona(s):
+    """«x0,y0,x1,y1[@t0-t1]» (1080×1920) -> (x0, y0, x1, y1, t0, t1) a resolución COMPLETA."""
+    caja, _, tt = str(s).partition("@")
+    x0, y0, x1, y1 = (int(float(v)) for v in caja.split(","))
+    t0, t1 = (float(v) for v in tt.split("-", 1)) if tt else (float("-inf"), float("inf"))
+    return x0, y0, x1, y1, t0, t1
+
+
+def fondos_de_edit(e):
+    """01-11: [(x0, y0, x1, y1, t0, t1, modo)] (1080×1920) donde lo que hay en cuadro es B-ROLL/FONDO, de los tramos de
+    composición de la pieza (`texto_vs_cara_final.tramos_comp`: split.json, cutaways del job, compose.json inserts,
+    _broll_extra.json, prefijo/sufijo). `verde`/`verde-esq` = fondo de un pip: valen sólo con una caja de pip activa
+    (ver `zonas_en`). Sin `edit/` legible -> []."""
+    try:
+        from texto_vs_cara_final import tramos_comp
+        tr, cost = tramos_comp(Path(e))
+    except Exception:  # noqa: BLE001
+        return []
+    cost = int(cost or 1056)
+    out = []
+    for t0, t1, m in tr:
+        caja = {"full": (0, 0, W, H), "split": (0, cost, W, H), "split-inv": (0, 0, W, cost),
+                "verde": (0, 0, W, H), "verde-esq": (0, 0, W, H)}.get(m)
+        if caja:
+            out.append(caja + (float(t0), float(t1), m))
+    return out
+
+
+def activo(t0, t1, t, tol=0.05):
+    return t0 - tol <= t <= t1 + tol
+
+
+def zonas_en(fondos, pips, t):
+    """Zonas de FONDO activas en `t` (1080×1920). Un `verde*` sin pip activo NO es fondo (croma: el que habla está en el medio)."""
+    hay_pip = any(activo(p[4], p[5], t, 0.0) for p in pips)
+    return [f[:4] for f in fondos if activo(f[4], f[5], t) and (hay_pip or not f[6].startswith("verde"))]
+
+
+def dentro(cx, cy, caja):
+    return caja[0] <= cx <= caja[2] and caja[1] <= cy <= caja[3]
+
+
+def de_fondo(cx, cy, zonas, pips_t):
+    """¿un punto (1080×1920) es de una persona del FONDO? Dentro de un pip activo = el que habla (False) aunque caiga en una
+    zona; si no, True si cae en alguna zona de fondo."""
+    if any(dentro(cx, cy, p) for p in pips_t):
+        return False
+    return any(dentro(cx, cy, z) for z in zonas)
+
+
+def sobre_silueta(alfa, cx, cy, r=6):
+    """¿hay persona (rembg, alfa a media resolución) alrededor de (cx, cy) en 1080×1920?"""
+    h, w = alfa.shape[:2]
+    x, y = int(cx) // 2, int(cy) // 2
+    v = alfa[max(0, y - r):min(h, y + r + 1), max(0, x - r):min(w, x + r + 1)]
+    return v.size > 0 and int(v.max()) > 128
+
+
+def caras_de_fondo(caras, alfa, zonas, pips_t, score=CARA_SCORE, segura=CARA_SEGURA, min_px=CARA_MIN_PX):
+    """caras = [(x0, y0, x1, y1, score)] (1080×1920) -> las que son de una persona del FONDO: score y tamaño mínimos, centro
+    fuera de los pips y dentro de una zona de fondo, sobre la silueta de rembg (o score >= `segura`)."""
+    out = []
+    for x0, y0, x1, y1, s in caras:
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        if s < score or min(x1 - x0, y1 - y0) < min_px or not de_fondo(cx, cy, zonas, pips_t):
+            continue
+        if s >= segura or (alfa is not None and sobre_silueta(alfa, cx, cy)):
+            out.append((int(x0), int(y0), int(x1), int(y1), float(s)))
+    return out
+
+
+def holgura(cb, ob):
+    """px entre la caja de la capa y un obstáculo (x0, y0, x1, y1); < 0 = se pisan."""
+    return max(cb[1] - ob[3], ob[1] - cb[3], cb[0] - ob[2], ob[0] - cb[2])
 
 
 def leer_corte(s):
@@ -108,14 +211,27 @@ def main():
                          "`cartel` trae un `\"eventual\": true`. 0 = una sola caja (como siempre).")
     ap.add_argument("--edit", default=None,
                     help="24-10: carpeta edit/ de la pieza (lee `_desenfoque.json`); por defecto la carpeta de `con`. Los cuadros dentro de un "
-                         "DESENFOQUE (`desenfoque_tramo.py`, cara ilegible) NO cuentan como capa sobre la persona: «NO APLICA».")
+                         "DESENFOQUE (`desenfoque_tramo.py`, cara ilegible) NO cuentan como capa sobre la persona: «NO APLICA». "
+                         "01-11: de acá salen también las zonas de B-ROLL/FONDO (con --pisa-pelo).")
+    ap.add_argument("--fondo", action="append", default=[],
+                    help="01-11: x0,y0,x1,y1[@t0-t1] (1080×1920) que es B-ROLL/FONDO aunque `edit/` no lo diga: sus personas cuentan "
+                         "SÓLO por la CARA (con --pisa-pelo). Se suma a lo leído de edit/.")
+    ap.add_argument("--sin-fondo", action="store_true",
+                    help="01-11: no leer las zonas de fondo de edit/ (todas las personas como el que habla: lo de antes del 01-11)")
     a = ap.parse_args()
     from desenfoque_ventanas import avisos as _av_desenf, cubierto as _en_desenf, tramos_aplicados as _tr_desenf
-    vent_desenf = _tr_desenf(Path(a.edit) if a.edit else Path(a.con).resolve().parent)
+    e_dir = Path(a.edit) if a.edit else Path(a.con).resolve().parent
+    vent_desenf = _tr_desenf(e_dir)
     yunet = None
+    fondos, pips = [], []
     if a.pisa_pelo:
-        yunet = cv2.FaceDetectorYN.create(str(Path(__file__).resolve().parents[2] / "modelos" /
-                                              "face_detection_yunet_2023mar.onnx"), "", (W, H), 0.7, 0.3, 5000)
+        # 01-11: UNA pasada de YuNet por cuadro a CARA_SCORE; el que habla usa >= CARA_HABLA (mismo resultado que el 0,7 de antes)
+        yunet = cv2.FaceDetectorYN.create(str(modelo_yunet()), "", (W, H), CARA_SCORE, 0.3, 5000)
+        fondos = ([] if a.sin_fondo else fondos_de_edit(e_dir)) + [leer_zona(s) + ("manual",) for s in a.fondo]
+        pips = [leer_zona(s) for s in a.cortar_caja] + [leer_zona(s) for s in a.sin_caja]
+        if fondos:
+            print(f"   (01-11: personas del B-ROLL/fondo = sólo la CARA; {len(fondos)} tramo(s) de fondo"
+                  f"{', ' + str(len(pips)) + ' caja(s) de pip = el que habla' if pips else ''})")
     from rembg import new_session, remove
     from PIL import Image
     ses = new_session("isnet-general-use")
@@ -129,6 +245,7 @@ def main():
     if a.por_franja:
         print(f"   (por franja: capas separadas por >= {a.por_franja} px vacíos se miden cada una sola — cartel y eventual aparte)")
     choques, peor = 0, None
+    pelo_fondo = []             # 01-11: (t, holgura) de la capa contra cabeza/cuerpo SIN cara de una persona del fondo (permitido)
     print(f"===== {Path(a.con).parent.parent.name}/{Path(a.con).name}  {a.desde:.2f}-{a.hasta:.2f}s · {k} cuadros")
     for i in range(k):
         t = a.desde + i * a.paso
@@ -150,6 +267,18 @@ def main():
             x0, y0, x1, y1 = (int(v) // 2 for v in cj.split(","))
             alfa[y0:y1, x0:x1] = 0
         cortar_cajas(alfa, cortes, t)
+        zonas = zonas_en(fondos, pips, t) if yunet is not None else []
+        pips_t = [p[:4] for p in pips if activo(p[4], p[5], t, 0.0)]
+        for f in fondos:          # 01-11: en un split, la COSTURA separa al que habla del b-roll (componentes distintos)
+            if f[6] in ("split", "split-inv") and activo(f[4], f[5], t):
+                fila = (f[1] if f[6] == "split" else f[3]) // 2
+                alfa[max(0, fila - 2):fila + 2, :] = 0
+        caras = []
+        if yunet is not None:
+            _, cs_ = yunet.detect(cv2.cvtColor(B[i], cv2.COLOR_RGB2BGR))
+            caras = [(float(f[0]), float(f[1]), float(f[0] + f[2]), float(f[1] + f[3]), float(f[14]))
+                     for f in (cs_ if cs_ is not None else [])]
+        obst = []                 # (etiqueta, caja) contra las que se mide la capa
         nlab, lab, st, _ = cv2.connectedComponentsWithStats((alfa > 128).astype(np.uint8))
         for c in range(1, nlab):
             if st[c, cv2.CC_STAT_AREA] < a.min_area:
@@ -158,30 +287,44 @@ def main():
             if cc is None:
                 continue
             hb = tuple(v * 2 for v in cc)
+            if zonas and de_fondo((hb[0] + hb[2]) / 2, (hb[1] + hb[3]) / 2, zonas, pips_t):
+                # 01-11: persona del B-ROLL/fondo → su pelo/cabeza/cuerpo NO cuenta; su cara entra abajo (caras_de_fondo)
+                pelo_fondo.append((t, min(holgura(cb, hb) for cb in cbs)))
+                continue
             if yunet is not None:
-                _, caras = yunet.detect(cv2.cvtColor(B[i], cv2.COLOR_RGB2BGR))
-                for f in (caras if caras is not None else []):
-                    fx, fy, fw, fh = [float(v) for v in f[:4]]
-                    if hb[0] - 20 <= fx + fw / 2 <= hb[2] + 20 and hb[1] - 20 <= fy + fh / 2 <= hb[3]:
-                        hb = (hb[0], max(hb[1], fy), hb[2], hb[3])      # el pelo queda libre: arranca la CARA
+                for fx0, fy0, fx1, fy1, sc in caras:
+                    if sc < CARA_HABLA:
+                        continue
+                    if hb[0] - 20 <= (fx0 + fx1) / 2 <= hb[2] + 20 and hb[1] - 20 <= (fy0 + fy1) / 2 <= hb[3]:
+                        hb = (hb[0], max(hb[1], fy0), hb[2], hb[3])      # el pelo queda libre: arranca la CARA
                         break
+            obst.append(("cabeza+cuello", hb))
+        if zonas:
+            obst += [("CARA del b-roll", (x0, y0, x1, y1)) for x0, y0, x1, y1, _s in caras_de_fondo(caras, alfa, zonas, pips_t)]
+        for et, ob in obst:
             for cb in cbs:            # 30-10: con --por-franja, cada capa (franja) sola; sin él, la caja de todo (una)
-                hol = max(cb[1] - hb[3], hb[1] - cb[3], cb[0] - hb[2], hb[0] - cb[2])
+                hol = holgura(cb, ob)
                 if peor is None or hol < peor[0]:
-                    peor = (hol, t, hb, cb)
+                    peor = (hol, t, ob, cb, et)
                 if hol < a.margen:
                     choques += 1
-                    print(f"   !! {t:5.2f}s capa y {cb[1]}-{cb[3]} x {cb[0]}-{cb[2]} · cabeza+cuello y {hb[1]}-{hb[3]}"
-                          f" x {hb[0]}-{hb[2]} · holgura {hol:.0f}px")
+                    # números SIN reformatear (como antes): `rojos_entrega.json` acepta la línea exacta a ±0,034
+                    print(f"   !! {t:5.2f}s capa y {cb[1]}-{cb[3]} x {cb[0]}-{cb[2]} · {et} y {ob[1]}-{ob[3]}"
+                          f" x {ob[0]}-{ob[2]} · holgura {hol:.0f}px")
     for l_ in _av_desenf(vent_desenf, a.desde, a.hasta):
         print(l_)
+    toca = [p for p in pelo_fondo if p[1] < a.margen]
+    if toca:
+        tp, hp = min(toca, key=lambda p: p[1])
+        print(f"   ~ {len({round(p[0], 3) for p in toca})} cuadro(s): la capa roza/tapa pelo, cabeza o cuerpo de una persona del B-ROLL/fondo SIN taparle "
+              f"la cara (peor {hp:.0f}px @ {tp:.2f}s) — PERMITIDO, regla Leandro 01-11: del fondo cuenta sólo la cara")
     if peor:
-        hol, t, hb, cb = peor
-        print(f"   peor holgura {hol:.0f}px @ {t:.2f}s (capa y {cb[1]}-{cb[3]} · cabeza+cuello y {hb[1]}-{hb[3]})")
+        hol, t, ob, cb, et = peor
+        print(f"   peor holgura {hol:.0f}px @ {t:.2f}s (capa y {cb[1]}-{cb[3]} · {et} y {ob[1]}-{ob[3]})")
     if choques:
-        print(f"   ROJO — {choques} cuadro(s) con la capa sobre cabeza/cuello (o a <{a.margen}px)")
+        print(f"   ROJO — {choques} cuadro(s) con la capa sobre cabeza/cuello o una cara del b-roll (o a <{a.margen}px)")
         return 1
-    print("   verde — la capa no toca ninguna cabeza ni cuello")
+    print("   verde — la capa no toca ninguna cabeza ni cuello" + (" ni cara del b-roll" if fondos else ""))
     return 0
 
 

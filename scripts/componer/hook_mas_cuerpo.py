@@ -15,6 +15,11 @@ Pasos: hook = adN/edit/final_sinmusica.mp4 (voz FV4, sin música) + cuerpo (sin 
   dos piezas, clave de `broll_reuso_founder.py`); la pieza del cuerpo sale de la ruta/nombre del mp4 o de `--cuerpo-pieza <proy>/adN`.
 28-10: `--musica` GANA sobre la música de _edicion.json / edit/job.json (aviso de una línea). El chequeo `!! MICRO-PLANO` de la
   costura, con luz, mide los cortes sobre la composición SIN la luz (la luz daba 2 «cortes» falsos: subida + apagado).
+01-11 (H67-R3 ad5/ad6 -V2): `--hook <mp4>` = el hook sale de ESE mp4 (p. ej. `FINAL CLAUDE/<T>-adN-V2.mp4`), no de la V1: su
+  video + `edit/spine_fv4.wav` (remux en una carpeta temporal; `edit/final_sinmusica.mp4` NO se toca; frena si la voz del mp4 no
+  es la de spine_fv4) y sus SFX propios. Un solo adN (o se saca del nombre). Salida `<T>-adN-<SUF>-completo.mp4`: SUF = `--sufijo`
+  o lo que sigue a `-adN-` en el nombre del hook; FRENA si ya existe (la V1 y su completo no se pisan nunca). `_musica.json` suma
+  la fila `adN-<SUF>` sin borrar las otras.
 """
 import argparse
 import json
@@ -37,6 +42,8 @@ IGNORAR_SINMUSICA_VIEJO = False   # 24-10 (B3): --ignorar-sinmusica-viejo
 RELLENO_CRUDO = False   # 12-10 Leandro: costura sin relleno de crudo (ver armar); --relleno-crudo lo vuelve a prender
 CUERPO_PIEZA = None     # 27-10: --cuerpo-pieza <proyecto>/adN (chequeo de B-ROLL REPETIDO hook + cuerpo)
 CUERPO_VOZ = None       # 28-10: mp4 donde se miden los límites de voz del cuerpo (voz_del_cuerpo)
+CORR_VOZ_MIN = 0.6      # 01-11 --hook: correlación mínima entre el audio del mp4 dado y edit/spine_fv4.wav (misma voz)
+RESIDUO_SFX_MAX = 0.1   # 01-11 --hook: |hook − _sonido_broll_base| fuera de las ventanas de SFX / |base| (misma mezcla, −20 dB)
 
 
 def run(cmd):
@@ -85,11 +92,24 @@ def pcm(p, t0=0.0, dur=None):
     return np.frombuffer(r.stdout, dtype=np.float32).astype(np.float64)
 
 
-def sfx_propios(proy, ad, tmp, gain_voz_nueva):
-    """SFX propios del hook (tinnitus bajo b-roll, ambiente) = entregable - base de sonido_broll, sólo en sus ventanas.
-    Escalado por (voz nueva / voz del entregable) para conservar su nivel relativo a la voz. None si no hay."""
+def residuo_fuera_sfx(e, b, sonidos, sr=48000):
+    """01-11: |e − b| / |b| (RMS) FUERA de las ventanas de SFX: ~0 si `e` es la mezcla de `b` + los SFX (mismo render)."""
     import numpy as np
-    from scipy.signal import correlate
+    n = min(len(e), len(b))
+    m = np.ones(n, bool)
+    for x in sonidos:
+        m[int(x["t0"] * sr):min(n, int(x["t1"] * sr))] = False
+    if m.sum() < sr // 2:
+        return 1.0
+    d, bb = (e[:n] - b[:n])[m], b[:n][m]
+    return float(np.sqrt(np.mean(d ** 2)) / (np.sqrt(np.mean(bb ** 2)) + 1e-9))
+
+
+def sfx_propios(proy, ad, tmp, gain_voz_nueva, hook_dado=None):
+    """SFX propios del hook (tinnitus bajo b-roll, ambiente) = entregable - base de sonido_broll, sólo en sus ventanas.
+    Escalado por (voz nueva / voz del entregable) para conservar su nivel relativo a la voz. None si no hay.
+    01-11 (`--hook`): el entregable es el mp4 DADO y nada más; vale si coincide [tamaño, mtime_ns] con «salida» o si su audio
+    es la base + los SFX (residuo fuera de las ventanas < RESIDUO_SFX_MAX: una copia de entregar.py cambia el mtime)."""
     info = proy / ad / "edit" / "_sonido_broll.json"
     base = proy / ad / "edit" / "_sonido_broll_base.mp4"
     ent = DL / "FINAL CLAUDE" / f"{proy.name}-{ad}.mp4"
@@ -99,6 +119,17 @@ def sfx_propios(proy, ad, tmp, gain_voz_nueva):
     sonidos = inf.get("sonidos", [])
     if not sonidos:
         return None
+    if hook_dado:
+        ent = Path(hook_dado)
+        st = ent.stat()
+        if [st.st_size, st.st_mtime_ns] != inf.get("salida"):
+            r_ = residuo_fuera_sfx(pcm(ent), pcm(base), sonidos)
+            if r_ > RESIDUO_SFX_MAX:
+                print(f"   !! {ad}: SFX propios ({', '.join(x['tipo'] for x in sonidos)}) en _sonido_broll.json pero {ent.name} NO es "
+                      f"la base + esos SFX (residuo {r_:.2f} > {RESIDUO_SFX_MAX}) → el completo sale SIN esos sonidos")
+                return None
+            print(f"   sfx propios: {ent.name} = _sonido_broll_base + SFX (residuo {r_:.3f}; mtime distinto del informe)")
+        return _sfx_de(proy, ad, ent, base, sonidos, tmp, gain_voz_nueva)
     # 18-10 (H39 ad7-v2): el tono puede vivir en una VERSIÓN nueva (lo entregado no se pisa) → el mp4 que sonido_broll
     # mezcló es el que coincide con «salida» [tamaño, mtime_ns] de su informe, no siempre el espejo de la raíz
     cands = [ent, *sorted((DL / "FINAL CLAUDE" / proy.name).rglob(f"*-{ad}*.mp4"))]
@@ -125,6 +156,13 @@ def sfx_propios(proy, ad, tmp, gain_voz_nueva):
         return None
     if not ent.exists():
         return None
+    return _sfx_de(proy, ad, ent, base, sonidos, tmp, gain_voz_nueva)
+
+
+def _sfx_de(proy, ad, ent, base, sonidos, tmp, gain_voz_nueva):
+    """(wav de los SFX propios = (ent − base) en sus ventanas, escalados a la voz nueva, [(tipo, t0, t1)])."""
+    import numpy as np
+    from scipy.signal import correlate
     print(f"   sfx propios del hook desde {ent.name}")
     e, b = pcm(ent), pcm(base)
     n = min(len(e), len(b))
@@ -576,9 +614,113 @@ def broll_repetido(proy, ad, cuerpo, cuerpo_pieza=None):
     return rep
 
 
-def armar(proy, ad, cuerpo, out_dir, forzar_luz=False, musica_cuerpo=None):
-    hook = proy / ad / "edit" / "final_sinmusica.mp4"
-    frenar_si_sinmusica_viejo(proy, ad, hook)      # 01-11: si falta o está viejo, lo regenera (final_sinmusica.py)
+def ad_de_hook(hook):
+    """01-11: «<T>-adN-V2.mp4» -> 'adN' (o None)."""
+    m = re.search(r"-(adh?\d+)(?=-|$)", Path(hook).stem, re.I)
+    return m.group(1).lower() if m else None
+
+
+def sufijo_de_hook(hook, ad):
+    """01-11: lo que sigue a «-adN-» en el nombre del hook («…-ad5-V2.mp4» -> 'V2'); None si el nombre termina en adN (la V1)."""
+    m = re.search(rf"-{re.escape(ad)}-(.+)$", Path(hook).stem, re.I)
+    s = m.group(1).strip(" -_") if m else ""
+    return s or None
+
+
+def nombre_completo(proy, ad, sufijo=None):
+    """`<T>-adN-completo.mp4` (V1) o `<T>-adN-<SUF>-completo.mp4` (--hook)."""
+    return f"{proy.name}-{ad}-{sufijo}-completo.mp4" if sufijo else f"{proy.name}-{ad}-completo.mp4"
+
+
+def validar_hook(hook, sufijo, ads, proy, out_dir):
+    """01-11: `--hook`/`--sufijo` → ([adN], Path del hook, sufijo); FRENA (sys.exit) si falta el mp4, si hay más de un adN o
+    no coincide con el del nombre, si no hay sufijo, si el sufijo daría el nombre de la V1 o si el completo ya existe."""
+    if not hook:
+        sys.exit("!! --sufijo sólo va con --hook <mp4> (sin --hook el completo es el de la V1)")
+    h = Path(hook)
+    if not h.is_file():
+        sys.exit(f"!! --hook: no existe {h}")
+    del_nombre = ad_de_hook(h)
+    if len(ads) > 1:
+        sys.exit(f"!! --hook es UN hook: un solo adN (dados {', '.join(ads)})")
+    ad = (ads[0] if ads else del_nombre)
+    if not ad:
+        sys.exit(f"!! --hook: no sale el adN del nombre de {h.name} → pasalo (… {proy.name} adN --hook …)")
+    if del_nombre and del_nombre != ad.lower():
+        sys.exit(f"!! --hook {h.name} es de {del_nombre} y se pidió {ad}")
+    suf = (sufijo or sufijo_de_hook(h, ad) or "").strip(" -_")
+    if not suf:
+        sys.exit(f"!! --hook {h.name}: el nombre no trae sufijo tras «-{ad}» (¿es la V1?) → --sufijo V2")
+    if suf.lower() == "completo" or not re.fullmatch(r"[\w.+-]+", suf):
+        sys.exit(f"!! --sufijo «{suf}» no sirve (letras, números, . _ + -; nunca «completo»)")
+    out = Path(out_dir) / nombre_completo(proy, ad, suf)
+    if out.exists():
+        sys.exit(f"!! ya existe {out} (lo entregado no se pisa): elegí otro --sufijo")
+    print(f"  --hook {h.name} → {out.name} (la V1 y su completo no se tocan)")
+    return [ad], h, suf
+
+
+def clave_musica(ad, sufijo=None):
+    """Clave del completo en `_musica.json`: 'adN' (V1) o 'adN-<SUF>' (--hook; la fila de la V1 queda)."""
+    return f"{ad}-{sufijo}" if sufijo else ad
+
+
+def anotar_musica(out_dir, ad, musica, sufijo=None):
+    """24-10: la pista de cada completo en `<out_dir>/_musica.json` (relativa a MUSIC/). 01-11: con sufijo la fila es
+    «adN-<SUF>» y se SUMA (las otras filas, la V1 incluida, quedan)."""
+    reg = Path(out_dir) / "_musica.json"
+    d = json.loads(reg.read_text(encoding="utf8")) if reg.exists() else {}
+    d[clave_musica(ad, sufijo)] = str(musica).replace("\\", "/").split("/MUSIC/")[-1]
+    reg.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf8")
+    return d
+
+
+def correlacion_voz(a, b, d=8, tope=0.5, sr=48000):
+    """(correlación normalizada en el mejor desfase, desfase s) entre dos señales mono; desfase buscado dentro de ±`tope` s."""
+    import numpy as np
+    from scipy.signal import correlate
+    n = min(len(a), len(b))
+    x, y = a[:n:d], b[:n:d]
+    if not len(x) or not np.any(x) or not np.any(y):
+        return 0.0, 0.0
+    c = correlate(x, y, mode="full", method="fft")
+    lags = np.arange(-(len(y) - 1), len(x))
+    ok = np.abs(lags) <= int(tope * sr / d)
+    i = int(np.argmax(np.abs(c) * ok))
+    return float(abs(c[i]) / (np.linalg.norm(x) * np.linalg.norm(y) + 1e-12)), float(lags[i] * d / sr)
+
+
+def sinmusica_de_hook(proy, ad, hook_dado, tmp):
+    """01-11 (--hook): el «sin música» del mp4 DADO = su video + `edit/spine_fv4.wav` (receta de final_sinmusica.py) en `tmp`;
+    `edit/final_sinmusica.mp4` (el de la V1) NO se toca. FRENA si la voz del mp4 no es la de spine_fv4 (otro render / otra toma)."""
+    wav = proy / ad / "edit" / "spine_fv4.wav"
+    if not wav.exists():
+        sys.exit(f"{ad}: --hook necesita {wav} (la voz FV4 sola) y no está")
+    corr, lag = correlacion_voz(pcm(hook_dado), pcm(wav))
+    if corr < CORR_VOZ_MIN:
+        sys.exit(f"{ad}: ⛔ la voz de {Path(hook_dado).name} NO es la de {wav.name} (correlación {corr:.2f} < {CORR_VOZ_MIN}): "
+                 f"el completo saldría con otra voz bajo ese video. Re-renderizá la pieza de ese hook o usá el hook que corresponde.")
+    print(f"  {ad}: hook = {Path(hook_dado).name} (voz = {wav.name}: correlación {corr:.2f}, desfase {lag * 1000:+.0f} ms)")
+    out = tmp / "hook_sinmusica.mp4"
+    run(["ffmpeg", "-v", "error", "-y", "-i", str(hook_dado), "-i", str(wav), "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+         "-af", "volume=4.6dB,alimiter=limit=0.95", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", str(out)])
+    return out
+
+
+def armar(proy, ad, cuerpo, out_dir, forzar_luz=False, musica_cuerpo=None, hook_dado=None, sufijo=None):
+    # 01-11 (--hook): el hook es el mp4 DADO (una -V2…), nunca la V1; el completo lleva su sufijo y no pisa nada que exista
+    out = out_dir / nombre_completo(proy, ad, sufijo)
+    if hook_dado:
+        if not sufijo:
+            sys.exit(f"{ad}: --hook sin sufijo: el completo se llamaría como el de la V1 ({out.name}) → --sufijo <V2…>")
+        if out.exists():
+            sys.exit(f"{ad}: ⛔ ya existe {out} (lo entregado no se pisa): elegí otro --sufijo")
+        tmp_h = Path(tempfile.mkdtemp(prefix="hmc_hook_"))
+        TMPS.append(tmp_h)
+        hook = sinmusica_de_hook(proy, ad, Path(hook_dado), tmp_h)
+    else:
+        hook = proy / ad / "edit" / "final_sinmusica.mp4"
+        frenar_si_sinmusica_viejo(proy, ad, hook)      # 01-11: si falta o está viejo, lo regenera (final_sinmusica.py)
     if not hook.exists():
         sys.exit(f"{ad}: falta {hook} (receta _RECETAS-MANUAL.md § Render SIN MÚSICA)")
     # 13-10 (H31): --musica-cuerpo = el hook trae SU música; se toma tal cual (entregado de FINAL CLAUDE: video + mezcla) y la
@@ -588,6 +730,8 @@ def armar(proy, ad, cuerpo, out_dir, forzar_luz=False, musica_cuerpo=None):
         hook = DL / "FINAL CLAUDE" / proy.name / f"{proy.name}-{ad}.mp4"
         if not hook.exists():
             hook = DL / "FINAL CLAUDE" / f"{proy.name}-{ad}.mp4"
+        if hook_dado:                 # 01-11: el entregado de ESA versión (video + su mezcla), nunca la V1
+            hook = Path(hook_dado)
         if not hook.exists():
             sys.exit(f"{ad}: --musica-cuerpo pide el hook entregado y no está en FINAL CLAUDE")
         musica = Path(musica_cuerpo)
@@ -774,7 +918,7 @@ def armar(proy, ad, cuerpo, out_dir, forzar_luz=False, musica_cuerpo=None):
         vw = vfin
     else:
         g_nueva = 10 ** (4.6 / 20) * 10 ** (gh / 20)       # ganancia total de la voz del hook vs spine_fv4
-        sp = sfx_propios(proy, ad, tmp, g_nueva)
+        sp = sfx_propios(proy, ad, tmp, g_nueva, hook_dado=hook_dado)
         ins2 = ["-i", str(vfin), "-i", str(WHOOSH)] + (["-i", str(sp[0])] if sp else [])
         extra_in = "[2:a]aformat=sample_rates=48000:channel_layouts=mono[p];" if sp else ""
         run(["ffmpeg", "-y", "-v", "error"] + ins2 + ["-filter_complex",
@@ -805,7 +949,9 @@ def armar(proy, ad, cuerpo, out_dir, forzar_luz=False, musica_cuerpo=None):
     run(["ffmpeg", "-y", "-v", "error", "-i", str(vw), "-i", str(mus), "-filter_complex",
          "amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.95:level=false[o]", "-map", "[o]", str(mix)])
     out_dir.mkdir(parents=True, exist_ok=True)
-    out = out_dir / f"{proy.name}-{ad}-completo.mp4"
+    out = out_dir / nombre_completo(proy, ad, sufijo)     # 01-11: con --hook, `<T>-adN-<SUF>-completo.mp4`
+    if hook_dado and out.exists():                        # apareció mientras se armaba: tampoco se pisa
+        sys.exit(f"{ad}: ⛔ ya existe {out} (lo entregado no se pisa): elegí otro --sufijo")
     run(["ffmpeg", "-y", "-v", "error", "-i", str(vv), "-i", str(mix), "-map", "0:v", "-map", "1:a", "-c:v", "copy",
          "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", str(out)])
     # 19-10 (H39 completos v2-v5): final_sinmusica NO trae el insert del oído (se pegaba a mano sobre el entregado) → si existe
@@ -837,10 +983,7 @@ def armar(proy, ad, cuerpo, out_dir, forzar_luz=False, musica_cuerpo=None):
     # 24-10 (H63-V2): la pista de cada completo no quedaba en disco (hook sin música → `music` «») y para repetirla en
     # una V2 hubo que buscarla en un transcript → registro al lado de los completos
     try:
-        reg = out_dir / "_musica.json"
-        d = json.loads(reg.read_text(encoding="utf8")) if reg.exists() else {}
-        d[ad] = str(musica).replace("\\", "/").split("/MUSIC/")[-1]
-        reg.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf8")
+        anotar_musica(out_dir, ad, musica, sufijo)
     except Exception as ex:  # noqa: BLE001
         print(f"  (no pude anotar la música en _musica.json: {ex})")
     if PIP_AUSENTE and "pip compuesto" in opcion:
@@ -920,6 +1063,9 @@ def main():
     ap.add_argument("--musica", default=None)
     # 27-10: pieza del cuerpo para el chequeo de B-ROLL REPETIDO cuando no sale de la ruta/nombre del mp4 (`<proyecto>/adN`)
     ap.add_argument("--cuerpo-pieza", default=None)
+    # 01-11 (H67-R3 ad5/ad6 -V2): el hook sale de ESTE mp4 (una corrección -V2…), no de la V1; un solo adN (o el del nombre)
+    ap.add_argument("--hook", default=None, help="01-11: mp4 del hook (p. ej. FINAL CLAUDE/<T>-adN-V2.mp4); la V1 no se toca")
+    ap.add_argument("--sufijo", default=None, help="01-11: sufijo del completo con --hook (default: lo que sigue a «-adN-» en el nombre del hook)")
     a = ap.parse_args()
     global SIN_INSERT, MUSICA_DADA, CUERPO_PIEZA
     CUERPO_PIEZA = a.cuerpo_pieza
@@ -945,6 +1091,9 @@ def main():
             proy = _TN.dl_dir(a.proyecto)
     ads = a.ads or sorted(p.parent.parent.name for p in proy.glob("ad*/edit/final_sinmusica.mp4"))
     out_dir = Path(a.out_dir) if a.out_dir else DL / "FINAL CLAUDE" / proy.name
+    hook_dado, sufijo = None, None
+    if a.hook or a.sufijo:
+        ads, hook_dado, sufijo = validar_hook(a.hook, a.sufijo, a.ads, proy, out_dir)
     # 28-10 (H66 #75): --cuerpo = el ENTREGABLE del cuerpo SIN música; un «sin música» o un cuerpo con canción FRENAN acá
     no = cuerpo_no_apto(a.cuerpo, CUERPO_PIEZA)
     if no:
@@ -954,7 +1103,7 @@ def main():
     fallos = []
     for ad in ads:
         try:
-            armar(proy, ad, Path(a.cuerpo), out_dir, not a.sin_luz, mc.get(ad) or mc.get("*"))
+            armar(proy, ad, Path(a.cuerpo), out_dir, not a.sin_luz, mc.get(ad) or mc.get("*"), hook_dado, sufijo)
         except SystemExit as ex:      # 11-10: un ad que aborta no frena a los demás, pero el rc final es ≠ 0
             if ex.code in (None, 0):
                 continue
