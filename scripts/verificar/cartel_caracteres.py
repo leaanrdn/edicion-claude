@@ -117,7 +117,7 @@ def _norm(t):
 
 
 def _cmp(t):
-    return " ".join(_norm(t).replace("\n", " ").replace("*", "").upper().split())
+    return " ".join(_norm(t).replace("\n", " ").replace("*", "").replace("_", "").upper().split())
 
 
 def _cars(r):
