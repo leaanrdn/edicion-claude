@@ -193,7 +193,6 @@
 `scripts/verificar/capa_vs_persona.py` · [ruta]
 - uso: capa_vs_persona.py — GATE: una CAPA de edición (cartel, insert, placa, card) contra la CABEZA+CUELLO de TODAS las personas en cuadro (a-roll, PIP, b-…
 - flags: con · sin · --desde V · --hasta V · --paso V · --margen V · --min-area V · --sin-caja V · --cortar-caja V · --pisa-pelo · --por-franja PX · --edit V · --fondo V · --sin-fondo
-- 01-11: con `--pisa-pelo` (cartel) las personas del B-ROLL/fondo cuentan sólo por la CARA (YuNet); el que habla, igual. `--sin-fondo` = lo de antes.
 - ⚠ (15-10, H35 ad7-9 textos v2, editor) 1) `--estilo sombra` se pasa en UN cartel `"conector\nCLAVE"` + `--palabras-estilo [{i:0,escala:0.45}……
 
 ### card_comentario.py
@@ -455,7 +454,7 @@
 `scripts/estado/estado_reno.py`
 - uso: estado_reno.py — «¿estado de ediciones?» en UN comando, leído del DISCO (sin tokens de lectura a mano). python scripts/estado/estado_reno.py R68 tabl…
 - flags: --help --json --produccion
-- ⚠ (28-10, COORDINADOR) Le dije a Leandro «H68 ad6 ✅» y era PARCIAL (qa_subs rojo por un sub oculto) → el estado que se le da a Leandro sale S…
+- ⚠ (01-11 20:3x, COORDINADOR H67 R3) Coordinador dijo «renovada terminada» con los 6 hooks entregados y Leandro preguntó «¿están los completos…
 
 ### estado_tanda.py
 `scripts/watcher/estado_tanda.py` · [ruta]
@@ -489,7 +488,7 @@
 ### eventual_barra.py
 `scripts/componer/eventual_barra.py` · **.venv-voz**
 - uso: eventual_barra.py — TEXTO EVENTUAL en la barra blanca de ARRIBA del LETTERBOX, como overl…
-- flags: --out V · --texto V · --dur V · --tachar · --fuente V · --pct V · --barra-alto V · --centro-y V · --fps V · --tacha-delay V · --tacha-dur V · --color V · --forzar
+- flags: --out V · --texto V · --dur V · --tachar · --fuente V · --eventual-a V · --pct V · --barra-alto V · --centro-y V · --fps V · --tacha-delay V · --tacha-dur V · --color V · --forzar
 
 ### eventual_serif_un_renglon.py
 `scripts/verificar/eventual_serif_un_renglon.py` · [ruta]
@@ -575,13 +574,12 @@
 `scripts/componer/hook_mas_cuerpo.py` · [ruta]
 - uso: Hook (final_sinmusica) + CUERPO sin música, con UNA sola pista de música de punta a punta (H21, 10-10). Uso: python scripts/componer/hook_mas_cuerpo.…
 - flags: proyecto · ads · --cuerpo V · --out-dir V · --luz · --sin-luz · --relleno-crudo · --musica-cuerpo V · --ignorar-sinmusica-viejo · --sin-insert · --musica V · --cuerpo-pieza V · --hook V · --sufijo V
-- 01-11: `--hook "FINAL CLAUDE/<T>-adN-V2.mp4"` → `<T>-adN-V2-completo.mp4` (la V1 y su completo no se pisan) → § hook_mas_cuerpo: completo de una corrección -V2
 - ⚠ (28-10) (28-10, COORDINADOR H66) Cuerpo `FOUNDER-CUERPO-H66-FR` (en Drive) y hooks R1 ad1/ad3 entregados CON música (resta contra `final_si…
 
 ### hook_mas_cuerpo_sufijo.py
 `scripts/componer/hook_mas_cuerpo_sufijo.py`
 - uso: hook_mas_cuerpo_sufijo.py -- hook_mas_cuerpo.py CONSERVANDO el SUFIJO del cuerpo (la endc…
-- flags: --cuerpo --sin-whoosh · (01-11) `--hook`/`--sufijo` pasan derecho a hook_mas_cuerpo.py
+- flags: --cuerpo --sin-whoosh
 - ⚠ (12-10, COORDINADOR, R75) `identificar_musica.py --completo` y `elegir_broll.py --help` llamados a mano revientan `UnicodeEncodeError cp125…
 
 ### hook_pip_founder.py
@@ -941,6 +939,7 @@
 `scripts/verificar/ping_gemini.py` · **.venv-voz**
 - uso: ping_gemini.py — ¿ANDA la API de Gemini desde esta PC? Un pedido mínimo por clave (y por …
 - flags: --modelos MODELOS [MODELOS…]
+- ⚠ (01-11, COORDINADOR prep H69 R3) `leer_frames.py` (Gemini por default) colgado: 9 cuadros pasaron los 280 s (exit 143) y antes cayó a gemma…
 
 ### placa_png.py
 `scripts/componer/placa_png.py`
@@ -1240,7 +1239,7 @@
 ### texto_pantalla.py
 `texto_pantalla.py` · [ruta]
 - uso: TEXTO EN PANTALLA — el cartel de la casa, como herramienta (2026-08-14). Renderiza el cartel de headline según la ficha de `TEXTO-EN-PANTALLA.md`: ca…
-- flags: texto · --estilo {blanca,invertida,tintada,amarillo,roja,verde,negra,amarilla,contorno,mayuscula,sombra,renglon} · --fs V · --bajada V · --out V · --video V · --out-video V · --y V · --y-manual V · --x-manual V · --desde V · --hasta V · --banda {auto,arriba,menton} · --tapar-cabeza · --ancho-pct V · --alto-max V · --fuente V · --palabras-estilo V · --fs-min-sub V · --fases {auto,si,no} · --reng-fase V · --rojas {auto,no} · --sin-hueco · --lado {auto,arriba,abajo} · --pelo V · --fases-texto V · --extender · --solo-plan · --fs-px V · --fs-ref V · --sombra {normal,fuerte,nube,nube-suave} · --sombra-ganancia V · --eventual · --cartel · --base-y V · --entrada-cuadros V · --entrada {corte,fundido…
+- flags: texto · --estilo {blanca,invertida,tintada,amarillo,roja,verde,negra,amarilla,contorno,mayuscula,sombra,renglon} · --fs V · --bajada V · --out V · --video V · --out-video V · --y V · --y-manual V · --x-manual V · --desde V · --hasta V · --banda {auto,arriba,menton} · --tapar-cabeza · --ancho-pct V · --alto-max V · --fuente V · --eventual-a V · --palabras-estilo V · --fs-min-sub V · --fases {auto,si,no} · --reng-fase V · --rojas {auto,no} · --sin-hueco · --lado {auto,arriba,abajo} · --pelo V · --fases-texto V · --extender · --solo-plan · --fs-px V · --fs-ref V · --sombra {normal,fuerte,nube,nube-suave} · --sombra-ganancia V · --eventual · --cartel · --base-y V · --entrada-cuadros V · --entra…
 - ⚠ (17-10) H30 rehook: tapar el cartel QUEMADO de un winner (rehook_broll.py no lo hace); cajas del brief por OCR no coinciden con el píxel (h…
 
 ### texto_vs_cara_final.py
