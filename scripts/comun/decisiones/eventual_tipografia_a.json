@@ -1,0 +1,556 @@
+{
+ "_fuente": {
+  "regla": "Leandro 02-11: «textos eventuales con una sola tipografía (tipografía A), solo anchas, no cursivas, no finitas» → muestras Downloads/MUESTRA-EVENTUAL-TIPO-A-*.png; «todas las que me mostraste (sin contar las que eliminaste) pueden ir de tipografía A» (angostas 61-64 y las de máx. 700 INCLUIDAS). Eliminadas: 13, 18, 19, 23, 51, 53, 55, 58, 59, 60, 65, 66.",
+  "fecha": "2026-11-02",
+  "estado": "VIGENTE desde 02-11 — reglas/SUBS-CARTELES-OVERLAYS.md § TEXTO DINÁMICO (= TEXTO EVENTUAL): TIPOGRAFÍA A y B. Leandro 02-11: «una A por video de la lista» · «a veces hay un texto dinámico con tipografía única (la A, nunca la B en textos dinámicos con una única tipografía)». DOS LETRAS sigue (la mezcla A+B en 2+ renglones sigue).",
+  "lee": []
+ },
+ "_uso": "--fuente <archivo> (estático, ya en su peso). UNA A por video (todos sus textos dinámicos con esa misma) y la A varía en la tanda (no se repite entre videos de la misma tanda). Texto de una sola tipografía → SIEMPRE A, nunca B. Mezcla A+B sólo en 2+ renglones; en 1 renglón nada de B (31-10). Una tipografía fuera de la lista → muestra a Leandro antes.",
+ "tipografia_b": {
+  "nombre": "Instrument Serif Italic",
+  "archivo": "fonts/InstrumentSerif/InstrumentSerif-Italic.ttf",
+  "uso": "sólo mezclada con la A del video, en textos de 2+ renglones (un renglón entero o una palabra); nunca sola, nunca en un texto de 1 renglón"
+ },
+ "tipografia_a": [
+  {
+   "n": 1,
+   "nombre": "Montserrat",
+   "peso": "800",
+   "grupo": "1 · GEOMÉTRICAS",
+   "archivo": "fonts/EventualA/01-montserrat.ttf",
+   "origen": "fonts/Montserrat/static/Montserrat-ExtraBold.ttf",
+   "ancho": 116,
+   "grosor": 101
+  },
+  {
+   "n": 2,
+   "nombre": "Montserrat Apretada",
+   "peso": "800",
+   "grupo": "1 · GEOMÉTRICAS",
+   "archivo": "fonts/EventualA/02-montserrat_apretada.ttf",
+   "origen": "fonts/MontserratApretada/static/MontserratApretada-ExtraBold.ttf",
+   "ancho": 107,
+   "grosor": 109
+  },
+  {
+   "n": 3,
+   "nombre": "Poppins",
+   "peso": "800",
+   "grupo": "1 · GEOMÉTRICAS",
+   "archivo": "fonts/EventualA/03-poppins.ttf",
+   "origen": "fonts/Poppins/Poppins-ExtraBold.ttf",
+   "ancho": 99,
+   "grosor": 107
+  },
+  {
+   "n": 4,
+   "nombre": "Gotham",
+   "peso": "Black",
+   "grupo": "1 · GEOMÉTRICAS",
+   "archivo": "fonts/EventualA/04-gotham.otf",
+   "origen": "fonts/Gotham/Gotham/Gotham Black/Gotham Black.otf",
+   "ancho": 113,
+   "grosor": 105
+  },
+  {
+   "n": 5,
+   "nombre": "Metropolis",
+   "peso": "800",
+   "grupo": "1 · GEOMÉTRICAS",
+   "archivo": "fonts/EventualA/05-metropolis.otf",
+   "origen": "fonts/gotham-similar-fonts/metropolis/Metropolis-ExtraBold.otf",
+   "ancho": 112,
+   "grosor": 99
+  },
+  {
+   "n": 6,
+   "nombre": "Trueno",
+   "peso": "800",
+   "grupo": "1 · GEOMÉTRICAS",
+   "archivo": "fonts/EventualA/06-trueno.otf",
+   "origen": "fonts/gotham-similar-fonts/trueno/TruenoExBd.otf",
+   "ancho": 112,
+   "grosor": 109
+  },
+  {
+   "n": 7,
+   "nombre": "Homepage Baukasten",
+   "peso": "Bold",
+   "grupo": "1 · GEOMÉTRICAS",
+   "archivo": "fonts/EventualA/07-homepage_baukasten.ttf",
+   "origen": "fonts/gotham-similar-fonts/homepage baukasten/Homepagebaukasten Bold.ttf",
+   "ancho": 114,
+   "grosor": 87
+  },
+  {
+   "n": 8,
+   "nombre": "Red Hat Display",
+   "peso": "800 · marca Mentra",
+   "grupo": "1 · GEOMÉTRICAS",
+   "archivo": "fonts/EventualA/08-red_hat_display.ttf",
+   "origen": "fonts/_candidatas2/RedHatDisplay[wght].ttf",
+   "ancho": 107,
+   "grosor": 86
+  },
+  {
+   "n": 9,
+   "nombre": "Sora",
+   "peso": "800",
+   "grupo": "1 · GEOMÉTRICAS",
+   "archivo": "fonts/EventualA/09-sora.ttf",
+   "origen": "fonts/_candidatas2/Sora[wght].ttf",
+   "ancho": 103,
+   "grosor": 100
+  },
+  {
+   "n": 10,
+   "nombre": "Outfit",
+   "peso": "800",
+   "grupo": "1 · GEOMÉTRICAS",
+   "archivo": "fonts/EventualA/10-outfit.ttf",
+   "origen": "fonts/_candidatas2/Outfit[wght].ttf",
+   "ancho": 103,
+   "grosor": 102
+  },
+  {
+   "n": 11,
+   "nombre": "Urbanist",
+   "peso": "800",
+   "grupo": "1 · GEOMÉTRICAS",
+   "archivo": "fonts/EventualA/11-urbanist.ttf",
+   "origen": "fonts/_candidatas2/Urbanist[wght].ttf",
+   "ancho": 98,
+   "grosor": 88
+  },
+  {
+   "n": 12,
+   "nombre": "Lexend",
+   "peso": "800",
+   "grupo": "1 · GEOMÉTRICAS",
+   "archivo": "fonts/EventualA/12-lexend.ttf",
+   "origen": "fonts/_candidatas/Lexend%5Bwght%5D.ttf.ttf",
+   "ancho": 112,
+   "grosor": 98
+  },
+  {
+   "n": 14,
+   "nombre": "Kumbh Sans",
+   "peso": "800",
+   "grupo": "1 · GEOMÉTRICAS",
+   "archivo": "fonts/EventualA/14-kumbh_sans.ttf",
+   "origen": "fonts/_candidatas2/KumbhSans[YOPQ,wght].ttf",
+   "ancho": 100,
+   "grosor": 96
+  },
+  {
+   "n": 15,
+   "nombre": "Plus Jakarta Sans",
+   "peso": "800",
+   "grupo": "1 · GEOMÉTRICAS",
+   "archivo": "fonts/EventualA/15-plus_jakarta_sans.ttf",
+   "origen": "fonts/_candidatas2/PlusJakartaSans[wght].ttf",
+   "ancho": 95,
+   "grosor": 91
+  },
+  {
+   "n": 16,
+   "nombre": "Figtree",
+   "peso": "800",
+   "grupo": "1 · GEOMÉTRICAS",
+   "archivo": "fonts/EventualA/16-figtree.ttf",
+   "origen": "fonts/_candidatas2/Figtree[wght].ttf",
+   "ancho": 101,
+   "grosor": 94
+  },
+  {
+   "n": 17,
+   "nombre": "Gabarito",
+   "peso": "800",
+   "grupo": "1 · GEOMÉTRICAS",
+   "archivo": "fonts/EventualA/17-gabarito.ttf",
+   "origen": "fonts/_candidatas2/Gabarito[wght].ttf",
+   "ancho": 96,
+   "grosor": 104
+  },
+  {
+   "n": 20,
+   "nombre": "Wix Madefor Display",
+   "peso": "800",
+   "grupo": "1 · GEOMÉTRICAS",
+   "archivo": "fonts/EventualA/20-wix_madefor_display.ttf",
+   "origen": "fonts/_candidatas2/WixMadeforDisplay[wght].ttf",
+   "ancho": 107,
+   "grosor": 97
+  },
+  {
+   "n": 21,
+   "nombre": "Funnel Display",
+   "peso": "800",
+   "grupo": "1 · GEOMÉTRICAS",
+   "archivo": "fonts/EventualA/21-funnel_display.ttf",
+   "origen": "fonts/_candidatas2/FunnelDisplay[wght].ttf",
+   "ancho": 110,
+   "grosor": 93
+  },
+  {
+   "n": 22,
+   "nombre": "Rethink Sans",
+   "peso": "800",
+   "grupo": "1 · GEOMÉTRICAS",
+   "archivo": "fonts/EventualA/22-rethink_sans.ttf",
+   "origen": "fonts/_candidatas2/RethinkSans[wght].ttf",
+   "ancho": 95,
+   "grosor": 96
+  },
+  {
+   "n": 24,
+   "nombre": "Inter",
+   "peso": "800",
+   "grupo": "2 · GROTESCAS / NEUTRAS",
+   "archivo": "fonts/EventualA/24-inter.ttf",
+   "origen": "fonts/Inter/static/Inter_24pt-ExtraBold.ttf",
+   "ancho": 100,
+   "grosor": 100
+  },
+  {
+   "n": 25,
+   "nombre": "Inter Tight",
+   "peso": "800",
+   "grupo": "2 · GROTESCAS / NEUTRAS",
+   "archivo": "fonts/EventualA/25-inter_tight.ttf",
+   "origen": "fonts/_candidatas2/InterTight[wght].ttf",
+   "ancho": 97,
+   "grosor": 103
+  },
+  {
+   "n": 26,
+   "nombre": "Roboto",
+   "peso": "800",
+   "grupo": "2 · GROTESCAS / NEUTRAS",
+   "archivo": "fonts/EventualA/26-roboto.ttf",
+   "origen": "fonts/Roboto/static/Roboto-ExtraBold.ttf",
+   "ancho": 97,
+   "grosor": 92
+  },
+  {
+   "n": 27,
+   "nombre": "Helvetica",
+   "peso": "Bold (su máx.)",
+   "grupo": "2 · GROTESCAS / NEUTRAS",
+   "archivo": "fonts/EventualA/27-helvetica.ttf",
+   "origen": "fonts/helvetica-255/Helvetica-Bold.ttf",
+   "ancho": 107,
+   "grosor": 85
+  },
+  {
+   "n": 28,
+   "nombre": "Archivo",
+   "peso": "800",
+   "grupo": "2 · GROTESCAS / NEUTRAS",
+   "archivo": "fonts/EventualA/28-archivo.ttf",
+   "origen": "fonts/_candidatas2/Archivo[wdth,wght].ttf",
+   "ancho": 115,
+   "grosor": 96
+  },
+  {
+   "n": 29,
+   "nombre": "Archivo Black",
+   "peso": "Black",
+   "grupo": "2 · GROTESCAS / NEUTRAS",
+   "archivo": "fonts/EventualA/29-archivo_black.ttf",
+   "origen": "fonts/Archivo/Archivo-Black.ttf",
+   "ancho": 120,
+   "grosor": 110
+  },
+  {
+   "n": 30,
+   "nombre": "Public Sans",
+   "peso": "800",
+   "grupo": "2 · GROTESCAS / NEUTRAS",
+   "archivo": "fonts/EventualA/30-public_sans.ttf",
+   "origen": "fonts/_candidatas/PublicSans%5Bwght%5D.ttf.ttf",
+   "ancho": 105,
+   "grosor": 93
+  },
+  {
+   "n": 31,
+   "nombre": "Work Sans",
+   "peso": "800",
+   "grupo": "2 · GROTESCAS / NEUTRAS",
+   "archivo": "fonts/EventualA/31-work_sans.ttf",
+   "origen": "fonts/_candidatas2/WorkSans[wght].ttf",
+   "ancho": 114,
+   "grosor": 109
+  },
+  {
+   "n": 32,
+   "nombre": "Hanken Grotesk",
+   "peso": "800",
+   "grupo": "2 · GROTESCAS / NEUTRAS",
+   "archivo": "fonts/EventualA/32-hanken_grotesk.ttf",
+   "origen": "fonts/_candidatas2/HankenGrotesk[wght].ttf",
+   "ancho": 98,
+   "grosor": 88
+  },
+  {
+   "n": 33,
+   "nombre": "Host Grotesk",
+   "peso": "800",
+   "grupo": "2 · GROTESCAS / NEUTRAS",
+   "archivo": "fonts/EventualA/33-host_grotesk.ttf",
+   "origen": "fonts/_candidatas2/HostGrotesk[wght].ttf",
+   "ancho": 97,
+   "grosor": 86
+  },
+  {
+   "n": 34,
+   "nombre": "Schibsted Grotesk",
+   "peso": "800",
+   "grupo": "2 · GROTESCAS / NEUTRAS",
+   "archivo": "fonts/EventualA/34-schibsted_grotesk.ttf",
+   "origen": "fonts/_candidatas2/SchibstedGrotesk[wght].ttf",
+   "ancho": 107,
+   "grosor": 100
+  },
+  {
+   "n": 35,
+   "nombre": "Geist",
+   "peso": "800",
+   "grupo": "2 · GROTESCAS / NEUTRAS",
+   "archivo": "fonts/EventualA/35-geist.ttf",
+   "origen": "fonts/_candidatas/Geist%5Bwght%5D.ttf.ttf",
+   "ancho": 106,
+   "grosor": 98
+  },
+  {
+   "n": 36,
+   "nombre": "Onest",
+   "peso": "800",
+   "grupo": "2 · GROTESCAS / NEUTRAS",
+   "archivo": "fonts/EventualA/36-onest.ttf",
+   "origen": "fonts/_candidatas2/Onest[wght].ttf",
+   "ancho": 107,
+   "grosor": 94
+  },
+  {
+   "n": 37,
+   "nombre": "Golos Text",
+   "peso": "800",
+   "grupo": "2 · GROTESCAS / NEUTRAS",
+   "archivo": "fonts/EventualA/37-golos_text.ttf",
+   "origen": "fonts/_candidatas2/GolosText[wght].ttf",
+   "ancho": 108,
+   "grosor": 114
+  },
+  {
+   "n": 38,
+   "nombre": "Noto Sans",
+   "peso": "800",
+   "grupo": "2 · GROTESCAS / NEUTRAS",
+   "archivo": "fonts/EventualA/38-noto_sans.ttf",
+   "origen": "fonts/_candidatas2/NotoSans[wdth,wght].ttf",
+   "ancho": 100,
+   "grosor": 91
+  },
+  {
+   "n": 39,
+   "nombre": "Open Sans",
+   "peso": "800",
+   "grupo": "2 · GROTESCAS / NEUTRAS",
+   "archivo": "fonts/EventualA/39-open_sans.ttf",
+   "origen": "fonts/_candidatas/OpenSans%5Bwdth%2Cwght%5D.ttf.ttf",
+   "ancho": 101,
+   "grosor": 101
+  },
+  {
+   "n": 40,
+   "nombre": "Manrope",
+   "peso": "800",
+   "grupo": "2 · GROTESCAS / NEUTRAS",
+   "archivo": "fonts/EventualA/40-manrope.ttf",
+   "origen": "fonts/_candidatas/Manrope%5Bwght%5D.ttf.ttf",
+   "ancho": 99,
+   "grosor": 85
+  },
+  {
+   "n": 41,
+   "nombre": "DM Sans",
+   "peso": "800",
+   "grupo": "2 · GROTESCAS / NEUTRAS",
+   "archivo": "fonts/EventualA/41-dm_sans.ttf",
+   "origen": "fonts/_candidatas2/DMSans[opsz,wght].ttf",
+   "ancho": 93,
+   "grosor": 90
+  },
+  {
+   "n": 42,
+   "nombre": "Epilogue",
+   "peso": "800",
+   "grupo": "2 · GROTESCAS / NEUTRAS",
+   "archivo": "fonts/EventualA/42-epilogue.ttf",
+   "origen": "fonts/_candidatas2/Epilogue[wght].ttf",
+   "ancho": 96,
+   "grosor": 98
+  },
+  {
+   "n": 43,
+   "nombre": "Mona Sans",
+   "peso": "800",
+   "grupo": "2 · GROTESCAS / NEUTRAS",
+   "archivo": "fonts/EventualA/43-mona_sans.ttf",
+   "origen": "fonts/_candidatas2/MonaSans[wdth,wght].ttf",
+   "ancho": 105,
+   "grosor": 100
+  },
+  {
+   "n": 44,
+   "nombre": "Bricolage Grotesque",
+   "peso": "800",
+   "grupo": "2 · GROTESCAS / NEUTRAS",
+   "archivo": "fonts/EventualA/44-bricolage_grotesque.ttf",
+   "origen": "fonts/_candidatas2/BricolageGrotesque[opsz,wdth,wght].ttf",
+   "ancho": 98,
+   "grosor": 102
+  },
+  {
+   "n": 45,
+   "nombre": "Mulish",
+   "peso": "800",
+   "grupo": "2 · GROTESCAS / NEUTRAS",
+   "archivo": "fonts/EventualA/45-mulish.ttf",
+   "origen": "fonts/_candidatas2/Mulish[wght].ttf",
+   "ancho": 106,
+   "grosor": 85
+  },
+  {
+   "n": 46,
+   "nombre": "Nunito Sans",
+   "peso": "800",
+   "grupo": "2 · GROTESCAS / NEUTRAS",
+   "archivo": "fonts/EventualA/46-nunito_sans.ttf",
+   "origen": "fonts/_candidatas2/NunitoSans[YTLC,opsz,wdth,wght].ttf",
+   "ancho": 107,
+   "grosor": 85
+  },
+  {
+   "n": 47,
+   "nombre": "Lato",
+   "peso": "Black",
+   "grupo": "2 · GROTESCAS / NEUTRAS",
+   "archivo": "fonts/EventualA/47-lato.ttf",
+   "origen": "fonts/_candidatas2/Lato-Black.ttf",
+   "ancho": 98,
+   "grosor": 83
+  },
+  {
+   "n": 48,
+   "nombre": "Space Grotesk",
+   "peso": "700 (su máx.)",
+   "grupo": "2 · GROTESCAS / NEUTRAS",
+   "archivo": "fonts/EventualA/48-space_grotesk.ttf",
+   "origen": "fonts/_candidatas/SpaceGrotesk%5Bwght%5D.ttf.ttf",
+   "ancho": 97,
+   "grosor": 86
+  },
+  {
+   "n": 49,
+   "nombre": "Instrument Sans",
+   "peso": "700 (su máx.)",
+   "grupo": "2 · GROTESCAS / NEUTRAS",
+   "archivo": "fonts/EventualA/49-instrument_sans.ttf",
+   "origen": "fonts/_candidatas/InstrumentSans%5Bwdth%2Cwght%5D.ttf.ttf",
+   "ancho": 102,
+   "grosor": 90
+  },
+  {
+   "n": 50,
+   "nombre": "Red Hat Text",
+   "peso": "700 (su máx.)",
+   "grupo": "2 · GROTESCAS / NEUTRAS",
+   "archivo": "fonts/EventualA/50-red_hat_text.ttf",
+   "origen": "fonts/_candidatas2/RedHatText[wght].ttf",
+   "ancho": 110,
+   "grosor": 94
+  },
+  {
+   "n": 52,
+   "nombre": "Afacad",
+   "peso": "700 (su máx.)",
+   "grupo": "2 · GROTESCAS / NEUTRAS",
+   "archivo": "fonts/EventualA/52-afacad.ttf",
+   "origen": "fonts/_candidatas2/Afacad[wght].ttf",
+   "ancho": 92,
+   "grosor": 82
+  },
+  {
+   "n": 54,
+   "nombre": "Mona Sans Expanded",
+   "peso": "800 · ancho 125",
+   "grupo": "3 · EXTENDIDAS",
+   "archivo": "fonts/EventualA/54-mona_sans_expanded.ttf",
+   "origen": "fonts/_candidatas2/MonaSans[wdth,wght].ttf",
+   "ancho": 114,
+   "grosor": 106
+  },
+  {
+   "n": 56,
+   "nombre": "Nunito",
+   "peso": "800",
+   "grupo": "4 · REDONDEADAS / DISPLAY",
+   "archivo": "fonts/EventualA/56-nunito.ttf",
+   "origen": "fonts/_candidatas/Nunito%5Bwght%5D.ttf.ttf",
+   "ancho": 105,
+   "grosor": 83
+  },
+  {
+   "n": 57,
+   "nombre": "Rubik",
+   "peso": "800",
+   "grupo": "4 · REDONDEADAS / DISPLAY",
+   "archivo": "fonts/EventualA/57-rubik.ttf",
+   "origen": "fonts/_candidatas2/Rubik[wght].ttf",
+   "ancho": 109,
+   "grosor": 112
+  },
+  {
+   "n": 61,
+   "nombre": "Anton",
+   "peso": "única",
+   "grupo": "5 · EN DUDA — ANGOSTAS pesadas",
+   "archivo": "fonts/EventualA/61-anton.ttf",
+   "origen": "fonts/Anton/Anton-Regular.ttf",
+   "ancho": 60,
+   "grosor": 115
+  },
+  {
+   "n": 62,
+   "nombre": "Bebas Neue",
+   "peso": "única",
+   "grupo": "5 · EN DUDA — ANGOSTAS pesadas",
+   "archivo": "fonts/EventualA/62-bebas_neue.ttf",
+   "origen": "fonts/BebasNeue/BebasNeue-Regular.ttf",
+   "ancho": 62,
+   "grosor": 93
+  },
+  {
+   "n": 63,
+   "nombre": "Fjalla One",
+   "peso": "única",
+   "grupo": "5 · EN DUDA — ANGOSTAS pesadas",
+   "archivo": "fonts/EventualA/63-fjalla_one.ttf",
+   "origen": "fonts/Fjalla_One/FjallaOne-Regular.ttf",
+   "ancho": 63,
+   "grosor": 84
+  },
+  {
+   "n": 64,
+   "nombre": "Helvetica Compressed",
+   "peso": "única",
+   "grupo": "5 · EN DUDA — ANGOSTAS pesadas",
+   "archivo": "fonts/EventualA/64-helvetica_compressed.otf",
+   "origen": "fonts/helvetica-255/helvetica-compressed-5871d14b6903a.otf",
+   "ancho": 69,
+   "grosor": 115
+  }
+ ]
+}
