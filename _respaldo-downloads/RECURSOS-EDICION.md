@@ -6,7 +6,7 @@ Versión anterior: `Downloads/_archivo/RECURSOS-EDICION-2026-10-21.md`. Las ruta
 **Las 3 clases de texto (no se mezclan):**
 - **SUBTÍTULO**: lo que se dice. Corre todo el video con UN estilo.
 - **CARTEL** (= TEXTO EN PANTALLA): fijo, no sigue la voz. Con o sin caja.
-- **TEXTO EVENTUAL**: énfasis puntual de lo que se dice. Rompe el estilo del sub por un instante y lo reemplaza. JAMÁS con caja.
+- **TEXTO EVENTUAL** (= **TEXTO DINÁMICO**, 02-11): énfasis puntual de lo que se dice. Rompe el estilo del sub por un instante y lo reemplaza. JAMÁS con caja.
 
 ---
 
@@ -135,6 +135,8 @@ Siempre en MAYÚS, con apertura y sin caja. Reemplaza al sub en ese instante. Se
 `scripts/presets/presets_texto.py` (job `"presets"`): PREGUNTA `hook_pregunta_apilada` · REPITEN `todos_repiten` · KEYWORD `keyword_dos_niveles` · ATRIBUTO `atributos` · FANTASMA `palabra_fantasma` · CIFRA `cifra_cruza_cortes` · ESCALONADO `dos_carteles_escalonados` · ITEMS `enumeracion_items` · ESCALERA `nombre_producto` · CORO `coro_acumulado` · APILADA `lista_apilada` · DETRÁS `texto_detras_sujeto` · LUMINA (skill `/subtitulos-lumina`) · HOOKPOP (máx. 2 tramos).
 
 ---
+
+⛔⛔ **(02-11) TEXTO DINÁMICO = TEXTO EVENTUAL. Tipografía:** **A** = lista cerrada de 54 en `EdicionClaude/fonts/EventualA/` (`decisiones/eventual_tipografia_a.json`), **UNA A por video** (todos sus textos dinámicos), varía en la tanda · **B** = Instrument Serif Italic · texto de una sola letra → SIEMPRE la A, nunca la B · mezcla A+B sólo en 2+ renglones (por renglón, o una palabra en la otra letra); en 1 renglón nada de B (31-10) · nunca DM Serif (01-11). Detalle: `reglas/SUBS-CARTELES-OVERLAYS.md` § TEXTO DINÁMICO. (Leandro 02-11)
 
 ## D · ESPACIOS — dónde va cada cosa
 El cuadro se divide según la cabeza MEDIDA en cada pieza:
