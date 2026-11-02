@@ -131,7 +131,7 @@ Retoques del sub (se suman a cualquier estilo): DORADO `palabras_estilo` · SOMB
 ---
 
 ## C · TEXTO EVENTUAL (preset de énfasis; no es cartel)
-Siempre en MAYÚS, con apertura y sin caja. Reemplaza al sub en ese instante. Se usa sólo si la animación del sub NO es KARAOKE ni K-BOLD.
+Siempre en MAYÚS (salvo la MEZCLA A+B, «como el video», 02-11: renglón A en oración, palabra A dentro de un renglón B en MAYÚS, B en oración), con apertura y sin caja. Reemplaza al sub en ese instante. Se usa sólo si la animación del sub NO es KARAOKE ni K-BOLD.
 `scripts/presets/presets_texto.py` (job `"presets"`): PREGUNTA `hook_pregunta_apilada` · REPITEN `todos_repiten` · KEYWORD `keyword_dos_niveles` · ATRIBUTO `atributos` · FANTASMA `palabra_fantasma` · CIFRA `cifra_cruza_cortes` · ESCALONADO `dos_carteles_escalonados` · ITEMS `enumeracion_items` · ESCALERA `nombre_producto` · CORO `coro_acumulado` · APILADA `lista_apilada` · DETRÁS `texto_detras_sujeto` · LUMINA (skill `/subtitulos-lumina`) · HOOKPOP (máx. 2 tramos).
 
 ---
