@@ -215,6 +215,21 @@ def decisiones_auto(T, P, tdir, cr, ecfg):
         L.append(f"- **Cartel del hook:** «{hook}» VERBATIM · estilo de la ref (ver ESTRUCTURA) · tamaño y lugar: `\"cartel_auto\": true`")
     else:
         L.append("- **Cartel del hook:** el guión no trae TEXTO HOOK → SIN cartel (salvo pedido)")
+    # 7b) ⛔⛔ 02-11 (Leandro): letra A del TEXTO DINÁMICO — la elige el sistema (una por video, sin repetir en la renovada);
+    # si la pieza no la tiene y no está editada, se asigna acá y se escribe en `_edicion.json` (backup en `_backup/`).
+    try:
+        sys.path.insert(0, str(EDIC / "scripts" / "comun"))
+        import eventual_tipografia as ET
+        ea = ET.a_de_cfg(e)
+        if not ea and not e.get(ET.CLAVE):
+            agrega, _av = ET.asignar(ecfg, [P], Path(tdir).name, tdir)
+            if agrega and ET.escribir(tdir, agrega):
+                ecfg.setdefault(P, {})[ET.CLAVE] = agrega[P][0]
+                ea = ET.resolver_a(agrega[P][0])
+                print(f"  (letra A del texto dinámico asignada a {P}: {agrega[P][1]} → `_edicion.json`)")
+        L.append(ET.linea_ficha(ea))
+    except Exception as ex:  # noqa: BLE001
+        L.append(f"- **Texto dinámico (02-11):** — no se pudo leer/asignar la letra A ({type(ex).__name__}: {ex})")
     # 8) inserts (Leandro 01-11, reglas/BROLL.md § «INSERTS: su tramo + hasta 2 tramos más»): fuera del tope · ≤ 3 tramos
     L.append(f"- **Inserts (01-11):** fuera del tope 2,2 s, pueden cruzar el punto; su tramo + 1 por default (máx. + 2) → "
              f"`python scripts/banco/plan_broll.py {T} {P} --ventana-insert \"<texto>\" [--tramos-mas 2]`; cortan en el cambio de "
@@ -382,8 +397,10 @@ def main():
         if k.startswith("_") or not isinstance(v, dict):
             continue
         est = re.search(r"--estilo (\w+)", v.get("cartel_opts", "") or "")
+        _ea = v.get("eventual_a")          # 02-11: letra A del texto dinámico (una por video, sin repetir)
         out.append(f"- {k}: cartel `{est.group(1) if est else '—'}` · subs `{v.get('estilo', d.get('estilo'))}`"
                    f"{' karaoke' if v.get('karaoke') else ''} · caja `{v.get('karaoke_caja', '—')}` · música `{v.get('music', '—')}`"
+                   + (f" · A `{Path(str(_ea)).stem}`" if _ea else "")
                    + ("  ← ESTA PIEZA (ya tiene entrada)" if k == P else ""))
     out.append("- Alternancias de la casa: cartel `negra`/`amarilla` por pieza en orden · karaoke `1` amarillo / `2` naranja "
                "si no hay b-roll · kbold: naranja·azul·amarillo·rosa·verde · música sin repetir.")

@@ -4,6 +4,9 @@ rc 1 = rojo: un TEXTO EVENTUAL que se VE en 1 renglón usa Instrument Serif curs
 una palabra (`--fuente`, `--palabras-estilo`, `--fuente-renglon`). La B sólo vale como 2.º renglón de un texto de 2.
 Renglones: los REALES del sidecar `edit/final_txt*.json` de `texto_pantalla.py` (mismo texto); sin sidecar, los `\\n` del texto.
 Regla: reglas/SUBS-CARTELES-OVERLAYS.md § TEXTO EVENTUAL SIN BORDE (31-10).
+02-11 (Leandro: «sin gate que corrija después, la herramienta lo hace bien de entrada»): la B la decide `texto_pantalla.py`
+(marca «_…_», letra A del video); este gate queda de ALARMA: lee `tipografia_ab` del sidecar — B pedida que la herramienta
+anuló = OK; B dibujada en < 2 renglones reales = ROJO (no debería pasar nunca).
 """
 import json
 import re
@@ -15,7 +18,7 @@ FUENTE_B = "instrumentserif-italic"
 
 
 def _norm(t):
-    return re.sub(r"\s+", " ", str(t or "")).strip().lower()
+    return re.sub(r"\s+", " ", str(t or "").replace("_", "")).strip().lower()     # «_» = marca de la B (02-11)
 
 
 def _eventuales(o):
@@ -31,8 +34,9 @@ def _eventuales(o):
             yield from _eventuales(v)
 
 
-def _renglones_reales(edir):
-    """{texto normalizado: renglones} de los sidecars de texto_pantalla."""
+def _renglones_reales(edir, ab=None):
+    """{texto normalizado: renglones} de los sidecars de texto_pantalla (también por `texto_pedido`, 02-11).
+    `ab` (dict) recibe {texto normalizado: tipografia_ab} de los sidecars que la traen."""
     out = {}
     for f in sorted(edir.glob("final_txt*.json")):
         try:
@@ -40,7 +44,10 @@ def _renglones_reales(edir):
         except Exception:
             continue
         if isinstance(d, dict) and d.get("texto") and isinstance(d.get("renglones"), int):
-            out[_norm(d["texto"])] = d["renglones"]
+            for k in {_norm(d["texto"]), _norm(d.get("texto_pedido"))} - {""}:
+                out[k] = d["renglones"]
+                if ab is not None and isinstance(d.get("tipografia_ab"), dict):
+                    ab[k] = dict(d["tipografia_ab"], _archivo=f.name)
     return out
 
 
@@ -56,13 +63,21 @@ def main(a):
         print(f"OK {nombre}: sin _edicion.json (nada que medir)")
         return 0
     cfg = json.loads(ed.read_text(encoding="utf-8")).get(pieza)
-    reales = _renglones_reales(d / pieza / "edit")
+    abs_ = {}
+    reales = _renglones_reales(d / pieza / "edit", abs_)
     mal, n = [], 0
+    # 02-11: alarma de la herramienta — B dibujada (tipografia_ab.b) en < 2 renglones reales, venga de donde venga
+    for k, t in abs_.items():
+        if t.get("b") and isinstance(t.get("renglones"), int) and t["renglones"] < 2:
+            mal.append(f"«{k}» ({t['_archivo']}: B en {t['renglones']} renglón, medido; la herramienta debía anularla)")
     for c in _eventuales(cfg):
         n += 1
         if FUENTE_B not in c["opts"].lower().replace(" ", ""):
             continue
         texto = str(c.get("texto", ""))
+        t_ab = abs_.get(_norm(texto))
+        if t_ab is not None:              # 02-11: con letra A/B decide la herramienta (B anulada = OK; dibujada = arriba)
+            continue
         ren = reales.get(_norm(texto))
         fuente = "medido" if ren is not None else "por \\n"
         if ren is None:

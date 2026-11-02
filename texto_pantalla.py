@@ -1533,7 +1533,7 @@ def main_renglon(a):
         import json as _j
         Path(f"{base}.json").write_text(_j.dumps(
             {"fs": round(fs, 1), "asc_px": round(-_rg_f(fs).getbbox("lhk", anchor="ls")[1], 1), "estilo": "renglon",
-             "texto": a.texto}, ensure_ascii=False), encoding="utf-8")
+             "texto": a.texto, **({"tipografia_ab": _AB_SC} if _AB_SC else {})}, ensure_ascii=False), encoding="utf-8")
     except Exception as _ex:
         print(f"   ~ sidecar del renglón no escrito: {_ex}")
     print(f"renglón «{a.texto}» fs {fs:.1f} (sombra {a.sombra} sobre fs-ref {fs_ref:.1f}) base y={a.base_y:.1f} · "
@@ -1720,6 +1720,106 @@ def _fps_video(video, default=30.0):
         return default
 
 
+_AB_SC = None    # (02-11) letra A/B del texto dinámico en curso → sidecar (también el de `main_renglon`)
+
+
+def _tipografia_ab(a, palabras=None):
+    """⛔⛔ 02-11 (Leandro): TEXTO DINÁMICO (= eventual) BIEN DE ENTRADA — letra A del video / B sólo en 2+ renglones REALES.
+    La A sale de `--eventual-a` o de `"eventual_a"` de la pieza dueña del video (`_edicion.json`); sin A = LEGADO (la salida es
+    idéntica a la de antes: piezas editadas/entregadas). Con A: `--fuente` / `--fuente-renglon` / `--fuente-palabra` /
+    `"font"` de `--palabras-estilo` que no sean la B marcada → IGNORADOS con 1 línea; la B se marca con «_…_» en el texto.
+    -> None (legado) | dict(a=entrada, ttf, origen, texto, b, ib, iam, escala_b, avisos, palabras, renglon)."""
+    sys.path.insert(0, str(Path(__file__).parent / "scripts" / "comun"))
+    import eventual_tipografia as ET
+    e, origen = None, None
+    if getattr(a, "eventual_a", None):
+        e = ET.resolver_a(a.eventual_a)
+        if not e:
+            sys.exit(f"!! --eventual-a «{a.eventual_a}»: no es de la lista A (fonts/EventualA/: n.º 1-64, archivo o nombre)")
+        origen = "--eventual-a"
+    else:
+        r = ET.a_de_video(a.out_video or a.video or a.out)
+        if r:
+            e, origen = r[0], f"`eventual_a` de {r[1].name}/{r[2]}"
+    if not e:
+        print("   ~ texto dinámico SIN letra A asignada (pieza anterior al 02-11 o fuera de una tanda): letra como venía · pieza "
+              "nueva → `python scripts/comun/eventual_tipografia.py <T> --asignar --piezas <p>`")
+        return None
+    av = []
+    nom_a = Path(e["archivo"]).name.casefold()
+    _por = lambda f: ("DM Serif: nunca" if ET.es_dm_serif(f) else "la B se marca con _…_ en el texto" if ET.es_b(f)
+                      else "otra A: UNA A por video" if ET.resolver_a(f) else "fuera de la lista A")
+    if a.fuente and Path(str(a.fuente)).name.casefold() != nom_a:
+        av.append(f"--fuente {Path(str(a.fuente)).name} IGNORADO ({_por(a.fuente)}) → la A del video")
+    a.fuente = None
+    ren_b, pal_b, idx_b = [], [], []
+    for x in (a.fuente_renglon or []):
+        n_, _, resto = x.partition(":")
+        if n_.strip().isdigit() and ET.es_b(resto.split(":")[0]):
+            ren_b.append(int(n_) - 1)
+        else:
+            av.append(f"--fuente-renglon {x} IGNORADO ({_por(resto.split(':')[0])}): sólo la B se mezcla con la A")
+    for x in (a.fuente_palabra or []):
+        w_, _, resto = x.partition(":")
+        if w_.strip() and ET.es_b(resto.split(":")[0]):
+            pal_b.append(w_.strip())
+        else:
+            av.append(f"--fuente-palabra {x} IGNORADO ({_por(resto.split(':')[0])}): sólo la B se mezcla con la A")
+    a.fuente_renglon, a.fuente_palabra = [], []
+    pal = {}
+    for k, st in (palabras or {}).items():
+        st = dict(st)
+        f = st.pop("font", None)
+        if f and ET.es_b(f):
+            idx_b.append(int(k))
+        elif f:
+            av.append(f"--palabras-estilo palabra {k} «font» {Path(str(f)).name} IGNORADO ({_por(f)}); color/escala quedan")
+        if len(st) > 1:                 # queda algo además de "i"
+            pal[int(k)] = st
+    renglon = a.estilo == "renglon"
+    if renglon:                         # RENGLÓN: cada renglón es un elemento aparte → sólo la A; mayúsculas de su diseño
+        tx = a.texto.replace("_", "")
+        if tx != a.texto or ren_b or pal_b or idx_b:
+            av.append("estilo renglon: sin B (cada renglón es un elemento aparte) → la A del video")
+        ab = dict(texto=tx, b=False, ib=[], iam=[], escala_b=None, avisos=[])
+    else:
+        lineas, av0 = ET.parsear_marcas(a.texto)
+        if idx_b:                       # índices de --palabras-estilo = cuenta de palabras del texto tal cual
+            k, nuevas = 0, []
+            for fila in lineas:
+                nf = []
+                for w, b in fila:
+                    nf.append((w, b or k in idx_b))
+                    k += 1
+                nuevas.append(nf)
+            lineas = nuevas
+        if ren_b or pal_b:
+            lineas = ET.marcar_b(ET.partir(lineas) if ren_b else lineas, ren_b, pal_b)
+        if ET.hay_b(lineas) and (a.fases == "si" or a.fases_texto):
+            lineas = ET.sin_b(lineas)
+            av0.append("--fases si / --fases-texto: una fase puede quedar en 1 renglón → sin B")
+        if ET.hay_b(lineas) and any(_es_emoji(c) for c in a.texto):
+            lineas = ET.sin_b(lineas)
+            av0.append("texto con emoji: el render por palabra (la B) no corre con emoji → sin B")
+        if ET.hay_b(lineas):
+            lineas = ET.partir(lineas)
+        lineas, av1 = ET.decidir(lineas)
+        lineas = ET.mayusculas(lineas)
+        if any(b and "*" in w for f in lineas for w, b in f):     # *acento* = MAYÚS (T2): la B va en oración, nunca en MAYÚS
+            lineas = [[(w.replace("*", "") if b else w, b) for w, b in f] for f in lineas]
+            av1.append("*acento* sobre una palabra B: sacado (la B va en oración; el acento va en la A)")
+        ib, iam = ET.indices(lineas)
+        ab = dict(texto=ET.texto_de(lineas), b=bool(ib), ib=ib, iam=iam,
+                  escala_b=ET.escala_b(e["archivo"]) if ib else None, avisos=av0 + av1)
+    for k in ab["ib"]:
+        pal[k] = {"i": k, "font": ET.ARCH_B, "escala": ab["escala_b"], **{c: v for c, v in pal.get(k, {}).items() if c != "i"}}
+    for k in ab["iam"]:
+        pal[k] = {"i": k, "escala": ET.ESC_A_MAYUS_EN_B, **{c: v for c, v in pal.get(k, {}).items() if c != "i"}}
+    ab.update(a=e, ttf=str(ET.ruta(e["archivo"])), origen=origen, avisos=av + ab["avisos"], palabras=pal or None,
+              renglon=renglon, texto_pedido=a.texto, arch_b=ET.ARCH_B)
+    return ab
+
+
 def _flag_dado(flag, argv=None):
     """28-10: ¿el flag vino EXPLÍCITO en la línea de comandos? (`--fs` no confunde con `--fs-px`/`--fs-min-sub`)."""
     return any(x == flag or x.startswith(flag + "=") for x in (sys.argv[1:] if argv is None else argv))
@@ -1768,7 +1868,11 @@ if __name__ == "__main__":
     ap.add_argument("--alto-max", type=int, default=240,
                     help="alto máximo de la caja en px (default 240 ≈ dos líneas)")
     ap.add_argument("--fuente", default=None,
-                    help="ruta a un .ttf (p.ej. fonts-tools/gfonts/Almarai/Almarai-Light.ttf); default Poppins Bold")
+                    help="ruta a un .ttf (p.ej. fonts-tools/gfonts/Almarai/Almarai-Light.ttf); default Poppins Bold. "
+                         "En un TEXTO DINÁMICO (eventual) con letra A asignada se IGNORA (02-11): manda la A del video")
+    ap.add_argument("--eventual-a", default=None,
+                    help="(02-11) letra A del TEXTO DINÁMICO: n.º, archivo o nombre de fonts/EventualA/. Sin el flag la lee de "
+                         "`eventual_a` de la pieza (_edicion.json); sin A asignada = letra como venía. B = marcar con _…_ en el texto")
     ap.add_argument("--palabras-estilo", default=None,
                     help="(11-10, editor de retoques V6) JSON SIN espacios: [{\"i\":2,\"color\":\"#E09C24\",\"escala\":1.3,\"font\":\"Anton-Regular.ttf\"}] "
                          "= estilo de la palabra n.º i (0 = la primera del texto, sin asteriscos). Sin el flag la salida es idéntica")
@@ -1967,6 +2071,27 @@ if __name__ == "__main__":
     if eventual and a.estilo == "sombra" and a.sombra != "nube":
         a.sombra = "nube"
         print("   eventual: sombreado NUBE (C) — D = --sombra nube-suave")
+    # ⛔⛔ 02-11 (Leandro): TEXTO DINÁMICO BIEN DE ENTRADA — letra A del video · B (Instrument Serif Italic) SÓLO mezclada en
+    # 2+ renglones · una sola letra → A en MAYÚS · mayúsculas como el video. Sin A asignada = como venía (lo editado no cambia).
+    _AB = _tipografia_ab(a, PALABRAS) if eventual else None
+    _AB_B = bool(_AB and _AB["ib"])
+    if _AB:
+        FUENTE_TTF = _AB["ttf"]
+        a.texto = _AB["texto"]
+        PALABRAS = _AB["palabras"]
+        if _AB_B and a.fases == "auto":
+            a.fases = "no"          # la B va con su renglón A al lado: nunca partida en fases
+        _ea, _ws = _AB["a"], _AB["texto"].split()
+        print(f"   TEXTO DINÁMICO (02-11): A = {_ea['n']:02d} {_ea['nombre']} {_ea['peso']} ({_AB['origen']})"
+              + (" · RENGLÓN: sólo la A, mayúsculas de su diseño" if _AB["renglon"] else
+                 f" · B en «{' '.join(_ws[i] for i in _AB['ib'])}»" if _AB_B else " · una sola letra → MAYÚS"))
+        for _x in _AB["avisos"]:
+            print(f"   ⚠ TEXTO DINÁMICO: {_x}")
+        _AB_SC = {"a": _ea["archivo"], "a_n": _ea["n"], "a_nombre": _ea["nombre"], "origen": _AB["origen"],
+                  "b": _AB["arch_b"] if _AB_B else None, "b_palabras": [_ws[i] for i in _AB["ib"]], "escala_b": _AB["escala_b"],
+                  "renglones": None, "avisos": _AB["avisos"], "renglon": _AB["renglon"]}
+        _extra_sc["tipografia_ab"] = _AB_SC
+        _extra_sc["texto_pedido"] = _AB["texto_pedido"]
     # 01-11: CAJA DE SELECCIÓN — sólo donde la regla la deja (CARTEL estático SIN fondo, UNA palabra); lo demás = ROJO con el motivo
     CAJA_SEL_PEDIDA = None
     if a.caja_seleccion is not None or any(_flag_dado(f) for f in ("--caja-seleccion-desde", "--caja-seleccion-hasta",
@@ -2054,7 +2179,7 @@ if __name__ == "__main__":
               f"Cartel estándar = sin --fs ni --ancho-pct.")
     # ── 29-10 (menú de TIPOS, i/j): otra tipografía en un RENGLÓN o en la PALABRA CLAVE → PALABRAS + tamaño por el render real ──
     _mixto = False
-    if a.fuente_renglon or a.fuente_palabra:
+    if a.fuente_renglon or a.fuente_palabra or _AB_B:      # 02-11: A + B del texto dinámico = el mismo camino (render real)
         def _fte_esc(resto, flag):
             _f, _e = resto, None
             if ":" in resto:
@@ -2090,7 +2215,7 @@ if __name__ == "__main__":
         _sin = [p for p in _por_p if p not in _norm_w]
         if _sin:
             sys.exit(f"!! --fuente-palabra: «{', '.join(_sin)}» no está en el texto del cartel")
-        _nuevas = _palabras_por_fuente(a.texto, _por_r, _por_p)
+        _nuevas = _palabras_por_fuente(a.texto, _por_r, _por_p) if (_por_r or _por_p) else {}   # 02-11: la B ya está en PALABRAS
         PALABRAS = dict(PALABRAS or {})
         for _k, _e in _nuevas.items():                      # `--palabras-estilo` explícito manda en lo que define
             PALABRAS[_k] = {**_e, **PALABRAS.get(_k, {})}
@@ -2564,6 +2689,10 @@ if __name__ == "__main__":
                       f"corte») → el gate caja_seleccion da ROJO; salida: --caja-seleccion-desde {_cr[-1]:.2f} (aparece en el corte)")
         except Exception as _ex:
             print(f"   ~ caja: no pude mirar los cortes acá ({type(_ex).__name__}: {_ex}); los mide el gate caja_seleccion")
+    if _AB_SC is not None:    # 02-11: renglones REALES del render final (la alarma eventual_serif_un_renglon los lee)
+        _AB_SC["renglones"] = ULTIMOS_RENGLONES
+        if _AB_B and (ULTIMOS_RENGLONES or 0) < 2:
+            print(f"⚠ ROJO TEXTO DINÁMICO: la B quedó en {ULTIMOS_RENGLONES} renglón (debía ir en 2+); avisar — no debería pasar")
     try:   # 21-10: sidecar para el gate `texto_min_vs_sub` (tinta real del cartel vs la del subtítulo)
         import json as _j
         Path(a.out).with_suffix(".json").write_text(_j.dumps(

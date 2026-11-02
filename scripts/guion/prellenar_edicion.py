@@ -18,6 +18,8 @@ ya están en el json), agrega SÓLO las claves que faltan (ni en la pieza ni en 
   · `cartel`   = el «TEXTO HOOK» del guión de la pieza, VERBATIM; si el guión no lo trae, NADA (regla 28-09).
                  Con `"cartel_auto": true` (lo mide y ubica `cartel_auto.py` dentro de `editar.py`) SÓLO cuando la
                  pieza no tiene `cartel_opts` hechos a mano: `cartel_auto --aplicar` los pisaría.
+  · `eventual_a` = (02-11) la letra A del TEXTO DINÁMICO de la pieza (`eventual_tipografia.py`: una por video, sin repetir
+                 en la renovada, determinista); no a las piezas ya editadas (`edit/final.mp4`).
 05-10 (R70/R71): · pieza SIN VOZ («(sin voz» en el título de su `## n ·` y sin bloques `[ETIQUETA]`) → `sin_voz`,
 `pieza`, `_formato`, `_cierre_orden`/`_cierre_subs` y `cartel_auto: false`, sin estilo/karaoke/cartel · música por la
 línea `REFERENCIA: Gn` → `MUSIC/referencias/<T>-<Gn>-sin-aroll.wav` si existe, si no `referencias[Gn].archivo` de
@@ -258,6 +260,18 @@ def calcular(T, tdir, ecfg, piezas, sin_musica, prop_cache):
                 avisos.append(f"{p}: el `cartel` escrito NO es el TEXTO HOOK verbatim («{hook.group(1).strip()[:60]}») — no se pisa")
         if add:
             agrega[p] = add
+    # ⛔⛔ 02-11 (Leandro): letra A del TEXTO DINÁMICO (= eventual) — UNA por video, sin repetir en la renovada, determinista;
+    # la aplica texto_pantalla.py sola. Pieza ya editada (edit/final.mp4) → sin A (sigue con su letra de antes).
+    if str(EDIC / "scripts" / "comun") not in sys.path:
+        sys.path.append(str(EDIC / "scripts" / "comun"))
+    import eventual_tipografia as ET
+    a_add, a_av = ET.asignar(ecfg, piezas, tdir.name, tdir)
+    for p, (arch, por) in a_add.items():
+        agrega.setdefault(p, {})[ET.CLAVE] = (arch, f"letra A del texto dinámico: {por}")
+    ed = [x.split(":")[0] for x in a_av if "ya editada" in x]
+    if ed:
+        avisos.append(f"{', '.join(ed)}: ya editada(s) → sin `{ET.CLAVE}` (sus textos dinámicos siguen con la letra de antes)")
+    avisos += [x for x in a_av if "ya editada" not in x]
     return agrega, avisos
 
 

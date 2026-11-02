@@ -207,6 +207,17 @@ def main():
     textos = pieza.get("textos") or []
     if not textos:
         sys.exit(f"{tanda.name}/{ad}: no hay \"textos\" en _edicion.json → {ad}")
+    # ⛔⛔ 02-11 (Leandro, TEXTO DINÁMICO bien de entrada): el RENGLÓN va en la letra A del video (`eventual_a` de la pieza);
+    # cada renglón es un elemento aparte → sin B; las mayúsculas de su diseño (r1 conector · r2 CLAVE) no cambian.
+    sys.path.insert(0, str(EDIC / "scripts" / "comun"))
+    import eventual_tipografia as ET
+    ea = ET.a_de_cfg(pieza)
+    fuente_a = ET.ruta(ea["archivo"]) if ea else None
+    if ea:
+        print(f"   TEXTO DINÁMICO (02-11): RENGLÓN en la A del video = {ea['n']:02d} {ea['nombre']} {ea['peso']} (sin B: un renglón por elemento)")
+    else:
+        print(f"   ~ TEXTO DINÁMICO: {ad} SIN letra A asignada → Poppins ExtraBold como antes "
+              f"(pieza nueva: `python scripts/comun/eventual_tipografia.py <T> --asignar --piezas {ad}`)")
     tl, job = _j(edit / "timeline.json"), _j(edit / "job.json")
     words = tl.get("words") or []
     out_end = float(tl.get("out_end") or 0)
@@ -304,7 +315,8 @@ def main():
             ent2 = "corte"                               # FRASE: palabra de < 6 cuadros no llega a hacer el POP → corte seco
         if ent2 not in ("pop", "sube", "corte"):
             err.append(f"entrada «{ent2}» no válida (pop|sube|corte)")
-        L = TP.rg_layout(r1, r2, cy, tope=tope)
+        r1, r2 = r1.replace("_", ""), r2.replace("_", "")      # 02-11: «_» = marca de la B; el RENGLÓN no lleva B
+        L = TP.rg_layout(r1, r2, cy, font=fuente_a, tope=tope)
         # cabeza+cuello (la misma medida de `capa_vs_persona`/`_cabeza_cuello.json`): el bloque queda a ≥ HOLGURA_CUELLO px.
         # Si la banda del sub cae pegada al cuello, el bloque BAJA lo mínimo (entre tramos no se mueve: es el tramo entero).
         desplazo = 0
@@ -318,7 +330,7 @@ def main():
             if cerca:
                 desplazo = math.ceil(max(c[3] for c in cerca) + HOLGURA_CUELLO - L["ink_top"])
                 cy += desplazo
-                L = TP.rg_layout(r1, r2, cy, tope=tope)
+                L = TP.rg_layout(r1, r2, cy, font=fuente_a, tope=tope)
                 notas.append(f"bloque bajado {desplazo} px (CY {cy - desplazo}→{cy}) para quedar a ≥{HOLGURA_CUELLO} px del cuello (y {max(c[3] for c in cerca):.0f})")
             for c in bs:
                 if c[1] >= L["ink_top"] - HOLGURA_CUELLO and c[1] < L["ink_bot"] + HOLGURA_CUELLO and c[3] > L["ink_top"]:
@@ -361,7 +373,7 @@ def main():
             print(f"     ROJO: {e}")
         if not err:
             print("     OK")
-        fuente = str(TP.RG_FONT).replace("\\", "/")
+        fuente = str(fuente_a or TP.RG_FONT).replace("\\", "/")
         top = int(L["ink_top"])
         base_o = (f"--estilo renglon --fuente {fuente} --sombra {sombra} --fs-ref {L['fs2']:.3f}")
         if r1:
