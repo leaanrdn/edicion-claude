@@ -517,3 +517,7 @@
 - (01-11) Pitido en hook: `pitido/first pitido/` vale (nunca usado) y es la inspiración de los prompts de Flow (01-11) → reglas/FOUNDER-GRABACION-REAL.md § PITIDO
 - (01-11) Texto EVENTUAL: NUNCA DM Serif Display (ni cursiva Instrument Serif) (01-11) → reglas/SUBS-CARTELES-OVERLAYS.md
 - (01-11) Prompt IMAGEN de b-roll ACTING/SELFIE en lugar PÚBLICO real → al final «plano muy cercano, like snapshot low-angle.» (no avatar) (01-11) → reglas/PROMPTS-E-IMAGENES.md
+- (01-11) Doc de LO QUE FALTA: bloque a-roll cuyo avatar ya se usó → imagen en el PDF + copia Downloads/<T>-AVATAR-<pieza>-<imagen>.png (01-11) → reglas/PROMPTS-E-IMAGENES.md
+- (01-11) PDF con prompts/bloques/producción: bajo CADA clip «Oración: «…»» con las palabras que cubre COLOREADAS (≠ naranja/morado), verbatim; Claude mira 2-3 páginas en PNG antes de entregar (01-11) → reglas/PROMPTS-E-IMAGENES.md
+- (01-11) PDF de prompts: el renglón chico PARA COPIAR lleva SÓLO el prompt; la nota de producción (plano de la ref, tiempos, disolvencia) va en la columna «plano», nunca pegada al prompt (01-11) → reglas/PROMPTS-E-IMAGENES.md
+- (01-11) Drive de una renovada FOUNDER: subir SÓLO los completos (`-adN-completo.mp4`), nunca los hooks sueltos (01-11) → reglas/SISTEMA-Y-PROTOCOLO.md § Entregas

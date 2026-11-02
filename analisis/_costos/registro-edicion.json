@@ -1167,5 +1167,153 @@
    "desde": "2026-10-31 21:10",
    "hasta": "2026-11-01 01:03"
   }
+ },
+ "FOUNDER-H67-R3-DIA-A-DIA": {
+  "inicio": "2026-11-01 19:04:09",
+  "cierre": "2026-11-01 20:29:34",
+  "total_M": 76.3,
+  "agentes_M": 36.7,
+  "coordinador_M": 39.6,
+  "ventana": [
+   "2026-11-01 16:04",
+   "2026-11-01 20:29"
+  ],
+  "agentes_u": {
+   "crudo": 36732460,
+   "eq": 5544566,
+   "eq_modelo": 5544566,
+   "pasos": 437,
+   "in": 882,
+   "cw": 822548,
+   "cr": 35720337,
+   "out": 188693,
+   "por_modelo": {
+    "claude-sonnet-5-5": {
+     "pasos": 437,
+     "crudo": 36732460,
+     "eq": 5544566,
+     "eq_modelo": 5544566
+    }
+   }
+  },
+  "coordinador_u": {
+   "crudo": 39602056,
+   "eq": 5952080,
+   "eq_modelo": 10810260,
+   "pasos": 278,
+   "in": 622,
+   "cw": 712101,
+   "cr": 38650068,
+   "out": 239265,
+   "por_modelo": {
+    "claude-opus-5-5": {
+     "pasos": 278,
+     "crudo": 39602056,
+     "eq": 5952080,
+     "eq_modelo": 10810260
+    }
+   }
+  },
+  "piezas_n": 6,
+  "piezas": [
+   "ad1",
+   "ad2",
+   "ad3",
+   "ad4",
+   "ad5",
+   "ad6"
+  ],
+  "total_crudo": 76334516,
+  "total_eq": 11496646,
+  "total_eq_modelo": 16354825,
+  "total_pasos": 715,
+  "verificacion_M": 0.0,
+  "verificacion_n": 0,
+  "fuera_M": 40.6,
+  "fuera": {
+   "OTRA": {
+    "M": 40.6,
+    "n": 1
+   }
+  },
+  "cuerpo": {
+   "tanda": "FOUNDER-CUERPO-H67-SI",
+   "desde": "2026-11-01 16:04",
+   "hasta": "2026-11-01 20:29"
+  }
+ },
+ "FOUNDER-H69-R3-COMO-DORMIS": {
+  "inicio": "2026-11-01 20:49:03",
+  "cierre": "2026-11-01 22:31:57",
+  "total_M": 79.5,
+  "agentes_M": 48.1,
+  "coordinador_M": 31.5,
+  "ventana": [
+   "2026-11-01 17:49",
+   "2026-11-01 22:31"
+  ],
+  "agentes_u": {
+   "crudo": 48060612,
+   "eq": 6704735,
+   "eq_modelo": 6704735,
+   "pasos": 480,
+   "in": 982,
+   "cw": 758729,
+   "cr": 47091666,
+   "out": 209235,
+   "por_modelo": {
+    "claude-sonnet-5-5": {
+     "pasos": 480,
+     "crudo": 48060612,
+     "eq": 6704735,
+     "eq_modelo": 6704735
+    }
+   }
+  },
+  "coordinador_u": {
+   "crudo": 31462846,
+   "eq": 4597952,
+   "eq_modelo": 8232876,
+   "pasos": 217,
+   "in": 518,
+   "cw": 455698,
+   "cr": 30817416,
+   "out": 189214,
+   "por_modelo": {
+    "claude-opus-5-5": {
+     "pasos": 217,
+     "crudo": 31462846,
+     "eq": 4597952,
+     "eq_modelo": 8232876
+    }
+   }
+  },
+  "piezas_n": 6,
+  "piezas": [
+   "ad1",
+   "ad2",
+   "ad3",
+   "ad4",
+   "ad5",
+   "ad6"
+  ],
+  "total_crudo": 79523458,
+  "total_eq": 11302687,
+  "total_eq_modelo": 14937611,
+  "total_pasos": 697,
+  "verificacion_M": 0.0,
+  "verificacion_n": 0,
+  "fuera_M": 53.6,
+  "fuera": {
+   "OTRA": {
+    "M": 53.6,
+    "n": 2
+   }
+  },
+  "cuerpo": {
+   "tanda": "FOUNDER-CUERPO-H69-UM",
+   "desde": "2026-11-01 17:49",
+   "hasta": "2026-11-01 22:31"
+  }
  }
 }
