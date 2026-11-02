@@ -5,7 +5,7 @@
   "estado": "VIGENTE desde 02-11 — reglas/SUBS-CARTELES-OVERLAYS.md § TEXTO DINÁMICO (= TEXTO EVENTUAL): TIPOGRAFÍA A y B. Leandro 02-11: «una A por video de la lista» · «a veces hay un texto dinámico con tipografía única (la A, nunca la B en textos dinámicos con una única tipografía)». DOS LETRAS sigue (la mezcla A+B en 2+ renglones sigue).",
   "lee": []
  },
- "_uso": "--fuente <archivo> (estático, ya en su peso). UNA A por video (todos sus textos dinámicos con esa misma) y la A varía en la tanda (no se repite entre videos de la misma tanda). Texto de una sola tipografía → SIEMPRE A, nunca B. Mezcla A+B sólo en 2+ renglones; en 1 renglón nada de B (31-10). Una tipografía fuera de la lista → muestra a Leandro antes.",
+ "_uso": "--fuente <archivo> (estático, ya en su peso). UNA A por video (todos sus textos dinámicos con esa misma) y la A varía en la tanda (no se repite entre videos de la misma tanda). Texto de una sola tipografía → SIEMPRE A (en MAYÚSCULAS), nunca B, tampoco todo en B con una palabra de color. Mezcla A+B sólo en 2+ renglones; en 1 renglón nada de B (31-10). Mayúsculas en la mezcla, como el video (02-11): renglón A en oración, palabra A dentro de un renglón B en MAYÚSCULAS, B en oración. Una tipografía fuera de la lista → muestra a Leandro antes.",
  "tipografia_b": {
   "nombre": "Instrument Serif Italic",
   "archivo": "fonts/InstrumentSerif/InstrumentSerif-Italic.ttf",
