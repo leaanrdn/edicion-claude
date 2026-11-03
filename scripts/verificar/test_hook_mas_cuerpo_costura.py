@@ -20,6 +20,11 @@ sys.path.insert(0, str(EDIC / "scripts" / "verificar"))
 import hook_mas_cuerpo as H  # noqa: E402
 import micro_plano as MP  # noqa: E402
 
+# 03-11 (F2): MUSIC/ no está versionada; en un worktree la música se lee del VIVO por RUTA ABSOLUTA (sólo lectura).
+VIVO_MUSIC = Path.home() / "Downloads" / "EdicionClaude" / "MUSIC"
+if not H.MUSICA.exists() and VIVO_MUSIC.exists():
+    H.MUSICA = VIVO_MUSIC
+
 NOW = 0x08000000 if sys.platform == "win32" else 0
 LEAK = Path.home() / ".claude" / "skills" / "edicion-aroll" / "assets" / "lightleak-calido.mp4"
 fallas = []

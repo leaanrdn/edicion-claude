@@ -198,6 +198,20 @@ def _delta_abajo(p, a, b, cy, f2):
     return dl
 
 
+# ⭐ 03-11 (F2 «controles bien de entrada»): el que COMPONE ancla cada borde ANTES de renderizar — cuadro exacto, cubre el corte
+# del a-roll (fin de toma o recorte), borde compartido con el b-roll vecino (también compose.json), sin a-roll < 0,3 s en cabeza/cola,
+# `in` + duración dentro del clip — y deja split.json IGUAL a lo renderizado (bordes_broll / micro_plano / huecos miden lo mismo).
+# Regla: scripts/comun/anclar_broll.py. En modo ventana NO (el parche re-renderiza los planos tal cual están).
+if not VENT:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "comun"))
+    import anclar_broll as AB
+    _notas = AB.anclar_split(EDIT, S["planos"], fin=dur(BASE))
+    if _notas:
+        shutil.copy2(EDIT / "split.json", EDIT / "split.json.bak-anclar")
+        json.dump(S, open(EDIT / "split.json", "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+        for _n in _notas:
+            print(f"  ancla {_n}")
+        print(f"  → split.json anclado ({len(_notas)} cambio(s); el anterior en split.json.bak-anclar)")
 planos = sorted(S["planos"], key=lambda p: p["t0"])
 total = fr(dur(BASE))
 segs, modos, cur = [], [], 0

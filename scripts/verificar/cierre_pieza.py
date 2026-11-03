@@ -1784,12 +1784,15 @@ def _main(argv):
     if (edir / "timeline.json").exists() and ((edir / "split.json").exists() or (edir / "compose.json").exists()
                                               or (edir / "_remotion" / "presets_meta.json").exists()) \
             and quiere("tramos_minipausa"):
-        rc, texto = correr([sys.executable, str(EDIC / "scripts" / "verificar" / "tramos_minipausa.py"), str(tanda), folder],
-                           "tramos_minipausa", logdir=logdir)
+        # 03-11 (F2, OK de Leandro): la regla vive en plan_broll/split_aroll (anclar_broll); acá sólo la ALARMA de bordes de
+        # B-ROLL en plena voz (`--alarma`): zooms/presets/«sin compartir» salen como info en el log y no ensucian el cierre.
+        rc, texto = correr([sys.executable, str(EDIC / "scripts" / "verificar" / "tramos_minipausa.py"), str(tanda), folder,
+                            "--alarma"], "tramos_minipausa", logdir=logdir)
         if rc == 0:
             resultados.append(R("tramos_minipausa", "OK", resumen_de(texto, rc)))
         elif rc == 1:
-            resultados.append(R("tramos_minipausa", "ACEPTADO", "AVISO (hasta probarlo, 07-10): " + resumen_de(texto, rc)))
+            resultados.append(R("tramos_minipausa", "ACEPTADO", "ALARMA borde de b-roll en plena voz (la herramienta no lo ancló): "
+                                + resumen_de(texto, rc)))
 
     # (HF 22-10, Leandro) insert flotante APILADO pegado a cabeza/sub/cartel. 03-11 (F1): la REGLA vive en la herramienta
     # (espacio_insert.decidir = zonas.insert_pegado, hueco ≤ zonas.INSERT_HUECO_MAX): este control queda como ALARMA SILENCIOSA:

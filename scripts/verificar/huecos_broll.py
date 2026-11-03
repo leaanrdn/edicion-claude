@@ -41,9 +41,10 @@ def lee(p):
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
 
 
-def cobertura(E):
+def cobertura(E, planos=None):
     """[(t0, t1, qué)] donde se ve b-roll (split · PIP · fondo · cutaway · insert full). Lo usa también zoom_tramos.py
-    (Leandro 29-09: zooms SÓLO sobre a-roll solo, nunca en split/PIP/fondo/cutaway)."""
+    (Leandro 29-09: zooms SÓLO sobre a-roll solo, nunca en split/PIP/fondo/cutaway).
+    `planos` (03-11, F2): los planos de split.json que todavía NO se escribieron (plan_broll mide su plan con ESTA cuenta)."""
     cub = []
     C = lee(E / "compose.json")
     cub += [(p["t0"], p["t1"], "pip") for p in C.get("pips") or []]
@@ -64,7 +65,7 @@ def cobertura(E):
         cub += [(t["t0"], t["t1"], t.get("tipo", f)) for t in lee(E / f).get("tramos") or []]
     # 03-10 (crudo → editado solo): b-roll por tramos de split_aroll.py (`planos` de split.json) y PLACAS de Remotion a
     # pantalla completa (ugc-dinámico: tapan a la persona igual que un cutaway)
-    for p in lee(E / "split.json").get("planos") or []:
+    for p in (lee(E / "split.json").get("planos") or []) if planos is None else planos:
         cub.append((p["t0"], p["t1"], f"b-roll {p.get('modo', 'full')}"))
     pr = lee(E / "_remotion" / "props.json")
     if pr.get("placas"):
@@ -291,6 +292,35 @@ def tramos_aroll_full(cub, dur):
     if dur > t:
         seg.append((t, dur))
     return seg
+
+
+def medir(E, max_s=3.0, planos=None, legacy=False, dur=None):
+    """03-11 (F2 «el plan cuenta lo mismo que el render»): la MISMA cuenta del gate, sin imprimir, para `plan_broll`.
+    → [(x, y)] tramos que pasan `max_s` (default: a-roll full sin evento; legacy: sólo cobertura). `planos` = split.json propuesto."""
+    E = Path(E)
+    dur = _dur(E) if dur is None else dur
+    import contextlib
+    import io
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import bordes_broll  # noqa: F401  (antes del silencio: su import reconfigura stdout)
+    with contextlib.redirect_stdout(io.StringIO()):
+        cub = cobertura(E, planos)
+        ps, off = prefijo_sufijo_cub(E, dur)
+        if ps or off:
+            cub = sorted([(a0 + off, b0 + off, q) for a0, b0, q in cub] + ps)
+        if legacy:
+            huecos, t = [], 0.0
+            for a0, b0, _ in sorted(cub):
+                if a0 > t: huecos.append((t, a0))
+                t = max(t, b0)
+            if dur > t: huecos.append((t, dur))
+            return [(x, y) for x, y in huecos if y - x > max_s + 1e-6]
+        ev, _anim = eventos(E, off)
+    malos = []
+    for s0, s1 in tramos_aroll_full(cub, dur):
+        marcas = [s0] + sorted({round(t, 3) for t, _ in ev if s0 - 1e-6 <= t <= s1 + 1e-6}) + [s1]
+        malos += [(x, y) for x, y in zip(marcas, marcas[1:]) if y - x > max_s + 1e-6]
+    return malos
 
 
 def main():
