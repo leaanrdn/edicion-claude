@@ -54,6 +54,16 @@ def test_compose_preroll():
     assert abs(C["pips"][0]["t1"] - 55 / 30) < 1e-4, C
 
 
+def test_split_full_comparten_borde_en_un_recorte():
+    # R4-ANG ad10 (render en sombra 03-11): split → full pegados DESPUÉS de un recorte. El full tiene que entrar en el corte y
+    # el split salir con él: si sólo se mueve el full, «plano N se pisa» y split_aroll no compone ningún b-roll.
+    P = [{"t0": 3.4, "t1": 4.0333, "modo": "split", "clip": "a.mp4"}, {"t0": 4.0333, "t1": 5.5, "modo": "full", "clip": "b.mp4"}]
+    e = _edit(P)
+    notas = AB.anclar_split(e, P, fin=8.0, dur_clip=lambda x: 10.0)
+    assert P[1]["t0"] <= 4.0 + 1e-4, notas                  # el full cubre el recorte de 4,0
+    assert abs(P[0]["t1"] - P[1]["t0"]) < 1e-4, notas       # mismo borde: ni solape ni micro-plano
+
+
 def test_tope_no_se_pasa():
     P = [{"t0": 0.8, "t1": 2.95, "modo": "full", "clip": "a.mp4"}]
     e = _edit(P)

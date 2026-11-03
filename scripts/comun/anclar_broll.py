@@ -107,11 +107,11 @@ def anclar(items, cs=(), W=(), fps=30, fin=None, vecinos=(), dur_clip=None, clav
                 notas.append(f"⚠ a-roll de {hueco / fps:.3f} s entre b-rolls en {A['t1']:.3f}: cerrarlo pasa el tope → partir o mover")
     # 3. corte del a-roll
     if cs:
-        tr = [(x["t0"], x["t1"], x.get("modo", "verde")) for x in items] + list(vecinos)
         for x in items:
             for k, tipo in (("t0", "entrada"), ("t1", "salida")):
                 if (id(x), k) in compartido:
                     continue
+                tr = [(y["t0"], y["t1"], y.get("modo", "verde")) for y in items] + list(vecinos)   # con lo ya movido
                 r = CA.evaluar(x[k], tipo, cs, W, fps)
                 if r is None or r["ok"] or CA.toca_otro_broll(x[k], tipo, (x["t0"], x["t1"]), tr, fps):
                     continue
@@ -119,7 +119,26 @@ def anclar(items, cs=(), W=(), fps=30, fin=None, vecinos=(), dur_clip=None, clav
                 if _excede(x, n1 - n0) and not _excede(x, x["t1"] - x["t0"]):
                     notas.append(f"⚠ {_nombre(x)[-34:]} {k}: cubrir el corte {r['corte']:.3f} lo lleva a {n1 - n0:.2f} s > tope → partir")
                     continue
-                mover(x, k, _fr(r["propuesto"], fps), f"corte {r['corte']:.3f}: {r['motivo']}")
+                # 03-11 (R4-ANG ad10, render en sombra): borde PEGADO a otro plano propio (split 5,6-7,0 → full 7,0: el split
+                # muestra el a-roll, así que el full NO queda exento y entra en el corte 6,833). Si sólo se mueve el full, el split
+                # sigue hasta 7,0 → «plano 3 se pisa» y split_aroll no compone NADA. El borde compartido se mueve ENTERO.
+                fo, fn = _fr(x[k], fps), _fr(r["propuesto"], fps)
+                ko = "t1" if k == "t0" else "t0"
+                socios = [y for y in items if y is not x and _fr(y[ko], fps) == fo]
+                corto = None
+                for y in socios:
+                    ly0, ly1 = (_fr(y["t0"], fps), fn) if ko == "t1" else (fn, _fr(y["t1"], fps))
+                    if ly1 - ly0 < MICRO * fps - EPS or (_excede(y, (ly1 - ly0) / fps) and not _excede(y, y["t1"] - y["t0"])):
+                        corto = y
+                if corto is not None:
+                    notas.append(f"⚠ {_nombre(x)[-34:]} {k}: cubrir el corte {r['corte']:.3f} deja a "
+                                 f"{_nombre(corto)[-34:]} < {MICRO} s o > tope (comparten borde) → partir o mover")
+                    continue
+                mover(x, k, fn, f"corte {r['corte']:.3f}: {r['motivo']}")
+                compartido.add((id(x), k))
+                for y in socios:
+                    mover(y, ko, fn, f"comparte el borde con {_nombre(x)[-20:]} (corte {r['corte']:.3f})")
+                    compartido.add((id(y), ko))
     # 4. cabeza / cola
     if items:
         prim = min(items, key=lambda x: x["t0"])
