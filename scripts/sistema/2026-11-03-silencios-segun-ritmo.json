@@ -1,0 +1,11 @@
+{
+ "fecha": "03-11",
+ "quien": "Leandro",
+ "cita": "(01:3x) hay videos que los mini-silencios se dejan (los que son de ritmo lento, depende la temática/tono del video) y otros que se recortan (video súper dinámico) · (02:xx) me refiero a mini silencios con los que están entre palabras de un tramo o los recortes de minipausas. los que están entre oraciones siempre se cortan.",
+ "reglas_archivo": "reglas/EDICION-CORTES-Y-MOTOR.md",
+ "reglas_seccion": "## Silencios: entre oraciones siempre, dentro de la oración según el ritmo (03-11)",
+ "reglas_texto": "⛔⛔ (03-11, Leandro) SILENCIOS ENTRE ORACIONES: se recortan SIEMPRE. No cambian ni la regla del 27-09 ni la costura fija (aparte 0,185 s · seguido 0,080 s). DENTRO de la oración, los MINI-SILENCIOS (entre palabras de un mismo tramo y las MINIPAUSAS que separan tramos) dependen del RITMO del video (temática/tono): video DINÁMICO → se recortan (lo que hace hoy `build.py`: `internal_pauses_env`, `GAP_INT` > 0,24 s, handle 0,09 s); video PAUSADO (ritmo lento) → se DEJAN como se grabaron. Por defecto, dinámico: si el video no se declara pausado, nada cambia. En ningún modo se inserta la pausa que pida el guión (27-09) y el a-roll mudo / silencio > 1 s se recorta igual (08-10). El modo también mueve el tope del modo FOCO (mediana de los planos, BROLL § INSERTS 03-11): un video pausado tiene menos recortes y planos más largos. Falta en la herramienta: declarar el modo por video en el job y que `build.py` respete los mini-silencios en pausado (HERRAMIENTA, en la cola de CONTROLES).",
+ "skills": ["edicion-aroll", "ritmo"],
+ "skill_texto": "(03-11, Leandro) SILENCIOS: ENTRE oraciones se recortan SIEMPRE (costura fija 0,185/0,080) · DENTRO de la oración (entre palabras de un tramo y minipausas) según el RITMO del video: dinámico (default) se recortan (`GAP_INT`), pausado se dejan → reglas/EDICION-CORTES-Y-MOTOR.md § Silencios según el ritmo (03-11).",
+ "recordatorio": "03-11: silencios ENTRE oraciones = se recortan siempre · mini-silencios DENTRO de la oración (entre palabras / minipausas) = según el ritmo del video: dinámico (default) se recortan, pausado se dejan → EDICION-CORTES § Silencios (03-11)."
+}

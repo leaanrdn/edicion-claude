@@ -1,0 +1,9 @@
+{
+ "fecha": "03-11",
+ "quien": "COORDINADOR",
+ "imprevisto": {
+  "sintoma": "(COORDINADOR, CONTROLES F1) F1 cortó a los 21 min reales creyendo que llevaba ~110 (tope de tiempo mal calculado). El coordinador anotó en la cola «F1 cerrado ~01:4x» con el informe escrito a las 01:15.",
+  "causa": "El modelo no tiene reloj: estima el tiempo transcurrido por la cantidad de trabajo y lo sobreestima.",
+  "accion": "Todo tope o anotación de hora se mide con `date` (al empezar, antes de cortar y al anotar). Va en el brief de cada herramienta-max: «medí con date, no estimes»."
+ }
+}

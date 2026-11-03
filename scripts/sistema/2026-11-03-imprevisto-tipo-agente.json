@@ -1,0 +1,9 @@
+{
+ "fecha": "03-11",
+ "quien": "COORDINADOR",
+ "imprevisto": {
+  "sintoma": "(COORDINADOR, CONTROLES F1‖F2) El tipo de agente `herramienta-max` no existía en la sesión: no se podía lanzar con su rol.",
+  "causa": "La sesión arrancó en C:/Users/user y no en el repo: Claude Code sólo carga los agentes de `.claude/agents/` del directorio donde arranca.",
+  "accion": "Se lanzaron como general-purpose + model opus + effort xhigh, con el texto de `.claude/agents/herramienta-max.md` pegado en el brief. Las sesiones de CONTROLES/HERRAMIENTA se arrancan en Downloads/EdicionClaude."
+ }
+}
