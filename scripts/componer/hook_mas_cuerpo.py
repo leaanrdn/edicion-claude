@@ -754,11 +754,20 @@ def armar(proy, ad, cuerpo, out_dir, forzar_luz=False, musica_cuerpo=None, hook_
         if h1 + cola > dh + 0.02:
             print(f"  ⚠ {ad}: aire_final_hook {cola:.2f} s y el hook sólo trae {dh - h1:.2f} s tras la voz")
     h_fin = min(dh, h1 + cola)             # cola de silencio del hook
+    # 03-11 (F2, b-roll anclado al cuadro): h_fin y b_ini en la GRILLA. Antes caían entre cuadros: el video del hook salía
+    # hasta 1 cuadro más largo que su audio y todo el cuerpo (sus cortes y bordes de b-roll, ya anclados) quedaba corrido una
+    # fracción de cuadro. h_fin se redondea (sin pasar el último cuadro del hook) y b_ini se calcula DESPUÉS con la misma
+    # fórmula y se redondea: el error del aire queda ≤ 1/60 s (tolerancia de la costura ±0,03).
+    h_fin = min(int(dh * FPS + 1e-6), round(h_fin * FPS)) / FPS
     if aire_fijo:
         b_ini = max(0.0, b0 - max(GAP - (h_fin - h1), 0.05))
         print(f"  {ad}: aire_final_hook {h_fin - h1:.3f} s tras la última palabra del hook (EXCEPCIÓN DECLARADA)")
     else:
         b_ini = max(0.0, b0 - (GAP - (h_fin - h1)))  # lo que falta para llegar a 0,185 s de aire
+    _fb = round(b_ini * FPS)
+    if _fb / FPS > b0 >= b_ini:            # redondear no puede morder la 1.ª palabra del cuerpo
+        _fb = int(b_ini * FPS + 1e-6)
+    b_ini = _fb / FPS
     b_fin = min(db, b1 + 0.25)
     aire_h = h_fin - h1
     aire_b = b0 - b_ini
@@ -818,7 +827,8 @@ def armar(proy, ad, cuerpo, out_dir, forzar_luz=False, musica_cuerpo=None, hook_
     if True:
         if pl:
             p = pl[-1]
-            tail = max(0.0, h_fin - p["t1"])
+            t1g = round(p["t1"] * FPS) / FPS          # 03-11 (F2): el corte del video del hook, en la grilla
+            tail = max(0.0, h_fin - t1g)
             need = max(extra, 0.0) + tail
             ss = p.get("in", 0.0) + (p["t1"] - p["t0"])
             n2 = min(int(round(need * FPS)), int(max(dur(p["clip"]) - ss - 0.02, 0) * FPS))
@@ -835,6 +845,8 @@ def armar(proy, ad, cuerpo, out_dir, forzar_luz=False, musica_cuerpo=None, hook_
         extra, real, cola_len, v_cut = 0.0, 0.0, 0.0, h_fin
     if extra > 0.001 and extra - real <= 0.03:      # dentro de la tolerancia de la costura (0,185 ± 0,03)
         extra = real
+    if extra > 0.001:                               # 03-11 (F2): el silencio agregado también en cuadros enteros
+        extra = round(extra * FPS) / FPS
     # --- tramos de voz a -14 LUFS (cada uno) ---
     vh, vb = tmp / "vh.wav", tmp / "vb.wav"
     run(["ffmpeg", "-y", "-v", "error", "-i", str(hook), "-vn", "-t", f"{h_fin:.4f}", "-ar", "48000", "-ac", "1", str(vh)])
@@ -866,7 +878,9 @@ def armar(proy, ad, cuerpo, out_dir, forzar_luz=False, musica_cuerpo=None, hook_
     if extra > 0.001 or cola_len >= 1 / FPS:
         faltan = max(extra - real, 0.0)
         opcion = "b (cuadros reales del crudo)"
-        parts = [f"[0:v]trim=0:{v_cut:.4f},setpts=PTS-STARTPTS,{norm}[h]"]
+        # 03-11 (F2): el fin del trim a MEDIO cuadro → exactamente round(v_cut·30) cuadros (con «:.4f» sobre la grilla,
+        # 5,8667 > 5,86667 y entraba un cuadro de más)
+        parts = [f"[0:v]trim=end={(round(v_cut * FPS) - 0.5) / FPS:.4f},setpts=PTS-STARTPTS,{norm}[h]"]
         seq = "[h]"
         if cola_len >= 1 / FPS:
             ins += ["-ss", f"{cola_ss:.4f}", "-t", f"{cola_len:.4f}", "-i", str(cola_src)]
@@ -890,7 +904,7 @@ def armar(proy, ad, cuerpo, out_dir, forzar_luz=False, musica_cuerpo=None, hook_
         parts.append(f"{seq}[b]concat=n={seq.count('[') // 1 + 1}:v=1:a=0[v0]")
         fc = ";".join(parts)
     else:
-        fc = (f"[0:v]trim=0:{h_fin:.4f},setpts=PTS-STARTPTS,{norm}[h];"
+        fc = (f"[0:v]trim=end={(round(h_fin * FPS) - 0.5) / FPS:.4f},setpts=PTS-STARTPTS,{norm}[h];"
               f"[1:v]trim=0:{b_fin-b_ini:.4f},setpts=PTS-STARTPTS,{norm}[b];[h][b]concat=n=2:v=1:a=0[v0]")
     if forzar_luz and not luz:
         luz = True

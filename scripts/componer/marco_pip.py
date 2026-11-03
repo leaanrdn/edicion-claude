@@ -38,6 +38,16 @@ from pip_estandar import pips_ancho
 EDIT = Path(sys.argv[1]).resolve()
 J = json.load(open(EDIT / "job.json", encoding="utf-8"))
 C = json.load(open(EDIT / "compose.json", encoding="utf-8"))
+# 03-11 (F2, controles bien de entrada): inserts y pips al cuadro y al corte ANTES de componer (bordes_broll
+# queda como alarma). Se reescribe compose.json para que los gates midan lo mismo que se renderizó.
+import anclar_broll as AB
+_antes = json.dumps(C, sort_keys=True)
+_notas = AB.anclar_compose(EDIT, C)
+if _notas or json.dumps(C, sort_keys=True) != _antes:
+    import shutil
+    shutil.copy2(EDIT / "compose.json", EDIT / "compose.json.bak-anclar")
+    (EDIT / "compose.json").write_text(json.dumps(C, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
+    for _n in _notas: print("  ancla", _n)
 ROOT = Path(J["root"])
 MUSDIR = Path(__file__).resolve().parents[2] / "MUSIC"
 FONTDIR = Path(__file__).resolve().parents[2] / "fonts"
