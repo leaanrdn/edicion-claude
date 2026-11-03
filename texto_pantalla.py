@@ -749,6 +749,9 @@ def _rojas_mayuscula(texto, palabras=None):
 
 
 AIRE_MIN = 24            # aire mínimo (px) arriba y abajo del cartel dentro del hueco; sin él → «NO ENTRA»
+# 03-11 (F1-b, OK de Leandro 03-11): con el espacio MEDIDO, --y-manual cede al centro-centro del lado elegido (cartel_centro_hueco no
+# es declarable). False = vuelve lo de antes (--y-manual manda si no tapa la cabeza).
+Y_MANUAL_CEDE_AL_CENTRO = True
 RENG_FASE = 2            # renglones máximos por fase
 ROJO_FASE = "#FF2D2D"
 ESTILOS_ROJAS = ("negra", "blanca")      # estilos de texto LARGO donde se reparten las rojas solas (palabras_rojas)
@@ -2355,7 +2358,7 @@ if __name__ == "__main__":
             # ⛔⛔ 22-10 (Leandro, CLAVE): el cartel va del LADO DE LA CABEZA CON MÁS AIRE (arriba: 0 → pelo · abajo: mentón → 1460)
             hueco["z0"], hueco["z1"], hueco["lado"] = 0, hueco["pelo"], "arriba"
             hueco["menton"] = None
-            if a.y_manual is not None and a.pelo is None:
+            if Y_MANUAL_CEDE_AL_CENTRO and a.y_manual is not None and a.pelo is None:
                 # 03-11 (F1, «la regla vive en la herramienta»): con el espacio MEDIDO el cartel va centro-centro (lo mide
                 # cartel_centro_hueco, NO declarable); una altura a mano lo sacaba del centro y el control daba rojo.
                 print(f"   ~ --y-manual {a.y_manual} IGNORADO: hay espacio medido → el cartel va centro-centro del lado elegido (zonas)")
@@ -2593,17 +2596,36 @@ if __name__ == "__main__":
         _otra = ("abajo", hueco.get("menton"), H) if hueco["lado"] == "arriba" else ("arriba", 0, hueco["pelo"])
         if _otra[1] is not None:
             _zonas.append(_otra)
+        # 03-11 (Leandro, F1-b): las CARAS del FONDO/B-ROLL son obstáculo (H69-R3 ad5: centrado en el hueco tapaba la cara de la mujer
+        # del b-roll y se ponía --y-manual a mano). zonas.caras_fondo + zonas.hueco_libre = la MISMA cuenta que cartel_centro_hueco:
+        # el cartel se centra en el sub-hueco libre (30 px de aire a la cara) que contiene el centro, o en el más grande donde entra.
+        sys.path.insert(0, str(Path(__file__).parent / "scripts" / "comun"))
+        import zonas as _Z2
+        _sin = Path(a.video).parent / "final.mp4" if a.video else None
+        _sin = _sin if (_sin is not None and _sin.exists()) else (Path(a.video) if a.video else None)
+        _xc_ = float(a.x_manual) if a.x_manual is not None else W / 2
+        _cf = _Z2.caras_fondo(Path(a.video).parent, _sin, a.desde or 0.0, (a.hasta if a.hasta is not None else 3.0)) if _sin else []
         for _lado, _z0, _z1 in _zonas:
-            if _tb - _tt + 2 * AIRE_MIN <= _z1 - _z0:
+            _l0, _l1 = _Z2.hueco_libre(int(_z0), int(_z1), _tb - _tt, _cf, _xc_ - im.size[0] / 2, _xc_ + im.size[0] / 2)
+            _aire = 2 * AIRE_MIN
+            if (_l0, _l1) != (int(_z0), int(_z1)):
+                print(f"   ~ caras del FONDO en el hueco {_lado} ({_z0}-{_z1}): el cartel se centra en el sub-hueco libre {_l0}-{_l1} "
+                      f"(aire {_Z2.MARGEN_CARA} px a la cara incluido; zonas.hueco_libre)")
+                _z0, _z1, _aire = _l0, _l1, 0
+            if _tb - _tt + _aire <= _z1 - _z0:
                 y = int(round((_z0 + _z1) / 2.0 - _cc))
-                if _lado == "abajo" and hueco.get("cuello_vis") is not None:
-                    # 03-11 (F1): capa_vs_persona pide 30 px al cuello (matte); se corre ≤ tol/2 (cartel_centro_hueco sigue verde)
-                    sys.path.insert(0, str(Path(__file__).parent / "scripts" / "comun"))
-                    import zonas as _Z2
-                    _sh = _Z2.ajuste_cuello(y, hueco["cuello_vis"])
+                if _lado == "abajo" and _sin is not None:
+                    # 03-11 (F1-b): capa_vs_persona pide 30 px al cuello. El cuello sale de UNA fuente (zonas.cuello_persona = max de
+                    # rembg sobre el video SIN la capa —el que mide el control— y el matte); se corre ≤ tol/2 (centro sigue verde)
+                    _cu, _fu = _Z2.cuello_persona(_sin, a.desde or 0.0, (a.hasta if a.hasta is not None else 3.0),
+                                                  cuello_matte=hueco.get("cuello_vis"), techo=int(_z0))
+                    _sh = _Z2.ajuste_cuello(y, _cu)
                     if _sh:
                         y += _sh
-                        print(f"   ~ cuello del matte en {hueco['cuello_vis']}: cartel {_sh} px más abajo (aire ≥ {_Z2.MARGEN_CAPA} px, Δ ≤ {_Z2.TOL_CENTRO})")
+                        print(f"   ~ cuello ({_fu}) en {_cu}: cartel {_sh} px más abajo (aire ≥ {_Z2.MARGEN_CAPA} px, Δ ≤ {_Z2.TOL_CENTRO})")
+                    if _cu is not None and y - _cu < _Z2.MARGEN_CAPA:
+                        print(f"   !! cuello ({_fu}) en {_cu}: el cartel centrado queda a {y - _cu} px (< {_Z2.MARGEN_CAPA}) y correrlo más lo saca "
+                              f"del centro → capa_vs_persona va a avisar (achicar el cartel es F4, legibilidad)")
                 if _lado != hueco["lado"]:
                     print(f"   ~ no entra {hueco['lado']}: el cartel va al OTRO lado ({_lado}, {_z0}-{_z1})")
                 hueco["lado"], hueco["z0"], hueco["z1"] = _lado, int(_z0), int(_z1)

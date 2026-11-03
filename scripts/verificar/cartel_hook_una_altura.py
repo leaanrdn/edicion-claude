@@ -26,7 +26,9 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8")
 EDIC = Path(__file__).resolve().parents[2]
 DL = Path.home() / "Downloads"
-W, H = 1080, 1920
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "comun"))
+import zonas as Z  # noqa: E402  F1-b (03-11)
+W, H = Z.W, Z.H
 HOOK_ARRANCA = 0.6
 HUECO = 0.35
 
@@ -276,8 +278,8 @@ def main():
     ap.add_argument("pieza")
     ap.add_argument("--sin-video", action="store_true")
     ap.add_argument("--cfg-json", help="prueba: json {'cartel': …, 'cartel_opts': …} en vez de _edicion.json")
-    ap.add_argument("--tol-y", type=int, default=24)
-    ap.add_argument("--tol-x", type=int, default=60)
+    ap.add_argument("--tol-y", type=int, default=Z.TOL_HOOK_Y)
+    ap.add_argument("--tol-x", type=int, default=Z.TOL_HOOK_X)
     a = ap.parse_args()
     t = Path(a.tanda)
     tdir = t if t.is_absolute() else DL / a.tanda

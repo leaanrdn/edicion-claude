@@ -170,6 +170,19 @@ def delta_centro(edit, f0, f1, z_top, z_bot, caja_y0, caja_y1, arriba, abajo):
     return abs(arriba - abajo), "centro de la TINTA" + (" (sidecar distinto de lo quemado)" if s else " (sidecar sin centro_cap)")
 
 
+_CF = {}
+
+
+def sub_hueco(edit, sin, f0, f1, z0, z1, caja):
+    """03-11 (Leandro, F1-b): las CARAS del FONDO/B-ROLL son obstáculo — el hueco [z0, z1] menos esas caras (con 30 px de aire)
+    en la X de la capa medida = el sub-hueco donde texto_pantalla centra el cartel (zonas.caras_fondo + zonas.hueco_libre, la MISMA
+    cuenta). Sin caras del fondo -> (z0, z1), como siempre. -> (a, b)."""
+    k = (round(f0, 3), round(f1, 3))
+    if k not in _CF:
+        _CF[k] = Z.caras_fondo(edit, sin, f0, f1)
+    return Z.hueco_libre(int(z0), int(z1), caja[3] - caja[1], _CF[k], caja[0], caja[2])
+
+
 def _pelo_menton_aroll(edit, t0, t1):
     import pelo_aroll as PA
     ph = PA.pelo_tramo(edit, t0, t1)
@@ -327,9 +340,13 @@ def main():
                 _caj, _mn = None, None
             if _caj and _mn is not None and _caj[1] > _mn:
                 hubo = True
-                arriba, abajo = _caj[1] - _mn, LIMITE_INF - _caj[3]
-                dl, como = delta_centro(edit, f0, f1, _mn, LIMITE_INF, _caj[1], _caj[3], arriba, abajo)
-                print(f"   {etq} {f0:g}-{f1:g} s: CARTEL ABAJO · espacio inferior {_mn}-{LIMITE_INF} ({LIMITE_INF - _mn} px) · "
+                _za, _zb = sub_hueco(edit, sin, f0, f1, _mn, LIMITE_INF, _caj)
+                if (_za, _zb) != (int(_mn), LIMITE_INF):
+                    print(f"   ~ caras del FONDO en el espacio inferior {_mn}-{LIMITE_INF}: se mide contra el sub-hueco libre {_za}-{_zb} (03-11)")
+                    _mn = _za
+                arriba, abajo = _caj[1] - _mn, _zb - _caj[3]
+                dl, como = delta_centro(edit, f0, f1, _mn, _zb, _caj[1], _caj[3], arriba, abajo)
+                print(f"   {etq} {f0:g}-{f1:g} s: CARTEL ABAJO · espacio inferior {_mn}-{_zb} ({_zb - _mn} px) · "
                       f"aire de tinta arriba {arriba} · abajo {abajo} · Δ{dl:.0f} ({como}) · alto {_caj[3] - _caj[1]}")
                 if abajo < 0:
                     rojos.append(f"{f0:g}-{f1:g} s: {etq} (abajo) pasa el límite inferior {LIMITE_INF} ({-abajo} px)")
@@ -345,9 +362,12 @@ def main():
                 continue
             x0, y0, x1, y1 = m["caja"]
             hubo = True
-            arriba, abajo = y0, pelo - y1
+            _za, _zb = sub_hueco(edit, sin, f0, f1, 0, pelo, m["caja"])
+            if (_za, _zb) != (0, int(pelo)):
+                print(f"   ~ caras del FONDO en el hueco 0-{pelo:.0f}: se mide contra el sub-hueco libre {_za}-{_zb} (03-11)")
+            arriba, abajo = y0 - _za, _zb - y1
             cx = (x0 + x1) / 2
-            dl, como = delta_centro(edit, f0, f1, 0, pelo, y0, y1, arriba, abajo)
+            dl, como = delta_centro(edit, f0, f1, _za, _zb, y0, y1, arriba, abajo)
             print(f"   {etq} {f0:g}-{f1:g} s: hueco {pelo:.0f} px · aire de tinta arriba {arriba} · abajo {abajo:.0f} · "
                   f"Δ{dl:.0f} ({como}) · alto {y1 - y0} · centro X {cx:.0f} (Δ{abs(cx - 540):.0f})")
             if abajo < 0:

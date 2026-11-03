@@ -1230,6 +1230,27 @@ try:
                 _a,_b=max(_c0,_s0),min(_c1,_s1)
                 if _b>_a+0.05 and (_a,_b) not in _OCU: _OCU.append((_a,_b)); print(f"  split: sub oculto {_a:.2f}-{_b:.2f} s (cartel sobre pantalla dividida)")
 except Exception as _e: print(f"  ~ sub oculto por cartel en split: {_e}")
+# (03-11, F1-b «la regla vive en la herramienta») UNA lectura por tramo: un cartel de `_edicion.json` sin fondo propio o eventual APAGA
+# el sub mientras está (zonas.sub_oculto, la misma regla que editar.ocultar_sub_carteles). Normalmente el job ya trae esa ventana en
+# `ocultar_sub` (con su margen) y acá no cambia nada (master.ass idéntico); si subs.py corre sin pasar por editar.py, la aplica igual.
+# Sin scripts/comun/zonas.py en el repo (EDICION_REPO o el checkout principal) → no hace nada (como antes).
+try:
+    import os as _oz, re as _rz
+    sys.path.insert(0, str(Path(_oz.environ.get("EDICION_REPO") or r"C:\Users\user\Downloads\EdicionClaude") / "scripts" / "comun"))
+    import zonas as _Zs
+    _rz_r=next((p_ for p_ in (EDIT.parent, Path(J.get("root") or EDIT.parent)) if (p_.parent/"_edicion.json").exists()), EDIT.parent); _ej2=_rz_r.parent/"_edicion.json"
+    _cl=(json.load(open(_ej2,encoding="utf-8")).get(_rz_r.name,{}).get("cartel") or []) if _ej2.exists() else []
+    for _cz in (_cl if isinstance(_cl,list) else []):
+        if not isinstance(_cz,dict): continue
+        _o=str(_cz.get("opts","")); _d=_rz.search(r"--desde\s+([\d.]+)",_o); _h=_rz.search(r"--hasta\s+([\d.]+)",_o)
+        _es=_rz.search(r"--estilo\s+(\S+)",_o); _est=_cz.get("estilo") or (_es.group(1) if _es else "blanca")
+        _sp=bool(_rz.search(r"--split\b",_o)) or bool(_cz.get("split"))
+        if not (_d and _h) or not _Zs.sub_oculto(_est, eventual=bool(_cz.get("eventual")), con_sub=bool(_cz.get("con_sub")), split=_sp): continue
+        _a,_b=float(_d.group(1)),float(_h.group(1))
+        if _b>_a and not any(a_<=_a+0.1 and b_>=_b-0.1 for a_,b_ in _OCU):
+            _OCU.append((_a,_b)); print(f"  una lectura por tramo: sub oculto {_a:.2f}-{_b:.2f} s (cartel «{_est}» sin fondo/eventual, zonas.sub_oculto)")
+except ImportError: pass
+except Exception as _e: print(f"  ~ una lectura por tramo (zonas): {_e}")
 if _OCU:
     import re as _re
     def _t2s(x): h,m,s_=x.split(":"); return int(h)*3600+int(m)*60+float(s_)

@@ -76,11 +76,12 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "comun"))
 import tanda_nombre as tn  # noqa: E402  (16-10: H<NN> y R<NN>)
+import zonas as Z  # noqa: E402  F1-b (03-11): márgenes y umbrales de cara = los de zonas.py (mismos valores)
 DL = Path(__file__).resolve().parents[3]
 REPO = Path(__file__).resolve().parents[2]
-MODELO = REPO / "modelos" / "face_detection_yunet_2023mar.onnx"
+MODELO = Z.MODELO
 W, H = 540, 960            # resolución de trabajo (cajas se escalan ×2 a 1080×1920)
-MIN_CONF = 0.5
+MIN_CONF = Z.CARA_MIN_CONF
 sys.stdout.reconfigure(encoding="utf-8")
 
 
@@ -572,10 +573,10 @@ def main():
     ap.add_argument("--paso", type=float, default=0.2)
     ap.add_argument("--desde", type=float, default=0.0)
     ap.add_argument("--hasta", type=float, default=None)
-    ap.add_argument("--margen-cara", type=int, default=30)
-    ap.add_argument("--margen-texto", type=int, default=20)
+    ap.add_argument("--margen-cara", type=int, default=Z.MARGEN_CARA)
+    ap.add_argument("--margen-texto", type=int, default=Z.MARGEN_TEXTO)
     ap.add_argument("--seguidas", type=int, default=2, help="muestras consecutivas para ROJO")
-    ap.add_argument("--cara-min", type=float, default=0.08, help="ancho mínimo de una cara «grande» (fracción)")
+    ap.add_argument("--cara-min", type=float, default=Z.CARA_MIN_ANCHO, help="ancho mínimo de una cara «grande» (fracción)")
     ap.add_argument("--alto-min", type=int, default=50, help="alto mínimo de letra (px de 1920) para contar como capa")
     ap.add_argument("--rembg-cada", type=int, default=5, help="rembg cada N muestras con texto (caro); en medio se reusa "
                     "SÓLO si el cuadro no cambió (28-10: borde de composición o caché vencida → se recalcula)")
@@ -583,7 +584,7 @@ def main():
                     "108×192) en la zona del que habla o en una cabeza cacheada sin cara sobre la cual la caché de rembg VENCE")
     ap.add_argument("--verbose-cache", action="store_true", help="imprime cada rembg fuera del «cada N» (borde o caché "
                     "vencida) y su motivo")
-    ap.add_argument("--margen-cuello", type=int, default=5, help="px al CUELLO (cara×1,15 y cabeza+cuello rembg)")
+    ap.add_argument("--margen-cuello", type=int, default=Z.MARGEN_CUELLO, help="px al CUELLO (cara×1,15 y cabeza+cuello rembg)")
     ap.add_argument("--sin-split", action="store_true", help="no correr el control de split (cara entera / split doble)")
     ap.add_argument("--doble-corr", type=float, default=0.8, help="correlación mínima para «SPLIT DOBLE»")
     ap.add_argument("--cuello-alto", type=float, default=0.0, help="alto del cuello bajo la caja YuNet, × alto de cara "

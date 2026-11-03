@@ -38,15 +38,17 @@ import cv2
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
-from sub_vs_cabeza_pip import cabeza_cuello, leer_video  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "comun"))
+from sub_vs_cabeza_pip import cabeza_cuello, leer_video  # noqa: E402,F401
+import zonas as Z  # noqa: E402  F1-b (03-11): cabeza+cuello = UNA fuente (zonas.py) para la herramienta y este control
 
 sys.stdout.reconfigure(encoding="utf-8")
 W, H = 1080, 1920
 # 01-11: la cara de una persona del FONDO (b-roll) — umbrales medidos en H68-R3 ad3 / H69-R3 ad5 (caras reales 0,62-0,88;
 # falsas sobre el fósil ≤ 0,5 y de 12-18 px)
-CARA_SCORE = 0.6        # YuNet mínimo para una cara del fondo
-CARA_SEGURA = 0.85      # desde acá cuenta aunque rembg no vea la silueta
-CARA_MIN_PX = 40        # lado menor mínimo (1080×1920) de una cara del fondo
+CARA_SCORE = Z.CARA_FONDO_SCORE        # YuNet mínimo para una cara del fondo
+CARA_SEGURA = Z.CARA_FONDO_SEGURA      # desde acá cuenta aunque rembg no vea la silueta
+CARA_MIN_PX = Z.CARA_FONDO_MIN_PX        # lado menor mínimo (1080×1920) de una cara del fondo
 CARA_HABLA = 0.7        # YuNet del que habla (13-10, como siempre)
 _YUNET = "face_detection_yunet_2023mar.onnx"
 MODELOS = (Path(__file__).resolve().parents[2] / "modelos" / _YUNET,          # el repo (o un worktree que lo tenga)
@@ -190,9 +192,9 @@ def main():
     ap.add_argument("sin")
     ap.add_argument("--desde", type=float, default=0.0)
     ap.add_argument("--hasta", type=float, default=3.5)
-    ap.add_argument("--paso", type=float, default=0.25)
-    ap.add_argument("--margen", type=int, default=30)
-    ap.add_argument("--min-area", type=int, default=15000, help="px² mínimos de una persona (en 540×960)")
+    ap.add_argument("--paso", type=float, default=Z.PERSONA_PASO)
+    ap.add_argument("--margen", type=int, default=Z.MARGEN_CAPA)
+    ap.add_argument("--min-area", type=int, default=Z.PERSONA_MIN_AREA, help="px² mínimos de una persona (en 540×960)")
     ap.add_argument("--sin-caja", action="append", default=[],
                     help="x0,y0,x1,y1 (1080×1920) que se BORRA del alfa antes de separar personas — p. ej. "
                          "el PIP de croma, que queda pegado a la persona de fondo y el componente conexo las "
@@ -244,6 +246,9 @@ def main():
         print(f"   (pip de esquina separado del fondo: {len(cortes)} caja(s) cortada(s) en su tramo)")
     if a.por_franja:
         print(f"   (por franja: capas separadas por >= {a.por_franja} px vacíos se miden cada una sola — cartel y eventual aparte)")
+    # F1-b (03-11): PIP/croma con matte -> su cabeza+cuello del MATTE se SUMA a las de rembg (gana la que ocupa más: la misma
+    # fuente que usa la herramienta, zonas.cuello_persona; el control nunca queda más flojo que antes)
+    mattes = Z.pips_con_matte(e_dir)
     choques, peor = 0, None
     pelo_fondo = []             # 01-11: (t, holgura) de la capa contra cabeza/cuerpo SIN cara de una persona del fondo (permitido)
     print(f"===== {Path(a.con).parent.parent.name}/{Path(a.con).name}  {a.desde:.2f}-{a.hasta:.2f}s · {k} cuadros")
@@ -279,14 +284,9 @@ def main():
             caras = [(float(f[0]), float(f[1]), float(f[0] + f[2]), float(f[1] + f[3]), float(f[14]))
                      for f in (cs_ if cs_ is not None else [])]
         obst = []                 # (etiqueta, caja) contra las que se mide la capa
-        nlab, lab, st, _ = cv2.connectedComponentsWithStats((alfa > 128).astype(np.uint8))
-        for c in range(1, nlab):
-            if st[c, cv2.CC_STAT_AREA] < a.min_area:
-                continue
-            cc = cabeza_cuello(np.where(lab == c, 255, 0).astype(np.uint8))
-            if cc is None:
-                continue
-            hb = tuple(v * 2 for v in cc)
+        cabezas = Z.cabezas_de_alfa(alfa, a.min_area)
+        cabezas += [m for m in (Z.cabeza_cuello_matte(e_dir, q, t) for q in mattes if activo(float(q["t0"]), float(q["t1"]), t, 0.0)) if m]
+        for hb in cabezas:
             if zonas and de_fondo((hb[0] + hb[2]) / 2, (hb[1] + hb[3]) / 2, zonas, pips_t):
                 # 01-11: persona del B-ROLL/fondo → su pelo/cabeza/cuerpo NO cuenta; su cara entra abajo (caras_de_fondo)
                 pelo_fondo.append((t, min(holgura(cb, hb) for cb in cbs)))

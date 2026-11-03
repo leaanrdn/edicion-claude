@@ -61,6 +61,63 @@ comp = {"pips": [{"src": "a.mp4", "mask": "m.mp4", "crop": [0, 0, 1080, 1920], "
 st = Z.subtramos(comp, 0, 4.64)
 chk("subtramos croma = un 'pip' con su mask", len(st) == 1 and st[0][2] == "pip" and st[0][3].get("mask"), st)
 
+# F1-b (03-11): UNA fuente de cabeza+cuello y las constantes de los controles (mismos valores que antes: nada se afloja)
+import numpy as np  # noqa: E402
+import sub_vs_cabeza_pip as SP  # noqa: E402
+chk("sub_vs_cabeza_pip.cabeza_cuello ES zonas.cabeza_cuello", SP.cabeza_cuello is Z.cabeza_cuello)
+alfa = np.zeros((960, 540), np.uint8)
+alfa[300:420, 230:310] = 255                     # cabeza 80 px
+alfa[420:470, 250:290] = 255                     # cuello
+alfa[470:960, 120:420] = 255                     # hombros/torso (300 px > 1,7 × 80)
+cz = Z.cabezas_de_alfa(alfa)
+chk("cabezas_de_alfa: cabeza+cuello hasta los hombros, ×2", len(cz) == 1 and cz[0][1] == 600 and 930 <= cz[0][3] <= 950, cz)
+chk("cuello_persona sin video = el del matte", Z.cuello_persona(REPO / "no-existe.mp4", 0, 1, cuello_matte=1200) == (1200, "matte"))
+chk("cuello_persona: gana la fuente que ocupa más", max([(1200, "matte"), (1278, "rembg")]) == (1278, "rembg"))
+chk("ajuste_cuello H69-R3 ad4: rembg 1278 → +4 px (holgura 30, Δ 8 ≤ 12)", Z.ajuste_cuello(1304, 1278) == 4)
+chk("a_salida_pip_x croma escala 1 = identidad", Z.a_salida_pip_x(q, 120) == 120)
+viejo = {"MARGEN_CARA": 30, "MARGEN_CUELLO": 5, "MARGEN_TEXTO": 20, "CARA_MIN_ANCHO": 0.08, "CARA_MIN_CONF": 0.5, "TOL_HOOK_Y": 24,
+         "TOL_HOOK_X": 60, "CAPTION_DIF": 28, "CAPTION_TOL_MENTON": 8, "CAPTION_PERSISTE": 0.3, "PERSONA_MIN_AREA": 15000,
+         "PERSONA_PASO": 0.25, "MARGEN_CAPA": 30, "MARGEN_PIP": 30, "GAP_SUB": 32, "TOL_CENTRO": 12}
+chk("constantes de los controles = los valores de antes", all(getattr(Z, k) == v for k, v in viejo.items()),
+    {k: getattr(Z, k) for k, v in viejo.items() if getattr(Z, k) != v})
+chk("CON_FONDO = el de sub_vs_texto/editar de antes", set(Z.CON_FONDO) == {"blanca", "invertida", "tintada", "amarillo", "roja", "verde", "negra", "amarilla"})
+
+
+def _lado_mv_viejo(top, cue, hmax, lado, gap):   # mv_cara.py de main, textual
+    aire_ab, aire_ar = 1920 - cue - gap, top - gap
+    cabe_ab, cabe_ar = aire_ab >= hmax, aire_ar >= hmax
+    if lado == "auto":
+        return "abajo" if (aire_ab >= aire_ar and cabe_ab) or (cabe_ab and not cabe_ar) else ("arriba" if cabe_ar else None)
+    return None if (lado == "abajo" and not cabe_ab) or (lado == "arriba" and not cabe_ar) else lado
+
+
+dif = [(t, c, h, l) for t in range(0, 1300, 97) for c in range(t + 200, 1920, 113) for h in (90, 160, 400) for l in ("auto", "abajo", "arriba")
+       if Z.zona_sub(t, c, h, l, 32)[0] != _lado_mv_viejo(t, c, h, l, 32)]
+chk("mv_cara: zonas.zona_sub decide el MISMO lado que la lógica vieja", not dif, dif[:3])
+# una lectura por tramo (editar.ocultar_sub_carteles + subs.py)
+chk("sub_oculto: sin fondo / eventual / split apagan el sub", Z.sub_oculto("sombra") and Z.sub_oculto("negra", eventual=True)
+    and Z.sub_oculto("negra", split=True) and Z.sub_oculto("sombra", con_sub=True, split=True))
+chk("sub_oculto: con fondo, con_sub y renglón NO", not Z.sub_oculto("negra") and not Z.sub_oculto("sombra", con_sub=True)
+    and not Z.sub_oculto("renglon"))
+# cartel_auto: ARRIBA = centro del hueco 0→pelo
+sys.path.insert(0, str(REPO / "scripts" / "componer"))
+import cartel_auto as CA  # noqa: E402
+u = CA.ubicar(800, 200, [(200, 600, 880, 1300)], [], 30)
+chk("cartel_auto arriba = centro 0→pelo (y 200, no pegado 370)", u is not None and u[0] == 200, u)
+# 03-11 (Leandro): caras del FONDO = obstáculo. H69-R3 ad5 medido: pelo 1134, cara del b-roll y 470-1066 x 263-811, cartel 414 px
+chk("hueco_libre sin caras = el hueco entero", Z.hueco_libre(0, 1134, 414, []) == (0, 1134))
+chk("hueco_libre H69 ad5: cara del fondo 470-1066 → sub-hueco 0-440", Z.hueco_libre(0, 1134, 414, [(263, 470, 811, 1066)], 136, 944) == (0, 440))
+chk("hueco_libre: cara fuera de la X del cartel no cuenta", Z.hueco_libre(0, 1134, 414, [(900, 470, 1070, 1066)], 136, 880) == (0, 1134))
+chk("hueco_libre: no entra en ningún sub-hueco → el hueco entero (avisa el control)",
+    Z.hueco_libre(0, 1134, 600, [(263, 470, 811, 1066)], 136, 944) == (0, 1134))
+chk("caja_pip H69 ad5 (crop 0,400,1080,1520 · alto 0,45 · y 1056) = 0,1056,833,1920",
+    Z.caja_pip({"crop": [0, 400, 1080, 1520], "alto": 0.45, "x": 0, "y": 1056}) == (0, 1056, 833, 1920),
+    Z.caja_pip({"crop": [0, 400, 1080, 1520], "alto": 0.45, "x": 0, "y": 1056}))
+sys.path.insert(0, str(REPO / "scripts" / "verificar"))
+import capa_vs_persona as _CP  # noqa: E402
+chk("capa_vs_persona: umbrales de cara del fondo = zonas", (_CP.CARA_SCORE, _CP.CARA_SEGURA, _CP.CARA_MIN_PX)
+    == (Z.CARA_FONDO_SCORE, Z.CARA_FONDO_SEGURA, Z.CARA_FONDO_MIN_PX) == (0.6, 0.85, 40))
+
 # SIN DATOS sin el modelo: los dos gates salen rc 2 (nunca OK «sin cara medible»)
 modelo = REPO / "modelos" / "face_detection_yunet_2023mar.onnx"
 if not modelo.exists():

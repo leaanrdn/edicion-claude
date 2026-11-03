@@ -40,6 +40,18 @@ INSERT_HUECO_MAX = 80                   # insert_cerca --aviso-px
 # estilos de cartel CON FONDO propio (caja/banda): pueden convivir con el sub en el mismo tramo (sub_vs_texto)
 CON_FONDO = frozenset({"blanca", "invertida", "tintada", "amarillo", "roja", "verde", "negra", "amarilla"})
 MODELO = Path(__file__).resolve().parents[2] / "modelos" / "face_detection_yunet_2023mar.onnx"
+# F1-b (03-11): constantes de los controles que no estaban acá (mismos valores: el control NO se afloja)
+MARGEN_TEXTO = 20                       # texto_vs_cara_final --margen-texto (texto contra texto)
+CARA_MIN_CONF = 0.5                     # texto_vs_cara_final MIN_CONF (YuNet)
+TOL_HOOK_X = 60                         # cartel_hook_una_altura --tol-x
+CAPTION_DIF = 28                        # qa_caption_face: |con − sin| > 28 = píxel del caption
+CAPTION_TOL_MENTON = 8                  # qa_caption_face: caption_top < mentón − 8 = sobre la cara
+CAPTION_PERSISTE = 0.3                  # qa_caption_face: defecto real si ≥ 30 % de los cuadros (y ≥ 3)
+PERSONA_MIN_AREA = 15000                # capa_vs_persona --min-area (px² de una persona en 540×960)
+PERSONA_PASO = 0.25                     # capa_vs_persona --paso
+CARA_FONDO_SCORE = 0.6                  # capa_vs_persona CARA_SCORE: YuNet mínimo de una cara del FONDO (01-11)
+CARA_FONDO_SEGURA = 0.85                # capa_vs_persona CARA_SEGURA: cuenta aunque rembg no vea la silueta
+CARA_FONDO_MIN_PX = 40                  # capa_vs_persona CARA_MIN_PX: lado menor mínimo (1080×1920)
 
 
 # ── reglas puras (números) ─────────────────────────────────────────────────────────────────────────────────────────────────
@@ -135,6 +147,15 @@ def insert_hueco(y, alto, obst):
     return k, gaps[k]
 
 
+def sub_oculto(estilo, eventual=False, con_sub=False, split=False):
+    """UNA lectura por tramo, del lado de la HERRAMIENTA (editar.ocultar_sub_carteles y subs.py): ¿el sub se apaga mientras está este
+    cartel? Sí si es split (regla dura), eventual (reemplaza al sub) o no tiene fondo propio; `con_sub` (variante declarada, fuera de
+    split) y el `renglon` (lo dibuja subs.py junto al sub) no lo apagan."""
+    if estilo == "renglon" or (con_sub and not split):
+        return False
+    return bool(split or eventual or estilo not in CON_FONDO)
+
+
 def sub_convive(estilo, eventual=False, renglon=False):
     """UNA lectura por tramo: el sub convive sólo con un cartel CON FONDO propio que no sea eventual ni renglón (sub_vs_texto)."""
     return (estilo in CON_FONDO) and not eventual and not renglon and estilo != "renglon"
@@ -196,11 +217,138 @@ def subtramos(comp, d0, d1, splits=(), min_s=0.25):
     return out or [(d0, d1, "full", None)]
 
 
+def a_salida_pip_x(q, x):
+    """x (px de 1080 del a-roll entero) -> x en el cuadro de salida (misma escala que `a_salida_pip`)."""
+    cx0, cy0, cx1, cy1 = [float(v) for v in q["crop"]]
+    esc = (float(q["alto"]) * H / (cy1 - cy0)) if q.get("alto") else (float(q["ancho"]) / (cx1 - cx0))
+    return int(round(float(q.get("x") or 0) + (x - cx0) * esc))
+
+
+def pips_con_matte(edit):
+    """Los pips de compose.json con matte (`mask`) y geometría completa; [] sin compose.json."""
+    import json
+    try:
+        comp = json.loads((Path(edit) / "compose.json").read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return []
+    return [q for q in (comp.get("pips") or []) if q.get("mask") and q.get("crop") and len(q["crop"]) == 4
+            and q.get("y") is not None and (q.get("alto") or q.get("ancho")) and q.get("t0") is not None and q.get("t1") is not None]
+
+
+def cabeza_cuello_matte(edit, q, t):
+    """Caja cabeza+cuello (px de SALIDA) de la persona del pip `q` en el instante `t` de salida, medida en su MATTE (la misma
+    `cabeza_cuello`), o None si falta el matte / no hay silueta."""
+    import numpy as np
+    msk = Path(q["mask"])
+    msk = msk if msk.is_absolute() else Path(edit) / msk
+    if not msk.exists():
+        return None
+    al = _cuadros_gris(msk, float(q.get("src_t0", 0.0)) + (t - float(q["t0"])), 1.0, 1, gris=True)
+    if not al:
+        return None
+    cc = cabeza_cuello(np.where(al[0] > 128, 255, 0).astype(np.uint8))
+    if cc is None:
+        return None
+    x0, y0, x1, y1 = (int(v) * 2 for v in cc)
+    return a_salida_pip_x(q, x0), a_salida_pip(q, y0), a_salida_pip_x(q, x1), a_salida_pip(q, y1)
+
+
 def a_salida_pip(q, y):
     """y (px de 1920 del a-roll entero) -> y en el cuadro de salida, según crop/alto|ancho/y del pip."""
     cx0, cy0, cx1, cy1 = [float(v) for v in q["crop"]]
     esc = (float(q["alto"]) * H / (cy1 - cy0)) if q.get("alto") else (float(q["ancho"]) / (cx1 - cx0))
     return int(round(float(q["y"]) + (y - cy0) * esc))
+
+
+# ── CABEZA+CUELLO: UNA sola fuente (F1-b, 03-11) ──────────────────────────────────────────────────────────────────────────
+def cabeza_cuello(alfa):
+    """(x0, y0, x1, y1) en coords del alfa, o None: del tope de la silueta hasta la fila de los HOMBROS (ancho > 1,7 × el de la
+    cabeza). Era `sub_vs_cabeza_pip.cabeza_cuello` (allá queda el alias): la miden capa_vs_persona, sub_vs_cabeza_pip,
+    texto_vs_cara_final, espacio_insert, mv_cara y la herramienta del cartel."""
+    import numpy as np
+    m = alfa > 128
+    filas = np.where(m.any(1))[0]
+    if len(filas) < 10:
+        return None
+    top = filas[0]
+    anchos = m.sum(1)
+    # ancho de la cabeza: mediana de las filas 10 %-20 % de la altura de la persona
+    alto = filas[-1] - top
+    cab = anchos[top + int(alto * 0.05): top + int(alto * 0.15) + 1]
+    ac = float(np.median(cab[cab > 0])) if (cab > 0).any() else float(anchos[top:top + 20].max())
+    hombros = top + int(alto * 0.45)
+    for y in range(top + int(alto * 0.12), top + int(alto * 0.6)):
+        if anchos[y] > 1.7 * ac:
+            hombros = y
+            break
+    cols = np.where(m[top:hombros + 1].any(0))[0]
+    return (cols[0], top, cols[-1], hombros)
+
+
+def cabezas_de_alfa(alfa, min_area=PERSONA_MIN_AREA):
+    """alfa 540×960 (rembg o matte) -> [(x0, y0, x1, y1)] cabeza+cuello en px de 1080×1920, una por persona (componente conexo
+    ≥ min_area). Es la medida por cuadro de capa_vs_persona."""
+    import cv2
+    import numpy as np
+    out = []
+    nlab, lab, st, _ = cv2.connectedComponentsWithStats((alfa > 128).astype(np.uint8))
+    for c in range(1, nlab):
+        if st[c, cv2.CC_STAT_AREA] < min_area:
+            continue
+        cc = cabeza_cuello(np.where(lab == c, 255, 0).astype(np.uint8))
+        if cc is not None:
+            out.append(tuple(v * 2 for v in cc))
+    return out
+
+
+def _cuellos_rembg(sin_capa, d0, d1, techo=None, paso=PERSONA_PASO, min_area=PERSONA_MIN_AREA):
+    """[fondo de cabeza+cuello] (px de 1920) de cada persona de rembg (isnet-general-use) sobre `sin_capa` en d0 + i·paso: la medida
+    de capa_vs_persona, mismo video e instantes. Lanza si rembg/onnxruntime no anda en este python."""
+    import numpy as np
+    from PIL import Image
+    from rembg import new_session, remove
+    n = max(1, int((d1 - d0) / paso))
+    ses = new_session("isnet-general-use")
+    out = []
+    for fr in _cuadros_gris(sin_capa, d0, paso, n, w=W, h=H):
+        rgb = np.ascontiguousarray(fr[:, :, ::-1])
+        alfa = np.array(remove(Image.fromarray(rgb).resize((540, 960)), session=ses, only_mask=True))
+        out += [int(hb[3]) for hb in cabezas_de_alfa(alfa, min_area) if techo is None or hb[1] < techo]
+    return out
+
+
+PY_REMBG = Path(r"C:\Program Files\Python312\python.exe")   # el python del cierre (capa_vs_persona); .venv-voz no corre rembg
+
+
+def cuello_persona(sin_capa, d0, d1, cuello_matte=None, techo=None, paso=PERSONA_PASO, min_area=PERSONA_MIN_AREA):
+    """El CUELLO (px de 1920) contra el que se arma una capa ABAJO = UNA sola fuente para herramienta y control:
+    max(cabeza+cuello de rembg sobre `sin_capa` — el mismo video, los mismos instantes d0 + i·paso y la misma medida que
+    capa_vs_persona —, cuello del matte). Cuando las dos fuentes no coinciden gana la que OCUPA MÁS (conservadora: el control
+    no se afloja; H69-R3 ad4: rembg 1278 vs matte ≈1200). `techo` = sólo cabezas que arrancan arriba de esa y (la persona
+    que habla, no un cuerpo que la capa ya tapa). Si rembg no anda en este python (.venv-voz), lo corre el del cierre.
+    -> (cuello | None, fuente)."""
+    import sys
+    vals = [(int(cuello_matte), "matte")] if cuello_matte is not None else []
+    if Path(sin_capa).exists():
+        try:
+            vals += [(c, "rembg") for c in _cuellos_rembg(sin_capa, d0, d1, techo, paso, min_area)]
+        except Exception as ex:  # noqa: BLE001
+            import json
+            import subprocess
+            if PY_REMBG.exists() and Path(sys.executable).resolve() != PY_REMBG.resolve():
+                r = subprocess.run([str(PY_REMBG), str(Path(__file__).resolve()), "--cuellos", str(sin_capa), str(d0), str(d1),
+                                    str(-1 if techo is None else int(techo))], capture_output=True, text=True, encoding="utf-8",
+                                   errors="replace")
+                try:
+                    vals += [(int(c), "rembg") for c in json.loads(r.stdout.strip().splitlines()[-1])]
+                except Exception:  # noqa: BLE001
+                    print(f"   ~ zonas.cuello_persona: rembg no corrió ({type(ex).__name__}; {r.stderr.strip()[-160:]})")
+            else:
+                print(f"   ~ zonas.cuello_persona: rembg no corrió ({type(ex).__name__}: {ex})")
+    if not vals:
+        return None, "sin persona"
+    v = max(vals)
+    return v[0], v[1]
 
 
 # ── medición (YuNet; cv2 sólo en .venv-voz) ──────────────────────────────────────────────────────────────────────────────
@@ -225,7 +373,7 @@ def _cuadros_gris(video, t0, paso, n, w=540, h=960, gris=False):
 def cabeza_matte(edit, q, s0, s1, paso=0.25):
     """(pelo, mentón, cuello) en px de SALIDA de la persona del PIP/croma `q` (con `mask`), YuNet sobre el frente × alfa: lo que no
     es la persona queda negro (ni el 3D ni el b-roll del fondo pueden dar una cabeza). cuello = fondo de cabeza+cuello del alfa
-    (`sub_vs_cabeza_pip.cabeza_cuello`, la medida de capa_vs_persona) o None. None si no hay cara o falta algo."""
+    (`cabeza_cuello`, la medida de capa_vs_persona) o None. None si no hay cara o falta algo."""
     import cv2
     import numpy as np
     if not MODELO.exists() or not q.get("mask") or not q.get("src"):
@@ -239,20 +387,11 @@ def cabeza_matte(edit, q, s0, s1, paso=0.25):
     n = max(1, int(round((s1 - s0) / paso)) + 1)
     fr, al = _cuadros_gris(src, t_src, paso, n), _cuadros_gris(msk, t_src, paso, n, gris=True)
     yn = cv2.FaceDetectorYN.create(str(MODELO), "", (540, 960), 0.7, 0.3, 5000)
-    import sys
-    vdir = str(Path(__file__).resolve().parents[1] / "verificar")
-    if vdir not in sys.path:
-        sys.path.insert(0, vdir)
-    try:
-        from sub_vs_cabeza_pip import cabeza_cuello
-    except Exception:  # noqa: BLE001
-        cabeza_cuello = None
     pe, me, cu = [], [], []
     for f, a in zip(fr, al):
-        if cabeza_cuello is not None:
-            cc = cabeza_cuello(np.where(a > 128, 255, 0).astype(np.uint8))
-            if cc is not None:
-                cu.append(int(cc[3]) * 2)
+        cc = cabeza_cuello(np.where(a > 128, 255, 0).astype(np.uint8))
+        if cc is not None:
+            cu.append(int(cc[3]) * 2)
         f = (f * (a[:, :, None] > 128)).astype(np.uint8)
         _, caras = yn.detect(f)
         if caras is None:
@@ -314,6 +453,80 @@ def cabeza_visible(edit, comp, spj, d0, d1, con_split=False):
             "etq": "+".join(sorted(etqs)) or "full"}
 
 
+def caja_pip(q):
+    """Caja (x0, y0, x1, y1) de SALIDA de un pip de compose.json (crop escalado por alto|ancho en x/y)."""
+    cx0, cy0, cx1, cy1 = [float(v) for v in q["crop"]]
+    esc = (float(q["alto"]) * H / (cy1 - cy0)) if q.get("alto") else (float(q["ancho"]) / (cx1 - cx0))
+    x, y = float(q.get("x") or 0), float(q["y"])
+    return int(x), int(y), int(round(x + (cx1 - cx0) * esc)), int(round(y + (cy1 - cy0) * esc))
+
+
+def caras_fondo(edit, video, d0, d1, paso=PERSONA_PASO):
+    """03-11 (Leandro, F1-b): las CARAS de las personas del FONDO/B-ROLL son OBSTÁCULO al ubicar una capa (caso H69-R3 ad5).
+    Cajas (x0, y0, x1, y1) en 1080×1920 de `video` en d0 + i·paso: YuNet >= CARA_FONDO_SCORE y lado >= CARA_FONDO_MIN_PX, centro en
+    un tramo de fondo (capa_vs_persona.fondos_de_edit) y fuera de los pips activos — la lectura de capa_vs_persona, sin su chequeo
+    de silueta (rembg no corre en .venv-voz): cuenta IGUAL o MÁS caras que el control (más estricto, nunca más flojo). [] sin
+    modelo, sin tramos de fondo o sin video."""
+    import json
+    import sys
+    try:
+        import cv2
+    except ImportError:
+        return []
+    vdir = str(Path(__file__).resolve().parents[1] / "verificar")
+    if vdir not in sys.path:
+        sys.path.insert(0, vdir)
+    import capa_vs_persona as CP
+    fondos = CP.fondos_de_edit(Path(edit))
+    if not fondos or not MODELO.exists() or not Path(video).exists():
+        return []
+    try:
+        comp = json.loads((Path(edit) / "compose.json").read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        comp = {}
+    pips = [caja_pip(q) + (float(q["t0"]), float(q["t1"])) for q in (comp.get("pips") or [])
+            if q.get("crop") and len(q["crop"]) == 4 and q.get("y") is not None and (q.get("alto") or q.get("ancho"))
+            and q.get("t0") is not None and q.get("t1") is not None]
+    yn = cv2.FaceDetectorYN.create(str(MODELO), "", (W, H), CARA_FONDO_SCORE, 0.3, 5000)
+    out = []
+    n = max(1, int(round((d1 - d0) / paso)))
+    for i, fr in enumerate(_cuadros_gris(video, d0, paso, n, w=W, h=H)):
+        t = d0 + i * paso
+        zs = CP.zonas_en(fondos, pips, t)
+        pt = [p[:4] for p in pips if CP.activo(p[4], p[5], t, 0.0)]
+        _, cs = yn.detect(fr)
+        for f in (cs if cs is not None else []):
+            x0, y0, x1, y1 = float(f[0]), float(f[1]), float(f[0] + f[2]), float(f[1] + f[3])
+            if float(f[14]) >= CARA_FONDO_SCORE and min(f[2], f[3]) >= CARA_FONDO_MIN_PX and CP.de_fondo((x0 + x1) / 2, (y0 + y1) / 2, zs, pt):
+                out.append((int(x0), int(y0), int(x1), int(y1)))
+    return out
+
+
+def hueco_libre(z0, z1, alto, obst, x0=0, x1=W, margen=MARGEN_CARA):
+    """El hueco [z0, z1] MENOS las caras del fondo (`obst`, cajas) que se cruzan en X con la capa [x0, x1], con `margen` de aire →
+    el sub-hueco donde se CENTRA la capa: el que contiene el centro del hueco si entra `alto`; si no, el más grande en el que entra.
+    Sin obstáculos, o si no entra en ninguno → (z0, z1) (como antes; el control avisa). Lo usan texto_pantalla (al armar) y
+    cartel_centro_hueco (al medir). -> (a, b)."""
+    blo = sorted((max(z0, o[1] - margen), min(z1, o[3] + margen)) for o in obst
+                 if o[0] < x1 and o[2] > x0 and o[1] - margen < z1 and o[3] + margen > z0)
+    if not blo:
+        return z0, z1
+    libres, cur = [], z0
+    for a, b in blo:
+        if a > cur:
+            libres.append((cur, a))
+        cur = max(cur, b)
+    if cur < z1:
+        libres.append((cur, z1))
+    entran = [l_ for l_ in libres if l_[1] - l_[0] >= alto]
+    if not entran:
+        return z0, z1
+    mid = (z0 + z1) / 2
+    con = [l_ for l_ in entran if l_[0] <= mid <= l_[1]]
+    a, b = con[0] if con else max(entran, key=lambda l_: l_[1] - l_[0])
+    return int(a), int(b)
+
+
 def ajuste_cuello(y_top, cuello, margen=MARGEN_CAPA, tol=TOL_CENTRO):
     """Cartel ABAJO centrado cuyo borde de arriba queda a < `margen` del cuello (capa_vs_persona): se corre hacia abajo lo que
     falta, hasta tol/2 px (Δ = 2·corrimiento ≤ tol: cartel_centro_hueco sigue verde). -> corrimiento en px (0 si no hace falta)."""
@@ -321,3 +534,11 @@ def ajuste_cuello(y_top, cuello, margen=MARGEN_CAPA, tol=TOL_CENTRO):
         return 0
     falta = int(cuello) + margen - int(y_top)
     return max(0, min(falta, tol // 2))
+
+
+if __name__ == "__main__":       # python zonas.py --cuellos <video> <d0> <d1> <techo|-1>  (lo llama cuello_persona desde .venv-voz)
+    import json
+    import sys
+    if len(sys.argv) == 6 and sys.argv[1] == "--cuellos":
+        _t = int(sys.argv[5])
+        print(json.dumps(_cuellos_rembg(sys.argv[2], float(sys.argv[3]), float(sys.argv[4]), None if _t < 0 else _t)))
