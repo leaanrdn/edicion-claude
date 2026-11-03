@@ -239,11 +239,17 @@ def anclar_compose(edit, C, fin=None):
         if s not in cache:
             cache[s] = dur_ffprobe(_ruta(edit, s))
         return cache[s]
+    # 03-11 (H35 ad9 en sombra, tras el merge de F2): insert y pip que arrancan/terminan en el MISMO cuadro son la pantalla verde
+    # (la persona encima del fondo). Si el corte mueve ese borde del insert, el pip va con él: si no, el fondo cambia 1 cuadro
+    # antes que la persona (b-roll solo = CUADRO INTRUSO, marco_pip rojo). Medido: la toma salta en el cuadro 58 (corte 1,950).
+    pega = [(p, k, x) for p in C.get("pips", []) for k in ("t0", "t1") if k in p
+            for x in ins if _fr(p[k], fps) == _fr(x[k], fps)]
     notas = anclar(ins, cs, W, fps, fin if fin is not None else _fin(edit), (), dc, "src_t0", 2)
+    con_insert = {(id(p), k): x[k] for p, k, x in pega}
     for x in C.get("pips", []):                      # el pip sigue al a-roll (src_t0 = t0): se mueven juntos
         for k in ("t0", "t1"):
             if k in x:
-                f = _q(_fr(x[k], fps), fps)
+                f = con_insert.get((id(x), k), _q(_fr(x[k], fps), fps))
                 if k == "t0" and "src_t0" in x:
                     x["src_t0"] = round(x["src_t0"] + (f - x["t0"]), 4)
                 x[k] = f

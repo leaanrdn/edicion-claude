@@ -64,6 +64,18 @@ def test_split_full_comparten_borde_en_un_recorte():
     assert abs(P[0]["t1"] - P[1]["t0"]) < 1e-4, notas       # mismo borde: ni solape ni micro-plano
 
 
+def test_compose_pip_pegado_se_mueve_con_el_insert():
+    # H35 ad9 (render en sombra 03-11, tras el merge de F2): insert + pip (pantalla verde) entran juntos 1 cuadro después del
+    # corte de toma. El corte mueve el insert al cuadro del corte: si el pip se queda, hay 1 cuadro de b-roll solo (CUADRO INTRUSO).
+    AB.dur_ffprobe = lambda p: 6.0
+    C = {"inserts": [{"t0": 3.0333, "t1": 4.5, "src": "v.mp4", "src_t0": 0.1, "zona": [0, 0, 1080, 1920]}],
+         "pips": [{"t0": 3.0333, "t1": 4.5, "src": "f.mp4", "src_t0": 3.0333}]}
+    notas = AB.anclar_compose(_edit([], C["inserts"]), C, fin=8.0)
+    assert abs(C["inserts"][0]["t0"] - 3.0) < 1e-4, (notas, C)                   # cubre el corte (cuadro 90)
+    assert abs(C["pips"][0]["t0"] - 3.0) < 1e-4, (notas, C)                      # la persona entra en el MISMO cuadro
+    assert abs(C["pips"][0]["src_t0"] - 3.0) < 1e-4, (notas, C)                  # y sigue al a-roll (src_t0 = t0)
+
+
 def test_tope_no_se_pasa():
     P = [{"t0": 0.8, "t1": 2.95, "modo": "full", "clip": "a.mp4"}]
     e = _edit(P)

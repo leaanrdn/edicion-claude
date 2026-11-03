@@ -1,0 +1,9 @@
+{
+ "fecha": "03-11",
+ "quien": "COORDINADOR",
+ "imprevisto": {
+  "sintoma": "(post-merge F2) H35 ad9: marco_pip CUADRO INTRUSO cuadro 58 → build rc 1.",
+  "causa": "anclar_compose corría el insert al corte (1,967→1,933) y el pip encima sólo a la grilla: 1 cuadro de b-roll sin la persona.",
+  "accion": "Default: pip e insert con el mismo cuadro de borde se mueven JUNTOS (test_compose_pip_pegado…). Saltear el corte no sirve: plano de 1 cuadro."
+ }
+}
