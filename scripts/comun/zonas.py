@@ -147,6 +147,26 @@ def insert_hueco(y, alto, obst):
     return k, gaps[k]
 
 
+def intencion_recurso(caja, cabezas, pantalla=0.95):
+    """INTENCIÓN DEL RECURSO (Leandro 03-11, reglas/BROLL.md § INSERTS): caja (x0, y0, x1, y1) de un insert/card/placa en su tramo
+    contra cabeza+cuello de la persona que habla en ESE tramo (la caja de `cabeza_cuello`, px de 1080×1920: una o una lista, una
+    por instante) -> (modo, solape_px). 'espacio' = no la pisa (modo A: pegado, hueco ≤ INSERT_HUECO_MAX, ROJO declarable) ·
+    'superpuesto' = pisa cabeza+cuello en algún instante (modo B, foco: lo mide el tope de foco, ⏳ pendiente de Leandro) ·
+    'pantalla' = fullscreen (fuera de los dos modos). Cualquier solape cuenta (conservador). Sin persona -> 'espacio'."""
+    x0, y0, x1, y1 = (int(v) for v in caja)
+    if x1 - x0 >= pantalla * W and y1 - y0 >= pantalla * H:
+        return "pantalla", 0
+    if cabezas and not isinstance(cabezas[0], (tuple, list)):
+        cabezas = [cabezas]
+    sol = 0
+    for c in cabezas or []:
+        sx = min(x1, int(c[2])) - max(x0, int(c[0]))
+        sy = min(y1, int(c[3])) - max(y0, int(c[1]))
+        if sx > 0 and sy > 0:
+            sol = max(sol, sy)
+    return ("superpuesto" if sol else "espacio"), sol
+
+
 def sub_oculto(estilo, eventual=False, con_sub=False, split=False):
     """UNA lectura por tramo, del lado de la HERRAMIENTA (editar.ocultar_sub_carteles y subs.py): ¿el sub se apaga mientras está este
     cartel? Sí si es split (regla dura), eventual (reemplaza al sub) o no tiene fondo propio; `con_sub` (variante declarada, fuera de

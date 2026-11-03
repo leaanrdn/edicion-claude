@@ -1793,7 +1793,8 @@ def _main(argv):
 
     # (HF 22-10, Leandro) insert flotante APILADO pegado a cabeza/sub/cartel. 03-11 (F1): la REGLA vive en la herramienta
     # (espacio_insert.decidir = zonas.insert_pegado, hueco ≤ zonas.INSERT_HUECO_MAX): este control queda como ALARMA SILENCIOSA:
-    # rc 2 (no aplica) no deja línea; rc 1 = la herramienta se salteó (y fija vieja) = ROJO (declarable en rojos_entrega.json).
+    # rc 2 (no aplica) no deja línea, salvo SUPERPUESTO a la cara (SIN DATOS, 03-11); rc 1 = insert EN EL ESPACIO con hueco = ROJO
+    # (declarable en rojos_entrega.json).
     ic_ = EDIC / "scripts" / "verificar" / "insert_cerca.py"
     if ic_.exists() and (edir / "_insert_oido.json").exists() and etapa is None and quiere("insert_cerca"):
         rc, texto = correr([str(VENV_VOZ) if VENV_VOZ.exists() else sys.executable, str(ic_), str(tanda), folder], "insert_cerca", logdir=logdir)   # cv2 (YuNet/rembg) sólo en .venv-voz
@@ -1805,6 +1806,8 @@ def _main(argv):
             else:
                 resultados.append(R("insert_cerca", "ROJO", resumen_de(texto, rc) + "  (re-pegar con insert_oido.py \"y\": \"auto\")",
                                     rojas_de(texto)))
+        elif "superpuesto a la cara" in texto:   # 03-11 (Leandro): modo FOCO = no aplica acá (tope de foco ⏳), nunca verde
+            resultados.append(R("insert_cerca", "SIN DATOS", resumen_de(texto, rc)))
 
     # ── la tabla ──────────────────────────────────────────────────────────────────────────────
     # ── 16 (07-10): pieza CORREGIDA POR VENTANA (`edit/_parche.json` lo deja `parche_ventana.py --aplicar`): los gates del

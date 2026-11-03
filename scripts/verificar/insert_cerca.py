@@ -1,8 +1,12 @@
 # -*- coding: utf-8 -*-
-"""insert_cerca.py — AVISO del cierre (HF, piloto 22-10, Leandro): el insert flotante va APILADO pegado a lo que se lee/mira.
+"""insert_cerca.py — control del cierre (HF, piloto 22-10, Leandro): el insert flotante va APILADO pegado a lo que se lee/mira.
 
     python scripts/verificar/insert_cerca.py <proy> <adN> [--aviso-px 80] [--base X.mp4]
-    (rc 0 verde · rc 1 AVISO · rc 2 no aplica / no medible) — gate nuevo: arranca como AVISO, no frena la entrega.
+    (rc 0 verde · rc 1 ROJO DECLARABLE · rc 2 no aplica / no medible)
+
+03-11 (Leandro, INTENCIÓN DEL RECURSO, reglas/BROLL.md § INSERTS): el modo sale de `zonas.intencion_recurso`. EN EL ESPACIO
+(no pisa cabeza+cuello) → esta regla, hueco > 80 px = ROJO declarable. SUPERPUESTO a la cara de quien habla → modo FOCO: rc 2
+«no aplica» (lo mide el tope de foco, ⏳ definición pendiente de Leandro); nunca verde.
 
 Regla (22-10, caso H46 ad9: cartel arriba, cabeza, hueco enorme, insert en y=1480): hueco vertical entre el insert y lo más
 CERCANO de {cabeza+cuello, sub, cartel} durante su tramo. > 80 px = hueco muerto en el medio.
@@ -56,8 +60,10 @@ def main():
     if pos.exists():
         d = json.loads(pos.read_text(encoding="utf8"))
         y, alto = int(d["y"]), int(d["alto"])
+        ancho = int(d.get("ancho") or round(W * cfg.get("ancho_pct", 38) / 100))
     elif isinstance(cfg.get("y", 1480), (int, float)):
         y, alto = int(cfg.get("y", 1480)), round(W * cfg.get("ancho_pct", 38) / 100)
+        ancho = alto
     else:
         print("no medible: y automática sin _insert_oido_pos.json (re-pegar el insert)")
         return 2
@@ -72,6 +78,15 @@ def main():
     obst = {}
     if per:
         obst["cabeza+cuello"] = (per["top"], per["cuello"])
+        # insert centrado en X (insert_recuadro: x = (W − w)/2); sin x0/x1 en el caché = todo el ancho (conservador)
+        caja = ((W - ancho) // 2, y, (W + ancho) // 2, y + alto)
+        modo, sol = Z.intencion_recurso(caja, (per.get("x0", 0), per["top"], per.get("x1", W), per["cuello"]))
+        if modo != "espacio":
+            print(f"no aplica — insert {desde:.2f}-{hasta:.2f}s caja {caja} · cabeza+cuello {per.get('x0', 0)}-{per.get('x1', W)} × "
+                  f"{per['top']}-{per['cuello']} (solape {sol} px): "
+                  + ("superpuesto a la cara: modo foco, lo mide el tope de foco (pendiente)" if modo == "superpuesto"
+                     else "pantalla completa: no es un insert flotante"))
+            return 2
     sb = EI.sub_en_tramo(edit / "final.mp4", desde, hasta)
     if sb:
         obst["sub"] = sb
@@ -92,8 +107,8 @@ def main():
     desc = " · ".join(f"{n} {a_}-{b} (hueco {gaps[n]})" for n, (a_, b) in obst.items())
     print(f"insert {desde:.2f}-{hasta:.2f}s en y {it}-{ib} · {desc} · más cercano: {k} a {gaps[k]} px")
     if gaps[k] > a.aviso_px:
-        print(f"⚠ AVISO: el insert queda a {gaps[k]} px de lo más cercano ({k}) > {a.aviso_px} px: hueco muerto en el medio — pegarlo "
-              f"(insert_oido.py con \"y\": \"auto\").")
+        print(f"ROJO (declarable): insert EN EL ESPACIO a {gaps[k]} px de lo más cercano ({k}) > {a.aviso_px} px: hueco muerto en el "
+              f"medio — pegarlo (insert_oido.py con \"y\": \"auto\").")
         return 1
     print("verde — insert pegado")
     return 0

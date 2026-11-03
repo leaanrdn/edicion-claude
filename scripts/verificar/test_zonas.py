@@ -54,6 +54,29 @@ y, inf = Z.insert_pegado(500, 1200, 410, sub=(1266, 1376))
 k, hueco = Z.insert_hueco(y, 410, {"cabeza+cuello": (500, 1200), "sub": (1266, 1376)})
 chk("insert pegado debajo del sub, hueco ≤ 80", y == 1411 and k == "sub" and hueco <= Z.INSERT_HUECO_MAX, (y, k, hueco))
 chk("insert y fija 1480 lejos = alarma", Z.insert_hueco(1480, 300, {"cabeza+cuello": (300, 1000)})[1] > Z.INSERT_HUECO_MAX)
+# 03-11 (Leandro): INTENCIÓN DEL RECURSO — espacio (no pisa cabeza+cuello) / superpuesto (la pisa) / pantalla (fullscreen)
+_cab = (300, 300, 780, 1000)
+chk("intención: insert pegado debajo del cuello = espacio", Z.intencion_recurso((335, 1035, 745, 1445), _cab) == ("espacio", 0))
+chk("intención: insert sobre la cara = superpuesto", Z.intencion_recurso((335, 700, 745, 1110), _cab) == ("superpuesto", 300))
+chk("intención: al costado de la cabeza (sin solape en X) = espacio", Z.intencion_recurso((800, 400, 1060, 800), _cab)[0] == "espacio")
+chk("intención: pisa en UN instante de la lista = superpuesto",
+    Z.intencion_recurso((335, 1035, 745, 1445), [_cab, (300, 300, 780, 1100)]) == ("superpuesto", 65))
+chk("intención: fullscreen = pantalla", Z.intencion_recurso((0, 0, 1080, 1920), _cab)[0] == "pantalla")
+chk("intención: sin persona = espacio", Z.intencion_recurso((335, 700, 745, 1110), [])[0] == "espacio")
+# insert_cerca de punta a punta (caché de cabeza+cuello, sin video ni rembg): pegado rc 0 · hueco rc 1 · sobre la cara rc 2
+with tempfile.TemporaryDirectory() as td:
+    ed = Path(td) / "P" / "ad1" / "edit"
+    ed.mkdir(parents=True)
+    (ed / "_insert_oido.json").write_text(json.dumps({"desde": 5.0, "hasta": 7.0, "ancho_pct": 38}), encoding="utf-8")
+    (ed / "_cabeza_cuello.json").write_text(json.dumps({"tramos": [{"desde": 5.0, "hasta": 7.0, "top": 300, "cuello": 1000,
+                                                                    "x0": 300, "x1": 780, "muestras": 8}]}), encoding="utf-8")
+    for y_, rc_, txt in ((1035, 0, "verde"), (1480, 1, "ROJO (declarable)"),
+                         (700, 2, "superpuesto a la cara: modo foco, lo mide el tope de foco (pendiente)")):
+        (ed / "_insert_oido_pos.json").write_text(json.dumps({"y": y_, "alto": 410, "ancho": 410}), encoding="utf-8")
+        r = subprocess.run([sys.executable, str(REPO / "scripts" / "verificar" / "insert_cerca.py"), str(Path(td) / "P"), "ad1"],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace")
+        chk(f"insert_cerca y {y_} = rc {rc_} «{txt[:30]}»", r.returncode == rc_ and txt in r.stdout,
+            (r.returncode, r.stdout[-300:], r.stderr[-300:]))
 # una lectura por tramo
 chk("sub convive con cartel con fondo", Z.sub_convive("negra") and not Z.sub_convive("sombra") and not Z.sub_convive("negra", eventual=True))
 # subtramos: croma con mask = 'pip'
