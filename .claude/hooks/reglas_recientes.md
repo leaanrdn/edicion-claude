@@ -531,3 +531,4 @@
 - (02-11) (02-11) Texto dinámico: RENGLÓN conserva su diseño (r1 conector · r2 CLAVE MAYÚS) en la A y SIN B · LUMINA = base y clave en la misma A, jerarquía sólo por tamaño → reglas/SUBS-CARTELES-OVERLAYS.md § TEXTO DINÁMICO
 - (02-11) (02-11) Texto dinámico: la A no se repite en TODA la H (una H puede traer varias renovadas: H66 = R1-R4) · `editar.py` pone la A si falta → reglas/SUBS-CARTELES-OVERLAYS.md § TEXTO DINÁMICO
 - (02-11) 02-11: toda PROPUESTA visual (paleta, letra, efecto, layout, recurso) va con MUESTRA (imagen o video) en el mismo mensaje, nunca una tabla sola → SISTEMA-Y-PROTOCOLO § Recursos nombrados.
+- (03-11) 03-11: todo recurso tiene INTENCIÓN: EN EL ESPACIO = pegado, sin hueco (declarable) · SOBRE la cara del a-roll = foco, ≤ ritmo de cortes del video (NO declarable; card de comentario = excepción) → BROLL § INSERTS (01-11).
