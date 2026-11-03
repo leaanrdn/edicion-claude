@@ -61,3 +61,14 @@
 /* ===== HOMEPAGE BAUKASTEN ===== */
 @font-face { font-family: "Homepage Baukasten"; src: url("./gotham-similar-fonts/homepage baukasten/Homepagebaukasten Book.ttf") format("truetype"); font-weight: 400; font-style: normal; }
 @font-face { font-family: "Homepage Baukasten"; src: url("./gotham-similar-fonts/homepage baukasten/Homepagebaukasten Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; }
+
+/* ===== GOOGLE FONTS OFL bajadas para MUESTRA-PALETAS-BANCO (02-11, propuesta, no regla vigente) — estáticas instanciadas del variable de cada carpeta ===== */
+@font-face { font-family: "Bricolage Grotesque"; src: url("./BricolageGrotesque/BricolageGrotesque-ExtraBold.ttf") format("truetype"); font-weight: 800; font-style: normal; }
+@font-face { font-family: "DM Sans"; src: url("./DMSans/DMSans-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "Archivo"; src: url("./Archivo/Archivo-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "Sora"; src: url("./Sora/Sora-ExtraBold.ttf") format("truetype"); font-weight: 800; font-style: normal; }
+@font-face { font-family: "Schibsted Grotesk"; src: url("./SchibstedGrotesk/SchibstedGrotesk-ExtraBold.ttf") format("truetype"); font-weight: 800; font-style: normal; }
+@font-face { font-family: "Fredoka"; src: url("./Fredoka/Fredoka-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "Nunito"; src: url("./Nunito/Nunito-ExtraBold.ttf") format("truetype"); font-weight: 800; font-style: normal; }
+@font-face { font-family: "Unbounded"; src: url("./Unbounded/Unbounded-ExtraBold.ttf") format("truetype"); font-weight: 800; font-style: normal; }
+@font-face { font-family: "Outfit"; src: url("./Outfit/Outfit-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; }

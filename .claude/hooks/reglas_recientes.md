@@ -528,3 +528,6 @@
 - (02-11) Réplica/análisis (02-11): cada recurso se ancla al GUIÓN (palabra, fin de oración, corte) y se replica por FUNCIÓN, nunca por el segundo de la ref; luz/transición JAMÁS a mitad de oración.
 - (02-11) Muestra de estilo (02-11): ANTES de mostrarla, el coordinador mira UNA hoja del lado a lado (16 cuadros); la tabla del agente sola dio «IGUAL» a cosas distintas.
 - (02-11) Texto dinámico (02-11 noche): todo texto con elaboración ACTIVA, puntual o CORRIDO todo el video (v16); subtítulo = FIJO. Pirámide: renglón 2 misma familia, más gruesa, color, +10-15 %, NO serif.
+- (02-11) (02-11) Texto dinámico: RENGLÓN conserva su diseño (r1 conector · r2 CLAVE MAYÚS) en la A y SIN B · LUMINA = base y clave en la misma A, jerarquía sólo por tamaño → reglas/SUBS-CARTELES-OVERLAYS.md § TEXTO DINÁMICO
+- (02-11) (02-11) Texto dinámico: la A no se repite en TODA la H (una H puede traer varias renovadas: H66 = R1-R4) · `editar.py` pone la A si falta → reglas/SUBS-CARTELES-OVERLAYS.md § TEXTO DINÁMICO
+- (02-11) 02-11: toda PROPUESTA visual (paleta, letra, efecto, layout, recurso) va con MUESTRA (imagen o video) en el mismo mensaje, nunca una tabla sola → SISTEMA-Y-PROTOCOLO § Recursos nombrados.

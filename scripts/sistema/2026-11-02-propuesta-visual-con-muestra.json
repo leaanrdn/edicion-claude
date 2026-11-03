@@ -1,0 +1,12 @@
+{
+ "fecha": "02-11",
+ "quien": "Leandro",
+ "cita": "todo lo que sean propuestas que impactan visualmente en un video ME DEBES DAR MUESTRA. imagen o video si es necesario",
+ "reglas_archivo": "reglas/SISTEMA-Y-PROTOCOLO.md",
+ "reglas_seccion": "## Recursos nombrados = LINK a su muestra (19-10)",
+ "reglas_texto": "⛔⛔ (02-11, Leandro, PERMANENTE, todas las tareas) Toda PROPUESTA que cambia cómo SE VE un video (paleta, tipografía, efecto, layout, cartel, sub, transición, recurso nuevo, regla visual nueva, incluso una idea sacada de una guía externa) va CON SU MUESTRA en el mismo mensaje en que se propone: IMAGEN (tira de cuadros o lámina comparativa sobre un cuadro REAL de una pieza) si alcanza, VIDEO con sonido (`preview_con_sonido.py`) si lo que cambia es movimiento o tiempo. Nunca una tabla o descripción sola. Si la muestra todavía no está, se dice «muestra en camino» y la propuesta no se da por presentada hasta que llega (en `Downloads/` con prefijo `MUESTRA-`, link clickeable). Amplía la regla 19-10 (recursos nombrados → link a su muestra) de los recursos existentes a TODA propuesta visual. Caso: banco de paletas propuesto en una tabla de texto (02-11).",
+ "skills": ["renovacion", "edicion-aroll", "composicion"],
+ "skill_texto": "(02-11, Leandro, PERMANENTE) Toda propuesta que cambia cómo SE VE un video va con su MUESTRA en el mismo mensaje: imagen (tira o lámina sobre un cuadro real) o video con sonido si es movimiento; nunca una tabla sola → reglas/SISTEMA-Y-PROTOCOLO § Recursos nombrados.",
+ "recordatorio": "02-11: toda PROPUESTA visual (paleta, letra, efecto, layout, recurso) va con MUESTRA (imagen o video) en el mismo mensaje, nunca una tabla sola → SISTEMA-Y-PROTOCOLO § Recursos nombrados.",
+ "imprevisto": {"sintoma": "(02-11, COORDINADOR) propuse un banco de 6 paletas (colores, letras, para qué guión) en una tabla de texto, sin muestra", "causa": "la regla 19-10 pedía muestra sólo al NOMBRAR un recurso existente, no al PROPONER algo nuevo", "accion": "regla 02-11: toda propuesta visual va con muestra (imagen o video) en el mismo mensaje"}
+}
