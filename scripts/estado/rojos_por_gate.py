@@ -51,7 +51,7 @@ DL = EDIC.parent
 REGISTRO = EDIC / "analisis" / "_gates" / "rojos.jsonl"
 
 IGNORA = re.compile(r"(-CRUDOS$|_old\b|^_|^BENCH|^MAQUETA|_backup|_SOMBRA|_prueba|^EdicionClaude|^FINAL CLAUDE$)", re.I)
-AVISOS = {"cortes_al_compas", "tramos_minipausa", "insert_cerca"}
+AVISOS = {"cortes_al_compas", "tramos_minipausa"}   # 03-11 (F1): insert_cerca salió: en el espacio es ROJO declarable
 # pasos de editar.py cuyo log es un control (rc por corrida; mismo nombre que la etiqueta del cierre)
 PASOS = {"qa_cortes": "qa_build", "fin_de_toma": "qa_build", "inicio_de_toma": "qa_build", "intentos_repetidos": "qa_build",
          "aire_bloques": "qa_build", "voz_recortada": "qa_build", "qa_orden_bloques": "qa_build", "qa_subs_guion": "qa_build",
@@ -222,10 +222,11 @@ class Lectura:
     def leer_registro(self):
         """{dir: ts de su 1.ª fila} — y carga las corridas del registro."""
         primera = {}
-        if not REGISTRO.exists():
+        rutas = [p for p in sorted(REGISTRO.parent.glob(f"{REGISTRO.stem}-*.jsonl")) + [REGISTRO] if p.exists()]   # 03-11: + rotados > 50 MB
+        if not rutas:
             return primera
         grupos = {}
-        for l in REGISTRO.read_text(encoding="utf-8", errors="replace").splitlines():
+        for l in (x for p in rutas for x in p.read_text(encoding="utf-8", errors="replace").splitlines()):
             try:
                 f = json.loads(l)
             except ValueError:

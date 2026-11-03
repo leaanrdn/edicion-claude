@@ -380,6 +380,11 @@ def registrar_rojos(tanda, folder, pieza_nombre, etapa, resultados, rc):
                           "nd": r.label in NO_DECLARABLES, "resumen": s[:160]})
         ruta = Path(env) if env else EDIC / "analisis" / "_gates" / "rojos.jsonl"
         ruta.parent.mkdir(parents=True, exist_ok=True)
+        try:   # 03-11 (Leandro, Q2 de F0): el registro va en git → pasado 50 MB se rota a `rojos-<fecha>.jsonl` (lo lee rojos_por_gate)
+            if ruta.exists() and ruta.stat().st_size > 50 * 1024 * 1024:
+                ruta.replace(ruta.with_name(f"{ruta.stem}-{_time.strftime('%Y-%m-%d_%H%M%S')}{ruta.suffix}"))
+        except OSError:   # otro cierre lo tiene abierto: se rota en la próxima corrida
+            pass
         data = "".join(json.dumps(f, ensure_ascii=False) + "\n" for f in filas).encode("utf-8")
         fd = os.open(str(ruta), os.O_WRONLY | os.O_APPEND | os.O_CREAT | getattr(os, "O_BINARY", 0), 0o644)
         try:
@@ -525,8 +530,11 @@ def _ejecutar(argv, label, cwd=None):
     _vigia = float(os.environ.get("CIERRE_VIGIA_S", "300"))
     _t0 = _time.time()
     for _intento in (1, 2):
-        p = subprocess.Popen([str(a) for a in argv], env=ENV, cwd=str(cwd or EDIC), stdout=subprocess.PIPE,
-                             stderr=subprocess.PIPE, stdin=subprocess.DEVNULL, text=True, encoding="utf-8", errors="replace")
+        try:
+            p = subprocess.Popen([str(a) for a in argv], env=ENV, cwd=str(cwd or EDIC), stdout=subprocess.PIPE,
+                                 stderr=subprocess.PIPE, stdin=subprocess.DEVNULL, text=True, encoding="utf-8", errors="replace")
+        except OSError as e:   # 03-11 (Q4 de F0): intérprete o script que no existe = aviso del control, no WinError 2 que tira el cierre
+            return 127, f"!! no se pudo lanzar {label}: {e}"
         _cpu, _quieto_desde = -1.0, _time.time()
         while True:
             _resta = _tope - (_time.time() - _t0)
@@ -1711,6 +1719,10 @@ def _main(argv):
         if not quiere(label):
             continue
         py = VENV_VOZ if label in ("texto_vs_cara_final", "cartel_centro_hueco", "cartel_lado_aire") else sys.executable
+        if py == VENV_VOZ and not VENV_VOZ.exists():   # 03-11 (Q4 de F0): avisa y sigue el cierre
+            print(f"   !! {label}: falta el venv de voz {VENV_VOZ} → SIN DATOS (env VENV_VOZ=<python.exe> por ruta absoluta)")
+            resultados.append(R(label, "SIN DATOS", f"!! falta el venv de voz {VENV_VOZ} (env VENV_VOZ=<python.exe>)"))
+            continue
         args = [str(tanda), folder]
         if etapa and label in CON_VIDEO:
             args += ["--video", str(ent)]
