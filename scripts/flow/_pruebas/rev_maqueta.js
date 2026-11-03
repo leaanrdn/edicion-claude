@@ -324,7 +324,7 @@ const promptDeKey = (k) => (VERDAD.get(String(k || '').replace(/^m:/, '')) || {}
   const out = [];
   const R = (s) => out.push(s);
   try {
-    store.cfg = { pausaAccion: [0, 0], pausaEnvio: [0, 0] };
+    store.cfg = { pausaAccion: [0, 0], pausaEnvio: [0, 0], bajarVideos: true };   // (0.6.1 v2q) prueban el camino de BAJAR: la opción, prendida
     W.chrome = chromeDe('ct');
     W.eval(fs.readFileSync(EXT + 'comun.js', 'utf8'));
     W.eval(fs.readFileSync(EXT + 'content.js', 'utf8'));

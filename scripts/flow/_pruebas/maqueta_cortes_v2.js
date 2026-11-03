@@ -635,7 +635,7 @@ const E = {
   async 'cuenta-despues'() {   // aparece en el mismo clic de envío 1
     await cargar({ ugc: 4 });
     let a = null;
-    FLOW.alEnviar = (g) => (g === 1 ? { alClic: () => { a = aviso('alert', 'Límite de uso alcanzado. Vuelve a intentarlo más tarde.'); } } : null);
+    FLOW.alEnviar = (g) => (g === 1 ? { alClic: () => { a = aviso('alert', 'Detectamos actividad inusual en tu cuenta. Verifica que eres tú.'); } } : null);
     await panel('empezar');
     await hasta(() => a, 30e3, 'aviso puesto');
     if (!a) return '';
@@ -648,7 +648,7 @@ const E = {
   async 'cuenta-descarga'() {   // aparece al abrir el menú de la 1.ª bajada
     await cargar({ ugc: 2 });
     let a = null;
-    FLOW.alMenu = (t, n) => { if (n === 1) a = aviso('status', 'Has alcanzado el límite de uso diario. Vuelve mañana.'); };
+    FLOW.alMenu = (t, n) => { if (n === 1) a = aviso('status', 'Detectamos actividad inusual en tu cuenta. Verifica que eres tú.'); };
     await panel('empezar');
     await hasta(() => a, 40e3, 'aviso puesto');
     if (!a) return '';
@@ -668,9 +668,17 @@ const E = {
     await recargar();
     await hasta(() => estado() === 'pausa' && /recarg/i.test(run().msg || ''), 8e3, 'en pausa tras recargar');
     const a = aviso('', '', { html: '<b>Detectamos actividad inusual.</b> Para continuar, verificá que sos vos.' });
-    // (26-10 v2d, H3) tras una recarga la pausa es SÓLO PANEL: el puente se rechaza y sigue Leandro, desde el panel
-    const rp = await puente('seguir');
-    chequeo(rp && !rp.ok && /Leandro/.test(rp.error || ''), 'el puente pudo seguir tras la recarga: ' + JSON.stringify(rp));
+    // (27-10 v2o) antes (26-10 v2d, H3): tras una recarga, SÓLO PANEL. Regla 27-10 ~13:40: tras una recarga el puente SIGUE,
+    // pero acá hay un DESAFÍO a la vista. (27-10 v2p, coordinador) el desafío es sólo de Leandro, como con el dudoso: el
+    // puente se RECHAZA DE ENTRADA (Seguir y Empezar), aunque el freno de cuenta todavía no esté anotado. 0 clics/envíos/bajadas.
+    let rechazo = '';
+    for (const acc of ['seguir', 'empezar']) {
+      const rp = await puente(acc);
+      chequeo(rp && !rp.ok && /Leandro/.test(rp.error || ''), 'el puente pudo ' + acc + ' con un desafío a la vista tras la recarga: ' + JSON.stringify(rp));
+      rechazo = String((rp && rp.error) || '').slice(0, 70);
+    }
+    await esperar(1500);
+    quietoTras(a, 'puente tras recarga con el desafío');
     const r = await panel('seguir');
     chequeo(r && r.ok, 'el panel debería poder pedir Seguir tras la recarga: ' + JSON.stringify(r));
     a.exacto = 'Detectamos actividad inusual. Para continuar, verificá que sos vos.';
@@ -678,14 +686,14 @@ const E = {
     await seguirPanelHastaFin(a, 'tras recargar', 150e3);
     chequeo(ENVIOS.length === 4 && BAJADO.length === 12, 'tras seguir: envíos ' + ENVIOS.length + ' bajados ' + BAJADO.length);
     verdadOk();
-    return 'envíos ' + ENVIOS.length + ' · bajados ' + BAJADO.length;
+    return 'envíos ' + ENVIOS.length + ' · bajados ' + BAJADO.length + ' · puente: ' + rechazo;
   },
   async 'cuenta-dialogo'() {   // un diálogo modal «límite» con 2 en vuelo
     await cargar({ ugc: 4 });
     await panel('empezar');
     await hasta(() => ENVIOS.length === 2, 30e3, '2 envíos');
     await esperar(300);
-    const a = aviso('dialog', '', { attrs: { 'aria-modal': 'true' }, html: '<h2>Límite alcanzado</h2><p>Llegaste al límite diario de generaciones. Volvé a intentarlo mañana.</p><button>Entendido</button>' });
+    const a = aviso('dialog', '', { attrs: { 'aria-modal': 'true' }, html: '<h2>Verifica que eres tú</h2><p>Detectamos actividad inusual en tu cuenta. Volvé a intentarlo mañana.</p><button>Entendido</button>' });
     await frenoDeCuenta(a, 'diálogo');
     await seguirPanelHastaFin(a, 'diálogo');
     verdadOk();
@@ -696,7 +704,7 @@ const E = {
     await panel('empezar');
     await hasta(() => ENVIOS.length === 3, 30e3, '3 en vuelo');
     await esperar(800);
-    const a = aviso('status', 'Demasiadas solicitudes. Espera unos minutos y vuelve a intentarlo.');
+    const a = aviso('status', 'Detectamos actividad inusual en tu cuenta. Verifica que eres tú.');
     await frenoDeCuenta(a, '3 en vuelo');
     await esperar(11000);   // los 3 terminan en Flow mientras está congelado
     quietoTras(a, '3 en vuelo (congelado 11 s)');
@@ -755,8 +763,10 @@ const E = {
     aviso('status', 'Tu video se guardó en la galería');
     await hasta(() => ENVIOS.length === 2, 30e3, '2 envíos');
     chequeo(estado() !== 'pausa', 'un aviso que no suena a error pausó: ' + run().msg);
-    const casos = [['status', 'Se produjo un error. Inténtalo de nuevo.', '', false], ['status', 'Uy, hubo un problema al procesar tu solicitud.', '', true],
-      ['dialog', '', '<h2>Novedades de Flow</h2><p>Ahora podés organizar tus proyectos en carpetas.</p><button>Entendido</button>', true]];
+    // (27-10 v2o, regla de Leandro 27-10 ~13:40: Claude sigue «también tras un error nuevo») el DESCONOCIDO y la ventana modal
+    // ya NO son sólo panel: pausa suave que el puente sigue (antes `true` = H4 26-10). Siguen exigiendo 0 envíos en la pausa.
+    const casos = [['status', 'Se produjo un error. Inténtalo de nuevo.', '', false], ['status', 'Uy, hubo un problema al procesar tu solicitud.', '', false],
+      ['dialog', '', '<h2>Novedades de Flow</h2><p>Ahora podés organizar tus proyectos en carpetas.</p><button>Entendido</button>', false]];
     for (const [rol, texto, html, solo] of casos) {
       await esperar(300);
       const a = aviso(rol, texto, html ? { html, attrs: { 'aria-modal': 'true' } } : {});
@@ -808,7 +818,7 @@ const E = {
     verdadOk();
     return 'envíos ' + ENVIOS.length + ' · bajados ' + BAJADO.length;
   },
-  async 'dudoso-nunca'() {   // nunca llegan: sigue bloqueado; el puente no lo resuelve; Leandro sí (fila = saltear)
+  async 'dudoso-nunca'() {   // nunca llegan: sigue bloqueado (nunca por tiempo); (27-10 v2m) el puente lo saltea (= 1.er toque del panel) y no lo reenvía sin mirar Flow
     await cargar({ broll: 2, ugc: 1 });
     FLOW.alEnviar = (g) => (g === 1 ? { marcadores: 'nunca' } : null);
     const [b1, b2, u1] = items();
@@ -821,10 +831,12 @@ const E = {
     await hasta(() => AVISOS.some((x) => x.id === 'colaflow-dudoso'), 15e3, 'aviso del dudoso');
     await esperar(3000);
     chequeo(envDe(b2, false) === 0 && envDe(u1, true) === 0 && estado() === 'espera' && /resolvelo para seguir con los videos/.test(run().msg || ''), 'se desbloqueó solo: ' + estado() + ' · ' + run().msg);
+    // (27-10 v2m) antes: el puente NO podía tocar un dudoso (lo salteaba Leandro en el panel). Ahora `alternar` del puente = saltear
+    // (el 1.er toque del panel) y el 2.º toque del puente (salteado → pendiente = REENVÍO) se rechaza: reenviarlo pide mirar Flow
     let r = await puente('alternar', { item: b1.id });
-    chequeo(r && !r.ok && /Leandro/.test(r.error || ''), 'el puente resolvió un dudoso: ' + JSON.stringify(r));
-    r = await panel('alternar', { item: b1.id });
-    chequeo(r && r.ok, 'alternar del panel: ' + JSON.stringify(r));
+    chequeo(r && r.ok && r.estado === 'saltear', 'alternar del puente (saltear el dudoso): ' + JSON.stringify(r));
+    r = await puente('alternar', { item: b1.id });
+    chequeo(r && !r.ok && /fue DUDOSO/.test(r.error || ''), 'el 2.º alternar del puente reenvió un dudoso sin mirar Flow: ' + JSON.stringify(r));
     await hasta(() => estado() === 'terminado', 90e3, 'terminado');
     chequeo(envDe(b1, false) === 1 && envDe(b2, false) === 1 && envDe(b2, true) === 1 && envDe(u1, true) === 1, 'envíos por ítem');
     verdadOk();
@@ -930,12 +942,13 @@ const E = {
     await panel('empezar');
     await hasta(() => estado() === 'pausa' && /Procesando en cola prioritaria/.test(run().msg || ''), 30e3, 'pausa con el texto');
     chequeo(AVISOS.some((x) => x.id === 'colaflow-error'), 'sin aviso');
-    chequeo(!!run().soloPanel, 'la tarjeta rara pausó SIN soloPanel (el puente podría seguir): ' + JSON.stringify(run().soloPanel));
+    // (27-10 v2o, regla 27-10 ~13:40: error nuevo → el puente sigue) antes H4 26-10: la tarjeta rara era SÓLO PANEL
+    chequeo(!run().soloPanel, 'la tarjeta rara pausó SÓLO PANEL (la regla 27-10 deja seguir al puente): ' + JSON.stringify(run().soloPanel));
+    const n0 = ENVIOS.length;
     await esperar(8000);
-    const rp = await puente('seguir');   // H4 (26-10 v2d): una tarjeta rara es SÓLO PANEL
-    chequeo(rp && !rp.ok && /Leandro/.test(rp.error || ''), 'el puente pudo seguir una pausa por tarjeta rara: ' + JSON.stringify(rp));
-    const rl = await panel('seguir');
-    chequeo(rl && rl.ok, 'seguir del panel: ' + JSON.stringify(rl));
+    chequeo(ENVIOS.length === n0, 'mandó en la pausa por la tarjeta rara: +' + (ENVIOS.length - n0));
+    const rp = await puente('seguir');
+    chequeo(rp && rp.ok, 'el puente no pudo seguir una pausa por tarjeta rara: ' + JSON.stringify(rp));
     await hasta(() => estado() === 'terminado', 90e3, 'terminado');
     chequeo(ENVIOS.length === 3 && BAJADO.length === 9, 'envíos ' + ENVIOS.length + ' bajados ' + BAJADO.length);
     verdadOk();
@@ -1060,7 +1073,7 @@ const E = {
   try {
     if (!E[MODO]) throw new Error('escenario desconocido: ' + MODO);
     CF = require(EXT + 'comun.js');
-    store.cfg = { pausaAccion: [0, 0], pausaEnvio: [0, 0] };
+    store.cfg = { pausaAccion: [0, 0], pausaEnvio: [0, 0], bajarVideos: true };   // (0.6.1 v2q) prueban el camino de BAJAR: la opción, prendida
     if (MODO !== 'frases') { arrancarSW(); nuevaInstancia(); await esperar(400); }
     resumen = await E[MODO]();
     if (MODO !== 'frases') chequeo(!NOTAS.some((n) => /NO REAL/.test(n)), 'clic no real');

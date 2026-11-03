@@ -70,6 +70,25 @@ async function abrir(estado) {
     await esperar(50);
     const o2 = W.__ORDENES.filter((o) => o.tipo === 'claude_elige');
     ok(o2.length === 2 && o2[1].si === false, 'Claude elige: el 2.º clic lo apaga (si:false) → ' + JSON.stringify(o2));
+    // (0.6.1 v2q) «Bajar videos»: APAGADO por defecto; el clic lo prende EN EL PANEL (con la corrida viva también) y otro lo apaga
+    const bv = $('bajarVideos');
+    ok(bv && bv.textContent === 'Bajar videos: no' && bv.getAttribute('aria-pressed') === 'false', 'Bajar videos: apagado por defecto → ' + (bv && bv.textContent));
+    await clic(bv);
+    await esperar(300);
+    let cf = (await W.chrome.storage.local.get('cfg')).cfg || {};
+    ok(cf.bajarVideos === true && bv.textContent === 'Bajar videos: sí' && bv.getAttribute('aria-pressed') === 'true', 'Bajar videos: el clic lo prende → ' + JSON.stringify(cf) + ' ' + bv.textContent);
+    await clic(bv);
+    await esperar(300);
+    cf = (await W.chrome.storage.local.get('cfg')).cfg || {};
+    ok(cf.bajarVideos === false && bv.textContent === 'Bajar videos: no', 'Bajar videos: el 2.º clic lo apaga → ' + JSON.stringify(cf) + ' ' + bv.textContent);
+    ok(!W.__ORDENES.some((o) => /bajar/.test(o.tipo)), 'Bajar videos: no es una orden al service worker (lo guarda el panel)');
+    // la fila de un ítem LISTO EN FLOW dice «en Flow» y no «bajado HH:MM»
+    const pr = (await W.chrome.storage.local.get('prog')).prog || {};
+    const id0 = Object.keys(pr)[0];
+    await W.chrome.storage.local.set({ prog: { ...pr, [id0]: { ...pr[id0], bajados: {}, t_bajado: null, en_flow: { n: 3, tarjetas: ['m:a', 'm:b', 'm:c'], favorito: null, t: '2026-10-27 16:00:00' } } } });
+    await esperar(300);
+    const fila = $('lista').querySelector('li') ? $('lista').querySelector('li').textContent : '';
+    ok(/en Flow/.test(fila) && !/bajado/.test(fila), 'fila listo en Flow: «en Flow» en vez de «bajado» → ' + fila.replace(/\s+/g, ' ').slice(0, 160));
   }
   // ---------------------------------------------------------------- freno de cuenta: ROJO
   {

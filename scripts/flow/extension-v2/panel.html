@@ -66,10 +66,13 @@
   <!-- «Claude elige» (Leandro 26-10): APAGADO por defecto; sólo se prende acá, nunca desde el puente -->
   <div class="fila">
     <button id="claudeElige" class="interruptor" aria-pressed="false" title="Apagado (estándar): elegís vos (❤ en Flow o el número). Prendido: Claude puede elegir la imagen.">Claude elige: no</button>
+    <!-- (0.6.1 v2q) «Bajar videos» (Leandro 27-10 14:45): APAGADO por defecto; los videos quedan en Flow y los baja Leandro -->
+    <button id="bajarVideos" class="interruptor" aria-pressed="false" title="Apagado (estándar): los videos quedan en Flow y los bajás vos. Prendido: la extensión los baja (×3). Las imágenes elegidas se bajan siempre.">Bajar videos: no</button>
   </div>
 
   <div id="msg" class="nota"></div>
   <div id="estado" class="estado"></div>
+  <div id="enFlow" class="nota" hidden></div>
   <div id="elegir"></div>
   <div id="resumen" class="nota"></div>
   <ul id="lista"></ul>
@@ -83,7 +86,7 @@
       <label>Acción <input id="pAccion" placeholder="1.2-3.5" size="6"></label>
       <button id="guardarRitmo">Ritmo</button>
     </div>
-    <div class="fila"><label class="ancho">Video <input id="modeloVideo" placeholder="Veo 3.1 - Lite [Lower Priority]"></label></div>
+    <div class="fila"><label class="ancho">Video <input id="modeloVideo" value="Veo 3.1 - Lite [Lower Priority]" readonly title="Fijo (regla de Leandro)"></label></div>
     <div class="fila">
       <label><input type="checkbox" id="avisos" checked> Avisos</label>
       <button id="reintentar">Reintentar fallados</button>

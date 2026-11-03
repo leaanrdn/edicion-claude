@@ -162,7 +162,7 @@ async function vigiaAtributo(modo) {
   const [u1] = items();
   if (modo === 'class') { const st = d.createElement('style'); st.textContent = '.maq-off{display:none}'; d.head.appendChild(st); }
   const OCULTO = { hidden: { hidden: '' }, style: { style: 'display:none' }, class: { class: 'maq-off' } }[modo];
-  const a = aviso('status', 'Límite de uso alcanzado. Vuelve a intentarlo más tarde.', { attrs: OCULTO });
+  const a = aviso('status', 'Detectamos actividad inusual en tu cuenta. Verifica que eres tú.', { attrs: OCULTO });
   const mostrar = () => { if (modo === 'hidden') a.el.removeAttribute('hidden'); else if (modo === 'style') a.el.style.display = ''; else a.el.classList.remove('maq-off'); };
   const ocultar = () => { if (modo === 'hidden') a.el.setAttribute('hidden', ''); else if (modo === 'style') a.el.style.display = 'none'; else a.el.classList.add('maq-off'); };
   await panel('empezar');

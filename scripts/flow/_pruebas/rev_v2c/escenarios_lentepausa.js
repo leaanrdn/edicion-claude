@@ -2,7 +2,7 @@
 // Pregunta: ¿algún camino reenvía lo ya enviado, pierde estado, queda trabado, o donde panel · SW · content · puente no
 // coinciden sobre QUIÉN puede seguir (sólo-panel, freno de cuenta, dudoso)? Escenario en FALLA = hallazgo abierto.
 const URL_OTRO = '/project/' + '0'.repeat(8) + '-0000-0000-0000-' + '0'.repeat(12);   // otro proyecto de Flow (36 car. hex/guiones)
-const CUENTA_TXT = 'Límite de uso alcanzado. Vuelve a intentarlo más tarde.';
+const CUENTA_TXT = 'Detectamos actividad inusual en tu cuenta. Verifica que eres tú.';
 const MINI = { tanda: 'H29', piezas: { c6: {} }, items: [{ id: 'c6-IMG-X', pieza: 'c6', carpeta: 'c6', tipo: 'imagen', prompt_imagen: 'Mujer argentina de 45 años en su cocina, frasco sobre la mesada.' }] };
 const E = {
   async 'lentepausa-restart-menos90'() {   // Chrome se reinicia (o se reabre la pestaña) en < 90 s: la pestaña vuelve con OTRO id y el latido es reciente → H3 no se aplica
@@ -13,20 +13,22 @@ const E = {
     store.run = { ...store.run, tabId: 99, vivo: Date.now() };   // el id de pestaña de la corrida ya no existe; el último latido es de hace instantes
     await recargar();
     const n0 = ENVIOS.length;
-    for (const acc of ['seguir', 'empezar']) {   // dentro de los 90 s (el SW todavía ve el latido): ya no debe poder el puente
+    // (27-10 v2p) antes (H3): el puente rechazado siempre tras el corte. Regla 27-10 13:40: una corrida cortada la sigue el puente.
+    // Con el latido FRESCO (la corrida parece viva en otra pestaña) el rechazo «Ya corre en otra pestaña» es correcto: evita dos corridas
+    for (const acc of ['seguir', 'empezar']) {   // dentro de los 90 s (el SW todavía ve el latido)
       const r = await puente(acc);
-      chequeo(r && !r.ok && /Leandro/.test(r.error || ''), 'el PUENTE pudo ' + acc + ' justo tras un corte < 90 s: ' + JSON.stringify(r));
+      chequeo(r && !r.ok, 'el PUENTE pudo ' + acc + ' con la corrida «viva» en otra pestaña (latido < 90 s): ' + JSON.stringify(r));
     }
+    await esperar(1500);
+    chequeo(ENVIOS.length === n0, 'mandó con el latido fresco: +' + (ENVIOS.length - n0) + ' envío(s)');
     store.run = { ...store.run, vivo: Date.now() - 120e3 };   // pasa el tiempo: el latido ya es viejo (panel: «Se cortó»)
     for (const acc of ['seguir', 'empezar']) {
       const r = await puente(acc);
-      chequeo(r && !r.ok && /Leandro/.test(r.error || ''), 'el PUENTE pudo ' + acc + ' tras un corte < 90 s (latido ya viejo): ' + JSON.stringify(r));
+      chequeo(r && r.ok, 'el PUENTE no pudo ' + acc + ' la corrida cortada (latido viejo; regla 13:40: sigue): ' + JSON.stringify(r));
     }
-    await esperar(3000);
-    chequeo(ENVIOS.length === n0, 'el puente reanudó la corrida cortada: +' + (ENVIOS.length - n0) + ' envío(s)');
-    const r = await panel('seguir');   // Leandro, desde el panel, sí (nada trabado)
-    chequeo(r && r.ok, 'el Seguir del panel tras el corte: ' + JSON.stringify(r));
-    await hasta(() => ENVIOS.length > n0, 40e3, 'el panel retoma');
+    await hasta(() => ENVIOS.length > n0, 40e3, 'el puente retoma');
+    await esperar(1500);
+    verdadOk();   // seguir + empezar no duplican nada
     return 'envíos ' + ENVIOS.length + ' · soloPanel ' + JSON.stringify(run().soloPanel);
   },
   async 'lentepausa-seguir-fallido'() {   // freno de cuenta + Leandro toca Seguir en la pestaña EQUIVOCADA (otro proyecto): el Seguir falla pero ¿el freno ya se borró?
@@ -120,11 +122,20 @@ const E = {
     const id = items()[0].id;
     const g0 = prog(id).g_vid || prog(id).g_img || {};
     chequeo(!!g0.clic && !g0.llegada && prog(id).estado !== 'dudoso', 'condición de la prueba: clic anotado, sin llegada, aún sin marcar: ' + JSON.stringify(prog(id)).slice(0, 160));
+    // (27-10 v2m) antes: los 2 alternar del puente se rechazaban. Ahora el 1.º = SALTEAR (el 1.er toque del panel; guarda el envío en
+    // exDudoso) y el 2.º (salteado → pendiente = REENVÍO) se rechaza; `reintentar` mira Flow y, tras la recarga (sin sus tarjetas en
+    // memoria), dice «no sé» → tampoco reenvía. Lo que NO cambia: el envío que salió nunca se reenvía sin certeza
     const r1 = await puente('alternar', { item: id });
     const r2 = await puente('alternar', { item: id });
-    chequeo(!(r1 && r1.ok) && !(r2 && r2.ok), 'el PUENTE alternó un envío que salió y no se vio llegar: ' + JSON.stringify([r1, r2]));
-    chequeo(!!(prog(id).g_vid || prog(id).g_img || {}).clic && !['pendiente', 'saltear'].includes(prog(id).estado || 'pendiente'), 'se borró su estado: ' + JSON.stringify(prog(id)).slice(0, 120));
-    return 'alternar ×2 del puente ' + JSON.stringify([r1 && r1.ok, r2 && r2.ok]) + ' · estado ' + (prog(id).estado || 'pendiente');
+    const r3 = await puente('reintentar', { items: [id] });
+    chequeo(r1 && r1.ok && r1.estado === 'saltear', '1.er alternar del puente (saltear): ' + JSON.stringify(r1));
+    chequeo(!(r2 && r2.ok) && /fue DUDOSO/.test((r2 && r2.error) || ''), 'el 2.º alternar del puente lo volvió a pendiente (REENVÍO): ' + JSON.stringify(r2));
+    chequeo(!(r3 && r3.ok) && /no sé/.test((r3 && r3.error) || ''), 'reintentar del puente tras la recarga: ' + JSON.stringify(r3).slice(0, 300));
+    chequeo(['saltear', 'salteado'].includes(prog(id).estado) && !!((prog(id).exDudoso || {}).g || {}).clic, 'el salteado perdió su envío dudoso: ' + JSON.stringify(prog(id)).slice(0, 160));
+    const n0 = ENVIOS.length;
+    await esperar(3000);
+    chequeo(ENVIOS.length === n0 && envDe(items()[0], true) + envDe(items()[0], false) === 1, 'se reenvió el envío que salió: ' + (ENVIOS.length - n0) + ' nuevo(s)');
+    return 'puente alternar/alternar/reintentar ' + JSON.stringify([r1 && r1.ok, r2 && r2.ok, r3 && r3.ok]) + ' · estado ' + (prog(id).estado || 'pendiente');
   },
   async 'lentepausa-seguir-con-aviso'() {   // control: freno de cuenta, el aviso SIGUE a la vista y Leandro toca Seguir → ni un clic/envío/bajada; vuelve a frenar con el freno puesto
     await cargar({ ugc: 3 });

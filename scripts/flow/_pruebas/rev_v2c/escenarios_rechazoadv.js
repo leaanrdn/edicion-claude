@@ -21,6 +21,99 @@ const E = {
     chequeo(envDe(a, false) === n0, 'el PUENTE reenvió al RECHAZADO A (cargar_cola reemplazar + empezar): envíos ' + n0 + ' → ' + envDe(a, false) + ' · empezar=' + JSON.stringify(r));
     return 'envíos de A ' + envDe(a, false) + ' · empezar=' + JSON.stringify(r) + ' · prog ' + JSON.stringify(prog(a.id)).slice(0, 100) + ' · estado ' + estado();
   },
+  // (0.6.1 F2a, R2 alta) el HECHO con sus videos en Flow sin bajar es el ÚNICO rastro (nada en el disco): cargar_cola con `reemplazar` o
+  // OTRA tanda lo borraba (prog = {}) y el siguiente pedido lo regeneraba (cuota). Ahora se guarda por tanda y se repone si el prompt es el mismo.
+  async 'rechazoadv-enflow-reemplazar'() {
+    const PA = 'Mujer argentina de 45 años en su cocina, frasco sobre la mesada.';
+    const PB = 'Hombre argentino de 50 años en su patio, gotero sobre la mesa.';
+    const colaDe = (tanda, pa) => ({ tanda, piezas: { c6: {} }, items: [
+      { id: 'c6-IMG-A', pieza: 'c6', carpeta: 'c6', tipo: 'imagen', prompt_imagen: pa || PA },
+      { id: 'c6-IMG-B', pieza: 'c6', carpeta: 'c6', tipo: 'imagen', prompt_imagen: PB }] });
+    FAV.add(PA); FAV.add(PB);
+    let r = await puente('cargar_cola', { cola: colaDe('H29') });
+    chequeo(r && r.ok, 'cargar_cola: ' + JSON.stringify(r));
+    // A quedó «listo en Flow» (3 videos sin bajar) en una corrida anterior; B sigue pendiente
+    await S.set({ prog: { 'c6-IMG-A': { estado: 'hecho', fase: 'hecho', k0: 1, g_vid: { seq: 1, clic: '2026-10-28 10:00:00', llegada: '2026-10-28 10:00:30', completo: true, n: 3, pedidas: 3 },
+      en_flow: { n: 3, tarjetas: ['m:aaa', 'm:bbb', 'm:ccc'], favorito: null, t: '2026-10-28 10:05:00' } } } });
+    r = await puente('cargar_cola', { cola: colaDe('H29'), reemplazar: true });
+    chequeo(r && r.ok && (r.conservados || []).join() === 'c6-IMG-A', 'cargar_cola reemplazar no dijo qué conservó: ' + JSON.stringify(r));
+    chequeo(prog('c6-IMG-A').estado === 'hecho' && prog('c6-IMG-A').en_flow && prog('c6-IMG-A').en_flow.n === 3, 'reemplazar PERDIÓ el «listo en Flow» de A: ' + JSON.stringify(prog('c6-IMG-A')).slice(0, 160));
+    chequeo(!prog('c6-IMG-B').estado, 'B (pendiente) debía quedar limpio: ' + JSON.stringify(prog('c6-IMG-B')));
+    await panel('empezar');
+    await hasta(() => estado() === 'terminado', 90e3, 'terminado tras reemplazar');
+    chequeo(envDe({ prompt_imagen: PA }, false) === 0, 'REGENERÓ lo que ya estaba en Flow (A): envíos de A ' + envDe({ prompt_imagen: PA }, false));
+    chequeo(envDe({ prompt_imagen: PB }, false) >= 1, 'B (pendiente) no salió');
+    // OTRA tanda: lo de H29 no se pierde ni se mezcla con H30 (mismos ids); al volver a H29, A vuelve
+    r = await puente('cargar_cola', { cola: colaDe('H30') });
+    chequeo(r && r.ok && !(r.conservados || []).length, 'H30 no tiene nada que conservar: ' + JSON.stringify(r));
+    chequeo(!prog('c6-IMG-A').estado, 'el «listo en Flow» de H29 se coló en H30: ' + JSON.stringify(prog('c6-IMG-A')).slice(0, 120));
+    r = await puente('cargar_cola', { cola: colaDe('H29') });
+    chequeo(r && r.ok && (r.conservados || []).join() === 'c6-IMG-A', 'al volver a H29 no repuso A: ' + JSON.stringify(r));
+    chequeo(prog('c6-IMG-A').estado === 'hecho' && prog('c6-IMG-A').en_flow, 'otra tanda y vuelta PERDIÓ el «listo en Flow» de A: ' + JSON.stringify(prog('c6-IMG-A')).slice(0, 120));
+    // prompt CAMBIADO: el video que hay en Flow ya no es el pedido → A vuelve a pendiente (y se avisa)
+    r = await puente('cargar_cola', { cola: colaDe('H29', PA + ' Con luz de mañana.'), reemplazar: true });
+    chequeo(r && r.ok && (r.cambiaron_de_prompt || []).join() === 'c6-IMG-A' && !(r.conservados || []).length, 'con el prompt cambiado debía avisar y no conservar: ' + JSON.stringify(r));
+    chequeo(!prog('c6-IMG-A').estado, 'A conservado con OTRO prompt: ' + JSON.stringify(prog('c6-IMG-A')).slice(0, 120));
+    return 'conservó A en reemplazar y en otra tanda · prompt cambiado → pendiente · A ×' + envDe({ prompt_imagen: PA }, false) + ' B ×' + envDe({ prompt_imagen: PB }, false);
+  },
+  // (0.6.1 F2a, R2 media) `--pieza c1` sin `reemplazar` saltaba toda traba: lo de c6 (rechazo, dudoso, envío sin terminar) queda fuera de ITEMS
+  // (hayDudoso/gruposActivos no lo ven) y c1 salía en el proyecto de c6. Ahora: misma traba que el `reemplazar` (cola y ajustes --pieza → empezar).
+  async 'rechazoadv-pieza-otra'() {
+    const PA = 'Mujer argentina de 45 años en su cocina, frasco sobre la mesada.';
+    const PB = 'Hombre argentino de 50 años en su patio, gotero sobre la mesa.';
+    const cola = { tanda: 'H29', piezas: { c6: {}, c1: {} }, items: [
+      { id: 'c6-IMG-A', pieza: 'c6', carpeta: 'c6', tipo: 'imagen', prompt_imagen: PA },
+      { id: 'c1-IMG-B', pieza: 'c1', carpeta: 'c1', tipo: 'imagen', prompt_imagen: PB }] };
+    FAV.add(PB);
+    let r = await puente('cargar_cola', { cola, pieza: 'c6' });
+    chequeo(r && r.ok, 'cargar_cola c6: ' + JSON.stringify(r));
+    FLOW.alEnviar = (g, info) => (info.prompt === PA ? { rechazo: true } : null);
+    await panel('empezar');
+    await hasta(() => prog('c6-IMG-A').rechazo && !CF.corriendo(run()), 90e3, 'A (c6) rechazado y la corrida terminada');
+    FLOW.alEnviar = null;
+    // 1) cargar_cola --pieza c1 (sin reemplazar) desde el puente: negado, y el filtro NO cambia
+    r = await puente('cargar_cola', { cola, pieza: 'c1' });
+    chequeo(r && !r.ok && /otra pieza/.test(r.error || '') && /panel/.test(r.error || '') && /c6-IMG-A: rechazado/.test(r.error || ''), 'cargar_cola --pieza c1 con un rechazado de c6 debía negarse: ' + JSON.stringify(r));
+    chequeo((store.cfg || {}).filtroPieza === 'c6', 'el filtro cambió pese al rechazo: ' + JSON.stringify((store.cfg || {}).filtroPieza));
+    chequeo(prog('c6-IMG-A').rechazo, 'el rechazo de c6 se perdió');
+    // 2) por `ajustes --pieza c1` (otro camino al mismo filtro) el Empezar del PUENTE sigue frenado
+    r = await puente('ajustes', { pieza: 'c1' });
+    chequeo(r && r.ok && store.cfg.filtroPieza === 'c1', 'ajustes pieza: ' + JSON.stringify(r));
+    r = await puente('empezar');
+    await esperar(3000);
+    chequeo(r && !r.ok && /otra pieza/.test(r.error || '') && /panel/.test(r.error || ''), 'empezar del puente con un rechazado de c6 debía frenarse: ' + JSON.stringify(r));
+    chequeo(envDe({ prompt_imagen: PB }, false) === 0, 'c1 salió pese al rechazado de c6: envíos ' + envDe({ prompt_imagen: PB }, false));
+    // 3) Leandro, desde el panel (mirando Flow), sí puede pasar a c1
+    r = await panel('empezar');
+    chequeo(r && r.ok, 'el panel debía poder empezar c1: ' + JSON.stringify(r));
+    await hasta(() => envDe({ prompt_imagen: PB }, false) >= 1, 60e3, 'c1 sale desde el panel');
+    await hasta(() => estado() === 'terminado', 60e3, 'terminado c1');
+    chequeo(prog('c6-IMG-A').rechazo, 'el panel borró el rechazo de c6');
+    return 'puente negado (cola y ajustes→empezar) · panel libre · B ×' + envDe({ prompt_imagen: PB }, false);
+  },
+  // aviso pieza/proyecto: c6 ya salió en este proyecto y la pestaña sigue ahí → `cola --pieza c1` lo dice; el Empezar lo anota en el registro
+  async 'rechazoadv-pieza-aviso'() {
+    const PA = 'Mujer argentina de 45 años en su cocina, frasco sobre la mesada.';
+    const PB = 'Hombre argentino de 50 años en su patio, gotero sobre la mesa.';
+    const cola = { tanda: 'H29', piezas: { c6: {}, c1: {} }, items: [
+      { id: 'c6-IMG-A', pieza: 'c6', carpeta: 'c6', tipo: 'imagen', prompt_imagen: PA },
+      { id: 'c1-IMG-B', pieza: 'c1', carpeta: 'c1', tipo: 'imagen', prompt_imagen: PB }] };
+    FAV.add(PA); FAV.add(PB);
+    let r = await puente('cargar_cola', { cola, pieza: 'c6' });
+    chequeo(r && r.ok && !r.aviso, 'la 1.ª carga no debía avisar: ' + JSON.stringify(r));
+    await panel('empezar');
+    await hasta(() => estado() === 'terminado' && prog('c6-IMG-A').estado === 'hecho', 90e3, 'c6 hecho');
+    r = await puente('cargar_cola', { cola, pieza: 'c1' });
+    chequeo(r && r.ok && /MISMO proyecto/.test(r.aviso || '') && /c6/.test(r.aviso || '') && /c1/.test(r.aviso || ''), 'cargar_cola --pieza c1 debía avisar pieza/proyecto: ' + JSON.stringify(r));
+    r = await panel('empezar');
+    chequeo(r && r.ok, 'empezar c1: ' + JSON.stringify(r));
+    await hasta(() => estado() === 'terminado' && prog('c1-IMG-B').estado === 'hecho', 90e3, 'c1 hecho');
+    chequeo((store.log || []).some((l) => /⚠ c1 va a salir en el MISMO proyecto de Flow donde ya salió c6/.test(l)), 'sin el aviso en el registro: ' + (store.log || []).slice(0, 8).join(' | ').slice(0, 300));
+    // con `reemplazar` no hay aviso (corrida y proyecto nuevos)
+    r = await puente('cargar_cola', { cola, pieza: 'c1', reemplazar: true });
+    chequeo(r && r.ok && !r.aviso, 'con reemplazar no debía avisar: ' + JSON.stringify(r));
+    return 'aviso en la carga y en el registro · sin aviso con reemplazar';
+  },
   async 'rechazoadv-pegado'() {   // lo mismo por cargar_broll / cargar_ugc sobre una cola de tanda con un rechazado; el panel, directo, sí puede
     const cola = { tanda: 'H29', piezas: { c6: {} }, items: [
       { id: 'c6-IMG-A', pieza: 'c6', carpeta: 'c6', tipo: 'imagen', prompt_imagen: 'Mujer argentina de 45 años en su cocina, frasco sobre la mesada.' }] };

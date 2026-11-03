@@ -20,7 +20,26 @@ async function frenaYSigue(a, que, completo) {
   a.el.remove();
   const r = await panel('seguir');
   chequeo(r && r.ok, que + ': Seguir del panel: ' + JSON.stringify(r));
-  await hasta(() => ['corriendo', 'terminado'].includes(estado()) && !store.frenoCuenta, 20e3, que + ': corriendo tras Seguir');
+  await hasta(() => ['corriendo', 'terminado', 'espera'].includes(estado()) && !store.frenoCuenta, 20e3, que + ': corriendo tras Seguir');   // espera (v2o): un límite anterior sigue abierto
+}
+
+// (27-10 v2o, regla de Leandro 27-10 ~13:40) un LÍMITE (cuota, «hit your limit», «demasiadas solicitudes»…) ya NO frena:
+// la corrida ESPERA (estado «espera» con run.limite), SIN freno de cuenta y con CERO envíos desde que apareció el aviso (son
+// todos videos UGC: el límite visto al escribir es de los videos). Se quita el aviso y el Seguir del panel prueba ya.
+// Los créditos («no tienes suficientes créditos», «out of credits») siguen siendo FRENO (costo = sólo Leandro).
+Object.assign(V2J, { limite_esperas_s: [2, 4, 8], limite_ritmo: { inicio_s: 2, factor: 2, tope_s: 8, aflojar_tras: 2 } });   // como escenarios_v2j.js (sin tocar limite_cartel_s)
+const LIMITES = new Set(['You’ve hit your limit', 'Límite alcanzado', 'Rate limit exceeded', 'You have reached your limit', 'You’ve hit your limit for today',
+  'Se ha superado el límite de solicitudes', 'Has llegado al límite de uso de tu cuenta', 'Se ha alcanzado el límite de peticiones']);
+async function esperaYSigue(a, que) {
+  const nAv = AVISOS.length;   // AVISOS es acumulado: el aviso de cuenta de un freno ANTERIOR no cuenta
+  await hasta(() => estado() === 'espera' && !!run().limite, 15e3, que + ': espera por límite');
+  await esperar(2500);
+  chequeo(!store.frenoCuenta && estado() !== 'frenado' && !AVISOS.slice(nAv).some((x) => x.id === 'colaflow-cuenta'), que + ': FRENO por un límite: ' + JSON.stringify(store.frenoCuenta || null).slice(0, 160));
+  chequeo(ENVIOS.length === a.nEnvio, que + ': ' + (ENVIOS.length - a.nEnvio) + ' envío(s) durante el límite (tiene que ser 0): ' + CLICS.slice(a.nClic).map((c) => c.que).join(','));
+  a.el.remove();
+  const r = await panel('seguir');
+  chequeo(r && r.ok, que + ': Seguir del panel (pruebo ya): ' + JSON.stringify(r));
+  await hasta(() => ['corriendo', 'terminado', 'espera'].includes(estado()) && !store.frenoCuenta, 20e3, que + ': sigue tras el límite');
 }
 
 // La foto del sujeto subida en el panel (UGC IA) + una Flow falsa que la recibe: el drop agrega una imagen nueva
@@ -61,12 +80,17 @@ async function probarSinRolLista(frases) {
     const cur = a;
     if (!cur) return '';
     FLOW.alEscribir = null;
+    if (LIMITES.has(frases[i])) {   // (27-10 v2o) un límite: espera, 0 envíos
+      await esperaYSigue(cur, 'sin role «' + frases[i] + '» (límite)');
+      if (i + 1 < frases.length) armar();
+      continue;
+    }
     let frenado = false;
     for (let k = 0; k < 22 && !frenado; k++) { await esperar(200); frenado = estado() === 'frenado' && !!store.frenoCuenta; }
     if (frenado) await esperar(1500);   // que la corrida termine de desarmarse (si no, un Seguir muy pegado se pierde: ver «dudas»)
     cur.el.remove();
     if (!frenado) perdidos.push(frases[i]);
-    else { const r = await panel('seguir'); chequeo(r && r.ok, 'Seguir: ' + JSON.stringify(r)); await hasta(() => ['corriendo', 'terminado'].includes(estado()) && !store.frenoCuenta, 20e3, 'corriendo tras Seguir'); }
+    else { const r = await panel('seguir'); chequeo(r && r.ok, 'Seguir: ' + JSON.stringify(r)); await hasta(() => ['corriendo', 'terminado', 'espera'].includes(estado()) && !store.frenoCuenta, 20e3, 'corriendo tras Seguir'); }   // espera: un límite anterior sigue abierto
     if (i + 1 < frases.length) armar();
   }
   FLOW.alEscribir = null;
@@ -76,7 +100,7 @@ async function probarSinRolLista(frases) {
 }
 
 const E = {
-  async 'avisos-sin-rol-cuenta'() {   // H5 (repar.): las frases fuertes de `cuenta` que faltaban en cuenta_pagina, sin role
+  async 'avisos-sin-rol-cuenta'() {   // H5 (repar.): las frases fuertes de `cuenta` que faltaban en cuenta_pagina, sin role (v2o: las 4 de LÍMITE esperan, 0 envíos)
     return probarSinRolLista(['Confirma que eres tú para continuar', 'Confirm it’s you to continue', 'Verify it is you', 'No eres un robot', 'Confirma tu identidad para seguir',
       'Tu cuenta ha sido suspendida', 'Your account has been suspended', 'You’ve hit your limit for today', 'Se ha superado el límite de solicitudes', 'Has llegado al límite de uso de tu cuenta',
       'Se ha alcanzado el límite de peticiones', 'Tu cuenta está restringida']);
@@ -131,7 +155,7 @@ const E = {
     chequeo(estado() === 'pausa', 'no quedó en pausa: ' + estado());
     await panel('seguir');
     await hasta(() => ENVIOS.length === 1, 60e3, 'primer envío tras la pausa');
-    a = aviso('status', 'Límite de uso alcanzado. Vuelve a intentarlo más tarde.');
+    a = aviso('status', 'Detectamos actividad inusual en tu cuenta. Verifica que eres tú.');
     await hasta(() => estado() === 'frenado' && store.frenoCuenta, 15e3, 'freno de cuenta');
     a.el.remove();
     await panel('seguir');
@@ -162,7 +186,8 @@ const E = {
   // Los avisos de los escenarios con freno aparecen al ESCRIBIR el prompt del próximo envío (FLOW.alEscribir): siempre
   // ANTES del clic, con nada en el aire que quede «clic sin llegada» (= dudoso al seguir). Entre un caso y el otro el ítem
   // se vuelve a preparar (el prompt se reescribe) y salta el siguiente aviso; al último, la corrida sigue y termina.
-  async 'avisos-apostrofo'() {   // H8: diálogo/alerta/status CON role y apóstrofo tipográfico → freno de cuenta con el texto EXACTO
+  // (27-10 v2o) el de LÍMITE («You’ve hit your limit») ya no frena: espera con 0 envíos (esperaYSigue); el apóstrofo se pliega igual
+  async 'avisos-apostrofo'() {   // H8: diálogo/alerta/status CON role y apóstrofo tipográfico → freno de cuenta con el texto EXACTO (el límite: espera)
     await cargar({ ugc: 3 });
     const casos = [['dialog', 'Verify it’s you'], ['alert', 'You’ve hit your limit'], ['status', 'Confirm it’s you to continue']];
     let a = null;
@@ -174,17 +199,19 @@ const E = {
       const cur = a;
       if (!cur) return '';
       if (i + 1 < casos.length) armar(i + 1); else FLOW.alEscribir = null;
-      await frenaYSigue(cur, casos[i][0] + ' «' + casos[i][1] + '»', i === 0);
+      if (LIMITES.has(casos[i][1])) await esperaYSigue(cur, casos[i][0] + ' «' + casos[i][1] + '» (límite)');
+      else await frenaYSigue(cur, casos[i][0] + ' «' + casos[i][1] + '»', i === 0);
     }
     await hasta(() => estado() === 'terminado', 150e3, 'terminado');
     chequeo(ENVIOS.length === 3 && BAJADO.length === 9, 'tras seguir: envíos ' + ENVIOS.length + ' bajados ' + BAJADO.length + ' (3 y 9)');
     verdadOk();
-    return 'envíos ' + ENVIOS.length + ' · bajados ' + BAJADO.length + ' · ' + casos.length + ' frenos con apóstrofo tipográfico';
+    return 'envíos ' + ENVIOS.length + ' · bajados ' + BAJADO.length + ' · 2 frenos y 1 límite con apóstrofo tipográfico';
   },
-  async 'avisos-sin-rol-frases'() {   // H5: las 7 frases FUERTES, cada una en un <div class="toast"> SIN role/aria-live → freno de cuenta
+  async 'avisos-sin-rol-frases'() {   // H5: las 7 frases FUERTES, cada una en un <div class="toast"> SIN role/aria-live → freno de cuenta (v2o: las 3 de LÍMITE esperan)
     await cargar({ ugc: 3 });
     const fuertes = ['Límite alcanzado', 'No tienes suficientes créditos', 'Not enough credits', 'Insufficient credits', 'Out of credits', 'Rate limit exceeded', 'You have reached your limit'];
     let a = null;
+    let completo = true;   // el 1.er FRENO pasa por todas las rutas del arnés (antes era el i = 0; ahora el 0 es un límite)
     const armar = (i) => { a = null; FLOW.alEscribir = () => { if (!a) a = aviso('', fuertes[i], { attrs: { class: 'toast' } }); }; };
     armar(0);
     await panel('empezar');
@@ -193,7 +220,8 @@ const E = {
       const cur = a;
       if (!cur) return '';
       if (i + 1 < fuertes.length) armar(i + 1); else FLOW.alEscribir = null;
-      await frenaYSigue(cur, 'sin role «' + fuertes[i] + '»', i === 0);
+      if (LIMITES.has(fuertes[i])) await esperaYSigue(cur, 'sin role «' + fuertes[i] + '» (límite)');
+      else { await frenaYSigue(cur, 'sin role «' + fuertes[i] + '»', completo); completo = false; }
     }
     await hasta(() => estado() === 'terminado', 180e3, 'terminado');
     chequeo(ENVIOS.length === 3 && BAJADO.length === 9, 'tras seguir: envíos ' + ENVIOS.length + ' bajados ' + BAJADO.length + ' (3 y 9)');
@@ -227,7 +255,7 @@ const E = {
   async 'avisos-subida'() {   // H12: el aviso de cuenta aparece JUSTO al leer la foto (antes del drop) → ni un drop; al seguir sube UNA vez
     const { subidas } = await prepararSubida(2);
     let a = null;
-    FLOW.alLeer = (k) => { if (!a && leyendoLaFoto(k)) a = aviso('status', 'Límite de uso alcanzado. Vuelve a intentarlo más tarde.'); };
+    FLOW.alLeer = (k) => { if (!a && leyendoLaFoto(k)) a = aviso('status', 'Detectamos actividad inusual en tu cuenta. Verifica que eres tú.'); };
     await panel('empezar');
     await hasta(() => a, 30e3, 'aviso puesto al leer la foto');
     if (!a) return '';

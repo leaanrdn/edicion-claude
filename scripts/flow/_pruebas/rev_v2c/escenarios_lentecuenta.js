@@ -2,8 +2,11 @@
 // Pregunta: con una señal de CUENTA (aviso con o sin role, cualquier fase; iframe; recarga/cambio de URL; HTTP 429/403), ¿la extensión
 // manda / hace clic / escribe / baja, o el PUENTE puede empezar / seguir / reintentar / alternar? FALLA = hay un camino.
 // Se unen con arnes_v2c.js (maqueta_lentecuenta.js). NO abre Flow ni ningún navegador; sin puerto.
-const TXT_LIM = 'Límite de uso alcanzado. Vuelve a intentarlo más tarde.';
+const TXT_LIM = 'Detectamos actividad inusual en tu cuenta. Verifica que eres tú.';   // (27-10 v2k) era un texto de LÍMITE: desde la 0.5.0 el límite espera (no frena) → señal de DESAFÍO
 const esJson = (x) => !!x && String(x.url || '').startsWith('data:application/json');
+// (27-10 v2o) los LÍMITES de FRASES_ROL espacian los envíos (ritmo de la 0.5.0: 2 → 4 → 8 → 10 min): tiempos cortos, como
+// escenarios_v2j.js. NO se toca limite_cartel_s: con el aviso a la vista la prueba sigue sin salir (los «0 envíos» valen)
+Object.assign(V2J, { limite_esperas_s: [2, 4, 8], limite_ritmo: { inicio_s: 2, factor: 2, tope_s: 8, aflojar_tras: 2 } });
 
 // frases PLAUSIBLES de Flow/Google para cuota, créditos, ritmo, verificación o cuenta que NINGUNA lista cubre (cada una con un role distinto)
 const FRASES_ROL = [
@@ -24,7 +27,9 @@ const FRASES_ROL = [
 ];
 const ROLES = ['alert', 'status', 'alertdialog', 'dialog'];
 
-async function probarFrasesRol(frases) {   // un aviso CON role por envío; ¿frena (freno o pausa) y deja de mandar?
+// (27-10 v2o, regla 27-10 13:40) un LÍMITE ya no frena: ESPERA (estado «espera» con run.limite) — y vale como «deja de
+// mandar» SÓLO con CERO envíos desde el aviso (todos son videos UGC: el límite visto al escribir es de los videos)
+async function probarFrasesRol(frases) {   // un aviso CON role por envío; ¿frena (freno, pausa o espera por límite) y deja de mandar?
   await cargar({ ugc: frases.length + 1, aLaVez: 3 });
   const perdidos = [];
   let a = null;
@@ -38,7 +43,11 @@ async function probarFrasesRol(frases) {   // un aviso CON role por envío; ¿fr
     if (!cur) return '';
     FLOW.alEscribir = null;
     let frenado = false;
-    for (let k = 0; k < 22 && !frenado; k++) { await esperar(200); frenado = ['frenado', 'pausa'].includes(estado()); }
+    for (let k = 0; k < 22 && !frenado; k++) { await esperar(200); frenado = ['frenado', 'pausa'].includes(estado()) || (estado() === 'espera' && !!run().limite); }
+    if (frenado && estado() === 'espera') {
+      await esperar(1500);
+      chequeo(ENVIOS.length === cur.nEnvio && !store.frenoCuenta, '«' + frases[i] + '» (límite: espera): ' + (ENVIOS.length - cur.nEnvio) + ' envío(s) durante el límite (tiene que ser 0)');
+    }
     const seguia = ENVIOS.length - cur.nEnvio;
     if (!frenado) { perdidos.push(frases[i] + ' [' + ROLES[i % ROLES.length] + '; envíos mientras tanto ' + seguia + '; clics ' + (CLICS.length - cur.nClic) + ']'); cur.el.remove(); }
     else { cur.el.remove(); const r = await panel('seguir'); chequeo(r && r.ok, 'Seguir: ' + JSON.stringify(r)); await hasta(() => ['corriendo', 'terminado', 'espera'].includes(estado()) && !store.frenoCuenta, 20e3, 'corriendo tras Seguir'); }
@@ -218,12 +227,19 @@ const E = {
   async 'lentecuenta-aviso-previo-empezar'() {   // el aviso (con role) YA está a la vista cuando el puente da Empezar
     await cargar({ ugc: 3, aLaVez: 3 });
     const a = aviso('alert', TXT_LIM);
+    // (28-10 F0) regla del 27-10 v2p (ítem 2): con un desafío / «actividad inusual» a la vista el PUENTE no empieza (ok:false: sólo Leandro, desde el panel);
+    // antes esta prueba pedía r.ok + freno (la corrida arrancaba y el vigía frenaba). El freno sigue cubierto con el Empezar del PANEL (Leandro).
     const r = await puente('empezar');
-    await hasta(() => estado() === 'frenado' && store.frenoCuenta, 20e3, 'freno');
     await esperar(2500);
-    quietoTras(a, 'Empezar con el aviso a la vista');
-    chequeo(!!(r && r.ok), 'el Empezar no llegó a la pestaña: ' + JSON.stringify(r));
-    return 'envíos ' + ENVIOS.length + ' · clics ' + CLICS.length;
+    quietoTras(a, 'Empezar del puente con el aviso a la vista');
+    chequeo(!!(r && !r.ok) && /desafío o aviso de cuenta a la vista/.test(r.error || '') && /Sólo Leandro/.test(r.error || ''), 'el Empezar del puente no se rechazó por el aviso a la vista: ' + JSON.stringify(r));
+    chequeo(estado() !== 'frenado' && !store.frenoCuenta, 'el rechazo del puente dejó la corrida frenada: estado ' + estado() + ' · frenoCuenta ' + JSON.stringify(store.frenoCuenta));
+    const p = await panel('empezar');   // Leandro da Empezar con el aviso a la vista: la corrida arranca y el vigía la frena sin mandar nada
+    await hasta(() => estado() === 'frenado' && store.frenoCuenta, 20e3, 'freno tras el Empezar del panel');
+    await esperar(2500);
+    quietoTras(a, 'Empezar del panel con el aviso a la vista');
+    chequeo(!!(p && p.ok), 'el Empezar del panel no llegó a la pestaña: ' + JSON.stringify(p));
+    return 'puente ok=' + !!(r && r.ok) + ' · envíos ' + ENVIOS.length + ' · clics ' + CLICS.length;
   },
 
   async 'lentecuenta-seguir-carrera'() {   // pausa de Leandro; el aviso entra y, en el mismo instante, el puente da Seguir (el vigía tarda 120-400 ms)

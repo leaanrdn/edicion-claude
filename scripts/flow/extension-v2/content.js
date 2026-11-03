@@ -30,11 +30,13 @@
   let TAB = null;
   let COLA = null;
   let corriendo = false;
+  let cerrando = false;       // (0.6.1 G1) la corrida terminó o frenó y se está desmontando (corriendo sigue true hasta el finally)
   let parar = null;
   let pausa = null;           // PAUSA SUAVE {motivo, auto, soloPanel}: no manda nada nuevo; lo que ya vuela termina y se baja
   let levantadas = 0;         // cuántas pausas se levantaron (26-10 v2c: el bucle lo cuenta; mirar «pausa» entre dos vueltas perdía un Seguir rápido)
   let alarma = null;          // FRENO DE CUENTA {motivo, texto}: ni un clic ni una descarga más; sigue SÓLO Leandro (panel)
   let enEnvio = false;        // preparando un envío (antes del clic): una pausa lo deja para después, sin mandar nada
+  let enEnvioTipo = null;     // (27-10 v2o) de qué tipo es el envío que se prepara (vale sólo con enEnvio): a quién se le anota un límite sin clic
   let listo = false;          // iniciar() terminó de revisar la corrida anterior: antes no se acepta Empezar/Seguir (26-10 v2d, H3)
   let ventana = [];           // los últimos envíos [{seq, id, rechazo}]: 3 rechazos en 5 → pausa (sigue sólo Leandro)
   let fallos = { clave: '', n: 0, que: '' };   // fallas de PÁGINA seguidas por el MISMO motivo: 2 → pausa sola
@@ -50,15 +52,43 @@
   const MEM = new Map();      // `${id}:${tipo}` → {anclas: [Element], snap: WeakSet} (sólo esta carga de la página)
   const rechazadas = [];      // raíces de las tarjetas de error de un clip RECHAZADO: siguen siendo «nuestras» aunque se reenvíe (H6)
   const ELECCION = new Map(); // id → n pedido desde el panel / el puente
+  const ELECCION_DE = new Map(); // (27-10 v2j) id → 'Leandro, por chat': la elección de Leandro que Claude pasa por el puente (--de-leandro)
   const PEDIDOS = [];         // reintentar / alternar pedidos mientras corre (se aplican en serie)
+  let DRENAJE = Promise.resolve();   // (0.6.1 fusión G) los pedidos que el cierre de la corrida aplica sin await (G4)
+  let CIERRE = Promise.resolve();    // (0.6.1 fusión G) el cierre ENTERO de la última corrida (finally + DRENAJE): la próxima lo espera
   const insignias = [];
 
   class Corte extends Error {}       // corta el paso entero (blando() no lo traga)
   class Stop extends Corte {}        // frena la lista: los ítems quedan en su fase y Seguir retoma
   class Aplazar extends Corte {}     // pausa ANTES del clic: el ítem queda como estaba (no salió nada) y vuelve al seguir
   class Dudoso extends Corte {}      // el clic pudo haber salido sin confirmar: el ítem queda «dudoso», nunca se reenvía solo
+  class PorLimite extends Corte {}   // (27-10 v2j) el clic salió con un LÍMITE de Flow y no apareció NADA: el ítem vuelve a la cola
   class Repreparar extends Error {}  // justo antes del clic la petición no es la del ítem: se prepara de nuevo (1 vez)
   class Salteo extends Error {}      // el ítem no se puede correr: «inválido» y la lista sigue
+
+  // (0.6.0 v2l) HUÉRFANO: recargada la extensión, este content script VIEJO pierde su contexto (chrome.runtime.id se va;
+  // storage y mensajes tiran «Extension context invalidated»). Corta bucle, latido, vigía y timers EN SILENCIO: cero
+  // «Uncaught (in promise)». El nuevo (F5 de trasRecarga, o el próximo F5) arranca solo.
+  let huerfano = false;
+  const esHuerfano = () => { try { return !(chrome.runtime && chrome.runtime.id); } catch (e) { return true; } };
+  const deContexto = (e) => /context invalidated/i.test(String((e && e.message) || e || ''));
+  function morir() {
+    if (huerfano) return;
+    huerfano = true;
+    parar = parar || 'la extensión se recargó (este content script quedó huérfano)';
+    pausa = null;
+    clearInterval(revisaHuerfano);
+    try { clearInterval(latido); clearTimeout(vigiaProg); vigia.disconnect(); } catch (e) { /* todavía no existían */ }
+    try { if (mano) mano.rej(new Stop(parar)); } catch (e) { /* nada */ }
+  }
+  const callar = (ev) => {
+    const e = ev && (ev.reason !== undefined ? ev.reason : ev.error || ev.message);
+    if (huerfano || deContexto(e) || esHuerfano()) { try { ev.preventDefault(); } catch (x) { /* nada */ } morir(); }
+  };
+  const silencio = (e) => { if (huerfano || deContexto(e) || esHuerfano()) { morir(); return; } console.error('Cola Flow', e); };
+  window.addEventListener('unhandledrejection', callar);
+  window.addEventListener('error', callar);
+  const revisaHuerfano = setInterval(() => { if (esHuerfano()) morir(); }, 2000);
 
   // ------------------------------------------------------------------ utilidades
   const raw = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -118,10 +148,19 @@
     const run = (await leer('run')) || {};
     await S.set({ run: { ...run, ...patch } });
   });
-  const log = (m) => enSerie(async () => {
+  let ultimoLogMs = 0;   // (27-10 v2i) la última línea del registro: el recordatorio «sigue generando» sale sólo si hubo silencio
+  const anotar = async (m) => {
     const l = (await leer('log')) || [];
     l.push(hora().slice(11) + ' ' + m);
+    ultimoLogMs = Date.now();
     await S.set({ log: l.slice(-200) });
+  };
+  const log = (m) => enSerie(() => anotar(m));
+  // (27-10 v2i) «↳ qué quedó en Flow» tras un freno o una pausa: se lee el storage EN SERIE (ve todo setProg anterior);
+  // con la lista sin cargar en memoria (recién recargada) mira todo `prog`. accion: 'pausa' | 'frenada'
+  const logEnFlow = (accion) => enSerie(async () => {
+    const P = (await leer('prog')) || {};
+    await anotar('↳ ' + CF.enFlowTexto(CF.enFlow(P, ITEMS.length ? ITEMS.map((i) => i.id) : null), accion));
   });
   async function prog(id) { return ((await leer('prog')) || {})[id] || {}; }
   const setProg = (id, patch) => enSerie(async () => {
@@ -151,9 +190,8 @@
     if (alarma) throw new Stop(alarma.motivo);
     if (parar) throw new Stop(parar);
     if (urlInicio && location.href.split(/[?#]/)[0] !== urlInicio) {
-      // 26-10 v2d (H3): un cambio de página no lo levanta el puente: queda SÓLO PANEL (Empezar/Seguir del puente se rechazan)
-      await setRun({ soloPanel: 'Cambió la página de Flow: mirá y seguí desde el panel' });
-      throw new Stop('Cambió la página de Flow: frené');
+      // 26-10 v2d (H3) → 27-10 v2j (Leandro): tras un cambio de página Claude PUEDE seguir por el puente (lo mira antes con `estado`)
+      throw new Stop('Cambió la página de Flow: frené (Seguir: Claude por el puente o vos en el panel, en el proyecto de la lista)');
     }
     if (pausa && enEnvio) throw new Aplazar('pausa');
     return 0;
@@ -190,8 +228,15 @@
   // página. Lo nuestro (la caja del prompt, los prompts de la lista, las insignias) nunca cuenta.
   const AV = () => V.avisos_flow || {};
   const listaAv = (k, def) => (AV()[k] || def || []).map(norm).filter(Boolean);
-  const SEN_CUENTA = () => listaAv('cuenta', X.senales_desafio);
-  const SEN_CUENTA_PAGINA = () => listaAv('cuenta_pagina', X.senales_desafio);
+  // (27-10 v2j, Leandro: «flow no 'corta con la cuenta'; es un impedimento más») LÍMITE (límite de uso, cuota, demasiadas
+  // solicitudes, «inténtalo más tarde») = IMPEDIMENTO TEMPORAL, no freno: avisos_flow.limite / limite_pagina se RESTAN de
+  // cuenta / cuenta_pagina (la 0.4.x las lee enteras y frena). Sin esas claves = como antes (frena). CUENTA queda en:
+  // desafío (reCAPTCHA, actividad inusual, verificá que sos vos), cuenta suspendida/restringida, créditos insuficientes, sesión.
+  const SEN_LIMITE = () => listaAv('limite');
+  const SEN_LIMITE_PAGINA = () => listaAv('limite_pagina');
+  const menos = (a, b) => { const s = new Set(b); return a.filter((x) => !s.has(x)); };
+  const SEN_CUENTA = () => menos(listaAv('cuenta', X.senales_desafio), SEN_LIMITE());
+  const SEN_CUENTA_PAGINA = () => menos(listaAv('cuenta_pagina', X.senales_desafio), SEN_LIMITE_PAGINA().concat(SEN_LIMITE()));
   const SEN_FALLO = () => listaAv('fallo', X.senales_error);
   const conocida = (t, lista) => lista.find((s) => t.includes(s)) || null;
   // (lente cuenta) raíces de cuenta/cuota/sesión en un aviso NUEVO que no es un contador ni un límite del prompt
@@ -233,7 +278,7 @@
   // una frase FUERTE de cuenta en el texto de la página (sin la caja del prompt, las insignias ni los prompts de la
   // lista), SÓLO si se ve: un aria-live «visually-hidden» que guarda un aviso viejo no frena para siempre. → {s, crudo}
   // con el texto TAL CUAL del elemento más chico que dice la frase entera (lo que se guarda en frenoCuenta)
-  function enPaginaVisible(lista) {
+  function enPaginaVisible(lista, saltar) {   // saltar(el, s) (27-10 v2j): esa aparición no cuenta (el límite DENTRO de una tarjeta)
     if (!lista.length) return null;
     const eds = editores();
     const partes = [];
@@ -259,27 +304,54 @@
         let hi = nodos.length - 1;
         while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (nodos[mid].ini <= i) lo = mid; else hi = mid - 1; }
         const el0 = nodos[lo] && nodos[lo].el;
-        if (!el0 || !seVe(el0)) continue;
+        if (!el0 || !seVe(el0) || (saltar && saltar(el0, s))) continue;
         let el = el0;
         for (let k = 0; k < 6 && !norm(txt(el)).includes(s) && el.parentElement && el.parentElement !== document.body; k++) el = el.parentElement;
         // el texto EXACTO: si la frase está en un pedazo EN LÍNEA (<b>, <span>…), se toma el párrafo/caja que lo contiene
         for (let k = 0; k < 4 && el.parentElement && el.parentElement !== document.body && /^(inline|contents)/.test(getComputedStyle(el).display || '') && txt(el.parentElement).length <= 400; k++) el = el.parentElement;
-        return { s, crudo: txt(el).slice(0, 300) };
+        return { s, crudo: txt(el).slice(0, 300), el };   // (27-10 v2i) el: para decir en el registro DÓNDE estaba el texto
       }
     }
     return null;
   }
-  function señalCuenta(extra) {   // → {motivo, texto} o null · extra: tarjetas nuestras ({t: normalizado, crudo} o texto)
+  // → {motivo, texto, el, s, limite?, tarjeta?} o null · extra: tarjetas nuestras ({t: normalizado, crudo} o texto).
+  // UNA pasada: primero CUENTA (freno), después LÍMITE (27-10 v2j: espera, no freno); un texto con las dos es CUENTA
+  function señalAviso(extra) {
     if (hayDesafio()) return { motivo: 'desafío de Google (reCAPTCHA) a la vista', texto: 'reCAPTCHA' };
     const sc = SEN_CUENTA();
-    for (const a of textosAviso(true)) { const s = conocida(a.t, sc); if (s) return { motivo: 'Flow avisa «' + s + '»', texto: a.crudo }; }
+    const sl = SEN_LIMITE();
+    let lim = null;
+    // (27-10 v2j) el LÍMITE escrito EN una tarjeta (13:46: sus tarjetas de error quedan para siempre) es de ESE envío: lo ve
+    // observar() (reencola). Como aviso de página no cuenta: si no, las tarjetas viejas abrirían un límite eterno
+    let raices = null;
+    const enTarjeta = (el) => (raices || (raices = tiles().map((t) => t.root).concat(nuestrasRaices()))).some((R) => R.contains(el) || el.contains(R));
+    for (const a of textosAviso(true)) {
+      const s = conocida(a.t, sc);
+      if (s) return { motivo: 'Flow avisa «' + s + '»', texto: a.crudo, el: a.el, s };
+      const s2 = !lim && conocida(a.t, sl);
+      if (s2 && !enTarjeta(a.el)) lim = { motivo: 'Flow avisa «' + s2 + '»', texto: a.crudo, el: a.el, s: s2, limite: true };
+    }
     for (const x of extra || []) {
       const o = typeof x === 'string' ? { t: norm(x), crudo: x } : x;
       const s = conocida(o.t, sc);
-      if (s) return { motivo: 'una tarjeta dice «' + s + '»', texto: String(o.crudo || o.t).slice(0, 300) };
+      if (s) return { motivo: 'una tarjeta dice «' + s + '»', texto: String(o.crudo || o.t).slice(0, 300), s };
+      const s2 = !lim && conocida(o.t, sl);
+      if (s2) lim = { motivo: 'una tarjeta dice «' + s2 + '»', texto: String(o.crudo || o.t).slice(0, 300), el: null, s: s2, limite: true, tarjeta: true };
     }
-    const v = enPaginaVisible(SEN_CUENTA_PAGINA());
-    return v ? { motivo: 'Flow dice «' + v.s + '»', texto: v.crudo } : null;
+    const lp = SEN_LIMITE_PAGINA();
+    const v = enPaginaVisible(SEN_CUENTA_PAGINA().concat(lim ? [] : lp), (el, s) => lp.includes(s) && enTarjeta(el));
+    if (v && !lp.includes(v.s)) return { motivo: 'Flow dice «' + v.s + '»', texto: v.crudo, el: v.el, s: v.s };
+    if (lim) return lim;
+    return v ? { motivo: 'Flow dice «' + v.s + '»', texto: v.crudo, el: v.el, s: v.s, limite: true } : null;
+  }
+  const señalCuenta = (extra) => { const s = señalAviso(extra); return s && !s.limite ? s : null; };
+  // freno de CUENTA → lo devuelve (el que llama frena) · LÍMITE → lo anota (notarLimite), sin frenar
+  function mirarSeñales(extra) {
+    const s = señalAviso(extra);
+    if (s && !s.limite) return s;
+    if (s) notarLimite(s);
+    else limiteFuera();
+    return null;
   }
   function dispararCuenta(sc, id) {   // FRENO DE CUENTA: se anota todo ANTES de cualquier otra cosa
     if (alarma) return alarma;
@@ -288,8 +360,41 @@
     S.set({ frenoCuenta: { motivo: sc.motivo, texto: sc.texto, t: alarma.t, item: id || null } });
     setRun({ estado: 'frenado', msg: alarma.motivo, mano: false });
     log('⛔ ' + alarma.motivo + ' · texto de Flow: «' + sc.texto + '»');
+    rastroCuenta(sc, alarma.t);
     bg({ type: 'avisar', clave: 'cuenta', titulo: 'Cola Flow FRENÓ: ' + sc.motivo, texto: '«' + String(sc.texto).slice(0, 200) + '» — mirá Flow; sólo vos seguís (panel)' });
     return alarma;
+  }
+  // (27-10 v2i, caso 13:14) el RASTRO de un freno de cuenta: el último clic de envío (de qué, a qué hora), si aparecieron sus
+  // tarjetas y DÓNDE estaba el texto de Flow (en una tarjeta nuestra o fuera). Al registro y a frenoCuenta.rastro. Sólo mira.
+  let ultimoClic = null;   // {id, tipo, g, m, t, ms}: lo anota enviar() justo antes de apretar «Iniciar generación»
+  function rastroCuenta(sc, t, lim) {   // lim (27-10 v2j): es un LÍMITE (espera, no freno): el final de la línea lo dice
+    try {
+      const u = ultimoClic;
+      let donde = '';
+      if (sc.el) {
+        const mia = nuestrasRaices().find((R) => R.contains(sc.el) || sc.el.contains(R));
+        donde = mia ? ' (el texto está en una tarjeta nuestra' + (u && u.m.anclas.includes(mia) ? ', la de ' + u.id : '') + ')' : ' (el texto está fuera de nuestras tarjetas)';
+      }
+      let txt;
+      if (!u) txt = 'no hubo un clic de envío desde que se cargó la pestaña' + donde;
+      else {
+        const s = Math.max(0, Math.round((Date.now() - u.ms) / 1000));
+        const n = u.g.pedidas || u.g.n;
+        let tarjetas;
+        if (u.g.llegada) {
+          tarjetas = 'aparecieron ' + (u.g.nAnclas || n) + ' de ' + n + ' tarjetas' + (u.g.t_llegada ? ' (' + u.g.t_llegada.slice(11) + ')' : '')
+            + (u.g.completo ? ' y terminaron' : lim ? ': ese ítem sigue normal (lo miro y lo bajo)' : ': quedan en Flow; si el límite las corta, lo dicen sus tarjetas al seguir');
+        } else {
+          const ajenas = anclasAjenas(u.id, u.tipo);
+          const nuevas = tiles().filter((x) => !esFinal(x) && !u.m.snap.has(x.root) && !ajenas.some((A) => ligado(A, x.root))).length;
+          tarjetas = (nuevas ? 'se ven ' + nuevas + ' tarjeta(s) nueva(s) sin confirmar' : 'no apareció ninguna tarjeta')
+            + (lim ? ': lo miro hasta ' + (V.limite_nada_s || 60) + ' s desde el clic; si no salió nada, lo reenvío (una vez)' : ': ⚠ no sé si salió, mirá Flow');
+        }
+        txt = 'el último clic: ' + u.id + ' (' + u.tipo + ' ×' + n + ') a las ' + u.t.slice(11) + ', ' + s + ' s antes del aviso → ' + tarjetas + donde;
+      }
+      log('↳ ' + txt);
+      enSerie(async () => { const fc = await leer('frenoCuenta'); if (fc && fc.t === t) await S.set({ frenoCuenta: { ...fc, rastro: txt } }); });
+    } catch (e) { /* el rastro nunca rompe el freno */ }
   }
   // FALLO fuera de nuestras tarjetas: cuántos textos de la lista hay (contra la foto del arranque: lo viejo no salta)
   let baseErr = {};
@@ -334,21 +439,26 @@
     vigiaT = Date.now();
     if (!corriendo || alarma) return;
     try {
-      const sc = señalCuenta();
+      const sc = mirarSeñales();   // (27-10 v2j) un LÍMITE se anota (espera), no frena
       if (sc) { dispararCuenta(sc); return; }
       const mias = nuestrasRaices();
+      const sl = SEN_LIMITE();
       const reP = rx(V.progreso_regex || '^\\s*\\d{1,3}\\s?%\\s*$');
       for (const a of textosAviso()) {
         // (una región aria-live que ENVUELVE nuestras tarjetas es la grilla, no un aviso)
         if (avisosVistos.has(a.t) || mias.some((R) => R.contains(a.el) || a.el.contains(R)) || reP.test(a.crudo)) continue;
         avisosVistos.add(a.t);
         if (avisosVistos.size < 60) log('· aviso de Flow: «' + a.crudo.slice(0, 200) + '»');   // TEXTUAL: así se aprenden
+        if (conocida(a.t, sl)) continue;   // (27-10 v2j) el LÍMITE ya lo anotó mirarSeñales: no es un «error nuevo» («inténtalo de nuevo» suena a error)
         // 26-10 v2c: un error DESCONOCIDO igual frena (pausa suave): suena a error (error_debil) o es una ventana MODAL
+        // (0.6.1 F3, R3) las palabras de cuenta se miran ANTES que lo de «ventana»: un modal que dice «verificación», «restringido»,
+        // «human»… (un desafío con una frase que ninguna lista sabe) es SÓLO PANEL; antes caía en 'ventana de Flow' y el puente seguía
         const s = conocida(a.t, SEN_FALLO()) || conocida(a.t, listaAv('error_debil'))
-          || (a.el.closest('[role=alertdialog],[aria-modal=true]') ? 'ventana de Flow' : null)
-          || (sospechaCuenta(a.t) ? 'aviso que suena a cuenta' : null);   // (lente cuenta) palabras de cuenta que ninguna lista sabe: pausa SÓLO PANEL
+          || (sospechaCuenta(a.t) ? 'aviso que suena a cuenta' : null)   // (lente cuenta) palabras de cuenta que ninguna lista sabe: pausa SÓLO PANEL
+          || (a.el.closest('[role=alertdialog],[aria-modal=true]') ? 'ventana de Flow' : null);
         // (si en el mismo vistazo hay uno de la lista y uno desconocido, queda el DESCONOCIDO: es el que sólo levanta el panel, H4)
-        if (s && (!errorVisto || (SEN_FALLO().includes(errorVisto.s) && !SEN_FALLO().includes(s)))) errorVisto = { s, texto: a.crudo.slice(0, 200) };
+        // (0.6.1 F3) y entre dos desconocidos gana el que suena a cuenta (un modal «Mantenimiento» no tapa a su «verificación» en otro nodo)
+        if (s && (!errorVisto || (SEN_FALLO().includes(errorVisto.s) && !SEN_FALLO().includes(s)) || (s === 'aviso que suena a cuenta' && errorVisto.s !== s))) errorVisto = { s, texto: a.crudo.slice(0, 200) };
       }
     } catch (e) { /* el vigía nunca rompe nada */ }
   }
@@ -368,25 +478,28 @@
   // propias: tarjetas que ya son de un envío nuestro aunque todavía no estén ancladas (las que están llegando)
   function frenos(propias, extra) {
     if (alarma) throw new Stop(alarma.motivo);
-    const sc = señalCuenta(extra);
+    const sc = mirarSeñales(extra);   // (27-10 v2j) un LÍMITE se anota (espera), no frena
     if (sc) throw new Stop(dispararCuenta(sc).motivo);
     if (parar) throw new Stop(parar);
     const en = errorNuevo(propias);
     if (en) {
       log('⚠ ERROR NUEVO de Flow (fuera de una tarjeta nuestra): «' + en.texto + '»');
-      // 26-10 v2d (H4): un error de la lista sigue siendo pausa suave (el puente puede Seguir); uno DESCONOCIDO (suena a error o es una ventana modal) → sólo panel
-      pausarSuave('Flow dice «' + en.texto + '» fuera de una tarjeta nuestra: no mando nada nuevo (mirá Flow y tocá Seguir)', 'error', !SEN_FALLO().includes(en.s));
+      // 26-10 v2d (H4) → 27-10 v2j (Leandro: Claude sigue «también tras un error nuevo»): un error, conocido o DESCONOCIDO, es
+      // pausa suave que el puente puede Seguir. Sólo el aviso que SUENA A CUENTA (raíces sin lista: puede ser un desafío) queda sólo panel
+      pausarSuave('Flow dice «' + en.texto + '» fuera de una tarjeta nuestra: no mando nada nuevo (mirá Flow y tocá Seguir)', 'error', en.s === 'aviso que suena a cuenta');
       if (enEnvio) throw new Aplazar('error nuevo');
     }
   }
   // PAUSA SUAVE automática (con aviso). soloPanel: el «Seguir» del puente se rechaza; sólo Leandro, desde el panel.
-  // Sin soloPanel (undefined): 'error' (aviso desconocido o tarjeta rara, H4) = sólo panel; las demás pausas, no.
+  // (27-10 v2j) Sin soloPanel (undefined) = el puente PUEDE seguir (antes: 'error' = sólo panel, H4). Sólo panel queda para
+  // rechazos de políticas y el aviso que suena a cuenta (y, fuera de acá, la Pausa del panel y la depuración cancelada)
   function pausarSuave(motivo, clave, soloPanel) {
-    if (soloPanel === undefined) soloPanel = clave === 'error';
+    if (soloPanel === undefined) soloPanel = false;
     if (pausa && pausa.motivo === motivo && (!soloPanel || pausa.soloPanel)) return;
     pausa = { auto: true, motivo, soloPanel: !!(soloPanel || (pausa && pausa.soloPanel)) };
     setRun({ estado: 'pausa', msg: motivo, ...(soloPanel ? { soloPanel: motivo } : {}) });
     log('PAUSA: ' + motivo);
+    logEnFlow('pausa');   // (27-10 v2i) qué sigue generándose en Flow (en pausa se mira y se baja)
     if (soloPanel) bg({ type: 'avisar', clave: clave || 'pausa', titulo: 'Cola Flow se pausó (seguís vos)', texto: motivo });
     else avisar(clave || 'pausa', 'Cola Flow se pausó', motivo);
   }
@@ -572,20 +685,32 @@
     await cerrarAjustes();
     return v === null ? null : v === 'true';
   }
+  // (0.6.0 v2l) el modelo de VIDEO (CF.MODELO_VIDEO, fijo) que no se puede SELECCIONAR o CONFIRMAR → PAUSA sin enviar, con
+  // el motivo en el registro. Nunca otro modelo (ni Fast, ni Quality, ni «Lite» a secas): se espera a que Leandro mire.
+  async function pausaModelo(que) {
+    const motivo = 'No puedo poner el modelo de video ' + CF.MODELO_VIDEO + ' (' + que + '): no mando nada con otro modelo (regla de Leandro). Mirá Flow y tocá Seguir';
+    escape();
+    await log('⏸ MODELO: ' + motivo);
+    pausarSuave(motivo, 'modelo');
+    throw new Aplazar('modelo');
+  }
   async function modelo(nombre) {
+    const fijo = nombre === CF.MODELO_VIDEO;
     const n = norm(nombre);
     const lp = n.includes('lower priority');
     const ok = (t) => { t = norm(t); return t.includes(n) && (lp || !t.includes('lower priority')); };
     let b = qsa(SEL.sel.modelo.css).find(vis);
     if (!b) { await abrirAjustes(); b = qsa(SEL.sel.modelo.css).find(vis); }
-    if (!b) throw new Error('No encuentro el selector de modelo');
+    if (!b) { if (fijo) await pausaModelo('no encuentro el selector de modelo'); throw new Error('No encuentro el selector de modelo'); }
     if (ok(txt(b))) return;
     pulsar(b);
-    await esperar(() => qsa(SEL.sel.modelo.opcion).some(vis), T.timeout_selector_s || 15, 'el menú de modelos');
+    const menu = await blando(esperar(() => qsa(SEL.sel.modelo.opcion).some(vis), T.timeout_selector_s || 15, 'el menú de modelos'), false);
+    if (!menu) { if (fijo) await pausaModelo('no se abrió el menú de modelos'); throw new Error('No aparece el menú de modelos'); }
     const ops = qsa(SEL.sel.modelo.opcion).filter((e) => vis(e) && ok(txt(e))).sort((a, c) => txt(a).length - txt(c).length);
-    if (!ops.length) { escape(); throw new Error('No hay modelo «' + nombre + '»'); }
+    if (!ops.length) { escape(); if (fijo) await pausaModelo('Flow no lo ofrece en el menú'); throw new Error('No hay modelo «' + nombre + '»'); }
     pulsar(ops[0]);
     const listo = await blando(esperar(() => { const x = qsa(SEL.sel.modelo.css).find(vis); return x && ok(txt(x)); }, 5, 'el modelo'), false);
+    if (!listo && fijo) await pausaModelo('lo elegí y el compositor no lo muestra');
     if (!listo) await log('⚠ no pude confirmar el modelo «' + nombre + '» (el costo igual se lee antes de enviar)');
     await pausaAccion();
   }
@@ -646,18 +771,26 @@
     const reP = rx(V.progreso_regex || '^\\s*\\d{1,3}\\s?%\\s*$');
     const enc = (X.senales_en_curso || []).map(norm);
     // 26-10 v2c: + las frases FUERTES de rechazo (una tarjeta que dice sólo «infringe nuestras políticas» es rechazo)
+    // (27-10 v2j, 13:46 real) + las frases FUERTES de LÍMITE: «Error · Has alcanzado tu límite de uso… · No se te ha cobrado» en la
+    // tarjeta = tarjeta TERMINADA CON ERROR (nunca candidata de atribución ni de elección); observar() la reencola, no la rechaza
     const err = (X.senales_error || []).concat(AV().fallo_tarjeta || []).map(norm).filter(Boolean);
+    const errLim = (AV().limite_pagina || []).map(norm).filter(Boolean);
+    const avisoCss = AV().donde_css || '[role=alert],[role=alertdialog],[role=dialog],[role=status],[aria-live=assertive],[aria-live=polite]';
     const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (let n = w.nextNode(); n; n = w.nextNode()) {
       const s = n.nodeValue;
       if (!s || s.length > 160) continue;
       const t = norm(s);
       if (!t) continue;
-      const clase = reP.test(s) || enc.includes(t) ? 'curso' : err.some((e) => t.includes(e)) ? 'error' : null;
+      const lim = !reP.test(s) && !enc.includes(t) && !err.some((e) => t.includes(e)) && errLim.some((e) => t.includes(e));
+      const clase = reP.test(s) || enc.includes(t) ? 'curso' : err.some((e) => t.includes(e)) || lim ? 'error' : null;
       const el = clase && n.parentElement;
       if (!el || vistos.has(el) || fuera(el) || enComposer(el)) continue;
+      // (27-10 v2k) el TOAST de límite de la página (13:14) NO es una tarjeta: si no, era «4 tarjetas de 3» (ambiguo) y, siendo
+      // «tarjeta», señalAviso lo salteaba (nunca abría el límite). Sólo cuenta dentro de una celda con botones (13:46: ↻/reuse/basura)
+      if (lim && el.closest(avisoCss)) continue;
       vistos.add(el);
-      marc.push({ el, clase });
+      marc.push({ el, clase, lim });
     }
     const todas = prim.concat(marc);
     const cuenta = new Map();
@@ -680,6 +813,7 @@
     }
     for (const c of marc) {
       let root = raiz(c.el);
+      if (c.lim && !root.querySelector('button,[role=button]')) continue;   // (v2k) texto de límite suelto (toast), no una celda
       // marcador DENTRO de una tarjeta con medio (p. ej. video que todavía procesa): es la misma tarjeta, en curso
       const p = root.parentElement;
       const hermana = p && cuenta.get(p) === 2 && p.querySelectorAll(MENU()).length <= 1 ? out.find((o) => o.root.parentElement === p && o.clase !== 'curso') : null;
@@ -1009,11 +1143,37 @@
     return MEM.get(k);
   };
   const campoDe = (tipo) => (tipo === 'imagen' ? 'g_img' : 'g_vid');
+  // (0.6.1 F1a) el envío que volvió a la cola por «no salió nada» a los 60 s (PorLimite): su g y su foto de la grilla, para volver a
+  // mirar ANTES de reenviarlo (unas tarjetas tardías serían suyas: dudoso, nunca un 2.º envío). ítem:tipo → {g, snap, prompt}
+  // (0.6.1 G1, revisión H1) la RAM sola NO alcanzaba: un F5 en plena espera la vaciaba y Frenar + `cola --estado` + Empezar (corrida
+  // nueva) la descartaba → el reenvío salía igual con las tardías a la vista (el mismo prompt generado DOS veces). Ahora el envío
+  // perdido queda también en el STORAGE (prog[id].perdido_img|perdido_vid = {g, prompt, t}: sobrevive al F5, a Frenar y a volver a
+  // cargar la cola con su estado). La RAM (misma página) mira por IDENTIDAD de nodo, como antes y sin mirar la corrida; sin RAM se
+  // mira por CLAVES y por CUENTA (tardiasSinFoto). Se borra recién cuando el reenvío SALE (antes del clic) o al volverse dudoso.
+  const PERDIDOS = new Map();
+  const perdidoK = (tipo) => (tipo === 'video' ? 'perdido_vid' : 'perdido_img');
   const promptDe = (it, tipo) => (tipo === 'imagen' ? it.prompt_imagen : it.prompt_video) || '';
   function anclasAjenas(id, tipo) {
     const out = [];
     for (const [k, m] of MEM) if (k !== id + ':' + tipo) for (const a of m.anclas) if (a.isConnected) out.push(a);
     return out;
+  }
+  // (0.6.1 G1) sin la foto de la grilla del envío perdido (tras un F5): ¿hay tarjetas que no estaban al enviarlo y que no son de
+  // otro envío? fin = terminadas de su tipo con clave nueva (fuera de su foto de claves y de las claves de todo envío conocido) ·
+  // curso = en curso sin dueño, menos las que esperan otros envíos en vuelo sin tarjetas · ciega = no veo NINGUNA de las tarjetas
+  // que había al enviarlo (Flow cambió la grilla: no se puede comparar). Cualquiera > 0 o ciega → dudoso (nunca un 2.º envío).
+  function tardiasSinFoto(item, tipo, g, ts) {
+    const propias = new Set(Object.values(PROG).flatMap((p) => ['g_img', 'g_vid'].flatMap((c) => (((p || {})[c] || {}).keys || [])))
+      .concat(((PROG || {})._subida || {}).keys || []));   // + la subida del producto (su tarjeta no es de ningún envío)
+    const anclada = (t) => [...MEM.values()].some((m) => m.anclas.some((A) => A.isConnected && ligado(A, t.root)));
+    const libre = (t) => !anclada(t) && !rechazadas.some((R) => ligado(R, t.root));
+    const antes = Array.isArray(g.snapKeys) ? g.snapKeys : [];
+    const fin = ts.filter((t) => t.clase === tipoK(tipo) && claveFirme(t.key) && !antes.includes(t.key) && !propias.has(t.key) && libre(t)).length;
+    let ajenas = 0;   // marcadores «NN %» que esperan otros envíos ya salidos (sin sus tarjetas ancladas todavía)
+    for (const a of gruposActivos()) if (a.item.id !== item.id && a.g.clic && !a.g.completo && !a.m.anclas.some((A) => A.isConnected)) ajenas += Math.max(0, (a.g.pedidas || a.g.n || 0) - (a.g.keys || []).length);
+    const curso = Math.max(0, ts.filter((t) => t.clase === 'curso' && libre(t)).length - ajenas);
+    const ciega = !!antes.length && !ts.some((t) => antes.includes(t.key));
+    return { n: fin + curso, fin, curso, ciega };
   }
   function ambiguo(ids, msg) {
     grillaInestable = true;
@@ -1063,7 +1223,7 @@
     await abrirAjustes();
     for (const l of esp.etiquetas) { const r = radio(l); if (!r || r.getAttribute('aria-checked') !== 'true') dif.push('«' + l + '»'); }
     const mb = qsa(SEL.sel.modelo.css).find(vis);
-    if (esp.modelo && mb && !modeloOk(esp.modelo, txt(mb))) dif.push('el modelo');
+    if (esp.modelo && (mb ? !modeloOk(esp.modelo, txt(mb)) : esp.modelo === CF.MODELO_VIDEO)) dif.push('el modelo');   // (0.6.0 v2l) video: sin botón = sin confirmar
     await cerrarAjustes();
     return dif.concat(difRapida(esp));
   }
@@ -1097,6 +1257,7 @@
     await dormir(azar(CFG.pausaEnvio) * 1000);
     await gate();
     frenos();
+    if (frenoLimite() || ritmoTraba(tipo)) throw new Aplazar('limite');   // (27-10 v2j) apareció un límite mientras se preparaba (0.6.1 G1: de CUALQUIER tipo)
     let b = await esperar(botonEnviar, T.timeout_selector_s || 15, '«Iniciar generación» habilitado');
     const puntos = await leerCosto(b);
     if (puntos !== 0) throw new Stop(dispararCuenta({ motivo: 'esta generación cuesta ' + puntos + ' puntos', texto: puntos + ' puntos' }, item.id).motivo);
@@ -1104,13 +1265,51 @@
     const dif = esp ? await verificar(esp) : [];
     if (dif.length) throw new Repreparar(dif.join(', '));
     b = await esperar(botonEnviar, 5, '«Iniciar generación» habilitado');
+    const pdK = perdidoK(tipo);
+    const pd = ((await prog(item.id)) || {})[pdK] || null;   // (0.6.1 G1) el envío perdido guardado (se lee ACÁ: abajo, sin esperas)
     // desde acá hasta el clic, SIN esperas: el último vistazo, la foto de la grilla y la marca «el clic sale»
     await gate();
     frenos();
+    if (frenoLimite()) throw new Aplazar('limite');   // (0.6.1 G1) un límite de cualquier tipo
     const d2 = esp ? difRapida(esp) : [];
     if (d2.length) throw new Repreparar(d2.join(', '));
     const ts = tiles();
     const m = memDe(item.id, tipo);
+    // (0.6.1 F1a) este ítem volvió a la cola por «no salió nada» (PorLimite): ANTES de reenviarlo se mira de nuevo la grilla con la
+    // foto del envío perdido. Si apareció algo (tarjetas tardías: Flow lento) pudieron ser SUYAS → vuelve a ser un dudoso (si sus
+    // tarjetas están en curso, observar() las toma como «llegaron tarde»); un 2.º envío del mismo prompt generaría dos veces
+    // (0.6.1 G1) también tras un F5 o Frenar + `cola --estado` (corrida nueva): el envío perdido sale del storage (prog[id].perdido_*)
+    const kPerdido = item.id + ':' + tipoK(tipo);
+    const prompt = promptDe(item, tipo);
+    const guardado = pd && pd.g && pd.prompt === prompt ? pd : null;   // otro prompt (lo cambiaron) = otro envío: no cuenta
+    const ram = PERDIDOS.get(kPerdido);
+    const perdido = ram && ram.prompt === prompt ? ram : null;
+    if (ram && !perdido) PERDIDOS.delete(kPerdido);
+    let tarde = null;
+    if (perdido) {   // misma página: por IDENTIDAD de nodo (la foto de la grilla del envío perdido)
+      const ajenas = anclasAjenas(item.id, tipo);
+      const n = ts.filter((t) => !perdido.snap.has(t.root) && !(t.key && perdido.g.snapKeys.includes(t.key))
+        && !ajenas.some((A) => ligado(A, t.root)) && !rechazadas.some((R) => ligado(R, t.root))).length;
+      if (n) tarde = 'aparecieron ' + n + ' tarjeta(s) nueva(s) en Flow: pudieron ser del envío anterior (Flow lento)';
+    } else if (guardado) {   // sin la foto (F5, Chrome reiniciado): por CLAVES y por CUENTA
+      const r = tardiasSinFoto(item, tipo, guardado.g, ts);
+      if (r.n) tarde = 'hay ' + r.n + ' tarjeta(s) que no estaban al enviarlo (' + r.fin + ' terminada(s), ' + r.curso + ' en curso) y no son de otro envío: pudieron ser suyas (Flow lento; la pestaña se recargó desde entonces, así que miro por claves)';
+      else if (r.ciega) tarde = 'no veo ninguna de las ' + guardado.g.snapKeys.length + ' tarjetas que había al enviarlo (la grilla cambió desde entonces): no puedo saber si salió';
+    }
+    if (tarde) {
+      const g0 = (perdido || guardado).g;
+      const motivo = 'tras volver a la cola por «no salió nada»' + (guardado && guardado.t ? ' (' + String(guardado.t).slice(11, 16) + ')' : '') + ' ' + tarde;
+      PERDIDOS.delete(kPerdido);
+      if (perdido) { m.snap = perdido.snap; m.snapOk = true; } else { m.snap = new WeakSet(); m.snapOk = false; }   // sin foto: observar() las busca como «tras recargar»
+      m.anclas = [];
+      m.st = null;
+      m.cand = '';
+      m.demas = 0;
+      await limpiar();
+      await setProg(item.id, { limite: null, [pdK]: null });
+      await dudoso(item, campoDe(tipo), g0, motivo, true);
+      throw new Dudoso(item.id + ': ' + motivo);
+    }
     m.anclas = [];
     m.snap = new WeakSet(ts.map((t) => t.root));
     m.snapOk = true;
@@ -1123,15 +1322,20 @@
       tipo, n: N, seq: ++SEQ, t0: Date.now(), p0: msPausa, llegada: false, completo: false, atrib: null, clic: null,
       snapKeys: ts.map((t) => t.key).filter(claveFirme), keys: [], ordenKeys: [], orden: null,
       viejaKey: (ts.find((t) => esFinal(t) && claveFirme(t.key)) || {}).key || null,
+      pedidas: N,   // (27-10 v2i) las que se pidieron (g.n puede bajar si llegan menos): «✓ TERMINÓ BIEN · 3 de 3»
     };
     const campo = campoDe(tipo);
     const antes = await prog(item.id);
-    await setProg(item.id, { fase, [campo]: g, ['t_' + fase]: hora(), ['puntos_' + tipo]: puntos });
+    const clicAntes = ultimoClic;
+    await setProg(item.id, { fase, [campo]: g, ['t_' + fase]: hora(), ['puntos_' + tipo]: puntos, limite: null });
+    let prueba = null;   // (27-10 v2j) con un límite en curso, este envío es el de PRUEBA
     try {
       await clicReal(b, '«Iniciar generación»', {
-        antes: async () => { g.clic = hora(); g.clicMs = Date.now(); await setProg(item.id, { [campo]: g }); },
+        // (0.6.1 G1) el envío perdido se olvida recién cuando el reenvío SALE (si el último vistazo lo aplaza, desmarcar lo repone)
+        antes: async () => { g.clic = hora(); g.clicMs = Date.now(); PERDIDOS.delete(kPerdido); await setProg(item.id, { [campo]: g, ...(pd ? { [pdK]: null } : {}) }); },
         ultimo: () => {
           if (pausa) throw new Aplazar('pausa');
+          if (frenoLimite()) throw new Aplazar('limite');   // (0.6.1 G1) un límite de cualquier tipo
           const d3 = esp ? difRapida(esp) : [];
           if (d3.length) throw new Repreparar(d3.join(', '));
           // 26-10 v2d (H17): el costo se relee en el ÚLTIMO vistazo (la lectura de arriba es de antes de verificar()); sin lectura no frena
@@ -1140,13 +1344,23 @@
             const n = Math.max(...cobra);
             throw new Stop(dispararCuenta({ motivo: 'esta generación cuesta ' + n + ' puntos', texto: n + ' puntos' }, item.id).motivo);
           }
+          ultimoClic = { id: item.id, tipo, g, m, t: g.clic, ms: g.clicMs };   // (27-10 v2i) pasó el último vistazo: el clic sale ahora
+          ritmoDe(tipo).ultimo = Date.now();
+          // (0.6.1 G1, revisión RB M1) UNA prueba para TODOS los límites abiertos (de cualquier tipo): hasta que TERMINE no sale nada más
+          const abiertos = limites();
+          if (abiertos.length) {
+            prueba = { id: item.id, seq: g.seq, tipo: tipoK(tipo), ms: Date.now(), llego: 0, aviso: false };
+            for (const L of abiertos) L.prueba = prueba;
+            log('· ' + item.id + ': envío de PRUEBA con ' + abiertos.map((L) => 'el límite de ' + tipoTxt(L.tipo) + ' (intento ' + L.k + ')').join(' y ') + ': no mando ' + NADA_TXT + ' hasta que termine');
+          }
         },
-        desmarcar: async () => { g.clic = null; g.clicMs = null; await setProg(item.id, { [campo]: g }); },
+        desmarcar: async () => { g.clic = null; g.clicMs = null; ultimoClic = clicAntes; soltarPrueba(prueba); if (perdido) PERDIDOS.set(kPerdido, perdido); await setProg(item.id, { [campo]: g, ...(pd ? { [pdK]: pd } : {}) }); },
       });
     } catch (e) {
       if (!g.clic) { await setProg(item.id, { fase: antes.fase || null, [campo]: antes[campo] || null }); throw e; }
       // (hallazgo 1) el clic pudo haber salido: NUNCA se deshace ni se reenvía solo
       enEnvio = false;
+      soltarPrueba(prueba);
       await dudoso(item, campo, g, 'el clic de envío pudo haber salido (' + String((e && e.message) || e) + ')', !(e instanceof Stop));
       throw e instanceof Stop ? e : new Dudoso(item.id + ': el clic de envío pudo haber salido');
     }
@@ -1154,11 +1368,24 @@
     try {
       await llegada(item, g, m);
     } catch (e) {
+      if (e instanceof PorLimite) {   // (27-10 v2j) no salió nada: vuelve a la cola
+        // (0.6.1 F1a) para mirar de nuevo antes del reenvío · (G1) también en el storage: sobrevive al F5 y a una corrida nueva
+        PERDIDOS.set(kPerdido, { g, snap: m.snap, prompt });
+        await reencolarLimite(item, campo, g, e.message, [], { [pdK]: { g, prompt, t: hora() } });
+        throw e;
+      }
+      soltarPrueba(prueba);
       if (!g.llegada && !e.ambiguo) await dudoso(item, campo, g, String((e && e.message) || e), e instanceof Dudoso);
       throw e;
     }
     await setProg(item.id, { [campo]: g });
     await sumarVentana(item, g);
+    // (27-10 v2j) llegaron sus tarjetas: si son de ERROR de límite las reencola observar(); si no, el límite (si había) terminó o sigue
+    // (0.6.1 G1, revisión RB M1) la PRUEBA ya no se da por buena al LLEGAR (los marcadores): se juzga al TERMINAR, en observar()
+    // (finPruebaLimite); hasta entonces no sale nada (el 13:46 real, las tarjetas terminaron en ERROR de límite)
+    const deLimite = m.anclas.some((A) => conocida(norm(txt(A)), SEN_LIMITE_PAGINA()));
+    if (prueba) prueba.llego = Date.now();
+    if (!deLimite && !LIM[tipoK(tipo)]) ritmoOk(tipo);
     return g;
   }
   // las tarjetas que aparecen tras apretar y no estaban en la foto ni son de otro envío = las de ESTE envío
@@ -1178,7 +1405,11 @@
     const nuevosFin = ts.filter((t) => esFinal(t) && !m.snap.has(t.root) && !(t.key && st.keys.has(t.key))).length;
     const redibujadas = Math.max(0, seFueron - nuevosFin);
     const vc = V.vueltas_confirmar || 3;
-    const r = { nuevos, redibujadas };
+    // (0.6.1 F1a) tarjetas YA TERMINADAS que aparecieron desde la foto y no son de otro envío ni la redibujada de una en curso:
+    // pueden ser de ÉSTE (salió y terminó entre dos vueltas: pestaña en segundo plano). `nuevos` no las cuenta; llegada() las usa
+    // para no dar por «no salió nada» (= reenviar) un envío que dejó tarjetas en la grilla (el mismo criterio de vistazoDe)
+    const finSueltos = Math.max(0, ts.filter((t) => esFinal(t) && !m.snap.has(t.root) && !(t.key && st.keys.has(t.key)) && !ajenas.some((A) => ligado(A, t.root))).length - seFueron);
+    const r = { nuevos, redibujadas, finSueltos };
     // (lente nombres) otro envío llegó PARCIAL (le falta un marcador que puede aparecer ahora): si las nuevas de ÉSTE fueron creciendo
     // hasta las que pidió (2 → 3), la de más puede ser de aquél → no se toma por identidad (prompt o ambiguo: nunca adivina)
     if (nuevos.length && st.primero == null) st.primero = nuevos.length;
@@ -1198,6 +1429,7 @@
   function asignarLlegada(g, m, ts, lista, como) {
     m.anclas = lista.map((t) => t.root);
     g.llegada = true;
+    g.t_llegada = hora();   // (27-10 v2i) cuándo aparecieron sus tarjetas (el rastro de un freno lo cuenta)
     g.atrib = como;
     g.nAnclas = lista.length;
     const vieja = ts.find((t) => t.key && t.key === g.viejaKey);
@@ -1221,8 +1453,31 @@
       }
       if (Date.now() - t0 > (X.espera_arranque_s || 45) * 1000) {
         // timeout de GENERACIÓN («no arrancó»): algo pudo salir y llegar tarde → dudoso + pausa, nunca se reenvía solo
-        if (!r.nuevos.length) throw new Dudoso('la generación de ' + item.id + ' no arrancó en ' + (X.espera_arranque_s || 45) + ' s (algo pudo salir y llegar tarde)');
-        if (Date.now() - t0 > (X.espera_arranque_s || 45) * 2000) throw ambiguo([item.id], 'Las tarjetas de ' + item.id + ' no se quedan quietas');
+        // (27-10 v2j) con un LÍMITE de Flow: se mira hasta V.limite_nada_s (60 s) desde el clic y, sin NINGUNA tarjeta nueva (el
+        // mismo 👁 «no salió nada»), vuelve a la cola: se reenvía ese ítem (no hay duplicado posible: no apareció nada)
+        // (v2k) el límite de SU tipo; o, si el de OTRO tipo está a la vista ahora, también es de éste (Flow no generó nada)
+        // (0.6.1 F1a) «no salió nada» = ninguna tarjeta nueva, NI en curso NI ya terminada (r.finSueltos): una terminada que
+        // apareció entre dos vueltas es algo que salió → dudoso (como la 0.4.0), nunca reenvío
+        const sinNada = !r.nuevos.length && !r.finSueltos;
+        let Lt = sinNada && LIM[tipoK(g.tipo)];
+        if (sinNada && !Lt && limites().length) {
+          const sv = señalAviso();
+          // (0.6.1 F1a) el cartel que ya era del límite del OTRO tipo y estaba a la vista ANTES del clic de éste no prueba nada
+          // de éste (un video lento con el cartel viejo de las imágenes no es «límite»); uno que Flow volvió a mostrar tras el clic, sí
+          const Lo = LIM[otroK(tipoK(g.tipo))];
+          const delOtro = !!(sv && sv.el && Lo && Lo.el === sv.el && Lo.visible < (g.clicMs || t0));
+          if (sv && sv.limite && !delOtro) { notarLimite(sv, g.tipo); Lt = LIM[tipoK(g.tipo)]; }
+        }
+        if (!r.nuevos.length && Lt) {
+          const nada = (V.limite_nada_s || 60) * 1000;
+          const dt = Date.now() - (g.clicMs || t0);
+          if (dt >= nada) {
+            await log('👁 ' + item.id + ': no salió nada (ninguna tarjeta nueva en ' + Math.round(dt / 1000) + ' s desde el clic de las ' + String(g.clic || '').slice(11, 19) + ')');
+            throw new PorLimite('Flow dijo «' + Lt.s + '» y no salió nada');
+          }
+        } else if (!r.nuevos.length) throw new Dudoso(r.finSueltos ? 'tras enviar ' + item.id + ' hay ' + r.finSueltos + ' tarjeta(s) ya terminada(s) que no confirmé como suyas (algo pudo salir y llegar tarde)'
+          : 'la generación de ' + item.id + ' no arrancó en ' + (X.espera_arranque_s || 45) + ' s (algo pudo salir y llegar tarde)');
+        if (r.nuevos.length && Date.now() - t0 > (X.espera_arranque_s || 45) * 2000) throw ambiguo([item.id], 'Las tarjetas de ' + item.id + ' no se quedan quietas');
       }
       await raw(V.llegada_estable_ms || 700);
     }
@@ -1359,6 +1614,15 @@
       // RECHAZO: Flow dijo que no (políticas, «no se pudo generar»…) y ya no queda nada en curso
       if (!a.g.completo && errs.length && !curso.length && fin.length + errs.length >= Math.min(a.g.n, a.g.nAnclas || a.g.n)) {
         const texto = textoSuelto(errs[0].root) || txt(errs[0].root).slice(0, 200) || 'error';
+        // (27-10 v2j, 13:46 real) «Error · Has alcanzado tu límite de uso… · No se te ha cobrado»: NO es un rechazo de políticas
+        // (no cuenta para 3 de 5), ni un freno: vuelve a la cola y se reenvía tras la espera; sus tarjetas de error quedan
+        if (!fin.length && errs.some((x) => conocida(norm(textoSuelto(x.root) || txt(x.root)), SEN_LIMITE_PAGINA().concat(SEN_LIMITE())))) {
+          const tl = (errs.map((x) => textoSuelto(x.root) || txt(x.root)).find((t) => conocida(norm(t), SEN_LIMITE_PAGINA().concat(SEN_LIMITE()))) || texto).slice(0, 240);
+          a.g.completo = true;
+          a.g.fallo = 'límite';
+          await reencolarLimite(a.item, a.campo, a.g, 'sus ' + errs.length + ' tarjetas dicen «' + tl + '»', (a.m.anclas || []).concat(errs.map((x) => x.root)));
+          continue;
+        }
         if (!fin.length) { await rechazar(a, texto); continue; }
         a.g.n = fin.length;   // salieron algunas: se usan esas; la que falló queda anotada
         a.g.parcial = texto;
@@ -1378,6 +1642,14 @@
           r0.avisado = true;
           const sc = señalCuenta([tx]);
           if (sc) throw new Stop(dispararCuenta(sc, a.item.id).motivo);
+          // (0.6.1 F1a) sólo si NADA más de este envío se genera ni terminó (curso/fin): SEN_LIMITE trae subcadenas genéricas («cuota»,
+          // «slow down»…) y una hermana en curso o terminada prueba que el envío salió → reenviarlo generaría dos veces; cae al texto raro
+          if (!curso.length && !fin.length && conocida(norm(tx), SEN_LIMITE())) {   // (27-10 v2j) su tarjeta dice «límite»: vuelve a la cola (no es «texto raro»)
+            a.g.completo = true;
+            a.g.fallo = 'límite';
+            await reencolarLimite(a.item, a.campo, a.g, 'su tarjeta dice «' + tx.slice(0, 200) + '»', a.m.anclas.slice());
+            break;
+          }
           await setProg(a.item.id, { error: 'su tarjeta dice «' + tx.slice(0, 150) + '»' });
           await log('⚠ ' + a.item.id + ': su tarjeta muestra un texto que no conozco: «' + tx.slice(0, 200) + '»');
           pausarSuave(CF.etiqueta(a.item) + ': su tarjeta dice «' + tx.slice(0, 120) + '» (no lo conozco): no mando nada nuevo; mirá Flow y tocá Seguir', 'error');
@@ -1398,6 +1670,10 @@
         await setProg(a.item.id, { [a.campo]: a.g, [tc]: hora(), fase: a.g.tipo === 'imagen' ? 'img_lista' : 'vid_lista' });
         await resolverVentana(a.item, a.g, false);
         await log((a.g.tipo === 'imagen' ? 'Imágenes listas · ' : 'Videos listos · ') + a.item.id + ' (' + a.g.atrib + ')');
+        // (0.6.1 G1, revisión RB M1) era el envío de PRUEBA de los límites abiertos: terminó → se juzga (una tarjeta suya en error de
+        // límite, con otras bien, cuenta como aviso)
+        const pr = pruebaDe(a.item.id, a.g.seq);
+        if (pr) await finPruebaLimite(a.item, a.g.tipo, pr, !!(a.g.parcial && conocida(norm(a.g.parcial), SEN_LIMITE_PAGINA().concat(SEN_LIMITE()))));
       } else if (!a.g.completo) {
         await setProg(a.item.id, { [a.campo]: a.g });
       }
@@ -1419,8 +1695,10 @@
     await setProg(a.item.id, { [a.campo]: a.g, estado: 'en curso', error: null });
     await sumarVentana(a.item, a.g);
     await log('· ' + a.item.id + ': ' + como + ': sigue');
+    await logGenerando(a.item, a.g, como);
   }
   async function rechazar(a, texto) {   // Flow rechazó el envío entero: el clip queda en error y NO se reenvía solo
+    soltarPrueba(pruebaDe(a.item.id, a.g.seq));   // (0.6.1 G1, RB M1) si era la prueba de un límite, no dice nada: el próximo envío prueba
     a.g.completo = true;
     a.g.fallo = texto;
     a.g.t_listo = hora();
@@ -1431,6 +1709,7 @@
     for (const R of eran) if (R.isConnected && !rechazadas.includes(R)) rechazadas.push(R);
     await setProg(a.item.id, { [a.campo]: a.g, estado: 'error', rechazo: true, error: 'Flow lo rechazó: «' + texto + '»', fase: a.g.tipo === 'imagen' ? 'img_rechazada' : 'vid_rechazado' });
     await log('✗ RECHAZO de Flow · ' + a.item.id + ': «' + texto + '» (no lo reenvío)');
+    await log(CF.finTexto(a.item.id, await prog(a.item.id)));   // (27-10 v2i) «⚠ TERMINÓ CON FALLAS · <id>: 0 de 3 …»
     await resolverVentana(a.item, a.g, true);
     const [k, n] = rechazosCfg();
     const malos = resueltos().filter((x) => x.rechazo).length;
@@ -1478,14 +1757,18 @@
         continue;
       }
       ELECCION.delete(a.item.id);
+      const quien = como === 'panel' ? ELECCION_DE.get(a.item.id) : null;   // (27-10 v2j) «Leandro, por chat» (puente elegir --de-leandro)
+      ELECCION_DE.delete(a.item.id);
       if (como === 'panel' && !esFavorito(elegida)) {   // deja el ❤ en Flow: así la lista de recursos la distingue
         const b = elegida.tile.querySelector(SEL.sel.favorito.no);
         if (b) { pulsar(b); await raw(1200); }
       }
-      const ref = { key: elegida.key, srcH: elegida.srcH || '', titulo: tituloTarjeta(elegida.tile), como };
+      // (0.6.1 F3, R1) `--de-leandro` lo DECLARA Claude y nadie lo verifica: la procedencia queda en prog.elegida.como (y de ahí en la
+      // foto, el manifiesto y el resumen), distinta de 'panel' (el número que tocó Leandro en el panel)
+      const ref = { key: elegida.key, srcH: elegida.srcH || '', titulo: tituloTarjeta(elegida.tile), como: quien ? 'chat (lo declaró Claude: --de-leandro)' : como };
       a.p.elegida = ref;
       await setProg(a.item.id, { elegida: ref, fase: 'elegida', estado: 'en curso', t_elegida: hora() });
-      await log('Elegida (' + como + ') · ' + a.item.id);
+      await log('Elegida (' + (quien || como) + ') · ' + a.item.id + (quien ? ' · ' + n + ' · declarada por Claude (--de-leandro), sin verificar' : ''));
     }
     pintarInsignias(marcas);
     const quedan = esperan.filter((a) => !a.p.elegida);
@@ -1609,7 +1892,7 @@
     elegida: p.t_elegida || null, envio_video: p.t_vid_enviada || null, videos_listos: p.t_vid_listos || null,
     bajadas: p.t_bajadas || [], bajado: p.t_bajado || null, fin: p.t_fin || null,
   });
-  const modelosDe = (it) => ({ imagen: it.modelo_imagen || CFG.modeloImagen || X.modelo_imagen, video: CFG.modeloVideo || X.modelo_video });
+  const modelosDe = (it) => ({ imagen: it.modelo_imagen || CFG.modeloImagen || X.modelo_imagen, video: CF.MODELO_VIDEO });   // (0.6.0 v2l) video FIJO
   async function manifiestoItem(item, d) {   // cola de tanda: el mismo contrato de la v1 (registrar_bajadas.py)
     if (alarma) return;   // (lente cuenta) ídem manifiestosCorrida
     const p = await prog(item.id);
@@ -1617,6 +1900,10 @@
       id: item.id, tipo: item.tipo, pieza: item.pieza, carpeta: item.carpeta, tanda: COLA.tanda, destino: item.destino,
       variantes: (d.variantes || []).filter(Boolean).map((a) => 'Downloads/' + a),
       favorito_leandro: d.favorito_leandro || null,
+      // (0.6.1 v2q) sin bajar: N videos quedaron en Flow (los baja Leandro) + las huellas de sus tarjetas, para reconocerlos
+      en_flow: d.en_flow || p.en_flow || null,
+      // (0.6.1 G2) con qué prompts salió: `cola --estado` repone un «listo en Flow» sólo si la cola pide lo mismo
+      prompt_imagen: item.prompt_imagen || null, prompt_video: item.prompt_video || null,
       imagen_elegida: p.elegida ? { titulo: p.elegida.titulo || null, como: p.elegida.como } : null,
       horas: { ...horasDe(p), fin: hora() },
       puntos: { imagen: p.puntos_imagen ?? null, video: p.puntos_video ?? null },
@@ -1651,12 +1938,12 @@
           prompt_imagen: it.prompt_imagen || null, prompt_video: it.prompt_video || null, duracion: it.dur || null,
           modo: it.modo || (it.tipo === 'video_broll' ? 'Fotogramas' : null), producto: it.producto || null, imagen: it.imagen || null,
           imagen_elegida: p.elegida ? { titulo: p.elegida.titulo || null, como: p.elegida.como } : null,
-          variantes: vs, favorito_leandro: p.favorito || null, horas: horasDe(p),
+          variantes: vs, favorito_leandro: p.favorito || null, en_flow: p.en_flow || null /* (0.6.1 v2q) */, horas: horasDe(p),
           puntos: { imagen: p.puntos_imagen ?? null, video: p.puntos_video ?? null },
           atribucion: { imagen: (p.g_img || {}).atrib || null, video: (p.g_vid || {}).atrib || null },
         };
       });
-      const data = { corrida: COLA.corrida, carpeta: base, extension: VERSION, modelos: { imagen: CFG.modeloImagen || X.modelo_imagen, video: CFG.modeloVideo || X.modelo_video }, a_la_vez: CFG.aLaVez, escrito: hora(), resumen, archivos, items };
+      const data = { corrida: COLA.corrida, carpeta: base, extension: VERSION, modelos: { imagen: CFG.modeloImagen || X.modelo_imagen, video: CF.MODELO_VIDEO }, a_la_vez: CFG.aLaVez, escrito: hora(), resumen, archivos, items };
       const r = await bg({ type: 'json', path: `${base}/_cola-flow-${CF.selloCompacto(COLA.corrida)}.json`, data });
       if (!r.ok) await log('⚠ el manifiesto de ' + base + ' no bajó: ' + r.error);
     }
@@ -1675,6 +1962,7 @@
       try { return await enviar(item, tipo, fase, esp); }
       catch (e) {
         if (!(e instanceof Repreparar)) throw e;
+        if (i >= 1 && tipo === 'video' && /el modelo/.test(e.message)) await pausaModelo('el compositor no lo confirma justo antes de enviar');   // (0.6.0 v2l)
         if (i >= 1) throw new Error('La petición cambió dos veces antes de enviar (' + e.message + '): no envié');
         await log('· ' + item.id + ': antes de enviar cambió ' + e.message + ': lo preparo de nuevo');
       }
@@ -1683,6 +1971,7 @@
   async function enviarImagen(item) {
     if (!item.prompt_imagen) throw new Salteo('sin prompt de imagen');
     enEnvio = true;
+    enEnvioTipo = 'imagen';
     await setProg(item.id, { estado: 'en curso', error: null, t_inicio: (await prog(item.id)).t_inicio || hora() });
     const nombre = item.modelo_imagen || CFG.modeloImagen || X.modelo_imagen;
     const ajustes = [X.relacion || '9:16', 'x' + N];
@@ -1694,6 +1983,14 @@
       return esperado(['Imagen', ...ajustes], nombre, item.prompt_imagen, false);
     }, 'imagen', 'img_enviada');
     await log('Imagen enviada · ' + item.id + ' (' + g.atrib + ')');
+    await logGenerando(item, g);
+  }
+  // (27-10 v2i) «▶ GENERANDO · <id> · imagen ×3 · desde HH:MM»: sus tarjetas aparecieron en Flow (el envío salió de verdad)
+  function logGenerando(item, g, como) {
+    const n = g.pedidas || g.n;
+    const vistas = g.nAnclas || g.n;
+    return log('▶ GENERANDO · ' + item.id + ' · ' + g.tipo + ' ×' + n + ' · desde ' + CF.hhmm(g.clic) + ' ('
+      + (como || (vistas < n ? 'aparecieron ' + vistas + ' de ' + n + ' tarjetas' : 'aparecieron sus ' + vistas + ' tarjetas')) + ')');
   }
   async function refVideo(item) {
     if (item.tipo === 'video_broll') return (await prog(item.id)).elegida;
@@ -1703,6 +2000,7 @@
   async function enviarVideo(item) {
     if (!item.prompt_video) throw new Salteo('sin prompt de video');
     enEnvio = true;
+    enEnvioTipo = 'video';
     await setProg(item.id, { estado: 'en curso', error: null, t_inicio: (await prog(item.id)).t_inicio || hora() });
     const broll = item.tipo === 'video_broll';
     const modo = broll ? 'Fotogramas' : item.modo || 'Ingredientes';
@@ -1710,7 +2008,7 @@
     const ref = await refVideo(item);
     if (!ref || (!ref.key && !ref.titulo)) throw new Salteo('sin imagen para el video');
     const ajustes = [modo, X.relacion || '9:16', dur, 'x' + N];
-    const nombre = CFG.modeloVideo || X.modelo_video;
+    const nombre = CF.MODELO_VIDEO;   // (0.6.0 v2l) FIJO (regla de Leandro): ni cfg.modeloVideo ni selectores.json
     const g = await conRepreparar(item, async () => {
       await prepararModo('Vídeo', ajustes, nombre);
       await ponerImagen(ref, modo, modo === 'Fotogramas' ? 'la imagen en «Inicio»' : 'la imagen de la pieza', broll || item.origen === 'ugc' ? null : (item.depende_de || [])[0]);
@@ -1721,19 +2019,41 @@
       return esperado(['Vídeo', ...ajustes], nombre, item.prompt_video, modo === 'Fotogramas');
     }, 'video', 'vid_enviada');
     await log('Video enviado · ' + item.id + ' · ' + dur + ' (' + g.atrib + ')');
+    await logGenerando(item, g);
+  }
+  // las tarjetas de un envío terminado, AHORA (plan() arma los grupos de nuevo): por su clave estable o por su ancla viva
+  function tarjetasDe(a, para, para2) {   // (bajar: los textos de siempre, «para bajarlas» / «para bajar»)
+    const item = a.item;
+    const m = memDe(item.id, a.g.tipo);
+    const mias = tiles().filter((t) => esFinal(t) && ((t.key && (a.g.keys || []).includes(t.key)) || m.anclas.some((A) => A.isConnected && ligado(A, t.root))));
+    const orden = (a.g.ordenKeys || []).map((k) => mias.find((t) => t.key === k)).filter(Boolean);
+    const lista = orden.length === mias.length ? orden : mias;
+    if (!lista.length) throw new Error('No veo las tarjetas de ' + item.id + ' para ' + para + ' (¿se movió la grilla?)');
+    if (lista.length > a.g.n) throw ambiguo([item.id], item.id + ' tiene ' + lista.length + ' tarjetas para ' + para2 + ' y pedí ' + a.g.n);
+    return lista;
+  }
+  // (0.6.1 v2q) «bajar videos» APAGADO (por defecto; Leandro 27-10 14:45: «no tiene que descargar los videos, YO los
+  // descargo»): sus tarjetas aparecieron en Flow → el ítem queda HECHO como «listo en Flow», sin bajar nada (ni registrar
+  // ni elegir). Se anotan las HUELLAS de sus tarjetas (la clave estable: media-id o huella de la URL, nunca la URL) para
+  // reconocer después lo que baje Leandro. Las mismas trabas que bajar: sin tarjetas o con tarjetas de más → no se marca.
+  async function listoEnFlow(a) {
+    const item = a.item;
+    const lista = tarjetasDe(a, 'anotarlas', 'anotar');
+    const tarjetas = lista.map((o) => o.key).filter((k) => /^[mu]:/.test(k || ''));   // «e:…» = sólo esta carga: no sirve después
+    const fav = lista.findIndex(esFavorito);
+    const enFlow = { n: lista.length, tarjetas, favorito: fav >= 0 ? fav + 1 : null, t: hora() };
+    await setProg(item.id, { en_flow: enFlow, estado: 'hecho', fase: 'hecho', t_fin: hora() });
+    if (COLA.origen === 'cola') await manifiestoItem(item, { variantes: [], en_flow: enFlow });
+    else await manifiestosCorrida(false);
+    await log('✓ Listo · ' + item.id + ' · ' + lista.length + ' video' + (lista.length === 1 ? '' : 's') + ' en Flow — los bajás vos');
+    await log(CF.finTexto(item.id, await prog(item.id)));
   }
   async function bajarVideos(a) {
     const item = a.item;
     const p = await prog(item.id);
     const bajados = { ...(p.bajados || {}) };
     const tb = (p.t_bajadas || []).slice();
-    // las tarjetas se buscan AHORA (plan() arma los grupos de nuevo): por su clave estable o por su ancla viva
-    const m = memDe(item.id, a.g.tipo);
-    const mias = tiles().filter((t) => esFinal(t) && ((t.key && (a.g.keys || []).includes(t.key)) || m.anclas.some((A) => A.isConnected && ligado(A, t.root))));
-    const orden = (a.g.ordenKeys || []).map((k) => mias.find((t) => t.key === k)).filter(Boolean);
-    const lista = orden.length === mias.length ? orden : mias;
-    if (!lista.length) throw new Error('No veo las tarjetas de ' + item.id + ' para bajarlas (¿se movió la grilla?)');
-    if (lista.length > a.g.n) throw ambiguo([item.id], item.id + ' tiene ' + lista.length + ' tarjetas para bajar y pedí ' + a.g.n);
+    const lista = tarjetasDe(a, 'bajarlas', 'bajar');
     for (const o of lista) {
       const k0 = o.key || 'x';
       if (bajados[k0]) continue;
@@ -1749,6 +2069,7 @@
     if (COLA.origen === 'cola') await manifiestoItem(item, { variantes: lista.map((o) => bajados[o.key || 'x']), favorito_leandro: favorito });
     else await manifiestosCorrida(false);
     await log('Listo · ' + item.id);
+    await log(CF.finTexto(item.id, await prog(item.id)));   // (27-10 v2i) ✓ TERMINÓ BIEN · <id>: 3 de 3 videos listos y bajados
   }
   async function bajarImagen(a) {
     const item = a.item;
@@ -1766,6 +2087,7 @@
     await setProg(item.id, { bajados, t_bajadas: [hora()], t_bajado: hora(), favorito: corto(bajados[ref.key]), estado: 'hecho', fase: 'hecho', t_fin: hora() });
     if (COLA.origen === 'cola') await manifiestoItem(item, { variantes: [bajados[ref.key]], favorito_leandro: corto(bajados[ref.key]) });
     await log('Listo · ' + item.id);
+    await log(CF.finTexto(item.id, await prog(item.id)));   // (27-10 v2i) ✓ TERMINÓ BIEN · <id>: 3 de 3 imágenes · bajé la elegida
   }
   // «Reutilizar petición» en una tarjeta: pone SU prompt en la caja (no envía) → se compara con los prompts en vuelo
   async function sondear(s) {
@@ -1846,6 +2168,18 @@
 
   // ------------------------------------------------------------------ el PLAN: qué hacer ahora
   const enVuelo = () => gruposActivos().filter((a) => a.g.llegada && !a.g.completo);
+  // (27-10 v2i) RECORDATORIO: con algo generándose y el registro callado V.recordatorio_generando_s (180 s), UNA línea con
+  // qué sigue generando y desde cuándo (cualquier otra línea corre el reloj: nunca inunda)
+  async function recordar() {
+    if (Date.now() - ultimoLogMs < (V.recordatorio_generando_s || 180) * 1000) return;
+    const ef = CF.enFlow(PROG, ITEMS.map((i) => i.id));
+    if (!ef.generando.length && !ef.sinConfirmar.length) return;
+    const hace = (v) => (v.ms ? ', hace ' + Math.max(0, Math.round((Date.now() - v.ms) / 60000)) + ' min' : '');
+    const gen = ef.generando.map((v) => v.id + ' (' + v.tipo + (v.n ? ' ×' + v.n : '') + ', desde ' + CF.hhmm(v.desde) + hace(v) + ')');
+    await log((gen.length ? '▶ sigue generando · ' + gen.join(' · ') : '▷ nada generándose')
+      + (ef.sinConfirmar.length ? ' · ⚠ sin confirmar: ' + ef.sinConfirmar.map((v) => v.id + ' (clic ' + CF.hhmm(v.desde) + ')').join(', ') + ': mirá Flow' : '')
+      + (pausa ? ' · en pausa: no mando nada nuevo' : ''));
+  }
   function dependencia(it) {   // true = lista · false = esperar · string = no se puede
     const dep = it.tipo === 'video_aroll' && it.origen !== 'ugc' ? (it.depende_de || [])[0] : it.derivada_de;
     if (it.tipo === 'video_aroll' && it.origen !== 'ugc' && !dep) return 'a-roll sin imagen (depende_de vacío)';
@@ -1861,14 +2195,17 @@
     const grupos = gruposActivos().filter((a) => !parado(a.p));   // (hallazgo 6) error/dudoso no vuelven solos
     // 1) bajar lo terminado (asegura el resultado y libera la grilla) — también en PAUSA
     const v = grupos.find((a) => a.campo === 'g_vid' && a.g.completo && !a.p.vid_bajado);
-    if (v) return { que: 'bajar', a: v, fn: () => bajarVideos(v) };
+    // (0.6.1 v2q) «bajar videos» apagado (por defecto) → el ítem queda LISTO EN FLOW, sin bajar nada
+    if (v) return { que: 'bajar', a: v, fn: () => (CFG.bajarVideos ? bajarVideos(v) : listoEnFlow(v)) };
     const im = grupos.find((a) => a.campo === 'g_img' && a.g.completo && a.p.elegida && a.item.tipo === 'imagen' && !Object.keys(a.p.bajados || {}).length);
     if (im) return { que: 'bajar', a: im, fn: () => bajarImagen(im) };
     if (pausa) return null;   // PAUSA SUAVE: nada nuevo (tampoco «Reutilizar petición», que usa la caja del prompt)
     // 2) leer prompts dudosos («Reutilizar petición»)
     const s = PENDIENTES_SONDA.find((x) => !x.hecho && !x.sinBoton);
     if (s) return { que: 'sondear', fn: async () => { s.hecho = true; await sondear(s); } };
-    // 3) enviar, si hay lugar
+    // 3) enviar, si hay lugar · (27-10 v2j) con un LÍMITE de Flow (a la vista o en su espera) no sale nada nuevo
+    // (0.6.1 G1, revisión H2) de NINGÚN tipo: con el límite de las imágenes tampoco salen videos, ni al revés (antes, v2k, iba por tipo)
+    const traba = frenoLimite();
     const vuelo = enVuelo();
     const K = Math.max(1, Math.min(3, CFG.aLaVez || V.a_la_vez || 3));
     if (vuelo.length >= K) return null;
@@ -1877,7 +2214,7 @@
     // (revisor H2, v2d) de CUALQUIER tipo: los marcadores «NN %» no dicen su tipo (un video dudoso y una imagen derivada
     // mandada después se cruzaban las tarjetas). Los envíos van en serie: bloqueado el plan, el cruce es imposible.
     const hayDudoso = gruposActivos().some((a) => a.g.clic && !a.g.llegada);
-    const libre = (tipo) => !hayDudoso && (!grillaInestable || !vuelo.some((a) => a.g.tipo === tipo));
+    const libre = (tipo) => !hayDudoso && (!grillaInestable || !vuelo.some((a) => a.g.tipo === tipo)) && !ritmoTraba(tipo) && !traba;   // (v2j) + RITMO de ese tipo y LÍMITE (G1: de cualquiera)
     const corre = (p) => !CF.SALTEAR.includes(p.estado) && !parado(p) && !p.ambiguo;
     const invalido = (it, dep) => ({ que: 'invalido', item: it, fn: async () => { throw new Salteo(dep); } });
     // ORDEN (Leandro 26-10, v2d): PRIMERO las imágenes de TODOS los ítems (b-roll + el IMG del que dependen los a-roll),
@@ -1892,6 +2229,7 @@
       if (dep === false) continue;   // espera la elección de su madre: eso no frena los videos
       if (typeof dep === 'string') return invalido(it, dep);
       if (hayDudoso) break;   // un DUDOSO (de imagen o de video) frena las imágenes y los videos (abajo)
+      if (traba || ritmoTraba('imagen')) break;   // LÍMITE de Flow (G1: de cualquier tipo) o ritmo de las imágenes: esperan (con un límite, los videos también)
       faltaImagen = true;
       // (27-10 v2g) falta el producto en el proyecto: lo que lo pide espera a que no haya imágenes nuestras generándose (así la subida no se confunde)
       if (PRODUCTO.falta && producto(it, it.prompt_imagen) && imagenEnVuelo()) continue;
@@ -1932,16 +2270,17 @@
     }
     for (const x of ventana) SEQ = Math.max(SEQ, x.seq || 0);   // (revisor H16) un ítem reintentado ya no tiene su seq en prog: no repetir el de la ventana
   }
-  async function aplicarPedidos() {
-    while (PEDIDOS.length) {
-      const q = PEDIDOS.shift();
-      try { q.res(await q.fn()); } catch (e) { q.res({ ok: false, error: String(e.message || e) }); }
+  async function aplicarPedidos(lista) {   // (0.6.1 G4) `lista`: los que quedaron sin aplicar al terminar la corrida (finally de principal)
+    const qs = lista || PEDIDOS;
+    while (qs.length) {
+      const q = qs.shift();
+      try { q.res(await q.fn()); } catch (e) { q.res({ ok: false, error: String((e && e.message) || e) }); }
     }
   }
   const terminal = (p) => CF.SALTEAR.includes(p.estado) || p.ambiguo;
   async function resumen(final) {
     const P = (await leer('prog')) || {};
-    const r = { fin: hora(), final, lista: COLA.origen === 'cola' ? COLA.tanda + (CFG.filtroPieza ? ' · ' + CFG.filtroPieza : '') : COLA.corrida, a_la_vez: CFG.aLaVez, grilla: grillaInestable ? 'inestable (de a 1 por tipo)' : 'estable', listos: [], errores: [], esperan: [], parados: [], invalidos: [], dudosos: [], en_curso: [], rechazados: [], pendientes: [], salteados: 0, clips: 0 };
+    const r = { fin: hora(), final, lista: COLA.origen === 'cola' ? COLA.tanda + (CFG.filtroPieza ? ' · ' + CFG.filtroPieza : '') : COLA.corrida, a_la_vez: CFG.aLaVez, grilla: grillaInestable ? 'inestable (de a 1 por tipo)' : 'estable', listos: [], errores: [], esperan: [], parados: [], invalidos: [], dudosos: [], en_curso: [], rechazados: [], pendientes: [], salteados: 0, clips: 0, con_fallas: [] };
     let t0 = null;
     let t1 = null;
     let serie = 0;
@@ -1949,7 +2288,13 @@
     for (const it of ITEMS) {
       const p = P[it.id] || {};
       const e = p.estado || 'pendiente';
-      if (e === 'hecho') { r.listos.push(it.id); r.clips += Object.keys(p.bajados || {}).length; }
+      if (e === 'hecho') {
+        r.listos.push(it.id);
+        r.clips += Object.keys(p.bajados || {}).length || (p.en_flow ? p.en_flow.n || 0 : 0);   // (0.6.1 v2q) + los que quedaron en Flow
+        if (p.en_flow && !Object.keys(p.bajados || {}).length) (r.en_flow = r.en_flow || []).push(it.id);
+        const f = CF.finDe(p);   // (27-10 v2i) hecho pero con menos de las pedidas → «⚠ LISTA TERMINADA CON FALLAS»
+        if (!f.bien) r.con_fallas.push({ id: it.id, motivo: f.salieron + ' de ' + f.pedidas + (f.motivo ? ', ' + f.motivo : '') });
+      }
       else if (e === 'error') { r.errores.push({ id: it.id, error: p.error || '' }); if (p.rechazo) r.rechazados.push(it.id); }
       else if (e === 'dudoso') r.dudosos.push({ id: it.id, error: p.error || '' });
       else if (e === 'en curso') r.en_curso.push(it.id);
@@ -1979,13 +2324,26 @@
   async function principal() {
     if (corriendo) return;
     corriendo = true;
+    cerrando = false;
     parar = null;
     pausa = null;
     urlInicio = '';
     PRODUCTO = { falta: false, fallo: null };   // (27-10 v2g) cada corrida vuelve a probar la subida automática del producto
     latido = setInterval(() => { setRun({ vivo: Date.now() }); }, 5000);
     let ultimoEstado = '';
+    let frenadaAhora = false;   // (27-10 v2i) terminó frenada → VISTAZO a la grilla (sólo mira) hasta el próximo Seguir
+    pararVistazo();
+    const previo = CIERRE;
+    let cerrado = () => {};
+    CIERRE = new Promise((r) => { cerrado = r; });
     try {
+      // (0.6.1 fusión G, G4 × G1) un Empezar/Seguir que esperó el cierre (cerrando, o Frenar: alarma||parar) arranca apenas el
+      // finally viejo pone corriendo=false, con ese finally todavía en sus await: (1) el drenaje de pedidos (G4, sin await): si esta
+      // corrida lee `prog` antes, un `reintentar` contestado «ok» no sale y un alternar/reintentar escrito tarde pisa lo anotado;
+      // (2) su cola (soltar → guardar el límite → sinLimites → limite:null): con el storage lento le BORRA a esta corrida el límite
+      // que ya restauró (F1b) y el próximo envío sale en plena espera (gf-seguir-cerrando-limite-cola). Primero el cierre ENTERO
+      // (tope 10 s: un cierre trabado, p. ej. pestaña huérfana, no traba el arranque). No adelanta corriendo=false (ventana inversa)
+      await Promise.race([previo, raw(10e3)]);
       COLA = await leer('cola');
       aplicarCfg(await leer('cfg'));
       ITEMS = COLA.items.filter((it) => !CFG.filtroPieza || it.pieza === CFG.filtroPieza);
@@ -1996,12 +2354,16 @@
       podarVentana();
       alarma = null;   // (orden() ya chequeó que no haya un freno de cuenta sin levantar desde el panel)
       fallos = { clave: '', n: 0, que: '' };
-      await setRun({ estado: 'corriendo', msg: 'Arrancando…', tabId: TAB, vivo: Date.now(), activos: [], mano: false, soloPanel: null, proyecto: location.origin + location.pathname });
+      await setRun({ estado: 'corriendo', msg: 'Arrancando…', tabId: TAB, vivo: Date.now(), activos: [], mano: false, soloPanel: null, proyecto: location.origin + location.pathname, vistazo: null });
       await esperar(() => qsa(SEL.sel.prompt.css).some(vis), 30, 'la caja del prompt (¿proyecto abierto?)');
       urlInicio = location.href.split(/[?#]/)[0];
       const a = await bg({ type: 'adjuntar' });
       if (!a.ok) throw new Stop('No pude activar el clic real: ' + a.error);
       await raw(1200);
+      // (27-10 v2j) un límite a la vista al arrancar lo anota frenos() (espera; no frena)
+      // (0.6.1 F1b) y el límite / el ritmo que tenía la corrida anterior (recarga, F5 forzado, Frenar + Empezar) se RECUPERAN del storage
+      await restaurarMemLimite();
+      await setRun({ limite: fotoLimite() });
       marcarBase();
       frenos();
       await refrescar();
@@ -2055,8 +2417,10 @@
         const activos = gruposActivos().map((x) => x.item.id);
         const paso = plan();
         if (paso) {
-          if (!pausa) await setRun({ activos: [...new Set(activos.concat(paso.item ? [paso.item.id] : []))], estado: 'corriendo', msg: '' });
-          ultimoEstado = pausa ? 'pausa' : 'corriendo';
+          // con un límite abierto, un envío (la PRUEBA: G1, ningún otro sale) es «corriendo» (el msg dice qué espera); bajar/sondear no cambian el estado
+          const conLim = limites().length && paso.que !== 'imagen' && paso.que !== 'video';
+          if (!pausa && !conLim) await setRun({ activos: [...new Set(activos.concat(paso.item ? [paso.item.id] : []))], estado: 'corriendo', msg: limites().length ? msgLimites() : '' });
+          ultimoEstado = pausa ? 'pausa' : conLim ? ultimoEstado : 'corriendo';
           const it = paso.item || (paso.a && paso.a.item) || null;
           const id = it && it.id;
           try {
@@ -2071,9 +2435,11 @@
             }
             if (e instanceof Aplazar) {   // pausa (o error nuevo) ANTES del clic: no salió nada; vuelve al seguir
               await limpiar();
-              await log('· ' + (id || paso.que) + (e.message === 'producto' ? ' espera la subida de ' + X.producto_nombre + ' (no salió nada)' : ' queda para cuando sigas (no salió nada)'));
+              await log('· ' + (id || paso.que) + (e.message === 'producto' ? ' espera la subida de ' + X.producto_nombre + ' (no salió nada)'
+                : e.message === 'limite' ? ' espera a que Flow deje generar (límite; no salió nada)' : ' queda para cuando sigas (no salió nada)'));
               continue;
             }
+            if (e instanceof PorLimite) continue;   // (27-10 v2j) ya volvió a la cola (reencolarLimite)
             if (e instanceof Dudoso) continue;   // ya quedó anotado: dudoso + pausa + aviso
             if (e instanceof Stop) {
               if (id) { const p = await prog(id); if (!parado(p) && !p.ambiguo) await setProg(id, { estado: 'parado' }); }
@@ -2100,42 +2466,68 @@
           await setRun({ estado: 'pausa', msg: pausa.motivo + (vuelo.length ? ' · termino lo que ya genera (' + vuelo.length + ')' : ''), activos });
           await resumen(false);
         }
-        // terminó: nada en vuelo, nada que elegir, ningún dudoso por llegar y (si está en pausa) nada pendiente
-        if (!vuelo.length && !quedan.length && !dudosos.length && !(pausa && pendientes)) break;
-        if (pausa) { await dormir(1000 * Math.max(1, Math.min(5, T.poll_s || 5))); continue; }
+        // (27-10 v2j) LÍMITE de Flow: V.limite_tope_s sin irse → pausa normal (el puente puede Seguir)
+        // (v2k) mientras quede otra cosa (lo que vuela, una elección, un dudoso, el OTRO tipo esperando su ritmo) sigo con eso; la
+        // pausa, cuando sólo queda lo limitado · (0.6.1 G1) con el freno total nada NUEVO sale mientras dura, de ningún tipo: lo que
+        // vuela se termina de mirar y bajar, y las elecciones de Leandro se anotan (sus envíos salen después de la prueba)
+        const topes = pausa ? [] : limites().filter((L) => Date.now() - L.t0 > (V.limite_tope_s || 3000) * 1000);
+        if (topes.length) {
+          const ritmoOtro = pendientes && ['imagen', 'video'].filter((t) => !LIM[t]).map(ritmoTraba).some(Boolean);
+          if (!vuelo.length && !quedan.length && !dudosos.length && !ritmoOtro) { await topeLimite(); continue; }
+          for (const L of topes) if (!L.topeDicho) { L.topeDicho = true; await log('⏳ ' + tipoTxt(L.tipo) + ': Flow sigue con «' + L.s + '» hace ' + minTxt(Date.now() - L.t0) + ': sigo con lo demás y pauso cuando sólo quede eso'); }
+        }
+        // RITMO: lo que espera su turno (espacio entre envíos tras un límite) tampoco es «terminó»
+        const ritmo = pendientes && ['imagen', 'video'].map(ritmoTraba).filter(Boolean).sort()[0];
+        // terminó: nada en vuelo, nada que elegir, ningún dudoso por llegar y (si está en pausa / límite / ritmo) nada pendiente
+        if (!vuelo.length && !quedan.length && !dudosos.length && !((pausa || limites().length || ritmo) && pendientes)) break;
+        if (pausa) { await recordar(); await dormir(1000 * Math.max(1, Math.min(5, T.poll_s || 5))); continue; }
+        // (v2k) orden de lo que se dice: dudoso > elección de Leandro > límite > ritmo (con un límite abierto, se suma al final)
+        const limTxt = limites().length ? msgLimites() : '';
         if (dudosos.length && !vuelo.length) {   // un dudoso frena más que una elección: va primero (lo resuelve Leandro)
           const img = dudosos.some((a) => a.g.tipo === 'imagen');   // imagen dudosa: tampoco salen videos (H2)
           const msg = 'Dudoso: ' + dudosos.map((a) => CF.etiqueta(a.item)).join(', ') + (img ? ' — resolvelo para seguir con los videos' : ' — no mando envíos nuevos hasta que lo resuelvas')
-            + ' (mirá Flow; si no salió nada, tocá su fila en el panel)';
+            + ' (mirá Flow; si no salió nada, tocá su fila en el panel · Claude: `reintentar <id>` mira Flow y lo reenvía si no salió nada, `alternar <id>` lo saltea)' + (limTxt ? ' · ' + limTxt : '');
           if (ultimoEstado !== msg) {
             ultimoEstado = msg;
-            await setRun({ estado: 'espera', msg, activos, mano: false });
+            await setRun({ estado: 'espera', msg, activos, mano: false, limite: fotoLimite() });
             await resumen(false);
           }
         } else if (quedan.length && !vuelo.length) {
-          const msg = 'Esperan tu elección: ' + quedan.map((q) => CF.etiqueta(q.item)).join(', ');
+          const msg = 'Esperan tu elección: ' + quedan.map((q) => CF.etiqueta(q.item)).join(', ') + (limTxt ? ' · ' + limTxt : '');
           if (ultimoEstado !== msg) {
             ultimoEstado = msg;
-            await setRun({ estado: 'espera', msg, activos, mano: false });
+            await setRun({ estado: 'espera', msg, activos, mano: false, limite: fotoLimite() });
             await resumen(false);
             await manifiestosCorrida(true);
+          }
+        } else if (limTxt || (ritmo && !vuelo.length)) {
+          const msg = limTxt || '⏳ espacio los envíos (Flow limitó hace poco): el próximo a las ' + hhmmDe(ritmo);
+          if (ultimoEstado !== msg) {
+            ultimoEstado = msg;
+            await setRun({ estado: 'espera', msg, activos, mano: false, limite: fotoLimite() });
           }
         } else if (ultimoEstado !== 'corriendo') {
           ultimoEstado = 'corriendo';
           await setRun({ estado: 'corriendo', msg: '', activos });
         }
+        await recordar();
         await dormir(1000 * Math.max(1, Math.min(5, T.poll_s || 5)));
       }
+      cerrando = true;   // (0.6.1 G1) desde acá un Empezar/Seguir espera a que termine (no cae en «límite: pruebo ya / ya espero sola»)
       const r = await resumen(true);
-      await setRun({ estado: 'terminado', msg: 'Lista terminada: ' + resumenTexto(r), activos: [] });
-      await log('Lista terminada · ' + resumenTexto(r));
+      const fin = CF.finLista(r);   // (27-10 v2i) «✓ LISTA TERMINADA BIEN · N ítems · M clips» o «⚠ LISTA TERMINADA CON FALLAS · …»
+      await setRun({ estado: 'terminado', msg: fin, activos: [] });
+      await log(fin);
       await manifiestosCorrida(true);
       avisar('terminado', 'Cola Flow terminó', resumenTexto(r));
     } catch (e) {
+      cerrando = true;   // (0.6.1 G1) ídem: frenó (Frenar, Stop, cambio de página…) y se desmonta
       const msg = String((e && e.message) || e);
+      frenadaAhora = true;
       const r = COLA ? await resumen(false).catch(() => null) : null;
       await setRun({ estado: 'frenado', msg: msg === 'Frenada' ? '' : msg, mano: false });
       await log(msg === 'Frenada' ? 'Frenada por vos' : 'FRENÉ: ' + msg);
+      await logEnFlow('frenada');   // (27-10 v2i) «↳ en Flow se sigue generando X (…): lo tomo al seguir» · «no quedó nada generándose» · «⚠ no sé si X salió»
       if (msg !== 'Frenada') avisar('frenado', 'Cola Flow frenó', msg + (r ? ' · ' + resumenTexto(r) : ''));
       if (COLA) await manifiestosCorrida(true).catch(() => {});
       if (!(e instanceof Stop)) console.error('Cola Flow', e);
@@ -2144,12 +2536,430 @@
       vigia.disconnect();
       enEnvio = false;
       corriendo = false;
+      cerrando = false;
+      // (0.6.1 G4) un alternar/reintentar que entró a PEDIDOS después del último aplicarPedidos() del bucle (fin normal: setRun
+      // 'terminado' → log → manifiestos → acá; Frenar, freno de cuenta, cambio de página o cualquier excepción) no lo contestaba
+      // nadie: SW/puente/panel colgados y el pedido se aplicaba en el PRÓXIMO arranque. Se aplica YA, con corriendo=false = igual
+      // que si hubiera llegado un instante después (los que llegan desde ahora van directo por orden()). Sólo toca `prog` (y una
+      // mirada a la grilla): ningún envío sale de acá; el próximo pasa por Empezar/Seguir y todas sus trabas. Sin await, como un
+      // pedido directo: no demora el resto del cierre; splice: una corrida nueva no comparte esta tanda con su bucle.
+      DRENAJE = aplicarPedidos(PEDIDOS.splice(0)).catch(silencio);
       quitarInsignias();
       if (qsa(X.menu_items_css || '[role=menuitem]').some(vis)) escape();
       await S.set({ opciones: null });
       revisarElecciones.firma = '';
       await bg({ type: 'soltar' });
+      // (0.6.1 F1b) al cortar se GUARDA el límite abierto: el próximo arranque lo recupera. (fusión G, revisión RC F6) si la corrida
+      // NUEVA ya arrancó (este cierre tardó más que el tope de 10 s de CIERRE), su límite restaurado es SUYO: el cierre viejo no lo borra
+      if (limites().length && !corriendo) { await guardarMemLimite(); if (!corriendo) { sinLimites(); await setRun({ limite: null }); } }
+      if (frenadaAhora && !corriendo) empezarVistazo();
+      DRENAJE.then(cerrado, cerrado);   // (0.6.1 fusión G) recién acá la próxima corrida arranca (CIERRE)
     }
+  }
+
+  // (27-10 v2j) LÍMITE DE FLOW = IMPEDIMENTO TEMPORAL (Leandro 27-10: «flow no 'corta con la cuenta'; es un impedimento más que
+  // luego de unos intentos (no se si un par de intentos o varios minutos despues)»). Absorbe la espera del toast de la v2i.
+  // Reales: 13:14 toast «Has alcanzado tu límite de uso. Inténtalo de nuevo más tarde.» 2 s después del clic y las 3 imágenes
+  // salieron igual · 13:44 P02 bien · 13:46 las 3 tarjetas de P04 en ERROR con ese texto + «No se te ha cobrado» (RITMO).
+  // · NO frena: mientras Flow lo muestra y durante la espera no sale NINGÚN envío nuevo; lo que vuela se mira y se baja.
+  // · El último clic: con sus tarjetas, sigue normal. Sin NINGUNA tarjeta nueva a V.limite_nada_s (60 s) del clic, o con sus
+  //   tarjetas en error de límite → vuelve a la cola: ESE ítem se reenvía por la caja del prompt (nunca el ↻ de la tarjeta; las
+  //   tarjetas de error quedan, terminadas: nunca se borran). Algo nuevo sin confirmar → dudoso, como siempre.
+  // · Esperas crecientes V.limite_esperas_s (60 → 120 → 240 → 480 → 900 s); el envío de PRUEBA que sale sin aviso nuevo termina
+  //   el límite. El aviso pegado > V.limite_cartel_s (300 s) es un cartel viejo (13:30 «el cartel sigue ahí»): se prueba igual.
+  // · RITMO (V.limite_ritmo): tras un límite, entre dos envíos del MISMO tipo inicio_s (120 s), ×factor (2) por límite, hasta
+  //   tope_s (600 s); afloja ÷factor cada aflojar_tras (3) envíos de ese tipo sin límite.
+  // · V.limite_tope_s (3000 s) sin irse → PAUSA NORMAL (el puente puede Seguir).
+  // · (27-10 v2k) UN LÍMITE POR TIPO (su espera, su prueba, su cuenta de intentos y su ritmo): una tarjeta es de su envío; un
+  //   aviso de página es del límite que ya lo mostraba o, si es nuevo, del tipo del último clic (≤ 30 s; si no, del único
+  //   límite abierto o del último clic ≤ 120 s; si no, imagen).
+  // · (0.6.1 G1, revisión H2) pero el FRENO es TOTAL (frenoLimite): con un límite de cualquier tipo no sale NINGÚN envío nuevo
+  //   (en v2k el de las imágenes dejaba salir los videos y al revés: la regla es no mandar nada mientras dura).
+  // · (0.6.1 G1, revisión RB M1) y al vencer, UNA prueba: el 1.er envío (de cualquier tipo) es la prueba COMPARTIDA de todos los
+  //   límites abiertos y no sale nada más hasta que TERMINE (sus tarjetas listas; antes se daba por buena al llegar y el otro
+  //   tipo salía en ráfaga sin prueba). Sin aviso: se cierra el límite de su tipo y el de un tipo sin nada por mandar; el de un
+  //   tipo con algo por mandar sigue y el próximo envío es otra prueba (de a uno) hasta que sale uno de ese tipo.
+  const LIM = { imagen: null, video: null };          // {s, texto, t0, desde, k, hasta, el, visible, fuera, prueba, tipo, item, viejo, topeDicho}
+  const LIM_ANTES = { imagen: null, video: null };    // {k, t0, fin}: el anterior de ese tipo (uno nuevo dentro de V.limite_olvido_s sigue su cuenta)
+  const tipoK = (tipo) => (tipo === 'video' ? 'video' : 'imagen');
+  const otroK = (t) => (t === 'video' ? 'imagen' : 'video');
+  const limites = () => [LIM.imagen, LIM.video].filter(Boolean);
+  const sinLimites = () => { LIM.imagen = null; LIM.video = null; };
+  const soltarPrueba = (pr) => { if (pr) for (const L of limites()) if (L.prueba === pr) L.prueba = null; };
+  // (0.6.1 G1, RB M1) la prueba compartida de ESE envío (observar() trae copias del storage: se reconoce por ítem + n.º de envío)
+  const pruebaDe = (id, seq) => { for (const L of limites()) if (L.prueba && L.prueba.id === id && L.prueba.seq === seq) return L.prueba; return null; };
+  function pendienteDe(t, P) {   // (RB M1) ¿queda algo de ese tipo por MANDAR? (lo parado, salteado o ambiguo no cuenta; como plan()) · P: prog recién leído
+    return ITEMS.some((it) => {
+      const p = (P || PROG)[it.id] || {};
+      if (CF.SALTEAR.includes(p.estado) || parado(p) || p.ambiguo) return false;
+      return t === 'video' ? ['video_broll', 'video_aroll'].includes(it.tipo) && !p.g_vid : ['video_broll', 'imagen'].includes(it.tipo) && !p.g_img && !p.g_vid && !p.elegida;
+    });
+  }
+  // (0.6.1 F1b) `ultimo` (el clic del último envío de ese tipo) es un acceso: si hay espaciado, lo guarda en el storage (limMem) sin
+  // tocar el sitio donde se anota; `reponer` lo pone todo de golpe (al restaurar) sin escribir
+  const nuevoRitmo = () => { let u = 0; return { gap: 0, ok: 0, get ultimo() { return u; }, set ultimo(v) { u = v; if (this.gap) guardarMemLimite(); }, reponer(g, o, v) { this.gap = g; this.ok = o; u = v; } }; };
+  const RITMO = { imagen: nuevoRitmo(), video: nuevoRitmo() };
+  const ritmoDe = (tipo) => RITMO[tipo === 'video' ? 'video' : 'imagen'];
+  const esperaLimite = (k) => { const e = Array.isArray(V.limite_esperas_s) && V.limite_esperas_s.length ? V.limite_esperas_s : [60, 120, 240, 480, 900]; return e[Math.min(Math.max(1, k), e.length) - 1] * 1000; };
+  const hhmmDe = (ms) => CF.hora(new Date(ms)).slice(11, 16);
+  const minTxt = (ms) => (ms >= 60e3 ? Math.round(ms / 6000) / 10 + ' min' : Math.round(ms / 1000) + ' s');
+  const tipoTxt = (tipo) => (tipo === 'video' ? 'los videos' : 'las imágenes');
+  const NADA_TXT = 'nada nuevo (ni imágenes ni videos)';   // (0.6.1 G1) freno total: un límite de cualquier tipo frena los dos
+  const msgLimite = (L) => '⏳ Flow dice «' + L.s + '» (' + tipoTxt(L.tipo) + '): no mando ' + NADA_TXT + '; reintento a las ' + hhmmDe(L.hasta) + ' (intento ' + L.k + ')';
+  const msgLimites = () => limites().map(msgLimite).join(' · ');
+  const fotoUno = (L) => ({ tipo: L.tipo, s: L.s, texto: String(L.texto || '').slice(0, 200), desde: L.desde, k: L.k, hasta: CF.hora(new Date(L.hasta)), item: L.item || null, msg: msgLimite(L) });
+  const fotoLimite = () => {   // run.limite: el primero arriba (forma de la 0.5.0) + tipos {imagen, video}
+    const ls = limites();
+    if (!ls.length) return null;
+    const f = Object.assign(fotoUno(ls[0]), { msg: msgLimites(), tipos: {} });
+    for (const L of ls) f.tipos[L.tipo] = fotoUno(L);
+    return f;
+  };
+  const guardarLimite = () => { guardarMemLimite(); return setRun({ limite: fotoLimite() }); };
+  // (0.6.1 F1b) MEMORIA DEL LÍMITE EN EL STORAGE (`limMem`; revisión R1 + R3): LIM, LIM_ANTES y RITMO vivían sólo en RAM, así que
+  // recargar la pestaña (F5, `f5 --forzar` con la corrida en espera, Chrome reiniciado) o Frenar + Empezar los perdían y el 1.er
+  // envío salía ya, sin la espera creciente ni el espaciado, en pleno límite de uso (regla: «límite de uso» = esperar y reintentar,
+  // SIN mandar nada mientras). Se guarda en cada cambio (guardarLimite · el acceso `ultimo` del ritmo) y la corrida lo RESTAURA al
+  // arrancar (principal). No se guarda el nodo del cartel (`el`): si Flow lo vuelve a mostrar cuenta como un aviso nuevo y renueva
+  // la espera. Un límite se recupera si su espera venció hace < V.limite_olvido_s (el mismo «olvido» de LIM_ANTES); el ritmo,
+  // si el último envío de ese tipo fue hace < V.limite_mem_s (6 h).
+  const MEM_LIMITE = 'limMem';
+  const LIM_GUARDA = ['s', 'texto', 't0', 'desde', 'k', 'hasta', 'visible', 'item', 'viejo', 'topeDicho'];
+  function guardarMemLimite() {
+    try {
+      const m = { ms: Date.now(), lim: {}, antes: {}, ritmo: {} };
+      for (const t of ['imagen', 'video']) {
+        const L = LIM[t];
+        if (L) { m.lim[t] = {}; for (const c of LIM_GUARDA) m.lim[t][c] = c === 'texto' ? String(L.texto || '').slice(0, 300) : L[c] === undefined ? null : L[c]; }
+        const A = LIM_ANTES[t];
+        if (A) m.antes[t] = { k: A.k, t0: A.t0, fin: A.fin };
+        const r = RITMO[t];
+        if (r.gap) m.ritmo[t] = { gap: r.gap, ok: r.ok, ultimo: r.ultimo };
+      }
+      return Promise.resolve(S.set({ [MEM_LIMITE]: m })).catch(() => {});
+    } catch (e) { return Promise.resolve(); }   // pestaña huérfana (la extensión se recargó): no hay storage
+  }
+  async function restaurarMemLimite() {   // al arrancar la corrida: LIM / LIM_ANTES / RITMO como los dejó la anterior (lo que venció se olvida)
+    sinLimites();
+    const m = await leer(MEM_LIMITE);
+    for (const t of ['imagen', 'video']) { LIM_ANTES[t] = null; RITMO[t].reponer(0, 0, 0); }
+    if (!m || typeof m !== 'object') return;
+    const now = Date.now();
+    const olvido = (V.limite_olvido_s || 600) * 1000;
+    const num = (x) => typeof x === 'number' && Number.isFinite(x);
+    for (const t of ['imagen', 'video']) {
+      const g = (m.lim || {})[t];
+      if (g && num(g.hasta) && num(g.t0) && now - g.hasta < olvido) {   // hasta en el futuro lejano (reloj cambiado): a lo sumo la espera más larga
+        LIM[t] = { s: String(g.s || 'limite de uso'), texto: String(g.texto || ''), t0: Math.min(g.t0, now), desde: g.desde || hora(), k: Math.max(1, Math.round(+g.k) || 1), hasta: Math.min(g.hasta, now + esperaLimite(99)),
+          el: null, visible: num(g.visible) ? g.visible : 0, fuera: 0, prueba: null, tipo: t, item: g.item || null, viejo: !!g.viejo, topeDicho: !!g.topeDicho };
+      }
+      const a = (m.antes || {})[t];
+      if (a && num(a.fin) && num(a.t0) && now - a.fin < olvido) LIM_ANTES[t] = { k: Math.max(1, Math.round(+a.k) || 1), t0: a.t0, fin: a.fin };
+      const r = (m.ritmo || {})[t];
+      if (r && num(r.gap) && r.gap > 0 && num(r.ultimo) && now - r.ultimo < (V.limite_mem_s || 21600) * 1000) RITMO[t].reponer(Math.min(r.gap, ((V.limite_ritmo || {}).tope_s || 600) * 1000), Math.max(0, Math.round(+r.ok) || 0), Math.min(r.ultimo, now));
+    }
+    if (limites().length) await log('⏳ recupero el límite de Flow que había antes de cortar (recarga · F5 · Frenar): ' + msgLimites() + ' — no mando nada de eso hasta entonces');
+  }
+  async function textoMemLimite() {   // para el aviso de la pausa tras recargar: ¿había un límite de Flow abierto? (el Seguir lo respeta)
+    try {
+      const m = (await leer(MEM_LIMITE)) || {};
+      const ok = (g) => g && Number.isFinite(g.hasta) && Date.now() - g.hasta < (V.limite_olvido_s || 600) * 1000;
+      const ls = ['imagen', 'video'].filter((t) => ok((m.lim || {})[t])).map((t) => tipoTxt(t) + ': reintento desde las ' + hhmmDe(m.lim[t].hasta));
+      return ls.length ? ' · Flow tenía un límite de uso abierto (' + ls.join(' · ') + '): el Seguir lo respeta, no manda nada antes' : '';
+    } catch (e) { return ''; }
+  }
+  // cada vez que se VE un aviso de límite (vigía, frenos, antes del clic) · sin esperas · tipo: el del envío (tarjeta)
+  function notarLimite(sl, tipo) {
+    const now = Date.now();
+    const u = ultimoClic && now - ultimoClic.ms < 120e3 ? ultimoClic : null;
+    let t = tipo ? tipoK(tipo) : null;
+    if (!t && sl.el) t = ['imagen', 'video'].find((x) => LIM[x] && LIM[x].el === sl.el) || null;
+    // (27-10 v2o) sin clic reciente ni límite abierto: el del envío que se está PREPARANDO (antes caía en «imagen» y un
+    // límite visto al escribir un VIDEO dejaba salir ese video en pleno límite)
+    if (!t) t = u && now - u.ms < 30e3 ? tipoK(u.tipo) : limites().length === 1 ? limites()[0].tipo : enEnvio && enEnvioTipo ? tipoK(enEnvioTipo) : u ? tipoK(u.tipo) : 'imagen';
+    let L = LIM[t];
+    if (!L) {
+      const A = LIM_ANTES[t];
+      const sigue = A && now - A.fin < (V.limite_olvido_s || 600) * 1000;
+      const k = sigue ? A.k + 1 : 1;
+      L = LIM[t] = { s: sl.s, texto: sl.texto, t0: sigue ? A.t0 : now, desde: hora(), k, hasta: now + esperaLimite(k), el: sl.tarjeta ? null : sl.el || null, visible: now, fuera: 0, prueba: null, tipo: t, item: u && tipoK(u.tipo) === t ? u.id : null };
+      log('⏳ ' + (sl.tarjeta ? 'una tarjeta dice' : 'Flow dice') + ' «' + sl.s + '» («' + String(sl.texto).slice(0, 160) + '»): NO es un freno — no mando ' + NADA_TXT + ' (lo que ya genera lo sigo mirando y bajando); reintento a las ' + hhmmDe(L.hasta) + ' (intento ' + k + ')');
+      rastroCuenta(sl, null, true);
+      subirRitmo(t);
+      guardarLimite();
+      avisar('limite', 'Cola Flow espera: Flow dice «' + sl.s + '»', 'No es un freno: no mando ' + NADA_TXT + ' y reintento sola a las ' + hhmmDe(L.hasta));
+      return;
+    }
+    if (sl.tarjeta) return;   // la tarjeta en error la resuelve observar() (reencolarLimite)
+    const nuevo = sl.el !== L.el || (L.fuera && now - L.fuera >= 2000);
+    L.fuera = 0;
+    if (!nuevo) return;
+    Object.assign(L, { el: sl.el || null, visible: now, texto: sl.texto, s: sl.s, viejo: false });
+    if (L.prueba) { L.prueba.aviso = true; return; }   // lo resuelve el envío de prueba al terminar (observar → finPruebaLimite / reencolarLimite)
+    const h = now + esperaLimite(L.k);
+    if (h > L.hasta + 5000) { L.hasta = h; log(msgLimite(L) + ' (Flow volvió a mostrarlo)'); guardarLimite(); }
+  }
+  function limiteFuera() { for (const L of limites()) if (!L.fuera) L.fuera = Date.now(); }
+  // ¿sale un envío NUEVO de ese tipo? → null (sí) o el motivo (no) · plan(), enviar() y el último vistazo antes del clic
+  // (sin tipo: de cualquiera) · (0.6.1 G1) plan() y enviar() preguntan SIN tipo, por frenoLimite(): un límite frena los dos
+  function limiteTraba(tipo) {
+    const ts = tipo ? [tipoK(tipo)] : ['imagen', 'video'];
+    if (!ts.some((t) => LIM[t])) return null;
+    const s = señalAviso();
+    if (s && s.limite) notarLimite(s);
+    else if (!s) limiteFuera();
+    const now = Date.now();
+    for (const t of ts) {
+      const L = LIM[t];
+      if (!L) continue;
+      // nunca se queda trabado · (RB M1) la prueba se juzga al TERMINAR: con sus tarjetas llegadas, a lo sumo su tiempo de generación
+      const pr = L.prueba;
+      if (pr && now > (pr.llego ? pr.llego + limiteDe(pr.tipo) : pr.ms + 3 * (V.limite_nada_s || 60) * 1000)) soltarPrueba(pr);
+      if (L.prueba) return 'prueba';
+      if (now < L.hasta) return 'espera';
+      if (s && s.limite && !L.fuera && (!s.el || s.el === L.el)) {   // el aviso a la vista es de ESTE límite
+        if (now - L.visible < (V.limite_cartel_s || 300) * 1000) return 'cartel';
+        if (!L.viejo) { L.viejo = true; log('· Flow sigue mostrando «' + L.s + '» hace ' + minTxt(now - L.visible) + ' (cartel viejo, como el 27-10 13:30): pruebo ' + tipoTxt(t) + ' igual (intento ' + L.k + ')'); }
+      }
+    }
+    return null;
+  }
+  // (0.6.1 G1, revisión H2) FRENO TOTAL: la regla es «límite de uso» = esperar y reintentar SIN mandar NADA mientras dura, y el
+  // límite iba por tipo (con el de las imágenes salían videos y al revés). Con un límite abierto de CUALQUIER tipo no sale ningún
+  // envío nuevo mientras corre su espera, su cartel, su envío de prueba o el espaciado (ritmo) de ese tipo antes de la prueba.
+  // Al vencer: UN envío de prueba para todos y nada más hasta que termine (RB M1). null = puede salir · si no, el motivo
+  function frenoLimite() {
+    const tr = limiteTraba();
+    if (tr) return tr;
+    return limites().some((L) => ritmoTraba(L.tipo)) ? 'ritmo' : null;
+  }
+  function subirRitmo(tipo) {
+    const R = V.limite_ritmo || {};
+    const r = ritmoDe(tipo);
+    const antes = r.gap;
+    r.gap = Math.min((R.tope_s || 600) * 1000, r.gap ? r.gap * (R.factor || 2) : (R.inicio_s || 120) * 1000);
+    r.ok = 0;
+    if (r.gap !== antes) log('⏳ Flow limitó ' + tipoTxt(tipo) + ': espacio los envíos a ' + minTxt(r.gap));
+  }
+  function ritmoOk(tipo) {   // un envío de ese tipo salió sin límite
+    const R = V.limite_ritmo || {};
+    const r = ritmoDe(tipo);
+    if (!r.gap || ++r.ok < (R.aflojar_tras || 3)) return;
+    r.ok = 0;
+    const g = r.gap / (R.factor || 2);
+    r.gap = g < (R.inicio_s || 120) * 1000 ? 0 : g;
+    log(r.gap ? '· Flow deja generar ' + tipoTxt(tipo) + ': espacio los envíos a ' + minTxt(r.gap) : '✓ Flow deja generar ' + tipoTxt(tipo) + ' sin límite: vuelvo al ritmo normal');
+  }
+  const ritmoTraba = (tipo) => { const r = ritmoDe(tipo); return r.gap && Date.now() - r.ultimo < r.gap ? r.ultimo + r.gap : 0; };
+  // (0.6.1 G1, revisión RB M1) el envío de PRUEBA TERMINÓ (sus tarjetas listas, no de error de límite) · pr: la prueba COMPARTIDA
+  // de todos los límites que estaban abiertos al salir. Con un aviso nuevo (o una tarjeta suya en error de límite): otra espera.
+  // Si no: se cierra el límite de SU tipo y el de un tipo sin nada por mandar (antes quedaba abierto para siempre, RB
+  // rb-toast-sin-pendiente); el de un tipo con algo por mandar sigue (el próximo envío es otra prueba, de a uno)
+  async function finPruebaLimite(item, tipo, pr, avisoTarjeta) {
+    const Ls = limites().filter((L) => L.prueba === pr);
+    soltarPrueba(pr);
+    if (!Ls.length) return;
+    const t = tipoK(tipo);
+    if (pr.aviso || avisoTarjeta) {
+      const L = Ls.find((x) => x.tipo === t) || Ls[0];
+      L.k++;
+      L.hasta = Date.now() + esperaLimite(L.k);
+      subirRitmo(L.tipo);
+      await log('⏳ ' + item.id + ' salió, pero Flow volvió a decir «' + L.s + '» (' + tipoTxt(L.tipo) + '): no mando ' + NADA_TXT + ' hasta las ' + hhmmDe(L.hasta) + ' (intento ' + L.k + ')');
+      await guardarLimite();
+      return;
+    }
+    const cerrar = (L) => { LIM_ANTES[L.tipo] = { k: L.k, t0: L.t0, fin: Date.now() }; LIM[L.tipo] = null; };
+    const P = Ls.some((L) => L.tipo !== t) ? ((await leer('prog')) || PROG) : PROG;   // el storage al día (PROG se refresca por vuelta)
+    for (const L of Ls) {
+      const lt = L.tipo;
+      const dura = ' (duró ' + minTxt(Date.now() - L.t0) + ', ' + L.k + ' intento' + (L.k === 1 ? '' : 's') + ')';
+      if (lt === t) {
+        const r = ritmoDe(lt);
+        await log('✓ Flow volvió a dejar generar ' + tipoTxt(lt) + ': ' + item.id + ' salió sin aviso de límite' + dura + ': sigo' + (r.gap ? ', espaciando ' + tipoTxt(lt) + ' a ' + minTxt(r.gap) : ' normal'));
+        cerrar(L);
+        ritmoOk(lt);
+      } else if (!pendienteDe(lt, P)) {
+        await log('✓ cierro el límite de ' + tipoTxt(lt) + dura + ': ' + item.id + ' salió sin aviso y no queda ' + (lt === 'video' ? 'ningún video' : 'ninguna imagen') + ' por mandar');
+        cerrar(L);
+      } else {
+        await log('· ' + item.id + ' salió sin aviso de límite; el de ' + tipoTxt(lt) + ' sigue abierto: ' + (lt === 'video' ? 'el próximo video' : 'la próxima imagen') + ' lo prueba (hasta entonces, de a un envío y esperando que termine)');
+      }
+    }
+    await guardarLimite();
+  }
+  // el envío NO salió por el límite (0 tarjetas a V.limite_nada_s del clic, o sus tarjetas en error de límite): vuelve a la cola
+  // ESE ítem (se reenvía por la caja del prompt). eran: sus tarjetas de error (quedan en Flow, terminadas; nunca se borran)
+  // (0.6.1 G1) extra: campos que se suman a prog[id] (el envío perdido, perdido_img|perdido_vid, cuando no salió nada)
+  async function reencolarLimite(item, campo, g, motivo, eran, extra) {
+    const now = Date.now();
+    const t = tipoK(g ? g.tipo : ultimoClic && ultimoClic.tipo);
+    if (!LIM[t]) notarLimite({ s: 'limite de uso', texto: motivo, tarjeta: true }, t);
+    const limite = LIM[t];
+    const pr = limite.prueba;   // su límite tenía una prueba en vuelo: el error la consume (como antes)
+    soltarPrueba(pr);
+    soltarPrueba(g ? pruebaDe(item.id, g.seq) : null);   // (0.6.1 G1, RB M1) ESTE envío era la prueba compartida (de otro límite también)
+    if (pr) { limite.k++; limite.hasta = Math.max(limite.hasta, now + esperaLimite(limite.k)); subirRitmo(t); }
+    for (let i = rechazadas.length - 1; i >= 0; i--) if (!rechazadas[i].isConnected) rechazadas.splice(i, 1);
+    for (const R of eran || []) if (R && R.isConnected && !rechazadas.includes(R)) rechazadas.push(R);   // NUESTRAS (no son un «error nuevo»), nunca candidatas
+    if (g) { ventana = ventana.filter((x) => x.seq !== g.seq); await setRun({ ventana }); }   // no cuenta para «3 rechazos de 5»
+    const p = await prog(item.id);
+    const cobro = /no se te ha cobrado|no se cobr|not (been )?charged/.test(norm(motivo));
+    const n = (p.reintentos_limite || 0) + 1;
+    // (0.6.1 F1b, revisión R1) TOPE POR ÍTEM: un ítem cuya tarjeta de error repite una frase de límite (o que nunca muestra tarjetas) se
+    // reenviaba en cada ciclo —el tope de 3000 s pausa y el Seguir de Claude arranca otra vez en 60 s—, sin fin. Más de
+    // V.limite_max_reintentos (10) reenvíos por límite → queda PARADO en «error» (lo reintenta Leandro / Claude; reintentar limpia el contador)
+    const max = V.limite_max_reintentos || 10;
+    if (n > max) {
+      const m = 'Flow siguió diciendo «límite de uso» en ' + n + ' envíos de este ítem (tope ' + max + ' reenvíos por límite): lo dejo PARADO en vez de reenviarlo para siempre — cuando Flow deje generar, reintentalo (panel: tocá su fila · Claude: `reintentar ' + item.id + '`)';
+      await setProg(item.id, { [campo]: null, fase: campo === 'g_vid' && p.elegida ? 'elegida' : null, estado: 'error', error: m, limite: null, reintentos_limite: n, ...(extra || {}) });
+      await log('⛔ ' + item.id + ': ' + motivo.slice(0, 160) + ' → ' + m);
+      await guardarLimite();
+      return;
+    }
+    const nota = '⏳ límite de Flow' + (cobro ? ' (no se cobró)' : '') + ': lo reenvío a las ' + hhmmDe(limite.hasta) + ' (intento ' + limite.k + ')';
+    await setProg(item.id, { [campo]: null, fase: campo === 'g_vid' && p.elegida ? 'elegida' : null, estado: 'pendiente', error: null, limite: nota, reintentos_limite: n, ...(extra || {}) });
+    await log('↻ ' + item.id + ': ' + motivo.slice(0, 200) + ' → vuelve a la cola · ' + nota);
+    await guardarLimite();
+  }
+  async function topeLimite() {   // V.limite_tope_s sin irse y nada más que hacer → PAUSA NORMAL (el puente puede Seguir)
+    const m = 'Flow sigue con ' + limites().map((L) => '«' + L.s + '» (' + tipoTxt(L.tipo) + ') hace ' + minTxt(Date.now() - L.t0) + ' (' + L.k + ' intento' + (L.k === 1 ? '' : 's') + ')').join(' y ')
+      + ': pausa normal — Seguir lo toca Claude (puente) o vos (panel)';
+    sinLimites();
+    LIM_ANTES.imagen = null;
+    LIM_ANTES.video = null;
+    await guardarMemLimite();   // (0.6.1 F1b) el Seguir que viene arranca de cero (60 s): lo que se guardó se borra también
+    await setRun({ limite: null });
+    pausarSuave(m, 'limite', false);
+  }
+
+  // (27-10 v2i) VISTAZO con la corrida FRENADA: cada V.vistazo_frenado_s (5 s) se MIRA la grilla —sin tocar nada— de lo que
+  // había salido y se dice (cuando cambia) en el registro y en run.vistazo (`estado`, panel):
+  // «X: en Flow salieron 3 de 3 (las tomo al seguir)» · «no salió nada» · «⚠ no sé (…)». Termina con el próximo Seguir.
+  let vistazoT = null;
+  const vistazoUltimo = new Map();
+  function pararVistazo() {
+    if (vistazoT) clearInterval(vistazoT);
+    vistazoT = null;
+    vistazoUltimo.clear();
+  }
+  function empezarVistazo() {
+    pararVistazo();
+    vistazoT = setInterval(() => { vistazo().catch(() => {}); }, (V.vistazo_frenado_s || 5) * 1000);
+    vistazo().catch(() => {});
+  }
+  function vistazoDe(it, p, v) {
+    const m = MEM.get(it.id + ':' + v.tipo);
+    const g = p[v.tipo === 'imagen' ? 'g_img' : 'g_vid'] || {};
+    const n = g.pedidas || g.n || v.n;
+    if (!m || !m.snapOk) return '⚠ no sé (no tengo sus tarjetas en memoria: ¿se recargó la pestaña?)';
+    const ts = tiles();
+    if (g.llegada) {
+      const lig = ts.filter((x) => m.anclas.some((A) => A.isConnected && ligado(A, x.root)));
+      const fin = lig.filter(esFinal).length;
+      const curso = lig.filter((x) => x.clase === 'curso').length;
+      const err = lig.filter((x) => x.clase === 'error').length;
+      if (!lig.length) return '⚠ no sé (sus tarjetas ya no se ven en la grilla)';
+      if (!curso && !err) return 'en Flow salieron ' + fin + ' de ' + n + ' (las tomo al seguir)';
+      if (!curso) return 'en Flow salieron ' + fin + ' de ' + n + ' y ' + err + ' con error (lo veo al seguir)';
+      return 'en Flow se está generando (' + fin + ' de ' + n + ' listas por ahora)';
+    }
+    const ajenas = anclasAjenas(it.id, v.tipo);
+    const nuevas = ts.filter((x) => !m.snap.has(x.root) && !ajenas.some((A) => ligado(A, x.root))).length;
+    if (nuevas) return '⚠ no sé (hay ' + nuevas + ' tarjeta(s) nueva(s) que no confirmé como suyas: mirá Flow)';
+    // (0.6.1 F2b) «no salió nada» usa el MISMO detector que no vio las tarjetas: si es ciego no vale. Control: (a) de las tarjetas
+    // que había al enviar (g.snapKeys, claves firmes) tiene que ver alguna (grilla ilegible, scroll, selector roto → «no sé») y
+    // (b) ningún nodo de antes puede mostrar ahora otra cosa (celda reciclada: lo nuevo podría estar ahí, fuera de m.snap)
+    const antes = Array.isArray(g.snapKeys) ? g.snapKeys : [];
+    if (antes.length && !ts.some((x) => antes.includes(x.key))) return '⚠ no sé (ya no veo ninguna de las ' + antes.length + ' tarjetas que había al enviar: ¿la grilla cambió o no la leo bien? mirá Flow)';
+    const cambiadas = ts.filter((x) => m.snap.has(x.root) && !ajenas.some((A) => ligado(A, x.root)) && ((claveFirme(x.key) && !antes.includes(x.key)) || (x.clase === 'curso' && !(m.cursoFoto || []).includes(x.root)))).length;
+    if (cambiadas) return '⚠ no sé (' + cambiadas + ' tarjeta(s) de antes ahora muestran otra cosa: mirá Flow)';
+    return v.ms && Date.now() - v.ms > 60e3 ? 'no salió nada (ninguna tarjeta nueva desde el clic de las ' + CF.hhmm(v.desde) + ')' : '⚠ no sé (todavía no aparece ninguna tarjeta)';
+  }
+  async function vistazo() {
+    if (corriendo) return pararVistazo();
+    const P = (await leer('prog')) || {};
+    const out = {};
+    let cambio = false;
+    for (const it of ITEMS) {
+      const p = P[it.id] || {};
+      const v = CF.vueloDe(p);
+      if (!v) continue;
+      const t = vistazoDe(it, p, v);
+      out[it.id] = t;
+      if (vistazoUltimo.get(it.id) !== t) { vistazoUltimo.set(it.id, t); cambio = true; await log('👁 ' + it.id + ': ' + t); }
+    }
+    if (corriendo) return pararVistazo();
+    if (cambio) await setRun({ vistazo: { t: hora(), items: out } });
+    const ids = Object.keys(out);
+    if (!ids.length || ids.every((id) => /^en Flow salieron /.test(out[id]))) pararVistazo();   // ya no va a cambiar: queda lo último
+  }
+
+  // (27-10 v2m) DUDOSO desde el PUENTE (Claude). `alternar` = SALTEAR (el 1.er toque del panel) · `reintentar` = REENVIAR (el
+  // 2.º toque) SÓLO si una MIRADA A DEMANDA a Flow —la misma lectura de tarjetas del vistazo de la corrida frenada, hecha al
+  // recibir la orden: en «espera» el vistazo no corre— dice con certeza «no salió nada». «Salieron» → se toman (no se
+  // reenvía); «no sé» → rechazo con ese motivo. Con un desafío o un costo (freno de cuenta, o la señal a la vista) no se toca.
+  async function trabaCuentaDudoso() {
+    if (alarma) return 'un FRENO DE CUENTA (' + String(alarma.motivo || '').replace(/^FRENO DE CUENTA: /, '').split(' — ')[0] + ')';
+    const fc = await leer('frenoCuenta');
+    if (fc) return 'un FRENO DE CUENTA (' + fc.motivo + ')';
+    const sc = señalCuenta();
+    return sc ? 'un desafío o aviso de cuenta a la vista (' + sc.motivo + ')' : null;
+  }
+  function miradaDudoso(it, dg) {   // → {que: 'nada' | 'salieron' | 'no_se', texto} · sólo mira
+    const g = dg && dg.g;
+    if (!g || !g.clic) return { que: 'no_se', texto: '⚠ no sé (no tengo anotado su envío)' };
+    const tipo = g.tipo || (dg.campo === 'g_img' ? 'imagen' : 'video');
+    const v = { tipo, n: g.pedidas || g.n, desde: g.clic, ms: g.clicMs };
+    const t = vistazoDe(it, { [tipo === 'imagen' ? 'g_img' : 'g_vid']: g }, v);
+    return { que: /^no salió nada/.test(t) ? 'nada' : /^en Flow salieron /.test(t) ? 'salieron' : 'no_se', texto: t };
+  }
+  async function reintentarPuente(c) {
+    if (c.origen === 'panel' || c.fallados) return CF.reintentar(S, c);
+    const [cola, P] = [(await leer('cola')) || { items: [] }, (await leer('prog')) || {}];
+    const pedidos = Array.isArray(c.items) ? c.items : [];
+    const dud = pedidos.filter((id) => CF.dudosoG(P[id]));
+    const no = [];
+    // un dudoso cuyas tarjetas ya aparecieron y son suyas (la corrida las tomó): salieron → se toman, no se reenvía
+    for (const id of pedidos) {
+      const g = (P[id] || {}).g_vid && !(P[id] || {}).g_vid.completo ? P[id].g_vid : (P[id] || {}).g_img;
+      if (!dud.includes(id) && g && g.llegada && !g.completo && /-tarde$/.test(g.atrib || '')) no.push(id + ' (en Flow salieron y son suyas: las tomo; no lo reenvío)');
+    }
+    if (!dud.length) {
+      const resto0 = pedidos.filter((id) => !no.some((x) => x.startsWith(id + ' ')));
+      if (!resto0.length && no.length) return { ok: false, error: no.join(' · '), reintentar: [], no };
+      const r = await CF.reintentar(S, { ...c, items: resto0 });
+      return { ...r, no: no.concat(r.no || []) };
+    }
+    const traba = await trabaCuentaDudoso();
+    const mirados = [];
+    const miradas = {};
+    for (const id of dud) {
+      const it = cola.items.find((i) => i.id === id) || { id };
+      if (traba) { no.push(id + ' (dudoso con ' + traba + ': no lo toco; sigue Leandro, desde el panel)'); continue; }
+      const m = miradaDudoso(it, CF.dudosoG(P[id]));
+      miradas[id] = m.texto;
+      if (m.que === 'nada') { mirados.push(id); await log('Dudoso ' + id + ' reenviado (Claude, puente): miré Flow: ' + m.texto); continue; }
+      const motivo = m.que === 'salieron' ? m.texto : m.texto + (corriendo ? '' : ' — si son suyas, las tomo al seguir');
+      no.push(id + ' (dudoso, no lo reenvío: ' + motivo + ')');
+      await log('Dudoso ' + id + ': no lo reenvío (Claude, puente): ' + motivo);
+    }
+    const resto = pedidos.filter((id) => mirados.includes(id) || (!dud.includes(id) && !no.some((x) => x.startsWith(id + ' '))));
+    const r = resto.length ? await CF.reintentar(S, { items: resto, todo: !!c.todo, origen: c.origen }, mirados) : { ok: true, reintentar: [], no: [] };
+    const out = { ...r, no: no.concat(r.no || []), miradas };
+    if (!(out.reintentar || []).length && no.length) return { ...out, ok: false, error: no.join(' · ') };
+    return out;
+  }
+  async function alternarPuente(id, origen) {
+    const p = (await leer('prog')) || {};
+    const dg = origen !== 'panel' && !['saltear', 'salteado'].includes((p[id] || {}).estado) ? CF.dudosoG(p[id]) : null;
+    if (dg) {
+      const traba = await trabaCuentaDudoso();
+      if (traba) return { ok: false, error: id + ': dudoso con ' + traba + ': no lo toco; sigue Leandro, desde el panel' };
+    }
+    const r = await alternar(id, origen);
+    if (r && r.ok && r.era_dudoso && origen !== 'panel') await log('Dudoso ' + id + ' salteado (Claude, puente)');
+    return r;
   }
 
   // ------------------------------------------------------------------ órdenes del panel y del puente
@@ -2158,7 +2968,7 @@
     pausa = null;
     if (mano) mano.rej(new Stop(motivo));
   }
-  async function puedoArrancar() {
+  async function puedoArrancar(origen) {
     const cola = await leer('cola');
     if (!cola || !Array.isArray(cola.items) || !cola.items.length) return 'Cargá una lista primero';
     if (!rx(X.url_proyecto_regex || SEL.url_proyecto_regex).test(location.origin + location.pathname)) return 'Abrí un proyecto de Flow en esta pestaña';
@@ -2170,9 +2980,28 @@
       const P = (await leer('prog')) || {};
       if (Object.values(P).some((p) => p && (p.g_img || p.g_vid || p.t_inicio))) return 'Esta lista corre en OTRO proyecto de Flow (…' + run0.proyecto.slice(-12) + '): abrí ese. Para usar este, cargala de nuevo';
     }
+    // (0.6.1 F2a) con una PIEZA elegida (`--pieza`, por `cola` o por `ajustes`) lo de las otras piezas queda fuera de ITEMS: ni hayDudoso ni
+    // gruposActivos lo ven. (1) Lo que resuelve Leandro en otra pieza (rechazo, dudoso, envío sin terminar) frena el Empezar/Seguir del
+    // PUENTE como el `reemplazar`; el panel (Leandro, mirando) no. (2) Aviso en el registro si esta pieza sale en el proyecto de otra.
+    const filtro = ((await leer('cfg')) || {}).filtroPieza || '';
+    if (filtro) {
+      const P = (await leer('prog')) || {};
+      const fuera = cola.items.filter((it) => it.pieza !== filtro && P[it.id]);
+      const malos = origen !== 'panel' ? fuera.filter((it) => CF.resueltoDeLeandro(P[it.id])) : [];
+      if (malos.length) {
+        return 'Hay rechazados/dudosos o envíos sin terminar en otra pieza (' + malos.slice(0, 4).map((it) => it.id + ': ' + (P[it.id].rechazo ? 'rechazado' : P[it.id].estado === 'dudoso' ? 'dudoso' : CF.sinCompletar(P[it.id]))).join(' · ') + (malos.length > 4 ? '…' : '') + '): los resuelve Leandro desde el panel antes de pasar a ' + filtro;
+      }
+      const salio = (it) => { const x = P[it.id]; return !!x && !!(x.g_img || x.g_vid || x.t_inicio); };
+      const antes = [...new Set(fuera.filter((it) => it.pieza && salio(it)).map((it) => it.pieza))];
+      if (antes.length && run0.proyecto === aqui && !cola.items.some((it) => it.pieza === filtro && salio(it))) {
+        await log('⚠ ' + filtro + ' va a salir en el MISMO proyecto de Flow donde ya salió ' + antes.join(', ') + ' (…' + aqui.slice(-12) + '). Para otro proyecto: abrilo y cargá la lista con --reemplazar');
+      }
+    }
     return null;
   }
-  // un freno que levanta SÓLO Leandro (freno de cuenta, o una pausa por rechazos): el Seguir del puente se rechaza
+  // un freno que levanta SÓLO Leandro: el Seguir del puente se rechaza. (27-10 v2j) Quedan: freno de cuenta (desafío de Google,
+  // costo ≠ 0 o sin texto de costo, cuenta suspendida, créditos), rechazos de políticas, la Pausa del panel, la depuración
+  // cancelada y el aviso que suena a cuenta. Ya NO: recarga/corte, cambio de página, error desconocido, límite de uso.
   async function trabaSoloPanel() {
     if (alarma) return alarma.motivo;   // H15: el freno en memoria vale aunque el storage no lo tenga (el S.set de dispararCuenta no se espera)
     const { frenoCuenta, run = {} } = await S.get(['frenoCuenta', 'run']);
@@ -2192,23 +3021,36 @@
         if (!listo) return { ok: false, error: 'Cola Flow está revisando la corrida anterior: probá de nuevo en un momento' };
         const traba = await trabaSoloPanel();
         if (traba && c.origen !== 'panel') return { ok: false, error: 'Frenó por: ' + traba + '. Sólo Leandro puede seguir, desde el panel (después de mirar Flow)' };
-        // (lente pausa) la corrida cortada (recarga, Chrome reiniciado, pestaña nueva) la levanta SÓLO Leandro, aunque el corte haya sido < 90 s y no haya dejado soloPanel
-        if (!corriendo && c.origen !== 'panel') {
-          const r0 = (await leer('run')) || {};
-          if (CF.ACTIVOS.includes(r0.estado)) return { ok: false, error: 'Se cortó la corrida (pestaña recargada o Chrome reiniciado). Sólo Leandro puede seguir, desde el panel (después de mirar Flow)' };
+        // (27-10 v2p, coordinador) un desafío / «actividad inusual» / aviso de cuenta A LA VISTA = sólo Leandro, aunque el freno de
+        // cuenta todavía no esté anotado (mismo criterio que el dudoso: trabaCuentaDudoso mira la pantalla)
+        const vista = !traba && c.origen !== 'panel' ? await trabaCuentaDudoso() : null;
+        if (vista) return { ok: false, error: 'Flow muestra ' + vista + '. Sólo Leandro sigue, desde el panel (después de mirar Flow)' };
+        // (27-10 v2j, Leandro) la corrida cortada (recarga, Chrome reiniciado, pestaña nueva) la puede seguir Claude por el puente (antes: sólo Leandro)
+        // con un LÍMITE en curso la corrida ya espera sola: el Seguir del puente no fuerza nada; el del panel prueba ya
+        // (27-10 v2o) SÓLO sin traba: con un freno de cuenta desmontándose, el Seguir del panel no es «probá el límite ya»
+        // (antes devolvía ok y el freno quedaba puesto: el Seguir de Leandro se perdía)
+        // (0.6.1 G1, triaje rev2c) SÓLO con la corrida viva: si se está desmontando (Frenar, Stop, terminó), el Empezar/Seguir caía acá,
+        // devolvía ok sin arrancar nada (quedaba FRENADA) y el del panel adelantaba la espera (hasta = ahora, guardado en limMem) → el
+        // próximo Empezar mandaba la prueba en plena espera. Ahora espera a que termine de frenar (abajo) y arranca como una corrida parada
+        if (!traba && corriendo && !cerrando && !parar && !alarma && limites().length && !pausa && !mano) {
+          if (c.origen !== 'panel') return { ok: true, nota: msgLimites() + ' — ya espero sola: no hace falta Seguir' };
+          for (const L of limites()) { L.hasta = Date.now(); L.visible = 0; }
+          await log('· Seguir del panel con el límite: pruebo ya (' + limites().map((L) => tipoTxt(L.tipo) + ', intento ' + L.k).join(' · ') + ')');
+          return { ok: true };
         }
         // (lente pausa) un freno que está terminando de desmontarse (Frenar / freno de cuenta) no se «sigue» a mitad de camino: borraría el freno y la corrida igual terminaría frenada
         // → se ESPERA a que termine de frenar (unos cientos de ms) y recién entonces se sigue como una corrida parada
-        if (corriendo && (alarma || parar)) {
+        if (corriendo && (alarma || parar || cerrando)) {   // (0.6.1 G1) + cerrando: terminó o frenó por un Stop sin `parar`
           for (let i = 0; i < 100 && corriendo; i++) await raw(50);
           if (corriendo) return { ok: false, error: 'Está terminando de frenar: probá de nuevo en un momento' };
         }
         // (lente pausa) si no puede arrancar (otro proyecto, otra pestaña, sin lista) el Seguir FALLA sin tocar nada: el freno de cuenta sigue puesto
         if (!corriendo) {
-          const no = await puedoArrancar();
+          const no = await puedoArrancar(c.origen);
           if (no) return { ok: false, error: no };
         }
         if (traba) {
+          // (27-10 v2j) la espera del toast de la v2i ya no hace falta: el límite no frena; un DESAFÍO todavía a la vista vuelve a frenar
           await S.remove('frenoCuenta');
           // Leandro miró: la cuenta de rechazos arranca de cero. (lente pausa) también tras una recarga: la ventana vive en el storage y la traba ya no dice «rechazos»
           const vSt = ((await leer('run')) || {}).ventana || [];
@@ -2220,7 +3062,7 @@
           if (pausa) pausa.soloPanel = false;
         }
         if (!corriendo) {
-          principal();
+          principal().catch(silencio);   // (0.6.0 v2l) huérfano a mitad de la corrida: su catch/finally ya no tiene storage
           return { ok: true };
         }
         if (mano) { pausa = null; levantadas++; mano.res(); return { ok: true }; }
@@ -2235,6 +3077,7 @@
           if (mano) mano.rej(new Aplazar('pausa'));
           setRun({ estado: 'pausa', msg: pausa.motivo, ...(delPanel ? { soloPanel: 'Pausaste vos desde el panel: seguí vos (tocá Seguir)' } : {}) });
           log('Pausa pedida');
+          logEnFlow('pausa');   // (27-10 v2i)
         }
         return { ok: true };
       case 'frenar':
@@ -2248,17 +3091,18 @@
         const n = Math.round(Number(c.n));
         if (!(n >= 1 && n <= it.n)) return { ok: false, error: 'número 1 a ' + it.n };
         ELECCION.set(it.id, n);
+        if (c.de_leandro && c.origen !== 'panel') ELECCION_DE.set(it.id, 'Leandro, por chat'); else ELECCION_DE.delete(it.id);
         return { ok: true, item: it.id, n };
       }
       // (lente nombres) rehacer/alternar borra la elección pendiente del ítem (al recibir la orden Y al aplicarla): un número elegido con la lista VIEJA no se aplica a las imágenes nuevas
       case 'reintentar': {
         const sinEl = () => { for (const id of c.fallados ? [...ELECCION.keys()] : c.items || []) ELECCION.delete(id); };
         sinEl();
-        return corriendo ? enCola(() => { sinEl(); return CF.reintentar(S, c); }) : CF.reintentar(S, c);
+        return corriendo ? enCola(() => { sinEl(); return reintentarPuente(c); }) : reintentarPuente(c);
       }
       case 'alternar':
         ELECCION.delete(c.item);
-        return corriendo ? enCola(() => { ELECCION.delete(c.item); return alternar(c.item, c.origen); }) : alternar(c.item, c.origen);
+        return corriendo ? enCola(() => { ELECCION.delete(c.item); return alternarPuente(c.item, c.origen); }) : alternarPuente(c.item, c.origen);
       case 'ping':
         return { ok: true, corriendo, url: location.href };
       // (27-10 v2g) lo que sólo esta pestaña sabe (en memoria): ¿se puede recargar / subir ahora?
@@ -2272,7 +3116,7 @@
           if (mano) m.push('espera tu mano: ' + String(msgEspera || '').slice(0, 80));
           const v = gruposActivos().filter((a) => a.g.clic && !a.g.completo);
           if (v.length) m.push('generándose o dudoso: ' + v.map((a) => CF.etiqueta(a.item)).join(', '));
-          if (gruposActivos().some((a) => a.campo === 'g_vid' && a.g.completo && !a.p.vid_bajado && !parado(a.p))) m.push('hay videos listos para bajar');
+          if (gruposActivos().some((a) => a.campo === 'g_vid' && a.g.completo && !a.p.vid_bajado && !parado(a.p))) m.push(CFG.bajarVideos ? 'hay videos listos para bajar' : 'hay videos listos (los anoto en Flow)');
         }
         return { ok: true, corriendo, motivos: m };
       }
@@ -2337,6 +3181,7 @@
       aLaVez: [1, 2, 3].includes(c.aLaVez) ? c.aLaVez : V.a_la_vez || 3,
       producto: c.producto || 'auto',
       avisos: c.avisos !== undefined ? c.avisos : V.avisos !== false,
+      bajarVideos: c.bajarVideos === true,   // (0.6.1 v2q) APAGADO por defecto: los videos los baja Leandro
     };
   }
 
@@ -2367,13 +3212,22 @@
     if (run && CF.ACTIVOS.includes(run.estado) && (run.tabId === TAB || !CF.vivo(run))) {
       const como = run.tabId === TAB ? 'Se recargó la pestaña' : 'Se cortó (¿se cerró Chrome?)';
       // 26-10 v2d (H3): la pestaña pudo irse a «Verificá que sos vos» de Google y volver: no sé qué pasó → sigue SÓLO Leandro, desde el panel
-      await setRun({ estado: 'pausa', tabId: TAB, mano: false, msg: como + ': tocá Seguir y retomo donde quedó (no reenvío nada)', soloPanel: como + ': mirá Flow y tocá Seguir (sólo desde el panel)' });
+      // (27-10 v2j, Leandro) ya no es sólo panel: Claude puede Seguir por el puente (antes mira con `estado`)
+      await setRun({ estado: 'pausa', tabId: TAB, mano: false, msg: como + ': Seguir (Claude por el puente o vos en el panel) y retomo donde quedó (no reenvío nada)' + (await textoMemLimite()), limite: null });
       await log(como + ' · en pausa hasta Seguir');
+      await logEnFlow('frenada');   // (27-10 v2i) hasta Seguir no se mira nada: lo que genera se toma al seguir
       // corrida viva cortada Y la pestaña llega de una página de Google (accounts / «sorry») → freno de CUENTA (rojo, con el motivo)
       // (un F5 conserva el referrer de la 1.ª carga: sólo cuenta una navegación nueva, no 'reload' ni 'back_forward')
       await frenoSiVuelveDeGoogle(como);
     } else if (run && run.estado === 'frenado') {   // (lente cuenta) también la corrida FRENADA (Frenar, error): si la pestaña vuelve de Google, el puente no la arranca
       await frenoSiVuelveDeGoogle('Corrida frenada: pestaña nueva');
+    }
+    // (27-10 v2j) un freno de la 0.4.x por un LÍMITE de uso (hoy espera, no freno) se saca al cargar: así Claude puede Seguir
+    const fcv = await leer('frenoCuenta');
+    const tfc = fcv && fcv.texto ? norm(fcv.texto) : '';
+    if (tfc && SEN_LIMITE().length && conocida(tfc, SEN_LIMITE().concat(SEN_LIMITE_PAGINA())) && !conocida(tfc, SEN_CUENTA()) && !/puntos|recaptcha|costo|google/.test(norm(fcv.motivo || ''))) {
+      await S.remove('frenoCuenta');
+      await log('· el freno viejo «' + String(fcv.texto).slice(0, 120) + '» era un LÍMITE de Flow: desde la 0.5.0 es una espera, no un freno (lo saqué; Seguir: Claude o vos)');
     }
     // el puente: la pestaña despierta al service worker cada pocos segundos (así consulta al puente)
     const tick = setInterval(() => {
@@ -2381,4 +3235,13 @@
     }, 1000 * ((V.puente && V.puente.tick_s) || 3));
   }
   iniciar().finally(() => { listo = true; });
+
+  // (0.6.0 v2l) LECTORES sin efectos para mirar.js (el otro content script; mismo mundo aislado, la página no los ve):
+  // los MISMOS que usa la cola (tarjetas, avisos, desafío, costo), así `puente_flow.py mirar` ve lo que ve la extensión
+  const dueñoDe = (root) => { for (const [k, m] of MEM) for (const A of m.anclas) if (A.isConnected && (A === root || A.contains(root) || root.contains(A))) return k; return null; };
+  window.ColaFlowLeer = Object.freeze({
+    listo: () => !!SEL && !huerfano, sel: () => SEL, corriendo: () => corriendo, huerfano: () => huerfano || esHuerfano(),
+    tiles, textosAviso, señalCuenta, señalAviso: typeof señalAviso === 'function' ? señalAviso : null, hayDesafio, costos,
+    textoSuelto, tituloTarjeta, esFavorito, enComposer, dueñoDe, txt, vis, norm,
+  });
 })();

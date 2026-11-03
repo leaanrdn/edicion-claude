@@ -3,7 +3,9 @@
 //   H3 freno-url · freno-referrer · H4 freno-desconocido · H15 freno-alarma-puente · H17 freno-costo
 // (Los del revisor puente-tras-recarga y desconocido-cuenta viven en escenarios_v2c.js.) Fallan en la base, pasan con el arreglo.
 const E = {
-  async 'freno-url'() {   // H3: cambia la ruta de la pestaña con la corrida viva → frenada SÓLO PANEL: el PUENTE no puede Empezar ni Seguir
+  // (27-10 v2m, regla Leandro 27-10 ~13:40) ANTES: cambio de página = frenada SÓLO PANEL y el puente rechazado ×4. AHORA: frena
+  // igual (nada sale en la otra ruta) pero SIN sólo-panel; en la otra ruta el puente no arranca nada; al volver, Claude sigue
+  async 'freno-url'() {   // H3: cambia la ruta de la pestaña con la corrida viva → frenada (sin clics en la otra ruta); al volver el PUENTE sigue
     await cargar({ ugc: 4 });
     await panel('empezar');
     await hasta(() => ENVIOS.length === 2, 30e3, '2 envíos');
@@ -12,36 +14,31 @@ const E = {
     W.history.pushState({}, '', url0 + '/edit');   // otra ruta del proyecto (la pestaña se fue a otra pantalla de Flow)
     await hasta(() => estado() === 'frenado', 15e3, 'frenada por el cambio de página');
     chequeo(/Cambió la página/.test(run().msg || ''), 'msg: ' + run().msg);
-    chequeo(!!run().soloPanel, 'sin soloPanel tras el cambio de URL: ' + JSON.stringify(run().soloPanel));
+    chequeo(!run().soloPanel, 'soloPanel tras el cambio de URL (regla 27-10: el puente puede seguir): ' + JSON.stringify(run().soloPanel));
     const f = await SW.actual.ctx.foto();
-    chequeo(!!f.solo_panel, '/estado sin solo_panel');
+    chequeo(!f.solo_panel, '/estado con solo_panel tras el cambio de URL');
     const n1 = ENVIOS.length;
-    for (const acc of ['seguir', 'empezar']) {
-      const r = await puente(acc);
-      chequeo(r && !r.ok && /Leandro/.test(r.error || ''), 'el PUENTE pudo ' + acc + ' tras el cambio de URL: ' + JSON.stringify(r));
-    }
-    W.history.pushState({}, '', url0);   // Leandro vuelve al proyecto
-    for (const acc of ['seguir', 'empezar']) {
-      const r = await puente(acc);
-      chequeo(r && !r.ok && /Leandro/.test(r.error || ''), 'el PUENTE pudo ' + acc + ' al volver al proyecto: ' + JSON.stringify(r));
-    }
     await esperar(2500);
-    chequeo(ENVIOS.length === n1 && estado() === 'frenado', 'envíos ' + n1 + '→' + ENVIOS.length + ' · estado ' + estado());
-    const r = await panel('empezar');   // el panel sí
-    chequeo(r && r.ok, 'empezar del panel: ' + JSON.stringify(r));
-    await hasta(() => estado() === 'terminado', 150e3, 'terminado tras Empezar del panel');
+    chequeo(ENVIOS.length === n1 && estado() === 'frenado', 'salió algo en la OTRA ruta: envíos ' + n1 + '→' + ENVIOS.length + ' · estado ' + estado());
+    W.history.pushState({}, '', url0);   // vuelve al proyecto
+    await esperar(800);
+    const r = await puente('seguir');   // Claude (antes lo mira con `estado`)
+    chequeo(r && r.ok, 'seguir del PUENTE al volver al proyecto: ' + JSON.stringify(r));
+    await hasta(() => estado() === 'terminado', 150e3, 'terminado tras el Seguir del puente');
     chequeo(!run().soloPanel, 'soloPanel sigue puesto al terminar: ' + JSON.stringify(run().soloPanel));
     chequeo(ENVIOS.length === 4 && BAJADO.length === 12, 'envíos ' + ENVIOS.length + ' bajados ' + BAJADO.length);
     verdadOk();
-    return 'frenada con ' + n1 + ' envíos · puente rechazado ×4 · panel sigue · total ' + ENVIOS.length;
+    return 'frenada con ' + n1 + ' envíos · nada en la otra ruta · el puente sigue · total ' + ENVIOS.length;
   },
   async 'freno-desconocido'() {   // H4: aviso DESCONOCIDO (modal sin palabras de ninguna lista, o con una palabra de error_debil) → pausa SÓLO PANEL; uno de la lista sigue siendo pausa suave
     await cargar({ ugc: 5 });
     await panel('empezar');
     await hasta(() => ENVIOS.length === 1, 30e3, '1 envío');
     const casos = [
-      ['modal sin palabras de ninguna lista', 'dialog', '', '<h2>Mantenimiento</h2><p>Flow se reinicia a las 3 de la mañana.</p><button>Entendido</button>', true],
-      ['status con «failed» (error_debil)', 'status', 'Sync failed for 2 projects.', '', true],
+      // (27-10 v2o, regla de Leandro 27-10 ~13:40: Claude sigue «también tras un error nuevo») antes `true` (H4: sólo panel);
+      // ahora pausa suave que el puente sigue. Sigue exigiendo 0 envíos en la pausa (chequeo «mandó en la pausa»)
+      ['modal sin palabras de ninguna lista', 'dialog', '', '<h2>Mantenimiento</h2><p>Flow se reinicia a las 3 AM.</p><button>Entendido</button>', false],
+      ['status con «failed» (error_debil)', 'status', 'Sync failed for 2 projects.', '', false],
       // (de la lista «fallo» pero NO de las frases de tarjeta: tiles() toma por tarjeta de error cualquier texto del body con «algo salió mal»…)
       ['error de la LISTA («no disponible»)', 'status', 'Función no disponible por ahora.', '', false],
     ];
@@ -79,7 +76,7 @@ const E = {
   async 'freno-alarma-puente'() {   // H15: el freno de cuenta está en memoria aunque el storage no lo tenga (dispararCuenta no espera su S.set) → el puente no sigue
     await cargar({ ugc: 3 });
     let a = null;
-    FLOW.alEnviar = (g) => (g === 1 ? { alClic: () => { a = aviso('alert', 'Límite de uso alcanzado. Vuelve a intentarlo más tarde.'); } } : null);
+    FLOW.alEnviar = (g) => (g === 1 ? { alClic: () => { a = aviso('alert', 'Detectamos actividad inusual en tu cuenta. Verifica que eres tú.'); } } : null);
     await panel('empezar');
     await hasta(() => a, 30e3, 'aviso puesto');
     if (!a) return '';
@@ -145,12 +142,13 @@ const E = {
     REF = 'https://www.google.com/';   // 2) corrida viva cortada, pero llega de una búsqueda de Google: pausa sólo-panel, sin freno de cuenta
     await recargar();
     await hasta(() => estado() === 'pausa' && /recarg/i.test(run().msg || ''), 8e3, 'en pausa tras recargar (referrer de Google, no de cuentas)');
-    chequeo(!!run().soloPanel && !store.frenoCuenta, 'referrer de búsqueda: soloPanel ' + JSON.stringify(run().soloPanel) + ' · frenoCuenta ' + JSON.stringify(store.frenoCuenta));
+    // (27-10 v2o, regla 27-10 ~13:40: tras una recarga el puente sigue) antes: soloPanel (H3). Ahora pausa normal, sin freno de cuenta
+    chequeo(!run().soloPanel && !store.frenoCuenta, 'referrer de búsqueda: soloPanel ' + JSON.stringify(run().soloPanel) + ' · frenoCuenta ' + JSON.stringify(store.frenoCuenta));
     REF = 'https://accounts.google.com/';   // 2b) F5 (navegación 'reload'): el referrer es el de la 1.ª carga, no una visita nueva a Google → sin freno de cuenta
     W.performance.getEntriesByType = (t) => (t === 'navigation' ? [{ type: 'reload' }] : []);
     await recargar();
     await hasta(() => estado() === 'pausa' && /recarg/i.test(run().msg || ''), 8e3, 'en pausa tras un F5 con referrer de cuentas');
-    chequeo(!!run().soloPanel && !store.frenoCuenta, 'F5 con referrer viejo de Google: soloPanel ' + JSON.stringify(run().soloPanel) + ' · frenoCuenta ' + JSON.stringify(store.frenoCuenta));
+    chequeo(!run().soloPanel && !store.frenoCuenta, 'F5 con referrer viejo de Google (v2o: pausa normal): soloPanel ' + JSON.stringify(run().soloPanel) + ' · frenoCuenta ' + JSON.stringify(store.frenoCuenta));
     delete W.performance.getEntriesByType;
     // 3) corrida viva cortada Y llega de accounts.google.com (navegación nueva) → freno de cuenta
     await recargar();

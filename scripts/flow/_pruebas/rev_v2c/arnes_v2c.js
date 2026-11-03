@@ -31,6 +31,12 @@ if (MODO === 'todos' || MODO.includes(',')) {
   });
   return;
 }
+// (0.6.1 G4, pedido de V-final) UN escenario suelto no tenía tope (el lote de arriba mata a los 300 s): una corrida colgada quedaba
+// viva para siempre. Mismo tope acá, con su VEREDICTO FALLA a la vista. MAQ_TOPE_S=<s> lo cambia; 0 lo apaga.
+{
+  const tope = +(process.env.MAQ_TOPE_S || 300);
+  if (tope > 0) setTimeout(() => { console.log(`VEREDICTO ${MODO} FALLA · tope de ${tope} s sin veredicto (colgado)`); process.exit(1); }, tope * 1000).unref();
+}
 
 const { JSDOM } = require('C:/Users/user/Downloads/EdicionClaude/hyperframes/node_modules/.bun/jsdom@29.1.1/node_modules/jsdom');
 const EXT = path.resolve(EXTARG) + path.sep;
@@ -129,7 +135,14 @@ function bajar(item) {
   if (C.det[0](item, sug) !== true && !r) sug();
   return item.id;
 }
+// (0.6.1 v2q) «bajar videos» viene APAGADO por defecto; las pruebas viejas prueban el camino de BAJAR: la opción se PRENDE
+// EXPLÍCITA en el arranque (el 1.er arrancarSW, después del `store.cfg = …` de cada escenarios_*.js). Las de v2q la dejan
+// como viene (BAJAR_EN_ARRANQUE = false en escenarios_v2q.js).
+let BAJAR_EN_ARRANQUE = true;
+let arrancoSW = false;
 function arrancarSW() {
+  if (!arrancoSW && BAJAR_EN_ARRANQUE) store.cfg = { ...(store.cfg || {}), bajarVideos: true };
+  arrancoSW = true;
   const C = nuevoCtx('sw', { setTimeout, setInterval, clearTimeout, clearInterval });
   Object.assign(C, { det: [], dl: [], detach: [], alarm: [], notif: [] });
   const chrome = {

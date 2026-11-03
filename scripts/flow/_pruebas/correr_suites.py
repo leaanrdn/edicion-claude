@@ -2,7 +2,8 @@
 Sin Chrome ni Flow. 0 tokens. Las 6 suites corren a la vez (≈ 2·J + 4 procesos node/python, ≈ 150-250 MB c/u).
 
   python -I -X utf8 scripts/flow/_pruebas/correr_suites.py [--raiz <carpeta que tiene scripts/flow>] [--rev2c <carpeta>]
-      [--solo cortes,flow,rev,puente,panel,rev2c] [--j 2] [--puerto 8810] [--base <raiz de la base>/_suites]
+      [--solo cortes,flow,rev,puente,control,panel,rev2c] [--j 2] [--puerto 8810] [--base <raiz de la base>/_suites]
+(0.6.0 v2n) suite «control» = prueba_control.py (puente_control.py), en el puerto P+11.
 
 --raiz   default = la copia donde vive este archivo (…/scripts/flow/_pruebas/ → 3 carpetas arriba).
 --rev2c  carpeta de la maqueta del revisor v2c (maqueta_rev_v2c.js; corre también cada maqueta_<grupo>.js de ahí, con su
@@ -29,6 +30,15 @@ AQUI = Path(__file__).resolve().parent
 REV_MODOS = ["reintentar", "clicperdido", "rerender", "pausa", "pausasec", "pausacambio", "errorcodigo", "doble"]
 ROJO_REV = re.compile(r"EXCEPCI[OÓ]N|EQUIVOCAD|\bFALLA\b|DUPLICAD|2 veces|CRUZAD", re.I)   # (26-10) \bFALLA\b: «reintentar FALLADOS →» daba un rojo falso
 SIN_VENTANA = 0x08000000 if os.name == "nt" else 0
+# (0.6.1 fusión 28-10) ENSAYOS de actualización 0.4.0 → 0.6.1 (T2 / T2-bis): maqueta_v2s.js y maqueta_v2b.js necesitan un storage REAL
+# generado con la 0.4.0 + insumos de H29 (_ensayo/, _ensayo2/) que NO viven en el árbol, fijan puertos 9010-9029 y tardan; el glob
+# `maqueta_*.js` de rev2c los habría corrido y dado un rojo falso («falta el storage»). Se corren aparte (ver el encabezado de cada una).
+ENSAYOS_APARTE = {"maqueta_v2s.js", "maqueta_v2b.js"}
+
+
+def maquetas_rev2c(rev2c):
+    """Las maquetas que rev2c corre sola: todo `maqueta_*.js` de la carpeta menos los ensayos de actualización (ENSAYOS_APARTE)."""
+    return [m for m in sorted(Path(rev2c).glob("maqueta_*.js")) if m.name not in ENSAYOS_APARTE]
 
 
 def correr(cmd, env=None, timeout=1800):
@@ -65,7 +75,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--raiz", default=str(AQUI.parents[2]))
     ap.add_argument("--rev2c")
-    ap.add_argument("--solo", default="cortes,flow,rev,puente,panel,rev2c")
+    ap.add_argument("--solo", default="cortes,flow,rev,puente,control,panel,rev2c")
     ap.add_argument("--j", type=int, default=2)
     ap.add_argument("--puerto", type=int, default=8810)
     ap.add_argument("--base")
@@ -87,13 +97,15 @@ def main():
             return correr(["node", str(pru / "maqueta_flow_v2.js"), "todos"], env)
         if nombre == "puente":
             return correr([sys.executable, "-I", "-X", "utf8", str(pru / "prueba_puente.py")], env, 600)
+        if nombre == "control":   # 0.6.0 (v2n): mirar · captura · pestanas · f5 · enfocar · abrir · huellas · modelo fijo (puerto P+11)
+            return correr([sys.executable, "-I", "-X", "utf8", str(pru / "prueba_control.py")], env, 600)
         if nombre == "panel":
             return correr(["node", str(pru / "prueba_panel.js")], env, 600)
         if nombre == "rev2c":   # la del revisor + cada maqueta_<grupo>.js de la misma carpeta (su `todos` = su MAQ_ESCS)
             if not rev2c:
                 return 2, "SIN maqueta_rev_v2c.js (--rev2c)", 0.0
             partes, cod, t = [], 0, 0.0
-            for m in sorted(rev2c.glob("maqueta_*.js")):
+            for m in maquetas_rev2c(rev2c):
                 c, o, d = correr(["node", str(m), "todos", str(ext), "--j", str(a.j)], env)
                 partes.append(f"### {m.name}\n{o}")
                 cod, t = max(cod, c), t + d

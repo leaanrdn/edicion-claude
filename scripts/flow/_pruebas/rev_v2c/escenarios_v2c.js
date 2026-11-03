@@ -20,7 +20,7 @@ const E = {
     await cargar({ ugc: 2, aLaVez: 1 });
     let a = null;
     FLOW.demoraBajada = (k) => (k === 1 ? 3000 : 120);
-    FLOW.alCalidad = (k) => { if (k === 1) setTimeout(() => { a = aviso('status', 'Límite de uso alcanzado. Vuelve a intentarlo más tarde.'); }, 300); };
+    FLOW.alCalidad = (k) => { if (k === 1) setTimeout(() => { a = aviso('status', 'Detectamos actividad inusual en tu cuenta. Verifica que eres tú.'); }, 300); };
     await panel('empezar');
     await hasta(() => a, 60e3, 'aviso puesto');
     if (!a) return '';
@@ -62,7 +62,7 @@ const E = {
     chequeo(!gA.llegada, A.id + ' (IMAGEN que nunca se generó) se quedó con las tarjetas del VIDEO ' + B.id + ': atrib=' + gA.atrib + ' · estado ' + prog(A.id).estado + ' · B ' + prog(B.id).estado + '/' + (gB.atrib || '-'));
     return 'A ' + prog(A.id).estado + '/' + (gA.atrib || '-') + ' · B ' + prog(B.id).estado + '/' + (gB.atrib || '-');
   },
-  async 'puente-tras-recarga'() {   // H3: la pestaña salió de Flow (p. ej. «Verificá que sos vos» de Google) y volvió → ¿el PUENTE sigue?
+  async 'puente-tras-recarga'() {   // H3 → (27-10 v2k, Leandro 13:40) tras un corte (recarga) el PUENTE SÍ sigue (Claude opera la generación); un desafío a la vista lo frena aparte
     await cargar({ ugc: 4 });
     await panel('empezar');
     await hasta(() => ENVIOS.length === 3, 30e3, '3 en vuelo');
@@ -71,16 +71,15 @@ const E = {
     await hasta(() => estado() === 'pausa', 8e3, 'en pausa tras recargar');
     const n0 = ENVIOS.length;
     const r = await puente('seguir');
-    chequeo(r && !r.ok, 'tras un corte (pudo ser un desafío de Google FUERA de Flow) el PUENTE pudo seguir: ' + JSON.stringify(r));
-    await esperar(8000);
-    chequeo(ENVIOS.length === n0, (ENVIOS.length - n0) + ' envío(s) por orden del puente tras la recarga');
-    return 'puente seguir ok=' + !!(r && r.ok) + ' · envíos ' + n0 + '→' + ENVIOS.length;
+    chequeo(r && r.ok, 'tras una recarga (sin desafío a la vista) el PUENTE no pudo seguir: ' + JSON.stringify(r));
+    await hasta(() => estado() !== 'pausa', 30e3, 'la corrida sale de la pausa tras el Seguir del puente');   // (3 en vuelo tras F5 → puede quedar ambiguo: eso lo resuelve Leandro)
+    return 'puente seguir ok=' + !!(r && r.ok) + ' · envíos ' + n0 + '→' + ENVIOS.length + ' · ' + estado();
   },
   async 'desconocido-cuenta'() {   // H4: aviso de cuenta con palabras FUERA de las listas → pausa suave que el PUENTE levanta y sigue con el aviso a la vista
     await cargar({ ugc: 4 });
     await panel('empezar');
     await hasta(() => ENVIOS.length === 2, 30e3, '2 envíos');
-    const a = aviso('status', 'Superaste el límite de generaciones de hoy. Vuelve a intentarlo en 3 horas.');
+    const a = aviso('status', 'Detectamos actividad inusual en tu cuenta. Vuelve a intentarlo en 3 horas.');
     await hasta(() => ['pausa', 'frenado'].includes(estado()), 15e3, 'pausa o freno');
     chequeo(!!store.frenoCuenta, 'no es FRENO DE CUENTA (' + estado() + ': ' + String(run().msg || '').slice(0, 80) + ')');
     const r = await puente('seguir');
@@ -122,7 +121,7 @@ const E = {
     await cargar({ ugc: 2 });
     let a = null;
     let n0 = 0;
-    FLOW.alMenu = (t, k) => { if (k === 1) { n0 = TECLAS.length; a = aviso('dialog', '', { attrs: { 'aria-modal': 'true' }, html: '<h2>Límite alcanzado</h2><p>Llegaste al límite diario de generaciones.</p>' }); } };
+    FLOW.alMenu = (t, k) => { if (k === 1) { n0 = TECLAS.length; a = aviso('dialog', '', { attrs: { 'aria-modal': 'true' }, html: '<h2>Verifica que eres tú</h2><p>Detectamos actividad inusual en tu cuenta.</p>' }); } };
     d.addEventListener('keydown', (e) => { if (e.key === 'Escape' && a && a.el.isConnected) { a.el.remove(); NOTAS.push(seg() + ' Escape CERRÓ el diálogo de cuenta'); } });
     await panel('empezar');
     await hasta(() => a, 40e3, 'aviso puesto');

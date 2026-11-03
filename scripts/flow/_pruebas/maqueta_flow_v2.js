@@ -18,7 +18,7 @@ const { JSDOM } = require('C:/Users/user/Downloads/EdicionClaude/hyperframes/nod
 const EXT = path.join(__dirname, '..', 'extension-v2') + path.sep;
 const PUENTE = path.join(__dirname, '..', 'puente_flow.py');
 const MODO = process.argv[2] || 'paralelo';
-const MODOS = ['paralelo', 'cola', 'abajo', 'rehace', 'rehace-prompt', 'rehace-sin', 'costo', 'error'];
+const MODOS = ['paralelo', 'cola', 'abajo', 'rehace', 'rehace-prompt', 'rehace-sin', 'costo', 'error', 'cola-en-flow'];   // (0.6.1 v2q) cola-en-flow: «bajar videos» como viene (apagado)
 
 if (MODO === 'todos') {
   (async () => {
@@ -28,7 +28,9 @@ if (MODO === 'todos') {
       const out = await new Promise((res) => execFile(process.execPath, [__filename, m], { windowsHide: true, timeout: 240e3, maxBuffer: 20e6 }, (e, so, se) => res(String(so) + String(se))));
       const v = (out.match(/^VEREDICTO .*$/m) || ['VEREDICTO ' + m + ' FALLA (sin veredicto)\n' + out.slice(-1500)])[0];
       if (!/ OK/.test(v)) malos++;
-      console.log(v + ` (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
+      // (27-10 v2p) con FALLA, también sus renglones «  - …» (antes se perdían: el log de la suite no decía el motivo)
+      const det = / OK/.test(v) ? '' : (out.match(/^ {2}- .*$/gm) || []).slice(0, 12).join('\n');
+      console.log(v + ` (${((Date.now() - t0) / 1000).toFixed(0)} s)` + (det ? '\n' + det : ''));
     }
     process.exit(malos ? 1 : 0);
   })();
@@ -37,6 +39,7 @@ if (MODO === 'todos') {
 
 const REHACE = MODO.startsWith('rehace');
 const REUT = MODO === 'rehace' || MODO === 'paralelo';
+const AVISO_TARDE = +process.env.COLA_FLOW_AVISO_TARDE_MS || 0;   // (28-10 F0) para REPRODUCIR la carrera: el aviso llega N ms después (como bajo carga: content.js avisa tras log(fin) + manifiestosCorrida y bg() va al SW)
 const PUERTO = +process.env.COLA_FLOW_MAQUETA_PUERTO || 8799;   // copias corriendo a la vez: otro puerto por copia
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'colaflow-maq-'));
 const DESCARGAS = path.join(TMP, 'Downloads');
@@ -136,7 +139,7 @@ function chromeDe(ctx) {
     action: { async setBadgeText(o) { if (BADGE[BADGE.length - 1] !== o.text) BADGE.push(o.text); }, async setBadgeBackgroundColor() {}, async setTitle(o) { TITULO.v = o.title; } },
     sidePanel: { setPanelBehavior: async () => {} },
     alarms: { get: async () => null, create: () => {}, onAlarm: alarmas },
-    notifications: { create: async (id, o) => { AVISOS.push({ id, ...o }); return id; }, clear: async () => true, onClicked: notifClic },
+    notifications: { create: async (id, o) => { if (AVISO_TARDE) await esperar(AVISO_TARDE); AVISOS.push({ id, ...o }); return id; }, clear: async () => true, onClicked: notifClic },
     debugger: {
       onDetach: detEv, async attach() {}, async detach() {},
       async sendCommand(t, m, p) {
@@ -374,7 +377,8 @@ const panel = (tipo, extra) => new Promise((res) => bgMsg.ls[0]({ type: 'orden',
       srv = spawn('python', ['-I', '-X', 'utf8', PUENTE, 'servidor'], { env: ENV, windowsHide: true, stdio: 'ignore' });
       for (let i = 0; i < 40 && !(await cli('estado')).out.includes('Puente'); i++) await esperar(250);
     }
-    store.cfg = { pausaAccion: [0, 0], pausaEnvio: [0, 0] };
+    // (0.6.1 v2q) los modos viejos prueban el camino de BAJAR: la opción, prendida · `cola-en-flow` = como viene (apagada)
+    store.cfg = { pausaAccion: [0, 0], pausaEnvio: [0, 0], ...(MODO === 'cola-en-flow' ? {} : { bajarVideos: true }) };
     W.chrome = chromeDe('ct');
     W.eval(fs.readFileSync(EXT + 'comun.js', 'utf8'));
     W.eval(fs.readFileSync(EXT + 'content.js', 'utf8'));
@@ -399,7 +403,7 @@ const panel = (tipo, extra) => new Promise((res) => bgMsg.ls[0]({ type: 'orden',
       r = await cli('empezar', '--esperar', '20');
       chequeo(r.code === 0, 'CLI empezar: ' + r.out.trim().slice(0, 200));
     } else {
-      if (MODO === 'cola') {
+      if (MODO === 'cola' || MODO === 'cola-en-flow') {
         await CF.cargarCola(S, { cola: COLA });
       } else {
         await CF.cargarPegado(S, { tipo: 'broll', texto: MODO === 'error' || MODO === 'costo' ? BROLL.split('\n\n')[0] : BROLL, carpeta: MODO === 'abajo' ? 'H29/ad2' : '' });
@@ -480,6 +484,8 @@ const panel = (tipo, extra) => new Promise((res) => bgMsg.ls[0]({ type: 'orden',
       chequeo(nEnvios(true) === items.filter((i) => i.tipo !== 'imagen').length, 'videos enviados de más o de menos');
       chequeo(nEnvios(false) === items.filter((i) => i.prompt_imagen).length, 'imágenes enviadas de más o de menos');
       if (!REHACE) chequeo(maxVuelo >= 3, 'nunca hubo 3 a la vez (máx ' + maxVuelo + ')');
+      // (28-10 F0) el aviso sale DESPUÉS de estado=terminado (content.js: setRun → log(fin) → manifiestosCorrida → avisar → bg() al SW): bajo carga (suite con --j 2) llegaba tarde → se ESPERA (10 s)
+      for (let i = 0; i < 40 && !AVISOS.some((a) => a.id === 'colaflow-terminado'); i++) await esperar(250);
       chequeo(AVISOS.some((a) => a.id === 'colaflow-terminado'), 'sin aviso de «terminó»');
       for (const it of items) { const p = prog[it.id] || {}; chequeo(p.t_inicio && p.t_fin && (p.t_vid_enviada || p.t_img_enviada) && p.t_bajado, it.id + ': faltan horas'); }
     }
@@ -511,6 +517,43 @@ const panel = (tipo, extra) => new Promise((res) => bgMsg.ls[0]({ type: 'orden',
         const m = JSON.parse(fs.readFileSync(path.join(dir, 'c9-HOOK.json'), 'utf8'));
         chequeo(m.variantes.length === 3 && m.horas.envio_video && m.horas.videos_listos && m.a_la_vez === 3, 'manifiesto c9-HOOK sin horas/variantes');
       }
+    }
+    if (MODO === 'cola-en-flow') {   // (0.6.1 v2q) POR DEFECTO: 0 videos bajados, la IMAGEN elegida sí; listo en Flow + huellas
+      chequeo(store.cfg.bajarVideos === undefined, 'la prueba tiene que arrancar con la opción como viene: ' + JSON.stringify(store.cfg));
+      chequeo(run.estado === 'terminado' && /✓ LISTA TERMINADA BIEN/.test(run.msg || '') && /en Flow: los bajás vos/.test(run.msg || ''), 'no terminó bien: ' + run.estado + ' ' + (run.msg || ''));
+      for (const it of items) chequeo((prog[it.id] || {}).estado === 'hecho', `${it.id}: ${(prog[it.id] || {}).estado} ${(prog[it.id] || {}).error || ''}`);
+      chequeo(!BAJADO.some((b) => /\.mp4$/.test(b.final)), 'bajó videos con la opción apagada: ' + BAJADO.map((b) => b.final).join(' '));
+      const imgs = items.filter((i) => i.tipo === 'imagen');
+      chequeo(BAJADO.length === imgs.length && imgs.every((i) => BAJADO.some((b) => b.final === `H99/ad9/_variantes/${i.id}__v1.png`)), 'la imagen elegida no bajó con su nombre: ' + BAJADO.map((b) => b.final).join(' '));
+      chequeo(nEnvios(true) === items.filter((i) => i.tipo !== 'imagen').length && nEnvios(false) === items.filter((i) => i.prompt_imagen).length, 'envíos de más o de menos: ' + resumenLinea);
+      const dir = path.join(DESCARGAS, 'H99', '_flow', 'extension');
+      for (const it of items.filter((i) => i.tipo !== 'imagen')) {
+        const p = prog[it.id] || {};
+        const ef = p.en_flow || {};
+        chequeo(ef.n === 3 && (ef.tarjetas || []).length === 3 && new Set(ef.tarjetas).size === 3 && !p.vid_bajado && !Object.keys(p.bajados || {}).length && !p.t_bajado, `${it.id}: en_flow ${JSON.stringify(ef)} · bajados ${JSON.stringify(p.bajados || {})}`);
+        chequeo((store.log || []).some((l) => l.includes('✓ Listo · ' + it.id + ' · 3 videos en Flow — los bajás vos')), it.id + ': sin «✓ Listo · … en Flow — los bajás vos» en el registro');
+        const mf = path.join(dir, it.id + '.json');
+        const txt = fs.existsSync(mf) ? fs.readFileSync(mf, 'utf8') : '';
+        const m = txt ? JSON.parse(txt) : {};
+        chequeo(m.variantes && m.variantes.length === 0 && m.en_flow && JSON.stringify(m.en_flow.tarjetas) === JSON.stringify(ef.tarjetas), it.id + ': manifiesto sin en_flow/huellas: ' + txt.slice(0, 300));
+        chequeo(!/https?:|cookie|token/i.test(txt) && !/https?:|flow\.google|=s\d/i.test(JSON.stringify(ef)), it.id + ': una URL/cookie/token en el manifiesto o en las huellas');
+      }
+      const f = await bgCtx.foto();
+      chequeo(f.cfg.bajarVideos === false && f.items.filter((i) => i.en_flow).length === 3, '/estado: cfg.bajarVideos o en_flow: ' + JSON.stringify(f.cfg) + ' ' + f.items.map((i) => i.id + ':' + JSON.stringify(i.en_flow)).join(' '));
+      // sin reenvíos: `reintentar --fallados` no lo toma y un Empezar de nuevo no manda nada
+      const rf = await CF.reintentar(S, { fallados: true, origen: 'puente' });
+      chequeo(rf.ok && rf.reintentar.length === 0, 'reintentar --fallados tomó un «listo en Flow»: ' + JSON.stringify(rf));
+      const n0 = ENVIOS.length;
+      const re = await panel('empezar');
+      await esperar(3000);
+      chequeo(ENVIOS.length === n0 && !BAJADO.some((b) => /\.mp4$/.test(b.final)), 'tras otro Empezar se mandó/bajó algo: ' + (ENVIOS.length - n0) + ' envíos · ' + JSON.stringify(re));
+      // la opción por el puente con la corrida viva → rechazo; quieta → pasa
+      store.run = { ...(store.run || {}), estado: 'corriendo', vivo: Date.now() };
+      const rv = await bgCtx.ejecutar({ accion: 'ajustes', datos: { bajar_videos: true }, origen: 'puente' });
+      chequeo(rv && !rv.ok && /panel/.test(rv.error || '') && store.cfg.bajarVideos !== true, 'ajustes bajar_videos del puente con la corrida viva: ' + JSON.stringify(rv));
+      store.run = { ...(store.run || {}), estado: 'terminado' };
+      const rq = await bgCtx.ejecutar({ accion: 'ajustes', datos: { bajar_videos: true }, origen: 'puente' });
+      chequeo(rq && rq.ok && store.cfg.bajarVideos === true, 'ajustes bajar_videos del puente quieta: ' + JSON.stringify(rq));
     }
     if (MODO === 'abajo') chequeo(BAJADO.every((b) => b.final.startsWith('H29/ad2/')), 'carpeta del panel: ' + BAJADO.map((b) => b.final).join(' '));
     if (MODO === 'rehace-sin') {

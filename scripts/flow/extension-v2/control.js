@@ -1,0 +1,226 @@
+// Cola Flow v2 — CONTROL desde el puente (0.6.0, v2l). Lo importa background.js (importScripts: service worker clásico)
+// y usa sus funciones (pestana, aTab, ocupadoAhora, adjuntar, soltar, enSerie) y su storage (S) en el momento de cada
+// orden. Todo dentro de esta IIFE: un nombre de nivel superior acá chocaría con los de background.js.
+//   · Comandos CON NOMBRE (lista blanca), nunca código que venga de afuera: mirar · captura · pestanas · f5 · enfocar · abrir.
+//   · Sólo pestañas de https://flow.google.com. Las URLs salen SIN query; las de medios (flow-content.google) nunca salen.
+//   · Lo que ACTÚA (f5, enfocar, abrir; y `recargar`, background.js) se rechaza con un freno de cuenta (nunca, ni con --forzar), con
+//     un DESAFÍO a la vista en cualquier pestaña de Flow, con un costo ≠ 0 en la pestaña o (0.6.1 F3) si la pestaña sobre la que
+//     se actúa no contesta (no se pudo mirar; 0.6.1 G3: una DESCARTADA por Chrome no cuenta — no muestra nada — y lo suyo en
+//     vuelo lo dice el storage). mirar, captura y estado siguen andando.
+//     Claude NUNCA resuelve ni esquiva un desafío.
+//   · HUELLAS (SHA-256) de los archivos de la extensión en la foto: `puente_flow.py estado` avisa si Chrome corre otra carpeta.
+(function (G) {
+  'use strict';
+  const ACCIONES = new Set(['mirar', 'captura', 'pestanas', 'f5', 'enfocar', 'abrir']);
+  const ARCHIVOS = ['background.js', 'comun.js', 'content.js', 'control.js', 'mirar.js', 'panel.html', 'panel.js', 'panel.css', 'selectores.json', 'selectores-v2.json'];
+  const ANCHO_MAX = 1280;
+  const ES_FLOW = (u) => /^https:\/\/flow\.google\.com(\/|$)/.test(String(u || ''));
+  const sinQuery = (u) => String(u || '').split(/[?#]/)[0];
+  const sinUrls = (s) => String(s == null ? '' : s).replace(/\b(?:https?:\/\/|blob:|data:)[^\s"'«»<>()]+/gi, (u) => (ES_FLOW(u) ? sinQuery(u) : '[medio]'));
+  const corta = (u) => sinQuery(u).replace(/^https:\/\/flow\.google\.com/, '') || '/';
+  const nombre = (t) => 'la pestaña ' + t.id + ' ' + corta(t.url);
+  const hasta = (p, ms, def) => Promise.race([p, new Promise((ok) => setTimeout(() => ok(def), ms))]);
+
+  async function preguntar(tabId, que, extra, ms) {   // a mirar.js de esa pestaña (null = no contestó)
+    try { return await hasta(chrome.tabs.sendMessage(tabId, { ...(extra || {}), que, type: 'cf_mirar' }), ms || 4000, null); } catch (e) { return null; }
+  }
+  async function flowTabs() {
+    const ts = await chrome.tabs.query({ url: 'https://flow.google.com/*' }).catch(() => []);
+    return (ts || []).filter((t) => ES_FLOW(t.url));
+  }
+  // la pestaña pedida (el id que da `pestanas`) o, sin número, la de la corrida / la única / la activa (como el resto)
+  async function tabDe(d, obligatoria) {
+    const p = d.pestana;
+    if (p !== undefined && p !== null && p !== '') {
+      const id = Number(p);
+      if (!Number.isInteger(id) || id < 0) return { error: 'pestaña inválida: ' + String(p).slice(0, 20) };
+      const t = await chrome.tabs.get(id).catch(() => null);
+      if (!t) return { error: 'no existe la pestaña ' + id + ' (mirá `puente_flow.py pestanas`)' };
+      if (!ES_FLOW(t.url)) return { error: 'la pestaña ' + id + ' no es de Flow: sólo pestañas de https://flow.google.com' };
+      return { tab: t };
+    }
+    if (obligatoria) return { error: 'falta el número de pestaña (mirá `puente_flow.py pestanas`)' };
+    const id = await pestana();
+    const t = id ? await chrome.tabs.get(id).catch(() => null) : null;
+    if (!t || !ES_FLOW(t.url)) return { error: 'No hay una pestaña de Flow clara: abrí el proyecto o pasá --pestana <id> (`puente_flow.py pestanas`)' };
+    return { tab: t };
+  }
+  const registrar = (m) => enSerie(async () => {   // al registro de la cola (el mismo del panel y de `estado`)
+    const { log = [] } = await S.get('log');
+    log.push(CF.hora().slice(11) + ' ' + m);
+    await S.set({ log: log.slice(-200) });
+  }).catch(() => {});
+
+  // lo que traba TODO lo que actúa. objetivos = ids de las pestañas que se tocan (para el costo)
+  async function traba(objetivos) {
+    const { frenoCuenta } = await S.get('frenoCuenta');
+    if (frenoCuenta) return 'FRENO DE CUENTA puesto (' + (frenoCuenta.motivo || 'aviso de Flow') + '): nada que actúe pasa, ni con --forzar. Lo levanta Leandro, desde el panel';
+    const sinMirar = [];
+    const descartadas = [];
+    for (const t of await flowTabs()) {
+      // (0.6.1 G3) una pestaña DESCARTADA por Chrome (ahorro de memoria) no tiene página ni content script: nada a la vista que
+      // mirar (ningún desafío) y se recarga sola al activarla → no traba (antes: «no pude MIRAR» frenaba `recargar` y `f5 --todas`).
+      // Lo que tenga en vuelo se decide por el storage (ocupadoAhora en `recargar`; enVuelo en f5)
+      if (t.discarded) { descartadas.push(t.id); continue; }
+      const s = await preguntar(t.id, 'señales', null, 3000);
+      if (!s || !s.ok) { sinMirar.push(t.id); continue; }
+      if (s.desafio) return 'DESAFÍO a la vista en ' + nombre(t) + ' (' + (s.motivo || '') + '): nada que actúe pasa. Lo mira y lo resuelve Leandro (Claude nunca)';
+      if (objetivos.includes(t.id) && s.costo) return nombre(t) + ' muestra un COSTO de ' + s.costo + ' puntos: eso lo decide Leandro, en Flow / el panel';
+    }
+    // (0.6.1 F3, R1) una pestaña SOBRE LA QUE SE ACTÚA que no contesta (content script huérfano tras recargar la extensión, o sin cargar)
+    // puede tener un desafío que no se ve: sin mirar no se actúa (antes: F5 igual, con una nota). Las pestañas que no se tocan
+    // y no contestan sólo van en la nota
+    const ciegas = sinMirar.filter((id) => objetivos.includes(id));
+    if (ciegas.length) return 'no pude MIRAR la pestaña ' + ciegas.join(', ') + ' (el content script no contesta: huérfano tras recargar la extensión, o sin cargar) y podría tener un desafío a la vista: no actúo a ciegas. Que Leandro la recargue (F5) o mirala con `captura --pestana ' + ciegas[0] + '`';
+    return sinMirar.length || descartadas.length ? { sinMirar, descartadas } : null;
+  }
+  // en vuelo = lo de la corrida si se toca SU pestaña (ocupadoAhora + corrida viva) · si no, lo que esa pestaña tiene en memoria
+  async function enVuelo(ids) {
+    const { run } = await S.get('run');
+    const viva = run && CF.corriendo(run) ? run.tabId : null;
+    let m = [];
+    if (viva !== null && ids.includes(viva)) {
+      m = await ocupadoAhora();
+      if (!m.length && ['corriendo', 'espera'].includes(run.estado)) m.push('la corrida está ' + run.estado + (run.msg ? ': ' + String(run.msg).slice(0, 120) : ''));
+    } else {
+      for (const id of ids) {
+        const r = await hasta(aTab(id, { tipo: 'ocupado' }), 3000, null);
+        if (r && r.ok && Array.isArray(r.motivos)) m.push(...r.motivos);
+      }
+    }
+    // (0.6.1 G3) una pestaña DESCARTADA no tiene memoria que preguntar: lo suyo en vuelo (g_img/g_vid enviados, corrida, subidas,
+    // descargas) sólo está en el storage → también decide (nunca «nada en vuelo» porque no contestó)
+    let desc = false;
+    for (const id of ids) { const t = await chrome.tabs.get(id).catch(() => null); if (t && t.discarded) desc = true; }
+    if (desc) m.push(...CF.ocupado(await S.get(CF.CLAVES_OCUPADO)));
+    return [...new Set(m)];
+  }
+  const nota = (tr) => {
+    const o = {};
+    if (tr && tr.sinMirar && tr.sinMirar.length) Object.assign(o, { sin_mirar: tr.sinMirar, nota: 'no pude mirar la(s) pestaña(s) ' + tr.sinMirar.join(', ') + ' (content script viejo o sin cargar)' });
+    if (tr && tr.descartadas && tr.descartadas.length) o.descartadas = tr.descartadas;   // (0.6.1 G3) dormidas por Chrome: no se miran
+    return o;
+  };
+
+  // ---------------------------------------------------------------- las órdenes
+  async function ejecutar(t) {
+    const d = (t && t.datos) || {};
+    switch (t.accion) {
+      case 'pestanas': {
+        const { run } = await S.get('run');
+        const ts = await flowTabs();
+        return {
+          ok: true,
+          pestanas: ts.map((x) => ({
+            id: x.id, titulo: sinUrls(x.title || '').slice(0, 80), ruta: sinQuery(x.url), activa: !!x.active, ventana: x.windowId,
+            proyecto: (/\/project\/([\w-]+)/.exec(sinQuery(x.url)) || [])[1] || null, corrida: !!(run && run.tabId === x.id && CF.vivo(run)),
+          })),
+        };
+      }
+      case 'mirar': {
+        const r = await tabDe(d);
+        if (r.error) return { ok: false, error: r.error };
+        const m = await preguntar(r.tab.id, 'mirar', { pestana: r.tab.id }, 8000);
+        if (!m) return { ok: false, error: nombre(r.tab) + ' no contestó (¿content script viejo tras recargar la extensión? Mirala con `captura --pestana ' + r.tab.id + '`; recargarla (F5) a ciegas no: puede tener un desafío — que la recargue Leandro)' };
+        if (!m.ok) return m;
+        return { ok: true, pestana: r.tab.id, texto: m.texto, renglones: m.renglones, desafio: !!m.desafio, costo: m.costo == null ? null : m.costo };
+      }
+      case 'captura': {   // por el chrome.debugger que la extensión ya usa para el clic real (sin permisos nuevos)
+        const r = await tabDe(d);
+        if (r.error) return { ok: false, error: r.error };
+        const id = r.tab.id;
+        const ya = adjuntas.has(id);
+        try {
+          await adjuntar(id);
+          const cdp = async (m, p) => { const x = await hasta(chrome.debugger.sendCommand({ tabId: id }, m, p), 10000, '__tarde'); if (x === '__tarde') throw new Error(m + ' no contestó en 10 s (¿pestaña en segundo plano? `puente_flow.py enfocar ' + id + '`)'); return x; };
+          const med = await preguntar(id, 'medidas', null, 1500);
+          const lm = (await cdp('Page.getLayoutMetrics', {})) || {};
+          const vv = lm.cssVisualViewport || lm.visualViewport || {};
+          const w = vv.clientWidth || (med && med.vw) || ANCHO_MAX;
+          const h = vv.clientHeight || (med && med.vh) || 800;
+          const dpr = (med && med.dpr) || (lm.visualViewport && lm.cssVisualViewport && lm.cssVisualViewport.clientWidth ? lm.visualViewport.clientWidth / lm.cssVisualViewport.clientWidth : 1) || 1;
+          const scale = Math.min(1, ANCHO_MAX / (w * dpr));
+          const shot = await cdp('Page.captureScreenshot', { format: 'jpeg', quality: 70, clip: { x: vv.pageX || 0, y: vv.pageY || 0, width: w, height: h, scale }, captureBeyondViewport: false });
+          if (!shot || !shot.data) throw new Error('Chrome no dio la imagen');
+          return { ok: true, pestana: id, jpg_b64: shot.data, ancho: Math.round(w * dpr * scale), alto: Math.round(h * dpr * scale) };
+        } catch (e) {
+          return { ok: false, error: 'captura: ' + String((e && e.message) || e) };
+        } finally {
+          if (!ya) await soltar(id);
+        }
+      }
+      case 'f5': {
+        let objetivos;
+        if (d.todas) objetivos = await flowTabs();
+        else { const r = await tabDe(d); if (r.error) return { ok: false, error: r.error }; objetivos = [r.tab]; }
+        if (!objetivos.length) return { ok: false, error: 'No hay pestañas de Flow abiertas' };
+        const ids = objetivos.map((x) => x.id);
+        const tr = await traba(ids);
+        if (typeof tr === 'string') return { ok: false, error: 'No hago F5: ' + tr, traba: true };
+        const m = await enVuelo(ids);
+        if (m.length && !d.forzar) return { ok: false, error: 'No hago F5: hay algo en vuelo — ' + m.join(' · ').slice(0, 500) + ' (con --forzar igual lo hago: lo que salió y no se vio llegar queda DUDOSO, nunca se reenvía)', en_vuelo: m };
+        const hechas = [];
+        for (const x of objetivos) {
+          try {
+            await chrome.tabs.reload(x.id);
+            hechas.push(x.id);
+            await registrar('F5 de ' + nombre(x) + ' (Claude, puente)' + (m.length ? ' · FORZADO con algo en vuelo: ' + m.join(' · ').slice(0, 160) : ''));
+          } catch (e) { /* esa pestaña se cerró */ }
+        }
+        return hechas.length ? { ok: true, f5: hechas, forzado: !!m.length, ...nota(tr) } : { ok: false, error: 'no pude recargar ninguna pestaña' };
+      }
+      case 'enfocar': {
+        const r = await tabDe(d, true);
+        if (r.error) return { ok: false, error: r.error };
+        const tr = await traba([r.tab.id]);
+        if (typeof tr === 'string') return { ok: false, error: 'No enfoco: ' + tr, traba: true };
+        const { run } = await S.get('run');
+        if (run && CF.corriendo(run) && run.tabId !== r.tab.id && !d.forzar) {
+          const rt = await chrome.tabs.get(run.tabId).catch(() => null);
+          if (rt && rt.windowId === r.tab.windowId) return { ok: false, error: 'No enfoco: la cola corre en la pestaña ' + run.tabId + ' de la misma ventana y quedaría atrás (con --forzar igual lo hago)' };
+        }
+        await chrome.tabs.update(r.tab.id, { active: true });
+        await chrome.windows.update(r.tab.windowId, { focused: true }).catch(() => {});
+        await registrar('Al frente ' + nombre(r.tab) + ' (Claude, puente)');
+        return { ok: true, pestana: r.tab.id, ...nota(tr) };
+      }
+      case 'abrir': {
+        let u = null;
+        try { u = new URL(String(d.url || '')); } catch (e) { /* inválida */ }
+        if (!u || u.protocol !== 'https:' || u.hostname !== 'flow.google.com' || u.username || u.password || u.port) return { ok: false, error: 'Sólo abro https://flow.google.com/… (otro host, http, puerto o usuario: no)' };
+        const tr = await traba([]);
+        if (typeof tr === 'string') return { ok: false, error: 'No abro: ' + tr, traba: true };
+        const { run } = await S.get('run');
+        const alFrente = !(run && CF.corriendo(run)) || !!d.forzar;   // con la cola corriendo, atrás (no le saco el frente)
+        const t2 = await chrome.tabs.create({ url: u.href, active: alFrente });
+        await registrar('Abrí ' + u.origin + u.pathname + (alFrente ? '' : ' en segundo plano (la cola corre)') + ' (Claude, puente)');
+        return { ok: true, pestana: t2 && t2.id, ruta: u.origin + u.pathname, al_frente: alFrente, ...nota(tr) };
+      }
+      default:
+        return { ok: false, error: 'acción desconocida: ' + t.accion };
+    }
+  }
+
+  // ---------------------------------------------------------------- huellas de los archivos (una vez por arranque del SW)
+  let huellas = null;
+  async function sha(f) {
+    const r = await fetch(chrome.runtime.getURL(f), { cache: 'no-store' });
+    if (!r || !r.ok) return null;
+    const h = await crypto.subtle.digest('SHA-256', await r.arrayBuffer());
+    return Array.from(new Uint8Array(h)).map((x) => x.toString(16).padStart(2, '0')).join('');
+  }
+  async function foto() {
+    if (!huellas) {
+      huellas = (async () => {
+        const o = {};
+        for (const f of ARCHIVOS) { try { o[f] = await sha(f); } catch (e) { o[f] = null; } }
+        return o;
+      })();
+    }
+    let archivos = null;
+    try { archivos = await huellas; } catch (e) { /* sin huellas */ }
+    return { archivos };
+  }
+
+  G.ColaFlowControl = Object.freeze({ ACCIONES, ejecutar, foto, traba });   // (0.6.1 F3) traba: también la usa `recargar` (background.js)
+})(typeof self !== 'undefined' ? self : globalThis);

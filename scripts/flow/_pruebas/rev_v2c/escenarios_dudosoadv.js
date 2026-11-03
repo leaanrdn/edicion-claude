@@ -175,7 +175,7 @@ const E = {
     const st = d.createElement('style');
     st.textContent = '[data-state=closed]{display:none}';
     d.head.appendChild(st);
-    const a = aviso('status', 'Límite de uso alcanzado. Vuelve a intentarlo más tarde.', { attrs: { 'data-state': 'closed' } });
+    const a = aviso('status', 'Detectamos actividad inusual en tu cuenta. Verifica que eres tú.', { attrs: { 'data-state': 'closed' } });
     await panel('empezar');
     await hasta(() => (store.log || []).some((l) => l.includes('Video enviado · ' + u1.id)), 60e3, 'envío 1');
     await esperar(2500);

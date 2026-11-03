@@ -122,6 +122,8 @@ def main(argv):
         else:
             vs_real = [f for _, f in sorted(disco.get(id_, {}).items())]
         if not vs_real:
+            if m.get("en_flow"):   # 0.6.1 (v2q): «bajar videos» apagado → quedó en Flow; lo baja Leandro (nada que registrar)
+                lineas.append(f"· {id_}: listo en Flow ({(m['en_flow'] or {}).get('n') or '?'} videos), sin bajar: los baja Leandro")
             continue
         vs = [rel_dl(v) for v in vs_real]
         intentos = int(e.get("intentos") or 1)

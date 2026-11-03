@@ -2,8 +2,33 @@
 // producto sube solo si falta). Misma forma que escenarios_lentepausa.js sobre el MISMO arnés (arnes_v2c.js, con
 // chrome.runtime.reload / chrome.tabs.reload falsos y FLOW.alFetch para fingir el /api/archivo del puente).
 // Se corren con maqueta_v2g.js; prefijo «v2g-». Escenario en FALLA = hallazgo abierto.
+// (0.6.1 F3, R1) `recargar` mira las pestañas de Flow antes del F5 (control.js traba): como en la extensión real, la instancia carga
+// también mirar.js (contesta «señales») y tabs.sendMessage llega a TODOS los listeners (mismos dos parches que escenarios_v2l.js)
+const SRC_MIRAR = fs.existsSync(EXT + 'mirar.js') ? fs.readFileSync(EXT + 'mirar.js', 'utf8') : '';
+const nuevaInstancia0 = nuevaInstancia;
+nuevaInstancia = function () {   // eslint-disable-line no-func-assign
+  const C = nuevaInstancia0();
+  delete W.__colaFlowMirar;
+  if (SRC_MIRAR) W.eval('(function (chrome, setTimeout, setInterval, clearTimeout, clearInterval) {\n' + SRC_MIRAR + '\n})(window.__chromeInst, window.__tInst.setTimeout, window.__tInst.setInterval, window.__tInst.clearTimeout, window.__tInst.clearInterval);');
+  return C;
+};
+aContenido = function (msg) {   // eslint-disable-line no-func-assign
+  const I = INST.actual;
+  if (!I || I.muerta || !I.onMsg.length) return Promise.reject(new Error('Could not establish connection. Receiving end does not exist.'));
+  return new Promise((res) => {
+    let done = false;
+    let espera = false;
+    const cb = (x) => { if (!done) { done = true; res(x); } };
+    for (const f of [...I.onMsg]) {
+      let r;
+      try { r = f(msg, {}, cb); } catch (e) { NOTAS.push(seg() + ' listener roto: ' + e.message); }
+      if (r === true) espera = true;
+    }
+    if (!espera && !done) res(undefined);
+  });
+};
 const PNG = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==';   // 1×1
-const CUENTA_TXT = 'Límite de uso alcanzado. Vuelve a intentarlo más tarde.';
+const CUENTA_TXT = 'Detectamos actividad inusual en tu cuenta. Verifica que eres tú.';   // (27-10 v2k) señal de DESAFÍO (el límite ya no frena)
 const BR_PROD = 'Nanobanana Pro: Frasco gotero Mentra sobre una mesa de luz junto a la cama, luz cálida de velador.\nVeo 3.1: Slow push-in on the bottle.';
 const UGC_PROD = (n) => Array.from({ length: n }, (_, i) => `[UGC, FEMALE, 45, ARGENTINIAN.] Mujer en su cocina con el gotero Mentra en la mano, toma ${i + 1}. Audioline: "Frase número ${i + 1} del bloque, distinta de las otras."`).join('\n\n');
 const ARCHIVO_PEDIDO = [];   // lo que la extensión le pidió al «puente» por /api/archivo
@@ -77,7 +102,7 @@ async function manoYLeandro(que, re, src) {   // espera «tu mano» con ese mens
 }
 
 const E = {
-  async 'v2g-recargar-quieto'() {   // nada en vuelo: recarga + F5; la lista queda; el Empezar del puente se rechaza y el del panel no
+  async 'v2g-recargar-quieto'() {   // nada en vuelo: recarga + F5; la lista queda; el Empezar del puente va (regla 27-10 13:40)
     await cargar({ ugc: 2 });
     const de = MANIF.version;
     FLOW.versionNueva = '9.9.9';
@@ -94,19 +119,16 @@ const E = {
     chequeo(RECARGAS.ext.length === 1, 'recargas de la extensión: ' + RECARGAS.ext.length + ' (1)');
     chequeo(RECARGAS.f5.length === 1 && RECARGAS.f5[0].id === 7, 'F5: ' + JSON.stringify(RECARGAS.f5));
     chequeo(items().length === 2, 'la lista no quedó: ' + items().length + ' ítems');
-    chequeo(/recarg/i.test(run().soloPanel || ''), 'run.soloPanel tras recargar: ' + JSON.stringify(run().soloPanel));
+    // (27-10 v2p) antes: tras recargar, sólo panel y el puente rechazado. Regla 27-10 13:40: tras una recarga el puente SIGUE / EMPIEZA
+    chequeo(!run().soloPanel, 'run.soloPanel tras recargar (regla 13:40: no): ' + JSON.stringify(run().soloPanel));
     const h = (store.recarga || {}).hecha || {};
     chequeo(h.version === '9.9.9' && h.pestanas === 1, 'recarga.hecha: ' + JSON.stringify(h));
     f = await SW.actual.ctx.foto();
     chequeo(f.recarga && f.recarga.estado === 'hecha' && f.recarga.de === de, 'foto.recarga: ' + JSON.stringify(f.recarga));
     for (const acc of ['empezar', 'seguir']) {
       const rp = await puente(acc);
-      chequeo(rp && !rp.ok && /Leandro/.test(rp.error || ''), 'el PUENTE pudo ' + acc + ' tras recargar: ' + JSON.stringify(rp));
+      chequeo(rp && rp.ok, 'el PUENTE no pudo ' + acc + ' tras recargar (regla 13:40: sigue): ' + JSON.stringify(rp));
     }
-    await esperar(1500);
-    chequeo(ENVIOS.length === 0, 'envíos tras el puente: ' + ENVIOS.length);
-    const rp = await panel('empezar');
-    chequeo(rp && rp.ok, 'Empezar del panel tras recargar: ' + JSON.stringify(rp));
     await hasta(() => estado() === 'terminado', 120e3, 'terminado');
     verdadOk();
     return 'de ' + de + ' → ' + h.version + ' · F5 ' + RECARGAS.f5.length + ' · envíos ' + ENVIOS.length;

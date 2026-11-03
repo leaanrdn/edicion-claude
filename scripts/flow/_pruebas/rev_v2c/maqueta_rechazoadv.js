@@ -4,7 +4,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
-process.env.MAQ_ESCS = 'rechazoadv-reemplazar,rechazoadv-pegado,rechazoadv-tipo-elegir,rechazoadv-tipo-alternar,rechazoadv-doble-rechazo,rechazoadv-recarga-pierde,rechazoadv-fallados-viva-puente';   // la lista de «todos»
+process.env.MAQ_ESCS = 'rechazoadv-reemplazar,rechazoadv-enflow-reemplazar,rechazoadv-pieza-otra,rechazoadv-pieza-aviso,rechazoadv-pegado,rechazoadv-tipo-elegir,rechazoadv-tipo-alternar,rechazoadv-doble-rechazo,rechazoadv-recarga-pierde,rechazoadv-fallados-viva-puente';   // la lista de «todos»
 const src = fs.readFileSync(path.join(__dirname, 'arnes_v2c.js'), 'utf8') + '\n' + fs.readFileSync(path.join(__dirname, 'escenarios_rechazoadv.js'), 'utf8');
 // eslint-disable-next-line no-new-func
 new Function('require', '__filename', '__dirname', 'process', 'module', src)(require, __filename, __dirname, process, module);

@@ -9,6 +9,7 @@
 // chrome.storage.local y los listeners se registran arriba de todo (así lo despiertan).
 'use strict';
 importScripts('comun.js');
+importScripts('control.js');   // (0.6.0 v2l) mirar · captura · pestañas · huellas: self.ColaFlowControl
 const CF = self.ColaFlow;
 const S = chrome.storage.local;
 const DE_FLOW = /^(blob:)?https:\/\/(flow\.google\.com|flow-content\.google)\//;
@@ -321,7 +322,8 @@ async function ejecutar(t) {
     case 'ajustes': {
       // (lente cuenta) con la corrida viva el PUENTE no toca el ritmo (a la vez, pausas) ni el modelo: acelerar la cuenta lo decide Leandro, en el panel
       if (t.origen !== 'panel') {
-        const toca = ['a_la_vez', 'pausa_envio', 'pausa_accion', 'modelo_imagen', 'modelo_video', 'producto'].filter((k) => d[k] !== undefined);
+        // (0.6.1 v2q) + bajar_videos: con la corrida viva, «bajar videos» lo cambia sólo Leandro (el interruptor del panel)
+        const toca = ['a_la_vez', 'pausa_envio', 'pausa_accion', 'modelo_imagen', 'modelo_video', 'producto', 'bajar_videos'].filter((k) => d[k] !== undefined);
         const { run } = await S.get('run');
         if (toca.length && CF.corriendo(run)) return { ok: false, error: 'Con la corrida en marcha ' + toca.join(', ') + ' lo cambia sólo Leandro, desde el panel' };
         // piso a las pausas que pone el PUENTE (antes de Empezar): 0 s entre envíos/acciones apura la cuenta; bajar de ahí lo hace Leandro, en el panel
@@ -332,21 +334,33 @@ async function ejecutar(t) {
     }
     // (H6) `origen` va al FINAL y forzado (lo que diga el cuerpo del puente no cuenta): un clip RECHAZADO por Flow se
     // reintenta o se salta SÓLO desde el panel (aquí, en el content y en CF.* — 3 llaves)
+    // (27-10 v2m) un DUDOSO desde el PUENTE (Claude): `alternar` = SALTEAR (el 1.er toque del panel) siempre, salvo un freno de
+    // cuenta (desafío / costo); `reintentar` = REENVIAR (el 2.º toque) SÓLO si la pestaña mira Flow en ese momento y dice «no
+    // salió nada» → va SIEMPRE a la pestaña (también con la corrida frenada: lo que es de cada envío vive en su memoria)
     case 'reintentar': {
-      const { run } = await S.get('run');
+      const { run, prog = {}, frenoCuenta } = await S.get(['run', 'prog', 'frenoCuenta']);
       const origen = t.origen === 'panel' ? 'panel' : 'puente';
-      const tab = CF.corriendo(run) ? await pestana() : null;
-      return tab ? aTab(tab, { ...d, tipo: 'reintentar', origen }) : CF.reintentar(S, { ...d, origen });
+      const ids = Array.isArray(d.items) ? d.items : [];
+      const dud = origen !== 'panel' && !d.fallados ? ids.filter((id) => CF.dudosoG(prog[id])) : [];
+      if (dud.length && frenoCuenta) return { ok: false, error: dud.join(', ') + ': dudoso con un FRENO DE CUENTA puesto (' + frenoCuenta.motivo + '): no lo toco; sigue Leandro, desde el panel' };
+      const tab = CF.corriendo(run) || dud.length ? await pestana() : null;
+      if (dud.length && !tab) return { ok: false, error: dud.join(', ') + ': para reenviar un dudoso tengo que mirar Flow y no hay una pestaña de Flow abierta (abrí el proyecto y dejala al frente)' };
+      const { mirados, ...dd } = d;   // (nunca del cuerpo del puente)
+      return tab ? aTab(tab, { ...dd, tipo: 'reintentar', origen }) : CF.reintentar(S, { ...dd, origen });
     }
     case 'alternar': {
-      const { run, prog = {} } = await S.get(['run', 'prog']);
+      const { run, prog = {}, frenoCuenta } = await S.get(['run', 'prog', 'frenoCuenta']);
       const origen = t.origen === 'panel' ? 'panel' : 'puente';
       const p = prog[d.item] || {};
-      // (lente pausa) también el «dudoso en potencia»: salió, no se vio llegar y la recarga todavía no lo marcó (2 toques = pendiente = REENVÍO)
-      if (origen !== 'panel' && (p.estado === 'dudoso' || (!CF.SALTEAR.includes(p.estado) && CF.sinCompletar(p)))) return { ok: false, error: 'un dudoso lo resuelve Leandro desde el panel (mirá Flow)' };
+      // (lente pausa) también el «dudoso en potencia»: salió, no se vio llegar y la recarga todavía no lo marcó
+      const dudoso = p.estado === 'dudoso' || (!CF.SALTEAR.includes(p.estado) && CF.sinCompletar(p) && CF.sinCompletar(p) !== 'está generando');
+      if (origen !== 'panel' && dudoso && frenoCuenta) return { ok: false, error: d.item + ': dudoso con un FRENO DE CUENTA puesto (' + frenoCuenta.motivo + '): no lo toco; sigue Leandro, desde el panel' };
       if (origen !== 'panel' && p.rechazo) return { ok: false, error: 'Flow lo rechazó: lo reintenta o saltea Leandro desde el panel (mirá Flow)' };
-      const tab = CF.corriendo(run) ? await pestana() : null;
-      return tab ? aTab(tab, { tipo: 'alternar', item: d.item, origen }) : CF.alternar(S, d.item, origen);
+      const tab = CF.corriendo(run) || (origen !== 'panel' && dudoso) ? await pestana() : null;
+      if (tab) return aTab(tab, { tipo: 'alternar', item: d.item, origen });
+      const r = await CF.alternar(S, d.item, origen);
+      if (r && r.ok && r.era_dudoso && origen !== 'panel') await CF.anotar(S, 'Dudoso ' + d.item + ' salteado (Claude, puente)');
+      return r;
     }
     // «Claude elige» (Leandro 26-10): APAGADO por defecto; lo prende o apaga SÓLO Leandro, desde el panel
     case 'claude_elige': {
@@ -363,6 +377,10 @@ async function ejecutar(t) {
       if (typeof chrome.runtime.reload !== 'function') return { ok: false, error: 'chrome.runtime.reload no está' };
       const de = chrome.runtime.getManifest().version;
       const tabs = await pestanasFlow();
+      // (0.6.1 F3, R1) la recarga hace F5 de estas pestañas (trasRecarga): la misma 1.ª llave que `f5` — un DESAFÍO a la vista (en
+      // cualquiera), un costo ≠ 0, o una pestaña que no se puede mirar = no se recarga (recargar podría hacer desaparecer el desafío)
+      const tr = self.ColaFlowControl && self.ColaFlowControl.traba ? await self.ColaFlowControl.traba(tabs.map((x) => x.id)) : null;
+      if (typeof tr === 'string') return { ok: false, error: 'No recargo: ' + tr, traba: true };
       await S.set({ recarga: { estado: 'pedida', t: Date.now(), hora: CF.hora(), de, sw: SWID, task: t.task || null, tabs: tabs.map((x) => x.id), origen: t.origen || 'puente' } });
       if (!recargaProg) recargaProg = setTimeout(recargarYa, 1500);   // el puente: tickPuente recarga apenas sale el resultado
       return { ok: true, recargando: true, de, pestanas: tabs.length };
@@ -383,22 +401,24 @@ async function ejecutar(t) {
         const { recarga } = await S.get('recarga');
         if (recarga && recarga.estado === 'pedida' && Date.now() - (recarga.t || 0) < 120e3) return { ok: false, error: 'Claude está recargando la extensión: esperá unos segundos y tocá de nuevo' };
       }
-      if (['empezar', 'seguir'].includes(t.accion) && origen !== 'panel') {   // freno de cuenta / pausa de Leandro
+      // (27-10 v2j, Leandro) el puente (Claude) sigue en TODO estado salvo un freno de cuenta (desafío de Google, costo ≠ 0 / sin
+      // costo) o una pausa de Leandro (sólo panel: su Pausa, depuración cancelada, rechazos, aviso que suena a cuenta). Una corrida
+      // cortada (Chrome reiniciado, pestaña cerrada) ya NO es sólo panel
+      if (['empezar', 'seguir'].includes(t.accion) && origen !== 'panel') {
         const { frenoCuenta, run = {} } = await S.get(['frenoCuenta', 'run']);
         if (frenoCuenta || run.soloPanel) return { ok: false, error: 'Frenó por: ' + (frenoCuenta ? frenoCuenta.motivo + ' — «' + String(frenoCuenta.texto || '').slice(0, 120) + '»' : run.soloPanel) + '. Sólo Leandro puede seguir, desde el panel' };
-        // (lente pausa) corrida viva que dejó de latir (Chrome reiniciado, pestaña cerrada): se cortó; sigue SÓLO Leandro (el content también lo mira, para el corte < 90 s)
-        if (CF.ACTIVOS.includes(run.estado) && !CF.vivo(run)) return { ok: false, error: 'Se cortó la corrida (' + (run.msg || run.estado) + '). Sólo Leandro puede seguir, desde el panel (después de mirar Flow)' };
       }
-      // elegir por el puente (Claude) sólo con «Claude elige» prendido; el número del panel y el ❤ en Flow, siempre
-      if (t.accion === 'elegir' && origen !== 'panel' && !(await S.get('claudeElige')).claudeElige) return { ok: false, error: 'Claude elige: apagado en el panel' };
+      // elegir por el puente (Claude) sólo con «Claude elige» prendido; el número del panel y el ❤ en Flow, siempre.
+      // (27-10 v2j) `elegir --de-leandro`: la elección de LEANDRO que Claude pasa del chat («P02 la 2») = el número del panel
+      if (t.accion === 'elegir' && origen !== 'panel' && d.de_leandro !== true && !(await S.get('claudeElige')).claudeElige) return { ok: false, error: 'Claude elige: apagado en el panel' };
       const tab = await pestana();
       if (!tab) {
         if (t.accion === 'frenar') { const { run = {} } = await S.get('run'); await S.set({ run: { ...run, estado: 'frenado', msg: '' } }); return { ok: true }; }
         return { ok: false, error: 'No hay una pestaña de Flow abierta (abrí el proyecto y dejala al frente)' };
       }
-      return aTab(tab, { tipo: t.accion, item: d.item, n: d.n, origen });
+      return aTab(tab, { tipo: t.accion, item: d.item, n: d.n, origen, ...(t.accion === 'elegir' && d.de_leandro === true ? { de_leandro: true } : {}) });
     }
-    default: return { ok: false, error: 'acción desconocida: ' + t.accion };
+    default: return self.ColaFlowControl && self.ColaFlowControl.ACCIONES.has(t.accion) ? self.ColaFlowControl.ejecutar(t) : { ok: false, error: 'acción desconocida: ' + t.accion };
   }
 }
 const horasDe = (p) => ({
@@ -425,13 +445,17 @@ async function foto() {
       horas: horasDe(p), puntos: { imagen: p.puntos_imagen ?? null, video: p.puntos_video ?? null },
       atribucion: { imagen: (p.g_img || {}).atrib || null, video: (p.g_vid || {}).atrib || null }, ambiguo: !!p.ambiguo,
       rechazo: !!p.rechazo, dudoso: p.estado === 'dudoso' ? dudosoDe(p) : null,
+      // (27-10 v2i) qué pasa en Flow con el ítem, en palabras: `estado` y el panel nunca muestran un «en curso» pelado
+      vuelo: CF.vueloDe(p), estado_texto: CF.estadoTexto(p, it), fin: p.estado === 'hecho' ? CF.finDe(p) : null,
+      // (0.6.1 v2q) listo en Flow sin bajar (los baja Leandro): cuántos videos + las huellas de sus tarjetas (sin URLs)
+      en_flow: p.en_flow ? { n: p.en_flow.n || 0, tarjetas: (p.en_flow.tarjetas || []).slice(0, 12), favorito: p.en_flow.favorito || null, t: p.en_flow.t || null } : null,
     };
   });
   return {
     version: chrome.runtime.getManifest().version, t: CF.hora(),
     lista: cola ? { origen: cola.origen, tanda: cola.tanda || null, corrida: cola.corrida || null, items: cola.items.length, pieza: cfg.filtroPieza || '' } : null,
     run: { ...run, cortado: ['corriendo', 'espera'].includes(run.estado) && !CF.vivo(run) },
-    cfg: { aLaVez: cfg.aLaVez || null, pausaEnvio: cfg.pausaEnvio || null, pausaAccion: cfg.pausaAccion || null, modeloImagen: cfg.modeloImagen || null, modeloVideo: cfg.modeloVideo || null, producto: cfg.producto || 'auto', avisos: cfg.avisos !== false },
+    cfg: { aLaVez: cfg.aLaVez || null, pausaEnvio: cfg.pausaEnvio || null, pausaAccion: cfg.pausaAccion || null, modeloImagen: cfg.modeloImagen || null, modeloVideo: CF.MODELO_VIDEO /* (0.6.0 v2r) FIJO: cfg.modeloVideo viejo se ignora */, producto: cfg.producto || 'auto', avisos: cfg.avisos !== false, bajarVideos: cfg.bajarVideos === true /* (0.6.1 v2q) */ },
     items, opciones: opciones || null,
     necesita_mano: run.estado === 'espera' && run.mano ? run.msg : null,
     freno_cuenta: frenoCuenta || null, solo_panel: run.soloPanel || null, claude_elige: !!claudeElige,
@@ -439,6 +463,7 @@ async function foto() {
     // (27-10 v2g) lo que el puente mira antes de encargar `recargar` / `subir` (2.ª llave) y cómo volvió la última recarga
     ocupado: CF.ocupado(todo),
     recarga: recarga ? { estado: recarga.estado, hora: recarga.hora || null, de: recarga.de || null, task: recarga.task || null, hecha: recarga.hecha || null } : null,
+    control: self.ColaFlowControl ? await self.ColaFlowControl.foto() : null,   // (0.6.0 v2l) huellas de los archivos
   };
 }
 async function empujar() {
@@ -520,17 +545,16 @@ async function traerArchivo(ruta) {
     return { ok: false, error: 'puente apagado (python scripts/flow/puente_flow.py prender)' };
   }
 }
-// al arrancar DESPUÉS de una recarga pedida: Empezar/Seguir SÓLO del panel, F5 de las pestañas de Flow, «hecha» para el puente
+// al arrancar DESPUÉS de una recarga pedida: F5 de las pestañas de Flow, «hecha» para el puente (27-10 v2j: Empezar/Seguir también por el puente)
 async function trasRecarga() {
   const hizo = await enSerie(async () => {
     const { recarga, run, cola, frenoCuenta } = await S.get(['recarga', 'run', 'cola', 'frenoCuenta']);
     if (!recarga || recarga.estado !== 'pedida' || recarga.sw === SWID) return false;
     if (Date.now() - (recarga.t || 0) > 120e3) { await S.set({ recarga: { ...recarga, estado: 'vencida' } }); return false; }
     const version = chrome.runtime.getManifest().version;
-    if (cola) {
-      const msg = 'Claude recargó la extensión (v' + version + '): mirá Flow y tocá Seguir o Empezar en el panel';
-      await S.set({ run: { ...(run || { estado: 'inactivo', msg: '' }), soloPanel: (run && run.soloPanel) || msg } });
-    }
+    // (27-10 v2j, Leandro) tras la recarga Seguir/Empezar los toca Claude por el puente (o vos en el panel): ya no es sólo panel
+    // (una pausa sólo-panel que ya estaba —la Pausa de Leandro, rechazos— se conserva: no se toca run; `estado` dice «Última recarga»)
+    void run; void cola;
     await S.set({ recarga: { ...recarga, estado: 'recargando', sw: SWID } });
     let n = 0;
     if (!frenoCuenta) for (const t of await pestanasFlow()) { await chrome.tabs.reload(t.id).then(() => n++, () => {}); }   // con freno de cuenta, ni un F5

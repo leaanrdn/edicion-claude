@@ -16,8 +16,11 @@ Uso:
   python scripts/flow/puente_flow.py cola H29 [--pieza c6] [--estado]   # Downloads/H29/_flow/cola.json (+ estado.json)
   python scripts/flow/puente_flow.py empezar | pausa | seguir | frenar
   python scripts/flow/puente_flow.py elegir bf-01-mujer-cocina 2   # SÓLO con «Claude elige» prendido en el panel (estándar: no)
-  python scripts/flow/puente_flow.py reintentar ID [ID…] | --fallados  [--todo = también la imagen]   # un RECHAZADO por Flow, no: lo reintenta Leandro en el panel
+  python scripts/flow/puente_flow.py elegir bf-01-mujer-cocina 2 --de-leandro   # 27-10 v2j: la elección de LEANDRO dicha en el chat («P02 la 2») = el número del panel
+  python scripts/flow/puente_flow.py reintentar ID [ID…] | --fallados  [--todo = también la imagen] [--de-nuevo = un «listo en Flow», sólo si Leandro lo pide]   # un RECHAZADO por Flow, no: lo reintenta Leandro en el panel · un DUDOSO: sólo si al mirar Flow no salió nada
+  python scripts/flow/puente_flow.py alternar ID                   # como la fila del panel: pendiente ↔ saltear · un DUDOSO = saltear
   python scripts/flow/puente_flow.py ajustes --a-la-vez 3 [--pausa-envio 8-25] [--pausa-accion 1.2-3.5] [--avisos si|no]
+  python scripts/flow/puente_flow.py ajustes --bajar-videos si|no   # 0.6.1: APAGADO por defecto (los videos los baja Leandro); con la corrida viva, sólo el panel
   python scripts/flow/puente_flow.py tiempos [H29 | COLA-FLOW/2026-10-26_1330 | manifiesto.json] [--pieza c6]
   python scripts/flow/puente_flow.py tarea <task_id> · clave · apagar · servidor (primer plano)
   python scripts/flow/puente_flow.py recargar [--esperar 60]   # 27-10: la extensión relee sus archivos del disco + F5 de Flow
@@ -25,13 +28,23 @@ Uso:
   --esperar N: segundos que espera el resultado (default 30; 0 = no espera).
 `recargar` y `subir` van SÓLO sin nada en vuelo (corriendo, tu mano, una elección, un envío generándose o dudoso, una
 descarga, un freno de cuenta → 409 / código 1 con el motivo). Antes de recargar se chequean los archivos (JSON y
-`node --check`). Tras recargar, Empezar/Seguir los toca SÓLO Leandro, desde el panel. `subir` sólo lee de la lista blanca:
+`node --check`). Tras recargar, Empezar/Seguir los toca Claude por el puente (27-10 v2j) o Leandro. `subir` sólo lee de la lista blanca:
 Downloads/AVATARS/ y Downloads/<tanda de la cola cargada>/ (.png .jpg .webp, ≤ 15 MB); el archivo lo sirve el puente
 (POST /api/archivo, con clave) y nunca una ruta fuera de esa lista.
-Con FRENO DE CUENTA o PAUSA SÓLO PANEL en la última foto, `empezar`/`seguir` se rechazan (409; sólo Leandro sigue,
-desde el panel), igual que `alternar` de un ítem DUDOSO (lo resuelve Leandro en el panel) y `elegir` con «Claude
-elige» apagado (el botón del panel, APAGADO por defecto; el puente nunca lo prende). La extensión también los
-rechaza: el puente es la 2.ª llave.
+27-10 v2j (Leandro): la GENERACIÓN la opera Claude — `empezar`/`seguir`/`reintentar` van en TODO estado (tras una recarga,
+un cambio de página, un error nuevo, un corte, un «límite de uso» de Flow, que ya no es freno: es una espera con reintentos)
+SALVO un FRENO DE CUENTA (desafío de Google: reCAPTCHA, actividad inusual, verificá que sos vos — Claude NUNCA lo resuelve
+ni lo esquiva —, o costo ≠ 0 / sin texto de costo) o una PAUSA SÓLO PANEL (la Pausa que tocó Leandro, la depuración
+cancelada, rechazos de políticas, un aviso que suena a cuenta): ahí 409 y sigue sólo Leandro, desde el panel. También
+409: `elegir` con «Claude elige» apagado (APAGADO por defecto; el puente nunca lo prende) salvo `--de-leandro` (la
+elección de Leandro que Claude pasa del chat). La extensión también los rechaza: el puente es la 2.ª llave.
+27-10 v2m: un DUDOSO (su clic pudo salir y no se vieron sus tarjetas) lo resuelve también Claude: `alternar ID` = SALTEAR
+(el 1.er toque del panel; queda «Dudoso ID salteado (Claude, puente)») · `reintentar ID` = REENVIAR (el 2.º toque) SÓLO si
+la extensión mira Flow en ese momento y dice «no salió nada»; «no sé» → ✗ con ese motivo. Con un freno de cuenta
+(desafío / costo) → 409. Un salteado que fue dudoso se reenvía sólo con `reintentar` (otra vez con la mirada).
+0.6.1 G3: lo que escribe o manda (cola/broll/ugc, ajustes, alternar, reintentar, elegir, empezar, seguir, subir, recargar)
+→ 409 mientras la extensión no mandó su 1.ª foto (puente recién prendido; la CLI la espera hasta 40 s y reintenta una vez)
+y, salvo `recargar`, también con Chrome en OTRA versión que el disco («primero `recargar`»). pausa, frenar y leer, siempre.
 """
 from __future__ import annotations
 
@@ -61,7 +74,7 @@ AQUI = Path(__file__).resolve().parent              # scripts/flow
 RAIZ = AQUI.parents[1]                               # EdicionClaude
 DOWNLOADS = Path(os.environ.get("COLA_FLOW_DOWNLOADS") or RAIZ.parent)   # C:\Users\user\Downloads (la variable: sólo pruebas)
 EXT2 = AQUI / "extension-v2"
-VERSION = "0.4.0"
+VERSION = "0.6.1"
 PUERTO = int(os.environ.get("COLA_FLOW_PUERTO", "8790"))
 CASA = Path(os.environ.get("COLA_FLOW_HOME") or (Path.home() / ".cola-flow"))
 CLAVE_P = CASA / "clave.txt"
@@ -70,11 +83,37 @@ VENCE_S = float(os.environ.get("COLA_FLOW_VENCE_S", "120"))   # tarea que nadie 
 ACCIONES = {"cargar_cola", "cargar_broll", "cargar_ugc", "ajustes", "reintentar", "alternar",
             "empezar", "seguir", "pausa", "frenar", "elegir", "claude_elige",   # claude_elige: siempre 409 (sólo panel)
             "recargar", "subir"}                                                 # 27-10 v2g: sólo sin nada en vuelo
+# (0.6.1 G3) lo que ESCRIBE el storage de la extensión o MANDA (a Flow / a Chrome): sin foto todavía → 409 «sin_foto» (la CLI
+# espera la 1.ª foto y reintenta); con la extensión de Chrome en otra versión que la del disco → 409 «primero recargar»
+# (`recargar` no: es la salida). Nunca se traban: pausa / frenar (frenan) ni lo que sólo lee (estado, mirar, captura, pestanas)
+NECESITAN_FOTO = {"cargar_cola", "cargar_broll", "cargar_ugc", "ajustes", "reintentar", "alternar",
+                  "empezar", "seguir", "elegir", "subir", "recargar"}
+TRABA_VERSION = NECESITAN_FOTO - {"recargar"}
+SIN_FOTO = ("La extensión todavía no mandó su foto a este puente (recién prendido o Chrome sin Flow / el panel abierto): "
+            "no sé qué versión corre ni qué hay en vuelo, no encargo nada que escriba o mande")
+ESPERA_FOTO_S = float(os.environ.get("COLA_FLOW_ESPERA_FOTO_S", "40"))   # la CLI espera la 1.ª foto (la vieja reintenta a los 15 s)
 MAX_CUERPO = 30 * 1024 * 1024
 # 27-10 v2g: imágenes que el puente puede dar a la extensión (POST /api/archivo) — LISTA BLANCA chica, nunca otra ruta
 IMAGENES = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp"}
 MAX_IMAGEN = 15 * 1000 * 1000
 TANDA_RX = re.compile(r"^[^\W_][\w\- ]{0,40}$")   # «H29», «R71-LUNES»: sin barras ni puntos (ni «..»)
+
+
+def _control():   # 0.6.0 (v2l): mirar · captura · pestanas · f5 · enfocar · abrir · huellas · modelo de video fijo
+    try:          # en puente_control.py, al lado (con -I la carpeta no está en sys.path); si falta, el puente anda igual
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("puente_control", AQUI / "puente_control.py")
+        m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(m)
+        m.configurar(DOWNLOADS, EXT2)
+        return m
+    except Exception:
+        return None
+
+
+PC = _control()
+if PC:
+    ACCIONES |= PC.ACCIONES
 
 
 def raices_subir(foto: dict | None) -> list[Path]:
@@ -179,15 +218,29 @@ class Estado:
 
 def traba_puente(foto: dict | None, accion: str, d: dict) -> str | None:
     """Lo que el puente NO deja pedir según la última foto (la extensión también lo rechaza: ésta es la 2.ª llave).
-    Freno de cuenta / pausa sólo-panel → nadie más que Leandro, desde el panel, la levanta. Un dudoso → Leandro.
+    Freno de cuenta / pausa sólo-panel → nadie más que Leandro, desde el panel, la levanta. Un dudoso → Leandro sólo con
+    un freno de cuenta (27-10 v2m; si no, `alternar` saltea y `reintentar` reenvía tras la mirada de la extensión).
     Un clip RECHAZADO por Flow: `alternar` y `reintentar` con ids → Leandro (con --fallados lo filtra la extensión).
     «Claude elige» (APAGADO por defecto) lo cambia SÓLO Leandro en el panel; apagado, `elegir` del puente no va."""
     if accion == "claude_elige":
         return "Claude elige: sólo se cambia desde el panel (Leandro)"
+    if PC and (accion in PC.ACCIONES or accion == "ajustes"):   # 0.6.0 (v2l)
+        t = PC.traba(foto, accion, d)
+        if t or accion in PC.ACCIONES:
+            return t
+    if accion == "ajustes" and "bajar_videos" in d and foto:
+        # 0.6.1 (v2q): con la corrida viva «bajar videos» lo cambia SÓLO Leandro, en el panel (2.ª llave; la 1.ª, la extensión)
+        run = foto.get("run") or {}
+        if run.get("estado") in ("corriendo", "espera", "pausa") and not run.get("cortado"):
+            return "Con la corrida en marcha bajar_videos lo cambia sólo Leandro, desde el panel (interruptor «Bajar videos»)"
     if accion == "subir":   # 27-10 v2g: la ruta se mira acá (y otra vez en /api/archivo, cuando la pide la extensión)
         _, err, _ = ruta_subible(str(d.get("ruta") or ""), foto)
         if err:
             return "No subo: " + err
+    if not foto and accion in NECESITAN_FOTO:
+        # (0.6.1 G3) puente recién prendido: sin foto no se sabe QUÉ versión corre en Chrome ni qué hay en vuelo, y la 0.4.0
+        # corre lo pendiente ANTES de mandar su foto → nada que escriba o mande pasa hasta la 1.ª foto (la CLI la espera sola)
+        return SIN_FOTO
     if accion in ("recargar", "subir") and foto:
         fc = foto.get("freno_cuenta")
         if fc:
@@ -200,19 +253,27 @@ def traba_puente(foto: dict | None, accion: str, d: dict) -> str | None:
             return f"No {'recargo' if accion == 'recargar' else 'subo'}: hay algo en vuelo — " + " · ".join(oc)[:600]
     if not foto:
         return None
-    if accion == "elegir" and not foto.get("claude_elige"):
-        return "Claude elige: apagado en el panel"
+    if accion == "elegir" and not foto.get("claude_elige") and d.get("de_leandro") is not True:
+        return "Claude elige: apagado en el panel (si lo eligió Leandro en el chat: `elegir <id> <n> --de-leandro`)"
     if accion in ("empezar", "seguir"):
+        # 27-10 v2j: sólo estos dos frenan al puente (recarga, cambio de página, error nuevo, corte y límite de uso, ya no)
         fc = foto.get("freno_cuenta")
         if fc:
             return (f"FRENO DE CUENTA ({fc.get('t') or '?'}): {fc.get('motivo') or 'aviso de Flow'} — Flow dijo "
-                    f"«{str(fc.get('texto') or '')[:200]}». Sólo Leandro sigue, desde el panel, después de mirar Flow")
+                    f"«{str(fc.get('texto') or '')[:200]}». Desafío de Google o costo: sólo Leandro sigue, desde el panel, "
+                    "después de mirar Flow (Claude nunca resuelve ni esquiva un desafío)")
         if foto.get("solo_panel"):
             return f"PAUSA SÓLO PANEL: {foto['solo_panel']}. Sólo Leandro sigue, desde el panel"
-    if accion == "alternar":
-        it = next((i for i in foto.get("items") or [] if isinstance(i, dict) and i.get("id") == d.get("item")), None)
-        if it and it.get("estado") == "dudoso":
-            return f"{d.get('item')} está DUDOSO: lo resuelve Leandro desde el panel (mirá Flow)"
+    if accion in ("alternar", "reintentar") and foto.get("freno_cuenta"):
+        # 27-10 v2m: un DUDOSO lo resuelve también Claude (`alternar` = saltear · `reintentar` = reenviar si al mirar Flow no
+        # salió nada: lo mira la extensión), SALVO con un freno de cuenta (desafío / costo): ahí sólo Leandro, desde el panel
+        dud = {str(i.get("id")) for i in foto.get("items") or [] if isinstance(i, dict) and i.get("estado") == "dudoso"}
+        pedidos = [d.get("item")] if accion == "alternar" else d.get("items") if isinstance(d.get("items"), list) else []
+        malos = [x for x in pedidos if isinstance(x, str) and x in dud]
+        if malos:
+            fc = foto["freno_cuenta"]
+            return (f"{', '.join(malos)} está DUDOSO y hay un FRENO DE CUENTA ({fc.get('motivo') or 'aviso de Flow'}): no lo toco. "
+                    "Sigue Leandro, desde el panel")
     if accion in ("alternar", "reintentar"):
         # un clip RECHAZADO por Flow (políticas) lo reintenta o saltea SÓLO Leandro, desde el panel. `reintentar --fallados`
         # pasa (la extensión deja afuera los rechazados y los devuelve en `no`); con ids explícitos se rechaza el pedido
@@ -221,6 +282,22 @@ def traba_puente(foto: dict | None, accion: str, d: dict) -> str | None:
         malos = [x for x in pedidos if isinstance(x, str) and x in rech]
         if malos:
             return f"{', '.join(malos)}: lo RECHAZÓ Flow (políticas). Lo reintenta o saltea Leandro desde el panel (mirá Flow)"
+        # (0.6.1 fusión G, revisión RC F1) 2.ª llave: un «listo en Flow» (hecho; sus videos están en Flow y los baja Leandro) no lo
+        # toca el puente: `alternar` nunca, `reintentar` (con o sin --todo) sólo con --de-nuevo (generarlo DE NUEVO, si Leandro lo pide)
+        ef = {str(i.get("id")): i.get("en_flow") for i in foto.get("items") or [] if isinstance(i, dict) and i.get("en_flow")}
+        listos = [x for x in pedidos if isinstance(x, str) and x in ef]
+        if listos and (accion == "alternar" or d.get("de_nuevo") is not True):
+            n = (ef[listos[0]] or {}).get("n") if isinstance(ef[listos[0]], dict) else None
+            return (f"{', '.join(listos)}: listo en Flow ({n if n is not None else '?'} videos que baja Leandro): está terminado. "
+                    f"Generarlo DE NUEVO, sólo si Leandro lo pide: `reintentar {listos[0]} --todo --de-nuevo`")
+    if accion in TRABA_VERSION:
+        # (T2-bis 28-10 → 0.6.1 G3) ventana mixta: archivos nuevos en el disco y Chrome con la extensión vieja (sin recargar). La
+        # vieja no conoce las trabas nuevas (modelo de video fijo, «bajar videos»): NADA que escriba su storage o mande pasa hasta
+        # `recargar` (antes sólo empezar/seguir). Una foto SIN versión (extensión más vieja) tampoco pasa. Leer y `recargar`, sí
+        disco, ver = version_disco(), foto.get("version")
+        if disco and str(ver or "") != str(disco):
+            return (f"La extensión en Chrome es v{ver or '?'} y en el disco v{disco}: primero `puente_flow.py recargar` "
+                    "(no le mando nada a la vieja)")
     return None
 
 
@@ -408,6 +485,8 @@ class Manejador(BaseHTTPRequestHandler):
         if ruta == "/api/resultado":
             with E.lock:
                 t = E.tareas.get(str(d.get("task_id") or ""))
+                if t and t["estado"] in ("en_cola", "entregada") and PC:
+                    PC.al_resultado(t, d)   # 0.6.0 (v2l): la captura va al disco y sale del resultado
                 if t and t["estado"] in ("en_cola", "entregada"):
                     t.update(estado="hecha" if d.get("ok") else "error", error=d.get("error"),
                              resultado=d.get("datos"), terminada=time.time(), datos=None)
@@ -430,14 +509,17 @@ class Manejador(BaseHTTPRequestHandler):
             edad = E.hace(E.t_foto)
         if traba:
             escribir_log(f"rechazada {accion}: {traba[:160]}")
-            return self._json(409, {"error": traba + (f" (foto de hace {edad:.0f} s)" if edad is not None else "")})
+            return self._json(409, {"error": traba + (f" (foto de hace {edad:.0f} s)" if edad is not None else ""),
+                                    **({"sin_foto": True} if traba is SIN_FOTO else {})})
         with E.lock:
             tid = uuid.uuid4().hex[:12]
             E.tareas[tid] = {"task_id": tid, "accion": accion, "datos": d, "estado": "en_cola", "creada": time.time(),
                              "entregada": None, "terminada": None, "error": None, "resultado": None}
             vista = E.hace(E.t_ext)
         if accion not in ("elegir",):
-            escribir_log(f"tarea {tid} {accion}")
+            # (0.6.1 fusión G, revisión RC F4) --de-nuevo (generar DE NUEVO un «listo en Flow») queda en el log, con sus ids
+            dn = f" --de-nuevo {' '.join(str(x) for x in (d.get('items') or [])[:12])}" if d.get("de_nuevo") is True else ""
+            escribir_log(f"tarea {tid} {accion}{dn}")
         return self._json(202, {"task_id": tid, "estado": "en_cola", "extension_vista_s": vista})
 
 
@@ -488,7 +570,22 @@ def encargar(accion: str, datos: dict, esperar_s: float) -> dict | None:
     st, r = llamar("POST", "/api/" + accion, datos, timeout=30)
     if st is None:
         apagado()
-    if st == 409:   # freno de cuenta / pausa sólo-panel / dudoso: no se encarga (sólo Leandro, desde el panel)
+    if st == 409 and r.get("sin_foto"):
+        # (0.6.1 G3) puente recién prendido: espero la 1.ª foto de la extensión (dice su versión y lo que hay en vuelo) y
+        # reintento UNA vez; si no llega, ✗ (nunca se encarga a ciegas)
+        print(f"… {accion}: la extensión todavía no mandó su foto a este puente: la espero (hasta {ESPERA_FOTO_S:.0f} s)")
+        fin = time.time() + ESPERA_FOTO_S
+        while time.time() < fin:
+            s2, f = llamar("GET", "/api/estado")
+            if s2 is None:
+                apagado()
+            if s2 == 200 and not f.get("sin_foto"):
+                st, r = llamar("POST", "/api/" + accion, datos, timeout=30)
+                if st is None:
+                    apagado()
+                break
+            time.sleep(1)
+    if st == 409:   # freno de cuenta / pausa sólo-panel / dudoso / sin foto / otra versión: no se encarga
         print(f"✗ {accion}: {r.get('error')}")
         sys.exit(1)
     if st != 202:
@@ -606,6 +703,86 @@ def rechazados_de(f: dict) -> list[dict]:
     return out
 
 
+def vuelo_de(it: dict) -> dict | None:
+    """(27-10 v2i) Qué pasa en Flow con el ítem: el campo `vuelo` de la foto (0.4.1+); con una extensión vieja se deduce
+    de estado/fase/atribución (fase «…_enviada» + atribución = sus tarjetas aparecieron; sin atribución = sin confirmar)."""
+    if "vuelo" in it:
+        return it.get("vuelo")
+    fase, est = str(it.get("fase") or ""), it.get("estado")
+    if est == "dudoso":
+        d = it.get("dudoso") or {}
+        return {"que": "sin_confirmar", "tipo": d.get("tipo") or "?", "n": None, "desde": d.get("desde"), "texto": "enviado, sin confirmar"}
+    if est == "en curso" and fase.endswith("_enviada"):
+        tipo = "imagen" if fase.startswith("img") else "video"
+        h = it.get("horas") or {}
+        llego = ((it.get("atribucion") or {}).get(tipo))
+        return {"que": "generando" if llego else "sin_confirmar", "tipo": tipo, "n": None,
+                "desde": h.get("envio_imagen" if tipo == "imagen" else "envio_video"), "texto": "generándose" if llego else "enviado, sin confirmar"}
+    return None
+
+
+def estado_texto(it: dict) -> str:
+    """La palabra de la fila: nunca un «en curso» pelado (0.4.1+ manda `estado_texto`)."""
+    if it.get("estado_texto"):
+        return it["estado_texto"]
+    if it.get("estado") != "en curso":
+        return str(it.get("estado") or "")
+    v = vuelo_de(it)
+    fase = str(it.get("fase") or "")
+    return v["texto"] if v else {"img_lista": "listo, falta elegir", "vid_lista": "listo, bajando", "elegida": "imagen elegida, falta el video"}.get(fase, "preparando (no salió nada)")
+
+
+def en_flow(f: dict, accion: str) -> str:
+    """La misma frase que el registro (CF.enFlowTexto): qué sigue/quedó generándose en Flow."""
+    gen, sin = [], []
+    for it in f.get("items") or []:
+        v = vuelo_de(it)
+        if v:
+            (gen if v.get("que") == "generando" else sin).append((it["id"], v))
+    partes = []
+    if gen:
+        lst = ", ".join(f"{i} ({v.get('tipo')}{' ×' + str(v['n']) if v.get('n') else ''}, enviad{'a' if v.get('tipo') == 'imagen' else 'o'} {hhmm(v.get('desde')).strip()})" for i, v in gen)
+        varios = len(gen) > 1
+        partes.append(f"en Flow se sigue{'n' if varios else ''} generando {lst}: " + (("los sigo mirando y los bajo" if varios else "lo sigo mirando y lo bajo") if accion == "pausa"
+                                                                                          else ("los tomo al seguir" if varios else "lo tomo al seguir")))
+    partes += [f"⚠ no sé si {i} salió (clic {hhmm(v.get('desde')).strip()}): mirá Flow" for i, v in sin]
+    return " · ".join(partes) if partes else "no quedó nada generándose"
+
+
+def lineas_en_flow(f: dict, sangria: str = "   ") -> list[str]:
+    """«En Flow: …» + el rastro del freno de cuenta + el último VISTAZO a la grilla con la corrida frenada (0.4.1+)."""
+    run = f.get("run") or {}
+    out = [f"{sangria}En Flow: {en_flow(f, 'pausa' if run.get('estado') == 'pausa' and not run.get('cortado') else 'frenada')}"]
+    ra = (f.get("freno_cuenta") or {}).get("rastro")
+    if ra:
+        out.append(f"{sangria}Rastro: {ra}")
+    vz = run.get("vistazo") or {}
+    for i, t in (vz.get("items") or {}).items():
+        out.append(f"{sangria}Vistazo {str(vz.get('t') or '')[11:19]} (sin tocar nada): {i}: {t}")
+    return out
+
+
+def fin_lista(r: dict) -> str:
+    """Espejo de CF.finLista: «✓ LISTA TERMINADA BIEN · N ítems · M clips» o «⚠ LISTA TERMINADA CON FALLAS · …»."""
+    ids = lambda xs: ", ".join([x if isinstance(x, str) else x.get("id", "?") for x in xs][:4]) + ("…" if len(xs) > 4 else "")
+    cf, rech = r.get("con_fallas") or [], r.get("rechazados") or []
+    errs = [e for e in r.get("errores") or [] if e.get("id") not in rech]
+    fallas = []
+    if cf:
+        fallas.append(f"{len(cf)} con fallas (" + " · ".join(f"{x['id']}: {x.get('motivo', '')}" for x in cf[:3]) + ("…" if len(cf) > 3 else "") + ")")
+    if rech:
+        fallas.append(f"{len(rech)} rechazados por Flow ({ids(rech)})")
+    if errs:
+        fallas.append(f"{len(errs)} con error ({ids(errs)})")
+    for k, que in (("dudosos", "dudosos"), ("parados", "parados"), ("invalidos", "no sirven"), ("esperan", "esperan elección"),
+                   ("en_curso", "sin terminar"), ("pendientes", "sin enviar")):
+        if r.get(k):
+            fallas.append(f"{len(r[k])} {que} ({ids(r[k])})")
+    cola = f" · {r.get('clips', 0)} clips" + (f" · {r['minutos']} min" if r.get("minutos") else "")
+    n = len(r.get("listos") or [])
+    return (f"⚠ LISTA TERMINADA CON FALLAS · {n - len(cf)} bien · " + " · ".join(fallas) + cola) if fallas else f"✓ LISTA TERMINADA BIEN · {n} ítem{'' if n == 1 else 's'}{cola}"
+
+
 def alertas(f: dict) -> list[str]:
     """Lo que FRENA o espera a Leandro, para imprimir ARRIBA de todo. Vacío = nada que avisar."""
     out = []
@@ -615,17 +792,38 @@ def alertas(f: dict) -> list[str]:
         t = fc.get("t")
         out.append(f"⛔ FRENO DE CUENTA ({t[11:19] if t else '?'}, {hace_min(t)}): {fc.get('motivo') or 'aviso de Flow'}")
         out.append(f"   Texto exacto de Flow: «{fc.get('texto') or '(sin texto)'}»" + (f" · ítem {fc['item']}" if fc.get("item") else ""))
-        out.append("   Seguir SÓLO desde el panel (Leandro, después de mirar Flow): `empezar`/`seguir` del puente se rechazan.")
+        out.append("   Desafío de Google o costo ≠ 0: Seguir SÓLO Leandro, desde el panel (después de mirar Flow); Claude nunca"
+                   " resuelve ni esquiva un desafío. `empezar`/`seguir` del puente se rechazan.")
+        out += lineas_en_flow(f)   # (27-10 v2i) qué quedó en Flow
     if f.get("solo_panel"):
         out.append(f"⏸ PAUSA SÓLO PANEL: {f['solo_panel']}")
-        out.append("   Seguir SÓLO desde el panel (Leandro): `empezar`/`seguir` del puente se rechazan.")
+        out.append("   La puso Leandro (su Pausa, depuración cancelada) o es de políticas / suena a cuenta: Seguir SÓLO Leandro,"
+                   " desde el panel. `empezar`/`seguir` del puente se rechazan.")
+        if not fc:
+            out += lineas_en_flow(f)
     elif run.get("estado") == "pausa" and not run.get("cortado") and not fc:
         out.append(f"⏸ PAUSA: {run.get('msg') or '(sin motivo)'}")
-        out.append("   La levanta Leandro en el panel, o `seguir` si él ya miró Flow.")
+        out.append("   La levanta Claude con `seguir` (después de mirar `estado` y, si hace falta, Flow) o Leandro en el panel.")
+        out += lineas_en_flow(f)
+    li = run.get("limite") or {}
+    if li and not fc:   # 27-10 v2j: el «límite de uso» de Flow = impedimento TEMPORAL (espera y reintenta sola)
+        tipos = li.get("tipos") or {}   # 27-10 v2k: uno POR TIPO (imagen / video); la 0.5.0 manda uno solo, sin «tipos»
+        for t in ([tipos[k] for k in ("imagen", "video") if tipos.get(k)] or [li]):
+            que = {"imagen": " · IMÁGENES", "video": " · VIDEOS"}.get(t.get("tipo") or "", "")
+            out.append(f"⏳ LÍMITE DE FLOW{que} (no es freno): «{t.get('texto') or t.get('s') or ''}» desde {str(t.get('desde') or '')[11:19]}"
+                       f" · reintento a las {str(t.get('hasta') or '')[11:16]} (intento {t.get('k') or 1})"
+                       + (f" · ítem {t['item']}" if t.get("item") else ""))
+        if tipos:   # (0.6.1 G1, revisión H2 + RB M1) FRENO TOTAL: un límite de cualquier tipo frena los dos; al vencer, UNA prueba
+            out.append("   No manda nada nuevo, ni imágenes ni videos (un límite de cualquier tipo frena los dos); al vencer, UN envío de prueba"
+                       " y nada más hasta que termine. Lo que ya genera se mira y se baja."
+                       " No hace falta tocar nada (si no se va en ~50 min, pausa normal).")
+        else:
+            out.append("   No manda nada nuevo; lo que ya genera se mira y se baja. No hace falta tocar nada (si no se va en ~50 min, pausa normal).")
     du = dudosos_de(f)
     if du:
         out.append(f"❓ DUDOSOS ({len(du)}): un dudoso (de imagen o de video) frena todo envío nuevo: imágenes y videos. Hasta que "
-                   "Leandro los resuelve en el panel o sus tarjetas llegan solas; nunca por tiempo.")
+                   "se resuelve (Leandro en el panel, o Claude: `alternar <id>` = saltear · `reintentar <id>` = reenviar SÓLO si "
+                   "al mirar Flow no salió nada) o sus tarjetas llegan solas; nunca por tiempo.")
         for d in du:
             out.append(f"   {d['etiqueta']:<5} {d['id'][:34]:<34} {d['tipo']:<6} {hace_min(d['desde'])} · {d['motivo'][:120]}"
                        + (f" · venció su espera, avisado {hhmm(d['avisado'])}" if d.get("avisado") else ""))
@@ -657,15 +855,28 @@ def cmd_estado(a) -> None:
     disco, ver = version_disco(), f.get("version")
     if disco and ver and disco != ver:   # 27-10 v2g: el código del disco cambió y Chrome sigue con el viejo
         print(f"⚠ la extensión en Chrome es v{ver} y en el disco v{disco}: puente_flow.py recargar")
+    for linea in (PC.avisos_estado(f) if PC else []):   # 0.6.0 (v2l): ¿Chrome corre OTRA carpeta?
+        print(linea)
     rc = f.get("recarga") or {}
     if rc.get("estado") == "hecha" and rc.get("hecha"):
         print(f"Última recarga: {str(rc['hecha'].get('hora') or '')[11:19]} (v{rc.get('de')} → v{rc['hecha'].get('version')})")
     li, run, cfg = f.get("lista") or {}, f.get("run") or {}, f.get("cfg") or {}
     if li:
         print(f"Lista: {li.get('origen')} {li.get('tanda') or li.get('corrida') or ''} · {li.get('items')} ítems"
-              + (f" · pieza {li['pieza']}" if li.get("pieza") else "") + f" · a la vez {cfg.get('aLaVez') or 3}")
+              + (f" · pieza {li['pieza']}" if li.get("pieza") else "") + f" · a la vez {cfg.get('aLaVez') or 3}"
+              + f" · bajar videos: {'sí' if cfg.get('bajarVideos') else 'no (los bajás vos)'}")   # 0.6.1 (v2q)
+    msg = run.get("msg") or ""
+    r0 = f.get("resumen") or {}
+    if run.get("estado") == "terminado" and r0.get("final") and not msg.startswith(("✓", "⚠")):   # (27-10 v2i) extensión vieja
+        msg = fin_lista(r0)
     print(f"Estado: {run.get('estado', 'inactivo')}" + (" (CORTADO: recargá la pestaña de Flow)" if run.get("cortado") else "")
-          + (f" — {run['msg']}" if run.get("msg") else ""))
+          + (f" — {msg}" if msg else ""))
+    # (27-10 v2i) qué pasa en Flow: siempre que algo vuela o la corrida está parada (si las alertas de arriba no lo dijeron)
+    ya = bool(f.get("freno_cuenta") or f.get("solo_panel") or (run.get("estado") == "pausa" and not run.get("cortado")))
+    vuela = any(vuelo_de(it) for it in f.get("items") or [])
+    if not ya and (vuela or run.get("estado") in ("frenado",) or run.get("cortado")):
+        for linea in lineas_en_flow(f, ""):
+            print(linea)
     if f.get("necesita_mano"):
         print("⚠ NECESITA LA MANO:", f["necesita_mano"])
     ce = bool(f.get("claude_elige"))
@@ -678,14 +889,15 @@ def cmd_estado(a) -> None:
         h = it.get("horas") or {}
         env = h.get("envio_video") or h.get("envio_imagen")
         lis = h.get("videos_listos") or h.get("imagenes_listas")
-        print(f"  {it['etiqueta']:<5} {it['id'][:34]:<34} {it['estado']:<10} envío {hhmm(env)} listo {hhmm(lis)} "
-              f"bajado {hhmm(h.get('bajado'))} · {len(it.get('variantes') or [])} clips"
+        ef = it.get("en_flow") if not h.get("bajado") else None   # 0.6.1 (v2q): listo en Flow, sin bajar (los baja Leandro)
+        print(f"  {it['etiqueta']:<5} {it['id'][:34]:<34} {estado_texto(it):<22} envío {hhmm(env)} listo {hhmm(lis)} "
+              + (f"en Flow · {ef.get('n') or '?'} videos (los bajás vos)" if ef else f"bajado {hhmm(h.get('bajado'))} · {len(it.get('variantes') or [])} clips")
               + (f" · ⚠ {it['error']}" if it.get("error") else "") + (" · DUDOSO" if it.get("ambiguo") else ""))
     r = f.get("resumen")
     if r:
         print(f"Resumen{' final' if r.get('final') else ''}: {len(r.get('listos', []))} listos · {len(r.get('errores', []))} con error · "
               f"{len(r.get('esperan', []))} esperan · {r.get('clips', 0)} clips" + (f" · {r['minutos']} min" if r.get("minutos") else ""))
-    for l in (f.get("log") or [])[-5:]:
+    for l in (f.get("log") or [])[-12:]:   # (27-10 v2i) 5 era poco: freno+FRENÉ+Seguir+freno+FRENÉ tapaban el «Imagen enviada» (caso 13:14)
         print("  |", l)
 
 
@@ -757,6 +969,47 @@ def cmd_tiempos(a) -> None:
         print(f"En serie (suma ítem por ítem): {serie:.1f} min · minutos en min, de las horas de envío/listo/bajada del manifiesto")
 
 
+def _norm_prompt(s) -> str:
+    return " ".join(str(s or "").split()).casefold()
+
+
+def enflow_de_manifiestos(base: Path, cp: Path, items: list, est: dict, ya: dict) -> dict:
+    """(0.6.1 G2) {id: en_flow} de los manifiestos <T>/_flow/extension/<id>.json de ítems «listo en Flow» (bajar videos: no)
+    que estado.json no conoce y sin archivos. El manifiesto trae los prompts con que salió: si la cola pide otro, ese video ya
+    no es el pedido (no se repone). Un manifiesto SIN prompts (anterior a G2) vale sólo si es más nuevo que cola.json."""
+    d = base / "_flow" / "extension"
+    if not d.is_dir():
+        return {}
+    por_id = {str(i.get("id")): i for i in items}
+    t_cola = cp.stat().st_mtime if cp.exists() else 0
+    out, no = {}, []
+    for f in sorted(d.glob("*.json")):
+        if f.name.startswith("_"):
+            continue
+        try:
+            m = json.loads(f.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if not isinstance(m, dict):
+            continue
+        k = str(m.get("id") or f.stem)
+        ef = m.get("en_flow")
+        if not isinstance(ef, dict) or k not in por_id or k in est or k in ya or m.get("variantes"):
+            continue
+        it = por_id[k]
+        if "prompt_video" in m or "prompt_imagen" in m:
+            if (_norm_prompt(m.get("prompt_video")), _norm_prompt(m.get("prompt_imagen"))) != (_norm_prompt(it.get("prompt_video")), _norm_prompt(it.get("prompt_imagen"))):
+                no.append(f"{k} (cambió el prompt)")
+                continue
+        elif f.stat().st_mtime < t_cola:
+            no.append(f"{k} (manifiesto sin prompts, más viejo que cola.json)")
+            continue
+        out[k] = ef
+    if no:
+        print(f"· {len(no)} manifiesto(s) «listo en Flow» que NO repongo (quedan pendientes: se generan de nuevo): {', '.join(no)[:400]}")
+    return out
+
+
 def cmd_cola(a) -> None:
     t = Path(a.tanda)
     base = t if t.is_absolute() else DOWNLOADS / a.tanda
@@ -766,11 +1019,65 @@ def cmd_cola(a) -> None:
     datos = {"cola": json.loads(cp.read_text(encoding="utf-8")), "pieza": a.pieza or "", "reemplazar": a.reemplazar}
     if a.estado:
         ep = base / "_flow" / "estado.json"
+        est: dict = {}
         if ep.exists():
             e = json.loads(ep.read_text(encoding="utf-8"))
-            datos["estado"] = e.get("items", e) if isinstance(e, dict) else None
+            est = e.get("items", e) if isinstance(e, dict) else {}
+            est = est if isinstance(est, dict) else {}
         else:
             print(f"(sin {ep}: cargo sin estado)")
+        # (T2-bis 28-10) lo que YA está en <T>/*/_variantes/ y estado.json no tiene (registrar_bajadas.py no corrió desde esa
+        # bajada) se carga «en disco»: sin esto `--estado` lo dejaba pendiente y la extensión lo REGENERABA (H29 c6: 11 de 12)
+        items_c = [i for i in datos["cola"].get("items") or [] if isinstance(i, dict)]
+        ids = {str(i.get("id")) for i in items_c if not a.pieza or i.get("pieza") == a.pieza}
+        # (0.6.1 G2) sólo lo que estado.json NO conoce (registrar_bajadas.py no corrió desde esa bajada). Un ítem que elegir.py dejó en
+        # «fallo» (+ regenerar) tiene sus archivos en _variantes/ y TIENE que regenerarse: no se completa — salvo que haya archivos
+        # NUEVOS (no listados en su `variantes`: ya se regeneró y no se registró), como haría registrar_bajadas.py
+        faltan: dict = {}
+        for f in sorted(base.glob("*/_variantes/*")):
+            m = re.match(r"(.+?)__v(\d+)\.\w+$", f.name)
+            if m and m.group(1) in ids:
+                faltan.setdefault(m.group(1), []).append(f"Downloads/{base.name}/{f.parent.parent.name}/_variantes/{f.name}")
+        sigue_fallo = []
+        no_regen: dict = {}
+        for k in list(faltan):
+            e0 = est.get(k)
+            if e0 is None:
+                continue
+            if isinstance(e0, dict) and e0.get("estado") not in ("bajado", "elegido") and e0.get("regenerar") is False:
+                # (0.6.1 fusión G, revisión RC F2) elegir.py ya decidió NO regenerarlo (3 intentos): la extensión no lee `regenerar`,
+                # así que «en disco» como en la base (si no, se generaba por 4.ª vez)
+                no_regen[k] = faltan.pop(k)
+                continue
+            viejas = {Path(str(v)).name for v in e0.get("variantes") or []} if isinstance(e0, dict) else set()
+            if not isinstance(e0, dict) or e0.get("estado") in ("bajado", "elegido") or not viejas \
+                    or not {Path(v).name for v in faltan[k]} - viejas:
+                if isinstance(e0, dict) and e0.get("estado") not in ("bajado", "elegido"):
+                    sigue_fallo.append(k)
+                del faltan[k]
+        if faltan:
+            print(f"⚠ {len(faltan)} ítem(s) con archivos en _variantes/ que {ep.name} no tiene: los cargo «en disco» (no se regeneran). "
+                  f"Para dejarlo asentado: registrar_bajadas.py {base.name} · {', '.join(sorted(faltan))[:400]}")
+            for k, vs in faltan.items():
+                est[k] = {**(est.get(k) or {}), "estado": "bajado", "variantes": vs}
+        if sigue_fallo:
+            print(f"· {len(sigue_fallo)} ítem(s) que {ep.name} tiene en «{'/'.join(sorted({str(est[k].get('estado')) for k in sigue_fallo}))}» con sus "
+                  f"archivos en _variantes/: quedan como dice {ep.name} (si piden regenerar, se regeneran) · {', '.join(sorted(sigue_fallo))[:300]}")
+        if no_regen:
+            print(f"· {len(no_regen)} ítem(s) en «fallo» que elegir.py ya no regenera (regenerar: no, 3 intentos): los cargo «en disco» "
+                  f"(no se generan de nuevo; decide Leandro) · {', '.join(sorted(no_regen))[:300]}")
+            for k, vs in no_regen.items():
+                est[k] = {**(est.get(k) or {}), "estado": "bajado", "variantes": vs}
+        # (0.6.1 G2) «listo en Flow» (bajar videos: no) no deja archivos: su rastro es el manifiesto <T>/_flow/extension/<id>.json
+        # con `en_flow`. Sin esto, tras un `reemplazar`/Vaciar/otra máquina, `--estado` lo dejaba pendiente y se GENERABA DE NUEVO
+        en_flow = enflow_de_manifiestos(base, cp, items_c, est, faltan)
+        if en_flow:
+            print(f"⚠ {len(en_flow)} ítem(s) LISTOS EN FLOW sin bajar (manifiesto de la extensión): no se generan de nuevo; están en "
+                  f"Flow: los baja Leandro de ahí · {', '.join(sorted(en_flow))[:400]}")
+            for k, ef in en_flow.items():
+                est[k] = {**(est.get(k) or {}), "estado": "en flow", "en_flow": ef}
+        if ep.exists() or faltan or en_flow:
+            datos["estado"] = est
     mostrar(encargar("cargar_cola", datos, a.esperar))
 
 
@@ -818,6 +1125,8 @@ def cmd_ajustes(a) -> None:
             d[k] = getattr(a, k)
     if a.avisos is not None:
         d["avisos"] = a.avisos == "si"
+    if a.bajar_videos is not None:   # 0.6.1 (v2q)
+        d["bajar_videos"] = a.bajar_videos == "si"
     if not d:
         sys.exit("Nada para ajustar")
     mostrar(encargar("ajustes", d, a.esperar))
@@ -883,7 +1192,7 @@ def cmd_recargar(a) -> None:
                   f"extensión vista hace {0 if v is None else v:.0f} s")
             if disco and h.get("version") != disco:
                 print(f"⚠ cargó v{h.get('version')} pero el disco dice v{disco}: ¿otra carpeta cargada en chrome://extensions?")
-            print("  Empezar / Seguir: SÓLO Leandro, desde el panel (la recarga cierra el panel: se abre con el ícono).")
+            print("  Empezar / Seguir: Claude (`puente_flow.py empezar|seguir`, mirando antes `estado`) o Leandro en el panel.")
             return
     print(f"✗ recargar: la extensión no volvió en {a.esperar:.0f} s. Mirá chrome://extensions (¿un error en el código?) "
           f"y `puente_flow.py estado`.")
@@ -951,12 +1260,16 @@ def main() -> None:
     p = con_espera(sub.add_parser("elegir"))
     p.add_argument("item")
     p.add_argument("n", type=int)
-    p = con_espera(sub.add_parser("alternar", help="como el clic en la fila: pendiente ↔ saltear, o volver a pendiente"))
+    p.add_argument("--de-leandro", action="store_true",
+                   help="27-10 v2j: la eligió LEANDRO (lo dijo en el chat): va con «Claude elige» apagado, como el número del panel")
+    p = con_espera(sub.add_parser("alternar", help="como el clic en la fila: pendiente ↔ saltear, o volver a pendiente · un DUDOSO = saltear"))
     p.add_argument("item")
-    p = con_espera(sub.add_parser("reintentar"))
+    p = con_espera(sub.add_parser("reintentar", help="un DUDOSO: la extensión mira Flow y lo reenvía SÓLO si no salió nada"))
     p.add_argument("items", nargs="*")
     p.add_argument("--fallados", action="store_true", help="todos los con error / parados / inválidos (los RECHAZADOS por Flow no: los reintenta Leandro)")
     p.add_argument("--todo", action="store_true", help="b-roll: también la imagen (si no, sólo el video)")
+    p.add_argument("--de-nuevo", dest="de_nuevo", action="store_true",
+                   help="0.6.1 G2: con --todo, un «listo en Flow» se genera DE NUEVO (sólo si Leandro lo pide; sin esto se niega)")
     p = con_espera(sub.add_parser("ajustes"))
     p.add_argument("--a-la-vez", dest="a_la_vez", type=int, choices=[1, 2, 3])
     p.add_argument("--pausa-envio", dest="pausa_envio", help="desde-hasta en s, p. ej. 8-25")
@@ -966,6 +1279,8 @@ def main() -> None:
     p.add_argument("--producto", choices=["auto", "siempre", "nunca"])
     p.add_argument("--pieza")
     p.add_argument("--avisos", choices=["si", "no"])
+    p.add_argument("--bajar-videos", dest="bajar_videos", choices=["si", "no"],
+                   help="0.6.1: la extensión baja los videos (APAGADO por defecto: quedan en Flow y los baja Leandro)")
     p = sub.add_parser("tiempos", help="minutos por ítem y por clip (manifiestos o el estado en vivo)")
     p.add_argument("que", nargs="?", help="tanda (H29), carpeta de la lista pegada o un manifiesto .json")
     p.add_argument("--pieza")
@@ -979,7 +1294,11 @@ def main() -> None:
     p.add_argument("archivo")
     p.add_argument("--nombre", help="nombre con el que se sube (default: el del archivo)")
     p.add_argument("--esperar", type=float, default=120, help="segundos de espera del resultado (default 120)")
+    if PC:   # 0.6.0 (v2l): mirar · captura · pestanas · f5 · enfocar · abrir
+        PC.agregar(sub, con_espera)
     a = ap.parse_args()
+    if PC and PC.maneja(a.cmd):
+        return PC.correr(a, sys.modules[__name__])
 
     if a.cmd == "servidor":
         return servidor()
@@ -1015,13 +1334,13 @@ def main() -> None:
     if a.cmd == "subir":
         return cmd_subir(a)
     if a.cmd == "elegir":
-        return mostrar(encargar("elegir", {"item": a.item, "n": a.n}, a.esperar))
+        return mostrar(encargar("elegir", {"item": a.item, "n": a.n, **({"de_leandro": True} if a.de_leandro else {})}, a.esperar))
     if a.cmd == "alternar":
         return mostrar(encargar("alternar", {"item": a.item}, a.esperar))
     if a.cmd == "reintentar":
         if not a.items and not a.fallados:
             sys.exit("¿Cuáles? ids o --fallados")
-        return mostrar(encargar("reintentar", {"items": a.items, "fallados": a.fallados, "todo": a.todo}, a.esperar))
+        return mostrar(encargar("reintentar", {"items": a.items, "fallados": a.fallados, "todo": a.todo, "de_nuevo": a.de_nuevo}, a.esperar))
     mostrar(encargar(a.cmd, {}, a.esperar))   # empezar · pausa · seguir · frenar
 
 

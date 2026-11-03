@@ -9,7 +9,7 @@
   let V = {};
   let X = {};
   const ESTADOS = {
-    pendiente: 'pendiente', 'en curso': 'generando', espera: 'elegí', hecho: 'listo', error: 'error', parado: 'parado',
+    pendiente: 'pendiente', 'en curso': 'en curso', espera: 'elegí',   // (27-10 v2i) «en curso» lo dice CF.estadoTexto hecho: 'listo', error: 'error', parado: 'parado',
     'inválido': 'no sirve', saltear: 'saltear', salteado: 'salteado', 'en disco': 'en disco', dudoso: 'dudoso',
   };
   const AYUDA_DUDOSO = 'Mirá Flow. Si no salió nada, tocá su fila (1 toque = saltear, 2 = reenviar). Si sus tarjetas llegan solas, las toma la extensión. Mientras tanto, un dudoso (de imagen o de video) frena todo envío nuevo: imágenes y videos.';
@@ -105,12 +105,18 @@
   });
   $('aLaVez').addEventListener('change', () => CF.ajustarCfg(S, { a_la_vez: +$('aLaVez').value }));
   $('avisos').addEventListener('change', () => CF.ajustarCfg(S, { avisos: $('avisos').checked }));
+  // (0.6.1 v2q) «Bajar videos»: APAGADO por defecto; desde el panel se cambia siempre (con la corrida viva, sólo acá)
+  $('bajarVideos').addEventListener('click', async () => {
+    const { cfg = {} } = await S.get('cfg');
+    const r = await CF.ajustarCfg(S, { bajar_videos: cfg.bajarVideos !== true });
+    aviso(r.ok ? '' : r.error, !r.ok);
+  });
   $('guardarRitmo').addEventListener('click', async () => {
     const par = (s) => {
       const m = /^\s*([\d.,]+)\s*[-–]\s*([\d.,]+)\s*$/.exec(s || '');
       return m ? [+m[1].replace(',', '.'), +m[2].replace(',', '.')] : 'x';
     };
-    const o = { modelo_video: $('modeloVideo').value.trim() };
+    const o = {};   // (0.6.0 v2l) el modelo de video es FIJO (CF.MODELO_VIDEO): el panel ya no lo manda
     if ($('pEnvio').value.trim()) o.pausa_envio = par($('pEnvio').value);
     if ($('pAccion').value.trim()) o.pausa_accion = par($('pAccion').value);
     const r = await CF.ajustarCfg(S, o);
@@ -134,9 +140,9 @@
   $('vaciar').addEventListener('click', async () => {
     const { run } = await S.get('run');
     if (CF.corriendo(run)) return aviso('Frená antes de vaciar', true);
-    if (!confirm('¿Vacío la lista? (lo bajado queda en el disco)')) return;
-    await S.remove(['cola', 'prog', 'run', 'log', 'resumen', 'opciones', 'ugcImagen']);
-    aviso('Lista vacía');
+    if (!confirm('¿Vacío la lista? (lo bajado queda en el disco; lo listo en Flow sin bajar y los envíos perdidos por el límite quedan anotados: no se piden de nuevo a ciegas)')) return;
+    const r = await CF.vaciar(S);   // (0.6.1 G2) anota los listos en Flow antes de borrar · (fusión G) y los envíos perdidos (G1)
+    aviso(r.ok ? 'Lista vacía' + (r.anotados ? ' · ' + r.anotados + ' listos en Flow anotados' : '') + (r.perdidos ? ' · ' + r.perdidos + ' envíos perdidos anotados' : '') : r.error, !r.ok);
   });
   $('guardarClave').addEventListener('click', async () => {
     const c = $('clave').value.trim();
@@ -152,7 +158,7 @@
   function horas(p) {
     const e = p.t_vid_enviada || p.t_img_enviada;
     const l = p.t_vid_listos || p.t_img_listas;
-    return [e && 'envío ' + hhmm(e), l && 'listo ' + hhmm(l), p.t_bajado && 'bajado ' + hhmm(p.t_bajado)].filter(Boolean).join(' · ');
+    return [e && 'envío ' + hhmm(e), l && 'listo ' + hhmm(l), p.t_bajado ? 'bajado ' + hhmm(p.t_bajado) : p.en_flow && 'en Flow' /* (0.6.1 v2q) sin bajar: los baja Leandro */].filter(Boolean).join(' · ');
   }
   // cartel fijo arriba, con pocas palabras: ROJO = freno de cuenta (texto EXACTO de Flow + hora + Seguir) · ÁMBAR =
   // pausa sólo-panel (Seguir) y/o dudosos (se resuelven tocando su fila). El detalle largo queda en el «title».
@@ -207,6 +213,9 @@
     pu.title = (puente && puente.error) || '';
     $('aLaVez').value = String(cfg.aLaVez || V.a_la_vez || 3);
     $('avisos').checked = cfg.avisos !== false;
+    const bv = $('bajarVideos');
+    bv.textContent = 'Bajar videos: ' + (cfg.bajarVideos === true ? 'sí' : 'no');
+    bv.setAttribute('aria-pressed', String(cfg.bajarVideos === true));
 
     const vivo = CF.corriendo(run);
     let est = run.estado || 'inactivo';
@@ -256,6 +265,11 @@
     ul.textContent = '';
     const items = cola ? cola.items.filter((it) => !cfg.filtroPieza || it.pieza === cfg.filtroPieza) : [];
     pintarCartel(frenoCuenta, run, items.filter((it) => (prog[it.id] || {}).estado === 'dudoso').map((it) => CF.etiqueta(it)));
+    // (27-10 v2i) qué pasa en Flow, en una línea: corriendo = qué se genera · frenada / en pausa / cortada = qué quedó en vuelo
+    const parada = est === 'pausa' ? 'pausa' : ['frenado', 'cortado'].includes(est) ? 'frenada' : '';
+    const lf = items.length && (parada || ['corriendo', 'espera'].includes(est)) ? CF.enFlowCorto(CF.enFlow(prog, items.map((it) => it.id)), parada) : '';
+    $('enFlow').textContent = lf;
+    $('enFlow').hidden = !lf;
     for (const it of items) {
       const p = prog[it.id] || {};
       const es = p.estado || (it.tipo === 'imagen_fija' ? 'salteado' : 'pendiente');
@@ -265,7 +279,8 @@
       const parte = (c, t) => { const s = document.createElement('span'); s.className = c; s.textContent = t; li.appendChild(s); return s; };
       parte('et', CF.etiqueta(it));
       parte('tx', it.titulo || it.id).title = [it.prompt_imagen && 'Imagen: ' + it.prompt_imagen, it.prompt_video && 'Video: ' + it.prompt_video].filter(Boolean).join('\n');
-      parte('es', (p.rechazo && es === 'error' ? 'rechazado' : ESTADOS[es] || es) + (n ? ' ' + n : ''));
+      // (27-10 v2i) «en curso» dice QUÉ pasa: generándose · enviado, sin confirmar · listo, falta elegir · preparando…
+      parte('es', (p.rechazo && es === 'error' ? 'rechazado' : es === 'en curso' ? CF.estadoTexto(p, it) : ESTADOS[es] || es) + (n ? ' ' + n : ''));
       parte('hs', [p.error && '⚠ ' + p.error, horas(p)].filter(Boolean).join(' · '));
       li.title = es === 'pendiente' ? 'Clic: saltear' : es === 'dudoso' ? AYUDA_DUDOSO : 'Clic: volver a pendiente';
       li.addEventListener('click', async () => {
@@ -292,9 +307,9 @@
       o.textContent = m;
       sel.appendChild(o);
     }
-    if (X.modelo_video) $('modeloVideo').placeholder = X.modelo_video;
     const { cfg = {}, borrador = {} } = await S.get(['cfg', 'borrador']);
-    $('modeloVideo').value = cfg.modeloVideo || '';
+    $('modeloVideo').value = CF.MODELO_VIDEO;   // (0.6.0 v2l) sólo lectura: fijo, regla de Leandro
+    $('modeloVideo').readOnly = true;
     if (cfg.pausaEnvio) $('pEnvio').value = cfg.pausaEnvio.join('-');
     if (cfg.pausaAccion) $('pAccion').value = cfg.pausaAccion.join('-');
     for (const k of BORR) if (borrador[k] != null) $(k).value = borrador[k];

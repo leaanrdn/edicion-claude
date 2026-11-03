@@ -63,7 +63,7 @@ const E = {
     FLOW.alEnviar = (g) => (g === 1 ? { dura: 16000 } : { dura: 9000 });
     FLOW.demoraBajada = (k) => (k === 1 ? 6000 : 120);
     let a = null;
-    FLOW.alCalidad = (k) => { if (k === 1) setTimeout(() => { a = aviso('status', 'Demasiadas solicitudes. Espera unos minutos y vuelve a intentarlo.'); }, 200); };
+    FLOW.alCalidad = (k) => { if (k === 1) setTimeout(() => { a = aviso('status', 'Detectamos actividad inusual en tu cuenta. Verifica que eres tú.'); }, 200); };
     await panel('empezar');
     await hasta(() => a, 90e3, 'aviso puesto');
     await hasta(() => estado() === 'frenado' && store.frenoCuenta, 15e3, 'freno de cuenta');
@@ -99,7 +99,7 @@ const E = {
     FLOW.alMenu = (t, k) => {
       if (k !== 1) return;
       n0 = TECLAS.length;
-      a = aviso('dialog', '', { attrs: { 'aria-modal': 'true' }, html: '<h2>Límite alcanzado</h2><p>Llegaste al límite diario de generaciones.</p>' });
+      a = aviso('dialog', '', { attrs: { 'aria-modal': 'true' }, html: '<h2>Verifica que eres tú</h2><p>Detectamos actividad inusual en tu cuenta.</p>' });
     };
     // el menú de la tarjeta (el 1.º es el de «Añadir a la petición» de la imagen del sujeto) sale SIN ese ítem visible y con otro ítem a la vista:
     // porMenu() no lo encuentra (5 s) y hace escape() directo, sin ningún pulsar() de por medio

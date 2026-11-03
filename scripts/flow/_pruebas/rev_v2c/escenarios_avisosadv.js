@@ -24,6 +24,21 @@ async function prepararSubida(n) {
 }
 
 // Prueba una lista de textos de CUENTA, uno por envío, en un <div class="toast"> SIN role: cada uno que NO frena se anota.
+// (27-10 v2o, regla de Leandro 27-10 ~13:40) un LÍMITE ya NO frena: ESPERA (estado «espera» con run.limite), sin freno de
+// cuenta y con CERO envíos desde el aviso (todos videos UGC); se quita y el Seguir del panel prueba ya. Igual que escenarios_avisos.js
+Object.assign(V2J, { limite_esperas_s: [2, 4, 8], limite_ritmo: { inicio_s: 2, factor: 2, tope_s: 8, aflojar_tras: 2 } });   // como escenarios_v2j.js (sin tocar limite_cartel_s)
+const LIMITES = new Set(['You’ve hit your limit for today', 'Se ha superado el límite de solicitudes', 'Has llegado al límite de uso de tu cuenta']);
+async function esperaYSigue(a, que) {
+  const nAv = AVISOS.length;   // AVISOS es acumulado: el aviso de cuenta de un freno ANTERIOR no cuenta
+  await hasta(() => estado() === 'espera' && !!run().limite, 15e3, que + ': espera por límite');
+  await esperar(2500);
+  chequeo(!store.frenoCuenta && estado() !== 'frenado' && !AVISOS.slice(nAv).some((x) => x.id === 'colaflow-cuenta'), que + ': FRENO por un límite: ' + JSON.stringify(store.frenoCuenta || null).slice(0, 160));
+  chequeo(ENVIOS.length === a.nEnvio, que + ': ' + (ENVIOS.length - a.nEnvio) + ' envío(s) durante el límite (tiene que ser 0): ' + CLICS.slice(a.nClic).map((c) => c.que).join(','));
+  a.el.remove();
+  const r = await panel('seguir');
+  chequeo(r && r.ok, que + ': Seguir del panel (pruebo ya): ' + JSON.stringify(r));
+  await hasta(() => ['corriendo', 'terminado', 'espera'].includes(estado()) && !store.frenoCuenta, 20e3, que + ': sigue tras el límite');
+}
 async function probarSinRol(frases, rol) {
   await cargar({ ugc: frases.length + 1 });
   const perdidos = [];
@@ -37,10 +52,15 @@ async function probarSinRol(frases, rol) {
     const cur = a;
     if (!cur) return '';
     FLOW.alEscribir = null;
+    if (LIMITES.has(frases[i])) {   // (27-10 v2o) un límite: espera, 0 envíos
+      await esperaYSigue(cur, (rol ? 'role=' + rol : 'sin role') + ' «' + frases[i] + '» (límite)');
+      if (i + 1 < frases.length) armar();
+      continue;
+    }
     let frenado = false;
     for (let k = 0; k < 22 && !frenado; k++) { await esperar(200); frenado = estado() === 'frenado' && !!store.frenoCuenta; }
     if (!frenado) { perdidos.push(frases[i]); cur.el.remove(); }
-    else { cur.el.remove(); const r = await panel('seguir'); chequeo(r && r.ok, 'Seguir: ' + JSON.stringify(r)); await hasta(() => ['corriendo', 'terminado'].includes(estado()) && !store.frenoCuenta, 20e3, 'corriendo tras Seguir'); }
+    else { cur.el.remove(); const r = await panel('seguir'); chequeo(r && r.ok, 'Seguir: ' + JSON.stringify(r)); await hasta(() => ['corriendo', 'terminado', 'espera'].includes(estado()) && !store.frenoCuenta, 20e3, 'corriendo tras Seguir'); }   // espera: un límite anterior sigue abierto
     if (i + 1 < frases.length) armar();
   }
   FLOW.alEscribir = null;
@@ -69,7 +89,7 @@ const E = {
   async 'avisosadv-subida-freno-esperando'() {   // freno de cuenta JUSTO tras soltar la foto: ¿al seguir sube de NUEVO?
     const { subidas } = await prepararSubida(2);
     let a = null;
-    d.addEventListener('drop', () => setTimeout(() => { if (!a) a = aviso('status', 'Límite de uso alcanzado. Vuelve a intentarlo más tarde.'); }, 150));
+    d.addEventListener('drop', () => setTimeout(() => { if (!a) a = aviso('status', 'Detectamos actividad inusual en tu cuenta. Verifica que eres tú.'); }, 150));
     await panel('empezar');
     await hasta(() => a, 30e3, 'aviso tras el drop');
     if (!a) return '';
@@ -103,7 +123,7 @@ const E = {
   async 'avisosadv-sin-rol-resto-a'() {   // frases de CUENTA fuertes que están en `cuenta` pero NO en `cuenta_pagina`, sin role
     return probarSinRol(['Confirma que eres tú para continuar', 'Confirm it’s you to continue', 'Verify it is you', 'No eres un robot', 'Confirma tu identidad para seguir']);
   },
-  async 'avisosadv-sin-rol-resto-b'() {
+  async 'avisosadv-sin-rol-resto-b'() {   // (v2o) las 3 de LÍMITE esperan con 0 envíos; las 2 de cuenta suspendida frenan
     return probarSinRol(['Tu cuenta ha sido suspendida', 'Your account has been suspended', 'You’ve hit your limit for today', 'Se ha superado el límite de solicitudes', 'Has llegado al límite de uso de tu cuenta']);
   },
   async 'avisosadv-iframe-estilos'() {   // iframes de accounts.google.com grandes pero invisibles por CSS → no frenan
