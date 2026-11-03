@@ -165,6 +165,89 @@ try:
     chk("linea_ficha: con A dice la letra y la marca «_»; sin A pide asignar",
         "Red Hat Display" in ET.linea_ficha(e8) and "_…_" in ET.linea_ficha(e8) and "--asignar" in ET.linea_ficha(None))
 
+    # ───────── (1b) la A varía en TODA la H (02-11 noche, choque C) ─────────
+    F = TMP / "FOUNDER"
+    E54 = {f"ad{i}": {ET.CLAVE: e["archivo"]} for i, e in enumerate(L, 1)}          # las 54 A ocupadas
+    SENUELOS = ["FOUNDER-H95-R1-T-CRUDOS", "FOUNDER-H95-R1-T-CRUDOS-CRUDOS", "_old-FOUNDER-H95-R9", "FOUNDER-H95-R8-old",
+                "_SOMBRA-H95-R7", "FOUNDER-H95_backup", "FOUNDER-H95-R6-10S"]
+    for s in SENUELOS:
+        wj(F / s / "_edicion.json", E54)
+    wj(TMP / "H95_bak" / "_edicion.json", E54)
+    nombres95 = ["FOUNDER-H95-R1-T", "FOUNDER-CUERPO-H95-T", "H95-REF"]
+    chk("clave_h: renovada/cuerpo/REF de la H95 → H95 · CRUDOS, 10S, _old, -old, _SOMBRA, _backup, _bak → None",
+        all(ET.clave_h(n) == "H95" for n in nombres95) and all(ET.clave_h(n) is None for n in SENUELOS + ["H95_bak"]),
+        {n: ET.clave_h(n) for n in nombres95 + SENUELOS + ["H95_bak"]})
+    chk("clave_h: alias (FOUNDER-H60-RENOVADA-4 → H59 · R76-VIERNES → H29) · R vieja / muestra → None",
+        ET.clave_h("FOUNDER-H60-RENOVADA-4") == "H59" and ET.clave_h("R76-VIERNES") == "H29"
+        and ET.clave_h("FOUNDER-R2-GON") is None and ET.clave_h("R95-X") is None
+        and ET.clave_h("MUESTRAS-ESTILO-2026-11-02") is None)
+
+    def armar_h95(base):
+        """4 renovadas FOUNDER × 6 + cuerpo (sin A) + una REF no-FOUNDER con A8 y A29 ya puestas → carpetas sin A."""
+        rs = [base / "FOUNDER" / f"FOUNDER-H95-R{i}-T" for i in range(1, 5)] + [base / "FOUNDER" / "FOUNDER-CUERPO-H95-T"]
+        for d in rs:
+            wj(d / "_edicion.json", {"_default": {"x": 1}, **{f"ad{i}": {"music": "m"} for i in range(1, 7 if "-R" in d.name else 2)}})
+        wj(base / "H95-REF" / "_edicion.json",
+           {"ad1": {ET.CLAVE: A8}, "ad2": {"textos": [{"opts": f"--eventual --fuente fonts/EventualA/{Path(A29).name}"}]}})
+        return rs
+
+    def piezas_de(d):
+        return sorted(k for k, v in rj(d / "_edicion.json").items() if not k.startswith("_") and isinstance(v, dict))
+
+    def a_de(dirs):
+        return [a for d in dirs for a in ET.usadas_en_tanda(rj(d / "_edicion.json"))]
+
+    carp95 = armar_h95(TMP)
+    porques = []
+    for d in carp95:
+        ag, av, _dst = ET.asignar_y_escribir(d, piezas_de(d))
+        porques += [x for _, x in ag.values()]
+    todas = a_de(carp95 + [TMP / "H95-REF"])
+    chk("(a) H95 = 4 renovadas × 6 + cuerpo + REF (2 A ya puestas) → 27 A, 0 repetidas",
+        len(todas) == 27 and len(set(todas)) == 27, (len(todas), len(set(todas))))
+    chk("(a) el porqué dice «la H95 (n carpeta(s))»", len(porques) == 25 and all("la H95 (" in x for x in porques), porques[:2])
+    chk("(c) los señuelos con las 54 A (CRUDOS, 10S, _old, -old, _SOMBRA, _backup, _bak) no cuentan: ningún ⚠",
+        not any("⚠" in x for x in porques), [x for x in porques if "⚠" in x][:2])
+    cfg1 = rj(carp95[0] / "_edicion.json")
+    chk("(a) asignar_y_escribir sólo agrega la clave (lo demás intacto)",
+        cfg1["_default"] == {"x": 1} and all(cfg1[p].get("music") == "m" and cfg1[p].get(ET.CLAVE) for p in piezas_de(carp95[0])), cfg1)
+    casa2 = armar_h95(TMP / "casa2")
+    for d in casa2:
+        ET.asignar_y_escribir(d, piezas_de(d))
+    chk("(b) determinista: la misma H armada en otra carpeta da las mismas A",
+        all(rj(a / "_edicion.json") == rj(b / "_edicion.json") for a, b in zip(carp95, casa2)))
+    antes = {d: (d / "_edicion.json").read_text(encoding="utf-8") for d in carp95}
+    re_ag = [ET.asignar_y_escribir(d, piezas_de(d))[0] for d in carp95]
+    chk("(b) re-asignar toda la H95 → nada nuevo y ningún _edicion.json cambia",
+        all(x == {} for x in re_ag) and all((d / "_edicion.json").read_text(encoding="utf-8") == antes[d] for d in carp95), re_ag)
+    R5 = F / "FOUNDER-H95-R5-NUEVA"
+    wj(R5 / "_edicion.json", {f"ad{i}": {} for i in range(1, 7)})
+    ag5, _, _ = ET.asignar_y_escribir(R5, piezas_de(R5))
+    todas5 = a_de(carp95 + [TMP / "H95-REF", R5])
+    chk("(b) renovada NUEVA de la H95 (6) → no mueve las viejas · 33 A sin repetir",
+        len(ag5) == 6 and all((d / "_edicion.json").read_text(encoding="utf-8") == antes[d] for d in carp95)
+        and len(todas5) == 33 and len(set(todas5)) == 33, (len(ag5), len(todas5), len(set(todas5))))
+    wj(F / "FOUNDER-H94-R1-T" / "_edicion.json", E54)
+    wj(F / "FOUNDER-H94-R2-T" / "_edicion.json", {"ad1": {}})
+    ag94, _, _ = ET.asignar_y_escribir(F / "FOUNDER-H94-R2-T", ["ad1"])
+    chk("(c) las 54 A ya usadas en la H94 → la menos usada + ⚠ «en la H94»",
+        "ad1" in ag94 and "⚠" in ag94["ad1"][1] and "la H94" in ag94["ad1"][1] and ET.resolver_a(ag94["ad1"][0]), ag94)
+    wj(TMP / "R95-Y" / "_edicion.json", {"ad1": {ET.CLAVE: A8}})
+    wj(TMP / "R95-X" / "_edicion.json", {p: {} for p in piezas})
+    agx, _, _ = ET.asignar_y_escribir(TMP / "R95-X", piezas)
+    chk("(c) tanda sin H (R95-X, con hermana R95-Y) → como antes: sólo su carpeta, «la tanda»",
+        agx == ET.asignar({}, piezas, "R95-X")[0] and all("en la tanda" in x for _, x in agx.values()), agx)
+    SC = EDIC / "scripts" / "comun" / "eventual_tipografia.py"
+    rc, out = run([SC, carp95[0], "--h"], EDIC)
+    chk("--h: la H95 entera (7 carpetas, 33 A) sin repetir", rc == 0 and "# H95: 7 carpeta(s) · 33 A asignada(s)" in out
+        and "sin repetir" in out and "CRUDOS" not in out, out)
+    wj(F / "FOUNDER-H93-R1-T" / "_edicion.json", {"ad1": {ET.CLAVE: A8}})
+    wj(F / "FOUNDER-H93-R2-T" / "_edicion.json", {"ad1": {ET.CLAVE: A8}})
+    rc, out = run([SC, F / "FOUNDER-H93-R1-T", "--h"], EDIC)
+    chk("--h: marca las REPETIDAS de la H", rc == 0 and "REPETIDAS" in out and Path(A8).stem in out, out)
+    rc, out = run([SC, TMP / "R95-X", "--h"], EDIC)
+    chk("--h: tanda sin H lo dice", rc == 0 and "no resuelve a una H" in out, out)
+
     # ───────── (2) texto_pantalla.py --eventual ─────────
     S = TMP / "suelto"
     S.mkdir()
@@ -299,6 +382,48 @@ try:
         chk("LUMINA: fontsdir con las 2 copias renombradas", sorted(p.stem for p in dd.iterdir()) == ["LuminaEventualA", "LuminaEventualB"])
     else:
         print("SALTA LUMINA (la skill no está en este equipo)")
+
+    # ───────── (6) editar.py: ningún video sin A (02-11 noche, choque D) ─────────
+    # Tanda temporal con COPIA del _edicion.json de un cuerpo real (si está en el disco; si no, uno mínimo). El nombre
+    # «FOUNDER-CUERPO-H92-…» es de la H92 pero `registro_costo` no lo anota; FINAL_CLAUDE a la carpeta temporal.
+    TE = F / "FOUNDER-CUERPO-H92-E2E"
+    REAL = EDIC.parent / "FOUNDER" / "FOUNDER-CUERPO-H66-FR" / "_edicion.json"
+    ec = rj(REAL) if REAL.exists() else {"_default": {}, "ad1": {}}
+    base_p = next((v for k, v in ec.items() if not k.startswith("_") and isinstance(v, dict)), {})
+    base_p.pop(ET.CLAVE, None)
+    ec = {**{k: v for k, v in ec.items() if k.startswith("_")}, "ad1": dict(base_p), "ad2": dict(base_p)}
+    wj(TE / "_edicion.json", ec)
+    for p in ("ad1", "ad2"):
+        (TE / p / "edit").mkdir(parents=True)
+    (TE / "ad2" / "edit" / "final.mp4").write_bytes(b"0")                      # ad2 = editada/entregada
+    wj(F / "FOUNDER-H92-R1-T" / "_edicion.json", {"ad1": {ET.CLAVE: A29}})     # hermana de la H92 con A29
+    origen = f"copia de {REAL.parent.name}" if REAL.exists() else "sintética"
+    ENV_ED = {**os.environ, "PYTHONUTF8": "1", "EDITAR_DISCO_MIN_GB": "0", "FINAL_CLAUDE": str(TMP / "FINAL")}
+
+    def editar(*args):
+        r = subprocess.run([sys.executable, str(EDIC / "editar.py"), str(TE), "ad1", "ad2", *args], capture_output=True,
+                           text=True, encoding="utf-8", errors="replace", cwd=str(EDIC), env=ENV_ED, **kwargs_sin_ventana())
+        lin = [x for x in (r.stdout + r.stderr).splitlines() if "letra A" in x]
+        return r.returncode, lin, (TE / "_edicion.json").read_text(encoding="utf-8")
+
+    crudo0 = (TE / "_edicion.json").read_text(encoding="utf-8")
+    rc, lin, crudo = editar("--solo", "cierre", "-n")
+    chk(f"(d) editar.py --solo cierre ({origen}): no asigna A", rc == 0 and not lin and crudo == crudo0, (rc, lin))
+    rc, lin, crudo = editar("--solo", "cartel", "-n")
+    chk("(d) editar.py -n (DRY): dice la A de ad1 en UNA línea y no escribe", rc == 0 and len(lin) == 1 and "ad1" in lin[0]
+        and "(DRY" in lin[0] and crudo == crudo0, (rc, lin))
+    rc, lin, crudo = editar("--solo", "cartel")          # el paso falla (pieza sin video): la A se asigna ANTES de editar
+    e = json.loads(crudo)
+    chk("(d) editar.py asigna la A a la pieza sin A y sin final.mp4, en UNA línea, distinta de la hermana de la H92",
+        len(lin) == 1 and "ad1" in lin[0] and "la H92" in lin[0] and ET.a_de_cfg(e["ad1"])
+        and e["ad1"][ET.CLAVE] != A29, (rc, lin, e["ad1"].get(ET.CLAVE)))
+    chk("(d) editar.py no toca la pieza con final.mp4 (ad2 sin A) ni el resto del _edicion.json",
+        ET.CLAVE not in e["ad2"] and {k: v for k, v in e["ad1"].items() if k != ET.CLAVE} == base_p
+        and e["ad2"] == base_p, e.get("ad2"))
+    a1 = e["ad1"][ET.CLAVE]
+    rc, lin, crudo = editar("--solo", "cartel")
+    chk("(d) editar.py otra vez: la A ya escrita no cambia y no repite la línea",
+        not lin and json.loads(crudo)["ad1"][ET.CLAVE] == a1, lin)
 finally:
     shutil.rmtree(TMP, ignore_errors=True)
 

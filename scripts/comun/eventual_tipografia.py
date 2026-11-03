@@ -8,12 +8,22 @@ Regla (reglas/SUBS-CARTELES-OVERLAYS.md § TEXTO DINÁMICO: TIPOGRAFÍA A y B; d
   · mayúsculas «como el video» (SONIDO-QUE-NO-EXISTE): renglón A como se escribe · palabra A dentro de un renglón B en
     MAYÚS · la B en oración, nunca en MAYÚS. Nunca DM Serif.
 La A la ELIGE el sistema (`prellenar_edicion.py` / `ficha_pieza.py --decisiones-auto` → `"eventual_a"` en la pieza del
-`_edicion.json`, determinista: una A ya asignada no cambia). El editor escribe SÓLO el texto y marca la B con «_»:
+`_edicion.json`, determinista: una A ya asignada no cambia; y si una pieza llega sin A, `editar.py` se la da antes de editar,
+02-11 noche, choque D). El editor escribe SÓLO el texto y marca la B con «_»:
 `¿Y si el silencio\\n_no existiera?_` (renglón) · `_sin fuente_ EXTERNA.` (palabras). Lo aplican `texto_pantalla.py`,
 `eventual_barra.py`, `textos_renglones.py` y LUMINA: sin gate que corrija después (Leandro 02-11).
 
+⛔⛔ (02-11 noche, choque C) la A VARÍA en TODA LA H, no sólo en la carpeta: una H puede traer VARIAS renovadas (H66 = 4
+carpetas `FOUNDER-H66-R1…R4` + el cuerpo `FOUNDER-CUERPO-H66-FR`). Las A «usadas» = las de TODAS las carpetas de tanda de la
+misma H (`clave_h`: `tanda_nombre.resolver` + alias de carpeta del registro; FOUNDER y no FOUNDER; buscadas en la carpeta madre
+y, si es Downloads o Downloads/FOUNDER, también en la otra). No cuentan `-CRUDOS`, `-10S`, `_*`/`.*` (`_old`, `_backup`,
+`_SOMBRA…`) ni nombres con old/backup/bak/sombra. Tanda que no resuelve a una H (R<NN>, muestras) → sólo su carpeta.
+Asignar + escribir va con un candado por H (`asignar_y_escribir`): dos editores de dos renovadas de la misma H no eligen la
+misma A a la vez.
+
 CLI:
     python scripts/comun/eventual_tipografia.py <TANDA>                                  # la A de cada pieza
+    python scripts/comun/eventual_tipografia.py <TANDA> --h                              # + las A de toda la H (repetidas)
     python scripts/comun/eventual_tipografia.py <TANDA> --asignar [--piezas ad1,ad3] [--seco] [--incluir-editadas]
 `--asignar` sólo da A a las piezas que no la tienen y NO tienen `edit/final.mp4` (lo editado/entregado sigue con su letra
 de antes; `--incluir-editadas` = también esas, sólo si se re-editan enteras). Escribe con backup en `<TANDA>/_backup/`.
@@ -23,7 +33,9 @@ import json
 import re
 import shutil
 import sys
+import tempfile
 import time
+from contextlib import contextmanager
 from functools import lru_cache
 from pathlib import Path
 
@@ -111,9 +123,10 @@ def usadas_en_tanda(ecfg, excepto=None):
     return out
 
 
-def elegir_a(usadas, tanda):
-    """-> (entrada, por qué). Determinista: arranca en md5(tanda) y avanza de a PASO por la lista; toma la 1.ª que la tanda no
-    usa, de OTRO grupo que la última asignada si se puede. Si las 54 están usadas: la menos usada (y lo dice)."""
+def elegir_a(usadas, tanda, ambito="la tanda"):
+    """-> (entrada, por qué). Determinista: arranca en md5(tanda) y avanza de a PASO por la lista; toma la 1.ª que `usadas`
+    no tiene, de OTRO grupo que la última asignada si se puede. Si las 54 están usadas: la menos usada (y lo dice).
+    `ambito` = sólo el texto del porqué («la tanda» · «la H66 (5 carpetas)»)."""
     L = lista_a()
     s = _semilla(tanda)
     orden = [L[(s + PASO * k) % len(L)] for k in range(len(L))]
@@ -121,16 +134,94 @@ def elegir_a(usadas, tanda):
     if libres:
         ult = next((e for e in L if usadas and e["archivo"] == usadas[-1]), None)
         e = next((x for x in libres if not ult or x["grupo"] != ult["grupo"]), libres[0])
-        return e, f"A sin repetir en la tanda ({len(usadas)} usada(s)) · grupo {e['grupo']}"
+        return e, f"A sin repetir en {ambito} ({len(usadas)} usada(s)) · grupo {e['grupo']}"
     cuenta = {e["archivo"]: usadas.count(e["archivo"]) for e in L}
     e = min(orden, key=lambda x: cuenta[x["archivo"]])
-    return e, f"⚠ las {len(L)} A ya están usadas en la tanda: la menos usada ({cuenta[e['archivo']]} vez/veces)"
+    return e, f"⚠ las {len(L)} A ya están usadas en {ambito}: la menos usada ({cuenta[e['archivo']]} vez/veces)"
+
+
+# ─────────────────────────────── la H entera (02-11 noche, choque C) ───────────────────────────────
+# No cuentan: CRUDOS / 10S (material, no tanda), ocultas o con «_» adelante (_old, _backup, _SOMBRA…, _bak…) y nombres con
+# old/backup/bak/sombra como palabra (FOUNDER-H66-R1-old, H66_backup…).
+_FUERA_H = re.compile(r"^[_.]|-CRUDOS(?:-|$)|-10S$|(?:^|[-_ ])(?:old|backup|bak|sombra)(?=[-_ \d]|$)", re.I)
+
+
+def _tn():
+    if str(EDIC / "scripts" / "comun") not in sys.path:
+        sys.path.insert(0, str(EDIC / "scripts" / "comun"))
+    import tanda_nombre as _TN
+    return _TN
+
+
+def cuenta_en_h(nombre):
+    """¿una carpeta con este nombre cuenta para las A de su H? (no CRUDOS/10S/_old/_backup/_SOMBRA…)."""
+    n = Path(str(nombre).replace("\\", "/")).name
+    return bool(n) and not _FUERA_H.search(n)
+
+
+def clave_h(nombre):
+    """'H66' para cualquier carpeta de tanda de la H 66 (`FOUNDER-H66-R1-SUPLEMENTO`, `FOUNDER-CUERPO-H66-FR`, `H66-REF`…).
+    El alias de carpeta del registro manda (`FOUNDER-H60-RENOVADA-4` es la H59) y un R con alias a H también (R76 → H29).
+    None si no resuelve a una H (R<NN> viejas, muestras, BENCH…) o si la carpeta no cuenta (`cuenta_en_h`)."""
+    n = Path(str(nombre).replace("\\", "/")).name
+    if not cuenta_en_h(n):
+        return None
+    try:
+        TN = _tn()
+        t = TN.resolver(TN.alias_carpeta(n) or n)
+    except Exception:  # noqa: BLE001 — sin resolvedor = como antes (sólo la carpeta)
+        return None
+    c = re.sub(r"^FOUNDER-", "", t.canon, flags=re.I) if t else ""
+    return c.upper() if re.fullmatch(r"H\d+", c, re.I) else None
+
+
+def _bases_h(tdir):
+    """Dónde viven las otras carpetas de la H: la madre de `tdir` y, si la madre es `…/FOUNDER`, la de arriba; si no, su
+    `FOUNDER/` (= Downloads y Downloads/FOUNDER en la casa; lo mismo en una carpeta temporal de prueba)."""
+    m = tdir.parent
+    otra = m.parent if m.name.casefold() == "founder" else m / "FOUNDER"
+    return [b for b in dict.fromkeys([m, otra]) if b.is_dir()]
+
+
+def hermanas_de_h(tdir):
+    """-> (h, [(carpeta, ecfg)], avisos): las OTRAS carpetas de tanda (con `_edicion.json`) de la misma H que `tdir`, en orden
+    de nombre. h None (tanda sin H) → []."""
+    tdir = Path(tdir).resolve()
+    h = clave_h(tdir.name)
+    if not h:
+        return None, [], []
+    out, avisos = [], []
+    for b in _bases_h(tdir):
+        try:
+            hijas = sorted((d for d in b.iterdir() if d.is_dir()), key=lambda d: d.name.casefold())
+        except OSError:
+            continue
+        for d in hijas:
+            f = d / "_edicion.json"
+            if clave_h(d.name) != h or not f.exists() or d.resolve() == tdir:
+                continue
+            try:
+                out.append((d, json.loads(f.read_text(encoding="utf-8"))))
+            except Exception as ex:  # noqa: BLE001
+                avisos.append(f"{d.name}/_edicion.json no se pudo leer ({type(ex).__name__}): sus A no cuentan para la {h}")
+    return h, out, avisos
+
+
+def usadas_en_h(tdir):
+    """-> (h, [archivo A] de las OTRAS carpetas de la H (con repetidas, para «la menos usada»), n.º de carpetas, avisos)."""
+    h, hermanas, avisos = hermanas_de_h(tdir)
+    usadas = [a for _, ec in hermanas for a in usadas_en_tanda(ec)]
+    return h, usadas, len(hermanas), avisos
 
 
 def asignar(ecfg, piezas, tanda, tdir=None, incluir_editadas=False):
     """-> ({pieza: (archivo, por qué)} a AGREGAR, avisos). No escribe. Una A ya escrita no cambia; pieza con `edit/final.mp4`
-    (editada o entregada) no recibe A salvo `incluir_editadas`."""
+    (editada o entregada) no recibe A salvo `incluir_editadas`. Con `tdir` de una H, «usadas» = las de TODA la H (las otras
+    carpetas de tanda, leídas del disco) + las de esta carpeta (`ecfg`, en memoria) — 02-11 noche, choque C."""
     agrega, avisos = {}, []
+    h, de_h, n_h, av_h = usadas_en_h(tdir) if tdir is not None else (None, [], 0, [])
+    avisos += av_h
+    ambito = f"la {h} ({n_h + 1} carpeta(s))" if h else "la tanda"
     for p in piezas:
         pc = ecfg.get(p) if isinstance(ecfg.get(p), dict) else {}
         if pc.get(CLAVE):
@@ -140,32 +231,82 @@ def asignar(ecfg, piezas, tanda, tdir=None, incluir_editadas=False):
         if tdir is not None and not incluir_editadas and (Path(tdir) / p / "edit" / "final.mp4").exists():
             avisos.append(f"{p}: ya editada (edit/final.mp4) → sin A: sus textos dinámicos siguen con la letra de antes")
             continue
-        usadas = usadas_en_tanda(ecfg, excepto=p) + [a for a, _ in agrega.values()]
-        e, por = elegir_a(usadas, tanda)
+        # orden: la H primero y esta carpeta al final → «otro grupo que la última» mira la pieza anterior de ESTA carpeta
+        usadas = de_h + usadas_en_tanda(ecfg, excepto=p) + [a for a, _ in agrega.values()]
+        e, por = elegir_a(usadas, tanda, ambito)
         agrega[p] = (e["archivo"], f"{e['n']:02d} {e['nombre']} {e['peso']} · {por}")
     return agrega, avisos
 
 
+def _ej():
+    if str(Path(__file__).resolve().parent) not in sys.path:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import edicion_json as _EJ
+    return _EJ
+
+
 def escribir(tdir, agrega):
-    """Escribe las A en `<tdir>/_edicion.json` (backup en `_backup/`). Sólo agrega la clave; no toca nada más."""
+    """Escribe las A en `<tdir>/_edicion.json` (backup en `_backup/`). Sólo agrega la clave (si la pieza ya tiene una, queda
+    la que estaba); no toca nada más. Cada clave va con el candado + escritura atómica de `edicion_json` (varios editores
+    escriben el mismo `_edicion.json` a la vez)."""
     dst = Path(tdir) / "_edicion.json"
     if not agrega or not dst.exists():
         return None
     bk = Path(tdir) / "_backup"
     bk.mkdir(exist_ok=True)
     shutil.copy2(dst, bk / f"_edicion.{time.strftime('%m%d-%H%M%S')}.json")
-    ecfg = json.loads(dst.read_text(encoding="utf-8"))
+    EJ = _ej()
     for p, (arch, _) in agrega.items():
-        ecfg.setdefault(p, {}).setdefault(CLAVE, arch)
-    dst.write_text(json.dumps(ecfg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        EJ.actualizar(tdir, p, CLAVE, lambda viejo, a=arch: viejo or a)
     return dst
+
+
+@contextmanager
+def _candado_h(tdir):
+    """Candado por H (o por carpeta si no hay H) para elegir + escribir: dos `editar.py` de dos renovadas de la misma H no
+    eligen la misma A a la vez. Nunca frena: si no se puede tomar en 30 s, sigue sin él (y lo dice el que llama)."""
+    tdir = Path(tdir)
+    h = clave_h(tdir.name) or re.sub(r"[^\w.-]+", "_", tdir.name)
+    lock = Path(tempfile.gettempdir()) / f"edicionclaude_eventual_a_{h}.lock"
+    tomado = False
+    try:
+        _ej()._tomar(lock, 30.0)
+        tomado = True
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        yield tomado
+    finally:
+        if tomado:
+            try:
+                lock.unlink()
+            except OSError:
+                pass
+
+
+def asignar_y_escribir(tdir, piezas, incluir_editadas=False, seco=False):
+    """`asignar` + `escribir` con el `_edicion.json` RELEÍDO adentro del candado de la H. -> (agrega, avisos, dst | None).
+    Lo usan `editar.py` (pieza que llega sin A) y la CLI `--asignar`. Sin `_edicion.json` → nada."""
+    tdir = Path(tdir)
+    f = tdir / "_edicion.json"
+    if not f.exists():
+        return {}, [], None
+    with _candado_h(tdir) as tomado:
+        ecfg = json.loads(f.read_text(encoding="utf-8"))
+        agrega, avisos = asignar(ecfg, piezas, tdir.name, tdir, incluir_editadas)
+        if not tomado:
+            avisos.append("candado de la H ocupado > 30 s: se asignó sin él (si otra renovada de la H asignaba a la vez, "
+                          "mirar `eventual_tipografia.py <T> --h`)")
+        dst = escribir(tdir, agrega) if agrega and not seco else None
+    return agrega, avisos, dst
 
 
 def linea_ficha(e):
     """Renglón de la ficha / del plan para la A de la pieza."""
     if not e:
-        return ("- **Texto dinámico (02-11):** SIN A asignada → `python scripts/comun/eventual_tipografia.py <T> --asignar "
-                "--piezas <p>` antes de editar (sin A, `texto_pantalla` deja la letra de antes)")
+        return ("- **Texto dinámico (02-11):** SIN A asignada → `editar.py` se la da sola antes de editar (sin repetir en la H); "
+                "a mano: `python scripts/comun/eventual_tipografia.py <T> --asignar --piezas <p>` (pieza ya editada = sin A, "
+                "`texto_pantalla` deja la letra de antes)")
     return (f"- **Texto dinámico (= eventual, 02-11):** letra A = **{e['n']:02d} {e['nombre']} {e['peso']}** (`{e['archivo']}`, "
             f"`\"{CLAVE}\"` de la pieza; la aplica `texto_pantalla.py` sola) · B = Instrument Serif Italic SÓLO en 2+ renglones: "
             "marcar el renglón o la palabra con `_…_` (p. ej. `¿Y si el silencio\\n_no existiera?_`) · NUNCA `--fuente` en un "
@@ -376,6 +517,7 @@ def main(argv=None):
     ap.add_argument("--piezas", help="ad1,ad3 (default: todas)")
     ap.add_argument("--seco", action="store_true", help="con --asignar: mostrar sin escribir")
     ap.add_argument("--incluir-editadas", action="store_true", help="también piezas con edit/final.mp4 (re-edición entera)")
+    ap.add_argument("--h", action="store_true", help="además, las A de TODAS las carpetas de la misma H (y las repetidas)")
     a = ap.parse_args(argv)
     tdir = _tdir(a.tanda)
     f = tdir / "_edicion.json"
@@ -388,7 +530,7 @@ def main(argv=None):
                     key=lambda p: (int(re.sub(r"\D", "", p) or 0), p))
     if a.piezas:
         piezas = [p for p in piezas if p in a.piezas.split(",")]
-    agrega, avisos = asignar(ecfg, piezas, tdir.name, tdir, a.incluir_editadas) if a.asignar else ({}, [])
+    agrega, avisos, dst = asignar_y_escribir(tdir, piezas, a.incluir_editadas, a.seco) if a.asignar else ({}, [], None)
     print(f"# letra A del texto dinámico · {tdir.name} · {len(piezas)} pieza(s)")
     for p in piezas:
         e = a_de_cfg(ecfg.get(p))
@@ -400,10 +542,26 @@ def main(argv=None):
             print(f"- {p}: sin A")
     for x in avisos:
         print(f"  ⚠ {x}")
-    if agrega and not a.seco:
-        print(f"OK -> {escribir(tdir, agrega)} (backup en {tdir / '_backup'})")
+    if dst:
+        print(f"OK -> {dst} (backup en {tdir / '_backup'})")
     elif agrega:
         print("(--seco: no se escribe nada)")
+    if a.h:
+        h, hermanas, av_h = hermanas_de_h(tdir)
+        if not h:
+            print(f"# {tdir.name} no resuelve a una H: la A varía sólo dentro de la carpeta")
+            return 0
+        ecfg = json.loads(f.read_text(encoding="utf-8"))
+        filas = [(tdir.name, ecfg)] + [(d.name, ec) for d, ec in hermanas]
+        todas = [(c, x) for c, ec in filas for x in usadas_en_tanda(ec)]
+        rep = sorted({x for _, x in todas if sum(1 for _, y in todas if y == x) > 1})
+        print(f"# {h}: {len(filas)} carpeta(s) · {len(todas)} A asignada(s) · {len({x for _, x in todas})} distinta(s)"
+              + (f" · REPETIDAS: {', '.join(Path(x).stem for x in rep)}" if rep else " · sin repetir"))
+        for c, ec in filas:
+            us = usadas_en_tanda(ec)
+            print(f"- {c}: {len(us)} A" + (f" ({', '.join(Path(x).stem for x in us)})" if us else ""))
+        for x in av_h:
+            print(f"  ⚠ {x}")
     return 0
 
 
