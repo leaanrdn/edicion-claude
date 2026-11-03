@@ -53,6 +53,11 @@ av_nosubs: b-roll, cortes, coherencia, cuadro intruso, voz escondida…) y ANTES
 corre (se arregla ahí; `--seguir` pasa a la pieza siguiente). Sin cambios desde la última etapa verde → no se repite
 (`edit/_etapas.json`). `--sin-etapas` o EDITAR_SIN_ETAPAS=1 las apagan (emergencia). El cierre completo sigue igual.
 
+⛔⛔ 02-11 noche (choque D, Leandro): LETRA A del TEXTO DINÁMICO antes de editar. Si un paso que arma/quema texto (job, build,
+subs, cartel, fx) va a correr y la pieza no tiene `"eventual_a"` ni `edit/final.mp4`, se la da `eventual_tipografia.
+asignar_y_escribir` (la misma de prellenar/ficha: sin repetir en TODA la H, determinista) y lo dice en UNA línea `+ adN: letra
+A…`. Lo editado/entregado (final.mp4) no se toca; `--solo cierre`/qa_* no asignan; `-n` dice cuál pondría sin escribir.
+
 CONFIGURACIÓN POR PIEZA — `_edicion.json` en la raíz de la tanda (opcional).
 Es el reemplazo declarativo del `edit_rNN.sh` escrito a mano: lo que antes vivía en un
 script de una tanda, acá es data que el orquestador lee.
@@ -1546,6 +1551,35 @@ def frenar_por_disco(tanda, sel):
     return 0
 
 
+# ⛔⛔ 02-11 noche (Leandro, choque D): ningún video llega a editarse sin su letra A del TEXTO DINÁMICO. Antes, una pieza que
+# no pasaba por prellenar_edicion.py / ficha_pieza.py salía en silencio con la letra vieja (Poppins ExtraBold; sólo un «~»).
+PASOS_CON_TEXTO = {"job", "build", "subs", "cartel", "fx"}     # los que arman/queman lo que lleva texto dinámico
+
+
+def asignar_letra_a(tanda, piezas, sel, dry=False):
+    """Antes de editar: a cada pieza SIN `eventual_a` y SIN `edit/final.mp4` le da su A (misma función que prellenar/ficha:
+    `eventual_tipografia.asignar_y_escribir`, sin repetir en TODA la H, determinista) y lo dice en UNA línea. Pieza con
+    final.mp4 (editada/entregada) no se toca. Sólo-gates (`--solo cierre`, qa_*) y sin `_edicion.json` → nada.
+    Nunca frena la edición: un error es una línea `⚠`. -> {pieza: archivo A asignado}."""
+    if not PASOS_CON_TEXTO & set(sel) or not (tanda / "_edicion.json").exists():
+        return {}
+    try:
+        sys.path.insert(0, str(EDIC / "scripts" / "comun"))
+        import eventual_tipografia as _ET
+        agrega, avisos, _dst = _ET.asignar_y_escribir(tanda, piezas, seco=dry)
+    except Exception as e:  # noqa: BLE001
+        print(f"   ⚠ letra A del texto dinámico: no se pudo asignar ({type(e).__name__}: {e}) — "
+              f"a mano: python scripts/comun/eventual_tipografia.py {tanda.name} --asignar")
+        return {}
+    for p, (arch, por) in agrega.items():
+        print(f"   + {p}: letra A del texto dinámico = {por}"
+              + ("  (DRY: no se escribe)" if dry else f" → `eventual_a` en {tanda.name}/_edicion.json"))
+    for x in avisos:
+        if "ya editada" not in x:          # lo editado/entregado sigue con su letra: no es aviso en cada corrección
+            print(f"   ⚠ letra A: {x}")
+    return {p: arch for p, (arch, _) in agrega.items()}
+
+
 def resolver_tanda(tanda_arg):
     """Carpeta de la tanda para `editar.py <T>`: ruta absoluta · cwd/EDIC/Downloads (como siempre) · y, si no, el
     resolvedor único (16-10): `H29` (nueva), `R76` (alias → H29), `R75` (→ R75-H19), `FOUNDER-H35` (→ Downloads/FOUNDER/)."""
@@ -1691,6 +1725,10 @@ def main(argv):
                   + "\n   No se corre (se pisarían json y videos). Esperar a que termine, o pasarle a esa sesión lo que"
                   " haya que corregir. Ver `scripts/estado/actividad_proyecto.py`. Forzar: --forzar-candado.")
             return 4
+
+    # ⛔⛔ 02-11 noche (choque D): la letra A del texto dinámico ANTES de editar (pieza nueva sin A; lo editado no se toca)
+    if asignar_letra_a(tanda, piezas, sel, dry) and not dry:
+        cfg.ed = cfg._leer(tanda / "_edicion.json")
 
     # ── pasos de tanda
     for p in [x for x in sel if x in TANDA]:
