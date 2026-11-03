@@ -35,8 +35,8 @@ reinventa ninguna):
   9b. pausas_audio.py --en <cambios de modo>   (si `edit/compose.json` trae `fondos[].modo`: el PIP
       croma sólo puede cambiar de modo en una minipausa/recorte — Leandro 27-09; rojo si algún
       cambio cae «EN PLENA VOZ»)
-  10. qa_caption_face.py / qa_final_video.py / cortes_al_compas.py  (vía cmds_pieza("qa_final",…);
-      `cortes_al_compas` en rojo se imprime ACEPTADO — decisión de Leandro 27-09, nunca cuenta)
+  10. qa_caption_face.py / qa_final_video.py  (vía cmds_pieza("qa_final",…); `cortes_al_compas` SALIÓ del cierre el
+      02-11 (OK Leandro: desde el 27-09 nunca frenó ni contó) — queda suelto: `scripts/musica/cortes_al_compas.py`)
   11. tamano_texto.py <entregable> <referencia>  (04-10: texto ≥ 85 % del de SU referencia + piso de lectura; OCR
       local con `.venv-voz`; sólo si la pieza tiene referencia — la resuelve `cartel_auto.referencia`)
   12. coherencia.py <T> <p>                     (si existe: rc 0 verde · 1 rojo «⚠ …» · 2 no aplica)
@@ -51,6 +51,11 @@ aparece, se imprime ROJO con la nota «¿declarado en la cola?» — nunca se in
 
 Salida: una tabla de 1 línea por control (estado + resumen) y, debajo, sólo las líneas rojas de
 cada control que quedó en rojo de verdad. Sale 1 si algún control real quedó en rojo.
+
+REGISTRO (02-11, F0): cada corrida (cierre y etapas) agrega sus ROJO/ACEPTADO + 1 fila `_corrida` (OK y SIN DATOS) a
+`analisis/_gates/rojos.jsonl` (append-only, UNA escritura; si falla, se traga: nunca frena el cierre). Lo cuenta
+`scripts/estado/rojos_por_gate.py`. Sólo tandas bajo Downloads/; `ROJOS_REGISTRO=<ruta>` lo redirige, `ROJOS_REGISTRO=0`
+lo apaga.
 """
 import json
 import os
@@ -98,7 +103,6 @@ KEYWORDS = {
     "sub_vs_cabeza_pip": ["pip", "sub"],
     "qa_final_video": ["corte", "relleno", "duplicad"],
     "qa_caption_face": ["caption"],
-    "cortes_al_compas": ["compas", "beat"],
     "pausas_audio(pip)": ["pausa", "pip", "minipausa"],
     "tamano_texto": ["tamaño", "tamano", "letra", "legib"],
     "coherencia": ["coherencia", "lectura"],
@@ -119,7 +123,9 @@ NO_DECLARABLES = {"musica", "costura_degrade", "texto_vs_cara_final", "bordes_br
                   "eventual_serif_un_renglon",  # 31-10 (Leandro): texto EVENTUAL de 1 renglón NUNCA en tipografía B (Instrument Serif cursiva)
                   "caja_seleccion",             # 01-11 (Leandro, H67-R3): caja de selección del cartel — contraste del trazo, cuadro, cara, cortes
                   "cartel_hook_una_altura"}    # 16-10 (Leandro, R75-H19 ad5): el cartel del hook en UNA sola altura      # 15-10 (Leandro, H35, 2.ª vez): CERO cuadros con subtítulo mientras hay texto/preset
-VENV_VOZ = EDIC / ".venv-voz" / "Scripts" / "python.exe"
+# 02-11: `VENV_VOZ=<python.exe>` = el venv por RUTA ABSOLUTA (un worktree no tiene `.venv-voz`: no está en git; sin él
+# texto_vs_cara_final/cartel_centro_hueco/cartel_lado_aire revientan el hilo y el cierre entero cae sin tabla)
+VENV_VOZ = Path(os.environ.get("VENV_VOZ") or EDIC / ".venv-voz" / "Scripts" / "python.exe")
 
 # ⭐ 11-10 (Leandro: «en el mientras haces cada tarea, lo identifiques y lo hagas bien al tiro»; medido: 86/93 piezas
 # con rojo en el 1.er cierre, ~10 cierres por pieza). `--etapa` corre, ANTES del render siguiente, los controles del
@@ -337,6 +343,51 @@ class R:
         self.label, self.estado, self.resumen = label, estado, resumen
         self.rojas = rojas or []
         self.cmd = cmd
+
+
+def registrar_rojos(tanda, folder, pieza_nombre, etapa, resultados, rc):
+    """02-11 (F0 «controles bien de entrada»): UNA escritura append-only por corrida en `analisis/_gates/rojos.jsonl`:
+    cada ROJO/ACEPTADO (control · cómo: rojo|entrega|declarado|aviso · si es no declarable) + 1 fila `_corrida` con los
+    OK y SIN DATOS (para saber después si el rojo se ARREGLÓ). Lo cuenta `scripts/estado/rojos_por_gate.py`.
+    ⛔ Nunca frena ni demora el cierre: cualquier falla se traga. Sólo tandas bajo Downloads/ (los tests en %TEMP% y las
+    tandas dentro del repo no ensucian); `ROJOS_REGISTRO=<ruta>` lo redirige (y registra cualquier tanda), `=0` lo apaga."""
+    try:
+        env = os.environ.get("ROJOS_REGISTRO", "").strip()
+        if env.lower() in ("0", "no", "off"):
+            return
+        t = Path(tanda).resolve()
+        try:
+            dir_ = t.relative_to(EDIC.parent.resolve()).as_posix()
+            if dir_.lower().startswith("edicionclaude") and not env:
+                return
+        except ValueError:
+            if not env:
+                return
+            dir_ = t.as_posix()
+        base = {"ts": _time.strftime("%Y-%m-%d %H:%M:%S"), "tanda": t.name, "dir": dir_, "pieza": folder,
+                "nombre": pieza_nombre, "etapa": etapa or "cierre"}
+        filas = [{**base, "control": "_corrida", "rc": rc, "n": len(resultados),
+                  "rojos": sum(1 for r in resultados if r.estado == "ROJO"),
+                  "ok": [r.label for r in resultados if r.estado == "OK"],
+                  "sin_datos": [r.label for r in resultados if r.estado == "SIN DATOS"]}]
+        for r in resultados:
+            if r.estado not in ("ROJO", "ACEPTADO"):
+                continue
+            s = "".join(c if c >= " " else " " for c in str(r.resumen or "")).strip()   # NUL/ANSI del log fuera
+            como = ("rojo" if r.estado == "ROJO" else "entrega" if s.startswith("rojo aceptado en la entrega")
+                    else "aviso" if (s.startswith("AVISO") or "decisión 27-09" in s) else "declarado")
+            filas.append({**base, "control": r.label, "estado": r.estado, "como": como,
+                          "nd": r.label in NO_DECLARABLES, "resumen": s[:160]})
+        ruta = Path(env) if env else EDIC / "analisis" / "_gates" / "rojos.jsonl"
+        ruta.parent.mkdir(parents=True, exist_ok=True)
+        data = "".join(json.dumps(f, ensure_ascii=False) + "\n" for f in filas).encode("utf-8")
+        fd = os.open(str(ruta), os.O_WRONLY | os.O_APPEND | os.O_CREAT | getattr(os, "O_BINARY", 0), 0o644)
+        try:
+            os.write(fd, data)            # UNA escritura: dos editores a la vez no se intercalan a media fila
+        finally:
+            os.close(fd)
+    except Exception:  # noqa: BLE001  ⛔ el registro jamás rompe el cierre
+        pass
 
 
 def resumen_de(texto, rc):
@@ -1532,16 +1583,11 @@ def _main(argv):
                     if (edit / "final.mp4").exists() and (edit / "av_nosubs.mp4").exists() else [])
     for c in cs_final:
         label = label_de(c)
+        if label == "cortes_al_compas":   # 02-11 (F0, OK Leandro): SALE del cierre — desde el 27-09 se imprimía ACEPTADO
+            continue                      # siempre (nunca frenó ni contó); queda suelto: `cortes_al_compas.py … --ajustar`
         print(f"\n-- {label}")
         rc, texto = correr(c, label, logdir=logdir)
-        if label == "cortes_al_compas":
-            resultados.append(evaluar(
-                tanda, folder, pieza_nombre, label, rc, texto, logdir,
-                fijo_aceptado=lambda t: True,
-                motivo_fijo="ACEPTADO (decisión 27-09: los cortes van sobre el beat, "
-                            "nunca cuenta como falla)"))
-        else:
-            resultados.append(evaluar(tanda, folder, pieza_nombre, label, rc, texto, logdir))
+        resultados.append(evaluar(tanda, folder, pieza_nombre, label, rc, texto, logdir))
 
     # ── 11: tamano_texto (vs. SU referencia, OCR local) · 12: coherencia (si ya existe el script) ─────
     if quiere("tamano_texto"):
@@ -1845,6 +1891,7 @@ def _main(argv):
               + ", ".join(r.label for r in sin_datos))
 
     print(f"\nlogs: {logdir}")
+    registrar_rojos(tanda, folder, pieza_nombre, etapa, resultados, 1 if rojos_reales else 0)
     if etapa:
         try:
             logdir.mkdir(parents=True, exist_ok=True)

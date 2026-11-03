@@ -501,8 +501,9 @@
 - ⛔ **`scripts/verificar/cierre_pieza.py <TANDA> <pieza>`** = `editar.py <TANDA> <pieza> --solo cierre`
   (2026-09-27) — **EL CIERRE en un comando**: qa_cortes · aire_bloques · orden · qa_subs_guion · contraste ·
   subs_vs_guion · freezedetect (−60 dB, d=1,0) · cuadro_intruso `--luz` · capa_vs_persona (cartel e inserts) ·
-  sub_vs_cabeza_pip + minipausas (FOUNDER) · qa_caption_face · qa_final_video · cortes_al_compas (siempre
-  ACEPTADO). Muestra 1 línea por control y sólo lo rojo; un rojo se da por ACEPTADO si la cola/`_edicion.json`
+  sub_vs_cabeza_pip + minipausas (FOUNDER) · qa_caption_face · qa_final_video (`cortes_al_compas` SALIÓ del
+  cierre el 02-11, OK Leandro: siempre ACEPTADO desde el 27-09; queda suelto). Cada corrida (cierre y etapas) agrega
+  sus rojos a `analisis/_gates/rojos.jsonl` (02-11, ver `rojos_por_gate.py`). Muestra 1 línea por control y sólo lo rojo; un rojo se da por ACEPTADO si la cola/`_edicion.json`
   tiene una línea «ACEPTAD…» con la pieza y el control. Sin `cartel` ni `_cartel`/`sin_cartel` → ROJO (R67-c5
   salió sin cartel). Validado 27-09 contra R67 c2/c3/c4, R65-ad5, R66-c5 (logs en `<tanda>/_logs/<pieza>_cierre`).
   04-10: + **`tamano_texto`** (vs. SU referencia, `.venv-voz`; sólo con referencia — `cartel_auto.referencia`; texto de
@@ -545,6 +546,14 @@
   Leandro «registrá los tiempos que te lleva cada paso») — pasos del proyecto por REGISTRO explícito (`<proy>/_tiempos.jsonl`;
   «espera…» no suma al trabajo) + piezas medidas solas por los archivos de las herramientas (job → av_nosubs_ORIGINAL →
   compuesto_sin_texto → final → FINAL CLAUDE) → `<proy>/_TIEMPOS.md`. ⛔ No medir por fecha de un archivo editado a mano.
+- 🟢 **`scripts/estado/rojos_por_gate.py [--desde F] [--hasta F] [--tanda X]… [--control C] [--top N] [--json] [--incluir-pruebas]`**
+  (02-11, F0 «controles bien de entrada», 0 tokens, ~1 s) — **cuántos ROJOS dio cada CONTROL**: rojos (episodios: corridas
+  seguidas en rojo hasta un OK) · vueltas · piezas · tandas, y cómo terminó cada uno: arreglado (frenó y después dio OK) ·
+  entrega (`rojos_entrega.json`) · declarado · abierto; los AVISOS aparte. Fuentes: el REGISTRO `analisis/_gates/rojos.jsonl`
+  (lo escribe `cierre_pieza.py` desde el 02-11, también corridas directas) y, antes, el RETRO (`_logs/cierre_pieza.log`,
+  `etapa_pieza.log`, logs de pasos qa_* con rc, `_gates.jsonl`) de `Downloads/*` y `Downloads/FOUNDER/*` (afuera `-CRUDOS`,
+  `_old`, `_backup*`, `_SOMBRA*`, `_prueba*`, «_*», BENCH/MAQUETA). Dice cuán confiable es (corridas sin fecha antes del
+  24-10, piezas editadas sin cierre escrito, rojos sólo declarados). Para medir una fase: `--desde <día del cambio>` vs `--hasta`.
 - ⛔ **`scripts/estado/estado_reno.py <TANDA> [pieza] [--json]`** (04-10) — **«¿estado de ediciones?» en un comando,
   leído del DISCO** (la cola miente; R68 costó ~47 M tokens leerlo a mano). Por pieza: fase (sin material ·
   editando · entregada · con rojos aceptados · CON ROJO), entregable en `FINAL CLAUDE/` con fecha y duración

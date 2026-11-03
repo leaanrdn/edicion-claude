@@ -67,7 +67,7 @@ PASO_DE = {"transcribir": "transcribir", "armar_job": "job", "anclar_bloques": "
            "qa_cortes": "qa_build", "aire_bloques": "qa_build", "qa_orden_bloques": "qa_build", "qa_subs_guion": "qa_build",
            "subs": "subs", "render_ugc": "subs", "qa_contraste_render": "qa_subs", "subs_vs_guion": "qa_subs",
            "texto_pantalla": "cartel", "fx_pass": "fx", "qa_final_video": "qa_final", "qa_caption_face": "qa_final",
-           "cortes_al_compas": "qa_final", "cierre_pieza": "cierre"}
+           "cierre_pieza": "cierre"}   # 02-11: cortes_al_compas fuera (salió del cierre; nunca frenó desde el 27-09)
 ORDEN = {p: i for i, p in enumerate(editar.PASOS)}
 
 
@@ -168,7 +168,7 @@ def ultimo_cierre(tanda_dir, folder, nombre, bloques):
                     decl_despues.append(label)
         if est == "ROJO":
             rojos.append(label)
-        if est == "ACEPTADO" and "decisión 27-09" not in res:   # cortes_al_compas siempre aceptado: no cuenta
+        if est == "ACEPTADO" and "decisión 27-09" not in res:   # cortes_al_compas (cierres viejos, hasta 02-11): no cuenta
             aceptados.append(label)
         filas.append({"control": label, "estado": est, "resumen": res[:160]})
     ts = max((f.stat().st_mtime for f in dirc.glob("*.log")), default=None) if dirc.is_dir() else None
