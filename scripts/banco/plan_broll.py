@@ -61,6 +61,8 @@ import linea_tiempo as LT  # noqa: E402
 sys.path.insert(0, str(EDIC / "scripts" / "comun"))
 import tope_broll as TB  # noqa: E402
 import first_pitido as FP  # noqa: E402
+import cortes_aroll as CA  # noqa: E402
+import anclar_broll as AB  # noqa: E402  (03-11, F2: el borde se ancla al cuadro/corte ACÁ, igual que en split_aroll)
 
 
 def _rel_banco(clip):
@@ -96,6 +98,9 @@ CODIGOS = {  # código → (declarable, texto)
     "ULTIMO_NO_FRASCO": (True, "el último b-roll no es frasco REAL"),
     "COLA_AROLL_MICRO": (False, "plano de a-roll < 0,3 s (inicio / entre cutaways / fin del video): flash de 1-8 cuadros"),
     "GONZA_5S": (True, "> 3 s de Gonza solo (sin b-roll; zoom/texto/insert también cuentan, el plan no los ve)"),
+    # 03-11 (F2): el plan mide con la MISMA cuenta del cierre (huecos_broll.medir); en CUERPO sólo cuenta la cobertura (--legacy
+    # --max 4.0): ni zoom ni texto lo salvan después → rojo del plan, no declarable (huecos_broll_4s no se declara en el cierre)
+    "HUECO_4S_CIERRE": (False, "a-roll sin b-roll > 4 s en un CUERPO: huecos_broll_4s del cierre lo da ROJO no declarable"),
 }
 fr = lambda x: round(round(float(x) * FPS) / FPS, 3)  # noqa: E731
 norm = EB.norm
@@ -140,7 +145,15 @@ def _buscar(W, texto, desde):
 def _cortes(T, p):
     tl = LT._tl(T, p)
     o = LT._off(tl)
-    return [float(t["out0"]) + o for t in tl["takes"] if float(t.get("out0", 0)) > 0.05], tl
+    cs = [float(t["out0"]) + o for t in tl["takes"] if float(t.get("out0", 0)) > 0.05]
+    # 03-11 (F2): también los RECORTES internos de una toma (el a-roll salta ahí): la MISMA lista que mide bordes_broll
+    try:
+        e_ = LT.raiz(T, p) / "edit"
+        if (e_ / "timeline.json").exists():
+            cs = sorted(set(cs) | {c["t"] + o for c in CA.cortes(e_) if c["tipo"] == "recorte"})
+    except Exception:  # noqa: BLE001
+        pass
+    return cs, tl
 
 
 def _borde_en(Bs, i):
@@ -175,7 +188,7 @@ def _usado(k, led):
 
 
 def tramos(T, p):
-    W, Bs, tl = TM.bordes(T, p)
+    W, Bs, tl = TM.bordes(T, p, recortes=True)
     tr = TM.tramos_de(W, Bs)
     menc = [i for i, w in enumerate(W) if re.search(r"pitido|zumbido|tinnitus", norm(w["text"]))]
     via = [i for i, w in enumerate(W) if re.search(r"lengua|sublingual|estomago|sangre", norm(w["text"]))]
@@ -261,7 +274,7 @@ def fijos(raiz):
 def armar(proy, pieza, plan):
     """→ (planos, problemas[(código, texto)], avisos[str], filas)"""
     T = proy
-    W, Bs, tl = TM.bordes(T, pieza)
+    W, Bs, tl = TM.bordes(T, pieza, recortes=True)
     cortes, _ = _cortes(T, pieza)
     fin = float(tl.get("out_end") or W[-1]["e"])
     G = EB.cargar(EB.BANCO / "_INDICE_GEMINI.json")
@@ -583,6 +596,26 @@ def main():
         sys.exit(f"falta {pf} (lo escribe el coordinador; `--tramos` para planificar)")
     plan = json.loads(pf.read_text(encoding="utf-8"))
     planos, prob, avis, filas, tag, (sinp, tot) = armar(proy, a.pieza, plan)
+    # 03-11 (F2 «controles bien de entrada»): el plan se ANCLA como lo va a componer split_aroll (cuadro exacto, cubre el corte,
+    # borde compartido, cabeza/cola, material del clip; scripts/comun/anclar_broll.py) y se mide con la MISMA cuenta de huecos
+    # que el cierre (huecos_broll.medir): lo que el plan dice = lo que el render mide. Sin edit/timeline.json no se ancla.
+    edit_ = raiz / "edit"
+    fj = fijos(raiz)   # leídos ANTES de pisar split.json
+    if (edit_ / "timeline.json").exists():
+        for n_ in AB.anclar_split(edit_, sorted(planos + fj, key=lambda x: x["t0"])):
+            print(f"  ancla {n_}")
+        try:
+            import huecos_broll as HB
+            cand_ = sorted(planos + fj, key=lambda x: x["t0"])
+            for x_, y_ in HB.medir(edit_, 3.0, cand_):
+                avis.append(f"HUECO {x_:.2f}-{y_:.2f} s ({y_ - x_:.1f} s de a-roll full sin nada distinto): huecos_broll del cierre "
+                            "lo da ROJO si después no entra un zoom / texto eventual / insert ahí")
+            import tipo_pieza as TPZ
+            if TPZ.tipo_founder(proy) == "cuerpo":
+                for x_, y_ in HB.medir(edit_, 4.0, cand_, legacy=True):
+                    prob.append(("HUECO_4S_CIERRE", f"{x_:.2f}-{y_:.2f} s ({y_ - x_:.1f} s sin b-roll)"))
+        except Exception as ex_:  # noqa: BLE001
+            avis.append(f"no pude medir los huecos como el cierre ({type(ex_).__name__}: {ex_})")
     decl = plan.get("declarado") or {}
     rojos = []
     for cod, txt in prob:
@@ -614,7 +647,6 @@ def main():
     if sj.exists():
         base = json.loads(sj.read_text(encoding="utf-8"))
         sj.with_name(f"split.json.bak-{time.strftime('%m%d-%H%M%S')}").write_text(sj.read_text(encoding="utf-8"), encoding="utf-8")
-    fj = fijos(raiz)   # leídos ANTES de pisar split.json
     out = {"_nota": f"PLAN DEL COORDINADOR ({tag}): cutaways full generados por scripts/banco/plan_broll.py desde "
                     f"_PLAN-BROLL.json + {len(fj)} plano(s) FIJO(s) conservados",
            "costura_y": base.get("costura_y", 1056), "planos": sorted(planos + fj, key=lambda x: x["t0"])}
@@ -625,6 +657,17 @@ def main():
     _ficha(raiz, filas, resumen)
     _usados(raiz, tag, filas)
     print(f"→ {sj} · ficha § PLAN DE B-ROLL · _BROLL-USADOS.md ({len(filas)} filas de {tag})")
+    # 03-11 (F2): las pantallas verdes / PIP (compose.json, si ya está) se anclan igual (grilla · corte · pre-roll de 2 cuadros ·
+    # material del clip): marco_pip las compone tal cual y bordes_broll mide eso.
+    cj = raiz / "edit" / "compose.json"
+    if cj.exists() and (raiz / "edit" / "timeline.json").exists():
+        C_ = json.loads(cj.read_text(encoding="utf-8"))
+        n_ = AB.anclar_compose(raiz / "edit", C_)
+        if n_:
+            cj.with_name(f"compose.json.bak-{time.strftime('%m%d-%H%M%S')}").write_text(cj.read_text(encoding="utf-8"), encoding="utf-8")
+            cj.write_text(json.dumps(C_, ensure_ascii=False, indent=1), encoding="utf-8")
+            for x_ in n_:
+                print(f"  ancla compose: {x_}")
     # 08-10 (pedido de la sesión coordinadora): si algún borde no cubre un corte de toma, `snap_broll_cortes --aplicar`
     # se corre acá mismo (ahorra una vuelta por pieza); su «receta de recomposición» no hace falta: el editor sigue con
     # `editar.py --desde build`, que recompone el split.
