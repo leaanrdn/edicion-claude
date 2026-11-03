@@ -1230,11 +1230,8 @@ def _cmds_pieza(paso, tanda, folder, cfg, o, rehacer_job, dry=False):
         av = edit / "av_nosubs.mp4"
         if av.exists():
             cs.append(py(WATCH / "qa_caption_face.py", str(edit / "final.mp4"), str(av)))
-        # (Leandro 2026-09-26) los cortes van SOBRE EL BEAT; pocas jugadas (justo antes/después) a propósito.
-        # Rojo = <60 % en beat o >25 % jugadas; se corrige con `cortes_al_compas.py … --ajustar` (compose.json).
-        if (edit / "timeline.json").exists():
-            cs.append(py(Path(__file__).resolve().parent / "scripts" / "musica" / "cortes_al_compas.py",
-                         str(tanda), folder))   # el FOLDER, no el nombre del entregable (R65 ad1→c1, 2026-09-25)
+        # 02-11 (F0, OK Leandro): cortes_al_compas SALIÓ de qa_final y del cierre; queda suelto:
+        # python scripts/musica/cortes_al_compas.py <T> <pieza> [--ajustar]
         return cs
 
     if paso == "cierre":
