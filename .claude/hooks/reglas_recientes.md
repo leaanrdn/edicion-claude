@@ -525,3 +525,6 @@
 - (02-11) (02-11) Texto dinámico: todo en B = NO (aunque lleve color) · MAYÚS como el video: sola A → MAYÚS; mezcla → renglón A en oración, palabra A en renglón B en MAYÚS, B en oración · la herramienta lo hace bien de entrada (02-11) → reglas/SUBS-CARTELES-OVERLAYS.md § TEXTO DINÁMICO
 - (02-11) (02-11) Controles = BIEN DE ENTRADA: la regla de cada gate vive en la herramienta que hace la cosa; el gate sólo es alarma de la herramienta (02-11) → reglas/SISTEMA-Y-PROTOCOLO.md § Controles bien de entrada
 - (02-11) Capturas/frames con Claude: SÓLO en videos para COPIAR UN ESTILO de edición (hoja 1 fps, agente aparte); renovadas con referencias y piezas editadas siguen sin frames (02-11) → reglas/SISTEMA-Y-PROTOCOLO.md
+- (02-11) Réplica/análisis (02-11): cada recurso se ancla al GUIÓN (palabra, fin de oración, corte) y se replica por FUNCIÓN, nunca por el segundo de la ref; luz/transición JAMÁS a mitad de oración.
+- (02-11) Muestra de estilo (02-11): ANTES de mostrarla, el coordinador mira UNA hoja del lado a lado (16 cuadros); la tabla del agente sola dio «IGUAL» a cosas distintas.
+- (02-11) Texto dinámico (02-11 noche): todo texto con elaboración ACTIVA, puntual o CORRIDO todo el video (v16); subtítulo = FIJO. Pirámide: renglón 2 misma familia, más gruesa, color, +10-15 %, NO serif.

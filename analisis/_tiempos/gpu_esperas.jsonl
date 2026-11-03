@@ -272,3 +272,4 @@
 {"ts": "2026-11-01 20:14:46", "quien": "intentos_repetidos [intentos_repetidos.py pid 7164]", "dev": "cuda", "espera_s": 59.2, "motivo": "gpu", "tanda": "FOUNDER/FOUNDER-H69-R3-COMO-DORMIS", "pieza": "ad6"}
 {"ts": "2026-11-01 20:18:00", "quien": "qa_final_video [qa_final_video.py pid 16988]", "dev": "cuda", "espera_s": 62.2, "motivo": "gpu", "tanda": "C:\\Users\\user\\Downloads\\FOUNDER\\FOUNDER-H67-R3-DIA-A-DIA\\ad4\\edit\\av_nosubs.mp4", "pieza": null}
 {"ts": "2026-11-01 20:51:06", "quien": "matte_matanyone [matte_matanyone.py pid 30752]", "dev": "cuda", "espera_s": 46.1, "motivo": "gpu", "tanda": "C:/Users/user/Downloads/FOUNDER/FOUNDER-H69-R3-COMO-DORMIS/ad4/edit/video_concat.mp4", "pieza": null}
+{"ts": "2026-11-02 21:11:22", "quien": "transcribir transcribir.py [transcribir.py pid 29156]", "dev": "cuda", "espera_s": 10.5, "motivo": "turno", "tanda": "C:\\Users\\user\\Downloads\\MUESTRAS-ESTILO-2026-11-02\\H62-HOOK1", "pieza": "ad1"}
