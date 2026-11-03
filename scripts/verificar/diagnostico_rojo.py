@@ -55,7 +55,7 @@ PASO_LOGS = {
     "qa_subs": ["qa_contraste_render", "subs_vs_guion"],
     "cartel": ["cartel_auto", "rotulo_dia", "texto_pantalla"],
     "fx": ["fx_pass"],
-    "qa_final": ["qa_final_video", "qa_caption_face", "cortes_al_compas"],
+    "qa_final": ["qa_final_video", "qa_caption_face"],   # 02-11: cortes_al_compas salió del cierre (sigue el guard de abajo)
     "cierre": ["cierre_pieza", "edicion_vs_referencia", "@cierre"],
     # 11-10: `etapa_pieza.py` (controles del cierre antes de subs/fx); su detalle vive en <pieza>_etapa_<x>/
     "etapa": ["etapa_pieza", "@etapa"],
@@ -145,7 +145,8 @@ class Bloque:
 
     def es_rojo(self):
         # 24-10 (X12): «NO APLICA» (p. ej. cortes_al_compas sin música) y el AVISO de cortes_al_compas (decisión 27-09) no son rojo:
-        # antes un «!!» de ese log hacía culpable a un gate que el cierre da por verde/aceptado.
+        # antes un «!!» de ese log hacía culpable a un gate que el cierre da por verde/aceptado. 02-11: salió del cierre, pero
+        # el guard queda — los logs viejos (y `editar.py` mientras lo siga corriendo en qa_final) traen cortes_al_compas.log.
         if "Traceback" not in self.texto and (self.label == "cortes_al_compas" or re.search(r"\bNO APLICA\b", self.texto)):
             return False
         return bool(FALLA.search(self.texto))

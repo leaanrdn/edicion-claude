@@ -61,6 +61,16 @@ chk("diagnostico: NO APLICA no es rojo", not d.Bloque("otro", "ad1: NO APLICA �
 chk("diagnostico: qa_final_video con !! es rojo", d.Bloque("qa_final_video", "!! corte duplicado", now, T, "").es_rojo())
 chk("diagnostico: Traceback en cortes_al_compas SÍ es rojo", d.Bloque("cortes_al_compas", "Traceback (most recent call last):\nKeyError", now, T, "").es_rojo())
 
+# 4) 02-11 (F0, OK Leandro): cortes_al_compas SALIÓ del cierre (el script queda suelto; el guard de arriba sigue por logs viejos)
+import cierre_pieza as cp  # noqa: E402
+chk("cierre: cortes_al_compas fuera de KEYWORDS", "cortes_al_compas" not in cp.KEYWORDS)
+src_cp = (EDIC / "scripts" / "verificar" / "cierre_pieza.py").read_text(encoding="utf-8")
+chk("cierre: el bucle qa_final saltea cortes_al_compas",
+    'if label == "cortes_al_compas":   # 02-11' in src_cp and "fijo_aceptado=lambda t: True" not in src_cp)
+chk("diagnostico: qa_final ya no lista cortes_al_compas", "cortes_al_compas" not in d.PASO_LOGS["qa_final"])
+src_er = (EDIC / "scripts" / "estado" / "estado_reno.py").read_text(encoding="utf-8")
+chk("estado_reno: PASO_DE sin cortes_al_compas", '"cortes_al_compas": "qa_final"' not in src_er)
+
 for n, e, x in RES:
     print(f"{e:6} {n}" + (f"  [{x}]" if e == "FALLA" else ""))
 shutil.rmtree(T, ignore_errors=True)
