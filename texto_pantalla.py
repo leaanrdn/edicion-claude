@@ -2324,7 +2324,28 @@ if __name__ == "__main__":
                 import pelo_aroll as _PA
                 if _PA.fuente_aroll(Path(a.video).parent) is None:
                     raise FileNotFoundError("falta edit/av_nosubs_prebroll.mp4 o video_concat.mp4")
-                hueco = _PA.pelo_tramo(Path(a.video).parent, a.desde or 0.0, a.hasta if a.hasta is not None else 3.0)
+                # 03-11 (F1): la cabeza que SE VE con la MISMA geometría que los controles (scripts/comun/zonas.py): PIP/croma con
+                # matte -> YuNet sobre el frente × alfa; PIP sin matte -> a-roll en coords de salida; a-roll entero -> pelo_aroll
+                sys.path.insert(0, str(Path(__file__).parent / "scripts" / "comun"))
+                import zonas as _Z
+                import json as _jz
+                _ed = Path(a.video).parent
+                try:
+                    _cj = _jz.loads((_ed / "compose.json").read_text(encoding="utf-8")) if (_ed / "compose.json").exists() else {}
+                except Exception:
+                    _cj = {}
+                _t0z, _t1z = a.desde or 0.0, (a.hasta if a.hasta is not None else 3.0)
+                _gv = _Z.cabeza_visible(_ed, _cj, {}, _t0z, _t1z, con_split=False)
+                if _gv and "sin_datos" in _gv:
+                    raise FileNotFoundError(_gv["sin_datos"])
+                if _gv and "pelo" in _gv:
+                    hueco = {"pelo": _gv["pelo"], "fuente": f"cabeza visible ({_gv['etq']}, zonas)", "n": 1, "menton_vis": _gv["menton"],
+                             "cuello_vis": _gv.get("cuello")}
+                elif _gv and "noap" in _gv:
+                    print(f"   ~ zonas: {_gv['noap']} → pelo del a-roll")
+                    hueco = _PA.pelo_tramo(_ed, _t0z, _t1z)
+                else:
+                    hueco = _PA.pelo_tramo(_ed, _t0z, _t1z)
             except Exception as _ex:
                 # 21-10 (imprevisto H36 ad3): sin cv2 (python por defecto) caía EN SILENCIO a la ubicación vieja -> ahora error claro
                 sys.exit(f"ERROR: no pude medir el pelo del a-roll ({type(_ex).__name__}: {_ex}). Corre con .venv-voz/Scripts/python.exe "
@@ -2334,12 +2355,17 @@ if __name__ == "__main__":
             # ⛔⛔ 22-10 (Leandro, CLAVE): el cartel va del LADO DE LA CABEZA CON MÁS AIRE (arriba: 0 → pelo · abajo: mentón → 1460)
             hueco["z0"], hueco["z1"], hueco["lado"] = 0, hueco["pelo"], "arriba"
             hueco["menton"] = None
+            if a.y_manual is not None and a.pelo is None:
+                # 03-11 (F1, «la regla vive en la herramienta»): con el espacio MEDIDO el cartel va centro-centro (lo mide
+                # cartel_centro_hueco, NO declarable); una altura a mano lo sacaba del centro y el control daba rojo.
+                print(f"   ~ --y-manual {a.y_manual} IGNORADO: hay espacio medido → el cartel va centro-centro del lado elegido (zonas)")
+                a.y_manual = None
             if a.y_manual is None and a.pelo is None:       # 22-10 T3: el mentón se mide siempre (fallback «otro lado» si el elegido no entra)
                 _m = None
                 try:
                     import cartel_centro_hueco as _CC
                     _t0, _t1 = a.desde or 0.0, (a.hasta if a.hasta is not None else 3.0)
-                    _m = _CC.menton_tramo(Path(a.video).parent, _t0, _t1)
+                    _m = hueco.get("menton_vis") if hueco.get("menton_vis") is not None else _CC.menton_tramo(Path(a.video).parent, _t0, _t1)
                     _mc = _CC.menton_comun(Path(a.video).parent)
                     if _m is not None and _mc is not None:
                         _m = max(_m, _mc)
@@ -2349,7 +2375,7 @@ if __name__ == "__main__":
                     hueco["menton"] = int(_m)
                     _aa, _ab = hueco["pelo"], H - _m          # 22-10 T1: el borde de abajo es 1920 (no 1460)
                     print(f"   LADO (22-10): aire ARRIBA {_aa} px (0 → pelo) · ABAJO {_ab} px (mentón {_m} → {H})")
-                    if a.lado == "abajo" or (a.lado == "auto" and _ab >= 1.3 * max(_aa, 1) and _ab - _aa >= 80):   # mismo umbral que el gate cartel_lado_aire: diferencia chica = como siempre (arriba)
+                    if _Z.lado_cartel(hueco["pelo"], _m, a.lado) == "abajo":   # 03-11 (F1): zonas.lado_cartel = el umbral del gate cartel_lado_aire
                         hueco["z0"], hueco["z1"], hueco["lado"] = int(_m), H, "abajo"
                         print(f"   → cartel ABAJO de la cabeza (el lado con más aire), centrado en y {_m}-{H}")
         else:
@@ -2570,6 +2596,14 @@ if __name__ == "__main__":
         for _lado, _z0, _z1 in _zonas:
             if _tb - _tt + 2 * AIRE_MIN <= _z1 - _z0:
                 y = int(round((_z0 + _z1) / 2.0 - _cc))
+                if _lado == "abajo" and hueco.get("cuello_vis") is not None:
+                    # 03-11 (F1): capa_vs_persona pide 30 px al cuello (matte); se corre ≤ tol/2 (cartel_centro_hueco sigue verde)
+                    sys.path.insert(0, str(Path(__file__).parent / "scripts" / "comun"))
+                    import zonas as _Z2
+                    _sh = _Z2.ajuste_cuello(y, hueco["cuello_vis"])
+                    if _sh:
+                        y += _sh
+                        print(f"   ~ cuello del matte en {hueco['cuello_vis']}: cartel {_sh} px más abajo (aire ≥ {_Z2.MARGEN_CAPA} px, Δ ≤ {_Z2.TOL_CENTRO})")
                 if _lado != hueco["lado"]:
                     print(f"   ~ no entra {hueco['lado']}: el cartel va al OTRO lado ({_lado}, {_z0}-{_z1})")
                 hueco["lado"], hueco["z0"], hueco["z1"] = _lado, int(_z0), int(_z1)

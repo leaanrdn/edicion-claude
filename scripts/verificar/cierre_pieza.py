@@ -1726,6 +1726,8 @@ def _main(argv):
         rc, texto = correr([py, str(script)] + args, label, logdir=logdir)
         if rc == 0:
             resultados.append(R(label, "OK", resumen_de(texto, rc)))
+        elif rc == 2 and label in ("cartel_centro_hueco", "cartel_lado_aire"):   # 03-11 (F1): sin modelo YuNet = SIN DATOS, no OK
+            resultados.append(R(label, "SIN DATOS", resumen_de(texto, rc)))
         else:
             n_ac = rojo_aceptado_en_entrega(edir, label, texto)
             if n_ac:
@@ -1789,14 +1791,20 @@ def _main(argv):
         elif rc == 1:
             resultados.append(R("tramos_minipausa", "ACEPTADO", "AVISO (hasta probarlo, 07-10): " + resumen_de(texto, rc)))
 
-    # (HF 22-10, Leandro) insert flotante APILADO pegado a cabeza/sub/cartel: AVISO (> 80 px de hueco muerto). Gate nuevo, no frena.
+    # (HF 22-10, Leandro) insert flotante APILADO pegado a cabeza/sub/cartel. 03-11 (F1): la REGLA vive en la herramienta
+    # (espacio_insert.decidir = zonas.insert_pegado, hueco ≤ zonas.INSERT_HUECO_MAX): este control queda como ALARMA SILENCIOSA:
+    # rc 2 (no aplica) no deja línea; rc 1 = la herramienta se salteó (y fija vieja) = ROJO (declarable en rojos_entrega.json).
     ic_ = EDIC / "scripts" / "verificar" / "insert_cerca.py"
     if ic_.exists() and (edir / "_insert_oido.json").exists() and etapa is None and quiere("insert_cerca"):
         rc, texto = correr([str(VENV_VOZ) if VENV_VOZ.exists() else sys.executable, str(ic_), str(tanda), folder], "insert_cerca", logdir=logdir)   # cv2 (YuNet/rembg) sólo en .venv-voz
         if rc == 0:
             resultados.append(R("insert_cerca", "OK", resumen_de(texto, rc)))
         elif rc == 1:
-            resultados.append(R("insert_cerca", "ACEPTADO", "AVISO (nuevo 22-10): " + resumen_de(texto, rc)))
+            if rojo_aceptado_en_entrega(edir, "insert_cerca", texto):
+                resultados.append(R("insert_cerca", "ACEPTADO", "rojo aceptado en la entrega: " + resumen_de(texto, rc)))
+            else:
+                resultados.append(R("insert_cerca", "ROJO", resumen_de(texto, rc) + "  (re-pegar con insert_oido.py \"y\": \"auto\")",
+                                    rojas_de(texto)))
 
     # ── la tabla ──────────────────────────────────────────────────────────────────────────────
     # ── 16 (07-10): pieza CORREGIDA POR VENTANA (`edit/_parche.json` lo deja `parche_ventana.py --aplicar`): los gates del

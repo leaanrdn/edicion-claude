@@ -39,9 +39,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("proyecto")
     ap.add_argument("pieza")
-    ap.add_argument("--aviso-px", type=int, default=80)
+    ap.add_argument("--aviso-px", type=int, default=None, help="default zonas.INSERT_HUECO_MAX (80)")
     ap.add_argument("--base", default=None, help="video SIN el insert para medir la cabeza (default: el primero que exista)")
     a = ap.parse_args()
+    import zonas as Z          # 03-11 (F1): la regla vive en espacio_insert (zonas.insert_pegado); esto es la alarma
+    if a.aviso_px is None:
+        a.aviso_px = Z.INSERT_HUECO_MAX
     edit = carpeta(a.proyecto) / a.pieza / "edit"
     jp = edit / "_insert_oido.json"
     if not jp.exists():
@@ -85,7 +88,7 @@ def main():
         return 2
     it, ib = y, y + alto
     gaps = {k: max(it - b, a_ - ib) for k, (a_, b) in obst.items()}
-    k = min(gaps, key=gaps.get)
+    k, _ = Z.insert_hueco(y, alto, obst)
     desc = " · ".join(f"{n} {a_}-{b} (hueco {gaps[n]})" for n, (a_, b) in obst.items())
     print(f"insert {desde:.2f}-{hasta:.2f}s en y {it}-{ib} · {desc} · más cercano: {k} a {gaps[k]} px")
     if gaps[k] > a.aviso_px:

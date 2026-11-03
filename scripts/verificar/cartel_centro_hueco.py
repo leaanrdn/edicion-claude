@@ -35,6 +35,8 @@ EDIC = Path(__file__).resolve().parents[2]
 DL = Path.home() / "Downloads"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cartel_hook_una_altura as CH   # noqa: E402
+sys.path.insert(0, str(EDIC / "scripts" / "comun"))
+import zonas as Z                     # noqa: E402  03-11 (F1): MISMA geometría que texto_pantalla / cartel_lado_aire
 
 W, H = 540, 960
 MODELO = EDIC / "modelos" / "face_detection_yunet_2023mar.onnx"
@@ -78,7 +80,7 @@ def medir(con, sin, d0, d1, paso, yunet=None, margen=0.4):
     return {"caja": caja, "pelo": (min(pelos) if pelos else None), "n_caja": len(cajas), "n_cara": len(pelos)}
 
 
-LIMITE_INF = 1920          # 22-10 noche (T1): zona segura FUERA del sistema; el límite inferior es el borde del cuadro (era 1460), = Y1 de espacio_libre.py
+LIMITE_INF = Z.BORDE_INF   # 22-10 noche (T1): zona segura FUERA del sistema; el límite inferior es el borde del cuadro (era 1460), = Y1 de espacio_libre.py
 
 
 def menton_tramo(edit, t0, t1, paso=0.25):
@@ -137,7 +139,7 @@ def caja_sidecar(edit, f0, f1):
     return (min(tops), max(bots)) if tops else None
 
 
-TOL_SIDECAR = 24     # px: el sidecar vale si su tinta (y + tinta_top/bot) cae a ≤ 24 px de la caja medida en el quemado
+TOL_SIDECAR = Z.TOL_SIDECAR     # px: el sidecar vale si su tinta (y + tinta_top/bot) cae a ≤ 24 px de la caja medida en el quemado
 
 
 def centro_sidecar(edit, f0, f1):
@@ -164,7 +166,7 @@ def delta_centro(edit, f0, f1, z_top, z_bot, caja_y0, caja_y1, arriba, abajo):
     s = centro_sidecar(edit, f0, f1)
     if s and abs(s["tt"] - caja_y0) <= TOL_SIDECAR and abs(s["tb"] - caja_y1) <= TOL_SIDECAR:
         mid = (z_top + z_bot) / 2.0
-        return 2 * abs(s["c"] - mid), f"centro de MAYÚSCULA {s['c']:.0f} vs centro del espacio {mid:.0f}"
+        return Z.delta_centro(s["c"], z_top, z_bot), f"centro de MAYÚSCULA {s['c']:.0f} vs centro del espacio {mid:.0f}"
     return abs(arriba - abajo), "centro de la TINTA" + (" (sidecar distinto de lo quemado)" if s else " (sidecar sin centro_cap)")
 
 
@@ -176,36 +178,11 @@ def _pelo_menton_aroll(edit, t0, t1):
 
 
 def geometria_visible(edit, comp, spj, d0, d1):
-    """26-10: pelo/mentón (px de SALIDA, 1920) de la persona que SE VE en [d0, d1] cuando hay PIP o split encima (misma geometría que
-    cartel_lado_aire: PIP -> a_salida_pip del pelo/mentón del a-roll; split -> medir_split sobre final.mp4). Sub-tramos a-roll
-    completo ('full') usan el pelo/mentón del a-roll. Manda el PEOR sub-tramo (pelo más alto, mentón más bajo).
-    -> None si el cartel no cae en PIP ni split (flujo de siempre) · dict(pelo, menton, etq) · dict(noap=motivo)."""
-    import cartel_lado_aire as LA
-    # SPLIT (decisión 26-10, para no romper ad6 entregada): el cartel de un tramo split vive en la mitad del clip, centrado contra el
-    # pelo del a-roll como siempre; el gate lado_aire ya mide la cabeza del split. Sólo el PIP cambia de geometría.
-    subs = LA.subtramos(comp, d0, d1, [])
-    if all(e == "full" for _, _, e, _ in subs):
-        return None
-    pelos, mentos, etqs = [], [], set()
-    for s0, s1, est, pq in subs:
-        if est == "noap":
-            return {"noap": pq}
-        if est == "split":
-            md = LA.medir_split(edit, s0, s1, int((spj or {}).get("costura_y", 1056)), pq == "clip_arriba")
-            if md is None:
-                return {"noap": "split sin cara medible en la mitad del a-roll"}
-            pe, me = md
-            etqs.add("split")
-        else:
-            pm = _pelo_menton_aroll(edit, s0, s1)
-            if pm is None:
-                return {"noap": "sin cara medible en el a-roll"}
-            pe, me = pm
-            if est == "pip":
-                pe, me = LA.a_salida_pip(pq, pe), LA.a_salida_pip(pq, me)
-                etqs.add("PIP")
-        pelos.append(pe); mentos.append(me)
-    return {"pelo": int(min(pelos)), "menton": int(max(mentos)), "etq": "+".join(sorted(etqs)) or "full"}
+    """26-10 / 03-11 (F1): pelo/mentón (px de SALIDA) de la persona que SE VE en [d0, d1] = `zonas.cabeza_visible` (la MISMA que usa
+    texto_pantalla al armar). PIP/croma con matte -> YuNet sobre el frente × alfa (el 3D del fondo no da cabezas falsas: H67-R3 ad3,
+    H69-R3 ad4) · PIP sin matte -> a_salida_pip del a-roll · split NO cuenta (decisión 26-10: el cartel de un tramo split se centra
+    contra el pelo del a-roll). -> None (a-roll entero) · dict(pelo, menton, etq) · dict(noap=motivo) · dict(sin_datos=motivo)."""
+    return Z.cabeza_visible(edit, comp, spj, d0, d1, con_split=False)
 
 
 def cv2_bgr(rgb):
@@ -216,7 +193,7 @@ def cv2_bgr(rgb):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("tanda"); ap.add_argument("pieza")
-    ap.add_argument("--tol", type=int, default=12)
+    ap.add_argument("--tol", type=int, default=Z.TOL_CENTRO)
     ap.add_argument("--paso", type=float, default=0.5)
     ap.add_argument("--verbose", action="store_true")
     a = ap.parse_args()
@@ -258,6 +235,9 @@ def main():
         print(f"{nom}: ROJO - NO VERIFICADO: faltan edit/final_txt.mp4 o edit/final.mp4")
         return 1
     import pelo_aroll as PA          # 21-10: el pelo se mide en el A-ROLL (av_nosubs_prebroll), no en el final con b-roll/split
+    if not PA.MODELO.exists():       # 03-11 (F1, pregunta 3 de F0): sin modelo NO se midió nada -> SIN DATOS (rc 2), nunca OK
+        print(f"{nom}: SIN DATOS - falta el modelo YuNet ({PA.MODELO}): copiar modelos/ (es del ENTORNO, no de la pieza)")
+        return 2
     rojos, hubo, sin_medir = [], False, []
     _mc = menton_comun(edit)
     if _mc is not None:
@@ -284,6 +264,9 @@ def main():
             sin_medir.append(f"{d0:g}-{d1:g} s «{c['texto'][:20]}»: {motivo}")
             continue
         gv = geometria_visible(edit, comp, spj, d0, d1)       # 26-10: PIP/split encima -> la persona que SE VE
+        if gv is not None and "sin_datos" in gv:
+            print(f"{nom}: SIN DATOS - {gv['sin_datos']}")
+            return 2
         if gv is not None and "noap" in gv:
             print(f"   cartel {d0:g}-{d1:g} s: NO APLICA - {gv['noap']}")
             sin_medir.append(f"{d0:g}-{d1:g} s «{c['texto'][:20]}»: {gv['noap']}")
