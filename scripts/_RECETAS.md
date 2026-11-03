@@ -2,7 +2,7 @@
 
 > `python scripts/sistema/recetas.py --escribir` lo regenera. Antes de leer el CÓDIGO de un script para saber sus flags, buscar acá (`grep -A6 '### nombre.py' scripts/_RECETAS.md`). Ruta `SK/` = `~/.claude/skills/`. Intérprete: `"/c/Program Files/Python312/python.exe"` salvo **.venv-voz** (`.venv-voz/Scripts/python.exe`); siempre con `PYTHONUTF8=1`. [ruta] = lo corre `editar.py` o `cierre_pieza.py` (no hace falta llamarlo a mano). «⚠» = fila de IMPREVISTOS.md que lo nombra (síntoma → acción). En flags, `V` = un valor, `V…` = varios; `(…)` = comienzo de su `--help`. Config/timeline/texto de una pieza: `scripts/estado/pieza_info.py <T> <p>`.
 
-**Índice (237):** _ruta · actividad_proyecto · aire_bloques · aislar_voz · alfa_parpadeo · alinear_modos_a_subs · analizar_musica · anclar_bloques · aplicar_cards_reales · aplicar_zonas_pip · armar_job · aroll_escala · audio_agregado · auditoria_broll · autocorregir · bajar_aroll_titular · boca_cuadros · bordes_broll · bordes_crudo_a_armado · broll_map · broll_reuso_founder · broll_vs_reglas · build · build_av · byn_tramo · cache_etapa_verificar · cadencia_clip · caja_seleccion · caja_sobre_aroll · caja_sub_y · calendario_placa · capa_vs_persona · card_comentario · card_comentario_grande · card_redonda · cards_detras · cards_escalonadas · cards_presentes · cartel_auto · cartel_caracteres · cartel_centro_hueco · cartel_chat · cartel_contraste · cartel_hook_una_altura · cartel_lado_aire · checklist_placa · cierre_pieza · coherencia · cola_actualizar · comparar_rvm_matanyone · concurrencia_piezas · congelar_hook · contador_placa · contraste_capa · contraste_zonas · cortes_al_compas · cortes_aroll · costo_edicion_tanda · costura_degrade · cuadro_intruso · delta_split · desenfoque_tramo · desenfoque_ventanas · detras_visible · diagnostico_rojo · dibujo_campana · dibujo_oido · dif_tramo · dudosos_a_cuadros · edicion_vs_referencia · editar · elegir_musica · energia_ventana · entregar · espacio_libre · estado_reno · estado_tanda · estilo_texto_referencia · estructura_referencia · etapa_pieza · eval_elegir_broll · eventual_barra · eventual_serif_un_renglon · eventual_tipografia · extender_caja_cabeza · ficha_pieza · fin_de_toma · final_sinmusica · flecha_circulo · flecha_dorada · fonemas · frase_por_plano · fuentes_estilo · fx_default · fx_pass · golden_comparar · gpu_lock · hoja_broll · hook_mas_cuerpo · hook_mas_cuerpo_sufijo · hook_pip_founder · huecos_broll · iconos_aplicar · iconos_blancos · iconos_tachados · identificar_musica · inicio_de_toma · insert_cerca · insert_oido · insert_pantalla_completa · insert_recuadro · inserts_detras · intentos_repetidos · interlineado_cartel · karaoke_vs_kbold · lamina_oido · leer_entregable · leer_frames · letterbox · letterbox_sin_cita · leyenda_legal · leyenda_legal_aplicar · liberar_disco · limpiar_comentarios · linea_de_tiempo · linea_tiempo_placa · lista_carteles · mapear_pieza · marco_pip · matte_matanyone · matte_pip · matte_remap · medir_altura_letra · medir_piso · medir_zoom · micro_plano · musica_cambiar · musica_referencias · musica_registro · musica_sin_aroll_ref · mv_cara · ocultar_sub_huerfano · onda_placa · orientacion_toma · overlay_alfa · overlay_ventana · pagina_auditoria_broll · palabras_timeline · parchar_job · parche_fv4_ventana · parche_integridad · parche_ventana · parche_vs_completo · pausa_sfx · pausas_audio · pausas_palabras · pegar_comentario · pegar_hook_solovoz · pelo_aroll · pieza_info · ping_gemini · placa_png · placas_color · planos_a_cuadros · post_fx · prefijo_sufijo · prellenar_edicion · presencia_capas · preset_abajo_mayus · qa_caption_face · qa_clips_generados · qa_contraste_render · qa_cortes · qa_final_video · qa_orden_bloques · qa_subs_guion · quitar_tramo · reaplicar_tras_build · rearmar_hook_founder · rebobinar_overlay · recomponer_verdes · recortar_cabeza · recortar_tramos_vo · remap_compose · remap_cuadros · remap_tiempos · render_ugc · renombrar_comentarios · renombrar_tanda · rojos_por_gate · rotulo_dia · ruido_ventana · sello_garantia · sfx_retoques · slideshow_sin_voz · snap_broll_cortes · sonido_broll · split_aroll · split_founder · sub_encima_cartel · sub_un_renglon · sub_vs_cabeza_pip · sub_vs_texto · subs · subs_vs_guion · subs_zona · suggest_broll · taco_calendario · tamano_texto · tanda_nombre · test_cortes · texto_detras · texto_min_vs_sub · texto_pantalla · texto_vs_cara_final · textos_renglones · tiempos_founder · tinnitus_en_clip · tipo_pieza · tipografia_referencia · tomas_founder · tono_planos · tono_seco · tramos_minipausa · transcribir · transcribir_vo · ugc_dinamico · ver_freeze · verdes_tras_build · verificar_render · vistos_pendientes · voz_escondida · voz_fv4_en_base · voz_intentos · voz_pedacitos · voz_recortada · zoom_tramos
+**Índice (238):** _ruta · actividad_proyecto · aire_bloques · aislar_voz · alfa_parpadeo · alinear_modos_a_subs · analizar_musica · anclar_bloques · aplicar_cards_reales · aplicar_zonas_pip · armar_job · aroll_escala · audio_agregado · auditoria_broll · autocorregir · bajar_aroll_titular · boca_cuadros · bordes_broll · bordes_crudo_a_armado · broll_map · broll_reuso_founder · broll_vs_reglas · build · build_av · byn_tramo · cache_etapa_verificar · cadencia_clip · caja_seleccion · caja_sobre_aroll · caja_sub_y · calendario_placa · capa_vs_persona · card_comentario · card_comentario_grande · card_redonda · cards_detras · cards_escalonadas · cards_presentes · cartel_auto · cartel_caracteres · cartel_centro_hueco · cartel_chat · cartel_contraste · cartel_hook_una_altura · cartel_lado_aire · checklist_placa · cierre_pieza · coherencia · cola_actualizar · comparar_rvm_matanyone · concurrencia_piezas · congelar_hook · contador_placa · contraste_capa · contraste_zonas · cortes_al_compas · cortes_aroll · costo_edicion_tanda · costura_degrade · cuadro_intruso · delta_split · desenfoque_tramo · desenfoque_ventanas · detras_visible · diagnostico_rojo · dibujo_campana · dibujo_oido · dif_tramo · dudosos_a_cuadros · edicion_vs_referencia · editar · elegir_musica · energia_ventana · entregar · espacio_libre · estado_reno · estado_tanda · estilo_texto_referencia · estructura_referencia · etapa_pieza · eval_elegir_broll · eventual_barra · eventual_serif_un_renglon · eventual_tipografia · extender_caja_cabeza · ficha_pieza · fin_de_toma · final_sinmusica · flecha_circulo · flecha_dorada · fonemas · frase_por_plano · fuentes_estilo · fx_default · fx_pass · golden_comparar · gpu_lock · hoja_broll · hook_mas_cuerpo · hook_mas_cuerpo_sufijo · hook_pip_founder · huecos_broll · iconos_aplicar · iconos_blancos · iconos_tachados · identificar_musica · inicio_de_toma · insert_cerca · insert_oido · insert_pantalla_completa · insert_recuadro · inserts_detras · intentos_repetidos · interlineado_cartel · karaoke_vs_kbold · lamina_oido · leer_entregable · leer_frames · letterbox · letterbox_sin_cita · leyenda_legal · leyenda_legal_aplicar · liberar_disco · limpiar_comentarios · linea_de_tiempo · linea_tiempo_placa · lista_carteles · mapear_pieza · marco_pip · matte_matanyone · matte_pip · matte_remap · medir_altura_letra · medir_piso · medir_zoom · micro_plano · musica_cambiar · musica_referencias · musica_registro · musica_sin_aroll_ref · mv_cara · ocultar_sub_huerfano · onda_placa · orientacion_toma · overlay_alfa · overlay_ventana · pagina_auditoria_broll · palabras_timeline · parchar_job · parche_fv4_ventana · parche_integridad · parche_ventana · parche_vs_completo · pausa_sfx · pausas_audio · pausas_palabras · pegar_comentario · pegar_hook_solovoz · pelo_aroll · pieza_info · ping_gemini · placa_png · placas_color · planos_a_cuadros · post_fx · prefijo_sufijo · prellenar_edicion · presencia_capas · preset_abajo_mayus · qa_caption_face · qa_clips_generados · qa_contraste_render · qa_cortes · qa_final_video · qa_orden_bloques · qa_subs_guion · quitar_tramo · reaplicar_tras_build · rearmar_hook_founder · rebobinar_overlay · recomponer_verdes · recortar_cabeza · recortar_tramos_vo · remap_compose · remap_cuadros · remap_tiempos · render_ugc · renombrar_comentarios · renombrar_tanda · rojos_por_gate · rotulo_dia · ruido_ventana · sello_garantia · sfx_retoques · slideshow_sin_voz · snap_broll_cortes · sonido_broll · split_aroll · split_founder · sub_encima_cartel · sub_un_renglon · sub_vs_cabeza_pip · sub_vs_texto · subs · subs_vs_guion · subs_zona · suggest_broll · taco_calendario · tamano_texto · tanda_nombre · test_cortes · texto_detras · texto_min_vs_sub · texto_pantalla · texto_vs_cara_final · textos_renglones · tiempos_founder · tinnitus_en_clip · tipo_pieza · tipografia_referencia · tomas_founder · tono_planos · tono_seco · tramos_minipausa · transcribir · transcribir_vo · ugc_dinamico · ver_freeze · verdes_tras_build · verificar_render · vistos_pendientes · voz_escondida · voz_fv4_en_base · voz_intentos · voz_pedacitos · voz_recortada · zonas · zoom_tramos
 
 ### _ruta.py
 `scripts/verificar/_ruta.py` · [ruta]
@@ -281,7 +281,7 @@
 ### cierre_pieza.py
 `scripts/verificar/cierre_pieza.py` · [ruta] · ⚠ --help salió 2
 - uso: cierre_pieza.py — UN comando, TODOS los controles de cierre de una pieza ya editada. python scripts/verificar/cierre_pieza.py <TANDA> <pieza> python …
-- flags: --ass --base --caja-seleccion --cambio --cortar-caja --cuts --desde --edit --en --etapa --every --hasta --ignorar --legacy --luz --max --min-sep --modo --musica-offset --native --nuevo --pid --pisa-pelo --por-franja --salvo --sin-caja --sin-estandar --solo-apertura --solo-duracion --ventana --video --viejo --vo
+- flags: --alarma --ass --base --caja-seleccion --cambio --cortar-caja --cuts --desde --edit --en --etapa --every --hasta --ignorar --legacy --luz --max --min-sep --modo --musica-offset --native --nuevo --pid --pisa-pelo --por-franja --salvo --sin-caja --sin-estandar --solo-apertura --solo-duracion --ventana --video --viejo --vo
 - ⚠ (22-10) Leandro: los carteles iniciales salen chicos o con poco contraste con el fondo → tamaño por `cartel_caracteres` (75 %); contraste c…
 
 ### coherencia.py
@@ -500,6 +500,7 @@
 `scripts/comun/eventual_tipografia.py` · [ruta]
 - uso: eventual_tipografia.py — TEXTO DINÁMICO (= texto eventual) BIEN DE ENTRADA: letra A / letra B (Leandro 02-11). Regla (reglas/SUBS-CARTELES-OVERLAYS.m…
 - flags: tanda · --asignar · --piezas V · --seco · --incluir-editadas · --h
+- ⚠ (02-11 noche, HERRAMIENTA, letra A por H) La letra A se repetía entre renovadas de la misma H (H66: 24 videos, 23 A) → ✅
 
 ### extender_caja_cabeza.py
 `scripts/componer/extender_caja_cabeza.py`
@@ -637,13 +638,13 @@
 
 ### insert_cerca.py
 `scripts/verificar/insert_cerca.py` · [ruta]
-- uso: insert_cerca.py — AVISO del cierre (HF, piloto 22-10, Leandro): el insert flotante va APILADO pegado a lo que se lee/mira. python scripts/verificar/i…
+- uso: insert_cerca.py — control del cierre (HF, piloto 22-10, Leandro): el insert flotante va APILADO pegado a lo que se lee/mira. python scripts/verificar…
 - flags: proyecto · pieza · --aviso-px V · --base V
 - ⚠ (22-10) insert flotante al fondo del cuadro, lejos de la cabeza (H46 ad9: ~400 px de hueco) → y por espacio_libre.py (cuello+sub+35); autom…
 
 ### insert_oido.py
-`scripts/componer/insert_oido.py`
-- uso: insert_oido.py — pega el INSERT DEL OÍDO (imagen con zoom lento, recuadro SIN borde) sobr…
+`scripts/componer/insert_oido.py` · [ruta]
+- uso: insert_oido.py — pega el INSERT DEL OÍDO (imagen con zoom lento, recuadro SIN borde) sobre un video, desde `adN/edit/_insert_oido.json`. python scrip…
 - flags: proyecto · pieza · --video V · --out V · --json V · --seco · --fade V
 - ⚠ (25-10) pieza que necesita el insert del oído (u otro insert de imagen) y la imagen no está (`insert/` vacía desde el borrado del 24-10) → …
 
@@ -765,9 +766,9 @@
 - ⚠ (04-10) muestra de un cartel de hook compuesto (`marco_pip`) para comparar → copia de `edit/` (recortar `video_concat`/`spine` a 6,5 s es o…
 
 ### matte_matanyone.py
-`scripts/componer/matte_matanyone.py` · **.venv-matanyone/env** · ⚠ timeout 20 s
+`scripts/componer/matte_matanyone.py` · **.venv-matanyone/env**
 - uso: matte_matanyone.py — quitar el fondo de un video dejando la PERSONA y lo que tenga EN LA …
-- flags: --desde --detector --mascara --max --motor-objeto --out --rapido --rgba --sam-todos-los-tramos --sin-descontaminar --sin-gate --sin-placa --sin-rvm --sin-verde --sistema-viejo --solo-mascara --solo-persona
+- flags: video · --mascara V · --solo-persona · --desde V · --max V · --out V · --rgba · --sin-placa · --sin-verde · --sin-rvm · --sin-descontaminar · --sin-gate · --solo-mascara · --rapido · --sistema-viejo · --motor-objeto {sam,matanyone} · --detector {yolo,isnet} · --sam-todos-los-tramos
 - ⚠ Dos corridas de `matte_matanyone` a la vez → `_ArrayMemoryError` (3 MiB) (30-09) → De a UNA por vez — ⭐ desde 06-10 lo hace el MOTOR: `matt…
 
 ### matte_pip.py
@@ -1321,7 +1322,7 @@
 ### tramos_minipausa.py
 `scripts/verificar/tramos_minipausa.py` · [ruta]
 - uso: tramos_minipausa.py — TRAMOS POR MINIPAUSA: presets, b-roll, zooms, splits y pantallas verdes rigen DENTRO de un tramo. python scripts/verificar/tram…
-- flags: proy · pieza · --db V · --min-ms V · --tol V · --tramos · --json
+- flags: proy · pieza · --db V · --min-ms V · --tol V · --tramos · --json · --alarma
 - ⚠ (08-10, COORDINADOR) FOUNDER «single»: 3 piezas entregadas con 7-10 bordes de cutaway EN PLENA VOZ (R4-ANG A1/A3/A4) → brief: cada borde en…
 
 ### transcribir.py
@@ -1394,6 +1395,12 @@
 - uso: ¿El motor de VO sobre b-roll RECORTÓ VOZ? (sílabas finales o palabras sueltas bajas tomadas por silencio) python scripts/verificar/voz_recortada.py <…
 - flags: --min-ms --umbral
 - ⚠ VO sobre b-roll con TODOS los gates verdes y el entregable dice «foros de Si pasaste» / colas de palabra cortadas (R68-ad2/ad3/ad4, 04-10) …
+
+### zonas.py
+`scripts/comun/zonas.py` · [ruta]
+- uso: zonas.py — LAS ZONAS PERMITIDAS del cuadro, UNA sola geometría para herramientas y controles (F1 «controles bien de entrada», 03-11; regla Leandro 02…
+- flags: argv[1..5] posicionales · --cuellos
+- ⚠ (03-11, HERRAMIENTA F1) H69-R3 ad4 rearmado con zonas: capa_vs_persona(cartel) ROJO 1 cuadro (holgura 26 < 30) → ✅
 
 ### zoom_tramos.py
 `scripts/componer/zoom_tramos.py`
