@@ -97,6 +97,38 @@ def zona(t):
 # perder la precisión de cuadro exacto a un límite como 7.033333333… ANTES de llegar a `ts()`
 # (quedaba en 7.03, ya sin remedio) — sin el round, `ts()` recibe el float completo y sí puede
 # elegir el centisegundo que floorea al cuadro correcto.
+# F1-b (03-11, «la regla vive en la herramienta»): el `y` de cada zona viene de `Y_POR_MODO` (hook_pip_founder, a ojo). Antes de
+# aplicarlo se mide la cabeza+cuello del pip en su MATTE (scripts/comun/zonas.py, la MISMA medida que sub_vs_cabeza_pip) y, si el sub
+# (\an2: `y` = su borde de abajo) quedaría a < MARGEN_PIP, se corre al lado con más aire PEGADO a cabeza+cuello (zonas.zona_sub).
+# Nunca se achica el pip (gate no declarable). Sin compose.json / matte: como antes.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "comun"))
+import zonas as Z  # noqa: E402
+
+
+def _alto_sub():
+    fs = next((float(l.split(",")[2]) for l in L if l.startswith("Style: Sub,")), 70.0)
+    nl = max([l.count(r"\N") + 1 for l in L if l.startswith("Dialogue:")] or [1])
+    return int(round(min(nl, 2) * fs * 1.25))
+
+
+_mattes, _alto = Z.pips_con_matte(EDIT), _alto_sub()
+for z in zonas:
+    t0z, t1z, yz = float(z[0]), float(z[1]), int(z[2])
+    cajas = [c for q in _mattes if float(q["t0"]) < t1z and float(q["t1"]) > t0z
+             for t in (t0z + 0.05, (t0z + t1z) / 2, t1z - 0.05) if float(q["t0"]) <= t <= float(q["t1"])
+             for c in [Z.cabeza_cuello_matte(EDIT, q, t)] if c]
+    if not cajas:
+        continue
+    pelo, cuello = min(c[1] for c in cajas), max(c[3] for c in cajas)
+    if min(Z.holgura((0, yz - _alto, Z.W, yz), (0, c[1], Z.W, c[3])) for c in cajas) >= Z.MARGEN_PIP:
+        continue
+    lado, _top, bot = Z.zona_sub(pelo, cuello, _alto, "auto", gap=Z.MARGEN_PIP)
+    if bot is None:
+        print(f"   !! zona {t0z:.2f}-{t1z:.2f}: el sub no entra ni arriba ni abajo de cabeza+cuello ({pelo}-{cuello}) → sub_vs_cabeza_pip avisará")
+        continue
+    print(f"   zona {t0z:.2f}-{t1z:.2f}: y {yz} pisaba cabeza+cuello del pip ({pelo}-{cuello}) → y {bot} ({lado}, pegado a {Z.MARGEN_PIP} px)")
+    z[2] = bot
+
 lim = sorted({t for z in zonas for t in z[:2]})
 out, n = [], 0
 for i, l in enumerate(L):

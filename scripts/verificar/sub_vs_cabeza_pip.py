@@ -30,6 +30,9 @@ from pathlib import Path
 
 import numpy as np
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "comun"))
+import zonas as Z  # noqa: E402
+
 sys.stdout.reconfigure(encoding="utf-8")
 W, H = 1080, 1920
 # 31-10 (GATES-VELOCIDAD chat 3): 2 cuelgues de `capa_vs_persona` (27-10 H66-FR ad1 · 31-10 H69-R2 ad2; lo usan 11 scripts)
@@ -123,32 +126,15 @@ def dur(ruta):
                                  "csv=p=0", str(ruta)], capture_output=True, text=True).stdout.strip())
 
 
-def cabeza_cuello(alfa):
-    """(x0, y0, x1, y1) en coords del alfa, o None."""
-    m = alfa > 128
-    filas = np.where(m.any(1))[0]
-    if len(filas) < 10:
-        return None
-    top = filas[0]
-    anchos = m.sum(1)
-    # ancho de la cabeza: mediana de las filas 10 %-20 % de la altura de la persona
-    alto = filas[-1] - top
-    cab = anchos[top + int(alto * 0.05): top + int(alto * 0.15) + 1]
-    ac = float(np.median(cab[cab > 0])) if (cab > 0).any() else float(anchos[top:top + 20].max())
-    hombros = top + int(alto * 0.45)
-    for y in range(top + int(alto * 0.12), top + int(alto * 0.6)):
-        if anchos[y] > 1.7 * ac:
-            hombros = y
-            break
-    cols = np.where(m[top:hombros + 1].any(0))[0]
-    return (cols[0], top, cols[-1], hombros)
+# F1-b (03-11): cabeza+cuello vive en scripts/comun/zonas.py (UNA fuente para herramientas y controles); alias acá
+cabeza_cuello = Z.cabeza_cuello
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("pip")
     ap.add_argument("--paso", type=float, default=0.1)
-    ap.add_argument("--margen", type=int, default=30)
+    ap.add_argument("--margen", type=int, default=Z.MARGEN_PIP)
     a = ap.parse_args()
     PIP = Path(a.pip).resolve()
     EDIT = PIP.parent / "edit"

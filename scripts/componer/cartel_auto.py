@@ -49,7 +49,9 @@ DL = Path.home() / "Downloads"
 PY312 = Path(r"C:\Program Files\Python312\python.exe")
 VENV = EDIC / ".venv-voz" / "Scripts" / "python.exe"
 W, H = 1080, 1920
-SAFE = (0, H)              # 22-10 (T1): SIN zona segura; los bordes son 0 / 1920
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "comun"))
+import zonas as Z  # noqa: E402  F1-b (03-11): bordes y centro del hueco = los de zonas.py (los mide cartel_centro_hueco)
+SAFE = (Z.BORDE_SUP, Z.BORDE_INF)  # 22-10 (T1): SIN zona segura; los bordes son 0 / 1920
 PISO_ARRIBA = 0            # 22-10 (T1): sin piso; el techo es el borde del cuadro
 ANCHO_MAX = 864            # 80 % — el render final de texto_pantalla envuelve SIEMPRE a esto (IMPREVISTOS 04-10)
 PISO_LECTURA = 0.024       # tamano_texto.py --piso
@@ -355,7 +357,9 @@ def ubicar(w, h, cabezas, capas, margen):
             if b - a < h:
                 continue
             if techo_cab is not None and b <= techo_cab - margen + 1:
-                y, tipo = b - h, "arriba de la cabeza"          # pegado a la cabeza (con el margen)
+                # F1-b (03-11): ARRIBA = centro del hueco 0→pelo (zonas.y_centrado, la regla de cartel_centro_hueco); si el centro
+                # no deja el margen a la cabeza, pegado a ella como antes
+                y, tipo = max(a, min(Z.y_centrado(h, Z.BORDE_SUP, techo_cab), b - h)), "arriba de la cabeza (centro 0→pelo)"
             else:
                 y, tipo = int(a + (b - a - h) / 2), "banda libre"
             pref = (0 if tipo.startswith("arriba") else 1) + (0 if lo == SAFE[0] else 2)

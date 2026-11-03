@@ -20,17 +20,19 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / "scripts" / "verificar"))
+sys.path.insert(0, str(REPO / "scripts" / "comun"))
+import zonas as Z  # noqa: E402  03-11 (F1): la regla «insert PEGADO, nunca un hueco > 80 px» vive acá (insert_cerca = alarma)
 try:
     sys.stdout.reconfigure(encoding="utf-8")
 except Exception:  # noqa: BLE001
     pass
 
 W, H = 1080, 1920
-SAFE_TOP = 0             # 22-10 (T1): zona segura FUERA; el borde de arriba es y=0 (el PG tenía 230)
-BAJO_MAX = 1920          # 22-10 (T1): el borde de abajo es y=1920 (el PG tenía 1890)
-GAP_ABAJO = 35           # pegado al cuello / sub
-GAP_ARRIBA = 24          # pegado al pelo (MARGEN de insert_recuadro)
-GAP_CARTEL = 24
+SAFE_TOP = Z.BORDE_SUP              # 22-10 (T1): zona segura FUERA; el borde de arriba es y=0 (el PG tenía 230)
+BAJO_MAX = Z.BORDE_INF              # 22-10 (T1): el borde de abajo es y=1920 (el PG tenía 1890)
+GAP_ABAJO = Z.INSERT_GAP_ABAJO      # pegado al cuello / sub
+GAP_ARRIBA = Z.INSERT_GAP_ARRIBA    # pegado al pelo (MARGEN de insert_recuadro)
+GAP_CARTEL = Z.INSERT_GAP_CARTEL
 NOMBRE_CACHE = "_cabeza_cuello.json"
 
 
@@ -137,28 +139,19 @@ def decidir(base, desde, hasta, alto, modo="auto", edit=None):
         return None, info
     sb = sub_en_tramo(base, desde, hasta)
     cart = cartel_abajo(edit)
-    ancla = per["cuello"]
-    if sb and sb[1] > ancla:
-        ancla = sb[1]                         # sub debajo del cuello: el insert va debajo del sub
-    y_ab = ancla + GAP_ABAJO
-    ok_ab = y_ab + alto <= BAJO_MAX
-    aire_ab = BAJO_MAX - ancla
-    techo = max(SAFE_TOP, (cart + GAP_CARTEL) if cart else SAFE_TOP)
-    y_ar = per["top"] - GAP_ARRIBA - alto
-    ok_ar = y_ar >= techo
-    aire_ar = per["top"] - techo
-    info.update(pelo=per["top"], cuello=per["cuello"], sub=sb, cartel_fondo=cart, y_abajo=y_ab, ok_abajo=ok_ab,
-                aire_abajo=aire_ab, y_arriba=y_ar, ok_arriba=ok_ar, aire_arriba=aire_ar)
-    if modo == "abajo":
-        y = y_ab if ok_ab else None
-    elif modo == "arriba":
-        y = y_ar if ok_ar else None
-    else:
-        cand = [(aire_ar, y_ar, "arriba") for _ in [0] if ok_ar] + [(aire_ab, y_ab, "abajo") for _ in [0] if ok_ab]
-        if cand:
-            _, y, lado = max(cand)
-            info["lado"] = lado
-        else:
+    y, zi = Z.insert_pegado(per["top"], per["cuello"], alto, sb, cart, modo)
+    info.update(pelo=per["top"], cuello=per["cuello"], sub=sb, cartel_fondo=cart, **zi)
+    if y is not None:
+        # 03-11 (F1): la MISMA medida que la alarma insert_cerca (hueco contra lo más cercano de cabeza+cuello / sub / cartel)
+        obst = {"cabeza+cuello": (per["top"], per["cuello"])}
+        if sb:
+            obst["sub"] = tuple(sb)
+        if cart:
+            obst["cartel"] = (0, cart)
+        k, hueco = Z.insert_hueco(y, alto, obst)
+        info["hueco"], info["mas_cerca"] = hueco, k
+        if hueco > Z.INSERT_HUECO_MAX:
+            info["error"] = f"hueco {hueco} px a {k} > {Z.INSERT_HUECO_MAX}: no queda pegado"
             y = None
     info["y"] = y
     return y, info

@@ -27,7 +27,9 @@ DL = Path.home() / "Downloads"
 FPS = 30
 ESTILOS_SUB = {"Sub", "KCaja", "Caja"}
 # estilos de texto_pantalla.ESTILOS con CAJA (fondo) → cartel que va con el sub (18-10)
-CON_FONDO = {"blanca", "invertida", "tintada", "amarillo", "roja", "verde", "negra", "amarilla"}
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "comun"))
+import zonas as Z  # noqa: E402  F1-b (03-11): la lista vive en zonas.py (UNA lectura por tramo: zonas.sub_convive)
+CON_FONDO = set(Z.CON_FONDO)
 
 
 def primer_cuadro(desde, estilo=None):

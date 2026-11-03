@@ -26,9 +26,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cartel_hook_una_altura as CH   # noqa: E402
 import cartel_centro_hueco as CC      # noqa: E402
 import pelo_aroll as PA               # noqa: E402
+import zonas as Z                     # noqa: E402  (scripts/comun ya en sys.path vía cartel_centro_hueco) — 03-11 F1
 
 W, H = CC.W, CC.H
-RATIO, MIN_PX = 1.3, 80
+RATIO, MIN_PX = Z.LADO_RATIO, Z.LADO_MIN_PX
 
 
 def caja_cartel(con, sin, d0, d1, paso, margen=0.4):
@@ -50,68 +51,10 @@ def caja_cartel(con, sin, d0, d1, paso, margen=0.4):
     return tuple(int(np.median(arr[:, k])) for k in range(4))
 
 
-def subtramos(comp, d0, d1, splits=(), min_s=0.25):
-    """Como `_sub_pips`, pero los planos de `split.json` (modo split) que tocan el cartel son sub-tramos 'split' con su plano."""
-    sp = sorted(((max(d0, float(p["t0"])), min(d1, float(p["t1"])), p) for p in splits
-                 if p.get("modo", "split") == "split" and float(p["t0"]) < d1 - 1e-3 and float(p["t1"]) > d0 + 1e-3),
-                key=lambda z: z[0])
-    out, cur = [], d0
-    for a0, a1, p in sp:
-        if a0 > cur + 1e-3:
-            out += [s for s in _sub_pips(comp, cur, a0, min_s) if s[1] - s[0] >= min_s]
-        if a1 - a0 >= min_s:
-            ordn = p.get("orden")
-            if ordn in ("clip_arriba", "clip_abajo"):
-                out.append((a0, a1, "split", ordn))
-            else:
-                out.append((a0, a1, "noap", f"split con orden «{ordn}» no reconocido (no se sabe qué mitad es el a-roll)"))
-        cur = max(cur, a1)
-    if cur < d1 - 1e-3:
-        out += _sub_pips(comp, cur, d1, min_s)
-    return out or [(d0, d1, "full", None)]
-
-
-def _sub_pips(comp, d0, d1, min_s=0.25):
-    """26-10: parte [d0,d1] en sub-tramos por geometría -> [(s0, s1, estado, pip|motivo)]. 'full' = a-roll entero (sin pip) ·
-    'pip' = ese PIP · 'noap' = PIP sin crop/alto/y (no se puede escalar). Pips contiguos de igual geometría se funden.
-    Sub-tramos < min_s se descartan (no hay cara medible en 0,25 s). Manda el PEOR de los sub-tramos (lo decide main)."""
-    def geo(q):
-        return (tuple(q.get("crop") or ()), q.get("alto"), q.get("ancho"), q.get("x"), q.get("y"))
-    ps = sorted((q for q in (comp.get("pips") or []) if float(q["t0"]) < d1 - 1e-3 and float(q["t1"]) > d0 + 1e-3),
-                key=lambda q: float(q["t0"]))
-    segs = []
-    cur = d0
-    for q in ps:
-        a0, a1 = max(d0, float(q["t0"])), min(d1, float(q["t1"]))
-        if a0 > cur + 1e-3:
-            segs.append([cur, a0, None])
-        if segs and segs[-1][2] is not None and geo(segs[-1][2]) == geo(q) and abs(segs[-1][1] - a0) < 0.06:
-            segs[-1][1] = a1
-        else:
-            segs.append([max(cur, a0), a1, q])
-        cur = max(cur, a1)
-    if cur < d1 - 1e-3:
-        segs.append([cur, d1, None])
-    if not segs:
-        segs = [[d0, d1, None]]
-    out = []
-    for s0, s1, q in segs:
-        if s1 - s0 < min_s:
-            continue
-        if q is None:
-            out.append((s0, s1, "full", None))
-        elif not q.get("crop") or len(q["crop"]) != 4 or q.get("y") is None or not (q.get("alto") or q.get("ancho")):
-            out.append((s0, s1, "noap", "PIP sin crop/alto/y en compose.json (no se puede escalar la cabeza)"))
-        else:
-            out.append((s0, s1, "pip", q))
-    return out or [(d0, d1, "full", None)]
-
-
-def a_salida_pip(q, y):
-    """y (px de 1920 del a-roll entero) -> y en el cuadro de salida, según crop/alto|ancho/y del pip."""
-    cx0, cy0, cx1, cy1 = [float(v) for v in q["crop"]]
-    esc = (float(q["alto"]) * H / (cy1 - cy0)) if q.get("alto") else (float(q["ancho"]) / (cx1 - cx0))
-    return int(round(float(q["y"]) + (y - cy0) * esc))
+# 03-11 (F1): la geometría de compose.json/split.json vive en scripts/comun/zonas.py (la usa también texto_pantalla al armar)
+subtramos = Z.subtramos
+_sub_pips = Z.sub_pips
+a_salida_pip = Z.a_salida_pip
 
 
 def medir_split(edit, s0, s1, costura, persona_abajo, paso=0.25):
@@ -154,14 +97,14 @@ def evaluar(edit, d0, d1, caja, ratio=RATIO, min_px=MIN_PX, mc=None, pip=None, m
         pelo, m = a_salida_pip(pip, pelo), a_salida_pip(pip, m)
     elif mc is not None:
         m = max(m, mc)
-    arr_, aba_ = max(0, pelo), max(0, CC.LIMITE_INF - m)
+    arr_, aba_ = Z.aires(pelo, m)
     cy = (caja[1] + caja[3]) / 2
     s = CC.centro_sidecar(edit, d0, d1)       # 22-10 noche: centro de MAYÚSCULA si el sidecar coincide con lo quemado
     if s and abs(s["tt"] - caja[1]) <= CC.TOL_SIDECAR and abs(s["tb"] - caja[3]) <= CC.TOL_SIDECAR:
         cy = s["c"]
     lado = "abajo" if cy > (pelo + m) / 2 else "arriba"
     chico, grande = (arr_, aba_) if lado == "arriba" else (aba_, arr_)
-    rojo = grande >= ratio * max(chico, 1) and grande - chico >= min_px
+    rojo = Z.lado_es_rojo(lado, pelo, m, ratio, min_px)
     return {"pelo": pelo, "menton": m, "aire_arriba": arr_, "aire_abajo": aba_, "lado": lado,
             "mejor": "abajo" if aba_ > arr_ else "arriba", "rojo": rojo, "caja": caja}
 
@@ -207,6 +150,9 @@ def main():
     if not (con.exists() and sin.exists()):
         print(f"{nom}: ROJO - NO VERIFICADO: faltan edit/final_txt.mp4 o edit/final.mp4")
         return 1
+    if not PA.MODELO.exists():       # 03-11 (F1, pregunta 3 de F0): sin modelo NO se midió nada -> SIN DATOS (rc 2), nunca OK
+        print(f"{nom}: SIN DATOS - falta el modelo YuNet ({PA.MODELO}): copiar modelos/ (es del ENTORNO, no de la pieza)")
+        return 2
     mc = CC.menton_comun(edit)
     if mc is not None:
         print(f"   mentón COMÚN de las tandas del cartel (el más bajo): {mc} px")
@@ -234,6 +180,11 @@ def main():
             if r is not None:
                 print(f"   (SPLIT {pq}: a-roll en la mitad {'abajo' if pq == 'clip_arriba' else 'arriba'}, costura {cos}; "
                       f"cabeza medida en salida, pelo {r['pelo']} · mentón {r['menton']})")
+        elif est == "pip" and pq.get("mask"):
+            # 03-11 (F1): PIP/croma con matte -> la cabeza del matte (zonas.cabeza_matte), la MISMA que texto_pantalla y
+            # cartel_centro_hueco; YuNet sobre el a-roll compuesto tomaba el 3D del fondo por cabeza (H67-R3 ad3, H69-R3 ad4)
+            md = Z.cabeza_matte(edit, pq, d0, d1)
+            r = evaluar(edit, d0, d1, caja, a.ratio, a.min_px, mc, medido=md[:2]) if md else None
         else:
             r = evaluar(edit, d0, d1, caja, a.ratio, a.min_px, mc, pq if est == "pip" else None)
         if r is not None and est == "pip":

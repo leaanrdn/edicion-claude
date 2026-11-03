@@ -1423,7 +1423,8 @@ def _inicio_oculto(desde, fps=30):
     if k0 <= 0:
         return 0.0
     return math.ceil((k0 - 1) / fps * 100 + 1e-6) / 100
-CARTEL_CON_FONDO = {"blanca", "invertida", "tintada", "amarillo", "roja", "verde", "negra", "amarilla"}   # = sub_vs_texto.CON_FONDO
+from comun import zonas as _zon  # noqa: E402  F1-b (03-11): UNA lectura por tramo = zonas.sub_oculto (la lista vive en zonas.py)
+CARTEL_CON_FONDO = set(_zon.CON_FONDO)   # = sub_vs_texto.CON_FONDO
 
 
 def ocultar_sub_carteles(job, cfg, folder):
@@ -1443,7 +1444,7 @@ def ocultar_sub_carteles(job, cfg, folder):
         # cartel + sub A LA VEZ también sin fondo (el cartel diferenciado del sub por letra/tamaño); en split NO (regla dura)
         if c.get("con_sub") and not split:
             continue
-        if d and h and (split or estilo not in CARTEL_CON_FONDO) and estilo != "renglon":
+        if d and h and _zon.sub_oculto(estilo, eventual=bool(c.get("eventual")), split=split):
             # 24-10 (Leandro «(2) a = MARGEN», H63-V2 ad1): ventana [desde − 0,07, hasta + 0,05], no la exacta. Con la exacta un sub que
             # arranca JUSTO en `hasta` contaba como sub del tramo y `texto_pantalla` subía el eventual a la cara (texto_vs_cara_final ROJO).
             # 28-10: el INICIO va al cuadro (`_inicio_oculto`, decisiones antes_modo «cuadro»); la ventana vieja de esta misma fórmula

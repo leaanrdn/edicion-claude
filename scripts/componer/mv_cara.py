@@ -40,7 +40,8 @@ EDIC = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(EDIC / "scripts" / "verificar"))
 sys.path.insert(0, str(EDIC / "scripts" / "componer"))
 sys.path.insert(0, str(EDIC / "scripts" / "comun"))
-W, H = 1080, 1920
+import zonas as Z  # noqa: E402  F1-b (03-11): el lado del sub = zonas.zona_sub (la regla «pegado a cabeza+cuello, lado con más aire»)
+W, H = Z.W, Z.H
 MV_COSTURA_DEF = 790          # = split_aroll.py (default de la línea centrada sobre la costura)
 PIP_FULL = 0.95               # pip con alto >= esto = persona a su tamaño delante de un fondo (formato «full»)
 
@@ -331,7 +332,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("proy"); ap.add_argument("pieza")
     ap.add_argument("--edit"); ap.add_argument("--paso", type=float, default=0.5)
-    ap.add_argument("--gap", type=int, default=32)
+    ap.add_argument("--gap", type=int, default=Z.GAP_SUB)
     ap.add_argument("--lado", default="auto", choices=["auto", "abajo", "arriba"])
     ap.add_argument("--ass"); ap.add_argument("--sin-escribir", action="store_true")
     ap.add_argument("--sin-afinar", action="store_true", help="no corrige el mv con la caja medida sobre el fondo real")
@@ -369,12 +370,7 @@ def main():
             continue
         cue = max(d["med"]["cuello"] for d in lst); top = min(d["med"]["top"] for d in lst)
         aire_ab, aire_ar = H - cue - a.gap, top - a.gap
-        cabe_ab, cabe_ar = aire_ab >= hmax, aire_ar >= hmax
-        lado = a.lado
-        if lado == "auto":
-            lado = "abajo" if (aire_ab >= aire_ar and cabe_ab) or (cabe_ab and not cabe_ar) else ("arriba" if cabe_ar else None)
-        elif (lado == "abajo" and not cabe_ab) or (lado == "arriba" and not cabe_ar):
-            lado = None
+        lado = Z.zona_sub(top, cue, hmax, a.lado, a.gap)[0]     # F1-b: misma regla que antes, ahora en zonas.py (test_zonas)
         refs[nombre] = {"cuello_mas_bajo": cue, "pelo_mas_alto": top, "aire_abajo": aire_ab + a.gap, "aire_arriba": top,
                         "lado": lado, "gap": a.gap, "tramos": [[d["t0"], d["t1"]] for d in lst]}
         if lado is None:
