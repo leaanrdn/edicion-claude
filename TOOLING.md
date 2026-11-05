@@ -1245,6 +1245,12 @@
   de cargar Whisper: turno de uno en la máquina (espera), GPU hasta 10 min (`WHISPER_ESPERA_GPU`) o CPU con el turno,
   carga directa en el dispositivo (6,9 GB comprometidos en vez de 11,7). Espera del turno con aviso cada 30 s («lo tiene pid · desde hace · comando») y tope `WHISPER_ESPERA_TURNO` (900 s) → ROJO con el dueño (08-10). `whisper_a_cpu()` tras un fallo de GPU ·
   `soltar_whisper()` (o atexit) · `dispositivo_whisper()`.
+- **`scripts/comun/rembg_cache.py`** (04-11) — `mascara(img, ses, modelo, **op)` = `rembg.remove(…, only_mask=True)` con
+  caché por cuadro IDÉNTICO byte a byte (clave: bytes + forma, modelo + sha1 del `.onnx`, proveedores ORT —CPU≠CUDA—, versiones,
+  parámetros). `%TEMP%/edicionclaude_vision_cache/`, PNG sin pérdida, vence a 3 días; entrada rota → recalcula. La usan
+  `texto_vs_cara_final` y `capa_vs_persona` (línea «caché de visión · rembg: N calculados, M de caché»): todos los controles
+  corren enteros siempre. `VISION_SIN_CACHE=1` la apaga · `VISION_CACHE_DIR` cambia la carpeta. Test:
+  `scripts/verificar/test_cache_vision.py [--rapido]`. Copia previa: `_backup-motor/2026-11-04-cache-vision/`.
 - **`scripts/componer/split_founder.py <edit/>`** (2026-09-24, FOUNDER Alejo) — cuerpo en SPLIT: founder arriba
   subido `delta` px, pista de b-roll abajo con costura difuminada (receta de `split-cuerpo-merge-encuadre-subs`),
   planos re-temporizados a la voz desde `<edit>/split.json`; fuera de la ventana `split`, pantalla completa.
