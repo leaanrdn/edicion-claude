@@ -6,8 +6,11 @@ distinto, otro modelo, otro .onnx (mismo nombre, otro contenido), otros proveedo
 .onnx sin cambiar su contenido NO cambia la clave; una entrada corrupta / truncada / de otra forma / con píxeles cambiados se
 recalcula y se pisa; VISION_SIN_CACHE=1 no lee ni escribe; hilos en paralelo = mismas máscaras, sin temporales sueltos; vencidas
 (> CACHE_DIAS) se borran; una entrada no-PIL va directo; la línea de resumen no la toma ningún filtro (IMPORTA de editar.py,
-PROBLEMA/CONTEXTO/VERDE de cierre_pieza). Al final, rembg REAL (isnet) sobre una imagen sintética: igual que `remove` en frío y
-en caliente (se saltea con --rapido o si falta rembg/el modelo).
+PROBLEMA/CONTEXTO/VERDE de cierre_pieza). 05-11: la sesión en un HILO APARTE (`sesion_en_fondo`): vuelve al toque, UNA sesión
+para todos los hilos, misma clave que la sesión directa, un acierto no importa rembg, su excepción (también SystemExit) sale
+igual en quien la pide y sin colgar, respeta el lock, y la severidad de ORT se fija en el mismo punto que antes.
+Al final, rembg REAL (isnet) sobre una imagen sintética: igual que `remove` en frío y en caliente, y la sesión del hilo aparte
+= la directa (proveedores, hilos, huella) (se saltea con --rapido o si falta rembg/el modelo).
 Aislado: rembg FALSO y caché en una carpeta temporal (VISION_CACHE_DIR); no toca la caché real ni ninguna pieza.
 Uso: PYTHONIOENCODING=utf-8 "C:/Program Files/Python312/python.exe" scripts/verificar/test_cache_vision.py [--rapido]"""
 import ast
@@ -266,6 +269,140 @@ reset()
 RC.mascara(IMG, _Ses(TMP / "no_existe.onnx"), "isnet-general-use")
 chk("sesión sin .onnx legible → directo (sin caché)", len(LLAMADAS) == 1 and RC.contadores()["directo"] == 1)
 
+# 11) 05-11: la sesión de rembg en un HILO APARTE (`sesion_en_fondo`), con un new_session FALSO
+CREADAS = []
+
+
+def _new_session_falso(nombre, *a, **k):
+    time.sleep(0.3)                                  # «cara» de crear: el que llama no la espera
+    s = _Ses(ONNX, nombre=nombre)
+    with _LK:
+        CREADAS.append((s, threading.current_thread().name))
+    return s
+
+
+falso.new_session = _new_session_falso
+t0 = time.time()
+fut = RC.sesion_en_fondo("isnet-general-use")
+t_vuelta = time.time() - t0
+chk("sesion_en_fondo vuelve al toque (no espera la sesión)", t_vuelta < 0.15 and not CREADAS, f"{t_vuelta:.3f} s")
+pedidas = []
+hs = [threading.Thread(target=lambda: pedidas.append(fut.result())) for _ in range(4)]
+for h in hs:
+    h.start()
+for h in hs:
+    h.join(5)
+s_f = CREADAS[0][0] if CREADAS else None
+chk("4 hilos la piden: UNA sesión, creada una vez en el hilo aparte (no daemon), y ses() = ses.result()",
+    len(CREADAS) == 1 and len(pedidas) == 4 and all(p is s_f for p in pedidas) and fut() is s_f
+    and CREADAS[0][1].startswith("rembg-sesion") and not fut._hilo.daemon, f"{len(CREADAS)} {CREADAS[0][1] if CREADAS else ''}")
+reset()
+m_d = RC.mascara(IMG, ses, "isnet-general-use")                     # con la sesión directa (calcula o acierta)
+reset()
+m_f = RC.mascara(IMG, fut, "isnet-general-use")                     # con el futuro: la MISMA clave → acierto
+chk("misma clave con el futuro que con la sesión directa (acierto, misma salida)",
+    RC._clave(IMG, fut.result(), "isnet-general-use", {}) == RC._clave(IMG, ses, "isnet-general-use", {})
+    and igual(m_f, m_d) and len(LLAMADAS) == 0 and RC.contadores()["cache"] == 1, str(RC.contadores()))
+from concurrent.futures import Future  # noqa: E402
+f_cf = Future()
+f_cf.set_result(ses)
+reset()
+ok_otros = igual(RC.mascara(IMG, f_cf, "isnet-general-use"), m_d) and igual(RC.mascara(IMG, lambda: ses, "isnet-general-use"), m_d)
+chk("también un concurrent.futures.Future o un callable sin argumentos (aciertos)", ok_otros and RC.contadores()["cache"] == 2
+    and len(LLAMADAS) == 0, str(RC.contadores()))
+# un acierto NO importa rembg (con la caché tibia no se paga el import); un fallo sí lo necesita
+sys.modules["rembg"] = types.ModuleType("rembg")                    # rembg sin `remove`: importarlo falla
+try:
+    reset()
+    ok_hit = igual(RC.mascara(IMG, fut, "isnet-general-use"), m_d) and RC.contadores()["cache"] == 1
+    try:
+        RC.mascara(Image.fromarray(rng.integers(0, 256, (96, 54, 3), dtype=np.uint8)), fut, "isnet-general-use")
+        pide = False
+    except ImportError:
+        pide = True
+finally:
+    sys.modules["rembg"] = falso
+chk("acierto sin tocar rembg; un fallo sí importa `remove`", ok_hit and pide, f"{ok_hit} {pide}")
+
+
+def _new_session_roto(nombre, *a, **k):
+    time.sleep(0.1)
+    raise ValueError(f"No session class found for model '{nombre}'")
+
+
+falso.new_session = _new_session_roto
+fut_r = RC.sesion_en_fondo("isnet-general-use")
+errs = []
+
+
+def _pedir():
+    try:
+        fut_r.result()
+    except BaseException as e:  # noqa: BLE001
+        errs.append(e)
+
+
+h = threading.Thread(target=_pedir)
+h.start()
+h.join(5)
+chk("new_session falla → .result() levanta LA MISMA excepción (tipo y texto) en quien la pide, sin colgar",
+    not h.is_alive() and len(errs) == 1 and type(errs[0]) is ValueError
+    and str(errs[0]) == "No session class found for model 'isnet-general-use'", repr(errs))
+reset()
+try:
+    RC.mascara(IMG, fut_r, "isnet-general-use")
+    err_m = None
+except ValueError as e:
+    err_m = e
+chk("mascara con esa sesión rota levanta la misma excepción (nunca cae a «directo» ni calcula)",
+    errs and err_m is errs[0] and not LLAMADAS and not any(RC.contadores().values()), f"{err_m!r} {RC.contadores()}")
+
+
+def _new_session_exit(nombre, *a, **k):
+    raise SystemExit(1)                              # lo que hace rembg.bg al importarse sin onnxruntime
+
+
+falso.new_session = _new_session_exit
+try:
+    RC.sesion_en_fondo("isnet-general-use").result()
+    cod = "no salió"
+except SystemExit as e:
+    cod = e.code
+chk("SystemExit en el hilo (rembg sin onnxruntime) → sale en quien la pide, mismo código", cod == 1, str(cod))
+falso.new_session = _new_session_falso
+CREADAS.clear()
+lk = threading.Lock()
+lk.acquire()
+fut_l = RC.sesion_en_fondo("isnet-general-use", lk)
+time.sleep(0.6)                                     # sin el lock ya la habría creado (0,3 s)
+sin_crear = not CREADAS
+lk.release()
+s_l = fut_l.result()
+chk("con lock (tvc: el de los RapidOCR): new_session espera el lock y después sale la sesión",
+    sin_crear and len(CREADAS) == 1 and s_l is CREADAS[0][0], f"{sin_crear} {len(CREADAS)}")
+# severidad de los avisos de ORT: con onnxruntime ya cargado se fija al ARRANCAR (donde antes se importaba rembg); sin él, nada
+ort_antes = sys.modules.get("onnxruntime")
+sev = []
+ort_f = types.ModuleType("onnxruntime")
+ort_f.set_default_logger_severity = lambda n: sev.append((n, len(CREADAS)))
+sys.modules["onnxruntime"] = ort_f
+try:
+    CREADAS.clear()
+    f_s = RC.sesion_en_fondo("isnet-general-use")
+    sev_al_volver = list(sev)
+    f_s.result()
+    del sys.modules["onnxruntime"]
+    RC.sesion_en_fondo("isnet-general-use").result()
+    sin_import = "onnxruntime" not in sys.modules
+finally:
+    if ort_antes is not None:
+        sys.modules["onnxruntime"] = ort_antes
+    else:
+        sys.modules.pop("onnxruntime", None)
+chk("severidad 3 de ORT en el MISMO punto (al arrancar, antes de crear); sin onnxruntime cargado no lo importa",
+    sev_al_volver == [(3, 0)] and sev == [(3, 0)] and sin_import, f"{sev_al_volver} {sev} {sin_import}")
+del falso.new_session
+
 
 # 9) la línea de resumen no la toma ningún filtro de editar.py / cierre_pieza
 def regex_de(archivo, nombre):
@@ -329,6 +466,19 @@ def prueba_real():
     c_ = RC.contadores()
     chk("REAL: frío == remove() (tipo, modo, tamaño, bytes)", igual(fria, ref), f"{type(fria)} {fria.mode} {fria.size}")
     chk("REAL: caliente == remove() y sale de la caché", igual(caliente, ref) and c_["calc"] == 1 and c_["cache"] == 1, str(c_))
+    # 05-11: la sesión armada en el hilo aparte = la directa (proveedores, hilos, huella) y su máscara sale de la MISMA entrada
+    fut_r = RC.sesion_en_fondo("isnet-general-use")
+    ses_f = fut_r.result()
+    so_d, so_f = ses_r.inner_session.get_session_options(), ses_f.inner_session.get_session_options()
+    chk("REAL: sesión del hilo aparte = la directa (proveedores, hilos, huella)",
+        ses_f.inner_session.get_providers() == ses_r.inner_session.get_providers()
+        and (so_f.intra_op_num_threads, so_f.inter_op_num_threads) == (so_d.intra_op_num_threads, so_d.inter_op_num_threads)
+        and RC._huella_sesion(ses_f) == RC._huella_sesion(ses_r), f"{ses_f.inner_session.get_providers()}")
+    reset()
+    via_f = RC.mascara(Image.fromarray(sint.copy()), fut_r, "isnet-general-use")
+    c_ = RC.contadores()
+    chk("REAL: mascara con la sesión del hilo aparte == remove() y sale de la caché (misma clave)",
+        igual(via_f, ref) and c_["cache"] == 1 and c_["calc"] == 0, str(c_))
     return f"REAL con proveedores {ses_r.inner_session.get_providers()}"
 
 

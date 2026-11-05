@@ -234,13 +234,19 @@ def main():
         if fondos:
             print(f"   (01-11: personas del B-ROLL/fondo = sólo la CARA; {len(fondos)} tramo(s) de fondo"
                   f"{', ' + str(len(pips)) + ' caja(s) de pip = el que habla' if pips else ''})")
-    from rembg import new_session
     from rembg_cache import mascara as _mascara, resumen as _resumen_vision  # 04-11: caché por cuadro idéntico (VISION_SIN_CACHE=1 la apaga)
+    from rembg_cache import sesion_en_fondo
     from PIL import Image
-    ses = new_session("isnet-general-use")
-    n = max(1, int((a.hasta - a.desde) / a.paso))
-    A = leer_video(a.con, W, H, a.desde, a.paso, n).astype(np.int16)
-    B = leer_video(a.sin, W, H, a.desde, a.paso, n)
+    # 05-11 (HERRAMIENTA sesion-rembg-0511): `from rembg import new_session` + `new_session` (~1,4 s medidos) en un HILO APARTE
+    # mientras se leen los dos videos; se recoge apenas terminan (`finally`: si la creación falló sale SU excepción, antes de
+    # cualquier otra salida, como antes). Misma llamada, misma sesión: la clave de la caché sale de la sesión REAL.
+    ses = sesion_en_fondo("isnet-general-use")
+    try:
+        n = max(1, int((a.hasta - a.desde) / a.paso))
+        A = leer_video(a.con, W, H, a.desde, a.paso, n).astype(np.int16)
+        B = leer_video(a.sin, W, H, a.desde, a.paso, n)
+    finally:
+        ses = ses.result()
     k = min(len(A), len(B))
     cortes = [leer_corte(s) for s in a.cortar_caja]
     if cortes:

@@ -691,10 +691,16 @@ def main():
     if not MODELO.exists():
         sys.exit(f"falta el modelo YuNet {MODELO} (ver TOOLING.md: `modelos/`)")
     yunet = cv2.FaceDetectorYN.create(str(MODELO), "", (W, H), 0.7, 0.3, 5000)
-    from rembg import new_session
+    import threading
+    _lk_ocr = threading.Lock()
     from rembg_cache import mascara as _mascara, resumen as _resumen_vision  # 04-11: caché por cuadro idéntico (VISION_SIN_CACHE=1 la apaga)
+    from rembg_cache import sesion_en_fondo
     from PIL import Image
-    ses = new_session("isnet-general-use")
+    # 05-11 (HERRAMIENTA sesion-rembg-0511): `from rembg import new_session` + `new_session` (~1,4 s medidos) salen del camino
+    # crítico: se arman en un HILO APARTE mientras corre la FASE 1 (OCR, ~4 s) y se recogen al terminarla (`ses.result()`,
+    # abajo). Misma llamada, misma sesión: la clave de la caché sale de la sesión REAL. `new_session` toma `_lk_ocr`, como la
+    # creación de los RapidOCR de los hilos (CUDA nunca arranca en paralelo, igual que antes).
+    ses = sesion_en_fondo("isnet-general-use", _lk_ocr)
 
     gen_v = cuadros(video, a.desde, a.paso, n)
     gen_b = cuadros(base, a.desde, a.paso, n) if base else None
@@ -783,13 +789,11 @@ def main():
             lineas = [l for l in lineas if not en_base(fr, fb, l)]
         return (t, lineas, lb)
 
-    import threading
     from collections import deque
     from concurrent.futures import ThreadPoolExecutor
     # tope duro 3: con 6 hilos no se gana tiempo y la VRAM sube +2,3 GB (margen contra OOM de Whisper ≈ 0,4 GB)
     n_hilos = min(3, max(1, int(os.environ.get("TVC_HILOS", "3"))))
     _loc = threading.local()
-    _lk_ocr = threading.Lock()
     _ocr_dado = [False]
 
     def _ocr_hilo():
@@ -809,20 +813,25 @@ def main():
         return _fase1(t, fr, fb, _ocr_hilo())
 
     prep = []
-    if n_hilos == 1:
-        for t, fr in gen_v:
-            fb = next(gen_b, (None, None))[1] if gen_b else None
-            prep.append(_fase1(t, fr, fb, ocr))
-    else:
-        pend = deque()
-        with ThreadPoolExecutor(n_hilos) as ex:
+    try:
+        if n_hilos == 1:
             for t, fr in gen_v:
                 fb = next(gen_b, (None, None))[1] if gen_b else None
-                pend.append(ex.submit(_tarea, t, fr, fb))
-                while len(pend) > 2 * n_hilos:
+                prep.append(_fase1(t, fr, fb, ocr))
+        else:
+            pend = deque()
+            with ThreadPoolExecutor(n_hilos) as ex:
+                for t, fr in gen_v:
+                    fb = next(gen_b, (None, None))[1] if gen_b else None
+                    pend.append(ex.submit(_tarea, t, fr, fb))
+                    while len(pend) > 2 * n_hilos:
+                        prep.append(pend.popleft().result())
+                while pend:
                     prep.append(pend.popleft().result())
-            while pend:
-                prep.append(pend.popleft().result())
+    finally:
+        # 05-11: la sesión de rembg se recoge ACÁ, antes de cualquier salida de la fase 2. Si su creación falló, sale SU excepción
+        # (la misma que antes, cuando se creaba arriba); si falló la fase 1, se espera igual y, si rembg también falló, manda la de rembg.
+        ses = ses.result()
     prep = [(t, [l for l in ls if not any(mismo_texto_base(l, m) for k in range(max(0, i - 2), min(len(prep), i + 3))
                                           for m in prep[k][2])]) for i, (t, ls, _) in enumerate(prep)]
     prep = basura_ocr(prep, palabras_guion)

@@ -28,6 +28,12 @@ NUNCA rompe ni cambia un control.
 
 APAGAR: `VISION_SIN_CACHE=1` (no lee ni escribe nada; rembg directo). `VISION_CACHE_DIR=<carpeta>` cambia la carpeta (tests).
 Copia previa y cómo volver: `_backup-motor/2026-11-04-cache-vision/LEEME.md`.
+
+SESIÓN EN UN HILO APARTE (05-11, HERRAMIENTA «sesion-rembg-0511»): `ses = sesion_en_fondo("isnet-general-use")` arranca
+`from rembg import new_session` + `new_session(...)` (~1,4-1,5 s medidos, en el camino crítico de los dos controles) en otro
+hilo y vuelve al toque; `ses.result()` devuelve ESA sesión (o levanta SU excepción). `mascara` acepta también ese objeto (o
+cualquier futuro / callable sin argumentos que devuelva la sesión): lo resuelve ANTES de la clave, así que la clave sale de la
+sesión REAL (proveedores e hilos reales, nada predicho). Copia previa: `_backup-motor/2026-11-05-sesion-rembg/LEEME.md`.
 """
 import hashlib
 import os
@@ -220,26 +226,94 @@ def _guardar(d, clave, m):
     _limpiar(d)
 
 
+class SesionEnFondo:
+    """`rembg.new_session(modelo)` armada en un HILO APARTE (05-11); se crea con `sesion_en_fondo`.
+
+    Es la MISMA llamada que antes (mismas opciones: rembg arma `SessionOptions`, lee OMP_NUM_THREADS y elige los proveedores),
+    sólo que en otro hilo. `.result()` (o llamarlo: `ses()`) espera y devuelve ESA sesión, siempre la misma; si la creación
+    falló, levanta LA MISMA excepción en quien la pide (también SystemExit: `rembg.bg` hace `sys.exit(1)` sin onnxruntime).
+    Nunca cae a otra sesión ni a CPU por su cuenta. El hilo NO es daemon: un proceso que termina sin pedirla igual la espera
+    (como antes, que la creaba entera antes de seguir)."""
+
+    def __init__(self, modelo, lock=None):
+        import sys
+        from concurrent.futures import Future
+        # `rembg.bg` al importarse hace `ort.set_default_logger_severity(3)` (global de ORT). Antes ese import pasaba ACÁ, en el
+        # hilo principal: si onnxruntime ya está cargado (tvc: lo trajo RapidOCR) se hace ahora, en el MISMO punto, así las
+        # sesiones de ORT que se crean mientras el hilo importa (los RapidOCR de los otros hilos) callan sus avisos igual que antes.
+        ort = sys.modules.get("onnxruntime")
+        if ort is not None and hasattr(ort, "set_default_logger_severity"):
+            ort.set_default_logger_severity(3)
+        self.modelo = modelo
+        self._lock = lock
+        self._fut = Future()
+        self._hilo = threading.Thread(target=self._armar, name=f"rembg-sesion-{modelo}")
+        self._hilo.start()
+
+    def _armar(self):
+        try:
+            from rembg import new_session        # lo caro del import (pymatting/numba, scipy, skimage) va SIN el lock
+            if self._lock is None:
+                s = new_session(self.modelo)
+            else:
+                with self._lock:                 # tvc: el lock de la creación de los RapidOCR (CUDA nunca en paralelo)
+                    s = new_session(self.modelo)
+        except BaseException as e:  # noqa: BLE001  (se guarda y se levanta en quien la pida)
+            self._fut.set_exception(e)
+        else:
+            self._fut.set_result(s)
+
+    def result(self):
+        return self._fut.result()
+
+    __call__ = result
+
+
+def sesion_en_fondo(modelo, lock=None):
+    """`SesionEnFondo(modelo, lock)`: arranca YA la creación de la sesión de rembg en otro hilo; `.result()` la devuelve.
+    `lock` (opcional): `new_session` corre con ese lock tomado (no el import)."""
+    return SesionEnFondo(modelo, lock)
+
+
+def _sesion_real(ses):
+    """la sesión de rembg detrás de `ses`: la sesión misma, un futuro (`.result()`: `SesionEnFondo`, `concurrent.futures`) o
+    un callable sin argumentos (debe devolver SIEMPRE la misma sesión). Se resuelve antes de la clave: clave exacta."""
+    if hasattr(ses, "inner_session"):
+        return ses
+    r = getattr(ses, "result", None)
+    if callable(r):
+        return r()
+    if callable(ses):
+        return ses()
+    return ses
+
+
+def _calcular(img, ses, op):
+    from rembg import remove                     # 05-11: sólo si hay que calcular (un acierto no toca rembg)
+    return remove(img, session=ses, only_mask=True, **op)
+
+
 def mascara(img, ses, modelo=None, **op):
     """Lo MISMO que `rembg.remove(img, session=ses, only_mask=True, **op)` (mismo tipo, modo, tamaño y bytes), pasando por
-    la caché. `img` = PIL.Image (RGB/RGBA/L); cualquier otra entrada va directo a rembg, sin caché."""
-    from rembg import remove
+    la caché. `img` = PIL.Image (RGB/RGBA/L); cualquier otra entrada va directo a rembg, sin caché. `ses` = la sesión o algo
+    que la devuelve (`sesion_en_fondo`, un futuro, un callable): se espera ACÁ, antes de la clave."""
+    ses = _sesion_real(ses)
     if apagada():
         _contar("calc")
-        return remove(img, session=ses, only_mask=True, **op)
+        return _calcular(img, ses, op)
     try:
         clave = _clave(img, ses, modelo, op)
     except Exception:  # noqa: BLE001
         clave = None
     if clave is None:
         _contar("directo")
-        return remove(img, session=ses, only_mask=True, **op)
+        return _calcular(img, ses, op)
     d = carpeta()
     r = _leer(d, clave, img.size)
     if r is not None:
         _contar("cache")
         return r
-    m = remove(img, session=ses, only_mask=True, **op)
+    m = _calcular(img, ses, op)
     _contar("calc")
     from PIL import Image
     if isinstance(m, Image.Image) and m.mode == "L" and m.size == img.size:
