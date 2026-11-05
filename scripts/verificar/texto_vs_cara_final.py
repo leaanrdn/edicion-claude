@@ -691,7 +691,8 @@ def main():
     if not MODELO.exists():
         sys.exit(f"falta el modelo YuNet {MODELO} (ver TOOLING.md: `modelos/`)")
     yunet = cv2.FaceDetectorYN.create(str(MODELO), "", (W, H), 0.7, 0.3, 5000)
-    from rembg import new_session, remove
+    from rembg import new_session
+    from rembg_cache import mascara as _mascara, resumen as _resumen_vision  # 04-11: caché por cuadro idéntico (VISION_SIN_CACHE=1 la apaga)
     from PIL import Image
     ses = new_session("isnet-general-use")
 
@@ -861,7 +862,7 @@ def main():
         plan.append((True, rem_))
 
     def _rembg(src_):
-        alfa_ = np.array(remove(Image.fromarray(src_), session=ses, only_mask=True))
+        alfa_ = np.array(_mascara(Image.fromarray(src_), ses, "isnet-general-use"))   # = remove(…, only_mask=True), con caché
         return cv2.connectedComponentsWithStats((alfa_ > 128).astype(np.uint8))
 
     def _det(src_, rem_):
@@ -1170,6 +1171,7 @@ def main():
           f"({con_texto} con texto) · {'ASS ' + str(len(ass)) + ' ev' if ass else 'sin ASS'} · "
           f"{'con base' if base else 'sin base'} · rembg {n_cada + n_borde + n_vencida} (cada {a.rembg_cada}: {n_cada} · "
           f"bordes: {n_borde} · caché vencida: {n_vencida}) · {time.time() - t_ini:.0f} s")
+    print(_resumen_vision())
     for m_ in visto_msgs:
         print("   " + m_)
     for l_ in _av_desenf(vent_desenf, a.desde, hasta):

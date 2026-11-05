@@ -234,7 +234,8 @@ def main():
         if fondos:
             print(f"   (01-11: personas del B-ROLL/fondo = sólo la CARA; {len(fondos)} tramo(s) de fondo"
                   f"{', ' + str(len(pips)) + ' caja(s) de pip = el que habla' if pips else ''})")
-    from rembg import new_session, remove
+    from rembg import new_session
+    from rembg_cache import mascara as _mascara, resumen as _resumen_vision  # 04-11: caché por cuadro idéntico (VISION_SIN_CACHE=1 la apaga)
     from PIL import Image
     ses = new_session("isnet-general-use")
     n = max(1, int((a.hasta - a.desde) / a.paso))
@@ -267,7 +268,7 @@ def main():
         cbs = franjas(d, a.por_franja) if a.por_franja else [(xs.min(), ys.min(), xs.max(), ys.max())]
         # personas a media resolución (rembg es caro)
         chico = Image.fromarray(B[i]).resize((540, 960))
-        alfa = np.array(remove(chico, session=ses, only_mask=True))
+        alfa = np.array(_mascara(chico, ses, "isnet-general-use"))   # = remove(…, only_mask=True), con caché (04-11)
         for cj in a.sin_caja:
             x0, y0, x1, y1 = (int(v) // 2 for v in cj.split(","))
             alfa[y0:y1, x0:x1] = 0
@@ -311,6 +312,7 @@ def main():
                     # números SIN reformatear (como antes): `rojos_entrega.json` acepta la línea exacta a ±0,034
                     print(f"   !! {t:5.2f}s capa y {cb[1]}-{cb[3]} x {cb[0]}-{cb[2]} · {et} y {ob[1]}-{ob[3]}"
                           f" x {ob[0]}-{ob[2]} · holgura {hol:.0f}px")
+    print(_resumen_vision())
     for l_ in _av_desenf(vent_desenf, a.desde, a.hasta):
         print(l_)
     toca = [p for p in pelo_fondo if p[1] < a.margen]
