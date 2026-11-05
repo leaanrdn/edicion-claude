@@ -1251,6 +1251,9 @@
   `texto_vs_cara_final` y `capa_vs_persona` (línea «caché de visión · rembg: N calculados, M de caché»): todos los controles
   corren enteros siempre. `VISION_SIN_CACHE=1` la apaga · `VISION_CACHE_DIR` cambia la carpeta. Test:
   `scripts/verificar/test_cache_vision.py [--rapido]`. Copia previa: `_backup-motor/2026-11-04-cache-vision/`.
+  ⭐ 05-11: `sesion_en_fondo(modelo, lock=None)` arma `new_session` (import + sesión ≈ 1,4-2,3 s) en un hilo aparte; `mascara`
+  acepta la sesión o ese objeto y lo resuelve ANTES de la clave (clave = sesión REAL). tvc la recoge al final de la fase 1 (OCR),
+  cvp al terminar `leer_video`. Copia previa: `_backup-motor/2026-11-05-sesion-rembg/`.
 - **`scripts/componer/split_founder.py <edit/>`** (2026-09-24, FOUNDER Alejo) — cuerpo en SPLIT: founder arriba
   subido `delta` px, pista de b-roll abajo con costura difuminada (receta de `split-cuerpo-merge-encuadre-subs`),
   planos re-temporizados a la voz desde `<edit>/split.json`; fuera de la ventana `split`, pantalla completa.
