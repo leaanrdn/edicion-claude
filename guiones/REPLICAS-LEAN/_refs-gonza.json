@@ -1,0 +1,1638 @@
+[
+ {
+  "id": "g99195804",
+  "code": "P01",
+  "editor": 1,
+  "nivel": "Problema",
+  "nombre": "Testimonio a cámara en el auto",
+  "formato": "UGC selfie en el auto",
+  "marca": "Evan Grant",
+  "dias": 178,
+  "share": "https://app.gethookd.ai/share/ad/99195804?signature=99727dab45c15f75e725db6c254e661bc884633c1776973d2e5ad67abd170a24",
+  "video": "v/g99195804.mp4",
+  "poster": "p/g99195804.jpg",
+  "hook_original": "[0s] Guys, I finally beat my tinnitus after 12 years of non-stop ringing, buzzing, and hissing. [5s] Seriously, it's way easier than you think.",
+  "hook_mentra": "Gente, por fin le gané a mi zumbido en el oído después de doce años de pitido, zumbido y silbido sin parar. En serio, es mucho más fácil de lo que pensás.",
+  "original": "Una mujer se filma en el auto estacionado y cuenta, como si le hablara a una amiga, que después de doce años por fin bajó su zumbido; nombra que el otro no le va a creer y le pide que entre al link y lo pruebe esa noche.",
+  "porque": "Parece un mensaje de una conocida y no un anuncio. Nombrar la desconfianza («sé que no me creés, yo tampoco») y pedir algo concreto para esa noche baja la guardia.",
+  "copiar": [
+   "El hook va casi literal: «Gente, por fin le gané a mi zumbido en el oído después de doce años…», dicho entusiasmada, como a una amiga.",
+   "Selfie vertical con el celular en la mano, sentada en el auto estacionado, luz de día por las ventanillas, buzo liso.",
+   "Un solo plano, sin cortes visibles, tono de charla íntima y entusiasmada, mirando a cámara.",
+   "Subtítulos blancos chicos al centro, frase por frase.",
+   "Frases de complicidad: «sé que dudás, yo también», «mi hermana me lo pasó».",
+   "Cierre pidiendo que le cuenten en los comentarios cómo les fue.",
+   "Para Mentra: mujer de 55 a 65 años, nada de producto en mano hasta el final (nivel problema)."
+  ],
+  "opciones": [
+   {
+    "k": "A",
+    "com": "SE PUEDE REVERTIR (te dijeron que te acostumbres)",
+    "nivel": "Problema",
+    "idea": "Doce años escuchando que se tenía que acostumbrar y casi se resigna; se entera de que el zumbido en el oído se puede revertir y bajar.",
+    "titular": "Doce años poniendo grillos en el celular por el zumbido en el oído",
+    "partes": [
+     {
+      "t": "1 · Hook",
+      "d": "Gente, por fin le gané a mi zumbido en el oído después de doce años de pitido, zumbido y silbido sin parar. En serio, es mucho más fácil de lo que pensás.",
+      "toma": "Selfie en el auto estacionado, sonriendo."
+     },
+     {
+      "t": "2 · Su día a día",
+      "d": "Yo apagaba la luz y era lo único que se escuchaba. Ponía grillos de YouTube en el celular para poder dormirme. Y todos me decían que me tenía que acostumbrar."
+     },
+     {
+      "t": "3 · Si sigue igual",
+      "d": "Y casi me resigno, eh. Pensé que iba a vivir con esto toda la vida."
+     },
+     {
+      "t": "4 · Otros ya lo lograron",
+      "d": "Ya sé que no me creés, yo tampoco me lo creía. Pero resulta que el zumbido en el oído se puede revertir, no te tenés que acostumbrar. Mi prima me pasó Mentra, y después me enteré de que más de cinco mil personas en Argentina ya lo usan para bajarlo. Y anoche, por primera vez en años, me dormí sin los grillos."
+     },
+     {
+      "t": "5 · Vuelta al problema y botón",
+      "d": "Mirá, si seguís igual, esta noche vas a volver a poner los grillos para no escucharlo. Así que tocá el link de acá abajo y después contame cómo te fue.",
+      "toma": "Señala hacia abajo con el dedo."
+     }
+    ],
+    "palabras": 169,
+    "dur": "1:10"
+   }
+  ],
+  "dudas": null
+ },
+ {
+  "id": "a20",
+  "code": "P03",
+  "editor": 1,
+  "nivel": "Problema",
+  "nombre": "Cinco efectos dibujados en pizarra",
+  "formato": "Pizarra dibujada (whiteboard)",
+  "marca": "Tu carpeta (a20)",
+  "dias": null,
+  "share": null,
+  "video": "v/a20.mp4",
+  "poster": "p/a20.jpg",
+  "hook_original": "«El cortisol alto te hace 5 cosas sin que lo sepas, panza, cansancio, mal humor, todo tiene que ver con esto. Te cuento qué está pasando adentro.» En pantalla: etiqueta roja «LO QUE EL CORTISOL LE HACE A TU CUERPO» + «5»",
+  "hook_mentra": "El zumbido en el oído te hace cinco cosas sin que lo sepas, dormir mal, saltar por cualquier cosa, perder el hilo de las charlas, todo tiene que ver con esto. Te cuento qué está pasando adentro.",
+  "original": "Animación de pizarra blanca: una mano dibuja con marcador negro un muñequito y numera «Efecto 1… Efecto 5» de lo que el cortisol alto le hace al cuerpo, cierra con el círculo vicioso y el producto.",
+  "porque": "La lista numerada promete algo concreto y hace quedarse hasta el cinco; cada efecto es una señal que el espectador reconoce en sí mismo, y el dibujo en vivo engancha la vista.",
+  "copiar": [
+   "Pizarra blanca, mano real dibujando con marcador negro, muñequitos de palitos simples",
+   "Arriba en los primeros segundos, etiqueta roja con letras blancas (título) y el número grande «5»",
+   "Cada efecto con su título encerrado en un óvalo («EFECTO 1») y un dibujo que se arma mientras habla",
+   "Cierre con los cinco íconos en fila y una lista de cinco tildes",
+   "Subtítulos negros sobre caja blanca, abajo del centro; voz en off sin cara"
+  ],
+  "opciones": [
+   {
+    "k": "A",
+    "com": "SE PUEDE REVERTIR (te dijeron que te acostumbres)",
+    "nivel": "Problema",
+    "idea": "El quinto efecto es que te dijeron tantas veces que te acostumbres que casi te resignaste; el cierre dice que no es para siempre.",
+    "titular": "No lleva: ya arranca diciendo «El zumbido en el oído»",
+    "partes": [
+     {
+      "t": "1 · Hook",
+      "d": "El zumbido en el oído te hace cinco cosas sin que lo sepas, dormir mal, saltar por cualquier cosa, perder el hilo de las charlas, todo tiene que ver con esto. Te cuento qué está pasando adentro.",
+      "toma": "Etiqueta roja «LO QUE EL ZUMBIDO EN EL OÍDO LE HACE A TU CUERPO» + «5» + muñequito con rayitas en la oreja"
+     },
+     {
+      "t": "2 · Su día a día (los cinco efectos)",
+      "d": "El primero es que te despierta de madrugada. El segundo es que saltás por cualquier cosa. El tercero es que en la mesa perdés el hilo de la charla. El cuarto es que no podés estar sin la tele prendida. Y el quinto, que es el peor, es que te dijeron tantas veces que te acostumbres que casi te resignaste.",
+      "toma": "Óvalos «EFECTO 1…5»: cama con luna, carita enojada, mesa con gente, tele, carita resignada con «ACOSTUMBRATE»"
+     },
+     {
+      "t": "3 · Si sigue igual",
+      "d": "Y ojo, que una cosa trae la otra. Dormís mal, al otro día estás más nervioso, y así lo escuchás todavía más fuerte.",
+      "toma": "Los cinco íconos en fila con flechas en círculo"
+     },
+     {
+      "t": "4 · Otros ya lo lograron",
+      "d": "Pero la buena noticia es que el zumbido en el oído se puede revertir. Y ya hay más de cinco mil personas en Argentina que usan Mentra para bajarlo.",
+      "toma": "Lista de cinco tildes + frasco dibujado"
+     },
+     {
+      "t": "5 · Vuelta al problema y botón",
+      "d": "Si no hacés nada, esta noche va a ser una más con ese pitido en el oído. Pero no te tenés que acostumbrar. Así que tocá el link de acá abajo y fijate cómo lo hicieron.",
+      "toma": "Flecha dibujada hacia abajo"
+     }
+    ],
+    "palabras": 185,
+    "dur": "1:17"
+   }
+  ],
+  "dudas": null
+ },
+ {
+  "id": "g105722572",
+  "code": "S01",
+  "editor": 1,
+  "nivel": "Solución",
+  "nombre": "Selfie de revancha en terraza",
+  "formato": "Selfie a cámara al aire libre",
+  "marca": "Evan Grant",
+  "dias": 152,
+  "share": "https://app.gethookd.ai/share/ad/105722572?signature=29bf85f7157e504ee9765f16643b67e327826e9376dba30e1f7c3037901001ae",
+  "video": "v/g105722572.mp4",
+  "poster": "p/g105722572.jpg",
+  "hook_original": "[0s] Doctors laughed in my face when I said Tinnitus is reversible. [4s] But when Dr. Mark Campbell's nine-second soundwave trick brought back total silence, they shut up.",
+  "hook_mentra": "Los médicos se me rieron en la cara cuando les dije que el zumbido en el oído se podía revertir. Pero cuando Mentra me devolvió el silencio total, se quedaron callados.",
+  "original": "Un hombre se filma en una terraza con la ciudad atrás y arranca con «los médicos se me rieron cuando dije que tenía arreglo»; cuenta su día con el ruido (al despertar, al hablar, al dormir), qué no le sirvió y por qué lo suyo no tapa el ruido.",
+  "porque": "Arranca con un conflicto y una revancha (lo trataron de exagerado y tenía razón), y después explica en pocas palabras por qué todo lo anterior solo tapaba el ruido.",
+  "copiar": [
+   "Selfie con el brazo extendido, al aire libre, cielo y ciudad de fondo, camisa.",
+   "Un plano continuo, habla rápido, seguro, con un poco de bronca contenida.",
+   "Subtítulos blancos con borde negro, grandes, al centro de la pantalla.",
+   "Lista de tres momentos del día dicha con ritmo («me despertaba y ahí estaba, hablaba y ahí estaba…»).",
+   "Contraste claro «no tapa el ruido como el ruido blanco».",
+   "Para Mentra: hombre de 60 a 68 años; sacar el «antes de que borren este video» del original."
+  ],
+  "opciones": [
+   {
+    "k": "A",
+    "com": "SE PUEDE REVERTIR (te dijeron que te acostumbres)",
+    "nivel": "Solución",
+    "idea": "La revancha del hook: a él también le decían que se acostumbre, y resulta que el zumbido en el oído se puede revertir.",
+    "titular": "Se rieron cuando dije que el zumbido en el oído se podía revertir",
+    "partes": [
+     {
+      "t": "1 · Hook",
+      "d": "Los médicos se me rieron en la cara cuando les dije que el zumbido en el oído se podía revertir. Pero cuando Mentra me devolvió el silencio total, se quedaron callados.",
+      "toma": "Selfie en la terraza, ciudad atrás, media sonrisa de revancha."
+     },
+     {
+      "t": "2 · Lo que ya probaste",
+      "d": "Me despertaba y el pitido ya estaba ahí. Y todos me decían que me tenía que acostumbrar. Probé con ruido blanco, con la radio y hasta con pastillas, pero todo eso te lo tapa un rato y nada más."
+     },
+     {
+      "t": "3 · La solución de verdad",
+      "d": "Y resulta que el zumbido en el oído se puede revertir, no te tenés que acostumbrar. A mí lo que me sirvió es Mentra. Tiene ginkgo biloba, que hace que le llegue más sangre al oído, y así ese ruido molesto se va bajando."
+     },
+     {
+      "t": "4 · Qué vas a notar y cuándo",
+      "d": "A las dos semanas ya dormía mucho mejor. Al mes el zumbido me había aflojado muchísimo."
+     },
+     {
+      "t": "5 · Si seguís igual, garantía y botón",
+      "d": "Así que si seguís igual, esta noche te vas a acostar otra vez con el mismo pitido. Tocá el link de acá abajo, y si vos no notás que baja, te vamos a devolver todo el dinero sin excusas."
+     }
+    ],
+    "palabras": 169,
+    "dur": "1:10"
+   }
+  ],
+  "dudas": null
+ },
+ {
+  "id": "g148980841",
+  "code": "S03",
+  "editor": 1,
+  "nivel": "Solución",
+  "nombre": "Personajes animados que se presentan",
+  "formato": "Animación 3D estilo Pixar",
+  "marca": "True Nutra Direct",
+  "dias": 79,
+  "share": "https://app.gethookd.ai/share/ad/148980841?signature=545d1d6c8f8465af4be4c6f52e10c85e4a5100833bf4bf2a6c75e1cfdc34e41b",
+  "video": "v/g148980841.mp4",
+  "poster": "p/g148980841.jpg",
+  "hook_original": "[0s] If someone with tinnitus took my powerful formula once a day for three months, here's [6s] what would happen.",
+  "hook_mentra": "Si alguien con zumbido en el oído tomara mi poderosa fórmula durante tres meses, esto es lo que pasaría.",
+  "original": "Animación 3D: un frasco con cara arranca «si alguien con tinnitus tomara esto tres meses, esto pasaría», y cada ingrediente, como una gotita con cara, se presenta adentro del oído («soy la B12, soy el afinador») y dice qué hace, hasta que se juntan y vuelve el frasco.",
+  "porque": "Convierte una explicación aburrida en personajes con apodo y una sola función cada uno; se recuerda y se mira hasta el final.",
+  "copiar": [
+   "3D tipo Pixar: frasco ámbar de Mentra con cara y bracitos sobre una mesa, con un afiche del oído atrás.",
+   "Personajes que se presentan con «soy X, soy el/la Y» y un apodo, cada uno en su escena.",
+   "Escenas adentro del oído con nervios y vasos que se iluminan.",
+   "Subtítulos blancos con la palabra clave en amarillo.",
+   "Final con el frasco otra vez en la mesa, mirando a cámara.",
+   "Solo se nombra el ginkgo (como hoja con cara); los otros personajes son las cosas que ya probó o el cortisol, nunca otros activos."
+  ],
+  "opciones": [
+   {
+    "k": "A",
+    "com": "SE PUEDE REVERTIR (te dijeron que te acostumbres)",
+    "nivel": "Solución",
+    "idea": "El «acostumbrate» es un personaje más, una nube gris que se sienta en la almohada, hasta que el ginkgo le dice que el zumbido en el oído se puede revertir.",
+    "titular": "Gastaste plata en todo y el zumbido en el oído sigue igual",
+    "partes": [
+     {
+      "t": "1 · Hook",
+      "d": "Frasco: Si alguien con zumbido en el oído tomara mi poderosa fórmula durante tres meses, esto es lo que pasaría.",
+      "toma": "Frasco ámbar con cara en la mesa, afiche del oído atrás."
+     },
+     {
+      "t": "2 · Lo que ya probaste",
+      "d": "Ventilador: Soy el ventilador, y lo único que hago es taparlo. Cuando me apagás, el pitido sigue ahí. Acostumbrate: Y yo soy el «acostumbrate». Soy lo que te dijeron todos cuando nada te sirvió, y te hago creer que es para siempre.",
+      "toma": "Ventilador con cara en la habitación de noche; nube gris con cara aburrida que se sienta en la almohada."
+     },
+     {
+      "t": "3 · La solución de verdad",
+      "d": "Ginkgo: Y yo soy el ginkgo biloba, y vengo a decirte que el zumbido en el oído se puede revertir. Hago que le llegue más sangre al oído, y así ese ruido se va bajando.",
+      "toma": "La hoja de ginkgo con cara empuja a la nube fuera del oído; los vasos se llenan de rojo brillante."
+     },
+     {
+      "t": "4 · Qué vas a notar y cuándo",
+      "d": "Frasco: A las dos semanas ya dormís mucho mejor. Al mes el zumbido te afloja muchísimo, y a los tres meses la mayoría ya vive con mucho menos zumbido en el oído.",
+      "toma": "Barra: 2 semanas · 1 mes · 3 meses."
+     },
+     {
+      "t": "5 · Si seguís igual, garantía y botón",
+      "d": "Frasco: Así que no te tenés que acostumbrar. Si no hacés nada, esta noche vas a tener el mismo pitido de siempre. Tocá el link de acá abajo, y si vos no notás que baja, te vamos a devolver todo el dinero sin excusas."
+     }
+    ],
+    "palabras": 168,
+    "dur": "1:10"
+   }
+  ],
+  "dudas": null
+ },
+ {
+  "id": "g167743087",
+  "code": "S05",
+  "editor": 1,
+  "nivel": "Solución",
+  "nombre": "Historia animada de años con el zumbido",
+  "formato": "Animación 3D con narradora",
+  "marca": "The Daily Health Post",
+  "dias": 69,
+  "share": "https://app.gethookd.ai/share/ad/167743087?signature=f24523580f496debe81950510a9b38345ecd4b2a7b638602102827a601b39fcf",
+  "video": "v/g167743087.mp4",
+  "poster": "p/g167743087.jpg",
+  "hook_original": "[0s] I was diagnosed with tinnitus at 34. [3s] I'm 48 now, turns out I never had tinnitus at all.",
+  "hook_mentra": "Me diagnosticaron zumbido en el oído a los treinta y cuatro. Hoy tengo cuarenta y ocho, y resulta que nunca me tuve que acostumbrar.",
+  "original": "Animación 3D tipo Pixar de una mujer que cuenta «me diagnosticaron a los treinta y cuatro, hoy tengo cuarenta y ocho»; repite «catorce años de…» con todo lo que probó, tiene un giro cuando alguien le dice algo que nadie le había dicho, y pasa a la explicación en 3D y al producto.",
+  "porque": "La repetición «tantos años de…» hace sentir el peso de todo lo que probó, y el giro de la historia abre la explicación sin que parezca un anuncio.",
+  "copiar": [
+   "Animación 3D tipo Pixar de una misma mujer de 60+ en su casa: cocina, living, cama, consultorio.",
+   "Narración en primera persona, tono cansado al principio y aliviado al final.",
+   "Repetición «catorce años de…» con una escena distinta por frase (como el original).",
+   "Giro con otro personaje que le dice algo que nadie le había dicho.",
+   "Corte a 3D realista adentro del cuerpo: vasos con glóbulos rojos llegando al oído.",
+   "Subtítulos blancos con borde; resumido a unos sesenta segundos (el original dura más de tres minutos)."
+  ],
+  "opciones": [
+   {
+    "k": "A",
+    "com": "SE PUEDE REVERTIR (te dijeron que te acostumbres)",
+    "nivel": "Solución",
+    "idea": "Catorce años escuchando «acostumbrate»; el giro es la vecina que le dice que el zumbido en el oído se puede revertir.",
+    "titular": "No lleva: ya arranca diciendo «Me diagnosticaron zumbido en el oído»",
+    "partes": [
+     {
+      "t": "1 · Hook",
+      "d": "Me diagnosticaron zumbido en el oído a los treinta y cuatro. Hoy tengo cuarenta y ocho, y resulta que nunca me tuve que acostumbrar.",
+      "toma": "La mujer en la cocina con la mano en la oreja, ondas rojas saliendo del oído."
+     },
+     {
+      "t": "2 · Lo que ya probaste",
+      "d": "Pasé catorce años con el ventilador prendido toda la noche. Pasé catorce años sin querer quedarme sola en casa. Y pasé catorce años escuchando que me tenía que acostumbrar, que era así.",
+      "toma": "Una escena por frase: cama con ventilador, living vacío, consultorio."
+     },
+     {
+      "t": "3 · El giro",
+      "d": "Hasta que mi vecina me dijo algo que nadie me había dicho. Me dijo que el zumbido en el oído se puede revertir, que no me tenía que acostumbrar."
+     },
+     {
+      "t": "4 · La solución de verdad",
+      "d": "Ella me pasó Mentra, que tiene ginkgo biloba. El ginkgo hace que le llegue más sangre al oído. No lo tapa como el ventilador, y así ese ruido se va bajando de a poco.",
+      "toma": "3D realista de vasos con glóbulos rojos llegando al oído."
+     },
+     {
+      "t": "5 · Qué vas a notar y cuándo",
+      "d": "A las dos semanas ya dormía mucho mejor, y al mes el zumbido me había aflojado muchísimo."
+     },
+     {
+      "t": "6 · Si seguís igual, garantía y botón",
+      "d": "No dejes pasar los años como yo. Si seguís igual, esta noche vas a tener el mismo pitido. Tocá el link de acá abajo, y si vos no notás que baja, te vamos a devolver todo el dinero sin excusas."
+     }
+    ],
+    "palabras": 176,
+    "dur": "1:13"
+   }
+  ],
+  "dudas": null
+ },
+ {
+  "id": "g205835639",
+  "code": "S07",
+  "editor": 1,
+  "nivel": "Solución",
+  "nombre": "Médica explica con maqueta del oído",
+  "formato": "Médica a cámara + 3D",
+  "marca": "Apotheken Spiegel",
+  "dias": 24,
+  "share": "https://app.gethookd.ai/share/ad/205835639?signature=2c5002b4b6d5304d4148444ef423479ede7bb99abcf000b4ca35cf294784c934",
+  "video": "v/g205835639.mp4",
+  "poster": "p/g205835639.jpg",
+  "hook_original": "[0s] Ich zeige dir, warum du Tinnitus hast. Diese gelbe Schicht hier ist die Myelin-Scheide. [5s] Und wenn wir sie aufschneiden, siehst du darunter den Hörnerv.",
+  "hook_mentra": "Te muestro por qué tenés zumbido en el oído. Esta capa roja de acá son los vasitos que le llevan la sangre al oído. Y si la abrimos, ves abajo lo poquito que le llega.",
+  "original": "Médica de guardapolvo en su consultorio, con una maqueta del nervio en la mano, abre con «te muestro por qué tenés tinnitus» y una pregunta que contradice lo que creés; lo explica con animaciones 3D, descarta las soluciones de siempre y presenta el producto.",
+  "porque": "Algo físico en la mano más una contradicción que rompe lo que el espectador cree generan curiosidad y autoridad; el 3D hace visible lo que no se ve.",
+  "copiar": [
+   "Médica (IA) con guardapolvo y estetoscopio, sentada en un consultorio con biblioteca y carpetas",
+   "Arranca con una maqueta del oído en la mano, señalándola",
+   "Cortes a animaciones 3D del oído interno con flecha roja y brillo en la cóclea",
+   "B-roll de lo que ya probó (radio, ventilador, pastilla en la mano, hombre despierto en la almohada)",
+   "Subtítulos blancos en mayúsculas en caja negra, abajo del centro",
+   "Vuelve siempre a la médica a cámara para cerrar cada idea"
+  ],
+  "opciones": [
+   {
+    "k": "A",
+    "com": "SE PUEDE REVERTIR (te dijeron que te acostumbres)",
+    "nivel": "Solución",
+    "idea": "La médica desarma el «es la edad, acostumbrate» con la maqueta: no es para siempre, porque el riego se trabaja a cualquier edad.",
+    "titular": "Te dijeron que el zumbido en el oído es por la edad",
+    "partes": [
+     {
+      "t": "1 · Hook",
+      "d": "Te muestro por qué tenés zumbido en el oído. Esta capa roja de acá son los vasitos que le llevan la sangre al oído. Y si la abrimos, ves abajo lo poquito que le llega.",
+      "toma": "Médica con la maqueta del oído en la mano, la abre"
+     },
+     {
+      "t": "2 · Lo que te dijeron",
+      "d": "Seguro te dijeron que es la edad y que te tenés que acostumbrar. Pero si fuera solo la edad, lo tendrían todos los de setenta. Y mientras tanto lo tapás con la radio o con el ventilador, y el ruido sigue ahí. Pero te quiero decir algo, el zumbido en el oído se puede revertir.",
+      "toma": "B-roll: radio prendida, ventilador, señor de 70 despierto; vuelve a la médica"
+     },
+     {
+      "t": "3 · La solución de verdad",
+      "d": "Mentra no lo tapa. Tiene ginkgo biloba, que hace que le llegue más sangre al oído, y así el zumbido va bajando, tengas la edad que tengas.",
+      "toma": "3D del oído interno con flecha roja, sangre llegando"
+     },
+     {
+      "t": "4 · Qué vas a notar y cuándo",
+      "d": "En general, a las dos semanas ya notás que dormís mejor. Y al mes el zumbido afloja muchísimo.",
+      "toma": "Médica a cámara; señora de 70 durmiendo tranquila"
+     },
+     {
+      "t": "5 · Si seguís igual, garantía y botón",
+      "d": "Si no hacés nada, esta noche te vas a acostar con el mismo pitido. Así que probalo, y si vos no notás que baja, te vamos a devolver todo el dinero sin excusas. Tocá el link de acá abajo.",
+      "toma": "Médica a cámara + frasco"
+     }
+    ],
+    "palabras": 174,
+    "dur": "1:13"
+   }
+  ],
+  "dudas": null
+ },
+ {
+  "id": "g209565509",
+  "code": "S09",
+  "editor": 1,
+  "nivel": "Solución",
+  "nombre": "Los tres errores, numerados",
+  "formato": "Hombre a cámara con lista",
+  "marca": "Apotheken Spiegel",
+  "dias": 17,
+  "share": "https://app.gethookd.ai/share/ad/209565509?signature=a50afed82d600b649866b659a8ebb705a15a82195441f1662c59a112b613aaa6",
+  "video": "v/g209565509.mp4",
+  "poster": "p/g209565509.jpg",
+  "hook_original": "[0s] Wenn dein Tinnitus trotz Ginko und weißem Rauschen nicht besser wird, machst du wahrscheinlich [4s] einen dieser drei Denkfehler. En pantalla: «Ginkgo. Weißes Rauschen. Und das Pfeifen bleibt?»",
+  "hook_mentra": "Si tu zumbido en el oído no mejora a pesar de la tele prendida y el ruido blanco, seguramente estás cometiendo uno de estos tres errores.",
+  "original": "Un hombre en su living, sentado a la mesa, dice que si tu tinnitus no mejora a pesar del ginkgo y el ruido blanco estás cometiendo uno de tres errores; los numera, los desarma con B-roll y 3D, y presenta el producto.",
+  "porque": "«Estás cometiendo un error» despierta la curiosidad (nadie quiere estar haciendo algo mal) y la lista numerada retiene hasta el tercero.",
+  "copiar": [
+   "Hombre de 55+ sentado a una mesa de madera en su living, plano medio fijo, manos juntas",
+   "Texto del hook en caja blanca arriba de la cara: «La tele prendida. El ruido blanco. ¿Y el pitido en el oído sigue?»",
+   "Números grandes «1», «2», «3» en pantalla para cada error",
+   "Subtítulos blancos sobre caja violeta",
+   "B-roll cotidiano (cama de noche, aparato de ruido en la mesita, el negocio) y un 3D del oído para el mecanismo",
+   "OJO: el original dice que el ginkgo solo no alcanza; acá el ginkgo es la solución, por eso en el hook se cambió por «la tele prendida»"
+  ],
+  "opciones": [
+   {
+    "k": "A",
+    "com": "SE PUEDE REVERTIR (te dijeron que te acostumbres)",
+    "nivel": "Solución",
+    "idea": "El tercer error, el peor, es creerte lo que te dijeron: que te tenés que acostumbrar. No es así, se puede bajar.",
+    "titular": "No lleva: ya arranca diciendo «Si tu zumbido en el oído»",
+    "partes": [
+     {
+      "t": "1 · Hook",
+      "d": "Si tu zumbido en el oído no mejora a pesar de la tele prendida y el ruido blanco, seguramente estás cometiendo uno de estos tres errores.",
+      "toma": "Hombre de 58 en la mesa del living, caja blanca arriba con el titular"
+     },
+     {
+      "t": "2 · Los tres errores",
+      "d": "El primer error es taparlo con la tele o con el ventilador. El segundo es esperar que se vaya solo. Y el tercero, que es el peor, es creerte lo que te dijeron, que te tenés que acostumbrar y vas a vivir con esto toda la vida. Y no es así, porque el zumbido en el oído se puede revertir.",
+      "toma": "Números «1», «2», «3»; B-roll: tele que se apaga, hombre resignado en la cama"
+     },
+     {
+      "t": "3 · La solución de verdad",
+      "d": "Para eso está Mentra, que no lo tapa. Tiene ginkgo biloba, que hace que le llegue más sangre al oído, y así ese ruido molesto va bajando.",
+      "toma": "Hoja de ginkgo en la mano; 3D de la sangre llegando al oído"
+     },
+     {
+      "t": "4 · Qué vas a notar y cuándo",
+      "d": "Por lo general, a las dos semanas ya notás que dormís mejor. Y al mes el zumbido afloja muchísimo.",
+      "toma": "Señora leyendo tranquila en el sillón"
+     },
+     {
+      "t": "5 · Si seguís igual, garantía y botón",
+      "d": "Si no hacés nada, esta noche vas a volver a prender la tele para taparlo. Así que probalo, y si vos no notás que baja, te vamos a devolver todo el dinero sin excusas. Tocá el link de acá abajo.",
+      "toma": "Él a cámara + frasco"
+     }
+    ],
+    "palabras": 172,
+    "dur": "1:12"
+   }
+  ],
+  "dudas": null
+ },
+ {
+  "id": "a4",
+  "code": "S11",
+  "editor": 1,
+  "nivel": "Solución",
+  "nombre": "Médico puntúa del 1 al 10",
+  "formato": "Entrevista a médico",
+  "marca": "Tu carpeta (a4)",
+  "dias": null,
+  "share": null,
+  "video": "v/a4.mp4",
+  "poster": "p/a4.jpg",
+  "hook_original": "[0s] Doctor, ¿qué es mejor para el hombre que ya no se le para? [2s] ¿La pastillita azul o alguna spray de internet? [4s] Ninguno. [5s] De todo lo que se vende hoy en día, solo una cosa se lleva un 10. [8s] Las otras son una porquería.",
+  "hook_mentra": "Entrevistadora: Doctor, ¿qué es mejor para el hombre que ya no se banca el zumbido en el oído? ¿La pastillita para dormir o algún ruido blanco de internet? Médico: Ninguno. De todo lo que se vende hoy en día, solo una cosa se lleva un diez. Las otras son una porquería.",
+  "original": "Una entrevistadora con micrófono le nombra a un médico lo que usan los hombres de más de 40 para la erección y él lo puntúa del 1 al 10. Casi todo se lleva un aplazo y solo uno se lleva un 10.",
+  "porque": "El puntaje es un juego que te obliga a quedarte hasta ver quién se lleva el 10, y de paso descarta con autoridad todo lo que el espectador ya probó.",
+  "copiar": [
+   "Consultorio luminoso, médico de guardapolvo sentado y entrevistadora de perfil con micrófono de solapa en la mano",
+   "Placa roja arriba con el nombre de cada cosa y su nota («Pastilla para dormir 2/10»)",
+   "Ritmo pregunta corta, respuesta corta; subtítulos amarillos de una o dos palabras",
+   "Un B-roll 3D cuando explica el mecanismo (la sangre llegando al oído)",
+   "Cierre con el frasco en la mano del médico y un cliente real mostrando el frasco a cámara"
+  ],
+  "opciones": [
+   {
+    "k": "A",
+    "com": "SE PUEDE REVERTIR (te dijeron que te acostumbres)",
+    "nivel": "Solución",
+    "idea": "Al «acostumbrate» que le dicen todos el médico le pone un cero: no es para siempre, y el diez se lo lleva lo que lo baja.",
+    "titular": "La pastilla para dormir no te baja el zumbido en el oído",
+    "partes": [
+     {
+      "t": "1 · Hook",
+      "d": "Entrevistadora: Doctor, ¿qué es mejor para el hombre que ya no se banca el zumbido en el oído? ¿La pastillita para dormir o algún ruido blanco de internet? Médico: Ninguno. De todo lo que se vende hoy en día, solo una cosa se lleva un diez. Las otras son una porquería.",
+      "toma": "Los dos sentados, ella le acerca el micrófono"
+     },
+     {
+      "t": "2 · Lo que ya probaste, puntuado",
+      "d": "Entrevistadora: ¿Y la pastillita para dormir? Médico: A esa le doy un dos, porque te duerme, pero te despertás con el mismo pitido. Entrevistadora: ¿Y lo que te dicen todos, que te tenés que acostumbrar? Médico: A eso le doy un cero, porque el zumbido en el oído se puede revertir.",
+      "toma": "Placa roja «Pastilla para dormir 2/10» y después «Acostumbrarte 0/10»"
+     },
+     {
+      "t": "3 · La solución de verdad",
+      "d": "Entrevistadora: ¿Y quién se lleva el diez? Médico: El diez se lo lleva Mentra, porque tiene ginkgo biloba, que hace que le llegue más sangre al oído. Y así ese ruido se va bajando de a poco.",
+      "toma": "B-roll 3D de la sangre llegando al oído; frasco en la mano del médico, placa «Mentra 10/10»"
+     },
+     {
+      "t": "4 · Qué vas a notar y cuándo",
+      "d": "Entrevistadora: ¿Y en cuánto tiempo se nota? Médico: Por lo general, a las dos semanas ya estás durmiendo mucho mejor."
+     },
+     {
+      "t": "5 · Garantía, vuelta al problema y botón",
+      "d": "Médico: Y encima tenés sesenta días de garantía. Si vos no notás que baja, te van a devolver todo el dinero sin excusas. Pero si no hacés nada, esta noche vas a apagar la luz con el mismo pitido en el oído. Tocá el link de acá abajo.",
+      "toma": "Cliente real mostrando el frasco a cámara"
+     }
+    ],
+    "palabras": 202,
+    "dur": "1:24"
+   }
+  ],
+  "dudas": null
+ },
+ {
+  "id": "a9",
+  "code": "S13",
+  "editor": 1,
+  "nivel": "Solución",
+  "nombre": "Familiar lo lleva al médico",
+  "formato": "Consulta médica en diálogo",
+  "marca": "Tu carpeta (a9)",
+  "dias": null,
+  "share": null,
+  "video": "v/a9.mp4",
+  "poster": "p/a9.jpg",
+  "hook_original": "[0s] Doctor, no tiene erección hace meses. [2s] Lo traje yo porque él solo no iba a venir. [5s] Hace meses que no le funciona y no lo quiere hablar con nadie. En pantalla: subtítulos palabra por palabra del audio («DOCTOR NO TIENE ERECCIÓN HACE MESES / LO TRAJE YO PORQUE ÉL SOLO NO IBA A VENIR»).",
+  "hook_mentra": "Esposa: Doctor, tiene un zumbido en el oído hace meses. Lo traje yo porque él solo no iba a venir. Hace meses que no se le va y no lo quiere hablar con nadie.",
+  "original": "Una mujer lleva a su marido al médico porque él solo no iba a ir; entre los dos cuentan los síntomas, el médico conecta todo con una causa y termina en el producto, la prueba social y la oferta.",
+  "porque": "El que acompaña dice lo que el paciente no se anima a decir, y el espectador se ve en los dos lados; el médico pone la autoridad.",
+  "copiar": [
+   "Consultorio simple, escritorio de madera: médico de un lado, paciente y familiar sentados del otro, plano fijo de los tres",
+   "Diálogo natural, el familiar interrumpe y agrega cosas",
+   "B-rolls que ilustran cada síntoma (despierta a la madrugada) y un 3D de la sangre llegando al oído",
+   "El frasco aparece apoyado en el escritorio cuando el médico lo nombra",
+   "Subtítulos amarillos de dos o tres palabras"
+  ],
+  "opciones": [
+   {
+    "k": "A",
+    "com": "SE PUEDE REVERTIR (te dijeron que te acostumbres)",
+    "nivel": "Solución",
+    "idea": "La esposa cuenta que en todos lados le dijeron que se acostumbre; el médico le dice que no es para siempre y por qué.",
+    "titular": "No lleva: ya arranca diciendo «Doctor, tiene un zumbido en el oído hace meses»",
+    "partes": [
+     {
+      "t": "1 · Hook",
+      "d": "Esposa: Doctor, tiene un zumbido en el oído hace meses. Lo traje yo porque él solo no iba a venir. Hace meses que no se le va y no lo quiere hablar con nadie.",
+      "toma": "Los tres en el consultorio"
+     },
+     {
+      "t": "2 · Lo que ya probaron y les dijeron",
+      "d": "Médico: ¿Qué probaron? Esposa: Probó con la radio, con el ventilador y con pastillas para dormir. Y en todos lados le dijeron que se tiene que acostumbrar. Paciente: Yo ya me estaba resignando, doctor.",
+      "toma": "B-roll de él despierto a la madrugada, ella mirándolo"
+     },
+     {
+      "t": "3 · La solución de verdad",
+      "d": "Médico: No, no se tiene que acostumbrar, porque el zumbido en el oído se puede revertir. Lo que sirve es el ginkgo biloba, que hace que le llegue más sangre al oído, y así el ruido se va bajando. Y eso lo tiene Mentra.",
+      "toma": "3D de la sangre llegando al oído; frasco en el escritorio"
+     },
+     {
+      "t": "4 · Qué va a notar y cuándo",
+      "d": "Esposa: ¿Y cuándo lo va a notar? Médico: Por lo general, a las dos semanas ya está durmiendo mucho mejor."
+     },
+     {
+      "t": "5 · Garantía y botón",
+      "d": "Paciente: ¿Y si no me sirve? Médico: Para eso tenés sesenta días de garantía. Si vos no notás que baja, te van a devolver todo el dinero sin excusas. Y si no hacés nada, esta noche vas a dar vueltas otra vez con el pitido en el oído. Tocá el link de acá abajo."
+     }
+    ],
+    "palabras": 181,
+    "dur": "1:15"
+   }
+  ],
+  "dudas": null
+ },
+ {
+  "id": "a19",
+  "code": "S15",
+  "editor": 1,
+  "nivel": "Solución",
+  "nombre": "Diario de prueba semana a semana",
+  "formato": "Diario de prueba",
+  "marca": "Tu carpeta (a19)",
+  "dias": null,
+  "share": null,
+  "video": "v/a19.mp4",
+  "poster": "p/a19.jpg",
+  "hook_original": "«Día uno de la prueba, una cápsula con el desayuno. Arranco escéptico, eh. Ya probé cosas y no me funcionó ninguna.» En pantalla: «Día 1 MenLab»",
+  "hook_mentra": "Día uno de la prueba, unas gotas de Mentra con el desayuno. Arranco escéptico, eh. Ya probé cosas y no me funcionó ninguna.",
+  "original": "Un hombre filma su prueba como diario («Día 1», «Semana 2», «Semana 4», «Semana 8»): arranca escéptico, se lo recomendó un conocido, muestra el chat de WhatsApp donde le explican por qué, y termina con el resultado y la garantía.",
+  "porque": "El formato diario hace creíble el paso del tiempo y baja las expectativas de golpe; el chat con el conocido mete la explicación del mecanismo sin que parezca un anuncio.",
+  "copiar": [
+   "Un mismo hombre de unos cincuenta y pico, selfie con el celular, en distintos lugares de su casa y distinta ropa en cada etapa",
+   "Placa grande en blanco arriba con la etapa: «Día 1», «Semana 2», «Semana 4», «Semana 12»",
+   "Captura del chat de WhatsApp con el mensaje del conocido, y manos escribiendo en el celular",
+   "Un plano del frasco sobre la mesada con el vaso de agua y el mate; un B-roll de alguien caminando tranquilo",
+   "Subtítulos blancos con borde negro, dos líneas, abajo del centro"
+  ],
+  "opciones": [
+   {
+    "k": "A",
+    "com": "SE PUEDE REVERTIR (te dijeron que te acostumbres)",
+    "nivel": "Solución",
+    "idea": "Arranca la prueba resignado porque le dijeron que es la edad y que se acostumbre; el chat del amigo le explica que no es para siempre.",
+    "titular": "Día 1 de Mentra para el zumbido en el oído",
+    "partes": [
+     {
+      "t": "1 · Día uno (hook)",
+      "d": "Día uno de la prueba, unas gotas de Mentra con el desayuno. Arranco escéptico, eh. Ya probé cosas y no me funcionó ninguna.",
+      "toma": "Placa «Día 1 Mentra» · selfie en la cocina, frasco y mate en la mesada"
+     },
+     {
+      "t": "2 · Lo que ya probé",
+      "d": "Hace años que tengo este zumbido en el oído y me dicen que me tengo que acostumbrar, que es por la edad. Probé dormir con la radio prendida y no me sirvió para nada.",
+      "toma": "Selfie en el patio, radio en la mesa"
+     },
+     {
+      "t": "3 · Semana dos + el chat (la solución de verdad)",
+      "d": "Bueno, ya voy por la semana dos y la verdad que ya no me levanto a la noche. Te cuento que me lo pasó un amigo del club, y él me explicó que el zumbido en el oído se puede revertir. Me contó que el ginkgo biloba hace que le llegue más sangre al oído, y que así ese ruido molesto se va bajando.",
+      "toma": "Placa «Semana 2» · captura del chat de WhatsApp: «Se puede revertir, a mí me bajó»"
+     },
+     {
+      "t": "4 · Semana cuatro",
+      "d": "Ya estoy en la semana cuatro y te digo que el pitido me aflojó muchísimo.",
+      "toma": "Placa «Semana 4» · él en la mesa familiar"
+     },
+     {
+      "t": "5 · Garantía y botón",
+      "d": "Así que si estás como estaba yo, probalo, que tenés sesenta días de garantía. Si vos no notás que baja, te vamos a devolver todo el dinero sin excusas. Si no hacés nada, esta noche te vas a acostar otra vez con ese pitido. Tocá el link de acá abajo.",
+      "toma": "Frasco en la mesada con el mate"
+     }
+    ],
+    "palabras": 186,
+    "dur": "1:18"
+   }
+  ],
+  "dudas": null
+ },
+ {
+  "id": "a24",
+  "code": "S17",
+  "editor": 1,
+  "nivel": "Solución",
+  "nombre": "Médica responde preguntas en comentarios",
+  "formato": "Médica a cámara + comentarios",
+  "marca": "Tu carpeta (a24)",
+  "dias": null,
+  "share": null,
+  "video": "v/a24.mp4",
+  "poster": "p/a24.jpg",
+  "hook_original": "[0s] Si estuviste tomando cardomariano durante meses y el número del hígado todavía no baja, [5s] soy hepatóloga y voy a responder las 12 preguntas más frecuentes que recibo. En pantalla: «POR QUÉ NO TE FUNCIONA EL CARDO MARIANO»",
+  "hook_mentra": "Si estuviste poniendo grillos de YouTube durante meses y el zumbido en el oído todavía no baja, soy otorrinolaringóloga y voy a responder las doce preguntas más frecuentes que recibo.",
+  "original": "Una médica en su consultorio responde, una por una, las preguntas más frecuentes de quienes probaron un suplemento y no les bajó el número; cada pregunta aparece como comentario de redes.",
+  "porque": "La pregunta en pantalla es la duda exacta del que ya probó algo y no le sirvió, así que se queda a escuchar la respuesta. La numeración («pregunta uno, pregunta dos») da ritmo y promete un final.",
+  "copiar": [
+   "Médica (IA) con guardapolvo y estetoscopio, plano medio fijo a cámara, consultorio claro con plantas atrás",
+   "Titular rojo fijo arriba durante todo el video",
+   "Cada pregunta entra como comentario de Instagram/TikTok (foto, nombre, likes) en el tercio inferior",
+   "Insertos cortos de 1–2 s: 3D del oído por dentro, mano con el recurso que ya probó (celular con video de grillos, orden médica), placas de tiempo",
+   "Subtítulos blancos palabra por palabra, centrados en el pecho",
+   "Ritmo de lista: «Pregunta uno… pregunta dos…», sin música o con música muy baja"
+  ],
+  "opciones": [
+   {
+    "k": "A",
+    "com": "SE PUEDE REVERTIR (te dijeron que te acostumbres)",
+    "nivel": "Solución",
+    "idea": "La médica responde las preguntas de quien puso grillos meses y le dijeron que se acostumbre: la pregunta dos le contesta que se puede revertir.",
+    "titular": "Por qué no te funcionan los grillos de YouTube para el zumbido en el oído",
+    "partes": [
+     {
+      "t": "1 · Hook",
+      "d": "Si estuviste poniendo grillos de YouTube durante meses y el zumbido en el oído todavía no baja, soy otorrinolaringóloga y voy a responder las doce preguntas más frecuentes que recibo.",
+      "toma": "Médica a cámara, placa roja «POR QUÉ NO TE FUNCIONAN LOS GRILLOS DE YOUTUBE» con un celular con grillos"
+     },
+     {
+      "t": "2 · Lo que ya probaste (pregunta uno)",
+      "d": "Hoy te respondo las cuatro que más me hacen. La primera es por qué no les sirven los grillos. Y es porque los grillos solamente lo tapan. Cuando se termina el video, el pitido sigue ahí igual.",
+      "toma": "Comentario: «Con los grillos me duermo, pero a las tres me despierto y el pitido sigue ahí»"
+     },
+     {
+      "t": "3 · Se puede revertir (pregunta dos)",
+      "d": "La segunda es si se tienen que acostumbrar. Mirá, a muchos les dijeron eso, pero el zumbido en el oído se puede revertir. Mentra tiene ginkgo biloba, que hace que le llegue más sangre al oído, y así de a poco el zumbido va bajando.",
+      "toma": "Comentario: «Me dijeron que me tengo que acostumbrar, ¿es así?» · 3D del oído por dentro, la sangre llegando"
+     },
+     {
+      "t": "4 · Qué vas a notar y cuándo (pregunta tres)",
+      "d": "La tercera es cuánto tarda en notarse. Por lo general, a las dos semanas ya estás durmiendo mucho mejor. Y al mes el zumbido afloja muchísimo.",
+      "toma": "Comentario: «¿Cuánto tiempo hasta que se nota?»"
+     },
+     {
+      "t": "5 · Garantía, vuelta al problema y botón (pregunta cuatro)",
+      "d": "Y la cuarta es qué pasa si a vos no te funciona. Si vos no notás que baja en sesenta días, te vamos a devolver todo el dinero sin excusas. Y si no hacés nada, esta noche vas a estar otra vez poniendo los grillos para poder dormirte. Tocá el link de acá abajo.",
+      "toma": "Comentario: «¿Y si a mí no me funciona?» · médica señala abajo"
+     }
+    ],
+    "palabras": 192,
+    "dur": "1:20"
+   }
+  ],
+  "dudas": null
+ },
+ {
+  "id": "a27",
+  "code": "S19",
+  "editor": 1,
+  "nivel": "Solución",
+  "nombre": "Relato: hice lo que me dijeron",
+  "formato": "Historia en primera persona",
+  "marca": "Tu carpeta (a27)",
+  "dias": null,
+  "share": null,
+  "video": "v/a27.mp4",
+  "poster": "p/a27.jpg",
+  "hook_original": "[0s] Me diagnosticaron hígado graso y me dijeron que dejara de tomar completamente. [4s] Hice exactamente lo que dijo el médico. [6s] Ojalá no lo hubiera hecho. En pantalla: «ME DIAGNOSTICARON» (sobre una ecografía)",
+  "hook_mentra": "Me diagnosticaron zumbido en el oído y me dijeron que me acostumbrara. Hice exactamente lo que dijo el médico. Ojalá no lo hubiera hecho.",
+  "original": "Un hombre cuenta en primera persona que hizo exactamente lo que le dijo el médico, no le sirvió, se pasó una madrugada buscando y encontró a alguien que le mostró otra salida; termina con 3D del mecanismo y el producto.",
+  "porque": "Arranca con un arrepentimiento («ojalá no lo hubiera hecho») que obliga a quedarse, y la historia con detalles concretos (día, hora, lugar) se siente vivida, no vendida.",
+  "copiar": [
+   "Una sola persona 55+ narrando en off y en selfie, en varias locaciones reales: consultorio, cocina, auto estacionado, notebook de madrugada, reloj de pared",
+   "Detalles concretos en cada frase: día de la semana, hora exacta, años que pasaron",
+   "Subtítulos en caja blanca con letra negra, dos o tres palabras por vez",
+   "Recién en la solución entran insertos 3D del oído por dentro",
+   "Cierra en selfie en la puerta de su casa, más tranquila"
+  ],
+  "opciones": [
+   {
+    "k": "A",
+    "com": "SE PUEDE REVERTIR (te dijeron que te acostumbres)",
+    "nivel": "Solución",
+    "idea": "Le hizo caso a quien le dijo que se acostumbre, perdió dos años y una madrugada se enteró de que se puede revertir.",
+    "titular": "No lleva: ya arranca diciendo «Me diagnosticaron zumbido en el oído»",
+    "partes": [
+     {
+      "t": "1 · Hook",
+      "d": "Me diagnosticaron zumbido en el oído y me dijeron que me acostumbrara. Hice exactamente lo que dijo el médico. Ojalá no lo hubiera hecho.",
+      "toma": "Placa «ME DIAGNOSTICARON» sobre una audiometría · hombre de 63 en selfie"
+     },
+     {
+      "t": "2 · Lo que ya probé",
+      "d": "Un martes el médico me dijo que me tenía que acostumbrar, y yo le hice caso. Ponía la radio todo el día para no escucharlo, y así estuve dos años. Hasta que una madrugada bajé a la cocina con una bronca bárbara, porque no podía dormir.",
+      "toma": "Consultorio borroso · radio en la mesada · cocina a oscuras, reloj 2:47"
+     },
+     {
+      "t": "3 · La solución de verdad",
+      "d": "Me puse a buscar en la computadora, y esa madrugada me enteré de que el zumbido en el oído se puede revertir. Así encontré Mentra. Tiene ginkgo biloba, que hace que le llegue más sangre al oído, y así el zumbido se va bajando.",
+      "toma": "Notebook en la cocina · 3D del oído por dentro con la sangre llegando"
+     },
+     {
+      "t": "4 · Qué noté y cuándo",
+      "d": "A las dos semanas noté que dormía mucho mejor. Y al mes el zumbido había aflojado muchísimo.",
+      "toma": "Durmiendo la siesta con la radio apagada"
+     },
+     {
+      "t": "5 · Si seguís igual, garantía y botón",
+      "d": "Si a vos también te dijeron que te acostumbres, no pierdas dos años con la radio prendida como yo. Y si vos no notás que baja en sesenta días, te van a devolver todo el dinero sin excusas. Tocá el link de acá abajo.",
+      "toma": "Selfie en la puerta de su casa"
+     }
+    ],
+    "palabras": 175,
+    "dur": "1:13"
+   }
+  ],
+  "dudas": null
+ },
+ {
+  "id": "a31",
+  "code": "S21",
+  "editor": 1,
+  "nivel": "Solución",
+  "nombre": "«Si te pasa esto, es…» ×3",
+  "formato": "3D médico + médico a cámara",
+  "marca": "Tu carpeta (a31)",
+  "dias": null,
+  "share": null,
+  "video": "v/a31.mp4",
+  "poster": "p/a31.jpg",
+  "hook_original": "[0s] Si te duele al ir al baño, son hemorroides. [2s] Si ves sangre cuando te limpias, son hemorroides. [5s] Si sentarte se siente como un castigo, son hemorroides. [8s] ¿Cómo pretendés solucionarlas si ni siquiera entendés qué es lo que realmente las causa? En pantalla (fija todo el video): «¿El Proctyl no te soluciona las hemorroides?»",
+  "hook_mentra": "Si te zumba cuando apagás la luz, es zumbido en el oído. Si escuchás un pitido cuando todo se calla, es zumbido en el oído. Si acostarte se siente como un castigo, es zumbido en el oído. ¿Cómo pretendés solucionarlo si ni siquiera entendés qué es lo que realmente lo causa?",
+  "original": "Tres frases «si te pasa X, son hemorroides» sobre 3D del cuerpo, una placa roja fija, un médico de brazos cruzados que explica por qué lo que te dieron calma unas horas y qué es lo que nadie te dice, con 3D de cada activo.",
+  "porque": "Las tres frases son tres espejos seguidos: el que se reconoce en una ya no se va. Después la pregunta «¿cómo lo vas a solucionar si no sabés de dónde viene?» abre la explicación.",
+  "copiar": [
+   "Apertura con tres frases cortas sobre 3D del oído por dentro, mismo molde repetido",
+   "Placa roja fija arriba del centro durante todo el video",
+   "Médico (IA) de ambo azul, brazos cruzados, sonriendo, en un consultorio con sillón negro",
+   "Insertos 3D del oído por dentro cuando se explica el riego (solo ginkgo: no hay un 3D por activo)",
+   "Subtítulos blancos chicos debajo de la placa roja",
+   "Inserto de lo que ya probó (tele, ventilador, caja de pastillas)"
+  ],
+  "opciones": [
+   {
+    "k": "A",
+    "com": "SE PUEDE REVERTIR (te dijeron que te acostumbres)",
+    "nivel": "Solución",
+    "idea": "Después de los tres espejos, el médico nombra el «te tenés que acostumbrar» y responde que se puede revertir.",
+    "titular": "¿La tele prendida no te soluciona el zumbido en el oído?",
+    "partes": [
+     {
+      "t": "1 · Hook",
+      "d": "Si te zumba cuando apagás la luz, es zumbido en el oído. Si escuchás un pitido cuando todo se calla, es zumbido en el oído. Si acostarte se siente como un castigo, es zumbido en el oído. ¿Cómo pretendés solucionarlo si ni siquiera entendés qué es lo que realmente lo causa?",
+      "toma": "3D del oído por dentro en cada frase · placa roja fija"
+     },
+     {
+      "t": "2 · Lo que ya probaste",
+      "d": "Seguro probaste con la tele prendida, que te sirve unas horas y nada más. Y encima te dijeron que te tenés que acostumbrar.",
+      "toma": "Insertos: tele prendida en el cuarto · médico de brazos cruzados"
+     },
+     {
+      "t": "3 · La solución de verdad",
+      "d": "Pero mirá, el zumbido en el oído se puede revertir. Mentra tiene ginkgo biloba, que hace que le llegue más sangre al oído, y así el zumbido se va bajando.",
+      "toma": "3D: la sangre llegando por los vasos del oído"
+     },
+     {
+      "t": "4 · Qué vas a notar y cuándo",
+      "d": "En general, a las dos semanas ya se nota que dormís mucho mejor. Y al mes el zumbido afloja muchísimo.",
+      "toma": "Médico a cámara"
+     },
+     {
+      "t": "5 · Si seguís igual, garantía y botón",
+      "d": "Si no hacés nada, esta noche, cuando apagues la luz, va a volver el pitido. Y si vos no notás que baja en sesenta días, te vamos a devolver todo el dinero sin excusas. Tocá el link de acá abajo.",
+      "toma": "Médico señala abajo"
+     }
+    ],
+    "palabras": 164,
+    "dur": "1:08"
+   }
+  ],
+  "dudas": null
+ },
+ {
+  "id": "a33",
+  "code": "S23",
+  "editor": 1,
+  "nivel": "Solución",
+  "nombre": "Médico con pizarra: apunta mal",
+  "formato": "Médico + pizarra dibujada",
+  "marca": "Tu carpeta (a33)",
+  "dias": null,
+  "share": null,
+  "video": "v/a33.mp4",
+  "poster": "p/a33.jpg",
+  "hook_original": "[0s] Hay una razón por la que la tamsulocina no te está funcionando. [4s] Está tratando el problema equivocado. En pantalla: «Un urólogo explica qué está haciendo que tu próstata se agrande» · pizarra: «OBJETIVO EQUIVOCADO»",
+  "hook_mentra": "Hay una razón por la que los grillos de YouTube no te están funcionando. Están tratando el problema equivocado.",
+  "original": "Un médico mayor de pie junto a una pizarra blanca explica que el remedio que tomás «trata el problema equivocado»; cada idea tiene su dibujo en la pizarra (el sistema, el círculo, sano vs. enfermo, remedios tachados, la solución, la garantía) y cierra con una frase tachada.",
+  "porque": "Decir que lo que ya usás apunta al lugar equivocado explica por qué no te sirvió sin culparte, y la pizarra que cambia en cada idea hace que una explicación técnica se entienda de un vistazo.",
+  "copiar": [
+   "Médico mayor (IA) de camisa, de pie al lado de una pizarra blanca, en un estudio con biblioteca, taza y cuadernos en la mesa",
+   "Una pizarra distinta por idea, dibujada a mano: flechas, oído con sus vasos, tachados con X roja, tildes verdes",
+   "Placa amarilla arriba solo en los primeros segundos",
+   "Subtítulos blancos con letra de serif, centrados",
+   "Cierre con una frase tachada en la pizarra y su reemplazo debajo"
+  ],
+  "opciones": [
+   {
+    "k": "A",
+    "com": "SE PUEDE REVERTIR (te dijeron que te acostumbres)",
+    "nivel": "Solución",
+    "idea": "Los grillos apuntan al lugar equivocado, y por eso te terminan diciendo que te acostumbres; apuntando bien, se puede revertir.",
+    "titular": "Un otorrino explica qué está haciendo que tu zumbido en el oído suene más fuerte",
+    "partes": [
+     {
+      "t": "1 · Hook",
+      "d": "Hay una razón por la que los grillos de YouTube no te están funcionando. Están tratando el problema equivocado.",
+      "toma": "Pizarra: «OBJETIVO EQUIVOCADO» con una flecha a «TAPAR» y X roja · placa arriba"
+     },
+     {
+      "t": "2 · Lo que ya probaste",
+      "d": "Mirá, los grillos ponen un ruido más fuerte arriba del pitido que tenés en el oído. Pero cuando se termina el video, el zumbido sigue igual que antes. Y como no te baja, te terminan diciendo que te tenés que acostumbrar.",
+      "toma": "Pizarra: celular con grillos arriba de una onda de pitido que sigue igual"
+     },
+     {
+      "t": "3 · La solución de verdad",
+      "d": "Pero el zumbido en el oído se puede revertir. Lo que pasa es que estabas apuntando al lugar equivocado. Mentra tiene ginkgo biloba, que hace que le llegue más sangre al oído, y así ese ruido molesto se va bajando.",
+      "toma": "Pizarra: oído dibujado con sus vasos y una flecha verde «MÁS SANGRE»"
+     },
+     {
+      "t": "4 · Qué vas a notar y cuándo",
+      "d": "Por lo general, a las dos semanas ya vas a estar durmiendo mucho mejor. Y al mes el zumbido afloja muchísimo.",
+      "toma": "Pizarra: «2 SEMANAS · 1 MES»"
+     },
+     {
+      "t": "5 · Si seguís igual, garantía y botón",
+      "d": "Si no hacés nada, esta noche vas a buscar otra vez los grillos. Y si vos no notás que baja en sesenta días, te vamos a devolver todo el dinero sin excusas. Tocá el link de acá abajo.",
+      "toma": "Pizarra: «ACOSTUMBRARTE» tachado y debajo «BAJARLO» con tilde verde"
+     }
+    ],
+    "palabras": 159,
+    "dur": "1:06"
+   }
+  ],
+  "dudas": null
+ },
+ {
+  "id": "g126929613",
+  "code": "PR01",
+  "editor": 1,
+  "nivel": "Producto",
+  "nombre": "La peor compra del año",
+  "formato": "UGC lifestyle con voz en off",
+  "marca": "Soovera",
+  "dias": 109,
+  "share": "https://app.gethookd.ai/share/ad/126929613?signature=134e0f5bd919080ba75cd21f5022f7e636720b18c2b02c33d510586b44875483",
+  "video": "v/g126929613.mp4",
+  "poster": "p/g126929613.jpg",
+  "hook_original": "[0s] Thermoreleaf was the worst purchase I made last year. [3s] Why? Because the ringing in my ears is almost gone.",
+  "hook_mentra": "Mentra fue la peor compra que hice el año pasado. ¿Por qué? Porque el zumbido en el oído casi desapareció.",
+  "original": "Una mujer arranca con el producto en la mano diciendo «fue la peor compra que hice el año pasado» y da vuelta el sentido («porque el ruido casi no está»); muestra su vida antes en el sillón, después afuera, el producto y cierra con descuento y garantía de sesenta días.",
+  "porque": "El reproche falso frena el scroll por curiosidad y la respuesta llega en tres segundos; después es pura vida cotidiana con el producto, ideal para quien ya lo conoce.",
+  "copiar": [
+   "Hook «peor compra» con el frasco en la mano, cara seria, en el living.",
+   "Voz en off de ella sobre escenas cotidianas: antes en el sillón con manta y la mano en la cara, después caminando afuera y sonriendo con los ojos cerrados.",
+   "Pregunta y respuesta en el arranque («¿Por qué? Porque…»).",
+   "Subtítulos blancos con borde negro al centro.",
+   "Cierre con el frasco saliendo de la caja y placa de oferta con sello de 60 días de garantía y botón.",
+   "Unos cuarenta segundos."
+  ],
+  "opciones": [
+   {
+    "k": "A",
+    "com": "SE PUEDE REVERTIR (te dijeron que te acostumbres)",
+    "nivel": "Producto",
+    "idea": "La «peor compra» de alguien que ya se había resignado a acostumbrarse: el giro es que el zumbido en el oído se podía revertir.",
+    "titular": "Este fin de año lo paso con el zumbido en el oído bajito",
+    "partes": [
+     {
+      "t": "1 · Hook",
+      "d": "Mentra fue la peor compra que hice el año pasado. ¿Por qué? Porque el zumbido en el oído casi desapareció.",
+      "toma": "Frasco en la mano, cara seria en el living; después sonríe."
+     },
+     {
+      "t": "2 · Qué es",
+      "d": "Durante años me dijeron que me tenía que acostumbrar, y yo ya me había resignado. Hasta que probé Mentra, que es un tratamiento natural para bajar el zumbido en el oído."
+     },
+     {
+      "t": "3 · Qué vas a vivir",
+      "d": "Y resulta que el zumbido en el oído se puede revertir. A las dos semanas ya dormía de corrido, y al mes me había aflojado muchísimo. Así que este fin de año me quedo hasta el brindis.",
+      "toma": "Antes: sillón con manta, mano en la oreja. Después: poniendo la mesa, riéndose."
+     },
+     {
+      "t": "4 · Prueba social",
+      "d": "Y no soy la única. Más de cinco mil personas en Argentina ya lo usan para bajarlo."
+     },
+     {
+      "t": "5 · Oferta y botón",
+      "d": "Así que no te tenés que acostumbrar. Si seguís esperando, esta noche te vas a acostar con el mismo pitido. Hasta hoy está el tres por dos, así que pagás dos y llevás tres meses de tratamiento. Además tenés envío gratis, tres cuotas sin interés y sesenta días de garantía. Tocá el link de acá abajo.",
+      "toma": "Placa: 3x2 · envío gratis · 3 cuotas sin interés · 60 días de garantía."
+     }
+    ],
+    "palabras": 161,
+    "dur": "1:07"
+   }
+  ],
+  "dudas": null
+ },
+ {
+  "id": "g153780024",
+  "code": "PR03",
+  "editor": 1,
+  "nivel": "Producto",
+  "nombre": "Entrevista callejera con micrófono",
+  "formato": "Entrevista en la calle",
+  "marca": "Eddie Langford",
+  "dias": 137,
+  "share": "https://app.gethookd.ai/share/ad/153780024?signature=fb76eb9c7c96e366be7ee42b058a60c09e8db5b285a1d9d92d03e05378bfd4ce",
+  "video": "v/g153780024.mp4",
+  "poster": "p/g153780024.jpg",
+  "hook_original": "[0s] So let me get this straight. [1s] You put a red light into your ears for four weeks [5s] and you're telling me your hearing loss is gone? [7s] Oh, yeah.",
+  "hook_mentra": "Entrevistador: A ver si entendí. ¿Usaste estas gotas cuatro semanas y me estás diciendo que el zumbido en el oído se te fue? Señora: Ah, sí.",
+  "original": "Un entrevistador con micrófono en una vereda arbolada le repregunta a una señora canosa «a ver si entendí, ¿usaste esto cuatro semanas y…?»; ella cuenta semana a semana cómo cambió y cierra con el descuento y la prueba sin riesgo.",
+  "porque": "Parece contenido real de la calle, no un anuncio; el entrevistador hace las preguntas del escéptico y ella contesta como cualquier vecina, con su línea de tiempo.",
+  "copiar": [
+   "Vereda arbolada con autos y edificios bajos, entrevistador de campera oscura con micrófono de mano, señora de 60+ con anteojos de sol y cartera cruzada.",
+   "Dos cámaras alternando: plano de los dos, primer plano de ella, contraplano de él preguntando.",
+   "Preguntas cortas del entrevistador: «¿y eso qué quiere decir?», «¿y hoy cómo estás?», «¿se lo recomendarías?».",
+   "Subtítulos palabra por palabra, blancos, con la palabra clave en amarillo o verde.",
+   "La oferta la dice ella al final, como dato que le pasaron.",
+   "Unos sesenta segundos."
+  ],
+  "opciones": [
+   {
+    "k": "A",
+    "com": "SE PUEDE REVERTIR (te dijeron que te acostumbres)",
+    "nivel": "Producto",
+    "idea": "La señora cuenta que hacía años le decían «acostumbrate, es la edad», y al entrevistador le confirma que se puede revertir.",
+    "titular": "Por el zumbido en el oído dejaste de seguir la charla familiar",
+    "partes": [
+     {
+      "t": "1 · Hook",
+      "d": "Entrevistador: A ver si entendí. ¿Usaste estas gotas cuatro semanas y me estás diciendo que el zumbido en el oído se te fue? Señora: Ah, sí.",
+      "toma": "Plano de los dos en la vereda arbolada; ella muestra el frasco."
+     },
+     {
+      "t": "2 · Antes",
+      "d": "Entrevistador: ¿Y cómo era antes? Señora: Mirá, hacía años que me decían que me tenía que acostumbrar, que era la edad. En la mesa del domingo me sentaba en la punta con el pitido, y al final me quedaba callada."
+     },
+     {
+      "t": "3 · Qué es y qué vas a vivir",
+      "d": "Entrevistador: ¿Y qué es? Señora: Es Mentra, un tratamiento natural para bajar el zumbido en el oído. A las dos semanas ya dormía mucho mejor, y a las cuatro el zumbido me había aflojado muchísimo. Y este domingo pude seguir toda la charla."
+     },
+     {
+      "t": "4 · Prueba social",
+      "d": "Entrevistador: ¿Lo recomendarías? Señora: Sí, totalmente. Mirá, más de cinco mil personas en Argentina ya lo usan para bajarlo. A mí me decían que me acostumbre, y resulta que el zumbido en el oído se puede revertir."
+     },
+     {
+      "t": "5 · Oferta y botón",
+      "d": "Señora: Si no hacés nada, el domingo te vas a volver a quedar callada. Hasta hoy está el tres por dos, así que pagás dos y llevás tres. Y encima tenés envío gratis, tres cuotas sin interés y sesenta días de garantía. Tocá el link de acá abajo.",
+      "toma": "Placa: 3x2 · envío gratis · 3 cuotas · 60 días de garantía."
+     }
+    ],
+    "palabras": 189,
+    "dur": "1:19"
+   }
+  ],
+  "dudas": null
+ },
+ {
+  "id": "g200634935",
+  "code": "PR05",
+  "editor": 1,
+  "nivel": "Producto",
+  "nombre": "Narrador cuenta su cambio día a día",
+  "formato": "Voz en off cinematográfica",
+  "marca": "Find Your Relief",
+  "dias": 44,
+  "share": "https://app.gethookd.ai/share/ad/200634935?signature=ddef65c943d46901987da996d638318886b21ec4abb17d1c5e70306d12846741",
+  "video": "v/g200634935.mp4",
+  "poster": "p/g200634935.jpg",
+  "hook_original": "[0s] The moment his neck meets the reliver neck device, something shifts. A gentle pulse begins [6s] moving through the deep muscles... En pantalla: «The moment his neck meets the RelivaNeck device something shifts.»",
+  "hook_mentra": "En el momento en que Mentra toca la lengua de Elsa, algo cambia.",
+  "original": "Voz en off en tercera persona narra el momento en que un hombre se pone el dispositivo, con animaciones 3D, y cómo cambia su vida a las 24 horas, el día cinco y las dos semanas, con escenas cotidianas; cierra con oferta y garantía.",
+  "porque": "Contar la historia de otro en presente hace que el espectador se vea a sí mismo sin sentirse vendido, y los dolores tan concretos (medir el volumen a las cinco, dormir con grillos de YouTube) vuelven creíble el cambio.",
+  "copiar": [
+   "Narrador en off con tono documental cálido, siempre en tercera persona («ella»), nadie habla a cámara",
+   "Placa del hook grande arriba (fondo rojo, letras blancas y amarillas) con la misma frase que dice el narrador, sobre una persona de 55+ real",
+   "Escenas cotidianas filmadas de la misma persona: la taza en la ventana, la cama, el jardín, el celular en la mano",
+   "Cada salto de tiempo con su escena (dos semanas, un mes, tres meses)",
+   "Captura de la página de garantía antes del cierre",
+   "Subtítulos chicos blancos con fondo gris, cierre con la persona de espaldas tranquila"
+  ],
+  "opciones": [
+   {
+    "k": "A",
+    "com": "SE PUEDE REVERTIR (te dijeron que te acostumbres)",
+    "nivel": "Producto",
+    "idea": "El narrador arranca con lo que le dijeron a Elsa durante años («acostumbrate, es la edad») y cuenta cómo descubre que no era para siempre.",
+    "titular": "En el momento en que Mentra toca su lengua, algo cambia en el zumbido en el oído",
+    "partes": [
+     {
+      "t": "1 · Hook",
+      "d": "En el momento en que Mentra toca la lengua de Elsa, algo cambia.",
+      "toma": "Placa roja con letras blancas y amarillas sobre señora de 63 en su casa"
+     },
+     {
+      "t": "2 · Qué es",
+      "d": "Durante años a Elsa le dijeron que se tenía que acostumbrar, que era la edad. Y ella casi se resigna. Hace mucho que se duerme con grillos de YouTube para no escuchar el pitido. Hasta que se entera de que el zumbido en el oído se puede revertir, y empieza con Mentra, que no tapa el ruido, lo va bajando.",
+      "toma": "Ella en la cama con el celular y el video de grillos; frasco en la mesita de luz"
+     },
+     {
+      "t": "3 · Qué vas a vivir",
+      "d": "A las dos semanas ya duerme mucho mejor. Y al mes el zumbido ya está muchísimo más bajo. Hasta que una noche apaga los grillos, porque el silencio de la pieza ya no le da miedo.",
+      "toma": "Ella apaga el celular y se acuesta tranquila"
+     },
+     {
+      "t": "4 · Prueba social",
+      "d": "Como ella, más de cinco mil personas en Argentina ya lo usan para bajarlo.",
+      "toma": "Placa «+5.000 en Argentina»"
+     },
+     {
+      "t": "5 · Oferta y botón",
+      "d": "Hasta hoy tenés el tres por dos, con envío gratis y tres cuotas sin interés. Y si vos no notás que baja, te vamos a devolver todo el dinero sin excusas. Si no hacés nada, esta noche vas a volver a buscar los grillos. Tocá el link de acá abajo.",
+      "toma": "Captura de garantía; ella de espaldas en la ventana"
+     }
+    ],
+    "palabras": 173,
+    "dur": "1:12"
+   }
+  ],
+  "dudas": null
+ },
+ {
+  "id": "a3",
+  "code": "PR07",
+  "editor": 1,
+  "nivel": "Producto",
+  "nombre": "Médico de podcast, uno por uno",
+  "formato": "Médico con micrófono",
+  "marca": "Tu carpeta (a3)",
+  "dias": null,
+  "share": null,
+  "video": "v/a3.mp4",
+  "poster": "p/a3.jpg",
+  "hook_original": "[0s] Si ya no se te para como antes es porque te faltan seis cosas, te las muestro una por [6s] una.",
+  "hook_mentra": "Si ya no dormís como antes por el zumbido en el oído, es porque te faltan tres cosas, te las muestro una por una.",
+  "original": "Médico con guardapolvo frente a un micrófono de podcast, fondo oscuro con libros, anuncia «te faltan seis cosas, te las muestro una por una»; las explica con inserts 3D y al final pone su frasco frente a varios frascos blancos: «antes de comprar seis frascos, mirá esto».",
+  "porque": "La autoridad del médico más la promesa de enumerar «una por una» retienen, y el frasco al lado de varios genéricos resume en una imagen «uno en vez de muchos».",
+  "copiar": [
+   "Médico (IA) con guardapolvo, estetoscopio y anteojos, micrófono de podcast en primer plano, fondo oscuro con plantas y libros",
+   "Inserts entre cada punto: despertador a las 03:15, persona 3D agarrándose la cabeza, pareja tranquila en la cama",
+   "Al presentar el producto, el frasco de Mentra en la mano y sobre la mesa lo que ya probó (pastillas para dormir, aparato de ruido blanco, tapones)",
+   "Palabra clave en caja amarilla al centro",
+   "Habla directo, tono de consulta, cierre con «y si tenés un amigo que está igual, mandáselo»"
+  ],
+  "opciones": [
+   {
+    "k": "A",
+    "com": "SE PUEDE REVERTIR (te dijeron que te acostumbres)",
+    "nivel": "Producto",
+    "idea": "El médico arranca el cuerpo con «te dijeron que es la edad y que te acostumbres» y lo da vuelta: no es para siempre, y te muestra qué recuperás.",
+    "titular": "Si ya no dormís como antes por el zumbido en el oído, mirá esto",
+    "partes": [
+     {
+      "t": "1 · Hook",
+      "d": "Si ya no dormís como antes por el zumbido en el oído, es porque te faltan tres cosas, te las muestro una por una.",
+      "toma": "Médico frente al micrófono de podcast"
+     },
+     {
+      "t": "2 · Qué es",
+      "d": "Seguro te dijeron que es la edad y que te tenés que acostumbrar. Pero el zumbido en el oído se puede revertir. Así que antes de comprar otra cosa, mirá esto. Esto es Mentra, que no lo tapa, lo va bajando.",
+      "toma": "Pone el frasco frente a pastillas para dormir, aparato de ruido blanco y tapones"
+     },
+     {
+      "t": "3 · Qué vas a vivir",
+      "d": "Lo primero que te falta es el sueño, y con Mentra a las dos semanas ya dormís mejor. Lo segundo es el silencio, porque al mes el zumbido afloja muchísimo. Y lo tercero es la calma, que vuelve cuando el pitido deja de ser lo primero que escuchás a la mañana.",
+      "toma": "Inserts: despertador 03:15, persona 3D aliviada, pareja de 65 durmiendo"
+     },
+     {
+      "t": "4 · Prueba social",
+      "d": "Ya son más de cinco mil personas en Argentina las que lo usan para bajarlo.",
+      "toma": "Placa «+5.000»"
+     },
+     {
+      "t": "5 · Oferta y botón",
+      "d": "Hasta hoy tenés el tres por dos, con envío gratis y tres cuotas sin interés. Y si vos no notás que baja, te vamos a devolver todo el dinero sin excusas. Si no hacés nada, esta noche el pitido va a estar igual. Tocá el link de acá abajo.",
+      "toma": "Médico con el frasco en la mano"
+     }
+    ],
+    "palabras": 180,
+    "dur": "1:15"
+   }
+  ],
+  "dudas": null
+ },
+ {
+  "id": "a10",
+  "code": "PR09",
+  "editor": 1,
+  "nivel": "Producto",
+  "nombre": "Médica con preguntas en placas",
+  "formato": "Médica a cámara",
+  "marca": "Tu carpeta (a10)",
+  "dias": null,
+  "share": null,
+  "video": "v/a10.mp4",
+  "poster": "p/a10.jpg",
+  "hook_original": "[0s] Si se te baja el amigo a mitad del acto y no se lo contaste a nadie, escúchame. [4s] Soy médica y te contesto las 13 preguntas que no te animas a hacer, mira. En pantalla: subtítulos palabra por palabra del audio («SI SE TE BAJA / DEL ACTO Y NO / SE LO CONTASTE A NADIE / ESCUCHAME»).",
+  "hook_mentra": "Si se te sube el zumbido en el oído a mitad de la noche y no se lo contaste a nadie, escuchame. Soy médica y te contesto las trece preguntas que no te animás a hacer, mirá.",
+  "original": "Una médica sentada en su consultorio, con el mate en el escritorio, contesta 13 preguntas numeradas sobre la erección; cada pregunta aparece en una placa blanca «PREGUNTA N».",
+  "porque": "Las placas ordenan el video y te dejan saltar a tu pregunta; la médica sentada y con mate se siente cercana y argentina.",
+  "copiar": [
+   "Médica de guardapolvo sentada en un consultorio chico, mate y recetario en el escritorio, plano medio",
+   "Cada pregunta en una placa blanca arriba con etiqueta amarilla «PREGUNTA 1»",
+   "B-rolls de escenas cotidianas que ilustran la pregunta (persona en la cama, frasco en la mano)",
+   "Cierre con el frasco sobre la mesada y el cartel escrito a mano con la oferta",
+   "Resumido a cinco preguntas para no pasar del minuto"
+  ],
+  "opciones": [
+   {
+    "k": "A",
+    "com": "SE PUEDE REVERTIR (te dijeron que te acostumbres)",
+    "nivel": "Producto",
+    "idea": "La pregunta uno en placa es «¿me tengo que acostumbrar?»: la médica arranca diciendo que no es para siempre.",
+    "titular": "A mitad de la noche el zumbido en el oído te despierta",
+    "partes": [
+     {
+      "t": "1 · Hook",
+      "d": "Si se te sube el zumbido en el oído a mitad de la noche y no se lo contaste a nadie, escuchame. Soy médica y te contesto las trece preguntas que no te animás a hacer, mirá.",
+      "toma": "Médica sentada con el mate en el escritorio"
+     },
+     {
+      "t": "2 · Pregunta uno · lo que te dijeron y qué es",
+      "d": "La primera pregunta es si te tenés que acostumbrar, como te dijeron. Y no, porque el zumbido en el oído se puede revertir. Para eso está Mentra, que no te tapa el ruido, te lo va bajando de a poco.",
+      "toma": "Placa «PREGUNTA 1 · ¿Me tengo que acostumbrar?»"
+     },
+     {
+      "t": "3 · Preguntas dos y tres · qué vas a vivir",
+      "d": "La segunda es si vas a volver a dormir de corrido. Y sí, por lo general a las dos semanas ya estás durmiendo mucho mejor. Y la tercera es qué pasa con el zumbido. Al mes ese ruido ya afloja muchísimo.",
+      "toma": "B-roll de una señora durmiendo de corrido"
+     },
+     {
+      "t": "4 · Pregunta cuatro · prueba social",
+      "d": "La cuarta es si lo usa alguien más. Y sí, más de cinco mil personas en Argentina ya lo usan para bajarlo."
+     },
+     {
+      "t": "5 · Pregunta cinco · oferta y botón",
+      "d": "La quinta es cómo lo pedís. Hoy está tres por dos, y tenés envío gratis a sucursal, tres cuotas sin interés y sesenta días de garantía. Pero si no hacés nada, esta noche te vas a despertar a las tres con el pitido en el oído. Tocá el link de acá abajo.",
+      "toma": "Frasco sobre la mesada con el cartel escrito a mano"
+     }
+    ],
+    "palabras": 192,
+    "dur": "1:20"
+   }
+  ],
+  "dudas": null
+ },
+ {
+  "id": "a18",
+  "code": "PR11",
+  "editor": 1,
+  "nivel": "Producto",
+  "nombre": "Médica explica mes por mes",
+  "formato": "Médica + pizarrón",
+  "marca": "Tu carpeta (a18)",
+  "dias": null,
+  "share": null,
+  "video": "v/a18.mp4",
+  "poster": "p/a18.jpg",
+  "hook_original": "«Me preguntan, ¿qué pasa si tomo Lipo tres meses, quiero bajar la panza y los kilos de más? Vamos con la explicación de qué hace el Lipo tomándolo tres meses y también qué pasa después, así dejamos dos dudas resueltas.» En pantalla (pizarra): «PANZA → KILOS DE MÁS» y «3 MESES → MES 1 → MES 2 → MES 3 → ¿Y DESPUÉS?»",
+  "hook_mentra": "Me preguntan, ¿qué pasa si tomo Mentra tres meses, quiero bajar el zumbido en el oído? Vamos con la explicación de qué hace Mentra tomándolo tres meses y también qué pasa después, así dejamos dos dudas resueltas.",
+  "original": "Una médica con guardapolvo y estetoscopio, parada al lado de una pizarra, responde «¿qué pasa si lo tomo tres meses?» escribiendo mes uno, mes dos, mes tres, y cierra con la oferta dibujada.",
+  "porque": "Le contesta al indeciso exactamente lo que va a vivir y cuándo, con autoridad médica y un pizarrón que ordena el tiempo; sirve para retargeting de gente que ya conoce el producto.",
+  "copiar": [
+   "Médica (IA) de unos cincuenta, guardapolvo blanco y estetoscopio, de pie al lado de una pizarra blanca, plano medio, ella mira a cámara",
+   "Escribe y señala con marcador rojo; letras a mano en negro, recuadros y flechas en rojo",
+   "Cortes cortos a B-roll real (persona durmiendo, alguien en su casa) entre las etapas",
+   "La última placa del pizarrón es la oferta dibujada (3x2, envío gratis, 3 cuotas, flecha a la tienda)",
+   "Subtítulos blancos chicos en el centro"
+  ],
+  "opciones": [
+   {
+    "k": "A",
+    "com": "SE PUEDE REVERTIR (te dijeron que te acostumbres)",
+    "nivel": "Producto",
+    "idea": "La médica arranca el cuerpo diciendo que no es para siempre aunque te hayan dicho que te acostumbres, y después ordena mes por mes lo que vas a vivir.",
+    "titular": "Zumbido en el oído → 3 meses → mes 1, mes 3 → ¿y después?",
+    "partes": [
+     {
+      "t": "1 · Hook",
+      "d": "Me preguntan, ¿qué pasa si tomo Mentra tres meses, quiero bajar el zumbido en el oído? Vamos con la explicación de qué hace Mentra tomándolo tres meses y también qué pasa después, así dejamos dos dudas resueltas.",
+      "toma": "Pizarra: «ZUMBIDO EN EL OÍDO → 3 MESES → MES 1 → MES 3 → ¿Y DESPUÉS?»"
+     },
+     {
+      "t": "2 · Qué es",
+      "d": "Lo primero que te quiero decir es que a muchos les dijeron que se tienen que acostumbrar, y no es así, porque el zumbido en el oído se puede revertir. Y Mentra justamente no lo tapa, sino que te lo va bajando de a poco.",
+      "toma": "Pizarra: «ACOSTUMBRATE» tachado en rojo + frasco dibujado"
+     },
+     {
+      "t": "3 · Qué vas a vivir",
+      "d": "Ahora vamos con lo que vas a ir notando. A las dos semanas ya dormís mucho mejor. Al mes vas a ver que el zumbido afloja muchísimo. Y a los tres meses la mayoría ya lo escucha mucho menos.",
+      "toma": "Pizarra: «MES 1 → DORMÍS MEJOR · AFLOJA» / «MES 3 → MUCHO MENOS» · B-roll señora despertándose tranquila"
+     },
+     {
+      "t": "4 · Prueba social",
+      "d": "Y esto no lo digo solo yo. Ya lo usan más de cinco mil personas en Argentina para bajarlo.",
+      "toma": "Pizarra: «+5.000 en Argentina»"
+     },
+     {
+      "t": "5 · Oferta y botón",
+      "d": "Hoy está el tres por dos, así que tenés los tres meses pagando dos. Además tenés envío gratis, tres cuotas sin interés y sesenta días de garantía. Si no hacés nada, mañana te vas a despertar otra vez con ese pitido en el oído. Así que tocá el link de acá abajo.",
+      "toma": "Pizarra con la oferta dibujada"
+     }
+    ],
+    "palabras": 192,
+    "dur": "1:20"
+   }
+  ],
+  "dudas": null
+ },
+ {
+  "id": "a23",
+  "code": "PR13",
+  "editor": 1,
+  "nivel": "Producto",
+  "nombre": "«Les pido perdón» + mensajes de clientes",
+  "formato": "Disculpa + varios testimonios",
+  "marca": "Tu carpeta (a23)",
+  "dias": null,
+  "share": null,
+  "video": "v/a23.mp4",
+  "poster": "p/a23.jpg",
+  "hook_original": "«Mirá acá que me preguntan acá, ¿cuánto tarda MenLab en hacer efecto? Y les tengo que pedir perdón a los 800 que compraron esta semana, porque les dije que tardaban dos meses, escuchá la verdad.» En pantalla: comentario «¿Cuánto tarda MenLab en hacer efecto?»",
+  "hook_mentra": "Mirá acá que me preguntan acá, ¿cuánto tarda Mentra en hacer efecto? Y les tengo que pedir perdón a los ochocientos que compraron esta semana, porque les dije que tardaba dos meses, escuchá la verdad.",
+  "original": "Responde el comentario «¿cuánto tarda en hacer efecto?» pidiendo perdón por haber dicho mal los tiempos; arma un montaje de varias personas distintas reaccionando a cámara, explica por qué, da los tiempos, los ingredientes y la oferta.",
+  "porque": "La disculpa es un giro inesperado que engancha, y el montaje de muchas caras distintas vale como prueba social masiva en pocos segundos.",
+  "copiar": [
+   "Arranca con la burbuja del comentario «¿Cuánto tarda Mentra en hacer efecto?» sobre una persona con el frasco en la mano",
+   "Montaje rápido de cuatro o cinco personas distintas de cincuenta y pico a setenta, cada una en su casa, diciendo una frase de su mensaje",
+   "Después habla un solo presentador (anteojos, remera oscura) a cámara, con las manos",
+   "B-roll de producto: frasco con fondo oscuro, placa final blanca de «3 cuotas sin interés»",
+   "Subtítulos negros sobre caja blanca, abajo del centro"
+  ],
+  "opciones": [
+   {
+    "k": "A",
+    "com": "SE PUEDE REVERTIR (te dijeron que te acostumbres)",
+    "nivel": "Producto",
+    "idea": "El primer mensaje es de alguien que ya se había resignado porque le dijeron que se acostumbre; lo primero que cambió fue el sueño.",
+    "titular": "¿Cuánto tarda Mentra en bajar el zumbido en el oído?",
+    "partes": [
+     {
+      "t": "1 · Hook",
+      "d": "Mirá acá que me preguntan acá, ¿cuánto tarda Mentra en hacer efecto? Y les tengo que pedir perdón a los ochocientos que compraron esta semana, porque les dije que tardaba dos meses, escuchá la verdad.",
+      "toma": "Burbuja: «¿Cuánto tarda Mentra en hacer efecto?» sobre señor con el frasco"
+     },
+     {
+      "t": "2 · Los mensajes (prueba social)",
+      "d": "«Me dijeron que me tenía que acostumbrar y yo ya me había resignado.» «Ahora me levanto al baño a las tres y me vuelvo a dormir enseguida.»",
+      "toma": "Montaje de tres o cuatro personas distintas, cada una dice una frase"
+     },
+     {
+      "t": "3 · Qué es",
+      "d": "Mirá, no te tenés que acostumbrar, porque el zumbido en el oído se puede revertir. Mentra no lo tapa, sino que te lo va bajando de a poco. Y ya lo usan más de cinco mil personas en Argentina.",
+      "toma": "Presentador a cámara"
+     },
+     {
+      "t": "4 · Qué vas a vivir",
+      "d": "Y acá va la verdad que les debía. Lo primero que cambia no es el zumbido, es el sueño. A las dos semanas ya dormís mucho mejor, y recién al mes el zumbido afloja muchísimo.",
+      "toma": "B-roll persona volviendo a la cama de madrugada y durmiéndose"
+     },
+     {
+      "t": "5 · Oferta y botón",
+      "d": "Hoy está el tres por dos, con envío gratis y tres cuotas sin interés, y además tenés sesenta días de garantía. Si no hacés nada, esta noche te vas a levantar a las tres con el mismo pitido. Así que tocá el link de acá abajo.",
+      "toma": "Frasco con fondo oscuro → placa blanca «3 cuotas sin interés»"
+     }
+    ],
+    "palabras": 182,
+    "dur": "1:16"
+   }
+  ],
+  "dudas": null
+ },
+ {
+  "id": "g199584393",
+  "code": "O01",
+  "editor": 1,
+  "nivel": "Oferta",
+  "nombre": "Fundador avisa que hay copias",
+  "formato": "Founder a cámara en escritorio",
+  "marca": "Aureva.es",
+  "dias": 34,
+  "share": "https://app.gethookd.ai/share/ad/199584393?signature=92a51b6f88e18646cd628361c9efef5a4219c9e589a724be675fe296d4a44150",
+  "video": "v/g199584393.mp4",
+  "poster": "p/g199584393.jpg",
+  "hook_original": "[0s] Si has comprado un Lumira en Amazon, para un momento, puede que no sea el nuestro. [5s] Somos el equipo de Aureba.",
+  "hook_mentra": "Si compraste Mentra en Mercado Libre, pará un momento, puede que no sea el nuestro. Somos el equipo de Mentra.",
+  "original": "La fundadora de Aureva, sentada en su escritorio, avisa que si compraste su producto en Amazon puede que no sea el original; muestra las copias, explica por qué no funcionan y manda a la única web oficial.",
+  "porque": "Arranca como un aviso, no como un anuncio, y convierte la duda «¿será trucho?» o «¿y si no me funciona?» en una razón para comprar en la tienda oficial.",
+  "copiar": [
+   "Fundador sentado en su escritorio, plano medio fijo, luz de ventana, biblioteca y compu atrás, manos sobre la mesa",
+   "Tono sereno de aviso, sin vender, como si grabara por obligación",
+   "Inserts de capturas de las publicaciones truchas con una cruz roja encima",
+   "Plano detalle del frasco original (ámbar, gotero negro, etiqueta crema y dorado) para que lo reconozcan",
+   "Captura de la tienda oficial y al final «Tocá acá abajo» con flecha",
+   "Subtítulos blancos con borde negro al centro de la pantalla"
+  ],
+  "opciones": [
+   {
+    "k": "A",
+    "com": "SE PUEDE REVERTIR (te dijeron que te acostumbres)",
+    "nivel": "Oferta",
+    "idea": "El aviso de las copias le habla al que ya probó todo y cree que es para siempre: no te tenés que acostumbrar, probalo en la tienda oficial con garantía.",
+    "titular": "Hay copias de Mentra para el zumbido en el oído dando vueltas",
+    "partes": [
+     {
+      "t": "1 · Hook",
+      "d": "Si compraste Mentra en Mercado Libre, pará un momento, puede que no sea el nuestro. Somos el equipo de Mentra.",
+      "toma": "Gonza en su escritorio, manos sobre la mesa"
+     },
+     {
+      "t": "2 · La objeción",
+      "d": "Grabamos este video porque nos están escribiendo personas que compraron una copia y no les hizo nada. Y ahora se creen lo que les dijeron siempre, que se tienen que acostumbrar al pitido.",
+      "toma": "Capturas de publicaciones truchas con cruz roja"
+     },
+     {
+      "t": "3 · La respuesta",
+      "d": "Y yo te quiero decir que no te tenés que acostumbrar, porque el zumbido en el oído se puede revertir. Si ya probaste de todo y tenés miedo de que no te funcione, probalo en la única tienda oficial, que es la del link de acá abajo. Tenés sesenta días para probarlo, y si vos no notás que baja, te vamos a devolver todo el dinero sin excusas.",
+      "toma": "Plano detalle del frasco original + sello «60 días de garantía»"
+     },
+     {
+      "t": "4 · La oferta",
+      "d": "Y hasta hoy tenés el tres por dos, con envío gratis y tres cuotas sin interés. Y eso una copia no te lo va a dar.",
+      "toma": "Placa: 3x2 · envío gratis · 3 cuotas"
+     },
+     {
+      "t": "5 · Botón",
+      "d": "Si no hacés nada, esta noche te vas a acostar otra vez con el pitido en el oído. Tocá el link de acá abajo.",
+      "toma": "Captura de la tienda oficial + «Tocá acá abajo» con flecha"
+     }
+    ],
+    "palabras": 171,
+    "dur": "1:11"
+   }
+  ],
+  "dudas": null
+ },
+ {
+  "id": "a8",
+  "code": "O03",
+  "editor": 1,
+  "nivel": "Oferta",
+  "nombre": "Dueño saca la última excusa",
+  "formato": "Dueño a cámara",
+  "marca": "Tu carpeta (a8)",
+  "dias": null,
+  "share": null,
+  "video": "v/a8.mp4",
+  "poster": "p/a8.jpg",
+  "hook_original": "[0s] Hace meses que no se te para y seguí sin comprarlo, [3s] te hablo yo, el dueño. [4s] Vengo a sacarte la última excusa. En pantalla: «¿HACE MESES QUE NO… SEGUÍS SIN COMPRARLO?» (tapan la palabra del problema) / «TE HABLO YO / EL DUEÑO / VENGO A SACARTE LA ÚLTIMA EXCUSA».",
+  "hook_mentra": "Hace meses que no se te baja el zumbido en el oído y seguís sin comprarlo. Te hablo yo, el dueño. Vengo a sacarte la última excusa.",
+  "original": "El dueño, en el depósito con autoelevadores y operarios atrás, le habla al que hace meses que lo necesita y no lo compró: «vengo a sacarte la última excusa», y tira oferta, garantía y cupón.",
+  "porque": "Nombra la demora del que ya lo vio y le saca de encima el riesgo con la cara del dueño; es retargeting puro y directo.",
+  "copiar": [
+   "Dueño con camisa y credencial colgada, en el depósito con gente y autoelevadores atrás, frasco en la mano",
+   "Se señala el pecho al decir «te hablo yo, el dueño»",
+   "Insertos rápidos: tres frascos sobre la mesa, cartel escrito a mano con la oferta, frasco en la mesada de la cocina",
+   "B-rolls cortos de clientes con el frasco en su casa",
+   "Subtítulo amarillo de dos o tres palabras, unos treinta segundos"
+  ],
+  "opciones": [
+   {
+    "k": "A",
+    "com": "SE PUEDE REVERTIR (te dijeron que te acostumbres)",
+    "nivel": "Oferta",
+    "idea": "La última excusa es «me dijeron que es para siempre, ¿y si no me funciona?»; el dueño se la saca con la garantía.",
+    "titular": "Hace meses que el zumbido en el oído no se te baja",
+    "partes": [
+     {
+      "t": "1 · Hook",
+      "d": "Hace meses que no se te baja el zumbido en el oído y seguís sin comprarlo. Te hablo yo, el dueño. Vengo a sacarte la última excusa.",
+      "toma": "Dueño en el depósito, se señala el pecho"
+     },
+     {
+      "t": "2 · La objeción",
+      "d": "Ya sé cuál es tu excusa. Probaste de todo y te dijeron que es para siempre, que te tenés que acostumbrar. Y seguro pensás «¿y si lo pido y a mí no me funciona?».",
+      "toma": "Dueño en el depósito, se señala el pecho"
+     },
+     {
+      "t": "3 · La respuesta",
+      "d": "Mirá, no te tenés que acostumbrar, porque el zumbido en el oído se puede revertir. Y para que no tengas más excusas, tenés sesenta días de garantía. Si vos no notás que baja, te vamos a devolver todo el dinero sin excusas. Acá el que se arriesga soy yo, no vos.",
+      "toma": "B-roll de una clienta con el frasco en su casa"
+     },
+     {
+      "t": "4 · La oferta",
+      "d": "Y hoy está tres por dos, así que te llevás tres frascos y pagás dos, que son justo los tres meses de tratamiento. Y encima tenés envío gratis a sucursal y tres cuotas sin interés.",
+      "toma": "Tres frascos sobre la mesa; cartel escrito a mano"
+     },
+     {
+      "t": "5 · Botón",
+      "d": "Si no hacés nada, esta noche te vas a volver a acostar con el mismo pitido en el oído. La promo es hasta hoy, así que tocá el link de acá abajo.",
+      "toma": "Vuelve al dueño, señala abajo"
+     }
+    ],
+    "palabras": 179,
+    "dur": "1:15"
+   }
+  ],
+  "dudas": null
+ },
+ {
+  "id": "a12",
+  "code": "O05",
+  "editor": 1,
+  "nivel": "Oferta",
+  "nombre": "Dueña eufórica anuncia el pack",
+  "formato": "Dueña en el depósito",
+  "marca": "Tu carpeta (a12)",
+  "dias": null,
+  "share": null,
+  "video": "v/a12.mp4",
+  "poster": "p/a12.jpg",
+  "hook_original": "[0s] a la espiña con las inspectoras, por Lipo, y hay que vaciar todo el depósito, [5s] tenemos 15 días para vaciarlo porque nos van a rescindir el contrato, se terminó el chiste. (La transcripción arranca cortada; ella con el puño en alto en el depósito.)",
+  "hook_mentra": "Estamos a las piñas con las inspectoras, por Mentra, y hay que vaciar todo el depósito. Tenemos quince días para vaciarlo porque nos van a rescindir el contrato, se terminó el chiste.",
+  "original": "La dueña, eufórica y con el puño en alto en el depósito, inventa que tienen que vaciarlo por una inspección, muestra una caja llena de frascos, anuncia fórmula nueva y empuja el «pack completo» con cuotas, envío y cupón.",
+  "porque": "La energía y el gesto teatral frenan el scroll, y la caja llena de frascos hace que llevar el pack se vea como lo normal.",
+  "copiar": [
+   "Dueña con buzo oscuro en el depósito, puño en alto al arrancar, gestos grandes y cara de «se terminó el chiste»",
+   "Sostiene una caja abierta con varios frascos adentro al presentar el pack",
+   "B-rolls cortos y lindos de bodegón (una señora tranquila en su living, una persona durmiendo)",
+   "Subtítulos blancos en minúscula, una o dos palabras",
+   "Ritmo muy rápido, cortes cada dos segundos"
+  ],
+  "opciones": [
+   {
+    "k": "A",
+    "com": "SE PUEDE REVERTIR (te dijeron que te acostumbres)",
+    "nivel": "Oferta",
+    "idea": "En el último día del tres por dos la dueña le contesta al que le dijeron que es para siempre: garantía y «no te tenés que acostumbrar».",
+    "titular": "Este fin de año brindá sin el zumbido en el oído al máximo",
+    "partes": [
+     {
+      "t": "1 · Hook",
+      "d": "Estamos a las piñas con las inspectoras, por Mentra, y hay que vaciar todo el depósito. Tenemos quince días para vaciarlo porque nos van a rescindir el contrato, se terminó el chiste.",
+      "toma": "Dueña con el puño en alto en el depósito"
+     },
+     {
+      "t": "2 · La objeción",
+      "d": "¿Y cuál es el plan para vaciar el depósito? ¿Te acordás de Mentra? Más de cinco mil personas en Argentina ya la usan para bajar el zumbido en el oído. Y ya sé lo que estás pensando, porque a vos te dijeron que es para siempre. Seguro te preguntás «¿y si a mí no me funciona?».",
+      "toma": "Dueña en el depósito, gesto de «pará»"
+     },
+     {
+      "t": "3 · La garantía",
+      "d": "Escuchame bien, que el zumbido en el oído se puede revertir y no te tenés que acostumbrar. Y para que te quedes tranquilo, tenés sesenta días de garantía. Si vos no notás que baja, te vamos a devolver todo el dinero sin excusas.",
+      "toma": "B-roll de una señora tranquila en su living"
+     },
+     {
+      "t": "4 · El pack",
+      "d": "Así que hoy te llevás el pack de tres frascos y pagás dos, que son justo los tres meses de tratamiento. Y encima tenés envío gratis a sucursal y tres cuotas sin interés.",
+      "toma": "Levanta la caja abierta con tres frascos"
+     },
+     {
+      "t": "5 · Vuelta al problema y botón",
+      "d": "Si no hacés nada, vas a brindar a las doce con el mismo pitido en el oído. Es hasta hoy nada más, así que tocá el link de acá abajo.",
+      "toma": "Dueña con el frasco, señala abajo"
+     }
+    ],
+    "palabras": 194,
+    "dur": "1:21"
+   }
+  ],
+  "dudas": null
+ },
+ {
+  "id": "a15",
+  "code": "O07",
+  "editor": 1,
+  "nivel": "Oferta",
+  "nombre": "Objeción «es caro» con cuentas",
+  "formato": "Caja de preguntas + cuentas",
+  "marca": "Tu carpeta (a15)",
+  "dias": null,
+  "share": null,
+  "video": "v/a15.mp4",
+  "poster": "p/a15.jpg",
+  "hook_original": "«Me interesó comprar Lipo, pero me pareció caro el precio. Te entiendo, pero para que hagamos las cuentas juntas, porque cuando las ves cambia todo.» En pantalla: caja de preguntas «Me interesó comprar LIPO, pero me pareció caro el precio.»",
+  "hook_mentra": "Me interesó comprar Mentra, pero me pareció caro el precio. Te entiendo, pero para que hagamos las cuentas juntas, porque cuando las ves cambia todo.",
+  "original": "Una mujer de la marca, sentada en un escritorio con estanterías llenas de frascos detrás, lee una caja de preguntas («me pareció caro») y hace las cuentas de lo que ya se gasta en cosas que no sirven.",
+  "porque": "Da vuelta la objeción del precio: compara contra la plata que ya se tira todos los meses en parches, y cierra con cuotas y envío gratis para que no quede excusa.",
+  "copiar": [
+   "Mujer de unos cuarenta a cincuenta años, campera oscura, escritorio con notebook, anotador y lapicera; atrás estanterías del depósito llenas de frascos ámbar de Mentra",
+   "Arranca con la caja de preguntas de Instagram en pantalla con la objeción textual",
+   "Frasco en primer plano sobre el escritorio todo el video; ella anota con la lapicera mientras suma",
+   "Un corte rápido a una escena de la vida real (lo que se gasta) y uno a una animación simple",
+   "Subtítulos blancos chicos en el centro; tono de charla, cálido, sin vender a los gritos"
+  ],
+  "opciones": [
+   {
+    "k": "A",
+    "com": "SE PUEDE REVERTIR (te dijeron que te acostumbres)",
+    "nivel": "Oferta",
+    "idea": "Lo caro no es Mentra: lo caro es seguir gastando porque te dijeron que es para siempre; la garantía saca el miedo a tirar plata otra vez.",
+    "titular": "Me interesó comprar Mentra para el zumbido en el oído, pero me pareció caro el precio",
+    "partes": [
+     {
+      "t": "1 · Hook",
+      "d": "Me interesó comprar Mentra, pero me pareció caro el precio. Te entiendo, pero para que hagamos las cuentas juntas, porque cuando las ves cambia todo.",
+      "toma": "Caja de preguntas: «Me interesó comprar Mentra, pero me pareció caro el precio.»"
+     },
+     {
+      "t": "2 · La objeción (las cuentas)",
+      "d": "Mirá, ya gastaste en la consulta, en el lavado de oídos y en la pastilla para dormir. Y encima te dijeron que es para siempre, que te tenés que acostumbrar. Así que es normal que pienses que vas a tirar la plata otra vez. Pero hagamos las cuentas. Con el tres por dos te llevás tres frascos por setenta y siete mil novecientos noventa pesos, y te duran tres meses. Eso te sale menos de novecientos pesos por día, menos que un café.",
+      "toma": "Ella anota en la libreta: «7.990 ÷ 90 días = menos de 00 por día» y dibuja un café tachado"
+     },
+     {
+      "t": "3 · La respuesta",
+      "d": "Por eso tenés sesenta días de garantía. Si vos no notás que baja, te vamos a devolver todo el dinero sin excusas. Y la verdad es que no te tenés que acostumbrar, porque el zumbido en el oído se puede revertir.",
+      "toma": "Frasco en primer plano · ella anota «60 días» y lo encierra en un círculo"
+     },
+     {
+      "t": "4 · La oferta",
+      "d": "Y acordate que pagás dos y te llevás tres, con envío gratis, y lo podés pagar en tres cuotas sin interés de veinticinco mil novecientos noventa y siete pesos. Eso sí, la oferta es solo hasta hoy.",
+      "toma": "Placa 3x2 · 7.990 · 3 cuotas de 5.997 · envío gratis · 60 días"
+     },
+     {
+      "t": "5 · Botón",
+      "d": "Si no hacés nada, esta noche vas a seguir con el mismo pitido en el oído. Así que tocá el link de acá abajo.",
+      "toma": "Ella a cámara"
+     }
+    ],
+    "palabras": 210,
+    "dur": "1:28"
+   }
+  ],
+  "dudas": null
+ },
+ {
+  "id": "a29",
+  "code": "O09",
+  "editor": 1,
+  "nivel": "Oferta",
+  "nombre": "Ráfaga de preguntas sí o no",
+  "formato": "Mujer + vasos SÍ/NO",
+  "marca": "Tu carpeta (a29)",
+  "dias": null,
+  "share": null,
+  "video": "v/a29.mp4",
+  "poster": "p/a29.jpg",
+  "hook_original": "[0s] ¿Ayuda a planar la panza? Sí. ¿Tenés que hacer ejercicio? No. ¿Ayuda con la hinchazón? Sí. En pantalla: «Hepatex», «SI ✅», «NO ❌»",
+  "hook_mentra": "¿Ayuda a bajar el zumbido en el oído? Sí. ¿Tenés que hacer ejercicio? No. ¿Ayuda a dormir mejor? Sí.",
+  "original": "Una mujer en la mesa de su casa, con el frasco en la mano y dos vasos con carteles SÍ y NO, contesta una ráfaga de preguntas rápidas sobre el producto y termina con la oferta.",
+  "porque": "Responde todas las objeciones en un minuto sin que parezca venta, y el sí/no rapidísimo con un gesto en cada respuesta engancha como un juego.",
+  "copiar": [
+   "Mujer 55+ sentada a la mesa del comedor, plano medio, reloj de pared y lámpara atrás",
+   "Dos vasos de color sobre la mesa con carteles «SÍ ✓» y «NO ✗», y el nombre Mentra en una etiqueta verde arriba del frasco",
+   "En cada respuesta mete una ficha o un papelito en el vaso que corresponde (no echar gotas: no mostramos cómo se toma)",
+   "Ritmo rapidísimo, una pregunta cada 2 s, cortes secos",
+   "Al final deja los vasos, levanta el frasco y habla de la oferta con subtítulos blancos en caja negra"
+  ],
+  "opciones": [
+   {
+    "k": "A",
+    "com": "SE PUEDE REVERTIR (te dijeron que te acostumbres)",
+    "nivel": "Oferta",
+    "idea": "La ráfaga de sí/no contesta la objeción «ya probé todo y me dijeron que es para siempre»: garantía, se puede revertir y oferta.",
+    "titular": "No lleva placa roja: en pantalla solo «Mentra», «SÍ ✅» y «NO ❌», como el original",
+    "partes": [
+     {
+      "t": "1 · Hook",
+      "d": "¿Ayuda a bajar el zumbido en el oído? Sí. ¿Tenés que hacer ejercicio? No. ¿Ayuda a dormir mejor? Sí.",
+      "toma": "Fichas al vaso SÍ, al vaso NO y al vaso SÍ, una por pregunta"
+     },
+     {
+      "t": "2 · La objeción",
+      "d": "¿Ya probaste de todo y te dijeron que es para siempre? Sí, a mí también me lo dijeron. ¿Y si a vos tampoco te funciona?",
+      "toma": "Ficha al vaso SÍ, mira a cámara"
+     },
+     {
+      "t": "3 · La respuesta",
+      "d": "Si vos no notás que baja en sesenta días, te vamos a devolver todo el dinero sin excusas. ¿Te tenés que acostumbrar al pitido? No, porque el zumbido en el oído se puede revertir. ¿Lo usan más de cinco mil personas en Argentina? Sí, y ya lo usan para bajarlo.",
+      "toma": "Escudo dorado «60 días» · ficha al vaso NO · ficha al vaso SÍ"
+     },
+     {
+      "t": "4 · La oferta",
+      "d": "¿Llevás tres y pagás dos? Sí, y te alcanza para los tres meses de tratamiento. ¿Tenés envío gratis y tres cuotas sin interés? Sí, las dos cosas.",
+      "toma": "Levanta el frasco ámbar, subtítulo «3x2 · envío gratis · 3 cuotas · 60 días»"
+     },
+     {
+      "t": "5 · Vuelta al problema y botón",
+      "d": "¿Vas a seguir acostándote con el mismo pitido en el oído? No, ya no. Así que esto es Mentra, y el tres por dos es solamente hasta hoy. Tocá el link de acá abajo.",
+      "toma": "Señala abajo"
+     }
+    ],
+    "palabras": 155,
+    "dur": "1:05"
+   }
+  ],
+  "dudas": null
+ }
+]

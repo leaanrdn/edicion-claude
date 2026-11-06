@@ -1,3 +1,5 @@
+> ⛔ VENCIDO (06-11): NO usar de plantilla. Brief vigente: `guiones/REPLICAS-LEAN/_BRIEF-AGENTES-PLANOS.md` (b-roll por FUNCIÓN 03-11, nunca «Static camera» 31-10, noche vale 08-10, sin canas 03-11, «ugc, iphone shot.» 03-11).
+
 # Brief común — prompts plano a plano de R74 + R75 (réplicas, 07-10)
 
 Sos un agente que escribe los PROMPTS DE B-ROLL de piezas de un doc de producción (Mentra Labs: gotero
