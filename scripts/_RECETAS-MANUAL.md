@@ -207,6 +207,7 @@ Cuando arriba del pelo quedan < ~230 px (espacio_libre: «y 230-3xx») y el titu
 - ROJO ACEPTADO EN LA ENTREGA (11-10): `<pieza>/edit/rojos_entrega.json` = `{"micro_plano"|"broll_3s": {"aceptado","nota","lineas":["!! MICRO-PLANO 17.692-17.700 = …"]}}` (copiar las líneas `!!` del `_ROJO.md`). Sólo las ETAPAS (`etapa_pieza.py av`, o sea `editar.py --desde subs` sin `--sin-etapas`) lo leen: si TODAS las líneas `!!` actuales están en el registro (mismo texto, números ±0,034 s) → `OK — rojo aceptado en la entrega (igual): micro_plano ×3` y sigue; una línea nueva/distinta → ROJO como siempre. El cierre completo NO lo usa (sigue rojo). Hoy: R74 ad2 (micro_plano ×3) y ad3 (micro_plano ×1, broll_3s ×1). Piezas nuevas: no se registra nada (gates NO declarables).
 - `python scripts/verificar/micro_plano.py --video X.mp4` → sólo scene-detect (completos / reportes, sin timeline). Registrado en `cierre_pieza.py` (`--solo cierre`) y, desde 11-10, en la etapa `av` (antes de subs, sobre `av_nosubs.mp4`).
 - Rojo → `plan_broll.py` estira solo el último cutaway al fin del video; si no puede, `COLA_AROLL_MICRO` con las 3 salidas (correr el inicio a otra minipausa · recortar la cola de silencio · terminar en a-roll ≥ 0,3 s). `hook_mas_cuerpo.py` imprime `!! MICRO-PLANO` si la costura (hook_fin ±1,5 s) tiene dos cortes a < 0,3 s.
+- (18-11, H77 ad3 «corte bug 0:41») también cuenta el corte de una PAUSA INTERNA recortada (`removed` con s > 0) si el cuadro SALTA (luma media abs ≥ max(4, 3 × mediana ±0,5 s)): flash de 1-7 cuadros de otra pose. En rojo deja `Downloads/MUESTRA-<T>-<p>-micro_plano.png` (tira de cuadros consecutivos; nunca pisa una). Apagar: `--sin-pausas` (sólo esa parte) · `--sin-muestra` (sin PNG). La causa de raíz se arregló en `build.py::absorber_pedazo_cola` (test `test_pedazo_cola.py`); este rojo queda de alarma.
 
 ### titulos_marca.py (10-10 MAQUETA-1009; fuera del índice generado por tope de tamaño)
 `scripts/presets/titulos_marca.py <video> <config.json> <salida.mp4>` (correr con `.venv-voz/Scripts/python.exe`: pide `fitz`)
@@ -415,3 +416,17 @@ Pedido de Leandro 30-10: 2 inserts de video A LA VEZ, uno a cada lado de la cabe
 - Lo usa el agente `editor` (nunca `_RECETAS.md` entero). Test: `scripts/verificar/test_ficha_sola.py`.
 - `ficha_pieza.py` (mismo día): la ficha trae «Cortes de ESTA pieza» (réplica o no; números de SU ref), «Subtítulo de ESTA
   pieza» y «Endcard de ESTA pieza» (largo por ffprobe); el editor no lee `reglas/` ni el RUNBOOK.
+
+### voz_vs_ficha.py — sexo de la voz por toma (18-11, HERRAMIENTA H77; gate del cierre, NO declarable)
+`scripts/verificar/voz_vs_ficha.py`
+- `python -P scripts/verificar/voz_vs_ficha.py <T> <p>` (lo que corre el cierre y la etapa `av`: `edit/spine.wav` por toma del timeline) · `--video <mp4>` audita un final (aísla la voz con `.venv-voz`) · `--clip <mp4> --esperado mujer|hombre` = un clip de Flow ANTES de editar (frenarlo en el pick).
+- Medida: graves E(60-160)/E(60-1000 Hz), mediana por toma. Mujer esperada → ROJO si ≥ 0,035 (mujeres ≤ 0,015). Hombre esperado → ROJO sólo si graves < 0,002 Y F0 P50 > 200 Y P10 > 165.
+- Sexo esperado: `_edicion.json[adN].voz_sexo` ("mujer"|"hombre"|"mixta"|{"GRUPO": …}) → cola de Flow → guion → doc de bloques → PLANOS. Sin dato → no aplica (rc 0). **Apagar: `"voz_sexo": "mixta"`.**
+- Rojo = la toma salió de Veo con la voz del otro sexo → otra toma (no se arregla en edición). Test: `test_voz_vs_ficha.py`.
+
+### audio_vs_sub.py — el sub quemado contra lo que DICE el audio (18-11, HERRAMIENTA H77; gate del cierre, NO declarable)
+`scripts/verificar/audio_vs_sub.py`
+- `python -P scripts/verificar/audio_vs_sub.py <T> <p>` (entregable + `edit/master.ass`) · `--video <mp4>` otro final · `--ass <master.ass>` otro .ass. rc 0 verde/no aplica · rc 1 «!! AUDIO≠SUB t=…».
+- Audio = `coherencia.transcribir_entregable` (Whisper medium SIN prompt, misma caché) · sub = `subs_vs_guion.leer_ass`. Lo que el audio dice y el sub no muestra NO cuenta. Candidato = palabra de contenido/número/repetida pegada que el sub muestra y el audio no; se re-oye AISLADA (`coherencia.texto_aislado`, ≥ 2 s) y es ROJO si se oye menos veces de las que se muestra.
+- Sólo en el cierre completo (carril GPU). Sin clave de apagado (NO declarable); pieza sin voz = `"sin_voz": true`; falso rojo repetido de Whisper → `scripts/verificar/coherencia_equivalencias.json`.
+- Rojo con «viene del `fix` …» = un `fix` del job cambió lo que se DICE (el fix es sólo para lo que Whisper escribe mal) → sacar el fix u otra toma. Rojo «para para» / «lados. lados» = palabra duplicada en el timeline (cola de un corte) → sacar el duplicado. Test: `test_audio_vs_sub.py`.

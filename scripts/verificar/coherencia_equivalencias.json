@@ -19,7 +19,9 @@
     "pitio"
   ],
   "ginkgo": [
-    "chingo"
+    "chingo",
+    "shingo",
+    "djingo"
   ],
-  "_nota_ginkgo": "16-11 (H74 ad3): Whisper medium escribe «chingo» por «ginkgo» (8 veces en los crudos) — test_coherencia_fp.py"
+  "_nota_ginkgo": "16-11 (H74 ad3): Whisper medium escribe «chingo» por «ginkgo» (8 veces en los crudos) — test_coherencia_fp.py · 18-11 (audio_vs_sub, H71-LEAN ad1 «Shingo Biloba»): + shingo/djingo, grafías que los `fix` de los jobs H7x corregían a mano y la fonética no junta (jingo/xingo/jinggo ya suenan igual; «gingo» NO va: test_coherencia_fp lo trata como palabra cortada)"
 }

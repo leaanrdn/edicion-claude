@@ -14,6 +14,13 @@ un cutaway full (ahí no se ven). Largo del video = el del mp4 entregable. Sin e
 Confirmación con scene-detect de ffmpeg (`select='gt(scene,0.25)',showinfo`): los cortes detectados a < 0,3 s entre sí o
 del inicio/fin; los pares que son la LUZ del fx (mismo flash: ráfaga de cuadros contiguos) se fusionan en uno. En el modo
 gate un micro-plano que sólo ve scene-detect se AVISA (⚠); sólo el de timeline pone rojo.
+
+18-11 (H77 ad3 «corte bug en 0:41», Leandro): el corte de una PAUSA INTERNA recortada (timeline `removed` con s > 0) también
+es un corte visible si la pose salta — y no estaba en la lista: 7 cuadros (V2) y 1 cuadro (V3 entregado, 41,800 s) de otra
+pose antes de la costura pasaron verdes (scene-detect no lo ve: el salto da ≈ 13,8 de luma, bajo 0,25; `cuadro_intruso`
+sólo ve A→B→A y esto es A→B→C). Ahora `cortes_timeline(e, dur, video)` suma cada pausa interna cuyo cuadro SALTA
+(luma media abs 108×192 ≥ max(4, 3 × la mediana de ±0,5 s)) y el rojo lleva su MUESTRA sola (tira de cuadros consecutivos,
+`Downloads/MUESTRA-<T>-<pieza>-micro_plano.png`, nunca pisa una). Apagar sólo esto: `--sin-pausas`.
 """
 import json
 import re
@@ -29,6 +36,9 @@ sys.path.insert(0, str(AQUI))
 sys.path.insert(0, str(EDIC / "scripts" / "comun"))
 PISO = 0.3
 TOL = 0.004
+POSE_MIN = 4.0      # luma media abs (108×192) de un salto de pose visible: ad3 V3 13,8; cuerpo que habla ≈ 1-2
+POSE_REL = 3.0      # … y ≥ 3× el movimiento normal de ese tramo (mediana de ±0,5 s sin el salto)
+CORTE_LUMA = 20.0   # ≥ esto es un corte de plano (otro clip), no cuenta para la mediana
 
 
 def _dlx(n, estricto=False):
@@ -80,8 +90,60 @@ def micros_de_cortes(cortes, dur, piso=PISO):
     return [(round(a, 3), round(b, 3)) for a, b in zip(pts, pts[1:]) if b - a < piso - TOL]
 
 
-def cortes_timeline(e, dur):
-    """cortes VISIBLES según la composición real. → (cortes, descripcion)"""
+def cortes_pausa(tl):
+    """[(t, toma)] del corte de cada PAUSA INTERNA recortada (`removed` con s > 0, antes de a1) en el tiempo del
+    entregable: out0 + lo que quedó de la toma antes de la pausa (mismo `remap` que build.py)."""
+    o = float(tl.get("prefijo_s") or 0.0)
+    out = []
+    for t in tl.get("takes", []):
+        rm = []
+        for s, e_ in sorted((float(s), float(e_)) for s, e_ in (t.get("removed") or [])):
+            if rm and s <= rm[-1][1] + 1e-6:
+                rm[-1] = (rm[-1][0], max(rm[-1][1], e_))
+            else:
+                rm.append((s, e_))
+        a1 = float(t.get("a1") or 0.0)
+        for s, _ in rm:
+            if s <= 0.0 or s >= a1:
+                continue
+            antes = sum(min(e2, s) - s2 for s2, e2 in rm if s2 < s)
+            out.append((round(float(t.get("out0", 0)) + o + s - antes, 3), str(t.get("m") or t.get("i"))))
+    return out
+
+
+def difs_luma(v, fps=30):
+    """d[k] = luma media abs entre el cuadro k y el k-1 (108×192, gris) de todo el video."""
+    import numpy as np
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(v), "-vf", f"fps={fps},scale=108:192,format=gray",
+                          "-f", "rawvideo", "-"], capture_output=True).stdout
+    f = np.frombuffer(raw, np.uint8)[: len(raw) // (108 * 192) * 108 * 192].reshape(-1, 192, 108).astype(np.float32)
+    d = np.zeros(len(f), np.float32)
+    if len(f) > 1:
+        d[1:] = np.abs(f[1:] - f[:-1]).mean(axis=(1, 2))
+    return d
+
+
+def salto_pose(d, t, fps=30, otros=()):
+    """¿el cuadro del corte en `t` SALTA? → (sí/no, valor, base). Mira k-1..k+1 (el corte cae ±1 cuadro) SIN los cuadros
+    de los `otros` cortes (H77 ad2 53,08: la pausa a 0,6 cuadros de la costura tomaba el salto de la costura)."""
+    import numpy as np
+    k = int(round(t * fps))
+    if k < 1 or k >= len(d):
+        return False, 0.0, 0.0
+    fuera = {int(round(c * fps)) for c in otros}
+    ven = [float(d[j]) for j in range(max(1, k - 1), min(len(d), k + 2)) if j not in fuera]
+    if not ven:
+        return False, 0.0, 0.0
+    v = max(ven)
+    zona = [float(d[j]) for j in range(max(1, k - fps // 2), min(len(d), k + fps // 2 + 1))
+            if abs(j - k) > 2 and d[j] < CORTE_LUMA]
+    base = float(np.median(zona)) if zona else 1.0
+    return v >= max(POSE_MIN, POSE_REL * base), v, base
+
+
+def cortes_timeline(e, dur, video=None, detalle=None):
+    """cortes VISIBLES según la composición real. → (cortes, descripcion)
+    `video`: además, el corte de cada pausa interna recortada cuya pose SALTA (18-11); `detalle` {t: texto} los nombra."""
     import bordes_broll as BB
     tr, _ = BB.tramos(e)
     full = [(a, b) for a, b, m in tr if m == "full"]
@@ -110,6 +172,17 @@ def cortes_timeline(e, dur):
             x = float(t.get("out0", 0)) + o
             if x > 0.05 and not any(a + TOL < x < b - TOL for a, b in full):
                 cortes.append(x)
+        if video is not None:
+            d_ = difs_luma(video)
+            otros = list(cortes)
+            for x, toma in cortes_pausa(tl):
+                if x <= 0.05 or x >= dur - TOL or any(a + TOL < x < b - TOL for a, b in full):
+                    continue
+                si, val, base = salto_pose(d_, x, otros=otros)
+                if si:
+                    cortes.append(x)
+                    if detalle is not None:
+                        detalle[round(x, 3)] = f"pausa interna de {toma[:28]}: la pose salta {val:.1f} (normal {base:.1f})"
     except (OSError, ValueError):
         pass
     # dedupe (un b-roll que sale donde entra otro = UN corte)
@@ -118,6 +191,24 @@ def cortes_timeline(e, dur):
         if not cs or c - cs[-1] > TOL:
             cs.append(round(c, 3))
     return cs
+
+
+def tira_rojos(v, micros, proy, ad, fps=30, maximo=4, out=None):
+    """MUESTRA sola del rojo (18-11): por cada micro-plano, 6 cuadros CONSECUTIVOS (2 antes · el plano · 1-2 después),
+    «cuadro N · t s» arriba. Nombre libre de `muestra_rojo.salida_libre` (nunca pisa una MUESTRA)."""
+    import muestra_rojo as MR
+    from hoja_contacto import hoja_contacto
+    items = []
+    for t0, t1 in micros[:maximo]:
+        k0, k1 = int(round(t0 * fps)), int(round(t1 * fps))
+        ks = sorted({k for k in (k0 - 2, k0 - 1, k0, k1 - 1, k1, k1 + 1) if k >= 0})
+        while len(ks) < 6:
+            ks.append(ks[-1] + 1)
+        # -ss justo ANTES del pts del cuadro k (con +0,001 ffmpeg daba el k+1: la tira corría un cuadro)
+        items += [(max(0.0, k / fps - 0.004), f"cuadro {k} · {k / fps:.3f} s" + (" · PLANO" if k0 <= k < k1 else ""))
+                  for k in ks[:6]]
+    out = out or MR.salida_libre(MR.TN.DL, proy, ad, "micro_plano")
+    return out if hoja_contacto(v, items, out, ancho=216, alto=384) else None
 
 
 def main():
@@ -151,14 +242,19 @@ def main():
     d = dur_video(v)
     e = proy / ad / "edit"
     rojos = []
+    micros = []
     n_tl = None
     if (e / "timeline.json").exists():
         try:
-            ct = cortes_timeline(e, d)
+            det = {}
+            ct = cortes_timeline(e, d, None if "--sin-pausas" in a else v, det)
             n_tl = len(ct)
             for t0, t1 in micros_de_cortes(ct, d):
                 donde = "FIN del video" if abs(t1 - d) < 0.01 else ("INICIO del video" if t0 == 0 else "entre dos cortes")
-                rojos.append(f"MICRO-PLANO {t0:.3f}-{t1:.3f} = {t1 - t0:.3f} s ({round((t1 - t0) * 30)} cuadros, {donde}; piso {PISO} s)")
+                pz = [det[x] for x in (round(t0, 3), round(t1, 3)) if x in det]
+                micros.append((t0, t1))
+                rojos.append(f"MICRO-PLANO {t0:.3f}-{t1:.3f} = {t1 - t0:.3f} s ({round((t1 - t0) * 30)} cuadros, {donde}; piso {PISO} s)"
+                             + (f" · SALTO DE POSE: {pz[0]} (corte bug: fin de toma por onda, build.py absorber_pedazo_cola)" if pz else ""))
         except Exception as ex:  # noqa: BLE001
             print(f"  ⚠ timeline no medible ({type(ex).__name__}: {ex}); sólo scene-detect")
     sc_av = []
@@ -172,6 +268,11 @@ def main():
         print("  !! " + r)
     for r in sc_av:
         print("  ⚠ " + r)
+    if micros and "--sin-muestra" not in a:
+        try:
+            print(f"  MUESTRA {tira_rojos(v, micros, proy, ad)}")
+        except Exception as ex:  # noqa: BLE001
+            print(f"  ⚠ no pude armar la MUESTRA ({type(ex).__name__}: {ex})")
     print(f"micro_plano {proy.name}/{ad}: {d:.3f} s · {n_tl if n_tl is not None else '?'} cortes de timeline · {len(rojos)} micro-plano(s) < {PISO} s"
           + ("  → ROJO (NO declarable: estirar el último cutaway hasta el fin o terminar en a-roll ≥ 0,3 s; ver scripts/_RECETAS.md)" if rojos else " · OK"))
     sys.exit(1 if rojos else 0)

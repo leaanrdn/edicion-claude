@@ -436,6 +436,18 @@ def dicho_aislado(src, ini, fin, buscadas):
     """Re-transcribe el tramo AISLADO (±0,25 s y, desde 16-11, ≥ CONTEXTO_MIN de audio); ¿aparecen ≥ 70 % de las buscadas?"""
     if fin - ini < 0.12:
         return False                                          # no hay lugar en el audio para esas palabras
+    texto, _, _ = texto_aislado(src, ini, fin)
+    oidas = norm_tokens(texto)
+    if not buscadas:
+        return True
+    hit = sum(1 for b in buscadas if any(parecido(b, o) >= PAREJA for o in oidas))
+    return hit / len(buscadas) >= 0.7
+
+
+def texto_aislado(src, ini, fin):
+    """(texto, ini, fin) del tramo re-transcripto AISLADO, con el relleno de contexto ya aplicado (ini/fin = lo que se oyó).
+    18-11: separado de `dicho_aislado` para `audio_vs_sub.py` (cuenta CUÁNTAS veces se oye una palabra; el «≥ 70 % de las
+    buscadas» con `parecido` ≥ 0,70 da por oída «respondimos» cuando se dice «respondo»). Misma caché por ventana."""
     # 16-11 (H77 ad6): el hueco ±0,25 s eran 0,64 s y Whisper devolvió «» con «lado» dicho → ≥ CONTEXTO_MIN de audio
     pad = max(0.25, (CONTEXTO_MIN - (fin - ini)) / 2)
     ini, fin = max(0.0, ini - pad), fin + pad
@@ -464,11 +476,7 @@ def dicho_aislado(src, ini, fin, buscadas):
                 cf.write_text(json.dumps({"text": texto}, ensure_ascii=False), encoding="utf-8")
             except OSError:
                 pass
-    oidas = norm_tokens(texto)
-    if not buscadas:
-        return True
-    hit = sum(1 for b in buscadas if any(parecido(b, o) >= PAREJA for o in oidas))
-    return hit / len(buscadas) >= 0.7
+    return texto, ini, fin
 
 
 # ───────────────────────────────────────────────────────────── main

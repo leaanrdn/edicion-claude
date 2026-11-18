@@ -40,6 +40,8 @@ reinventa ninguna):
   11. tamano_texto.py <entregable> <referencia>  (04-10: texto ≥ 85 % del de SU referencia + piso de lectura; OCR
       local con `.venv-voz`; sólo si la pieza tiene referencia — la resuelve `cartel_auto.referencia`)
   12. coherencia.py <T> <p>                     (si existe: rc 0 verde · 1 rojo «⚠ …» · 2 no aplica)
+  13. voz_vs_ficha.py / audio_vs_sub.py <T> <p>  (18-11, NO declarables: sexo de la voz por toma · el sub quemado
+      contra lo que DICE el audio del entregable, Whisper sin prompt; audio_vs_sub sólo en el cierre completo)
 
 ⛔ NO mira frames (Leandro 27-09): todo se mide en texto — transcripciones, gates, cajas medidas,
 freezedetect. Un hecho visual sin gate queda fuera de este script (se dice, no se inventa).
@@ -122,6 +124,8 @@ NO_DECLARABLES = {"musica", "costura_degrade", "texto_vs_cara_final", "bordes_br
                   "cartel_contraste",           # 22-10 noche (Leandro: «poco contraste con el fondo»): WCAG ≥ 4,5 sobre el fondo real; en split, las 2 mitades. Sólo piezas NUEVAS (misma marca que cartel_caracteres)
                   "eventual_serif_un_renglon",  # 31-10 (Leandro): texto EVENTUAL de 1 renglón NUNCA en tipografía B (Instrument Serif cursiva)
                   "caja_seleccion",             # 01-11 (Leandro, H67-R3): caja de selección del cartel — contraste del trazo, cuadro, cara, cortes
+                  "voz_vs_ficha",               # 18-11 (H77 ad6 V2): toma con voz del OTRO sexo que el avatar/personaje de la ficha
+                  "audio_vs_sub",               # 18-11 (H77 ad3 V2): el sub quemado muestra palabras que el audio NO dice (`fix` que cambia lo dicho, sub duplicado)
                   "cartel_hook_una_altura"}    # 16-10 (Leandro, R75-H19 ad5): el cartel del hook en UNA sola altura      # 15-10 (Leandro, H35, 2.ª vez): CERO cuadros con subtítulo mientras hay texto/preset
 # 02-11: `VENV_VOZ=<python.exe>` = el venv por RUTA ABSOLUTA (un worktree no tiene `.venv-voz`: no está en git; sin él
 # texto_vs_cara_final/cartel_centro_hueco/cartel_lado_aire revientan el hilo y el cierre entero cae sin tabla)
@@ -138,7 +142,8 @@ ETAPAS = {
            "coherencia", "costura_degrade", "bordes_broll", "micro_plano", "voz_escondida", "broll_reuso_founder",
            "broll_3s", "tramos_minipausa", "aroll_escala", "huecos_broll", "huecos_broll_4s",
            "musica",                      # 28-10: cuerpo/hook suelto con canción frena ANTES de subs (H66)
-           "detras_visible"},             # 30-10: inserts DETRÁS (tapa 2-20 %, presentes en av_nosubs)
+           "detras_visible",              # 30-10: inserts DETRÁS (tapa 2-20 %, presentes en av_nosubs)
+           "voz_vs_ficha"},               # 18-11: el sexo de la voz por toma (mide edit/spine.wav, no el video) antes de subs
     "texto": {"karaoke_vs_kbold", "capa_vs_persona(cartel)", "sub_vs_cabeza_pip", "qa_caption_face", "tamano_texto",
               "texto_vs_cara_final", "preset_abajo_mayus", "sub_un_renglon", "sub_vs_texto",
               "cartel_hook_una_altura", "ocultar_sub_huerfano", "texto_min_vs_sub", "cartel_caracteres",
@@ -764,7 +769,8 @@ def _matar_arbol(p):
 _MODO = "serie"          # serie | colectar | repetir
 _TRABAJOS = {}           # clave -> (argv, label, cwd)   (en orden de aparición)
 _CACHE_RES = {}          # clave -> (rc, texto)
-GPU_SCRIPTS = {"coherencia.py", "qa_final_video.py", "voz_escondida.py", "tamano_texto.py", "texto_vs_cara_final.py"}
+GPU_SCRIPTS = {"coherencia.py", "qa_final_video.py", "voz_escondida.py", "tamano_texto.py", "texto_vs_cara_final.py",
+               "audio_vs_sub.py"}     # 18-11: Whisper (caché de coherencia + re-transcripción aislada) → carril serie
 
 # ⭐ 31-10 (HERRAMIENTA, Leandro aprobó «saltear lo que no cambió, exacto, riesgo cero»): REUSO POR CONTROL dentro de una ETAPA.
 # Medido en H69-R2 ad5: ~10 vueltas «etapa av → subs → qa_subs → cartel → etapa texto» por rojos de TEXTO; cada vuelta re-corría
@@ -1784,6 +1790,18 @@ def _main(argv):
     vesc = EDIC / "scripts" / "verificar" / "voz_escondida.py"
     if vesc.exists():
         nuevos.append(("voz_escondida", vesc))
+    # 18-11 (H77 ad6 V2: VELIA-6 salió de Veo con voz de HOMBRE en un personaje «voz de mujer»; ni el pick, ni qa_clips, ni
+    # mapear_pieza, ni el cierre miraban el sexo de la voz). Graves 60-160/60-1000 Hz por toma de `edit/spine.wav` contra el
+    # sexo de la ficha (_edicion voz_sexo · cola de Flow · guion · avatar · PLANOS). NO declarable. Apagado: `voz_sexo: "mixta"`.
+    vvf_ = EDIC / "scripts" / "verificar" / "voz_vs_ficha.py"
+    if vvf_.exists() and (edir / "timeline.json").exists() and (edir / "spine.wav").exists():
+        nuevos.append(("voz_vs_ficha", vvf_))
+    # 18-11 (H77 ad3 V2: un `fix` del job cambió «les respondo» por «respondimos así» en el sub; subs_vs_guion verde, coherencia
+    # «aceptada»): el sub quemado (master.ass) contra lo que DICE el audio del entregable (Whisper sin prompt, caché de coherencia;
+    # cada duda se re-oye AISLADA). NO declarable. Sólo cierre completo (en la etapa `texto` el audio todavía no es el final).
+    avs_ = EDIC / "scripts" / "verificar" / "audio_vs_sub.py"
+    if avs_.exists() and etapa is None and (edir / "master.ass").exists():
+        nuevos.append(("audio_vs_sub", avs_))
     # 21-10 (H36 ad2: k-bold + karaoke heredado del job viejo): karaoke y k-bold jamás juntos; FOUNDER H36/45/46/49 ninguno. NO declarable.
     kk_ = EDIC / "scripts" / "verificar" / "karaoke_vs_kbold.py"
     if kk_.exists():
