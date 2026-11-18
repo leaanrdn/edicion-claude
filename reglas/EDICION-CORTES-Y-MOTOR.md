@@ -225,8 +225,8 @@
   motor entrega todos los clips al mismo ritmo tranquilo, y ahí el hook pierde captura y el CTA
   suena a que la pieza ya terminó. **`build.py` no tiene parámetro de velocidad**: se acelera el
   **clip fuente antes del job** (`setpts=PTS/1.08` + **`atempo=1.08`**, que conserva el tono),
-  **tope 1,09×**, marcando el archivo (`_x108.mp4`) y **re-transcribiendo** después. Sólo hook y
-  CTA. `RUNBOOK-EDITAR-ADN.md` PASO 3.bis · memoria `cadencia-hook-y-cta-mas-rapidos`.
+  **tope 1,09×**, marcando el archivo (`_x108.mp4`) y **re-transcribiendo** después. Hook y
+  CTA pedidos más rápidos (18-11: CUALQUIER toma lenta → hasta ×1,06, § Velocidad). `RUNBOOK-EDITAR-ADN.md` PASO 3.bis · memoria `cadencia-hook-y-cta-mas-rapidos`.
 - **`xfade` de UN FRAME = video truncado, en silencio.** ffmpeg sale con rc=0 y sin warning. Las
   uniones sin transición **se concatenan**, no se xfadean; `build.py` agrupa en bloques y corta con
   error si la salida no da el largo esperado. Memoria `xfade-un-frame-trunca`.
@@ -309,3 +309,7 @@ CORTE BUG = dos cortes de imagen MUY juntos con un mini-plano en el medio donde 
 ## Congelado: la endcard y el sufijo declarado son quietos A PROPÓSITO (14-11)
 
 ⛔ (14-11, Ola 1 ítem 4b/4c) El control de congelado NO mira la ventana de la ENDCARD ni la de las placas del SUFIJO declarado: lo que cae ENTERO adentro es dato («~ quieto a propósito (endcard / sufijo declarado, es dato): …»), lo que empieza o termina afuera sigue rojo 4. Casos: H75 ad2 12-11 `build_av` «!! CONGELADO medido en video_concat: 39.20s (0.10)» = la endcard reciclada (placa de Veo con cuadros repetidos; se «arreglaba» con un zoom 1,0→1,04) · H74 ad4 12-11 cierre «5.77s (1.00s), 6.77s (1.00s), 7.77s (1.80s)» = tarjetas quietas del sufijo (`_cierre_freezedetect` a mano). Ventanas = beats con clip endcard (`tope_broll.es_endcard`) + sufijo de `prefijo_sufijo.py` aplicado ([max(out_end, fin − sufijo_s), fin]); el PREFIJO y una placa que no se llama endcard siguen medidos. Helper `scripts/comun/quieto_declarado.py` (build_av + `cierre_pieza.veredicto_freeze`). Ya no hace falta zoom en la endcard ni declarar el sufijo. Test `scripts/verificar/test_congelado_quieto.py`. (Leandro 14-11: «quiero que lo fixees óptimo y eficiente; sin fallas, huecos, ni errores innecesarios (Ola 1 de la revisión real)»)
+
+## Velocidad: toma más lenta que lo planeado → hasta ×1,06 (18-11)
+
+⛔ 18-11 (Leandro, pisa el «sólo hook y CTA, tope 1,09» del 15-08): CUALQUIER toma a-roll cuya cadencia quedó MENOR a la planeada (sílabas/s en timeline < `sil_s_es_objetivo` de su ref) se acelera hasta ×1,06 (factor = objetivo/medido, tope 1,06; < 1,02 no se toca). Medir: `python -P scripts/verificar/cadencia_tomas.py <T> --json ../<T>/_CADENCIA-TOMAS.json` (sólo lectura). Cómo: CLIP FUENTE antes del job (`setpts=PTS/f` + `atempo=f`, crf 16), sufijo `_x106` (o el factor), original a `_viejos/`, borrar su transcript, re-transcribir, actualizar `m` en job.json (RUNBOOK PASO 3.bis). Cambia el tiempo → ruta completa por pieza (`editar.py <T> adN --desde transcribir`), no parche. Hook/CTA pedidos más rápidos por guión siguen pudiendo llegar a 1,09. (Leandro 18-11: «los clips a-roll que quedaron con cadencia de habla menor a lo planeado, podes aumentarle la velocidad hasta un x1.06»)

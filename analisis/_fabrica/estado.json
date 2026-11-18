@@ -121,26 +121,11 @@
   "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h75-produccion.json": "c9e8d061f6e54746c94bd8aa1366add0f05c17db",
   "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h76-produccion.json": "b0e49a1a339d6589aa54ff6849237e94d843b47e",
   "c:\\users\\user\\downloads\\revision-edicion-flowhunt-2026-11-14.md": "01d0d3f1fd63a2ad7d06629cdbc10a982ecd0016",
-  "c:\\users\\user\\downloads\\revision-edicion-real-2026-11-14.md": "c30d55e1358e74898a64f3f7cadce217014a6a4c"
+  "c:\\users\\user\\downloads\\revision-edicion-real-2026-11-14.md": "c30d55e1358e74898a64f3f7cadce217014a6a4c",
+  "c:\\users\\user\\downloads\\final claude\\h77-v2": "8d9ecc988496811eb8d40815f8580fa5d77c07ce"
  },
  "copias": {},
  "hechos": [
-  {
-   "t": "06-11 12:36",
-   "receta": "produccion",
-   "fuente": "_pdf-h70-produccion.json",
-   "seg": 4,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H70·réplicasdeLean-PRODUCCION.pdf"
-  },
-  {
-   "t": "06-11 12:38",
-   "receta": "produccion",
-   "fuente": "_pdf-h70-produccion.json",
-   "seg": 4,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H70-PRODUCCION.pdf"
-  },
   {
    "t": "06-11 13:01",
    "receta": "produccion",
@@ -604,6 +589,22 @@
    "seg": 3,
    "ok": true,
    "pdf": "C:\\Users\\user\\Downloads\\REVISION-EDICION-REAL-2026-11-14.pdf"
+  },
+  {
+   "t": "18-11 14:55",
+   "receta": "foco-renovada",
+   "fuente": "H77-V2",
+   "seg": 654,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\FOCO VISUAL\\H77-V2\\FOCO-H77-V2.pdf"
+  },
+  {
+   "t": "18-11 15:14",
+   "receta": "foco-renovada",
+   "fuente": "H77-V2",
+   "seg": 520,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\FOCO VISUAL\\H77-V2\\FOCO-H77-V2.pdf"
   }
  ],
  "recetas": [

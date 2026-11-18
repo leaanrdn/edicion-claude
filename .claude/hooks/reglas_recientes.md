@@ -635,3 +635,5 @@
 - (17-11) 17-11 (Leandro) COLLAGE = imágenes AGRUPADAS alrededor de algo, nunca dispersas en las esquinas (orden) → reglas/BROLL.md.
 - (17-11) 17-11 (Leandro) burbuja de chat = INSERT de mensaje (no cartel); tipeo vale también sobre la persona → reglas/SUBS-CARTELES-OVERLAYS.md.
 - (18-11) 18-11 (Leandro «si a todo»): EDICION/CORRECCION se lanza desde una sesión CORTA (una tanda, +60 k máx. sobre el piso, sin Flow/HERRAMIENTA/XC); si no, candados.py abre un chat nuevo con la cola de la tanda y rechaza el lanzamiento.
+- (18-11) 18-11 Leandro: a-roll con cadencia menor a la planeada → acelerar el clip fuente hasta ×1,06 (cualquier toma; medir con scripts/verificar/cadencia_tomas.py) → reglas/EDICION-CORTES-Y-MOTOR.md § Velocidad.
+- (18-11) 18-11 Leandro: b-roll que parte de la imagen/cuadro del a-roll = máx. 1-2 por video; el resto en espacio propio → reglas/BROLL.md § Origen del b-roll.

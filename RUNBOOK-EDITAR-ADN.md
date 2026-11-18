@@ -307,8 +307,11 @@ ffmpeg -i ad9/<clip-del-hook>.mp4 -filter_complex "[0:v]setpts=PTS/1.08[v];[0:a]
   es por diálogo y los dos dicen lo mismo [[clip-regenerado-gana-por-nombre]].
 - **Re-transcribir después** (`transcribir.py`): los word-timestamps del original ya no sirven, y
   de ellos salen los subs y el corte de cola.
-- Sólo el clip del HOOK y el del CTA. Acelerar el cuerpo dispara la dispersión percibida y la
-  pieza entera suena apurada.
+- ~~Sólo el clip del HOOK y el del CTA.~~ ⛔ **18-11 (Leandro, pisa esto): CUALQUIER toma más lenta
+  que lo planeado** (sílabas/s en timeline < `sil_s_es_objetivo` de su ref) se acelera hasta **×1,06**
+  (factor = objetivo/medido; < 1,02 no se toca). Medir con `python -P scripts/verificar/cadencia_tomas.py
+  <T> --json ../<T>/_CADENCIA-TOMAS.json`. El 1,09 queda sólo para hook/CTA que el guión pide más
+  rápidos. Cambia el tiempo → ruta completa (`editar.py <T> adN --desde transcribir`).
 
 ## PASO 3.ter · RECORTAR UNA CLÁUSULA DEL MEDIO DE UN CLIP
 
